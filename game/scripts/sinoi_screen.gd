@@ -65,7 +65,7 @@ func _build() -> void:
 	_box.add_child(_label(tr("%d / %d XP to level %d. A fish is %d XP, a Hash fish %d.") % [int(p.xp), need, level + 1, Skills.xp_for({}), Skills.xp_for({"hash_of": ""})], 7, Color("9fc3d6")))
 	var points := int(p.points)
 	_box.add_child(_label(tr_n("%d skill point to spend", "%d skill points to spend", points) % points, 8, Color("63c74d") if points > 0 else Color("5a6988")))
-	_skill("energy", tr("Energy"), tr("%d energy bars after a night's sleep (+%d a point).") % [Skills.max_energy(_save), Skills.energy_per_point()])
+	_skill("energy", tr("Energy"), tr("A full battery lasts %d timehunks of fishing (+%d a point).") % [Skills.max_energy(_save), Skills.energy_per_point()])
 	# The numbers come from data/skills.json, so tuning them keeps this right.
 	var barter := Skills.level(_save, "barter")
 	var market := roundi(Skills.barter_market() * 100.0)
@@ -104,7 +104,7 @@ func _build() -> void:
 		hook_text += " " + tr("A tap on a nibble does nothing.")
 	var miss := Skills.miss_bars(_save)
 	if miss > 0.0:
-		hook_text += " " + tr("A missed bite costs %d%% of an energy bar.") % roundi(miss * 100.0)
+		hook_text += " " + tr("A missed bite drains %d%% of his battery.") % maxi(Battery.share(miss, _save), 1)
 	else:
 		hook_text += " " + tr("A missed bite costs nothing.")
 	_skill("hook", tr("Hooking"), hook_text)

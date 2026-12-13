@@ -52,8 +52,8 @@ msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it 
 msgstr "곰 같은 그루퍼. 산호 동굴에서 빠져나오고, 아래로 끌어당길 때 깊이를 지킨 뒤, 포옹에서 흔들어 빠져나오세요."
 
 #, c-format
-msgid "A bed for the night in %s. Energy now: %d of %d."
-msgstr "%s에서 하룻밤 침대. 지금 기력: %d / %d."
+msgid "A bed for the night in %s. Energy now: %d%%."
+msgstr "%s에서 하룻밤 침대. 지금 기력: %d%%."
 
 msgid "A better backpack has more tabs, each the same size: more room for fish. Pick one and your backpack gets its tabs."
 msgstr "더 좋은 배낭일수록 탭이 많고, 탭은 모두 같은 크기예요: 물고기 넣을 자리가 늘어요. 하나를 고르면 배낭에 그 탭들이 생겨요."
@@ -151,6 +151,10 @@ msgstr "다정한 에구아가 종종걸음으로 와서 한동안 시노이의 
 #. data/fish.json: botoruka.description
 msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
 msgstr "보고 싶은 것을 보여 주는, 주름 아가미가 달린 분홍 강돌고래. 진짜 색을 지키고, 진짜 그림자를 탭하고, 깊이를 지키세요."
+
+#, c-format
+msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
+msgstr "배터리가 가득 차면 타임헝크 %d개만큼 낚시할 수 있어요(포인트마다 +%d)."
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
@@ -313,20 +317,20 @@ msgstr "상인의 여행용 천막, 간이침대와 포스트석 등불이 있�
 msgid "A million pearls and no debts."
 msgstr "백만 펄, 빚 없음."
 
-#, c-format
-msgid "A missed bite costs %d%% of an energy bar."
-msgstr "놓친 입질은 기력 한 칸의 %d%%를 쓴다."
-
 msgid "A missed bite costs nothing."
 msgstr "놓친 입질은 아무것도 쓰지 않는다."
+
+#, c-format
+msgid "A missed bite drains %d%% of his battery."
+msgstr "입질을 놓치면 배터리가 %d%% 줄어요."
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "한 달째 여정"
 
 #, c-format
-msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
-msgstr "낮 동안 낮잠: 몬나로에 기력 %d로 깨어나 오늘 밤 낚시해요."
+msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
+msgstr "낮 동안 낮잠: 몬나로에 기력 %d%%로 깨어나 오늘 밤 낚시해요."
 
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
@@ -1689,8 +1693,8 @@ msgstr "*뚝*"
 msgid "Craft"
 msgstr "만들기"
 
-msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
-msgstr "자기 전에 모닥불 곁에서 만들어요. 만들 때마다 기력 1칸과 타임헝크 하나가 들어요. 그다음 잘 곳을 골라요."
+msgid "Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps."
+msgstr "자기 전에 불가에서 만들어요: 만들 때마다 타임헝크 하나만큼의 시간과 기력이 들어요. 그다음 잘 곳을 골라요."
 
 msgid "Craft by the fire"
 msgstr "모닥불 곁에서 만들기"
@@ -1846,15 +1850,6 @@ msgid_plural "%d energy bars left"
 msgstr[0] "남은 기력 %d칸"
 
 #, c-format
-msgid "+%d energy bar."
-msgid_plural "+%d energy bars."
-msgstr[0] "기력 +%d칸."
-
-#, c-format
-msgid "%d energy bars after a night's sleep (+%d a point)."
-msgstr "하룻밤 자면 기력 %d칸 (포인트당 +%d)."
-
-#, c-format
 msgid "%d finger"
 msgid_plural "%d fingers"
 msgstr[0] "손가락 %d개"
@@ -1927,10 +1922,6 @@ msgstr[0] "길 위에서 %d박"
 #, c-format
 msgid "%d of %d"
 msgstr "%d / %d"
-
-#, c-format
-msgid "%d of %d bars."
-msgstr "%d / %d칸."
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2006,8 +1997,16 @@ msgid "%d%% a day"
 msgstr "하루 %d%%"
 
 #, c-format
+msgid "+%d%% energy."
+msgstr "기력 +%d%%."
+
+#, c-format
 msgid "+%d%% here for its looks"
 msgstr "여기선 겉모습 때문에 +%d%%"
+
+#, c-format
+msgid "%d%% left."
+msgstr "%d%% 남음."
 
 #, c-format
 msgid "+%d%% market prices"
@@ -2305,17 +2304,15 @@ msgstr "축제 동안 그곳 물가에는 늘 화이트 라운디가 있고, 물
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "원 하나는 길 위의 하루와 하룻밤이에요: 모닥불 옆, 길가 여관, 또는 별 아래에서. 왕국 사이의 큰길은 더 싸고 여관도 많아요. 길에서는 좋은 일도 나쁜 일도 생겨요. 위험 감지가 미리 알려 줘요. 마음이 바뀌면 되돌아가요. 서두르기로 더 빨리 가요."
 
-msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
-msgstr "길의 원 하나마다 기력 반 칸이 들어요. 어디서 자느냐에 따라 일어날 때의 기력이 달라요. 잠자리가 좋을수록 많아요."
+#, c-format
+msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
+msgstr "길의 원 하나마다 시노이의 배터리가 %d%% 줄어요. 어디서 자느냐에 따라 일어날 때 충전량이 달라요. 잠자리가 좋을수록 많아요."
 
-msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
-msgstr "만들 때마다 기력 1칸과 타임헝크 하나가 들어요. 실패하면 들어간 재료는 사라져요."
+msgid "Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."
+msgstr "만들 때마다 타임헝크 하나만큼의 시간과 기력이 들어요. 실패하면 들어간 재료는 사라져요."
 
 msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
 msgstr "물고기 미니게임마다 그 게임으로 싸우는 물고기를 보여 줘요. 숫자는 싸움의 몇 번째 구간인지예요. #1이 첫 구간이에요."
-
-msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
-msgstr "물고기가 물 때마다 한 칸을 써요. 잡든 못 잡든요. 다 떨어지면 낚시가 끝나요. 자면 다시 가득 차요."
 
 #, c-format
 msgid "Each square: fights the CPU caught out of %d, at skill 0, 5 and 10, for each difficulty. Press one for its numbers."
@@ -2355,8 +2352,8 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "여기서 먹고 바로 기력을 채우거나, 다음 낚시에 가져갈 간식을 사 가자."
 
 #, c-format
-msgid "Eat it during a trip: +%d energy."
-msgstr "낚시 중에 먹기: 기력 +%d."
+msgid "Eat it during a trip: +%d%% energy."
+msgstr "낚시 중에 먹어요: 기력 +%d%%."
 
 msgid "Eat the food"
 msgstr "먹이를 먹어요"
@@ -2409,8 +2406,8 @@ msgid "Energy"
 msgstr "기력"
 
 #, c-format
-msgid "Energy: %d of %d bars."
-msgstr "기력: %d / %d칸."
+msgid "Energy: %d%%."
+msgstr "기력: %d%%."
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2546,8 +2543,8 @@ msgid "Faster: less trouble."
 msgstr "더 빨라요: 말썽이 적어요."
 
 #, c-format
-msgid "Feeds him %d times during a trip, %d energy each."
-msgstr "낚시 중에 %d번 먹을 수 있다. 한 번에 기력 %d."
+msgid "Feeds him %d times during a trip, +%d%% energy each."
+msgstr "낚시 중에 %d번 먹을 수 있다. 한 번에 기력 +%d%%."
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
@@ -2913,8 +2910,8 @@ msgid "Free ride offered: %d%% a day."
 msgstr "공짜 동승 제안: 하루 %d%%."
 
 #, c-format
-msgid "Free, cold and hungry. Wake with %d energy."
-msgstr "무료지만 춥고 배고파요. 기력 %d로 일어나요."
+msgid "Free, cold and hungry. Wake with %d%% energy."
+msgstr "무료지만 춥고 배고파요. 기력 %d%%로 일어나요."
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -2989,13 +2986,12 @@ msgid "Fully Rigged"
 msgstr "완전 무장"
 
 #, c-format
-msgid "Gained %d energy bar."
-msgid_plural "Gained %d energy bars."
-msgstr[0] "기력 %d칸을 얻었어요."
-
-#, c-format
 msgid "Gained %d XP."
 msgstr "XP %d을(를) 얻었어요."
+
+#, c-format
+msgid "Gained %d%% energy."
+msgstr "기력이 %d%% 늘었어요."
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -4412,13 +4408,12 @@ msgid_plural "Lost %d days on the road."
 msgstr[0] "길 위에서 %d일을 잃었어요."
 
 #, c-format
-msgid "Lost %d energy bar."
-msgid_plural "Lost %d energy bars."
-msgstr[0] "기력 %d칸을 잃었어요."
-
-#, c-format
 msgid "Lost %d XP."
 msgstr "XP %d을(를) 잃었어요."
+
+#, c-format
+msgid "Lost %d%% energy."
+msgstr "기력이 %d%% 줄었어요."
 
 #, c-format
 msgid "Lost %s."
@@ -4487,8 +4482,8 @@ msgstr "최상 물건을 만드세요."
 msgid "Make every recipe."
 msgstr "모든 레시피를 만드세요."
 
-msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
-msgstr "낚싯줄에 걸려 올라온 잡동사니로 뭔가 만들어요: 밧줄, 잉크, 미끼, 반지. 만들 때마다 기력 1칸과 타임헝크 하나가 들고, 미니게임이 결과를 정해요."
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
+msgstr "낚싯줄에 걸려 올라온 잡동사니로 뭔가 만들어요: 밧줄, 잉크, 미끼, 반지. 만들 때마다 타임헝크 하나만큼의 시간과 기력이 들고, 미니게임이 결과를 정해요."
 
 msgid "< Map"
 msgstr "< 지도"
@@ -6680,8 +6675,8 @@ msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "시노이는 음식을 먹지, 팔지 않는다"
 
 #, c-format
-msgid "Sinoi eats the %s: +%d energy."
-msgstr "시노이가 %s을(를) 먹었다: 기력 +%d."
+msgid "Sinoi eats the %s: +%d%% energy."
+msgstr "시노이가 %s을(를) 먹는다: 기력 +%d%%."
 
 #, c-format
 msgid "Sinoi eats the grilled %s."
@@ -6770,6 +6765,10 @@ msgstr "여기서 하룻밤 자면 시노이는 적어도 기력 %d%%로 일어�
 
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "시노이는 오늘 밤 상인들의 모닥불에서 자요."
+
+#, c-format
+msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
+msgstr "시노이의 배터리는 낚시할수록 줄어요: 가득 차면 타임헝크 %d개를 버텨요. 다 떨어지면 낚시가 끝나요. 자면 다시 충전돼요."
 
 msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
 msgstr "산비에 있는 시노이의 집이에요. 여기서는 공짜로 자고 하루를 마치며 기력을 채워요."
@@ -8323,12 +8322,12 @@ msgid "Wake Trail"
 msgstr "물살 자국"
 
 #, c-format
-msgid "Wake with %d energy."
-msgstr "기력 %d로 일어나요."
+msgid "Wake with %d%% energy."
+msgstr "기력 %d%%로 일어나요."
 
 #, c-format
-msgid "Wake with %d more energy."
-msgstr "에너지 %d 더 갖고 깨어난다."
+msgid "Wake with %d%% more energy."
+msgstr "기력이 %d%% 더 많은 채로 일어나요."
 
 #. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Wake me when we're there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wake’me’wen’we’dere’"

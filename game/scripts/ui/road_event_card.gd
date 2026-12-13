@@ -154,8 +154,8 @@ func _line(l: Dictionary) -> Control:
 			return _label((tr("Lost %d XP.") if n < 0 else tr("Gained %d XP.")) % absi(n), 7, bad if n < 0 else good)
 		"energy":
 			if n < 0:
-				return _label(tr_n("Lost %d energy bar.", "Lost %d energy bars.", -n) % -n, 7, bad)
-			return _label(tr_n("Gained %d energy bar.", "Gained %d energy bars.", n) % n, 7, good)
+				return _label(tr("Lost %d%% energy.") % Battery.share(-n), 7, bad)
+			return _label(tr("Gained %d%% energy.") % Battery.share(n), 7, good)
 		"days":
 			return _label(tr_n("Lost %d day on the road.", "Lost %d days on the road.", n) % n, 7, bad)
 		"trinket":

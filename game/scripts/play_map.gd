@@ -1577,20 +1577,12 @@ func _refresh_status() -> void:
 	var purse := Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec"))
 	_status.add_child(purse)
 	Explain.attach(purse, func() -> Dictionary: return Explainers.money())
-	# Energy, from the pop-up's fishing line (issue #186).
-	var energy := HBoxContainer.new()
-	energy.add_theme_constant_override("separation", 1)
-	var bolt := TextureRect.new()
-	bolt.texture = HudIcons.icon("energy")
-	bolt.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	energy.add_child(bolt)
-	var amount := UiParts.small_label(Color("d7e6ec"))
-	amount.text = "%d/%d" % [int(play.get("energy", 0)), Skills.max_energy(SaveManager.data)]
-	energy.add_child(amount)
-	energy.tooltip_text = tr("Energy")
-	energy.mouse_filter = Control.MOUSE_FILTER_PASS
+	# Energy (issue #186): his battery, with his face (#798).
+	var energy := Battery.new()
+	energy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	energy.show_for(SaveManager.data)
 	_status.add_child(energy)
-	Explain.attach(energy, func() -> Dictionary: return Explainers.energy())
+	Explain.attach(energy, func() -> Dictionary: return Explainers.energy(SaveManager.data))
 	_danger.refresh(SaveManager.data)
 	_forway.refresh(SaveManager.data)
 	_place_cards()

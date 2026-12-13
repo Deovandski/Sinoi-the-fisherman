@@ -45,8 +45,8 @@ static func money() -> Dictionary:
 	return _card(TranslationServer.translate("Money"), TranslationServer.translate("Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."), Money.icon("pearl", 9))
 
 
-static func energy() -> Dictionary:
-	return _card(TranslationServer.translate("Energy"), TranslationServer.translate("Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."), HudIcons.icon("energy"))
+static func energy(save: Dictionary = {}) -> Dictionary:
+	return _card(TranslationServer.translate("Energy"), TranslationServer.translate("Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again.") % Skills.max_energy(save) + " " + TranslationServer.translate("%d%% left.") % Battery.percent(Battery.fraction_of(save)), HudIcons.icon("face"))
 
 
 static func season(save: Dictionary) -> Dictionary:
@@ -93,7 +93,7 @@ static func place(kind: String) -> Dictionary:
 		"eat":
 			return _card(TranslationServer.translate("Restaurant"), TranslationServer.translate("The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."), HudIcons.icon("eat"))
 		"craft":
-			return _card(TranslationServer.translate("Craft"), TranslationServer.translate("Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."), HudIcons.icon("craft"))
+			return _card(TranslationServer.translate("Craft"), TranslationServer.translate("Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."), HudIcons.icon("craft"))
 	return {}
 
 
@@ -121,8 +121,7 @@ static func hearts(place_name: String, hearts: int, chance: float) -> Dictionary
 
 ## His energy on the road (#783).
 static func road_energy(save: Dictionary) -> Dictionary:
-	var n := int(save.get("play", {}).get("energy", 0))
-	return _card(TranslationServer.translate("Energy"), TranslationServer.translate("Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more.") + " " + TranslationServer.translate("%d of %d bars.") % [n, Skills.max_energy(save)], HudIcons.icon("energy"))
+	return _card(TranslationServer.translate("Energy"), TranslationServer.translate("Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more.") % maxi(Battery.share(Travel.energy_per_circle(), save), 1) + " " + TranslationServer.translate("%d%% left.") % Battery.percent(Battery.fraction_of(save)), HudIcons.icon("face"))
 
 
 static func road() -> Dictionary:

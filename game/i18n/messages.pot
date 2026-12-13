@@ -61,7 +61,7 @@ msgstr ""
 
 #: scripts/inn_screen.gd
 #, c-format
-msgid "A bed for the night in %s. Energy now: %d of %d."
+msgid "A bed for the night in %s. Energy now: %d%%."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -166,6 +166,11 @@ msgstr ""
 
 #. data/fish.json: botoruka.description
 msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+#, c-format
+msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
 msgstr ""
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
@@ -339,12 +344,12 @@ msgid "A million pearls and no debts."
 msgstr ""
 
 #: scripts/sinoi_screen.gd
-#, c-format
-msgid "A missed bite costs %d%% of an energy bar."
+msgid "A missed bite costs nothing."
 msgstr ""
 
 #: scripts/sinoi_screen.gd
-msgid "A missed bite costs nothing."
+#, c-format
+msgid "A missed bite drains %d%% of his battery."
 msgstr ""
 
 #. data/achievements.json: a_month_out.name
@@ -353,7 +358,7 @@ msgstr ""
 
 #: scripts/inn_screen.gd
 #, c-format
-msgid "A nap through the day: wake at Monnalow with %d energy, and fish tonight."
+msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
 msgstr ""
 
 #: scripts/shark_screen.gd
@@ -1938,7 +1943,7 @@ msgid "Craft"
 msgstr ""
 
 #: scripts/map/grill.gd
-msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgid "Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps."
 msgstr ""
 
 #: scripts/map/grill.gd
@@ -2125,18 +2130,6 @@ msgid_plural "%d energy bars left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/restaurant_panel.gd
-#, c-format
-msgid "+%d energy bar."
-msgid_plural "+%d energy bars."
-msgstr[0] ""
-msgstr[1] ""
-
-#: scripts/sinoi_screen.gd
-#, c-format
-msgid "%d energy bars after a night's sleep (+%d a point)."
-msgstr ""
-
 #: scripts/land_test.gd
 #: scripts/touch_test.gd
 #, c-format
@@ -2239,11 +2232,6 @@ msgstr[1] ""
 msgid "%d of %d"
 msgstr ""
 
-#: scripts/ui/explainers.gd
-#, c-format
-msgid "%d of %d bars."
-msgstr ""
-
 #: scripts/backpack/backpack_view.gd
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2340,9 +2328,19 @@ msgstr ""
 msgid "%d%% a day"
 msgstr ""
 
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "+%d%% energy."
+msgstr ""
+
 #: scripts/market_screen.gd
 #, c-format
 msgid "+%d%% here for its looks"
+msgstr ""
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "%d%% left."
 msgstr ""
 
 #: scripts/map/inn.gd
@@ -2698,19 +2696,16 @@ msgid "Each circle is a day on the road and a night: by a campfire, at a road in
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+#, c-format
+msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
 msgstr ""
 
 #: scripts/ui/craft_panel.gd
-msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
+msgid "Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."
 msgstr ""
 
 #: scripts/minigame_matrix.gd
 msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
-msgstr ""
-
-#: scripts/ui/explainers.gd
-msgid "Each fish that bites uses one bar, caught or not. When it runs out, the trip ends. Sleeping fills it up again."
 msgstr ""
 
 #: scripts/bot_test.gd
@@ -2763,7 +2758,7 @@ msgstr ""
 
 #: scripts/backpack/gear.gd
 #, c-format
-msgid "Eat it during a trip: +%d energy."
+msgid "Eat it during a trip: +%d%% energy."
 msgstr ""
 
 #: scripts/fight/modes/wake_trail.gd
@@ -2822,16 +2817,15 @@ msgstr ""
 msgid "Endlessfog"
 msgstr ""
 
-#: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
-#: scripts/ui/energy_bars.gd
+#: scripts/ui/battery.gd
 #: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr ""
 
 #: scripts/ui/restaurant_panel.gd
 #, c-format
-msgid "Energy: %d of %d bars."
+msgid "Energy: %d%%."
 msgstr ""
 
 #. data/achievements.json: eventful.name
@@ -2990,7 +2984,7 @@ msgstr ""
 #: scripts/backpack/gear.gd
 #: scripts/ui/restaurant_panel.gd
 #, c-format
-msgid "Feeds him %d times during a trip, %d energy each."
+msgid "Feeds him %d times during a trip, +%d%% energy each."
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -3426,7 +3420,7 @@ msgstr ""
 
 #: scripts/inn_screen.gd
 #, c-format
-msgid "Free, cold and hungry. Wake with %d energy."
+msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
@@ -3507,14 +3501,12 @@ msgstr ""
 
 #: scripts/ui/road_event_card.gd
 #, c-format
-msgid "Gained %d energy bar."
-msgid_plural "Gained %d energy bars."
-msgstr[0] ""
-msgstr[1] ""
+msgid "Gained %d XP."
+msgstr ""
 
 #: scripts/ui/road_event_card.gd
 #, c-format
-msgid "Gained %d XP."
+msgid "Gained %d%% energy."
 msgstr ""
 
 #. data/fish.json: galokamp.name
@@ -5145,14 +5137,12 @@ msgstr[1] ""
 
 #: scripts/ui/road_event_card.gd
 #, c-format
-msgid "Lost %d energy bar."
-msgid_plural "Lost %d energy bars."
-msgstr[0] ""
-msgstr[1] ""
+msgid "Lost %d XP."
+msgstr ""
 
 #: scripts/ui/road_event_card.gd
 #, c-format
-msgid "Lost %d XP."
+msgid "Lost %d%% energy."
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
@@ -5231,7 +5221,7 @@ msgid "Make every recipe."
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes an energy bar and a timehunk, and a mini-game decides how it comes out."
+msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
 msgstr ""
 
 #: scripts/barter_screen.gd
@@ -7836,7 +7826,7 @@ msgstr ""
 
 #: scripts/ui/restaurant_panel.gd
 #, c-format
-msgid "Sinoi eats the %s: +%d energy."
+msgid "Sinoi eats the %s: +%d%% energy."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -7952,6 +7942,11 @@ msgstr ""
 
 #: scripts/ui/road_event_card.gd
 msgid "Sinoi will sleep at the merchants' campfire tonight."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -9775,12 +9770,12 @@ msgstr ""
 #: scripts/inn_screen.gd
 #: scripts/journey_screen.gd
 #, c-format
-msgid "Wake with %d energy."
+msgid "Wake with %d%% energy."
 msgstr ""
 
 #: scripts/road_test.gd
 #, c-format
-msgid "Wake with %d more energy."
+msgid "Wake with %d%% more energy."
 msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Wake me when we're there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).

@@ -77,7 +77,7 @@ func _build() -> void:
 	var energy := int(_save.play.get("energy", 0))
 	var top := Skills.max_energy(_save)
 	_box.add_child(UiParts.paragraph(tr("In %s.") % tr(place) + " " + tr("Eat here for energy now, or take a snack for the next fishing trip."), 7, Color("c0cbdc")))
-	_box.add_child(UiParts.paragraph(tr("Energy: %d of %d bars.") % [energy, top], 7, Color("63c74d") if energy > 0 else Color("f6757a")))
+	_box.add_child(UiParts.paragraph(tr("Energy: %d%%.") % Battery.percent(Battery.fraction_of(_save)), 7, Color("63c74d") if energy > 0 else Color("f6757a")))
 	_box.add_child(Money.text(tr("Purse: %s"), [int(_save.get("pearls", 0))], 7, Color("ffd166")))
 	if _note != "":
 		_box.add_child(UiParts.paragraph(_note, 8, _note_color))
@@ -111,9 +111,9 @@ func _card(d: Dictionary) -> PanelContainer:
 	head.add_child(UiParts.line(tr(str(d.name)), 9, Color("f3e3b3")))
 	col.add_child(head)
 	col.add_child(UiParts.paragraph(tr(str(d.about)), 7, Color("9fc3d6")))
-	var gives := tr("Fills his energy.") if bool(d.get("full", false)) else tr_n("+%d energy bar.", "+%d energy bars.", int(d.energy)) % int(d.energy)
+	var gives := tr("Fills his energy.") if bool(d.get("full", false)) else tr("+%d%% energy.") % Battery.share(int(d.energy), _save)
 	if int(d.get("uses", 1)) > 1:
-		gives = tr("Feeds him %d times during a trip, %d energy each.") % [int(d.uses), int(d.energy)]
+		gives = tr("Feeds him %d times during a trip, +%d%% energy each.") % [int(d.uses), Battery.share(int(d.energy), _save)]
 	col.add_child(UiParts.paragraph(gives, 7, Color("63c74d")))
 	col.add_child(Money.text(tr("Costs %s"), [int(d.pearls)], 7, Color("ffd166")))
 	var row := UiParts.flow_row(3)
@@ -161,7 +161,7 @@ func _eat(d: Dictionary) -> void:
 	if bars < 0:
 		return
 	Sound.play("coins")
-	_note = tr("Sinoi eats the %s: +%d energy.") % [tr(str(d.name)), bars]
+	_note = tr("Sinoi eats the %s: +%d%% energy.") % [tr(str(d.name)), Battery.share(bars, _save)]
 	_note_color = Color("63c74d")
 	get_node("/root/SaveManager").save_local()
 	_build()

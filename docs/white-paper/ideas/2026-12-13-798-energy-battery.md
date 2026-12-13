@@ -1,0 +1,7 @@
+| Date | Idea | From | Status | Why | Where |
+|---|---|---|---|---|---|
+| 2026-12-13 | Energy shown as a battery with Sinoi's face, on the world map and in travel mode; the same battery, bigger, on the fight screen; no bars anywhere | Deo (#798) | Done | "Let's standardize the energy": one look for energy everywhere, read at a glance like a phone's battery *(inferred)* | [10 main loop](../10-main-loop.md) |
+| 2026-12-13 | The battery is green from 40%, yellow from 20%, red under 20%, flashing red under 10% | Deo (#798) | Done | His thresholds; the flashing calls attention the way Sinoi's status does (#640) *(inferred)* | [10 main loop](../10-main-loop.md) |
+| 2026-12-13 | The percentage beside the battery on the map and the road, and the words in percent ("Wake with 75% energy", "+25% energy") | Claude (#798) | Testing | "No more bars anywhere": a number in bars next to a battery would bring them back, and the 5/8 on the map would otherwise be lost *(inferred)* | [10 main loop](../10-main-loop.md) |
+| 2026-12-13 | On a trip the battery floats over Sinoi's head, where the column of bars stood beside him | Claude (#798) | Testing | A horizontal battery at twice the size doesn't fit beside him without covering him or the rod *(inferred)* | [10 main loop](../10-main-loop.md) |
+| 2026-12-13 | The Energy skill says how many timehunks a full battery lasts | Claude (#798) | Testing | One bar is one timehunk of fishing (#467), so the battery's size reads in the game's own time without saying bars *(inferred)* | [10 main loop](../10-main-loop.md) |
