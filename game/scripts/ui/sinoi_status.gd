@@ -4,8 +4,8 @@ extends PanelContainer
 ## right (the inn's buff, his Steen, what he stored with Forway), wrapping
 ## under him. It shows only while one of them is bad news (Deovandski,
 ## 2026-12-10: "If a status is bad Sinoi appears on the top left and the
-## chips appears to the right of him"), and then its frame flashes in the
-## worst chip's colour, on every screen it's on (Deovandski, 2026-12-12:
+## chips appears to the right of him"), and then its frame flashes red and
+## orange (#670), starting on the worst chip's colour, on every screen it's on (Deovandski, 2026-12-12:
 ## "Sinoi status should appear on the fight screen as well, but flashing upper
 ## left. Have it flash on all screens as well to call out attention"). With
 ## Reduce flashing and motion on (#610), the frame stays lit instead.
@@ -122,10 +122,15 @@ func step(delta: float) -> void:
 		_set_lit(lit)
 
 
+## The frame flips between the worst chip's colour and the other warning
+## colour (#670; Deovandski: "Sinoi warnings should flip between a red and
+## orange border instead of yes/no border"): red and orange, always lit, always
+## 2 px. Calm (Reduce flashing) keeps the worst colour.
 func _set_lit(lit: bool) -> void:
 	_lit = lit
-	var colour: Color = NoticeChips.TONES.get(tone, CALM) if tone != "" else CALM
-	_style.border_color = colour if lit else CALM
-	_style.set_border_width_all(2 if lit else 1)
-	_style.set_content_margin_all(1 if lit else 2)
+	var worst: Color = NoticeChips.TONES.get(tone, CALM) if tone != "" else CALM
+	var other: Color = NoticeChips.TONES.orange if tone == "red" else NoticeChips.TONES.red
+	_style.border_color = worst if lit else other
+	_style.set_border_width_all(2)
+	_style.set_content_margin_all(1)
 	queue_redraw()
