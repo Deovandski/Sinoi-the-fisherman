@@ -2333,6 +2333,7 @@ msgstr ""
 msgid "%d%% a day"
 msgstr ""
 
+#: scripts/trip_screen.gd
 #: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "+%d%% energy."
@@ -2752,6 +2753,10 @@ msgstr ""
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Eat %d"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Eat and keep fishing"
 msgstr ""
 
 #: scripts/ui/restaurant_panel.gd
@@ -8115,6 +8120,10 @@ msgstr ""
 
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Snacks in your backpack"
 msgstr ""
 
 #: scripts/fight/modes/line_guard.gd

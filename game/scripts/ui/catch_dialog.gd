@@ -23,6 +23,8 @@ var _art: TextureRect
 var _lines: VBoxContainer
 var _buttons: HFlowContainer
 var _tiles: HBoxContainer   # buttons with an icon, like the city menu's (#802)
+var _centre := Vector2(-1, -1)
+var _extra: VBoxContainer   # the caller's own part, between the buttons and `below` (#802's snacks)
 var _below: HBoxContainer   # a row of its own under them ("Back to Sanbi", #802)
 
 
@@ -72,6 +74,13 @@ func _ready() -> void:
 	_tiles = HBoxContainer.new()
 	_tiles.add_theme_constant_override("separation", 3)
 	col.add_child(_tiles)
+	_extra = VBoxContainer.new()
+	_extra.add_theme_constant_override("separation", 2)
+	col.add_child(_extra)
+	# A part that settles its size later (a reel fitting its cards) refits the card.
+	_extra.minimum_size_changed.connect(func():
+		if visible:
+			_place.call_deferred(_centre))
 	_below = HBoxContainer.new()
 	_below.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_below)
@@ -108,7 +117,7 @@ func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre :=
 		l.add_theme_font_size_override("font_size", 8)
 		l.add_theme_color_override("font_color", Color("c9dbe4"))
 		_lines.add_child(l)
-	for row in [_buttons, _tiles, _below]:
+	for row in [_buttons, _tiles, _extra, _below]:
 		for c in row.get_children():
 			row.remove_child(c)
 			c.queue_free()
@@ -134,10 +143,18 @@ func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre :=
 	_below.visible = not below.is_empty()
 	visible = true
 	move_to_front()
+	_centre = centre
 	_place.call_deferred(centre)
 
 
+## Where the caller adds a part of its own after open(): under the buttons,
+## over `below` (the out-of-energy card's snacks, #802). Emptied by open().
+func extra() -> VBoxContainer:
+	return _extra
+
+
 func _place(centre: Vector2) -> void:
+	_panel.size = Vector2.ZERO   # shrink to what it holds now
 	_panel.reset_size()
 	var at := centre if centre.x >= 0.0 else size / 2.0
 	var half := _panel.size / 2.0
