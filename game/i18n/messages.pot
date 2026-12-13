@@ -96,6 +96,10 @@ msgstr ""
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr ""
 
+#. data/restaurants.json: hard_mud.about (what the dish is)
+msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
+msgstr ""
+
 #. data/styles.json: leather_journal.about (a look sold at a style shop)
 msgid "A brown leather cover, worn soft."
 msgstr ""
@@ -126,6 +130,10 @@ msgstr ""
 
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
+msgstr ""
+
+#. data/restaurants.json: finger_cake.about (what the dish is)
+msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
 msgstr ""
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
@@ -266,6 +274,10 @@ msgstr ""
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr ""
 
+#. data/restaurants.json: finger_cake_pack.about (what the dish is)
+msgid "A leather package of six Finger Cakes. Waterfall refills it."
+msgstr ""
+
 #: scripts/sounds_screen.gd
 msgid "A legend or a Hash fish at night"
 msgstr ""
@@ -397,6 +409,10 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "A night on the road under the stars."
+msgstr ""
+
+#. data/restaurants.json: lonllow_breadcake.about (what the dish is)
+msgid "A not-too-sweet breadcake the size of two fists."
 msgstr ""
 
 #. data/junk.json: junk_iron_ring.lore (a line about it)
@@ -591,6 +607,10 @@ msgstr ""
 #: scripts/sinoi_screen.gd
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr ""
+
+#. data/restaurants.json: basi_pulp.about (what the dish is)
+msgid "A thick, filling paste, earthy and slightly bitter."
 msgstr ""
 
 #. data/fish.json: ambiru.description
@@ -965,6 +985,7 @@ msgstr ""
 #: scripts/road_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
+#: scripts/ui/restaurant_panel.gd
 #: scripts/ui/settings_panel.gd
 #: scripts/ui/ui_parts.gd
 #: scripts/world_map.gd
@@ -1053,6 +1074,10 @@ msgstr ""
 msgid "Bag %d/%d"
 msgstr ""
 
+#. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
+msgid "Bagarisa Nose with Cheese"
+msgstr ""
+
 #. data/fish.json: bagnazu.name
 msgid "Bagnazu"
 msgstr ""
@@ -1071,6 +1096,10 @@ msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] ""
 msgstr[1] ""
+
+#. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
+msgid "Baked Crocus with Tastyleaf"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
@@ -1104,6 +1133,10 @@ msgstr ""
 
 #: scripts/sinoi_screen.gd
 msgid "Bartering"
+msgstr ""
+
+#. data/restaurants.json: basi_pulp.name (a dish from the World Lore, served at Freeish, Ganyrami)
+msgid "Basi Pulp"
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
@@ -1173,6 +1206,18 @@ msgstr ""
 msgid "Bite!"
 msgstr ""
 
+#: scripts/ui/explainers.gd
+msgid "Bites left"
+msgstr ""
+
+#. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
+msgid "Black Honey Aged Wooly Cheese"
+msgstr ""
+
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+msgid "Black Mead"
+msgstr ""
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr ""
@@ -1195,6 +1240,10 @@ msgstr ""
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr ""
 
+#. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
+msgid "Blood Sausage"
+msgstr ""
+
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr ""
@@ -1205,6 +1254,10 @@ msgstr ""
 
 #: scripts/map/styles.gd
 msgid "Boat paint"
+msgstr ""
+
+#. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
+msgid "Boiling Ramen"
 msgstr ""
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
@@ -1281,6 +1334,10 @@ msgstr ""
 #. data/junk.json: junk_braided_rope.name (junk or treasure from the World Lore)
 #. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
 msgid "Braided Rope"
+msgstr ""
+
+#. data/restaurants.json: bread_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Bread Beer"
 msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd
@@ -1378,6 +1435,10 @@ msgstr ""
 msgid "By the fire."
 msgstr ""
 
+#. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
+msgid "Cadioca with Fried Fish"
+msgstr ""
+
 #: scripts/calendar_screen.gd
 #: scripts/play_map.gd
 msgid "Calendar"
@@ -1415,6 +1476,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Can't hold on... any more... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Can’hol’on’… ’nymore…"
+msgstr ""
+
+#. data/restaurants.json: sanbi_beer.about (what the dish is)
+msgid "Carbey beer with a little fish oil. Supposedly very aphrodisiac."
 msgstr ""
 
 #. data/styles.json: duck_float.name (a look sold at a style shop)
@@ -1589,6 +1654,10 @@ msgstr ""
 msgid "*chew* …roa’s’long’"
 msgstr ""
 
+#. data/restaurants.json: bagarisa_nose.about (what the dish is)
+msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
+msgstr ""
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr ""
@@ -1661,6 +1730,10 @@ msgstr ""
 
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
+msgstr ""
+
+#. data/restaurants.json: cocona_stew.about (what the dish is)
+msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
 msgstr ""
 
 #. data/achievements.json: cold_hands.name
@@ -1741,6 +1814,11 @@ msgstr ""
 msgid "Cork float"
 msgstr ""
 
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "Costs %s"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*cough* …ca’in’"
 msgstr ""
@@ -1816,6 +1894,10 @@ msgstr ""
 
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
+msgstr ""
+
+#. data/restaurants.json: baked_crocus.about (what the dish is)
+msgid "Crocus meat with Tastyleaf seasoning."
 msgstr ""
 
 #. data/achievements.json: sea_legs.about
@@ -1958,6 +2040,13 @@ msgstr[1] ""
 #, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "+%d energy bar."
+msgid_plural "+%d energy bars."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -2452,6 +2541,14 @@ msgstr ""
 msgid "Driftwood frame"
 msgstr ""
 
+#. data/restaurants.json: drink_floaters.name (a dish from the World Lore, served at Deltacross)
+msgid "Drink Floaters"
+msgstr ""
+
+#. data/restaurants.json: drink_floaters.about (what the dish is)
+msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
+msgstr ""
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr ""
@@ -2555,6 +2652,28 @@ msgstr ""
 msgid "Eas’, gir’…eas’"
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Eat"
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Eat %d"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+msgid "Eat here"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+msgid "Eat here for energy now, or take a snack for the next fishing trip."
+msgstr ""
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Eat it during a trip: +%d energy."
+msgstr ""
+
 #: scripts/fight/modes/wake_trail.gd
 msgid "Eat the food"
 msgstr ""
@@ -2614,6 +2733,11 @@ msgstr ""
 #: scripts/sinoi_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Energy"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "Energy: %d of %d bars."
 msgstr ""
 
 #. data/achievements.json: eventful.name
@@ -2757,8 +2881,18 @@ msgstr ""
 msgid "Faster: less trouble."
 msgstr ""
 
+#: scripts/backpack/gear.gd
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "Feeds him %d times during a trip, %d energy each."
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
+msgstr ""
+
+#. data/restaurants.json: bread_beer.about (what the dish is)
+msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr ""
 
 #. data/achievements.json: festival_friend.name
@@ -2797,6 +2931,14 @@ msgstr ""
 msgid "Fihi"
 msgstr ""
 
+#. data/restaurants.json: grilled_fihi.about (what the dish is)
+msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+msgid "Fills his energy."
+msgstr ""
+
 #: scripts/game_over.gd
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
 msgstr ""
@@ -2819,6 +2961,14 @@ msgstr ""
 
 #: scripts/ui/controls_panel.gd
 msgid "Finger 2"
+msgstr ""
+
+#. data/restaurants.json: finger_cake.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake"
+msgstr ""
+
+#. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake Pack"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -2854,6 +3004,10 @@ msgstr ""
 
 #: scripts/map/weather.gd
 msgid "Fish bite as usual."
+msgstr ""
+
+#. data/restaurants.json: cadioca_fried_fish.about (what the dish is)
+msgid "Fish breaded in Domar Gyut and fried, eaten with Cadioca and Basi Pulp."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -2978,6 +3132,10 @@ msgstr ""
 
 #: scripts/fight/modes/depth_lane.gd
 msgid "Follow the lane"
+msgstr ""
+
+#. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
+msgid "Food Paste"
 msgstr ""
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
@@ -3151,6 +3309,14 @@ msgstr ""
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr ""
 
+#. data/restaurants.json: pickled_winga_eggs.about (what the dish is)
+msgid "Fresh Winga eggs pickled for a year with Wingarest's own seasonings."
+msgstr ""
+
+#. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
+msgid "Fried Fish Balls"
+msgstr ""
+
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "From %s, for %d days."
@@ -3253,6 +3419,10 @@ msgstr ""
 #. data/fish.json: dugoshi.region
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
+msgstr ""
+
+#. data/restaurants.json: food_paste.about (what the dish is)
+msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
@@ -3493,6 +3663,10 @@ msgstr ""
 msgid "Grill the Fish"
 msgstr ""
 
+#. data/restaurants.json: grilled_fihi.name (a dish from the World Lore, served at Freeish)
+msgid "Grilled Fihi with Rakuja Sauce"
+msgstr ""
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr ""
@@ -3521,6 +3695,14 @@ msgstr ""
 
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
+msgstr ""
+
+#. data/restaurants.json: gyut_wrap.about (what the dish is)
+msgid "Gyut berries and black honey in a wrap the size of a fist."
+msgstr ""
+
+#. data/restaurants.json: gyut_wrap.name (a dish from the World Lore, served at Freeish, Deltacross)
+msgid "Gyut Wrap"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -3604,6 +3786,10 @@ msgstr ""
 
 #: scripts/ui/difficulty_slider.gd
 msgid "Hard"
+msgstr ""
+
+#. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
+msgid "Hard Mud"
 msgstr ""
 
 #: scripts/map/weather.gd
@@ -3844,6 +4030,10 @@ msgstr ""
 msgid "Heading back to %s"
 msgstr ""
 
+#. data/restaurants.json: cocona_stew.name (a dish from the World Lore, served at Wingarest)
+msgid "Hearty Cocona Stew"
+msgstr ""
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr ""
@@ -3921,6 +4111,11 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "High contrast"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "His %s has %d of %d left."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -4085,6 +4280,7 @@ msgid "Import save"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "In %s."
 msgstr ""
@@ -4686,6 +4882,10 @@ msgstr ""
 msgid "Longing for Sun Hotel"
 msgstr ""
 
+#. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
+msgid "Lonllow Breadcake"
+msgstr ""
+
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr ""
@@ -4762,6 +4962,10 @@ msgstr ""
 #: scripts/land_test.gd
 #: scripts/road_test.gd
 msgid "Made it!"
+msgstr ""
+
+#. data/restaurants.json: sweetlake_water.about (what the dish is)
+msgid "Made up by a snake oil salesman to take rich people's money. It's water."
 msgstr ""
 
 #. data/fish.json: magatum.name
@@ -4866,6 +5070,14 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: My hands are shaking. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’han’s’shak’n’"
+msgstr ""
+
+#. data/restaurants.json: black_mead.about (what the dish is)
+msgid "Mead made from Black Honey."
+msgstr ""
+
+#. data/restaurants.json: blood_sausage.about (what the dish is)
+msgid "Meat and seasoning in Blood's wavy sausage."
 msgstr ""
 
 #. data/fish.json: medgarupa.name
@@ -5320,6 +5532,10 @@ msgstr ""
 msgid "No room in the backpack for it."
 msgstr ""
 
+#: scripts/map/food.gd
+msgid "No room in the backpack."
+msgstr ""
+
 #: scripts/ui/road_event_card.gd
 msgid "No room in the backpack: it waits in the hand."
 msgstr ""
@@ -5408,6 +5624,7 @@ msgstr ""
 msgid "Not caught yet."
 msgstr ""
 
+#: scripts/map/food.gd
 #: scripts/style_shop_screen.gd
 msgid "Not enough balls."
 msgstr ""
@@ -6005,6 +6222,10 @@ msgstr ""
 msgid "Picked: %s"
 msgstr ""
 
+#. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
+msgid "Pickled Winga Eggs"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr ""
@@ -6172,6 +6393,15 @@ msgstr ""
 msgid "*ptoo*"
 msgstr ""
 
+#. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
+msgid "Purplebread with Sandworm"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "Purse: %s"
+msgstr ""
+
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
 msgstr ""
@@ -6194,6 +6424,10 @@ msgstr ""
 
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
+msgstr ""
+
+#. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
+msgid "Quick Cake"
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -6241,6 +6475,10 @@ msgstr ""
 
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
+msgstr ""
+
+#. data/restaurants.json: boiling_ramen.about (what the dish is)
+msgid "Ramen cooked on the hottest geyser, with local seasonings, and meat, game or fish."
 msgstr ""
 
 #. data/gear.json: tackle_curiosity_lure.about
@@ -6348,6 +6586,15 @@ msgstr ""
 msgid "Reels"
 msgstr ""
 
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "Refill it for %s"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+msgid "Refilled."
+msgstr ""
+
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Region: %s"
@@ -6381,6 +6628,12 @@ msgstr ""
 #: scripts/inn_screen.gd
 #, c-format
 msgid "Rest until dusk: %s"
+msgstr ""
+
+#: scripts/play_map.gd
+#: scripts/ui/explainers.gd
+#: scripts/ui/restaurant_panel.gd
+msgid "Restaurant"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -6798,6 +7051,10 @@ msgstr ""
 msgid "Sanbi Bay and Midwater"
 msgstr ""
 
+#. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Sanbi Beer"
+msgstr ""
+
 #. data/styles.json: bluish.name (a look sold at a style shop)
 msgid "Sanbi Bluish"
 msgstr ""
@@ -6810,6 +7067,10 @@ msgstr ""
 #. data/fish.json: sanbi.region
 #. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
+msgstr ""
+
+#. data/restaurants.json: fried_fish_balls.about (what the dish is)
+msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr ""
 
 #. data/spots.json: boats.sanbi_boat.name
@@ -7212,6 +7473,15 @@ msgstr ""
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr ""
 
+#: scripts/map/market_counter.gd
+msgid "Sinoi eats his food, he doesn't sell it"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "Sinoi eats the %s: +%d energy."
+msgstr ""
+
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi eats the grilled %s."
@@ -7239,6 +7509,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi heads on to %s."
+msgstr ""
+
+#: scripts/map/food.gd
+msgid "Sinoi is already full of energy."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -7890,6 +8164,10 @@ msgstr ""
 msgid "Swap the sticks: %s"
 msgstr ""
 
+#. data/restaurants.json: purplebread_sandworm.about (what the dish is)
+msgid "Sweet and nutty: fruit and meat on a stick."
+msgstr ""
+
 #: scripts/shark_screen.gd
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
@@ -7905,6 +8183,7 @@ msgid "Sweetlake and Freeish Bay"
 msgstr ""
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr ""
 
@@ -7955,6 +8234,10 @@ msgstr ""
 
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+msgid "Take away"
 msgstr ""
 
 #: scripts/embassy_screen.gd
@@ -8058,6 +8341,10 @@ msgstr ""
 msgid "Tarukapa"
 msgstr ""
 
+#. data/restaurants.json: quick_cake.about (what the dish is)
+msgid "Tastes amazing, but passes through you incredibly quick."
+msgstr ""
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr ""
@@ -8118,6 +8405,11 @@ msgstr ""
 #: scripts/ui/craft_panel.gd
 #, c-format
 msgid "The %s didn't come out: what went into it is lost."
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr ""
 
 #. data/fight_modes.json: harpoon_swing.hint
@@ -8460,6 +8752,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr ""
 
 #. data/crafting.json: rakuja_gel.what (what it does)
@@ -9405,6 +9701,14 @@ msgstr ""
 msgid "Won %d, lost %d"
 msgstr ""
 
+#. data/restaurants.json: honey_aged_cheese.about (what the dish is)
+msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
+msgstr ""
+
+#. data/restaurants.json: wooly_filet.name (a dish from the World Lore, served at Forway)
+msgid "Wooly Filet Mignon"
+msgstr ""
+
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "Word from %s"
@@ -9446,6 +9750,10 @@ msgstr ""
 
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
+msgstr ""
+
+#. data/restaurants.json: wooly_filet.about (what the dish is)
+msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."
 msgstr ""
 
 #: scripts/fight/modes/tap_tempo.gd

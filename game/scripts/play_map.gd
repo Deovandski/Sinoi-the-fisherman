@@ -965,8 +965,22 @@ func _build_places() -> void:
 	stop.add_theme_constant_override("separation", 3)
 	var home := Inn.at_home(SaveManager.data)
 	stop.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
+	# A restaurant (issue #712): the town's own dishes from the World Lore.
+	if Food.has_restaurant(_selected) and _selected == str(SaveManager.data.get("location", "")):
+		stop.add_child(_place_button("eat", tr("Restaurant"), tr("Eat"), _open_restaurant))
 	stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
 	_box.add_child(stop)
+
+
+## The town's restaurant over the map (issue #712). Closing it shows his
+## energy, purse and backpack as the meal left them.
+func _open_restaurant() -> void:
+	var r := RestaurantPanel.open(self, _selected)
+	r.closed.connect(func():
+		_refresh_status()
+		_refresh_pack_count()
+		_build_popup()
+		_place_popup.call_deferred())
 
 
 ## The craft bench over the map (issue #351). Closing it shows his energy

@@ -84,6 +84,10 @@ msgstr "煮えたぎる湖"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "誰かが水に落としたブーツ。漁師は捨てる。"
 
+#. data/restaurants.json: hard_mud.about (what the dish is)
+msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
+msgstr "もろくて脂っこいおやつ。ピスタチオとシナモンの香り：ガンデューのをサンビ風にしたもの。"
+
 #. data/styles.json: leather_journal.about (a look sold at a style shop)
 msgid "A brown leather cover, worn soft."
 msgstr "使い込んでやわらかくなった茶色い革の表紙。"
@@ -112,6 +116,10 @@ msgstr "深海で網を張る魚。回る網に針を通し、ルアーを下ろ
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "獲物を気絶させる深海のニベ。うなりを耐え、方向感覚が揺らぐ中でその深さを保ち、そして巻き上げろ。"
+
+#. data/restaurants.json: finger_cake.about (what the dish is)
+msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
+msgstr "こぶし大のずっしりしたケーキ。誰かが歯車に指を挟まれてなくしたのがきっかけ。冒険にぴったり。"
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -245,6 +253,10 @@ msgstr "のんびりした池の魚。ふらふら漂って、すぐあきらめ
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "跳ねる山のマス。跳んで滑空するのに合わせ、流れに乗って上下しろ。"
 
+#. data/restaurants.json: finger_cake_pack.about (what the dish is)
+msgid "A leather package of six Finger Cakes. Waterfall refills it."
+msgstr "フィンガーケーキ6個入りの革の包み。ウォーターフォールで詰め直せる。"
+
 msgid "A legend or a Hash fish at night"
 msgstr "夜の伝説の魚かハッシュの魚"
 
@@ -355,6 +367,10 @@ msgstr "星空の下、甲板での一夜。"
 
 msgid "A night on the road under the stars."
 msgstr "星空の下、道中の一夜。"
+
+#. data/restaurants.json: lonllow_breadcake.about (what the dish is)
+msgid "A not-too-sweet breadcake the size of two fists."
+msgstr "甘すぎないパンケーキ。こぶし2つ分の大きさ。"
 
 #. data/junk.json: junk_iron_ring.lore (a line about it)
 msgid "A plain iron ring someone lost to the water."
@@ -534,6 +550,10 @@ msgstr "前触れでタップしても何も起きない。"
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "前触れでタップすると魚が驚く：食いつきが%s秒遅れる。"
+
+#. data/restaurants.json: basi_pulp.about (what the dish is)
+msgid "A thick, filling paste, earthy and slightly bitter."
+msgstr "どろっとして腹持ちのいいペースト。土の香りで少し苦い。"
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -914,6 +934,10 @@ msgstr "バッドウォーターはハッシュの生き物が死ぬ場所。サ
 msgid "Bag %d/%d"
 msgstr "バッグ %d/%d"
 
+#. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
+msgid "Bagarisa Nose with Cheese"
+msgstr "バガリサの鼻のチーズ添え"
+
 #. data/fish.json: bagnazu.name
 msgid "Bagnazu"
 msgstr "バグナズ"
@@ -930,6 +954,10 @@ msgstr "バヒュム"
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "針にエサ：あと %d 回のアタリ。"
+
+#. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
+msgid "Baked Crocus with Tastyleaf"
+msgstr "クロッカスのテイスティリーフ焼き"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
@@ -960,6 +988,10 @@ msgstr "クルロと10回物々交換する。"
 
 msgid "Bartering"
 msgstr "値切り"
+
+#. data/restaurants.json: basi_pulp.name (a dish from the World Lore, served at Freeish, Ganyrami)
+msgid "Basi Pulp"
+msgstr "バシのペースト"
 
 msgid "Battery saver"
 msgstr "バッテリー節約"
@@ -1018,6 +1050,17 @@ msgstr "で’か’い’ま’ち’、た’か’い’ね’だ’ん’"
 msgid "Bite!"
 msgstr "ヒット！"
 
+msgid "Bites left"
+msgstr "残り"
+
+#. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
+msgid "Black Honey Aged Wooly Cheese"
+msgstr "黒蜜熟成ウーリーチーズ"
+
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+msgid "Black Mead"
+msgstr "黒蜜酒"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "ブラック・ミード・イン"
@@ -1040,6 +1083,10 @@ msgstr "ブラッド湖群とスイートレイク"
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "ブラッド湖群とトレリデメ海"
 
+#. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
+msgid "Blood Sausage"
+msgstr "ブラッドのソーセージ"
+
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "青い毛布"
@@ -1050,6 +1097,10 @@ msgstr "青写真の地図"
 
 msgid "Boat paint"
 msgstr "船の塗装"
+
+#. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
+msgid "Boiling Ramen"
+msgstr "沸騰ラーメン"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -1117,6 +1168,10 @@ msgstr "ロープを編め"
 #. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
 msgid "Braided Rope"
 msgstr "編んだロープ"
+
+#. data/restaurants.json: bread_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Bread Beer"
+msgstr "パンビール"
 
 msgid "Break"
 msgstr "切れた"
@@ -1195,6 +1250,10 @@ msgstr "たき火のそばで"
 msgid "By the fire."
 msgstr "たき火のそばで。"
 
+#. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
+msgid "Cadioca with Fried Fish"
+msgstr "カジオカと揚げ魚"
+
 msgid "Calendar"
 msgstr "カレンダー"
 
@@ -1224,6 +1283,10 @@ msgstr "帆布のリュック"
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Can't hold on... any more... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Can’hol’on’… ’nymore…"
 msgstr "もう’持’たね…"
+
+#. data/restaurants.json: sanbi_beer.about (what the dish is)
+msgid "Carbey beer with a little fish oil. Supposedly very aphrodisiac."
+msgstr "カーベイのビールに魚油を少し。とても精がつくらしい。"
 
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
@@ -1385,6 +1448,10 @@ msgstr "*かみかみ* …噛’む’もん’ね’ぇ’"
 msgid "*chew* …roa’s’long’"
 msgstr "*ガジガジ* …み’ち’な’げ’え’"
 
+#. data/restaurants.json: bagarisa_nose.about (what the dish is)
+msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
+msgstr "かみごたえがあるけど、おいしい。肉を余さず使うために狩人が考えた。"
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr "子どものエグア"
@@ -1448,6 +1515,10 @@ msgstr "海岸"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "ココナの殻"
+
+#. data/restaurants.json: cocona_stew.about (what the dish is)
+msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
+msgstr "ココナ、根菜、直火焼きの肉：トレリデメのシチュー。"
 
 #. data/achievements.json: cold_hands.name
 msgid "Cold Hands"
@@ -1514,6 +1585,10 @@ msgstr "コーラルスパイラル"
 msgid "Cork float"
 msgstr "コルクの浮き"
 
+#, c-format
+msgid "Costs %s"
+msgstr "値段 %s"
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*cough* …ca’in’"
 msgstr "*せき* …な’げ’る’"
@@ -1575,6 +1650,10 @@ msgstr "渇望"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "葦の中のクロッカス"
+
+#. data/restaurants.json: baked_crocus.about (what the dish is)
+msgid "Crocus meat with Tastyleaf seasoning."
+msgstr "テイスティリーフで味付けしたクロッカスの肉。"
 
 #. data/achievements.json: sea_legs.about
 msgid "Cross the sea on a boat."
@@ -1693,6 +1772,11 @@ msgstr[0] "あと %d 日。"
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "残り体力 %d 本"
+
+#, c-format
+msgid "+%d energy bar."
+msgid_plural "+%d energy bars."
+msgstr[0] "体力 +%d 本。"
 
 #, c-format
 msgid "%d energy bars after a night's sleep (+%d a point)."
@@ -2086,6 +2170,14 @@ msgstr "流木"
 msgid "Driftwood frame"
 msgstr "流木の枠"
 
+#. data/restaurants.json: drink_floaters.name (a dish from the World Lore, served at Deltacross)
+msgid "Drink Floaters"
+msgstr "流しドリンク"
+
+#. data/restaurants.json: drink_floaters.about (what the dish is)
+msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
+msgstr "ココナの殻に入った飲み物。飲み終えたら殻を川に流そう。"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "街の飲み物はこれに入って出てくる。飲み終わったら、下流へ流してしまう。"
@@ -2170,6 +2262,23 @@ msgstr "やさしい"
 msgid "Eas’, gir’…eas’"
 msgstr "ど’う’ど’う’…ど’う’ど’う’"
 
+msgid "Eat"
+msgstr "食べる"
+
+#, c-format
+msgid "Eat %d"
+msgstr "食べる %d"
+
+msgid "Eat here"
+msgstr "ここで食べる"
+
+msgid "Eat here for energy now, or take a snack for the next fishing trip."
+msgstr "ここで食べてすぐに体力を戻すか、次の釣りに軽食を持っていこう。"
+
+#, c-format
+msgid "Eat it during a trip: +%d energy."
+msgstr "釣りの途中で食べる：体力 +%d。"
+
 msgid "Eat the food"
 msgstr "エサを食べよう"
 
@@ -2219,6 +2328,10 @@ msgstr "エンドレスフォグ"
 
 msgid "Energy"
 msgstr "体力"
+
+#, c-format
+msgid "Energy: %d of %d bars."
+msgstr "体力：%d / %d 本。"
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2343,9 +2456,17 @@ msgstr "もっと速く！"
 msgid "Faster: less trouble."
 msgstr "速い：トラブルが少ない。"
 
+#, c-format
+msgid "Feeds him %d times during a trip, %d energy each."
+msgstr "釣りの途中で %d 回食べられる。1回ごとに体力 %d。"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
 msgstr "や’め’と’け’"
+
+#. data/restaurants.json: bread_beer.about (what the dish is)
+msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
+msgstr "本当に古くなったパンから造る。安くて、味のばらつきがすごい。"
 
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
@@ -2376,6 +2497,13 @@ msgstr "戦いが楽に"
 msgid "Fihi"
 msgstr "フィヒ"
 
+#. data/restaurants.json: grilled_fihi.about (what the dish is)
+msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
+msgstr "フィヒを焼き、ラクジャの汁に2時間漬けてから煮込んだもの。"
+
+msgid "Fills his energy."
+msgstr "体力が満タンになる。"
+
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
 msgstr "この先どうなるかは #HusbandOutWorld のウェブサイトで。それとも、もう一度遊ぶ？"
 
@@ -2394,6 +2522,14 @@ msgstr "指 1"
 
 msgid "Finger 2"
 msgstr "指 2"
+
+#. data/restaurants.json: finger_cake.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake"
+msgstr "フィンガーケーキ"
+
+#. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake Pack"
+msgstr "フィンガーケーキの包み"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -2424,6 +2560,10 @@ msgstr "魚"
 
 msgid "Fish bite as usual."
 msgstr "魚はいつも通りかかる。"
+
+#. data/restaurants.json: cadioca_fried_fish.about (what the dish is)
+msgid "Fish breaded in Domar Gyut and fried, eaten with Cadioca and Basi Pulp."
+msgstr "ドマーのギュット粉で衣をつけて揚げた魚。カジオカとバシのペーストと一緒に。"
 
 msgid "Fish found | still to find, at every place. A fish that lives in two places counts at both."
 msgstr "各地の、見つけた魚 | まだの魚。2か所にすむ魚は両方で数えます。"
@@ -2531,6 +2671,10 @@ msgstr "ボールを追って"
 
 msgid "Follow the lane"
 msgstr "レーンを追って"
+
+#. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
+msgid "Food Paste"
+msgstr "携帯ペースト"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -2678,6 +2822,14 @@ msgstr "フリーイッシュの緑"
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "新しい足跡が道を横切っている。何か大きなものがここを通った。"
 
+#. data/restaurants.json: pickled_winga_eggs.about (what the dish is)
+msgid "Fresh Winga eggs pickled for a year with Wingarest's own seasonings."
+msgstr "新鮮なウィンガの卵を、ウィンガレスト独自の調味料で1年漬けたもの。"
+
+#. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
+msgid "Fried Fish Balls"
+msgstr "魚団子の揚げ物"
+
 #, c-format
 msgid "From %s, for %d days."
 msgstr "%s から %d 日間。"
@@ -2770,6 +2922,10 @@ msgstr "ガニラミ湾"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "ガニラミ湾とミッドウォーター"
+
+#. data/restaurants.json: food_paste.about (what the dish is)
+msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
+msgstr "ガニラミが考えて、今もいちばんうまい：安く遠くまで旅できる。"
 
 msgid "Generous timing"
 msgstr "判定を甘く"
@@ -2981,6 +3137,10 @@ msgstr "%sを焼く"
 msgid "Grill the Fish"
 msgstr "魚を焼け"
 
+#. data/restaurants.json: grilled_fihi.name (a dish from the World Lore, served at Freeish)
+msgid "Grilled Fihi with Rakuja Sauce"
+msgstr "フィヒの網焼き ラクジャソース"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "サンゴをすりつぶせ"
@@ -3005,6 +3165,14 @@ msgstr "*グルル*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "釣りをする衛兵"
+
+#. data/restaurants.json: gyut_wrap.about (what the dish is)
+msgid "Gyut berries and black honey in a wrap the size of a fist."
+msgstr "ギュットの実と黒蜜を、こぶし大の生地で巻いたもの。"
+
+#. data/restaurants.json: gyut_wrap.name (a dish from the World Lore, served at Freeish, Deltacross)
+msgid "Gyut Wrap"
+msgstr "ギュットのラップ"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "G’on’—bi’e’"
@@ -3082,6 +3250,10 @@ msgstr "港の赤の塗装"
 
 msgid "Hard"
 msgstr "むずかしい"
+
+#. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
+msgid "Hard Mud"
+msgstr "ハードマッド"
 
 msgid "Harder fights."
 msgstr "戦いが難しくなる。"
@@ -3294,6 +3466,10 @@ msgstr "先手"
 msgid "Heading back to %s"
 msgstr "%sへ引き返し中"
 
+#. data/restaurants.json: cocona_stew.name (a dish from the World Lore, served at Wingarest)
+msgid "Hearty Cocona Stew"
+msgstr "ココナのごちそうシチュー"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "重い"
@@ -3367,6 +3543,10 @@ msgstr "高"
 
 msgid "High contrast"
 msgstr "ハイコントラスト"
+
+#, c-format
+msgid "His %s has %d of %d left."
+msgstr "%s：残り %d / %d。"
 
 msgid "His Egua carries him for free."
 msgstr "彼のエグアがただで運んでくれる。"
@@ -4005,6 +4185,10 @@ msgstr "長旅"
 msgid "Longing for Sun Hotel"
 msgstr "ロンギング・フォー・サン・ホテル"
 
+#. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
+msgid "Lonllow Breadcake"
+msgstr "ロンロウのパンケーキ"
+
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "ロンロウ・ブレッドケーキ・イン"
@@ -4071,6 +4255,10 @@ msgstr "やり遂げた"
 
 msgid "Made it!"
 msgstr "やった！"
+
+#. data/restaurants.json: sweetlake_water.about (what the dish is)
+msgid "Made up by a snake oil salesman to take rich people's money. It's water."
+msgstr "金持ちから金を巻き上げるために、いかさま商人がでっち上げた。ただの水。"
 
 #. data/fish.json: magatum.name
 msgid "Magatum"
@@ -4152,6 +4340,14 @@ msgstr "あ’し’が’…"
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: My hands are shaking. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’han’s’shak’n’"
 msgstr "て’が’ふ’る’え’る’"
+
+#. data/restaurants.json: black_mead.about (what the dish is)
+msgid "Mead made from Black Honey."
+msgstr "黒蜜で造った蜂蜜酒。"
+
+#. data/restaurants.json: blood_sausage.about (what the dish is)
+msgid "Meat and seasoning in Blood's wavy sausage."
+msgstr "ブラッド名物の波形ソーセージに、肉と香辛料。"
 
 #. data/fish.json: medgarupa.name
 msgid "Medgarupa"
@@ -4526,6 +4722,9 @@ msgstr "そのタブには空きがない"
 
 msgid "No room in the backpack for it."
 msgstr "バックパックに入る場所がない。"
+
+msgid "No room in the backpack."
+msgstr "リュックに空きがない。"
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "バックパックに空きがない：手に持っておく。"
@@ -5096,6 +5295,10 @@ msgstr "持ち上げる"
 msgid "Picked: %s"
 msgstr "選択：%s"
 
+#. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
+msgid "Pickled Winga Eggs"
+msgstr "ウィンガの卵の酢漬け"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "砂が角に入ったピンクのサンゴのキー。島々から。"
@@ -5243,6 +5446,14 @@ msgstr "プタイナ"
 msgid "*ptoo*"
 msgstr "*ペッ*"
 
+#. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
+msgid "Purplebread with Sandworm"
+msgstr "パープルブレッドとサンドワーム"
+
+#, c-format
+msgid "Purse: %s"
+msgstr "財布：%s"
+
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
 msgstr "突っ切る！"
@@ -5264,6 +5475,10 @@ msgstr "品質"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "上物ウキ"
+
+#. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
+msgid "Quick Cake"
+msgstr "クイックケーキ"
 
 msgid "Quick hook!"
 msgstr "早アワセ！"
@@ -5305,6 +5520,10 @@ msgstr "リールにラクジャのジェル：この釣りが終わるまで、
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
 msgstr "ラクジャのつる"
+
+#. data/restaurants.json: boiling_ramen.about (what the dish is)
+msgid "Ramen cooked on the hottest geyser, with local seasonings, and meat, game or fish."
+msgstr "いちばん熱い間欠泉で煮たラーメン。地元の調味料と、肉か獣肉か魚を入れて。"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -5403,6 +5622,13 @@ msgid "Reels"
 msgstr "リール"
 
 #, c-format
+msgid "Refill it for %s"
+msgstr "%s で詰め直す"
+
+msgid "Refilled."
+msgstr "詰め直した。"
+
+#, c-format
 msgid "Region: %s"
 msgstr "地域：%s"
 
@@ -5427,6 +5653,9 @@ msgstr "夕暮れまで休む"
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "夕暮れまで休む：%s"
+
+msgid "Restaurant"
+msgstr "食堂"
 
 msgid "Restore my save"
 msgstr "自分のセーブに戻す"
@@ -5778,6 +6007,10 @@ msgstr "サンビ湾"
 msgid "Sanbi Bay and Midwater"
 msgstr "サンビ湾とミッドウォーター"
 
+#. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Sanbi Beer"
+msgstr "サンビビール"
+
 #. data/styles.json: bluish.name (a look sold at a style shop)
 msgid "Sanbi Bluish"
 msgstr "サンビの青"
@@ -5791,6 +6024,10 @@ msgstr "サンビの波止場"
 #. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "サンビ造船所"
+
+#. data/restaurants.json: fried_fish_balls.about (what the dish is)
+msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
+msgstr "サンビの魚を干して挽き、ドマーの粉を混ぜて揚げたもの：木の串に10個。"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -6136,6 +6373,13 @@ msgstr "シノイは毎朝ひとりでスティーンを1束噛む。ないと�
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "シノイが駆け抜ける。左右にスワイプしてレーンを変えて邪魔なものをよけ、上で丸太を跳ぶ。泡を取るとスピードアップ。"
 
+msgid "Sinoi eats his food, he doesn't sell it"
+msgstr "シノイは食べ物を食べる。売りはしない"
+
+#, c-format
+msgid "Sinoi eats the %s: +%d energy."
+msgstr "シノイは%sを食べた：体力 +%d。"
+
 #, c-format
 msgid "Sinoi eats the grilled %s."
 msgstr "シノイは焼いた%sを食べた。"
@@ -6157,6 +6401,9 @@ msgstr "シノイの手持ちが少なすぎて貸せない。"
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "シノイは%sへ向かう。"
+
+msgid "Sinoi is already full of energy."
+msgstr "シノイの体力はもう満タン。"
 
 #, c-format
 msgid "Sinoi is back in %s."
@@ -6707,6 +6954,10 @@ msgstr "沼、水路"
 msgid "Swap the sticks: %s"
 msgstr "スティックを入れ替え：%s"
 
+#. data/restaurants.json: purplebread_sandworm.about (what the dish is)
+msgid "Sweet and nutty: fruit and meat on a stick."
+msgstr "甘くてナッツの風味：果物と肉の串。"
+
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "「かわいい娘さんだな。石みたいにぐっすり寝てる。%s までに全部払え。でなきゃ次は連れて行く」"
@@ -6721,6 +6972,7 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "スイートレイクとフリーイッシュ湾"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "スイートレイクのボトルウォーター"
 
@@ -6762,6 +7014,9 @@ msgstr "仕立屋の店"
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "タイニャム"
+
+msgid "Take away"
+msgstr "持ち帰り"
 
 #, c-format
 msgid "Take out %s"
@@ -6849,6 +7104,10 @@ msgstr "ビートに合わせてタップ"
 msgid "Tarukapa"
 msgstr "タルカパ"
 
+#. data/restaurants.json: quick_cake.about (what the dish is)
+msgid "Tastes amazing, but passes through you incredibly quick."
+msgstr "すごくおいしいけど、信じられない速さで体を通り抜ける。"
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "テイスティリーフ"
@@ -6898,6 +7157,10 @@ msgstr "%sは真っ黒に焦げた。"
 #, c-format
 msgid "The %s didn't come out: what went into it is lost."
 msgstr "うまくいかなかった（%s）：使った材料はなくなった。"
+
+#, c-format
+msgid "The %s goes in his backpack, for the next fishing trip."
+msgstr "%sをリュックに入れた。次の釣りのために。"
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
@@ -7194,6 +7457,9 @@ msgstr "夜の連れ去り、そしてゲームオーバー"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "タイムキーパーは半タイムハンクで時を告げる。釣りをしたりアタリを待ったりすると進む：モナロウからは夜で、ハッシュの魚のような手ごわい魚が釣れて、高く売れる。時計をタップすると詳しく見られる。"
+
+msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
+msgstr "この町の料理。世界設定から。ここで食べればすぐ体力が戻り、持ち帰りの軽食は次の釣りの途中で食べる。"
 
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
@@ -8005,6 +8271,14 @@ msgstr "勝 %d 負 %d 連続 %d Lv %.1f"
 msgid "Won %d, lost %d"
 msgstr "%d 勝 %d 敗"
 
+#. data/restaurants.json: honey_aged_cheese.about (what the dish is)
+msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
+msgstr "スイートレイクの黒蜜の蔵で約3か月寝かせたウーリーチーズ。"
+
+#. data/restaurants.json: wooly_filet.name (a dish from the World Lore, served at Forway)
+msgid "Wooly Filet Mignon"
+msgstr "ウーリーのフィレミニョン"
+
 #, c-format
 msgid "Word from %s"
 msgstr "%s からの知らせ"
@@ -8040,6 +8314,10 @@ msgstr "編みのリュック"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "ウォゼンがシノイの野営地を取り囲み、バックパックの魚をくんくん嗅いでいる。"
+
+#. data/restaurants.json: wooly_filet.about (what the dish is)
+msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."
+msgstr "燻製バガリサのベーコン巻き：最も高い料理のひとつ。"
 
 msgid "Wrong"
 msgstr "違う"

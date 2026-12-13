@@ -407,6 +407,60 @@ def build_gear():
     save(scaled(sheet, 4), os.path.join(DOCS, "gear.png"))
 
 
+
+# --- Take-away food (issue #712) ---------------------------------------------------------
+# A few 16 px pictures by kind (restaurants.json 'icon'): each dish says which it looks like.
+
+def food_icon(kind):
+    img = new(16, 16)
+    if kind == "skewer":        # balls or fruit and meat on a stick
+        line(img, 2, 13, 13, 2, "wood")
+        for k, c in enumerate(("orange", "rust", "orange", "rust")):
+            disc(img, 5 + 2 * k, 10 - 2 * k, 1.6, c)
+    elif kind == "bar":         # Hard Mud: a brittle slab
+        rect(img, 3, 6, 12, 10, "rust")
+        rect(img, 3, 6, 12, 6, "tan")
+        put(img, 6, 8, "wood_dk"); put(img, 10, 9, "wood_dk")
+    elif kind == "wrap":
+        poly(img, [(3, 11), (8, 3), (13, 11)], "tan")
+        put(img, 8, 7, "purple"); put(img, 7, 9, "purple"); put(img, 9, 9, "red")
+    elif kind == "tin":         # Ganyrami's food paste
+        rect(img, 4, 5, 11, 12, "grey")
+        rect(img, 4, 5, 11, 6, "grey_lt")
+        rect(img, 5, 8, 10, 10, "green")
+    elif kind == "sausage":
+        for x in range(3, 13):
+            put(img, x, 8 + (1 if x % 4 < 2 else 0), "red")
+            put(img, x, 9 + (1 if x % 4 < 2 else 0), "red_dk")
+    elif kind == "bread":       # Lonllow breadcake
+        ellipse(img, 8, 9, 5, 3.5, "tan")
+        ellipse(img, 8, 8, 4, 2, "orange")
+    elif kind == "cake":        # a Finger Cake: yellow with red dots
+        rect(img, 4, 5, 11, 11, "yellow")
+        for x, y in ((6, 7), (9, 8), (7, 10)):
+            put(img, x, y, "red")
+    elif kind == "pack":        # the leather package of six
+        rect(img, 2, 5, 13, 12, "rust")
+        rect(img, 2, 5, 13, 6, "wood_dk")
+        for x in (4, 7, 10):
+            rect(img, x, 8, x + 1, 10, "yellow")
+    elif kind == "jar":         # pickled Winga eggs
+        rect(img, 5, 4, 10, 12, "cyan")
+        rect(img, 5, 3, 10, 4, "wood")
+        for y in (6, 9):
+            ellipse(img, 7.5, y, 1.6, 1.2, "white")
+    return outline(img, "ink")
+
+
+FOOD_ICONS = ["skewer", "bar", "wrap", "tin", "sausage", "bread", "cake", "pack", "jar"]
+
+
+def build_food():
+    out = os.path.join(OUT, "food")
+    for kind in FOOD_ICONS:
+        save(food_icon(kind), os.path.join(out, "food_%s_icon16.png" % kind))
+
+
 # --- Sinoi ------------------------------------------------------------------------------
 # A 48 x 48 frame, feet at the bottom centre-left (x 20, y 46), facing right
 # (towards the water). Body about 16 x 32, as in Stardew. The rod is its own
@@ -3588,6 +3642,7 @@ def main():
     build_dev_pier()
     build_bobber()
     build_gear()
+    build_food()
     build_buttons()
     fish = build_fish()
     build_land_markers()

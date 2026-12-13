@@ -84,6 +84,10 @@ msgstr "Tasik yang mendidih"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "Kasut but yang hilang di dalam air. Nelayan membuangnya."
 
+#. data/restaurants.json: hard_mud.about (what the dish is)
+msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
+msgstr "Snek rapuh berlemak dengan sedikit rasa pistachio dan kayu manis: versi Sanbi bagi snek Gandew."
+
 #. data/styles.json: leather_journal.about (a look sold at a style shop)
 msgid "A brown leather cover, worn soft."
 msgstr "Kulit buku kulit coklat, lembut kerana dipakai."
@@ -112,6 +116,10 @@ msgstr "Penganyam jaring laut dalam. Kailkan ia melalui jaringnya yang berpusing
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "Ikan gelama laut dalam yang memengsankan mangsanya. Tahan dengungnya, kekal pada kedalamannya ketika deria arah anda berpusing, kemudian gulung ia masuk."
+
+#. data/restaurants.json: finger_cake.about (what the dish is)
+msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
+msgstr "Kek padat sebesar penumbuk, dicipta selepas seseorang kehilangan jari dalam gear. Sesuai untuk pengembaraan."
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -245,6 +253,10 @@ msgstr "Ikan kolam yang malas. Ia hanyut dan cepat mengalah."
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "Ikan trout gunung yang melompat. Naik turun bersamanya di arus semasa ia melompat dan meluncur."
 
+#. data/restaurants.json: finger_cake_pack.about (what the dish is)
+msgid "A leather package of six Finger Cakes. Waterfall refills it."
+msgstr "Bungkusan kulit berisi enam Finger Cake. Waterfall mengisinya semula."
+
 msgid "A legend or a Hash fish at night"
 msgstr "Legenda atau ikan Hash waktu malam"
 
@@ -355,6 +367,10 @@ msgstr "Semalam di geladak di bawah bintang."
 
 msgid "A night on the road under the stars."
 msgstr "Semalam di jalan di bawah bintang."
+
+#. data/restaurants.json: lonllow_breadcake.about (what the dish is)
+msgid "A not-too-sweet breadcake the size of two fists."
+msgstr "Kek roti yang tidak terlalu manis, sebesar dua penumbuk."
 
 #. data/junk.json: junk_iron_ring.lore (a line about it)
 msgid "A plain iron ring someone lost to the water."
@@ -534,6 +550,10 @@ msgstr "Ketukan semasa ikan mencuit tidak berbuat apa-apa."
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "Ketukan semasa ikan mencuit menakutkan ikan: gigitan datang %s s lebih lambat."
+
+#. data/restaurants.json: basi_pulp.about (what the dish is)
+msgid "A thick, filling paste, earthy and slightly bitter."
+msgstr "Pes pekat yang mengenyangkan, rasa tanah dan sedikit pahit."
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -914,6 +934,10 @@ msgstr "Badwater ialah tempat makhluk Hash mati. Samiena memakannya dan tak jatu
 msgid "Bag %d/%d"
 msgstr "Beg %d/%d"
 
+#. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
+msgid "Bagarisa Nose with Cheese"
+msgstr "Hidung Bagarisa dengan Keju"
+
 #. data/fish.json: bagnazu.name
 msgid "Bagnazu"
 msgstr "Bagnazu"
@@ -930,6 +954,10 @@ msgstr "Bahyum"
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "Umpan pada mata kail: tinggal %d gigitan."
+
+#. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
+msgid "Baked Crocus with Tastyleaf"
+msgstr "Crocus Bakar dengan Tastyleaf"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
@@ -960,6 +988,10 @@ msgstr "Barter dengan Cruro 10 kali."
 
 msgid "Bartering"
 msgstr "Tawar-menawar"
+
+#. data/restaurants.json: basi_pulp.name (a dish from the World Lore, served at Freeish, Ganyrami)
+msgid "Basi Pulp"
+msgstr "Bubur Basi"
 
 msgid "Battery saver"
 msgstr "Penjimat bateri"
@@ -1018,6 +1050,17 @@ msgstr "Ban’dar’be’sar’, har’ga’be’sar’"
 msgid "Bite!"
 msgstr "Makan umpan!"
 
+msgid "Bites left"
+msgstr "Gigitan tinggal"
+
+#. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
+msgid "Black Honey Aged Wooly Cheese"
+msgstr "Keju Wooly Diperam dalam Madu Hitam"
+
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+msgid "Black Mead"
+msgstr "Mead Hitam"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "Black Mead Inn"
@@ -1040,6 +1083,10 @@ msgstr "Blood Lakes dan Sweetlake"
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "Blood Lakes dan Tolerideme Sea"
 
+#. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
+msgid "Blood Sausage"
+msgstr "Sosej Blood"
+
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "Selimut biru"
@@ -1050,6 +1097,10 @@ msgstr "Peta pelan biru"
 
 msgid "Boat paint"
 msgstr "Cat bot"
+
+#. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
+msgid "Boiling Ramen"
+msgstr "Ramen Mendidih"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -1117,6 +1168,10 @@ msgstr "Anyam Tali"
 #. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
 msgid "Braided Rope"
 msgstr "Tali Anyaman"
+
+#. data/restaurants.json: bread_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Bread Beer"
+msgstr "Bir Roti"
 
 msgid "Break"
 msgstr "Putus"
@@ -1195,6 +1250,10 @@ msgstr "Di tepi api"
 msgid "By the fire."
 msgstr "Di tepi api."
 
+#. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
+msgid "Cadioca with Fried Fish"
+msgstr "Cadioca dengan Ikan Goreng"
+
 msgid "Calendar"
 msgstr "Kalendar"
 
@@ -1224,6 +1283,10 @@ msgstr "Beg galas kanvas"
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Can't hold on... any more... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Can’hol’on’… ’nymore…"
 msgstr "Tak’tahan’… lagi…"
+
+#. data/restaurants.json: sanbi_beer.about (what the dish is)
+msgid "Carbey beer with a little fish oil. Supposedly very aphrodisiac."
+msgstr "Bir Carbey dengan sedikit minyak ikan. Katanya sangat afrodisiak."
 
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
@@ -1385,6 +1448,10 @@ msgstr "*kunyah* …tak’de’a’pa’nak’kun’yah’"
 msgid "*chew* …roa’s’long’"
 msgstr "*kunyah* …ja’lan’ja’uh’"
 
+#. data/restaurants.json: bagarisa_nose.about (what the dish is)
+msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
+msgstr "Liat, tapi sedap. Pemburu menciptanya supaya setiap cebisan daging digunakan."
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr "Egua anak"
@@ -1448,6 +1515,10 @@ msgstr "Pantai"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "Kulit Cocona"
+
+#. data/restaurants.json: cocona_stew.about (what the dish is)
+msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
+msgstr "Cocona, akar dan daging panggang api: rebusan Tolerideme."
 
 #. data/achievements.json: cold_hands.name
 msgid "Cold Hands"
@@ -1514,6 +1585,10 @@ msgstr "Lingkaran Karang"
 msgid "Cork float"
 msgstr "Pelampung gabus"
 
+#, c-format
+msgid "Costs %s"
+msgstr "Harga %s"
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*cough* …ca’in’"
 msgstr "*batuk* …lem’par’"
@@ -1575,6 +1650,10 @@ msgstr "Ketagih"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "Crocus dalam rumput air"
+
+#. data/restaurants.json: baked_crocus.about (what the dish is)
+msgid "Crocus meat with Tastyleaf seasoning."
+msgstr "Daging Crocus berperisa Tastyleaf."
 
 #. data/achievements.json: sea_legs.about
 msgid "Cross the sea on a boat."
@@ -1693,6 +1772,11 @@ msgstr[0] "Lagi %d hari."
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "Tinggal %d bar tenaga"
+
+#, c-format
+msgid "+%d energy bar."
+msgid_plural "+%d energy bars."
+msgstr[0] "+%d bar tenaga."
 
 #, c-format
 msgid "%d energy bars after a night's sleep (+%d a point)."
@@ -2086,6 +2170,14 @@ msgstr "Kayu hanyut"
 msgid "Driftwood frame"
 msgstr "Bingkai kayu hanyut"
 
+#. data/restaurants.json: drink_floaters.name (a dish from the World Lore, served at Deltacross)
+msgid "Drink Floaters"
+msgstr "Minuman Terapung"
+
+#. data/restaurants.json: drink_floaters.about (what the dish is)
+msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
+msgstr "Minuman dalam tempurung Cocona; bila habis, biarkan tempurung hanyut ke hilir."
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "Minuman di bandar datang dalam benda ini; bila habis, biarkan ia hanyut ke hilir."
@@ -2170,6 +2262,23 @@ msgstr "Mudah"
 msgid "Eas’, gir’…eas’"
 msgstr "Sa’bar’, sa’yang’…sa’bar’"
 
+msgid "Eat"
+msgstr "Makan"
+
+#, c-format
+msgid "Eat %d"
+msgstr "Makan %d"
+
+msgid "Eat here"
+msgstr "Makan di sini"
+
+msgid "Eat here for energy now, or take a snack for the next fishing trip."
+msgstr "Makan di sini untuk tenaga sekarang, atau bawa snek untuk trip memancing seterusnya."
+
+#, c-format
+msgid "Eat it during a trip: +%d energy."
+msgstr "Makan semasa trip: +%d tenaga."
+
 msgid "Eat the food"
 msgstr "Makan makanan"
 
@@ -2219,6 +2328,10 @@ msgstr "Endlessfog"
 
 msgid "Energy"
 msgstr "Tenaga"
+
+#, c-format
+msgid "Energy: %d of %d bars."
+msgstr "Tenaga: %d daripada %d bar."
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2343,9 +2456,17 @@ msgstr "Lebih laju!"
 msgid "Faster: less trouble."
 msgstr "Lebih laju: kurang masalah."
 
+#, c-format
+msgid "Feeds him %d times during a trip, %d energy each."
+msgstr "Mengenyangkannya %d kali semasa trip, %d tenaga setiap kali."
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
 msgstr "Lu’pa’kan’je’"
+
+#. data/restaurants.json: bread_beer.about (what the dish is)
+msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
+msgstr "Diperam daripada roti yang betul-betul basi. Murah, dan rasanya sangat berbeza-beza."
 
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
@@ -2376,6 +2497,13 @@ msgstr "Lawan lebih mudah"
 msgid "Fihi"
 msgstr "Fihi"
 
+#. data/restaurants.json: grilled_fihi.about (what the dish is)
+msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
+msgstr "Fihi dipanggang, direndam dalam jus Rakuja selama dua jam, kemudian direbus jadi gulai."
+
+msgid "Fills his energy."
+msgstr "Memenuhkan tenaganya."
+
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
 msgstr "Ketahui apa yang berlaku seterusnya di laman web #HusbandOutWorld. Atau main sekali lagi!"
 
@@ -2394,6 +2522,14 @@ msgstr "Jari 1"
 
 msgid "Finger 2"
 msgstr "Jari 2"
+
+#. data/restaurants.json: finger_cake.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake"
+msgstr "Finger Cake"
+
+#. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake Pack"
+msgstr "Bungkusan Finger Cake"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -2424,6 +2560,10 @@ msgstr "Ikan"
 
 msgid "Fish bite as usual."
 msgstr "Ikan makan umpan seperti biasa."
+
+#. data/restaurants.json: cadioca_fried_fish.about (what the dish is)
+msgid "Fish breaded in Domar Gyut and fried, eaten with Cadioca and Basi Pulp."
+msgstr "Ikan bersalut Gyut Domar dan digoreng, dimakan dengan Cadioca dan Bubur Basi."
 
 msgid "Fish found | still to find, at every place. A fish that lives in two places counts at both."
 msgstr "Ikan dijumpai | belum dijumpai, di setiap tempat. Ikan yang hidup di dua tempat dikira di kedua-duanya."
@@ -2531,6 +2671,10 @@ msgstr "Ikut bola"
 
 msgid "Follow the lane"
 msgstr "Ikut lorong"
+
+#. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
+msgid "Food Paste"
+msgstr "Pes Makanan"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -2678,6 +2822,14 @@ msgstr "Kehijauan Freeish"
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "Jejak baharu merentasi jalan. Sesuatu yang besar lalu di sini."
 
+#. data/restaurants.json: pickled_winga_eggs.about (what the dish is)
+msgid "Fresh Winga eggs pickled for a year with Wingarest's own seasonings."
+msgstr "Telur Winga segar dijeruk setahun dengan rempah Wingarest sendiri."
+
+#. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
+msgid "Fried Fish Balls"
+msgstr "Bebola Ikan Goreng"
+
 #, c-format
 msgid "From %s, for %d days."
 msgstr "Dari %s, selama %d hari."
@@ -2770,6 +2922,10 @@ msgstr "Ganyrami Bay"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "Ganyrami Bay dan Midwater"
+
+#. data/restaurants.json: food_paste.about (what the dish is)
+msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
+msgstr "Ganyrami menciptanya, dan masih membuat yang terbaik: kembara jauh dengan murah."
 
 msgid "Generous timing"
 msgstr "Masa yang longgar"
@@ -2981,6 +3137,10 @@ msgstr "Bakar %s"
 msgid "Grill the Fish"
 msgstr "Bakar Ikan"
 
+#. data/restaurants.json: grilled_fihi.name (a dish from the World Lore, served at Freeish)
+msgid "Grilled Fihi with Rakuja Sauce"
+msgstr "Fihi Panggang dengan Sos Rakuja"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "Tumbuk Karang"
@@ -3005,6 +3165,14 @@ msgstr "*dengus*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "Pengawal pergi memancing"
+
+#. data/restaurants.json: gyut_wrap.about (what the dish is)
+msgid "Gyut berries and black honey in a wrap the size of a fist."
+msgstr "Beri Gyut dan madu hitam dalam balutan sebesar penumbuk."
+
+#. data/restaurants.json: gyut_wrap.name (a dish from the World Lore, served at Freeish, Deltacross)
+msgid "Gyut Wrap"
+msgstr "Balutan Gyut"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "G’on’—bi’e’"
@@ -3082,6 +3250,10 @@ msgstr "Cat merah pelabuhan"
 
 msgid "Hard"
 msgstr "Sukar"
+
+#. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
+msgid "Hard Mud"
+msgstr "Lumpur Keras"
 
 msgid "Harder fights."
 msgstr "Lawan lebih sukar."
@@ -3294,6 +3466,10 @@ msgstr "Permulaan awal"
 msgid "Heading back to %s"
 msgstr "Kembali ke %s"
 
+#. data/restaurants.json: cocona_stew.name (a dish from the World Lore, served at Wingarest)
+msgid "Hearty Cocona Stew"
+msgstr "Rebusan Cocona yang Mengenyangkan"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "Berat"
@@ -3367,6 +3543,10 @@ msgstr "tinggi"
 
 msgid "High contrast"
 msgstr "Kontras tinggi"
+
+#, c-format
+msgid "His %s has %d of %d left."
+msgstr "%s miliknya tinggal %d daripada %d."
 
 msgid "His Egua carries him for free."
 msgstr "Eguanya membawanya secara percuma."
@@ -4005,6 +4185,10 @@ msgstr "Perjalanan jauh"
 msgid "Longing for Sun Hotel"
 msgstr "Longing for Sun Hotel"
 
+#. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
+msgid "Lonllow Breadcake"
+msgstr "Kek Roti Lonllow"
+
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "Lonllow Breadcake Inn"
@@ -4071,6 +4255,10 @@ msgstr "Berjaya"
 
 msgid "Made it!"
 msgstr "Berjaya!"
+
+#. data/restaurants.json: sweetlake_water.about (what the dish is)
+msgid "Made up by a snake oil salesman to take rich people's money. It's water."
+msgstr "Direka oleh penjual ubat palsu untuk mengambil wang orang kaya. Ia air."
 
 #. data/fish.json: magatum.name
 msgid "Magatum"
@@ -4152,6 +4340,14 @@ msgstr "Ka’ki’a’ku’…"
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: My hands are shaking. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’han’s’shak’n’"
 msgstr "Ta’ngan’meng’geletar’"
+
+#. data/restaurants.json: black_mead.about (what the dish is)
+msgid "Mead made from Black Honey."
+msgstr "Mead daripada madu hitam."
+
+#. data/restaurants.json: blood_sausage.about (what the dish is)
+msgid "Meat and seasoning in Blood's wavy sausage."
+msgstr "Daging dan rempah dalam sosej beralun Blood."
 
 #. data/fish.json: medgarupa.name
 msgid "Medgarupa"
@@ -4526,6 +4722,9 @@ msgstr "Tiada ruang dalam tab itu"
 
 msgid "No room in the backpack for it."
 msgstr "Tiada ruang dalam beg galas untuknya."
+
+msgid "No room in the backpack."
+msgstr "Tiada ruang dalam beg galas."
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "Tiada ruang dalam beg galas: ia menunggu di tangan."
@@ -5096,6 +5295,10 @@ msgstr "Angkat"
 msgid "Picked: %s"
 msgstr "Dipilih: %s"
 
+#. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
+msgid "Pickled Winga Eggs"
+msgstr "Telur Winga Jeruk"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Kekunci karang merah jambu dengan pasir di sudut, dari pulau-pulau."
@@ -5243,6 +5446,14 @@ msgstr "Ptaina"
 msgid "*ptoo*"
 msgstr "*ptuih*"
 
+#. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
+msgid "Purplebread with Sandworm"
+msgstr "Purplebread dengan Sandworm"
+
+#, c-format
+msgid "Purse: %s"
+msgstr "Dompet: %s"
+
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
 msgstr "Redah sahaja!"
@@ -5264,6 +5475,10 @@ msgstr "Kualiti"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "Pelampung kualiti"
+
+#. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
+msgid "Quick Cake"
+msgstr "Kek Cepat"
 
 msgid "Quick hook!"
 msgstr "Sentapan pantas!"
@@ -5305,6 +5520,10 @@ msgstr "Gel Rakuja pada kekili: salji tidak menjadikan pertarungan lebih sukar s
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
 msgstr "Akar Rakuja"
+
+#. data/restaurants.json: boiling_ramen.about (what the dish is)
+msgid "Ramen cooked on the hottest geyser, with local seasonings, and meat, game or fish."
+msgstr "Ramen dimasak di atas geiser paling panas, dengan rempah tempatan dan daging, buruan atau ikan."
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -5403,6 +5622,13 @@ msgid "Reels"
 msgstr "Kekili"
 
 #, c-format
+msgid "Refill it for %s"
+msgstr "Isi semula dengan %s"
+
+msgid "Refilled."
+msgstr "Sudah diisi semula."
+
+#, c-format
 msgid "Region: %s"
 msgstr "Wilayah: %s"
 
@@ -5427,6 +5653,9 @@ msgstr "Rehat hingga senja"
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "Rehat hingga senja: %s"
+
+msgid "Restaurant"
+msgstr "Restoran"
 
 msgid "Restore my save"
 msgstr "Pulihkan simpanan saya"
@@ -5778,6 +6007,10 @@ msgstr "Teluk Sanbi"
 msgid "Sanbi Bay and Midwater"
 msgstr "Sanbi Bay dan Midwater"
 
+#. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Sanbi Beer"
+msgstr "Bir Sanbi"
+
 #. data/styles.json: bluish.name (a look sold at a style shop)
 msgid "Sanbi Bluish"
 msgstr "Kebiruan Sanbi"
@@ -5791,6 +6024,10 @@ msgstr "Jeti Sanbi"
 #. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "Limbungan Sanbi"
+
+#. data/restaurants.json: fried_fish_balls.about (what the dish is)
+msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
+msgstr "Ikan Sanbi dikeringkan, dikisar, dicampur tepung Domar dan digoreng: sepuluh bebola pada sebatang kayu."
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -6136,6 +6373,13 @@ msgstr "Sinoi mengunyah seikat Steen setiap pagi sendiri. Tanpanya dia makin ter
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "Sinoi meluru. Leret ke kiri atau kanan untuk tukar lorong mengelak apa yang menghalang, ke atas untuk melompat batang kayu. Ambil gelembung untuk tambah laju."
 
+msgid "Sinoi eats his food, he doesn't sell it"
+msgstr "Sinoi makan makanannya, dia tidak menjualnya"
+
+#, c-format
+msgid "Sinoi eats the %s: +%d energy."
+msgstr "Sinoi makan %s: +%d tenaga."
+
 #, c-format
 msgid "Sinoi eats the grilled %s."
 msgstr "Sinoi makan %s bakar."
@@ -6157,6 +6401,9 @@ msgstr "Sinoi bawa terlalu sedikit untuk dipinjamkan."
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "Sinoi meneruskan perjalanan ke %s."
+
+msgid "Sinoi is already full of energy."
+msgstr "Tenaga Sinoi sudah penuh."
 
 #, c-format
 msgid "Sinoi is back in %s."
@@ -6707,6 +6954,10 @@ msgstr "Paya, terusan"
 msgid "Swap the sticks: %s"
 msgstr "Tukar kayu bedik: %s"
 
+#. data/restaurants.json: purplebread_sandworm.about (what the dish is)
+msgid "Sweet and nutty: fruit and meat on a stick."
+msgstr "Manis dan berkacang: buah dan daging pada lidi."
+
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "\"Comel anak dara anda. Tidur macam batu. Bayar kami semuanya sebelum %s, atau lain kali kami ambil dia.\""
@@ -6721,6 +6972,7 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "Sweetlake dan Freeish Bay"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "Air botol Sweetlake"
 
@@ -6762,6 +7014,9 @@ msgstr "Kedai tukang jahit"
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "Tainhamu"
+
+msgid "Take away"
+msgstr "Bungkus"
 
 #, c-format
 msgid "Take out %s"
@@ -6849,6 +7104,10 @@ msgstr "Ketik ikut rentak"
 msgid "Tarukapa"
 msgstr "Tarukapa"
 
+#. data/restaurants.json: quick_cake.about (what the dish is)
+msgid "Tastes amazing, but passes through you incredibly quick."
+msgstr "Rasanya hebat, tapi keluar dari badan dengan sangat cepat."
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "Tastyleaf"
@@ -6898,6 +7157,10 @@ msgstr "%s hangus rentung."
 #, c-format
 msgid "The %s didn't come out: what went into it is lost."
 msgstr "Tidak menjadi (%s): bahan yang digunakan hilang."
+
+#, c-format
+msgid "The %s goes in his backpack, for the next fishing trip."
+msgstr "%s masuk ke dalam beg galasnya, untuk trip memancing seterusnya."
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
@@ -7194,6 +7457,9 @@ msgstr "Penculikan pada waktu malam, kemudian permainan tamat"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Time Keeper menunjukkan masa dalam setengah timehunk. Ia bergerak semasa anda memancing dan menunggu umpan dimakan: dari Monnalow sudah malam, dengan ikan yang lebih sukar, seperti ikan Hash, yang lebih mahal. Ketik jam untuk maklumat lanjut."
+
+msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
+msgstr "Hidangan bandar ini sendiri, daripada lore dunia. Makan di sini memulihkan tenaga sekarang; snek bungkus dimakan semasa trip memancing seterusnya."
 
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
@@ -8005,6 +8271,14 @@ msgstr "Menang %d Kalah %d Rentetan %d Tahap %.1f"
 msgid "Won %d, lost %d"
 msgstr "Menang %d, kalah %d"
 
+#. data/restaurants.json: honey_aged_cheese.about (what the dish is)
+msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
+msgstr "Keju Wooly yang disimpan dalam bilik bawah tanah madu hitam Sweetlake selama kira-kira tiga bulan."
+
+#. data/restaurants.json: wooly_filet.name (a dish from the World Lore, served at Forway)
+msgid "Wooly Filet Mignon"
+msgstr "Filet Mignon Wooly"
+
 #, c-format
 msgid "Word from %s"
 msgstr "Berita dari %s"
@@ -8040,6 +8314,10 @@ msgstr "Beg galas anyaman"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "Wozen mengelilingi khemah Sinoi, menghidu ikan dalam beg galasnya."
+
+#. data/restaurants.json: wooly_filet.about (what the dish is)
+msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."
+msgstr "Dibalut bakon Bagarisa salai: antara hidangan paling mahal yang ada."
 
 msgid "Wrong"
 msgstr "Salah"

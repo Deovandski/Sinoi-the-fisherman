@@ -84,6 +84,10 @@ msgstr "उबलती झील"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "किसी का पानी में गिरा बूट। मछुआरे उसे फेंक देते हैं।"
 
+#. data/restaurants.json: hard_mud.about (what the dish is)
+msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
+msgstr "भुरभुरा, चर्बी वाला नाश्ता, पिस्ता और दालचीनी की हल्की खुशबू के साथ: गैंड्यू वाले का सनबी रूप।"
+
 #. data/styles.json: leather_journal.about (a look sold at a style shop)
 msgid "A brown leather cover, worn soft."
 msgstr "भूरे चमड़े का कवर, इस्तेमाल से मुलायम।"
@@ -112,6 +116,10 @@ msgstr "गहरे समुद्र में जाल बुनने व�
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
 msgstr "गहरे पानी की ड्रम मछली जो अपने शिकार को सुन्न कर देती है। उसकी गुनगुनाहट झेलो, जब दिशा का एहसास डगमगाए तब भी उसकी गहराई पर टिके रहो, फिर उसे खींच लाओ।"
+
+#. data/restaurants.json: finger_cake.about (what the dish is)
+msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
+msgstr "मुट्ठी जितना घना केक, जो किसी की उँगली गियर में कटने के बाद बना। सफ़र के लिए बढ़िया।"
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -245,6 +253,10 @@ msgstr "आलसी तालाब की मछली। इधर-उधर 
 msgid "A leaping mountain trout. Ride the current with it, up and down, as it leaps and glides."
 msgstr "उछलने वाली पहाड़ी ट्राउट। उछलते और सरकते हुए उसके साथ धारा पर ऊपर-नीचे सवारी करो।"
 
+#. data/restaurants.json: finger_cake_pack.about (what the dish is)
+msgid "A leather package of six Finger Cakes. Waterfall refills it."
+msgstr "छह फ़िंगर केक वाली चमड़े की पोटली। वॉटरफ़ॉल इसे फिर से भर देता है।"
+
 msgid "A legend or a Hash fish at night"
 msgstr "रात में कोई दिग्गज या हैश मछली"
 
@@ -356,6 +368,10 @@ msgstr "तारों के नीचे डेक पर एक रात।
 
 msgid "A night on the road under the stars."
 msgstr "तारों के नीचे रास्ते पर एक रात।"
+
+#. data/restaurants.json: lonllow_breadcake.about (what the dish is)
+msgid "A not-too-sweet breadcake the size of two fists."
+msgstr "ज़्यादा मीठा नहीं, दो मुट्ठी जितना ब्रेड केक।"
 
 #. data/junk.json: junk_iron_ring.lore (a line about it)
 msgid "A plain iron ring someone lost to the water."
@@ -536,6 +552,10 @@ msgstr "कुतरने पर टैप करने से कुछ नह
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "कुतरने पर टैप करने से मछली डर जाती है: वह %s सेकंड बाद काटती है।"
+
+#. data/restaurants.json: basi_pulp.about (what the dish is)
+msgid "A thick, filling paste, earthy and slightly bitter."
+msgstr "गाढ़ा, पेट भरने वाला लेप, मिट्टी जैसा स्वाद और हल्का कड़वा।"
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -918,6 +938,10 @@ msgstr "बैडवॉटर वह जगह है जहाँ हैश ज
 msgid "Bag %d/%d"
 msgstr "थैला %d/%d"
 
+#. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
+msgid "Bagarisa Nose with Cheese"
+msgstr "चीज़ के साथ बागरीसा की नाक"
+
 #. data/fish.json: bagnazu.name
 msgid "Bagnazu"
 msgstr "बागनाज़ु"
@@ -935,6 +959,10 @@ msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "काँटे पर चारा: %d बार और।"
 msgstr[1] "काँटे पर चारा: %d बार और।"
+
+#. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
+msgid "Baked Crocus with Tastyleaf"
+msgstr "टेस्टीलीफ़ के साथ बेक्ड क्रोकस"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
@@ -965,6 +993,10 @@ msgstr "क्रूरो से 10 बार अदला-बदली कर�
 
 msgid "Bartering"
 msgstr "मोल-भाव"
+
+#. data/restaurants.json: basi_pulp.name (a dish from the World Lore, served at Freeish, Ganyrami)
+msgid "Basi Pulp"
+msgstr "बासी पल्प"
 
 msgid "Battery saver"
 msgstr "बैटरी सेवर"
@@ -1023,6 +1055,17 @@ msgstr "बड़ा’शहर’, बड़े’दाम’"
 msgid "Bite!"
 msgstr "मछली फँसी!"
 
+msgid "Bites left"
+msgstr "बचे हुए कौर"
+
+#. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
+msgid "Black Honey Aged Wooly Cheese"
+msgstr "काले शहद में पका वूली चीज़"
+
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+msgid "Black Mead"
+msgstr "काला मीड"
+
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "ब्लैक मीड इन"
@@ -1045,6 +1088,10 @@ msgstr "ब्लड लेक्स और स्वीटलेक"
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "ब्लड लेक्स और टॉलरिडीम सी"
 
+#. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
+msgid "Blood Sausage"
+msgstr "ब्लड सॉसेज"
+
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "नीला कंबल"
@@ -1055,6 +1102,10 @@ msgstr "ब्लूप्रिंट नक्शा"
 
 msgid "Boat paint"
 msgstr "नाव का रंग"
+
+#. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
+msgid "Boiling Ramen"
+msgstr "उबलता रामेन"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -1122,6 +1173,10 @@ msgstr "रस्सी गूँथो"
 #. data/crafting.json: braided_rope.name (a recipe: something Sinoi makes out of junk)
 msgid "Braided Rope"
 msgstr "गूँथी रस्सी"
+
+#. data/restaurants.json: bread_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Bread Beer"
+msgstr "ब्रेड बीयर"
 
 msgid "Break"
 msgstr "टूट गया"
@@ -1200,6 +1255,10 @@ msgstr "अलाव के पास"
 msgid "By the fire."
 msgstr "अलाव के पास।"
 
+#. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
+msgid "Cadioca with Fried Fish"
+msgstr "तली मछली के साथ कैडियोका"
+
 msgid "Calendar"
 msgstr "कैलेंडर"
 
@@ -1229,6 +1288,10 @@ msgstr "कैनवस बैकपैक"
 #. data/sinoi_lines.json: Sinoi mumbles (tired). It means: Can't hold on... any more... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Can’hol’on’… ’nymore…"
 msgstr "अब’न’थम’… पाऊँ…"
+
+#. data/restaurants.json: sanbi_beer.about (what the dish is)
+msgid "Carbey beer with a little fish oil. Supposedly very aphrodisiac."
+msgstr "थोड़े मछली के तेल वाली कार्बी बीयर। कहते हैं बहुत कामोत्तेजक है।"
 
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
@@ -1390,6 +1453,10 @@ msgstr "*चबाता है* …चबा’ने’को’कुछ’�
 msgid "*chew* …roa’s’long’"
 msgstr "*चबाता* …रास्ता’लंबा’"
 
+#. data/restaurants.json: bagarisa_nose.about (what the dish is)
+msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
+msgstr "चबाने में सख़्त, पर स्वादिष्ट। शिकारियों ने मांस का हर टुकड़ा काम में लाने के लिए बनाया।"
+
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
 msgstr "बच्ची एगुआ"
@@ -1453,6 +1520,10 @@ msgstr "तट"
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "कोकोना खोल"
+
+#. data/restaurants.json: cocona_stew.about (what the dish is)
+msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
+msgstr "कोकोना, जड़ें और आग पर भुना मांस: टॉलरिडीम का स्टू।"
 
 #. data/achievements.json: cold_hands.name
 msgid "Cold Hands"
@@ -1519,6 +1590,10 @@ msgstr "मूंगा भँवर"
 msgid "Cork float"
 msgstr "कॉर्क की तैरनी"
 
+#, c-format
+msgid "Costs %s"
+msgstr "दाम %s"
+
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: (coughs) Casting. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*cough* …ca’in’"
 msgstr "*खाँसता है* …फें’क’रहा’"
@@ -1580,6 +1655,10 @@ msgstr "तलब"
 #. data/road_events.json: crocus.title (an event on the road; kid friendly, plain words)
 msgid "Crocus in the reeds"
 msgstr "सरकंडों में क्रोकस"
+
+#. data/restaurants.json: baked_crocus.about (what the dish is)
+msgid "Crocus meat with Tastyleaf seasoning."
+msgstr "टेस्टीलीफ़ मसाले वाला क्रोकस का मांस।"
 
 #. data/achievements.json: sea_legs.about
 msgid "Cross the sea on a boat."
@@ -1707,6 +1786,12 @@ msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "%d ऊर्जा बार बचा"
 msgstr[1] "%d ऊर्जा बार बचे"
+
+#, c-format
+msgid "+%d energy bar."
+msgid_plural "+%d energy bars."
+msgstr[0] "+%d ऊर्जा बार।"
+msgstr[1] "+%d ऊर्जा बार।"
 
 #, c-format
 msgid "%d energy bars after a night's sleep (+%d a point)."
@@ -2119,6 +2204,14 @@ msgstr "बहती लकड़ी"
 msgid "Driftwood frame"
 msgstr "बहती लकड़ी का फ़्रेम"
 
+#. data/restaurants.json: drink_floaters.name (a dish from the World Lore, served at Deltacross)
+msgid "Drink Floaters"
+msgstr "तैरते पेय"
+
+#. data/restaurants.json: drink_floaters.about (what the dish is)
+msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
+msgstr "कोकोना के खोल में पेय; ख़त्म होने पर खोल को धारा में बहने दो।"
+
 #. data/roundies.json: cocona_shell.about
 msgid "Drinks in the cities come in these; when you're done, you let it float away downstream."
 msgstr "शहरों में पेय इन्हीं में आते हैं; पी लेने के बाद इसे धारा के साथ बह जाने देते हैं।"
@@ -2204,6 +2297,23 @@ msgstr "आसान"
 msgid "Eas’, gir’…eas’"
 msgstr "आराम’से’…आराम’से’"
 
+msgid "Eat"
+msgstr "खाओ"
+
+#, c-format
+msgid "Eat %d"
+msgstr "खाओ %d"
+
+msgid "Eat here"
+msgstr "यहीं खाओ"
+
+msgid "Eat here for energy now, or take a snack for the next fishing trip."
+msgstr "अभी ऊर्जा के लिए यहीं खाओ, या अगली मछली पकड़ने की यात्रा के लिए नाश्ता ले जाओ।"
+
+#, c-format
+msgid "Eat it during a trip: +%d energy."
+msgstr "यात्रा के दौरान खाओ: +%d ऊर्जा।"
+
 msgid "Eat the food"
 msgstr "खाना खाओ"
 
@@ -2253,6 +2363,10 @@ msgstr "एंडलेसफ़ॉग"
 
 msgid "Energy"
 msgstr "ऊर्जा"
+
+#, c-format
+msgid "Energy: %d of %d bars."
+msgstr "ऊर्जा: %d / %d बार।"
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -2378,9 +2492,17 @@ msgstr "और तेज़!"
 msgid "Faster: less trouble."
 msgstr "तेज़: मुसीबत कम।"
 
+#, c-format
+msgid "Feeds him %d times during a trip, %d energy each."
+msgstr "यात्रा में उसे %d बार खिलाता है, हर बार %d ऊर्जा।"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Forget it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fergi’it’"
 msgstr "भू’ल’जा’"
+
+#. data/restaurants.json: bread_beer.about (what the dish is)
+msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
+msgstr "सचमुच पुरानी ब्रेड से बनी। सस्ती, और स्वाद बहुत बदलता है।"
 
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
@@ -2411,6 +2533,13 @@ msgstr "लड़ाई आसान"
 msgid "Fihi"
 msgstr "फ़ीही"
 
+#. data/restaurants.json: grilled_fihi.about (what the dish is)
+msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
+msgstr "फ़ीही भूनी, दो घंटे राकूजा रस में भिगोई, फिर स्टू में पकाई।"
+
+msgid "Fills his energy."
+msgstr "उसकी ऊर्जा पूरी भर देता है।"
+
 msgid "Find out what happens next on the #HusbandOutWorld website. Or play again!"
 msgstr "आगे क्या हुआ, यह #HusbandOutWorld वेबसाइट पर जानें। या फिर से खेलें!"
 
@@ -2429,6 +2558,14 @@ msgstr "उँगली 1"
 
 msgid "Finger 2"
 msgstr "उँगली 2"
+
+#. data/restaurants.json: finger_cake.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake"
+msgstr "फ़िंगर केक"
+
+#. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
+msgid "Finger Cake Pack"
+msgstr "फ़िंगर केक पोटली"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -2459,6 +2596,10 @@ msgstr "मछलियाँ"
 
 msgid "Fish bite as usual."
 msgstr "मछलियाँ हमेशा की तरह काटती हैं।"
+
+#. data/restaurants.json: cadioca_fried_fish.about (what the dish is)
+msgid "Fish breaded in Domar Gyut and fried, eaten with Cadioca and Basi Pulp."
+msgstr "डोमार ग्युट में लपेटकर तली मछली, कैडियोका और बासी पल्प के साथ।"
 
 msgid "Fish found | still to find, at every place. A fish that lives in two places counts at both."
 msgstr "हर जगह: मिली मछलियाँ | अभी मिलनी बाक़ी। दो जगह रहने वाली मछली दोनों जगह गिनी जाती है।"
@@ -2566,6 +2707,10 @@ msgstr "गेंद के पीछे चलें"
 
 msgid "Follow the lane"
 msgstr "लेन के साथ चलें"
+
+#. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
+msgid "Food Paste"
+msgstr "फ़ूड पेस्ट"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
@@ -2713,6 +2858,14 @@ msgstr "फ़्रीइश हरियाला"
 msgid "Fresh tracks cross the road. Something big came this way."
 msgstr "ताज़ा पैरों के निशान सड़क पार करते हैं। कुछ बड़ा यहाँ से गुज़रा है।"
 
+#. data/restaurants.json: pickled_winga_eggs.about (what the dish is)
+msgid "Fresh Winga eggs pickled for a year with Wingarest's own seasonings."
+msgstr "ताज़े विंगा अंडे, विंगारेस्ट के अपने मसालों में साल भर अचार बने।"
+
+#. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
+msgid "Fried Fish Balls"
+msgstr "तली मछली की गोलियाँ"
+
 #, c-format
 msgid "From %s, for %d days."
 msgstr "%s से, %d दिनों के लिए।"
@@ -2806,6 +2959,10 @@ msgstr "गैनीरामी खाड़ी"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "गैनीरामी खाड़ी और मिडवॉटर"
+
+#. data/restaurants.json: food_paste.about (what the dish is)
+msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
+msgstr "गैनीरामी ने इसे बनाया, और आज भी सबसे अच्छा वहीं बनता है: सस्ते में दूर तक सफ़र।"
 
 msgid "Generous timing"
 msgstr "उदार टाइमिंग"
@@ -3017,6 +3174,10 @@ msgstr "%s भूनो"
 msgid "Grill the Fish"
 msgstr "मछली भूनो"
 
+#. data/restaurants.json: grilled_fihi.name (a dish from the World Lore, served at Freeish)
+msgid "Grilled Fihi with Rakuja Sauce"
+msgstr "राकूजा सॉस के साथ भुनी फ़ीही"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "मूंगा पीसो"
@@ -3043,6 +3204,14 @@ msgstr "*घुर्र*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "मछली पकड़ते पहरेदार"
+
+#. data/restaurants.json: gyut_wrap.about (what the dish is)
+msgid "Gyut berries and black honey in a wrap the size of a fist."
+msgstr "मुट्ठी जितने रैप में ग्युट बेरी और काला शहद।"
+
+#. data/restaurants.json: gyut_wrap.name (a dish from the World Lore, served at Freeish, Deltacross)
+msgid "Gyut Wrap"
+msgstr "ग्युट रैप"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Go on, bite. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "G’on’—bi’e’"
@@ -3121,6 +3290,10 @@ msgstr "बंदरगाह लाल रंग"
 
 msgid "Hard"
 msgstr "कठिन"
+
+#. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
+msgid "Hard Mud"
+msgstr "सख़्त कीचड़"
 
 msgid "Harder fights."
 msgstr "कठिन लड़ाइयाँ।"
@@ -3336,6 +3509,10 @@ msgstr "बढ़त"
 msgid "Heading back to %s"
 msgstr "%s वापस जा रहा है"
 
+#. data/restaurants.json: cocona_stew.name (a dish from the World Lore, served at Wingarest)
+msgid "Hearty Cocona Stew"
+msgstr "भरपूर कोकोना स्टू"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "भारी"
@@ -3409,6 +3586,10 @@ msgstr "ज़्यादा"
 
 msgid "High contrast"
 msgstr "उच्च कंट्रास्ट"
+
+#, c-format
+msgid "His %s has %d of %d left."
+msgstr "उसके %s में %d बचे हैं (कुल %d)।"
 
 msgid "His Egua carries him for free."
 msgstr "उसकी एगुआ उसे मुफ़्त ले जाती है।"
@@ -4048,6 +4229,10 @@ msgstr "लंबा सफ़र"
 msgid "Longing for Sun Hotel"
 msgstr "लॉन्गिंग फ़ॉर सन होटल"
 
+#. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
+msgid "Lonllow Breadcake"
+msgstr "लॉनलो ब्रेड केक"
+
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "लॉनलो ब्रेडकेक इन"
@@ -4116,6 +4301,10 @@ msgstr "कर दिखाया"
 
 msgid "Made it!"
 msgstr "कर दिखाया!"
+
+#. data/restaurants.json: sweetlake_water.about (what the dish is)
+msgid "Made up by a snake oil salesman to take rich people's money. It's water."
+msgstr "एक नीम-हकीम ने अमीरों का पैसा ऐंठने के लिए गढ़ा। यह पानी है।"
 
 #. data/fish.json: magatum.name
 msgid "Magatum"
@@ -4197,6 +4386,14 @@ msgstr "मेरे’पैर’…"
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: My hands are shaking. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ma’han’s’shak’n’"
 msgstr "हाथ’काँप’रहे’"
+
+#. data/restaurants.json: black_mead.about (what the dish is)
+msgid "Mead made from Black Honey."
+msgstr "काले शहद से बना मीड।"
+
+#. data/restaurants.json: blood_sausage.about (what the dish is)
+msgid "Meat and seasoning in Blood's wavy sausage."
+msgstr "ब्लड के लहरदार सॉसेज में मांस और मसाले।"
 
 #. data/fish.json: medgarupa.name
 msgid "Medgarupa"
@@ -4571,6 +4768,9 @@ msgstr "उस टैब में जगह नहीं है"
 
 msgid "No room in the backpack for it."
 msgstr "बैकपैक में इसकी जगह नहीं है।"
+
+msgid "No room in the backpack."
+msgstr "बस्ते में जगह नहीं है।"
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "बस्ते में जगह नहीं: यह हाथ में रहेगी।"
@@ -5144,6 +5344,10 @@ msgstr "उठाएँ"
 msgid "Picked: %s"
 msgstr "चुना: %s"
 
+#. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
+msgid "Pickled Winga Eggs"
+msgstr "विंगा अंडों का अचार"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "गुलाबी मूँगे की कुंजियाँ, कोनों में रेत, द्वीपों से।"
@@ -5291,6 +5495,14 @@ msgstr "प्टाइना"
 msgid "*ptoo*"
 msgstr "*थू*"
 
+#. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
+msgid "Purplebread with Sandworm"
+msgstr "सैंडवर्म के साथ पर्पलब्रेड"
+
+#, c-format
+msgid "Purse: %s"
+msgstr "बटुआ: %s"
+
 #. data/road_events.json: sandstorm: a choice (a button)
 msgid "Push on through!"
 msgstr "सीधे पार निकलें!"
@@ -5312,6 +5524,10 @@ msgstr "गुणवत्ता"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "क्वालिटी बॉबर"
+
+#. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
+msgid "Quick Cake"
+msgstr "क्विक केक"
 
 msgid "Quick hook!"
 msgstr "तेज़ हुक!"
@@ -5353,6 +5569,10 @@ msgstr "रील पर राकूजा जेल: यह मछली प�
 #. data/junk.json: junk_rakuja_vine.name (junk or treasure from the World Lore)
 msgid "Rakuja Vine"
 msgstr "राकूजा बेल"
+
+#. data/restaurants.json: boiling_ramen.about (what the dish is)
+msgid "Ramen cooked on the hottest geyser, with local seasonings, and meat, game or fish."
+msgstr "सबसे गर्म गीज़र पर पका रामेन, स्थानीय मसालों और मांस, शिकार या मछली के साथ।"
 
 #. data/gear.json: tackle_curiosity_lure.about
 msgid "Rare fish bite more often."
@@ -5451,6 +5671,13 @@ msgid "Reels"
 msgstr "रील"
 
 #, c-format
+msgid "Refill it for %s"
+msgstr "%s में फिर से भरो"
+
+msgid "Refilled."
+msgstr "फिर से भर दिया।"
+
+#, c-format
 msgid "Region: %s"
 msgstr "इलाक़ा: %s"
 
@@ -5475,6 +5702,9 @@ msgstr "शाम तक आराम"
 #, c-format
 msgid "Rest until dusk: %s"
 msgstr "शाम तक आराम: %s"
+
+msgid "Restaurant"
+msgstr "भोजनालय"
 
 msgid "Restore my save"
 msgstr "मेरा सेव वापस लाएँ"
@@ -5826,6 +6056,10 @@ msgstr "सनबी खाड़ी"
 msgid "Sanbi Bay and Midwater"
 msgstr "सनबी खाड़ी और मिडवॉटर"
 
+#. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
+msgid "Sanbi Beer"
+msgstr "सनबी बीयर"
+
 #. data/styles.json: bluish.name (a look sold at a style shop)
 msgid "Sanbi Bluish"
 msgstr "सनबी नीला"
@@ -5839,6 +6073,10 @@ msgstr "सनबी घाट"
 #. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "सनबी गोदी"
+
+#. data/restaurants.json: fried_fish_balls.about (what the dish is)
+msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
+msgstr "सनबी मछली सुखाकर, पीसकर, डोमार आटे में मिलाकर तली: लकड़ी की सींक पर दस गोलियाँ।"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -6189,6 +6427,13 @@ msgstr "सिनोई हर सुबह अपने आप स्टीन 
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "सिनोई तेज़ी से निकलता है। रास्ते की चीज़ों से बचने के लिए लेन बदलने को बाएँ या दाएँ स्वाइप करें, लट्ठा कूदने के लिए ऊपर। तेज़ी के लिए बुलबुले पकड़ें।"
 
+msgid "Sinoi eats his food, he doesn't sell it"
+msgstr "सिनोई अपना खाना खाता है, बेचता नहीं"
+
+#, c-format
+msgid "Sinoi eats the %s: +%d energy."
+msgstr "सिनोई ने %s खाया: +%d ऊर्जा।"
+
 #, c-format
 msgid "Sinoi eats the grilled %s."
 msgstr "सिनोई भुनी हुई %s खाता है।"
@@ -6211,6 +6456,9 @@ msgstr "सिनोई के पास उधार देने लायक�
 #, c-format
 msgid "Sinoi heads on to %s."
 msgstr "सिनोई %s की ओर आगे बढ़ता है।"
+
+msgid "Sinoi is already full of energy."
+msgstr "सिनोई की ऊर्जा पहले से भरी है।"
 
 #, c-format
 msgid "Sinoi is back in %s."
@@ -6762,6 +7010,10 @@ msgstr "दलदल, नहरें"
 msgid "Swap the sticks: %s"
 msgstr "स्टिक अदला-बदली: %s"
 
+#. data/restaurants.json: purplebread_sandworm.about (what the dish is)
+msgid "Sweet and nutty: fruit and meat on a stick."
+msgstr "मीठा और मेवे जैसा: सींक पर फल और मांस।"
+
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "\"प्यारी बिटिया है तुम्हारी। पत्थर जैसी गहरी नींद सोती है। %s तक सब चुका दो, वरना अगली बार हम उसे ले जाएँगे।\""
@@ -6776,6 +7028,7 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "स्वीटलेक और फ़्रीइश बे"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "स्वीटलेक बोतलबंद पानी"
 
@@ -6817,6 +7070,9 @@ msgstr "दर्ज़ी की दुकान"
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
 msgstr "ताइन्यामू"
+
+msgid "Take away"
+msgstr "पैक करवाओ"
 
 #, c-format
 msgid "Take out %s"
@@ -6904,6 +7160,10 @@ msgstr "ताल के साथ टैप करें"
 msgid "Tarukapa"
 msgstr "तारुकापा"
 
+#. data/restaurants.json: quick_cake.about (what the dish is)
+msgid "Tastes amazing, but passes through you incredibly quick."
+msgstr "स्वाद लाजवाब, पर पेट से अविश्वसनीय तेज़ी से निकल जाता है।"
+
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "टेस्टीलीफ़"
@@ -6953,6 +7213,10 @@ msgstr "%s जलकर कोयला हो गई।"
 #, c-format
 msgid "The %s didn't come out: what went into it is lost."
 msgstr "नहीं बना (%s): जो लगा था वह चला गया।"
+
+#, c-format
+msgid "The %s goes in his backpack, for the next fishing trip."
+msgstr "%s उसके बस्ते में गया, अगली मछली पकड़ने की यात्रा के लिए।"
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
@@ -7249,6 +7513,9 @@ msgstr "रात में अपहरण, फिर खेल ख़त्म
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "टाइम कीपर आधे टाइमहंक में समय बताता है। यह तब चलता है जब आप मछली पकड़ते और काँटे पर मछली का इंतज़ार करते हैं: मोनालो से रात होती है, हैश मछलियों जैसी कठिन मछलियों के साथ, जो ज़्यादा दाम देती हैं। और जानने के लिए घड़ी पर टैप करें।"
+
+msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
+msgstr "इस शहर के अपने पकवान, दुनिया की कहानी से। यहाँ का खाना अभी ऊर्जा लौटाता है; पैक किया नाश्ता अगली मछली पकड़ने की यात्रा में खाया जाता है।"
 
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
@@ -8064,6 +8331,14 @@ msgstr "जीत %d हार %d लगातार %d स्तर %.1f"
 msgid "Won %d, lost %d"
 msgstr "%d जीते, %d हारे"
 
+#. data/restaurants.json: honey_aged_cheese.about (what the dish is)
+msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
+msgstr "स्वीटलेक के काले शहद वाले तहख़ानों में लगभग तीन महीने रखा वूली चीज़।"
+
+#. data/restaurants.json: wooly_filet.name (a dish from the World Lore, served at Forway)
+msgid "Wooly Filet Mignon"
+msgstr "वूली फ़िले मिन्यों"
+
 #, c-format
 msgid "Word from %s"
 msgstr "%s से ख़बर"
@@ -8099,6 +8374,10 @@ msgstr "बुना हुआ बैकपैक"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "वोज़ेन सिनोई के डेरे के चक्कर लगाते हैं, उसके बैकपैक की मछलियाँ सूँघते हुए।"
+
+#. data/restaurants.json: wooly_filet.about (what the dish is)
+msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."
+msgstr "धुएँ में पके बागरीसा बेकन में लिपटा: सबसे महँगे पकवानों में से एक।"
 
 msgid "Wrong"
 msgstr "ग़लत"

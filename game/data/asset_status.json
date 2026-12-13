@@ -7,6 +7,15 @@
 		"Only the state lives here: the commit that flips a light says what changed and who made it. test_status_lights.gd fails when an asset has no entry."
 	],
 	"assets": {
+		"food/food_bar_icon16": "ai",
+		"food/food_bread_icon16": "ai",
+		"food/food_cake_icon16": "ai",
+		"food/food_jar_icon16": "ai",
+		"food/food_pack_icon16": "ai",
+		"food/food_sausage_icon16": "ai",
+		"food/food_skewer_icon16": "ai",
+		"food/food_tin_icon16": "ai",
+		"food/food_wrap_icon16": "ai",
 		"menu/dev_pier": "ai",
 		"menu/menu_dawn": "ai",
 		"menu/menu_rain": "ai",

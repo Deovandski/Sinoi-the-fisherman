@@ -272,7 +272,7 @@ func throw_back() -> void:
 	var piece := selected if not selected.is_empty() else _hand_piece()
 	if piece.is_empty():
 		return
-	if Gear.is_gear(str(piece.item)):   # rods, reels and tackle stay (issue #45)
+	if Gear.is_gear(str(piece.item)) and Gear.kind_of(str(piece.item)) != "food":   # rods, reels and tackle stay (issue #45); food can go (#712)
 		refused.emit(tr("Sinoi keeps his gear"))
 		return
 	bag.remove(piece)
