@@ -4,6 +4,8 @@
 		"aim_assist: in these kinds of game, a controller's cursor within 'reach' box widths of where the game wants it is nudged towards it at up to 'pull' box widths a second (Settings › Controls › Aim assist, on by default). Deo: \"the left thumbstick is not as accurate as mouse/touch\".",
 		"It coaches, it doesn't play (#612; Deo: \"Auto aim is too strong right now on Slide guide… The idea is to not replace user input, but to coach the user towards it\"): the nudge comes only while the stick is pushed, as strong as the push, fuller when the push heads for the target; it was 1.4 a second with the stick at rest.",
 		"easier: these games play this much easier on a controller (0.1 = one point on the 0-10 scale). Deo: \"decreasing by a 1 point compared to mouse/keyboard/touch\".",
+		"no_helper also has Beat Notes since #676 (Deo: \"there is no need for that to ever happen as there is no dual button input in this minigame\").",
+		"no_mouse_ring: in these fixed-spot games a mouse player gets no flashing ring on the spot (#676; Deo on Leap Run: \"disable the black flashing circle as the game should be intuitive by itself\"). A controller still gets its button.",
 		"no_hold: in these games the sticks play with no button to hold; the cursors are down while the fight runs. Deo, on Twin Drift: \"there is no 'rb/a' hold\".",
 		"no_helper: the mouse helper (the CPU playing a mouse player's second finger, #520) stays out of these games (#600). Tap Tempo (and Braid the Rope, on it) since #604: the left click plays the drum's centre and the right click its edge, so one mouse plays both. Deo: \"Crab thieves. Remove the CPU player as we don't need two inputs or the CPU assistance on mouse\"; \"Shadow taps. The CPU is not playing any other finger and they should not\"; \"Net Sweep. The CPU does not play the other finger\".",
 		"FightStage does it all (_pad_fingers), so no game's own script changes for it: Slide Guide is Ready and stays locked."
@@ -16,6 +18,7 @@
 	"easier": {
 		"slide_guide": 0.1
 	},
-	"no_helper": ["crab_thieves", "depth_lane", "net_sweep", "shadow_taps", "tap_tempo"],
+	"no_helper": ["beat_notes", "crab_thieves", "depth_lane", "net_sweep", "shadow_taps", "tap_tempo"],
+	"no_mouse_ring": ["leap_hold"],
 	"no_hold": ["twin_drift"]
 }

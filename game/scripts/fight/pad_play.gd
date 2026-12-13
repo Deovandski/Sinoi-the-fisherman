@@ -29,6 +29,11 @@ static func no_hold(id: String) -> bool:
 
 
 ## Whether the mouse helper stays out of `id` (#600).
+## No flashing ring on a fixed-spot game's spot for a mouse player (#676).
+static func no_mouse_ring(id: String) -> bool:
+	return (data().get("no_mouse_ring", []) as Array).has(id)
+
+
 static func no_helper(id: String) -> bool:
 	return (data().get("no_helper", []) as Array).has(id)
 

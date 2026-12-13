@@ -1343,7 +1343,8 @@ func _draw_fixed_spot() -> void:
 	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * 1.5)
 	var alpha := 0.35 + 0.65 * pulse
 	if pad.uses_mouse():
-		FightMode.ring(_view, at, 7.0, Color(FINGER, alpha), 2.0)
+		if not PadPlay.no_mouse_ring(mode.id):
+			FightMode.ring(_view, at, 7.0, Color(FINGER, alpha), 2.0)
 		return
 	var big := ButtonGlyph.for_action("finger_1", "", ButtonGlyph.box_style())
 	if big == null:
