@@ -69,6 +69,7 @@ const SUNRISE_TINT := Color(1.0, 0.82, 0.7)
 var _scene: FishingScene
 var _stage: FightStage
 var _dialog: CatchDialog
+var _over_actions: Array = []   # what each button of the out-of-energy card does (#802)
 var _pack: PackOverlay
 var _title: Label
 var _bag_button: Button
@@ -868,7 +869,8 @@ func _on_caught() -> void:
 
 func _on_dialog(choice: int) -> void:
 	if _over:
-		_sleep()
+		if choice >= 0 and choice < _over_actions.size():
+			(_over_actions[choice] as Callable).call()
 		return
 	if _snapped:
 		_snapped = false
@@ -1116,24 +1118,50 @@ func _trip_over() -> void:
 	_scene.locked = true
 	Trip.end(_save)
 	SaveManager.save_local()
+	_out_of_energy()
+
+
+## The card when he's out of energy (#802; Deovandski: "instead of forcing
+## the user to the market or to sleep when Sinoi runs out of energy, We show
+## the Fishmonger, eat, sleep buttons then below it \"Back to X\" with X being
+## the location they are in"): the town's Fishmonger and restaurant where
+## there are, Sleep, and under them the way back to the map.
+func _out_of_energy() -> void:
+	var here := str(_save.get("location", ""))
+	var names := []
+	_over_actions = []
+	if Market.has_market(here):
+		names.append({"icon": HudIcons.icon("fishmonger"), "text": tr("Fishmonger")})
+		_over_actions.append(_to_fishmonger)
+	if Food.has_restaurant(here):
+		names.append({"icon": HudIcons.icon("eat"), "text": tr("Eat")})
+		_over_actions.append(_to_restaurant)
+	var home := Inn.at_home(_save)
+	names.append({"icon": HudIcons.icon("home" if home else "inn"), "text": tr("Sleep")})
+	_over_actions.append(_sleep)
+	_over_actions.append(_leave)
 	_dialog.open(null, tr("Out of energy"), [
 		tr_n("%d fish caught this trip", "%d fish caught this trip", _caught) % _caught,
 		tr("Backpack: %d/%d cells") % [_bag.used_cells(), _bag.size.x * _bag.size.y],
-	], [tr("To the market") if _can_sell() else tr("Sleep")])
+	], names, Vector2(-1, -1), [tr("Back to %s") % tr(str(Travel.place(here).get("name", here)))])
 
 
-func _can_sell() -> bool:
-	return not _bag.fish().is_empty() and Market.has_market(str(_save.get("location", "")))
+## The town's fish section of the market; Back from it opens the market's
+## menu on the map.
+func _to_fishmonger() -> void:
+	Market.after_trip = false
+	Market.section = "market"
+	get_tree().change_scene_to_file("res://scenes/market.tscn")
 
 
-## The market (it ends with Sleep), or straight to bed with nothing to sell.
+## The town's restaurant over the trip screen; the card comes back after.
+func _to_restaurant() -> void:
+	var panel := RestaurantPanel.open(self, str(_save.get("location", "")))
+	panel.closed.connect(_out_of_energy)
+
+
+## To bed: home or an inn (issue #126).
 func _sleep() -> void:
-	if _can_sell():
-		Market.after_trip = true
-		Market.section = ""
-		get_tree().change_scene_to_file("res://scenes/market.tscn")
-		return
-	# Home or an inn (issue #126).
 	SaveManager.save_local()
 	InnScreen.go_to_bed(self)
 

@@ -920,6 +920,10 @@ msgstr "Quay lại con sóng!"
 msgid "Back on the ring!"
 msgstr "Quay lại vòng!"
 
+#, c-format
+msgid "Back to %s"
+msgstr "Về %s"
+
 msgid "Backpack"
 msgstr "Ba lô"
 
@@ -7972,9 +7976,6 @@ msgstr "Tiêu đề"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "To Bed Inn"
-
-msgid "To the market"
-msgstr "Đến chợ"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"

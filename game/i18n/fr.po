@@ -923,6 +923,10 @@ msgstr "Retourne dans la vague !"
 msgid "Back on the ring!"
 msgstr "Reviens sur l'anneau !"
 
+#, c-format
+msgid "Back to %s"
+msgstr "Retour à %s"
+
 msgid "Backpack"
 msgstr "Sac à dos"
 
@@ -8027,9 +8031,6 @@ msgstr "Titre"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "To Bed Inn"
-
-msgid "To the market"
-msgstr "Au marché"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"

@@ -935,6 +935,10 @@ msgstr "عُد إلى الموجة!"
 msgid "Back on the ring!"
 msgstr "عُد إلى الحلقة!"
 
+#, c-format
+msgid "Back to %s"
+msgstr "العودة إلى %s"
+
 msgid "Backpack"
 msgstr "حقيبة الظهر"
 
@@ -8247,9 +8251,6 @@ msgstr "العنوان"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "نُزُل تو بيد"
-
-msgid "To the market"
-msgstr "إلى السوق"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"

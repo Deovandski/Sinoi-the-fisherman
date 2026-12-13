@@ -21,7 +21,9 @@ var _panel: PanelContainer
 var _title: Label
 var _art: TextureRect
 var _lines: VBoxContainer
-var _buttons: HBoxContainer
+var _buttons: HFlowContainer
+var _tiles: HBoxContainer   # buttons with an icon, like the city menu's (#802)
+var _below: HBoxContainer   # a row of its own under them ("Back to Sanbi", #802)
 
 
 func _ready() -> void:
@@ -60,17 +62,31 @@ func _ready() -> void:
 	_lines = VBoxContainer.new()
 	_lines.add_theme_constant_override("separation", 0)
 	col.add_child(_lines)
-	_buttons = HBoxContainer.new()
-	_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
-	_buttons.add_theme_constant_override("separation", 6)
+	# The buttons wrap onto a second line when they don't fit (#802: three
+	# of them in a long language).
+	_buttons = HFlowContainer.new()
+	_buttons.alignment = FlowContainer.ALIGNMENT_CENTER
+	_buttons.add_theme_constant_override("h_separation", 6)
+	_buttons.add_theme_constant_override("v_separation", 3)
 	col.add_child(_buttons)
+	_tiles = HBoxContainer.new()
+	_tiles.add_theme_constant_override("separation", 3)
+	col.add_child(_tiles)
+	_below = HBoxContainer.new()
+	_below.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_child(_below)
 
 
 ## Shows the dialog. `art` may be null (no picture); `lines` are short facts
 ## (strings, or controls such as Money.text() for amounts).
 ## The panel is centred on `centre` (the fight box's middle, in this
 ## control's coordinates), or on the screen if it's (-1, -1).
-func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre := Vector2(-1, -1)) -> void:
+## A button is its words, or {"icon", "text"} for a tile with an icon, like
+## the city menu's (UiParts.icon_tile; #802: "The buttons needs to have the
+## icons and layout like the city menu ones"), the tiles sharing one row.
+## `below` are buttons on a row of their own under the others, as wide as the
+## card; their indices follow on from `buttons`'.
+func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre := Vector2(-1, -1), below: Array = []) -> void:
 	_title.text = title
 	_art.texture = art
 	_art.visible = art != null
@@ -92,16 +108,30 @@ func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre :=
 		l.add_theme_font_size_override("font_size", 8)
 		l.add_theme_color_override("font_color", Color("c9dbe4"))
 		_lines.add_child(l)
-	for c in _buttons.get_children():
-		_buttons.remove_child(c)
-		c.queue_free()
-	for i in buttons.size():
+	for row in [_buttons, _tiles, _below]:
+		for c in row.get_children():
+			row.remove_child(c)
+			c.queue_free()
+	var all := buttons + below
+	for i in all.size():
+		if all[i] is Dictionary:
+			var tile := UiParts.icon_tile(all[i].get("icon"), str(all[i].get("text", "")), str(all[i].get("text", "")), _choose.bind(i))
+			tile.focus_mode = Control.FOCUS_NONE
+			tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # the row shares its width out evenly
+			tile.custom_minimum_size.y = maxf(tile.custom_minimum_size.y, 30)
+			_tiles.add_child(tile)
+			continue
 		var b := Button.new()
-		b.text = str(buttons[i])
+		b.text = str(all[i])
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(44, 16)
 		b.pressed.connect(_choose.bind(i))
-		_buttons.add_child(b)
+		if i >= buttons.size():
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		(_buttons if i < buttons.size() else _below).add_child(b)
+	_buttons.visible = _buttons.get_child_count() > 0
+	_tiles.visible = _tiles.get_child_count() > 0
+	_below.visible = not below.is_empty()
 	visible = true
 	move_to_front()
 	_place.call_deferred(centre)

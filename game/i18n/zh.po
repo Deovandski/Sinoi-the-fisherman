@@ -920,6 +920,10 @@ msgstr "回到浪里！"
 msgid "Back on the ring!"
 msgstr "回到圈上！"
 
+#, c-format
+msgid "Back to %s"
+msgstr "回到%s"
+
 msgid "Backpack"
 msgstr "背包"
 
@@ -7972,9 +7976,6 @@ msgstr "标题"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "图贝德旅店"
-
-msgid "To the market"
-msgstr "去市场"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"

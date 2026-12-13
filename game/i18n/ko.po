@@ -920,6 +920,10 @@ msgstr "파도로 돌아가요!"
 msgid "Back on the ring!"
 msgstr "고리로 돌아가요!"
 
+#, c-format
+msgid "Back to %s"
+msgstr "%s(으)로 돌아가기"
+
 msgid "Backpack"
 msgstr "배낭"
 
@@ -7972,9 +7976,6 @@ msgstr "제목"
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
 msgstr "투 베드 인"
-
-msgid "To the market"
-msgstr "시장으로"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
