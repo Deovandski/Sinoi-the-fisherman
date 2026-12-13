@@ -244,6 +244,13 @@ func clear() -> void:
 		_overlay.queue_redraw()
 
 
+## The box's own view (issue #674): what's added here is clipped to the box
+## and drawn through its look (with `use_parent_material`), like the
+## BiteWatch while Sinoi waits for a bite.
+func box_view() -> Control:
+	return _view
+
+
 ## A fish's fight moves on to its next section: the box pulses while `title`
 ## (the next mode's name, and anything else worth saying) shows, then flashes
 ## yellow as `new_mode` starts. Nothing is judged during the pulse.

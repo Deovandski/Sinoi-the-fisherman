@@ -48,7 +48,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
     "roundie": { "day": 9, "place": "Sanbi", "given": 1 },
     "news_seen": ["festival|328|20"],
     "barter_done": ["9|Cruro|1"],
-    "progress": { "xp": 3, "level": 2, "points": 1, "skills": { "energy": 0, "barter": 0, "sense": 0, "danger": 0 } },
+    "progress": { "xp": 3, "level": 2, "points": 1, "skills": { "energy": 0, "barter": 0, "sense": 0, "danger": 0, "hook": 0 } },
     "journey": {},
     "egua": { "kind": "child" },
     "hearts": { "Sanbi": 340, "Forway": 120 },
@@ -141,7 +141,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
 | `play.game_over` | bool | The loan sharks came: Play shows the game over screen until the player starts again from zero. |
 | `play.made_it` | int | The day the good ending was shown (0: not yet): Sinoi made it to the date in `data/calendar.json` `good_ending` (Asa 1st, 1025 A.G.) without a game over, and the Play map showed it once. Issue #321. |
-| `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense` and `danger` points; Danger sense since issue #253). Issue #82, `data/skills.json`. |
+| `play.progress` | object | Sinoi's `xp` (toward the next level), `level`, unspent skill `points` and `skills` (`energy`, `barter`, `sense`, `danger` and `hook` points; Danger sense since issue #253, Hooking since issue #674). Issue #82, `data/skills.json`. |
 | `play.journey` | object | A trip between towns under way (issue #253, `{}` when none): `from`, `to`, `day` (the day he set out, which fixes every circle's roll, `data/road_events.json`), `at` (the stop he's at: 0 the start, 1 to N the circles), `slips` (encounters slipped past with Danger sense), `nights` (nights slept on the road), `back` (true while he's heading back, issue #260), `walked` (circles walked so far, either way: the next circle's roll is on day `day` + `walked`), `sleep` (the kind of night he picked last: `inn`, `campfire`, `rough`, `deck` (on deck at sea, issue #282), `wagon` (a bunk on a private or merchant's wagon or boat) or `camp:<camp id>` (his own camp, `+fire` by a campfire), which Hurry picks again), `camp` (`merchants` when the travelling merchants invited him tonight) `way` (how he travels, `places.json` `ways`: `shared`, `walk`, `private`, `ride`, `ride_escort` or `merchant`; missing means `shared`; issues #279, #282) and `slept` (where he slept at each circle he has reached: the circle's number from 0 → the night's id (`campfire`, `rough`, `deck`, `merchants`, `wagon`, an inn tier, or `camp:<camp id>`), drawn on that circle's stone on the journey's map; missing means none yet; issue #456). `location` becomes where he ends up when he arrives; the Play map resumes the journey until it's done. |
 | `play.hearts` | object | Points with each town's merchants (issue #282, `data/merchants.json`): one per pearl of fish sold at its market; every 100 make a heart, up to 10. They never drop. |
 | `play.offer` | object | A free ride merchants offered today (issue #282; `{}` when none): `at` (the town), `day` and `to` (where they're heading). It stands while Sinoi is in that town on that day, and is used up when he takes it. |
@@ -234,6 +234,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02 and 2026-12-11:
 | 53 | The reset (issue #514; Deovandski, 2026-12-11: "Anyone that has an older version has to start a fresh game"). Nothing in the format changed. Until 1.0 a save from an older version no longer loads: the game keeps it as `user://save.older.json`, starts fresh and says so once; an import says it's from an older version. |
 | 54 | `styles`: the looks bought at a style shop and the one in use for each kind (issue #581: Forway sells the Sea glass and Rope & brass buttons). |
 | 55 | `catch_days` and `catches_rolled`: the catch log keeps its newest 1,000 catches and rolls older ones into each day's totals (issue #636: every save is written after a catch, and a log that only grew made a long game's saves slow). The local file is also written as compact JSON, through `save.json.tmp`, with the save before it kept as `save.bak.json`. |
+| 56 | `play.progress.skills` gains `hook` (Hooking): what a tap on a nibble does, and what a missed bite costs, once Sinoi watches his float for the bite (issue #674). |
 
 ## Import rules
 

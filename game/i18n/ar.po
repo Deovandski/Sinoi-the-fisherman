@@ -255,6 +255,9 @@ msgstr "سمكة أسطورية أو سمكة هاش نهارًا"
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "قطعة من كرمة وود بيبول المطاطية. تصلح حبلًا."
 
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr "لمسة خفيفة على العوّامة: في البداية لا يعود النقر عند النقنقة يُخيف السمك، ثم يجعل السمكة تعضّ أسرع، ويكلّف تفويت العضّة طاقة أقل."
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "سمكة طائرة صغيرة. أبقِها داخل الموجة وهي تنزلق وتغوص."
@@ -285,6 +288,13 @@ msgstr "خيمة سفر لتاجر، فيها سرير خفيف ومصابيح �
 
 msgid "A million pearls and no debts."
 msgstr "مليون بيرل ولا ديون."
+
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr "تفويت العضّة يكلّف %d%% من شريط طاقة."
+
+msgid "A missed bite costs nothing."
+msgstr "تفويت العضّة لا يكلّف شيئًا."
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
@@ -523,6 +533,17 @@ msgstr "سرب من الووكينغ سكين ينجرف من باهيوم، ع�
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "كانت إيغوا أليفة مربوطة خلف العربة. صارت الآن لسينوي!"
+
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr "النقر عند النقنقة يقدّم العضّة %s ث."
+
+msgid "A tap on a nibble does nothing."
+msgstr "النقر عند النقنقة لا يفعل شيئًا."
+
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr "النقر عند النقنقة يُخيف السمكة: تأتي العضّة بعد %s ث إضافية."
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -1407,6 +1428,9 @@ msgstr "صحو"
 #. data/junk.json: junk_spent_nari_stone.lore (a line about it)
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr "صافية كالماس حين يخبو لونها الأزرق. يصهرها مشترو الأحجار في عواصم الممالك زجاجًا."
+
+msgid "Click the float!"
+msgstr "انقر على العوّامة!"
 
 msgid "Close"
 msgstr "إغلاق"
@@ -3624,6 +3648,9 @@ msgstr "البيت’…"
 msgid "Hooked!"
 msgstr "علِقت!"
 
+msgid "Hooking"
+msgstr "الشكّ"
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr "وجبات ساخنة"
@@ -3779,6 +3806,9 @@ msgstr "تعيش في الصخور تحت منارة فورواي. حين تعض
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "تغنّي لفريستها نحو الماء. اركب موجة أغنيتها، ثم حافظ على إيقاعها."
 
+msgid "It slipped away"
+msgstr "لقد أفلتت"
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "تفرد زعانفها كالأجنحة، وتنطلق من الماء وتسابق سفينتك والمنشار أولًا، حتى تتعب وتسقط عائدة."
@@ -3809,6 +3839,9 @@ msgstr[2] "سيأكل سمكتين أخريين (%d) اليوم. كلما كان
 msgstr[3] "سيأكل %d أسماك أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
 msgstr[4] "سيأكل %d سمكة أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
 msgstr[5] "سيأكل %d سمكة أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
+
+msgid "It's curious…"
+msgstr "إنها فضولية…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "لقد شبع. يتقلّب على ظهره لتفرك بطنه. ربما يأكل مجددًا غدًا."
@@ -5448,6 +5481,9 @@ msgstr "الجودة"
 msgid "Quality bobber"
 msgstr "عوّامة الجودة"
 
+msgid "Quick hook!"
+msgstr "شكّة سريعة!"
+
 msgid "Quick!"
 msgstr "سريع!"
 
@@ -6050,6 +6086,9 @@ msgstr "أخِفْها"
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
 msgstr "أخِفْها!"
+
+msgid "Scared it off!"
+msgstr "أخفتها!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -7007,6 +7046,9 @@ msgstr "انقر السلطعونات وهي تخرج من جحورها، قبل
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr "انقر ظلال السمك وهي تنزل، أيًّا كان لونها. لا تنقر التموجات ولا القمامة، ولا تدع ظلًّا يفلت."
+
+msgid "Tap the float!"
+msgstr "المس العوّامة!"
 
 msgid "Tap to close"
 msgstr "المس للإغلاق"

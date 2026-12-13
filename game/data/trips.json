@@ -10,6 +10,7 @@
 		"The play backpack's size comes from the backpack Sinoi has (backpack.json 'bags', issue #192).",
 		"Deovandski chose fee 5, energy 10 (one bar per fish hooked) and 30 starting pearls on 2026-12-02, then 25 the same evening (the purse is set when Play starts a new game, issue #72); the night numbers are Claude's placeholder.",
 		"Loans moved to loans.json (issues #84, #85).",
+		"'clock' › 'bite_watch' (issue #674; Deovandski, 2026-12-12: \"if a fish bits the user has to press A, click or touch the bobber to start fishing. Give the user 4 seconds to take action or the fish slips away\"): a bite gives 'window' seconds to hook it ('generous_window' with Generous timing), and hooking within 'quick' seconds adds 'quick_head_start' to the meter (Deovandski: \"Yes!\" to a Quick hook of +5%). Hold to play hooks after 'auto_hook' seconds. A tap on a nibble (the Hooking skill, skills.json) never brings the bite closer than 'min_wait' seconds.",
 		"Energy went from 10 to 8 with the Time Keeper (issue #467; Deovandski: 'Tune the bars on this PR'): 8 timehunks are a whole day and night of fishing; Claude's first guess, to tune by playing."
 	],
 	"fee": 5,
@@ -17,7 +18,15 @@
 	"clock": {
 		"timehunk_seconds": 40,
 		"bite_wait": [4, 8],
-		"snap_seconds": 20
+		"snap_seconds": 20,
+		"bite_watch": {
+			"window": 4,
+			"generous_window": 6,
+			"quick": 1.0,
+			"quick_head_start": 0.05,
+			"auto_hook": 0.6,
+			"min_wait": 1.0
+		}
 	},
 	"rest": {
 		"pearls": 8

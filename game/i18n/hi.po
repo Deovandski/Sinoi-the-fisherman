@@ -255,6 +255,9 @@ msgstr "दिन में कोई दिग्गज या हैश मछ
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "वुड पीपल की रबर जैसी बेल का एक टुकड़ा। रस्सी का काम देती है।"
 
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr "फ़्लोट पर हल्का स्पर्श: पहले, मछली के कुतरने पर टैप करने से वह नहीं डरती, फिर इससे मछली जल्दी काटती है, और चूके हुए काटे में कम ऊर्जा लगती है।"
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "छोटी उड़न मछली। सरकते और डूबते हुए उसे लहर के अंदर रखो।"
@@ -285,6 +288,13 @@ msgstr "एक व्यापारी का सफ़री तंबू, ख
 
 msgid "A million pearls and no debts."
 msgstr "दस लाख पर्ल और कोई क़र्ज़ नहीं।"
+
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr "चूके हुए काटे में ऊर्जा की एक पट्टी का %d%% लगता है।"
+
+msgid "A missed bite costs nothing."
+msgstr "चूके हुए काटे में कुछ नहीं लगता।"
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
@@ -515,6 +525,17 @@ msgstr "वॉकिंग स्किन का एक झुंड बाह�
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "गाड़ी के पीछे एक पालतू एगुआ बँधी थी। अब वह सिनोई की है!"
+
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr "कुतरने पर टैप करने से मछली %s सेकंड पहले काटती है।"
+
+msgid "A tap on a nibble does nothing."
+msgstr "कुतरने पर टैप करने से कुछ नहीं होता।"
+
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr "कुतरने पर टैप करने से मछली डर जाती है: वह %s सेकंड बाद काटती है।"
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -1387,6 +1408,9 @@ msgstr "साफ़"
 #. data/junk.json: junk_spent_nari_stone.lore (a line about it)
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr "नीला रंग उड़ने पर हीरे जैसा पारदर्शी। राज्यों की राजधानियों के पत्थर ख़रीदार इन्हें पिघलाकर काँच बनाते हैं।"
+
+msgid "Click the float!"
+msgstr "फ़्लोट पर क्लिक करें!"
 
 msgid "Close"
 msgstr "बंद करें"
@@ -3456,6 +3480,9 @@ msgstr "घर’…"
 msgid "Hooked!"
 msgstr "फँस गई!"
 
+msgid "Hooking"
+msgstr "हुक लगाना"
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr "गरम खाना"
@@ -3611,6 +3638,9 @@ msgstr "वह फ़ॉरवे के प्रकाशस्तंभ क�
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "वह गाकर शिकार को पानी तक बुलाती है। उसके गीत की लहर पर सवार हो, फिर उसकी ताल निभाओ।"
 
+msgid "It slipped away"
+msgstr "वह फिसल गई"
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "वह पंख जैसे पर फैलाकर पानी से उछलती है और आरा आगे करके तुम्हारे जहाज़ से होड़ लगाती है, जब तक थककर गिर न जाए।"
@@ -3637,6 +3667,9 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "आज वह %d और मछली खाएगा। मछली जितनी अच्छी, बदले में कुछ देने की उतनी ज़्यादा संभावना।"
 msgstr[1] "आज वह %d और मछलियाँ खाएगा। मछली जितनी अच्छी, बदले में कुछ देने की उतनी ज़्यादा संभावना।"
+
+msgid "It's curious…"
+msgstr "वह उत्सुक है…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "उसका पेट भर गया है। वह पेट सहलवाने के लिए पीठ के बल लोट जाता है। शायद कल फिर खाए।"
@@ -5256,6 +5289,9 @@ msgstr "गुणवत्ता"
 msgid "Quality bobber"
 msgstr "क्वालिटी बॉबर"
 
+msgid "Quick hook!"
+msgstr "तेज़ हुक!"
+
 msgid "Quick!"
 msgstr "फ़टाफ़ट!"
 
@@ -5858,6 +5894,9 @@ msgstr "उन्हें भगाओ"
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
 msgstr "उन्हें भगाओ!"
+
+msgid "Scared it off!"
+msgstr "डरा दिया!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -6791,6 +6830,9 @@ msgstr "केकड़ों को टैप करें जब वे अप
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr "नीचे आती मछली की परछाइयों पर टैप करें, रंग कोई भी हो। लहरों या कचरे पर कभी नहीं, और कोई परछाई निकलने न दें।"
+
+msgid "Tap the float!"
+msgstr "फ़्लोट पर टैप करें!"
 
 msgid "Tap to close"
 msgstr "बंद करने के लिए टैप करें"

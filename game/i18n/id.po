@@ -255,6 +255,9 @@ msgstr "Legenda atau ikan Hash di siang hari"
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Seutas sulur karet milik Wood People. Bagus jadi tali."
 
+msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
+msgstr "Sentuhan ringan pada pelampung: mula-mula, ketukan saat ikan mencolek tak lagi menakuti ikan, lalu membuat ikan menyambar lebih cepat, dan sambaran yang lolos memakan lebih sedikit energi."
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "Ikan terbang kecil. Jaga ia di dalam ombak saat ia meluncur dan menyelam."
@@ -285,6 +288,13 @@ msgstr "Tenda perjalanan seorang pedagang, dengan dipan dan lampu batu fost. Ham
 
 msgid "A million pearls and no debts."
 msgstr "Sejuta Pearl dan tanpa utang."
+
+#, c-format
+msgid "A missed bite costs %d%% of an energy bar."
+msgstr "Sambaran yang lolos memakan %d%% satu bar energi."
+
+msgid "A missed bite costs nothing."
+msgstr "Sambaran yang lolos tidak memakan apa pun."
 
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
@@ -513,6 +523,17 @@ msgstr "Sekawanan Walking Skin melayang keluar dari Bahyum, tepat melintasi jala
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "Seekor Egua jinak terikat di belakang gerobak. Sekarang milik Sinoi!"
+
+#, c-format
+msgid "A tap on a nibble brings the bite %s s sooner."
+msgstr "Ketukan saat ikan mencolek membuat sambaran datang %s dtk lebih cepat."
+
+msgid "A tap on a nibble does nothing."
+msgstr "Ketukan saat ikan mencolek tidak berpengaruh."
+
+#, c-format
+msgid "A tap on a nibble scares the fish: the bite comes %s s later."
+msgstr "Ketukan saat ikan mencolek menakuti ikan: sambaran datang %s dtk lebih lambat."
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
@@ -1382,6 +1403,9 @@ msgstr "Cerah"
 #. data/junk.json: junk_spent_nari_stone.lore (a line about it)
 msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
 msgstr "Bening seperti berlian setelah birunya pudar. Pembeli batu di ibu kota kerajaan meleburnya jadi kaca."
+
+msgid "Click the float!"
+msgstr "Klik pelampungnya!"
 
 msgid "Close"
 msgstr "Tutup"
@@ -3414,6 +3438,9 @@ msgstr "Ru’mah’…"
 msgid "Hooked!"
 msgstr "Kena!"
 
+msgid "Hooking"
+msgstr "Menyentak"
+
 #. data/achievements.json: hot_meals.name
 msgid "Hot Meals"
 msgstr "Makanan Hangat"
@@ -3569,6 +3596,9 @@ msgstr "Ia tinggal di bebatuan di bawah mercusuar Forway. Sekali menggigit, tak 
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Ia bernyanyi memanggil mangsa ke air. Tunggangi ombak lagunya, lalu ikuti iramanya."
 
+msgid "It slipped away"
+msgstr "Ikannya lolos"
+
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "Ia membentangkan sirip sayapnya, melompat dari air dan berlomba dengan kapalmu, gergaji di depan, sampai lelah dan jatuh kembali."
@@ -3594,6 +3624,9 @@ msgstr "Butuh pemancing kuat untuk menaikkan dua ekor sehari, kecuali kamu dari 
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "Hari ini dia masih mau makan %d ikan lagi. Makin bagus ikannya, makin mungkin dia membalas."
+
+msgid "It's curious…"
+msgstr "Ikannya penasaran…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Dia sudah kenyang. Dia berguling telentang minta digosok perutnya. Mungkin besok dia makan lagi."
@@ -5208,6 +5241,9 @@ msgstr "Kualitas"
 msgid "Quality bobber"
 msgstr "Pelampung kualitas"
 
+msgid "Quick hook!"
+msgstr "Sentakan cepat!"
+
 msgid "Quick!"
 msgstr "Cepat!"
 
@@ -5810,6 +5846,9 @@ msgstr "Usir mereka"
 #. data/road_events.json: wozen_pack: a choice (a button)
 msgid "Scare them off!"
 msgstr "Usir mereka!"
+
+msgid "Scared it off!"
+msgstr "Ikannya kabur!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -6737,6 +6776,9 @@ msgstr "Ketuk kepiting saat mereka muncul dari lubang, sebelum menggigit ikanmu.
 #. data/fight_modes.json: shadow_taps.hint
 msgid "Tap the fish shadows as they scroll down, whatever their colour. Never the ripples or the trash, and don't let a shadow slip past."
 msgstr "Ketuk bayangan ikan saat turun, apa pun warnanya. Jangan pernah riak atau sampah, dan jangan biarkan bayangan lolos."
+
+msgid "Tap the float!"
+msgstr "Ketuk pelampungnya!"
 
 msgid "Tap to close"
 msgstr "Ketuk untuk menutup"
