@@ -173,8 +173,9 @@ static func days_for(place: String, fishing: Dictionary) -> int:
 
 
 ## Sets out: pays the fee and records the trip. Returns {"ok", "reason",
-## "outcome"}: "tired" (no energy: sleep first) or "pearls" (can't pay the
-## fee). An ocean zone farther out (issue #432; Deovandski: "both day and
+## "outcome"}: "tired" (no energy: sleep first), "gear" (the water needs a
+## rod or tackle he hasn't got, issue #708: Gear.missing_for()) or "pearls"
+## (can't pay the fee). An ocean zone farther out (issue #432; Deovandski: "both day and
 ## cost") costs more and takes days at sea first, nights on deck: the days
 ## pass as any night does (the loans grow, his morning Steen), and if the
 ## sharks come in one of them the trip is off ("night", with the night's
@@ -183,6 +184,9 @@ static func start(save: Dictionary, place: String, fishing: Dictionary) -> Dicti
 	var play: Dictionary = save.play
 	if int(play.get("energy", 0)) <= 0:
 		return {"ok": false, "reason": "tired", "outcome": ""}
+	var missing := Gear.missing_for(save, fishing)
+	if missing != "":
+		return {"ok": false, "reason": "gear", "outcome": "", "missing": missing}
 	var cost := fee_for(place, fishing)
 	if int(save.get("pearls", 0)) < cost:
 		return {"ok": false, "reason": "pearls", "outcome": ""}
@@ -196,11 +200,19 @@ static func start(save: Dictionary, place: String, fishing: Dictionary) -> Dicti
 			return {"ok": false, "reason": "night", "outcome": outcome}
 	# Day or night is the Time Keeper's (issue #467), as he sets out.
 	play.trip = {"place": place, "kind": str(fishing.get("kind", "shore")), "spot": str(fishing.get("spot", "")), "night": TimeKeeper.is_night(save)}
+	if float(fishing.get("energy_rate", 1.0)) != 1.0:
+		play.trip.energy_rate = float(fishing.energy_rate)   # Endlessboil's heat (issue #708)
 	if water != "":
 		play.trip.water = water
 	if str(fishing.get("kind", "")) == "ocean":
 		Achievements.count(save, "ocean_trips")   # Open Water (issue #513)
 	return {"ok": true, "reason": "", "outcome": ""}
+
+
+## How much faster his energy goes on this trip (Endlessboil's Boiling Lake:
+## twice, issue #708).
+static func energy_rate(save: Dictionary) -> float:
+	return float(save.get("play", {}).get("trip", {}).get("energy_rate", 1.0))
 
 
 static func active(save: Dictionary) -> bool:

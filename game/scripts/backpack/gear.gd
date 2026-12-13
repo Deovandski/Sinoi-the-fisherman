@@ -214,10 +214,48 @@ static func legend_rods() -> Array:
 
 # --- The market ------------------------------------------------------------------------
 
+## Whether `e` is sold at `place`: everywhere, unless it lists 'sold_at'.
+static func sold_here(e: Dictionary, place: String) -> bool:
+	var at: Array = e.get("sold_at", [])
+	return at.is_empty() or at.has(place)
+
+
+## What `fishing` (a place's fishing entry) needs that `save`'s backpack
+## doesn't carry (issue #708): "" when he has it all, else "rod" (a rod of
+## the 'ball' or better) or "tackle".
+static func missing_for(save: Dictionary, fishing: Dictionary) -> String:
+	var needs: Dictionary = fishing.get("needs", {})
+	if needs.is_empty():
+		return ""
+	var c := carried(Bags.backpack(save.get("play", {})))
+	if needs.has("ball") and ball_rank(str((c.rod as Dictionary).get("ball", "pearl"))) < ball_rank(str(needs.ball)):
+		return "rod"
+	if needs.has("tackle") and not (c.tackle as Array).any(func(t): return str(t.get("id", "")) == str(needs.tackle)):
+		return "tackle"
+	return ""
+
+
+## The line saying what's missing to fish there.
+static func missing_text(fishing: Dictionary, what: String) -> String:
+	var needs: Dictionary = fishing.get("needs", {})
+	match what:
+		"rod":
+			return TranslationServer.translate("Only a %s rod or better can fish here.") % Money.ball_name(str(needs.get("ball", "")))
+		"tackle":
+			var t := entry(str(needs.get("tackle", "")))
+			var where: Array = t.get("sold_at", [])
+			var name := TranslationServer.translate(str(t.get("name", "")))
+			if where.is_empty():
+				return TranslationServer.translate("Fishing here takes a %s.") % name
+			return TranslationServer.translate("Fishing here takes a %s, sold at %s.") % [name, ", ".join(where.map(func(p): return TranslationServer.translate(str(p))))]
+	return ""
+
+
 ## What a market offers him: rods no worse than his in weight and ball (his
 ## own left out, cheapest first, at most `max_rods`), better reels, and the
-## tackle he doesn't carry.
-static func offers(bag: Backpack, max_rods := 6) -> Dictionary:
+## tackle he doesn't carry. Tackle with a 'sold_at' only at those markets
+## (`place`; issue #708: the Heat-proof leader at Endlessfog).
+static func offers(bag: Backpack, max_rods := 6, place := "") -> Dictionary:
 	var c := carried(bag)
 	var rod: Dictionary = c.rod
 	var w := weight_rank(str(rod.get("weight", "light")))
@@ -232,7 +270,7 @@ static func offers(bag: Backpack, max_rods := 6) -> Dictionary:
 		"rods": out_rods.slice(0, max_rods),
 		"reels": reels().filter(func(r): return ball_rank(str(r.ball)) > rb),
 		# Nets lie on the tackle stall (issue #349), better than his only.
-		"tackle": tackle().filter(func(t): return not (c.tackle as Array).has(t)) + nets().filter(func(n): return ball_rank(str(n.ball)) > nb),
+		"tackle": tackle().filter(func(t): return not (c.tackle as Array).has(t) and sold_here(t, place)) + nets().filter(func(n): return ball_rank(str(n.ball)) > nb),
 		"camps": camps(),   # every one, as often as he likes (issue #279)
 	}
 

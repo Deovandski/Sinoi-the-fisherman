@@ -4,7 +4,10 @@ extends Node
 ## size) in each language, and fails if any text:
 ## - runs past the screen's edge (OFFSCREEN);
 ## - is a one-line label wider than its box (CUT);
-## - is cut on purpose (CLIP: clip_text) or ends in "..." (ELLIPSIS).
+## - is cut on purpose (CLIP: clip_text) or ends in "..." (ELLIPSIS);
+## - is drawn over other text (OVERLAP, issue #706): two pieces of text whose
+##   letters cover each other, unless something opaque (a panel, a pop-up)
+##   is drawn between them.
 ## Each problem names the language, the screen and the text. Headless:
 ##   godot --headless --path game res://tests/text_fit.tscn               # all 15
 ##   godot --headless --path game res://tests/text_fit.tscn -- pt de ar   # some
@@ -380,12 +383,137 @@ func _check(code: String, screen: String, root: Node) -> void:
 				kind = "CUT"
 		if kind == "":
 			continue
-		var line := "%s\t%s\t%s\t%s\t%s" % [code, screen, kind, ctl.get_class(), text.replace("\n", " ").left(50)]
-		if _seen.has(line):
+		_report(code, screen, kind, ctl.get_class(), text, "(x %d to %d, screen %d)" % [r.position.x, r.end.x, view.x])
+	_check_overlaps(code, screen, root, view)
+
+
+func _report(code: String, screen: String, kind: String, what: String, text: String, where: String) -> void:
+	var line := "%s\t%s\t%s\t%s\t%s" % [code, screen, kind, what, text.replace("\n", " ").left(50)]
+	if _seen.has(line):
+		return
+	_seen[line] = true
+	_problems += 1
+	print("TEXT FIT\t" + line + "\t" + where)
+
+
+## Text over text (issue #706; Deovandski: "YES!" to a test that catches it).
+## Every piece of text on the screen gets the rect its letters take (not its
+## box, which is often wider); two that cover each other by more than a pixel
+## fail, unless one is inside the other (a button's own label), they're on
+## different canvas layers, or something opaque is drawn between them (a
+## panel or a pop-up over the screen's text).
+func _check_overlaps(code: String, screen: String, root: Node, view: Vector2) -> void:
+	var texts: Array = []      # [control, ink rect, order]
+	var covers: Array = []     # [control, rect, order]: opaque things
+	var order := 0
+	for c in root.find_children("*", "Control", true, false):
+		order += 1
+		var ctl := c as Control
+		if not ctl.is_visible_in_tree():
 			continue
-		_seen[line] = true
-		_problems += 1
-		print("TEXT FIT\t" + line + "\t(x %d to %d, screen %d)" % [r.position.x, r.end.x, view.x])
+		if _opaque(ctl):
+			covers.append([ctl, ctl.get_global_rect(), order])
+		if _text(ctl).strip_edges() == "":
+			continue
+		var seen := _seen_rect(ctl, Rect2(Vector2.ZERO, view))
+		var ink := _ink_rect(ctl).intersection(seen)
+		if ink.size.x > 0.0 and ink.size.y > 0.0:
+			texts.append([ctl, ink, order])
+	for i in texts.size():
+		for j in range(i + 1, texts.size()):
+			var a: Control = texts[i][0]
+			var b: Control = texts[j][0]
+			var both: Rect2 = (texts[i][1] as Rect2).intersection(texts[j][1])
+			if both.size.x < 2.0 or both.size.y < 2.0:
+				continue
+			if a.is_ancestor_of(b) or b.is_ancestor_of(a) or _layer(a) != _layer(b):
+				continue
+			if _covered_between(covers, texts[i], texts[j], both):
+				continue
+			_report(code, screen, "OVERLAP", a.get_class() + "/" + b.get_class(), "%s | %s" % [_text(a).left(24), _text(b).left(24)],
+				"(at %d,%d, %dx%d)" % [both.position.x, both.position.y, both.size.x, both.size.y])
+
+
+## Whether something opaque is drawn after the first text and under the
+## second, covering where they meet.
+static func _covered_between(covers: Array, first: Array, second: Array, where: Rect2) -> bool:
+	var top: Control = second[0]
+	for k in covers:
+		var o: Control = k[0]
+		if int(k[2]) <= int(first[2]) or (first[0] as Control) == o or o.is_ancestor_of(first[0]):
+			continue
+		if int(k[2]) > int(second[2]) and not o.is_ancestor_of(top):
+			continue
+		if (k[1] as Rect2).encloses(where):
+			return true
+	return false
+
+
+## Draws over what's behind it: a panel with a solid background or a solid
+## colour.
+static func _opaque(ctl: Control) -> bool:
+	if ctl is ColorRect:
+		return (ctl as ColorRect).color.a >= 0.8
+	if ctl is PanelContainer or ctl is Panel:
+		var box := ctl.get_theme_stylebox("panel")
+		return box is StyleBoxFlat and (box as StyleBoxFlat).bg_color.a >= 0.8 or box is StyleBoxTexture
+	return false
+
+
+static func _layer(ctl: Control) -> int:
+	var p := ctl.get_parent()
+	while p != null:
+		if p is CanvasLayer:
+			return (p as CanvasLayer).layer
+		p = p.get_parent()
+	return 0
+
+
+## Where a control's letters are, roughly: its lines' width and height, placed
+## by its alignment inside its box.
+static func _ink_rect(ctl: Control) -> Rect2:
+	var r := ctl.get_global_rect()
+	if ctl is RichTextLabel:
+		var rt := ctl as RichTextLabel
+		return Rect2(r.position, Vector2(minf(rt.get_content_width(), r.size.x), minf(rt.get_content_height(), r.size.y)))
+	var font := ctl.get_theme_font("font")
+	var fs := ctl.get_theme_font_size("font_size")
+	var text := _text(ctl)
+	var w := 0.0
+	var h := 0.0
+	var halign := HORIZONTAL_ALIGNMENT_CENTER
+	var valign := VERTICAL_ALIGNMENT_CENTER
+	if ctl is Label:
+		var l := ctl as Label
+		var lines := maxi(l.get_visible_line_count(), 1)
+		h = lines * font.get_height(fs) + (lines - 1) * l.get_theme_constant("line_spacing")
+		w = minf(FitLabel.widest_line(text, font, fs), r.size.x)
+		halign = l.horizontal_alignment
+		valign = l.vertical_alignment
+	elif ctl is Button:
+		var bt := ctl as Button
+		w = minf(FitLabel.widest_line(text, font, fs), r.size.x)
+		h = minf(font.get_height(fs) * maxf(1.0, text.count("\n") + 1), r.size.y)
+		halign = bt.alignment
+	var x := r.position.x
+	match halign:
+		HORIZONTAL_ALIGNMENT_CENTER, HORIZONTAL_ALIGNMENT_FILL:
+			x += (r.size.x - w) / 2.0
+		HORIZONTAL_ALIGNMENT_RIGHT:
+			x += r.size.x - w
+		_:
+			pass
+	if ctl.is_layout_rtl() and halign in [HORIZONTAL_ALIGNMENT_LEFT, HORIZONTAL_ALIGNMENT_RIGHT]:
+		x = r.position.x + r.end.x - x - w   # mirrored
+	var y := r.position.y
+	match valign:
+		VERTICAL_ALIGNMENT_CENTER, VERTICAL_ALIGNMENT_FILL:
+			y += (r.size.y - h) / 2.0
+		VERTICAL_ALIGNMENT_BOTTOM:
+			y += r.size.y - h
+		_:
+			pass
+	return Rect2(x, y, w, minf(h, r.size.y))
 
 
 ## The part of the screen a control can show in: the screen, cut down by every

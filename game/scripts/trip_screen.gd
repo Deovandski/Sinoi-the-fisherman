@@ -436,8 +436,9 @@ func _process(delta: float) -> void:
 ## a sunrise is a new day. Returns false when the trip can't go on (out of
 ## energy, or the night brought the sharks).
 func _spend(seconds: float) -> bool:
-	# A net drains the energy twice as fast (issue #349; Deovandski).
-	var r := TimeKeeper.play(_save, seconds, 2.0 if _net_on else 1.0)
+	# A net drains the energy twice as fast (issue #349; Deovandski), and so
+	# does Endlessboil's heat (issue #708).
+	var r := TimeKeeper.play(_save, seconds, (2.0 if _net_on else 1.0) * Trip.energy_rate(_save))
 	_scene.energy_part = TimeKeeper.bar_left(_save)
 	if int(r.bars) > 0:
 		SaveManager.save_local()

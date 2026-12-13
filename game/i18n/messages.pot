@@ -625,6 +625,10 @@ msgstr ""
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr ""
 
+#. data/fish.json: rakili.description
+msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
+msgstr ""
+
 #: scripts/boat_chart.gd
 #: scripts/play_map.gd
 #, c-format
@@ -687,8 +691,16 @@ msgstr ""
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr ""
 
+#. data/gear.json: tackle_heat_leader.about
+msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
+msgstr ""
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
+msgstr ""
+
+#. data/fish.json: kumurso.description
+msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr ""
 
 #. data/fish.json: lyngame.description
@@ -1256,6 +1268,11 @@ msgstr ""
 msgid "Boat paint"
 msgstr ""
 
+#. data/fish.json: salauo.region
+#. data/fish.json: hash_salauo.region
+msgid "Boiling Lake"
+msgstr ""
+
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
 msgstr ""
@@ -1726,6 +1743,14 @@ msgstr ""
 #. data/places.json: Tastyleaf.water
 #. data/places.json: Ganyrami.water
 msgid "Coast"
+msgstr ""
+
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr ""
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
 msgstr ""
 
 #. data/roundies.json: cocona_shell.name
@@ -2801,6 +2826,10 @@ msgstr ""
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
 msgstr ""
 
+#. data/fish.json: rakili.lore
+msgid "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars."
+msgstr ""
+
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr ""
@@ -3062,8 +3091,22 @@ msgstr ""
 msgid "Fishing"
 msgstr ""
 
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Fishing here takes a %s, sold at %s."
+msgstr ""
+
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Fishing here takes a %s."
+msgstr ""
+
 #: scripts/map/styles.gd
 msgid "Fishing lines"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -3419,6 +3462,10 @@ msgstr ""
 #. data/fish.json: dugoshi.region
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
+msgstr ""
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
 msgstr ""
 
 #. data/restaurants.json: food_paste.about (what the dish is)
@@ -3887,6 +3934,10 @@ msgstr ""
 msgid "Hash Kasabodi"
 msgstr ""
 
+#. data/fish.json: hash_kumurso.name
+msgid "Hash Kumurso"
+msgstr ""
+
 #. data/fish.json: hash_luchuka.name
 msgid "Hash Luchuka"
 msgstr ""
@@ -3923,8 +3974,16 @@ msgstr ""
 msgid "Hash Piratu"
 msgstr ""
 
+#. data/fish.json: hash_rakili.name
+msgid "Hash Rakili"
+msgstr ""
+
 #. data/fish.json: hash_rusiara.name
 msgid "Hash Rusiara"
+msgstr ""
+
+#. data/fish.json: hash_salauo.name
+msgid "Hash Salauo"
 msgstr ""
 
 #. data/fish.json: hash_samiena.name
@@ -4034,6 +4093,10 @@ msgstr ""
 msgid "Hearty Cocona Stew"
 msgstr ""
 
+#. data/gear.json: tackle_heat_leader.name
+msgid "Heat-proof leader"
+msgstr ""
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr ""
@@ -4075,6 +4138,11 @@ msgstr ""
 msgid "Hifuna"
 msgstr ""
 
+#. data/fish.json: kumurso.region
+#. data/fish.json: hash_kumurso.region
+msgid "Hifuna's lakes and the top of Lukewarm Lake"
+msgstr ""
+
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
 #. data/fish.json: hash_galokamp.lore
@@ -4102,6 +4170,9 @@ msgstr ""
 #. data/fish.json: hash_bozumola.lore
 #. data/fish.json: hash_piratu.lore
 #. data/fish.json: hash_lyngame.lore
+#. data/fish.json: hash_rakili.lore
+#. data/fish.json: hash_salauo.lore
+#. data/fish.json: hash_kumurso.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr ""
 
@@ -4362,6 +4433,10 @@ msgstr ""
 msgid "Iron Ring"
 msgstr ""
 
+#. data/fish.json: salauo.lore
+msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
+msgstr ""
+
 #: scripts/backpack/backpack_view.gd
 msgid "It doesn't fit there"
 msgstr ""
@@ -4618,6 +4693,10 @@ msgstr ""
 
 #: scripts/sinoi_screen.gd
 msgid "Knows what waits on the way."
+msgstr ""
+
+#. data/fish.json: kumurso.name
+msgid "Kumurso"
 msgstr ""
 
 #. data/places.json: SweetLake.water
@@ -5146,6 +5225,19 @@ msgstr ""
 msgid "Merchants here sometimes offer a free ride."
 msgstr ""
 
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr ""
+
+#. data/fish.json: rakili.region
+#. data/fish.json: hash_rakili.region
+msgid "Midridge Ponds"
+msgstr ""
+
+#. data/places.json: Sundeath.water
+msgid "Midridge Ponds, at the desert's edge"
+msgstr ""
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr ""
@@ -5576,10 +5668,6 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#. data/places.json: Sundeath.water
-msgid "None (desert edge)"
-msgstr ""
-
 #. data/places.json: Gandew.water
 msgid "None (desert)"
 msgstr ""
@@ -5907,6 +5995,11 @@ msgstr ""
 msgid "One’mor’hill’…"
 msgstr ""
 
+#: scripts/backpack/gear.gd
+#, c-format
+msgid "Only a %s rod or better can fish here."
+msgstr ""
+
 #: scripts/trip_screen.gd
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr ""
@@ -5965,6 +6058,10 @@ msgstr ""
 #. data/fish.json: medgarupa.region
 #. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
+msgstr ""
+
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
 msgstr ""
 
 #: scripts/fight/modes/coral_spiral.gd
@@ -6459,6 +6556,10 @@ msgstr ""
 msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr ""
 
+#. data/fish.json: rakili.name
+msgid "Rakili"
+msgstr ""
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 #: scripts/trip_screen.gd
@@ -6714,6 +6815,7 @@ msgstr ""
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr ""
 
@@ -7021,6 +7123,10 @@ msgstr ""
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr ""
 
+#. data/fish.json: salauo.name
+msgid "Salauo"
+msgstr ""
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr ""
@@ -7096,6 +7202,10 @@ msgstr ""
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
+msgstr ""
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
 msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
@@ -8528,6 +8638,10 @@ msgstr ""
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr ""
 
+#. data/fish.json: kumurso.lore
+msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
+msgstr ""
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr ""
@@ -9037,6 +9151,10 @@ msgstr ""
 msgid "Too hot for Sinoi. He'll never go there."
 msgstr ""
 
+#. data/fish.json: salauo.description
+msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
+msgstr ""
+
 #: scripts/fight/modes/cast_length.gd
 msgid "Too long"
 msgstr ""
@@ -9403,6 +9521,9 @@ msgstr ""
 #. data/fish.json: hash_bozumola.description
 #. data/fish.json: hash_piratu.description
 #. data/fish.json: hash_lyngame.description
+#. data/fish.json: hash_rakili.description
+#. data/fish.json: hash_salauo.description
+#. data/fish.json: hash_kumurso.description
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr ""
 

@@ -567,6 +567,10 @@ msgstr "성질 고약한 작은 산호초 물고기. 산호에서 산호로 튀�
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "추운 곳에서만 자라는 덩굴의 끊어진 한 가닥."
 
+#. data/fish.json: rakili.description
+msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
+msgstr "강인한 사막의 작은 물고기. 진흙 속으로 다시 꿈틀대며 들어가기 전에 탭해서 끌어올려요."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "낚시 여행은 %s 들어요. 가진 돈은 %s."
@@ -623,9 +627,17 @@ msgstr "윙가가 포웨이의 검은 봉인이 찍힌 파란 봉투를 가져�
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "Winga가 표시 네 개가 그려진 쪽지를 떨어뜨린다. 사채업자 한 명당 하나씩."
 
+#. data/gear.json: tackle_heat_leader.about
+msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
+msgstr "철사 목줄과 살라우오 가죽 장갑: 엔들리스보일의 보일링 호수에서 낚시하려면 필요한 것. 엔들리스포그에서만 팔아요."
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "워젠 무리"
+
+#. data/fish.json: kumurso.description
+msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
+msgstr "뭐든 빨아들이는 주름진 풀뜯이 물고기. 이렇게 남쪽에선 드물어요: 파고들 때 버텨요."
 
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
@@ -1098,6 +1110,11 @@ msgstr "청사진 지도"
 msgid "Boat paint"
 msgstr "배 칠"
 
+#. data/fish.json: salauo.region
+#. data/fish.json: hash_salauo.region
+msgid "Boiling Lake"
+msgstr "보일링 호수"
+
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
 msgstr "펄펄 끓는 라멘"
@@ -1511,6 +1528,14 @@ msgstr "서툰"
 #. data/places.json: Ganyrami.water
 msgid "Coast"
 msgstr "해안"
+
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "코코나 여관"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "코코나 섬"
 
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
@@ -2388,6 +2413,10 @@ msgstr "모든 기술"
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
 msgstr "20분마다 크루로 늪 곳곳에서 '크헉'. 숨 쉬러 올라오는 피라투예요. 톱을 챙기세요."
 
+#. data/fish.json: rakili.lore
+msgid "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars."
+msgstr "해마다 연못이 마르고, 해마다 이 녀석은 돌아와요. 알이 진흙 속에서 비를 기다리거든요. 선데스 아이들은 병에 키워요."
+
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "다들 나리 젤을 사니까 빈 병이 어디에나 있어요. 물속에도."
@@ -2607,8 +2636,19 @@ msgstr "같이 낚시하기"
 msgid "Fishing"
 msgstr "낚시"
 
+#, c-format
+msgid "Fishing here takes a %s, sold at %s."
+msgstr "여기서 낚시하려면 %s이(가) 필요해요. %s에서 팔아요."
+
+#, c-format
+msgid "Fishing here takes a %s."
+msgstr "여기서 낚시하려면 %s이(가) 필요해요."
+
 msgid "Fishing lines"
 msgstr "낚싯줄"
+
+msgid "Fishing spot: all Sinoi can do here is fish and sleep."
+msgstr "낚시터: 시노이는 여기서 낚시와 잠만 할 수 있어요."
 
 #, c-format
 msgid "Fishing: %s"
@@ -2922,6 +2962,10 @@ msgstr "가니라미 만"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "가니라미 만과 미드워터"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "가니라미 만, 가니라미의 물이 바다와 만나는 곳"
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
@@ -3337,6 +3381,10 @@ msgstr "해시 카르코이"
 msgid "Hash Kasabodi"
 msgstr "해시 카사보디"
 
+#. data/fish.json: hash_kumurso.name
+msgid "Hash Kumurso"
+msgstr "해시 쿠무르소"
+
 #. data/fish.json: hash_luchuka.name
 msgid "Hash Luchuka"
 msgstr "해시 루추카"
@@ -3373,9 +3421,17 @@ msgstr "해시 피라스파"
 msgid "Hash Piratu"
 msgstr "해시 피라투"
 
+#. data/fish.json: hash_rakili.name
+msgid "Hash Rakili"
+msgstr "해시 라킬리"
+
 #. data/fish.json: hash_rusiara.name
 msgid "Hash Rusiara"
 msgstr "해시 루시아라"
+
+#. data/fish.json: hash_salauo.name
+msgid "Hash Salauo"
+msgstr "해시 살라우오"
 
 #. data/fish.json: hash_samiena.name
 msgid "Hash Samiena"
@@ -3470,6 +3526,10 @@ msgstr "%s(으)로 돌아가는 중"
 msgid "Hearty Cocona Stew"
 msgstr "푸짐한 코코나 스튜"
 
+#. data/gear.json: tackle_heat_leader.name
+msgid "Heat-proof leader"
+msgstr "내열 목줄"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "무거움"
@@ -3508,6 +3568,11 @@ msgstr "오’늘’숨’었’어’"
 msgid "Hifuna"
 msgstr "히푸나"
 
+#. data/fish.json: kumurso.region
+#. data/fish.json: hash_kumurso.region
+msgid "Hifuna's lakes and the top of Lukewarm Lake"
+msgstr "히푸나의 호수들과 루크웜 호수 북쪽"
+
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
 #. data/fish.json: hash_galokamp.lore
@@ -3535,6 +3600,9 @@ msgstr "히푸나"
 #. data/fish.json: hash_bozumola.lore
 #. data/fish.json: hash_piratu.lore
 #. data/fish.json: hash_lyngame.lore
+#. data/fish.json: hash_rakili.lore
+#. data/fish.json: hash_salauo.lore
+#. data/fish.json: hash_kumurso.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "히푸나의 독이 물속에 스며들었어요: 더 크고, 비뚤어지고, 사나워요. 아무도 먹지 않아요. 현상금 게시판은 증거에 돈을 줘요."
 
@@ -3745,6 +3813,10 @@ msgstr "가’방’으’로’들’어’가’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "쇠반지"
+
+#. data/fish.json: salauo.lore
+msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
+msgstr "보일링 호수에서 나올 때 이미 익어 있어요. 다만 맨손으로 잡지 마요. 안 그러면 익는 건 당신이에요."
 
 msgid "It doesn't fit there"
 msgstr "거기엔 안 들어가요"
@@ -3958,6 +4030,10 @@ msgstr "가는 길에 얼마나 기다리는지 알아요."
 
 msgid "Knows what waits on the way."
 msgstr "가는 길에 무엇이 기다리는지 알아요."
+
+#. data/fish.json: kumurso.name
+msgid "Kumurso"
+msgstr "쿠무르소"
 
 #. data/places.json: SweetLake.water
 msgid "Lake"
@@ -4404,6 +4480,19 @@ msgstr "이곳 상인들은 공짜 동승을 드물게 제안해요. 하트가 �
 msgid "Merchants here sometimes offer a free ride."
 msgstr "이곳 상인들은 가끔 공짜 동승을 제안해요."
 
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "미드리지"
+
+#. data/fish.json: rakili.region
+#. data/fish.json: hash_rakili.region
+msgid "Midridge Ponds"
+msgstr "미드리지 연못"
+
+#. data/places.json: Sundeath.water
+msgid "Midridge Ponds, at the desert's edge"
+msgstr "사막 끝의 미드리지 연못"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "미드워터"
@@ -4757,10 +4846,6 @@ msgstr "아무도 안 사요: 버리세요"
 msgid "None"
 msgstr "없음"
 
-#. data/places.json: Sundeath.water
-msgid "None (desert edge)"
-msgstr "없음 (사막 가장자리)"
-
 #. data/places.json: Gandew.water
 msgid "None (desert)"
 msgstr "없음 (사막)"
@@ -5030,6 +5115,10 @@ msgstr "한 손 플레이"
 msgid "One’mor’hill’…"
 msgstr "언’덕’하’나’더’…"
 
+#, c-format
+msgid "Only a %s rod or better can fish here."
+msgstr "%s 낚싯대 이상만 여기서 낚시할 수 있어요."
+
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "전설의 물고기는 무거운 사파이어 낚싯대만 버틸 수 있어요."
 
@@ -5080,6 +5169,10 @@ msgstr "아더사이드 해협"
 #. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "아더사이드 해협과 알데메리 리치"
+
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "아더사이드 해협, 섬 앞바다"
 
 msgid "Ouch!"
 msgstr "아야!"
@@ -5506,6 +5599,10 @@ msgstr "비가 그대로 흘러내려요. 시노이는 뽀송하게 푹 쉬고 �
 msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr "바다에 닳아 매끈해진 유리 같은, 도톰한 파란 키."
 
+#. data/fish.json: rakili.name
+msgid "Rakili"
+msgstr "라킬리"
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
@@ -5719,6 +5816,7 @@ msgstr "강돌"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "강"
 
@@ -5977,6 +6075,10 @@ msgstr "돛단 작은 배"
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "선원들은 갑판의 통에 살아 있는 암비루를 길러요. 몸부림치기 시작하면 항구로 돌아가요. 이틀 뒤 폭풍이 와요."
 
+#. data/fish.json: salauo.name
+msgid "Salauo"
+msgstr "살라우오"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "입’에’소’금’기’"
@@ -6053,6 +6155,10 @@ msgstr "샌들 랙 호스텔"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "모래 폭풍"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "샌드위치"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
@@ -7266,6 +7372,10 @@ msgstr "최고의 스위트룸과 왕실 연회."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "물고기가 강을 따라 쏜살같이 내려가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 바위를 피하고, 위로 밀어 줄을 통나무 위로 들어요. 거품을 잡아요."
 
+#. data/fish.json: kumurso.lore
+msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
+msgstr "히푸나도 못 죽이는 물고기. 밤이면 희미하게 초록빛을 내는데, 그게 좋은 징조였던 적은 없어요."
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "플로팅 에구아 호텔"
@@ -7697,6 +7807,10 @@ msgstr "너무 무거워요! 줄이 끊어졌어요"
 msgid "Too hot for Sinoi. He'll never go there."
 msgstr "시노이에게는 너무 더워요. 그는 절대 그곳에 가지 않아요."
 
+#. data/fish.json: salauo.description
+msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
+msgstr "너무 뜨거워 오래 못 쥐어요: 빠르게 탭하고, 절대 길게 누르지 말고, 끓는 물에서 감아올려요."
+
 msgid "Too long"
 msgstr "너무 길어요"
 
@@ -8017,6 +8131,9 @@ msgstr "웜 애시 호스텔"
 #. data/fish.json: hash_bozumola.description
 #. data/fish.json: hash_piratu.description
 #. data/fish.json: hash_lyngame.description
+#. data/fish.json: hash_rakili.description
+#. data/fish.json: hash_salauo.description
+#. data/fish.json: hash_kumurso.description
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr "히푸나의 독에 뒤틀렸어요. 더 크고 더 사나우며, 싸움의 모든 단계가 더 어려워요."
 

@@ -18,7 +18,7 @@ func _init() -> void:
 	_test_take_away()
 	_test_pack()
 	_test_not_sold()
-	_check(SaveManagerScript.VERSION >= 58, "the save knows take-away food (version 58)")
+	_check(SaveManagerScript.VERSION >= 59, "the save knows take-away food (version 59)")
 	if _failures == 0:
 		print("RESTAURANTS OK")
 	quit(1 if _failures > 0 else 0)

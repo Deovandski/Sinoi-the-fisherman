@@ -17,7 +17,8 @@
 		"With a net in the backpack, a trip from a boat (a spot whose 'boat' isn't the shore, spots.json; Deovandski: boats only) can cast the net instead of the rod: the same fight, and winning it hauls 'haul' (from, to) catches at once.",
 		"A net hauls light and medium fish only and never a Hash fish (Deovandski), adds 'quality' to each catch's quality roll (net fish are lower quality; a better net less so), and brings up 'junk' times the usual junk.",
 		"While the net is out, energy drains twice as fast (Deovandski: two energy bars a cast, double a rod's; on 2026-12-10, since energy follows the Time Keeper: energy drains twice as fast). Like rods and reels, a new net replaces the old one. Prices, hauls, quality and junk are Claude's first guess.",
-		"'legend' (issue #269; Deovandski, 2026-12-04: \"Only the top rod/tackle can handle those legends\") marks the rod that can land a legend fish (fish.json rules.legend): the heavy sapphire rod, the top one."
+		"'legend' (issue #269; Deovandski, 2026-12-04: \"Only the top rod/tackle can handle those legends\") marks the rod that can land a legend fish (fish.json rules.legend): the heavy sapphire rod, the top one.",
+		"'sold_at' (issue #708): a piece only those markets sell; the Heat-proof leader is Endlessfog's, the tackle the Boiling Lake at Endlessboil needs (places.json 'needs'). Its name and price are Claude's first guess; the Salauo-skin gloves are from the World Lore (Fauna.md › Salauo Skin: heat-proof gloves)."
 	],
 	"weights": [
 		{
@@ -276,6 +277,16 @@
 				"X"
 			],
 			"pearls": 250
+		},
+		{
+			"id": "tackle_heat_leader",
+			"name": "Heat-proof leader",
+			"about": "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog.",
+			"sold_at": ["Endlessfog"],
+			"shape": [
+				"X"
+			],
+			"pearls": 400
 		}
 	],
 	"nets": [
