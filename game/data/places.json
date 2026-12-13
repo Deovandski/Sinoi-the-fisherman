@@ -43,6 +43,11 @@
 		},
 		"water_regions": ["Sea & Islands"],
 		"main_roads": [["Forway", "Sanbi"], ["Sanbi", "Waterfall"], ["Waterfall", "Tolerideme"], ["Forway", "Flatland"], ["Forway", "Deltacross"], ["Deltacross", "Freeish"]],
+		"closed_roads": [
+			{"between": ["Flatland", "Sundeath"], "why": "sinoi", "about": "The desert road (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there; Sundeath is reached through the Freeish forests."},
+			{"between": ["Forway", "Bahyum"], "why": "sinoi", "about": "Forway to Tolerideme goes by Waterfall, never by Bahyum (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there."},
+			{"between": ["Bahyum", "Tolerideme"], "why": "sinoi", "about": "The other half of the Bahyum road (#777)."}
+		],
 		"off_limits": {
 			"Hifuna": "danger",
 			"Bahyum": "danger",

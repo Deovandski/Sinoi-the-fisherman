@@ -163,6 +163,19 @@ static func off_limits_why(id: String) -> String:
 	return str((all as Dictionary).get(id, ""))
 
 
+## A road Sinoi never takes (places.json travel.closed_roads; Deovandski,
+## 2026-12-13): its "why" ("sinoi": Sinoi himself does not travel there), or
+## "" if it's open. The desert between Sundeath and Flatland, and the Bahyum
+## road from Forway to Tolerideme.
+static func closed_road(a: String, b: String) -> String:
+	_load()
+	for c in _travel.get("closed_roads", []):
+		var pair: Array = c.get("between", [])
+		if pair.size() == 2 and ((pair[0] == a and pair[1] == b) or (pair[0] == b and pair[1] == a)):
+			return str(c.get("why", "sinoi"))
+	return ""
+
+
 ## The line that says why, for the map.
 static func off_limits_text(id: String) -> String:
 	match off_limits_why(id):
@@ -175,7 +188,8 @@ static func off_limits_text(id: String) -> String:
 
 ## The fewest circles from `from` to `to`: {"from", "to", "circles",
 ## "legs": [{"from", "to", "circles"}]}, or {} if no road or lane joins them
-## (or `to` is off limits; routes never pass through an off-limits place).
+## (or `to` is off limits; routes never pass through an off-limits place or
+## along a closed road).
 static func find(from: String, to: String) -> Dictionary:
 	if from == to or place(from).is_empty() or place(to).is_empty() or off_limits(to):
 		return {}
@@ -192,7 +206,7 @@ static func find(from: String, to: String) -> Dictionary:
 		done[u] = true
 		for r in routes():
 			var v := str(r.to) if str(r.from) == u else (str(r.from) if str(r.to) == u else "")
-			if v == "" or done.has(v) or off_limits(v):
+			if v == "" or done.has(v) or off_limits(v) or closed_road(u, v) != "":
 				continue
 			var d := int(dist[u]) + int(r.circles)
 			if not dist.has(v) or d < int(dist[v]):

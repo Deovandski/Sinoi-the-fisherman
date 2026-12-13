@@ -117,7 +117,7 @@ static func destinations(place: String) -> Array:
 	var out := []
 	for r in Travel.routes():
 		var other := str(r.to) if str(r.from) == place else (str(r.from) if str(r.to) == place else "")
-		if other != "" and not Travel.off_limits(other) and not out.has(other):
+		if other != "" and not Travel.off_limits(other) and Travel.closed_road(place, other) == "" and not out.has(other):
 			out.append(other)
 	out.sort()
 	return out

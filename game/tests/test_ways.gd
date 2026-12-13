@@ -20,6 +20,7 @@ func _init() -> void:
 	_test_merchant_ride()
 	_test_campfire_offer()
 	_test_reel()
+	_test_closed_roads()
 	_test_auto_nights_624()
 	_test_auto_nights_630()
 	if _failures == 0:
@@ -257,6 +258,24 @@ func _test_reel() -> void:
 	reel.go_to(2, false)
 	_check(seen == [2], "no signal when it doesn't move")
 	reel.free()
+
+
+## Closed roads (Deovandski, 2026-12-13, #777): never the desert between
+## Sundeath and Flatland, never Forway to Tolerideme by Bahyum.
+func _test_closed_roads() -> void:
+	_check(Travel.closed_road("Sundeath", "Flatland") == "sinoi" and Travel.closed_road("Flatland", "Sundeath") == "sinoi", "the desert road is closed, both ways: Sinoi himself does not travel there")
+	_check(Travel.closed_road("Forway", "Bahyum") != "" and Travel.closed_road("Tolerideme", "Bahyum") != "", "so is the Bahyum road")
+	_check(Travel.closed_road("Forway", "Sanbi") == "", "other roads are open")
+	for pair in [["Sundeath", "Flatland"], ["Flatland", "Sundeath"], ["Forway", "Tolerideme"], ["Tolerideme", "Forway"], ["Gandew", "Sundeath"]]:
+		var trip := Travel.find(pair[0], pair[1])
+		for leg in trip.get("legs", []):
+			_check(Travel.closed_road(str(leg.from), str(leg.to)) == "", "%s to %s never takes %s to %s" % [pair[0], pair[1], leg.from, leg.to])
+	_check(not Travel.find("Sundeath", "Flatland").is_empty(), "Sundeath and Flatland still reach each other, the long way")
+	var by_waterfall := false
+	for leg in Travel.find("Forway", "Tolerideme").legs:
+		by_waterfall = by_waterfall or str(leg.to) == "Waterfall"
+	_check(by_waterfall, "Forway to Tolerideme goes by Waterfall")
+	_check(not Merchants.destinations("Sundeath").has("Flatland") and not Merchants.destinations("Flatland").has("Sundeath"), "no merchant ride across the desert")
 
 
 func _check(ok: bool, what: String) -> void:
