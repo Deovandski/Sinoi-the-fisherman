@@ -3685,12 +3685,38 @@ def _thumb(up):
     return src
 
 
+def _middle_finger():
+    """A loan shark's no (Deovandski, 2026-12-13: "have it be a skwtch of a
+    middle finger instead"): the back of his fist, the middle finger up."""
+    w, h = 40, 44
+    src = new(w, h)
+    rect(src, 9, 22, 31, 36, "skin")                               # the fist
+    disc(src, 12.5, 21, 3.5, "skin")                               # the curled fingers' knuckles:
+    disc(src, 25, 21, 3, "skin")                                   # the index on one side,
+    disc(src, 29.5, 22.5, 2.5, "skin")                             # the ring and the little finger
+    line(src, 27, 21, 27, 27, "wood_dk")                           # the gap between those two
+    for x0, x1 in ((10, 15), (23, 26), (28, 30)):                  # the folded fingertips
+        line(src, x0, 28, x1, 28, "wood_dk")
+    rect(src, 16, 2, 22, 22, "skin")                               # the middle finger, up
+    rect(src, 17, 2, 21, 5, "skin_lt")                             # its nail
+    line(src, 17, 9, 21, 9, "wood_dk")                             # its knuckle creases
+    line(src, 17, 15, 21, 15, "wood_dk")
+    rect(src, 4, 27, 9, 34, "skin")                                # the thumb, tucked at the side
+    line(src, 5, 30, 9, 30, "wood_dk")
+    rect(src, 27, 20, 31, 36, "skin_lt")                           # the light on the hand's edge
+    rect(src, 9, 36, 31, 43, "purple")                             # his cuff
+    for x in range(10, 31, 3):
+        put(src, x, 39, "pink")
+    outline(src, "ink")
+    return src
+
+
 def letter_reply(up):
     """The shark's answer (issue #399): no words, Sinoi can't read. A
-    charcoal thumbs up (more time) or thumbs down, 140 x 104."""
+    charcoal thumbs up (more time), or his middle finger for no, 140 x 104."""
     img = new(140, 104)
-    thumb = _sketch(_thumb(up).resize((80, 88), Image.NEAREST), 400 if up else 401)
-    img.alpha_composite(thumb, (30, 8))
+    hand = _thumb(True) if up else _middle_finger()
+    img.alpha_composite(_sketch(hand.resize((80, 88), Image.NEAREST), 400 if up else 401), (30, 8))
     return img
 
 
