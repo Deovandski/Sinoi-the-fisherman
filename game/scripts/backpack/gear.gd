@@ -72,6 +72,10 @@ static func kind_of(id: String) -> String:
 		return "camp"
 	if id.begins_with("net_") and not entry_in(nets(), id).is_empty():
 		return "net"
+	# Take-away food from a restaurant (issue #712): carried like gear, so no
+	# market buys it and it isn't one of his fish.
+	if id.begins_with(Food.PREFIX) and not entry_in(Food.carried_entries(), id).is_empty():
+		return "food"
 	return ""
 
 
@@ -80,6 +84,8 @@ static func is_gear(id: String) -> bool:
 
 
 static func entry(id: String) -> Dictionary:
+	if id.begins_with(Food.PREFIX):
+		return entry_in(Food.carried_entries(), id)
 	return entry_in(all(), id)
 
 
@@ -101,6 +107,8 @@ static func shape(id: String) -> Array:
 
 ## The 16 px icon: the illustrator's when it exists, else the placeholder.
 static func icon(id: String) -> Texture2D:
+	if id.begins_with(Food.PREFIX):   # food shares a few pictures by its kind (issue #712)
+		return Art.tex("res://assets/placeholder/food/food_%s_icon16.png" % str(entry(id).get("icon", "bar")))
 	for folder in ["res://assets/illustrations/tackle/", "res://assets/tackle/", "res://assets/placeholder/tackle/"]:
 		var path := "%s%s_icon16.png" % [folder, id]
 		if ResourceLoader.exists(path):
@@ -341,6 +349,11 @@ static func rod_lands_text(rod: Dictionary) -> String:
 
 ## What a piece of gear does, in a line or two (the market and the backpack).
 static func about(e: Dictionary) -> String:
+	if e.get("food", false):   # take-away food (issue #712)
+		var text := TranslationServer.translate(str(e.get("about", "")))
+		if int(e.get("uses", 1)) > 1:
+			return text + " " + TranslationServer.translate("Feeds him %d times during a trip, %d energy each.") % [int(e.uses), int(e.energy)]
+		return text + " " + TranslationServer.translate("Eat it during a trip: +%d energy.") % int(e.energy)
 	if e.has("weight"):
 		var text := rod_lands_text(e)
 		var ease := roundi(float(e.get("ease", 0.0)) * 100.0)

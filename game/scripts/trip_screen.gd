@@ -70,6 +70,7 @@ var _dialog: CatchDialog
 var _pack: PackOverlay
 var _title: Label
 var _bag_button: Button
+var _eat_button: Button
 
 
 func _ready() -> void:
@@ -143,6 +144,11 @@ func _ready() -> void:
 		_net_button.toggle_mode = true
 		top.add_child(_net_button)
 		Explain.attach(_net_button, func() -> Dictionary: return {"title": tr(str(_net().get("name", ""))), "text": Gear.about(_net())})
+	# Food he carries from a restaurant (issue #712): eaten between bites for
+	# energy. Shown only while he has some.
+	_eat_button = UiParts.small_button("", _eat)
+	top.add_child(_eat_button)
+	Explain.attach(_eat_button, func() -> Dictionary: return Explainers.place("eat"))
 	_bag_button = UiParts.small_button("", _open_bag)
 	top.add_child(_bag_button)
 	Explain.attach(_bag_button, func() -> Dictionary: return Explainers.backpack())
@@ -295,6 +301,10 @@ func _refresh() -> void:
 	# No Day or Night (#672): the chips' sun or moon and the Time Keeper say it.
 	_title.text = "%s · %s · %s" % [place, water, Weather.label(_weather())]
 	_bag_button.text = tr("Bag %d/%d") % [_bag.used_cells(), _bag.size.x * _bag.size.y]
+	var bites := Food.bites(_bag)
+	_eat_button.visible = bites > 0
+	_eat_button.text = tr("Eat %d") % bites
+	_eat_button.disabled = _fight != null or int(_save.play.get("energy", 0)) >= Skills.max_energy(_save)
 	_scene.energy = int(_save.play.get("energy", 0))
 	_scene.energy_part = TimeKeeper.bar_left(_save)
 	_scene.tired = int(_save.play.get("energy", 0)) <= 1
@@ -1032,6 +1042,19 @@ func _after_fish() -> void:
 		_trip_over()
 	else:
 		_next_fish()
+
+
+## Eats the next bite he carries (issue #712): energy back, never during a
+## fight, never past full.
+func _eat() -> void:
+	if _fight != null or _over:
+		return
+	var ate := Food.eat_carried(_save, _bag)
+	if ate.is_empty():
+		return
+	Sound.play("coin")
+	SaveManager.save_local()
+	_refresh()
 
 
 func _open_bag() -> void:

@@ -160,7 +160,7 @@ func _process(_delta: float) -> void:
 	if piece.is_empty():
 		var waiting := _view.bag.hand()
 		piece = waiting[0] if not waiting.is_empty() else {}
-	_throw.disabled = piece.is_empty() or Gear.is_gear(str(piece.item))
+	_throw.disabled = piece.is_empty() or Gear.is_gear(str(piece.item)) and Gear.kind_of(str(piece.item)) != "food"
 	_turn.disabled = piece.is_empty()
 
 

@@ -706,7 +706,9 @@ Deo, 2026-12-05: "Now when the user presses on a fish show a popup explaining ab
 
 Deovandski (2026-12-02): certain places hold certain items, another reason to travel. A tackle shop that only Cruro has, a bait only sold at Deltacross, a treasure only found off Endlessfog. Comes with gear ([#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)).
 
-## Gifts, quests and bonds (idea, later)
+## Gifts, quests and bonds (replaced)
+
+**Replaced** (Deovandski, 2026-12-13): "We shifted over to the heart system and selling to merchants etc. We could have built more story and characters, but decided to not go down that path because Sinoi is a lone wolf type." What follows is the old idea, kept for the record.
 
 Deovandski (2026-12-02): to unlock some things, give **treasures** (found while fishing) and/or fish to specific people.
 
@@ -719,11 +721,21 @@ Deovandski (2026-12-02): to unlock some things, give **treasures** (found while 
 
 Gandew, Hifuna and Bahyum have no water to fish (Sundeath fishes the Midridge Ponds since [#708](https://github.com/Deovandski/Sinoi-the-fisherman/issues/708), and Endlessboil is a fishing spot) (Bahyum: Deovandski, 2026-12-02; Sinoi fishes from Tolerideme instead). They stay on the map, but Sinoi never goes to any of them, or to Fuhrair, Old Fuhrair or Endlessboil: too dangerous, too cold or too hot ([#200](https://github.com/Deovandski/Sinoi-the-fisherman/issues/200), [chapter 09](09-world-map.md)). Something to do there comes later (errands, above).
 
+## Restaurants: energy back mid-trip
+
+Deovandski (2026-12-13), on whether energy can be raised mid-trip by food or gear: "Food and gear. Both. Let's create a restaurant option, and have different places offer different options from the world lore." ([#712](https://github.com/Deovandski/Sinoi-the-fisherman/issues/712))
+
+- A town's pop-up has **Eat** beside Sleep and Craft, where the town serves food: its own dishes from the World Lore's Food/Drink lists (`game/data/restaurants.json`). Villages and fishing spots have no restaurant.
+- **Eat here:** energy bars back now, never past his full energy. Forway's Wooly Filet Mignon fills him up.
+- **Take away:** a snack goes in the backpack as a piece (`food_<dish>`) and he eats it during a fishing trip with the trip screen's **Eat** button (between bites, never in a fight). Markets never buy food.
+- **The gear that feeds him:** Waterfall's Finger Cake Pack, a leather package of six (68 pearls, the lore's price), feeds him six times and stays in the backpack once empty; Waterfall refills it for 42 (the lore's refill price).
+- Prices are the lore's where it gives one; the rest, and every dish's energy, are first guesses to tune in play.
+- Rules: `Food` (`scripts/map/food.gd`), `RestaurantPanel`. Tests: `test_restaurants.gd`.
+
 ## Save
 
 The `play` section of the save ([save format](../SAVE_FORMAT.md)): whether the intro was seen, the game day, energy, the trip in progress (place, kind, spot, day or night), the play backpack (kept apart from the Backpack test's, with each fish's catch data), the loans (Forway, the loan sharks, bounties handed in, Itanema), whether the game is over, Sinoi's XP, level and skills, and an inn's buff. The music and sound effects volumes are in `settings`.
 
 ## Still open
 
-- Who gives quests, and what treasures are (ask Deo as gear and people come in).
-- Whether energy can be raised (food, gear) or bought back mid-trip.
+- What treasures are for, beyond selling them (ask Deo as gear and people come in).

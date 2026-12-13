@@ -245,6 +245,16 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_toast", TranslationServer.translate("Cut Bait"), TranslationServer.translate("On the hook: the next 3 bites come sooner."))
 				await _frames()
 				_check(code, "trip › cut bait card", screen)
+			# Food carried from a restaurant (issue #712): the top row's Eat button.
+			if screen.has_method("_eat"):
+				var trip_bag: Backpack = screen.get("_bag")
+				var cakes := trip_bag.add_to_hand(Food.PREFIX + "finger_cake_pack", 0, {"left": 6})
+				trip_bag.place(cakes, trip_bag.first_fit(cakes))
+				screen.call("_refresh")
+				await _frames()
+				_check(code, "trip › Eat with food carried", screen)
+				trip_bag.remove(cakes)
+				screen.call("_refresh")
 			# Junk on the line, with its lore line (issue #349).
 			if screen.has_method("_on_junk"):
 				screen.call("_on_junk", Junk.as_catch(Junk.entry("junk_soggy_forway_and_you"), RandomNumberGenerator.new()))
@@ -284,6 +294,24 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				_check(code, "play_map › backpack with the Pocket", screen)
 				screen.get("_pack").visible = false
 				save.play.crafted = was_on
+			# A restaurant (issue #712): Waterfall, with its pack to refill and
+			# the longest line after a meal; Freeish, with the most dishes.
+			if screen.has_method("_open_restaurant"):
+				var keep_pearls: Variant = save.pearls
+				var keep_pack: Variant = (save.play.backpack as Dictionary).duplicate(true)
+				save.pearls = 30
+				var food_bag := Bags.backpack(save.play)
+				var pack := food_bag.add_to_hand(Food.PREFIX + "finger_cake_pack", 0, {"left": 2})
+				food_bag.place(pack, food_bag.first_fit(pack))
+				save.play.backpack = food_bag.to_dict()
+				var meal := RestaurantPanel.open(screen, "Waterfall")
+				await _frames()
+				meal.set("_note", TranslationServer.translate("The %s goes in his backpack, for the next fishing trip.") % TranslationServer.translate("Finger Cake Pack"))
+				meal.call("_build")
+				await _popup(code, "play_map › Waterfall's restaurant", meal)
+				await _popup(code, "play_map › Freeish's restaurant", RestaurantPanel.open(screen, "Freeish"))
+				save.pearls = keep_pearls
+				save.play.backpack = keep_pack
 			# Forway's notices (issue #327): behind, called in, then paid off.
 			if screen.has_method("_forway_notice"):
 				var keep: Dictionary = save.duplicate(true)

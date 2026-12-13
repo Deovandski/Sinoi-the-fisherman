@@ -170,6 +170,10 @@ def collect() -> dict:
     for g in data("land_games.json").get("games", []):   # issue #257
         add(po_escape(g["name"]), None, f"#. data/land_games.json: {g['id']}.name (a land game: Sinoi off the line)")
         add(po_escape(g["hint"]), None, f"#. data/land_games.json: {g['id']}.hint (how to play it)")
+    restaurants = data("restaurants.json")   # issue #712
+    for d in restaurants.get("dishes", []):
+        add(po_escape(d["name"]), None, f"#. data/restaurants.json: {d['id']}.name (a dish from the World Lore, served at {', '.join(d['places'])})")
+        add(po_escape(d["about"]), None, f"#. data/restaurants.json: {d['id']}.about (what the dish is)")
     crafting = data("crafting.json")   # issue #351
     for r in crafting.get("recipes", []):
         add(po_escape(r["name"]), None, f"#. data/crafting.json: {r['id']}.name (a recipe: something Sinoi makes out of junk)")

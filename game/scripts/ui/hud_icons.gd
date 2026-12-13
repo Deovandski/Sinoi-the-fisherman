@@ -212,6 +212,22 @@ const SWITCHES := {
 }
 
 const PLACES := {
+	# A restaurant (issue #712): a steaming bowl with chopsticks.
+	"eat": [
+		"..S..S.....Z.",
+		"...S..S...ZZ.",
+		"..S..S...ZZ..",
+		"...S..S.ZZ...",
+		".......ZZ....",
+		"ZZZZZZZZZZZZZ",
+		"ZTTTTTTTTTTTZ",
+		"ZbTTTTTTTTTbZ",
+		".ZbbbbbbbbbZ.",
+		"..ZbbbbbbbZ..",
+		"...ZZZZZZZ...",
+		"....ZBBBZ....",
+		"....ZZZZZ....",
+	],
 	# Crafting (issue #351): a coil of braided rope and a knife on a bench.
 	"craft": [
 		"...........Z.",
