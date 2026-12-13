@@ -1336,8 +1336,14 @@ msgstr "نار المخيم"
 msgid "Campfire (free)"
 msgstr "نار المخيّم (مجانًا)"
 
+msgid "Camping"
+msgstr "التخييم"
+
 msgid "Camps"
 msgstr "المخيّمات"
+
+msgid "Camps to sleep in on the road, and bigger backpacks."
+msgstr "مخيّمات للنوم على الطريق، وحقائب أكبر."
 
 msgid "Can't go there"
 msgstr "لا يمكن الذهاب إلى هناك"
@@ -2873,6 +2879,9 @@ msgstr "خيوط الصيد"
 
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr "مكان صيد: كل ما يستطيعه سينوي هنا هو الصيد والنوم."
+
+msgid "Fishing Store"
+msgstr "متجر الصيد"
 
 #, c-format
 msgid "Fishing: %s"
@@ -6241,6 +6250,9 @@ msgstr "صنّارة"
 msgid "Rods"
 msgstr "الصنانير"
 
+msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
+msgstr "صنانير وبكرات وعُدّة، من تجار المدينة: الذين يصادقهم سينوي حين يبيع سمكه هنا (القلوب)."
+
 msgid "Room"
 msgstr "المساحة"
 
@@ -6348,6 +6360,18 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s تعضّ أكثر هنا، كما تروي World Lore."
 
 #, c-format
+msgid "%s camping"
+msgstr "تخييم %s"
+
+#, c-format
+msgid "%s Eguas"
+msgstr "إيغوا %s"
+
+#, c-format
+msgid "%s fishing store"
+msgstr "متجر صيد %s"
+
+#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s أعطى سينوي مهلة."
 
@@ -6378,6 +6402,10 @@ msgstr "%s فقط"
 #, c-format
 msgid "%s said no."
 msgstr "%s قال لا."
+
+#, c-format
+msgid "%s Steen sellers"
+msgstr "بائعو ستين في %s"
 
 #, c-format
 msgid "%s today"
@@ -6726,8 +6754,8 @@ msgstr "بِع 500 سمكة."
 msgid "Sell a fish at a market."
 msgstr "بِع سمكة في سوق."
 
-msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
-msgstr "بِع السمك واشترِ العدّة. الأسعار تتغير كل يوم، ولكل سوق أسعاره. علامة ! تعني أنه يشتري أسماك الهاش."
+msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "بِع السمك هنا، والكنوز والهدايا التي وجدها. الأسعار تتغير كل يوم، ولكل سوق أسعاره. علامة ! تعني أنه يشتري أسماك الهاش."
 
 #, c-format
 msgid "Sell: %s"
@@ -7327,6 +7355,9 @@ msgstr "يأتي الستين من حول سانبي: كلما بعُدت الم
 
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "ينمو الستين بريًّا حول سانبي، لذا هو أرخص هنا. يمضغ سينوي حزمة كل صباح."
+
+msgid "Steen Sellers"
+msgstr "بائعو ستين"
 
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
@@ -8024,6 +8055,9 @@ msgstr "الخطف ليلًا، ثم انتهاء اللعبة"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "تايم كيبر يخبر الوقت بأنصاف التايم هانك. يتقدّم وأنت تصطاد وتنتظر أن تعضّ سمكة: من مونالو يحلّ الليل، مع أسماك أصعب مثل أسماك الهاش، وثمنها أعلى. المس الساعة للمزيد."
+
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
+msgstr "سوق المدينة: بِع السمك، واشترِ العُدّة والمخيّمات والستين والإيغوا، ومُرّ بالخيّاط أو كُل. علامة ! تعني أنه يشتري أسماك الهاش."
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "أطباق البلدة نفسها، من عالم القصة. وجبة هنا تعيد الطاقة الآن؛ والوجبة الخفيفة السفري تؤكل في رحلة الصيد القادمة."

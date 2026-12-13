@@ -1130,6 +1130,7 @@ func _can_sell() -> bool:
 func _sleep() -> void:
 	if _can_sell():
 		Market.after_trip = true
+		Market.section = ""
 		get_tree().change_scene_to_file("res://scenes/market.tscn")
 		return
 	# Home or an inn (issue #126).

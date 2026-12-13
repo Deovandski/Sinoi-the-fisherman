@@ -1311,8 +1311,14 @@ msgstr "กองไฟ"
 msgid "Campfire (free)"
 msgstr "กองไฟ (ฟรี)"
 
+msgid "Camping"
+msgstr "แคมปิ้ง"
+
 msgid "Camps"
 msgstr "ที่พักแรม"
+
+msgid "Camps to sleep in on the road, and bigger backpacks."
+msgstr "ที่พักแรมไว้นอนระหว่างทาง และเป้ใบใหญ่ขึ้น"
 
 msgid "Can't go there"
 msgstr "ไปที่นั่นไม่ได้"
@@ -2693,6 +2699,9 @@ msgstr "สายเบ็ด"
 
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr "จุดตกปลา ที่นี่ซีนอยทำได้แค่ตกปลากับนอน"
+
+msgid "Fishing Store"
+msgstr "ร้านอุปกรณ์ตกปลา"
 
 #, c-format
 msgid "Fishing: %s"
@@ -5991,6 +6000,9 @@ msgstr "คันเบ็ด"
 msgid "Rods"
 msgstr "คันเบ็ด"
 
+msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
+msgstr "คันเบ็ด รอก และอุปกรณ์ จากพ่อค้าในเมือง: คนที่ซีนอยผูกมิตรด้วยการขายปลาที่นี่ (หัวใจ)"
+
 msgid "Room"
 msgstr "ที่"
 
@@ -6098,6 +6110,18 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s กินเบ็ดที่นี่บ่อยขึ้น ตามที่ World Lore เล่าไว้"
 
 #, c-format
+msgid "%s camping"
+msgstr "แคมปิ้ง %s"
+
+#, c-format
+msgid "%s Eguas"
+msgstr "เอกัว %s"
+
+#, c-format
+msgid "%s fishing store"
+msgstr "ร้านอุปกรณ์ตกปลา %s"
+
+#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%sให้เวลาซิโนยเพิ่ม"
 
@@ -6128,6 +6152,10 @@ msgstr "เฉพาะ%s"
 #, c-format
 msgid "%s said no."
 msgstr "%sตอบว่าไม่"
+
+#, c-format
+msgid "%s Steen sellers"
+msgstr "คนขายสตีน %s"
 
 #, c-format
 msgid "%s today"
@@ -6461,8 +6489,8 @@ msgstr "ขายปลา 500 ตัว"
 msgid "Sell a fish at a market."
 msgstr "ขายปลาที่ตลาด"
 
-msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
-msgstr "ขายปลาและซื้ออุปกรณ์ ราคาเปลี่ยนทุกวัน และแต่ละตลาดให้ราคาไม่เท่ากัน เครื่องหมาย ! แปลว่ารับซื้อปลาแฮช"
+msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "ขายปลาที่นี่ รวมทั้งสมบัติและของขวัญที่เขาเจอ ราคาเปลี่ยนทุกวัน และแต่ละตลาดให้ราคาต่างกัน เครื่องหมาย ! คือรับซื้อปลาแฮช"
 
 #, c-format
 msgid "Sell: %s"
@@ -7042,6 +7070,9 @@ msgstr "สตีนมาจากรอบซันบี: ยิ่งไก�
 
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "สตีนขึ้นเองรอบซันบี ที่นี่จึงถูกที่สุด ซีนอยเคี้ยวหนึ่งมัดทุกเช้า"
+
+msgid "Steen Sellers"
+msgstr "คนขายสตีน"
 
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
@@ -7739,6 +7770,9 @@ msgstr "การลักพาตัวยามค่ำคืน แล้�
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "ไทม์คีปเปอร์บอกเวลาเป็นครึ่งไทม์ฮังก์ มันเดินขณะที่คุณตกปลาและรอปลากินเบ็ด ตั้งแต่มอนนาโลว์เป็นกลางคืน มีปลาที่ยากกว่า อย่างปลาแฮช และขายได้ราคาดีกว่า แตะนาฬิกาเพื่อดูเพิ่ม"
+
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
+msgstr "ตลาดของเมือง: ขายปลา ซื้ออุปกรณ์ ที่พักแรม สตีน และเอกัว แวะช่างตัดเสื้อหรือกินข้าว เครื่องหมาย ! คือรับซื้อปลาแฮช"
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "อาหารประจำเมืองนี้ จากโลกของเรื่อง กินที่นี่ได้พลังคืนทันที ของว่างที่ซื้อกลับไว้กินระหว่างตกปลาครั้งหน้า"

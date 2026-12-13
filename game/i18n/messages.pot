@@ -1018,10 +1018,12 @@ msgstr ""
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 #: scripts/journal_screen.gd
+#: scripts/market_screen.gd
 #: scripts/minigame_matrix.gd
 #: scripts/road_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
+#: scripts/ui/market_menu.gd
 #: scripts/ui/restaurant_panel.gd
 #: scripts/ui/scientist_panel.gd
 #: scripts/ui/settings_panel.gd
@@ -1503,9 +1505,17 @@ msgstr ""
 msgid "Campfire (free)"
 msgstr ""
 
+#: scripts/ui/market_menu.gd
+msgid "Camping"
+msgstr ""
+
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Camps"
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Camps to sleep in on the road, and bigger backpacks."
 msgstr ""
 
 #: scripts/world_map.gd
@@ -2720,6 +2730,7 @@ msgid "Eas’, gir’…eas’"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/market_menu.gd
 msgid "Eat"
 msgstr ""
 
@@ -2755,6 +2766,7 @@ msgstr ""
 
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
+#: scripts/ui/market_menu.gd
 msgid "Eguas"
 msgstr ""
 
@@ -3158,6 +3170,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
+msgstr ""
+
+#: scripts/ui/market_menu.gd
+msgid "Fishing Store"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -5231,6 +5247,7 @@ msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
+#: scripts/ui/market_menu.gd
 msgid "Market"
 msgstr ""
 
@@ -6893,6 +6910,7 @@ msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
+#: scripts/ui/market_menu.gd
 #: scripts/ui/restaurant_panel.gd
 msgid "Restaurant"
 msgstr ""
@@ -7014,6 +7032,10 @@ msgstr ""
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -7140,6 +7162,21 @@ msgstr ""
 msgid "%s bite more here, as the World Lore tells it."
 msgstr ""
 
+#: scripts/ui/market_menu.gd
+#, c-format
+msgid "%s camping"
+msgstr ""
+
+#: scripts/ui/market_menu.gd
+#, c-format
+msgid "%s Eguas"
+msgstr ""
+
+#: scripts/ui/market_menu.gd
+#, c-format
+msgid "%s fishing store"
+msgstr ""
+
 #: scripts/winga_mail_screen.gd
 #, c-format
 msgid "%s gave Sinoi more time."
@@ -7160,7 +7197,7 @@ msgstr ""
 msgid "%s lasts until he sleeps again."
 msgstr ""
 
-#: scripts/market_screen.gd
+#: scripts/ui/market_menu.gd
 #, c-format
 msgid "%s market"
 msgstr ""
@@ -7178,6 +7215,11 @@ msgstr ""
 #: scripts/winga_mail_screen.gd
 #, c-format
 msgid "%s said no."
+msgstr ""
+
+#: scripts/ui/market_menu.gd
+#, c-format
+msgid "%s Steen sellers"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -7559,7 +7601,7 @@ msgid "Sell a fish at a market."
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -8263,6 +8305,10 @@ msgstr ""
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr ""
 
+#: scripts/ui/market_menu.gd
+msgid "Steen Sellers"
+msgstr ""
+
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
 msgstr ""
@@ -8518,12 +8564,14 @@ msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/style_shop_screen.gd
+#: scripts/ui/market_menu.gd
 msgid "Tailor"
 msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/style_shop_screen.gd
 #: scripts/ui/explainers.gd
+#: scripts/ui/market_menu.gd
 msgid "Tailor shop"
 msgstr ""
 
@@ -9067,6 +9115,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr ""
 
 #: scripts/ui/explainers.gd

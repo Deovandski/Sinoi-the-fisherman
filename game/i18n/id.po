@@ -1311,8 +1311,14 @@ msgstr "Api unggun"
 msgid "Campfire (free)"
 msgstr "Api unggun (gratis)"
 
+msgid "Camping"
+msgstr "Berkemah"
+
 msgid "Camps"
 msgstr "Kemah"
+
+msgid "Camps to sleep in on the road, and bigger backpacks."
+msgstr "Kemah untuk tidur di jalan, dan ransel yang lebih besar."
 
 msgid "Can't go there"
 msgstr "Tidak bisa ke sana"
@@ -2693,6 +2699,9 @@ msgstr "Senar pancing"
 
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr "Tempat memancing: di sini Sinoi hanya bisa memancing dan tidur."
+
+msgid "Fishing Store"
+msgstr "Toko Pancing"
 
 #, c-format
 msgid "Fishing: %s"
@@ -5991,6 +6000,9 @@ msgstr "Joran"
 msgid "Rods"
 msgstr "Joran"
 
+msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
+msgstr "Joran, gulungan dan perlengkapan, dari pedagang kota: yang jadi teman Sinoi karena ia menjual ikannya di sini (hati)."
+
 msgid "Room"
 msgstr "Ruang"
 
@@ -6098,6 +6110,18 @@ msgid "%s bite more here, as the World Lore tells it."
 msgstr "%s lebih sering menggigit di sini, seperti kata World Lore."
 
 #, c-format
+msgid "%s camping"
+msgstr "Berkemah %s"
+
+#, c-format
+msgid "%s Eguas"
+msgstr "Egua %s"
+
+#, c-format
+msgid "%s fishing store"
+msgstr "Toko pancing %s"
+
+#, c-format
 msgid "%s gave Sinoi more time."
 msgstr "%s memberi Sinoi waktu tambahan."
 
@@ -6128,6 +6152,10 @@ msgstr "Hanya %s"
 #, c-format
 msgid "%s said no."
 msgstr "%s bilang tidak."
+
+#, c-format
+msgid "%s Steen sellers"
+msgstr "Penjual Steen %s"
 
 #, c-format
 msgid "%s today"
@@ -6461,8 +6489,8 @@ msgstr "Jual 500 ikan."
 msgid "Sell a fish at a market."
 msgstr "Jual ikan di pasar."
 
-msgid "Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
-msgstr "Jual ikan dan beli perlengkapan. Harga berubah setiap hari, dan tiap pasar punya harganya sendiri. Tanda ! berarti pasar itu membeli ikan Hash."
+msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
+msgstr "Jual ikan di sini, juga harta dan hadiah yang ia temukan. Harga berubah setiap hari, dan tiap pasar membayar sendiri-sendiri. Tanda ! berarti pasar ini membeli ikan Hash."
 
 #, c-format
 msgid "Sell: %s"
@@ -7042,6 +7070,9 @@ msgstr "Steen datang dari sekitar Sanbi: makin jauh, makin banyak ongkos jalan y
 
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "Steen tumbuh liar di sekitar Sanbi, jadi di sini paling murah. Sinoi mengunyah seikat setiap pagi."
+
+msgid "Steen Sellers"
+msgstr "Penjual Steen"
 
 #. data/roundies.json: steen_stick.name
 msgid "Steen stick"
@@ -7739,6 +7770,9 @@ msgstr "Penculikan di malam hari, lalu permainan berakhir"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Time Keeper menunjukkan waktu dalam setengah timehunk. Ia berjalan saat kamu memancing dan menunggu umpan dimakan: mulai Monnalow sudah malam, dengan ikan yang lebih sulit, seperti ikan Hash, yang lebih mahal. Ketuk jamnya untuk lebih lanjut."
+
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
+msgstr "Pasar kota: jual ikan, beli perlengkapan, kemah, Steen dan Egua, ke penjahit atau makan. Tanda ! berarti pasar ini membeli ikan Hash."
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Hidangan khas kota ini, dari lore dunia. Makan di sini memulihkan energi sekarang; camilan bawa pulang dimakan saat memancing berikutnya."

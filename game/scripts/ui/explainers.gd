@@ -75,7 +75,7 @@ static func weather(save: Dictionary) -> Dictionary:
 static func place(kind: String) -> Dictionary:
 	match kind:
 		"market":
-			return _card(TranslationServer.translate("Market"), TranslationServer.translate("Sell fish and buy gear. Prices change every day, and every market pays its own. A ! means it buys Hash fish."), HudIcons.icon("market"))
+			return _card(TranslationServer.translate("Market"), TranslationServer.translate("The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."), HudIcons.icon("market"))
 		"inn":
 			return _card(TranslationServer.translate("Inn"), TranslationServer.translate("Sleep here to end the day and fill your energy. Better rooms cost more and give more."), HudIcons.icon("inn"))
 		"home":
@@ -124,6 +124,21 @@ static func road() -> Dictionary:
 
 
 # --- The market ------------------------------------------------------------------------------
+
+## The Market's menu (Deovandski, 2026-12-13): what each section sells.
+static func market_section(id: String) -> Dictionary:
+	match id:
+		"fishing_store":
+			return _card(MarketMenu.section_name(id), TranslationServer.translate("Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."), MarketMenu.section_icon(id))
+		"camping":
+			return _card(MarketMenu.section_name(id), TranslationServer.translate("Camps to sleep in on the road, and bigger backpacks."), MarketMenu.section_icon(id))
+		"steen", "eguas":
+			var card := stall(id)
+			card["title"] = MarketMenu.section_name(id)
+			card["icon"] = MarketMenu.section_icon(id)
+			return card
+	return _card(MarketMenu.section_name(id), TranslationServer.translate("Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."), MarketMenu.section_icon(id))
+
 
 static func stall(tab: String) -> Dictionary:
 	match tab:

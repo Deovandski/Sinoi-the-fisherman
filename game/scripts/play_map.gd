@@ -281,6 +281,11 @@ func _ready() -> void:
 		_build_popup()
 		_place_popup()
 		_lift_fade.call_deferred()
+	# Back from a section of the market: its menu again.
+	if MarketMenu.reopen:
+		MarketMenu.reopen = false
+		if Market.has_market(_map.here):
+			_open_market_menu.call_deferred()
 	# Forway's word on his loan: a notice, the guards, or the contract
 	# fulfilled (issue #327). It comes before anything else on the map.
 	if ForwayDebt.notice(SaveManager.data) != "":
@@ -574,9 +579,33 @@ func _build_popup() -> void:
 		_place_popup.call_deferred()
 		_refocus()
 		return
-	# Today's weather there and the season, and what they do to the fishing,
-	# as chips (issues #145, #160, #284): no words, the bottom bar names them;
-	# hold a row for the sentence.
+	# At his own place with water to fish, the fishing's chips (the weather,
+	# the season, the senses) go under "Go fishing nearby", so the rows up
+	# here are the town's own: its market, its events (Deovandski, 2026-12-13).
+	if _selected == _map.here and not Travel.fishing(_selected).is_empty():
+		_build_place_row()
+		_build_here(place)
+		_popup.visible = true
+		_popup.reset_size()
+		_place_popup.call_deferred()
+		_refocus()
+		return
+	_build_fishing_chips()
+	_build_place_row()
+	_build_senses()
+	if _selected == _map.here:
+		_build_here(place)
+	else:
+		_build_away(place)
+	_popup.visible = true
+	_popup.reset_size()
+	_place_popup.call_deferred()
+	_refocus()
+
+
+## Today's weather there and the season, and what they do to the fishing,
+## as chips (issues #145, #160, #284).
+func _build_fishing_chips() -> void:
 	var save: Dictionary = SaveManager.data
 	var kind := Weather.at(int(save.play.get("day", 1)), _selected)
 	# Tap a fish for its pop-up, priced at this place's market (issue #290).
@@ -594,16 +623,6 @@ func _build_popup() -> void:
 	# Notices as chips under the season (issue #305; Deo picked B, grouped
 	# rows): the place, then the senses. The road's row sits under the way
 	# there. Sinoi's own status is at the top left of the map (issue #476).
-	_build_place_row()
-	_build_senses()
-	if _selected == _map.here:
-		_build_here(place)
-	else:
-		_build_away(place)
-	_popup.visible = true
-	_popup.reset_size()
-	_place_popup.call_deferred()
-	_refocus()
 
 
 ## A rebuilt panel loses its focus: on the place tab, give it back (#532).
@@ -627,6 +646,9 @@ func _build_here(_place: Dictionary) -> void:
 	# A clear line between the places and the fishing (issue #186); the
 	# energy is in the top bar now.
 	_box.add_child(_divider(tr("Go fishing nearby")))
+	# The fishing's chips, here under its heading (Deovandski, 2026-12-13).
+	_build_fishing_chips()
+	_build_senses()
 	# A sliding switch (issue #241; Deovandski picked option A, 2026-12-04):
 	# Where (the kind of water), so it's plain that one is picked. A place
 	# with one kind of water says so instead. When is the Time Keeper (#467).
@@ -918,9 +940,10 @@ func _build_places() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	if Market.has_market(_selected):
-		var market := _place_button("market", tr("Market"), tr("Market"), func():
-			Market.after_trip = false
-			get_tree().change_scene_to_file("res://scenes/market.tscn"))
+		# The Market opens its own menu (Deovandski, 2026-12-13): the market,
+		# the Fishing Store, Camping, the Steen sellers, the Eguas, the
+		# Tailor and Eat.
+		var market := _place_button("market", tr("Market"), tr("Market"), _open_market_menu)
 		if Market.wants_hash(_selected):
 			var notice := TextureRect.new()
 			notice.texture = HudIcons.icon("notice")
@@ -947,7 +970,7 @@ func _build_places() -> void:
 		row.add_child(_place_button("shark", tr("Loan shark"), tr("Loans"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
 	# The tailor shop (issues #576, #581; the World Lore's Tailor and Artisan
 	# Tailors): looks bought with balls, where a kingdom sells them.
-	if Styles.has_shop(_selected):
+	if Styles.has_shop(_selected) and not Market.has_market(_selected):
 		row.add_child(_place_button("styles", tr("Tailor shop"), tr("Tailor"), func(): get_tree().change_scene_to_file("res://scenes/style_shop.tscn")))
 	# Forway's scientist (issue #721): monthly requests, closed on Forrday like the embassy.
 	if Science.is_here(_selected) and _selected == str(SaveManager.data.get("location", "")):
@@ -977,10 +1000,21 @@ func _build_places() -> void:
 	var home := Inn.at_home(SaveManager.data)
 	stop.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
 	# A restaurant (issue #712): the town's own dishes from the World Lore.
-	if Food.has_restaurant(_selected) and _selected == str(SaveManager.data.get("location", "")):
+	if Food.has_restaurant(_selected) and not Market.has_market(_selected) and _selected == str(SaveManager.data.get("location", "")):
 		stop.add_child(_place_button("eat", tr("Restaurant"), tr("Eat"), _open_restaurant))
 	stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
 	_box.add_child(stop)
+
+
+## The Market's menu over the map (Deovandski, 2026-12-13). Closing it shows
+## his energy, purse and backpack as a meal left them.
+func _open_market_menu() -> void:
+	var menu := MarketMenu.open(self, _selected)
+	menu.closed.connect(func():
+		_refresh_status()
+		_refresh_pack_count()
+		_build_popup()
+		_place_popup.call_deferred())
 
 
 ## The town's restaurant over the map (issue #712). Closing it shows his

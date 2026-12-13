@@ -303,6 +303,10 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				_check(code, "play_map › backpack with the Pocket", screen)
 				screen.get("_pack").visible = false
 				save.play.crafted = was_on
+			# The Market's menu (Deovandski, 2026-12-13): Sanbi has every button.
+			if screen.has_method("_open_market_menu"):
+				var menu := MarketMenu.open(screen, "Sanbi")
+				await _popup(code, "play_map › Sanbi's market menu", menu)
 			# A restaurant (issue #712): Waterfall, with its pack to refill and
 			# the longest line after a meal; Freeish, with the most dishes.
 			if screen.has_method("_open_restaurant"):
