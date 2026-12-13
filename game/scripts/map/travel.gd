@@ -366,7 +366,7 @@ static func encounter_cut(save: Dictionary, way_id := DEFAULT_WAY) -> float:
 
 
 ## True for the roads between the kingdoms ("main_roads" in places.json):
-## cheaper, with a campfire and a road inn at every circle.
+## cheaper (its road inns: only where the World Lore names one, #806).
 static func is_main_road(a: String, b: String) -> bool:
 	_load()
 	for r in _travel.get("main_roads", []):

@@ -12,7 +12,7 @@
 		"'road' is the nights between towns (Deovandski, 2026-12-04, issue #260: 'add campfires and more inns on main roads … On other routes have inns every other circle.",
 		"Also on the road only a few inns are of higher quality and they are a bit more expensive compared to city ones.",
 		"Also add random event where Sinoi can stay with a large campfire, travelling merchants'): after every circle he sleeps at a 'campfire' (free, main roads only; wakes with that share of his energy), a road inn, or rough.",
-		"A road inn stands at every circle on a main road (places.json 'main_roads') and every other circle elsewhere ('every'); most are pearl inns, a few better ('better': the chance of each tier), and those cost 'markup' times the city price.",
+		"A road inn stands only where 'names' gives the World Lore's inn for that circle (Deovandski, 2026-12-13, issue #806: 'remove the inns as an option if there is no name attached to them (as in they are not in the world lore)'); most are pearl inns, a few better ('better': the chance of each tier), and those cost 'markup' times the city price.",
 		"The travelling merchants' campfire (a road event) is free and as good as the 'merchants' tier.",
 		"'names': each town's places to sleep by tier, as the World Lore names them (Deovandski/HusbandOutWorld#176, settled 2026-12-10 in its World Lore Q&A › Places to Sleep; issue #360). A town has only the tiers the lore gives it (Waterfall has no sapphire; Cruro, Aldemeri, Hifuna and Fuhrair only their one or two cheap places, Deovandski: 'good as-is'; Endlessboil one camp). A place missing from 'names' has every tier, named after the tier.",
 		"'road' › 'names': the road inns the World Lore names (the same Q&A, Q33 to Q41), at the circle nearest the lore map's point: 'k' counts circles from 'from' as routes.json lists the road. That circle always has an inn, of the tier its seed rolls.",
@@ -26,7 +26,6 @@
 		"campfire": {"energy": 0.4},
 		"deck": {"energy": 0.35},
 		"merchants": "amethyst",
-		"every": {"main": 1, "other": 2},
 		"better": {"amethyst": 0.15, "aquamarine": 0.05},
 		"markup": 1.5,
 		"names": [
