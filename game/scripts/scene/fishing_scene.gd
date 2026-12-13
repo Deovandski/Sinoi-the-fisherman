@@ -432,9 +432,9 @@ func _draw_energy(feet: Vector2) -> void:
 	var px := 2
 	var most := maxi(energy_max, energy)
 	var f := 0.0 if energy <= 0 or most <= 0 else clampf((float(energy - 1) + energy_part) / float(most), 0.0, 1.0)
-	var at := Vector2(maxf(feet.x - 27.0, 2.0), feet.y - 44.0 - Battery.size_at(px).y).round()
-	draw_rect(Rect2(at - Vector2(2, 2), Battery.size_at(px) + Vector2(4, 4)), Color(0.07, 0.08, 0.15, 0.75))
-	Battery.draw_battery(self, at, f, px, _time)
+	# In the yellow frame the map's top left has too (#804).
+	var at := Vector2(maxf(feet.x - 31.0, 2.0), feet.y - 42.0 - Battery.card_size(px).y).round()
+	Battery.draw_card(self, at, f, px, _time)
 
 
 ## Where the line goes: the bobber on the water while waiting, else down into

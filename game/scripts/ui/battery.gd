@@ -11,8 +11,17 @@ extends HBoxContainer
 ## it is left. Green from 40%, yellow from 20%, red under 20%, flashing red
 ## under 10% (steady red with Reduce flashing and motion, #610).
 ##
+## The world map shows it as a card at its top left (`card`, twice the size
+## in a yellow frame, like the fight screen's), and its top bar shows the
+## device's own battery (`show_device()`, no face; Deovandski, 2026-12-13:
+## "the top right battery icon will now be the actual battery of the device
+## the user has, so remove the sinoi icon from there").
+##
 ##   var battery := Battery.new()
 ##   battery.show_for(save)        # again whenever his energy changes
+##   battery.card = true           # the big framed one (map, fight screen)
+##   var phone := Battery.new()
+##   phone.show_device(DeviceBattery.read())   # hides itself when unknown
 ##   # in another node's _draw():
 ##   Battery.draw_battery(self, at, Battery.fraction_of(save), 2, time)
 
@@ -24,6 +33,9 @@ const EMPTY := Color("181425")   # inside, where it has run out
 const FACE := 9                  # the face icon, 9 x 9 at 1x
 const BODY := Vector2(15, 9)     # the battery's body at 1x, the nub after it
 const GAP := 2
+const FRAME := Color("ffd166")   # the card's yellow frame (#804: "Have an yellow border on it to standardize")
+const CARD_BG := Color(0.05, 0.1, 0.16, 0.94)   # SinoiStatus.BG, the map pop-up's dark blue
+const CARD_PX := 2               # the card's scale: twice the size
 
 var fraction := 1.0
 ## The percentage beside it, as a phone shows its battery.
@@ -32,6 +44,19 @@ var show_percent := true:
 		show_percent = value
 		if _label != null:
 			_label.visible = value
+## Sinoi's face by the battery; off for the device's battery.
+var face := true:
+	set(value):
+		face = value
+		_layout()
+## Twice the size in a yellow frame, without the percentage (the map's top
+## left; the fight screen draws the same with `draw_card()`).
+var card := false:
+	set(value):
+		card = value
+		_layout()
+## Plugged in (the device's battery): a bolt over it.
+var charging := false
 var _time := 0.0
 var _icon := Control.new()
 var _label: Label
@@ -40,15 +65,52 @@ var _label: Label
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	add_theme_constant_override("separation", GAP)
-	_icon.custom_minimum_size = size_at(1)
 	_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_icon.draw.connect(func() -> void: draw_battery(_icon, Vector2.ZERO, fraction, 1, _time))
+	_icon.draw.connect(_draw_icon)
 	add_child(_icon)
 	_label = UiParts.small_label(SHELL)
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_label)
 	tooltip_text = TranslationServer.translate("Energy")
+	_layout()
+
+
+func _layout() -> void:
+	if _label == null:
+		return
+	_icon.custom_minimum_size = card_size(CARD_PX) if card else size_at(1, face)
+	_label.visible = show_percent and not card
+	_icon.queue_redraw()
+
+
+func _draw_icon() -> void:
+	if card:
+		draw_card(_icon, Vector2.ZERO, fraction, CARD_PX, _time)
+		return
+	draw_battery(_icon, Vector2.ZERO, fraction, 1, _time, face)
+	if charging:
+		var bolt := HudIcons.icon("energy")
+		if bolt != null:
+			var at := Vector2(FACE + GAP if face else 0, 0) + (BODY - Vector2(bolt.get_size())) / 2.0
+			_icon.draw_texture(bolt, at.floor())
+
+
+## The device's battery (DeviceBattery.read()): {"percent", "charging"}, or
+## {} to hide it.
+func show_device(info: Dictionary) -> void:
+	visible = not info.is_empty()
+	if info.is_empty():
+		set_process(false)
+		return
+	face = false
+	fraction = clampf(float(info.get("percent", 0)) / 100.0, 0.0, 1.0)
+	charging = bool(info.get("charging", false))
+	_label.text = "%d%%" % roundi(fraction * 100.0)
+	_label.add_theme_color_override("font_color", RED if fraction < 0.2 and not charging else SHELL)
+	tooltip_text = "%s %d%%" % [TranslationServer.translate("Battery"), roundi(fraction * 100.0)]
+	set_process(flashing(fraction) and not charging)
+	_icon.queue_redraw()
 
 
 func show_for(save: Dictionary) -> void:
@@ -107,18 +169,36 @@ static func flashing(f: float) -> bool:
 
 
 ## The face and the battery, `px` screen pixels to a pixel of art.
-static func size_at(px: int) -> Vector2:
-	return Vector2(FACE + GAP + BODY.x + 1, BODY.y) * px
+static func size_at(px: int, with_face := true) -> Vector2:
+	return Vector2((FACE + GAP if with_face else 0) + BODY.x + 1, BODY.y) * px
+
+
+## The card: the face and the battery at `px`, in a 2 px yellow frame with 2 px
+## of room inside it.
+static func card_size(px: int) -> Vector2:
+	return size_at(px) + Vector2(8, 8)
+
+
+## Draws the card with its top left at `at` (the map's top left, the fight
+## screen over Sinoi's head).
+static func draw_card(ci: CanvasItem, at: Vector2, f: float, px: int, time: float) -> void:
+	var s := card_size(px)
+	ci.draw_rect(Rect2(at, s), CARD_BG)
+	ci.draw_rect(Rect2(at, Vector2(s.x, 2)), FRAME)
+	ci.draw_rect(Rect2(at + Vector2(0, s.y - 2), Vector2(s.x, 2)), FRAME)
+	ci.draw_rect(Rect2(at, Vector2(2, s.y)), FRAME)
+	ci.draw_rect(Rect2(at + Vector2(s.x - 2, 0), Vector2(2, s.y)), FRAME)
+	draw_battery(ci, at + Vector2(4, 4), f, px, time)
 
 
 ## Draws the face and the battery with their top left at `at`; returns the
 ## bottom right corner.
-static func draw_battery(ci: CanvasItem, at: Vector2, f: float, px: int, time: float) -> Vector2:
+static func draw_battery(ci: CanvasItem, at: Vector2, f: float, px: int, time: float, with_face := true) -> Vector2:
 	var p := float(px)
-	var face := HudIcons.icon("face")
-	if face != null:
-		ci.draw_texture_rect(face, Rect2(at, Vector2(FACE, FACE) * p), false)
-	var b := at + Vector2(FACE + GAP, 0) * p
+	var pic := HudIcons.icon("face") if with_face else null
+	if pic != null:
+		ci.draw_texture_rect(pic, Rect2(at, Vector2(FACE, FACE) * p), false)
+	var b := at + Vector2(FACE + GAP if with_face else 0, 0) * p
 	var lit := not flashing(f) or int(time * 4.0) % 2 == 0
 	var shell := RED if flashing(f) and lit else SHELL
 	# The body's outline, the nub on its right, the empty inside.
@@ -134,4 +214,4 @@ static func draw_battery(ci: CanvasItem, at: Vector2, f: float, px: int, time: f
 		var at_fill := b + Vector2(2, 2) * p
 		ci.draw_rect(Rect2(at_fill, Vector2(w, inner.y) * p), c)
 		ci.draw_rect(Rect2(at_fill, Vector2(w, 1) * p), c.lightened(0.35))
-	return at + size_at(px)
+	return at + size_at(px, with_face)

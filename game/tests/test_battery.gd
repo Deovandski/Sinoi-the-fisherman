@@ -13,6 +13,8 @@ func _init() -> void:
 	_test_colours()
 	_test_share()
 	_test_control()
+	_test_card()
+	_test_device()
 	if _failures == 0:
 		print("BATTERY OK")
 	quit(1 if _failures > 0 else 0)
@@ -70,6 +72,35 @@ func _test_control() -> void:
 	var pct := Battery.percent(Battery.fraction_of(_save(2)))
 	_check(label != null and label.text == "%d%%" % pct, "the percentage beside it")
 	_check(b.get_combined_minimum_size().x >= Battery.size_at(1).x, "room for the face and the battery")
+	b.queue_free()
+
+
+## The map's card (#804): twice the size, in the yellow frame, no percentage.
+func _test_card() -> void:
+	var b := Battery.new()
+	b.card = true
+	root.add_child(b)
+	b.show_for(_save(3))
+	_check(b.get_combined_minimum_size().x >= Battery.card_size(Battery.CARD_PX).x, "the card is the fight screen's size")
+	var shown := 0
+	for c in b.get_children():
+		if c is Label and c.visible:
+			shown += 1
+	_check(shown == 0, "the card has no percentage beside it")
+	b.queue_free()
+
+
+## The device's battery (#804): hidden where the device doesn't say, no face.
+func _test_device() -> void:
+	var info := DeviceBattery.read()
+	_check(info.is_empty() or (int(info.percent) >= 0 and int(info.percent) <= 100), "the device's battery is 0..100 or unknown")
+	var b := Battery.new()
+	root.add_child(b)
+	b.show_device({})
+	_check(not b.visible, "an unknown battery is hidden")
+	b.show_device({"percent": 15, "charging": true})
+	_check(b.visible and not b.face and is_equal_approx(b.fraction, 0.15) and b.charging, "the device's battery: its level, plugged in, no face")
+	_check(b.get_combined_minimum_size().x < Battery.size_at(1).x + 30.0, "without the face it's narrower")
 	b.queue_free()
 
 
