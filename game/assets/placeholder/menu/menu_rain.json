@@ -114,52 +114,9 @@
     "blendMode": "normal"
    }
   ],
-  "slices": [
-   {
-    "name": "zzz",
-    "color": "#0000ffff",
-    "keys": [
-     {
-      "frame": 0,
-      "bounds": {
-       "x": 93,
-       "y": 284,
-       "w": 1,
-       "h": 1
-      }
-     },
-     {
-      "frame": 1,
-      "bounds": {
-       "x": 93,
-       "y": 285,
-       "w": 1,
-       "h": 1
-      }
-     },
-     {
-      "frame": 2,
-      "bounds": {
-       "x": 93,
-       "y": 285,
-       "w": 1,
-       "h": 1
-      }
-     },
-     {
-      "frame": 3,
-      "bounds": {
-       "x": 93,
-       "y": 284,
-       "w": 1,
-       "h": 1
-      }
-     }
-    ]
-   }
-  ],
+  "slices": [],
   "anchor": {
-   "about": "Laid bottom-centred behind the main menu; 'zzz' is where the game draws his snore."
+   "about": "Laid bottom-centred behind the main menu: the sky and the sea. The boat (menu_boat), Sinoi (menu_sinoi) and his rod (menu_rod) are laid over it on the same canvas."
   }
  }
 }

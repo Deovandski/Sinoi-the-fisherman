@@ -6,6 +6,16 @@ extends Control
 ## "sleep"), with the sky's top colour above it on tall screens and a Zzz
 ## drawn at the sheet's "zzz" slice, so it needs no translation.
 ##
+## Since #702 the boat, Sinoi and his rod are layers on the sky's canvas
+## (Deovandski, 2026-12-12: "the boat that appears on the main menu should
+## link up with the boat color the user has picked. Let's have the fishing
+## rod also map into the current best rod the player has bought"): the hull
+## (menu/menu_boat) takes the tailor's boat paint, the rod (menu/menu_rod)
+## shows the one he carries (tag <weight>_<ball>), and Sinoi (menu/menu_sinoi)
+## carries the "zzz" slice. Far out at sea the True Sanbi King's shadow
+## (menu/menu_king, tag "peek") rises now and then: 1 time in 39, rolled every
+## 9 seconds ("once in a while (1/39 change every 9 seconds)").
+##
 ##   add_child(MenuScene.new())   # full screen, behind the buttons
 
 const SHEET := "res://assets/placeholder/menu/menu_sunset"
@@ -40,6 +50,21 @@ var _t := 0.0
 var sheet_path := SHEET
 var tag := "sleep"
 
+const LAYERS := "res://assets/placeholder/menu/"
+const KING_EVERY := 9.0     # seconds between rolls
+const KING_ODDS := 39       # 1 in this many
+## Whether the boat, Sinoi and his rod are drawn over the sky (not on Dev
+## Mode's pier).
+var boat := true
+var _hull: Sheet
+var _hull_tex: Texture2D
+var _sinoi: Sheet
+var _rod: Sheet
+var _rod_tag := ""
+var _king: Sheet
+var _king_t := -1.0         # seconds into the King's peek (-1: not peeking)
+var _king_roll := 0.0
+
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -50,10 +75,59 @@ func _ready() -> void:
 	if sheet_path == SHEET:
 		sheet_path = "res://assets/placeholder/" + str(Styles.skin("sky").get("art", "menu/menu_sunset"))
 	_sheet = Sheet.open(sheet_path)
+	boat = boat and sheet_path.get_file().begins_with("menu_")
+	if boat:
+		_hull = Sheet.open(LAYERS + "menu_boat")
+		_sinoi = Sheet.open(LAYERS + "menu_sinoi")
+		_rod = Sheet.open(LAYERS + "menu_rod")
+		_king = Sheet.open(LAYERS + "menu_king")
+		refresh_gear()
+
+
+## Reads the boat paint and the rod he carries from the save (call again
+## after either changes).
+func refresh_gear() -> void:
+	var saves := get_node_or_null("/root/SaveManager")
+	var save: Dictionary = saves.data if saves != null else {}
+	if _hull != null:
+		_hull_tex = BoatPaint.paint(_hull.texture, str(Styles.skin("boat").get("paint", "")))
+	_rod_tag = rod_tag(save)
+	queue_redraw()
+
+
+## The menu rod's tag for the rod Sinoi carries: "<weight>_<ball>", like
+## "light_pearl" (the starter) or "heavy_sapphire" (the legend rod).
+static func rod_tag(save: Dictionary) -> String:
+	var rod: Dictionary = Gear.starter()
+	if save.has("play"):
+		rod = Gear.carried(Bags.backpack(save.play)).rod
+	return "%s_%s" % [str(rod.get("weight", "light")), str(rod.get("ball", "pearl"))]
+
+
+## Starts the King's peek now (Debug, screenshots and the test).
+func peek_king() -> void:
+	if _king != null:
+		_king_t = 0.0
+
+
+## Whether the King is peeking right now.
+func king_peeking() -> bool:
+	return _king_t >= 0.0
 
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _king != null:
+		if _king_t >= 0.0:
+			_king_t += delta
+			if _king_t >= _king.length("peek"):
+				_king_t = -1.0
+		else:
+			_king_roll += delta
+			if _king_roll >= KING_EVERY:
+				_king_roll -= KING_EVERY
+				if randi() % KING_ODDS == 0:   # scenery: live, not seeded
+					peek_king()
 	queue_redraw()
 
 
@@ -84,8 +158,22 @@ func _draw() -> void:
 	var frame := _sheet.frame_at(tag, _t)
 	_sheet.draw(self, frame, at)
 	_draw_sides(frame, at)
+	var snorer := _sheet
+	if boat and _sinoi != null:
+		if _king_t >= 0.0:
+			_king.draw(self, _king.frame_at("peek", _king_t, false), at)
+		var f := _sinoi.frame_at(tag, _t)
+		if _rod != null:
+			var rod_tag := _rod_tag if _rod.has_tag(_rod_tag) else "light_pearl"
+			_rod.draw(self, _rod.frame_at(rod_tag, _t), at)
+		_sinoi.draw(self, f, at)
+		if _hull != null and _hull_tex != null:
+			var hf := _hull.frame_at(tag, _t)
+			draw_texture_rect_region(_hull_tex, Rect2(at.round(), _hull.size), _hull.frames[hf])
+		snorer = _sinoi
+		frame = f
 	# His snore: three z's rising from his mouth and fading, one after another.
-	var mouth := _sheet.slice("zzz", frame)
+	var mouth := snorer.slice("zzz", frame)
 	if mouth.x < 0.0:
 		return
 	var font := ThemeDB.fallback_font

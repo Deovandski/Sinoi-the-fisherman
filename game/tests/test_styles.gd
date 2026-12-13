@@ -21,6 +21,7 @@ func _initialize() -> void:
 	_test_looks()
 	_test_town_shops_628()
 	_test_skins_632()
+	_test_home_layers_702()
 	DirAccess.remove_absolute(Styles.device_path)
 	if _failures == 0:
 		print("All style tests passed.")
@@ -187,3 +188,26 @@ func _check(condition: bool, label: String) -> void:
 	if not condition:
 		_failures += 1
 		print("FAIL: " + label)
+
+
+## The home screen's layers (issue #702): the boat takes the paint, the rod
+## the one he carries, and the True Sanbi King has his peek.
+func _test_home_layers_702() -> void:
+	var rods := Sheet.open(MenuScene.LAYERS + "menu_rod")
+	for r in Gear.rods():
+		var tag := "%s_%s" % [str(r.weight), str(r.ball)]
+		_check(rods != null and rods.has_tag(tag), "the home screen has a rod for %s" % r.id)
+	var save: Dictionary = SaveManagerScript.default_data()
+	var starter := Gear.starter()
+	_check(MenuScene.rod_tag(save) == "%s_%s" % [str(starter.weight), str(starter.ball)], "a new game shows the starter rod (%s)" % MenuScene.rod_tag(save))
+	_check(MenuScene.rod_tag({}) == "light_pearl", "no save: the starter's look")
+	for sheet in ["menu_boat", "menu_sinoi"]:
+		var s := Sheet.open(MenuScene.LAYERS + sheet)
+		_check(s != null and s.has_tag("sleep") and s.size == Vector2(240, 440), "%s lies on the sky's canvas" % sheet)
+	_check(Sheet.open(MenuScene.LAYERS + "menu_sinoi").slice("zzz", 0).x >= 0.0, "Sinoi's layer marks his snore")
+	var king := Sheet.open(MenuScene.LAYERS + "menu_king")
+	_check(king != null and king.has_tag("peek") and king.length("peek") < MenuScene.KING_EVERY, "the King's peek is shorter than the time between rolls")
+	_check(MenuScene.KING_ODDS == 39 and is_equal_approx(MenuScene.KING_EVERY, 9.0), "1 in 39 every 9 seconds")
+	var hull := Sheet.open(MenuScene.LAYERS + "menu_boat")
+	var painted := BoatPaint.paint(hull.texture, "b03a3a")
+	_check(painted != hull.texture, "the boat paint repaints the home screen's hull")
