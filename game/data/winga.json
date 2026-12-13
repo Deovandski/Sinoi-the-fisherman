@@ -1,0 +1,10 @@
+{
+	"_about": [
+		"Winga mail (issue #680; Deovandski, 2026-12-12: \"it would take half as many circles/days for a winga to travel the distance\"; \"Formalize everything communication wise to take into account Winga mail. Except Forway is always back to Forway for 'crosscheck'\").",
+		"The World Lore (Embassies & Guilds › Cross-Kingdom Courier Services; Fauna › Winga) has every embassy send Winga mail and Wingas remember landscapes and faces, but gives no speed: this is Deo's ruling.",
+		"A Winga flies 'circles_per_day' road circles a day, along the same roads and sea lanes as Sinoi (routes.json), over places he won't go too. One way takes the circles over 'circles_per_day', rounded up to whole days; there and back is twice that, and never under 'min_days'.",
+		"Who writes to whom: a plea flies to the loan shark's home (loans.json sharks.home_by_region) and back; taking balls out of Forway flies to Forway and back; Forway's notices fly from Forway to where Sinoi is."
+	],
+	"circles_per_day": 2,
+	"min_days": 1
+}

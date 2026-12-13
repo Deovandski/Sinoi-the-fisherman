@@ -291,16 +291,41 @@ Every named city and kingdom on the map has a Forway embassy (not Hifuna); the W
 Deovandski (2026-12-04, World Lore Q&A P2): "we need to add banking services, and interest for storing money with Forway instead of carrying around. The benefit is having less balls for bandits to steal, but you might also miss certain events (not sure exactly but thinking of a random event where you lend a stranger balls and have the chance to make it big or never returned... Contract signed in blood.)" His numbers came on 2026-12-10. The World Lore has it in Embassies & Guilds › Banking Services.
 
 - **Storing** at any embassy is at once, with buttons for 10, 50, 100 or all. What's stored grows **0.5% a game day** (Deo), counted in fractions and shown whole. No fee, no limit (Deo).
-- **Taking it out waits two days** (Deo; the lore: "It takes a few days for the money to become available" while the embassy checks with Forway). What he asks for leaves the store at once and stops growing. He collects it at the embassy he asked at, from the second day on. Other embassies say where it waits.
+- **Taking it out waits for a Winga to Forway and back** (it was two days, Deo; the lore: "It takes a few days for the money to become available" while the embassy checks with Forway; since [#680](https://github.com/Deovandski/Sinoi-the-fisherman/issues/680), Winga mail takes real time, and Deo: "Forway is always back to Forway for 'crosscheck'"): 6 days at Sanbi, a day at Forway itself. What he asks for leaves the store at once and stops growing. He collects it at the embassy he asked at, once it's there; the embassy says how long before he asks. Other embassies say where it waits.
 - **Bandits only take what he carries.** Every road event that costs balls takes them from his purse, never from Forway.
 - **The stranger's loan** is a new road event on every land road (`stranger_loan`). A well-dressed stranger asks to borrow some balls for a sure thing, on a blood contract. Lending gives him 10% to 25% of what Sinoi carries (at least 5). Whether it comes back is rolled at once, and told only when it's due, 3 to 6 days later. **One in three come back three times over** (Deo), collected at any embassy; the rest never return, and the next embassy says so once. Everything banked means less to lend, which is the event he'd miss.
 - **On the map**, Sinoi's row gets a green chip with what's stored, gold when something is ready to collect.
 - Numbers in `loans.json` › `bank`; the code is `Bank` (`scripts/map/bank.gd`). Save version 48: `play.bank`.
 
+### Winga mail takes real time (built, [#680](https://github.com/Deovandski/Sinoi-the-fisherman/issues/680))
+
+Deovandski (2026-12-12): "it would take half as many circles/days for a winga to travel the distance", then "Formalize everything communication wise to take into account Winga mail. Except Forway is always back to Forway for 'crosscheck'". The World Lore has every embassy send Winga mail and Wingas remember landscapes and faces, but gives no speed: this is Deo's ruling.
+
+- **A Winga flies 2 road circles a day**, along the same roads and sea lanes as Sinoi, over places he won't go too (Gandew). One way takes half the circles, rounded up to whole days; there and back is twice that, and never under a day. `game/data/winga.json`, `scripts/map/winga.gd`.
+- **Who writes to whom:** a plea flies to the shark's home and back; taking balls out of Forway flies to Forway and back; Forway's warning and the guards' order fly from Forway to where Sinoi is.
+
+| From | Sanbi's shark | Tolerideme's | Freeish's | Gandew's | Forway (and back) |
+| --- | --- | --- | --- | --- | --- |
+| Sanbi | 1 day | 8 | 18 | 24 | 6 |
+| Forway | 6 | 14 | 12 | 18 | 1 |
+| Deltacross | 14 | 22 | 6 | 24 | 8 |
+| Flatland | 14 | 22 | 20 | 10 | 8 |
+
+### Loan sharks take over each other's debts (built, [#680](https://github.com/Deovandski/Sinoi-the-fisherman/issues/680))
+
+Deovandski (2026-12-12): "Offer the option on a loan shark to 'deal with' another loan shark and get the debt paid of with the og loan shark at a discount a new loan be set. That way we can let the player/juggle things around if they want... But keep a tracker hidden in the background, after about 2/3 times of this, the loan sharks will start to organize and talk with each other, and then suddenly the debt will be universal so to speak, and every loan shark will be going against Sinoi."
+
+- **A deal:** at a shark Sinoi owes nothing, "Take over Freeish's debt": that shark squares it with the other for **20% less**, and Sinoi owes him that, due in 30 days from today.
+- **Hidden:** after **2 or 3 deals** (picked by the day of the first, so the same choices give the same count), the sharks talk. The map tells him once ("The sharks have organized"): **every shark debt is one**, held by the region he owed most, due on the earliest day; **any shark collects it**; none lends, deals or says yes to a plea while it's owed; and the danger counts **1.5×**. Paid off, they go back to their own, but a next deal sets them off again.
+- Numbers in `loans.json` › `sharks` › `deal` and `home_by_region`; tested in `tests/test_winga.gd`.
+
+![A loan shark at Forway offering to take over Freeish's debt; the map's notice when the sharks have organized](img/2026-12-12-shark-deals.png)
+
 ### Forway calls in the debt (built, [#327](https://github.com/Deovandski/Sinoi-the-fisherman/issues/327))
 
 Deovandski (2026-12-06): "Sinoi would get punished if his debt got to a point where he couldn't pay off, like if he just keeps traveling and completely lose out all the money... The punishment here I think would include losing out their hearts from the markets, losing all his expensive belonging, not being able to use any Forway embassies, and still getting a lot of his pay when selling fishes deducted. And if the player actually pays that off, he would get access to the embassy again but not be able to get any more loans." His answers of 2026-12-10 set the rest. Before this, a Forway loan had no deadline, so a player who borrowed and kept travelling never felt it. The lore side is HusbandOutWorld [#229](https://github.com/Deovandski/HusbandOutWorld/issues/229).
 
+- **Forway's letters fly by Winga** ([#680](https://github.com/Deovandski/Sinoi-the-fisherman/issues/680)): Forway decides in Forway, and the warning or the guards' order lands where Sinoi is once the Winga gets there (the same night at Forway, 3 days later at Sanbi). If he's paid by then, Forway's crosscheck drops it.
 - **A warning first.** At **2× what he borrowed, or 15 days with no payment** (whichever comes first, Deo), a Winga brings Forway's blue envelope with the black seal. The map shows the notice once, and Sinoi's row turns red: the Forway chip, and a chip with the days left. The embassy says how many days and how much. Any payment, at an embassy or through a sale's share, starts the clock again and lifts the warning.
 - **Default** at **3×, or 30 days** (Deo). Forway guards find Sinoi wherever he sleeps, and the map shows what they took:
   - **His hearts with every market are gone** (Deo: every town), and the merchants' offer with them.
@@ -330,7 +355,7 @@ Deovandski (2026-12-03): "They can get a bunch of loans at the start for mass am
   - **Buy time** ([#429](https://github.com/Deovandski/Sinoi-the-fisherman/issues/429); Deo: "allow the option for Sinoi to do a 20% payment to get them to give more time. They will give a month... And then it would be 40%. The goal is to get the user stuck in a cycle of debt and push-pull, with the loan sharks extracting as much money as possible"): at the shark, pay 20% of what he owes for 30 more days; the next month costs 40%, then 60%, then 80% from then on, and the count starts over once that loan is paid off. While they threaten Itanema, a bought month moves the threat's last day on a month too.
   - **Ask for more time:** from any Forway embassy (the Winga are Forway's couriers), to a communicable shark he owes, one Winga mail at a time per shark, even while they threaten Itanema since #429 (Deo: "I should be able to ask for more time regardless if Itanema was threatened or not"), when a yes also moves the threat's last day on. Otherwise the button is greyed with the reason under it.
   - **The plea:** Sinoi scribbles at a crate (`sinoi_react` › `scribble`, drawn at 2x). The paper fills the screen: a rough pencil sketch *by Sinoi*, himself crying, eyes squeezed shut, hands clasped in front, begging (`taken/letter_plea`). It slides into the blue envelope, the flap shuts, and a Winga swoops in, takes it and flies off: the sharks' Winga mail run backwards.
-  - **The answer:** it flies back after a few days, by how far the shark is. The Winga covers 6 circles a day, there and back, to the nearest place in his region, so his own region answers the next day. The next time Sinoi's on the map, the Winga mail plays as the threat's does, with a charcoal thumbs up or thumbs down (`taken/letter_yes`, `letter_no`).
+  - **The answer:** it flies back after a few days, by how far the shark is. Since [#680](https://github.com/Deovandski/Sinoi-the-fisherman/issues/680) every shark lives in his region's capital (Sanbi, Tolerideme, Freeish, Gandew), and the plea flies there and back at the Winga's speed (below): from Forway to Sanbi's shark, 6 days, not one (Deovandski: "it needs to account the travel time it takes for Wingas to get to and from Sanbi"). From far away it's slow, and that's on purpose (Deovandski: "It's part of the world map being being. It grounds realism."). The shark's card says how long an answer takes from where he is, before he sends. The next time Sinoi's on the map, the Winga mail plays as the threat's does, with a charcoal thumbs up or thumbs down (`taken/letter_yes`, `letter_no`).
     - **A yes:** 5 more days on that loan (from today if it was late, and the days late start again), and the debt goes up 10% times the number of times he has asked that shark: 10%, then 20%, 30%…
     - **A no:** changes nothing.
     - **Tolerant at the start:** a shark says yes 90% of the time the first time, then 65%, 40% and 15%. The answer is settled when the drawing goes, so reloading can't change it.

@@ -101,7 +101,11 @@ static func clear_notice(save: Dictionary) -> void:
 
 
 ## Each night (Loans.overnight, after the interest): a warning or a default.
-## Returns "warning", "default" or "".
+## Forway decides it in Forway and sends a Winga to where Sinoi is (issue
+## #680; Deovandski: "Formalize everything communication wise to take into
+## account Winga mail. Except Forway is always back to Forway for
+## 'crosscheck'"): it lands days later, and only if it still holds then (paid
+## in the meantime, the letter is dropped). Returns "warning", "default" or "".
 static func check(save: Dictionary) -> String:
 	var f := _forway(save)
 	if f.is_empty() or in_default(save):
@@ -109,14 +113,33 @@ static func check(save: Dictionary) -> String:
 	var r := rules()
 	var ratio := float(f.get("owed", 0.0)) / borrowed(save)
 	var idle := days_unpaid(save)
+	var kind := ""
 	if ratio >= float(r.get("default_times", 3.0)) or idle >= int(r.get("default_days", 30)):
+		kind = "default"
+	elif int(f.get("warned_day", 0)) == 0 and (ratio >= float(r.get("warn_times", 2.0)) or idle >= int(r.get("warn_days", 15))):
+		kind = "warning"
+	if kind == "":
+		f.erase("letter")   # Forway's crosscheck: nothing to send any more
+		return ""
+	var day := int(save.play.get("day", 1))
+	var letter: Dictionary = f.get("letter", {})
+	if letter.is_empty() or str(letter.get("kind", "")) != kind:
+		letter = {"kind": kind, "arrives": day + Winga.days("Forway", str(save.get("location", "Forway")))}
+		f.letter = letter
+	if day < int(letter.arrives):
+		return ""   # the Winga is on its way
+	f.erase("letter")
+	if kind == "default":
 		call_in(save)
 		return "default"
-	if int(f.get("warned_day", 0)) == 0 and (ratio >= float(r.get("warn_times", 2.0)) or idle >= int(r.get("warn_days", 15))):
-		f.warned_day = int(save.play.get("day", 1))
-		Loans.loans(save)["forway_notice"] = "warning"
-		return "warning"
-	return ""
+	f.warned_day = day
+	Loans.loans(save)["forway_notice"] = "warning"
+	return "warning"
+
+
+## A letter from Forway on its way to Sinoi ({} for none): {"kind", "arrives"}.
+static func letter(save: Dictionary) -> Dictionary:
+	return _forway(save).get("letter", {})
 
 
 ## A payment of any kind: the clock starts again and the warning lifts.

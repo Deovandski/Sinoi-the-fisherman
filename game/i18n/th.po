@@ -579,6 +579,9 @@ msgstr "มีไวต์ราวนดีอยู่บนชายฝั่
 msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
 msgstr "วิงกานำซองสีฟ้าประทับตราสีดำของฟอร์เวย์มาส่ง: คุณค้างชำระเงินกู้"
 
+msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
+msgstr "วิงก้าตัวหนึ่งทิ้งกระดาษแผ่นเล็กที่มีสี่รอย หนึ่งรอยต่อเจ้าหนี้นอกระบบหนึ่งคน"
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "ฝูงโวเซน"
@@ -4870,6 +4873,14 @@ msgid "Owe Forway %s"
 msgstr "ติดหนี้ฟอร์เวย์ %s"
 
 #, c-format
+msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
+msgstr "\"ติดหนี้คนอื่นอยู่เหรอ? ข้าจะไปเคลียร์กับมันเอง มันจะรับจากข้าน้อยลง %d%% แล้วเจ้ามาติดหนี้ข้าแทน ภายใน %d วันนับจากวันนี้\""
+
+#, c-format
+msgid "Owed to them all: %s."
+msgstr "ติดหนี้พวกมันทั้งหมด: %s"
+
+#, c-format
 msgid "Owed: %s"
 msgstr "หนี้: %s"
 
@@ -5929,6 +5940,11 @@ msgstr "ส่ง"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "กดส่งแล้วเบราว์เซอร์จะเปิด GitHub พร้อมกรอกทั้งหมดนี้ไว้ให้ รายงานจะเป็นสาธารณะ และต้องมีบัญชี GitHub จึงจะโพสต์ได้"
 
+#, c-format
+msgid "Sent from here, the answer takes about %d day."
+msgid_plural "Sent from here, the answer takes about %d days."
+msgstr[0] "ส่งจากที่นี่ คำตอบจะใช้เวลาราว %d วัน"
+
 #. data/fish.json: serrame.name
 msgid "Serrame"
 msgstr "เซร์ราเม"
@@ -6695,6 +6711,10 @@ msgstr "ถอน %s"
 msgid "Take out all: %s"
 msgstr "ถอนทั้งหมด: %s"
 
+#, c-format
+msgid "Take over %s's debt: you owe %s"
+msgstr "รับช่วงหนี้ของ%s: เจ้าติดหนี้ %s"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "คุมหางเสือ!"
@@ -7071,6 +7091,9 @@ msgstr "ฤดูกาลและวันที่ตามปฏิทิน
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "ฤดูกาลเปลี่ยนปลาที่กินเบ็ดและสภาพอากาศ แตะเพื่อเปิดปฏิทิน"
 
+msgid "The sharks have organized"
+msgstr "เจ้าหนี้นอกระบบรวมหัวกันแล้ว"
+
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
 msgstr "เจ้าหนี้ขู่อิตาเนมาเมื่อ 8 วันก่อนและเขาจ่ายไม่ไหว เหลืออีกสามคืนก่อนพวกมันจะพาเธอไป"
 
@@ -7196,6 +7219,9 @@ msgstr "สิ่งที่แย่ที่สุดในทะเลสา
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ที่นี่ไม่มีตลาด ครูโรจะแลกปลากับปลาอื่นหรือสมบัติ วันละไม่กี่ข้อเสนอ"
+
+msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
+msgstr "พวกมันคุยกันแล้ว หนี้เจ้าหนี้นอกระบบทั้งหมดรวมเป็นก้อนเดียว เจ้าหนี้คนไหนก็ทวงได้ และไม่มีใครทำข้อตกลงหรือให้กู้อีก"
 
 #. data/fish.json: karkoi.lore
 msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
@@ -7705,6 +7731,9 @@ msgstr "รอ’…รอ’…"
 msgid "Wa’s’da’?"
 msgstr "อะ’ไร’น่ะ’?"
 
+msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
+msgstr "\"พวกข้าคุยกันแล้ว ทุกคน ตอนนี้หนี้มีก้อนเดียว และพวกข้าทุกคนทวงได้ ไม่มีข้อตกลงอีก ไม่มีให้กู้อีก\""
+
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
@@ -7750,8 +7779,9 @@ msgid "What were you doing? What did you expect?"
 msgstr "ตอนนั้นทำอะไรอยู่? คาดว่าจะเกิดอะไรขึ้น?"
 
 #, c-format
-msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
-msgstr "เงินที่ฝากเพิ่มขึ้นวันละ %s และโจรเอาไปไม่ได้ การถอนใช้เวลา %d วันระหว่างที่สถานทูตเขียนจดหมายไปหาฟอร์เวย์"
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
+msgid_plural "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
+msgstr[0] "เงินที่ฝากไว้งอกเงย %s ต่อวัน และโจรเอาไปไม่ได้ ถอนที่นี่ใช้เวลา %d วัน ระหว่างที่วิงก้าบินไปฟอร์เวย์แล้วกลับ"
 
 msgid "What's this?"
 msgstr "นี่คืออะไร?"

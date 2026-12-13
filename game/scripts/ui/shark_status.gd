@@ -87,6 +87,10 @@ func _row(save: Dictionary, region: String, place: String) -> Control:
 		Explain.attach(ask, func() -> Dictionary: return Explainers.plea())
 		if why != "":
 			col.add_child(UiParts.paragraph(why, 6, Color("8b9bb4")))
+		else:
+			# How long the Winga takes to his home and back (issue #680).
+			var days := Loans.reply_days(place, region)
+			col.add_child(UiParts.paragraph(tr_n("Sent from here, the answer takes about %d day.", "Sent from here, the answer takes about %d days.", days) % days, 6, Color("8fd3ff")))
 	return row
 
 

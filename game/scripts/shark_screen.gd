@@ -99,7 +99,10 @@ func _build() -> void:
 		var left := Loans.threat_days_left(_save)
 		_box.add_child(_label(tr("\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\"") % VrakiDate.text(Loans.threat_due(_save)), 8, Color("e43b44")))
 		_box.add_child(_label(tr_n("%d day left.", "%d days left.", left) % left if left > 0 else tr("Today is the last day."), 7, Color("c0cbdc")))
-	var rate := roundi(Loans.shark_rate(_save, _region) * 100.0)
+	# Organized (issue #680): one debt, and every shark collects it.
+	if Loans.united(_save):
+		_box.add_child(_label(tr("\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""), 8, Color("e43b44")))
+	var rate := roundi(Loans.shark_rate(_save, Loans.united_region(_save) if Loans.united(_save) else _region) * 100.0)
 	var owed := Loans.shark_owed(_save, _region)
 	if owed > 0:
 		var debt := Money.text(tr("You owe him %s"), [owed], 8, Color("ffd166"))
@@ -121,7 +124,7 @@ func _build() -> void:
 		var buy := Money.button(tr("Buy time: %s"), [Loans.buy_time_price(_save, _region)], _buy_time)
 		buy.disabled = not Loans.can_buy_time(_save, _region)
 		_box.add_child(buy)
-	elif not Loans.threatened(_save):
+	elif not Loans.threatened(_save) and not Loans.united(_save):
 		_box.add_child(_label(tr("\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""), 8, Color("eef6fa")))
 		_box.add_child(_label(tr("One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days.") % [rate, int(Loans.config().get("sharks", {}).get("days", 10))], 7, Color("c0cbdc")))
 		var row := UiParts.flow_row(3, true)
@@ -144,10 +147,25 @@ func _build() -> void:
 		var other := Money.text(tr("Other regions' sharks are owed %s."), [elsewhere], 7, Color("8b9bb4"))
 		other.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_box.add_child(other)
+	# Deals (issue #680): he takes over another shark's debt, for less.
+	var deals := Loans.deals_offered(_save, _region)
+	if not deals.is_empty():
+		var off := roundi((1.0 - float(Loans.config().get("sharks", {}).get("deal", {}).get("discount", 0.8))) * 100.0)
+		_box.add_child(_label(tr("\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\"") % [off, int(Loans.config().get("sharks", {}).get("days", 30))], 7, Color("eef6fa")))
+		for other in deals:
+			var b := Money.button(tr("Take over %s's debt: you owe %s") % [Loans.region_name(str(other)), "%s"], [Loans.deal_price(_save, str(other))], _deal.bind(str(other)), 7)
+			_box.add_child(b)
 
 
 func _borrow(amount: int) -> void:
 	if Loans.borrow_shark(_save, _region, amount):
+		get_node("/root/SaveManager").save_local()
+		Sound.play("coins")
+		_build()
+
+
+func _deal(other: String) -> void:
+	if Loans.make_deal(_save, _region, other) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
 		_build()

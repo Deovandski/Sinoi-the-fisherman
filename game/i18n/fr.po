@@ -581,6 +581,9 @@ msgstr "Un White Roundie est sur le rivage !"
 msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
 msgstr "Une Winga apporte une enveloppe bleue au sceau noir de Forway : tu es en retard sur ton prêt."
 
+msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
+msgstr "Une Winga lâche un bout de papier avec quatre marques, une par usurier."
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "Une meute de Wozens"
@@ -4917,6 +4920,14 @@ msgid "Owe Forway %s"
 msgstr "Dette envers Forway %s"
 
 #, c-format
+msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
+msgstr "« Tu dois quelque chose à l’un des autres ? Je règle ça avec lui. Il me prend %d%% de moins, et c’est à moi que tu dois, dans %d jours à partir d’aujourd’hui. »"
+
+#, c-format
+msgid "Owed to them all: %s."
+msgstr "Dû à eux tous : %s."
+
+#, c-format
 msgid "Owed: %s"
 msgstr "Dû : %s"
 
@@ -5980,6 +5991,12 @@ msgstr "Envoyer"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "Envoyer ouvre GitHub dans ton navigateur, avec tout ceci déjà rempli. Les signalements sont publics, et il te faut un compte GitHub pour en publier un."
 
+#, c-format
+msgid "Sent from here, the answer takes about %d day."
+msgid_plural "Sent from here, the answer takes about %d days."
+msgstr[0] "D’ici, la réponse met environ %d jour."
+msgstr[1] "D’ici, la réponse met environ %d jours."
+
 #. data/fish.json: serrame.name
 msgid "Serrame"
 msgstr "Serrame"
@@ -6749,6 +6766,10 @@ msgstr "Retirer %s"
 msgid "Take out all: %s"
 msgstr "Tout retirer : %s"
 
+#, c-format
+msgid "Take over %s's debt: you owe %s"
+msgstr "Reprendre la dette envers %s : tu dois %s"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "Prendre la barre !"
@@ -7125,6 +7146,9 @@ msgstr "La saison et la date dans le calendrier Vraki. Un nouveau jour commence 
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "La saison change les poissons qui mordent et le temps qu'il fait. Touche pour ouvrir le calendrier."
 
+msgid "The sharks have organized"
+msgstr "Les usuriers se sont organisés"
+
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
 msgstr "Les usuriers ont menacé Itanema il y a 8 jours et il ne peut pas payer : encore trois nuits avant qu’ils l’emmènent."
 
@@ -7251,6 +7275,9 @@ msgstr "Le pire du Lukewarm Lake, la nuit. Ses décharges arrivent plus vite, et
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Il n'y a pas de marché ici. Un Cruro échange des poissons contre d'autres poissons ou des trésors, quelques offres par jour."
+
+msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
+msgstr "Ils se sont parlé. Toutes les dettes envers les usuriers n’en font qu’une, chacun d’eux la réclame, et aucun ne fait plus d’accord ni de prêt."
 
 #. data/fish.json: karkoi.lore
 msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
@@ -7760,6 +7787,9 @@ msgstr "J’at’tends’…j’at’tends’…"
 msgid "Wa’s’da’?"
 msgstr "C’quoi’ça’?"
 
+msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
+msgstr "« On s’est parlé, nous tous. C’est une seule dette maintenant, et chacun de nous la réclame. Fini les accords, fini les prêts. »"
+
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
@@ -7806,8 +7836,10 @@ msgid "What were you doing? What did you expect?"
 msgstr "Que faisais-tu ? À quoi t’attendais-tu ?"
 
 #, c-format
-msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
-msgstr "Ce que tu déposes grossit de %s par jour, et les bandits ne peuvent pas le prendre. Un retrait prend %d jours, le temps que l’ambassade écrive à Forway."
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
+msgid_plural "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
+msgstr[0] "Ce que tu déposes rapporte %s par jour, et les bandits ne peuvent pas le prendre. Le retirer ici prend %d jour, le temps qu’une Winga fasse l’aller-retour jusqu’à Forway."
+msgstr[1] "Ce que tu déposes rapporte %s par jour, et les bandits ne peuvent pas le prendre. Le retirer ici prend %d jours, le temps qu’une Winga fasse l’aller-retour jusqu’à Forway."
 
 msgid "What's this?"
 msgstr "C'est quoi ?"

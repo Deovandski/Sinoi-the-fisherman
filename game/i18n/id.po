@@ -579,6 +579,9 @@ msgstr "Ada White Roundie di pantai!"
 msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
 msgstr "Seekor Winga membawa amplop biru bersegel hitam Forway: cicilan pinjamanmu menunggak."
 
+msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
+msgstr "Seekor Winga menjatuhkan secarik kertas dengan empat tanda, satu untuk tiap lintah darat."
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "Sekawanan Wozen"
@@ -4870,6 +4873,14 @@ msgid "Owe Forway %s"
 msgstr "Utang ke Forway %s"
 
 #, c-format
+msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
+msgstr "\"Berutang pada salah satu yang lain? Biar kuberesi dengannya. Dia ambil %d%% lebih sedikit dariku, dan kau berutang padaku saja, dalam %d hari dari hari ini.\""
+
+#, c-format
+msgid "Owed to them all: %s."
+msgstr "Utang pada mereka semua: %s."
+
+#, c-format
 msgid "Owed: %s"
 msgstr "Utang: %s"
 
@@ -5929,6 +5940,11 @@ msgstr "Kirim"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "Kirim membuka GitHub di browser kamu, dengan semua ini sudah terisi. Laporan bersifat publik, dan kamu perlu akun GitHub untuk mengirimnya."
 
+#, c-format
+msgid "Sent from here, the answer takes about %d day."
+msgid_plural "Sent from here, the answer takes about %d days."
+msgstr[0] "Dikirim dari sini, jawabannya butuh sekitar %d hari."
+
 #. data/fish.json: serrame.name
 msgid "Serrame"
 msgstr "Serrame"
@@ -6695,6 +6711,10 @@ msgstr "Tarik %s"
 msgid "Take out all: %s"
 msgstr "Tarik semua: %s"
 
+#, c-format
+msgid "Take over %s's debt: you owe %s"
+msgstr "Ambil alih utang %s: kau berutang %s"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "Ambil kemudi!"
@@ -7071,6 +7091,9 @@ msgstr "Musim dan tanggal di kalender Vraki. Hari baru dimulai saat Sinoi tidur,
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "Musim mengubah ikan apa yang menggigit dan cuacanya. Ketuk untuk membuka kalender."
 
+msgid "The sharks have organized"
+msgstr "Para lintah darat bersatu"
+
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
 msgstr "Para rentenir mengancam Itanema 8 hari lalu dan dia tidak bisa membayar: tinggal tiga malam sebelum mereka membawanya."
 
@@ -7196,6 +7219,9 @@ msgstr "Hal terburuk di Lukewarm Lake, pada malam hari. Sengatannya datang lebih
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Tidak ada pasar di sini. Seekor Cruro menukar ikan dengan ikan lain atau harta, beberapa tawaran sehari."
+
+msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
+msgstr "Mereka sudah bicara. Semua utang pada lintah darat kini satu, setiap lintah darat menagihnya, dan tak satu pun mau berunding atau meminjamkan lagi."
 
 #. data/fish.json: karkoi.lore
 msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
@@ -7705,6 +7731,9 @@ msgstr "Nung’gu’…nung’gu’…"
 msgid "Wa’s’da’?"
 msgstr "A’pa’tu’?"
 
+msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
+msgstr "\"Kami sudah bicara, kami semua. Sekarang satu utang saja, dan setiap dari kami menagihnya. Tak ada lagi kesepakatan, tak ada lagi pinjaman.\""
+
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
@@ -7750,8 +7779,9 @@ msgid "What were you doing? What did you expect?"
 msgstr "Apa yang sedang kamu lakukan? Apa yang kamu harapkan?"
 
 #, c-format
-msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
-msgstr "Yang kamu simpan bertambah %s sehari, dan bandit tidak bisa mengambilnya. Menariknya butuh %d hari selagi kedutaan menyurati Forway."
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
+msgid_plural "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
+msgstr[0] "Yang kau simpan bertambah %s sehari, dan bandit tak bisa mengambilnya. Menariknya di sini butuh %d hari sementara seekor Winga terbang ke Forway dan kembali."
 
 msgid "What's this?"
 msgstr "Apa ini?"

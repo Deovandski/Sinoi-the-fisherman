@@ -82,6 +82,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_illustrations.gd
           ~/godot/godot --headless --path game -s res://tests/test_steen.gd
           ~/godot/godot --headless --path game -s res://tests/test_sinoi_status.gd
+          ~/godot/godot --headless --path game -s res://tests/test_winga.gd
           ~/godot/godot --headless --path game -s res://tests/test_time_keeper.gd
           ~/godot/godot --headless --path game -s res://tests/test_bank.gd
           ~/godot/godot --headless --path game -s res://tests/test_forway_debt.gd

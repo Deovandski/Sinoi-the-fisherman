@@ -78,6 +78,8 @@ static func build(id: String, base: Dictionary) -> Dictionary:
 			var idle := int(ForwayDebt.rules().get("default_days", 30)) - 1
 			var since: int = int(play.day) - idle
 			l.forway = {"owed": 290.0, "since_day": since, "borrowed": 200, "last_paid": since, "warned_day": since + 15}
+			# At Forway, so the guards' letter lands that night (Winga mail, issue #680).
+			save.location = "Forway"
 		"debt_both":
 			# Issue #476: debt to both at once, both behind.
 			play.day = 30

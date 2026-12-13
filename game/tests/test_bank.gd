@@ -55,15 +55,19 @@ func _test_take_out() -> void:
 	var day := int(save.play.day)
 	_check(Bank.withdraw(save, 40, "Sanbi") == 40 and Bank.stored(save) == 60, "asking for 40 takes it out of what's stored")
 	_check(int(save.pearls) == 0 and Bank.ready_at(save, "Sanbi") == 0, "but it isn't in his purse yet")
-	_check(Bank.wait_days() == 2 and int((Bank.waiting_at(save, "Sanbi")[0] as Dictionary).ready) == day + 2, "it's ready in two days (Deo)")
+	# A Winga to Forway and back (issue #680): 6 circles each way at 2 a day.
+	var wait := Bank.wait_days("Sanbi")
+	_check(wait == Winga.round_trip("Sanbi", "Forway") and wait == 6 and int((Bank.waiting_at(save, "Sanbi")[0] as Dictionary).ready) == day + wait, "at Sanbi it's ready once a Winga has been to Forway and back (6 days)")
+	_check(Bank.wait_days("Forway") == 1, "at Forway itself, a day (Forway crosschecks)")
+	for i in wait - 1:
+		Trip.dawn(save)
+	_check(Bank.ready_at(save, "Sanbi") == 0, "not a night before")
 	Trip.dawn(save)
-	_check(Bank.ready_at(save, "Sanbi") == 0, "not after one night")
-	Trip.dawn(save)
-	_check(Bank.ready_at(save, "Sanbi") == 40 and Bank.ready_at(save, "Forway") == 0, "after two, at Sanbi only")
+	_check(Bank.ready_at(save, "Sanbi") == 40 and Bank.ready_at(save, "Forway") == 0, "then at Sanbi only")
 	_check(Bank.waiting_elsewhere(save, "Forway").size() == 1, "Forway's embassy says it waits at Sanbi")
 	_check(Bank.collect(save, "Forway") == 0, "it can't be collected at Forway")
 	_check(Bank.collect(save, "Sanbi") == 40 and int(save.pearls) == 40 and Bank.state(save).out.is_empty(), "collected at Sanbi")
-	_check(Bank.withdraw(save, -1, "Sanbi") == floori(60.0 * pow(1.005, 2)), "take out all")
+	_check(Bank.withdraw(save, -1, "Sanbi") == floori(60.0 * pow(1.005, wait)), "take out all")
 	_check(Bank.stored(save) == 0, "nothing left stored")
 
 

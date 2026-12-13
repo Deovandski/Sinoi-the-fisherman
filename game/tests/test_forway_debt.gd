@@ -31,6 +31,7 @@ func _save(pearls := 0) -> Dictionary:
 	var save: Dictionary = SaveManagerScript.default_data()
 	save.pearls = pearls
 	save.play.day = 10
+	save.location = "Forway"   # Forway's letters land the same night here (issue #680)
 	return save
 
 

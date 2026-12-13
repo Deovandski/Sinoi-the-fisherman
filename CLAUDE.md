@@ -251,6 +251,7 @@ godot --headless --path game -s res://tests/test_game_status.gd             # th
 godot --headless --path game -s res://tests/test_illustrations.gd           # the illustrator's art comes first (issue #433)
 godot --headless --path game -s res://tests/test_steen.gd                   # Sinoi's Steen habit: mornings, stages, prices (issue #435)
 godot --headless --path game -s res://tests/test_sinoi_status.gd            # Sinoi's status: shown only when something is bad, flashing on the map and the trip screen, steady with Reduce flashing (issue #640)
+godot --headless --path game -s res://tests/test_winga.gd                   # Winga mail takes real time (2 circles a day), and loan sharks taking over debts until they organize (issue #680)
 godot --headless --path game -s res://tests/test_time_keeper.gd             # the Time Keeper: the lore's half timehunks, the game's clock, energy, sunset and sunrise (issue #467)
 godot --headless --path game -s res://tests/test_bank.gd                    # storing balls with Forway: 0.5% a day, out in two days, and the stranger's blood contract (issue #270)
 godot --headless --path game -s res://tests/test_forway_debt.gd             # Forway calls in the debt: the notice, the guards, 90% of every sale, no more loans (issue #327)

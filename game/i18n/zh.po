@@ -579,6 +579,9 @@ msgstr "岸边有一只怀特朗迪！"
 msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
 msgstr "一只温加送来一封盖着福威黑色印章的蓝信封：你的贷款拖欠了。"
 
+msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
+msgstr "一只 Winga 丢下一张纸条，上面有四个记号，每个放贷人一个。"
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "一群沃增"
@@ -4870,6 +4873,14 @@ msgid "Owe Forway %s"
 msgstr "欠福威 %s"
 
 #, c-format
+msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
+msgstr "“欠了别人的？我去跟他摆平。他从我这儿少拿 %d%%，你改欠我的，从今天起 %d 天内还。”"
+
+#, c-format
+msgid "Owed to them all: %s."
+msgstr "欠他们所有人：%s。"
+
+#, c-format
 msgid "Owed: %s"
 msgstr "欠款：%s"
 
@@ -5929,6 +5940,11 @@ msgstr "发送"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "“发送”会在浏览器中打开 GitHub，并填好这些内容。报告是公开的，发布需要 GitHub 账号。"
 
+#, c-format
+msgid "Sent from here, the answer takes about %d day."
+msgid_plural "Sent from here, the answer takes about %d days."
+msgstr[0] "从这里寄出，大约 %d 天才有回音。"
+
 #. data/fish.json: serrame.name
 msgid "Serrame"
 msgstr "塞拉梅"
@@ -6695,6 +6711,10 @@ msgstr "取%s"
 msgid "Take out all: %s"
 msgstr "全部取出：%s"
 
+#, c-format
+msgid "Take over %s's debt: you owe %s"
+msgstr "接手欠%s的债：你欠 %s"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "去掌舵！"
@@ -7071,6 +7091,9 @@ msgstr "弗拉基历的季节和日期。西诺伊睡觉后，新的一天就开
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "季节会改变哪些鱼咬钩，以及天气怎样。点一下打开日历。"
 
+msgid "The sharks have organized"
+msgstr "放贷人联手了"
+
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
 msgstr "高利贷 8 天前威胁了伊塔内玛，他付不起：再过三晚他们就会带走她。"
 
@@ -7196,6 +7219,9 @@ msgstr "夜里卢克沃姆湖最可怕的东西。它的电击来得更快，而
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "这里没有市场。克鲁罗会用鱼换别的鱼或宝物，每天几笔交易。"
+
+msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
+msgstr "他们谈过了。欠放贷人的债现在合成一笔，哪个放贷人都能收，也没人再谈交易或放贷了。"
 
 #. data/fish.json: karkoi.lore
 msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
@@ -7705,6 +7731,9 @@ msgstr "等’着’…等’着’…"
 msgid "Wa’s’da’?"
 msgstr "那’啥’?"
 
+msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
+msgstr "“我们谈过了，所有人。现在只有一笔债，我们谁都能收。不再谈交易，不再放贷。”"
+
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
@@ -7750,8 +7779,9 @@ msgid "What were you doing? What did you expect?"
 msgstr "你当时在做什么？你原本期待什么？"
 
 #, c-format
-msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
-msgstr "存的钱每天增长%s，强盗也抢不走。取钱要等%d天，大使馆得先写信给福威。"
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
+msgid_plural "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
+msgstr[0] "存的钱每天涨 %s，强盗也抢不走。在这里取出要 %d 天，等 Winga 飞到福威再飞回来。"
 
 msgid "What's this?"
 msgstr "这是什么？"

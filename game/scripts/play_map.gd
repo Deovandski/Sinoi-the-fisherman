@@ -280,6 +280,10 @@ func _ready() -> void:
 	if ForwayDebt.notice(SaveManager.data) != "":
 		_forway_notice()
 		return
+	# The sharks organized (issue #680): told once, before anything else.
+	if Loans.united_notice(SaveManager.data):
+		_united_notice()
+		return
 	# A heads-up about the White Roundie festival, 20 and 10 days before (issue #164).
 	var due := Roundies.due_notice(SaveManager.data)
 	if not due.is_empty():
@@ -292,6 +296,35 @@ func _ready() -> void:
 	SaveManager.save_local()
 	if not offer.is_empty():
 		_show_offer(offer)
+
+
+## The loan sharks talked to each other (issue #680; Deovandski: "the debt
+## will be universal so to speak, and every loan shark will be going against
+## Sinoi"): one debt now, and every shark collects it.
+func _united_notice() -> void:
+	var save: Dictionary = SaveManager.data
+	var region := Loans.united_region(save)
+	var lines: Array = [
+		tr("A Winga drops a scrap of paper with four marks on it, one for each loan shark."),
+		tr("They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."),
+	]
+	lines.append(Money.text(tr("Owed to them all: %s."), [Loans.shark_owed(save, region)], 8, Color("e43b44")))
+	var dialog := CatchDialog.new()
+	add_child(dialog)
+	var pic: Texture2D = HudIcons.icon("shark")
+	var sheet := Sheet.open(Loans.shark_sprite(region))
+	if sheet != null and sheet.texture != null and not sheet.frames.is_empty():
+		var a := AtlasTexture.new()
+		a.atlas = sheet.texture
+		a.region = sheet.frames[0]
+		pic = a
+	dialog.open(pic, tr("The sharks have organized"), lines, [tr("OK")])
+	Sound.play("bite")
+	dialog.chosen.connect(func(_i: int):
+		Loans.clear_united_notice(save)
+		SaveManager.save_local()
+		dialog.queue_free()
+		_refresh_status(), CONNECT_ONE_SHOT)
 
 
 ## Forway's notice, the guards calling in the debt, or "Contract fulfilled"

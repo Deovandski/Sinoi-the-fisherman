@@ -579,6 +579,9 @@ msgstr "물가에 화이트 라운디가 있어요!"
 msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
 msgstr "윙가가 포웨이의 검은 봉인이 찍힌 파란 봉투를 가져와요. 대출 상환이 밀렸어요."
 
+msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
+msgstr "Winga가 표시 네 개가 그려진 쪽지를 떨어뜨린다. 사채업자 한 명당 하나씩."
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "워젠 무리"
@@ -4870,6 +4873,14 @@ msgid "Owe Forway %s"
 msgstr "포웨이에 갚을 돈 %s"
 
 #, c-format
+msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
+msgstr "\"딴 놈한테 빚졌어? 그놈이랑은 내가 해결하지. 그놈은 나한테서 %d%% 덜 받고, 넌 대신 나한테 빚지는 거야. 오늘부터 %d일 안에.\""
+
+#, c-format
+msgid "Owed to them all: %s."
+msgstr "그들 모두에게 진 빚: %s."
+
+#, c-format
 msgid "Owed: %s"
 msgstr "빚: %s"
 
@@ -5929,6 +5940,11 @@ msgstr "보내기"
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "보내기를 누르면 브라우저에서 GitHub가 열리고, 이 내용이 모두 채워져 있어요. 보고는 공개되며, 올리려면 GitHub 계정이 필요해요."
 
+#, c-format
+msgid "Sent from here, the answer takes about %d day."
+msgid_plural "Sent from here, the answer takes about %d days."
+msgstr[0] "여기서 보내면 답장까지 약 %d일 걸린다."
+
 #. data/fish.json: serrame.name
 msgid "Serrame"
 msgstr "세라메"
@@ -6695,6 +6711,10 @@ msgstr "%s 찾기"
 msgid "Take out all: %s"
 msgstr "모두 찾기: %s"
 
+#, c-format
+msgid "Take over %s's debt: you owe %s"
+msgstr "%s의 빚 넘겨받기: 빚 %s"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "키를 잡아!"
@@ -7071,6 +7091,9 @@ msgstr "브라키 달력의 계절과 날짜예요. 시노이가 자면 새 날�
 msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
 msgstr "계절에 따라 무는 물고기와 날씨가 달라져요. 누르면 달력이 열려요."
 
+msgid "The sharks have organized"
+msgstr "사채업자들이 손을 잡았다"
+
 msgid "The sharks threatened Itanema 8 days ago and he can't pay: three nights left before they take her."
 msgstr "사채업자들이 8일 전에 이타네마를 협박했고 그는 갚을 수 없어요. 그녀를 데려가기까지 세 밤 남았어요."
 
@@ -7196,6 +7219,9 @@ msgstr "밤의 루크웜 호수에서 가장 무서운 것. 충격은 더 빨리
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "여기엔 시장이 없어요. 크루로가 물고기를 다른 물고기나 보물과 바꿔 줘요. 하루에 몇 건이에요."
+
+msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
+msgstr "놈들이 얘기를 나눴다. 사채 빚은 이제 하나, 어느 사채업자나 받아 가고, 아무도 거래도 대출도 더는 안 한다."
 
 #. data/fish.json: karkoi.lore
 msgid "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells."
@@ -7705,6 +7731,9 @@ msgstr "기’다’려’…기’다’려’…"
 msgid "Wa’s’da’?"
 msgstr "뭐’여’그’거’?"
 
+msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
+msgstr "\"우리끼리 얘기했다, 전부 다. 이제 빚은 하나고, 우리 중 누구든 받아 간다. 거래도 대출도 끝이다.\""
+
 #, c-format
 msgid "Weather: %d day ahead."
 msgid_plural "Weather: %d days ahead."
@@ -7750,8 +7779,9 @@ msgid "What were you doing? What did you expect?"
 msgstr "무엇을 하고 있었나요? 어떻게 될 거라고 생각했나요?"
 
 #, c-format
-msgid "What you store grows %s a day, and bandits can't take it. Taking it out takes %d days while the embassy writes to Forway."
-msgstr "맡긴 돈은 하루에 %s씩 늘어나고, 산적이 가져갈 수 없어요. 대사관이 포웨이에 편지를 쓰는 동안 찾는 데 %d일이 걸려요."
+msgid "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
+msgid_plural "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
+msgstr[0] "맡긴 돈은 하루에 %s씩 불고, 도적도 못 가져간다. 여기서 찾으려면 Winga가 포웨이까지 다녀오는 %d일이 걸린다."
 
 msgid "What's this?"
 msgstr "이게 뭐예요?"
