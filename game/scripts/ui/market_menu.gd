@@ -1,12 +1,12 @@
 class_name MarketMenu
 extends Control
 ## The Market's menu in a town (Deovandski, 2026-12-13): the city pop-up's
-## Market button opens it over the map, a second menu of buttons. Market (fish
-## and trinkets), the Fishing Store with a heart (the merchants' hearts),
-## Camping (camps and backpacks), the Steen sellers and the Eguas each open
-## the market screen with only their stalls (Market.section); the Tailor and
-## Eat moved here from the pop-up. Back closes it; leaving a section's
-## market comes back to it.
+## Market button opens it over the map, a second menu of buttons. The
+## Fishmonger (fish and trinkets; it was "Market" until #787), the Fishing
+## Store with a heart (the merchants' hearts), Camping (camps and backpacks),
+## the Steen sellers and the Eguas each open the market screen with only their
+## stalls (Market.section); the Tailor and Eat moved here from the pop-up.
+## Back closes it; leaving a section's market comes back to it.
 ##
 ##   var menu := MarketMenu.open(self, "Sanbi")
 ##   menu.closed.connect(func(): ...)
@@ -42,7 +42,7 @@ static func section_name(id: String) -> String:
 			return TranslationServer.translate("Steen Sellers")
 		"eguas":
 			return TranslationServer.translate("Eguas")
-	return TranslationServer.translate("Market")
+	return TranslationServer.translate("Fishmonger")   # the fish section (#787)
 
 
 ## The market screen's title for a section ("Sanbi market" for all of it).
@@ -57,6 +57,8 @@ static func title(id: String, at: String) -> String:
 			return TranslationServer.translate("%s Steen sellers") % town
 		"eguas":
 			return TranslationServer.translate("%s Eguas") % town
+		"market":
+			return TranslationServer.translate("%s fishmonger") % town
 	return TranslationServer.translate("%s market") % town
 
 
@@ -70,7 +72,7 @@ static func section_icon(id: String) -> Texture2D:
 			return HudIcons.icon("steen")
 		"eguas":
 			return Egua.icon("child")
-	return HudIcons.icon("market")
+	return HudIcons.icon("fishmonger")
 
 
 func _ready() -> void:
