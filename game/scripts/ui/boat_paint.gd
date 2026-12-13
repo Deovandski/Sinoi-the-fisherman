@@ -22,8 +22,11 @@ static func paint(tex: Texture2D, hex: String) -> Texture2D:
 	if img.is_compressed():
 		img.decompress()
 	var target := Color(hex)
-	for y in img.get_height():
-		for x in img.get_width():
+	# Only where something is drawn: a layer on a big canvas (the home screen's
+	# boat, #702) is mostly empty.
+	var used := img.get_used_rect()
+	for y in range(used.position.y, used.end.y):
+		for x in range(used.position.x, used.end.x):
 			var c := img.get_pixel(x, y)
 			if c.a <= 0.0 or not is_wood(c):
 				continue

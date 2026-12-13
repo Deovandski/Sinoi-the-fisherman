@@ -549,6 +549,10 @@ msgstr "तेज़ मिज़ाज वाली नन्ही चट्�
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "उस बेल का टूटा हुआ टुकड़ा जो सिर्फ़ ठंडी जगहों पर उगती है।"
 
+#. data/fish.json: rakili.description
+msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
+msgstr "रेगिस्तान की एक मज़बूत छोटी मछली। कीचड़ में वापस सरकने से पहले टैप करके निकाल लो।"
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "एक फेरे का ख़र्च %s; आपके पास %s।"
@@ -605,9 +609,17 @@ msgstr "एक विंगा फ़ॉरवे की काली मुह�
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "एक विंगा चार निशानों वाला कागज़ का टुकड़ा गिराती है, हर सूदखोर का एक।"
 
+#. data/gear.json: tackle_heat_leader.about
+msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
+msgstr "तार का लीडर और सालाउओ की खाल के दस्ताने: एंडलेसबॉइल की बॉयलिंग झील में मछली पकड़ने के लिए यही चाहिए। सिर्फ़ एंडलेसफ़ॉग में बिकता है।"
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "वोज़ेन का झुंड"
+
+#. data/fish.json: kumurso.description
+msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
+msgstr "सब कुछ सोख लेने वाली झुर्रीदार चरने वाली मछली। इतने दक्षिण में कम मिलती है: जब यह धँसे तो पकड़े रहो।"
 
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
@@ -1055,6 +1067,11 @@ msgstr "ब्लूप्रिंट नक्शा"
 
 msgid "Boat paint"
 msgstr "नाव का रंग"
+
+#. data/fish.json: salauo.region
+#. data/fish.json: hash_salauo.region
+msgid "Boiling Lake"
+msgstr "बॉयलिंग झील"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -2317,6 +2334,10 @@ msgstr "हर हुनर"
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
 msgstr "हर बीस मिनट, पूरे क्रूरो स्वैम्प्स में: ख्ह्र्र। वह पिराटू साँस लेने ऊपर आ रहा है। आरी ले जाओ।"
 
+#. data/fish.json: rakili.lore
+msgid "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars."
+msgstr "हर साल तालाब सूख जाते हैं, और हर साल यह लौट आती है: इसके अंडे कीचड़ में बारिश का इंतज़ार करते हैं। सनडेथ के बच्चे इन्हें मर्तबानों में रखते हैं।"
+
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "हर कोई नरी जेल ख़रीदता है, तो उनकी ख़ाली शीशियाँ हर जगह मिलती हैं, पानी में भी।"
@@ -2510,8 +2531,19 @@ msgstr "उनके साथ मछली पकड़ें"
 msgid "Fishing"
 msgstr "मछली पकड़ना"
 
+#, c-format
+msgid "Fishing here takes a %s, sold at %s."
+msgstr "यहाँ मछली पकड़ने के लिए %s चाहिए, जो %s में बिकता है।"
+
+#, c-format
+msgid "Fishing here takes a %s."
+msgstr "यहाँ मछली पकड़ने के लिए %s चाहिए।"
+
 msgid "Fishing lines"
 msgstr "मछली पकड़ने की डोरें"
+
+msgid "Fishing spot: all Sinoi can do here is fish and sleep."
+msgstr "मछली पकड़ने की जगह: यहाँ सिनोई सिर्फ़ मछली पकड़ और सो सकता है।"
 
 #, c-format
 msgid "Fishing: %s"
@@ -3216,6 +3248,10 @@ msgstr "हैश कारकोई"
 msgid "Hash Kasabodi"
 msgstr "हैश कासाबोडी"
 
+#. data/fish.json: hash_kumurso.name
+msgid "Hash Kumurso"
+msgstr "हैश कुमुर्सो"
+
 #. data/fish.json: hash_luchuka.name
 msgid "Hash Luchuka"
 msgstr "हैश लुचुका"
@@ -3252,9 +3288,17 @@ msgstr "हैश पिरास्पा"
 msgid "Hash Piratu"
 msgstr "हैश पिराटू"
 
+#. data/fish.json: hash_rakili.name
+msgid "Hash Rakili"
+msgstr "हैश राकिली"
+
 #. data/fish.json: hash_rusiara.name
 msgid "Hash Rusiara"
 msgstr "हैश रुसियारा"
+
+#. data/fish.json: hash_salauo.name
+msgid "Hash Salauo"
+msgstr "हैश सालाउओ"
 
 #. data/fish.json: hash_samiena.name
 msgid "Hash Samiena"
@@ -3348,6 +3392,10 @@ msgstr "बढ़त"
 msgid "Heading back to %s"
 msgstr "%s वापस जा रहा है"
 
+#. data/gear.json: tackle_heat_leader.name
+msgid "Heat-proof leader"
+msgstr "गर्मी-रोधी लीडर"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "भारी"
@@ -3386,6 +3434,11 @@ msgstr "आज’छु’पी’हैं’"
 msgid "Hifuna"
 msgstr "हिफ़ूना"
 
+#. data/fish.json: kumurso.region
+#. data/fish.json: hash_kumurso.region
+msgid "Hifuna's lakes and the top of Lukewarm Lake"
+msgstr "हिफ़ूना की झीलें और ल्यूकवॉर्म झील का उत्तरी सिरा"
+
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
 #. data/fish.json: hash_galokamp.lore
@@ -3413,6 +3466,9 @@ msgstr "हिफ़ूना"
 #. data/fish.json: hash_bozumola.lore
 #. data/fish.json: hash_piratu.lore
 #. data/fish.json: hash_lyngame.lore
+#. data/fish.json: hash_rakili.lore
+#. data/fish.json: hash_salauo.lore
+#. data/fish.json: hash_kumurso.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "हिफ़ूना का ज़हर इसके पानी में रिस गया: बड़ी, टेढ़ी और ख़ूँख़ार। कोई इसे नहीं खाता; इनाम-बोर्ड सबूत के पैसे देते हैं।"
 
@@ -3619,6 +3675,10 @@ msgstr "चल’थै’ले’में’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "लोहे की अंगूठी"
+
+#. data/fish.json: salauo.lore
+msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
+msgstr "यह बॉयलिंग झील से पकी-पकाई निकलती है। बस इसे नंगे हाथों से मत पकड़ना, वरना पकोगे तुम।"
 
 msgid "It doesn't fit there"
 msgstr "वहाँ नहीं समाता"
@@ -3833,6 +3893,10 @@ msgstr "जानता है कि रास्ते में कितन�
 
 msgid "Knows what waits on the way."
 msgstr "जानता है कि रास्ते में क्या इंतज़ार कर रहा है।"
+
+#. data/fish.json: kumurso.name
+msgid "Kumurso"
+msgstr "कुमुर्सो"
 
 #. data/places.json: SweetLake.water
 msgid "Lake"
@@ -4269,6 +4333,15 @@ msgstr "यहाँ के व्यापारी कभी-कभी मु�
 msgid "Midridge"
 msgstr "मिडरिज"
 
+#. data/fish.json: rakili.region
+#. data/fish.json: hash_rakili.region
+msgid "Midridge Ponds"
+msgstr "मिडरिज तालाब"
+
+#. data/places.json: Sundeath.water
+msgid "Midridge Ponds, at the desert's edge"
+msgstr "मिडरिज तालाब, रेगिस्तान के किनारे"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "मिडवॉटर"
@@ -4619,10 +4692,6 @@ msgstr "इसे कोई नहीं ख़रीदता: फेंक द
 msgid "None"
 msgstr "कोई नहीं"
 
-#. data/places.json: Sundeath.water
-msgid "None (desert edge)"
-msgstr "कुछ नहीं (रेगिस्तान का किनारा)"
-
 #. data/places.json: Gandew.water
 msgid "None (desert)"
 msgstr "कुछ नहीं (रेगिस्तान)"
@@ -4893,6 +4962,10 @@ msgstr "एक हाथ से खेलें"
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: One more hill… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "One’mor’hill’…"
 msgstr "एक’और’टीला’…"
+
+#, c-format
+msgid "Only a %s rod or better can fish here."
+msgstr "यहाँ सिर्फ़ %s की छड़ या उससे बेहतर ही मछली पकड़ सकती है।"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "सिर्फ़ भारी सफ़ायर बंसी ही पौराणिक मछली को थाम सकती है।"
@@ -5359,6 +5432,10 @@ msgstr "बारिश सीधे फिसल जाती है। सि�
 msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr "उभरी हुई नीली कुंजियाँ, जैसे समुद्र से घिसकर चिकना हुआ काँच।"
 
+#. data/fish.json: rakili.name
+msgid "Rakili"
+msgstr "राकिली"
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
@@ -5816,6 +5893,10 @@ msgstr "छोटी पाल-नाव"
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "नाविक डेक पर एक पीपे में ज़िंदा अम्बिरू रखते हैं। जब वह छटपटाने लगे, वे बंदरगाह लौट जाते हैं: तूफ़ान दो दिन में आता है।"
+
+#. data/fish.json: salauo.name
+msgid "Salauo"
+msgstr "सालाउओ"
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
@@ -7083,6 +7164,10 @@ msgstr "सबसे बढ़िया सुइट और एक शाही 
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "मछली नदी में नीचे की ओर भागती है। चट्टानों से बचने के लिए लेन बदलने को बाएँ या दाएँ स्वाइप करें, डोरी को लट्ठे के ऊपर उठाने के लिए ऊपर। बुलबुले पकड़ें।"
 
+#. data/fish.json: kumurso.lore
+msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
+msgstr "वह मछली जिसे हिफ़ूना भी नहीं मार सकता। रात में यह हल्की हरी चमकती है, और यह कभी अच्छा संकेत नहीं होता।"
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "द फ़्लोटिंग एगुआ होटल"
@@ -7512,6 +7597,10 @@ msgstr "बहुत भारी! डोरी टूट गई"
 msgid "Too hot for Sinoi. He'll never go there."
 msgstr "सिनोई के लिए बहुत गर्म। वह वहाँ कभी नहीं जाएगा।"
 
+#. data/fish.json: salauo.description
+msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
+msgstr "इतनी गर्म कि देर तक पकड़ी न जाए: तेज़ टैप, कभी लंबा दबाव नहीं, फिर इसे उबाल से लपेटकर निकालो।"
+
 msgid "Too long"
 msgstr "बहुत लंबा"
 
@@ -7832,6 +7921,9 @@ msgstr "वॉर्म ऐश हॉस्टल"
 #. data/fish.json: hash_bozumola.description
 #. data/fish.json: hash_piratu.description
 #. data/fish.json: hash_lyngame.description
+#. data/fish.json: hash_rakili.description
+#. data/fish.json: hash_salauo.description
+#. data/fish.json: hash_kumurso.description
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr "हिफ़ूना के ज़हर से बिगड़ी: बड़ी, ज़्यादा ख़ूँख़ार, और लड़ाई का हर हिस्सा कठिन।"
 

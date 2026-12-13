@@ -547,6 +547,10 @@ msgstr "脾气很大的小礁鱼。它在珊瑚之间乱窜：把它滑到鱼钩
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "一段扯断的藤，这种藤只在寒冷的地方生长。"
 
+#. data/fish.json: rakili.description
+msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
+msgstr "一种顽强的沙漠小鱼。趁它钻回泥里之前把它点上来。"
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "出一趟要 %s；你有 %s。"
@@ -603,9 +607,17 @@ msgstr "一只温加送来一封盖着福威黑色印章的蓝信封：你的贷
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "一只 Winga 丢下一张纸条，上面有四个记号，每个放贷人一个。"
 
+#. data/gear.json: tackle_heat_leader.about
+msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
+msgstr "一根钢丝前导线和一副萨劳奥皮手套：在恩德莱斯博伊尔的博伊林湖钓鱼所需的装备。只在恩德莱斯福格有卖。"
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "一群沃增"
+
+#. data/fish.json: kumurso.description
+msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
+msgstr "一种皱巴巴的食草鱼，什么都能吸收。这么南边很少见：它往下钻时要稳住。"
 
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
@@ -1050,6 +1062,11 @@ msgstr "蓝图地图"
 
 msgid "Boat paint"
 msgstr "船漆"
+
+#. data/fish.json: salauo.region
+#. data/fish.json: hash_salauo.region
+msgid "Boiling Lake"
+msgstr "博伊林湖"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -2283,6 +2300,10 @@ msgstr "十八般武艺"
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
 msgstr "每隔二十分钟，整个克鲁罗沼泽都会传来：呃咳。那是皮拉图浮上来换气。带把锯子。"
 
+#. data/fish.json: rakili.lore
+msgid "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars."
+msgstr "池塘每年都会干涸，它每年都会回来：它的卵在泥里等着雨水。桑德斯的孩子们把它养在罐子里。"
+
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "人人都买纳里凝胶，所以空瓶到处都是，水里也有。"
@@ -2475,8 +2496,19 @@ msgstr "和他们一起钓"
 msgid "Fishing"
 msgstr "钓鱼"
 
+#, c-format
+msgid "Fishing here takes a %s, sold at %s."
+msgstr "在这里钓鱼需要%s，在%s有卖。"
+
+#, c-format
+msgid "Fishing here takes a %s."
+msgstr "在这里钓鱼需要%s。"
+
 msgid "Fishing lines"
 msgstr "钓线"
+
+msgid "Fishing spot: all Sinoi can do here is fish and sleep."
+msgstr "钓鱼点：西诺伊在这里只能钓鱼和睡觉。"
 
 #, c-format
 msgid "Fishing: %s"
@@ -3177,6 +3209,10 @@ msgstr "哈什卡尔科伊"
 msgid "Hash Kasabodi"
 msgstr "哈什卡萨博迪"
 
+#. data/fish.json: hash_kumurso.name
+msgid "Hash Kumurso"
+msgstr "哈什库穆尔索"
+
 #. data/fish.json: hash_luchuka.name
 msgid "Hash Luchuka"
 msgstr "哈什卢丘卡"
@@ -3213,9 +3249,17 @@ msgstr "哈什皮拉斯帕"
 msgid "Hash Piratu"
 msgstr "哈什皮拉图"
 
+#. data/fish.json: hash_rakili.name
+msgid "Hash Rakili"
+msgstr "哈什拉基利"
+
 #. data/fish.json: hash_rusiara.name
 msgid "Hash Rusiara"
 msgstr "哈什鲁西亚拉"
+
+#. data/fish.json: hash_salauo.name
+msgid "Hash Salauo"
+msgstr "哈什萨劳奥"
 
 #. data/fish.json: hash_samiena.name
 msgid "Hash Samiena"
@@ -3306,6 +3350,10 @@ msgstr "领先"
 msgid "Heading back to %s"
 msgstr "返回%s"
 
+#. data/gear.json: tackle_heat_leader.name
+msgid "Heat-proof leader"
+msgstr "耐热前导线"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "重型"
@@ -3344,6 +3392,11 @@ msgstr "今’天’躲’着’呢’"
 msgid "Hifuna"
 msgstr "希富纳"
 
+#. data/fish.json: kumurso.region
+#. data/fish.json: hash_kumurso.region
+msgid "Hifuna's lakes and the top of Lukewarm Lake"
+msgstr "希富纳的湖泊和卢克沃姆湖的北端"
+
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
 #. data/fish.json: hash_galokamp.lore
@@ -3371,6 +3424,9 @@ msgstr "希富纳"
 #. data/fish.json: hash_bozumola.lore
 #. data/fish.json: hash_piratu.lore
 #. data/fish.json: hash_lyngame.lore
+#. data/fish.json: hash_rakili.lore
+#. data/fish.json: hash_salauo.lore
+#. data/fish.json: hash_kumurso.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "希富纳的毒渗进了它的水里：更大、歪斜又凶。没人吃它；悬赏板为证据付钱。"
 
@@ -3577,6 +3633,10 @@ msgstr "进’袋’子’去’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "铁戒指"
+
+#. data/fish.json: salauo.lore
+msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
+msgstr "它从博伊林湖出来时就已经熟了。只是别空手去抓，不然被煮熟的就是你。"
 
 msgid "It doesn't fit there"
 msgstr "放不下"
@@ -3790,6 +3850,10 @@ msgstr "知道路上有多少在等着。"
 
 msgid "Knows what waits on the way."
 msgstr "知道路上有什么在等着。"
+
+#. data/fish.json: kumurso.name
+msgid "Kumurso"
+msgstr "库穆尔索"
 
 #. data/places.json: SweetLake.water
 msgid "Lake"
@@ -4224,6 +4288,15 @@ msgstr "这里的商人有时会提供免费搭车。"
 msgid "Midridge"
 msgstr "米德里奇"
 
+#. data/fish.json: rakili.region
+#. data/fish.json: hash_rakili.region
+msgid "Midridge Ponds"
+msgstr "米德里奇池塘"
+
+#. data/places.json: Sundeath.water
+msgid "Midridge Ponds, at the desert's edge"
+msgstr "米德里奇池塘，在沙漠边缘"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "米德沃特"
@@ -4574,10 +4647,6 @@ msgstr "没人收这个：扔掉吧"
 msgid "None"
 msgstr "无"
 
-#. data/places.json: Sundeath.water
-msgid "None (desert edge)"
-msgstr "无（沙漠边缘）"
-
 #. data/places.json: Gandew.water
 msgid "None (desert)"
 msgstr "无（沙漠）"
@@ -4846,6 +4915,10 @@ msgstr "单手游戏"
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: One more hill… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "One’mor’hill’…"
 msgstr "再’一’座’山’…"
+
+#, c-format
+msgid "Only a %s rod or better can fish here."
+msgstr "只有%s鱼竿或更好的鱼竿才能在这里钓鱼。"
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "只有重型萨菲尔竿能拉住传奇鱼。"
@@ -5311,6 +5384,10 @@ msgstr "雨水直接流下去。西诺伊醒来时又干爽又精神。"
 msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr "凸起的蓝色按键，像被海水磨光的玻璃。"
 
+#. data/fish.json: rakili.name
+msgid "Rakili"
+msgstr "拉基利"
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
@@ -5768,6 +5845,10 @@ msgstr "帆船"
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "水手们在甲板的桶里养着一条活的安比鲁。它一开始扑腾，他们就掉头回港：两天后风暴就来了。"
+
+#. data/fish.json: salauo.name
+msgid "Salauo"
+msgstr "萨劳奥"
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
@@ -7028,6 +7109,10 @@ msgstr "最好的套房，外加一场皇家盛宴。"
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "鱼往下游猛冲。左右滑动换道绕开石头，上滑把鱼线提过木头。抓住泡泡。"
 
+#. data/fish.json: kumurso.lore
+msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
+msgstr "希富纳杀不死的鱼。它在夜里发出淡淡的绿光，这可从来不是好兆头。"
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "弗洛廷埃瓜酒店"
@@ -7456,6 +7541,10 @@ msgstr "太重了！鱼线断了"
 msgid "Too hot for Sinoi. He'll never go there."
 msgstr "对西诺伊来说太热了。他绝不会去那里。"
 
+#. data/fish.json: salauo.description
+msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
+msgstr "太烫了，不能久握：快速点按，绝不长按，然后把它从沸水里收上来。"
+
 msgid "Too long"
 msgstr "太长"
 
@@ -7776,6 +7865,9 @@ msgstr "沃姆阿什旅舍"
 #. data/fish.json: hash_bozumola.description
 #. data/fish.json: hash_piratu.description
 #. data/fish.json: hash_lyngame.description
+#. data/fish.json: hash_rakili.description
+#. data/fish.json: hash_salauo.description
+#. data/fish.json: hash_kumurso.description
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr "被希富纳的毒扭曲：更大、更凶，搏斗的每一段都更难。"
 

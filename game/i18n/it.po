@@ -549,6 +549,10 @@ msgstr "Un pesciolino di scogliera dal brutto carattere. Schizza da corallo a co
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "Un filo strappato della liana che cresce solo dove fa freddo."
 
+#. data/fish.json: rakili.description
+msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
+msgstr "Un pesciolino del deserto, tosto. Toccalo per tirarlo su prima che si rifili nel fango."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "Un'uscita costa %s; hai %s."
@@ -605,9 +609,17 @@ msgstr "Una Winga porta una busta blu con il sigillo nero di Forway: sei in rita
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "Una Winga lascia cadere un foglietto con quattro segni, uno per ogni strozzino."
 
+#. data/gear.json: tackle_heat_leader.about
+msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
+msgstr "Un finale d'acciaio e guanti di pelle di Salauo: quello che serve per pescare nel Boiling Lake a Endlessboil. Si vende solo a Endlessfog."
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "Un branco di Wozens"
+
+#. data/fish.json: kumurso.description
+msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
+msgstr "Un pascolatore rugoso che assorbe tutto. Raro così a sud: tieni duro quando si infossa."
 
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
@@ -1055,6 +1067,11 @@ msgstr "Mappa a cianografia"
 
 msgid "Boat paint"
 msgstr "Vernice della barca"
+
+#. data/fish.json: salauo.region
+#. data/fish.json: hash_salauo.region
+msgid "Boiling Lake"
+msgstr "Boiling Lake"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -2317,6 +2334,10 @@ msgstr "Ogni trucco"
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
 msgstr "Ogni venti minuti, in tutte le paludi di Cruro: hrrrk. È il Piratu che sale a respirare. Porta una sega."
 
+#. data/fish.json: rakili.lore
+msgid "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars."
+msgstr "Ogni anno gli stagni si seccano, e ogni anno torna: le sue uova aspettano la pioggia nel fango. I bambini di Sundeath li tengono nei barattoli."
+
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "Tutti comprano gel nari, così le fiale vuote finiscono ovunque, anche in acqua."
@@ -2510,8 +2531,19 @@ msgstr "Pescare con loro"
 msgid "Fishing"
 msgstr "Pesca"
 
+#, c-format
+msgid "Fishing here takes a %s, sold at %s."
+msgstr "Per pescare qui serve un %s, venduto a %s."
+
+#, c-format
+msgid "Fishing here takes a %s."
+msgstr "Per pescare qui serve un %s."
+
 msgid "Fishing lines"
 msgstr "Lenze"
+
+msgid "Fishing spot: all Sinoi can do here is fish and sleep."
+msgstr "Posto di pesca: qui Sinoi può solo pescare e dormire."
 
 #, c-format
 msgid "Fishing: %s"
@@ -3216,6 +3248,10 @@ msgstr "Hash Karkoi"
 msgid "Hash Kasabodi"
 msgstr "Hash Kasabodi"
 
+#. data/fish.json: hash_kumurso.name
+msgid "Hash Kumurso"
+msgstr "Hash Kumurso"
+
 #. data/fish.json: hash_luchuka.name
 msgid "Hash Luchuka"
 msgstr "Hash Luchuka"
@@ -3252,9 +3288,17 @@ msgstr "Hash Piraspa"
 msgid "Hash Piratu"
 msgstr "Hash Piratu"
 
+#. data/fish.json: hash_rakili.name
+msgid "Hash Rakili"
+msgstr "Hash Rakili"
+
 #. data/fish.json: hash_rusiara.name
 msgid "Hash Rusiara"
 msgstr "Hash Rusiara"
+
+#. data/fish.json: hash_salauo.name
+msgid "Hash Salauo"
+msgstr "Hash Salauo"
 
 #. data/fish.json: hash_samiena.name
 msgid "Hash Samiena"
@@ -3348,6 +3392,10 @@ msgstr "Vantaggio"
 msgid "Heading back to %s"
 msgstr "Di ritorno a %s"
 
+#. data/gear.json: tackle_heat_leader.name
+msgid "Heat-proof leader"
+msgstr "Finale resistente al calore"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "Pesante"
@@ -3386,6 +3434,11 @@ msgstr "Og’gi’si’na’scon’do’no’"
 msgid "Hifuna"
 msgstr "Hifuna"
 
+#. data/fish.json: kumurso.region
+#. data/fish.json: hash_kumurso.region
+msgid "Hifuna's lakes and the top of Lukewarm Lake"
+msgstr "I laghi di Hifuna e la parte nord del Lukewarm Lake"
+
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
 #. data/fish.json: hash_galokamp.lore
@@ -3413,6 +3466,9 @@ msgstr "Hifuna"
 #. data/fish.json: hash_bozumola.lore
 #. data/fish.json: hash_piratu.lore
 #. data/fish.json: hash_lyngame.lore
+#. data/fish.json: hash_rakili.lore
+#. data/fish.json: hash_salauo.lore
+#. data/fish.json: hash_kumurso.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "Il veleno di Hifuna è filtrato nella sua acqua: più grosso, storto e cattivo. Nessuno lo mangia; le bacheche delle taglie pagano la prova."
 
@@ -3619,6 +3675,10 @@ msgstr "Nel’sac’co’tu’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "Anello di ferro"
+
+#. data/fish.json: salauo.lore
+msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
+msgstr "Esce dal Boiling Lake già cotto. Solo, non afferrarlo a mani nude, o il cotto sei tu."
 
 msgid "It doesn't fit there"
 msgstr "Lì non ci sta"
@@ -3833,6 +3893,10 @@ msgstr "Sa quanto lo aspetta lungo la strada."
 
 msgid "Knows what waits on the way."
 msgstr "Sa cosa lo aspetta lungo la strada."
+
+#. data/fish.json: kumurso.name
+msgid "Kumurso"
+msgstr "Kumurso"
 
 #. data/places.json: SweetLake.water
 msgid "Lake"
@@ -4269,6 +4333,15 @@ msgstr "I mercanti di qui a volte offrono un passaggio gratis."
 msgid "Midridge"
 msgstr "Midridge"
 
+#. data/fish.json: rakili.region
+#. data/fish.json: hash_rakili.region
+msgid "Midridge Ponds"
+msgstr "Midridge Ponds"
+
+#. data/places.json: Sundeath.water
+msgid "Midridge Ponds, at the desert's edge"
+msgstr "Midridge Ponds, al limite del deserto"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "Midwater"
@@ -4619,10 +4692,6 @@ msgstr "Nessuno lo compra: buttalo"
 msgid "None"
 msgstr "Nessuno"
 
-#. data/places.json: Sundeath.water
-msgid "None (desert edge)"
-msgstr "Nessuna (margine del deserto)"
-
 #. data/places.json: Gandew.water
 msgid "None (desert)"
 msgstr "Nessuna (deserto)"
@@ -4893,6 +4962,10 @@ msgstr "Gioco a una mano"
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: One more hill… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "One’mor’hill’…"
 msgstr "An’co’ra’u’na’col’li’na’…"
+
+#, c-format
+msgid "Only a %s rod or better can fish here."
+msgstr "Qui pesca solo una canna di %s o migliore."
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "Solo una canna pesante Sapphire regge un pesce leggendario."
@@ -5359,6 +5432,10 @@ msgstr "La pioggia ci scivola sopra. Sinoi si sveglia asciutto e riposato."
 msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr "Tasti blu in rilievo, come vetro levigato dal mare."
 
+#. data/fish.json: rakili.name
+msgid "Rakili"
+msgstr "Rakili"
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
@@ -5816,6 +5893,10 @@ msgstr "Piccola barca a vela"
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "I marinai tengono un Ambiru vivo in un barile sul ponte. Quando comincia a dimenarsi, tornano in porto: la tempesta arriva tra due giorni."
+
+#. data/fish.json: salauo.name
+msgid "Salauo"
+msgstr "Salauo"
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
@@ -7083,6 +7164,10 @@ msgstr "La suite più bella e un banchetto reale."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "Il pesce sfreccia verso valle. Scorri a sinistra o a destra per cambiare corsia ed evitare le rocce, in su per sollevare la lenza sopra un tronco. Prendi le bolle."
 
+#. data/fish.json: kumurso.lore
+msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
+msgstr "Il pesce che Hifuna non riesce a uccidere. Di notte brilla di un verde tenue, e non è mai un buon segno."
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "The Floating Egua Hotel"
@@ -7512,6 +7597,10 @@ msgstr "Troppo pesante! La lenza si è spezzata"
 msgid "Too hot for Sinoi. He'll never go there."
 msgstr "Troppo caldo per Sinoi. Non ci andrà mai."
 
+#. data/fish.json: salauo.description
+msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
+msgstr "Troppo caldo per tenerlo a lungo: tocchi veloci, mai una presa lunga, poi tiralo fuori dal bollore."
+
 msgid "Too long"
 msgstr "Troppo lungo"
 
@@ -7832,6 +7921,9 @@ msgstr "Warm Ash Hostel"
 #. data/fish.json: hash_bozumola.description
 #. data/fish.json: hash_piratu.description
 #. data/fish.json: hash_lyngame.description
+#. data/fish.json: hash_rakili.description
+#. data/fish.json: hash_salauo.description
+#. data/fish.json: hash_kumurso.description
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr "Deformato dal veleno di Hifuna: più grande, più cattivo e ogni parte della lotta più difficile."
 

@@ -55,6 +55,9 @@ func _ready() -> void:
 	_scroll = ScrollContainer.new()
 	_scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_scroll.offset_top = 20
+	# A long title wraps onto a second line (Japanese, German, Italian): the
+	# list starts under it, not over it (issue #706).
+	top.minimum_size_changed.connect(func() -> void: _fit_top(top))
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(_scroll)
 	var center := CenterContainer.new()
@@ -70,6 +73,14 @@ func _ready() -> void:
 	_status.custom_minimum_size = Vector2(164, 0)
 	SaveManager.message.connect(_show_status)
 	show_group(open_group)
+
+
+## The top row's real height (its title may wrap): the row grows to it, and
+## the list starts under it.
+func _fit_top(top: Control) -> void:
+	var h := maxf(13.0, top.get_combined_minimum_size().y)
+	top.offset_bottom = top.offset_top + h
+	_scroll.offset_top = top.offset_top + h + 5.0
 
 
 ## Back: from a group to the list, from the list to the home screen.

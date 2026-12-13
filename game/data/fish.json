@@ -34,7 +34,7 @@
 	"_about_lore": [
 		"'region' is where the fish is found, in the World Lore's words (its Fauna.md Habitat line); 'habitat' is the same as water ids.",
 		"The World Lore's 35 fish (Deovandski/HusbandOutWorld#233, approved by Deovandski on 2026-12-10, issue #484): the 30 new ones came in with their sizes, prices, seasons, times and waters from their Fauna.md entries; their fights, weight, bite and backpack shape are Claude's first guess, like the others.",
-		"Four of the 35 aren't here yet: the Gufajira, because 'it can't be caught with a rod: whalers hunt it, rarely' (Fauna.md); the Rakili (Midridge Ponds), the Salauo (Boiling Lake) and the Kumurso (Hifuna's lakes and the top of Lukewarm Lake, by Fuhrair), because Sinoi never goes near their waters (places.json 'off_limits'). Their art is drawn, for the day they come in.",
+		"One of the 35 isn't here: the Gufajira, because 'it can't be caught with a rod: whalers hunt it, rarely' (Fauna.md). The Rakili, Salauo and Kumurso came in with issue #708 (Deovandski, 2026-12-12): Sinoi may go to Sundeath for the Rakili of the Midridge Ponds and to Endlessboil for the Salauo of the Boiling Lake (with a Sapphire rod and Endlessfog's Heat-proof leader), and the Kumurso is a rare bite on Lukewarm Lake at Flatland ('Have it be a rare spawn on Lukewarm Lake by Flatland'). The Hash Kumurso bites twice as often as other Hash fish: more Kumurso turn Hash than any other fish (Fauna.md).",
 		"The Lyngame is caught young only: 'the big ones are left alone'.",
 		"Each new fish has a Hash variant too (Deovandski, 2026-12-10, #484: 'Also do the hash version of the fishes'), made by one rule (Claude's first guess): night only, a bounty of about 2 + 30 x its plain fish's middle difficulty (twice that at most), twice its size, a weight class heavier, a column more in the backpack (up to 7), every section 0.25 harder and a Reel Spin to finish when it had one section, its plain fish's waters, the Hash Karkoi's teaser and one shared description.",
 		"No Hash fish has art of its own: the game draws its plain fish under the Hash filter (FishCatalog.hash_image(); Deovandski, 2026-12-10, #484: 'have a filter placed on the base fish, like the shiny version and the legend version').",
@@ -675,6 +675,57 @@
 			]
 		},
 		{
+			"id": "rakili", "waters": ["lake"], "times": ["day"], "weight": "light",
+			"habitat": ["F10"], "bite": 1.4,
+			"seasons": {"spring": 1.5, "summer": 0.6},
+			"name": "Rakili",
+			"based_on": "killifish, with a camel's fat hump (World Lore, Fauna.md; the name comes from Japanese rakuda (camel) and killi(fish))",
+			"pearls": [1, 1],
+			"size_cm": [8, 20],
+			"shape": ["X"],
+			"curve": "climb",
+			"region": "Midridge Ponds",
+			"lore": "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars.",
+			"description": "A tough little desert fish. Tap it in before it wriggles back into the mud.",
+			"sections": [
+				{"mode": "shadow_taps", "difficulty": [0.1, 0.25]}
+			]
+		},
+		{
+			"id": "salauo", "waters": ["lake"], "times": ["day", "night"], "weight": "medium",
+			"habitat": ["F11"], "bite": 0.9,
+			"name": "Salauo",
+			"based_on": "a fish with a fire salamander's black-and-orange skin, living in boiling water (World Lore, Fauna.md; the name comes from Portuguese salamandra (salamander) and Japanese uo (fish))",
+			"pearls": [6, 20],
+			"size_cm": [15, 40],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Boiling Lake",
+			"lore": "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked.",
+			"description": "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil.",
+			"sections": [
+				{"mode": "beat_notes", "difficulty": [0.4, 0.6]},
+				{"mode": "reel_spin", "difficulty": [0.45, 0.65]}
+			]
+		},
+		{
+			"id": "kumurso", "waters": ["lake"], "times": ["day", "night"], "weight": "medium",
+			"habitat": ["F1"], "bite": 0.15,
+			"name": "Kumurso",
+			"based_on": "a chunky lake fish with a tardigrade's (water bear's) toughness and wrinkled skin (World Lore, Fauna.md; the name comes from Japanese kumamushi (water bear) and Portuguese urso (bear))",
+			"pearls": [2, 6],
+			"size_cm": [30, 80],
+			"shape": ["XX", "XX"],
+			"curve": "climb",
+			"region": "Hifuna's lakes and the top of Lukewarm Lake",
+			"lore": "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign.",
+			"description": "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in.",
+			"sections": [
+				{"mode": "slide_guide", "difficulty": [0.3, 0.5]},
+				{"mode": "twin_drift", "difficulty": [0.35, 0.55]}
+			]
+		},
+		{
 			"id": "hash_karkoi", "hash_of": "karkoi", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "weight": "medium", "bite": 0.4,
 			"name": "Hash Karkoi",
 			"based_on": "Hash variant of Karkoi (World Lore: Hifuna's radiation, spread through the ecosystem)",
@@ -1208,6 +1259,57 @@
 				{"mode": "depth_lane", "difficulty": [0.75, 0.95]},
 				{"mode": "crab_thieves", "difficulty": [0.8, 1.0]},
 				{"mode": "twin_drift", "difficulty": [0.85, 1.0]}
+			]
+		},
+		{
+			"id": "hash_rakili", "hash_of": "rakili", "bounty": true, "waters": ["lake"], "times": ["night"], "weight": "medium",
+			"habitat": ["F10"], "bite": 0.4,
+			"name": "Hash Rakili",
+			"based_on": "Hash variant of Rakili (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [7, 14],
+			"size_cm": [16, 40],
+			"shape": ["XX"],
+			"curve": "climb",
+			"region": "Midridge Ponds",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "shadow_taps", "difficulty": [0.35, 0.5]},
+				{"mode": "reel_spin", "difficulty": [0.35, 0.5]}
+			]
+		},
+		{
+			"id": "hash_salauo", "hash_of": "salauo", "bounty": true, "waters": ["lake"], "times": ["night"], "weight": "heavy",
+			"habitat": ["F11"], "bite": 0.4,
+			"name": "Hash Salauo",
+			"based_on": "Hash variant of Salauo (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [18, 36],
+			"size_cm": [30, 80],
+			"shape": ["XXX"],
+			"curve": "climb",
+			"region": "Boiling Lake",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "beat_notes", "difficulty": [0.65, 0.85]},
+				{"mode": "reel_spin", "difficulty": [0.7, 0.9]}
+			]
+		},
+		{
+			"id": "hash_kumurso", "hash_of": "kumurso", "bounty": true, "waters": ["lake"], "times": ["night"], "weight": "heavy",
+			"habitat": ["F1"], "bite": 0.8,
+			"name": "Hash Kumurso",
+			"based_on": "Hash variant of Kumurso (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
+			"pearls": [15, 30],
+			"size_cm": [60, 160],
+			"shape": ["XXX", "XXX"],
+			"curve": "climb",
+			"region": "Hifuna's lakes and the top of Lukewarm Lake",
+			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
+			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
+			"sections": [
+				{"mode": "slide_guide", "difficulty": [0.55, 0.75]},
+				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
 			]
 		}
 	]

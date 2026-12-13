@@ -39,6 +39,12 @@ Run after every web export:
    background, write its save to the browser's storage at once and suspend
    the sound (issue #119; the browser stops Godot's frames in the
    background, so Godot can't do either itself).
+7. Loading screen (issue #704; Deovandski: "check if we can modify the Godot loading screen? If so, can we
+   have Sinoi there? We would still have the Godot logo, but have with 'built with' by it"): while the game
+   downloads, Godot's overlay (#status) shows Sinoi chewing his Steen under the website loader's bubble (the
+   same sprite and words, tools/site_parts/loader.json, drawn by tools/pixel_sprite.py, styled by
+   site/pixel-loader.css, written into the page so it works offline), then "Built with" over Godot's own
+   splash (index.png, which the export makes from the engine's logo), smaller, then Godot's progress bar.
 The name and one-line description come from game/data/credits.json, the one
 source the game and the website share (CLAUDE.md, "One source").
 """
@@ -202,6 +208,33 @@ GODOT_NOSCRIPT = "Your browser does not support JavaScript."
 GODOT_SCRIPT_TAG = '<script src="index.js"></script>'
 
 
+BOOT_MARK = "data-sinoi-boot"
+GODOT_SPLASH = '<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">'
+
+
+def boot_screen() -> str:
+    """Sinoi and "Built with", for Godot's loading overlay (issue #704)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import pixel_sprite
+    root = pathlib.Path(__file__).resolve().parent.parent
+    loader = json.loads((root / "tools/site_parts/loader.json").read_text(encoding="utf-8"))
+    css = (root / "site/pixel-loader.css").read_text(encoding="utf-8")
+    sprite = pixel_sprite.svg(loader["shapes"], loader.get("outline", "#111111"))
+    return (
+        f'<style {BOOT_MARK}>{css}\n'
+        ".sinoi-boot { --_px: var(--loader-px, 5px); display: flex; flex-direction: column; align-items: center; margin-bottom: 1.2rem; }\n"
+        ".sinoi-boot__built { margin: 1.4rem 0 0; color: #c0cbdc; font: 600 14px/1 system-ui, sans-serif; letter-spacing: 0.04em; }\n"
+        "#status #status-splash { position: static; width: min(60vw, 280px); height: auto; margin: -1.6rem 0 0; }\n"
+        "</style>\n"
+        f'<div class="sinoi-boot" {BOOT_MARK}>'
+        f'<p class="pixel-loader__bubble">{html.escape(loader["text"])}<span class="pixel-loader__dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>'
+        f"{sprite}"
+        '<span class="pixel-loader__shadow" aria-hidden="true"></span>'
+        '<p class="sinoi-boot__built" translate="no">Built with</p>'
+        "</div>"
+    )
+
+
 def patch_play_page(path: pathlib.Path) -> None:
     text = path.read_text(encoding="utf-8")
     sw = (path.parent / "index.service.worker.js").read_text(encoding="utf-8")
@@ -229,6 +262,14 @@ def patch_play_page(path: pathlib.Path) -> None:
             sys.exit(f"play page: expected one </title> in {path}")
         text = text.replace("</title>", "</title>\n\t\t" + META_DESCRIPTION, 1)
         print("play page: added the meta description")
+    if BOOT_MARK in text:
+        print("play page: loading screen already has Sinoi")
+    elif text.count(GODOT_SPLASH) != 1:
+        sys.exit(f"play page: expected Godot's splash image tag in {path}; Godot's template changed, update this script")
+    else:
+        splash = GODOT_SPLASH.replace("fullsize--true", "fullsize--false").replace('alt=""', 'alt="Godot Engine"')
+        text = text.replace(GODOT_SPLASH, boot_screen() + "\n\t\t\t" + splash, 1)
+        print("play page: loading screen shows Sinoi chewing his Steen, and \"Built with\" Godot")
     path.write_text(text, encoding="utf-8")
 
 

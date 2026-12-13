@@ -19,10 +19,6 @@
   "en": "the idea, the design calls, and the architecture and system design: how the game, the website, saves, translations and the build fit together",
   "t": "아이디어, 설계 결정, 그리고 아키텍처와 시스템 설계: 게임, 웹사이트, 저장, 번역, 빌드가 어떻게 맞물리는지"
  },
- "06b3487b2772": {
-  "en": "From the launch on, the format only grows, and every change comes with a step that upgrades older saves.",
-  "t": "출시 이후에는 형식이 늘어나기만 하고, 모든 변경에는 오래된 저장 데이터를 업그레이드하는 단계가 따라와요."
- },
  "0841a777afa1": {
   "en": "the whole game is saved on the first visit",
   "t": "첫 방문 때 게임 전체를 저장"
@@ -62,14 +58,6 @@
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "자기 브랜치에서, 테스트와 함께"
- },
- "18d805151f42": {
-  "en": "No migrations until 1.0",
-  "t": "1.0까지는 마이그레이션 없음"
- },
- "1a038435cc3c": {
-  "en": "Locked at 1.0",
-  "t": "1.0에서 고정"
  },
  "1ad79604bc37": {
   "en": "How the work gets done",
@@ -118,10 +106,6 @@
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "열다섯 개 언어"
- },
- "2df3762646e4": {
-  "en": "until 1.0: the old save is kept as save.older.json, and the game says so",
-  "t": "1.0까지: 옛 저장 파일은 save.older.json으로 남고, 게임이 알려 줍니다"
  },
  "2fbdff2f7710": {
   "en": "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly.",
@@ -526,10 +510,6 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "플레이어가 보는 모든 이름을 번역으로 보냄"
- },
- "b0898b52e97f": {
-  "en": "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so.",
-  "t": "Deo, 2026-12-02: \"V1으로 출시하기 전까지는 저장 방식을 완전히 갈아엎어도 마이그레이션 같은 걸 걱정할 필요가 없어요.\" 형식을 바꿀 때마다 버전을 올리고, 오래된 저장 데이터는 새 게임으로 시작해요. 게임은 옛 파일을 남겨 두고 그렇게 알려 줘요."
  },
  "b0e91dc6d245": {
   "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",
