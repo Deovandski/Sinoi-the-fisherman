@@ -43,7 +43,9 @@ static func fit(host: Control, stage: FightStage, scene: FishingScene, top: floa
 		sky.offset_left = off if rtl else 0.0
 		sky.offset_right = 0.0 if rtl else -off
 	stage.beside = wide
-	scene.sinoi_x = floorf(left_w * 0.36) if wide else -1.0
+	# Never nearer the edge than in portrait (stand_x 36), so the energy bar
+	# drawn 30 px left of his feet stays on screen in a narrow column (#672).
+	scene.sinoi_x = maxf(floorf(left_w * 0.36), 36.0) if wide else -1.0
 	scene.stand_at = (top + (size.y - top) * 0.62) if wide else -1.0
 	scene.queue_redraw()
 	return left_w
