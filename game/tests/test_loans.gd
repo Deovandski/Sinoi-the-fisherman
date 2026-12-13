@@ -156,6 +156,7 @@ func _init() -> void:
 	_plea_while_threatened()
 	_month_to_pay()
 	_ready_made_steen()
+	_ready_made_true_king()
 	_same_night_dice()
 
 	if _failures == 0:
@@ -372,6 +373,15 @@ func _ready_made() -> void:
 
 
 ## The ready-made Steen save (issue #435): one night from withdrawal.
+## The ready-made True King save (issue #690): three Sanbi from the King.
+func _ready_made_true_king() -> void:
+	var save := DebugSaves.build("true_king", SaveManagerScript.default_data())
+	_check(TrueKing.missing(save).is_empty() and TrueKing.sanbi_caught(save) == 97 and not TrueKing.ready(save), "True King save: every species, 97 Sanbi, not yet")
+	for i in 3:
+		Journal.record(save.journal, {"fish": "sanbi", "quality": 0, "size_cm": 50.0, "caught_at": "x"})
+	_check(TrueKing.due(save, {"place": "Sanbi", "kind": "ocean"}), "True King save: three more Sanbi and the Sanbi ocean's next bite is the King")
+
+
 func _ready_made_steen() -> void:
 	var save := DebugSaves.build("no_steen", SaveManagerScript.default_data())
 	_check(Steen.sticks(save) == 0 and Steen.stage_id(save) == "craving", "no Steen: craving, none left")

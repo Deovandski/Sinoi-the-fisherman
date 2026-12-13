@@ -1462,6 +1462,10 @@ msgstr "*चबाता है* …वहाँ’ढे’र’सा’र�
 msgid "*chew* …mm’"
 msgstr "*चबाता है* …हम्म’"
 
+#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: (chews) ...mm. Take it. My old skin is yours... when I'm done with it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).
+msgid "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it."
+msgstr "*चबाता* …हम्म’। ले’जा। मेरी’बूढ़ी’खाल’तेरी… जब’मैं’इस्तेमाल’कर’चुकूँ।"
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr "*चबाता है* …चबा’ने’को’कुछ’नईं’"
@@ -1469,6 +1473,10 @@ msgstr "*चबाता है* …चबा’ने’को’कुछ’�
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …roa’s’long’"
 msgstr "*चबाता* …रास्ता’लंबा’"
+
+#. data/achievements.json: true_king.name
+msgid "Chewy Skin"
+msgstr "चबाने लायक़ खाल"
 
 #. data/restaurants.json: bagarisa_nose.about (what the dish is)
 msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
@@ -2432,6 +2440,12 @@ msgstr "सिनोई यहाँ जितने पर्ल की मछ�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "हर बंदरगाह"
+
+msgid "Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "सिनोई की पकड़ी हर सनबी एक दर्जा बेहतर होती है। घाट सनबी कभी नहीं।"
+
+msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr "डायरी में हर प्रजाति है और सनबी में 97 सनबी पकड़ी जा चुकी हैं। तीन और पकड़ो, फिर सनबी के समुद्र में मछली पकड़ो: अगला काटा राजा होगा।"
 
 msgid "Every text a size up, from the next screen on."
 msgstr "हर लिखावट एक आकार बड़ी, अगली स्क्रीन से।"
@@ -3758,6 +3772,10 @@ msgstr "होटासोल"
 msgid "Howdy there partner!"
 msgstr "कैसे हो, साथी!"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Humans taste good."
+msgstr "इंसान स्वादिष्ट होते हैं।"
+
 msgid "Hurry"
 msgstr "जल्दी"
 
@@ -3905,6 +3923,10 @@ msgstr "वह फ़ॉरवे के प्रकाशस्तंभ क�
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "वह गाकर शिकार को पानी तक बुलाती है। उसके गीत की लहर पर सवार हो, फिर उसकी ताल निभाओ।"
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "It sinks back into the deep. A Sanbi bites at once."
+msgstr "वह वापस गहराई में डूब जाता है। तुरंत एक सनबी काँटा पकड़ती है।"
 
 msgid "It slipped away"
 msgstr "वह फिसल गई"
@@ -4502,6 +4524,10 @@ msgstr "मझोली सफ़ायर बंसी"
 msgid "Meet 25 encounters on the road."
 msgstr "रास्ते में 25 मुठभेड़ों का सामना करें।"
 
+#. data/achievements.json: true_king.about
+msgid "Meet the True Sanbi King."
+msgstr "ट्रू सनबी किंग से मिलो।"
+
 msgid "Merchant hearts"
 msgstr "व्यापारियों के दिल"
 
@@ -4525,6 +4551,10 @@ msgstr "यहाँ के व्यापारी मुफ़्त सव�
 
 msgid "Merchants here sometimes offer a free ride."
 msgstr "यहाँ के व्यापारी कभी-कभी मुफ़्त सवारी देते हैं।"
+
+#, c-format
+msgid "Met, not caught: %s."
+msgstr "मिले, पकड़ा नहीं: %s।"
 
 #. data/places.json: Midridge.name
 msgid "Midridge"
@@ -4961,6 +4991,10 @@ msgstr "कहीं इस्तेमाल नहीं"
 msgid "not wanted"
 msgstr "नहीं चाहिए"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, proposed)
+msgid "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!"
+msgstr "अभी नहीं। जब तेरी आत्मा समुद्र में लौटे, हमें वह चबाने लायक़ खाल देना, और हमारे बेवक़ूफ़ जवान तेरे लिए काँटा पकड़ेंगे—हाँ!"
+
 msgid "Nothing here touches your real save."
 msgstr "यहाँ कुछ भी आपके असली सेव को नहीं छूता।"
 
@@ -5073,6 +5107,10 @@ msgstr "ओल्ड फ़ुरेयर"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "पुराना उस्ताद"
+
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Old humans taste the best! Hmmm… chewy skin!"
+msgstr "बूढ़े इंसान सबसे स्वादिष्ट होते हैं! हम्म… चबाने लायक़ खाल!"
 
 #. data/styles.json: lcd_map.name (a look sold at a style shop)
 msgid "Old LCD map"
@@ -6820,6 +6858,10 @@ msgstr "किसी का बटुआ, पानी में खोया, �
 msgid "Something bigger got to it first. Good for scraps or bait."
 msgstr "किसी बड़ी चीज़ ने पहले खा लिया। टुकड़ों या चारे के काम का।"
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "Something far bigger than the boat rises from the deep."
+msgstr "नाव से कहीं बड़ी कोई चीज़ गहराई से ऊपर उठती है।"
+
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "किसी फ़ॉरवे दूतावास में कुछ लेने के लिए तैयार है।"
 
@@ -7432,6 +7474,10 @@ msgstr "मछली नदी में नीचे की ओर भागत
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "वह मछली जिसे हिफ़ूना भी नहीं मार सकता। रात में यह हल्की हरी चमकती है, और यह कभी अच्छा संकेत नहीं होता।"
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
+msgstr "तैरता काँटा थम जाता है। टाइम कीपर रुक जाता है। नाव के नीचे पानी गहरा हो जाता है।"
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "द फ़्लोटिंग एगुआ होटल"
@@ -7496,6 +7542,9 @@ msgstr "आख़िरी पर्ल चुका दिया गया। �
 
 msgid "The last presses"
 msgstr "आख़िरी दबाव"
+
+msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
+msgstr "दंतकथाओं की दंतकथा। जब तक मछलियाँ अपना हिस्सा निभाती हैं, सनबी के मछुआरों से उसका सौदा अब भी क़ायम है।"
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -7627,6 +7676,18 @@ msgstr "टाइम कीपर आधे टाइमहंक में स�
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "इस शहर के अपने पकवान, दुनिया की कहानी से। यहाँ का खाना अभी ऊर्जा लौटाता है; पैक किया नाश्ता अगली मछली पकड़ने की यात्रा में खाया जाता है।"
 
+msgid "The True King's blessing"
+msgstr "ट्रू किंग का आशीर्वाद"
+
+msgid "The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "ट्रू किंग का आशीर्वाद: सिनोई की पकड़ी हर सनबी एक दर्जा बेहतर होती है। घाट सनबी कभी नहीं।"
+
+msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."
+msgstr "ट्रू किंग का तोहफ़ा। अब से उसका आशीर्वाद: सिनोई की पकड़ी हर सनबी एक दर्जा बेहतर होती है।"
+
+msgid "The True Sanbi King"
+msgstr "ट्रू सनबी किंग"
+
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 msgstr "बेल का जमने से रोकने वाला जेल, बैकपैक के लिए। बर्फ़ वाली यात्रा में वह इसे अपने आप रील पर मल लेता है: उस यात्रा के ख़त्म होने तक बर्फ़ उसकी लड़ाइयों को कठिन नहीं बनाती।"
@@ -7743,6 +7804,9 @@ msgstr "यह बाज़ार हैश मछलियाँ नहीं �
 
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "आधिकारिक अल्फ़ा तक गेम का यह संस्करण पुराने संस्करणों के सेव लोड नहीं कर सकता, इसलिए सिनोई फिर से शुरू करता है। आपका पुराना सेव इसी डिवाइस पर रखा है।"
+
+msgid "Three Sanbi before the True Sanbi King"
+msgstr "ट्रू सनबी किंग से पहले तीन सनबी"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
@@ -7992,6 +8056,9 @@ msgstr "मुसीबत"
 #. data/access.json: captions (Sound cues on screen, the scratch sound)
 msgid "Trouble!"
 msgstr "मुसीबत!"
+
+msgid "True Sanbi King"
+msgstr "ट्रू सनबी किंग"
 
 #. data/fish.json: trutawa.name
 msgid "Trutawa"

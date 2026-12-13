@@ -1462,6 +1462,10 @@ msgstr "*mastica* …ce’n’è’un’sac’co’là’fuo’ri’"
 msgid "*chew* …mm’"
 msgstr "*mastica* …mm’"
 
+#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: (chews) ...mm. Take it. My old skin is yours... when I'm done with it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).
+msgid "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it."
+msgstr "*mastica* …mm’. Prendil’. La’mia’pelle’vecchia’è’tua… quand’ho’finit’."
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr "*mastica* …nien’te’da’ma’sti’ca’"
@@ -1469,6 +1473,10 @@ msgstr "*mastica* …nien’te’da’ma’sti’ca’"
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …roa’s’long’"
 msgstr "*mastica* …la’stra’da’è’lun’ga’"
+
+#. data/achievements.json: true_king.name
+msgid "Chewy Skin"
+msgstr "Pelle gommosa"
 
 #. data/restaurants.json: bagarisa_nose.about (what the dish is)
 msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
@@ -2432,6 +2440,12 @@ msgstr "Ogni Pearl di pesce che Sinoi vende qui lo fa diventare più amico dei m
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "Ogni porto"
+
+msgid "Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "Ogni Sanbi che Sinoi pesca è di una qualità migliore. Mai un Sanbi del molo."
+
+msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr "Ogni specie è nel diario e ha pescato 97 Sanbi, a Sanbi. Pescane altri tre, poi pesca nel mare di Sanbi: il prossimo morso è il re."
 
 msgid "Every text a size up, from the next screen on."
 msgstr "Tutto il testo una misura più grande, dalla prossima schermata."
@@ -3758,6 +3772,10 @@ msgstr "Hotasol"
 msgid "Howdy there partner!"
 msgstr "Salve, socio!"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Humans taste good."
+msgstr "Gli umani sono buoni."
+
 msgid "Hurry"
 msgstr "Sbrigati"
 
@@ -3905,6 +3923,10 @@ msgstr "Vive tra le rocce sotto il faro di Forway. Una volta che morde, non si s
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Canta per attirare la preda fino all'acqua. Cavalca l'onda del suo canto, poi tieni il suo ritmo."
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "It sinks back into the deep. A Sanbi bites at once."
+msgstr "Riaffonda negli abissi. Un Sanbi abbocca subito."
 
 msgid "It slipped away"
 msgstr "È scappato"
@@ -4502,6 +4524,10 @@ msgstr "Canna media Sapphire"
 msgid "Meet 25 encounters on the road."
 msgstr "Fai 25 incontri lungo la strada."
 
+#. data/achievements.json: true_king.about
+msgid "Meet the True Sanbi King."
+msgstr "Incontra il True Sanbi King."
+
 msgid "Merchant hearts"
 msgstr "Cuori dei mercanti"
 
@@ -4525,6 +4551,10 @@ msgstr "I mercanti di qui offrono raramente un passaggio gratis. Più cuori lo r
 
 msgid "Merchants here sometimes offer a free ride."
 msgstr "I mercanti di qui a volte offrono un passaggio gratis."
+
+#, c-format
+msgid "Met, not caught: %s."
+msgstr "Incontrato, non pescato: %s."
 
 #. data/places.json: Midridge.name
 msgid "Midridge"
@@ -4961,6 +4991,10 @@ msgstr "Non usata da nessuna parte"
 msgid "not wanted"
 msgstr "non lo vogliono"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, proposed)
+msgid "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!"
+msgstr "Non ancora. Quando la tua anima tornerà al mare, dacci quella pelle gommosa, e i nostri giovani stupidi abboccheranno per te—sì!"
+
 msgid "Nothing here touches your real save."
 msgstr "Niente qui tocca il tuo salvataggio vero."
 
@@ -5073,6 +5107,10 @@ msgstr "Old Fuhrair"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "Lupo di mare"
+
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Old humans taste the best! Hmmm… chewy skin!"
+msgstr "Gli umani vecchi sono i più buoni! Mmm… pelle gommosa!"
 
 #. data/styles.json: lcd_map.name (a look sold at a style shop)
 msgid "Old LCD map"
@@ -6820,6 +6858,10 @@ msgstr "La borsa di qualcuno, persa in acqua con le palle ancora dentro. Chi tro
 msgid "Something bigger got to it first. Good for scraps or bait."
 msgstr "Qualcosa di più grosso è arrivato prima. Buono per avanzi o esca."
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "Something far bigger than the boat rises from the deep."
+msgstr "Qualcosa di molto più grande della barca risale dagli abissi."
+
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "C’è qualcosa da ritirare in un’ambasciata di Forway."
 
@@ -7432,6 +7474,10 @@ msgstr "Il pesce sfreccia verso valle. Scorri a sinistra o a destra per cambiare
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "Il pesce che Hifuna non riesce a uccidere. Di notte brilla di un verde tenue, e non è mai un buon segno."
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
+msgstr "Il galleggiante si ferma. Il Time Keeper si ferma. L'acqua si fa scura sotto la barca."
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "The Floating Egua Hotel"
@@ -7496,6 +7542,9 @@ msgstr "L’ultima Pearl è pagata. Il suo distintivo è pulito e le ambasciate 
 
 msgid "The last presses"
 msgstr "Le ultime pressioni"
+
+msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
+msgstr "La leggenda delle leggende. Il suo patto con i pescatori di Sanbi vale ancora, finché i pesci fanno la loro parte."
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -7627,6 +7676,18 @@ msgstr "Il Time Keeper segna l'ora in mezzi timehunk. Avanza mentre peschi e asp
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "I piatti della città, dal lore del mondo. Un pasto qui ridà energia subito; uno spuntino da asporto si mangia durante la prossima pesca."
 
+msgid "The True King's blessing"
+msgstr "La benedizione del True King"
+
+msgid "The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "La benedizione del True King: ogni Sanbi che Sinoi pesca è di una qualità migliore. Mai un Sanbi del molo."
+
+msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."
+msgstr "Il dono del True King. D'ora in poi, la sua benedizione: ogni Sanbi che Sinoi pesca è di una qualità migliore."
+
+msgid "The True Sanbi King"
+msgstr "Il True Sanbi King"
+
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 msgstr "Il gel antigelo della liana, per lo zaino. In un'uscita con la neve lo spalma da solo sul mulinello: la neve non rende più difficili i suoi scontri finché quell'uscita non finisce."
@@ -7743,6 +7804,9 @@ msgstr "Questo mercato non compra pesci Hash"
 
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "Questa versione del gioco non può caricare salvataggi di versioni precedenti fino all'Alpha ufficiale, quindi Sinoi ricomincia da capo. Il tuo vecchio salvataggio resta su questo dispositivo."
+
+msgid "Three Sanbi before the True Sanbi King"
+msgstr "Tre Sanbi prima del True Sanbi King"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
@@ -7992,6 +8056,9 @@ msgstr "guaio"
 #. data/access.json: captions (Sound cues on screen, the scratch sound)
 msgid "Trouble!"
 msgstr "Guai!"
+
+msgid "True Sanbi King"
+msgstr "True Sanbi King"
 
 #. data/fish.json: trutawa.name
 msgid "Trutawa"

@@ -1457,6 +1457,10 @@ msgstr "*嚼* …外’头’一’大’堆’"
 msgid "*chew* …mm’"
 msgstr "*嚼* …嗯’"
 
+#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: (chews) ...mm. Take it. My old skin is yours... when I'm done with it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).
+msgid "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it."
+msgstr "*嚼* ……嗯’。拿’去。俺’这’老’皮’归’你’……等’俺’用’完’了。"
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr "*嚼* …没’东’西’嚼’"
@@ -1464,6 +1468,10 @@ msgstr "*嚼* …没’东’西’嚼’"
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …roa’s’long’"
 msgstr "*嚼* …路’真’长’"
+
+#. data/achievements.json: true_king.name
+msgid "Chewy Skin"
+msgstr "嚼劲老皮"
 
 #. data/restaurants.json: bagarisa_nose.about (what the dish is)
 msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
@@ -2397,6 +2405,12 @@ msgstr "西诺伊在这里每卖出 1 珀尔的鱼，都会和 %s 的商人多�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "遍访各港"
+
+msgid "Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "西诺伊钓到的每条桑比都高一档品质。码头桑比除外。"
+
+msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr "日志里已有每一种鱼，并在桑比钓到了97条桑比。再钓三条，然后去桑比的海上钓鱼：下一次咬钩的就是那位王。"
 
 msgid "Every text a size up, from the next screen on."
 msgstr "所有文字放大一号，从下一个画面起生效。"
@@ -3715,6 +3729,10 @@ msgstr "霍塔索尔"
 msgid "Howdy there partner!"
 msgstr "你好啊，伙计！"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Humans taste good."
+msgstr "人类很好吃。"
+
 msgid "Hurry"
 msgstr "加快"
 
@@ -3862,6 +3880,10 @@ msgstr "它住在福威灯塔下的岩石里。一旦咬住，就撬不下来。
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "它用歌声把猎物唤到水边。乘上它歌声的浪，再跟上它的节拍。"
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "It sinks back into the deep. A Sanbi bites at once."
+msgstr "它沉回深处。一条桑比立刻咬钩。"
 
 msgid "It slipped away"
 msgstr "它溜走了"
@@ -4456,6 +4478,10 @@ msgstr "中型萨菲尔竿"
 msgid "Meet 25 encounters on the road."
 msgstr "在路上遇到 25 次事件。"
 
+#. data/achievements.json: true_king.about
+msgid "Meet the True Sanbi King."
+msgstr "遇见真·桑比王。"
+
 msgid "Merchant hearts"
 msgstr "商人之心"
 
@@ -4479,6 +4505,10 @@ msgstr "这里的商人很少提供免费搭车。心越多，机会越大。"
 
 msgid "Merchants here sometimes offer a free ride."
 msgstr "这里的商人有时会提供免费搭车。"
+
+#, c-format
+msgid "Met, not caught: %s."
+msgstr "遇见，而非钓到：%s。"
 
 #. data/places.json: Midridge.name
 msgid "Midridge"
@@ -4915,6 +4945,10 @@ msgstr "未在任何地方使用"
 msgid "not wanted"
 msgstr "不收"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, proposed)
+msgid "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!"
+msgstr "还不是时候。等你的灵魂回到大海，把那层有嚼劲的皮给我们，我们笨笨的小鱼就为你咬钩——好！"
+
 msgid "Nothing here touches your real save."
 msgstr "这里的一切都不会动到你真正的存档。"
 
@@ -5026,6 +5060,10 @@ msgstr "旧弗莱尔"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "老手"
+
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Old humans taste the best! Hmmm… chewy skin!"
+msgstr "老人类最好吃！嗯……有嚼劲的皮！"
 
 #. data/styles.json: lcd_map.name (a look sold at a style shop)
 msgid "Old LCD map"
@@ -6764,6 +6802,10 @@ msgstr "某人的钱袋，掉进水里，球还在里面。谁捡到归谁。"
 msgid "Something bigger got to it first. Good for scraps or bait."
 msgstr "被更大的家伙抢先咬了。可以当碎料或鱼饵。"
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "Something far bigger than the boat rises from the deep."
+msgstr "比船大得多的东西从深处升起。"
+
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "有东西在福威大使馆等着领取。"
 
@@ -7376,6 +7418,10 @@ msgstr "鱼往下游猛冲。左右滑动换道绕开石头，上滑把鱼线提
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "希富纳杀不死的鱼。它在夜里发出淡淡的绿光，这可从来不是好兆头。"
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
+msgstr "浮漂一动不动。泰姆基珀停了。船底的水变暗了。"
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "弗洛廷埃瓜酒店"
@@ -7440,6 +7486,9 @@ msgstr "最后一枚珀尔还清了。他的徽章清白了，各大使馆又为
 
 msgid "The last presses"
 msgstr "最近的按键"
+
+msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
+msgstr "传说中的传说。只要鱼守住自己那份约定，它和桑比渔民的约定就仍然有效。"
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -7571,6 +7620,18 @@ msgstr "泰姆基珀以半个泰姆汉克报时。你钓鱼和等鱼咬钩时它
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "本镇自己的菜，来自世界设定。在这里吃马上恢复体力；外带的小吃在下次钓鱼时吃。"
 
+msgid "The True King's blessing"
+msgstr "真王的祝福"
+
+msgid "The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "真王的祝福：西诺伊钓到的每条桑比都高一档品质。码头桑比除外。"
+
+msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."
+msgstr "真王的礼物。从此有他的祝福：西诺伊钓到的每条桑比都高一档品质。"
+
+msgid "The True Sanbi King"
+msgstr "真·桑比王"
+
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 msgstr "藤蔓的防冻凝胶，放进背包。下雪天钓鱼时他会自己抹在渔轮上：在那次钓鱼结束前，下雪不会让他的搏斗变难。"
@@ -7686,6 +7747,9 @@ msgstr "这个市场不收哈什鱼"
 
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "在正式 Alpha 版之前，这个版本的游戏无法载入旧版本的存档，所以西诺伊重新开始。你的旧存档保存在这台设备上。"
+
+msgid "Three Sanbi before the True Sanbi King"
+msgstr "真·桑比王之前还差三条桑比"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
@@ -7935,6 +7999,9 @@ msgstr "麻烦"
 #. data/access.json: captions (Sound cues on screen, the scratch sound)
 msgid "Trouble!"
 msgstr "出事了！"
+
+msgid "True Sanbi King"
+msgstr "真·桑比王"
 
 #. data/fish.json: trutawa.name
 msgid "Trutawa"

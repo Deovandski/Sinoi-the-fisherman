@@ -19,7 +19,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 59
+const VERSION := 60
 ## Imports only (the game's own save has no limit). 32 MB is far beyond any
 ## real save, and a wrong file (a video, say) is turned away by its size before
 ## it's read (issue #134; it was 1 MB; checked before reading since #636).
@@ -86,6 +86,9 @@ static func default_data() -> Dictionary:
 		# Looks bought with balls at the tailor shop (issue #581): what's owned
 		# and what's in use. A game over keeps them.
 		"styles": Styles.new_record(),
+		# The True Sanbi King (issue #690): {"met_day", "met_at"} once he's met
+		# him; his blessing lifts every Sanbi after. A game over keeps it.
+		"true_king": {},
 		# Development playtests (see FightSession.to_dict()):
 		# fight_modes: per mode, the chosen difficulty and totals per level
 		#   (fight-box test);

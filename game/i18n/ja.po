@@ -1457,6 +1457,10 @@ msgstr "*かみかみ* …う’じゃ’う’じゃ’い’る’"
 msgid "*chew* …mm’"
 msgstr "*かみかみ* …ん’"
 
+#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: (chews) ...mm. Take it. My old skin is yours... when I'm done with it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).
+msgid "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it."
+msgstr "*くちゃ* …ん’。持っ’てけ。おれ’の’古’皮’は’あんた’の’だ…使い’終わっ’たら’な。"
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr "*かみかみ* …噛’む’もん’ね’ぇ’"
@@ -1464,6 +1468,10 @@ msgstr "*かみかみ* …噛’む’もん’ね’ぇ’"
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …roa’s’long’"
 msgstr "*ガジガジ* …み’ち’な’げ’え’"
+
+#. data/achievements.json: true_king.name
+msgid "Chewy Skin"
+msgstr "噛みごたえのある皮"
 
 #. data/restaurants.json: bagarisa_nose.about (what the dish is)
 msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
@@ -2397,6 +2405,12 @@ msgstr "ここでシノイが魚を1パール売るごとに %s の商人と仲�
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "全港制覇"
+
+msgid "Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "シノイが釣るサンビはすべて品質が1段上がる。桟橋サンビは除く。"
+
+msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr "日誌にすべての種が載り、サンビで97匹のサンビを釣った状態。あと3匹釣ってからサンビの海で釣ると、次のアタリが王だ。"
 
 msgid "Every text a size up, from the next screen on."
 msgstr "次の画面から、すべての文字がひと回り大きくなる。"
@@ -3715,6 +3729,10 @@ msgstr "ホタソル"
 msgid "Howdy there partner!"
 msgstr "よう、相棒！"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Humans taste good."
+msgstr "人間はうまい。"
+
 msgid "Hurry"
 msgstr "急ぐ"
 
@@ -3862,6 +3880,10 @@ msgstr "フォーウェイの灯台下の岩に棲む。一度噛みつけば、
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "歌で獲物を水辺へ誘う。その歌のうねりに乗り、拍子に合わせろ。"
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "It sinks back into the deep. A Sanbi bites at once."
+msgstr "それは深みへ沈んでいく。すぐにサンビが食いつく。"
 
 msgid "It slipped away"
 msgstr "逃げられた"
@@ -4456,6 +4478,10 @@ msgstr "中くらいのサファイアの竿"
 msgid "Meet 25 encounters on the road."
 msgstr "道中で25回の出来事に出会う。"
 
+#. data/achievements.json: true_king.about
+msgid "Meet the True Sanbi King."
+msgstr "トゥルー・サンビ・キングに会う。"
+
 msgid "Merchant hearts"
 msgstr "商人のハート"
 
@@ -4479,6 +4505,10 @@ msgstr "ここの商人がただ乗りを誘うことはまれ。ハートが増
 
 msgid "Merchants here sometimes offer a free ride."
 msgstr "ここの商人はときどきただ乗りを誘ってくれる。"
+
+#, c-format
+msgid "Met, not caught: %s."
+msgstr "出会った、釣ってはいない：%s。"
 
 #. data/places.json: Midridge.name
 msgid "Midridge"
@@ -4915,6 +4945,10 @@ msgstr "どこでも使われていない"
 msgid "not wanted"
 msgstr "いらない"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, proposed)
+msgid "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!"
+msgstr "まだだ。お前の魂が海へ還るとき、その噛みごたえのある皮をよこせ。そうしたら俺たちのばかな若いのがお前の針に食いつく——そうだ！"
+
 msgid "Nothing here touches your real save."
 msgstr "ここで何をしても本物のセーブには影響しない。"
 
@@ -5026,6 +5060,10 @@ msgstr "オールド・フライア"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "ベテラン"
+
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Old humans taste the best! Hmmm… chewy skin!"
+msgstr "年寄りの人間がいちばんうまい！ うーん……噛みごたえのある皮！"
 
 #. data/styles.json: lcd_map.name (a look sold at a style shop)
 msgid "Old LCD map"
@@ -6764,6 +6802,10 @@ msgstr "誰かの財布。ボールが入ったまま水に落ちていた。拾
 msgid "Something bigger got to it first. Good for scraps or bait."
 msgstr "もっと大きいやつに先を越された。切れ端か餌にはなる。"
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "Something far bigger than the boat rises from the deep."
+msgstr "舟よりはるかに大きな何かが、深みから浮かんでくる。"
+
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "フォーウェイ大使館に受け取れるものがある。"
 
@@ -7376,6 +7418,10 @@ msgstr "魚が川を下って突っ走る。左右にスワイプしてレーン
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "ヒフナにも殺せない魚。夜にかすかに緑に光る。いい兆しだったためしはない。"
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
+msgstr "ウキが止まる。タイムキーパーが止まる。舟の下の水が暗くなる。"
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "フローティング・エグア・ホテル"
@@ -7440,6 +7486,9 @@ msgstr "最後のパールを返した。バッジは潔白になり、大使館
 
 msgid "The last presses"
 msgstr "最近の入力"
+
+msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
+msgstr "伝説の中の伝説。魚が自分の側を守るかぎり、サンビの漁師たちとの取り決めはまだ生きている。"
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -7571,6 +7620,18 @@ msgstr "タイムキーパーは半タイムハンクで時を告げる。釣り
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "この町の料理。世界設定から。ここで食べればすぐ体力が戻り、持ち帰りの軽食は次の釣りの途中で食べる。"
 
+msgid "The True King's blessing"
+msgstr "トゥルー・キングの祝福"
+
+msgid "The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "トゥルー・キングの祝福：シノイが釣るサンビはすべて品質が1段上がる。桟橋サンビは除く。"
+
+msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."
+msgstr "トゥルー・キングの贈り物。これからは祝福がある：シノイが釣るサンビはすべて品質が1段上がる。"
+
+msgid "The True Sanbi King"
+msgstr "トゥルー・サンビ・キング"
+
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 msgstr "つるの不凍ジェルをバックパックへ。雪の日の釣りでは勝手にリールにぬる：その釣りが終わるまで、雪で彼の戦いが難しくならない。"
@@ -7686,6 +7747,9 @@ msgstr "この市場はハッシュの魚を買わない"
 
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "正式アルファ版までは、このバージョンのゲームは古いバージョンのセーブを読み込めないため、シノイは最初からやり直します。古いセーブはこの端末に残っています。"
+
+msgid "Three Sanbi before the True Sanbi King"
+msgstr "トゥルー・サンビ・キングまでサンビあと3匹"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
@@ -7935,6 +7999,9 @@ msgstr "トラブル"
 #. data/access.json: captions (Sound cues on screen, the scratch sound)
 msgid "Trouble!"
 msgstr "トラブル！"
+
+msgid "True Sanbi King"
+msgstr "トゥルー・サンビ・キング"
 
 #. data/fish.json: trutawa.name
 msgid "Trutawa"

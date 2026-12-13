@@ -209,6 +209,7 @@ func _story_group() -> void:
 	_column.add_child(_story(tr("Winga mail: the loan shark says no"), WingaMailScreen.SCENE, "no"))
 	_column.add_child(_story(tr("Game over"), "res://scenes/game_over.tscn"))
 	_column.add_child(_story(tr("Good ending"), GoodEnding.SCENE))
+	_column.add_child(_story(tr("The True Sanbi King"), TrueKingScene.SCENE))   # issue #690
 
 
 ## Games set just before the big moments, to load and play (issue #322).

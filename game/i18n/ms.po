@@ -1457,6 +1457,10 @@ msgstr "*kunyah* …ba’nyak’kat’lu’ar’tu’"
 msgid "*chew* …mm’"
 msgstr "*kunyah* …mm’"
 
+#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: (chews) ...mm. Take it. My old skin is yours... when I'm done with it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).
+msgid "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it."
+msgstr "*kunyah* …mm’. Amik’lah. Kulit’tua’aku’kau’punya… bila’aku’dah’habis’guna."
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr "*kunyah* …tak’de’a’pa’nak’kun’yah’"
@@ -1464,6 +1468,10 @@ msgstr "*kunyah* …tak’de’a’pa’nak’kun’yah’"
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …roa’s’long’"
 msgstr "*kunyah* …ja’lan’ja’uh’"
+
+#. data/achievements.json: true_king.name
+msgid "Chewy Skin"
+msgstr "Kulit Liat"
 
 #. data/restaurants.json: bagarisa_nose.about (what the dish is)
 msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
@@ -2397,6 +2405,12 @@ msgstr "Setiap Pearl ikan yang dijual Sinoi di sini menjadikannya kawan pedagang
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "Setiap pelabuhan"
+
+msgid "Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "Setiap Sanbi yang Sinoi tangkap naik satu kualiti. Tidak sekali-kali Sanbi Jeti."
+
+msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr "Setiap spesies ada dalam jurnal dan 97 Sanbi sudah ditangkap, di Sanbi. Tangkap tiga lagi, kemudian memancing di laut Sanbi: gigitan seterusnya ialah Raja itu."
 
 msgid "Every text a size up, from the next screen on."
 msgstr "Semua teks satu saiz lebih besar, mulai skrin seterusnya."
@@ -3715,6 +3729,10 @@ msgstr "Hotasol"
 msgid "Howdy there partner!"
 msgstr "Hai, kawan!"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Humans taste good."
+msgstr "Manusia rasa sedap."
+
 msgid "Hurry"
 msgstr "Cepat"
 
@@ -3862,6 +3880,10 @@ msgstr "Ia tinggal di celah batu di bawah rumah api Forway. Sekali menggigit, ta
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Ia menyanyi memanggil mangsa ke air. Tunggang alun lagunya, kemudian ikut rentaknya."
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "It sinks back into the deep. A Sanbi bites at once."
+msgstr "Ia tenggelam semula ke laut dalam. Seekor Sanbi terus menggigit."
 
 msgid "It slipped away"
 msgstr "Ia terlepas"
@@ -4456,6 +4478,10 @@ msgstr "Joran sederhana Sapphire"
 msgid "Meet 25 encounters on the road."
 msgstr "Hadapi 25 pertemuan dalam perjalanan."
 
+#. data/achievements.json: true_king.about
+msgid "Meet the True Sanbi King."
+msgstr "Bertemu True Sanbi King."
+
 msgid "Merchant hearts"
 msgstr "Hati pedagang"
 
@@ -4479,6 +4505,10 @@ msgstr "Pedagang di sini jarang menawarkan tumpang percuma. Lebih banyak hati me
 
 msgid "Merchants here sometimes offer a free ride."
 msgstr "Pedagang di sini kadang-kadang menawarkan tumpang percuma."
+
+#, c-format
+msgid "Met, not caught: %s."
+msgstr "Ditemui, bukan ditangkap: %s."
 
 #. data/places.json: Midridge.name
 msgid "Midridge"
@@ -4915,6 +4945,10 @@ msgstr "Tidak digunakan di mana-mana"
 msgid "not wanted"
 msgstr "tak diingini"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, proposed)
+msgid "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!"
+msgstr "Belum lagi. Bila jiwamu kembali ke laut, beri kami kulit liat itu, dan yang muda dan bodoh dalam kalangan kami akan menggigit untukmu—ya!"
+
 msgid "Nothing here touches your real save."
 msgstr "Tiada apa di sini menyentuh simpanan sebenar anda."
 
@@ -5026,6 +5060,10 @@ msgstr "Old Fuhrair"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "Orang lama"
+
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Old humans taste the best! Hmmm… chewy skin!"
+msgstr "Manusia tua paling sedap! Hmmm… kulit liat!"
 
 #. data/styles.json: lcd_map.name (a look sold at a style shop)
 msgid "Old LCD map"
@@ -6764,6 +6802,10 @@ msgstr "Dompet seseorang, hilang di dalam air dengan bola masih di dalamnya. Sia
 msgid "Something bigger got to it first. Good for scraps or bait."
 msgstr "Ada yang lebih besar sampai dulu. Elok untuk sisa atau umpan."
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "Something far bigger than the boat rises from the deep."
+msgstr "Sesuatu yang jauh lebih besar daripada bot naik dari laut dalam."
+
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Ada sesuatu yang sedia untuk diambil di kedutaan Forway."
 
@@ -7376,6 +7418,10 @@ msgstr "Ikan meluru ke hilir. Leret ke kiri atau kanan untuk tukar lorong mengel
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "Ikan yang tidak dapat dibunuh oleh Hifuna. Ia bercahaya hijau samar pada waktu malam, dan itu tidak pernah petanda baik."
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
+msgstr "Pelampung diam. Time Keeper berhenti. Air menjadi gelap di bawah bot."
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "The Floating Egua Hotel"
@@ -7440,6 +7486,9 @@ msgstr "Pearl terakhir sudah dibayar. Lencananya bersih dan kedutaan melayannya 
 
 msgid "The last presses"
 msgstr "Tekanan terakhir"
+
+msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
+msgstr "Lagenda segala lagenda. Perjanjiannya dengan nelayan Sanbi masih kekal, selagi ikan menunaikan bahagian mereka."
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -7571,6 +7620,18 @@ msgstr "Time Keeper menunjukkan masa dalam setengah timehunk. Ia bergerak semasa
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Hidangan bandar ini sendiri, daripada lore dunia. Makan di sini memulihkan tenaga sekarang; snek bungkus dimakan semasa trip memancing seterusnya."
 
+msgid "The True King's blessing"
+msgstr "Restu True King"
+
+msgid "The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "Restu True King: setiap Sanbi yang Sinoi tangkap naik satu kualiti. Tidak sekali-kali Sanbi Jeti."
+
+msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."
+msgstr "Hadiah True King. Mulai sekarang, restunya: setiap Sanbi yang Sinoi tangkap naik satu kualiti."
+
+msgid "The True Sanbi King"
+msgstr "True Sanbi King"
+
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 msgstr "Gel antibeku akar itu, untuk beg galas. Dalam trip bersalji dia menyapunya pada kekili dengan sendirinya: salji tidak menjadikan pertarungannya lebih sukar sehingga trip itu tamat."
@@ -7686,6 +7747,9 @@ msgstr "Pasar ini tidak membeli ikan Hash"
 
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "Versi permainan ini tidak boleh memuatkan simpanan daripada versi lama sehingga Alfa Rasmi, jadi Sinoi bermula semula. Simpanan lama anda disimpan pada peranti ini."
+
+msgid "Three Sanbi before the True Sanbi King"
+msgstr "Tiga Sanbi sebelum True Sanbi King"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
@@ -7935,6 +7999,9 @@ msgstr "masalah"
 #. data/access.json: captions (Sound cues on screen, the scratch sound)
 msgid "Trouble!"
 msgstr "Masalah!"
+
+msgid "True Sanbi King"
+msgstr "True Sanbi King"
 
 #. data/fish.json: trutawa.name
 msgid "Trutawa"

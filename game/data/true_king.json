@@ -1,0 +1,24 @@
+{
+	"_about": [
+		"The True Sanbi King's encounter (issue #690; Deovandski, 2026-12-12: \"True Sanbi King will never 'fight' Sinoi. If the user catches 100 Sanbi fish, and filled his journal with all species, then let's have a special encounter with the True Sanbi King\").",
+		"Deo's answers on #690 (2026-12-13): every species (Hash and legendary are variants of a fish, like the shiny one, so they don't count as species of their own); the blessing is for the Sanbi only (\"True King despises Dock Sanbi because it's a worthless fish, off-branch from his genetics\", HusbandOutWorld#244); any time of day; yes to the free Sanbi, with the promise Sinoi will give his old rubbery skin to the True King when his soul dies; new lines are proposed for him to review.",
+		"'sanbi' are the fish ids that count toward the 100 and that the blessing lifts: the Sanbi and its Hash variant (a legend or a shiny one is logged as 'sanbi' already). Dock Sanbi is left out on purpose.",
+		"'place' and 'kind': the encounter waits for his next bite on the Sanbi ocean.",
+		"'lines' play in order. 'source' says where each comes from: 'novel' is the World Lore's Novels › The True Sanbi King, word for word; 'proposed' is new, waiting for Deo's review; 'scene' is the game's own narration of what happens on screen."
+	],
+	"sanbi_needed": 100,
+	"sanbi": ["sanbi", "hash_sanbi"],
+	"place": "Sanbi",
+	"kind": "ocean",
+	"quality_step": 1,
+	"gift": "sanbi",
+	"lines": [
+		{"who": "scene", "frame": 0, "text": "The float goes still. The Time Keeper stops. The water goes dark under the boat.", "source": "scene"},
+		{"who": "scene", "frame": 1, "text": "Something far bigger than the boat rises from the deep.", "source": "scene"},
+		{"who": "king", "frame": 2, "text": "Humans taste good.", "source": "novel"},
+		{"who": "king", "frame": 2, "text": "Old humans taste the best! Hmmm… chewy skin!", "source": "novel"},
+		{"who": "king", "frame": 2, "text": "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!", "source": "proposed"},
+		{"who": "sinoi", "frame": 2, "text": "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it.", "means": "(chews) ...mm. Take it. My old skin is yours... when I'm done with it.", "source": "proposed"},
+		{"who": "scene", "frame": 3, "text": "It sinks back into the deep. A Sanbi bites at once.", "source": "scene"}
+	]
+}

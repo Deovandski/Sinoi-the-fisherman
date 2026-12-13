@@ -1457,6 +1457,10 @@ msgstr "*เคี้ยว* …เพียบ’อยู่’ตรง’โ
 msgid "*chew* …mm’"
 msgstr "*เคี้ยว* …อืม’"
 
+#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: (chews) ...mm. Take it. My old skin is yours... when I'm done with it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).
+msgid "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it."
+msgstr "*เคี้ยว* …อืม’ เอา’ไป’ หนัง’แก่’ข้า’เป็น’ของ’เอ็ง… พอ’ข้า’ใช้’เสร็จ’"
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr "*เคี้ยว* …ไม่’มี’ไร’ให้’เคี้ยว’"
@@ -1464,6 +1468,10 @@ msgstr "*เคี้ยว* …ไม่’มี’ไร’ให้’เค
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …roa’s’long’"
 msgstr "*เคี้ยว* …ทาง’ไกล’"
+
+#. data/achievements.json: true_king.name
+msgid "Chewy Skin"
+msgstr "หนังเหนียวหนึบ"
 
 #. data/restaurants.json: bagarisa_nose.about (what the dish is)
 msgid "Chewy, but delicious. Hunters made it to use every bit of the meat."
@@ -2397,6 +2405,12 @@ msgstr "ทุกเพิร์ลของปลาที่ซีนอยข
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "ทุกท่า"
+
+msgid "Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "ซันบีทุกตัวที่ซีนอยตกได้ คุณภาพดีขึ้นหนึ่งขั้น ยกเว้นซันบีท่าเรือ"
+
+msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr "ทุกสายพันธุ์อยู่ในบันทึกแล้ว และตกซันบีได้ 97 ตัวที่ซันบี ตกอีกสามตัว แล้วไปตกปลาในทะเลซันบี: การกินเบ็ดครั้งถัดไปคือราชา"
 
 msgid "Every text a size up, from the next screen on."
 msgstr "ตัวหนังสือทั้งหมดใหญ่ขึ้นหนึ่งขนาด ตั้งแต่หน้าจอถัดไป"
@@ -3715,6 +3729,10 @@ msgstr "โฮตาซอล"
 msgid "Howdy there partner!"
 msgstr "หวัดดี เพื่อนยาก!"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Humans taste good."
+msgstr "มนุษย์รสชาติดี"
+
 msgid "Hurry"
 msgstr "รีบ"
 
@@ -3862,6 +3880,10 @@ msgstr "มันอยู่ในโขดหินใต้ประภาค
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "มันร้องเพลงเรียกเหยื่อมาที่น้ำ โต้คลื่นเพลงของมัน แล้วรักษาจังหวะไว้"
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "It sinks back into the deep. A Sanbi bites at once."
+msgstr "มันจมกลับลงสู่ความลึก ซันบีตัวหนึ่งกินเบ็ดทันที"
 
 msgid "It slipped away"
 msgstr "มันหลุดไปแล้ว"
@@ -4456,6 +4478,10 @@ msgstr "คันกลางแซฟไฟร์"
 msgid "Meet 25 encounters on the road."
 msgstr "เจอเหตุการณ์ระหว่างทาง 25 ครั้ง"
 
+#. data/achievements.json: true_king.about
+msgid "Meet the True Sanbi King."
+msgstr "พบราชาซันบีที่แท้จริง"
+
 msgid "Merchant hearts"
 msgstr "หัวใจพ่อค้า"
 
@@ -4479,6 +4505,10 @@ msgstr "พ่อค้าที่นี่ไม่ค่อยชวนนั
 
 msgid "Merchants here sometimes offer a free ride."
 msgstr "พ่อค้าที่นี่ชวนนั่งรถฟรีบางครั้ง"
+
+#, c-format
+msgid "Met, not caught: %s."
+msgstr "พบ ไม่ได้ตก: %s"
 
 #. data/places.json: Midridge.name
 msgid "Midridge"
@@ -4915,6 +4945,10 @@ msgstr "ไม่ได้ใช้ที่ไหนเลย"
 msgid "not wanted"
 msgstr "ไม่รับซื้อ"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, proposed)
+msgid "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!"
+msgstr "ยังก่อน เมื่อวิญญาณเจ้ากลับสู่ทะเล ให้หนังเหนียวหนึบนั่นแก่เรา แล้วตัวเด็กโง่ๆ ของเราจะกินเบ็ดให้เจ้า—ใช่!"
+
 msgid "Nothing here touches your real save."
 msgstr "ไม่มีอะไรตรงนี้แตะต้องเซฟจริงของคุณ"
 
@@ -5026,6 +5060,10 @@ msgstr "โอลด์ฟูแรร์"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "มือเก๋า"
+
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Old humans taste the best! Hmmm… chewy skin!"
+msgstr "มนุษย์แก่ๆ อร่อยที่สุด! ฮืมม… หนังเหนียวหนึบ!"
 
 #. data/styles.json: lcd_map.name (a look sold at a style shop)
 msgid "Old LCD map"
@@ -6764,6 +6802,10 @@ msgstr "ถุงเงินของใครสักคน หล่นน�
 msgid "Something bigger got to it first. Good for scraps or bait."
 msgstr "มีตัวที่ใหญ่กว่ามาก่อน ใช้เป็นเศษหรือเหยื่อได้"
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "Something far bigger than the boat rises from the deep."
+msgstr "บางสิ่งที่ใหญ่กว่าเรือมากโผล่ขึ้นมาจากความลึก"
+
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "มีของพร้อมให้รับที่สถานทูตฟอร์เวย์"
 
@@ -7376,6 +7418,10 @@ msgstr "ปลาพุ่งลงตามลำน้ำ ปัดซ้า�
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "ปลาที่ฮิฟูนาฆ่าไม่ตาย ตอนกลางคืนมันเรืองแสงสีเขียวจาง ๆ ซึ่งไม่เคยเป็นลางดีเลย"
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
+msgstr "ทุ่นนิ่ง ไทม์คีปเปอร์หยุด น้ำใต้เรือมืดลง"
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "โรงแรมโฟลตติงเอกัว"
@@ -7440,6 +7486,9 @@ msgstr "จ่ายเพิร์ลสุดท้ายแล้ว ตร�
 
 msgid "The last presses"
 msgstr "การกดล่าสุด"
+
+msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
+msgstr "ตำนานแห่งตำนาน ข้อตกลงของมันกับชาวประมงซันบียังคงอยู่ ตราบที่ปลารักษาส่วนของตน"
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -7571,6 +7620,18 @@ msgstr "ไทม์คีปเปอร์บอกเวลาเป็นค
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "อาหารประจำเมืองนี้ จากโลกของเรื่อง กินที่นี่ได้พลังคืนทันที ของว่างที่ซื้อกลับไว้กินระหว่างตกปลาครั้งหน้า"
 
+msgid "The True King's blessing"
+msgstr "พรของราชาที่แท้จริง"
+
+msgid "The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "พรของราชาที่แท้จริง: ซันบีทุกตัวที่ซีนอยตกได้ คุณภาพดีขึ้นหนึ่งขั้น ยกเว้นซันบีท่าเรือ"
+
+msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."
+msgstr "ของขวัญจากราชาที่แท้จริง จากนี้ไปคือพรของเขา: ซันบีทุกตัวที่ซีนอยตกได้ คุณภาพดีขึ้นหนึ่งขั้น"
+
+msgid "The True Sanbi King"
+msgstr "ราชาซันบีที่แท้จริง"
+
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 msgstr "เจลกันเยือกแข็งของเถา เก็บไว้ในกระเป๋าเป้ ในทริปที่หิมะตกเขาจะทามันบนรอกเอง: หิมะไม่ทำให้การสู้ของเขายากขึ้นจนกว่าทริปนั้นจะจบ"
@@ -7686,6 +7747,9 @@ msgstr "ตลาดนี้ไม่รับซื้อปลาแฮช"
 
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "เกมเวอร์ชันนี้โหลดเซฟจากเวอร์ชันเก่าไม่ได้จนกว่าจะถึงอัลฟ่าอย่างเป็นทางการ ซีนอยจึงเริ่มใหม่ เซฟเก่าของคุณยังเก็บไว้ในเครื่องนี้"
+
+msgid "Three Sanbi before the True Sanbi King"
+msgstr "อีกสามซันบีก่อนพบราชาซันบีที่แท้จริง"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
@@ -7935,6 +7999,9 @@ msgstr "ปัญหา"
 #. data/access.json: captions (Sound cues on screen, the scratch sound)
 msgid "Trouble!"
 msgstr "มีปัญหา!"
+
+msgid "True Sanbi King"
+msgstr "ราชาซันบีที่แท้จริง"
 
 #. data/fish.json: trutawa.name
 msgid "Trutawa"

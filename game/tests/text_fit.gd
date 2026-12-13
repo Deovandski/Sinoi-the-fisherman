@@ -98,6 +98,8 @@ func _made_up_save(sm: Node, code: String) -> void:
 			if not (Crafting.seen(save) as Array).has(str(item)):
 				Crafting.seen(save).append(str(item))
 	save.play.crafted = {"bait": 2, "gel": true}
+	# The True Sanbi King met (issue #690): his Journal page and the blessing on Sinoi's screen.
+	save["true_king"] = {"met_day": 9, "met_at": "2026-12-03T10:00:00"}
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
 
 
@@ -168,6 +170,13 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_fill")
 				await _frames()
 				_check(code, "journal › Merchants", screen)
+		"true_king":
+			# Every line of the encounter (issue #690): the longest are the King's.
+			if screen.has_method("go_on"):
+				for i in TrueKing.lines().size() - 1:
+					screen.call("go_on")
+					await _frames()
+					_check(code, "true_king › line %d" % (i + 2), screen)
 		"embassy":
 			# Each tile's pop-up (issue #495); then Forway's notice, then the
 			# debt called in (issue #327): the flagged badge and only the
