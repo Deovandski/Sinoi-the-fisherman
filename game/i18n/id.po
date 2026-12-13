@@ -1458,6 +1458,10 @@ msgstr "Ambil: %s"
 msgid "Collect what's ready: %s"
 msgstr "Ambil yang sudah siap: %s"
 
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "Koleksi"
+
 #, c-format
 msgid "Colour %d"
 msgstr "Warna %d"
@@ -2455,6 +2459,10 @@ msgstr "Memancing di tengah salju dengan gel Rakuja di gulungan."
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
 msgstr "Memancing bersama mereka"
+
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "Memancing"
 
 msgid "Fishing lines"
 msgstr "Senar pancing"
@@ -3916,6 +3924,10 @@ msgstr "A’yo’ja’lan’"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "Li’at’apa’yang’gi’git’"
 
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "Kehidupan"
+
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
 msgstr "Life 'n' Oasis Resort"
@@ -4249,6 +4261,7 @@ msgstr "Usia campur"
 msgid "Moacir"
 msgstr "Moacir"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "Uang"
 
@@ -5481,6 +5494,10 @@ msgstr "Pelat baja berpaku keling dari tambang Fuhrair, dijual di Flatland."
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "Baja berpaku keling di sekeliling kotak pertarungan, dari tambang Fuhrair."
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "Perjalanan"
+
 msgid "Road events: try them"
 msgstr "Kejadian di jalan: coba"
 
@@ -5675,6 +5692,10 @@ msgstr "%s, hari istirahat"
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr "%s, sampai dia tidur lagi."
+
+#, c-format
+msgid "%s: %d of %d"
+msgstr "%s: %d dari %d"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."

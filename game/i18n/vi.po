@@ -1458,6 +1458,10 @@ msgstr "Nhận: %s"
 msgid "Collect what's ready: %s"
 msgstr "Nhận phần đã sẵn sàng: %s"
 
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "Bộ sưu tập"
+
 #, c-format
 msgid "Colour %d"
 msgstr "Màu %d"
@@ -2455,6 +2459,10 @@ msgstr "Câu trong tuyết với gel Rakuja trên ống cuộn."
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
 msgstr "Câu cùng họ"
+
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "Câu cá"
 
 msgid "Fishing lines"
 msgstr "Dây câu"
@@ -3916,6 +3924,10 @@ msgstr "Đi’thôi’"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "Xem’cái’gì’cắn’"
 
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "Cuộc sống"
+
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
 msgstr "Life 'n' Oasis Resort"
@@ -4249,6 +4261,7 @@ msgstr "Lẫn lộn tuổi"
 msgid "Moacir"
 msgstr "Moacir"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "Tiền"
 
@@ -5481,6 +5494,10 @@ msgstr "Tấm thép tán đinh từ các mỏ của Fuhrair, bán ở Flatland."
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "Thép tán đinh quanh khung đấu, từ các mỏ của Fuhrair."
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "Đường đi"
+
 msgid "Road events: try them"
 msgstr "Sự kiện trên đường: chơi thử"
 
@@ -5675,6 +5692,10 @@ msgstr "%s, ngày nghỉ"
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr "%s, cho đến khi ông ngủ lại."
+
+#, c-format
+msgid "%s: %d of %d"
+msgstr "%s: %d/%d"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."

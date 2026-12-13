@@ -1458,6 +1458,10 @@ msgstr "찾기: %s"
 msgid "Collect what's ready: %s"
 msgstr "도착한 것 찾기: %s"
 
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "수집"
+
 #, c-format
 msgid "Colour %d"
 msgstr "색 %d"
@@ -2455,6 +2459,10 @@ msgstr "릴에 라쿠자 젤을 바르고 눈 속에서 낚시하세요."
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
 msgstr "같이 낚시하기"
+
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "낚시"
 
 msgid "Fishing lines"
 msgstr "낚싯줄"
@@ -3916,6 +3924,10 @@ msgstr "가’자’"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "뭐’가’무’나’보’자’"
 
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "생활"
+
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
 msgstr "라이프 앤 오아시스 리조트"
@@ -4249,6 +4261,7 @@ msgstr "나이가 섞임"
 msgid "Moacir"
 msgstr "모아시르"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "돈"
 
@@ -5481,6 +5494,10 @@ msgstr "푸레어 광산에서 온 리벳 박힌 강철판. 플랫랜드에서 �
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "미니게임 상자를 두른 리벳 강철. 푸레어 광산에서 왔어요."
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "여정"
+
 msgid "Road events: try them"
 msgstr "길 위의 사건: 해 보기"
 
@@ -5675,6 +5692,10 @@ msgstr "%s, 쉬는 날"
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr "%s, 다시 잘 때까지."
+
+#, c-format
+msgid "%s: %d of %d"
+msgstr "%s: %d / %d"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."

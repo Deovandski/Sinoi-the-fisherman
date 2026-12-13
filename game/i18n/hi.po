@@ -1463,6 +1463,10 @@ msgstr "लो: %s"
 msgid "Collect what's ready: %s"
 msgstr "जो आ गया है, वह लो: %s"
 
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "संग्रह"
+
 #, c-format
 msgid "Colour %d"
 msgstr "रंग %d"
@@ -2490,6 +2494,10 @@ msgstr "रील पर राकूजा जेल लगाकर बर्�
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
 msgstr "उनके साथ मछली पकड़ें"
+
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "मछली पकड़ना"
 
 msgid "Fishing lines"
 msgstr "मछली पकड़ने की डोरें"
@@ -3959,6 +3967,10 @@ msgstr "चलो’"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "दे’खें’क्या’फँस’ता’"
 
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "जीवन"
+
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
 msgstr "लाइफ़ 'न' ओएसिस रिज़ॉर्ट"
@@ -4294,6 +4306,7 @@ msgstr "मिली-जुली उम्र"
 msgid "Moacir"
 msgstr "मोआसीर"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "पैसे"
 
@@ -5529,6 +5542,10 @@ msgstr "फ़ुरेयर की खदानों से कीलें �
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "लड़ाई के डिब्बे के चारों ओर कीलें जड़ा इस्पात, फ़ुरेयर की खदानों से।"
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "सफ़र"
+
 msgid "Road events: try them"
 msgstr "रास्ते की घटनाएँ: आज़माएँ"
 
@@ -5723,6 +5740,10 @@ msgstr "%s, आराम का दिन"
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr "%s, जब तक वह फिर से न सोए।"
+
+#, c-format
+msgid "%s: %d of %d"
+msgstr "%s: %d / %d"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."

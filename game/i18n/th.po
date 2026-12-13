@@ -1458,6 +1458,10 @@ msgstr "รับ: %s"
 msgid "Collect what's ready: %s"
 msgstr "รับส่วนที่พร้อมแล้ว: %s"
 
+#. data/achievements.json: the collection group (a tab on the Achievements screen)
+msgid "Collection"
+msgstr "สะสม"
+
 #, c-format
 msgid "Colour %d"
 msgstr "สี %d"
@@ -2455,6 +2459,10 @@ msgstr "ตกปลาในหิมะโดยมีเจลราคูจ
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
 msgstr "ตกปลากับพวกเขา"
+
+#. data/achievements.json: the fishing group (a tab on the Achievements screen)
+msgid "Fishing"
+msgstr "ตกปลา"
 
 msgid "Fishing lines"
 msgstr "สายเบ็ด"
@@ -3916,6 +3924,10 @@ msgstr "ไป’กัน’"
 msgid "Le’s’se’wha’bi’es’"
 msgstr "ดู’ซิ’อะไร’กิน’"
 
+#. data/achievements.json: the life group (a tab on the Achievements screen)
+msgid "Life"
+msgstr "ชีวิต"
+
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
 msgstr "รีสอร์ตไลฟ์แอนด์โอเอซิส"
@@ -4249,6 +4261,7 @@ msgstr "อายุปนกัน"
 msgid "Moacir"
 msgstr "โมอาซีร์"
 
+#. data/achievements.json: the money group (a tab on the Achievements screen)
 msgid "Money"
 msgstr "เงิน"
 
@@ -5481,6 +5494,10 @@ msgstr "แผ่นเหล็กกล้าตอกหมุดจากเ
 msgid "Riveted steel round the fight box, from Fuhrair's mines."
 msgstr "เหล็กกล้าตอกหมุดรอบกล่องต่อสู้ จากเหมืองของฟูแรร์"
 
+#. data/achievements.json: the road group (a tab on the Achievements screen)
+msgid "Road"
+msgstr "การเดินทาง"
+
 msgid "Road events: try them"
 msgstr "เหตุการณ์ระหว่างทาง: ลองเล่น"
 
@@ -5675,6 +5692,10 @@ msgstr "%s วันหยุดพัก"
 #, c-format
 msgid "%s, until he sleeps again."
 msgstr "%s จนกว่าเขาจะนอนอีกครั้ง"
+
+#, c-format
+msgid "%s: %d of %d"
+msgstr "%s: %d จาก %d"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."
