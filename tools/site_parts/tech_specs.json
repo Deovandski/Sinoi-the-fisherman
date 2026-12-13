@@ -130,16 +130,16 @@
       {"kind": "store", "icon": "💾", "title": "save.json", "text": "on your device: private app storage on Android, the browser's storage on the web", "code": "user://save.json"},
       {"kind": "decision", "title": "Which version is it?", "branches": [
        {"label": "This one", "steps": [{"kind": "end", "title": "Carry on"}]},
-       {"label": "Older", "steps": [{"title": "A new game", "text": "until 1.0: the old save is kept as save.older.json, and the game says so"}]},
+       {"label": "Older", "steps": [{"title": "A new game", "text": "until the Official Alpha: the old save is kept as save.older.json, and the game says so"}]},
        {"label": "Damaged or newer", "steps": [{"kind": "warn", "title": "Put aside, not lost", "text": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game"}]}
       ]}
      ]
     }},
     {"p": "Saves are one JSON file on your device. Nothing is uploaded. <em>Export save</em> and <em>Import save</em> in Settings move it between phones and browsers, and an import that doesn't check out leaves your current save alone. The format is written down in <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/blob/main/docs/SAVE_FORMAT.md\">SAVE_FORMAT.md</a>."},
     {"why": [
-     ["No migrations until 1.0", "Deo, 2026-12-02: \"We can completely blow up the save mode and not have to worry about migrations and such until we hit V1 and launch.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so."],
+     ["No migrations until the Official Alpha", "Deo, 2026-12-12: \"Save system accross updates will only be supported when Alpha is released and all features are stabilized.\" Every change to the format bumps its version, and an older save starts a fresh game: the game keeps the old file and says so."],
      ["Written safely", "A phone can close the game halfway through a save. Each save is written to a file of its own first, and the one before it is kept as a backup, so the worst a closed game costs is the last save (issue #636). The catch log keeps the newest thousand catches whole and older ones as each day's totals, so a long game still saves quickly."],
-     ["Locked at 1.0", "From the launch on, the format only grows, and every change comes with a step that upgrades older saves."]
+     ["Carried over from the Official Alpha", "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves."]
     ]}
    ]
   },

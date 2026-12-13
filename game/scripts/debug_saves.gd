@@ -5,7 +5,7 @@ extends RefCounted
 ## and one with tons of debt, to load and play-test.
 ##
 ## They're built here from a fresh game rather than kept as files, so they
-## always match the current save format (it changes freely until 1.0) and
+## always match the current save format (it changes freely until the Official Alpha) and
 ## the current data (dates, loan rules). Loading one keeps the settings and
 ## the test screens' results, and first copies the player's own save to
 ## user://save.before_debug.json, once, so Restore brings it back.
