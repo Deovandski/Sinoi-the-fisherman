@@ -43,6 +43,7 @@ func _initialize() -> void:
 	_own_buttons()
 	_fixed_spot()
 	_mouse_buttons()
+	_mouse_venn()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -357,6 +358,23 @@ func _mouse_buttons() -> void:
 	right.pressed = false
 	stage._input(right)
 	_check(not stage._touches.has(FightStage.MOUSE_RIGHT), "mouse buttons: letting go lifts it")
+	_pad.use("pad")
+	stage.free()
+
+
+## Tap Tempo on a mouse draws L and R circles, not the drum (#682): the left
+## click lands in L (the centre), the right in R (the edge).
+func _mouse_venn() -> void:
+	_pad.use("mouse")
+	var stage := _stage("tap_tempo")
+	_run(stage, 0.05)
+	var m = stage.mode
+	_check(m.on_mouse, "Venn: the mode knows a mouse plays it")
+	var l: Vector2 = m.mouse_spots()[MOUSE_BUTTON_LEFT]
+	var r: Vector2 = m.mouse_spots()[MOUSE_BUTTON_RIGHT]
+	_check(l.distance_to(m.venn_left()) < m.venn_radius() and l.distance_to(m.venn_right()) > m.venn_radius(), "Venn: the left click lands in L, outside R")
+	_check(r.distance_to(m.venn_right()) < m.venn_radius() and r.distance_to(m.venn_left()) > m.venn_radius(), "Venn: the right click lands in R, outside L")
+	_check(m.region(l) == m.Kind.CENTER and m.region(r) == m.Kind.EDGE, "Venn: L plays the centre's notes, R the edge's")
 	_pad.use("pad")
 	stage.free()
 
