@@ -178,10 +178,17 @@
 .fc .fc__branch:only-child::before {
   display: none;
 }
-/* Inside a branch the boxes get narrow, so they get tighter too. */
+/* Inside a branch the boxes get narrow, so they get tighter too. A branch's chain never grows past its column (a long
+   word such as a file name would otherwise widen it into the next column, #792), and a word that still doesn't fit
+   breaks inside its box. */
+.fc .fc__branch > .fc__chain {
+  max-width: 100%;
+}
 .fc .fc__branch .fc__node {
   padding: 0.45rem 0.5rem;
   font-size: 0.92em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .fc .fc__branch .fc__node--start {
   border-radius: 1rem;
