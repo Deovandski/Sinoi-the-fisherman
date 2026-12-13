@@ -141,6 +141,12 @@ static func kingdom_color(id: String) -> Color:
 	return Color(hex) if hex != "" else Color(0, 0, 0, 0)
 
 
+## A village (places.json 'kind', issue #710): a market only, no embassy,
+## loan shark or tailor, and only the inns its lore names.
+static func is_village(id: String) -> bool:
+	return str(place(id).get("kind", "")) == "village"
+
+
 ## Places Sinoi never goes to or through: Hifuna, too dangerous (issue
 ## #131); Fuhrair and Old Fuhrair, too cold; Gandew and Sundeath, too hot
 ## (issue #200).

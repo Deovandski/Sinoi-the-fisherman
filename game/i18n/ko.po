@@ -1462,6 +1462,14 @@ msgstr "서툰"
 msgid "Coast"
 msgstr "해안"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "코코나 여관"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "코코나 섬"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "코코나 껍데기"
@@ -2802,6 +2810,10 @@ msgstr "가니라미 만"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "가니라미 만과 미드워터"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "가니라미 만, 가니라미의 물이 바다와 만나는 곳"
 
 msgid "Generous timing"
 msgstr "넉넉한 판정"
@@ -4272,6 +4284,10 @@ msgstr "이곳 상인들은 공짜 동승을 드물게 제안해요. 하트가 �
 msgid "Merchants here sometimes offer a free ride."
 msgstr "이곳 상인들은 가끔 공짜 동승을 제안해요."
 
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "미드리지"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds"
@@ -4955,6 +4971,10 @@ msgstr "아더사이드 해협"
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "아더사이드 해협과 알데메리 리치"
 
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "아더사이드 해협, 섬 앞바다"
+
 msgid "Ouch!"
 msgstr "아야!"
 
@@ -5567,6 +5587,7 @@ msgstr "강돌"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "강"
 
@@ -5897,6 +5918,10 @@ msgstr "샌들 랙 호스텔"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "모래 폭풍"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "샌드위치"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"

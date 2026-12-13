@@ -1462,6 +1462,14 @@ msgstr "笨手笨脚"
 msgid "Coast"
 msgstr "海岸"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "科科纳旅馆"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "科科纳岛"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "科科纳壳"
@@ -2802,6 +2810,10 @@ msgstr "加尼拉米湾"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "加尼拉米湾和米德沃特"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "加尼拉米湾，加尼拉米的水与大海交汇之处"
 
 msgid "Generous timing"
 msgstr "宽松判定"
@@ -4272,6 +4284,10 @@ msgstr "这里的商人很少提供免费搭车。心越多，机会越大。"
 msgid "Merchants here sometimes offer a free ride."
 msgstr "这里的商人有时会提供免费搭车。"
 
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "米德里奇"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds"
@@ -4955,6 +4971,10 @@ msgstr "阿泽赛德海峡"
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "阿泽赛德海峡和阿尔德梅里里奇"
 
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "奥瑟赛德海峡，在岛外"
+
 msgid "Ouch!"
 msgstr "哎哟！"
 
@@ -5567,6 +5587,7 @@ msgstr "河石"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "河流"
 
@@ -5897,6 +5918,10 @@ msgstr "桑德尔拉克旅舍"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "沙尘暴"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "桑德威奇"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"

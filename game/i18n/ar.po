@@ -1487,6 +1487,14 @@ msgstr "أخرق"
 msgid "Coast"
 msgstr "ساحل"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "نُزُل كوكونا"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "كوكونا آيلاند"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "قشرة كوكونا"
@@ -2982,6 +2990,10 @@ msgstr "خليج غانيرامي"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "خليج غانيرامي وميدووتر"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "غانيرامي باي، حيث تلتقي مياه غانيرامي بالمحيط"
 
 msgid "Generous timing"
 msgstr "توقيت متسامح"
@@ -4497,6 +4509,10 @@ msgstr "نادرًا ما يعرض التجار هنا توصيلًا مجاني
 msgid "Merchants here sometimes offer a free ride."
 msgstr "يعرض التجار هنا توصيلًا مجانيًا أحيانًا."
 
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "ميدريدج"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds"
@@ -5190,6 +5206,10 @@ msgstr "مضيق أذرسايد"
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "مضيق أذرسايد وألديميري ريتش"
 
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "مضيق أذرسايد، قبالة الجزيرة"
+
 msgid "Ouch!"
 msgstr "آخ!"
 
@@ -5807,6 +5827,7 @@ msgstr "حجر النهر"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "أنهار"
 
@@ -6137,6 +6158,10 @@ msgstr "بيت ضيافة صاندل راك"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "عاصفة رملية"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "ساندويتش"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"

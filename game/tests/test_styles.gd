@@ -145,7 +145,10 @@ func _test_save() -> void:
 ## where he can't go.
 func _test_town_shops_628() -> void:
 	for place in Merchants.places():
-		_check(Styles.has_shop(place), "%s has a tailor shop" % place)
+		if Travel.is_village(place):   # a village has no tailor (#710)
+			_check(not Styles.has_shop(place), "%s, a village, has no tailor" % place)
+		else:
+			_check(Styles.has_shop(place), "%s has a tailor shop" % place)
 	var flatland := Styles.sold_at("Flatland").map(func(s): return str(s.id))
 	_check(flatland.has("desert") and flatland.has("frost") and flatland.has("miners_steel"), "Flatland sells Gandew Desert, Fuhrair Frost and Miner's steel (%s)" % str(flatland))
 	for s in Styles.all():

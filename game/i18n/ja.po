@@ -1462,6 +1462,14 @@ msgstr "不器用"
 msgid "Coast"
 msgstr "海岸"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "ココナ・イン"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "ココナ島"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "ココナの殻"
@@ -2802,6 +2810,10 @@ msgstr "ガニラミ湾"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "ガニラミ湾とミッドウォーター"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "ガニラミ湾、ガニラミの水が海と出会うところ"
 
 msgid "Generous timing"
 msgstr "判定を甘く"
@@ -4272,6 +4284,10 @@ msgstr "ここの商人がただ乗りを誘うことはまれ。ハートが増
 msgid "Merchants here sometimes offer a free ride."
 msgstr "ここの商人はときどきただ乗りを誘ってくれる。"
 
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "ミッドリッジ"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds"
@@ -4955,6 +4971,10 @@ msgstr "アザーサイド海峡"
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "アザーサイド海峡とアルデメリ・リーチ"
 
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "アザーサイド海峡、島の沖"
+
 msgid "Ouch!"
 msgstr "痛っ！"
 
@@ -5567,6 +5587,7 @@ msgstr "川石"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "川"
 
@@ -5897,6 +5918,10 @@ msgstr "サンダル・ラック・ホステル"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "砂嵐"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "サンドイッチ"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"

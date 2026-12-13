@@ -1467,6 +1467,14 @@ msgstr "अनाड़ी"
 msgid "Coast"
 msgstr "तट"
 
+#. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
+msgid "Cocona Inn"
+msgstr "कोकोना इन"
+
+#. data/places.json: Cocona Island.name
+msgid "Cocona Island"
+msgstr "कोकोना आइलैंड"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "कोकोना खोल"
@@ -2838,6 +2846,10 @@ msgstr "गैनीरामी खाड़ी"
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
 msgstr "गैनीरामी खाड़ी और मिडवॉटर"
+
+#. data/places.json: Cocona Island.water
+msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
+msgstr "गैनीरामी बे, जहाँ गैनीरामी का पानी समुद्र से मिलता है"
 
 msgid "Generous timing"
 msgstr "उदार टाइमिंग"
@@ -4317,6 +4329,10 @@ msgstr "यहाँ के व्यापारी मुफ़्त सव�
 msgid "Merchants here sometimes offer a free ride."
 msgstr "यहाँ के व्यापारी कभी-कभी मुफ़्त सवारी देते हैं।"
 
+#. data/places.json: Midridge.name
+msgid "Midridge"
+msgstr "मिडरिज"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds"
@@ -5002,6 +5018,10 @@ msgstr "अदरसाइड जलडमरूमध्य"
 msgid "Otherside Strait and Aldemeri Reach"
 msgstr "अदरसाइड जलडमरूमध्य और अल्डेमेरी रीच"
 
+#. data/places.json: Sandwich.water
+msgid "Otherside Strait, off the island"
+msgstr "अदरसाइड जलडमरूमध्य, द्वीप के पास"
+
 msgid "Ouch!"
 msgstr "आह!"
 
@@ -5615,6 +5635,7 @@ msgstr "नदी का पत्थर"
 
 #. data/places.json: Old Fuhrair.water
 #. data/places.json: Freeish.water
+#. data/places.json: Midridge.water
 msgid "Rivers"
 msgstr "नदियाँ"
 
@@ -5945,6 +5966,10 @@ msgstr "सैंडल रैक हॉस्टल"
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
 msgstr "रेतीला तूफ़ान"
+
+#. data/places.json: Sandwich.name
+msgid "Sandwich"
+msgstr "सैंडविच"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
