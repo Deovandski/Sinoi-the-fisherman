@@ -1,204 +1,365 @@
 {
- "_about": "The loading screen (#32): the sprite and what its speech bubble says, written into every page by tools/sync_site.py (the 'loader' piece) and drawn as pixels there, so there's no image file. Same component as deovandski.com (Deovandski/Deovandski src/components/reusable/PixelLoader.astro, #337 there). Shapes on a 32x32 grid, later ones paint over earlier ones: ellipse {cx, cy, rx, ry}, rect {x, y, w, h}, poly {pts}, px {pts}, each with a colour c. The bubble text and label are page text, so the site's translations reach them.",
- "sprite": "Peeta, Deovandski's cat, as drawn for deovandski.com (Deovandski/Deovandski src/lib/pixelPets.ts)",
+ "_about": "The loading screen (#32): the sprite and what its speech bubble says, written into every page by tools/sync_site.py (the 'loader' piece) and drawn as pixels there, so there's no image file. Same component as deovandski.com (Deovandski/Deovandski src/components/reusable/PixelLoader.astro, #337 there). Shapes on a 32x32 grid; a shape with \"frame\" belongs to that frame only, and the frames take turns (pixel-loader.css), later ones paint over earlier ones: ellipse {cx, cy, rx, ry}, rect {x, y, w, h}, poly {pts}, px {pts}, each with a colour c. The bubble text and label are page text, so the site's translations reach them.",
+ "sprite": "Sinoi chewing his Steen (Deovandski, 2026-12-12: \"Flip to Sinoi chewing on a steam\"), drawn from the game's Sinoi: grey hair, eyes barely open, his blue overalls, a Steen stick with a green tip; two frames, jaw shut and jaw down",
  "text": "Please wait a sec",
  "label": "Loading",
  "outline": "#111111",
  "shapes": [
   {
-   "t": "rect",
-   "x": 23,
-   "y": 16,
-   "w": 2,
-   "h": 10,
-   "c": "#2b2b30",
-   "_": "tail"
-  },
-  {
-   "t": "rect",
-   "x": 24,
-   "y": 14,
-   "w": 2,
-   "h": 3,
-   "c": "#2b2b30"
-  },
-  {
    "t": "ellipse",
    "cx": 16,
-   "cy": 23,
-   "rx": 7,
-   "ry": 6,
-   "c": "#2b2b30",
-   "_": "body"
-  },
-  {
-   "t": "ellipse",
-   "cx": 16,
-   "cy": 23,
-   "rx": 3,
-   "ry": 4,
-   "c": "#f4f4f4",
-   "_": "white chest"
+   "cy": 29,
+   "rx": 11,
+   "ry": 5,
+   "c": "#124e89",
+   "_": "shoulders: his blue work shirt"
   },
   {
    "t": "rect",
-   "x": 11,
-   "y": 28,
-   "w": 3,
-   "h": 2,
-   "c": "#f4f4f4",
-   "_": "white paws"
-  },
-  {
-   "t": "rect",
-   "x": 18,
-   "y": 28,
-   "w": 3,
-   "h": 2,
-   "c": "#f4f4f4"
-  },
-  {
-   "t": "poly",
-   "pts": [
-    [
-     8,
-     11
-    ],
-    [
-     10,
-     4
-    ],
-    [
-     14,
-     9
-    ]
-   ],
-   "c": "#2b2b30",
-   "_": "ears"
-  },
-  {
-   "t": "poly",
-   "pts": [
-    [
-     18,
-     9
-    ],
-    [
-     22,
-     4
-    ],
-    [
-     24,
-     11
-    ]
-   ],
-   "c": "#2b2b30"
+   "x": 12,
+   "y": 25,
+   "w": 8,
+   "h": 7,
+   "c": "#0099db",
+   "_": "overalls' bib"
   },
   {
    "t": "px",
    "pts": [
     [
-     10,
-     7
+     13,
+     27
     ],
     [
-     10,
-     8
+     16,
+     27
     ],
     [
-     22,
-     7
+     18,
+     29
     ],
     [
-     22,
-     8
+     14,
+     30
+    ],
+    [
+     17,
+     30
     ]
    ],
-   "c": "#e88aa8",
-   "_": "inner ears"
+   "c": "#124e89",
+   "_": "the bib's check"
+  },
+  {
+   "t": "rect",
+   "x": 10,
+   "y": 24,
+   "w": 2,
+   "h": 8,
+   "c": "#0099db",
+   "_": "straps"
+  },
+  {
+   "t": "rect",
+   "x": 20,
+   "y": 24,
+   "w": 2,
+   "h": 8,
+   "c": "#0099db"
+  },
+  {
+   "t": "rect",
+   "x": 14,
+   "y": 20,
+   "w": 4,
+   "h": 5,
+   "c": "#c28569",
+   "_": "neck"
   },
   {
    "t": "ellipse",
    "cx": 16,
-   "cy": 14,
+   "cy": 13,
    "rx": 7,
-   "ry": 6,
-   "c": "#2b2b30",
+   "ry": 8,
+   "c": "#e8b796",
    "_": "head"
   },
   {
    "t": "ellipse",
    "cx": 16,
-   "cy": 17,
-   "rx": 3,
-   "ry": 2,
-   "c": "#f4f4f4",
-   "_": "white muzzle"
+   "cy": 6,
+   "rx": 7,
+   "ry": 3,
+   "c": "#c0cbdc",
+   "_": "grey hair"
+  },
+  {
+   "t": "rect",
+   "x": 9,
+   "y": 6,
+   "w": 2,
+   "h": 9,
+   "c": "#c0cbdc"
+  },
+  {
+   "t": "rect",
+   "x": 21,
+   "y": 6,
+   "w": 2,
+   "h": 8,
+   "c": "#c0cbdc"
   },
   {
    "t": "px",
    "pts": [
     [
-     16,
-     16
+     10,
+     8
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     20,
+     7
+    ],
+    [
+     21,
+     9
+    ],
+    [
+     9,
+     12
     ]
    ],
-   "c": "#e88aa8",
-   "_": "nose"
+   "c": "#8b9bb4",
+   "_": "hair's shade"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     9,
+     13
+    ],
+    [
+     9,
+     14
+    ]
+   ],
+   "c": "#c28569",
+   "_": "ear"
   },
   {
    "t": "rect",
-   "x": 12,
+   "x": 11,
+   "y": 10,
+   "w": 3,
+   "h": 1,
+   "c": "#8b9bb4",
+   "_": "brows"
+  },
+  {
+   "t": "rect",
+   "x": 18,
+   "y": 10,
+   "w": 3,
+   "h": 1,
+   "c": "#8b9bb4"
+  },
+  {
+   "t": "rect",
+   "x": 11,
+   "y": 12,
+   "w": 3,
+   "h": 1,
+   "c": "#c28569",
+   "_": "heavy lids: eyes barely open (Vol. 2)"
+  },
+  {
+   "t": "rect",
+   "x": 18,
+   "y": 12,
+   "w": 3,
+   "h": 1,
+   "c": "#c28569"
+  },
+  {
+   "t": "rect",
+   "x": 11,
    "y": 13,
-   "w": 2,
-   "h": 2,
-   "c": "#b6e04a",
-   "_": "green eyes"
+   "w": 3,
+   "h": 1,
+   "c": "#181425"
   },
   {
    "t": "rect",
    "x": 18,
    "y": 13,
-   "w": 2,
-   "h": 2,
-   "c": "#b6e04a"
+   "w": 3,
+   "h": 1,
+   "c": "#181425"
   },
   {
    "t": "px",
    "pts": [
     [
-     13,
-     13
-    ],
-    [
-     13,
+     15,
      14
     ],
     [
-     19,
-     13
+     15,
+     15
+    ],
+    [
+     16,
+     16
+    ]
+   ],
+   "c": "#c28569",
+   "_": "nose"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     12,
+     17
+    ],
+    [
+     13,
+     18
     ],
     [
      19,
+     18
+    ],
+    [
+     20,
+     17
+    ]
+   ],
+   "c": "#c28569",
+   "_": "stubble"
+  },
+  {
+   "t": "rect",
+   "x": 14,
+   "y": 18,
+   "w": 4,
+   "h": 1,
+   "c": "#181425",
+   "_": "frame a: mouth shut",
+   "frame": "a"
+  },
+  {
+   "t": "rect",
+   "x": 14,
+   "y": 19,
+   "w": 4,
+   "h": 1,
+   "c": "#181425",
+   "_": "frame b: jaw down, chewing",
+   "frame": "b"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     14,
+     18
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   "c": "#c28569",
+   "frame": "b"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     21,
+     17
+    ],
+    [
+     21,
+     18
+    ]
+   ],
+   "c": "#c28569",
+   "_": "cheek bulging",
+   "frame": "b"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     18,
+     18
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     21,
+     17
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     23,
+     16
+    ],
+    [
+     24,
+     15
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     26,
+     14
+    ],
+    [
+     27,
      14
     ]
    ],
-   "c": "#111111",
-   "_": "slit pupils"
+   "c": "#b86f50",
+   "_": "the Steen stick",
+   "frame": "a"
   },
   {
    "t": "px",
    "pts": [
     [
-     7,
-     17
+     19,
+     19
     ],
     [
-     8,
-     17
+     20,
+     18
     ],
     [
-     9,
+     21,
+     18
+    ],
+    [
+     22,
      17
     ],
     [
@@ -207,23 +368,144 @@
     ],
     [
      24,
-     17
+     16
     ],
     [
      25,
-     17
+     16
+    ]
+   ],
+   "c": "#733e39",
+   "frame": "a"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     28,
+     13
     ],
     [
-     8,
+     29,
+     12
+    ],
+    [
+     28,
+     12
+    ],
+    [
+     29,
+     13
+    ]
+   ],
+   "c": "#63c74d",
+   "_": "its green tip",
+   "frame": "a"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     18,
+     19
+    ],
+    [
+     19,
+     19
+    ],
+    [
+     20,
+     19
+    ],
+    [
+     21,
+     19
+    ],
+    [
+     22,
+     19
+    ],
+    [
+     23,
+     18
+    ],
+    [
+     24,
+     18
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     26,
+     18
+    ],
+    [
+     27,
+     18
+    ]
+   ],
+   "c": "#b86f50",
+   "frame": "b"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     19,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     23,
      19
     ],
     [
      24,
      19
+    ],
+    [
+     25,
+     19
     ]
    ],
-   "c": "#bdbdbd",
-   "_": "whiskers"
+   "c": "#733e39",
+   "frame": "b"
+  },
+  {
+   "t": "px",
+   "pts": [
+    [
+     28,
+     18
+    ],
+    [
+     29,
+     17
+    ],
+    [
+     28,
+     17
+    ],
+    [
+     29,
+     18
+    ]
+   ],
+   "c": "#63c74d",
+   "frame": "b"
   }
  ]
 }

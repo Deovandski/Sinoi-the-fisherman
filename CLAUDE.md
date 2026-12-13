@@ -173,7 +173,7 @@ The website's main menu follows the cross-site standard (Deovandski-repo-templat
 
 ## Loading screen
 
-Every website page opens behind a full-screen cover: a pixel-art sprite under a speech bubble (Peeta saying "Please wait a sec", as on deovandski.com). It lifts once the page has laid out and its fonts are in (at most 1.5 s for fonts, 8 s in all), at once on a Back-button return, and never shows without JavaScript. The game at `/play/` keeps Godot's own loading screen.
+Every website page opens behind a full-screen cover: a pixel-art sprite under a speech bubble (Sinoi chewing his Steen, two frames taking turns, saying "Please wait a sec"; Peeta until #704, as on deovandski.com). It lifts once the page has laid out and its fonts are in (at most 1.5 s for fonts, 8 s in all), at once on a Back-button return, and never shows without JavaScript. The game at `/play/` keeps Godot's own loading screen.
 - Where things live: the markup and its small lift script in `tools/site_parts/loader.html`, the sprite's shapes and the bubble's words in `tools/site_parts/loader.json`, the styles in `site/pixel-loader.css` (linked in each page's `<head>`), colours in `site/style.css`. `tools/pixel_sprite.py` draws the 32 x 32 shapes as an SVG when `python3 tools/sync_site.py` runs: no image file. Ported from Deovandski/Deovandski's `PixelLoader.astro` (#337 there).
 - To change the sprite or the words, edit `loader.json` and run `python3 tools/sync_site.py`. A new drawing comes from Deo's art or his say-so. New words are page text: translate them (see Translations).
 - A new page in `site/` gets it with the empty `<!-- one-source:loader -->` markers first in `<body>`, the `pixel-loader.css` link, and its path in `PAGES` of `tools/sync_site.py`.
