@@ -95,7 +95,7 @@ Deovandski on [#691](https://github.com/Deovandski/Sinoi-the-fisherman/issues/69
 - **Proof for a Hash bounty.** The three pieces are proof: any embassy pays 15 for one, two a day at each embassy (the embassy's Bounties, next to the cleanup bounty).
 - **The scientist** sits in Forway, a Luny look-alike (not Luny) in Forway's black, holding up a vial that glows green, then blue. Her tile is in Forway's pop-up beside the Embassy and the Tailor; she's closed on Forrday.
 - **Monthly requests:** three a month, the same in every game (seeded by the month and Forway). One is a pair of fish in season, one a Hash fish with its plain kind, one a pair of Hash finds. Sinoi brings all of one at once and she pays three times Forway's market for it (a find no market buys counts at its own worth), through Forway's and the sharks' cut like any sale, and he gets XP for each piece. A request done is done for the month.
-- **Left out for now:** a quality the request asks for (asked on #691, not answered yet).
+- **No quality asked for:** a request takes the fish at any quality (Deovandski, 2026-12-13: "No. Otherwise too specific.").
 - Rules: `Science` (`scripts/map/science.gd`), `data/scientist.json`, `ScientistPanel`; the finds in `junk.json` and `Junk`. Save version 61: `play.science`. Tests: `test_scientist.gd`.
 
 ### Crafting (built, [#351](https://github.com/Deovandski/Sinoi-the-fisherman/issues/351))
