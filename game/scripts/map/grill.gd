@@ -82,3 +82,12 @@ static func wake_fed(save: Dictionary, bars: int) -> void:
 	var play: Dictionary = save.play
 	var now := int(play.get("energy", 0))
 	play.energy = maxi(now, mini(now + bars, Skills.max_energy(save)))
+
+
+## The night card's Craft tile, where there's a fire (Deovandski, 2026-12-13,
+## #783: "One less clicking"): crafting before he sleeps, then the card asks
+## again. No price under it.
+static func craft_choice() -> Dictionary:
+	return {"id": "craft", "craft": true, "no_price": true, "icon": HudIcons.icon("craft"),
+		"caption": TranslationServer.translate("Craft"), "text": TranslationServer.translate("Craft by the fire"),
+		"about": TranslationServer.translate("Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps.")}

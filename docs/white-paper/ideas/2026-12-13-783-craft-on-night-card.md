@@ -1,0 +1,9 @@
+| Date | Idea | From | Status | Why | Where |
+|---|---|---|---|---|---|
+| 2026-12-13 | Crafting by a fire moves to a Craft tile on the Night falls card; the "By the fire" card keeps only grilling, and with nothing to grill it's skipped | Deovandski (#783) | Kept | Deo: "Remove the craft option under campfire and just have it on the Night Falls screen. One less clicking." | [Ch 10](../10-main-loop.md), `Grill.craft_choice()` |
+| 2026-12-13 | A campfire on every road on land; rough is no longer a road night | Deovandski (#783) | Kept | Deo: "Let's standardize campfire always available and remove Rough as option." | [Ch 09](../09-world-map.md), `RoadNights.options()` |
+| 2026-12-13 | No inn at a circle: the night picks itself (the best free one), like the bunk | Deovandski (#783) | Kept | Deo: "That way it's less clicking around on roads." | [Ch 09](../09-world-map.md), `RoadNights.has_inn()` |
+| 2026-12-13 | The journey screen's Craft button shows on land too | Claude (#783) | Kept | With most nights picking themselves, the Night falls card (and its Craft tile) rarely shows; the button keeps crafting on the road *(inferred)* | [Ch 10](../10-main-loop.md) |
+| 2026-12-13 | Half a bar of energy a circle of travel; his bars show on the journey screen | Deovandski (#783) | Kept | Deo: road inns "just drain money without giving a reason"; the road never spent energy, so the bed only mattered on the last night | [Ch 09](../09-world-map.md), `Travel.energy_per_circle()` |
+| 2026-12-13 | A bed that gives less than he has keeps his half-used bar | Claude (#783) | Kept | Otherwise every night handed back the half bar a circle took, and the road's energy cost would be nothing *(inferred)* | `Inn.sleep_as()` |
+| 2026-12-13 | A pearl road inn (50%) wakes him like a campfire (40%) at 8 bars: both round up to 4 | Claude (#783) | Open | **Why: ask Deo** whether pearl inns should give more (say 60%, 5 bars) | `data/inns.json` |

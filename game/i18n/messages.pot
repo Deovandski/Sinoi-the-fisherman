@@ -465,10 +465,6 @@ msgstr ""
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr ""
 
-#: scripts/journey_screen.gd
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr ""
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr ""
@@ -1930,19 +1926,24 @@ msgid "*crack*"
 msgstr ""
 
 #: scripts/journey_screen.gd
+#: scripts/map/grill.gd
 #: scripts/play_map.gd
 #: scripts/ui/craft_panel.gd
 #: scripts/ui/explainers.gd
 msgid "Craft"
 msgstr ""
 
+#: scripts/map/grill.gd
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr ""
+
+#: scripts/map/grill.gd
+msgid "Craft by the fire"
+msgstr ""
+
 #: scripts/ui/craft_panel.gd
 #, c-format
 msgid "Craft game: %s"
-msgstr ""
-
-#: scripts/journey_screen.gd
-msgid "Craft something"
 msgstr ""
 
 #. data/achievements.json: handmade.about
@@ -2232,6 +2233,11 @@ msgstr[1] ""
 #: scripts/achievements_screen.gd
 #, c-format
 msgid "%d of %d"
+msgstr ""
+
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "%d of %d bars."
 msgstr ""
 
 #: scripts/backpack/backpack_view.gd
@@ -2687,6 +2693,10 @@ msgstr ""
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr ""
 
+#: scripts/ui/explainers.gd
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr ""
+
 #: scripts/ui/craft_panel.gd
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr ""
@@ -2810,6 +2820,7 @@ msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
+#: scripts/ui/energy_bars.gd
 #: scripts/ui/explainers.gd
 msgid "Energy"
 msgstr ""

@@ -111,6 +111,7 @@ func _play() -> void:
 		var choices := []
 		for o in RoadNights.options(trip, 0, "merchants", SaveManager.data, "private"):
 			choices.append(JourneyScreen.night_choice(o, SaveManager.data))
+		choices.append(Grill.craft_choice())   # the fire's Craft tile (#783)
 		card.show_event({"title": tr("Night falls"), "text": tr("Where does Sinoi sleep tonight?")}, choices)
 		card.chosen.connect(func(choice: Dictionary):
 			card.queue_free()

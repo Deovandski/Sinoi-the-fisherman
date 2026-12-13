@@ -421,9 +421,6 @@ msgstr "जाल में एक बटुआ: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "एक फुर्तीली धारीदार छोटी मछली, जो दिनभर फँसती है और जल्दी थक जाती है।"
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "अलाव के पास एक शांत रात। कुछ बनाने का समय?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "हिफ़ूना के ज़हर से मुड़ी राकूजा बेल। सभी हैश पौधों की तरह किसी काम की नहीं: इसे सिर्फ़ वैज्ञानिक ख़रीदते हैं, अजूबे के तौर पर।"
@@ -1694,12 +1691,15 @@ msgstr "*चटाक*"
 msgid "Craft"
 msgstr "बनाओ"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "सोने से पहले अलाव के पास कुछ बनाएँ: हर बार बनाने में एक ऊर्जा बार और एक टाइमहंक लगता है। फिर चुनें कि वह कहाँ सोए।"
+
+msgid "Craft by the fire"
+msgstr "अलाव के पास बनाएँ"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "बनाने का खेल: %s"
-
-msgid "Craft something"
-msgstr "कुछ बनाओ"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."
@@ -1949,6 +1949,10 @@ msgstr[1] "रास्ते में %d रातें"
 #, c-format
 msgid "%d of %d"
 msgstr "%d / %d"
+
+#, c-format
+msgid "%d of %d bars."
+msgstr "%d बार, कुल %d में से।"
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2332,6 +2336,9 @@ msgstr "मेले के दौरान वहाँ के किनार�
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "हर घेरा रास्ते का एक दिन और एक रात है: अलाव के पास, रास्ते की सराय में या तारों के नीचे। राज्यों के बीच की मुख्य सड़कें सस्ती हैं और उन पर ज़्यादा सराय हैं। रास्ते में अच्छी-बुरी बातें होती हैं। ख़तरे की भनक पहले से चेताती है। मन बदले तो वापस मुड़ें; जल्दी से तेज़ चलते हैं।"
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "सड़क का हर घेरा आधा बार लेता है। वह कहाँ सोता है, इससे तय होता है कि जागने पर कितनी ऊर्जा होगी: बिस्तर जितना अच्छा, उतनी ज़्यादा।"
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "हर बार बनाने में एक ऊर्जा बार और एक टाइमहंक लगता है। नाकाम होने पर जो लगा था वह चला जाता है।"

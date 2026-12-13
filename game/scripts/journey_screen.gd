@@ -32,6 +32,7 @@ var _note: HBoxContainer
 var _hurry: Button
 var _turn: Button
 var _craft: Button
+var _energy: EnergyBars
 var _pts: PackedVector2Array = PackedVector2Array()   # the route, in map fractions
 var _lengths: PackedFloat32Array = PackedFloat32Array()
 var _stops: PackedFloat32Array = PackedFloat32Array()  # how far along each stop is: the start, every circle, the end
@@ -91,6 +92,13 @@ func _ready() -> void:
 	add_child(top)
 	_title = UiParts.line("", 9, Color("f3e3b3"))
 	top.add_child(_title)
+	# His energy bars (#783): a circle of travel takes half a bar, and the
+	# night's bed gives it back.
+	_energy = EnergyBars.new()
+	_energy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_energy.show_for(_save)
+	Explain.attach(_energy, func() -> Dictionary: return Explainers.road_energy(_save))
+	top.add_child(_energy)
 	top.add_child(Money.new(int(_save.get("pearls", 0)), 7, Color("ffd166")))
 	# The Journal from the road (issue #462): its Merchants map rings the
 	# circle he's at, and Back comes back here. Not while a card or a night is
@@ -136,8 +144,9 @@ func _ready() -> void:
 	_hurry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(_hurry)
 	Explain.attach(_hurry, func() -> Dictionary: return Explainers.road())
-	# On a boat he can craft on deck (issue #351; Deovandski: "or on boat
-	# travelling").
+	# He can craft on the road: on deck on a boat (issue #351; Deovandski: "or
+	# on boat travelling"), by the fire on land, now that every night on land
+	# has a campfire and nights without an inn pick themselves (#783).
 	_craft = FitButton.new(tr("Craft"), 8)
 	_craft.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_craft.pressed.connect(_open_craft)
@@ -269,12 +278,14 @@ func _place_traveller() -> void:
 
 func _refresh() -> void:
 	_show_stones()
+	if _energy != null:
+		_energy.show_for(_save)
 	var day := int(_save.play.get("day", 1))
 	var n := int(_trip.circles)
 	_title.text = (tr("Heading back to %s") if _back() else tr("On the road to %s")) % _name(_goal())
 	_status.text = (tr("Circle %d of %d · %s") % [clampi(_at, 1, n), n, VrakiDate.short(day)] if _at >= 1 else VrakiDate.short(day)) + " · " + Travel.way_name(_way(), _trip)
 	_turn.text = tr("Go on to %s") % _name(str(_trip.to)) if _back() else tr("Turn back")
-	_craft.visible = on_water()
+	_craft.visible = true
 
 
 func _process(delta: float) -> void:
@@ -304,6 +315,10 @@ func _reach_stop() -> void:
 	j.walked = int(j.get("walked", 0)) + 1
 	j.at = _at
 	_since_line += 1
+	# Each circle takes half a bar (#783; Deovandski: "spend half/bar energy
+	# with every travel circle"); the night's bed gives it back.
+	TimeKeeper.spend(_save, Travel.energy_per_circle())
+	_energy.show_for(_save)
 	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
@@ -363,29 +378,17 @@ func _night(i: int, extra: int, slow := 0) -> void:
 	var choices := []
 	for o in options:
 		choices.append(night_choice(o, _save))
+	# Crafting by a fire is a tile here, not a second card after the fire
+	# (Deovandski, 2026-12-13: "One less clicking"; issue #351).
+	if options.any(func(o): return Grill.is_fire(str(o.id))):
+		choices.append(Grill.craft_choice())
 	var ask := tr("Where does Sinoi sleep tonight?")
 	if slow > 0:
 		ask += " " + tr("On foot, he stays two nights here.")
 	card.show_event({"title": tr("Night falls"), "text": ask}, choices)
 	card.chosen.connect(func(choice: Dictionary):
 		card.queue_free()
-		if Grill.is_fire(str(choice.id)):   # grill or craft by the fire
-			_offer_grill(choice, i, extra, slow)
-		else:
-			_sleep(choice, i, extra, slow), CONNECT_ONE_SHOT)
-
-
-## By a fire, he may grill a small or medium fish for supper (issue #430):
-## Grill the Fish decides whether he eats it (more energy in the morning)
-## or burns it. He may craft there too (issue #351), and comes back to the
-## fire after. Not offered with Hurry on.
-func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
-	var card := RoadEventCard.new()
-	add_child(card)
-	grill_offer(card, _save)
-	card.chosen.connect(func(choice: Dictionary):
-		card.queue_free()
-		if choice.get("craft", false):
+		if choice.get("craft", false):   # craft, then pick the night again
 			var bench := CraftPanel.open(self, tr("By the fire."))
 			bench.closed.connect(func(outcome: String):
 				_refresh()
@@ -394,8 +397,27 @@ func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
 					SaveManager.save_local()
 					get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
 					return
-				_offer_grill(option, i, extra, slow))
+				_night(i, extra, slow))
 			return
+		if Grill.is_fire(str(choice.id)):   # a fish to grill by the fire
+			_offer_grill(choice, i, extra, slow)
+		else:
+			_sleep(choice, i, extra, slow), CONNECT_ONE_SHOT)
+
+
+## By a fire, he may grill a small or medium fish for supper (issue #430):
+## Grill the Fish decides whether he eats it (more energy in the morning)
+## or burns it. With no fish to grill he just sleeps: crafting is a tile on
+## the night's card now (#783). Not offered with Hurry on.
+func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
+	if Grill.choices(_save).is_empty():
+		_sleep(option, i, extra, slow)
+		return
+	var card := RoadEventCard.new()
+	add_child(card)
+	grill_offer(card, _save)
+	card.chosen.connect(func(choice: Dictionary):
+		card.queue_free()
 		if not choice.has("fish"):
 			_sleep(option, i, extra, slow)
 			return
@@ -403,18 +425,14 @@ func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
 
 
 ## The "By the fire" card: a fish to grill (its backpack item in "fish"),
-## crafting ("craft"; issue #351), or not tonight.
-## Also Debug › Road events'.
+## or not tonight. Also Debug › Road events'.
 static func grill_offer(card: RoadEventCard, save: Dictionary) -> void:
 	var choices := []
 	for c in Grill.choices(save):
 		var words := TranslationServer.translate("Grill a young %s") if c.young else TranslationServer.translate("Grill a %s")
 		choices.append({"text": words % TranslationServer.translate(str(c.name)), "fish": str(c.item)})
-	choices.append({"text": TranslationServer.translate("Craft something"), "craft": true})
 	choices.append({"text": TranslationServer.translate("Not tonight")})
 	var text := TranslationServer.translate("Grill a fish for supper? Cooked well, Sinoi wakes with more energy. Burnt, it's lost.")
-	if Grill.choices(save).is_empty():
-		text = TranslationServer.translate("A quiet night by the fire. Time to craft something?")
 	card.show_event({"title": TranslationServer.translate("By the fire"), "text": text}, choices)
 
 
@@ -518,6 +536,11 @@ static func _kind(id: String) -> String:
 
 
 func _auto_pick(options: Array) -> Dictionary:
+	# No road inn tonight: the best free night, picked for him (#783): the
+	# bunk, the merchants' campfire, his camp by the fire, or a campfire (on
+	# deck at sea).
+	if not RoadNights.has_inn(options):
+		return RoadNights.auto_night(options, _save)
 	if Travel.auto_nights(_way()):
 		var picked := RoadNights.auto_night(options, _save, _way())
 		if not picked.is_empty() or not _hurry.button_pressed:
@@ -530,7 +553,7 @@ func _auto_pick(options: Array) -> Dictionary:
 	var last := str(_save.play.journey.get("sleep", ""))
 	if last == "":
 		return {}
-	var order: Array = {"inn": ["inn", "tent", RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.DECK], "tent": ["tent", RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.DECK], RoadNights.CAMPFIRE: [RoadNights.CAMPFIRE, RoadNights.ROUGH, Inn.DECK]}.get(last, [RoadNights.ROUGH, Inn.DECK])
+	var order: Array = {"inn": ["inn", "tent", RoadNights.CAMPFIRE, Inn.DECK], "tent": ["tent", RoadNights.CAMPFIRE, Inn.DECK]}.get(last, [RoadNights.CAMPFIRE, Inn.DECK])
 	for want in order:
 		for o in options:
 			if _kind(str(o.id)) == want and int(o.price) <= int(_save.get("pearls", 0)):
@@ -546,9 +569,9 @@ func _sleep(option: Dictionary, i: int, extra: int, slow := 0, meal := 0) -> voi
 	j.camp = ""
 	var outcome := RoadNights.sleep(_save, id, int(option.price))
 	var where := id
-	if outcome == "poor":
-		outcome = RoadNights.sleep(_save, RoadNights.ROUGH, 0)
-		where = RoadNights.ROUGH
+	if outcome == "poor":   # can't pay the inn: the campfire, or the deck at sea (#783)
+		where = _rough_here(i)
+		outcome = RoadNights.sleep(_save, where, 0)
 	# Where he slept at this circle, for its stone on the map (issue #456).
 	if not j.has("slept"):
 		j.slept = {}
@@ -665,7 +688,7 @@ func _open_craft() -> void:
 		if c is RoadEventCard or c is LandGameRun:
 			return
 	_busy = true
-	var bench := CraftPanel.open(self, tr("On deck."))
+	var bench := CraftPanel.open(self, tr("On deck.") if on_water() else tr("By the fire."))
 	bench.closed.connect(func(outcome: String):
 		if outcome == "threat" or outcome == "lost":
 			_save.play.journey = {}
@@ -676,10 +699,11 @@ func _open_craft() -> void:
 		_refresh())
 
 
-## Rough on land, on deck at sea.
+## The free night where he is: a campfire on land (#783: rough is no longer
+## a road night), the deck at sea.
 func _rough_here(i: int) -> String:
 	var leg := RoadEvents.leg_at(_trip, i)
-	return Inn.DECK if not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to)) else RoadNights.ROUGH
+	return Inn.DECK if not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to)) else RoadNights.CAMPFIRE
 
 
 ## The travelling merchants are heading his way: the rest of the trip on

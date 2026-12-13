@@ -425,9 +425,6 @@ msgstr "صُرّة في الشبكة: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "سمكة صغيرة مخططة وسريعة، تعلق طوال النهار وتتعب بسرعة."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "ليلة هادئة بجانب النار. هل حان وقت صنع شيء؟"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "كرمة راكوجا لوّاها سمّ هيفونا. لا تصلح للاستعمال، مثل كل نباتات الهاش: لا يشتريها إلا العلماء، كتحفة غريبة."
@@ -1714,12 +1711,15 @@ msgstr "*طق*"
 msgid "Craft"
 msgstr "اصنع"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "اصنع شيئًا قبل النوم، بجانب النار: كل صنعة تأخذ شريط طاقة وتايم هانك واحدًا. ثم اختر أين ينام."
+
+msgid "Craft by the fire"
+msgstr "اصنع بجانب النار"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "لعبة الصنع: %s"
-
-msgid "Craft something"
-msgstr "اصنع شيئًا"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."
@@ -2049,6 +2049,10 @@ msgstr[5] "%d ليلة على الطريق"
 #, c-format
 msgid "%d of %d"
 msgstr "%d من %d"
+
+#, c-format
+msgid "%d of %d bars."
+msgstr "%d من %d أشرطة."
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2472,6 +2476,9 @@ msgstr "خلال المهرجان يكون هناك دائمًا وايت راو
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "كل دائرة يوم على الطريق وليلة: بجانب نار مخيّم، أو في نُزُل على الطريق، أو تحت النجوم. الطرق الرئيسية بين الممالك أرخص وفيها نُزُل أكثر. تحدث أشياء على الطريق، جيدة وسيئة. حاسة الخطر تنبّهك مسبقًا. ارجع إن غيّرت رأيك؛ «أسرِع» يمضي أسرع."
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "كل دائرة من الطريق تأخذ نصف شريط. مكان نومه يحدد كم يستيقظ به: كلما كان الفراش أفضل، زاد."
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "كل صنعة تأخذ شريط طاقة وتايم هانك واحدًا. وإن فشلت، ضاع ما دخل فيها."

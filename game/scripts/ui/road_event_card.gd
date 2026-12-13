@@ -103,7 +103,9 @@ func _tiles(choices: Array) -> GridContainer:
 	for choice in choices:
 		var price := int(choice.get("price", 0))
 		var under: Control
-		if price > 0:
+		if choice.get("no_price", false):   # not a night: Craft by the fire (#783)
+			under = null
+		elif price > 0:
 			under = Money.text("%s", [price], 6, Color("eef6fa"), false)
 		else:
 			var free := UiParts.line(tr("Free"), 6, Color("63c74d"))

@@ -421,9 +421,6 @@ msgstr "Una bolsa en la red: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Un pececillo rayado y rápido que pica todo el día y se cansa pronto."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "Una noche tranquila junto al fuego. ¿Hora de fabricar algo?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Una liana de Rakuja retorcida por el veneno de Hifuna. Inservible como toda la flora Hash: solo la compran los científicos, como curiosidad."
@@ -1694,12 +1691,15 @@ msgstr "*crac*"
 msgid "Craft"
 msgstr "Fabricar"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "Fabrica antes de dormir, junto al fuego: cada fabricación cuesta una barra de energía y un timehunk. Luego elige dónde duerme."
+
+msgid "Craft by the fire"
+msgstr "Fabricar junto al fuego"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "Minijuego: %s"
-
-msgid "Craft something"
-msgstr "Fabricar algo"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."
@@ -1949,6 +1949,10 @@ msgstr[1] "%d noches en el camino"
 #, c-format
 msgid "%d of %d"
 msgstr "%d de %d"
+
+#, c-format
+msgid "%d of %d bars."
+msgstr "%d de %d barras."
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2332,6 +2336,9 @@ msgstr "Durante el festival siempre hay un White Roundie en esa orilla, come má
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "Cada círculo es un día de camino y una noche: junto a una hoguera, en una posada del camino o bajo las estrellas. Los caminos principales entre los reinos son más baratos y tienen más posadas. En el camino pasan cosas, buenas y malas. El sentido del peligro te avisa antes. Da la vuelta si cambias de idea; Darse prisa va más rápido."
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "Cada círculo del camino gasta media barra. Dónde duerme decide con cuánto despierta: cuanto mejor la cama, más."
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "Cada fabricación cuesta una barra de energía y un timehunk. Si sale mal, se pierde lo que se usó."

@@ -163,6 +163,14 @@ static func off_limits_why(id: String) -> String:
 	return str((all as Dictionary).get(id, ""))
 
 
+## Energy bars a circle of travel takes (places.json travel.energy_per_circle;
+## Deovandski, 2026-12-13, #783: "spend half/bar energy with every travel
+## circle"), so where he sleeps on the road matters.
+static func energy_per_circle() -> float:
+	_load()
+	return float(_travel.get("energy_per_circle", 0.5))
+
+
 ## A road Sinoi never takes (places.json travel.closed_roads; Deovandski,
 ## 2026-12-13): its "why" ("sinoi": Sinoi himself does not travel there), or
 ## "" if it's open. The desert between Sundeath and Flatland, and the Bahyum

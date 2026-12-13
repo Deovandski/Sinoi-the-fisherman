@@ -421,9 +421,6 @@ msgstr "Ein Geldbeutel im Netz: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Ein flinker kleiner Streifenfisch, der den ganzen Tag beißt und schnell müde wird."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "Eine ruhige Nacht am Feuer. Zeit, etwas zu basteln?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Eine Rakuja-Ranke, von Hifunas Gift verkrümmt. Unbrauchbar wie alle Hash-Pflanzen: Nur Wissenschaftler kaufen sie, als Kuriosität."
@@ -1694,12 +1691,15 @@ msgstr "*knack*"
 msgid "Craft"
 msgstr "Basteln"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "Bastle vor dem Schlafen am Feuer: Jedes Basteln kostet einen Energiebalken und einen Timehunk. Dann such aus, wo er schläft."
+
+msgid "Craft by the fire"
+msgstr "Am Feuer basteln"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "Bastelspiel: %s"
-
-msgid "Craft something"
-msgstr "Etwas basteln"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."
@@ -1949,6 +1949,10 @@ msgstr[1] "%d Nächte unterwegs"
 #, c-format
 msgid "%d of %d"
 msgstr "%d von %d"
+
+#, c-format
+msgid "%d of %d bars."
+msgstr "%d von %d Balken."
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2332,6 +2336,9 @@ msgstr "Während des Festes liegt dort immer ein White Roundie am Ufer, frisst m
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "Jeder Kreis ist ein Tag unterwegs und eine Nacht: an einem Lagerfeuer, in einem Gasthaus an der Straße oder unter den Sternen. Hauptstraßen zwischen den Königreichen sind billiger und haben mehr Gasthäuser. Unterwegs passiert einiges, Gutes und Schlechtes. Der Gefahrensinn warnt dich vorher. Kehr um, wenn du es dir anders überlegst; Beeilen geht schneller."
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "Jeder Kreis der Straße kostet einen halben Balken. Wo er schläft, bestimmt, mit wie viel er aufwacht: je besser das Bett, desto mehr."
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "Jedes Basteln kostet einen Energiebalken und einen Timehunk. Misslingt es, ist alles weg, was hineinging."

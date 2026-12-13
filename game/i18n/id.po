@@ -420,9 +420,6 @@ msgstr "Sebuah dompet di jala: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Ikan kecil bergaris yang gesit, menyambar sepanjang hari dan cepat lelah."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "Malam yang tenang di dekat api. Saatnya membuat sesuatu?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Sulur Rakuja yang bengkok oleh racun Hifuna. Tidak bisa dipakai, seperti semua flora Hash: hanya ilmuwan yang membelinya, sebagai barang aneh."
@@ -1689,12 +1686,15 @@ msgstr "*krek*"
 msgid "Craft"
 msgstr "Buat"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "Buat sesuatu sebelum tidur, di dekat api unggun: tiap buatan memakai satu bar energi dan satu timehunk. Lalu pilih tempat ia tidur."
+
+msgid "Craft by the fire"
+msgstr "Buat di dekat api"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "Permainan membuat: %s"
-
-msgid "Craft something"
-msgstr "Buat sesuatu"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."
@@ -1924,6 +1924,10 @@ msgstr[0] "%d malam di jalan"
 #, c-format
 msgid "%d of %d"
 msgstr "%d dari %d"
+
+#, c-format
+msgid "%d of %d bars."
+msgstr "%d dari %d bar."
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2297,6 +2301,9 @@ msgstr "Selama festival selalu ada White Roundie di pantai sana, dia makan lebih
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "Setiap lingkaran adalah sehari di jalan dan semalam: di dekat api unggun, di penginapan pinggir jalan, atau di bawah bintang. Jalan utama antarkerajaan lebih murah dan punya lebih banyak penginapan. Banyak hal terjadi di jalan, baik dan buruk. Indra bahaya memperingatkanmu lebih dulu. Putar balik kalau berubah pikiran; Bergegas lebih cepat."
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "Tiap lingkaran jalan memakai setengah bar. Tempat ia tidur menentukan berapa banyak saat bangun: makin baik tempat tidurnya, makin banyak."
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "Tiap kali membuat sesuatu butuh satu bar energi dan satu timehunk. Kalau gagal, bahan yang dipakai hilang."

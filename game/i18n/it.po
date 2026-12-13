@@ -421,9 +421,6 @@ msgstr "Una borsa nella rete: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Un pesciolino a strisce, svelto, che abbocca tutto il giorno e si stanca presto."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "Una notte tranquilla accanto al fuoco. È ora di costruire qualcosa?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Un tralcio di Rakuja contorto dal veleno di Hifuna. Inservibile come tutta la flora Hash: lo comprano solo gli scienziati, come curiosità."
@@ -1694,12 +1691,15 @@ msgstr "*crac*"
 msgid "Craft"
 msgstr "Costruisci"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "Crea prima di dormire, accanto al fuoco: ogni creazione costa una barra di energia e un timehunk. Poi scegli dove dorme."
+
+msgid "Craft by the fire"
+msgstr "Crea accanto al fuoco"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "Minigioco: %s"
-
-msgid "Craft something"
-msgstr "Costruisci qualcosa"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."
@@ -1949,6 +1949,10 @@ msgstr[1] "%d notti in viaggio"
 #, c-format
 msgid "%d of %d"
 msgstr "%d di %d"
+
+#, c-format
+msgid "%d of %d bars."
+msgstr "%d barre su %d."
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2332,6 +2336,9 @@ msgstr "Durante la festa c'è sempre un White Roundie su quella riva: mangia pi�
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "Ogni cerchio è un giorno di viaggio e una notte: accanto a un falò, in una locanda sulla strada o sotto le stelle. Le strade principali tra i regni costano meno e hanno più locande. In viaggio succedono cose, belle e brutte. Il senso del pericolo ti avvisa prima. Torna indietro se cambi idea; Sbrigati va più veloce."
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "Ogni cerchio della strada costa mezza barra. Dove dorme decide con quanto si sveglia: più è buono il letto, più ne ha."
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "Ogni lavoro costa una barra di energia e un timehunk. Se va male, si perde quello che ci è andato."

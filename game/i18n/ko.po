@@ -420,9 +420,6 @@ msgstr "그물에 지갑이: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "하루 종일 물고 금방 지치는, 재빠른 줄무늬 작은 물고기."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "모닥불 곁의 조용한 밤. 뭔가 만들어 볼까요?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "히푸나의 독에 뒤틀린 라쿠자 덩굴. 모든 해시 식물처럼 쓸 수 없다. 학자만 사 간다, 신기한 물건으로."
@@ -1689,12 +1686,15 @@ msgstr "*뚝*"
 msgid "Craft"
 msgstr "만들기"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "자기 전에 모닥불 곁에서 만들어요. 만들 때마다 기력 1칸과 타임헝크 하나가 들어요. 그다음 잘 곳을 골라요."
+
+msgid "Craft by the fire"
+msgstr "모닥불 곁에서 만들기"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "만들기 게임: %s"
-
-msgid "Craft something"
-msgstr "뭔가 만들기"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."
@@ -1924,6 +1924,10 @@ msgstr[0] "길 위에서 %d박"
 #, c-format
 msgid "%d of %d"
 msgstr "%d / %d"
+
+#, c-format
+msgid "%d of %d bars."
+msgstr "%d / %d칸."
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2297,6 +2301,9 @@ msgstr "축제 동안 그곳 물가에는 늘 화이트 라운디가 있고, 물
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "원 하나는 길 위의 하루와 하룻밤이에요: 모닥불 옆, 길가 여관, 또는 별 아래에서. 왕국 사이의 큰길은 더 싸고 여관도 많아요. 길에서는 좋은 일도 나쁜 일도 생겨요. 위험 감지가 미리 알려 줘요. 마음이 바뀌면 되돌아가요. 서두르기로 더 빨리 가요."
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "길의 원 하나마다 기력 반 칸이 들어요. 어디서 자느냐에 따라 일어날 때의 기력이 달라요. 잠자리가 좋을수록 많아요."
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "만들 때마다 기력 1칸과 타임헝크 하나가 들어요. 실패하면 들어간 재료는 사라져요."

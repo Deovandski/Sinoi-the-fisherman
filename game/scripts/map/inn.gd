@@ -157,12 +157,18 @@ static func sleep_as(save: Dictionary, id: String, cost: int) -> String:
 			return "poor"
 		save.pearls = int(save.pearls) - cost
 	var before := int(save.play.get("energy", 0))
+	var used_before := float(save.play.get("bar_used", 0.0))
 	var outcome := Trip.sleep(save)
 	var as_tier := merchants_tier() if id == MERCHANTS else id
 	save.play.buff = as_tier if not tier(as_tier).get("buff", {}).is_empty() else ""
 	if not bool(save.play.get("game_over", false)):
 		# A bad night's sleep for want of Steen (issue #435).
 		save.play.energy = Steen.rested(save, wake_energy(id, Skills.max_energy(save), before))
+		# A bed that gives less than he had keeps the bar he's part way through
+		# as it was: otherwise every night would hand back the half bar a
+		# circle of travel took, and the road's beds wouldn't matter (#783).
+		if wake_energy(id, Skills.max_energy(save), 0) < before and int(save.play.energy) == before:
+			save.play.bar_used = used_before
 	if id == "sapphire":
 		Achievements.count(save, "sapphire_inn")
 	elif id == ROUGH or id == CAMPFIRE or id == DECK or id.begins_with(CAMP):

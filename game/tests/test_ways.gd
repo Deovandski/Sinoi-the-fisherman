@@ -21,6 +21,8 @@ func _init() -> void:
 	_test_campfire_offer()
 	_test_reel()
 	_test_closed_roads()
+	_test_nights_without_inn()
+	_test_road_energy()
 	_test_auto_nights_624()
 	_test_auto_nights_630()
 	if _failures == 0:
@@ -276,6 +278,68 @@ func _test_closed_roads() -> void:
 		by_waterfall = by_waterfall or str(leg.to) == "Waterfall"
 	_check(by_waterfall, "Forway to Tolerideme goes by Waterfall")
 	_check(not Merchants.destinations("Sundeath").has("Flatland") and not Merchants.destinations("Flatland").has("Sundeath"), "no merchant ride across the desert")
+
+
+## No inn tonight: the night picks itself (Deovandski, 2026-12-13, #783: "If
+## there is no inn on a given circle, it auto selected campfire and moves
+## on"); with an inn the card asks.
+func _test_nights_without_inn() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var trip := Travel.find("Freeish", "Blood")
+	var asked := 0
+	var auto := 0
+	for i in int(trip.circles):
+		var opts := RoadNights.options(trip, i, "", save, "walk")
+		_check(opts.any(func(o): return str(o.id) == RoadNights.CAMPFIRE), "circle %d: a campfire" % i)
+		_check(not opts.any(func(o): return str(o.id) == RoadNights.ROUGH), "circle %d: no rough" % i)
+		if RoadNights.has_inn(opts):
+			asked += 1
+		else:
+			auto += 1
+			_check(str(RoadNights.auto_night(opts, save).get("id", "")) == RoadNights.CAMPFIRE, "circle %d, no inn: the campfire, picked for him" % i)
+	_check(auto > 0, "a road off the main ones has nights with no inn (%d asked, %d picked)" % [asked, auto])
+	# At sea, the deck alone: no inn, so it picks itself too (Deovandski,
+	# 2026-12-13: "if the only option is Deck when travelling, then it auto
+	# travels").
+	var sea := {}
+	for r in Travel.routes():
+		if Travel.is_water(str(r.from), str(r.to)):
+			sea = Travel.find(str(r.from), str(r.to))
+			break
+	_check(not sea.is_empty(), "a sea lane to test")
+	var at_sea := RoadNights.options(sea, 0, "", save, "shared")
+	_check(at_sea.size() == 1 and str(at_sea[0].id) == Inn.DECK and not RoadNights.has_inn(at_sea), "out at sea: the deck alone, no inn")
+	_check(str(RoadNights.auto_night(at_sea, save).get("id", "")) == Inn.DECK, "so the deck is picked for him and the boat sails on")
+	save.pearls = 1000
+	Gear.buy(save, "camp_oiled_tent")
+	var own := RoadNights.auto_night(RoadNights.options(trip, 1, "", save, "walk"), save)
+	_check(str(own.id).begins_with(Inn.CAMP) and str(own.id).ends_with(Inn.FIRE), "with his own camp, it's pitched by the fire (%s)" % own.id)
+
+
+## A circle of travel takes half a bar, and the night's bed decides what he
+## wakes with: a bed that gives less keeps the bar he's part way through
+## (Deovandski, 2026-12-13, #783: "spend half/bar energy with every travel circle").
+func _test_road_energy() -> void:
+	_check(is_equal_approx(Travel.energy_per_circle(), 0.5), "half a bar a circle")
+	var save: Dictionary = SaveManagerScript.default_data()
+	var full := Skills.max_energy(save)
+	save.play.energy = full
+	save.play.bar_used = 0.0
+	TimeKeeper.spend(save, 0.5)
+	_check(int(save.play.energy) == full and is_equal_approx(TimeKeeper.bar_left(save), 0.5), "one circle: half the bar in use")
+	TimeKeeper.spend(save, 0.5)
+	_check(int(save.play.energy) == full - 1 and is_equal_approx(TimeKeeper.bar_left(save), 1.0), "two circles: a whole bar")
+	TimeKeeper.spend(save, 0.5)
+	RoadNights.sleep(save, RoadNights.CAMPFIRE, 0)
+	_check(int(save.play.energy) == full - 1 and is_equal_approx(TimeKeeper.bar_left(save), 0.5), "a campfire gives less than he had: the half bar stays used")
+	save.pearls = 1000
+	RoadNights.sleep(save, "amethyst", 0)
+	_check(int(save.play.energy) > full - 1 and is_equal_approx(TimeKeeper.bar_left(save), 1.0), "a good road inn fills him up with a fresh bar")
+	save.play.energy = 1
+	save.play.bar_used = 0.0
+	for c in 4:
+		TimeKeeper.spend(save, 0.5)
+	_check(int(save.play.energy) == 0, "never below empty")
 
 
 func _check(ok: bool, what: String) -> void:

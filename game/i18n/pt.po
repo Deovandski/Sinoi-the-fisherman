@@ -421,9 +421,6 @@ msgstr "Uma bolsa na rede: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Um peixinho listrado e rápido que morde o dia todo e cansa logo."
 
-msgid "A quiet night by the fire. Time to craft something?"
-msgstr "Uma noite tranquila junto à fogueira. Hora de fazer alguma coisa?"
-
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Um cipó de Rakuja deformado pelo veneno de Hifuna. Imprestável como toda flora Hash: só cientistas compram, como curiosidade."
@@ -1694,12 +1691,15 @@ msgstr "*crac*"
 msgid "Craft"
 msgstr "Criar"
 
+msgid "Craft before he sleeps, by the fire: each craft takes an energy bar and a timehunk. Then pick where he sleeps."
+msgstr "Crie antes de dormir, junto à fogueira: cada criação gasta uma barra de energia e um timehunk. Depois escolha onde ele dorme."
+
+msgid "Craft by the fire"
+msgstr "Criar junto à fogueira"
+
 #, c-format
 msgid "Craft game: %s"
 msgstr "Minijogo: %s"
-
-msgid "Craft something"
-msgstr "Criar algo"
 
 #. data/achievements.json: handmade.about
 msgid "Craft something."
@@ -1949,6 +1949,10 @@ msgstr[1] "%d noites na estrada"
 #, c-format
 msgid "%d of %d"
 msgstr "%d de %d"
+
+#, c-format
+msgid "%d of %d bars."
+msgstr "%d de %d barras."
 
 #, c-format
 msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
@@ -2332,6 +2336,9 @@ msgstr "Durante o festival há sempre um White Roundie na praia de lá, ele come
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
 msgstr "Cada círculo é um dia na estrada e uma noite: perto de uma fogueira, numa pousada da estrada ou sob as estrelas. As estradas principais entre os reinos são mais baratas e têm mais pousadas. Coisas acontecem na estrada, boas e ruins. O sentido de perigo te avisa antes. Volte se mudar de ideia; Apressar vai mais rápido."
+
+msgid "Each circle of the road takes half a bar. Where he sleeps sets how much he wakes with: the better the bed, the more."
+msgstr "Cada círculo da estrada gasta meia barra. Onde ele dorme decide com quanto acorda: quanto melhor a cama, mais."
 
 msgid "Each craft takes an energy bar and a timehunk. A failed craft loses what went into it."
 msgstr "Cada criação gasta uma barra de energia e um timehunk. Se falhar, perde-se o que foi usado."

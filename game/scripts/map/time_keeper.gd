@@ -175,6 +175,23 @@ static func play(save: Dictionary, seconds: float, rate := 1.0) -> Dictionary:
 	return moved
 
 
+## Spends `bars` of energy (a fraction is part of the bar in use), with no
+## clock moving: a circle of travel (Travel.energy_per_circle, #783). Never
+## below 0. Returns the whole bars used up.
+static func spend(save: Dictionary, bars: float) -> int:
+	var play: Dictionary = save.play
+	var used := float(play.get("bar_used", 0.0)) + maxf(bars, 0.0) * timehunk_seconds()
+	var gone := 0
+	while used >= timehunk_seconds() - 0.001 and int(play.get("energy", 0)) > 0:
+		used = maxf(used - timehunk_seconds(), 0.0)
+		play.energy = int(play.energy) - 1
+		gone += 1
+	if int(play.get("energy", 0)) <= 0:
+		used = 0.0
+	play.bar_used = used
+	return gone
+
+
 ## Moves the clock on `minutes`, with no energy spent. A sunrise starts a new
 ## day he's awake for (Trip.dawn). Returns {"turned", "outcome"}.
 static func advance(save: Dictionary, minutes: float) -> Dictionary:
