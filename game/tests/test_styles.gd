@@ -209,7 +209,7 @@ func _test_home_layers_702() -> void:
 		_check(s != null and s.has_tag("sleep") and s.size == Vector2(240, 440), "%s lies on the sky's canvas" % sheet)
 	_check(Sheet.open(MenuScene.LAYERS + "menu_sinoi").slice("zzz", 0).x >= 0.0, "Sinoi's layer marks his snore")
 	# Things in the water (#703): 1 in 39 every 9 s, then one of the list.
-	_check(MenuScene.odds() == 39 and is_equal_approx(MenuScene.every(), 9.0), "1 in 39 every 9 seconds")
+	_check(MenuScene.odds() == 39 and is_equal_approx(MenuScene.every(), 3.0), "1 in 39 every 3 seconds (#787)")
 	var events: Array = MenuScene.events_data().get("events", [])
 	_check(events.size() >= 8 and str(events[0].id) == "king", "the King and the other seven are on the list")
 	for e in events:

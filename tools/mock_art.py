@@ -1478,7 +1478,7 @@ def build_menu_scene():
     build_menu_events()
     king = [menu_king_frame(k) for k in range(13)]
     write_sheet(os.path.join(OUT, "menu", "menu_king.png"), [("peek", king, [180] * len(king))], None,
-                {"anchor": {"about": "The True Sanbi King's shadow peeking far out at sea, on the sky's canvas: the game plays it once in a while (1 in 39 every 9 s)."}})
+                {"anchor": {"about": "The True Sanbi King's shadow peeking far out at sea, on the sky's canvas: the game plays it once in a while (1 in 39 every 3 s)."}})
     return out
 
 # --- Dev Mode's pier (#622) -------------------------------------------------------------------
