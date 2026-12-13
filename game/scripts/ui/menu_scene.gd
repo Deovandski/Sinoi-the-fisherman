@@ -174,7 +174,7 @@ func _process(delta: float) -> void:
 			_event_t += delta
 			if _event_t >= (_event.sheet as Sheet).length(str(_event.tag)):
 				_event = {}
-		else:
+		else:   # no roll while one plays, however long it is (#787)
 			_roll += delta
 			if _roll >= every():
 				_roll -= every()
