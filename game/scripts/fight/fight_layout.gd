@@ -34,7 +34,7 @@ static func top_under(host: Control, rows: Array, top: float) -> float:
 
 
 ## Lays out `stage` and `scene` in `host` (`top` is where they start) and, if
-## given, keeps `sky` over the scene's column.
+## given, keeps `sky` (the weather) over the whole width.
 static func fit(host: Control, stage: FightStage, scene: FishingScene, top: float, sky: Control = null) -> float:
 	if stage == null or scene == null:
 		return 0.0
@@ -53,10 +53,11 @@ static func fit(host: Control, stage: FightStage, scene: FishingScene, top: floa
 		stage.set_anchor_and_offset(SIDE_LEFT, 0.0, 0.0)
 		stage.set_anchor_and_offset(SIDE_RIGHT, 1.0, 0.0)
 	if sky != null:
-		var off := size.x - left_w if wide else 0.0
-		var rtl := host.is_layout_rtl()
-		sky.offset_left = off if rtl else 0.0
-		sky.offset_right = 0.0 if rtl else -off
+		# The whole width: the scenery runs behind the box and the watch too, so
+		# weather kept to the scene's column showed as a strip on the left
+		# (#779). The box and the watch are drawn over it.
+		sky.offset_left = 0.0
+		sky.offset_right = 0.0
 	stage.beside = wide
 	# Never nearer the edge than in portrait (stand_x 36), so the energy bar
 	# drawn 30 px left of his feet stays on screen in a narrow column (#672).
