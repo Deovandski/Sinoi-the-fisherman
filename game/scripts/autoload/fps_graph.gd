@@ -52,6 +52,8 @@ var _settle := 0
 var _tail: Node                  # runs last each frame: where the game's work ends
 var _game_from := 0
 var _game_to := 0
+## How see-through the graph is: half.
+const OPACITY := 0.5
 var _worst := 0.0
 var _hitches := 0
 var _fighting := false
@@ -66,6 +68,10 @@ func _ready() -> void:
 	_graph = Control.new()
 	_graph.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_graph.visible = false
+	# Half see-through, so it never hides the game under it (Deovandski,
+	# 2026-12-12: "make the performance widget that shows FPS at 50%
+	# transparency").
+	_graph.modulate = Color(1, 1, 1, OPACITY)
 	_graph.draw.connect(_draw_graph)
 	_layer.add_child(_graph)
 	# First and last of every node's _process, to time the game's own work.

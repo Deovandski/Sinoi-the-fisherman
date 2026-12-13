@@ -12,9 +12,12 @@ extends Control
 ## rod also map into the current best rod the player has bought"): the hull
 ## (menu/menu_boat) takes the tailor's boat paint, the rod (menu/menu_rod)
 ## shows the one he carries (tag <weight>_<ball>), and Sinoi (menu/menu_sinoi)
-## carries the "zzz" slice. Far out at sea the True Sanbi King's shadow
-## (menu/menu_king, tag "peek") rises now and then: 1 time in 39, rolled every
-## 9 seconds ("once in a while (1/39 change every 9 seconds)").
+## carries the "zzz" slice. Now and then something pops up in the water
+## (game/data/menu_events.json): every 9 seconds a roll of 1 in 39, then one
+## of the list, each as likely (Deovandski on #703: "Have something appear at
+## 1/39 chance in the background every 9 seconds, and then one of those will
+## happen with equal probability. Keep a list in case we add more random
+## events"): the True Sanbi King's shadow, a Winga, a leaping Sanbi...
 ##
 ##   add_child(MenuScene.new())   # full screen, behind the buttons
 
@@ -51,8 +54,7 @@ var sheet_path := SHEET
 var tag := "sleep"
 
 const LAYERS := "res://assets/placeholder/menu/"
-const KING_EVERY := 9.0     # seconds between rolls
-const KING_ODDS := 39       # 1 in this many
+const EVENTS := "res://data/menu_events.json"
 ## Whether the boat, Sinoi and his rod are drawn over the sky (not on Dev
 ## Mode's pier).
 var boat := true
@@ -61,9 +63,10 @@ var _hull_tex: Texture2D
 var _sinoi: Sheet
 var _rod: Sheet
 var _rod_tag := ""
-var _king: Sheet
-var _king_t := -1.0         # seconds into the King's peek (-1: not peeking)
-var _king_roll := 0.0
+var _event: Dictionary = {}   # the one playing: {"id", "sheet": Sheet, "tag"}
+var _event_t := 0.0
+var _roll := 0.0
+static var _events_data: Dictionary = {}
 
 
 func _ready() -> void:
@@ -80,7 +83,6 @@ func _ready() -> void:
 		_hull = Sheet.open(LAYERS + "menu_boat")
 		_sinoi = Sheet.open(LAYERS + "menu_sinoi")
 		_rod = Sheet.open(LAYERS + "menu_rod")
-		_king = Sheet.open(LAYERS + "menu_king")
 		refresh_gear()
 
 
@@ -104,30 +106,79 @@ static func rod_tag(save: Dictionary) -> String:
 	return "%s_%s" % [str(rod.get("weight", "light")), str(rod.get("ball", "pearl"))]
 
 
-## Starts the King's peek now (Debug, screenshots and the test).
+## The list of things that pop up in the water, and how often.
+static func events_data() -> Dictionary:
+	if _events_data.is_empty():
+		var file := FileAccess.open(EVENTS, FileAccess.READ)
+		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+		_events_data = parsed if typeof(parsed) == TYPE_DICTIONARY else {"events": []}
+	return _events_data
+
+
+static func every() -> float:
+	return float(events_data().get("every", 9.0))
+
+
+static func odds() -> int:
+	return maxi(1, int(events_data().get("odds", 39)))
+
+
+## One of the events, each as likely as the others unless it has a 'weight'.
+static func pick_event(roll: float) -> Dictionary:
+	var list: Array = events_data().get("events", [])
+	var total := 0.0
+	for e in list:
+		total += float(e.get("weight", 1.0))
+	var at := roll * total
+	for e in list:
+		at -= float(e.get("weight", 1.0))
+		if at < 0.0:
+			return e
+	return list.back() if not list.is_empty() else {}
+
+
+## Plays an event now: its id ("king", "winga"...) or a random one ("").
+## Debug, screenshots and the tests call it.
+func play_event(id := "") -> void:
+	var e := {}
+	if id == "":
+		e = pick_event(randf())
+	else:
+		for x in events_data().get("events", []):
+			if str(x.id) == id:
+				e = x
+	if e.is_empty():
+		return
+	var sheet := Sheet.open("res://assets/placeholder/" + str(e.sheet))
+	if sheet == null:
+		return
+	_event = {"id": str(e.id), "sheet": sheet, "tag": str(e.get("tag", "play"))}
+	_event_t = 0.0
+
+
+## The event playing right now ("" for none).
+func event_playing() -> String:
+	return str(_event.get("id", ""))
+
+
+## Kept for the King's own name (#702).
 func peek_king() -> void:
-	if _king != null:
-		_king_t = 0.0
-
-
-## Whether the King is peeking right now.
-func king_peeking() -> bool:
-	return _king_t >= 0.0
+	play_event("king")
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _king != null:
-		if _king_t >= 0.0:
-			_king_t += delta
-			if _king_t >= _king.length("peek"):
-				_king_t = -1.0
+	if boat:
+		if not _event.is_empty():
+			_event_t += delta
+			if _event_t >= (_event.sheet as Sheet).length(str(_event.tag)):
+				_event = {}
 		else:
-			_king_roll += delta
-			if _king_roll >= KING_EVERY:
-				_king_roll -= KING_EVERY
-				if randi() % KING_ODDS == 0:   # scenery: live, not seeded
-					peek_king()
+			_roll += delta
+			if _roll >= every():
+				_roll -= every()
+				if randi() % odds() == 0:   # scenery: live, not seeded
+					play_event()
 	queue_redraw()
 
 
@@ -160,8 +211,9 @@ func _draw() -> void:
 	_draw_sides(frame, at)
 	var snorer := _sheet
 	if boat and _sinoi != null:
-		if _king_t >= 0.0:
-			_king.draw(self, _king.frame_at("peek", _king_t, false), at)
+		if not _event.is_empty():
+			var es: Sheet = _event.sheet
+			es.draw(self, es.frame_at(str(_event.tag), _event_t, false), at)
 		var f := _sinoi.frame_at(tag, _t)
 		if _rod != null:
 			var rod_tag := _rod_tag if _rod.has_tag(_rod_tag) else "light_pearl"
