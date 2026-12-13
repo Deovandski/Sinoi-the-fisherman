@@ -32,6 +32,8 @@ var _over := false
 var _catch := {}        # the fish in the catch dialog
 ## A net's haul, all kept at once (issue #349): [catch data].
 var _haul: Array = []
+## The True King's gift is being landed (issue #690): a sure Prime Sanbi.
+var _king_gift := false
 ## The net is out instead of the rod (issue #349): only from a boat.
 var _net_on := false
 var _net_button: Button
@@ -603,10 +605,32 @@ func _next_fish() -> void:
 ## click or touch the bobber to start fishing. Give the user 4 seconds to take
 ## action or the fish slips away"): the float goes under in the fight box.
 func _start_bite() -> void:
+	# The True Sanbi King (issue #690): once he's caught 100 Sanbi and every
+	# species, his next bite on the Sanbi ocean is the King instead.
+	if TrueKing.due(_save, _trip):
+		_meet_king()
+		return
 	var rules: Dictionary = TimeKeeper.rules().get("bite_watch", {})
 	var window := float(rules.get("generous_window" if AccessSettings.generous else "window", 4.0))
 	Sound.play("bite")
 	_float_watch.bite(window / maxf(AccessSettings.game_speed, 0.1))
+
+
+## The True Sanbi King rises (issue #690): his scene, then the deal's "dumb
+## young one", a Sanbi at the best quality, and the blessing from then on.
+func _meet_king() -> void:
+	_float_watch.stop()
+	_scene.waiting = false
+	_stage.held = true
+	var king := TrueKingScene.open(self)
+	king.finished.connect(func():
+		TrueKing.meet(_save)
+		SaveManager.save_local()
+		_stage.held = false
+		_king_gift = true
+		_fight = FishFight.new(TrueKing.gift(), _stage.pad_side())
+		_on_caught()
+		_king_gift = false)
 
 
 ## A tap on a nibble (the Hooking skill): at first it scares the fish off for
@@ -811,6 +835,8 @@ func _on_caught() -> void:
 	var item := str(_catch.fish) + FishCatalog.age_suffix(_catch)   # a legend wears its crown
 	_scene.caught(FishCatalog.art(item, 16), int(_catch.quality) >= 2 or bool(_catch.get("shiny", false)))
 	var lines: Array = ["%s, %.1f cm" % [tr(reward.quality_name), reward.size_cm]]
+	if _king_gift:   # issue #690
+		lines.insert(0, tr("The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."))
 	if bool(_catch.get("shiny", false)):   # Fost Run's shiny version (issue #360)
 		lines.append(tr("A shiny one! Some markets pay more for its looks."))
 	if levels > 0:
@@ -869,6 +895,9 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 	rewards["quality_bonus"] = float(fx.quality) + (float(_net().get("quality", 0.0)) if _net_on else 0.0)
 	rewards["pearls_bonus"] = float(fx.pearls_bonus)
 	rewards["size_push"] = Waters.size_push(str(_trip.get("water", "")))   # The Deep (issue #432)
+	rewards["quality_step"] = TrueKing.blessed(_save, fish)   # the True King's blessing (issue #690)
+	if _king_gift:   # the deal's "dumb young one": a sure catch at the best quality
+		rewards["quality_step"] = 99
 	var reward := CatchReward.roll(fish, _streak, accuracy, _rng, rewards)
 	var c := {
 		"fish": str(fish.id),

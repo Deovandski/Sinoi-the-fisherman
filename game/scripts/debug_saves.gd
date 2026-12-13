@@ -30,6 +30,7 @@ static func list() -> Array:
 		{"id": "no_steen", "name": TranslationServer.translate("A night before Steen withdrawal"), "about": TranslationServer.translate("Sinoi has gone 6 days without Steen and has none left. One more night and he's withdrawn; buy some at the market to bring him back.")},
 		{"id": "forway_call_in", "name": TranslationServer.translate("A night before Forway calls in the debt"), "about": TranslationServer.translate("Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings.")},
 		{"id": "debt_both", "name": TranslationServer.translate("Behind on Forway and a shark"), "about": TranslationServer.translate("Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards.")},
+		{"id": "true_king", "name": TranslationServer.translate("Three Sanbi before the True Sanbi King"), "about": TranslationServer.translate("Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King.")},
 		{"id": "rich", "name": TranslationServer.translate("Tons of money"), "about": TranslationServer.translate("A million pearls and no debts.")},
 		{"id": "debt", "name": TranslationServer.translate("Tons of debt"), "about": TranslationServer.translate("A big Forway loan and a shark loan in every region, with an empty purse.")},
 	]
@@ -86,6 +87,16 @@ static func build(id: String, base: Dictionary) -> Dictionary:
 			save.pearls = 40
 			l.forway = {"owed": 460.0, "since_day": 10, "borrowed": 200, "last_paid": 12, "warned_day": 27}
 			l.sharks["sanbi"] = {"owed": 650.0, "due_day": play.day - 2, "late": 2}
+		"true_king":
+			# Issue #690: one of every species in the Journal, three Sanbi short of 100.
+			save.location = "Sanbi"
+			save.pearls = 500
+			save["true_king"] = {}
+			var now := Time.get_datetime_string_from_system(true)
+			for f in TrueKing.species():
+				var n: int = int(TrueKing.config().get("sanbi_needed", 100)) - 3 if str(f.id) == "sanbi" else 1
+				for i in n:
+					Journal.record(save.journal, {"fish": str(f.id), "quality": 0, "size_cm": float((f.size_cm as Array)[0]), "caught_at": now})
 		"rich":
 			save.pearls = 1000000
 		"debt":

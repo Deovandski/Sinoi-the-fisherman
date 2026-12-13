@@ -19,7 +19,8 @@ static func roll(fish: Dictionary, streak: int, accuracy: float, rng: RandomNumb
 	score += streak * float(rewards.get("quality_per_streak", 0.25))
 	score += float(rewards.get("quality_accuracy", 0.5)) * clampf((accuracy - 0.5) / 0.5, 0.0, 1.0)
 	score += float(rewards.get("quality_bonus", 0.0))   # tackle (issue #45)
-	var quality := clampi(floori(score), 0, top)
+	# The True King's blessing (issue #690): a Sanbi lands a quality better.
+	var quality := clampi(floori(score) + int(rewards.get("quality_step", 0)), 0, top)
 
 	# Higher streaks push the size roll toward the top of the range.
 	var size_range: Array = fish.get("size_cm", [0, 0])

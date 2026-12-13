@@ -8,7 +8,7 @@
 		"Achievements with a goal over 1 are 'incremental' for Google Play (it shows progress).",
 		"'play_games_id' is the ID Google Play Console gives each achievement once it's created there (empty until then; see docs/BUILDING.md).",
 		"'points' is its Google Play value (Play allows up to 1,000 points per game, in steps of 5).",
-		"'points' (issue #513; Deovandski agreed 2026-12-11): five tiers, so the whole list fits Google Play's 1,000: 5 a first time, 10 a habit, 15 a real goal, 25 many hours, 40 a completion. 71 achievements make 970.",
+		"'points' (issue #513; Deovandski agreed 2026-12-11): five tiers, so the whole list fits Google Play's 1,000: 5 a first time, 10 a habit, 15 a real goal, 25 many hours, 40 a completion. 72 achievements make 995 (Chewy Skin, the True Sanbi King, issue #690, took 25 of the last 30).",
 		"'group' (issue #678; Deovandski: \"group the achievements by type and have those as buttons on the page\"): the tab it shows under on the Achievements screen, one of 'groups' (id, name, a HUD icon), in that order.",
 		"'hidden' (issue #513): shown as hidden until it's unlocked, so it doesn't spoil the story (Made It, the good ending). Google Play has the same setting.",
 		"'icon' (issue #517): the picture in the middle of its round medal (scripts/achievements/medals.gd): hud:<name>, weather:<kind>, season:<name>, fish:<id>, junk:<id>, gear:<id> or ball:<name>. The rim is the points tier: 5 Pearl, 10 Amethyst, 15 Aquamarine, 25 Sapphire, 40 gold.",
@@ -93,6 +93,7 @@
 		{"id": "sharp_senses", "name": "Sharp Senses", "about": "Put 5 points into Fish sense.", "group": "life", "stat": "sense_points", "goal": 5, "points": 10, "play_games_id": "", "icon": "hud:hook_points"},
 		{"id": "old_salt", "name": "Old Salt", "about": "Reach level 15.", "group": "life", "stat": "level", "goal": 15, "points": 25, "play_games_id": "", "icon": "hud:chevrons_points"},
 		{"id": "a_hundred_days", "name": "A Hundred Days", "about": "Reach day 100.", "group": "life", "stat": "day", "goal": 100, "points": 25, "play_games_id": "", "icon": "hud:calendar"},
-		{"id": "made_it", "name": "Made It", "about": "Reach the good ending.", "group": "life", "stat": "made_it", "goal": 1, "hidden": true, "points": 40, "play_games_id": "", "icon": "hud:home"}
+		{"id": "made_it", "name": "Made It", "about": "Reach the good ending.", "group": "life", "stat": "made_it", "goal": 1, "hidden": true, "points": 40, "play_games_id": "", "icon": "hud:home"},
+		{"id": "true_king", "name": "Chewy Skin", "about": "Meet the True Sanbi King.", "group": "life", "stat": "true_king", "goal": 1, "hidden": true, "points": 25, "play_games_id": "", "icon": "fish:sanbi", "sparkle": true}
 	]
 }

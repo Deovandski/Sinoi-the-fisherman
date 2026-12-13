@@ -455,7 +455,7 @@ Deovandski (2026-12-03): add achievements; Claude makes up the list; a new optio
 
 - **Tabs by type** ([#678](https://github.com/Deovandski/Sinoi-the-fisherman/issues/678); Deovandski, 2026-12-12: "group the achievements by type and have those as buttons on the page that then the user clicks and the related achievements appear below"): the screen has a button for each group, **Fishing, Collection, Money, Road, Life** (they wrap onto a second line on a phone), with the open group's tally under them ("Fishing: 3 of 20") and its achievements below. Each achievement's `group` and the `groups` list are in `achievements.json`. On the home screen the trophy is as wide as the gear across from it, with no count (Deovandski: "Can we have the achievements and settings buttons be the same width? As if we can remove the x/x counter").
 
-- **The list** is in `game/data/achievements.json` (71: 25 to start, 3 with the Roundies, 43 more in #513; names and lines are Claude's, so rename, add or cut freely, but keep an id once Google Play has it). One per line in the file, so open PRs don't collide.
+- **The list** is in `game/data/achievements.json` (72: 25 to start, 3 with the Roundies, 43 more in #513, Chewy Skin in #690; names and lines are Claude's, so rename, add or cut freely, but keep an id once Google Play has it). One per line in the file, so open PRs don't collide.
 
 | Achievement | How | Play points |
 | --- | --- | --- |
@@ -701,6 +701,18 @@ Deo, 2026-12-05: "Now when the user presses on a fish show a popup explaining ab
 - The calendar shows those days' weather where Sinoi is, and tapping one says what it does to the fishing ("Fish sense: Cloudy at Sanbi. More Magatum, Sanbi."). The `>` button reaches next month once the forecast does.
 - Sinoi's screen says how far ahead he senses it.
 - Rules: `Skills.forecast_days()` and `Skills.forecast()`. Tests: `test_skills.gd`.
+
+## The True Sanbi King (built, #690)
+
+Deovandski (2026-12-12): "True Sanbi King will never 'fight' Sinoi. If the user catches 100 Sanbi fish, and filled his journal with all species, then let's have a special encounter with the True Sanbi King … after this event happens, Sinoi will get a 'True King's blessing' that will give him a boost to all Sanbi fish quality." His answers on [#690](https://github.com/Deovandski/Sinoi-the-fisherman/issues/690) (2026-12-13) set the rest.
+
+- **When:** 100 Sanbi caught in all (the Sanbi and the Hash Sanbi, from the Journal's totals) and every species in the Journal. "Every species. Hash and legendary are variants of the fish. Just like the Shiny variant", so a species is any fish but a Hash variant. Then his **next bite on the Sanbi ocean** is the King, **any time** of day, once per game.
+- **The scene** (`TrueKingScene`, four pictures in `placeholder/story/`): the float goes still, the shadow rises, far bigger than the boat, and its eye and grin clear the water. The King says the novel's own lines ("Humans taste good." "Old humans taste the best! Hmmm… chewy skin!"), then a **proposed** line for Deo's review: the deal for Sinoi's skin when his soul goes back to the sea. Sinoi mumbles the promise back (also proposed), as Deo asked: "with the promise Sinoi will give his old rubbery skin to the True King as well when he soul dies." Lines and their sources: `data/true_king.json`.
+- **The gift:** the Sanbi that bites at once, a sure catch at Prime, the deal's "dumb young one" (Deo: yes).
+- **The blessing:** every Sanbi he lands after it (the Hash Sanbi, a legend and a shiny one too) is a quality step better, never past Prime (`CatchReward` `quality_step`). "Only Sanbi. True King despises Dock Sanbi because it's a worthless fish, off-branch from his genetics." That goes into the World Lore too ([HusbandOutWorld#244](https://github.com/Deovandski/HusbandOutWorld/issues/244)).
+- **Kept:** the save's `true_king` (the day and time he met him), outside `play`, so a game over keeps it, like the styles. The Journal gets the King's page, marked **Met, not caught**; Sinoi's screen shows the blessing; the hidden achievement **Chewy Skin** (25 points, the last that fit under Google Play's 1,000) counts it.
+- **Debug:** Story › The True Sanbi King plays the scene; the ready-made save "Three Sanbi before the True Sanbi King" has every species and 97 Sanbi.
+- Rules: `TrueKing` (`scripts/map/true_king.gd`). Tests: `test_true_king.gd`.
 
 ## Places hold their own items (idea, later)
 

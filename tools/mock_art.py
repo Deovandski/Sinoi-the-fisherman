@@ -3343,6 +3343,59 @@ def react_scribble(i):
     return img
 
 
+
+# --- The True Sanbi King (issue #690) -----------------------------------------------------
+# Four frames, 180 x 150, for the encounter's story scene: still night water
+# under Sinoi's boat, the shadow rising, its eye and smile at the surface, and
+# the ripples it leaves. No words in the pictures (the scene writes them).
+
+def true_king_frame(n):
+    W2, H2 = 180, 150
+    img = new(W2, H2, RGB["navy_dk"])
+    sea_top = 46
+    for y in range(sea_top):   # a night sky, darker up top
+        rect(img, 0, y, W2 - 1, y, "navy_dk" if y < 20 else "navy")
+    for sx, sy in ((14, 8), (40, 15), (71, 5), (122, 11), (150, 20), (166, 6)):
+        put(img, sx, sy, "white")
+    rect(img, 0, sea_top, W2 - 1, H2 - 1, "teal_dk")
+    for y in range(sea_top + 8, H2, 9):   # swell lines
+        for x in range((y * 7) % 13, W2, 13):
+            rect(img, x, y, x + 4, y, "blue_dk")
+    bx, by = 90, sea_top - 2
+    if n in (1, 2):   # the shadow: far bigger than the boat
+        k = 1.0 if n == 1 else 1.25
+        ellipse(img, bx, by + 50, 70 * k, 34 * k, "plum_dk")
+        ellipse(img, bx, by + 52, 58 * k, 26 * k, "ink")
+    if n == 2:   # the eye and the smile clear the water
+        ellipse(img, bx - 40, sea_top + 6, 13, 9, "gold")
+        ellipse(img, bx - 40, sea_top + 6, 4, 8, "ink")
+        put(img, bx - 43, sea_top + 2, "white")
+        poly(img, [(bx - 18, sea_top + 4), (bx + 62, sea_top + 4), (bx + 50, sea_top + 18), (bx - 8, sea_top + 18)], "ink")
+        for tx in range(bx - 14, bx + 58, 6):   # the grin's teeth
+            poly(img, [(tx, sea_top + 5), (tx + 4, sea_top + 5), (tx + 2, sea_top + 10)], "white")
+        rect(img, bx - 18, sea_top + 3, bx + 62, sea_top + 3, "teal_dk")
+    if n == 3:   # ripples where it went down
+        for r in (32, 20, 10):
+            ellipse(img, bx + 6, sea_top + 20, r * 1.6, r * 0.45, "blue")
+            ellipse(img, bx + 6, sea_top + 20, r * 1.6 - 1.5, r * 0.45 - 1, "teal_dk")
+    # The boat and Sinoi, small, the float on the water.
+    poly(img, [(bx - 16, by - 3), (bx + 16, by - 3), (bx + 12, by + 3), (bx - 12, by + 3)], "wood")
+    rect(img, bx - 16, by - 3, bx + 16, by - 3, "wood_dk")
+    rect(img, bx - 2, by - 12, bx + 2, by - 4, "grey")
+    disc(img, bx, by - 14, 2.5, "skin")
+    line(img, bx + 2, by - 10, bx + 22, by - 22, "wood_dk")
+    fy = sea_top + 6 if n != 3 else sea_top + 9
+    line(img, bx + 22, by - 22, bx + 30, fy, "grey_lt")
+    disc(img, bx + 30, fy, 1.5, "red")
+    return img
+
+
+def build_true_king():
+    out = os.path.join(OUT, "story")
+    for n in range(4):
+        save(true_king_frame(n), os.path.join(out, "true_king_%d.png" % n))
+
+
 def build_taken():
     out = os.path.join(OUT, "taken")
     save(letter_drawing(), os.path.join(out, "letter_drawing.png"))
@@ -3597,6 +3650,7 @@ def main():
     spots = build_spots()
     build_intro()
     build_taken()
+    build_true_king()
     build_bedtime()
     if "--no-previews" not in sys.argv:
         build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots)

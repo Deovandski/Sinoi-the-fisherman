@@ -1402,6 +1402,10 @@ msgstr "*يمضغ* …كتير’مِنهُن’هناك’"
 msgid "*chew* …mm’"
 msgstr "*يمضغ* …مم’"
 
+#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: (chews) ...mm. Take it. My old skin is yours... when I'm done with it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).
+msgid "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it."
+msgstr "*يمضغ* …ممم’. خُذ’ه. جِلد’ي’العَجوز’لَك… لَمّا’أخلَص’منه."
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr "*يمضغ* …ما’في’شي’ينمضغ’"
@@ -1409,6 +1413,10 @@ msgstr "*يمضغ* …ما’في’شي’ينمضغ’"
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …roa’s’long’"
 msgstr "*يمضغ* …الطريق’طويل’"
+
+#. data/achievements.json: true_king.name
+msgid "Chewy Skin"
+msgstr "جلد مطاطي"
 
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
@@ -2429,6 +2437,12 @@ msgstr "كل بيرل من السمك يبيعه سينوي هنا يكسبه ص
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "كل ميناء"
+
+msgid "Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "كل سانبي يصطاده سينوي أفضل بدرجة جودة. ليس سانبي الرصيف أبدًا."
+
+msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr "كل الأنواع في اليوميات وقد اصطاد 97 سانبي، في سانبي. اصطد ثلاثًا أخرى، ثم اصطد في بحر سانبي: العضّة التالية هي الملك."
 
 msgid "Every text a size up, from the next screen on."
 msgstr "كل النصوص أكبر بدرجة، من الشاشة التالية."
@@ -3677,6 +3691,10 @@ msgstr "هوتاسول"
 msgid "Howdy there partner!"
 msgstr "أهلًا يا صاحبي!"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Humans taste good."
+msgstr "البشر طعمهم لذيذ."
+
 msgid "Hurry"
 msgstr "أسرِع"
 
@@ -3820,6 +3838,10 @@ msgstr "تعيش في الصخور تحت منارة فورواي. حين تعض
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "تغنّي لفريستها نحو الماء. اركب موجة أغنيتها، ثم حافظ على إيقاعها."
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "It sinks back into the deep. A Sanbi bites at once."
+msgstr "يغوص عائدًا إلى الأعماق. تعضّ سمكة سانبي على الفور."
 
 msgid "It slipped away"
 msgstr "لقد أفلتت"
@@ -4409,6 +4431,10 @@ msgstr "صنارة سافاير متوسطة"
 msgid "Meet 25 encounters on the road."
 msgstr "صادف 25 حدثًا على الطريق."
 
+#. data/achievements.json: true_king.about
+msgid "Meet the True Sanbi King."
+msgstr "قابِل ملك سانبي الحقيقي."
+
 msgid "Merchant hearts"
 msgstr "قلوب التجار"
 
@@ -4432,6 +4458,10 @@ msgstr "نادرًا ما يعرض التجار هنا توصيلًا مجاني
 
 msgid "Merchants here sometimes offer a free ride."
 msgstr "يعرض التجار هنا توصيلًا مجانيًا أحيانًا."
+
+#, c-format
+msgid "Met, not caught: %s."
+msgstr "قابلته، ولم تصطده: %s."
 
 #. data/waters.json: S3.name
 msgid "Midwater"
@@ -4856,6 +4886,10 @@ msgstr "غير مستخدمة في أي مكان"
 msgid "not wanted"
 msgstr "غير مرغوبة"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, proposed)
+msgid "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!"
+msgstr "ليس بعد. حين تعود روحك إلى البحر، أعطنا ذلك الجلد المطاطي، وسيعضّ صغارنا الأغبياء صنارتك—نعم!"
+
 msgid "Nothing here touches your real save."
 msgstr "لا شيء هنا يمسّ حفظك الحقيقي."
 
@@ -4972,6 +5006,10 @@ msgstr "أولد فورير"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "خبير قديم"
+
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Old humans taste the best! Hmmm… chewy skin!"
+msgstr "البشر العجائز هم الألذ! هممم… جلد مطاطي!"
 
 #. data/styles.json: lcd_map.name (a look sold at a style shop)
 msgid "Old LCD map"
@@ -6686,6 +6724,10 @@ msgstr "صُرّة أحدهم، ضاعت في الماء والكرات ما ز�
 msgid "Something bigger got to it first. Good for scraps or bait."
 msgstr "سبقه إليها شيء أكبر. تصلح فُتاتًا أو طُعمًا."
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "Something far bigger than the boat rises from the deep."
+msgstr "شيء أكبر من القارب بكثير يصعد من الأعماق."
+
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "شيءٌ جاهز للاستلام في سفارة لفورواي."
 
@@ -7278,6 +7320,10 @@ msgstr "أفخم جناح ومأدبة ملكية."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "تنطلق السمكة مع مجرى النهر. اسحب يمينًا أو يسارًا لتغيير المسار حول الصخور، وإلى الأعلى لرفع الخيط فوق جذع. التقط الفقاعات."
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
+msgstr "تسكن العوامة. يتوقف تايم كيبر. يظلم الماء تحت القارب."
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "فندق فلوتينغ إيغوا"
@@ -7342,6 +7388,9 @@ msgstr "سُدّد آخر بيرل. شارته نظيفة والسفارات ت�
 
 msgid "The last presses"
 msgstr "آخر الضغطات"
+
+msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
+msgstr "أسطورة الأساطير. ما زال عهده مع صيادي سانبي قائمًا، ما دامت الأسماك تفي بنصيبها."
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -7470,6 +7519,18 @@ msgstr "الخطف ليلًا، ثم انتهاء اللعبة"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "تايم كيبر يخبر الوقت بأنصاف التايم هانك. يتقدّم وأنت تصطاد وتنتظر أن تعضّ سمكة: من مونالو يحلّ الليل، مع أسماك أصعب مثل أسماك الهاش، وثمنها أعلى. المس الساعة للمزيد."
 
+msgid "The True King's blessing"
+msgstr "بركة الملك الحقيقي"
+
+msgid "The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "بركة الملك الحقيقي: كل سانبي يصطاده سينوي أفضل بدرجة جودة. ليس سانبي الرصيف أبدًا."
+
+msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."
+msgstr "هدية الملك الحقيقي. من الآن، بركته: كل سانبي يصطاده سينوي أفضل بدرجة جودة."
+
+msgid "The True Sanbi King"
+msgstr "ملك سانبي الحقيقي"
+
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 msgstr "هلام الكرمة المضاد للتجمّد، لحقيبة الظهر. في رحلة صيد مثلجة يدهن به البكرة وحده: الثلج لا يجعل معاركه أصعب حتى تنتهي تلك الرحلة."
@@ -7590,6 +7651,9 @@ msgstr "هذا السوق لا يشتري أسماك الهاش"
 
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "لا يمكن لهذا الإصدار من اللعبة تحميل حفظ من إصدارات قديمة حتى إصدار ألفا الرسمي، لذا يبدأ سينوي من جديد. حفظك القديم محفوظ على هذا الجهاز."
+
+msgid "Three Sanbi before the True Sanbi King"
+msgstr "ثلاث سانبي قبل ملك سانبي الحقيقي"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
@@ -7835,6 +7899,9 @@ msgstr "متاعب"
 #. data/access.json: captions (Sound cues on screen, the scratch sound)
 msgid "Trouble!"
 msgstr "مشكلة!"
+
+msgid "True Sanbi King"
+msgstr "ملك سانبي الحقيقي"
 
 #. data/fish.json: trutawa.name
 msgid "Trutawa"

@@ -261,6 +261,7 @@ godot --headless --path game -s res://tests/test_bug_report.gd             # Rep
 godot --headless --path game -s res://tests/test_access.gd                  # accessibility: game speed, generous timing, left-handed, larger text, captions, high contrast (issue #610)
 godot --headless --path game -s res://tests/test_junk.gd                    # junk and treasure on the line, End Lake, junk bounties, stone buyers and the net (issue #349)
 godot --headless --path game -s res://tests/test_crafting.gd                # crafting: recipes from the junk, an energy bar and a timehunk, quality from the clock, lost on a fail, cut bait and Rakuja gel (issue #351)
+godot --headless --path game -s res://tests/test_true_king.gd              # the True Sanbi King: due after 100 Sanbi and every species, on the Sanbi ocean, the scene, the gift and the blessing (never Dock Sanbi) (issue #690)
 godot --headless --path game -s res://tests/test_styles.gd                  # the tailor shop: Forway sells the Sea glass and Rope & brass buttons, bought with balls, kept over a game over (issue #581)
 godot --headless --path game res://tests/smoke_scenes.tscn                  # opens every screen with the autoloads on; look for SMOKE OK and no SCRIPT ERROR
 godot --headless --path game res://tests/back_nav.tscn                      # back (Android / browser) goes back a screen; look for BACK OK

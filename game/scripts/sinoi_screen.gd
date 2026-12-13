@@ -108,6 +108,10 @@ func _build() -> void:
 	else:
 		hook_text += " " + tr("A missed bite costs nothing.")
 	_skill("hook", tr("Hooking"), hook_text)
+	# The True King's blessing (issue #690).
+	if TrueKing.met(_save):
+		_box.add_child(_label(tr("The True King's blessing"), 9, Color("ffd166")))
+		_box.add_child(_label(tr("Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."), 7, Color("9fc3d6")))
 	# Trinkets from the White Roundies (issue #161).
 	var mine := Roundies.owned(_save)
 	if not mine.is_empty():

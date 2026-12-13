@@ -1377,6 +1377,10 @@ msgstr "*nhai* …ngoài’đó’cả’đống’"
 msgid "*chew* …mm’"
 msgstr "*nhai* …ừm’"
 
+#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: (chews) ...mm. Take it. My old skin is yours... when I'm done with it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).
+msgid "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it."
+msgstr "*nhai* …ừm’. Lấy’đi. Da’già’tui’của’mày… khi’tui’xài’xong."
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr "*nhai* …chả’có’gì’nhai’"
@@ -1384,6 +1388,10 @@ msgstr "*nhai* …chả’có’gì’nhai’"
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …roa’s’long’"
 msgstr "*nhai* …đường’dài’"
+
+#. data/achievements.json: true_king.name
+msgid "Chewy Skin"
+msgstr "Da dai"
 
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Child Egua"
@@ -2259,6 +2267,12 @@ msgstr "Mỗi bi Pearl cá Sinoi bán ở đây giúp ông thân hơn với thư
 #. data/achievements.json: every_port.name
 msgid "Every Port"
 msgstr "Mọi bến cảng"
+
+msgid "Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "Mỗi con Sanbi Sinoi câu được lên thêm một bậc chất lượng. Không bao giờ là Sanbi bến cảng."
+
+msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr "Mọi loài đã có trong nhật ký và đã câu được 97 con Sanbi, ở Sanbi. Câu thêm ba con, rồi câu ngoài biển Sanbi: lần cắn câu tới sẽ là Nhà Vua."
 
 msgid "Every text a size up, from the next screen on."
 msgstr "Mọi chữ to lên một cỡ, từ màn hình tiếp theo."
@@ -3467,6 +3481,10 @@ msgstr "Hotasol"
 msgid "Howdy there partner!"
 msgstr "Chào nhé, anh bạn!"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Humans taste good."
+msgstr "Người ngon lắm."
+
 msgid "Hurry"
 msgstr "Đi nhanh"
 
@@ -3610,6 +3628,10 @@ msgstr "Nó sống trong ghềnh đá dưới ngọn hải đăng Forway. Một 
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Nó hát gọi con mồi ra mép nước. Cưỡi con sóng của bài hát, rồi giữ nhịp của nó."
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "It sinks back into the deep. A Sanbi bites at once."
+msgstr "Nó chìm trở lại xuống đáy sâu. Một con Sanbi cắn câu ngay."
 
 msgid "It slipped away"
 msgstr "Nó thoát mất rồi"
@@ -4184,6 +4206,10 @@ msgstr "Cần vừa Sapphire"
 msgid "Meet 25 encounters on the road."
 msgstr "Gặp 25 sự kiện trên đường."
 
+#. data/achievements.json: true_king.about
+msgid "Meet the True Sanbi King."
+msgstr "Gặp True Sanbi King."
+
 msgid "Merchant hearts"
 msgstr "Trái tim thương nhân"
 
@@ -4207,6 +4233,10 @@ msgstr "Thương nhân ở đây hiếm khi mời đi nhờ miễn phí. Nhiều
 
 msgid "Merchants here sometimes offer a free ride."
 msgstr "Thương nhân ở đây thỉnh thoảng mời đi nhờ miễn phí."
+
+#, c-format
+msgid "Met, not caught: %s."
+msgstr "Đã gặp, không câu được: %s."
 
 #. data/waters.json: S3.name
 msgid "Midwater"
@@ -4631,6 +4661,10 @@ msgstr "Không dùng ở đâu cả"
 msgid "not wanted"
 msgstr "không mua"
 
+#. data/true_king.json: the True Sanbi King's encounter (king, proposed)
+msgid "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!"
+msgstr "Chưa đâu. Khi linh hồn mày trở về biển, đưa bọn tao lớp da dai đó, và lũ trẻ ngốc nghếch của bọn tao sẽ cắn câu cho mày—được!"
+
 msgid "Nothing here touches your real save."
 msgstr "Không có gì ở đây ảnh hưởng đến bản lưu thật của bạn."
 
@@ -4742,6 +4776,10 @@ msgstr "Old Fuhrair"
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "Tay lão luyện"
+
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Old humans taste the best! Hmmm… chewy skin!"
+msgstr "Người già mới ngon nhất! Hừm… da dai!"
 
 #. data/styles.json: lcd_map.name (a look sold at a style shop)
 msgid "Old LCD map"
@@ -6411,6 +6449,10 @@ msgstr "Túi tiền của ai đó, rơi xuống nước mà bi vẫn còn bên t
 msgid "Something bigger got to it first. Good for scraps or bait."
 msgstr "Có con lớn hơn đến trước. Dùng làm đồ vụn hay mồi."
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "Something far bigger than the boat rises from the deep."
+msgstr "Một thứ to hơn chiếc thuyền rất nhiều trồi lên từ đáy sâu."
+
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Có thứ đang chờ nhận ở một đại sứ quán Forway."
 
@@ -7003,6 +7045,10 @@ msgstr "Phòng thượng hạng tốt nhất và một bữa tiệc hoàng gia."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "Con cá lao xuống hạ lưu. Vuốt trái hoặc phải để đổi làn tránh đá, vuốt lên để nhấc dây qua khúc gỗ. Nhặt bong bóng."
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
+msgstr "Phao đứng yên. Time Keeper dừng lại. Nước dưới thuyền tối sầm."
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "The Floating Egua Hotel"
@@ -7067,6 +7113,9 @@ msgstr "Bi Pearl cuối cùng đã trả xong. Huy hiệu của anh đã sạch 
 
 msgid "The last presses"
 msgstr "Những lần bấm gần nhất"
+
+msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
+msgstr "Huyền thoại của các huyền thoại. Giao ước của nó với ngư dân Sanbi vẫn còn, miễn là cá giữ phần của mình."
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -7195,6 +7244,18 @@ msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Time Keeper chỉ giờ theo nửa timehunk. Nó chạy khi bạn câu và chờ cá cắn: từ Monnalow là ban đêm, với cá khó hơn, như cá Hash, bán được nhiều hơn. Chạm vào đồng hồ để xem thêm."
 
+msgid "The True King's blessing"
+msgstr "Phước lành của True King"
+
+msgid "The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr "Phước lành của True King: mỗi con Sanbi Sinoi câu được lên thêm một bậc chất lượng. Không bao giờ là Sanbi bến cảng."
+
+msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."
+msgstr "Món quà của True King. Từ giờ, phước lành của nó: mỗi con Sanbi Sinoi câu được lên thêm một bậc chất lượng."
+
+msgid "The True Sanbi King"
+msgstr "True Sanbi King"
+
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 msgstr "Gel chống đông của dây leo, để trong ba lô. Trong chuyến câu có tuyết cậu tự bôi nó lên ống cuộn: tuyết không làm các trận đấu của cậu khó hơn cho tới khi chuyến câu đó kết thúc."
@@ -7310,6 +7371,9 @@ msgstr "Chợ này không mua cá Hash"
 
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "Phiên bản này của trò chơi không thể tải bản lưu từ phiên bản cũ cho đến bản Alpha chính thức, nên Sinoi bắt đầu lại. Bản lưu cũ của bạn vẫn được giữ trên thiết bị này."
+
+msgid "Three Sanbi before the True Sanbi King"
+msgstr "Ba con Sanbi trước True Sanbi King"
 
 #. data/backpack.json: bags.leather.about
 msgid "Three tabs: room for 12 Sanbi."
@@ -7555,6 +7619,9 @@ msgstr "rắc rối"
 #. data/access.json: captions (Sound cues on screen, the scratch sound)
 msgid "Trouble!"
 msgstr "Có chuyện!"
+
+msgid "True Sanbi King"
+msgstr "True Sanbi King"
 
 #. data/fish.json: trutawa.name
 msgid "Trutawa"

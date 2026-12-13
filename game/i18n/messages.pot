@@ -1581,12 +1581,20 @@ msgstr ""
 msgid "*chew* …mm’"
 msgstr ""
 
+#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: (chews) ...mm. Take it. My old skin is yours... when I'm done with it. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).
+msgid "*chew* …mm’. Tak’it. Ol’skin’s yer’s… when’m don’wi’it."
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: (chews) ...nothing to chew. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …nothin’t’chew’"
 msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: (chews his stick) The road's long. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*chew* …roa’s’long’"
+msgstr ""
+
+#. data/achievements.json: true_king.name
+msgid "Chewy Skin"
 msgstr ""
 
 #. data/eguas.json: child.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
@@ -2661,6 +2669,14 @@ msgstr ""
 msgid "Every Port"
 msgstr ""
 
+#: scripts/sinoi_screen.gd
+msgid "Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr ""
+
+#: scripts/debug_saves.gd
+msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr ""
+
 #: scripts/ui/settings_panel.gd
 msgid "Every text a size up, from the next screen on."
 msgstr ""
@@ -2873,6 +2889,7 @@ msgid "Fish Gut Hostel"
 msgstr ""
 
 #: scripts/trip_screen.gd
+#: scripts/true_king_scene.gd
 msgid "Fish on"
 msgstr ""
 
@@ -3342,6 +3359,7 @@ msgid "Go ocean fishing."
 msgstr ""
 
 #: scripts/itanema.gd
+#: scripts/true_king_scene.gd
 #: scripts/ui/road_event_card.gd
 #: scripts/winga_mail_screen.gd
 msgid "Go on"
@@ -4042,6 +4060,10 @@ msgstr ""
 msgid "Howdy there partner!"
 msgstr ""
 
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Humans taste good."
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "Hurry"
 msgstr ""
@@ -4217,6 +4239,10 @@ msgstr ""
 
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
+msgstr ""
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "It sinks back into the deep. A Sanbi bites at once."
 msgstr ""
 
 #: scripts/fight/bite_watch.gd
@@ -4900,6 +4926,10 @@ msgstr ""
 msgid "Meet 25 encounters on the road."
 msgstr ""
 
+#. data/achievements.json: true_king.about
+msgid "Meet the True Sanbi King."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Merchant hearts"
 msgstr ""
@@ -4932,6 +4962,11 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Merchants here sometimes offer a free ride."
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Met, not caught: %s."
 msgstr ""
 
 #. data/waters.json: S3.name
@@ -5447,6 +5482,10 @@ msgstr ""
 msgid "not wanted"
 msgstr ""
 
+#. data/true_king.json: the True Sanbi King's encounter (king, proposed)
+msgid "Not yet. When your soul goes back to the sea, give us that chewy skin, and our dumb young ones bite for you—yes!"
+msgstr ""
+
 #: scripts/road_test.gd
 msgid "Nothing here touches your real save."
 msgstr ""
@@ -5582,6 +5621,10 @@ msgstr ""
 
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
+msgstr ""
+
+#. data/true_king.json: the True Sanbi King's encounter (king, novel)
+msgid "Old humans taste the best! Hmmm… chewy skin!"
 msgstr ""
 
 #. data/styles.json: lcd_map.name (a look sold at a style shop)
@@ -7174,6 +7217,7 @@ msgid "Show what the game adds"
 msgstr ""
 
 #: scripts/sinoi_screen.gd
+#: scripts/true_king_scene.gd
 msgid "Sinoi"
 msgstr ""
 
@@ -7548,6 +7592,10 @@ msgstr ""
 
 #. data/junk.json: junk_half_eaten_fish.lore (a line about it)
 msgid "Something bigger got to it first. Good for scraps or bait."
+msgstr ""
+
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "Something far bigger than the boat rises from the deep."
 msgstr ""
 
 #: scripts/ui/sinoi_status.gd
@@ -8236,6 +8284,10 @@ msgstr ""
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr ""
 
+#. data/true_king.json: the True Sanbi King's encounter (scene, scene)
+msgid "The float goes still. The Time Keeper stops. The water goes dark under the boat."
+msgstr ""
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr ""
@@ -8310,6 +8362,10 @@ msgstr ""
 
 #: scripts/controller_test.gd
 msgid "The last presses"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
 msgstr ""
 
 #. data/fight_modes.json: line_guard.hint
@@ -8462,6 +8518,22 @@ msgstr ""
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr ""
 
+#: scripts/sinoi_screen.gd
+msgid "The True King's blessing"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "The True Sanbi King"
+msgstr ""
+
 #. data/crafting.json: rakuja_gel.what (what it does)
 msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
 msgstr ""
@@ -8590,6 +8662,10 @@ msgstr ""
 
 #: scripts/main.gd
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
+msgstr ""
+
+#: scripts/debug_saves.gd
+msgid "Three Sanbi before the True Sanbi King"
 msgstr ""
 
 #. data/backpack.json: bags.leather.about
@@ -8889,6 +8965,11 @@ msgstr ""
 
 #. data/access.json: captions (Sound cues on screen, the scratch sound)
 msgid "Trouble!"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#: scripts/true_king_scene.gd
+msgid "True Sanbi King"
 msgstr ""
 
 #. data/fish.json: trutawa.name

@@ -117,6 +117,9 @@ func _fill() -> void:
 	# Every fishing place on the world map: found | still to find (issue #664).
 	_list.add_child(FishPlacesMap.new(SaveManager.data))
 	_list.add_child(_line(tr("Fish found | still to find, at every place. A fish that lives in two places counts at both."), Color("c0cbdc"), true))
+	# The True Sanbi King, once met (issue #690): a page of its own, never a catch.
+	if TrueKing.met(SaveManager.data):
+		_list.add_child(_king_card())
 	var species := 0
 	var total := 0
 	for fish in FishCatalog.entries():
@@ -200,6 +203,34 @@ func _numbers(save: Dictionary, id: String) -> String:
 	if Merchants.hearts(save, id) < Merchants.max_hearts():
 		next = tr("%d of %d pearls to the next heart.") % [Merchants.points(save, id) % Merchants.points_per_heart(), Merchants.points_per_heart()]
 	return next + " " + tr("Free ride offered: %d%% a day.") % roundi(Merchants.town_chance(save, id) * 100.0)
+
+
+## The True Sanbi King's page (issue #690): Met, not caught.
+func _king_card() -> Control:
+	var panel := PanelContainer.new()
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color("1b1630")
+	box.border_color = Color("ffd166")
+	box.set_border_width_all(1)
+	box.set_content_margin_all(4)
+	panel.add_theme_stylebox_override("panel", box)
+	panel.set_meta("true_king", true)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 2)
+	panel.add_child(column)
+	var pic := TextureRect.new()
+	pic.texture = TrueKingScene.frame(2)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.custom_minimum_size = Vector2(0, 75)
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	column.add_child(pic)
+	column.add_child(UiParts.line(tr("True Sanbi King"), 9, Color("ffd166")))
+	var day := int((SaveManager.data.get("true_king", {}) as Dictionary).get("met_day", 0))
+	column.add_child(_line(tr("Met, not caught: %s.") % VrakiDate.text(day), Color("c0cbdc"), true))
+	column.add_child(_line(tr("The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."), Color("9fc3d6"), true))
+	column.add_child(_line(tr("The True King's blessing: every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."), Color("63c74d"), true))
+	return panel
 
 
 func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
