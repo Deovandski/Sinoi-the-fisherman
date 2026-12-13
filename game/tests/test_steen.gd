@@ -17,6 +17,8 @@ func _init() -> void:
 	_test_market_counter()
 	_test_chew_at_once()
 	_test_lines()
+	await process_frame   # the stage needs the tree
+	_test_shake()
 	if _failures == 0:
 		print("STEEN OK")
 	quit(1 if _failures > 0 else 0)
@@ -136,3 +138,43 @@ func _check(ok: bool, what: String) -> void:
 	else:
 		_failures += 1
 		print("  FAIL ", what)
+
+
+## Shaky hands while he craves (issue #435): the stages' shake, and the box's
+## picture jumping in bursts while the game still reads the real box.
+func _test_shake() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.play.steen = {"sticks": 0, "without": 2}
+	_check(Steen.shake(save) == 0, "itchy: steady hands")
+	save.play.steen.without = 5
+	_check(Steen.shake(save) == 1, "craving: a 1 px shake")
+	save.play.steen.without = 9
+	_check(Steen.shake(save) == 2, "withdrawn: a 2 px shake")
+	var stage := FightStage.new()
+	stage.size = Vector2(180, 274)
+	root.add_child(stage)
+	stage.play(FightCatalog.create("slide_guide", stage.pad_side(), {"seed": 1}, 0.5))
+	stage.shake = 2
+	var moved := false
+	var widest := 0.0
+	for i in 600:   # ten seconds: at least one burst
+		stage._tremor(1.0 / 60.0)
+		var off := stage.tremor_offset()
+		moved = moved or off != Vector2.ZERO
+		widest = maxf(widest, maxf(absf(off.x), absf(off.y)))
+		if off != Vector2.ZERO:
+			_check(stage.box_view().position == stage.box_rect().position + off, "only the picture moves; the box stays put")
+			break
+	_check(moved and widest <= 2.0, "the picture jumps within 2 px (%.0f)" % widest)
+	stage.shake = 0
+	stage._tremor(1.0 / 60.0)
+	_check(stage.tremor_offset() == Vector2.ZERO, "steady again once he chews")
+	AccessSettings.calm = true
+	stage.shake = 2
+	var calm_moved := false
+	for i in 600:
+		stage._tremor(1.0 / 60.0)
+		calm_moved = calm_moved or stage.tremor_offset() != Vector2.ZERO
+	_check(not calm_moved, "Reduce flashing and motion keeps it still")
+	AccessSettings.calm = false
+	stage.queue_free()

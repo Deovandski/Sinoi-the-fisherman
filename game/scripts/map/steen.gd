@@ -117,6 +117,16 @@ static func difficulty(save: Dictionary) -> float:
 	return float(stage(save).get("difficulty", 0.0))
 
 
+## How many pixels the fight box's picture jumps while his hands shake today
+## (0: steady), and the bursts' timing (issue #435).
+static func shake(save: Dictionary) -> int:
+	return int(stage(save).get("shake", 0))
+
+
+static func tremor() -> Dictionary:
+	return config().get("tremor", {"every": [3.0, 6.0], "lasts": 0.6, "step": 0.06})
+
+
 ## How many fewer energy bars a night's sleep gives back.
 static func energy_cut(save: Dictionary) -> int:
 	return int(stage(save).get("energy", 0))
