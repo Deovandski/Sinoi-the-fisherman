@@ -87,8 +87,8 @@ static func buys(place: String, fish: String) -> bool:
 ## tossed (issue #349).
 static func buys_piece(place: String, data: Dictionary) -> bool:
 	var fish := str(data.get("fish", ""))
-	if Junk.is_junk(fish):
-		return has_market(place) and int(data.get("value", 0)) > 0
+	if Junk.is_junk(fish):   # a Hash find or a Kumurso glow: only the scientist (issue #721)
+		return has_market(place) and int(data.get("value", 0)) > 0 and Junk.sold_at_markets(fish)
 	return buys(place, fish)
 
 
@@ -143,7 +143,7 @@ static func sell(save: Dictionary, bag: Backpack, pieces: Array, place: String) 
 			continue
 		var data: Dictionary = piece.get("data", {})
 		var fish := str(data.get("fish", piece.item))
-		if not buys(place, fish) or (Junk.is_junk(fish) and int(data.get("value", 0)) <= 0):
+		if not buys(place, fish) or (Junk.is_junk(fish) and (int(data.get("value", 0)) <= 0 or not Junk.sold_at_markets(fish))):
 			continue
 		sold += 1
 		if not data.has("fish"):

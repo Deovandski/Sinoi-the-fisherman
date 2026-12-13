@@ -2200,11 +2200,93 @@ def junk_icon(name):
         rect(img, 7, 6, 9, 13, "white")
         rect(img, 6, 2, 10, 3, "wood")         # the stopper
         put(img, 8, 5, "grey")
+    elif name == "hash_rakuja_vine":       # Hash finds (issue #721): the plain one, warped and sickly
+        for i in range(14):
+            put(img, 1 + i, 9 + round(3 * math.sin(i / 1.2)), "plum_dk")
+            put(img, 1 + i, 8 + round(3 * math.sin(i / 1.2)), "green")
+        for x, y in [(4, 5), (10, 13)]:
+            disc(img, x, y, 1.8, "purple")      # swollen fruit
+        put(img, 13, 5, "pink_hot")
+    elif name == "hash_cocona":
+        disc(img, 8, 9, 5.5, "wood_dk")
+        disc(img, 10, 7, 3, "plum_dk")          # a lump that shouldn't be there
+        put(img, 6, 8, "green")
+        put(img, 7, 11, "green")
+        put(img, 5, 10, "ink")
+    elif name == "hash_steen_stick":
+        line(img, 3, 13, 12, 3, "green_dk")
+        line(img, 4, 13, 13, 3, "plum_dk")
+        disc(img, 8, 8, 2, "purple")           # a knot gone wrong
+        put(img, 11, 4, "pink_hot")
+    elif name == "hash_lakata_cap":
+        ellipse(img, 8, 7, 6, 3.5, "purple")
+        ellipse(img, 10, 6, 2.5, 1.5, "green")
+        rect(img, 7, 10, 9, 14, "sand")
+        put(img, 5, 6, "white")
+        put(img, 11, 8, "white")
+    elif name == "hash_wooly_tuft":
+        for x, y, r in ((6, 9, 3.5), (10, 8, 3.5), (8, 11, 3)):
+            disc(img, x, y, r, "grey_lt")
+        disc(img, 9, 9, 2, "plum_dk")          # bald patch
+        put(img, 5, 7, "green")
+    elif name == "hash_winga_feather":
+        line(img, 3, 14, 13, 2, "wood_dk")
+        for i in range(8):
+            put(img, 6 + i, 10 - i, "plum_dk")
+            put(img, 7 + i, 11 - i, "green")
+        put(img, 9, 8, CLEAR)                  # torn
+        put(img, 10, 7, CLEAR)
+    elif name == "hash_egua_hoof":
+        poly(img, [(4, 13), (5, 6), (11, 5), (12, 13)], "grey_dk")
+        rect(img, 4, 12, 12, 13, "ink")
+        rect(img, 6, 3, 10, 5, "plum_dk")      # the leg's stump
+        put(img, 8, 9, "green")
+    elif name == "kumurso_glow":
+        disc(img, 8, 8, 5.5, "green_dk")
+        disc(img, 8, 8, 3.5, "green")
+        disc(img, 8, 8, 1.6, "yellow")
+        put(img, 3, 13, "grey")                # a scrap of its skin
+        put(img, 4, 13, "grey")
     elif name == "loose_pearl":
         disc(img, 8, 9, 3.5, "white")
         disc(img, 7, 8, 1.2, "pink_lt")
         put(img, 10, 11, "grey_lt")
     return outline(img, "ink")
+
+
+
+# --- Forway's scientist (issue #721) -----------------------------------------------------
+# Deovandski: "Go with Luny lookalike" (the World Lore's Luny, born in Forway and trained as a
+# court scientist): her shape, long dark hair and a laced bodice, but not her, in Forway's black
+# like the tailors (#658, REGION_CLOTH). 48 x 48, two frames: she holds a vial up to the light and
+# it turns from green to blue. At her table: a lens and a fish.
+
+def scientist_frame(f):
+    main, dark, light = REGION_CLOTH["forway"]
+    img = new(48, 48)
+    poly(img, [(15, 44), (33, 44), (30, 22), (18, 22)], main)       # the long coat
+    rect(img, 21, 22, 27, 30, "white")                              # the blouse
+    for y in (24, 26, 28):
+        line(img, 22, y, 26, y + 1, dark)                           # the laced bodice
+    ellipse(img, 24, 14, 6.5, 8, "ink")                             # long dark hair
+    rect(img, 18, 14, 30, 26, "ink")
+    ellipse(img, 24, 15, 4.5, 5.5, "skin")
+    put(img, 22, 15, "ink"); put(img, 26, 15, "ink")
+    line(img, 23, 18, 25, 18, "pink")
+    hx, hy = (36, 22) if f == 0 else (36, 20)
+    line(img, 30, 27, hx, hy + 3, main); disc(img, hx, hy + 2, 1.5, "skin")
+    rect(img, hx - 1, hy - 5, hx + 1, hy, "white")
+    rect(img, hx - 1, hy - 3, hx + 1, hy, "green" if f == 0 else "cyan")
+    rect(img, 4, 40, 44, 41, "wood"); rect(img, 6, 42, 8, 47, "wood_dk"); rect(img, 40, 42, 42, 47, "wood_dk")
+    ellipse(img, 10, 37, 4, 2, "blue"); put(img, 7, 37, "ink")
+    disc(img, 40, 36, 2.5, "cyan"); line(img, 42, 38, 44, 40, "wood_dk")
+    return outline(img, "ink")
+
+
+def build_scientist():
+    out = os.path.join(OUT, "characters")
+    for f in range(2):
+        save(scientist_frame(f), os.path.join(out, "scientist_%d.png" % f))
 
 
 def build_junk():
@@ -3939,6 +4021,7 @@ def main():
     build_land_markers()
     build_grill()
     build_junk()
+    build_scientist()
     boats = build_boats()
     spots = build_spots()
     build_intro()

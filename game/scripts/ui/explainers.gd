@@ -88,6 +88,8 @@ static func place(kind: String) -> Dictionary:
 			return _card(TranslationServer.translate("Barter with a Cruro"), TranslationServer.translate("There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."), HudIcons.icon("barter"))
 		"styles":
 			return _card(TranslationServer.translate("Tailor shop"), TranslationServer.translate("The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."), HudIcons.icon("styles"))
+		"science":
+			return _card(TranslationServer.translate("Scientist"), TranslationServer.translate("Forway's scientist posts a few requests each month: a combo of fish or Hash finds. Bring all of one at once and she pays three times Forway's market for them, and you learn from it. Closed on Forrday."), HudIcons.icon("science"))
 		"eat":
 			return _card(TranslationServer.translate("Restaurant"), TranslationServer.translate("The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."), HudIcons.icon("eat"))
 		"craft":

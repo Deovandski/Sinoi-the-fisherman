@@ -318,6 +318,28 @@ func _bounties() -> void:
 			line.add_child(_tag(tr("Bring one"), Color("5a6988")))
 		_box.add_child(panel)
 	_box.add_child(_label(tr("New bounties every day, and every embassy posts its own."), 7, Color("5a6988")))
+	_proofs()
+
+
+## Proof of a Hash creature (issue #721; the World Lore's Beasts › Hash {X}: one
+## piece is brought back as proof): a Hash piece from the line counts.
+func _proofs() -> void:
+	var left := Junk.proof_left(_save, _place)
+	var line := Money.text(tr("A piece of a Hash creature counts as proof: %s each.") + " " + (tr_n("%d more today.", "%d more today.", left) % left), [Junk.proof_pearls()], 7, Color("c0cbdc"))
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_box.add_child(line)
+	var n := Junk.proofs(_bag).size()
+	if left > 0 and n > 0:
+		_box.add_child(UiParts.button(tr_n("Hand in a Hash piece (%d in your backpack)", "Hand in a Hash piece (%d in your backpack)", n) % n, _hand_in_proof, 8))
+
+
+func _hand_in_proof() -> void:
+	if Junk.hand_in_proof(_save, _bag, _place) < 0:
+		return
+	_save.play.backpack = _bag.to_dict()
+	get_node("/root/SaveManager").save_local()
+	Sound.play("coin")
+	_refresh()
 
 
 func _junk() -> void:

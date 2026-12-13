@@ -1,0 +1,17 @@
+{
+	"_about": [
+		"Forway's scientist (issue #721; Deovandski on #691, 2026-12-13: \"just like the embassy/tailor tab, let's create a scientist tab. Forway will have it and it will be basically bounties for random fish, but given by a scientist in Forway ... Prices are 3x market if you bring the specific combo of fish the scientist wants\").",
+		"On the mock-up he chose: \"Go with Luny lookalike\" (the World Lore's Luny, born in Forway and trained as a court scientist; the scientist has her shape, but isn't her, in Forway's black like the tailors, #658); closed on Forrday like the embassy (\"Yes\"); requests by the month, \"so there is enough time to go back around\"; Hash pieces asked for too (\"Yes\"); XP for a request handed over (\"Yes\").",
+		"'requests' is how many he posts each Vraki month (a month is a season); each comes from a RandomNumberGenerator seeded with the month and Forway, so every game posts the same ones (the same rolls in every game, #636). Each request can be handed over once that month.",
+		"'kinds' are the shapes a request takes, in turn: 'fish' asks for two kinds of plain fish that bite this season; 'hash_and_fish' a Hash fish and a plain one; 'finds' one or two of the Hash finds and the Kumurso glow (junk.json, 'hash' or 'market': false). 'count' is how many of each, from 1 to its value.",
+		"He pays 'factor' times what Forway's market pays today for the pieces handed over; for a piece no market buys (a Hash find, the glow) or a Hash fish, its own worth. The pay goes through Forway's share while Sinoi owes Forway, like every pay.",
+		"'xp' is the XP per piece handed over, on top of a fish's own XP (Skills.xp_for).",
+		"The numbers are Claude's first guess, to tune by playing."
+	],
+	"place": "Forway",
+	"requests": 3,
+	"kinds": ["fish", "hash_and_fish", "finds"],
+	"count": 2,
+	"factor": 3,
+	"xp": 1
+}

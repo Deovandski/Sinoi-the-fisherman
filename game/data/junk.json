@@ -12,6 +12,9 @@
 		"'cleanup' (Deovandski: \"junk bounties (an embassy or market pays for cleaning up junk)\"): every embassy pays 'pearls' for each piece of junk (not treasure) handed in, up to 'per_day' a day.",
 		"'crafted' items (issue #351) never come up on the line: Sinoi makes them (crafting.json). They sell like junk. Their names, lines and worth follow the World Lore's Natural and Crafted Resources › Crafted from Junk (Deovandski/HusbandOutWorld#238, Q&A P14; issue #508): Braided Rope ~5 Pearls, White Ink ~10 a bottle, so their ranges are centred there.",
 		"'use' (issue #508; Deovandski: \"Do the followup\"): Cut Bait (~1) and Rakuja Gel (~8) are carried and sold like the rest, and on a trip they're used by themselves (crafting.json › rules): a cut bait goes on the hook whenever none is on it, a Rakuja gel goes on the reel when it snows.",
+		"Hash finds (issue #721; Deovandski on #691: \"It's a good start. It tracks to the lore\"; the World Lore's Beasts › Hash {X}, HusbandOutWorld#245, Q16): items with 'hash': true never come up in the plain pools; on Hash water, 'hash.share' (by the water's Hash band, waters.json; none in band 4 or no band) of what isn't a fish is one of them instead, by weight.",
+		"Hash flora (kind junk, 'hash': true) is unfit to use; 'market': false means no market buys it (only Forway's scientist, scientist.json), and the embassies' cleanup doesn't take it. The Hash pieces (kind 'hash_piece') are proof for an embassy's Hash bounty (Deovandski: \"If there is a bounty, then sure\"): 'hash.proof_pearls' each, up to 'hash.proof_per_day' a day at each embassy, and the scientist asks for them too.",
+		"Kumurso Glow (Fauna › Kumurso: scientists buy its glow) is a treasure that comes up only on Lukewarm Lake by Flatland, where the Kumurso swims; no market buys it, only the scientist.",
 		"Chances, weights, worth, shapes and the cleanup pay are Claude's first guess, to tune by playing."
 	],
 	"rules": {
@@ -22,11 +25,20 @@
 			"difficulty": [0.05, 0.15]
 		},
 		"stone_buyers": {"item": "junk_spent_nari_stone", "places": ["Forway", "Sanbi", "Tolerideme", "Freeish", "Gandew"], "factor": 4},
-		"cleanup": {"pearls": 2, "per_day": 3}
+		"cleanup": {"pearls": 2, "per_day": 3},
+		"hash": {
+			"share": {"1": 0.3, "2": 0.2, "3": 0.08},
+			"proof_pearls": 15,
+			"proof_per_day": 2
+		}
 	},
 	"items": [
 		{"id": "junk_empty_nari_gel_vial", "kind": "junk", "name": "Empty Nari Gel Vial", "lore": "Everyone buys nari gels, so their empty vials end up everywhere, the water included.", "pearls": [0, 1], "shape": ["X"], "weight": 3},
 		{"id": "junk_half_eaten_fish", "kind": "junk", "name": "Half-eaten Fish", "lore": "Something bigger got to it first. Good for scraps or bait.", "pearls": [1, 2], "shape": ["XX"], "weight": 3, "waters": ["ocean", "shore"]},
+		{"id": "junk_hash_cocona", "kind": "junk", "hash": true, "name": "Hash Cocona", "lore": "A Cocona that grew wrong by the water and fell in. Unfit to eat, like all Hash flora: only scientists buy it, as a curio.", "pearls": [8, 14], "market": false, "shape": ["XX"], "weight": 3, "waters": ["ocean", "shore"]},
+		{"id": "junk_hash_lakata_cap", "kind": "junk", "hash": true, "name": "Hash Lakata Cap", "lore": "A Lakata mushroom cap gone strange by Hifuna's water. Only scientists buy it, as a curio.", "pearls": [6, 12], "market": false, "shape": ["X"], "weight": 3, "waters": ["lake", "river"]},
+		{"id": "junk_hash_rakuja_vine", "kind": "junk", "hash": true, "name": "Hash Rakuja Vine", "lore": "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio.", "pearls": [8, 14], "market": false, "shape": ["XXX"], "weight": 2, "seasons": {"winter": 3.0, "fall": 1.0, "spring": 0.5, "summer": 0.0}},
+		{"id": "junk_hash_steen_stick", "kind": "junk", "hash": true, "name": "Hash Steen Stick", "lore": "Steen that grew warped by the water. Not even Sinoi will chew it: only scientists buy it, as a curio.", "pearls": [6, 10], "market": false, "shape": ["XX"], "weight": 3},
 		{"id": "junk_old_boot", "kind": "junk", "name": "Old Boot", "lore": "A boot someone lost to the water. Fishers toss it.", "pearls": [0, 0], "shape": ["X", "XX"], "weight": 3},
 		{"id": "junk_rakuja_vine", "kind": "junk", "name": "Rakuja Vine", "lore": "A torn strand of the vine that only grows where it's cold.", "pearls": [2, 4], "shape": ["XXX"], "weight": 2, "seasons": {"winter": 3.0, "fall": 1.0, "spring": 0.5, "summer": 0.0}},
 		{"id": "junk_rubbery_vine", "kind": "junk", "name": "Rubbery Vine", "lore": "A length of the Wood People's rubbery vine. Good as rope.", "pearls": [1, 2], "shape": ["XXX"], "weight": 2, "waters": ["lake", "river", "shore"]},
@@ -35,6 +47,9 @@
 		{"id": "junk_sweetlake_bottled_water", "kind": "junk", "name": "Sweetlake Bottled Water", "lore": "The snake oil salesman's water, still sealed. Never worth its price.", "pearls": [0, 0], "shape": ["X", "X"], "weight": 1},
 		{"id": "junk_white_coral", "kind": "junk", "name": "White Coral", "lore": "The kind used for white ink. Found near Cruroland.", "pearls": [3, 6], "shape": ["XX"], "weight": 1, "places": ["Cruro", "Sanbi", "Tastyleaf"]},
 		{"id": "junk_winga_writing_feather", "kind": "junk", "name": "Winga Writing Feather", "lore": "Someone dropped it in the water. It still writes once it dries.", "pearls": [1, 2], "shape": ["X", "X"], "weight": 1.5},
+		{"id": "junk_hash_egua_hoof", "kind": "hash_piece", "hash": true, "name": "Hash Egua Hoof", "lore": "The hoof of a drowned Hash Egua, snagged on the line. Any embassy takes it as proof for a Hash bounty.", "pearls": [5, 10], "market": false, "shape": ["X"], "weight": 2},
+		{"id": "junk_hash_winga_feather", "kind": "hash_piece", "hash": true, "name": "Hash Winga Feather", "lore": "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty.", "pearls": [5, 10], "market": false, "shape": ["X"], "weight": 3},
+		{"id": "junk_hash_wooly_tuft", "kind": "hash_piece", "hash": true, "name": "Hash Wooly Tuft", "lore": "A tuft off a drowned Hash Wooly, snagged on the line. Any embassy takes it as proof for a Hash bounty.", "pearls": [5, 10], "market": false, "shape": ["X"], "weight": 3},
 		{"id": "junk_braided_rope", "kind": "crafted", "name": "Braided Rope", "lore": "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing.", "pearls": [4, 6], "shape": ["XX"], "weight": 0},
 		{"id": "junk_cut_bait", "kind": "crafted", "name": "Cut Bait", "lore": "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts.", "pearls": [1, 1], "shape": ["X"], "weight": 0, "use": "bait"},
 		{"id": "junk_rakuja_gel", "kind": "crafted", "name": "Rakuja Gel", "lore": "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line.", "pearls": [6, 10], "shape": ["X"], "weight": 0, "use": "gel"},
@@ -43,6 +58,7 @@
 		{"id": "junk_gold_ring", "kind": "treasure", "name": "Gold Ring", "lore": "A gold ring someone lost to the water.", "pearls": [60, 120], "shape": ["X"], "weight": 1},
 		{"id": "junk_iron_ring", "kind": "treasure", "name": "Iron Ring", "lore": "A plain iron ring someone lost to the water.", "pearls": [5, 10], "shape": ["X"], "weight": 3},
 		{"id": "junk_jewelry", "kind": "treasure", "name": "Jewelry", "lore": "A necklace or a bracelet someone lost to the water.", "pearls": [50, 150], "shape": ["XX"], "weight": 1},
+		{"id": "junk_kumurso_glow", "kind": "treasure", "name": "Kumurso Glow", "lore": "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it.", "pearls": [20, 40], "market": false, "shape": ["X"], "weight": 1, "waters": ["lake"], "places": ["Flatland"]},
 		{"id": "junk_leather_bag_of_balls", "kind": "treasure", "name": "Leather Bag of Balls", "lore": "Someone's purse, lost to the water with the balls still inside. Finders keepers.", "pearls": [50, 300], "shape": ["XX", "XX"], "weight": 0.3, "purse": true},
 		{"id": "junk_loose_pearl", "kind": "treasure", "name": "Loose Pearl", "lore": "A real pearl, not the coin, found loose in the mud.", "pearls": [15, 30], "shape": ["X"], "weight": 2},
 		{"id": "junk_pearl_ring", "kind": "treasure", "name": "Pearl Ring", "lore": "A ring set with a pearl, lost to the water.", "pearls": [40, 80], "shape": ["X"], "weight": 1}

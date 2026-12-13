@@ -86,6 +86,18 @@ Deovandski (2026-12-06, from watching his dad play the prototype): "add the opti
 
 ![End Lake, then a gold ring on the line; from a boat with a net: the Rod / Net switch, "Hauled in 3 catches!", and the pack with the haul in the hand.](img/2026-12-10-junk-and-net.png)
 
+### Hash finds and Forway's scientist (built, [#721](https://github.com/Deovandski/Sinoi-the-fisherman/issues/721))
+
+Deovandski on [#691](https://github.com/Deovandski/Sinoi-the-fisherman/issues/691) (2026-12-13): the Hash finds are "a good start. It tracks to the lore"; a bounty on the pieces "If there is a bounty, then sure"; and "just like the embassy/tailor tab, let's create a scientist tab. Forway will have it and it will be basically bounties for random fish, but given by a scientist in Forway. Pull a look-alike from world lore for the UX proposal. Prices are 3x market if you bring the specific combo of fish the scientist wants." His later answers: "Go with Luny lookalike. Closed on Forrday? Yes. … Have it be monthly/seasonal so there is enough time to go back around. Should he ask for the Hash pieces too? Yes. XP for handing one over? Yes." The finds are in the World Lore's Q&A ([HusbandOutWorld#245](https://github.com/Deovandski/HusbandOutWorld/pull/245)).
+
+- **Hash finds on the line.** On Hash water some of the junk is a Hash find instead: 30% of it on band-1 water, 20% on band 2, 8% on band 3, none further out (`junk.json` › `rules.hash.share`). Four Hash plants that grow by the water (a Hash Rakuja vine, mostly in winter like the Rakuja; a Hash Cocona by the sea; a Hash Lakata cap by lakes and rivers; a Hash Steen stick), three pieces of drowned Hash creatures (a Wooly tuft, a Winga feather, an Egua hoof) and, at Flatland's lake only, a Kumurso's glow.
+- **Unfit, so no market buys them** (the lore: Hash flora is unfit to eat). They take room in the backpack like any find; only the scientist buys them (`"market": false`).
+- **Proof for a Hash bounty.** The three pieces are proof: any embassy pays 15 for one, two a day at each embassy (the embassy's Bounties, next to the cleanup bounty).
+- **The scientist** sits in Forway, a Luny look-alike (not Luny) in Forway's black, holding up a vial that glows green, then blue. Her tile is in Forway's pop-up beside the Embassy and the Tailor; she's closed on Forrday.
+- **Monthly requests:** three a month, the same in every game (seeded by the month and Forway). One is a pair of fish in season, one a Hash fish with its plain kind, one a pair of Hash finds. Sinoi brings all of one at once and she pays three times Forway's market for it (a find no market buys counts at its own worth), through Forway's and the sharks' cut like any sale, and he gets XP for each piece. A request done is done for the month.
+- **Left out for now:** a quality the request asks for (asked on #691, not answered yet).
+- Rules: `Science` (`scripts/map/science.gd`), `data/scientist.json`, `ScientistPanel`; the finds in `junk.json` and `Junk`. Save version 61: `play.science`. Tests: `test_scientist.gd`.
+
 ### Crafting (built, [#351](https://github.com/Deovandski/Sinoi-the-fisherman/issues/351))
 
 Research by Deovandski and Claude. Claude proposed recipes from each junk item's *Usage* line in the World Lore, and three places to craft; Deo picked the recipes and the rules (2026-12-11).

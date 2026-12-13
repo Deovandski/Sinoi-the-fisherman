@@ -198,7 +198,12 @@ func _show_category(index: int) -> void:
 		var led := StatusLights.new(AssetStatus.state(AssetCatalog.key_of(_items[i])), true)
 		led.position = Vector2(TILE.x - 9, 2)
 		tile.add_child(led)
-		var name_label := UiParts.small_label(Color("9fc3d6"))
+		# A plain Label, not a FitLabel: a FitLabel never goes narrower than its
+		# widest word, and a long one-word name (German "Wissenschaftlerin", #721)
+		# would widen its column off the screen. This one breaks inside the word.
+		var name_label := Label.new()
+		name_label.add_theme_color_override("font_color", Color("9fc3d6"))
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		name_label.text = tr(str(_items[i].name))
 		name_label.custom_minimum_size = Vector2(TILE.x, 0)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -212,6 +212,22 @@ const SWITCHES := {
 }
 
 const PLACES := {
+	# Forway's scientist (issue #721): a flask of green with a bubble.
+	"science": [
+		"....ZZZZZ....",
+		"....ZWWWZ....",
+		".....ZWZ.....",
+		".....ZWZ.....",
+		"....ZWWWZ....",
+		"...ZWeeeWZ...",
+		"..ZWeeWeeWZ..",
+		".ZWeeeeeeeWZ.",
+		".ZeeeWeeeeeZ.",
+		"ZeeeeeeeWeeeZ",
+		"ZeeeeeeeeeeeZ",
+		".ZeeeeeeeeeZ.",
+		"..ZZZZZZZZZ..",
+	],
 	# A restaurant (issue #712): a steaming bowl with chopsticks.
 	"eat": [
 		"..S..S.....Z.",
