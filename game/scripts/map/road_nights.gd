@@ -7,8 +7,11 @@ extends RefCounted
 ## After every circle Sinoi sleeps at one of:
 ## - a campfire: free, on every road on land (Deovandski, 2026-12-13, #783:
 ##   "standardize campfire always available and remove Rough as option");
-## - a road inn: at every circle of a main road, every other circle elsewhere;
-##   mostly pearl inns, a few amethyst or aquamarine at a markup;
+## - a road inn: only where the World Lore names one (inns.json "road" ›
+##   "names"; Deovandski, 2026-12-13, #806: "remove the inns as an option if
+##   there is no name attached to them"); mostly pearl inns, a few amethyst
+##   or aquamarine at a markup. (Before #806 one stood at every circle of a
+##   main road and every other circle elsewhere.)
 ## - the travelling merchants' campfire, when that event invited him: free,
 ##   as good as an amethyst inn;
 ## - on deck, out at sea (issue #282: no inns, campfires or camps there).
@@ -36,11 +39,10 @@ static func inn_on(a: String, b: String, k: int) -> String:
 	var ck := k if str(r.from) == a else n - 1 - k   # counted the way routes.json lists the road
 	if ck < 0 or ck >= n:
 		return ""
-	var road := Inn.road()
-	var every: Dictionary = road.get("every", {})
-	var step := maxi(int(every.get("main", 1)) if Travel.is_main_road(a, b) else int(every.get("other", 2)), 1)
-	if (ck + 1) % step != 0 and _named(str(r.from), str(r.to), ck) == "":   # a road inn the lore names is always there (issue #360)
+	# Only an inn the World Lore names (#806).
+	if _named(str(r.from), str(r.to), ck) == "":
 		return ""
+	var road := Inn.road()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("road-inn|%s|%s|%d" % [str(r.from), str(r.to), ck])
 	var x := rng.randf()

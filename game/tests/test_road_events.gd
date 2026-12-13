@@ -196,15 +196,16 @@ func _test_seasons() -> void:
 func _test_nights() -> void:
 	var main := Travel.find("Sanbi", "Forway")
 	var other := Travel.find("Sanbi", "Cruro")   # a land road off the main roads (sea lanes have no inns, #282)
-	var every := true
-	for i in int(main.circles):
-		every = every and RoadNights.inn_at(main, i) != ""
-	_check(every, "a main road has a road inn at every circle")
-	var count := 0
-	for i in int(other.circles):
-		if RoadNights.inn_at(other, i) != "":
-			count += 1
-	_check(count == int(other.circles) / 2, "other roads have one every other circle (%d of %d)" % [count, other.circles])
+	# A road inn only where the World Lore names one (#806).
+	var named := 0
+	var only_named := true
+	for trip in [main, other]:
+		for i in int(trip.circles):
+			var inn := RoadNights.inn_at(trip, i)
+			only_named = only_named and ((inn != "") == (RoadNights.name_at(trip, i) != ""))
+			if inn != "":
+				named += 1
+	_check(only_named and named == 2, "road inns stand only where the lore names one (%d between Sanbi and Forway, none to Cruro)" % named)
 	var sea := Travel.find("Sanbi", "Endlessfog")
 	_check(range(int(sea.circles)).all(func(k): return RoadNights.inn_at(sea, k) == ""), "sea lanes have none (issue #282)")
 	var back := Travel.find("Forway", "Sanbi")
