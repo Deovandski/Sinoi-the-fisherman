@@ -3193,6 +3193,10 @@ msgstr ""
 msgid "Fishing: %s"
 msgstr ""
 
+#: scripts/ui/market_menu.gd
+msgid "Fishmonger"
+msgstr ""
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: The fish aren't going to walk to me. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fis’ain’gon’walk’ta’me’"
 msgstr ""
@@ -5258,7 +5262,6 @@ msgstr ""
 
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
-#: scripts/ui/market_menu.gd
 msgid "Market"
 msgstr ""
 
@@ -7186,6 +7189,11 @@ msgstr ""
 #: scripts/ui/market_menu.gd
 #, c-format
 msgid "%s fishing store"
+msgstr ""
+
+#: scripts/ui/market_menu.gd
+#, c-format
+msgid "%s fishmonger"
 msgstr ""
 
 #: scripts/winga_mail_screen.gd

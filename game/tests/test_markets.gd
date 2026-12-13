@@ -310,6 +310,9 @@ func _test_sections() -> void:
 	_check(Market.stalls_of("") == [], "no section: every stall")
 	_check(MarketMenu.section_name("fishing_store").ends_with("♥"), "the Fishing Store has its heart")
 	_check(MarketMenu.title("camping", "Sanbi") == "Sanbi camping", "a section's title names the town")
+	_check(MarketMenu.section_name("market") == "Fishmonger" and MarketMenu.title("market", "Sanbi") == "Sanbi fishmonger", "the fish section is the Fishmonger (#787)")
+	_check(MarketMenu.title("", "Sanbi") == "Sanbi market", "the menu itself is still the town's market")
+	_check(MarketMenu.section_icon("market") == HudIcons.icon("fishmonger") and HudIcons.icon("fishmonger") != HudIcons.icon("market"), "with its own icon")
 
 
 func _test_explainers() -> void:

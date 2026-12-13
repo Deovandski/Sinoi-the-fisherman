@@ -405,6 +405,23 @@ const PLACES := {
 		".BBBBBBBBBBB.",
 		".............",
 	],
+	# The Fishmonger (#787; Deovandski: the market's fish section becomes the
+	# Fishmonger, "propose a new icon for it"): a cleaver over a fish.
+	"fishmonger": [
+		"........SSSS.",
+		"........SWWS.",
+		".......SWWS..",
+		"......SWWS...",
+		".....BSSS....",
+		"....BB.......",
+		"...BB........",
+		".............",
+		"..nnnnnn...n.",
+		".nZNNNNNNnnn.",
+		".nNNwwwwNNNn.",
+		"..nnnnnn...n.",
+		".............",
+	],
 	"inn": [
 		"........YY...",
 		".......Y.....",

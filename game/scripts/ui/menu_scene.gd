@@ -13,7 +13,8 @@ extends Control
 ## (menu/menu_boat) takes the tailor's boat paint, the rod (menu/menu_rod)
 ## shows the one he carries (tag <weight>_<ball>), and Sinoi (menu/menu_sinoi)
 ## carries the "zzz" slice. Now and then something pops up in the water
-## (game/data/menu_events.json): every 9 seconds a roll of 1 in 39, then one
+## (game/data/menu_events.json): every 3 seconds a roll of 1 in 39 (9 until
+## #787: "every 1/39 every 3 seconds"), then one
 ## of the list, each as likely (Deovandski on #703: "Have something appear at
 ## 1/39 chance in the background every 9 seconds, and then one of those will
 ## happen with equal probability. Keep a list in case we add more random
@@ -116,7 +117,7 @@ static func events_data() -> Dictionary:
 
 
 static func every() -> float:
-	return float(events_data().get("every", 9.0))
+	return float(events_data().get("every", 3.0))
 
 
 static func odds() -> int:
@@ -173,7 +174,7 @@ func _process(delta: float) -> void:
 			_event_t += delta
 			if _event_t >= (_event.sheet as Sheet).length(str(_event.tag)):
 				_event = {}
-		else:
+		else:   # no roll while one plays, however long it is (#787)
 			_roll += delta
 			if _roll >= every():
 				_roll -= every()

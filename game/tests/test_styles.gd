@@ -208,13 +208,15 @@ func _test_home_layers_702() -> void:
 		var s := Sheet.open(MenuScene.LAYERS + sheet)
 		_check(s != null and s.has_tag("sleep") and s.size == Vector2(240, 440), "%s lies on the sky's canvas" % sheet)
 	_check(Sheet.open(MenuScene.LAYERS + "menu_sinoi").slice("zzz", 0).x >= 0.0, "Sinoi's layer marks his snore")
-	# Things in the water (#703): 1 in 39 every 9 s, then one of the list.
-	_check(MenuScene.odds() == 39 and is_equal_approx(MenuScene.every(), 9.0), "1 in 39 every 9 seconds")
+	# Things in the water (#703): 1 in 39 every 3 s (#787; it was 9), then one
+	# of the list. No roll while one plays, so a long one (the bottle, the
+	# burial boat) is never cut off or doubled.
+	_check(MenuScene.odds() == 39 and is_equal_approx(MenuScene.every(), 3.0), "1 in 39 every 3 seconds (#787)")
 	var events: Array = MenuScene.events_data().get("events", [])
 	_check(events.size() >= 8 and str(events[0].id) == "king", "the King and the other seven are on the list")
 	for e in events:
 		var sheet := Sheet.open("res://assets/placeholder/" + str(e.sheet))
-		_check(sheet != null and sheet.has_tag(str(e.get("tag", "play"))) and sheet.size == Vector2(240, 440) and sheet.length(str(e.get("tag", "play"))) < MenuScene.every(), "%s lies on the sky's canvas and ends before the next roll" % e.id)
+		_check(sheet != null and sheet.has_tag(str(e.get("tag", "play"))) and sheet.size == Vector2(240, 440) and sheet.length(str(e.get("tag", "play"))) > 0.0, "%s lies on the sky's canvas and plays" % e.id)
 	var seen := {}
 	for i in 800:
 		seen[str(MenuScene.pick_event(i / 800.0).id)] = int(seen.get(str(MenuScene.pick_event(i / 800.0).id), 0)) + 1

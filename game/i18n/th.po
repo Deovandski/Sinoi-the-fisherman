@@ -2714,6 +2714,9 @@ msgstr "ร้านอุปกรณ์ตกปลา"
 msgid "Fishing: %s"
 msgstr "ตกปลา: %s"
 
+msgid "Fishmonger"
+msgstr "ร้านขายปลา"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: The fish aren't going to walk to me. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fis’ain’gon’walk’ta’me’"
 msgstr "ปลา’ไม่’เดิน’มา’หา’ข้า’หรอก’"
@@ -6127,6 +6130,10 @@ msgstr "เอกัว %s"
 #, c-format
 msgid "%s fishing store"
 msgstr "ร้านอุปกรณ์ตกปลา %s"
+
+#, c-format
+msgid "%s fishmonger"
+msgstr "ร้านขายปลา %s"
 
 #, c-format
 msgid "%s gave Sinoi more time."
