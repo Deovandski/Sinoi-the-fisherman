@@ -25,7 +25,7 @@ func _initialize() -> void:
 	# every other place can still be reached from Sanbi.
 	_check(Travel.off_limits("Hifuna") and Travel.find("Sanbi", "Hifuna").is_empty(), "no way to Hifuna")
 	# Too cold or too hot for him (issue #200): no trips there or through.
-	for pair in [["Hifuna", "danger"], ["Bahyum", "danger"], ["Aldemeri", "danger"], ["Fuhrair", "cold"], ["Old Fuhrair", "cold"], ["Gandew", "hot"], ["Sundeath", "hot"], ["Endlessboil", "hot"]]:
+	for pair in [["Hifuna", "danger"], ["Bahyum", "danger"], ["Aldemeri", "danger"], ["Fuhrair", "cold"], ["Old Fuhrair", "cold"], ["Gandew", "hot"]]:
 		_check(Travel.off_limits_why(pair[0]) == pair[1] and Travel.find("Sanbi", pair[0]).is_empty(), "%s is off limits (%s)" % pair)
 		_check(SinoiReaction.for_place(pair[0]).tag == {"danger": "scared", "cold": "cold", "hot": "hot"}[pair[1]], "%s shows him %s" % pair)
 	_check(Travel.off_limits_why("Sanbi") == "" and not Travel.off_limits("Flatland"), "the other places are open")
@@ -125,8 +125,17 @@ func _test_travel() -> void:
 func _test_fishing() -> void:
 	_check(Travel.fishing("Sanbi").size() == 2 and Travel.fishing("Sanbi")[1].kind == "ocean", "Sanbi has shore and ocean fishing")
 	_check(Travel.fishing("Flatland")[0].kind == "lake", "Flatland fishes its lake")
-	for dry in ["Sundeath", "Gandew", "Hifuna"]:
+	for dry in ["Gandew", "Hifuna"]:
 		_check(Travel.fishing(dry).is_empty(), "%s has nothing to fish" % dry)
+	# Issue #708: Sundeath fishes the Midridge Ponds, and Endlessboil is a
+	# fishing spot whose Boiling Lake takes gear and burns energy twice as fast.
+	for open in ["Sundeath", "Endlessboil"]:
+		_check(not Travel.off_limits(open), "%s is open to him (#708)" % open)
+	_check(Travel.fishing("Sundeath")[0].water == "F10", "Sundeath fishes the Midridge Ponds")
+	var boil: Dictionary = Travel.fishing("Endlessboil")[0]
+	_check(boil.needs.ball == "sapphire" and float(boil.energy_rate) == 2.0, "the Boiling Lake needs a Sapphire rod and burns energy twice as fast")
+	_check(not Market.has_market("Endlessboil") and not Loans.has_embassy("Endlessboil") and not Loans.has_shark("Endlessboil") and not Styles.has_shop("Endlessboil"), "Endlessboil: no market, embassy, shark or tailor")
+	_check(Inn.tiers_at("Endlessboil").size() >= 1, "Endlessboil: a place to sleep")
 	_check(Travel.kind_name("ocean") == "Ocean", "kinds have names")
 
 

@@ -562,6 +562,9 @@ func _build_popup() -> void:
 	x.visible = not (docked() and _selected == _map.here)
 	head.add_child(x)
 	_box.add_child(head)
+	# A fishing spot (issue #708): all he can do there is fish and sleep.
+	if str(place.get("kind", "")) == "fishing_spot":
+		_box.add_child(_small(tr("Fishing spot: all Sinoi can do here is fish and sleep.")))
 	# A place he won't go to: only him reacting and why (issue #200). (An
 	# older save can have him there already: then it's just where he is.)
 	if Travel.off_limits(_selected) and _selected != _map.here:
@@ -1217,7 +1220,9 @@ func _on_fishing_chosen(place: String, fishing: Dictionary) -> void:
 		get_tree().change_scene_to_file(Trip.scene_after_sleep(str(result.outcome)))
 		return
 	_build_popup()
-	if result.reason == "tired":
+	if result.reason == "gear":
+		_box.add_child(_small(Gear.missing_text(fishing, str(result.get("missing", "")))))
+	elif result.reason == "tired":
 		_box.add_child(_small(tr("Sinoi is out of energy. Sleep first.")))
 		var sleep := Button.new()
 		sleep.text = tr("Sleep")

@@ -306,6 +306,16 @@ def gear_tackle_icon(kind):
         put(img, 14, 8, "grey_lt")
         put(img, 7, 13, "grey")              # the hook under it
         put(img, 8, 14, "grey")
+    elif kind == "heat_leader":   # issue #708: a coil of wire and a Salauo-skin glove
+        for k in range(10):
+            a = k / 10 * 6.283
+            put(img, round(5 + 3.5 * math.cos(a)), round(5 + 3.5 * math.sin(a)), "grey_lt")
+        put(img, 9, 5, "grey")
+        rect(img, 7, 8, 13, 14, "ink")            # the glove: black...
+        for x, y in [(8, 9), (10, 10), (12, 9), (9, 12), (11, 13)]:
+            put(img, x, y, "orange")              # ...and orange, like the Salauo
+        for x in (7, 9, 11):
+            rect(img, x, 6, x, 7, "ink")          # fingers
     return outline(img, "ink")
 
 

@@ -547,6 +547,10 @@ msgstr "Cá rạn san hô tí hon mà nóng tính. Nó lao từ san hô này san
 msgid "A torn strand of the vine that only grows where it's cold."
 msgstr "Một sợi dây leo bị đứt, loại chỉ mọc ở nơi lạnh."
 
+#. data/fish.json: rakili.description
+msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
+msgstr "Một con cá sa mạc nhỏ mà dai sức. Chạm để kéo nó lên trước khi nó ngoằn ngoèo chui lại vào bùn."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "Một chuyến câu tốn %s; bạn có %s."
@@ -603,9 +607,17 @@ msgstr "Một con Winga mang tới phong bì xanh có dấu niêm đen của For
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "Một con Winga thả xuống mẩu giấy có bốn dấu, mỗi dấu cho một tay cho vay nặng lãi."
 
+#. data/gear.json: tackle_heat_leader.about
+msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
+msgstr "Một dây trục bằng thép và đôi găng da Salauo: thứ cần có để câu ở Boiling Lake tại Endlessboil. Chỉ bán ở Endlessfog."
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr "Một bầy Wozen"
+
+#. data/fish.json: kumurso.description
+msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
+msgstr "Một con cá gặm cỏ nhăn nheo hút được mọi thứ. Hiếm khi xuống tận phía nam thế này: giữ chặt khi nó đào xuống."
 
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
@@ -1050,6 +1062,11 @@ msgstr "Bản đồ bản vẽ xanh"
 
 msgid "Boat paint"
 msgstr "Sơn thuyền"
+
+#. data/fish.json: salauo.region
+#. data/fish.json: hash_salauo.region
+msgid "Boiling Lake"
+msgstr "Boiling Lake"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
@@ -2275,6 +2292,10 @@ msgstr "Mọi mánh khóe"
 msgid "Every twenty minutes, all over the Cruro swamps: hrrrk. That's the Piratu coming up for air. Bring a saw."
 msgstr "Cứ hai mươi phút, khắp đầm lầy Cruro: khừừ. Đó là Piratu ngoi lên thở. Mang theo cưa."
 
+#. data/fish.json: rakili.lore
+msgid "Every year the ponds dry up, and every year it comes back: its eggs wait in the mud for the rain. Sundeath kids keep them in jars."
+msgstr "Năm nào ao cũng cạn, và năm nào nó cũng quay lại: trứng của nó chờ mưa trong bùn. Bọn trẻ ở Sundeath nuôi chúng trong lọ."
+
 #. data/junk.json: junk_empty_nari_gel_vial.lore (a line about it)
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "Ai cũng mua gel nari, nên lọ rỗng của chúng ở khắp nơi, cả dưới nước."
@@ -2467,8 +2488,19 @@ msgstr "Câu cùng họ"
 msgid "Fishing"
 msgstr "Câu cá"
 
+#, c-format
+msgid "Fishing here takes a %s, sold at %s."
+msgstr "Câu ở đây cần một %s, bán ở %s."
+
+#, c-format
+msgid "Fishing here takes a %s."
+msgstr "Câu ở đây cần một %s."
+
 msgid "Fishing lines"
 msgstr "Dây câu"
+
+msgid "Fishing spot: all Sinoi can do here is fish and sleep."
+msgstr "Chỗ câu cá: ở đây Sinoi chỉ có thể câu cá và ngủ."
 
 #, c-format
 msgid "Fishing: %s"
@@ -3165,6 +3197,10 @@ msgstr "Hash Karkoi"
 msgid "Hash Kasabodi"
 msgstr "Hash Kasabodi"
 
+#. data/fish.json: hash_kumurso.name
+msgid "Hash Kumurso"
+msgstr "Hash Kumurso"
+
 #. data/fish.json: hash_luchuka.name
 msgid "Hash Luchuka"
 msgstr "Hash Luchuka"
@@ -3201,9 +3237,17 @@ msgstr "Hash Piraspa"
 msgid "Hash Piratu"
 msgstr "Hash Piratu"
 
+#. data/fish.json: hash_rakili.name
+msgid "Hash Rakili"
+msgstr "Hash Rakili"
+
 #. data/fish.json: hash_rusiara.name
 msgid "Hash Rusiara"
 msgstr "Hash Rusiara"
+
+#. data/fish.json: hash_salauo.name
+msgid "Hash Salauo"
+msgstr "Hash Salauo"
 
 #. data/fish.json: hash_samiena.name
 msgid "Hash Samiena"
@@ -3294,6 +3338,10 @@ msgstr "Khởi đầu sớm"
 msgid "Heading back to %s"
 msgstr "Đang quay về %s"
 
+#. data/gear.json: tackle_heat_leader.name
+msgid "Heat-proof leader"
+msgstr "Dây trục chịu nhiệt"
+
 #. data/gear.json: weights.heavy.name
 msgid "Heavy"
 msgstr "Nặng"
@@ -3332,6 +3380,11 @@ msgstr "Nay’tụi’nó’trốn’"
 msgid "Hifuna"
 msgstr "Hifuna"
 
+#. data/fish.json: kumurso.region
+#. data/fish.json: hash_kumurso.region
+msgid "Hifuna's lakes and the top of Lukewarm Lake"
+msgstr "Các hồ của Hifuna và đầu phía bắc của Lukewarm Lake"
+
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
 #. data/fish.json: hash_galokamp.lore
@@ -3359,6 +3412,9 @@ msgstr "Hifuna"
 #. data/fish.json: hash_bozumola.lore
 #. data/fish.json: hash_piratu.lore
 #. data/fish.json: hash_lyngame.lore
+#. data/fish.json: hash_rakili.lore
+#. data/fish.json: hash_salauo.lore
+#. data/fish.json: hash_kumurso.lore
 msgid "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof."
 msgstr "Chất độc của Hifuna đã ngấm vào nước của nó: to hơn, lệch lạc và hung dữ. Không ai ăn nó; bảng tiền thưởng trả tiền cho bằng chứng."
 
@@ -3565,6 +3621,10 @@ msgstr "Vào’túi’đi’mày’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "Nhẫn sắt"
+
+#. data/fish.json: salauo.lore
+msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
+msgstr "Nó lên khỏi Boiling Lake là đã chín sẵn. Chỉ đừng chộp bằng tay không, kẻo người bị nấu chín lại là bạn."
 
 msgid "It doesn't fit there"
 msgstr "Chỗ đó không vừa"
@@ -3778,6 +3838,10 @@ msgstr "Biết có bao nhiêu điều đang chờ trên đường."
 
 msgid "Knows what waits on the way."
 msgstr "Biết điều gì đang chờ trên đường."
+
+#. data/fish.json: kumurso.name
+msgid "Kumurso"
+msgstr "Kumurso"
 
 #. data/places.json: SweetLake.water
 msgid "Lake"
@@ -4208,6 +4272,15 @@ msgstr "Thương nhân ở đây hiếm khi mời đi nhờ miễn phí. Nhiều
 msgid "Merchants here sometimes offer a free ride."
 msgstr "Thương nhân ở đây thỉnh thoảng mời đi nhờ miễn phí."
 
+#. data/fish.json: rakili.region
+#. data/fish.json: hash_rakili.region
+msgid "Midridge Ponds"
+msgstr "Midridge Ponds"
+
+#. data/places.json: Sundeath.water
+msgid "Midridge Ponds, at the desert's edge"
+msgstr "Midridge Ponds, ở rìa sa mạc"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "Midwater"
@@ -4558,10 +4631,6 @@ msgstr "Chẳng ai mua: vứt đi"
 msgid "None"
 msgstr "Không có"
 
-#. data/places.json: Sundeath.water
-msgid "None (desert edge)"
-msgstr "Không có (rìa sa mạc)"
-
 #. data/places.json: Gandew.water
 msgid "None (desert)"
 msgstr "Không có (sa mạc)"
@@ -4830,6 +4899,10 @@ msgstr "Chơi một tay"
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: One more hill… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "One’mor’hill’…"
 msgstr "Thêm’một’đồi’nữa’…"
+
+#, c-format
+msgid "Only a %s rod or better can fish here."
+msgstr "Chỉ cần câu %s trở lên mới câu được ở đây."
 
 msgid "Only a heavy sapphire rod can hold a legend."
 msgstr "Chỉ cần nặng Sapphire mới giữ nổi cá huyền thoại."
@@ -5291,6 +5364,10 @@ msgstr "Mưa trôi tuột đi. Sinoi thức dậy khô ráo và khỏe khoắn."
 msgid "Raised blue keys, like glass worn smooth by the sea."
 msgstr "Phím xanh nổi, như mảnh kính được biển mài nhẵn."
 
+#. data/fish.json: rakili.name
+msgid "Rakili"
+msgstr "Rakili"
+
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
 #. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
@@ -5747,6 +5824,10 @@ msgstr "Thuyền buồm nhỏ"
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "Thủy thủ nuôi một con Ambiru sống trong thùng trên boong. Khi nó bắt đầu quẫy, họ quay về cảng: hai ngày sau bão tới."
+
+#. data/fish.json: salauo.name
+msgid "Salauo"
+msgstr "Salauo"
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
@@ -7003,6 +7084,10 @@ msgstr "Phòng thượng hạng tốt nhất và một bữa tiệc hoàng gia."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "Con cá lao xuống hạ lưu. Vuốt trái hoặc phải để đổi làn tránh đá, vuốt lên để nhấc dây qua khúc gỗ. Nhặt bong bóng."
 
+#. data/fish.json: kumurso.lore
+msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
+msgstr "Con cá mà Hifuna không giết nổi. Ban đêm nó phát ánh xanh mờ, mà đó chưa bao giờ là điềm lành."
+
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
 msgstr "The Floating Egua Hotel"
@@ -7431,6 +7516,10 @@ msgstr "Quá nặng! Dây đứt rồi"
 msgid "Too hot for Sinoi. He'll never go there."
 msgstr "Quá nóng với Sinoi. Ông sẽ không bao giờ đến đó."
 
+#. data/fish.json: salauo.description
+msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
+msgstr "Nóng quá không cầm lâu được: chạm nhanh, đừng bao giờ giữ lâu, rồi quấn nó ra khỏi nước sôi."
+
 msgid "Too long"
 msgstr "Quá dài"
 
@@ -7751,6 +7840,9 @@ msgstr "Warm Ash Hostel"
 #. data/fish.json: hash_bozumola.description
 #. data/fish.json: hash_piratu.description
 #. data/fish.json: hash_lyngame.description
+#. data/fish.json: hash_rakili.description
+#. data/fish.json: hash_salauo.description
+#. data/fish.json: hash_kumurso.description
 msgid "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder."
 msgstr "Bị chất độc Hifuna làm biến dạng: to hơn, hung dữ hơn, và mọi phần trận đấu đều khó hơn."
 

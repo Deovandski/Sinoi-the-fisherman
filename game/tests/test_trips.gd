@@ -179,10 +179,38 @@ func _init() -> void:
 	var want_plain := FishCatalog.legend_chance(FishCatalog.entry("sanbi")) * 4000.0
 	_check(plain_legends > want_plain * 0.4 and plain_legends < want_plain * 1.8 and FishCatalog.legend_chance(FishCatalog.entry("sanbi")) < FishCatalog.legend_chance(hs), "a plain Sanbi is a legend now and then, rarer than a Hash one (%d of 4000)" % plain_legends)
 	_test_ocean_zones()
+	_test_boiling_lake_708()
 
 	if _failures == 0:
 		print("All trip tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Endlessboil's Boiling Lake (issue #708): a Sapphire rod and the
+## Heat-proof leader, or no trip; then the energy goes twice as fast.
+func _test_boiling_lake_708() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 1000
+	save.location = "Endlessboil"
+	var boil: Dictionary = Travel.fishing("Endlessboil")[0]
+	var r := Trip.start(save, "Endlessboil", boil)
+	_check(not r.ok and r.reason == "gear" and r.missing == "rod", "the starter rod can't fish the Boiling Lake")
+	_check(Gear.missing_text(boil, "rod") != "" and Gear.missing_text(boil, "tackle").contains("Endlessfog"), "it says what's missing and where the tackle is sold")
+	var bag := Bags.backpack(save.play)
+	for p in bag.pieces.duplicate():
+		if Gear.kind_of(str(p.item)) == "rod":
+			bag.remove(p)
+	Gear.fit_in(bag, "rod_light_sapphire")
+	save.play.backpack = bag.to_dict()
+	_check(Gear.missing_for(save, boil) == "tackle", "a Sapphire rod, but no Heat-proof leader")
+	bag = Bags.backpack(save.play)
+	Gear.fit_in(bag, "tackle_heat_leader")
+	save.play.backpack = bag.to_dict()
+	_check(Gear.missing_for(save, boil) == "", "with both, he can fish it")
+	r = Trip.start(save, "Endlessboil", boil)
+	_check(r.ok and is_equal_approx(Trip.energy_rate(save), 2.0), "the trip burns energy twice as fast")
+	_check(Gear.missing_for(save, Travel.fishing("Sundeath")[0]) == "" and is_equal_approx(Trip.energy_rate(SaveManagerScript.default_data()), 1.0), "other waters need nothing and burn energy as usual")
+	_check(Gear.sold_here(Gear.entry("tackle_heat_leader"), "Endlessfog") and not Gear.sold_here(Gear.entry("tackle_heat_leader"), "Sanbi"), "the leader is sold only at Endlessfog")
 
 
 ## Ocean zones (issue #432): each coastal city's zones, the boat chart's data,
