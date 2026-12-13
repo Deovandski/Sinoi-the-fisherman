@@ -17,6 +17,8 @@ extends Control
 ## illustrator's map can be any size.
 
 signal picked(id: String)
+## A fish chip under a place's name was tapped (#785).
+signal fish_picked(place: String, fish: String)
 
 const ART := "res://assets/placeholder/map/world_map.webp"
 ## The map's layout in game pixels at zoom 1: where places, roads and circles
@@ -87,6 +89,19 @@ var zoom := 1.0:
 ## the middle (the Play map keeps it at the top, issue #186, and uses the
 ## space under it).
 var align := 0.5
+
+## Today's fish under each place's name (#785): {place: [{"id", "dark"}]}
+## (MapFish.all). Tapping one sends fish_picked instead of picking the place.
+var fish_rows := {}:
+	set(value):
+		# Their pictures are loaded here, not while drawing: a texture loaded
+		# for the first time inside _draw shows as a blank square.
+		for place in value:
+			for f in value[place]:
+				f["art"] = FishCatalog.art("hash_sanbi" if str(f.id) == "hash" else str(f.id), 12)
+		fish_rows = value
+		queue_redraw()
+var _fish_hits: Array = []   # [{"rect", "place", "id"}], from the last draw
 
 var _press_at := Vector2.ZERO
 var _press_offset := Vector2.ZERO
@@ -216,6 +231,11 @@ func _gui_input(event: InputEvent) -> void:
 			if _dragging:
 				last_drag_ms = Time.get_ticks_msec()
 			if not _dragging:
+				for h in _fish_hits:   # a fish chip under a name first (#785)
+					if (h.rect as Rect2).has_point(event.position):
+						fish_picked.emit(str(h.place), str(h.id))
+						accept_event()
+						return
 				selected = place_at(event.position)
 				picked.emit(selected)
 				queue_redraw()
@@ -396,6 +416,7 @@ func _draw() -> void:
 		draw_circle(t, 4.0, HERE)
 		draw_arc(t, 7.0, 0.0, TAU, 20, HERE, 1.0)
 	_stone_icons()
+	_fish_hits.clear()
 	var font := ThemeDB.fallback_font
 	for p in Travel.places():
 		var id := str(p.id)
@@ -418,3 +439,29 @@ func _draw() -> void:
 		var text_color := kingdom if kingdom.a > 0.0 and id != selected else color
 		draw_string_outline(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, INK)
 		draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, text_color)
+		if fish_rows.has(id):
+			_fish_row(id, Vector2(at.x, pos.y + font.get_descent(7) + 2.0))
+
+
+## The place's fish chips, centred under its name (#785): a 15 x 13 tile
+## each, like FishChips, with the green ▲ in the corner; a fish not caught
+## or sensed yet is a silhouette.
+func _fish_row(id: String, top_mid: Vector2) -> void:
+	var row: Array = fish_rows[id]
+	var w := row.size() * 16.0 - 1.0
+	var x := roundf(top_mid.x - w / 2.0)
+	var y := roundf(top_mid.y)
+	for f in row:
+		var r := Rect2(x, y, 15, 13)
+		draw_rect(r.grow(1.0), INK)
+		draw_rect(r, Color("22305a"))
+		draw_rect(r, Color("3d5596"), false, 1.0)
+		var art: Texture2D = f.get("art")
+		if art != null:
+			draw_texture(art, (r.position + (r.size - art.get_size()) / 2.0).round(), Color(0.16, 0.18, 0.3) if f.get("dark", false) else Color.WHITE)
+		var up := FishChips.UP
+		draw_rect(Rect2(x + 13, y - 1, 1, 1), up)
+		draw_rect(Rect2(x + 12, y, 3, 1), up)
+		draw_rect(Rect2(x + 11, y + 1, 5, 1), up)
+		_fish_hits.append({"rect": r.grow(1.0), "place": id, "id": str(f.id)})
+		x += 16.0

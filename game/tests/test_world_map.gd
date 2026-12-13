@@ -11,6 +11,7 @@ var _failures := 0
 func _initialize() -> void:
 	await process_frame
 	_test_data()
+	_test_map_fish()
 	_test_routes()
 	_test_travel()
 	_test_fishing()
@@ -427,6 +428,26 @@ func _test_top_bar() -> void:
 	view.zoom = 1.0
 	_check(view.offset.y > 0.0, "with align 0.5 it sits in the middle")
 	view.free()
+
+
+## Today's fish under each place's name on the map (Deovandski, 2026-12-13,
+## #785): every travelable place with water, each fish once, only fish that
+## live there, and why (the weather, the season).
+func _test_map_fish() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var rows := MapFish.all(save)
+	_check(not rows.is_empty(), "some places have fish biting more today (%d)" % rows.size())
+	for place in rows:
+		_check(not Travel.off_limits(place) and not Travel.fishing(place).is_empty(), "%s: a place he can go and fish" % place)
+		var lives := FishCatalog.at_place(place).map(func(f): return str(f.id))
+		var seen := {}
+		for f in rows[place]:
+			_check(lives.has(str(f.id)) or str(f.id) == "hash", "%s: %s lives there" % [place, f.id])
+			_check(not seen.has(str(f.id)), "%s: %s once" % [place, f.id])
+			seen[str(f.id)] = true
+			_check(not (f.reasons as Array).is_empty(), "%s: %s says why" % [place, f.id])
+	for p in ["Hifuna", "Gandew", "Bahyum"]:
+		_check(not rows.has(p), "%s, where he never goes: no fish row" % p)
 
 
 func _check(ok: bool, what: String) -> void:

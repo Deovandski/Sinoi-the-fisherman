@@ -656,6 +656,8 @@ Deo, 2026-12-05: "there's too much text on the more magtun, more Sanbi. Fewer Sa
 
 ![Chips: Cruro's pop-up (cloudy and winter rows), Tastyleaf's (rain with the hook, winter), a sensed clear day in the calendar, and the fishing screen.](img/2026-12-05-fish-chips.png)
 
+**On the map, under each place's name** ([#785](https://github.com/Deovandski/Sinoi-the-fisherman/issues/785); Deovandski, 2026-12-13: "The fish chips, can we move them under the location they appear in in the world map? Right below a travelable spot name? I think that makes way more sense than having it under city card. And just the fish chips, not the weather/season info as that appears when the user clicks the chip of the fish"). His picks: every travelable place, and one row each, no repeats. Under every place Sinoi can go and fish, the map shows today's fish biting more there, from its weather and the season, each fish once and only fish that live there (`MapFish`). Tapping one opens its pop-up, priced at that place's market, with the weather or the season as the reason. The weather's and the season's rows left the place's card; only a weather that changes the fights (a storm's harder ones) keeps its icon and hook there.
+
 ### Notices as chips (built, [#305](https://github.com/Deovandski/Sinoi-the-fisherman/issues/305))
 
 Deo, 2026-12-05: "For the 'market buys hash fish....' And any other place that would cause a similar notification, let's have it be the same chip style and below the season." Then he picked B (grouped rows), the Hash chip at Sinoi's place too ("for consistency"), money owed as chips with an "orange/red call-out", and option 3 for the trip's numbers.
