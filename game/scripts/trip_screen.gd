@@ -51,6 +51,10 @@ var _side_box: Control
 var _side_name: Label
 var _chips_box: Control
 var _sense_row: Control
+## The chips' narrowest, and the room a full row of them takes (a group icon
+## and six fish chips), below which the Fish sense row moves under them (#672).
+const CHIPS_MIN := 84.0
+const CHIPS_ROW := 112.0
 var _left_w := 0.0   # landscape (#552): the scene's column, left of the fight box; 0 in portrait
 var _tint: Tween
 ## The scene's tints on the way through sunset and sunrise (issue #467).
@@ -100,7 +104,10 @@ func _ready() -> void:
 	_scene.season = Seasons.now(_save)   # the backgrounds follow the seasons (issue #154)
 	_stage.season = _scene.season        # and so does the fight box (issue #173)
 	_scene.set_spot(str(_trip.get("spot", "")))
-	_scene.title = _water_name()
+	# No place name on the scene: the header names it (#672; Deovandski: "I
+	# think it is the scenario name which you can hide as the location appears
+	# on the header").
+	_scene.show_name = false
 	_trip_music()
 	if _night:
 		# Until the night art exists (issue #48), the scene is tinted.
@@ -182,8 +189,10 @@ func _add_chips() -> void:
 	box.offset_left = 3
 	box.offset_top = STAGE_TOP + 3
 	_below_top.append(box)
-	box.custom_minimum_size = Vector2(84, 0)
+	# Its width follows the room it has (#672: _fit_rows), so a row of chips
+	# keeps going sideways instead of wrapping.
 	box.add_theme_constant_override("separation", 1)
+	box.resized.connect(_fit_rows)
 	# Sinoi's status first, flashing while something is bad (issue #640;
 	# Deovandski: "Sinoi status should appear on the fight screen as well, but
 	# flashing upper left").
@@ -274,7 +283,8 @@ func _refresh() -> void:
 	var zone := Waters.name_of(str(_trip.get("water", "")))
 	var spot_name := _spot_name()
 	var water := tr(zone) if zone != "" else (spot_name if spot_name != "" else Travel.kind_name(str(_trip.get("kind", ""))))
-	_title.text = "%s · %s · %s · %s" % [place, water, tr("Night") if _night else tr("Day"), Weather.label(_weather())]
+	# No Day or Night (#672): the chips' sun or moon and the Time Keeper say it.
+	_title.text = "%s · %s · %s" % [place, water, Weather.label(_weather())]
 	_bag_button.text = tr("Bag %d/%d") % [_bag.used_cells(), _bag.size.x * _bag.size.y]
 	_scene.energy = int(_save.play.get("energy", 0))
 	_scene.energy_part = TimeKeeper.bar_left(_save)
@@ -1018,24 +1028,12 @@ func _refresh_meter() -> void:
 	_stage.time_left = _fight.time_left if _fight.time_limit > 0.0 else -1.0
 
 
-## What's fished here: the place's water when it names it (Lukewarm Lake),
-## else the place and the kind ("Forway shore").
 ## The name of a spot that has its own (End Lake, issue #349), else "".
 func _spot_name() -> String:
 	for f in Travel.fishing(str(_trip.get("place", ""))):
 		if str(f.get("spot", "")) == str(_trip.get("spot", "")) and str(f.get("name", "")) != "":
 			return tr(str(f.name))
 	return ""
-
-
-func _water_name() -> String:
-	if _spot_name() != "":
-		return _spot_name()
-	var place := Travel.place(str(_trip.get("place", "")))
-	var water := str(place.get("water", ""))
-	if water.contains("Lake") and str(_trip.get("kind", "")) == "lake":
-		return tr(water)
-	return "%s, %s" % [tr(str(place.get("name", ""))), Travel.kind_name(str(_trip.get("kind", "")))]
 
 
 ## Landscape (#552): FightLayout's three columns, then the chips and the Fish
@@ -1049,17 +1047,78 @@ func _fit_landscape() -> void:
 
 
 ## The chips and the Fish sense row stay in the scene's column, off the box.
+## The chips take the column's width (#672; Deovandski: "Chips should keep
+## using more horizontal space when there is instead of wrapping"). The Fish
+## sense row keeps the top right while a full row of chips still fits beside
+## it; otherwise (the narrow landscape column) it moves under the chips.
 func _fit_rows() -> void:
 	var rtl := is_layout_rtl()
 	var off := size.x - _left_w if _left_w > 0.0 else 0.0
-	if _chips_box != null and is_instance_valid(_chips_box):
-		_chips_box.offset_left = 3.0 + (off if rtl else 0.0)
+	var room := (_left_w if _left_w > 0.0 else size.x) - 6.0
+	var has_chips := _chips_box != null and is_instance_valid(_chips_box)
+	var has_sense := _sense_row != null and is_instance_valid(_sense_row)
+	var sense_w := _sense_row.get_combined_minimum_size().x + 4.0 if has_sense else 0.0
+	var beside := not has_sense or room - sense_w >= CHIPS_ROW
+	if has_chips:
+		# Never past the column (a narrow one wraps sooner instead of covering the box).
+		var w := maxf(minf(CHIPS_MIN, room), room - sense_w if beside else room)
+		var left := 3.0 + (off if rtl else 0.0)
+		# Landscape: over the sky above the fight box too, when every row
+		# then fits on one line there, above the meter.
+		if _left_w > 0.0 and _stage != null:
+			var stage := _stage.get_rect()
+			var wide := (size.x - 3.0 - stage.position.x - 3.0) if rtl else (stage.end.x - 3.0 - 3.0)
+			var line := _one_line(_chips_box)
+			if line.x > w and line.x <= wide and _chips_box.offset_top + line.y <= stage.position.y + _stage.meter_top() - 2.0:
+				w = line.x
+				if rtl:
+					left = size.x - 3.0 - w
+				beside = not has_sense or room - sense_w >= line.x
+		_chips_box.offset_left = left
+		_chips_box.custom_minimum_size.x = w
+		_chips_box.offset_right = left + w
+		if has_sense:
+			if not _sense_row.has_meta("top"):
+				_sense_row.set_meta("top", _sense_row.offset_top - _chips_box.offset_top)
+			var top := _chips_box.offset_top + float(_sense_row.get_meta("top"))
+			if not beside:
+				top = _chips_box.offset_top + _chips_box.size.y + 2.0
+			_sense_row.offset_bottom += top - _sense_row.offset_top
+			_sense_row.offset_top = top
 	if _sense_row != null and is_instance_valid(_sense_row):
 		if not _sense_row.has_meta("left"):
 			_sense_row.set_meta("left", _sense_row.offset_left)
 		var shift := 0.0 if rtl else off
 		_sense_row.offset_left = float(_sense_row.get_meta("left")) - shift
 		_sense_row.offset_right = -3.0 - shift
+
+
+## The width and height `box` takes with each of its rows on one line.
+static func _one_line(box: Control) -> Vector2:
+	var gap := float(box.get_theme_constant("separation"))
+	var out := Vector2.ZERO
+	var rows := 0
+	for row in box.get_children():
+		var c := row as Control
+		if c == null or not c.visible:
+			continue
+		var size := c.get_combined_minimum_size()
+		if c is HFlowContainer:
+			size = Vector2.ZERO
+			var h_gap := float(c.get_theme_constant("h_separation"))
+			var n := 0
+			for k in c.get_children():
+				var kc := k as Control
+				if kc == null or not kc.visible:
+					continue
+				var m := kc.get_combined_minimum_size()
+				size.x += m.x + (h_gap if n > 0 else 0.0)
+				size.y = maxf(size.y, m.y)
+				n += 1
+		out.x = maxf(out.x, size.x)
+		out.y += size.y + (gap if rows > 0 else 0.0)
+		rows += 1
+	return out
 
 
 ## Moves the scene, the fight box and what sits on them down (or back up)
