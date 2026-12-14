@@ -18,6 +18,9 @@ The research behind the game is done by both of us: Deovandski brings the games 
 | **Stardew Valley** | The closest to the idea: fishing where the catch is the point and some fish are truly hard; its bait and tackle; its fish behaviours (mixed, dart, smooth, sinker, floater) as path styles; the pixel-art look; holding the catch up over the head; its friendship hearts, for the merchants' hearts (#282) | [02](02-design-direction.md), [07](07-fishing-scene.md), [09](09-world-map.md#ways-to-travel-v2-shared-wagons-merchant-hearts-and-free-rides) |
 | **DREDGE** | The backpack as a cargo grid of shaped fish packed by hand; gear that takes room in it; rods that can't land every fish; the market as a counter with the backpack under it (the fishmonger and the shipwright) | [02](02-design-direction.md), [08](08-backpack.md), [10](10-main-loop.md) |
 | **Dave the Diver** | Night brings harder fish (night dives, here the Hash variants); a fight after the hit; the bar for controller play (Deo: "one of the best controllers experiences I've ever seen"): the controller's own buttons on screen, a choice of button style, no cursor for controller players, "Automate button tapping" (#534; here Hold to play, #541) | [02](02-design-direction.md), [11](11-more-modes.md), [15](15-controller-prompts.md) |
+| **Fields of Mistria** | A morning hint of where a legendary fish is that day: legend rumours that become quests (#728) | [research note](research/2026-12-13-engagement-mechanics.md) |
+| **Outer Wilds** (the ship log), **Hades** and New Game Plus | A record that carries over into a new game: the Journal, XP and merchant hearts (#726) | [research note](research/2026-12-13-engagement-mechanics.md) |
+| **Deovandski's PhotoShoot** (his website) | A picture of Sinoi with his catch, stamped with the stats and logos (#727) | [research note](research/2026-12-13-engagement-mechanics.md) |
 | **Celeste** | Assist mode: game speed and other help a player turns on, with no penalty (here Settings › Accessibility, #610: Game speed, Generous timing and the rest) | [14](14-touch-standard.md) |
 
 ## The fight box
@@ -47,6 +50,7 @@ Inspiration works both ways: these showed us what to avoid.
 | Source | What we learned | Where |
 | --- | --- | --- |
 | **Clash of Critters** | A loop built on collecting and gacha: rejected as a model | [02](02-design-direction.md) |
+| Retention patterns in mobile and live-service games: real-time timers, login rewards and streaks, content gone forever if missed, lottery-style spending, padding, endless treadmills, social obligation, nagging notifications | None of them, ever (Deo: "I hate those patterns as well."), nor fight grades, daily challenges, leaderboards, Workshop or trading cards (#732) | [02](02-design-direction.md), [research note](research/2026-12-13-engagement-mechanics.md) |
 | Free-to-play fishing games (**Fishing Clash**, **Let's Fish**, **Tiny Fishing**, idle fishing games) | Ads, pay-to-win and idle play are what players complain about; an offline mode is what they ask for. Hence free, no ads, no purchases, active play only | [01](01-research-analysis.md) |
 
 ## Adding to this chapter

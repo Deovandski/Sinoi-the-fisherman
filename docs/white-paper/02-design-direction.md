@@ -7,6 +7,14 @@ Recorded November 8, 2026 from Deovandski. Items marked **decided** are settled;
 - The loop is about **catching fish**, not collecting. Some fish should be truly hard to catch, as in Stardew Valley.
 - No gacha, idle or collection-driven progression.
 
+### Direction without rails (decided 2026-12-13, [#732](https://github.com/Deovandski/Sinoi-the-fisherman/issues/732))
+
+From Deo's engagement mechanics review ([the research note](research/2026-12-13-engagement-mechanics.md)): the game gives direction without pushing the player down one path. "The idea of the game here is to not got rail the user towards something. It should let them explore."
+
+- **Approved:** a Quests list in the Journal, game-made and player-made, any of them ignorable (#723); a nudge to the first catch, then the player is let loose (#724); about 20 fishing competitions a year all over the map (#725); the Journal, XP and merchant hearts carried into a new game (#726); a picture of Sinoi with his catch (#727); legend rumours that become quests (#728); a Home in Sanbi with Itanema (#729); cloud saves (#730); Dev Mode blocking achievements (#731).
+- **Turned down, so it isn't proposed again:** people's requests and bonds ("already have that", Sinoi doesn't care for requests), mastery stars for each fish, yearly chapters ("Too much scope for this game"), grades for each fight ("Too many games does that, it's cliche"), a welcome-back recap ("the game already does tell that plainly"), a daily challenge with leaderboards ("It's cliche"), leaderboards, Steam Workshop and trading cards.
+- **Patterns to avoid**, all of them (Deo: "On the patterns to avoid, I have all that connected because I hate those patterns as well."): real-time timers, login rewards and streaks, content gone forever if missed, lottery-style spending, padding, endless treadmills, social obligation and nagging notifications.
+
 ## References
 
 - **Stardew Valley — closest to the idea.** The loop centers on the catch, and some fish are hard to land. We also borrow its **bait and tackle system** and their effects.

@@ -748,7 +748,11 @@ Deovandski (2026-12-02): certain places hold certain items, another reason to tr
 
 ## Gifts, quests and bonds (replaced)
 
-**Replaced** (Deovandski, 2026-12-13): "We shifted over to the heart system and selling to merchants etc. We could have built more story and characters, but decided to not go down that path because Sinoi is a lone wolf type." What follows is the old idea, kept for the record.
+**Replaced** (Deovandski, 2026-12-13): "We shifted over to the heart system and selling to merchants etc. We could have built more story and characters, but decided to not go down that path because Sinoi is a lone wolf type."
+
+**Who gives quests (decided 2026-12-13, [#732](https://github.com/Deovandski/Sinoi-the-fisherman/issues/732)):** not people's requests ("already have that", and Sinoi doesn't care for requests). Quests come from the **Quests list** in the Journal ([#723](https://github.com/Deovandski/Sinoi-the-fisherman/issues/723)): the game adds them from what already happens (a legend rumour, [#728](https://github.com/Deovandski/Sinoi-the-fisherman/issues/728); the stranger who borrows money), and the player pins them, adds their own (a step toward an achievement, or a free goal) or ignores them. Nothing is required and nothing expires in real time: "The idea of the game here is to not got rail the user towards something. It should let them explore." Gifts survive in one place: Itanema, at the new Home in Sanbi ([#729](https://github.com/Deovandski/Sinoi-the-fisherman/issues/729)). The whole engagement review, with what was turned down and why, is in [research/2026-12-13-engagement-mechanics.md](research/2026-12-13-engagement-mechanics.md).
+
+What follows is the old idea, kept for the record.
 
 Deovandski (2026-12-02): to unlock some things, give **treasures** (found while fishing) and/or fish to specific people.
 
@@ -779,3 +783,4 @@ The `play` section of the save ([save format](../SAVE_FORMAT.md)): whether the i
 ## Still open
 
 - What treasures are for, beyond selling them (ask Deo as gear and people come in).
+- Who gives quests: **settled** on 2026-12-13 (#732): the Quests list and rumours, not people's requests (see "Gifts, quests and bonds" above).
