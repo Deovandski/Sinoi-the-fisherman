@@ -19,6 +19,7 @@ func _ready() -> void:
 		["debug", "main", "screen"],
 		["sounds", "debug", "screen"],
 		["fish_test", "debug", "screen"],
+		["scenery_test", "debug", "screen"],   # Background & Day/Night Cycle (issue #824)
 		["play_map", "main", "screen"],
 		["shark", "play_map", "screen"],
 		["style_shop", "play_map", "screen"],

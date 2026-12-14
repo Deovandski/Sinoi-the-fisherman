@@ -1035,6 +1035,7 @@ msgstr ""
 #: scripts/market_screen.gd
 #: scripts/minigame_matrix.gd
 #: scripts/road_test.gd
+#: scripts/scenery_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
 #: scripts/ui/market_menu.gd
@@ -1070,6 +1071,10 @@ msgstr ""
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Back to %s"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "Background & Day/Night Cycle"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -2447,6 +2452,7 @@ msgid "Days without Steen: fights are harder."
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/scenery_test.gd
 #: scripts/trip_screen.gd
 msgid "Daytime"
 msgstr ""
@@ -3186,7 +3192,7 @@ msgid "Fish found | still to find, at every place. A fish that lives in two plac
 msgstr ""
 
 #: scripts/debug_menu.gd
-msgid "Fish games: try the modes"
+msgid "Fish games"
 msgstr ""
 
 #: scripts/map/market_counter.gd
@@ -5001,7 +5007,7 @@ msgid "Land a legend."
 msgstr ""
 
 #: scripts/debug_menu.gd
-msgid "Land games: try them"
+msgid "Land games"
 msgstr ""
 
 #: scripts/backpack/gear.gd
@@ -5792,6 +5798,7 @@ msgstr ""
 msgid "New’spot’, new’luck’"
 msgstr ""
 
+#: scripts/scenery_test.gd
 #: scripts/ui/reel_picker.gd
 msgid "Next"
 msgstr ""
@@ -5830,6 +5837,7 @@ msgid "(night)"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/scenery_test.gd
 #: scripts/trip_screen.gd
 msgid "Nighttime"
 msgstr ""
@@ -6517,6 +6525,10 @@ msgstr ""
 msgid "Paulin"
 msgstr ""
 
+#: scripts/scenery_test.gd
+msgid "Paused"
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "Pavilion"
 msgstr ""
@@ -7173,7 +7185,7 @@ msgid "Road"
 msgstr ""
 
 #: scripts/debug_menu.gd
-msgid "Road events: try them"
+msgid "Road events"
 msgstr ""
 
 #. data/achievements.json: road_runner.name

@@ -26,7 +26,6 @@ var _records := {}        # fish id -> {"best_size_cm", "best_quality"}
 var _rng := RandomNumberGenerator.new()
 
 var _picker: OptionButton
-var _season_button: Control
 var _stats: Label
 var _stage: FightStage
 var _scene: FishingScene
@@ -52,6 +51,7 @@ func _ready() -> void:
 	_scene = FishingScene.new()
 	_scene.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_scene.scene_top = STAGE_TOP
+	_scene.switchable = false   # the scenery follows the fish; switching it is Background & Day/Night Cycle's (#824)
 	add_child(_scene)
 
 	_stage = FightStage.new()
@@ -79,16 +79,8 @@ func _ready() -> void:
 	add_child(_picker)
 
 	_stats = UiParts.status_row(self, 19, _copy_results)
-	# The season: the backgrounds and the fight box's colours (issue #173).
-	var season := UiParts.season_button(Seasons.now(SaveManager.data), _set_season)
-	_season_button = season
-	season.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	season.offset_left = -50
-	season.offset_right = -2
-	season.grow_horizontal = Control.GROW_DIRECTION_BEGIN   # a longer season name grows left
-	season.offset_top = 48
-	season.offset_bottom = 60
-	add_child(season)
+	# The game's own season (the backgrounds and the box's colours); switching
+	# it is Background & Day/Night Cycle's now (#824).
 	_set_season(Seasons.now(SaveManager.data))
 	# The rod (issue #45): a better one makes the fight easier; a fish too
 	# heavy for it would snap the line on a trip.
@@ -111,7 +103,7 @@ func _ready() -> void:
 func _fit() -> void:
 	if _stage == null:
 		return
-	var top := FightLayout.top_under(self, [_picker, _rod_button, _season_button], STAGE_TOP)
+	var top := FightLayout.top_under(self, [_picker, _rod_button], STAGE_TOP)
 	_stage.offset_top = top
 	_scene.scene_top = top
 	FightLayout.fit(self, _stage, _scene, top)

@@ -1,5 +1,5 @@
 extends Control
-## Debug › Road events: try them (issue #261; Deovandski, 2026-12-04: "Add a
+## Debug › Road events (issue #261; Deovandski, 2026-12-04: "Add a
 ## debug menu to test those random events"). Pick any road event (or a night
 ## on the road) and play its card as the road does, land games included. What
 ## it costs or gives lands on a copy of the save, so nothing real changes.

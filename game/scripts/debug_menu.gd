@@ -167,9 +167,11 @@ func _performance() -> void:
 func _games() -> void:
 	_column.add_child(_go(tr("Fish test"), "res://scenes/fish_test.tscn"))
 	# Fish games and land games, each tried on its own screen (issue #257).
-	_column.add_child(_go(tr("Fish games: try the modes"), "res://scenes/touch_test.tscn"))
-	_column.add_child(_go(tr("Land games: try them"), "res://scenes/land_test.tscn"))
-	_column.add_child(_go(tr("Road events: try them"), "res://scenes/road_test.tscn"))
+	_column.add_child(_go(tr("Fish games"), "res://scenes/touch_test.tscn"))
+	_column.add_child(_go(tr("Land games"), "res://scenes/land_test.tscn"))
+	_column.add_child(_go(tr("Road events"), "res://scenes/road_test.tscn"))
+	# The fishing spots through a whole day, with no fight (issue #824).
+	_column.add_child(_go(tr("Background & Day/Night Cycle"), "res://scenes/scenery_test.tscn"))
 	# Which fish each fish game plays in, and in which section (#616).
 	_column.add_child(_go(tr("Minigame matrix"), "res://scenes/minigame_matrix.tscn"))
 	# The CPU player plays every game at every skill (issue #333).
