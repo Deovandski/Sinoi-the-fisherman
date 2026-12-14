@@ -13,6 +13,7 @@ func _init() -> void:
 	_test_tones()
 	_test_flash()
 	_test_calm()
+	_test_column()
 	if _failures == 0:
 		print("SINOI STATUS OK")
 	quit(1 if _failures > 0 else 0)
@@ -63,6 +64,26 @@ func _test_calm() -> void:
 	_check(not s.is_processing() and style.border_color == NoticeChips.TONES.red, "Reduce flashing: lit in red, not flashing")
 	s.free()
 	AccessSettings.calm = false
+
+
+## The map's column (#808): a card per chip, each the size of his battery
+## card, and the bad one flips between red and orange.
+func _test_column() -> void:
+	AccessSettings.calm = false
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.play.steen = {"sticks": 0, "without": 30}
+	save.play.buff = "sapphire"
+	var s := SinoiStatus.new()
+	s.column = true
+	root.add_child(s)
+	s.refresh(save, 180.0)
+	var chips := s.find_children("*", "", true, false).filter(func(c): return c is NoticeChips.Chip)
+	_check(chips.size() == 2 and chips.all(func(c): return c.custom_minimum_size == Battery.card_size(1)), "the column's cards are the battery card's size (%d)" % chips.size())
+	var steen: NoticeChips.Chip = chips.filter(func(c): return c.tone == "red" or c.tone == "orange")[0]
+	var first := steen.tone
+	s.step(SinoiStatus.FLASH_TIME + 0.01)
+	_check(steen.tone != first and steen.tone in ["red", "orange"], "the bad card flips red and orange (%s to %s)" % [first, steen.tone])
+	s.free()
 
 
 func _check(ok: bool, what: String) -> void:

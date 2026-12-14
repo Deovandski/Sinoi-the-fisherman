@@ -47,6 +47,7 @@ var _pack: PackOverlay
 var _bag: Backpack
 var _danger: DangerBar
 var _forway: ForwayCard
+var _dock_side := 0.0   # how wide the docked panel is on a wide screen (#532), 0 when it isn't
 var _sinoi_box: SinoiStatus   # Sinoi's status at the top left (issues #476, #640)
 var _battery: Battery         # Sinoi's battery card, top left (#804)
 var _device: Battery          # the device's own battery, top right (#804)
@@ -235,6 +236,7 @@ func _ready() -> void:
 	add_child(_forway)
 	# Sinoi's status, top left (issues #476, #640): it flashes while it shows.
 	_sinoi_box = SinoiStatus.new()
+	_sinoi_box.column = true   # cards under his battery card (#808)
 	_sinoi_box.position = Vector2(2, 19)
 	add_child(_sinoi_box)
 	# Sinoi's battery, top left, in its yellow frame (#804; Deovandski: "add
@@ -880,13 +882,8 @@ func _build_place_row() -> void:
 ## SinoiStatus, kept clear of the cards at the top right (the sharks' and
 ## Forway's).
 func _refresh_sinoi_status() -> void:
-	var room := get_viewport_rect().size.x - 4.0 - (_danger.size.x + 4.0 if _danger.visible or _forway.visible else 0.0) - _battery_w()
+	var room := get_viewport_rect().size.x - 4.0 - _loan_cards_w() - _dock_side
 	_sinoi_box.refresh(SaveManager.data, room)
-
-
-## The room Sinoi's battery card takes at the top left, with its gap.
-func _battery_w() -> float:
-	return _battery.get_combined_minimum_size().x + 2.0
 
 
 ## The senses' rows (issue #305): the weather ahead after the eye (#147),
@@ -1382,7 +1379,7 @@ func _place_popup() -> void:
 		return
 	var at := _map.position + _map.screen_pos(_selected)
 	# Under Sinoi's status at the top left (issue #476), when it shows.
-	var status_h := maxf(_sinoi_box.size.y if _sinoi_box.visible else 0.0, _battery.get_combined_minimum_size().y) + 2.0
+	var status_h := _battery.get_combined_minimum_size().y + 2.0 + ((_sinoi_box.size.y + 2.0) if _sinoi_box.visible else 0.0)
 	var room := size.y - footer_height() - _map.position.y - status_h - 4.0 - 10.0
 	_scroll.custom_minimum_size = Vector2(0, minf(_box.get_combined_minimum_size().y, maxf(room, 40.0)))
 	var s := _popup.get_combined_minimum_size()
@@ -1410,7 +1407,7 @@ func _place_popup() -> void:
 		if card.visible:
 			cards_bottom = maxf(cards_bottom, card.position.y + card.size.y)
 	if cards_bottom > 0.0 and pos.y < cards_bottom + 2.0:
-		pos.x = clampf(pos.x, 2.0, maxf(2.0, size.x - s.x - DangerBar.W - 6.0))
+		pos.x = clampf(pos.x, 2.0, maxf(2.0, size.x - s.x - _loan_cards_w() - 4.0))
 	_popup.position = pos.round()
 	_popup.size = s
 	_popup.pivot_offset = (s / 2.0).round()   # the soft zoom up grows from the middle
@@ -1463,10 +1460,8 @@ func _apply_dock() -> void:
 	if not is_equal_approx(_map.offset_right, -side):
 		_map.offset_right = -side
 		_map.queue_redraw()
-	for card in [_danger, _forway]:
-		var w: float = card.offset_right - card.offset_left
-		card.offset_right = -2.0 - side
-		card.offset_left = card.offset_right - w
+	_dock_side = side
+	_place_loan_cards()
 	_style_panel()
 
 
@@ -1618,14 +1613,35 @@ func _refresh_status() -> void:
 
 
 
-## The cards at the top right: the sharks' danger, Forway's under it
-## (issue #476), and Sinoi's status at the top left, all just under the top bar.
+## The cards at the top right: the sharks' danger and Forway's (issue #476),
+## and Sinoi's battery and status at the top left, all under the top bar.
 func _place_cards() -> void:
 	var top := _map.offset_top + 1.0
-	_danger.place_at(top)
-	_forway.place_at(top + (DangerBar.H + 2.0 if _danger.visible else 0.0))
+	_place_loan_cards()
+	# Sinoi's cards stacked under the top bar, the battery first (#808).
 	_battery.position = Vector2(2, top)
-	_sinoi_box.position = Vector2(2.0 + _battery_w(), top)
+	_sinoi_box.position = Vector2(2, top + _battery.get_combined_minimum_size().y + 2.0)
+
+
+## The loan cards (#808; Deovandski: "For the loan warnings have it be on
+## the edge touching the header and be stacked horizontally"): touching the
+## top bar, side by side from the right edge, the sharks' first and Forway's
+## to its left, and left of the docked panel on a wide screen.
+func _place_loan_cards() -> void:
+	var right := 2.0 + _dock_side
+	for card in [_danger, _forway]:
+		card.place_at(_map.offset_top, right)
+		if card.visible:
+			right += DangerBar.W + 2.0
+
+
+## How much of the top right the loan cards take, with their gap (0 for none).
+func _loan_cards_w() -> float:
+	var w := 0.0
+	for card in [_danger, _forway]:
+		if card.visible:
+			w += DangerBar.W + 2.0
+	return w + 2.0 if w > 0.0 else 0.0
 
 
 ## The backpack (issue #186): the same one trips fill, opened over the map.

@@ -181,6 +181,17 @@ class Chip extends Control:
 	var text := ""
 	var tone := ""
 	var _area := 15.0   # the icon's part of the tile; a number goes after it
+	var _px := 1
+	var _size := Vector2.ZERO   # the tile at 1x, unscaled
+
+	## Draws the tile as a card `size` (at 1x) big, framed all round with what
+	## it holds in the middle, `px` times bigger (#808: Sinoi's warnings and
+	## his battery card all one size on the map).
+	func as_card(px: int, size_1x: Vector2) -> void:
+		_px = px
+		_size = size_1x
+		custom_minimum_size = size_1x * px
+		queue_redraw()
 
 	func _init(p_icon: Texture2D, p_mark: String, p_text: String, p_tone: String) -> void:
 		icon = p_icon
@@ -194,17 +205,28 @@ class Chip extends Control:
 		custom_minimum_size = Vector2(w + 1.0, 14)
 
 	func _draw() -> void:
-		var box := Rect2(0, 1, custom_minimum_size.x - 1.0, 13)
 		var frame: Color = NoticeChips.TONES.get(tone, NoticeChips.TONES[""])
-		draw_rect(box, Color("22305a"))
-		draw_rect(box, frame, false, 1.0)
+		if _size != Vector2.ZERO:
+			# A card (#808): the whole of it framed, what it holds in the middle.
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2(_px, _px))
+			var card := Rect2(Vector2.ZERO, _size)
+			draw_rect(card, Color("22305a"))
+			draw_rect(Rect2(card.position + Vector2(0.5, 0.5), card.size - Vector2.ONE), frame, false, 1.0)
+			var content := _area + (NoticeChips.text_width(text) + 1.0 if text != "" else 0.0)
+			draw_set_transform(Vector2(floorf((_size.x - content) / 2.0), floorf((_size.y - 14.0) / 2.0)) * _px, 0.0, Vector2(_px, _px))
+		else:
+			var box := Rect2(0, 1, custom_minimum_size.x - 1.0, 13)
+			draw_rect(box, Color("22305a"))
+			draw_rect(box, frame, false, 1.0)
 		if icon != null:
 			var at := (Vector2(_area, 13) - icon.get_size()) / 2.0 + Vector2(0, 1)
 			draw_texture(icon, at.round())
 		if text != "":
 			var color: Color = frame if tone != "" else Color("eef6fa")
 			_draw_text(text, Vector2(_area - 1.0, 5), color)
-		var x := box.size.x - 4.0
+		if _size != Vector2.ZERO:
+			return   # a card has no corner mark: its frame's colour says it
+		var x := custom_minimum_size.x - 5.0   # the tile's right edge, less the mark
 		match mark:
 			"up":
 				draw_rect(Rect2(x + 2, 0, 1, 1), UP if tone == "" else frame)
