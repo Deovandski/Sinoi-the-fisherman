@@ -56,11 +56,22 @@ static func find(id: String) -> Dictionary:
 ## of the town (Forway's black) or of its region, the illustrator's first
 ## (Sheet.open asks Art).
 static func tailor_sheet(place: String) -> String:
+	return "res://assets/placeholder/characters/tailor_" + cloth(place)
+
+
+## The fishmonger at his stall at `place` (issue #822): the same colouring.
+static func fishmonger_sheet(place: String) -> String:
+	return "res://assets/placeholder/characters/fishmonger_" + cloth(place)
+
+
+## The colouring the town's people wear (#658): its own, else its region's
+## (styles.json "tailor", which the fishmonger's stall follows too, #822).
+static func cloth(place: String) -> String:
 	var t: Dictionary = config().get("tailor", {})
 	var colour := str(t.get("by_place", {}).get(place, ""))
 	if colour == "":
 		colour = str(t.get("by_region", {}).get(Market.region(place), t.get("default", "sanbi")))
-	return "res://assets/placeholder/characters/tailor_" + colour
+	return colour
 
 
 ## The style of `kind` a new game uses.

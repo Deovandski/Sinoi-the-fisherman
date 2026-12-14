@@ -1,0 +1,207 @@
+{
+ "frames": [
+  {
+   "filename": "fishmonger_sanbi 0.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 52
+   },
+   "duration": 180
+  },
+  {
+   "filename": "fishmonger_sanbi 1.aseprite",
+   "frame": {
+    "x": 72,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 52
+   },
+   "duration": 120
+  },
+  {
+   "filename": "fishmonger_sanbi 2.aseprite",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 52
+   },
+   "duration": 120
+  },
+  {
+   "filename": "fishmonger_sanbi 3.aseprite",
+   "frame": {
+    "x": 216,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 52
+   },
+   "duration": 220
+  },
+  {
+   "filename": "fishmonger_sanbi 4.aseprite",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 52
+   },
+   "duration": 120
+  },
+  {
+   "filename": "fishmonger_sanbi 5.aseprite",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 52
+   },
+   "duration": 160
+  },
+  {
+   "filename": "fishmonger_sanbi 6.aseprite",
+   "frame": {
+    "x": 432,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 52
+   },
+   "duration": 260
+  },
+  {
+   "filename": "fishmonger_sanbi 7.aseprite",
+   "frame": {
+    "x": 504,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 52
+   },
+   "duration": 260
+  }
+ ],
+ "meta": {
+  "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
+  "version": "1",
+  "image": "fishmonger_sanbi.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 576,
+   "h": 52
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "call",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ],
+  "layers": [
+   {
+    "name": "fishmonger_sanbi",
+    "opacity": 255,
+    "blendMode": "normal"
+   }
+  ],
+  "slices": []
+ }
+}

@@ -1425,6 +1425,10 @@ msgstr ""
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr ""
 
+#: scripts/ui/market_menu.gd
+msgid "Bring me your catch, I pay fair!"
+msgstr ""
+
 #: scripts/embassy_screen.gd
 msgid "Bring one"
 msgstr ""
@@ -3509,6 +3513,15 @@ msgstr ""
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
+msgstr ""
+
+#: scripts/ui/market_menu.gd
+msgid "Fresh fish! Come and have a look!"
+msgstr ""
+
+#: scripts/ui/market_menu.gd
+#, c-format
+msgid "Fresh fish, fair prices in %s!"
 msgstr ""
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)

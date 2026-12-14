@@ -342,6 +342,18 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			if screen.has_method("_open_market_menu"):
 				var menu := MarketMenu.open(screen, "Sanbi")
 				await _popup(code, "play_map › Sanbi's market menu", menu)
+				# The fishmonger's three calls on the stall's sign (issue #822), at a long name.
+				var keep_day: Variant = save.play.day
+				var seen := {}
+				for day in range(1, 60):
+					var said := MarketMenu.call_line("Tolerideme", day)
+					if seen.has(said):
+						continue
+					seen[said] = true
+					save.play.day = day
+					var stall := MarketMenu.open(screen, "Tolerideme")
+					await _popup(code, "play_map › Tolerideme's market menu, call %d" % seen.size(), stall)
+				save.play.day = keep_day
 			# Today's fish at a place, as a group (issue #789).
 			for place in ["Sanbi", "Hifuna"]:
 				var group := OverlayPanel.open(MapFishPanel.new(place), screen)

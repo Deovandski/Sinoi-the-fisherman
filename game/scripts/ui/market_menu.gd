@@ -21,6 +21,9 @@ const SECTIONS := ["market", "fishing_store", "camping", "steen", "eguas"]
 
 var place := ""
 var _box: VBoxContainer
+var _stall: Sheet      # the fishmonger at his stall, in the town's colours (#822)
+var _stall_art: Control
+var _t := 0.0
 
 
 static func open(from: Node, at: String) -> MarketMenu:
@@ -111,6 +114,59 @@ func _ready() -> void:
 	_build()
 
 
+func _process(delta: float) -> void:
+	_t += delta
+	if _stall_art != null and _stall_art.is_visible_in_tree() and not AccessSettings.calm:
+		_stall_art.queue_redraw()
+
+
+## The town's market at a glance (issue #822; Deovandski: "a market stall
+## with fishes and someone behind it calling the player in. It will be colored
+## according to the kingdoms colors"): the fishmonger at his stall at twice
+## the size, and his call on a sign under it, like the tailor's.
+func _add_stall() -> void:
+	_stall = Sheet.open(Styles.fishmonger_sheet(place))
+	if _stall == null:
+		return
+	_stall_art = Control.new()
+	_stall_art.custom_minimum_size = _stall.size * 2.0
+	_stall_art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_stall_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stall_art.draw.connect(func():
+		_stall_art.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
+		# Reduce flashing and motion: he stands still, mid-call.
+		_stall.draw(_stall_art, 2 if AccessSettings.calm else _stall.frame_at("call", _t), Vector2.ZERO))
+	_box.add_child(_stall_art)
+	var sign := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("101d2c")
+	style.border_color = Color("feae34")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(3)
+	sign.add_theme_stylebox_override("panel", style)
+	sign.size_flags_horizontal = Control.SIZE_FILL   # a width to wrap in, if the call is long
+	var keeper := get_node_or_null("/root/SaveManager")
+	var day: int = int(keeper.data.play.get("day", 1)) if keeper != null else 1
+	var words := UiParts.line(call_line(place, day), 8, Color("feae34"))
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sign.add_child(words)
+	_box.add_child(sign)
+
+
+## What the fishmonger calls out today: one of a few, the day's (the same in
+## every game, #636).
+static func call_line(at: String, day: int) -> String:
+	var town := TranslationServer.translate(str(Travel.place(at).get("name", at)))
+	var lines := [
+		TranslationServer.translate("Fresh fish! Come and have a look!"),
+		TranslationServer.translate("Fresh fish, fair prices in %s!") % town,
+		TranslationServer.translate("Bring me your catch, I pay fair!"),
+	]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("fishmonger|%d|%s" % [day, at])
+	return lines[rng.randi_range(0, lines.size() - 1)]
+
+
 func close() -> void:
 	closed.emit()
 	queue_free()
@@ -118,6 +174,7 @@ func close() -> void:
 
 ## The buttons, two to a row (three on a wide screen would crowd the words).
 func _build() -> void:
+	_add_stall()
 	var tiles: Array[Button] = []
 	for id in SECTIONS:
 		var tile := UiParts.icon_tile(section_icon(id), section_name(id), section_name(id), _open_section.bind(id))
