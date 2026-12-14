@@ -5344,6 +5344,7 @@ msgstr ""
 msgid "< Map"
 msgstr ""
 
+#: scripts/embassy_screen.gd
 #: scripts/play_map.gd
 msgid "Map"
 msgstr ""
@@ -5643,6 +5644,7 @@ msgstr ""
 
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
+#: scripts/embassy_screen.gd
 #: scripts/play_map.gd
 msgid "Move"
 msgstr ""
@@ -7733,6 +7735,7 @@ msgid "Selazara"
 msgstr ""
 
 #: scripts/autoload/prompts.gd
+#: scripts/embassy_screen.gd
 #: scripts/play_map.gd
 #: scripts/ui/controls_panel.gd
 msgid "Select"
@@ -7801,6 +7804,10 @@ msgstr[1] ""
 
 #. data/fish.json: serrame.name
 msgid "Serrame"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Services"
 msgstr ""
 
 #: scripts/boat_chart.gd

@@ -47,6 +47,7 @@ func _initialize() -> void:
 	_mouse_venn()
 	await _travel_reel()
 	await _explain_focus()
+	await _folder_tabs()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -110,6 +111,29 @@ func _explain_focus() -> void:
 	_check(row.draw.is_connected((row.get_meta(Explain.META) as Explain)._draw_focus), "explained row: it draws a focus frame")
 	_pad.use("touch")
 	row.free()
+
+
+## Tabs on one panel (issue #820, the Forway embassy): a tap or L1/R1 picks
+## a tab, and `changed` says which.
+func _folder_tabs() -> void:
+	_pad.use("pad")
+	var tabs := FolderTabs.new()
+	root.add_child(tabs)
+	tabs.set_tabs([{"text": "Loan"}, {"text": "Store"}, {"text": "Junk"}], 0)
+	await process_frame
+	var got := [-1]
+	tabs.changed.connect(func(i: int): got[0] = i)
+	var r1 := InputEventJoypadButton.new()
+	r1.button_index = JOY_BUTTON_RIGHT_SHOULDER
+	r1.pressed = true
+	tabs._input(r1)
+	_check(tabs.selected == 1 and got[0] == 1, "folder tabs: R1 picks the next tab")
+	tabs.tab_button(2).pressed.emit()
+	_check(tabs.selected == 2 and got[0] == 2, "folder tabs: a tap picks a tab")
+	tabs._input(r1)
+	_check(tabs.selected == 2, "folder tabs: R1 stops at the last")
+	_pad.use("touch")
+	tabs.free()
 
 
 func _kinds() -> void:

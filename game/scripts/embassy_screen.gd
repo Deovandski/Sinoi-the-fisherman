@@ -3,8 +3,9 @@ extends Control
 ## kingdom has one (World Lore: embassies bank, lend, post quests).
 ## A clerk menu (issue #495; Deovandski picked option C of three, 2026-12-10,
 ## after "there is a lot of text in the embassy"): the guard, one line from
-## him, and four tiles, each with a badge when something waits there. A tile
-## opens its service in its own pop-up (EmbassyPanel):
+## him, and the four services as tabs on one panel (issue #820; Deovandski:
+## "a tabbed system. Loan is selected by default and shows its contents in a
+## panel below the buttons"), each tab with a badge when something waits there:
 ## - Loan: one at a time, 3% a day; while it's owed, 70% of every sale and
 ##   bounty goes to Forway. Pay it back any time.
 ## - Store: balls stored with Forway grow a little each day, and bandits
@@ -22,7 +23,10 @@ var _place := ""
 var _bag: Backpack
 var _box: VBoxContainer   # the home screen, or the open pop-up's box while it fills
 var _home: VBoxContainer
-var _panel: EmbassyPanel
+var _tabs: FolderTabs
+var _tab := LOAN          # the picked tab, kept over a deal's rebuild
+var _kinds: Array = []    # the tabs' services, in order
+var uses_shoulders := true   # L1 and R1 switch the tabs (FolderTabs)
 var _purse: Money
 var _guard: Sheet
 var _art: Control
@@ -109,26 +113,47 @@ func _build() -> void:
 	var line := _label(say, 8, Color("e43b44") if flagged else Color("d7e6ec"))
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_home.add_child(line)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 4)
-	grid.add_theme_constant_override("v_separation", 4)
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_home.add_child(grid)
 	# Forway called the debt in (issue #327): this window only takes payments.
 	var kinds := [LOAN] if flagged else [LOAN, STORE, BOUNTIES, JUNK]
-	for kind in kinds:
-		grid.add_child(_tile(kind))
-	if _panel != null and is_instance_valid(_panel):
-		_panel.refill()
-
-
-## A tile: its icon and word, a badge when something waits, and a hold that
-## explains it.
-func _tile(kind: String) -> Button:
+	_kinds = kinds
+	if not kinds.has(_tab):
+		_tab = LOAN
 	var words := {LOAN: tr("Loan"), STORE: tr("Store"), BOUNTIES: tr("Bounties"), JUNK: tr("Junk")}
-	var tile := UiParts.icon_tile(HudIcons.icon("embassy_" + kind), str(words[kind]), title(kind), _open.bind(kind))
-	tile.custom_minimum_size.y = 40
+	var list := []
+	for kind in kinds:
+		list.append({"icon": HudIcons.icon("embassy_" + kind), "text": str(words[kind]), "color": colour(kind)})
+	_tabs = FolderTabs.new()
+	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_tabs.set_tabs(list, kinds.find(_tab))
+	_tabs.changed.connect(func(i: int):
+		_tab = str(kinds[i])
+		_fill_tab())
+	_home.add_child(_tabs)
+	for i in kinds.size():
+		_dress_tab(_tabs.tab_button(i), str(kinds[i]))
+	_fill_tab()
+
+
+## The picked service in the panel under the tabs: its title, then fill().
+func _fill_tab() -> void:
+	var body := _tabs.body
+	for child in body.get_children():
+		body.remove_child(child)
+		child.queue_free()
+	body.add_child(UiParts.line(title(_tab), 9, colour(_tab)))
+	var into := VBoxContainer.new()
+	into.add_theme_constant_override("separation", 3)
+	body.add_child(into)
+	fill(_tab, into)
+
+
+## A service's colour: its tab and the panel's frame while it's picked.
+static func colour(kind: String) -> Color:
+	return Color("b55088") if kind == BOUNTIES else (Color("63c74d") if kind == JUNK else Color("8fd3ff"))
+
+
+## A tab's badge when something waits there, and its hold that explains it.
+func _dress_tab(tile: Button, kind: String) -> void:
 	var badge := _badge_for(kind)
 	if not badge.is_empty():
 		var tag := Label.new()
@@ -155,7 +180,6 @@ func _tile(kind: String) -> Button:
 		tile.resized.connect(place)
 		place.call_deferred()
 	Explain.attach(tile, title(kind), about(kind), HudIcons.icon("embassy_" + kind))
-	return tile
 
 
 ## What waits behind a tile: {"text", "color"}, or {} for nothing.
@@ -208,12 +232,20 @@ static func about(kind: String) -> String:
 	return TranslationServer.translate("Forway pays for junk you bring in from the water.")
 
 
+## Picks a service's tab (the tests open each one this way).
 func _open(kind: String) -> void:
-	Sound.play("tick")
-	_panel = OverlayPanel.open(EmbassyPanel.new(self, kind), self) as EmbassyPanel
+	if _tabs == null or not is_instance_valid(_tabs):
+		return
+	if _kinds.has(kind):
+		_tabs.select(_kinds.find(kind))
 
 
-## After a deal: the purse, the tiles' badges and the open pop-up.
+## The controller legend: L1 and R1 switch the tabs.
+func prompts() -> Array:
+	return [["tabs", tr("Services")], ["move", tr("Move")], ["ui_accept", tr("Select")], ["ui_cancel", tr("Map")]]
+
+
+## After a deal: the purse, the tabs' badges and the picked service.
 func _refresh() -> void:
 	_build()
 
