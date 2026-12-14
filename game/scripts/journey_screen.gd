@@ -19,7 +19,6 @@ extends Control
 const SCENE := "res://scenes/journey.tscn"
 const STEP_TIME := 0.55     # seconds from one circle to the next
 const ZOOM := 2.0           # the map, closer on the road (issue #456: "Yes please!")
-const FAST_TIME := 0.15     # with Hurry on
 const ARRIVE_HOLD := 1.0    # "Sinoi made it": how long it shows before the map
 const ARRIVE_FADE := 0.2    # then a short fade to dark (issue #301)
 
@@ -29,7 +28,6 @@ var _map: MapView
 var _title: Label
 var _status: Label
 var _note: HBoxContainer
-var _hurry: Button
 var _turn: Button
 var _craft: Button
 var _energy: Battery
@@ -121,29 +119,32 @@ func _ready() -> void:
 	bottom.offset_top = -44
 	bottom.offset_bottom = -3
 	bottom.add_theme_constant_override("separation", 2)
+	# It grows upward from the bottom edge (#828: a rumour on two lines pushed
+	# the buttons off the screen).
+	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	bottom.minimum_size_changed.connect(func():
+		bottom.offset_top = bottom.offset_bottom - maxf(41.0, bottom.get_combined_minimum_size().y)
+		_map.offset_bottom = minf(-46.0, bottom.offset_top - 2.0))
 	add_child(bottom)
 	_status = UiParts.small_label(Color("d7e6ec"))
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bottom.add_child(_status)
 	_note = HBoxContainer.new()
 	_note.alignment = BoxContainer.ALIGNMENT_CENTER
+	_note.size_flags_horizontal = Control.SIZE_FILL
 	_note.custom_minimum_size = Vector2(0, 10)
 	bottom.add_child(_note)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 3)
+	# Turn back and Craft, wrapping onto a second line rather than off the
+	# screen (#828). Hurry went (Deovandski: "remove the Hurry buttons and its
+	# system. We make UX changes to make things smooth while also having the
+	# sense of time passing by").
+	var row := UiParts.flow_row(3, true)
 	bottom.add_child(row)
 	_turn = FitButton.new("", 8)
 	_turn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_turn.pressed.connect(_turn_round)
 	row.add_child(_turn)
-	_hurry = Button.new()
-	_hurry.text = tr("Hurry")
-	_hurry.toggle_mode = true
-	_hurry.focus_mode = Control.FOCUS_NONE
-	_hurry.add_theme_font_size_override("font_size", 8)
-	_hurry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(_hurry)
-	Explain.attach(_hurry, func() -> Dictionary: return Explainers.road())
+	Explain.attach(_turn, func() -> Dictionary: return Explainers.road())
 	# He can craft on the road: on deck on a boat (issue #351; Deovandski: "or
 	# on boat travelling"), by the fire on land, now that every night on land
 	# has a campfire and nights without an inn pick themselves (#783).
@@ -294,7 +295,7 @@ func _process(delta: float) -> void:
 		_bubble.queue_redraw()
 	if _busy or _trip.is_empty():
 		return
-	_t += delta / (FAST_TIME if _hurry.button_pressed else STEP_TIME)
+	_t += delta / STEP_TIME
 	if _t >= 1.0:
 		_t = 0.0
 		_reach_stop()
@@ -325,11 +326,39 @@ func _reach_stop() -> void:
 		_busy = true
 		_show_event(RoadEvents.event(str(roll.id)), i)
 		return
+	if str(roll.get("kind", "")) == "legend":
+		# Word of a legend (#828; Deovandski: "rumors should become quests
+		# automatically if they are actionable by Sinoi. Also appear as a
+		# popup"): a quest, and a card to say so.
+		_busy = true
+		_legend_word(roll, day, i)
+		return
 	if str(roll.get("kind", "")) == "omen":
+		# The rest stay a line in the footer (Deo: "Otherwise having it in the footer is fine").
 		_say(tr(str(RoadEvents.omen(str(roll.id)).get("text", ""))), Color("9fc3d6"))
 	elif _line_rng.randf() < RoadLines.chance("circle", _since_line):
 		mumble("circle")
 	_after_circle(i)
+
+
+## Someone on the road tells Sinoi where a legend was seen (#828): it becomes
+## a quest (tracked while there's room), and a card says so; the road goes on
+## when it's closed.
+func _legend_word(roll: Dictionary, day: int, i: int) -> void:
+	var until := day + RoadEvents.legend_days()
+	var id := Quests.add_rumour(_save, str(roll.fish), str(roll.place), until)
+	SaveManager.save_local()
+	var q := Quests.find(_save, id)
+	var v := Quests.view(_save, q)
+	var lines := [str(v.text), tr("It's in your quests now.") if bool(q.get("tracked", false)) else tr("It's in your quests now. Track it in the Journal.")]
+	var card := CatchDialog.new()
+	add_child(card)
+	card.chosen.connect(func(_c: int):
+		card.queue_free()
+		_busy = false
+		_after_circle(i), CONNECT_ONE_SHOT)
+	card.open(FishCatalog.art(str(roll.fish) + FishCatalog.LEGEND_SUFFIX, 32), tr("A rumour on the road"), lines, [tr("OK")])   # crowned, as legends are
+	Sound.play("ui_tap")
 
 
 ## Turns him round, or round again (Deovandski, 2026-12-04: "He can turn
@@ -364,8 +393,8 @@ func _after_circle(i: int, extra_nights := 0) -> void:
 
 # --- Nights ------------------------------------------------------------------------------------
 
-## Tonight's choice after circle `i`: asks, or with Hurry on picks what he
-## chose last night if it's here and he can pay.
+## Tonight's choice after circle `i`: asks, unless the night picks itself
+## (no road inn, or a way that sleeps by itself).
 func _night(i: int, extra: int, slow := 0) -> void:
 	var j: Dictionary = _save.play.journey
 	var options := RoadNights.options(_trip, i, str(j.get("camp", "")), _save, _way())
@@ -408,7 +437,7 @@ func _night(i: int, extra: int, slow := 0) -> void:
 ## By a fire, he may grill a small or medium fish for supper (issue #430):
 ## Grill the Fish decides whether he eats it (more energy in the morning)
 ## or burns it. With no fish to grill he just sleeps: crafting is a tile on
-## the night's card now (#783). Not offered with Hurry on.
+## the night's card now (#783).
 func _offer_grill(option: Dictionary, i: int, extra: int, slow: int) -> void:
 	if Grill.choices(_save).is_empty():
 		_sleep(option, i, extra, slow)
@@ -542,22 +571,7 @@ func _auto_pick(options: Array) -> Dictionary:
 	if not RoadNights.has_inn(options):
 		return RoadNights.auto_night(options, _save)
 	if Travel.auto_nights(_way()):
-		var picked := RoadNights.auto_night(options, _save, _way())
-		if not picked.is_empty() or not _hurry.button_pressed:
-			return picked
-	if not _hurry.button_pressed:
-		return {}
-	for o in options:   # the merchants' campfire is always the pick, then the wagon's bunk
-		if str(o.id) == RoadNights.MERCHANTS or str(o.id) == Inn.WAGON:
-			return o
-	var last := str(_save.play.journey.get("sleep", ""))
-	if last == "":
-		return {}
-	var order: Array = {"inn": ["inn", "tent", RoadNights.CAMPFIRE, Inn.DECK], "tent": ["tent", RoadNights.CAMPFIRE, Inn.DECK]}.get(last, [RoadNights.CAMPFIRE, Inn.DECK])
-	for want in order:
-		for o in options:
-			if _kind(str(o.id)) == want and int(o.price) <= int(_save.get("pearls", 0)):
-				return o
+		return RoadNights.auto_night(options, _save, _way())
 	return {}
 
 
@@ -604,7 +618,7 @@ func _sleep(option: Dictionary, i: int, extra: int, slow := 0, meal := 0) -> voi
 		SaveManager.save_local()
 		get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
 		return
-	await get_tree().create_timer(0.3 if _hurry.button_pressed else 0.9).timeout
+	await get_tree().create_timer(0.9).timeout
 	if id == RoadNights.MERCHANTS and _way() != "merchant" \
 			and Merchants.campfire_offer(_save, _goal(), int(j.get("day", 1)), i):
 		_merchants_offer()
@@ -769,7 +783,9 @@ func _say(text: String, color := Color("c0cbdc"), keep := false) -> void:
 	var l := UiParts.paragraph("", 7, color)
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(size.x - 12, 0)
+	# The footer's width, whatever the window (#828: a width taken from the
+	# screen once could be wider than the footer later, and push it off).
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_note.add_child(l)
 

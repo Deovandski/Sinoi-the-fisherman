@@ -283,6 +283,10 @@ msgstr "Legenda atau ikan Hash waktu malam"
 msgid "A legend or a Hash fish by day"
 msgstr "Legenda atau ikan Hash waktu siang"
 
+#, c-format
+msgid "A legendary %s"
+msgstr "%s legenda"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Sepotong akar getah Wood People. Elok dibuat tali."
@@ -462,6 +466,9 @@ msgstr "Belut batu yang bergulung menjadi gelang. Jatuh melalui gulungannya, kem
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "Selimut bergulung dan batu fost sebagai lampu. Lebih baik daripada tanah kosong."
+
+msgid "A rumour on the road"
+msgstr "Khabar angin di jalan"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -2342,8 +2349,8 @@ msgstr "Dugoshi"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Semasa pesta, sentiasa ada White Roundie di pantai sana, ia makan lebih banyak ikan dan lebih kerap membalas."
 
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr "Setiap bulatan ialah sehari di jalan dan semalam: di tepi unggun api, di rumah tumpangan tepi jalan atau di bawah bintang. Jalan utama antara kerajaan lebih murah dan ada lebih banyak rumah tumpangan. Macam-macam berlaku di jalan, baik dan buruk. Deria bahaya memberi amaran awal. Patah balik jika anda ubah fikiran; Cepat bergerak lebih laju."
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
+msgstr "Setiap bulatan ialah sehari di jalan dan semalam: di tepi unggun api, di rumah tumpangan tepi jalan atau di bawah bintang. Jalan utama antara kerajaan lebih murah dan ada lebih banyak rumah tumpangan. Macam-macam berlaku di jalan, baik dan buruk. Deria bahaya memberi amaran awal. Patah balik jika anda ubah fikiran."
 
 #, c-format
 msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
@@ -3931,9 +3938,6 @@ msgstr "Hai, kawan!"
 msgid "Humans taste good."
 msgstr "Manusia rasa sedap."
 
-msgid "Hurry"
-msgstr "Cepat"
-
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr "Saya menjauhkan Sinoi daripada cengkaman along sehingga 1025 A.G. Anda boleh?"
 
@@ -4120,6 +4124,12 @@ msgstr "Ia ingin tahu…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Ia sudah kenyang. Ia berguling telentang minta digosok perut. Mungkin esok ia makan lagi."
+
+msgid "It's in your quests now."
+msgstr "Ia kini dalam misi kamu."
+
+msgid "It's in your quests now. Track it in the Journal."
+msgstr "Ia kini dalam misi kamu. Jejakinya dalam Jurnal."
 
 msgid "It's loosening"
 msgstr "Ia semakin longgar"
@@ -7995,6 +8005,10 @@ msgstr "White Roundie sedang naik dari Whiteland, dan %s mengadakan pesta untuk 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Seluruh barisan watak tunduk hormat kepada anda. Anda jauh lebih baik daripada Sinoi dalam siri #HusbandOutWorld."
 
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr "Jejak sudah dingin: tiada %s legenda didaratkan di %s tepat pada masanya."
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "Peta dunia sebagai garis kontur juruukur."
@@ -8820,6 +8834,10 @@ msgstr "Filet Mignon Wooly"
 msgid "Word from %s"
 msgstr "Berita dari %s"
 
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Khabar di jalan: %s legenda dilihat di %s. Legendanya menggigit %d kali lebih kerap di sana hingga %s, dengan joran nilam berat."
+
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "Perkataan di bawah skrin untuk bunyi yang penting: ikan makan umpan, tali putus, tersasar."
 
@@ -8908,6 +8926,10 @@ msgstr "Kamu bukan tangkap Selazara, kamu tangkap kotnya. Tukang jahit Forway te
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "Anda membuatkan dia memancing selama %d hari."
+
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr "Kamu mendaratkan %s legenda di %s."
 
 #, c-format
 msgid "You lent %s to a stranger on a blood contract. Due back %s."

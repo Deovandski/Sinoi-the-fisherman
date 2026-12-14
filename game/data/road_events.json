@@ -19,10 +19,12 @@
 		"Every number is Claude's first guess: tune them here.",
 		"'weight' (optional, 1 by default) makes an event rarer or likelier among its region's.",
 		"'egua' ('child'): a tamed Egua left tied behind the cart, his if he has none (with one already, the effect's other parts only).",
-		"The bandit camp left behind came from a friend of Deovandski's and Deovandski (issue #279), and asked for in the West March campaign too."
+		"The bandit camp left behind came from a friend of Deovandski's and Deovandski (issue #279), and asked for in the West March campaign too.",
+		"'legend' (issue #828, the road half of #728): word on the road that a legendary fish was seen at a fishing place near the road. It pops up and becomes a quest; for 'legend_rumour.days' days that fish's legends bite 'boost' times as often there."
 	],
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
-	"chances": {"encounter": 0.10, "omen": 0.07},
+	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.04},
+	"legend_rumour": {"days": 4, "boost": 6.0},
 	"school": {"water": "ocean", "bigger": 1.0, "streak": 5},
 	"seasons": {
 		"spring": {"rate": 1.0, "kinds": {"fauna": 2}},

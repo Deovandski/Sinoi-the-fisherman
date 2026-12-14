@@ -283,6 +283,10 @@ msgstr "रात में कोई दिग्गज या हैश मछ
 msgid "A legend or a Hash fish by day"
 msgstr "दिन में कोई दिग्गज या हैश मछली"
 
+#, c-format
+msgid "A legendary %s"
+msgstr "एक पौराणिक %s"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "वुड पीपल की रबर जैसी बेल का एक टुकड़ा। रस्सी का काम देती है।"
@@ -463,6 +467,9 @@ msgstr "छल्ले में लिपटने वाली चट्ट�
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "एक लपेटा हुआ कंबल और रोशनी के लिए एक फ़ॉस्ट पत्थर। नंगी ज़मीन से बेहतर।"
+
+msgid "A rumour on the road"
+msgstr "रास्ते की अफ़वाह"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -2376,8 +2383,8 @@ msgstr "डुगोशी"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "मेले के दौरान वहाँ के किनारे पर हमेशा एक व्हाइट राउंडी रहता है, वह ज़्यादा मछलियाँ खाता है और ज़्यादा बार बदले में कुछ देता है।"
 
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr "हर घेरा रास्ते का एक दिन और एक रात है: अलाव के पास, रास्ते की सराय में या तारों के नीचे। राज्यों के बीच की मुख्य सड़कें सस्ती हैं और उन पर ज़्यादा सराय हैं। रास्ते में अच्छी-बुरी बातें होती हैं। ख़तरे की भनक पहले से चेताती है। मन बदले तो वापस मुड़ें; जल्दी से तेज़ चलते हैं।"
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
+msgstr "हर घेरा रास्ते का एक दिन और एक रात है: अलाव के पास, रास्ते की सराय में या तारों के नीचे। राज्यों के बीच की मुख्य सड़कें सस्ती हैं और उन पर ज़्यादा सराय हैं। रास्ते में अच्छी-बुरी बातें होती हैं। ख़तरे की भनक पहले से चेताती है। मन बदले तो वापस मुड़ें।"
 
 #, c-format
 msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
@@ -3973,9 +3980,6 @@ msgstr "कैसे हो, साथी!"
 msgid "Humans taste good."
 msgstr "इंसान स्वादिष्ट होते हैं।"
 
-msgid "Hurry"
-msgstr "जल्दी"
-
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr "मैंने सिनोई को 1025 A.G. तक सूदख़ोरों के हाथ से बचाए रखा। क्या आप कर सकते हैं?"
 
@@ -4163,6 +4167,12 @@ msgstr "वह उत्सुक है…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "उसका पेट भर गया है। वह पेट सहलवाने के लिए पीठ के बल लोट जाता है। शायद कल फिर खाए।"
+
+msgid "It's in your quests now."
+msgstr "यह अब तुम्हारी खोजों में है।"
+
+msgid "It's in your quests now. Track it in the Journal."
+msgstr "यह अब तुम्हारी खोजों में है। डायरी में इसे ट्रैक करो।"
 
 msgid "It's loosening"
 msgstr "ढीली हो रही है"
@@ -8050,6 +8060,10 @@ msgstr "व्हाइट राउंडीज़ व्हाइटलैं�
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "पूरी कास्ट आपके आगे झुकती है। आपने #HusbandOutWorld सीरीज़ के सिनोई से कहीं बेहतर किया।"
 
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr "ख़बर ठंडी पड़ गई: कोई पौराणिक %s समय पर %s में नहीं पकड़ी गई।"
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "दुनिया का नक्शा, सर्वेक्षक की ऊँचाई-रेखाओं में।"
@@ -8878,6 +8892,10 @@ msgstr "वूली फ़िले मिन्यों"
 msgid "Word from %s"
 msgstr "%s से ख़बर"
 
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "रास्ते की अफ़वाह: एक पौराणिक %s %s में देखी गई। वहाँ उसकी पौराणिक मछलियाँ %d गुना ज़्यादा फँसती हैं, %s तक, भारी नीलम की छड़ी से।"
+
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "ज़रूरी आवाज़ों के लिए स्क्रीन के नीचे शब्द: मछली फँसना, डोर टूटना, चूकना।"
 
@@ -8967,6 +8985,10 @@ msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "आपने उसे %d दिन मछली पकड़ने दी।"
 msgstr[1] "आपने उसे %d दिन मछली पकड़ने दी।"
+
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr "तुमने पौराणिक %s को %s में पकड़ा।"
 
 #, c-format
 msgid "You lent %s to a stranger on a blood contract. Due back %s."

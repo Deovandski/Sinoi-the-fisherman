@@ -283,6 +283,10 @@ msgstr "夜の伝説の魚かハッシュの魚"
 msgid "A legend or a Hash fish by day"
 msgstr "昼の伝説の魚かハッシュの魚"
 
+#, c-format
+msgid "A legendary %s"
+msgstr "伝説の%s"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "ウッドピープルのゴムのようなつる。ロープになる。"
@@ -462,6 +466,9 @@ msgstr "輪になって丸まる岩ウナギ。とぐろの間を落ち、糸に
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "丸めた毛布と、明かり用のフォストストーン。地べたよりはまし。"
+
+msgid "A rumour on the road"
+msgstr "道中のうわさ"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -2342,8 +2349,8 @@ msgstr "ドゥゴシ"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "祭りの間、そこの岸にはいつもホワイトラウンディーがいて、魚をたくさん食べ、お返しもよくくれる。"
 
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr "丸ひとつが道中の一日と一晩：たき火のそば、街道の宿屋、または星空の下。王国どうしを結ぶ本街道は安くて宿屋も多い。道中では良いことも悪いことも起こる。危険察知が前もって知らせてくれる。気が変わったら引き返そう。「急ぐ」で速く進む。"
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
+msgstr "丸ひとつが道中の一日と一晩：たき火のそば、街道の宿屋、または星空の下。王国どうしを結ぶ本街道は安くて宿屋も多い。道中では良いことも悪いことも起こる。危険察知が前もって知らせてくれる。気が変わったら引き返そう。"
 
 #, c-format
 msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
@@ -3931,9 +3938,6 @@ msgstr "よう、相棒！"
 msgid "Humans taste good."
 msgstr "人間はうまい。"
 
-msgid "Hurry"
-msgstr "急ぐ"
-
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr "A.G.1025年まで、シノイを高利貸しの手から守り抜いた。あなたにできる？"
 
@@ -4120,6 +4124,12 @@ msgstr "興味を持ったみたい…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "おなかいっぱいだ。ひっくり返っておなかをなでてほしがっている。明日また食べるかもしれない。"
+
+msgid "It's in your quests now."
+msgstr "クエストに追加された。"
+
+msgid "It's in your quests now. Track it in the Journal."
+msgstr "クエストに追加された。日誌で追跡しよう。"
 
 msgid "It's loosening"
 msgstr "ゆるんできた"
@@ -7995,6 +8005,10 @@ msgstr "ホワイトラウンディーがホワイトランドからやって来
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "キャスト全員があなたにお辞儀をしている。#HusbandOutWorld シリーズのシノイよりずっと上手くやった。"
 
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr "うわさは冷めた：%sは期限までに%sで釣れなかった。"
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "測量士の等高線で描いた世界地図。"
@@ -8820,6 +8834,10 @@ msgstr "ウーリーのフィレミニョン"
 msgid "Word from %s"
 msgstr "%s からの知らせ"
 
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "道中のうわさ：伝説の%sが%sで目撃された。そこでは伝説級が%d倍かかりやすい（%sまで、重いサファイアの竿で）。"
+
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "大事な音を画面下に文字で表示：ヒット、糸切れ、ミス。"
 
@@ -8908,6 +8926,10 @@ msgstr "セラザラを釣ったんじゃない、毛皮を釣ったんだ。フ
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "あなたは彼を %d 日間、釣りに出し続けた。"
+
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr "伝説の%sを%sで釣り上げた。"
 
 #, c-format
 msgid "You lent %s to a stranger on a blood contract. Due back %s."

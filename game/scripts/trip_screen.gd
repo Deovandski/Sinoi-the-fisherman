@@ -746,7 +746,7 @@ func _bite(hooked := false, quick := false) -> void:
 		var landable_only := _snapped_last
 		_snapped_last = false
 		# Young, adult or a legend (issues #45, #269).
-		fish = Trip.age_roll(fish, _trip, int(_save.play.get("day", 1)), _night, fx, _rng, landable_only)
+		fish = Trip.age_roll(fish, _trip, int(_save.play.get("day", 1)), _night, fx, _rng, landable_only, _legend_boost(fish))
 		if not _net_on and not Gear.can_land(fx, fish):
 			_snap(fish)
 			return
@@ -970,6 +970,7 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 	var legend := FishCatalog.is_legend(fish)
 	if legend:   # issue #269: a legend, bigger in everything
 		c["legend"] = true
+		Quests.legend_landed(_save, str(fish.id), str(c.place))   # word of it was true (#828)
 	# Fost Run's shiny version (issue #360): the same fish, a shinier look.
 	var shiny := _rng.randf() < Waters.shiny_chance(c.place, str(_trip.get("kind", "")), str(_trip.get("water", "")))
 	if shiny:
@@ -1056,7 +1057,7 @@ func _net_haul(first: Dictionary, xp: int, levels: int) -> void:
 			continue
 		var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), _weather(), Seasons.now(_save),
 			float(fx.rarity), Trip.net_can_haul, str(_trip.get("water", "")))
-		fish = Trip.age_roll(fish, _trip, int(_save.play.get("day", 1)), _night, fx, _rng, false)
+		fish = Trip.age_roll(fish, _trip, int(_save.play.get("day", 1)), _night, fx, _rng, false, _legend_boost(fish))
 		if not Trip.net_can_haul(fish):   # a legend slipped through the mesh
 			continue
 		_haul.append(_land(fish, _fight.fight_accuracy()))
@@ -1470,6 +1471,11 @@ func _place_tracker() -> void:
 	var x := off + 3.0 if is_layout_rtl() else column - w - 3.0
 	_tracker.position = Vector2(x, bottom).round()
 	_tracker.size = _tracker.get_combined_minimum_size()
+
+
+## Word of a legend here (#828): how many times as often this fish's legends bite.
+func _legend_boost(fish: Dictionary) -> float:
+	return Quests.legend_boost(_save, str(_trip.get("place", "")), str(fish.get("id", "")), int(_save.play.get("day", 1)))
 
 
 ## The width and height `box` takes with each of its rows on one line.

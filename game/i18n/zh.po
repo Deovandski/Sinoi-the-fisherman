@@ -283,6 +283,10 @@ msgstr "夜晚的传说鱼或哈什鱼"
 msgid "A legend or a Hash fish by day"
 msgstr "白天的传说鱼或哈什鱼"
 
+#, c-format
+msgid "A legendary %s"
+msgstr "传说中的%s"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "一截伍德皮普尔的橡胶藤。可以当绳子用。"
@@ -462,6 +466,9 @@ msgstr "盘成一圈的岩鳗。穿过它的盘绕落下去，再解开它在你
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "一条卷起来的毯子，加一块照明用的福斯特石。总比光秃秃的地面强。"
+
+msgid "A rumour on the road"
+msgstr "路上的传闻"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -2342,8 +2349,8 @@ msgstr "杜戈希"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "节日期间，那里的岸边总有一只怀特朗迪，它吃得更多，也更常回礼。"
 
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr "每个圆圈是路上的一天加一夜：在篝火旁、路边旅店或星空下。各王国之间的主路更便宜，旅店也更多。路上会发生各种事，有好有坏。危险感知会提前警告你。改变主意就掉头；“加快”走得更快。"
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
+msgstr "每个圆圈是路上的一天加一夜：在篝火旁、路边旅店或星空下。各王国之间的主路更便宜，旅店也更多。路上会发生各种事，有好有坏。危险感知会提前警告你。改变主意就掉头。"
 
 #, c-format
 msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
@@ -3931,9 +3938,6 @@ msgstr "你好啊，伙计！"
 msgid "Humans taste good."
 msgstr "人类很好吃。"
 
-msgid "Hurry"
-msgstr "加快"
-
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr "我一路让西诺伊躲开高利贷，撑到了 1025 A.G.。你能做到吗？"
 
@@ -4120,6 +4124,12 @@ msgstr "它很好奇……"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "它吃饱了，翻过身来要你揉肚子。也许明天还会再吃。"
+
+msgid "It's in your quests now."
+msgstr "已加入你的任务。"
+
+msgid "It's in your quests now. Track it in the Journal."
+msgstr "已加入你的任务。可在日志里追踪。"
 
 msgid "It's loosening"
 msgstr "松了"
@@ -7995,6 +8005,10 @@ msgstr "怀特朗迪正从怀特兰上来，%s 为它们的到来举办节日。
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "全体角色向你鞠躬。你比 #HusbandOutWorld 系列里的西诺伊做得好多了。"
 
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr "消息已经过时：传说中的%s没能及时在%s钓到。"
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "用测量员的等高线画出的世界地图。"
@@ -8820,6 +8834,10 @@ msgstr "伍利菲力牛排"
 msgid "Word from %s"
 msgstr "来自 %s 的消息"
 
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "路上的传闻：传说中的%s在%s被人见到。它的传说级在那里上钩的机会是平时的%d倍，直到%s，需用重型蓝宝石竿。"
+
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "重要的声音会在屏幕底部显示文字：咬钩、断线、失误。"
 
@@ -8908,6 +8926,10 @@ msgstr "你抓到的不是塞拉扎拉，是它的外套。福威的裁缝照样
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "你让他钓了 %d 天鱼。"
+
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr "你钓到了传说中的%s，在%s。"
 
 #, c-format
 msgid "You lent %s to a stranger on a blood contract. Due back %s."
