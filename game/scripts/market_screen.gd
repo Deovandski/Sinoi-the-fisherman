@@ -867,6 +867,16 @@ func _on_sleep() -> void:
 
 func _to_map() -> void:
 	Market.after_trip = false
+	# Opened from the trip's Out of energy card: Back goes back to it (#812;
+	# Deovandski: "instead of returning to the out of energy screen like the
+	# \"eat\" screen").
+	if Market.back_to != "":
+		var scene := Market.back_to
+		Market.back_to = ""
+		Market.section = ""
+		Market.came_back = true
+		get_tree().change_scene_to_file(scene)
+		return
 	# Back to the Market's menu it was opened from.
 	MarketMenu.reopen = Market.section != ""
 	Market.section = ""

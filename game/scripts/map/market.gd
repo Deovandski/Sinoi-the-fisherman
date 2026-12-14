@@ -17,6 +17,13 @@ static var after_trip := false
 ## 2026-12-13): which of markets.json's sections it shows ("market",
 ## "fishing_store", "camping", "steen", "eguas"); "" shows every stall.
 static var section := ""
+## Set before opening the market screen from somewhere that isn't the map:
+## the scene its Back goes to instead (the trip's Out of energy card,
+## #812). Cleared when it goes.
+static var back_to := ""
+## True for the screen Back returns to (the trip), so it can skip what it
+## does only the first time (the energy-out sound).
+static var came_back := false
 static var _data := {}
 
 
