@@ -474,6 +474,28 @@ Deovandski ([#435](https://github.com/Deovandski/Sinoi-the-fisherman/issues/435)
 
 Rules: `game/scripts/map/steen.gd`, numbers in `game/data/steen.json`, tests in `test_steen.gd`. Debug › Ready-made saves › *A night before Steen withdrawal* starts one night from the plateau.
 
+## Sleep: how long Sinoi stays up (built, #814)
+
+Deovandski ([#814](https://github.com/Deovandski/Sinoi-the-fisherman/issues/814), 2026-12-13): "Sinoi gets more and more tired if he justs eats and fishes. He can stay up for 1.5 days, but after that he gets tired and needs to sleep. If the player keeps pushing SInoi, he drains energy faster and faster, games gets harder and harder and by day 5 Sinoi will collapse. There is a chance for gameover with Sinoi Soul dying rather than waking up if he collapses." Since the restaurants and snacks (#712, #803) let him fill up mid-trip, eating alone could keep him fishing forever; this is the brake.
+
+- **Counted on the Time Keeper,** so it moves only while he plays (fishing, the road, crafting, waiting for dusk), never in real time. **Any night's sleep resets it** (Deo's pick): home, an inn, a camp or campfire, the deck, a wagon bunk. Resting until dusk and waiting for the dawn don't.
+- **Stages** (Claude's first numbers, in `sleep.json`):
+
+| Days awake | Stage | Energy goes | Fights |
+| --- | --- | --- | --- |
+| 0 to 1.5 | Rested | as usual | as usual |
+| 1.5 to 2.5 | Tired | 1.25× | +0.05 |
+| 2.5 to 3.5 | Exhausted | 1.5× | +0.10 |
+| 3.5 to 5 | Delirious | 2× | +0.20, and he looks worn out on the trip screen |
+| 5 | Collapse | | |
+
+- The faster drain covers fishing and each circle of the road; the harder fights cover fish and the road's games, on top of Steen and night.
+- **Collapse:** wherever the clock reaches day 5 (a trip, the map after crafting or resting), the trip ends and he falls. One roll from the day (the same in every game, #636): **1 in 4 his soul leaves** (Deo's pick), and that's a game over of its own, with Sinoi lying where he fell and a small light rising from him. Otherwise **he wakes the next morning where he is**, rested but on a quarter of his energy, and maybe robbed of part of the balls he carried and maybe a fish short (Deo: "Chance of getting robbed or lost a catch. Will wake up the next day with low energy"). Each is a 1 in 2 chance; robbery takes 20 to 50%.
+- **Where it shows:** a "zzz" chip in Sinoi's status (from Tired, orange; red when Delirious), with the days awake; holding it says the stage and how long until he collapses.
+- **The game over's words** are Claude's draft, waiting for Deo's say: "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
+
+Rules: `game/scripts/map/awake.gd`, numbers in `game/data/sleep.json`, the scene `collapse_screen.gd`, tests in `test_awake.gd`. Debug › Story plays both endings of a collapse; Debug › Ready-made saves › *A timehunk before Sinoi collapses*.
+
 ## Achievements (built, #136)
 
 Deovandski (2026-12-03): add achievements; Claude makes up the list; a new option on the main menu; trackers implemented; Google Play achievements later.

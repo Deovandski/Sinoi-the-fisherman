@@ -36,6 +36,10 @@ msgstr "一条%s%s"
 msgid "A %s bit, too heavy for your rod."
 msgstr "一条%s咬钩了，你的竿撑不住。"
 
+#, c-format
+msgid "A %s is gone from his backpack."
+msgstr "背包里少了一条%s。"
+
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
 msgstr "桑比的一笔 500 珀尔高利贷三天后到期。"
 
@@ -579,6 +583,9 @@ msgstr "浓稠顶饱的糊，带泥土味，微苦。"
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
 msgstr "三尾的天气鱼。随它一起乘着风暴巨浪。"
+
+msgid "A timehunk before Sinoi collapses"
+msgstr "西诺伊倒下前一个泰姆汉克"
 
 #. data/fish.json: galokamp.description
 msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
@@ -1563,6 +1570,10 @@ msgstr "关闭"
 msgid "Close Call"
 msgstr "死里逃生"
 
+#. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
+msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
+msgstr "快要倒下了：体力消耗快一倍，搏斗难得多。他要是倒下，灵魂可能不会回来。"
+
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "福日不开门。明天再来吧。"
 
@@ -2067,6 +2078,10 @@ msgstr "白天钓鱼"
 msgid "Days at sea"
 msgstr "海上天数"
 
+#. data/sleep.json: stages.exhausted.about (how long Sinoi has gone without sleep)
+msgid "Days without sleep: his energy goes faster and fights are harder. He needs a bed."
+msgstr "好几天没睡：体力消耗更快，搏斗更难。他需要一张床。"
+
 #. data/steen.json: stages.itchy.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Days without Steen: fights are harder."
 msgstr "几天没嚼斯廷：搏斗更难了。"
@@ -2110,6 +2125,10 @@ msgstr "深海，靠近三角洲"
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Deep water… big fish down there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "水’深’…底’下’有’大’鱼’"
+
+#. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
+msgid "Delirious"
+msgstr "神志不清"
 
 #. data/fish.json: karkoi.region
 #. data/fish.json: hash_karkoi.region
@@ -2197,6 +2216,9 @@ msgstr "躲开！"
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "躲开兽群"
+
+msgid "Does he wake up?"
+msgstr "他会醒过来吗？"
 
 msgid "Done"
 msgstr "完成"
@@ -2503,6 +2525,10 @@ msgstr "西诺伊随身带的一切：鱼和装备。数字是里面鱼的数量
 msgid "Exchange rates"
 msgstr "汇率"
 
+#. data/sleep.json: stages.exhausted.name (how long Sinoi has gone without sleep)
+msgid "Exhausted"
+msgstr "筋疲力尽"
+
 msgid "Expert"
 msgstr "高手"
 
@@ -2746,6 +2772,12 @@ msgstr "鱼’不’会’自’己’走’过’来’"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fis’ar’slee’pin’too’"
 msgstr "鱼’也’在’睡’"
+
+msgid "Five days without sleep but one timehunk, with energy to fish: one more timehunk on a trip and he collapses."
+msgstr "五天没睡只差一个泰姆汉克，还有体力钓鱼：出门再钓一个泰姆汉克他就会倒下。"
+
+msgid "Five days without sleep, and his body gave out where he stood."
+msgstr "五天没睡，他的身体就这样垮了。"
 
 #. data/backpack.json: bags.voyager.about
 msgid "Five tabs, the most a fisher can carry."
@@ -3078,6 +3110,9 @@ msgstr "从怀特朗迪那里集齐每一种小玩意。"
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "用框下面的箭头带鱼穿过水流：上往前跳一排，左右闪到旁边，下往后跳。别等太久：水流在拉。"
+
+msgid "Get up"
+msgstr "起来"
 
 #. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Geyser Side Hostel"
@@ -3629,6 +3664,16 @@ msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps
 msgstr "他满脑子都是斯廷：搏斗难多了，而且睡不好。"
 
 #, c-format
+msgid "He collapses in about %s days without sleep."
+msgstr "再不睡，大约%s天后他就会倒下。"
+
+msgid "He collapses, and his soul leaves (game over)"
+msgstr "他倒下了，灵魂离去（游戏结束）"
+
+msgid "He collapses, then wakes"
+msgstr "他倒下了，然后醒来"
+
+#, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] "他钓了 %d 天鱼。"
@@ -3658,6 +3703,9 @@ msgstr "他再也没回来。你借出的%s没了。"
 
 msgid "He owes this one nothing."
 msgstr "他不欠这个人钱。"
+
+msgid "He wakes the next morning, still worn out."
+msgstr "第二天早上他醒了，还是累坏了。"
 
 msgid "Head start"
 msgstr "领先"
@@ -4763,6 +4811,10 @@ msgstr "更多%s。"
 
 msgid "More money"
 msgstr "更多钱"
+
+#. data/sleep.json: stages.tired.about (how long Sinoi has gone without sleep)
+msgid "More than a day and a half without sleep: his energy goes a little faster and fights are a little harder. Sleep fixes it."
+msgstr "超过一天半没睡：体力消耗稍快，搏斗稍难。睡一觉就好。"
 
 msgid "Mostly adult"
 msgstr "多是成鱼"
@@ -5960,6 +6012,10 @@ msgstr "休息到黄昏：%s"
 msgid "Restaurant"
 msgstr "餐馆"
 
+#. data/sleep.json: stages.rested.name (how long Sinoi has gone without sleep)
+msgid "Rested"
+msgstr "精神饱满"
+
 msgid "Restore my save"
 msgstr "恢复我的存档"
 
@@ -6715,6 +6771,9 @@ msgstr[0] "西诺伊马上嚼了一捆，平静下来。斯廷还够%d天。"
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "西诺伊每天早上都会自己嚼一捆斯廷。没有的话，他一天比一天糟：搏斗更难、睡不好，然后卖价变低。离桑比越远的市场，价格越贵。"
 
+msgid "Sinoi collapsed"
+msgstr "西诺伊倒下了"
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "西诺伊冲过去。左右滑动换道绕开挡路的东西，上滑跳过木头。抓住泡泡可以加速。"
@@ -6779,6 +6838,9 @@ msgstr "西诺伊到达了%s。"
 msgid "Sinoi now carries the %s."
 msgstr "西诺伊现在背着%s。"
 
+msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
+msgstr "西诺伊五天没睡硬撑着，直到当场倒下。这一次，他的灵魂飘走了，没有醒来。"
+
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more tabs in the backpack."
 msgstr "西诺伊每次出行都免费骑乘，还有大鞍袋：背包多两个标签页。"
@@ -6789,6 +6851,10 @@ msgstr "剩下的路，西诺伊和商人们一起走。"
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
 msgstr "西诺伊沿着弯弯曲曲的小路跑。按住任意位置往上爬，松开就往下落：让他待在小路上。"
+
+#. data/sleep.json: stages.rested.about (how long Sinoi has gone without sleep)
+msgid "Sinoi slept not long ago."
+msgstr "西诺伊刚睡过不久。"
 
 msgid "Sinoi slipped past."
 msgstr "西诺伊悄悄溜过去了。"
@@ -7002,6 +7068,10 @@ msgstr "卖了 %s；福威拿走了 %s。"
 #. data/junk.json: junk_winga_writing_feather.lore (a line about it)
 msgid "Someone dropped it in the water. It still writes once it dries."
 msgstr "有人把它掉进了水里。晾干了还能写字。"
+
+#, c-format
+msgid "Someone took %s while he was out."
+msgstr "他昏迷时，有人拿走了%s。"
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
 msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
@@ -8015,6 +8085,10 @@ msgstr "泰姆基珀"
 
 msgid "Time to fish."
 msgstr "该去钓鱼了。"
+
+#. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
+msgid "Tired"
+msgstr "疲惫"
 
 msgid "Title"
 msgstr "标题"

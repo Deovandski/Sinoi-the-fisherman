@@ -175,6 +175,16 @@ static func steen(save: Dictionary) -> Dictionary:
 	return _card(Steen.stage_name(save), Steen.stage_about(save) + " " + left, HudIcons.icon("steen"))
 
 
+## How long Sinoi has been up (issue #814): the stage, and how long until he collapses.
+static func awake(save: Dictionary) -> Dictionary:
+	var st := Awake.stage(save)
+	var left := maxf(Awake.collapse_days() - Awake.days(save), 0.0)
+	var text := TranslationServer.translate(str(st.get("about", "")))
+	if left < Awake.collapse_days():
+		text += " " + TranslationServer.translate("He collapses in about %s days without sleep.") % String.num(snappedf(left, 0.5), 1)
+	return _card(TranslationServer.translate(str(st.get("name", ""))), text, HudIcons.icon("zzz"))
+
+
 static func all_fish() -> Dictionary:
 	return _card(TranslationServer.translate("All fish"), TranslationServer.translate("Moves every fish this market buys onto the crate."))
 

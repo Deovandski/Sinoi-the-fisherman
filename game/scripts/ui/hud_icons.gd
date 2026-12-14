@@ -810,6 +810,18 @@ const PLACES := {
 		"ZTCCCCCTZ",
 		".ZZZZZZZ.",
 	],
+	# Sleepy (issue #814): z's.
+	"zzz": [
+		"....SSSS.",
+		".......S.",
+		"......S..",
+		".SSS.SSSS",
+		"...S.....",
+		"..S......",
+		".SSS.....",
+		".........",
+		".........",
+	],
 	"pin": [
 		"..ZZZZZ..",
 		".ZrrrrrZ.",

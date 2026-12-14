@@ -110,6 +110,12 @@ static func fill(row: NoticeChips, save: Dictionary) -> String:
 	var steen_text: String = ("%dd" % sticks) if gone == 0 else ("-%dd" % gone)
 	worst = _worse(worst, steen_tone)
 	row.chip(HudIcons.icon("steen"), {"text": steen_text, "tone": steen_tone}, Explainers.steen(save))
+	# How long he's been up (issue #814): from a day and a half, orange, then
+	# red when he's close to collapsing; the number is the days awake.
+	var sleepy := Awake.stage(save)
+	if str(sleepy.get("tone", "")) != "":
+		worst = _worse(worst, str(sleepy.tone))
+		row.chip(HudIcons.icon("zzz"), {"text": "%dd" % floori(Awake.days(save)), "tone": str(sleepy.tone)}, Explainers.awake(save))
 	# What he stored with Forway (issue #270): green, and gold when there's
 	# something to collect at an embassy.
 	var banked := Bank.stored(save)

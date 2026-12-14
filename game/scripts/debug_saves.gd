@@ -30,6 +30,7 @@ static func list() -> Array:
 		{"id": "no_steen", "name": TranslationServer.translate("A night before Steen withdrawal"), "about": TranslationServer.translate("Sinoi has gone 6 days without Steen and has none left. One more night and he's withdrawn; buy some at the market to bring him back.")},
 		{"id": "forway_call_in", "name": TranslationServer.translate("A night before Forway calls in the debt"), "about": TranslationServer.translate("Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings.")},
 		{"id": "debt_both", "name": TranslationServer.translate("Behind on Forway and a shark"), "about": TranslationServer.translate("Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards.")},
+		{"id": "collapse", "name": TranslationServer.translate("A timehunk before Sinoi collapses"), "about": TranslationServer.translate("Five days without sleep but one timehunk, with energy to fish: one more timehunk on a trip and he collapses.")},
 		{"id": "true_king", "name": TranslationServer.translate("Three Sanbi before the True Sanbi King"), "about": TranslationServer.translate("Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King.")},
 		{"id": "rich", "name": TranslationServer.translate("Tons of money"), "about": TranslationServer.translate("A million pearls and no debts.")},
 		{"id": "debt", "name": TranslationServer.translate("Tons of debt"), "about": TranslationServer.translate("A big Forway loan and a shark loan in every region, with an empty purse.")},
@@ -87,6 +88,12 @@ static func build(id: String, base: Dictionary) -> Dictionary:
 			save.pearls = 40
 			l.forway = {"owed": 460.0, "since_day": 10, "borrowed": 200, "last_paid": 12, "warned_day": 27}
 			l.sharks["sanbi"] = {"owed": 650.0, "due_day": play.day - 2, "late": 2}
+		"collapse":
+			# Issue #814: up for five days but one timehunk (180 minutes).
+			play.day = 20
+			save.pearls = 120
+			play.energy = Skills.max_energy(save)
+			play.woke = Awake.now(save) - (Awake.collapse_days() * TimeKeeper.DAY - 180.0)
 		"true_king":
 			# Issue #690: one of every species in the Journal, three Sanbi short of 100.
 			save.location = "Sanbi"
@@ -106,6 +113,10 @@ static func build(id: String, base: Dictionary) -> Dictionary:
 				l.sharks[region] = {"owed": 500.0, "due_day": play.day + 10, "late": 0}
 		_:
 			return {}
+	# He wakes rested on the day the save starts (issue #814), except in the
+	# one that's about him collapsing.
+	if id != "collapse":
+		Awake.slept(save)
 	Achievements.add_to_set(save, "places", str(save.location))
 	return save
 

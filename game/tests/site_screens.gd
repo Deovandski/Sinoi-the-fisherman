@@ -32,6 +32,7 @@ func _ready() -> void:
 	save.pearls = 182
 	save.location = "Sanbi"
 	save.play.day = 11   # Adrian 49th, 1015 A.G. (winter; a Gannday, so the embassy is open)
+	Awake.slept(save)   # rested on that day (#814)
 	save.play.energy = 7
 	save.play.progress.skills.sense = 3
 	# A few days of catches, for the home screen, the journal and the calendar.

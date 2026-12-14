@@ -313,7 +313,7 @@ func _refresh() -> void:
 	_eat_button.disabled = _fight != null or int(_save.play.get("energy", 0)) >= Skills.max_energy(_save)
 	_scene.energy = int(_save.play.get("energy", 0))
 	_scene.energy_part = TimeKeeper.bar_left(_save)
-	_scene.tired = int(_save.play.get("energy", 0)) <= 1
+	_scene.tired = int(_save.play.get("energy", 0)) <= 1 or str(Awake.stage(_save).get("id", "")) == "delirious"   # #814
 
 
 ## The Time Keeper's watch (issue #467; Deovandski: "display the time keeper
@@ -456,10 +456,24 @@ func _spend(seconds: float) -> bool:
 	if str(r.outcome) != "":
 		_dawn_outcome(str(r.outcome))
 		return false
+	# Five days without sleep: he collapses where he is (#814).
+	if Awake.collapses(_save):
+		_collapse()
+		return false
 	if int(_save.play.get("energy", 0)) <= 0:
 		_tired_out()
 		return false
 	return true
+
+
+## He collapses (#814): the trip is over, and the collapse scene decides
+## whether he wakes.
+func _collapse() -> void:
+	_over = true
+	_stage.held = true
+	Trip.end(_save)
+	SaveManager.save_local()
+	get_tree().change_scene_to_file(CollapseScreen.SCENE)
 
 
 ## The last bar ran out (issue #467; Deovandski: "slip off. Bad energy
@@ -727,7 +741,7 @@ func _bite(hooked := false, quick := false) -> void:
 		Sound.music_for("big_fight", _night)
 	# A better rod makes every fight easier; a reel gives a head start.
 	# Rakuja gel on the reel (a craft, issue #351): snow adds nothing.
-	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Crafting.weather_difficulty(_save, weather) + Steen.difficulty(_save) - float(fx.ease)
+	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Crafting.weather_difficulty(_save, weather) + Steen.difficulty(_save) + Awake.difficulty(_save) - float(fx.ease)
 	_fight.shake = Steen.shake(_save)   # shaky hands while he craves (issue #435)
 	if bool(fish.get("junk", false)):   # junk is easy whatever the night or the weather
 		_fight.difficulty_bonus = 0.0
@@ -798,6 +812,9 @@ func _snap(fish: Dictionary) -> void:
 		_turn(str(r.turned))
 	if str(r.outcome) != "":
 		_dawn_outcome(str(r.outcome))
+		return
+	if Awake.collapses(_save):   # #814
+		_collapse()
 		return
 	SaveManager.save_local()
 	_refresh()

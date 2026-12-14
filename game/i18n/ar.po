@@ -36,6 +36,10 @@ msgstr "%s %s"
 msgid "A %s bit, too heavy for your rod."
 msgstr "علقت %s، وهي أثقل من صنارتك."
 
+#, c-format
+msgid "A %s is gone from his backpack."
+msgstr "اختفت سمكة %s من حقيبته."
+
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
 msgstr "قرض مرابٍ بـ500 بيرل في سانبي يستحق بعد ثلاثة أيام."
 
@@ -589,6 +593,9 @@ msgstr "عجينة كثيفة مشبعة، بطعم ترابي ومرارة خف
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
 msgstr "سمكة الطقس ذات الذيول الثلاثة. اركب معها موج العاصفة."
+
+msgid "A timehunk before Sinoi collapses"
+msgstr "تايم هانك واحد قبل أن ينهار سينوي"
 
 #. data/fish.json: galokamp.description
 msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
@@ -1588,6 +1595,10 @@ msgstr "إغلاق"
 msgid "Close Call"
 msgstr "نجاة بأعجوبة"
 
+#. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
+msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
+msgstr "على وشك الانهيار: تنفد طاقته بضعف السرعة والمعارك أصعب بكثير. إن انهار، قد لا تعود روحه."
+
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "مغلق يوم فورداي. عُد غدًا."
 
@@ -2232,6 +2243,10 @@ msgstr "الصيد نهارًا"
 msgid "Days at sea"
 msgstr "أيام في البحر"
 
+#. data/sleep.json: stages.exhausted.about (how long Sinoi has gone without sleep)
+msgid "Days without sleep: his energy goes faster and fights are harder. He needs a bed."
+msgstr "أيام بلا نوم: تنفد طاقته أسرع والمعارك أصعب. يحتاج إلى سرير."
+
 #. data/steen.json: stages.itchy.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Days without Steen: fights are harder."
 msgstr "أيام بلا ستين: المعارك أصعب."
@@ -2275,6 +2290,10 @@ msgstr "المحيط العميق، قرب الدلتا"
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Deep water… big fish down there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "مَيّة’غويطة’…في’سمك’كبير’تحت’"
+
+#. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
+msgid "Delirious"
+msgstr "هذيان"
 
 #. data/fish.json: karkoi.region
 #. data/fish.json: hash_karkoi.region
@@ -2362,6 +2381,9 @@ msgstr "تفادَها!"
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "تفادَ القطيع"
+
+msgid "Does he wake up?"
+msgstr "هل سيستيقظ؟"
 
 msgid "Done"
 msgstr "تم"
@@ -2673,6 +2695,10 @@ msgstr "كل ما يحمله سينوي: سمكه وعدّته. الرقم هو 
 msgid "Exchange rates"
 msgstr "أسعار الصرف"
 
+#. data/sleep.json: stages.exhausted.name (how long Sinoi has gone without sleep)
+msgid "Exhausted"
+msgstr "منهك"
+
 msgid "Expert"
 msgstr "خبير"
 
@@ -2921,6 +2947,12 @@ msgstr "السمك’مِش’هيمشي’لي’"
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fis’ar’slee’pin’too’"
 msgstr "السمك’نايم’كمان’"
+
+msgid "Five days without sleep but one timehunk, with energy to fish: one more timehunk on a trip and he collapses."
+msgstr "خمسة أيام بلا نوم إلا تايم هانك واحدًا، ولديه طاقة للصيد: تايم هانك آخر في رحلة وينهار."
+
+msgid "Five days without sleep, and his body gave out where he stood."
+msgstr "خمسة أيام بلا نوم، وخذله جسده حيث كان واقفًا."
 
 #. data/backpack.json: bags.voyager.about
 msgid "Five tabs, the most a fisher can carry."
@@ -3253,6 +3285,9 @@ msgstr "احصل على كل أنواع التحف الصغيرة من الوا�
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "اعبُر بالسمكة التيارات بالأسهم تحت المربع: الأعلى للقفز صفًّا إلى الأمام، واليمين أو اليسار للتنحّي، والأسفل للقفز إلى الخلف. لا تنتظر طويلًا: التيار يسحب."
+
+msgid "Get up"
+msgstr "انهض"
 
 #. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Geyser Side Hostel"
@@ -3829,6 +3864,16 @@ msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps
 msgstr "لا يكفّ عن التفكير في الستين: المعارك أصعب بكثير، ونومه سيئ."
 
 #, c-format
+msgid "He collapses in about %s days without sleep."
+msgstr "سينهار بعد نحو %s أيام بلا نوم."
+
+msgid "He collapses, and his soul leaves (game over)"
+msgstr "ينهار وتغادر روحه (انتهت اللعبة)"
+
+msgid "He collapses, then wakes"
+msgstr "ينهار ثم يستيقظ"
+
+#, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] "اصطاد %d يوم."
@@ -3868,6 +3913,9 @@ msgstr "لم يعد أبدًا. ضاعت الـ%s التي أقرضتَها."
 
 msgid "He owes this one nothing."
 msgstr "لا يدين لهذا بشيء."
+
+msgid "He wakes the next morning, still worn out."
+msgstr "يستيقظ صباح اليوم التالي، وما زال منهكًا."
 
 msgid "Head start"
 msgstr "سبق"
@@ -4983,6 +5031,10 @@ msgstr "المزيد من %s."
 
 msgid "More money"
 msgstr "مال أكثر"
+
+#. data/sleep.json: stages.tired.about (how long Sinoi has gone without sleep)
+msgid "More than a day and a half without sleep: his energy goes a little faster and fights are a little harder. Sleep fixes it."
+msgstr "أكثر من يوم ونصف بلا نوم: تنفد طاقته أسرع قليلًا والمعارك أصعب قليلًا. النوم يصلح ذلك."
 
 msgid "Mostly adult"
 msgstr "بالغة في الغالب"
@@ -6195,6 +6247,10 @@ msgstr "استرح حتى الغسق: %s"
 msgid "Restaurant"
 msgstr "مطعم"
 
+#. data/sleep.json: stages.rested.name (how long Sinoi has gone without sleep)
+msgid "Rested"
+msgstr "مرتاح"
+
 msgid "Restore my save"
 msgstr "استعد حفظي"
 
@@ -6975,6 +7031,9 @@ msgstr[5] "يمضغ سينوي حزمة فورًا ويهدأ. ستين يكفي
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "يمضغ سينوي حزمة ستين كل صباح من تلقاء نفسه. بدونها يسوء حاله كل يوم: معارك أصعب، ونوم سيئ، ثم أسعار رديئة. يغلو ثمنه كلما بعُد السوق عن سانبي."
 
+msgid "Sinoi collapsed"
+msgstr "انهار سينوي"
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "يندفع سينوي. اسحب يمينًا أو يسارًا لتغيير المسار حول ما يعترض الطريق، وإلى الأعلى للقفز فوق جذع. التقط الفقاعات لدفعة سرعة."
@@ -7044,6 +7103,9 @@ msgstr "وصل سينوي إلى %s."
 msgid "Sinoi now carries the %s."
 msgstr "يحمل سينوي الآن %s."
 
+msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
+msgstr "واصل سينوي خمسة أيام بلا نوم، حتى سقط حيث كان واقفًا. هذه المرة انجرفت روحه بعيدًا بدل أن يستيقظ."
+
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more tabs in the backpack."
 msgstr "يركب سينوي مجانًا في كل رحلة، وخُرج كبير: تبويبان إضافيان في الحقيبة."
@@ -7054,6 +7116,10 @@ msgstr "يكمل سينوي بقية الطريق مع التجار."
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
 msgstr "يركض سينوي على درب متعرّج. اضغط مطوّلًا في أي مكان ليصعد، وارفع إصبعك لينزل: أبقِه على الدرب."
+
+#. data/sleep.json: stages.rested.about (how long Sinoi has gone without sleep)
+msgid "Sinoi slept not long ago."
+msgstr "نام سينوي قبل وقت قصير."
 
 msgid "Sinoi slipped past."
 msgstr "تسلّل سينوي وعبر."
@@ -7272,6 +7338,10 @@ msgstr "بِيعت بـ %s؛ أخذت فورواي %s."
 #. data/junk.json: junk_winga_writing_feather.lore (a line about it)
 msgid "Someone dropped it in the water. It still writes once it dries."
 msgstr "أسقطها أحدهم في الماء. ما زالت تكتب حين تجف."
+
+#, c-format
+msgid "Someone took %s while he was out."
+msgstr "أخذ أحدهم %s بينما كان فاقدًا للوعي."
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
 msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
@@ -8290,6 +8360,10 @@ msgstr "تايم كيبر"
 
 msgid "Time to fish."
 msgstr "حان وقت الصيد."
+
+#. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
+msgid "Tired"
+msgstr "متعب"
 
 msgid "Title"
 msgstr "العنوان"

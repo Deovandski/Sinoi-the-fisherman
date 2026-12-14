@@ -1,0 +1,8 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-13 | Sleep tracker: tired after 1.5 days awake, energy drains faster and fights get harder, collapse on day 5 | Deovandski | Built | Eating mid-trip (restaurants, snacks) could otherwise keep Sinoi fishing forever without sleep *(inferred)*; Deo wants the player to have to let him sleep. | [10 › Sleep](../10-main-loop.md#sleep-how-long-sinoi-stays-up-built-814) |
+| 2026-12-13 | A collapse ends in the soul leaving 1 time in 4 (a game over of its own), else he wakes the next morning | Deovandski | Built | Deo picked 1 in 4: a real risk without making every collapse the end. | [10 › Sleep](../10-main-loop.md#sleep-how-long-sinoi-stays-up-built-814) |
+| 2026-12-13 | Waking from a collapse: a quarter of his energy, and maybe robbed or a fish short | Deovandski | Built | Deo: "Chance of getting robbed or lost a catch. Will wake up the next day with low energy". | [10 › Sleep](../10-main-loop.md#sleep-how-long-sinoi-stays-up-built-814) |
+| 2026-12-13 | Any night's sleep resets the tracker (a campfire or the deck as much as an inn) | Deovandski | Built | Deo's pick; simplest to read, and the road already makes every night a choice. | [10 › Sleep](../10-main-loop.md#sleep-how-long-sinoi-stays-up-built-814) |
+| 2026-12-13 | Stage numbers: tired 1.5 days (1.25×, +0.05), exhausted 2.5 (1.5×, +0.10), delirious 3.5 (2×, +0.20) | Claude | Built, to tune | A gentle ramp, so a long trip costs a little before it costs a lot; tuned in `sleep.json` *(inferred)*. | `game/data/sleep.json` |
+| 2026-12-13 | The soul game over's words | Claude | Waiting for Deo | Deo: "Claude drafts, I approve". | [10 › Sleep](../10-main-loop.md#sleep-how-long-sinoi-stays-up-built-814) |

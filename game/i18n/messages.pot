@@ -43,6 +43,11 @@ msgstr ""
 msgid "A %s bit, too heavy for your rod."
 msgstr ""
 
+#: scripts/collapse_screen.gd
+#, c-format
+msgid "A %s is gone from his backpack."
+msgstr ""
+
 #: scripts/debug_saves.gd
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
 msgstr ""
@@ -637,6 +642,10 @@ msgstr ""
 
 #. data/fish.json: ambiru.description
 msgid "A three-tailed weather fish. Ride the storm swell with it."
+msgstr ""
+
+#: scripts/debug_saves.gd
+msgid "A timehunk before Sinoi collapses"
 msgstr ""
 
 #. data/fish.json: galokamp.description
@@ -1789,6 +1798,10 @@ msgstr ""
 msgid "Close Call"
 msgstr ""
 
+#. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
+msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
+msgstr ""
+
 #: scripts/ui/scientist_panel.gd
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr ""
@@ -2420,6 +2433,10 @@ msgstr ""
 msgid "Days at sea"
 msgstr ""
 
+#. data/sleep.json: stages.exhausted.about (how long Sinoi has gone without sleep)
+msgid "Days without sleep: his energy goes faster and fights are harder. He needs a bed."
+msgstr ""
+
 #. data/steen.json: stages.itchy.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Days without Steen: fights are harder."
 msgstr ""
@@ -2469,6 +2486,10 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Deep water… big fish down there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
+msgstr ""
+
+#. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
+msgid "Delirious"
 msgstr ""
 
 #. data/fish.json: karkoi.region
@@ -2571,6 +2592,10 @@ msgstr ""
 
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
+msgstr ""
+
+#: scripts/collapse_screen.gd
+msgid "Does he wake up?"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd
@@ -2942,6 +2967,10 @@ msgstr ""
 msgid "Exchange rates"
 msgstr ""
 
+#. data/sleep.json: stages.exhausted.name (how long Sinoi has gone without sleep)
+msgid "Exhausted"
+msgstr ""
+
 #: scripts/touch_test.gd
 msgid "Expert"
 msgstr ""
@@ -3235,6 +3264,14 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (wait). It means: The fish are sleeping too. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Fis’ar’slee’pin’too’"
+msgstr ""
+
+#: scripts/debug_saves.gd
+msgid "Five days without sleep but one timehunk, with energy to fish: one more timehunk on a trip and he collapses."
+msgstr ""
+
+#: scripts/collapse_screen.gd
+msgid "Five days without sleep, and his body gave out where he stood."
 msgstr ""
 
 #. data/backpack.json: bags.voyager.about
@@ -3610,6 +3647,10 @@ msgstr ""
 
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
+msgstr ""
+
+#: scripts/collapse_screen.gd
+msgid "Get up"
 msgstr ""
 
 #. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
@@ -4222,6 +4263,19 @@ msgstr ""
 msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
 msgstr ""
 
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "He collapses in about %s days without sleep."
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "He collapses, and his soul leaves (game over)"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "He collapses, then wakes"
+msgstr ""
+
 #: scripts/game_over.gd
 #, c-format
 msgid "He fished for %d day."
@@ -4261,6 +4315,10 @@ msgstr ""
 
 #: scripts/map/loans.gd
 msgid "He owes this one nothing."
+msgstr ""
+
+#: scripts/collapse_screen.gd
+msgid "He wakes the next morning, still worn out."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -5565,6 +5623,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "More money"
+msgstr ""
+
+#. data/sleep.json: stages.tired.about (how long Sinoi has gone without sleep)
+msgid "More than a day and a half without sleep: his energy goes a little faster and fights are a little harder. Sleep fixes it."
 msgstr ""
 
 #: scripts/skills.gd
@@ -6996,6 +7058,10 @@ msgstr ""
 msgid "Restaurant"
 msgstr ""
 
+#. data/sleep.json: stages.rested.name (how long Sinoi has gone without sleep)
+msgid "Rested"
+msgstr ""
+
 #: scripts/debug_menu.gd
 msgid "Restore my save"
 msgstr ""
@@ -7885,6 +7951,10 @@ msgstr[1] ""
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr ""
 
+#: scripts/collapse_screen.gd
+msgid "Sinoi collapsed"
+msgstr ""
+
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr ""
@@ -7969,6 +8039,10 @@ msgstr ""
 msgid "Sinoi now carries the %s."
 msgstr ""
 
+#: scripts/game_over.gd
+msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
+msgstr ""
+
 #. data/eguas.json: adult.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Sinoi rides for free on every trip, and big saddlebags: two more tabs in the backpack."
 msgstr ""
@@ -7979,6 +8053,10 @@ msgstr ""
 
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
+msgstr ""
+
+#. data/sleep.json: stages.rested.about (how long Sinoi has gone without sleep)
+msgid "Sinoi slept not long ago."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -8239,6 +8317,11 @@ msgstr ""
 
 #. data/junk.json: junk_winga_writing_feather.lore (a line about it)
 msgid "Someone dropped it in the water. It still writes once it dries."
+msgstr ""
+
+#: scripts/collapse_screen.gd
+#, c-format
+msgid "Someone took %s while he was out."
 msgstr ""
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
@@ -9417,6 +9500,10 @@ msgstr ""
 
 #: scripts/intro.gd
 msgid "Time to fish."
+msgstr ""
+
+#. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
+msgid "Tired"
 msgstr ""
 
 #: scripts/ui/report_panel.gd

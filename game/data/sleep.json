@@ -1,0 +1,23 @@
+{
+	"_about": [
+		"How long Sinoi has gone without sleep (issue #814).",
+		"Deovandski, 2026-12-13: 'Sinoi gets more and more tired if he justs eats and fishes. He can stay up for 1.5 days, but after that he gets tired and needs to sleep. If the player keeps pushing SInoi, he drains energy faster and faster, games gets harder and harder and by day 5 Sinoi will collapse.'",
+		"Awake time is counted on the Time Keeper, so it only moves while he plays (fishing, crafting, waiting for dusk), never in real time. Any night's sleep resets it: home, an inn, a camp or campfire on the road, the deck, a wagon bunk (Deo's pick, 'Any night's sleep'). Resting until dusk doesn't.",
+		"'stages' go by the days awake ('from', in days): 'drain' multiplies how fast his energy goes, 'difficulty' is added to every fight (0..1, like night's 0.15). 'tone' is the status chip's colour.",
+		"'collapse_days': he collapses where he is. 'death_chance': the chance his soul leaves instead of waking (Deo: '1 in 4'), rolled from the day so it's the same in every game.",
+		"If he wakes, it's the next morning with 'wake_energy' of his full energy; 'robbed_chance' that someone took 'robbed_share' (from, to) of the balls he carried, and 'lost_catch_chance' that a fish is gone from his backpack (Deo: 'Chance of getting robbed or lost a catch. Will wake up the next day with low energy').",
+		"The stage numbers are Claude's first guess; tune them here."
+	],
+	"stages": [
+		{"id": "rested", "from": 0.0, "name": "Rested", "about": "Sinoi slept not long ago.", "drain": 1.0, "difficulty": 0.0, "tone": ""},
+		{"id": "tired", "from": 1.5, "name": "Tired", "about": "More than a day and a half without sleep: his energy goes a little faster and fights are a little harder. Sleep fixes it.", "drain": 1.25, "difficulty": 0.05, "tone": "orange"},
+		{"id": "exhausted", "from": 2.5, "name": "Exhausted", "about": "Days without sleep: his energy goes faster and fights are harder. He needs a bed.", "drain": 1.5, "difficulty": 0.1, "tone": "orange"},
+		{"id": "delirious", "from": 3.5, "name": "Delirious", "about": "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back.", "drain": 2.0, "difficulty": 0.2, "tone": "red"}
+	],
+	"collapse_days": 5.0,
+	"death_chance": 0.25,
+	"wake_energy": 0.25,
+	"robbed_chance": 0.5,
+	"robbed_share": [0.2, 0.5],
+	"lost_catch_chance": 0.5
+}
