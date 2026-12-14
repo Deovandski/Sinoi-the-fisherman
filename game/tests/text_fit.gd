@@ -76,6 +76,7 @@ func _made_up_save(sm: Node, code: String) -> void:
 	save.pearls = 182
 	save.location = "Sanbi"
 	save.play.day = 11
+	Awake.slept(save)   # rested on that day (#814)
 	save.play.energy = 7
 	var fish := ["magatum", "sanbi", "karkoi", "bagnazu", "sanbi", "hash_sanbi"]
 	var n := 0
@@ -157,12 +158,28 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				"danger": Explainers.danger(save), "level": Explainers.level(save),
 				"season": Explainers.season(save), "weather": Explainers.weather(save),
 				"forway card": ForwayCard.explain(save),   # issue #476
+				"awake": Explainers.awake(save),   # issue #814
 				"shiny fish": Explainers.fish(save, "Forway", {"item": "sabala_young_shiny", "data": {"fish": "sabala", "young": true, "shiny": true, "quality": 2, "size_cm": 18.0, "value": 9}}),   # issue #360
 			}
 			for card in cards:
 				await _popup(code, "explain › " + card, ExplainDialog.show_for(screen, cards[card]))
 			for e in FishCatalog.entries():
 				await _popup(code, "fish › " + str(e.get("id", "")), FishPopup.show_for(screen, str(e.get("id", "")), {"save": save, "place": "Sanbi"}))
+		"collapse":
+			# He wakes, robbed and a fish short, and the soul's game over (issue #814).
+			StoryPreview.active = true
+			StoryPreview.mode = "wakes"
+			screen.call("_roll")
+			await _frames()
+			_check(code, "collapse › he wakes", screen)
+			StoryPreview.mode = "soul"
+			var over: Node = load("res://scenes/game_over.tscn").instantiate()
+			get_tree().root.add_child(over)
+			await _frames()
+			_check(code, "game over › his soul left", over)
+			over.queue_free()
+			StoryPreview.active = false
+			StoryPreview.mode = ""
 		"journal":
 			# The Merchants page: its map and hint chips (issue #462).
 			if screen.has_method("_fill_merchants"):

@@ -27,6 +27,7 @@ func _ready() -> void:
 	save.pearls = 182
 	save.location = "Sanbi"
 	save.play.day = 11
+	Awake.slept(save)   # rested on that day (#814)
 	save.play.energy = 7
 	var fish := ["magatum", "sanbi", "karkoi", "bagnazu", "sanbi", "hash_sanbi"]
 	var n := 0

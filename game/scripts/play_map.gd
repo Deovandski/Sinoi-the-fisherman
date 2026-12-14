@@ -85,6 +85,10 @@ func _ready() -> void:
 	if not (SaveManager.data.play.get("journey", {}) as Dictionary).is_empty():
 		get_tree().change_scene_to_file.call_deferred(JourneyScreen.SCENE)
 		return
+	# Five days without sleep (crafting, resting until dusk): he collapses (#814).
+	if Awake.collapses(SaveManager.data):
+		get_tree().change_scene_to_file.call_deferred(CollapseScreen.SCENE)
+		return
 	# A loan shark's answer has flown back (issue #399): the Winga mail first.
 	var answers := Loans.replies_due(SaveManager.data)
 	if not answers.is_empty() and not Loans.threatened(SaveManager.data):

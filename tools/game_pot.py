@@ -151,6 +151,10 @@ def collect() -> dict:
     for st in data("steen.json").get("stages", []):   # issue #435
         for key in ("name", "about"):
             add(po_escape(st[key]), None, f"#. data/steen.json: stages.{st['id']}.{key} (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)")
+    for st in data("sleep.json").get("stages", []):   # issue #814
+        for key in ("name", "about"):
+            if st.get(key):
+                add(po_escape(st[key]), None, f"#. data/sleep.json: stages.{st['id']}.{key} (how long Sinoi has gone without sleep)")
     for line in data("true_king.json").get("lines", []):   # issue #690
         if line.get("who") == "sinoi":
             add(po_escape(line["text"]), None, f"#. data/true_king.json: Sinoi mumbles to the True Sanbi King. It means: {line.get('means', '')} Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes (see CLAUDE.md).")

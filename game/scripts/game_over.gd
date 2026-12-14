@@ -25,9 +25,16 @@ func _ready() -> void:
 	var data: Dictionary = save.data if save != null else {}
 	var play: Dictionary = data.get("play", {})
 	column.add_child(_label(tr("Game over"), 16, Color("e43b44")))
-	var art := "res://assets/placeholder/taken/letter_drawing.png"
-	art = Art.find(art)   # the illustrator's drawing first (issue #433)
-	if ResourceLoader.exists(art):
+	# His soul left when he collapsed (issue #814): its own picture and words.
+	var soul := str(play.get("game_over_why", "")) == "soul" or (StoryPreview.active and StoryPreview.mode == "soul")
+	if soul:
+		var down := CollapsedSinoi.new()
+		down.soul = true
+		column.add_child(down)
+		column.add_child(_label(tr("Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."), 8, Color("eef6fa")))
+	var art := "" if soul else "res://assets/placeholder/taken/letter_drawing.png"
+	art = Art.find(art) if art != "" else ""   # the illustrator's drawing first (issue #433)
+	if art != "" and ResourceLoader.exists(art):
 		var paper := PanelContainer.new()
 		var style := StyleBoxFlat.new()
 		style.bg_color = Color(0.92, 0.83, 0.67)
@@ -42,7 +49,8 @@ func _ready() -> void:
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		paper.add_child(pic)
 		column.add_child(paper)
-	column.add_child(_label(tr("The loan sharks took Itanema away, and Sinoi kept fumbling things until not even Forway would help him."), 8, Color("eef6fa")))
+	if not soul:
+		column.add_child(_label(tr("The loan sharks took Itanema away, and Sinoi kept fumbling things until not even Forway would help him."), 8, Color("eef6fa")))
 	column.add_child(_label(tr("Find out what happens next on the #HusbandOutWorld website. Or play again!"), 7, Color("c0cbdc")))
 	var series := Button.new()
 	series.text = tr("What happens next")

@@ -89,6 +89,7 @@ func _ready() -> void:
 	# Made it to 1025 A.G. (issue #321): the map opens the good ending, once.
 	save.data.play.trip = {}
 	save.data.play.day = GoodEnding.day()
+	Awake.slept(save.data)   # the jump isn't five days awake (#814)
 	save.data.play.made_it = 0
 	await _open_map_and_see("good_ending.tscn", "the map on Asa 1st, 1025 A.G. opens the good ending")
 	if int(save.data.play.made_it) != GoodEnding.day():
@@ -98,7 +99,8 @@ func _ready() -> void:
 	# Debug › Story (issue #322): each scene comes back to Debug, and the save stays as it was.
 	var before := JSON.stringify(save.data)
 	for c in [["res://scenes/intro.tscn", "", "finish"], ["res://scenes/itanema.tscn", "threat", "finish"],
-			["res://scenes/itanema.tscn", "ending", "finish"], ["res://scenes/game_over.tscn", "", ""], [GoodEnding.SCENE, "", "go_on"]]:
+			["res://scenes/itanema.tscn", "ending", "finish"], ["res://scenes/game_over.tscn", "", ""], [GoodEnding.SCENE, "", "go_on"],
+			[CollapseScreen.SCENE, "wakes", "_roll"], [CollapseScreen.SCENE, "dies", "_roll"]]:   # issue #814
 		StoryPreview.play(self, c[0], c[1])
 		for i in FRAMES:
 			await get_tree().process_frame
@@ -110,6 +112,12 @@ func _ready() -> void:
 		if c[1] == "ending":   # the taking goes on to game over
 			if not get_tree().current_scene.scene_file_path.ends_with("game_over.tscn"):
 				print("SCRIPT ERROR: Debug's taking must go on to game over")
+		if get_tree().current_scene.scene_file_path == CollapseScreen.SCENE:   # he woke: Get up
+			for b in get_tree().current_scene.find_children("*", "Button", true, false):
+				if b.text == "Get up":
+					b.pressed.emit()
+			for i in FRAMES:
+				await get_tree().process_frame
 		if get_tree().current_scene.scene_file_path.ends_with("game_over.tscn"):
 			for b in get_tree().current_scene.find_children("*", "Button", true, false):
 				if b.text == "Start again from zero":
