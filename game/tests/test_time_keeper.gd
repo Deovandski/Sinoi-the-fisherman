@@ -15,6 +15,7 @@ func _init() -> void:
 	_test_dial()
 	_test_energy()
 	_test_sun()
+	_test_tint()
 	_test_waits()
 	_test_picture()
 	if _failures == 0:
@@ -89,6 +90,23 @@ func _test_sun() -> void:
 
 
 ## Waiting is free; resting until dusk is paid and brings the energy back.
+## The light turns over the timehunk before sunset and sunrise (#834): day
+## until it starts, the sunset's orange halfway, full night at the switch.
+func _test_tint() -> void:
+	var half := TimeKeeper.half_minutes()
+	var dusk := TimeKeeper.sunset()
+	var dawn := TimeKeeper.start()
+	_check(FishingScene.tint_at(dusk - 2.0 * half - 1.0) == Color.WHITE, "a timehunk before sunset it's still day")
+	_check(FishingScene.tint_at(dusk - half).is_equal_approx(FishingScene.SUNSET_TINT), "halfway, the sunset's orange")
+	var mid := FishingScene.tint_at(dusk - 1.5 * half)
+	_check(mid != Color.WHITE and mid != FishingScene.SUNSET_TINT, "it turns slowly, not all at once")
+	_check(FishingScene.tint_at(dusk).is_equal_approx(FishingScene.NIGHT_TINT), "full night as the watch turns to Nighttime")
+	_check(FishingScene.tint_at(dusk + half) == FishingScene.NIGHT_TINT, "and night after")
+	_check(FishingScene.tint_at(dawn - 2.0 * half - 1.0) == FishingScene.NIGHT_TINT, "a timehunk before sunrise it's still night")
+	_check(FishingScene.tint_at(dawn - half).is_equal_approx(FishingScene.SUNRISE_TINT), "halfway, the sunrise's pink")
+	_check(FishingScene.tint_at(dawn).is_equal_approx(Color.WHITE), "full day as it turns to Daytime")
+
+
 func _test_waits() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	save.play.clock = 630.0
