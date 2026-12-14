@@ -5711,6 +5711,9 @@ msgstr "Gewählt: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Eingelegte Winga-Eier"
 
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "Pinne eine Quest an, um sie zu verfolgen: Die verfolgten erscheinen auf der Weltkarte und beim Angeln. Nichts davon ist Pflicht, und nichts läuft ab."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Rosa Korallentasten mit Sand in den Ecken, von den Inseln."
@@ -5823,6 +5826,10 @@ msgstr "Drück irgendwas: Es leuchtet unten auf. B wird hier auch getestet, also
 
 msgid "Press Run to start."
 msgstr "Tippe auf Start."
+
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "Drück auf die Nadel, um eine Quest zu verfolgen, und noch mal, um aufzuhören. Bis zu %d erscheinen auf der Weltkarte und beim Angeln."
 
 #. data/fight_modes.json: slingshot_cast.hint
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
@@ -7561,13 +7568,6 @@ msgstr "Braucht: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "Tippe auf einen Ort, um den Weg dorthin zu sehen."
-
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr "Tippe auf eine Quest, um sie zu verfolgen, und noch mal, um aufzuhören. Bis zu %d erscheinen auf der Weltkarte und beim Angeln."
-
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "Tippe auf eine Quest, um sie zu verfolgen: Die verfolgten erscheinen auf der Weltkarte und beim Angeln. Nichts davon ist Pflicht, und nichts läuft ab."
 
 msgid "Tap a snack to eat it."
 msgstr "Tippe auf einen Snack, um ihn zu essen."

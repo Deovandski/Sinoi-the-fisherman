@@ -5664,6 +5664,9 @@ msgstr "選択：%s"
 msgid "Pickled Winga Eggs"
 msgstr "ウィンガの卵の酢漬け"
 
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "クエストをピン留めして追跡：追跡中のものはワールドマップと釣りの画面に表示される。必須のものはなく、期限もない。"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "砂が角に入ったピンクのサンゴのキー。島々から。"
@@ -5776,6 +5779,10 @@ msgstr "どれでも押してみて：下で光ります。B もここで試す�
 
 msgid "Press Run to start."
 msgstr "「開始」を押す。"
+
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "ピンを押すとクエストを追跡し、もう一度押すとやめる。最大%d件がワールドマップと釣りの画面に表示される。"
 
 #. data/fight_modes.json: slingshot_cast.hint
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
@@ -7507,13 +7514,6 @@ msgstr "材料：%s"
 
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
-
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr "クエストをタップして追跡、もう一度タップでやめる。最大%d件がワールドマップと釣りの画面に表示される。"
-
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "クエストをタップして追跡：追跡中のものはワールドマップと釣りの画面に表示される。必須のものはなく、期限もない。"
 
 msgid "Tap a snack to eat it."
 msgstr "おやつをタップして食べる。"

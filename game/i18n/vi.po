@@ -5664,6 +5664,9 @@ msgstr "Đã chọn: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Trứng Winga ngâm chua"
 
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "Ghim một nhiệm vụ để theo dõi: những nhiệm vụ bạn theo dõi hiện trên bản đồ thế giới và khi câu cá. Không gì ở đây là bắt buộc, và không gì hết hạn."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Phím san hô hồng có cát ở các góc, từ quần đảo."
@@ -5776,6 +5779,10 @@ msgstr "Bấm bất kỳ nút nào: nó sẽ sáng lên bên dưới. Nút B cũ
 
 msgid "Press Run to start."
 msgstr "Chạm Chạy để bắt đầu."
+
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "Nhấn ghim để theo dõi một nhiệm vụ, nhấn lần nữa để thôi. Tối đa %d hiện trên bản đồ thế giới và khi câu cá."
 
 #. data/fight_modes.json: slingshot_cast.hint
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
@@ -7507,13 +7514,6 @@ msgstr "Cần: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "Chạm vào một nơi để xem đường đi."
-
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr "Chạm vào nhiệm vụ để theo dõi, chạm lần nữa để thôi. Tối đa %d hiện trên bản đồ thế giới và khi câu cá."
-
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "Chạm vào nhiệm vụ để theo dõi: những cái bạn theo dõi hiện trên bản đồ thế giới và khi câu cá. Không gì ở đây là bắt buộc, và không gì hết hạn."
 
 msgid "Tap a snack to eat it."
 msgstr "Chạm vào món ăn vặt để ăn."

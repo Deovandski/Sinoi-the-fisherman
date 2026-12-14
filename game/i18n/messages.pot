@@ -6666,6 +6666,10 @@ msgstr ""
 msgid "Pickled Winga Eggs"
 msgstr ""
 
+#: scripts/ui/quests_list.gd
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr ""
@@ -6794,6 +6798,11 @@ msgstr ""
 
 #: scripts/bot_test.gd
 msgid "Press Run to start."
+msgstr ""
+
+#: scripts/ui/quests_list.gd
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr ""
 
 #. data/fight_modes.json: slingshot_cast.hint
@@ -8839,15 +8848,6 @@ msgstr ""
 
 #: scripts/world_map.gd
 msgid "Tap a place to see the way there."
-msgstr ""
-
-#: scripts/ui/quests_list.gd
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr ""
-
-#: scripts/ui/quests_list.gd
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr ""
 
 #: scripts/trip_screen.gd

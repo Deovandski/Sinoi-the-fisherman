@@ -6,9 +6,11 @@ extends VBoxContainer
 ## highlight) then it will appear on the main world map and fishing combat
 ## screens"). Rules: Quests (scripts/map/quests.gd).
 ## - Each quest is a card: its icon, its title, what it says (balls drawn in)
-##   and a bar toward an achievement's goal. A tap on an open quest tracks it,
-##   up to Quests.MAX_TRACKED, and lights it gold; a tap again stops. Remove
-##   ignores it. A gold frame marks news.
+##   and a bar toward an achievement's goal. The pin on an open quest's right
+##   tracks it, up to Quests.MAX_TRACKED, and lights it gold; pressed again,
+##   it stops (issue #830, Deovandski: "Let have a "pin" icon on the right side
+##   to highlight and track quests. Remove the on click to track as it does not
+##   work with the scroll"). Remove ignores it. A gold frame marks news.
 ## - Tracked quests come first, finished ones last.
 ## - Add a quest opens the achievements still locked, each with a bar of how
 ##   far Sinoi has got on its right (Deovandski: "only show locked
@@ -53,7 +55,7 @@ func _fill() -> void:
 
 func _fill_list() -> void:
 	var n := Quests.tracked(_save).size()
-	add_child(UiParts.paragraph(tr("Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."), 7, Color("c0cbdc")))
+	add_child(UiParts.paragraph(tr("Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."), 7, Color("c0cbdc")))
 	var count := UiParts.small_label(GOLD if n > 0 else DIM)
 	count.text = tr("Tracking %d of %d") % [n, Quests.MAX_TRACKED]
 	add_child(count)
@@ -108,6 +110,9 @@ func _card(q: Dictionary) -> Control:
 		var tag := UiParts.small_label(GOLD)
 		tag.text = tr("Tracked")
 		head.add_child(tag)
+	var id := int(q.id)
+	if open:
+		head.add_child(_pin(id, on, card))
 	col.add_child(head)
 	var color := Color("c0cbdc") if open else DIM
 	if str(q.state) == Quests.FAILED:
@@ -124,20 +129,26 @@ func _card(q: Dictionary) -> Control:
 	if not progress.is_empty() and open:
 		col.add_child(_bar(progress, true))
 	var row := UiParts.flow_row(3)
-	var id := int(q.id)
 	row.add_child(UiParts.small_button(tr("Remove"), func():
 		Quests.remove(_save, id)
 		_saved()))
 	col.add_child(row)
-	# A tap on an open quest tracks it, or stops (A on a controller: PadInput taps its middle).
-	if open:
-		card.mouse_filter = Control.MOUSE_FILTER_STOP
-		card.set_meta("pad_focus", true)
-		card.gui_input.connect(func(e: InputEvent):
-			if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
-				_toggle(id, not on, card))
-		Explain.attach(card, tr("Track a quest"), tr("Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish.") % Quests.MAX_TRACKED, HudIcons.icon("quest"))
+	# The card itself takes no tap, so dragging the list never tracks one.
+	card.mouse_filter = Control.MOUSE_FILTER_PASS
 	return card
+
+
+## The pin on an open quest's right: tracks it, or stops (a button, so a
+## controller reaches it like any other).
+func _pin(id: int, on: bool, card: Control) -> Button:
+	var b := UiParts.small_button("", func(): _toggle(id, not on, card))
+	b.icon = HudIcons.icon("pushpin" if on else "pushpin_off")
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.custom_minimum_size = Vector2(18, 16)
+	b.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	b.set_meta("quest_pin", id)
+	Explain.attach(b, tr("Track a quest"), tr("Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish.") % Quests.MAX_TRACKED, HudIcons.icon("pushpin"))
+	return b
 
 
 func _toggle(id: int, on: bool, card: Control) -> void:
