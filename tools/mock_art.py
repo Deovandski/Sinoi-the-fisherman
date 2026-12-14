@@ -892,6 +892,85 @@ def build_tailor():
         write_sheet(os.path.join(OUT, "characters", "tailor_" + cloth + ".png"), [("sew", frames, ms)])
 
 
+# --- The fishmonger's stall (issue #822) ---------------------------------------------------------
+# Deovandski: "a market stall with fishes and someone behind it calling the player in. It will be colored according
+# to the kingdoms colors", and for Forway "Grey and black stripes" (its own clothes are too dark to read on the
+# screen's dark ground). A striped awning on two posts, a counter with fish on ice and a blank price slate (no words in
+# art), and the fishmonger behind it in a bandana and an apron: he cups a hand to his mouth and calls (sound lines,
+# no words) while waving a fish over his head, then rests a moment. A 72 x 52 frame, tag "call", eight frames, one
+# sheet per region colouring (REGION_CLOTH), like the tailor's.
+
+STALL_AWNING = {"forway": ("grey", "ink")}   # the awning's two stripes where the region's own would not read
+
+
+def _stall_fish(img, x, y, body, belly, flip=False):
+    d = -1 if flip else 1                                    # a small fish lying on the ice
+    ellipse(img, x, y, 4, 2, body)
+    rect(img, x - 3, y + 1, x + 3, y + 1, belly)
+    poly(img, [(x + 4 * d, y), (x + 7 * d, y - 2), (x + 7 * d, y + 2)], body)
+    put(img, x - 2 * d, y - 1, "ink")
+
+
+def draw_fishmonger(frame, cloth):
+    main, dark, light = REGION_CLOTH[cloth]
+    stripe_a, stripe_b = STALL_AWNING.get(cloth, (main, light))
+    img = new(72, 52)
+    rect(img, 5, 10, 6, 50, "wood_dk")                       # the posts
+    rect(img, 65, 10, 66, 50, "wood_dk")
+    cx = 36
+    rect(img, cx - 7, 26, cx + 7, 38, main)                  # his shirt
+    rect(img, cx - 4, 27, cx + 4, 38, "white")               # the apron and its strap
+    rect(img, cx - 4, 27, cx + 4, 27, dark)
+    hx, hy = cx - 4, 16
+    rect(img, hx, hy, hx + 8, hy + 9, "skin")                # face
+    rect(img, hx - 1, hy - 2, hx + 9, hy + 1, main)          # the bandana, its knot's tail
+    put(img, hx + 9, hy + 2, main)
+    put(img, hx + 10, hy + 3, light)
+    put(img, hx + 2, hy + 4, "ink")
+    put(img, hx + 6, hy + 4, "ink")
+    mouth = [0, 1, 2, 2, 1, 0, 0, 0][frame]
+    if mouth:                                                # calling out, a hand cupped by his mouth
+        rect(img, hx + 3, hy + 6, hx + 5, hy + 6 + mouth, "ink")
+        rect(img, hx - 3, hy + 5, hx - 1, hy + 8, "skin")
+        line(img, cx - 7, 28, hx - 2, hy + 8, main)
+        for i in range(mouth + 1):                           # the call's sound lines
+            line(img, hx - 6 - i * 2, hy + 3 - i, hx - 6 - i * 2, hy + 9 + i, "white")
+    else:
+        rect(img, hx + 3, hy + 7, hx + 5, hy + 7, "red_dk")
+        rect(img, cx - 10, 30, cx - 8, 34, "skin")
+    wave = [0, 0, 1, 2, 3, 2, 1, 0][frame]                   # the other hand waves a fish by its tail
+    ax, ay = cx + 10 + wave, 22 - wave * 2
+    line(img, cx + 7, 28, ax, ay + 3, main)
+    rect(img, ax - 1, ay + 2, ax + 1, ay + 4, "skin")
+    ellipse(img, ax + 1, ay - 2, 2, 4, "blue")
+    put(img, ax + 1, ay - 5, "ink")
+    poly(img, [(ax, ay + 2), (ax - 2, ay + 4), (ax + 3, ay + 4)], "blue_dk")
+    for x in range(2, 70):                                   # the striped awning, its scalloped edge
+        rect(img, x, 4, x, 9, stripe_a if (x // 6) % 2 == 0 else stripe_b)
+    for x in range(2, 70, 6):
+        disc(img, x + 3, 10, 2, stripe_a if (x // 6) % 2 == 0 else stripe_b)
+    rect(img, 2, 3, 69, 3, dark)
+    rect(img, 3, 38, 68, 50, "wood")                         # the counter
+    rect(img, 3, 38, 68, 39, "wood_dk")
+    rect(img, 5, 41, 66, 41, "wood_dk")
+    rect(img, 6, 34, 65, 38, "grey_lt")                      # the ice and the fish on it
+    dither(img, 6, 34, 65, 38, "grey_lt", "white", 0.35)
+    _stall_fish(img, 12, 35, "blue", "cyan")
+    _stall_fish(img, 22, 36, "grey", "grey_lt", True)
+    _stall_fish(img, 49, 35, "orange", "yellow")
+    _stall_fish(img, 58, 36, "blue_dk", "blue", True)
+    rect(img, 57, 43, 64, 48, "ink")                         # a blank price slate
+    rect(img, 58, 44, 63, 47, "navy")
+    return outline(img, "ink")
+
+
+def build_fishmonger():
+    ms = [180, 120, 120, 220, 120, 160, 260, 260]
+    for cloth in REGION_CLOTH:
+        frames = [draw_fishmonger(f, cloth) for f in range(8)]
+        write_sheet(os.path.join(OUT, "characters", "fishmonger_" + cloth + ".png"), [("call", frames, ms)])
+
+
 # --- The White Roundie (issue #161) ------------------------------------------------------------
 # From the series (World Lore, Beasts: White Roundies; Illustrations/Beasts/
 # White Roundies.png): a big seal-like mammal from Whiteland, bigger than a
@@ -4059,6 +4138,7 @@ def main():
     body_tags, rod_tags, tips, holds = build_sinoi()
     build_map_paper()
     build_tailor()
+    build_fishmonger()
     build_loan_shark()
     build_forway_guard()
     build_roundie()
