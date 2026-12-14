@@ -82,7 +82,9 @@ func _test_card() -> void:
 	b.card = true
 	root.add_child(b)
 	b.show_for(_save(3))
-	_check(b.get_combined_minimum_size() == Battery.card_size(1), "the map's card is a warning chip's size (%s)" % str(Battery.card_size(1)))
+	_check(b.get_combined_minimum_size() == Battery.card_size(1), "the map's card is its card size (%s)" % str(Battery.card_size(1)))
+	_check(Battery.card_size(1).x == Battery.chip_size(1).x, "as wide as the warning chips under it")
+	_check(Battery.size_at(1).y > Battery.size_at(1).x * 0.7 and Battery.size_at(1, false).x > Battery.size_at(1, false).y, "Sinoi's stands up, the device's lies down (#836)")
 	_check(Battery.card_size(Battery.CARD_PX) == Battery.card_size(1) * Battery.CARD_PX, "the fight screen's is twice that")
 	var shown := 0
 	for c in b.get_children():

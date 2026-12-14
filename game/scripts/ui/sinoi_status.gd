@@ -23,7 +23,8 @@ var tone := ""   # the worst chip's tone while it shows: "orange" or "red"
 ## A column of cards instead of a row (#808; Deovandski: "have Sinoi
 ## warnings all be the same size and stacked vertically on the top left right
 ## below the header", then "have the battery match the size of the other
-## warnings"): each chip the size of his battery card (Battery.card_size(1)),
+## warnings"): each chip the width of his battery card (Battery.chip_size(1);
+## since the battery stood up, #836, the card is taller than a chip),
 ## one under the other, with no face (the battery card
 ## above has it); the bad ones flash red and orange themselves. The world map.
 var column := false
@@ -65,7 +66,7 @@ func refresh(save: Dictionary, room: float) -> void:
 		for c in row.get_children():
 			if c is NoticeChips.Chip:
 				row.remove_child(c)
-				(c as NoticeChips.Chip).as_card(1, Battery.card_size(1))
+				(c as NoticeChips.Chip).as_card(1, Battery.chip_size(1))
 				col.add_child(c)
 				_chips.append([c, str(c.tone)])
 		row.free()
