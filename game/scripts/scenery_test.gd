@@ -11,8 +11,6 @@ extends Control
 
 const TOP := 34.0
 const SPEEDS := [0.0, 1.0, 10.0, 60.0, 600.0]
-const TRIP := preload("res://scripts/trip_screen.gd")   # its sunset and sunrise tints, one source
-const BLEND := 60.0   # minutes either side of sunset and sunrise that the tint turns over
 
 var _scene: FishingScene
 var _sky: WeatherOverlay
@@ -139,20 +137,9 @@ func _set_minute(m: float) -> void:
 	_scene.modulate = tint_at(_minute)
 
 
-## The scene's tint at minute `m`, as a trip turns it (trip_screen.gd): white
-## by day, the night's blue by night, through the sunset's orange and the
-## sunrise's pink for an hour either side of them.
+## The scene's tint at minute `m`, as a trip turns it: FishingScene.tint_at (#834).
 static func tint_at(m: float) -> Color:
-	var night := FishingScene.NIGHT_TINT
-	var to_set := fposmod(m - TimeKeeper.sunset() + BLEND, TimeKeeper.DAY)
-	if to_set < 2.0 * BLEND:
-		var k := to_set / BLEND
-		return Color.WHITE.lerp(TRIP.SUNSET_TINT, k) if k < 1.0 else TRIP.SUNSET_TINT.lerp(night, k - 1.0)
-	var to_rise := fposmod(m - TimeKeeper.start() + BLEND, TimeKeeper.DAY)
-	if to_rise < 2.0 * BLEND:
-		var k := to_rise / BLEND
-		return night.lerp(TRIP.SUNRISE_TINT, k) if k < 1.0 else TRIP.SUNRISE_TINT.lerp(Color.WHITE, k - 1.0)
-	return night if TimeKeeper.is_night_at(m) else Color.WHITE
+	return FishingScene.tint_at(m)
 
 
 ## Sinoi on the left, a little below the middle; the watch at the bottom right.

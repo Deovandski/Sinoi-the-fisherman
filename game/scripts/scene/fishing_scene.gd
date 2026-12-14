@@ -30,6 +30,29 @@ const TAGS_WITH_LINE := ["wait", "hook", "reel", "strain", "shake", "tug"]
 ## The fight box this scene sits above (it reads its layout and state).
 ## Until the night art exists (issue #48), night scenes are tinted this colour.
 const NIGHT_TINT := Color(0.5, 0.56, 0.86)
+const SUNSET_TINT := Color(1.0, 0.72, 0.55)
+const SUNRISE_TINT := Color(1.0, 0.82, 0.7)
+
+
+## The scene's tint at minute `m` of the day: white by day, the night's blue
+## by night. It turns over the whole timehunk before sunset and sunrise (two
+## half timehunks, 40 seconds of fishing; issue #834, Deovandski: "it's
+## transitioning too fast. The transition start 1 time hunk before the switch
+## from "monna" "sunna" time. Same from day to night"): day to the sunset's
+## orange over the first half, orange to night over the second, full night as
+## the watch turns to Nighttime; night to the sunrise's pink to day the same
+## way before sunrise.
+static func tint_at(m: float) -> Color:
+	var blend := TimeKeeper.half_minutes()   # each half of the timehunk
+	var into_dusk := fposmod(m - (TimeKeeper.sunset() - 2.0 * blend), TimeKeeper.DAY)
+	if into_dusk < 2.0 * blend:
+		var k := into_dusk / blend
+		return Color.WHITE.lerp(SUNSET_TINT, k) if k < 1.0 else SUNSET_TINT.lerp(NIGHT_TINT, k - 1.0)
+	var into_dawn := fposmod(m - (TimeKeeper.start() - 2.0 * blend), TimeKeeper.DAY)
+	if into_dawn < 2.0 * blend:
+		var k := into_dawn / blend
+		return NIGHT_TINT.lerp(SUNRISE_TINT, k) if k < 1.0 else SUNRISE_TINT.lerp(Color.WHITE, k - 1.0)
+	return NIGHT_TINT if TimeKeeper.is_night_at(m) else Color.WHITE
 ## The season the backgrounds are drawn in (issue #154): "spring", "summer",
 ## "fall" or "winter" (Seasons.of(day)). Set it before set_spot(); "" is summer.
 ## The phone's column: every spot is laid out for it, and a wider layer

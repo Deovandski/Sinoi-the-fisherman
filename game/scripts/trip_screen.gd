@@ -63,10 +63,7 @@ var _tracker: QuestTracker   # the quests he tracks, at the top right of the sce
 const CHIPS_MIN := 84.0
 const CHIPS_ROW := 112.0
 var _left_w := 0.0   # landscape (#552): the scene's column, left of the fight box; 0 in portrait
-var _tint: Tween
 ## The scene's tints on the way through sunset and sunrise (issue #467).
-const SUNSET_TINT := Color(1.0, 0.72, 0.55)
-const SUNRISE_TINT := Color(1.0, 0.82, 0.7)
 var _scene: FishingScene
 var _stage: FightStage
 var _dialog: CatchDialog
@@ -126,9 +123,8 @@ func _ready() -> void:
 	# on the header").
 	_scene.show_name = false
 	_trip_music()
-	if _night:
-		# Until the night art exists (issue #48), the scene is tinted.
-		_scene.modulate = FishingScene.NIGHT_TINT
+	# Until the night art exists (issue #48), the scene is tinted, by the clock (#834).
+	_scene.modulate = FishingScene.tint_at(TimeKeeper.minute(_save))
 
 	var top := HBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -462,6 +458,8 @@ func _spend(seconds: float) -> bool:
 	# does Endlessboil's heat (issue #708).
 	var r := TimeKeeper.play(_save, seconds, (2.0 if _net_on else 1.0) * Trip.energy_rate(_save))
 	_scene.energy_part = TimeKeeper.bar_left(_save)
+	# The light follows the clock: it turns over the timehunk before sunset and sunrise (#834).
+	_scene.modulate = FishingScene.tint_at(TimeKeeper.minute(_save))
 	if int(r.bars) > 0:
 		SaveManager.save_local()
 		_refresh()
@@ -507,21 +505,13 @@ func _tired_out() -> void:
 		_trip_over()
 
 
-## The sun turns (issue #467): the scene's tint goes through the sunset's
-## orange to the night's blue (or back through the sunrise), a card names the
-## half timehunk, and from the next bite the night's fish (or the day's) bite.
+## The sun turns (issue #467): a card names the half timehunk, and from the
+## next bite the night's fish (or the day's) bite. The light has already
+## turned over the timehunk before (#834, `_spend`).
 ## A sunrise is a new day: the weather and the season may change.
 func _turn(kind: String) -> void:
 	_night = kind == TimeKeeper.SUNSET
-	if _tint != null:
-		_tint.kill()
-	_tint = create_tween()
-	if _night:
-		_tint.tween_property(_scene, "modulate", SUNSET_TINT, 1.5)
-		_tint.tween_property(_scene, "modulate", FishingScene.NIGHT_TINT, 1.5)
-	else:
-		_tint.tween_property(_scene, "modulate", SUNRISE_TINT, 1.5)
-		_tint.tween_property(_scene, "modulate", Color.WHITE, 1.5)
+	if not _night:
 		_new_day()
 	var minute := TimeKeeper.minute(_save)
 	_toast(tr("Sunset") if _night else tr("Sunrise"), "%s · %s" % [tr(TimeKeeper.name_at(minute)), tr("Nighttime") if _night else tr("Daytime")])
