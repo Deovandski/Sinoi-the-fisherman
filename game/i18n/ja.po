@@ -713,9 +713,6 @@ msgstr "%sを追加"
 msgid "Add a quest"
 msgstr "クエストを追加"
 
-msgid "Add this goal"
-msgstr "この目標を追加"
-
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "アドリアン"
@@ -4936,9 +4933,6 @@ msgstr "新しい見た目、支払いはボール。リュックの場所はと
 msgid "New Name Inn"
 msgstr "ニュー・ネーム・イン"
 
-msgid "New quest"
-msgstr "新しいクエスト"
-
 msgid "New version ready: tap to update"
 msgstr "新しいバージョンがあります：タップで更新"
 
@@ -5041,8 +5035,8 @@ msgstr "ここにハッシュの魚はいない。水の中のフォストスト
 msgid "No junk in your backpack."
 msgstr "バッグにゴミはない。"
 
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
-msgstr "まだクエストはない。出来事に合わせてゲームが追加するし、自分でも追加できる。"
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
+msgstr "まだクエストはない。出来事に応じてゲームが追加するし、実績を目指すこともできる。"
 
 msgid "No road or sea lane leads there."
 msgstr "道も航路もない。"
@@ -5653,12 +5647,6 @@ msgstr "選択：%s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "ウィンガの卵の酢漬け"
-
-msgid "Pin"
-msgstr "ピン留め"
-
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr "気になるものはピン留めして、ほかは放っておこう。必須のものはなく、期限もない。"
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -7501,6 +7489,13 @@ msgstr "材料：%s"
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
 
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "クエストをタップして追跡、もう一度タップでやめる。最大%d件がワールドマップと釣りの画面に表示される。"
+
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "クエストをタップして追跡：追跡中のものはワールドマップと釣りの画面に表示される。必須のものはなく、期限もない。"
+
 msgid "Tap a snack to eat it."
 msgstr "おやつをタップして食べる。"
 
@@ -7782,6 +7777,9 @@ msgstr "頭のゼリーが紫に光ってうなる。水の中では内臓を揺
 msgid "The journal as it comes."
 msgstr "日誌、そのまま。"
 
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr "ワールドマップと同じ日誌。クエストのページには考えられるすべてのクエストが、それぞれIDつきで、セーブのコピー上に表示される。"
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "釣る水の種類。それぞれに違う魚がいる。"
 
@@ -7871,6 +7869,9 @@ msgstr "指輪にはめた真珠。真珠の指輪として売れて、別々よ
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "真珠が下の指輪の上で揺れる。指輪の真ん中の上に来たらタップしてはめる。"
+
+msgid "The quests you track in the Journal. Tap to open them."
+msgstr "日誌で追跡しているクエスト。タップで開く。"
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
@@ -8050,9 +8051,6 @@ msgstr "濃い霧が立ちこめ、舟はのろのろとしか進まない。"
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "いろいろなものがシノイに向かってくる。指を左右に動かしてよけよう。ぶつからない時間が長いほど良い。"
-
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
-msgstr "やりたければやること：出来事に合わせてゲームが追加するクエストと、自分のクエスト。気になるものはピン留めして、ほかは放っておこう。"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8250,6 +8248,19 @@ msgstr "結び目をなぞれ"
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "緑の点から終わりまで、はみ出さずに結び目をなぞろう。回ったりくねったりするので、落ち着いて。"
 
+msgid "Track a quest"
+msgstr "クエストを追跡"
+
+msgid "Tracked"
+msgstr "追跡中"
+
+msgid "Tracked quests"
+msgstr "追跡中のクエスト"
+
+#, c-format
+msgid "Tracking %d of %d"
+msgstr "追跡中 %d/%d"
+
 msgid "Trade"
 msgstr "交換"
 
@@ -8400,9 +8411,6 @@ msgstr "星空の下"
 #, c-format
 msgid "Unlocked %s"
 msgstr "%s を解除"
-
-msgid "Unpin"
-msgstr "ピン留めを外す"
 
 msgid "Up through the ice!"
 msgstr "氷を抜けて上へ！"
@@ -8605,9 +8613,6 @@ msgstr "ぐっすり休めた"
 
 msgid "What can Forway do for you?"
 msgstr "フォーウェイに何のご用ですか？"
-
-msgid "What do you want to do?"
-msgstr "何をしたい？"
 
 msgid "What happened"
 msgstr "何が起きたか"
@@ -8911,6 +8916,10 @@ msgid "You owe him %s"
 msgstr "彼への借金 %s"
 
 #, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr "すでに%d件追跡中：先にひとつやめよう。"
+
+#, c-format
 msgid "Young %s"
 msgstr "幼い%s"
 
@@ -8922,12 +8931,6 @@ msgstr "バックパックが空っぽ。釣りに行って、何か持って帰
 
 msgid "Your badge is flagged."
 msgstr "バッジに印がつけられている。"
-
-msgid "Your goal"
-msgstr "あなたの目標"
-
-msgid "Your own goal"
-msgstr "自分の目標"
 
 msgid "Your own save is back."
 msgstr "自分のセーブが戻った。"

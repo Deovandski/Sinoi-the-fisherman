@@ -49,6 +49,7 @@ var _danger: DangerBar
 var _forway: ForwayCard
 var _dock_side := 0.0   # how wide the docked panel is on a wide screen (#532), 0 when it isn't
 var _sinoi_box: SinoiStatus   # Sinoi's status at the top left (issues #476, #640)
+var _tracker: QuestTracker    # the quests he tracks, under his cards (#826)
 var _battery: Battery         # Sinoi's battery card, top left (#804)
 var _device: Battery          # the device's own battery, top right (#804)
 var _journal_dot: Control   # on the Journal button while a quest has news (#723)
@@ -149,6 +150,11 @@ func _ready() -> void:
 	_pack.changed.connect(_store_bag)
 	_pack.closed.connect(_refresh_pack_count)
 
+	# The quests he tracks (#826), under Sinoi's cards on the left; added
+	# before the place pop-up, so an open pop-up covers it.
+	_tracker = QuestTracker.new()
+	_tracker.opens_journal = true
+	add_child(_tracker)
 	_popup = PanelContainer.new()
 	_popup.custom_minimum_size = Vector2(POPUP_W, 0)
 	_popup.visible = false
@@ -1668,6 +1674,8 @@ func _refresh_status() -> void:
 	_forway.refresh(SaveManager.data)
 	if _journal_dot != null:
 		_journal_dot.visible = Quests.news_count(SaveManager.data) > 0
+	if _tracker != null:
+		_tracker.refresh(SaveManager.data)
 	_place_cards()
 	_refresh_sinoi_status()
 
@@ -1681,6 +1689,10 @@ func _place_cards() -> void:
 	# Sinoi's cards stacked under the top bar, the battery first (#808).
 	_battery.position = Vector2(2, top)
 	_sinoi_box.position = Vector2(2, top + _battery.get_combined_minimum_size().y + 2.0)
+	if _tracker != null:
+		var under := _sinoi_box.position.y + (_sinoi_box.get_combined_minimum_size().y + 2.0 if _sinoi_box.visible else 0.0)
+		_tracker.position = Vector2(2, under)
+		_tracker.size = _tracker.get_combined_minimum_size()
 
 
 ## The loan cards (#808; Deovandski: "For the loan warnings have it be on

@@ -715,9 +715,6 @@ msgstr "%s जोड़ें"
 msgid "Add a quest"
 msgstr "खोज जोड़ें"
 
-msgid "Add this goal"
-msgstr "यह लक्ष्य जोड़ें"
-
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "एड्रियन"
@@ -4980,9 +4977,6 @@ msgstr "नए रूप, गेंदों से भुगतान। ये
 msgid "New Name Inn"
 msgstr "न्यू नेम इन"
 
-msgid "New quest"
-msgstr "नई खोज"
-
 msgid "New version ready: tap to update"
 msgstr "नया वर्शन तैयार: अपडेट के लिए टैप करें"
 
@@ -5085,8 +5079,8 @@ msgstr "यहाँ हैश मछलियाँ नहीं हैं। �
 msgid "No junk in your backpack."
 msgstr "बस्ते में कोई कचरा नहीं।"
 
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
-msgstr "अभी कोई खोज नहीं। जैसे-जैसे कुछ होता है खेल कुछ जोड़ता है, और आप अपनी भी जोड़ सकते हैं।"
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
+msgstr "अभी कोई खोज नहीं। चीज़ें होने पर खेल कुछ जोड़ता है, और तुम किसी उपलब्धि को निशाना बना सकते हो।"
 
 msgid "No road or sea lane leads there."
 msgstr "वहाँ कोई सड़क या समुद्री रास्ता नहीं जाता।"
@@ -5700,12 +5694,6 @@ msgstr "चुना: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "विंगा अंडों का अचार"
-
-msgid "Pin"
-msgstr "पिन करें"
-
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr "जिनकी परवाह है उन्हें पिन करें और बाकी को छोड़ दें। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -7555,6 +7543,13 @@ msgstr "लगता है: %s"
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
 
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "खोज ट्रैक करने के लिए उस पर टैप करो, रोकने के लिए फिर टैप करो। ज़्यादा से ज़्यादा %d विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं।"
+
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "खोज ट्रैक करने के लिए उस पर टैप करो: जिन्हें तुम ट्रैक करते हो वे विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
+
 msgid "Tap a snack to eat it."
 msgstr "खाने के लिए किसी नाश्ते पर टैप करो।"
 
@@ -7836,6 +7831,9 @@ msgstr "इसके सिर की जेली बैंगनी चमक�
 msgid "The journal as it comes."
 msgstr "जर्नल, जैसा है वैसा।"
 
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr "डायरी, जैसी विश्व मानचित्र पर है। इसका खोज पेज हर संभव खोज दिखाता है, हर एक अपनी id के साथ, सेव की एक कॉपी पर।"
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "किस तरह के पानी में मछली पकड़नी है। हर एक की अपनी मछलियाँ हैं।"
 
@@ -7925,6 +7923,9 @@ msgstr "अंगूठी में जड़ा मोती। मोती �
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "मोती नीचे की अंगूठी के ऊपर झूलता है। जब वह अंगूठी के बीच के ऊपर हो तब जड़ने के लिए टैप करो।"
+
+msgid "The quests you track in the Journal. Tap to open them."
+msgstr "डायरी में तुम्हारे ट्रैक किए खोज। खोलने के लिए टैप करो।"
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
@@ -8105,9 +8106,6 @@ msgstr "घनी धुंध छा जाती है, और नाव र�
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "चीज़ें सिनोई की ओर आ रही हैं। उनसे बचने के लिए उँगली बाएँ-दाएँ सरकाएँ। जितनी देर बिना टकराए, उतना अच्छा।"
-
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
-msgstr "करने की चीज़ें, अगर चाहें: खोजें जो खेल कुछ होने पर जोड़ता है, और आपकी अपनी। जिनकी परवाह है उन्हें पिन करें और बाकी को छोड़ दें।"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8305,6 +8303,19 @@ msgstr "गाँठ पर चलें"
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "हरे बिंदु से अंत तक बिना फिसले गाँठ पर चलें। वह घूमती और बल खाती है: आराम से।"
 
+msgid "Track a quest"
+msgstr "खोज ट्रैक करो"
+
+msgid "Tracked"
+msgstr "ट्रैक हो रहा"
+
+msgid "Tracked quests"
+msgstr "ट्रैक किए खोज"
+
+#, c-format
+msgid "Tracking %d of %d"
+msgstr "%d ट्रैक हो रहे, %d में से"
+
 msgid "Trade"
 msgstr "अदला-बदली"
 
@@ -8455,9 +8466,6 @@ msgstr "तारों के नीचे"
 #, c-format
 msgid "Unlocked %s"
 msgstr "खुली: %s"
-
-msgid "Unpin"
-msgstr "पिन हटाएँ"
 
 msgid "Up through the ice!"
 msgstr "बर्फ़ के पार ऊपर!"
@@ -8661,9 +8669,6 @@ msgstr "अच्छी तरह आराम किया"
 
 msgid "What can Forway do for you?"
 msgstr "फ़ॉरवे आपकी क्या सेवा करे?"
-
-msgid "What do you want to do?"
-msgstr "आप क्या करना चाहते हैं?"
 
 msgid "What happened"
 msgstr "क्या हुआ"
@@ -8970,6 +8975,10 @@ msgid "You owe him %s"
 msgstr "आप पर उसका %s बकाया है"
 
 #, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr "तुम पहले से %d ट्रैक कर रहे हो: पहले एक रोको।"
+
+#, c-format
 msgid "Young %s"
 msgstr "युवा %s"
 
@@ -8981,12 +8990,6 @@ msgstr "आपका बैकपैक ख़ाली है। मछली �
 
 msgid "Your badge is flagged."
 msgstr "तुम्हारे बैज पर निशान लगा है।"
-
-msgid "Your goal"
-msgstr "आपका लक्ष्य"
-
-msgid "Your own goal"
-msgstr "आपका अपना लक्ष्य"
 
 msgid "Your own save is back."
 msgstr "आपका अपना सेव वापस आ गया।"

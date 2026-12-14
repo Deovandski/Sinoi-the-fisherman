@@ -57,6 +57,7 @@ var _side_box: Control
 var _side_name: Label
 var _chips_box: Control
 var _sense_row: Control
+var _tracker: QuestTracker   # the quests he tracks, at the top right of the scene (#826)
 ## The chips' narrowest, and the room a full row of them takes (a group icon
 ## and six fish chips), below which the Fish sense row moves under them (#672).
 const CHIPS_MIN := 84.0
@@ -302,6 +303,7 @@ func _weather() -> String:
 
 
 func _refresh() -> void:
+	_refresh_tracker()
 	var place := tr(str(Travel.place(str(_trip.get("place", ""))).get("name", "")))
 	# Out at sea, the zone he sailed to names the water (issue #432).
 	var zone := Waters.name_of(str(_trip.get("water", "")))
@@ -1438,6 +1440,36 @@ func _fit_rows() -> void:
 		var shift := 0.0 if rtl else off
 		_sense_row.offset_left = float(_sense_row.get_meta("left")) - shift
 		_sense_row.offset_right = -3.0 - shift
+	_place_tracker.call_deferred()
+
+
+## The quests he tracks (#826; Deovandski: "it will appear on the main world
+## map and fishing combat screens"): on the scene's column, at its reading
+## end, under the chips and the Fish sense row. It only shows: leaving for the
+## Journal would end the trip.
+func _refresh_tracker() -> void:
+	if _tracker == null:
+		_tracker = QuestTracker.new()
+		_tracker.compact = true
+		add_child(_tracker)
+		_tracker.resized.connect(_place_tracker)
+	_tracker.refresh(_save)
+	_place_tracker.call_deferred()
+
+
+func _place_tracker() -> void:
+	if _tracker == null or not _tracker.visible:
+		return
+	var bottom := STAGE_TOP + 2.0
+	for row in [_chips_box, _sense_row]:
+		if row != null and is_instance_valid(row) and row.visible:
+			bottom = maxf(bottom, row.position.y + row.size.y + 2.0)
+	var w := _tracker.get_combined_minimum_size().x
+	var column := _left_w if _left_w > 0.0 else size.x
+	var off := size.x - _left_w if _left_w > 0.0 else 0.0
+	var x := off + 3.0 if is_layout_rtl() else column - w - 3.0
+	_tracker.position = Vector2(x, bottom).round()
+	_tracker.size = _tracker.get_combined_minimum_size()
 
 
 ## The width and height `box` takes with each of its rows on one line.

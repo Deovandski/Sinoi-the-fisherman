@@ -713,9 +713,6 @@ msgstr "加入%s"
 msgid "Add a quest"
 msgstr "添加任务"
 
-msgid "Add this goal"
-msgstr "添加这个目标"
-
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "阿德里安"
@@ -4936,9 +4933,6 @@ msgstr "新样式，用球支付。不占背包空间，随时可以换回来。
 msgid "New Name Inn"
 msgstr "纽内姆旅店"
 
-msgid "New quest"
-msgstr "新任务"
-
 msgid "New version ready: tap to update"
 msgstr "新版本已就绪：点击更新"
 
@@ -5041,8 +5035,8 @@ msgstr "这里没有哈什鱼。水里的福斯特石把它们挡在外面。"
 msgid "No junk in your backpack."
 msgstr "背包里没有垃圾。"
 
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
-msgstr "还没有任务。游戏会随着发生的事添加一些，你也可以自己添加。"
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
+msgstr "还没有任务。随着事情发生，游戏会添加一些，你也可以瞄准一项成就。"
 
 msgid "No road or sea lane leads there."
 msgstr "没有道路或航线通往那里。"
@@ -5653,12 +5647,6 @@ msgstr "已选：%s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "腌Winga蛋"
-
-msgid "Pin"
-msgstr "置顶"
-
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr "把在意的置顶，其余的不用管。这里没有必做的，也不会过期。"
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -7501,6 +7489,13 @@ msgstr "需要：%s"
 msgid "Tap a place to see the way there."
 msgstr "点一个地方，看看怎么去。"
 
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "点一下任务即可追踪，再点一下取消。最多 %d 个会显示在世界地图上和钓鱼时。"
+
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "点一下任务即可追踪：你追踪的任务会显示在世界地图上和钓鱼时。这里没有必做的，也不会过期。"
+
 msgid "Tap a snack to eat it."
 msgstr "点一下零食就能吃掉。"
 
@@ -7782,6 +7777,9 @@ msgstr "它头上的胶冻发着紫光、嗡嗡作响。在水里它能把你的
 msgid "The journal as it comes."
 msgstr "日志原样。"
 
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr "日志，和世界地图上的一样。它的任务页显示所有可能的任务，各带编号，用的是存档的副本。"
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "在哪种水里钓鱼。每种水都有自己的鱼。"
 
@@ -7871,6 +7869,9 @@ msgstr "珍珠镶进戒指里。能当珍珠戒指卖，比两样分开卖更值
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "珍珠在下面的戒指上方摇摆。等它在戒指正中上方时点击镶上。"
+
+msgid "The quests you track in the Journal. Tap to open them."
+msgstr "你在日志里追踪的任务。点一下打开。"
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
@@ -8050,9 +8051,6 @@ msgstr "浓雾涌来，船慢得像在爬。"
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "东西朝西诺伊飞过来。手指左右滑动绕开它们。越久不撞上越好。"
-
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
-msgstr "想做就做的事：游戏随着发生的事添加的任务，还有你自己的。把在意的置顶，其余的不用管。"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8250,6 +8248,19 @@ msgstr "描出绳结"
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "从绿点开始沿着绳结描到尽头，别滑出去。它会旋转扭动：稳着来。"
 
+msgid "Track a quest"
+msgstr "追踪任务"
+
+msgid "Tracked"
+msgstr "追踪中"
+
+msgid "Tracked quests"
+msgstr "追踪的任务"
+
+#, c-format
+msgid "Tracking %d of %d"
+msgstr "追踪中 %d/%d"
+
 msgid "Trade"
 msgstr "交易"
 
@@ -8400,9 +8411,6 @@ msgstr "星空下"
 #, c-format
 msgid "Unlocked %s"
 msgstr "已解锁 %s"
-
-msgid "Unpin"
-msgstr "取消置顶"
 
 msgid "Up through the ice!"
 msgstr "破冰而出！"
@@ -8605,9 +8613,6 @@ msgstr "休息充足"
 
 msgid "What can Forway do for you?"
 msgstr "福威能为你做什么？"
-
-msgid "What do you want to do?"
-msgstr "你想做什么？"
 
 msgid "What happened"
 msgstr "发生了什么"
@@ -8911,6 +8916,10 @@ msgid "You owe him %s"
 msgstr "你欠他 %s"
 
 #, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr "你已经在追踪 %d 个了：先取消一个。"
+
+#, c-format
 msgid "Young %s"
 msgstr "幼年%s"
 
@@ -8922,12 +8931,6 @@ msgstr "背包是空的。去钓点鱼，带点东西给它。"
 
 msgid "Your badge is flagged."
 msgstr "你的徽章被标记了。"
-
-msgid "Your goal"
-msgstr "你的目标"
-
-msgid "Your own goal"
-msgstr "你自己的目标"
 
 msgid "Your own save is back."
 msgstr "你自己的存档回来了。"

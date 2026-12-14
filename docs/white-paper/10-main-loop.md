@@ -789,10 +789,17 @@ Deovandski (2026-12-02): to unlock some things, give **treasures** (found while 
 
 ## Quests
 
-**The Quests list (built, [#723](https://github.com/Deovandski/Sinoi-the-fisherman/issues/723))**, from the Journal's bottom right (a gold dot there, and on the map's Journal button, while a quest has news). Rules in `Quests` (`scripts/map/quests.gd`), the list in `QuestsPanel`; the save's `play.quests` (version 62).
+**The Quests list (built, [#723](https://github.com/Deovandski/Sinoi-the-fisherman/issues/723))**, from the Journal's bottom right (a gold dot there, and on the map's Journal button, while a quest has news). Rules in `Quests` (`scripts/map/quests.gd`), the list in `QuestsList` (a page of the Journal since #826); the save's `play.quests` (version 62).
 - **Kinds:** the stranger's **blood contract**, added (pinned) when Sinoi lends to him, and told on the quest when it falls due: kept ("collect it at any Forway embassy", then done once collected) or broken (Deovandski on #723: "If the person pays or not, is notified on the quest, not on the embassy screen"; the embassy keeps only its Collect button). A step **toward an achievement**, picked in the builder from those not unlocked yet, with a bar toward its goal, done when it unlocks. **The player's own goal**, written in the builder, done when they say so. Legend rumours come with #728.
 - **Pin, Done, Remove:** pinned quests come first, finished ones last; any quest can be removed ("the option to ignore quests"). Nothing expires in real time.
-- Not yet: pinned quests on the map and at bedtime (the end-of-day ledger's pointers), left for a later ask.
+- Not yet: tracked quests at bedtime (the end-of-day ledger's pointers), left for a later ask.
+
+**A page of the Journal, tracked on the map and while fishing** ([#826](https://github.com/Deovandski/Sinoi-the-fisherman/issues/826); Deovandski, 2026-12-13: "Have it be part of the switch like Fish/Merchants. It appears by default. Remove the option for custom goals/your own goals as supporting that whole custom system is simply too much for this game. On the 'Towards an achivement' only show locked achivements, and also show a progress bar on the right side of the button. Allow the user to track up to 5 quests (by selecting a active quest and having it highlight) then it will appear on the main world map and fishing combat screens").
+- **Quests is the Journal's first page** (Quests | Fish | Merchants), open when the Journal opens; the Quests button and its pop-up went (`QuestsList`). A fish asked for from its pop-up still opens the Fish page.
+- **No goals of the player's own.** Quests come from the game (the stranger's contract) or from an achievement the player aims at: **Add a quest** lists only the achievements still locked, each with its medal, its name and, on the right, a bar over "n / goal".
+- **Track up to 5** (`Quests.MAX_TRACKED`): a tap on an open quest lights it gold ("Tracked"), a tap again stops; a sixth says to stop one first. Pin became track (the save's `tracked`, version 64). A new contract or achievement quest starts tracked while there's room.
+- **Where they show** (`QuestTracker`): on the world map, a card under Sinoi's cards on the left, a row per quest (icon, name, "n/goal"); a tap opens the Journal. On the fishing screen, a compact card at the top right of the scene, under the chips and Fish sense: each quest a chip (icon and "n/goal"), held to read it, so it stays clear of the Time Keeper.
+- **Dev Mode › World › Journal** (Deovandski: "here all possible quests will be active. Show an id per quest as well"): the button is the world map's Journal icon, and its Quests page shows every quest there can be (a step toward every achievement, the stranger's contract out, kept and broken) on a copy of a fresh game, each with its id (`#12 trophy_wall`). The player's save is never touched (`Quests.every_quest()`).
 
 ## Places with nothing to do yet
 

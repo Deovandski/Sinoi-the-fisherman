@@ -713,9 +713,6 @@ msgstr "Thêm %s"
 msgid "Add a quest"
 msgstr "Thêm nhiệm vụ"
 
-msgid "Add this goal"
-msgstr "Thêm mục tiêu này"
-
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "Adrian"
@@ -4936,9 +4933,6 @@ msgstr "Diện mạo mới, trả bằng bi. Không chiếm chỗ trong ba lô, 
 msgid "New Name Inn"
 msgstr "New Name Inn"
 
-msgid "New quest"
-msgstr "Nhiệm vụ mới"
-
 msgid "New version ready: tap to update"
 msgstr "Có phiên bản mới: chạm để cập nhật"
 
@@ -5041,8 +5035,8 @@ msgstr "Ở đây không có cá Hash. Đá Fost trong nước giữ chúng trá
 msgid "No junk in your backpack."
 msgstr "Không có rác trong ba lô."
 
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
-msgstr "Chưa có nhiệm vụ nào. Trò chơi sẽ thêm khi có chuyện xảy ra, và bạn có thể tự thêm."
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
+msgstr "Chưa có nhiệm vụ. Trò chơi sẽ thêm khi có chuyện xảy ra, và bạn có thể nhắm tới một thành tựu."
 
 msgid "No road or sea lane leads there."
 msgstr "Không có đường bộ hay đường biển nào tới đó."
@@ -5653,12 +5647,6 @@ msgstr "Đã chọn: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "Trứng Winga ngâm chua"
-
-msgid "Pin"
-msgstr "Ghim"
-
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr "Ghim những cái bạn quan tâm và bỏ qua phần còn lại. Không có gì bắt buộc, và không có gì hết hạn."
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -7501,6 +7489,13 @@ msgstr "Cần: %s"
 msgid "Tap a place to see the way there."
 msgstr "Chạm vào một nơi để xem đường đi."
 
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "Chạm vào nhiệm vụ để theo dõi, chạm lần nữa để thôi. Tối đa %d hiện trên bản đồ thế giới và khi câu cá."
+
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "Chạm vào nhiệm vụ để theo dõi: những cái bạn theo dõi hiện trên bản đồ thế giới và khi câu cá. Không gì ở đây là bắt buộc, và không gì hết hạn."
+
 msgid "Tap a snack to eat it."
 msgstr "Chạm vào món ăn vặt để ăn."
 
@@ -7782,6 +7777,9 @@ msgstr "Khối thạch trên đầu nó phát sáng tím và kêu vo ve. Dưới
 msgid "The journal as it comes."
 msgstr "Nhật ký như vốn có."
 
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr "Nhật ký, như trên bản đồ thế giới. Trang Nhiệm vụ hiện mọi nhiệm vụ có thể có, mỗi cái kèm id, trên một bản sao của bản lưu."
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "Loại nước để câu. Mỗi loại có cá riêng."
 
@@ -7871,6 +7869,9 @@ msgstr "Ngọc trai gắn vào nhẫn. Bán như một chiếc nhẫn ngọc tra
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Ngọc trai đung đưa trên chiếc nhẫn bên dưới. Chạm để gắn khi nó ở ngay trên giữa nhẫn."
+
+msgid "The quests you track in the Journal. Tap to open them."
+msgstr "Các nhiệm vụ bạn theo dõi trong Nhật ký. Chạm để mở."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
@@ -8050,9 +8051,6 @@ msgstr "Sương mù dày kéo đến, và con thuyền chạy chậm như rùa."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Có thứ lao về phía Sinoi. Trượt ngón tay qua trái phải để tránh. Càng lâu không va chạm càng tốt."
-
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
-msgstr "Việc để làm, nếu muốn: nhiệm vụ trò chơi thêm khi có chuyện xảy ra, và nhiệm vụ của riêng bạn. Ghim những cái bạn quan tâm và bỏ qua phần còn lại."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8250,6 +8248,19 @@ msgstr "Vẽ theo nút thắt"
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "Vẽ theo nút từ chấm xanh tới cuối mà không trượt ra. Nó xoay và uốn lượn: cứ từ từ."
 
+msgid "Track a quest"
+msgstr "Theo dõi nhiệm vụ"
+
+msgid "Tracked"
+msgstr "Đang theo dõi"
+
+msgid "Tracked quests"
+msgstr "Nhiệm vụ đang theo dõi"
+
+#, c-format
+msgid "Tracking %d of %d"
+msgstr "Đang theo dõi %d trên %d"
+
 msgid "Trade"
 msgstr "Đổi"
 
@@ -8400,9 +8411,6 @@ msgstr "Dưới trời sao"
 #, c-format
 msgid "Unlocked %s"
 msgstr "Đã mở khóa: %s"
-
-msgid "Unpin"
-msgstr "Bỏ ghim"
 
 msgid "Up through the ice!"
 msgstr "Lên xuyên qua lớp băng!"
@@ -8605,9 +8613,6 @@ msgstr "Nghỉ ngơi đầy đủ"
 
 msgid "What can Forway do for you?"
 msgstr "Forway có thể giúp gì cho bạn?"
-
-msgid "What do you want to do?"
-msgstr "Bạn muốn làm gì?"
 
 msgid "What happened"
 msgstr "Chuyện gì đã xảy ra"
@@ -8911,6 +8916,10 @@ msgid "You owe him %s"
 msgstr "Bạn nợ hắn %s"
 
 #, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr "Bạn đã theo dõi %d rồi: bỏ một cái trước."
+
+#, c-format
 msgid "Young %s"
 msgstr "%s non"
 
@@ -8922,12 +8931,6 @@ msgstr "Ba lô trống. Đi câu rồi mang gì đó về cho nó."
 
 msgid "Your badge is flagged."
 msgstr "Huy hiệu của bạn bị đánh dấu."
-
-msgid "Your goal"
-msgstr "Mục tiêu của bạn"
-
-msgid "Your own goal"
-msgstr "Mục tiêu riêng của bạn"
 
 msgid "Your own save is back."
 msgstr "Bản lưu của bạn đã trở lại."

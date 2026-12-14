@@ -8,6 +8,11 @@ extends RefCounted
 ## quest builder of sorts, but basically to either get towards the
 ## achievements, or to build something that they want to do. … they also
 ## going to have the option to ignore quests if they want.").
+## Since #826 (Deovandski: "Remove the option for custom goals/your own goals
+## as supporting that whole custom system is simply too much for this game",
+## and "Allow the user to track up to 5 quests … then it will appear on the
+## main world map and fishing combat screens") quests come from the game or
+## from an achievement the player picks, and up to MAX_TRACKED are tracked.
 ## Pure functions on the save. Nothing is required and nothing expires in
 ## real time.
 ##
@@ -18,21 +23,21 @@ extends RefCounted
 ##   is notified on the quest, not on the embassy screen").
 ## - "achievement": a step toward an achievement the player picked; done when
 ##   it unlocks.
-## - "goal": a goal the player wrote; the player says when it's done.
 ## - "rumour": a legend rumour (#728, to come).
 ##
-##   Quests.add_goal(save, "Catch a Sanbi at night")
 ##   Quests.add_achievement(save, "first_bite")
-##   Quests.pin(save, id, true)
-##   Quests.view(save, q)     # its title, text, progress and icon, for the screen
+##   Quests.track(save, id, true)   # false when MAX_TRACKED are tracked already
+##   Quests.tracked(save)           # what the map and the fishing screen show
+##   Quests.view(save, q)           # its title, text, progress and icon, for the screen
 ##
 ## In the save, play.quests: {"list": [{"id", "kind", "state" ("open", "done",
-## "failed"), "pinned", "news", "day", and the kind's own: "ach", "text",
-## "amount", "due", "back"}], "next": the next id}.
+## "failed"), "tracked", "news", "day", and the kind's own: "ach", "amount",
+## "due", "back"}], "next": the next id}.
 
 const OPEN := "open"
 const DONE := "done"
 const FAILED := "failed"
+const MAX_TRACKED := 5   # Deovandski: "track up to 5 quests"
 
 
 static func state(save: Dictionary) -> Dictionary:
@@ -47,14 +52,16 @@ static func list(save: Dictionary) -> Array:
 
 
 ## Adds a quest; returns its id. Quests the game adds come with news (a gold
-## dot until the player has seen them); the player's own don't.
+## dot until the player has seen them); the player's own don't. One that asks
+## to be tracked is, while there's room.
 static func add(save: Dictionary, q: Dictionary) -> int:
+	var room := tracked(save).size() < MAX_TRACKED
 	var s := state(save)
 	var id := int(s.get("next", 1))
 	s.next = id + 1
 	q.id = id
 	q.state = OPEN
-	q.pinned = bool(q.get("pinned", false))
+	q.tracked = bool(q.get("tracked", false)) and room
 	q.news = bool(q.get("news", false))
 	q.day = int(save.get("play", {}).get("day", 1))
 	(s.list as Array).append(q)
@@ -63,7 +70,7 @@ static func add(save: Dictionary, q: Dictionary) -> int:
 
 ## The stranger's blood contract (Bank.lend): told on the quest when it falls due.
 static func add_contract(save: Dictionary, amount: int, due: int) -> int:
-	return add(save, {"kind": "contract", "amount": amount, "due": due, "news": true, "pinned": true})
+	return add(save, {"kind": "contract", "amount": amount, "due": due, "news": true, "tracked": true})
 
 
 ## A step toward achievement `ach_id`, picked in the quest builder.
@@ -71,15 +78,7 @@ static func add_achievement(save: Dictionary, ach_id: String) -> int:
 	for q in list(save):
 		if str(q.get("ach", "")) == ach_id and str(q.state) == OPEN:
 			return int(q.id)
-	return add(save, {"kind": "achievement", "ach": ach_id, "pinned": true})
-
-
-## A goal the player wrote in the quest builder.
-static func add_goal(save: Dictionary, text: String) -> int:
-	text = text.strip_edges().left(80)
-	if text == "":
-		return 0
-	return add(save, {"kind": "goal", "text": text, "pinned": true})
+	return add(save, {"kind": "achievement", "ach": ach_id, "tracked": true})
 
 
 static func find(save: Dictionary, id: int) -> Dictionary:
@@ -89,10 +88,24 @@ static func find(save: Dictionary, id: int) -> Dictionary:
 	return {}
 
 
-static func pin(save: Dictionary, id: int, on: bool) -> void:
+## Tracks a quest (or stops); false when MAX_TRACKED are tracked already, or
+## it isn't open.
+static func track(save: Dictionary, id: int, on: bool) -> bool:
 	var q := find(save, id)
-	if not q.is_empty():
-		q.pinned = on
+	if q.is_empty() or (on and str(q.state) != OPEN):
+		return false
+	if on and not bool(q.get("tracked", false)) and tracked(save).size() >= MAX_TRACKED:
+		return false
+	q.tracked = on
+	return true
+
+
+## The open quests being tracked, oldest first: what the world map and the
+## fishing screen show (QuestTracker).
+static func tracked(save: Dictionary) -> Array:
+	var out := list(save).filter(func(q): return str(q.state) == OPEN and bool(q.get("tracked", false)))
+	out.sort_custom(func(a, b): return int(a.id) < int(b.id))
+	return out
 
 
 ## Ignores a quest: it's gone from the list. A contract still pays if the
@@ -100,14 +113,6 @@ static func pin(save: Dictionary, id: int, on: bool) -> void:
 static func remove(save: Dictionary, id: int) -> void:
 	var s := state(save)
 	s.list = (s.list as Array).filter(func(q): return int(q.id) != id)
-
-
-## The player says a goal is done.
-static func finish(save: Dictionary, id: int) -> void:
-	var q := find(save, id)
-	if not q.is_empty() and str(q.state) == OPEN:
-		q.state = DONE
-		q.pinned = false
 
 
 ## The player has looked at the list: the gold dots go.
@@ -129,7 +134,7 @@ static func refresh(save: Dictionary) -> void:
 	for q in list(save):
 		if str(q.kind) == "achievement" and str(q.state) == OPEN and Achievements.is_unlocked(save, str(q.ach)):
 			q.state = DONE
-			q.pinned = false
+			q.tracked = false
 			q.news = true
 
 
@@ -144,7 +149,7 @@ static func contract_due(save: Dictionary, id: int, kept: bool, back: int) -> vo
 		q.back = back
 	else:
 		q.state = FAILED
-		q.pinned = false
+		q.tracked = false
 
 
 ## What the strangers paid back was collected at an embassy: those contracts are done.
@@ -152,27 +157,54 @@ static func contracts_collected(save: Dictionary) -> void:
 	for q in list(save):
 		if str(q.kind) == "contract" and str(q.state) == OPEN and int(q.get("back", 0)) > 0:
 			q.state = DONE
-			q.pinned = false
+			q.tracked = false
 
 
-## The list in the order it shows: open quests, pinned first, then the
+## The list in the order it shows: open quests, tracked first, then the
 ## newest; then the finished ones.
 static func ordered(save: Dictionary) -> Array:
 	refresh(save)
 	var open := list(save).filter(func(q): return str(q.state) == OPEN)
 	var finished := list(save).filter(func(q): return str(q.state) != OPEN)
-	open.sort_custom(func(a, b): return [bool(a.pinned), int(a.id)] > [bool(b.pinned), int(b.id)])
+	open.sort_custom(func(a, b): return [bool(a.get("tracked", false)), int(a.id)] > [bool(b.get("tracked", false)), int(b.id)])
 	finished.sort_custom(func(a, b): return int(a.id) > int(b.id))
 	return open + finished
 
 
-## The achievements a quest can aim at: not unlocked yet, and not already a quest.
+## The achievements a quest can aim at: locked (Deovandski: "only show locked
+## achivements"), and not already a quest.
 static func achievements_open(save: Dictionary) -> Array:
 	var taken := {}
 	for q in list(save):
 		if str(q.kind) == "achievement" and str(q.state) == OPEN:
 			taken[str(q.ach)] = true
 	return Achievements.all().filter(func(a): return not Achievements.is_unlocked(save, str(a.id)) and not taken.has(str(a.id)))
+
+
+## Every quest there can be, on a fresh copy of the game (Dev Mode › World ›
+## Journal, #826; Deovandski: "here all possible quests will be active"): a
+## stranger's contract still out and one kept and waiting (both open), a
+## broken one (to show how it reads), and a step toward every achievement,
+## all open. The player's save is never touched.
+static func every_quest(base: Dictionary) -> Dictionary:
+	var save := base.duplicate(true)
+	save.play.quests = {"list": [], "next": 1}
+	save.achievements = Achievements.new_record()
+	var day := int(save.play.get("day", 1))
+	add_contract(save, 1250, day + 3)
+	var kept := add_contract(save, 400, day + 2)
+	find(save, kept).back = 1200
+	var broken := add_contract(save, 25, day + 1)
+	contract_due(save, broken, false, 0)   # and how a broken one reads, under Finished
+	for a in Achievements.all():
+		add_achievement(save, str(a.id))
+	return save
+
+
+## How far toward achievement `a`: [n, goal] (n never past the goal).
+static func achievement_progress(save: Dictionary, a: Dictionary) -> Array:
+	var goal := Achievements.goal(a)
+	return [mini(Achievements.progress(save, a), goal), goal]
 
 
 ## What a quest says on the screen: {"title", "text", "amounts" (balls drawn
@@ -203,6 +235,4 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 			var n := mini(Achievements.progress(save, a), goal)
 			return {"title": TranslationServer.translate(str(a.get("name", q.ach))), "text": TranslationServer.translate(str(a.get("about", ""))),
 				"progress": [n, goal] if goal > 1 else [], "icon": AchievementMedals.texture(a, "unlocked" if str(q.state) == DONE else "locked")}
-		"goal":
-			return {"title": TranslationServer.translate("Your goal"), "text": str(q.get("text", "")), "progress": [], "icon": HudIcons.icon("star")}
 	return {"title": str(q.get("title", "")), "text": str(q.get("text", "")), "progress": [], "icon": HudIcons.icon("quest")}

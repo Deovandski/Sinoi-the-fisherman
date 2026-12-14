@@ -713,9 +713,6 @@ msgstr "Tambah %s"
 msgid "Add a quest"
 msgstr "Tambah misi"
 
-msgid "Add this goal"
-msgstr "Tambah matlamat ini"
-
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "Adrian"
@@ -4936,9 +4933,6 @@ msgstr "Rupa baharu, dibayar dengan bola. Ia tidak mengambil ruang beg galas, da
 msgid "New Name Inn"
 msgstr "New Name Inn"
 
-msgid "New quest"
-msgstr "Misi baharu"
-
 msgid "New version ready: tap to update"
 msgstr "Versi baharu sedia: ketik untuk kemas kini"
 
@@ -5041,8 +5035,8 @@ msgstr "Tiada ikan Hash di sini. Fost Stone dalam air menghalang mereka."
 msgid "No junk in your backpack."
 msgstr "Tiada sampah dalam beg anda."
 
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
-msgstr "Belum ada misi. Permainan menambah sebahagian apabila sesuatu berlaku, dan anda boleh menambah misi sendiri."
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
+msgstr "Belum ada misi. Permainan menambahnya apabila sesuatu berlaku, dan kamu boleh menyasarkan pencapaian."
 
 msgid "No road or sea lane leads there."
 msgstr "Tiada jalan atau laluan laut ke sana."
@@ -5653,12 +5647,6 @@ msgstr "Dipilih: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "Telur Winga Jeruk"
-
-msgid "Pin"
-msgstr "Sematkan"
-
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr "Sematkan yang anda pedulikan dan abaikan yang lain. Tiada apa di sini wajib, dan tiada apa yang tamat."
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -7501,6 +7489,13 @@ msgstr "Perlu: %s"
 msgid "Tap a place to see the way there."
 msgstr "Ketik satu tempat untuk lihat jalan ke sana."
 
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "Ketik misi untuk menjejakinya, dan sekali lagi untuk berhenti. Sehingga %d dipaparkan pada peta dunia dan semasa memancing."
+
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "Ketik misi untuk menjejakinya: yang kamu jejaki dipaparkan pada peta dunia dan semasa memancing. Tiada yang wajib di sini, dan tiada yang tamat tempoh."
+
 msgid "Tap a snack to eat it."
 msgstr "Ketik snek untuk memakannya."
 
@@ -7782,6 +7777,9 @@ msgstr "Jeli di kepalanya bercahaya ungu dan berdengung. Di dalam air ia boleh m
 msgid "The journal as it comes."
 msgstr "Jurnal seadanya."
 
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr "Jurnal, seperti pada peta dunia. Halaman Misinya menunjukkan setiap misi yang mungkin, masing-masing dengan id, pada salinan simpanan."
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "Jenis air untuk memancing. Setiap satu ada ikannya sendiri."
 
@@ -7871,6 +7869,9 @@ msgstr "Mutiara dipasang pada cincin. Dijual seperti cincin mutiara, lebih mahal
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Mutiara berayun di atas cincin di bawah. Ketik untuk memasangnya apabila ia berada di atas tengah cincin."
+
+msgid "The quests you track in the Journal. Tap to open them."
+msgstr "Misi yang kamu jejaki dalam Jurnal. Ketik untuk membukanya."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
@@ -8050,9 +8051,6 @@ msgstr "Kabus tebal datang, dan bot bergerak perlahan sekali."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Benda-benda meluru ke arah Sinoi. Gerakkan jari ke kiri dan kanan untuk mengelak. Lebih lama tanpa terlanggar, lebih baik."
-
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
-msgstr "Perkara untuk dibuat, jika mahu: misi yang ditambah permainan apabila sesuatu berlaku, dan misi anda sendiri. Sematkan yang anda pedulikan dan abaikan yang lain."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8250,6 +8248,19 @@ msgstr "Ikut simpulan"
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "Ikut simpulan dari titik hijau ke hujung tanpa tergelincir. Ia berpusing dan berliuk: perlahan-lahan."
 
+msgid "Track a quest"
+msgstr "Jejaki misi"
+
+msgid "Tracked"
+msgstr "Dijejaki"
+
+msgid "Tracked quests"
+msgstr "Misi dijejaki"
+
+#, c-format
+msgid "Tracking %d of %d"
+msgstr "Menjejaki %d daripada %d"
+
 msgid "Trade"
 msgstr "Tukar"
 
@@ -8400,9 +8411,6 @@ msgstr "Di bawah bintang"
 #, c-format
 msgid "Unlocked %s"
 msgstr "Dibuka: %s"
-
-msgid "Unpin"
-msgstr "Nyahsemat"
 
 msgid "Up through the ice!"
 msgstr "Naik menembusi ais!"
@@ -8605,9 +8613,6 @@ msgstr "Rehat secukupnya"
 
 msgid "What can Forway do for you?"
 msgstr "Apa yang Forway boleh bantu?"
-
-msgid "What do you want to do?"
-msgstr "Apa yang anda mahu buat?"
 
 msgid "What happened"
 msgstr "Apa yang berlaku"
@@ -8911,6 +8916,10 @@ msgid "You owe him %s"
 msgstr "Kau berhutang %s kepadanya"
 
 #, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr "Kamu sudah menjejaki %d: hentikan satu dahulu."
+
+#, c-format
 msgid "Young %s"
 msgstr "%s muda"
 
@@ -8922,12 +8931,6 @@ msgstr "Beg kau kosong. Pergi memancing dan bawa balik sesuatu untuknya."
 
 msgid "Your badge is flagged."
 msgstr "Lencanamu ditanda."
-
-msgid "Your goal"
-msgstr "Matlamat anda"
-
-msgid "Your own goal"
-msgstr "Matlamat anda sendiri"
 
 msgid "Your own save is back."
 msgstr "Simpanan anda sendiri sudah kembali."

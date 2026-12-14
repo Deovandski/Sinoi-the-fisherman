@@ -1,7 +1,7 @@
 extends SceneTree
-## The Quests list (issue #723): the player's own goals and steps toward an
-## achievement, pinned, finished, ignored; the stranger's blood contract as a
-## quest that tells how it ended; the gold dot for news.
+## The Quests list (issues #723, #826): steps toward an achievement, tracked
+## (up to five), ignored; the stranger's blood contract as a quest that tells
+## how it ended; the gold dot for news.
 
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
 
@@ -9,8 +9,8 @@ var _failures := 0
 
 
 func _init() -> void:
-	_test_goals()
-	_test_order()
+	_test_tracking()
+	_test_every_quest()
 	_test_achievements()
 	_test_contract_kept()
 	_test_contract_broken()
@@ -25,31 +25,33 @@ func _save() -> Dictionary:
 	return SaveManagerScript.default_data()
 
 
-func _test_goals() -> void:
+## Tracking (#826): up to five open quests, the oldest first on the map.
+func _test_tracking() -> void:
 	var save := _save()
 	_check(Quests.list(save).is_empty(), "a new game has no quests")
-	_check(Quests.add_goal(save, "   ") == 0, "an empty goal isn't added")
-	var id := Quests.add_goal(save, "  Catch a Sanbi at night  ")
-	var q := Quests.find(save, id)
-	_check(str(q.text) == "Catch a Sanbi at night" and bool(q.pinned) and str(q.state) == Quests.OPEN and not bool(q.news), "the player's goal: trimmed, pinned, open, no news")
-	Quests.pin(save, id, false)
-	_check(not bool(Quests.find(save, id).pinned), "unpinned")
-	Quests.finish(save, id)
-	_check(str(Quests.find(save, id).state) == Quests.DONE, "the player says it's done")
-	Quests.remove(save, id)
-	_check(Quests.find(save, id).is_empty(), "ignored: gone from the list")
-	_check(Quests.add_goal(save, "x".repeat(200)) > 0 and str(Quests.list(save)[-1].text).length() == 80, "a goal is kept to 80 letters")
+	var ids := []
+	for a in Quests.achievements_open(save).slice(0, 7):
+		ids.append(Quests.add_achievement(save, str(a.id)))
+	_check(Quests.tracked(save).size() == Quests.MAX_TRACKED, "the first five a player picks are tracked")
+	_check(not bool(Quests.find(save, int(ids[5])).tracked), "the sixth waits, untracked")
+	_check(not Quests.track(save, int(ids[5]), true), "a sixth can't be tracked")
+	_check(Quests.track(save, int(ids[0]), false) and Quests.track(save, int(ids[5]), true), "stop one, and another can be")
+	var order: Array = Quests.tracked(save).map(func(q): return int(q.id))
+	_check(order == [ids[1], ids[2], ids[3], ids[4], ids[5]], "tracked, oldest first (%s)" % str(order))
+	_check(Quests.ordered(save).slice(0, 5).all(func(q): return bool(q.tracked)), "the list shows the tracked first")
+	Quests.remove(save, int(ids[1]))
+	_check(Quests.find(save, int(ids[1])).is_empty() and Quests.tracked(save).size() == 4, "ignored: gone from the list and the tracker")
+	_check(not Quests.new().has_method("add_goal"), "no goals of the player's own any more")
 
 
-func _test_order() -> void:
+## Dev Mode's view (#826): every quest there can be, on a copy.
+func _test_every_quest() -> void:
 	var save := _save()
-	var a := Quests.add_goal(save, "a")
-	var b := Quests.add_goal(save, "b")
-	var c := Quests.add_goal(save, "c")
-	Quests.pin(save, b, false)
-	Quests.finish(save, a)
-	var order: Array = Quests.ordered(save).map(func(q): return int(q.id))
-	_check(order == [c, b, a], "pinned first, then the rest, finished last (%s)" % str(order))
+	var all := Quests.every_quest(save)
+	var achievements := Quests.list(all).filter(func(q): return str(q.kind) == "achievement" and str(q.state) == Quests.OPEN)
+	_check(achievements.size() == Achievements.all().size(), "every achievement is an open quest (%d)" % achievements.size())
+	_check(Quests.list(all).filter(func(q): return str(q.kind) == "contract").size() == 3, "and the stranger's contracts: out, kept, broken")
+	_check(Quests.list(save).is_empty(), "the save it started from is untouched")
 
 
 func _test_achievements() -> void:
@@ -84,7 +86,7 @@ func _test_contract_kept() -> void:
 	_check(not save.is_empty(), "a contract that pays")
 	var l: Dictionary = (Bank.state(save).lent as Array)[0]
 	var q := Quests.find(save, int(l.quest))
-	_check(str(q.kind) == "contract" and int(q.amount) == int(l.amount) and bool(q.news) and bool(q.pinned), "lending makes a pinned quest, with news (Deo: \"if the user accepts it becomes trackable there\")")
+	_check(str(q.kind) == "contract" and int(q.amount) == int(l.amount) and bool(q.news) and bool(q.tracked), "lending makes a tracked quest, with news (Deo: \"if the user accepts it becomes trackable there\")")
 	save.play.day = int(l.due)
 	Bank.overnight(save)
 	q = Quests.find(save, int(l.quest))
@@ -113,7 +115,6 @@ func _test_news() -> void:
 
 func _test_views() -> void:
 	var save := _contract(true)
-	Quests.add_goal(save, "Visit every lake")
 	Quests.add_achievement(save, "trophy_wall")
 	var ok := true
 	for q in Quests.list(save):

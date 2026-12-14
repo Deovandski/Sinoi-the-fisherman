@@ -8,14 +8,19 @@ extends Control
 ## "Nudge the lore"; its "Read more" button went in #458). Fish not caught yet show "???" and where they're seen.
 ## The Merchants page (issue #282) is the overview of Sinoi's hearts with
 ## every town's merchants, on a map and in hints (issue #462).
+## The Quests page (issues #723, #826; Deovandski: "Have it be part of the
+## switch like Fish/Merchants. It appears by default") comes first: QuestsList.
 
 var _list: VBoxContainer
 var _from_debug := false   # opened from Debug: the Merchants page shows its numbers too
 var _summary: Label
 var _scroll: ScrollContainer
-var _page := 0   # 0 fish, 1 merchants
-var _cards := {}
-var _quests_dot: Control   # on the Quests button while a quest has news (#723)   # fish id -> its card, for opening at one (issue #290)
+const QUESTS := 0
+const FISH := 1
+const MERCHANTS := 2
+var _page := QUESTS   # the Quests page opens first (#826)
+var _cards := {}   # fish id -> its card, for opening at one (issue #290)
+var _debug_quests := {}   # Dev Mode's copy with every quest (#826)
 
 
 func _ready() -> void:
@@ -52,7 +57,11 @@ func _ready() -> void:
 	var title := UiParts.line(tr("Journal"), 10, Color("f3e3b3"))
 	top.add_child(title)
 
+	# A fish asked for (the fish pop-up's Journal button) opens the Fish page.
+	if JournalBack.fish != "":
+		_page = FISH
 	var pages := SegmentSwitch.new([
+		{"text": tr("Quests"), "icon": HudIcons.icon("quest")},
 		{"text": tr("Fish"), "icon": HudIcons.icon("hook")},
 		{"text": tr("Merchants"), "icon": HudIcons.icon("heart")},
 	], _page)
@@ -63,6 +72,8 @@ func _ready() -> void:
 	pages.offset_top = 17
 	pages.offset_bottom = 32
 	pages.changed.connect(func(i: int):
+		if _page == QUESTS:
+			_quests_seen()
 		_page = i
 		_fill())
 	add_child(pages)
@@ -79,7 +90,7 @@ func _ready() -> void:
 	scroll.offset_top = 46
 	scroll.offset_left = 4
 	scroll.offset_right = -4
-	scroll.offset_bottom = -22   # room for the Quests button (#723)
+	scroll.offset_bottom = -4
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_list = VBoxContainer.new()
@@ -87,34 +98,18 @@ func _ready() -> void:
 	_list.add_theme_constant_override("separation", 3)
 	scroll.add_child(_list)
 	_scroll = scroll
-	_add_quests_button()
 	_fill()
 	if JournalBack.fish != "":
 		_open_at.call_deferred(JournalBack.fish)
 		JournalBack.fish = ""
 
 
-## The Quests list's button, at the bottom right (issue #723; Deovandski:
-## "add a Quest list to the journal on bottom right"), with a gold dot while a
-## quest has news (a stranger's contract fell due, the game added one).
-func _add_quests_button() -> void:
-	var b := UiParts.small_button(tr("Quests"), _open_quests)
-	b.icon = HudIcons.icon("quest")
-	b.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	b.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	b.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	b.offset_right = -4
-	b.offset_bottom = -4
-	add_child(b)
-	_quests_dot = UiParts.news_dot()
-	b.add_child(_quests_dot)
-	_quests_dot.visible = Quests.news_count(SaveManager.data) > 0
-	Explain.attach(b, func() -> Dictionary: return {"title": tr("Quests"), "text": tr("Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."), "icon": HudIcons.icon("quest")})
-
-
-func _open_quests() -> void:
-	var p := OverlayPanel.open(QuestsPanel.new(), self) as QuestsPanel
-	p.closed.connect(func(): _quests_dot.visible = Quests.news_count(SaveManager.data) > 0)
+## Leaving the Quests page: what it showed is seen, so the gold dots go.
+func _quests_seen() -> void:
+	if _from_debug:
+		return   # Dev Mode looks at a copy
+	Quests.seen(SaveManager.data)
+	SaveManager.save_local()
 
 
 ## Scrolls to a fish's card and rings it in gold (the fish pop-up's Journal
@@ -134,8 +129,18 @@ func _fill() -> void:
 	for c in _list.get_children():
 		c.queue_free()
 	_cards.clear()
-	if _page == 1:
+	if _page == MERCHANTS:
 		_fill_merchants()
+		return
+	if _page == QUESTS:
+		_summary.text = ""   # the page says how many it tracks, and keeps it up to date
+		if _from_debug:
+			# Dev Mode (#826): every quest there can be, with ids, on a copy.
+			if _debug_quests.is_empty():
+				_debug_quests = Quests.every_quest(SaveManager.default_data())
+			_list.add_child(QuestsList.new(_debug_quests, true))
+			return
+		_list.add_child(QuestsList.new(SaveManager.data))
 		return
 	var journal: Dictionary = SaveManager.data.get("journal", {})
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
@@ -404,6 +409,8 @@ func _line(text: String, color := Color("eef6fa"), wrap := false) -> Label:
 
 
 func _back() -> void:
+	if _page == QUESTS:
+		_quests_seen()
 	var to := JournalBack.scene
 	JournalBack.scene = "res://scenes/debug.tscn"
 	get_tree().change_scene_to_file(to)
