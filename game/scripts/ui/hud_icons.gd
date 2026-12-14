@@ -81,6 +81,18 @@ const ROWS := {
 		".nNNNNNn.",
 		"..nnnnn..",
 	],
+	# The Journal's fish map (issue #832): the hook's blue disc with a red "?",
+	# for the fish still to find; 7 x 7, a quarter smaller than the hook
+	# (Deovandski: "Reduce the (?) icon size by 25%").
+	"hook_missing": [
+		".nnnnn.",
+		"nNrrrNn",
+		"nNNNrNn",
+		"nNNrNNn",
+		"nNNNNNn",
+		"nNNrNNn",
+		".nnnnn.",
+	],
 	"hook_points": [
 		"..OOOOWYW",
 		".OYYYDDWY",

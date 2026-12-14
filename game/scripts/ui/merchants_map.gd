@@ -82,10 +82,12 @@ func _draw() -> void:
 		var w := 0.0
 		for part in parts:
 			w += font.get_string_size(str(part[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
-		var box := Rect2((p + Vector2(-(w + 11.0) / 2.0, 3.0)).round(), Vector2(w + 11.0, 10.0))
+		# The icon at its own size (the fish map's "?" is 7 x 7, #832), centred in the box's height.
+		var icon := Vector2(b.icon.get_size())
+		var box := Rect2((p + Vector2(-(w + icon.x + 2.0) / 2.0, 3.0)).round(), Vector2(w + icon.x + 2.0, 10.0))
 		draw_rect(box, Color(0, 0, 0, 0.72))
-		draw_texture_rect(b.icon, Rect2(box.position + Vector2(1, 0.5), Vector2(9, 9)), false)
-		var x := box.position.x + 10.0
+		draw_texture_rect(b.icon, Rect2(box.position + Vector2(1, round((10.0 - icon.y) / 2.0)), icon), false)
+		var x := box.position.x + icon.x + 1.0
 		for part in parts:
 			draw_string(font, Vector2(x, box.position.y + 8), str(part[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, part[1])
 			x += font.get_string_size(str(part[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x

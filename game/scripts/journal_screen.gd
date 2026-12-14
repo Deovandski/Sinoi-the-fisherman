@@ -144,9 +144,9 @@ func _fill() -> void:
 		return
 	var journal: Dictionary = SaveManager.data.get("journal", {})
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
-	# Every fishing place on the world map: found | still to find (issue #664).
+	# Every fishing place on the world map: the fish still to find (issues #664, #832).
 	_list.add_child(FishPlacesMap.new(SaveManager.data))
-	_list.add_child(_line(tr("Fish found | still to find, at every place. A fish that lives in two places counts at both."), Color("c0cbdc"), true))
+	_list.add_child(_line(tr("Fish still to find, at every place. A fish that lives in two places counts at both."), Color("c0cbdc"), true))
 	# The True Sanbi King, once met (issue #690): a page of its own, never a catch.
 	if TrueKing.met(SaveManager.data):
 		_list.add_child(_king_card())

@@ -3196,10 +3196,6 @@ msgstr ""
 msgid "Fish breaded in Domar Gyut and fried, eaten with Cadioca and Basi Pulp."
 msgstr ""
 
-#: scripts/journal_screen.gd
-msgid "Fish found | still to find, at every place. A fish that lives in two places counts at both."
-msgstr ""
-
 #: scripts/debug_menu.gd
 msgid "Fish games"
 msgstr ""
@@ -3231,6 +3227,10 @@ msgstr ""
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Fish sense: %s at %s."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Fish still to find, at every place. A fish that lives in two places counts at both."
 msgstr ""
 
 #: scripts/debug_menu.gd
