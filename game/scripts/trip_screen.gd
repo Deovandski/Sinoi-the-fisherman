@@ -1116,7 +1116,10 @@ func _trip_over() -> void:
 	if _over:
 		return
 	_over = true
-	Sound.play("energy_out")
+	# Back from the Fishmonger (#812): the card again, without the sound.
+	if not Market.came_back:
+		Sound.play("energy_out")
+	Market.came_back = false
 	_stage.held = true
 	_scene.locked = true
 	# The trip stays open until he leaves (#802): a snack puts him back on
@@ -1220,13 +1223,13 @@ func _resume() -> void:
 	_next_fish()
 
 
-## The town's fish section of the market; Back from it opens the market's
-## menu on the map.
+## The town's fish section of the market. The trip stays open: Back from it
+## comes back here, and the trip screen shows the card again (#812).
 func _to_fishmonger() -> void:
-	Trip.end(_save)
 	SaveManager.save_local()
 	Market.after_trip = false
 	Market.section = "market"
+	Market.back_to = "res://scenes/trip.tscn"
 	get_tree().change_scene_to_file("res://scenes/market.tscn")
 
 
