@@ -1570,6 +1570,9 @@ msgstr "閉じる"
 msgid "Close Call"
 msgstr "危機一髪"
 
+msgid "Close this card to keep fishing."
+msgstr "このカードを閉じると釣りを続けられる。"
+
 #. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
 msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
 msgstr "倒れる寸前：体力の減りが2倍になり、戦いがかなり難しくなる。倒れたら、魂は戻らないかもしれない。"
@@ -2380,9 +2383,6 @@ msgstr "食べる"
 msgid "Eat %d"
 msgstr "食べる %d"
 
-msgid "Eat and keep fishing"
-msgstr "食べて釣りを続ける"
-
 msgid "Eat here"
 msgstr "ここで食べる"
 
@@ -2442,6 +2442,13 @@ msgstr "エンドレスフォグ"
 
 msgid "Energy"
 msgstr "体力"
+
+msgid "Energy back"
+msgstr "元気が戻った"
+
+#, c-format
+msgid "Energy: %d%%"
+msgstr "体力：%d%%"
 
 #, c-format
 msgid "Energy: %d%%."
@@ -7483,6 +7490,9 @@ msgstr "材料：%s"
 
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
+
+msgid "Tap a snack to eat it."
+msgstr "おやつをタップして食べる。"
 
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "海域をタップ。それぞれが別の釣り場になる。"

@@ -70,6 +70,9 @@ var _scene: FishingScene
 var _stage: FightStage
 var _dialog: CatchDialog
 var _over_actions: Array = []   # what each button of the out-of-energy card does (#802)
+var _standing_by := false       # the out-of-energy card closed with no energy: he stands, time passes (#818)
+var _stand_button: Button       # over the fight box while he stands by: the card again
+var _snack_at := 0              # the snacks' reel stays on the kind he was eating (#818)
 var _pack: PackOverlay
 var _title: Label
 var _bag_button: Button
@@ -410,6 +413,17 @@ func _process(delta: float) -> void:
 	if _stage == null or _save.is_empty() or _trip.is_empty():
 		return
 	_update_watch()
+	# Standing by with no energy (#818; Deovandski: "Sinoi will just stand by
+	# as time continue to pass by until they go back to the map"): the clock
+	# moves, no energy is spent, nothing bites.
+	if _standing_by and not _dialog.visible and not _pack.is_open() and _panels_open == 0:
+		var r := TimeKeeper.advance(_save, step * TimeKeeper.minutes_per_second())
+		if str(r.turned) != "":
+			_turn(str(r.turned))
+			SaveManager.save_local()
+		if str(r.outcome) != "":
+			_dawn_outcome(str(r.outcome))
+		return
 	if _over or _stage.held or _dialog.visible or _pack.is_open() or _panels_open > 0:
 		return
 	if _wait_left > 0.0:
@@ -1164,18 +1178,66 @@ func _out_of_energy() -> void:
 	names.append({"icon": HudIcons.icon("home" if home else "inn"), "text": tr("Sleep")})
 	_over_actions.append(_sleep)
 	_over_actions.append(_leave)
-	_dialog.open(null, tr("Out of energy"), [
+	# He can eat several things here before he picks (#818), so the card says
+	# how much energy he has now, and what its X does.
+	var energy := int(_save.play.get("energy", 0))
+	var lines := [
 		tr_n("%d fish caught this trip", "%d fish caught this trip", _caught) % _caught,
 		tr("Backpack: %d/%d cells") % [_bag.used_cells(), _bag.size.x * _bag.size.y],
-	], names, Vector2(-1, -1), [tr("Back to %s") % tr(str(Travel.place(here).get("name", here)))])
+	]
+	if energy > 0:
+		lines.append(tr("Energy: %d%%") % Battery.share(energy, _save))
+		lines.append(tr("Close this card to keep fishing."))
+	_dialog.open(null, tr("Out of energy") if energy <= 0 else tr("Energy back"), lines, names, Vector2(-1, -1), [tr("Back to %s") % tr(str(Travel.place(here).get("name", here)))])
 	_add_snacks(_dialog.extra())
+	# The X (#818): back on the line with energy, else he stands by.
+	_dialog.closable(_close_card)
+	if _stand_button != null:
+		_stand_button.visible = false
+
+
+## The out-of-energy card's X (or B): with energy he fishes again; with none
+## he stands by on the fishing screen while the Time Keeper goes on, until
+## the player opens the card again or goes back to the map (#818).
+func _close_card() -> void:
+	if int(_save.play.get("energy", 0)) > 0:
+		_standing_by = false
+		_resume()
+		return
+	_standing_by = true
+	_scene.say("tired", true)
+	if _stand_button == null:
+		# A plain button sized to its words: it floats over the box, with
+		# no container to give it a width.
+		_stand_button = Button.new()
+		_stand_button.text = tr("Out of energy")
+		_stand_button.add_theme_font_size_override("font_size", 8)
+		_stand_button.custom_minimum_size = Vector2(60, 16)
+		_stand_button.pressed.connect(_out_of_energy)
+		add_child(_stand_button)
+		_stand_button.resized.connect(_place_stand_button)
+	_stand_button.visible = true
+	_stand_button.reset_size()
+	_place_stand_button.call_deferred()
+	var pad := get_node_or_null("/root/PadInput")
+	if pad != null and pad.uses_buttons():
+		_stand_button.grab_focus.call_deferred()
+
+
+## The button that brings the card back, in the middle of the fight box.
+func _place_stand_button() -> void:
+	if _stand_button == null or not _stand_button.visible:
+		return
+	_stand_button.position = (_stage.position + _stage.box_rect().get_center() - _stand_button.size / 2.0).round()
 
 
 ## The snacks in his backpack, on a reel like the travel options (#802;
 ## Deovandski: "Option A. … Have a carousel system like the travel options so
 ## we support multiple options"): a card per kind (its backpack art, its name,
-## the energy a bite gives, the bites left), and Eat, which puts him back on
-## the line. Nothing shows when he carries none.
+## the energy a bite gives, the bites left). A tap on the card in view (A on a
+## controller) eats it, and the card stays, so he can eat several before he
+## picks what's next (#818: "I want to allow players to eat multiple items
+## then take another action"). Nothing shows when he carries none.
 func _add_snacks(box: VBoxContainer) -> void:
 	var kinds := Food.snack_kinds(_bag)
 	if kinds.is_empty():
@@ -1186,14 +1248,24 @@ func _add_snacks(box: VBoxContainer) -> void:
 	box.add_child(head)
 	var reel := ReelPicker.new()
 	reel.card_height = 34
+	reel.shoulders = true
+	reel.tap_chooses = true
 	var cards := []
 	for k in kinds:
 		cards.append(_snack_card(k))
-	reel.set_cards(cards, 0)
+	reel.set_cards(cards, clampi(_snack_at, 0, kinds.size() - 1))
+	reel.chosen.connect(func(i: int):
+		_snack_at = i
+		_eat_snack(str(kinds[i].item)))
 	box.add_child(reel)
-	var eat := UiParts.button(tr("Eat and keep fishing"), func(): _eat_snack(str(kinds[reel.index].item)))
-	eat.add_theme_font_size_override("font_size", 7)
-	box.add_child(eat)
+	var how := UiParts.small_label(Color("9fc3d6"))
+	how.text = tr("Tap a snack to eat it.")
+	how.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var pad := get_node_or_null("/root/PadInput")
+	how.visible = pad == null or not pad.uses_buttons()   # a controller has A on the card
+	box.add_child(how)
+	if pad != null and pad.uses_buttons():
+		reel.grab_focus.call_deferred()
 
 
 ## A card on the snacks' reel.
@@ -1217,12 +1289,14 @@ func _snack_card(k: Dictionary) -> Control:
 	return box
 
 
-## A bite of `item`, then back on the line (#802).
+## A bite of `item`; the card stays, with the energy he has now (#818).
 func _eat_snack(item: String) -> void:
 	if Food.eat_carried(_save, _bag, item).is_empty():
 		return
 	Sound.play("coin")
-	_resume()
+	SaveManager.save_local()
+	_refresh()
+	_out_of_energy()
 
 
 ## Back to fishing after eating on the out-of-energy card (#802): the trip
@@ -1232,6 +1306,9 @@ func _resume() -> void:
 		_out_of_energy()
 		return
 	_dialog.visible = false
+	_standing_by = false
+	if _stand_button != null:
+		_stand_button.visible = false
 	_over = false
 	_stage.held = false
 	_scene.locked = false
@@ -1253,10 +1330,12 @@ func _to_fishmonger() -> void:
 ## The town's restaurant over the trip screen; the card comes back after.
 func _to_restaurant() -> void:
 	var panel := RestaurantPanel.open(self, str(_save.get("location", "")))
-	# A meal with energy in it puts him back on the line, like a snack.
+	# Back to the card, with the energy the meal gave him (#818): he may eat
+	# a snack too before he picks.
 	panel.closed.connect(func():
 		_bag = Bags.backpack(_save.play)   # a snack taken away is in it now
-		_resume())
+		_refresh()
+		_out_of_energy())
 
 
 ## To bed: home or an inn (issue #126).
@@ -1270,6 +1349,9 @@ func _sleep() -> void:
 ## stray swipe can't end a fight; otherwise it's "< Map".
 func go_back() -> bool:
 	if _fight != null:
+		return true
+	if _dialog.has_x():   # the out-of-energy card: B is its X (#818)
+		_dialog.close_x()
 		return true
 	_leave()
 	return true

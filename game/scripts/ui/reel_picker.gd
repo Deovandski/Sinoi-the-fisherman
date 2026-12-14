@@ -26,7 +26,8 @@ extends Control
 ## Controllers (issue #816): with `shoulders = true`, L1 and R1 turn it too
 ## (wherever focus is, unless a panel is open over it), and their glyphs take
 ## the place of ‹ ›. A on the focused reel sends `chosen` (when something
-## listens), and the legend's A sits on the card in view.
+## listens), and the legend's A sits on the card in view. With
+## `tap_chooses`, a tap on the card in view sends it too (#818).
 
 signal picked(index: int)
 ## A on the focused reel (a controller or the keyboard): the card in view is
@@ -42,6 +43,7 @@ var frame_picked := Color("ffd166")
 var fill := Color("16203a")
 var animate := true
 var shoulders := false
+var tap_chooses := false   # a tap on the card in view sends `chosen` (the snacks, #818)
 
 var index := 0
 var _asked_height := 0.0   # card_height as set; the reel never goes shorter
@@ -347,6 +349,8 @@ func _gui_input(event: InputEvent) -> void:
 					go_to(index - 1)
 				elif x > _window.size.x - sliver - gap:
 					go_to(index + 1)
+				elif tap_chooses and x >= 0.0 and x <= _window.size.x and not _cards.is_empty():
+					chosen.emit(index)
 		accept_event()
 	elif event is InputEventMouseMotion and _pressed:
 		var dx: float = event.position.x - _press_x

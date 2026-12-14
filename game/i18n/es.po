@@ -1575,6 +1575,9 @@ msgstr "Cerrar"
 msgid "Close Call"
 msgstr "Por los pelos"
 
+msgid "Close this card to keep fishing."
+msgstr "Cierra esta tarjeta para seguir pescando."
+
 #. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
 msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
 msgstr "A punto de desplomarse: su energía se va el doble de rápido y las peleas son mucho más difíciles. Si se desploma, puede que su alma no vuelva."
@@ -2414,9 +2417,6 @@ msgstr "Comer"
 msgid "Eat %d"
 msgstr "Comer %d"
 
-msgid "Eat and keep fishing"
-msgstr "Comer y seguir pescando"
-
 msgid "Eat here"
 msgstr "Comer aquí"
 
@@ -2476,6 +2476,13 @@ msgstr "Endlessfog"
 
 msgid "Energy"
 msgstr "Energía"
+
+msgid "Energy back"
+msgstr "Energía recuperada"
+
+#, c-format
+msgid "Energy: %d%%"
+msgstr "Energía: %d%%"
 
 #, c-format
 msgid "Energy: %d%%."
@@ -7537,6 +7544,9 @@ msgstr "Lleva: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "Toca un lugar para ver cómo llegar."
+
+msgid "Tap a snack to eat it."
+msgstr "Toca un tentempié para comértelo."
 
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "Toca una zona. Cada una es un agua distinta para pescar."

@@ -1789,6 +1789,7 @@ msgid "Click the float!"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/catch_dialog.gd
 #: scripts/ui/fish_popup.gd
 #: scripts/ui/settings_panel.gd
 msgid "Close"
@@ -1796,6 +1797,10 @@ msgstr ""
 
 #. data/achievements.json: close_call.name
 msgid "Close Call"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Close this card to keep fishing."
 msgstr ""
 
 #. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
@@ -2794,10 +2799,6 @@ msgstr ""
 msgid "Eat %d"
 msgstr ""
 
-#: scripts/trip_screen.gd
-msgid "Eat and keep fishing"
-msgstr ""
-
 #: scripts/ui/restaurant_panel.gd
 msgid "Eat here"
 msgstr ""
@@ -2871,6 +2872,15 @@ msgstr ""
 #: scripts/ui/battery.gd
 #: scripts/ui/explainers.gd
 msgid "Energy"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Energy back"
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Energy: %d%%"
 msgstr ""
 
 #: scripts/ui/restaurant_panel.gd
@@ -8800,6 +8810,10 @@ msgstr ""
 
 #: scripts/world_map.gd
 msgid "Tap a place to see the way there."
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Tap a snack to eat it."
 msgstr ""
 
 #: scripts/boat_chart.gd

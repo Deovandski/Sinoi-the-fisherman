@@ -1575,6 +1575,9 @@ msgstr "बंद करें"
 msgid "Close Call"
 msgstr "बाल-बाल बचे"
 
+msgid "Close this card to keep fishing."
+msgstr "मछली पकड़ते रहने के लिए यह कार्ड बंद करो।"
+
 #. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
 msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
 msgstr "गिरने के करीब: उसकी ऊर्जा दोगुनी तेज़ी से घटती है और लड़ाइयाँ बहुत कठिन हैं। अगर वह गिरा, तो उसकी आत्मा शायद न लौटे।"
@@ -2414,9 +2417,6 @@ msgstr "खाओ"
 msgid "Eat %d"
 msgstr "खाओ %d"
 
-msgid "Eat and keep fishing"
-msgstr "खाओ और मछली पकड़ते रहो"
-
 msgid "Eat here"
 msgstr "यहीं खाओ"
 
@@ -2476,6 +2476,13 @@ msgstr "एंडलेसफ़ॉग"
 
 msgid "Energy"
 msgstr "ऊर्जा"
+
+msgid "Energy back"
+msgstr "ऊर्जा लौटी"
+
+#, c-format
+msgid "Energy: %d%%"
+msgstr "ऊर्जा: %d%%"
 
 #, c-format
 msgid "Energy: %d%%."
@@ -7537,6 +7544,9 @@ msgstr "लगता है: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
+
+msgid "Tap a snack to eat it."
+msgstr "खाने के लिए किसी नाश्ते पर टैप करो।"
 
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "किसी ज़ोन पर टैप करें। हर ज़ोन अलग पानी है।"
