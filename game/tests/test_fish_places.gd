@@ -41,12 +41,17 @@ func _test_counts() -> void:
 	_check(b.x == before.x + 1 and b.y == before.y - 1, "and it counts at %s too: %d | %d" % [other, b.x, b.y])
 
 
-## The ones still to find are red with a (?) (Deovandski, 2026-12-13, #781).
+## Only the ones still to find, in red beside the hook's "?" (#781, #832).
 func _test_missing_marked() -> void:
 	var some := FishPlacesMap.parts(Vector2i(2, 6))
-	_check(str(some[2][0]) == "6(?)" and some[2][1] == FishPlacesMap.MISSING, "6 still to find reads \"6(?)\" in red")
-	var done := FishPlacesMap.parts(Vector2i(8, 0))
-	_check(str(done[2][0]) == "0" and done[2][1] == FishPlacesMap.FOUND, "none left: a green 0, no (?)")
+	_check(some.size() == 1 and str(some[0][0]) == "6" and some[0][1] == FishPlacesMap.MISSING, "6 still to find reads \"6\" in red, no found count")
+	var save := SaveManagerScript.default_data()
+	var badges := FishPlacesMap.new(save).badges()
+	_check(not badges.is_empty() and badges.all(func(b): return b.icon == HudIcons.icon("hook_missing")), "every badge has the blue \"?\" icon")
+	for fish in FishCatalog.at_place("Sanbi"):
+		save.journal[str(fish.id)] = {"caught": 1}
+	badges = FishPlacesMap.new(save).badges()
+	_check(not badges.any(func(b): return str(b.place) == "Sanbi"), "a place with nothing left to find shows no badge")
 
 
 func _check(ok: bool, what: String) -> void:

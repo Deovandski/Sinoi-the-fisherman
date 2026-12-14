@@ -8,6 +8,10 @@ extends MerchantsMap
 ## find (FishCatalog.at_place). A fish of two places counts at both. Nothing
 ## on it can be pressed; the ring is where Sinoi is. The ones still to find
 ## are red with a (?) after them, for "missing" (Deovandski, 2026-12-13, #781).
+## Since #832 (Deovandski: "just show the missing fish by showing a blue icon
+## like the hook one but have a red question mark inside and the the counter
+## for the missing fish") a badge is only the fish still to find: the hook's
+## disc with a red "?" and their number, and a place with none left shows none.
 ##
 ##   var map := FishPlacesMap.new(save)   # in a VBoxContainer
 
@@ -36,19 +40,14 @@ func badges() -> Array:
 		if Travel.fishing(place).is_empty():
 			continue
 		var c := counts(_save, place)
-		if c.x + c.y == 0:
+		if c.y == 0:
 			continue
-		out.append({"place": place, "icon": HudIcons.icon("hook"),
+		out.append({"place": place, "icon": HudIcons.icon("hook_missing"),
 			"parts": parts(c)})
 	return out
 
 
-## A badge's words: found | still to find, the second red with a (?) while
-## any are left ("2 | 6(?)"); all found, it's green ("8 | 0").
+## A badge's words: how many are still to find, in red ("6"); the icon's "?"
+## says what they are (#832).
 static func parts(c: Vector2i) -> Array:
-	var out := [[str(c.x), FOUND if c.x > 0 else TO_FIND], [" | ", Color("c0cbdc")]]
-	if c.y > 0:
-		out.append([str(c.y) + "(?)", MISSING])
-	else:
-		out.append([str(c.y), FOUND])
-	return out
+	return [[str(c.y), MISSING]]
