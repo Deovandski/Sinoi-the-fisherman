@@ -810,6 +810,27 @@ const PLACES := {
 		"ZTCCCCCTZ",
 		".ZZZZZZZ.",
 	],
+	# What the inn's buff gives, on its card (issue #836): XP (a star), fish
+	# sense (an eye), market prices (a coin).
+	"fx_xp": [
+		"..Y..",
+		".YYY.",
+		"YYYYY",
+		".YYY.",
+		".Y.Y.",
+	],
+	"fx_sense": [
+		".SSS.",
+		"SNnNS",
+		".SSS.",
+	],
+	"fx_market": [
+		".OOO.",
+		"OYYYO",
+		"OYOYO",
+		"OYYYO",
+		".OOO.",
+	],
 	# Sleepy (issue #814): z's.
 	"zzz": [
 		"....SSSS.",

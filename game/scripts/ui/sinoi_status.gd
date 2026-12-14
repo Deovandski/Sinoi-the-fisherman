@@ -28,6 +28,9 @@ var tone := ""   # the worst chip's tone while it shows: "orange" or "red"
 ## one under the other, with no face (the battery card
 ## above has it); the bad ones flash red and orange themselves. The world map.
 var column := false
+## The map (#836): a tap on a card (or A on it) opens Sinoi's panel at that
+## card instead of its Explain: on_open.call(id).
+var on_open := Callable()
 var _chips: Array = []   # the column's cards, with the tone each started on
 var _style := StyleBoxFlat.new()
 var _time := 0.0
@@ -50,7 +53,7 @@ func refresh(save: Dictionary, room: float) -> void:
 		remove_child(child)
 		child.queue_free()
 	var row := NoticeChips.new(null if column else HudIcons.icon("face"))
-	tone = fill(row, save)
+	tone = fill(row, save, on_open if column else Callable())
 	if tone == "":
 		row.free()
 		visible = false
@@ -67,6 +70,7 @@ func refresh(save: Dictionary, room: float) -> void:
 			if c is NoticeChips.Chip:
 				row.remove_child(c)
 				(c as NoticeChips.Chip).as_card(1, Battery.chip_size(1))
+				c.set_meta("pad_focus", true)   # A on it opens Sinoi's panel (#836)
 				col.add_child(c)
 				_chips.append([c, str(c.tone)])
 		row.free()
@@ -89,16 +93,53 @@ func refresh(save: Dictionary, room: float) -> void:
 	reset_size()
 
 
+## The cards in the column, top to bottom (the map's Sinoi tab, #836).
+func cards() -> Array:
+	var out := []
+	for c in _chips:
+		if is_instance_valid(c[0]):
+			out.append(c[0])
+	return out
+
+
 ## The chips, into `row`. Returns the worst tone among the bad ones
-## ("red" over "orange"), or "" when all is well.
-static func fill(row: NoticeChips, save: Dictionary) -> String:
+## ("red" over "orange"), or "" when all is well. With `on_open`, a tap on a
+## chip calls it with the chip's id ("buff", "steen", "awake", "bank").
+static func fill(row: NoticeChips, save: Dictionary, on_open := Callable()) -> String:
 	var worst := ""
+	for item in items(save):
+		worst = _worse(worst, str(item.get("bad", "")))
+		var c := row.chip(item.icon, item.look, item.explain, on_open.bind(str(item.id)) if on_open.is_valid() else Callable())
+		c.pips = int(item.get("pips", 0))
+		c.fx = item.get("fx", [])
+		c.set_meta("status_id", str(item.id))
+	return worst
+
+
+## What the chips show, in order: {id, icon, look, explain, bad (the tone it
+## counts as), pips and fx (the buff's card)}. Sinoi's panel (#836) reads it
+## too, so the two never say different things.
+static func items(save: Dictionary) -> Array:
+	var out := []
 	var buff := Inn.buff_name(save)
 	if buff != "":
-		var about := Inn.describe_buff(Inn.buff(save))
+		var b := Inn.buff(save)
+		var about := Inn.describe_buff(b)
 		var text := TranslationServer.translate("%s: %s, until he sleeps again.") % [TranslationServer.translate(buff), about] if about != "" \
 			else TranslationServer.translate("%s, until he sleeps again.") % TranslationServer.translate(buff)
-		row.chip(HudIcons.icon("buff"), {"tone": "gold"}, {"title": TranslationServer.translate(buff), "text": text})
+		var fx := []
+		if int(b.get("xp", 0)) > 0:
+			fx.append(HudIcons.icon("fx_xp"))
+		if int(b.get("sense", 0)) > 0:
+			fx.append(HudIcons.icon("fx_sense"))
+		if float(b.get("market", 0.0)) > 0.0:
+			fx.append(HudIcons.icon("fx_market"))
+		var tiers: Array = Inn.config().get("tiers", [])
+		var pips := 0
+		for i in tiers.size():
+			if str(tiers[i].get("id", "")) == str(save.get("play", {}).get("buff", "")):
+				pips = clampi(i, 1, 3)
+		out.append({"id": "buff", "icon": HudIcons.icon("buff"), "look": {"tone": "gold"}, "explain": {"title": TranslationServer.translate(buff), "text": text}, "pips": pips, "fx": fx})
 	# His Steen (issue #435): the days he has left, or how many he's gone
 	# without, orange then red as it gets worse.
 	var sticks := Steen.sticks(save)
@@ -109,14 +150,12 @@ static func fill(row: NoticeChips, save: Dictionary) -> String:
 	elif gone > 0 or sticks == 0:
 		steen_tone = "orange"
 	var steen_text: String = ("%dd" % sticks) if gone == 0 else ("-%dd" % gone)
-	worst = _worse(worst, steen_tone)
-	row.chip(HudIcons.icon("steen"), {"text": steen_text, "tone": steen_tone}, Explainers.steen(save))
+	out.append({"id": "steen", "icon": HudIcons.icon("steen"), "look": {"text": steen_text, "tone": steen_tone}, "explain": Explainers.steen(save), "bad": steen_tone})
 	# How long he's been up (issue #814): from a day and a half, orange, then
 	# red when he's close to collapsing; the number is the days awake.
 	var sleepy := Awake.stage(save)
 	if str(sleepy.get("tone", "")) != "":
-		worst = _worse(worst, str(sleepy.tone))
-		row.chip(HudIcons.icon("zzz"), {"text": "%dd" % floori(Awake.days(save)), "tone": str(sleepy.tone)}, Explainers.awake(save))
+		out.append({"id": "awake", "icon": HudIcons.icon("zzz"), "look": {"text": "%dd" % floori(Awake.days(save)), "tone": str(sleepy.tone)}, "explain": Explainers.awake(save), "bad": str(sleepy.tone)})
 	# What he stored with Forway (issue #270): green, and gold when there's
 	# something to collect at an embassy.
 	var banked := Bank.stored(save)
@@ -129,9 +168,9 @@ static func fill(row: NoticeChips, save: Dictionary) -> String:
 		if to_collect > 0:
 			text += " " + TranslationServer.translate("Something is ready to collect at a Forway embassy.")
 		var short := str(banked) if banked < 1000 else "%dk" % (banked / 1000)
-		row.chip(HudIcons.icon("embassy"), {"text": short, "tone": "gold" if to_collect > 0 else "green"},
-			{"title": TranslationServer.translate("Stored with Forway"), "money": [TranslationServer.translate("Stored with Forway: %s"), [banked]], "text": text})
-	return worst
+		out.append({"id": "bank", "icon": HudIcons.icon("embassy"), "look": {"text": short, "tone": "gold" if to_collect > 0 else "green"},
+			"explain": {"title": TranslationServer.translate("Stored with Forway"), "money": [TranslationServer.translate("Stored with Forway: %s"), [banked]], "text": text}})
+	return out
 
 
 static func _worse(a: String, b: String) -> String:

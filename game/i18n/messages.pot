@@ -1585,6 +1585,10 @@ msgstr ""
 msgid "Carbey beer with a little fish oil. Supposedly very aphrodisiac."
 msgstr ""
 
+#: scripts/ui/sinoi_panel.gd
+msgid "Cards"
+msgstr ""
+
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
 msgstr ""
@@ -1806,6 +1810,7 @@ msgstr ""
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/fish_popup.gd
 #: scripts/ui/settings_panel.gd
+#: scripts/ui/sinoi_panel.gd
 msgid "Close"
 msgstr ""
 
@@ -2558,6 +2563,10 @@ msgstr ""
 
 #. data/styles.json: desert.about (a look sold at a style shop)
 msgid "Desert gold glowing on a dark screen, Gandew's gold."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Details"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -5683,6 +5692,7 @@ msgstr ""
 #: scripts/backpack/backpack_view.gd
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/sinoi_panel.gd
 msgid "Move"
 msgstr ""
 
@@ -7958,8 +7968,10 @@ msgstr ""
 msgid "Show what the game adds"
 msgstr ""
 
+#: scripts/play_map.gd
 #: scripts/sinoi_screen.gd
 #: scripts/true_king_scene.gd
+#: scripts/ui/sinoi_panel.gd
 msgid "Sinoi"
 msgstr ""
 

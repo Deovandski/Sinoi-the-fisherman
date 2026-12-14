@@ -53,7 +53,6 @@ const FRAME := Color("ffd166")   # the card's yellow frame (#804: "Have an yello
 const CARD_BG := Color("22305a")   # a warning chip's (NoticeChips.Chip), so the column reads as one set (#808)
 const CARD_PX := 2               # the fight screen's card: twice the size
 const CARD_W := 31               # the map's card and the warning chips under it, 1x wide (#808)
-const CHIP_H := 15               # a warning chip's height at 1x (the battery card's before #836)
 
 var fraction := 1.0
 ## The percentage beside it, as a phone shows its battery.
@@ -205,10 +204,11 @@ static func card_size(px: int) -> Vector2:
 	return Vector2(CARD_W, size_at(1).y + 6) * px
 
 
-## A warning chip in the map's column under the card (#808): the card's width,
-## its old height, so a chip's small icon doesn't float in a tall box (#836).
+## A warning chip in the map's column under the card (#808): the card's size,
+## so every card in the column is the same (Deovandski, #836: "use B for the
+## card stacks"; the inn's buff fills its card with pips and its effects).
 static func chip_size(px: int) -> Vector2:
-	return Vector2(CARD_W, CHIP_H) * px
+	return card_size(px)
 
 
 ## Draws the card with its top left at `at` (the map's top left, the fight

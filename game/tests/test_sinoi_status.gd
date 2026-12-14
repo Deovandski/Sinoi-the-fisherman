@@ -78,7 +78,7 @@ func _test_column() -> void:
 	root.add_child(s)
 	s.refresh(save, 180.0)
 	var chips := s.find_children("*", "", true, false).filter(func(c): return c is NoticeChips.Chip)
-	_check(chips.size() == 2 and chips.all(func(c): return c.custom_minimum_size == Battery.chip_size(1)), "the column's cards are a chip's size, the battery card's width (%d)" % chips.size())
+	_check(chips.size() == 2 and chips.all(func(c): return c.custom_minimum_size == Battery.card_size(1)), "the column's cards are the battery card's size (%d)" % chips.size())
 	var steen: NoticeChips.Chip = chips.filter(func(c): return c.tone == "red" or c.tone == "orange")[0]
 	var first := steen.tone
 	s.step(SinoiStatus.FLASH_TIME + 0.01)

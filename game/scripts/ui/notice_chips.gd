@@ -127,12 +127,19 @@ func _wire(target: Control, explain: Variant, on_tap: Callable, icon: Texture2D)
 		what = func() -> Dictionary: return info
 	Explain.attach(target, what)
 	var tap := on_tap if on_tap.is_valid() else func(): ExplainDialog.show_for(target, what.call())
-	target.gui_input.connect(_tap_watch.bind(target, tap))
+	watch_taps(target, tap)
+
+
+## Calls `tap` on a quick press of `target` (shorter than a hold, without
+## sliding), leaving holds to Explain. Any control can use it (the map's
+## battery card, #836).
+static func watch_taps(target: Control, tap: Callable) -> void:
+	target.gui_input.connect(func(event: InputEvent): _tap_watch(event, target, tap))
 
 
 ## A quick press (shorter than a hold, without sliding) is a tap; a hold is
 ## Explain's.
-func _tap_watch(event: InputEvent, target: Control, tap: Callable) -> void:
+static func _tap_watch(event: InputEvent, target: Control, tap: Callable) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			target.set_meta("down_ms", Time.get_ticks_msec())
@@ -183,6 +190,10 @@ class Chip extends Control:
 	var _area := 15.0   # the icon's part of the tile; a number goes after it
 	var _px := 1
 	var _size := Vector2.ZERO   # the tile at 1x, unscaled
+	## On a card (#836, the inn's buff): how good the inn was, 1 to 3 gold
+	## pips under the icon, and what it gives as small icons on the right.
+	var pips := 0
+	var fx: Array = []
 
 	## Draws the tile as a card `size` (at 1x) big, framed all round with what
 	## it holds in the middle, `px` times bigger (#808: Sinoi's warnings and
@@ -212,6 +223,9 @@ class Chip extends Control:
 			var card := Rect2(Vector2.ZERO, _size)
 			draw_rect(card, Color("22305a"))
 			draw_rect(Rect2(card.position + Vector2(0.5, 0.5), card.size - Vector2.ONE), frame, false, 1.0)
+			if pips > 0:
+				_draw_tiered()
+				return
 			var content := _area + (NoticeChips.text_width(text) + 1.0 if text != "" else 0.0)
 			draw_set_transform(Vector2(floorf((_size.x - content) / 2.0), floorf((_size.y - 14.0) / 2.0)) * _px, 0.0, Vector2(_px, _px))
 		else:
@@ -246,6 +260,21 @@ class Chip extends Control:
 					draw_rect(Rect2(p, Vector2.ONE), g)
 			"dot":
 				draw_rect(Rect2(x + 1, 0, 3, 3), frame if tone != "" else Color("ffd166"))
+
+	## The inn's buff on a card (Deovandski, #836, option 2 of the proposal):
+	## the bowl with three pips under it, lit for the inn's tier, and its
+	## effects stacked on the right.
+	func _draw_tiered() -> void:
+		var left := 4.0
+		if icon != null:
+			draw_texture(icon, Vector2(left + (8.0 - icon.get_width()) / 2.0, 3).round())
+		for i in 3:
+			draw_rect(Rect2(left + i * 3, 15, 2, 2), Color("ffd166") if i < pips else Color("46527a"))
+		var y := floorf((_size.y - (fx.size() * 6.0 - 1.0)) / 2.0)
+		for t in fx:
+			var tex: Texture2D = t
+			draw_texture(tex, Vector2(18.0 + (5.0 - tex.get_width()) / 2.0, y).round())
+			y += 6.0
 
 	func _draw_text(t: String, at: Vector2, color: Color) -> void:
 		var x := at.x
