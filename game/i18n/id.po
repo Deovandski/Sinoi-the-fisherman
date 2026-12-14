@@ -1573,6 +1573,9 @@ msgstr "Tutup"
 msgid "Close Call"
 msgstr "Nyaris saja"
 
+msgid "Close this card to keep fishing."
+msgstr "Tutup kartu ini untuk lanjut memancing."
+
 #. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
 msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
 msgstr "Hampir ambruk: energinya habis dua kali lebih cepat dan pertarungan jauh lebih sulit. Kalau dia ambruk, jiwanya mungkin tidak kembali."
@@ -2383,9 +2386,6 @@ msgstr "Makan"
 msgid "Eat %d"
 msgstr "Makan %d"
 
-msgid "Eat and keep fishing"
-msgstr "Makan dan lanjut memancing"
-
 msgid "Eat here"
 msgstr "Makan di sini"
 
@@ -2445,6 +2445,13 @@ msgstr "Endlessfog"
 
 msgid "Energy"
 msgstr "Energi"
+
+msgid "Energy back"
+msgstr "Energi pulih"
+
+#, c-format
+msgid "Energy: %d%%"
+msgstr "Energi: %d%%"
 
 #, c-format
 msgid "Energy: %d%%."
@@ -7493,6 +7500,9 @@ msgstr "Butuh: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "Ketuk tempat untuk melihat jalannya."
+
+msgid "Tap a snack to eat it."
+msgstr "Ketuk camilan untuk memakannya."
 
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "Ketuk satu zona. Setiap zona adalah perairan tersendiri."

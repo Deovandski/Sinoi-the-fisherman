@@ -1598,6 +1598,9 @@ msgstr "إغلاق"
 msgid "Close Call"
 msgstr "نجاة بأعجوبة"
 
+msgid "Close this card to keep fishing."
+msgstr "أغلق هذه البطاقة لتواصل الصيد."
+
 #. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
 msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
 msgstr "على وشك الانهيار: تنفد طاقته بضعف السرعة والمعارك أصعب بكثير. إن انهار، قد لا تعود روحه."
@@ -2553,9 +2556,6 @@ msgstr "كُل"
 msgid "Eat %d"
 msgstr "كُل %d"
 
-msgid "Eat and keep fishing"
-msgstr "كُل وتابع الصيد"
-
 msgid "Eat here"
 msgstr "كُل هنا"
 
@@ -2615,6 +2615,13 @@ msgstr "إندلس فوغ"
 
 msgid "Energy"
 msgstr "الطاقة"
+
+msgid "Energy back"
+msgstr "عادت الطاقة"
+
+#, c-format
+msgid "Energy: %d%%"
+msgstr "الطاقة: %d%%"
 
 #, c-format
 msgid "Energy: %d%%."
@@ -7763,6 +7770,9 @@ msgstr "يحتاج: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "المس مكانًا لترى الطريق إليه."
+
+msgid "Tap a snack to eat it."
+msgstr "انقر على وجبة خفيفة لتأكلها."
 
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "المس منطقة. كل منطقة مياه مختلفة للصيد."

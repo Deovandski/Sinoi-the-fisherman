@@ -26,6 +26,8 @@ var _tiles: HBoxContainer   # buttons with an icon, like the city menu's (#802)
 var _centre := Vector2(-1, -1)
 var _extra: VBoxContainer   # the caller's own part, between the buttons and `below` (#802's snacks)
 var _below: HBoxContainer   # a row of its own under them ("Back to Sanbi", #802)
+var _x: Button              # the top right X, when the caller gives one (closable(), #818)
+var _on_x := Callable()
 
 
 func _ready() -> void:
@@ -84,6 +86,18 @@ func _ready() -> void:
 	_below = HBoxContainer.new()
 	_below.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(_below)
+	# The X at the top right, as on the map's place pop-up (#818). A child of
+	# the dialog, put on the panel's corner by _place().
+	_x = Button.new()
+	_x.text = "X"
+	_x.tooltip_text = tr("Close")
+	_x.add_theme_font_size_override("font_size", 7)
+	_x.custom_minimum_size = Vector2(12, 11)
+	_x.focus_mode = Control.FOCUS_NONE
+	_x.visible = false
+	_x.pressed.connect(close_x)
+	_x.add_to_group("close_button")   # B in place of the X for controllers (#537)
+	add_child(_x)
 
 
 ## Shows the dialog. `art` may be null (no picture); `lines` are short facts
@@ -141,10 +155,34 @@ func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre :=
 	_buttons.visible = _buttons.get_child_count() > 0
 	_tiles.visible = _tiles.get_child_count() > 0
 	_below.visible = not below.is_empty()
+	_x.visible = false   # each open() starts without one: closable() adds it
+	_on_x = Callable()
 	visible = true
 	move_to_front()
 	_centre = centre
 	_place.call_deferred(centre)
+
+
+## After open(): an X at the top right that hides the dialog and calls
+## `on_close` (the out-of-energy card, #818). It isn't one of `chosen`'s.
+func closable(on_close: Callable) -> void:
+	_on_x = on_close
+	_x.visible = true
+	_place.call_deferred(_centre)
+
+
+## The X (or B, through the caller's go_back): hides the card, then on_close.
+func close_x() -> void:
+	if not _x.visible:
+		return
+	visible = false
+	if _on_x.is_valid():
+		_on_x.call()
+
+
+## True while the dialog shows its X.
+func has_x() -> bool:
+	return visible and _x.visible
 
 
 ## Where the caller adds a part of its own after open(): under the buttons,
@@ -161,6 +199,11 @@ func _place(centre: Vector2) -> void:
 	_panel.position = Vector2(
 		clampf(roundf(at.x - half.x), 2.0, size.x - _panel.size.x - 2.0),
 		clampf(roundf(at.y - half.y), 2.0, size.y - _panel.size.y - 2.0))
+	if _x.visible:
+		_x.reset_size()
+		var right := _panel.position.x + _panel.size.x - _x.size.x - 3.0
+		_x.position = Vector2(_panel.position.x + 3.0 if is_layout_rtl() else right, _panel.position.y + 3.0).round()
+		_x.move_to_front()
 
 
 func _choose(index: int) -> void:

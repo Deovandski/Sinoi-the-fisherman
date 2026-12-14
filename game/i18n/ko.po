@@ -1573,6 +1573,9 @@ msgstr "닫기"
 msgid "Close Call"
 msgstr "아슬아슬"
 
+msgid "Close this card to keep fishing."
+msgstr "이 카드를 닫으면 계속 낚시해요."
+
 #. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
 msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
 msgstr "쓰러지기 직전: 에너지가 두 배로 빨리 줄고 싸움이 훨씬 어려워요. 쓰러지면 영혼이 돌아오지 않을 수도 있어요."
@@ -2383,9 +2386,6 @@ msgstr "먹기"
 msgid "Eat %d"
 msgstr "먹기 %d"
 
-msgid "Eat and keep fishing"
-msgstr "먹고 계속 낚시하기"
-
 msgid "Eat here"
 msgstr "여기서 먹기"
 
@@ -2445,6 +2445,13 @@ msgstr "엔들리스포그"
 
 msgid "Energy"
 msgstr "기력"
+
+msgid "Energy back"
+msgstr "기운 회복"
+
+#, c-format
+msgid "Energy: %d%%"
+msgstr "에너지: %d%%"
 
 #, c-format
 msgid "Energy: %d%%."
@@ -7493,6 +7500,9 @@ msgstr "재료: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
+
+msgid "Tap a snack to eat it."
+msgstr "간식을 탭하면 먹어요."
 
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "해역을 탭하세요. 해역마다 다른 낚시터예요."

@@ -1573,6 +1573,9 @@ msgstr "Đóng"
 msgid "Close Call"
 msgstr "Thoát hiểm trong gang tấc"
 
+msgid "Close this card to keep fishing."
+msgstr "Đóng thẻ này để câu tiếp."
+
 #. data/sleep.json: stages.delirious.about (how long Sinoi has gone without sleep)
 msgid "Close to collapsing: his energy goes twice as fast and fights are much harder. If he collapses, his soul may not come back."
 msgstr "Sắp gục ngã: năng lượng cạn nhanh gấp đôi và trận đấu khó hơn nhiều. Nếu gục ngã, linh hồn anh ấy có thể không trở lại."
@@ -2383,9 +2386,6 @@ msgstr "Ăn"
 msgid "Eat %d"
 msgstr "Ăn %d"
 
-msgid "Eat and keep fishing"
-msgstr "Ăn rồi câu tiếp"
-
 msgid "Eat here"
 msgstr "Ăn tại đây"
 
@@ -2445,6 +2445,13 @@ msgstr "Endlessfog"
 
 msgid "Energy"
 msgstr "Năng lượng"
+
+msgid "Energy back"
+msgstr "Đã có lại năng lượng"
+
+#, c-format
+msgid "Energy: %d%%"
+msgstr "Năng lượng: %d%%"
 
 #, c-format
 msgid "Energy: %d%%."
@@ -7493,6 +7500,9 @@ msgstr "Cần: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "Chạm vào một nơi để xem đường đi."
+
+msgid "Tap a snack to eat it."
+msgstr "Chạm vào món ăn vặt để ăn."
 
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "Chạm vào một vùng. Mỗi vùng là một vùng nước riêng để câu."

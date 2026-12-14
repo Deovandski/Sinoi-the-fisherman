@@ -132,6 +132,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/new_game.tscn 2>&1 | tee /tmp/newgame.log
           ! grep -q "SCRIPT ERROR" /tmp/newgame.log
           grep -q "NEW GAME OK" /tmp/newgame.log
+          # The out-of-energy card: its X, snacks one tap at a time, standing by (issue #818).
+          ~/godot/godot --headless --path game res://tests/out_of_energy.tscn 2>&1 | tee /tmp/ooe.log
+          ! grep -q "SCRIPT ERROR" /tmp/ooe.log
+          grep -q "OUT OF ENERGY OK" /tmp/ooe.log
           # The road's circles: from the lore map, stones on the journey (issue #456).
           ~/godot/godot --headless --path game res://tests/route_stones.tscn 2>&1 | tee /tmp/stones.log
           ! grep -q "SCRIPT ERROR" /tmp/stones.log
