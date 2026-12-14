@@ -213,7 +213,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 					await _frames()
 					_check(code, "true_king › line %d" % (i + 2), screen)
 		"embassy":
-			# Each tile's pop-up (issue #495); then Forway's notice, then the
+			# Each tab's panel (issues #495, #820); then Forway's notice, then the
 			# debt called in (issue #327): the flagged badge and only the
 			# loan. The save comes back after.
 			if screen.has_method("_build"):
@@ -413,10 +413,11 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				SaveManager.data = keep
 
 
-## Opens one of the embassy's pop-ups (issue #495) and checks it.
+## Picks one of the embassy's tabs (issues #495, #820) and checks the screen.
 func _embassy_panel(code: String, screen: Node, kind: String, label: String) -> void:
 	screen.call("_open", kind)
-	await _popup(code, label, screen.get("_panel"))
+	await _frames()
+	_check(code, label, screen)
 
 
 func _popup(code: String, label: String, panel: Node) -> void:
