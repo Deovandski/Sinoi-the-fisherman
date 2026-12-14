@@ -20,7 +20,7 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 | Code | `FightCatalog`, the modes in `scripts/fight/modes/` | `LandGames` (`scripts/land/land_games.gd`), run by `LandGameRun` |
 | Meter | The catch meter: fill it to land the fish, empty and it gets away | Starts a third full, must fill before the clock runs out (20 s) |
 | Difficulty | From the fish's section (0 to 10) | From the land game (3 of 10 to start) |
-| Debug screen | Debug › **Fish games: try the modes** | Debug › **Land games: try them** |
+| Debug screen | Dev Mode › **Fish games** | Dev Mode › **Land games** |
 
 - **One engine.** A land game runs on a fish game's code, its **engine**, with its own name, hint (written about Sinoi or his boat) and tuning. A land game's `tuning` replaces the engine's values for that game only, so the two kinds are tuned apart (a test checks it).
 - **The sea counts as "land" here** *(Claude's proposal, waiting for Deo)*: a land game is anything off the line, so a boat outrunning smugglers is a land game too.

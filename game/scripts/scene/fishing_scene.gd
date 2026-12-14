@@ -72,6 +72,9 @@ var show_name := true
 ## Shown top-left instead of the spot's name (a trip shows where Sinoi is,
 ## since places without their own background borrow one).
 var title := ""
+## False: Sinoi stands with no rod and no line (Dev Mode's Background &
+## Day/Night Cycle, issue #824).
+var holds_rod := true
 
 var _info := {}           # the spot's JSON (stand line, horizon)
 var _layers := {}         # layer name -> Texture2D
@@ -374,9 +377,9 @@ func _draw() -> void:
 		var anchor: Dictionary = _sinoi.meta.get("anchor", {"x": 20, "y": 46})
 		var at := Vector2(stand_x - float(anchor.x), feet_y - float(anchor.y))
 		_sinoi.draw(self, frame, at)
-		if _rod != null:
+		if _rod != null and holds_rod:
 			_rod.draw(self, frame, at)
-		var tip := _rod.slice("rod_tip", frame) if _rod != null else Vector2(-1, -1)
+		var tip := _rod.slice("rod_tip", frame) if _rod != null and holds_rod else Vector2(-1, -1)
 		var cast_released: bool = _tag != "cast" or frame - _sinoi.tags["cast"].x >= 5
 		if tip.x >= 0.0 and _tag in TAGS_WITH_LINE + ["cast"] and cast_released:
 			var from := at + tip
