@@ -5664,6 +5664,9 @@ msgstr "已选：%s"
 msgid "Pickled Winga Eggs"
 msgstr "腌Winga蛋"
 
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "钉住一个任务来追踪：追踪的任务会显示在世界地图上和钓鱼时。这里没有必做的，也没有会过期的。"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "粉色珊瑚按键，角落里嵌着沙子，来自群岛。"
@@ -5776,6 +5779,10 @@ msgstr "随便按：下面会亮起来。B 在这里也被测试，所以按住�
 
 msgid "Press Run to start."
 msgstr "点“开始”。"
+
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "按图钉来追踪一个任务，再按一次停止。最多%d个显示在世界地图上和钓鱼时。"
 
 #. data/fight_modes.json: slingshot_cast.hint
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
@@ -7507,13 +7514,6 @@ msgstr "需要：%s"
 
 msgid "Tap a place to see the way there."
 msgstr "点一个地方，看看怎么去。"
-
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr "点一下任务即可追踪，再点一下取消。最多 %d 个会显示在世界地图上和钓鱼时。"
-
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "点一下任务即可追踪：你追踪的任务会显示在世界地图上和钓鱼时。这里没有必做的，也不会过期。"
 
 msgid "Tap a snack to eat it."
 msgstr "点一下零食就能吃掉。"

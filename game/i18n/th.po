@@ -5664,6 +5664,9 @@ msgstr "เลือกแล้ว: %s"
 msgid "Pickled Winga Eggs"
 msgstr "ไข่วิงกาดอง"
 
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "ปักหมุดภารกิจเพื่อติดตาม: ภารกิจที่ติดตามจะแสดงบนแผนที่โลกและตอนตกปลา ไม่มีอะไรบังคับ และไม่มีอะไรหมดอายุ"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "ปุ่มปะการังสีชมพูมีทรายติดตามมุม จากหมู่เกาะ"
@@ -5776,6 +5779,10 @@ msgstr "กดอะไรก็ได้ แล้วจะสว่างข�
 
 msgid "Press Run to start."
 msgstr "กด เริ่ม"
+
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "กดหมุดเพื่อติดตามภารกิจ และกดอีกครั้งเพื่อเลิก แสดงได้สูงสุด %d ภารกิจบนแผนที่โลกและตอนตกปลา"
 
 #. data/fight_modes.json: slingshot_cast.hint
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
@@ -7507,13 +7514,6 @@ msgstr "ใช้: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "แตะสถานที่เพื่อดูเส้นทางไปที่นั่น"
-
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr "แตะภารกิจเพื่อติดตาม แตะอีกครั้งเพื่อเลิก แสดงได้สูงสุด %d รายการบนแผนที่โลกและตอนตกปลา"
-
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "แตะภารกิจเพื่อติดตาม: ภารกิจที่ติดตามจะแสดงบนแผนที่โลกและตอนตกปลา ไม่มีอะไรบังคับ และไม่มีอะไรหมดอายุ"
 
 msgid "Tap a snack to eat it."
 msgstr "แตะของว่างเพื่อกิน"

@@ -273,6 +273,7 @@ godot --headless --path game res://tests/back_nav.tscn                      # ba
 godot --headless --path game res://tests/lifecycle.tscn                     # going to the background saves and mutes; look for LIFECYCLE OK
 godot --headless --path game res://tests/new_game.tscn                      # a new game (no save, unreadable save, intro first) starts with 25 pearls; look for NEW GAME OK
 godot --headless --path game res://tests/out_of_energy.tscn                 # the out-of-energy card: its X, snacks eaten one tap at a time, standing by while the clock runs (issue #818); look for OUT OF ENERGY OK
+godot --headless --path game res://tests/quest_pin.tscn                     # the Quests page's pin tracks a quest; a tap on the card doesn't, so the list scrolls (issue #830); look for QUEST PIN OK
 godot --headless --path game res://tests/route_stones.tscn                  # the road's circles from the lore map, and the journey's stepping stones (issue #456); look for STONES OK
 godot --headless --path game res://tests/text_fit.tscn                      # every screen and pop-up, all 15 languages, 180 wide: no text off the screen, cut or "..."; look for TEXT FIT OK (-- pt de: just those)
 xvfb-run -a godot --path game --rendering-driver opengl3 res://tests/lang_screens.tscn -- de /tmp/de   # every screen (and Settings) in one language, as pictures, to check translations fit; try de and ar

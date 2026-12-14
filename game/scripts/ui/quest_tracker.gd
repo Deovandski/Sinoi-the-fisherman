@@ -4,11 +4,13 @@ extends PanelContainer
 ## (issue #826; Deovandski: "Allow the user to track up to 5 quests … then it
 ## will appear on the main world map and fishing combat screens"). A small
 ## see-through card: a row per tracked quest, its icon, its name and how far
-## along it is ("3/10", or nothing for a quest with no count). Hidden while
+## along it is, as a row of white LEDs that fill up (a LedBar, #830; on a large
+## screen the numbers too, "3/10"), or nothing for a quest with no count. Hidden while
 ## nothing is tracked. With `opens_journal` (the map), a tap opens the
 ## Journal on its Quests page; on the fishing screen it only shows, and
-## `compact` makes each quest a small chip (its icon and how far along), held
-## to read its name, so it stays clear of the Time Keeper.
+## `compact` makes each quest a small chip (its icon and its LEDs), stacked one
+## under another (Deovandski, #830: "have the quests being tracked verticall
+## stacked always"), held to read its name, so it stays clear of the Time Keeper.
 ##
 ##   var tracker := QuestTracker.new()
 ##   add_child(tracker)
@@ -16,6 +18,7 @@ extends PanelContainer
 
 const GOLD := Color("ffd166")
 const WIDTH := 84.0   # wide enough for a name to read, narrow enough to leave the map and the sky
+const WIDTH_LARGE := 104.0   # a large screen: room for the numbers beside the LEDs
 
 var opens_journal := false
 var compact := false
@@ -59,17 +62,23 @@ func refresh(save: Dictionary) -> void:
 	visible = not tracked.is_empty()
 	if not visible:
 		return
-	var head := UiParts.small_label(GOLD)
-	head.text = tr("Quests")
-	_rows.add_child(head)
+	# The fishing screen's compact card has no heading and no set width, to
+	# keep its corner of the sky clear (#830): each chip's icon says what it is.
+	custom_minimum_size.x = 0.0 if compact else (WIDTH_LARGE if _large() else WIDTH)
+	if not compact:
+		var head := UiParts.small_label(GOLD)
+		head.text = tr("Quests")
+		_rows.add_child(head)
 	if compact:
-		var flow := HFlowContainer.new()
-		flow.add_theme_constant_override("h_separation", 3)
-		flow.add_theme_constant_override("v_separation", 1)
-		flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_rows.add_child(flow)
+		# One under another (#830), in a column as tall as its chips.
+		var grid := GridContainer.new()
+		grid.columns = 1
+		grid.add_theme_constant_override("h_separation", 3)
+		grid.add_theme_constant_override("v_separation", 1)
+		grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_rows.add_child(grid)
 		for q in tracked:
-			flow.add_child(_chip(save, q))
+			grid.add_child(_chip(save, q))
 	else:
 		for q in tracked:
 			_rows.add_child(_row(save, q))
@@ -92,9 +101,9 @@ func _chip(save: Dictionary, q: Dictionary) -> Control:
 	chip.add_child(pic)
 	var progress: Array = v.get("progress", [])
 	if not progress.is_empty():
-		var n := UiParts.line("%d/%d" % [int(progress[0]), int(progress[1])], 6, GOLD)
-		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		chip.add_child(n)
+		chip.add_child(LedBar.new(int(progress[0]), int(progress[1])))
+		if _large():
+			chip.add_child(_numbers(progress))
 	chip.mouse_filter = Control.MOUSE_FILTER_PASS
 	# Its words, with any balls named in them as a number (the card has no room for coins).
 	var words := str(v.text)
@@ -117,14 +126,38 @@ func _row(save: Dictionary, q: Dictionary) -> Control:
 	pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(pic)
+	# Its name, and under it the LEDs (and on a large screen the numbers
+	# beside them), so the name has the row's whole width.
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 0)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(col)
 	var name := UiParts.line(str(v.title), 6, Color("eef6fa"))
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(name)
+	col.add_child(name)
 	var progress: Array = v.get("progress", [])
 	if not progress.is_empty():
-		var n := UiParts.line("%d/%d" % [int(progress[0]), int(progress[1])], 6, GOLD)
-		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		n.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		row.add_child(n)
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", 2)
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(LedBar.new(int(progress[0]), int(progress[1]), 12))
+		if _large():
+			line.add_child(_numbers(progress))
+		col.add_child(line)
 	return row
+
+
+func _numbers(progress: Array) -> Control:
+	var n := UiParts.line("%d/%d" % [int(progress[0]), int(progress[1])], 6, GOLD)
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return n
+
+
+## A large screen (a landscape window: the Steam Deck, a computer) has room
+## for the numbers beside the LEDs (Deovandski: "On Large screen we show the
+## numbers and and bar").
+func _large() -> bool:
+	return is_inside_tree() and ScreenFit.landscape(get_viewport_rect().size)

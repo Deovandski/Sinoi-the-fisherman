@@ -5664,6 +5664,9 @@ msgstr "고른 것: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Winga 알 절임"
 
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "퀘스트를 고정해 추적하세요: 추적하는 퀘스트는 세계 지도와 낚시 중에 보여요. 여기엔 필수인 것도, 만료되는 것도 없어요."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "모서리에 모래가 낀 분홍 산호 키. 섬에서 왔어요."
@@ -5776,6 +5779,10 @@ msgstr "아무거나 눌러 보세요: 아래에 불이 들어옵니다. B도 �
 
 msgid "Press Run to start."
 msgstr "실행을 누르세요."
+
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "핀을 누르면 퀘스트를 추적하고, 다시 누르면 멈춰요. 최대 %d개가 세계 지도와 낚시 중에 보여요."
 
 #. data/fight_modes.json: slingshot_cast.hint
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
@@ -7507,13 +7514,6 @@ msgstr "재료: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
-
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr "퀘스트를 탭하면 추적하고, 다시 탭하면 그만둬요. 최대 %d개가 월드 맵과 낚시 중에 보여요."
-
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "퀘스트를 탭해 추적하세요: 추적 중인 퀘스트는 월드 맵과 낚시 중에 보여요. 필수인 건 없고, 기한도 없어요."
 
 msgid "Tap a snack to eat it."
 msgstr "간식을 탭하면 먹어요."

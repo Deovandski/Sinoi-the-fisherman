@@ -5664,6 +5664,9 @@ msgstr "Dipilih: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Telur Winga Jeruk"
 
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "Pin misi untuk menjejakinya: yang kamu jejaki muncul di peta dunia dan semasa memancing. Tiada apa di sini wajib, dan tiada apa yang tamat."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Kekunci karang merah jambu dengan pasir di sudut, dari pulau-pulau."
@@ -5776,6 +5779,10 @@ msgstr "Tekan apa-apa: ia menyala di bawah. B juga diuji di sini, jadi tahan unt
 
 msgid "Press Run to start."
 msgstr "Tekan Mula."
+
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "Tekan pin untuk menjejaki misi, dan tekan lagi untuk berhenti. Sehingga %d muncul di peta dunia dan semasa memancing."
 
 #. data/fight_modes.json: slingshot_cast.hint
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
@@ -7507,13 +7514,6 @@ msgstr "Perlu: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "Ketik satu tempat untuk lihat jalan ke sana."
-
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr "Ketik misi untuk menjejakinya, dan sekali lagi untuk berhenti. Sehingga %d dipaparkan pada peta dunia dan semasa memancing."
-
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "Ketik misi untuk menjejakinya: yang kamu jejaki dipaparkan pada peta dunia dan semasa memancing. Tiada yang wajib di sini, dan tiada yang tamat tempoh."
 
 msgid "Tap a snack to eat it."
 msgstr "Ketik snek untuk memakannya."

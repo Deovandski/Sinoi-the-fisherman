@@ -5711,6 +5711,9 @@ msgstr "Choisi : %s"
 msgid "Pickled Winga Eggs"
 msgstr "Œufs de Winga marinés"
 
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "Épingle une quête pour la suivre : celles que tu suis s'affichent sur la carte du monde et pendant que tu pêches. Rien ici n'est obligatoire, et rien n'expire."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Des touches de corail rose avec du sable dans les coins, venues des îles."
@@ -5823,6 +5826,10 @@ msgstr "Appuie sur n'importe quoi : ça s'allume en bas. B est testé ici aussi,
 
 msgid "Press Run to start."
 msgstr "Touche Lancer pour commencer."
+
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "Appuie sur l'épingle pour suivre une quête, et encore pour arrêter. Jusqu'à %d s'affichent sur la carte du monde et pendant que tu pêches."
 
 #. data/fight_modes.json: slingshot_cast.hint
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
@@ -7561,13 +7568,6 @@ msgstr "Il faut : %s"
 
 msgid "Tap a place to see the way there."
 msgstr "Touche un lieu pour voir le chemin."
-
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr "Touche une quête pour la suivre, et encore pour arrêter. Jusqu'à %d apparaissent sur la carte du monde et pendant que tu pêches."
-
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "Touche une quête pour la suivre : celles que tu suis apparaissent sur la carte du monde et pendant que tu pêches. Rien ici n'est obligatoire, et rien n'expire."
 
 msgid "Tap a snack to eat it."
 msgstr "Touche un en-cas pour le manger."

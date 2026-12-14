@@ -5711,6 +5711,9 @@ msgstr "चुना: %s"
 msgid "Pickled Winga Eggs"
 msgstr "विंगा अंडों का अचार"
 
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "खोज ट्रैक करने के लिए उसे पिन करो: जिन्हें तुम ट्रैक करते हो वे विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "गुलाबी मूँगे की कुंजियाँ, कोनों में रेत, द्वीपों से।"
@@ -5823,6 +5826,10 @@ msgstr "कुछ भी दबाएँ: वह नीचे जल उठे�
 
 msgid "Press Run to start."
 msgstr "शुरू करने के लिए चलाएँ दबाएँ।"
+
+#, c-format
+msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "खोज ट्रैक करने के लिए पिन दबाओ, और रोकने के लिए फिर से। %d तक विश्व मानचित्र पर और मछली पकड़ते समय दिखती हैं।"
 
 #. data/fight_modes.json: slingshot_cast.hint
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
@@ -7561,13 +7568,6 @@ msgstr "लगता है: %s"
 
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
-
-#, c-format
-msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
-msgstr "खोज ट्रैक करने के लिए उस पर टैप करो, रोकने के लिए फिर टैप करो। ज़्यादा से ज़्यादा %d विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं।"
-
-msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "खोज ट्रैक करने के लिए उस पर टैप करो: जिन्हें तुम ट्रैक करते हो वे विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
 
 msgid "Tap a snack to eat it."
 msgstr "खाने के लिए किसी नाश्ते पर टैप करो।"

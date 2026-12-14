@@ -136,6 +136,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/out_of_energy.tscn 2>&1 | tee /tmp/ooe.log
           ! grep -q "SCRIPT ERROR" /tmp/ooe.log
           grep -q "OUT OF ENERGY OK" /tmp/ooe.log
+          # The quest pin: it tracks a quest; a tap on the card doesn't (issue #830).
+          ~/godot/godot --headless --path game res://tests/quest_pin.tscn 2>&1 | tee /tmp/pin.log
+          ! grep -q "SCRIPT ERROR" /tmp/pin.log
+          grep -q "QUEST PIN OK" /tmp/pin.log
           # The road's circles: from the lore map, stones on the journey (issue #456).
           ~/godot/godot --headless --path game res://tests/route_stones.tscn 2>&1 | tee /tmp/stones.log
           ! grep -q "SCRIPT ERROR" /tmp/stones.log
