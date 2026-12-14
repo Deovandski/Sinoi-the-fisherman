@@ -73,6 +73,15 @@ func _ready() -> void:
 	row.offset_bottom = 31
 	row.add_theme_constant_override("separation", 2)
 	add_child(row)
+	# Under the top row, however tall a long language makes it.
+	top.resized.connect(func():
+		var under: float = top.position.y + top.size.y + 2.0
+		row.offset_top = maxf(18.0, under)
+		row.offset_bottom = row.offset_top + 13.0)
+	row.resized.connect(func():
+		_scene.scene_top = maxf(TOP, row.position.y + row.size.y + 3.0)
+		_sky.offset_top = _scene.scene_top
+		_scene.queue_redraw())
 	# The weather over the water.
 	var kinds: Array = Weather.kinds()
 	var weather_names := PackedStringArray()
