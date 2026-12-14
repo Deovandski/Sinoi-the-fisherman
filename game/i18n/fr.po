@@ -715,9 +715,6 @@ msgstr "Ajouter %s"
 msgid "Add a quest"
 msgstr "Ajouter une quête"
 
-msgid "Add this goal"
-msgstr "Ajouter cet objectif"
-
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "Adrian"
@@ -4980,9 +4977,6 @@ msgstr "De nouveaux looks, payés en balles. Ils ne prennent pas de place dans l
 msgid "New Name Inn"
 msgstr "New Name Inn"
 
-msgid "New quest"
-msgstr "Nouvelle quête"
-
 msgid "New version ready: tap to update"
 msgstr "Nouvelle version prête : touche pour mettre à jour"
 
@@ -5085,8 +5079,8 @@ msgstr "Pas de poissons Hash ici. La Fost Stone dans l'eau les tient à l'écart
 msgid "No junk in your backpack."
 msgstr "Aucun déchet dans ton sac."
 
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
-msgstr "Pas encore de quête. Le jeu en ajoute au fil des événements, et tu peux ajouter les tiennes."
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
+msgstr "Pas encore de quêtes. Le jeu en ajoute au fil des événements, et tu peux viser un succès."
 
 msgid "No road or sea lane leads there."
 msgstr "Aucune route ni voie maritime n'y mène."
@@ -5700,12 +5694,6 @@ msgstr "Choisi : %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "Œufs de Winga marinés"
-
-msgid "Pin"
-msgstr "Épingler"
-
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr "Épingle celles qui comptent pour toi et ignore le reste. Rien ici n'est obligatoire, et rien ne s'épuise."
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -7558,6 +7546,13 @@ msgstr "Il faut : %s"
 msgid "Tap a place to see the way there."
 msgstr "Touche un lieu pour voir le chemin."
 
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "Touche une quête pour la suivre, et encore pour arrêter. Jusqu'à %d apparaissent sur la carte du monde et pendant que tu pêches."
+
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "Touche une quête pour la suivre : celles que tu suis apparaissent sur la carte du monde et pendant que tu pêches. Rien ici n'est obligatoire, et rien n'expire."
+
 msgid "Tap a snack to eat it."
 msgstr "Touche un en-cas pour le manger."
 
@@ -7839,6 +7834,9 @@ msgstr "La gelée sur sa tête brille violet et bourdonne. Dans l'eau, elle peut
 msgid "The journal as it comes."
 msgstr "Le journal tel quel."
 
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr "Le Journal, comme sur la carte du monde. Sa page Quêtes montre toutes les quêtes possibles, chacune avec son id, sur une copie de la sauvegarde."
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "Le type d'eau où pêcher. Chacun a ses propres poissons."
 
@@ -7928,6 +7926,9 @@ msgstr "La perle sertie dans la bague. Se vend comme une bague à perle, plus ch
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "La perle oscille au-dessus de la bague en bas. Touche pour la sertir quand elle est au-dessus du milieu de la bague."
+
+msgid "The quests you track in the Journal. Tap to open them."
+msgstr "Les quêtes que tu suis dans le Journal. Touche pour les ouvrir."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
@@ -8108,9 +8109,6 @@ msgstr "Un épais brouillard arrive, et le bateau avance au ralenti."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Des choses foncent sur Sinoi. Glisse le doigt à gauche et à droite pour les éviter. Plus longtemps sans choc, mieux c'est."
-
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
-msgstr "Des choses à faire, si tu veux : des quêtes que le jeu ajoute au fil des événements, et les tiennes. Épingle celles qui comptent pour toi et ignore le reste."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8308,6 +8306,19 @@ msgstr "Suis le nœud"
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "Suis le nœud du point vert jusqu'au bout sans déraper. Il tourne et ondule : reste calme."
 
+msgid "Track a quest"
+msgstr "Suivre une quête"
+
+msgid "Tracked"
+msgstr "Suivie"
+
+msgid "Tracked quests"
+msgstr "Quêtes suivies"
+
+#, c-format
+msgid "Tracking %d of %d"
+msgstr "%d suivies sur %d"
+
 msgid "Trade"
 msgstr "Échanger"
 
@@ -8458,9 +8469,6 @@ msgstr "À la belle étoile"
 #, c-format
 msgid "Unlocked %s"
 msgstr "Débloqué : %s"
-
-msgid "Unpin"
-msgstr "Désépingler"
 
 msgid "Up through the ice!"
 msgstr "Remonte par la glace !"
@@ -8664,9 +8672,6 @@ msgstr "Bien reposé"
 
 msgid "What can Forway do for you?"
 msgstr "Que peut faire Forway pour toi ?"
-
-msgid "What do you want to do?"
-msgstr "Que veux-tu faire ?"
 
 msgid "What happened"
 msgstr "Ce qui s’est passé"
@@ -8973,6 +8978,10 @@ msgid "You owe him %s"
 msgstr "Tu lui dois %s"
 
 #, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr "Tu en suis déjà %d : arrête d'en suivre une d'abord."
+
+#, c-format
 msgid "Young %s"
 msgstr "%s jeune"
 
@@ -8984,12 +8993,6 @@ msgstr "Ton sac est vide. Va pêcher et reviens avec quelque chose pour lui."
 
 msgid "Your badge is flagged."
 msgstr "Ton insigne est signalé."
-
-msgid "Your goal"
-msgstr "Ton objectif"
-
-msgid "Your own goal"
-msgstr "Ton propre objectif"
 
 msgid "Your own save is back."
 msgstr "Votre sauvegarde est de retour."

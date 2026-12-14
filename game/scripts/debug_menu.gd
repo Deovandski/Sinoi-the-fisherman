@@ -182,7 +182,14 @@ func _world() -> void:
 	_column.add_child(_go(tr("World map"), "res://scenes/world_map.tscn"))
 	_column.add_child(_go(tr("Inns: where they are"), "res://scenes/inns_test.tscn"))
 	_column.add_child(_go(tr("Backpack test"), "res://scenes/backpack_test.tscn"))
-	_column.add_child(_go(tr("Journal"), "res://scenes/journal.tscn"))
+	# The Journal, as the world map shows it: its icon (#826). Its Quests page
+	# here shows every quest there can be, with their ids.
+	var journal := _go("", "res://scenes/journal.tscn")
+	journal.icon = HudIcons.journal()
+	journal.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	journal.custom_minimum_size.y = 18
+	Explain.attach(journal, tr("Journal"), tr("The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."), HudIcons.journal())
+	_column.add_child(journal)
 
 
 func _art() -> void:

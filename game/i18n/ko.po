@@ -713,9 +713,6 @@ msgstr "%s 추가"
 msgid "Add a quest"
 msgstr "퀘스트 추가"
 
-msgid "Add this goal"
-msgstr "이 목표 추가"
-
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "아드리안"
@@ -4936,9 +4933,6 @@ msgstr "새 모습, 공으로 내요. 배낭 자리를 차지하지 않고, 언�
 msgid "New Name Inn"
 msgstr "뉴 네임 인"
 
-msgid "New quest"
-msgstr "새 퀘스트"
-
 msgid "New version ready: tap to update"
 msgstr "새 버전 준비 완료: 탭해서 업데이트"
 
@@ -5041,8 +5035,8 @@ msgstr "여기엔 해시 물고기가 없어요. 물속의 포스트 스톤이 �
 msgid "No junk in your backpack."
 msgstr "가방에 쓰레기가 없어요."
 
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
-msgstr "아직 퀘스트가 없어요. 일이 생기면 게임이 추가하고, 직접 추가할 수도 있어요."
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
+msgstr "아직 퀘스트가 없어요. 일이 생기면 게임이 추가하고, 업적을 목표로 삼을 수도 있어요."
 
 msgid "No road or sea lane leads there."
 msgstr "그곳으로 가는 길도 뱃길도 없어요."
@@ -5653,12 +5647,6 @@ msgstr "고른 것: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "Winga 알 절임"
-
-msgid "Pin"
-msgstr "고정"
-
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr "관심 있는 건 고정하고 나머지는 무시하세요. 꼭 해야 하는 건 없고, 시간이 다 되는 것도 없어요."
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -7504,6 +7492,13 @@ msgstr "재료: %s"
 msgid "Tap a place to see the way there."
 msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
 
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "퀘스트를 탭하면 추적하고, 다시 탭하면 그만둬요. 최대 %d개가 월드 맵과 낚시 중에 보여요."
+
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "퀘스트를 탭해 추적하세요: 추적 중인 퀘스트는 월드 맵과 낚시 중에 보여요. 필수인 건 없고, 기한도 없어요."
+
 msgid "Tap a snack to eat it."
 msgstr "간식을 탭하면 먹어요."
 
@@ -7785,6 +7780,9 @@ msgstr "머리의 젤리가 보랏빛으로 빛나며 웅웅거려요. 물속에
 msgid "The journal as it comes."
 msgstr "일지, 그대로."
 
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr "월드 맵의 일지와 같아요. 퀘스트 페이지에 가능한 모든 퀘스트가 각각 id와 함께, 저장 사본 위에 보여요."
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "낚시할 물의 종류예요. 저마다 다른 물고기가 있어요."
 
@@ -7874,6 +7872,9 @@ msgstr "반지에 박은 진주. 진주 반지로 팔려서, 따로따로보다 
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "진주가 아래 반지 위에서 흔들려요. 반지 한가운데 위에 오면 탭해서 박아요."
+
+msgid "The quests you track in the Journal. Tap to open them."
+msgstr "일지에서 추적 중인 퀘스트예요. 탭하면 열려요."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
@@ -8053,9 +8054,6 @@ msgstr "짙은 안개가 밀려와 배가 기어가듯 느려져요."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "이것저것 시노이에게 날아와요. 손가락을 왼쪽 오른쪽으로 움직여 피해요. 오래 안 부딪힐수록 좋아요."
-
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
-msgstr "하고 싶으면 할 일: 일이 생기면 게임이 추가하는 퀘스트와 직접 만든 퀘스트. 관심 있는 건 고정하고 나머지는 무시하세요."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8253,6 +8251,19 @@ msgstr "매듭을 따라 그려요"
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "초록 점부터 끝까지 벗어나지 않고 매듭을 따라 그려요. 돌고 꼬불거려요: 차분하게."
 
+msgid "Track a quest"
+msgstr "퀘스트 추적"
+
+msgid "Tracked"
+msgstr "추적 중"
+
+msgid "Tracked quests"
+msgstr "추적 중인 퀘스트"
+
+#, c-format
+msgid "Tracking %d of %d"
+msgstr "%d/%d 추적 중"
+
 msgid "Trade"
 msgstr "교환"
 
@@ -8403,9 +8414,6 @@ msgstr "별빛 아래"
 #, c-format
 msgid "Unlocked %s"
 msgstr "%s 달성"
-
-msgid "Unpin"
-msgstr "고정 해제"
 
 msgid "Up through the ice!"
 msgstr "얼음을 뚫고 위로!"
@@ -8608,9 +8616,6 @@ msgstr "푹 쉼"
 
 msgid "What can Forway do for you?"
 msgstr "포웨이가 무엇을 도와드릴까요?"
-
-msgid "What do you want to do?"
-msgstr "무엇을 하고 싶나요?"
 
 msgid "What happened"
 msgstr "무슨 일이 있었나요"
@@ -8914,6 +8919,10 @@ msgid "You owe him %s"
 msgstr "그에게 갚을 돈 %s"
 
 #, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr "이미 %d개를 추적 중이에요: 먼저 하나를 그만두세요."
+
+#, c-format
 msgid "Young %s"
 msgstr "어린 %s"
 
@@ -8925,12 +8934,6 @@ msgstr "배낭이 비었어요. 낚시하러 가서 뭔가 가져와요."
 
 msgid "Your badge is flagged."
 msgstr "배지에 표시가 붙었어요."
-
-msgid "Your goal"
-msgstr "목표"
-
-msgid "Your own goal"
-msgstr "나만의 목표"
 
 msgid "Your own save is back."
 msgstr "내 저장이 돌아왔어요."

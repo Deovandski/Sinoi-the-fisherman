@@ -787,12 +787,8 @@ msgstr ""
 msgid "Add %s"
 msgstr ""
 
-#: scripts/ui/quests_panel.gd
+#: scripts/ui/quests_list.gd
 msgid "Add a quest"
-msgstr ""
-
-#: scripts/ui/quests_panel.gd
-msgid "Add this goal"
 msgstr ""
 
 #. data/calendar.json: month (a name: written by sound)
@@ -1042,7 +1038,7 @@ msgstr ""
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
 #: scripts/ui/market_menu.gd
-#: scripts/ui/quests_panel.gd
+#: scripts/ui/quests_list.gd
 #: scripts/ui/restaurant_panel.gd
 #: scripts/ui/scientist_panel.gd
 #: scripts/ui/settings_panel.gd
@@ -2610,7 +2606,6 @@ msgstr ""
 #: scripts/backpack/pack_overlay.gd
 #: scripts/barter_screen.gd
 #: scripts/ui/controls_panel.gd
-#: scripts/ui/quests_panel.gd
 msgid "Done"
 msgstr ""
 
@@ -2896,7 +2891,7 @@ msgstr ""
 msgid "Eventful"
 msgstr ""
 
-#: scripts/ui/quests_panel.gd
+#: scripts/ui/quests_list.gd
 msgid "Every achievement is unlocked or already a quest."
 msgstr ""
 
@@ -3143,7 +3138,7 @@ msgstr ""
 msgid "Finger Cake Pack"
 msgstr ""
 
-#: scripts/ui/quests_panel.gd
+#: scripts/ui/quests_list.gd
 msgid "Finished"
 msgstr ""
 
@@ -5780,10 +5775,6 @@ msgstr ""
 msgid "New Name Inn"
 msgstr ""
 
-#: scripts/ui/quests_panel.gd
-msgid "New quest"
-msgstr ""
-
 #: scripts/main.gd
 msgid "New version ready: tap to update"
 msgstr ""
@@ -5909,8 +5900,8 @@ msgstr ""
 msgid "No junk in your backpack."
 msgstr ""
 
-#: scripts/ui/quests_panel.gd
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
+#: scripts/ui/quests_list.gd
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr ""
 
 #: scripts/world_map.gd
@@ -6649,14 +6640,6 @@ msgstr ""
 msgid "Pickled Winga Eggs"
 msgstr ""
 
-#: scripts/ui/quests_panel.gd
-msgid "Pin"
-msgstr ""
-
-#: scripts/ui/quests_panel.gd
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr ""
-
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr ""
@@ -6859,7 +6842,7 @@ msgid "Quality bobber"
 msgstr ""
 
 #: scripts/journal_screen.gd
-#: scripts/ui/quests_panel.gd
+#: scripts/ui/quest_tracker.gd
 msgid "Quests"
 msgstr ""
 
@@ -7045,7 +7028,7 @@ msgstr ""
 msgid "Reload"
 msgstr ""
 
-#: scripts/ui/quests_panel.gd
+#: scripts/ui/quests_list.gd
 msgid "Remove"
 msgstr ""
 
@@ -8832,6 +8815,15 @@ msgstr ""
 msgid "Tap a place to see the way there."
 msgstr ""
 
+#: scripts/ui/quests_list.gd
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr ""
+
+#: scripts/ui/quests_list.gd
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr ""
+
 #: scripts/trip_screen.gd
 msgid "Tap a snack to eat it."
 msgstr ""
@@ -9152,6 +9144,10 @@ msgstr ""
 msgid "The journal as it comes."
 msgstr ""
 
+#: scripts/debug_menu.gd
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr ""
@@ -9259,6 +9255,10 @@ msgstr ""
 
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
+msgstr ""
+
+#: scripts/ui/quest_tracker.gd
+msgid "The quests you track in the Journal. Tap to open them."
 msgstr ""
 
 #. data/land_games.json: into_the_school.hint (how to play it)
@@ -9464,10 +9464,6 @@ msgstr ""
 
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
 msgstr ""
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
@@ -9701,7 +9697,7 @@ msgstr ""
 msgid "Toss it"
 msgstr ""
 
-#: scripts/ui/quests_panel.gd
+#: scripts/ui/quests_list.gd
 msgid "Toward an achievement"
 msgstr ""
 
@@ -9711,6 +9707,23 @@ msgstr ""
 
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr ""
+
+#: scripts/ui/quests_list.gd
+msgid "Track a quest"
+msgstr ""
+
+#: scripts/ui/quests_list.gd
+msgid "Tracked"
+msgstr ""
+
+#: scripts/ui/quest_tracker.gd
+msgid "Tracked quests"
+msgstr ""
+
+#: scripts/ui/quests_list.gd
+#, c-format
+msgid "Tracking %d of %d"
 msgstr ""
 
 #: scripts/barter_screen.gd
@@ -9887,10 +9900,6 @@ msgstr ""
 #: scripts/achievements_screen.gd
 #, c-format
 msgid "Unlocked %s"
-msgstr ""
-
-#: scripts/ui/quests_panel.gd
-msgid "Unpin"
 msgstr ""
 
 #: scripts/fight/modes/ice_jig.gd
@@ -10115,10 +10124,6 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 msgid "What can Forway do for you?"
-msgstr ""
-
-#: scripts/ui/quests_panel.gd
-msgid "What do you want to do?"
 msgstr ""
 
 #: scripts/ui/report_panel.gd
@@ -10480,6 +10485,11 @@ msgstr ""
 msgid "You owe him %s"
 msgstr ""
 
+#: scripts/ui/quests_list.gd
+#, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr ""
+
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Young %s"
@@ -10496,14 +10506,6 @@ msgstr ""
 #: scripts/embassy_screen.gd
 #: scripts/ui/forway_card.gd
 msgid "Your badge is flagged."
-msgstr ""
-
-#: scripts/map/quests.gd
-msgid "Your goal"
-msgstr ""
-
-#: scripts/ui/quests_panel.gd
-msgid "Your own goal"
 msgstr ""
 
 #: scripts/debug_menu.gd

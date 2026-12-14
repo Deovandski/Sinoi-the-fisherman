@@ -723,9 +723,6 @@ msgstr "أضف %s"
 msgid "Add a quest"
 msgstr "أضف مهمة"
 
-msgid "Add this goal"
-msgstr "أضف هذا الهدف"
-
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "أدريان"
@@ -5156,9 +5153,6 @@ msgstr "مظاهر جديدة، تُدفع بالكرات. لا تشغل مكا�
 msgid "New Name Inn"
 msgstr "نُزُل نيو نيم"
 
-msgid "New quest"
-msgstr "مهمة جديدة"
-
 msgid "New version ready: tap to update"
 msgstr "نسخة جديدة جاهزة: المس للتحديث"
 
@@ -5261,8 +5255,8 @@ msgstr "لا توجد أسماك هاش هنا. حجر فوست في الماء 
 msgid "No junk in your backpack."
 msgstr "لا خردة في حقيبتك."
 
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
-msgstr "لا مهام بعد. تضيف اللعبة بعضها مع ما يحدث، ويمكنك إضافة مهامك."
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
+msgstr "لا مهام بعد. تضيف اللعبة بعضها مع ما يحدث، ويمكنك أن تستهدف إنجازًا."
 
 msgid "No road or sea lane leads there."
 msgstr "لا طريق ولا ممر بحري يؤدي إلى هناك."
@@ -5888,12 +5882,6 @@ msgstr "المختار: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "بيض وينغا مخلّل"
-
-msgid "Pin"
-msgstr "ثبّت"
-
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr "ثبّت ما يهمك وتجاهل الباقي. لا شيء هنا إلزامي، ولا شيء ينتهي."
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -7774,6 +7762,13 @@ msgstr "يحتاج: %s"
 msgid "Tap a place to see the way there."
 msgstr "المس مكانًا لترى الطريق إليه."
 
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "انقر على مهمة لتتبّعها، ومرة أخرى للتوقف. يظهر حتى %d منها على خريطة العالم وأثناء الصيد."
+
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "انقر على مهمة لتتبّعها: المهام التي تتبّعها تظهر على خريطة العالم وأثناء الصيد. لا شيء هنا إلزامي، ولا شيء ينتهي."
+
 msgid "Tap a snack to eat it."
 msgstr "انقر على وجبة خفيفة لتأكلها."
 
@@ -8055,6 +8050,9 @@ msgstr "الهلام على رأسها يتوهّج بنفسجيًا ويطنّ.
 msgid "The journal as it comes."
 msgstr "اليوميات كما هي."
 
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr "اليوميات، كما على خريطة العالم. صفحة المهام فيها تُظهر كل مهمة ممكنة، كلٌّ بمعرّفها، على نسخة من الحفظ."
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "نوع الماء الذي تصطاد فيه. لكل نوع سمكه."
 
@@ -8144,6 +8142,9 @@ msgstr "اللؤلؤة مرصّعة في الخاتم. يُباع كخاتم ل�
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "تتأرجح اللؤلؤة فوق الخاتم في الأسفل. انقر لترصيعها حين تكون فوق وسط الخاتم."
+
+msgid "The quests you track in the Journal. Tap to open them."
+msgstr "المهام التي تتبّعها في اليوميات. انقر لفتحها."
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
@@ -8328,9 +8329,6 @@ msgstr "يزحف ضباب كثيف، ويبطئ القارب حتى يكاد ي�
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "أشياء تأتي نحو سينوي. حرّك إصبعك يمينًا ويسارًا لتتفاداها. كلما طال الوقت بلا اصطدام كان أفضل."
-
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
-msgstr "أشياء تفعلها إن شئت: مهام تضيفها اللعبة مع ما يحدث، ومهامك أنت. ثبّت ما يهمك وتجاهل الباقي."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8528,6 +8526,19 @@ msgstr "تتبّع العقدة"
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "تتبّع العقدة من النقطة الخضراء حتى النهاية دون أن تنزلق. إنها تدور وتتلوّى: على مهلك."
 
+msgid "Track a quest"
+msgstr "تتبّع مهمة"
+
+msgid "Tracked"
+msgstr "متتبَّعة"
+
+msgid "Tracked quests"
+msgstr "المهام المتتبَّعة"
+
+#, c-format
+msgid "Tracking %d of %d"
+msgstr "تتبّع %d من %d"
+
 msgid "Trade"
 msgstr "قايِض"
 
@@ -8678,9 +8689,6 @@ msgstr "تحت النجوم"
 #, c-format
 msgid "Unlocked %s"
 msgstr "تم فتح %s"
-
-msgid "Unpin"
-msgstr "ألغِ التثبيت"
 
 msgid "Up through the ice!"
 msgstr "إلى الأعلى عبر الجليد!"
@@ -8888,9 +8896,6 @@ msgstr "مرتاح تمامًا"
 
 msgid "What can Forway do for you?"
 msgstr "بماذا تخدمك فورواي؟"
-
-msgid "What do you want to do?"
-msgstr "ماذا تريد أن تفعل؟"
 
 msgid "What happened"
 msgstr "ماذا حدث"
@@ -9209,6 +9214,10 @@ msgid "You owe him %s"
 msgstr "عليك له %s"
 
 #, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr "أنت تتبّع %d بالفعل: أوقف واحدة أولًا."
+
+#, c-format
 msgid "Young %s"
 msgstr "%s صغير"
 
@@ -9220,12 +9229,6 @@ msgstr "حقيبتك فارغة. اذهب للصيد وعُد بشيء له."
 
 msgid "Your badge is flagged."
 msgstr "شارتك موسومة."
-
-msgid "Your goal"
-msgstr "هدفك"
-
-msgid "Your own goal"
-msgstr "هدفك الخاص"
 
 msgid "Your own save is back."
 msgstr "عاد حفظك."

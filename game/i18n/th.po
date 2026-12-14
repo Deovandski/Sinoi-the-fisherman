@@ -713,9 +713,6 @@ msgstr "เพิ่ม%s"
 msgid "Add a quest"
 msgstr "เพิ่มภารกิจ"
 
-msgid "Add this goal"
-msgstr "เพิ่มเป้าหมายนี้"
-
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "เอเดรียน"
@@ -4936,9 +4933,6 @@ msgstr "หน้าตาใหม่ จ่ายด้วยลูกบอ�
 msgid "New Name Inn"
 msgstr "โรงเตี๊ยมนิวเนม"
 
-msgid "New quest"
-msgstr "ภารกิจใหม่"
-
 msgid "New version ready: tap to update"
 msgstr "มีเวอร์ชันใหม่: แตะเพื่ออัปเดต"
 
@@ -5041,8 +5035,8 @@ msgstr "ที่นี่ไม่มีปลาแฮช หินฟอส�
 msgid "No junk in your backpack."
 msgstr "ไม่มีขยะในเป้"
 
-msgid "No quests yet. The game adds some as things happen, and you can add your own."
-msgstr "ยังไม่มีภารกิจ เกมจะเพิ่มให้เมื่อมีเรื่องเกิดขึ้น และคุณเพิ่มเองได้ด้วย"
+msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
+msgstr "ยังไม่มีภารกิจ เกมจะเพิ่มให้เมื่อมีเรื่องเกิดขึ้น และคุณเล็งความสำเร็จได้"
 
 msgid "No road or sea lane leads there."
 msgstr "ไม่มีถนนหรือเส้นทางเรือไปที่นั่น"
@@ -5653,12 +5647,6 @@ msgstr "เลือกแล้ว: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "ไข่วิงกาดอง"
-
-msgid "Pin"
-msgstr "ปักหมุด"
-
-msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
-msgstr "ปักหมุดอันที่สนใจ แล้วไม่ต้องสนอันอื่น ไม่มีอะไรที่ต้องทำ และไม่มีอะไรหมดเวลา"
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -7504,6 +7492,13 @@ msgstr "ใช้: %s"
 msgid "Tap a place to see the way there."
 msgstr "แตะสถานที่เพื่อดูเส้นทางไปที่นั่น"
 
+#, c-format
+msgid "Tap a quest to track it, and again to stop. Up to %d show on the world map and while you fish."
+msgstr "แตะภารกิจเพื่อติดตาม แตะอีกครั้งเพื่อเลิก แสดงได้สูงสุด %d รายการบนแผนที่โลกและตอนตกปลา"
+
+msgid "Tap a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgstr "แตะภารกิจเพื่อติดตาม: ภารกิจที่ติดตามจะแสดงบนแผนที่โลกและตอนตกปลา ไม่มีอะไรบังคับ และไม่มีอะไรหมดอายุ"
+
 msgid "Tap a snack to eat it."
 msgstr "แตะของว่างเพื่อกิน"
 
@@ -7785,6 +7780,9 @@ msgstr "วุ้นบนหัวของมันเรืองแสงส
 msgid "The journal as it comes."
 msgstr "บันทึกแบบเดิม"
 
+msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
+msgstr "สมุดบันทึก แบบเดียวกับบนแผนที่โลก หน้าภารกิจแสดงทุกภารกิจที่เป็นไปได้ พร้อม id แต่ละอัน บนสำเนาของเซฟ"
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "ประเภทของน้ำที่จะตกปลา แต่ละแบบมีปลาของตัวเอง"
 
@@ -7874,6 +7872,9 @@ msgstr "ไข่มุกฝังในแหวน ขายได้เห�
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "ไข่มุกแกว่งอยู่เหนือแหวนข้างล่าง แตะเพื่อฝังเมื่อมันอยู่เหนือกลางแหวน"
+
+msgid "The quests you track in the Journal. Tap to open them."
+msgstr "ภารกิจที่คุณติดตามในสมุดบันทึก แตะเพื่อเปิด"
 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
@@ -8053,9 +8054,6 @@ msgstr "หมอกหนาลอยเข้ามา และเรือ�
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "มีของพุ่งเข้าหาซีนอย เลื่อนนิ้วซ้ายขวาเพื่อหลบ ยิ่งนานโดยไม่ชนยิ่งดี"
-
-msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
-msgstr "สิ่งที่ทำได้ถ้าอยาก: ภารกิจที่เกมเพิ่มเมื่อมีเรื่องเกิดขึ้น และภารกิจของคุณเอง ปักหมุดอันที่สนใจ แล้วไม่ต้องสนอันอื่น"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8253,6 +8251,19 @@ msgstr "ลากตามปม"
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "ลากตามปมจากจุดสีเขียวไปจนสุดโดยไม่หลุด มันหมุนและบิดไปมา: ค่อย ๆ ทำ"
 
+msgid "Track a quest"
+msgstr "ติดตามภารกิจ"
+
+msgid "Tracked"
+msgstr "กำลังติดตาม"
+
+msgid "Tracked quests"
+msgstr "ภารกิจที่ติดตาม"
+
+#, c-format
+msgid "Tracking %d of %d"
+msgstr "ติดตาม %d จาก %d"
+
 msgid "Trade"
 msgstr "แลก"
 
@@ -8403,9 +8414,6 @@ msgstr "ใต้แสงดาว"
 #, c-format
 msgid "Unlocked %s"
 msgstr "ปลดล็อก %s"
-
-msgid "Unpin"
-msgstr "เลิกปักหมุด"
 
 msgid "Up through the ice!"
 msgstr "ขึ้นทะลุน้ำแข็ง!"
@@ -8608,9 +8616,6 @@ msgstr "พักผ่อนเต็มที่"
 
 msgid "What can Forway do for you?"
 msgstr "ฟอร์เวย์ช่วยอะไรได้บ้าง"
-
-msgid "What do you want to do?"
-msgstr "คุณอยากทำอะไร?"
 
 msgid "What happened"
 msgstr "เกิดอะไรขึ้น"
@@ -8914,6 +8919,10 @@ msgid "You owe him %s"
 msgstr "คุณติดหนี้เขา %s"
 
 #, c-format
+msgid "You're tracking %d already: stop one first."
+msgstr "คุณติดตาม %d อยู่แล้ว: เลิกติดตามสักอันก่อน"
+
+#, c-format
 msgid "Young %s"
 msgstr "%s วัยเยาว์"
 
@@ -8925,12 +8934,6 @@ msgstr "เป้ของคุณว่าง ไปตกปลาแล้�
 
 msgid "Your badge is flagged."
 msgstr "ตราของคุณถูกขึ้นบัญชี"
-
-msgid "Your goal"
-msgstr "เป้าหมายของคุณ"
-
-msgid "Your own goal"
-msgstr "เป้าหมายของคุณเอง"
 
 msgid "Your own save is back."
 msgstr "เซฟของคุณกลับมาแล้ว"

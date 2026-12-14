@@ -101,6 +101,11 @@ func _made_up_save(sm: Node, code: String) -> void:
 	save.play.crafted = {"bait": 2, "gel": true}
 	# The True Sanbi King met (issue #690): his Journal page and the blessing on Sinoi's screen.
 	save["true_king"] = {"met_day": 9, "met_at": "2026-12-03T10:00:00"}
+	# Five tracked quests (issue #826): the tracker on the map and the trip screen.
+	save.play.quests = {"list": [], "next": 1}
+	Quests.add_contract(save, 1250, int(save.play.get("day", 1)) + 3)
+	for ach in Quests.achievements_open(save).slice(0, 4):
+		Quests.add_achievement(save, str(ach.id))
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
 
 
@@ -183,27 +188,29 @@ func _popups(code: String, name: String, screen: Node) -> void:
 		"journal":
 			# The Merchants page: its map and hint chips (issue #462).
 			if screen.has_method("_fill_merchants"):
-				screen.set("_page", 1)
+				screen.set("_page", 2)
 				screen.call("_fill")
 				await _frames()
 				_check(code, "journal › Merchants", screen)
-			# The Quests list and its builder (issue #723): one of each kind, the
-			# longest words a contract says, and a finished one.
+			# The Quests page and its builder (issues #723, #826): one of each
+			# kind, the longest words a contract says, and a finished one.
 			var keep_quests: Variant = (save.play.get("quests", {}) as Dictionary).duplicate(true)
 			save.play.quests = {"list": [], "next": 1}
 			var kept := Quests.add_contract(save, 1250, int(save.play.get("day", 1)) + 3)
 			Quests.find(save, kept).back = 3750
 			Quests.add_contract(save, 40, int(save.play.get("day", 1)) + 5)
 			Quests.add_achievement(save, "trophy_wall")
-			Quests.add_goal(save, "Catch every fish in the Sanbi Bay before the year ends, at night, with the old rod")
 			var lost := Quests.add_contract(save, 25, 1)
 			Quests.contract_due(save, lost, false, 0)
-			var quests := OverlayPanel.open(QuestsPanel.new(), screen)
-			await _popup(code, "journal › Quests", quests)
-			quests = OverlayPanel.open(QuestsPanel.new(), screen)
-			quests.set("_building", true)
-			quests.call("_fill")
-			await _popup(code, "journal › Quests › New quest", quests)
+			screen.set("_page", 0)
+			screen.call("_fill")
+			await _frames()
+			_check(code, "journal › Quests", screen)
+			for page in screen.find_children("*", "QuestsList", true, false):
+				page.set("_building", true)
+				page.call("_fill")
+			await _frames()
+			_check(code, "journal › Quests › Toward an achievement", screen)
 			save.play.quests = keep_quests
 		"true_king":
 			# Every line of the encounter (issue #690): the longest are the King's.
