@@ -1,0 +1,5 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-13 | A focus frame on anything a controller can focus that isn't a button (the route line, the chips) | Deovandski | Built | The route line took focus with nothing to show for it, so a player couldn't see where they were. | [15 › The travel reel](../15-controller-prompts.md#the-travel-reel-and-a-frame-on-everything-focused-816) |
+| 2026-12-13 | A on another place focuses the travel reel; d-pad and L1/R1 turn it, A shows on the card and the Travel button, and A travels | Deovandski | Built | Picking how he travels is the panel's main job, so a controller should land there and travel in as few presses as touch. | [15 › The travel reel](../15-controller-prompts.md#the-travel-reel-and-a-frame-on-everything-focused-816) |
+| 2026-12-13 | "LB/LT" read as the two shoulders (LB and RB) | Claude | Built, to confirm | The left trigger is a finger in the fight box, and the carousel needs one button per direction *(inferred)*. | [15 › The travel reel](../15-controller-prompts.md#the-travel-reel-and-a-frame-on-everything-focused-816) |

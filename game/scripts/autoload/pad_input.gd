@@ -156,6 +156,9 @@ func _input(event: InputEvent) -> void:
 		var owner := _focus_owner()
 		if owner != null and owner.has_meta(HANDLES):
 			return   # it reads A itself (the backpack, issue #579)
+		if owner != null and owner.has_method("pad_accept") and owner.pad_accept():
+			get_viewport().set_input_as_handled()   # it chose (the reel's card in view, #816)
+			return
 		if owner != null and not (owner is BaseButton) and not (owner is Range):
 			# A on a control made for a tap (a calendar day, the reel): tap it.
 			click(owner.get_global_rect().get_center())

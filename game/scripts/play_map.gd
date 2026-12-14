@@ -61,6 +61,8 @@ var _trip_shown := {}            # the trip in the open pop-up
 var _road_box: VBoxContainer   # the road's notice row (issue #305)
 var _way_note: Label
 var _go_box: VBoxContainer
+var _reel: ReelPicker        # how he travels, on another place's pop-up (#816)
+var _go_badge: TextureRect   # A on the Travel button while the reel has a controller's focus
 var _kind := 0
 var _zone_row: Control
 var _go: Button
@@ -577,6 +579,7 @@ func _build_popup() -> void:
 	_refresh_map_fish()
 	_zone_row = null
 	_go = null
+	_reel = null
 	# Out at once (as in _refresh_way): the old place's rows left for a frame
 	# made the pop-up pick its side with twice the content.
 	for child in _box.get_children():
@@ -1184,6 +1187,13 @@ func _build_away(place: Dictionary) -> void:
 	_box.add_child(_divider(tr("Travel here")))
 	var reel := ReelPicker.new()
 	reel.card_height = 60
+	# A controller (issue #816; Deovandski): left and right or L1 and R1 turn
+	# it, and A on it travels, with A on the card and on the Travel button.
+	reel.shoulders = true
+	reel.chosen.connect(func(_i: int): _press_go())
+	reel.focus_entered.connect(_show_go_badge)
+	reel.focus_exited.connect(_show_go_badge)
+	_reel = reel
 	reel.custom_minimum_size = Vector2(INNER_W, 0)
 	var cards := []
 	for w in ways:
@@ -1238,6 +1248,12 @@ func _refresh_way() -> void:
 		go.disabled = true
 	_go_box.add_child(go)
 	Explain.attach(go, func() -> Dictionary: return Explainers.travel())
+	_go_badge = TextureRect.new()
+	_go_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_go_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	go.add_child(_go_badge)
+	go.resized.connect(_show_go_badge)
+	_show_go_badge()
 	_popup.reset_size()
 	_place_popup.call_deferred()
 
@@ -1268,6 +1284,33 @@ func _way_card(id: String, trip: Dictionary) -> Control:
 	perks.add_theme_font_size_override("font_size", 6)
 	box.add_child(perks)
 	return box
+
+
+## A on the travel reel (issue #816): the Travel button, if he can pay.
+func _press_go() -> void:
+	if _go_box == null:
+		return
+	for c in _go_box.get_children():
+		if c is Button and not (c as Button).disabled and not c.is_queued_for_deletion():
+			(c as Button).pressed.emit()
+			return
+
+
+## A on the Travel button's top end corner while the reel has a controller's
+## focus, since A there travels (issue #816).
+func _show_go_badge() -> void:
+	if _go_badge == null or not is_instance_valid(_go_badge):
+		return
+	var pad := get_node_or_null("/root/PadInput")
+	var go := _go_badge.get_parent() as Button
+	var on: bool = pad != null and pad.uses_buttons() and _reel != null and is_instance_valid(_reel) and _reel.has_focus() and go != null and not go.disabled
+	_go_badge.visible = on
+	if on:
+		_go_badge.texture = ButtonGlyph.for_action("ui_accept")
+		var w := _go_badge.texture.get_size()
+		_go_badge.size = w
+		# The reading end's corner, as Prompts puts A by a control.
+		_go_badge.position = Vector2(-1.0 if go.is_layout_rtl() else go.size.x - w.x + 1.0, -1.0)
 
 
 func _travel() -> void:
@@ -1431,6 +1474,10 @@ func prompts() -> Array:
 		return []
 	var fish := [["ui_fish", tr("Today's fish")]] if _map.fish_rows.has(_fish_place()) else []
 	if _tab == "place":
+		if _reel != null and is_instance_valid(_reel) and _reel.is_visible_in_tree():
+			# Another place's panel (issue #816): L1 and R1 turn the travel reel.
+			var travel := _reel.has_focus()
+			return [["tabs", tr("How he travels")], ["move", tr("Move")], ["ui_accept", tr("Travel") if travel else tr("Select")]] + fish + [["ui_cancel", tr("Map")]]
 		return [["tabs", tr("Map")], ["move", tr("Move")], ["ui_accept", tr("Select")]] + fish + [["ui_cancel", tr("Map")]]
 	var out := []
 	if docked() or _popup.visible:
@@ -1513,6 +1560,8 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+		if _tab == "place" and _reel != null and is_instance_valid(_reel) and _reel.is_visible_in_tree():
+			return   # on a place's panel, L1 and R1 turn the travel reel (#816); B goes back to the map
 		set_tab("place" if _tab == "world" else "world")
 		get_viewport().set_input_as_handled()
 		return
@@ -1546,7 +1595,8 @@ func set_tab(tab: String) -> void:
 			_on_picked(_map.here)
 		var pad := get_node_or_null("/root/PadInput")
 		if pad != null:
-			var first: Control = pad._first_focusable(_popup)
+			# Another place: straight onto how he travels there (issue #816).
+			var first: Control = _reel if _reel != null and is_instance_valid(_reel) and _reel.is_visible_in_tree() else pad._first_focusable(_popup)
 			if first != null:
 				pad._allow_focus(_popup, true)
 				first.grab_focus()
