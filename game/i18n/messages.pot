@@ -577,8 +577,8 @@ msgstr ""
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr ""
 
-#: scripts/embassy_screen.gd
-msgid "A stranger kept his blood contract: Forway holds what he paid back."
+#: scripts/map/quests.gd
+msgid "A stranger's blood contract"
 msgstr ""
 
 #. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
@@ -776,6 +776,14 @@ msgstr ""
 #: scripts/backpack_test.gd
 #, c-format
 msgid "Add %s"
+msgstr ""
+
+#: scripts/ui/quests_panel.gd
+msgid "Add a quest"
+msgstr ""
+
+#: scripts/ui/quests_panel.gd
+msgid "Add this goal"
 msgstr ""
 
 #. data/calendar.json: month (a name: written by sound)
@@ -1025,6 +1033,7 @@ msgstr ""
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
 #: scripts/ui/market_menu.gd
+#: scripts/ui/quests_panel.gd
 #: scripts/ui/restaurant_panel.gd
 #: scripts/ui/scientist_panel.gd
 #: scripts/ui/settings_panel.gd
@@ -1833,7 +1842,7 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 #, c-format
-msgid "Collect it: %s"
+msgid "Collect what a stranger paid back: %s"
 msgstr ""
 
 #: scripts/embassy_screen.gd
@@ -2567,6 +2576,7 @@ msgstr ""
 #: scripts/backpack/pack_overlay.gd
 #: scripts/barter_screen.gd
 #: scripts/ui/controls_panel.gd
+#: scripts/ui/quests_panel.gd
 msgid "Done"
 msgstr ""
 
@@ -2847,6 +2857,10 @@ msgstr ""
 msgid "Eventful"
 msgstr ""
 
+#: scripts/ui/quests_panel.gd
+msgid "Every achievement is unlocked or already a quest."
+msgstr ""
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr ""
@@ -3084,6 +3098,10 @@ msgstr ""
 
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
+msgstr ""
+
+#: scripts/ui/quests_panel.gd
+msgid "Finished"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -4226,6 +4244,21 @@ msgstr[1] ""
 msgid "He hasn't met this loan shark."
 msgstr ""
 
+#: scripts/map/quests.gd
+#, c-format
+msgid "He kept his word, and you collected %s."
+msgstr ""
+
+#: scripts/map/quests.gd
+#, c-format
+msgid "He kept his word: collect %s at any Forway embassy."
+msgstr ""
+
+#: scripts/map/quests.gd
+#, c-format
+msgid "He never came back. The %s you lent are gone."
+msgstr ""
+
 #: scripts/map/loans.gd
 msgid "He owes this one nothing."
 msgstr ""
@@ -4994,11 +5027,6 @@ msgstr ""
 msgid "Lent %s on a blood contract."
 msgstr ""
 
-#: scripts/embassy_screen.gd
-#, c-format
-msgid "Lent %s to a stranger. Due back %s."
-msgstr ""
-
 #: scripts/play_map.gd
 msgid "Less trouble. An escort."
 msgstr ""
@@ -5661,6 +5689,10 @@ msgstr ""
 msgid "New Name Inn"
 msgstr ""
 
+#: scripts/ui/quests_panel.gd
+msgid "New quest"
+msgstr ""
+
 #: scripts/main.gd
 msgid "New version ready: tap to update"
 msgstr ""
@@ -5784,6 +5816,10 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 msgid "No junk in your backpack."
+msgstr ""
+
+#: scripts/ui/quests_panel.gd
+msgid "No quests yet. The game adds some as things happen, and you can add your own."
 msgstr ""
 
 #: scripts/world_map.gd
@@ -6522,6 +6558,14 @@ msgstr ""
 msgid "Pickled Winga Eggs"
 msgstr ""
 
+#: scripts/ui/quests_panel.gd
+msgid "Pin"
+msgstr ""
+
+#: scripts/ui/quests_panel.gd
+msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr ""
@@ -6723,6 +6767,11 @@ msgstr ""
 msgid "Quality bobber"
 msgstr ""
 
+#: scripts/journal_screen.gd
+#: scripts/ui/quests_panel.gd
+msgid "Quests"
+msgstr ""
+
 #. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
 msgid "Quick Cake"
 msgstr ""
@@ -6903,6 +6952,10 @@ msgstr ""
 
 #: scripts/autoload/lifecycle.gd
 msgid "Reload"
+msgstr ""
+
+#: scripts/ui/quests_panel.gd
+msgid "Remove"
 msgstr ""
 
 #: scripts/ui/report_panel.gd
@@ -9143,11 +9196,6 @@ msgstr ""
 msgid "The Stamped Form Inn"
 msgstr ""
 
-#: scripts/embassy_screen.gd
-#, c-format
-msgid "The stranger who borrowed %s never came back."
-msgstr ""
-
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
 msgstr ""
@@ -9295,6 +9343,10 @@ msgstr ""
 
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
 msgstr ""
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
@@ -9524,6 +9576,10 @@ msgstr ""
 msgid "Toss it"
 msgstr ""
 
+#: scripts/ui/quests_panel.gd
+msgid "Toward an achievement"
+msgstr ""
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "Trace the knot"
 msgstr ""
@@ -9705,6 +9761,10 @@ msgstr ""
 #: scripts/achievements_screen.gd
 #, c-format
 msgid "Unlocked %s"
+msgstr ""
+
+#: scripts/ui/quests_panel.gd
+msgid "Unpin"
 msgstr ""
 
 #: scripts/fight/modes/ice_jig.gd
@@ -9929,6 +9989,10 @@ msgstr ""
 
 #: scripts/embassy_screen.gd
 msgid "What can Forway do for you?"
+msgstr ""
+
+#: scripts/ui/quests_panel.gd
+msgid "What do you want to do?"
 msgstr ""
 
 #: scripts/ui/report_panel.gd
@@ -10271,6 +10335,11 @@ msgid_plural "You kept him fishing for %d days."
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/map/quests.gd
+#, c-format
+msgid "You lent %s to a stranger on a blood contract. Due back %s."
+msgstr ""
+
 #: scripts/good_ending.gd
 msgid "You made it to 1025 A.G.!"
 msgstr ""
@@ -10301,6 +10370,14 @@ msgstr ""
 #: scripts/embassy_screen.gd
 #: scripts/ui/forway_card.gd
 msgid "Your badge is flagged."
+msgstr ""
+
+#: scripts/map/quests.gd
+msgid "Your goal"
+msgstr ""
+
+#: scripts/ui/quests_panel.gd
+msgid "Your own goal"
 msgstr ""
 
 #: scripts/debug_menu.gd

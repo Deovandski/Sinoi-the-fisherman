@@ -523,8 +523,8 @@ msgstr "คอกม้า: เอกัวราคาปกติ เลี้
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "คลื่นพายุ กดค้างช่องล่างตอนลงคลื่นเพื่อดำลง ปล่อยเพื่อพุ่งออกจากยอดคลื่น กดค้างช่องบนเพื่อเร่งความเร็ว ลงจอดบนทางลาดลงอีกฝั่ง"
 
-msgid "A stranger kept his blood contract: Forway holds what he paid back."
-msgstr "คนแปลกหน้ารักษาสัญญาเลือด ฟอร์เวย์เก็บเงินที่เขาคืนไว้ให้"
+msgid "A stranger's blood contract"
+msgstr "สัญญาเลือดของคนแปลกหน้า"
 
 #. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
 msgid "A stranger's offer"
@@ -702,6 +702,12 @@ msgstr "กำลังพัฒนา %s"
 #, c-format
 msgid "Add %s"
 msgstr "เพิ่ม%s"
+
+msgid "Add a quest"
+msgstr "เพิ่มภารกิจ"
+
+msgid "Add this goal"
+msgstr "เพิ่มเป้าหมายนี้"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
@@ -1605,8 +1611,8 @@ msgid "Cold Hands"
 msgstr "มือเย็นเฉียบ"
 
 #, c-format
-msgid "Collect it: %s"
-msgstr "รับ: %s"
+msgid "Collect what a stranger paid back: %s"
+msgstr "รับเงินที่คนแปลกหน้าคืนมา: %s"
 
 #, c-format
 msgid "Collect what's ready: %s"
@@ -2423,6 +2429,9 @@ msgstr "พลัง: %d%%"
 msgid "Eventful"
 msgstr "เหตุการณ์มากมาย"
 
+msgid "Every achievement is unlocked or already a quest."
+msgstr "ความสำเร็จทุกอย่างปลดล็อกแล้วหรือเป็นภารกิจอยู่แล้ว"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "ปลาทุกตัวมีค่าเพิ่ม 20%"
@@ -2626,6 +2635,9 @@ msgstr "ฟิงเกอร์เค้ก"
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "ห่อฟิงเกอร์เค้ก"
+
+msgid "Finished"
+msgstr "เสร็จแล้ว"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3632,6 +3644,18 @@ msgstr[0] "เขามีสตีนพออีก %d วัน"
 msgid "He hasn't met this loan shark."
 msgstr "เขายังไม่เคยเจอเจ้าหนี้คนนี้"
 
+#, c-format
+msgid "He kept his word, and you collected %s."
+msgstr "เขารักษาคำพูด และคุณรับ %s ไปแล้ว"
+
+#, c-format
+msgid "He kept his word: collect %s at any Forway embassy."
+msgstr "เขารักษาคำพูด: รับ %s ได้ที่สถานทูตฟอร์เวย์แห่งไหนก็ได้"
+
+#, c-format
+msgid "He never came back. The %s you lent are gone."
+msgstr "เขาไม่กลับมาอีกเลย %s ที่ให้ยืมไปหายไปแล้ว"
+
 msgid "He owes this one nothing."
 msgstr "เขาไม่ได้ติดหนี้คนนี้"
 
@@ -4282,10 +4306,6 @@ msgstr "ให้ยืมสักหน่อย"
 msgid "Lent %s on a blood contract."
 msgstr "ให้ยืม %s ด้วยสัญญาเลือด"
 
-#, c-format
-msgid "Lent %s to a stranger. Due back %s."
-msgstr "ให้คนแปลกหน้ายืม %s คืนวันที่ %s"
-
 msgid "Less trouble. An escort."
 msgstr "ปัญหาน้อยกว่า มีผู้คุ้มกัน"
 
@@ -4844,6 +4864,9 @@ msgstr "หน้าตาใหม่ จ่ายด้วยลูกบอ�
 msgid "New Name Inn"
 msgstr "โรงเตี๊ยมนิวเนม"
 
+msgid "New quest"
+msgstr "ภารกิจใหม่"
+
 msgid "New version ready: tap to update"
 msgstr "มีเวอร์ชันใหม่: แตะเพื่ออัปเดต"
 
@@ -4945,6 +4968,9 @@ msgstr "ที่นี่ไม่มีปลาแฮช หินฟอส�
 
 msgid "No junk in your backpack."
 msgstr "ไม่มีขยะในเป้"
+
+msgid "No quests yet. The game adds some as things happen, and you can add your own."
+msgstr "ยังไม่มีภารกิจ เกมจะเพิ่มให้เมื่อมีเรื่องเกิดขึ้น และคุณเพิ่มเองได้ด้วย"
 
 msgid "No road or sea lane leads there."
 msgstr "ไม่มีถนนหรือเส้นทางเรือไปที่นั่น"
@@ -5556,6 +5582,12 @@ msgstr "เลือกแล้ว: %s"
 msgid "Pickled Winga Eggs"
 msgstr "ไข่วิงกาดอง"
 
+msgid "Pin"
+msgstr "ปักหมุด"
+
+msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
+msgstr "ปักหมุดอันที่สนใจ แล้วไม่ต้องสนอันอื่น ไม่มีอะไรที่ต้องทำ และไม่มีอะไรหมดเวลา"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "ปุ่มปะการังสีชมพูมีทรายติดตามมุม จากหมู่เกาะ"
@@ -5733,6 +5765,9 @@ msgstr "คุณภาพ"
 msgid "Quality bobber"
 msgstr "ทุ่นคุณภาพ"
 
+msgid "Quests"
+msgstr "ภารกิจ"
+
 #. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
 msgid "Quick Cake"
 msgstr "เค้กด่วน"
@@ -5895,6 +5930,9 @@ msgstr "ภูมิภาค: %s"
 
 msgid "Reload"
 msgstr "โหลดใหม่"
+
+msgid "Remove"
+msgstr "ลบ"
 
 msgid "Report issue"
 msgstr "แจ้งปัญหา"
@@ -7789,10 +7827,6 @@ msgstr "เพลงประกอบ"
 msgid "The Stamped Form Inn"
 msgstr "โรงเตี๊ยมสแตมป์ฟอร์ม"
 
-#, c-format
-msgid "The stranger who borrowed %s never came back."
-msgstr "คนแปลกหน้าที่ยืม %s ไปไม่เคยกลับมาอีกเลย"
-
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
 msgstr "โรงแรมซังเกนเอกัว"
@@ -7923,6 +7957,9 @@ msgstr "หมอกหนาลอยเข้ามา และเรือ�
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "มีของพุ่งเข้าหาซีนอย เลื่อนนิ้วซ้ายขวาเพื่อหลบ ยิ่งนานโดยไม่ชนยิ่งดี"
+
+msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
+msgstr "สิ่งที่ทำได้ถ้าอยาก: ภารกิจที่เกมเพิ่มเมื่อมีเรื่องเกิดขึ้น และภารกิจของคุณเอง ปักหมุดอันที่สนใจ แล้วไม่ต้องสนอันอื่น"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8106,6 +8143,9 @@ msgstr "โทเปียลา"
 msgid "Toss it"
 msgstr "ทิ้ง"
 
+msgid "Toward an achievement"
+msgstr "มุ่งสู่ความสำเร็จ"
+
 msgid "Trace the knot"
 msgstr "ลากตามปม"
 
@@ -8263,6 +8303,9 @@ msgstr "ใต้แสงดาว"
 #, c-format
 msgid "Unlocked %s"
 msgstr "ปลดล็อก %s"
+
+msgid "Unpin"
+msgstr "เลิกปักหมุด"
 
 msgid "Up through the ice!"
 msgstr "ขึ้นทะลุน้ำแข็ง!"
@@ -8465,6 +8508,9 @@ msgstr "พักผ่อนเต็มที่"
 
 msgid "What can Forway do for you?"
 msgstr "ฟอร์เวย์ช่วยอะไรได้บ้าง"
+
+msgid "What do you want to do?"
+msgstr "คุณอยากทำอะไร?"
 
 msgid "What happened"
 msgstr "เกิดอะไรขึ้น"
@@ -8752,6 +8798,10 @@ msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "คุณทำให้เขาตกปลาได้ %d วัน"
 
+#, c-format
+msgid "You lent %s to a stranger on a blood contract. Due back %s."
+msgstr "คุณให้คนแปลกหน้ายืม %s ด้วยสัญญาเลือด คืนวันที่ %s"
+
 msgid "You made it to 1025 A.G.!"
 msgstr "คุณมาถึงปี 1025 A.G. แล้ว!"
 
@@ -8775,6 +8825,12 @@ msgstr "เป้ของคุณว่าง ไปตกปลาแล้�
 
 msgid "Your badge is flagged."
 msgstr "ตราของคุณถูกขึ้นบัญชี"
+
+msgid "Your goal"
+msgstr "เป้าหมายของคุณ"
+
+msgid "Your own goal"
+msgstr "เป้าหมายของคุณเอง"
 
 msgid "Your own save is back."
 msgstr "เซฟของคุณกลับมาแล้ว"

@@ -533,8 +533,8 @@ msgstr "إسطبل: الإيغوا بالسعر المعتاد. الاحتفاظ
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "موجة عاصفة. اضغط مطولًا على المربع السفلي وأنت تنزل موجة لتغوص؛ ارفع إصبعك لتطير من القمة. اضغط مطولًا على المربع العلوي لتسرع. اهبط على المنحدر في الجهة الأخرى."
 
-msgid "A stranger kept his blood contract: Forway holds what he paid back."
-msgstr "وفى غريبٌ بعقد الدم: فورواي تحتفظ بما ردّه."
+msgid "A stranger's blood contract"
+msgstr "عقد الدم مع غريب"
 
 #. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
 msgid "A stranger's offer"
@@ -712,6 +712,12 @@ msgstr "تطوير نشط %s"
 #, c-format
 msgid "Add %s"
 msgstr "أضف %s"
+
+msgid "Add a quest"
+msgstr "أضف مهمة"
+
+msgid "Add this goal"
+msgstr "أضف هذا الهدف"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
@@ -1630,8 +1636,8 @@ msgid "Cold Hands"
 msgstr "أيدٍ باردة"
 
 #, c-format
-msgid "Collect it: %s"
-msgstr "استلمها: %s"
+msgid "Collect what a stranger paid back: %s"
+msgstr "استلم ما ردّه غريب: %s"
 
 #, c-format
 msgid "Collect what's ready: %s"
@@ -2593,6 +2599,9 @@ msgstr "الطاقة: %d%%."
 msgid "Eventful"
 msgstr "حافل بالأحداث"
 
+msgid "Every achievement is unlocked or already a quest."
+msgstr "كل الإنجازات مفتوحة أو صارت مهام بالفعل."
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "كل صيدة تساوي 20% أكثر."
@@ -2801,6 +2810,9 @@ msgstr "فينغر كيك"
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "علبة فينغر كيك"
+
+msgid "Finished"
+msgstr "منتهية"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3842,6 +3854,18 @@ msgstr[5] "لديه ستين يكفي %d يوم آخر."
 msgid "He hasn't met this loan shark."
 msgstr "لم يلتقِ هذا المرابي بعد."
 
+#, c-format
+msgid "He kept his word, and you collected %s."
+msgstr "وفى بوعده، واستلمتَ %s."
+
+#, c-format
+msgid "He kept his word: collect %s at any Forway embassy."
+msgstr "وفى بوعده: استلم %s من أي سفارة لفورواي."
+
+#, c-format
+msgid "He never came back. The %s you lent are gone."
+msgstr "لم يعد أبدًا. ضاعت الـ%s التي أقرضتَها."
+
 msgid "He owes this one nothing."
 msgstr "لا يدين لهذا بشيء."
 
@@ -4497,10 +4521,6 @@ msgstr "أقرضه بعضها"
 msgid "Lent %s on a blood contract."
 msgstr "أقرضتَ %s بعقد دم."
 
-#, c-format
-msgid "Lent %s to a stranger. Due back %s."
-msgstr "أقرضتَ غريبًا %s. موعد الرد: %s."
-
 msgid "Less trouble. An escort."
 msgstr "متاعب أقل. ومرافق حارس."
 
@@ -5064,6 +5084,9 @@ msgstr "مظاهر جديدة، تُدفع بالكرات. لا تشغل مكا�
 msgid "New Name Inn"
 msgstr "نُزُل نيو نيم"
 
+msgid "New quest"
+msgstr "مهمة جديدة"
+
 msgid "New version ready: tap to update"
 msgstr "نسخة جديدة جاهزة: المس للتحديث"
 
@@ -5165,6 +5188,9 @@ msgstr "لا توجد أسماك هاش هنا. حجر فوست في الماء 
 
 msgid "No junk in your backpack."
 msgstr "لا خردة في حقيبتك."
+
+msgid "No quests yet. The game adds some as things happen, and you can add your own."
+msgstr "لا مهام بعد. تضيف اللعبة بعضها مع ما يحدث، ويمكنك إضافة مهامك."
 
 msgid "No road or sea lane leads there."
 msgstr "لا طريق ولا ممر بحري يؤدي إلى هناك."
@@ -5791,6 +5817,12 @@ msgstr "المختار: %s"
 msgid "Pickled Winga Eggs"
 msgstr "بيض وينغا مخلّل"
 
+msgid "Pin"
+msgstr "ثبّت"
+
+msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
+msgstr "ثبّت ما يهمك وتجاهل الباقي. لا شيء هنا إلزامي، ولا شيء ينتهي."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "مفاتيح من المرجان الوردي والرمل في زواياها، من الجزر."
@@ -5968,6 +6000,9 @@ msgstr "الجودة"
 msgid "Quality bobber"
 msgstr "عوّامة الجودة"
 
+msgid "Quests"
+msgstr "المهام"
+
 #. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
 msgid "Quick Cake"
 msgstr "كعكة سريعة"
@@ -6130,6 +6165,9 @@ msgstr "المنطقة: %s"
 
 msgid "Reload"
 msgstr "إعادة التحميل"
+
+msgid "Remove"
+msgstr "إزالة"
 
 msgid "Report issue"
 msgstr "الإبلاغ عن مشكلة"
@@ -8059,10 +8097,6 @@ msgstr "الموسيقى التصويرية"
 msgid "The Stamped Form Inn"
 msgstr "نُزُل ستامبد فورم"
 
-#, c-format
-msgid "The stranger who borrowed %s never came back."
-msgstr "الغريب الذي اقترض %s لم يعد أبدًا."
-
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
 msgstr "فندق سانكن إيغوا"
@@ -8198,6 +8232,9 @@ msgstr "يزحف ضباب كثيف، ويبطئ القارب حتى يكاد ي�
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "أشياء تأتي نحو سينوي. حرّك إصبعك يمينًا ويسارًا لتتفاداها. كلما طال الوقت بلا اصطدام كان أفضل."
+
+msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
+msgstr "أشياء تفعلها إن شئت: مهام تضيفها اللعبة مع ما يحدث، ومهامك أنت. ثبّت ما يهمك وتجاهل الباقي."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8381,6 +8418,9 @@ msgstr "توبييلا"
 msgid "Toss it"
 msgstr "ارمه"
 
+msgid "Toward an achievement"
+msgstr "نحو إنجاز"
+
 msgid "Trace the knot"
 msgstr "تتبّع العقدة"
 
@@ -8538,6 +8578,9 @@ msgstr "تحت النجوم"
 #, c-format
 msgid "Unlocked %s"
 msgstr "تم فتح %s"
+
+msgid "Unpin"
+msgstr "ألغِ التثبيت"
 
 msgid "Up through the ice!"
 msgstr "إلى الأعلى عبر الجليد!"
@@ -8745,6 +8788,9 @@ msgstr "مرتاح تمامًا"
 
 msgid "What can Forway do for you?"
 msgstr "بماذا تخدمك فورواي؟"
+
+msgid "What do you want to do?"
+msgstr "ماذا تريد أن تفعل؟"
 
 msgid "What happened"
 msgstr "ماذا حدث"
@@ -9047,6 +9093,10 @@ msgstr[3] "أبقيته يصطاد %d أيام."
 msgstr[4] "أبقيته يصطاد %d يومًا."
 msgstr[5] "أبقيته يصطاد %d يوم."
 
+#, c-format
+msgid "You lent %s to a stranger on a blood contract. Due back %s."
+msgstr "أقرضتَ غريبًا %s بعقد دم. موعد الرد: %s."
+
 msgid "You made it to 1025 A.G.!"
 msgstr "وصلت إلى ⁦1025 A.G.⁩!"
 
@@ -9070,6 +9120,12 @@ msgstr "حقيبتك فارغة. اذهب للصيد وعُد بشيء له."
 
 msgid "Your badge is flagged."
 msgstr "شارتك موسومة."
+
+msgid "Your goal"
+msgstr "هدفك"
+
+msgid "Your own goal"
+msgstr "هدفك الخاص"
 
 msgid "Your own save is back."
 msgstr "عاد حفظك."

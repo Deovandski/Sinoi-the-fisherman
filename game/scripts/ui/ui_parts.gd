@@ -113,6 +113,22 @@ static func picker(names: PackedStringArray, on_pick: Callable, icons: Array = [
 
 
 ## A small Line (7), filled in later: `l.text = ...`.
+## A small gold dot for the top right corner of a button: something new
+## behind it (the Journal's quests, #723). Add it as the button's child.
+static func news_dot() -> Control:
+	var dot := ColorRect.new()
+	dot.color = Color("ffd166")
+	dot.custom_minimum_size = Vector2(3, 3)
+	dot.size = Vector2(3, 3)
+	dot.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	dot.offset_left = -4
+	dot.offset_right = -1
+	dot.offset_top = 1
+	dot.offset_bottom = 4
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return dot
+
+
 static func small_label(color := Color("c9dbe4")) -> FitLabel:
 	return line("", 7, color)
 

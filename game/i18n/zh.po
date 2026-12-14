@@ -523,8 +523,8 @@ msgstr "马厩：埃瓜按平常价格卖。养一匹每晚要一个珀尔。"
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "暴风雨中的浪涌。下浪时按住下面的方框俯冲；在浪尖松手飞出去。按住上面的方框加速。落在对面的下坡上。"
 
-msgid "A stranger kept his blood contract: Forway holds what he paid back."
-msgstr "一个陌生人守住了血契：福威保管着他还回来的钱。"
+msgid "A stranger's blood contract"
+msgstr "陌生人的血契"
 
 #. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
 msgid "A stranger's offer"
@@ -702,6 +702,12 @@ msgstr "积极开发中 %s"
 #, c-format
 msgid "Add %s"
 msgstr "加入%s"
+
+msgid "Add a quest"
+msgstr "添加任务"
+
+msgid "Add this goal"
+msgstr "添加这个目标"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
@@ -1605,8 +1611,8 @@ msgid "Cold Hands"
 msgstr "冻僵的手"
 
 #, c-format
-msgid "Collect it: %s"
-msgstr "领取：%s"
+msgid "Collect what a stranger paid back: %s"
+msgstr "领取陌生人还的钱：%s"
 
 #, c-format
 msgid "Collect what's ready: %s"
@@ -2423,6 +2429,9 @@ msgstr "体力：%d%%。"
 msgid "Eventful"
 msgstr "多事之旅"
 
+msgid "Every achievement is unlocked or already a quest."
+msgstr "所有成就都已解锁，或已经是任务了。"
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "每条渔获多值 20%。"
@@ -2626,6 +2635,9 @@ msgstr "芬格蛋糕"
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "芬格蛋糕包"
+
+msgid "Finished"
+msgstr "已完成"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3632,6 +3644,18 @@ msgstr[0] "他的斯廷还够%d天。"
 msgid "He hasn't met this loan shark."
 msgstr "他还没见过这个高利贷。"
 
+#, c-format
+msgid "He kept his word, and you collected %s."
+msgstr "他守了约，你领走了%s。"
+
+#, c-format
+msgid "He kept his word: collect %s at any Forway embassy."
+msgstr "他守了约：到任何一个福威大使馆领取%s。"
+
+#, c-format
+msgid "He never came back. The %s you lent are gone."
+msgstr "他再也没回来。你借出的%s没了。"
+
 msgid "He owes this one nothing."
 msgstr "他不欠这个人钱。"
 
@@ -4282,10 +4306,6 @@ msgstr "借他一些"
 msgid "Lent %s on a blood contract."
 msgstr "凭血契借出了%s。"
 
-#, c-format
-msgid "Lent %s to a stranger. Due back %s."
-msgstr "借给陌生人%s。归还日期：%s。"
-
 msgid "Less trouble. An escort."
 msgstr "麻烦更少。有护卫。"
 
@@ -4844,6 +4864,9 @@ msgstr "新样式，用球支付。不占背包空间，随时可以换回来。
 msgid "New Name Inn"
 msgstr "纽内姆旅店"
 
+msgid "New quest"
+msgstr "新任务"
+
 msgid "New version ready: tap to update"
 msgstr "新版本已就绪：点击更新"
 
@@ -4945,6 +4968,9 @@ msgstr "这里没有哈什鱼。水里的福斯特石把它们挡在外面。"
 
 msgid "No junk in your backpack."
 msgstr "背包里没有垃圾。"
+
+msgid "No quests yet. The game adds some as things happen, and you can add your own."
+msgstr "还没有任务。游戏会随着发生的事添加一些，你也可以自己添加。"
 
 msgid "No road or sea lane leads there."
 msgstr "没有道路或航线通往那里。"
@@ -5556,6 +5582,12 @@ msgstr "已选：%s"
 msgid "Pickled Winga Eggs"
 msgstr "腌Winga蛋"
 
+msgid "Pin"
+msgstr "置顶"
+
+msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
+msgstr "把在意的置顶，其余的不用管。这里没有必做的，也不会过期。"
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "粉色珊瑚按键，角落里嵌着沙子，来自群岛。"
@@ -5733,6 +5765,9 @@ msgstr "品质"
 msgid "Quality bobber"
 msgstr "品质浮漂"
 
+msgid "Quests"
+msgstr "任务"
+
 #. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
 msgid "Quick Cake"
 msgstr "速食蛋糕"
@@ -5895,6 +5930,9 @@ msgstr "地区：%s"
 
 msgid "Reload"
 msgstr "重新加载"
+
+msgid "Remove"
+msgstr "移除"
 
 msgid "Report issue"
 msgstr "报告问题"
@@ -7789,10 +7827,6 @@ msgstr "原声音乐"
 msgid "The Stamped Form Inn"
 msgstr "斯坦普特福姆旅店"
 
-#, c-format
-msgid "The stranger who borrowed %s never came back."
-msgstr "借走%s的陌生人再也没回来。"
-
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
 msgstr "桑肯埃瓜酒店"
@@ -7923,6 +7957,9 @@ msgstr "浓雾涌来，船慢得像在爬。"
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "东西朝西诺伊飞过来。手指左右滑动绕开它们。越久不撞上越好。"
+
+msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
+msgstr "想做就做的事：游戏随着发生的事添加的任务，还有你自己的。把在意的置顶，其余的不用管。"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8106,6 +8143,9 @@ msgstr "托皮耶拉"
 msgid "Toss it"
 msgstr "扔掉"
 
+msgid "Toward an achievement"
+msgstr "朝着一个成就"
+
 msgid "Trace the knot"
 msgstr "描出绳结"
 
@@ -8263,6 +8303,9 @@ msgstr "星空下"
 #, c-format
 msgid "Unlocked %s"
 msgstr "已解锁 %s"
+
+msgid "Unpin"
+msgstr "取消置顶"
 
 msgid "Up through the ice!"
 msgstr "破冰而出！"
@@ -8465,6 +8508,9 @@ msgstr "休息充足"
 
 msgid "What can Forway do for you?"
 msgstr "福威能为你做什么？"
+
+msgid "What do you want to do?"
+msgstr "你想做什么？"
 
 msgid "What happened"
 msgstr "发生了什么"
@@ -8752,6 +8798,10 @@ msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "你让他钓了 %d 天鱼。"
 
+#, c-format
+msgid "You lent %s to a stranger on a blood contract. Due back %s."
+msgstr "你凭血契借给陌生人%s。归还日期：%s。"
+
 msgid "You made it to 1025 A.G.!"
 msgstr "你撑到了 1025 A.G.！"
 
@@ -8775,6 +8825,12 @@ msgstr "背包是空的。去钓点鱼，带点东西给它。"
 
 msgid "Your badge is flagged."
 msgstr "你的徽章被标记了。"
+
+msgid "Your goal"
+msgstr "你的目标"
+
+msgid "Your own goal"
+msgstr "你自己的目标"
 
 msgid "Your own save is back."
 msgstr "你自己的存档回来了。"

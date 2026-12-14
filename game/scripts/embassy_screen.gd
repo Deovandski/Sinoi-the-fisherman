@@ -23,9 +23,6 @@ var _bag: Backpack
 var _box: VBoxContainer   # the home screen, or the open pop-up's box while it fills
 var _home: VBoxContainer
 var _panel: EmbassyPanel
-## The strangers' blood contracts that broke since the last visit (Bank.take_broken),
-## taken once when the embassy opens and told in the Store pop-up.
-var _broken: Array = []
 var _purse: Money
 var _guard: Sheet
 var _art: Control
@@ -83,8 +80,8 @@ func _ready() -> void:
 	_home.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_home.add_theme_constant_override("separation", 4)
 	scroll.add_child(_home)
-	_broken = Bank.take_broken(_save)
-	if not _broken.is_empty():
+	# A broken blood contract is told on its quest now (#723), not here.
+	if not Bank.take_broken(_save).is_empty():
 		get_node("/root/SaveManager").save_local()
 	_build()
 
@@ -171,8 +168,6 @@ func _badge_for(kind: String) -> Dictionary:
 			if Loans.forway_owed(_save) > 0:
 				return {"text": "!", "color": Color("ffd166")}
 		STORE:
-			if not _broken.is_empty():
-				return {"text": "!", "color": Color("e43b44")}
 			if Bank.ready_at(_save, _place) > 0 or Bank.repaid(_save) > 0:
 				return {"text": "!", "color": Color("63c74d")}
 		BOUNTIES:
@@ -402,19 +397,13 @@ func _banking() -> void:
 		var line := Money.text(tr("%s waits at the %s embassy.") % ["%s", tr(str(Travel.place(str(o.place)).get("name", o.place)))], [int(o.amount)], 7, Color("5a6988"))
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_box.add_child(line)
-	# Blood contracts: a stranger's loan that came back, or never did.
+	# Blood contracts: what a stranger paid back is collected here; how each
+	# contract stands is told on its quest in the Journal, not here (#723;
+	# Deovandski: "If the person pays or not, is notified on the quest, not on
+	# the embassy screen").
 	var back := Bank.repaid(_save)
 	if back > 0:
-		_box.add_child(_label(tr("A stranger kept his blood contract: Forway holds what he paid back."), 7, Color("63c74d")))
-		_box.add_child(Money.button(tr("Collect it: %s"), [back], _collect_repaid))
-	for amount in _broken:
-		var gone := Money.text(tr("The stranger who borrowed %s never came back."), [int(amount)], 7, Color("e43b44"))
-		gone.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		_box.add_child(gone)
-	for l in Bank.state(_save).lent:
-		var due := Money.text((tr("Lent %s to a stranger. Due back %s.") % ["%s", VrakiDate.text(int(l.due))]).replace("..", "."), [int(l.amount)], 7, Color("c0cbdc"))
-		due.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		_box.add_child(due)
+		_box.add_child(Money.button(tr("Collect what a stranger paid back: %s"), [back], _collect_repaid))
 
 
 func _wide(b: Button) -> Button:

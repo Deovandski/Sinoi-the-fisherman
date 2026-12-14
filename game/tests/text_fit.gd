@@ -170,6 +170,24 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_fill")
 				await _frames()
 				_check(code, "journal › Merchants", screen)
+			# The Quests list and its builder (issue #723): one of each kind, the
+			# longest words a contract says, and a finished one.
+			var keep_quests: Variant = (save.play.get("quests", {}) as Dictionary).duplicate(true)
+			save.play.quests = {"list": [], "next": 1}
+			var kept := Quests.add_contract(save, 1250, int(save.play.get("day", 1)) + 3)
+			Quests.find(save, kept).back = 3750
+			Quests.add_contract(save, 40, int(save.play.get("day", 1)) + 5)
+			Quests.add_achievement(save, "trophy_wall")
+			Quests.add_goal(save, "Catch every fish in the Sanbi Bay before the year ends, at night, with the old rod")
+			var lost := Quests.add_contract(save, 25, 1)
+			Quests.contract_due(save, lost, false, 0)
+			var quests := OverlayPanel.open(QuestsPanel.new(), screen)
+			await _popup(code, "journal › Quests", quests)
+			quests = OverlayPanel.open(QuestsPanel.new(), screen)
+			quests.set("_building", true)
+			quests.call("_fill")
+			await _popup(code, "journal › Quests › New quest", quests)
+			save.play.quests = keep_quests
 		"true_king":
 			# Every line of the encounter (issue #690): the longest are the King's.
 			if screen.has_method("go_on"):

@@ -523,8 +523,8 @@ msgstr "Chuồng ngựa: Egua giá thường. Nuôi một con tốn một bi Pea
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "Sóng bão. Giữ ô dưới khi xuống sóng để lao xuống; buông tay để bay khỏi đỉnh sóng. Giữ ô trên để tăng tốc. Đáp xuống dốc bên kia."
 
-msgid "A stranger kept his blood contract: Forway holds what he paid back."
-msgstr "Một người lạ đã giữ đúng khế ước máu: Forway giữ số hắn trả lại."
+msgid "A stranger's blood contract"
+msgstr "Khế ước máu của người lạ"
 
 #. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
 msgid "A stranger's offer"
@@ -702,6 +702,12 @@ msgstr "Đang phát triển %s"
 #, c-format
 msgid "Add %s"
 msgstr "Thêm %s"
+
+msgid "Add a quest"
+msgstr "Thêm nhiệm vụ"
+
+msgid "Add this goal"
+msgstr "Thêm mục tiêu này"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
@@ -1605,8 +1611,8 @@ msgid "Cold Hands"
 msgstr "Đôi tay lạnh cóng"
 
 #, c-format
-msgid "Collect it: %s"
-msgstr "Nhận: %s"
+msgid "Collect what a stranger paid back: %s"
+msgstr "Nhận số tiền người lạ trả lại: %s"
 
 #, c-format
 msgid "Collect what's ready: %s"
@@ -2423,6 +2429,9 @@ msgstr "Năng lượng: %d%%."
 msgid "Eventful"
 msgstr "Nhiều biến cố"
 
+msgid "Every achievement is unlocked or already a quest."
+msgstr "Mọi thành tựu đã mở khóa hoặc đã là nhiệm vụ."
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "Mỗi con cá đáng giá thêm 20%."
@@ -2626,6 +2635,9 @@ msgstr "Finger Cake"
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "Gói Finger Cake"
+
+msgid "Finished"
+msgstr "Đã xong"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3632,6 +3644,18 @@ msgstr[0] "Anh ấy còn Steen cho %d ngày nữa."
 msgid "He hasn't met this loan shark."
 msgstr "Anh chưa gặp chủ nợ này."
 
+#, c-format
+msgid "He kept his word, and you collected %s."
+msgstr "Hắn giữ lời, và bạn đã nhận %s."
+
+#, c-format
+msgid "He kept his word: collect %s at any Forway embassy."
+msgstr "Hắn giữ lời: nhận %s ở bất kỳ đại sứ quán Forway nào."
+
+#, c-format
+msgid "He never came back. The %s you lent are gone."
+msgstr "Hắn không bao giờ quay lại. %s bạn cho mượn đã mất."
+
 msgid "He owes this one nothing."
 msgstr "Anh không nợ người này gì cả."
 
@@ -4282,10 +4306,6 @@ msgstr "Cho hắn mượn ít"
 msgid "Lent %s on a blood contract."
 msgstr "Đã cho mượn %s theo khế ước máu."
 
-#, c-format
-msgid "Lent %s to a stranger. Due back %s."
-msgstr "Đã cho người lạ mượn %s. Hạn trả %s."
-
 msgid "Less trouble. An escort."
 msgstr "Ít rắc rối hơn. Có hộ tống."
 
@@ -4844,6 +4864,9 @@ msgstr "Diện mạo mới, trả bằng bi. Không chiếm chỗ trong ba lô, 
 msgid "New Name Inn"
 msgstr "New Name Inn"
 
+msgid "New quest"
+msgstr "Nhiệm vụ mới"
+
 msgid "New version ready: tap to update"
 msgstr "Có phiên bản mới: chạm để cập nhật"
 
@@ -4945,6 +4968,9 @@ msgstr "Ở đây không có cá Hash. Đá Fost trong nước giữ chúng trá
 
 msgid "No junk in your backpack."
 msgstr "Không có rác trong ba lô."
+
+msgid "No quests yet. The game adds some as things happen, and you can add your own."
+msgstr "Chưa có nhiệm vụ nào. Trò chơi sẽ thêm khi có chuyện xảy ra, và bạn có thể tự thêm."
 
 msgid "No road or sea lane leads there."
 msgstr "Không có đường bộ hay đường biển nào tới đó."
@@ -5556,6 +5582,12 @@ msgstr "Đã chọn: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Trứng Winga ngâm chua"
 
+msgid "Pin"
+msgstr "Ghim"
+
+msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
+msgstr "Ghim những cái bạn quan tâm và bỏ qua phần còn lại. Không có gì bắt buộc, và không có gì hết hạn."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Phím san hô hồng có cát ở các góc, từ quần đảo."
@@ -5733,6 +5765,9 @@ msgstr "Chất lượng"
 msgid "Quality bobber"
 msgstr "Phao chất lượng"
 
+msgid "Quests"
+msgstr "Nhiệm vụ"
+
 #. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
 msgid "Quick Cake"
 msgstr "Bánh nhanh"
@@ -5895,6 +5930,9 @@ msgstr "Vùng: %s"
 
 msgid "Reload"
 msgstr "Tải lại"
+
+msgid "Remove"
+msgstr "Gỡ"
 
 msgid "Report issue"
 msgstr "Báo lỗi"
@@ -7789,10 +7827,6 @@ msgstr "Nhạc nền"
 msgid "The Stamped Form Inn"
 msgstr "The Stamped Form Inn"
 
-#, c-format
-msgid "The stranger who borrowed %s never came back."
-msgstr "Người lạ đã mượn %s không bao giờ quay lại."
-
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
 msgstr "The Sunken Egua Hotel"
@@ -7923,6 +7957,9 @@ msgstr "Sương mù dày kéo đến, và con thuyền chạy chậm như rùa."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Có thứ lao về phía Sinoi. Trượt ngón tay qua trái phải để tránh. Càng lâu không va chạm càng tốt."
+
+msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
+msgstr "Việc để làm, nếu muốn: nhiệm vụ trò chơi thêm khi có chuyện xảy ra, và nhiệm vụ của riêng bạn. Ghim những cái bạn quan tâm và bỏ qua phần còn lại."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8106,6 +8143,9 @@ msgstr "Topiela"
 msgid "Toss it"
 msgstr "Vứt đi"
 
+msgid "Toward an achievement"
+msgstr "Hướng tới một thành tựu"
+
 msgid "Trace the knot"
 msgstr "Vẽ theo nút thắt"
 
@@ -8263,6 +8303,9 @@ msgstr "Dưới trời sao"
 #, c-format
 msgid "Unlocked %s"
 msgstr "Đã mở khóa: %s"
+
+msgid "Unpin"
+msgstr "Bỏ ghim"
 
 msgid "Up through the ice!"
 msgstr "Lên xuyên qua lớp băng!"
@@ -8465,6 +8508,9 @@ msgstr "Nghỉ ngơi đầy đủ"
 
 msgid "What can Forway do for you?"
 msgstr "Forway có thể giúp gì cho bạn?"
+
+msgid "What do you want to do?"
+msgstr "Bạn muốn làm gì?"
 
 msgid "What happened"
 msgstr "Chuyện gì đã xảy ra"
@@ -8752,6 +8798,10 @@ msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "Bạn đã giữ ông câu cá suốt %d ngày."
 
+#, c-format
+msgid "You lent %s to a stranger on a blood contract. Due back %s."
+msgstr "Bạn đã cho người lạ mượn %s theo khế ước máu. Hạn trả %s."
+
 msgid "You made it to 1025 A.G.!"
 msgstr "Bạn đã trụ được đến năm 1025 A.G.!"
 
@@ -8775,6 +8825,12 @@ msgstr "Ba lô trống. Đi câu rồi mang gì đó về cho nó."
 
 msgid "Your badge is flagged."
 msgstr "Huy hiệu của bạn bị đánh dấu."
+
+msgid "Your goal"
+msgstr "Mục tiêu của bạn"
+
+msgid "Your own goal"
+msgstr "Mục tiêu riêng của bạn"
 
 msgid "Your own save is back."
 msgstr "Bản lưu của bạn đã trở lại."

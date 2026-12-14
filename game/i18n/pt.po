@@ -525,8 +525,8 @@ msgstr "Um estábulo: Eguas pelo preço normal. Manter uma custa uma Pearl por n
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "Uma onda de tempestade. Segure a caixa de baixo ao descer uma onda para mergulhar; solte para voar da crista. Segure a caixa de cima para acelerar. Pouse na descida do outro lado."
 
-msgid "A stranger kept his blood contract: Forway holds what he paid back."
-msgstr "Um desconhecido cumpriu o contrato de sangue: Forway guarda o que ele devolveu."
+msgid "A stranger's blood contract"
+msgstr "O contrato de sangue de um desconhecido"
 
 #. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
 msgid "A stranger's offer"
@@ -704,6 +704,12 @@ msgstr "Em desenvolvimento ativo %s"
 #, c-format
 msgid "Add %s"
 msgstr "Adicionar %s"
+
+msgid "Add a quest"
+msgstr "Adicionar uma missão"
+
+msgid "Add this goal"
+msgstr "Adicionar esta meta"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
@@ -1610,8 +1616,8 @@ msgid "Cold Hands"
 msgstr "Mãos Frias"
 
 #, c-format
-msgid "Collect it: %s"
-msgstr "Retirar: %s"
+msgid "Collect what a stranger paid back: %s"
+msgstr "Receber o que um desconhecido pagou de volta: %s"
 
 #, c-format
 msgid "Collect what's ready: %s"
@@ -2457,6 +2463,9 @@ msgstr "Energia: %d%%."
 msgid "Eventful"
 msgstr "Cheio de Aventuras"
 
+msgid "Every achievement is unlocked or already a quest."
+msgstr "Todas as conquistas estão desbloqueadas ou já são missões."
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "Cada captura vale 20% a mais."
@@ -2661,6 +2670,9 @@ msgstr "Finger Cake"
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "Pacote de Finger Cakes"
+
+msgid "Finished"
+msgstr "Concluídas"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3674,6 +3686,18 @@ msgstr[1] "Ele tem Steen para mais %d dias."
 msgid "He hasn't met this loan shark."
 msgstr "Ele ainda não conhece este agiota."
 
+#, c-format
+msgid "He kept his word, and you collected %s."
+msgstr "Ele cumpriu a palavra, e você recebeu %s."
+
+#, c-format
+msgid "He kept his word: collect %s at any Forway embassy."
+msgstr "Ele cumpriu a palavra: receba %s em qualquer embaixada de Forway."
+
+#, c-format
+msgid "He never came back. The %s you lent are gone."
+msgstr "Ele nunca voltou. Os %s que você emprestou se foram."
+
 msgid "He owes this one nothing."
 msgstr "Ele não deve nada a este."
 
@@ -4325,10 +4349,6 @@ msgstr "Emprestar um pouco"
 msgid "Lent %s on a blood contract."
 msgstr "Emprestou %s num contrato de sangue."
 
-#, c-format
-msgid "Lent %s to a stranger. Due back %s."
-msgstr "Emprestou %s a um desconhecido. Devolve em %s."
-
 msgid "Less trouble. An escort."
 msgstr "Menos problemas. Uma escolta."
 
@@ -4888,6 +4908,9 @@ msgstr "Visuais novos, pagos em bolas. Não ocupam espaço na mochila, e dá par
 msgid "New Name Inn"
 msgstr "New Name Inn"
 
+msgid "New quest"
+msgstr "Nova missão"
+
 msgid "New version ready: tap to update"
 msgstr "Nova versão pronta: toque para atualizar"
 
@@ -4989,6 +5012,9 @@ msgstr "Não há peixes Hash aqui. A Fost Stone na água os mantém longe."
 
 msgid "No junk in your backpack."
 msgstr "Nenhum lixo na mochila."
+
+msgid "No quests yet. The game adds some as things happen, and you can add your own."
+msgstr "Nenhuma missão ainda. O jogo adiciona algumas conforme as coisas acontecem, e você pode adicionar as suas."
 
 msgid "No road or sea lane leads there."
 msgstr "Nenhuma estrada ou rota marítima leva até lá."
@@ -5603,6 +5629,12 @@ msgstr "Escolhido: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Ovos de Winga em conserva"
 
+msgid "Pin"
+msgstr "Fixar"
+
+msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
+msgstr "Fixe as que importam e ignore o resto. Nada aqui é obrigatório, e nada acaba."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Teclas de coral rosa com areia nos cantos, das ilhas."
@@ -5780,6 +5812,9 @@ msgstr "Qualidade"
 msgid "Quality bobber"
 msgstr "Boia de qualidade"
 
+msgid "Quests"
+msgstr "Missões"
+
 #. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
 msgid "Quick Cake"
 msgstr "Bolo rápido"
@@ -5942,6 +5977,9 @@ msgstr "Região: %s"
 
 msgid "Reload"
 msgstr "Recarregar"
+
+msgid "Remove"
+msgstr "Remover"
 
 msgid "Report issue"
 msgstr "Relatar problema"
@@ -7843,10 +7881,6 @@ msgstr "A trilha sonora"
 msgid "The Stamped Form Inn"
 msgstr "The Stamped Form Inn"
 
-#, c-format
-msgid "The stranger who borrowed %s never came back."
-msgstr "O desconhecido que pegou %s emprestado nunca voltou."
-
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
 msgstr "The Sunken Egua Hotel"
@@ -7978,6 +8012,9 @@ msgstr "Uma neblina densa chega, e o barco quase para."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Coisas vêm na direção de Sinoi. Deslize o dedo para a esquerda e direita para desviar delas. Quanto mais tempo sem esbarrar, melhor."
+
+msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
+msgstr "Coisas para fazer, se quiser: missões que o jogo adiciona conforme as coisas acontecem, e as suas. Fixe as que importam e ignore o resto."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8161,6 +8198,9 @@ msgstr "Topiela"
 msgid "Toss it"
 msgstr "Jogar fora"
 
+msgid "Toward an achievement"
+msgstr "Rumo a uma conquista"
+
 msgid "Trace the knot"
 msgstr "Desenhe o nó"
 
@@ -8318,6 +8358,9 @@ msgstr "Sob as estrelas"
 #, c-format
 msgid "Unlocked %s"
 msgstr "Desbloqueada: %s"
+
+msgid "Unpin"
+msgstr "Desafixar"
 
 msgid "Up through the ice!"
 msgstr "Para cima, pelo gelo!"
@@ -8521,6 +8564,9 @@ msgstr "Bem descansado"
 
 msgid "What can Forway do for you?"
 msgstr "O que Forway pode fazer por você?"
+
+msgid "What do you want to do?"
+msgstr "O que você quer fazer?"
 
 msgid "What happened"
 msgstr "O que aconteceu"
@@ -8811,6 +8857,10 @@ msgid_plural "You kept him fishing for %d days."
 msgstr[0] "Você o manteve pescando por %d dia."
 msgstr[1] "Você o manteve pescando por %d dias."
 
+#, c-format
+msgid "You lent %s to a stranger on a blood contract. Due back %s."
+msgstr "Você emprestou %s a um desconhecido num contrato de sangue. Devolve em %s."
+
 msgid "You made it to 1025 A.G.!"
 msgstr "Você chegou a 1025 A.G.!"
 
@@ -8834,6 +8884,12 @@ msgstr "Sua mochila está vazia. Vá pescar e volte com algo para ele."
 
 msgid "Your badge is flagged."
 msgstr "Seu distintivo está marcado."
+
+msgid "Your goal"
+msgstr "Sua meta"
+
+msgid "Your own goal"
+msgstr "Sua própria meta"
 
 msgid "Your own save is back."
 msgstr "O seu próprio save voltou."

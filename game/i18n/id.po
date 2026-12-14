@@ -523,8 +523,8 @@ msgstr "Kandang: Egua dengan harga biasa. Memelihara satu biayanya satu Pearl se
 msgid "A storm swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "Gelombang badai. Tahan kotak bawah saat menuruni ombak untuk menukik; lepaskan untuk terbang dari puncak. Tahan kotak atas untuk menambah kecepatan. Mendaratlah di turunan seberang."
 
-msgid "A stranger kept his blood contract: Forway holds what he paid back."
-msgstr "Seorang asing menepati kontrak darahnya: Forway menyimpan apa yang dia kembalikan."
+msgid "A stranger's blood contract"
+msgstr "Kontrak darah orang asing"
 
 #. data/road_events.json: stranger_loan.title (an event on the road; kid friendly, plain words)
 msgid "A stranger's offer"
@@ -702,6 +702,12 @@ msgstr "Pengembangan aktif %s"
 #, c-format
 msgid "Add %s"
 msgstr "Tambah %s"
+
+msgid "Add a quest"
+msgstr "Tambah misi"
+
+msgid "Add this goal"
+msgstr "Tambah tujuan ini"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
@@ -1605,8 +1611,8 @@ msgid "Cold Hands"
 msgstr "Tangan Dingin"
 
 #, c-format
-msgid "Collect it: %s"
-msgstr "Ambil: %s"
+msgid "Collect what a stranger paid back: %s"
+msgstr "Ambil yang dibayar kembali orang asing: %s"
 
 #, c-format
 msgid "Collect what's ready: %s"
@@ -2423,6 +2429,9 @@ msgstr "Energi: %d%%."
 msgid "Eventful"
 msgstr "Penuh Kejadian"
 
+msgid "Every achievement is unlocked or already a quest."
+msgstr "Semua pencapaian sudah terbuka atau sudah jadi misi."
+
 #. data/gear.json: tackle_gilded_hook.about
 msgid "Every catch is worth 20% more."
 msgstr "Setiap tangkapan bernilai 20% lebih."
@@ -2626,6 +2635,9 @@ msgstr "Finger Cake"
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "Bungkusan Finger Cake"
+
+msgid "Finished"
+msgstr "Selesai"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Fine. Go on, then. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "FIN’. G’on’ then’"
@@ -3632,6 +3644,18 @@ msgstr[0] "Dia punya Steen untuk %d hari lagi."
 msgid "He hasn't met this loan shark."
 msgstr "Ia belum pernah bertemu rentenir ini."
 
+#, c-format
+msgid "He kept his word, and you collected %s."
+msgstr "Ia menepati janjinya, dan kamu sudah mengambil %s."
+
+#, c-format
+msgid "He kept his word: collect %s at any Forway embassy."
+msgstr "Ia menepati janjinya: ambil %s di kedutaan Forway mana saja."
+
+#, c-format
+msgid "He never came back. The %s you lent are gone."
+msgstr "Ia tak pernah kembali. %s yang kamu pinjamkan hilang."
+
 msgid "He owes this one nothing."
 msgstr "Ia tidak berutang apa pun pada yang ini."
 
@@ -4282,10 +4306,6 @@ msgstr "Pinjamkan sedikit"
 msgid "Lent %s on a blood contract."
 msgstr "Meminjamkan %s dengan kontrak darah."
 
-#, c-format
-msgid "Lent %s to a stranger. Due back %s."
-msgstr "Meminjamkan %s kepada orang asing. Kembali pada %s."
-
 msgid "Less trouble. An escort."
 msgstr "Lebih sedikit masalah. Ada pengawal."
 
@@ -4844,6 +4864,9 @@ msgstr "Tampilan baru, dibayar dengan bola. Tidak memakan tempat di ransel, dan 
 msgid "New Name Inn"
 msgstr "New Name Inn"
 
+msgid "New quest"
+msgstr "Misi baru"
+
 msgid "New version ready: tap to update"
 msgstr "Versi baru siap: ketuk untuk memperbarui"
 
@@ -4945,6 +4968,9 @@ msgstr "Tidak ada ikan Hash di sini. Fost Stone di dalam air menjauhkan mereka."
 
 msgid "No junk in your backpack."
 msgstr "Tidak ada sampah di ranselmu."
+
+msgid "No quests yet. The game adds some as things happen, and you can add your own."
+msgstr "Belum ada misi. Gim menambahkan beberapa saat sesuatu terjadi, dan kamu bisa menambahkan milikmu sendiri."
 
 msgid "No road or sea lane leads there."
 msgstr "Tidak ada jalan atau jalur laut ke sana."
@@ -5556,6 +5582,12 @@ msgstr "Dipilih: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Telur Winga Asinan"
 
+msgid "Pin"
+msgstr "Sematkan"
+
+msgid "Pin the ones you care about and ignore the rest. Nothing here is required, and nothing runs out."
+msgstr "Sematkan yang kamu pedulikan dan abaikan sisanya. Tak ada yang wajib di sini, dan tak ada yang habis."
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Tombol karang merah muda dengan pasir di sudut-sudutnya, dari kepulauan."
@@ -5733,6 +5765,9 @@ msgstr "Kualitas"
 msgid "Quality bobber"
 msgstr "Pelampung kualitas"
 
+msgid "Quests"
+msgstr "Misi"
+
 #. data/restaurants.json: quick_cake.name (a dish from the World Lore, served at Triangle)
 msgid "Quick Cake"
 msgstr "Kue Kilat"
@@ -5895,6 +5930,9 @@ msgstr "Wilayah: %s"
 
 msgid "Reload"
 msgstr "Muat ulang"
+
+msgid "Remove"
+msgstr "Hapus"
 
 msgid "Report issue"
 msgstr "Laporkan masalah"
@@ -7789,10 +7827,6 @@ msgstr "Soundtrack"
 msgid "The Stamped Form Inn"
 msgstr "The Stamped Form Inn"
 
-#, c-format
-msgid "The stranger who borrowed %s never came back."
-msgstr "Orang asing yang meminjam %s tidak pernah kembali."
-
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
 msgstr "The Sunken Egua Hotel"
@@ -7923,6 +7957,9 @@ msgstr "Kabut tebal datang, dan perahu melaju sangat pelan."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Benda-benda datang ke arah Sinoi. Geser jarimu ke kiri dan kanan untuk menghindarinya. Makin lama tanpa tabrakan, makin bagus."
+
+msgid "Things to do, if you want to: quests the game adds as things happen, and your own. Pin the ones you care about and ignore the rest."
+msgstr "Hal untuk dilakukan, kalau mau: misi yang ditambahkan gim saat sesuatu terjadi, dan misimu sendiri. Sematkan yang kamu pedulikan dan abaikan sisanya."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -8106,6 +8143,9 @@ msgstr "Topiela"
 msgid "Toss it"
 msgstr "Buang"
 
+msgid "Toward an achievement"
+msgstr "Menuju pencapaian"
+
 msgid "Trace the knot"
 msgstr "Telusuri simpulnya"
 
@@ -8263,6 +8303,9 @@ msgstr "Di bawah bintang"
 #, c-format
 msgid "Unlocked %s"
 msgstr "Terbuka: %s"
+
+msgid "Unpin"
+msgstr "Lepas sematan"
 
 msgid "Up through the ice!"
 msgstr "Naik menembus es!"
@@ -8465,6 +8508,9 @@ msgstr "Cukup istirahat"
 
 msgid "What can Forway do for you?"
 msgstr "Apa yang bisa Forway bantu?"
+
+msgid "What do you want to do?"
+msgstr "Apa yang ingin kamu lakukan?"
 
 msgid "What happened"
 msgstr "Apa yang terjadi"
@@ -8752,6 +8798,10 @@ msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "Kamu membuatnya terus memancing selama %d hari."
 
+#, c-format
+msgid "You lent %s to a stranger on a blood contract. Due back %s."
+msgstr "Kamu meminjamkan %s kepada orang asing dengan kontrak darah. Kembali pada %s."
+
 msgid "You made it to 1025 A.G.!"
 msgstr "Kamu berhasil sampai 1025 A.G.!"
 
@@ -8775,6 +8825,12 @@ msgstr "Ranselmu kosong. Pergi memancing dan bawakan sesuatu untuknya."
 
 msgid "Your badge is flagged."
 msgstr "Lencanamu ditandai."
+
+msgid "Your goal"
+msgstr "Tujuanmu"
+
+msgid "Your own goal"
+msgstr "Tujuanmu sendiri"
 
 msgid "Your own save is back."
 msgstr "Simpananmu sendiri sudah kembali."
