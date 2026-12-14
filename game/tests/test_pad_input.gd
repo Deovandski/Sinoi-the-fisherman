@@ -55,12 +55,12 @@ func _initialize() -> void:
 	quit(1 if _failures > 0 else 0)
 
 
-## The travel reel on a controller (issue #816): L1 and R1 turn it, A on it
+## The travel reel on a controller (issues #816, #836): L2 and R2 turn it, A on it
 ## chooses the card in view, and the legend's A sits on that card.
 func _travel_reel() -> void:
 	_pad.use("pad")
 	var reel := ReelPicker.new()
-	reel.shoulders = true
+	reel.triggers = true
 	reel.custom_minimum_size = Vector2(150, 0)
 	reel.size = Vector2(150, 60)
 	root.add_child(reel)
@@ -74,16 +74,29 @@ func _travel_reel() -> void:
 	reel.grab_focus()
 	var chose := [-1]
 	reel.chosen.connect(func(i: int): chose[0] = i)
-	var r1 := InputEventJoypadButton.new()
-	r1.button_index = JOY_BUTTON_RIGHT_SHOULDER
-	r1.pressed = true
-	reel._input(r1)
-	_check(reel.index == 1, "reel: R1 turns it to the next way")
-	r1.button_index = JOY_BUTTON_LEFT_SHOULDER
-	reel._input(r1)
-	reel._input(r1)
-	_check(reel.index == 0, "reel: L1 turns it back, and stops at the first")
-	_check(reel._prev.icon != null and reel._prev.text == "", "reel: L1 and R1 glyphs in place of the arrows")
+	var lb := InputEventJoypadButton.new()
+	lb.button_index = JOY_BUTTON_RIGHT_SHOULDER
+	lb.pressed = true
+	reel._input(lb)
+	_check(reel.index == 0, "reel: R1 no longer turns it (the triggers do, #836)")
+	var pull := func(axis: int):
+		for v in [1.0, 0.0]:
+			var m := InputEventJoypadMotion.new()
+			m.axis = axis
+			m.axis_value = v
+			reel._input(m)
+	var half := InputEventJoypadMotion.new()
+	half.axis = JOY_AXIS_TRIGGER_RIGHT
+	for v in [0.6, 0.9, 1.0]:
+		half.axis_value = v
+		reel._input(half)
+	_check(reel.index == 1, "reel: R2 turns it to the next way, once a pull however far it goes")
+	half.axis_value = 0.0
+	reel._input(half)
+	pull.call(JOY_AXIS_TRIGGER_LEFT)
+	pull.call(JOY_AXIS_TRIGGER_LEFT)
+	_check(reel.index == 0, "reel: L2 turns it back, and stops at the first")
+	_check(reel._prev.icon != null and reel._prev.text == "", "reel: L2 and R2 glyphs in place of the arrows")
 	var a := InputEventJoypadButton.new()
 	a.button_index = JOY_BUTTON_A
 	a.pressed = true

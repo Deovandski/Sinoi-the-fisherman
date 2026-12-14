@@ -404,6 +404,38 @@ func _test_docked() -> void:
 			_check(screen._selected == "Sanbi", "on the place tab the d-pad leaves the map alone")
 			_check(screen.go_back() and screen._tab == "world", "back on the place tab returns to the world tab")
 			_check(screen.uses_shoulders, "the map claims the shoulders")
+			# #836: R1 goes world, place, Sinoi and round; the travel reel turns
+			# on the triggers only on the place tab; the Sinoi tab's battery
+			# opens his panel.
+			for id in Travel.places():
+				var place := str(id) if typeof(id) == TYPE_STRING else str(id.get("id", ""))
+				if place != "Sanbi":
+					screen.select_place(place)
+					if screen._reel != null:
+						break
+			await process_frame
+			var reel: ReelPicker = screen._reel
+			_check(reel != null and not reel.triggers, "on the world tab the travel reel doesn't take the triggers")
+			screen._input(r1)
+			_check(screen._tab == "place" and reel.triggers, "on the place tab it does")
+			screen._input(r1)
+			_check(screen._tab == "sinoi" and not reel.triggers, "R1 again: the Sinoi tab, and the reel lets go of the triggers")
+			_check(screen._battery.has_focus(), "his battery card takes focus")
+			screen._input(r1)
+			_check(screen._tab == "world", "and round to the world tab")
+			var l1 := InputEventJoypadButton.new()
+			l1.button_index = JOY_BUTTON_LEFT_SHOULDER
+			l1.pressed = true
+			screen._input(l1)
+			_check(screen._tab == "sinoi", "L1 goes the other way round")
+			_check(screen.go_back() and screen._tab == "world", "back on the Sinoi tab returns to the world tab")
+			screen._open_sinoi("energy")
+			await process_frame
+			var panels := root.find_children("*", "SinoiPanel", true, false)
+			_check(panels.size() == 1 and panels[0]._items.size() >= 1 and str(panels[0]._items[0].id) == "energy", "his panel opens on his battery")
+			_check(panels.size() == 1 and panels[0]._buttons.get_child_count() >= 1, "with what he can do about it here (sleep)")
+			for p in panels:
+				p.free()
 		else:
 			_check(is_equal_approx(screen._map.offset_right, 0.0), "on a phone the map keeps the whole width")
 		screen.queue_free()

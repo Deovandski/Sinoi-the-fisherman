@@ -30,7 +30,10 @@ const SIDE_SLACK := 8.0                      # how far the pop-up must not fit b
 const MAP_MIN := 220.0
 ## The controller's tabs on this screen (Deo: "The user 'tabs' from the world
 ## and city panel with R1/L1"): "world" hops between places with the d-pad,
-## "place" puts focus in the panel. The right stick pans the map (#560).
+## "place" puts focus in the panel, "sinoi" on his battery and warning cards
+## (#836: "make sinoi warnings a group of its own where the user can select
+## with LB/RB and press A to view a popup"). R1 goes world, place, Sinoi and
+## round; L1 the other way. The right stick pans the map (#560).
 var uses_shoulders := true
 var _tab := "world"
 
@@ -253,6 +256,7 @@ func _ready() -> void:
 	# Sinoi's status, top left (issues #476, #640): it flashes while it shows.
 	_sinoi_box = SinoiStatus.new()
 	_sinoi_box.column = true   # cards under his battery card (#808)
+	_sinoi_box.on_open = _open_sinoi   # a tap or A on a card opens his panel (#836)
 	_sinoi_box.position = Vector2(2, 19)
 	add_child(_sinoi_box)
 	# Sinoi's battery, top left, in its yellow frame (#804; Deovandski: "add
@@ -263,6 +267,8 @@ func _ready() -> void:
 	_battery.card = true
 	_battery.position = Vector2(2, 19)
 	Explain.attach(_battery, func() -> Dictionary: return Explainers.energy(SaveManager.data))
+	NoticeChips.watch_taps(_battery, _open_sinoi.bind("energy"))
+	_battery.set_meta("pad_focus", true)   # A on it opens his panel (#836)
 	add_child(_battery)
 	# The device's battery in the top bar is asked again now and then: the
 	# browser answers late, and the phone drains (#804).
@@ -1072,6 +1078,41 @@ func _open_market_menu() -> void:
 
 ## The town's restaurant over the map (issue #712). Closing it shows his
 ## energy, purse and backpack as the meal left them.
+## Sinoi's panel (#836): his battery and warning cards, opened at `id` (a
+## tap on a card, or A on one in the Sinoi tab). Its buttons are what he can
+## do about each here (_sinoi_actions).
+func _open_sinoi(id: String) -> void:
+	var panel := OverlayPanel.open(SinoiPanel.new(SaveManager.data, id, _sinoi_actions), self)
+	# Back on the map, the card he opened it from takes focus again.
+	panel.tree_exited.connect(func():
+		if is_inside_tree() and _tab == "sinoi":
+			for c in [_battery] + _sinoi_box.cards():
+				if str(c.get_meta("status_id", "energy")) == id and c.is_visible_in_tree():
+					c.grab_focus()
+	)
+
+
+## What Sinoi can do here about a card (#836): sleep for his battery and for
+## staying up, eat where there's a restaurant, the market for his Steen, the
+## embassy for what he stored with Forway. Nothing for the inn's buff.
+func _sinoi_actions(id: String) -> Array:
+	var here := str(SaveManager.data.get("location", ""))
+	var sleep := [tr("Sleep"), func(): InnScreen.go_to_bed(self)]
+	match id:
+		"energy":
+			var out := [sleep]
+			if Food.has_restaurant(here) and not Market.has_market(here):
+				out.append([tr("Eat"), _open_restaurant])
+			return out
+		"awake":
+			return [sleep]
+		"steen":
+			return [[tr("Market"), _open_market_menu]] if Market.has_market(here) else []
+		"bank":
+			return [[tr("Embassy"), func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn")]] if Loans.has_embassy(here) else []
+	return []
+
+
 func _open_restaurant() -> void:
 	var r := RestaurantPanel.open(self, _selected)
 	r.closed.connect(func():
@@ -1193,9 +1234,12 @@ func _build_away(place: Dictionary) -> void:
 	_box.add_child(_divider(tr("Travel here")))
 	var reel := ReelPicker.new()
 	reel.card_height = 60
-	# A controller (issue #816; Deovandski): left and right or L1 and R1 turn
+	# A controller (issue #816; Deovandski): left and right or L2 and R2 turn
 	# it, and A on it travels, with A on the card and on the Travel button.
-	reel.shoulders = true
+	# The triggers only once the place's panel is the tab (#836: "the carousel
+	# there can only be interacted with from the controller once the user
+	# presses A to Open a place or uses LB/RB to highlight the Place menu items").
+	reel.triggers = _tab == "place"
 	reel.chosen.connect(func(_i: int): _press_go())
 	reel.focus_entered.connect(_show_go_badge)
 	reel.focus_exited.connect(_show_go_badge)
@@ -1412,8 +1456,8 @@ func close_popup() -> void:
 func go_back() -> bool:
 	if _map.panning():
 		return true
-	# B on the place tab goes back to the world tab first (issue #532).
-	if _tab == "place":
+	# B on the place tab (or Sinoi's, #836) goes back to the world tab first (issue #532).
+	if _tab != "world":
 		set_tab("world")
 		return true
 	if docked() and _popup.visible:
@@ -1481,10 +1525,12 @@ func prompts() -> Array:
 	var fish := [["ui_fish", tr("Today's fish")]] if _map.fish_rows.has(_fish_place()) else []
 	if _tab == "place":
 		if _reel != null and is_instance_valid(_reel) and _reel.is_visible_in_tree():
-			# Another place's panel (issue #816): L1 and R1 turn the travel reel.
+			# Another place's panel (issues #816, #836): L2 and R2 turn the travel reel.
 			var travel := _reel.has_focus()
-			return [["tabs", tr("How he travels")], ["move", tr("Move")], ["ui_accept", tr("Travel") if travel else tr("Select")]] + fish + [["ui_cancel", tr("Map")]]
-		return [["tabs", tr("Map")], ["move", tr("Move")], ["ui_accept", tr("Select")]] + fish + [["ui_cancel", tr("Map")]]
+			return [["triggers", tr("How he travels")], ["tabs", tr("Sinoi")], ["move", tr("Move")], ["ui_accept", tr("Travel") if travel else tr("Select")]] + fish + [["ui_cancel", tr("Map")]]
+		return [["tabs", tr("Sinoi")], ["move", tr("Move")], ["ui_accept", tr("Select")]] + fish + [["ui_cancel", tr("Map")]]
+	if _tab == "sinoi":
+		return [["tabs", tr("Map")], ["move", tr("Move")], ["ui_accept", tr("Details")], ["ui_cancel", tr("Map")]]
 	var out := []
 	if docked() or _popup.visible:
 		out.append(["tabs", tr(str(Travel.place(_selected).get("name", _selected)))])
@@ -1546,7 +1592,7 @@ func _style_panel() -> void:
 	if style == null:
 		return
 	var pad := get_node_or_null("/root/PadInput")
-	var dim: bool = docked() and pad != null and pad.uses_buttons() and _tab == "world"
+	var dim: bool = docked() and pad != null and pad.uses_buttons() and _tab != "place"
 	var want := Color("5a6988") if dim else Color("ffd166")
 	if style.border_color != want:
 		style.border_color = want
@@ -1566,9 +1612,10 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
-		if _tab == "place" and _reel != null and is_instance_valid(_reel) and _reel.is_visible_in_tree():
-			return   # on a place's panel, L1 and R1 turn the travel reel (#816); B goes back to the map
-		set_tab("place" if _tab == "world" else "world")
+		# The tabs go round: world, place, Sinoi (#836); the travel reel turns on L2 and R2.
+		var order := ["world", "place", "sinoi"]
+		var step := 1 if event.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1
+		set_tab(order[posmod(order.find(_tab) + step, order.size())])
 		get_viewport().set_input_as_handled()
 		return
 	if _tab != "world":
@@ -1593,10 +1640,21 @@ func _input(event: InputEvent) -> void:
 
 
 ## "world": the d-pad hops between places (no focus); "place": the panel's
-## first button takes focus.
+## first button takes focus; "sinoi": his battery card does, and the d-pad
+## moves down his warning cards (#836).
 func set_tab(tab: String) -> void:
 	_tab = tab
-	if tab == "place":
+	if _reel != null and is_instance_valid(_reel):
+		_reel.triggers = tab == "place"
+		_reel._relayout()
+	var pad_node := get_node_or_null("/root/PadInput")
+	if pad_node != null:
+		for c in [_battery] + _sinoi_box.cards():
+			pad_node._allow_focus(c, tab == "sinoi")
+	if tab == "sinoi":
+		get_viewport().gui_release_focus()
+		_battery.grab_focus()
+	elif tab == "place":
 		if not _popup.visible:
 			_on_picked(_map.here)
 		var pad := get_node_or_null("/root/PadInput")

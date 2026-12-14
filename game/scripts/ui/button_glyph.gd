@@ -164,7 +164,7 @@ static func move() -> Texture2D:
 
 ## The glyphs for a name used in prompts and in text ({btn:…}, ButtonText):
 ## an action PadInput binds, "move" (the d-pad or the arrow keys), "tabs" (L1
-## and R1), "stick1" / "stick2" (finger 1's and finger 2's stick, after Swap
+## and R1), "triggers" (L2 and R2: every carousel, #836), "stick1" / "stick2" (finger 1's and finger 2's stick, after Swap
 ## the sticks), or "dpad", "lstick", "rstick", "arrows".
 static func named(what: String) -> Array:
 	var pad := _pad()
@@ -173,6 +173,8 @@ static func named(what: String) -> Array:
 			return [move()]
 		"tabs":
 			return [tex(["button", JOY_BUTTON_LEFT_SHOULDER]), tex(["button", JOY_BUTTON_RIGHT_SHOULDER])]
+		"triggers":
+			return [tex(["axis", JOY_AXIS_TRIGGER_LEFT]), tex(["axis", JOY_AXIS_TRIGGER_RIGHT])]
 		"stick1", "stick2":
 			var swapped: bool = pad != null and bool(pad.swap_sticks)
 			var left := (what == "stick1") != swapped

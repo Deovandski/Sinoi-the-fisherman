@@ -1241,7 +1241,7 @@ func _add_snacks(box: VBoxContainer) -> void:
 	box.add_child(head)
 	var reel := ReelPicker.new()
 	reel.card_height = 34
-	reel.shoulders = true
+	reel.triggers = true
 	reel.tap_chooses = true
 	var cards := []
 	for k in kinds:

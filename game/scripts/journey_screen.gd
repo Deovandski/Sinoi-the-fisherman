@@ -73,7 +73,7 @@ func _ready() -> void:
 	add_child(bg)
 	_map = MapView.new()
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_map.offset_top = 16
+	_map.offset_top = 20   # under the top row, as tall as Sinoi's upright battery (#836)
 	_map.offset_bottom = -46
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE   # the camera follows him
 	add_child(_map)
@@ -86,7 +86,7 @@ func _ready() -> void:
 	top.offset_left = 3
 	top.offset_right = -3
 	top.offset_top = 2
-	top.offset_bottom = 14
+	top.offset_bottom = 18
 	add_child(top)
 	_title = UiParts.line("", 9, Color("f3e3b3"))
 	top.add_child(_title)

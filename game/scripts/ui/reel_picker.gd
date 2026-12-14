@@ -23,9 +23,11 @@ extends Control
 ## focus. The cards fade in place instead of sliding with motion off
 ## (`animate = false`).
 ##
-## Controllers (issue #816): with `shoulders = true`, L1 and R1 turn it too
+## Controllers (issue #816): with `triggers = true`, L2 and R2 turn it too
 ## (wherever focus is, unless a panel is open over it), and their glyphs take
-## the place of ‹ ›. A on the focused reel sends `chosen` (when something
+## the place of ‹ ›. Every carousel turns on the triggers since #836
+## (Deovandski: "All carousels will now be shifted left/right with LT/RT
+## instead of LB/RB"), so the shoulders are free for a screen's tabs. A on the focused reel sends `chosen` (when something
 ## listens), and the legend's A sits on the card in view. With
 ## `tap_chooses`, a tap on the card in view sends it too (#818).
 
@@ -42,7 +44,8 @@ var frame := Color("3d5596")
 var frame_picked := Color("ffd166")
 var fill := Color("16203a")
 var animate := true
-var shoulders := false
+var triggers := false
+var _pulled := {}   # the triggers held past half-way: a pull turns it once
 var tap_chooses := false   # a tap on the card in view sends `chosen` (the snacks, #818)
 
 var index := 0
@@ -119,16 +122,16 @@ func _relayout() -> void:
 
 
 func _glyphs_shown() -> bool:
-	if not shoulders or not is_inside_tree():
+	if not triggers or not is_inside_tree():
 		return false
 	var pad := get_node_or_null("/root/PadInput")
 	return pad != null and pad.uses_buttons()
 
 
-## The arrows' width: arrow_width, or wide enough for the shoulders' glyphs.
+## The arrows' width: arrow_width, or wide enough for the triggers' glyphs.
 func _arrow_w() -> float:
 	if _glyphs_shown():
-		return maxf(arrow_width, ButtonGlyph.tex(["button", JOY_BUTTON_LEFT_SHOULDER]).get_width() + 1.0)
+		return maxf(arrow_width, ButtonGlyph.tex(["axis", JOY_AXIS_TRIGGER_LEFT]).get_width() + 1.0)
 	return arrow_width
 
 
@@ -151,18 +154,22 @@ func select_spot(glyph: Vector2) -> Vector2:
 	return Vector2(x, r.position.y - 1.0).round()
 
 
-## L1 and R1 turn the reel (`shoulders`), unless a panel is open over it.
+## L2 and R2 turn the reel (`triggers`), a card a pull, unless a panel is
+## open over it.
 func _input(event: InputEvent) -> void:
+	if not (event is InputEventJoypadMotion) or not event.axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
+		return
+	var axis: int = event.axis
+	var was := bool(_pulled.get(axis, false))
+	_pulled[axis] = event.axis_value > 0.5 if not was else event.axis_value > 0.3
+	if was or not _pulled[axis]:
+		return
 	if not _glyphs_shown() or not is_visible_in_tree() or _cards.size() < 2:
-		return
-	if not (event is InputEventJoypadButton and event.pressed):
-		return
-	if event.button_index != JOY_BUTTON_LEFT_SHOULDER and event.button_index != JOY_BUTTON_RIGHT_SHOULDER:
 		return
 	for panel in get_tree().get_nodes_in_group("closes_on_back"):
 		if panel is CanvasItem and panel.is_visible_in_tree() and not panel.is_ancestor_of(self):
 			return
-	go_to(index + (-1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1))
+	go_to(index + (-1 if axis == JOY_AXIS_TRIGGER_LEFT else 1))
 	get_viewport().set_input_as_handled()
 
 
@@ -312,12 +319,12 @@ func _style() -> void:
 	_next.disabled = index >= _cards.size() - 1
 	_prev.modulate.a = 0.35 if _prev.disabled else 1.0
 	_next.modulate.a = 0.35 if _next.disabled else 1.0
-	# L1 / R1 in place of ‹ › while a controller is in use (issue #816).
+	# L2 / R2 in place of ‹ › while a controller is in use (issues #816, #836).
 	# The reel isn't mirrored in Arabic (‹ is always on the left), so neither are they.
 	var glyphs := _glyphs_shown()
 	for b in [_prev, _next]:
 		var left: bool = b == _prev
-		b.icon = ButtonGlyph.tex(["button", JOY_BUTTON_LEFT_SHOULDER if left else JOY_BUTTON_RIGHT_SHOULDER]) if glyphs else null
+		b.icon = ButtonGlyph.tex(["axis", JOY_AXIS_TRIGGER_LEFT if left else JOY_AXIS_TRIGGER_RIGHT]) if glyphs else null
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.text = "" if glyphs else ("‹" if b == _prev else "›")
 
