@@ -45,11 +45,71 @@ func _initialize() -> void:
 	_fixed_spot()
 	_mouse_buttons()
 	_mouse_venn()
+	await _travel_reel()
+	await _explain_focus()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
 		print("All pad input tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## The travel reel on a controller (issue #816): L1 and R1 turn it, A on it
+## chooses the card in view, and the legend's A sits on that card.
+func _travel_reel() -> void:
+	_pad.use("pad")
+	var reel := ReelPicker.new()
+	reel.shoulders = true
+	reel.custom_minimum_size = Vector2(150, 0)
+	reel.size = Vector2(150, 60)
+	root.add_child(reel)
+	var cards := []
+	for i in 3:
+		var l := Label.new()
+		l.text = "Way %d" % i
+		cards.append(l)
+	reel.set_cards(cards, 0)
+	await process_frame
+	reel.grab_focus()
+	var chose := [-1]
+	reel.chosen.connect(func(i: int): chose[0] = i)
+	var r1 := InputEventJoypadButton.new()
+	r1.button_index = JOY_BUTTON_RIGHT_SHOULDER
+	r1.pressed = true
+	reel._input(r1)
+	_check(reel.index == 1, "reel: R1 turns it to the next way")
+	r1.button_index = JOY_BUTTON_LEFT_SHOULDER
+	reel._input(r1)
+	reel._input(r1)
+	_check(reel.index == 0, "reel: L1 turns it back, and stops at the first")
+	_check(reel._prev.icon != null and reel._prev.text == "", "reel: L1 and R1 glyphs in place of the arrows")
+	var a := InputEventJoypadButton.new()
+	a.button_index = JOY_BUTTON_A
+	a.pressed = true
+	_pad._input(a)
+	_check(chose[0] == 0, "reel: A on it chooses the way in view")
+	var spot: Vector2 = load("res://scripts/autoload/prompts.gd").select_spot(reel, Vector2(9, 9))
+	_check(reel._window.get_global_rect().grow(2).has_point(spot), "reel: the legend's A sits on the card in view")
+	_pad.use("touch")
+	_check(reel._prev.icon == null and reel._prev.text == "‹", "reel: back to touch, the arrows come back")
+	reel.free()
+
+
+## A control that explains itself but isn't a button shows a focus frame
+## (issue #816: the route line took focus with nothing to show for it).
+func _explain_focus() -> void:
+	_pad.use("pad")
+	var row := HBoxContainer.new()
+	var l := Label.new()
+	l.text = "Sanbi > Blood"
+	row.add_child(l)
+	root.add_child(row)
+	Explain.attach(row, "The way there", "Sanbi, Blood")
+	await process_frame
+	_check(row.focus_mode == Control.FOCUS_ALL, "explained row: a controller can focus it")
+	_check(row.draw.is_connected((row.get_meta(Explain.META) as Explain)._draw_focus), "explained row: it draws a focus frame")
+	_pad.use("touch")
+	row.free()
 
 
 func _kinds() -> void:

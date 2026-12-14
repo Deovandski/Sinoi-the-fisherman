@@ -22,8 +22,16 @@ extends Control
 ## border colours) and fill. Keyboard: left and right move it when it has
 ## focus. The cards fade in place instead of sliding with motion off
 ## (`animate = false`).
+##
+## Controllers (issue #816): with `shoulders = true`, L1 and R1 turn it too
+## (wherever focus is, unless a panel is open over it), and their glyphs take
+## the place of ‹ ›. A on the focused reel sends `chosen` (when something
+## listens), and the legend's A sits on the card in view.
 
 signal picked(index: int)
+## A on the focused reel (a controller or the keyboard): the card in view is
+## the one wanted.
+signal chosen(index: int)
 
 var card_height := 56.0
 var sliver := 6.0
@@ -33,6 +41,7 @@ var frame := Color("3d5596")
 var frame_picked := Color("ffd166")
 var fill := Color("16203a")
 var animate := true
+var shoulders := false
 
 var index := 0
 var _asked_height := 0.0   # card_height as set; the reel never goes shorter
@@ -80,6 +89,79 @@ func _init() -> void:
 	_dots.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_dots)
 	resized.connect(_layout)
+
+
+func _ready() -> void:
+	var pad := get_node_or_null("/root/PadInput")
+	if pad != null:
+		pad.kind_changed.connect(func(_kind: String) -> void: _relayout())
+		pad.glyphs_changed.connect(_relayout)
+	focus_entered.connect(queue_redraw)
+	focus_exited.connect(queue_redraw)
+	_relayout()
+
+
+## Focused by a controller: the frame a focused button has (the theme's).
+func _draw() -> void:
+	if not has_focus():
+		return
+	var pad := get_node_or_null("/root/PadInput")
+	if pad != null and pad.uses_buttons():
+		draw_rect(Rect2(Vector2(-1, -1), Vector2(size.x + 2, card_height + 2)), Color("f3e3b3"), false, 1.0)
+
+
+## The arrows turn into L1 / R1 (or back) when the input changes.
+func _relayout() -> void:
+	_style()
+	_layout()
+
+
+func _glyphs_shown() -> bool:
+	if not shoulders or not is_inside_tree():
+		return false
+	var pad := get_node_or_null("/root/PadInput")
+	return pad != null and pad.uses_buttons()
+
+
+## The arrows' width: arrow_width, or wide enough for the shoulders' glyphs.
+func _arrow_w() -> float:
+	if _glyphs_shown():
+		return maxf(arrow_width, ButtonGlyph.tex(["button", JOY_BUTTON_LEFT_SHOULDER]).get_width() + 1.0)
+	return arrow_width
+
+
+## A (PadInput, issue #816): the card in view is chosen, if anyone listens.
+func pad_accept() -> bool:
+	if chosen.get_connections().is_empty() or _cards.is_empty():
+		return false
+	chosen.emit(index)
+	return true
+
+
+## Where the legend's A goes (Prompts.select_spot): the top end corner of the
+## card in view.
+func select_spot(glyph: Vector2) -> Vector2:
+	var r := _window.get_global_rect()
+	var w := _card_width()
+	var left := r.position.x + sliver + gap
+	# The reading end's corner, as Prompts puts it on a control with no words.
+	var x := left - 1.0 if is_layout_rtl() else left + w - glyph.x + 1.0
+	return Vector2(x, r.position.y - 1.0).round()
+
+
+## L1 and R1 turn the reel (`shoulders`), unless a panel is open over it.
+func _input(event: InputEvent) -> void:
+	if not _glyphs_shown() or not is_visible_in_tree() or _cards.size() < 2:
+		return
+	if not (event is InputEventJoypadButton and event.pressed):
+		return
+	if event.button_index != JOY_BUTTON_LEFT_SHOULDER and event.button_index != JOY_BUTTON_RIGHT_SHOULDER:
+		return
+	for panel in get_tree().get_nodes_in_group("closes_on_back"):
+		if panel is CanvasItem and panel.is_visible_in_tree() and not panel.is_ancestor_of(self):
+			return
+	go_to(index + (-1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1))
+	get_viewport().set_input_as_handled()
 
 
 ## Fills the reel with `controls` (one per card) and shows card `start`.
@@ -143,7 +225,7 @@ func _slim(b: Button) -> void:
 
 
 func _card_width() -> float:
-	return maxf(size.x - 2.0 * arrow_width - 2.0 * sliver - 2.0 * gap, 20.0)
+	return maxf(size.x - 2.0 * _arrow_w() - 2.0 * sliver - 2.0 * gap, 20.0)
 
 
 ## Where the strip sits for card `i`: its left neighbour peeks in by `sliver`.
@@ -152,12 +234,13 @@ func _offset_for(i: int) -> float:
 
 
 func _layout() -> void:
-	_window.position = Vector2(arrow_width, 0)
-	_window.size = Vector2(maxf(size.x - 2.0 * arrow_width, 0.0), card_height)
+	var aw := _arrow_w()
+	_window.position = Vector2(aw, 0)
+	_window.size = Vector2(maxf(size.x - 2.0 * aw, 0.0), card_height)
 	_prev.position = Vector2(0, 0)
-	_prev.size = Vector2(arrow_width, card_height)
-	_next.position = Vector2(size.x - arrow_width, 0)
-	_next.size = Vector2(arrow_width, card_height)
+	_prev.size = Vector2(aw, card_height)
+	_next.position = Vector2(size.x - aw, 0)
+	_next.size = Vector2(aw, card_height)
 	_dots.position = Vector2(0, card_height + 2)
 	_dots.size = Vector2(size.x, 2)
 	var w := _card_width()
@@ -227,6 +310,14 @@ func _style() -> void:
 	_next.disabled = index >= _cards.size() - 1
 	_prev.modulate.a = 0.35 if _prev.disabled else 1.0
 	_next.modulate.a = 0.35 if _next.disabled else 1.0
+	# L1 / R1 in place of ‹ › while a controller is in use (issue #816).
+	# The reel isn't mirrored in Arabic (‹ is always on the left), so neither are they.
+	var glyphs := _glyphs_shown()
+	for b in [_prev, _next]:
+		var left: bool = b == _prev
+		b.icon = ButtonGlyph.tex(["button", JOY_BUTTON_LEFT_SHOULDER if left else JOY_BUTTON_RIGHT_SHOULDER]) if glyphs else null
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.text = "" if glyphs else ("‹" if b == _prev else "›")
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -251,7 +342,7 @@ func _gui_input(event: InputEvent) -> void:
 				go_to(nearest)
 			else:
 				# A tap on a neighbour's sliver turns to it.
-				var x: float = event.position.x - arrow_width
+				var x: float = event.position.x - _arrow_w()
 				if x < sliver + gap:
 					go_to(index - 1)
 				elif x > _window.size.x - sliver - gap:

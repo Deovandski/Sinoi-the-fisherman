@@ -324,6 +324,8 @@ func _place_menu_badge() -> void:
 static func select_spot(c: Control, glyph: Vector2) -> Variant:
 	if c.is_in_group("back_button") or c.is_in_group("close_button") or c.has_meta("pad_handles"):
 		return null   # B is on them already; a control with its own cursor shows it there
+	if c.has_method("select_spot"):
+		return c.select_spot(glyph)   # its own spot (the reel's card in view, #816)
 	var r := c.get_global_rect()
 	var mid_y := roundf(r.get_center().y - glyph.y / 2.0)
 	if not (c is Button) or (c as Button).text.strip_edges() == "":

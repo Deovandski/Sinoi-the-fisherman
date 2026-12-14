@@ -117,6 +117,15 @@ Deo, after playing it: "can we have (A) or the equivalent of selection appear by
 - **A by the focused button**, on every screen: the select button's glyph next to its words, on the reading-start side (after them when an icon is there, on the right in Arabic), or on the corner of a button with no words. Back and close buttons keep their B. Like Dave the Diver, the button you're on says what pressing does.
 - **Directions go where they point**, on every screen: the nearest button in line (the same row for left and right, the same column for up and down), else the nearest that way, the sideways distance counting less (Android's focus finder weighs them 13 to 1). Nothing that way: focus stays put. Godot's own search picked by distance alone, so right from Achievements went down to Play.
 
+## The travel reel, and a frame on everything focused (#816)
+
+Deovandski (2026-12-13), on a controller: the route line ("Sanbi ››› 3 places ››› Blood") "is not highlighted", and "When the user presses A on a place to travel to on the world map, it highlights the options on travel here And the user can use the left/right on dpad, and have LB/LT on the buttons of the carousel to go back/forth between the options. Have the A button appear on the current selection and the button below 'Travel'".
+
+- **A frame on anything focused.** A control that explains itself (`Explain.attach`) can take a controller's focus even when it isn't a button: the route line, the chips. It now shows that with the frame a focused button has (`Explain._draw_focus`). A control that draws its own focus sets the meta `own_focus_look`.
+- **A on another place goes straight to how he travels.** The place panel's focus lands on the travel reel. Left and right on the d-pad, and the shoulders (L1 and R1, LB and RB on an Xbox pad), turn it; their glyphs take the place of ‹ ›. On that panel the shoulders turn the reel instead of switching back to the map; B goes back to the map. I read "LB/LT" as the two shoulders, since the left trigger is a finger in the fight box *(inferred)*.
+- **A shows on the card in view and on the Travel button,** and A on the reel travels (`ReelPicker.chosen`). With no money for the way, the button is greyed and A does nothing. The legend says "L1 R1 How he travels" and "A Travel".
+- **For any screen:** a control can take A itself with `pad_accept() -> bool` (PadInput asks it first) and say where the legend's A goes with `select_spot(glyph)` (Prompts asks it).
+
 ## Hold to play (#541)
 
 Deo's answer to question 4 ("yes!"), and on which games: "It will be good to test the variant of it on these" (the three Ready games). Like Dave the Diver's "Automate button tapping", it's for everyone, touch and controller alike:
