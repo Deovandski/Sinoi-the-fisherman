@@ -308,6 +308,11 @@ msgstr ""
 msgid "A legend or a Hash fish by day"
 msgstr ""
 
+#: scripts/map/quests.gd
+#, c-format
+msgid "A legendary %s"
+msgstr ""
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr ""
@@ -509,6 +514,10 @@ msgstr ""
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "A rumour on the road"
 msgstr ""
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
@@ -2747,7 +2756,7 @@ msgid "During the festival a White Roundie is always on the shore there, eats mo
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -4581,10 +4590,6 @@ msgstr ""
 msgid "Humans taste good."
 msgstr ""
 
-#: scripts/journey_screen.gd
-msgid "Hurry"
-msgstr ""
-
 #: scripts/good_ending.gd
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr ""
@@ -4813,6 +4818,14 @@ msgstr ""
 
 #: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "It's in your quests now."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "It's in your quests now. Track it in the Journal."
 msgstr ""
 
 #: scripts/fight/modes/spinning_snag.gd
@@ -6178,6 +6191,7 @@ msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
+#: scripts/journey_screen.gd
 #: scripts/main.gd
 #: scripts/play_map.gd
 #: scripts/touch_test.gd
@@ -9410,6 +9424,11 @@ msgstr ""
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr ""
 
+#: scripts/map/quests.gd
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr ""
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr ""
@@ -10373,6 +10392,11 @@ msgstr ""
 msgid "Word from %s"
 msgstr ""
 
+#: scripts/map/quests.gd
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr ""
+
 #: scripts/ui/settings_panel.gd
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr ""
@@ -10477,6 +10501,11 @@ msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] ""
 msgstr[1] ""
+
+#: scripts/map/quests.gd
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr ""
 
 #: scripts/map/quests.gd
 #, c-format

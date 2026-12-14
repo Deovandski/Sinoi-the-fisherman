@@ -11,6 +11,7 @@ var _failures := 0
 func _init() -> void:
 	_test_tracking()
 	_test_every_quest()
+	_test_rumours()
 	_test_achievements()
 	_test_contract_kept()
 	_test_contract_broken()
@@ -52,6 +53,46 @@ func _test_every_quest() -> void:
 	_check(achievements.size() == Achievements.all().size(), "every achievement is an open quest (%d)" % achievements.size())
 	_check(Quests.list(all).filter(func(q): return str(q.kind) == "contract").size() == 3, "and the stranger's contracts: out, kept, broken")
 	_check(Quests.list(save).is_empty(), "the save it started from is untouched")
+
+
+## Word of a legend on the road (#828): a quest that raises that legend's
+## chance at its place until its days run out, done when landed there.
+func _test_rumours() -> void:
+	var save := _save()
+	var trip := Travel.find("Sanbi", "Forway")
+	var word := {}
+	for day in range(1, 3000):
+		var r := RoadEvents.roll(day, trip, 0)
+		if str(r.get("kind", "")) == "legend":
+			word = r
+			break
+	_check(not word.is_empty() and not Travel.fishing(str(word.place)).is_empty() and FishCatalog.at_place(str(word.place)).any(func(f): return str(f.id) == str(word.fish)), "the road tells of a legend that lives where it says (%s at %s)" % [str(word.get("fish", "")), str(word.get("place", ""))])
+	var day := int(save.play.day)
+	var id := Quests.add_rumour(save, str(word.fish), str(word.place), day + 4)
+	var q := Quests.find(save, id)
+	_check(str(q.kind) == "rumour" and bool(q.tracked) and bool(q.news), "it becomes a tracked quest, with news")
+	_check(Quests.add_rumour(save, str(word.fish), str(word.place), day + 9) == id, "the same word again adds nothing")
+	_check(Quests.legend_boost(save, str(word.place), str(word.fish), day + 4) > 1.0, "its legends bite more often there, to its last day")
+	_check(Quests.legend_boost(save, str(word.place), "nothing_here", day) == 1.0 and Quests.legend_boost(save, "Nowhere", str(word.fish), day) == 1.0, "only that fish, only there")
+	var v := Quests.view(save, q)
+	_check(str(v.title) != "" and "%" not in str(v.text) and v.icon is Texture2D, "it reads: a title, its words, the fish's picture")
+	Quests.legend_landed(save, str(word.fish), str(word.place))
+	_check(str(Quests.find(save, id).state) == Quests.DONE and Quests.legend_boost(save, str(word.place), str(word.fish), day) == 1.0, "landed there: done, and the boost goes")
+	var cold := Quests.add_rumour(save, str(word.fish), str(word.place), day + 1)
+	save.play.day = day + 2
+	Quests.refresh(save)
+	_check(str(Quests.find(save, cold).state) == Quests.FAILED, "past its days, the word goes cold")
+	# The boost reaches the bite: with it, a legend bites far more often.
+	var fish := FishCatalog.entry(str(word.fish))
+	var rng := RandomNumberGenerator.new()
+	var plain := 0
+	var told := 0
+	for k in 4000:
+		rng.seed = k
+		plain += 1 if FishCatalog.is_legend(Trip.age_roll(fish, {"kind": "ocean", "place": str(word.place)}, 1, false, {"rarity": 0.0}, rng)) else 0
+		rng.seed = k
+		told += 1 if FishCatalog.is_legend(Trip.age_roll(fish, {"kind": "ocean", "place": str(word.place)}, 1, false, {"rarity": 0.0}, rng, false, 6.0)) else 0
+	_check(told > plain * 3, "the bite roll takes the boost (%d legends against %d)" % [told, plain])
 
 
 func _test_achievements() -> void:

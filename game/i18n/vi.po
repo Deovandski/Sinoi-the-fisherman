@@ -283,6 +283,10 @@ msgstr "Cá huyền thoại hoặc cá Hash ban đêm"
 msgid "A legend or a Hash fish by day"
 msgstr "Cá huyền thoại hoặc cá Hash ban ngày"
 
+#, c-format
+msgid "A legendary %s"
+msgstr "Một con %s huyền thoại"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Một đoạn dây leo cao su của Wood People. Dùng làm dây thừng được."
@@ -462,6 +466,9 @@ msgstr "Lươn đá cuộn thành vòng. Rơi qua các vòng cuộn của nó, r
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "Một tấm chăn cuộn và một viên đá fost để soi đường. Tốt hơn nằm đất trống."
+
+msgid "A rumour on the road"
+msgstr "Lời đồn trên đường"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -2342,8 +2349,8 @@ msgstr "Dugoshi"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Trong lễ hội, bờ biển ở đó luôn có một con White Roundie, nó ăn nhiều cá hơn và trả ơn thường xuyên hơn."
 
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr "Mỗi vòng là một ngày trên đường và một đêm: cạnh đống lửa trại, ở quán trọ ven đường hoặc dưới bầu trời sao. Đường chính giữa các vương quốc rẻ hơn và có nhiều quán trọ hơn. Trên đường có đủ chuyện, tốt và xấu. Giác quan nguy hiểm báo trước cho bạn. Quay lại nếu đổi ý; Đi nhanh sẽ nhanh hơn."
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
+msgstr "Mỗi vòng là một ngày trên đường và một đêm: cạnh đống lửa trại, ở quán trọ ven đường hoặc dưới bầu trời sao. Đường chính giữa các vương quốc rẻ hơn và có nhiều quán trọ hơn. Trên đường có đủ chuyện, tốt và xấu. Giác quan nguy hiểm báo trước cho bạn. Quay lại nếu đổi ý."
 
 #, c-format
 msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
@@ -3931,9 +3938,6 @@ msgstr "Chào nhé, anh bạn!"
 msgid "Humans taste good."
 msgstr "Người ngon lắm."
 
-msgid "Hurry"
-msgstr "Đi nhanh"
-
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr "Tôi đã giữ Sinoi khỏi tay bọn cho vay nặng lãi đến tận năm 1025 A.G. Bạn làm được không?"
 
@@ -4120,6 +4124,12 @@ msgstr "Nó tò mò…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Nó no rồi. Nó lăn ngửa ra đòi gãi bụng. Có lẽ mai nó lại ăn."
+
+msgid "It's in your quests now."
+msgstr "Giờ nó nằm trong nhiệm vụ của bạn."
+
+msgid "It's in your quests now. Track it in the Journal."
+msgstr "Giờ nó nằm trong nhiệm vụ của bạn. Theo dõi trong Nhật ký."
 
 msgid "It's loosening"
 msgstr "Nó đang lỏng ra"
@@ -7995,6 +8005,10 @@ msgstr "White Roundie đang từ Whiteland lên, và %s mở lễ hội đón ch
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Cả dàn nhân vật cúi chào bạn. Bạn đã làm tốt hơn Sinoi trong bộ truyện #HusbandOutWorld rất nhiều."
 
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr "Tin đã nguội: không con %s huyền thoại nào được câu ở %s kịp lúc."
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "Bản đồ thế giới bằng những đường đồng mức của người đo đạc."
@@ -8820,6 +8834,10 @@ msgstr "Thăn bò Wooly"
 msgid "Word from %s"
 msgstr "Tin từ %s"
 
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Lời đồn trên đường: một con %s huyền thoại được thấy ở %s. Con huyền thoại của nó cắn câu ở đó nhiều gấp %d lần đến %s, với cần câu sapphire nặng."
+
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "Chữ ở cuối màn hình cho các âm thanh quan trọng: cá cắn câu, đứt dây, trượt."
 
@@ -8908,6 +8926,10 @@ msgstr "Bạn không bắt được Selazara, bạn bắt được cái áo kho�
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "Bạn đã giữ ông câu cá suốt %d ngày."
+
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr "Bạn đã câu được con %s huyền thoại ở %s."
 
 #, c-format
 msgid "You lent %s to a stranger on a blood contract. Due back %s."

@@ -283,6 +283,10 @@ msgstr "밤의 전설 물고기나 해시 물고기"
 msgid "A legend or a Hash fish by day"
 msgstr "낮의 전설 물고기나 해시 물고기"
 
+#, c-format
+msgid "A legendary %s"
+msgstr "전설의 %s"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "우드 피플의 고무 같은 덩굴 한 토막. 밧줄로 쓸 만해요."
@@ -462,6 +466,9 @@ msgstr "고리처럼 몸을 마는 바위 장어. 똬리 사이로 떨어진 뒤
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "돌돌 만 담요와 불빛용 포스트석. 맨땅보다 나아요."
+
+msgid "A rumour on the road"
+msgstr "길 위의 소문"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -2342,8 +2349,8 @@ msgstr "두고시"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "축제 동안 그곳 물가에는 늘 화이트 라운디가 있고, 물고기를 더 먹고, 보답도 더 자주 해요."
 
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr "원 하나는 길 위의 하루와 하룻밤이에요: 모닥불 옆, 길가 여관, 또는 별 아래에서. 왕국 사이의 큰길은 더 싸고 여관도 많아요. 길에서는 좋은 일도 나쁜 일도 생겨요. 위험 감지가 미리 알려 줘요. 마음이 바뀌면 되돌아가요. 서두르기로 더 빨리 가요."
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
+msgstr "원 하나는 길 위의 하루와 하룻밤이에요: 모닥불 옆, 길가 여관, 또는 별 아래에서. 왕국 사이의 큰길은 더 싸고 여관도 많아요. 길에서는 좋은 일도 나쁜 일도 생겨요. 위험 감지가 미리 알려 줘요. 마음이 바뀌면 되돌아가요."
 
 #, c-format
 msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
@@ -3931,9 +3938,6 @@ msgstr "안녕하신가, 친구!"
 msgid "Humans taste good."
 msgstr "인간은 맛있지."
 
-msgid "Hurry"
-msgstr "서두르기"
-
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr "A.G. 1025년까지 시노이를 사채업자의 손아귀에서 지켜 냈어요. 당신도 할 수 있나요?"
 
@@ -4120,6 +4124,12 @@ msgstr "궁금해하는 것 같다…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "배가 불렀어요. 배를 문질러 달라고 벌러덩 누워요. 내일 또 먹을지도 몰라요."
+
+msgid "It's in your quests now."
+msgstr "이제 퀘스트에 있어요."
+
+msgid "It's in your quests now. Track it in the Journal."
+msgstr "이제 퀘스트에 있어요. 일지에서 추적하세요."
 
 msgid "It's loosening"
 msgstr "느슨해지고 있어요"
@@ -7995,6 +8005,10 @@ msgstr "화이트 라운디들이 화이트랜드에서 올라오고 있어요. 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "모든 등장인물이 당신에게 고개 숙여 인사해요. #HusbandOutWorld 시리즈 속 시노이보다 훨씬 잘했어요."
 
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr "소문이 식었어요: 전설의 %s을(를) %s에서 제때 낚지 못했어요."
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "측량사의 등고선으로 그린 세계 지도."
@@ -8820,6 +8834,10 @@ msgstr "울리 필레 미뇽"
 msgid "Word from %s"
 msgstr "%s에서 온 소식"
 
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "길 위의 소문: 전설의 %s이(가) %s에서 목격됐어요. 그곳에선 전설이 %d배 더 자주 물어요, %s까지, 무거운 사파이어 낚싯대로."
+
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "중요한 소리를 화면 아래에 글자로 보여 줘요: 입질, 줄 끊김, 실수."
 
@@ -8908,6 +8926,10 @@ msgstr "셀라자라를 잡은 게 아니라 그 외투를 잡은 거예요. 포
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "당신은 그를 %d일 동안 낚시하게 했어요."
+
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr "전설의 %s을(를) %s에서 낚았어요."
 
 #, c-format
 msgid "You lent %s to a stranger on a blood contract. Due back %s."

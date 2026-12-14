@@ -283,6 +283,10 @@ msgstr "ปลาตำนานหรือปลาแฮชตอนกลา
 msgid "A legend or a Hash fish by day"
 msgstr "ปลาตำนานหรือปลาแฮชตอนกลางวัน"
 
+#, c-format
+msgid "A legendary %s"
+msgstr "%s ในตำนาน"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "เถายางของวูดพีเพิลท่อนหนึ่ง ใช้เป็นเชือกได้"
@@ -462,6 +466,9 @@ msgstr "ปลาไหลหินที่ขดเป็นวง ทิ้�
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "ผ้าห่มม้วนกับหินฟอสต์ไว้ส่องทาง ดีกว่านอนพื้นเปล่า"
+
+msgid "A rumour on the road"
+msgstr "ข่าวลือระหว่างทาง"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -2342,8 +2349,8 @@ msgstr "ดูโกชิ"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "ระหว่างเทศกาล ชายฝั่งที่นั่นจะมีไวต์ราวนดีอยู่เสมอ มันกินปลามากขึ้น และตอบแทนบ่อยขึ้น"
 
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr "แต่ละวงคือหนึ่งวันบนถนนและหนึ่งคืน: ข้างกองไฟ ที่โรงเตี๊ยมริมทาง หรือใต้แสงดาว ถนนสายหลักระหว่างอาณาจักรถูกกว่าและมีโรงเตี๊ยมมากกว่า ระหว่างทางมีเรื่องเกิดขึ้น ทั้งดีและร้าย สัมผัสอันตรายเตือนล่วงหน้า เดินกลับได้ถ้าเปลี่ยนใจ ปุ่ม รีบ จะไปเร็วขึ้น"
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
+msgstr "แต่ละวงคือหนึ่งวันบนถนนและหนึ่งคืน: ข้างกองไฟ ที่โรงเตี๊ยมริมทาง หรือใต้แสงดาว ถนนสายหลักระหว่างอาณาจักรถูกกว่าและมีโรงเตี๊ยมมากกว่า ระหว่างทางมีเรื่องเกิดขึ้น ทั้งดีและร้าย สัมผัสอันตรายเตือนล่วงหน้า เดินกลับได้ถ้าเปลี่ยนใจ"
 
 #, c-format
 msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
@@ -3931,9 +3938,6 @@ msgstr "หวัดดี เพื่อนยาก!"
 msgid "Humans taste good."
 msgstr "มนุษย์รสชาติดี"
 
-msgid "Hurry"
-msgstr "รีบ"
-
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr "ฉันพาซีนอยรอดจากมือเจ้าหนี้นอกระบบมาจนถึงปี 1025 A.G. คุณทำได้ไหม?"
 
@@ -4120,6 +4124,12 @@ msgstr "มันสงสัยอยู่…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "มันอิ่มแล้ว มันพลิกหงายให้ลูบท้อง พรุ่งนี้อาจจะกินอีก"
+
+msgid "It's in your quests now."
+msgstr "เพิ่มในภารกิจของคุณแล้ว"
+
+msgid "It's in your quests now. Track it in the Journal."
+msgstr "เพิ่มในภารกิจของคุณแล้ว ติดตามได้ในสมุดบันทึก"
 
 msgid "It's loosening"
 msgstr "มันเริ่มหลวม"
@@ -7995,6 +8005,10 @@ msgstr "ไวต์ราวนดีกำลังขึ้นมาจาก
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "ตัวละครทั้งหมดโค้งให้คุณ คุณทำได้ดีกว่าซีนอยในซีรีส์ #HusbandOutWorld มาก"
 
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr "ข่าวเงียบไปแล้ว: ไม่มี %s ในตำนานถูกตกได้ที่ %s ทันเวลา"
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "แผนที่โลกเป็นเส้นชั้นความสูงแบบนักสำรวจ"
@@ -8820,6 +8834,10 @@ msgstr "ฟิเลมิยองวูลลี"
 msgid "Word from %s"
 msgstr "ข่าวจาก %s"
 
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "ข่าวลือระหว่างทาง: มีคนเห็น %s ในตำนานที่ %s ตัวในตำนานจะกินเบ็ดที่นั่นบ่อยขึ้น %d เท่าจนถึง %s ด้วยคันเบ็ดไพลินหนัก"
+
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "ข้อความด้านล่างจอสำหรับเสียงสำคัญ: ปลากินเบ็ด สายขาด พลาด"
 
@@ -8908,6 +8926,10 @@ msgstr "คุณไม่ได้จับเซลาซารา คุณ�
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "คุณทำให้เขาตกปลาได้ %d วัน"
+
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr "คุณตก %s ในตำนานได้ที่ %s"
 
 #, c-format
 msgid "You lent %s to a stranger on a blood contract. Due back %s."

@@ -164,7 +164,8 @@ static func _region(a: String, b: String) -> String:
 
 
 ## What circle `i` of `trip` holds on game day `day`: {} (nothing),
-## {"kind": "encounter", "id"} or {"kind": "omen", "id"}.
+## {"kind": "encounter", "id"}, {"kind": "omen", "id"} or, word of a legend
+## (#828, the road half of #728), {"kind": "legend", "fish", "place"}.
 ## `cut` comes off the encounter chance (an Egua, a wagon: issue #279).
 static func roll(day: int, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
 	var leg := leg_at(trip, i)
@@ -187,9 +188,42 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
 				return {"kind": "encounter", "id": str(e.id)}
 		return {"kind": "encounter", "id": str(pool[pool.size() - 1].id)}
 	var omens: Array = config().get("omens", [])
-	if r < chance + float(config().get("chances", {}).get("omen", 0.07)) and not omens.is_empty():
+	var omen := float(config().get("chances", {}).get("omen", 0.07))
+	if r < chance + omen and not omens.is_empty():
 		return {"kind": "omen", "id": str(omens[rng.randi() % omens.size()].id)}
+	if r < chance + omen + float(config().get("chances", {}).get("legend", 0.0)):
+		var word := legend_word(trip, leg, rng)
+		if not word.is_empty():
+			return word
 	return {}
+
+
+## Word of a legend (#828; #728: "Rumours tell Sinoi where a legendary fish
+## has been seen"): a fishing place near the road (this leg's ends, or where
+## he's going) and a fish that lives there and can bite as a legend. {} when
+## none fits.
+static func legend_word(trip: Dictionary, leg: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+	var near: Array = []
+	for p in [str(leg.get("to", "")), str(leg.get("from", "")), str(trip.get("to", ""))]:
+		if p != "" and not near.has(p) and not Travel.fishing(p).is_empty():
+			near.append(p)
+	if near.is_empty():
+		return {}
+	var place: String = near[rng.randi() % near.size()]
+	var fish := FishCatalog.at_place(place).filter(func(f): return FishCatalog.can_be_legend(f))
+	if fish.is_empty():
+		return {}
+	return {"kind": "legend", "fish": str(fish[rng.randi() % fish.size()].id), "place": place}
+
+
+## How long word of a legend holds, in days, and how many times as often its
+## legends bite there meanwhile (road_events.json "legend_rumour").
+static func legend_days() -> int:
+	return int(config().get("legend_rumour", {}).get("days", 4))
+
+
+static func legend_boost() -> float:
+	return float(config().get("legend_rumour", {}).get("boost", 6.0))
 
 
 ## Every circle that holds something on a trip set out on `start_day` (circle

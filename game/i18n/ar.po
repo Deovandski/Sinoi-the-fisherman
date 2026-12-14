@@ -283,6 +283,10 @@ msgstr "سمكة أسطورية أو سمكة هاش ليلًا"
 msgid "A legend or a Hash fish by day"
 msgstr "سمكة أسطورية أو سمكة هاش نهارًا"
 
+#, c-format
+msgid "A legendary %s"
+msgstr "%s أسطوري"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "قطعة من كرمة وود بيبول المطاطية. تصلح حبلًا."
@@ -467,6 +471,9 @@ msgstr "ثعبان صخور يلتفّ كحلقة. اسقط عبر لفّاته�
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "بطانية ملفوفة وحجر فوست للإضاءة. أفضل من الأرض العارية."
+
+msgid "A rumour on the road"
+msgstr "إشاعة على الطريق"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -2512,8 +2519,8 @@ msgstr "دوغوشي"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "خلال المهرجان يكون هناك دائمًا وايت راوندي على الشاطئ، يأكل سمكًا أكثر، ويردّ الجميل أكثر."
 
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr "كل دائرة يوم على الطريق وليلة: بجانب نار مخيّم، أو في نُزُل على الطريق، أو تحت النجوم. الطرق الرئيسية بين الممالك أرخص وفيها نُزُل أكثر. تحدث أشياء على الطريق، جيدة وسيئة. حاسة الخطر تنبّهك مسبقًا. ارجع إن غيّرت رأيك؛ «أسرِع» يمضي أسرع."
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
+msgstr "كل دائرة يوم على الطريق وليلة: بجانب نار مخيّم، أو في نُزُل على الطريق، أو تحت النجوم. الطرق الرئيسية بين الممالك أرخص وفيها نُزُل أكثر. تحدث أشياء على الطريق، جيدة وسيئة. حاسة الخطر تنبّهك مسبقًا. ارجع إن غيّرت رأيك."
 
 #, c-format
 msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
@@ -4141,9 +4148,6 @@ msgstr "أهلًا يا صاحبي!"
 msgid "Humans taste good."
 msgstr "البشر طعمهم لذيذ."
 
-msgid "Hurry"
-msgstr "أسرِع"
-
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr "أبقيت سينوي بعيدًا عن أيدي المرابين حتى ⁦1025 A.G.⁩. هل تستطيع؟"
 
@@ -4335,6 +4339,12 @@ msgstr "إنها فضولية…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "لقد شبع. يتقلّب على ظهره لتفرك بطنه. ربما يأكل مجددًا غدًا."
+
+msgid "It's in your quests now."
+msgstr "صارت الآن في مهامك."
+
+msgid "It's in your quests now. Track it in the Journal."
+msgstr "صارت الآن في مهامك. تتبّعها في اليوميات."
 
 msgid "It's loosening"
 msgstr "إنها ترتخي"
@@ -8270,6 +8280,10 @@ msgstr "الوايت راونديز قادمون من وايتلاند، و%s ت
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "طاقم الشخصيات كله ينحني لك. لقد أبليت أفضل بكثير مما فعل سينوي في سلسلة #HusbandOutWorld."
 
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr "بردت الأخبار: لم يُصطد %s أسطوري في %s في الوقت."
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "خريطة العالم كحلقات ارتفاع يرسمها مسّاح."
@@ -9110,6 +9124,10 @@ msgstr "فيليه مينيون وولي"
 msgid "Word from %s"
 msgstr "أخبار من %s"
 
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "يقال على الطريق: شوهد %s أسطوري في %s. تعلق أساطيره هناك أكثر بـ%d مرات حتى %s، بصنارة ياقوت ثقيلة."
+
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "كلمات أسفل الشاشة للأصوات المهمة: تعلّق سمكة، انقطاع الخيط، خطأ."
 
@@ -9203,6 +9221,10 @@ msgstr[2] "أبقيته يصطاد يومين %d."
 msgstr[3] "أبقيته يصطاد %d أيام."
 msgstr[4] "أبقيته يصطاد %d يومًا."
 msgstr[5] "أبقيته يصطاد %d يوم."
+
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr "اصطدت الـ%s الأسطوري في %s."
 
 #, c-format
 msgid "You lent %s to a stranger on a blood contract. Due back %s."

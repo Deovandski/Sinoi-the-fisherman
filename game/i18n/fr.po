@@ -283,6 +283,10 @@ msgstr "Une légende ou un poisson Hash la nuit"
 msgid "A legend or a Hash fish by day"
 msgstr "Une légende ou un poisson Hash le jour"
 
+#, c-format
+msgid "A legendary %s"
+msgstr "Un %s légendaire"
+
 #. data/junk.json: junk_rubbery_vine.lore (a line about it)
 msgid "A length of the Wood People's rubbery vine. Good as rope."
 msgstr "Un bout de liane caoutchouteuse des Wood People. Bon comme corde."
@@ -463,6 +467,9 @@ msgstr "Une murène de rocher qui s’enroule en anneau. Descends à travers ses
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "Une couverture roulée et une pierre de fost pour y voir. Mieux que la terre nue."
+
+msgid "A rumour on the road"
+msgstr "Une rumeur sur la route"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -2376,8 +2383,8 @@ msgstr "Dugoshi"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Pendant la fête, un White Roundie est toujours sur ce rivage ; il mange plus de poissons et te rend la pareille plus souvent."
 
-msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."
-msgstr "Chaque cercle est une journée de route et une nuit : près d'un feu de camp, dans une auberge de route ou sous les étoiles. Les routes principales entre les royaumes sont moins chères et ont plus d'auberges. Il se passe des choses sur la route, bonnes et mauvaises. Le sens du danger te prévient. Fais demi-tour si tu changes d'avis ; Se presser va plus vite."
+msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
+msgstr "Chaque cercle est une journée de route et une nuit : près d'un feu de camp, dans une auberge de route ou sous les étoiles. Les routes principales entre les royaumes sont moins chères et ont plus d'auberges. Il se passe des choses sur la route, bonnes et mauvaises. Le sens du danger te prévient. Fais demi-tour si tu changes d'avis."
 
 #, c-format
 msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps sets how full he wakes: the better the bed, the more."
@@ -3973,9 +3980,6 @@ msgstr "Salut, l’ami !"
 msgid "Humans taste good."
 msgstr "Les humains, c'est bon."
 
-msgid "Hurry"
-msgstr "Se presser"
-
 msgid "I kept Sinoi out of the loan sharks' hands all the way to 1025 A.G. Can you?"
 msgstr "J’ai gardé Sinoi hors des griffes des usuriers jusqu’en 1025 A.G. Et vous ?"
 
@@ -4163,6 +4167,12 @@ msgstr "Il est curieux…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Il est repu. Il se roule sur le dos pour qu'on lui gratte le ventre. Il mangera peut-être encore demain."
+
+msgid "It's in your quests now."
+msgstr "C'est dans tes quêtes maintenant."
+
+msgid "It's in your quests now. Track it in the Journal."
+msgstr "C'est dans tes quêtes maintenant. Suis-la dans le Journal."
 
 msgid "It's loosening"
 msgstr "Ça se desserre"
@@ -8050,6 +8060,10 @@ msgstr "Les White Roundies remontent de Whiteland, et %s organise une fête pour
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Toute la distribution s’incline devant vous. Vous avez fait bien mieux que Sinoi dans la série #HusbandOutWorld."
 
+#, c-format
+msgid "The word went cold: no legendary %s was landed at %s in time."
+msgstr "La piste s'est refroidie : aucun %s légendaire n'a été pêché à %s à temps."
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "La carte du monde en courbes de niveau d'arpenteur."
@@ -8878,6 +8892,10 @@ msgstr "Filet mignon de Wooly"
 msgid "Word from %s"
 msgstr "Nouvelles de %s"
 
+#, c-format
+msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "On dit sur la route : un %s légendaire a été vu à %s. Ses légendes y mordent %d fois plus souvent jusqu'au %s, avec une canne lourde en saphir."
+
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "Des mots en bas de l’écran pour les sons qui comptent : une touche, une ligne cassée, un raté."
 
@@ -8967,6 +8985,10 @@ msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "Vous l’avez fait pêcher pendant %d jour."
 msgstr[1] "Vous l’avez fait pêcher pendant %d jours."
+
+#, c-format
+msgid "You landed the legendary %s at %s."
+msgstr "Tu as pêché le %s légendaire à %s."
 
 #, c-format
 msgid "You lent %s to a stranger on a blood contract. Due back %s."

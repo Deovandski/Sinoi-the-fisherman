@@ -212,6 +212,31 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			await _frames()
 			_check(code, "journal › Quests › Toward an achievement", screen)
 			save.play.quests = keep_quests
+		"journey":
+			# On the road (#828): the longest rumour in the footer, then word of
+			# a legend's card. Its own journey: the made-up save has none.
+			var keep_journey: Variant = save.play.get("journey", {})
+			var keep_quests2: Variant = (save.play.get("quests", {}) as Dictionary).duplicate(true)
+			save.play.journey = {"from": "Sanbi", "to": "Blood", "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": "shared", "slept": {}}
+			var road: Node = load("res://scenes/journey.tscn").instantiate()
+			get_tree().root.add_child(road)
+			await _frames()
+			road.set_process(false)
+			var longest := ""
+			for o in RoadEvents.config().get("omens", []):
+				if tr(str(o.text)).length() > longest.length():
+					longest = tr(str(o.text))
+			road.call("_say", longest)
+			await _frames()
+			_check(code, "journey › a rumour in the footer", road)
+			var fish := FishCatalog.at_place("Sanbi").filter(func(f): return FishCatalog.can_be_legend(f))
+			road.call("_legend_word", {"kind": "legend", "fish": str(fish[0].id), "place": "Sanbi"}, int(save.play.get("day", 1)), 0)
+			await _frames()
+			_check(code, "journey › word of a legend", road)
+			road.queue_free()
+			await get_tree().process_frame
+			save.play.journey = keep_journey
+			save.play.quests = keep_quests2
 		"true_king":
 			# Every line of the encounter (issue #690): the longest are the King's.
 			if screen.has_method("go_on"):

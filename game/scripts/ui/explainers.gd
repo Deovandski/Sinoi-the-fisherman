@@ -113,7 +113,7 @@ static func travel() -> Dictionary:
 	return _card(TranslationServer.translate("Travel"), TranslationServer.translate("Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."))
 
 
-## The road (issue #253): the journey screen's Hurry button and the trip's days.
+## The road (issue #253): the journey screen's Turn back button and the trip's days.
 ## Merchant hearts (issue #282).
 static func hearts(place_name: String, hearts: int, chance: float) -> Dictionary:
 	return _card(TranslationServer.translate("Merchant hearts"), TranslationServer.translate("Every pearl of fish Sinoi sells here makes friends with %s's merchants, and every 100 pearls fill a heart, up to 10. Hearts never go away. The more hearts, the likelier the merchants offer him a free ride in town: %d%% a day here now.") % [place_name, roundi(chance * 100.0)])
@@ -125,7 +125,7 @@ static func road_energy(save: Dictionary) -> Dictionary:
 
 
 static func road() -> Dictionary:
-	return _card(TranslationServer.translate("On the road"), TranslationServer.translate("Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind; Hurry goes faster."))
+	return _card(TranslationServer.translate("On the road"), TranslationServer.translate("Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."))
 
 
 # --- The market ------------------------------------------------------------------------------

@@ -23,7 +23,10 @@ extends RefCounted
 ##   is notified on the quest, not on the embassy screen").
 ## - "achievement": a step toward an achievement the player picked; done when
 ##   it unlocks.
-## - "rumour": a legend rumour (#728, to come).
+## - "rumour": word on the road that a legendary fish was seen at a place
+##   (#828, the road half of #728): its legends bite more often there until
+##   "until"; done when that legend is landed there, failed when the word
+##   goes cold.
 ##
 ##   Quests.add_achievement(save, "first_bite")
 ##   Quests.track(save, id, true)   # false when MAX_TRACKED are tracked already
@@ -32,7 +35,7 @@ extends RefCounted
 ##
 ## In the save, play.quests: {"list": [{"id", "kind", "state" ("open", "done",
 ## "failed"), "tracked", "news", "day", and the kind's own: "ach", "amount",
-## "due", "back"}], "next": the next id}.
+## "due", "back", "fish", "place", "until"}], "next": the next id}.
 
 const OPEN := "open"
 const DONE := "done"
@@ -79,6 +82,35 @@ static func add_achievement(save: Dictionary, ach_id: String) -> int:
 		if str(q.get("ach", "")) == ach_id and str(q.state) == OPEN:
 			return int(q.id)
 	return add(save, {"kind": "achievement", "ach": ach_id, "tracked": true})
+
+
+## Word of a legendary `fish` at `place` (RoadEvents.legend_word), holding
+## until day `until`: a tracked quest with news. The same word again adds
+## nothing.
+static func add_rumour(save: Dictionary, fish: String, place: String, until: int) -> int:
+	for q in list(save):
+		if str(q.kind) == "rumour" and str(q.state) == OPEN and str(q.get("fish", "")) == fish and str(q.get("place", "")) == place:
+			return int(q.id)
+	return add(save, {"kind": "rumour", "fish": fish, "place": place, "until": until, "news": true, "tracked": true})
+
+
+## How many times as often `fish`'s legends bite at `place` on `day`: the
+## rumour's boost while an open rumour quest says so, else 1.
+static func legend_boost(save: Dictionary, place: String, fish: String, day: int) -> float:
+	for q in list(save):
+		if str(q.kind) == "rumour" and str(q.state) == OPEN and str(q.get("fish", "")) == fish \
+				and str(q.get("place", "")) == place and day <= int(q.get("until", 0)):
+			return RoadEvents.legend_boost()
+	return 1.0
+
+
+## A legend of `fish` landed at `place`: its rumour quest is done.
+static func legend_landed(save: Dictionary, fish: String, place: String) -> void:
+	for q in list(save):
+		if str(q.kind) == "rumour" and str(q.state) == OPEN and str(q.get("fish", "")) == fish and str(q.get("place", "")) == place:
+			q.state = DONE
+			q.tracked = false
+			q.news = true
 
 
 static func find(save: Dictionary, id: int) -> Dictionary:
@@ -129,9 +161,15 @@ static func news_count(save: Dictionary) -> int:
 	return list(save).filter(func(q): return bool(q.get("news", false))).size()
 
 
-## Brings the quests up to date: an achievement that unlocked is done.
+## Brings the quests up to date: an achievement that unlocked is done, and
+## word of a legend past its days has gone cold.
 static func refresh(save: Dictionary) -> void:
+	var today := int(save.get("play", {}).get("day", 1))
 	for q in list(save):
+		if str(q.kind) == "rumour" and str(q.state) == OPEN and today > int(q.get("until", 0)):
+			q.state = FAILED
+			q.tracked = false
+			q.news = true
 		if str(q.kind) == "achievement" and str(q.state) == OPEN and Achievements.is_unlocked(save, str(q.ach)):
 			q.state = DONE
 			q.tracked = false
@@ -235,4 +273,16 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 			var n := mini(Achievements.progress(save, a), goal)
 			return {"title": TranslationServer.translate(str(a.get("name", q.ach))), "text": TranslationServer.translate(str(a.get("about", ""))),
 				"progress": [n, goal] if goal > 1 else [], "icon": AchievementMedals.texture(a, "unlocked" if str(q.state) == DONE else "locked")}
+		"rumour":
+			var fish := FishCatalog.entry(str(q.get("fish", "")))
+			var name := FishCatalog.display_name(fish) if not fish.is_empty() else str(q.get("fish", ""))
+			var place := TranslationServer.translate(str(Travel.place(str(q.get("place", ""))).get("name", q.get("place", ""))))
+			var text := ""
+			if str(q.state) == DONE:
+				text = TranslationServer.translate("You landed the legendary %s at %s.") % [name, place]
+			elif str(q.state) == FAILED:
+				text = TranslationServer.translate("The word went cold: no legendary %s was landed at %s in time.") % [name, place]
+			else:
+				text = TranslationServer.translate("Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod.") % [name, place, roundi(RoadEvents.legend_boost()), VrakiDate.text(int(q.get("until", 0)))]
+			return {"title": TranslationServer.translate("A legendary %s") % name, "text": text, "progress": [], "icon": FishCatalog.art(str(q.get("fish", "")) + FishCatalog.LEGEND_SUFFIX, 16) if not fish.is_empty() else HudIcons.icon("quest")}
 	return {"title": str(q.get("title", "")), "text": str(q.get("text", "")), "progress": [], "icon": HudIcons.icon("quest")}
