@@ -27,7 +27,9 @@
 		"'merchant' is a free ride offered by merchants (merchants.json: overheard at a tavern, or at the travelling merchants' campfire): the Private Wagon for free (with an Egua, a free Ride with Escort, no bunk), and road inns at 'inn_discount' of their price.",
 		"'auto_nights' (issue #624; Deovandski: \"If Sinoi pays for private wagon, the travel map just auto advances each night as it makes sense to just click 'Bunk' option everyday. The travel map is only halted if an event happens. Similar to hiring an escort when Sinoi has an egua. Similar to private boat.\"): on these ways the night is picked by itself (RoadNights.auto_night) and the road stops only for an encounter.",
 		"#630 (Deovandski: \"have it also be auto on merchant's ride as he will sleep with the merchant's the whole way. For Ride with escort, have it only be auto option if there is no inn available.\"): the merchant's ride picks its nights too (the bunk, or with his own Egua the merchants' campfire every night on land), and 'ask_at_inns' makes Ride with Escort ask wherever there's a road inn.",
-		"The numbers are Claude's first guess."
+		"The numbers are Claude's first guess.",
+		"'levels' (issue #848; Deovandski, 2026-12-16: \"make a ticket as the player to pay a tool to ride the waterfall ride uptown. So technically there are two fishing zones\"): a place split in two, Waterfall by its cliff (City.md › Waterfall: the Lower Docks toward the Sanbi Kingdom, the Upper Docks toward Tolerideme). Each fishing entry says its 'level'; Sinoi arrives at 'default', or at the level 'from' names for where he came from, and fishes only the level he's on. The market, inn and restaurant are in both (Deo: \"both\").",
+		"The 'elevator' (City.md › Elevators: about 12 minutes up or down; 20 Pearls a person, goods 1 Pearl for 3 kg) takes him between them; his backpack's fish count as goods (Deo: \"yes\"), a Pearl for every 'goods_kg' kg, a fish weighing what its weight class says in 'fish_kg' (Claude's first guess). The 'walk' is the Cliff Walk (10,764 steps of 20 cm, about 2.15 km up): free, but energy and time (Deo: \"Cost nothing but energy and time. See lore and propose time\"); Claude's proposal: about 4 hours and 3 bars up, 2.5 hours and 1 bar down."
 	],
 	"travel": {
 		"start": "Sanbi",
@@ -116,9 +118,20 @@
 			"fishing": [
 				{
 					"kind": "river", "water": "F3",
-					"spot": "waterfall_lower"
+					"spot": "waterfall_lower", "name": "Lower docks", "level": "lower"
+				},
+				{
+					"kind": "lake", "water": "F2",
+					"spot": "waterfall_upper", "name": "Upper docks", "level": "upper"
 				}
-			]
+			],
+			"levels": {
+				"default": "lower",
+				"from": {"Tolerideme": "upper", "Wingarest": "upper"},
+				"names": {"lower": "Lower docks", "upper": "Upper docks"},
+				"elevator": {"pearls": 20, "goods_kg": 3, "minutes": 12, "fish_kg": {"light": 1, "medium": 5, "heavy": 15}},
+				"walk": {"up": {"minutes": 240, "bars": 3.0}, "down": {"minutes": 150, "bars": 1.0}}
+			}
 		},
 		{
 			"id": "Cruro",

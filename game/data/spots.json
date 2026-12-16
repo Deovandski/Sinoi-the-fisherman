@@ -5,7 +5,7 @@
 		"'boat' is how Sinoi fishes there: from the shore, or one of the boats, which he buys as he earns more.",
 		"'regions' lists the fish regions (fish.json) shown at this spot in the test screens, until issue #29 decides which fish live where.",
 		"Names go through tr().",
-		"Every fishing place has its own background (issue #838, Deovandski: \"we need to add a background for every fishing location\"), drawn as placeholders from the World Lore's map and his words (docs/art/backgrounds-proposal.md); the three lighthouse villages share one base. waterfall_upper waits for the elevator (issue #848).",
+		"Every fishing place has its own background (issue #838, Deovandski: \"we need to add a background for every fishing location\"), drawn as placeholders from the World Lore's map and his words (docs/art/backgrounds-proposal.md); the three lighthouse villages share one base. waterfall_upper is Waterfall's Upper Docks, its second fishing zone (issue #848).",
 		"'always' lists weather that's always over a spot, on top of the day's (issue #838, Deovandski: \"endlessfog need the fog applied by default+ any other effect\").",
 		"End Lake (issue #349; World Lore, City.md › Forway › End Lake, a.k.a. the Shitter: the man-made lake south of Forway where its sewage is dumped; Deovandski: \"YES! Add it!\"): fished from the bank. Until it has art of its own it borrows Deltacross's banks, tinted ('tint', a colour the scene is multiplied by). 'junk' is how likely a bite is junk there (junk.json; nearly everything) and 'treasure' the share of that which is treasure (Claude's first guess)."
 	],

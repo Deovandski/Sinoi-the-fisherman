@@ -37,6 +37,20 @@ static func has(key: String) -> bool:
 	return all().has(key)
 
 
+## A picker's light for `key` (issue #838; Deovandski: "add a yellow light on
+## all these backgrounds. They will become green when the illustrator
+## finishes overriding them"): yellow while it's a placeholder or her work in
+## progress, green once Deo marks her final version "done". The same LED as
+## the mini-games' lights (GameStatus).
+static func light(key: String) -> Texture2D:
+	return GameStatus.icon("ready" if state(key) == "done" else "testing")
+
+
+## The asset_status key of a spots.json background ("spots/sanbi_docks/bg_sanbi_docks").
+static func spot_key(spot: Dictionary) -> String:
+	return str(spot.get("art", "")).trim_prefix("res://assets/placeholder/")
+
+
 ## How many assets are in each state, for `keys` (all listed ones if empty).
 static func counts(keys: Array = []) -> Dictionary:
 	var out := {"ai": 0, "wip": 0, "done": 0}

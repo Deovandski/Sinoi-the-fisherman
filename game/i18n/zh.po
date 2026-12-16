@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "凿进悬崖的10,764级台阶，每级20厘米。免费，但大约要%d分钟和%s格体力。"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f 珀尔"
 
@@ -1591,6 +1595,12 @@ msgstr "蓝色褪去后清澈如钻石。各王国首都的收石商把它们熔
 msgid "Click the float!"
 msgstr "点击浮漂！"
 
+msgid "Cliff Walk"
+msgstr "悬崖步道"
+
+msgid "Climb the Cliff Walk"
+msgstr "爬上悬崖步道"
+
 msgid "Close"
 msgstr "关闭"
 
@@ -2446,6 +2456,17 @@ msgstr "埃瓜"
 
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "离福威和各王国的马厩越远，埃瓜越贵。养一匹每晚要一个珀尔。"
+
+msgid "Elevator"
+msgstr "升降梯"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "升降梯下行：%s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "升降梯上行：%s"
 
 msgid "Embassy"
 msgstr "大使馆"
@@ -4585,6 +4606,10 @@ msgstr "失去了%s。"
 
 msgid "low"
 msgstr "低"
+
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "下层码头"
 
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
@@ -7817,6 +7842,9 @@ msgstr "深渊"
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "东海岸，从阿尔德梅里岬角一直到泰斯蒂利夫。"
 
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "升降梯公会的升降梯沿悬崖上下，大约12分钟。每人20珀尔，背包里的鱼按货物算：每3公斤1珀尔。"
+
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
 msgstr "电梯排队"
@@ -8558,6 +8586,10 @@ msgstr "不确定？看看任务！"
 msgid "Up through the ice!"
 msgstr "破冰而出！"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "上层码头"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "起’身’走’"
@@ -8636,6 +8668,9 @@ msgstr "到’了’叫’我’"
 
 msgid "Walk"
 msgstr "步行"
+
+msgid "Walk down the Cliff Walk"
+msgstr "走下悬崖步道"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
@@ -9080,6 +9115,10 @@ msgstr "你欠福威 %s"
 #, c-format
 msgid "You owe him %s"
 msgstr "你欠他 %s"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "你在%s。"
 
 #, c-format
 msgid "You're tracking %d already: stop one first."

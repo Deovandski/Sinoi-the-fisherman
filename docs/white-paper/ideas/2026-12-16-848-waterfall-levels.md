@@ -1,0 +1,7 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | Waterfall is two fishing zones, the Lower and Upper Docks, by its cliff | Deovandski | Built | "make a ticket as the player to pay a tool to ride the waterfall ride uptown. So technically there are two fishing zones." The lore splits the city in two (City.md › Waterfall). | [09 › Waterfall's two halves](../09-world-map.md) |
+| 2026-12-16 | The elevator: 20 Pearls a person and about 12 minutes, the backpack's fish paying as goods (1 Pearl for 3 kg) | Deovandski | Built | The lore's own fare and speed (City.md › Elevators); Deo: "yes" to the backpack as goods. The kg of each weight class is Claude's first guess. | [09 › Waterfall's two halves](../09-world-map.md) |
+| 2026-12-16 | The Cliff Walk: free, about 4 hours and 3 bars up, 2.5 hours and a bar down | Deovandski | Built | "Cost nothing but energy and time. See lore and propose time." The times and bars are Claude's proposal from its 10,764 steps of 20 cm (about 2.15 km up). | [09 › Waterfall's two halves](../09-world-map.md) |
+| 2026-12-16 | The market, inn and restaurant are in both halves | Deovandski | Built | "both", when asked. | [09 › Waterfall's two halves](../09-world-map.md) |
+| 2026-12-16 | Which half he arrives at follows the side he came from (Tolerideme and Wingarest: the Upper Docks) | Claude | Built | *(inferred)* City.md: the Upper Docks connect Tolerideme, the Lower Docks the Sanbi Kingdom. | [09 › Waterfall's two halves](../09-world-map.md) |

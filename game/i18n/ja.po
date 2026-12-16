@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "崖に刻まれた10,764段の階段、一段20センチ。無料だが、約%d分と体力%s本かかる。"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f パール"
 
@@ -1591,6 +1595,12 @@ msgstr "青が消えるとダイヤのように透き通る。王国の都の石
 msgid "Click the float!"
 msgstr "ウキをクリック！"
 
+msgid "Cliff Walk"
+msgstr "崖の階段"
+
+msgid "Climb the Cliff Walk"
+msgstr "崖の階段を登る"
+
 msgid "Close"
 msgstr "閉じる"
 
@@ -2446,6 +2456,17 @@ msgstr "エグア"
 
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "フォーウェイと王国の厩舎から離れるほど、エグアは高くなる。飼うには一晩 1 パールかかる。"
+
+msgid "Elevator"
+msgstr "昇降機"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "昇降機で下へ：%s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "昇降機で上へ：%s"
 
 msgid "Embassy"
 msgstr "大使館"
@@ -4585,6 +4606,10 @@ msgstr "%sを失った。"
 
 msgid "low"
 msgstr "低"
+
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "下の波止場"
 
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
@@ -7817,6 +7842,9 @@ msgstr "深海"
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "東の海岸。アルデメリの岬からテイスティリーフまで。"
 
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "昇降機ギルドの昇降機は崖を約12分で上り下りする。一人20パール、バックパックの魚は荷物扱い：3キロごとに1パール。"
+
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
 msgstr "エレベーターの行列"
@@ -8558,6 +8586,10 @@ msgstr "迷ったら？クエストを見よう！"
 msgid "Up through the ice!"
 msgstr "氷を抜けて上へ！"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "上の波止場"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "よ’っ’こ’ら’せ’"
@@ -8636,6 +8668,9 @@ msgstr "つ’い’た’ら’お’こ’せ’"
 
 msgid "Walk"
 msgstr "歩き"
+
+msgid "Walk down the Cliff Walk"
+msgstr "崖の階段を下りる"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
@@ -9080,6 +9115,10 @@ msgstr "フォーウェイへの借金 %s"
 #, c-format
 msgid "You owe him %s"
 msgstr "彼への借金 %s"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "今いるのは%s。"
 
 #, c-format
 msgid "You're tracking %d already: stop one first."

@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "10.764 escalones tallados en el acantilado, de 20 cm cada uno. Gratis, pero lleva unos %d minutos y %s barras de energía."
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f Pearls"
 
@@ -1596,6 +1600,12 @@ msgstr "Clara como un diamante cuando se apaga su azul. Los compradores de piedr
 msgid "Click the float!"
 msgstr "¡Haz clic en el flotador!"
 
+msgid "Cliff Walk"
+msgstr "Senda del Acantilado"
+
+msgid "Climb the Cliff Walk"
+msgstr "Subir la Senda del Acantilado"
+
 msgid "Close"
 msgstr "Cerrar"
 
@@ -2480,6 +2490,17 @@ msgstr "Eguas"
 
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "Lejos de los establos de Forway y de los reinos, las Eguas cuestan más. Mantener una cuesta una Pearl por noche."
+
+msgid "Elevator"
+msgstr "Ascensor"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "Ascensor abajo: %s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "Ascensor arriba: %s"
 
 msgid "Embassy"
 msgstr "Embajada"
@@ -4629,6 +4650,10 @@ msgstr "Ha perdido el %s."
 
 msgid "low"
 msgstr "bajo"
+
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "Muelles de abajo"
 
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
@@ -7871,6 +7896,9 @@ msgstr "Las Profundidades"
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "La costa este, desde el cabo de Aldemeri hasta Tastyleaf."
 
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "Los ascensores del Gremio de Ascensores suben y bajan el acantilado en unos 12 minutos. 20 Pearls por persona, y los peces de tu mochila van como carga: un Pearl cada 3 kg."
+
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
 msgstr "La cola del ascensor"
@@ -8613,6 +8641,10 @@ msgstr "¿No sabes qué hacer? ¡Mira las misiones!"
 msgid "Up through the ice!"
 msgstr "¡Arriba, por el hielo!"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "Muelles de arriba"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "Ar’ri’ba’y’en’mar’cha’"
@@ -8691,6 +8723,9 @@ msgstr "Des’piér’ta’me’cuan’do’lle’gue’mos’"
 
 msgid "Walk"
 msgstr "A pie"
+
+msgid "Walk down the Cliff Walk"
+msgstr "Bajar la Senda del Acantilado"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
@@ -9139,6 +9174,10 @@ msgstr "Debes %s a Forway"
 #, c-format
 msgid "You owe him %s"
 msgstr "Le debes %s"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "Estás en los %s."
 
 #, c-format
 msgid "You're tracking %d already: stop one first."

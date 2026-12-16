@@ -255,6 +255,7 @@ godot --headless --path game -s res://tests/test_bite_watch.gd              # wa
 godot --headless --path game -s res://tests/test_battery.gd                 # Sinoi's energy as a battery with his face: how full, green/yellow/red, flashing under 10%, bars said as percent (issue #798)
 godot --headless --path game -s res://tests/test_quests.gd                  # the Quests list: steps toward achievements, tracking up to 5, ignoring, the stranger's contract told on its quest, the gold dot, Dev Mode's every quest (issues #723, #826)
 godot --headless --path game -s res://tests/test_awake.gd                   # the sleep tracker: tired from a day and a half, faster energy and harder fights, collapse on day 5, the soul leaves 1 in 4 (issue #814)
+godot --headless --path game -s res://tests/test_levels.gd                  # Waterfall's two halves: arriving by side, each half's fishing, the elevator (fare and fish as goods) and the Cliff Walk (issue #848)
 godot --headless --path game -s res://tests/test_winga.gd                   # Winga mail takes real time (2 circles a day), and loan sharks taking over debts until they organize (issue #680)
 godot --headless --path game -s res://tests/test_time_keeper.gd             # the Time Keeper: the lore's half timehunks, the game's clock, energy, sunset and sunrise (issue #467)
 godot --headless --path game -s res://tests/test_bank.gd                    # storing balls with Forway: 0.5% a day, out in two days, and the stranger's blood contract (issue #270)

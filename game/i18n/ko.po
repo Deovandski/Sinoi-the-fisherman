@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "절벽에 깎아 만든 10,764개의 계단, 한 칸에 20cm. 무료지만 약 %d분과 체력 %s칸이 든다."
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f 펄"
 
@@ -1591,6 +1595,12 @@ msgstr "파란빛이 사라지면 다이아몬드처럼 투명해요. 왕국 수
 msgid "Click the float!"
 msgstr "찌를 클릭!"
 
+msgid "Cliff Walk"
+msgstr "절벽 계단길"
+
+msgid "Climb the Cliff Walk"
+msgstr "절벽 계단길 오르기"
+
 msgid "Close"
 msgstr "닫기"
 
@@ -2446,6 +2456,17 @@ msgstr "에구아"
 
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "포웨이와 왕국들의 마구간에서 멀어질수록 에구아가 비싸요. 한 마리 기르는 데 하룻밤 펄 하나가 들어요."
+
+msgid "Elevator"
+msgstr "승강기"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "승강기로 아래로: %s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "승강기로 위로: %s"
 
 msgid "Embassy"
 msgstr "대사관"
@@ -4585,6 +4606,10 @@ msgstr "%s을(를) 잃었어요."
 
 msgid "low"
 msgstr "낮음"
+
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "아래 부두"
 
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
@@ -7817,6 +7842,9 @@ msgstr "심해"
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "동쪽 해안, 알데메리 곶에서 테이스티리프까지."
 
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "승강기 길드의 승강기가 절벽을 약 12분에 오르내린다. 한 사람에 20펄, 배낭 속 물고기는 짐으로 친다: 3kg마다 1펄."
+
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
 msgstr "승강기 줄"
@@ -8558,6 +8586,10 @@ msgstr "잘 모르겠다면? 퀘스트를 보세요!"
 msgid "Up through the ice!"
 msgstr "얼음을 뚫고 위로!"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "위 부두"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "일’어’나’서’가’자’"
@@ -8636,6 +8668,9 @@ msgstr "도’착’하’면’깨’워’"
 
 msgid "Walk"
 msgstr "걷기"
+
+msgid "Walk down the Cliff Walk"
+msgstr "절벽 계단길 내려가기"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
@@ -9080,6 +9115,10 @@ msgstr "포웨이에 갚을 돈 %s"
 #, c-format
 msgid "You owe him %s"
 msgstr "그에게 갚을 돈 %s"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "지금 %s에 있다."
 
 #, c-format
 msgid "You're tracking %d already: stop one first."

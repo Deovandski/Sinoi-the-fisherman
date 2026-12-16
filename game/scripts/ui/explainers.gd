@@ -109,6 +109,15 @@ static func go_fishing() -> Dictionary:
 	return _card(TranslationServer.translate("Go fishing"), TranslationServer.translate("Pay the fee and fish here until your energy runs out."))
 
 
+## Waterfall's elevator and Cliff Walk (issue #848; City.md › Waterfall).
+static func elevator() -> Dictionary:
+	return _card(TranslationServer.translate("Elevator"), TranslationServer.translate("The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."))
+
+
+static func cliff_walk(cost: Dictionary) -> Dictionary:
+	return _card(TranslationServer.translate("Cliff Walk"), TranslationServer.translate("10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars.") % [int(cost.get("minutes", 0)), String.num(float(cost.get("bars", 0.0)), 1)])
+
+
 static func travel() -> Dictionary:
 	return _card(TranslationServer.translate("Travel"), TranslationServer.translate("Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."))
 

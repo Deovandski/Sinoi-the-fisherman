@@ -407,6 +407,8 @@ static func go(save: Dictionary, to: String, way_id := DEFAULT_WAY) -> Dictionar
 	if way_id == "merchant":
 		Merchants.use_offer(save)
 	save["location"] = to
+	if save.has("play"):
+		Levels.arrive(save, to, here)   # Waterfall: the docks that side reaches (#848)
 	Achievements.count(save, "circles", int(trip.circles))
 	Achievements.add_to_set(save, "places", to)
 	# Sea Legs and Saddled Up (issue #513): a trip by sea, a trip on an Egua.

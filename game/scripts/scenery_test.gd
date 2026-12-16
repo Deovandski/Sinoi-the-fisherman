@@ -53,11 +53,13 @@ func _ready() -> void:
 	# The scenery: every spot's backgrounds.
 	_spots = SpotCatalog.spots()
 	var names := PackedStringArray()
+	var lights := []   # yellow: a placeholder; green: the illustrator's, done (#838)
 	for sp in _spots:
 		names.append(tr(str(sp.get("name", sp.id))))
+		lights.append(AssetStatus.light(AssetStatus.spot_key(sp)))
 	var spot := UiParts.picker(names, func(i: int):
 		_scene.set_spot(str(_spots[i].id))
-		_sky.always = _spots[i].get("always", []))   # Endlessfog's fog (#838)
+		_sky.always = _spots[i].get("always", []), lights)   # Endlessfog's fog (#838)
 	spot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spot.add_theme_font_size_override("font_size", 7)
 	top.add_child(spot)

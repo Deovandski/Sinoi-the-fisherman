@@ -354,6 +354,22 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				_check(code, "play_map › %s at night" % str(save.location), screen)
 				save.play.clock = TimeKeeper.start()
+			# Waterfall's two halves (issue #848): the docks he's on, the
+			# elevator and the Cliff Walk, from below and from above.
+			if screen.has_method("_on_picked") and screen.get("_map") != null:
+				var was := str(save.location)
+				save.location = "Waterfall"
+				screen.get("_map").here = "Waterfall"
+				for level in ["lower", "upper"]:
+					save.play.level = level
+					screen.call("_on_picked", "Waterfall")
+					await _frames()
+					_check(code, "play_map › Waterfall's %s docks" % level, screen)
+				save.play.level = ""
+				save.location = was
+				screen.get("_map").here = was
+				screen.call("_on_picked", was)
+				await _frames()
 			# The backpack's Pocket (issue #510): Steen, bait and gel, and
 			# what's on the line now.
 			if screen.has_method("_open_pack"):

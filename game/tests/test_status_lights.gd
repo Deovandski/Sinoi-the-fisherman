@@ -42,9 +42,23 @@ func _init() -> void:
 	var sfx_rows := SoundsScreen.sounds_of("sfx", Blip.SOUNDS.keys())
 	_check(not music_rows.is_empty() and music_rows.all(func(r): return r[0] == "music"), "the music view lists only the tracks")
 	_check(not sfx_rows.is_empty() and sfx_rows.all(func(r): return r[0] != "music") and sfx_rows.any(func(r): return r[0] == "blip"), "the sound effects view lists the effects and the fight box's blips")
+	_test_background_lights()
 	if _failures == 0:
 		print("All status light tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## The background picker's lights (issue #838): yellow while a spot is a
+## placeholder, green once the illustrator's is done.
+func _test_background_lights() -> void:
+	var docks := SpotCatalog.spot("sanbi_docks")
+	_check(AssetStatus.spot_key(docks) == "spots/sanbi_docks/bg_sanbi_docks", "a spot's light reads its background's key")
+	for sp in SpotCatalog.spots():
+		_check(AssetStatus.has(AssetStatus.spot_key(sp)), "%s: its background has a light" % sp.id)
+	_check(AssetStatus.light("spots/sanbi_docks/bg_sanbi_docks") == GameStatus.icon("testing"), "a placeholder background is yellow")
+	AssetStatus.all()["spots/sanbi_docks/bg_sanbi_docks"] = "done"
+	_check(AssetStatus.light("spots/sanbi_docks/bg_sanbi_docks") == GameStatus.icon("ready"), "the illustrator's, done, is green")
+	AssetStatus.all()["spots/sanbi_docks/bg_sanbi_docks"] = "ai"
 
 
 func _check(condition: bool, label: String) -> void:

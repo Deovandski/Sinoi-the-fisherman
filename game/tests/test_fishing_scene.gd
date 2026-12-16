@@ -70,8 +70,8 @@ func _test_every_place_own_background() -> void:
 			_check(not seen.has(id) or seen[id] == place, "%s %s: its background %s is its own (also %s)" % [place, f.kind, id, seen.get(id, "")])
 			seen[id] = place
 			var boat := str(SpotCatalog.spot(id).get("boat", "shore"))
-			_check((boat == "shore") == (str(f.kind) in ["shore", "river"]), "%s %s: fished from %s" % [place, f.kind, boat])
-	_check(not SpotCatalog.spot("waterfall_upper").is_empty(), "Waterfall's upper docks are drawn, for the elevator (#848)")
+			if not f.has("level"):   # Waterfall's Upper Docks fish the lake from the docks (#848)
+				_check((boat == "shore") == (str(f.kind) in ["shore", "river"]), "%s %s: fished from %s" % [place, f.kind, boat])
 	_check((SpotCatalog.spot("endlessboil").get("always", []) as Array).has("steam"), "the Boiling Lake always steams")
 	_check((SpotCatalog.spot("old_fuhrair").get("always", []) as Array).has("snow"), "Old Fuhrair is always frozen")
 

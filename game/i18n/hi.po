@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "चट्टान में काटी गई 10,764 सीढ़ियाँ, हर एक 20 सेमी। मुफ़्त, पर लगभग %d मिनट और %s ऊर्जा बार लगते हैं।"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f पर्ल"
 
@@ -1596,6 +1600,12 @@ msgstr "नीला रंग उड़ने पर हीरे जैसा 
 msgid "Click the float!"
 msgstr "फ़्लोट पर क्लिक करें!"
 
+msgid "Cliff Walk"
+msgstr "चट्टान की सीढ़ियाँ"
+
+msgid "Climb the Cliff Walk"
+msgstr "चट्टान की सीढ़ियाँ चढ़ें"
+
 msgid "Close"
 msgstr "बंद करें"
 
@@ -2480,6 +2490,17 @@ msgstr "एगुआ"
 
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "फ़ॉरवे और राज्यों के अस्तबलों से दूर एगुआ महँगी होती हैं। एक रखने का ख़र्च हर रात एक पर्ल।"
+
+msgid "Elevator"
+msgstr "लिफ़्ट"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "लिफ़्ट से नीचे: %s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "लिफ़्ट से ऊपर: %s"
 
 msgid "Embassy"
 msgstr "दूतावास"
@@ -4629,6 +4650,10 @@ msgstr "%s खो दिया।"
 
 msgid "low"
 msgstr "कम"
+
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "निचला घाट"
 
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
@@ -7871,6 +7896,9 @@ msgstr "गहराई"
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "पूर्वी तट, अल्डेमेरी के अंतरीप से टेस्टीलीफ़ तक।"
 
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "लिफ़्ट गिल्ड की लिफ़्टें लगभग 12 मिनट में चट्टान पर ऊपर-नीचे चलती हैं। हर व्यक्ति 20 पर्ल, और बैग की मछलियाँ माल गिनी जाती हैं: हर 3 किलो पर 1 पर्ल।"
+
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
 msgstr "लिफ़्ट की क़तार"
@@ -8613,6 +8641,10 @@ msgstr "पक्का नहीं? खोजें देखो!"
 msgid "Up through the ice!"
 msgstr "बर्फ़ के पार ऊपर!"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "ऊपरी घाट"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "उठ’चल’"
@@ -8691,6 +8723,9 @@ msgstr "पहुँच’के’जगाना’"
 
 msgid "Walk"
 msgstr "पैदल"
+
+msgid "Walk down the Cliff Walk"
+msgstr "चट्टान की सीढ़ियाँ उतरें"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
@@ -9139,6 +9174,10 @@ msgstr "आप पर फ़ॉरवे का %s बकाया है"
 #, c-format
 msgid "You owe him %s"
 msgstr "आप पर उसका %s बकाया है"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "आप %s पर हैं।"
 
 #, c-format
 msgid "You're tracking %d already: stop one first."

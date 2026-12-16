@@ -8,6 +8,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: scripts/ui/explainers.gd
+#, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr ""
+
 #: scripts/balls.gd
 #, c-format
 msgid "%.1f pearls"
@@ -1823,6 +1828,14 @@ msgstr ""
 msgid "Click the float!"
 msgstr ""
 
+#: scripts/ui/explainers.gd
+msgid "Cliff Walk"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Climb the Cliff Walk"
+msgstr ""
+
 #: scripts/play_map.gd
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/fish_popup.gd
@@ -2880,6 +2893,20 @@ msgstr ""
 
 #: scripts/market_screen.gd
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Elevator"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Elevator down: %s"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "Elevator up: %s"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -5358,6 +5385,10 @@ msgstr ""
 
 #: scripts/ui/danger_bar.gd
 msgid "low"
+msgstr ""
+
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
 msgstr ""
 
 #. data/fish.json: luchuka.name
@@ -9196,6 +9227,10 @@ msgstr ""
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr ""
 
+#: scripts/ui/explainers.gd
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr ""
+
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
 msgstr ""
@@ -10072,6 +10107,10 @@ msgstr ""
 msgid "Up through the ice!"
 msgstr ""
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr ""
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr ""
@@ -10161,6 +10200,10 @@ msgstr ""
 
 #: scripts/map/travel.gd
 msgid "Walk"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Walk down the Cliff Walk"
 msgstr ""
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
@@ -10675,6 +10718,11 @@ msgstr ""
 #: scripts/shark_screen.gd
 #, c-format
 msgid "You owe him %s"
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "You're on the %s."
 msgstr ""
 
 #: scripts/ui/quests_list.gd

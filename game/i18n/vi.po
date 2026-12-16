@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "10.764 bậc đá đục vào vách, mỗi bậc 20 cm. Miễn phí, nhưng mất khoảng %d phút và %s thanh năng lượng."
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f bi Pearl"
 
@@ -1591,6 +1595,12 @@ msgstr "Trong như kim cương khi màu xanh phai đi. Người mua đá ở cá
 msgid "Click the float!"
 msgstr "Bấm vào phao!"
 
+msgid "Cliff Walk"
+msgstr "Lối Vách Đá"
+
+msgid "Climb the Cliff Walk"
+msgstr "Leo Lối Vách Đá"
+
 msgid "Close"
 msgstr "Đóng"
 
@@ -2446,6 +2456,17 @@ msgstr "Egua"
 
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "Xa các chuồng ngựa của Forway và các vương quốc, Egua đắt hơn. Nuôi một con tốn một bi Pearl mỗi đêm."
+
+msgid "Elevator"
+msgstr "Thang máy"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "Thang máy xuống: %s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "Thang máy lên: %s"
 
 msgid "Embassy"
 msgstr "Đại sứ quán"
@@ -4585,6 +4606,10 @@ msgstr "Mất %s."
 
 msgid "low"
 msgstr "thấp"
+
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "Bến dưới"
 
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
@@ -7817,6 +7842,9 @@ msgstr "Vực Sâu"
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "Bờ biển phía đông, từ mũi đất Aldemeri lên tới Tastyleaf."
 
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "Thang máy của Hội Thang Máy lên xuống vách đá trong khoảng 12 phút. 20 Pearls mỗi người, và cá trong ba lô tính là hàng hóa: cứ 3 kg một Pearl."
+
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
 msgstr "Hàng chờ thang máy"
@@ -8558,6 +8586,10 @@ msgstr "Chưa chắc? Xem nhiệm vụ!"
 msgid "Up through the ice!"
 msgstr "Lên xuyên qua lớp băng!"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "Bến trên"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "Dậy’đi’thôi’"
@@ -8636,6 +8668,9 @@ msgstr "Tới’nơi’thì’gọi’tao’"
 
 msgid "Walk"
 msgstr "Đi bộ"
+
+msgid "Walk down the Cliff Walk"
+msgstr "Đi xuống Lối Vách Đá"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
@@ -9080,6 +9115,10 @@ msgstr "Bạn nợ Forway %s"
 #, c-format
 msgid "You owe him %s"
 msgstr "Bạn nợ hắn %s"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "Bạn đang ở %s."
 
 #, c-format
 msgid "You're tracking %d already: stop one first."

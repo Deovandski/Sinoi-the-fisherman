@@ -2,7 +2,7 @@
 
 Issue #838. Deovandski: "we need to add a background for every fishing location. Propose that."
 
-**Status: built as placeholders** (2026-12-16). Deo approved it ("All good", "Everything else is good so go for it"): three waves in this order, placeholders first from `tools/mock_art.py` ("That way it makes it easier for MorningSaph to tweak later. Try to keep it as lore accurate as possible."), and Waterfall drawn twice, the upper docks waiting for the elevator ride (#848). What was built is in the white paper, [07 › A background for every fishing place](../white-paper/07-fishing-scene.md).
+**Status: built as placeholders** (2026-12-16). Deo approved it ("All good", "Everything else is good so go for it"): three waves in this order, placeholders first from `tools/mock_art.py` ("That way it makes it easier for MorningSaph to tweak later. Try to keep it as lore accurate as possible."), and Waterfall drawn twice, its two fishing zones joined by the elevator (#848). What was built is in the white paper, [07 › A background for every fishing place](../white-paper/07-fishing-scene.md).
 
 ## Where we are
 

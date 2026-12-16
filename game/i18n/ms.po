@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "10,764 anak tangga dipahat pada tebing, 20 cm setiap satu. Percuma, tetapi mengambil kira-kira %d minit dan %s bar tenaga."
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f Pearl"
 
@@ -1591,6 +1595,12 @@ msgstr "Jernih seperti berlian bila birunya pudar. Pembeli batu di ibu kota kera
 msgid "Click the float!"
 msgstr "Klik pelampung!"
 
+msgid "Cliff Walk"
+msgstr "Laluan Tebing"
+
+msgid "Climb the Cliff Walk"
+msgstr "Daki Laluan Tebing"
+
 msgid "Close"
 msgstr "Tutup"
 
@@ -2446,6 +2456,17 @@ msgstr "Egua"
 
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "Egua lebih mahal jauh dari kandang Forway dan kerajaan-kerajaan. Membela seekor berharga satu Pearl semalam."
+
+msgid "Elevator"
+msgstr "Lif"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "Lif turun: %s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "Lif naik: %s"
 
 msgid "Embassy"
 msgstr "Kedutaan"
@@ -4585,6 +4606,10 @@ msgstr "Hilang %s."
 
 msgid "low"
 msgstr "rendah"
+
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "Dermaga bawah"
 
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
@@ -7817,6 +7842,9 @@ msgstr "Laut Dalam"
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "Pantai timur, dari tanjung Aldemeri hingga Tastyleaf."
 
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "Lif Persatuan Lif naik turun tebing dalam kira-kira 12 minit. 20 Pearls seorang, dan ikan dalam beg galas dikira sebagai barang: satu Pearl bagi setiap 3 kg."
+
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
 msgstr "Barisan lif"
@@ -8558,6 +8586,10 @@ msgstr "Tak pasti? Lihat misi!"
 msgid "Up through the ice!"
 msgstr "Naik menembusi ais!"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "Dermaga atas"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "Ba’ngun’, ge’rak’"
@@ -8636,6 +8668,9 @@ msgstr "Ke’jut’kan’a’ku’bi’la’sam’pai’"
 
 msgid "Walk"
 msgstr "Jalan kaki"
+
+msgid "Walk down the Cliff Walk"
+msgstr "Turun Laluan Tebing"
 
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
@@ -9080,6 +9115,10 @@ msgstr "Kau berhutang %s kepada Forway"
 #, c-format
 msgid "You owe him %s"
 msgstr "Kau berhutang %s kepadanya"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "Anda di %s."
 
 #, c-format
 msgid "You're tracking %d already: stop one first."
