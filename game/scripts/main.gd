@@ -202,13 +202,25 @@ func _build() -> void:
 	_footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for line in Credits.data().get("attribution", []):
 		_footer.add_child(_footer_line(tr(str(line)), 5, Color("c9dbe4")))
-	_footer.add_child(_footer_line(tr(str(Credits.data().get("attribution_ps", ""))), 4, Color("9fb4c4")))
+	_footer.add_child(_footer_line(_ps(), 4, Color("9fb4c4")))
 	_column.add_child(_footer)
 	_footer.resized.connect(_fit_column)
 	_fit_column()
 
 
 ## One centred line of the footer, with a dark edge so it reads over the sea.
+## Claude's P.S. under the footer's joke, and how many pull requests he's made
+## it open so far (issue #841, Deovandski: "This guy has made me open X PR's so
+## far!"). The build stamps the count (tools/version.py --stamp); a build
+## without it leaves the sentence out.
+func _ps() -> String:
+	var ps := tr(str(Credits.data().get("attribution_ps", "")))
+	var n := int(ProjectSettings.get_setting("application/config/pull_requests", 0))
+	if n > 0:
+		ps += " " + tr("This guy has made me open %d pull requests so far!") % n
+	return ps
+
+
 func _footer_line(text: String, font_size: int, color: Color) -> Label:
 	var l := UiParts.paragraph(text, font_size, color)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
