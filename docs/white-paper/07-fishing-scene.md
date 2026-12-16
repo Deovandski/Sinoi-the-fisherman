@@ -99,6 +99,26 @@ From the [world map](https://github.com/Deovandski/HusbandOutWorld/blob/main/Leg
 
 ![The five mock spots on a 180 x 400 phone: Sanbi docks, Sanbi bay, Deltacross, Flatland lake, Endlessfog.](../art/mock/spots_all.png)
 
+**A background for every fishing place** ([#838](https://github.com/Deovandski/Sinoi-the-fisherman/issues/838), 2026-12-16). Deovandski: "we need to add a background for every fishing location." Before, 31 fishing places shared six backgrounds. Now every place and water has its own, 26 new ones, drawn as placeholders. Deo: "placeholder first. That way it makes it easier for MorningSaph to tweak later. Try to keep it as lore accurate as possible."
+- **The proposal** is [docs/art/backgrounds-proposal.md](../art/backgrounds-proposal.md), in three waves, approved as written.
+- **The look** of each place comes from what the World Lore's world map draws there: Forway's spire in its four-coloured plaza, Triangle's pyramid, the pink Wood People woods of Tolerideme and Wingarest, the Cruros' mud huts, Blood's stone fort, Ganyrami's fire temple. For four places it comes from Deo's own words:
+  - **Tastyleaf:** "Tastyleaf has the big tree in the background", the Tastyleaf Tree, 104 m tall, from its Flora picture.
+  - **Old Fuhrair:** "Abandoned ruins atop a mountain, cold. Frozen." It is winter there in every season, the river iced over.
+  - **Waterfall:** "a city divided by a massive cliff. Lots of watermills boat, rainy often, specially in the bottom." It is drawn twice, the lower docks under the cliff and the upper docks on top, its two fishing zones, joined by the elevator ([#848](https://github.com/Deovandski/Sinoi-the-fisherman/issues/848): "make a ticket as the player to pay a tool to ride the waterfall ride uptown. So technically there are two fishing zones.")
+  - **Endlessboil:** "Big rocky mountain with boiling big lake in the center. Some sulphuric water. Steaming always."
+- **A place with a shore and a sea** gets two: the shore from its dock or bank, the sea from a boat, with the land farther off. Each keeps the boat it had (shore, rowboat on lakes, skiff at sea).
+- **The three lighthouse villages** (Ganyrami, Cocona Island, Sandwich) share one base drawing (Deo: "Share one base"), changed a little for each: Ganyrami's bay with its two lighthouses and the temple, Cocona's small island with its inn, Sandwich's skinny strip of land.
+- **Weather that comes with a place** goes in `spots.json` `always`:
+  - The Boiling Lake always steams (`steam`, drawn by `WeatherOverlay`: warm puffs that rise and fade; not a weather of its own).
+  - Old Fuhrair always snows.
+  - Waterfall rains more than anywhere (`weather.json` `places`).
+- **Seasons:** the warm places (the islands and Sundeath) get no snow in winter, like Endlessfog.
+- **For MorningSaph:** every one is a placeholder at the final size and layers. Drawing over them keeps the names (`spots/<spot>/bg_<spot>_<layer>.png`).
+- **Lights in Dev Mode › Background & Day/Night Cycle.** Every background in the scenery picker has a light. Deo: "add a yellow light on all these backgrounds. They will become green when the illustrator finishes overriding them." It is yellow while it's a placeholder or her work in progress, and green once her final version is marked `done` in `asset_status.json` (`AssetStatus.light()`).
+- **Waterfall's Upper Docks** are its second fishing zone, reached by the elevator or the Cliff Walk (#848, [09 › Waterfall's two halves](09-world-map.md)).
+
+![Every fishing place's background, the phone's part of each, summer.](img/2026-12-16-every-place-background.png)
+
 **More to consider** (from the map and the World Lore):
 
 | Spot | Water | Hook from the lore | Notes |

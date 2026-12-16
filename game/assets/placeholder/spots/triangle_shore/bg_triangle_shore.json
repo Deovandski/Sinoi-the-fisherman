@@ -1,0 +1,27 @@
+{
+ "about": "Triangle's rocky shore: the pyramid of four coloured triangles on the peninsula, the lighthouse in the water; storms come often.",
+ "vantage": "shore",
+ "size": {
+  "w": 320,
+  "h": 400
+ },
+ "phone_x": 70,
+ "horizon": 108,
+ "stand_y": 150,
+ "stand_x": 34,
+ "layers": [
+  "sky",
+  "clouds",
+  "far",
+  "water",
+  "near",
+  "fg"
+ ],
+ "seasons": [
+  "summer",
+  "spring",
+  "fall",
+  "winter"
+ ],
+ "notes": "Sinoi stands at (stand_x, stand_y), between 'near' and 'fg'. Clouds (and fog) drift in code. The water layer is a 4-frame loop. Summer is the plain bg_<spot>_<layer>; the other seasons are bg_<spot>_<season>_<layer> (and _<season>_water), and a missing one falls back to summer's (issue #154)."
+}

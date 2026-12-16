@@ -2655,6 +2655,641 @@ def bg_endlessfog():
     return L, water, {"stand_x": 44, "vantage": "boat"}
 
 
+# --- A background for every fishing place (issue #838) ---------------------------------------
+# Deovandski, 2026-12-16: "placeholder first. That way it makes it easier for
+# MorningSaph to tweak later. Try to keep it as lore accurate as possible."
+# Each place's landmarks are the ones the World Lore's world map draws there
+# (World Map (No Names).png), with Deo's own words for Tastyleaf, Old Fuhrair,
+# Waterfall and Endlessboil (docs/art/backgrounds-proposal.md). A place with a
+# shore and a sea has two: the shore one from its dock or bank, the sea one
+# from a boat, the land farther off. Landmarks sit in the phone's column
+# (X + 80 to X + 175), right of where Sinoi stands.
+
+def new_layers():
+    return {k: new(BG_W, H) for k in ("sky", "clouds", "far", "near", "fg")}
+
+
+def blob_trees(img, base, seed, x0, x1, colors=("pink", "pink_lt", "purple"), r=(4, 7), gap=(4, 8), trunk="wood_dk"):
+    """Round-topped trees (the map's pink Wood People forests and the like)."""
+    rng = random.Random(seed)
+    x = x0
+    while x < x1:
+        rr = rng.randint(*r)
+        rect(img, x, base - rr, x + 1, base, trunk)
+        cy = base - rr - rr // 2
+        disc(img, x, cy, rr, colors[0])
+        disc(img, x - rr // 2, cy + 1, rr * 0.6, colors[2 % len(colors)])
+        disc(img, x + 1, cy - 1, rr * 0.5, colors[1 % len(colors)])
+        x += rng.randint(*gap)
+
+
+def lighthouse(img, x, base, h):
+    """The map's lighthouses: a dark round tower, green and blue streaks, a cyan lamp."""
+    rect(img, x, base - h, x + 5, base, "grey_dk")
+    rect(img, x, base - h, x, base, "navy_dk")
+    line(img, x + 1, base - h + 6, x + 1, base - 2, "green_dk")
+    line(img, x + 4, base - h + 6, x + 4, base - 2, "blue_dk")
+    for y in range(base - h + 8, base, 6):
+        line(img, x, y, x + 5, y, "navy_dk")
+    rect(img, x - 1, base - h - 5, x + 6, base - h - 1, "cyan")
+    rect(img, x + 1, base - h - 4, x + 4, base - h - 2, "white")
+    rect(img, x - 1, base - h - 7, x + 6, base - h - 6, "ink")
+    put(img, x + 2, base - h - 8, "ink")
+    put(img, x + 3, base - h - 8, "ink")
+
+
+def rainbow_pyramid(img, cx, base, w):
+    """Triangle's pyramid: a triangle of four triangles, as on the map."""
+    h = w * 0.85
+    top, l, r = (cx, base - h), (cx - w / 2, base), (cx + w / 2, base)
+    ml, mr, mb = ((top[0] + l[0]) / 2, (top[1] + l[1]) / 2), ((top[0] + r[0]) / 2, (top[1] + r[1]) / 2), (cx, base)
+    poly(img, [top, mr, ml], "red")
+    poly(img, [ml, mb, l], "gold")
+    poly(img, [mr, r, mb], "blue")
+    poly(img, [ml, mr, mb], "green")
+    line(img, l[0], l[1], top[0], top[1], "ink")
+    line(img, r[0], r[1], top[0], top[1], "ink")
+    line(img, l[0], l[1], r[0], r[1], "ink")
+
+
+def forway_spire(img, cx, base, h):
+    """Forway: the dark spire in its round plaza, coloured by the four kingdoms."""
+    ellipse(img, cx, base - 1, 22, 4, "grey_lt")
+    for k, c in enumerate(("red_dk", "green_dk", "blue_dk", "gold")):
+        rect(img, cx - 20 + k * 10, base - 2, cx - 13 + k * 10, base, c)
+    for y in range(int(base - h), base - 1):
+        t = (y - (base - h)) / h
+        half = 1 + t * 5
+        line(img, cx - half, y, cx + half, y, "navy_dk" if (y // 5) % 2 else "plum_dk")
+    rect(img, cx - 1, base - h - 4, cx + 1, base - h, "ink")
+    put(img, cx, base - h - 6, "ink")
+    for y in range(int(base - h + 8), base - 3, 7):
+        put(img, cx, y, "cyan")
+
+
+def wood_houses(img, base, seed, x0, x1, smoke=True):
+    """Freeish's wooden houses with smoking chimneys."""
+    rng = random.Random(seed)
+    x = x0
+    while x < x1:
+        w, h = rng.randint(6, 9), rng.randint(5, 8)
+        rect(img, x, base - h, x + w, base, "wood")
+        line(img, x, base - h // 2, x + w, base - h // 2, "wood_dk")
+        poly(img, [(x - 1, base - h), (x + w / 2, base - h - 4), (x + w + 1, base - h)], "wood_dk")
+        rect(img, x + w - 2, base - h - 5, x + w - 1, base - h - 2, "grey_dk")
+        if smoke:
+            for k in range(3):
+                put(img, x + w - 1 + k, base - h - 7 - k * 2, "grey_lt")
+        put(img, x + 2, base - h + 3, "gold")
+        x += w + rng.randint(3, 7)
+
+
+def dunes(img, base, top, seed, x0=0, x1=None, color="tan", shade="orange_dk"):
+    ridge(img, base, top, color, seed, rough=0.7, x0=x0, x1=x1)
+    rng = random.Random(seed + 1)
+    for _ in range(6):
+        x = rng.randint(x0, (x1 or img.width - 1))
+        y = rng.randint(top + 3, base - 2)
+        if img.getpixel((min(x, img.width - 1), y))[3]:
+            line(img, x, y, x + rng.randint(5, 12), y + 1, shade)
+
+
+def snow_ridge(img, base, top, seed, x0=0, x1=None, peak=None):
+    """A mountain ridge, grey rock with snow down its upper half."""
+    ridge(img, base, top, "grey_dk", seed, rough=0.8, x0=x0, x1=x1, peak=peak)
+    px = img.load()
+    line_y = top + (base - top) * 0.45
+    for x in range(x0, (x1 if x1 is not None else img.width - 1) + 1):
+        edge = line_y + 3 * math.sin(x * 0.4) + 2 * math.sin(x * 0.13)
+        for y in range(max(top - 40, 0), base):
+            if px[x, y][3] and px[x, y][:3] == RGB["grey_dk"][:3] and y < edge:
+                put(img, x, y, "grey_lt" if y >= edge - 1 else "white")
+
+
+def pagoda(img, cx, base, floors=4):
+    """Sundeath's tiered tower, as on the map."""
+    y = base
+    for k in range(floors):
+        w = 8 - k
+        rect(img, cx - w, y - 6, cx + w, y, "sand")
+        rect(img, cx - w + 2, y - 4, cx - w + 3, y - 2, "wood_dk")
+        rect(img, cx + w - 3, y - 4, cx + w - 2, y - 2, "wood_dk")
+        rect(img, cx - w - 2, y - 7, cx + w + 2, y - 6, "wood_dk")
+        y -= 7
+    poly(img, [(cx - 3, y), (cx, y - 4), (cx + 3, y)], "wood_dk")
+
+
+def stone_dome(img, cx, base, r):
+    """Blood's round stone fort."""
+    rect(img, cx - r, base - r // 2, cx + r, base, "grey")
+    ellipse(img, cx, base - r // 2, r, r * 0.7, "grey")
+    ellipse(img, cx, base - r // 2 - 1, r - 2, r * 0.7 - 2, "grey_lt")
+    for x in range(cx - r + 2, cx + r - 1, 4):
+        rect(img, x, base - r // 2 + 1, x + 1, base - r // 2 + 3, "navy_dk")
+    disc(img, cx, base - r - 2, 2, "grey_dk")
+
+
+def mud_huts(img, base, seed, x0, x1):
+    """The Cruros' huts in the swamp: tall rounded mud huts with pink tops."""
+    rng = random.Random(seed)
+    x = x0
+    while x < x1:
+        h = rng.randint(9, 14)
+        rect(img, x, base - h, x + 6, base, "tan")
+        ellipse(img, x + 3, base - h, 4, 2, "tan")
+        line(img, x, base - h // 2, x + 6, base - h // 2, "orange_dk")
+        rect(img, x + 2, base - 4, x + 4, base, "plum_dk")
+        disc(img, x + 3, base - h - 2, 3, "pink")
+        put(img, x + 2, base - h - 3, "pink_lt")
+        x += rng.randint(14, 24)
+
+
+def lily_pads(img, y0, y1, seed, count, x0=0, x1=None):
+    rng = random.Random(seed)
+    for _ in range(count):
+        x, y = rng.randint(x0, x1 or img.width - 1), rng.randint(y0, y1)
+        rect(img, x, y, x + rng.randint(2, 4), y, "green_dk")
+        if rng.random() < 0.3:
+            put(img, x + 1, y - 1, "pink_lt")
+
+
+def big_winga(img, cx, base):
+    """Wingarest's great winged statue, pink, as the map draws it."""
+    rect(img, cx - 2, base - 18, cx + 2, base, "pink")
+    poly(img, [(cx - 2, base - 16), (cx - 16, base - 24), (cx - 13, base - 10)], "pink_lt")
+    poly(img, [(cx + 2, base - 16), (cx + 16, base - 24), (cx + 13, base - 10)], "pink_lt")
+    for k in range(3):
+        line(img, cx - 4 - k * 4, base - 17 - k, cx - 6 - k * 3, base - 12, "pink")
+        line(img, cx + 4 + k * 4, base - 17 - k, cx + 6 + k * 3, base - 12, "pink")
+    disc(img, cx, base - 21, 3, "pink")
+    put(img, cx - 1, base - 22, "ink")
+    put(img, cx + 1, base - 22, "ink")
+
+
+def stone_figures(img, base, x0, count):
+    for k in range(count):
+        x = x0 + k * 6
+        rect(img, x, base - 8, x + 3, base, "grey_dk")
+        disc(img, x + 1.5, base - 9, 2, "grey_dk")
+        put(img, x + 1, base - 9, "ink")
+
+
+def three_figures(img, cx, base):
+    """Tolerideme's island statue: three pink figures."""
+    ellipse(img, cx, base, 22, 4, "green_dk")
+    ellipse(img, cx, base - 1, 20, 3, "green")
+    for k, dx in enumerate((-11, 0, 11)):
+        h = 16 if k == 1 else 13
+        ellipse(img, cx + dx, base - h // 2 - 1, 5, h // 2, "pink")
+        line(img, cx + dx - 3, base - h // 2, cx + dx - 3, base - 2, "purple")
+        disc(img, cx + dx, base - h - 4, 4, "pink_lt")
+        put(img, cx + dx - 1, base - h - 4, "plum_dk")
+        put(img, cx + dx + 1, base - h - 4, "plum_dk")
+    rect(img, cx - 5, base - 25, cx + 5, base - 23, "purple")   # the middle one's hat
+    outline(img, "ink")
+
+
+def bee_statue(img, cx, base):
+    """Sweetlake's island and its giant Sweet Sting, as on the map."""
+    ellipse(img, cx, base, 20, 3, "green_dk")
+    trees(img, base, "pine", 7, x0=cx - 18, x1=cx + 12, size=(6, 11))
+    ellipse(img, cx, base - 12, 9, 4, "gold")
+    for k in range(3):
+        line(img, cx - 5 + k * 4, base - 15, cx - 5 + k * 4, base - 9, "ink")
+    disc(img, cx - 10, base - 12, 3, "ink")
+    ellipse(img, cx - 2, base - 19, 6, 3, "white")
+    ellipse(img, cx + 4, base - 18, 5, 2, "grey_lt")
+    put(img, cx + 9, base - 12, "ink")
+    put(img, cx + 10, base - 12, "ink")
+
+
+def fire_temple(img, cx, base):
+    """Ganyrami's temple, with its fire on top, as on the map."""
+    rect(img, cx - 10, base - 10, cx + 10, base, "wood")
+    rect(img, cx - 7, base - 16, cx + 7, base - 10, "wood_dk")
+    poly(img, [(cx - 13, base - 10), (cx, base - 14), (cx + 13, base - 10)], "rust")
+    poly(img, [(cx - 9, base - 16), (cx, base - 21), (cx + 9, base - 16)], "rust")
+    for x in range(cx - 8, cx + 9, 4):
+        rect(img, x, base - 7, x + 1, base, "wood_dk")
+    disc(img, cx, base - 24, 3, "orange")
+    disc(img, cx, base - 25, 2, "gold")
+    put(img, cx, base - 28, "yellow")
+
+
+def mill_house(img, x, base, w=12, h=9):
+    """Waterfall's mills: white walls, red roofs, a wheel on the side."""
+    rect(img, x, base - h, x + w, base, "white")
+    line(img, x, base - h + 3, x + w, base - h + 3, "wood_dk")
+    poly(img, [(x - 2, base - h), (x + w / 2, base - h - 5), (x + w + 2, base - h)], "red_dk")
+    put(img, x + 3, base - h + 5, "navy_dk")
+    put(img, x + w - 3, base - h + 5, "navy_dk")
+    disc(img, x + w + 2, base - 3, 3, "wood_dk")
+    disc(img, x + w + 2, base - 3, 1, "wood")
+
+
+def mist(img, seed, count, y0, y1, x0=0, x1=None, r=(3, 6), color="white"):
+    rng = random.Random(seed)
+    for _ in range(count):
+        disc(img, rng.randint(x0, x1 or img.width - 1), rng.randint(y0, y1), rng.randint(*r), color)
+
+
+def bank(L, top_color="green", side="green_dk", reach=64):
+    poly(L["near"], [(0, STAND - 2), (X + reach, STAND), (X + reach - 6, STAND + 8), (0, STAND + 10)], side)
+    rect(L["near"], 0, STAND - 2, X + reach - 2, STAND, top_color)
+
+
+def rocks(L, reach=60):
+    poly(L["near"], [(0, STAND - 3), (X + reach - 10, STAND - 4), (X + reach, STAND + 2), (X + reach - 4, STAND + 10), (0, STAND + 12)], "grey_dk")
+    rect(L["near"], 0, STAND - 3, X + reach - 10, STAND - 1, "grey")
+    for x in range(8, X + reach - 12, 11):
+        put(L["near"], x, STAND - 2, "grey_lt")
+
+
+# -- Wave 1: the places Sinoi sees most --
+
+def far_forway(L):
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "grey_lt"])
+    clouds(L["clouds"], 101, 10, 15, 70)
+    ridge(L["far"], HORIZON, HORIZON - 9, "green", 102, rough=0.3)
+    trees(L["far"], HORIZON, "pine", 103, x0=0, x1=X + 95, size=(6, 11))
+    trees(L["far"], HORIZON, "pine", 104, x0=X + 160, size=(6, 11))
+    forway_spire(L["far"], X + 128, HORIZON - 3, 56)
+
+
+@spot("forway_docks", "Forway's docks on the sea to the south: the city's dark spire in its four-coloured plaza over the grass and pines.", "shore")
+def bg_forway_docks():
+    L = new_layers()
+    far_forway(L)
+    dock(L["near"], 0, X + 72, STAND)
+    rect(L["near"], X + 10, STAND - 9, X + 15, STAND - 1, "wood")      # crates
+    rect(L["near"], X + 16, STAND - 6, X + 20, STAND - 1, "wood_dk")
+    rect(L["fg"], X + 70, STAND - 4, X + 73, STAND + 22, "wood_dk")
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 105)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+def tastyleaf_tree(img, cx, base, s=1.0):
+    """The Tastyleaf Tree (Flora.md; the series' Flora/Tastyleaf.png): a huge
+    cyan crown on a dark, twisted trunk."""
+    tw = int(7 * s)
+    poly(img, [(cx - tw - 3 * s, base), (cx - tw * 0.5, base - 22 * s), (cx + tw * 0.5, base - 22 * s), (cx + tw + 3 * s, base)], "ink")
+    line(img, cx - 2 * s, base, cx - 1, base - 18 * s, "navy_dk")
+    line(img, cx + 3 * s, base, cx + 1, base - 16 * s, "navy_dk")
+    cy = base - 34 * s
+    for dx, dy, r, c in ((0, 2, 21, "teal_dk"), (-14, 4, 12, "blue"), (14, 4, 12, "blue"), (-6, -7, 14, "cyan"),
+                         (8, -6, 13, "cyan"), (0, 3, 14, "cyan"), (-15, 2, 9, "cyan"), (15, 2, 9, "cyan")):
+        disc(img, cx + dx * s, cy + dy * s, r * s, c)
+    rng = random.Random(int(cx))
+    for _ in range(int(140 * s)):      # leaf shadows and the glow, as in the Flora picture
+        a, d = rng.random() * 6.28, rng.random() * 21 * s
+        put(img, cx + math.cos(a) * d, cy + math.sin(a) * d * 0.85, rng.choice(("teal_dk", "blue", "white", "white")))
+
+
+def far_tastyleaf(L, s, near):
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "pink_lt"])
+    clouds(L["clouds"], 111, 9, 10, 55)
+    ridge(L["far"], HORIZON, HORIZON - (14 if near else 8), "green_dk", 112, x0=X + 40)
+    blob_trees(L["far"], HORIZON - 2, 113, X + 50, X + 100, r=(4, 6) if near else (3, 4))
+    trees(L["far"], HORIZON, "pine", 114, x0=X + 40, size=(5, 9) if near else (3, 6))
+    tastyleaf_tree(L["far"], X + 128, HORIZON - 1, s)
+    blob_trees(L["far"], HORIZON - 1, 115, X + 150, X + 172, r=(4, 6) if near else (3, 4))
+    lighthouse(L["far"], X + 178, HORIZON, 26 if near else 16)
+
+
+@spot("tastyleaf_docks", "Tastyleaf's docks under the Tastyleaf Tree, 104 m tall, that lights up when it rains; pink and green woods, the lighthouse on the point.", "shore")
+def bg_tastyleaf_docks():
+    L = new_layers()
+    far_tastyleaf(L, 1.4, True)
+    dock(L["near"], 0, X + 70, STAND)
+    rect(L["fg"], X + 68, STAND - 4, X + 71, STAND + 22, "wood_dk")
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 116)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("tastyleaf_sea", "Off Tastyleaf by boat: the Tastyleaf Tree over the coast, the lighthouse on the point.", "boat")
+def bg_tastyleaf_sea():
+    L = new_layers()
+    far_tastyleaf(L, 0.8, False)
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 117)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+def far_triangle(L, s, near):
+    bands(L["sky"], 0, HORIZON, ["navy", "blue_dk", "blue", "grey_lt"])
+    clouds(L["clouds"], 121, 12, 10, 70, ("grey_lt", "grey"))
+    ridge(L["far"], HORIZON, HORIZON - int(12 * s), "pine", 122, x0=X + 90)
+    trees(L["far"], HORIZON, "green_dk", 123, x0=X + 92, size=(int(5 * s), int(10 * s)))
+    rainbow_pyramid(L["far"], X + 128, HORIZON - int(6 * s), int(26 * s))
+    lighthouse(L["far"], X + 96, HORIZON + 1, int(22 * s))
+
+
+@spot("triangle_shore", "Triangle's rocky shore: the pyramid of four coloured triangles on the peninsula, the lighthouse in the water; storms come often.", "shore")
+def bg_triangle_shore():
+    L = new_layers()
+    far_triangle(L, 1.2, True)
+    rocks(L)
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 124)
+    return L, water, {"stand_x": 34, "vantage": "shore"}
+
+
+@spot("triangle_sea", "Off Triangle by boat: the peninsula and its pyramid, the lighthouse standing in the sea.", "boat")
+def bg_triangle_sea():
+    L = new_layers()
+    far_triangle(L, 0.75, False)
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 125)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+def far_freeish(L, near):
+    bands(L["sky"], 0, HORIZON, ["blue", "cyan", "grey_lt", "sand"])
+    clouds(L["clouds"], 131, 9, 18, 60)
+    ridge(L["far"], HORIZON, HORIZON - (16 if near else 9), "pine", 132)
+    trees(L["far"], HORIZON, "teal_dk", 133, size=(6, 12) if near else (4, 7))
+    wood_houses(L["far"], HORIZON + 1, 134, X + 84, X + 176 if near else X + 150)
+
+
+@spot("freeish_river", "Freeish's riverbank: the town's wooden houses with their smoking chimneys among the pines.", "shore")
+def bg_freeish_river():
+    L = new_layers()
+    far_freeish(L, True)
+    bank(L)
+    reeds(L["fg"], 0, X + 24, STAND + 6, 135)
+    water = water_frames(HORIZON, "navy_dk", "teal_dk", "grey_dk", "grey_lt", 136, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("freeish_sea", "Out in Freeish Bay by boat: the town's wooden houses and their chimney smoke along the wooded shore.", "boat")
+def bg_freeish_sea():
+    L = new_layers()
+    far_freeish(L, False)
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 137)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+# -- Wave 2: lakes and rivers inland --
+
+@spot("fuhrair_lake", "The lake under Fuhrair: desert on one side, the snowy mountain and Fuhrair's white stone hall on the ridge.", "boat")
+def bg_fuhrair_lake():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "sand"])
+    clouds(L["clouds"], 141, 5, 10, 40)
+    dunes(L["far"], HORIZON, HORIZON - 12, 142, x0=0, x1=X + 70)
+    poly(L["far"], [(X + 30, HORIZON), (X + 90, HORIZON - 36), (X + 129, HORIZON - 60), (X + 165, HORIZON - 40),
+                    (X + 205, HORIZON - 50), (BG_W - 1, HORIZON - 28), (BG_W - 1, HORIZON)], "grey_dk")
+    px = L["far"].load()
+    for x in range(X + 30, BG_W):
+        for y in range(HORIZON - 64, HORIZON - 24):
+            if px[x, y][3] and px[x, y][:3] == RGB["grey_dk"][:3] and y < HORIZON - 34 + 3 * math.sin(x * 0.4):
+                put(L["far"], x, y, "white")
+    rect(L["far"], X + 122, HORIZON - 66, X + 136, HORIZON - 58, "white")       # Fuhrair's hall on the ridge
+    rect(L["far"], X + 126, HORIZON - 71, X + 132, HORIZON - 66, "grey_lt")
+    put(L["far"], X + 125, HORIZON - 62, "grey_dk")
+    put(L["far"], X + 133, HORIZON - 62, "grey_dk")
+    water = water_frames(HORIZON, "navy_dk", "navy", "blue_dk", "grey_lt", 144, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+@spot("sundeath_lake", "A lake by Sundeath: the desert, Sundeath's tiered tower and its long low ruin, green trees at the water.", "boat")
+def bg_sundeath_lake():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue", "cyan", "sand", "tan"])
+    disc(L["sky"], X + 40, 30, 8, "yellow")
+    dunes(L["far"], HORIZON, HORIZON - 22, 151)
+    pagoda(L["far"], X + 132, HORIZON - 12)
+    rect(L["far"], X + 92, HORIZON - 7, X + 116, HORIZON - 4, "wood")             # the long low ruin
+    for x in range(X + 94, X + 116, 5):
+        rect(L["far"], x, HORIZON - 4, x + 1, HORIZON - 1, "wood_dk")
+    blob_trees(L["far"], HORIZON, 152, 0, BG_W, colors=("green_dk", "green", "pine"), r=(3, 5), gap=(10, 20))
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 153, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+@spot("tolerideme_lake", "The Tolerideme Sea up on the plains: pink Wood People woods, the island with its three pink figures.", "boat")
+def bg_tolerideme_lake():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "pink_lt", "grey_lt"])
+    clouds(L["clouds"], 161, 8, 12, 50, ("white", "pink_lt"))
+    blob_trees(L["far"], HORIZON, 162, 0, BG_W, r=(5, 8), gap=(6, 10))
+    trees(L["far"], HORIZON, "pine", 163, x0=X + 150, size=(6, 10))
+    three_figures(L["near"], X + 122, HORIZON + 14)
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 164, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+@spot("wingarest_lake", "Wingarest's lake: the pink woods, the great winged statue and the grey stone figures by the pools.", "boat")
+def bg_wingarest_lake():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "pink_lt"])
+    clouds(L["clouds"], 171, 8, 12, 50)
+    blob_trees(L["far"], HORIZON, 172, 0, BG_W, r=(5, 8), gap=(6, 10))
+    ridge(L["far"], HORIZON, HORIZON - 8, "grey", 173, x0=X + 140, x1=X + 180)
+    stone_figures(L["far"], HORIZON - 2, X + 144, 6)
+    big_winga(L["far"], X + 118, HORIZON - 2)
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 174, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+@spot("sweetlake", "Sweetlake: a pine island in the lake with its giant Sweet Sting.", "boat")
+def bg_sweetlake():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "grey_lt"])
+    clouds(L["clouds"], 181, 9, 12, 55)
+    ridge(L["far"], HORIZON, HORIZON - 8, "green_dk", 182)
+    trees(L["far"], HORIZON, "pine", 183, size=(5, 9))
+    bee_statue(L["near"], X + 122, HORIZON + 14)
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 184, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+@spot("cruro_river", "The Cruro swamps: the Cruros' tall mud huts with pink tops, standing in the water among lily pads.", "shore")
+def bg_cruro_river():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["grey_dk", "grey", "grey_lt", "grey_lt"])
+    clouds(L["clouds"], 191, 6, 15, 50, ("grey_lt", "grey"))
+    trees(L["far"], HORIZON, "pine", 192, size=(6, 12))
+    mud_huts(L["near"], HORIZON + 14, 193, X + 78, X + 186)
+    lily_pads(L["near"], HORIZON + 6, STAND - 6, 194, 26, x0=X + 60)
+    bank(L, "green_dk", "pine")
+    reeds(L["fg"], 0, X + 26, STAND + 6, 195)
+    water = water_frames(HORIZON, "ink", "teal_dk", "pine", "green", 196, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+def far_blood(L, near):
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "grey_lt", "sand"])
+    clouds(L["clouds"], 201, 7, 12, 50)
+    ridge(L["far"], HORIZON, HORIZON - (40 if near else 26), "grey_dk", 202, rough=0.8, peak=(X + 60, 40, 0.4))
+    ridge(L["far"], HORIZON, HORIZON - 12, "grey", 203, rough=0.6, x0=X + 140)
+    trees(L["far"], HORIZON, "pine", 204, size=(6, 11) if near else (4, 7))
+    stone_dome(L["far"], X + 122, HORIZON - 2, 12 if near else 8)
+
+
+@spot("blood_river", "Blood's riverbank: grey rocky mountains, the round stone fort in the pines.", "shore")
+def bg_blood_river():
+    L = new_layers()
+    far_blood(L, True)
+    bank(L)
+    reeds(L["fg"], X + 150, BG_W, STAND + 18, 205)
+    water = water_frames(HORIZON, "navy_dk", "teal_dk", "grey_dk", "grey_lt", 206, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("blood_lake", "The Blood Lakes by boat: the rocky mountains and Blood's stone fort across the water.", "boat")
+def bg_blood_lake():
+    L = new_layers()
+    far_blood(L, False)
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "grey_lt", 207, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+@spot("old_fuhrair", "Old Fuhrair: the abandoned ruins atop the cold mountain, frozen, a hole cut in the river's ice.", "shore")
+def bg_old_fuhrair():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["grey_dk", "grey", "grey_lt", "white"])
+    clouds(L["clouds"], 211, 10, 10, 60, ("white", "grey_lt"))
+    snow_ridge(L["far"], HORIZON, HORIZON - 58, 212, x0=0, peak=(X + 120, 70, 0.7))
+    # The ruins on the ridge: red tiered buildings, broken (as the map draws them).
+    for k, (dx, h) in enumerate(((0, 12), (10, 17), (20, 10))):
+        x, base = X + 104 + dx, HORIZON - 48 + k * 2
+        rect(L["far"], x, base - h, x + 8, base, "red_dk")
+        rect(L["far"], x - 1, base - h - 2, x + 9, base - h, "wood_dk")
+        rect(L["far"], x + 3, base - h + 3, x + 4, base - h + 6, "ink")
+        put(L["far"], x + 8, base - h - 1, "white")
+    rect(L["far"], X + 114, HORIZON - 50, X + 116, HORIZON - 44, "ink")    # a broken wall
+    poly(L["near"], [(0, STAND - 3), (X + 66, STAND), (X + 60, STAND + 8), (0, STAND + 10)], "grey")
+    rect(L["near"], 0, STAND - 3, X + 64, STAND - 1, "white")
+    line(L["near"], X + 60, STAND + 8, X + 66, STAND, "grey_dk")
+    ellipse(L["near"], X + 92, STAND + 6, 9, 2, "navy_dk")       # the hole in the ice
+    water = water_frames(HORIZON, "grey", "grey_lt", "grey_lt", "white", 213, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("waterfall_lower", "Waterfall's lower docks: the great cliff across the sky, the falls and the mills stacked down them, always wet and misty.", "shore")
+def bg_waterfall_lower():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["grey_dk", "grey", "grey_lt", "grey_lt"])
+    # The cliff fills the back: the city is divided by it (Deo).
+    poly(L["far"], [(0, 30), (BG_W - 1, 26), (BG_W - 1, HORIZON), (0, HORIZON)], "grey_dk")
+    rng = random.Random(221)
+    for _ in range(80):
+        x, y = rng.randint(0, BG_W - 1), rng.randint(32, HORIZON - 2)
+        line(L["far"], x, y, x + rng.randint(2, 8), y + rng.randint(-1, 1), "navy")
+    blob_trees(L["far"], 32, 222, 0, X + 96, r=(4, 7))                # pink woods on the clifftop
+    blob_trees(L["far"], 29, 223, X + 158, BG_W, r=(4, 7))
+    for x0, w in ((X + 104, 16), (X + 140, 12)):                     # the double waterfall
+        rect(L["far"], x0, 26, x0 + w, HORIZON, "grey_lt")
+        for x in range(x0, x0 + w, 3):
+            line(L["far"], x, 26, x, HORIZON, "white")
+    for k, y in enumerate((48, 70, 92)):                              # the mills down the falls
+        mill_house(L["far"], X + 106 + (k % 2) * 6, y, 13, 9)
+    line(L["far"], X + 96, 30, X + 96, HORIZON, "wood_dk")             # an elevator's cables
+    line(L["far"], X + 98, 30, X + 98, HORIZON, "wood_dk")
+    rect(L["far"], X + 94, 66, X + 100, 72, "wood")
+    mist(L["far"], 224, 30, HORIZON - 14, HORIZON, x0=X + 84, x1=X + 176)   # the falls' spray at the foot
+    mist(L["near"], 226, 14, HORIZON + 1, HORIZON + 8, x0=X + 90, x1=X + 172, r=(2, 4))
+    dock(L["near"], 0, X + 70, STAND)
+    rect(L["fg"], X + 68, STAND - 4, X + 71, STAND + 22, "wood_dk")
+    water = water_frames(HORIZON, "navy_dk", "teal_dk", "grey_dk", "white", 225)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("waterfall_upper", "Waterfall's upper docks: the river running to the cliff's edge between pink woods, the mills at the top of the falls, clouds below.", "shore")
+def bg_waterfall_upper():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "white"])
+    clouds(L["clouds"], 231, 8, 12, 50)
+    mist(L["clouds"], 232, 30, HORIZON - 6, HORIZON + 2, x0=X + 90, x1=X + 180)   # the clouds the falls make, below the edge
+    blob_trees(L["far"], HORIZON, 233, 0, X + 90, r=(5, 8))
+    blob_trees(L["far"], HORIZON, 234, X + 172, BG_W, r=(5, 8))
+    mill_house(L["far"], X + 92, HORIZON - 1, 14, 10)
+    mill_house(L["far"], X + 150, HORIZON - 1, 12, 9)
+    rect(L["far"], X + 118, HORIZON - 14, X + 124, HORIZON - 1, "wood")           # the elevator's top
+    rect(L["far"], X + 116, HORIZON - 16, X + 126, HORIZON - 14, "wood_dk")
+    dock(L["near"], 0, X + 70, STAND)
+    rect(L["fg"], X + 68, STAND - 4, X + 71, STAND + 22, "wood_dk")
+    water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 235)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("endlessboil", "The Boiling Lake on top of Endlessboil: a grey rocky crater, sulphur at the water's edge, steaming always.", "boat")
+def bg_endlessboil():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["grey", "grey_lt", "grey_lt", "white"])
+    ridge(L["far"], HORIZON, HORIZON - 34, "grey_dk", 241, rough=0.7)
+    ridge(L["far"], HORIZON, HORIZON - 14, "grey", 242, rough=0.5)
+    rng = random.Random(245)
+    for x in range(BG_W):                                              # sulphur where the rock meets the water
+        if rng.random() < 0.6:
+            put(L["far"], x, HORIZON - 1, rng.choice(("yellow", "gold", "green")))
+    for k, cx in enumerate((X + 96, X + 128, X + 158)):               # steam rising off the lake
+        for j in range(5):
+            disc(L["far"], cx + (j % 2) * 3 - 1, HORIZON - 4 - j * 8, 2 + j, "white" if j % 2 else "grey_lt")
+    water = water_frames(HORIZON, "teal_dk", "grey_dk", "grey", "yellow", 247, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+# -- Wave 3: one lighthouse village base (Deo: "Share one base") and Midridge --
+
+def lighthouse_village(L, s, near, variant):
+    """The base shared by the lighthouse villages: a wooded coast, the
+    lighthouse on its point, a few houses by a pier; each village adds its own."""
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "grey_lt"])
+    clouds(L["clouds"], 251, 9, 12, 60)
+    if variant == "cocona":                       # a small island of its own
+        ellipse(L["far"], X + 124, HORIZON, int(40 * s), int(10 * s), "green_dk")
+        trees(L["far"], HORIZON, "pine", 252, x0=X + 124 - int(36 * s), x1=X + 124 + int(30 * s), size=(int(5 * s), int(10 * s)))
+        lighthouse(L["far"], X + 132, HORIZON, int(22 * s))
+        houses(L["far"], HORIZON, 253, X + 104, X + 118, wall="sand", roof="rust", tall=(4, 6))   # the Cocona Inn
+    elif variant == "sandwich":                   # the island's skinny part: water on both sides
+        ridge(L["far"], HORIZON, HORIZON - int(8 * s), "green_dk", 254, x0=X + 86, x1=X + 172)
+        trees(L["far"], HORIZON, "pine", 255, x0=X + 86, x1=X + 172, size=(int(5 * s), int(10 * s)))
+        lighthouse(L["far"], X + 128, HORIZON, int(22 * s))
+    else:                                         # Ganyrami: its wooded bay, two lighthouses, the fire temple
+        ridge(L["far"], HORIZON, HORIZON - int(14 * s), "green_dk", 256)
+        trees(L["far"], HORIZON, "pine", 257, size=(int(5 * s), int(10 * s)))
+        fire_temple(L["far"], X + 124, HORIZON - 2, )
+        lighthouse(L["far"], X + 90, HORIZON, int(20 * s))
+        lighthouse(L["far"], X + 166, HORIZON, int(24 * s))
+        houses(L["far"], HORIZON + 1, 258, X + 100, X + 112, wall="wood", roof="wood_dk", tall=(4, 6))
+
+
+def village_spot(variant, near):
+    def fn():
+        L = new_layers()
+        lighthouse_village(L, 1.15 if near else 0.8, near, variant)
+        if near:
+            dock(L["near"], 0, X + 66, STAND)
+            rect(L["fg"], X + 64, STAND - 4, X + 67, STAND + 22, "wood_dk")
+        water = water_frames(HORIZON, "navy_dk", "blue_dk", "blue", "white", 260 + len(variant) + (1 if near else 0))
+        return L, water, {"stand_x": 36 if near else 44, "vantage": "shore" if near else "boat"}
+    return fn
+
+
+for _id, _variant, _near, _about in (
+        ("ganyrami_shore", "ganyrami", True, "Ganyrami's pier: the wooded bay, its two lighthouses and the temple with its fire on top."),
+        ("ganyrami_sea", "ganyrami", False, "Out in Ganyrami Bay by boat: the wooded shore, the fire temple and the two lighthouses."),
+        ("cocona_shore", "cocona", True, "Cocona Island's pier: the small wooded island, its lighthouse and the Cocona Inn."),
+        ("cocona_sea", "cocona", False, "Off Cocona Island by boat, where the Gynorami water meets the ocean: the island and its lighthouse."),
+        ("sandwich_shore", "sandwich", True, "Sandwich's pier on the island's skinny part, water on both sides, the lighthouse among the pines."),
+        ("sandwich_sea", "sandwich", False, "Off Sandwich by boat: the island's skinny wooded strip and its lighthouse.")):
+    spot(_id, _about, "shore" if _near else "boat")(village_spot(_variant, _near))
+
+
+@spot("midridge_river", "Midridge's riverbank: open grassland dotted with ponds and trees, grey rocky hills behind, a few fishermen's huts.", "shore")
+def bg_midridge_river():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue", "cyan", "sand", "tan"])
+    clouds(L["clouds"], 271, 7, 15, 50)
+    ridge(L["far"], HORIZON, HORIZON - 30, "grey_dk", 272, rough=0.8, x0=X + 110)
+    ridge(L["far"], HORIZON, HORIZON - 6, "tan", 273, rough=0.3)
+    blob_trees(L["far"], HORIZON - 1, 274, 0, BG_W, colors=("green_dk", "green", "pine"), r=(3, 5), gap=(9, 18))
+    houses(L["far"], HORIZON + 1, 275, X + 92, X + 120, wall="wood", roof="tan", tall=(3, 5))
+    bank(L, "tan", "orange_dk")
+    reeds(L["fg"], 0, X + 24, STAND + 6, 276)
+    water = water_frames(HORIZON, "navy_dk", "teal_dk", "grey_dk", "grey_lt", 277, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
 # --- Seasons (issue #154) ------------------------------------------------------------------------
 # The Vraki months are the seasons (Asa spring, Paulin summer, Moacir fall,
 # Adrian winter). Every spot above is drawn in summer; the other three are
@@ -2665,7 +3300,11 @@ def bg_endlessfog():
 # bg_<spot>_<season>_water; summer is the plain bg_<spot>_<layer>.
 
 SEASONS = ["spring", "fall", "winter"]
-MILD_WINTER = {"endlessfog"}
+# Warm places (weather.json snow 'warm': the islands and the desert) get no
+# snow; Old Fuhrair is winter all year (Deo: "cold. Frozen.").
+MILD_WINTER = {"endlessfog", "endlessboil", "tastyleaf_docks", "tastyleaf_sea", "cocona_shore", "cocona_sea",
+               "sandwich_shore", "sandwich_sea", "sundeath_lake"}
+ALWAYS_WINTER = {"old_fuhrair"}
 SEASON_MAP = {
     "spring": {"green_dk": "green", "teal_dk": "pine"},
     "fall": {"green": "orange", "green_dk": "rust", "teal_dk": "wood_dk"},
@@ -2722,6 +3361,8 @@ def season_layers(name, L, water, season):
         sky = recolour(L["sky"], {"grey_lt": "grey"})
         layers["sky"] = sky
         return layers, water
+    if name in ALWAYS_WINTER:
+        season = "winter"
     mapping = SEASON_MAP[season]
     layers = {}
     for k, v in L.items():

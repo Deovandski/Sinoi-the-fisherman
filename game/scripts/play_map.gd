@@ -693,7 +693,7 @@ func _refocus() -> void:
 ## At Sinoi's place: where to fish, day or night, and go; the market.
 func _build_here(_place: Dictionary) -> void:
 	_build_places()
-	var fishing := Travel.fishing(_selected)
+	var fishing := _fishing_here()
 	if fishing.is_empty():
 		return   # the place row's hook chip says so (issue #305)
 	# Back from the boat chart (issue #432): Ocean again, as he left it.
@@ -705,6 +705,7 @@ func _build_here(_place: Dictionary) -> void:
 	# A clear line between the places and the fishing (issue #186); the
 	# energy is in the top bar now.
 	_box.add_child(_divider(tr("Go fishing nearby")))
+	_build_levels()
 	# The fishing's chips, here under its heading (Deovandski, 2026-12-13).
 	_build_fishing_chips()
 	_build_senses()
@@ -742,6 +743,58 @@ func _build_here(_place: Dictionary) -> void:
 	_go = Money.button(tr("Go fishing: %s"), [Trip.fee_for(_selected, _with_zone(fishing[_kind]))], func(): fishing_chosen.emit(_selected, _with_zone(fishing[_kind])), 9)
 	_box.add_child(_go)
 	Explain.attach(_go, func() -> Dictionary: return Explainers.go_fishing())
+
+
+## Where he fishes here: at a place split in two levels (Waterfall, #848)
+## only the level he's on.
+func _fishing_here() -> Array:
+	return Levels.fishing_here(SaveManager.data, _selected)
+
+
+## Waterfall's two halves (issue #848; Deovandski: "make a ticket as the
+## player to pay a tool to ride the waterfall ride uptown"): which docks he's
+## on, the elevator (its fare, his fish as goods) and the Cliff Walk (free,
+## energy and time).
+func _build_levels() -> void:
+	if not Levels.has_levels(_selected):
+		return
+	var save: Dictionary = SaveManager.data
+	var here := Levels.current(save, _selected)
+	var up := here == "lower"
+	_box.add_child(_small(tr("You're on the %s.") % Levels.name_of(_selected, here)))
+	var row := UiParts.flow_row(2)
+	var fare := Levels.fare(save, _selected)
+	var ride := Money.button(tr("Elevator up: %s") if up else tr("Elevator down: %s"), [fare], _ride, 7)
+	ride.disabled = int(save.get("pearls", 0)) < fare
+	row.add_child(ride)
+	Explain.attach(ride, func() -> Dictionary: return Explainers.elevator())
+	var walk := UiParts.small_button(tr("Climb the Cliff Walk") if up else tr("Walk down the Cliff Walk"), _walk)
+	var cost := Levels.walk_cost(save, _selected)
+	walk.disabled = float(save.play.get("energy", 0)) - 1.0 + TimeKeeper.bar_left(save) < float(cost.get("bars", 0.0))
+	row.add_child(walk)
+	Explain.attach(walk, func() -> Dictionary: return Explainers.cliff_walk(cost))
+	_box.add_child(row)
+
+
+func _ride() -> void:
+	_level_done(Levels.ride(SaveManager.data, _selected), "coins")
+
+
+func _walk() -> void:
+	_level_done(Levels.walk(SaveManager.data, _selected), "tick")
+
+
+func _level_done(r: Dictionary, sound: String) -> void:
+	if not bool(r.get("ok", false)):
+		return
+	SaveManager.save_local()
+	Sound.play(sound)
+	_kind = 0
+	if str(r.get("outcome", "")) != "":
+		get_tree().change_scene_to_file(Trip.scene_after_sleep(str(r.outcome)))
+		return
+	_build_popup()
+	_place_popup.call_deferred()
 
 
 ## When (issue #467; Deovandski picked the clock over the Day/Night switch,
@@ -802,7 +855,7 @@ func _wait(when: String) -> void:
 ## Where switched: the zone row shows for Ocean, and the fee follows.
 func _on_where(i: int) -> void:
 	_kind = i
-	var fishing := Travel.fishing(_selected)
+	var fishing := _fishing_here()
 	if i >= fishing.size():
 		return
 	if _zone_row != null:

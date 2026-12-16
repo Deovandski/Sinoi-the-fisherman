@@ -129,7 +129,7 @@ func _test_end_lake() -> void:
 	_check(Travel.fishing_name(lake) == "End Lake", "it's called End Lake on the map")
 	var spot := SpotCatalog.spot("end_lake")
 	_check(Junk.chance("lake", spot) >= 0.85 and str(spot.boat) == "shore", "nearly everything there is junk, fished from the bank")
-	_check(Waters.spot("Forway", "shore").get("spot", "") == "sanbi_docks", "Forway's coast is still there")
+	_check(Waters.spot("Forway", "shore").get("spot", "") == "forway_docks", "Forway's coast is still there, with its own docks (#838)")
 
 
 func _test_net() -> void:

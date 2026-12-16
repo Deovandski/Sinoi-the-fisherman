@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "崖に刻まれた10,764段の階段、一段20センチ。無料だが、約%d分と体力%s本かかる。"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f パール"
 
@@ -1140,6 +1144,10 @@ msgstr "ブロックト・ロード・イン"
 msgid "Blood"
 msgstr "ブラッド"
 
+#. data/spots.json: blood_lake.name
+msgid "Blood lake"
+msgstr "ブラッドの湖"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1149,6 +1157,10 @@ msgstr "ブラッド湖群とスイートレイク"
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "ブラッド湖群とトレリデメ海"
+
+#. data/spots.json: blood_river.name
+msgid "Blood riverbank"
+msgstr "ブラッドの川岸"
 
 #. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
 msgid "Blood Sausage"
@@ -1167,6 +1179,7 @@ msgstr "船の塗装"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "ボイリング湖"
 
@@ -1582,6 +1595,12 @@ msgstr "青が消えるとダイヤのように透き通る。王国の都の石
 msgid "Click the float!"
 msgstr "ウキをクリック！"
 
+msgid "Cliff Walk"
+msgstr "崖の階段"
+
+msgid "Climb the Cliff Walk"
+msgstr "崖の階段を登る"
+
 msgid "Close"
 msgstr "閉じる"
 
@@ -1630,6 +1649,10 @@ msgstr "ココナ・イン"
 #. data/places.json: Cocona Island.name
 msgid "Cocona Island"
 msgstr "ココナ島"
+
+#. data/spots.json: cocona_shore.name
+msgid "Cocona Island shore"
+msgstr "ココナ島の岸"
 
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
@@ -1792,6 +1815,10 @@ msgstr "クルロの狩人"
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "クルロの狩人が道をふさぎ、シノイのバックパックに向かってうなる。"
+
+#. data/spots.json: cruro_river.name
+msgid "Cruro swamps"
+msgstr "クルロの沼地"
 
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
@@ -2430,6 +2457,17 @@ msgstr "エグア"
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "フォーウェイと王国の厩舎から離れるほど、エグアは高くなる。飼うには一晩 1 パールかかる。"
 
+msgid "Elevator"
+msgstr "昇降機"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "昇降機で下へ：%s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "昇降機で上へ：%s"
+
 msgid "Embassy"
 msgstr "大使館"
 
@@ -2895,6 +2933,10 @@ msgstr "前回の借金はフォーウェイに取り立てられた。バッジ
 msgid "Forway calls in the debt"
 msgstr "フォーウェイが借金を取り立てる"
 
+#. data/spots.json: forway_docks.name
+msgid "Forway docks"
+msgstr "フォーウェイの波止場"
+
 msgid "Forway embassy"
 msgstr "フォーウェイ大使館"
 
@@ -3004,6 +3046,10 @@ msgstr "フリーデイ"
 msgid "Freeish"
 msgstr "フリーイッシュ"
 
+#. data/spots.json: freeish_sea.name
+msgid "Freeish Bay"
+msgstr "フリーイッシュ湾"
+
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
@@ -3012,6 +3058,10 @@ msgstr "フリーイッシュ湾、フォークウォーターズとルークウ
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "フリーイッシュの緑"
+
+#. data/spots.json: freeish_river.name
+msgid "Freeish riverbank"
+msgstr "フリーイッシュの川岸"
 
 msgid "Fresh fish! Come and have a look!"
 msgstr "新鮮な魚だよ！見ていってくれ！"
@@ -3066,6 +3116,10 @@ msgstr "フライア"
 #. data/styles.json: frost.name (a look sold at a style shop)
 msgid "Fuhrair Frost"
 msgstr "フライア・フロスト"
+
+#. data/spots.json: fuhrair_lake.name
+msgid "Fuhrair lakeshore"
+msgstr "フライアの湖畔"
 
 #. data/achievements.json: full_net.name
 msgid "Full Net"
@@ -3131,6 +3185,10 @@ msgstr "ガニラミ湾、ガニラミの水が海と出会うところ"
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
 msgstr "ガニラミが考えて、今もいちばんうまい：安く遠くまで旅できる。"
+
+#. data/spots.json: ganyrami_shore.name
+msgid "Ganyrami pier"
+msgstr "ガニラミの桟橋"
 
 msgid "Generous timing"
 msgstr "判定を甘く"
@@ -4549,6 +4607,10 @@ msgstr "%sを失った。"
 msgid "low"
 msgstr "低"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "下の波止場"
+
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
 msgstr "ルチュカ"
@@ -4751,6 +4813,10 @@ msgstr "ミッドリッジ池"
 #. data/places.json: Sundeath.water
 msgid "Midridge Ponds, at the desert's edge"
 msgstr "ミッドリッジ池、砂漠の端"
+
+#. data/spots.json: midridge_river.name
+msgid "Midridge riverbank"
+msgstr "ミッドリッジの川岸"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
@@ -5261,12 +5327,32 @@ msgstr "ガニラミの魚が泥棒なのは当然だ。指輪、ボタン、パ
 msgid "Off"
 msgstr "オフ"
 
+#. data/spots.json: cocona_sea.name
+msgid "Off Cocona Island"
+msgstr "ココナ島の沖"
+
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "フリーイッシュの南岸の沖、クリフベイとココナ島の間。"
 
+#. data/spots.json: ganyrami_sea.name
+msgid "Off Ganyrami"
+msgstr "ガニラミの沖"
+
+#. data/spots.json: sandwich_sea.name
+msgid "Off Sandwich"
+msgstr "サンドイッチの沖"
+
+#. data/spots.json: tastyleaf_sea.name
+msgid "Off Tastyleaf"
+msgstr "テイスティリーフの沖"
+
 msgid "Off the beat"
 msgstr "ビートを外した"
+
+#. data/spots.json: triangle_sea.name
+msgid "Off Triangle"
+msgstr "トライアングルの沖"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5298,6 +5384,10 @@ msgstr "古い帆布で、テントというよりつぎはぎだが、風はし
 #. data/places.json: Old Fuhrair.name
 msgid "Old Fuhrair"
 msgstr "オールド・フライア"
+
+#. data/spots.json: old_fuhrair.name
+msgid "Old Fuhrair ice"
+msgstr "オールド・フライアの氷上"
 
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
@@ -6495,6 +6585,10 @@ msgstr "砂嵐"
 msgid "Sandwich"
 msgstr "サンドイッチ"
 
+#. data/spots.json: sandwich_shore.name
+msgid "Sandwich shore"
+msgstr "サンドイッチの岸"
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
 msgstr "サンデイ"
@@ -7378,6 +7472,10 @@ msgstr "夏"
 msgid "Sundeath"
 msgstr "サンデス"
 
+#. data/spots.json: sundeath_lake.name
+msgid "Sundeath lake"
+msgstr "サンデスの湖"
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "サンナハイ"
@@ -7453,6 +7551,10 @@ msgstr "「かわいい娘さんだな。石みたいにぐっすり寝てる。
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
+msgstr "スイートレイク"
+
+#. data/spots.json: sweetlake.name
+msgid "Sweetlake"
 msgstr "スイートレイク"
 
 #. data/fish.json: rusiara.region
@@ -7604,6 +7706,10 @@ msgstr "すごくおいしいけど、信じられない速さで体を通り抜
 msgid "Tastyleaf"
 msgstr "テイスティリーフ"
 
+#. data/spots.json: tastyleaf_docks.name
+msgid "Tastyleaf docks"
+msgstr "テイスティリーフの波止場"
+
 msgid "TBD"
 msgstr "未定"
 
@@ -7735,6 +7841,9 @@ msgstr "深海"
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "東の海岸。アルデメリの岬からテイスティリーフまで。"
+
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "昇降機ギルドの昇降機は崖を約12分で上り下りする。一人20パール、バックパックの魚は荷物扱い：3キロごとに1パール。"
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
@@ -8203,6 +8312,10 @@ msgstr "今日。%s"
 msgid "Tolerideme"
 msgstr "トレリデメ"
 
+#. data/spots.json: tolerideme_lake.name
+msgid "Tolerideme lake"
+msgstr "トレリデメの湖"
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "トレリデメの赤"
@@ -8374,6 +8487,10 @@ msgstr "お宝！%s"
 msgid "Triangle"
 msgstr "トライアングル"
 
+#. data/spots.json: triangle_shore.name
+msgid "Triangle shore"
+msgstr "トライアングルの岸"
+
 #. data/achievements.json: trinket_collector.name
 msgid "Trinket Collector"
 msgstr "小物コレクター"
@@ -8469,6 +8586,10 @@ msgstr "迷ったら？クエストを見よう！"
 msgid "Up through the ice!"
 msgstr "氷を抜けて上へ！"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "上の波止場"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "よ’っ’こ’ら’せ’"
@@ -8548,6 +8669,9 @@ msgstr "つ’い’た’ら’お’こ’せ’"
 msgid "Walk"
 msgstr "歩き"
 
+msgid "Walk down the Cliff Walk"
+msgstr "崖の階段を下りる"
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr "遠回りする"
@@ -8617,6 +8741,14 @@ msgstr "水彩の地図"
 #. data/places.json: Waterfall.name
 msgid "Waterfall"
 msgstr "ウォーターフォール"
+
+#. data/spots.json: waterfall_lower.name
+msgid "Waterfall lower docks"
+msgstr "ウォーターフォールの下の波止場"
+
+#. data/spots.json: waterfall_upper.name
+msgid "Waterfall upper docks"
+msgstr "ウォーターフォールの上の波止場"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
@@ -8834,6 +8966,10 @@ msgstr "ウィンガの羽ペン"
 msgid "Wingarest"
 msgstr "ウィンガレスト"
 
+#. data/spots.json: wingarest_lake.name
+msgid "Wingarest lake"
+msgstr "ウィンガレストの湖"
+
 #. data/calendar.json: season
 msgid "Winter"
 msgstr "冬"
@@ -8979,6 +9115,10 @@ msgstr "フォーウェイへの借金 %s"
 #, c-format
 msgid "You owe him %s"
 msgstr "彼への借金 %s"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "今いるのは%s。"
 
 #, c-format
 msgid "You're tracking %d already: stop one first."

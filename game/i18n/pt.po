@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "10.764 degraus talhados no penhasco, 20 cm cada. De graça, mas leva uns %d minutos e %s barras de energia."
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f Pearls"
 
@@ -1145,6 +1149,10 @@ msgstr "Blocked Road Inn"
 msgid "Blood"
 msgstr "Blood"
 
+#. data/spots.json: blood_lake.name
+msgid "Blood lake"
+msgstr "Lago de Blood"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1154,6 +1162,10 @@ msgstr "Blood Lakes e Sweetlake"
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "Blood Lakes e Tolerideme Sea"
+
+#. data/spots.json: blood_river.name
+msgid "Blood riverbank"
+msgstr "Margem do rio em Blood"
 
 #. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
 msgid "Blood Sausage"
@@ -1172,6 +1184,7 @@ msgstr "Pintura do barco"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "Boiling Lake"
 
@@ -1587,6 +1600,12 @@ msgstr "Clara como diamante quando o azul se apaga. Os compradores de pedras das
 msgid "Click the float!"
 msgstr "Clique na boia!"
 
+msgid "Cliff Walk"
+msgstr "Trilha do Penhasco"
+
+msgid "Climb the Cliff Walk"
+msgstr "Subir a Trilha do Penhasco"
+
 msgid "Close"
 msgstr "Fechar"
 
@@ -1635,6 +1654,10 @@ msgstr "Cocona Inn"
 #. data/places.json: Cocona Island.name
 msgid "Cocona Island"
 msgstr "Cocona Island"
+
+#. data/spots.json: cocona_shore.name
+msgid "Cocona Island shore"
+msgstr "Costa de Cocona Island"
 
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
@@ -1797,6 +1820,10 @@ msgstr "Caçadores Cruro"
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "Caçadores Cruro bloqueiam o caminho e grunhem para a mochila de Sinoi."
+
+#. data/spots.json: cruro_river.name
+msgid "Cruro swamps"
+msgstr "Pântanos de Cruro"
 
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
@@ -2464,6 +2491,17 @@ msgstr "Eguas"
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "Longe dos estábulos de Forway e dos reinos, as Eguas custam mais. Manter uma custa uma Pearl por noite."
 
+msgid "Elevator"
+msgstr "Elevador"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "Elevador para baixo: %s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "Elevador para cima: %s"
+
 msgid "Embassy"
 msgstr "Embaixada"
 
@@ -2930,6 +2968,10 @@ msgstr "A Forway cobrou seu último empréstimo. Seu distintivo está limpo, mas
 msgid "Forway calls in the debt"
 msgstr "A Forway cobra a dívida"
 
+#. data/spots.json: forway_docks.name
+msgid "Forway docks"
+msgstr "Cais de Forway"
+
 msgid "Forway embassy"
 msgstr "Embaixada de Forway"
 
@@ -3039,6 +3081,10 @@ msgstr "Freeday"
 msgid "Freeish"
 msgstr "Freeish"
 
+#. data/spots.json: freeish_sea.name
+msgid "Freeish Bay"
+msgstr "Freeish Bay"
+
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
@@ -3047,6 +3093,10 @@ msgstr "Freeish Bay, Forkwaters e Lukewarm Lake"
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "Esverdeado de Freeish"
+
+#. data/spots.json: freeish_river.name
+msgid "Freeish riverbank"
+msgstr "Margem do rio em Freeish"
 
 msgid "Fresh fish! Come and have a look!"
 msgstr "Peixe fresco! Venha dar uma olhada!"
@@ -3101,6 +3151,10 @@ msgstr "Fuhrair"
 #. data/styles.json: frost.name (a look sold at a style shop)
 msgid "Fuhrair Frost"
 msgstr "Fuhrair Frost"
+
+#. data/spots.json: fuhrair_lake.name
+msgid "Fuhrair lakeshore"
+msgstr "Margem do lago em Fuhrair"
 
 #. data/achievements.json: full_net.name
 msgid "Full Net"
@@ -3166,6 +3220,10 @@ msgstr "Ganyrami Bay, onde a água de Ganyrami encontra o oceano"
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
 msgstr "Ganyrami inventou, e ainda faz a melhor: viajar longe gastando pouco."
+
+#. data/spots.json: ganyrami_shore.name
+msgid "Ganyrami pier"
+msgstr "Píer de Ganyrami"
 
 msgid "Generous timing"
 msgstr "Tempo generoso"
@@ -4593,6 +4651,10 @@ msgstr "Perdeu o %s."
 msgid "low"
 msgstr "baixo"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "Cais de baixo"
+
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
 msgstr "Luchuka"
@@ -4795,6 +4857,10 @@ msgstr "Midridge Ponds"
 #. data/places.json: Sundeath.water
 msgid "Midridge Ponds, at the desert's edge"
 msgstr "Midridge Ponds, na beira do deserto"
+
+#. data/spots.json: midridge_river.name
+msgid "Midridge riverbank"
+msgstr "Margem do rio em Midridge"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
@@ -5306,12 +5372,32 @@ msgstr "Claro que o peixe de Ganyrami é ladrão: anéis, botões, Pearls, iscas
 msgid "Off"
 msgstr "Desligado"
 
+#. data/spots.json: cocona_sea.name
+msgid "Off Cocona Island"
+msgstr "Ao largo de Cocona Island"
+
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "Ao largo da costa sul de Freeish, entre Cliffbay e Cocona Island."
 
+#. data/spots.json: ganyrami_sea.name
+msgid "Off Ganyrami"
+msgstr "Ao largo de Ganyrami"
+
+#. data/spots.json: sandwich_sea.name
+msgid "Off Sandwich"
+msgstr "Ao largo de Sandwich"
+
+#. data/spots.json: tastyleaf_sea.name
+msgid "Off Tastyleaf"
+msgstr "Ao largo de Tastyleaf"
+
 msgid "Off the beat"
 msgstr "Fora do ritmo"
+
+#. data/spots.json: triangle_sea.name
+msgid "Off Triangle"
+msgstr "Ao largo de Triangle"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5343,6 +5429,10 @@ msgstr "Lona velha, mais remendo que barraca, mas segura o vento."
 #. data/places.json: Old Fuhrair.name
 msgid "Old Fuhrair"
 msgstr "Old Fuhrair"
+
+#. data/spots.json: old_fuhrair.name
+msgid "Old Fuhrair ice"
+msgstr "Gelo de Old Fuhrair"
 
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
@@ -6542,6 +6632,10 @@ msgstr "Tempestade de areia"
 msgid "Sandwich"
 msgstr "Sandwich"
 
+#. data/spots.json: sandwich_shore.name
+msgid "Sandwich shore"
+msgstr "Costa de Sandwich"
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
 msgstr "Sannday"
@@ -7432,6 +7526,10 @@ msgstr "Verão"
 msgid "Sundeath"
 msgstr "Sundeath"
 
+#. data/spots.json: sundeath_lake.name
+msgid "Sundeath lake"
+msgstr "Lago de Sundeath"
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "Sunnahigh"
@@ -7507,6 +7605,10 @@ msgstr "\"Que menina doce você tem. Dorme como uma pedra. Pague tudo até %s, o
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
+msgstr "SweetLake"
+
+#. data/spots.json: sweetlake.name
+msgid "Sweetlake"
 msgstr "SweetLake"
 
 #. data/fish.json: rusiara.region
@@ -7658,6 +7760,10 @@ msgstr "Tem um gosto incrível, mas passa por você rápido demais."
 msgid "Tastyleaf"
 msgstr "Tastyleaf"
 
+#. data/spots.json: tastyleaf_docks.name
+msgid "Tastyleaf docks"
+msgstr "Cais de Tastyleaf"
+
 msgid "TBD"
 msgstr "A definir"
 
@@ -7789,6 +7895,9 @@ msgstr "As Profundezas"
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "A costa leste, do cabo de Aldemeri até Tastyleaf."
+
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "Os elevadores da Guilda dos Elevadores sobem e descem o penhasco em uns 12 minutos. 20 Pearls por pessoa, e os peixes da sua mochila vão como carga: um Pearl a cada 3 kg."
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
@@ -8258,6 +8367,10 @@ msgstr "Hoje. %s"
 msgid "Tolerideme"
 msgstr "Tolerideme"
 
+#. data/spots.json: tolerideme_lake.name
+msgid "Tolerideme lake"
+msgstr "Lago de Tolerideme"
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "Vermelho de Tolerideme"
@@ -8429,6 +8542,10 @@ msgstr "Tesouro! %s"
 msgid "Triangle"
 msgstr "Triangle"
 
+#. data/spots.json: triangle_shore.name
+msgid "Triangle shore"
+msgstr "Costa de Triangle"
+
 #. data/achievements.json: trinket_collector.name
 msgid "Trinket Collector"
 msgstr "Colecionador de bugigangas"
@@ -8524,6 +8641,10 @@ msgstr "Na dúvida? Veja as missões!"
 msgid "Up through the ice!"
 msgstr "Para cima, pelo gelo!"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "Cais de cima"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "Le’van’ta’e’vai’"
@@ -8603,6 +8724,9 @@ msgstr "Me’a’cor’da’quan’do’che’gar’"
 msgid "Walk"
 msgstr "A pé"
 
+msgid "Walk down the Cliff Walk"
+msgstr "Descer a Trilha do Penhasco"
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr "Dar a volta pelo caminho longo"
@@ -8672,6 +8796,14 @@ msgstr "Mapa em aquarela"
 #. data/places.json: Waterfall.name
 msgid "Waterfall"
 msgstr "Waterfall"
+
+#. data/spots.json: waterfall_lower.name
+msgid "Waterfall lower docks"
+msgstr "Cais de baixo de Waterfall"
+
+#. data/spots.json: waterfall_upper.name
+msgid "Waterfall upper docks"
+msgstr "Cais de cima de Waterfall"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
@@ -8892,6 +9024,10 @@ msgstr "Pena de escrever de Winga"
 msgid "Wingarest"
 msgstr "Wingarest"
 
+#. data/spots.json: wingarest_lake.name
+msgid "Wingarest lake"
+msgstr "Lago de Wingarest"
+
 #. data/calendar.json: season
 msgid "Winter"
 msgstr "Inverno"
@@ -9038,6 +9174,10 @@ msgstr "Você deve %s a Forway"
 #, c-format
 msgid "You owe him %s"
 msgstr "Você deve %s a ele"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "Você está no %s."
 
 #, c-format
 msgid "You're tracking %d already: stop one first."

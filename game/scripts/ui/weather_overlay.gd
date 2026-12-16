@@ -15,6 +15,12 @@ var kind := "clear":
 	set(value):
 		kind = value
 		queue_redraw()
+## Weather that's always here, on top of `kind` (spots.json 'always': the
+## fog at Endlessfog, issue #838).
+var always: Array = []:
+	set(value):
+		always = value
+		queue_redraw()
 var bottom := 0.0
 var bottom_from := Callable()
 
@@ -29,7 +35,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if kind == "clear":
+	if kind == "clear" and always.is_empty():
 		return
 	_t += delta
 	if kind == "storm":
@@ -43,11 +49,20 @@ func _draw() -> void:
 	var b := float(bottom_from.call()) if bottom_from.is_valid() else bottom
 	var h := clampf(b, 0.0, size.y) if b > 0.0 else size.y
 	var w := size.x
-	match kind:
+	var kinds := [kind]
+	for k in always:
+		if not kinds.has(k):
+			kinds.append(k)
+	for k in kinds:
+		_draw_kind(str(k), w, h)
+
+
+func _draw_kind(k: String, w: float, h: float) -> void:
+	match k:
 		"cloudy":
 			draw_rect(Rect2(0, 0, w, h), Color(0.55, 0.6, 0.68, 0.18))
 		"rain", "storm":
-			var heavy := kind == "storm"
+			var heavy := k == "storm"
 			draw_rect(Rect2(0, 0, w, h), Color(0.1, 0.14, 0.24, 0.38 if heavy else 0.2))
 			var drops := 70 if heavy else 40
 			var speed := 220.0 if heavy else 160.0
@@ -66,6 +81,17 @@ func _draw() -> void:
 				var y0 := fposmod(float(i * 67 % 191) * h / 191.0 + _t * (18.0 + float(i % 4) * 5.0), h)
 				var r := 1.0 if i % 3 else 2.0
 				draw_rect(Rect2(roundf(x0), roundf(y0), r, r), Color(1, 1, 1, 0.85))
+		"steam":
+			# Not a weather: the Boiling Lake's steam, always on (spots.json
+			# 'always', issue #838; Land.md › Endlessboil: "always boiling and
+			# generating clouds & mist"). Warm puffs rise off the water and fade.
+			draw_rect(Rect2(0, 0, w, h), Color(0.95, 0.93, 0.88, 0.12))
+			for i in 14:
+				var life := fposmod(_t * 0.18 + float(i) / 14.0, 1.0)
+				var x := fposmod(float(i * 47 % 181) * w / 181.0 + sin(_t * 0.5 + i) * 6.0, w)
+				var y := h * (0.62 - life * 0.5)
+				var r := 4.0 + life * 10.0
+				draw_circle(Vector2(roundf(x), roundf(y)), r, Color(1, 0.98, 0.94, 0.28 * (1.0 - life)))
 		"fog":
 			draw_rect(Rect2(0, 0, w, h), Color(0.8, 0.84, 0.88, 0.25))
 			for i in 5:

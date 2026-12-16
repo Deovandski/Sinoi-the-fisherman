@@ -29,7 +29,13 @@ const TAGS_WITH_LINE := ["wait", "hook", "reel", "strain", "shake", "tug"]
 
 ## The fight box this scene sits above (it reads its layout and state).
 ## Until the night art exists (issue #48), night scenes are tinted this colour.
-const NIGHT_TINT := Color(0.5, 0.56, 0.86)
+## The night: the lore's moonlight green (issue #838; Deovandski: "See
+## illustrations on Vol 1 and also world lore on night tint. It's into
+## greenish"). World Lore, Vraki Night: "The night sky uses the color palette
+## in the Moon section. #61f878"; Vol 1's moonlit night illustration (6_1)
+## lights its scene the same green, blue about half of green in both. The
+## scene is multiplied by it, so it's the moon's green darkened.
+const NIGHT_TINT := Color(0.36, 0.62, 0.31)
 const SUNSET_TINT := Color(1.0, 0.72, 0.55)
 const SUNRISE_TINT := Color(1.0, 0.82, 0.7)
 
@@ -42,17 +48,31 @@ const SUNRISE_TINT := Color(1.0, 0.82, 0.7)
 ## orange over the first half, orange to night over the second, full night as
 ## the watch turns to Nighttime; night to the sunrise's pink to day the same
 ## way before sunrise.
-static func tint_at(m: float) -> Color:
+##
+## Under clouds the night is darker (#838: "make nighttime darker if
+## cloudy"): `weather` darkens it by its 'night_dark' in weather.json, eased
+## in over the dusk and out over the dawn.
+static func tint_at(m: float, weather := "clear") -> Color:
 	var blend := TimeKeeper.half_minutes()   # each half of the timehunk
+	var tint := Color.WHITE
+	var night := 0.0   # how much of the night it is, 0 by day to 1
 	var into_dusk := fposmod(m - (TimeKeeper.sunset() - 2.0 * blend), TimeKeeper.DAY)
+	var into_dawn := fposmod(m - (TimeKeeper.start() - 2.0 * blend), TimeKeeper.DAY)
 	if into_dusk < 2.0 * blend:
 		var k := into_dusk / blend
-		return Color.WHITE.lerp(SUNSET_TINT, k) if k < 1.0 else SUNSET_TINT.lerp(NIGHT_TINT, k - 1.0)
-	var into_dawn := fposmod(m - (TimeKeeper.start() - 2.0 * blend), TimeKeeper.DAY)
-	if into_dawn < 2.0 * blend:
+		tint = Color.WHITE.lerp(SUNSET_TINT, k) if k < 1.0 else SUNSET_TINT.lerp(NIGHT_TINT, k - 1.0)
+		night = k / 2.0
+	elif into_dawn < 2.0 * blend:
 		var k := into_dawn / blend
-		return NIGHT_TINT.lerp(SUNRISE_TINT, k) if k < 1.0 else SUNRISE_TINT.lerp(Color.WHITE, k - 1.0)
-	return NIGHT_TINT if TimeKeeper.is_night_at(m) else Color.WHITE
+		tint = NIGHT_TINT.lerp(SUNRISE_TINT, k) if k < 1.0 else SUNRISE_TINT.lerp(Color.WHITE, k - 1.0)
+		night = 1.0 - k / 2.0
+	elif TimeKeeper.is_night_at(m):
+		tint = NIGHT_TINT
+		night = 1.0
+	var dark := float(Weather.config().get("night_dark", {}).get(weather, 0.0)) * night
+	if dark > 0.0:
+		tint = Color(tint.r * (1.0 - dark), tint.g * (1.0 - dark), tint.b * (1.0 - dark), tint.a)
+	return tint
 ## The season the backgrounds are drawn in (issue #154): "spring", "summer",
 ## "fall" or "winter" (Seasons.of(day)). Set it before set_spot(); "" is summer.
 ## The phone's column: every spot is laid out for it, and a wider layer
@@ -98,6 +118,11 @@ var title := ""
 ## False: Sinoi stands with no rod and no line (Dev Mode's Background &
 ## Day/Night Cycle, issue #824).
 var holds_rod := true
+## Today's weather (#838): it decides the clouds (weather.json 'clouds').
+var weather := "clear":
+	set(value):
+		weather = value
+		queue_redraw()
 
 var _info := {}           # the spot's JSON (stand line, horizon)
 var _layers := {}         # layer name -> Texture2D
@@ -372,8 +397,7 @@ func _draw() -> void:
 	# Taller than the art: the sky's top colour fills the rest.
 	draw_rect(Rect2(0, 0, size.x, maxf(y0, 0.0) + 1.0), _sky_top)
 	_tiled(_layers.get("sky"), x0, y0, 0.0)
-	var clouds: Texture2D = _layers.get("clouds")
-	_tiled(clouds, x0, y0, fposmod(_time * 2.5, float(clouds.get_width())) if clouds != null else 0.0)
+	_draw_clouds(x0, y0)
 	_tiled(_layers.get("far"), x0, y0, 0.0, _tint)
 	if _water != null:
 		var wf := _water.frame_at("loop", _time)
@@ -469,6 +493,23 @@ func _line_end(from: Vector2) -> Vector2:
 	if _tag in ["wait", "cast"] or stage == null:
 		return Vector2(minf(from.x + 34.0, size.x - 10.0), _stand_y() + 9.0).round()
 	return (stage.position + stage.line_target()).round()
+
+
+## The clouds layer, as the weather has it (issue #838; Deovandski: "the
+## clouds that currently appear on the bg needs to be detached into their own
+## layer for better control of the animation"): none when it's clear; one or
+## two passes (the second a little lower and slower, to fill more of the sky),
+## in the weather's colour, drifting at its speed.
+func _draw_clouds(x0: float, y0: float) -> void:
+	var clouds: Texture2D = _layers.get("clouds")
+	if clouds == null:
+		return
+	var look: Dictionary = Weather.config().get("clouds", {}).get(weather, {"passes": 1})
+	var color := Color(str(look.get("color", "ffffff")))
+	var speed := float(look.get("speed", 2.5))
+	var w := float(clouds.get_width())
+	for i in int(look.get("passes", 1)):
+		_tiled(clouds, x0, y0 + 9.0 * i, fposmod(_time * speed * (1.0 - 0.35 * i) + 97.0 * i, w), color)
 
 
 ## Draws a layer across the whole width, shifted right by `dx` (drifting

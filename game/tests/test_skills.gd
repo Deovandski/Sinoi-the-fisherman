@@ -66,7 +66,8 @@ func _init() -> void:
 
 	# Hash sense (issue #254): the band of the place's waters, the commonest.
 	_check(Skills.hash_sense(save, "Fuhrair") == 1 and Skills.hash_sense(save, "Tastyleaf") == 2 and Skills.hash_sense(save, "Sanbi") == 4 and Skills.hash_sense(save, "SweetLake") == 5, "Hash sense: the water's band (%d %d %d %d)" % [Skills.hash_sense(save, "Fuhrair"), Skills.hash_sense(save, "Tastyleaf"), Skills.hash_sense(save, "Sanbi"), Skills.hash_sense(save, "SweetLake")])
-	_check(Skills.hash_sense(save, "Waterfall") == 0, "Hash sense: none in Fost Run")
+	_check(Waters.band("Waterfall", "river") == 0, "Hash sense: none in Fost Run")
+	_check(Skills.hash_sense(save, "Waterfall") == Waters.band("Waterfall", "lake"), "Waterfall's Upper Docks bring the Tolerideme Sea's (#848)")
 	_check(Skills.hash_sense(save, "Aldemeri") == -1, "Hash sense: nothing where nobody fishes")
 	var said := {}
 	for b in range(0, 6):

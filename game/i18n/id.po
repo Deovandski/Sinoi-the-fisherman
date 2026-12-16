@@ -10,6 +10,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #, c-format
+msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
+msgstr "10.764 anak tangga dipahat di tebing, masing-masing 20 cm. Gratis, tapi butuh sekitar %d menit dan %s bar energi."
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f Pearl"
 
@@ -1140,6 +1144,10 @@ msgstr "Blocked Road Inn"
 msgid "Blood"
 msgstr "Blood"
 
+#. data/spots.json: blood_lake.name
+msgid "Blood lake"
+msgstr "Danau Blood"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1149,6 +1157,10 @@ msgstr "Blood Lakes dan Sweetlake"
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "Blood Lakes dan Tolerideme Sea"
+
+#. data/spots.json: blood_river.name
+msgid "Blood riverbank"
+msgstr "Tepi sungai Blood"
 
 #. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
 msgid "Blood Sausage"
@@ -1167,6 +1179,7 @@ msgstr "Cat perahu"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "Boiling Lake"
 
@@ -1582,6 +1595,12 @@ msgstr "Bening seperti berlian setelah birunya pudar. Pembeli batu di ibu kota k
 msgid "Click the float!"
 msgstr "Klik pelampungnya!"
 
+msgid "Cliff Walk"
+msgstr "Jalur Tebing"
+
+msgid "Climb the Cliff Walk"
+msgstr "Naiki Jalur Tebing"
+
 msgid "Close"
 msgstr "Tutup"
 
@@ -1630,6 +1649,10 @@ msgstr "Cocona Inn"
 #. data/places.json: Cocona Island.name
 msgid "Cocona Island"
 msgstr "Cocona Island"
+
+#. data/spots.json: cocona_shore.name
+msgid "Cocona Island shore"
+msgstr "Pantai Cocona Island"
 
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
@@ -1792,6 +1815,10 @@ msgstr "Pemburu Cruro"
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "Pemburu Cruro menghalangi jalan dan menggeram ke arah ransel Sinoi."
+
+#. data/spots.json: cruro_river.name
+msgid "Cruro swamps"
+msgstr "Rawa Cruro"
 
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
@@ -2430,6 +2457,17 @@ msgstr "Egua"
 msgid "Eguas cost more away from the stables of Forway and the kingdoms. Keeping one costs a pearl a night."
 msgstr "Jauh dari kandang Forway dan kerajaan-kerajaan, Egua lebih mahal. Memelihara satu biayanya satu Pearl semalam."
 
+msgid "Elevator"
+msgstr "Lift"
+
+#, c-format
+msgid "Elevator down: %s"
+msgstr "Lift turun: %s"
+
+#, c-format
+msgid "Elevator up: %s"
+msgstr "Lift naik: %s"
+
 msgid "Embassy"
 msgstr "Kedutaan"
 
@@ -2895,6 +2933,10 @@ msgstr "Forway pernah menagih pinjamanmu yang terakhir. Lencanamu bersih, tetapi
 msgid "Forway calls in the debt"
 msgstr "Forway menagih utang"
 
+#. data/spots.json: forway_docks.name
+msgid "Forway docks"
+msgstr "Dermaga Forway"
+
 msgid "Forway embassy"
 msgstr "Kedutaan Forway"
 
@@ -3004,6 +3046,10 @@ msgstr "Freeday"
 msgid "Freeish"
 msgstr "Freeish"
 
+#. data/spots.json: freeish_sea.name
+msgid "Freeish Bay"
+msgstr "Freeish Bay"
+
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
@@ -3012,6 +3058,10 @@ msgstr "Freeish Bay, Forkwaters dan Lukewarm Lake"
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "Kehijauan Freeish"
+
+#. data/spots.json: freeish_river.name
+msgid "Freeish riverbank"
+msgstr "Tepi sungai Freeish"
 
 msgid "Fresh fish! Come and have a look!"
 msgstr "Ikan segar! Ayo lihat-lihat!"
@@ -3066,6 +3116,10 @@ msgstr "Fuhrair"
 #. data/styles.json: frost.name (a look sold at a style shop)
 msgid "Fuhrair Frost"
 msgstr "Fuhrair Frost"
+
+#. data/spots.json: fuhrair_lake.name
+msgid "Fuhrair lakeshore"
+msgstr "Tepi danau Fuhrair"
 
 #. data/achievements.json: full_net.name
 msgid "Full Net"
@@ -3131,6 +3185,10 @@ msgstr "Ganyrami Bay, tempat air Ganyrami bertemu samudra"
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
 msgstr "Ganyrami yang menciptakannya, dan masih membuat yang terbaik: bepergian jauh dengan murah."
+
+#. data/spots.json: ganyrami_shore.name
+msgid "Ganyrami pier"
+msgstr "Dermaga kayu Ganyrami"
 
 msgid "Generous timing"
 msgstr "Waktu longgar"
@@ -4549,6 +4607,10 @@ msgstr "Kehilangan %s."
 msgid "low"
 msgstr "rendah"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Lower docks"
+msgstr "Dermaga bawah"
+
 #. data/fish.json: luchuka.name
 msgid "Luchuka"
 msgstr "Luchuka"
@@ -4751,6 +4813,10 @@ msgstr "Midridge Ponds"
 #. data/places.json: Sundeath.water
 msgid "Midridge Ponds, at the desert's edge"
 msgstr "Midridge Ponds, di tepi gurun"
+
+#. data/spots.json: midridge_river.name
+msgid "Midridge riverbank"
+msgstr "Tepi sungai Midridge"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
@@ -5261,12 +5327,32 @@ msgstr "Tentu saja ikan Ganyrami pencuri: cincin, kancing, Pearls, umpan. Nelaya
 msgid "Off"
 msgstr "Mati"
 
+#. data/spots.json: cocona_sea.name
+msgid "Off Cocona Island"
+msgstr "Lepas pantai Cocona Island"
+
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "Di lepas pantai selatan Freeish, antara Cliffbay dan Cocona Island."
 
+#. data/spots.json: ganyrami_sea.name
+msgid "Off Ganyrami"
+msgstr "Lepas pantai Ganyrami"
+
+#. data/spots.json: sandwich_sea.name
+msgid "Off Sandwich"
+msgstr "Lepas pantai Sandwich"
+
+#. data/spots.json: tastyleaf_sea.name
+msgid "Off Tastyleaf"
+msgstr "Lepas pantai Tastyleaf"
+
 msgid "Off the beat"
 msgstr "Lepas ketukan"
+
+#. data/spots.json: triangle_sea.name
+msgid "Off Triangle"
+msgstr "Lepas pantai Triangle"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5298,6 +5384,10 @@ msgstr "Kanvas tua, lebih banyak tambalan daripada tenda, tapi menahan angin."
 #. data/places.json: Old Fuhrair.name
 msgid "Old Fuhrair"
 msgstr "Old Fuhrair"
+
+#. data/spots.json: old_fuhrair.name
+msgid "Old Fuhrair ice"
+msgstr "Es Old Fuhrair"
 
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
@@ -6495,6 +6585,10 @@ msgstr "Badai pasir"
 msgid "Sandwich"
 msgstr "Sandwich"
 
+#. data/spots.json: sandwich_shore.name
+msgid "Sandwich shore"
+msgstr "Pantai Sandwich"
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
 msgstr "Sannday"
@@ -7378,6 +7472,10 @@ msgstr "Musim panas"
 msgid "Sundeath"
 msgstr "Sundeath"
 
+#. data/spots.json: sundeath_lake.name
+msgid "Sundeath lake"
+msgstr "Danau Sundeath"
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "Sunnahigh"
@@ -7453,6 +7551,10 @@ msgstr "\"Manis sekali putrimu. Tidurnya nyenyak seperti batu. Bayar kami semuan
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
+msgstr "SweetLake"
+
+#. data/spots.json: sweetlake.name
+msgid "Sweetlake"
 msgstr "SweetLake"
 
 #. data/fish.json: rusiara.region
@@ -7604,6 +7706,10 @@ msgstr "Rasanya luar biasa, tapi keluar dari tubuh cepat sekali."
 msgid "Tastyleaf"
 msgstr "Tastyleaf"
 
+#. data/spots.json: tastyleaf_docks.name
+msgid "Tastyleaf docks"
+msgstr "Dermaga Tastyleaf"
+
 msgid "TBD"
 msgstr "Belum pasti"
 
@@ -7735,6 +7841,9 @@ msgstr "Laut Dalam"
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "Pantai timur, dari tanjung Aldemeri sampai Tastyleaf."
+
+msgid "The Elevator Guild's elevators run up and down the cliff in about 12 minutes. 20 pearls a person, and the fish in your backpack ride as goods: a pearl for every 3 kg."
+msgstr "Lift Serikat Lift naik turun tebing dalam sekitar 12 menit. 20 Pearls per orang, dan ikan di ranselmu dihitung barang: satu Pearl tiap 3 kg."
 
 #. data/road_events.json: waterfall_queue.title (an event on the road; kid friendly, plain words)
 msgid "The elevator queue"
@@ -8203,6 +8312,10 @@ msgstr "Hari ini. %s"
 msgid "Tolerideme"
 msgstr "Tolerideme"
 
+#. data/spots.json: tolerideme_lake.name
+msgid "Tolerideme lake"
+msgstr "Danau Tolerideme"
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "Merah Tolerideme"
@@ -8374,6 +8487,10 @@ msgstr "Harta karun! %s"
 msgid "Triangle"
 msgstr "Triangle"
 
+#. data/spots.json: triangle_shore.name
+msgid "Triangle shore"
+msgstr "Pantai Triangle"
+
 #. data/achievements.json: trinket_collector.name
 msgid "Trinket Collector"
 msgstr "Kolektor pernak-pernik"
@@ -8469,6 +8586,10 @@ msgstr "Bingung? Lihat misinya!"
 msgid "Up through the ice!"
 msgstr "Naik menembus es!"
 
+#. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
+msgid "Upper docks"
+msgstr "Dermaga atas"
+
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
 msgstr "Ba’ngun’, ja’lan’"
@@ -8548,6 +8669,9 @@ msgstr "Ba’ngun’kan’a’ku’ka’lau’sam’pai’"
 msgid "Walk"
 msgstr "Jalan kaki"
 
+msgid "Walk down the Cliff Walk"
+msgstr "Turuni Jalur Tebing"
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr "Ambil jalan memutar"
@@ -8617,6 +8741,14 @@ msgstr "Peta cat air"
 #. data/places.json: Waterfall.name
 msgid "Waterfall"
 msgstr "Waterfall"
+
+#. data/spots.json: waterfall_lower.name
+msgid "Waterfall lower docks"
+msgstr "Dermaga bawah Waterfall"
+
+#. data/spots.json: waterfall_upper.name
+msgid "Waterfall upper docks"
+msgstr "Dermaga atas Waterfall"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
@@ -8834,6 +8966,10 @@ msgstr "Bulu tulis Winga"
 msgid "Wingarest"
 msgstr "Wingarest"
 
+#. data/spots.json: wingarest_lake.name
+msgid "Wingarest lake"
+msgstr "Danau Wingarest"
+
 #. data/calendar.json: season
 msgid "Winter"
 msgstr "Musim dingin"
@@ -8979,6 +9115,10 @@ msgstr "Kamu berutang %s pada Forway"
 #, c-format
 msgid "You owe him %s"
 msgstr "Kamu berutang %s padanya"
+
+#, c-format
+msgid "You're on the %s."
+msgstr "Kamu di %s."
 
 #, c-format
 msgid "You're tracking %d already: stop one first."
