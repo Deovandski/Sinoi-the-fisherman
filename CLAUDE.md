@@ -105,7 +105,7 @@ The game's offline worker is network first (`tools/web_postexport.py`): pages an
 
 MAJOR.MINOR is set by hand; the patch number is counted by the build (Deo, 2026-12-03, issue #97).
 - `game/project.godot` holds only `config/version="MAJOR.MINOR"` (and `export_presets.cfg` the same `version/name`). Change it only when Deo asks for a new major or minor version, and then always do the History page steps too ("When Deo asks for a new MAJOR.MINOR" under History page).
-- Never write a patch number in the repo, and never bump the version in a feature PR. `tools/version.py` works it out: the number of PRs merged into main since MAJOR.MINOR last changed (0.2.41). CI checks the format (`--check`) and stamps the full version and the Android version code into the build (`--stamp`, not committed). A PR's own build shows the number it will get, with `-pr`.
+- Never write a patch number in the repo, and never bump the version in a feature PR. `tools/version.py` works it out: the number of PRs merged into main since MAJOR.MINOR last changed (0.2.41). CI checks the format (`--check`) and stamps the full version and the Android version code into the build (`--stamp`, not committed). The stamp also writes `config/pull_requests`, the PRs merged into main so far, which the title screen's P.S. counts (#841; a build without it leaves the sentence out). A PR's own build shows the number it will get, with `-pr`.
 
 ## Nudge the lore, don't dump it
 

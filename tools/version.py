@@ -9,8 +9,14 @@ number by itself, two PRs never fight over it, and no bot pushes commits.
 
     python3 tools/version.py            # prints the full version, e.g. 0.2.41
     python3 tools/version.py --check    # fails if the repo holds anything but MAJOR.MINOR
-    python3 tools/version.py --stamp    # CI, before an export: writes the full version and
-                                        # the Android version code into the project (not committed)
+    python3 tools/version.py --stamp    # CI, before an export: writes the full version, the
+                                        # Android version code and the pull requests merged so far
+                                        # into the project (not committed)
+    python3 tools/version.py --prs      # prints the pull requests merged into main so far
+
+The title screen's P.S. counts the pull requests (issue #841, Deovandski: "This
+guy has made me open X PR's so far!"): every "Merge pull request #" commit on
+main's first-parent history, stamped as application/config/pull_requests.
 
 In a pull request's build the number is the one it would get when merged,
 with "-pr" after it (0.2.42-pr). Needs the full history (actions/checkout
@@ -48,6 +54,18 @@ def patch() -> int:
         return 0
 
 
+def prs() -> int:
+    """Pull requests merged into main so far: its first-parent "Merge pull request #" commits."""
+    try:
+        subjects = git("log", "--first-parent", "--format=%s", "HEAD").splitlines()
+        return sum(1 for s in subjects if s.startswith("Merge pull request #"))
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return 0
+
+
+PRS_RE = re.compile(r'^config/pull_requests=\d+\n', re.M)
+
+
 def full() -> str:
     v = f"{base()}.{patch()}"
     if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
@@ -78,13 +96,15 @@ def check() -> int:
 
 def stamp() -> None:
     v = full()
-    text = PROJECT.read_text(encoding="utf-8")
-    PROJECT.write_text(BASE_RE.sub(f'config/version="{v}"', text, count=1), encoding="utf-8")
+    n = prs()
+    text = PRS_RE.sub("", PROJECT.read_text(encoding="utf-8"))
+    text = BASE_RE.sub(f'config/version="{v}"\nconfig/pull_requests={n}', text, count=1)
+    PROJECT.write_text(text, encoding="utf-8")
     presets = PRESETS.read_text(encoding="utf-8")
     presets = re.sub(r'^version/name="[^"]*"', f'version/name="{v}"', presets, flags=re.M)
     presets = re.sub(r"^version/code=\d+", f"version/code={version_code(v)}", presets, flags=re.M)
     PRESETS.write_text(presets, encoding="utf-8")
-    print(f"stamped {v} (Android version code {version_code(v)})")
+    print(f"stamped {v} (Android version code {version_code(v)}, {n} pull requests)")
 
 
 if __name__ == "__main__":
@@ -92,5 +112,7 @@ if __name__ == "__main__":
         sys.exit(check())
     if "--stamp" in sys.argv:
         stamp()
+    elif "--prs" in sys.argv:
+        print(prs())
     else:
         print(full())
