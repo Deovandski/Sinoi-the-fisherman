@@ -29,11 +29,13 @@ const TAGS_WITH_LINE := ["wait", "hook", "reel", "strain", "shake", "tug"]
 
 ## The fight box this scene sits above (it reads its layout and state).
 ## Until the night art exists (issue #48), night scenes are tinted this colour.
-## The night: the lore's moonlight, green leaning to teal (issue #838;
-## World Lore, Vraki Night: "The night sky uses the color palette in the Moon
-## section. #61f878"; Vol 2: "a greenish blue or bluish green hue from the
-## moon"). The scene is multiplied by it, so it's the moon's green darkened.
-const NIGHT_TINT := Color(0.36, 0.62, 0.52)
+## The night: the lore's moonlight green (issue #838; Deovandski: "See
+## illustrations on Vol 1 and also world lore on night tint. It's into
+## greenish"). World Lore, Vraki Night: "The night sky uses the color palette
+## in the Moon section. #61f878"; Vol 1's moonlit night illustration (6_1)
+## lights its scene the same green, blue about half of green in both. The
+## scene is multiplied by it, so it's the moon's green darkened.
+const NIGHT_TINT := Color(0.36, 0.62, 0.31)
 const SUNSET_TINT := Color(1.0, 0.72, 0.55)
 const SUNRISE_TINT := Color(1.0, 0.82, 0.7)
 
