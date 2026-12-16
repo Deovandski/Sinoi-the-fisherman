@@ -106,6 +106,10 @@ msgstr ""
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr ""
 
+#. data/itanema.json: gifts.hair_ribbon.about
+msgid "A bright ribbon for her bangs."
+msgstr ""
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr ""
@@ -152,6 +156,10 @@ msgstr ""
 
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
+msgstr ""
+
+#. data/itanema.json: gifts.wooden_fish.about
+msgid "A fish toy like the one she sleeps with."
 msgstr ""
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
@@ -447,6 +455,14 @@ msgstr ""
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr ""
 
+#. data/itanema.json: gifts.spinning_top.about
+msgid "A painted top that hums as it spins."
+msgstr ""
+
+#. data/itanema.json: gifts.kite.about
+msgid "A paper kite with a long tail."
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
@@ -586,6 +602,10 @@ msgstr ""
 
 #. data/fish.json: tarukapa.description
 msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
+msgstr ""
+
+#. data/itanema.json: gifts.rag_doll.about
+msgid "A soft doll in a little blue dress."
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -1052,6 +1072,7 @@ msgstr ""
 #: scripts/scenery_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
+#: scripts/ui/itanema_panel.gd
 #: scripts/ui/market_menu.gd
 #: scripts/ui/quests_list.gd
 #: scripts/ui/restaurant_panel.gd
@@ -1507,6 +1528,10 @@ msgstr ""
 msgid "Buttons"
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
+msgid "Buy and send home"
+msgstr ""
+
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -1605,6 +1630,10 @@ msgstr ""
 
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
+msgstr ""
+
+#. data/itanema.json: gifts.wooden_fish.name
+msgid "Carved wooden fish"
 msgstr ""
 
 #: scripts/map/quests.gd
@@ -1985,6 +2014,7 @@ msgstr ""
 msgid "Cork float"
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
 #: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "Costs %s"
@@ -3195,6 +3225,7 @@ msgid "Finders keepers"
 msgstr ""
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr ""
 
@@ -3775,8 +3806,17 @@ msgstr ""
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr ""
 
+#: scripts/ui/market_menu.gd
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr ""
+
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+#, c-format
+msgid "Gifts on the way by Winga: %d."
 msgstr ""
 
 #. data/gear.json: tackle_gilded_hook.name
@@ -4048,6 +4088,10 @@ msgstr ""
 msgid "Hah’! Hoo’d’!"
 msgstr ""
 
+#. data/itanema.json: gifts.hair_ribbon.name
+msgid "Hair ribbon"
+msgstr ""
+
 #: scripts/fight/modes/tap_tempo.gd
 msgid "Half"
 msgstr ""
@@ -4124,6 +4168,10 @@ msgstr ""
 
 #. data/achievements.json: handmade.name
 msgid "Handmade"
+msgstr ""
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
 msgstr ""
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
@@ -4474,6 +4522,11 @@ msgstr ""
 
 #. data/gear.json: rod_heavy_sapphire.name
 msgid "Heavy sapphire rod"
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+#, c-format
+msgid "Her last gift reached her %d days ago."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -4853,6 +4906,10 @@ msgstr ""
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr ""
 
+#. data/itanema.json: gifts.music_box.about
+msgid "It plays a little tune when opened."
+msgstr ""
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr ""
@@ -4917,8 +4974,30 @@ msgstr ""
 msgid "It's loosening"
 msgstr ""
 
+#: scripts/play_map.gd
+#: scripts/ui/itanema_handheld.gd
+#: scripts/ui/itanema_panel.gd
+msgid "Itanema"
+msgstr ""
+
 #: scripts/sounds_screen.gd
 msgid "Itanema and the endings"
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "Itanema is fine at home."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "Itanema is happy at home."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr ""
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
@@ -5055,6 +5134,10 @@ msgstr ""
 #: scripts/road_test.gd
 #, c-format
 msgid "Kind: %s"
+msgstr ""
+
+#. data/itanema.json: gifts.kite.name
+msgid "Kite"
 msgstr ""
 
 #. data/fight_modes.json: knot_tying.name
@@ -5300,6 +5383,10 @@ msgstr ""
 msgid "Link copied. Paste it in a message or a post."
 msgstr ""
 
+#. data/itanema.json: gifts.shell_necklace.about
+msgid "Little shells on a string."
+msgstr ""
+
 #: scripts/debug_menu.gd
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
@@ -5454,6 +5541,11 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
+msgstr ""
+
+#: scripts/ui/itanema_panel.gd
+#, c-format
+msgid "Makes her happier: +%d."
 msgstr ""
 
 #: scripts/barter_screen.gd
@@ -5812,6 +5904,10 @@ msgstr ""
 
 #: scripts/sounds_screen.gd
 msgid "Music (loops)"
+msgstr ""
+
+#. data/itanema.json: gifts.music_box.name
+msgid "Music box"
 msgstr ""
 
 #: scripts/sounds_screen.gd
@@ -6565,6 +6661,11 @@ msgstr ""
 msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
 msgstr ""
 
+#: scripts/map/itanema_care.gd
+#, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr ""
+
 #: scripts/play_map.gd
 #, c-format
 msgid "Owed to them all: %s."
@@ -6784,6 +6885,14 @@ msgstr ""
 msgid "Pickled Winga Eggs"
 msgstr ""
 
+#. data/itanema.json: gifts.picture_book.name
+msgid "Picture book"
+msgstr ""
+
+#. data/itanema.json: gifts.picture_book.about
+msgid "Pictures of the kingdoms, for when she's older."
+msgstr ""
+
 #: scripts/ui/quests_list.gd
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr ""
@@ -6964,6 +7073,7 @@ msgstr ""
 msgid "Purplebread with Sandworm"
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
 #: scripts/ui/restaurant_panel.gd
 #: scripts/ui/scientist_panel.gd
 #, c-format
@@ -7017,6 +7127,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
+msgstr ""
+
+#. data/itanema.json: gifts.rag_doll.name
+msgid "Rag doll"
 msgstr ""
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
@@ -7636,6 +7750,10 @@ msgstr ""
 msgid "Sabala"
 msgstr ""
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr ""
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr ""
@@ -7963,6 +8081,13 @@ msgstr ""
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
+#, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/ui/shark_status.gd
 #, c-format
 msgid "Sent from here, the answer takes about %d day."
@@ -8038,9 +8163,26 @@ msgstr ""
 msgid "Sharp Senses"
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
+msgid "She has it now."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "She hasn't had a gift yet."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
+msgstr ""
+
 #: scripts/ui/scientist_panel.gd
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
+msgstr ""
+
+#. data/itanema.json: gifts.shell_necklace.name
+msgid "Shell necklace"
 msgstr ""
 
 #: scripts/fight/fish_catalog.gd
@@ -8577,6 +8719,10 @@ msgstr ""
 
 #. data/fight_modes.json: spinning_snag.name
 msgid "Spinning Snag"
+msgstr ""
+
+#. data/itanema.json: gifts.spinning_top.name
+msgid "Spinning top"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -9634,6 +9780,10 @@ msgstr ""
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
+msgid "There's no toy store here. Every market has one."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr ""
@@ -9894,6 +10044,12 @@ msgstr ""
 msgid "Toward an achievement"
 msgstr ""
 
+#: scripts/play_map.gd
+#: scripts/ui/itanema_panel.gd
+#: scripts/ui/market_menu.gd
+msgid "Toy store"
+msgstr ""
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "Trace the knot"
 msgstr ""
@@ -10129,6 +10285,10 @@ msgstr ""
 
 #: scripts/backpack/pocket.gd
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr ""
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
 msgstr ""
 
 #. data/achievements.json: wanderer.about

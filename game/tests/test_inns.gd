@@ -16,7 +16,8 @@ func _init() -> void:
 	save.play.energy = 2
 	_check(Inn.options(save) == [Inn.HOME], "in Sanbi Sinoi sleeps at home")
 	var pearls := int(save.pearls)
-	_check(Inn.stay(save, Inn.HOME) == "" and int(save.pearls) == pearls and int(save.play.energy) == full and str(save.play.buff) == "", "home: free, full energy, no buff")
+	var keep := int(ItanemaCare.config().daily_pearls)   # every night pays Itanema's keep (#839)
+	_check(Inn.stay(save, Inn.HOME) == "" and int(save.pearls) == pearls - keep and int(save.play.energy) == full and str(save.play.buff) == "", "home: free, full energy, no buff")
 	_check(Inn.stay(save, "amethyst") == "nowhere", "no inns at home")
 	# Away: the four inns and sleeping rough.
 	save.location = "Forway"
@@ -33,7 +34,7 @@ func _init() -> void:
 	save.pearls = 100
 	save.play.energy = 0
 	Inn.stay(save, "pearl")
-	_check(int(save.pearls) == 90 and int(save.play.energy) == ceili(full * 0.6) and str(save.play.buff) == "", "pearl inn: 60% energy (#789), no buff")
+	_check(int(save.pearls) == 90 - keep and int(save.play.energy) == ceili(full * 0.6) and str(save.play.buff) == "", "pearl inn: 60% energy (#789), no buff")
 	save.play.energy = full - 1
 	Inn.stay(save, "pearl")
 	_check(int(save.play.energy) == full - 1, "an inn never takes energy away")

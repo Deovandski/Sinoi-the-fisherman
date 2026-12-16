@@ -54,6 +54,7 @@ var _dock_side := 0.0   # how wide the docked panel is on a wide screen (#532), 
 var _sinoi_box: SinoiStatus   # Sinoi's status at the top left (issues #476, #640)
 var _tracker: QuestTracker    # the quests he tracks, under his cards (#826)
 var _battery: Battery         # Sinoi's battery card, top left (#804)
+var _itanema: ItanemaHandheld # Itanema at home, bottom left (#839)
 var _device: Battery          # the device's own battery, top right (#804)
 var _journal_dot: Control   # on the Journal button while a quest has news (#723)
 var _popup: PanelContainer
@@ -270,6 +271,16 @@ func _ready() -> void:
 	NoticeChips.watch_taps(_battery, _open_sinoi.bind("energy"))
 	_battery.set_meta("pad_focus", true)   # A on it opens his panel (#836)
 	add_child(_battery)
+	# Itanema at home, as a little handheld pet at the bottom left (issue
+	# #839): her mood on its screen, its look the fight box's. A tap opens her panel.
+	_itanema = ItanemaHandheld.new()
+	_itanema.show_for(SaveManager.data)
+	Explain.attach(_itanema, func() -> Dictionary: return {"title": tr("Itanema"), "text": ItanemaCare.about(SaveManager.data)})
+	NoticeChips.watch_taps(_itanema, func():
+		var panel := ItanemaPanel.open(self, str(SaveManager.data.get("location", "")))
+		panel.closed.connect(_refresh_status))
+	_itanema.set_meta("pad_focus", true)
+	add_child(_itanema)
 	# The device's battery in the top bar is asked again now and then: the
 	# browser answers late, and the phone drains (#804).
 	var poll := Timer.new()
@@ -515,6 +526,7 @@ func _layout_footer() -> void:
 	var row := _bottom.get_combined_minimum_size().y
 	_bottom.offset_top = -h + floorf((h - row) / 2.0)
 	_bottom.offset_bottom = 0
+	_place_cards()   # Itanema's handheld sits on the footer (#839)
 
 
 ## Puts Sinoi's place in the middle of the map, or, while an arrival eases
@@ -1186,6 +1198,8 @@ func _sinoi_actions(id: String) -> Array:
 			return [[tr("Market"), _open_market_menu]] if Market.has_market(here) else []
 		"bank":
 			return [[tr("Embassy"), func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn")]] if Loans.has_embassy(here) else []
+		"itanema":
+			return [[tr("Toy store"), func(): ItanemaPanel.open(self, here)]] if ItanemaCare.has_store(here) else []
 	return []
 
 
@@ -1805,6 +1819,8 @@ func _refresh_status() -> void:
 	_device.show_device(DeviceBattery.read())
 	_status.add_child(_device)
 	_battery.show_for(SaveManager.data)
+	if _itanema != null:
+		_itanema.show_for(SaveManager.data)
 	_danger.refresh(SaveManager.data)
 	_forway.refresh(SaveManager.data)
 	if _journal_dot != null:
@@ -1820,6 +1836,9 @@ func _refresh_status() -> void:
 ## and Sinoi's battery and status at the top left, all under the top bar.
 func _place_cards() -> void:
 	var top := _map.offset_top + 1.0
+	if _itanema != null:
+		# Itanema's handheld at the map's bottom left (#839).
+		_itanema.position = Vector2(2, size.y - footer_height() - _itanema.get_combined_minimum_size().y - 2.0)
 	_place_loan_cards()
 	# Sinoi's cards stacked under the top bar, the battery first (#808).
 	_battery.position = Vector2(2, top)

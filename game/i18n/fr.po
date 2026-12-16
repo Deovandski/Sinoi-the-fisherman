@@ -92,6 +92,10 @@ msgstr "Un lac bouillant"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "Une botte que quelqu’un a perdue dans l’eau. Les pêcheurs la jettent."
 
+#. data/itanema.json: gifts.hair_ribbon.about
+msgid "A bright ribbon for her bangs."
+msgstr "Un ruban coloré pour sa frange."
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "Un en-cas cassant et gras, aux notes de pistache et de cannelle : la version de Sanbi de celui de Gandew."
@@ -136,6 +140,10 @@ msgstr "Un gâteau dense de la taille d'un poing, inventé après que quelqu'un 
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Une plume d'un Winga Hash noyé, prise à la ligne. Toute ambassade la prend comme preuve pour une prime Hash."
+
+#. data/itanema.json: gifts.wooden_fish.about
+msgid "A fish toy like the one she sleeps with."
+msgstr "Un poisson en jouet comme celui avec lequel elle dort."
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -401,6 +409,14 @@ msgstr "Une nuit sur la route sous les étoiles."
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "Un gâteau de pain pas trop sucré, de la taille de deux poings."
 
+#. data/itanema.json: gifts.spinning_top.about
+msgid "A painted top that hums as it spins."
+msgstr "Une toupie peinte qui bourdonne en tournant."
+
+#. data/itanema.json: gifts.kite.about
+msgid "A paper kite with a long tail."
+msgstr "Un cerf-volant en papier avec une longue queue."
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "Un morceau de créature Hash compte comme preuve : %s pièce."
@@ -532,6 +548,10 @@ msgstr "Un petit cousin tout simple du Sanbi qui vit près des quais : les même
 #. data/fish.json: tarukapa.description
 msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
 msgstr "Une tortue alligator des gués. Ramène contre sa prise, puis fais-lui traverser le courant."
+
+#. data/itanema.json: gifts.rag_doll.about
+msgid "A soft doll in a little blue dress."
+msgstr "Une poupée toute douce dans une petite robe bleue."
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "Une écurie : des Eguas au prix habituel. En garder une coûte une Pearl par nuit."
@@ -1318,6 +1338,9 @@ msgstr "Style des boutons"
 msgid "Buttons"
 msgstr "Boutons"
 
+msgid "Buy and send home"
+msgstr "Acheter et envoyer à la maison"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "Acheter Fake Skin : %s"
@@ -1396,6 +1419,10 @@ msgstr "Cartes"
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
 msgstr "Soreno sculpté"
+
+#. data/itanema.json: gifts.wooden_fish.name
+msgid "Carved wooden fish"
+msgstr "Poisson en bois sculpté"
 
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "Lance ta ligne partout où il y a de l'eau et attrape un poisson."
@@ -2747,6 +2774,7 @@ msgid "Finders keepers"
 msgstr "Qui trouve garde"
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr "Bon"
 
@@ -3250,8 +3278,15 @@ msgstr "Geyser Side Hostel"
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "Les cadeaux et trésors que tu as trouvés. Touches-en un pour l'ajouter à la vente."
 
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr "Des cadeaux pour Itanema, envoyés à Sanbi par Winga. Un cadeau de temps en temps la rend heureuse."
+
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "Cadeaux des White Roundies et trocs avec les Cruros. N'importe quel marché les achète."
+
+#, c-format
+msgid "Gifts on the way by Winga: %d."
+msgstr "Cadeaux en route par Winga : %d."
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -3492,6 +3527,10 @@ msgstr "Marchandeur"
 msgid "Hah’! Hoo’d’!"
 msgstr "Ha’! Fer’ré’!"
 
+#. data/itanema.json: gifts.hair_ribbon.name
+msgid "Hair ribbon"
+msgstr "Ruban à cheveux"
+
 msgid "Half"
 msgstr "Moitié"
 
@@ -3562,6 +3601,10 @@ msgstr "Remis. Elle aura de nouvelles commandes le mois prochain."
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "Fait main"
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
+msgstr "Heureuse"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -3881,6 +3924,10 @@ msgstr "Canne lourde Pearl"
 msgid "Heavy sapphire rod"
 msgstr "Canne lourde Sapphire"
 
+#, c-format
+msgid "Her last gift reached her %d days ago."
+msgstr "Son dernier cadeau lui est arrivé il y a %d jours."
+
 msgid "Here"
 msgstr "Ici"
 
@@ -4197,6 +4244,10 @@ msgstr "Il gît dans les roseaux comme une bûche à dents. Les grand-mères de 
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "Elle vit dans les rochers sous le phare de Forway. Une fois qu’elle mord, impossible de la détacher."
 
+#. data/itanema.json: gifts.music_box.about
+msgid "It plays a little tune when opened."
+msgstr "Elle joue un petit air quand on l'ouvre."
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Il chante pour attirer sa proie au bord de l’eau. Chevauche la vague de son chant, puis garde son rythme."
@@ -4250,8 +4301,23 @@ msgstr "C'est dans tes quêtes maintenant. Suis-la dans le Journal."
 msgid "It's loosening"
 msgstr "Ça se desserre"
 
+msgid "Itanema"
+msgstr "Itanema"
+
 msgid "Itanema and the endings"
 msgstr "Itanema et les fins"
+
+msgid "Itanema is fine at home."
+msgstr "Itanema va bien à la maison."
+
+msgid "Itanema is happy at home."
+msgstr "Itanema est heureuse à la maison."
+
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr "Itanema est triste à la maison. S'inquiéter pour elle rend ses combats plus durs, et il se fatigue plus vite."
+
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr "Itanema est très triste à la maison. S'inquiéter pour elle rend ses combats bien plus durs, et il se fatigue plus vite."
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4365,6 +4431,10 @@ msgstr "Garde le doigt sur l'anneau qui bouge. Pose le doigt sous la boîte : le
 #, c-format
 msgid "Kind: %s"
 msgstr "Type : %s"
+
+#. data/itanema.json: gifts.kite.name
+msgid "Kite"
+msgstr "Cerf-volant"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
@@ -4579,6 +4649,10 @@ msgstr "Garde de la ligne"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Lien copié. Colle-le dans un message ou une publication."
 
+#. data/itanema.json: gifts.shell_necklace.about
+msgid "Little shells on a string."
+msgstr "De petits coquillages sur une ficelle."
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "Chargé : %s. Appuyez sur Retour, puis Jouer."
@@ -4713,6 +4787,10 @@ msgstr "Fabrique toutes les recettes."
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
 msgstr "Fabrique quelque chose avec les déchets qui remontent au bout de la ligne : corde, encre, appât, une bague. Chaque fabrication coûte un timehunk de son temps et de son énergie, et un mini-jeu décide du résultat."
+
+#, c-format
+msgid "Makes her happier: +%d."
+msgstr "La rend plus heureuse : +%d."
 
 msgid "< Map"
 msgstr "< Carte"
@@ -5005,6 +5083,10 @@ msgstr "Musique"
 
 msgid "Music (loops)"
 msgstr "Musique (en boucle)"
+
+#. data/itanema.json: gifts.music_box.name
+msgid "Music box"
+msgstr "Boîte à musique"
 
 msgid "Music by screen"
 msgstr "Musique par écran"
@@ -5631,6 +5713,10 @@ msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from
 msgstr "« Tu dois quelque chose à l’un des autres ? Je règle ça avec lui. Il me prend %d%% de moins, et c’est à moi que tu dois, dans %d jours à partir d’aujourd’hui. »"
 
 #, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr "Dû pour son entretien : %d Pearls, payés d'abord le matin."
+
+#, c-format
 msgid "Owed to them all: %s."
 msgstr "Dû à eux tous : %s."
 
@@ -5815,6 +5901,14 @@ msgstr "Choisi : %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "Œufs de Winga marinés"
+
+#. data/itanema.json: gifts.picture_book.name
+msgid "Picture book"
+msgstr "Livre d'images"
+
+#. data/itanema.json: gifts.picture_book.about
+msgid "Pictures of the kingdoms, for when she's older."
+msgstr "Des images des royaumes, pour quand elle sera grande."
 
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Épingle une quête pour la suivre : celles que tu suis s'affichent sur la carte du monde et pendant que tu pêches. Rien ici n'est obligatoire, et rien n'expire."
@@ -6019,6 +6113,10 @@ msgstr "Quitter le jeu"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "Ar’rête’de’gi’go’ter’, pois’son’!"
+
+#. data/itanema.json: gifts.rag_doll.name
+msgid "Rag doll"
+msgstr "Poupée de chiffon"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -6535,6 +6633,10 @@ msgstr "%s : aucune touche"
 msgid "Sabala"
 msgstr "Sabala"
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr "Triste"
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr "En selle"
@@ -6829,6 +6931,12 @@ msgid "Send opens GitHub in your browser, with all of this filled in. Reports ar
 msgstr "Envoyer ouvre GitHub dans ton navigateur, avec tout ceci déjà rempli. Les signalements sont publics, et il te faut un compte GitHub pour en publier un."
 
 #, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] "Envoyé par Winga : il lui arrive dans %d jour."
+msgstr[1] "Envoyé par Winga : il lui arrive dans %d jours."
+
+#, c-format
 msgid "Sent from here, the answer takes about %d day."
 msgid_plural "Sent from here, the answer takes about %d days."
 msgstr[0] "D’ici, la réponse met environ %d jour."
@@ -6893,9 +7001,23 @@ msgstr "Les’re’quins’veu’lent’leurs’boul’s’…"
 msgid "Sharp Senses"
 msgstr "Sens aiguisés"
 
+msgid "She has it now."
+msgstr "Elle l'a maintenant."
+
+msgid "She hasn't had a gift yet."
+msgstr "Elle n'a pas encore eu de cadeau."
+
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
+msgstr "Il lui faut %d Pearls par jour, et un cadeau de temps en temps."
+
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "Elle prend des notes et te paie. +%d XP."
+
+#. data/itanema.json: gifts.shell_necklace.name
+msgid "Shell necklace"
+msgstr "Collier de coquillages"
 
 #, c-format
 msgid "Shiny %s"
@@ -7334,6 +7456,10 @@ msgstr "Tourne dans le sens horaire"
 #. data/fight_modes.json: spinning_snag.name
 msgid "Spinning Snag"
 msgstr "Hameçon tournant"
+
+#. data/itanema.json: gifts.spinning_top.name
+msgid "Spinning top"
+msgstr "Toupie"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …ne’time’"
@@ -8248,6 +8374,9 @@ msgstr "Le pire du Lukewarm Lake, la nuit. Ses décharges arrivent plus vite, et
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Il n'y a pas de marché ici. Un Cruro échange des poissons contre d'autres poissons ou des trésors, quelques offres par jour."
 
+msgid "There's no toy store here. Every market has one."
+msgstr "Pas de magasin de jouets ici. Chaque marché en a un."
+
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "Ils se sont parlé. Toutes les dettes envers les usuriers n’en font qu’une, chacun d’eux la réclame, et aucun ne fait plus d’accord ni de prêt."
 
@@ -8460,6 +8589,9 @@ msgstr "Jeter"
 msgid "Toward an achievement"
 msgstr "Vers un succès"
 
+msgid "Toy store"
+msgstr "Magasin de jouets"
+
 msgid "Trace the knot"
 msgstr "Suis le nœud"
 
@@ -8660,6 +8792,10 @@ msgstr "Il s'en sert tout seul en sortie quand il neige : la neige ne rend pas l
 
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
 msgstr "Il s'en sert tout seul en sortie, dès qu'il n'y a plus d'appât sur l'hameçon : les 3 prochaines touches arrivent plus vite."
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
+msgstr "Très triste"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

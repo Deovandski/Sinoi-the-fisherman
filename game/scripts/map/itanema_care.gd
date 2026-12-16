@@ -1,0 +1,159 @@
+class_name ItanemaCare
+extends RefCounted
+## Itanema at home in Sanbi (issue #839; data/itanema.json): her happiness,
+## her 3 pearls a day, and the gifts Sinoi sends her by Winga. Her mood comes
+## back on him, like his Steen: sad, his fights are harder and he tires faster.
+##
+##   ItanemaCare.morning(save)              # Trip.dawn: her pearls, the day's drop, gifts landing
+##   ItanemaCare.send(save, "rag_doll", at) # bought at a toy store and sent home
+##   ItanemaCare.mood(save)                 # {"id", "name", "difficulty", "drain", "tone"}
+##   ItanemaCare.difficulty(save)           # added to every fight (0..1)
+##   ItanemaCare.drain(save)                # energy drain multiplier (1 when she's fine)
+##
+## In the save, play.itanema: {"happy": 0..100, "owed": pearls owed for the
+## days he couldn't pay, "last_gift": the day a gift last reached her (0
+## never), "mail": [{"gift", "arrives"}] gifts on the way}.
+
+const HOME := "Sanbi"
+
+
+static func config() -> Dictionary:
+	var f := FileAccess.open("res://data/itanema.json", FileAccess.READ)
+	if f == null:
+		return {}
+	var d: Variant = JSON.parse_string(f.get_as_text())
+	return d if d is Dictionary else {}
+
+
+static func new_state() -> Dictionary:
+	return {"happy": int(config().get("start", 70)), "owed": 0, "last_gift": 0, "mail": []}
+
+
+static func state(save: Dictionary) -> Dictionary:
+	var play: Dictionary = save.get("play", {})
+	if typeof(play.get("itanema")) != TYPE_DICTIONARY:
+		play["itanema"] = new_state()
+	return play.itanema
+
+
+static func happy(save: Dictionary) -> int:
+	return int(state(save).get("happy", 70))
+
+
+static func owed(save: Dictionary) -> int:
+	return int(state(save).get("owed", 0))
+
+
+## Her mood by her happiness: the first stage she's below.
+static func mood(save: Dictionary) -> Dictionary:
+	var h := happy(save)
+	for m in config().get("moods", []):
+		if h < int(m.get("below", 101)):
+			return m
+	return {"id": "happy", "name": "Happy", "difficulty": 0.0, "drain": 1.0, "tone": ""}
+
+
+static func difficulty(save: Dictionary) -> float:
+	return float(mood(save).get("difficulty", 0.0))
+
+
+static func drain(save: Dictionary) -> float:
+	return float(mood(save).get("drain", 1.0))
+
+
+## A new day: gifts that have landed reach her, she misses him a little, and
+## her pearls are paid (what's owed first). A day he can't pay costs her
+## happiness and is owed. Returns what was paid.
+static func morning(save: Dictionary) -> int:
+	var s := state(save)
+	var cfg := config()
+	var today := int(save.get("play", {}).get("day", 1))
+	_deliver(save, today)
+	var h := happy(save) - int(cfg.get("daily_drop", 2))
+	var due := int(cfg.get("daily_pearls", 3)) + int(s.get("owed", 0))
+	var pearls := int(save.get("pearls", 0))
+	var paid := mini(due, pearls)
+	save.pearls = pearls - paid
+	s.owed = due - paid
+	if paid < int(cfg.get("daily_pearls", 3)):
+		h -= int(cfg.get("missed_drop", 8))
+	s.happy = clampi(h, 0, 100)
+	return paid
+
+
+## The gifts sold at `place`'s toy store: its own, and those sold everywhere.
+static func gifts_at(place: String) -> Array:
+	if not Market.has_market(place):
+		return []
+	return config().get("gifts", []).filter(func(g): return place in g.get("sold_at", []) or "*" in g.get("sold_at", []))
+
+
+static func has_store(place: String) -> bool:
+	return not gifts_at(place).is_empty()
+
+
+static func gift(id: String) -> Dictionary:
+	for g in config().get("gifts", []):
+		if str(g.id) == id:
+			return g
+	return {}
+
+
+## Buys gift `id` at `place` and sends it home by Winga; in Sanbi she has it
+## at once. Returns the day it lands, or -1 when he can't pay.
+static func send(save: Dictionary, id: String, place: String) -> int:
+	var g := gift(id)
+	if g.is_empty() or int(save.get("pearls", 0)) < int(g.get("pearls", 0)):
+		return -1
+	save.pearls = int(save.get("pearls", 0)) - int(g.pearls)
+	var today := int(save.get("play", {}).get("day", 1))
+	var arrives := today + maxi(Winga.days(place, HOME), 0)
+	(state(save).mail as Array).append({"gift": id, "arrives": arrives})
+	_deliver(save, today)
+	return arrives
+
+
+## Gifts whose day has come reach her.
+static func _deliver(save: Dictionary, today: int) -> void:
+	var s := state(save)
+	var keep := []
+	for m in s.get("mail", []):
+		if int(m.get("arrives", 0)) <= today:
+			s.happy = clampi(int(s.get("happy", 70)) + int(gift(str(m.gift)).get("happy", 0)), 0, 100)
+			s.last_gift = today
+		else:
+			keep.append(m)
+	s.mail = keep
+
+
+## Days since a gift last reached her (since the game began if never).
+static func days_since_gift(save: Dictionary) -> int:
+	var today := int(save.get("play", {}).get("day", 1))
+	return today - maxi(int(state(save).get("last_gift", 0)), 1)
+
+
+## What her card says (the map's warning, the fishing screen's chip, her
+## panel): how she is, what's owed, and when she last got a gift.
+static func about(save: Dictionary) -> String:
+	var lines := []
+	match str(mood(save).get("id", "")):
+		"very_sad":
+			lines.append(TranslationServer.translate("Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."))
+		"sad":
+			lines.append(TranslationServer.translate("Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."))
+		"fine":
+			lines.append(TranslationServer.translate("Itanema is fine at home."))
+		_:
+			lines.append(TranslationServer.translate("Itanema is happy at home."))
+	lines.append(TranslationServer.translate("She needs %d pearls a day, and a gift now and then.") % int(config().get("daily_pearls", 3)))
+	if owed(save) > 0:
+		lines.append(TranslationServer.translate("Owed for her keep: %d pearls, paid first in the morning.") % owed(save))
+	var since := days_since_gift(save)
+	if int(state(save).get("last_gift", 0)) > 0:
+		lines.append(TranslationServer.translate("Her last gift reached her %d days ago.") % since)
+	else:
+		lines.append(TranslationServer.translate("She hasn't had a gift yet."))
+	var mail: Array = state(save).get("mail", [])
+	if not mail.is_empty():
+		lines.append(TranslationServer.translate("Gifts on the way by Winga: %d.") % mail.size())
+	return " ".join(lines)

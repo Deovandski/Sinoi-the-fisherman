@@ -132,7 +132,7 @@ func _test_wake() -> void:
 			_check(not bool(r.dies) and int(save.play.day) == day + 1 and int(save.play.energy) == ceili(Skills.max_energy(save) * 0.25) and Awake.stage(save).id == "rested", "he wakes the next morning, rested but on a quarter of his energy")
 		if int(r.robbed) > 0:
 			robbed += 1
-			takes_right = takes_right and int(save.pearls) == 100 - int(r.robbed)
+			takes_right = takes_right and int(save.pearls) == 100 - int(r.robbed) - int(ItanemaCare.config().daily_pearls)   # the night paid Itanema's keep too (#839)
 		if str(r.lost) != "":
 			lost += 1
 	_check(takes_right, "what he was robbed of is gone")

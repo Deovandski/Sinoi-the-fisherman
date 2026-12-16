@@ -92,6 +92,10 @@ msgstr "بحيرة تغلي"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "حذاءٌ طويل أضاعه أحدهم في الماء. يرميه الصيادون."
 
+#. data/itanema.json: gifts.hair_ribbon.about
+msgid "A bright ribbon for her bangs."
+msgstr "شريطة زاهية لغُرّتها."
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "وجبة خفيفة هشة ودهنية بلمسة من الفستق والقرفة: نسخة سانبي من وجبة غانديو."
@@ -136,6 +140,10 @@ msgstr "كعكة كثيفة بحجم القبضة، صُنعت بعد أن فق�
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "ريشة من وينغا هاش غريقة، علقت بالخيط. أي سفارة تقبلها دليلًا لمكافأة هاش."
+
+#. data/itanema.json: gifts.wooden_fish.about
+msgid "A fish toy like the one she sleeps with."
+msgstr "سمكة لعبة مثل التي تنام معها."
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -405,6 +413,14 @@ msgstr "ليلة على الطريق تحت النجوم."
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "كعكة خبز غير حلوة كثيرًا، بحجم قبضتين."
 
+#. data/itanema.json: gifts.spinning_top.about
+msgid "A painted top that hums as it spins."
+msgstr "خذروف ملوّن يطنّ وهو يدور."
+
+#. data/itanema.json: gifts.kite.about
+msgid "A paper kite with a long tail."
+msgstr "طائرة ورقية بذيل طويل."
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "قطعة من مخلوق هاش تُعدّ دليلًا: %s للواحدة."
@@ -540,6 +556,10 @@ msgstr "فرع صغير وعادي من السانبي يعيش عند الأر�
 #. data/fish.json: tarukapa.description
 msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
 msgstr "سلحفاة قنّاصة في المخاضات. لفّ ضد قبضتها، ثم اعبر بها التيار."
+
+#. data/itanema.json: gifts.rag_doll.about
+msgid "A soft doll in a little blue dress."
+msgstr "دمية ناعمة بفستان أزرق صغير."
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "إسطبل: الإيغوا بالسعر المعتاد. الاحتفاظ بواحدة يكلّف بيرل واحدًا في الليلة."
@@ -1338,6 +1358,9 @@ msgstr "شكل الأزرار"
 msgid "Buttons"
 msgstr "الأزرار"
 
+msgid "Buy and send home"
+msgstr "اشترِ وأرسل إلى البيت"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "اشترِ فيك سكين: %s"
@@ -1416,6 +1439,10 @@ msgstr "البطاقات"
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
 msgstr "سورينو منحوت"
+
+#. data/itanema.json: gifts.wooden_fish.name
+msgid "Carved wooden fish"
+msgstr "سمكة خشبية منحوتة"
 
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "ألقِ الصنارة في أي مكان فيه ماء واصطد سمكة."
@@ -2887,6 +2914,7 @@ msgid "Finders keepers"
 msgstr "مَن وجدها فهي له"
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr "جيدة"
 
@@ -3390,8 +3418,15 @@ msgstr "بيت ضيافة غايزر سايد"
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "هدايا وكنوز وجدتها. اضغط واحدة لتضيفها إلى البيع."
 
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr "هدايا لإيتانيما، تُرسل إلى سانبي مع وينغا. هدية بين حين وآخر تُبقيها سعيدة."
+
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "هدايا من الوايت راونديز ومقايضات مع الكرورو. أي سوق يشتريها."
+
+#, c-format
+msgid "Gifts on the way by Winga: %d."
+msgstr "هدايا في الطريق مع وينغا: %d."
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -3640,6 +3675,10 @@ msgstr "مساوم"
 msgid "Hah’! Hoo’d’!"
 msgstr "ها’! علِق’!"
 
+#. data/itanema.json: gifts.hair_ribbon.name
+msgid "Hair ribbon"
+msgstr "شريطة شعر"
+
 msgid "Half"
 msgstr "النصف"
 
@@ -3718,6 +3757,10 @@ msgstr "سُلِّمت. ستكون لديها طلبات جديدة الشهر �
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "صنع يدوي"
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
+msgstr "سعيدة"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4049,6 +4092,10 @@ msgstr "صنارة بيرل ثقيلة"
 msgid "Heavy sapphire rod"
 msgstr "صنارة سافاير ثقيلة"
 
+#, c-format
+msgid "Her last gift reached her %d days ago."
+msgstr "وصلتها آخر هدية قبل %d أيام."
+
 msgid "Here"
 msgstr "هنا"
 
@@ -4365,6 +4412,10 @@ msgstr "ترقد في القصب كجذع بأسنان. جدّات فريئيش 
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "تعيش في الصخور تحت منارة فورواي. حين تعضّ لا يمكن انتزاعها."
 
+#. data/itanema.json: gifts.music_box.about
+msgid "It plays a little tune when opened."
+msgstr "تعزف لحنًا صغيرًا عند فتحها."
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "تغنّي لفريستها نحو الماء. اركب موجة أغنيتها، ثم حافظ على إيقاعها."
@@ -4422,8 +4473,23 @@ msgstr "صارت الآن في مهامك. تتبّعها في اليوميات.
 msgid "It's loosening"
 msgstr "إنها ترتخي"
 
+msgid "Itanema"
+msgstr "إيتانيما"
+
 msgid "Itanema and the endings"
 msgstr "إيتانيما والنهايات"
+
+msgid "Itanema is fine at home."
+msgstr "إيتانيما بخير في البيت."
+
+msgid "Itanema is happy at home."
+msgstr "إيتانيما سعيدة في البيت."
+
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr "إيتانيما حزينة في البيت. القلق عليها يجعل قتاله أصعب، ويتعب أسرع."
+
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr "إيتانيما حزينة جدًا في البيت. القلق عليها يجعل قتاله أصعب بكثير، ويتعب أسرع."
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4537,6 +4603,10 @@ msgstr "أبقِ إصبعك على الحلقة المتحركة. ضع إصبع�
 #, c-format
 msgid "Kind: %s"
 msgstr "النوع: %s"
+
+#. data/itanema.json: gifts.kite.name
+msgid "Kite"
+msgstr "طائرة ورقية"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
@@ -4751,6 +4821,10 @@ msgstr "حارس الخيط"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "نُسخ الرابط. الصقه في رسالة أو منشور."
 
+#. data/itanema.json: gifts.shell_necklace.about
+msgid "Little shells on a string."
+msgstr "أصداف صغيرة في خيط."
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "تم التحميل: %s. اضغط رجوع، ثم العب."
@@ -4889,6 +4963,10 @@ msgstr "اصنع كل الوصفات."
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
 msgstr "اصنع شيئًا من الخردة التي تطلع مع الخيط: حبل، حبر، طُعم، خاتم. كل صنعة تأخذ تايم هانك واحدًا من وقته وطاقته، ولعبة صغيرة تقرر كيف تخرج."
+
+#, c-format
+msgid "Makes her happier: +%d."
+msgstr "يجعلها أسعد: +%d."
 
 msgid "< Map"
 msgstr "< الخريطة"
@@ -5181,6 +5259,10 @@ msgstr "الموسيقى"
 
 msgid "Music (loops)"
 msgstr "الموسيقى (تكرار)"
+
+#. data/itanema.json: gifts.music_box.name
+msgid "Music box"
+msgstr "صندوق موسيقى"
 
 msgid "Music by screen"
 msgstr "الموسيقى حسب الشاشة"
@@ -5815,6 +5897,10 @@ msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from
 msgstr "«مدين لواحد من الآخرين؟ سأسوّي الأمر معه. يأخذ مني أقل بـ%d%%، وتصبح مدينًا لي بدلًا منه، خلال %d يومًا من اليوم.»"
 
 #, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr "مستحق لنفقتها: %d بيرل، يُدفع أولًا في الصباح."
+
+#, c-format
 msgid "Owed to them all: %s."
 msgstr "المستحق لهم جميعًا: %s."
 
@@ -6003,6 +6089,14 @@ msgstr "المختار: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "بيض وينغا مخلّل"
+
+#. data/itanema.json: gifts.picture_book.name
+msgid "Picture book"
+msgstr "كتاب مصوّر"
+
+#. data/itanema.json: gifts.picture_book.about
+msgid "Pictures of the kingdoms, for when she's older."
+msgstr "صور الممالك، لحين تكبر."
 
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "ثبّت مهمة لتتبّعها: المهام التي تتبّعها تظهر على خريطة العالم وأثناء الصيد. لا شيء هنا إلزامي، ولا شيء ينتهي."
@@ -6207,6 +6301,10 @@ msgstr "الخروج من اللعبة"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "بطّل’تتلوّى’يا’سمكة’!"
+
+#. data/itanema.json: gifts.rag_doll.name
+msgid "Rag doll"
+msgstr "دمية قماش"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -6723,6 +6821,10 @@ msgstr "%s: لا تعض"
 msgid "Sabala"
 msgstr "سابالا"
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr "حزينة"
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr "أسرِج"
@@ -7029,6 +7131,16 @@ msgid "Send opens GitHub in your browser, with all of this filled in. Reports ar
 msgstr "يفتح «إرسال» موقع GitHub في متصفحك وقد مُلئ بكل هذا. البلاغات علنية، وتحتاج إلى حساب على GitHub لنشرها."
 
 #, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] "أُرسلت مع وينغا: تصلها بعد %d يوم."
+msgstr[1] "أُرسلت مع وينغا: تصلها بعد يوم واحد (%d)."
+msgstr[2] "أُرسلت مع وينغا: تصلها بعد يومين (%d)."
+msgstr[3] "أُرسلت مع وينغا: تصلها بعد %d أيام."
+msgstr[4] "أُرسلت مع وينغا: تصلها بعد %d يومًا."
+msgstr[5] "أُرسلت مع وينغا: تصلها بعد %d يوم."
+
+#, c-format
 msgid "Sent from here, the answer takes about %d day."
 msgid_plural "Sent from here, the answer takes about %d days."
 msgstr[0] "من هنا، يستغرق الرد نحو %d يوم."
@@ -7097,9 +7209,23 @@ msgstr "القروش’عايزين’كُراتهم’…"
 msgid "Sharp Senses"
 msgstr "حواس حادة"
 
+msgid "She has it now."
+msgstr "لقد وصلتها الآن."
+
+msgid "She hasn't had a gift yet."
+msgstr "لم تتلقَّ أي هدية بعد."
+
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
+msgstr "تحتاج %d بيرل في اليوم، وهدية بين حين وآخر."
+
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "تدوّن ملاحظاتها وتدفع لك. +%d خبرة."
+
+#. data/itanema.json: gifts.shell_necklace.name
+msgid "Shell necklace"
+msgstr "عقد أصداف"
 
 #, c-format
 msgid "Shiny %s"
@@ -7550,6 +7676,10 @@ msgstr "أدِر باتجاه عقارب الساعة"
 #. data/fight_modes.json: spinning_snag.name
 msgid "Spinning Snag"
 msgstr "خطّاف الدوّامة"
+
+#. data/itanema.json: gifts.spinning_top.name
+msgid "Spinning top"
+msgstr "خذروف"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …ne’time’"
@@ -8468,6 +8598,9 @@ msgstr "أسوأ ما في بحيرة لوكوورم، ليلًا. صعقاته�
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "لا سوق هنا. كرورو يبادل السمك بسمك آخر أو بكنوز، بضعة عروض في اليوم."
 
+msgid "There's no toy store here. Every market has one."
+msgstr "لا يوجد متجر ألعاب هنا. في كل سوق متجر."
+
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "تحدّثوا فيما بينهم. كل ديون المُرابين صارت دينًا واحدًا، يجمعه أي مُرابٍ منهم، ولا أحد منهم يعقد صفقات أو يُقرض بعد الآن."
 
@@ -8680,6 +8813,9 @@ msgstr "ارمه"
 msgid "Toward an achievement"
 msgstr "نحو إنجاز"
 
+msgid "Toy store"
+msgstr "متجر ألعاب"
+
 msgid "Trace the knot"
 msgstr "تتبّع العقدة"
 
@@ -8880,6 +9016,10 @@ msgstr "يستعمله وحده في رحلة صيد حين يتساقط الث�
 
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
 msgstr "يستعمله وحده في رحلة صيد كلما لم يكن على الصنارة طُعم: العضّات الـ 3 التالية تأتي أسرع."
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
+msgstr "حزينة جدًا"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

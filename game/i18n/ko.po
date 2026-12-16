@@ -92,6 +92,10 @@ msgstr "끓는 호수"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "누군가 물에 빠뜨린 장화. 어부들은 버려요."
 
+#. data/itanema.json: gifts.hair_ribbon.about
+msgid "A bright ribbon for her bangs."
+msgstr "앞머리에 달 밝은 리본."
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "바삭하고 기름진 간식. 피스타치오와 계피 향이 살짝: 간듀의 간식을 산비식으로 만든 것."
@@ -136,6 +140,10 @@ msgstr "주먹만 한 묵직한 케이크. 누군가 톱니바퀴에 손가락�
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "물에 빠져 죽은 해시 Winga의 깃털이 낚싯줄에 걸렸다. 어느 대사관이든 해시 현상금의 증거로 받아 준다."
+
+#. data/itanema.json: gifts.wooden_fish.about
+msgid "A fish toy like the one she sleeps with."
+msgstr "그녀가 안고 자는 것 같은 물고기 장난감."
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -400,6 +408,14 @@ msgstr "별 아래 길 위에서 보낸 밤."
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "너무 달지 않은 빵 케이크. 주먹 두 개만 하다."
 
+#. data/itanema.json: gifts.spinning_top.about
+msgid "A painted top that hums as it spins."
+msgstr "돌면 윙윙 소리 나는 색칠한 팽이."
+
+#. data/itanema.json: gifts.kite.about
+msgid "A paper kite with a long tail."
+msgstr "긴 꼬리가 달린 종이 연."
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "해시 생물의 조각은 증거가 된다: 하나에 %s."
@@ -530,6 +546,10 @@ msgstr "부두에 사는 작고 수수한 산비의 한 갈래: 똑같이 큰 �
 #. data/fish.json: tarukapa.description
 msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
 msgstr "여울의 늑대거북. 붙잡는 힘에 맞서 감고, 물살을 건너게 하세요."
+
+#. data/itanema.json: gifts.rag_doll.about
+msgid "A soft doll in a little blue dress."
+msgstr "작은 파란 드레스를 입은 부드러운 인형."
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "마구간: 에구아를 평소 값에 팔아요. 한 마리 기르는 데 하룻밤 펄 하나가 들어요."
@@ -1313,6 +1333,9 @@ msgstr "버튼 모양"
 msgid "Buttons"
 msgstr "버튼"
 
+msgid "Buy and send home"
+msgstr "사서 집으로 보내기"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "페이크 스킨 사기: %s"
@@ -1391,6 +1414,10 @@ msgstr "카드"
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
 msgstr "나무 소레노"
+
+#. data/itanema.json: gifts.wooden_fish.name
+msgid "Carved wooden fish"
+msgstr "나무 물고기 조각"
 
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "물이 있는 곳 어디서든 낚싯줄을 던져 물고기를 낚으세요."
@@ -2712,6 +2739,7 @@ msgid "Finders keepers"
 msgstr "주운 사람이 임자"
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr "양호"
 
@@ -3215,8 +3243,15 @@ msgstr "가이저 사이드 호스텔"
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "찾아낸 선물과 보물이에요. 누르면 판매에 하나씩 더해져요."
 
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr "이타네마에게 줄 선물, Winga로 산비에 보내요. 가끔 선물하면 그녀가 행복해요."
+
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "화이트 라운디의 선물과 크루로와 교환한 물건. 어느 시장이든 사 줘요."
+
+#, c-format
+msgid "Gifts on the way by Winga: %d."
+msgstr "Winga로 가는 중인 선물: %d."
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -3455,6 +3490,10 @@ msgstr "흥정꾼"
 msgid "Hah’! Hoo’d’!"
 msgstr "하’! 걸’렸’다’!"
 
+#. data/itanema.json: gifts.hair_ribbon.name
+msgid "Hair ribbon"
+msgstr "머리 리본"
+
 msgid "Half"
 msgstr "반"
 
@@ -3523,6 +3562,10 @@ msgstr "건넸다. 다음 달에 새 의뢰가 있을 거다."
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "손수 만든"
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
+msgstr "행복"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -3838,6 +3881,10 @@ msgstr "무거운 펄 낚싯대"
 #. data/gear.json: rod_heavy_sapphire.name
 msgid "Heavy sapphire rod"
 msgstr "무거운 사파이어 낚싯대"
+
+#, c-format
+msgid "Her last gift reached her %d days ago."
+msgstr "마지막 선물이 %d일 전에 도착했어요."
 
 msgid "Here"
 msgstr "여기"
@@ -4155,6 +4202,10 @@ msgstr "이빨 달린 통나무처럼 갈대에 누워 있어요. 프리이시 �
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "포웨이 등대 아래 바위에 살아요. 한번 물면 떼어 낼 수 없어요."
 
+#. data/itanema.json: gifts.music_box.about
+msgid "It plays a little tune when opened."
+msgstr "열면 작은 곡이 흘러나와요."
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "노래로 먹이를 물가로 불러요. 노래의 너울을 타고, 박자에 맞추세요."
@@ -4207,8 +4258,23 @@ msgstr "이제 퀘스트에 있어요. 일지에서 추적하세요."
 msgid "It's loosening"
 msgstr "느슨해지고 있어요"
 
+msgid "Itanema"
+msgstr "이타네마"
+
 msgid "Itanema and the endings"
 msgstr "이타네마와 엔딩"
+
+msgid "Itanema is fine at home."
+msgstr "이타네마는 집에서 잘 지내요."
+
+msgid "Itanema is happy at home."
+msgstr "이타네마는 집에서 행복해요."
+
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr "이타네마가 집에서 슬퍼해요. 그녀가 걱정돼서 싸움이 더 어렵고, 더 빨리 지쳐요."
+
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr "이타네마가 집에서 아주 슬퍼해요. 그녀가 걱정돼서 싸움이 훨씬 어렵고, 더 빨리 지쳐요."
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4322,6 +4388,10 @@ msgstr "움직이는 고리 위에 손가락을 계속 올려 두세요. 손가�
 #, c-format
 msgid "Kind: %s"
 msgstr "종류: %s"
+
+#. data/itanema.json: gifts.kite.name
+msgid "Kite"
+msgstr "연"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
@@ -4536,6 +4606,10 @@ msgstr "라인 가드"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "링크를 복사했어요. 메시지나 게시물에 붙여 넣으세요."
 
+#. data/itanema.json: gifts.shell_necklace.about
+msgid "Little shells on a string."
+msgstr "끈에 꿴 작은 조개껍데기."
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "불러옴: %s. 뒤로를 누른 다음 플레이하세요."
@@ -4669,6 +4743,10 @@ msgstr "모든 레시피를 만드세요."
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
 msgstr "낚싯줄에 걸려 올라온 잡동사니로 뭔가 만들어요: 밧줄, 잉크, 미끼, 반지. 만들 때마다 타임헝크 하나만큼의 시간과 기력이 들고, 미니게임이 결과를 정해요."
+
+#, c-format
+msgid "Makes her happier: +%d."
+msgstr "그녀를 더 행복하게: +%d."
 
 msgid "< Map"
 msgstr "< 지도"
@@ -4961,6 +5039,10 @@ msgstr "음악"
 
 msgid "Music (loops)"
 msgstr "음악 (반복)"
+
+#. data/itanema.json: gifts.music_box.name
+msgid "Music box"
+msgstr "오르골"
 
 msgid "Music by screen"
 msgstr "화면별 음악"
@@ -5585,6 +5667,10 @@ msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from
 msgstr "\"딴 놈한테 빚졌어? 그놈이랑은 내가 해결하지. 그놈은 나한테서 %d%% 덜 받고, 넌 대신 나한테 빚지는 거야. 오늘부터 %d일 안에.\""
 
 #, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr "그녀 생활비 미납: %d펄, 아침에 먼저 내요."
+
+#, c-format
 msgid "Owed to them all: %s."
 msgstr "그들 모두에게 진 빚: %s."
 
@@ -5768,6 +5854,14 @@ msgstr "고른 것: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "Winga 알 절임"
+
+#. data/itanema.json: gifts.picture_book.name
+msgid "Picture book"
+msgstr "그림책"
+
+#. data/itanema.json: gifts.picture_book.about
+msgid "Pictures of the kingdoms, for when she's older."
+msgstr "여러 왕국의 그림, 더 크면 볼 거예요."
 
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "퀘스트를 고정해 추적하세요: 추적하는 퀘스트는 세계 지도와 낚시 중에 보여요. 여기엔 필수인 것도, 만료되는 것도 없어요."
@@ -5972,6 +6066,10 @@ msgstr "게임 종료"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "그’만’꿈’틀’대’, 이’놈’의’물’고’기’!"
+
+#. data/itanema.json: gifts.rag_doll.name
+msgid "Rag doll"
+msgstr "헝겊 인형"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -6488,6 +6586,10 @@ msgstr "%s: 안 물어요"
 msgid "Sabala"
 msgstr "사발라"
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr "슬픔"
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr "안장 준비 완료"
@@ -6779,6 +6881,11 @@ msgid "Send opens GitHub in your browser, with all of this filled in. Reports ar
 msgstr "보내기를 누르면 브라우저에서 GitHub가 열리고, 이 내용이 모두 채워져 있어요. 보고는 공개되며, 올리려면 GitHub 계정이 필요해요."
 
 #, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] "Winga로 보냈어요: %d일 뒤에 도착해요."
+
+#, c-format
 msgid "Sent from here, the answer takes about %d day."
 msgid_plural "Sent from here, the answer takes about %d days."
 msgstr[0] "여기서 보내면 답장까지 약 %d일 걸린다."
@@ -6842,9 +6949,23 @@ msgstr "상’어’들’이’볼’내’놓’으’래’…"
 msgid "Sharp Senses"
 msgstr "예리한 감각"
 
+msgid "She has it now."
+msgstr "지금 받았어요."
+
+msgid "She hasn't had a gift yet."
+msgstr "아직 선물을 받은 적이 없어요."
+
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
+msgstr "그녀에게는 하루 %d펄과 가끔 선물이 필요해요."
+
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "그녀는 메모를 하고 값을 치른다. +%d XP."
+
+#. data/itanema.json: gifts.shell_necklace.name
+msgid "Shell necklace"
+msgstr "조개 목걸이"
 
 #, c-format
 msgid "Shiny %s"
@@ -7280,6 +7401,10 @@ msgstr "시계 방향으로 돌려요"
 #. data/fight_modes.json: spinning_snag.name
 msgid "Spinning Snag"
 msgstr "빙글 걸이"
+
+#. data/itanema.json: gifts.spinning_top.name
+msgid "Spinning top"
+msgstr "팽이"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …ne’time’"
@@ -8193,6 +8318,9 @@ msgstr "밤의 루크웜 호수에서 가장 무서운 것. 충격은 더 빨리
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "여기엔 시장이 없어요. 크루로가 물고기를 다른 물고기나 보물과 바꿔 줘요. 하루에 몇 건이에요."
 
+msgid "There's no toy store here. Every market has one."
+msgstr "여기에는 장난감 가게가 없어요. 시장마다 하나씩 있어요."
+
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "놈들이 얘기를 나눴다. 사채 빚은 이제 하나, 어느 사채업자나 받아 가고, 아무도 거래도 대출도 더는 안 한다."
 
@@ -8405,6 +8533,9 @@ msgstr "버리기"
 msgid "Toward an achievement"
 msgstr "업적을 향해"
 
+msgid "Toy store"
+msgstr "장난감 가게"
+
 msgid "Trace the knot"
 msgstr "매듭을 따라 그려요"
 
@@ -8605,6 +8736,10 @@ msgstr "눈 오는 날 낚시할 때 알아서 써요: 그 낚시가 끝날 때�
 
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
 msgstr "낚시하다가 바늘에 미끼가 없으면 알아서 써요: 다음 3번의 입질이 더 빨리 와요."
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
+msgstr "아주 슬픔"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

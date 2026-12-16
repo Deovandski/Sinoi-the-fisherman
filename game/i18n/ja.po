@@ -92,6 +92,10 @@ msgstr "煮えたぎる湖"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "誰かが水に落としたブーツ。漁師は捨てる。"
 
+#. data/itanema.json: gifts.hair_ribbon.about
+msgid "A bright ribbon for her bangs."
+msgstr "前髪につける明るいリボン。"
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "もろくて脂っこいおやつ。ピスタチオとシナモンの香り：ガンデューのをサンビ風にしたもの。"
@@ -136,6 +140,10 @@ msgstr "こぶし大のずっしりしたケーキ。誰かが歯車に指を挟
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "溺れたハッシュのWingaの羽根が、釣り糸に引っかかった。どの大使館もハッシュ懸賞の証拠として受け取る。"
+
+#. data/itanema.json: gifts.wooden_fish.about
+msgid "A fish toy like the one she sleeps with."
+msgstr "彼女が抱いて寝ている魚のおもちゃと同じもの。"
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -400,6 +408,14 @@ msgstr "星空の下、道中の一夜。"
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "甘すぎないパンケーキ。こぶし2つ分の大きさ。"
 
+#. data/itanema.json: gifts.spinning_top.about
+msgid "A painted top that hums as it spins."
+msgstr "回すとうなる、絵付きのコマ。"
+
+#. data/itanema.json: gifts.kite.about
+msgid "A paper kite with a long tail."
+msgstr "長いしっぽの紙の凧。"
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "ハッシュの生き物のかけらは証拠になる：1つ%s。"
@@ -530,6 +546,10 @@ msgstr "桟橋のそばに棲む、小さくて地味なサンビの仲間：同
 #. data/fish.json: tarukapa.description
 msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
 msgstr "浅瀬のカミツキガメ。つかむ力に逆らって巻き、流れを渡らせろ。"
+
+#. data/itanema.json: gifts.rag_doll.about
+msgid "A soft doll in a little blue dress."
+msgstr "小さな青いドレスのやわらかい人形。"
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "厩舎：エグアはいつもの値段。飼うには一晩 1 パールかかる。"
@@ -1313,6 +1333,9 @@ msgstr "ボタンの表示"
 msgid "Buttons"
 msgstr "ボタン"
 
+msgid "Buy and send home"
+msgstr "買って家に送る"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "フェイクスキンを買う：%s"
@@ -1391,6 +1414,10 @@ msgstr "カード"
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
 msgstr "木彫りのソレノ"
+
+#. data/itanema.json: gifts.wooden_fish.name
+msgid "Carved wooden fish"
+msgstr "木彫りの魚"
 
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "水のある場所で糸を垂らし、魚を一匹釣り上げよう。"
@@ -2712,6 +2739,7 @@ msgid "Finders keepers"
 msgstr "拾った者勝ち"
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr "良"
 
@@ -3215,8 +3243,15 @@ msgstr "ガイザー・サイド・ホステル"
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "見つけた贈り物や宝物。タップすると売る品に加わる。"
 
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr "イタネマへの贈り物。Wingaでサンビへ送る。時々の贈り物で彼女はご機嫌。"
+
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "ホワイトラウンディーからの贈り物と、クルロとの交換品。どの市場でも買い取る。"
+
+#, c-format
+msgid "Gifts on the way by Winga: %d."
+msgstr "Wingaで配送中の贈り物：%d。"
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -3455,6 +3490,10 @@ msgstr "値切り上手"
 msgid "Hah’! Hoo’d’!"
 msgstr "は’っ！か’かっ’た’！"
 
+#. data/itanema.json: gifts.hair_ribbon.name
+msgid "Hair ribbon"
+msgstr "髪のリボン"
+
 msgid "Half"
 msgstr "半分"
 
@@ -3523,6 +3562,10 @@ msgstr "渡した。来月には新しい依頼がある。"
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "手作り"
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
+msgstr "ご機嫌"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -3838,6 +3881,10 @@ msgstr "重いパールの竿"
 #. data/gear.json: rod_heavy_sapphire.name
 msgid "Heavy sapphire rod"
 msgstr "重いサファイアの竿"
+
+#, c-format
+msgid "Her last gift reached her %d days ago."
+msgstr "最後の贈り物が届いたのは%d日前。"
 
 msgid "Here"
 msgstr "ここでは"
@@ -4155,6 +4202,10 @@ msgstr "葦の中に歯の生えた丸太のように横たわる。フリーイ
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "フォーウェイの灯台下の岩に棲む。一度噛みつけば、こじ開けられない。"
 
+#. data/itanema.json: gifts.music_box.about
+msgid "It plays a little tune when opened."
+msgstr "開けると小さな曲が流れる。"
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "歌で獲物を水辺へ誘う。その歌のうねりに乗り、拍子に合わせろ。"
@@ -4207,8 +4258,23 @@ msgstr "クエストに追加された。日誌で追跡しよう。"
 msgid "It's loosening"
 msgstr "ゆるんできた"
 
+msgid "Itanema"
+msgstr "イタネマ"
+
 msgid "Itanema and the endings"
 msgstr "イタネマとエンディング"
+
+msgid "Itanema is fine at home."
+msgstr "イタネマは家で元気にしている。"
+
+msgid "Itanema is happy at home."
+msgstr "イタネマは家でご機嫌だ。"
+
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr "イタネマは家で悲しんでいる。彼女が心配で、戦いが難しくなり、疲れやすくなる。"
+
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr "イタネマは家でとても悲しんでいる。彼女が心配で、戦いがずっと難しくなり、疲れやすくなる。"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4322,6 +4388,10 @@ msgstr "動く輪に指を乗せ続けよう。指はボックスの下に置い
 #, c-format
 msgid "Kind: %s"
 msgstr "種類：%s"
+
+#. data/itanema.json: gifts.kite.name
+msgid "Kite"
+msgstr "凧"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
@@ -4536,6 +4606,10 @@ msgstr "ラインガード"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "リンクをコピーした。メッセージや投稿に貼り付けてね。"
 
+#. data/itanema.json: gifts.shell_necklace.about
+msgid "Little shells on a string."
+msgstr "ひもに通した小さな貝殻。"
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "読み込んだ：%s。戻るを押してからプレイ。"
@@ -4669,6 +4743,10 @@ msgstr "すべてのレシピを作る。"
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
 msgstr "釣り上げたガラクタで何か作る：ロープ、インク、エサ、指輪。作るたびに1タイムハンクの時間と体力を使い、ミニゲームで出来が決まる。"
+
+#, c-format
+msgid "Makes her happier: +%d."
+msgstr "彼女がもっと喜ぶ：+%d。"
 
 msgid "< Map"
 msgstr "< 地図"
@@ -4961,6 +5039,10 @@ msgstr "音楽"
 
 msgid "Music (loops)"
 msgstr "音楽（ループ）"
+
+#. data/itanema.json: gifts.music_box.name
+msgid "Music box"
+msgstr "オルゴール"
 
 msgid "Music by screen"
 msgstr "画面ごとの音楽"
@@ -5585,6 +5667,10 @@ msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from
 msgstr "「他の奴に借りがあるのか？そいつとは俺が話をつける。奴は俺から%d%%少なく受け取り、お前は代わりに俺に借りる。期限は今日から%d日だ。」"
 
 #, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr "彼女の生活費の未払い：%dパール。朝いちばんに払う。"
+
+#, c-format
 msgid "Owed to them all: %s."
 msgstr "全員への借り：%s。"
 
@@ -5768,6 +5854,14 @@ msgstr "選択：%s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "ウィンガの卵の酢漬け"
+
+#. data/itanema.json: gifts.picture_book.name
+msgid "Picture book"
+msgstr "絵本"
+
+#. data/itanema.json: gifts.picture_book.about
+msgid "Pictures of the kingdoms, for when she's older."
+msgstr "王国の絵。もう少し大きくなったら。"
 
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "クエストをピン留めして追跡：追跡中のものはワールドマップと釣りの画面に表示される。必須のものはなく、期限もない。"
@@ -5972,6 +6066,10 @@ msgstr "ゲームを終了"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "じた’ばた’すん’な’、魚’！"
+
+#. data/itanema.json: gifts.rag_doll.name
+msgid "Rag doll"
+msgstr "布の人形"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -6488,6 +6586,10 @@ msgstr "%s：まったく食いつかない"
 msgid "Sabala"
 msgstr "サバラ"
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr "悲しい"
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr "鞍をつけて"
@@ -6779,6 +6881,11 @@ msgid "Send opens GitHub in your browser, with all of this filled in. Reports ar
 msgstr "「送信」でブラウザに GitHub が開き、これがすべて入力されています。報告は公開され、投稿には GitHub アカウントが必要です。"
 
 #, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] "Wingaで送った：%d日後に届く。"
+
+#, c-format
 msgid "Sent from here, the answer takes about %d day."
 msgid_plural "Sent from here, the answer takes about %d days."
 msgstr[0] "ここから出すと、返事まで約%d日かかる。"
@@ -6842,9 +6949,23 @@ msgstr "サ’メ’ど’も’が’ボ’ー’ル’か’え’せ’と’
 msgid "Sharp Senses"
 msgstr "鋭い勘"
 
+msgid "She has it now."
+msgstr "もう届いている。"
+
+msgid "She hasn't had a gift yet."
+msgstr "まだ贈り物をもらっていない。"
+
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
+msgstr "彼女には1日%dパールと、時々の贈り物が必要。"
+
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "彼女はメモを取り、支払ってくれる。+%d XP。"
+
+#. data/itanema.json: gifts.shell_necklace.name
+msgid "Shell necklace"
+msgstr "貝殻のネックレス"
 
 #, c-format
 msgid "Shiny %s"
@@ -7280,6 +7401,10 @@ msgstr "時計回りに回せ"
 #. data/fight_modes.json: spinning_snag.name
 msgid "Spinning Snag"
 msgstr "スピニングスナッグ"
+
+#. data/itanema.json: gifts.spinning_top.name
+msgid "Spinning top"
+msgstr "コマ"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …ne’time’"
@@ -8193,6 +8318,9 @@ msgstr "夜のルークウォーム湖でいちばん恐ろしいもの。電撃
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ここに市場はない。クルロが魚をほかの魚や宝物と交換してくれる。一日に数件。"
 
+msgid "There's no toy store here. Every market has one."
+msgstr "ここにおもちゃ屋はない。どの市場にもある。"
+
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "奴らは話し合った。金貸しへの借金は今やひとつ、どの金貸しも取り立て、もう誰も取引も貸し付けもしない。"
 
@@ -8405,6 +8533,9 @@ msgstr "捨てる"
 msgid "Toward an achievement"
 msgstr "実績を目指す"
 
+msgid "Toy store"
+msgstr "おもちゃ屋"
+
 msgid "Trace the knot"
 msgstr "結び目をなぞれ"
 
@@ -8605,6 +8736,10 @@ msgstr "雪の日の釣りで自分で使う：その釣りが終わるまで、
 
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
 msgstr "釣りの途中、針にエサがないときに自分で使う：次の3回のアタリが早く来る。"
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
+msgstr "とても悲しい"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

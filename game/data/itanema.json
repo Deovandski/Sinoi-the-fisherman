@@ -1,0 +1,42 @@
+{
+	"_about": [
+		"Itanema at home in Sanbi, as a handheld pet on the world map (issue #839; Deovandski: \"we push the angle of Itanema 'being fine' is the core of keeping Sinoi fine\").",
+		"Her happiness runs 0 to 100 and starts at 'start'. Each morning (Trip.dawn) it drops by 'daily_drop' because she misses him, and her 'daily_pearls' are paid from his purse, with what's owed first.",
+		"Deovandski: \"Itanema will require 3 pearls a day, everyday, plus gifts.\" A day he can't pay costs her 'missed_drop' happiness and the pearls are owed (\"Both\", when asked).",
+		"A gift adds its 'happy'. 'gift_days' is about how often she needs one (Deovandski: \"I am proposing a gift per 20 days\"): the daily drop is set so a gift that often keeps her steady.",
+		"Gifts are bought at a toy store (every market, its own stock: 'sold_at', '*' for every one) and sent home by Winga mail, landing after Winga.days to Sanbi (0 in Sanbi: at once).",
+		"'moods' are the stages by happiness, worst first: a sad one makes his fights harder ('difficulty', added like the Steen's) and tires him faster ('drain', like staying up) (\"Both\", when asked), and shows a warning card.",
+		"'shells' is the handheld's colour for each fight box look (styles.json); a look without one gets its screen's colour, lightened.",
+		"The gifts are everyday toys, Claude's first list for Deo to approve: her doll (#729: \"Itanema up top playing with a doll\") and her little fish toy (the book's art) first."
+	],
+	"start": 70,
+	"daily_drop": 2,
+	"daily_pearls": 3,
+	"missed_drop": 8,
+	"gift_days": 20,
+	"moods": [
+		{"id": "very_sad", "below": 15, "name": "Very sad", "difficulty": 0.12, "drain": 1.25, "tone": "red"},
+		{"id": "sad", "below": 30, "name": "Sad", "difficulty": 0.05, "drain": 1.1, "tone": "orange"},
+		{"id": "fine", "below": 60, "name": "Fine", "difficulty": 0.0, "drain": 1.0, "tone": ""},
+		{"id": "happy", "below": 101, "name": "Happy", "difficulty": 0.0, "drain": 1.0, "tone": ""}
+	],
+	"shells": {
+		"lcd": "e8e0c8",
+		"old_as_gabiro": "c9b48a",
+		"bluish": "2f6fd6",
+		"greenish": "2e8f4e",
+		"desert": "b5782f",
+		"frost": "8fb8d8",
+		"red": "a3232f"
+	},
+	"gifts": [
+		{"id": "rag_doll", "name": "Rag doll", "about": "A soft doll in a little blue dress.", "pearls": 18, "happy": 30, "sold_at": ["Sanbi", "Tastyleaf", "Tolerideme", "Freeish"]},
+		{"id": "wooden_fish", "name": "Carved wooden fish", "about": "A fish toy like the one she sleeps with.", "pearls": 12, "happy": 22, "sold_at": ["Sanbi", "Ganyrami", "Triangle", "Freeish", "Deltacross"]},
+		{"id": "hair_ribbon", "name": "Hair ribbon", "about": "A bright ribbon for her bangs.", "pearls": 6, "happy": 12, "sold_at": ["*"]},
+		{"id": "spinning_top", "name": "Spinning top", "about": "A painted top that hums as it spins.", "pearls": 10, "happy": 18, "sold_at": ["Forway", "Flatland", "Blood", "Waterfall"]},
+		{"id": "shell_necklace", "name": "Shell necklace", "about": "Little shells on a string.", "pearls": 14, "happy": 24, "sold_at": ["Triangle", "Cocona Island", "Sandwich", "Tastyleaf"]},
+		{"id": "kite", "name": "Kite", "about": "A paper kite with a long tail.", "pearls": 20, "happy": 32, "sold_at": ["Flatland", "Wingarest", "Fuhrair"]},
+		{"id": "picture_book", "name": "Picture book", "about": "Pictures of the kingdoms, for when she's older.", "pearls": 25, "happy": 38, "sold_at": ["Forway", "Tolerideme", "SweetLake"]},
+		{"id": "music_box", "name": "Music box", "about": "It plays a little tune when opened.", "pearls": 40, "happy": 50, "sold_at": ["Forway", "Sundeath"]}
+	]
+}

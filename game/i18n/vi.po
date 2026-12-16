@@ -92,6 +92,10 @@ msgstr "Một hồ nước sôi"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "Một chiếc ủng ai đó đánh rơi xuống nước. Người câu cá vứt nó đi."
 
+#. data/itanema.json: gifts.hair_ribbon.about
+msgid "A bright ribbon for her bangs."
+msgstr "Một dải ruy băng sáng màu cho mái tóc mái của bé."
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "Món ăn vặt giòn, nhiều mỡ, thoảng vị hạt dẻ cười và quế: phiên bản của Sanbi từ món của Gandew."
@@ -136,6 +140,10 @@ msgstr "Bánh đặc to bằng nắm tay, ra đời sau khi có người mất m
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Một chiếc lông của một con Winga Hash chết đuối, mắc vào dây câu. Đại sứ quán nào cũng nhận làm bằng chứng cho tiền thưởng Hash."
+
+#. data/itanema.json: gifts.wooden_fish.about
+msgid "A fish toy like the one she sleeps with."
+msgstr "Một con cá đồ chơi giống con bé ôm khi ngủ."
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -400,6 +408,14 @@ msgstr "Một đêm trên đường dưới bầu trời sao."
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "Bánh mì ngọt vừa phải, to bằng hai nắm tay."
 
+#. data/itanema.json: gifts.spinning_top.about
+msgid "A painted top that hums as it spins."
+msgstr "Một con quay sơn màu kêu vù vù khi quay."
+
+#. data/itanema.json: gifts.kite.about
+msgid "A paper kite with a long tail."
+msgstr "Một con diều giấy đuôi dài."
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "Một mảnh sinh vật Hash được tính là bằng chứng: %s mỗi mảnh."
@@ -530,6 +546,10 @@ msgstr "Một nhánh Sanbi nhỏ, tầm thường sống quanh bến tàu: vẫn
 #. data/fish.json: tarukapa.description
 msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
 msgstr "Rùa cá sấu ở bến lội. Quay dây chống lại cú kẹp, rồi đưa nó qua dòng chảy."
+
+#. data/itanema.json: gifts.rag_doll.about
+msgid "A soft doll in a little blue dress."
+msgstr "Một con búp bê mềm mặc váy xanh nhỏ."
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "Chuồng ngựa: Egua giá thường. Nuôi một con tốn một bi Pearl mỗi đêm."
@@ -1313,6 +1333,9 @@ msgstr "Kiểu nút"
 msgid "Buttons"
 msgstr "Nút"
 
+msgid "Buy and send home"
+msgstr "Mua và gửi về nhà"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "Mua Fake Skin: %s"
@@ -1391,6 +1414,10 @@ msgstr "Thẻ"
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
 msgstr "Soreno chạm gỗ"
+
+#. data/itanema.json: gifts.wooden_fish.name
+msgid "Carved wooden fish"
+msgstr "Cá gỗ chạm khắc"
 
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "Thả câu ở bất cứ đâu có nước và câu lên một con cá."
@@ -2712,6 +2739,7 @@ msgid "Finders keepers"
 msgstr "Ai nhặt được thì của người đó"
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr "Khá"
 
@@ -3215,8 +3243,15 @@ msgstr "Geyser Side Hostel"
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "Quà và báu vật bạn đã tìm thấy. Chạm vào một món để thêm vào lần bán."
 
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr "Quà cho Itanema, gửi về Sanbi bằng Winga. Thỉnh thoảng một món quà giúp bé vui."
+
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "Quà của White Roundie và đồ đổi với Cruro. Chợ nào cũng mua."
+
+#, c-format
+msgid "Gifts on the way by Winga: %d."
+msgstr "Quà đang trên đường bằng Winga: %d."
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -3455,6 +3490,10 @@ msgstr "Tay mặc cả"
 msgid "Hah’! Hoo’d’!"
 msgstr "Ha’! Dí’nh’rồi’!"
 
+#. data/itanema.json: gifts.hair_ribbon.name
+msgid "Hair ribbon"
+msgstr "Ruy băng buộc tóc"
+
 msgid "Half"
 msgstr "Một nửa"
 
@@ -3523,6 +3562,10 @@ msgstr "Đã giao. Tháng sau cô ấy sẽ có yêu cầu mới."
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "Đồ thủ công"
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
+msgstr "Vui"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -3838,6 +3881,10 @@ msgstr "Cần nặng Pearl"
 #. data/gear.json: rod_heavy_sapphire.name
 msgid "Heavy sapphire rod"
 msgstr "Cần nặng Sapphire"
+
+#, c-format
+msgid "Her last gift reached her %d days ago."
+msgstr "Món quà cuối cùng đến với bé %d ngày trước."
 
 msgid "Here"
 msgstr "Ở đây"
@@ -4155,6 +4202,10 @@ msgstr "Nó nằm trong lau sậy như một khúc gỗ có răng. Các bà ở 
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "Nó sống trong ghềnh đá dưới ngọn hải đăng Forway. Một khi đã cắn, không cạy ra được."
 
+#. data/itanema.json: gifts.music_box.about
+msgid "It plays a little tune when opened."
+msgstr "Nó phát một giai điệu nhỏ khi mở ra."
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Nó hát gọi con mồi ra mép nước. Cưỡi con sóng của bài hát, rồi giữ nhịp của nó."
@@ -4207,8 +4258,23 @@ msgstr "Giờ nó nằm trong nhiệm vụ của bạn. Theo dõi trong Nhật k
 msgid "It's loosening"
 msgstr "Nó đang lỏng ra"
 
+msgid "Itanema"
+msgstr "Itanema"
+
 msgid "Itanema and the endings"
 msgstr "Itanema và các kết thúc"
+
+msgid "Itanema is fine at home."
+msgstr "Itanema ở nhà vẫn ổn."
+
+msgid "Itanema is happy at home."
+msgstr "Itanema ở nhà rất vui."
+
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr "Itanema ở nhà đang buồn. Lo cho bé khiến các trận đấu của anh khó hơn, và anh mau mệt hơn."
+
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr "Itanema ở nhà rất buồn. Lo cho bé khiến các trận đấu của anh khó hơn nhiều, và anh mau mệt hơn."
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4322,6 +4388,10 @@ msgstr "Giữ ngón tay trên vòng đang di chuyển. Đặt ngón tay dưới 
 #, c-format
 msgid "Kind: %s"
 msgstr "Loại: %s"
+
+#. data/itanema.json: gifts.kite.name
+msgid "Kite"
+msgstr "Diều"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
@@ -4536,6 +4606,10 @@ msgstr "Canh dây"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Đã chép liên kết. Dán vào tin nhắn hoặc bài đăng."
 
+#. data/itanema.json: gifts.shell_necklace.about
+msgid "Little shells on a string."
+msgstr "Những vỏ sò nhỏ trên một sợi dây."
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "Đã tải: %s. Nhấn Quay lại, rồi Chơi."
@@ -4669,6 +4743,10 @@ msgstr "Chế tạo mọi công thức."
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
 msgstr "Làm gì đó từ rác câu lên được: dây thừng, mực, mồi, một chiếc nhẫn. Mỗi lần chế tạo tốn một timehunk thời gian và năng lượng của anh, và một trò chơi nhỏ quyết định kết quả."
+
+#, c-format
+msgid "Makes her happier: +%d."
+msgstr "Làm bé vui hơn: +%d."
 
 msgid "< Map"
 msgstr "< Bản đồ"
@@ -4961,6 +5039,10 @@ msgstr "Nhạc"
 
 msgid "Music (loops)"
 msgstr "Nhạc (lặp)"
+
+#. data/itanema.json: gifts.music_box.name
+msgid "Music box"
+msgstr "Hộp nhạc"
 
 msgid "Music by screen"
 msgstr "Nhạc theo màn hình"
@@ -5585,6 +5667,10 @@ msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from
 msgstr "\"Nợ một tên khác à? Để tao lo với hắn. Hắn lấy của tao ít hơn %d%%, còn mày nợ tao thay vào, trong %d ngày kể từ hôm nay.\""
 
 #, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr "Còn nợ tiền nuôi bé: %d Pearls, trả trước vào buổi sáng."
+
+#, c-format
 msgid "Owed to them all: %s."
 msgstr "Nợ tất cả bọn chúng: %s."
 
@@ -5768,6 +5854,14 @@ msgstr "Đã chọn: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "Trứng Winga ngâm chua"
+
+#. data/itanema.json: gifts.picture_book.name
+msgid "Picture book"
+msgstr "Sách tranh"
+
+#. data/itanema.json: gifts.picture_book.about
+msgid "Pictures of the kingdoms, for when she's older."
+msgstr "Tranh về các vương quốc, cho khi bé lớn hơn."
 
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Ghim một nhiệm vụ để theo dõi: những nhiệm vụ bạn theo dõi hiện trên bản đồ thế giới và khi câu cá. Không gì ở đây là bắt buộc, và không gì hết hạn."
@@ -5972,6 +6066,10 @@ msgstr "Thoát trò chơi"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "Đừng’giãy’nữa’, con’cá’!"
+
+#. data/itanema.json: gifts.rag_doll.name
+msgid "Rag doll"
+msgstr "Búp bê vải"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -6488,6 +6586,10 @@ msgstr "%s: không con nào cắn câu"
 msgid "Sabala"
 msgstr "Sabala"
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr "Buồn"
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr "Đã thắng yên"
@@ -6779,6 +6881,11 @@ msgid "Send opens GitHub in your browser, with all of this filled in. Reports ar
 msgstr "Gửi sẽ mở GitHub trong trình duyệt của bạn, đã điền sẵn tất cả những điều này. Báo cáo là công khai, và bạn cần tài khoản GitHub để đăng."
 
 #, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] "Gửi bằng Winga: đến với bé sau %d ngày."
+
+#, c-format
 msgid "Sent from here, the answer takes about %d day."
 msgid_plural "Sent from here, the answer takes about %d days."
 msgstr[0] "Gửi từ đây, phải chừng %d ngày mới có trả lời."
@@ -6842,9 +6949,23 @@ msgstr "Bọn’cá’mập’đòi’bi’…"
 msgid "Sharp Senses"
 msgstr "Giác quan nhạy bén"
 
+msgid "She has it now."
+msgstr "Bé đã có nó rồi."
+
+msgid "She hasn't had a gift yet."
+msgstr "Bé chưa nhận được món quà nào."
+
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
+msgstr "Bé cần %d Pearls mỗi ngày, và thỉnh thoảng một món quà."
+
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "Cô ấy ghi chép rồi trả tiền cho bạn. +%d XP."
+
+#. data/itanema.json: gifts.shell_necklace.name
+msgid "Shell necklace"
+msgstr "Vòng cổ vỏ sò"
 
 #, c-format
 msgid "Shiny %s"
@@ -7280,6 +7401,10 @@ msgstr "Xoay theo chiều kim đồng hồ"
 #. data/fight_modes.json: spinning_snag.name
 msgid "Spinning Snag"
 msgstr "Móc vòng xoay"
+
+#. data/itanema.json: gifts.spinning_top.name
+msgid "Spinning top"
+msgstr "Con quay"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …ne’time’"
@@ -8193,6 +8318,9 @@ msgstr "Thứ tệ nhất ở Lukewarm Lake, về đêm. Những cú giật đ�
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Ở đây không có chợ. Một Cruro đổi cá lấy cá khác hoặc báu vật, vài lời mời mỗi ngày."
 
+msgid "There's no toy store here. Every market has one."
+msgstr "Ở đây không có cửa hàng đồ chơi. Chợ nào cũng có một cái."
+
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "Chúng đã bàn với nhau. Mọi khoản nợ với bọn cho vay giờ là một, tên nào cũng đòi, và không tên nào còn thỏa thuận hay cho vay nữa."
 
@@ -8405,6 +8533,9 @@ msgstr "Vứt đi"
 msgid "Toward an achievement"
 msgstr "Hướng tới một thành tựu"
 
+msgid "Toy store"
+msgstr "Cửa hàng đồ chơi"
+
 msgid "Trace the knot"
 msgstr "Vẽ theo nút thắt"
 
@@ -8605,6 +8736,10 @@ msgstr "Cậu tự dùng trong chuyến câu khi tuyết rơi: tuyết không l�
 
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
 msgstr "Cậu tự dùng trong chuyến câu, mỗi khi lưỡi câu không có mồi: 3 lần cắn câu tới đến sớm hơn."
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
+msgstr "Rất buồn"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

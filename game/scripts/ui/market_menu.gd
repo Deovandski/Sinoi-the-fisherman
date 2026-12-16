@@ -196,6 +196,14 @@ func _build() -> void:
 		tailor.set_meta("section", "tailor")
 		Explain.attach(tailor, func() -> Dictionary: return Explainers.place("styles"))
 		tiles.append(tailor)
+	# The toy store (issue #839): gifts for Itanema, sent home by Winga.
+	if ItanemaCare.has_store(place):
+		var toys := UiParts.icon_tile(HudIcons.icon("heart"), tr("Toy store"), tr("Toy store"), func():
+			var panel := ItanemaPanel.open(self, place)
+			panel.closed.connect(func(): closed.emit()))
+		toys.set_meta("section", "toys")
+		Explain.attach(toys, func() -> Dictionary: return {"title": tr("Toy store"), "text": tr("Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy.")})
+		tiles.append(toys)
 	if Food.has_restaurant(place):
 		var eat := UiParts.icon_tile(HudIcons.icon("eat"), tr("Eat"), tr("Restaurant"), _open_restaurant)
 		eat.set_meta("section", "eat")

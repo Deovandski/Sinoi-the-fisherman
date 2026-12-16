@@ -273,7 +273,9 @@ func _test_ocean_zones() -> void:
 	save.play.energy = 4
 	ocean["water"] = "S6"
 	var r := Trip.start(save, "Triangle", ocean)
-	_check(r.ok and int(save.pearls) == 100 - Trip.fee_for("Triangle", ocean), "sailing out pays the zone's fee")
+	# The nights at sea pay Itanema's keep too (#839).
+	var keep := int(ItanemaCare.config().daily_pearls) * Trip.days_for("Triangle", ocean)
+	_check(r.ok and int(save.pearls) == 100 - Trip.fee_for("Triangle", ocean) - keep, "sailing out pays the zone's fee (and her keep for the nights at sea)")
 	_check(int(save.play.day) == 3 and str(save.play.trip.get("water", "")) == "S6", "two nights on deck, then he fishes Otherside Strait")
 	_check(int(save.play.energy) >= 4, "a night on deck never takes energy away")
 	_check(Waters.picked_zone(save, "Triangle") == "S6", "the zone he sailed to is remembered")

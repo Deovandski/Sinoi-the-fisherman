@@ -92,6 +92,10 @@ msgstr "Tasik yang mendidih"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "Kasut but yang hilang di dalam air. Nelayan membuangnya."
 
+#. data/itanema.json: gifts.hair_ribbon.about
+msgid "A bright ribbon for her bangs."
+msgstr "Reben cerah untuk poninya."
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "Snek rapuh berlemak dengan sedikit rasa pistachio dan kayu manis: versi Sanbi bagi snek Gandew."
@@ -136,6 +140,10 @@ msgstr "Kek padat sebesar penumbuk, dicipta selepas seseorang kehilangan jari da
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Bulu daripada Winga Hash yang lemas, tersangkut pada tali. Mana-mana kedutaan menerimanya sebagai bukti untuk ganjaran Hash."
+
+#. data/itanema.json: gifts.wooden_fish.about
+msgid "A fish toy like the one she sleeps with."
+msgstr "Mainan ikan seperti yang dia bawa tidur."
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -400,6 +408,14 @@ msgstr "Semalam di jalan di bawah bintang."
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "Kek roti yang tidak terlalu manis, sebesar dua penumbuk."
 
+#. data/itanema.json: gifts.spinning_top.about
+msgid "A painted top that hums as it spins."
+msgstr "Gasing berwarna yang berdengung ketika berpusing."
+
+#. data/itanema.json: gifts.kite.about
+msgid "A paper kite with a long tail."
+msgstr "Layang-layang kertas dengan ekor panjang."
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "Sekeping makhluk Hash dikira sebagai bukti: %s setiap satu."
@@ -530,6 +546,10 @@ msgstr "Sejenis Sanbi kecil dan biasa yang hidup di jeti: bibir dan mata besar y
 #. data/fish.json: tarukapa.description
 msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
 msgstr "Penyu sentap di tempat penyeberangan. Gulung melawan cengkamannya, kemudian bawa ia merentas arus."
+
+#. data/itanema.json: gifts.rag_doll.about
+msgid "A soft doll in a little blue dress."
+msgstr "Anak patung lembut berbaju biru kecil."
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "Kandang: Egua pada harga biasa. Membela seekor berharga satu Pearl semalam."
@@ -1313,6 +1333,9 @@ msgstr "Gaya butang"
 msgid "Buttons"
 msgstr "Butang"
 
+msgid "Buy and send home"
+msgstr "Beli dan hantar ke rumah"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "Beli Fake Skin: %s"
@@ -1391,6 +1414,10 @@ msgstr "Kad"
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
 msgstr "Soreno ukiran"
+
+#. data/itanema.json: gifts.wooden_fish.name
+msgid "Carved wooden fish"
+msgstr "Ikan kayu berukir"
 
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "Hulur tali di mana-mana yang ada air dan daratkan seekor ikan."
@@ -2712,6 +2739,7 @@ msgid "Finders keepers"
 msgstr "Siapa jumpa, dia punya"
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr "Baik"
 
@@ -3215,8 +3243,15 @@ msgstr "Geyser Side Hostel"
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "Hadiah dan harta yang anda temui. Ketik satu untuk menambahnya ke jualan."
 
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr "Hadiah untuk Itanema, dihantar ke Sanbi dengan Winga. Hadiah sekali-sekala membuatnya gembira."
+
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "Hadiah daripada White Roundie dan tukaran dengan Cruro. Mana-mana pasar membelinya."
+
+#, c-format
+msgid "Gifts on the way by Winga: %d."
+msgstr "Hadiah dalam perjalanan dengan Winga: %d."
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -3455,6 +3490,10 @@ msgstr "Tukang Tawar"
 msgid "Hah’! Hoo’d’!"
 msgstr "Ha’! Ke’na’!"
 
+#. data/itanema.json: gifts.hair_ribbon.name
+msgid "Hair ribbon"
+msgstr "Reben rambut"
+
 msgid "Half"
 msgstr "Separuh"
 
@@ -3523,6 +3562,10 @@ msgstr "Sudah diserahkan. Dia ada permintaan baharu bulan depan."
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "Buatan Tangan"
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
+msgstr "Gembira"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -3838,6 +3881,10 @@ msgstr "Joran berat Pearl"
 #. data/gear.json: rod_heavy_sapphire.name
 msgid "Heavy sapphire rod"
 msgstr "Joran berat Sapphire"
+
+#, c-format
+msgid "Her last gift reached her %d days ago."
+msgstr "Hadiah terakhirnya sampai %d hari lalu."
 
 msgid "Here"
 msgstr "Di sini"
@@ -4155,6 +4202,10 @@ msgstr "Ia berbaring di rumpun seperti kayu balak bergigi. Nenek-nenek Freeish k
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "Ia tinggal di celah batu di bawah rumah api Forway. Sekali menggigit, tak dapat dicungkil."
 
+#. data/itanema.json: gifts.music_box.about
+msgid "It plays a little tune when opened."
+msgstr "Ia memainkan lagu kecil apabila dibuka."
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Ia menyanyi memanggil mangsa ke air. Tunggang alun lagunya, kemudian ikut rentaknya."
@@ -4207,8 +4258,23 @@ msgstr "Ia kini dalam misi kamu. Jejakinya dalam Jurnal."
 msgid "It's loosening"
 msgstr "Ia semakin longgar"
 
+msgid "Itanema"
+msgstr "Itanema"
+
 msgid "Itanema and the endings"
 msgstr "Itanema dan pengakhiran"
+
+msgid "Itanema is fine at home."
+msgstr "Itanema baik-baik saja di rumah."
+
+msgid "Itanema is happy at home."
+msgstr "Itanema gembira di rumah."
+
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr "Itanema sedih di rumah. Risau tentangnya membuat pertarungannya lebih sukar, dan dia cepat letih."
+
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr "Itanema sangat sedih di rumah. Risau tentangnya membuat pertarungannya jauh lebih sukar, dan dia cepat letih."
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4322,6 +4388,10 @@ msgstr "Letak jari di atas gelang yang bergerak. Rehatkan jari di bawah kotak: s
 #, c-format
 msgid "Kind: %s"
 msgstr "Jenis: %s"
+
+#. data/itanema.json: gifts.kite.name
+msgid "Kite"
+msgstr "Layang-layang"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
@@ -4536,6 +4606,10 @@ msgstr "Penjaga Tali"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Pautan disalin. Tampal dalam mesej atau hantaran."
 
+#. data/itanema.json: gifts.shell_necklace.about
+msgid "Little shells on a string."
+msgstr "Kerang kecil pada seutas tali."
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "Dimuatkan: %s. Tekan Kembali, kemudian Main."
@@ -4669,6 +4743,10 @@ msgstr "Buat setiap resipi."
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
 msgstr "Buat sesuatu daripada sampah yang naik bersama tali pancing: tali, dakwat, umpan, cincin. Setiap kali membuat sesuatu mengambil satu timehunk masa dan tenaganya, dan satu permainan mini menentukan hasilnya."
+
+#, c-format
+msgid "Makes her happier: +%d."
+msgstr "Membuatnya lebih gembira: +%d."
 
 msgid "< Map"
 msgstr "< Peta"
@@ -4961,6 +5039,10 @@ msgstr "Muzik"
 
 msgid "Music (loops)"
 msgstr "Muzik (berulang)"
+
+#. data/itanema.json: gifts.music_box.name
+msgid "Music box"
+msgstr "Kotak muzik"
 
 msgid "Music by screen"
 msgstr "Muzik mengikut skrin"
@@ -5585,6 +5667,10 @@ msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from
 msgstr "\"Berhutang dengan salah seorang yang lain? Biar aku selesaikan dengan dia. Dia ambil %d%% kurang daripada aku, dan kau berhutang dengan aku pula, dalam %d hari dari hari ini.\""
 
 #, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr "Hutang untuk sara hidupnya: %d Pearls, dibayar dahulu pada waktu pagi."
+
+#, c-format
 msgid "Owed to them all: %s."
 msgstr "Hutang kepada mereka semua: %s."
 
@@ -5768,6 +5854,14 @@ msgstr "Dipilih: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "Telur Winga Jeruk"
+
+#. data/itanema.json: gifts.picture_book.name
+msgid "Picture book"
+msgstr "Buku bergambar"
+
+#. data/itanema.json: gifts.picture_book.about
+msgid "Pictures of the kingdoms, for when she's older."
+msgstr "Gambar kerajaan-kerajaan, untuk bila dia sudah besar."
 
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Pin misi untuk menjejakinya: yang kamu jejaki muncul di peta dunia dan semasa memancing. Tiada apa di sini wajib, dan tiada apa yang tamat."
@@ -5972,6 +6066,10 @@ msgstr "Keluar permainan"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "Ja’ngan’meng’ge’le’par’, i’kan’!"
+
+#. data/itanema.json: gifts.rag_doll.name
+msgid "Rag doll"
+msgstr "Anak patung kain"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -6488,6 +6586,10 @@ msgstr "%s: tiada yang makan umpan"
 msgid "Sabala"
 msgstr "Sabala"
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr "Sedih"
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr "Siap Berpelana"
@@ -6779,6 +6881,11 @@ msgid "Send opens GitHub in your browser, with all of this filled in. Reports ar
 msgstr "Hantar membuka GitHub dalam pelayar anda, dengan semua ini sudah diisi. Laporan adalah awam, dan anda perlukan akaun GitHub untuk menghantarnya."
 
 #, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] "Dihantar dengan Winga: sampai kepadanya dalam %d hari."
+
+#, c-format
 msgid "Sent from here, the answer takes about %d day."
 msgid_plural "Sent from here, the answer takes about %d days."
 msgstr[0] "Dihantar dari sini, jawapannya ambil kira-kira %d hari."
@@ -6842,9 +6949,23 @@ msgstr "Jer’ung’nak’bo’la’me’re’ka’…"
 msgid "Sharp Senses"
 msgstr "Deria Tajam"
 
+msgid "She has it now."
+msgstr "Dia sudah memilikinya."
+
+msgid "She hasn't had a gift yet."
+msgstr "Dia belum menerima hadiah lagi."
+
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
+msgstr "Dia perlukan %d Pearls sehari, dan hadiah sekali-sekala."
+
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "Dia mencatat nota dan membayar anda. +%d XP."
+
+#. data/itanema.json: gifts.shell_necklace.name
+msgid "Shell necklace"
+msgstr "Rantai kerang"
 
 #, c-format
 msgid "Shiny %s"
@@ -7280,6 +7401,10 @@ msgstr "Pusing ikut jam"
 #. data/fight_modes.json: spinning_snag.name
 msgid "Spinning Snag"
 msgstr "Sangkut Berpusing"
+
+#. data/itanema.json: gifts.spinning_top.name
+msgid "Spinning top"
+msgstr "Gasing"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …ne’time’"
@@ -8193,6 +8318,9 @@ msgstr "Benda paling teruk di Lukewarm Lake, waktu malam. Kejutannya lebih laju,
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Tiada pasar di sini. Seekor Cruro menukar ikan dengan ikan lain atau harta, beberapa tawaran sehari."
 
+msgid "There's no toy store here. Every market has one."
+msgstr "Tiada kedai mainan di sini. Setiap pasar ada satu."
+
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "Mereka sudah berbincang. Semua hutang ah long kini satu, mana-mana ah long boleh menuntutnya, dan tiada lagi yang berurus niaga atau memberi pinjaman."
 
@@ -8405,6 +8533,9 @@ msgstr "Buang"
 msgid "Toward an achievement"
 msgstr "Ke arah pencapaian"
 
+msgid "Toy store"
+msgstr "Kedai mainan"
+
 msgid "Trace the knot"
 msgstr "Ikut simpulan"
 
@@ -8605,6 +8736,10 @@ msgstr "Digunakan sendiri olehnya dalam trip apabila salji turun: salji tidak me
 
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
 msgstr "Digunakan sendiri olehnya dalam trip, setiap kali tiada umpan pada mata kail: 3 gigitan seterusnya datang lebih cepat."
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
+msgstr "Sangat sedih"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

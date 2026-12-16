@@ -92,6 +92,10 @@ msgstr "沸腾的湖"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "有人掉进水里的一只靴子。渔夫都把它扔掉。"
 
+#. data/itanema.json: gifts.hair_ribbon.about
+msgid "A bright ribbon for her bangs."
+msgstr "给她刘海用的鲜艳缎带。"
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "一种酥脆、多油的小吃，带点开心果和肉桂味：桑比版的甘杜小吃。"
@@ -136,6 +140,10 @@ msgstr "拳头大小的扎实蛋糕，起源于有人被齿轮夹掉了一根手
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "一根溺死的哈什 Winga 的羽毛，挂在了钓线上。任何大使馆都收它当哈什赏金的证明。"
+
+#. data/itanema.json: gifts.wooden_fish.about
+msgid "A fish toy like the one she sleeps with."
+msgstr "像她睡觉时抱着的那条鱼一样的玩具。"
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -400,6 +408,14 @@ msgstr "路上星空下的一夜。"
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "不太甜的面包蛋糕，有两个拳头那么大。"
 
+#. data/itanema.json: gifts.spinning_top.about
+msgid "A painted top that hums as it spins."
+msgstr "一只转起来会嗡嗡响的彩绘陀螺。"
+
+#. data/itanema.json: gifts.kite.about
+msgid "A paper kite with a long tail."
+msgstr "一只拖着长尾巴的纸风筝。"
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "一块哈什生物的残片算作证明：每块 %s。"
@@ -530,6 +546,10 @@ msgstr "桑比的一个小而普通的分支，住在码头边：一样的大嘴
 #. data/fish.json: tarukapa.description
 msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
 msgstr "渡口的鳄龟。顶住它的抓握收线，再把它带过激流。"
+
+#. data/itanema.json: gifts.rag_doll.about
+msgid "A soft doll in a little blue dress."
+msgstr "一个穿着蓝色小裙子的软娃娃。"
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "马厩：埃瓜按平常价格卖。养一匹每晚要一个珀尔。"
@@ -1313,6 +1333,9 @@ msgstr "按键样式"
 msgid "Buttons"
 msgstr "按钮"
 
+msgid "Buy and send home"
+msgstr "买下并寄回家"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "买费克斯金：%s"
@@ -1391,6 +1414,10 @@ msgstr "卡片"
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
 msgstr "木雕索雷诺"
+
+#. data/itanema.json: gifts.wooden_fish.name
+msgid "Carved wooden fish"
+msgstr "木雕小鱼"
 
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "在任何有水的地方抛竿，钓上一条鱼。"
@@ -2712,6 +2739,7 @@ msgid "Finders keepers"
 msgstr "谁捡到归谁"
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr "良好"
 
@@ -3215,8 +3243,15 @@ msgstr "盖泽赛德旅舍"
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "你找到的礼物和宝物。点一个，把它加进这次出售。"
 
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr "给伊塔内玛的礼物，由 Winga 寄回桑比。时不时送个礼物能让她开心。"
+
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "来自怀特朗迪的礼物，以及和克鲁罗交换来的东西。任何市场都收。"
+
+#, c-format
+msgid "Gifts on the way by Winga: %d."
+msgstr "Winga 正在送的礼物：%d。"
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -3455,6 +3490,10 @@ msgstr "砍价高手"
 msgid "Hah’! Hoo’d’!"
 msgstr "哈’！上’钩’了’！"
 
+#. data/itanema.json: gifts.hair_ribbon.name
+msgid "Hair ribbon"
+msgstr "发带"
+
 msgid "Half"
 msgstr "一半"
 
@@ -3523,6 +3562,10 @@ msgstr "已交出。下个月她会有新委托。"
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "手工制作"
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
+msgstr "开心"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -3838,6 +3881,10 @@ msgstr "重型珀尔竿"
 #. data/gear.json: rod_heavy_sapphire.name
 msgid "Heavy sapphire rod"
 msgstr "重型萨菲尔竿"
+
+#, c-format
+msgid "Her last gift reached her %d days ago."
+msgstr "她上次收到礼物是 %d 天前。"
 
 msgid "Here"
 msgstr "这里"
@@ -4155,6 +4202,10 @@ msgstr "它像一根长着牙的木头躺在芦苇里。弗里伊什的老奶奶
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "它住在福威灯塔下的岩石里。一旦咬住，就撬不下来。"
 
+#. data/itanema.json: gifts.music_box.about
+msgid "It plays a little tune when opened."
+msgstr "打开时会放一段小曲。"
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "它用歌声把猎物唤到水边。乘上它歌声的浪，再跟上它的节拍。"
@@ -4207,8 +4258,23 @@ msgstr "已加入你的任务。可在日志里追踪。"
 msgid "It's loosening"
 msgstr "松了"
 
+msgid "Itanema"
+msgstr "伊塔内玛"
+
 msgid "Itanema and the endings"
 msgstr "伊塔内玛与结局"
+
+msgid "Itanema is fine at home."
+msgstr "伊塔内玛在家里还好。"
+
+msgid "Itanema is happy at home."
+msgstr "伊塔内玛在家里很开心。"
+
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr "伊塔内玛在家里很难过。担心她让他的搏斗更难，也更容易累。"
+
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr "伊塔内玛在家里非常难过。担心她让他的搏斗难得多，也更容易累。"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4322,6 +4388,10 @@ msgstr "手指放在移动的圆环上。把手指放在框下面：触点算在
 #, c-format
 msgid "Kind: %s"
 msgstr "类型：%s"
+
+#. data/itanema.json: gifts.kite.name
+msgid "Kite"
+msgstr "风筝"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
@@ -4536,6 +4606,10 @@ msgstr "护线"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "链接已复制。粘贴到消息或帖子里。"
 
+#. data/itanema.json: gifts.shell_necklace.about
+msgid "Little shells on a string."
+msgstr "串在绳上的小贝壳。"
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "已读取：%s。按返回，然后点开始。"
@@ -4669,6 +4743,10 @@ msgstr "把每种配方都做一遍。"
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
 msgstr "用钓上来的垃圾做点东西：绳子、墨水、鱼饵、戒指。每次制作花一个泰姆汉克的时间和体力，由一个小游戏决定做得怎样。"
+
+#, c-format
+msgid "Makes her happier: +%d."
+msgstr "让她更开心：+%d。"
 
 msgid "< Map"
 msgstr "< 地图"
@@ -4961,6 +5039,10 @@ msgstr "音乐"
 
 msgid "Music (loops)"
 msgstr "音乐（循环）"
+
+#. data/itanema.json: gifts.music_box.name
+msgid "Music box"
+msgstr "音乐盒"
 
 msgid "Music by screen"
 msgstr "各画面的音乐"
@@ -5585,6 +5667,10 @@ msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from
 msgstr "“欠了别人的？我去跟他摆平。他从我这儿少拿 %d%%，你改欠我的，从今天起 %d 天内还。”"
 
 #, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr "欠她的生活费：%d 珀尔，早上先付。"
+
+#, c-format
 msgid "Owed to them all: %s."
 msgstr "欠他们所有人：%s。"
 
@@ -5768,6 +5854,14 @@ msgstr "已选：%s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "腌Winga蛋"
+
+#. data/itanema.json: gifts.picture_book.name
+msgid "Picture book"
+msgstr "图画书"
+
+#. data/itanema.json: gifts.picture_book.about
+msgid "Pictures of the kingdoms, for when she's older."
+msgstr "各王国的图画，等她长大一点再看。"
 
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "钉住一个任务来追踪：追踪的任务会显示在世界地图上和钓鱼时。这里没有必做的，也没有会过期的。"
@@ -5972,6 +6066,10 @@ msgstr "退出游戏"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "别’扭’了’，你’这’鱼’！"
+
+#. data/itanema.json: gifts.rag_doll.name
+msgid "Rag doll"
+msgstr "布娃娃"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -6488,6 +6586,10 @@ msgstr "%s：不咬钩"
 msgid "Sabala"
 msgstr "萨巴拉"
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr "难过"
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr "备好鞍了"
@@ -6779,6 +6881,11 @@ msgid "Send opens GitHub in your browser, with all of this filled in. Reports ar
 msgstr "“发送”会在浏览器中打开 GitHub，并填好这些内容。报告是公开的，发布需要 GitHub 账号。"
 
 #, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] "已由 Winga 寄出：%d 天后送到她手里。"
+
+#, c-format
 msgid "Sent from here, the answer takes about %d day."
 msgid_plural "Sent from here, the answer takes about %d days."
 msgstr[0] "从这里寄出，大约 %d 天才有回音。"
@@ -6842,9 +6949,23 @@ msgstr "鲨’鱼’要’他’们’的’球’…"
 msgid "Sharp Senses"
 msgstr "敏锐的感觉"
 
+msgid "She has it now."
+msgstr "她现在收到了。"
+
+msgid "She hasn't had a gift yet."
+msgstr "她还没收到过礼物。"
+
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
+msgstr "她每天需要 %d 珀尔，还要时不时有份礼物。"
+
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "她记下笔记，付钱给你。+%d 经验。"
+
+#. data/itanema.json: gifts.shell_necklace.name
+msgid "Shell necklace"
+msgstr "贝壳项链"
 
 #, c-format
 msgid "Shiny %s"
@@ -7280,6 +7401,10 @@ msgstr "顺时针转"
 #. data/fight_modes.json: spinning_snag.name
 msgid "Spinning Snag"
 msgstr "旋转挂钩"
+
+#. data/itanema.json: gifts.spinning_top.name
+msgid "Spinning top"
+msgstr "陀螺"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …ne’time’"
@@ -8193,6 +8318,9 @@ msgstr "夜里卢克沃姆湖最可怕的东西。它的电击来得更快，而
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "这里没有市场。克鲁罗会用鱼换别的鱼或宝物，每天几笔交易。"
 
+msgid "There's no toy store here. Every market has one."
+msgstr "这里没有玩具店。每个市场都有一家。"
+
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "他们谈过了。欠放贷人的债现在合成一笔，哪个放贷人都能收，也没人再谈交易或放贷了。"
 
@@ -8405,6 +8533,9 @@ msgstr "扔掉"
 msgid "Toward an achievement"
 msgstr "朝着一个成就"
 
+msgid "Toy store"
+msgstr "玩具店"
+
 msgid "Trace the knot"
 msgstr "描出绳结"
 
@@ -8605,6 +8736,10 @@ msgstr "下雪的钓鱼途中他会自己用：在那次钓鱼结束前，下雪
 
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
 msgstr "钓鱼途中钩上没鱼饵时他会自己用：接下来 3 次咬钩会来得更快。"
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
+msgstr "非常难过"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

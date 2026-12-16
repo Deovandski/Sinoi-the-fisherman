@@ -100,7 +100,8 @@ func _test_stranger() -> void:
 		if Bank.repaid(save) > 0:
 			kept += 1
 			_check(Bank.repaid(save) == lent * 3, "kept: three times over")
-			_check(Bank.collect_repaid(save) == lent * 3 and int(save.pearls) == 100 - lent + lent * 3, "collected at an embassy")
+			var before := int(save.pearls)   # less the nights' keep for Itanema (#839)
+			_check(Bank.collect_repaid(save) == lent * 3 and int(save.pearls) == before + lent * 3, "collected at an embassy")
 		else:
 			broken += 1
 			_check(Bank.take_broken(save) == [lent] and Bank.take_broken(save).is_empty(), "never returned: told once")

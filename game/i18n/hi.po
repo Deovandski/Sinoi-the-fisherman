@@ -92,6 +92,10 @@ msgstr "उबलती झील"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "किसी का पानी में गिरा बूट। मछुआरे उसे फेंक देते हैं।"
 
+#. data/itanema.json: gifts.hair_ribbon.about
+msgid "A bright ribbon for her bangs."
+msgstr "उसकी लटों के लिए एक चमकीला रिबन।"
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "भुरभुरा, चर्बी वाला नाश्ता, पिस्ता और दालचीनी की हल्की खुशबू के साथ: गैंड्यू वाले का सनबी रूप।"
@@ -136,6 +140,10 @@ msgstr "मुट्ठी जितना घना केक, जो किस
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "डूबे हुए हैश विंगा का एक पंख, डोरी में फँसा। कोई भी दूतावास इसे हैश इनाम के सबूत के तौर पर लेता है।"
+
+#. data/itanema.json: gifts.wooden_fish.about
+msgid "A fish toy like the one she sleeps with."
+msgstr "मछली का एक खिलौना, उसी जैसा जिसके साथ वह सोती है।"
 
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
@@ -401,6 +409,14 @@ msgstr "तारों के नीचे रास्ते पर एक र
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "ज़्यादा मीठा नहीं, दो मुट्ठी जितना ब्रेड केक।"
 
+#. data/itanema.json: gifts.spinning_top.about
+msgid "A painted top that hums as it spins."
+msgstr "रंगा हुआ लट्टू जो घूमते हुए गुनगुनाता है।"
+
+#. data/itanema.json: gifts.kite.about
+msgid "A paper kite with a long tail."
+msgstr "लंबी पूँछ वाली एक काग़ज़ की पतंग।"
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "हैश जीव का एक टुकड़ा सबूत गिना जाता है: हर एक %s।"
@@ -532,6 +548,10 @@ msgstr "घाटों पर रहने वाली सनबी की ए
 #. data/fish.json: tarukapa.description
 msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
 msgstr "घाटों का स्नैपिंग कछुआ। उसकी पकड़ के ख़िलाफ़ खींचो, फिर उसे धारा के पार ले जाओ।"
+
+#. data/itanema.json: gifts.rag_doll.about
+msgid "A soft doll in a little blue dress."
+msgstr "छोटी नीली फ़्रॉक में एक मुलायम गुड़िया।"
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "अस्तबल: एगुआ सामान्य दाम पर। एक रखने का ख़र्च हर रात एक पर्ल।"
@@ -1318,6 +1338,9 @@ msgstr "बटनों की शैली"
 msgid "Buttons"
 msgstr "बटन"
 
+msgid "Buy and send home"
+msgstr "ख़रीदो और घर भेजो"
+
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "फ़ेक स्किन ख़रीदें: %s"
@@ -1396,6 +1419,10 @@ msgstr "कार्ड"
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
 msgstr "नक्काशीदार सोरेनो"
+
+#. data/itanema.json: gifts.wooden_fish.name
+msgid "Carved wooden fish"
+msgstr "नक्काशीदार लकड़ी की मछली"
 
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "जहाँ भी पानी हो, डोर डालो और एक मछली पकड़ो।"
@@ -2747,6 +2774,7 @@ msgid "Finders keepers"
 msgstr "जिसे मिले, उसका"
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr "अच्छी"
 
@@ -3250,8 +3278,15 @@ msgstr "गाइज़र साइड हॉस्टल"
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "आपको मिले तोहफ़े और ख़ज़ाने। बिक्री में जोड़ने के लिए किसी को छुएँ।"
 
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr "इटानेमा के लिए तोहफ़े, विंगा से सनबी भेजे जाते हैं। कभी-कभी का तोहफ़ा उसे ख़ुश रखता है।"
+
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "व्हाइट राउंडीज़ के तोहफ़े और क्रूरो से अदला-बदली की चीज़ें। कोई भी बाज़ार इन्हें ख़रीदता है।"
+
+#, c-format
+msgid "Gifts on the way by Winga: %d."
+msgstr "विंगा से रास्ते में तोहफ़े: %d।"
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -3492,6 +3527,10 @@ msgstr "मोलभाव करने वाला"
 msgid "Hah’! Hoo’d’!"
 msgstr "हा’! फँस’गई’!"
 
+#. data/itanema.json: gifts.hair_ribbon.name
+msgid "Hair ribbon"
+msgstr "बालों का रिबन"
+
 msgid "Half"
 msgstr "आधा"
 
@@ -3562,6 +3601,10 @@ msgstr "सौंप दिया। अगले महीने उसके �
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "हाथ से बना"
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
+msgstr "ख़ुश"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -3881,6 +3924,10 @@ msgstr "भारी पर्ल बंसी"
 msgid "Heavy sapphire rod"
 msgstr "भारी सफ़ायर बंसी"
 
+#, c-format
+msgid "Her last gift reached her %d days ago."
+msgstr "उसका पिछला तोहफ़ा %d दिन पहले पहुँचा।"
+
 msgid "Here"
 msgstr "यहाँ"
 
@@ -4197,6 +4244,10 @@ msgstr "वह सरकंडों में दाँतों वाले �
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "वह फ़ॉरवे के प्रकाशस्तंभ के नीचे चट्टानों में रहती है। एक बार काट ले तो छुड़ाई नहीं जाती।"
 
+#. data/itanema.json: gifts.music_box.about
+msgid "It plays a little tune when opened."
+msgstr "खोलने पर एक छोटी धुन बजाता है।"
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "वह गाकर शिकार को पानी तक बुलाती है। उसके गीत की लहर पर सवार हो, फिर उसकी ताल निभाओ।"
@@ -4250,8 +4301,23 @@ msgstr "यह अब तुम्हारी खोजों में है�
 msgid "It's loosening"
 msgstr "ढीली हो रही है"
 
+msgid "Itanema"
+msgstr "इटानेमा"
+
 msgid "Itanema and the endings"
 msgstr "इटानेमा और अंत"
+
+msgid "Itanema is fine at home."
+msgstr "इटानेमा घर पर ठीक है।"
+
+msgid "Itanema is happy at home."
+msgstr "इटानेमा घर पर ख़ुश है।"
+
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr "इटानेमा घर पर उदास है। उसकी चिंता से उसकी लड़ाइयाँ मुश्किल होती हैं, और वह जल्दी थकता है।"
+
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr "इटानेमा घर पर बहुत उदास है। उसकी चिंता से उसकी लड़ाइयाँ बहुत मुश्किल होती हैं, और वह जल्दी थकता है।"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4365,6 +4431,10 @@ msgstr "चलते छल्ले पर उंगली टिकाए र�
 #, c-format
 msgid "Kind: %s"
 msgstr "प्रकार: %s"
+
+#. data/itanema.json: gifts.kite.name
+msgid "Kite"
+msgstr "पतंग"
 
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
@@ -4579,6 +4649,10 @@ msgstr "डोरी की रखवाली"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "लिंक कॉपी हुआ। इसे किसी संदेश या पोस्ट में पेस्ट करें।"
 
+#. data/itanema.json: gifts.shell_necklace.about
+msgid "Little shells on a string."
+msgstr "धागे में पिरोई छोटी सीपियाँ।"
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "लोड हुआ: %s। वापस दबाएँ, फिर खेलें।"
@@ -4713,6 +4787,10 @@ msgstr "हर नुस्खा बनाएँ।"
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
 msgstr "डोर के साथ ऊपर आए कबाड़ से कुछ बनाओ: रस्सी, स्याही, चारा, अंगूठी। हर बार बनाने में उसके समय और ऊर्जा का एक टाइमहंक लगता है, और एक छोटा खेल तय करता है कि कैसा बनेगा।"
+
+#, c-format
+msgid "Makes her happier: +%d."
+msgstr "उसे और ख़ुश करता है: +%d।"
 
 msgid "< Map"
 msgstr "< नक्शा"
@@ -5005,6 +5083,10 @@ msgstr "संगीत"
 
 msgid "Music (loops)"
 msgstr "संगीत (दोहराव)"
+
+#. data/itanema.json: gifts.music_box.name
+msgid "Music box"
+msgstr "संगीत बक्सा"
 
 msgid "Music by screen"
 msgstr "स्क्रीन के हिसाब से संगीत"
@@ -5631,6 +5713,10 @@ msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from
 msgstr "\"किसी और का कर्ज़दार है? मैं उससे निपट लूँगा। वह मुझसे %d%% कम लेगा, और तू बदले में मेरा कर्ज़दार होगा, आज से %d दिन में।\""
 
 #, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr "उसके ख़र्च का बकाया: %d पर्ल, सुबह सबसे पहले चुकाया जाता है।"
+
+#, c-format
 msgid "Owed to them all: %s."
 msgstr "उन सबका बकाया: %s।"
 
@@ -5815,6 +5901,14 @@ msgstr "चुना: %s"
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
 msgstr "विंगा अंडों का अचार"
+
+#. data/itanema.json: gifts.picture_book.name
+msgid "Picture book"
+msgstr "चित्रों वाली किताब"
+
+#. data/itanema.json: gifts.picture_book.about
+msgid "Pictures of the kingdoms, for when she's older."
+msgstr "राज्यों की तस्वीरें, उसके बड़े होने के लिए।"
 
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "खोज ट्रैक करने के लिए उसे पिन करो: जिन्हें तुम ट्रैक करते हो वे विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
@@ -6019,6 +6113,10 @@ msgstr "गेम से बाहर निकलें"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "हिल’ना’बंद’कर’, म’छली’!"
+
+#. data/itanema.json: gifts.rag_doll.name
+msgid "Rag doll"
+msgstr "कपड़े की गुड़िया"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -6535,6 +6633,10 @@ msgstr "%s: बिल्कुल नहीं पकड़तीं"
 msgid "Sabala"
 msgstr "साबाला"
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr "उदास"
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr "ज़ीन कसी"
@@ -6829,6 +6931,12 @@ msgid "Send opens GitHub in your browser, with all of this filled in. Reports ar
 msgstr "भेजें दबाने पर ब्राउज़र में GitHub खुलता है, यह सब भरा हुआ। रिपोर्ट सार्वजनिक होती हैं, और भेजने के लिए GitHub खाता चाहिए।"
 
 #, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] "विंगा से भेजा: %d दिन में उस तक पहुँचेगा।"
+msgstr[1] "विंगा से भेजा: %d दिनों में उस तक पहुँचेगा।"
+
+#, c-format
 msgid "Sent from here, the answer takes about %d day."
 msgid_plural "Sent from here, the answer takes about %d days."
 msgstr[0] "यहाँ से भेजने पर जवाब आने में लगभग %d दिन लगेगा।"
@@ -6893,9 +7001,23 @@ msgstr "शार्क’अपनी’गेंदें’माँगें
 msgid "Sharp Senses"
 msgstr "तेज़ इंद्रियाँ"
 
+msgid "She has it now."
+msgstr "अब उसके पास है।"
+
+msgid "She hasn't had a gift yet."
+msgstr "उसे अभी तक कोई तोहफ़ा नहीं मिला।"
+
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
+msgstr "उसे रोज़ %d पर्ल और कभी-कभी एक तोहफ़ा चाहिए।"
+
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "वह नोट्स लेती है और तुम्हें पैसे देती है। +%d XP।"
+
+#. data/itanema.json: gifts.shell_necklace.name
+msgid "Shell necklace"
+msgstr "सीपियों का हार"
 
 #, c-format
 msgid "Shiny %s"
@@ -7334,6 +7456,10 @@ msgstr "घड़ी की दिशा में घुमाएँ"
 #. data/fight_modes.json: spinning_snag.name
 msgid "Spinning Snag"
 msgstr "घूमता काँटा"
+
+#. data/itanema.json: gifts.spinning_top.name
+msgid "Spinning top"
+msgstr "लट्टू"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: (spits) Next time. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*spits* …ne’time’"
@@ -8248,6 +8374,9 @@ msgstr "रात में ल्यूकवॉर्म झील की स�
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "यहाँ बाज़ार नहीं है। एक क्रूरो मछली के बदले दूसरी मछली या ख़ज़ाना देता है, दिन में कुछ सौदे।"
 
+msgid "There's no toy store here. Every market has one."
+msgstr "यहाँ खिलौनों की दुकान नहीं है। हर बाज़ार में एक होती है।"
+
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "उन्होंने आपस में बात कर ली है। सूदखोरों का सारा कर्ज़ अब एक है, हर सूदखोर उसे वसूलता है, और अब कोई सौदा या कर्ज़ नहीं देता।"
 
@@ -8460,6 +8589,9 @@ msgstr "फेंक दो"
 msgid "Toward an achievement"
 msgstr "एक उपलब्धि की ओर"
 
+msgid "Toy store"
+msgstr "खिलौनों की दुकान"
+
 msgid "Trace the knot"
 msgstr "गाँठ पर चलें"
 
@@ -8660,6 +8792,10 @@ msgstr "बर्फ़ गिरने पर यात्रा में व�
 
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
 msgstr "यात्रा में जब भी काँटे पर चारा न हो, वह अपने आप इस्तेमाल करता है: अगली 3 बार मछली जल्दी काटेगी।"
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
+msgstr "बहुत उदास"
 
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."

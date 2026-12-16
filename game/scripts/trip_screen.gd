@@ -239,6 +239,9 @@ func _add_chips() -> void:
 	# Days without Steen make every fight harder (issue #435).
 	if Steen.difficulty(_save) > 0.0:
 		box.add_child(FishChips.new(HudIcons.icon("steen"), {"fight": 1}, _save, Steen.stage_name(_save), Steen.stage_about(_save)))
+	# Itanema sad at home makes them harder too (issue #839).
+	if ItanemaCare.difficulty(_save) > 0.0:
+		box.add_child(FishChips.new(HudIcons.icon("heart"), {"fight": 1}, _save, tr(str(ItanemaCare.mood(_save).name)), ItanemaCare.about(_save)))
 	# A tap opens the fish's pop-up (issue #290), with no Journal button:
 	# leaving would end the trip.
 	for chips in box.get_children():
@@ -750,7 +753,7 @@ func _bite(hooked := false, quick := false) -> void:
 		Sound.music_for("big_fight", _night)
 	# A better rod makes every fight easier; a reel gives a head start.
 	# Rakuja gel on the reel (a craft, issue #351): snow adds nothing.
-	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Crafting.weather_difficulty(_save, weather) + Steen.difficulty(_save) + Awake.difficulty(_save) - float(fx.ease)
+	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Crafting.weather_difficulty(_save, weather) + Steen.difficulty(_save) + ItanemaCare.difficulty(_save) + Awake.difficulty(_save) - float(fx.ease)
 	_fight.shake = Steen.shake(_save)   # shaky hands while he craves (issue #435)
 	if bool(fish.get("junk", false)):   # junk is easy whatever the night or the weather
 		_fight.difficulty_bonus = 0.0
