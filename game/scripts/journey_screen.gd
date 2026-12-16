@@ -318,7 +318,7 @@ func _reach_stop() -> void:
 	_since_line += 1
 	# Each circle takes half a bar (#783; Deovandski: "spend half/bar energy
 	# with every travel circle"); the night's bed gives it back.
-	TimeKeeper.spend(_save, Travel.energy_per_circle() * Awake.drain(_save))   # faster when he's tired (#814)
+	TimeKeeper.spend(_save, Travel.energy_per_circle() * Awake.drain(_save) * ItanemaCare.drain(_save))   # faster when he's tired (#814)
 	_energy.show_for(_save)
 	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
@@ -837,8 +837,9 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		escape.shake = Steen.shake(_save)   # shaky hands while he craves (issue #435)
 		# Days without Steen make the road's games harder too (issue #435).
 		var level := -1.0
-		if Steen.difficulty(_save) + Awake.difficulty(_save) > 0.0:
-			level = clampf(float(LandGames.rules(str(choice.play)).difficulty) + Steen.difficulty(_save) + Awake.difficulty(_save), 0.0, 1.0)
+		var extra := Steen.difficulty(_save) + Awake.difficulty(_save) + ItanemaCare.difficulty(_save)
+		if extra > 0.0:
+			level = clampf(float(LandGames.rules(str(choice.play)).difficulty) + extra, 0.0, 1.0)
 		escape.start(str(choice.play), tr(str(e.title)), level, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save))
 		escape.finished.connect(func(won: bool):
 			escape.queue_free()

@@ -422,6 +422,18 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				meal.call("_build")
 				await _popup(code, "play_map › Waterfall's restaurant", meal)
 				await _popup(code, "play_map › Freeish's restaurant", RestaurantPanel.open(screen, "Freeish"))
+				# Itanema's panel and Forway's toy store (issue #839), sad, owed,
+				# a gift on its way and the note after sending one.
+				var keep_her: Variant = (ItanemaCare.state(save) as Dictionary).duplicate(true)
+				ItanemaCare.state(save).happy = 10
+				ItanemaCare.state(save).owed = 6
+				ItanemaCare.state(save).mail = [{"gift": "doll_forway", "arrives": int(save.play.day) + 3}]
+				var her := ItanemaPanel.open(screen, "Forway")
+				await _frames()
+				her.set("_note", TranslationServer.translate("Sent by Winga: it reaches her in %d day.").replace("%d", "3"))
+				her.call("_build")
+				await _popup(code, "play_map › Itanema and Forway's toy store", her)
+				save.play.itanema = keep_her
 				save.pearls = keep_pearls
 				save.play.backpack = keep_pack
 			# Forway's scientist (issue #721): this month's requests, one ready to hand over.

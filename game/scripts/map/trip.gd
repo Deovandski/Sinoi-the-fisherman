@@ -48,7 +48,7 @@ static func night_pearls() -> float:
 
 ## A new game's play section. The backpack starts with the starter rod in it (issue #45).
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "made_it": 0, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": [], "journey": {}, "egua": {}, "hearts": {}, "offer": {}, "offer_rolled": "", "tab_colors": [], "steen": Steen.new_habit(), "zones": {}, "clock": TimeKeeper.start(), "bar_used": 0.0, "science": {}, "quests": {"list": [], "next": 1}, "woke": TimeKeeper.DAY, "level": ""}
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "made_it": 0, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": [], "journey": {}, "egua": {}, "hearts": {}, "offer": {}, "offer_rolled": "", "tab_colors": [], "steen": Steen.new_habit(), "zones": {}, "clock": TimeKeeper.start(), "bar_used": 0.0, "science": {}, "quests": {"list": [], "next": 1}, "woke": TimeKeeper.DAY, "level": "", "itanema": ItanemaCare.new_state()}
 
 
 ## Starting again from zero after the game is over: the purse, the day, the
@@ -243,7 +243,7 @@ static func start(save: Dictionary, place: String, fishing: Dictionary) -> Dicti
 ## twice, issue #708).
 static func energy_rate(save: Dictionary) -> float:
 	# The spot's own (Endlessboil's heat), times how tired he is (#814).
-	return float(save.get("play", {}).get("trip", {}).get("energy_rate", 1.0)) * Awake.drain(save)
+	return float(save.get("play", {}).get("trip", {}).get("energy_rate", 1.0)) * Awake.drain(save) * ItanemaCare.drain(save)
 
 
 static func active(save: Dictionary) -> bool:
@@ -290,6 +290,8 @@ static func dawn(save: Dictionary) -> String:
 	Bank.overnight(save)
 	# His morning Steen, by himself if he has some (issue #435).
 	Steen.morning(save)
+	# Itanema at home: her pearls, the day's drop, gifts landing (issue #839).
+	ItanemaCare.morning(save)
 	Achievements.highest(save, "day", int(play.day))
 	if outcome == "lost":
 		play.game_over = true

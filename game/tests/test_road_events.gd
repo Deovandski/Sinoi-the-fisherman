@@ -233,7 +233,7 @@ func _test_nights() -> void:
 	save.play.energy = 0
 	var pearls := int(save.pearls)
 	RoadNights.sleep(save, "merchants", 0)
-	_check(int(save.pearls) == pearls and str(save.play.buff) == "amethyst" and int(save.play.energy) >= Skills.max_energy(save), "the merchants' campfire is free and as good as an amethyst inn")
+	_check(int(save.pearls) == pearls - int(ItanemaCare.config().daily_pearls) and str(save.play.buff) == "amethyst" and int(save.play.energy) >= Skills.max_energy(save), "the merchants' campfire is free (the night pays only Itanema's keep, #839) and as good as an amethyst inn")
 	save.pearls = 0
 	_check(RoadNights.sleep(save, "amethyst", RoadNights.price("amethyst")) == "poor", "a road inn needs paying for")
 

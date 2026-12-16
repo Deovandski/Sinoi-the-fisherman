@@ -367,6 +367,10 @@ msgstr ""
 msgid "A missed bite drains %d%% of his battery."
 msgstr ""
 
+#. data/itanema.json: gifts.doll_forway.about
+msgid "A mix of every kingdom's clothes."
+msgstr ""
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr ""
@@ -744,6 +748,34 @@ msgstr ""
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr ""
 
+#. data/itanema.json: gifts.carved_hotasol.about
+msgid "A wooden Hotasol from Freeish Bay."
+msgstr ""
+
+#. data/itanema.json: gifts.carved_karkoi.about
+msgid "A wooden Karkoi, like the ones around the ferry."
+msgstr ""
+
+#. data/itanema.json: gifts.carved_kasabodi.about
+msgid "A wooden Kasabodi from Ganyrami Bay."
+msgstr ""
+
+#. data/itanema.json: gifts.carved_rakili.about
+msgid "A wooden Rakili from the Midridge Ponds."
+msgstr ""
+
+#. data/itanema.json: gifts.carved_sanbi.about
+msgid "A wooden Sanbi, painted like the ones off the docks."
+msgstr ""
+
+#. data/itanema.json: gifts.carved_trutawa.about
+msgid "A wooden Trutawa from the Tolerideme Sea."
+msgstr ""
+
+#. data/itanema.json: gifts.carved_zanfuku.about
+msgid "A wooden Zanfuku from the Blood Lakes."
+msgstr ""
+
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
 msgstr ""
@@ -1052,6 +1084,7 @@ msgstr ""
 #: scripts/scenery_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
+#: scripts/ui/itanema_panel.gd
 #: scripts/ui/market_menu.gd
 #: scripts/ui/quests_list.gd
 #: scripts/ui/restaurant_panel.gd
@@ -1331,6 +1364,10 @@ msgstr ""
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr ""
 
+#. data/itanema.json: gifts.doll_blood.name
+msgid "Blood rag doll"
+msgstr ""
+
 #. data/spots.json: blood_river.name
 msgid "Blood riverbank"
 msgstr ""
@@ -1507,6 +1544,10 @@ msgstr ""
 msgid "Buttons"
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
+msgid "Buy and send home"
+msgstr ""
+
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
@@ -1603,8 +1644,36 @@ msgstr ""
 msgid "Cards"
 msgstr ""
 
+#. data/itanema.json: gifts.carved_hotasol.name
+msgid "Carved Hotasol"
+msgstr ""
+
+#. data/itanema.json: gifts.carved_karkoi.name
+msgid "Carved Karkoi"
+msgstr ""
+
+#. data/itanema.json: gifts.carved_kasabodi.name
+msgid "Carved Kasabodi"
+msgstr ""
+
+#. data/itanema.json: gifts.carved_rakili.name
+msgid "Carved Rakili"
+msgstr ""
+
+#. data/itanema.json: gifts.carved_sanbi.name
+msgid "Carved Sanbi"
+msgstr ""
+
 #. data/styles.json: duck_float.name (a look sold at a style shop)
 msgid "Carved Soreno"
+msgstr ""
+
+#. data/itanema.json: gifts.carved_trutawa.name
+msgid "Carved Trutawa"
+msgstr ""
+
+#. data/itanema.json: gifts.carved_zanfuku.name
+msgid "Carved Zanfuku"
 msgstr ""
 
 #: scripts/map/quests.gd
@@ -1925,6 +1994,10 @@ msgstr ""
 msgid "Collection"
 msgstr ""
 
+#. data/itanema.json: gifts.doll_tolerideme.about
+msgid "Colorful layers and a little hat."
+msgstr ""
+
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Colour %d"
@@ -1985,6 +2058,7 @@ msgstr ""
 msgid "Cork float"
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
 #: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "Costs %s"
@@ -3195,6 +3269,7 @@ msgid "Finders keepers"
 msgstr ""
 
 #. data/fish.json: rewards.quality_names
+#. data/itanema.json: moods.fine
 msgid "Fine"
 msgstr ""
 
@@ -3493,6 +3568,10 @@ msgstr ""
 msgid "Forway pays for the Hash fish on today's list."
 msgstr ""
 
+#. data/itanema.json: gifts.doll_forway.name
+msgid "Forway rag doll"
+msgstr ""
+
 #: scripts/market_screen.gd
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -3602,6 +3681,10 @@ msgstr ""
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
+msgstr ""
+
+#. data/itanema.json: gifts.doll_freeish.name
+msgid "Freeish rag doll"
 msgstr ""
 
 #. data/spots.json: freeish_river.name
@@ -3716,6 +3799,10 @@ msgstr ""
 msgid "Gandew Desert"
 msgstr ""
 
+#. data/itanema.json: gifts.doll_gandew.name
+msgid "Gandew rag doll"
+msgstr ""
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Gannday"
 msgstr ""
@@ -3747,6 +3834,10 @@ msgstr ""
 msgid "Ganyrami pier"
 msgstr ""
 
+#. data/itanema.json: gifts.doll_ganyrami.name
+msgid "Ganyrami rag doll"
+msgstr ""
+
 #: scripts/ui/settings_panel.gd
 msgid "Generous timing"
 msgstr ""
@@ -3775,8 +3866,17 @@ msgstr ""
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr ""
 
+#: scripts/ui/market_menu.gd
+msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
+msgstr ""
+
 #: scripts/sinoi_screen.gd
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+#, c-format
+msgid "Gifts on the way by Winga: %d."
 msgstr ""
 
 #. data/gear.json: tackle_gilded_hook.name
@@ -4124,6 +4224,10 @@ msgstr ""
 
 #. data/achievements.json: handmade.name
 msgid "Handmade"
+msgstr ""
+
+#. data/itanema.json: moods.happy
+msgid "Happy"
 msgstr ""
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
@@ -4476,6 +4580,11 @@ msgstr ""
 msgid "Heavy sapphire rod"
 msgstr ""
 
+#: scripts/map/itanema_care.gd
+#, c-format
+msgid "Her last gift reached her %d days ago."
+msgstr ""
+
 #: scripts/journal_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Here"
@@ -4723,6 +4832,14 @@ msgstr ""
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr ""
 
+#. data/itanema.json: gifts.doll_gandew.about
+msgid "In a heavy overdress that shines in the sun."
+msgstr ""
+
+#. data/itanema.json: gifts.doll_sanbi.about
+msgid "In fish leather and a sailor bandana."
+msgstr ""
+
 #: scripts/play_map.gd
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
@@ -4730,6 +4847,14 @@ msgstr ""
 
 #. data/water_map.json: S1.where
 msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
+msgstr ""
+
+#. data/itanema.json: gifts.doll_blood.about
+msgid "In hunting clothes for warm weather."
+msgstr ""
+
+#. data/itanema.json: gifts.doll_sundeath.about
+msgid "In Sundeath's Egyptian-themed clothes."
 msgstr ""
 
 #: scripts/ui/scientist_panel.gd
@@ -4750,6 +4875,10 @@ msgstr ""
 
 #: scripts/style_shop_screen.gd
 msgid "In use"
+msgstr ""
+
+#. data/itanema.json: gifts.doll_freeish.about
+msgid "In white, with colored embroidery."
 msgstr ""
 
 #: scripts/fight/modes/cast_length.gd
@@ -4917,8 +5046,30 @@ msgstr ""
 msgid "It's loosening"
 msgstr ""
 
+#: scripts/play_map.gd
+#: scripts/ui/itanema_handheld.gd
+#: scripts/ui/itanema_panel.gd
+msgid "Itanema"
+msgstr ""
+
 #: scripts/sounds_screen.gd
 msgid "Itanema and the endings"
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "Itanema is fine at home."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "Itanema is happy at home."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "Itanema is sad at home. Worrying about her makes his fights harder, and he tires faster."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr ""
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
@@ -5283,6 +5434,10 @@ msgstr ""
 msgid "Light sapphire rod"
 msgstr ""
 
+#. data/itanema.json: gifts.doll_ganyrami.about
+msgid "Light, simple clothes for the muggy forest."
+msgstr ""
+
 #: scripts/road_test.gd
 #, c-format
 msgid "Likelier in: %s"
@@ -5454,6 +5609,11 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
+msgstr ""
+
+#: scripts/ui/itanema_panel.gd
+#, c-format
+msgid "Makes her happier: +%d."
 msgstr ""
 
 #: scripts/barter_screen.gd
@@ -6565,6 +6725,11 @@ msgstr ""
 msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
 msgstr ""
 
+#: scripts/map/itanema_care.gd
+#, c-format
+msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr ""
+
 #: scripts/play_map.gd
 #, c-format
 msgid "Owed to them all: %s."
@@ -6964,6 +7129,7 @@ msgstr ""
 msgid "Purplebread with Sandworm"
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
 #: scripts/ui/restaurant_panel.gd
 #: scripts/ui/scientist_panel.gd
 #, c-format
@@ -7636,6 +7802,10 @@ msgstr ""
 msgid "Sabala"
 msgstr ""
 
+#. data/itanema.json: moods.sad
+msgid "Sad"
+msgstr ""
+
 #. data/achievements.json: saddled_up.name
 msgid "Saddled Up"
 msgstr ""
@@ -7690,6 +7860,10 @@ msgstr ""
 msgid "Sanbi Bluish"
 msgstr ""
 
+#. data/itanema.json: gifts.doll_tastyleaf.about
+msgid "Sanbi clothes, made of Croro leather."
+msgstr ""
+
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
 msgstr ""
@@ -7714,6 +7888,10 @@ msgstr ""
 
 #. data/fish.json: sabala.region
 msgid "Sanbi Kingdom"
+msgstr ""
+
+#. data/itanema.json: gifts.doll_sanbi.name
+msgid "Sanbi rag doll"
 msgstr ""
 
 #. data/fish.json: bagnazu.region
@@ -7963,6 +8141,13 @@ msgstr ""
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
+#, c-format
+msgid "Sent by Winga: it reaches her in %d day."
+msgid_plural "Sent by Winga: it reaches her in %d days."
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/ui/shark_status.gd
 #, c-format
 msgid "Sent from here, the answer takes about %d day."
@@ -8036,6 +8221,19 @@ msgstr ""
 
 #. data/achievements.json: sharp_senses.name
 msgid "Sharp Senses"
+msgstr ""
+
+#: scripts/ui/itanema_panel.gd
+msgid "She has it now."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+msgid "She hasn't had a gift yet."
+msgstr ""
+
+#: scripts/map/itanema_care.gd
+#, c-format
+msgid "She needs %d pearls a day, and a gift now and then."
 msgstr ""
 
 #: scripts/ui/scientist_panel.gd
@@ -8800,6 +8998,10 @@ msgstr ""
 msgid "Sundeath lake"
 msgstr ""
 
+#. data/itanema.json: gifts.doll_sundeath.name
+msgid "Sundeath rag doll"
+msgstr ""
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr ""
@@ -9070,6 +9272,10 @@ msgstr ""
 
 #. data/spots.json: tastyleaf_docks.name
 msgid "Tastyleaf docks"
+msgstr ""
+
+#. data/itanema.json: gifts.doll_tastyleaf.name
+msgid "Tastyleaf rag doll"
 msgstr ""
 
 #: scripts/ui/status_lights.gd
@@ -9634,6 +9840,10 @@ msgstr ""
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
+msgid "There's no toy store here."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr ""
@@ -9785,6 +9995,10 @@ msgstr ""
 msgid "Tolerideme lake"
 msgstr ""
 
+#. data/itanema.json: gifts.doll_tolerideme.name
+msgid "Tolerideme rag doll"
+msgstr ""
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr ""
@@ -9894,6 +10108,12 @@ msgstr ""
 msgid "Toward an achievement"
 msgstr ""
 
+#: scripts/play_map.gd
+#: scripts/ui/itanema_panel.gd
+#: scripts/ui/market_menu.gd
+msgid "Toy store"
+msgstr ""
+
 #: scripts/fight/modes/knot_tying.gd
 msgid "Trace the knot"
 msgstr ""
@@ -9991,6 +10211,14 @@ msgstr ""
 
 #. data/places.json: Triangle.name
 msgid "Triangle"
+msgstr ""
+
+#. data/itanema.json: gifts.doll_triangle.about
+msgid "Triangle cuts in its little shirt."
+msgstr ""
+
+#. data/itanema.json: gifts.doll_triangle.name
+msgid "Triangle rag doll"
 msgstr ""
 
 #. data/spots.json: triangle_shore.name
@@ -10129,6 +10357,10 @@ msgstr ""
 
 #: scripts/backpack/pocket.gd
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
+msgstr ""
+
+#. data/itanema.json: moods.very_sad
+msgid "Very sad"
 msgstr ""
 
 #. data/achievements.json: wanderer.about

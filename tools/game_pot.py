@@ -151,6 +151,12 @@ def collect() -> dict:
     for st in data("steen.json").get("stages", []):   # issue #435
         for key in ("name", "about"):
             add(po_escape(st[key]), None, f"#. data/steen.json: stages.{st['id']}.{key} (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)")
+    itanema = data("itanema.json")   # issue #839
+    for m in itanema.get("moods", []):
+        add(po_escape(m["name"]), None, f"#. data/itanema.json: moods.{m['id']}")
+    for g in itanema.get("gifts", []):
+        for key in ("name", "about"):
+            add(po_escape(g[key]), None, f"#. data/itanema.json: gifts.{g['id']}.{key}")
     for st in data("sleep.json").get("stages", []):   # issue #814
         for key in ("name", "about"):
             if st.get(key):

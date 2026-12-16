@@ -154,6 +154,12 @@ static func items(save: Dictionary) -> Array:
 	# How long he's been up (issue #814): from a day and a half, orange, then
 	# red when he's close to collapsing; the number is the days awake.
 	var sleepy := Awake.stage(save)
+	# Itanema at home (issue #839): sad, or her keep owed.
+	var her := ItanemaCare.mood(save)
+	if str(her.get("tone", "")) != "" or ItanemaCare.owed(save) > 0:
+		var her_tone := str(her.get("tone", "")) if str(her.get("tone", "")) != "" else "orange"
+		out.append({"id": "itanema", "icon": HudIcons.icon("heart"), "look": {"text": "%d" % ItanemaCare.happy(save), "tone": her_tone},
+			"explain": {"title": TranslationServer.translate(str(her.get("name", ""))), "text": ItanemaCare.about(save)}, "bad": her_tone})
 	if str(sleepy.get("tone", "")) != "":
 		out.append({"id": "awake", "icon": HudIcons.icon("zzz"), "look": {"text": "%dd" % floori(Awake.days(save)), "tone": str(sleepy.tone)}, "explain": Explainers.awake(save), "bad": str(sleepy.tone)})
 	# What he stored with Forway (issue #270): green, and gold when there's
