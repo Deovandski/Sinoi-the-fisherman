@@ -17,13 +17,16 @@ func _init() -> void:
 	_test_contract_broken()
 	_test_news()
 	_test_views()
+	_test_first_steps()
 	if _failures == 0:
 		print("QUESTS OK")
 	quit(1 if _failures > 0 else 0)
 
 
 func _save() -> Dictionary:
-	return SaveManagerScript.default_data()
+	var save := SaveManagerScript.default_data()
+	save.play.quests.first = true   # the first steps (#840) are tested on their own
+	return save
 
 
 ## Tracking (#826): up to five open quests, the oldest first on the map.
@@ -175,3 +178,29 @@ func _check(ok: bool, what: String) -> void:
 	else:
 		_failures += 1
 		print("  FAIL ", what)
+
+
+## The first steps (#840): catch a fish, sell a fish, go to sleep; handed out
+## tracked, each done on its own counter, then the map's "What to do next?" once.
+func _test_first_steps() -> void:
+	var save := SaveManagerScript.default_data()
+	var stats: Dictionary = Achievements.record(save).stats
+	stats["fish_caught"] = 50   # carried from an earlier game: it doesn't count
+	Quests.refresh(save)
+	var firsts := Quests.list(save).filter(func(q): return str(q.kind) == "first")
+	_check(firsts.size() == 3, "a new game hands out the three first steps (%d)" % firsts.size())
+	_check(firsts.all(func(q): return str(q.state) == Quests.OPEN and bool(q.tracked)), "open and tracked")
+	_check(firsts.all(func(q): return str(Quests.view(save, q).title) != ""), "each has a title")
+	Quests.refresh(save)
+	_check(Quests.list(save).filter(func(q): return str(q.kind) == "first").size() == 3, "handed out once")
+	stats["fish_caught"] = 51
+	Quests.refresh(save)
+	var by := func(step: String) -> Dictionary:
+		return Quests.list(save).filter(func(q): return str(q.kind) == "first" and str(q.step) == step)[0]
+	_check(str(by.call("catch").state) == Quests.DONE and str(by.call("sell").state) == Quests.OPEN, "a catch ticks off Catch a fish only")
+	_check(not Quests.first_finished(save), "not finished with two left")
+	stats["fish_sold"] = 1
+	save.play.woke = float(save.play.woke) + 600.0   # a night's sleep moves it on
+	_check(Quests.first_finished(save), "all three done: time to say what's next")
+	Quests.first_told(save)
+	_check(not Quests.first_finished(save), "said once")

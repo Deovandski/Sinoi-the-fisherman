@@ -35,12 +35,22 @@ extends RefCounted
 ##
 ## In the save, play.quests: {"list": [{"id", "kind", "state" ("open", "done",
 ## "failed"), "tracked", "news", "day", and the kind's own: "ach", "amount",
-## "due", "back", "fish", "place", "until"}], "next": the next id}.
+## "due", "back", "fish", "place", "until", "step", "base"}], "next": the next
+## id, "first": the first steps were handed out, "first_told": their pop-up
+## was shown}.
+##
+## The first steps (issue #840, Deovandski: "Catch a fish. Sell a fish. Go to
+## sleep. Those 3 quests basically stablish the barebone of the game"): a new
+## game hands them out, tracked, at its first look at the quests, each with
+## where its counter stood ("base"), so a counter carried from an earlier game
+## doesn't tick them off. Once all three are done, the map says what's next
+## (first_finished, first_told).
 
 const OPEN := "open"
 const DONE := "done"
 const FAILED := "failed"
 const MAX_TRACKED := 5   # Deovandski: "track up to 5 quests"
+const FIRST_STEPS := ["catch", "sell", "sleep"]
 
 
 static func state(save: Dictionary) -> Dictionary:
@@ -161,11 +171,21 @@ static func news_count(save: Dictionary) -> int:
 	return list(save).filter(func(q): return bool(q.get("news", false))).size()
 
 
-## Brings the quests up to date: an achievement that unlocked is done, and
-## word of a legend past its days has gone cold.
+## Brings the quests up to date: a new game's first steps are handed out, a
+## first step or an achievement that's reached is done, and word of a legend
+## past its days has gone cold.
 static func refresh(save: Dictionary) -> void:
 	var today := int(save.get("play", {}).get("day", 1))
+	var s := state(save)
+	if not bool(s.get("first", false)):
+		s.first = true
+		for step in FIRST_STEPS:
+			add(save, {"kind": "first", "step": step, "base": first_count(save, step), "news": true, "tracked": true})
 	for q in list(save):
+		if str(q.kind) == "first" and str(q.state) == OPEN and first_count(save, str(q.step)) > float(q.get("base", 0)):
+			q.state = DONE
+			q.tracked = false
+			q.news = true
 		if str(q.kind) == "rumour" and str(q.state) == OPEN and today > int(q.get("until", 0)):
 			q.state = FAILED
 			q.tracked = false
@@ -174,6 +194,35 @@ static func refresh(save: Dictionary) -> void:
 			q.state = DONE
 			q.tracked = false
 			q.news = true
+
+
+## Where a first step's counter stands: fish caught, fish sold, or when he
+## last woke (a night's sleep moves it on, Awake.slept).
+static func first_count(save: Dictionary, step: String) -> float:
+	var stats: Dictionary = Achievements.record(save).stats
+	match step:
+		"catch":
+			return float(stats.get("fish_caught", 0))
+		"sell":
+			return float(stats.get("fish_sold", 0))
+		"sleep":
+			return float(save.get("play", {}).get("woke", 0.0))
+	return 0.0
+
+
+## All three first steps are done and the map hasn't said what's next yet.
+static func first_finished(save: Dictionary) -> bool:
+	refresh(save)
+	var s := state(save)
+	if bool(s.get("first_told", false)):
+		return false
+	var firsts := list(save).filter(func(q): return str(q.kind) == "first")
+	return firsts.size() == FIRST_STEPS.size() and firsts.all(func(q): return str(q.state) == DONE)
+
+
+## The map said what's next (once a game).
+static func first_told(save: Dictionary) -> void:
+	state(save).first_told = true
 
 
 ## A blood contract fell due (Bank.overnight): kept, and Forway holds `back`
@@ -273,6 +322,14 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 			var n := mini(Achievements.progress(save, a), goal)
 			return {"title": TranslationServer.translate(str(a.get("name", q.ach))), "text": TranslationServer.translate(str(a.get("about", ""))),
 				"progress": [n, goal] if goal > 1 else [], "icon": AchievementMedals.texture(a, "unlocked" if str(q.state) == DONE else "locked")}
+		"first":
+			var words := {
+				"catch": [TranslationServer.translate("Catch a fish"), TranslationServer.translate("Cast a line anywhere with water and land a fish."), "hook"],
+				"sell": [TranslationServer.translate("Sell a fish"), TranslationServer.translate("Sell a fish at a market."), "market"],
+				"sleep": [TranslationServer.translate("Go to sleep"), TranslationServer.translate("Sleep a night: at home in Sanbi, at an inn, or on the road."), "home"],
+			}
+			var w: Array = words.get(str(q.get("step", "")), ["", "", "quest"])
+			return {"title": w[0], "text": w[1], "progress": [], "icon": HudIcons.icon(w[2])}
 		"rumour":
 			var fish := FishCatalog.entry(str(q.get("fish", "")))
 			var name := FishCatalog.display_name(fish) if not fish.is_empty() else str(q.get("fish", ""))

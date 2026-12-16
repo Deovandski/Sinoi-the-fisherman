@@ -13,6 +13,7 @@ var _failures := 0
 func _ready() -> void:
 	await get_tree().process_frame
 	var save: Dictionary = SaveManagerScript.default_data()
+	save.play.quests.first = true   # just one quest on the page: the first steps (#840) aside
 	var id := Quests.add_achievement(save, str(Quests.achievements_open(save)[0].id))
 	Quests.track(save, id, false)
 	var list := QuestsList.new(save, true)   # Dev Mode's: leaves the device's save alone

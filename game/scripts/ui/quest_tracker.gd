@@ -58,6 +58,7 @@ func refresh(save: Dictionary) -> void:
 	for c in _rows.get_children():
 		_rows.remove_child(c)
 		c.queue_free()
+	Quests.refresh(save)   # a first step or an achievement reached since (#840)
 	var tracked := Quests.tracked(save)
 	visible = not tracked.is_empty()
 	if not visible:
