@@ -30,7 +30,7 @@ One background per place and water, in three waves. Each scene comes from what t
 | Place, water | What the lore gives us | Proposed scene |
 | --- | --- | --- |
 | Forway, shore | City.md: the capital that runs the embassies; guards, adventurers | Forway's stone docks, with the city and its embassy behind |
-| Tastyleaf, shore and ocean | City.md: clothing like Tolerideme's; Tastyleaf Cadioca sold there | *ask Deo*: the lore has no look for the town yet |
+| Tastyleaf, shore and ocean | Flora.md: the Tastyleaf Tree, 104 m tall, lights up when it rains; the town lives under it (Deo: "Tastyleaf has the big tree in the background") | The giant cyan tree fills the back of the scene over the docks, pink and green woods around it and the lighthouse on the point, as on the world map. In rain its leaves glow |
 | Triangle, shore and ocean | City.md: an island run by three royal guilds; tsunamis; only humans in the city | An island town on the shore, triangle shapes on its roofs, a tsunami wall |
 | Freeish, river and ocean | Kingdoms.md: bone-wood armour, Nari bombs | A harbour with bone-wood posts and Freeish guards on the pier |
 
@@ -45,13 +45,13 @@ One background per place and water, in three waves. Each scene comes from what t
 | SweetLake, lake | City.md: woodland, Nari caves | A forest lake with a Nari cave mouth glowing on the far side |
 | Cruro, river | City.md: people worship a tree for its protection against the beasts | A river beside Cruro's great tree |
 | Blood, river and lake | Kingdoms.md: hunting on the outskirts, farming and fishing in the middle | Fields and fishing huts along the river; the lake with hunters' hides |
-| Old Fuhrair, river | *ask Deo* (no look in the lore yet) | |
-| Waterfall, river | The name only | A river at the foot of a waterfall: *ask Deo* what Waterfall looks like |
-| Endlessboil, lake | *ask Deo* (no look in the lore yet) | A steaming lake, if the name is literal |
+| Old Fuhrair, river | City.md: the largest mining town, built among the ruins. Deo: "Abandoned ruins atop a mountain, cold. Frozen." | Snowy ruins on a mountain ridge, the river frozen with a hole cut in the ice. Snow falls in every season |
+| Waterfall, river | City.md: grain mills on the falls, fishmeal and flour. Deo: "a city divided by a massive cliff. Lots of watermills boat, rainy often, specially in the bottom." | Seen from the lower docks: the cliff wall across the whole back, the falls coming down it, the mill houses stacked on the falls, boats at the docks. Rain more often than elsewhere |
+| Endlessboil, lake | Land.md: the Boiling Lake on top of the mountain, always boiling and making clouds and mist; Fauna.md: the Salauo. Deo: "Big rocky mountain with boiling big lake in the center. Some sulphuric water. Steaming always." | A grey rocky crater, yellow-green sulphur at the water's edge, bubbles on the lake. Steam always on, like Endlessfog's fog |
 
 ### Wave 3: villages that share a look
 
-These can share a base drawing with small changes per village, so they cost less art.
+Deo: "Share one base." One lighthouse village drawing, with small changes per village, so they cost less art.
 
 | Place, water | What the lore gives us | Proposed scene |
 | --- | --- | --- |
@@ -60,9 +60,35 @@ These can share a base drawing with small changes per village, so they cost less
 | Sandwich, shore and ocean | Villages.md: the village on the island's skinny part | The same base, with water on both sides |
 | Midridge, river | Villages.md: north-west of Freeish, "a good place for fishing enthusiasts" | A quiet river with a few fishermen's huts |
 
-## Questions for Deo
+## What the map shows
+
+The world map (HusbandOutWorld, `World Map (No Names).png`) around the four places Deo described, and the Tastyleaf Tree from the Flora illustrations.
+
+| Tastyleaf | Waterfall | Old Fuhrair | Endlessboil |
+| --- | --- | --- | --- |
+| ![Tastyleaf on the world map: the big cyan tree among pink and green woods, a lighthouse on the coast](img/backgrounds/map_tastyleaf.png) | ![Waterfall on the world map: the city's mills stacked down the falls of a cliff](img/backgrounds/map_waterfall.png) | ![Old Fuhrair on the world map: buildings on a snowy mountain ridge](img/backgrounds/map_old_fuhrair.png) | ![Endlessboil on the world map: a grey crater lake in the forest, with mist](img/backgrounds/map_endlessboil.png) |
+
+![The Tastyleaf Tree: a huge tree with cyan leaves and a dark twisted trunk](img/backgrounds/tastyleaf_tree.png)
+
+## Weather that comes with a place
+
+Three of Deo's answers are weather, so they use the `always` list #838 added (`spots.json`, which already gives Endlessfog its fog):
+
+- **Endlessboil:** `"always": ["fog"]` drawn as steam (a warmer, whiter fog).
+- **Old Fuhrair:** `"always": ["snow"]`, and the water drawn frozen.
+- **Waterfall:** not always, but more rain: a new `rain_odds` on the spot that raises the weather's chance of rain there.
+- **Tastyleaf:** no new weather. Its tree glows when it rains (Flora.md).
+
+## Answered (2026-12-16)
+
+- Tastyleaf: "Tastyleaf has the big tree in the background. Watch the tree on the world map and reference pics."
+- Old Fuhrair: "Abandoned ruins atop a mountain, cold. Frozen."
+- Waterfall: "It's a city divided by a massive cliff. Lots of watermills boat, rainy often, specially in the bottom. See picture on world map."
+- Endlessboil: "Big rocky mountain with boiling big lake in the center. Some sulphuric water. Steaming always."
+- Lighthouse villages: share one base.
+
+## Still open for Deo
 
 1. Is three waves the right order, or should a place you care about most come first?
-2. What do Tastyleaf, Old Fuhrair, Waterfall and Endlessboil look like?
-3. Should the three lighthouse villages share one base drawing (cheaper), or each get their own?
-4. Placeholders first from `tools/mock_art.py`, or straight to MorningSaph for the final art?
+2. Placeholders first from `tools/mock_art.py`, or straight to MorningSaph for the final art?
+3. Waterfall: is the background its lower docks (rainier) or the upper docks above the cliff?
