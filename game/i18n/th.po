@@ -1140,6 +1140,10 @@ msgstr "โรงเตี๊ยมบล็อกด์โรด"
 msgid "Blood"
 msgstr "บลัด"
 
+#. data/spots.json: blood_lake.name
+msgid "Blood lake"
+msgstr "ทะเลสาบบลัด"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1149,6 +1153,10 @@ msgstr "ทะเลสาบบลัดและสวีตเลก"
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "ทะเลสาบบลัดและทะเลโทเลอริดีม"
+
+#. data/spots.json: blood_river.name
+msgid "Blood riverbank"
+msgstr "ริมแม่น้ำบลัด"
 
 #. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
 msgid "Blood Sausage"
@@ -1167,6 +1175,7 @@ msgstr "สีเรือ"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "ทะเลสาบบอยลิง"
 
@@ -1631,6 +1640,10 @@ msgstr "โคโคนาอินน์"
 msgid "Cocona Island"
 msgstr "เกาะโคโคนา"
 
+#. data/spots.json: cocona_shore.name
+msgid "Cocona Island shore"
+msgstr "ชายฝั่งเกาะโคโคนา"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "เปลือกโคโคนา"
@@ -1792,6 +1805,10 @@ msgstr "นักล่าครูโร"
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "นักล่าครูโรขวางทางและส่งเสียงฮึดฮัดใส่กระเป๋าเป้ของซีนอย"
+
+#. data/spots.json: cruro_river.name
+msgid "Cruro swamps"
+msgstr "หนองน้ำครูโร"
 
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
@@ -2895,6 +2912,10 @@ msgstr "ฟอร์เวย์เคยเรียกหนี้เงิน
 msgid "Forway calls in the debt"
 msgstr "ฟอร์เวย์เรียกหนี้"
 
+#. data/spots.json: forway_docks.name
+msgid "Forway docks"
+msgstr "ท่าเรือฟอร์เวย์"
+
 msgid "Forway embassy"
 msgstr "สถานทูตฟอร์เวย์"
 
@@ -3004,6 +3025,10 @@ msgstr "ฟรีเดย์"
 msgid "Freeish"
 msgstr "ฟรีอิช"
 
+#. data/spots.json: freeish_sea.name
+msgid "Freeish Bay"
+msgstr "อ่าวฟรีอิช"
+
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
@@ -3012,6 +3037,10 @@ msgstr "อ่าวฟรีอิช ฟอร์กวอเตอร์ส �
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "เขียวฟรีอิช"
+
+#. data/spots.json: freeish_river.name
+msgid "Freeish riverbank"
+msgstr "ริมแม่น้ำฟรีอิช"
 
 msgid "Fresh fish! Come and have a look!"
 msgstr "ปลาสดจ้า! มาดูก่อนได้!"
@@ -3066,6 +3095,10 @@ msgstr "ฟูแรร์"
 #. data/styles.json: frost.name (a look sold at a style shop)
 msgid "Fuhrair Frost"
 msgstr "ฟูแรร์ฟรอสต์"
+
+#. data/spots.json: fuhrair_lake.name
+msgid "Fuhrair lakeshore"
+msgstr "ริมทะเลสาบฟูแรร์"
 
 #. data/achievements.json: full_net.name
 msgid "Full Net"
@@ -3131,6 +3164,10 @@ msgstr "อ่าวแกนีรามี ที่น้ำของแก�
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
 msgstr "แกนีรามีคิดค้น และยังทำได้ดีที่สุด: เดินทางไกลแบบประหยัด"
+
+#. data/spots.json: ganyrami_shore.name
+msgid "Ganyrami pier"
+msgstr "สะพานท่าเรือแกนีรามี"
 
 msgid "Generous timing"
 msgstr "จังหวะผ่อนปรน"
@@ -4752,6 +4789,10 @@ msgstr "บ่อมิดริดจ์"
 msgid "Midridge Ponds, at the desert's edge"
 msgstr "บ่อมิดริดจ์ ที่ขอบทะเลทราย"
 
+#. data/spots.json: midridge_river.name
+msgid "Midridge riverbank"
+msgstr "ริมแม่น้ำมิดริดจ์"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "มิดวอเตอร์"
@@ -5261,12 +5302,32 @@ msgstr "ปลาของแกนีรามีเป็นขโมยอย
 msgid "Off"
 msgstr "ปิด"
 
+#. data/spots.json: cocona_sea.name
+msgid "Off Cocona Island"
+msgstr "นอกชายฝั่งเกาะโคโคนา"
+
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "นอกชายฝั่งทางใต้ของฟรีอิช ระหว่างคลิฟเบย์กับเกาะโคโคนา"
 
+#. data/spots.json: ganyrami_sea.name
+msgid "Off Ganyrami"
+msgstr "นอกชายฝั่งแกนีรามี"
+
+#. data/spots.json: sandwich_sea.name
+msgid "Off Sandwich"
+msgstr "นอกชายฝั่งแซนด์วิช"
+
+#. data/spots.json: tastyleaf_sea.name
+msgid "Off Tastyleaf"
+msgstr "นอกชายฝั่งเทสตีลีฟ"
+
 msgid "Off the beat"
 msgstr "ผิดจังหวะ"
+
+#. data/spots.json: triangle_sea.name
+msgid "Off Triangle"
+msgstr "นอกชายฝั่งไทรแองเกิล"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5298,6 +5359,10 @@ msgstr "ผ้าใบเก่า มีแต่รอยปะมากก�
 #. data/places.json: Old Fuhrair.name
 msgid "Old Fuhrair"
 msgstr "โอลด์ฟูแรร์"
+
+#. data/spots.json: old_fuhrair.name
+msgid "Old Fuhrair ice"
+msgstr "ลานน้ำแข็งโอลด์ฟูแรร์"
 
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
@@ -6495,6 +6560,10 @@ msgstr "พายุทราย"
 msgid "Sandwich"
 msgstr "แซนด์วิช"
 
+#. data/spots.json: sandwich_shore.name
+msgid "Sandwich shore"
+msgstr "ชายฝั่งแซนด์วิช"
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
 msgstr "แซนเดย์"
@@ -7378,6 +7447,10 @@ msgstr "ฤดูร้อน"
 msgid "Sundeath"
 msgstr "ซันเดธ"
 
+#. data/spots.json: sundeath_lake.name
+msgid "Sundeath lake"
+msgstr "ทะเลสาบซันเดธ"
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "ซันนาไฮ"
@@ -7453,6 +7526,10 @@ msgstr "\"ลูกสาวน่ารักนะ หลับปุ๋ยเ
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
+msgstr "สวีตเลก"
+
+#. data/spots.json: sweetlake.name
+msgid "Sweetlake"
 msgstr "สวีตเลก"
 
 #. data/fish.json: rusiara.region
@@ -7603,6 +7680,10 @@ msgstr "อร่อยสุดๆ แต่ผ่านท้องไปเ�
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "เทสตีลีฟ"
+
+#. data/spots.json: tastyleaf_docks.name
+msgid "Tastyleaf docks"
+msgstr "ท่าเรือเทสตีลีฟ"
 
 msgid "TBD"
 msgstr "ยังไม่กำหนด"
@@ -8203,6 +8284,10 @@ msgstr "วันนี้ %s"
 msgid "Tolerideme"
 msgstr "โทเลอริดีม"
 
+#. data/spots.json: tolerideme_lake.name
+msgid "Tolerideme lake"
+msgstr "ทะเลสาบโทเลอริดีม"
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "แดงโทเลอริดีม"
@@ -8373,6 +8458,10 @@ msgstr "สมบัติ! %s"
 #. data/places.json: Triangle.name
 msgid "Triangle"
 msgstr "ไทรแองเกิล"
+
+#. data/spots.json: triangle_shore.name
+msgid "Triangle shore"
+msgstr "ชายฝั่งไทรแองเกิล"
 
 #. data/achievements.json: trinket_collector.name
 msgid "Trinket Collector"
@@ -8618,6 +8707,14 @@ msgstr "แผนที่สีน้ำ"
 msgid "Waterfall"
 msgstr "วอเตอร์ฟอลล์"
 
+#. data/spots.json: waterfall_lower.name
+msgid "Waterfall lower docks"
+msgstr "ท่าเรือล่างวอเตอร์ฟอลล์"
+
+#. data/spots.json: waterfall_upper.name
+msgid "Waterfall upper docks"
+msgstr "ท่าเรือบนวอเตอร์ฟอลล์"
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "โบกมือแล้วเดินต่อ"
@@ -8833,6 +8930,10 @@ msgstr "ขนนกเขียนของวิงกา"
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "วิงกาเรสต์"
+
+#. data/spots.json: wingarest_lake.name
+msgid "Wingarest lake"
+msgstr "ทะเลสาบวิงกาเรสต์"
 
 #. data/calendar.json: season
 msgid "Winter"

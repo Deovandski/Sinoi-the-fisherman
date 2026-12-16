@@ -1312,6 +1312,10 @@ msgstr ""
 msgid "Blood"
 msgstr ""
 
+#. data/spots.json: blood_lake.name
+msgid "Blood lake"
+msgstr ""
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1320,6 +1324,10 @@ msgstr ""
 #. data/fish.json: nykuma.region
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
+msgstr ""
+
+#. data/spots.json: blood_river.name
+msgid "Blood riverbank"
 msgstr ""
 
 #. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
@@ -1340,6 +1348,7 @@ msgstr ""
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr ""
 
@@ -1873,6 +1882,10 @@ msgstr ""
 msgid "Cocona Island"
 msgstr ""
 
+#. data/spots.json: cocona_shore.name
+msgid "Cocona Island shore"
+msgstr ""
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr ""
@@ -2064,6 +2077,10 @@ msgstr ""
 
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
+msgstr ""
+
+#. data/spots.json: cruro_river.name
+msgid "Cruro swamps"
 msgstr ""
 
 #. data/fish.json: piraspa.region
@@ -3409,6 +3426,10 @@ msgstr ""
 msgid "Forway calls in the debt"
 msgstr ""
 
+#. data/spots.json: forway_docks.name
+msgid "Forway docks"
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
@@ -3543,6 +3564,10 @@ msgstr ""
 msgid "Freeish"
 msgstr ""
 
+#. data/spots.json: freeish_sea.name
+msgid "Freeish Bay"
+msgstr ""
+
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
@@ -3550,6 +3575,10 @@ msgstr ""
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
+msgstr ""
+
+#. data/spots.json: freeish_river.name
+msgid "Freeish riverbank"
 msgstr ""
 
 #: scripts/ui/market_menu.gd
@@ -3610,6 +3639,10 @@ msgstr ""
 
 #. data/styles.json: frost.name (a look sold at a style shop)
 msgid "Fuhrair Frost"
+msgstr ""
+
+#. data/spots.json: fuhrair_lake.name
+msgid "Fuhrair lakeshore"
 msgstr ""
 
 #. data/achievements.json: full_net.name
@@ -3681,6 +3714,10 @@ msgstr ""
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
+msgstr ""
+
+#. data/spots.json: ganyrami_shore.name
+msgid "Ganyrami pier"
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
@@ -5565,6 +5602,10 @@ msgstr ""
 msgid "Midridge Ponds, at the desert's edge"
 msgstr ""
 
+#. data/spots.json: midridge_river.name
+msgid "Midridge riverbank"
+msgstr ""
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr ""
@@ -6191,12 +6232,32 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
+#. data/spots.json: cocona_sea.name
+msgid "Off Cocona Island"
+msgstr ""
+
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr ""
 
+#. data/spots.json: ganyrami_sea.name
+msgid "Off Ganyrami"
+msgstr ""
+
+#. data/spots.json: sandwich_sea.name
+msgid "Off Sandwich"
+msgstr ""
+
+#. data/spots.json: tastyleaf_sea.name
+msgid "Off Tastyleaf"
+msgstr ""
+
 #: scripts/fight/modes/grill_spit.gd
 msgid "Off the beat"
+msgstr ""
+
+#. data/spots.json: triangle_sea.name
+msgid "Off Triangle"
 msgstr ""
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
@@ -6235,6 +6296,10 @@ msgstr ""
 
 #. data/places.json: Old Fuhrair.name
 msgid "Old Fuhrair"
+msgstr ""
+
+#. data/spots.json: old_fuhrair.name
+msgid "Old Fuhrair ice"
 msgstr ""
 
 #. data/achievements.json: old_hand.name
@@ -7637,6 +7702,10 @@ msgstr ""
 msgid "Sandwich"
 msgstr ""
 
+#. data/spots.json: sandwich_shore.name
+msgid "Sandwich shore"
+msgstr ""
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
 msgstr ""
@@ -8696,6 +8765,10 @@ msgstr ""
 msgid "Sundeath"
 msgstr ""
 
+#. data/spots.json: sundeath_lake.name
+msgid "Sundeath lake"
+msgstr ""
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr ""
@@ -8780,6 +8853,10 @@ msgstr ""
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
+msgstr ""
+
+#. data/spots.json: sweetlake.name
+msgid "Sweetlake"
 msgstr ""
 
 #. data/fish.json: rusiara.region
@@ -8958,6 +9035,10 @@ msgstr ""
 
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
+msgstr ""
+
+#. data/spots.json: tastyleaf_docks.name
+msgid "Tastyleaf docks"
 msgstr ""
 
 #: scripts/ui/status_lights.gd
@@ -9665,6 +9746,10 @@ msgstr ""
 msgid "Tolerideme"
 msgstr ""
 
+#. data/spots.json: tolerideme_lake.name
+msgid "Tolerideme lake"
+msgstr ""
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr ""
@@ -9871,6 +9956,10 @@ msgstr ""
 
 #. data/places.json: Triangle.name
 msgid "Triangle"
+msgstr ""
+
+#. data/spots.json: triangle_shore.name
+msgid "Triangle shore"
 msgstr ""
 
 #. data/achievements.json: trinket_collector.name
@@ -10148,6 +10237,14 @@ msgstr ""
 msgid "Waterfall"
 msgstr ""
 
+#. data/spots.json: waterfall_lower.name
+msgid "Waterfall lower docks"
+msgstr ""
+
+#. data/spots.json: waterfall_upper.name
+msgid "Waterfall upper docks"
+msgstr ""
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr ""
@@ -10401,6 +10498,10 @@ msgstr ""
 
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
+msgstr ""
+
+#. data/spots.json: wingarest_lake.name
+msgid "Wingarest lake"
 msgstr ""
 
 #. data/calendar.json: season

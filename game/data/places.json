@@ -4,7 +4,7 @@
 		"'x' and 'y' are where the place's icon sits on the West March travel map, as a fraction of its width and height (0..1, so any size of map works); hand-placed from a visual scan of the map, because the Vraki code doesn't store positions.",
 		"'foot' (issue #460; Deovandski, 2026-12-09: \"I want the points to appear at the base of the respective simbolic point\", with the spots marked on the map for the towns that go lower, like Forway): where the map draws the place's dot, in pixels of the 720 x 360 map from 'x' and 'y' (right and down); without it, 5 px down (Travel.POINT_DROP).",
 		"'id' matches the place names in routes.json (generated from the Vraki route table).",
-		"'water' is what there is to fish there, from the map; 'fishing' is where Sinoi can fish there: the kind (shore, lake, river or ocean, as the place's water has it), the water region it's in ('water', an id in waters.json, from the World Lore's water regions; issue #254) and, where the lore splits a water, its own Hash 'band' and the spot in spots.json whose background and boat it uses; places without a spot of their own borrow one that looks alike until they get theirs (issue #58).",
+		"'water' is what there is to fish there, from the map; 'fishing' is where Sinoi can fish there: the kind (shore, lake, river or ocean, as the place's water has it), the water region it's in ('water', an id in waters.json, from the World Lore's water regions; issue #254) and, where the lore splits a water, its own Hash 'band' and the spot in spots.json whose background and boat it uses; places without a spot of their own borrow one that looks alike until they get theirs (issue #58); since issue #838 every place has its own, and only End Lake still borrows Deltacross's banks, tinted.",
 		"'kind': 'village' (issue #710; Deovandski, 2026-12-12: \"Those are all villages, so no Forway embassy, loan shark, tailor. Only market. No inn either except Cocona Island that has a Cocona Inn, amethyst level\"): Cocona Island, Sandwich and Midridge. Their x and y are the lore map's (HusbandOutWorld content/world-map.json, a fraction of its 4000 x 2000), and their roads follow the lore map's circles (tools/world_map.py, VILLAGES).",
 		"Places with no water (Hifuna, Gandew) have none.",
 		"Sundeath fishes the Midridge Ponds at the desert's edge (Deovandski, 2026-12-12, issue #708: \"Let's allow [Sinoi] to go to Sundeath. That way he can fish it\": the Rakili).",
@@ -98,7 +98,7 @@
 			"fishing": [
 				{
 					"kind": "shore", "water": "S3",
-					"spot": "sanbi_docks"
+					"spot": "forway_docks"
 				},
 				{
 					"kind": "lake", "name": "End Lake",
@@ -116,7 +116,7 @@
 			"fishing": [
 				{
 					"kind": "river", "water": "F3",
-					"spot": "deltacross"
+					"spot": "waterfall_lower"
 				}
 			]
 		},
@@ -129,7 +129,7 @@
 			"fishing": [
 				{
 					"kind": "river", "water": "F4",
-					"spot": "deltacross"
+					"spot": "cruro_river"
 				}
 			]
 		},
@@ -152,11 +152,11 @@
 			"fishing": [
 				{
 					"kind": "shore", "water": "S8",
-					"spot": "sanbi_docks"
+					"spot": "tastyleaf_docks"
 				},
 				{
 					"kind": "ocean", "water": "S8",
-					"spot": "sanbi_bay",
+					"spot": "tastyleaf_sea",
 					"zones": [{"water": "S8"}, {"water": "S9", "steps": 1}]
 				}
 			]
@@ -179,7 +179,7 @@
 			"fishing": [
 				{
 					"kind": "lake", "water": "F2",
-					"spot": "flatland_lake"
+					"spot": "tolerideme_lake"
 				}
 			]
 		},
@@ -192,7 +192,7 @@
 			"fishing": [
 				{
 					"kind": "lake", "water": "F2",
-					"spot": "flatland_lake"
+					"spot": "wingarest_lake"
 				}
 			]
 		},
@@ -228,7 +228,7 @@
 			"fishing": [
 				{
 					"kind": "lake", "water": "F1", "band": 1,
-					"spot": "flatland_lake"
+					"spot": "fuhrair_lake"
 				}
 			]
 		},
@@ -242,7 +242,7 @@
 			"fishing": [
 				{
 					"kind": "river", "water": "F5",
-					"spot": "deltacross"
+					"spot": "old_fuhrair"
 				}
 			]
 		},
@@ -264,7 +264,7 @@
 			"fishing": [
 				{
 					"kind": "lake", "water": "F10",
-					"spot": "flatland_lake"
+					"spot": "sundeath_lake"
 				}
 			]
 		},
@@ -278,7 +278,7 @@
 			"fishing": [
 				{
 					"kind": "lake", "water": "F9",
-					"spot": "flatland_lake"
+					"spot": "sweetlake"
 				}
 			]
 		},
@@ -292,11 +292,11 @@
 			"fishing": [
 				{
 					"kind": "river", "water": "F8",
-					"spot": "deltacross"
+					"spot": "blood_river"
 				},
 				{
 					"kind": "lake", "water": "F8",
-					"spot": "flatland_lake"
+					"spot": "blood_lake"
 				}
 			]
 		},
@@ -310,11 +310,11 @@
 			"fishing": [
 				{
 					"kind": "river", "water": "F7",
-					"spot": "deltacross"
+					"spot": "freeish_river"
 				},
 				{
 					"kind": "ocean", "water": "S5",
-					"spot": "sanbi_bay",
+					"spot": "freeish_sea",
 					"zones": [{"water": "S5"}, {"water": "S4"}]
 				}
 			]
@@ -329,11 +329,11 @@
 			"fishing": [
 				{
 					"kind": "shore", "water": "S5",
-					"spot": "sanbi_docks"
+					"spot": "ganyrami_shore"
 				},
 				{
 					"kind": "ocean", "water": "S5",
-					"spot": "sanbi_bay",
+					"spot": "ganyrami_sea",
 					"zones": [{"water": "S5"}, {"water": "S4"}]
 				}
 			]
@@ -362,11 +362,11 @@
 			"fishing": [
 				{
 					"kind": "shore", "water": "S11",
-					"spot": "sanbi_docks"
+					"spot": "triangle_shore"
 				},
 				{
 					"kind": "ocean", "water": "S11",
-					"spot": "sanbi_bay",
+					"spot": "triangle_sea",
 					"zones": [{"water": "S11"}, {"water": "S3", "steps": 1}, {"water": "S12", "steps": 1}, {"water": "S6", "steps": 2}]
 				}
 			]
@@ -396,11 +396,11 @@
 			"fishing": [
 				{
 					"kind": "shore", "water": "S5",
-					"spot": "sanbi_docks"
+					"spot": "cocona_shore"
 				},
 				{
 					"kind": "ocean", "water": "S5",
-					"spot": "sanbi_bay",
+					"spot": "cocona_sea",
 					"zones": [{"water": "S5"}, {"water": "S12", "steps": 1}]
 				}
 			]
@@ -415,11 +415,11 @@
 			"fishing": [
 				{
 					"kind": "shore", "water": "S6",
-					"spot": "sanbi_docks"
+					"spot": "sandwich_shore"
 				},
 				{
 					"kind": "ocean", "water": "S6",
-					"spot": "sanbi_bay",
+					"spot": "sandwich_sea",
 					"zones": [{"water": "S6"}, {"water": "S3", "steps": 1}]
 				}
 			]
@@ -434,7 +434,7 @@
 			"fishing": [
 				{
 					"kind": "river", "water": "F7",
-					"spot": "deltacross"
+					"spot": "midridge_river"
 				}
 			]
 		},
@@ -449,7 +449,7 @@
 			"fishing": [
 				{
 					"kind": "lake", "water": "F11",
-					"spot": "flatland_lake",
+					"spot": "endlessboil",
 					"needs": {"ball": "sapphire", "tackle": "tackle_heat_leader"},
 					"energy_rate": 2.0
 				}

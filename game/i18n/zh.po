@@ -1140,6 +1140,10 @@ msgstr "布洛克特罗德旅店"
 msgid "Blood"
 msgstr "布拉德"
 
+#. data/spots.json: blood_lake.name
+msgid "Blood lake"
+msgstr "布拉德湖"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1149,6 +1153,10 @@ msgstr "布拉德湖和斯威特莱克"
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "布拉德湖和托勒里德梅海"
+
+#. data/spots.json: blood_river.name
+msgid "Blood riverbank"
+msgstr "布拉德河岸"
 
 #. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
 msgid "Blood Sausage"
@@ -1167,6 +1175,7 @@ msgstr "船漆"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "博伊林湖"
 
@@ -1631,6 +1640,10 @@ msgstr "科科纳旅馆"
 msgid "Cocona Island"
 msgstr "科科纳岛"
 
+#. data/spots.json: cocona_shore.name
+msgid "Cocona Island shore"
+msgstr "科科纳岛岸边"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "科科纳壳"
@@ -1792,6 +1805,10 @@ msgstr "克鲁罗猎人"
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "克鲁罗猎人挡住小路，对着西诺伊的背包哼哼。"
+
+#. data/spots.json: cruro_river.name
+msgid "Cruro swamps"
+msgstr "克鲁罗沼泽"
 
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
@@ -2895,6 +2912,10 @@ msgstr "福威催收过你上一笔贷款。你的徽章已清白，但福威不
 msgid "Forway calls in the debt"
 msgstr "福威催收债务"
 
+#. data/spots.json: forway_docks.name
+msgid "Forway docks"
+msgstr "福威码头"
+
 msgid "Forway embassy"
 msgstr "福威大使馆"
 
@@ -3004,6 +3025,10 @@ msgstr "弗里日"
 msgid "Freeish"
 msgstr "弗里伊什"
 
+#. data/spots.json: freeish_sea.name
+msgid "Freeish Bay"
+msgstr "弗里伊什湾"
+
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
@@ -3012,6 +3037,10 @@ msgstr "弗里伊什湾、福克沃特斯和卢克沃姆湖"
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "弗里伊什绿"
+
+#. data/spots.json: freeish_river.name
+msgid "Freeish riverbank"
+msgstr "弗里伊什河岸"
 
 msgid "Fresh fish! Come and have a look!"
 msgstr "鲜鱼！快来看看！"
@@ -3066,6 +3095,10 @@ msgstr "弗莱尔"
 #. data/styles.json: frost.name (a look sold at a style shop)
 msgid "Fuhrair Frost"
 msgstr "弗莱尔冰霜"
+
+#. data/spots.json: fuhrair_lake.name
+msgid "Fuhrair lakeshore"
+msgstr "弗莱尔湖畔"
 
 #. data/achievements.json: full_net.name
 msgid "Full Net"
@@ -3131,6 +3164,10 @@ msgstr "加尼拉米湾，加尼拉米的水与大海交汇之处"
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
 msgstr "加尼拉米发明的，现在还是他们做得最好：花小钱走远路。"
+
+#. data/spots.json: ganyrami_shore.name
+msgid "Ganyrami pier"
+msgstr "加尼拉米栈桥"
 
 msgid "Generous timing"
 msgstr "宽松判定"
@@ -4752,6 +4789,10 @@ msgstr "米德里奇池塘"
 msgid "Midridge Ponds, at the desert's edge"
 msgstr "米德里奇池塘，在沙漠边缘"
 
+#. data/spots.json: midridge_river.name
+msgid "Midridge riverbank"
+msgstr "米德里奇河岸"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "米德沃特"
@@ -5261,12 +5302,32 @@ msgstr "加尼拉米的鱼当然是个小偷：戒指、纽扣、珀尔、鱼饵
 msgid "Off"
 msgstr "关"
 
+#. data/spots.json: cocona_sea.name
+msgid "Off Cocona Island"
+msgstr "科科纳岛外海"
+
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "弗里伊什南岸外海，克利夫贝与科科纳岛之间。"
 
+#. data/spots.json: ganyrami_sea.name
+msgid "Off Ganyrami"
+msgstr "加尼拉米外海"
+
+#. data/spots.json: sandwich_sea.name
+msgid "Off Sandwich"
+msgstr "桑德威奇外海"
+
+#. data/spots.json: tastyleaf_sea.name
+msgid "Off Tastyleaf"
+msgstr "泰斯蒂利夫外海"
+
 msgid "Off the beat"
 msgstr "没踩上节拍"
+
+#. data/spots.json: triangle_sea.name
+msgid "Off Triangle"
+msgstr "特赖安格尔外海"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5298,6 +5359,10 @@ msgstr "旧帆布，补丁比帐篷还多，但能挡风。"
 #. data/places.json: Old Fuhrair.name
 msgid "Old Fuhrair"
 msgstr "旧弗莱尔"
+
+#. data/spots.json: old_fuhrair.name
+msgid "Old Fuhrair ice"
+msgstr "旧弗莱尔冰面"
 
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
@@ -6495,6 +6560,10 @@ msgstr "沙尘暴"
 msgid "Sandwich"
 msgstr "桑德威奇"
 
+#. data/spots.json: sandwich_shore.name
+msgid "Sandwich shore"
+msgstr "桑德威奇岸边"
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
 msgstr "桑日"
@@ -7378,6 +7447,10 @@ msgstr "夏"
 msgid "Sundeath"
 msgstr "桑德斯"
 
+#. data/spots.json: sundeath_lake.name
+msgid "Sundeath lake"
+msgstr "桑德斯湖"
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "苏纳海"
@@ -7453,6 +7526,10 @@ msgstr "“你家姑娘真可爱。睡得像块石头。%s之前把钱全还上�
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
+msgstr "斯威特莱克"
+
+#. data/spots.json: sweetlake.name
+msgid "Sweetlake"
 msgstr "斯威特莱克"
 
 #. data/fish.json: rusiara.region
@@ -7603,6 +7680,10 @@ msgstr "味道一流，但穿肠而过快得惊人。"
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "泰斯蒂利夫"
+
+#. data/spots.json: tastyleaf_docks.name
+msgid "Tastyleaf docks"
+msgstr "泰斯蒂利夫码头"
 
 msgid "TBD"
 msgstr "待定"
@@ -8203,6 +8284,10 @@ msgstr "今天。%s"
 msgid "Tolerideme"
 msgstr "托勒里德梅"
 
+#. data/spots.json: tolerideme_lake.name
+msgid "Tolerideme lake"
+msgstr "托勒里德梅湖"
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "托勒里德梅之红"
@@ -8373,6 +8458,10 @@ msgstr "宝物！%s"
 #. data/places.json: Triangle.name
 msgid "Triangle"
 msgstr "特赖安格尔"
+
+#. data/spots.json: triangle_shore.name
+msgid "Triangle shore"
+msgstr "特赖安格尔岸边"
 
 #. data/achievements.json: trinket_collector.name
 msgid "Trinket Collector"
@@ -8618,6 +8707,14 @@ msgstr "水彩地图"
 msgid "Waterfall"
 msgstr "沃特福尔"
 
+#. data/spots.json: waterfall_lower.name
+msgid "Waterfall lower docks"
+msgstr "沃特福尔下层码头"
+
+#. data/spots.json: waterfall_upper.name
+msgid "Waterfall upper docks"
+msgstr "沃特福尔上层码头"
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "挥挥手继续走"
@@ -8833,6 +8930,10 @@ msgstr "温加羽毛笔"
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "温加雷斯特"
+
+#. data/spots.json: wingarest_lake.name
+msgid "Wingarest lake"
+msgstr "温加雷斯特湖"
 
 #. data/calendar.json: season
 msgid "Winter"

@@ -103,6 +103,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 1 | Bobber + dip + splash | 3 small animations | 8 x 8, 32 x 32 |
 | 1 | Fight box: pad frame, targets, path dots, ghost fingers, meters, fish marker | about 12 pieces | see specs |
 | 1 | Sanbi dock spot background | 1 (3 to 5 layers) | 320 x 400 (the phone's 180 in the middle) |
+| 3 | Every other fishing place's background (#838): 30 more, from the World Lore's map, placeholders in `game/assets/placeholder/spots/` to paint over. The three lighthouse villages (Ganyrami, Cocona Island, Sandwich) share one base: draw it once and change a little per village. List and lore: `docs/art/backgrounds-proposal.md` | 30 (5 layers each) | 320 x 400 (the phone's 180 in the middle) |
 | 1 | Water tiles | 1 set, 4-frame loop | 16 x 16 |
 | 1 | Fish: Sanbi + 3 common fish | 4 fish x 3 sizes | 16, 32, 12 px |
 | 2 | 8 more Sanbi-region fish | 8 fish x 3 sizes | 16, 32, 12 px |

@@ -13,6 +13,7 @@ func _initialize() -> void:
 	_test_sheets()
 	_test_spots()
 	_test_wide_layers()
+	_test_every_place_own_background()
 	await _test_reactions()
 	await _test_catch_dialog()
 	await _test_mumbles()
@@ -52,6 +53,27 @@ func _test_wide_layers() -> void:
 	_check(FishingScene._layer_left(0.0, 320.0) == -70.0, "a phone shows a 320 layer's middle 180")
 	_check(FishingScene._layer_left(70.0, 320.0) == 0.0, "a 320-wide screen shows all of it")
 	_check(FishingScene._layer_left(10.0, 180.0) == 10.0, "a 180-wide layer still sits on the column")
+
+
+## Every fishing place has a background of its own (issue #838): no two
+## places share one (the lighthouse villages share a base drawing, not a
+## file), each spot a place uses exists, and its boat suits the water.
+func _test_every_place_own_background() -> void:
+	var seen := {}
+	for p in Travel.places():
+		var place := str(p.id)
+		for f in Travel.fishing(place):
+			var id := str(f.get("spot", ""))
+			_check(not SpotCatalog.spot(id).is_empty() and str(SpotCatalog.spot(id).get("id", "")) == id, "%s %s: its spot %s exists" % [place, f.kind, id])
+			if id == "end_lake":
+				continue   # End Lake borrows Deltacross's banks, tinted, until it has art (#349)
+			_check(not seen.has(id) or seen[id] == place, "%s %s: its background %s is its own (also %s)" % [place, f.kind, id, seen.get(id, "")])
+			seen[id] = place
+			var boat := str(SpotCatalog.spot(id).get("boat", "shore"))
+			_check((boat == "shore") == (str(f.kind) in ["shore", "river"]), "%s %s: fished from %s" % [place, f.kind, boat])
+	_check(not SpotCatalog.spot("waterfall_upper").is_empty(), "Waterfall's upper docks are drawn, for the elevator (#848)")
+	_check((SpotCatalog.spot("endlessboil").get("always", []) as Array).has("steam"), "the Boiling Lake always steams")
+	_check((SpotCatalog.spot("old_fuhrair").get("always", []) as Array).has("snow"), "Old Fuhrair is always frozen")
 
 
 func _test_spots() -> void:

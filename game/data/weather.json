@@ -6,6 +6,7 @@
 		"'clouds' is how the fishing scene draws its clouds layer in each weather (issue #838, Deovandski: \"we need to have clouds show up on cloudy weather\"): 'passes' (0 for none, 2 fills more of the sky, the second lower and slower), 'color' they're multiplied by, and 'speed' they drift at.",
 		"'night_dark' is how much darker the night gets under each weather's clouds (#838: \"make nighttime darker if cloudy\"), 0 to 1, eased in and out with the dusk and the dawn.",
 		"'climates' give each one's odds (weights) by climate; 'climate_of' lists each climate's places (the old price regions, kept for the weather when the markets moved to the lore's economic regions, issue #268); 'places' override a region for places with their own (Triangle's stormy coast, Endlessfog, the desert); anything else uses 'default'.",
+		"Waterfall rains more than anywhere (issue #838; City.md › Waterfall: the falls make clouds over the whole region; Deovandski: \"rainy often, specially in the bottom\").",
 		"'effects': 'difficulty' is added to every fight's difficulty (0..1 scale, like night's 0.15), 'bite' multiplies a fish's chance to bite ('hash' = every Hash fish), 'absent' fish don't show up at all.",
 		"The seasons change the odds (issue #160; Deovandski, 2026-12-03): 'seasons' multiplies each weather's weight in that season (calendar.json's months), and in winter 'snow.from_rain' of the rain turns to snow, except in 'snow.warm' climates (the islands, Endlessfog, the desert).",
 		"The weather stays the same for everyone in a climate on a day.",
@@ -77,6 +78,13 @@
 			"rain": 20,
 			"storm": 30,
 			"fog": 5
+		},
+		"Waterfall": {
+			"clear": 15,
+			"cloudy": 25,
+			"rain": 45,
+			"storm": 8,
+			"fog": 7
 		},
 		"Endlessfog": {
 			"clear": 15,

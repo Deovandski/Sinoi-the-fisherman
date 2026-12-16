@@ -1140,6 +1140,10 @@ msgstr "블록트 로드 인"
 msgid "Blood"
 msgstr "블러드"
 
+#. data/spots.json: blood_lake.name
+msgid "Blood lake"
+msgstr "블러드 호수"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1149,6 +1153,10 @@ msgstr "블러드 호수와 스위트레이크"
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "블러드 호수와 톨레리데메 바다"
+
+#. data/spots.json: blood_river.name
+msgid "Blood riverbank"
+msgstr "블러드 강변"
 
 #. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
 msgid "Blood Sausage"
@@ -1167,6 +1175,7 @@ msgstr "배 칠"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "보일링 호수"
 
@@ -1631,6 +1640,10 @@ msgstr "코코나 여관"
 msgid "Cocona Island"
 msgstr "코코나 섬"
 
+#. data/spots.json: cocona_shore.name
+msgid "Cocona Island shore"
+msgstr "코코나 섬 해안"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "코코나 껍데기"
@@ -1792,6 +1805,10 @@ msgstr "크루로 사냥꾼"
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "크루로 사냥꾼들이 길을 막고 시노이의 배낭에 대고 끙끙거려요."
+
+#. data/spots.json: cruro_river.name
+msgid "Cruro swamps"
+msgstr "크루로 늪지"
 
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
@@ -2895,6 +2912,10 @@ msgstr "포웨이가 지난번 대출을 회수했어요. 배지는 깨끗하지
 msgid "Forway calls in the debt"
 msgstr "포웨이가 빚을 회수해요"
 
+#. data/spots.json: forway_docks.name
+msgid "Forway docks"
+msgstr "포웨이 부두"
+
 msgid "Forway embassy"
 msgstr "포웨이 대사관"
 
@@ -3004,6 +3025,10 @@ msgstr "프리데이"
 msgid "Freeish"
 msgstr "프리이시"
 
+#. data/spots.json: freeish_sea.name
+msgid "Freeish Bay"
+msgstr "프리이시 만"
+
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
@@ -3012,6 +3037,10 @@ msgstr "프리이시 만, 포크워터스와 루크웜 호수"
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "프리이시 그린"
+
+#. data/spots.json: freeish_river.name
+msgid "Freeish riverbank"
+msgstr "프리이시 강변"
 
 msgid "Fresh fish! Come and have a look!"
 msgstr "싱싱한 생선이요! 구경하고 가세요!"
@@ -3066,6 +3095,10 @@ msgstr "푸레어"
 #. data/styles.json: frost.name (a look sold at a style shop)
 msgid "Fuhrair Frost"
 msgstr "푸레어 프로스트"
+
+#. data/spots.json: fuhrair_lake.name
+msgid "Fuhrair lakeshore"
+msgstr "푸레어 호숫가"
 
 #. data/achievements.json: full_net.name
 msgid "Full Net"
@@ -3131,6 +3164,10 @@ msgstr "가니라미 만, 가니라미의 물이 바다와 만나는 곳"
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
 msgstr "가니라미가 처음 만들었고 지금도 가장 잘 만든다: 싸게 멀리 여행하기."
+
+#. data/spots.json: ganyrami_shore.name
+msgid "Ganyrami pier"
+msgstr "가니라미 잔교"
 
 msgid "Generous timing"
 msgstr "넉넉한 판정"
@@ -4752,6 +4789,10 @@ msgstr "미드리지 연못"
 msgid "Midridge Ponds, at the desert's edge"
 msgstr "사막 끝의 미드리지 연못"
 
+#. data/spots.json: midridge_river.name
+msgid "Midridge riverbank"
+msgstr "미드리지 강변"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "미드워터"
@@ -5261,12 +5302,32 @@ msgstr "가니라미의 물고기가 도둑인 건 당연해요. 반지, 단추,
 msgid "Off"
 msgstr "끔"
 
+#. data/spots.json: cocona_sea.name
+msgid "Off Cocona Island"
+msgstr "코코나 섬 앞바다"
+
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "프리이시 남쪽 해안 앞바다, 클리프베이와 코코나 섬 사이."
 
+#. data/spots.json: ganyrami_sea.name
+msgid "Off Ganyrami"
+msgstr "가니라미 앞바다"
+
+#. data/spots.json: sandwich_sea.name
+msgid "Off Sandwich"
+msgstr "샌드위치 앞바다"
+
+#. data/spots.json: tastyleaf_sea.name
+msgid "Off Tastyleaf"
+msgstr "테이스티리프 앞바다"
+
 msgid "Off the beat"
 msgstr "박자를 놓쳤어요"
+
+#. data/spots.json: triangle_sea.name
+msgid "Off Triangle"
+msgstr "트라이앵글 앞바다"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5298,6 +5359,10 @@ msgstr "낡은 천막, 텐트라기보다 기운 자국투성이지만, 바람�
 #. data/places.json: Old Fuhrair.name
 msgid "Old Fuhrair"
 msgstr "옛 푸레어"
+
+#. data/spots.json: old_fuhrair.name
+msgid "Old Fuhrair ice"
+msgstr "옛 푸레어 얼음 위"
 
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
@@ -6495,6 +6560,10 @@ msgstr "모래 폭풍"
 msgid "Sandwich"
 msgstr "샌드위치"
 
+#. data/spots.json: sandwich_shore.name
+msgid "Sandwich shore"
+msgstr "샌드위치 해안"
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
 msgstr "산데이"
@@ -7378,6 +7447,10 @@ msgstr "여름"
 msgid "Sundeath"
 msgstr "선데스"
 
+#. data/spots.json: sundeath_lake.name
+msgid "Sundeath lake"
+msgstr "선데스 호수"
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "순나하이"
@@ -7453,6 +7526,10 @@ msgstr "\"딸이 참 귀엽더군. 돌처럼 푹 자던데. %s까지 다 갚아.
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
+msgstr "스위트레이크"
+
+#. data/spots.json: sweetlake.name
+msgid "Sweetlake"
 msgstr "스위트레이크"
 
 #. data/fish.json: rusiara.region
@@ -7603,6 +7680,10 @@ msgstr "맛은 끝내주지만, 믿을 수 없이 빨리 몸을 통과한다."
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "테이스티리프"
+
+#. data/spots.json: tastyleaf_docks.name
+msgid "Tastyleaf docks"
+msgstr "테이스티리프 부두"
 
 msgid "TBD"
 msgstr "미정"
@@ -8203,6 +8284,10 @@ msgstr "오늘. %s"
 msgid "Tolerideme"
 msgstr "톨레리데메"
 
+#. data/spots.json: tolerideme_lake.name
+msgid "Tolerideme lake"
+msgstr "톨레리데메 호수"
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "톨레리데메 레드"
@@ -8373,6 +8458,10 @@ msgstr "보물! %s"
 #. data/places.json: Triangle.name
 msgid "Triangle"
 msgstr "트라이앵글"
+
+#. data/spots.json: triangle_shore.name
+msgid "Triangle shore"
+msgstr "트라이앵글 해안"
 
 #. data/achievements.json: trinket_collector.name
 msgid "Trinket Collector"
@@ -8618,6 +8707,14 @@ msgstr "수채화 지도"
 msgid "Waterfall"
 msgstr "워터폴"
 
+#. data/spots.json: waterfall_lower.name
+msgid "Waterfall lower docks"
+msgstr "워터폴 아래 부두"
+
+#. data/spots.json: waterfall_upper.name
+msgid "Waterfall upper docks"
+msgstr "워터폴 위 부두"
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "손 흔들고 계속 가기"
@@ -8833,6 +8930,10 @@ msgstr "윙가 깃펜"
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "윙가레스트"
+
+#. data/spots.json: wingarest_lake.name
+msgid "Wingarest lake"
+msgstr "윙가레스트 호수"
 
 #. data/calendar.json: season
 msgid "Winter"

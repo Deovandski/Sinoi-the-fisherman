@@ -2,7 +2,7 @@
 
 Issue #838. Deovandski: "we need to add a background for every fishing location. Propose that."
 
-**Status: proposal.** Nothing here is built yet. Deo picks what to keep, and anything marked *ask Deo* needs his word first.
+**Status: built as placeholders** (2026-12-16). Deo approved it ("All good", "Everything else is good so go for it"): three waves in this order, placeholders first from `tools/mock_art.py` ("That way it makes it easier for MorningSaph to tweak later. Try to keep it as lore accurate as possible."), and Waterfall drawn twice, the upper docks waiting for the elevator ride (#848). What was built is in the white paper, [07 › A background for every fishing place](../white-paper/07-fishing-scene.md).
 
 ## Where we are
 
@@ -87,8 +87,8 @@ Three of Deo's answers are weather, so they use the `always` list #838 added (`s
 - Endlessboil: "Big rocky mountain with boiling big lake in the center. Some sulphuric water. Steaming always."
 - Lighthouse villages: share one base.
 
-## Still open for Deo
+## His answers to the last three (2026-12-16)
 
-1. Is three waves the right order, or should a place you care about most come first?
-2. Placeholders first from `tools/mock_art.py`, or straight to MorningSaph for the final art?
-3. Waterfall: is the background its lower docks (rainier) or the upper docks above the cliff?
+1. Three waves, in this order: "yes".
+2. "placeholder first. That way it makes it easier for MorningSaph to tweak later. Try to keep it as lore accurate as possible."
+3. Waterfall: "do both. Actually, make a ticket as the player to pay a tool to ride the waterfall ride uptown. So technically there are two fishing zones." (#848)

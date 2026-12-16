@@ -1165,6 +1165,10 @@ msgstr "نُزُل بلوكد رود"
 msgid "Blood"
 msgstr "بلاد"
 
+#. data/spots.json: blood_lake.name
+msgid "Blood lake"
+msgstr "بحيرة بلاد"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1174,6 +1178,10 @@ msgstr "بحيرات بلاد وسويت ليك"
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "بحيرات بلاد وبحر توليريديمي"
+
+#. data/spots.json: blood_river.name
+msgid "Blood riverbank"
+msgstr "ضفة نهر بلاد"
 
 #. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
 msgid "Blood Sausage"
@@ -1192,6 +1200,7 @@ msgstr "طلاء القارب"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "بحيرة بويلينغ"
 
@@ -1656,6 +1665,10 @@ msgstr "نُزُل كوكونا"
 msgid "Cocona Island"
 msgstr "كوكونا آيلاند"
 
+#. data/spots.json: cocona_shore.name
+msgid "Cocona Island shore"
+msgstr "شاطئ كوكونا آيلاند"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "قشرة كوكونا"
@@ -1817,6 +1830,10 @@ msgstr "صيادو الكرورو"
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "صيادو كرورو يسدّون الدرب ويهمهمون في وجه حقيبة سينوي."
+
+#. data/spots.json: cruro_river.name
+msgid "Cruro swamps"
+msgstr "مستنقعات كرورو"
 
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
@@ -3070,6 +3087,10 @@ msgstr "طالبت فورواي بقرضك الأخير. شارتك نظيفة،
 msgid "Forway calls in the debt"
 msgstr "فورواي تطالب بالدين"
 
+#. data/spots.json: forway_docks.name
+msgid "Forway docks"
+msgstr "أرصفة فورواي"
+
 msgid "Forway embassy"
 msgstr "سفارة فورواي"
 
@@ -3179,6 +3200,10 @@ msgstr "فريداي"
 msgid "Freeish"
 msgstr "فريئيش"
 
+#. data/spots.json: freeish_sea.name
+msgid "Freeish Bay"
+msgstr "خليج فريئيش"
+
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
@@ -3187,6 +3212,10 @@ msgstr "فريئيش باي وفوركووترز وبحيرة لوكوورم"
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "أخضر فريئيش"
+
+#. data/spots.json: freeish_river.name
+msgid "Freeish riverbank"
+msgstr "ضفة نهر فريئيش"
 
 msgid "Fresh fish! Come and have a look!"
 msgstr "سمك طازج! تعال وألقِ نظرة!"
@@ -3241,6 +3270,10 @@ msgstr "فورير"
 #. data/styles.json: frost.name (a look sold at a style shop)
 msgid "Fuhrair Frost"
 msgstr "صقيع فورير"
+
+#. data/spots.json: fuhrair_lake.name
+msgid "Fuhrair lakeshore"
+msgstr "ضفاف بحيرة فورير"
 
 #. data/achievements.json: full_net.name
 msgid "Full Net"
@@ -3306,6 +3339,10 @@ msgstr "غانيرامي باي، حيث تلتقي مياه غانيرامي ب
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
 msgstr "اخترعتها غانيرامي وما زالت تصنع الأفضل: سفر بعيد بثمن زهيد."
+
+#. data/spots.json: ganyrami_shore.name
+msgid "Ganyrami pier"
+msgstr "رصيف غانيرامي"
 
 msgid "Generous timing"
 msgstr "توقيت متسامح"
@@ -4972,6 +5009,10 @@ msgstr "برك ميدريدج"
 msgid "Midridge Ponds, at the desert's edge"
 msgstr "برك ميدريدج، على حافة الصحراء"
 
+#. data/spots.json: midridge_river.name
+msgid "Midridge riverbank"
+msgstr "ضفة نهر ميدريدج"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "ميدووتر"
@@ -5486,12 +5527,32 @@ msgstr "بالطبع سمكة غانيرامي لصّة: خواتم وأزرار
 msgid "Off"
 msgstr "إيقاف"
 
+#. data/spots.json: cocona_sea.name
+msgid "Off Cocona Island"
+msgstr "قبالة كوكونا آيلاند"
+
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "قبالة الساحل الجنوبي لفريئيش، بين كليفباي وكوكونا آيلاند."
 
+#. data/spots.json: ganyrami_sea.name
+msgid "Off Ganyrami"
+msgstr "قبالة غانيرامي"
+
+#. data/spots.json: sandwich_sea.name
+msgid "Off Sandwich"
+msgstr "قبالة ساندويتش"
+
+#. data/spots.json: tastyleaf_sea.name
+msgid "Off Tastyleaf"
+msgstr "قبالة تيستي ليف"
+
 msgid "Off the beat"
 msgstr "خارج الإيقاع"
+
+#. data/spots.json: triangle_sea.name
+msgid "Off Triangle"
+msgstr "قبالة ترايانغل"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5523,6 +5584,10 @@ msgstr "قماش قديم، رقعه أكثر من الخيمة نفسها، ل�
 #. data/places.json: Old Fuhrair.name
 msgid "Old Fuhrair"
 msgstr "أولد فورير"
+
+#. data/spots.json: old_fuhrair.name
+msgid "Old Fuhrair ice"
+msgstr "جليد أولد فورير"
 
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
@@ -6730,6 +6795,10 @@ msgstr "عاصفة رملية"
 msgid "Sandwich"
 msgstr "ساندويتش"
 
+#. data/spots.json: sandwich_shore.name
+msgid "Sandwich shore"
+msgstr "شاطئ ساندويتش"
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
 msgstr "سانداي"
@@ -7648,6 +7717,10 @@ msgstr "الصيف"
 msgid "Sundeath"
 msgstr "صنديث"
 
+#. data/spots.json: sundeath_lake.name
+msgid "Sundeath lake"
+msgstr "بحيرة صنديث"
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "سوناهاي"
@@ -7723,6 +7796,10 @@ msgstr "«ابنتك لطيفة. تنام كالحجر. ادفع لنا كل ش�
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
+msgstr "سويت ليك"
+
+#. data/spots.json: sweetlake.name
+msgid "Sweetlake"
 msgstr "سويت ليك"
 
 #. data/fish.json: rusiara.region
@@ -7873,6 +7950,10 @@ msgstr "طعمها مذهل، لكنها تمر عبرك بسرعة لا تصد�
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "تيستي ليف"
+
+#. data/spots.json: tastyleaf_docks.name
+msgid "Tastyleaf docks"
+msgstr "أرصفة تيستي ليف"
 
 msgid "TBD"
 msgstr "لم يُحدَّد"
@@ -8478,6 +8559,10 @@ msgstr "اليوم. %s"
 msgid "Tolerideme"
 msgstr "توليريديمي"
 
+#. data/spots.json: tolerideme_lake.name
+msgid "Tolerideme lake"
+msgstr "بحيرة توليريديمي"
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "أحمر توليريديمي"
@@ -8648,6 +8733,10 @@ msgstr "كنز! %s"
 #. data/places.json: Triangle.name
 msgid "Triangle"
 msgstr "ترايانغل"
+
+#. data/spots.json: triangle_shore.name
+msgid "Triangle shore"
+msgstr "شاطئ ترايانغل"
 
 #. data/achievements.json: trinket_collector.name
 msgid "Trinket Collector"
@@ -8893,6 +8982,14 @@ msgstr "خريطة بالألوان المائية"
 msgid "Waterfall"
 msgstr "ووترفول"
 
+#. data/spots.json: waterfall_lower.name
+msgid "Waterfall lower docks"
+msgstr "أرصفة ووترفول السفلى"
+
+#. data/spots.json: waterfall_upper.name
+msgid "Waterfall upper docks"
+msgstr "أرصفة ووترفول العليا"
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "لوّح وتابِع"
@@ -9123,6 +9220,10 @@ msgstr "ريشة كتابة وينغا"
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "وينغاريست"
+
+#. data/spots.json: wingarest_lake.name
+msgid "Wingarest lake"
+msgstr "بحيرة وينغاريست"
 
 #. data/calendar.json: season
 msgid "Winter"

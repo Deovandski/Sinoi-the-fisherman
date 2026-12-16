@@ -1145,6 +1145,10 @@ msgstr "ब्लॉक्ड रोड इन"
 msgid "Blood"
 msgstr "ब्लड"
 
+#. data/spots.json: blood_lake.name
+msgid "Blood lake"
+msgstr "ब्लड झील"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1154,6 +1158,10 @@ msgstr "ब्लड लेक्स और स्वीटलेक"
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
 msgstr "ब्लड लेक्स और टॉलरिडीम सी"
+
+#. data/spots.json: blood_river.name
+msgid "Blood riverbank"
+msgstr "ब्लड नदी किनारा"
 
 #. data/restaurants.json: blood_sausage.name (a dish from the World Lore, served at Blood)
 msgid "Blood Sausage"
@@ -1172,6 +1180,7 @@ msgstr "नाव का रंग"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "बॉयलिंग झील"
 
@@ -1636,6 +1645,10 @@ msgstr "कोकोना इन"
 msgid "Cocona Island"
 msgstr "कोकोना आइलैंड"
 
+#. data/spots.json: cocona_shore.name
+msgid "Cocona Island shore"
+msgstr "कोकोना आइलैंड तट"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "कोकोना खोल"
@@ -1797,6 +1810,10 @@ msgstr "क्रूरो शिकारी"
 #. data/road_events.json: cruro_hunters.text (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "क्रूरो शिकारी रास्ता रोकते हैं और सिनोई के बैकपैक पर घुरघुराते हैं।"
+
+#. data/spots.json: cruro_river.name
+msgid "Cruro swamps"
+msgstr "क्रूरो दलदल"
 
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
@@ -2930,6 +2947,10 @@ msgstr "फ़ॉरवे ने तुम्हारा पिछला क�
 msgid "Forway calls in the debt"
 msgstr "फ़ॉरवे क़र्ज़ वसूलता है"
 
+#. data/spots.json: forway_docks.name
+msgid "Forway docks"
+msgstr "फ़ॉरवे घाट"
+
 msgid "Forway embassy"
 msgstr "फ़ॉरवे दूतावास"
 
@@ -3039,6 +3060,10 @@ msgstr "फ़्रीडे"
 msgid "Freeish"
 msgstr "फ़्रीइश"
 
+#. data/spots.json: freeish_sea.name
+msgid "Freeish Bay"
+msgstr "फ़्रीइश खाड़ी"
+
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
@@ -3047,6 +3072,10 @@ msgstr "फ़्रीइश बे, फ़ोर्कवॉटर्स औ�
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "फ़्रीइश हरियाला"
+
+#. data/spots.json: freeish_river.name
+msgid "Freeish riverbank"
+msgstr "फ़्रीइश नदी किनारा"
 
 msgid "Fresh fish! Come and have a look!"
 msgstr "ताज़ी मछली! आओ, देख तो लो!"
@@ -3101,6 +3130,10 @@ msgstr "फ़ुरेयर"
 #. data/styles.json: frost.name (a look sold at a style shop)
 msgid "Fuhrair Frost"
 msgstr "फ़ुरेयर फ़्रॉस्ट"
+
+#. data/spots.json: fuhrair_lake.name
+msgid "Fuhrair lakeshore"
+msgstr "फ़ुरेयर झील किनारा"
 
 #. data/achievements.json: full_net.name
 msgid "Full Net"
@@ -3166,6 +3199,10 @@ msgstr "गैनीरामी बे, जहाँ गैनीरामी �
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
 msgstr "गैनीरामी ने इसे बनाया, और आज भी सबसे अच्छा वहीं बनता है: सस्ते में दूर तक सफ़र।"
+
+#. data/spots.json: ganyrami_shore.name
+msgid "Ganyrami pier"
+msgstr "गैनीरामी जेटी"
 
 msgid "Generous timing"
 msgstr "उदार टाइमिंग"
@@ -4796,6 +4833,10 @@ msgstr "मिडरिज तालाब"
 msgid "Midridge Ponds, at the desert's edge"
 msgstr "मिडरिज तालाब, रेगिस्तान के किनारे"
 
+#. data/spots.json: midridge_river.name
+msgid "Midridge riverbank"
+msgstr "मिडरिज नदी किनारा"
+
 #. data/waters.json: S3.name
 msgid "Midwater"
 msgstr "मिडवॉटर"
@@ -5306,12 +5347,32 @@ msgstr "गैनीरामी की मछली चोर ही होग�
 msgid "Off"
 msgstr "बंद"
 
+#. data/spots.json: cocona_sea.name
+msgid "Off Cocona Island"
+msgstr "कोकोना आइलैंड से दूर समुद्र"
+
 #. data/water_map.json: S5.where
 msgid "Off Freeish's south coast, between Cliffbay and Cocona Island."
 msgstr "फ़्रीइश के दक्षिणी तट के पास, क्लिफ़बे और कोकोना आइलैंड के बीच।"
 
+#. data/spots.json: ganyrami_sea.name
+msgid "Off Ganyrami"
+msgstr "गैनीरामी से दूर समुद्र"
+
+#. data/spots.json: sandwich_sea.name
+msgid "Off Sandwich"
+msgstr "सैंडविच से दूर समुद्र"
+
+#. data/spots.json: tastyleaf_sea.name
+msgid "Off Tastyleaf"
+msgstr "टेस्टीलीफ़ से दूर समुद्र"
+
 msgid "Off the beat"
 msgstr "ताल से बाहर"
+
+#. data/spots.json: triangle_sea.name
+msgid "Off Triangle"
+msgstr "ट्राइएंगल से दूर समुद्र"
 
 #. data/road_events.json: guards_fishing.text (an event on the road; kid friendly, plain words)
 msgid "Off-duty Sanbi guards are fishing by the road and share their tricks."
@@ -5343,6 +5404,10 @@ msgstr "पुराना कैनवास, तंबू कम पैबं�
 #. data/places.json: Old Fuhrair.name
 msgid "Old Fuhrair"
 msgstr "ओल्ड फ़ुरेयर"
+
+#. data/spots.json: old_fuhrair.name
+msgid "Old Fuhrair ice"
+msgstr "ओल्ड फ़ुरेयर की बर्फ़"
 
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
@@ -6542,6 +6607,10 @@ msgstr "रेतीला तूफ़ान"
 msgid "Sandwich"
 msgstr "सैंडविच"
 
+#. data/spots.json: sandwich_shore.name
+msgid "Sandwich shore"
+msgstr "सैंडविच तट"
+
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Sannday"
 msgstr "सैनडे"
@@ -7432,6 +7501,10 @@ msgstr "गर्मी"
 msgid "Sundeath"
 msgstr "सनडेथ"
 
+#. data/spots.json: sundeath_lake.name
+msgid "Sundeath lake"
+msgstr "सनडेथ झील"
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "सुन्नाहाई"
@@ -7507,6 +7580,10 @@ msgstr "\"प्यारी बिटिया है तुम्हारी�
 
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
+msgstr "स्वीटलेक"
+
+#. data/spots.json: sweetlake.name
+msgid "Sweetlake"
 msgstr "स्वीटलेक"
 
 #. data/fish.json: rusiara.region
@@ -7657,6 +7734,10 @@ msgstr "स्वाद लाजवाब, पर पेट से अविश
 #. data/places.json: Tastyleaf.name
 msgid "Tastyleaf"
 msgstr "टेस्टीलीफ़"
+
+#. data/spots.json: tastyleaf_docks.name
+msgid "Tastyleaf docks"
+msgstr "टेस्टीलीफ़ घाट"
 
 msgid "TBD"
 msgstr "तय नहीं"
@@ -8258,6 +8339,10 @@ msgstr "आज। %s"
 msgid "Tolerideme"
 msgstr "टॉलरिडीम"
 
+#. data/spots.json: tolerideme_lake.name
+msgid "Tolerideme lake"
+msgstr "टॉलरिडीम झील"
+
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "टॉलरिडीम लाल"
@@ -8428,6 +8513,10 @@ msgstr "ख़ज़ाना! %s"
 #. data/places.json: Triangle.name
 msgid "Triangle"
 msgstr "ट्राइएंगल"
+
+#. data/spots.json: triangle_shore.name
+msgid "Triangle shore"
+msgstr "ट्राइएंगल तट"
 
 #. data/achievements.json: trinket_collector.name
 msgid "Trinket Collector"
@@ -8673,6 +8762,14 @@ msgstr "जलरंग नक्शा"
 msgid "Waterfall"
 msgstr "वॉटरफ़ॉल"
 
+#. data/spots.json: waterfall_lower.name
+msgid "Waterfall lower docks"
+msgstr "वॉटरफ़ॉल निचला घाट"
+
+#. data/spots.json: waterfall_upper.name
+msgid "Waterfall upper docks"
+msgstr "वॉटरफ़ॉल ऊपरी घाट"
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "हाथ हिलाकर आगे बढ़ें"
@@ -8891,6 +8988,10 @@ msgstr "विंगा की लिखने वाली पंख"
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "विंगारेस्ट"
+
+#. data/spots.json: wingarest_lake.name
+msgid "Wingarest lake"
+msgstr "विंगारेस्ट झील"
 
 #. data/calendar.json: season
 msgid "Winter"

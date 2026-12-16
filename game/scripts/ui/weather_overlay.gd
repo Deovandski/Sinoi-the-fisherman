@@ -81,6 +81,17 @@ func _draw_kind(k: String, w: float, h: float) -> void:
 				var y0 := fposmod(float(i * 67 % 191) * h / 191.0 + _t * (18.0 + float(i % 4) * 5.0), h)
 				var r := 1.0 if i % 3 else 2.0
 				draw_rect(Rect2(roundf(x0), roundf(y0), r, r), Color(1, 1, 1, 0.85))
+		"steam":
+			# Not a weather: the Boiling Lake's steam, always on (spots.json
+			# 'always', issue #838; Land.md › Endlessboil: "always boiling and
+			# generating clouds & mist"). Warm puffs rise off the water and fade.
+			draw_rect(Rect2(0, 0, w, h), Color(0.95, 0.93, 0.88, 0.12))
+			for i in 14:
+				var life := fposmod(_t * 0.18 + float(i) / 14.0, 1.0)
+				var x := fposmod(float(i * 47 % 181) * w / 181.0 + sin(_t * 0.5 + i) * 6.0, w)
+				var y := h * (0.62 - life * 0.5)
+				var r := 4.0 + life * 10.0
+				draw_circle(Vector2(roundf(x), roundf(y)), r, Color(1, 0.98, 0.94, 0.28 * (1.0 - life)))
 		"fog":
 			draw_rect(Rect2(0, 0, w, h), Color(0.8, 0.84, 0.88, 0.25))
 			for i in 5:
