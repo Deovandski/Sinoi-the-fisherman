@@ -5,7 +5,7 @@ extends RefCounted
 ## back on him, like his Steen: sad, his fights are harder and he tires faster.
 ##
 ##   ItanemaCare.morning(save)              # Trip.dawn: her pearls, the day's drop, gifts landing
-##   ItanemaCare.send(save, "rag_doll", at) # bought at a toy store and sent home
+##   ItanemaCare.send(save, "doll_sanbi", at) # bought at a toy store and sent home
 ##   ItanemaCare.mood(save)                 # {"id", "name", "difficulty", "drain", "tone"}
 ##   ItanemaCare.difficulty(save)           # added to every fight (0..1)
 ##   ItanemaCare.drain(save)                # energy drain multiplier (1 when she's fine)

@@ -4,10 +4,11 @@
 		"Her happiness runs 0 to 100 and starts at 'start'. Each morning (Trip.dawn) it drops by 'daily_drop' because she misses him, and her 'daily_pearls' are paid from his purse, with what's owed first.",
 		"Deovandski: \"Itanema will require 3 pearls a day, everyday, plus gifts.\" A day he can't pay costs her 'missed_drop' happiness and the pearls are owed (\"Both\", when asked).",
 		"A gift adds its 'happy'. 'gift_days' is about how often she needs one (Deovandski: \"I am proposing a gift per 20 days\"): the daily drop is set so a gift that often keeps her steady.",
-		"Gifts are bought at a toy store (every market, its own stock: 'sold_at', '*' for every one) and sent home by Winga mail, landing after Winga.days to Sanbi (0 in Sanbi: at once).",
+		"Gifts are bought at a toy store (a market's own stock: 'sold_at', '*' for every one; a market that sells none has no toy store) and sent home by Winga mail, landing after Winga.days to Sanbi (0 in Sanbi: at once).",
 		"'moods' are the stages by happiness, worst first: a sad one makes his fights harder ('difficulty', added like the Steen's) and tires him faster ('drain', like staying up) (\"Both\", when asked), and shows a warning card.",
 		"'shells' is the handheld's colour for each fight box look (styles.json); a look without one gets its screen's colour, lightened.",
-		"The gifts are everyday toys, Claude's first list for Deo to approve: her doll (#729: \"Itanema up top playing with a doll\") and her little fish toy (the book's art) first."
+		"The gifts are the World Lore's toys (HusbandOutWorld P16, Deovandski 2026-12-16: \"Carved fishes from different places. Rag dolls in different clothing.\"): a carved fish of each place's own fish (its Fauna habitat) and a rag doll in each place's clothing (City.md and Kingdoms.md).",
+		"'no_toys' are markets with no toy store: Bahyum is a castle of Walking Skins (Beasts.md), nobody makes toys there."
 	],
 	"start": 70,
 	"daily_drop": 2,
@@ -29,14 +30,24 @@
 		"frost": "8fb8d8",
 		"red": "a3232f"
 	},
+	"no_toys": ["Bahyum"],
 	"gifts": [
-		{"id": "rag_doll", "name": "Rag doll", "about": "A soft doll in a little blue dress.", "pearls": 18, "happy": 30, "sold_at": ["Sanbi", "Tastyleaf", "Tolerideme", "Freeish"]},
-		{"id": "wooden_fish", "name": "Carved wooden fish", "about": "A fish toy like the one she sleeps with.", "pearls": 12, "happy": 22, "sold_at": ["Sanbi", "Ganyrami", "Triangle", "Freeish", "Deltacross"]},
-		{"id": "hair_ribbon", "name": "Hair ribbon", "about": "A bright ribbon for her bangs.", "pearls": 6, "happy": 12, "sold_at": ["*"]},
-		{"id": "spinning_top", "name": "Spinning top", "about": "A painted top that hums as it spins.", "pearls": 10, "happy": 18, "sold_at": ["Forway", "Flatland", "Blood", "Waterfall"]},
-		{"id": "shell_necklace", "name": "Shell necklace", "about": "Little shells on a string.", "pearls": 14, "happy": 24, "sold_at": ["Triangle", "Cocona Island", "Sandwich", "Tastyleaf"]},
-		{"id": "kite", "name": "Kite", "about": "A paper kite with a long tail.", "pearls": 20, "happy": 32, "sold_at": ["Flatland", "Wingarest", "Fuhrair"]},
-		{"id": "picture_book", "name": "Picture book", "about": "Pictures of the kingdoms, for when she's older.", "pearls": 25, "happy": 38, "sold_at": ["Forway", "Tolerideme", "SweetLake"]},
-		{"id": "music_box", "name": "Music box", "about": "It plays a little tune when opened.", "pearls": 40, "happy": 50, "sold_at": ["Forway", "Sundeath"]}
+		{"id": "carved_sanbi", "name": "Carved Sanbi", "about": "A wooden Sanbi, painted like the ones off the docks.", "pearls": 12, "happy": 22, "sold_at": ["Sanbi", "Tastyleaf", "Triangle", "Endlessfog"]},
+		{"id": "carved_karkoi", "name": "Carved Karkoi", "about": "A wooden Karkoi, like the ones around the ferry.", "pearls": 12, "happy": 22, "sold_at": ["Deltacross"]},
+		{"id": "carved_kasabodi", "name": "Carved Kasabodi", "about": "A wooden Kasabodi from Ganyrami Bay.", "pearls": 12, "happy": 22, "sold_at": ["Ganyrami", "Cocona Island"]},
+		{"id": "carved_hotasol", "name": "Carved Hotasol", "about": "A wooden Hotasol from Freeish Bay.", "pearls": 12, "happy": 22, "sold_at": ["Freeish"]},
+		{"id": "carved_zanfuku", "name": "Carved Zanfuku", "about": "A wooden Zanfuku from the Blood Lakes.", "pearls": 12, "happy": 22, "sold_at": ["Blood", "SweetLake"]},
+		{"id": "carved_trutawa", "name": "Carved Trutawa", "about": "A wooden Trutawa from the Tolerideme Sea.", "pearls": 12, "happy": 22, "sold_at": ["Tolerideme", "Wingarest", "Waterfall"]},
+		{"id": "carved_rakili", "name": "Carved Rakili", "about": "A wooden Rakili from the Midridge Ponds.", "pearls": 12, "happy": 22, "sold_at": ["Midridge"]},
+		{"id": "doll_sanbi", "name": "Sanbi rag doll", "about": "In fish leather and a sailor bandana.", "pearls": 18, "happy": 30, "sold_at": ["Sanbi", "Sandwich"]},
+		{"id": "doll_tastyleaf", "name": "Tastyleaf rag doll", "about": "Sanbi clothes, made of Croro leather.", "pearls": 18, "happy": 30, "sold_at": ["Tastyleaf"]},
+		{"id": "doll_triangle", "name": "Triangle rag doll", "about": "Triangle cuts in its little shirt.", "pearls": 18, "happy": 30, "sold_at": ["Triangle"]},
+		{"id": "doll_freeish", "name": "Freeish rag doll", "about": "In white, with colored embroidery.", "pearls": 18, "happy": 30, "sold_at": ["Freeish", "Deltacross", "Flatland"]},
+		{"id": "doll_tolerideme", "name": "Tolerideme rag doll", "about": "Colorful layers and a little hat.", "pearls": 18, "happy": 30, "sold_at": ["Tolerideme", "Waterfall", "Wingarest"]},
+		{"id": "doll_blood", "name": "Blood rag doll", "about": "In hunting clothes for warm weather.", "pearls": 18, "happy": 30, "sold_at": ["Blood", "SweetLake"]},
+		{"id": "doll_ganyrami", "name": "Ganyrami rag doll", "about": "Light, simple clothes for the muggy forest.", "pearls": 18, "happy": 30, "sold_at": ["Ganyrami"]},
+		{"id": "doll_gandew", "name": "Gandew rag doll", "about": "In a heavy overdress that shines in the sun.", "pearls": 18, "happy": 30, "sold_at": ["Gandew", "Fuhrair", "Old Fuhrair"]},
+		{"id": "doll_sundeath", "name": "Sundeath rag doll", "about": "In Sundeath's Egyptian-themed clothes.", "pearls": 18, "happy": 30, "sold_at": ["Sundeath"]},
+		{"id": "doll_forway", "name": "Forway rag doll", "about": "A mix of every kingdom's clothes.", "pearls": 18, "happy": 30, "sold_at": ["Forway"]}
 	]
 }

@@ -70,10 +70,10 @@ func _test_gifts() -> void:
 	save.pearls = 200
 	var cfg: Dictionary = ItanemaCare.config()
 	ItanemaCare.state(save).happy = 40
-	var doll := ItanemaCare.gift("rag_doll")
-	_check(ItanemaCare.send(save, "rag_doll", "Sanbi") == int(save.play.day), "in Sanbi it lands today")
+	var doll := ItanemaCare.gift("doll_sanbi")
+	_check(ItanemaCare.send(save, "doll_sanbi", "Sanbi") == int(save.play.day), "in Sanbi it lands today")
 	_check(ItanemaCare.happy(save) == 40 + int(doll.happy) and int(save.pearls) == 200 - int(doll.pearls), "she has it at once, and he paid")
-	var lands := ItanemaCare.send(save, "music_box", "Forway")
+	var lands := ItanemaCare.send(save, "doll_forway", "Forway")
 	_check(lands == int(save.play.day) + Winga.days("Forway", "Sanbi") and lands > int(save.play.day), "from Forway it lands with the Winga (day %d)" % lands)
 	var h := ItanemaCare.happy(save)
 	_check((ItanemaCare.state(save).mail as Array).size() == 1 and ItanemaCare.happy(save) == h, "on its way, not yet hers")
@@ -82,7 +82,7 @@ func _test_gifts() -> void:
 	ItanemaCare.morning(save)
 	_check((ItanemaCare.state(save).mail as Array).is_empty() and ItanemaCare.happy(save) > h - 10, "it reaches her the morning it lands")
 	save.pearls = 0
-	_check(ItanemaCare.send(save, "music_box", "Forway") == -1, "no gift he can't pay for")
+	_check(ItanemaCare.send(save, "doll_forway", "Forway") == -1, "no gift he can't pay for")
 	_check(int(cfg.gift_days) * int(cfg.daily_drop) <= 50, "a gift every %d days keeps her steady" % int(cfg.gift_days))
 
 
@@ -112,7 +112,8 @@ func _test_stores() -> void:
 		_check(somewhere, "%s is sold at some market" % g.id)
 	for p in Travel.places():
 		var id: String = str(p.get("id", "")) if typeof(p) == TYPE_DICTIONARY else str(p)
-		_check(ItanemaCare.has_store(id) == Market.has_market(id), "%s: a toy store where there's a market" % id)
+		var none: bool = id in (ItanemaCare.config().get("no_toys", []) as Array)
+		_check(ItanemaCare.has_store(id) == (Market.has_market(id) and not none), "%s: a toy store where there's a market" % id)
 
 
 ## Her card among Sinoi's warnings when she's sad or her keep is owed.

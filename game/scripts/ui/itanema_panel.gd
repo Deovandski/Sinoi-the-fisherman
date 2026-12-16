@@ -1,7 +1,7 @@
 class_name ItanemaPanel
 extends Control
 ## Itanema's panel (issue #839): her handheld, how she is, her keep and her
-## last gift; and where there's a toy store (every market has its own stock,
+## last gift; and where there's a toy store (every market but Bahyum has its own stock,
 ## Deovandski: "Market will have a new 'toy store' button on all cities"),
 ## its gifts, bought and sent home by Winga. Back closes it.
 ##
@@ -93,7 +93,7 @@ func _build() -> void:
 		_box.add_child(UiParts.paragraph(_note, 8, Color("ffd166")))
 	var gifts := ItanemaCare.gifts_at(place)
 	if gifts.is_empty():
-		_box.add_child(UiParts.paragraph(tr("There's no toy store here. Every market has one."), 7, Color("9fc3d6")))
+		_box.add_child(UiParts.paragraph(tr("There's no toy store here."), 7, Color("9fc3d6")))
 		return
 	_box.add_child(UiParts.line(tr("Toy store"), 9, Color("f3e3b3")))
 	_box.add_child(Money.text(tr("Purse: %s"), [int(_save.get("pearls", 0))], 7, Color("ffd166")))

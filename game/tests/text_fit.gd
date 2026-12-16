@@ -427,7 +427,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				var keep_her: Variant = (ItanemaCare.state(save) as Dictionary).duplicate(true)
 				ItanemaCare.state(save).happy = 10
 				ItanemaCare.state(save).owed = 6
-				ItanemaCare.state(save).mail = [{"gift": "music_box", "arrives": int(save.play.day) + 3}]
+				ItanemaCare.state(save).mail = [{"gift": "doll_forway", "arrives": int(save.play.day) + 3}]
 				var her := ItanemaPanel.open(screen, "Forway")
 				await _frames()
 				her.set("_note", TranslationServer.translate("Sent by Winga: it reaches her in %d day.").replace("%d", "3"))
