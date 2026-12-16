@@ -1379,6 +1379,9 @@ msgstr "การ์ด"
 msgid "Carved Soreno"
 msgstr "โซเรโนแกะสลัก"
 
+msgid "Cast a line anywhere with water and land a fish."
+msgstr "เหวี่ยงเบ็ดที่ไหนก็ได้ที่มีน้ำ แล้วตกปลาขึ้นมาสักตัว"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "เหวี่ยงเข้าฝูง!"
@@ -1426,6 +1429,9 @@ msgstr "จับปลา 500 ตัว"
 #. data/achievements.json: lukewarm_catch.about
 msgid "Catch a Fihi."
 msgstr "จับฟีฮี"
+
+msgid "Catch a fish"
+msgstr "ตกปลาสักตัว"
 
 #. data/achievements.json: night_shift.about
 msgid "Catch a fish at night."
@@ -3220,6 +3226,9 @@ msgstr "ไปเล่นเกมเถอะ แต่ถ้าคุณเ�
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
 msgstr "ค้นให้หมด"
+
+msgid "Go to sleep"
+msgstr "เข้านอน"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "ไปที่นี่ หมุนรอกเพื่อเลือกวิธี: เกวียนรวมของอาณาจักร (หรือเรือรวมในทะเล) ด้วยค่าโดยสารปกติ เดินฟรีแต่ช้ากว่า เกวียนส่วนตัวที่มีเตียงและผู้คุ้มกัน หรือถ้ามีเอกัวก็ขี่ไป บางครั้งพ่อค้าจะเสนอให้นั่งฟรี ค่าโดยสารนับทุกวงระหว่างทาง"
@@ -6641,6 +6650,9 @@ msgstr[0] "ขายปลา %d ตัว: %s"
 msgid "Sell 500 fish."
 msgstr "ขายปลา 500 ตัว"
 
+msgid "Sell a fish"
+msgstr "ขายปลาสักตัว"
+
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
 msgstr "ขายปลาที่ตลาด"
@@ -6960,6 +6972,9 @@ msgstr "ข้าม"
 
 msgid "Sleep"
 msgstr "นอน"
+
+msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
+msgstr "นอนสักคืน: ที่บ้านในซันบี ที่โรงเตี๊ยม หรือระหว่างทาง"
 
 msgid "Sleep at home (free)"
 msgstr "นอนที่บ้าน (ฟรี)"
@@ -8015,6 +8030,9 @@ msgstr "ตัวละครทั้งหมดโค้งให้คุณ
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr "ข่าวเงียบไปแล้ว: ไม่มี %s ในตำนานถูกตกได้ที่ %s ทันเวลา"
 
+msgid "The world is yours!"
+msgstr "โลกนี้เป็นของคุณ!"
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr "แผนที่โลกเป็นเส้นชั้นความสูงแบบนักสำรวจ"
@@ -8445,6 +8463,9 @@ msgstr "ใต้แสงดาว"
 msgid "Unlocked %s"
 msgstr "ปลดล็อก %s"
 
+msgid "Unsure? See the quests!"
+msgstr "ไม่แน่ใจ? ดูภารกิจสิ!"
+
 msgid "Up through the ice!"
 msgstr "ขึ้นทะลุน้ำแข็ง!"
 
@@ -8661,6 +8682,9 @@ msgstr "สิ่งที่เกมได้รับ"
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "ของที่ยึดไปครอบคลุมหนี้ทั้งหมดแล้ว ตราของเขาสะอาด แต่ฟอร์เวย์จะไม่ให้เขากู้อีก"
+
+msgid "What to do next?"
+msgstr "ทำอะไรต่อดี?"
 
 msgid "What went wrong, in a few words"
 msgstr "อะไรผิดพลาด สั้นๆ"

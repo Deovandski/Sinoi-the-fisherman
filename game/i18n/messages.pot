@@ -1593,6 +1593,10 @@ msgstr ""
 msgid "Carved Soreno"
 msgstr ""
 
+#: scripts/map/quests.gd
+msgid "Cast a line anywhere with water and land a fish."
+msgstr ""
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr ""
@@ -1639,6 +1643,10 @@ msgstr ""
 
 #. data/achievements.json: lukewarm_catch.about
 msgid "Catch a Fihi."
+msgstr ""
+
+#: scripts/map/quests.gd
+msgid "Catch a fish"
 msgstr ""
 
 #. data/achievements.json: night_shift.about
@@ -3783,6 +3791,10 @@ msgstr ""
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
+msgstr ""
+
+#: scripts/map/quests.gd
+msgid "Go to sleep"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -7807,7 +7819,12 @@ msgstr[1] ""
 msgid "Sell 500 fish."
 msgstr ""
 
+#: scripts/map/quests.gd
+msgid "Sell a fish"
+msgstr ""
+
 #. data/achievements.json: first_sale.about
+#: scripts/map/quests.gd
 msgid "Sell a fish at a market."
 msgstr ""
 
@@ -8207,6 +8224,10 @@ msgstr ""
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
 msgid "Sleep"
+msgstr ""
+
+#: scripts/map/quests.gd
+msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr ""
 
 #: scripts/inn_screen.gd
@@ -9441,6 +9462,10 @@ msgstr ""
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "The world is yours!"
+msgstr ""
+
 #. data/styles.json: contour_map.about (a look sold at a style shop)
 msgid "The world map as a surveyor's height rings."
 msgstr ""
@@ -9950,6 +9975,10 @@ msgstr ""
 msgid "Unlocked %s"
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Unsure? See the quests!"
+msgstr ""
+
 #: scripts/fight/modes/ice_jig.gd
 msgid "Up through the ice!"
 msgstr ""
@@ -10192,6 +10221,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "What to do next?"
 msgstr ""
 
 #: scripts/ui/report_panel.gd

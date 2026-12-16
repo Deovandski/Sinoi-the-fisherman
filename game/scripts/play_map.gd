@@ -1078,6 +1078,29 @@ func _open_market_menu() -> void:
 
 ## The town's restaurant over the map (issue #712). Closing it shows his
 ## energy, purse and backpack as the meal left them.
+## The first three quests are done (issue #840; Deovandski: "Once those 3
+## quests are done, we display a pop-up. What to do next? The world is yours!
+## Unsure? See the quests! <insert journal button>. Have a close dialog message
+## as standard"): once a game, on the map.
+func _first_steps_done() -> void:
+	if not is_inside_tree() or not Quests.first_finished(SaveManager.data):
+		return
+	for c in get_children():
+		if c is CatchDialog:
+			return   # one card at a time
+	Quests.first_told(SaveManager.data)
+	SaveManager.save_local()
+	var card := CatchDialog.new()
+	add_child(card)
+	card.chosen.connect(func(_c: int):
+		card.queue_free()
+		JournalBack.scene = "res://scenes/play_map.tscn"
+		get_tree().change_scene_to_file("res://scenes/journal.tscn"), CONNECT_ONE_SHOT)
+	card.open(HudIcons.journal(), tr("What to do next?"), [tr("The world is yours!"), tr("Unsure? See the quests!")], [tr("Journal")])
+	card.closable(func(): card.queue_free())
+	Sound.play("ui_tap")
+
+
 ## Sinoi's panel (#836): his battery and warning cards, opened at `id` (a
 ## tap on a card, or A on one in the Sinoi tab). Its buttons are what he can
 ## do about each here (_sinoi_actions).
@@ -1707,6 +1730,7 @@ func next_place(from: String, dir: Vector2) -> String:
 
 func _refresh_status() -> void:
 	var play: Dictionary = SaveManager.data.get("play", {})
+	_first_steps_done.call_deferred()
 	for child in _status.get_children():
 		_status.remove_child(child)
 		child.queue_free()
