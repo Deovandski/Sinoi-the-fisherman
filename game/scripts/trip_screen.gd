@@ -113,6 +113,8 @@ func _ready() -> void:
 	_float_watch.hooked.connect(_on_hooked)
 	_float_watch.missed.connect(_on_missed)
 	_sky.kind = _weather()
+	_sky.always = SpotCatalog.spot(str(_trip.get("spot", ""))).get("always", [])   # Endlessfog's fog (#838)
+	_scene.weather = _sky.kind
 	_sky.offset_top = STAGE_TOP
 	_sky.bottom_from = func() -> float: return size.y if _stage.beside else _stage.meter_top() - 2.0
 	_scene.season = Seasons.now(_save)   # the backgrounds follow the seasons (issue #154)
@@ -124,7 +126,7 @@ func _ready() -> void:
 	_scene.show_name = false
 	_trip_music()
 	# Until the night art exists (issue #48), the scene is tinted, by the clock (#834).
-	_scene.modulate = FishingScene.tint_at(TimeKeeper.minute(_save))
+	_scene.modulate = FishingScene.tint_at(TimeKeeper.minute(_save), _weather())
 
 	var top := HBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -459,7 +461,7 @@ func _spend(seconds: float) -> bool:
 	var r := TimeKeeper.play(_save, seconds, (2.0 if _net_on else 1.0) * Trip.energy_rate(_save))
 	_scene.energy_part = TimeKeeper.bar_left(_save)
 	# The light follows the clock: it turns over the timehunk before sunset and sunrise (#834).
-	_scene.modulate = FishingScene.tint_at(TimeKeeper.minute(_save))
+	_scene.modulate = FishingScene.tint_at(TimeKeeper.minute(_save), _sky.kind)
 	if int(r.bars) > 0:
 		SaveManager.save_local()
 		_refresh()
@@ -523,6 +525,7 @@ func _turn(kind: String) -> void:
 ## A new day on the water: today's weather over the scene, the season's look.
 func _new_day() -> void:
 	_sky.kind = _weather()
+	_scene.weather = _sky.kind
 	var season := Seasons.now(_save)
 	if season != _scene.season:
 		_scene.season = season

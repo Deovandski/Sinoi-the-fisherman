@@ -16,6 +16,7 @@ func _init() -> void:
 	_test_energy()
 	_test_sun()
 	_test_tint()
+	_test_lore_night()
 	_test_waits()
 	_test_picture()
 	if _failures == 0:
@@ -105,6 +106,22 @@ func _test_tint() -> void:
 	_check(FishingScene.tint_at(dawn - 2.0 * half - 1.0) == FishingScene.NIGHT_TINT, "a timehunk before sunrise it's still night")
 	_check(FishingScene.tint_at(dawn - half).is_equal_approx(FishingScene.SUNRISE_TINT), "halfway, the sunrise's pink")
 	_check(FishingScene.tint_at(dawn).is_equal_approx(Color.WHITE), "full day as it turns to Daytime")
+
+
+## The lore's night and cloudy nights (#838): moonlit green, darker under
+## clouds, a cloudy day unchanged; clear skies without clouds; Endlessfog's fog.
+func _test_lore_night() -> void:
+	var night := FishingScene.tint_at(TimeKeeper.sunset() + TimeKeeper.half_minutes())
+	_check(night.g > night.r and night.g > night.b, "the night is the moon's green (%s)" % str(night))
+	var cloudy := FishingScene.tint_at(TimeKeeper.sunset() + TimeKeeper.half_minutes(), "cloudy")
+	_check(cloudy.g < night.g and cloudy.r < night.r, "a cloudy night is darker")
+	var noon := TimeKeeper.start() + 4.0 * TimeKeeper.half_minutes()
+	_check(FishingScene.tint_at(noon, "storm") == Color.WHITE, "clouds don't darken the day")
+	var clouds: Dictionary = Weather.config().get("clouds", {})
+	_check(int(clouds.get("clear", {}).get("passes", 1)) == 0 and int(clouds.get("cloudy", {}).get("passes", 0)) >= 2, "no clouds when it's clear, more when it's cloudy")
+	for k in Weather.kinds():
+		_check(clouds.has(k) and Weather.config().get("night_dark", {}).has(k), "the %s weather says how its clouds look and how dark its night is" % k)
+	_check(SpotCatalog.spot("endlessfog").get("always", []).has("fog"), "Endlessfog always has fog")
 
 
 func _test_waits() -> void:

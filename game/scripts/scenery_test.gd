@@ -55,7 +55,9 @@ func _ready() -> void:
 	var names := PackedStringArray()
 	for sp in _spots:
 		names.append(tr(str(sp.get("name", sp.id))))
-	var spot := UiParts.picker(names, func(i: int): _scene.set_spot(str(_spots[i].id)))
+	var spot := UiParts.picker(names, func(i: int):
+		_scene.set_spot(str(_spots[i].id))
+		_sky.always = _spots[i].get("always", []))   # Endlessfog's fog (#838)
 	spot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spot.add_theme_font_size_override("font_size", 7)
 	top.add_child(spot)
@@ -85,7 +87,10 @@ func _ready() -> void:
 	var weather_names := PackedStringArray()
 	for k in kinds:
 		weather_names.append(Weather.label(str(k)))
-	var weather := UiParts.picker(weather_names, func(i: int): _sky.kind = str(kinds[i]))
+	var weather := UiParts.picker(weather_names, func(i: int):
+		_sky.kind = str(kinds[i])
+		_scene.weather = _sky.kind   # the clouds and the night's dark follow it (#838)
+		_scene.modulate = tint_at(_minute, _sky.kind))
 	weather.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	weather.add_theme_font_size_override("font_size", 7)
 	row.add_child(weather)
@@ -134,12 +139,12 @@ func _set_minute(m: float) -> void:
 	_watch.minute = _minute
 	_name.text = tr(TimeKeeper.name_at(_minute))
 	_part.text = tr("Nighttime") if TimeKeeper.is_night_at(_minute) else tr("Daytime")
-	_scene.modulate = tint_at(_minute)
+	_scene.modulate = tint_at(_minute, _sky.kind)
 
 
 ## The scene's tint at minute `m`, as a trip turns it: FishingScene.tint_at (#834).
-static func tint_at(m: float) -> Color:
-	return FishingScene.tint_at(m)
+static func tint_at(m: float, weather := "clear") -> Color:
+	return FishingScene.tint_at(m, weather)
 
 
 ## Sinoi on the left, a little below the middle; the watch at the bottom right.

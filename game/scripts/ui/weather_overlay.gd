@@ -15,6 +15,12 @@ var kind := "clear":
 	set(value):
 		kind = value
 		queue_redraw()
+## Weather that's always here, on top of `kind` (spots.json 'always': the
+## fog at Endlessfog, issue #838).
+var always: Array = []:
+	set(value):
+		always = value
+		queue_redraw()
 var bottom := 0.0
 var bottom_from := Callable()
 
@@ -29,7 +35,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if kind == "clear":
+	if kind == "clear" and always.is_empty():
 		return
 	_t += delta
 	if kind == "storm":
@@ -43,11 +49,20 @@ func _draw() -> void:
 	var b := float(bottom_from.call()) if bottom_from.is_valid() else bottom
 	var h := clampf(b, 0.0, size.y) if b > 0.0 else size.y
 	var w := size.x
-	match kind:
+	var kinds := [kind]
+	for k in always:
+		if not kinds.has(k):
+			kinds.append(k)
+	for k in kinds:
+		_draw_kind(str(k), w, h)
+
+
+func _draw_kind(k: String, w: float, h: float) -> void:
+	match k:
 		"cloudy":
 			draw_rect(Rect2(0, 0, w, h), Color(0.55, 0.6, 0.68, 0.18))
 		"rain", "storm":
-			var heavy := kind == "storm"
+			var heavy := k == "storm"
 			draw_rect(Rect2(0, 0, w, h), Color(0.1, 0.14, 0.24, 0.38 if heavy else 0.2))
 			var drops := 70 if heavy else 40
 			var speed := 220.0 if heavy else 160.0
