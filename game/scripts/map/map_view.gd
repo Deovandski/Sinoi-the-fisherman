@@ -48,6 +48,12 @@ const STONE := Vector2(5.0, 3.5)       # a stone's half-width and half-height at
 const PASSED_DARK := 0.6               # a circle he's been at: its colour, this much darker
 
 var texture: Texture2D
+## A place the intro quest line points to (issue #887: "Go to Waterfall (use
+## the flash to guide the user)"): a gold ring pulses round it ("" for none).
+var glow_place := "":
+	set(value):
+		glow_place = value
+		queue_redraw()
 var here := ""
 var selected := ""
 var trip := {}:
@@ -250,8 +256,8 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
-	if not trip.is_empty():
-		queue_redraw()   # the chevrons march
+	if not trip.is_empty() or (glow_place != "" and not AccessSettings.calm):
+		queue_redraw()   # the chevrons march, the ring pulses
 
 
 ## The whole trip as one screen polyline, leg after leg (a leg with no
@@ -428,6 +434,11 @@ func _draw() -> void:
 		draw_circle(at, 3.0, color)
 		if id == here:
 			draw_arc(at, 6.0, 0.0, TAU, 16, HERE, 1.0)
+		if id == glow_place:
+			# Pulses out from the marker; steady with Reduce flashing and motion.
+			var k := 0.0 if AccessSettings.calm else fmod(Time.get_ticks_msec() / 900.0, 1.0)
+			draw_arc(at, 7.0 + 5.0 * k, 0.0, TAU, 24, Color(HERE, 1.0 - 0.7 * k), 2.0)
+			draw_arc(at, 8.0, 0.0, TAU, 24, INK, 1.0)
 		var label := tr(str(p.get("name", id)))
 		var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
 		var pos := (at + Vector2(-w / 2.0, 12.0)).round()

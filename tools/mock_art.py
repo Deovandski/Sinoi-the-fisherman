@@ -2685,6 +2685,15 @@ TOY_DRESS = {   # rag doll: its clothes, like the place's
 
 def toy_icon(gift):
     img = new(16, 16)
+    if gift == "zico_gift":   # Zico's present for Itanema (issue #887): a wrapped toy
+        rect(img, 2, 6, 13, 14, "red")
+        rect(img, 2, 6, 13, 7, "red_dk")
+        rect(img, 7, 6, 8, 14, "gold")                              # the ribbon down
+        rect(img, 2, 10, 13, 10, "gold")                            # and across
+        poly(img, [(7, 6), (3, 2), (4, 6)], "gold")                 # the bow
+        poly(img, [(8, 6), (12, 2), (11, 6)], "gold")
+        put(img, 7, 5, "yellow")
+        return outline(img, "ink")
     if gift.startswith("carved_"):
         poly(img, [(2, 8), (6, 4), (11, 5), (11, 11), (6, 12)], "wood")
         poly(img, [(11, 8), (15, 4), (15, 12)], "wood_dk")          # the tail
@@ -2733,6 +2742,148 @@ def itanema_play(frame):
     doll = toy_icon("doll_sanbi")
     img.alpha_composite(doll, (x + 9, y - 2 - lift))
     return outline(img, "ink")
+
+
+# --- The intro quest line (issue #887) ------------------------------------------------------------
+# Zico Sanbi Half-Cruro, from his character sheet (HusbandOutWorld Legacy/
+# Behind The Scenes/Illustrations/Characters/Zico Sanbi Half-Cruro.png): a
+# dark olive Cruro, a spiky green crest under a pointed olive cap, yellow
+# eyes, a cream robe laced at the neck, a gold chain, a black belt, a tail,
+# and his brown notebook, which he waves to say hi (Characters.md: "He waves
+# his notebook around to call attention").
+
+def draw_zico(wave=0, jaw=False):
+    img = new(64, 64)
+    # The tail, out behind him to the right.
+    for k in range(14):
+        x, y = 38 + k, 50 + round(k * 0.6)
+        rect(img, x, y, x, y + max(1, 3 - k // 5), "cruro")
+    # Legs and clawed feet under the robe.
+    for x0 in (26, 34):
+        rect(img, x0, 50, x0 + 4, 59, "cruro")
+        put(img, x0 + 1, 54, "cruro_dk")
+        rect(img, x0 - 1, 60, x0 + 5, 61, "cruro_dk")
+        for t in range(3):
+            put(img, x0 + t * 2, 62, "cruro_dk")
+    # The robe: cream, wider at the hem, laced at the neck.
+    poly(img, [(24, 30), (40, 30), (44, 52), (20, 52)], "sand")
+    line(img, 21, 51, 43, 51, "tan")
+    line(img, 31, 31, 33, 35, "ink")                                 # the lacing
+    line(img, 33, 31, 31, 35, "ink")
+    rect(img, 23, 41, 41, 42, "ink")                                 # the black belt
+    rect(img, 31, 42, 32, 47, "ink")                                 # its hanging end
+    # The gold chain round his neck.
+    for x, y in ((25, 30), (25, 32), (26, 34), (28, 36), (30, 37), (34, 37), (36, 36), (38, 34), (39, 32), (39, 30)):
+        put(img, x, y, "gold")
+    # The left arm down, holding the robe's side.
+    rect(img, 20, 32, 22, 42, "sand")
+    rect(img, 20, 43, 22, 45, "cruro")
+    # The right arm up, waving his notebook (it swings with `wave`).
+    hx, hy = [(46, 10), (49, 12), (46, 10), (43, 12)][wave % 4]
+    for d in range(3):
+        line(img, 41 + d, 32, hx + d - 1, hy + 8, "sand")
+    rect(img, hx - 1, hy + 6, hx + 2, hy + 8, "cruro")             # the hand
+    rect(img, hx - 3, hy - 2, hx + 4, hy + 6, "rust")               # the notebook
+    rect(img, hx - 3, hy - 2, hx - 2, hy + 6, "wood_dk")            # its spine
+    for k in range(3):
+        line(img, hx - 1, hy + k * 2, hx + 2 - (k + wave) % 2, hy + k * 2, "wood_dk")   # his scribbles
+    # The throat, and the head seen from the front.
+    rect(img, 29, 26, 35, 30, "cruro_lt")
+    rect(img, 24, 12, 40, 26, "cruro")
+    rect(img, 25, 26, 39, 28, "cruro")                               # the wide snout
+    put(img, 24, 12, "ink"); put(img, 40, 12, "ink")
+    rect(img, 30, 22, 31, 22, "cruro_dk"); rect(img, 33, 22, 34, 22, "cruro_dk")   # the nostrils
+    for (x, y) in ((26, 14), (37, 17), (27, 20)):
+        put(img, x, y, "cruro_dk")                                   # scale scratches
+    # Yellow eyes with a slit.
+    for ex in (27, 35):
+        rect(img, ex, 17, ex + 2, 18, "cruro_eye")
+        put(img, ex + 1, 17, "ink"); put(img, ex + 1, 18, "ink")
+    # The mouth: a jagged grin, or open for a grunt.
+    if jaw:
+        rect(img, 27, 25, 37, 27, "plum_dk")
+        for x in range(28, 37, 2):
+            put(img, x, 25, "white")
+    else:
+        for x in range(26, 38):
+            put(img, x, 25 + (x % 2), "ink")
+    # The crest: green spikes up and swept to his right, then the pointed cap.
+    for k, (x, h) in enumerate([(28, 7), (31, 11), (34, 10), (38, 9), (41, 7), (43, 5)]):
+        for j in range(h):
+            w = max(1, (j * 3) // h + 1)
+            yy = 11 - h + j
+            rect(img, x + j // 3 - w // 2, yy, x + j // 3 + w // 2, yy, "crest" if k % 2 else "crest_dk")
+    poly(img, [(25, 12), (32, 2), (39, 12)], "pine")                  # the cap
+    line(img, 32, 4, 32, 11, "crest")
+    put(img, 32, 2, "orange")                                        # its little bead
+    return outline(img, "ink")
+
+
+def itanema_cake(frame):
+    """Home (issue #887): Itanema at 3 dreams of a Finger Cake and tugs at
+    Sinoi's hand to go and get her some."""
+    w, h = 96, 72
+    img = new(w, h)
+    planks(img, 0, 0, w - 1, 47, "wood_dk", "ink", 12)               # the wall, as when she plays
+    rect(img, 6, 8, 28, 26, "blue")                                  # the window on the sea
+    rect(img, 6, 20, 28, 26, "blue_dk")
+    rect(img, 16, 8, 17, 26, "wood")
+    rect(img, 6, 16, 28, 17, "wood")
+    rect(img, 0, 48, w - 1, h - 1, "wood")                           # the floor
+    for x in range(0, w, 8):
+        line(img, x, 48, x, h - 1, "wood_dk")
+    line(img, 0, 48, w - 1, 48, "ink")
+    tug = frame % 2
+    # Sinoi standing on the right, leaning a little as she pulls.
+    sx = 66 - tug
+    rect(img, sx - 3, 52, sx - 1, 66, "blue_dk"); rect(img, sx + 1, 52, sx + 3, 66, "blue_dk")   # legs
+    rect(img, sx - 4, 67, sx - 1, 68, "ink"); rect(img, sx + 1, 67, sx + 4, 68, "ink")           # shoes
+    rect(img, sx - 5, 33, sx + 5, 52, "blue_dk")                     # the overalls
+    for y in range(34, 52, 2):
+        for x in range(sx - 4 + (y // 2) % 2, sx + 5, 2):
+            put(img, x, y, "blue")
+    rect(img, sx - 4, 22, sx + 4, 32, "skin_lt")                     # his head
+    rect(img, sx - 4, 30, sx + 4, 32, "skin")
+    rect(img, sx - 4, 20, sx + 2, 21, "grey_lt")                     # grey hair
+    rect(img, sx + 3, 22, sx + 4, 26, "grey_lt")
+    put(img, sx - 2, 26, "ink")                                      # looking down at her
+    put(img, sx - 4, 28, "wood_dk")
+    line(img, sx - 5, 29, sx - 7, 30, "wood")                        # his Steen
+    # His arm down to her, his hand in hers.
+    hand = (sx - 9, 44 + tug)
+    for d in (0, 1):
+        line(img, sx - 5, 35 + d, hand[0], hand[1] + d, "skin_lt")
+    # Itanema, leaning back as she pulls.
+    ix, iy = 44 - tug, 46
+    rect(img, ix - 4, iy, ix + 4, iy + 9, "ink")                    # black hair
+    ellipse(img, ix, iy + 5, 3, 3, "skin_lt")
+    rect(img, ix - 3, iy + 1, ix + 3, iy + 2, "ink")                 # straight bangs
+    put(img, ix - 1, iy + 5, "wood_dk"); put(img, ix + 2, iy + 5, "wood_dk")
+    put(img, ix, iy + 7, "pink")                                     # an O of a mouth: please!
+    rect(img, ix - 5, iy + 9, ix + 4, iy + 18, "blue")               # her dress
+    rect(img, ix - 3, iy + 19, ix - 2, iy + 22, "skin_lt"); rect(img, ix + 1, iy + 19, ix + 2, iy + 22, "skin_lt")
+    for d in (0, 1):
+        line(img, ix + 3, iy + 11 + d, hand[0], hand[1] + d, "skin_lt")   # both hands on his
+    # Her thought: a bubble with a Finger Cake in it, bobbing.
+    by = 14 + (frame // 2) % 2
+    put(img, ix - 3, iy - 3, "white")
+    rect(img, ix - 6, iy - 7, ix - 5, iy - 6, "white")
+    ellipse(img, ix - 8, by + 8, 11, 9, "white")
+    img.alpha_composite(food_icon("cake"), (ix - 16, by))
+    return outline(img, "ink")
+
+
+def build_intro_line():
+    hi = [draw_zico(wave=w, jaw=j) for w, j in [(0, False), (1, True), (2, False), (3, True)]]
+    write_sheet(os.path.join(OUT, "characters", "zico.png"), [("hi", hi, [200, 200, 200, 200])])
+    for f in range(4):
+        save(itanema_cake(f), os.path.join(OUT, "home", "itanema_cake_%d.png" % f))
+    sheet = new(64 * 4 + 96 * 2, 72, RGB["navy_dk"])
+    for i, img in enumerate(hi):
+        sheet.alpha_composite(img, (64 * i, 4))
+    for f in range(2):
+        sheet.alpha_composite(itanema_cake(f), (256 + 96 * f, 0))
+    save(scaled(sheet, 3), os.path.join(DOCS, "intro_line.png"))
 
 
 def build_toys():
@@ -5165,6 +5316,7 @@ def main():
     build_grill()
     build_junk()
     build_toys()
+    build_intro_line()
     build_scientist()
     boats = build_boats()
     spots = build_spots()

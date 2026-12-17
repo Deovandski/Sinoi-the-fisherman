@@ -107,6 +107,8 @@ func _test_moods() -> void:
 func _test_stores() -> void:
 	_check(ItanemaCare.has_store("Sanbi") and ItanemaCare.has_store("Forway"), "Sanbi and Forway have toy stores")
 	for g in ItanemaCare.config().get("gifts", []):
+		if (g.get("sold_at", []) as Array).is_empty():
+			continue   # Zico's gift comes from him, not a store (#887)
 		var somewhere := false
 		for p in Travel.places():
 			var id: String = str(p.get("id", "")) if typeof(p) == TYPE_DICTIONARY else str(p)

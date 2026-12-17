@@ -709,6 +709,10 @@ msgstr "Một sợi dây leo bị đứt, loại chỉ mọc ở nơi lạnh."
 msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
 msgstr "Một con cá sa mạc nhỏ mà dai sức. Chạm để kéo nó lên trước khi nó ngoằn ngoèo chui lại vào bùn."
 
+#. data/itanema.json: gifts.zico_gift.about
+msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
+msgstr "Một món đồ chơi gói vải đỏ, Zico Half-Cruro tặng Itanema."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "Một chuyến câu tốn %s; bạn có %s."
@@ -1493,6 +1497,10 @@ msgstr "Mang mẻ cá của anh đến, tôi trả giá công bằng!"
 msgid "Bring one"
 msgstr "Mang một con tới"
 
+#. data/intro_quests.json: steps.bring_cakes.title
+msgid "Bring them to Itanema"
+msgstr "Mang đến cho Itanema"
+
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
 msgstr "Khách sạn Mỏ Gãy"
@@ -1539,6 +1547,10 @@ msgstr "Kiểu nút"
 
 msgid "Buttons"
 msgstr "Nút"
+
+#. data/intro_quests.json: steps.buy_cakes.title
+msgid "Buy 10 Finger Cakes"
+msgstr "Mua 10 Finger Cake"
 
 msgid "Buy and carry"
 msgstr "Mua và mang theo"
@@ -1661,6 +1673,7 @@ msgstr "Trutawa khắc gỗ"
 msgid "Carved Zanfuku"
 msgstr "Zanfuku khắc gỗ"
 
+#. data/intro_quests.json: steps.catch.text
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "Thả câu ở bất cứ đâu có nước và câu lên một con cá."
 
@@ -1712,6 +1725,7 @@ msgstr "Câu 500 con cá."
 msgid "Catch a Fihi."
 msgstr "Câu một con Fihi."
 
+#. data/intro_quests.json: steps.catch.title
 msgid "Catch a fish"
 msgstr "Câu một con cá"
 
@@ -3094,6 +3108,10 @@ msgstr "Finger Cake"
 msgid "Finger Cake Pack"
 msgstr "Gói Finger Cake"
 
+#, c-format
+msgid "Finger Cakes: %d of %d"
+msgstr "Finger Cake: %d / %d"
+
 msgid "Finished"
 msgstr "Đã xong"
 
@@ -3669,6 +3687,14 @@ msgstr "Cho một White Roundie một con cá tại lễ hội ở Freeish."
 msgid "Give a White Roundie a fish."
 msgstr "Cho một White Roundie một con cá."
 
+#. data/intro_quests.json: steps.bring_cakes.text
+msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
+msgstr "Tặng Itanema 10 Finger Cake ở Nhà tại Sanbi."
+
+#. data/intro_quests.json: steps.give_gift.title
+msgid "Give the gift to Itanema"
+msgstr "Tặng quà cho Itanema"
+
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
 msgstr "Cho chúng một con cá"
@@ -3676,6 +3702,10 @@ msgstr "Cho chúng một con cá"
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
 msgstr "Cho họ một con cá để làm nhanh"
+
+#. data/intro_quests.json: steps.give_gift.text
+msgid "Give Zico's gift to Itanema at Home in Sanbi."
+msgstr "Tặng quà của Zico cho Itanema ở Nhà tại Sanbi."
 
 #, c-format
 msgid "Give: %s"
@@ -3721,11 +3751,16 @@ msgstr "Đi chơi game đi, nhưng nếu bạn là dev, hoặc thuộc kiểu t�
 msgid "Go through it all"
 msgstr "Lục soát hết"
 
+#. data/intro_quests.json: steps.sleep.title
 msgid "Go to sleep"
 msgstr "Đi ngủ"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Đi đến nơi này. Xoay guồng để chọn cách đi: Xe Chung của vương quốc (hoặc Thuyền Chung trên biển) với giá vé thường, đi bộ miễn phí nhưng chậm hơn, Xe Riêng có giường và hộ tống, hoặc nếu có Egua thì cưỡi nó. Đôi khi thương nhân mời đi nhờ miễn phí. Giá vé tính mọi vòng trên đường."
+
+#. data/intro_quests.json: steps.go_waterfall.title
+msgid "Go to Waterfall"
+msgstr "Đến Waterfall"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -4232,6 +4267,10 @@ msgstr[0] "Kéo lên %d mẻ!"
 #, c-format
 msgid "Have %s/%d"
 msgstr "Có %s/%d"
+
+#. data/intro_quests.json: cards.zico
+msgid "He also has a gift for Itanema!"
+msgstr "Anh ấy còn có quà cho Itanema nữa!"
 
 #. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
@@ -4752,6 +4791,9 @@ msgstr "Itanema"
 msgid "Itanema and the endings"
 msgstr "Itanema và các kết thúc"
 
+msgid "Itanema has her Finger Cakes!"
+msgstr "Itanema đã có Finger Cake rồi!"
+
 msgid "Itanema is fine at home."
 msgstr "Itanema ở nhà vẫn ổn."
 
@@ -4763,6 +4805,10 @@ msgstr "Itanema ở nhà đang buồn. Lo cho bé khiến các trận đấu c�
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "Itanema ở nhà rất buồn. Lo cho bé khiến các trận đấu của anh khó hơn nhiều, và anh mau mệt hơn."
+
+#. data/intro_quests.json: cards.cakes
+msgid "Itanema wants Finger Cakes!"
+msgstr "Itanema muốn ăn Finger Cake!"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4802,6 +4848,7 @@ msgstr "Trang sức"
 msgid "Join in"
 msgstr "Tham gia"
 
+#. data/intro_quests.json: cards.end
 msgid "Journal"
 msgstr "Nhật ký"
 
@@ -5050,6 +5097,10 @@ msgstr "Để nó chạy..."
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "Để họ xem"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Let's go!"
+msgstr "Đi thôi!"
 
 #, c-format
 msgid "Level %d"
@@ -7528,9 +7579,11 @@ msgstr[0] "Bán %d con cá: %s"
 msgid "Sell 500 fish."
 msgstr "Bán 500 con cá."
 
+#. data/intro_quests.json: steps.sell.title
 msgid "Sell a fish"
 msgstr "Bán một con cá"
 
+#. data/intro_quests.json: steps.sell.text
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
 msgstr "Bán một con cá ở chợ."
@@ -7656,6 +7709,10 @@ msgstr "Bé cần %d Pearls mỗi ngày, và thỉnh thoảng một món quà."
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "Cô ấy ghi chép rồi trả tiền cho bạn. +%d XP."
+
+#. data/intro_quests.json: cards.cakes
+msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
+msgstr "Cô bé kéo tay Sinoi: Finger Cake ở Waterfall đi mà!"
 
 #, c-format
 msgid "Shiny %s"
@@ -7882,6 +7939,7 @@ msgstr "Bỏ qua"
 msgid "Sleep"
 msgstr "Ngủ"
 
+#. data/intro_quests.json: steps.sleep.text
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "Ngủ một đêm: ở nhà tại Sanbi, ở quán trọ hoặc trên đường."
 
@@ -8631,6 +8689,10 @@ msgstr "Đang thử"
 msgid "Thank them and walk on"
 msgstr "Cảm ơn họ và đi tiếp"
 
+#. data/intro_quests.json: cards.zico
+msgid "Thanks"
+msgstr "Cảm ơn"
+
 msgid "Thanks, but no"
 msgstr "Cảm ơn, nhưng thôi"
 
@@ -9089,6 +9151,7 @@ msgstr "Cả dàn nhân vật cúi chào bạn. Bạn đã làm tốt hơn Sinoi
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr "Tin đã nguội: không con %s huyền thoại nào được câu ở %s kịp lúc."
 
+#. data/intro_quests.json: cards.end
 msgid "The world is yours!"
 msgstr "Thế giới là của bạn!"
 
@@ -9466,6 +9529,10 @@ msgstr "Đi 500 vòng."
 msgid "Travel here"
 msgstr "Đi đến đây"
 
+#. data/intro_quests.json: steps.go_waterfall.text
+msgid "Travel up the road from Sanbi to Waterfall."
+msgstr "Đi theo con đường từ Sanbi lên Waterfall."
+
 #, c-format
 msgid "Travel: %s"
 msgstr "Đi: %s"
@@ -9608,6 +9675,7 @@ msgstr "Đã mở khóa: %s"
 msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
 msgstr "Mở khóa Chế độ Dev sẽ mở mọi màn hình thử và bản lưu dựng sẵn, nhưng ván này sẽ không nhận thành tựu nữa. Ván mới sẽ khóa lại."
 
+#. data/intro_quests.json: cards.end
 msgid "Unsure? See the quests!"
 msgstr "Chưa chắc? Xem nhiệm vụ!"
 
@@ -9789,6 +9857,10 @@ msgstr "Bến dưới Waterfall"
 msgid "Waterfall upper docks"
 msgstr "Bến trên Waterfall"
 
+#. data/intro_quests.json: steps.buy_cakes.text
+msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."
+msgstr "Quán ăn ở Waterfall bán Finger Cake. Mang 10 cái trong ba lô."
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "Vẫy tay và đi tiếp"
@@ -9854,6 +9926,7 @@ msgstr "Những gì trò chơi nhận được"
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "Những gì họ lấy đã đủ trả nợ. Huy hiệu của anh đã sạch, nhưng Forway sẽ không cho anh vay nữa."
 
+#. data/intro_quests.json: cards.end
 msgid "What to do next?"
 msgstr "Làm gì tiếp đây?"
 
@@ -10224,6 +10297,14 @@ msgstr "Mắt Zanfuku"
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
 msgstr "Mắt Zanfuku, được Tiệm Gel Nari phơi khô và nghiền thành gel nari. Chấm một chút dưới mắt, mặt nước tối dễ nhìn hơn."
+
+#. data/intro_quests.json: cards.zico
+msgid "Zico Half-Cruro says hi!"
+msgstr "Zico Half-Cruro gửi lời chào!"
+
+#. data/itanema.json: gifts.zico_gift.name
+msgid "Zico's gift"
+msgstr "Quà của Zico"
 
 msgid "Zone"
 msgstr "Vùng"

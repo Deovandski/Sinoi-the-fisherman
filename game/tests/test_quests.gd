@@ -19,6 +19,7 @@ func _init() -> void:
 	_test_views()
 	_test_first_steps()
 	_test_first_lights()
+	_test_intro_line()
 	if _failures == 0:
 		print("QUESTS OK")
 	quit(1 if _failures > 0 else 0)
@@ -26,7 +27,7 @@ func _init() -> void:
 
 func _save() -> Dictionary:
 	var save := SaveManagerScript.default_data()
-	save.play.quests.first = true   # the first steps (#840) are tested on their own
+	save.play.quests.intro = {"stage": IntroQuests.stages().size(), "end": true}   # the intro line (#887) is tested on its own
 	return save
 
 
@@ -182,29 +183,77 @@ func _check(ok: bool, what: String) -> void:
 
 
 ## The first steps (#840): catch a fish, sell a fish, go to sleep; handed out
-## tracked, each done on its own counter, then the map's "What to do next?" once.
+## tracked, each done on its own counter; then the intro line's next card
+## (Zico's, #887) is due.
 func _test_first_steps() -> void:
 	var save := SaveManagerScript.default_data()
 	var stats: Dictionary = Achievements.record(save).stats
 	stats["fish_caught"] = 50   # carried from an earlier game: it doesn't count
 	Quests.refresh(save)
-	var firsts := Quests.list(save).filter(func(q): return str(q.kind) == "first")
+	var firsts := IntroQuests.steps(save)
 	_check(firsts.size() == 3, "a new game hands out the three first steps (%d)" % firsts.size())
 	_check(firsts.all(func(q): return str(q.state) == Quests.OPEN and bool(q.tracked)), "open and tracked")
 	_check(firsts.all(func(q): return str(Quests.view(save, q).title) != ""), "each has a title")
 	Quests.refresh(save)
-	_check(Quests.list(save).filter(func(q): return str(q.kind) == "first").size() == 3, "handed out once")
+	_check(IntroQuests.steps(save).size() == 3, "handed out once")
 	stats["fish_caught"] = 51
 	Quests.refresh(save)
-	var by := func(step: String) -> Dictionary:
-		return Quests.list(save).filter(func(q): return str(q.kind) == "first" and str(q.step) == step)[0]
-	_check(str(by.call("catch").state) == Quests.DONE and str(by.call("sell").state) == Quests.OPEN, "a catch ticks off Catch a fish only")
-	_check(not Quests.first_finished(save), "not finished with two left")
+	_check(not IntroQuests.open(save, "catch") and IntroQuests.open(save, "sell"), "a catch ticks off Catch a fish only")
+	_check(IntroQuests.due_card(save) == "", "no card with two left")
 	stats["fish_sold"] = 1
 	save.play.woke = float(save.play.woke) + 600.0   # a night's sleep moves it on
-	_check(Quests.first_finished(save), "all three done: time to say what's next")
-	Quests.first_told(save)
-	_check(not Quests.first_finished(save), "said once")
+	_check(IntroQuests.due_card(save) == "zico", "all three done: Zico's card is due")
+
+
+## The rest of the intro line (#887): Zico's card hands out his gift and
+## "Give the gift to Itanema"; giving it brings Itanema's Finger Cake card;
+## then Go to Waterfall, Buy 10 Finger Cakes and Bring them to Itanema; then
+## the end card, once.
+func _test_intro_line() -> void:
+	var save := SaveManagerScript.default_data()
+	Trip.begin_game(save)
+	Quests.refresh(save)
+	Achievements.record(save).stats["fish_caught"] = 1
+	Achievements.record(save).stats["fish_sold"] = 1
+	save.play.woke = float(save.play.woke) + 600.0
+	_check(IntroQuests.due_card(save) == "zico", "stage 1 done: Zico's card")
+	IntroQuests.advance(save)
+	var bag := Bags.backpack(save.play)
+	_check(ItanemaCare.carried(bag).any(func(t): return str(t.gift) == "zico_gift"), "Thanks: his gift is in the backpack")
+	_check(IntroQuests.open(save, "give_gift") and IntroQuests.due_card(save) == "", "and Give the gift to Itanema is open")
+	_check(IntroQuests.glows(save, "home", "Sanbi") and not IntroQuests.glows(save, "home", "Forway"), "Sanbi's Home button glows, nowhere else's")
+	_check(not ItanemaCare.gifts_at("Sanbi").any(func(g): return str(g.id) == "zico_gift"), "no toy store sells Zico's gift")
+	ItanemaCare.give(save, bag, "zico_gift")
+	IntroQuests.event(save, "give_gift")
+	_check(IntroQuests.due_card(save) == "cakes", "given: Itanema's Finger Cake card")
+	IntroQuests.advance(save)
+	_check(IntroQuests.open(save, "go_waterfall") and IntroQuests.open(save, "buy_cakes") and IntroQuests.open(save, "bring_cakes"), "Let's go!: the three Finger Cake steps")
+	_check(IntroQuests.glow_place(save, "travel") == "Waterfall" and IntroQuests.glows(save, "travel", "Waterfall") and not IntroQuests.glows(save, "travel", "Forway"), "the way to Waterfall glows")
+	_check(not IntroQuests.glows(save, "home") and not IntroQuests.glows(save, "market"), "buying and bringing don't glow")
+	save.location = "Waterfall"
+	Quests.refresh(save)
+	_check(not IntroQuests.open(save, "go_waterfall") and IntroQuests.glow_place(save, "travel") == "", "at Waterfall: done, and the glow goes")
+	save.pearls = 500
+	bag = Bags.backpack(save.play)
+	Food.take_away(save, bag, Food.dish("finger_cake_pack"))
+	for k in 3:
+		Food.take_away(save, bag, Food.dish("finger_cake"))
+	var cakes: Array = IntroQuests.step("buy_cakes").done.carry
+	_check(IntroQuests.carried(save, cakes) == 9 and IntroQuests.open(save, "buy_cakes"), "a pack and three cakes: 9 of 10")
+	var q: Dictionary = IntroQuests.steps(save).filter(func(x): return str(x.step) == "buy_cakes")[0]
+	_check(Quests.view(save, q).progress == [9, 10], "its progress says 9 of 10")
+	_check(not IntroQuests.give_cakes(save), "not enough to give yet")
+	Food.take_away(save, Bags.backpack(save.play), Food.dish("finger_cake"))
+	Quests.refresh(save)
+	_check(not IntroQuests.open(save, "buy_cakes"), "ten carried: Buy 10 Finger Cakes is done")
+	save.location = "Sanbi"
+	_check(IntroQuests.give_cakes(save) and IntroQuests.carried(save, cakes) == 0, "given at home: all ten handed over")
+	_check(Bags.backpack(save.play).pieces.any(func(p): return str(p.item) == "food_finger_cake_pack"), "the empty pack stays, for a refill")
+	_check(IntroQuests.due_card(save) == "end", "the line is done: the end card")
+	IntroQuests.advance(save)
+	_check(IntroQuests.due_card(save) == "" and IntroQuests.finished(save), "shown once, and the line is over")
+	_check(Quests.tracked(save).is_empty(), "nothing of it left on the tracker")
+	_check(IntroQuests.steps(save).size() == 7, "seven steps in all (%d)" % IntroQuests.steps(save).size())
 
 
 ## The first steps on the tracker (#855): a single light each, off until the

@@ -158,6 +158,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/market_badge.tscn 2>&1 | tee /tmp/mbadge.log
           ! grep -q "SCRIPT ERROR" /tmp/mbadge.log
           grep -q "MARKET BADGE OK" /tmp/mbadge.log
+          # The intro quest line on the screens: Zico's card, Itanema's Finger Cakes, the end card (issue #887).
+          ~/godot/godot --headless --path game res://tests/intro_line.tscn 2>&1 | tee /tmp/intro.log
+          ! grep -q "SCRIPT ERROR" /tmp/intro.log
+          grep -q "INTRO LINE OK" /tmp/intro.log
           # The road's circles: from the lore map, stones on the journey (issue #456).
           ~/godot/godot --headless --path game res://tests/route_stones.tscn 2>&1 | tee /tmp/stones.log
           ! grep -q "SCRIPT ERROR" /tmp/stones.log

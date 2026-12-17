@@ -23,6 +23,7 @@ extends RefCounted
 ##   is notified on the quest, not on the embassy screen").
 ## - "achievement": a step toward an achievement the player picked; done when
 ##   it unlocks.
+## - "intro": a step of the intro quest line (IntroQuests, issue #887).
 ## - "rumour": word on the road that a legendary fish was seen at a place
 ##   (#828, the road half of #728): its legends bite more often there until
 ##   "until"; done when that legend is landed there, failed when the word
@@ -35,22 +36,18 @@ extends RefCounted
 ##
 ## In the save, play.quests: {"list": [{"id", "kind", "state" ("open", "done",
 ## "failed"), "tracked", "news", "day", and the kind's own: "ach", "amount",
-## "due", "back", "fish", "place", "until", "step", "base"}], "next": the next
-## id, "first": the first steps were handed out, "first_told": their pop-up
-## was shown}.
+## "due", "back", "fish", "place", "until", "step", "stage", "base"}], "next":
+## the next id, "intro": IntroQuests' own (the stage handed out, the end card
+## shown)}.
 ##
-## The first steps (issue #840, Deovandski: "Catch a fish. Sell a fish. Go to
-## sleep. Those 3 quests basically stablish the barebone of the game"): a new
-## game hands them out, tracked, at its first look at the quests, each with
-## where its counter stood ("base"), so a counter carried from an earlier game
-## doesn't tick them off. Once all three are done, the map says what's next
-## (first_finished, first_told).
+## The intro quest line (the first steps of #840, then Zico's gift and
+## Itanema's Finger Cakes, #887) is IntroQuests' (data/intro_quests.json):
+## refresh() hands its stages out and ticks its steps off.
 
 const OPEN := "open"
 const DONE := "done"
 const FAILED := "failed"
 const MAX_TRACKED := 5   # Deovandski: "track up to 5 quests"
-const FIRST_STEPS := ["catch", "sell", "sleep"]
 
 
 static func state(save: Dictionary) -> Dictionary:
@@ -145,8 +142,8 @@ static func track(save: Dictionary, id: int, on: bool) -> bool:
 ## The open quests being tracked, oldest first: what the world map and the
 ## fishing screen show (QuestTracker).
 static func tracked(save: Dictionary) -> Array:
-	# A done first step stays until the other two are done too (#855).
-	var out := list(save).filter(func(q): return bool(q.get("tracked", false)) and (str(q.state) == OPEN or (str(q.kind) == "first" and str(q.state) == DONE)))
+	# A done intro step stays until the rest of its stage is done too (#855).
+	var out := list(save).filter(func(q): return bool(q.get("tracked", false)) and (str(q.state) == OPEN or (str(q.kind) == IntroQuests.KIND and str(q.state) == DONE)))
 	out.sort_custom(func(a, b): return int(a.id) < int(b.id))
 	return out
 
@@ -172,20 +169,13 @@ static func news_count(save: Dictionary) -> int:
 	return list(save).filter(func(q): return bool(q.get("news", false))).size()
 
 
-## Brings the quests up to date: a new game's first steps are handed out, a
-## first step or an achievement that's reached is done, and word of a legend
-## past its days has gone cold.
+## Brings the quests up to date: the intro quest line's (IntroQuests), an
+## achievement that's reached is done, and word of a legend past its days has
+## gone cold.
 static func refresh(save: Dictionary) -> void:
 	var today := int(save.get("play", {}).get("day", 1))
-	var s := state(save)
-	if not bool(s.get("first", false)):
-		s.first = true
-		for step in FIRST_STEPS:
-			add(save, {"kind": "first", "step": step, "base": first_count(save, step), "news": true, "tracked": true})
+	IntroQuests.refresh(save)
 	for q in list(save):
-		if str(q.kind) == "first" and str(q.state) == OPEN and first_count(save, str(q.step)) > float(q.get("base", 0)):
-			q.state = DONE   # it stays tracked, its light on, until all three are done (#855)
-			q.news = true
 		if str(q.kind) == "rumour" and str(q.state) == OPEN and today > int(q.get("until", 0)):
 			q.state = FAILED
 			q.tracked = false
@@ -194,48 +184,6 @@ static func refresh(save: Dictionary) -> void:
 			q.state = DONE
 			q.tracked = false
 			q.news = true
-	# The first steps leave the tracker together, once all three are done
-	# (#855): until then a done one shows with its light on.
-	var firsts := list(save).filter(func(q): return str(q.kind) == "first")
-	if not firsts.is_empty() and firsts.all(func(q): return str(q.state) == DONE):
-		for q in firsts:
-			q.tracked = false
-
-
-## Is first step `step` ("catch", "sell" or "sleep") handed out and still to do?
-## While "sell" is, the Fishmonger glows to guide him there (issue #880).
-static func first_open(save: Dictionary, step: String) -> bool:
-	refresh(save)
-	return list(save).any(func(q): return str(q.kind) == "first" and str(q.get("step", "")) == step and str(q.state) == OPEN)
-
-
-## Where a first step's counter stands: fish caught, fish sold, or when he
-## last woke (a night's sleep moves it on, Awake.slept).
-static func first_count(save: Dictionary, step: String) -> float:
-	var stats: Dictionary = Achievements.stats(save)   # Dev Mode's scratch counts there (#731)
-	match step:
-		"catch":
-			return float(stats.get("fish_caught", 0))
-		"sell":
-			return float(stats.get("fish_sold", 0))
-		"sleep":
-			return float(save.get("play", {}).get("woke", 0.0))
-	return 0.0
-
-
-## All three first steps are done and the map hasn't said what's next yet.
-static func first_finished(save: Dictionary) -> bool:
-	refresh(save)
-	var s := state(save)
-	if bool(s.get("first_told", false)):
-		return false
-	var firsts := list(save).filter(func(q): return str(q.kind) == "first")
-	return firsts.size() == FIRST_STEPS.size() and firsts.all(func(q): return str(q.state) == DONE)
-
-
-## The map said what's next (once a game).
-static func first_told(save: Dictionary) -> void:
-	state(save).first_told = true
 
 
 ## A blood contract fell due (Bank.overnight): kept, and Forway holds `back`
@@ -288,7 +236,7 @@ static func achievements_open(save: Dictionary) -> Array:
 ## all open. The player's save is never touched.
 static func every_quest(base: Dictionary) -> Dictionary:
 	var save := base.duplicate(true)
-	save.play.quests = {"list": [], "next": 1}
+	save.play.quests = {"list": [], "next": 1, "intro": {"stage": IntroQuests.stages().size(), "end": true}}   # the intro line over
 	save.achievements = Achievements.new_record()
 	var day := int(save.play.get("day", 1))
 	add_contract(save, 1250, day + 3)
@@ -335,14 +283,8 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 			var n := mini(Achievements.progress(save, a), goal)
 			return {"title": TranslationServer.translate(str(a.get("name", q.ach))), "text": TranslationServer.translate(str(a.get("about", ""))),
 				"progress": [n, goal] if goal > 1 else [], "icon": AchievementMedals.texture(a, "unlocked" if str(q.state) == DONE else "locked")}
-		"first":
-			var words := {
-				"catch": [TranslationServer.translate("Catch a fish"), TranslationServer.translate("Cast a line anywhere with water and land a fish."), "hook"],
-				"sell": [TranslationServer.translate("Sell a fish"), TranslationServer.translate("Sell a fish at a market."), "market"],
-				"sleep": [TranslationServer.translate("Go to sleep"), TranslationServer.translate("Sleep a night: at home in Sanbi, at an inn, or on the road."), "home"],
-			}
-			var w: Array = words.get(str(q.get("step", "")), ["", "", "quest"])
-			return {"title": w[0], "text": w[1], "progress": [], "icon": HudIcons.icon(w[2]), "done": str(q.state) == DONE}
+		IntroQuests.KIND:
+			return IntroQuests.view(save, q)
 		"rumour":
 			var fish := FishCatalog.entry(str(q.get("fish", "")))
 			var name := FishCatalog.display_name(fish) if not fish.is_empty() else str(q.get("fish", ""))

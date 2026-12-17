@@ -64,7 +64,7 @@ func _test_new_game() -> void:
 	Trip.start_over(save)
 	Quests.refresh(save)
 	var steps := Quests.list(save)
-	_check(had == 4 and steps.size() == Quests.FIRST_STEPS.size() and steps.all(func(q): return str(q.kind) == "first" and str(q.state) == Quests.OPEN), "a new game's quests start over: just the first steps, open (%d, then %d)" % [had, steps.size()])
+	_check(had == 4 and steps.size() == IntroQuests.stages()[0].steps.size() and steps.all(func(q): return str(q.kind) == IntroQuests.KIND and str(q.state) == Quests.OPEN), "a new game's quests start over: just the first steps, open (%d, then %d)" % [had, steps.size()])
 
 
 func _check(ok: bool, what: String) -> void:

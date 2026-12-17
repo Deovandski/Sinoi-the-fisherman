@@ -37,7 +37,7 @@ static func flash(save: Dictionary) -> bool:
 static func market_glows(save: Dictionary, place: String) -> bool:
 	if flash(save) and place == str(save.get("location", "")):
 		return false
-	return Quests.first_open(save, "sell")
+	return IntroQuests.glows(save, "market", place)
 
 
 static func started(save: Dictionary) -> void:

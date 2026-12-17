@@ -118,6 +118,9 @@ func _build() -> void:
 		_box.add_child(UiParts.paragraph(tr("No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."), 7, Color("9fc3d6")))
 	for t in toys:
 		_box.add_child(_toy_row(t))
+	# The intro quest line (#887): the Finger Cakes she asked for.
+	if IntroQuests.open(_save, "bring_cakes"):
+		_box.add_child(_cakes_row())
 	# The toy store and bed.
 	var row := UiParts.flow_row(3)
 	if ItanemaCare.has_store(ItanemaCare.HOME):
@@ -145,7 +148,43 @@ func _toy_row(t: Dictionary) -> Control:
 	var give := UiParts.small_button(tr("Give"), func(): _give(str(t.gift)))
 	give.set_meta("give", str(t.gift))
 	row.add_child(give)
+	if str(t.gift) == "zico_gift" and IntroQuests.glows(_save, "give"):
+		Glow.on.call_deferred([give])   # the intro line: Zico's gift (#887)
 	return row
+
+
+## The Finger Cakes Itanema asked for (the intro quest line, #887): how many
+## he carries, and Give once he has enough.
+func _cakes_row() -> Control:
+	var dishes: Array = IntroQuests.step("buy_cakes").get("done", {}).get("carry", [])
+	var have := IntroQuests.carried(_save, dishes)
+	var need := IntroQuests.bring_goal()
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	var pic := TextureRect.new()
+	pic.texture = Art.tex("res://assets/placeholder/food/food_cake_icon16.png")
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.custom_minimum_size = Vector2(16, 16)
+	row.add_child(pic)
+	var name := UiParts.line(tr("Finger Cakes: %d of %d") % [mini(have, need), need], 8, Color("eef6fa"))
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(name)
+	var give := UiParts.small_button(tr("Give"), _give_cakes)
+	give.disabled = have < need
+	give.set_meta("give", "finger_cakes")
+	row.add_child(give)
+	return row
+
+
+func _give_cakes() -> void:
+	if not IntroQuests.give_cakes(_save):
+		return
+	_note = tr("Itanema has her Finger Cakes!")
+	Sound.play("fanfare")
+	get_node("/root/SaveManager").save_local()
+	_build()
+	IntroCard.show_due(self)
 
 
 func _give(id: String) -> void:
@@ -153,9 +192,12 @@ func _give(id: String) -> void:
 	if more <= 0 and ItanemaCare.happy(_save) < 100:
 		return
 	_note = tr("She hugs the %s. Happier: +%d.") % [tr(str(ItanemaCare.gift(id).get("name", ""))), more]
+	if id == "zico_gift":
+		IntroQuests.event(_save, "give_gift")   # the intro line (#887): next, her Finger Cakes
 	Sound.play("fanfare")
 	get_node("/root/SaveManager").save_local()
 	_build()
+	IntroCard.show_due(self)
 
 
 func _open_store() -> void:

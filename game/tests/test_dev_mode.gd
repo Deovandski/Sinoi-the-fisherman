@@ -58,7 +58,7 @@ func _test_quests_still_tick() -> void:
 	Quests.refresh(save)
 	Achievements.count(save, "fish_caught")
 	Quests.refresh(save)
-	var catch_step: Array = Quests.list(save).filter(func(q): return str(q.kind) == "first" and str(q.step) == "catch")
+	var catch_step: Array = Quests.list(save).filter(func(q): return str(q.kind) == IntroQuests.KIND and str(q.step) == "catch")
 	_check(catch_step.size() == 1 and str(catch_step[0].state) == Quests.DONE, "the first-step quests still tick in Dev Mode")
 
 

@@ -709,6 +709,10 @@ msgstr "เถาขาดหนึ่งเส้นของเถาที่
 msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
 msgstr "ปลาทะเลทรายตัวเล็กที่ทรหด แตะดึงขึ้นมาก่อนที่มันจะดิ้นกลับลงไปในโคลน"
 
+#. data/itanema.json: gifts.zico_gift.about
+msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
+msgstr "ของเล่นห่อผ้าแดง จากซีโก ฮาล์ฟ ครูโร ถึงอิตาเนมา"
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "ออกไปตกปลาครั้งหนึ่ง %s คุณมี %s"
@@ -1493,6 +1497,10 @@ msgstr "เอาปลาที่จับได้มาเลย ให้�
 msgid "Bring one"
 msgstr "เอามาหนึ่งตัว"
 
+#. data/intro_quests.json: steps.bring_cakes.title
+msgid "Bring them to Itanema"
+msgstr "เอาไปให้อิตาเนมา"
+
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
 msgstr "โรงแรมจะงอยปากหัก"
@@ -1539,6 +1547,10 @@ msgstr "รูปแบบปุ่ม"
 
 msgid "Buttons"
 msgstr "ปุ่ม"
+
+#. data/intro_quests.json: steps.buy_cakes.title
+msgid "Buy 10 Finger Cakes"
+msgstr "ซื้อฟิงเกอร์เค้ก 10 ชิ้น"
 
 msgid "Buy and carry"
 msgstr "ซื้อแล้วถือไป"
@@ -1661,6 +1673,7 @@ msgstr "ทรูตาวาแกะสลัก"
 msgid "Carved Zanfuku"
 msgstr "ซันฟุกุแกะสลัก"
 
+#. data/intro_quests.json: steps.catch.text
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "เหวี่ยงเบ็ดที่ไหนก็ได้ที่มีน้ำ แล้วตกปลาขึ้นมาสักตัว"
 
@@ -1712,6 +1725,7 @@ msgstr "จับปลา 500 ตัว"
 msgid "Catch a Fihi."
 msgstr "จับฟีฮี"
 
+#. data/intro_quests.json: steps.catch.title
 msgid "Catch a fish"
 msgstr "ตกปลาสักตัว"
 
@@ -3094,6 +3108,10 @@ msgstr "ฟิงเกอร์เค้ก"
 msgid "Finger Cake Pack"
 msgstr "ห่อฟิงเกอร์เค้ก"
 
+#, c-format
+msgid "Finger Cakes: %d of %d"
+msgstr "ฟิงเกอร์เค้ก: %d จาก %d"
+
 msgid "Finished"
 msgstr "เสร็จแล้ว"
 
@@ -3669,6 +3687,14 @@ msgstr "ให้ปลาไวต์ราวนดีหนึ่งตัว
 msgid "Give a White Roundie a fish."
 msgstr "ให้ปลาไวต์ราวนดีหนึ่งตัว"
 
+#. data/intro_quests.json: steps.bring_cakes.text
+msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
+msgstr "ให้ฟิงเกอร์เค้ก 10 ชิ้นแก่อิตาเนมาที่บ้านในซันบี"
+
+#. data/intro_quests.json: steps.give_gift.title
+msgid "Give the gift to Itanema"
+msgstr "ให้ของขวัญแก่อิตาเนมา"
+
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
 msgstr "ให้ปลาพวกมัน"
@@ -3676,6 +3702,10 @@ msgstr "ให้ปลาพวกมัน"
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
 msgstr "ให้ปลาสักตัวจะได้รีบหน่อย"
+
+#. data/intro_quests.json: steps.give_gift.text
+msgid "Give Zico's gift to Itanema at Home in Sanbi."
+msgstr "ให้ของขวัญของซีโกแก่อิตาเนมาที่บ้านในซันบี"
 
 #, c-format
 msgid "Give: %s"
@@ -3721,11 +3751,16 @@ msgstr "ไปเล่นเกมเถอะ แต่ถ้าคุณเ�
 msgid "Go through it all"
 msgstr "ค้นให้หมด"
 
+#. data/intro_quests.json: steps.sleep.title
 msgid "Go to sleep"
 msgstr "เข้านอน"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "ไปที่นี่ หมุนรอกเพื่อเลือกวิธี: เกวียนรวมของอาณาจักร (หรือเรือรวมในทะเล) ด้วยค่าโดยสารปกติ เดินฟรีแต่ช้ากว่า เกวียนส่วนตัวที่มีเตียงและผู้คุ้มกัน หรือถ้ามีเอกัวก็ขี่ไป บางครั้งพ่อค้าจะเสนอให้นั่งฟรี ค่าโดยสารนับทุกวงระหว่างทาง"
+
+#. data/intro_quests.json: steps.go_waterfall.title
+msgid "Go to Waterfall"
+msgstr "ไปวอเตอร์ฟอลล์"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -4232,6 +4267,10 @@ msgstr[0] "ลากขึ้นมาได้ %d ชิ้น!"
 #, c-format
 msgid "Have %s/%d"
 msgstr "มี %s/%d"
+
+#. data/intro_quests.json: cards.zico
+msgid "He also has a gift for Itanema!"
+msgstr "เขามีของขวัญให้อิตาเนมาด้วย!"
 
 #. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
@@ -4752,6 +4791,9 @@ msgstr "อิตาเนมา"
 msgid "Itanema and the endings"
 msgstr "อิตาเนมาและฉากจบ"
 
+msgid "Itanema has her Finger Cakes!"
+msgstr "อิตาเนมาได้ฟิงเกอร์เค้กแล้ว!"
+
 msgid "Itanema is fine at home."
 msgstr "อิตาเนมาที่บ้านสบายดี"
 
@@ -4763,6 +4805,10 @@ msgstr "อิตาเนมาที่บ้านเศร้า ควา�
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "อิตาเนมาที่บ้านเศร้ามาก ความเป็นห่วงเธอทำให้การต่อสู้ของเขายากขึ้นมาก และเขาเหนื่อยเร็วขึ้น"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Itanema wants Finger Cakes!"
+msgstr "อิตาเนมาอยากกินฟิงเกอร์เค้ก!"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4802,6 +4848,7 @@ msgstr "เครื่องประดับ"
 msgid "Join in"
 msgstr "ร่วมสนุก"
 
+#. data/intro_quests.json: cards.end
 msgid "Journal"
 msgstr "บันทึกการตกปลา"
 
@@ -5050,6 +5097,10 @@ msgstr "ปล่อยให้มันวิ่ง..."
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "ให้พวกเขาตรวจ"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Let's go!"
+msgstr "ไปกันเลย!"
 
 #, c-format
 msgid "Level %d"
@@ -7528,9 +7579,11 @@ msgstr[0] "ขายปลา %d ตัว: %s"
 msgid "Sell 500 fish."
 msgstr "ขายปลา 500 ตัว"
 
+#. data/intro_quests.json: steps.sell.title
 msgid "Sell a fish"
 msgstr "ขายปลาสักตัว"
 
+#. data/intro_quests.json: steps.sell.text
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
 msgstr "ขายปลาที่ตลาด"
@@ -7656,6 +7709,10 @@ msgstr "เธอต้องการ %d เพิร์ลต่อวัน �
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "เธอจดบันทึกแล้วจ่ายเงินให้ +%d XP"
+
+#. data/intro_quests.json: cards.cakes
+msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
+msgstr "เธอดึงมือซีนอย: ฟิงเกอร์เค้กจากวอเตอร์ฟอลล์ นะ นะ!"
 
 #, c-format
 msgid "Shiny %s"
@@ -7882,6 +7939,7 @@ msgstr "ข้าม"
 msgid "Sleep"
 msgstr "นอน"
 
+#. data/intro_quests.json: steps.sleep.text
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "นอนสักคืน: ที่บ้านในซันบี ที่โรงเตี๊ยม หรือระหว่างทาง"
 
@@ -8631,6 +8689,10 @@ msgstr "กำลังทดสอบ"
 msgid "Thank them and walk on"
 msgstr "ขอบคุณแล้วเดินต่อ"
 
+#. data/intro_quests.json: cards.zico
+msgid "Thanks"
+msgstr "ขอบคุณ"
+
 msgid "Thanks, but no"
 msgstr "ขอบคุณ แต่ไม่ล่ะ"
 
@@ -9089,6 +9151,7 @@ msgstr "ตัวละครทั้งหมดโค้งให้คุณ
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr "ข่าวเงียบไปแล้ว: ไม่มี %s ในตำนานถูกตกได้ที่ %s ทันเวลา"
 
+#. data/intro_quests.json: cards.end
 msgid "The world is yours!"
 msgstr "โลกนี้เป็นของคุณ!"
 
@@ -9466,6 +9529,10 @@ msgstr "เดินทาง 500 วง"
 msgid "Travel here"
 msgstr "เดินทางมาที่นี่"
 
+#. data/intro_quests.json: steps.go_waterfall.text
+msgid "Travel up the road from Sanbi to Waterfall."
+msgstr "เดินทางตามถนนจากซันบีไปวอเตอร์ฟอลล์"
+
 #, c-format
 msgid "Travel: %s"
 msgstr "เดินทาง: %s"
@@ -9608,6 +9675,7 @@ msgstr "ปลดล็อก %s"
 msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
 msgstr "การปลดล็อกโหมดนักพัฒนาจะเปิดหน้าจอทดสอบและเซฟสำเร็จรูปทั้งหมด แต่เกมนี้จะไม่ได้รับความสำเร็จอีก เริ่มเกมใหม่แล้วจะล็อกอีกครั้ง"
 
+#. data/intro_quests.json: cards.end
 msgid "Unsure? See the quests!"
 msgstr "ไม่แน่ใจ? ดูภารกิจสิ!"
 
@@ -9789,6 +9857,10 @@ msgstr "ท่าเรือล่างวอเตอร์ฟอลล์"
 msgid "Waterfall upper docks"
 msgstr "ท่าเรือบนวอเตอร์ฟอลล์"
 
+#. data/intro_quests.json: steps.buy_cakes.text
+msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."
+msgstr "ร้านอาหารที่วอเตอร์ฟอลล์ขายฟิงเกอร์เค้ก ใส่เป้ไว้ 10 ชิ้น"
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "โบกมือแล้วเดินต่อ"
@@ -9854,6 +9926,7 @@ msgstr "สิ่งที่เกมได้รับ"
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "ของที่ยึดไปครอบคลุมหนี้ทั้งหมดแล้ว ตราของเขาสะอาด แต่ฟอร์เวย์จะไม่ให้เขากู้อีก"
 
+#. data/intro_quests.json: cards.end
 msgid "What to do next?"
 msgstr "ทำอะไรต่อดี?"
 
@@ -10224,6 +10297,14 @@ msgstr "ตาซันฟุกุ"
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
 msgstr "ตาของซันฟุกุ ร้านเจลนาริตากแห้งแล้วบดเป็นเจลนาริ แตะใต้ตาเล็กน้อย แล้วน้ำมืด ๆ จะอ่านง่ายขึ้น"
+
+#. data/intro_quests.json: cards.zico
+msgid "Zico Half-Cruro says hi!"
+msgstr "ซีโก ฮาล์ฟ ครูโร มาทักทาย!"
+
+#. data/itanema.json: gifts.zico_gift.name
+msgid "Zico's gift"
+msgstr "ของขวัญของซีโก"
 
 msgid "Zone"
 msgstr "โซน"

@@ -89,12 +89,12 @@ func _test_badge() -> void:
 func _test_glow() -> void:
 	var save := _fresh()
 	SaveManager.data = save
-	_check(Quests.first_open(save, "sell"), "a new game: Sell a fish is open")
+	_check(IntroQuests.open(save, "sell"), "a new game: Sell a fish is open")
 	var b := await _fishmonger("Sanbi")
 	_check(_glows(b), "so the Fishmonger glows")
 	await _close_all()
 	Achievements.count(save, "fish_sold")
-	_check(not Quests.first_open(save, "sell"), "sold one: the step is done")
+	_check(not IntroQuests.open(save, "sell"), "sold one: the step is done")
 	b = await _fishmonger("Sanbi")
 	_check(not _glows(b), "and the Fishmonger stops glowing")
 	await _close_all()

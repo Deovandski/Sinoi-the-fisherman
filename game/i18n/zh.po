@@ -709,6 +709,10 @@ msgstr "一段扯断的藤，这种藤只在寒冷的地方生长。"
 msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
 msgstr "一种顽强的沙漠小鱼。趁它钻回泥里之前把它点上来。"
 
+#. data/itanema.json: gifts.zico_gift.about
+msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
+msgstr "用红布包着的玩具，济科·哈夫·克鲁罗送给伊塔内玛的。"
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "出一趟要 %s；你有 %s。"
@@ -1493,6 +1497,10 @@ msgstr "把你的渔获拿来，我给公道价！"
 msgid "Bring one"
 msgstr "带一条来"
 
+#. data/intro_quests.json: steps.bring_cakes.title
+msgid "Bring them to Itanema"
+msgstr "带给伊塔内玛"
+
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
 msgstr "断喙旅馆"
@@ -1539,6 +1547,10 @@ msgstr "按键样式"
 
 msgid "Buttons"
 msgstr "按钮"
+
+#. data/intro_quests.json: steps.buy_cakes.title
+msgid "Buy 10 Finger Cakes"
+msgstr "买10个芬格蛋糕"
 
 msgid "Buy and carry"
 msgstr "买下带走"
@@ -1661,6 +1673,7 @@ msgstr "特鲁塔瓦木雕"
 msgid "Carved Zanfuku"
 msgstr "赞福库木雕"
 
+#. data/intro_quests.json: steps.catch.text
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "在任何有水的地方抛竿，钓上一条鱼。"
 
@@ -1712,6 +1725,7 @@ msgstr "钓到 500 条鱼。"
 msgid "Catch a Fihi."
 msgstr "钓到一条菲希。"
 
+#. data/intro_quests.json: steps.catch.title
 msgid "Catch a fish"
 msgstr "钓一条鱼"
 
@@ -3094,6 +3108,10 @@ msgstr "芬格蛋糕"
 msgid "Finger Cake Pack"
 msgstr "芬格蛋糕包"
 
+#, c-format
+msgid "Finger Cakes: %d of %d"
+msgstr "芬格蛋糕：%d / %d"
+
 msgid "Finished"
 msgstr "已完成"
 
@@ -3669,6 +3687,14 @@ msgstr "在弗里伊什的节日上给怀特朗迪一条鱼。"
 msgid "Give a White Roundie a fish."
 msgstr "给怀特朗迪一条鱼。"
 
+#. data/intro_quests.json: steps.bring_cakes.text
+msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
+msgstr "在桑比的家里，给伊塔内玛10个芬格蛋糕。"
+
+#. data/intro_quests.json: steps.give_gift.title
+msgid "Give the gift to Itanema"
+msgstr "把礼物送给伊塔内玛"
+
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
 msgstr "给它们一条鱼"
@@ -3676,6 +3702,10 @@ msgstr "给它们一条鱼"
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
 msgstr "给他们一条鱼让他们快点"
+
+#. data/intro_quests.json: steps.give_gift.text
+msgid "Give Zico's gift to Itanema at Home in Sanbi."
+msgstr "在桑比的家里，把济科的礼物送给伊塔内玛。"
 
 #, c-format
 msgid "Give: %s"
@@ -3721,11 +3751,16 @@ msgstr "还是去玩游戏吧。不过如果你是开发者，或者是好奇的
 msgid "Go through it all"
 msgstr "全部翻一遍"
 
+#. data/intro_quests.json: steps.sleep.title
 msgid "Go to sleep"
 msgstr "去睡觉"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "去这个地方。转动卷轴选择方式：王国的公共马车（海上是公共船）付普通车费，步行免费但更慢，私人马车有铺位和护卫，有埃瓜的话可以骑它。有时商人会免费捎他一程。车费按路上每一格计算。"
+
+#. data/intro_quests.json: steps.go_waterfall.title
+msgid "Go to Waterfall"
+msgstr "去沃特福尔"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -4232,6 +4267,10 @@ msgstr[0] "一网拖上%d件收获！"
 #, c-format
 msgid "Have %s/%d"
 msgstr "有 %s/%d"
+
+#. data/intro_quests.json: cards.zico
+msgid "He also has a gift for Itanema!"
+msgstr "他还给伊塔内玛带了一份礼物！"
 
 #. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
@@ -4752,6 +4791,9 @@ msgstr "伊塔内玛"
 msgid "Itanema and the endings"
 msgstr "伊塔内玛与结局"
 
+msgid "Itanema has her Finger Cakes!"
+msgstr "伊塔内玛拿到她的芬格蛋糕了！"
+
 msgid "Itanema is fine at home."
 msgstr "伊塔内玛在家里还好。"
 
@@ -4763,6 +4805,10 @@ msgstr "伊塔内玛在家里很难过。担心她让他的搏斗更难，也更
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "伊塔内玛在家里非常难过。担心她让他的搏斗难得多，也更容易累。"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Itanema wants Finger Cakes!"
+msgstr "伊塔内玛想要芬格蛋糕！"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4802,6 +4848,7 @@ msgstr "首饰"
 msgid "Join in"
 msgstr "加入"
 
+#. data/intro_quests.json: cards.end
 msgid "Journal"
 msgstr "日志"
 
@@ -5050,6 +5097,10 @@ msgstr "让它跑一会儿……"
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "让他们查"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Let's go!"
+msgstr "出发！"
 
 #, c-format
 msgid "Level %d"
@@ -7528,9 +7579,11 @@ msgstr[0] "卖 %d 条鱼：%s"
 msgid "Sell 500 fish."
 msgstr "卖出 500 条鱼。"
 
+#. data/intro_quests.json: steps.sell.title
 msgid "Sell a fish"
 msgstr "卖一条鱼"
 
+#. data/intro_quests.json: steps.sell.text
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
 msgstr "在市场卖出一条鱼。"
@@ -7656,6 +7709,10 @@ msgstr "她每天需要 %d 珀尔，还要时不时有份礼物。"
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "她记下笔记，付钱给你。+%d 经验。"
+
+#. data/intro_quests.json: cards.cakes
+msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
+msgstr "她拉着西诺伊的手：要沃特福尔的芬格蛋糕，拜托！"
 
 #, c-format
 msgid "Shiny %s"
@@ -7882,6 +7939,7 @@ msgstr "跳过"
 msgid "Sleep"
 msgstr "睡觉"
 
+#. data/intro_quests.json: steps.sleep.text
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "睡一晚：在桑比的家、旅店或路上。"
 
@@ -8631,6 +8689,10 @@ msgstr "测试中"
 msgid "Thank them and walk on"
 msgstr "道谢后继续走"
 
+#. data/intro_quests.json: cards.zico
+msgid "Thanks"
+msgstr "谢谢"
+
 msgid "Thanks, but no"
 msgstr "谢谢，不用了"
 
@@ -9089,6 +9151,7 @@ msgstr "全体角色向你鞠躬。你比 #HusbandOutWorld 系列里的西诺伊
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr "消息已经过时：传说中的%s没能及时在%s钓到。"
 
+#. data/intro_quests.json: cards.end
 msgid "The world is yours!"
 msgstr "世界是你的！"
 
@@ -9466,6 +9529,10 @@ msgstr "旅行 500 圈。"
 msgid "Travel here"
 msgstr "去这里"
 
+#. data/intro_quests.json: steps.go_waterfall.text
+msgid "Travel up the road from Sanbi to Waterfall."
+msgstr "沿着大路从桑比去沃特福尔。"
+
 #, c-format
 msgid "Travel: %s"
 msgstr "出发：%s"
@@ -9608,6 +9675,7 @@ msgstr "已解锁 %s"
 msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
 msgstr "解锁开发者模式会打开所有测试画面和现成存档，但本局将不再获得成就。开始新游戏会重新锁上。"
 
+#. data/intro_quests.json: cards.end
 msgid "Unsure? See the quests!"
 msgstr "不确定？看看任务！"
 
@@ -9789,6 +9857,10 @@ msgstr "沃特福尔下层码头"
 msgid "Waterfall upper docks"
 msgstr "沃特福尔上层码头"
 
+#. data/intro_quests.json: steps.buy_cakes.text
+msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."
+msgstr "沃特福尔的餐馆卖芬格蛋糕。在背包里装10个。"
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "挥挥手继续走"
@@ -9854,6 +9926,7 @@ msgstr "游戏收到的"
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "拿走的东西已抵清债务。他的身份牌清白了，但福威不会再借钱给他了。"
 
+#. data/intro_quests.json: cards.end
 msgid "What to do next?"
 msgstr "接下来做什么？"
 
@@ -10224,6 +10297,14 @@ msgstr "赞福库眼睛"
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
 msgstr "赞福库的眼睛，由纳里凝胶店晒干磨成纳里凝胶。在眼下抹一点，暗处的水面就看得更清楚。"
+
+#. data/intro_quests.json: cards.zico
+msgid "Zico Half-Cruro says hi!"
+msgstr "济科·哈夫·克鲁罗向你问好！"
+
+#. data/itanema.json: gifts.zico_gift.name
+msgid "Zico's gift"
+msgstr "济科的礼物"
 
 msgid "Zone"
 msgstr "海域"
