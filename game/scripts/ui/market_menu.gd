@@ -175,8 +175,8 @@ func close() -> void:
 ## The little Hash Sanbi in `button`'s top right corner, at a market that buys
 ## Hash fish while Sinoi carries one (issue #880): the place card's Market
 ## button and the Fishmonger tile.
-static func add_hash_badge(button: Control, at: String) -> void:
-	if not Market.hash_badge(SaveManager.data, at):
+static func add_hash_badge(button: Control, at: String, save: Dictionary) -> void:
+	if not Market.hash_badge(save, at):
 		return
 	var badge := TextureRect.new()
 	badge.texture = FishCatalog.art("hash_sanbi", 12)
@@ -197,7 +197,7 @@ func _build() -> void:
 		var tile := UiParts.icon_tile(section_icon(id), section_name(id), section_name(id), _open_section.bind(id))
 		tile.set_meta("section", id)
 		if id == "market":
-			add_hash_badge(tile, place)
+			add_hash_badge(tile, place, _save())
 		Explain.attach(tile, func() -> Dictionary: return Explainers.market_section(id))
 		tiles.append(tile)
 	# The tailor shop (issues #576, #581) and the restaurant (issue #712),
@@ -252,8 +252,15 @@ func _build() -> void:
 		row.add_child(spacer)
 	# The first step "Sell a fish" (#880): the Fishmonger glows, like Go
 	# fishing in a new game.
-	if Quests.first_open(SaveManager.data, "sell"):
+	if Quests.first_open(_save(), "sell"):
 		Glow.on(tiles.filter(func(t): return str(t.get_meta("section", "")) == "market"))
+
+
+## The save, looked up (the SaveManager autoload), so this script also
+## compiles in a test run without the autoloads.
+func _save() -> Dictionary:
+	var keeper := get_node_or_null("/root/SaveManager")
+	return keeper.data if keeper != null else {}
 
 
 func _open_section(id: String) -> void:
