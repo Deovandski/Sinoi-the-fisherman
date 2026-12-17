@@ -121,6 +121,9 @@ msgstr "水辺でいびつに育ち、水に落ちたココナ。ハッシュの
 msgid "A cover painted sea green, with a gold edge."
 msgstr "海の緑に塗られ、金の縁取りの表紙。"
 
+msgid "A dab under his eyes: night bites come a little sooner this trip."
+msgstr "目の下にひと塗り：この釣りの間、夜は魚が少し早く食いつく。"
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr "深海で網を張る魚。回る網に針を通し、ルアーを下ろして近づけ。"
@@ -1305,6 +1308,10 @@ msgstr "パンビール"
 
 msgid "Break"
 msgstr "切れた"
+
+#, c-format
+msgid "Bring a %s: %s"
+msgstr "%sを持ち込む：%s"
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "ひとつの依頼の品を全部まとめて持ってきて。フォーウェイが市場の3倍払うわ。依頼は毎月新しくなる。"
@@ -4098,10 +4105,6 @@ msgstr "長押しでプレイ：%s"
 msgid "Hold to play: keep a finger down"
 msgstr "長押しでプレイ：指を置いたままにしてね"
 
-#. data/crafting.json: squeeze_the_vine.hint (how to play it)
-msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
-msgstr "長押しでつるをしぼり、ジェルが飛び出す前に離す。しずくを波紋の中に落とす：真ん中が一番。"
-
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿の横にサンビが 4 匹入る。"
@@ -4231,6 +4234,10 @@ msgstr "白い服に色とりどりの刺繍。"
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "バックパックへ。サンビの家で渡そう。"
+
+#, c-format
+msgid "In your backpack: %s."
+msgstr "バックパックへ：%s。"
 
 msgid "In!"
 msgstr "入った！"
@@ -5154,6 +5161,18 @@ msgstr "画面ごとの音楽"
 msgid "Namesake"
 msgstr "名の由来"
 
+msgid "Nari Gel shop"
+msgstr "ナリジェル屋"
+
+msgid "Nari gels"
+msgstr "ナリジェル"
+
+msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
+msgstr "ナリジェルを定価で。材料を持ち込めば安く作ってくれる。バックパックに入れておけば、釣りの間に自分で使う。"
+
+msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
+msgstr "ナリジェル、ここで作ります。材料を持ち込めば安く作ります。"
+
 #, c-format
 msgid "Need %s"
 msgstr "%s が必要"
@@ -5257,6 +5276,13 @@ msgstr "夜勤"
 
 msgid "(night)"
 msgstr "（夜）"
+
+#. data/junk.json: junk_night_sight_gel.name (junk or treasure from the World Lore)
+msgid "Night-Sight Gel"
+msgstr "夜目のジェル"
+
+msgid "Night-sight gel under his eyes."
+msgstr "目の下に夜目のジェル。"
 
 msgid "Nighttime"
 msgstr "夜"
@@ -6183,7 +6209,6 @@ msgid "Rakili"
 msgstr "ラキリ"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
-#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "ラクジャのジェル"
 
@@ -7530,10 +7555,6 @@ msgstr "驚かせた"
 msgid "Spring"
 msgstr "春"
 
-#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
-msgid "Squeeze the Vine"
-msgstr "つるをしぼれ"
-
 msgid "Stable"
 msgstr "厩舎"
 
@@ -8002,8 +8023,8 @@ msgid "The aim sways over the fish below, side to side or sweeping off one edge 
 msgstr "照準が下の魚の上で揺れる。左右に往復するときも、片方の端から出て反対側から戻ってくるときもある。魚のど真ん中に来たら「モリを放つ」を押そう。"
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
-msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
-msgstr "ラクジャのつるからしぼった不凍ジェル。釣りのリールにぬると、糸に寒さが入らない。"
+msgid "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "ナリジェル屋がラクジャのつるから作る凍結防止のナリジェル。リールに塗れば、糸が冷えない。"
 
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
@@ -8334,10 +8355,6 @@ msgstr "トゥルー・キングの贈り物。これからは祝福がある：
 
 msgid "The True Sanbi King"
 msgstr "トゥルー・サンビ・キング"
-
-#. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
-msgstr "つるの不凍ジェルをバックパックへ。雪の日の釣りでは勝手にリールにぬる：その釣りが終わるまで、雪で彼の戦いが難しくならない。"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -8867,6 +8884,9 @@ msgstr "使う"
 msgid "Used by himself"
 msgstr "自分で使う"
 
+msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
+msgstr "釣りの途中で夜になると自分で使う：釣りが終わるまで、夜は魚が少し早く食いつく。"
+
 msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
 msgstr "雪の日の釣りで自分で使う：その釣りが終わるまで、雪で戦いが難しくならない。"
 
@@ -9367,6 +9387,10 @@ msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay fo
 msgstr "セラザラを釣ったんじゃない、毛皮を釣ったんだ。フォーウェイの仕立屋はどちらでも金を払う。"
 
 #, c-format
+msgid "You have no %s in your backpack."
+msgstr "バックパックに%sがない。"
+
+#, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "あなたは彼を %d 日間、釣りに出し続けた。"
@@ -9436,6 +9460,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "ザンフク"
+
+#. data/junk.json: junk_night_sight_gel.lore (a line about it)
+msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
+msgstr "ザンフクの目を、ナリジェル屋が干して挽いたナリジェル。目の下にひと塗りすれば、暗い水が読みやすくなる。"
 
 msgid "Zone"
 msgstr "海域"

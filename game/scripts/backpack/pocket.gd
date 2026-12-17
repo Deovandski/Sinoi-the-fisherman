@@ -5,7 +5,7 @@ extends RefCounted
 ## knows nothing needs pressing (Deovandski: "like Steen where it just auto
 ## consumed as needed for the sake of reducing micro management"). Steen,
 ## the days it lasts; each carried item with a "use" (junk.json: Cut Bait,
-## Rakuja Gel), how many; and what's in use right now. Those items stay in
+## Rakuja Gel, the Night-Sight Gel), how many; and what's in use right now. Those items stay in
 ## the grid, with a gold A badge (BackpackView), and still sell.
 ##
 ##   var row := Pocket.row(save, bag)     # NoticeChips: Steen, then the items
@@ -39,6 +39,8 @@ static func when(item: String) -> String:
 			return TranslationServer.translate("Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner.")
 		"gel":
 			return TranslationServer.translate("Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends.")
+		"night":
+			return TranslationServer.translate("Used by himself on a trip once it's night: night bites come a little sooner until the trip ends.")
 	return ""
 
 
@@ -50,6 +52,8 @@ static func now_line(save: Dictionary) -> String:
 		parts.append(TranslationServer.translate_plural("Bait on the hook: %d bite left.", "Bait on the hook: %d bites left.", bait) % bait)
 	if Crafting.has_gel(save):
 		parts.append(TranslationServer.translate("Rakuja gel on the reel."))
+	if Crafting.has_night_gel(save):
+		parts.append(TranslationServer.translate("Night-sight gel under his eyes."))
 	return " ".join(parts)
 
 

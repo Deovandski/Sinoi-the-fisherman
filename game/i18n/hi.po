@@ -121,6 +121,9 @@ msgstr "पानी के किनारे टेढ़ा उगा और 
 msgid "A cover painted sea green, with a gold edge."
 msgstr "समुद्री हरे रंग में रँगा कवर, सुनहरे किनारे के साथ।"
 
+msgid "A dab under his eyes: night bites come a little sooner this trip."
+msgstr "आँखों के नीचे थोड़ा सा: इस सफ़र में रात को मछलियाँ थोड़ा जल्दी काटती हैं।"
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr "गहरे समुद्र में जाल बुनने वाली। उसके घूमते जाल में काँटा फँसाओ, फिर चारा उस तक नीचे ले जाओ।"
@@ -1310,6 +1313,10 @@ msgstr "ब्रेड बीयर"
 
 msgid "Break"
 msgstr "टूट गया"
+
+#, c-format
+msgid "Bring a %s: %s"
+msgstr "%s लाओ: %s"
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "एक माँग का सारा सामान एक साथ लाओ, और फ़ॉरवे बाज़ार भाव का तीन गुना देगा। हर महीने नई माँगें।"
@@ -4140,10 +4147,6 @@ msgstr "दबाकर खेलें: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "दबाकर खेलें: एक उँगली टिकाए रखें"
 
-#. data/crafting.json: squeeze_the_vine.hint (how to play it)
-msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
-msgstr "बेल निचोड़ने के लिए दबाए रखो, जेल के फूटने से पहले छोड़ दो। बूँद को लहर के अंदर गिराओ: बीच सबसे अच्छा है।"
-
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "बंसी के साथ 4 सनबी आती हैं।"
@@ -4273,6 +4276,10 @@ msgstr "सफ़ेद कपड़े, रंगीन कढ़ाई के 
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "बैकपैक में, सनबी में घर पर उसे देने के लिए।"
+
+#, c-format
+msgid "In your backpack: %s."
+msgstr "बैकपैक में: %s।"
 
 msgid "In!"
 msgstr "अंदर!"
@@ -5198,6 +5205,18 @@ msgstr "स्क्रीन के हिसाब से संगीत"
 msgid "Namesake"
 msgstr "हमनाम"
 
+msgid "Nari Gel shop"
+msgstr "नरी जेल की दुकान"
+
+msgid "Nari gels"
+msgstr "नरी जेल"
+
+msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
+msgstr "नरी जेल पूरे दाम पर, या सामग्री लाने पर कम में बनी। ये बैकपैक में जाती हैं और सफ़र में अपने आप इस्तेमाल होती हैं।"
+
+msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
+msgstr "नरी जेल, यहीं बनी। सामग्री लाओ और दुकान कम में बना देगी।"
+
 #, c-format
 msgid "Need %s"
 msgstr "%s चाहिए"
@@ -5301,6 +5320,13 @@ msgstr "रात की पाली"
 
 msgid "(night)"
 msgstr "(रात)"
+
+#. data/junk.json: junk_night_sight_gel.name (junk or treasure from the World Lore)
+msgid "Night-Sight Gel"
+msgstr "रात की नज़र वाली जेल"
+
+msgid "Night-sight gel under his eyes."
+msgstr "आँखों के नीचे रात की नज़र वाली जेल।"
 
 msgid "Nighttime"
 msgstr "रात"
@@ -6230,7 +6256,6 @@ msgid "Rakili"
 msgstr "राकिली"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
-#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "राकूजा जेल"
 
@@ -7585,10 +7610,6 @@ msgstr "डरा दिया"
 msgid "Spring"
 msgstr "वसंत"
 
-#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
-msgid "Squeeze the Vine"
-msgstr "बेल निचोड़ो"
-
 msgid "Stable"
 msgstr "अस्तबल"
 
@@ -8057,8 +8078,8 @@ msgid "The aim sways over the fish below, side to side or sweeping off one edge 
 msgstr "निशाना नीचे वाली मछली के ऊपर झूलता है, कभी इधर-उधर, कभी एक किनारे से बाहर निकलकर दूसरे से वापस आता है। जब वह मछली के ठीक बीच में हो, «भाला छोड़ें» दबाएँ।"
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
-msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
-msgstr "राकूजा बेल से निचोड़ा जमने से रोकने वाला जेल। मछली की रील पर मलने से यह डोर से ठंड दूर रखता है।"
+msgid "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "नरी जेल की दुकान राकूजा बेल से जो जमाव-रोधी नरी जेल बनाती है। रील पर मलने से डोरी तक ठंड नहीं पहुँचती।"
 
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
@@ -8389,10 +8410,6 @@ msgstr "ट्रू किंग का तोहफ़ा। अब से उ
 
 msgid "The True Sanbi King"
 msgstr "ट्रू सनबी किंग"
-
-#. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
-msgstr "बेल का जमने से रोकने वाला जेल, बैकपैक के लिए। बर्फ़ वाली यात्रा में वह इसे अपने आप रील पर मल लेता है: उस यात्रा के ख़त्म होने तक बर्फ़ उसकी लड़ाइयों को कठिन नहीं बनाती।"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -8923,6 +8940,9 @@ msgstr "इस्तेमाल करें"
 msgid "Used by himself"
 msgstr "वह अपने आप इस्तेमाल करता है"
 
+msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
+msgstr "सफ़र में रात होते ही वह इसे अपने आप लगाता है: सफ़र ख़त्म होने तक रात को मछलियाँ थोड़ा जल्दी काटती हैं।"
+
 msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
 msgstr "बर्फ़ गिरने पर यात्रा में वह अपने आप इस्तेमाल करता है: यात्रा ख़त्म होने तक बर्फ़ लड़ाइयों को कठिन नहीं बनाती।"
 
@@ -9426,6 +9446,10 @@ msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay fo
 msgstr "तुमने सेलाज़ारा नहीं पकड़ी, उसका कोट पकड़ा। फ़ॉरवे के दर्ज़ी फिर भी पैसे देते हैं।"
 
 #, c-format
+msgid "You have no %s in your backpack."
+msgstr "तुम्हारे बैकपैक में %s नहीं है।"
+
+#, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "आपने उसे %d दिन मछली पकड़ने दी।"
@@ -9496,6 +9520,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "ज़ानफ़ुकु"
+
+#. data/junk.json: junk_night_sight_gel.lore (a line about it)
+msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
+msgstr "ज़ानफ़ुकु की आँखें, नरी जेल की दुकान ने सुखाकर नरी जेल में पीसीं। आँखों के नीचे थोड़ा सा, और अँधेरा पानी पढ़ना आसान।"
 
 msgid "Zone"
 msgstr "ज़ोन"

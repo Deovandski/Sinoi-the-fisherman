@@ -33,9 +33,10 @@ func _init() -> void:
 
 func _test_data() -> void:
 	var recipes := Crafting.recipes()
-	_check(recipes.size() == 5, "five recipes: the four Deo approved and the Rakuja Gel (%d)" % recipes.size())
-	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring", "rakuja_gel"]:
+	_check(recipes.size() == 4, "four recipes: the four Deo approved (%d)" % recipes.size())
+	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring"]:
 		_check(not Crafting.recipe(id).is_empty(), "%s is a recipe" % id)
+	_check(Crafting.recipe("rakuja_gel").is_empty(), "Rakuja Gel is a nari gel: a Nari Gel shop makes it, not Sinoi (#755)")
 	for r in recipes:
 		var from: Dictionary = r.get("from", {})
 		_check(not from.is_empty() and str(r.get("name", "")) != "" and str(r.get("what", "")) != "", "%s: a name, what it does, and what it takes" % r.id)
@@ -166,9 +167,8 @@ func _test_gel() -> void:
 	_check(Crafting.weather_difficulty(save, "snow") == Weather.difficulty("snow") and Weather.difficulty("snow") > 0.0, "snow makes fights harder")
 	var bag := Bags.backpack(save.play)
 	_add(bag, "junk_rakuja_vine")
-	var r := Crafting.recipe("rakuja_gel")
-	Crafting.start(save, bag, r)
-	Crafting.finish(save, bag, r, true, 0.5)
+	save.pearls = 100
+	_check(bool(GelShop.buy(save, bag, "rakuja_gel", true).ok), "the Nari Gel shop makes it from the vine (#755)")
 	_check(Crafting.held(bag, "junk_rakuja_gel") == 1 and not Crafting.has_gel(save), "the gel goes in the backpack (#508)")
 	_check(Crafting.use_carried(save, bag, "clear").is_empty() and Crafting.held(bag, "junk_rakuja_gel") == 1, "no snow: he keeps it")
 	_check(Crafting.use_carried(save, bag, "snow") == ["junk_rakuja_gel"] and Crafting.held(bag, "junk_rakuja_gel") == 0, "snow: it goes on the reel by itself")

@@ -291,7 +291,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			# The craft bench (issue #351), with the longest result line.
 			var bench := CraftPanel.open(screen, TranslationServer.translate("At the inn."))
 			await _frames()
-			bench.set("_note", CraftPanel.result_words(Crafting.recipe("rakuja_gel"), {"won": true, "quality": 3, "value": 8, "packed": true}) + " " + CraftPanel.result_words(Crafting.recipe("white_ink"), {"won": true, "quality": 2, "value": 11, "packed": false}))
+			bench.set("_note", CraftPanel.result_words(Crafting.recipe("braided_rope"), {"won": true, "quality": 3, "value": 6, "packed": true}) + " " + CraftPanel.result_words(Crafting.recipe("white_ink"), {"won": true, "quality": 2, "value": 11, "packed": false}))
 			bench.set("_note_value", 11)
 			bench.call("_build")
 			await _popup(code, "inn › Craft", bench)
@@ -464,6 +464,16 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				home.set("_note", TranslationServer.translate("She hugs the %s. Happier: +%d.") % [TranslationServer.translate("Tolerideme rag doll"), 35])
 				home.call("_build")
 				await _popup(code, "play_map › Home in Sanbi", home)
+				# Forway's Nari Gel shop (issue #755), with a vine to bring and the note after buying.
+				var gel_bag := Bags.backpack(save.play)
+				var vine := gel_bag.add_to_hand("junk_rakuja_vine", 0, {"value": 3})
+				gel_bag.place(vine, gel_bag.first_fit(vine))
+				save.play.backpack = gel_bag.to_dict()
+				var gels := GelShopPanel.open(screen, "Forway")
+				await _frames()
+				gels.set("_note", TranslationServer.translate("There's no room in the backpack."))
+				gels.call("_build")
+				await _popup(code, "play_map › Forway's Nari Gel shop", gels)
 				# The pop-up pointing at her handheld, the first time he's away (issue #849).
 				await _popup(code, "play_map › Itanema on the go", PointerTip.open(screen, screen.get("_itanema"), TranslationServer.translate("Take care of Itanema on the go!")))
 				save.play.itanema = keep_her

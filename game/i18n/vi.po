@@ -121,6 +121,9 @@ msgstr "Một quả Cocona mọc lệch bên bờ nước rồi rơi xuống. Kh
 msgid "A cover painted sea green, with a gold edge."
 msgstr "Bìa sơn xanh biển, viền vàng."
 
+msgid "A dab under his eyes: night bites come a little sooner this trip."
+msgstr "Chấm một chút dưới mắt: ban đêm cá cắn câu sớm hơn một chút trong chuyến này."
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr "Kẻ giăng lưới dưới biển sâu. Móc nó qua tấm lưới xoay, rồi dẫn mồi xuống tới nó."
@@ -1305,6 +1308,10 @@ msgstr "Bia bánh mì"
 
 msgid "Break"
 msgstr "Đứt"
+
+#, c-format
+msgid "Bring a %s: %s"
+msgstr "Mang %s: %s"
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "Mang cho tôi đủ một yêu cầu một lần, và Forway trả gấp ba giá chợ. Mỗi tháng có yêu cầu mới."
@@ -4098,10 +4105,6 @@ msgstr "Giữ để chơi: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "Giữ để chơi: cứ giữ một ngón tay"
 
-#. data/crafting.json: squeeze_the_vine.hint (how to play it)
-msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
-msgstr "Giữ để vắt dây leo, thả ra trước khi gel phụt ra. Để giọt rơi vào trong gợn sóng: chính giữa là tốt nhất."
-
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Chứa 4 Sanbi bên cạnh cần câu."
@@ -4231,6 +4234,10 @@ msgstr "Áo trắng, thêu hoa văn nhiều màu."
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "Trong ba lô, để tặng bé ở nhà tại Sanbi."
+
+#, c-format
+msgid "In your backpack: %s."
+msgstr "Trong ba lô: %s."
 
 msgid "In!"
 msgstr "Vào!"
@@ -5154,6 +5161,18 @@ msgstr "Nhạc theo màn hình"
 msgid "Namesake"
 msgstr "Trùng tên"
 
+msgid "Nari Gel shop"
+msgstr "Tiệm Gel Nari"
+
+msgid "Nari gels"
+msgstr "Gel Nari"
+
+msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
+msgstr "Gel Nari giá đầy đủ, hoặc làm rẻ hơn khi bạn mang nguyên liệu đến. Gel vào ba lô và tự được dùng trong chuyến câu."
+
+msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
+msgstr "Gel Nari, làm ngay tại đây. Mang nguyên liệu đến và tiệm làm rẻ hơn."
+
 #, c-format
 msgid "Need %s"
 msgstr "Cần %s"
@@ -5257,6 +5276,13 @@ msgstr "Ca đêm"
 
 msgid "(night)"
 msgstr "(đêm)"
+
+#. data/junk.json: junk_night_sight_gel.name (junk or treasure from the World Lore)
+msgid "Night-Sight Gel"
+msgstr "Gel Nhìn Đêm"
+
+msgid "Night-sight gel under his eyes."
+msgstr "Gel nhìn đêm dưới mắt anh."
 
 msgid "Nighttime"
 msgstr "Ban đêm"
@@ -6183,7 +6209,6 @@ msgid "Rakili"
 msgstr "Rakili"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
-#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "Gel Rakuja"
 
@@ -7530,10 +7555,6 @@ msgstr "Làm nó sợ chạy"
 msgid "Spring"
 msgstr "Mùa xuân"
 
-#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
-msgid "Squeeze the Vine"
-msgstr "Vắt dây leo"
-
 msgid "Stable"
 msgstr "Chuồng ngựa"
 
@@ -8002,8 +8023,8 @@ msgid "The aim sways over the fish below, side to side or sweeping off one edge 
 msgstr "Tâm ngắm đung đưa trên con cá bên dưới, qua lại hai bên hoặc lướt ra một mép rồi vào lại từ mép kia. Nhấn Phóng lao khi nó ở ngay giữa con cá."
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
-msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
-msgstr "Gel chống đông vắt từ dây leo Rakuja. Bôi lên ống cuộn câu, nó giữ cái lạnh khỏi dây câu."
+msgid "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "Gel nari chống đông mà Tiệm Gel Nari làm từ Dây leo Rakuja. Xoa lên guồng câu, nó giữ cái lạnh tránh xa dây câu."
 
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
@@ -8334,10 +8355,6 @@ msgstr "Món quà của True King. Từ giờ, phước lành của nó: mỗi c
 
 msgid "The True Sanbi King"
 msgstr "True Sanbi King"
-
-#. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
-msgstr "Gel chống đông của dây leo, để trong ba lô. Trong chuyến câu có tuyết cậu tự bôi nó lên ống cuộn: tuyết không làm các trận đấu của cậu khó hơn cho tới khi chuyến câu đó kết thúc."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -8867,6 +8884,9 @@ msgstr "Dùng"
 msgid "Used by himself"
 msgstr "Cậu tự dùng"
 
+msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
+msgstr "Anh tự dùng trong chuyến câu khi trời tối: ban đêm cá cắn câu sớm hơn một chút cho đến hết chuyến."
+
 msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
 msgstr "Cậu tự dùng trong chuyến câu khi tuyết rơi: tuyết không làm các trận đấu khó hơn cho tới khi chuyến câu kết thúc."
 
@@ -9367,6 +9387,10 @@ msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay fo
 msgstr "Bạn không bắt được Selazara, bạn bắt được cái áo khoác của nó. Thợ may Forway vẫn trả tiền."
 
 #, c-format
+msgid "You have no %s in your backpack."
+msgstr "Bạn không có %s trong ba lô."
+
+#, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "Bạn đã giữ ông câu cá suốt %d ngày."
@@ -9436,6 +9460,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "Zanfuku"
+
+#. data/junk.json: junk_night_sight_gel.lore (a line about it)
+msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
+msgstr "Mắt Zanfuku, được Tiệm Gel Nari phơi khô và nghiền thành gel nari. Chấm một chút dưới mắt, mặt nước tối dễ nhìn hơn."
 
 msgid "Zone"
 msgstr "Vùng"

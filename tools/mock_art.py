@@ -2274,6 +2274,12 @@ def junk_icon(name):
         rect(img, 5, 7, 11, 13, "green")
         put(img, 6, 8, "yellow")               # a bit of the vine's fruit colour
         rect(img, 4, 3, 12, 4, "wood")         # the lid
+    elif name == "night_sight_gel":        # issue #755, from a Nari Gel shop: a vial of dark gel, a Zanfuku eye's glint
+        rect(img, 6, 4, 10, 14, "grey_lt")
+        rect(img, 7, 6, 9, 13, "navy")
+        disc(img, 8, 9, 1.2, "yellow")         # the eye's gold
+        put(img, 8, 9, "ink")
+        rect(img, 6, 2, 10, 3, "wood")         # the stopper
     elif name == "white_ink":              # crafted (issue #351): the vial, filled white
         rect(img, 6, 4, 10, 14, "grey_lt")
         rect(img, 7, 6, 9, 13, "white")

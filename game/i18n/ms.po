@@ -121,6 +121,9 @@ msgstr "Cocona yang tumbuh pelik di tepi air lalu jatuh ke dalamnya. Tak boleh d
 msgid "A cover painted sea green, with a gold edge."
 msgstr "Kulit buku dicat hijau laut, bertepi emas."
 
+msgid "A dab under his eyes: night bites come a little sooner this trip."
+msgstr "Sedikit di bawah mata: pada waktu malam ikan memakan umpan lebih awal sedikit dalam perjalanan ini."
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr "Penganyam jaring laut dalam. Kailkan ia melalui jaringnya yang berpusing, kemudian bawa umpan turun kepadanya."
@@ -1305,6 +1308,10 @@ msgstr "Bir Roti"
 
 msgid "Break"
 msgstr "Putus"
+
+#, c-format
+msgid "Bring a %s: %s"
+msgstr "Bawa %s: %s"
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "Bawakan saya semua satu permintaan sekali gus, dan Forway bayar tiga kali harga pasarnya. Permintaan baharu setiap bulan."
@@ -4098,10 +4105,6 @@ msgstr "Tahan untuk main: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "Tahan untuk main: biarkan satu jari di skrin"
 
-#. data/crafting.json: squeeze_the_vine.hint (how to play it)
-msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
-msgstr "Tekan dan tahan untuk memerah akar, lepaskan sebelum gel terpancut. Jatuhkan titisan ke dalam riak: tengah yang terbaik."
-
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Muat 4 Sanbi di sebelah joran."
@@ -4231,6 +4234,10 @@ msgstr "Berpakaian putih dengan sulaman berwarna."
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "Dalam beg galas, untuk diberikan kepadanya di rumah di Sanbi."
+
+#, c-format
+msgid "In your backpack: %s."
+msgstr "Dalam beg galas: %s."
 
 msgid "In!"
 msgstr "Masuk!"
@@ -5154,6 +5161,18 @@ msgstr "Muzik mengikut skrin"
 msgid "Namesake"
 msgstr "Senama"
 
+msgid "Nari Gel shop"
+msgstr "Kedai Gel Nari"
+
+msgid "Nari gels"
+msgstr "Gel Nari"
+
+msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
+msgstr "Gel Nari pada harga penuh, atau dibuat dengan lebih murah jika anda membawa bahannya. Ia masuk ke beg galas dan digunakan sendiri dalam perjalanan."
+
+msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
+msgstr "Gel Nari, dibuat di sini. Bawa bahannya dan kedai membuatnya dengan lebih murah."
+
 #, c-format
 msgid "Need %s"
 msgstr "Perlu %s"
@@ -5257,6 +5276,13 @@ msgstr "Syif malam"
 
 msgid "(night)"
 msgstr "(malam)"
+
+#. data/junk.json: junk_night_sight_gel.name (junk or treasure from the World Lore)
+msgid "Night-Sight Gel"
+msgstr "Gel Penglihatan Malam"
+
+msgid "Night-sight gel under his eyes."
+msgstr "Gel penglihatan malam di bawah matanya."
 
 msgid "Nighttime"
 msgstr "Malam"
@@ -6183,7 +6209,6 @@ msgid "Rakili"
 msgstr "Rakili"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
-#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "Gel Rakuja"
 
@@ -7530,10 +7555,6 @@ msgstr "Ia terkejut"
 msgid "Spring"
 msgstr "Musim bunga"
 
-#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
-msgid "Squeeze the Vine"
-msgstr "Perah Akar"
-
 msgid "Stable"
 msgstr "Kandang"
 
@@ -8002,8 +8023,8 @@ msgid "The aim sways over the fish below, side to side or sweeping off one edge 
 msgstr "Sasaran berayun di atas ikan di bawah, dari sisi ke sisi atau melintas keluar satu tepi dan masuk semula dari tepi lain. Tekan Lancar tempuling apabila ia tepat di tengah ikan."
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
-msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
-msgstr "Gel antibeku yang diperah daripada akar Rakuja. Disapu pada kekili pancing, ia menghalang sejuk daripada tali."
+msgid "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "Gel nari antibeku yang dibuat oleh Kedai Gel Nari daripada Akar Rakuja. Disapu pada kekili, ia menghalang sejuk daripada tali."
 
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
@@ -8334,10 +8355,6 @@ msgstr "Hadiah True King. Mulai sekarang, restunya: setiap Sanbi yang Sinoi tang
 
 msgid "The True Sanbi King"
 msgstr "True Sanbi King"
-
-#. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
-msgstr "Gel antibeku akar itu, untuk beg galas. Dalam trip bersalji dia menyapunya pada kekili dengan sendirinya: salji tidak menjadikan pertarungannya lebih sukar sehingga trip itu tamat."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -8867,6 +8884,9 @@ msgstr "Guna"
 msgid "Used by himself"
 msgstr "Digunakan sendiri olehnya"
 
+msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
+msgstr "Digunakannya sendiri dalam perjalanan apabila malam tiba: pada waktu malam ikan memakan umpan lebih awal sedikit sehingga perjalanan tamat."
+
 msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
 msgstr "Digunakan sendiri olehnya dalam trip apabila salji turun: salji tidak menjadikan pertarungan lebih sukar sehingga trip tamat."
 
@@ -9367,6 +9387,10 @@ msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay fo
 msgstr "Kamu bukan tangkap Selazara, kamu tangkap kotnya. Tukang jahit Forway tetap bayar."
 
 #, c-format
+msgid "You have no %s in your backpack."
+msgstr "Anda tiada %s dalam beg galas."
+
+#, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "Anda membuatkan dia memancing selama %d hari."
@@ -9436,6 +9460,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "Zanfuku"
+
+#. data/junk.json: junk_night_sight_gel.lore (a line about it)
+msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
+msgstr "Mata Zanfuku, dikeringkan dan dikisar menjadi gel nari oleh Kedai Gel Nari. Sedikit di bawah mata, dan air yang gelap lebih mudah dibaca."
 
 msgid "Zone"
 msgstr "Zon"
