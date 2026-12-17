@@ -125,7 +125,8 @@ func _init() -> void:
 	broke.pearls = 0
 	broke.play.day = 9
 	Trip.start_over(broke)
-	_check(broke.catches.is_empty() and broke.journal.is_empty() and int(broke.pearls) == 25 and broke.play.game_over == false and int(broke.play.day) == 1, "starting again from zero")
+	_check(broke.catches.is_empty() and int(broke.pearls) == 25 and broke.play.game_over == false and int(broke.play.day) == 1, "starting again from zero")
+	_check(int(broke.journal.karkoi.caught) == 1, "starting again keeps the Journal (#726)")
 
 	# Night: harder and worth more.
 	var fish := FishCatalog.entry("karkoi")

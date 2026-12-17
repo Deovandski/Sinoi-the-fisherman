@@ -7,7 +7,12 @@ extends RefCounted
 ## journal stays right even if the catch log is trimmed one day.
 ##
 ## Entry: {"caught", "pearls_total", "biggest_cm", "biggest_quality",
-##         "best_quality", "first_caught_at", "last_caught_at"(, "shiny")}
+##         "best_quality", "first_caught_at", "last_caught_at"(, "shiny",
+##         "first_day")}
+##
+## It outlives a game over (issue #726): a new game keeps the Journal, so
+## each entry keeps its own first day ("first_day", the game day), which the
+## catch log, cleared for a new game, can't give any more.
 
 
 ## Adds one catch (a catch-log entry) to `journal` in place.
@@ -32,6 +37,8 @@ static func record(journal: Dictionary, catch_entry: Dictionary) -> void:
 		e["shiny"] = int(e.get("shiny", 0)) + 1
 	if str(e.first_caught_at).is_empty():
 		e.first_caught_at = when
+	if catch_entry.has("day") and not e.has("first_day"):   # the first one, even across games
+		e["first_day"] = int(catch_entry.day)
 	e.last_caught_at = when
 	journal[id] = e
 

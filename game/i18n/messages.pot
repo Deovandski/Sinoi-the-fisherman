@@ -5128,6 +5128,7 @@ msgstr ""
 #: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
 #: scripts/journey_screen.gd
+#: scripts/main.gd
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 #: scripts/ui/fish_popup.gd
@@ -8840,6 +8841,10 @@ msgstr ""
 
 #: scripts/game_over.gd
 msgid "Start again from zero"
+msgstr ""
+
+#: scripts/game_over.gd
+msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).

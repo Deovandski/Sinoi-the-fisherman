@@ -58,6 +58,8 @@ func _ready() -> void:
 	series.pressed.connect(func(): Credits.open("series"))
 	column.add_child(series)
 	column.add_child(_label(tr_n("He fished for %d day.", "He fished for %d days.", int(play.get("day", 1))) % int(play.get("day", 1)), 8, Color("c0cbdc")))
+	# What a new game keeps (issue #726).
+	column.add_child(_label(tr("Starting again, he keeps his Journal, his XP and the merchants' hearts."), 7, Color("ffe08a")))
 	var again := Button.new()
 	again.text = tr("Start again from zero")
 	again.add_theme_font_size_override("font_size", 10)

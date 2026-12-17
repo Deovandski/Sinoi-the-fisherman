@@ -77,6 +77,25 @@ func _build() -> void:
 		Sound.play("ui_tap")
 		get_tree().change_scene_to_file("res://scenes/achievements.tscn"))
 	_column.add_child(trophy)
+	# The Journal, under the trophy (issue #726; Deovandski: "add the journal
+	# button to the main menu"): it outlives a game over, so it opens without
+	# loading into a game.
+	var journal := Button.new()
+	journal.icon = HudIcons.icon("journal")
+	journal.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	journal.tooltip_text = tr("Journal")
+	journal.accessibility_name = tr("Journal")
+	journal.focus_mode = Control.FOCUS_NONE
+	journal.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	journal.offset_left = 2
+	journal.offset_right = 23
+	journal.offset_top = 19
+	journal.offset_bottom = 34
+	journal.pressed.connect(func():
+		Sound.play("ui_tap")
+		JournalBack.scene = "res://scenes/main.tscn"
+		get_tree().change_scene_to_file("res://scenes/journal.tscn"))
+	_column.add_child(journal)
 
 	# Settings, top right (issue #91): the music and sound effects volumes.
 	var gear := SettingsGear.new()

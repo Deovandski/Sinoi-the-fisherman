@@ -313,7 +313,8 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	Explain.attach(stars, fish_name, best_line, HudIcons.icon("quality"))
 	# The tiles (issue #445, option C): an icon over its number; hold for the sentence.
 	var avg := roundi(Journal.average_pearls(e))
-	var day := CatchLog.first_day(SaveManager.data, str(fish.id))
+	# The Journal's own first day (it outlives a game over, #726), else the catch log's.
+	var day := int(e.get("first_day", CatchLog.first_day(SaveManager.data, str(fish.id))))
 	var first := VrakiDate.short(day) if day > 0 else str(e.get("first_caught_at", "")).left(10)
 	var first_long := VrakiDate.text(day) if day > 0 else first
 	var tiles := HBoxContainer.new()

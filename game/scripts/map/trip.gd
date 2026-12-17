@@ -51,13 +51,19 @@ static func new_play() -> Dictionary:
 	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "made_it": 0, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": [], "journey": {}, "egua": {}, "hearts": {}, "offer": {}, "offer_rolled": "", "tab_colors": [], "steen": Steen.new_habit(), "zones": {}, "clock": TimeKeeper.start(), "bar_used": 0.0, "science": {}, "quests": {"list": [], "next": 1}, "woke": TimeKeeper.DAY, "level": "", "itanema": ItanemaCare.new_state(), "guide": FirstCatch.NEW, "dev": false}
 
 
-## Starting again from zero after the game is over: the purse, the day, the
-## backpack, the catches and the journal all go (settings and the test
-## screens' results stay). The intro plays again.
+## Starting again after the game is over: the purse, the day, the backpack,
+## the debts and the catch log all go (settings and the test screens' results
+## stay). The intro plays again. He keeps the Journal, his XP and level, and
+## the merchants' hearts (issue #726; Deovandski: "sinoi carry over journal
+## and XP and merchant hearts"), like the achievements.
 static func start_over(save: Dictionary) -> void:
 	CatchLog.clear(save)
-	save.journal = {}
 	begin_game(save)
+
+
+## What a new game keeps from the last one (issue #726): his XP, level and
+## skills, and the merchants' hearts in every town.
+const CARRIED := ["progress", "hearts"]
 
 
 ## Where to go after sleeping: the sharks' Winga mail if they threatened
@@ -74,8 +80,15 @@ static func scene_after_sleep(result: String) -> String:
 ## set to the starting pearls, whatever the Debug test screens added to the
 ## save, and the play section starts fresh (issue #72).
 static func begin_game(save: Dictionary) -> void:
+	var kept := {}
+	var old: Variant = save.get("play")
+	if old is Dictionary:
+		for key in CARRIED:
+			if (old as Dictionary).has(key):
+				kept[key] = (old as Dictionary)[key]
 	save.pearls = start_pearls()
 	save.play = new_play()
+	save.play.merge(kept, true)
 	save.location = Travel.start()
 	Achievements.add_to_set(save, "places", Travel.start())
 
