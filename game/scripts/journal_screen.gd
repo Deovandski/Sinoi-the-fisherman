@@ -10,6 +10,10 @@ extends Control
 ## every town's merchants, on a map and in hints (issue #462).
 ## The Quests page (issues #723, #826; Deovandski: "Have it be part of the
 ## switch like Fish/Merchants. It appears by default") comes first: QuestsList.
+## Opened from the home screen it isn't there (issue #878; Deovandski: "Let's
+## not carry-over quests from one save to another. Just merchants and fish
+## journals. Make it so [in] the main menu the quests do not appear"): quests
+## belong to one game, the fish and the merchants carry over.
 
 var _list: VBoxContainer
 var _from_debug := false   # opened from Debug: the Merchants page shows its numbers too
@@ -19,6 +23,7 @@ const QUESTS := 0
 const FISH := 1
 const MERCHANTS := 2
 var _page := QUESTS   # the Quests page opens first (#826)
+var _pages: Array = [QUESTS, FISH, MERCHANTS]   # the switch's pages, in order (no Quests from the home screen, #878)
 var _cards := {}   # fish id -> its card, for opening at one (issue #290)
 var _debug_quests := {}   # Dev Mode's copy with every quest (#826)
 
@@ -57,14 +62,18 @@ func _ready() -> void:
 	var title := UiParts.line(tr("Journal"), 10, Color("f3e3b3"))
 	top.add_child(title)
 
+	if not shows_quests(JournalBack.scene):
+		_pages = [FISH, MERCHANTS]
+		_page = FISH
 	# A fish asked for (the fish pop-up's Journal button) opens the Fish page.
 	if JournalBack.fish != "":
 		_page = FISH
-	var pages := SegmentSwitch.new([
-		{"text": tr("Quests"), "icon": HudIcons.icon("quest")},
-		{"text": tr("Fish"), "icon": HudIcons.icon("hook")},
-		{"text": tr("Merchants"), "icon": HudIcons.icon("heart")},
-	], _page)
+	var choices := {
+		QUESTS: {"text": tr("Quests"), "icon": HudIcons.icon("quest")},
+		FISH: {"text": tr("Fish"), "icon": HudIcons.icon("hook")},
+		MERCHANTS: {"text": tr("Merchants"), "icon": HudIcons.icon("heart")},
+	}
+	var pages := SegmentSwitch.new(_pages.map(func(p): return choices[p]), _pages.find(_page))
 	pages.shoulders = true   # L1 and R1 switch the pages (issue #537)
 	pages.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	pages.offset_left = 4
@@ -74,7 +83,7 @@ func _ready() -> void:
 	pages.changed.connect(func(i: int):
 		if _page == QUESTS:
 			_quests_seen()
-		_page = i
+		_page = _pages[i]
 		_fill())
 	add_child(pages)
 
@@ -102,6 +111,12 @@ func _ready() -> void:
 	if JournalBack.fish != "":
 		_open_at.call_deferred(JournalBack.fish)
 		JournalBack.fish = ""
+
+
+## Whether the Journal opened from `scene` has the Quests page: not from the
+## home screen, where no game is being played (#878).
+static func shows_quests(scene: String) -> bool:
+	return scene != "res://scenes/main.tscn"
 
 
 ## Leaving the Quests page: what it showed is seen, so the gold dots go.

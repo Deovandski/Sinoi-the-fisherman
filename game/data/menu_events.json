@@ -3,11 +3,12 @@
 		"Things that pop up in the home screen's water now and then (issue #702; Deovandski, 2026-12-12, on #703: \"All of that. Have something appear at 1/39 chance in the background every 9 seconds, and then one of those will happen with equal probability. Keep a list in case we add more random events\").",
 		"Every 'every' seconds the home screen rolls 1 in 'odds'; when it hits, one of 'events' plays, each as likely as the others, unless it gives a 'weight'.",
 		"Every 3 seconds since #787 (Deovandski, 2026-12-13: \"tweak the easter egg check away from 1/39 every 9 seconds to every 1/39 every 3 seconds\"); it was 9.",
+		"Every second since #878 (Deovandski, 2026-12-17: \"have the chances of easter egg appearing on main menu be 1/39 every 1 sec\").",
 		"Each event is a sheet on the home screen's sky canvas (240 x 440, like menu/menu_sunset), played once: 'sheet' under assets/placeholder (the illustrator's file first, Art.find), 'tag' its animation.",
 		"From the World Lore: the True Sanbi King (Novels), a Winga with a letter (Fauna › Winga: the couriers), a Sanbi leaping, a Dugoshi surfacing (Fauna › Dugoshi), a Fihi's shock under the water (Fauna › Fihi), a Kumurso's faint green glow (Fauna › Kumurso), a bottle bobbing past (the junk he hooks), and a small boat drifting out with an old Sanbi aboard (Kingdoms › Sanbi: their burial custom).",
 		"A new event is a line here and its sheet (tools/mock_art.py MENU_EVENTS draws the placeholders)."
 	],
-	"every": 3.0,
+	"every": 1.0,
 	"odds": 39,
 	"events": [
 		{"id": "king", "sheet": "menu/menu_king", "tag": "peek"},
