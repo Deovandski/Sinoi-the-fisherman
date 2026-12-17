@@ -535,6 +535,9 @@ msgstr "เตียงจริง ๆ กับอาหารร้อน ๆ
 msgid "A real pearl, not the coin, found loose in the mud."
 msgstr "ไข่มุกแท้ ไม่ใช่เหรียญเพิร์ล หล่นอยู่ในโคลน"
 
+msgid "A real signal"
+msgstr "สัญญาณจริง"
+
 #. data/styles.json: red_blanket.about (a look sold at a style shop)
 msgid "A red blanket on his Egua's back."
 msgstr "ผ้าห่มสีแดงบนหลังเอกัว"
@@ -1223,6 +1226,9 @@ msgstr "โจรปีนออกมาจากซากปรักหัก
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "โจรใส่หมวกสีฟ้าขอ \"บริจาค\" พวกมันอยากเอาลูกบอลของคุณมากกว่าจะสู้"
+
+msgid "Bandits' fake"
+msgstr "ของปลอมของโจร"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
@@ -2040,6 +2046,15 @@ msgstr "เสื้อผ้าหลากสีซ้อนกันกับ
 #, c-format
 msgid "Colour %d"
 msgstr "สี %d"
+
+#. data/fight_modes.json: smoke_read.hint
+#. data/land_games.json: read_the_smoke.hint (how to play it)
+msgid "Coloured smoke ahead: a Nari signal, or bandits faking one? A real one puffs steady, round and true to its colour. Press the tick for real, the cross for fake."
+msgstr "ควันสีอยู่ข้างหน้า: สัญญาณนาริ หรือโจรทำปลอม? ของจริงพ่นควันเป็นจังหวะสม่ำเสมอ กลม และสีตรง กดเครื่องหมายถูกถ้าจริง กากบาทถ้าปลอม"
+
+#. data/road_events.json: nari_smoke.text (an event on the road; kid friendly, plain words)
+msgid "Coloured smoke rises ahead: a Nari signal, or bandits faking one to draw travellers in?"
+msgstr "ควันสีลอยขึ้นข้างหน้า: สัญญาณนาริ หรือโจรทำปลอมเพื่อล่อนักเดินทาง?"
 
 msgid "Combo!"
 msgstr "คอมโบ!"
@@ -3810,6 +3825,10 @@ msgstr "ไปต่อที่%s"
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "ไปเล่นเกมเถอะ แต่ถ้าคุณเป็นนักพัฒนา หรือเป็นคนขี้สงสัย Deo อยากสร้างแรงบันดาลใจด้วยการพาไปดูเบื้องหลังว่าไส้กรอกทำยังไง!"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Go the long way round"
+msgstr "อ้อมทางไกล"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
@@ -6950,11 +6969,23 @@ msgstr "อ่านฟรี"
 msgid "Read the series"
 msgstr "อ่านซีรีส์"
 
+#. data/fight_modes.json: smoke_read.name
+#. data/land_games.json: read_the_smoke.name (a land game: Sinoi off the line)
+msgid "Read the Smoke"
+msgstr "อ่านควัน"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Read the smoke"
+msgstr "อ่านควัน"
+
 msgid "Ready"
 msgstr "พร้อม"
 
 msgid "Ready-made saves"
 msgstr "เซฟสำเร็จรูป"
+
+msgid "Real or fake?"
+msgstr "จริงหรือปลอม?"
 
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
 msgid "Red blanket"
@@ -8170,6 +8201,10 @@ msgstr "ของเสริมเล็ก ๆ: ปลาที่ดีกว
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: I can smell the sea… Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Smel’da’sea’…Sanb’"
 msgstr "ได้’กลิ่น’ทะเล’…ซัน’บี’"
+
+#. data/road_events.json: nari_smoke.title (an event on the road; kid friendly, plain words)
+msgid "Smoke over the road"
+msgstr "ควันเหนือถนน"
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
@@ -9634,6 +9669,9 @@ msgstr "ยาวไป"
 
 msgid "Too short"
 msgstr "สั้นไป"
+
+msgid "Too slow"
+msgstr "ช้าเกินไป"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "ช้าเกินไป! กดค้างช่องบนเพื่อเร่งความเร็ว"

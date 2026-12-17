@@ -99,6 +99,14 @@ The World Lore's Boat Repair (Professions.md), done in a hurry at sea. Deovandsk
 - **On the road:** a new sea event, **A wave cracks the hull** (Sea & Islands, a weather event, so likelier in winter): bail and pay 15 pearls for repairs at port, or patch it; won, no repair bill, lost, the bill and an energy bar.
 - The CPU at the road's difficulty: skill 2 never keeps up, 5 wins 18 of 20, 8 and 10 every time; at the hardest only 8 and 10 do *(the numbers are Claude's first guess)*.
 
+## Read the Smoke ([#766](https://github.com/Deovandski/Sinoi-the-fisherman/issues/766))
+
+The World Lore's Nari signal bombs (Science - Nari Bombs.md): coloured smoke whose colours Forway law made official (red help, cyan done, green safe, yellow retreat), and misusing them is punished. Bandits fake them anyway. Deovandski approved it on 2026-12-13.
+
+- **The game** (`smoke_read`, its own land engine): smoke rises over the treeline. A real signal puffs in a steady beat, in round puffs, exactly its colour; a fake stutters, comes out lumpy and is a little off-colour. Press ✓ (real) or ✗ (fake) at the bottom of the box, or L1 / R1 on a controller. Right fills the meter, wrong drains it, not deciding in time drains a little; then the next smoke. Harder: better fakes. The colours carry meaning, so in high contrast (where they're grey) the fakes' beat and shape give them away more.
+- **On the road:** a new event, **Smoke over the road** (Forway Plains and the Sanbi coast, a bandits event a little less likely than the others): go the long way round (an energy bar), or read the smoke; read right, Sinoi learns something (2 XP), read wrong, he walks into bandits (15% of his balls, at least 5).
+- The CPU reads only what it can see (a lumpy puff, an uneven beat), so it's fooled where a person would be: it reads every smoke right up to difficulty 6, and half the games at the hardest *(the numbers are Claude's first guess)*.
+
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
 Research by Deovandski and Claude. The stress test once had nobody win Ride the Swell in time. Wave Ride's retune (#338, a smooth landing fills 0.16, was 0.08) fixed that for the escape too, because the escape had no tuning of its own. That left a cliff: at the road's difficulty, a middling CPU (skill 5) won 1 ride in 30, and a good one (skill 7) won 27.

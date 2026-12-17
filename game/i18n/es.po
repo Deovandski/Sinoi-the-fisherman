@@ -536,6 +536,9 @@ msgstr "Una cama de verdad y una comida caliente."
 msgid "A real pearl, not the coin, found loose in the mud."
 msgstr "Una perla de verdad, no la moneda Pearl, suelta en el barro."
 
+msgid "A real signal"
+msgstr "Una señal de verdad"
+
 #. data/styles.json: red_blanket.about (a look sold at a style shop)
 msgid "A red blanket on his Egua's back."
 msgstr "Una manta roja sobre el lomo de su Egua."
@@ -1228,6 +1231,9 @@ msgstr "Unos bandidos salen de las ruinas de Aldemeri. Quieren los aparejos de S
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "Unos bandidos con sombreros azules piden un «donativo». Prefieren quedarse con tus bolas a pelear."
+
+msgid "Bandits' fake"
+msgstr "Un engaño de bandidos"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
@@ -2045,6 +2051,15 @@ msgstr "Capas de colores y un sombrerito."
 #, c-format
 msgid "Colour %d"
 msgstr "Color %d"
+
+#. data/fight_modes.json: smoke_read.hint
+#. data/land_games.json: read_the_smoke.hint (how to play it)
+msgid "Coloured smoke ahead: a Nari signal, or bandits faking one? A real one puffs steady, round and true to its colour. Press the tick for real, the cross for fake."
+msgstr "Humo de colores delante: ¿una señal Nari o bandidos que la imitan? Una de verdad echa bocanadas regulares, redondas y de su color exacto. Pulsa el visto para verdadera y la cruz para falsa."
+
+#. data/road_events.json: nari_smoke.text (an event on the road; kid friendly, plain words)
+msgid "Coloured smoke rises ahead: a Nari signal, or bandits faking one to draw travellers in?"
+msgstr "Se alza humo de colores delante: ¿una señal Nari o bandidos que la imitan para atraer a los viajeros?"
 
 msgid "Combo!"
 msgstr "¡Combo!"
@@ -3845,6 +3860,10 @@ msgstr "Seguir hacia %s"
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "Mejor ve a jugar, pero si eres dev, o del tipo curioso, ¡Deo quiere inspirarte enseñándote cómo se hace la salchicha!"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Go the long way round"
+msgstr "Dar el rodeo largo"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
@@ -6997,11 +7016,23 @@ msgstr "Léelo gratis"
 msgid "Read the series"
 msgstr "Leer la serie"
 
+#. data/fight_modes.json: smoke_read.name
+#. data/land_games.json: read_the_smoke.name (a land game: Sinoi off the line)
+msgid "Read the Smoke"
+msgstr "Leer el humo"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Read the smoke"
+msgstr "Leer el humo"
+
 msgid "Ready"
 msgstr "Listo"
 
 msgid "Ready-made saves"
 msgstr "Partidas preparadas"
+
+msgid "Real or fake?"
+msgstr "¿Verdadera o falsa?"
 
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
 msgid "Red blanket"
@@ -8225,6 +8256,10 @@ msgstr "Pequeños extras: mejores peces, más dinero, peces más raros. Sinoi pu
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: I can smell the sea… Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Smel’da’sea’…Sanb’"
 msgstr "Hue’lo’el’mar’…Sanb’"
+
+#. data/road_events.json: nari_smoke.title (an event on the road; kid friendly, plain words)
+msgid "Smoke over the road"
+msgstr "Humo sobre el camino"
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
@@ -9690,6 +9725,9 @@ msgstr "Demasiado largo"
 
 msgid "Too short"
 msgstr "Demasiado corto"
+
+msgid "Too slow"
+msgstr "Demasiado lento"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "¡Muy lento! Mantén la caja de arriba para acelerar."

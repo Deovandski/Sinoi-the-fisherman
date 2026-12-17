@@ -60,6 +60,7 @@ func _init() -> void:
 	_bone_sack()
 	_stealball()
 	_patch_the_boat()
+	_read_the_smoke()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -522,6 +523,51 @@ func _patch_the_boat() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "patch_the_boat", "land": true}, 3, 5, 900 + i).caught)
 	_check(won >= 7, "a middling player keeps the boat afloat most times (%d of 10)" % won)
+
+
+## Read the Smoke (#766): a Nari signal or a bandit fake; right fills, wrong
+## drains, too slow drains a little; played on the road before bandits.
+func _read_the_smoke() -> void:
+	_check(FightCatalog.land_only("smoke_read") and LandGames.entry("read_the_smoke").engine == "smoke_read", "Read the Smoke is a land game on its own engine")
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var smoke: Array = events.filter(func(e): return str(e.id) == "nari_smoke")
+	_check(smoke.size() == 1 and (smoke[0].choices as Array).any(func(c): return str(c.get("play", "")) == "read_the_smoke"), "smoke over the road plays it")
+	var mode := FightCatalog.create("smoke_read", 120.0, {"seed": 8}, 0.3)
+	_check(mode.contrast_match() != Color(0, 0, 0, 0), "its colours carry meaning, so it says which counts")
+	_check(mode.pad_buttons().size() == 2, "L1 and R1 answer on a controller")
+	var right: float = mode.touch(0, mode.answer_rect(not mode.fake).get_center(), true)
+	_check(right > 0.0, "the right answer fills the meter")
+	mode.step(1.0, {})   # the pause, then the next smoke
+	mode.step(0.1, {})
+	var wrong: float = mode.touch(0, mode.answer_rect(mode.fake).get_center(), true)
+	_check(wrong < 0.0, "the wrong one drains it")
+	mode.step(1.0, {})
+	var late := 0.0
+	for i in 600:
+		late += mode.step(1.0 / 60.0, {})
+		if mode.answered:
+			break
+	_check(late < 0.0, "not deciding in time drains a little")
+	# Over many smokes, the easy fakes show their tells.
+	var tells := 0
+	var fakes := 0
+	var easy := FightCatalog.create("smoke_read", 120.0, {"seed": 9}, 0.0)
+	for r in 20:
+		easy._new_round()
+		for i in 180:
+			easy.step(1.0 / 60.0, {})
+		if easy.fake:
+			fakes += 1
+			var lumpy: bool = easy.puffs.any(func(p): return p.lumpy)
+			var uneven := false
+			for k in range(1, easy._puff_times.size()):
+				uneven = uneven or absf(float(easy._puff_times[k]) - float(easy._puff_times[k - 1]) - easy.num("beat", 0.7)) > 0.05
+			tells += int(lumpy or uneven)
+	_check(fakes > 0 and tells == fakes, "an easy fake always shows a tell (%d of %d)" % [tells, fakes])
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "read_the_smoke", "land": true}, 3, 5, 950 + i).caught)
+	_check(won >= 8, "a careful reader gets through on the road's difficulty (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

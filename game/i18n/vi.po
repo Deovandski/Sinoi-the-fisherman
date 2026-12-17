@@ -535,6 +535,9 @@ msgstr "Một chiếc giường thật và bữa ăn nóng."
 msgid "A real pearl, not the coin, found loose in the mud."
 msgstr "Một viên ngọc trai thật, không phải đồng Pearl, nằm trong bùn."
 
+msgid "A real signal"
+msgstr "Tín hiệu thật"
+
 #. data/styles.json: red_blanket.about (a look sold at a style shop)
 msgid "A red blanket on his Egua's back."
 msgstr "Một tấm chăn đỏ trên lưng Egua của anh ấy."
@@ -1223,6 +1226,9 @@ msgstr "Bọn cướp trèo ra từ phế tích Aldemeri. Chúng muốn đồ c�
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "Bọn cướp đội mũ xanh xin một khoản \"quyên góp\". Chúng thà lấy bi của bạn còn hơn đánh nhau."
+
+msgid "Bandits' fake"
+msgstr "Trò lừa của cướp"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
@@ -2040,6 +2046,15 @@ msgstr "Nhiều lớp áo sặc sỡ và một chiếc mũ nhỏ."
 #, c-format
 msgid "Colour %d"
 msgstr "Màu %d"
+
+#. data/fight_modes.json: smoke_read.hint
+#. data/land_games.json: read_the_smoke.hint (how to play it)
+msgid "Coloured smoke ahead: a Nari signal, or bandits faking one? A real one puffs steady, round and true to its colour. Press the tick for real, the cross for fake."
+msgstr "Khói màu phía trước: tín hiệu Nari, hay bọn cướp làm giả? Tín hiệu thật phun đều, tròn và đúng màu. Nhấn dấu tích nếu thật, dấu chéo nếu giả."
+
+#. data/road_events.json: nari_smoke.text (an event on the road; kid friendly, plain words)
+msgid "Coloured smoke rises ahead: a Nari signal, or bandits faking one to draw travellers in?"
+msgstr "Khói màu bốc lên phía trước: tín hiệu Nari, hay bọn cướp làm giả để dụ khách đi đường?"
 
 msgid "Combo!"
 msgstr "Combo!"
@@ -3810,6 +3825,10 @@ msgstr "Đi tiếp đến %s"
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "Đi chơi game đi, nhưng nếu bạn là dev, hoặc thuộc kiểu tò mò, Deo muốn truyền cảm hứng cho bạn bằng cách cho xem xúc xích được làm ra sao!"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Go the long way round"
+msgstr "Đi đường vòng xa"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
@@ -6950,11 +6969,23 @@ msgstr "Đọc miễn phí"
 msgid "Read the series"
 msgstr "Đọc bộ truyện"
 
+#. data/fight_modes.json: smoke_read.name
+#. data/land_games.json: read_the_smoke.name (a land game: Sinoi off the line)
+msgid "Read the Smoke"
+msgstr "Đọc khói"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Read the smoke"
+msgstr "Đọc khói"
+
 msgid "Ready"
 msgstr "Sẵn sàng"
 
 msgid "Ready-made saves"
 msgstr "Bản lưu dựng sẵn"
+
+msgid "Real or fake?"
+msgstr "Thật hay giả?"
 
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
 msgid "Red blanket"
@@ -8170,6 +8201,10 @@ msgstr "Đồ thêm nho nhỏ: cá tốt hơn, nhiều tiền hơn, cá hiếm h
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: I can smell the sea… Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Smel’da’sea’…Sanb’"
 msgstr "Ngửi’thấy’biển’…Sanb’"
+
+#. data/road_events.json: nari_smoke.title (an event on the road; kid friendly, plain words)
+msgid "Smoke over the road"
+msgstr "Khói trên đường"
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
@@ -9634,6 +9669,9 @@ msgstr "Quá dài"
 
 msgid "Too short"
 msgstr "Quá ngắn"
+
+msgid "Too slow"
+msgstr "Chậm quá"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Chậm quá! Giữ ô trên để tăng tốc."

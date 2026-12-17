@@ -1,0 +1,5 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | Read the Smoke: a Nari signal or a bandit fake, told by its beat, its puffs and its colour; ✓ or ✗ (#766, L19) | Claude (minigame proposals doc), approved by Deovandski 2026-12-13 | Kept | The World Lore's signal bombs, which bandits fake; a land game about judging, not reflexes | [13](../13-land-games.md) |
+| 2026-12-17 | Its trigger: a new road event, Smoke over the road, in the regions where bandits wait; read wrong and he walks into them | Claude, from the ticket's "for forway_patrol or before aldemeri_bandits" | Kept | One event of its own keeps the patrol and the bandits as they are, and reading wrong costs what the bandits would take *(inferred)* | [13](../13-land-games.md) |
+| 2026-12-17 | In high contrast, the fakes' beat and shape tells are stronger | Claude | Kept | The colour tell is gone when everything is grey, and the ticket asks for contrast_match because colour carries meaning *(inferred)* | [13](../13-land-games.md) |

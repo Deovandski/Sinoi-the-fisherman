@@ -589,6 +589,10 @@ msgstr ""
 msgid "A real pearl, not the coin, found loose in the mud."
 msgstr ""
 
+#: scripts/fight/modes/smoke_read.gd
+msgid "A real signal"
+msgstr ""
+
 #. data/styles.json: red_blanket.about (a look sold at a style shop)
 msgid "A red blanket on his Egua's back."
 msgstr ""
@@ -1389,6 +1393,10 @@ msgstr ""
 
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
+msgstr ""
+
+#: scripts/fight/modes/smoke_read.gd
+msgid "Bandits' fake"
 msgstr ""
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
@@ -2304,6 +2312,15 @@ msgstr ""
 #: scripts/backpack/tab_palette.gd
 #, c-format
 msgid "Colour %d"
+msgstr ""
+
+#. data/fight_modes.json: smoke_read.hint
+#. data/land_games.json: read_the_smoke.hint (how to play it)
+msgid "Coloured smoke ahead: a Nari signal, or bandits faking one? A real one puffs steady, round and true to its colour. Press the tick for real, the cross for fake."
+msgstr ""
+
+#. data/road_events.json: nari_smoke.text (an event on the road; kid friendly, plain words)
+msgid "Coloured smoke rises ahead: a Nari signal, or bandits faking one to draw travellers in?"
 msgstr ""
 
 #: scripts/fight/modes/net_sweep.gd
@@ -4413,6 +4430,10 @@ msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
+msgstr ""
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Go the long way round"
 msgstr ""
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
@@ -8100,12 +8121,25 @@ msgstr ""
 msgid "Read the series"
 msgstr ""
 
+#. data/fight_modes.json: smoke_read.name
+#. data/land_games.json: read_the_smoke.name (a land game: Sinoi off the line)
+msgid "Read the Smoke"
+msgstr ""
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Read the smoke"
+msgstr ""
+
 #: scripts/fight/game_status.gd
 msgid "Ready"
 msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "Ready-made saves"
+msgstr ""
+
+#: scripts/fight/modes/smoke_read.gd
+msgid "Real or fake?"
 msgstr ""
 
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
@@ -9551,6 +9585,10 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: I can smell the sea… Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Smel’da’sea’…Sanb’"
+msgstr ""
+
+#. data/road_events.json: nari_smoke.title (an event on the road; kid friendly, plain words)
+msgid "Smoke over the road"
 msgstr ""
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
@@ -11253,6 +11291,10 @@ msgstr ""
 
 #: scripts/fight/modes/cast_length.gd
 msgid "Too short"
+msgstr ""
+
+#: scripts/fight/modes/smoke_read.gd
+msgid "Too slow"
 msgstr ""
 
 #: scripts/fight/modes/wave_ride.gd
