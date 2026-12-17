@@ -6,14 +6,14 @@
 		"'bring_share' is what a gel costs when he brings its ingredient, as a share of 'pearls', the full price (Claude's first guess: 40%).",
 		"Each gel: 'item' (its junk.json entry, carried and used by himself like the rest), 'pearls' (the full price) and 'bring' (what he hands over for the lower price: a junk item's id, or {\"fish\": id} for a fish he caught, any size).",
 		"Rakuja Gel moved here from crafting.json (Deovandski, 2026-12-13: \"And yes for Rakuja Gel as well\"): the shop makes it from a Rakuja vine.",
-		"The night-sight gel is made from Zanfuku eyes (Fauna › Zanfuku Eyes: \"Dried and ground for night-sight nari gels\"). Until cleaning the catch (#745) gives the eyes as a part, the shop takes a whole Zanfuku and keeps its eyes.",
+		"The night-sight gel is made from Zanfuku eyes (Fauna › Zanfuku Eyes: \"Dried and ground for night-sight nari gels\"): the shop takes the Zanfuku Eyes that cleaning a Zanfuku gives (#745; Deovandski, 2026-12-17, picked \"Zanfuku Eyes for the gel\").",
 		"Hotasol glow is a nari gel ingredient too in the lore, but no gel made from it is named yet, so the shop doesn't take it (a question for Deo).",
 		"Lehuj is a nari gel in the lore, but Deovandski ruled it goods only (Q4), so the shop doesn't make it."
 	],
 	"places": ["Forway", "Freeish", "Gandew", "Sanbi", "Tolerideme"],
 	"bring_share": 0.4,
 	"gels": [
-		{"id": "night_sight_gel", "item": "junk_night_sight_gel", "pearls": 35, "bring": {"fish": "zanfuku"}},
+		{"id": "night_sight_gel", "item": "junk_night_sight_gel", "pearls": 35, "bring": {"item": "junk_zanfuku_eyes"}},
 		{"id": "rakuja_gel", "item": "junk_rakuja_gel", "pearls": 20, "bring": {"item": "junk_rakuja_vine"}}
 	]
 }
