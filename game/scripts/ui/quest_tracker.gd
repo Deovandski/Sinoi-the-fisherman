@@ -20,9 +20,16 @@ extends PanelContainer
 const GOLD := Color("ffd166")
 const WIDTH := 84.0   # wide enough for a name to read, narrow enough to leave the map and the sky
 const WIDTH_LARGE := 104.0   # a large screen: room for the numbers beside the LEDs
+const ROW_NAMED := 14.0   # about how tall a quest is with its name (#859)
+const NAMES_MIN := 60.0   # the fishing screen's card shows names only this wide or wider (#859)
 
 var opens_journal := false
 var compact := false
+## The fishing screen's card with room to spare (#859; Deovandski: "there
+## seems to be enough space to show the text on the quests in the fight
+## mode"): this wide, each quest shows its name over its LEDs, as on the map.
+## 0: icons only.
+var name_width := 0.0
 var _rows: VBoxContainer
 
 
@@ -66,12 +73,16 @@ func refresh(save: Dictionary) -> void:
 		return
 	# The fishing screen's compact card has no heading and no set width, to
 	# keep its corner of the sky clear (#830): each chip's icon says what it is.
-	custom_minimum_size.x = 0.0 if compact else (WIDTH_LARGE if _large() else WIDTH)
+	var names := compact and name_width > 0.0
+	custom_minimum_size.x = name_width if names else (0.0 if compact else (WIDTH_LARGE if _large() else WIDTH))
 	if not compact:
 		var head := UiParts.small_label(GOLD)
 		head.text = tr("Quests")
 		_rows.add_child(head)
-	if compact:
+	if names:
+		for q in tracked:
+			_rows.add_child(_row(save, q))
+	elif compact:
 		# One under another (#830), in a column as tall as its chips.
 		var grid := GridContainer.new()
 		grid.columns = 1

@@ -62,6 +62,9 @@ var _tracker: QuestTracker   # the quests he tracks, at the top right of the sce
 ## and six fish chips), below which the Fish sense row moves under them (#672).
 const CHIPS_MIN := 84.0
 const CHIPS_ROW := 112.0
+var _placing_tracker := false
+var _names_tall := ""   # the names didn't fit above the Time Keeper for this (_names_key)
+var _status_card: Control   # Sinoi's status, when it shows (#859: the quests' names stay clear of it)
 var _left_w := 0.0   # landscape (#552): the scene's column, left of the fight box; 0 in portrait
 ## The scene's tints on the way through sunset and sunrise (issue #467).
 var _scene: FishingScene
@@ -221,6 +224,7 @@ func _add_chips() -> void:
 	status.refresh(_save, 120.0)
 	if status.visible:
 		box.add_child(status)
+		_status_card = status
 	else:
 		status.free()
 	var kind := _weather()
@@ -409,6 +413,7 @@ func _update_watch() -> void:
 	if _watch_box.position != at or _watch_box.size != want:
 		_watch_box.position = at
 		_watch_box.size = want
+		_place_tracker.call_deferred()   # the quests' names stay above it (#859)
 
 
 func _process(delta: float) -> void:
@@ -1497,12 +1502,75 @@ func _place_tracker() -> void:
 	for row in [_chips_box, _sense_row]:
 		if row != null and is_instance_valid(row) and row.visible:
 			bottom = maxf(bottom, row.position.y + row.size.y + 2.0)
-	var w := _tracker.get_combined_minimum_size().x
 	var column := _left_w if _left_w > 0.0 else size.x
 	var off := size.x - _left_w if _left_w > 0.0 else 0.0
+	# The quests' names when there's room (#859): as wide as the map's card,
+	# clear of Sinoi's status, and above the Time Keeper; else just the icons.
+	if _placing_tracker:   # its own refresh below resizes it
+		return
+	_placing_tracker = true
+	var want := _tracker_names_width(column, bottom)
+	if want != _tracker.name_width:
+		_tracker.name_width = want
+		_tracker.refresh(_save)
+		if want > 0.0:
+			_check_tracker_height.call_deferred()
+	_placing_tracker = false
+	var w := _tracker.get_combined_minimum_size().x
 	var x := off + 3.0 if is_layout_rtl() else column - w - 3.0
 	_tracker.position = Vector2(x, bottom).round()
 	_tracker.size = _tracker.get_combined_minimum_size()
+
+
+## Once the names have their width and have wrapped (#859): too tall to stay
+## above the Time Keeper, the card goes back to the icons for these quests,
+## this screen size and this language.
+func _check_tracker_height() -> void:
+	await get_tree().process_frame   # the names have their width now, and have wrapped
+	if _tracker == null or not is_instance_valid(_tracker) or not _tracker.visible or _tracker.name_width <= 0.0:
+		return
+	_tracker.size = Vector2.ZERO   # as small as its wrapped names
+	var r := _tracker.get_global_rect()
+	if _hits_watch(Rect2(r.position, _tracker.get_combined_minimum_size())):
+		_names_tall = _names_key()
+	_place_tracker()
+
+
+## What the names' fit depends on: the quests, the screen's width, the language.
+func _names_key() -> String:
+	return "%d|%d|%s" % [Quests.tracked(_save).size(), roundi(size.x), TranslationServer.get_locale()]
+
+
+## How wide the quests' card can be with their names (0: no room): up to the
+## map's card's width, from the column's edge to Sinoi's status (#859).
+func _tracker_names_width(column: float, top: float) -> float:
+	var room := column - 6.0
+	var mine := get_global_rect()
+	var in_the_way := []   # what sits beside the card: Sinoi's status, his battery
+	if _status_card != null and is_instance_valid(_status_card) and _status_card.is_visible_in_tree():
+		in_the_way.append(_status_card.get_global_rect())
+	if _scene != null and _scene.battery_rect.size.x > 0.0:
+		in_the_way.append(Rect2(_scene.get_global_rect().position + _scene.battery_rect.position, _scene.battery_rect.size))
+	for r in in_the_way:
+		if r.end.y + 1.0 > top:   # beside the card, not above it
+			var edge: float = r.end.x - mine.position.x if not is_layout_rtl() else mine.end.x - r.position.x
+			room = minf(room, column - 6.0 - edge)
+	# A name and its LEDs take about ROW_NAMED each: a card that would reach
+	# the Time Keeper gets no names (the check after they wrap has the last word).
+	var width := minf(room, QuestTracker.WIDTH_LARGE if ScreenFit.landscape(get_viewport_rect().size) else QuestTracker.WIDTH)
+	var x := mine.position.x + 3.0 if is_layout_rtl() else mine.position.x + column - width - 3.0
+	if _hits_watch(Rect2(x, top, width, Quests.tracked(_save).size() * QuestTracker.ROW_NAMED + 4.0)):
+		return 0.0
+	var widest := QuestTracker.WIDTH_LARGE if ScreenFit.landscape(get_viewport_rect().size) else QuestTracker.WIDTH
+	return minf(room, widest) if room >= QuestTracker.NAMES_MIN and _names_tall != _names_key() else 0.0
+
+
+## Whether `r` (screen coordinates) would cover the scene's Time Keeper or
+## its name (the big one in landscape sits right of the box, out of the way).
+func _hits_watch(r: Rect2) -> bool:
+	if _watch_box == null or not is_instance_valid(_watch_box) or not _watch_box.visible:
+		return false
+	return r.grow(1.0).intersects(_watch_box.get_global_rect())
 
 
 ## Word of a legend here (#828): how many times as often this fish's legends bite.
