@@ -1406,6 +1406,11 @@ msgstr "沸腾拉面旅馆"
 msgid "Bone Meal Inn"
 msgstr "骨粉旅馆"
 
+#. data/fight_modes.json: bone_sack.name
+#. data/land_games.json: bone_sack_game.name (a land game: Sinoi off the line)
+msgid "Bone Sack"
+msgstr "骨头袋"
+
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
 msgid "Bone Wood"
@@ -2651,6 +2656,11 @@ msgstr "把鱼拖到这里扔掉"
 
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
 msgstr "把鱼或装备拖到这里来了解它。装备会和西诺伊带着的作比较。"
+
+#. data/fight_modes.json: bone_sack.hint
+#. data/land_games.json: bone_sack_game.hint (how to play it)
+msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
+msgstr "从他手边朝投掷方向拖动，拖得越远越用力，然后松开。把骨头扔进摇晃的袋子里。每失手一次就喝一大口，喝多了瞄准就会晃。"
 
 msgid "Drag it into the backpack"
 msgstr "拖进背包"
@@ -3971,6 +3981,9 @@ msgstr "*咕噜*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "守卫去钓鱼"
+
+msgid "Gulp!"
+msgstr "咕咚！"
 
 #. data/restaurants.json: gyut_wrap.about (what the dish is)
 msgid "Gyut berries and black honey in a wrap the size of a fist."

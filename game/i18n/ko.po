@@ -1406,6 +1406,11 @@ msgstr "끓는 라멘 여관"
 msgid "Bone Meal Inn"
 msgstr "뼛가루 여관"
 
+#. data/fight_modes.json: bone_sack.name
+#. data/land_games.json: bone_sack_game.name (a land game: Sinoi off the line)
+msgid "Bone Sack"
+msgstr "뼈 자루"
+
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
 msgid "Bone Wood"
@@ -2651,6 +2656,11 @@ msgstr "여기로 물고기를 끌어와 버리세요"
 
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
 msgstr "물고기나 장비를 여기로 끌어오면 설명을 볼 수 있어요. 장비는 시노이가 가진 것과 비교돼요."
+
+#. data/fight_modes.json: bone_sack.hint
+#. data/land_games.json: bone_sack_game.hint (how to play it)
+msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
+msgstr "그의 손에서 던질 방향으로 끌어, 멀수록 세게, 그리고 떼자. 흔들리는 자루에 뼈를 넣어라. 빗나갈 때마다 한 모금, 마실수록 조준이 흔들린다."
 
 msgid "Drag it into the backpack"
 msgstr "배낭으로 끌어다 놓으세요"
@@ -3971,6 +3981,9 @@ msgstr "*끄응*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "낚시하는 경비병"
+
+msgid "Gulp!"
+msgstr "꿀꺽!"
 
 #. data/restaurants.json: gyut_wrap.about (what the dish is)
 msgid "Gyut berries and black honey in a wrap the size of a fist."

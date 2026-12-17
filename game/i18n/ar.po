@@ -1431,6 +1431,11 @@ msgstr "نُزل الرامن المغلي"
 msgid "Bone Meal Inn"
 msgstr "نُزل مسحوق العظام"
 
+#. data/fight_modes.json: bone_sack.name
+#. data/land_games.json: bone_sack_game.name (a land game: Sinoi off the line)
+msgid "Bone Sack"
+msgstr "كيس العظام"
+
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
 msgid "Bone Wood"
@@ -2817,6 +2822,11 @@ msgstr "اسحب سمكة إلى هنا لرميها"
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
 msgstr "اسحب سمكة أو قطعة عدّة إلى هنا لتعرف عنها. تُقارَن العدّة بما يحمله سينوي."
 
+#. data/fight_modes.json: bone_sack.hint
+#. data/land_games.json: bone_sack_game.hint (how to play it)
+msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
+msgstr "اسحب من يده باتجاه الرمية، أبعد لرمية أقوى، ثم أفلت. أدخل العظام في الأكياس المتأرجحة. كل إخفاق جرعة، والجرعات تجعل التصويب يتمايل."
+
 msgid "Drag it into the backpack"
 msgstr "اسحبها إلى الحقيبة"
 
@@ -4156,6 +4166,9 @@ msgstr "*غررر*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "حرّاس يصطادون"
+
+msgid "Gulp!"
+msgstr "جرعة!"
 
 #. data/restaurants.json: gyut_wrap.about (what the dish is)
 msgid "Gyut berries and black honey in a wrap the size of a fist."

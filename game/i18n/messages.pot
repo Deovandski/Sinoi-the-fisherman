@@ -1591,6 +1591,11 @@ msgstr ""
 msgid "Bone Meal Inn"
 msgstr ""
 
+#. data/fight_modes.json: bone_sack.name
+#. data/land_games.json: bone_sack_game.name (a land game: Sinoi off the line)
+msgid "Bone Sack"
+msgstr ""
+
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
 msgid "Bone Wood"
@@ -3070,6 +3075,11 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr ""
+
+#. data/fight_modes.json: bone_sack.hint
+#. data/land_games.json: bone_sack_game.hint (how to play it)
+msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr ""
 
 #: scripts/backpack_test.gd
@@ -4599,6 +4609,10 @@ msgstr ""
 msgid "Guards gone fishing"
 msgstr ""
 
+#: scripts/fight/modes/bone_sack.gd
+msgid "Gulp!"
+msgstr ""
+
 #. data/restaurants.json: gyut_wrap.about (what the dish is)
 msgid "Gyut berries and black honey in a wrap the size of a fist."
 msgstr ""
@@ -5419,6 +5433,7 @@ msgstr ""
 msgid "In your backpack: %s."
 msgstr ""
 
+#: scripts/fight/modes/bone_sack.gd
 #: scripts/fight/modes/cast_length.gd
 #: scripts/fight/modes/slingshot_cast.gd
 msgid "In!"

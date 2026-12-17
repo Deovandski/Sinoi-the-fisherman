@@ -19,12 +19,14 @@
 		"Greenbread Catch (issue #761) replaced Duck and Dodge under a falling Greenbread: a basket for the beans, its own engine (greenbread_catch). Duck and Dodge played nowhere else, so it went, with its Deep Drop copy.",
 		"Night Watch (issue #754) replaced Scare Them Off round the camp: Wozens, near impossible to see at night (Fauna.md), come in as patches darker than the dark, and Sinoi's light sends them off (its own engine, night_watch). The Blue Wozens creep up the same way at night (the event's choice draws a bandit, 'hero': 'bandit'). Scare Them Off played nowhere else, so it went; Crab Thieves stays for Shoo the Soreno.",
 		"Tavern games (issue #744): the World Lore's tavern games (Sports, Games and Passtime.md: 'usually done in taverns') are played in the tavern of any place with an inn Sinoi can pay for (the inn screen's Tavern card, TavernScreen). 'tavern' lists them and each one's prize in pearls; each is played once a night, won or lost. Wood Hammering is the first (its own engine, wood_hammer: Sinoi against two rivals, first to sink his nail); its meter is how far his nail is in, so it starts nearly empty ('start').",
+		"Bone Sack (issue #743) joined the tavern: bones thrown into swinging sacks (its own engine, bone_sack); every miss is the lore's gulp of drink, which sways his aim a little more, and never with Generous timing on.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
 	"tavern": {
 		"games": [
-			{"game": "wood_hammering", "prize": 8}
+			{"game": "wood_hammering", "prize": 8},
+			{"game": "bone_sack_game", "prize": 6}
 		]
 	},
 	"prayer": {
@@ -56,6 +58,15 @@
 			"name": "Sneak Across",
 			"engine": "current_crossing",
 			"hint": "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in.",
+			"tuning": {}
+		},
+		{
+			"id": "bone_sack_game",
+			"hero": "sinoi",
+			"name": "Bone Sack",
+			"engine": "bone_sack",
+			"hint": "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim.",
+			"time": 30,
 			"tuning": {}
 		},
 		{
