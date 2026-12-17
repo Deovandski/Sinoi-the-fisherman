@@ -7,8 +7,8 @@ extends FightMode
 ## A real signal puffs in a steady rhythm, in round puffs, in exactly its
 ## colour. A fake stutters, its puffs come out lumpy, and its colour is a
 ## little off. Watch, then press ✓ (real) or ✗ (fake) at the bottom of the
-## box. Right fills the meter, wrong drains it, and not deciding in time
-## drains a little. Then the next smoke. Harder: better fakes (steadier,
+## box. Right fills the meter (a quick read a little more), wrong drains it,
+## and not deciding in time drains a little. Then the next smoke. Harder: better fakes (steadier,
 ## rounder, truer colours).
 ##
 ## A controller's L1 is ✓ and R1 is ✗ (`pad_buttons`, like River Run's
@@ -26,6 +26,8 @@ var _round_end := 0.0
 var _pause := 0.0
 var _seen := 0.0
 var _puff_times: Array = []   # when each puff of this smoke came, for the CPU's eyes
+var _round := 0
+var _rrng := RandomNumberGenerator.new()   # this smoke's own rolls: the same smoke whenever it comes
 
 
 func _start() -> void:
@@ -33,10 +35,15 @@ func _start() -> void:
 
 
 func _new_round() -> void:
-	fake = rng.randf() < 0.5
-	colour = SIGNALS[rng.randi() % SIGNALS.size()]
+	# Each smoke rolls from its own number, so the fifth smoke is the same
+	# however quickly the first four were read (a quicker reader meets the same
+	# smokes, sooner).
+	_round += 1
+	_rrng.seed = hash("%d|%d" % [rng.seed, _round])
+	fake = _rrng.randf() < 0.5
+	colour = SIGNALS[_rrng.randi() % SIGNALS.size()]
 	if fake:
-		colour = colour.lerp(Color("8b9bb4") if rng.randf() < 0.5 else Color("b86f50"), _tell("hue", 0.3))
+		colour = colour.lerp(Color("8b9bb4") if _rrng.randf() < 0.5 else Color("b86f50"), _tell("hue", 0.3))
 	puffs.clear()
 	_puff_times.clear()
 	answered = false
@@ -97,7 +104,8 @@ func _answer(real: bool) -> float:
 		judge(1.0)
 		pop(source() + Vector2(0, -50), tr("A real signal") if not fake else tr("Bandits' fake"), GREEN)
 		sfx("hit")
-		return num("fill", 0.2)
+		# A quick read is worth a little more than a slow one.
+		return num("fill", 0.2) * lerpf(1.2, 0.8, clampf((_seen - 1.0) / 4.0, 0.0, 1.0))
 	judge(0.0)
 	pop(source() + Vector2(0, -50), tr("A real signal") if not fake else tr("Bandits' fake"), RED)
 	sfx("miss")
@@ -118,11 +126,11 @@ func _step(delta: float, _fingers: Dictionary) -> float:
 	_seen += delta
 	cue = tr("Real or fake?")
 	if time >= _next_puff:
-		var lumpy := fake and rng.randf() < _tell("lumpy", 0.6)
-		puffs.append({"at": source(), "r": 3.0, "age": 0.0, "lumpy": lumpy, "squash": rng.randf_range(0.5, 1.5) if lumpy else 1.0})
+		var lumpy := fake and _rrng.randf() < _tell("lumpy", 0.6)
+		puffs.append({"at": source(), "r": 3.0, "age": 0.0, "lumpy": lumpy, "squash": _rrng.randf_range(0.5, 1.5) if lumpy else 1.0})
 		_puff_times.append(time)
 		var beat := num("beat", 0.7)
-		_next_puff = time + (beat * rng.randf_range(1.0 - _tell("stutter", 0.4), 1.0 + _tell("stutter", 0.4)) if fake else beat)
+		_next_puff = time + (beat * _rrng.randf_range(1.0 - _tell("stutter", 0.4), 1.0 + _tell("stutter", 0.4)) if fake else beat)
 	_drift(delta)
 	if time >= _round_end and not answered:
 		answered = true
