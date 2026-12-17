@@ -88,6 +88,7 @@ func _restart() -> void:
 	var copy: FightMode = (_source.get_script() as GDScript).new()
 	copy.setup(_source.id, tuning, floorf(size.x), _source.difficulty)
 	copy.hero = _source.hero
+	copy.prize = _source.prize
 	copy.fish_art = _source.fish_art
 	copy.look = _look
 	_mode = copy

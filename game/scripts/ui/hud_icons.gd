@@ -224,6 +224,22 @@ const SWITCHES := {
 }
 
 const PLACES := {
+	# The Safe Fishing Prayer (#752): a dock drum over the sea.
+	"prayer": [
+		".............",
+		"...ZZZZZZZ...",
+		"..ZTTTTTTTZ..",
+		"..ZZTTTTTZZ..",
+		"..ZbZZZZZbZ..",
+		"..ZbbYbYbbZ..",
+		"..ZbYbbbYbZ..",
+		"..ZbbYbYbbZ..",
+		"...ZbbbbbZ...",
+		"....ZZZZZ....",
+		".............",
+		".ww..ww..ww..",
+		"w..ww..ww..ww",
+	],
 	# Forway's scientist (issue #721): a flask of green with a bubble.
 	"science": [
 		"....ZZZZZ....",

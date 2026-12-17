@@ -175,6 +175,10 @@ msgstr "مثانة روسيارا مجففة ما زالت تطنّ إذا نُ�
 msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
 msgstr "مثانة روسيارا مجففة. ما زالت تطنّ إذا نُفخ فيها: صفّارة موسيقية."
 
+#. data/road_events.json: soreno_sacks.text (an event on the road; kid friendly, plain words)
+msgid "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat."
+msgstr "مزارع يشارك سينوي نار المخيّم. في الليل، تتدفّق السورينوس من أكياس حبوبه بحثًا عن أي شيء يؤكل."
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "ريشة من وينغا هاش غريقة، علقت بالخيط. أي سفارة تقبلها دليلًا لمكافأة هاش."
@@ -1098,6 +1102,9 @@ msgstr "عُد إلى الحلقة!"
 #, c-format
 msgid "Back to %s"
 msgstr "العودة إلى %s"
+
+msgid "Back to the map"
+msgstr "العودة إلى الخريطة"
 
 msgid "Background & Day/Night Cycle"
 msgstr "الخلفية ودورة النهار والليل"
@@ -3067,6 +3074,12 @@ msgstr "كل الإنجازات مفتوحة أو صارت مهام بالفعل
 msgid "Every catch is worth 20% more."
 msgstr "كل صيدة تساوي 20% أكثر."
 
+msgid "Every day people drum and chant on the Sanbi docks so the sea listens. Join in once a day: drum the village's call back, and if the sea hears, every fish fight that day starts a little fuller."
+msgstr "كل يوم يقرع الناس الطبول وينشدون على أرصفة سانبي كي يصغي البحر. شارك مرة في اليوم: ردّ على نداء القرية بالطبل، وإن سمعك البحر تبدأ كل معركة مع سمكة في ذلك اليوم أملأ قليلًا."
+
+msgid "Every day, people dance on the docks and chant to the sea, hoping it listens."
+msgstr "كل يوم، يرقص الناس على الأرصفة وينشدون للبحر، آملين أن يصغي."
+
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "في كل حفلة في دلتاكروس قصة عن غريب ساحر رحل قبل الفجر. السكان يلومون بوتوروكا."
@@ -4487,6 +4500,9 @@ msgstr "ينهار وتغادر روحه (انتهت اللعبة)"
 msgid "He collapses, then wakes"
 msgstr "ينهار ثم يستيقظ"
 
+msgid "He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."
+msgstr "قرع اليوم صلاة الصيد الآمن: كل معركة مع سمكة تبدأ أملأ قليلًا حتى ينام."
+
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
@@ -5314,6 +5330,10 @@ msgstr "أعِدها"
 msgid "Let it run..."
 msgstr "دعها تجري..."
 
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Let them be"
+msgstr "دعها"
+
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "دعهم يفتّشون"
@@ -5388,6 +5408,9 @@ msgstr "حارس الخيط"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "نُسخ الرابط. الصقه في رسالة أو منشور."
+
+msgid "Listen to the village..."
+msgstr "أصغِ إلى القرية..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "أُشعل لليل: تعضّ أسماك الليل أبكر قليلًا في هذه الرحلة."
@@ -6866,6 +6889,9 @@ msgstr "شاشة جيب"
 msgid "Pock’ts’heavy’ today’"
 msgstr "جيبي’تقيل’النهارده’"
 
+msgid "Pray"
+msgstr "صلِّ"
+
 msgid "Prefers"
 msgstr "تفضّل"
 
@@ -7535,6 +7561,10 @@ msgstr "حزينة"
 msgid "Saddled Up"
 msgstr "أسرِج"
 
+#. data/land_games.json: safe_fishing_prayer.name (a land game: Sinoi off the line)
+msgid "Safe Fishing Prayer"
+msgstr "صلاة الصيد الآمن"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "زورق شراعي"
@@ -7996,6 +8026,14 @@ msgstr "قشور لامعة"
 msgid "Shiny Shelf"
 msgstr "رف لامع"
 
+#. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
+msgid "Shoo the Soreno"
+msgstr "اطرد السورينو"
+
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Shoo them!"
+msgstr "اطردها!"
+
 msgid "Shore"
 msgstr "الشاطئ"
 
@@ -8432,6 +8470,14 @@ msgstr "شيء ما يعضّ!"
 #. data/fish.json: tobilula.lore
 msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
 msgstr "أحيانًا تنفجر الأمواج عن مئات الأسماك الزرقاء الصغيرة تطنّ فوق الماء بأربعة أجنحة شفافة. ماغاتوم يطاردها."
+
+#. data/road_events.json: soreno_sacks.title (an event on the road; kid friendly, plain words)
+msgid "Sorenos in the sacks"
+msgstr "سورينوس في الأكياس"
+
+#. data/land_games.json: shoo_the_soreno.hint (how to play it)
+msgid "Sorenos poke out round the grain sack. Tap each one before it runs off with a mouthful of grain."
+msgstr "تطلّ السورينوس حول كيس الحبوب. انقر كل واحد قبل أن يهرب بفمٍ مليء بالحبوب."
 
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "عذرًا! أعد التحميل لتلعب من جديد. ستعرض عليك اللعبة الإبلاغ عمّا حدث."
@@ -9116,6 +9162,9 @@ msgstr "التاريخ في تقويم فراكي. يبدأ يوم جديد حي
 msgid "The Deep"
 msgstr "الأعماق"
 
+msgid "The docks pray once a day. Come back tomorrow."
+msgstr "تصلّي الأرصفة مرة في اليوم. عد غدًا."
+
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "الساحل الشرقي، من رأس ألديميري حتى تيستي ليف."
@@ -9324,6 +9373,15 @@ msgstr "يقفز السِّرب بجانب القارب. اسحب إصبعك ع�
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "البحر بين رأس ألديميري وإندلس فوغ، شرق مملكة سانبي."
 
+msgid "The sea didn't hear him today."
+msgstr "لم يسمعه البحر اليوم."
+
+msgid "The sea listened"
+msgstr "أصغى البحر"
+
+msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
+msgstr "أصغى البحر. كل معركة مع سمكة تبدأ أملأ قليلًا حتى ينام."
+
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "منطقة البحر التي يبحر إليها. المس لفتح خريطة القارب: كل منطقة مياه مختلفة للصيد."
 
@@ -9394,6 +9452,10 @@ msgstr "هدية الملك الحقيقي. من الآن، بركته: كل س�
 
 msgid "The True Sanbi King"
 msgstr "«ملك سانبي الحقيقي»"
+
+#. data/land_games.json: safe_fishing_prayer.hint (how to play it)
+msgid "The village drums a call to the sea. Listen, then drum it back on L and R, beat for beat."
+msgstr "تقرع القرية نداءً إلى البحر. أصغِ، ثم ردّه على L وR، نقرة بنقرة."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -10587,6 +10649,9 @@ msgstr "عاد حفظك."
 
 msgid "Your rod"
 msgstr "صنارتك"
+
+msgid "Your turn: drum it back!"
+msgstr "دورك: ردّ بالطبل!"
 
 msgid "Yours"
 msgstr "لك"

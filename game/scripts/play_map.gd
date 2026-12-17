@@ -1150,6 +1150,12 @@ func _build_places() -> void:
 	if Food.has_restaurant(_selected) and not Market.has_market(_selected) and _selected == str(SaveManager.data.get("location", "")):
 		stop.add_child(_place_button("eat", tr("Restaurant"), tr("Eat"), _open_restaurant))
 	stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
+	# The Safe Fishing Prayer on the Sanbi docks (#752): once a day.
+	if Prayer.here(_selected) and _selected == str(SaveManager.data.get("location", "")):
+		var pray := _place_button("prayer", tr("Safe Fishing Prayer"), tr("Pray"), func(): get_tree().change_scene_to_file("res://scenes/prayer.tscn"))
+		if Prayer.done_today(SaveManager.data):
+			pray.modulate = Color(1, 1, 1, 0.45)   # done today: it still opens, to say so
+		stop.add_child(pray)
 	_box.add_child(stop)
 
 

@@ -787,6 +787,10 @@ func _bite(hooked := false, quick := false) -> void:
 	if not bool(fish.get("junk", false)) and Crafting.hook_left(_save) > 0:
 		_fight.start = minf(_fight.start + Crafting.use_hook(_save), 0.9)
 		_fight.restart()
+	# The Safe Fishing Prayer (#752): the sea listened today, so a small head start.
+	if not bool(fish.get("junk", false)) and Prayer.head_start(_save) > 0.0:
+		_fight.start = minf(_fight.start + Prayer.head_start(_save), 0.9)
+		_fight.restart()
 	if quick and not bool(fish.get("junk", false)):
 		# A Quick hook (issue #674; Deovandski: "Yes!"): a head start.
 		_fight.start = minf(_fight.start + float(TimeKeeper.rules().get("bite_watch", {}).get("quick_head_start", 0.05)), 0.9)

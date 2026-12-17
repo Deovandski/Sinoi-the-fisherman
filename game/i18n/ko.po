@@ -175,6 +175,10 @@ msgstr "말린 루시아라 부레. 불면 아직 웅웅 울리는 악기 호루
 msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
 msgstr "말린 루시아라 부레. 불면 아직 웅웅 울린다. 악기 호루라기."
 
+#. data/road_events.json: soreno_sacks.text (an event on the road; kid friendly, plain words)
+msgid "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat."
+msgstr "한 농부가 시노이의 모닥불을 함께 쓴다. 밤이 되자 소레노스가 그의 곡식 자루에서 쏟아져 나와 먹을 것을 찾아 헤맨다."
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "물에 빠져 죽은 해시 Winga의 깃털이 낚싯줄에 걸렸다. 어느 대사관이든 해시 현상금의 증거로 받아 준다."
@@ -1083,6 +1087,9 @@ msgstr "고리로 돌아가요!"
 #, c-format
 msgid "Back to %s"
 msgstr "%s(으)로 돌아가기"
+
+msgid "Back to the map"
+msgstr "지도로 돌아가기"
 
 msgid "Background & Day/Night Cycle"
 msgstr "배경과 낮/밤 주기"
@@ -2897,6 +2904,12 @@ msgstr "모든 업적이 해금됐거나 이미 퀘스트예요."
 msgid "Every catch is worth 20% more."
 msgstr "잡은 물고기마다 20% 더 쳐줘요."
 
+msgid "Every day people drum and chant on the Sanbi docks so the sea listens. Join in once a day: drum the village's call back, and if the sea hears, every fish fight that day starts a little fuller."
+msgstr "매일 산비 부두에서는 사람들이 북을 치고 노래하며 바다가 들어 주기를 빈다. 하루에 한 번 함께하자: 마을의 부름을 북으로 되돌려 주고, 바다가 들으면 그날의 물고기 싸움은 모두 조금 더 찬 채로 시작한다."
+
+msgid "Every day, people dance on the docks and chant to the sea, hoping it listens."
+msgstr "매일 사람들은 부두에서 춤추며 바다에게 노래한다. 바다가 들어 주기를 바라며."
+
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "델타크로스의 잔치마다 동트기 전에 떠난 매력적인 낯선 이의 이야기가 있어요. 사람들은 보토루카 탓을 해요."
@@ -4287,6 +4300,9 @@ msgstr "쓰러지고, 영혼이 떠남 (게임 오버)"
 msgid "He collapses, then wakes"
 msgstr "쓰러졌다가 깨어남"
 
+msgid "He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."
+msgstr "오늘 안전한 낚시 기도를 쳤다: 잠들 때까지 물고기 싸움은 모두 조금 더 찬 채로 시작한다."
+
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
@@ -5099,6 +5115,10 @@ msgstr "돌려보내기"
 msgid "Let it run..."
 msgstr "달리게 둬요..."
 
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Let them be"
+msgstr "내버려 둔다"
+
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "뒤지게 두기"
@@ -5173,6 +5193,9 @@ msgstr "라인 가드"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "링크를 복사했어요. 메시지나 게시물에 붙여 넣으세요."
+
+msgid "Listen to the village..."
+msgstr "마을 소리를 들어 봐..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "밤을 위해 켰다: 이번 출조에선 밤 입질이 조금 빨라진다."
@@ -6631,6 +6654,9 @@ msgstr "포켓 LCD"
 msgid "Pock’ts’heavy’ today’"
 msgstr "오’늘’은’주’머’니’가’두’둑’"
 
+msgid "Pray"
+msgstr "기도"
+
 msgid "Prefers"
 msgstr "선호"
 
@@ -7300,6 +7326,10 @@ msgstr "슬픔"
 msgid "Saddled Up"
 msgstr "안장 준비 완료"
 
+#. data/land_games.json: safe_fishing_prayer.name (a land game: Sinoi off the line)
+msgid "Safe Fishing Prayer"
+msgstr "안전한 낚시 기도"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "돛단 작은 배"
@@ -7736,6 +7766,14 @@ msgstr "반짝이는 비늘"
 msgid "Shiny Shelf"
 msgstr "반짝이는 진열장"
 
+#. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
+msgid "Shoo the Soreno"
+msgstr "소레노 쫓아내기"
+
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Shoo them!"
+msgstr "쫓아내!"
+
 msgid "Shore"
 msgstr "물가"
 
@@ -8157,6 +8195,14 @@ msgstr "뭔가 물었어요!"
 #. data/fish.json: tobilula.lore
 msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
 msgstr "가끔 파도가 터지며 작은 파란 물고기 수백 마리가 투명한 날개 네 장으로 수면 위를 윙윙 날아요. 마가툼에게 쫓기는 거예요."
+
+#. data/road_events.json: soreno_sacks.title (an event on the road; kid friendly, plain words)
+msgid "Sorenos in the sacks"
+msgstr "자루 속 소레노스"
+
+#. data/land_games.json: shoo_the_soreno.hint (how to play it)
+msgid "Sorenos poke out round the grain sack. Tap each one before it runs off with a mouthful of grain."
+msgstr "곡식 자루 주위로 소레노스가 고개를 내민다. 곡식을 한 입 물고 달아나기 전에 하나씩 탭하자."
 
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "죄송해요! 새로고침하면 다시 플레이할 수 있어요. 무슨 일이 있었는지 알려 줄 수 있게 게임이 안내할게요."
@@ -8841,6 +8887,9 @@ msgstr "브라키 달력의 날짜예요. 시노이가 자면 새 날이 시작�
 msgid "The Deep"
 msgstr "심해"
 
+msgid "The docks pray once a day. Come back tomorrow."
+msgstr "부두 기도는 하루에 한 번. 내일 다시 오자."
+
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "동쪽 해안, 알데메리 곶에서 테이스티리프까지."
@@ -9049,6 +9098,15 @@ msgstr "떼가 배 옆으로 뛰어올라요. 손가락으로 쓸어서 뛰어�
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "알데메리 곶과 엔들리스포그 사이의 바다, 산비 왕국의 동쪽."
 
+msgid "The sea didn't hear him today."
+msgstr "오늘은 바다가 듣지 못했다."
+
+msgid "The sea listened"
+msgstr "바다가 들었다"
+
+msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
+msgstr "바다가 들었다. 잠들 때까지 물고기 싸움은 모두 조금 더 찬 채로 시작한다."
+
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "배로 가는 바다 해역. 탭하면 해도: 해역마다 다른 낚시터예요."
 
@@ -9119,6 +9177,10 @@ msgstr "진정한 왕의 선물. 이제부터 그의 축복: 시노이가 낚는
 
 msgid "The True Sanbi King"
 msgstr "진정한 산비 왕"
+
+#. data/land_games.json: safe_fishing_prayer.hint (how to play it)
+msgid "The village drums a call to the sea. Listen, then drum it back on L and R, beat for beat."
+msgstr "마을이 바다를 향해 북으로 부른다. 잘 듣고 L과 R로 한 박씩 되받아 치자."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -10287,6 +10349,9 @@ msgstr "내 저장이 돌아왔어요."
 
 msgid "Your rod"
 msgstr "내 낚싯대"
+
+msgid "Your turn: drum it back!"
+msgstr "네 차례: 되받아 쳐!"
 
 msgid "Yours"
 msgstr "내 것"

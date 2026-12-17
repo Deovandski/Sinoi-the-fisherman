@@ -175,6 +175,10 @@ msgstr "干したルシアラの浮き袋。吹くとまだ鳴る、楽器の笛
 msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
 msgstr "干したルシアラの浮き袋。吹くとまだ鳴る。楽器の笛。"
 
+#. data/road_events.json: soreno_sacks.text (an event on the road; kid friendly, plain words)
+msgid "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat."
+msgstr "農夫がシノイのたき火に加わった。夜になると、ソレノが穀物の袋からあふれ出て、食べられる物を探し回る。"
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "溺れたハッシュのWingaの羽根が、釣り糸に引っかかった。どの大使館もハッシュ懸賞の証拠として受け取る。"
@@ -1083,6 +1087,9 @@ msgstr "輪に戻れ！"
 #, c-format
 msgid "Back to %s"
 msgstr "%sに戻る"
+
+msgid "Back to the map"
+msgstr "マップに戻る"
 
 msgid "Background & Day/Night Cycle"
 msgstr "背景と昼夜サイクル"
@@ -2897,6 +2904,12 @@ msgstr "実績はすべて解除済みか、もうクエストになっている
 msgid "Every catch is worth 20% more."
 msgstr "どの釣果も 20% 高く売れる。"
 
+msgid "Every day people drum and chant on the Sanbi docks so the sea listens. Join in once a day: drum the village's call back, and if the sea hears, every fish fight that day starts a little fuller."
+msgstr "毎日、サンビの波止場では人々が太鼓を叩いて歌い、海に聞いてもらおうとしている。1日に1回参加しよう：村の呼びかけを太鼓で返し、海に届けば、その日の魚との戦いはどれも少し満ちた状態で始まる。"
+
+msgid "Every day, people dance on the docks and chant to the sea, hoping it listens."
+msgstr "毎日、人々は波止場で踊り、海に向かって歌う。海が聞いてくれることを願って。"
+
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "デルタクロスの宴には必ず、夜明け前に去った魅力的なよそ者の話がある。地元の人はボトルカのせいにする。"
@@ -4287,6 +4300,9 @@ msgstr "倒れて、魂が去る（ゲームオーバー）"
 msgid "He collapses, then wakes"
 msgstr "倒れて、目を覚ます"
 
+msgid "He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."
+msgstr "今日は安全な漁の祈りを叩いた：眠るまで、魚との戦いはどれも少し満ちた状態で始まる。"
+
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
@@ -5099,6 +5115,10 @@ msgstr "海に返す"
 msgid "Let it run..."
 msgstr "走らせておけ…"
 
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Let them be"
+msgstr "放っておく"
+
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "調べさせる"
@@ -5173,6 +5193,9 @@ msgstr "ラインガード"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "リンクをコピーした。メッセージや投稿に貼り付けてね。"
+
+msgid "Listen to the village..."
+msgstr "村の音を聞いて…"
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "夜に向けて灯した：この釣りでは夜の食いつきが少し早くなる。"
@@ -6631,6 +6654,9 @@ msgstr "ポケット液晶"
 msgid "Pock’ts’heavy’ today’"
 msgstr "き’ょ’う’は’ふ’と’こ’ろ’が’お’も’い’"
 
+msgid "Pray"
+msgstr "祈る"
+
 msgid "Prefers"
 msgstr "優先"
 
@@ -7300,6 +7326,10 @@ msgstr "悲しい"
 msgid "Saddled Up"
 msgstr "鞍をつけて"
 
+#. data/land_games.json: safe_fishing_prayer.name (a land game: Sinoi off the line)
+msgid "Safe Fishing Prayer"
+msgstr "安全な漁の祈り"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "帆の小舟"
@@ -7736,6 +7766,14 @@ msgstr "光る鱗"
 msgid "Shiny Shelf"
 msgstr "光るコレクション"
 
+#. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
+msgid "Shoo the Soreno"
+msgstr "ソレノを追い払え"
+
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Shoo them!"
+msgstr "追い払え！"
+
 msgid "Shore"
 msgstr "岸"
 
@@ -8157,6 +8195,14 @@ msgstr "何かかかった！"
 #. data/fish.json: tobilula.lore
 msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
 msgstr "時々波がはじけ、何百もの小さな青い魚が4枚の透明な羽で水面をブンブン飛ぶ。マガトゥムに追われているのだ。"
+
+#. data/road_events.json: soreno_sacks.title (an event on the road; kid friendly, plain words)
+msgid "Sorenos in the sacks"
+msgstr "袋の中のソレノ"
+
+#. data/land_games.json: shoo_the_soreno.hint (how to play it)
+msgid "Sorenos poke out round the grain sack. Tap each one before it runs off with a mouthful of grain."
+msgstr "穀物の袋のまわりからソレノが顔を出す。穀物をくわえて逃げる前に、1匹ずつタップしよう。"
 
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "ごめんなさい！再読み込みするとまた遊べます。何が起きたかを報告できるよう、ゲームが案内します。"
@@ -8841,6 +8887,9 @@ msgstr "ヴラキ暦の日付。シノイが眠ると新しい日になる。タ
 msgid "The Deep"
 msgstr "深海"
 
+msgid "The docks pray once a day. Come back tomorrow."
+msgstr "波止場の祈りは1日1回。また明日来よう。"
+
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "東の海岸。アルデメリの岬からテイスティリーフまで。"
@@ -9049,6 +9098,15 @@ msgstr "群れが船のそばを跳ねていく。なぞって跳ねたのを網
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "アルデメリの岬とエンドレスフォグの間の海。サンビ王国の東。"
 
+msgid "The sea didn't hear him today."
+msgstr "今日は海に届かなかった。"
+
+msgid "The sea listened"
+msgstr "海が聞いてくれた"
+
+msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
+msgstr "海が聞いてくれた。眠るまで、魚との戦いはどれも少し満ちた状態で始まる。"
+
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "船で向かう海域。タップで海図へ：海域ごとに別の釣り場になる。"
 
@@ -9119,6 +9177,10 @@ msgstr "トゥルー・キングの贈り物。これからは祝福がある：
 
 msgid "The True Sanbi King"
 msgstr "真のサンビ王"
+
+#. data/land_games.json: safe_fishing_prayer.hint (how to play it)
+msgid "The village drums a call to the sea. Listen, then drum it back on L and R, beat for beat."
+msgstr "村が海へ呼びかけの太鼓を叩く。よく聞いて、LとRで1拍ずつ叩き返そう。"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -10287,6 +10349,9 @@ msgstr "自分のセーブが戻った。"
 
 msgid "Your rod"
 msgstr "あなたの竿"
+
+msgid "Your turn: drum it back!"
+msgstr "君の番：叩き返そう！"
 
 msgid "Yours"
 msgstr "あなたの"

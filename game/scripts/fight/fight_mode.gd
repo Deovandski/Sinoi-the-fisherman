@@ -463,6 +463,9 @@ func own_look(_look_id: String) -> bool:
 ## What a land game draws where its fish game draws the fish (issue #262):
 ## Sinoi, his boat, or a beast. Null in a fish game.
 var hero: Texture2D = null
+## What a land game's thieves are after, drawn where its fish game draws the
+## hooked fish (Shoo the Soreno's grain sack, #752). Null in a fish game.
+var prize: Texture2D = null
 
 
 ## Draws `hero` centred on `at` (flipped to face left when `left`), if this

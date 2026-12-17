@@ -264,6 +264,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 75 | `achievements.stats` gains two lists: `cleaned` (the kinds of fish cleaned at the craft bench) and `craft_games` (the craft games won), for A Cut Above and Busy Hands. |
 | 76 | `play.bite_misses`: how many bites in a row slipped away since the last fish was hooked; from 3 the float's helpers show again (issue #882). |
 | 77 | `play.quests.intro` (`stage`, `end`): the intro quest line (issue #887). Its steps are quests of kind `intro` (was `first`), with `step`, `stage`, `base` and, for a step the game reports, `happened`. Zico's gift is the toy `junk_toy_zico_gift`. |
+| 78 | `play.prayer` (`day`, `won`): the day Sinoi last joined the Safe Fishing Prayer at the Sanbi docks, and whether the sea listened; won, every fish fight that day starts a little fuller (issue #752). |
 
 ## Import rules
 

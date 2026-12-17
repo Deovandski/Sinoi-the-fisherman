@@ -90,6 +90,18 @@
 			]
 		},
 		{
+			"id": "soreno_sacks",
+			"kind": "fauna",
+			"regions": ["Forway Plains & Roads", "Buhraies Plains"],
+			"source": "Deovandski, 2026-12-13 (issue #752); the Soreno, the World Lore's grain pest (Fauna.md)",
+			"title": "Sorenos in the sacks",
+			"text": "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat.",
+			"choices": [
+				{"text": "Let them be", "do": {"energy": -1}},
+				{"text": "Shoo them!", "play": "shoo_the_soreno", "win": {"pearls": 2}, "lose": {"energy": -2}}
+			]
+		},
+		{
 			"id": "wozen_pack", "kind": "fauna", "regions": ["Freeish Forests", "Forway Plains & Roads"], "source": "Freeish Forests 1",
 			"title": "A Wozen pack", "text": "Wozens circle Sinoi's camp, sniffing at the fish in his backpack.",
 			"choices": [

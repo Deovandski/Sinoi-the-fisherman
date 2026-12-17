@@ -92,6 +92,8 @@ static func place(kind: String) -> Dictionary:
 			return _card(TranslationServer.translate("Scientist"), TranslationServer.translate("Forway's scientist posts a few requests each month: a combo of fish or Hash finds. Bring all of one at once and she pays three times Forway's market for them, and you learn from it. Closed on Forrday."), HudIcons.icon("science"))
 		"eat":
 			return _card(TranslationServer.translate("Restaurant"), TranslationServer.translate("The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."), HudIcons.icon("eat"))
+		"prayer":
+			return _card(TranslationServer.translate("Safe Fishing Prayer"), TranslationServer.translate("Every day people drum and chant on the Sanbi docks so the sea listens. Join in once a day: drum the village's call back, and if the sea hears, every fish fight that day starts a little fuller."), HudIcons.icon("prayer"))
 		"craft":
 			return _card(TranslationServer.translate("Craft"), TranslationServer.translate("Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."), HudIcons.icon("craft"))
 	return {}

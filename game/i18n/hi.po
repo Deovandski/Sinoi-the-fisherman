@@ -175,6 +175,10 @@ msgstr "सूखा रुसियारा मूत्राशय जो �
 msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
 msgstr "सूखा रुसियारा मूत्राशय। फूँकने पर अब भी गुनगुनाता है: संगीत की सीटी।"
 
+#. data/road_events.json: soreno_sacks.text (an event on the road; kid friendly, plain words)
+msgid "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat."
+msgstr "एक किसान सिनोई की आग के पास बैठता है। रात में, सोरेनो उसकी अनाज की बोरियों से निकल पड़ते हैं, कुछ भी खाने की तलाश में।"
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "डूबे हुए हैश विंगा का एक पंख, डोरी में फँसा। कोई भी दूतावास इसे हैश इनाम के सबूत के तौर पर लेता है।"
@@ -1086,6 +1090,9 @@ msgstr "छल्ले पर वापस!"
 #, c-format
 msgid "Back to %s"
 msgstr "%s वापस जाएँ"
+
+msgid "Back to the map"
+msgstr "नक्शे पर लौटें"
 
 msgid "Background & Day/Night Cycle"
 msgstr "पृष्ठभूमि और दिन/रात चक्र"
@@ -2931,6 +2938,12 @@ msgstr "हर उपलब्धि खुल चुकी है या पह
 msgid "Every catch is worth 20% more."
 msgstr "हर पकड़ की कीमत 20% ज़्यादा।"
 
+msgid "Every day people drum and chant on the Sanbi docks so the sea listens. Join in once a day: drum the village's call back, and if the sea hears, every fish fight that day starts a little fuller."
+msgstr "हर दिन लोग सनबी के घाट पर ढोल बजाते और गाते हैं ताकि समुद्र सुने। दिन में एक बार शामिल हों: गाँव की पुकार को ढोल से लौटाएँ, और अगर समुद्र सुन ले, तो उस दिन मछली से हर लड़ाई थोड़ी भरी हुई शुरू होती है।"
+
+msgid "Every day, people dance on the docks and chant to the sea, hoping it listens."
+msgstr "हर दिन, लोग घाट पर नाचते हैं और समुद्र के लिए गाते हैं, इस उम्मीद में कि वह सुने।"
+
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "डेल्टाक्रॉस की हर दावत में एक मोहक अजनबी की कहानी है जो भोर से पहले चला गया। लोग बोटोरुका को दोष देते हैं।"
@@ -4327,6 +4340,9 @@ msgstr "वह गिरता है, और उसकी आत्मा च�
 msgid "He collapses, then wakes"
 msgstr "वह गिरता है, फिर जागता है"
 
+msgid "He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."
+msgstr "आज उसने सुरक्षित मछली-पकड़ की प्रार्थना बजाई: सोने तक मछली से हर लड़ाई थोड़ी भरी हुई शुरू होगी।"
+
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
@@ -5142,6 +5158,10 @@ msgstr "लौटा दो"
 msgid "Let it run..."
 msgstr "उसे भागने दें..."
 
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Let them be"
+msgstr "रहने दो"
+
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "उन्हें देखने दें"
@@ -5216,6 +5236,9 @@ msgstr "डोरी की रखवाली"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "लिंक कॉपी हुआ। इसे किसी संदेश या पोस्ट में पेस्ट करें।"
+
+msgid "Listen to the village..."
+msgstr "गाँव को सुनो..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "रात के लिए जलाई: इस सफ़र में रात के काटे थोड़ा जल्दी लगते हैं।"
@@ -6678,6 +6701,9 @@ msgstr "जेबी LCD"
 msgid "Pock’ts’heavy’ today’"
 msgstr "आज’जेब’भारी’"
 
+msgid "Pray"
+msgstr "प्रार्थना"
+
 msgid "Prefers"
 msgstr "पसंद"
 
@@ -7347,6 +7373,10 @@ msgstr "उदास"
 msgid "Saddled Up"
 msgstr "ज़ीन कसी"
 
+#. data/land_games.json: safe_fishing_prayer.name (a land game: Sinoi off the line)
+msgid "Safe Fishing Prayer"
+msgstr "सुरक्षित मछली-पकड़ की प्रार्थना"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "छोटी पाल-नाव"
@@ -7788,6 +7818,14 @@ msgstr "चमकीले शल्क"
 msgid "Shiny Shelf"
 msgstr "चमकीली शेल्फ़"
 
+#. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
+msgid "Shoo the Soreno"
+msgstr "सोरेनो भगाओ"
+
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Shoo them!"
+msgstr "इन्हें भगाओ!"
+
 msgid "Shore"
 msgstr "किनारा"
 
@@ -8212,6 +8250,14 @@ msgstr "कुछ काट रहा है!"
 #. data/fish.json: tobilula.lore
 msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
 msgstr "कभी लहरें फूटकर सैकड़ों छोटी नीली मछलियों में बदल जाती हैं, जो चार पारदर्शी पंखों से पानी पर भिनभिनाती हैं। मागाटुम उनका पीछा कर रही है।"
+
+#. data/road_events.json: soreno_sacks.title (an event on the road; kid friendly, plain words)
+msgid "Sorenos in the sacks"
+msgstr "बोरियों में सोरेनो"
+
+#. data/land_games.json: shoo_the_soreno.hint (how to play it)
+msgid "Sorenos poke out round the grain sack. Tap each one before it runs off with a mouthful of grain."
+msgstr "अनाज की बोरी के चारों ओर सोरेनो झाँकते हैं। हर एक को टैप करो, इससे पहले कि वह मुँह भर अनाज लेकर भाग जाए।"
 
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "माफ़ कीजिए! फिर से खेलने के लिए रीलोड करें। गेम आपको बताने का मौका देगा कि क्या हुआ।"
@@ -8896,6 +8942,9 @@ msgstr "व्राकी कैलेंडर की तारीख़। �
 msgid "The Deep"
 msgstr "गहराई"
 
+msgid "The docks pray once a day. Come back tomorrow."
+msgstr "घाट पर दिन में एक बार प्रार्थना होती है। कल फिर आना।"
+
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "पूर्वी तट, अल्डेमेरी के अंतरीप से टेस्टीलीफ़ तक।"
@@ -9104,6 +9153,15 @@ msgstr "झुंड नाव के पास से उछलता है।
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "अल्डेमेरी के अंतरीप और एंडलेसफ़ॉग के बीच का समुद्र, सनबी राज्य के पूर्व में।"
 
+msgid "The sea didn't hear him today."
+msgstr "आज समुद्र ने उसे नहीं सुना।"
+
+msgid "The sea listened"
+msgstr "समुद्र ने सुन लिया"
+
+msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
+msgstr "समुद्र ने सुन लिया। सोने तक मछली से हर लड़ाई थोड़ी भरी हुई शुरू होगी।"
+
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "समुद्र का वह ज़ोन जहाँ वह नाव ले जाता है। नाव का नक्शा खोलने के लिए टैप करें: हर ज़ोन अलग पानी है।"
 
@@ -9174,6 +9232,10 @@ msgstr "ट्रू किंग का तोहफ़ा। अब से उ
 
 msgid "The True Sanbi King"
 msgstr "असली सनबी राजा"
+
+#. data/land_games.json: safe_fishing_prayer.hint (how to play it)
+msgid "The village drums a call to the sea. Listen, then drum it back on L and R, beat for beat."
+msgstr "गाँव समुद्र को ढोल से पुकारता है। सुनो, फिर L और R पर एक-एक ताल करके लौटाओ।"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -10347,6 +10409,9 @@ msgstr "आपका अपना सेव वापस आ गया।"
 
 msgid "Your rod"
 msgstr "आपकी छड़"
+
+msgid "Your turn: drum it back!"
+msgstr "तुम्हारी बारी: ढोल से लौटाओ!"
 
 msgid "Yours"
 msgstr "आपका"
