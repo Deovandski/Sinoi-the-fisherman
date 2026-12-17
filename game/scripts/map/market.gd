@@ -95,6 +95,20 @@ static func wants_hash(place: String) -> bool:
 	return has_market(place) and (config().get("hash", {}).get("interested", []) as Array).has(place)
 
 
+## Does Sinoi carry a Hash fish (in the backpack, placed or in the hand)?
+static func carries_hash(save: Dictionary) -> bool:
+	var bag := Backpack.from_dict(save.get("play", {}).get("backpack", {}))
+	return bag.fish().any(func(p): return is_hash(str((p.get("data", {}) as Dictionary).get("fish", p.item))))
+
+
+## The Hash Sanbi badge on the Market button and the Fishmonger tile (issue
+## #880; Deovandski: "Swap the (!) for a little hash Sanbi picture and only
+## show it if the player is carrying hash fish"): a market that buys Hash
+## fish, while he carries one.
+static func hash_badge(save: Dictionary, place: String) -> bool:
+	return wants_hash(place) and carries_hash(save)
+
+
 ## Does this market buy this fish at all? (Hash fish only where they're wanted.)
 static func buys(place: String, fish: String) -> bool:
 	return has_market(place) and (not is_hash(fish) or wants_hash(place))

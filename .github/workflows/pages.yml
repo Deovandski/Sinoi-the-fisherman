@@ -154,6 +154,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/journal_pages.tscn 2>&1 | tee /tmp/jpages.log
           ! grep -q "SCRIPT ERROR" /tmp/jpages.log
           grep -q "JOURNAL PAGES OK" /tmp/jpages.log
+          # The market's Hash Sanbi badge, and the Fishmonger's glow for the first sale (issue #880).
+          ~/godot/godot --headless --path game res://tests/market_badge.tscn 2>&1 | tee /tmp/mbadge.log
+          ! grep -q "SCRIPT ERROR" /tmp/mbadge.log
+          grep -q "MARKET BADGE OK" /tmp/mbadge.log
           # The road's circles: from the lore map, stones on the journey (issue #456).
           ~/godot/godot --headless --path game res://tests/route_stones.tscn 2>&1 | tee /tmp/stones.log
           ! grep -q "SCRIPT ERROR" /tmp/stones.log

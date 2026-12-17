@@ -1088,16 +1088,11 @@ func _build_places() -> void:
 		# the Fishing Store, Camping, the Steen sellers, the Eguas, the
 		# Tailor and Eat.
 		var market := _place_button("market", tr("Market"), tr("Market"), _open_market_menu)
-		if Market.wants_hash(_selected):
-			var notice := TextureRect.new()
-			notice.texture = HudIcons.icon("notice")
-			notice.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-			notice.offset_left = -7
-			notice.offset_top = 1
-			notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			market.add_child(notice)
-			market.tooltip_text = tr("Market: buys Hash fish, and pays extra")
+		MarketMenu.add_hash_badge(market, _selected)   # while he carries a Hash fish (#880)
 		row.add_child(market)
+		# The first step "Sell a fish" (#880): the way to the Fishmonger glows.
+		if Quests.first_open(SaveManager.data, "sell"):
+			Glow.on.call_deferred([market])   # once the row is on the screen
 	# No market at Cruro: a Cruro barters instead (issue #206).
 	if Barter.at(_selected):
 		row.add_child(_place_button("barter", tr("Barter with a Cruro"), tr("Trader"), func(): get_tree().change_scene_to_file("res://scenes/barter.tscn")))
