@@ -55,6 +55,10 @@ msgstr "Kawanan Bagarisa"
 msgid "A bandit camp, left behind"
 msgstr "Kemah bandit yang ditinggalkan"
 
+#. data/junk.json: junk_river_glass.lore (a line about it)
+msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
+msgstr "Manik kaca yang dihaluskan kanal-kanal rawa. Bangsa Cruro menganggapnya salah satu harta mereka."
+
 #. data/fish.json: medgarupa.description
 msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
 msgstr "Kerapu sebesar beruang. Meluncur keluar dari gua karangnya, jaga kedalamannya saat ia menarik ke bawah, lalu guncang lepas dari pelukannya."
@@ -92,6 +96,10 @@ msgstr "Danau yang mendidih"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "Sepatu bot yang hilang di air. Nelayan membuangnya."
 
+#. data/junk.json: junk_soggy_bread_plate.lore (a line about it)
+msgid "A Bread Plate that ended up in the water instead of with the poor. Worth nothing, but the water is cleaner without it."
+msgstr "Piring Roti yang berakhir di air, bukan pada orang miskin. Tidak berharga, tapi airnya lebih bersih tanpanya."
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "Camilan rapuh berlemak dengan sentuhan pistachio dan kayu manis: versi Sanbi dari camilan Gandew."
@@ -113,9 +121,17 @@ msgstr "Ranjang di kapal (gratis)"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "Rombongan pedagang keliling menyalakan api unggun besar. Mereka melambai pada Sinoi: ada sup, nyanyian, dan tempat di dekat api."
 
+#. data/junk.json: junk_cocona_shell.lore (a line about it)
+msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
+msgstr "Batok Cocona yang dilepas seseorang ke sungai setelah minum, seperti kebiasaan Drink Floaters di Deltacross. Ada yang memakainya sebagai cangkir."
+
 #. data/junk.json: junk_hash_cocona.lore (a line about it)
 msgid "A Cocona that grew wrong by the water and fell in. Unfit to eat, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Cocona yang tumbuh aneh di tepi air lalu jatuh ke dalamnya. Tidak bisa dimakan, seperti semua flora Hash: hanya ilmuwan yang membelinya, sebagai barang aneh."
+
+#. data/junk.json: junk_send_away_collar.lore (a line about it)
+msgid "A collar of stones from the bottom of the sea, put around the neck of the dead in Sanbi's Soul Send Away. Now and then the sea gives one back."
+msgstr "Kalung batu dari dasar laut, dikalungkan pada orang yang meninggal dalam Soul Send Away di Sanbi. Sesekali laut mengembalikannya."
 
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
@@ -154,6 +170,10 @@ msgstr "Pemberitahuan dari Forway"
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "Patroli Forway"
+
+#. data/junk.json: junk_loose_fost_stone.lore (a line about it)
+msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
+msgstr "Batu fost dari dasar sungai antara Waterfall dan Sanbi. Batu ini menyala di dekat air asin."
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
@@ -1740,6 +1760,10 @@ msgstr "Cocona Island"
 msgid "Cocona Island shore"
 msgstr "Pantai Cocona Island"
 
+#. data/junk.json: junk_cocona_shell.name (junk or treasure from the World Lore)
+msgid "Cocona Shell"
+msgstr "Batok Cocona"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "Cangkang Cocona"
@@ -3120,6 +3144,10 @@ msgstr "Ada %s di dalamnya!"
 msgid "Found around %s"
 msgstr "Ditemukan di sekitar %s"
 
+#, c-format
+msgid "Found: %s"
+msgstr "Ditemukan: %s"
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "Empat Musim"
@@ -4276,6 +4304,9 @@ msgstr "Ma’suk’ran’sel’sa’na’"
 msgid "Iron Ring"
 msgstr "Cincin besi"
 
+msgid "It can't be sold. Sinoi lets it go back to the sea."
+msgstr "Tidak bisa dijual. Sinoi mengembalikannya ke laut."
+
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
 msgstr "Ia keluar dari Boiling Lake sudah matang. Hanya jangan pegang dengan tangan kosong, atau kamulah yang matang."
@@ -4647,6 +4678,9 @@ msgstr "Lepas lalu tekan lagi"
 msgid "Let go: no lane"
 msgstr "Lepas: tak ada jalur"
 
+msgid "Let it go"
+msgstr "Lepaskan"
+
 msgid "Let it run..."
 msgstr "Biarkan dia lari..."
 
@@ -4766,6 +4800,10 @@ msgstr "Kue Roti Lonllow"
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "Lonllow Breadcake Inn"
+
+#. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
+msgid "Loose Fost Stone"
+msgstr "Batu Fost Lepas"
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
@@ -6415,6 +6453,10 @@ msgstr "Sungai"
 msgid "River delta"
 msgstr "Delta sungai"
 
+#. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
+msgid "River Glass"
+msgstr "Kaca Sungai"
+
 #. data/fight_modes.json: river_run.name
 msgid "River Run"
 msgstr "Lari Sungai"
@@ -6998,6 +7040,10 @@ msgstr "Dijual di sini hari ini: %s sampai %s"
 msgid "Send"
 msgstr "Kirim"
 
+#. data/junk.json: junk_send_away_collar.name (junk or treasure from the World Lore)
+msgid "Send Away Collar"
+msgstr "Kalung Send Away"
+
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "Kirim membuka GitHub di browser kamu, dengan semua ini sudah terisi. Laporan bersifat publik, dan kamu perlu akun GitHub untuk mengirimnya."
 
@@ -7447,6 +7493,10 @@ msgstr "Reset ringan"
 msgid "Soft reset?"
 msgstr "Reset ringan?"
 
+#. data/junk.json: junk_soggy_bread_plate.name (junk or treasure from the World Lore)
+msgid "Soggy Bread Plate"
+msgstr "Piring Roti Basah"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "Forway and You yang basah"
@@ -7462,6 +7512,10 @@ msgstr "Terjual seharga %s."
 msgid "Sold for %s; Forway took %s."
 msgstr "Terjual seharga %s; Forway mengambil %s."
 
+#. data/junk.json: junk_someones_picker.lore (a line about it)
+msgid "Somebody's own Picker, lost to the water. It is common to carry your own; some decorate theirs to make it unique."
+msgstr "Picker milik seseorang, hilang di air. Biasanya tiap orang membawa miliknya sendiri; ada yang menghiasnya agar unik."
+
 #. data/junk.json: junk_winga_writing_feather.lore (a line about it)
 msgid "Someone dropped it in the water. It still writes once it dries."
 msgstr "Seseorang menjatuhkannya ke air. Setelah kering, masih bisa dipakai menulis."
@@ -7469,6 +7523,10 @@ msgstr "Seseorang menjatuhkannya ke air. Setelah kering, masih bisa dipakai menu
 #, c-format
 msgid "Someone took %s while he was out."
 msgstr "Seseorang mengambil %s saat dia pingsan."
+
+#. data/junk.json: junk_someones_picker.name (junk or treasure from the World Lore)
+msgid "Someone's Picker"
+msgstr "Picker Seseorang"
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
 msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."

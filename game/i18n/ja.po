@@ -55,6 +55,10 @@ msgstr "バガリサの群れ"
 msgid "A bandit camp, left behind"
 msgstr "置き去りの山賊の野営地"
 
+#. data/junk.json: junk_river_glass.lore (a line about it)
+msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
+msgstr "沼の水路に磨かれて滑らかになったガラス玉。クルロたちは宝物のひとつに数える。"
+
 #. data/fish.json: medgarupa.description
 msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
 msgstr "熊のようなハタ。礁の洞穴から滑り出し、引き込まれても深さを保ち、抱きつきから振りほどけ。"
@@ -92,6 +96,10 @@ msgstr "煮えたぎる湖"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "誰かが水に落としたブーツ。漁師は捨てる。"
 
+#. data/junk.json: junk_soggy_bread_plate.lore (a line about it)
+msgid "A Bread Plate that ended up in the water instead of with the poor. Worth nothing, but the water is cleaner without it."
+msgstr "貧しい人に渡るはずが水に落ちたパン皿。価値はないが、ないほうが水はきれい。"
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "もろくて脂っこいおやつ。ピスタチオとシナモンの香り：ガンデューのをサンビ風にしたもの。"
@@ -113,9 +121,17 @@ msgstr "船内の寝台（無料）"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "旅の商人の隊商が大きなたき火を焚いている。シノイを手招きする：シチューに歌、火のそばに場所もある。"
 
+#. data/junk.json: junk_cocona_shell.lore (a line about it)
+msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
+msgstr "デルタクロスのドリンク・フローターのように、誰かが飲み終えて川に流したココナの殻。コップに使う人もいる。"
+
 #. data/junk.json: junk_hash_cocona.lore (a line about it)
 msgid "A Cocona that grew wrong by the water and fell in. Unfit to eat, like all Hash flora: only scientists buy it, as a curio."
 msgstr "水辺でいびつに育ち、水に落ちたココナ。ハッシュの植物はみな食べられない。買うのは学者だけ、珍品として。"
+
+#. data/junk.json: junk_send_away_collar.lore (a line about it)
+msgid "A collar of stones from the bottom of the sea, put around the neck of the dead in Sanbi's Soul Send Away. Now and then the sea gives one back."
+msgstr "海の底の石で作った首飾り。サンビのソウル・センド・アウェイで死者の首にかけられる。ときどき海が返してくる。"
 
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
@@ -154,6 +170,10 @@ msgstr "フォーウェイからの通知"
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "フォーウェイの巡回"
+
+#. data/junk.json: junk_loose_fost_stone.lore (a line about it)
+msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
+msgstr "ウォーターフォールとサンビの間の川床から来たフォストの石。塩水の近くで光る。"
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
@@ -1740,6 +1760,10 @@ msgstr "ココナ島"
 msgid "Cocona Island shore"
 msgstr "ココナ島の岸"
 
+#. data/junk.json: junk_cocona_shell.name (junk or treasure from the World Lore)
+msgid "Cocona Shell"
+msgstr "ココナの殻"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "ココナの殻"
@@ -3120,6 +3144,10 @@ msgstr "中に%s入っていた！"
 msgid "Found around %s"
 msgstr "%s のあたりで見つかる"
 
+#, c-format
+msgid "Found: %s"
+msgstr "見つけた：%s"
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "四季"
@@ -4276,6 +4304,9 @@ msgstr "ふ’く’ろ’に’は’い’れ’"
 msgid "Iron Ring"
 msgstr "鉄の指輪"
 
+msgid "It can't be sold. Sinoi lets it go back to the sea."
+msgstr "売ることはできない。シノイは海に返す。"
+
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
 msgstr "ボイリング湖から上がったときにはもう火が通っている。ただし素手でつかむな。煮えるのはお前のほうだ。"
@@ -4647,6 +4678,9 @@ msgstr "離してもう一度押して"
 msgid "Let go: no lane"
 msgstr "離して：レーンがない"
 
+msgid "Let it go"
+msgstr "海に返す"
+
 msgid "Let it run..."
 msgstr "走らせておけ…"
 
@@ -4766,6 +4800,10 @@ msgstr "ロンロウのパンケーキ"
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "ロンロウ・ブレッドケーキ・イン"
+
+#. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
+msgid "Loose Fost Stone"
+msgstr "転がったフォストの石"
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
@@ -6415,6 +6453,10 @@ msgstr "川"
 msgid "River delta"
 msgstr "川の三角州"
 
+#. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
+msgid "River Glass"
+msgstr "川ガラス"
+
 #. data/fight_modes.json: river_run.name
 msgid "River Run"
 msgstr "リバーラン"
@@ -6998,6 +7040,10 @@ msgstr "今日ここでの売値：%s～%s"
 msgid "Send"
 msgstr "送信"
 
+#. data/junk.json: junk_send_away_collar.name (junk or treasure from the World Lore)
+msgid "Send Away Collar"
+msgstr "送りの首飾り"
+
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "「送信」でブラウザに GitHub が開き、これがすべて入力されています。報告は公開され、投稿には GitHub アカウントが必要です。"
 
@@ -7447,6 +7493,10 @@ msgstr "ソフトリセット"
 msgid "Soft reset?"
 msgstr "ソフトリセットしますか？"
 
+#. data/junk.json: junk_soggy_bread_plate.name (junk or treasure from the World Lore)
+msgid "Soggy Bread Plate"
+msgstr "ふやけたパン皿"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "びしょぬれのフォーウェイ・アンド・ユー"
@@ -7462,6 +7512,10 @@ msgstr "%s で売れた。"
 msgid "Sold for %s; Forway took %s."
 msgstr "%s で売れた。フォーウェイが %s 取った。"
 
+#. data/junk.json: junk_someones_picker.lore (a line about it)
+msgid "Somebody's own Picker, lost to the water. It is common to carry your own; some decorate theirs to make it unique."
+msgstr "誰かのピッカー。水に落とされた。自分のものを持ち歩くのが普通で、飾って自分だけのものにする人もいる。"
+
 #. data/junk.json: junk_winga_writing_feather.lore (a line about it)
 msgid "Someone dropped it in the water. It still writes once it dries."
 msgstr "誰かが水に落とした。乾けばまだ書ける。"
@@ -7469,6 +7523,10 @@ msgstr "誰かが水に落とした。乾けばまだ書ける。"
 #, c-format
 msgid "Someone took %s while he was out."
 msgstr "気を失っている間に、誰かが%sを持っていった。"
+
+#. data/junk.json: junk_someones_picker.name (junk or treasure from the World Lore)
+msgid "Someone's Picker"
+msgstr "誰かのピッカー"
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
 msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."

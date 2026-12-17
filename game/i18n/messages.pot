@@ -65,6 +65,10 @@ msgstr ""
 msgid "A bandit camp, left behind"
 msgstr ""
 
+#. data/junk.json: junk_river_glass.lore (a line about it)
+msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
+msgstr ""
+
 #. data/fish.json: medgarupa.description
 msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
 msgstr ""
@@ -106,6 +110,10 @@ msgstr ""
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr ""
 
+#. data/junk.json: junk_soggy_bread_plate.lore (a line about it)
+msgid "A Bread Plate that ended up in the water instead of with the poor. Worth nothing, but the water is cleaner without it."
+msgstr ""
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr ""
@@ -130,8 +138,16 @@ msgstr ""
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr ""
 
+#. data/junk.json: junk_cocona_shell.lore (a line about it)
+msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
+msgstr ""
+
 #. data/junk.json: junk_hash_cocona.lore (a line about it)
 msgid "A Cocona that grew wrong by the water and fell in. Unfit to eat, like all Hash flora: only scientists buy it, as a curio."
+msgstr ""
+
+#. data/junk.json: junk_send_away_collar.lore (a line about it)
+msgid "A collar of stones from the bottom of the sea, put around the neck of the dead in Sanbi's Soul Send Away. Now and then the sea gives one back."
 msgstr ""
 
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
@@ -172,6 +188,10 @@ msgstr ""
 
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
+msgstr ""
+
+#. data/junk.json: junk_loose_fost_stone.lore (a line about it)
+msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
 msgstr ""
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
@@ -1996,6 +2016,10 @@ msgstr ""
 msgid "Cocona Island shore"
 msgstr ""
 
+#. data/junk.json: junk_cocona_shell.name (junk or treasure from the World Lore)
+msgid "Cocona Shell"
+msgstr ""
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr ""
@@ -3676,6 +3700,11 @@ msgstr ""
 msgid "Found around %s"
 msgstr ""
 
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Found: %s"
+msgstr ""
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr ""
@@ -4992,6 +5021,10 @@ msgstr ""
 msgid "Iron Ring"
 msgstr ""
 
+#: scripts/trip_screen.gd
+msgid "It can't be sold. Sinoi lets it go back to the sea."
+msgstr ""
+
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
 msgstr ""
@@ -5439,6 +5472,10 @@ msgstr ""
 msgid "Let go: no lane"
 msgstr ""
 
+#: scripts/trip_screen.gd
+msgid "Let it go"
+msgstr ""
+
 #: scripts/fight/modes/reel_spin.gd
 msgid "Let it run..."
 msgstr ""
@@ -5574,6 +5611,10 @@ msgstr ""
 
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
+msgstr ""
+
+#. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
+msgid "Loose Fost Stone"
 msgstr ""
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
@@ -7556,6 +7597,10 @@ msgstr ""
 msgid "River delta"
 msgstr ""
 
+#. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
+msgid "River Glass"
+msgstr ""
+
 #. data/fight_modes.json: river_run.name
 msgid "River Run"
 msgstr ""
@@ -8232,6 +8277,10 @@ msgstr ""
 msgid "Send"
 msgstr ""
 
+#. data/junk.json: junk_send_away_collar.name (junk or treasure from the World Lore)
+msgid "Send Away Collar"
+msgstr ""
+
 #: scripts/ui/report_panel.gd
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr ""
@@ -8788,6 +8837,10 @@ msgstr ""
 msgid "Soft reset?"
 msgstr ""
 
+#. data/junk.json: junk_soggy_bread_plate.name (junk or treasure from the World Lore)
+msgid "Soggy Bread Plate"
+msgstr ""
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr ""
@@ -8806,6 +8859,10 @@ msgstr ""
 msgid "Sold for %s; Forway took %s."
 msgstr ""
 
+#. data/junk.json: junk_someones_picker.lore (a line about it)
+msgid "Somebody's own Picker, lost to the water. It is common to carry your own; some decorate theirs to make it unique."
+msgstr ""
+
 #. data/junk.json: junk_winga_writing_feather.lore (a line about it)
 msgid "Someone dropped it in the water. It still writes once it dries."
 msgstr ""
@@ -8813,6 +8870,10 @@ msgstr ""
 #: scripts/collapse_screen.gd
 #, c-format
 msgid "Someone took %s while he was out."
+msgstr ""
+
+#. data/junk.json: junk_someones_picker.name (junk or treasure from the World Lore)
+msgid "Someone's Picker"
 msgstr ""
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)

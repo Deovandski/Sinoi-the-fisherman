@@ -2223,6 +2223,37 @@ def junk_icon(name):
         for i in range(8):
             put(img, 6 + i, 10 - i, "pink_lt")
             put(img, 7 + i, 11 - i, "pink")
+    elif name == "cocona_shell":           # issue #749: half a Cocona shell, a drink's cup
+        ellipse(img, 8, 10, 6, 4, "wood_dk")
+        ellipse(img, 8, 9, 5, 2.5, "tan")
+        put(img, 5, 12, "wood")
+        put(img, 11, 12, "wood")
+    elif name == "loose_fost_stone":       # a pale stone with a glowing seam
+        disc(img, 8, 9, 5, "grey")
+        disc(img, 7, 8, 3, "grey_lt")
+        line(img, 5, 11, 11, 7, "cyan")
+        put(img, 9, 8, "white")
+    elif name == "river_glass":            # a smooth green bead of glass
+        disc(img, 8, 9, 4.5, "teal_dk")
+        disc(img, 8, 9, 3.2, "green")
+        put(img, 6, 7, "white")
+        put(img, 7, 7, "white")
+    elif name == "send_away_collar":       # a ring of sea-bottom stones on a cord
+        for i in range(10):
+            a = math.radians(i * 36)
+            disc(img, 8 + 5 * math.cos(a), 8 + 4.5 * math.sin(a), 1.3, "grey_dk" if i % 2 else "navy")
+        line(img, 8, 12, 8, 15, "wood_dk")
+    elif name == "soggy_bread_plate":      # a sagging round of bread
+        ellipse(img, 8, 10, 7, 3.5, "tan")
+        ellipse(img, 8, 9, 5, 2, "sand")
+        put(img, 4, 12, "wood")
+        put(img, 12, 12, "wood")
+        put(img, 9, 9, "blue")
+    elif name == "someones_picker":        # a carved eating picker with a painted handle
+        line(img, 3, 13, 12, 4, "wood")
+        line(img, 12, 4, 14, 2, "wood_dk")
+        line(img, 13, 5, 14, 4, "wood_dk")
+        rect(img, 3, 12, 5, 14, "red")
     elif name == "white_coral":
         line(img, 8, 14, 8, 6, "white")
         line(img, 8, 9, 4, 4, "white")

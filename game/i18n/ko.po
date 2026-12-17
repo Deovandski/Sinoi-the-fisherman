@@ -55,6 +55,10 @@ msgstr "바가리사 떼"
 msgid "A bandit camp, left behind"
 msgstr "버려진 산적 야영지"
 
+#. data/junk.json: junk_river_glass.lore (a line about it)
+msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
+msgstr "늪 수로가 매끈하게 다듬은 유리 구슬. 크루로들은 보물로 친다."
+
 #. data/fish.json: medgarupa.description
 msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
 msgstr "곰 같은 그루퍼. 산호 동굴에서 빠져나오고, 아래로 끌어당길 때 깊이를 지킨 뒤, 포옹에서 흔들어 빠져나오세요."
@@ -92,6 +96,10 @@ msgstr "끓는 호수"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "누군가 물에 빠뜨린 장화. 어부들은 버려요."
 
+#. data/junk.json: junk_soggy_bread_plate.lore (a line about it)
+msgid "A Bread Plate that ended up in the water instead of with the poor. Worth nothing, but the water is cleaner without it."
+msgstr "가난한 사람에게 가는 대신 물에 빠진 빵 접시. 값어치는 없지만 없으면 물이 더 깨끗하다."
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "바삭하고 기름진 간식. 피스타치오와 계피 향이 살짝: 간듀의 간식을 산비식으로 만든 것."
@@ -113,9 +121,17 @@ msgstr "배 안의 침상 (무료)"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "떠돌이 상인 행렬이 큰 모닥불을 피웠어요. 시노이에게 손짓해요: 스튜도 있고, 노래도 있고, 불가에 자리도 있어요."
 
+#. data/junk.json: junk_cocona_shell.lore (a line about it)
+msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
+msgstr "델타크로스의 드링크 플로터들처럼, 누가 다 마시고 냇물에 띄워 보낸 코코나 껍데기. 컵으로 쓰는 사람도 있다."
+
 #. data/junk.json: junk_hash_cocona.lore (a line about it)
 msgid "A Cocona that grew wrong by the water and fell in. Unfit to eat, like all Hash flora: only scientists buy it, as a curio."
 msgstr "물가에서 비뚤게 자라 물에 빠진 코코나. 모든 해시 식물처럼 먹을 수 없다. 학자만 사 간다, 신기한 물건으로."
+
+#. data/junk.json: junk_send_away_collar.lore (a line about it)
+msgid "A collar of stones from the bottom of the sea, put around the neck of the dead in Sanbi's Soul Send Away. Now and then the sea gives one back."
+msgstr "바다 밑바닥 돌로 만든 목걸이. 산비의 소울 센드 어웨이에서 죽은 이의 목에 걸어 준다. 가끔 바다가 하나씩 돌려준다."
 
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
@@ -154,6 +170,10 @@ msgstr "포웨이의 통지"
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "포웨이 순찰대"
+
+#. data/junk.json: junk_loose_fost_stone.lore (a line about it)
+msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
+msgstr "워터폴과 산비 사이 강바닥에서 나온 포스트 돌. 짠물 가까이에서 빛난다."
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
@@ -1740,6 +1760,10 @@ msgstr "코코나 섬"
 msgid "Cocona Island shore"
 msgstr "코코나 섬 해안"
 
+#. data/junk.json: junk_cocona_shell.name (junk or treasure from the World Lore)
+msgid "Cocona Shell"
+msgstr "코코나 껍데기"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "코코나 껍데기"
@@ -3120,6 +3144,10 @@ msgstr "안에 %s가 들어 있어요!"
 msgid "Found around %s"
 msgstr "%s 주변에서 발견"
 
+#, c-format
+msgid "Found: %s"
+msgstr "찾았다: %s"
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "사계절"
@@ -4276,6 +4304,9 @@ msgstr "가’방’으’로’들’어’가’"
 msgid "Iron Ring"
 msgstr "쇠반지"
 
+msgid "It can't be sold. Sinoi lets it go back to the sea."
+msgstr "팔 수 없어요. 시노이는 바다에 돌려보내요."
+
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
 msgstr "보일링 호수에서 나올 때 이미 익어 있어요. 다만 맨손으로 잡지 마요. 안 그러면 익는 건 당신이에요."
@@ -4647,6 +4678,9 @@ msgstr "손을 뗐다가 다시 눌러요"
 msgid "Let go: no lane"
 msgstr "손을 떼요: 길이 없어요"
 
+msgid "Let it go"
+msgstr "돌려보내기"
+
 msgid "Let it run..."
 msgstr "달리게 둬요..."
 
@@ -4766,6 +4800,10 @@ msgstr "론로 빵 케이크"
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "론로 브레드케이크 인"
+
+#. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
+msgid "Loose Fost Stone"
+msgstr "굴러다니는 포스트 돌"
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
@@ -6415,6 +6453,10 @@ msgstr "강"
 msgid "River delta"
 msgstr "강 삼각주"
 
+#. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
+msgid "River Glass"
+msgstr "강 유리"
+
 #. data/fight_modes.json: river_run.name
 msgid "River Run"
 msgstr "강물 질주"
@@ -6998,6 +7040,10 @@ msgstr "오늘 여기 시세: %s~%s"
 msgid "Send"
 msgstr "보내기"
 
+#. data/junk.json: junk_send_away_collar.name (junk or treasure from the World Lore)
+msgid "Send Away Collar"
+msgstr "센드 어웨이 목걸이"
+
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "보내기를 누르면 브라우저에서 GitHub가 열리고, 이 내용이 모두 채워져 있어요. 보고는 공개되며, 올리려면 GitHub 계정이 필요해요."
 
@@ -7447,6 +7493,10 @@ msgstr "가벼운 초기화"
 msgid "Soft reset?"
 msgstr "가벼운 초기화할까요?"
 
+#. data/junk.json: junk_soggy_bread_plate.name (junk or treasure from the World Lore)
+msgid "Soggy Bread Plate"
+msgstr "눅눅해진 빵 접시"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "젖어 버린 포웨이 앤드 유"
@@ -7462,6 +7512,10 @@ msgstr "%s에 팔았어요."
 msgid "Sold for %s; Forway took %s."
 msgstr "%s에 팔았어요. 포웨이가 %s 가져갔어요."
 
+#. data/junk.json: junk_someones_picker.lore (a line about it)
+msgid "Somebody's own Picker, lost to the water. It is common to carry your own; some decorate theirs to make it unique."
+msgstr "누군가의 피커. 물에 빠뜨렸다. 저마다 자기 것을 들고 다니고, 장식해서 특별하게 만드는 사람도 있다."
+
 #. data/junk.json: junk_winga_writing_feather.lore (a line about it)
 msgid "Someone dropped it in the water. It still writes once it dries."
 msgstr "누군가 물에 떨어뜨렸어요. 마르면 아직 써져요."
@@ -7469,6 +7523,10 @@ msgstr "누군가 물에 떨어뜨렸어요. 마르면 아직 써져요."
 #, c-format
 msgid "Someone took %s while he was out."
 msgstr "정신을 잃은 사이 누군가 %s을(를) 가져갔어요."
+
+#. data/junk.json: junk_someones_picker.name (junk or treasure from the World Lore)
+msgid "Someone's Picker"
+msgstr "누군가의 피커"
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
 msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."

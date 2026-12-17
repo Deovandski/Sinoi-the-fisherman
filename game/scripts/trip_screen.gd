@@ -1031,6 +1031,13 @@ func _on_junk(item: Dictionary) -> void:
 		lines.append(Money.text(tr("Found %s inside!"), [value], 8, Color("ffd166")))
 		_dialog.open(FishCatalog.art(str(item.id), 32), title, lines, [tr("Finders keepers")], _stage.position + _stage.box_rect().get_center())
 		return
+	# The Send Away Collar (issue #749): it goes back to the sea, out of respect.
+	if bool(item.get("release", false)):
+		_purse_only = true   # nothing goes in the backpack
+		SaveManager.save_local()
+		lines.append(tr("It can't be sold. Sinoi lets it go back to the sea."))
+		_dialog.open(FishCatalog.art(str(item.id), 32), tr("Found: %s") % tr(str(item.name)), lines, [tr("Let it go")], _stage.position + _stage.box_rect().get_center())
+		return
 	_catch = Junk.catch_data(item, value, place)
 	SaveManager.save_local()
 	if value > 0:
@@ -1058,6 +1065,8 @@ func _net_haul(first: Dictionary, xp: int, levels: int) -> void:
 			names.append(tr(str(junk.name)))
 			if bool(junk.get("purse", false)):
 				found += worth
+			elif bool(junk.get("release", false)):
+				pass   # the Send Away Collar goes back to the sea (issue #749)
 			else:
 				_haul.append(Junk.catch_data(junk, worth, str(_trip.get("place", ""))))
 			Achievements.junk_landed(_save, str(junk.id))   # issue #513

@@ -55,6 +55,10 @@ msgstr "一群巴加里萨"
 msgid "A bandit camp, left behind"
 msgstr "被丢下的强盗营地"
 
+#. data/junk.json: junk_river_glass.lore (a line about it)
+msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
+msgstr "一颗被沼泽水道磨得光滑的玻璃珠。克鲁罗人把它算作宝物之一。"
+
 #. data/fish.json: medgarupa.description
 msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
 msgstr "熊一样的石斑鱼。从它的礁洞里滑出来，它往下拽时守住它的深度，再从它的拥抱中摇出来。"
@@ -92,6 +96,10 @@ msgstr "沸腾的湖"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "有人掉进水里的一只靴子。渔夫都把它扔掉。"
 
+#. data/junk.json: junk_soggy_bread_plate.lore (a line about it)
+msgid "A Bread Plate that ended up in the water instead of with the poor. Worth nothing, but the water is cleaner without it."
+msgstr "一块本该送给穷人、却掉进水里的面包盘。一文不值，但水里少了它会更干净。"
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "一种酥脆、多油的小吃，带点开心果和肉桂味：桑比版的甘杜小吃。"
@@ -113,9 +121,17 @@ msgstr "船上的铺位（免费）"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "一支行商车队生起了一大堆篝火。他们招手叫西诺伊过去：有炖菜、有歌，火边还有位置。"
 
+#. data/junk.json: junk_cocona_shell.lore (a line about it)
+msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
+msgstr "有人喝完后放入溪流的科科纳壳，就像德尔塔克罗斯的漂流饮客那样。有人拿它当杯子。"
+
 #. data/junk.json: junk_hash_cocona.lore (a line about it)
 msgid "A Cocona that grew wrong by the water and fell in. Unfit to eat, like all Hash flora: only scientists buy it, as a curio."
 msgstr "一颗在水边长歪、掉进水里的科科纳。和所有哈什植物一样不能吃：只有科学家会买，当作稀奇玩意儿。"
+
+#. data/junk.json: junk_send_away_collar.lore (a line about it)
+msgid "A collar of stones from the bottom of the sea, put around the neck of the dead in Sanbi's Soul Send Away. Now and then the sea gives one back."
+msgstr "一串海底石头做成的项圈，在桑比的灵魂送别仪式中戴在逝者的颈上。大海偶尔会把它送回来。"
 
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
@@ -154,6 +170,10 @@ msgstr "福威的通知"
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "福威巡逻队"
+
+#. data/junk.json: junk_loose_fost_stone.lore (a line about it)
+msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
+msgstr "来自沃特福尔和桑比之间河床的福斯特石。靠近咸水就会发光。"
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
@@ -1740,6 +1760,10 @@ msgstr "科科纳岛"
 msgid "Cocona Island shore"
 msgstr "科科纳岛岸边"
 
+#. data/junk.json: junk_cocona_shell.name (junk or treasure from the World Lore)
+msgid "Cocona Shell"
+msgstr "科科纳壳"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "科科纳壳"
@@ -3120,6 +3144,10 @@ msgstr "里面有%s！"
 msgid "Found around %s"
 msgstr "在 %s 一带发现"
 
+#, c-format
+msgid "Found: %s"
+msgstr "发现：%s"
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "四季"
@@ -4276,6 +4304,9 @@ msgstr "进’袋’子’去’"
 msgid "Iron Ring"
 msgstr "铁戒指"
 
+msgid "It can't be sold. Sinoi lets it go back to the sea."
+msgstr "它不能出售。西诺伊把它放回大海。"
+
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
 msgstr "它从博伊林湖出来时就已经熟了。只是别空手去抓，不然被煮熟的就是你。"
@@ -4647,6 +4678,9 @@ msgstr "松手再按一次"
 msgid "Let go: no lane"
 msgstr "松手：没有水道"
 
+msgid "Let it go"
+msgstr "放它回去"
+
 msgid "Let it run..."
 msgstr "让它跑一会儿……"
 
@@ -4766,6 +4800,10 @@ msgstr "朗洛面包蛋糕"
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "隆洛布雷德凯克旅店"
+
+#. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
+msgid "Loose Fost Stone"
+msgstr "散落的福斯特石"
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
@@ -6415,6 +6453,10 @@ msgstr "河"
 msgid "River delta"
 msgstr "河口三角洲"
 
+#. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
+msgid "River Glass"
+msgstr "河玻璃"
+
 #. data/fight_modes.json: river_run.name
 msgid "River Run"
 msgstr "激流冲刺"
@@ -6998,6 +7040,10 @@ msgstr "今天在这里卖：%s 到 %s"
 msgid "Send"
 msgstr "发送"
 
+#. data/junk.json: junk_send_away_collar.name (junk or treasure from the World Lore)
+msgid "Send Away Collar"
+msgstr "送别项圈"
+
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "“发送”会在浏览器中打开 GitHub，并填好这些内容。报告是公开的，发布需要 GitHub 账号。"
 
@@ -7447,6 +7493,10 @@ msgstr "轻度重置"
 msgid "Soft reset?"
 msgstr "轻度重置？"
 
+#. data/junk.json: junk_soggy_bread_plate.name (junk or treasure from the World Lore)
+msgid "Soggy Bread Plate"
+msgstr "泡湿的面包盘"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "泡湿的福威安德尤"
@@ -7462,6 +7512,10 @@ msgstr "卖了 %s。"
 msgid "Sold for %s; Forway took %s."
 msgstr "卖了 %s；福威拿走了 %s。"
 
+#. data/junk.json: junk_someones_picker.lore (a line about it)
+msgid "Somebody's own Picker, lost to the water. It is common to carry your own; some decorate theirs to make it unique."
+msgstr "某人自己的取食签，掉进了水里。人们常随身带着自己的；有人还会装饰得独一无二。"
+
 #. data/junk.json: junk_winga_writing_feather.lore (a line about it)
 msgid "Someone dropped it in the water. It still writes once it dries."
 msgstr "有人把它掉进了水里。晾干了还能写字。"
@@ -7469,6 +7523,10 @@ msgstr "有人把它掉进了水里。晾干了还能写字。"
 #, c-format
 msgid "Someone took %s while he was out."
 msgstr "他昏迷时，有人拿走了%s。"
+
+#. data/junk.json: junk_someones_picker.name (junk or treasure from the World Lore)
+msgid "Someone's Picker"
+msgstr "某人的取食签"
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
 msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
