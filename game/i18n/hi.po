@@ -2333,6 +2333,9 @@ msgstr "विवरण"
 msgid "Dev Mode"
 msgstr "डेव मोड"
 
+msgid "Dev Mode is on for this game, so it can't earn achievements. A new game locks it again."
+msgstr "इस गेम में डेव मोड चालू है, इसलिए यह उपलब्धियाँ नहीं कमा सकता। नया गेम इसे फिर से लॉक कर देता है।"
+
 msgid "Device language"
 msgstr "डिवाइस की भाषा"
 
@@ -4749,6 +4752,9 @@ msgstr "सूदख़ोर: ख़तरा %s।"
 
 msgid "Loans"
 msgstr "क़र्ज़"
+
+msgid "Locked"
+msgstr "लॉक है"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
@@ -8844,9 +8850,15 @@ msgstr "तारों के नीचे"
 msgid "Under the stars"
 msgstr "तारों के नीचे"
 
+msgid "Unlocked"
+msgstr "अनलॉक है"
+
 #, c-format
 msgid "Unlocked %s"
 msgstr "खुली: %s"
+
+msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
+msgstr "डेव मोड अनलॉक करने से हर टेस्ट स्क्रीन और तैयार सेव खुल जाते हैं, लेकिन यह गेम अब उपलब्धियाँ नहीं कमाएगा। नया गेम इसे फिर से लॉक कर देता है।"
 
 msgid "Unsure? See the quests!"
 msgstr "पक्का नहीं? खोजें देखो!"

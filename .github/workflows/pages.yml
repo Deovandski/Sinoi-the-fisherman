@@ -88,6 +88,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_awake.gd
           ~/godot/godot --headless --path game -s res://tests/test_itanema_care.gd
           ~/godot/godot --headless --path game -s res://tests/test_first_catch.gd
+          ~/godot/godot --headless --path game -s res://tests/test_dev_mode.gd
           ~/godot/godot --headless --path game -s res://tests/test_levels.gd
           ~/godot/godot --headless --path game -s res://tests/test_winga.gd
           ~/godot/godot --headless --path game -s res://tests/test_time_keeper.gd

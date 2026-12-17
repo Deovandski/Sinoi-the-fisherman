@@ -257,6 +257,7 @@ godot --headless --path game -s res://tests/test_quests.gd                  # th
 godot --headless --path game -s res://tests/test_awake.gd                   # the sleep tracker: tired from a day and a half, faster energy and harder fights, collapse on day 5, the soul leaves 1 in 4 (issue #814)
 godot --headless --path game -s res://tests/test_itanema_care.gd            # Itanema at home: 3 pearls a day, a missed day owed and costing her, gifts sent home by Winga, her moods on Sinoi, a toy store at every market (issue #839)
 godot --headless --path game -s res://tests/test_first_catch.gd             # first catch guidance: the Go fishing button flashes in Sanbi until the first trip, three suggestions after the first fish, once (issue #724)
+godot --headless --path game -s res://tests/test_dev_mode.gd               # Dev Mode's lock: unlocked for one game, no achievements earned (scratch counts for the quests), a new game locks it, ready-made saves in Dev Mode (issue #731)
 godot --headless --path game -s res://tests/test_levels.gd                  # Waterfall's two halves: arriving by side, each half's fishing, the elevator (fare and fish as goods) and the Cliff Walk (issue #848)
 godot --headless --path game -s res://tests/test_winga.gd                   # Winga mail takes real time (2 circles a day), and loan sharks taking over debts until they organize (issue #680)
 godot --headless --path game -s res://tests/test_time_keeper.gd             # the Time Keeper: the lore's half timehunks, the game's clock, energy, sunset and sunrise (issue #467)

@@ -2300,6 +2300,9 @@ msgstr "รายละเอียด"
 msgid "Dev Mode"
 msgstr "โหมดนักพัฒนา"
 
+msgid "Dev Mode is on for this game, so it can't earn achievements. A new game locks it again."
+msgstr "เกมนี้เปิดโหมดนักพัฒนาอยู่ จึงได้รับความสำเร็จไม่ได้ เริ่มเกมใหม่แล้วจะล็อกอีกครั้ง"
+
 msgid "Device language"
 msgstr "ภาษาของอุปกรณ์"
 
@@ -4706,6 +4709,9 @@ msgstr "เจ้าหนี้นอกระบบ: อันตราย %s"
 
 msgid "Loans"
 msgstr "เงินกู้"
+
+msgid "Locked"
+msgstr "ล็อกอยู่"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
@@ -8788,9 +8794,15 @@ msgstr "ใต้แสงดาว"
 msgid "Under the stars"
 msgstr "ใต้แสงดาว"
 
+msgid "Unlocked"
+msgstr "ปลดล็อกแล้ว"
+
 #, c-format
 msgid "Unlocked %s"
 msgstr "ปลดล็อก %s"
+
+msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
+msgstr "การปลดล็อกโหมดนักพัฒนาจะเปิดหน้าจอทดสอบและเซฟสำเร็จรูปทั้งหมด แต่เกมนี้จะไม่ได้รับความสำเร็จอีก เริ่มเกมใหม่แล้วจะล็อกอีกครั้ง"
 
 msgid "Unsure? See the quests!"
 msgstr "ไม่แน่ใจ? ดูภารกิจสิ!"

@@ -92,8 +92,11 @@ func go_back() -> bool:
 	return true
 
 
-## Shows the list of groups (`id` "") or one group's options.
+## Shows the list of groups (`id` "") or one group's options. Locked (issue
+## #731), only the list page's top, the warning and the switch.
 func show_group(id: String) -> void:
+	if not DevMode.on(SaveManager.data):
+		id = ""
 	open_group = id
 	for child in _column.get_children():
 		_column.remove_child(child)
@@ -113,8 +116,10 @@ func show_group(id: String) -> void:
 		_:
 			open_group = ""
 			_intro()
-			for gid in GROUPS:
-				_column.add_child(_button(title_of(gid), func(): show_group(gid)))
+			_lock()
+			if DevMode.on(SaveManager.data):
+				for gid in GROUPS:
+					_column.add_child(_button(title_of(gid), func(): show_group(gid)))
 	# A controller lands on the first button of the new page.
 	var pad := get_node_or_null("/root/PadInput")
 	if pad != null and pad.uses_buttons():
@@ -130,6 +135,38 @@ func _intro() -> void:
 	_column.add_child(_label(tr("Check out the Github Repo for the open source code! Enjoy! :)")))
 	var repo := _button(tr("GitHub"), func(): Credits.open("github"))
 	_column.add_child(repo)
+
+
+## Dev Mode's lock (issue #731; Deovandski: "Have the dev mode say that while
+## hidding all the buttons, and if the user swipes a "switch" the dev mode
+## unlocks"): what it means for this game's achievements, and the switch.
+## Once it's unlocked for this game the switch stays on: a new game locks it.
+func _lock() -> void:
+	var on := DevMode.on(SaveManager.data)
+	var words := tr("Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again.")
+	if on:
+		words = tr("Dev Mode is on for this game, so it can't earn achievements. A new game locks it again.")
+	var warning := _label(words)
+	warning.add_theme_color_override("font_color", Color("ffd166"))
+	_column.add_child(warning)
+	var lock := SegmentSwitch.new([
+		{"text": tr("Locked"), "icon": HudIcons.icon("lock")},
+		{"text": tr("Unlocked"), "icon": HudIcons.icon("unlock")},
+	], 1 if on else 0)
+	lock.name = "DevLock"
+	Explain.attach(lock, func() -> Dictionary: return {"title": tr("Dev Mode"), "text": words})
+	lock.changed.connect(_on_lock.bind(lock))
+	_column.add_child(lock)
+
+
+func _on_lock(i: int, lock: SegmentSwitch) -> void:
+	if i == 1 and not DevMode.on(SaveManager.data):
+		DevMode.unlock(SaveManager.data)
+		SaveManager.save_local()
+		Sound.play("coin")
+		show_group.call_deferred("")
+	elif i == 0 and DevMode.on(SaveManager.data):
+		lock.select(1, false)   # tied to the game: only a new game locks it
 
 
 # --- The groups ---------------------------------------------------------------------

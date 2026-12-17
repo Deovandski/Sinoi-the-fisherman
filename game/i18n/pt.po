@@ -2333,6 +2333,9 @@ msgstr "Detalhes"
 msgid "Dev Mode"
 msgstr "Modo Dev"
 
+msgid "Dev Mode is on for this game, so it can't earn achievements. A new game locks it again."
+msgstr "O Modo Dev está ligado neste jogo, então ele não ganha conquistas. Um jogo novo o bloqueia de novo."
+
 msgid "Device language"
 msgstr "Idioma do aparelho"
 
@@ -4749,6 +4752,9 @@ msgstr "Agiotas: perigo %s."
 
 msgid "Loans"
 msgstr "Empréstimos"
+
+msgid "Locked"
+msgstr "Bloqueado"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
@@ -8844,9 +8850,15 @@ msgstr "Sob as estrelas"
 msgid "Under the stars"
 msgstr "Sob as estrelas"
 
+msgid "Unlocked"
+msgstr "Desbloqueado"
+
 #, c-format
 msgid "Unlocked %s"
 msgstr "Desbloqueada: %s"
+
+msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
+msgstr "Desbloquear o Modo Dev abre todas as telas de teste e saves prontos, mas este jogo não ganha mais conquistas. Um jogo novo o bloqueia de novo."
 
 msgid "Unsure? See the quests!"
 msgstr "Na dúvida? Veja as missões!"

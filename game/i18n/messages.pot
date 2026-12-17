@@ -2686,6 +2686,10 @@ msgstr ""
 msgid "Dev Mode"
 msgstr ""
 
+#: scripts/debug_menu.gd
+msgid "Dev Mode is on for this game, so it can't earn achievements. A new game locks it again."
+msgstr ""
+
 #: scripts/ui/settings_panel.gd
 msgid "Device language"
 msgstr ""
@@ -5493,6 +5497,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Loans"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "Locked"
 msgstr ""
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
@@ -10335,9 +10343,17 @@ msgstr ""
 msgid "Under the stars"
 msgstr ""
 
+#: scripts/debug_menu.gd
+msgid "Unlocked"
+msgstr ""
+
 #: scripts/achievements_screen.gd
 #, c-format
 msgid "Unlocked %s"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
 msgstr ""
 
 #: scripts/play_map.gd

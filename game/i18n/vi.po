@@ -2300,6 +2300,9 @@ msgstr "Chi tiết"
 msgid "Dev Mode"
 msgstr "Chế độ Dev"
 
+msgid "Dev Mode is on for this game, so it can't earn achievements. A new game locks it again."
+msgstr "Chế độ Dev đang bật cho ván này, nên ván này không thể nhận thành tựu. Ván mới sẽ khóa lại."
+
 msgid "Device language"
 msgstr "Ngôn ngữ của thiết bị"
 
@@ -4706,6 +4709,9 @@ msgstr "Kẻ cho vay nặng lãi: nguy hiểm %s."
 
 msgid "Loans"
 msgstr "Khoản vay"
+
+msgid "Locked"
+msgstr "Đã khóa"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
@@ -8788,9 +8794,15 @@ msgstr "Dưới bầu trời sao"
 msgid "Under the stars"
 msgstr "Dưới trời sao"
 
+msgid "Unlocked"
+msgstr "Đã mở khóa"
+
 #, c-format
 msgid "Unlocked %s"
 msgstr "Đã mở khóa: %s"
+
+msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
+msgstr "Mở khóa Chế độ Dev sẽ mở mọi màn hình thử và bản lưu dựng sẵn, nhưng ván này sẽ không nhận thành tựu nữa. Ván mới sẽ khóa lại."
 
 msgid "Unsure? See the quests!"
 msgstr "Chưa chắc? Xem nhiệm vụ!"

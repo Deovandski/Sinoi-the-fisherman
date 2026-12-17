@@ -129,12 +129,23 @@ func _popups(code: String, name: String, screen: Node) -> void:
 	var save: Dictionary = SaveManager.data
 	match name:
 		"debug":
-			# Each group's options (issue #564: the list shows only the groups).
+			# Locked (issue #731), then unlocked with each group's options
+			# (issue #564: the list shows only the groups).
+			var was_dev: bool = DevMode.on(save)
+			save.play.dev = false
+			screen.show_group("")
+			await _frames()
+			_check(code, "debug › locked", screen)
+			DevMode.unlock(save)
+			screen.show_group("")
+			await _frames()
+			_check(code, "debug › unlocked", screen)
 			for g in screen.GROUPS:
 				screen.show_group(g)
 				await _frames()
 				_check(code, "debug › " + str(g), screen)
 			screen.show_group("")
+			save.play.dev = was_dev
 		"main":
 			await _popup(code, "main › Settings", SettingsPanel.show_for(screen))
 			# Each Settings group (#608: the list shows only the groups).
