@@ -1363,6 +1363,9 @@ msgstr "बटनों की शैली"
 msgid "Buttons"
 msgstr "बटन"
 
+msgid "Buy and carry"
+msgstr "खरीदो और साथ ले चलो"
+
 msgid "Buy and send home"
 msgstr "ख़रीदो और घर भेजो"
 
@@ -3370,6 +3373,12 @@ msgstr "सुनहरा काँटा"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgid "Give"
+msgstr "दो"
+
+msgid "Give a gift"
+msgstr "तोहफ़ा दो"
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr "फ़्रीइश के मेले में किसी व्हाइट राउंडी को एक मछली दें।"
@@ -4005,6 +4014,9 @@ msgstr "भारी सफ़ायर बंसी"
 msgid "Her last gift reached her %d days ago."
 msgstr "उसका पिछला तोहफ़ा %d दिन पहले पहुँचा।"
 
+msgid "Her last gift reached her today."
+msgstr "उसका पिछला तोहफ़ा आज उस तक पहुँचा।"
+
 msgid "Here"
 msgstr "यहाँ"
 
@@ -4258,6 +4270,9 @@ msgstr "इस्तेमाल में"
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
 msgstr "सफ़ेद कपड़े, रंगीन कढ़ाई के साथ।"
+
+msgid "In your backpack, to give her at home in Sanbi."
+msgstr "बैकपैक में, सनबी में घर पर उसे देने के लिए।"
 
 msgid "In!"
 msgstr "अंदर!"
@@ -5379,6 +5394,9 @@ msgstr "आज स्टीन नहीं। वह बड़बड़ात�
 
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "किनारे और चमक नहीं झपकते, और विश्व मानचित्र बिना ज़ूम के खुलता है।"
+
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr "बैकपैक में कोई खिलौना नहीं। हर खिलौने की दुकान बेचती है: खरीदो और साथ ले चलो चुनो, और यहाँ उसे दो।"
 
 msgid "No way there from here."
 msgstr "यहाँ से वहाँ कोई रास्ता नहीं।"
@@ -7086,6 +7104,10 @@ msgid "She hasn't had a gift yet."
 msgstr "उसे अभी तक कोई तोहफ़ा नहीं मिला।"
 
 #, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr "वह %s को गले लगाती है। ज़्यादा ख़ुश: +%d।"
+
+#, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
 msgstr "उसे रोज़ %d पर्ल और कभी-कभी एक तोहफ़ा चाहिए।"
 
@@ -7279,8 +7301,8 @@ msgstr "आज रात सिनोई व्यापारियों क�
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr "मछली पकड़ते हुए सिनोई की बैटरी घटती है: भरी हुई %d टाइमहंक चलती है। खाली होते ही यात्रा खत्म। सोने से फिर चार्ज होती है।"
 
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
-msgstr "सनबी में सिनोई का घर। यहाँ मुफ़्त सोएँ, दिन ख़त्म करें और ऊर्जा भरें।"
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
+msgstr "सनबी में सिनोई का घर: इटानेमा, उसके लिए लाए खिलौने, और उसका बिस्तर, मुफ़्त, दिन ख़त्म करने और ऊर्जा भरने के लिए।"
 
 msgid "Sinoi's level"
 msgstr "सिनोई का लेवल"
@@ -8463,6 +8485,9 @@ msgstr "रात में ल्यूकवॉर्म झील की स�
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "यहाँ बाज़ार नहीं है। एक क्रूरो मछली के बदले दूसरी मछली या ख़ज़ाना देता है, दिन में कुछ सौदे।"
+
+msgid "There's no room in the backpack."
+msgstr "बैकपैक में जगह नहीं है।"
 
 msgid "There's no toy store here."
 msgstr "यहाँ खिलौनों की कोई दुकान नहीं है।"

@@ -1358,6 +1358,9 @@ msgstr "按键样式"
 msgid "Buttons"
 msgstr "按钮"
 
+msgid "Buy and carry"
+msgstr "买下带走"
+
 msgid "Buy and send home"
 msgstr "买下并寄回家"
 
@@ -3335,6 +3338,12 @@ msgstr "镀金鱼钩"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgid "Give"
+msgstr "送出"
+
+msgid "Give a gift"
+msgstr "送礼物"
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr "在弗里伊什的节日上给怀特朗迪一条鱼。"
@@ -3963,6 +3972,9 @@ msgstr "重型萨菲尔竿"
 msgid "Her last gift reached her %d days ago."
 msgstr "她上次收到礼物是 %d 天前。"
 
+msgid "Her last gift reached her today."
+msgstr "她今天收到了最近的一份礼物。"
+
 msgid "Here"
 msgstr "这里"
 
@@ -4216,6 +4228,9 @@ msgstr "使用中"
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
 msgstr "一身白衣，绣着彩色花纹。"
+
+msgid "In your backpack, to give her at home in Sanbi."
+msgstr "放进背包，回桑比家里送给她。"
 
 msgid "In!"
 msgstr "进了！"
@@ -5335,6 +5350,9 @@ msgstr "今天没有斯廷。他在嘟囔，但还没什么影响。"
 
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "边框和画面不再闪烁，世界地图打开时也不缩放。"
+
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr "背包里没有玩具。每家玩具店都有卖：选择“买下带走”，然后在这里送给她。"
 
 msgid "No way there from here."
 msgstr "从这里去不了。"
@@ -7034,6 +7052,10 @@ msgid "She hasn't had a gift yet."
 msgstr "她还没收到过礼物。"
 
 #, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr "她抱住了%s。更开心了：+%d。"
+
+#, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
 msgstr "她每天需要 %d 珀尔，还要时不时有份礼物。"
 
@@ -7225,8 +7247,8 @@ msgstr "西诺伊今晚会睡在商人的篝火旁。"
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr "西诺伊的电池边钓边掉：满电能撑 %d 个泰姆汉克。电量用完，这趟就结束了。睡一觉就能充满。"
 
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
-msgstr "西诺伊在桑比的家。在这里睡觉免费，结束这一天并补满体力。"
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
+msgstr "西诺伊在桑比的家：伊塔内玛、你带给她的玩具，还有他的床，免费，结束一天并恢复体力。"
 
 msgid "Sinoi's level"
 msgstr "西诺伊的等级"
@@ -8407,6 +8429,9 @@ msgstr "夜里卢克沃姆湖最可怕的东西。它的电击来得更快，而
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "这里没有市场。克鲁罗会用鱼换别的鱼或宝物，每天几笔交易。"
+
+msgid "There's no room in the backpack."
+msgstr "背包里没有位置了。"
 
 msgid "There's no toy store here."
 msgstr "这里没有玩具店。"

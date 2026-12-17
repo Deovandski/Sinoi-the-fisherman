@@ -1358,6 +1358,9 @@ msgstr "ボタンの表示"
 msgid "Buttons"
 msgstr "ボタン"
 
+msgid "Buy and carry"
+msgstr "買って持ち帰る"
+
 msgid "Buy and send home"
 msgstr "買って家に送る"
 
@@ -3335,6 +3338,12 @@ msgstr "金メッキの針"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgid "Give"
+msgstr "あげる"
+
+msgid "Give a gift"
+msgstr "プレゼントをあげる"
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr "フリーイッシュの祭りでホワイトラウンディーに魚をあげる。"
@@ -3963,6 +3972,9 @@ msgstr "重いサファイアの竿"
 msgid "Her last gift reached her %d days ago."
 msgstr "最後の贈り物が届いたのは%d日前。"
 
+msgid "Her last gift reached her today."
+msgstr "最後の贈り物が届いたのは今日。"
+
 msgid "Here"
 msgstr "ここでは"
 
@@ -4216,6 +4228,9 @@ msgstr "使用中"
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
 msgstr "白い服に色とりどりの刺繍。"
+
+msgid "In your backpack, to give her at home in Sanbi."
+msgstr "バックパックへ。サンビの家で渡そう。"
 
 msgid "In!"
 msgstr "入った！"
@@ -5335,6 +5350,9 @@ msgstr "今日はスティーンなし。ぶつぶつ言うが、まだ影響は
 
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "枠や画面の点滅をなくし、ワールドマップもズームせずに開く。"
+
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr "バックパックにおもちゃがない。どのおもちゃ屋でも売っている：「買って持ち帰る」を選んで、ここで渡そう。"
 
 msgid "No way there from here."
 msgstr "ここからは行けない。"
@@ -7034,6 +7052,10 @@ msgid "She hasn't had a gift yet."
 msgstr "まだ贈り物をもらっていない。"
 
 #, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr "%sをぎゅっと抱きしめた。うれしさ：+%d。"
+
+#, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
 msgstr "彼女には1日%dパールと、時々の贈り物が必要。"
 
@@ -7225,8 +7247,8 @@ msgstr "今夜シノイは商人たちのたき火で寝る。"
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr "シノイのバッテリーは釣るほど減る：満タンで %d タイムハンクもつ。空になると釣りは終わり。眠れば充電される。"
 
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
-msgstr "サンビにあるシノイの家。ここなら無料で眠れて、一日が終わり体力も満タンになる。"
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
+msgstr "サンビのシノイの家：イタネマ、持ち帰ったおもちゃ、そして彼のベッド。無料で一日を終えて、元気を取り戻せる。"
 
 msgid "Sinoi's level"
 msgstr "シノイのレベル"
@@ -8407,6 +8429,9 @@ msgstr "夜のルークウォーム湖でいちばん恐ろしいもの。電撃
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ここに市場はない。クルロが魚をほかの魚や宝物と交換してくれる。一日に数件。"
+
+msgid "There's no room in the backpack."
+msgstr "バックパックに空きがない。"
 
 msgid "There's no toy store here."
 msgstr "ここにはおもちゃ屋がない。"

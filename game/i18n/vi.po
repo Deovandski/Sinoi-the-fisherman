@@ -1358,6 +1358,9 @@ msgstr "Kiểu nút"
 msgid "Buttons"
 msgstr "Nút"
 
+msgid "Buy and carry"
+msgstr "Mua và mang theo"
+
 msgid "Buy and send home"
 msgstr "Mua và gửi về nhà"
 
@@ -3335,6 +3338,12 @@ msgstr "Lưỡi câu mạ vàng"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgid "Give"
+msgstr "Tặng"
+
+msgid "Give a gift"
+msgstr "Tặng quà"
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr "Cho một White Roundie một con cá tại lễ hội ở Freeish."
@@ -3963,6 +3972,9 @@ msgstr "Cần nặng Sapphire"
 msgid "Her last gift reached her %d days ago."
 msgstr "Món quà cuối cùng đến với bé %d ngày trước."
 
+msgid "Her last gift reached her today."
+msgstr "Món quà gần nhất đã đến tay bé hôm nay."
+
 msgid "Here"
 msgstr "Ở đây"
 
@@ -4216,6 +4228,9 @@ msgstr "Đang dùng"
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
 msgstr "Áo trắng, thêu hoa văn nhiều màu."
+
+msgid "In your backpack, to give her at home in Sanbi."
+msgstr "Trong ba lô, để tặng bé ở nhà tại Sanbi."
 
 msgid "In!"
 msgstr "Vào!"
@@ -5335,6 +5350,9 @@ msgstr "Hôm nay không có Steen. Anh ấy càu nhàu, nhưng chưa có gì x�
 
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "Không viền nhấp nháy hay chớp sáng, và bản đồ thế giới mở mà không phóng to."
+
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr "Không có đồ chơi nào trong ba lô. Tiệm đồ chơi nào cũng bán: chọn Mua và mang theo, rồi tặng bé ở đây."
 
 msgid "No way there from here."
 msgstr "Không có đường từ đây đến đó."
@@ -7034,6 +7052,10 @@ msgid "She hasn't had a gift yet."
 msgstr "Bé chưa nhận được món quà nào."
 
 #, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr "Bé ôm chặt %s. Vui hơn: +%d."
+
+#, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
 msgstr "Bé cần %d Pearls mỗi ngày, và thỉnh thoảng một món quà."
 
@@ -7225,8 +7247,8 @@ msgstr "Tối nay Sinoi sẽ ngủ bên đống lửa của các thương nhân.
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr "Pin của Sinoi cạn dần khi anh câu: pin đầy dùng được %d timehunk. Hết pin thì chuyến câu kết thúc. Ngủ sẽ sạc lại."
 
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
-msgstr "Nhà của Sinoi ở Sanbi. Ngủ ở đây miễn phí để kết thúc ngày và nạp đầy năng lượng."
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
+msgstr "Nhà của Sinoi ở Sanbi: Itanema, đồ chơi bạn mang về tặng bé, và giường của anh, miễn phí, để kết thúc ngày và hồi năng lượng."
 
 msgid "Sinoi's level"
 msgstr "Cấp của Sinoi"
@@ -8407,6 +8429,9 @@ msgstr "Thứ tệ nhất ở Lukewarm Lake, về đêm. Những cú giật đ�
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Ở đây không có chợ. Một Cruro đổi cá lấy cá khác hoặc báu vật, vài lời mời mỗi ngày."
+
+msgid "There's no room in the backpack."
+msgstr "Ba lô không còn chỗ."
 
 msgid "There's no toy store here."
 msgstr "Ở đây không có tiệm đồ chơi."

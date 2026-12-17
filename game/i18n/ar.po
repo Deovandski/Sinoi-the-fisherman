@@ -1383,6 +1383,9 @@ msgstr "شكل الأزرار"
 msgid "Buttons"
 msgstr "الأزرار"
 
+msgid "Buy and carry"
+msgstr "اشترِ واحمل"
+
 msgid "Buy and send home"
 msgstr "اشترِ وأرسل إلى البيت"
 
@@ -3510,6 +3513,12 @@ msgstr "خطّاف مذهّب"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgid "Give"
+msgstr "أعطِ"
+
+msgid "Give a gift"
+msgstr "أعطِ هدية"
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr "أعطِ وايت راوندي سمكة في المهرجان في فريئيش."
@@ -4173,6 +4182,9 @@ msgstr "صنارة سافاير ثقيلة"
 msgid "Her last gift reached her %d days ago."
 msgstr "وصلتها آخر هدية قبل %d أيام."
 
+msgid "Her last gift reached her today."
+msgstr "وصلتها آخر هدية اليوم."
+
 msgid "Here"
 msgstr "هنا"
 
@@ -4426,6 +4438,9 @@ msgstr "مُستخدَم"
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
 msgstr "بالأبيض، مع تطريز ملوّن."
+
+msgid "In your backpack, to give her at home in Sanbi."
+msgstr "في حقيبتك، لتعطيها إياها في البيت في سانبي."
 
 msgid "In!"
 msgstr "دخلت!"
@@ -5555,6 +5570,9 @@ msgstr "لا ستين اليوم. يتذمّر، لكن لا أثر بعد."
 
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "لا حدود تومض ولا ومضات، وتُفتح خريطة العالم دون تكبير."
+
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr "لا ألعاب في حقيبتك. كل متجر ألعاب يبيعها: اختر اشترِ واحمل، وأعطِها إياها هنا."
 
 msgid "No way there from here."
 msgstr "لا طريق إلى هناك من هنا."
@@ -7294,6 +7312,10 @@ msgid "She hasn't had a gift yet."
 msgstr "لم تتلقَّ أي هدية بعد."
 
 #, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr "تعانق %s. أسعد: +%d."
+
+#, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
 msgstr "تحتاج %d بيرل في اليوم، وهدية بين حين وآخر."
 
@@ -7495,8 +7517,8 @@ msgstr "سينام سينوي الليلة عند نار مخيّم التجار
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr "بطارية سينوي تنفد وهو يصطاد: الممتلئة تكفي %d تايم هانك. حين تفرغ تنتهي الرحلة. النوم يشحنها من جديد."
 
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
-msgstr "بيت سينوي في سانبي. النوم هنا مجاني، وينهي اليوم ويملأ طاقتك."
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
+msgstr "بيت سينوي في سانبي: إيتانيما، والألعاب التي تحملها لها، وسريره، مجانًا، لتنهي اليوم وتستعيد طاقتك."
 
 msgid "Sinoi's level"
 msgstr "مستوى سينوي"
@@ -8687,6 +8709,9 @@ msgstr "أسوأ ما في بحيرة لوكوورم، ليلًا. صعقاته�
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "لا سوق هنا. كرورو يبادل السمك بسمك آخر أو بكنوز، بضعة عروض في اليوم."
+
+msgid "There's no room in the backpack."
+msgstr "لا مكان في الحقيبة."
 
 msgid "There's no toy store here."
 msgstr "لا يوجد متجر ألعاب هنا."

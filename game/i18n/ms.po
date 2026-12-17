@@ -1358,6 +1358,9 @@ msgstr "Gaya butang"
 msgid "Buttons"
 msgstr "Butang"
 
+msgid "Buy and carry"
+msgstr "Beli dan bawa"
+
 msgid "Buy and send home"
 msgstr "Beli dan hantar ke rumah"
 
@@ -3335,6 +3338,12 @@ msgstr "Mata kail bersepuh emas"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgid "Give"
+msgstr "Beri"
+
+msgid "Give a gift"
+msgstr "Beri hadiah"
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr "Beri seekor ikan kepada White Roundie semasa pesta di Freeish."
@@ -3963,6 +3972,9 @@ msgstr "Joran berat Sapphire"
 msgid "Her last gift reached her %d days ago."
 msgstr "Hadiah terakhirnya sampai %d hari lalu."
 
+msgid "Her last gift reached her today."
+msgstr "Hadiah terakhirnya sampai kepadanya hari ini."
+
 msgid "Here"
 msgstr "Di sini"
 
@@ -4216,6 +4228,9 @@ msgstr "Sedang digunakan"
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
 msgstr "Berpakaian putih dengan sulaman berwarna."
+
+msgid "In your backpack, to give her at home in Sanbi."
+msgstr "Dalam beg galas, untuk diberikan kepadanya di rumah di Sanbi."
 
 msgid "In!"
 msgstr "Masuk!"
@@ -5335,6 +5350,9 @@ msgstr "Tiada Steen hari ini. Dia merungut, tetapi belum ada kesan."
 
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "Tiada sempadan berkelip atau kilauan, dan peta dunia dibuka tanpa zum."
+
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr "Tiada mainan dalam beg galas. Setiap kedai mainan menjualnya: pilih Beli dan bawa, dan berikan kepadanya di sini."
 
 msgid "No way there from here."
 msgstr "Tiada jalan ke sana dari sini."
@@ -7034,6 +7052,10 @@ msgid "She hasn't had a gift yet."
 msgstr "Dia belum menerima hadiah lagi."
 
 #, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr "Dia memeluk %s itu. Lebih gembira: +%d."
+
+#, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
 msgstr "Dia perlukan %d Pearls sehari, dan hadiah sekali-sekala."
 
@@ -7225,8 +7247,8 @@ msgstr "Sinoi akan tidur di unggun api pedagang malam ini."
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr "Bateri Sinoi berkurang semasa dia memancing: yang penuh tahan %d timehunk. Bila habis, trip tamat. Tidur mengecasnya semula."
 
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
-msgstr "Rumah Sinoi di Sanbi. Tidur di sini secara percuma untuk menamatkan hari dan mengisi tenaga."
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
+msgstr "Rumah Sinoi di Sanbi: Itanema, mainan yang anda bawa untuknya, dan katilnya, percuma, untuk menamatkan hari dan memulihkan tenaga."
 
 msgid "Sinoi's level"
 msgstr "Tahap Sinoi"
@@ -8407,6 +8429,9 @@ msgstr "Benda paling teruk di Lukewarm Lake, waktu malam. Kejutannya lebih laju,
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Tiada pasar di sini. Seekor Cruro menukar ikan dengan ikan lain atau harta, beberapa tawaran sehari."
+
+msgid "There's no room in the backpack."
+msgstr "Tiada ruang dalam beg galas."
 
 msgid "There's no toy store here."
 msgstr "Tiada kedai mainan di sini."

@@ -453,6 +453,17 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				her.set("_note", TranslationServer.translate("Sent by Winga: it reaches her in %d day.").replace("%d", "3"))
 				her.call("_build")
 				await _popup(code, "play_map › Itanema and Forway's toy store", her)
+				# Home in Sanbi (issue #729), carrying two toys, after giving one.
+				var toy_bag := Bags.backpack(save.play)
+				for toy in ["junk_toy_doll_tolerideme", "junk_toy_carved_kasabodi"]:
+					var tp := toy_bag.add_to_hand(toy, 0, {"value": 0})
+					toy_bag.place(tp, toy_bag.first_fit(tp))
+				save.play.backpack = toy_bag.to_dict()
+				var home := HomePanel.open(screen)
+				await _frames()
+				home.set("_note", TranslationServer.translate("She hugs the %s. Happier: +%d.") % [TranslationServer.translate("Tolerideme rag doll"), 35])
+				home.call("_build")
+				await _popup(code, "play_map › Home in Sanbi", home)
 				# The pop-up pointing at her handheld, the first time he's away (issue #849).
 				await _popup(code, "play_map › Itanema on the go", PointerTip.open(screen, screen.get("_itanema"), TranslationServer.translate("Take care of Itanema on the go!")))
 				save.play.itanema = keep_her

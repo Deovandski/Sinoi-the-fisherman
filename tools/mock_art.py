@@ -2384,6 +2384,94 @@ def build_junk():
     save(scaled(sheet, 4), os.path.join(DOCS, "junk.png"))
 
 
+# --- Itanema's toys and Home (issue #729) ------------------------------------------------------
+# Her gifts (game/data/itanema.json) as backpack pieces he can carry home:
+# a carved wooden fish painted like the place's fish, or a rag doll in the
+# place's clothes. Placeholder colours only; the illustrator's come first.
+
+TOY_PAINT = {   # carved fish: the painted stripe, like the fish
+    "carved_sanbi": "blue", "carved_karkoi": "orange", "carved_kasabodi": "teal_dk",
+    "carved_hotasol": "yellow", "carved_zanfuku": "plum_dk", "carved_trutawa": "green",
+    "carved_rakili": "pink",
+}
+TOY_DRESS = {   # rag doll: its clothes, like the place's
+    "doll_sanbi": "blue_dk", "doll_tastyleaf": "wood_dk", "doll_triangle": "red",
+    "doll_freeish": "white", "doll_tolerideme": "purple", "doll_blood": "green_dk",
+    "doll_ganyrami": "tan", "doll_gandew": "gold", "doll_sundeath": "sand",
+    "doll_forway": "pink_hot",
+}
+
+
+def toy_icon(gift):
+    img = new(16, 16)
+    if gift.startswith("carved_"):
+        poly(img, [(2, 8), (6, 4), (11, 5), (11, 11), (6, 12)], "wood")
+        poly(img, [(11, 8), (15, 4), (15, 12)], "wood_dk")          # the tail
+        rect(img, 5, 7, 10, 8, TOY_PAINT.get(gift, "blue"))         # the painted stripe
+        put(img, 4, 7, "ink")                                       # the eye
+    else:
+        disc(img, 8, 4, 2.6, "skin_lt")                             # the head
+        rect(img, 6, 1, 10, 2, "wood_dk")                           # yarn hair
+        put(img, 7, 4, "ink")
+        put(img, 9, 4, "ink")
+        poly(img, [(5, 7), (11, 7), (13, 14), (3, 14)], TOY_DRESS.get(gift, "blue"))   # the dress
+        line(img, 4, 8, 2, 11, "skin_lt")                            # the arms
+        line(img, 12, 8, 14, 11, "skin_lt")
+        put(img, 6, 15, "skin_lt")
+        put(img, 10, 15, "skin_lt")
+    return outline(img, "ink")
+
+
+def itanema_play(frame):
+    """Home (issue #729): Itanema at 3 on the floor of their home in Sanbi,
+    playing with a rag doll that hops up and down between the two frames."""
+    w, h = 96, 72
+    img = new(w, h)
+    planks(img, 0, 0, w - 1, 47, "wood_dk", "ink", 12)              # the wall
+    rect(img, 62, 8, 84, 26, "blue")                                # a window on the sea
+    rect(img, 62, 20, 84, 26, "blue_dk")
+    rect(img, 72, 8, 73, 26, "wood")
+    rect(img, 62, 16, 84, 17, "wood")
+    rect(img, 0, 48, w - 1, h - 1, "wood")                          # the floor
+    for x in range(0, w, 8):
+        line(img, x, 48, x, h - 1, "wood_dk")
+    line(img, 0, 48, w - 1, 48, "ink")
+    ellipse(img, 40, 64, 26, 5, "red_dk")                           # a little rug
+    # Itanema sitting, her arms up to the doll.
+    x, y = 36, 34
+    rect(img, x - 5, y, x + 5, y + 12, "ink")                       # hair
+    ellipse(img, x, y + 6, 4, 4, "skin_lt")
+    rect(img, x - 4, y + 1, x + 4, y + 3, "ink")                    # bangs
+    put(img, x - 2, y + 6, "wood_dk")
+    put(img, x + 2, y + 6, "wood_dk")
+    rect(img, x - 1, y + 8, x + 1, y + 8, "pink")                   # a smile
+    rect(img, x - 6, y + 11, x + 6, y + 24, "blue")                 # her dress
+    rect(img, x - 6, y + 11, x + 6, y + 11, "blue_dk")
+    lift = 3 if frame else 0
+    line(img, x + 5, y + 14, x + 12, y + 10 - lift, "skin_lt")      # her arm up to the doll
+    doll = toy_icon("doll_sanbi")
+    img.alpha_composite(doll, (x + 9, y - 2 - lift))
+    return outline(img, "ink")
+
+
+def build_toys():
+    with open(os.path.join(ROOT, "game", "data", "itanema.json")) as f:
+        gifts = [g["id"] for g in json.load(f)["gifts"]]
+    out = os.path.join(OUT, "junk")
+    icons = []
+    for g in gifts:
+        img = toy_icon(g)
+        icons.append(img)
+        save(img, os.path.join(out, "junk_toy_%s_icon16.png" % g))
+        save(scaled(img, 2), os.path.join(out, "junk_toy_%s_big32.png" % g))
+    sheet = new(18 * len(icons), 18, RGB["navy_dk"])
+    for i, img in enumerate(icons):
+        sheet.alpha_composite(img, (18 * i + 1, 1))
+    save(scaled(sheet, 4), os.path.join(DOCS, "toys.png"))
+    for f in range(2):
+        save(itanema_play(f), os.path.join(OUT, "home", "itanema_play_%d.png" % f))
+
+
 def build_grill():
     save(draw_grill_fish(), os.path.join(OUT, "land", "grill_fish.png"))
 
@@ -4795,6 +4883,7 @@ def main():
     build_land_markers()
     build_grill()
     build_junk()
+    build_toys()
     build_scientist()
     boats = build_boats()
     spots = build_spots()

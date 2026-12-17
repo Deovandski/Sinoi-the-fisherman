@@ -8,8 +8,10 @@
 		"'moods' are the stages by happiness, worst first: a sad one makes his fights harder ('difficulty', added like the Steen's) and tires him faster ('drain', like staying up) (\"Both\", when asked), and shows a warning card.",
 		"'shells' is the handheld's colour for each fight box look (styles.json); a look without one gets its screen's colour, lightened.",
 		"The gifts are the World Lore's toys (HusbandOutWorld P16, Deovandski 2026-12-16: \"Carved fishes from different places. Rag dolls in different clothing.\"): a carved fish of each place's own fish (its Fauna habitat) and a rag doll in each place's clothing (City.md and Kingdoms.md).",
-		"'no_toys' are markets with no toy store: Bahyum is a castle of Walking Skins (Beasts.md), nobody makes toys there."
+		"'no_toys' are markets with no toy store: Bahyum is a castle of Walking Skins (Beasts.md), nobody makes toys there.",
+		"Home in Sanbi (issue #729; Deovandski: \"give a gift to Itanema (which can be something that Sinoi has in the backpack\"): a toy can also be bought to carry, a backpack piece of its own (Junk's \"junk_toy_<gift>\"), and given to her at home. Given in person it adds 'in_person' more happiness than its 'happy' (Deovandski picked \"Toys, plus a bonus\"; the number is Claude's first guess)."
 	],
+	"in_person": 5,
 	"start": 70,
 	"daily_drop": 2,
 	"daily_pearls": 3,

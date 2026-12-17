@@ -1363,6 +1363,9 @@ msgstr "Style des boutons"
 msgid "Buttons"
 msgstr "Boutons"
 
+msgid "Buy and carry"
+msgstr "Acheter et emporter"
+
 msgid "Buy and send home"
 msgstr "Acheter et envoyer à la maison"
 
@@ -3370,6 +3373,12 @@ msgstr "Hameçon doré"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgid "Give"
+msgstr "Offrir"
+
+msgid "Give a gift"
+msgstr "Offrir un cadeau"
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr "Donne un poisson à un White Roundie pendant le festival de Freeish."
@@ -4005,6 +4014,9 @@ msgstr "Canne lourde Sapphire"
 msgid "Her last gift reached her %d days ago."
 msgstr "Son dernier cadeau lui est arrivé il y a %d jours."
 
+msgid "Her last gift reached her today."
+msgstr "Son dernier cadeau lui est arrivé aujourd'hui."
+
 msgid "Here"
 msgstr "Ici"
 
@@ -4258,6 +4270,9 @@ msgstr "Utilisé"
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
 msgstr "En blanc, avec des broderies colorées."
+
+msgid "In your backpack, to give her at home in Sanbi."
+msgstr "Dans ton sac, pour le lui offrir à la maison, à Sanbi."
 
 msgid "In!"
 msgstr "Dedans !"
@@ -5379,6 +5394,9 @@ msgstr "Pas de Steen aujourd'hui. Il ronchonne, mais ça ne fait encore rien."
 
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "Plus de bords qui clignotent ni de flashs, et la carte du monde s’ouvre sans zoom."
+
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr "Aucun jouet dans ton sac. Chaque magasin de jouets en vend : choisis Acheter et emporter, et offre-le-lui ici."
 
 msgid "No way there from here."
 msgstr "Aucun chemin d'ici à là-bas."
@@ -7086,6 +7104,10 @@ msgid "She hasn't had a gift yet."
 msgstr "Elle n'a pas encore eu de cadeau."
 
 #, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr "Elle serre le %s dans ses bras. Plus heureuse : +%d."
+
+#, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
 msgstr "Il lui faut %d Pearls par jour, et un cadeau de temps en temps."
 
@@ -7279,8 +7301,8 @@ msgstr "Sinoi dormira ce soir au feu de camp des marchands."
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr "La batterie de Sinoi se vide pendant qu'il pêche : pleine, elle dure %d timehunks. Vide, la sortie s'arrête. Dormir la recharge."
 
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
-msgstr "La maison de Sinoi à Sanbi. Il y dort gratuitement pour finir la journée et remplir son énergie."
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
+msgstr "La maison de Sinoi à Sanbi : Itanema, les jouets que tu lui apportes et son lit, gratuit, pour finir la journée et refaire le plein d'énergie."
 
 msgid "Sinoi's level"
 msgstr "Niveau de Sinoi"
@@ -8463,6 +8485,9 @@ msgstr "Le pire du Lukewarm Lake, la nuit. Ses décharges arrivent plus vite, et
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Il n'y a pas de marché ici. Un Cruro échange des poissons contre d'autres poissons ou des trésors, quelques offres par jour."
+
+msgid "There's no room in the backpack."
+msgstr "Il n'y a plus de place dans le sac."
 
 msgid "There's no toy store here."
 msgstr "Il n'y a pas de magasin de jouets ici."

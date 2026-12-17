@@ -14,6 +14,7 @@ extends RefCounted
 
 const PATH := "res://data/junk.json"
 const PREFIX := "junk_"
+const TOY_PREFIX := "junk_toy_"   # Itanema's gifts, carried (issue #729)
 
 static var _data := {}
 
@@ -23,7 +24,25 @@ static func config() -> Dictionary:
 		var file := FileAccess.open(PATH, FileAccess.READ)
 		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
 		_data = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+		if _data.has("items"):
+			(_data.items as Array).append_array(_toys())
 	return _data
+
+
+## Itanema's gifts as backpack pieces he can carry home (issue #729): one
+## item each, "junk_toy_<gift>", kind "toy", made from itanema.json (the
+## one source of their names and lines). Never on the line, never sold.
+static func _toys() -> Array:
+	var out := []
+	var f := FileAccess.open("res://data/itanema.json", FileAccess.READ)
+	var d: Variant = JSON.parse_string(f.get_as_text()) if f != null else null
+	if not d is Dictionary:
+		return out
+	for g in (d as Dictionary).get("gifts", []):
+		var doll := str(g.id).begins_with("doll_")
+		out.append({"id": TOY_PREFIX + str(g.id), "kind": "toy", "gift": str(g.id), "name": str(g.name), "lore": str(g.about),
+			"pearls": [0, 0], "market": false, "shape": ["X", "X"] if doll else ["XX"], "weight": 0})
+	return out
 
 
 static func rules() -> Dictionary:

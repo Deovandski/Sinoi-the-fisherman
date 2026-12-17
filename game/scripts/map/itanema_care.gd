@@ -133,6 +133,55 @@ static func send(save: Dictionary, id: String, place: String) -> int:
 	return arrives
 
 
+## Buys gift `id` at `place` to carry home (issue #729): a toy in his
+## backpack, given to her at Home. {"ok", "reason" ("pearls", "room" or "")}.
+static func carry(save: Dictionary, bag: Backpack, id: String) -> Dictionary:
+	var g := gift(id)
+	if g.is_empty():
+		return {"ok": false, "reason": ""}
+	if int(save.get("pearls", 0)) < int(g.get("pearls", 0)):
+		return {"ok": false, "reason": "pearls"}
+	var item := Junk.TOY_PREFIX + id
+	var piece := bag.add_to_hand(item, 0, {"value": 0, "gift": id})
+	var cell := bag.first_fit(piece)
+	if cell.x < 0:
+		bag.remove(piece)
+		return {"ok": false, "reason": "room"}
+	bag.place(piece, cell)
+	save.pearls = int(save.get("pearls", 0)) - int(g.pearls)
+	save.play.backpack = bag.to_dict()
+	return {"ok": true, "reason": ""}
+
+
+## The toys he carries, one entry per gift with how many: [{"gift", "count"}].
+static func carried(bag: Backpack) -> Array:
+	var counts := {}
+	var order := []
+	for p in bag.fish():
+		var item := str(p.item)
+		if item.begins_with(Junk.TOY_PREFIX):
+			var id := item.trim_prefix(Junk.TOY_PREFIX)
+			if not counts.has(id):
+				order.append(id)
+			counts[id] = int(counts.get(id, 0)) + 1
+	return order.map(func(id): return {"gift": id, "count": int(counts[id])})
+
+
+## Gives her a toy he carries, at home (issue #729): its happiness and the
+## in-person bonus, at once. Returns how much happier she is (0: none carried).
+static func give(save: Dictionary, bag: Backpack, id: String) -> int:
+	var pieces := bag.fish().filter(func(p): return str(p.item) == Junk.TOY_PREFIX + id)
+	if pieces.is_empty():
+		return 0
+	bag.remove(pieces[0])
+	save.play.backpack = bag.to_dict()
+	var s := state(save)
+	var before := happy(save)
+	s.happy = clampi(before + int(gift(id).get("happy", 0)) + int(config().get("in_person", 5)), 0, 100)
+	s.last_gift = int(save.get("play", {}).get("day", 1))
+	return happy(save) - before
+
+
 ## Gifts whose day has come reach her.
 static func _deliver(save: Dictionary, today: int) -> void:
 	var s := state(save)
@@ -169,7 +218,9 @@ static func about(save: Dictionary) -> String:
 	if owed(save) > 0:
 		lines.append(TranslationServer.translate("Owed for her keep: %d pearls, paid first in the morning.") % owed(save))
 	var since := days_since_gift(save)
-	if int(state(save).get("last_gift", 0)) > 0:
+	if int(state(save).get("last_gift", 0)) > 0 and since <= 0:
+		lines.append(TranslationServer.translate("Her last gift reached her today."))   # a toy given at home (#729)
+	elif int(state(save).get("last_gift", 0)) > 0:
 		lines.append(TranslationServer.translate("Her last gift reached her %d days ago.") % since)
 	else:
 		lines.append(TranslationServer.translate("She hasn't had a gift yet."))
