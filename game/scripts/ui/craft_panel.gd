@@ -147,8 +147,7 @@ func _card(r: Dictionary, known: bool) -> PanelContainer:
 	var takes := []
 	var from: Dictionary = r.get("from", {})
 	for id in from:
-		var name := tr(str(Junk.entry(str(id)).get("name", id)))
-		takes.append(tr("%d %s (%d held)") % [int(from[id]), name, Crafting.held(_bag, str(id))])
+		takes.append(tr("%d %s (%d held)") % [int(from[id]), material_name(r, str(id)), Crafting.held_for(_bag, r, str(id))])
 	col.add_child(UiParts.paragraph(tr("Takes: %s") % ", ".join(takes), 7, Color("c0cbdc")))
 	col.add_child(UiParts.paragraph(tr(str(r.get("what", ""))), 7, Color("9fc3d6")))
 	var game: Dictionary = Crafting.game(str(r.game))
@@ -267,6 +266,18 @@ static func clean_words(fish_data: Dictionary, made: Dictionary) -> String:
 	return words
 
 
+## A material's name, with what can stand in for it ("Empty Nari Gel Vial
+## or Cocona Shell", issue #750).
+static func material_name(r: Dictionary, id: String) -> String:
+	var names := []
+	for o in Crafting.options(r, id):
+		names.append(TranslationServer.translate(str(Junk.entry(o).get("name", o))))
+	var out: String = names[0]
+	for i in range(1, names.size()):
+		out = TranslationServer.translate("%s or %s") % [out, names[i]]
+	return out
+
+
 ## Why `r` can't be made now, in a few words ("" when it can): he has never
 ## held what it takes, he's missing some of it, or he has no energy left.
 static func why_not(save: Dictionary, bag: Backpack, r: Dictionary, known: bool) -> String:
@@ -274,14 +285,14 @@ static func why_not(save: Dictionary, bag: Backpack, r: Dictionary, known: bool)
 	if not known:
 		var unseen := []
 		for id in from:
-			if not Crafting.seen(save).has(str(id)):
-				unseen.append(TranslationServer.translate(str(Junk.entry(str(id)).get("name", id))))
+			if not Crafting.options(r, str(id)).any(func(o): return Crafting.seen(save).has(o)):
+				unseen.append(material_name(r, str(id)))
 		return TranslationServer.translate("Not known yet: Sinoi has never held %s.") % ", ".join(unseen)
 	var missing := []
 	for id in from:
-		var short := int(from[id]) - Crafting.held(bag, str(id))
+		var short := int(from[id]) - Crafting.held_for(bag, r, str(id))
 		if short > 0:
-			missing.append("%d %s" % [short, TranslationServer.translate(str(Junk.entry(str(id)).get("name", id)))])
+			missing.append("%d %s" % [short, material_name(r, str(id))])
 	if not missing.is_empty():
 		return TranslationServer.translate("Missing: %s.") % ", ".join(missing)
 	if int(save.get("play", {}).get("energy", 0)) < Crafting.bars():

@@ -13,6 +13,8 @@
 		"'quality': the share of the craft game's clock left when the meter fills, for each quality from Prime down (rewards.quality_names); anything slower is Normal. A made item's worth is its 'pearls' range, from the bottom at Normal to the top at Prime.",
 		"'games' are the craft games, a third family next to fish games and land games: like a land game, each runs on a fish game's code, its 'engine', with its own name, hint and tuning, so tuning one never changes a fish fight. Ready games stay locked: none of these runs on one.",
 		"'clean' (issue #745; Deovandski, 2026-12-13: \"I agree with all of it.\"): Clean the Catch, on the bench next to the recipes, takes one fish with 'parts' (fish.json) and gives 'meal' plus its parts: 'parts' is how many, [least, most] by the fish's quality, Normal to Prime. The pieces are worth 'factor' times the whole fish's worth between them (so it's a choice, not a must): Fish Meal its 'pearls' roll, the parts the rest, split by their 'pearls'. A 'pouch' slot (Tainhamu) is one of 'pouch' by weight instead (Fauna › Tainhamu: lost rings, Pearls and somebody's false teeth), worth its own roll. Rolled the same in every game: by the day, the place, the fish, its size and quality. A failed cleaning loses the fish, like any craft.",
+		"Fishing gear recipes (issue #750; Deovandski, 2026-12-13: \"I agree with all of it.\"; Q5: crafted buffs stay smaller than gear): Cut Bait from Sabala Bait; the Luchuka Tooth Hook ('hook': the next 'fights' fights start 'head_start' further along, 'prime' when it's Prime, below the cheapest reel's); the Nutaranha Line (the first fish that gets away on a trip is fought again, once); the Hotasol Lantern ('lantern': at night a bite's wait is 'wait' of the usual for the rest of the trip, not on top of a Night-Sight Gel); the Fost Lamp ('lamp': never used up; for 'days' after it's made, while he carries it, an 'events' encounter on a road in 'regions' (by salt water: the issue's beasts and the Crocus of the Sanbi swamps) is skipped 'share' of the time). Names and lines from the World Lore's Crafted from Junk and Household › Fost Lamp (Q&A P15).",
+		"'alt' (issue #750): a material that something else can stand in for (a Cocona shell for the vial, Nykuma mane for the Greenbread core).",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {
@@ -25,6 +27,9 @@
 			"bites": 3,
 			"wait": 0.5
 		},
+		"hook": {"fights": 3, "head_start": 0.02, "prime": 0.025},
+		"lantern": {"wait": 0.8},
+		"lamp": {"days": 30, "share": 0.5, "regions": ["Sanbi Coast & Swamps", "Sea & Islands"], "events": ["wozen_pack", "blue_wozens", "bagarisa_herd", "walking_skin", "crocus"]},
 		"clean": {
 			"game": "clean_the_catch",
 			"factor": 1.1,
@@ -65,6 +70,48 @@
 			"makes": "junk_pearl_ring",
 			"game": "set_the_pearl",
 			"what": "The pearl set in the ring. Sells like a pearl ring, for more than the two apart."
+		},
+		{
+			"id": "cut_bait_sabala",
+			"name": "Cut Bait",
+			"from": {"junk_sabala_bait": 1},
+			"makes": "junk_cut_bait",
+			"game": "cut_the_bait",
+			"what": "Sabala bait cut into strips for the hook. Fish bite sooner on it for the next few casts."
+		},
+		{
+			"id": "luchuka_tooth_hook",
+			"name": "Luchuka Tooth Hook",
+			"from": {"junk_luchuka_teeth": 2, "junk_braided_rope": 1},
+			"makes": "junk_luchuka_tooth_hook",
+			"game": "tie_the_hook",
+			"what": "Luchuka teeth tied to braided rope: a sharper hook. On a trip, the next 3 fights start a little further along."
+		},
+		{
+			"id": "nutaranha_line",
+			"name": "Nutaranha Line",
+			"from": {"junk_nutaranha_slime": 2},
+			"makes": "junk_nutaranha_line",
+			"game": "draw_the_line",
+			"what": "Nutaranha slime drawn into the strongest thread. The first fish that gets away on a trip gets a second try."
+		},
+		{
+			"id": "hotasol_lantern",
+			"name": "Hotasol Lantern",
+			"from": {"junk_hotasol_glow": 1, "junk_empty_nari_gel_vial": 1},
+			"alt": {"junk_empty_nari_gel_vial": ["junk_cocona_shell"]},
+			"makes": "junk_hotasol_lantern",
+			"game": "fill_the_lantern",
+			"what": "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
+		},
+		{
+			"id": "fost_lamp",
+			"name": "Fost Lamp",
+			"from": {"junk_loose_fost_stone": 1, "junk_river_glass": 1, "junk_greenbread_core": 1},
+			"alt": {"junk_greenbread_core": ["junk_nykuma_mane"]},
+			"makes": "junk_fost_lamp",
+			"game": "set_the_stone",
+			"what": "A fost stone set in glass and wood. Carried, it keeps beasts away from his camp by salt water for a month."
 		}
 	],
 	"games": [
@@ -102,6 +149,34 @@
 			"hint": "The pearl sways over the ring below. Tap to set it when it's over the ring's middle.",
 			"engine": "harpoon_swing",
 			"tuning": {"sway": [1.2, 2.0]}
+		},
+		{
+			"id": "tie_the_hook",
+			"name": "Tie the Hook",
+			"hint": "Trace the knot from the green dot to the end without slipping off.",
+			"engine": "knot_tying",
+			"tuning": {"turns": [2, 2.5], "tolerance": [10, 8]}
+		},
+		{
+			"id": "draw_the_line",
+			"name": "Draw the Line",
+			"hint": "Move your finger up and down in a steady rhythm to draw the slime out. When the tip flashes, flick up.",
+			"engine": "ice_jig",
+			"tuning": {"patience": [8.0, 6.0]}
+		},
+		{
+			"id": "fill_the_lantern",
+			"name": "Fill the Lantern",
+			"hint": "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red.",
+			"engine": "coral_spiral",
+			"tuning": {"gap": [40, 28]}
+		},
+		{
+			"id": "set_the_stone",
+			"name": "Set the Stone",
+			"hint": "Thumbs: keep one on each square while the stone and the glass drift.",
+			"engine": "twin_drift",
+			"tuning": {"speed": [0.6, 1.0]}
 		}
 	]
 }

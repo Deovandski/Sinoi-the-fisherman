@@ -167,7 +167,7 @@ static func _region(a: String, b: String) -> String:
 ## {"kind": "encounter", "id"}, {"kind": "omen", "id"} or, word of a legend
 ## (#828, the road half of #728), {"kind": "legend", "fish", "place"}.
 ## `cut` comes off the encounter chance (an Egua, a wagon: issue #279).
-static func roll(day: int, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
+static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false) -> Dictionary:
 	var leg := leg_at(trip, i)
 	if leg.is_empty():
 		return {}
@@ -182,11 +182,16 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
 		for e in pool:
 			total += weight(e, season)
 		var pick := rng.randf() * total
+		var met: Dictionary = pool[pool.size() - 1]
 		for e in pool:
 			pick -= weight(e, season)
 			if pick <= 0.0:
-				return {"kind": "encounter", "id": str(e.id)}
-		return {"kind": "encounter", "id": str(pool[pool.size() - 1].id)}
+				met = e
+				break
+		# A lit Fost Lamp (issue #750): beasts keep away from a camp by salt water.
+		if lamp and lamp_keeps_off(str(met.id), str(leg.region)) and rng.randf() < float(Crafting.rules().get("lamp", {}).get("share", 0.5)):
+			return {}
+		return {"kind": "encounter", "id": str(met.id)}
 	var omens: Array = config().get("omens", [])
 	var omen := float(config().get("chances", {}).get("omen", 0.07))
 	if r < chance + omen and not omens.is_empty():
@@ -203,6 +208,12 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
 		if not found.is_empty():
 			return found
 	return {}
+
+
+## Whether a Fost Lamp keeps this encounter away on a road in `region`.
+static func lamp_keeps_off(id: String, region: String) -> bool:
+	var lr: Dictionary = Crafting.rules().get("lamp", {})
+	return (lr.get("events", []) as Array).has(id) and (lr.get("regions", []) as Array).has(region)
 
 
 ## What Sinoi can pick by the roadside in `region` (road_events.json
@@ -283,10 +294,10 @@ static func legend_boost() -> float:
 
 ## Every circle that holds something on a trip set out on `start_day` (circle
 ## i is reached on day start_day + i): [{"i", "kind", "id"}].
-static func plan(start_day: int, trip: Dictionary, cut := 0.0) -> Array:
+static func plan(start_day: int, trip: Dictionary, cut := 0.0, lamp := false) -> Array:
 	var out := []
 	for i in int(trip.get("circles", 0)):
-		var r := roll(start_day + i, trip, i, cut)
+		var r := roll(start_day + i, trip, i, cut, lamp)
 		if not r.is_empty():
 			r["i"] = i
 			out.append(r)
@@ -294,8 +305,8 @@ static func plan(start_day: int, trip: Dictionary, cut := 0.0) -> Array:
 
 
 ## The encounters only.
-static func encounters(start_day: int, trip: Dictionary, cut := 0.0) -> Array:
-	return plan(start_day, trip, cut).filter(func(r): return r.kind == "encounter")
+static func encounters(start_day: int, trip: Dictionary, cut := 0.0, lamp := false) -> Array:
+	return plan(start_day, trip, cut, lamp).filter(func(r): return r.kind == "encounter")
 
 
 # --- Effects ---------------------------------------------------------------------------------

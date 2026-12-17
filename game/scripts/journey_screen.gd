@@ -320,7 +320,7 @@ func _reach_stop() -> void:
 	# with every travel circle"); the night's bed gives it back.
 	TimeKeeper.spend(_save, Travel.energy_per_circle() * Awake.drain(_save) * ItanemaCare.drain(_save))   # faster when he's tired (#814)
 	_energy.show_for(_save)
-	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()))
+	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()), Crafting.has_lamp(_save))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
 		_busy = true

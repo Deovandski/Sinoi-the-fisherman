@@ -2300,6 +2300,30 @@ def junk_icon(name):
         line(img, 13, 2, 13, 13, "grey")       # the hook
         put(img, 12, 13, "grey")
         put(img, 11, 12, "grey")
+    elif name == "luchuka_tooth_hook":         # crafted (issue #750): a tooth hook on braided rope
+        for i in range(6):
+            put(img, 3 + i, 3 + i, "pine" if i % 2 else "green_dk")
+        poly(img, [(9, 9), (12, 9), (11, 14)], "white")
+        line(img, 11, 14, 13, 12, "white")
+    elif name == "nutaranha_line":             # crafted: a spool of pale thread
+        rect(img, 4, 3, 12, 4, "wood")
+        rect(img, 4, 12, 12, 13, "wood")
+        rect(img, 5, 5, 11, 11, "grey_lt")
+        for y in (6, 8, 10):
+            line(img, 5, y, 11, y, "cyan")
+        line(img, 12, 8, 15, 6, "grey_lt")
+    elif name == "hotasol_lantern":            # crafted: a vial lit yellow
+        rect(img, 5, 4, 11, 14, "grey_lt")
+        rect(img, 6, 6, 10, 13, "yellow")
+        disc(img, 8, 9, 1.5, "white")
+        rect(img, 5, 2, 11, 3, "wood")
+        line(img, 8, 0, 8, 2, "wood_dk")
+    elif name == "fost_lamp":                  # crafted: a fost stone in glass and wood
+        rect(img, 3, 2, 13, 3, "wood_dk")
+        rect(img, 3, 13, 13, 14, "wood_dk")
+        rect(img, 4, 4, 12, 12, "grey_lt")
+        disc(img, 8, 8, 3, "white")
+        disc(img, 8, 8, 1.8, "cyan")
     elif name == "rakuja_gel":             # crafted (issue #508): a jar of green gel
         rect(img, 4, 5, 12, 14, "grey_lt")
         rect(img, 5, 7, 11, 13, "green")

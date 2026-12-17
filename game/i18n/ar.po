@@ -160,6 +160,10 @@ msgstr "كعكة كثيفة بحجم القبضة، صُنعت بعد أن فق�
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "ريشة من وينغا هاش غريقة، علقت بالخيط. أي سفارة تقبلها دليلًا لمكافأة هاش."
 
+#. data/junk.json: junk_fost_lamp.lore (a line about it)
+msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
+msgstr "حجر فوست بحجم قبضة اليد في زجاج وخشب. يتوهج في الماء المالح، وتبتعد عنه الوحوش."
+
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
 msgstr "عوّامة بنافذة مضاءة تتوهج في الليل."
@@ -178,6 +182,10 @@ msgstr "دورية من فورواي"
 #. data/junk.json: junk_loose_fost_stone.lore (a line about it)
 msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
 msgstr "حجر فوست من قاع النهر بين ووترفول وسانبي. يتوهج قرب الماء المالح."
+
+#. data/crafting.json: fost_lamp.what (what it does)
+msgid "A fost stone set in glass and wood. Carried, it keeps beasts away from his camp by salt water for a month."
+msgstr "حجر فوست مثبّت في زجاج وخشب. إن حمله، أبعد الوحوش عن مخيمه قرب الماء المالح شهرًا كاملًا."
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
@@ -2054,6 +2062,7 @@ msgstr "قطّع سمكة إلى مسحوق السمك وأجزائها، وقي
 
 #. data/junk.json: junk_cut_bait.name (junk or treasure from the World Lore)
 #. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+#. data/crafting.json: cut_bait_sabala.name (a recipe: something Sinoi makes out of junk)
 msgid "Cut Bait"
 msgstr "طُعم مقطّع"
 
@@ -2663,11 +2672,19 @@ msgstr "اسحب إحدى سمكات سينوي إلى المربع الأحمر
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "اسحب جانبيًا لتدوير حلقات المرجان حتى يسقط الطُّعم من كل فجوة. ابتعد عن المرجان الأحمر. ثلاث فجوات متتالية فيخترق الحلقة التالية."
 
+#. data/crafting.json: fill_the_lantern.hint (how to play it)
+msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
+msgstr "اسحب جانبيًا لتدير الحلقات فيسقط الوهج من كل فجوة. ابتعد عن الأحمر."
+
 msgid "Drag something here to learn about it"
 msgstr "اسحب شيئًا إلى هنا لتعرف عنه"
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "اسحب السمكة إلى الحقيبة، أو أعدها إلى الماء."
+
+#. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
+msgid "Draw the Line"
+msgstr "سحب الخيط"
 
 #, c-format
 msgid "%drd"
@@ -3089,6 +3106,10 @@ msgstr "فيهي"
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
 msgstr "فيهي مشوي، منقوع في عصير راكوجا ساعتين، ثم مطبوخ يخنة."
 
+#. data/crafting.json: fill_the_lantern.name (a craft game: how Sinoi makes something)
+msgid "Fill the Lantern"
+msgstr "ملء الفانوس"
+
 msgid "Fills his energy."
 msgstr "تملأ طاقته."
 
@@ -3408,6 +3429,11 @@ msgstr "فورواي’…حَرَس’كتير’أوي’"
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fost Eye Inn"
 msgstr "نُزُل فوست آي"
+
+#. data/junk.json: junk_fost_lamp.name (junk or treasure from the World Lore)
+#. data/crafting.json: fost_lamp.name (a recipe: something Sinoi makes out of junk)
+msgid "Fost Lamp"
+msgstr "مصباح فوست"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -4517,6 +4543,19 @@ msgstr "هوتاسول"
 msgid "Hotasol Glow"
 msgstr "وهج هوتاسول"
 
+#. data/crafting.json: hotasol_lantern.what (what it does)
+msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
+msgstr "وهج هوتاسول مختوم في قارورة أو قشرة كوكونا. عند الصيد ليلًا، تعضّ الأسماك أبكر قليلًا بقية الرحلة."
+
+#. data/junk.json: junk_hotasol_lantern.lore (a line about it)
+msgid "Hotasol glow sealed in a vial or a Cocona shell. It glows without oil or flame: light for fishing at night."
+msgstr "وهج هوتاسول مختوم في قارورة أو قشرة كوكونا. يضيء بلا زيت ولا لهب: ضوء لصيد الليل."
+
+#. data/junk.json: junk_hotasol_lantern.name (junk or treasure from the World Lore)
+#. data/crafting.json: hotasol_lantern.name (a recipe: something Sinoi makes out of junk)
+msgid "Hotasol Lantern"
+msgstr "فانوس هوتاسول"
+
 msgid "How he travels"
 msgstr "كيف يسافر"
 
@@ -5121,6 +5160,9 @@ msgstr "حارس الخيط"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "نُسخ الرابط. الصقه في رسالة أو منشور."
 
+msgid "Lit for the night: night bites come a little sooner this trip."
+msgstr "أُشعل لليل: تعضّ أسماك الليل أبكر قليلًا في هذه الرحلة."
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "تم التحميل: %s. اضغط رجوع، ثم العب."
@@ -5215,6 +5257,19 @@ msgstr "لوتشوكا"
 #. data/junk.json: junk_luchuka_teeth.name (junk or treasure from the World Lore)
 msgid "Luchuka Teeth"
 msgstr "أسنان لوتشوكا"
+
+#. data/junk.json: junk_luchuka_tooth_hook.lore (a line about it)
+msgid "Luchuka teeth tied to a braided rope into a sharper fish hook."
+msgstr "أسنان لوتشوكا مربوطة بحبل مجدول لتصير صنارة أحدّ."
+
+#. data/crafting.json: luchuka_tooth_hook.what (what it does)
+msgid "Luchuka teeth tied to braided rope: a sharper hook. On a trip, the next 3 fights start a little further along."
+msgstr "أسنان لوتشوكا على حبل مجدول: صنارة أحدّ. في الرحلة، تبدأ المعارك الثلاث التالية متقدمة قليلًا."
+
+#. data/junk.json: junk_luchuka_tooth_hook.name (junk or treasure from the World Lore)
+#. data/crafting.json: luchuka_tooth_hook.name (a recipe: something Sinoi makes out of junk)
+msgid "Luchuka Tooth Hook"
+msgstr "صنارة سن لوتشوكا"
 
 #. data/achievements.json: lucky_line.name
 msgid "Lucky Line"
@@ -5553,6 +5608,10 @@ msgstr "انقل إلى الجهة الأخرى"
 
 msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
 msgstr "انقل السمك إلى أعلى، إلى صندوق المشتري، لتبيعه. تبيّن الشارات أسعار اليوم هنا. السمك الذي يبقى في حقيبتك تحتفظ به."
+
+#. data/crafting.json: draw_the_line.hint (how to play it)
+msgid "Move your finger up and down in a steady rhythm to draw the slime out. When the tip flashes, flick up."
+msgstr "حرّك إصبعك صعودًا ونزولًا بإيقاع ثابت لتسحب المخاط. حين يومض الطرف، انقر للأعلى."
 
 #. data/fight_modes.json: ice_jig.hint
 msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
@@ -5951,9 +6010,22 @@ msgstr "\nختام قوي! أسبقية +%d%%"
 msgid "Nutaranha"
 msgstr "نوتارانيا"
 
+#. data/junk.json: junk_nutaranha_line.name (junk or treasure from the World Lore)
+#. data/crafting.json: nutaranha_line.name (a recipe: something Sinoi makes out of junk)
+msgid "Nutaranha Line"
+msgstr "خيط نوتارانيا"
+
 #. data/junk.json: junk_nutaranha_slime.name (junk or treasure from the World Lore)
 msgid "Nutaranha Slime"
 msgstr "مخاط نوتارانيا"
+
+#. data/crafting.json: nutaranha_line.what (what it does)
+msgid "Nutaranha slime drawn into the strongest thread. The first fish that gets away on a trip gets a second try."
+msgstr "مخاط نوتارانيا مسحوب إلى أقوى خيط. أول سمكة تفلت في الرحلة تُمنح محاولة ثانية."
+
+#. data/junk.json: junk_nutaranha_line.lore (a line about it)
+msgid "Nutaranha slime drawn out and dried into the strongest thread: a fishing line that rarely snaps."
+msgstr "مخاط نوتارانيا مسحوب ومجفّف إلى أقوى خيط: خيط صيد نادرًا ما ينقطع."
 
 #. data/fish.json: nykuma.name
 msgid "Nykuma"
@@ -6098,6 +6170,9 @@ msgstr[5] "على المنضدة: %d حزمة. انقر لاستعادتها."
 
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "على الصنارة: العضّات الـ 3 التالية تأتي أسرع."
+
+msgid "On the line: the next 3 fights start a little further along."
+msgstr "على الصنارة: تبدأ المعارك الثلاث التالية متقدمة قليلًا."
 
 msgid "On the reel: snow won't make fights harder this trip."
 msgstr "على البكرة: الثلج لن يجعل المعارك أصعب في هذه الرحلة."
@@ -7082,6 +7157,10 @@ msgid "%s only"
 msgstr "%s فقط"
 
 #, c-format
+msgid "%s or %s"
+msgstr "%s أو %s"
+
+#, c-format
 msgid "%s said no."
 msgstr "%s قال لا."
 
@@ -7168,6 +7247,10 @@ msgstr "سابالا"
 #. data/junk.json: junk_sabala_bait.name (junk or treasure from the World Lore)
 msgid "Sabala Bait"
 msgstr "طُعم سابالا"
+
+#. data/crafting.json: cut_bait_sabala.what (what it does)
+msgid "Sabala bait cut into strips for the hook. Fish bite sooner on it for the next few casts."
+msgstr "طُعم سابالا مقطّع شرائح للصنارة. تعضّ الأسماك أبكر في الرميات القليلة التالية."
 
 #. data/itanema.json: moods.sad
 msgid "Sad"
@@ -7532,6 +7615,10 @@ msgstr "أبحِر: %s"
 #. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
 msgid "Set the Pearl"
 msgstr "رصّع اللؤلؤة"
+
+#. data/crafting.json: set_the_stone.name (a craft game: how Sinoi makes something)
+msgid "Set the Stone"
+msgstr "تثبيت الحجر"
 
 msgid "Settings"
 msgstr "الإعدادات"
@@ -8843,6 +8930,9 @@ msgstr "ذا ماونتن غريتينغ"
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "القلب التالي بدأ للتو. بِع السمك هنا لتملأه."
 
+msgid "The Nutaranha Line holds! Once more!"
+msgstr "خيط نوتارانيا صامد! مرة أخرى!"
+
 #. data/water_map.json: S9.where
 msgid "The ocean to the right of Hifuna."
 msgstr "المحيط على يمين هيفونا."
@@ -9108,9 +9198,17 @@ msgstr "أعدها كلها إلى الماء"
 msgid "Thumbs"
 msgstr "الإبهامان"
 
+#. data/crafting.json: set_the_stone.hint (how to play it)
+msgid "Thumbs: keep one on each square while the stone and the glass drift."
+msgstr "الإبهامان: أبقِ واحدًا على كل مربع بينما ينجرف الحجر والزجاج."
+
 #. data/fight_modes.json: twin_drift.hint
 msgid "Thumbs: keep one on each square. They drift at different speeds."
 msgstr "الإبهامان: أبقِ واحدًا على كل مربع. يتحركان بسرعتين مختلفتين."
+
+#. data/crafting.json: tie_the_hook.name (a craft game: how Sinoi makes something)
+msgid "Tie the Hook"
+msgstr "ربط الصنارة"
 
 msgid "Tied!"
 msgstr "رُبطت!"
@@ -9272,6 +9370,10 @@ msgstr "متجر ألعاب"
 
 msgid "Trace the knot"
 msgstr "تتبّع العقدة"
+
+#. data/crafting.json: tie_the_hook.hint (how to play it)
+msgid "Trace the knot from the green dot to the end without slipping off."
+msgstr "تتبّع العقدة من النقطة الخضراء حتى النهاية دون أن تنزلق."
 
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."

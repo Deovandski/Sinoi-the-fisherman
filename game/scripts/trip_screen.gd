@@ -506,7 +506,7 @@ func _collapse() -> void:
 func _tired_out() -> void:
 	_scene.say("tired", true)
 	if _fight != null:
-		_escaped(tr("Too tired! It slipped off"))
+		_escaped(tr("Too tired! It slipped off"), false)
 	else:
 		_wait_left = -1.0
 		_slip_left = -1.0
@@ -642,6 +642,10 @@ func _next_fish() -> void:
 				_toast(tr("Cut Bait"), tr("On the hook: the next 3 bites come sooner."))
 			"junk_night_sight_gel":
 				_toast(tr("Night-Sight Gel"), tr("A dab under his eyes: night bites come a little sooner this trip."))
+			"junk_hotasol_lantern":   # issue #750
+				_toast(tr("Hotasol Lantern"), tr("Lit for the night: night bites come a little sooner this trip."))
+			"junk_luchuka_tooth_hook":
+				_toast(tr("Luchuka Tooth Hook"), tr("On the line: the next 3 fights start a little further along."))
 			_:
 				_toast(tr("Rakuja Gel"), tr("On the reel: snow won't make fights harder this trip."))
 	var wait := TimeKeeper.bite_wait()
@@ -771,6 +775,10 @@ func _bite(hooked := false, quick := false) -> void:
 	if float(fx.head_start) > 0.0:
 		_fight.start = minf(_fight.start + float(fx.head_start), 0.9)
 		_fight.restart()
+	# A Luchuka Tooth Hook on the line (a craft, issue #750): a small head start.
+	if not bool(fish.get("junk", false)) and Crafting.hook_left(_save) > 0:
+		_fight.start = minf(_fight.start + Crafting.use_hook(_save), 0.9)
+		_fight.restart()
 	if quick and not bool(fish.get("junk", false)):
 		# A Quick hook (issue #674; Deovandski: "Yes!"): a head start.
 		_fight.start = minf(_fight.start + float(TimeKeeper.rules().get("bite_watch", {}).get("quick_head_start", 0.05)), 0.9)
@@ -856,7 +864,23 @@ func _snap(fish: Dictionary) -> void:
 
 
 ## The fish is gone (an empty meter, or the section's time ran out).
-func _escaped(banner: String) -> void:
+func _escaped(banner: String, second_try := true) -> void:
+	# A Nutaranha Line (a craft, issue #750): the first fish that gets away
+	# on a trip gets a second try, once.
+	if second_try and _fight != null and not bool(_fight.fish.get("junk", false)) and Crafting.use_line(_save, _bag):
+		_store_bag()
+		_fight.restart()
+		_stage.show_banner(tr("The Nutaranha Line holds! Once more!"))
+		Sound.play("pack")
+		var left := int(_save.play.energy)
+		_stage.play(_fight.make_mode(_stage.pad_side()), {
+			"title": tr("Nutaranha Line"),
+			"body": tr(FightCatalog.entry(_fight.section_mode_id()).get("hint", "")),
+			"footer": tr_n("%d energy bar left", "%d energy bars left", left) % left,
+		})
+		SaveManager.save_local()
+		_refresh_meter()
+		return
 	_streak = 0
 	_stage.show_banner(banner)
 	Sound.play("escape")

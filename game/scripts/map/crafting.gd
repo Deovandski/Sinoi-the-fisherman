@@ -79,7 +79,8 @@ static func notice(save: Dictionary, bag: Backpack) -> bool:
 	var wanted := {}
 	for r in recipes():
 		for id in (r.get("from", {}) as Dictionary):
-			wanted[str(id)] = true
+			for o in options(r, str(id)):
+				wanted[o] = true
 	for p in bag.fish():
 		var id := str(p.item)
 		if wanted.has(id) and not list.has(id):
@@ -92,9 +93,26 @@ static func known(save: Dictionary) -> Array:
 	var list := seen(save)
 	return recipes().filter(func(r):
 		for id in (r.get("from", {}) as Dictionary):
-			if not list.has(str(id)):
+			if not options(r, str(id)).any(func(o): return list.has(o)):
 				return false
 		return true)
+
+
+## A material and what can stand in for it ("alt", issue #750: a Cocona
+## shell for the vial), the material first.
+static func options(r: Dictionary, id: String) -> Array:
+	var out := [id]
+	for o in (r.get("alt", {}) as Dictionary).get(id, []):
+		out.append(str(o))
+	return out
+
+
+## How many of a recipe's material (or what stands in for it) he holds.
+static func held_for(bag: Backpack, r: Dictionary, id: String) -> int:
+	var n := 0
+	for o in options(r, id):
+		n += held(bag, o)
+	return n
 
 
 ## How many of `item` the backpack holds.
@@ -106,7 +124,7 @@ static func held(bag: Backpack, item: String) -> int:
 static func has_materials(bag: Backpack, r: Dictionary) -> bool:
 	var from: Dictionary = r.get("from", {})
 	for id in from:
-		if held(bag, str(id)) < int(from[id]):
+		if held_for(bag, r, str(id)) < int(from[id]):
 			return false
 	return not from.is_empty()
 
@@ -127,8 +145,12 @@ static func start(save: Dictionary, bag: Backpack, r: Dictionary) -> Dictionary:
 		return {}
 	var from: Dictionary = r.get("from", {})
 	for id in from:
-		var pieces := bag.fish().filter(func(p): return str(p.item) == str(id))
-		pieces.sort_custom(func(a, b): return int(a.get("data", {}).get("value", 0)) < int(b.get("data", {}).get("value", 0)))
+		# The material itself first, then what stands in for it; the least worth first.
+		var pieces := []
+		for o in options(r, str(id)):
+			var some := bag.fish().filter(func(p): return str(p.item) == o)
+			some.sort_custom(func(a, b): return int(a.get("data", {}).get("value", 0)) < int(b.get("data", {}).get("value", 0)))
+			pieces.append_array(some)
 		for i in int(from[id]):
 			bag.remove(pieces[i])
 	save.play.backpack = bag.to_dict()
@@ -178,6 +200,8 @@ static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, sh
 		var data := Junk.catch_data(Junk.entry(item), value, str(save.get("location", "")))
 		data["quality"] = q
 		data["crafted"] = true
+		if str(Junk.entry(item).get("use", "")) == "lamp":   # a Fost Lamp lights for a month (issue #750)
+			data["until"] = int(save.get("play", {}).get("day", 1)) + int(rules().get("lamp", {}).get("days", 30))
 		var piece := bag.add_to_hand(item, 0, data)
 		var cell := bag.first_fit(piece)
 		if cell.x >= 0:
@@ -357,11 +381,66 @@ static func has_night_gel(save: Dictionary) -> bool:
 	return bool(effects(save).get("night", false))
 
 
-## A night cast's wait, as a share of the usual (1.0 by day or without the gel).
+## A night cast's wait, as a share of the usual (1.0 by day or with nothing
+## on). The Night-Sight Gel and a Hotasol Lantern (issue #750) don't add up:
+## the better one counts.
 static func night_wait(save: Dictionary, night: bool) -> float:
-	if not night or not has_night_gel(save):
+	if not night:
 		return 1.0
-	return clampf(float(rules().get("night", {}).get("wait", 0.8)), 0.05, 1.0)
+	var share := 1.0
+	if has_night_gel(save):
+		share = minf(share, clampf(float(rules().get("night", {}).get("wait", 0.8)), 0.05, 1.0))
+	if has_lantern(save):
+		share = minf(share, clampf(float(rules().get("lantern", {}).get("wait", 0.8)), 0.05, 1.0))
+	return share
+
+
+## A Hotasol Lantern lit for this trip (issue #750).
+static func has_lantern(save: Dictionary) -> bool:
+	return bool(effects(save).get("lantern", false))
+
+
+## A Luchuka Tooth Hook on the line: how many fights still get its head start.
+static func hook_left(save: Dictionary) -> int:
+	return int(effects(save).get("hook", 0))
+
+
+## A fight's head start from the hook (0.0 without), and one fight used.
+static func use_hook(save: Dictionary) -> float:
+	var left := hook_left(save)
+	if left <= 0:
+		return 0.0
+	effects(save)["hook"] = left - 1
+	return float(effects(save).get("hook_start", rules().get("hook", {}).get("head_start", 0.02)))
+
+
+## A fish got away: a Nutaranha Line in the backpack gives it a second try,
+## once a trip (issue #750). Takes the line; returns whether it held.
+static func use_line(save: Dictionary, bag: Backpack) -> bool:
+	if bool(effects(save).get("line_used", false)):
+		return false
+	var lines := bag.fish().filter(func(p): return str(Junk.entry(str(p.item)).get("use", "")) == "line")
+	if lines.is_empty():
+		return false
+	_take_one(bag, str(lines[0].item))
+	effects(save)["line_used"] = true
+	save.play.backpack = bag.to_dict()
+	return true
+
+
+## A lit Fost Lamp in the backpack (issue #750): made fewer than "days" ago.
+static func has_lamp(save: Dictionary) -> bool:
+	var play: Dictionary = save.get("play", {})
+	var day := int(play.get("day", 1))
+	for p in Bags.backpack(play).fish():
+		if str(Junk.entry(str(p.item)).get("use", "")) == "lamp" and int(p.get("data", {}).get("until", 0)) > day:
+			return true
+	return false
+
+
+## The days a Fost Lamp (its backpack data) still lights, from `day` (0: spent).
+static func lamp_days(data: Dictionary, day: int) -> int:
+	return maxi(int(data.get("until", 0)) - day, 0)
 
 
 ## What the weather adds to a fight, with the gel on (snow adds nothing).
@@ -397,6 +476,21 @@ static func use_carried(save: Dictionary, bag: Backpack, weather: String, night 
 					_take_one(bag, id)
 					effects(save)["night"] = true
 					used.append(id)
+			"lantern":   # issue #750: lit once it's night
+				if night and not has_lantern(save) and not used.has(id):
+					_take_one(bag, id)
+					effects(save)["lantern"] = true
+					used.append(id)
+			"hook":   # issue #750: tied on when none is
+				if hook_left(save) <= 0 and not used.has(id):
+					var hooks := bag.fish().filter(func(h): return str(h.item) == id)
+					hooks.sort_custom(func(a, b): return int(a.get("data", {}).get("value", 0)) < int(b.get("data", {}).get("value", 0)))
+					var prime := int(hooks[0].get("data", {}).get("quality", 0)) >= 3
+					bag.remove(hooks[0])
+					var hr: Dictionary = rules().get("hook", {})
+					effects(save)["hook"] = int(hr.get("fights", 3))
+					effects(save)["hook_start"] = float(hr.get("prime" if prime else "head_start", 0.02))
+					used.append(id)
 	if not used.is_empty():
 		save.play.backpack = bag.to_dict()
 	return used
@@ -413,3 +507,5 @@ static func trip_over(save: Dictionary) -> void:
 	if typeof(save.get("play", {}).get("crafted")) == TYPE_DICTIONARY:
 		save.play.crafted.erase("gel")
 		save.play.crafted.erase("night")
+		save.play.crafted.erase("lantern")     # issue #750
+		save.play.crafted.erase("line_used")
