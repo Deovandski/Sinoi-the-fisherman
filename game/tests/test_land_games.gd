@@ -53,6 +53,7 @@ func _init() -> void:
 	_shoo_the_soreno()
 	_prayer_call()
 	_prayer_day()
+	_greenbread_catch()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -168,7 +169,7 @@ func _land_engines() -> void:
 	# The craft games on moved engines still build (Braid the Rope on Tap Tempo).
 	for g in Crafting.games():
 		_check(LandGames.create(str(g.id), 120.0) != null, "%s still builds on %s" % [g.id, g.engine])
-	for pair in [["trail_climb", "leap_hold"], ["side_step", "deep_drop"], ["net_haul", "net_sweep"], ["swell_ride", "wave_ride"]]:
+	for pair in [["trail_climb", "leap_hold"], ["net_haul", "net_sweep"], ["swell_ride", "wave_ride"]]:
 		var copy := FightCatalog.entry(pair[0])
 		var orig := FightCatalog.entry(pair[1])
 		_check(FightCatalog.base(pair[0]) == pair[1] and copy.script == orig.script and copy.tuning == orig.tuning, "%s is a copy of %s" % pair)
@@ -270,6 +271,31 @@ func _prayer_day() -> void:
 	_check(Prayer.blessed(save) and Prayer.head_start(save) > 0.0, "won: the sea listened")
 	save.play.day = 11
 	_check(not Prayer.done_today(save) and Prayer.head_start(save) == 0.0, "the next day it's gone, and he may pray again")
+## Greenbread Catch (#761): a basket for the beans under a bursting
+## Greenbread, in Duck and Dodge's place on the road, and its beans.
+func _greenbread_catch() -> void:
+	_check(FightCatalog.land_only("greenbread_catch") and LandGames.entry("catch_the_greenbread").engine == "greenbread_catch", "Greenbread Catch is a land game on its own engine")
+	_check(LandGames.entry("duck_and_dodge").is_empty() and FightCatalog.entry("side_step").is_empty(), "Duck and Dodge went, with its Deep Drop copy")
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var fall: Dictionary = events.filter(func(e): return str(e.id) == "falling_greenbread")[0]
+	var choice: Dictionary = fall.choices[0]
+	_check(str(choice.play) == "catch_the_greenbread", "a falling Greenbread plays it")
+	var beans: Array = (choice.win.loot as Array).filter(func(l): return str(l.item) == "junk_greenbread_beans")
+	_check(beans.size() == 1 and float(beans[0].chance) >= 1.0, "a won catch always gives beans")
+	# Beans caught fill the meter, fruit in the basket drains it.
+	var mode := FightCatalog.create("greenbread_catch", 120.0, {"seed": 3}, 0.5)
+	mode.drops = [{"x": mode.basket_x, "y": mode.basket_y() - 1.0, "vy": 60.0, "fruit": false, "r": 1.5, "sway": 0.0}]
+	var got := mode.step(0.05, {})
+	_check(got > 0.0, "a bean in the basket fills the meter (%.3f)" % got)
+	mode.drops = [{"x": mode.basket_x, "y": mode.basket_y() - 1.0, "vy": 60.0, "fruit": true, "r": 5.0, "sway": 0.0}]
+	_check(mode.step(0.05, {}) < 0.0, "fruit in the basket drains it")
+	var won := 0
+	var hard := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "catch_the_greenbread", "land": true}, 3, 5, 400 + i).caught)
+		hard += int(BotStress.fight({"id": "catch_the_greenbread", "land": true}, 10, 2, 400 + i).caught)
+	_check(won >= 6, "a middling player catches enough most times (%d of 10)" % won)
+	_check(hard <= 5, "a beginner on the hardest often doesn't (%d of 10)" % hard)
 
 
 func _check(ok: bool, what: String) -> void:

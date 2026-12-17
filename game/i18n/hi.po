@@ -966,6 +966,11 @@ msgstr "एगुआ सिनोई और उसका सामान ढो�
 msgid "An escort. Road inns at half price."
 msgstr "एक रक्षक। रास्ते की सराय आधे दाम पर।"
 
+#. data/fight_modes.json: greenbread_catch.hint
+#. data/land_games.json: catch_the_greenbread.hint (how to play it)
+msgid "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it."
+msgstr "ज़्यादा पका ग्रीनब्रेड ऊपर फटता है। गिरते बीज पकड़ने के लिए टोकरी खिसकाओ, और भारी फल के टुकड़े उसमें न गिरने दो।"
+
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "उलटी गाड़ी, ठंडी आग, फटी बोरियाँ: डाकू जल्दी में भागे हैं। गाड़ी के पीछे कुछ बड़ा हिल रहा है। यह जाल हो सकता है।"
@@ -1783,6 +1788,10 @@ msgstr "हर तरह की मछली पकड़ें।"
 
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "इसे पकड़ें, या मछली की समझ बढ़ाएँ, और जानने के लिए।"
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Catch the beans!"
+msgstr "बीज पकड़ो!"
 
 #. data/achievements.json: first_bite.about
 msgid "Catch your first fish."
@@ -2628,10 +2637,6 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "घाट सनबी"
 
-#. data/road_events.json: falling_greenbread: a choice (a button)
-msgid "Dodge it!"
-msgstr "बचो!"
-
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "झुंड से बचो"
@@ -2775,11 +2780,6 @@ msgstr "%d"
 #, c-format
 msgid "%dth"
 msgstr "%d"
-
-#. data/fight_modes.json: side_step.name
-#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
-msgid "Duck and Dodge"
-msgstr "झुको और बचो"
 
 #, c-format
 msgid "Due in %d day."
@@ -3908,6 +3908,11 @@ msgstr "काली स्क्रीन पर हरी रोशनी, फ
 #. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
 msgid "Greenbread Beans"
 msgstr "ग्रीनब्रेड के बीज"
+
+#. data/fight_modes.json: greenbread_catch.name
+#. data/land_games.json: catch_the_greenbread.name (a land game: Sinoi off the line)
+msgid "Greenbread Catch"
+msgstr "ग्रीनब्रेड पकड़"
 
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
@@ -8316,6 +8321,9 @@ msgstr "छपाक"
 msgid "Splash!"
 msgstr "छपाक!"
 
+msgid "Splat!"
+msgstr "छपाक!"
+
 msgid "Spooked it"
 msgstr "डरा दिया"
 
@@ -9350,11 +9358,6 @@ msgstr "डेल्टाक्रॉस घाट के आसपास ब�
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "घनी धुंध छा जाती है, और नाव रेंगने लगती है।"
-
-#. data/fight_modes.json: side_step.hint
-#. data/land_games.json: duck_and_dodge.hint (how to play it)
-msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr "चीज़ें सिनोई की ओर आ रही हैं। उनसे बचने के लिए उँगली बाएँ-दाएँ सरकाएँ। जितनी देर बिना टकराए, उतना अच्छा।"
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "क्राफ़्ट बेंच के लिए साथ रखने की चीज़ें, जैसे मछली और अंडे नमकीन करने के लिए सनबी का नमक।"

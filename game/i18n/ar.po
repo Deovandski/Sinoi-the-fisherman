@@ -978,6 +978,11 @@ msgstr "الإيغوا تحمل سينوي وأغراضه: رحلات أرخص،
 msgid "An escort. Road inns at half price."
 msgstr "مرافق حارس. ونُزُل الطريق بنصف السعر."
 
+#. data/fight_modes.json: greenbread_catch.hint
+#. data/land_games.json: catch_the_greenbread.hint (how to play it)
+msgid "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it."
+msgstr "ثمرة غرينبريد ناضجة أكثر من اللازم تنفجر فوقك. حرّك السلة لتلتقط البذور المتساقطة، وأبعد قطع الثمرة الثقيلة عنها."
+
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "عربة مقلوبة، ونار باردة، وأكياس ممزّقة: غادر اللصوص على عجل. شيء كبير يتحرك خلف العربة. قد يكون فخًّا."
@@ -1803,6 +1808,10 @@ msgstr "اصطد كل أنواع السمك."
 
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "اصطده، أو نمِّ حاسة الصيد، لتعرف أكثر."
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Catch the beans!"
+msgstr "التقط البذور!"
 
 #. data/achievements.json: first_bite.about
 msgid "Catch your first fish."
@@ -2760,10 +2769,6 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "سانبي الرصيف"
 
-#. data/road_events.json: falling_greenbread: a choice (a button)
-msgid "Dodge it!"
-msgstr "تفادَها!"
-
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "تفادَ القطيع"
@@ -2907,11 +2912,6 @@ msgstr "%d"
 #, c-format
 msgid "%dth"
 msgstr "%d"
-
-#. data/fight_modes.json: side_step.name
-#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
-msgid "Duck and Dodge"
-msgstr "انحنِ وتفادَ"
 
 #, c-format
 msgid "Due in %d day."
@@ -4048,6 +4048,11 @@ msgstr "ضوء أخضر على شاشة سوداء، أخضر فريئيش."
 #. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
 msgid "Greenbread Beans"
 msgstr "بذور غرينبريد"
+
+#. data/fight_modes.json: greenbread_catch.name
+#. data/land_games.json: catch_the_greenbread.name (a land game: Sinoi off the line)
+msgid "Greenbread Catch"
+msgstr "التقاط غرينبريد"
 
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
@@ -8536,6 +8541,9 @@ msgstr "رشّة ماء"
 msgid "Splash!"
 msgstr "طرطشة!"
 
+msgid "Splat!"
+msgstr "طاخ!"
+
 msgid "Spooked it"
 msgstr "أفزعتها"
 
@@ -9574,11 +9582,6 @@ msgstr "تكثر حول معدّية دلتاكروس، حيث يكلّف الع
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "يزحف ضباب كثيف، ويبطئ القارب حتى يكاد يزحف."
-
-#. data/fight_modes.json: side_step.hint
-#. data/land_games.json: duck_and_dodge.hint (how to play it)
-msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr "أشياء تأتي نحو سينوي. حرّك إصبعك يمينًا ويسارًا لتتفاداها. كلما طال الوقت بلا اصطدام كان أفضل."
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "أشياء تحملها لطاولة الصنع، مثل ملح سانبي لتمليح السمك والبطارخ."

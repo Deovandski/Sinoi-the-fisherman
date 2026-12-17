@@ -966,6 +966,11 @@ msgstr "Uma Egua carrega Sinoi e as coisas dele: viagens mais baratas, alforjes 
 msgid "An escort. Road inns at half price."
 msgstr "Uma escolta. Pousadas da estrada pela metade do preço."
 
+#. data/fight_modes.json: greenbread_catch.hint
+#. data/land_games.json: catch_the_greenbread.hint (how to play it)
+msgid "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it."
+msgstr "Um Greenbread maduro demais estoura lá em cima. Deslize o cesto para pegar as sementes que caem e deixe de fora os pedaços pesados da fruta."
+
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Uma carroça virada, uma fogueira apagada, sacos rasgados: bandidos saíram com pressa. Algo grande se mexe atrás da carroça. Pode ser uma armadilha."
@@ -1783,6 +1788,10 @@ msgstr "Pesque todo tipo de peixe."
 
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "Pesque-o, ou aumente seu faro de pesca, para saber mais."
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Catch the beans!"
+msgstr "Pegue as sementes!"
 
 #. data/achievements.json: first_bite.about
 msgid "Catch your first fish."
@@ -2628,10 +2637,6 @@ msgstr "%dº"
 msgid "Dock Sanbi"
 msgstr "Sanbi-do-cais"
 
-#. data/road_events.json: falling_greenbread: a choice (a button)
-msgid "Dodge it!"
-msgstr "Desvie!"
-
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "Desvie da manada"
@@ -2775,11 +2780,6 @@ msgstr "%dº"
 #, c-format
 msgid "%dth"
 msgstr "%dº"
-
-#. data/fight_modes.json: side_step.name
-#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
-msgid "Duck and Dodge"
-msgstr "Abaixe e desvie"
 
 #, c-format
 msgid "Due in %d day."
@@ -3908,6 +3908,11 @@ msgstr "Luz verde numa tela preta, o verde de Freeish."
 #. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
 msgid "Greenbread Beans"
 msgstr "Sementes de Greenbread"
+
+#. data/fight_modes.json: greenbread_catch.name
+#. data/land_games.json: catch_the_greenbread.name (a land game: Sinoi off the line)
+msgid "Greenbread Catch"
+msgstr "Pega-Greenbread"
 
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
@@ -8316,6 +8321,9 @@ msgstr "Splash"
 msgid "Splash!"
 msgstr "Splash!"
 
+msgid "Splat!"
+msgstr "Splash!"
+
 msgid "Spooked it"
 msgstr "Assustou o peixe"
 
@@ -9350,11 +9358,6 @@ msgstr "Abundante perto da balsa de Deltacross, onde a travessia custa 2 Pearls 
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "Uma neblina densa chega, e o barco quase para."
-
-#. data/fight_modes.json: side_step.hint
-#. data/land_games.json: duck_and_dodge.hint (how to play it)
-msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr "Coisas vêm na direção de Sinoi. Deslize o dedo para a esquerda e direita para desviar delas. Quanto mais tempo sem esbarrar, melhor."
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "Coisas para levar para a bancada, como o sal de Sanbi para salgar peixe e ovas."

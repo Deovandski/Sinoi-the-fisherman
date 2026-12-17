@@ -963,6 +963,11 @@ msgstr "Egua membawa Sinoi dan barangnya: perjalanan lebih murah, beg pelana unt
 msgid "An escort. Road inns at half price."
 msgstr "Ada pengiring. Rumah tumpangan tepi jalan separuh harga."
 
+#. data/fight_modes.json: greenbread_catch.hint
+#. data/land_games.json: catch_the_greenbread.hint (how to play it)
+msgid "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it."
+msgstr "Greenbread yang terlalu masak pecah di atas. Luncurkan bakul untuk menangkap biji yang jatuh, dan elakkan buah yang berat masuk ke dalamnya."
+
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Pedati terbalik, unggun api sejuk, guni terkoyak: penyamun pergi tergesa-gesa. Sesuatu yang besar bergerak di belakang pedati. Mungkin ini perangkap."
@@ -1778,6 +1783,10 @@ msgstr "Tangkap setiap jenis ikan."
 
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "Tangkap ia, atau tingkatkan Deria ikan, untuk tahu lebih lanjut."
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Catch the beans!"
+msgstr "Tangkap biji itu!"
 
 #. data/achievements.json: first_bite.about
 msgid "Catch your first fish."
@@ -2595,10 +2604,6 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "Sanbi Jeti"
 
-#. data/road_events.json: falling_greenbread: a choice (a button)
-msgid "Dodge it!"
-msgstr "Elak!"
-
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "Elak kawanan"
@@ -2742,11 +2747,6 @@ msgstr "%d"
 #, c-format
 msgid "%dth"
 msgstr "%d"
-
-#. data/fight_modes.json: side_step.name
-#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
-msgid "Duck and Dodge"
-msgstr "Tunduk dan elak"
 
 #, c-format
 msgid "Due in %d day."
@@ -3873,6 +3873,11 @@ msgstr "Cahaya hijau pada skrin hitam, hijau Freeish."
 #. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
 msgid "Greenbread Beans"
 msgstr "Biji Greenbread"
+
+#. data/fight_modes.json: greenbread_catch.name
+#. data/land_games.json: catch_the_greenbread.name (a land game: Sinoi off the line)
+msgid "Greenbread Catch"
+msgstr "Tangkap Greenbread"
 
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
@@ -8261,6 +8266,9 @@ msgstr "Percikan"
 msgid "Splash!"
 msgstr "Plap!"
 
+msgid "Splat!"
+msgstr "Prak!"
+
 msgid "Spooked it"
 msgstr "Ia terkejut"
 
@@ -9294,11 +9302,6 @@ msgstr "Banyak di sekitar feri Deltacross, tempat menyeberang berharga 2 Pearl d
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "Kabus tebal datang, dan bot bergerak perlahan sekali."
-
-#. data/fight_modes.json: side_step.hint
-#. data/land_games.json: duck_and_dodge.hint (how to play it)
-msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr "Benda-benda meluru ke arah Sinoi. Gerakkan jari ke kiri dan kanan untuk mengelak. Lebih lama tanpa terlanggar, lebih baik."
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "Barang untuk dibawa ke meja kraf, seperti garam Sanbi untuk menggaram ikan dan telur ikan."

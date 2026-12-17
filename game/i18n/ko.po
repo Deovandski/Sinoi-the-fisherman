@@ -963,6 +963,11 @@ msgstr "에구아가 시노이와 짐을 실어 날라요: 여행이 싸지고, 
 msgid "An escort. Road inns at half price."
 msgstr "호위 동행. 길가 여관 반값."
 
+#. data/fight_modes.json: greenbread_catch.hint
+#. data/land_games.json: catch_the_greenbread.hint (how to play it)
+msgid "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it."
+msgstr "너무 익은 그린브레드가 머리 위에서 터진다. 바구니를 밀어 떨어지는 씨앗을 받고, 무거운 과육은 들어오지 않게 하자."
+
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "뒤집힌 수레, 식은 불, 찢긴 자루: 산적들이 서둘러 떠났어요. 수레 뒤에서 뭔가 큰 게 움직여요. 함정일지도 몰라요."
@@ -1778,6 +1783,10 @@ msgstr "모든 종류의 물고기를 낚으세요."
 
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "잡거나 물고기 감각을 키우면 더 알 수 있어요."
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Catch the beans!"
+msgstr "씨앗을 받아!"
 
 #. data/achievements.json: first_bite.about
 msgid "Catch your first fish."
@@ -2595,10 +2604,6 @@ msgstr "%d일"
 msgid "Dock Sanbi"
 msgstr "부두 산비"
 
-#. data/road_events.json: falling_greenbread: a choice (a button)
-msgid "Dodge it!"
-msgstr "피해!"
-
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "무리 피하기"
@@ -2742,11 +2747,6 @@ msgstr "%d일"
 #, c-format
 msgid "%dth"
 msgstr "%d일"
-
-#. data/fight_modes.json: side_step.name
-#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
-msgid "Duck and Dodge"
-msgstr "숙이고 피하기"
 
 #, c-format
 msgid "Due in %d day."
@@ -3873,6 +3873,11 @@ msgstr "검은 화면에 초록 빛, 프리이시의 초록."
 #. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
 msgid "Greenbread Beans"
 msgstr "그린브레드 씨앗"
+
+#. data/fight_modes.json: greenbread_catch.name
+#. data/land_games.json: catch_the_greenbread.name (a land game: Sinoi off the line)
+msgid "Greenbread Catch"
+msgstr "그린브레드 받기"
 
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
@@ -8261,6 +8266,9 @@ msgstr "첨벙"
 msgid "Splash!"
 msgstr "첨벙!"
 
+msgid "Splat!"
+msgstr "철퍽!"
+
 msgid "Spooked it"
 msgstr "놀라서 도망갔어요"
 
@@ -9294,11 +9302,6 @@ msgstr "델타크로스 나루터 주변에 많아요. 그곳 뱃삯은 2 펄이
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "짙은 안개가 밀려와 배가 기어가듯 느려져요."
-
-#. data/fight_modes.json: side_step.hint
-#. data/land_games.json: duck_and_dodge.hint (how to play it)
-msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr "이것저것 시노이에게 날아와요. 손가락을 왼쪽 오른쪽으로 움직여 피해요. 오래 안 부딪힐수록 좋아요."
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "작업대에 가져갈 물건. 생선과 알을 절일 산비 소금 같은 것."
