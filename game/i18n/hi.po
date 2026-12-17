@@ -398,6 +398,10 @@ msgstr "एक चूकी हुई बाइट उसकी बैटरी 
 msgid "A mix of every kingdom's clothes."
 msgstr "हर राज्य के कपड़ों का मेल।"
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr "हड्डी, लोहे, पिसे नरी और ग्रीनब्रेड गूदे का मिश्रण। ज़्यादातर लकड़ी से कम लचीली, पर कहीं ज़्यादा टिकाऊ: निर्माण, फ़र्नीचर, कवच और हथियारों के लिए।"
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "एक महीना बाहर"
@@ -1376,6 +1380,15 @@ msgstr "बॉइलिंग रामेन इन"
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
 msgstr "बोन मील इन"
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr "बोन वुड"
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
+msgstr "हड्डी, लोहा, पिसा नरी और ग्रीनब्रेड का गूदा, मिलाकर ज़्यादातर से टिकाऊ लकड़ी। बेचने के लिए बनाई।"
 
 msgid "Bonk!"
 msgstr "धप!"
@@ -4929,6 +4942,10 @@ msgstr "कुमुर्सो"
 msgid "Kumurso Glow"
 msgstr "कुमुर्सो की चमक"
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr "थैली गूँथो"
+
 #. data/places.json: SweetLake.water
 msgid "Lake"
 msgstr "झील"
@@ -5501,6 +5518,10 @@ msgstr "जाल चूका"
 #, c-format
 msgid "Missing: %s."
 msgstr "कमी: %s।"
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
+msgstr "बोन वुड मिलाओ"
 
 msgid "Mixed ages"
 msgstr "मिली-जुली उम्र"
@@ -8278,6 +8299,10 @@ msgstr "अभी आगे है। ज़्यादा मछली की 
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr "अब भी बकाया: %s। अब ब्याज नहीं, पर फ़ॉरवे हर बिक्री का %d%% लेता है।"
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr "मिश्रण चलाओ: तीरों की दिशा में कटोरे के चारों ओर उंगली घुमाओ। अटके तो किनारा लाल होता है: ढील दो। छूटे तो तेज़ चलाओ!"
+
 msgid "stone buyers here"
 msgstr "यहाँ पत्थर ख़रीदार हैं"
 
@@ -9402,9 +9427,22 @@ msgstr "सबसे बढ़िया छड़"
 msgid "Topiela"
 msgstr "टोपिएला"
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr "टोपिएला थैली"
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
 msgstr "टोपिएला की खाल"
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr "टोपिएला की खाल, कमाकर गुँथी रस्सी से जलरोधी थैली बनाई। बेचने के लिए बनाई।"
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
+msgstr "टोपिएला की खाल, कमाकर गुँथी रस्सी से जलरोधी थैली बनाई। छोटी चीज़ें सूखी रखती है।"
 
 msgid "Toss it"
 msgstr "फेंक दो"
@@ -9425,6 +9463,10 @@ msgstr "हरे बिंदु से अंत तक गाँठ पर �
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "हरे बिंदु से अंत तक बिना फिसले गाँठ पर चलें। वह घूमती और बल खाती है: आराम से।"
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
+msgstr "हरे बिंदु से अंत तक डोरी पर चलो, फिसलना मत।"
 
 msgid "Track a quest"
 msgstr "खोज ट्रैक करो"

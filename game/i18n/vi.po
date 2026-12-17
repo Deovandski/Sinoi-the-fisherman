@@ -398,6 +398,10 @@ msgstr "Lỡ một lần cá cắn tốn %d%% pin của anh."
 msgid "A mix of every kingdom's clothes."
 msgstr "Pha trộn quần áo của mọi vương quốc."
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr "Hỗn hợp xương, sắt, Nari nghiền và lõi Greenbread. Kém dẻo hơn phần lớn các loại gỗ, nhưng bền hơn nhiều: để xây dựng, làm đồ gỗ, giáp và vũ khí."
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "Một tháng xa nhà"
@@ -1371,6 +1375,15 @@ msgstr "Boiling Ramen Inn"
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
 msgstr "Bone Meal Inn"
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr "Gỗ xương"
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
+msgstr "Xương, sắt, Nari nghiền và một lõi Greenbread, trộn thành thứ gỗ bền hơn phần lớn. Làm ra để bán."
 
 msgid "Bonk!"
 msgstr "Cốp!"
@@ -4886,6 +4899,10 @@ msgstr "Kumurso"
 msgid "Kumurso Glow"
 msgstr "Ánh sáng Kumurso"
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr "Buộc túi"
+
 #. data/places.json: SweetLake.water
 msgid "Lake"
 msgstr "Hồ"
@@ -5457,6 +5474,10 @@ msgstr "Trượt vợt"
 #, c-format
 msgid "Missing: %s."
 msgstr "Còn thiếu: %s."
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
+msgstr "Trộn gỗ xương"
 
 msgid "Mixed ages"
 msgstr "Lẫn lộn tuổi"
@@ -8223,6 +8244,10 @@ msgstr "Còn ở phía trước. Giác quan câu cá càng cao, Sinoi càng cả
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr "Còn nợ: %s. Không còn lãi, nhưng Forway lấy %d%% mỗi lần bán."
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr "Khuấy hỗn hợp: lướt ngón tay quanh bát theo chiều mũi tên. Khi bị kẹt, vành bát đỏ lên: nới tay. Khi nó trơn, khuấy nhanh!"
+
 msgid "stone buyers here"
 msgstr "có người mua đá ở đây"
 
@@ -9346,9 +9371,22 @@ msgstr "Cần câu đỉnh nhất"
 msgid "Topiela"
 msgstr "Topiela"
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr "Túi Topiela"
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
 msgstr "Da Topiela"
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr "Da Topiela thuộc rồi buộc bằng dây bện thành túi không thấm nước. Làm ra để bán."
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
+msgstr "Da Topiela, thuộc rồi buộc bằng dây bện thành túi không thấm nước. Giữ cho đồ nhỏ luôn khô."
 
 msgid "Toss it"
 msgstr "Vứt đi"
@@ -9369,6 +9407,10 @@ msgstr "Lần theo nút thắt từ chấm xanh đến cuối mà không trượ
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "Vẽ theo nút từ chấm xanh tới cuối mà không trượt ra. Nó xoay và uốn lượn: cứ từ từ."
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
+msgstr "Lần theo dây buộc từ chấm xanh đến cuối mà không trượt ra."
 
 msgid "Track a quest"
 msgstr "Theo dõi nhiệm vụ"

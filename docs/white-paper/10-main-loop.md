@@ -168,6 +168,8 @@ Research by Deovandski and Claude. Claude proposed recipes from each junk item's
 | Tarukapa Charm (#753) | Tarukapa Dish + Braided Rope | The next Ride the Swell lost on the road counts as made it, and the charm is spent | "A charm against drowning" | Tie the Charm (Spinning Snag) |
 | Crack a Cocona (#753) | A Cocona | Its water (a snack), a Cocona Shell, or now and then a Loose Pearl: the same in every game for the day and the place | Flora › Cocona: "like opening a loot box" | Crack the Cocona (Slingshot Cast) |
 | Open a Gosutam (#753) | A Gosutam | Gosutam Flesh (a snack); a Normal result is a Bitter Gosutam (sells for 1) | Flora › Gosutam: press too hard and it turns bitter | Open the Gosutam (Cast Length) |
+| Topiela Pouch ([#759](https://github.com/Deovandski/Sinoi-the-fisherman/issues/759)) | Topiela Skin + Braided Rope | Sells for 8 to 12. Goods only for now (Deo: "Just goods for now"), not a pouch in the backpack | Crafted from Junk › Topiela Pouch | Lace the Pouch (Knot Tying) |
+| Bone Wood (#759) | Half-eaten Fish (the bone) + Iron Ring + Spent Nari Stone (ground Nari) + Greenbread Core | Sells for 15 to 25 (Deo: "Craft and sell it"); a rod part waits for rods with parts | Natural Resources › Bone Wood | Mix the Bone Wood (Reel Spin) |
 | ~~Rakuja Gel~~ | ~~Rakuja Vine~~ | Moved to the Nari Gel shops in [#755](https://github.com/Deovandski/Sinoi-the-fisherman/issues/755) (below) | | ~~Squeeze the Vine (Cast Length)~~, retired |
 
 - **Rakuja Gel** was Claude's proposal for Deo's "propose a recipe"; he picked it. The lore's other use, the gel that kills Wood People, waits for a Wood People road event.

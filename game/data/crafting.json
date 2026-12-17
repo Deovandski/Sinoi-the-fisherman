@@ -22,6 +22,7 @@
 		"A recipe's 'from' may name a fish (Salted Sabala takes a Sabala).",
 		"'roll' (Crack a Cocona): what comes out is one of rules' list by weight, the same in every game for the day and the place. 'bitter' (Open a Gosutam): a Normal result makes that item instead (pressed too hard).",
 		"'tea': Girdol Tea, drunk by itself on a trip when the Steen craving shakes his hands: steady hands for the rest of that day; a Normal one is too strong and costs 'strong_bars'. The Tarukapa Charm: the next Ride the Swell lost on the road counts as made it, and the charm is spent. Food ('use': 'food', 'bars'): a snack, eaten like a take-away dish.",
+		"The Topiela Pouch and Bone Wood (issue #759; Deovandski, 2026-12-17: the pouch \"Just goods for now\", Bone Wood \"Craft and sell it\"): made and sold, nothing more yet. The pouch is Crafted from Junk › Topiela Pouch; Bone Wood is Natural Resources › Bone Wood (bone, iron, ground Nari and Greenbread fruit core: a half-eaten fish's bones, an iron ring, a spent nari stone ground down, and a Greenbread core).",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {
@@ -222,6 +223,22 @@
 			"bitter": "junk_bitter_gosutam",
 			"game": "open_the_gosutam",
 			"what": "Opened with care, the sweet flesh is a snack. Press too hard (Normal) and it turns bitter."
+		},
+		{
+			"id": "topiela_pouch",
+			"name": "Topiela Pouch",
+			"from": {"junk_topiela_skin": 1, "junk_braided_rope": 1},
+			"makes": "junk_topiela_pouch",
+			"game": "lace_the_pouch",
+			"what": "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+		},
+		{
+			"id": "bone_wood",
+			"name": "Bone Wood",
+			"from": {"junk_half_eaten_fish": 1, "junk_iron_ring": 1, "junk_spent_nari_stone": 1, "junk_greenbread_core": 1},
+			"makes": "junk_bone_wood",
+			"game": "mix_the_bone_wood",
+			"what": "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
 		}
 	],
 	"games": [
@@ -350,6 +367,20 @@
 			"hint": "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter.",
 			"engine": "cast_length",
 			"tuning": {"drift": [0, 4]}
+		},
+		{
+			"id": "lace_the_pouch",
+			"name": "Lace the Pouch",
+			"hint": "Trace the lacing from the green dot to the end without slipping off.",
+			"engine": "knot_tying",
+			"tuning": {"turns": [1.5, 2.5], "tolerance": [11, 8]}
+		},
+		{
+			"id": "mix_the_bone_wood",
+			"name": "Mix the Bone Wood",
+			"hint": "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!",
+			"engine": "reel_spin",
+			"tuning": {"run_max": [0.5, 0.35]}
 		}
 	]
 }

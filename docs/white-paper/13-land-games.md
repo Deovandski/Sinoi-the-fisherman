@@ -85,6 +85,8 @@ Crafting ([10](10-main-loop.md)) is played the same way: each craft game runs on
 | Steep the Tea (#753) | Line Guard | Girdol Tea |
 | Crack the Cocona (#753) | Slingshot Cast | Cocona Water, a Cocona Shell or a Loose Pearl |
 | Open the Gosutam (#753) | Cast Length | Gosutam Flesh, or Bitter Gosutam |
+| Lace the Pouch ([#759](https://github.com/Deovandski/Sinoi-the-fisherman/issues/759)) | Knot Tying | Topiela Pouch |
+| Mix the Bone Wood (#759) | Reel Spin | Bone Wood |
 | ~~Squeeze the Vine~~ | Cast Length | ~~Rakuja Gel~~: retired in #755, the gel comes from a Nari Gel shop |
 
 A craft's quality comes from how much of the game's clock is left when the meter fills (`LandGameRun.time_share()`).
