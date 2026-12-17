@@ -55,6 +55,10 @@ msgstr "قطيع باغاريسا"
 msgid "A bandit camp, left behind"
 msgstr "مخيّم لصوص مهجور"
 
+#. data/junk.json: junk_river_glass.lore (a line about it)
+msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
+msgstr "خرزة زجاج صقلتها قنوات المستنقع. يعدّها الكرورو من كنوزهم."
+
 #. data/fish.json: medgarupa.description
 msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
 msgstr "هامور كالدبّ. انزلق خارج كهفها المرجاني، والتزم بعمقها وهي تسحب للأسفل، ثم تخلّص من عناقها بالهزّ."
@@ -92,6 +96,10 @@ msgstr "بحيرة تغلي"
 msgid "A boot someone lost to the water. Fishers toss it."
 msgstr "حذاءٌ طويل أضاعه أحدهم في الماء. يرميه الصيادون."
 
+#. data/junk.json: junk_soggy_bread_plate.lore (a line about it)
+msgid "A Bread Plate that ended up in the water instead of with the poor. Worth nothing, but the water is cleaner without it."
+msgstr "طبق خبز انتهى في الماء بدل أن يذهب للفقراء. لا قيمة له، لكن الماء أنظف بدونه."
+
 #. data/restaurants.json: hard_mud.about (what the dish is)
 msgid "A brittle, lardy snack with hints of pistachio and cinnamon: Sanbi's take on Gandew's."
 msgstr "وجبة خفيفة هشة ودهنية بلمسة من الفستق والقرفة: نسخة سانبي من وجبة غانديو."
@@ -113,9 +121,17 @@ msgstr "سرير على متن المركب (مجانًا)"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "قافلة تجار رحّالة أشعلت نار مخيّم كبيرة. يلوّحون لسينوي: هناك حساء وأغانٍ ومكان بجانب النار."
 
+#. data/junk.json: junk_cocona_shell.lore (a line about it)
+msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
+msgstr "قشرة كوكونا تركها أحدهم في الجدول بعد شرابه، كما يفعل عائمو المشروبات في دلتاكروس. بعضهم يستعملها كوبًا."
+
 #. data/junk.json: junk_hash_cocona.lore (a line about it)
 msgid "A Cocona that grew wrong by the water and fell in. Unfit to eat, like all Hash flora: only scientists buy it, as a curio."
 msgstr "كوكونا نمت معوجّة عند الماء ثم سقطت فيه. لا تصلح للأكل، مثل كل نباتات الهاش: لا يشتريها إلا العلماء، كتحفة غريبة."
+
+#. data/junk.json: junk_send_away_collar.lore (a line about it)
+msgid "A collar of stones from the bottom of the sea, put around the neck of the dead in Sanbi's Soul Send Away. Now and then the sea gives one back."
+msgstr "قلادة من حجارة قاع البحر، توضع حول عنق الميت في طقس وداع الأرواح في سانبي. بين حين وآخر يعيد البحر واحدة."
 
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
@@ -154,6 +170,10 @@ msgstr "إشعار من فورواي"
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "دورية من فورواي"
+
+#. data/junk.json: junk_loose_fost_stone.lore (a line about it)
+msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
+msgstr "حجر فوست من قاع النهر بين ووترفول وسانبي. يتوهج قرب الماء المالح."
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
@@ -1765,6 +1785,10 @@ msgstr "كوكونا آيلاند"
 msgid "Cocona Island shore"
 msgstr "شاطئ كوكونا آيلاند"
 
+#. data/junk.json: junk_cocona_shell.name (junk or treasure from the World Lore)
+msgid "Cocona Shell"
+msgstr "قشرة كوكونا"
+
 #. data/roundies.json: cocona_shell.name
 msgid "Cocona shell"
 msgstr "قشرة كوكونا"
@@ -3295,6 +3319,10 @@ msgstr "وُجد فيها %s!"
 msgid "Found around %s"
 msgstr "يوجد حول %s"
 
+#, c-format
+msgid "Found: %s"
+msgstr "عُثر على: %s"
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "الفصول الأربعة"
@@ -4486,6 +4514,9 @@ msgstr "عَ’الكيس’"
 msgid "Iron Ring"
 msgstr "خاتم حديد"
 
+msgid "It can't be sold. Sinoi lets it go back to the sea."
+msgstr "لا يمكن بيعها. يعيدها سينوي إلى البحر."
+
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
 msgstr "تخرج من بحيرة بويلينغ مطبوخة. فقط لا تمسكها بيديك العاريتين، وإلا كنت أنت المطبوخ."
@@ -4862,6 +4893,9 @@ msgstr "أفلت ثم اضغط مجددًا"
 msgid "Let go: no lane"
 msgstr "أفلت: لا مسار"
 
+msgid "Let it go"
+msgstr "أعِدها"
+
 msgid "Let it run..."
 msgstr "دعها تجري..."
 
@@ -4981,6 +5015,10 @@ msgstr "كعكة خبز لونلو"
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
 msgstr "نُزُل لونلو بريدكيك"
+
+#. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
+msgid "Loose Fost Stone"
+msgstr "حجر فوست سائب"
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
@@ -6650,6 +6688,10 @@ msgstr "نهر"
 msgid "River delta"
 msgstr "دلتا نهر"
 
+#. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
+msgid "River Glass"
+msgstr "زجاج النهر"
+
 #. data/fight_modes.json: river_run.name
 msgid "River Run"
 msgstr "جري النهر"
@@ -7248,6 +7290,10 @@ msgstr "يُباع هنا اليوم: من %s إلى %s"
 msgid "Send"
 msgstr "إرسال"
 
+#. data/junk.json: junk_send_away_collar.name (junk or treasure from the World Lore)
+msgid "Send Away Collar"
+msgstr "قلادة الوداع"
+
 msgid "Send opens GitHub in your browser, with all of this filled in. Reports are public, and you need a GitHub account to post one."
 msgstr "يفتح «إرسال» موقع GitHub في متصفحك وقد مُلئ بكل هذا. البلاغات علنية، وتحتاج إلى حساب على GitHub لنشرها."
 
@@ -7722,6 +7768,10 @@ msgstr "إعادة ضبط خفيفة"
 msgid "Soft reset?"
 msgstr "إعادة ضبط خفيفة؟"
 
+#. data/junk.json: junk_soggy_bread_plate.name (junk or treasure from the World Lore)
+msgid "Soggy Bread Plate"
+msgstr "طبق خبز مبلول"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "فورواي آند يو مبلولة"
@@ -7737,6 +7787,10 @@ msgstr "بِيعت بـ %s."
 msgid "Sold for %s; Forway took %s."
 msgstr "بِيعت بـ %s؛ أخذت فورواي %s."
 
+#. data/junk.json: junk_someones_picker.lore (a line about it)
+msgid "Somebody's own Picker, lost to the water. It is common to carry your own; some decorate theirs to make it unique."
+msgstr "عود التقاط لأحدهم، ضاع في الماء. من المعتاد أن يحمل كل واحد عوده؛ وبعضهم يزيّنه ليكون فريدًا."
+
 #. data/junk.json: junk_winga_writing_feather.lore (a line about it)
 msgid "Someone dropped it in the water. It still writes once it dries."
 msgstr "أسقطها أحدهم في الماء. ما زالت تكتب حين تجف."
@@ -7744,6 +7798,10 @@ msgstr "أسقطها أحدهم في الماء. ما زالت تكتب حين �
 #, c-format
 msgid "Someone took %s while he was out."
 msgstr "أخذ أحدهم %s بينما كان فاقدًا للوعي."
+
+#. data/junk.json: junk_someones_picker.name (junk or treasure from the World Lore)
+msgid "Someone's Picker"
+msgstr "عود أحدهم"
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
 msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."

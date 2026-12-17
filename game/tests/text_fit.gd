@@ -347,6 +347,10 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_on_junk", Junk.as_catch(Junk.entry("junk_soggy_forway_and_you"), RandomNumberGenerator.new()))
 				await _frames()
 				_check(code, "trip › junk", screen)
+				# The Send Away Collar (issue #749): only "Let it go".
+				screen.call("_on_junk", Junk.as_catch(Junk.entry("junk_send_away_collar"), RandomNumberGenerator.new()))
+				await _frames()
+				_check(code, "trip › the Send Away Collar", screen)
 			# After the first fish, three suggestions (issue #724).
 			if screen.has_method("_first_catch"):
 				screen.get("_dialog").visible = false

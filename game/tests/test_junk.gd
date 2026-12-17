@@ -19,6 +19,7 @@ func _init() -> void:
 	_test_cleanup()
 	_test_end_lake()
 	_test_net()
+	_test_new_line_junk()
 	if _failures == 0:
 		print("JUNK OK")
 	quit(1 if _failures > 0 else 0)
@@ -165,3 +166,26 @@ func _check(ok: bool, what: String) -> void:
 	if not ok:
 		_failures += 1
 		print("FAIL: " + what)
+
+
+## New line junk (issue #749): six items from the World Lore, and the Send
+## Away Collar, rare on Sanbi's ocean, never sold, let go.
+func _test_new_line_junk() -> void:
+	for id in ["junk_cocona_shell", "junk_loose_fost_stone", "junk_river_glass", "junk_send_away_collar", "junk_soggy_bread_plate", "junk_someones_picker"]:
+		_check(Junk.is_junk(id) and str(Junk.entry(id).kind) == "junk", "%s comes up on the line" % id)
+	var collar := Junk.entry("junk_send_away_collar")
+	_check(bool(collar.get("release", false)) and not bool(collar.get("market", true)) and int(collar.pearls[1]) == 0, "the collar can't be sold, it's let go")
+	_check(collar.places == ["Sanbi"] and collar.waters == ["ocean"], "only on Sanbi's ocean")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var seen := {}
+	for i in 6000:
+		var j := Junk.pick_item("junk", "ocean", "Sanbi", "summer", rng)
+		seen[str(j.get("id", ""))] = int(seen.get(str(j.get("id", "")), 0)) + 1
+	_check(seen.has("junk_send_away_collar") and int(seen.junk_send_away_collar) < 6000 / 40, "it does come up, rarely (%d in 6000)" % int(seen.get("junk_send_away_collar", 0)))
+	rng.seed = 11
+	var elsewhere := false
+	for i in 3000:
+		if str(Junk.pick_item("junk", "ocean", "Forway", "summer", rng).get("id", "")) == "junk_send_away_collar":
+			elsewhere = true
+	_check(not elsewhere, "never off Sanbi")

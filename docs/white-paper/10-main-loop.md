@@ -116,6 +116,8 @@ Deovandski (2026-12-06, from watching his dad play the prototype): "add the opti
   - net fish roll lower quality, and the net brings up more junk (both less so with a better net);
   - energy drains twice as fast while the net is out (Deo: two energy bars a cast; on 2026-12-10, since energy follows the Time Keeper, twice as fast);
   - only the fish fought for gives XP. The rest count in the journal and the achievements.
+- **New line junk** ([#749](https://github.com/Deovandski/Sinoi-the-fisherman/issues/749); HusbandOutWorld Q&A P15, Natural and Crafted Resources › Junk & Treasure): a **Cocona Shell** (the Drink Floaters' cups, downstream of Deltacross), a **Loose Fost Stone** (the riverbed between Waterfall and Sanbi, 6 to 12), **River Glass** (the Cruro swamp channels, 4 to 8), a **Soggy Bread Plate** (near the towns' docks, worthless but cleaner water) and **Someone's Picker** (anywhere). They have `junk_` ids of their own: the Roundies' Cocona Shell trinket and the Cruros' Fost Stone and River Glass treasures stay things to trade.
+- **The Send Away Collar** (Deo, Q6: "add it"; the lore: "it can't be sold: a fisher who hooks one lets it go back to the sea, out of respect"): rare, only on Sanbi's ocean. When it comes up, the only button is **Let it go**, and a net lets it go too (`release` in `junk.json`).
 - Crafting with junk came next (Deo: "Crafting System with its own minigames for variety. Can be done at anytime and cost energy"): see below. Not yet: End Lake's own art.
 - Numbers in `junk.json` and `gear.json` › `nets`; the code is `Junk` (`scripts/fight/junk.gd`) and the trip screen. Save version 49: junk pieces in the backpack.
 
