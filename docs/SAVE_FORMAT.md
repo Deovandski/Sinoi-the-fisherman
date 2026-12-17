@@ -262,6 +262,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 73 | `play.crafted` may hold `night`: true while a Night-Sight Gel is on, until the trip ends (issue #755). The Nari Gel shops keep nothing in the save. |
 | 74 | `play.crafted` may hold `hook` (fights left with a Luchuka Tooth Hook) and `hook_start` (its head start), `lantern` (true while a Hotasol Lantern is lit, until the trip ends) and `line_used` (a Nutaranha Line gave a fish a second try this trip). A Fost Lamp's backpack data has `until`, the day it goes dark (issue #750). |
 | 75 | `achievements.stats` gains two lists: `cleaned` (the kinds of fish cleaned at the craft bench) and `craft_games` (the craft games won), for A Cut Above and Busy Hands. |
+| 76 | `play.bite_misses`: how many bites in a row slipped away since the last fish was hooked; from 3 the float's helpers show again (issue #882). |
 
 ## Import rules
 

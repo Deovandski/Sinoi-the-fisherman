@@ -15,9 +15,37 @@ func _init() -> void:
 	_test_miss()
 	_test_nibble()
 	_test_data()
+	_test_helpers()
 	if _failures == 0:
 		print("BITE WATCH OK")
 	quit(1 if _failures > 0 else 0)
+
+
+## The helpers (issue #882): a red X on nibbles and a green check on a bite,
+## while "Catch a fish" is open, then again after 3 misses in a row until a hook.
+func _test_helpers() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	Trip.begin_game(save)
+	_check(int(save.play.bite_misses) == 0, "a new game: no misses yet")
+	_check(BiteWatch.helps(save), "while Catch a fish is open, the helpers show")
+	Achievements.count(save, "fish_caught")
+	_check(not Quests.first_open(save, "catch") and not BiteWatch.helps(save), "a fish caught: the helpers go")
+	BiteWatch.count_miss(save)
+	BiteWatch.count_miss(save)
+	_check(not BiteWatch.helps(save), "two bites slipped away: still none")
+	BiteWatch.count_miss(save)
+	_check(BiteWatch.helps(save), "the third in a row: they show again")
+	BiteWatch.count_miss(save)
+	_check(BiteWatch.helps(save), "and stay while he keeps missing")
+	BiteWatch.count_hook(save)
+	_check(not BiteWatch.helps(save) and int(save.play.bite_misses) == 0, "a fish hooked: they go, and the count starts over")
+	var w := _watch()
+	w.helpers = true
+	w.start_wait()
+	w.bite(4.0)
+	w.tick(1.0)
+	_check(w.is_biting(), "with the helpers on the bite still waits for a tap (drawn without an error)")
+	w.queue_free()
 
 
 func _watch() -> BiteWatch:
