@@ -89,6 +89,8 @@ var sinoi_x := -1.0
 var stand_at := -1.0
 ## Rows above this belong to the screen's own controls.
 var scene_top := 0.0
+## Where his battery was last drawn, in the scene (#859: the quests' names stay clear of it).
+var battery_rect := Rect2()
 ## His energy, as a battery over his head (issues #59, #798); -1 hides it.
 var energy := -1:
 	set(value):
@@ -484,6 +486,7 @@ func _draw_energy(feet: Vector2) -> void:
 	var f := 0.0 if energy <= 0 or most <= 0 else clampf((float(energy - 1) + energy_part) / float(most), 0.0, 1.0)
 	# In the yellow frame the map's top left has too (#804).
 	var at := Vector2(maxf(feet.x - 31.0, 2.0), feet.y - 42.0 - Battery.card_size(px).y).round()
+	battery_rect = Rect2(at, Battery.card_size(px))
 	Battery.draw_card(self, at, f, px, _time)
 
 
