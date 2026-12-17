@@ -1090,8 +1090,9 @@ func _build_places() -> void:
 		var market := _place_button("market", tr("Market"), tr("Market"), _open_market_menu)
 		MarketMenu.add_hash_badge(market, _selected, SaveManager.data)   # while he carries a Hash fish (#880)
 		row.add_child(market)
-		# The first step "Sell a fish" (#880): the way to the Fishmonger glows.
-		if Quests.first_open(SaveManager.data, "sell"):
+		# The first step "Sell a fish" (#880): the way to the Fishmonger glows,
+		# unless Go fishing glows on this card (#885).
+		if FirstCatch.market_glows(SaveManager.data, _selected):
 			Glow.on.call_deferred([market])   # once the row is on the screen
 	# No market at Cruro: a Cruro barters instead (issue #206).
 	if Barter.at(_selected):
