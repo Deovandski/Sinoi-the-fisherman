@@ -141,6 +141,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/out_of_energy.tscn 2>&1 | tee /tmp/ooe.log
           ! grep -q "SCRIPT ERROR" /tmp/ooe.log
           grep -q "OUT OF ENERGY OK" /tmp/ooe.log
+          # A bite starts the fight, and the box shakes while he craves (issue #867).
+          ~/godot/godot --headless --path game res://tests/first_bite.tscn 2>&1 | tee /tmp/bite.log
+          ! grep -q "SCRIPT ERROR" /tmp/bite.log
+          grep -q "FIRST BITE OK" /tmp/bite.log
           # The quest pin: it tracks a quest; a tap on the card doesn't (issue #830).
           ~/godot/godot --headless --path game res://tests/quest_pin.tscn 2>&1 | tee /tmp/pin.log
           ! grep -q "SCRIPT ERROR" /tmp/pin.log
