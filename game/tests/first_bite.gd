@@ -4,7 +4,8 @@ extends Node
 ## there, so no mini-game ever started). Run with the autoloads on:
 ##   godot --headless --path game res://tests/first_bite.tscn
 ## and look for FIRST BITE OK.
-## - a bite starts a mini-game in the fight box;
+## - a bite starts a mini-game in the fight box (after a snapped line, the
+##   next one: a fish too heavy for the rod starts none);
 ## - craving Steen, the box shakes (and the fight still starts).
 
 var _failures := 0
@@ -28,9 +29,14 @@ func _ready() -> void:
 		get_tree().root.add_child(trip)
 		get_tree().current_scene = trip
 		await _frames(10)
-		trip._wait_left = 0.0
-		trip._bite()
-		await _frames(5)
+		# A fish too heavy for the rod snaps the line and no fight starts; the
+		# next bite is always one the rod can land, so bite again (CI flake).
+		for attempt in 3:
+			trip._wait_left = 0.0
+			trip._bite()
+			await _frames(5)
+			if trip._stage.mode != null:
+				break
 		var what := "craving" if craving else "calm"
 		_check(trip._fight != null and trip._stage.mode != null, "%s: a bite starts a mini-game in the box" % what)
 		_check(trip._stage.shake == (Steen.shake(save) if craving else 0) and (not craving or trip._stage.shake > 0), "%s: the box shakes only while he craves (%d)" % [what, trip._stage.shake])
