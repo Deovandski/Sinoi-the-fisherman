@@ -1127,10 +1127,14 @@ func _first_catch() -> void:
 	var tips := CatchDialog.new()
 	add_child(tips)
 	tips.open(null, tr("Your first fish!"), [tr("What's next is up to you.")], [
-		{"icon": HudIcons.icon("hook"), "text": tr("Fish until you drop")},
-		{"icon": HudIcons.icon("market"), "text": tr("Go to the market")},
+		{"icon": HudIcons.icon("hook"), "text": tr("Fish")},
+		{"icon": HudIcons.icon("market"), "text": tr("Market")},
 		{"icon": HudIcons.icon("home"), "text": tr("Sleep")},
 	], _stage.position + _stage.box_rect().get_center())
+	# Short words, and the Go fishing button's glow going round them (#854;
+	# Deovandski: "have the text say "Fish", "Market", "Sleep" and cycle the
+	# highlight through them").
+	Glow.on(tips.tiles())
 	_stage.held = true
 	tips.chosen.connect(_on_first_catch.bind(tips), CONNECT_ONE_SHOT)
 

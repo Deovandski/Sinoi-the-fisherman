@@ -3324,6 +3324,7 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 #: scripts/market_screen.gd
+#: scripts/trip_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Fish"
 msgstr ""
@@ -3379,10 +3380,6 @@ msgstr ""
 
 #. data/achievements.json: cold_hands.about
 msgid "Fish the snow with Rakuja gel on the reel."
-msgstr ""
-
-#: scripts/trip_screen.gd
-msgid "Fish until you drop"
 msgstr ""
 
 #. data/road_events.json: guards_fishing: a choice (a button)
@@ -3967,10 +3964,6 @@ msgstr ""
 
 #: scripts/map/quests.gd
 msgid "Go to sleep"
-msgstr ""
-
-#: scripts/trip_screen.gd
-msgid "Go to the market"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -5664,6 +5657,7 @@ msgid "Map paper"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/trip_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Market"
 msgstr ""

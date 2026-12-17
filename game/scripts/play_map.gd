@@ -774,30 +774,7 @@ func _build_here(_place: Dictionary) -> void:
 	_box.add_child(_go)
 	Explain.attach(_go, func() -> Dictionary: return Explainers.go_fishing())
 	if FirstCatch.flash(SaveManager.data) and _selected == _map.here:
-		_flash(_go)
-
-
-## A new game's nudge to go fish (issue #724): a yellow frame on the button
-## that flashes, steady with Reduce flashing and motion.
-static func _flash(b: Control) -> void:
-	var frame := Panel.new()
-	var style := StyleBoxFlat.new()
-	style.draw_center = false
-	style.border_color = Color("ffd166")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(2)
-	style.set_expand_margin_all(2)
-	frame.add_theme_stylebox_override("panel", style)
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	b.add_child(frame)
-	var lit := Color(1.7, 1.45, 0.55)   # the button glows yellow
-	if AccessSettings.calm:
-		b.self_modulate = lit
-		return
-	var t := b.create_tween().set_loops()
-	t.tween_property(b, "self_modulate", lit, 0.4)
-	t.tween_property(b, "self_modulate", Color.WHITE, 0.4)
+		Glow.on([_go])   # a new game's nudge to go fish (#724)
 
 
 ## Where he fishes here: at a place split in two levels (Waterfall, #848)
