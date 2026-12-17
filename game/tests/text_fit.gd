@@ -501,6 +501,9 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				home.set("_note", TranslationServer.translate("She hugs the %s. Happier: +%d.") % [TranslationServer.translate("Tolerideme rag doll"), 35])
 				home.call("_build")
 				await _popup(code, "play_map › Home in Sanbi", home)
+				# The intro quest line's cards (issue #887): Zico, Itanema's Finger Cakes, the end.
+				for card in ["zico", "cakes", "end"]:
+					await _popup(code, "play_map › intro card " + card, IntroCard.open(screen, card))
 				# Forway's Nari Gel shop (issue #755), with a vine to bring and the note after buying.
 				var gel_bag := Bags.backpack(save.play)
 				var vine := gel_bag.add_to_hand("junk_rakuja_vine", 0, {"value": 3})

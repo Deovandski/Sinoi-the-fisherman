@@ -9,7 +9,8 @@
 		"'shells' is the handheld's colour for each fight box look (styles.json); a look without one gets its screen's colour, lightened.",
 		"The gifts are the World Lore's toys (HusbandOutWorld P16, Deovandski 2026-12-16: \"Carved fishes from different places. Rag dolls in different clothing.\"): a carved fish of each place's own fish (its Fauna habitat) and a rag doll in each place's clothing (City.md and Kingdoms.md).",
 		"'no_toys' are markets with no toy store: Bahyum is a castle of Walking Skins (Beasts.md), nobody makes toys there.",
-		"Home in Sanbi (issue #729; Deovandski: \"give a gift to Itanema (which can be something that Sinoi has in the backpack\"): a toy can also be bought to carry, a backpack piece of its own (Junk's \"junk_toy_<gift>\"), and given to her at home. Given in person it adds 'in_person' more happiness than its 'happy' (Deovandski picked \"Toys, plus a bonus\"; the number is Claude's first guess)."
+		"Home in Sanbi (issue #729; Deovandski: \"give a gift to Itanema (which can be something that Sinoi has in the backpack\"): a toy can also be bought to carry, a backpack piece of its own (Junk's \"junk_toy_<gift>\"), and given to her at home. Given in person it adds 'in_person' more happiness than its 'happy' (Deovandski picked \"Toys, plus a bonus\"; the number is Claude's first guess).",
+		"'zico_gift' is no store's ('sold_at' is empty): Zico Half-Cruro hands it to Sinoi for her in the intro quest line (issue #887, intro_quests.json), and he gives it to her at Home like any toy he carries."
 	],
 	"in_person": 5,
 	"start": 70,
@@ -50,6 +51,7 @@
 		{"id": "doll_ganyrami", "name": "Ganyrami rag doll", "about": "Light, simple clothes for the muggy forest.", "pearls": 18, "happy": 30, "sold_at": ["Ganyrami"]},
 		{"id": "doll_gandew", "name": "Gandew rag doll", "about": "In a heavy overdress that shines in the sun.", "pearls": 18, "happy": 30, "sold_at": ["Gandew", "Fuhrair", "Old Fuhrair"]},
 		{"id": "doll_sundeath", "name": "Sundeath rag doll", "about": "In Sundeath's Egyptian-themed clothes.", "pearls": 18, "happy": 30, "sold_at": ["Sundeath"]},
+		{"id": "zico_gift", "name": "Zico's gift", "about": "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema.", "pearls": 0, "happy": 30, "sold_at": []},
 		{"id": "doll_forway", "name": "Forway rag doll", "about": "A mix of every kingdom's clothes.", "pearls": 18, "happy": 30, "sold_at": ["Forway"]}
 	]
 }

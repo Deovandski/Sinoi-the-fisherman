@@ -709,6 +709,10 @@ msgstr "추운 곳에서만 자라는 덩굴의 끊어진 한 가닥."
 msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
 msgstr "강인한 사막의 작은 물고기. 진흙 속으로 다시 꿈틀대며 들어가기 전에 탭해서 끌어올려요."
 
+#. data/itanema.json: gifts.zico_gift.about
+msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
+msgstr "빨간 천으로 싼 장난감. 지코 하프 크루로가 이타네마에게 주는 선물이에요."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "낚시 여행은 %s 들어요. 가진 돈은 %s."
@@ -1493,6 +1497,10 @@ msgstr "잡은 걸 가져와요, 제값 쳐줄게요!"
 msgid "Bring one"
 msgstr "한 마리 가져오기"
 
+#. data/intro_quests.json: steps.bring_cakes.title
+msgid "Bring them to Itanema"
+msgstr "이타네마에게 가져가기"
+
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
 msgstr "부러진 부리 호텔"
@@ -1539,6 +1547,10 @@ msgstr "버튼 모양"
 
 msgid "Buttons"
 msgstr "버튼"
+
+#. data/intro_quests.json: steps.buy_cakes.title
+msgid "Buy 10 Finger Cakes"
+msgstr "핑거 케이크 10개 사기"
 
 msgid "Buy and carry"
 msgstr "사서 가져가기"
@@ -1661,6 +1673,7 @@ msgstr "트루타와 나무 조각"
 msgid "Carved Zanfuku"
 msgstr "잔후쿠 나무 조각"
 
+#. data/intro_quests.json: steps.catch.text
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "물이 있는 곳 어디서든 낚싯줄을 던져 물고기를 낚으세요."
 
@@ -1712,6 +1725,7 @@ msgstr "물고기 500마리를 낚으세요."
 msgid "Catch a Fihi."
 msgstr "피히를 낚으세요."
 
+#. data/intro_quests.json: steps.catch.title
 msgid "Catch a fish"
 msgstr "물고기 낚기"
 
@@ -3094,6 +3108,10 @@ msgstr "핑거 케이크"
 msgid "Finger Cake Pack"
 msgstr "핑거 케이크 꾸러미"
 
+#, c-format
+msgid "Finger Cakes: %d of %d"
+msgstr "핑거 케이크: %d / %d"
+
 msgid "Finished"
 msgstr "끝난 것"
 
@@ -3669,6 +3687,14 @@ msgstr "프리이시 축제에서 화이트 라운디에게 물고기를 주세�
 msgid "Give a White Roundie a fish."
 msgstr "화이트 라운디에게 물고기를 주세요."
 
+#. data/intro_quests.json: steps.bring_cakes.text
+msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
+msgstr "산비의 집에서 이타네마에게 핑거 케이크 10개를 주세요."
+
+#. data/intro_quests.json: steps.give_gift.title
+msgid "Give the gift to Itanema"
+msgstr "이타네마에게 선물 주기"
+
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
 msgstr "물고기 주기"
@@ -3676,6 +3702,10 @@ msgstr "물고기 주기"
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
 msgstr "서두르라고 물고기 주기"
+
+#. data/intro_quests.json: steps.give_gift.text
+msgid "Give Zico's gift to Itanema at Home in Sanbi."
+msgstr "산비의 집에서 지코의 선물을 이타네마에게 주세요."
 
 #, c-format
 msgid "Give: %s"
@@ -3721,11 +3751,16 @@ msgstr "게임이나 하러 가요. 그래도 개발자거나 호기심 많은 �
 msgid "Go through it all"
 msgstr "전부 뒤져 보기"
 
+#. data/intro_quests.json: steps.sleep.title
 msgid "Go to sleep"
 msgstr "잠자기"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "이곳으로 가요. 릴을 돌려 방법을 고르세요: 기본 요금인 왕국의 공용 마차(바다에서는 공용 배), 공짜지만 느린 걷기, 침상과 호위가 있는 전용 마차, 에구아가 있다면 에구아 타기. 가끔 상인들이 공짜로 태워 주기도 해요. 요금은 가는 길의 모든 칸으로 계산해요."
+
+#. data/intro_quests.json: steps.go_waterfall.title
+msgid "Go to Waterfall"
+msgstr "워터폴로 가기"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -4232,6 +4267,10 @@ msgstr[0] "%d개를 끌어올렸어요!"
 #, c-format
 msgid "Have %s/%d"
 msgstr "%s/%d 보유"
+
+#. data/intro_quests.json: cards.zico
+msgid "He also has a gift for Itanema!"
+msgstr "이타네마에게 줄 선물도 있대요!"
 
 #. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
@@ -4752,6 +4791,9 @@ msgstr "이타네마"
 msgid "Itanema and the endings"
 msgstr "이타네마와 엔딩"
 
+msgid "Itanema has her Finger Cakes!"
+msgstr "이타네마가 핑거 케이크를 받았어요!"
+
 msgid "Itanema is fine at home."
 msgstr "이타네마는 집에서 잘 지내요."
 
@@ -4763,6 +4805,10 @@ msgstr "이타네마가 집에서 슬퍼해요. 그녀가 걱정돼서 싸움이
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "이타네마가 집에서 아주 슬퍼해요. 그녀가 걱정돼서 싸움이 훨씬 어렵고, 더 빨리 지쳐요."
+
+#. data/intro_quests.json: cards.cakes
+msgid "Itanema wants Finger Cakes!"
+msgstr "이타네마가 핑거 케이크를 먹고 싶어 해요!"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4802,6 +4848,7 @@ msgstr "장신구"
 msgid "Join in"
 msgstr "함께하기"
 
+#. data/intro_quests.json: cards.end
 msgid "Journal"
 msgstr "일지"
 
@@ -5050,6 +5097,10 @@ msgstr "달리게 둬요..."
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "뒤지게 두기"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Let's go!"
+msgstr "가자!"
 
 #, c-format
 msgid "Level %d"
@@ -7528,9 +7579,11 @@ msgstr[0] "물고기 %d마리 판매: %s"
 msgid "Sell 500 fish."
 msgstr "물고기 500마리를 파세요."
 
+#. data/intro_quests.json: steps.sell.title
 msgid "Sell a fish"
 msgstr "물고기 팔기"
 
+#. data/intro_quests.json: steps.sell.text
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
 msgstr "시장에서 물고기를 파세요."
@@ -7656,6 +7709,10 @@ msgstr "그녀에게는 하루 %d펄과 가끔 선물이 필요해요."
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "그녀는 메모를 하고 값을 치른다. +%d XP."
+
+#. data/intro_quests.json: cards.cakes
+msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
+msgstr "시노이의 손을 잡아끌어요: 워터폴의 핑거 케이크, 사 줘요!"
 
 #, c-format
 msgid "Shiny %s"
@@ -7882,6 +7939,7 @@ msgstr "건너뛰기"
 msgid "Sleep"
 msgstr "잠자기"
 
+#. data/intro_quests.json: steps.sleep.text
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "하룻밤 자기: 산비의 집, 여관, 또는 길 위에서."
 
@@ -8631,6 +8689,10 @@ msgstr "테스트 중"
 msgid "Thank them and walk on"
 msgstr "고맙다고 하고 계속 가기"
 
+#. data/intro_quests.json: cards.zico
+msgid "Thanks"
+msgstr "고마워요"
+
 msgid "Thanks, but no"
 msgstr "고맙지만 사양할게요"
 
@@ -9089,6 +9151,7 @@ msgstr "모든 등장인물이 당신에게 고개 숙여 인사해요. #Husband
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr "소문이 식었어요: 전설의 %s을(를) %s에서 제때 낚지 못했어요."
 
+#. data/intro_quests.json: cards.end
 msgid "The world is yours!"
 msgstr "세상은 당신의 것!"
 
@@ -9466,6 +9529,10 @@ msgstr "500칸을 여행하세요."
 msgid "Travel here"
 msgstr "여기로 이동"
 
+#. data/intro_quests.json: steps.go_waterfall.text
+msgid "Travel up the road from Sanbi to Waterfall."
+msgstr "산비에서 길을 따라 워터폴까지 가세요."
+
 #, c-format
 msgid "Travel: %s"
 msgstr "여행: %s"
@@ -9608,6 +9675,7 @@ msgstr "%s 달성"
 msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
 msgstr "개발자 모드를 잠금 해제하면 모든 테스트 화면과 준비된 저장 파일이 열리지만, 이 게임은 더 이상 업적을 얻지 못해요. 새 게임을 시작하면 다시 잠겨요."
 
+#. data/intro_quests.json: cards.end
 msgid "Unsure? See the quests!"
 msgstr "잘 모르겠다면? 퀘스트를 보세요!"
 
@@ -9789,6 +9857,10 @@ msgstr "워터폴 아래 부두"
 msgid "Waterfall upper docks"
 msgstr "워터폴 위 부두"
 
+#. data/intro_quests.json: steps.buy_cakes.text
+msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."
+msgstr "워터폴 식당에서 핑거 케이크를 팔아요. 배낭에 10개를 챙기세요."
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "손 흔들고 계속 가기"
@@ -9854,6 +9926,7 @@ msgstr "게임이 받는 것"
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "가져간 것으로 빚이 다 갚아졌어요. 배지는 깨끗하지만, 포웨이는 다시는 빌려주지 않아요."
 
+#. data/intro_quests.json: cards.end
 msgid "What to do next?"
 msgstr "이제 뭘 할까요?"
 
@@ -10224,6 +10297,14 @@ msgstr "잔후쿠 눈"
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
 msgstr "나리 젤 가게가 잔후쿠의 눈을 말리고 갈아 만든 나리 젤. 눈 밑에 살짝 바르면 어두운 물이 더 잘 보여요."
+
+#. data/intro_quests.json: cards.zico
+msgid "Zico Half-Cruro says hi!"
+msgstr "지코 하프 크루로가 인사해요!"
+
+#. data/itanema.json: gifts.zico_gift.name
+msgid "Zico's gift"
+msgstr "지코의 선물"
 
 msgid "Zone"
 msgstr "해역"

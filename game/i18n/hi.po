@@ -711,6 +711,10 @@ msgstr "उस बेल का टूटा हुआ टुकड़ा जो
 msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
 msgstr "रेगिस्तान की एक मज़बूत छोटी मछली। कीचड़ में वापस सरकने से पहले टैप करके निकाल लो।"
 
+#. data/itanema.json: gifts.zico_gift.about
+msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
+msgstr "लाल कपड़े में लिपटा खिलौना, ज़ीको हाफ़-क्रूरो की ओर से इटानेमा के लिए।"
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "एक फेरे का ख़र्च %s; आपके पास %s।"
@@ -1498,6 +1502,10 @@ msgstr "अपनी पकड़ लाओ, मैं सही दाम द�
 msgid "Bring one"
 msgstr "एक लेकर आएँ"
 
+#. data/intro_quests.json: steps.bring_cakes.title
+msgid "Bring them to Itanema"
+msgstr "इसे इटानेमा तक ले जाओ"
+
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
 msgstr "टूटी चोंच होटल"
@@ -1544,6 +1552,10 @@ msgstr "बटनों की शैली"
 
 msgid "Buttons"
 msgstr "बटन"
+
+#. data/intro_quests.json: steps.buy_cakes.title
+msgid "Buy 10 Finger Cakes"
+msgstr "10 फ़िंगर केक ख़रीदो"
 
 msgid "Buy and carry"
 msgstr "खरीदो और साथ ले चलो"
@@ -1666,6 +1678,7 @@ msgstr "नक़्क़ाशीदार ट्रुटावा"
 msgid "Carved Zanfuku"
 msgstr "नक़्क़ाशीदार ज़ानफ़ुकु"
 
+#. data/intro_quests.json: steps.catch.text
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "जहाँ भी पानी हो, डोर डालो और एक मछली पकड़ो।"
 
@@ -1717,6 +1730,7 @@ msgstr "500 मछलियाँ पकड़ें।"
 msgid "Catch a Fihi."
 msgstr "एक फ़ीही पकड़ें।"
 
+#. data/intro_quests.json: steps.catch.title
 msgid "Catch a fish"
 msgstr "एक मछली पकड़ो"
 
@@ -3129,6 +3143,10 @@ msgstr "फ़िंगर केक"
 msgid "Finger Cake Pack"
 msgstr "फ़िंगर केक पोटली"
 
+#, c-format
+msgid "Finger Cakes: %d of %d"
+msgstr "फ़िंगर केक: %d में से %d"
+
 msgid "Finished"
 msgstr "पूरी हुई"
 
@@ -3704,6 +3722,14 @@ msgstr "फ़्रीइश के मेले में किसी व्�
 msgid "Give a White Roundie a fish."
 msgstr "किसी व्हाइट राउंडी को एक मछली दें।"
 
+#. data/intro_quests.json: steps.bring_cakes.text
+msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
+msgstr "सनबी में घर पर इटानेमा को 10 फ़िंगर केक दो।"
+
+#. data/intro_quests.json: steps.give_gift.title
+msgid "Give the gift to Itanema"
+msgstr "इटानेमा को तोहफ़ा दो"
+
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
 msgstr "उन्हें एक मछली दें"
@@ -3711,6 +3737,10 @@ msgstr "उन्हें एक मछली दें"
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
 msgstr "जल्दी के लिए उन्हें एक मछली दें"
+
+#. data/intro_quests.json: steps.give_gift.text
+msgid "Give Zico's gift to Itanema at Home in Sanbi."
+msgstr "सनबी में घर पर ज़ीको का तोहफ़ा इटानेमा को दो।"
 
 #, c-format
 msgid "Give: %s"
@@ -3756,11 +3786,16 @@ msgstr "जाओ, गेम खेलो, पर अगर तुम डेव�
 msgid "Go through it all"
 msgstr "सब छान मारो"
 
+#. data/intro_quests.json: steps.sleep.title
 msgid "Go to sleep"
 msgstr "सो जाओ"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "इस जगह जाएँ। तरीक़ा चुनने के लिए रील घुमाएँ: सामान्य किराए पर राज्य की साझा गाड़ी (समंदर में साझा नाव), मुफ़्त पर धीमा पैदल, बर्थ और रक्षक वाली निजी गाड़ी, या एगुआ हो तो उस पर सवारी। कभी-कभी व्यापारी मुफ़्त सवारी देते हैं। किराया रास्ते के हर घेरे को गिनता है।"
+
+#. data/intro_quests.json: steps.go_waterfall.title
+msgid "Go to Waterfall"
+msgstr "वॉटरफ़ॉल जाओ"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -4272,6 +4307,10 @@ msgstr[1] "%d शिकार खींचे!"
 #, c-format
 msgid "Have %s/%d"
 msgstr "पास %s/%d"
+
+#. data/intro_quests.json: cards.zico
+msgid "He also has a gift for Itanema!"
+msgstr "उसके पास इटानेमा के लिए एक तोहफ़ा भी है!"
 
 #. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
@@ -4795,6 +4834,9 @@ msgstr "इटानेमा"
 msgid "Itanema and the endings"
 msgstr "इटानेमा और अंत"
 
+msgid "Itanema has her Finger Cakes!"
+msgstr "इटानेमा को उसके फ़िंगर केक मिल गए!"
+
 msgid "Itanema is fine at home."
 msgstr "इटानेमा घर पर ठीक है।"
 
@@ -4806,6 +4848,10 @@ msgstr "इटानेमा घर पर उदास है। उसकी 
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "इटानेमा घर पर बहुत उदास है। उसकी चिंता से उसकी लड़ाइयाँ बहुत मुश्किल होती हैं, और वह जल्दी थकता है।"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Itanema wants Finger Cakes!"
+msgstr "इटानेमा को फ़िंगर केक चाहिए!"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4845,6 +4891,7 @@ msgstr "गहना"
 msgid "Join in"
 msgstr "शामिल हों"
 
+#. data/intro_quests.json: cards.end
 msgid "Journal"
 msgstr "डायरी"
 
@@ -5093,6 +5140,10 @@ msgstr "उसे भागने दें..."
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "उन्हें देखने दें"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Let's go!"
+msgstr "चलो!"
 
 #, c-format
 msgid "Level %d"
@@ -7578,9 +7629,11 @@ msgstr[1] "%d मछलियाँ बेचें: %s"
 msgid "Sell 500 fish."
 msgstr "500 मछलियाँ बेचें।"
 
+#. data/intro_quests.json: steps.sell.title
 msgid "Sell a fish"
 msgstr "एक मछली बेचो"
 
+#. data/intro_quests.json: steps.sell.text
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
 msgstr "बाज़ार में एक मछली बेचें।"
@@ -7708,6 +7761,10 @@ msgstr "उसे रोज़ %d पर्ल और कभी-कभी एक
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "वह नोट्स लेती है और तुम्हें पैसे देती है। +%d XP।"
+
+#. data/intro_quests.json: cards.cakes
+msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
+msgstr "वह सिनोई का हाथ खींचती है: वॉटरफ़ॉल के फ़िंगर केक, प्लीज़!"
 
 #, c-format
 msgid "Shiny %s"
@@ -7936,6 +7993,7 @@ msgstr "छोड़ें"
 msgid "Sleep"
 msgstr "सोएँ"
 
+#. data/intro_quests.json: steps.sleep.text
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "एक रात सो जाओ: सनबी में घर पर, सराय में या रास्ते में।"
 
@@ -8686,6 +8744,10 @@ msgstr "परीक्षण में"
 msgid "Thank them and walk on"
 msgstr "शुक्रिया कहें और आगे बढ़ें"
 
+#. data/intro_quests.json: cards.zico
+msgid "Thanks"
+msgstr "धन्यवाद"
+
 msgid "Thanks, but no"
 msgstr "शुक्रिया, पर नहीं"
 
@@ -9145,6 +9207,7 @@ msgstr "पूरी कास्ट आपके आगे झुकती ह�
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr "ख़बर ठंडी पड़ गई: कोई पौराणिक %s समय पर %s में नहीं पकड़ी गई।"
 
+#. data/intro_quests.json: cards.end
 msgid "The world is yours!"
 msgstr "दुनिया तुम्हारी है!"
 
@@ -9522,6 +9585,10 @@ msgstr "500 घेरे सफ़र करें।"
 msgid "Travel here"
 msgstr "यहाँ जाएँ"
 
+#. data/intro_quests.json: steps.go_waterfall.text
+msgid "Travel up the road from Sanbi to Waterfall."
+msgstr "सनबी से सड़क पकड़कर वॉटरफ़ॉल जाओ।"
+
 #, c-format
 msgid "Travel: %s"
 msgstr "सफ़र: %s"
@@ -9664,6 +9731,7 @@ msgstr "खुली: %s"
 msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
 msgstr "डेव मोड अनलॉक करने से हर टेस्ट स्क्रीन और तैयार सेव खुल जाते हैं, लेकिन यह गेम अब उपलब्धियाँ नहीं कमाएगा। नया गेम इसे फिर से लॉक कर देता है।"
 
+#. data/intro_quests.json: cards.end
 msgid "Unsure? See the quests!"
 msgstr "पक्का नहीं? खोजें देखो!"
 
@@ -9845,6 +9913,10 @@ msgstr "वॉटरफ़ॉल निचला घाट"
 msgid "Waterfall upper docks"
 msgstr "वॉटरफ़ॉल ऊपरी घाट"
 
+#. data/intro_quests.json: steps.buy_cakes.text
+msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."
+msgstr "वॉटरफ़ॉल का भोजनालय फ़िंगर केक बेचता है। अपने बस्ते में 10 रखो।"
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "हाथ हिलाकर आगे बढ़ें"
@@ -9911,6 +9983,7 @@ msgstr "गेम क्या सुनता है"
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "जो लिया गया उससे क़र्ज़ पूरा चुक गया। उसका बैज साफ़ है, पर फ़ॉरवे उसे फिर कभी उधार नहीं देगा।"
 
+#. data/intro_quests.json: cards.end
 msgid "What to do next?"
 msgstr "आगे क्या करें?"
 
@@ -10284,6 +10357,14 @@ msgstr "ज़ानफ़ुकु की आँखें"
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
 msgstr "ज़ानफ़ुकु की आँखें, नरी जेल की दुकान ने सुखाकर नरी जेल में पीसीं। आँखों के नीचे थोड़ा सा, और अँधेरा पानी पढ़ना आसान।"
+
+#. data/intro_quests.json: cards.zico
+msgid "Zico Half-Cruro says hi!"
+msgstr "ज़ीको हाफ़-क्रूरो नमस्ते कहता है!"
+
+#. data/itanema.json: gifts.zico_gift.name
+msgid "Zico's gift"
+msgstr "ज़ीको का तोहफ़ा"
 
 msgid "Zone"
 msgstr "ज़ोन"

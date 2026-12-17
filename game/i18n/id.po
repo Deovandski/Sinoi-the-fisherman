@@ -709,6 +709,10 @@ msgstr "Sulur robek dari tanaman yang hanya tumbuh di tempat dingin."
 msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
 msgstr "Ikan gurun kecil yang tangguh. Ketuk untuk menariknya sebelum ia menggeliat kembali ke lumpur."
 
+#. data/itanema.json: gifts.zico_gift.about
+msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
+msgstr "Mainan terbungkus kain merah, dari Zico Half-Cruro untuk Itanema."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "Satu perjalanan memancing %s; kamu punya %s."
@@ -1493,6 +1497,10 @@ msgstr "Bawa hasil tangkapanmu, aku bayar adil!"
 msgid "Bring one"
 msgstr "Bawa satu"
 
+#. data/intro_quests.json: steps.bring_cakes.title
+msgid "Bring them to Itanema"
+msgstr "Bawa ke Itanema"
+
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
 msgstr "Hotel Paruh Patah"
@@ -1539,6 +1547,10 @@ msgstr "Gaya tombol"
 
 msgid "Buttons"
 msgstr "Tombol"
+
+#. data/intro_quests.json: steps.buy_cakes.title
+msgid "Buy 10 Finger Cakes"
+msgstr "Beli 10 Finger Cake"
 
 msgid "Buy and carry"
 msgstr "Beli dan bawa"
@@ -1661,6 +1673,7 @@ msgstr "Trutawa ukiran"
 msgid "Carved Zanfuku"
 msgstr "Zanfuku ukiran"
 
+#. data/intro_quests.json: steps.catch.text
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "Lempar tali pancing di mana pun ada air dan daratkan seekor ikan."
 
@@ -1712,6 +1725,7 @@ msgstr "Tangkap 500 ikan."
 msgid "Catch a Fihi."
 msgstr "Tangkap seekor Fihi."
 
+#. data/intro_quests.json: steps.catch.title
 msgid "Catch a fish"
 msgstr "Tangkap seekor ikan"
 
@@ -3094,6 +3108,10 @@ msgstr "Finger Cake"
 msgid "Finger Cake Pack"
 msgstr "Bungkusan Finger Cake"
 
+#, c-format
+msgid "Finger Cakes: %d of %d"
+msgstr "Finger Cake: %d dari %d"
+
 msgid "Finished"
 msgstr "Selesai"
 
@@ -3669,6 +3687,14 @@ msgstr "Beri seekor ikan kepada White Roundie saat festival di Freeish."
 msgid "Give a White Roundie a fish."
 msgstr "Beri seekor ikan kepada White Roundie."
 
+#. data/intro_quests.json: steps.bring_cakes.text
+msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
+msgstr "Berikan 10 Finger Cake kepada Itanema di Rumah di Sanbi."
+
+#. data/intro_quests.json: steps.give_gift.title
+msgid "Give the gift to Itanema"
+msgstr "Berikan hadiah kepada Itanema"
+
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
 msgstr "Beri mereka ikan"
@@ -3676,6 +3702,10 @@ msgstr "Beri mereka ikan"
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
 msgstr "Beri mereka ikan supaya cepat"
+
+#. data/intro_quests.json: steps.give_gift.text
+msgid "Give Zico's gift to Itanema at Home in Sanbi."
+msgstr "Berikan hadiah Zico kepada Itanema di Rumah di Sanbi."
 
 #, c-format
 msgid "Give: %s"
@@ -3721,11 +3751,16 @@ msgstr "Mending main gimnya saja, tapi kalau kamu dev, atau tipe yang penasaran,
 msgid "Go through it all"
 msgstr "Geledah semuanya"
 
+#. data/intro_quests.json: steps.sleep.title
 msgid "Go to sleep"
 msgstr "Pergi tidur"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Pergi ke tempat ini. Putar gulungan untuk memilih caranya: Gerobak Bersama kerajaan (atau Perahu Bersama di laut) dengan ongkos biasa, berjalan kaki gratis tapi lebih lambat, Gerobak Pribadi dengan ranjang dan pengawal, atau kalau punya Egua, menungganginya. Kadang para pedagang menawarkan tumpangan gratis. Ongkosnya menghitung setiap lingkaran di sepanjang jalan."
+
+#. data/intro_quests.json: steps.go_waterfall.title
+msgid "Go to Waterfall"
+msgstr "Pergi ke Waterfall"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -4232,6 +4267,10 @@ msgstr[0] "%d tangkapan ditarik!"
 #, c-format
 msgid "Have %s/%d"
 msgstr "Punya %s/%d"
+
+#. data/intro_quests.json: cards.zico
+msgid "He also has a gift for Itanema!"
+msgstr "Dia juga punya hadiah untuk Itanema!"
 
 #. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
@@ -4752,6 +4791,9 @@ msgstr "Itanema"
 msgid "Itanema and the endings"
 msgstr "Itanema dan akhir cerita"
 
+msgid "Itanema has her Finger Cakes!"
+msgstr "Itanema sudah dapat Finger Cake-nya!"
+
 msgid "Itanema is fine at home."
 msgstr "Itanema baik-baik saja di rumah."
 
@@ -4763,6 +4805,10 @@ msgstr "Itanema sedih di rumah. Khawatir tentangnya membuat pertarungannya lebih
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "Itanema sangat sedih di rumah. Khawatir tentangnya membuat pertarungannya jauh lebih sulit, dan ia lebih cepat lelah."
+
+#. data/intro_quests.json: cards.cakes
+msgid "Itanema wants Finger Cakes!"
+msgstr "Itanema mau Finger Cake!"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4802,6 +4848,7 @@ msgstr "Perhiasan"
 msgid "Join in"
 msgstr "Ikut bergabung"
 
+#. data/intro_quests.json: cards.end
 msgid "Journal"
 msgstr "Jurnal"
 
@@ -5050,6 +5097,10 @@ msgstr "Biarkan dia lari..."
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "Biarkan mereka memeriksa"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Let's go!"
+msgstr "Ayo!"
 
 #, c-format
 msgid "Level %d"
@@ -7528,9 +7579,11 @@ msgstr[0] "Jual %d ikan: %s"
 msgid "Sell 500 fish."
 msgstr "Jual 500 ikan."
 
+#. data/intro_quests.json: steps.sell.title
 msgid "Sell a fish"
 msgstr "Jual seekor ikan"
 
+#. data/intro_quests.json: steps.sell.text
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
 msgstr "Jual ikan di pasar."
@@ -7656,6 +7709,10 @@ msgstr "Ia butuh %d Pearls sehari, dan hadiah sesekali."
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "Dia mencatat dan membayarmu. +%d XP."
+
+#. data/intro_quests.json: cards.cakes
+msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
+msgstr "Dia menarik tangan Sinoi: Finger Cake dari Waterfall, ya!"
 
 #, c-format
 msgid "Shiny %s"
@@ -7882,6 +7939,7 @@ msgstr "Lewati"
 msgid "Sleep"
 msgstr "Tidur"
 
+#. data/intro_quests.json: steps.sleep.text
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "Tidur semalam: di rumah di Sanbi, di penginapan, atau di jalan."
 
@@ -8631,6 +8689,10 @@ msgstr "Sedang diuji"
 msgid "Thank them and walk on"
 msgstr "Berterima kasih dan terus jalan"
 
+#. data/intro_quests.json: cards.zico
+msgid "Thanks"
+msgstr "Terima kasih"
+
 msgid "Thanks, but no"
 msgstr "Terima kasih, tidak"
 
@@ -9089,6 +9151,7 @@ msgstr "Seluruh pemeran membungkuk kepadamu. Kamu jauh lebih baik daripada Sinoi
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr "Jejaknya sudah dingin: tidak ada %s legendaris yang didaratkan di %s tepat waktu."
 
+#. data/intro_quests.json: cards.end
 msgid "The world is yours!"
 msgstr "Dunia milikmu!"
 
@@ -9466,6 +9529,10 @@ msgstr "Tempuh 500 lingkaran."
 msgid "Travel here"
 msgstr "Bepergian ke sini"
 
+#. data/intro_quests.json: steps.go_waterfall.text
+msgid "Travel up the road from Sanbi to Waterfall."
+msgstr "Ikuti jalan dari Sanbi naik ke Waterfall."
+
 #, c-format
 msgid "Travel: %s"
 msgstr "Bepergian: %s"
@@ -9608,6 +9675,7 @@ msgstr "Terbuka: %s"
 msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
 msgstr "Membuka Mode Dev membuka semua layar uji dan simpanan siap pakai, tetapi permainan ini tidak akan mendapat pencapaian lagi. Permainan baru menguncinya lagi."
 
+#. data/intro_quests.json: cards.end
 msgid "Unsure? See the quests!"
 msgstr "Bingung? Lihat misinya!"
 
@@ -9789,6 +9857,10 @@ msgstr "Dermaga bawah Waterfall"
 msgid "Waterfall upper docks"
 msgstr "Dermaga atas Waterfall"
 
+#. data/intro_quests.json: steps.buy_cakes.text
+msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."
+msgstr "Restoran Waterfall menjual Finger Cake. Bawa 10 di ransel."
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "Melambai dan terus jalan"
@@ -9854,6 +9926,7 @@ msgstr "Yang didengar game"
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "Yang mereka ambil sudah melunasinya. Lencananya bersih, tetapi Forway tidak akan meminjaminya lagi."
 
+#. data/intro_quests.json: cards.end
 msgid "What to do next?"
 msgstr "Apa selanjutnya?"
 
@@ -10224,6 +10297,14 @@ msgstr "Mata Zanfuku"
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
 msgstr "Mata Zanfuku, dikeringkan dan digiling menjadi gel nari oleh Toko Gel Nari. Sedikit di bawah mata, dan air yang gelap lebih mudah dibaca."
+
+#. data/intro_quests.json: cards.zico
+msgid "Zico Half-Cruro says hi!"
+msgstr "Zico Half-Cruro menyapa!"
+
+#. data/itanema.json: gifts.zico_gift.name
+msgid "Zico's gift"
+msgstr "Hadiah Zico"
 
 msgid "Zone"
 msgstr "Zona"

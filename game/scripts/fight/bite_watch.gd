@@ -90,7 +90,7 @@ func _ready() -> void:
 ## Do the helpers show (see above)? While the first step "Catch a fish" is
 ## open, or once `help_after_misses` bites in a row slipped away.
 static func helps(save: Dictionary) -> bool:
-	if Quests.first_open(save, "catch"):
+	if IntroQuests.open(save, "catch"):
 		return true
 	var after := int(TimeKeeper.rules().get("bite_watch", {}).get("help_after_misses", 3))
 	return int(save.get("play", {}).get("bite_misses", 0)) >= after

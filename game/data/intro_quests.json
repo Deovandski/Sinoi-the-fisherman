@@ -1,0 +1,33 @@
+{
+	"_about": [
+		"The intro quest line (issue #887): the quests a new game hands out, stage by stage, until Sinoi knows his way round. IntroQuests (scripts/map/intro_quests.gd) reads it.",
+		"Each stage's steps are handed out together, tracked. A done step stays on the tracker with its light on until the whole stage is done (#855). Then the next stage's card shows, and its button hands that stage out.",
+		"Stage 1 is the first steps (issue #840, Deovandski: \"Catch a fish. Sell a fish. Go to sleep. Those 3 quests basically stablish the barebone of the game\").",
+		"Stages 2 and 3 are Deovandski's (issue #887): \"Zico Half-Cruro says hi! He also has a gift for Itanema!\", then \"Give gift to Itanema\"; then \"an animation of Itanema thinking of finger cake appears, pulling on Sinoi to go get for her\", then \"Go to Waterfall (use the flash to guide the user)\", \"Buy 10 Finger cakes. (No flash)\", \"Bring to Itanema. (No flash)\". \"Then that's the end of the init quests.\"",
+		"After the last stage the 'end' card shows once (issue #840: \"What to do next? The world is yours! Unsure? See the quests!\").",
+		"A step is done by 'done': {'stat': an Achievements stat that grew past where it stood when the step was handed out}, {'woke': true} (a night's sleep), {'at': a place he's at}, {'carry': [dishes], 'goal': n} (that many Finger Cakes in his backpack; a pack counts each cake left), or {'event': a name the game reports with IntroQuests.event()}.",
+		"'glow' names what glows while the step is open (Glow): 'market' (the place card's Market button, not while Go fishing glows there), 'fishmonger' (the market's tile), 'home' and 'give' (Sanbi's Home button and the gift's Give button), 'travel' (the place's marker on the world map and its Travel button). 'place' limits it to one place.",
+		"'icon' is {'hud': a HudIcons name}, {'item': a backpack item's art} or {'art': a picture under assets/placeholder/}.",
+		"A card's 'sheet' (and 'tag') is a placeholder animation; 'frames' is a list of pictures shown in turn. 'item' shows that toy under it. 'gives' puts a toy in his backpack (or his hand, when it's full) as the stage is handed out."
+	],
+	"stages": [
+		{"id": "basics", "steps": ["catch", "sell", "sleep"]},
+		{"id": "zico", "card": "zico", "steps": ["give_gift"]},
+		{"id": "cakes", "card": "cakes", "steps": ["go_waterfall", "buy_cakes", "bring_cakes"]}
+	],
+	"steps": {
+		"catch": {"title": "Catch a fish", "text": "Cast a line anywhere with water and land a fish.", "icon": {"hud": "hook"}, "done": {"stat": "fish_caught"}},
+		"sell": {"title": "Sell a fish", "text": "Sell a fish at a market.", "icon": {"hud": "market"}, "done": {"stat": "fish_sold"}, "glow": ["market", "fishmonger"]},
+		"sleep": {"title": "Go to sleep", "text": "Sleep a night: at home in Sanbi, at an inn, or on the road.", "icon": {"hud": "home"}, "done": {"woke": true}},
+		"give_gift": {"title": "Give the gift to Itanema", "text": "Give Zico's gift to Itanema at Home in Sanbi.", "icon": {"item": "junk_toy_zico_gift"}, "done": {"event": "give_gift"}, "glow": ["home", "give"], "place": "Sanbi"},
+		"go_waterfall": {"title": "Go to Waterfall", "text": "Travel up the road from Sanbi to Waterfall.", "icon": {"hud": "road"}, "done": {"at": "Waterfall"}, "glow": ["travel"], "place": "Waterfall"},
+		"buy_cakes": {"title": "Buy 10 Finger Cakes", "text": "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack.", "icon": {"art": "food/food_cake_icon16.png"}, "done": {"carry": ["finger_cake", "finger_cake_pack"], "goal": 10}},
+		"bring_cakes": {"title": "Bring them to Itanema", "text": "Give Itanema 10 Finger Cakes at Home in Sanbi.", "icon": {"hud": "home"}, "done": {"event": "bring_cakes"}}
+	},
+	"cards": {
+		"zico": {"title": "Zico Half-Cruro says hi!", "lines": ["He also has a gift for Itanema!"], "sheet": "characters/zico", "tag": "hi", "item": "junk_toy_zico_gift", "button": "Thanks", "gives": "zico_gift"},
+		"cakes": {"title": "Itanema wants Finger Cakes!", "lines": ["She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"], "frames": ["home/itanema_cake_0.png", "home/itanema_cake_1.png", "home/itanema_cake_2.png", "home/itanema_cake_3.png"], "button": "Let's go!"},
+		"end": {"icon": {"hud": "journal"}, "title": "What to do next?", "lines": ["The world is yours!", "Unsure? See the quests!"], "button": "Journal"}
+	},
+	"bring_goal": 10
+}

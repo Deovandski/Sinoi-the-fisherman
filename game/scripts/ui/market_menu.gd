@@ -252,7 +252,7 @@ func _build() -> void:
 		row.add_child(spacer)
 	# The first step "Sell a fish" (#880): the Fishmonger glows, like Go
 	# fishing in a new game.
-	if Quests.first_open(_save(), "sell"):
+	if IntroQuests.glows(_save(), "fishmonger"):
 		Glow.on(tiles.filter(func(t): return str(t.get_meta("section", "")) == "market"))
 
 

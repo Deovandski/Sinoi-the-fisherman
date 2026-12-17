@@ -711,6 +711,10 @@ msgstr "Un trozo arrancado de la liana que solo crece donde hace frío."
 msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
 msgstr "Un pececillo duro del desierto. Tócalo para sacarlo antes de que se vuelva a meter en el barro."
 
+#. data/itanema.json: gifts.zico_gift.about
+msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
+msgstr "Un juguete envuelto en tela roja, de Zico Half-Cruro para Itanema."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "Una salida cuesta %s; tienes %s."
@@ -1498,6 +1502,10 @@ msgstr "¡Tráeme tu pesca, pago bien!"
 msgid "Bring one"
 msgstr "Trae uno"
 
+#. data/intro_quests.json: steps.bring_cakes.title
+msgid "Bring them to Itanema"
+msgstr "Llévaselos a Itanema"
+
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
 msgstr "Hotel Pico Roto"
@@ -1544,6 +1552,10 @@ msgstr "Estilo de botones"
 
 msgid "Buttons"
 msgstr "Botones"
+
+#. data/intro_quests.json: steps.buy_cakes.title
+msgid "Buy 10 Finger Cakes"
+msgstr "Compra 10 Finger Cakes"
 
 msgid "Buy and carry"
 msgstr "Comprar y llevar"
@@ -1666,6 +1678,7 @@ msgstr "Trutawa tallado"
 msgid "Carved Zanfuku"
 msgstr "Zanfuku tallado"
 
+#. data/intro_quests.json: steps.catch.text
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "Echa el sedal en cualquier sitio con agua y saca un pez."
 
@@ -1717,6 +1730,7 @@ msgstr "Pesca 500 peces."
 msgid "Catch a Fihi."
 msgstr "Pesca un Fihi."
 
+#. data/intro_quests.json: steps.catch.title
 msgid "Catch a fish"
 msgstr "Pesca un pez"
 
@@ -3129,6 +3143,10 @@ msgstr "Finger Cake"
 msgid "Finger Cake Pack"
 msgstr "Paquete de Finger Cakes"
 
+#, c-format
+msgid "Finger Cakes: %d of %d"
+msgstr "Finger Cakes: %d de %d"
+
 msgid "Finished"
 msgstr "Terminadas"
 
@@ -3704,6 +3722,14 @@ msgstr "Dale un pez a un White Roundie en el festival de Freeish."
 msgid "Give a White Roundie a fish."
 msgstr "Dale un pez a un White Roundie."
 
+#. data/intro_quests.json: steps.bring_cakes.text
+msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
+msgstr "Dale 10 Finger Cakes a Itanema en Casa, en Sanbi."
+
+#. data/intro_quests.json: steps.give_gift.title
+msgid "Give the gift to Itanema"
+msgstr "Dale el regalo a Itanema"
+
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
 msgstr "Darles un pez"
@@ -3711,6 +3737,10 @@ msgstr "Darles un pez"
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
 msgstr "Darles un pez para que se den prisa"
+
+#. data/intro_quests.json: steps.give_gift.text
+msgid "Give Zico's gift to Itanema at Home in Sanbi."
+msgstr "Dale el regalo de Zico a Itanema en Casa, en Sanbi."
 
 #, c-format
 msgid "Give: %s"
@@ -3756,11 +3786,16 @@ msgstr "Mejor ve a jugar, pero si eres dev, o del tipo curioso, ¡Deo quiere ins
 msgid "Go through it all"
 msgstr "Registrarlo todo"
 
+#. data/intro_quests.json: steps.sleep.title
 msgid "Go to sleep"
 msgstr "Vete a dormir"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Ve a este lugar. Gira el carrete para elegir cómo: la carreta compartida del reino (o el barco compartido en el mar) por el billete normal, a pie gratis pero más lento, una carreta privada con litera y escolta o, con un Egua, montándolo. A veces los mercaderes ofrecen un viaje gratis. El billete cuenta cada círculo del camino."
+
+#. data/intro_quests.json: steps.go_waterfall.title
+msgid "Go to Waterfall"
+msgstr "Ve a Waterfall"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -4272,6 +4307,10 @@ msgstr[1] "¡%d capturas en la red!"
 #, c-format
 msgid "Have %s/%d"
 msgstr "Tienes %s/%d"
+
+#. data/intro_quests.json: cards.zico
+msgid "He also has a gift for Itanema!"
+msgstr "¡También trae un regalo para Itanema!"
 
 #. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
@@ -4795,6 +4834,9 @@ msgstr "Itanema"
 msgid "Itanema and the endings"
 msgstr "Itanema y los finales"
 
+msgid "Itanema has her Finger Cakes!"
+msgstr "¡Itanema ya tiene sus Finger Cakes!"
+
 msgid "Itanema is fine at home."
 msgstr "Itanema está bien en casa."
 
@@ -4806,6 +4848,10 @@ msgstr "Itanema está triste en casa. Preocuparse por ella hace sus peleas más 
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "Itanema está muy triste en casa. Preocuparse por ella hace sus peleas mucho más difíciles, y se cansa antes."
+
+#. data/intro_quests.json: cards.cakes
+msgid "Itanema wants Finger Cakes!"
+msgstr "¡Itanema quiere Finger Cakes!"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -4845,6 +4891,7 @@ msgstr "Joya"
 msgid "Join in"
 msgstr "Unirse"
 
+#. data/intro_quests.json: cards.end
 msgid "Journal"
 msgstr "Diario"
 
@@ -5093,6 +5140,10 @@ msgstr "Déjalo correr..."
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "Dejar que miren"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Let's go!"
+msgstr "¡Vamos!"
 
 #, c-format
 msgid "Level %d"
@@ -7578,9 +7629,11 @@ msgstr[1] "Vender %d peces: %s"
 msgid "Sell 500 fish."
 msgstr "Vende 500 peces."
 
+#. data/intro_quests.json: steps.sell.title
 msgid "Sell a fish"
 msgstr "Vende un pez"
 
+#. data/intro_quests.json: steps.sell.text
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
 msgstr "Vende un pez en un mercado."
@@ -7708,6 +7761,10 @@ msgstr "Necesita %d Pearls al día, y un regalo de vez en cuando."
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "Toma notas y te paga. +%d XP."
+
+#. data/intro_quests.json: cards.cakes
+msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
+msgstr "Tira de la mano de Sinoi: ¡Finger Cakes de Waterfall, por favor!"
 
 #, c-format
 msgid "Shiny %s"
@@ -7936,6 +7993,7 @@ msgstr "Saltar"
 msgid "Sleep"
 msgstr "Dormir"
 
+#. data/intro_quests.json: steps.sleep.text
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "Duerme una noche: en casa en Sanbi, en una posada o en el camino."
 
@@ -8686,6 +8744,10 @@ msgstr "En pruebas"
 msgid "Thank them and walk on"
 msgstr "Darles las gracias y seguir"
 
+#. data/intro_quests.json: cards.zico
+msgid "Thanks"
+msgstr "Gracias"
+
 msgid "Thanks, but no"
 msgstr "Gracias, pero no"
 
@@ -9145,6 +9207,7 @@ msgstr "Todo el reparto se inclina ante ti. Lo has hecho mucho mejor que Sinoi e
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr "La pista se enfrió: ningún %s legendario se pescó en %s a tiempo."
 
+#. data/intro_quests.json: cards.end
 msgid "The world is yours!"
 msgstr "¡El mundo es tuyo!"
 
@@ -9522,6 +9585,10 @@ msgstr "Viaja 500 círculos."
 msgid "Travel here"
 msgstr "Viajar aquí"
 
+#. data/intro_quests.json: steps.go_waterfall.text
+msgid "Travel up the road from Sanbi to Waterfall."
+msgstr "Sube por el camino de Sanbi a Waterfall."
+
 #, c-format
 msgid "Travel: %s"
 msgstr "Viajar: %s"
@@ -9664,6 +9731,7 @@ msgstr "Desbloqueado: %s"
 msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
 msgstr "Desbloquear el Modo Dev abre todas las pantallas de prueba y partidas preparadas, pero esta partida ya no ganará logros. Una partida nueva lo bloquea otra vez."
 
+#. data/intro_quests.json: cards.end
 msgid "Unsure? See the quests!"
 msgstr "¿No sabes qué hacer? ¡Mira las misiones!"
 
@@ -9845,6 +9913,10 @@ msgstr "Muelles de abajo de Waterfall"
 msgid "Waterfall upper docks"
 msgstr "Muelles de arriba de Waterfall"
 
+#. data/intro_quests.json: steps.buy_cakes.text
+msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."
+msgstr "El restaurante de Waterfall vende Finger Cakes. Lleva 10 en la mochila."
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "Saludar y seguir"
@@ -9911,6 +9983,7 @@ msgstr "Lo que oye el juego"
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "Lo que se llevaron cubrió la deuda. Su placa está limpia, pero Forway no volverá a prestarle."
 
+#. data/intro_quests.json: cards.end
 msgid "What to do next?"
 msgstr "¿Y ahora qué?"
 
@@ -10284,6 +10357,14 @@ msgstr "Ojos de Zanfuku"
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
 msgstr "Ojos de Zanfuku, secados y molidos en un gel nari por una Tienda de Geles Nari. Un toque bajo los ojos y el agua oscura se lee mejor."
+
+#. data/intro_quests.json: cards.zico
+msgid "Zico Half-Cruro says hi!"
+msgstr "¡Zico Half-Cruro te saluda!"
+
+#. data/itanema.json: gifts.zico_gift.name
+msgid "Zico's gift"
+msgstr "Regalo de Zico"
 
 msgid "Zone"
 msgstr "Zona"

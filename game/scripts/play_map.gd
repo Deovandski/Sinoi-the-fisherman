@@ -1140,7 +1140,10 @@ func _build_places() -> void:
 	var home := Inn.at_home(SaveManager.data)
 	# At home in Sanbi, Home (issue #729): Itanema, her gifts and his bed.
 	if home:
-		stop.add_child(_place_button("home", tr("Home"), tr("Home"), _open_home))
+		var home_button := _place_button("home", tr("Home"), tr("Home"), _open_home)
+		stop.add_child(home_button)
+		if IntroQuests.glows(SaveManager.data, "home", _selected):
+			Glow.on.call_deferred([home_button])   # the intro line: Zico's gift to give (#887)
 	else:
 		stop.add_child(_place_button("inn", tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
 	# A restaurant (issue #712): the town's own dishes from the World Lore.
@@ -1173,27 +1176,11 @@ func _open_market_menu() -> void:
 
 ## The town's restaurant over the map (issue #712). Closing it shows his
 ## energy, purse and backpack as the meal left them.
-## The first three quests are done (issue #840; Deovandski: "Once those 3
-## quests are done, we display a pop-up. What to do next? The world is yours!
-## Unsure? See the quests! <insert journal button>. Have a close dialog message
-## as standard"): once a game, on the map.
-func _first_steps_done() -> void:
-	if not is_inside_tree() or not Quests.first_finished(SaveManager.data):
-		return
-	for c in get_children():
-		if c is CatchDialog:
-			return   # one card at a time
-	Quests.first_told(SaveManager.data)
-	SaveManager.save_local()
-	var card := CatchDialog.new()
-	add_child(card)
-	card.chosen.connect(func(_c: int):
-		card.queue_free()
-		JournalBack.scene = "res://scenes/play_map.tscn"
-		get_tree().change_scene_to_file("res://scenes/journal.tscn"), CONNECT_ONE_SHOT)
-	card.open(HudIcons.journal(), tr("What to do next?"), [tr("The world is yours!"), tr("Unsure? See the quests!")], [tr("Journal")])
-	card.closable(func(): card.queue_free())
-	Sound.play("ui_tap")
+## The intro quest line's card due now (issue #887; IntroCard): Zico's gift
+## once the first three quests are done, and "What to do next?" at the end
+## (issue #840). A card due after a step done at Home shows there instead.
+func _intro_card() -> void:
+	IntroCard.show_due(self)
 
 
 ## Sinoi's panel (#836): his battery and warning cards, opened at `id` (a
@@ -1418,6 +1405,8 @@ func _refresh_way() -> void:
 		go.disabled = true
 	_go_box.add_child(go)
 	Explain.attach(go, func() -> Dictionary: return Explainers.travel())
+	if not go.disabled and IntroQuests.glows(SaveManager.data, "travel", _selected):
+		Glow.on.call_deferred([go])   # the intro line: Go to Waterfall (#887)
 	_go_badge = TextureRect.new()
 	_go_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_go_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
@@ -1827,7 +1816,8 @@ func next_place(from: String, dir: Vector2) -> String:
 
 func _refresh_status() -> void:
 	var play: Dictionary = SaveManager.data.get("play", {})
-	_first_steps_done.call_deferred()
+	_intro_card.call_deferred()
+	_map.glow_place = IntroQuests.glow_place(SaveManager.data, "travel")   # the intro line's way to Waterfall (#887)
 	for child in _status.get_children():
 		_status.remove_child(child)
 		child.queue_free()

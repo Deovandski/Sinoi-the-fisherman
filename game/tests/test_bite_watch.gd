@@ -29,7 +29,7 @@ func _test_helpers() -> void:
 	_check(int(save.play.bite_misses) == 0, "a new game: no misses yet")
 	_check(BiteWatch.helps(save), "while Catch a fish is open, the helpers show")
 	Achievements.count(save, "fish_caught")
-	_check(not Quests.first_open(save, "catch") and not BiteWatch.helps(save), "a fish caught: the helpers go")
+	_check(not IntroQuests.open(save, "catch") and not BiteWatch.helps(save), "a fish caught: the helpers go")
 	BiteWatch.count_miss(save)
 	BiteWatch.count_miss(save)
 	_check(not BiteWatch.helps(save), "two bites slipped away: still none")

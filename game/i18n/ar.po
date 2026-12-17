@@ -719,6 +719,10 @@ msgstr "خيط ممزق من الكرمة التي لا تنمو إلا حيث �
 msgid "A tough little desert fish. Tap it in before it wriggles back into the mud."
 msgstr "سمكة صحراوية صغيرة وعنيدة. انقرها لتخرجها قبل أن تتلوى عائدة إلى الطين."
 
+#. data/itanema.json: gifts.zico_gift.about
+msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
+msgstr "لعبة ملفوفة بقماش أحمر، من زيكو هاف كرورو إلى إيتانيما."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "الرحلة تكلّف %s؛ معك %s."
@@ -1518,6 +1522,10 @@ msgstr "أحضر صيدك، أدفع بإنصاف!"
 msgid "Bring one"
 msgstr "أحضر واحدة"
 
+#. data/intro_quests.json: steps.bring_cakes.title
+msgid "Bring them to Itanema"
+msgstr "أوصِلها إلى إيتانيما"
+
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
 msgstr "فندق المنقار المكسور"
@@ -1564,6 +1572,10 @@ msgstr "شكل الأزرار"
 
 msgid "Buttons"
 msgstr "الأزرار"
+
+#. data/intro_quests.json: steps.buy_cakes.title
+msgid "Buy 10 Finger Cakes"
+msgstr "اشترِ 10 من فينغر كيك"
 
 msgid "Buy and carry"
 msgstr "اشترِ واحمل"
@@ -1686,6 +1698,7 @@ msgstr "تروتاوا منحوتة"
 msgid "Carved Zanfuku"
 msgstr "زانفوكو منحوتة"
 
+#. data/intro_quests.json: steps.catch.text
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "ألقِ الصنارة في أي مكان فيه ماء واصطد سمكة."
 
@@ -1737,6 +1750,7 @@ msgstr "اصطد 500 سمكة."
 msgid "Catch a Fihi."
 msgstr "اصطد فيهي."
 
+#. data/intro_quests.json: steps.catch.title
 msgid "Catch a fish"
 msgstr "اصطد سمكة"
 
@@ -3269,6 +3283,10 @@ msgstr "فينغر كيك"
 msgid "Finger Cake Pack"
 msgstr "علبة فينغر كيك"
 
+#, c-format
+msgid "Finger Cakes: %d of %d"
+msgstr "فينغر كيك: %d من %d"
+
 msgid "Finished"
 msgstr "منتهية"
 
@@ -3844,6 +3862,14 @@ msgstr "أعطِ وايت راوندي سمكة في المهرجان في فر�
 msgid "Give a White Roundie a fish."
 msgstr "أعطِ وايت راوندي سمكة."
 
+#. data/intro_quests.json: steps.bring_cakes.text
+msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
+msgstr "أعطِ إيتانيما 10 من فينغر كيك في البيت في سانبي."
+
+#. data/intro_quests.json: steps.give_gift.title
+msgid "Give the gift to Itanema"
+msgstr "أعطِ الهدية لإيتانيما"
+
 #. data/road_events.json: white_roundies: a choice (a button)
 msgid "Give them a fish"
 msgstr "أعطها سمكة"
@@ -3851,6 +3877,10 @@ msgstr "أعطها سمكة"
 #. data/road_events.json: forway_patrol: a choice (a button)
 msgid "Give them a fish to hurry up"
 msgstr "أعطهم سمكة ليُسرعوا"
+
+#. data/intro_quests.json: steps.give_gift.text
+msgid "Give Zico's gift to Itanema at Home in Sanbi."
+msgstr "أعطِ هدية زيكو لإيتانيما في البيت في سانبي."
 
 #, c-format
 msgid "Give: %s"
@@ -3896,11 +3926,16 @@ msgstr "اذهب والعب اللعبة بدلًا من هذا، لكن إن ك
 msgid "Go through it all"
 msgstr "فتّش كل شيء"
 
+#. data/intro_quests.json: steps.sleep.title
 msgid "Go to sleep"
 msgstr "اذهب للنوم"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "اذهب إلى هذا المكان. أدر البكرة لتختار الطريقة: العربة المشتركة للمملكة (أو المركب المشترك في البحر) بالأجرة العادية، أو المشي مجانًا لكنه أبطأ، أو عربة خاصة بسرير ومرافق، أو ركوب الإيغوا إن كانت لديك. أحيانًا يعرض التجار توصيلة مجانية. الأجرة تحسب كل دائرة في الطريق."
+
+#. data/intro_quests.json: steps.go_waterfall.title
+msgid "Go to Waterfall"
+msgstr "اذهب إلى ووترفول"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -4432,6 +4467,10 @@ msgstr[5] "سُحب %d صيد!"
 #, c-format
 msgid "Have %s/%d"
 msgstr "لديك %s/%d"
+
+#. data/intro_quests.json: cards.zico
+msgid "He also has a gift for Itanema!"
+msgstr "ومعه أيضًا هدية لإيتانيما!"
 
 #. data/steen.json: stages.craving.about (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "He can't stop thinking about Steen: fights are much harder, and he sleeps badly."
@@ -4967,6 +5006,9 @@ msgstr "إيتانيما"
 msgid "Itanema and the endings"
 msgstr "إيتانيما والنهايات"
 
+msgid "Itanema has her Finger Cakes!"
+msgstr "حصلت إيتانيما على فينغر كيك!"
+
 msgid "Itanema is fine at home."
 msgstr "إيتانيما بخير في البيت."
 
@@ -4978,6 +5020,10 @@ msgstr "إيتانيما حزينة في البيت. القلق عليها يج�
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "إيتانيما حزينة جدًا في البيت. القلق عليها يجعل قتاله أصعب بكثير، ويتعب أسرع."
+
+#. data/intro_quests.json: cards.cakes
+msgid "Itanema wants Finger Cakes!"
+msgstr "إيتانيما تريد فينغر كيك!"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -5017,6 +5063,7 @@ msgstr "حُليّ"
 msgid "Join in"
 msgstr "انضمّ"
 
+#. data/intro_quests.json: cards.end
 msgid "Journal"
 msgstr "اليوميات"
 
@@ -5265,6 +5312,10 @@ msgstr "دعها تجري..."
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "دعهم يفتّشون"
+
+#. data/intro_quests.json: cards.cakes
+msgid "Let's go!"
+msgstr "هيا بنا!"
 
 #, c-format
 msgid "Level %d"
@@ -7778,9 +7829,11 @@ msgstr[5] "بِع %d سمكة: %s"
 msgid "Sell 500 fish."
 msgstr "بِع 500 سمكة."
 
+#. data/intro_quests.json: steps.sell.title
 msgid "Sell a fish"
 msgstr "بِع سمكة"
 
+#. data/intro_quests.json: steps.sell.text
 #. data/achievements.json: first_sale.about
 msgid "Sell a fish at a market."
 msgstr "بِع سمكة في سوق."
@@ -7916,6 +7969,10 @@ msgstr "تحتاج %d بيرل في اليوم، وهدية بين حين وآخ
 #, c-format
 msgid "She takes notes and pays you. +%d XP."
 msgstr "تدوّن ملاحظاتها وتدفع لك. +%d خبرة."
+
+#. data/intro_quests.json: cards.cakes
+msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
+msgstr "تشدّ يد سينوي: فينغر كيك من ووترفول، أرجوك!"
 
 #, c-format
 msgid "Shiny %s"
@@ -8152,6 +8209,7 @@ msgstr "تخطَّ"
 msgid "Sleep"
 msgstr "نَم"
 
+#. data/intro_quests.json: steps.sleep.text
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "نَم ليلة: في البيت في سانبي، أو في نُزل، أو على الطريق."
 
@@ -8906,6 +8964,10 @@ msgstr "قيد الاختبار"
 msgid "Thank them and walk on"
 msgstr "اشكرهم وامضِ"
 
+#. data/intro_quests.json: cards.zico
+msgid "Thanks"
+msgstr "شكرًا"
+
 msgid "Thanks, but no"
 msgstr "شكرًا، لا"
 
@@ -9369,6 +9431,7 @@ msgstr "طاقم الشخصيات كله ينحني لك. لقد أبليت أف
 msgid "The word went cold: no legendary %s was landed at %s in time."
 msgstr "بردت الأخبار: لم يُصطد %s أسطوري في %s في الوقت."
 
+#. data/intro_quests.json: cards.end
 msgid "The world is yours!"
 msgstr "العالم لك!"
 
@@ -9746,6 +9809,10 @@ msgstr "سافر 500 دائرة."
 msgid "Travel here"
 msgstr "سافر إلى هنا"
 
+#. data/intro_quests.json: steps.go_waterfall.text
+msgid "Travel up the road from Sanbi to Waterfall."
+msgstr "اصعد الطريق من سانبي إلى ووترفول."
+
 #, c-format
 msgid "Travel: %s"
 msgstr "سافِر: %s"
@@ -9888,6 +9955,7 @@ msgstr "تم فتح %s"
 msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
 msgstr "فتح وضع المطوّر يفتح كل شاشات التجربة والحفظات الجاهزة، لكن هذه اللعبة لن تكسب الإنجازات بعد الآن. لعبة جديدة تقفله من جديد."
 
+#. data/intro_quests.json: cards.end
 msgid "Unsure? See the quests!"
 msgstr "لست متأكدًا؟ انظر إلى المهام!"
 
@@ -10069,6 +10137,10 @@ msgstr "أرصفة ووترفول السفلى"
 msgid "Waterfall upper docks"
 msgstr "أرصفة ووترفول العليا"
 
+#. data/intro_quests.json: steps.buy_cakes.text
+msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."
+msgstr "مطعم ووترفول يبيع فينغر كيك. احمل 10 منها في حقيبتك."
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Wave and keep going"
 msgstr "لوّح وتابِع"
@@ -10139,6 +10211,7 @@ msgstr "ما تسمعه اللعبة"
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
 msgstr "ما أخذوه غطّى الدين. شارته نظيفة، لكن فورواي لن تقرضه مرة أخرى."
 
+#. data/intro_quests.json: cards.end
 msgid "What to do next?"
 msgstr "ماذا بعد؟"
 
@@ -10524,6 +10597,14 @@ msgstr "عيون زانفوكو"
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
 msgstr "عيون زانفوكو، جففها متجر هلام ناري وطحنها هلامًا ناريًا. لمسة تحت العينين، ويصير الماء المظلم أسهل قراءة."
+
+#. data/intro_quests.json: cards.zico
+msgid "Zico Half-Cruro says hi!"
+msgstr "زيكو هاف كرورو يقول مرحبًا!"
+
+#. data/itanema.json: gifts.zico_gift.name
+msgid "Zico's gift"
+msgstr "هدية زيكو"
 
 msgid "Zone"
 msgstr "المنطقة"
