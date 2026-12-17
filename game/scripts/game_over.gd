@@ -61,7 +61,7 @@ func _ready() -> void:
 	# What a new game keeps (issue #726).
 	column.add_child(_label(tr("Starting again, he keeps his Journal, his XP and the merchants' hearts."), 7, Color("ffe08a")))
 	var again := Button.new()
-	again.text = tr("Start again from zero")
+	again.text = tr("Start again")   # it keeps his record now (#726)
 	again.add_theme_font_size_override("font_size", 10)
 	again.custom_minimum_size = Vector2(0, 24)
 	again.pressed.connect(func():

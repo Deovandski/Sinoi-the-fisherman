@@ -407,6 +407,14 @@ msgstr ""
 msgid "A new game"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "A new game has started."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
 msgstr ""
@@ -3122,6 +3130,10 @@ msgstr ""
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr ""
@@ -4252,6 +4264,14 @@ msgstr ""
 
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Hard reset"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Hard reset?"
 msgstr ""
 
 #: scripts/map/weather.gd
@@ -7379,14 +7399,6 @@ msgstr ""
 msgid "Request %d"
 msgstr ""
 
-#: scripts/ui/settings_panel.gd
-msgid "Reset save"
-msgstr ""
-
-#: scripts/ui/settings_panel.gd
-msgid "Reset save?"
-msgstr ""
-
 #: scripts/ui/controls_panel.gd
 msgid "Reset to default"
 msgstr ""
@@ -8698,6 +8710,14 @@ msgstr ""
 msgid "Snow on the Line"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Soft reset"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Soft reset?"
+msgstr ""
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr ""
@@ -8840,7 +8860,7 @@ msgid "Stare back"
 msgstr ""
 
 #: scripts/game_over.gd
-msgid "Start again from zero"
+msgid "Start again"
 msgstr ""
 
 #: scripts/game_over.gd
@@ -11028,10 +11048,6 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Your rod"
-msgstr ""
-
-#: scripts/ui/settings_panel.gd
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
 msgstr ""
 
 #: scripts/market_screen.gd

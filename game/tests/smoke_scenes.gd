@@ -120,7 +120,7 @@ func _ready() -> void:
 				await get_tree().process_frame
 		if get_tree().current_scene.scene_file_path.ends_with("game_over.tscn"):
 			for b in get_tree().current_scene.find_children("*", "Button", true, false):
-				if b.text == "Start again from zero":
+				if b.text == "Start again":
 					b.pressed.emit()
 			for i in FRAMES:
 				await get_tree().process_frame

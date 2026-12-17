@@ -371,6 +371,12 @@ msgstr "Uma nova Egua aceita a antiga como parte do pagamento."
 msgid "A new game"
 msgstr "Um novo jogo"
 
+msgid "A new game has started."
+msgstr "Um jogo novo começou."
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "Um jogo novo começa, como depois de um fim de jogo: a bolsa, as dívidas, o equipamento e a data recomeçam. Ele mantém as conquistas, o Diário, a XP e os corações dos mercadores."
+
 msgid "A night at the road inn."
 msgstr "Uma noite na pousada da estrada."
 
@@ -2694,6 +2700,9 @@ msgstr "Todo ano os lagos secam, e todo ano ele volta: os ovos esperam a chuva n
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "Todo mundo compra gel nari, então os frascos vazios vão parar em todo lugar, até na água."
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "Tudo é apagado: o jogo, as conquistas, o Diário, a XP e os corações dos mercadores. Exporte uma cópia antes se talvez quiser de volta."
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "Tudo o que Sinoi carrega: os peixes e o equipamento. O número é quantos peixes há dentro. Toque para abri-la e mudar as coisas de lugar; uma mochila melhor tem mais abas."
 
@@ -3681,6 +3690,12 @@ msgstr "Difícil"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "Lama dura"
+
+msgid "Hard reset"
+msgstr "Reinício total"
+
+msgid "Hard reset?"
+msgstr "Reinício total?"
 
 msgid "Harder fights."
 msgstr "Lutas mais difíceis."
@@ -6338,12 +6353,6 @@ msgstr "Relatar problema"
 msgid "Request %d"
 msgstr "Pedido %d"
 
-msgid "Reset save"
-msgstr "Zerar save"
-
-msgid "Reset save?"
-msgstr "Zerar o save?"
-
 msgid "Reset to default"
 msgstr "Restaurar o padrão"
 
@@ -7443,6 +7452,12 @@ msgstr "Neve"
 msgid "Snow on the Line"
 msgstr "Neve na Linha"
 
+msgid "Soft reset"
+msgstr "Reinício leve"
+
+msgid "Soft reset?"
+msgstr "Reinício leve?"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "Forway and You encharcado"
@@ -7566,8 +7581,8 @@ msgstr "Mapa de vitral"
 msgid "Stare back"
 msgstr "Encarar de volta"
 
-msgid "Start again from zero"
-msgstr "Recomeçar do zero"
+msgid "Start again"
+msgstr "Recomeçar"
 
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "Ao recomeçar, ele mantém o Diário, a XP e os corações dos mercadores."
@@ -9439,9 +9454,6 @@ msgstr "O seu próprio save voltou."
 
 msgid "Your rod"
 msgstr "Sua vara"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "Seu jogo inteiro será apagado: a bolsa, as pescas, o diário e tudo o que Sinoi tem. Exporte uma cópia antes se puder querer de volta."
 
 msgid "Yours"
 msgstr "Seu"

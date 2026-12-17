@@ -164,10 +164,17 @@ func _save_rows() -> void:
 	if not OS.has_feature("web"):
 		row.add_child(UiParts.small_button(tr("Paste save"), _saves().import_from_clipboard))
 	box.add_child(row)
-	var reset := UiParts.small_button(tr("Reset save"), ask_reset)
+	# Two resets (issue #726; Deovandski: "Let's have a soft reset and hard
+	# reset. Soft reset basically resets the save as if it is a instant game
+	# over"): the soft one keeps what a game over keeps, the hard one erases it all.
+	var resets := UiParts.flow_row()
+	var soft := UiParts.small_button(tr("Soft reset"), ask_soft_reset)
+	soft.self_modulate = QUIT_TINT
+	resets.add_child(soft)
+	var reset := UiParts.small_button(tr("Hard reset"), ask_reset)
 	reset.self_modulate = QUIT_TINT
-	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	box.add_child(reset)
+	resets.add_child(reset)
+	box.add_child(resets)
 	_save_status = label("", 7, Color("ffe08a"), true)
 	box.add_child(_save_status)
 	if not _saves().message.is_connected(_on_save_message):
@@ -176,16 +183,28 @@ func _save_rows() -> void:
 		_saves().changed.connect(_on_save_changed)
 
 
-## Asks before erasing the game (issue #648).
+## Asks before erasing the game (issue #648): the hard reset.
 func ask_reset() -> void:
-	ConfirmPanel.ask(self, tr("Reset save?"),
-		tr("Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."),
-		tr("Reset save"), reset_save, true)
+	ConfirmPanel.ask(self, tr("Hard reset?"),
+		tr("Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."),
+		tr("Hard reset"), reset_save, true)
 
 
 func reset_save() -> void:
 	_saves().reset()
 	_on_save_message(tr("Save reset."))
+
+
+## The soft reset asks too (issue #726): a new game, as after a game over.
+func ask_soft_reset() -> void:
+	ConfirmPanel.ask(self, tr("Soft reset?"),
+		tr("A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."),
+		tr("Soft reset"), soft_reset_save, true)
+
+
+func soft_reset_save() -> void:
+	_saves().soft_reset()
+	_on_save_message(tr("A new game has started."))
 
 
 func _on_save_message(text: String) -> void:

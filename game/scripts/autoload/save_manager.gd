@@ -262,8 +262,20 @@ func local_files() -> Array[String]:
 	return [save_path, backup_path(), save_path + ".tmp", unreadable_path(), older_path()]
 
 
+## Hard reset (Settings › Save, issue #726): the whole save goes, the
+## achievements, the Journal, his XP and the merchants' hearts too.
 func reset() -> void:
 	data = default_data()
+	save_local()
+	changed.emit()
+
+
+## Soft reset (issue #726; Deovandski: "Soft reset basically resets the save
+## as if it is a instant game over"): a new game, as after a game over's
+## Start again (Trip.start_over). The achievements, the Journal, his XP and
+## the merchants' hearts stay.
+func soft_reset() -> void:
+	Trip.start_over(data)
 	save_local()
 	changed.emit()
 

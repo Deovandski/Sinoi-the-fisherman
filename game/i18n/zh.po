@@ -370,6 +370,12 @@ msgstr "买新的埃瓜时，旧的可以抵一部分钱。"
 msgid "A new game"
 msgstr "新游戏"
 
+msgid "A new game has started."
+msgstr "新游戏开始了。"
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "像游戏结束后那样开始新游戏：钱袋、债务、装备和日期都重新开始。他会保留成就、日志、经验值和商人们的好感心。"
+
 msgid "A night at the road inn."
 msgstr "路边旅店的一夜。"
 
@@ -2660,6 +2666,9 @@ msgstr "池塘每年都会干涸，它每年都会回来：它的卵在泥里等
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "人人都买纳里凝胶，所以空瓶到处都是，水里也有。"
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "一切都会被抹去：游戏、成就、日志、经验值和商人们的好感心。如果之后可能还想要，请先导出一份副本。"
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "西诺伊随身带的一切：鱼和装备。数字是里面鱼的数量。点开它可以挪动东西；更好的背包有更多标签页。"
 
@@ -3642,6 +3651,12 @@ msgstr "困难"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "硬泥"
+
+msgid "Hard reset"
+msgstr "彻底重置"
+
+msgid "Hard reset?"
+msgstr "彻底重置？"
 
 msgid "Harder fights."
 msgstr "搏斗更难。"
@@ -6291,12 +6306,6 @@ msgstr "报告问题"
 msgid "Request %d"
 msgstr "委托 %d"
 
-msgid "Reset save"
-msgstr "重置存档"
-
-msgid "Reset save?"
-msgstr "重置存档？"
-
 msgid "Reset to default"
 msgstr "恢复默认"
 
@@ -7388,6 +7397,12 @@ msgstr "雪"
 msgid "Snow on the Line"
 msgstr "线上落雪"
 
+msgid "Soft reset"
+msgstr "轻度重置"
+
+msgid "Soft reset?"
+msgstr "轻度重置？"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "泡湿的福威安德尤"
@@ -7511,8 +7526,8 @@ msgstr "彩绘玻璃地图"
 msgid "Stare back"
 msgstr "盯回去"
 
-msgid "Start again from zero"
-msgstr "从零开始"
+msgid "Start again"
+msgstr "重新开始"
 
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "重新开始时，他会保留日志、经验值和商人们的好感心。"
@@ -9379,9 +9394,6 @@ msgstr "你自己的存档回来了。"
 
 msgid "Your rod"
 msgstr "你的鱼竿"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "整个游戏都会被清除：钱袋、渔获、日志，还有西诺伊拥有的一切。如果以后可能还想要，先导出一份副本。"
 
 msgid "Yours"
 msgstr "你的"

@@ -1,7 +1,7 @@
 extends SceneTree
 ## What a new game keeps (issue #726): the Journal (with each fish's first
 ## day), his XP and level, and the merchants' hearts; everything else starts
-## over.
+## over. Settings' soft reset does the same; the hard reset erases it all.
 
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
 
@@ -12,6 +12,7 @@ func _init() -> void:
 	_test_start_over()
 	_test_first_day()
 	_test_first_game()
+	_test_resets()
 	if _failures == 0:
 		print("CARRY OVER OK")
 	quit(1 if _failures > 0 else 0)
@@ -62,3 +63,22 @@ func _test_first_game() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	Trip.begin_game(save)
 	_check(int(save.play.progress.level) == 1 and (save.play.hearts as Dictionary).is_empty(), "a first game starts from level 1 with no hearts")
+
+
+## Settings › Save (issue #726): the soft reset is an instant game over's
+## new game; the hard reset erases everything, the achievements too.
+func _test_resets() -> void:
+	var sm: Node = SaveManagerScript.new()
+	sm.save_path = "user://test_carry_over_save.json"
+	sm.data = _played()
+	sm.data.play.game_over = false
+	Achievements.count(sm.data, "fish_caught")
+	sm.soft_reset()
+	_check(int(sm.data.play.progress.level) == 6 and int(sm.data.journal.sanbi.caught) == 1 and int(sm.data.play.hearts.Forway.hearts) == 3, "the soft reset keeps the Journal, XP and hearts")
+	_check(Achievements.is_unlocked(sm.data, "first_bite"), "and the achievements")
+	_check(int(sm.data.play.day) == 1 and not bool(sm.data.play.intro_seen) and CatchLog.total(sm.data) == 0, "a new game from the intro, its catch log empty")
+	sm.reset()
+	_check(int(sm.data.play.progress.level) == 1 and (sm.data.journal as Dictionary).is_empty() and Achievements.unlocked_count(sm.data) == 0, "the hard reset erases everything")
+	for f in sm.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
+	sm.free()

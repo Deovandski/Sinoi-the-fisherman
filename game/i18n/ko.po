@@ -370,6 +370,12 @@ msgstr "새 에구아를 사면 지금 에구아를 값의 일부로 받아줘�
 msgid "A new game"
 msgstr "새 게임"
 
+msgid "A new game has started."
+msgstr "새 게임이 시작되었어요."
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "게임 오버 후처럼 새 게임이 시작돼요. 지갑, 빚, 장비, 날짜는 처음부터 다시 시작해요. 업적, 일지, XP, 상인들의 하트는 그대로 남아요."
+
 msgid "A night at the road inn."
 msgstr "길가 여관에서 보낸 밤."
 
@@ -2660,6 +2666,9 @@ msgstr "해마다 연못이 마르고, 해마다 이 녀석은 돌아와요. 알
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "다들 나리 젤을 사니까 빈 병이 어디에나 있어요. 물속에도."
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "모든 것이 지워져요: 게임, 업적, 일지, XP, 상인들의 하트까지요. 나중에 다시 필요할 수도 있다면 먼저 사본을 내보내세요."
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "시노이가 지닌 모든 것: 물고기와 장비. 숫자는 안에 든 물고기 수예요. 눌러서 열고 물건을 옮길 수 있어요. 더 좋은 배낭일수록 탭이 많아요."
 
@@ -3642,6 +3651,12 @@ msgstr "어려움"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "단단한 진흙"
+
+msgid "Hard reset"
+msgstr "완전 초기화"
+
+msgid "Hard reset?"
+msgstr "완전 초기화할까요?"
 
 msgid "Harder fights."
 msgstr "싸움이 더 어려워요."
@@ -6291,12 +6306,6 @@ msgstr "문제 보고"
 msgid "Request %d"
 msgstr "의뢰 %d"
 
-msgid "Reset save"
-msgstr "세이브 초기화"
-
-msgid "Reset save?"
-msgstr "세이브를 초기화할까요?"
-
 msgid "Reset to default"
 msgstr "기본값으로 되돌리기"
 
@@ -7388,6 +7397,12 @@ msgstr "눈"
 msgid "Snow on the Line"
 msgstr "낚싯줄 위의 눈"
 
+msgid "Soft reset"
+msgstr "가벼운 초기화"
+
+msgid "Soft reset?"
+msgstr "가벼운 초기화할까요?"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "젖어 버린 포웨이 앤드 유"
@@ -7511,8 +7526,8 @@ msgstr "스테인드글라스 지도"
 msgid "Stare back"
 msgstr "마주 쳐다보기"
 
-msgid "Start again from zero"
-msgstr "처음부터 다시"
+msgid "Start again"
+msgstr "다시 시작"
 
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "다시 시작해도 일지와 XP, 상인들의 하트는 그대로 남아요."
@@ -9379,9 +9394,6 @@ msgstr "내 저장이 돌아왔어요."
 
 msgid "Your rod"
 msgstr "내 낚싯대"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "게임 전체가 지워집니다: 지갑, 잡은 물고기, 일지, 시노이가 가진 모든 것. 나중에 되돌리고 싶을 수도 있다면 먼저 사본을 내보내세요."
 
 msgid "Yours"
 msgstr "내 것"

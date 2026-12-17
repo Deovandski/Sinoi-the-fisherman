@@ -370,6 +370,12 @@ msgstr "新しいエグアを買うと、今のエグアを下取りに出せる
 msgid "A new game"
 msgstr "新しいゲーム"
 
+msgid "A new game has started."
+msgstr "新しいゲームが始まりました。"
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "ゲームオーバーの後のように新しいゲームが始まります。財布、借金、道具、日付は最初から。実績、日誌、経験値、商人たちのハートはそのまま残ります。"
+
 msgid "A night at the road inn."
 msgstr "街道の宿屋での一夜。"
 
@@ -2660,6 +2666,9 @@ msgstr "毎年池は干上がり、毎年こいつは戻ってくる。卵が泥
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "誰もがナリジェルを買うから、空の小瓶はどこにでもある。水の中にも。"
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "すべて消えます：ゲーム、実績、日誌、経験値、商人たちのハート。あとで戻したくなりそうなら、先にコピーを書き出してください。"
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "シノイが持ち歩くものすべて：魚と道具。数字は中の魚の数。タップで開いて物を動かせる。良いバックパックほどタブが多い。"
 
@@ -3642,6 +3651,12 @@ msgstr "むずかしい"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "ハードマッド"
+
+msgid "Hard reset"
+msgstr "完全リセット"
+
+msgid "Hard reset?"
+msgstr "完全リセットしますか？"
 
 msgid "Harder fights."
 msgstr "戦いが難しくなる。"
@@ -6291,12 +6306,6 @@ msgstr "問題を報告"
 msgid "Request %d"
 msgstr "依頼%d"
 
-msgid "Reset save"
-msgstr "セーブをリセット"
-
-msgid "Reset save?"
-msgstr "セーブをリセットしますか？"
-
 msgid "Reset to default"
 msgstr "初期設定に戻す"
 
@@ -7388,6 +7397,12 @@ msgstr "雪"
 msgid "Snow on the Line"
 msgstr "釣り糸に雪"
 
+msgid "Soft reset"
+msgstr "ソフトリセット"
+
+msgid "Soft reset?"
+msgstr "ソフトリセットしますか？"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "びしょぬれのフォーウェイ・アンド・ユー"
@@ -7511,8 +7526,8 @@ msgstr "ステンドグラスの地図"
 msgid "Stare back"
 msgstr "見つめ返す"
 
-msgid "Start again from zero"
-msgstr "ゼロからやり直す"
+msgid "Start again"
+msgstr "やり直す"
 
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "やり直しても、日誌と経験値、商人たちのハートはそのまま残る。"
@@ -9379,9 +9394,6 @@ msgstr "自分のセーブが戻った。"
 
 msgid "Your rod"
 msgstr "あなたの竿"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "ゲームがすべて消えます：財布、釣果、日誌、シノイの持ち物すべて。あとで戻したくなりそうなら、先にコピーを書き出してください。"
 
 msgid "Yours"
 msgstr "あなたの"
