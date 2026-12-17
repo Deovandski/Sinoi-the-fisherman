@@ -18,6 +18,7 @@ func _init() -> void:
 	_test_news()
 	_test_views()
 	_test_first_steps()
+	_test_first_lights()
 	if _failures == 0:
 		print("QUESTS OK")
 	quit(1 if _failures > 0 else 0)
@@ -204,3 +205,26 @@ func _test_first_steps() -> void:
 	_check(Quests.first_finished(save), "all three done: time to say what's next")
 	Quests.first_told(save)
 	_check(not Quests.first_finished(save), "said once")
+
+
+## The first steps on the tracker (#855): a single light each, off until the
+## step is done; a done one stays, lit, until all three are done.
+func _test_first_lights() -> void:
+	var save := SaveManagerScript.default_data()
+	Quests.refresh(save)
+	var views := func() -> Array: return Quests.tracked(save).map(func(q): return Quests.view(save, q))
+	_check(views.call().size() == 3 and views.call().all(func(v): return not bool(v.done)), "three first steps, their lights off")
+	Achievements.record(save).stats["fish_caught"] = 1
+	Quests.refresh(save)
+	var lit: Array = views.call().filter(func(v): return bool(v.done))
+	_check(views.call().size() == 3 and lit.size() == 1, "Catch a fish lights up and stays on the tracker")
+	Achievements.record(save).stats["fish_sold"] = 1
+	save.play.woke = float(save.play.woke) + 600.0
+	Quests.refresh(save)
+	_check(Quests.tracked(save).is_empty(), "all three done: they leave the tracker together")
+	var tracker := QuestTracker.new()
+	tracker.compact = true
+	var fresh := SaveManagerScript.default_data()
+	tracker.refresh(fresh)
+	_check(tracker.find_children("Light", "", true, false).size() == 3, "the fishing screen's card shows a light per first step")
+	tracker.free()

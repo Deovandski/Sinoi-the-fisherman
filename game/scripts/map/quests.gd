@@ -145,7 +145,8 @@ static func track(save: Dictionary, id: int, on: bool) -> bool:
 ## The open quests being tracked, oldest first: what the world map and the
 ## fishing screen show (QuestTracker).
 static func tracked(save: Dictionary) -> Array:
-	var out := list(save).filter(func(q): return str(q.state) == OPEN and bool(q.get("tracked", false)))
+	# A done first step stays until the other two are done too (#855).
+	var out := list(save).filter(func(q): return bool(q.get("tracked", false)) and (str(q.state) == OPEN or (str(q.kind) == "first" and str(q.state) == DONE)))
 	out.sort_custom(func(a, b): return int(a.id) < int(b.id))
 	return out
 
@@ -183,8 +184,7 @@ static func refresh(save: Dictionary) -> void:
 			add(save, {"kind": "first", "step": step, "base": first_count(save, step), "news": true, "tracked": true})
 	for q in list(save):
 		if str(q.kind) == "first" and str(q.state) == OPEN and first_count(save, str(q.step)) > float(q.get("base", 0)):
-			q.state = DONE
-			q.tracked = false
+			q.state = DONE   # it stays tracked, its light on, until all three are done (#855)
 			q.news = true
 		if str(q.kind) == "rumour" and str(q.state) == OPEN and today > int(q.get("until", 0)):
 			q.state = FAILED
@@ -194,6 +194,12 @@ static func refresh(save: Dictionary) -> void:
 			q.state = DONE
 			q.tracked = false
 			q.news = true
+	# The first steps leave the tracker together, once all three are done
+	# (#855): until then a done one shows with its light on.
+	var firsts := list(save).filter(func(q): return str(q.kind) == "first")
+	if not firsts.is_empty() and firsts.all(func(q): return str(q.state) == DONE):
+		for q in firsts:
+			q.tracked = false
 
 
 ## Where a first step's counter stands: fish caught, fish sold, or when he
@@ -329,7 +335,7 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 				"sleep": [TranslationServer.translate("Go to sleep"), TranslationServer.translate("Sleep a night: at home in Sanbi, at an inn, or on the road."), "home"],
 			}
 			var w: Array = words.get(str(q.get("step", "")), ["", "", "quest"])
-			return {"title": w[0], "text": w[1], "progress": [], "icon": HudIcons.icon(w[2])}
+			return {"title": w[0], "text": w[1], "progress": [], "icon": HudIcons.icon(w[2]), "done": str(q.state) == DONE}
 		"rumour":
 			var fish := FishCatalog.entry(str(q.get("fish", "")))
 			var name := FishCatalog.display_name(fish) if not fish.is_empty() else str(q.get("fish", ""))

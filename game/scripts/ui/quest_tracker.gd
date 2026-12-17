@@ -5,7 +5,8 @@ extends PanelContainer
 ## will appear on the main world map and fishing combat screens"). A small
 ## see-through card: a row per tracked quest, its icon, its name and how far
 ## along it is, as a row of white LEDs that fill up (a LedBar, #830; on a large
-## screen the numbers too, "3/10"), or nothing for a quest with no count. Hidden while
+## screen the numbers too, "3/10"), or for a quest with no count a single LED
+## that lights when it's done (#855). Hidden while
 ## nothing is tracked. With `opens_journal` (the map), a tap opens the
 ## Journal on its Quests page; on the fishing screen it only shows, and
 ## `compact` makes each quest a small chip (its icon and its LEDs), stacked one
@@ -105,6 +106,8 @@ func _chip(save: Dictionary, q: Dictionary) -> Control:
 		chip.add_child(LedBar.new(int(progress[0]), int(progress[1])))
 		if _large():
 			chip.add_child(_numbers(progress))
+	else:
+		chip.add_child(_light(v))
 	chip.mouse_filter = Control.MOUSE_FILTER_PASS
 	# Its words, with any balls named in them as a number (the card has no room for coins).
 	var words := str(v.text)
@@ -147,7 +150,17 @@ func _row(save: Dictionary, q: Dictionary) -> Control:
 		if _large():
 			line.add_child(_numbers(progress))
 		col.add_child(line)
+	else:
+		row.add_child(_light(v))
 	return row
+
+
+## A quest with no count (a new game's first steps): one LED, off until it's
+## done (#855; Deovandski: "Instead of a check, use a single off/on light").
+func _light(v: Dictionary) -> Control:
+	var led := LedBar.new(1 if bool(v.get("done", false)) else 0, 1, 1)
+	led.name = "Light"
+	return led
 
 
 func _numbers(progress: Array) -> Control:
