@@ -3082,6 +3082,11 @@ msgstr ""
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr ""
 
+#. data/fight_modes.json: stealball.hint
+#. data/land_games.json: stealball_game.hint (how to play it)
+msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
+msgstr ""
+
 #: scripts/backpack_test.gd
 msgid "Drag it into the backpack"
 msgstr ""
@@ -3818,6 +3823,11 @@ msgstr ""
 
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
+msgstr ""
+
+#. data/fight_modes.json: flat_steel.name
+#. data/land_games.json: flat_steel_game.name (a land game: Sinoi off the line)
+msgid "Flat Steel"
 msgstr ""
 
 #. data/places.json: Flatland.name
@@ -5042,6 +5052,10 @@ msgstr ""
 
 #: scripts/collapse_screen.gd
 msgid "He wakes the next morning, still worn out."
+msgstr ""
+
+#: scripts/tavern_screen.gd
+msgid "He won the pot!"
 msgstr ""
 
 #: scripts/tavern_screen.gd
@@ -7000,6 +7014,10 @@ msgstr ""
 #: scripts/ui/goods_shop_panel.gd
 #: scripts/ui/itanema_panel.gd
 msgid "Not enough balls."
+msgstr ""
+
+#: scripts/tavern_screen.gd
+msgid "Not enough in his purse for the stake."
 msgstr ""
 
 #: scripts/map/market_counter.gd
@@ -9746,6 +9764,11 @@ msgstr ""
 msgid "Stained glass map"
 msgstr ""
 
+#: scripts/tavern_screen.gd
+#, c-format
+msgid "Stake: %s. Win it back twice."
+msgstr ""
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr ""
@@ -9785,6 +9808,16 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
+msgstr ""
+
+#. data/fight_modes.json: stealball.name
+#. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
+msgid "Stealball"
+msgstr ""
+
+#. data/fight_modes.json: flat_steel.hint
+#. data/land_games.json: flat_steel_game.hint (how to play it)
+msgid "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go."
 msgstr ""
 
 #: scripts/ui/controls_panel.gd
@@ -9851,6 +9884,10 @@ msgstr ""
 
 #. data/crafting.json: mix_the_bone_wood.hint (how to play it)
 msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr ""
+
+#: scripts/fight/modes/stealball.gd
+msgid "Stolen!"
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -10774,6 +10811,10 @@ msgstr ""
 msgid "The Sunken Egua Hotel"
 msgstr ""
 
+#: scripts/fight/modes/stealball.gd
+msgid "The table takes it"
+msgstr ""
+
 #: scripts/debug_menu.gd
 msgid "The taking at night, then game over"
 msgstr ""
@@ -10916,8 +10957,16 @@ msgstr ""
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr ""
 
+#: scripts/fight/modes/stealball.gd
+msgid "Their shot..."
+msgstr ""
+
 #: scripts/fight/modes/wood_hammer.gd
 msgid "Their turn..."
+msgstr ""
+
+#: scripts/fight/modes/stealball.gd
+msgid "Theirs!"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -12192,6 +12241,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Your rod"
+msgstr ""
+
+#: scripts/fight/modes/stealball.gd
+msgid "Your shot!"
 msgstr ""
 
 #: scripts/fight/modes/wood_hammer.gd

@@ -2662,6 +2662,11 @@ msgstr "Kéo một con cá hoặc món đồ nghề vào đây để tìm hiểu
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr "Kéo từ tay ông theo hướng ném, kéo xa hơn thì ném mạnh hơn, rồi thả. Ném xương vào những cái bao đang đung đưa. Mỗi lần trượt là một ngụm, và những ngụm làm tay ngắm lảo đảo."
 
+#. data/fight_modes.json: stealball.hint
+#. data/land_games.json: stealball_game.hint (how to play it)
+msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
+msgstr "Kéo từ viên Pearl của bạn theo hướng búng, kéo xa hơn thì mạnh hơn, rồi thả. Đánh những viên bi ở giữa ra khỏi ô vuông: mỗi viên ra ngoài là của bạn. Lần lượt với đối thủ."
+
 msgid "Drag it into the backpack"
 msgstr "Kéo vào ba lô"
 
@@ -3281,6 +3286,11 @@ msgstr "Năm thẻ, nhiều nhất một ngư dân có thể mang."
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
 msgstr "Nhà trọ Giá Cố Định"
+
+#. data/fight_modes.json: flat_steel.name
+#. data/land_games.json: flat_steel_game.name (a land game: Sinoi off the line)
+msgid "Flat Steel"
+msgstr "Flat Steel"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -4370,6 +4380,9 @@ msgstr "Anh không nợ người này gì cả."
 
 msgid "He wakes the next morning, still worn out."
 msgstr "Anh ấy tỉnh dậy sáng hôm sau, vẫn mệt rã rời."
+
+msgid "He won the pot!"
+msgstr "Ông ăn trọn tiền cược!"
 
 msgid "He won the prize!"
 msgstr "Ông thắng giải rồi!"
@@ -6011,6 +6024,9 @@ msgstr "Chưa câu được."
 
 msgid "Not enough balls."
 msgstr "Không đủ bi."
+
+msgid "Not enough in his purse for the stake."
+msgstr "Không đủ tiền trong túi để đặt cược."
 
 msgid "Not enough money for it yet"
 msgstr "Chưa đủ tiền"
@@ -8338,6 +8354,10 @@ msgstr "Chuồng ngựa"
 msgid "Stained glass map"
 msgstr "Bản đồ kính màu"
 
+#, c-format
+msgid "Stake: %s. Win it back twice."
+msgstr "Tiền cược: %s. Thắng thì được gấp đôi."
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "Nhìn lại"
@@ -8373,6 +8393,16 @@ msgstr "Đều tay"
 
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Tay vững suốt phần còn lại của ngày, nhưng trà quá đặc: mất một thanh năng lượng."
+
+#. data/fight_modes.json: stealball.name
+#. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
+msgid "Stealball"
+msgstr "Stealball"
+
+#. data/fight_modes.json: flat_steel.hint
+#. data/land_games.json: flat_steel_game.hint (how to play it)
+msgid "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go."
+msgstr "Stealball trên bàn Flat Steel: các vùng làm bi chậm lại, nhanh lên, nảy, tách đôi hoặc chìm xuống, và bi bị chìm thuộc về bàn. Kéo từ viên Pearl của bạn theo hướng búng rồi thả."
 
 msgid "Steam Deck"
 msgstr "Steam Deck"
@@ -8431,6 +8461,9 @@ msgstr "Còn nợ: %s. Không còn lãi, nhưng Forway lấy %d%% mỗi lần b�
 #. data/crafting.json: mix_the_bone_wood.hint (how to play it)
 msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
 msgstr "Khuấy hỗn hợp: lướt ngón tay quanh bát theo chiều mũi tên. Khi bị kẹt, vành bát đỏ lên: nới tay. Khi nó trơn, khuấy nhanh!"
+
+msgid "Stolen!"
+msgstr "Lấy được!"
 
 msgid "stone buyers here"
 msgstr "có người mua đá ở đây"
@@ -9230,6 +9263,9 @@ msgstr "Quán trọ Tờ Đơn Đóng Dấu"
 msgid "The Sunken Egua Hotel"
 msgstr "Khách sạn Egua Chìm"
 
+msgid "The table takes it"
+msgstr "Bàn lấy mất"
+
 msgid "The taking at night, then game over"
 msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 
@@ -9354,8 +9390,14 @@ msgstr "Bản đồ thế giới trên giấy da cháy sém, mép bị đốt."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "Thứ tệ nhất ở Hồ Âm Ấm, về đêm. Những cú giật đến nhanh hơn, và nó không bao giờ mệt."
 
+msgid "Their shot..."
+msgstr "Lượt họ búng..."
+
 msgid "Their turn..."
 msgstr "Lượt họ..."
+
+msgid "Theirs!"
+msgstr "Của họ!"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Ở đây không có chợ. Một Cruro đổi cá lấy cá khác hoặc báu vật, vài lời mời mỗi ngày."
@@ -10439,6 +10481,9 @@ msgstr "Bản lưu của bạn đã trở lại."
 
 msgid "Your rod"
 msgstr "Cần của bạn"
+
+msgid "Your shot!"
+msgstr "Lượt bạn búng!"
 
 msgid "Your swing!"
 msgstr "Lượt bạn!"

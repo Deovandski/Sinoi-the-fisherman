@@ -2662,6 +2662,11 @@ msgstr "魚や道具をここにドラッグすると説明が見られる。道
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr "彼の手から投げたい方へドラッグ、遠いほど強く、離して投げよう。揺れる袋に骨を入れろ。外すたびにぐいっと一口、飲むほど狙いがふらつく。"
 
+#. data/fight_modes.json: stealball.hint
+#. data/land_games.json: stealball_game.hint (how to play it)
+msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
+msgstr "自分のパールから弾きたい方へドラッグ、遠いほど強く、離して弾こう。真ん中のボールを四角の外へはじき出せ：出たボールは君のもの。相手と交代で打つ。"
+
 msgid "Drag it into the backpack"
 msgstr "バックパックにドラッグ"
 
@@ -3281,6 +3286,11 @@ msgstr "タブ5つ。漁師が持てる最大。"
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
 msgstr "定価ホステル"
+
+#. data/fight_modes.json: flat_steel.name
+#. data/land_games.json: flat_steel_game.name (a land game: Sinoi off the line)
+msgid "Flat Steel"
+msgstr "フラットスチール"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -4370,6 +4380,9 @@ msgstr "この人には借りがない。"
 
 msgid "He wakes the next morning, still worn out."
 msgstr "翌朝目を覚ましたが、まだへとへとだ。"
+
+msgid "He won the pot!"
+msgstr "掛け金を総取り！"
 
 msgid "He won the prize!"
 msgstr "賞品を勝ち取った！"
@@ -6011,6 +6024,9 @@ msgstr "まだ釣れていない。"
 
 msgid "Not enough balls."
 msgstr "ボールが足りない。"
+
+msgid "Not enough in his purse for the stake."
+msgstr "掛け金に財布が足りない。"
 
 msgid "Not enough money for it yet"
 msgstr "まだお金が足りない"
@@ -8338,6 +8354,10 @@ msgstr "厩舎"
 msgid "Stained glass map"
 msgstr "ステンドグラスの地図"
 
+#, c-format
+msgid "Stake: %s. Win it back twice."
+msgstr "掛け金：%s。勝てば2倍で戻る。"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "見つめ返す"
@@ -8373,6 +8393,16 @@ msgstr "一定に"
 
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "今日はもう手が震えないが、濃すぎた：エネルギーが1本減った。"
+
+#. data/fight_modes.json: stealball.name
+#. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
+msgid "Stealball"
+msgstr "スティールボール"
+
+#. data/fight_modes.json: flat_steel.hint
+#. data/land_games.json: flat_steel_game.hint (how to play it)
+msgid "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go."
+msgstr "フラットスチールの台で遊ぶスティールボール：ゾーンがボールを遅く、速く、跳ねさせ、分け、沈める。沈んだボールは台のもの。自分のパールから弾きたい方へドラッグして離そう。"
 
 msgid "Steam Deck"
 msgstr "Steam Deck"
@@ -8431,6 +8461,9 @@ msgstr "残りの借金：%s。利息はもうないが、フォーウェイが�
 #. data/crafting.json: mix_the_bone_wood.hint (how to play it)
 msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
 msgstr "混ぜよう：矢印の向きにボウルのまわりを指でなぞる。引っかかると縁が赤くなる：力を抜こう。ゆるんだら一気に混ぜよう！"
+
+msgid "Stolen!"
+msgstr "取った！"
 
 msgid "stone buyers here"
 msgstr "ここに石買いがいる"
@@ -9230,6 +9263,9 @@ msgstr "判押し書類の宿"
 msgid "The Sunken Egua Hotel"
 msgstr "沈んだエグア・ホテル"
 
+msgid "The table takes it"
+msgstr "台に取られた"
+
 msgid "The taking at night, then game over"
 msgstr "夜の連れ去り、そしてゲームオーバー"
 
@@ -9354,8 +9390,14 @@ msgstr "焦げた羊皮紙の世界地図。ふちは焼けている。"
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "夜のぬるま湖でいちばん恐ろしいもの。電撃はより速く、決して疲れない。"
 
+msgid "Their shot..."
+msgstr "相手のショット…"
+
 msgid "Their turn..."
 msgstr "相手の番…"
+
+msgid "Theirs!"
+msgstr "相手の分！"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ここに市場はない。クルロが魚をほかの魚や宝物と交換してくれる。一日に数件。"
@@ -10439,6 +10481,9 @@ msgstr "自分のセーブが戻った。"
 
 msgid "Your rod"
 msgstr "あなたの竿"
+
+msgid "Your shot!"
+msgstr "君のショット！"
 
 msgid "Your swing!"
 msgstr "君の番！"

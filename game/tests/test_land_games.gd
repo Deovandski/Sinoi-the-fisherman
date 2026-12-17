@@ -58,6 +58,7 @@ func _init() -> void:
 	_wood_hammering()
 	_tavern()
 	_bone_sack()
+	_stealball()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -387,7 +388,7 @@ func _wood_hammering() -> void:
 func _tavern() -> void:
 	_check(Tavern.games().any(func(g): return str(g.game) == "wood_hammering"), "Wood Hammering is played in the tavern")
 	for g in Tavern.games():
-		_check(not LandGames.entry(str(g.game)).is_empty() and int(g.prize) > 0, "%s is a land game with a prize" % g.game)
+		_check(not LandGames.entry(str(g.game)).is_empty() and (int(g.get("prize", 0)) > 0 or int(g.get("stake", 0)) > 0), "%s is a land game with a prize or a stake" % g.game)
 	var town := ""
 	for p in JSON.parse_string(FileAccess.get_file_as_string("res://data/places.json")).places:
 		if not Inn.tiers_at(str(p.name)).is_empty():
@@ -396,8 +397,9 @@ func _tavern() -> void:
 	_check(town != "" and Tavern.here({"location": town, "play": {"day": 1}}), "a place with an inn has a tavern (%s)" % town)
 	var save := {"location": town, "pearls": 10, "play": {"day": 5}}
 	_check(not Tavern.played(save, "wood_hammering"), "not played yet tonight")
-	_check(Tavern.record(save, "wood_hammering", false) == 0 and Tavern.played(save, "wood_hammering") and int(save.pearls) == 10, "lost: played, no prize")
-	var paid := Tavern.record(save, "wood_hammering", true)
+	Tavern.start(save, "wood_hammering")
+	_check(Tavern.finish(save, "wood_hammering", false) == 0 and Tavern.played(save, "wood_hammering") and int(save.pearls) == 10, "lost: played, no prize")
+	var paid := Tavern.finish(save, "wood_hammering", true)
 	_check(paid == Tavern.prize("wood_hammering") and int(save.pearls) == 10 + paid, "won: the prize")
 	save.play.day = 6
 	_check(not Tavern.played(save, "wood_hammering"), "the next night he may play again")
@@ -431,6 +433,58 @@ func _bone_sack() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "bone_sack_game", "land": true}, 3, 8, 700 + i).caught)
 	_check(won >= 7, "a good player sinks enough bones most nights (%d of 10)" % won)
+
+
+## Stealball and Flat Steel (#742): knock the middle balls out of the
+## square in turns with a rival; Flat Steel only in Forway, on the night's
+## table, for a bigger stake; a stake is put up and a win pays it back twice.
+func _stealball() -> void:
+	for pair in [["stealball_game", "stealball"], ["flat_steel_game", "flat_steel"]]:
+		_check(FightCatalog.land_only(pair[1]) and LandGames.entry(pair[0]).engine == pair[1], "%s is a land game on its own engine" % pair[0])
+	var forway := {"location": "Forway", "pearls": 100, "play": {"day": 3}}
+	var other := {"location": "Sanbi", "pearls": 100, "play": {"day": 3}}
+	var names := func(s): return Tavern.games_here(s).map(func(g): return str(g.game))
+	_check(names.call(forway).has("flat_steel_game") and not names.call(other).has("flat_steel_game"), "Flat Steel only in Forway's tavern")
+	_check(names.call(other).has("stealball_game"), "Stealball in any tavern")
+	# The stake.
+	var stake := Tavern.stake("stealball_game")
+	_check(stake > 0 and Tavern.can_play(forway, "stealball_game"), "Stealball has a stake, and he can put it up")
+	Tavern.start(forway, "stealball_game")
+	_check(int(forway.pearls) == 100 - stake, "playing puts the stake up")
+	_check(Tavern.finish(forway, "stealball_game", true) == stake * 2 and int(forway.pearls) == 100 + stake, "a win pays it back twice")
+	var poor := {"location": "Forway", "pearls": Tavern.stake("flat_steel_game") - 1, "play": {"day": 3}}
+	_check(not Tavern.can_play(poor, "flat_steel_game"), "no stake, no game")
+	# The night's table: the same for everyone that night, and not always the same.
+	var t1: Dictionary = Tavern.overrides(forway, "flat_steel_game")
+	_check(t1.has("table") and t1 == Tavern.overrides(forway.duplicate(true), "flat_steel_game"), "the night's table is the same roll")
+	var seen := {}
+	for day in range(1, 15):
+		seen[Tavern.overrides({"location": "Forway", "play": {"day": day}}, "flat_steel_game").table] = true
+	_check(seen.size() > 1, "the table changes from night to night")
+	_check(Tavern.overrides(forway, "stealball_game").is_empty(), "Stealball has no tables")
+	# A ball knocked out of the square by Sinoi is his; the count is odd.
+	var mode := FightCatalog.create("stealball", 120.0, {"seed": 1}, 0.3)
+	_check(mode._total % 2 == 1, "an odd number of balls: no ties (%d)" % mode._total)
+	mode.balls = [{"at": Vector2(60, 30), "v": Vector2(0, -150), "kind": "gem", "out": false}, {"at": Vector2(60, 60), "v": Vector2.ZERO, "kind": "gem", "out": false}]
+	mode.turn = mode.Turn.ROLLING
+	mode._shooter_of = "sinoi"
+	var got := 0.0
+	for i in 240:
+		got += mode.step(1.0 / 60.0, {})
+		if mode.turn != mode.Turn.ROLLING:
+			break
+	_check(mode.mine == 1 and got > 0.0, "a ball he knocks out is his (%.2f)" % got)
+	# Flat Steel: a sink zone takes a ball for the table.
+	var flat := FightCatalog.create("flat_steel", 120.0, {"seed": 1, "table": 0}, 0.3)
+	var sink: Rect2 = flat._zones().filter(func(z): return z.kind == "sink")[0].rect
+	flat.balls = [{"at": sink.get_center() - Vector2(8, 0), "v": Vector2(80, 0), "kind": "gem", "out": false}, {"at": Vector2(60, 60), "v": Vector2.ZERO, "kind": "gem", "out": false}]
+	flat.turn = flat.Turn.ROLLING
+	flat._shooter_of = "sinoi"
+	for i in 240:
+		flat.step(1.0 / 60.0, {})
+		if flat.turn != flat.Turn.ROLLING:
+			break
+	_check(flat.balls[0].out and flat.mine == 0, "a sink zone takes the ball for the table")
 
 
 func _check(ok: bool, what: String) -> void:

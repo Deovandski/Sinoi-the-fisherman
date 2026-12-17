@@ -2827,6 +2827,11 @@ msgstr "اسحب سمكة أو قطعة عدّة إلى هنا لتعرف عنه
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr "اسحب من يده باتجاه الرمية، أبعد لرمية أقوى، ثم أفلت. أدخل العظام في الأكياس المتأرجحة. كل إخفاق جرعة، والجرعات تجعل التصويب يتمايل."
 
+#. data/fight_modes.json: stealball.hint
+#. data/land_games.json: stealball_game.hint (how to play it)
+msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
+msgstr "اسحب من كرة البيرل خاصتك باتجاه النقرة، أبعد لضربة أقوى، ثم أفلت. أخرج الكرات من وسط المربّع: كل كرة تخرج لك. بالتناوب مع خصمك."
+
 msgid "Drag it into the backpack"
 msgstr "اسحبها إلى الحقيبة"
 
@@ -3456,6 +3461,11 @@ msgstr "خمسة تبويبات، أقصى ما يحمله صياد."
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
 msgstr "نُزل السعر الثابت"
+
+#. data/fight_modes.json: flat_steel.name
+#. data/land_games.json: flat_steel_game.name (a land game: Sinoi off the line)
+msgid "Flat Steel"
+msgstr "فلات ستيل"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -4580,6 +4590,9 @@ msgstr "لا يدين لهذا بشيء."
 
 msgid "He wakes the next morning, still worn out."
 msgstr "يستيقظ صباح اليوم التالي، وما زال منهكًا."
+
+msgid "He won the pot!"
+msgstr "ربح الرهان كله!"
 
 msgid "He won the prize!"
 msgstr "ربح الجائزة!"
@@ -6231,6 +6244,9 @@ msgstr "لم تُصطد بعد."
 
 msgid "Not enough balls."
 msgstr "الكرات لا تكفي."
+
+msgid "Not enough in his purse for the stake."
+msgstr "لا يكفي ما في كيسه للرهان."
 
 msgid "Not enough money for it yet"
 msgstr "المال لا يكفي بعد"
@@ -8613,6 +8629,10 @@ msgstr "إسطبل"
 msgid "Stained glass map"
 msgstr "خريطة زجاج معشّق"
 
+#, c-format
+msgid "Stake: %s. Win it back twice."
+msgstr "الرهان: %s. اربح واسترده مضاعفًا."
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "حدّق فيه أيضًا"
@@ -8648,6 +8668,16 @@ msgstr "بثبات"
 
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "يدان ثابتتان حتى آخر النهار، لكنه كان قويًا جدًا: ضاع شريط طاقة."
+
+#. data/fight_modes.json: stealball.name
+#. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
+msgid "Stealball"
+msgstr "ستيلبول"
+
+#. data/fight_modes.json: flat_steel.hint
+#. data/land_games.json: flat_steel_game.hint (how to play it)
+msgid "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go."
+msgstr "ستيلبول على طاولة فلات ستيل: مناطقها تبطئ الكرة أو تسرّعها أو ترتدّ بها أو تقسمها أو تبتلعها، والكرة المبتلعة للطاولة. اسحب من كرة البيرل خاصتك باتجاه النقرة ثم أفلت."
 
 msgid "Steam Deck"
 msgstr "Steam Deck"
@@ -8706,6 +8736,9 @@ msgstr "المتبقي: %s. لا مزيد من الفائدة، لكن فورو�
 #. data/crafting.json: mix_the_bone_wood.hint (how to play it)
 msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
 msgstr "حرّك الخليط: مرّر إصبعك حول الوعاء باتجاه الأسهم. حين يعلق تحمرّ الحافة: خفّف. وحين يلين، حرّك بسرعة!"
+
+msgid "Stolen!"
+msgstr "سُرقت!"
 
 msgid "stone buyers here"
 msgstr "هنا مشترو أحجار"
@@ -9505,6 +9538,9 @@ msgstr "نُزل الاستمارة المختومة"
 msgid "The Sunken Egua Hotel"
 msgstr "فندق الإيغوا الغارقة"
 
+msgid "The table takes it"
+msgstr "الطاولة تأخذها"
+
 msgid "The taking at night, then game over"
 msgstr "الخطف ليلًا، ثم انتهاء اللعبة"
 
@@ -9634,8 +9670,14 @@ msgstr "خريطة العالم على رقّ محروق، أطرافه متفح
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "أسوأ ما في البحيرة الفاترة، ليلًا. صعقاتها أسرع، ولا تتعب أبدًا."
 
+msgid "Their shot..."
+msgstr "ضربتهم..."
+
 msgid "Their turn..."
 msgstr "دورهم..."
+
+msgid "Theirs!"
+msgstr "لهم!"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "لا سوق هنا. كرورو يبادل السمك بسمك آخر أو بكنوز، بضعة عروض في اليوم."
@@ -10739,6 +10781,9 @@ msgstr "عاد حفظك."
 
 msgid "Your rod"
 msgstr "صنارتك"
+
+msgid "Your shot!"
+msgstr "ضربتك!"
 
 msgid "Your swing!"
 msgstr "ضربتك!"
