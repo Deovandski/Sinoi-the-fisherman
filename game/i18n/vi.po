@@ -963,6 +963,11 @@ msgstr "Egua chở Sinoi và đồ đạc: đi đường rẻ hơn, túi yên ch
 msgid "An escort. Road inns at half price."
 msgstr "Có hộ tống. Quán trọ ven đường nửa giá."
 
+#. data/fight_modes.json: greenbread_catch.hint
+#. data/land_games.json: catch_the_greenbread.hint (how to play it)
+msgid "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it."
+msgstr "Một quả Greenbread chín nẫu nổ tung phía trên. Trượt giỏ để hứng những hạt rơi xuống, và đừng để những miếng quả nặng rơi vào."
+
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "Một chiếc xe bị lật, đống lửa đã nguội, bao tải rách tung: bọn cướp bỏ đi vội vàng. Có gì đó to lớn cựa quậy sau xe. Có thể là cái bẫy."
@@ -1778,6 +1783,10 @@ msgstr "Câu mọi loại cá."
 
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "Câu được nó, hoặc nâng giác quan câu cá, để biết thêm."
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Catch the beans!"
+msgstr "Hứng hạt đi!"
 
 #. data/achievements.json: first_bite.about
 msgid "Catch your first fish."
@@ -2595,10 +2604,6 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "Sanbi bến tàu"
 
-#. data/road_events.json: falling_greenbread: a choice (a button)
-msgid "Dodge it!"
-msgstr "Né đi!"
-
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "Né đàn thú"
@@ -2742,11 +2747,6 @@ msgstr "%d"
 #, c-format
 msgid "%dth"
 msgstr "%d"
-
-#. data/fight_modes.json: side_step.name
-#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
-msgid "Duck and Dodge"
-msgstr "Cúi và né"
 
 #, c-format
 msgid "Due in %d day."
@@ -3873,6 +3873,11 @@ msgstr "Ánh xanh lục trên màn hình đen, màu xanh của Freeish."
 #. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
 msgid "Greenbread Beans"
 msgstr "Hạt Greenbread"
+
+#. data/fight_modes.json: greenbread_catch.name
+#. data/land_games.json: catch_the_greenbread.name (a land game: Sinoi off the line)
+msgid "Greenbread Catch"
+msgstr "Hứng Greenbread"
 
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
@@ -8261,6 +8266,9 @@ msgstr "Tiếng nước bắn"
 msgid "Splash!"
 msgstr "Tõm!"
 
+msgid "Splat!"
+msgstr "Bẹp!"
+
 msgid "Spooked it"
 msgstr "Làm nó sợ chạy"
 
@@ -9294,11 +9302,6 @@ msgstr "Nhiều quanh bến phà Deltacross, nơi qua sông tốn 2 bi Pearl và
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "Sương mù dày kéo đến, và con thuyền chạy chậm như rùa."
-
-#. data/fight_modes.json: side_step.hint
-#. data/land_games.json: duck_and_dodge.hint (how to play it)
-msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr "Có thứ lao về phía Sinoi. Trượt ngón tay qua trái phải để tránh. Càng lâu không va chạm càng tốt."
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "Đồ mang theo cho bàn chế tác, như muối Sanbi để ướp cá và trứng cá."

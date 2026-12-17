@@ -16,7 +16,7 @@
 		"It goes into the backpack, or waits in its hand when there's no room, and counts like any catch: journal, achievements, XP).",
 		"A 'play' choice has 'win' and 'lose' effects.",
 		"Danger sense (skills.json 'danger') counts the encounters ahead, then names them, then lets Sinoi slip past some.",
-		"'loot' (issue #747; Deovandski, 2026-12-13: \"I agree with all of it.\"), an effect: each entry's 'item' (a junk.json item, or 'junk' for any line junk) comes 'count' times [least, most], with its 'chance', into the backpack (or his hands). Won Duck and Dodge under a Greenbread, Greenbread core and beans; Dodge the Herd, Bagarisa fur; the guards share their Sabala bait; the bandits' leftovers hold line junk; the village festival hands out Gosutam.",
+		"'loot' (issue #747; Deovandski, 2026-12-13: \"I agree with all of it.\"), an effect: each entry's 'item' (a junk.json item, or 'junk' for any line junk) comes 'count' times [least, most], with its 'chance', into the backpack (or his hands). Won Greenbread Catch under a falling Greenbread (#761), Greenbread core and always beans; Dodge the Herd, Bagarisa fur; the guards share their Sabala bait; the bandits' leftovers hold line junk; the village festival hands out Gosutam.",
 		"'forage': when a circle has no encounter, omen or rumour, 'chances' › 'forage' is the chance Sinoi picks something by the roadside: one of the items whose 'regions' hold the road's region (the World Lore's Flora habitats: Cocona on the beaches and the delta, Gosutam from Freeish to Sanbi, Girdol on the lower plains, Lehuj in the whole lower region but the desert, Emerenthy in the Freeish forests), 'count' of them. It's a line in the footer, like an omen.",
 		"Every number is Claude's first guess: tune them here.",
 		"'weight' (optional, 1 by default) makes an event rarer or likelier among its region's.",
@@ -113,7 +113,7 @@
 			"id": "falling_greenbread", "kind": "weather", "regions": ["Freeish Forests"], "source": "Freeish Forests 4",
 			"title": "Falling Greenbread", "text": "A huge Greenbread fruit drops from high up. Look out!",
 			"choices": [
-				{"text": "Dodge it!", "play": "duck_and_dodge", "win": {"loot": [{"item": "junk_greenbread_core", "count": [1, 1], "chance": 0.6}, {"item": "junk_greenbread_beans", "count": [1, 3], "chance": 0.8}]}, "lose": {"energy": -2}}
+				{"text": "Catch the beans!", "play": "catch_the_greenbread", "win": {"loot": [{"item": "junk_greenbread_core", "count": [1, 1], "chance": 0.6}, {"item": "junk_greenbread_beans", "count": [2, 4], "chance": 1.0}]}, "lose": {"energy": -2}}
 			]
 		},
 		{

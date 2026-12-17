@@ -254,7 +254,7 @@ func _test_forage_747() -> void:
 			for key in ["do", "win", "lose"]:
 				for l in (c.get(key, {}) as Dictionary).get("loot", []):
 					_check(str(l.item) == "junk" or Junk.is_junk(str(l.item)), "%s's loot %s is an item" % [e.id, l.item])
-	# A won Duck and Dodge under a Greenbread: core and beans, the same every time.
+	# A won Greenbread Catch (Duck and Dodge until #761): core and beans, the same every time.
 	var win: Dictionary = RoadEvents.event("falling_greenbread").choices[0].win
 	var got := {}
 	for seed in 40:
@@ -267,7 +267,7 @@ func _test_forage_747() -> void:
 				_check(int(l.amount) >= 1 and bool(l.packed), "found %d %s, in the backpack" % [int(l.amount), l.name])
 		var bag := Bags.backpack(save.play)
 		_check(bag.fish().all(func(p): return str(Junk.entry(str(p.item)).get("kind", "")) == "forage"), "only forage went in")
-	_check(got.has("Greenbread Core") and got.has("Greenbread Beans"), "a won dodge gives Greenbread core and beans (%s)" % str(got.keys()))
+	_check(got.has("Greenbread Core") and got.has("Greenbread Beans"), "a won catch gives Greenbread core and beans (%s)" % str(got.keys()))
 	var save2: Dictionary = SaveManagerScript.default_data()
 	var r1 := RandomNumberGenerator.new()
 	r1.seed = 7

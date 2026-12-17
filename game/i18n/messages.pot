@@ -1064,6 +1064,11 @@ msgstr ""
 msgid "An escort. Road inns at half price."
 msgstr ""
 
+#. data/fight_modes.json: greenbread_catch.hint
+#. data/land_games.json: catch_the_greenbread.hint (how to play it)
+msgid "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it."
+msgstr ""
+
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr ""
@@ -2008,6 +2013,10 @@ msgstr ""
 
 #: scripts/ui/fish_popup.gd
 msgid "Catch it, or grow Fish sense, to learn more."
+msgstr ""
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Catch the beans!"
 msgstr ""
 
 #. data/achievements.json: first_bite.about
@@ -3004,10 +3013,6 @@ msgstr ""
 msgid "Dock Sanbi"
 msgstr ""
 
-#. data/road_events.json: falling_greenbread: a choice (a button)
-msgid "Dodge it!"
-msgstr ""
-
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr ""
@@ -3168,11 +3173,6 @@ msgstr ""
 #: scripts/map/vraki_date.gd
 #, c-format
 msgid "%dth"
-msgstr ""
-
-#. data/fight_modes.json: side_step.name
-#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
-msgid "Duck and Dodge"
 msgstr ""
 
 #: scripts/ui/shark_status.gd
@@ -4486,6 +4486,11 @@ msgstr ""
 
 #. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
 msgid "Greenbread Beans"
+msgstr ""
+
+#. data/fight_modes.json: greenbread_catch.name
+#. data/land_games.json: catch_the_greenbread.name (a land game: Sinoi off the line)
+msgid "Greenbread Catch"
 msgstr ""
 
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
@@ -9653,6 +9658,10 @@ msgstr ""
 msgid "Splash!"
 msgstr ""
 
+#: scripts/fight/modes/greenbread_catch.gd
+msgid "Splat!"
+msgstr ""
+
 #: scripts/fight/modes/ice_jig.gd
 msgid "Spooked it"
 msgstr ""
@@ -10841,11 +10850,6 @@ msgstr ""
 
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
-msgstr ""
-
-#. data/fight_modes.json: side_step.hint
-#. data/land_games.json: duck_and_dodge.hint (how to play it)
-msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr ""
 
 #: scripts/ui/market_menu.gd

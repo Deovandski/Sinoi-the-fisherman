@@ -963,6 +963,11 @@ msgstr "เอกัวแบกซีนอยและข้าวของ: �
 msgid "An escort. Road inns at half price."
 msgstr "มีผู้คุ้มกัน โรงเตี๊ยมริมทางครึ่งราคา"
 
+#. data/fight_modes.json: greenbread_catch.hint
+#. data/land_games.json: catch_the_greenbread.hint (how to play it)
+msgid "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it."
+msgstr "กรีนเบรดที่สุกเกินไปแตกอยู่เหนือหัว เลื่อนตะกร้ารับเมล็ดที่ร่วงลงมา และอย่าให้เนื้อผลไม้หนักๆ ตกลงไป"
+
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "เกวียนพลิกคว่ำ กองไฟที่เย็นแล้ว กระสอบขาด: พวกโจรรีบหนีไป มีอะไรตัวใหญ่ขยับอยู่หลังเกวียน อาจเป็นกับดักก็ได้"
@@ -1778,6 +1783,10 @@ msgstr "จับปลาให้ครบทุกชนิด"
 
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "จับให้ได้ หรือฝึกสัมผัสปลา เพื่อรู้มากขึ้น"
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Catch the beans!"
+msgstr "รับเมล็ดเลย!"
 
 #. data/achievements.json: first_bite.about
 msgid "Catch your first fish."
@@ -2595,10 +2604,6 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "ซันบีท่าเรือ"
 
-#. data/road_events.json: falling_greenbread: a choice (a button)
-msgid "Dodge it!"
-msgstr "หลบ!"
-
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "หลบฝูงสัตว์"
@@ -2742,11 +2747,6 @@ msgstr "%d"
 #, c-format
 msgid "%dth"
 msgstr "%d"
-
-#. data/fight_modes.json: side_step.name
-#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
-msgid "Duck and Dodge"
-msgstr "ก้มและหลบ"
 
 #, c-format
 msgid "Due in %d day."
@@ -3873,6 +3873,11 @@ msgstr "แสงเขียวบนจอดำ สีเขียวขอ�
 #. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
 msgid "Greenbread Beans"
 msgstr "เมล็ดกรีนเบรด"
+
+#. data/fight_modes.json: greenbread_catch.name
+#. data/land_games.json: catch_the_greenbread.name (a land game: Sinoi off the line)
+msgid "Greenbread Catch"
+msgstr "รับกรีนเบรด"
 
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
@@ -8261,6 +8266,9 @@ msgstr "เสียงน้ำกระเซ็น"
 msgid "Splash!"
 msgstr "ตูม!"
 
+msgid "Splat!"
+msgstr "แปะ!"
+
 msgid "Spooked it"
 msgstr "ทำมันตกใจ"
 
@@ -9294,11 +9302,6 @@ msgstr "มีเยอะแถวท่าเรือข้ามฟากเ
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "หมอกหนาลอยเข้ามา และเรือแล่นช้าลงจนแทบคลาน"
-
-#. data/fight_modes.json: side_step.hint
-#. data/land_games.json: duck_and_dodge.hint (how to play it)
-msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr "มีของพุ่งเข้าหาซีนอย เลื่อนนิ้วซ้ายขวาเพื่อหลบ ยิ่งนานโดยไม่ชนยิ่งดี"
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "ของติดตัวสำหรับโต๊ะประดิษฐ์ เช่นเกลือซันบีไว้หมักปลาและไข่ปลา"

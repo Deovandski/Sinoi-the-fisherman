@@ -963,6 +963,11 @@ msgstr "埃瓜驮着西诺伊和他的东西：路费更便宜，背包多了鞍
 msgid "An escort. Road inns at half price."
 msgstr "有护卫。路边旅店半价。"
 
+#. data/fight_modes.json: greenbread_catch.hint
+#. data/land_games.json: catch_the_greenbread.hint (how to play it)
+msgid "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it."
+msgstr "熟过头的格林布雷德在头顶爆开。滑动篮子接住掉下来的豆子，别让沉重的果肉掉进去。"
+
 #. data/road_events.json: bandit_leftovers.text (an event on the road; kid friendly, plain words)
 msgid "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap."
 msgstr "一辆翻倒的车，一堆冷掉的火，被撕开的麻袋：强盗走得很匆忙。车后面有个大家伙在动。可能是个陷阱。"
@@ -1778,6 +1783,10 @@ msgstr "钓到每一种鱼。"
 
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "钓到它，或提升鱼感，就能了解更多。"
+
+#. data/road_events.json: falling_greenbread: a choice (a button)
+msgid "Catch the beans!"
+msgstr "接住豆子！"
 
 #. data/achievements.json: first_bite.about
 msgid "Catch your first fish."
@@ -2595,10 +2604,6 @@ msgstr "%d日"
 msgid "Dock Sanbi"
 msgstr "码头桑比"
 
-#. data/road_events.json: falling_greenbread: a choice (a button)
-msgid "Dodge it!"
-msgstr "躲开！"
-
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "躲开兽群"
@@ -2742,11 +2747,6 @@ msgstr "%d日"
 #, c-format
 msgid "%dth"
 msgstr "%d日"
-
-#. data/fight_modes.json: side_step.name
-#. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
-msgid "Duck and Dodge"
-msgstr "低头闪避"
 
 #, c-format
 msgid "Due in %d day."
@@ -3873,6 +3873,11 @@ msgstr "黑色屏幕上的绿光，弗里伊什的绿色。"
 #. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
 msgid "Greenbread Beans"
 msgstr "格林布雷德豆"
+
+#. data/fight_modes.json: greenbread_catch.name
+#. data/land_games.json: catch_the_greenbread.name (a land game: Sinoi off the line)
+msgid "Greenbread Catch"
+msgstr "接格林布雷德"
 
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
@@ -8261,6 +8266,9 @@ msgstr "水花声"
 msgid "Splash!"
 msgstr "水花！"
 
+msgid "Splat!"
+msgstr "啪叽！"
+
 msgid "Spooked it"
 msgstr "把它吓跑了"
 
@@ -9294,11 +9302,6 @@ msgstr "在德尔塔克罗斯渡口一带很多，那里过渡要 2 珀尔，饮
 #. data/road_events.json: sea_fog.text (an event on the road; kid friendly, plain words)
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "浓雾涌来，船慢得像在爬。"
-
-#. data/fight_modes.json: side_step.hint
-#. data/land_games.json: duck_and_dodge.hint (how to play it)
-msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
-msgstr "东西朝西诺伊飞过来。手指左右滑动绕开它们。越久不撞上越好。"
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "给工作台带的东西，比如腌鱼和鱼子用的桑比盐。"

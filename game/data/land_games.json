@@ -15,6 +15,8 @@
 		"Since #733 every land game runs on a land_only engine (fight_modes.json): a fish game moved to land (Crab Thieves, Current Crossing, River Run) or a land copy with its own ground colour (Trail Climb for Run for It, Side Step for Duck and Dodge, Net Haul for Into the School, Swell Ride for Ride the Swell). Dev Mode › Games › Wide frame tries a frame round them that breaks out of the fight box.",
 		"Shoo the Soreno (issue #752; Deovandski approved it on 2026-12-13): Sorenos, the grain pests of the World Lore (Fauna.md), poke out round a grain sack, on Crab Thieves' code. 'prize' is what the thieves are after, drawn in the middle instead of the hooked fish (assets/land/prize_<prize>.png). The road plays it (road_events.json soreno_sacks).",
 		"The Safe Fishing Prayer (#752): every day people dance and chant on the Sanbi docks so the sea listens (Kingdoms.md, Sanbi › Festivals). On Tap Tempo's code in call and response ('call'): the village drums a phrase, Sinoi drums it back. 'prayer' says where it's played ('places'), how many bars a phrase has in each season ('phrase', longer as the year goes on), and the blessing for the rest of that day when the sea listens ('head_start': every fish fight starts that much fuller). Once a day, won or lost.",
+		"Since #733 every land game runs on a land_only engine (fight_modes.json): a fish game moved to land (Crab Thieves, Current Crossing, River Run) or a land copy with its own ground colour (Trail Climb for Run for It, Net Haul for Into the School, Swell Ride for Ride the Swell). Dev Mode › Games › Wide frame tries a frame round them that breaks out of the fight box.",
+		"Greenbread Catch (issue #761) replaced Duck and Dodge under a falling Greenbread: a basket for the beans, its own engine (greenbread_catch). Duck and Dodge played nowhere else, so it went, with its Deep Drop copy.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -76,12 +78,12 @@
 			"tuning": {"call": 1, "phrase": 1, "bpm": [84, 100], "roll": 0, "both": [-1, -0.4], "sixteenth": [-1, -0.5], "eighth": [0.15, 0.35], "rest": [0.15, 0.1], "gain": [0.11, 0.08], "miss": [0.03, 0.06]}
 		},
 		{
-			"id": "duck_and_dodge",
+			"id": "catch_the_greenbread",
 			"hero": "sinoi",
-			"name": "Duck and Dodge",
-			"engine": "side_step",
-			"hint": "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better.",
-			"tuning": {"fill": [0.09, 0.08]}
+			"name": "Greenbread Catch",
+			"engine": "greenbread_catch",
+			"hint": "An overripe Greenbread bursts overhead. Slide the basket to catch the falling beans, and keep the heavy fruit out of it.",
+			"tuning": {}
 		},
 		{
 			"id": "ride_the_swell",
