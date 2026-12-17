@@ -1,0 +1,4 @@
+| Date | Idea | From | Status | Why | Where |
+|---|---|---|---|---|---|
+| 2026-12-17 | The (!) on the Market button and the Fishmonger tile becomes a little Hash Sanbi, shown only while Sinoi carries a Hash fish | Deovandski (#880) | Kept | "Swap the (!) for a little hash Sanbi picture and only show it if the player is carrying hash fish": a (!) reads as news, and the market buying Hash fish only matters when he has one to sell | `MarketMenu.add_hash_badge`, `Market.hash_badge` |
+| 2026-12-17 | While the first step "Sell a fish" is open, the Fishmonger tile and the Market button that leads to it glow | Deovandski (#880) | Kept | "if the player has the "sell a fish" init quest active, do flash the fishmonger button like we did on the other buttons to guide player"; the Market button glows too so the way there is lit *(inferred)* | `MarketMenu`, `play_map.gd`, `Glow` |

@@ -172,6 +172,23 @@ func close() -> void:
 	queue_free()
 
 
+## The little Hash Sanbi in `button`'s top right corner, at a market that buys
+## Hash fish while Sinoi carries one (issue #880): the place card's Market
+## button and the Fishmonger tile.
+static func add_hash_badge(button: Control, at: String, save: Dictionary) -> void:
+	if not Market.hash_badge(save, at):
+		return
+	var badge := TextureRect.new()
+	badge.texture = FishCatalog.art("hash_sanbi", 12)
+	badge.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	badge.offset_left = -13
+	badge.offset_top = 1
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.set_meta("hash_badge", true)
+	button.add_child(badge)
+	button.tooltip_text = TranslationServer.translate("Market: buys Hash fish, and pays extra")
+
+
 ## The buttons, two to a row (three on a wide screen would crowd the words).
 func _build() -> void:
 	_add_stall()
@@ -179,14 +196,8 @@ func _build() -> void:
 	for id in SECTIONS:
 		var tile := UiParts.icon_tile(section_icon(id), section_name(id), section_name(id), _open_section.bind(id))
 		tile.set_meta("section", id)
-		if id == "market" and Market.wants_hash(place):
-			var notice := TextureRect.new()
-			notice.texture = HudIcons.icon("notice")
-			notice.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-			notice.offset_left = -7
-			notice.offset_top = 1
-			notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			tile.add_child(notice)
+		if id == "market":
+			add_hash_badge(tile, place, _save())
 		Explain.attach(tile, func() -> Dictionary: return Explainers.market_section(id))
 		tiles.append(tile)
 	# The tailor shop (issues #576, #581) and the restaurant (issue #712),
@@ -239,6 +250,17 @@ func _build() -> void:
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(spacer)
+	# The first step "Sell a fish" (#880): the Fishmonger glows, like Go
+	# fishing in a new game.
+	if Quests.first_open(_save(), "sell"):
+		Glow.on(tiles.filter(func(t): return str(t.get_meta("section", "")) == "market"))
+
+
+## The save, looked up (the SaveManager autoload), so this script also
+## compiles in a test run without the autoloads.
+func _save() -> Dictionary:
+	var keeper := get_node_or_null("/root/SaveManager")
+	return keeper.data if keeper != null else {}
 
 
 func _open_section(id: String) -> void:

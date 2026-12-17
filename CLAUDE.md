@@ -282,6 +282,7 @@ godot --headless --path game res://tests/out_of_energy.tscn                 # th
 godot --headless --path game res://tests/first_bite.tscn                   # a bite starts the fight, the box shakes only while he craves Steen (issue #867); look for FIRST BITE OK
 godot --headless --path game res://tests/quest_pin.tscn                     # the Quests page's pin tracks a quest; a tap on the card doesn't, so the list scrolls (issue #830); look for QUEST PIN OK
 godot --headless --path game res://tests/journal_pages.tscn                 # the Journal from the home screen: Fish and Merchants, no Quests; a new game's quests start over (issue #878); look for JOURNAL PAGES OK
+godot --headless --path game res://tests/market_badge.tscn                  # the Hash Sanbi badge on Market and Fishmonger only while carrying a Hash fish; the Fishmonger glows while "Sell a fish" is open (issue #880); look for MARKET BADGE OK
 godot --headless --path game res://tests/route_stones.tscn                  # the road's circles from the lore map, and the journey's stepping stones (issue #456); look for STONES OK
 godot --headless --path game res://tests/text_fit.tscn                      # every screen and pop-up, all 15 languages, 180 wide: no text off the screen, cut or "..."; look for TEXT FIT OK (-- pt de: just those)
 xvfb-run -a godot --path game --rendering-driver opengl3 res://tests/lang_screens.tscn -- de /tmp/de   # every screen (and Settings) in one language, as pictures, to check translations fit; try de and ar

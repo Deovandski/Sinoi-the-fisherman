@@ -202,6 +202,13 @@ static func refresh(save: Dictionary) -> void:
 			q.tracked = false
 
 
+## Is first step `step` ("catch", "sell" or "sleep") handed out and still to do?
+## While "sell" is, the Fishmonger glows to guide him there (issue #880).
+static func first_open(save: Dictionary, step: String) -> bool:
+	refresh(save)
+	return list(save).any(func(q): return str(q.kind) == "first" and str(q.get("step", "")) == step and str(q.state) == OPEN)
+
+
 ## Where a first step's counter stands: fish caught, fish sold, or when he
 ## last woke (a night's sleep moves it on, Awake.slept).
 static func first_count(save: Dictionary, step: String) -> float:
