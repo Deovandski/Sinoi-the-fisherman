@@ -2324,6 +2324,33 @@ def junk_icon(name):
         rect(img, 4, 4, 12, 12, "grey_lt")
         disc(img, 8, 8, 3, "white")
         disc(img, 8, 8, 1.8, "cyan")
+    elif name == "black_ink":                  # crafted (issue #757): the vial, filled black
+        rect(img, 6, 4, 10, 14, "grey_lt")
+        rect(img, 7, 6, 9, 13, "ink")
+        rect(img, 6, 2, 10, 3, "wood")
+        put(img, 8, 5, "grey")
+    elif name == "karkoi_scale_buttons":       # colourful round buttons with holes
+        for x, y, c in [(5, 5, "orange"), (11, 5, "red"), (8, 11, "gold")]:
+            disc(img, x, y, 2.6, c)
+            put(img, x - 1, y, "ink")
+            put(img, x + 1, y, "ink")
+    elif name == "rusiara_whistle":            # a dried bladder with a mouthpiece
+        ellipse(img, 7, 9, 5, 4, "tan")
+        rect(img, 12, 8, 15, 10, "wood_dk")
+        for x in (5, 7, 9):
+            put(img, x, 8, "wood")              # the holes
+    elif name == "botoruka_love_charm":        # pink frills on a rope loop
+        line(img, 8, 1, 4, 6, "pine")
+        line(img, 8, 1, 12, 6, "pine")
+        disc(img, 8, 10, 4, "pink_lt")
+        disc(img, 8, 10, 2.5, "pink")
+        put(img, 8, 9, "white")
+    elif name == "bagarisa_fur_toothbrush":    # a wooden handle and a brown brush
+        line(img, 2, 13, 11, 4, "wood")
+        line(img, 3, 13, 12, 4, "wood_dk")
+        rect(img, 10, 1, 14, 5, "wood_dk")
+        for x in range(10, 15):
+            put(img, x, 1, "tan")
     elif name == "rakuja_gel":             # crafted (issue #508): a jar of green gel
         rect(img, 4, 5, 12, 14, "grey_lt")
         rect(img, 5, 7, 11, 13, "green")

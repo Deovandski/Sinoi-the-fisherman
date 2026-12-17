@@ -156,6 +156,14 @@ msgstr "一种会把猎物震晕的深水石首鱼。熬过它的嗡鸣，在方
 msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
 msgstr "拳头大小的扎实蛋糕，起源于有人被齿轮夹掉了一根手指。冒险必备。"
 
+#. data/crafting.json: rusiara_whistle.what (what it does)
+msgid "A dried Rusiara bladder that still hums when blown into: a musical whistle."
+msgstr "晒干的鲁西亚拉鳔，吹进去还会嗡嗡响：一支乐器哨子。"
+
+#. data/junk.json: junk_rusiara_whistle.lore (a line about it)
+msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
+msgstr "晒干的鲁西亚拉鳔。吹进去还会嗡嗡响：一支乐器哨子。"
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "一根溺死的哈什 Winga 的羽毛，挂在了钓线上。任何大使馆都收它当哈什赏金的证明。"
@@ -1095,6 +1103,19 @@ msgstr "背包 %d/%d"
 msgid "Bagarisa Fur"
 msgstr "巴加里萨毛皮"
 
+#. data/crafting.json: bagarisa_fur_toothbrush.what (what it does)
+msgid "Bagarisa fur bound to a bit of wood: somebody's lost picker makes a fine handle."
+msgstr "巴加里萨毛绑在一截木头上：某人丢的取食签正好当柄。"
+
+#. data/junk.json: junk_bagarisa_fur_toothbrush.lore (a line about it)
+msgid "Bagarisa fur bound to a wooden handle: a toothbrush."
+msgstr "巴加里萨毛绑在木柄上：一把牙刷。"
+
+#. data/junk.json: junk_bagarisa_fur_toothbrush.name (junk or treasure from the World Lore)
+#. data/crafting.json: bagarisa_fur_toothbrush.name (a recipe: something Sinoi makes out of junk)
+msgid "Bagarisa Fur Toothbrush"
+msgstr "巴加里萨毛牙刷"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "芝士巴加里萨鼻"
@@ -1210,6 +1231,14 @@ msgstr "最大：%.1f 厘米（%s）"
 msgid "Big’ci’y’, big’pri’es’"
 msgstr "大’城’市’，大’价’钱’"
 
+#. data/crafting.json: bind_the_brush.hint (how to play it)
+msgid "Bind in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "跟着节奏绑：每个音符到圆圈时敲鼓，青色音符敲中间，黑色音符敲边缘。"
+
+#. data/crafting.json: bind_the_brush.name (a craft game: how Sinoi makes something)
+msgid "Bind the Brush"
+msgstr "绑牙刷"
+
 #. data/access.json: captions (Sound cues on screen, the bite sound)
 msgid "Bite!"
 msgstr "咬钩了！"
@@ -1223,6 +1252,11 @@ msgstr "今天这里因天气和季节咬钩更多。"
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "黑蜜熟成伍利奶酪"
+
+#. data/junk.json: junk_black_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: black_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "Black Ink"
+msgstr "黑墨"
 
 #. data/junk.json: junk_bozumola_ink.lore (a line about it)
 msgid "Black ink for scribes and tattoo artists."
@@ -1346,6 +1380,11 @@ msgstr "博托鲁卡"
 msgid "Botoruka Frills"
 msgstr "博托鲁卡褶边"
 
+#. data/junk.json: junk_botoruka_love_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: botoruka_love_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Botoruka Love Charm"
+msgstr "博托鲁卡爱情护符"
+
 msgid "Bounties"
 msgstr "悬赏"
 
@@ -1364,6 +1403,14 @@ msgstr "博祖莫拉"
 #. data/junk.json: junk_bozumola_ink.name (junk or treasure from the World Lore)
 msgid "Bozumola Ink"
 msgstr "博祖莫拉墨"
+
+#. data/junk.json: junk_black_ink.lore (a line about it)
+msgid "Bozumola ink bottled in an empty nari gel vial: the same black ink scribes and tattoo artists buy."
+msgstr "博祖莫拉墨装进空的纳里凝胶小瓶：就是抄写员和纹身师买的那种黑墨。"
+
+#. data/crafting.json: black_ink.what (what it does)
+msgid "Bozumola ink bottled in the vial: the black ink scribes and tattoo artists buy."
+msgstr "博祖莫拉墨装进小瓶：抄写员和纹身师买的黑墨。"
 
 #. data/crafting.json: braid_the_rope.hint (how to play it)
 msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
@@ -1525,6 +1572,10 @@ msgstr "加了一点鱼油的卡贝啤酒。据说很能催情。"
 
 msgid "Cards"
 msgstr "卡片"
+
+#. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
+msgid "Carve the Whistle"
+msgstr "刻哨子"
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2536,6 +2587,14 @@ msgstr "晒干磨碎，用来做夜视纳里凝胶。"
 #. data/junk.json: junk_tainhamu_roe.lore (a line about it)
 msgid "Dried and salted: 'Sanbi gold'."
 msgstr "晒干腌盐：「桑比黄金」。"
+
+#. data/junk.json: junk_botoruka_love_charm.lore (a line about it)
+msgid "Dried Botoruka frills tied with braided rope. A love charm, worth the most in Deltacross."
+msgstr "晒干的博托鲁卡褶边用编绳绑好。一枚爱情护符，在德尔塔克罗斯最值钱。"
+
+#. data/crafting.json: botoruka_love_charm.what (what it does)
+msgid "Dried frills tied with braided rope. Love charms sell for the most in Deltacross."
+msgstr "晒干的褶边用编绳绑好。爱情护符在德尔塔克罗斯卖得最贵。"
 
 #. data/junk.json: junk_rusiara_bladder.lore (a line about it)
 msgid "Dried, it still hums when blown into; sold as a musical whistle."
@@ -4667,6 +4726,11 @@ msgstr "看看就好"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "卡尔科伊"
+
+#. data/junk.json: junk_karkoi_scale_buttons.name (junk or treasure from the World Lore)
+#. data/crafting.json: karkoi_scale_buttons.name (a recipe: something Sinoi makes out of junk)
+msgid "Karkoi Scale Buttons"
+msgstr "卡尔科伊鳞片纽扣"
 
 #. data/junk.json: junk_karkoi_scales.name (junk or treasure from the World Lore)
 msgid "Karkoi Scales"
@@ -6845,6 +6909,11 @@ msgstr "鲁西亚拉"
 msgid "Rusiara Bladder"
 msgstr "鲁西亚拉鳔"
 
+#. data/junk.json: junk_rusiara_whistle.name (junk or treasure from the World Lore)
+#. data/crafting.json: rusiara_whistle.name (a recipe: something Sinoi makes out of junk)
+msgid "Rusiara Whistle"
+msgstr "鲁西亚拉哨子"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -7860,6 +7929,10 @@ msgstr "有时海浪会炸开，成百条小蓝鱼扇着四片透明的翅膀在
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "抱歉！重新加载即可继续游戏。游戏会提议报告发生了什么。"
 
+#. data/crafting.json: sort_the_scales.name (a craft game: how Sinoi makes something)
+msgid "Sort the Scales"
+msgstr "分拣鳞片"
+
 msgid "Sound cues on screen"
 msgstr "屏幕上的声音提示"
 
@@ -8294,12 +8367,20 @@ msgstr "鱼影往下滚时就点，不管什么颜色。别点涟漪或垃圾，
 msgid "Tap the float!"
 msgstr "点击浮漂！"
 
+#. data/crafting.json: carve_the_whistle.hint (how to play it)
+msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
+msgstr "音符往下滚时点刻痕。别点裂缝，也别漏掉任何刻痕。"
+
 msgid "Tap to close"
 msgstr "点击关闭"
 
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "点击把鱼饵往上踢。它只能穿过每个环上和它同色的部分；发光的鱼会改变它的颜色。"
+
+#. data/crafting.json: sort_the_scales.hint (how to play it)
+msgid "Tap to kick the scale up. It only passes the part of each ring in its own colour."
+msgstr "点一下把鳞片踢上去。它只能穿过每个圆环里和自己同色的部分。"
 
 #, c-format
 msgid "Tap to listen. %s %d · %s %d · %s %d"
@@ -8308,6 +8389,10 @@ msgstr "点一下就能听。%s %d · %s %d · %s %d"
 #. data/fight_modes.json: spinning_snag.hint
 msgid "Tap to throw a hook into the spinning kelp. It holds only in wood of its own colour and shape; the cartridge beside it shows the hooks to come. Never throw into a hook that's already there."
 msgstr "点击把鱼钩扔进旋转的海带结。鱼钩只会扎进颜色和形状与它相同的木块；旁边的弹匣显示接下来的鱼钩。别扔到已经扎着的鱼钩上。"
+
+#. data/crafting.json: tie_the_charm.hint (how to play it)
+msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
+msgstr "点一下把绳结扔进旋转的褶边。只有颜色和形状对上才挂得住。别扔到已有的绳结上。"
 
 msgid "Tap to visit it."
 msgstr "点一下去看看。"
@@ -8453,9 +8538,17 @@ msgstr "收拾失败了：%s没了。"
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "越冷，它咬钩越好。腌制风干后，它是让水手熬过冬天的食物。"
 
+#. data/junk.json: junk_karkoi_scale_buttons.lore (a line about it)
+msgid "The colorful Karkoi scales, sorted by color and cut into buttons, sold to tailors."
+msgstr "彩色的卡尔科伊鳞片，按颜色分好切成纽扣，卖给裁缝。"
+
 #. data/junk.json: junk_karkoi_scales.lore (a line about it)
 msgid "The colorful ones, for buttons and trinkets."
 msgstr "彩色的那种，做纽扣和小饰品。"
+
+#. data/crafting.json: karkoi_scale_buttons.what (what it does)
+msgid "The colorful scales, sorted by color and cut into buttons for tailors."
+msgstr "彩色的鳞片，按颜色分好切成纽扣卖给裁缝。"
 
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
@@ -8925,6 +9018,10 @@ msgstr "拇指：石头和玻璃漂移时，每个方块各按住一个。"
 #. data/fight_modes.json: twin_drift.hint
 msgid "Thumbs: keep one on each square. They drift at different speeds."
 msgstr "拇指：各按住一个方块。它们漂移的速度不同。"
+
+#. data/crafting.json: tie_the_charm.name (a craft game: how Sinoi makes something)
+msgid "Tie the Charm"
+msgstr "绑护符"
 
 #. data/crafting.json: tie_the_hook.name (a craft game: how Sinoi makes something)
 msgid "Tie the Hook"
