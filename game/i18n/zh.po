@@ -55,6 +55,10 @@ msgstr "一群巴加里萨"
 msgid "A bandit camp, left behind"
 msgstr "被丢下的强盗营地"
 
+#. data/junk.json: junk_cocona.lore (a line about it)
+msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
+msgstr "一种海滩果实，有椰子的两倍大。打开一个就像开一个战利品箱。"
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "一颗被沼泽水道磨得光滑的玻璃珠。克鲁罗人把它算作宝物之一。"
@@ -198,6 +202,10 @@ msgstr "一条巨大的桑比在船边浮上来，直直盯着西诺伊。"
 #. data/fish.json: serrame.description
 msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
 msgstr "会滑翔、却会累垮的锯鳐。乘上它的浪，挡开鱼线上的漂流物，再趁它滑过时用叉刺它。"
+
+#. data/junk.json: junk_emerenthy.lore (a line about it)
+msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
+msgstr "一种会发光的林间花。摇一摇就是应急火把，可惜亮不了多久。"
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
 msgid "A gold blanket from Gandew's tailor, sold at Flatland."
@@ -750,6 +758,10 @@ msgstr "一群沃增"
 msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr "一种皱巴巴的食草鱼，什么都能吸收。这么南边很少见：它往下钻时要稳住。"
 
+#. data/junk.json: junk_gosutam.lore (a line about it)
+msgid "A yard-tree fruit. Open it carefully: press too hard and it turns bitter."
+msgstr "院子里种的树结的果。开的时候要小心：按得太用力就会变苦。"
+
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
 msgstr "一只年幼的岛龟（大的没人去动）。守住它的深度，把它身上的螃蟹赶走，再用两根手指按住。"
@@ -1071,6 +1083,10 @@ msgstr "巴德沃特是哈什生物死去的地方。萨米埃纳吃掉它们，
 msgid "Bag %d/%d"
 msgstr "背包 %d/%d"
 
+#. data/junk.json: junk_bagarisa_fur.name (junk or treasure from the World Lore)
+msgid "Bagarisa Fur"
+msgstr "巴加里萨毛皮"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "芝士巴加里萨鼻"
@@ -1249,6 +1265,10 @@ msgstr "布拉德香肠"
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "蓝毯子"
+
+#. data/junk.json: junk_lehuj.lore (a line about it)
+msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
+msgstr "一种蓝草，治宿醉、毒素和毒药的首选良方。"
 
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
@@ -1446,6 +1466,10 @@ msgstr "篝火旁"
 
 msgid "By the fire."
 msgstr "篝火旁。"
+
+#, c-format
+msgid "By the roadside, Sinoi picks some %s (%d)."
+msgstr "路边，西诺伊采了些%s（%d）。"
 
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
@@ -1783,6 +1807,10 @@ msgstr "笨手笨脚"
 #. data/places.json: Ganyrami.water
 msgid "Coast"
 msgstr "海岸"
+
+#. data/junk.json: junk_cocona.name (junk or treasure from the World Lore)
+msgid "Cocona"
+msgstr "科科纳"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
@@ -2651,6 +2679,10 @@ msgstr "升降梯上行：%s"
 msgid "Embassy"
 msgstr "大使馆"
 
+#. data/junk.json: junk_emerenthy.name (junk or treasure from the World Lore)
+msgid "Emerenthy"
+msgstr "埃梅伦西"
+
 msgid "Empty"
 msgstr "清空"
 
@@ -3223,6 +3255,10 @@ msgstr "在 %s 一带发现"
 msgid "Found: %s"
 msgstr "发现：%s"
 
+#, c-format
+msgid "Found: %s (%d)."
+msgstr "找到：%s（%d）。"
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "四季"
@@ -3445,6 +3481,10 @@ msgstr "Winga 正在送的礼物：%d。"
 msgid "Gilded hook"
 msgstr "镀金鱼钩"
 
+#. data/junk.json: junk_girdol_flowers.name (junk or treasure from the World Lore)
+msgid "Girdol Flowers"
+msgstr "吉尔多花"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3565,6 +3605,10 @@ msgstr "好’鱼’"
 msgid "Goo’haul’ dis’ tim’"
 msgstr "这’回’收’获’好’"
 
+#. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
+msgid "Gosutam"
+msgstr "戈斯塔姆"
+
 #, c-format
 msgid "Got %s."
 msgstr "得到了%s。"
@@ -3602,6 +3646,18 @@ msgstr "格林瑟克尔酒店"
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
 msgstr "黑色屏幕上的绿光，弗里伊什的绿色。"
+
+#. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
+msgid "Greenbread Beans"
+msgstr "格林布雷德豆"
+
+#. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
+msgid "Greenbread Core"
+msgstr "格林布雷德果芯"
+
+#. data/junk.json: junk_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
+msgstr "格林布雷德的种子，约 2 厘米大。烤过之后有巧克力味。"
 
 #. data/styles.json: plain_line.about (a look sold at a style shop)
 msgid "Grey line, nothing fancy."
@@ -4090,6 +4146,10 @@ msgstr "这里"
 
 msgid "Hidden achievement"
 msgstr "隐藏成就"
+
+#. data/junk.json: junk_bagarisa_fur.lore (a line about it)
+msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
+msgstr "从兽群身上得来的皮毛，供工匠加工。臭得要命。"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -4743,6 +4803,14 @@ msgstr "传说上钩"
 #, c-format
 msgid "Legendary %s"
 msgstr "传奇%s"
+
+#. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
+msgid "Lehuj"
+msgstr "莱胡吉"
+
+#. data/junk.json: junk_girdol_flowers.lore (a line about it)
+msgid "Lemony and soothing as a tea. Too much upsets the stomach."
+msgstr "泡茶带柠檬味，能舒缓肠胃。喝多了反而伤胃。"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Lend him some"
@@ -8305,6 +8373,10 @@ msgstr "彩色的那种，做纽扣和小饰品。"
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "珊瑚磨成白墨水，装进小瓶里。比珊瑚值钱。"
+
+#. data/junk.json: junk_greenbread_core.lore (a line about it)
+msgid "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari."
+msgstr "掉落的格林布雷德果实的果芯。和骨头、铁、纳里粉一起做成骨木。"
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"

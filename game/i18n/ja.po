@@ -55,6 +55,10 @@ msgstr "バガリサの群れ"
 msgid "A bandit camp, left behind"
 msgstr "置き去りの山賊の野営地"
 
+#. data/junk.json: junk_cocona.lore (a line about it)
+msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
+msgstr "ココナッツの倍の大きさの浜辺の果物。割るのはルートボックスを開けるようなもの。"
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "沼の水路に磨かれて滑らかになったガラス玉。クルロたちは宝物のひとつに数える。"
@@ -198,6 +202,10 @@ msgstr "巨大なサンビが舟のそばに浮かび上がり、シノイをじ
 #. data/fish.json: serrame.description
 msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
 msgstr "滑空して力尽きるノコギリエイ。うねりに乗り、流木を糸から払い、滑り過ぎるところに銛を打て。"
+
+#. data/junk.json: junk_emerenthy.lore (a line about it)
+msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
+msgstr "光る森の花。振れば非常用の松明になるが、長くはもたない。"
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
 msgid "A gold blanket from Gandew's tailor, sold at Flatland."
@@ -750,6 +758,10 @@ msgstr "ウォゼンの群れ"
 msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr "何でも吸い込むしわしわの草食魚。この南ではめったに出ない。潜り込むときに耐えろ。"
 
+#. data/junk.json: junk_gosutam.lore (a line about it)
+msgid "A yard-tree fruit. Open it carefully: press too hard and it turns bitter."
+msgstr "庭木の果物。そっと開けよう。強く押しすぎると苦くなる。"
+
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
 msgstr "若い島ガメ（大きいものには手を出さない）。深さを保ち、カニを追い払い、2本の指で押さえろ。"
@@ -1071,6 +1083,10 @@ msgstr "バッドウォーターはハッシュの生き物が死ぬ場所。サ
 msgid "Bag %d/%d"
 msgstr "バッグ %d/%d"
 
+#. data/junk.json: junk_bagarisa_fur.name (junk or treasure from the World Lore)
+msgid "Bagarisa Fur"
+msgstr "バガリサの毛皮"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "バガリサの鼻のチーズ添え"
@@ -1249,6 +1265,10 @@ msgstr "ブラッドのソーセージ"
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "青い毛布"
+
+#. data/junk.json: junk_lehuj.lore (a line about it)
+msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
+msgstr "青い草。二日酔い、毒素、毒の定番の薬。"
 
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
@@ -1446,6 +1466,10 @@ msgstr "たき火のそばで"
 
 msgid "By the fire."
 msgstr "たき火のそばで。"
+
+#, c-format
+msgid "By the roadside, Sinoi picks some %s (%d)."
+msgstr "道ばたで、シノイは%sを少し摘んだ（%d）。"
 
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
@@ -1783,6 +1807,10 @@ msgstr "不器用"
 #. data/places.json: Ganyrami.water
 msgid "Coast"
 msgstr "海岸"
+
+#. data/junk.json: junk_cocona.name (junk or treasure from the World Lore)
+msgid "Cocona"
+msgstr "ココナ"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
@@ -2651,6 +2679,10 @@ msgstr "昇降機で上へ：%s"
 msgid "Embassy"
 msgstr "大使館"
 
+#. data/junk.json: junk_emerenthy.name (junk or treasure from the World Lore)
+msgid "Emerenthy"
+msgstr "エメレンシー"
+
 msgid "Empty"
 msgstr "空にする"
 
@@ -3223,6 +3255,10 @@ msgstr "%s のあたりで見つかる"
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
+#, c-format
+msgid "Found: %s (%d)."
+msgstr "見つけた：%s（%d）。"
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "四季"
@@ -3445,6 +3481,10 @@ msgstr "Wingaで配送中の贈り物：%d。"
 msgid "Gilded hook"
 msgstr "金メッキの針"
 
+#. data/junk.json: junk_girdol_flowers.name (junk or treasure from the World Lore)
+msgid "Girdol Flowers"
+msgstr "ギルドルの花"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3565,6 +3605,10 @@ msgstr "い’い’さ’か’な’"
 msgid "Goo’haul’ dis’ tim’"
 msgstr "こ’ん’か’い’は’た’い’りょ’う’"
 
+#. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
+msgid "Gosutam"
+msgstr "ゴスタム"
+
 #, c-format
 msgid "Got %s."
 msgstr "%sを手に入れた。"
@@ -3602,6 +3646,18 @@ msgstr "グリーン・サークル・ホテル"
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
 msgstr "黒い画面に緑の光、フリーイッシュの緑。"
+
+#. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
+msgid "Greenbread Beans"
+msgstr "グリーンブレッドの豆"
+
+#. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
+msgid "Greenbread Core"
+msgstr "グリーンブレッドの芯"
+
+#. data/junk.json: junk_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
+msgstr "グリーンブレッドの種。直径2センチほど。炒るとチョコレートの味がする。"
 
 #. data/styles.json: plain_line.about (a look sold at a style shop)
 msgid "Grey line, nothing fancy."
@@ -4090,6 +4146,10 @@ msgstr "ここでは"
 
 msgid "Hidden achievement"
 msgstr "隠し実績"
+
+#. data/junk.json: junk_bagarisa_fur.lore (a line about it)
+msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
+msgstr "群れから取った皮と毛。職人が加工する。ひどいにおいだ。"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -4743,6 +4803,14 @@ msgstr "伝説、釣り上げ"
 #, c-format
 msgid "Legendary %s"
 msgstr "伝説の%s"
+
+#. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
+msgid "Lehuj"
+msgstr "レフジ"
+
+#. data/junk.json: junk_girdol_flowers.lore (a line about it)
+msgid "Lemony and soothing as a tea. Too much upsets the stomach."
+msgstr "お茶にするとレモンのようで、胃を落ち着かせる。飲みすぎるとお腹をこわす。"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Lend him some"
@@ -8305,6 +8373,10 @@ msgstr "色とりどりのもの。ボタンや小物に。"
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "サンゴをすりつぶした白いインク。小瓶に入っている。サンゴより高く売れる。"
+
+#. data/junk.json: junk_greenbread_core.lore (a line about it)
+msgid "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari."
+msgstr "落ちたグリーンブレッドの実の芯。骨、鉄、挽いたナリと一緒に骨木になる。"
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"

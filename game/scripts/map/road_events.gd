@@ -191,11 +191,66 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
 	var omen := float(config().get("chances", {}).get("omen", 0.07))
 	if r < chance + omen and not omens.is_empty():
 		return {"kind": "omen", "id": str(omens[rng.randi() % omens.size()].id)}
-	if r < chance + omen + float(config().get("chances", {}).get("legend", 0.0)):
+	var legend := float(config().get("chances", {}).get("legend", 0.0))
+	if r < chance + omen + legend:
 		var word := legend_word(trip, leg, rng)
 		if not word.is_empty():
 			return word
+	# Something by the roadside (issue #747): after the rest, so their rolls
+	# stay as they were.
+	if r >= chance + omen + legend and r < chance + omen + legend + float(config().get("chances", {}).get("forage", 0.0)):
+		var found := roadside(str(leg.region), rng)
+		if not found.is_empty():
+			return found
 	return {}
+
+
+## What Sinoi can pick by the roadside in `region` (road_events.json
+## "forage"): {"kind": "forage", "item", "count"}, or {} when nothing grows there.
+static func roadside(region: String, rng: RandomNumberGenerator) -> Dictionary:
+	var pool := (config().get("forage", []) as Array).filter(func(f): return (f.get("regions", []) as Array).has(region))
+	if pool.is_empty():
+		return {}
+	var f: Dictionary = pool[rng.randi() % pool.size()]
+	var c: Array = f.get("count", [1, 1])
+	return {"kind": "forage", "item": str(f.item), "count": rng.randi_range(int(c[0]), int(c[1]))}
+
+
+## Puts `count` of `item` (a junk.json item) in the backpack, or his hands when
+## it doesn't fit. Returns how many fit.
+static func give_items(save: Dictionary, item: String, count: int) -> int:
+	var bag := Bags.backpack(save.play)
+	var packed := 0
+	for i in count:
+		var e := Junk.entry(item)
+		var p: Array = e.get("pearls", [0, 0])
+		var value := int(round((float(p[0]) + float(p[1])) / 2.0))
+		var piece := bag.add_to_hand(item, 0, Junk.catch_data(e, value, str(save.get("location", ""))))
+		var cell := bag.first_fit(piece)
+		if cell.x >= 0:
+			bag.place(piece, cell)
+			packed += 1
+	save.play.backpack = bag.to_dict()
+	return packed
+
+
+## Picks a roadside find (a roll of kind "forage") and says so.
+static func forage_words(save: Dictionary, roll: Dictionary) -> String:
+	var item := str(roll.get("item", ""))
+	var n := int(roll.get("count", 1))
+	var packed := RoadEvents.give_items(save, item, n)
+	var name := TranslationServer.translate(str(Junk.entry(item).get("name", item)))
+	var words := TranslationServer.translate("By the roadside, Sinoi picks some %s (%d).") % [name, n]
+	if packed < n:
+		words += " " + TranslationServer.translate("No room in the backpack: it waits in the hand.")
+	return words
+
+
+## Any line junk (worth something, sold at markets, not a Hash find): a
+## bandit camp's leftovers (issue #747).
+static func any_junk(rng: RandomNumberGenerator) -> String:
+	var pool := Junk.items().filter(func(e): return str(e.get("kind", "")) == "junk" and float(e.get("weight", 0)) > 0.0 and not bool(e.get("hash", false)) and bool(e.get("market", true)) and int((e.get("pearls", [0, 0]) as Array)[1]) > 0)
+	return str(pool[rng.randi() % pool.size()].id) if not pool.is_empty() else ""
 
 
 ## Word of a legend (#828; #728: "Rumours tell Sinoi where a legendary fish
@@ -247,7 +302,7 @@ static func encounters(start_day: int, trip: Dictionary, cut := 0.0) -> Array:
 
 ## Applies an event's effects to the save; returns what happened, for the
 ## screen to say: [{"what": "pearls" | "fish" | "tackle" | "xp" | "energy" |
-## "days" | "trinket" | "camp" | "egua" | "catch" | "lent" | "nothing", "amount": int, "name": String}].
+## "days" | "trinket" | "camp" | "egua" | "catch" | "lent" | "found" | "nothing", "amount": int, "name": String}].
 ## A night lost ("days") and tonight's camp ("camp") are only reported: the
 ## journey screen sleeps them.
 static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenerator) -> Array:
@@ -331,4 +386,17 @@ static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenera
 			mine[str(t.id)] = int(mine.get(str(t.id), 0)) + 1
 			play.trinkets = mine
 			out.append({"what": "trinket", "amount": 1, "name": TranslationServer.translate(str(t.name))})
+	# Forage and finds (issue #747): last, so the rolls above stay as they were.
+	for l in effects.get("loot", []):
+		if rng.randf() >= float(l.get("chance", 1.0)):
+			continue
+		var c: Array = l.get("count", [1, 1])
+		var n := rng.randi_range(int(c[0]), int(c[1]))
+		var item := str(l.item)
+		if item == "junk":
+			item = any_junk(rng)
+		if item == "" or not Junk.is_junk(item) or n <= 0:
+			continue
+		var packed := give_items(save, item, n)
+		out.append({"what": "found", "amount": n, "name": TranslationServer.translate(str(Junk.entry(item).get("name", item))), "packed": packed == n})
 	return out

@@ -22,6 +22,7 @@
 		"'part' items (issue #745; Deovandski, 2026-12-13: \"I agree with all of it.\") never come up on the line: cleaning a fish at the craft bench gives Fish Meal and that fish's parts (crafting.json 'clean'). Their names and lines are the World Lore's (Fauna.md, Q&A P13 and P15). They sell like junk; their worth is set when they're cut, not rolled from 'pearls'.",
 		"'meal_buyers' (the World Lore, Kingdoms.md › Sanbi › Economy: fish meal is exported to Gandew and Tolerideme for farming): their markets pay 'factor' times Fish Meal's worth.",
 		"A part's 'markets' pays more at those places, times its worth (Sanbi Scales and Magatum Belly at Sanbi, which exports clothing made with the scales and prizes the belly).",
+		"'forage' items (issue #747; Deovandski, 2026-12-13: \"I agree with all of it.\") never come up on the line either: the road hands them over, from a won land game, a road event's choice, or a find by the roadside (road_events.json 'loot' and 'forage'). Their names and lines are the World Lore's (Flora.md, Fauna › Bagarisa; Q&A P15). Lehuj is goods only (Deo, Q4: \"goods only.\").",
 		"Chances, weights, worth, shapes and the cleanup pay are Claude's first guess, to tune by playing."
 	],
 	"rules": {
@@ -87,6 +88,14 @@
 		{"id": "junk_magatum_belly", "kind": "part", "name": "Magatum Belly", "lore": "The fatty cut; the most expensive part of any fish in Sanbi.", "pearls": [15, 30], "shape": ["XX"], "weight": 0, "markets": {"Sanbi": 1.5}},
 		{"id": "junk_tainhamu_roe", "kind": "part", "name": "Tainhamu Roe", "lore": "Dried and salted: 'Sanbi gold'.", "pearls": [3, 6], "shape": ["X"], "weight": 0},
 		{"id": "junk_somebodys_false_teeth", "kind": "part", "name": "Somebody's False Teeth", "lore": "A set of false teeth, found in a Tainhamu's pouch when the fish is cleaned. A good story, and worth about nothing.", "pearls": [0, 1], "shape": ["X"], "weight": 0},
+		{"id": "junk_greenbread_core", "kind": "forage", "name": "Greenbread Core", "lore": "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari.", "pearls": [2, 4], "shape": ["X"], "weight": 0},
+		{"id": "junk_greenbread_beans", "kind": "forage", "name": "Greenbread Beans", "lore": "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate.", "pearls": [1, 2], "shape": ["X"], "weight": 0},
+		{"id": "junk_bagarisa_fur", "kind": "forage", "name": "Bagarisa Fur", "lore": "Hide and fur from the herd, for artisans to work on. It smells terrible.", "pearls": [2, 4], "shape": ["X"], "weight": 0},
+		{"id": "junk_cocona", "kind": "forage", "name": "Cocona", "lore": "A beach fruit twice the size of a coconut. Opening one is like opening a loot box.", "pearls": [2, 3], "shape": ["X"], "weight": 0},
+		{"id": "junk_gosutam", "kind": "forage", "name": "Gosutam", "lore": "A yard-tree fruit. Open it carefully: press too hard and it turns bitter.", "pearls": [2, 3], "shape": ["X"], "weight": 0},
+		{"id": "junk_girdol_flowers", "kind": "forage", "name": "Girdol Flowers", "lore": "Lemony and soothing as a tea. Too much upsets the stomach.", "pearls": [1, 2], "shape": ["X"], "weight": 0},
+		{"id": "junk_lehuj", "kind": "forage", "name": "Lehuj", "lore": "Blue grass, the go-to remedy for hangovers, toxins and poisons.", "pearls": [3, 5], "shape": ["X"], "weight": 0},
+		{"id": "junk_emerenthy", "kind": "forage", "name": "Emerenthy", "lore": "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long.", "pearls": [1, 2], "shape": ["X"], "weight": 0},
 		{"id": "junk_rakuja_gel", "kind": "crafted", "name": "Rakuja Gel", "lore": "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line.", "pearls": [6, 10], "shape": ["X"], "weight": 0, "use": "gel"},
 		{"id": "junk_night_sight_gel", "kind": "crafted", "name": "Night-Sight Gel", "lore": "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read.", "pearls": [8, 14], "shape": ["X"], "weight": 0, "use": "night"},
 		{"id": "junk_white_ink", "kind": "crafted", "name": "White Ink", "lore": "White coral ground fine and bottled in an empty nari gel vial: the Ink/Wax Crafter's white ink, in whatever glass is at hand.", "pearls": [8, 12], "shape": ["X"], "weight": 0},

@@ -55,6 +55,10 @@ msgstr "Eine Bagarisa-Herde"
 msgid "A bandit camp, left behind"
 msgstr "Ein verlassenes Banditenlager"
 
+#. data/junk.json: junk_cocona.lore (a line about it)
+msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
+msgstr "Eine Strandfrucht, doppelt so groß wie eine Kokosnuss. Eine zu öffnen ist wie eine Lootbox zu öffnen."
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "Eine Glasperle, die die Sumpfkanäle glatt geschliffen haben. Die Cruros zählen sie zu ihren Schätzen."
@@ -198,6 +202,10 @@ msgstr "Ein riesiger Sanbi taucht neben dem Boot auf und starrt Sinoi direkt an.
 #. data/fish.json: serrame.description
 msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
 msgstr "Ein gleitender Sägefisch, der sich verausgabt. Reite seine Dünung, halt Treibgut von deiner Schnur fern und harpunier ihn, wenn er vorbeigleitet."
+
+#. data/junk.json: junk_emerenthy.lore (a line about it)
+msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
+msgstr "Eine leuchtende Waldblume. Geschüttelt ist sie eine Notfackel, aber sie hält nicht lange."
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
 msgid "A gold blanket from Gandew's tailor, sold at Flatland."
@@ -752,6 +760,10 @@ msgstr "Ein Wozen-Rudel"
 msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr "Ein runzliger Grasfresser, der alles aufsaugt. So weit im Süden selten: halt fest, wenn er sich eingräbt."
 
+#. data/junk.json: junk_gosutam.lore (a line about it)
+msgid "A yard-tree fruit. Open it carefully: press too hard and it turns bitter."
+msgstr "Eine Frucht vom Gartenbaum. Vorsichtig öffnen: drückst du zu fest, wird sie bitter."
+
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
 msgstr "Eine junge Inselschildkröte (die großen lässt man in Ruhe). Halt ihre Tiefe, verscheuch die Krabben von ihr und halt sie dann mit zwei Fingern."
@@ -1075,6 +1087,10 @@ msgstr "In Badwater sterben die Hash-Wesen. Der Samiena frisst sie und wird nich
 msgid "Bag %d/%d"
 msgstr "Tasche %d/%d"
 
+#. data/junk.json: junk_bagarisa_fur.name (junk or treasure from the World Lore)
+msgid "Bagarisa Fur"
+msgstr "Bagarisa-Fell"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "Bagarisa-Nase mit Käse"
@@ -1254,6 +1270,10 @@ msgstr "Blood-Wurst"
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "Blaue Decke"
+
+#. data/junk.json: junk_lehuj.lore (a line about it)
+msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
+msgstr "Blaues Gras, das Mittel der Wahl gegen Kater, Gifte und Toxine."
 
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
@@ -1451,6 +1471,10 @@ msgstr "Am Feuer"
 
 msgid "By the fire."
 msgstr "Am Feuer."
+
+#, c-format
+msgid "By the roadside, Sinoi picks some %s (%d)."
+msgstr "Am Wegesrand pflückt Sinoi etwas %s (%d)."
 
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
@@ -1788,6 +1812,10 @@ msgstr "Tollpatschig"
 #. data/places.json: Ganyrami.water
 msgid "Coast"
 msgstr "Küste"
+
+#. data/junk.json: junk_cocona.name (junk or treasure from the World Lore)
+msgid "Cocona"
+msgstr "Cocona"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
@@ -2685,6 +2713,10 @@ msgstr "Aufzug hoch: %s"
 msgid "Embassy"
 msgstr "Botschaft"
 
+#. data/junk.json: junk_emerenthy.name (junk or treasure from the World Lore)
+msgid "Emerenthy"
+msgstr "Emerenthy"
+
 msgid "Empty"
 msgstr "Leeren"
 
@@ -3258,6 +3290,10 @@ msgstr "Zu finden rund um %s"
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
+#, c-format
+msgid "Found: %s (%d)."
+msgstr "Gefunden: %s (%d)."
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "Vier Jahreszeiten"
@@ -3480,6 +3516,10 @@ msgstr "Geschenke unterwegs per Winga: %d."
 msgid "Gilded hook"
 msgstr "Vergoldeter Haken"
 
+#. data/junk.json: junk_girdol_flowers.name (junk or treasure from the World Lore)
+msgid "Girdol Flowers"
+msgstr "Girdol-Blüten"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3600,6 +3640,10 @@ msgstr "Gut’r’Fisch’"
 msgid "Goo’haul’ dis’ tim’"
 msgstr "Gut’r’Fang’ dies’mal’"
 
+#. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
+msgid "Gosutam"
+msgstr "Gosutam"
+
 #, c-format
 msgid "Got %s."
 msgstr "%s bekommen."
@@ -3637,6 +3681,18 @@ msgstr "Green Circle Hotel"
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
 msgstr "Grünes Licht auf schwarzem Bildschirm, Freeishs Grün."
+
+#. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
+msgid "Greenbread Beans"
+msgstr "Greenbread-Bohnen"
+
+#. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
+msgid "Greenbread Core"
+msgstr "Greenbread-Kern"
+
+#. data/junk.json: junk_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
+msgstr "Greenbread-Samen, etwa 2 cm groß. Geröstet schmecken sie nach Schokolade."
 
 #. data/styles.json: plain_line.about (a look sold at a style shop)
 msgid "Grey line, nothing fancy."
@@ -4132,6 +4188,10 @@ msgstr "Hier"
 
 msgid "Hidden achievement"
 msgstr "Verstecktes Erfolgsziel"
+
+#. data/junk.json: junk_bagarisa_fur.lore (a line about it)
+msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
+msgstr "Haut und Fell aus der Herde, für Handwerker. Es stinkt fürchterlich."
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -4786,6 +4846,14 @@ msgstr "Legende gefangen"
 #, c-format
 msgid "Legendary %s"
 msgstr "Legendärer %s"
+
+#. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
+msgid "Lehuj"
+msgstr "Lehuj"
+
+#. data/junk.json: junk_girdol_flowers.lore (a line about it)
+msgid "Lemony and soothing as a tea. Too much upsets the stomach."
+msgstr "Als Tee zitronig und beruhigend. Zu viel schlägt auf den Magen."
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Lend him some"
@@ -8360,6 +8428,10 @@ msgstr "Die bunten, für Knöpfe und Schmuck."
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "Die Koralle zu weißer Tinte gemahlen und in die Phiole gefüllt. Bringt mehr als die Koralle."
+
+#. data/junk.json: junk_greenbread_core.lore (a line about it)
+msgid "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari."
+msgstr "Der Kern einer heruntergefallenen Greenbread-Frucht. Er kommt in Knochenholz, mit Knochen, Eisen und gemahlenem Nari."
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"

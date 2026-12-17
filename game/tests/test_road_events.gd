@@ -59,6 +59,7 @@ func _init() -> void:
 	_test_school()
 	_test_road_lines_626()
 	_test_road_lines_quieter_654()
+	_test_forage_747()
 	if _failures == 0:
 		print("All road event tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -236,6 +237,74 @@ func _test_nights() -> void:
 	_check(int(save.pearls) == pearls - int(ItanemaCare.config().daily_pearls) and str(save.play.buff) == "amethyst" and int(save.play.energy) >= Skills.max_energy(save), "the merchants' campfire is free (the night pays only Itanema's keep, #839) and as good as an amethyst inn")
 	save.pearls = 0
 	_check(RoadNights.sleep(save, "amethyst", RoadNights.price("amethyst")) == "poor", "a road inn needs paying for")
+
+
+## Land forage (issue #747): loot from won land games and road choices, and
+## finds by the roadside, never on the line.
+func _test_forage_747() -> void:
+	var forage := Junk.items().filter(func(e): return str(e.get("kind", "")) == "forage")
+	_check(forage.size() == 8, "eight forage items (%d)" % forage.size())
+	for e in forage:
+		_check(float(e.get("weight", 0)) == 0.0 and FishCatalog.art(str(e.id), 16) != null, "%s never comes up on the line, and has its picture" % e.id)
+	for f in RoadEvents.config().get("forage", []):
+		_check(Junk.is_junk(str(f.item)) and str(Junk.entry(str(f.item)).get("kind", "")) == "forage", "%s by the roadside is forage" % f.item)
+	# Every loot names a real item (or "junk").
+	for e in RoadEvents.config().events:
+		for c in e.choices:
+			for key in ["do", "win", "lose"]:
+				for l in (c.get(key, {}) as Dictionary).get("loot", []):
+					_check(str(l.item) == "junk" or Junk.is_junk(str(l.item)), "%s's loot %s is an item" % [e.id, l.item])
+	# A won Duck and Dodge under a Greenbread: core and beans, the same every time.
+	var win: Dictionary = RoadEvents.event("falling_greenbread").choices[0].win
+	var got := {}
+	for seed in 40:
+		var save: Dictionary = SaveManagerScript.default_data()
+		var rng := RandomNumberGenerator.new()
+		rng.seed = seed
+		for l in RoadEvents.apply(save, win, rng):
+			if str(l.what) == "found":
+				got[str(l.name)] = true
+				_check(int(l.amount) >= 1 and bool(l.packed), "found %d %s, in the backpack" % [int(l.amount), l.name])
+		var bag := Bags.backpack(save.play)
+		_check(bag.fish().all(func(p): return str(Junk.entry(str(p.item)).get("kind", "")) == "forage"), "only forage went in")
+	_check(got.has("Greenbread Core") and got.has("Greenbread Beans"), "a won dodge gives Greenbread core and beans (%s)" % str(got.keys()))
+	var save2: Dictionary = SaveManagerScript.default_data()
+	var r1 := RandomNumberGenerator.new()
+	r1.seed = 7
+	var a := RoadEvents.apply(save2, win, r1)
+	var save3: Dictionary = SaveManagerScript.default_data()
+	var r2 := RandomNumberGenerator.new()
+	r2.seed = 7
+	_check(a == RoadEvents.apply(save3, win, r2), "the same roll gives the same loot")
+	# The bandits' leftovers: line junk.
+	var bandits: Dictionary = RoadEvents.event("bandit_leftovers").choices[0].win
+	var junk_found := false
+	for seed in 20:
+		var save: Dictionary = SaveManagerScript.default_data()
+		var rng := RandomNumberGenerator.new()
+		rng.seed = seed
+		RoadEvents.apply(save, bandits, rng)
+		for p in Bags.backpack(save.play).fish():
+			junk_found = junk_found or str(Junk.entry(str(p.item)).get("kind", "")) == "junk"
+	_check(junk_found, "the bandits left line junk behind")
+	# By the roadside: some circles, only what grows in the road's region.
+	var trip := Travel.find("Forway", "Freeish")
+	var finds := 0
+	for day in range(1, 300):
+		for r in RoadEvents.plan(day, trip):
+			if r.kind == "forage":
+				finds += 1
+				var region := str(RoadEvents.leg_at(trip, int(r.i)).region)
+				var where: Array = []
+				for f in RoadEvents.config().forage:
+					if str(f.item) == str(r.item):
+						where = f.regions
+				_check(where.has(region) and int(r.count) >= 1, "%s grows in %s" % [r.item, region])
+	_check(finds > 0, "Sinoi finds something by the roadside now and then (%d)" % finds)
+	_check(RoadEvents.roadside("Desert", RandomNumberGenerator.new()).is_empty(), "nothing to pick in the desert")
+	var picked: Dictionary = SaveManagerScript.default_data()
+	var words := RoadEvents.forage_words(picked, {"kind": "forage", "item": "junk_lehuj", "count": 2})
+	_check(words.contains("Lehuj") and Bags.backpack(picked.play).fish().size() == 2, "picked by the roadside: two Lehuj in the backpack")
 
 
 func _check(condition: bool, label: String) -> void:

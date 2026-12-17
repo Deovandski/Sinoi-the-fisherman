@@ -2454,6 +2454,45 @@ def junk_icon(name):
             put(img, x, 8, "gold")
         for x in range(3, 14, 3):
             put(img, x, 10, "white")            # the salt
+    # Land forage (issue #747): what the road hands over.
+    elif name == "greenbread_core":            # the fruit's pale core
+        ellipse(img, 8, 8, 3, 6, "sand")
+        ellipse(img, 8, 8, 1, 4, "tan")
+        for y in (4, 8, 12):
+            put(img, 5, y, "green_dk")          # shreds of green rind
+            put(img, 11, y, "green_dk")
+    elif name == "greenbread_beans":           # a handful of brown seeds
+        for x, y in [(5, 6), (10, 5), (7, 10), (11, 11), (4, 12)]:
+            ellipse(img, x, y, 2, 1.5, "wood")
+            put(img, x, y - 1, "tan")
+    elif name == "bagarisa_fur":               # a shaggy hide
+        poly(img, [(2, 5), (13, 3), (14, 13), (3, 14)], "wood")
+        for x in range(3, 14, 2):
+            line(img, x, 4, x - 1, 13, "wood_dk")
+        put(img, 12, 2, "green")                # the smell, a whiff
+    elif name == "cocona":                     # a big round fruit, colourful leaves
+        disc(img, 8, 9, 5.5, "wood_dk")
+        disc(img, 7, 8, 2.5, "wood")
+        for x, c in [(5, "cyan"), (8, "pink_lt"), (11, "yellow")]:
+            line(img, 8, 3, x, 1, c)
+    elif name == "gosutam":                    # yellow and black skin, a green cap
+        disc(img, 8, 9, 5, "gold")
+        for x, y in [(6, 7), (10, 10), (7, 12), (11, 7)]:
+            put(img, x, y, "ink")
+        rect(img, 6, 3, 10, 4, "green_dk")
+    elif name == "girdol_flowers":             # dandelion-yellow flowers
+        for x, y in [(5, 6), (11, 5), (8, 9)]:
+            line(img, x, y + 1, 8, 14, "green_dk")
+            disc(img, x, y, 2.2, "yellow")
+            put(img, x, y, "gold")
+    elif name == "lehuj":                      # a tuft of blue grass
+        for i in range(7):
+            line(img, 8, 14, 2 + i * 2, 3 + (i % 3) * 2, "blue" if i % 2 else "cyan")
+    elif name == "emerenthy":                  # a glowing orchid
+        line(img, 8, 8, 8, 14, "green_dk")
+        for dx, dy in [(-3, -2), (3, -2), (0, -4), (0, 1)]:
+            disc(img, 8 + dx, 7 + dy, 2, "grey_lt")
+        disc(img, 8, 6, 1.5, "yellow")
     elif name == "somebodys_false_teeth":      # a set of false teeth
         ellipse(img, 8, 8, 6, 4, "pink_lt")
         for x in range(4, 13, 2):

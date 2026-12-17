@@ -65,6 +65,10 @@ msgstr ""
 msgid "A bandit camp, left behind"
 msgstr ""
 
+#. data/junk.json: junk_cocona.lore (a line about it)
+msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
+msgstr ""
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr ""
@@ -217,6 +221,10 @@ msgstr ""
 
 #. data/fish.json: serrame.description
 msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
+msgstr ""
+
+#. data/junk.json: junk_emerenthy.lore (a line about it)
+msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
 msgstr ""
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
@@ -824,6 +832,10 @@ msgstr ""
 msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr ""
 
+#. data/junk.json: junk_gosutam.lore (a line about it)
+msgid "A yard-tree fruit. Open it carefully: press too hard and it turns bitter."
+msgstr ""
+
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
 msgstr ""
@@ -1232,6 +1244,10 @@ msgstr ""
 msgid "Bag %d/%d"
 msgstr ""
 
+#. data/junk.json: junk_bagarisa_fur.name (junk or treasure from the World Lore)
+msgid "Bagarisa Fur"
+msgstr ""
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr ""
@@ -1428,6 +1444,10 @@ msgstr ""
 
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
+msgstr ""
+
+#. data/junk.json: junk_lehuj.lore (a line about it)
+msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr ""
 
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
@@ -1659,6 +1679,11 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "By the fire."
+msgstr ""
+
+#: scripts/map/road_events.gd
+#, c-format
+msgid "By the roadside, Sinoi picks some %s (%d)."
 msgstr ""
 
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
@@ -2040,6 +2065,10 @@ msgstr ""
 #. data/places.json: Tastyleaf.water
 #. data/places.json: Ganyrami.water
 msgid "Coast"
+msgstr ""
+
+#. data/junk.json: junk_cocona.name (junk or treasure from the World Lore)
+msgid "Cocona"
 msgstr ""
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
@@ -3109,6 +3138,10 @@ msgstr ""
 msgid "Embassy"
 msgstr ""
 
+#. data/junk.json: junk_emerenthy.name (junk or treasure from the World Lore)
+msgid "Emerenthy"
+msgstr ""
+
 #: scripts/backpack_test.gd
 msgid "Empty"
 msgstr ""
@@ -3783,6 +3816,11 @@ msgstr ""
 msgid "Found: %s"
 msgstr ""
 
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Found: %s (%d)."
+msgstr ""
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr ""
@@ -4027,6 +4065,10 @@ msgstr ""
 msgid "Gilded hook"
 msgstr ""
 
+#. data/junk.json: junk_girdol_flowers.name (junk or treasure from the World Lore)
+msgid "Girdol Flowers"
+msgstr ""
+
 #: scripts/debug_menu.gd
 msgid "GitHub"
 msgstr ""
@@ -4167,6 +4209,10 @@ msgstr ""
 msgid "Goo’haul’ dis’ tim’"
 msgstr ""
 
+#. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
+msgid "Gosutam"
+msgstr ""
+
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Got %s."
@@ -4208,6 +4254,18 @@ msgstr ""
 
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
+msgstr ""
+
+#. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
+msgid "Greenbread Beans"
+msgstr ""
+
+#. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
+msgid "Greenbread Core"
+msgstr ""
+
+#. data/junk.json: junk_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
 msgstr ""
 
 #. data/styles.json: plain_line.about (a look sold at a style shop)
@@ -4756,6 +4814,10 @@ msgstr ""
 
 #: scripts/achievements_screen.gd
 msgid "Hidden achievement"
+msgstr ""
+
+#. data/junk.json: junk_bagarisa_fur.lore (a line about it)
+msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
 msgstr ""
 
 #. data/road_events.json: walking_skin: a choice (a button)
@@ -5535,6 +5597,14 @@ msgstr ""
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Legendary %s"
+msgstr ""
+
+#. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
+msgid "Lehuj"
+msgstr ""
+
+#. data/junk.json: junk_girdol_flowers.lore (a line about it)
+msgid "Lemony and soothing as a tea. Too much upsets the stomach."
 msgstr ""
 
 #. data/road_events.json: stranger_loan: a choice (a button)
@@ -6434,6 +6504,7 @@ msgstr ""
 msgid "No room in the backpack."
 msgstr ""
 
+#: scripts/map/road_events.gd
 #: scripts/ui/road_event_card.gd
 msgid "No room in the backpack: it waits in the hand."
 msgstr ""
@@ -9754,6 +9825,10 @@ msgstr ""
 
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
+msgstr ""
+
+#. data/junk.json: junk_greenbread_core.lore (a line about it)
+msgid "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari."
 msgstr ""
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
