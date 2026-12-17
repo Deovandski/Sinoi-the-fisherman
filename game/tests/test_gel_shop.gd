@@ -56,13 +56,13 @@ func _test_buy() -> void:
 	save.pearls = 10
 	_check(str(GelShop.buy(save, bag, "night_sight_gel", false).reason) == "pearls", "not enough pearls: nothing bought")
 	save.pearls = 100
-	_check(str(GelShop.buy(save, bag, "night_sight_gel", true).reason) == "ingredient", "no Zanfuku: no lower price")
-	_add(bag, "hash_zanfuku", {"fish": "hash_zanfuku", "value": 20})
-	_check(GelShop.ingredient(bag, GelShop.gel("night_sight_gel")).is_empty(), "a Hash Zanfuku doesn't count")
+	_check(str(GelShop.buy(save, bag, "night_sight_gel", true).reason) == "ingredient", "no Zanfuku Eyes: no lower price")
 	_add(bag, "zanfuku", {"fish": "zanfuku", "value": 6})
+	_check(GelShop.ingredient(bag, GelShop.gel("night_sight_gel")).is_empty(), "a whole Zanfuku doesn't count: clean it for its eyes (#745)")
+	_add(bag, "junk_zanfuku_eyes", {"fish": "junk_zanfuku_eyes", "junk": true, "value": 6})
 	var r := GelShop.buy(save, bag, "night_sight_gel", true)
-	_check(bool(r.ok) and int(r.paid) == 14 and int(save.pearls) == 86, "with a Zanfuku: 14 pearls (%s)" % str(r))
-	_check(Crafting.held(bag, "junk_night_sight_gel") == 1 and Crafting.held(bag, "zanfuku") == 0, "the gel in the backpack, the Zanfuku gone")
+	_check(bool(r.ok) and int(r.paid) == 14 and int(save.pearls) == 86, "with Zanfuku Eyes: 14 pearls (%s)" % str(r))
+	_check(Crafting.held(bag, "junk_night_sight_gel") == 1 and Crafting.held(bag, "junk_zanfuku_eyes") == 0 and Crafting.held(bag, "zanfuku") == 1, "the gel in the backpack, the eyes gone, the fish kept")
 	var full := GelShop.buy(save, bag, "rakuja_gel", false)
 	_check(bool(full.ok) and int(full.paid) == 20 and Crafting.held(bag, "junk_rakuja_gel") == 1, "Rakuja Gel at full price, no vine needed")
 

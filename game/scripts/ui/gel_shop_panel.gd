@@ -116,7 +116,7 @@ func _card(g: Dictionary) -> PanelContainer:
 	full.set_meta("buy", str(g.id))
 	col.add_child(full)
 	var has := not GelShop.ingredient(_bag, g).is_empty()
-	var bring := Money.button(tr("Bring a %s: %s") % [GelShop.ingredient_name(g), "%s"], [GelShop.price(g, true)], func(): _buy(g, true), 8)
+	var bring := Money.button(tr("Bring %s: %s") % [GelShop.ingredient_name(g), "%s"], [GelShop.price(g, true)], func(): _buy(g, true), 8)
 	bring.disabled = not has or purse < GelShop.price(g, true)
 	bring.set_meta("bring", str(g.id))
 	col.add_child(bring)
