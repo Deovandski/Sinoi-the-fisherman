@@ -2367,6 +2367,98 @@ def junk_icon(name):
         disc(img, 8, 9, 3.5, "white")
         disc(img, 7, 8, 1.2, "pink_lt")
         put(img, 10, 11, "grey_lt")
+    # Fish parts (issue #745): what Clean the Catch cuts from a fish.
+    elif name == "fish_meal":                  # a sack of brown meal
+        poly(img, [(4, 5), (12, 5), (14, 14), (2, 14)], "sand")
+        rect(img, 5, 3, 11, 5, "tan")
+        line(img, 5, 5, 11, 5, "wood_dk")      # the tie
+        for x, y in [(5, 10), (8, 12), (10, 9), (7, 8)]:
+            put(img, x, y, "wood")
+    elif name == "fish_oil":                   # a stoppered jug, golden oil
+        disc(img, 8, 10, 4.5, "grey_lt")
+        disc(img, 8, 11, 3.2, "gold")
+        rect(img, 7, 3, 9, 6, "grey_lt")
+        rect(img, 7, 2, 9, 3, "wood")
+        put(img, 7, 9, "yellow")
+    elif name in ("sanbi_scales", "karkoi_scales", "ambiru_scales"):
+        cols = {"sanbi_scales": ("blue", "cyan"), "karkoi_scales": ("orange", "red"), "ambiru_scales": ("white", "grey_lt")}[name]
+        for i, (x, y) in enumerate([(4, 5), (9, 4), (6, 9), (11, 9), (8, 13)]):
+            disc(img, x, y, 2.2, cols[i % 2])
+            put(img, x - 1, y - 1, "white" if name != "ambiru_scales" else "grey")
+    elif name == "sabala_bait":                # a little bucket of cut fish
+        poly(img, [(3, 6), (13, 6), (12, 14), (4, 14)], "grey")
+        rect(img, 4, 7, 12, 8, "grey_lt")
+        for x in (5, 8, 11):
+            rect(img, x - 1, 4, x, 6, "blue")   # striped strips poking out
+            put(img, x, 4, "grey_lt")
+        line(img, 3, 6, 8, 1, "grey_dk")        # the handle
+        line(img, 8, 1, 13, 6, "grey_dk")
+    elif name in ("luchuka_teeth", "piraspa_teeth"):
+        col = "white" if name == "luchuka_teeth" else "grey_lt"
+        line(img, 2, 5, 14, 5, "wood_dk")       # strung on a cord
+        for i, x in enumerate(range(3, 14, 3)):
+            poly(img, [(x - 1, 6), (x + 1, 6), (x, 12 - (i % 2) * 2)], col)
+    elif name == "nutaranha_slime":            # a skein of drying thread
+        for i in range(5):
+            line(img, 3 + i, 3, 8 + i, 13, "grey_lt" if i % 2 else "cyan")
+        rect(img, 2, 12, 13, 13, "teal_dk")
+    elif name == "hotasol_glow":               # a jar of glowing paste
+        rect(img, 4, 5, 12, 14, "grey_lt")
+        rect(img, 5, 7, 11, 13, "yellow")
+        disc(img, 8, 10, 1.8, "white")
+        rect(img, 4, 3, 12, 4, "wood")
+    elif name == "bozumola_ink":               # a black ink pot with a quill
+        rect(img, 4, 8, 12, 14, "navy_dk")
+        rect(img, 5, 6, 11, 8, "grey_dk")
+        line(img, 9, 7, 14, 1, "white")
+        put(img, 13, 2, "grey_lt")
+    elif name == "topiela_skin":               # a slimy green-brown hide
+        poly(img, [(2, 4), (13, 3), (14, 12), (3, 13)], "green_dk")
+        for x, y in [(5, 6), (10, 5), (8, 9), (11, 11), (4, 10)]:
+            put(img, x, y, "teal_dk")
+        put(img, 6, 5, "green")
+    elif name == "nykuma_mane":                # a grey tangle of mane
+        for i in range(6):
+            line(img, 3 + i * 2, 3, 2 + i * 2, 14, "grey" if i % 2 else "grey_lt")
+        rect(img, 3, 3, 13, 4, "grey_dk")
+    elif name == "rusiara_bladder":            # a dried bladder whistle
+        ellipse(img, 7, 9, 5, 4, "tan")
+        ellipse(img, 6, 8, 2, 2, "sand")
+        rect(img, 12, 8, 15, 10, "wood")
+    elif name == "botoruka_frills":            # a pink frilly charm
+        for i in range(4):
+            ellipse(img, 8, 4 + i * 3, 5 - i, 2, "pink" if i % 2 else "pink_lt")
+        line(img, 8, 1, 8, 3, "wood_dk")
+    elif name == "tarukapa_dish":              # the turtle's head plate
+        ellipse(img, 8, 9, 6, 4, "green_dk")
+        ellipse(img, 8, 9, 4, 2, "cyan")       # the water it holds
+        put(img, 6, 8, "white")
+    elif name == "piratu_tongue":              # a bony grater
+        poly(img, [(3, 3), (12, 3), (13, 13), (4, 14)], "sand")
+        for y in range(5, 13, 2):
+            for x in range(5, 12, 2):
+                put(img, x + (y // 2) % 2, y, "wood")
+    elif name == "zanfuku_eyes":               # two big glassy eyes
+        for x in (5, 11):
+            disc(img, x, 8, 3.4, "white")
+            disc(img, x, 8, 1.8, "gold")
+            put(img, x, 8, "ink")
+    elif name == "magatum_belly":              # a fatty pink cut, marbled
+        poly(img, [(1, 6), (14, 4), (15, 11), (2, 13)], "pink_lt")
+        for i in range(4):
+            line(img, 2 + i * 3, 7 + i, 5 + i * 3, 6 + i, "white")
+        line(img, 1, 13, 15, 11, "red")
+    elif name == "tainhamu_roe":               # a strip of dried, salted roe
+        ellipse(img, 8, 9, 6, 3, "orange")
+        for x in range(4, 13, 2):
+            put(img, x, 8, "gold")
+        for x in range(3, 14, 3):
+            put(img, x, 10, "white")            # the salt
+    elif name == "somebodys_false_teeth":      # a set of false teeth
+        ellipse(img, 8, 8, 6, 4, "pink_lt")
+        for x in range(4, 13, 2):
+            rect(img, x, 6, x + 1, 9, "white")
+        line(img, 3, 8, 13, 8, "grey_lt")
     return outline(img, "ink")
 
 

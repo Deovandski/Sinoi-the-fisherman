@@ -550,6 +550,10 @@ msgid "A sense for where and when %d more fish bites, and the weather one more d
 msgid_plural "A sense for where and when %d more fish bite, and the weather one more day ahead, a point."
 msgstr[0] "Deria di mana dan bila %d lagi ikan menggigit, dan cuaca sehari lagi ke depan, setiap mata."
 
+#. data/junk.json: junk_somebodys_false_teeth.lore (a line about it)
+msgid "A set of false teeth, found in a Tainhamu's pouch when the fish is cleaned. A good story, and worth about nothing."
+msgstr "Sepasang gigi palsu, dijumpai dalam kantung Tainhamu ketika ikan itu disiang. Cerita yang bagus, dan hampir tidak bernilai."
+
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "Pinjaman along sudah lama tertunggak dan bahaya tinggi: setiap malam along mungkin mengugut Itanema."
 
@@ -845,6 +849,10 @@ msgstr "Juga dipanggil: %s"
 #. data/fish.json: ambiru.name
 msgid "Ambiru"
 msgstr "Ambiru"
+
+#. data/junk.json: junk_ambiru_scales.name (junk or treasure from the World Lore)
+msgid "Ambiru Scales"
+msgstr "Sisik Ambiru"
 
 msgid "Amethyst"
 msgstr "Amethyst"
@@ -1192,6 +1200,10 @@ msgstr "Lebih banyak memakan umpan di sini hari ini, kerana cuaca dan musim."
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "Keju Wooly Diperam dalam Madu Hitam"
 
+#. data/junk.json: junk_bozumola_ink.lore (a line about it)
+msgid "Black ink for scribes and tattoo artists."
+msgstr "Dakwat hitam untuk jurutulis dan tukang tatu."
+
 #. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
 msgid "Black Mead"
 msgstr "Mead Hitam"
@@ -1245,6 +1257,10 @@ msgstr "Peta pelan biru"
 msgid "Boat paint"
 msgstr "Cat bot"
 
+#. data/junk.json: junk_nykuma_mane.lore (a line about it)
+msgid "Boiled down into the strongest glue in the four kingdoms."
+msgstr "Direbus menjadi gam paling kuat di empat kerajaan."
+
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
 #. data/spots.json: endlessboil.name
@@ -1265,6 +1281,10 @@ msgstr "Bone Meal Inn"
 
 msgid "Bonk!"
 msgstr "Bonk!"
+
+#. data/junk.json: junk_piratu_tongue.lore (a line about it)
+msgid "Bony, used as a grater."
+msgstr "Bertulang, digunakan sebagai parut."
 
 #, c-format
 msgid "Borrow %s"
@@ -1294,6 +1314,10 @@ msgstr "Both Tusks Hotel"
 msgid "Botoruka"
 msgstr "Botoruka"
 
+#. data/junk.json: junk_botoruka_frills.name (junk or treasure from the World Lore)
+msgid "Botoruka Frills"
+msgstr "Ropol Botoruka"
+
 msgid "Bounties"
 msgstr "Ganjaran"
 
@@ -1308,6 +1332,10 @@ msgstr "Ganjaran dibayar"
 #. data/fish.json: bozumola.name
 msgid "Bozumola"
 msgstr "Bozumola"
+
+#. data/junk.json: junk_bozumola_ink.name (junk or treasure from the World Lore)
+msgid "Bozumola Ink"
+msgstr "Dakwat Bozumola"
 
 #. data/crafting.json: braid_the_rope.hint (how to play it)
 msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
@@ -1683,12 +1711,20 @@ msgstr "Bulatan %d daripada %d · %s"
 msgid "Clash!"
 msgstr "Bertembung!"
 
+#. data/crafting.json: clean_the_catch.name (a craft game: how Sinoi makes something)
+msgid "Clean the Catch"
+msgstr "Siang Tangkapan"
+
 msgid "Clean up the waters"
 msgstr "Bersihkan perairan"
 
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "Air yang Bersih"
+
+#, c-format
+msgid "Clean: %s (%s)"
+msgstr "Siang: %s (%s)"
 
 #. data/weather.json: weather clear
 msgid "Clear"
@@ -1960,6 +1996,9 @@ msgstr "Gewang rasa ingin tahu"
 msgid "Current Crossing"
 msgstr "Lintas Arus"
 
+msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
+msgstr "Siang seekor ikan menjadi Serbuk Ikan dan bahagiannya, yang bersama-sama bernilai sedikit lebih daripada ikan itu seluruhnya."
+
 #. data/junk.json: junk_cut_bait.name (junk or treasure from the World Lore)
 #. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
 msgid "Cut Bait"
@@ -1973,6 +2012,10 @@ msgstr[0] "Umpan potong pada mata kail: %d gigitan lagi datang lebih cepat."
 #. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
 msgid "Cut the Bait"
 msgstr "Potong Umpan"
+
+#. data/junk.json: junk_sabala_bait.lore (a line about it)
+msgid "Cut, sold by the bucket at every dock."
+msgstr "Dipotong, dijual sebaldi di setiap jeti."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "C’mere’!"
@@ -2441,6 +2484,26 @@ msgstr "%d"
 msgid "Drenched in Perfume Hotel"
 msgstr "Drenched in Perfume Hotel"
 
+#. data/junk.json: junk_zanfuku_eyes.lore (a line about it)
+msgid "Dried and ground for night-sight nari gels."
+msgstr "Dikeringkan dan dikisar untuk gel nari penglihatan malam."
+
+#. data/junk.json: junk_tainhamu_roe.lore (a line about it)
+msgid "Dried and salted: 'Sanbi gold'."
+msgstr "Dikeringkan dan digaram: 'emas Sanbi'."
+
+#. data/junk.json: junk_rusiara_bladder.lore (a line about it)
+msgid "Dried, it still hums when blown into; sold as a musical whistle."
+msgstr "Apabila kering ia masih berdengung bila ditiup; dijual sebagai wisel muzik."
+
+#. data/junk.json: junk_botoruka_frills.lore (a line about it)
+msgid "Dried, sold as love charms in Deltacross."
+msgstr "Dikeringkan, dijual sebagai azimat cinta di Deltacross."
+
+#. data/junk.json: junk_nutaranha_slime.lore (a line about it)
+msgid "Dries into the strongest thread."
+msgstr "Apabila kering menjadi benang paling kuat."
+
 #. data/styles.json: driftwood.name (a look sold at a style shop)
 msgid "Driftwood"
 msgstr "Kayu hanyut"
@@ -2897,6 +2960,14 @@ msgstr "Ikan pergi kepada penjual ikan"
 msgid "Fish Gut Hostel"
 msgstr "Fish Gut Hostel"
 
+#. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
+msgid "Fish Meal"
+msgstr "Serbuk Ikan"
+
+#. data/junk.json: junk_fish_oil.name (junk or treasure from the World Lore)
+msgid "Fish Oil"
+msgstr "Minyak Ikan"
+
 msgid "Fish on"
 msgstr "Terus memancing"
 
@@ -3016,6 +3087,10 @@ msgstr "Ikut bola"
 
 msgid "Follow the lane"
 msgstr "Ikut lorong"
+
+#. data/crafting.json: clean_the_catch.hint (how to play it)
+msgid "Follow the spine."
+msgstr "Ikut tulang belakang."
 
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
@@ -4168,6 +4243,10 @@ msgstr "Hidangan Panas"
 msgid "Hotasol"
 msgstr "Hotasol"
 
+#. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
+msgid "Hotasol Glow"
+msgstr "Cahaya Hotasol"
+
 msgid "How he travels"
 msgstr "Cara dia mengembara"
 
@@ -4489,6 +4568,10 @@ msgstr "Tengok saja"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "Karkoi"
+
+#. data/junk.json: junk_karkoi_scales.name (junk or treasure from the World Lore)
+msgid "Karkoi Scales"
+msgstr "Sisik Karkoi"
 
 #. data/fish.json: kasabodi.name
 msgid "Kasabodi"
@@ -4841,6 +4924,10 @@ msgstr "Dermaga bawah"
 msgid "Luchuka"
 msgstr "Luchuka"
 
+#. data/junk.json: junk_luchuka_teeth.name (junk or treasure from the World Lore)
+msgid "Luchuka Teeth"
+msgstr "Gigi Luchuka"
+
 #. data/achievements.json: lucky_line.name
 msgid "Lucky Line"
 msgstr "Tali Bertuah"
@@ -4878,6 +4965,10 @@ msgstr "Direka oleh penjual ubat palsu untuk mengambil wang orang kaya. Ia air."
 #. data/fish.json: magatum.name
 msgid "Magatum"
 msgstr "Magatum"
+
+#. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
+msgid "Magatum Belly"
+msgstr "Perut Magatum"
 
 msgid "Main menu"
 msgstr "Menu utama"
@@ -5362,6 +5453,9 @@ msgstr "Belum ada ikan bulan ini"
 msgid "No fish caught."
 msgstr "Tiada ikan ditangkap."
 
+msgid "No fish with parts in the backpack."
+msgstr "Tiada ikan yang ada bahagian dalam beg galas."
+
 msgid "No fish yet"
 msgstr "Belum ada ikan"
 
@@ -5471,6 +5565,9 @@ msgstr "Bukan Ikan"
 msgid "Not all in the backpack"
 msgstr "Tak semua dalam beg"
 
+msgid "Not all of it fit in the backpack: the rest is in his hands."
+msgstr "Tidak semuanya muat dalam beg galas: selebihnya di tangannya."
+
 msgid "Not caught yet."
 msgstr "Belum ditangkap."
 
@@ -5561,9 +5658,17 @@ msgstr "\nPenamat hebat! Mula awal +%d%%"
 msgid "Nutaranha"
 msgstr "Nutaranha"
 
+#. data/junk.json: junk_nutaranha_slime.name (junk or treasure from the World Lore)
+msgid "Nutaranha Slime"
+msgstr "Lendir Nutaranha"
+
 #. data/fish.json: nykuma.name
 msgid "Nykuma"
 msgstr "Nykuma"
+
+#. data/junk.json: junk_nykuma_mane.name (junk or treasure from the World Lore)
+msgid "Nykuma Mane"
+msgstr "Surai Nykuma"
 
 msgid "Ocean"
 msgstr "Lautan"
@@ -6044,9 +6149,17 @@ msgstr "Winga merah jambu"
 msgid "Piraspa"
 msgstr "Piraspa"
 
+#. data/junk.json: junk_piraspa_teeth.name (junk or treasure from the World Lore)
+msgid "Piraspa Teeth"
+msgstr "Gigi Piraspa"
+
 #. data/fish.json: piratu.name
 msgid "Piratu"
 msgstr "Piratu"
+
+#. data/junk.json: junk_piratu_tongue.name (junk or treasure from the World Lore)
+msgid "Piratu Tongue"
+msgstr "Lidah Piratu"
 
 #, c-format
 msgid "Pitch the %s (free)"
@@ -6377,6 +6490,10 @@ msgstr "Muat semula"
 msgid "Remove"
 msgstr "Buang"
 
+#. data/junk.json: junk_fish_oil.lore (a line about it)
+msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
+msgstr "Diperah daripada Sanbi, Fihi dan Ptaina. Untuk bir, dicampur dalam makanan dan untuk menggris barang."
+
 msgid "Report issue"
 msgstr "Laporkan masalah"
 
@@ -6581,6 +6698,10 @@ msgstr "Berenang di tempat pelabuhan Fostwater bercahaya, tepat di mana air masi
 msgid "Rusiara"
 msgstr "Rusiara"
 
+#. data/junk.json: junk_rusiara_bladder.name (junk or treasure from the World Lore)
+msgid "Rusiara Bladder"
+msgstr "Pundi Rusiara"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -6741,6 +6862,10 @@ msgstr "%s: tiada yang makan umpan"
 msgid "Sabala"
 msgstr "Sabala"
 
+#. data/junk.json: junk_sabala_bait.name (junk or treasure from the World Lore)
+msgid "Sabala Bait"
+msgstr "Umpan Sabala"
+
 #. data/itanema.json: moods.sad
 msgid "Sad"
 msgstr "Sedih"
@@ -6833,6 +6958,10 @@ msgstr "Kerajaan Sanbi"
 msgid "Sanbi rag doll"
 msgstr "Anak patung kain Sanbi"
 
+#. data/junk.json: junk_sanbi_scales.name (junk or treasure from the World Lore)
+msgid "Sanbi Scales"
+msgstr "Sisik Sanbi"
+
 #. data/fish.json: bagnazu.region
 #. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
@@ -6907,6 +7036,10 @@ msgstr "Sayna bermain di pasir: \"Pohw-pohhhww!\" Seekor mengikut untuk seketika
 #. data/fight_modes.json: scale_colours.name
 msgid "Scale Colours"
 msgstr "Warna Sisik"
+
+#. data/junk.json: junk_sanbi_scales.lore (a line about it)
+msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
+msgstr "Sisik untuk dikerjakan tukang. Sanbi mengeksport pakaian yang dibuat daripadanya."
 
 #. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
 msgid "Scare Them Off"
@@ -7205,6 +7338,10 @@ msgstr[0] "Sinoi terus mengunyah seikat dan bertenang. Steen untuk %d hari lagi.
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "Sinoi mengunyah seikat Steen setiap pagi sendiri. Tanpanya dia makin teruk setiap hari: pertarungan lebih sukar, tidur tidak lena, kemudian harga rendah. Lebih jauh pasar dari Sanbi, lebih mahal harganya."
 
+#, c-format
+msgid "Sinoi cleaned the %s: %s."
+msgstr "Sinoi menyiang %s: %s."
+
 msgid "Sinoi collapsed"
 msgstr "Sinoi rebah"
 
@@ -7395,6 +7532,10 @@ msgstr "Leret jari mengelilingi cakera mengikut arah anak panah untuk menggulung
 msgid "Sliders and side buttons in the mini-games move to the other side."
 msgstr "Gelangsar dan butang sisi dalam permainan mini beralih ke sebelah lain."
 
+#. data/junk.json: junk_topiela_skin.lore (a line about it)
+msgid "Slimy; tanned into waterproof pouches."
+msgstr "Berlendir; disamak menjadi uncang kalis air."
+
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "Lontaran Lastik"
@@ -7501,6 +7642,10 @@ msgstr "Pinggan Roti Basah"
 msgid "Soggy Forway and You"
 msgstr "Forway and You yang basah"
 
+#. data/junk.json: junk_piraspa_teeth.lore (a line about it)
+msgid "Sold as razors, saw blades and necklaces."
+msgstr "Dijual sebagai pisau cukur, mata gergaji dan rantai leher."
+
 msgid "Sold back at half the usual price."
 msgstr "Dijual semula pada separuh harga biasa."
 
@@ -7511,6 +7656,10 @@ msgstr "Dijual dengan %s."
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Dijual dengan %s; Forway ambil %s."
+
+#. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
+msgid "Somebody's False Teeth"
+msgstr "Gigi Palsu Seseorang"
 
 #. data/junk.json: junk_someones_picker.lore (a line about it)
 msgid "Somebody's own Picker, lost to the water. It is common to carry your own; some decorate theirs to make it unique."
@@ -7915,6 +8064,10 @@ msgstr "Kedai tukang jahit"
 msgid "Tainhamu"
 msgstr "Tainhamu"
 
+#. data/junk.json: junk_tainhamu_roe.name (junk or treasure from the World Lore)
+msgid "Tainhamu Roe"
+msgstr "Telur Tainhamu"
+
 msgid "Take away"
 msgstr "Bungkus"
 
@@ -7946,6 +8099,10 @@ msgstr "Keluarkan barang dari beg pelana dahulu"
 #, c-format
 msgid "Takes: %s"
 msgstr "Perlu: %s"
+
+#, c-format
+msgid "Takes: one fish with parts (%d held)"
+msgstr "Perlu: seekor ikan yang ada bahagian (%d dipegang)"
 
 msgid "Tap a place to see the way there."
 msgstr "Ketik satu tempat untuk lihat jalan ke sana."
@@ -8009,6 +8166,10 @@ msgstr "Ketik ikut rentak"
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
 msgstr "Tarukapa"
+
+#. data/junk.json: junk_tarukapa_dish.name (junk or treasure from the World Lore)
+msgid "Tarukapa Dish"
+msgstr "Piring Tarukapa"
 
 #. data/restaurants.json: quick_cake.about (what the dish is)
 msgid "Tastes amazing, but passes through you incredibly quick."
@@ -8088,6 +8249,10 @@ msgstr "Gel nari antibeku yang dibuat oleh Kedai Gel Nari daripada Akar Rakuja. 
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
 msgstr "Gergasi berperisai di paya. Tombak ia bila timbul, kejar ia menyusuri terusan, kemudian gulung."
 
+#. data/junk.json: junk_hotasol_glow.lore (a line about it)
+msgid "The belly paste, for night lamps and nari gels."
+msgstr "Pes perut, untuk pelita malam dan gel nari."
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "Teluk besar antara pantai Forway, Shared Delta dan pulau Triangle."
@@ -8125,9 +8290,17 @@ msgstr "Kad yang Sinoi dapat di setiap bulatan: rumah tumpangan tepi jalan, ungg
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "Watak-watak A Husband Out of This World tunduk di bawah tajuk"
 
+#, c-format
+msgid "The cleaning went wrong: the %s is lost."
+msgstr "Siangan tidak menjadi: %s hilang."
+
 #. data/fish.json: seijau.lore
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "Makin sejuk, makin galak ia menggigit. Diperam garam dan dikeringkan, ia makanan yang membawa kelasi melalui musim sejuk."
+
+#. data/junk.json: junk_karkoi_scales.lore (a line about it)
+msgid "The colorful ones, for buttons and trinkets."
+msgstr "Yang berwarna-warni, untuk butang dan perhiasan kecil."
 
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
@@ -8175,6 +8348,10 @@ msgstr "Pengiring menguruskan apa-apa masalah."
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
 msgstr "Cahaya hijau malap yang dilepaskan Kumurso, terperangkap dalam secebis kulitnya. Saintis membelinya."
 
+#. data/junk.json: junk_magatum_belly.lore (a line about it)
+msgid "The fatty cut; the most expensive part of any fish in Sanbi."
+msgstr "Potongan berlemak; bahagian paling mahal daripada mana-mana ikan di Sanbi."
+
 #. data/styles.json: no_frame.about (a look sold at a style shop)
 msgid "The fight box as it comes."
 msgstr "Kotak lawan seadanya."
@@ -8217,6 +8394,10 @@ msgstr "Menu utama permainan: logo A Husband Out of This World di atas langit se
 
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "Pengawal sudah dengar tentang ugutan along. Forway boleh pinjamkan apa yang tak cukup untuk membayar mereka."
+
+#. data/junk.json: junk_tarukapa_dish.lore (a line about it)
+msgid "The head plate; a charm against drowning, Freeish folk say."
+msgstr "Plat kepala; azimat menangkal lemas, kata orang Freeish."
 
 #. data/styles.json: dawn_sky.about (a look sold at a style shop)
 msgid "The home screen at first light."
@@ -8724,6 +8905,10 @@ msgstr "Joran Teratas"
 msgid "Topiela"
 msgstr "Topiela"
 
+#. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
+msgid "Topiela Skin"
+msgstr "Kulit Topiela"
+
 msgid "Toss it"
 msgstr "Buang"
 
@@ -8834,6 +9019,10 @@ msgstr "Pengumpul perhiasan kecil"
 msgid "Trinkets"
 msgstr "Perhiasan kecil"
 
+#. data/junk.json: junk_luchuka_teeth.lore (a line about it)
+msgid "Trinkets and fish hooks."
+msgstr "Perhiasan kecil dan mata kail."
+
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "Dinding trofi"
@@ -8924,6 +9113,10 @@ msgstr "Membuka Mod Dev membuka setiap skrin ujian dan simpanan sedia, tetapi pe
 
 msgid "Unsure? See the quests!"
 msgstr "Tak pasti? Lihat misi!"
+
+#. data/junk.json: junk_fish_meal.lore (a line about it)
+msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
+msgstr "Bahagian ikan yang tidak digunakan, atau ikan yang tidak elok dimakan, dikisar. Sanbi menghantarnya ke Gandew dan Tolerideme untuk ladang mereka."
 
 msgid "Up through the ice!"
 msgstr "Naik menembusi ais!"
@@ -9244,6 +9437,10 @@ msgstr "White Roundie"
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "White Roundie berenang di sebelah bot. Mereka akan menukar harta dengan sedikit makanan."
 
+#. data/junk.json: junk_ambiru_scales.lore (a line about it)
+msgid "White, for paint."
+msgstr "Putih, untuk cat."
+
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
@@ -9518,6 +9715,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "Zanfuku"
+
+#. data/junk.json: junk_zanfuku_eyes.name (junk or treasure from the World Lore)
+msgid "Zanfuku Eyes"
+msgstr "Mata Zanfuku"
 
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."

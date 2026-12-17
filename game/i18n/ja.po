@@ -550,6 +550,10 @@ msgid "A sense for where and when %d more fish bites, and the weather one more d
 msgid_plural "A sense for where and when %d more fish bite, and the weather one more day ahead, a point."
 msgstr[0] "1ポイントごとに、さらに %d 種の魚がいつどこで食いつくかと、1日先の天気がわかる。"
 
+#. data/junk.json: junk_somebodys_false_teeth.lore (a line about it)
+msgid "A set of false teeth, found in a Tainhamu's pouch when the fish is cleaned. A good story, and worth about nothing."
+msgstr "入れ歯。タイニャムをさばいたとき、その頬袋から出てきた。いい話のネタだが、ほとんど価値はない。"
+
 msgid "A shark loan is long overdue and the danger is high: each night the sharks may threaten Itanema."
 msgstr "高利貸しの借金がとっくに期限切れで、危険度は高い。毎晩、高利貸しがイタネマを脅すかもしれない。"
 
@@ -845,6 +849,10 @@ msgstr "別名：%s"
 #. data/fish.json: ambiru.name
 msgid "Ambiru"
 msgstr "アンビル"
+
+#. data/junk.json: junk_ambiru_scales.name (junk or treasure from the World Lore)
+msgid "Ambiru Scales"
+msgstr "アンビルのうろこ"
 
 msgid "Amethyst"
 msgstr "アメジスト"
@@ -1192,6 +1200,10 @@ msgstr "天気と季節のおかげで、今日ここでよく食いつく。"
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "黒蜜熟成ウーリーチーズ"
 
+#. data/junk.json: junk_bozumola_ink.lore (a line about it)
+msgid "Black ink for scribes and tattoo artists."
+msgstr "書記や彫り師のための黒いインク。"
+
 #. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
 msgid "Black Mead"
 msgstr "黒蜜酒"
@@ -1245,6 +1257,10 @@ msgstr "青写真の地図"
 msgid "Boat paint"
 msgstr "船の塗装"
 
+#. data/junk.json: junk_nykuma_mane.lore (a line about it)
+msgid "Boiled down into the strongest glue in the four kingdoms."
+msgstr "煮詰めると四王国で一番強い接着剤になる。"
+
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
 #. data/spots.json: endlessboil.name
@@ -1265,6 +1281,10 @@ msgstr "ボーン・ミール・イン"
 
 msgid "Bonk!"
 msgstr "ゴツン！"
+
+#. data/junk.json: junk_piratu_tongue.lore (a line about it)
+msgid "Bony, used as a grater."
+msgstr "骨ばっていて、おろし金に使われる。"
 
 #, c-format
 msgid "Borrow %s"
@@ -1294,6 +1314,10 @@ msgstr "ボース・タスクス・ホテル"
 msgid "Botoruka"
 msgstr "ボトルカ"
 
+#. data/junk.json: junk_botoruka_frills.name (junk or treasure from the World Lore)
+msgid "Botoruka Frills"
+msgstr "ボトルカのひれ飾り"
+
 msgid "Bounties"
 msgstr "懸賞"
 
@@ -1308,6 +1332,10 @@ msgstr "懸賞金受け取り"
 #. data/fish.json: bozumola.name
 msgid "Bozumola"
 msgstr "ボズモラ"
+
+#. data/junk.json: junk_bozumola_ink.name (junk or treasure from the World Lore)
+msgid "Bozumola Ink"
+msgstr "ボズモラのインク"
 
 #. data/crafting.json: braid_the_rope.hint (how to play it)
 msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
@@ -1683,12 +1711,20 @@ msgstr "丸 %d / %d · %s"
 msgid "Clash!"
 msgstr "ぶつかった！"
 
+#. data/crafting.json: clean_the_catch.name (a craft game: how Sinoi makes something)
+msgid "Clean the Catch"
+msgstr "獲物をさばく"
+
 msgid "Clean up the waters"
 msgstr "水辺をきれいに"
 
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "きれいな水"
+
+#, c-format
+msgid "Clean: %s (%s)"
+msgstr "さばく：%s（%s）"
 
 #. data/weather.json: weather clear
 msgid "Clear"
@@ -1960,6 +1996,9 @@ msgstr "好奇心のルアー"
 msgid "Current Crossing"
 msgstr "カレントクロッシング"
 
+msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
+msgstr "魚を一匹、フィッシュミールと部位にさばく。合わせると丸ごとの魚より少し高く売れる。"
+
 #. data/junk.json: junk_cut_bait.name (junk or treasure from the World Lore)
 #. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
 msgid "Cut Bait"
@@ -1973,6 +2012,10 @@ msgstr[0] "針に切ったエサ：あと %d 回のアタリが早く来る。"
 #. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
 msgid "Cut the Bait"
 msgstr "エサを切れ"
+
+#. data/junk.json: junk_sabala_bait.lore (a line about it)
+msgid "Cut, sold by the bucket at every dock."
+msgstr "切って、どの桟橋でもバケツ売りされる。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Come here! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "C’mere’!"
@@ -2441,6 +2484,26 @@ msgstr "%d日"
 msgid "Drenched in Perfume Hotel"
 msgstr "ドレンチト・イン・パフューム・ホテル"
 
+#. data/junk.json: junk_zanfuku_eyes.lore (a line about it)
+msgid "Dried and ground for night-sight nari gels."
+msgstr "干して挽き、暗視のナリジェルにする。"
+
+#. data/junk.json: junk_tainhamu_roe.lore (a line about it)
+msgid "Dried and salted: 'Sanbi gold'."
+msgstr "干して塩漬け：「サンビの黄金」。"
+
+#. data/junk.json: junk_rusiara_bladder.lore (a line about it)
+msgid "Dried, it still hums when blown into; sold as a musical whistle."
+msgstr "干しても、吹くとまだ鳴る。楽器の笛として売られる。"
+
+#. data/junk.json: junk_botoruka_frills.lore (a line about it)
+msgid "Dried, sold as love charms in Deltacross."
+msgstr "干して、デルタクロスで恋のお守りとして売られる。"
+
+#. data/junk.json: junk_nutaranha_slime.lore (a line about it)
+msgid "Dries into the strongest thread."
+msgstr "乾くと一番強い糸になる。"
+
 #. data/styles.json: driftwood.name (a look sold at a style shop)
 msgid "Driftwood"
 msgstr "流木"
@@ -2897,6 +2960,14 @@ msgstr "魚は魚屋へ"
 msgid "Fish Gut Hostel"
 msgstr "フィッシュ・ガット・ホステル"
 
+#. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
+msgid "Fish Meal"
+msgstr "フィッシュミール"
+
+#. data/junk.json: junk_fish_oil.name (junk or treasure from the World Lore)
+msgid "Fish Oil"
+msgstr "魚油"
+
 msgid "Fish on"
 msgstr "釣りを続ける"
 
@@ -3016,6 +3087,10 @@ msgstr "ボールを追って"
 
 msgid "Follow the lane"
 msgstr "レーンを追って"
+
+#. data/crafting.json: clean_the_catch.hint (how to play it)
+msgid "Follow the spine."
+msgstr "背骨をたどれ。"
 
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
@@ -4168,6 +4243,10 @@ msgstr "あったかごはん"
 msgid "Hotasol"
 msgstr "ホタソル"
 
+#. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
+msgid "Hotasol Glow"
+msgstr "ホタソルの光"
+
 msgid "How he travels"
 msgstr "移動手段"
 
@@ -4489,6 +4568,10 @@ msgstr "眺めるだけ"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "カルコイ"
+
+#. data/junk.json: junk_karkoi_scales.name (junk or treasure from the World Lore)
+msgid "Karkoi Scales"
+msgstr "カルコイのうろこ"
 
 #. data/fish.json: kasabodi.name
 msgid "Kasabodi"
@@ -4841,6 +4924,10 @@ msgstr "下の波止場"
 msgid "Luchuka"
 msgstr "ルチュカ"
 
+#. data/junk.json: junk_luchuka_teeth.name (junk or treasure from the World Lore)
+msgid "Luchuka Teeth"
+msgstr "ルチュカの歯"
+
 #. data/achievements.json: lucky_line.name
 msgid "Lucky Line"
 msgstr "幸運の釣り糸"
@@ -4878,6 +4965,10 @@ msgstr "金持ちから金を巻き上げるために、いかさま商人がで
 #. data/fish.json: magatum.name
 msgid "Magatum"
 msgstr "マガトゥム"
+
+#. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
+msgid "Magatum Belly"
+msgstr "マガトゥムの腹身"
 
 msgid "Main menu"
 msgstr "メインメニュー"
@@ -5362,6 +5453,9 @@ msgstr "今月はまだ一匹も釣れていない"
 msgid "No fish caught."
 msgstr "魚は釣れなかった。"
 
+msgid "No fish with parts in the backpack."
+msgstr "バックパックに部位の取れる魚がない。"
+
 msgid "No fish yet"
 msgstr "まだ魚はいない"
 
@@ -5471,6 +5565,9 @@ msgstr "魚じゃない"
 msgid "Not all in the backpack"
 msgstr "バックパックにそろっていない"
 
+msgid "Not all of it fit in the backpack: the rest is in his hands."
+msgstr "全部はバックパックに入らなかった。残りは手に持っている。"
+
 msgid "Not caught yet."
 msgstr "まだ釣れていない。"
 
@@ -5561,9 +5658,17 @@ msgstr "\n見事なフィニッシュ！先行 +%d%%"
 msgid "Nutaranha"
 msgstr "ヌタランニャ"
 
+#. data/junk.json: junk_nutaranha_slime.name (junk or treasure from the World Lore)
+msgid "Nutaranha Slime"
+msgstr "ヌタランニャの粘液"
+
 #. data/fish.json: nykuma.name
 msgid "Nykuma"
 msgstr "ニュクマ"
+
+#. data/junk.json: junk_nykuma_mane.name (junk or treasure from the World Lore)
+msgid "Nykuma Mane"
+msgstr "ニュクマのたてがみ"
 
 msgid "Ocean"
 msgstr "海"
@@ -6044,9 +6149,17 @@ msgstr "ピンクのウィンガ"
 msgid "Piraspa"
 msgstr "ピラスパ"
 
+#. data/junk.json: junk_piraspa_teeth.name (junk or treasure from the World Lore)
+msgid "Piraspa Teeth"
+msgstr "ピラスパの歯"
+
 #. data/fish.json: piratu.name
 msgid "Piratu"
 msgstr "ピラトゥ"
+
+#. data/junk.json: junk_piratu_tongue.name (junk or treasure from the World Lore)
+msgid "Piratu Tongue"
+msgstr "ピラトゥの舌"
 
 #, c-format
 msgid "Pitch the %s (free)"
@@ -6377,6 +6490,10 @@ msgstr "再読み込み"
 msgid "Remove"
 msgstr "削除"
 
+#. data/junk.json: junk_fish_oil.lore (a line about it)
+msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
+msgstr "サンビ、フィヒ、プタイナから取った油。ビールや料理に混ぜたり、潤滑に使ったりする。"
+
 msgid "Report issue"
 msgstr "問題を報告"
 
@@ -6581,6 +6698,10 @@ msgstr "フォストウォーターの港が光るあたり、ちょうど海水
 msgid "Rusiara"
 msgstr "ルシアラ"
 
+#. data/junk.json: junk_rusiara_bladder.name (junk or treasure from the World Lore)
+msgid "Rusiara Bladder"
+msgstr "ルシアラの浮き袋"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -6741,6 +6862,10 @@ msgstr "%s：まったく食いつかない"
 msgid "Sabala"
 msgstr "サバラ"
 
+#. data/junk.json: junk_sabala_bait.name (junk or treasure from the World Lore)
+msgid "Sabala Bait"
+msgstr "サバラの餌"
+
 #. data/itanema.json: moods.sad
 msgid "Sad"
 msgstr "悲しい"
@@ -6833,6 +6958,10 @@ msgstr "サンビ王国"
 msgid "Sanbi rag doll"
 msgstr "サンビの布人形"
 
+#. data/junk.json: junk_sanbi_scales.name (junk or treasure from the World Lore)
+msgid "Sanbi Scales"
+msgstr "サンビのうろこ"
+
 #. data/fish.json: bagnazu.region
 #. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
@@ -6907,6 +7036,10 @@ msgstr "サイナが砂の上で遊んでいる：「ポウ・ポーーウ！」
 #. data/fight_modes.json: scale_colours.name
 msgid "Scale Colours"
 msgstr "スケールカラー"
+
+#. data/junk.json: junk_sanbi_scales.lore (a line about it)
+msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
+msgstr "職人が加工するうろこ。サンビはこれで作った服を輸出している。"
 
 #. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
 msgid "Scare Them Off"
@@ -7205,6 +7338,10 @@ msgstr[0] "シノイはすぐに一束かんで落ち着いた。スティーン
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "シノイは毎朝ひとりでスティーンを1束噛む。ないと日に日に悪くなる：ファイトが難しくなり、眠れなくなり、やがて買い叩かれる。サンビから遠い市場ほど高い。"
 
+#, c-format
+msgid "Sinoi cleaned the %s: %s."
+msgstr "シノイは%sをさばいた：%s。"
+
 msgid "Sinoi collapsed"
 msgstr "シノイが倒れた"
 
@@ -7395,6 +7532,10 @@ msgstr "矢印の向きに円盤の上で指をすべらせて巻く。魚が走
 msgid "Sliders and side buttons in the mini-games move to the other side."
 msgstr "ミニゲームのスライダーや横のボタンが反対側に移る。"
 
+#. data/junk.json: junk_topiela_skin.lore (a line about it)
+msgid "Slimy; tanned into waterproof pouches."
+msgstr "ぬるぬる。なめして防水の小袋にする。"
+
 #. data/fight_modes.json: slingshot_cast.name
 msgid "Slingshot Cast"
 msgstr "スリングショット"
@@ -7501,6 +7642,10 @@ msgstr "ふやけたパン皿"
 msgid "Soggy Forway and You"
 msgstr "びしょぬれのフォーウェイ・アンド・ユー"
 
+#. data/junk.json: junk_piraspa_teeth.lore (a line about it)
+msgid "Sold as razors, saw blades and necklaces."
+msgstr "かみそり、のこぎりの刃、首飾りとして売られる。"
+
 msgid "Sold back at half the usual price."
 msgstr "いつもの半値で売り戻した。"
 
@@ -7511,6 +7656,10 @@ msgstr "%s で売れた。"
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "%s で売れた。フォーウェイが %s 取った。"
+
+#. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
+msgid "Somebody's False Teeth"
+msgstr "誰かの入れ歯"
 
 #. data/junk.json: junk_someones_picker.lore (a line about it)
 msgid "Somebody's own Picker, lost to the water. It is common to carry your own; some decorate theirs to make it unique."
@@ -7915,6 +8064,10 @@ msgstr "仕立屋の店"
 msgid "Tainhamu"
 msgstr "タイニャム"
 
+#. data/junk.json: junk_tainhamu_roe.name (junk or treasure from the World Lore)
+msgid "Tainhamu Roe"
+msgstr "タイニャムの卵"
+
 msgid "Take away"
 msgstr "持ち帰り"
 
@@ -7946,6 +8099,10 @@ msgstr "先に鞍袋から物を出して"
 #, c-format
 msgid "Takes: %s"
 msgstr "材料：%s"
+
+#, c-format
+msgid "Takes: one fish with parts (%d held)"
+msgstr "必要：部位の取れる魚1匹（%d匹所持）"
 
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
@@ -8009,6 +8166,10 @@ msgstr "ビートに合わせてタップ"
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
 msgstr "タルカパ"
+
+#. data/junk.json: junk_tarukapa_dish.name (junk or treasure from the World Lore)
+msgid "Tarukapa Dish"
+msgstr "タルカパの皿"
 
 #. data/restaurants.json: quick_cake.about (what the dish is)
 msgid "Tastes amazing, but passes through you incredibly quick."
@@ -8088,6 +8249,10 @@ msgstr "ナリジェル屋がラクジャのつるから作る凍結防止のナ
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
 msgstr "沼の鎧の巨人。浮いてきたら銛を打ち、水路を追いかけ、巻き上げろ。"
 
+#. data/junk.json: junk_hotasol_glow.lore (a line about it)
+msgid "The belly paste, for night lamps and nari gels."
+msgstr "腹のペースト。夜のランプやナリジェルに使う。"
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "フォーウェイの海岸、シェアード・デルタ、トライアングルの島に囲まれた大きな湾。"
@@ -8125,9 +8290,17 @@ msgstr "シノイが丸ごとに受け取るカード：街道の宿屋、本街
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "タイトルの下でお辞儀する A Husband Out of This World の登場人物たち"
 
+#, c-format
+msgid "The cleaning went wrong: the %s is lost."
+msgstr "さばくのに失敗した：%sはなくなった。"
+
 #. data/fish.json: seijau.lore
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "寒いほどよく食いつく。塩漬けにして干せば、船乗りが冬を越す食べ物になる。"
+
+#. data/junk.json: junk_karkoi_scales.lore (a line about it)
+msgid "The colorful ones, for buttons and trinkets."
+msgstr "色とりどりのもの。ボタンや小物に。"
 
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
@@ -8175,6 +8348,10 @@ msgstr "トラブルは護衛が片づける。"
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
 msgstr "クムルソが放つかすかな緑の光が、その皮の切れ端に残っている。学者が買う。"
 
+#. data/junk.json: junk_magatum_belly.lore (a line about it)
+msgid "The fatty cut; the most expensive part of any fish in Sanbi."
+msgstr "脂ののった部位。サンビではどの魚でも一番高い部分。"
+
 #. data/styles.json: no_frame.about (a look sold at a style shop)
 msgid "The fight box as it comes."
 msgstr "ミニゲームの箱、そのまま。"
@@ -8217,6 +8394,10 @@ msgstr "ゲームのメインメニュー：夕焼け空に A Husband Out of Thi
 
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "衛兵は高利貸しの脅しのことを聞いている。フォーウェイなら、奴らに払う足りない分を貸してくれる。"
+
+#. data/junk.json: junk_tarukapa_dish.lore (a line about it)
+msgid "The head plate; a charm against drowning, Freeish folk say."
+msgstr "頭の皿。おぼれないお守りだと、フリーイッシュの人は言う。"
 
 #. data/styles.json: dawn_sky.about (a look sold at a style shop)
 msgid "The home screen at first light."
@@ -8724,6 +8905,10 @@ msgstr "最高の竿"
 msgid "Topiela"
 msgstr "トピエラ"
 
+#. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
+msgid "Topiela Skin"
+msgstr "トピエラの皮"
+
 msgid "Toss it"
 msgstr "捨てる"
 
@@ -8834,6 +9019,10 @@ msgstr "小物コレクター"
 msgid "Trinkets"
 msgstr "小物"
 
+#. data/junk.json: junk_luchuka_teeth.lore (a line about it)
+msgid "Trinkets and fish hooks."
+msgstr "小物と釣り針。"
+
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "トロフィーの壁"
@@ -8924,6 +9113,10 @@ msgstr "開発者モードのロックを解除すると、すべてのテスト
 
 msgid "Unsure? See the quests!"
 msgstr "迷ったら？クエストを見よう！"
+
+#. data/junk.json: junk_fish_meal.lore (a line about it)
+msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
+msgstr "魚の使わない部分や、食べられない魚を挽いたもの。サンビはガンデューとトレリデメに畑用に送っている。"
 
 msgid "Up through the ice!"
 msgstr "氷を抜けて上へ！"
@@ -9244,6 +9437,10 @@ msgstr "ホワイトラウンディー"
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "ホワイトラウンディーが舟と並んで泳いでいる。食べ物と宝物を交換してくれる。"
 
+#. data/junk.json: junk_ambiru_scales.lore (a line about it)
+msgid "White, for paint."
+msgstr "白く、絵の具に使う。"
+
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
@@ -9518,6 +9715,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "ザンフク"
+
+#. data/junk.json: junk_zanfuku_eyes.name (junk or treasure from the World Lore)
+msgid "Zanfuku Eyes"
+msgstr "ザンフクの目"
 
 #. data/junk.json: junk_night_sight_gel.lore (a line about it)
 msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."

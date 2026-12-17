@@ -189,6 +189,141 @@ static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, sh
 	return out
 
 
+# --- Clean the Catch (issue #745) ----------------------------------------------------------
+
+static func clean_rules() -> Dictionary:
+	return rules().get("clean", {})
+
+
+## The craft game cleaning plays.
+static func clean_game() -> String:
+	return str(clean_rules().get("game", "clean_the_catch"))
+
+
+## A fish's parts (fish.json "parts"): the item for each slot, "pouch" for a
+## Tainhamu pouch find. Empty: it can't be cleaned (no parts, junk, a Hash fish).
+static func parts_of(fish: String) -> Array:
+	if Junk.is_junk(fish) or Gear.is_gear(fish) or Market.is_hash(fish):
+		return []
+	return FishCatalog.entry(fish).get("parts", [])
+
+
+static func can_clean_piece(piece: Dictionary) -> bool:
+	return not parts_of(str(piece.item)).is_empty()
+
+
+## The fish in the backpack he can clean, the least worth first.
+static func cleanable(bag: Backpack) -> Array:
+	var out := bag.fish().filter(func(p): return can_clean_piece(p))
+	out.sort_custom(func(a, b): return int(a.get("data", {}).get("value", 0)) < int(b.get("data", {}).get("value", 0)))
+	return out
+
+
+static func can_clean(save: Dictionary, bag: Backpack) -> bool:
+	return not cleanable(bag).is_empty() and int(save.get("play", {}).get("energy", 0)) >= bars()
+
+
+## What cleaning a fish (its backpack data) gives, the same in every game: by
+## the day, the place, the fish, its size and quality (CLAUDE.md, the same
+## rolls). [{"item", "value"}, ...]: Fish Meal first, then its parts. They're
+## worth "factor" times the fish between them (the pouch find its own roll).
+static func parts_for(data: Dictionary, place: String, day: int) -> Array:
+	var fish := str(data.get("fish", ""))
+	var slots := parts_of(fish)
+	if slots.is_empty():
+		return []
+	var rules_c := clean_rules()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("clean|%d|%s|%s|%d|%d" % [day, place, fish, int(data.get("size_cm", 0)), int(data.get("quality", 0))])
+	var counts: Array = rules_c.get("parts", [[1, 1]])
+	var range_q: Array = counts[clampi(int(data.get("quality", 0)), 0, counts.size() - 1)]
+	var n := rng.randi_range(int(range_q[0]), int(range_q[1]))
+	var budget := roundi(float(data.get("value", 0)) * float(rules_c.get("factor", 1.1)))
+	var meal := str(rules_c.get("meal", "junk_fish_meal"))
+	var mp: Array = Junk.entry(meal).get("pearls", [0, 1])
+	var meal_value := mini(rng.randi_range(int(mp[0]), int(mp[1])), budget)
+	var out := [{"item": meal, "value": meal_value}]
+	var cut := []   # the parts that share the budget (indexes into out)
+	for i in n:
+		var slot := str(slots[i % slots.size()])
+		if slot == "pouch":
+			var find := _pouch_find(rng)
+			var fp: Array = Junk.entry(find).get("pearls", [0, 0])
+			out.append({"item": find, "value": rng.randi_range(int(fp[0]), int(fp[1]))})
+		else:
+			out.append({"item": slot, "value": 0})
+			cut.append(out.size() - 1)
+	# The rest of the budget, split by the parts' usual worth (a belly is worth
+	# more than the oil); every part at least 1.
+	var left := maxi(budget - meal_value, 0)
+	var weights := []
+	var total := 0.0
+	for k in cut:
+		var pp: Array = Junk.entry(str(out[k].item)).get("pearls", [1, 1])
+		weights.append(maxf(float(pp[0]) + float(pp[1]), 1.0))
+		total += weights[-1]
+	var given := 0
+	for i in cut.size():
+		var v := left - given if i == cut.size() - 1 else roundi(left * weights[i] / total)
+		v = maxi(v, 1)
+		given += v
+		out[cut[i]].value = v
+	return out
+
+
+static func _pouch_find(rng: RandomNumberGenerator) -> String:
+	var table: Dictionary = clean_rules().get("pouch", {"junk_somebodys_false_teeth": 1})
+	var sum := 0.0
+	for id in table:
+		sum += float(table[id])
+	var roll := rng.randf() * sum
+	for id in table:
+		roll -= float(table[id])
+		if roll <= 0.0:
+			return str(id)
+	return str(table.keys()[-1])
+
+
+## The fish leaves the backpack and the energy and the time go, before the
+## craft game: a failed cleaning loses the fish. Returns the Time Keeper's
+## result with "fish" (the fish's data, for clean()), or {} when he can't.
+static func start_clean(save: Dictionary, bag: Backpack, piece: Dictionary) -> Dictionary:
+	if not can_clean_piece(piece) or int(save.get("play", {}).get("energy", 0)) < bars() or not bag.pieces.has(piece):
+		return {}
+	var data: Dictionary = (piece.get("data", {}) as Dictionary).duplicate()
+	data["fish"] = str(piece.item)
+	bag.remove(piece)
+	save.play.backpack = bag.to_dict()
+	var out := TimeKeeper.play(save, TimeKeeper.timehunk_seconds() * bars())
+	out["fish"] = data
+	return out
+
+
+## After the craft game: cleaned (`won`), the meal and the parts go in the
+## backpack (what doesn't fit, in his hands). Returns {"won", "items": [{item,
+## value, packed}], "value", "packed"}.
+static func clean(save: Dictionary, bag: Backpack, fish_data: Dictionary, won: bool) -> Dictionary:
+	var out := {"won": won, "items": [], "value": 0, "packed": true}
+	if not won:
+		return out
+	Achievements.count(save, "crafts")   # a craft; not a recipe, so Jack of All Trades still means the recipes
+	var place := str(save.get("location", ""))
+	for p in parts_for(fish_data, place, int(save.get("play", {}).get("day", 1))):
+		var data := Junk.catch_data(Junk.entry(str(p.item)), int(p.value), place)
+		data["crafted"] = true
+		data["from_fish"] = str(fish_data.get("fish", ""))
+		var piece := bag.add_to_hand(str(p.item), 0, data)
+		var cell := bag.first_fit(piece)
+		if cell.x >= 0:
+			bag.place(piece, cell)
+		else:
+			out.packed = false
+		out.items.append({"item": str(p.item), "value": int(p.value), "packed": cell.x >= 0})
+		out.value += int(p.value)
+	save.play.backpack = bag.to_dict()
+	return out
+
+
 # --- What a craft leaves on the line -----------------------------------------------------
 
 static func effects(save: Dictionary) -> Dictionary:
