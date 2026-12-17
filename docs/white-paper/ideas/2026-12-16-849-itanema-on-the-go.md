@@ -1,0 +1,5 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | Itanema's handheld hides in Sanbi; her keep still runs, and it shows there when she's sad | Deovandski | Built | "This way we introduce mechanics over time rather than everything at once"; "The cost is still there, And it will appear on screen if her happiness is too low". "Too low" is read as the sad and very sad stages, the same that give the heart card *(inferred)*. | [10 › Itanema at home](../10-main-loop.md) |
+| 2026-12-16 | The first time Sinoi is away from Sanbi, a pop-up says "Take care of Itanema on the go!" and points at the handheld, once per game | Deovandski | Built | Brings the handheld in when it starts to matter, away from home. | [10 › Itanema at home](../10-main-loop.md) |
+| 2026-12-16 | `PointerTip`: a reusable pop-up that dims the screen around one thing and points at it with an arrow, for the next mechanic brought in this way | Claude | Built | One pop-up for every "here's a new thing" moment, instead of a new one each time *(inferred)*. | scripts/ui/pointer_tip.gd |

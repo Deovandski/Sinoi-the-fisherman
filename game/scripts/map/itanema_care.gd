@@ -12,7 +12,8 @@ extends RefCounted
 ##
 ## In the save, play.itanema: {"happy": 0..100, "owed": pearls owed for the
 ## days he couldn't pay, "last_gift": the day a gift last reached her (0
-## never), "mail": [{"gift", "arrives"}] gifts on the way}.
+## never), "mail": [{"gift", "arrives"}] gifts on the way, "intro": true once
+## the "Take care of Itanema on the go!" pop-up has shown (issue #849)}.
 
 const HOME := "Sanbi"
 
@@ -26,7 +27,7 @@ static func config() -> Dictionary:
 
 
 static func new_state() -> Dictionary:
-	return {"happy": int(config().get("start", 70)), "owed": 0, "last_gift": 0, "mail": []}
+	return {"happy": int(config().get("start", 70)), "owed": 0, "last_gift": 0, "mail": [], "intro": false}
 
 
 static func state(save: Dictionary) -> Dictionary:
@@ -42,6 +43,25 @@ static func happy(save: Dictionary) -> int:
 
 static func owed(save: Dictionary) -> int:
 	return int(state(save).get("owed", 0))
+
+
+## Whether her handheld shows on the world map (issue #849; Deovandski:
+## "have the itanema Tamagotchi "pause" while in Sanbi. As in it does not
+## appear on screen. The cost is still there, And it will appear on screen if
+## her happiness is too low"): away from Sanbi, or at home when she's sad.
+static func on_screen(save: Dictionary) -> bool:
+	return str(save.get("location", HOME)) != HOME or str(mood(save).get("tone", "")) != ""
+
+
+## True the first time Sinoi is away from Sanbi, until the pop-up has shown
+## ("once the player leaves Sanbi for the first time, there's going to be a
+## pop-up saying "Take care of Itanema on the go!"", #849).
+static func needs_intro(save: Dictionary) -> bool:
+	return str(save.get("location", HOME)) != HOME and not bool(state(save).get("intro", false))
+
+
+static func intro_seen(save: Dictionary) -> void:
+	state(save).intro = true
 
 
 ## Her mood by her happiness: the first stage she's below.
