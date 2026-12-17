@@ -1110,7 +1110,39 @@ func _after_pack() -> void:
 func _after_fish() -> void:
 	_fight = null
 	if int(_save.play.get("energy", 0)) <= 0:
+		FirstCatch.done(_save)   # the out-of-energy card says what's next
 		_trip_over()
+	elif FirstCatch.due(_save):
+		_first_catch()
+	else:
+		_next_fish()
+
+
+## After his first fish, three suggestions, then no more guidance (issue
+## #724; Deovandski: "a pop-up "Fish until you drop" or " Go to the market" or
+## "sleep" And then from there we just let the user "loose"").
+func _first_catch() -> void:
+	FirstCatch.done(_save)
+	SaveManager.save_local()
+	var tips := CatchDialog.new()
+	add_child(tips)
+	tips.open(null, tr("Your first fish!"), [tr("What's next is up to you.")], [
+		{"icon": HudIcons.icon("hook"), "text": tr("Fish until you drop")},
+		{"icon": HudIcons.icon("market"), "text": tr("Go to the market")},
+		{"icon": HudIcons.icon("home"), "text": tr("Sleep")},
+	], _stage.position + _stage.box_rect().get_center())
+	_stage.held = true
+	tips.chosen.connect(_on_first_catch.bind(tips), CONNECT_ONE_SHOT)
+
+
+func _on_first_catch(choice: int, tips: CatchDialog) -> void:
+	tips.queue_free()
+	_stage.held = false
+	if choice == 1:
+		MarketMenu.reopen = true   # the map opens on the market's menu
+		_leave()
+	elif choice == 2:
+		_sleep()
 	else:
 		_next_fish()
 

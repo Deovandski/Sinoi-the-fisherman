@@ -336,6 +336,15 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_on_junk", Junk.as_catch(Junk.entry("junk_soggy_forway_and_you"), RandomNumberGenerator.new()))
 				await _frames()
 				_check(code, "trip › junk", screen)
+			# After the first fish, three suggestions (issue #724).
+			if screen.has_method("_first_catch"):
+				screen.get("_dialog").visible = false
+				screen.call("_first_catch")
+				await _frames()
+				_check(code, "trip › first fish suggestions", screen)
+				for d in screen.get_children():
+					if d is CatchDialog and d != screen.get("_dialog"):
+						d.queue_free()
 		"play_map":
 			# Each place's pop-up, where Sinoi is and away.
 			for p in Travel.places():

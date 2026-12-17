@@ -3377,6 +3377,10 @@ msgstr ""
 msgid "Fish the snow with Rakuja gel on the reel."
 msgstr ""
 
+#: scripts/trip_screen.gd
+msgid "Fish until you drop"
+msgstr ""
+
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
 msgstr ""
@@ -3959,6 +3963,10 @@ msgstr ""
 
 #: scripts/map/quests.gd
 msgid "Go to sleep"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Go to the market"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -10619,6 +10627,10 @@ msgid_plural "What you store grows %s a day, and bandits can't take it. Taking i
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/trip_screen.gd
+msgid "What's next is up to you."
+msgstr ""
+
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
 #: scripts/ui/controls_panel.gd
@@ -10983,6 +10995,10 @@ msgstr ""
 #: scripts/embassy_screen.gd
 #: scripts/ui/forway_card.gd
 msgid "Your badge is flagged."
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Your first fish!"
 msgstr ""
 
 #: scripts/debug_menu.gd
