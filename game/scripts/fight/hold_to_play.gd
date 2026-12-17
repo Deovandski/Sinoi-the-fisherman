@@ -41,7 +41,7 @@ static func on() -> bool:
 
 ## What Hold to play does in game `id` ("" when it doesn't apply).
 static func kind(id: String) -> String:
-	return str(data().get("games", {}).get(id, ""))
+	return str(data().get("games", {}).get(FightCatalog.base(id), ""))   # a land copy follows its original (#733)
 
 
 ## What it does right now: the game's kind, if the setting is on.

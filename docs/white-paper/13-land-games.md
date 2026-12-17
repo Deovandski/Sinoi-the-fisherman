@@ -22,7 +22,8 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 | Difficulty | From the fish's section (0 to 10) | From the land game (3 of 10 to start) |
 | Debug screen | Dev Mode › **Fish games** | Dev Mode › **Land games** |
 
-- **One engine.** A land game runs on a fish game's code, its **engine**, with its own name, hint (written about Sinoi or his boat) and tuning. A land game's `tuning` replaces the engine's values for that game only, so the two kinds are tuned apart (a test checks it).
+- **One engine.** A land game runs on its **engine**, with its own name, hint (written about Sinoi or his boat) and tuning. A land game's `tuning` replaces the engine's values for that game only, so the two kinds are tuned apart (a test checks it).
+- **Land engines only** ([#733](https://github.com/Deovandski/Sinoi-the-fisherman/issues/733); Deovandski approved it on 2026-12-13): every land game runs on a `land_only` engine, never on a fish game. See "Land-only engines" below.
 - **The sea counts as "land" here** *(Claude's proposal, waiting for Deo)*: a land game is anything off the line, so a boat outrunning smugglers is a land game too.
 - **The same touch rules** bind both: touch first, at most two fingers, one-handed at the start.
 
@@ -30,15 +31,24 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 
 | Land game | Engine | On the road |
 | --- | --- | --- |
-| Run for It | Leap Run | The Blue Wozens, the Walking Skin, Aldemeri bandits |
+| Run for It | Leap Run (Trail Climb since #733) | The Blue Wozens, the Walking Skin, Aldemeri bandits |
 | Dodge the Herd | River Run | Bagarisa herd, sandstorm |
 | Sneak Across | Current Crossing | Crocus, sea fog |
 | Scare Them Off | Crab Thieves (was Tire It Out until #383) | Wozen pack |
-| Duck and Dodge | Deep Drop | Falling greenbread |
-| Ride the Swell | Wave Ride | Ptaina, smugglers |
-| Into the School | Net Sweep | A huge school ([#375](https://github.com/Deovandski/Sinoi-the-fisherman/issues/375)) |
+| Duck and Dodge | Deep Drop (Side Step since #733) | Falling greenbread |
+| Ride the Swell | Wave Ride (Swell Ride since #733) | Ptaina, smugglers |
+| Into the School | Net Sweep (Net Haul since #733) | A huge school ([#375](https://github.com/Deovandski/Sinoi-the-fisherman/issues/375)) |
 
 The names and hints are Claude's first draft *(waiting for Deo)*.
+
+## Land-only engines ([#733](https://github.com/Deovandski/Sinoi-the-fisherman/issues/733))
+
+Every land game felt like fishing with a new name, because each ran on a fish game's code. The agreed rule (Deovandski, 2026-12-13, approved with no changes): a game belongs on the line when the player feels a live fish (a pull to resist, a bite to time, a direction to read), and on land when the challenge is Sinoi's body, his Egua, a tool of his trade or other people.
+
+- **Seven fish games moved to land:** Crab Thieves, Current Crossing, Tap Tempo, River Run, Beat Notes, Reef Slide and Spinning Snag are `land_only` in `fight_modes.json`. No fish plays them any more (the fish that did got other fish games, listed in [chapter 06](06-fish-fights.md)). Sneak Across, Dodge the Herd and Scare Them Off keep them as engines, and so do the craft games on them (Braid the Rope, Bind the Brush and Roast the Beans on Tap Tempo, Salt It on Beat Notes, Tie the Charm on Spinning Snag). The festival games, Shoo the Soreno and the cave crawl they're meant for are their own tickets.
+- **Four land copies:** Run for It, Duck and Dodge, Into the School and Ride the Swell ran on fish games that stay on the line, so each now runs on a copy of its fish game: Trail Climb (Leap Run), Side Step (Deep Drop), Net Haul (Net Sweep) and Swell Ride (Wave Ride). A copy has the same code and tuning but its own entry (`copy_of`), so it's tuned, locked and listed apart; its controller, mouse, Hold to play and accessibility settings follow the original (`FightCatalog.base()`), so it plays the same. A copy is replaced when its land ticket brings a game of its own.
+- **Their own look:** a copy's box shows its `ground` instead of the water (earth for Trail Climb and Side Step, a grey-green sea for Net Haul, a storm sea for Swell Ride). On the LCD and glowing looks the screen leans that way (`ground_lcd` on a pale LCD), so a land game reads at a glance as not fishing.
+- **The wide frame** (behind a switch: Dev Mode › Games › **Wide frame**, off by default, kept on the device in `user://debug.json`): land and craft games sit on a patch of trodden ground that breaks out past the fight box on both sides and takes in the meter, with grass along its top and stakes at its corners, in place of the tailor's frame (`BoxFrame.draw_land()`). Whether to turn it on for everyone is Deo's call after playing it.
 
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
@@ -108,6 +118,6 @@ The results last until the screen closes; they aren't saved. The Debug menu is n
 - **Art** ([#262](https://github.com/Deovandski/Sinoi-the-fisherman/issues/262); Deovandski, 2026-12-04: "yes"): land games draw a 12 x 12 marker where their fish game draws the fish (`hero` in `land_games.json`). Sinoi in Run for It, Dodge the Herd, Sneak Across and Duck and Dodge, without the line in Duck and Dodge. A beast's shadow in Scare Them Off. His boat in the sea fog's Sneak Across (the event's choice sets `"hero": "boat"`). Ride the Swell keeps its engine's skiff. The engines draw the marker through `FightMode.draw_hero()`, so fish games are unchanged. The markers are placeholders from `tools/mock_art.py`; their sizes and names are in the [illustrator brief](../art/illustrator-brief.md).
 
   ![The six land games with their markers: Run for It, Dodge the Herd, Sneak Across, Scare Them Off (a beast's shadow), Duck and Dodge, Ride the Swell (the skiff).](img/2026-12-04-land-heroes.png)
-- **Land-only engines:** a game that makes no sense on a line (a market haggle, a festival game) can be added as a land game without being a fish mode. It needs its own engine.
+- ~~**Land-only engines:** a game that makes no sense on a line (a market haggle, a festival game) can be added as a land game without being a fish mode. It needs its own engine.~~ Done in [#733](https://github.com/Deovandski/Sinoi-the-fisherman/issues/733): see "Land-only engines" above.
 - **Stats and achievements kept apart,** such as "Escape the Blue Wozens 10 times".
 - ~~**A `road` music vibe** for the journey and the land games, from Deo's tracks.~~ The road plays the inn's group since [#485](https://github.com/Deovandski/Sinoi-the-fisherman/issues/485).

@@ -2736,6 +2736,7 @@ msgstr "%d"
 msgid "%dth"
 msgstr "%d"
 
+#. data/fight_modes.json: side_step.name
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
 msgstr "Merunduk dan menghindar"
@@ -4670,6 +4671,7 @@ msgstr "Penginapan, api unggun, atau kemahnya sendiri."
 msgid "Inns: where they are"
 msgstr "Penginapan: di mana saja"
 
+#. data/fight_modes.json: net_haul.name
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "Ke Kawanan"
@@ -4982,6 +4984,9 @@ msgstr "Tangkap sebuah legenda."
 
 msgid "Land games"
 msgstr "Permainan darat"
+
+msgid "Land games in a wider frame than the fight box, so they don't look like fishing."
+msgstr "Permainan darat dalam bingkai yang lebih lebar dari kotak pertarungan, supaya tidak terlihat seperti memancing."
 
 msgid "Lands any fish but a legend."
 msgstr "Mendaratkan ikan apa saja, kecuali ikan legenda."
@@ -6935,6 +6940,7 @@ msgstr "Ikut menumpang"
 msgid "Ride an egua."
 msgstr "Tunggangi seekor egua."
 
+#. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
 msgstr "Tunggangi gelombang"
@@ -7079,6 +7085,7 @@ msgstr "Sulur karet"
 msgid "Run"
 msgstr "Mulai"
 
+#. data/fight_modes.json: trail_climb.name
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
 msgstr "Lari!"
@@ -7866,6 +7873,7 @@ msgstr "Sinoi berkuda gratis di setiap perjalanan, dan tas pelana besar: dua tab
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "Sinoi menumpang para pedagang untuk sisa perjalanan."
 
+#. data/fight_modes.json: trail_climb.hint
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
 msgstr "Sinoi berlari di jalan setapak yang berkelok. Tahan di mana saja untuk naik, lepaskan untuk turun: jaga dia tetap di jalan setapak."
@@ -8769,6 +8777,7 @@ msgstr "Bak Mandi Hitam"
 msgid "The Blue Wozens"
 msgstr "Blue Wozens"
 
+#. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "Perahu menunggang gelombang. Tahan kotak bawah saat menuruni ombak untuk menukik; lepaskan untuk terbang dari puncak. Tahan kotak atas untuk menambah kecepatan. Mendaratlah di turunan seberang."
@@ -9031,6 +9040,7 @@ msgstr "Mutiara berayun di atas cincin di bawah. Ketuk untuk memasangnya saat ad
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Misi yang kamu lacak di Jurnal. Ketuk untuk membukanya."
 
+#. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Kawanan melompat di samping perahu. Usap melewatinya untuk menyerok yang melompat ke jaring, dan isi meteran untuk mendapat yang besar. Angkat jarimu sebelum menyentuh yang berduri."
@@ -9223,6 +9233,7 @@ msgstr "Banyak di sekitar feri Deltacross, tempat menyeberang seharga 2 Pearl da
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "Kabut tebal datang, dan perahu melaju sangat pelan."
 
+#. data/fight_modes.json: side_step.hint
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Benda-benda datang ke arah Sinoi. Geser jarimu ke kiri dan kanan untuk menghindarinya. Makin lama tanpa tabrakan, makin bagus."
@@ -10033,6 +10044,10 @@ msgstr "WAH’—ge’de’!"
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: Who's snoring? …Me? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Who’s’snorin’? …me’?"
 msgstr "Si’a’pa’yang’men’deng’kur’? …a’ku’?"
+
+#, c-format
+msgid "Wide frame: %s"
+msgstr "Bingkai lebar: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "Jendela tepat dan sasaran lebih lebar di gim ritme dan ketuk."

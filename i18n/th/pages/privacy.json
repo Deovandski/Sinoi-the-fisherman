@@ -27,10 +27,6 @@
   "en": "This website",
   "t": "เว็บไซต์นี้"
  },
- "3d3a7e19acfe": {
-  "en": "<strong>Show performance</strong> (Home › Debug): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
-  "t": "<strong>แสดงประสิทธิภาพ</strong> (หน้าแรก › ดีบัก): ถ้าคุณเปิดไว้ เกมจะเก็บตัวเลือกนั้นไว้ในไฟล์เล็กๆ บนอุปกรณ์ของคุณ กราฟแค่วัดว่าแต่ละเฟรมใช้เวลานานเท่าไรขณะเล่น ไม่มีการเก็บหรือส่งข้อมูลใดๆ"
- },
  "3e2e74ff9e81": {
   "en": "<strong>Looks from the tailor shop:</strong> the looks you buy, and the ones you use, are kept in your save and also in a small file on your device, so a new game keeps them. Nothing is sent.",
   "t": "<strong>ลุคจากร้านช่างตัดเสื้อ:</strong> ลุคที่คุณซื้อและที่คุณใช้อยู่จะถูกเก็บไว้ในเซฟ และในไฟล์เล็กๆ บนอุปกรณ์ของคุณด้วย เกมใหม่จึงยังมีอยู่ ไม่มีการส่งอะไรออกไป"
@@ -62,6 +58,10 @@
  "7eb60d1025d6": {
   "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
   "t": "เปิด<a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue บน GitHub</a>"
+ },
+ "897cff131511": {
+  "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
+  "t": "<strong>แสดงประสิทธิภาพ</strong> และ <strong>กรอบกว้าง</strong> (หน้าแรก › ดีบัก): ถ้าคุณเปิดอันใดอันหนึ่งไว้ เกมจะเก็บตัวเลือกนั้นไว้ในไฟล์เล็กๆ บนอุปกรณ์ของคุณ กราฟแค่วัดว่าแต่ละเฟรมใช้เวลานานเท่าไรขณะเล่น ไม่มีการเก็บหรือส่งข้อมูลใดๆ"
  },
  "94682fc3ccb2": {
   "en": "<strong>Your device's battery:</strong> the world map shows your phone's or computer's battery level in its top bar, where the device or browser shares it (Android, Chrome and Edge, Linux and the Steam Deck). The game only reads it to draw it; nothing is kept or sent.",

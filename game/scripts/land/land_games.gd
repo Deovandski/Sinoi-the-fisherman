@@ -56,6 +56,14 @@ static func rules(id := "") -> Dictionary:
 	}
 
 
+## Whether land games (and craft games) play in the wide frame (#733;
+## Deovandski approved "an optional wider frame for land games that breaks
+## out of the fight box"): off until Dev Mode › Games › Wide frame turns it
+## on, on this device (DevFlags).
+static func wide_frame() -> bool:
+	return DevFlags.on("land_frame")
+
+
 ## The marker a land game draws where its fish game draws the fish (issue
 ## #262): "sinoi", "boat" or "beast"; the illustrator's file when it exists,
 ## else the placeholder from tools/mock_art.py; null for "" (the engine's

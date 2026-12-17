@@ -12,6 +12,7 @@
 		"Grill the Fish (issue #430; Deovandski: 'When travelling we give sinoi the option to grill a fish on a campfire and Sinoi had to play a minigame of rolling the fish in the fire. Sinoi can use small or medium fish for it. We will play the same animation regardless of the fish.'): at a fire on the road he turns a fish on a spit, on Reel Spin's code: steady turning cooks it, too slow and it burns, a flare-up (the engine's run) wants easing off, dying coals (its crank) want fast turns. What a grilled fish gives is inns.json road › grill.",
 		"Since #602 it has its own game, the Grill Spit (Deovandski: 'Tweak the minigame to be about keeping a \"perfect\" rhytm. Also add Sound FX of steam/cooking as the user gets into the rhytm'): tap on the beat to turn the spit a quarter; Perfects in a row build the rhythm, and the sizzle and steam with it.",
 		"Ride the Swell (issue #403; Deovandski picked A, 2026-12-11): its own 25 s clock, so a middling player wins most rides and a beginner still loses (it's a gamble against a safe choice: the Ptaina's 'Take the wheel!', the smugglers' 'Row away fast!'), and its own copy of Wave Ride's tuning as it was then, so tuning the fish game no longer changes the escape (it had, once: Wave Ride's fill went from 0.08 to 0.16).",
+		"Since #733 every land game runs on a land_only engine (fight_modes.json): a fish game moved to land (Crab Thieves, Current Crossing, River Run) or a land copy with its own ground colour (Trail Climb for Run for It, Side Step for Duck and Dodge, Net Haul for Into the School, Swell Ride for Ride the Swell). Dev Mode › Games › Wide frame tries a frame round them that breaks out of the fight box.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -20,7 +21,7 @@
 			"id": "run_for_it",
 			"hero": "sinoi",
 			"name": "Run for It",
-			"engine": "leap_hold",
+			"engine": "trail_climb",
 			"hint": "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail.",
 			"tuning": {}
 		},
@@ -52,7 +53,7 @@
 			"id": "duck_and_dodge",
 			"hero": "sinoi",
 			"name": "Duck and Dodge",
-			"engine": "deep_drop",
+			"engine": "side_step",
 			"hint": "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better.",
 			"tuning": {"fill": [0.09, 0.08]}
 		},
@@ -60,7 +61,7 @@
 			"id": "ride_the_swell",
 			"hero": "",
 			"name": "Ride the Swell",
-			"engine": "wave_ride",
+			"engine": "swell_ride",
 			"hint": "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope.",
 			"time": 25,
 			"tuning": {
@@ -79,7 +80,7 @@
 			"id": "into_the_school",
 			"hero": "",
 			"name": "Into the School",
-			"engine": "net_sweep",
+			"engine": "net_haul",
 			"hint": "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one.",
 			"tuning": {"spacing": [0.6, 0.4], "pairs": [0.5, 0.7], "spiny": [0.1, 0.2]}
 		},

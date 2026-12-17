@@ -20,22 +20,22 @@ static func data() -> Dictionary:
 
 ## How much easier `id` plays on a controller (0.1 is a point).
 static func easier(id: String) -> float:
-	return float(data().get("easier", {}).get(id, 0.0))
+	return float(data().get("easier", {}).get(FightCatalog.base(id), 0.0))
 
 
 ## Whether `id`'s sticks play with no button held.
 static func no_hold(id: String) -> bool:
-	return (data().get("no_hold", []) as Array).has(id)
+	return (data().get("no_hold", []) as Array).has(FightCatalog.base(id))
 
 
 ## Whether the mouse helper stays out of `id` (#600).
 ## No flashing ring on a fixed-spot game's spot for a mouse player (#676).
 static func no_mouse_ring(id: String) -> bool:
-	return (data().get("no_mouse_ring", []) as Array).has(id)
+	return (data().get("no_mouse_ring", []) as Array).has(FightCatalog.base(id))
 
 
 static func no_helper(id: String) -> bool:
-	return (data().get("no_helper", []) as Array).has(id)
+	return (data().get("no_helper", []) as Array).has(FightCatalog.base(id))
 
 
 ## Whether aim assist works in `id` (its kind is listed).

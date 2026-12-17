@@ -2736,6 +2736,7 @@ msgstr "%d日"
 msgid "%dth"
 msgstr "%d日"
 
+#. data/fight_modes.json: side_step.name
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
 msgstr "低头闪避"
@@ -4670,6 +4671,7 @@ msgstr "旅店、篝火或他自己的营地。"
 msgid "Inns: where they are"
 msgstr "旅店：在哪里"
 
+#. data/fight_modes.json: net_haul.name
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "冲进鱼群"
@@ -4982,6 +4984,9 @@ msgstr "钓起一条传说。"
 
 msgid "Land games"
 msgstr "陆上小游戏"
+
+msgid "Land games in a wider frame than the fight box, so they don't look like fishing."
+msgstr "陆地游戏使用比小游戏框更宽的边框，让它们看起来不像钓鱼。"
 
 msgid "Lands any fish but a legend."
 msgstr "能钓起任何鱼，传奇鱼除外。"
@@ -6935,6 +6940,7 @@ msgstr "搭他们的车"
 msgid "Ride an egua."
 msgstr "骑一匹埃瓜。"
 
+#. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
 msgstr "乘浪而行"
@@ -7079,6 +7085,7 @@ msgstr "橡胶藤"
 msgid "Run"
 msgstr "开始"
 
+#. data/fight_modes.json: trail_climb.name
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
 msgstr "快跑"
@@ -7866,6 +7873,7 @@ msgstr "西诺伊每次出行都免费骑乘，还有大鞍袋：背包多两个
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "剩下的路，西诺伊和商人们一起走。"
 
+#. data/fight_modes.json: trail_climb.hint
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
 msgstr "西诺伊沿着弯弯曲曲的小路跑。按住任意位置往上爬，松开就往下落：让他待在小路上。"
@@ -8769,6 +8777,7 @@ msgstr "黑浴缸"
 msgid "The Blue Wozens"
 msgstr "布卢沃增斯"
 
+#. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "船随浪起伏。下浪时按住下面的方框俯冲；在浪尖松手飞出去。按住上面的方框加速。落在对面的下坡上。"
@@ -9031,6 +9040,7 @@ msgstr "珍珠在下面的戒指上方摇摆。等它在戒指正中上方时点
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "你在日志里追踪的任务。点一下打开。"
 
+#. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "鱼群从船边跃过。划过它们把跳起来的鱼捞进网里，填满进度条就能钓到大家伙。手指碰到带刺的之前要抬起来。"
@@ -9223,6 +9233,7 @@ msgstr "在德尔塔克罗斯渡口一带很多，那里过渡要 2 珀尔，饮
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "浓雾涌来，船慢得像在爬。"
 
+#. data/fight_modes.json: side_step.hint
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "东西朝西诺伊飞过来。手指左右滑动绕开它们。越久不撞上越好。"
@@ -10033,6 +10044,10 @@ msgstr "哇’—大’家’伙’！"
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: Who's snoring? …Me? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Who’s’snorin’? …me’?"
 msgstr "谁’在’打’呼’？…我’？"
+
+#, c-format
+msgid "Wide frame: %s"
+msgstr "宽边框：%s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "节奏和点击类游戏的判定范围和目标更大。"

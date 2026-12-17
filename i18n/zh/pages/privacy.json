@@ -27,10 +27,6 @@
   "en": "This website",
   "t": "本网站"
  },
- "3d3a7e19acfe": {
-  "en": "<strong>Show performance</strong> (Home › Debug): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
-  "t": "<strong>显示性能</strong>（主页 › 调试）：如果你打开它，游戏会把这个选择保存在你设备上的一个小文件里。这个图只测量你玩的时候每一帧花了多久；不会保存或发送任何内容。"
- },
  "3e2e74ff9e81": {
   "en": "<strong>Looks from the tailor shop:</strong> the looks you buy, and the ones you use, are kept in your save and also in a small file on your device, so a new game keeps them. Nothing is sent.",
   "t": "<strong>裁缝铺的外观：</strong>你买下的外观和正在使用的外观会保存在你的存档里，也会保存在你设备上的一个小文件里，所以开新游戏时它们还在。不会发送任何东西。"
@@ -62,6 +58,10 @@
  "7eb60d1025d6": {
   "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
   "t": "请在 <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">GitHub 上提交 issue</a>。"
+ },
+ "897cff131511": {
+  "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
+  "t": "<strong>显示性能</strong>和<strong>宽边框</strong>（主页 › 调试）：如果你打开其中一个，游戏会把这个选择保存在你设备上的一个小文件里。这个图只测量你玩的时候每一帧花了多久；不会保存或发送任何内容。"
  },
  "94682fc3ccb2": {
   "en": "<strong>Your device's battery:</strong> the world map shows your phone's or computer's battery level in its top bar, where the device or browser shares it (Android, Chrome and Edge, Linux and the Steam Deck). The game only reads it to draw it; nothing is kept or sent.",

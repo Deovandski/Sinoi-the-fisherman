@@ -211,6 +211,7 @@ func _games() -> void:
 	# Fish games and land games, each tried on its own screen (issue #257).
 	_column.add_child(_go(tr("Fish games"), "res://scenes/touch_test.tscn"))
 	_column.add_child(_go(tr("Land games"), "res://scenes/land_test.tscn"))
+	_wide_frame()
 	_column.add_child(_go(tr("Road events"), "res://scenes/road_test.tscn"))
 	# The fishing spots through a whole day, with no fight (issue #824).
 	_column.add_child(_go(tr("Background & Day/Night Cycle"), "res://scenes/scenery_test.tscn"))
@@ -220,6 +221,23 @@ func _games() -> void:
 	_column.add_child(_go(tr("CPU stress test"), "res://scenes/bot_test.tscn"))
 	# What the game hears from each controller (issue #560).
 	_column.add_child(_go(tr("Controller test"), "res://scenes/controller_test.tscn"))
+
+
+## Wide frame (#733): land games and craft games in a frame of their own
+## that breaks out of the fight box, everywhere they're played. Off by
+## default; kept on this device (DevFlags).
+func _wide_frame() -> void:
+	var flip := _button("", func(): pass)
+	flip.toggle_mode = true
+	flip.set_pressed_no_signal(LandGames.wide_frame())
+	var show := func(on: bool) -> void:
+		flip.text = tr("Wide frame: %s") % (tr("On") if on else tr("Off"))
+	show.call(LandGames.wide_frame())
+	flip.toggled.connect(func(on: bool):
+		DevFlags.set_on("land_frame", on)
+		show.call(on))
+	_column.add_child(flip)
+	_column.add_child(_label(tr("Land games in a wider frame than the fight box, so they don't look like fishing.")))
 
 
 func _world() -> void:

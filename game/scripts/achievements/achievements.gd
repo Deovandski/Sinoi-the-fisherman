@@ -227,6 +227,10 @@ static func progress(save: Dictionary, a: Dictionary) -> int:
 		value = 1 if (stats.get("species", []) as Array).has(str(a.fish)) else 0
 	elif a.has("member"):   # one id of a set (a weather, a camp)
 		value = 1 if (stats.get(stat, []) as Array).has(str(a.member)) else 0
+	elif stat == "modes_won":
+		# Only games still on the line: one that moved to land (#733) no longer counts.
+		var fish_games := FightCatalog.entries().map(func(e): return str(e.id))
+		value = (stats.get(stat, []) as Array).filter(func(m): return fish_games.has(str(m))).size()
 	elif SETS.has(stat):
 		value = (stats.get(stat, []) as Array).size()
 	else:
