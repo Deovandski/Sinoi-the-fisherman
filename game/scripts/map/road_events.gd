@@ -210,10 +210,12 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false) 
 	return {}
 
 
-## Whether a Fost Lamp keeps this encounter away on a road in `region`.
+## Whether a Fost Lamp keeps this encounter away on a road in `region`
+## (any road unless the rules name "regions").
 static func lamp_keeps_off(id: String, region: String) -> bool:
 	var lr: Dictionary = Crafting.rules().get("lamp", {})
-	return (lr.get("events", []) as Array).has(id) and (lr.get("regions", []) as Array).has(region)
+	var regions: Array = lr.get("regions", [])   # none: every road (Deovandski, #750: "keeps beasts away anywhere")
+	return (lr.get("events", []) as Array).has(id) and (regions.is_empty() or regions.has(region))
 
 
 ## What Sinoi can pick by the roadside in `region` (road_events.json

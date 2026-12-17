@@ -366,7 +366,7 @@ func _test_gear_recipes_750() -> void:
 	_check(not Crafting.use_line(s4, b4), "only once a trip")
 	Crafting.trip_over(s4)
 	_check(Crafting.use_line(s4, b4), "next trip, the other line")
-	# The Fost Lamp: lit for 30 days after it's made, beasts by salt water.
+	# The Fost Lamp: lit for 30 days after it's made, beasts on every road.
 	var s5: Dictionary = SaveManagerScript.default_data()
 	s5.play.day = 10
 	var b5 := Bags.backpack(s5.play)
@@ -382,8 +382,8 @@ func _test_gear_recipes_750() -> void:
 	_check(Crafting.has_lamp(s5), "carried, it's lit")
 	s5.play.day = 40
 	_check(not Crafting.has_lamp(s5), "a month on, it's dark")
-	_check(RoadEvents.lamp_keeps_off("wozen_pack", "Sanbi Coast & Swamps") and not RoadEvents.lamp_keeps_off("wozen_pack", "Desert") and not RoadEvents.lamp_keeps_off("forway_patrol", "Sanbi Coast & Swamps"), "beasts, by salt water only")
-	var trip := Travel.find("Sanbi", "Cruro")   # the Sanbi coast: Blue Wozens and Crocus
+	_check(RoadEvents.lamp_keeps_off("wozen_pack", "Freeish Forests") and RoadEvents.lamp_keeps_off("crocus", "Sanbi Coast & Swamps") and not RoadEvents.lamp_keeps_off("forway_patrol", "Forway Plains & Roads"), "beasts on any road (#750: \"anywhere\"), never people")
+	var trip := Travel.find("Forway", "Freeish")   # Wozen packs and a Bagarisa herd, far from the sea
 	var with_lamp := 0
 	var without := 0
 	for day in range(1, 400):
@@ -393,7 +393,7 @@ func _test_gear_recipes_750() -> void:
 		for r in RoadEvents.plan(day, trip, 0.0, true):
 			if r.kind == "encounter" and RoadEvents.lamp_keeps_off(str(r.id), str(RoadEvents.leg_at(trip, int(r.i)).region)):
 				with_lamp += 1
-	_check(without > 0 and with_lamp < without, "with a lamp, fewer beasts by salt water (%d against %d)" % [with_lamp, without])
+	_check(without > 0 and with_lamp < without, "with a lamp, fewer beasts (%d against %d)" % [with_lamp, without])
 
 
 func _add(bag: Backpack, item: String) -> void:
