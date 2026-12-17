@@ -2722,6 +2722,7 @@ msgstr "%d"
 msgid "%dth"
 msgstr "%d"
 
+#. data/fight_modes.json: side_step.name
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
 msgstr "Cúi và né"
@@ -4631,6 +4632,7 @@ msgstr "Quán trọ, lửa trại hoặc chỗ cắm trại của ông."
 msgid "Inns: where they are"
 msgstr "Quán trọ: nằm ở đâu"
 
+#. data/fight_modes.json: net_haul.name
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "Vào Đàn Cá"
@@ -4935,6 +4937,9 @@ msgstr "Câu được một con huyền thoại."
 
 msgid "Land games"
 msgstr "Trò trên bờ"
+
+msgid "Land games in a wider frame than the fight box, so they don't look like fishing."
+msgstr "Các trò chơi trên cạn trong một khung rộng hơn ô đấu, để chúng không trông giống câu cá."
 
 msgid "Lands any fish but a legend."
 msgstr "Kéo được mọi loại cá, trừ cá huyền thoại."
@@ -6884,6 +6889,7 @@ msgstr "Đi cùng"
 msgid "Ride an egua."
 msgstr "Cưỡi một con egua."
 
+#. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
 msgstr "Cưỡi sóng lừng"
@@ -7028,6 +7034,7 @@ msgstr "Dây leo cao su"
 msgid "Run"
 msgstr "Chạy"
 
+#. data/fight_modes.json: trail_climb.name
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
 msgstr "Chạy đi!"
@@ -7809,6 +7816,7 @@ msgstr "Sinoi cưỡi miễn phí mỗi chuyến, và túi yên lớn: thêm hai
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "Sinoi đi nốt quãng đường còn lại cùng các thương nhân."
 
+#. data/fight_modes.json: trail_climb.hint
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
 msgstr "Sinoi chạy dọc một con đường mòn uốn lượn. Giữ ở bất kỳ đâu để leo lên, thả ra để rơi xuống: giữ ông trên đường mòn."
@@ -8707,6 +8715,7 @@ msgstr "Bồn Tắm Đen"
 msgid "The Blue Wozens"
 msgstr "Blue Wozens"
 
+#. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "Thuyền cưỡi sóng. Giữ ô dưới khi xuống sóng để lao xuống; buông tay để bay khỏi đỉnh sóng. Giữ ô trên để tăng tốc. Đáp xuống dốc bên kia."
@@ -8969,6 +8978,7 @@ msgstr "Ngọc trai đung đưa trên chiếc nhẫn bên dưới. Chạm để 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Các nhiệm vụ bạn theo dõi trong Nhật ký. Chạm để mở."
 
+#. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Đàn cá nhảy qua bên thuyền. Vuốt qua để vợt những con nhảy lên vào lưới, và lấp đầy thanh để câu được con lớn. Nhấc ngón tay lên trước khi chạm con có gai."
@@ -9160,6 +9170,7 @@ msgstr "Nhiều quanh bến phà Deltacross, nơi qua sông tốn 2 bi Pearl và
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "Sương mù dày kéo đến, và con thuyền chạy chậm như rùa."
 
+#. data/fight_modes.json: side_step.hint
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Có thứ lao về phía Sinoi. Trượt ngón tay qua trái phải để tránh. Càng lâu không va chạm càng tốt."
@@ -9960,6 +9971,10 @@ msgstr "ÔI’—con’bự’!"
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: Who's snoring? …Me? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Who’s’snorin’? …me’?"
 msgstr "Ai’ngáy’đấy’? …tao’hả’?"
+
+#, c-format
+msgid "Wide frame: %s"
+msgstr "Khung rộng: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "Khung trúng và mục tiêu rộng hơn trong các trò nhịp điệu và chạm."

@@ -129,7 +129,8 @@ func _speed() -> float:
 
 
 func _draw_pad() -> void:
-	_pad.draw_rect(Rect2(Vector2.ZERO, _pad.size), Color("1b3a4b"))
+	var ground := FightCatalog.ground(_source.id) if _source != null else Color(0, 0, 0, 0)
+	_pad.draw_rect(Rect2(Vector2.ZERO, _pad.size), ground if ground.a > 0.0 else Color("1b3a4b"))   # a land engine's ground (#733)
 	if _mode == null:
 		return
 	_mode.draw_pad(_pad, true)

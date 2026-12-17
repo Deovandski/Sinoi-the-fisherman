@@ -22,7 +22,7 @@ extends Node
 ##
 ##   FpsGraph.set_on(true)
 
-const PATH := "user://debug.json"
+const PATH := DevFlags.PATH
 const LAYER := 110               # over the screens, under the legend (120) and the pointer (128)
 const FRAMES := 60               # bars: the last second at 60 fps
 const H := 16                    # the bars' height, in game pixels
@@ -225,10 +225,7 @@ const _TailScript := preload("res://scripts/autoload/fps_graph_tail.gd")
 # --- The setting -----------------------------------------------------------------
 
 static func load_on() -> bool:
-	if not FileAccess.file_exists(PATH):
-		return false
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
-	return data is Dictionary and bool(data.get("fps_graph", false))
+	return DevFlags.on("fps_graph")
 
 
 ## Home › Debug › Show performance: on or off, kept on this device.
@@ -236,7 +233,4 @@ func set_on(value: bool) -> void:
 	on = value
 	reset()
 	_measure_drawing()
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify({"fps_graph": value}, "\t"))
-		f.close()
+	DevFlags.set_on("fps_graph", value)   # with Dev Mode's other switches (#733)

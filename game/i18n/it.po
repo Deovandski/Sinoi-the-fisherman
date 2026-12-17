@@ -2755,6 +2755,7 @@ msgstr "%d"
 msgid "%dth"
 msgstr "%d"
 
+#. data/fight_modes.json: side_step.name
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
 msgstr "Abbassati e schiva"
@@ -4673,6 +4674,7 @@ msgstr "Locande, falò o il suo accampamento."
 msgid "Inns: where they are"
 msgstr "Locande: dove sono"
 
+#. data/fight_modes.json: net_haul.name
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "Nel Banco"
@@ -4978,6 +4980,9 @@ msgstr "Pesca una leggenda."
 
 msgid "Land games"
 msgstr "Giochi a terra"
+
+msgid "Land games in a wider frame than the fight box, so they don't look like fishing."
+msgstr "I giochi a terra in una cornice più larga del riquadro di lotta, così non sembrano pesca."
 
 msgid "Lands any fish but a legend."
 msgstr "Prende qualsiasi pesce, tranne uno leggendario."
@@ -6931,6 +6936,7 @@ msgstr "Vai con loro"
 msgid "Ride an egua."
 msgstr "Cavalca una egua."
 
+#. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
 msgstr "Cavalca l'onda lunga"
@@ -7075,6 +7081,7 @@ msgstr "Liana gommosa"
 msgid "Run"
 msgstr "Avvia"
 
+#. data/fight_modes.json: trail_climb.name
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
 msgstr "Scappa!"
@@ -7863,6 +7870,7 @@ msgstr "Sinoi viaggia gratis in ogni viaggio, e grandi bisacce: due schede in pi
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "Sinoi fa il resto della strada con i mercanti."
 
+#. data/fight_modes.json: trail_climb.hint
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
 msgstr "Sinoi corre lungo un sentiero tortuoso. Tieni premuto ovunque per salire, lascia per scendere: tienilo sul sentiero."
@@ -8762,6 +8770,7 @@ msgstr "La Vasca Nera"
 msgid "The Blue Wozens"
 msgstr "I Blue Wozens"
 
+#. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "La barca cavalca un'onda. Tieni premuto il riquadro in basso scendendo un'onda per tuffarti; lascia per volare via dalla cresta. Tieni premuto il riquadro in alto per accelerare. Atterra sulla discesa dall'altra parte."
@@ -9024,6 +9033,7 @@ msgstr "La perla oscilla sopra l'anello sotto. Tocca per incastonarla quando è 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Le missioni che segui nel Diario. Tocca per aprirle."
 
+#. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Il banco salta accanto alla barca. Striscia attraverso per raccogliere nella rete quelli che saltano, e riempi la barra per tirarne su uno grande. Alza il dito prima che tocchi uno spinoso."
@@ -9216,6 +9226,7 @@ msgstr "Abbonda vicino al traghetto di Deltacross, dove la traversata costa 2 Pe
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "Arriva una nebbia fitta, e la barca va a passo d'uomo."
 
+#. data/fight_modes.json: side_step.hint
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Arrivano cose verso Sinoi. Fai scorrere il dito a sinistra e a destra per evitarle. Più a lungo senza urti, meglio è."
@@ -10018,6 +10029,10 @@ msgstr "UAU’—un’bel’lo’gros’so’!"
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: Who's snoring? …Me? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Who’s’snorin’? …me’?"
 msgstr "Chi’rus’sa’? …io’?"
+
+#, c-format
+msgid "Wide frame: %s"
+msgstr "Cornice larga: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "Finestre di colpo e bersagli più ampi nei giochi di ritmo e di tocco."

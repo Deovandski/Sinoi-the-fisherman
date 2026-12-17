@@ -48,6 +48,8 @@ func _init() -> void:
 	_grill()
 	_grill_rhythm()
 	_ride_the_swell()
+	_land_engines()
+	_wide_frame()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -142,6 +144,53 @@ func _ride_the_swell() -> void:
 		low += int(BotStress.fight({"id": "ride_the_swell", "land": true}, 3, 3, 500 + i).caught)
 	_check(mid >= 6, "skill 5 wins most rides (%d of 10)" % mid)
 	_check(low <= 3, "skill 3 mostly loses (%d of 10)" % low)
+
+
+## Land games stop borrowing fish games (#733): seven fish games moved to
+## land, and every land game runs on a land_only engine; the four that ran on
+## a fish game now run on a copy of it with its own ground colour.
+func _land_engines() -> void:
+	var moved := ["crab_thieves", "current_crossing", "tap_tempo", "river_run", "beat_notes", "reef_slide", "spinning_snag"]
+	var fish_games := FightCatalog.entries().map(func(e): return str(e.id))
+	var fish: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/fish.json")).fish
+	for id in moved:
+		_check(FightCatalog.land_only(id) and not fish_games.has(id), "%s is land only" % id)
+		var on: Array = fish.filter(func(f): return (f.sections as Array).any(func(s): return str(s.mode) == id))
+		_check(on.is_empty(), "no fish plays %s (%s)" % [id, ", ".join(on.map(func(f): return str(f.id)))])
+	for f in fish:
+		for s in f.sections:
+			_check(fish_games.has(str(s.mode)), "%s's sections are fish games (%s)" % [f.id, s.mode])
+	for g in LandGames.data().get("games", []):
+		_check(FightCatalog.land_only(str(g.engine)), "%s runs on a land engine (%s)" % [g.id, g.engine])
+	# The craft games on moved engines still build (Braid the Rope on Tap Tempo).
+	for g in Crafting.games():
+		_check(LandGames.create(str(g.id), 120.0) != null, "%s still builds on %s" % [g.id, g.engine])
+	for pair in [["trail_climb", "leap_hold"], ["side_step", "deep_drop"], ["net_haul", "net_sweep"], ["swell_ride", "wave_ride"]]:
+		var copy := FightCatalog.entry(pair[0])
+		var orig := FightCatalog.entry(pair[1])
+		_check(FightCatalog.base(pair[0]) == pair[1] and copy.script == orig.script and copy.tuning == orig.tuning, "%s is a copy of %s" % pair)
+		_check(FightCatalog.ground(pair[0]).a > 0.0 and FightCatalog.ground(pair[1]).a == 0.0, "%s has its own ground, %s keeps the water" % pair)
+		_check(PadPlay.no_mouse_ring(pair[0]) == PadPlay.no_mouse_ring(pair[1]) and PadPlay.no_helper(pair[0]) == PadPlay.no_helper(pair[1]), "%s plays a controller and a mouse like %s" % pair)
+	_check(FightCatalog.base("leap_hold") == "leap_hold", "a fish game is its own base")
+
+
+## The wide frame (#733): off by default, a Dev Mode switch on this device,
+## and wider than the box on both sides.
+func _wide_frame() -> void:
+	var had := DevFlags.on("land_frame")
+	var perf := DevFlags.on("fps_graph")
+	DevFlags.set_on("land_frame", true)
+	_check(LandGames.wide_frame() and DevFlags.on("fps_graph") == perf, "the switch turns it on and leaves Show performance as it was")
+	DevFlags.set_on("land_frame", false)
+	_check(not LandGames.wide_frame(), "and off")
+	DevFlags.set_on("land_frame", had)
+	var stage := FightStage.new()
+	stage.size = Vector2(180, 280)
+	var box := stage.box_rect()
+	var frame := stage.land_frame_rect()
+	_check(frame.position.x < box.position.x and frame.end.x > box.end.x and frame.position.x >= 0.0 and frame.end.x <= 180.0, "the frame breaks out past the box, inside the screen (%s, box %s)" % [frame, box])
+	_check(frame.position.y < box.position.y and frame.end.y > box.end.y, "and takes in the meter above it")
+	stage.free()
 
 
 func _check(ok: bool, what: String) -> void:

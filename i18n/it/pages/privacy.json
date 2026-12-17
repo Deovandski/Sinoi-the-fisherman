@@ -27,10 +27,6 @@
   "en": "This website",
   "t": "Questo sito"
  },
- "3d3a7e19acfe": {
-  "en": "<strong>Show performance</strong> (Home › Debug): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
-  "t": "<strong>Mostra prestazioni</strong> (Home › Debug): se lo attivi, il gioco conserva questa scelta in un piccolo file sul tuo dispositivo. Il grafico misura solo quanto dura ogni fotogramma mentre giochi; non viene salvato né inviato nulla."
- },
  "3e2e74ff9e81": {
   "en": "<strong>Looks from the tailor shop:</strong> the looks you buy, and the ones you use, are kept in your save and also in a small file on your device, so a new game keeps them. Nothing is sent.",
   "t": "<strong>Gli stili della sartoria:</strong> gli stili che compri, e quelli che usi, restano nel tuo salvataggio e anche in un piccolo file sul tuo dispositivo, così una nuova partita li conserva. Non viene inviato nulla."
@@ -62,6 +58,10 @@
  "7eb60d1025d6": {
   "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
   "t": "Apri una <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue su GitHub</a>."
+ },
+ "897cff131511": {
+  "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
+  "t": "<strong>Mostra prestazioni</strong> e <strong>Cornice larga</strong> (Home › Debug): se ne attivi uno, il gioco conserva questa scelta in un piccolo file sul tuo dispositivo. Il grafico misura solo quanto dura ogni fotogramma mentre giochi; non viene salvato né inviato nulla."
  },
  "94682fc3ccb2": {
   "en": "<strong>Your device's battery:</strong> the world map shows your phone's or computer's battery level in its top bar, where the device or browser shares it (Android, Chrome and Edge, Linux and the Steam Deck). The game only reads it to draw it; nothing is kept or sent.",

@@ -70,6 +70,7 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_stage.offset_top = stage_top
 	_stage.shake = shake
+	_stage.land_frame = LandGames.wide_frame()   # Dev Mode's Wide frame (#733)
 	add_child(_stage)
 	# Landscape (the Steam Deck, issue #558): no scene above it to make room
 	# for, so the box takes the stage's whole height.

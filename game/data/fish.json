@@ -161,7 +161,7 @@
 			"sections": [
 				{"mode": "slingshot_cast", "difficulty": [0.3, 0.5]},
 				{"mode": "wave_ride", "difficulty": [0.4, 0.6]},
-				{"mode": "tap_tempo", "difficulty": [0.4, 0.6]}
+				{"mode": "scale_colours", "difficulty": [0.4, 0.6]}
 			]
 		},
 		{
@@ -199,7 +199,7 @@
 			"description": "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers.",
 			"sections": [
 				{"mode": "wake_trail", "difficulty": [0.5, 0.7]},
-				{"mode": "beat_notes", "difficulty": [0.5, 0.7]},
+				{"mode": "reel_spin", "difficulty": [0.5, 0.7]},
 				{"mode": "shake_rub", "difficulty": [0.3, 0.5]},
 				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
 			]
@@ -219,7 +219,7 @@
 			"description": "A platypus-eel that stores elemental energy and lets it out in shocks. Tap its shadow as it darts, ride out the shocks, then reel it in before it bites back.",
 			"sections": [
 				{"mode": "shadow_taps", "difficulty": [0.45, 0.7]},
-				{"mode": "tap_tempo", "difficulty": [0.55, 0.8]},
+				{"mode": "harpoon_swing", "difficulty": [0.55, 0.8]},
 				{"mode": "reel_spin", "difficulty": [0.65, 0.9]}
 			]
 		},
@@ -255,7 +255,7 @@
 			"lore": "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table.",
 			"description": "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook.",
 			"sections": [
-				{"mode": "reef_slide", "difficulty": [0.1, 0.25]}
+				{"mode": "twin_drift", "difficulty": [0.1, 0.25]}
 			]
 		},
 		{
@@ -289,7 +289,7 @@
 			"lore": "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests.",
 			"description": "A little thief of the rocks. Keep the crabs off your catch while it fights.",
 			"sections": [
-				{"mode": "crab_thieves", "difficulty": [0.1, 0.25]}
+				{"mode": "scale_colours", "difficulty": [0.1, 0.25]}
 			]
 		},
 		{
@@ -307,7 +307,7 @@
 			"lore": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
 			"description": "A striped swarm fish. It bolts down the river: dodge the rocks and logs.",
 			"sections": [
-				{"mode": "river_run", "difficulty": [0.15, 0.3]}
+				{"mode": "shadow_taps", "difficulty": [0.15, 0.3]}
 			]
 		},
 		{
@@ -361,7 +361,7 @@
 			"lore": "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud.",
 			"description": "A walking mudfish. Hop it across the currents to the bank.",
 			"sections": [
-				{"mode": "current_crossing", "difficulty": [0.2, 0.4]}
+				{"mode": "wake_trail", "difficulty": [0.2, 0.4]}
 			]
 		},
 		{
@@ -415,7 +415,7 @@
 			"lore": "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed.",
 			"description": "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it.",
 			"sections": [
-				{"mode": "spinning_snag", "difficulty": [0.3, 0.5]},
+				{"mode": "weed_cut", "difficulty": [0.3, 0.5]},
 				{"mode": "deep_drop", "difficulty": [0.35, 0.55]}
 			]
 		},
@@ -490,7 +490,7 @@
 			"description": "A snapping turtle of the fords. Reel against its grip, then get it across the current.",
 			"sections": [
 				{"mode": "reel_spin", "difficulty": [0.4, 0.6]},
-				{"mode": "current_crossing", "difficulty": [0.4, 0.6]}
+				{"mode": "line_guard", "difficulty": [0.4, 0.6]}
 			]
 		},
 		{
@@ -509,7 +509,7 @@
 			"description": "It sings its prey to the water. Ride the swell of its song, then keep its beat.",
 			"sections": [
 				{"mode": "leap_hold", "difficulty": [0.4, 0.6]},
-				{"mode": "beat_notes", "difficulty": [0.45, 0.65]}
+				{"mode": "shadow_taps", "difficulty": [0.45, 0.65]}
 			]
 		},
 		{
@@ -618,7 +618,7 @@
 			"lore": "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too.",
 			"description": "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug.",
 			"sections": [
-				{"mode": "reef_slide", "difficulty": [0.45, 0.65]},
+				{"mode": "coral_spiral", "difficulty": [0.45, 0.65]},
 				{"mode": "depth_lane", "difficulty": [0.55, 0.75]},
 				{"mode": "shake_rub", "difficulty": [0.4, 0.6]}
 			]
@@ -678,7 +678,7 @@
 			"description": "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in.",
 			"sections": [
 				{"mode": "harpoon_swing", "difficulty": [0.5, 0.7]},
-				{"mode": "river_run", "difficulty": [0.5, 0.7]},
+				{"mode": "leap_hold", "difficulty": [0.5, 0.7]},
 				{"mode": "reel_spin", "difficulty": [0.6, 0.8]}
 			]
 		},
@@ -697,7 +697,7 @@
 			"description": "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers.",
 			"sections": [
 				{"mode": "depth_lane", "difficulty": [0.5, 0.7]},
-				{"mode": "crab_thieves", "difficulty": [0.55, 0.75]},
+				{"mode": "deep_drop", "difficulty": [0.55, 0.75]},
 				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
 			]
 		},
@@ -731,7 +731,7 @@
 			"lore": "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked.",
 			"description": "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil.",
 			"sections": [
-				{"mode": "beat_notes", "difficulty": [0.4, 0.6]},
+				{"mode": "shake_rub", "difficulty": [0.4, 0.6]},
 				{"mode": "reel_spin", "difficulty": [0.45, 0.65]}
 			]
 		},
@@ -766,7 +766,7 @@
 			"description": "A pond fish gone wrong. It still drifts, but it bites back now.",
 			"sections": [
 				{"mode": "slide_guide", "difficulty": [0.35, 0.6]},
-				{"mode": "tap_tempo", "difficulty": [0.3, 0.5]}
+				{"mode": "reel_spin", "difficulty": [0.3, 0.5]}
 			]
 		},
 		{
@@ -802,7 +802,7 @@
 			"sections": [
 				{"mode": "slingshot_cast", "difficulty": [0.55, 0.75]},
 				{"mode": "wave_ride", "difficulty": [0.6, 0.8]},
-				{"mode": "tap_tempo", "difficulty": [0.6, 0.8]}
+				{"mode": "scale_colours", "difficulty": [0.6, 0.8]}
 			]
 		},
 		{
@@ -820,7 +820,7 @@
 			"description": "The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder.",
 			"sections": [
 				{"mode": "wake_trail", "difficulty": [0.7, 0.9]},
-				{"mode": "beat_notes", "difficulty": [0.7, 0.9]},
+				{"mode": "reel_spin", "difficulty": [0.7, 0.9]},
 				{"mode": "shake_rub", "difficulty": [0.45, 0.65]},
 				{"mode": "twin_drift", "difficulty": [0.8, 0.95]}
 			]
@@ -838,7 +838,7 @@
 			"description": "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires.",
 			"sections": [
 				{"mode": "shadow_taps", "difficulty": [0.65, 0.9]},
-				{"mode": "tap_tempo", "difficulty": [0.75, 1.0]},
+				{"mode": "harpoon_swing", "difficulty": [0.75, 1.0]},
 				{"mode": "reel_spin", "difficulty": [0.8, 1.0]}
 			]
 		},
@@ -872,7 +872,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "reef_slide", "difficulty": [0.35, 0.5]},
+				{"mode": "twin_drift", "difficulty": [0.35, 0.5]},
 				{"mode": "coral_spiral", "difficulty": [0.35, 0.5]}
 			]
 		},
@@ -906,7 +906,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "crab_thieves", "difficulty": [0.35, 0.5]},
+				{"mode": "scale_colours", "difficulty": [0.35, 0.5]},
 				{"mode": "shadow_taps", "difficulty": [0.35, 0.5]}
 			]
 		},
@@ -923,7 +923,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "river_run", "difficulty": [0.4, 0.55]},
+				{"mode": "shadow_taps", "difficulty": [0.4, 0.55]},
 				{"mode": "weed_cut", "difficulty": [0.4, 0.55]}
 			]
 		},
@@ -958,7 +958,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "leap_hold", "difficulty": [0.45, 0.65]},
-				{"mode": "river_run", "difficulty": [0.45, 0.65]}
+				{"mode": "cast_length", "difficulty": [0.45, 0.65]}
 			]
 		},
 		{
@@ -974,7 +974,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "current_crossing", "difficulty": [0.45, 0.65]},
+				{"mode": "wake_trail", "difficulty": [0.45, 0.65]},
 				{"mode": "knot_tying", "difficulty": [0.45, 0.65]}
 			]
 		},
@@ -1025,7 +1025,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "spinning_snag", "difficulty": [0.55, 0.75]},
+				{"mode": "weed_cut", "difficulty": [0.55, 0.75]},
 				{"mode": "deep_drop", "difficulty": [0.6, 0.8]}
 			]
 		},
@@ -1094,7 +1094,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "reel_spin", "difficulty": [0.65, 0.85]},
-				{"mode": "current_crossing", "difficulty": [0.65, 0.85]}
+				{"mode": "line_guard", "difficulty": [0.65, 0.85]}
 			]
 		},
 		{
@@ -1111,7 +1111,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "leap_hold", "difficulty": [0.65, 0.85]},
-				{"mode": "beat_notes", "difficulty": [0.7, 0.9]}
+				{"mode": "shadow_taps", "difficulty": [0.7, 0.9]}
 			]
 		},
 		{
@@ -1214,7 +1214,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "reef_slide", "difficulty": [0.7, 0.9]},
+				{"mode": "coral_spiral", "difficulty": [0.7, 0.9]},
 				{"mode": "depth_lane", "difficulty": [0.8, 1.0]},
 				{"mode": "shake_rub", "difficulty": [0.65, 0.85]}
 			]
@@ -1269,7 +1269,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "harpoon_swing", "difficulty": [0.75, 0.95]},
-				{"mode": "river_run", "difficulty": [0.75, 0.95]},
+				{"mode": "leap_hold", "difficulty": [0.75, 0.95]},
 				{"mode": "reel_spin", "difficulty": [0.85, 1.0]}
 			]
 		},
@@ -1287,7 +1287,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "depth_lane", "difficulty": [0.75, 0.95]},
-				{"mode": "crab_thieves", "difficulty": [0.8, 1.0]},
+				{"mode": "deep_drop", "difficulty": [0.8, 1.0]},
 				{"mode": "twin_drift", "difficulty": [0.85, 1.0]}
 			]
 		},
@@ -1321,7 +1321,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "beat_notes", "difficulty": [0.65, 0.85]},
+				{"mode": "shake_rub", "difficulty": [0.65, 0.85]},
 				{"mode": "reel_spin", "difficulty": [0.7, 0.9]}
 			]
 		},

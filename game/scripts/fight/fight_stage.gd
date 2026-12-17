@@ -379,6 +379,37 @@ static var _warm_since := -1   # when the warm-up started (msec), -1 not yet
 const BOX_WATER := Color("16324a")
 
 
+## How far a look's screen leans to a land engine's ground (#733).
+const LAND_LEAN := 0.55
+
+
+## The box's colour behind the mode: the water, or a land engine's own
+## ground (#733: land games stop looking like fishing).
+func box_colour() -> Color:
+	var ground := FightCatalog.ground(mode.id) if mode != null else Color(0, 0, 0, 0)
+	return ground if ground.a > 0.0 else BOX_WATER
+
+
+## A land game's wide frame (#733, Dev Mode › Games › Wide frame): a patch of
+## ground round the meter and the box, past the box on both sides, instead of
+## the tailor's frame. Set by LandGameRun.
+var land_frame := false:
+	set(value):
+		land_frame = value
+		queue_redraw()
+		if _overlay != null:
+			_overlay.queue_redraw()
+
+
+## Where the wide frame goes: from above the meter to just under the box,
+## up to 24 px past the box on each side (less where the screen ends).
+func land_frame_rect() -> Rect2:
+	var box := box_rect()
+	var side := clampf(box.position.x - 3.0, 0.0, 24.0)
+	var top := box.position.y - MIDDLE - 2.0
+	return Rect2(Vector2(box.position.x - side, top), Vector2(box.size.x + side * 2.0, box.end.y + 6.0 - top))
+
+
 ## The look in use: this stage's own, else the player's.
 func look_id() -> String:
 	return look if look != "" else Styles.look()
@@ -456,9 +487,16 @@ func _style_material(settings: Dictionary) -> ShaderMaterial:
 	m.set_shader_parameter("glow", str(settings.get("screen", "lcd")) == "glow")
 	var tint := _season_tint()
 	var backdrop := Color(str(settings.get("backdrop", "a3b49b")))
-	m.set_shader_parameter("backdrop", backdrop.lerp(Color(tint, 1.0), tint.a * float(settings.get("season_tint", 0.0))))
+	backdrop = backdrop.lerp(Color(tint, 1.0), tint.a * float(settings.get("season_tint", 0.0)))
+	# A land engine's screen leans to its ground (#733): its pale "ground_lcd"
+	# on an LCD, the ground itself on a glowing screen. Not in high contrast.
+	var ground := FightCatalog.ground(mode.id) if mode != null else Color(0, 0, 0, 0)
+	if ground.a > 0.0 and not AccessSettings.high_contrast:
+		var pale := FightCatalog.ground_lcd(mode.id)
+		backdrop = backdrop.lerp(pale if backdrop.get_luminance() > 0.4 and pale.a > 0.0 else ground, LAND_LEAN)
+	m.set_shader_parameter("backdrop", backdrop)
 	m.set_shader_parameter("ink", Color(str(settings.get("ink", "232b23"))))
-	m.set_shader_parameter("water", BOX_WATER)
+	m.set_shader_parameter("water", box_colour())   # the screen: the water, or a land engine's ground
 	var to: Array = settings.get("signals", [])
 	var inks := []
 	for i in SIGNALS.size():
@@ -494,8 +532,10 @@ func _season_material() -> ShaderMaterial:
 		return null
 	var m := ShaderMaterial.new()
 	m.shader = load(SEASON_SHADER)
-	m.set_shader_parameter("water_from", BOX_WATER)
-	m.set_shader_parameter("water_to", Color(str(look.get("water", BOX_WATER.to_html(false)))))
+	m.set_shader_parameter("water_from", box_colour())
+	# A land engine's ground stays the ground in every season (#733).
+	var water := box_colour() if box_colour() != BOX_WATER else Color(str(look.get("water", BOX_WATER.to_html(false))))
+	m.set_shader_parameter("water_to", water)
 	m.set_shader_parameter("green_to", Color(str(look.get("green_to", "63c74d"))))
 	m.set_shader_parameter("green_amount", float(look.get("green_amount", 0.0)))
 	m.set_shader_parameter("saturation", float(look.get("saturation", 1.0)))
@@ -1153,6 +1193,8 @@ func _release_pad_touches(report := true) -> void:
 
 func _draw() -> void:
 	var box := box_rect()
+	if land_frame:
+		BoxFrame.draw_land(self, land_frame_rect())
 	var bar := Rect2(Vector2(box.position.x, box.position.y - MIDDLE + 3.0), Vector2(_side, 5.0))
 	var count := maxi(meter.size(), 1)
 	var space := 2.0 if count > 1 else 0.0
@@ -1250,7 +1292,7 @@ func _draw_clock(bar: Rect2) -> void:
 ## section transition (a red pulse, then a yellow flash).
 func _draw_box() -> void:
 	var rect := Rect2(Vector2.ZERO, _view.size)
-	_view.draw_rect(rect, BOX_WATER)
+	_view.draw_rect(rect, box_colour())
 	if mode != null:
 		mode.draw_pad(_view, true)
 	if mode != null:
@@ -1589,7 +1631,8 @@ func _draw_overlay() -> void:
 	if mode == null:
 		return
 	# The tailor's frame round the box (#632), outside the box's look.
-	BoxFrame.draw(_overlay, box_rect(), str(Styles.skin("frame").get("frame", "")))
+	if not land_frame:
+		BoxFrame.draw(_overlay, box_rect(), str(Styles.skin("frame").get("frame", "")))
 	_draw_finger_band()
 	# Hold to play's fingers (#541): a ring where each one plays, in the
 	# helper's purple, so the player sees what the setting does.

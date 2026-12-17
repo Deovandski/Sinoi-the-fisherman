@@ -2755,6 +2755,7 @@ msgstr "%d"
 msgid "%dth"
 msgstr "%d"
 
+#. data/fight_modes.json: side_step.name
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
 msgstr "झुको और बचो"
@@ -4673,6 +4674,7 @@ msgstr "सराय, अलाव या उसका अपना डेरा
 msgid "Inns: where they are"
 msgstr "सराय: कहाँ हैं"
 
+#. data/fight_modes.json: net_haul.name
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "झुंड के अंदर"
@@ -4978,6 +4980,9 @@ msgstr "एक किंवदंती मछली पकड़ें।"
 
 msgid "Land games"
 msgstr "ज़मीन के खेल"
+
+msgid "Land games in a wider frame than the fight box, so they don't look like fishing."
+msgstr "ज़मीन के खेल लड़ाई के बॉक्स से चौड़े फ़्रेम में, ताकि वे मछली पकड़ने जैसे न लगें।"
 
 msgid "Lands any fish but a legend."
 msgstr "कोई भी मछली पकड़ती है, सिवाय पौराणिक मछली के।"
@@ -6931,6 +6936,7 @@ msgstr "साथ चलें"
 msgid "Ride an egua."
 msgstr "एक एगुआ की सवारी करें।"
 
+#. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
 msgstr "लहरों की सवारी"
@@ -7075,6 +7081,7 @@ msgstr "रबर बेल"
 msgid "Run"
 msgstr "चलाएँ"
 
+#. data/fight_modes.json: trail_climb.name
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
 msgstr "भागो!"
@@ -7863,6 +7870,7 @@ msgstr "सिनोई हर यात्रा पर मुफ़्त स�
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "सिनोई बाक़ी रास्ता व्यापारियों के साथ जाता है।"
 
+#. data/fight_modes.json: trail_climb.hint
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
 msgstr "सिनोई एक घुमावदार पगडंडी पर दौड़ता है। ऊपर चढ़ने के लिए कहीं भी दबाए रखें, नीचे आने के लिए छोड़ें: उसे पगडंडी पर रखें।"
@@ -8762,6 +8770,7 @@ msgstr "काला टब"
 msgid "The Blue Wozens"
 msgstr "ब्लू वोज़ेन्स"
 
+#. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "नाव लहर पर सवार है। लहर से नीचे जाते समय गोता लगाने के लिए नीचे वाला खाना दबाए रखें; चोटी से उड़ने के लिए छोड़ दें। तेज़ होने के लिए ऊपर वाला खाना दबाए रखें। उस पार की ढलान पर उतरें।"
@@ -9024,6 +9033,7 @@ msgstr "मोती नीचे की अंगूठी के ऊपर झ
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "डायरी में तुम्हारे ट्रैक किए खोज। खोलने के लिए टैप करो।"
 
+#. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "झुंड नाव के पास से उछलता है। उँगली फेरकर उछलने वालों को जाल में समेटें, और मीटर भरें तो एक बड़ी हाथ लगेगी। काँटेदार को छूने से पहले उँगली उठा लें।"
@@ -9216,6 +9226,7 @@ msgstr "डेल्टाक्रॉस घाट के आसपास ब�
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "घनी धुंध छा जाती है, और नाव रेंगने लगती है।"
 
+#. data/fight_modes.json: side_step.hint
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "चीज़ें सिनोई की ओर आ रही हैं। उनसे बचने के लिए उँगली बाएँ-दाएँ सरकाएँ। जितनी देर बिना टकराए, उतना अच्छा।"
@@ -10018,6 +10029,10 @@ msgstr "वाह’—बड़ी’वाली’!"
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: Who's snoring? …Me? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Who’s’snorin’? …me’?"
 msgstr "कौन’खर्राटे’ले’रहा’? …मैं’?"
+
+#, c-format
+msgid "Wide frame: %s"
+msgstr "चौड़ा फ़्रेम: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "ताल और टैप वाले खेलों में निशाने और लक्ष्य बड़े।"

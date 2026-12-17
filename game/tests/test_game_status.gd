@@ -24,7 +24,7 @@ func _test_states() -> void:
 	_check(GameStatus.state("tap_tempo") == "testing", "a game that isn't listed is Testing")
 	_check(GameStatus.state("no_such_game") == "testing", "an unknown id is Testing")
 	var known := {}
-	for e in FightCatalog.entries():
+	for e in FightCatalog.all_entries():   # the land games' own engines too (#733)
 		known[str(e.id)] = true
 	for e in LandGames.entries():
 		known[str(e.id)] = true

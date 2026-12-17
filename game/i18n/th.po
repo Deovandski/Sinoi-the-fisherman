@@ -2722,6 +2722,7 @@ msgstr "%d"
 msgid "%dth"
 msgstr "%d"
 
+#. data/fight_modes.json: side_step.name
 #. data/land_games.json: duck_and_dodge.name (a land game: Sinoi off the line)
 msgid "Duck and Dodge"
 msgstr "ก้มและหลบ"
@@ -4631,6 +4632,7 @@ msgstr "โรงเตี๊ยม กองไฟ หรือที่พั�
 msgid "Inns: where they are"
 msgstr "โรงเตี๊ยม: อยู่ที่ไหนบ้าง"
 
+#. data/fight_modes.json: net_haul.name
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "บุกฝูงปลา"
@@ -4935,6 +4937,9 @@ msgstr "ตกปลาตำนานขึ้นมา"
 
 msgid "Land games"
 msgstr "เกมบนบก"
+
+msgid "Land games in a wider frame than the fight box, so they don't look like fishing."
+msgstr "เกมบนบกอยู่ในกรอบที่กว้างกว่ากล่องต่อสู้ จะได้ไม่ดูเหมือนการตกปลา"
 
 msgid "Lands any fish but a legend."
 msgstr "ดึงปลาได้ทุกตัว ยกเว้นปลาในตำนาน"
@@ -6884,6 +6889,7 @@ msgstr "ติดรถไปด้วย"
 msgid "Ride an egua."
 msgstr "ขี่เอกัว"
 
+#. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
 msgstr "โต้คลื่น"
@@ -7028,6 +7034,7 @@ msgstr "เถายาง"
 msgid "Run"
 msgstr "เริ่ม"
 
+#. data/fight_modes.json: trail_climb.name
 #. data/land_games.json: run_for_it.name (a land game: Sinoi off the line)
 msgid "Run for It"
 msgstr "วิ่งหนี"
@@ -7809,6 +7816,7 @@ msgstr "ซีนอยขี่ฟรีทุกเที่ยว และ�
 msgid "Sinoi rides the rest of the way with the merchants."
 msgstr "ซีนอยเดินทางที่เหลือไปกับพ่อค้า"
 
+#. data/fight_modes.json: trail_climb.hint
 #. data/land_games.json: run_for_it.hint (how to play it)
 msgid "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail."
 msgstr "ซีนอยวิ่งไปตามทางคดเคี้ยว กดค้างที่ไหนก็ได้เพื่อไต่ขึ้น ปล่อยเพื่อลง: ให้เขาอยู่บนทาง"
@@ -8707,6 +8715,7 @@ msgstr "อ่างอาบน้ำสีดำ"
 msgid "The Blue Wozens"
 msgstr "บลูโวเซน"
 
+#. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "เรือโต้คลื่น กดค้างช่องล่างตอนลงคลื่นเพื่อดำลง ปล่อยเพื่อพุ่งออกจากยอดคลื่น กดค้างช่องบนเพื่อเร่งความเร็ว ลงจอดบนทางลาดลงอีกฝั่ง"
@@ -8969,6 +8978,7 @@ msgstr "ไข่มุกแกว่งอยู่เหนือแหวน
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "ภารกิจที่คุณติดตามในสมุดบันทึก แตะเพื่อเปิด"
 
+#. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "ฝูงกระโดดผ่านข้างเรือ ลากนิ้วผ่านเพื่อตักตัวที่กระโดดลงสวิง แล้วเติมแถบให้เต็มเพื่อได้ตัวใหญ่ ยกนิ้วก่อนแตะตัวที่มีหนาม"
@@ -9160,6 +9170,7 @@ msgstr "มีเยอะแถวท่าเรือข้ามฟากเ
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr "หมอกหนาลอยเข้ามา และเรือแล่นช้าลงจนแทบคลาน"
 
+#. data/fight_modes.json: side_step.hint
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "มีของพุ่งเข้าหาซีนอย เลื่อนนิ้วซ้ายขวาเพื่อหลบ ยิ่งนานโดยไม่ชนยิ่งดี"
@@ -9960,6 +9971,10 @@ msgstr "โอ้’โห’—ตัว’เบ้อ’เริ่ม’!"
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: Who's snoring? …Me? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Who’s’snorin’? …me’?"
 msgstr "ใคร’กรน’? …ข้า’เหรอ’?"
+
+#, c-format
+msgid "Wide frame: %s"
+msgstr "กรอบกว้าง: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "ช่วงจังหวะและเป้าหมายกว้างขึ้นในเกมจังหวะและเกมแตะ"

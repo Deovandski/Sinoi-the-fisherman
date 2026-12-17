@@ -120,14 +120,14 @@ static func widen(id: String, key: String) -> float:
 	if not generous:
 		return 1.0
 	var g: Dictionary = data().get("generous", {})
-	var keys: Array = (g.get("keys", {}) as Dictionary).get(id, [])
+	var keys: Array = (g.get("keys", {}) as Dictionary).get(FightCatalog.base(id), [])   # a land copy follows its original (#733)
 	return float(g.get("by", 1.3)) if keys.has(key) else 1.0
 
 
 ## Whether game `id` moves its control strip for a left hand.
 static func mirrors(id: String) -> bool:
 	ensure()
-	return left_handed and (data().get("left_handed", []) as Array).has(id)
+	return left_handed and (data().get("left_handed", []) as Array).has(FightCatalog.base(id))
 
 
 ## The words shown for sound `name` with Sound cues on screen, or "".

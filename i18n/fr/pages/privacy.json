@@ -27,10 +27,6 @@
   "en": "This website",
   "t": "Ce site"
  },
- "3d3a7e19acfe": {
-  "en": "<strong>Show performance</strong> (Home › Debug): if you turn it on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
-  "t": "<strong>Afficher les performances</strong> (Accueil › Débogage) : si tu l'actives, le jeu garde ce choix dans un petit fichier sur ton appareil. Le graphique mesure seulement combien de temps prend chaque image pendant que tu joues ; rien n'est gardé ni envoyé."
- },
  "3e2e74ff9e81": {
   "en": "<strong>Looks from the tailor shop:</strong> the looks you buy, and the ones you use, are kept in your save and also in a small file on your device, so a new game keeps them. Nothing is sent.",
   "t": "<strong>Les styles de la boutique du tailleur :</strong> les styles que tu achètes, et ceux que tu utilises, sont gardés dans ta sauvegarde et aussi dans un petit fichier sur ton appareil, pour qu’une nouvelle partie les garde. Rien n’est envoyé."
@@ -62,6 +58,10 @@
  "7eb60d1025d6": {
   "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
   "t": "Ouvre une <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue sur GitHub</a>."
+ },
+ "897cff131511": {
+  "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
+  "t": "<strong>Afficher les performances</strong> et <strong>Cadre large</strong> (Accueil › Débogage) : si tu en actives un, le jeu garde ce choix dans un petit fichier sur ton appareil. Le graphique mesure seulement combien de temps prend chaque image pendant que tu joues ; rien n'est gardé ni envoyé."
  },
  "94682fc3ccb2": {
   "en": "<strong>Your device's battery:</strong> the world map shows your phone's or computer's battery level in its top bar, where the device or browser shares it (Android, Chrome and Edge, Linux and the Steam Deck). The game only reads it to draw it; nothing is kept or sent.",

@@ -180,6 +180,31 @@ All four existed before as the Cast button's placeholder catches. Their sections
 
 The "based on" pairs for Karkoi and Bagnazu are Claude's reading of the existing names under the two-language rule; Magatum's is the example in CLAUDE.md. Sanbi's fight is a placeholder until the lore is checked. On 2026-12-02 Hookset, Hold Hop and Lost Ref were cut ([chapter 04](04-fight-box-modes.md)): Magatum's first section became Wake Trail ("follow its wake"), and Sanbi's (Hookset with decoys, Hold Hop, Lost Ref) became Wake Trail, Beat Notes and Twin Drift. Claude's pick: a chase, a rhythm and a two-finger finish, harder each time *(inferred)*. Sanbi's decoys have no mode to live in for now. Later that day Shake became a **breather** (Deovandski: it acts as relief when reeling in harder fish with several sections), so Sanbi got an easy Shake section (3–5) before its two-finger finish.
 
+## Seven fish games moved to land ([#733](https://github.com/Deovandski/Sinoi-the-fisherman/issues/733))
+
+Deovandski approved the rule on 2026-12-13: a game belongs on the line when the player feels a live fish (a pull to resist, a bite to time, a direction to read), and on land when the challenge is Sinoi's body, his Egua, a tool of his trade or other people. Crab Thieves, Current Crossing, Tap Tempo, River Run, Beat Notes, Reef Slide and Spinning Snag failed it, so they're `land_only` in `fight_modes.json` and no fish plays them. The tables above still show the fights as they were written; each moved section became a fish game already in the box, picked by the fish's lore line *(Claude's picks, until the new fishing game tickets land)*. Every fish keeps the same number of sections, at the same difficulties.
+
+| Fish (and its Hash) | Was | Now | Why |
+| --- | --- | --- | --- |
+| Magatum | Tap Tempo | Scale Colours | it runs where Fostwater's harbor glows |
+| Fihi | Tap Tempo | Harpoon Swing | the big ones eat people |
+| Hash Karkoi | Tap Tempo | Reel Spin | the Karkoi's own fight is a steady haul |
+| Sanbi | Beat Notes | Reel Spin | it takes a strong fisher to land two a day |
+| Rusiara | Beat Notes | Shadow Taps | a singer over Sweetlake at dusk, never seen |
+| Salauo | Beat Notes | Shake | too hot to hold |
+| Galokamp | Reef Slide | Twin Drift | two of them fight in a bowl |
+| Medgarupa | Reef Slide | Coral Spiral | it sits in its reef cave |
+| Kasabodi | Crab Thieves | Scale Colours | a thief of shiny things |
+| Lyngame | Crab Thieves | Deep Drop | light a fire on it and it dives |
+| Piraspa | River Run | Shadow Taps | the whole school knows |
+| Piratu | River Run | Leap Run | it comes up for air every twenty minutes |
+| Hash Trutawa | River Run | Cast Length | it leaps out to snatch insects |
+| Topiela | Current Crossing | Wake Trail | it crawls out on its fin-legs |
+| Tarukapa | Current Crossing | Line Guard | it drags drinking Eguas under at the fords |
+| Nutaranha | Spinning Snag | Weed Cut | it spins sticky webs in the Deep |
+
+Junk on the line fought on Tap Tempo or Beat Notes now fights on Line Guard or Weed Cut (`junk.json` `fight.modes`), and the Every Trick achievement counts only the games still on the line.
+
 ## The fish test screen
 
 ![The fish test in the web build (2026-11-22, still with two boxes): the title screen's new Fish test button, the fish drop-down, Bagnazu's intro card (two sections), and Bagnazu's first section (Reel Spin) with the two-segment meter between the boxes.](img/2026-11-22-fish-test.png)

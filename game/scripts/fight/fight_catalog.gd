@@ -63,6 +63,33 @@ static func gap(id: String) -> float:
 
 ## The kind of touch mode `id` is (issue #333, white paper chapter 14):
 ## "follow", "slide", "tap", "timing", "swipe" or "shake" ("" if unknown).
+## The fish game a land copy was made from (its "copy_of", #733), else `id`
+## itself: settings kept per game (pad_play.json, access.json,
+## hold_to_play.json) follow the original, so a copy plays the same.
+static func base(id: String) -> String:
+	var of := str(entry(id).get("copy_of", ""))
+	return of if of != "" else id
+
+
+## Whether `id` is a land game's own engine (#602, #733): no fish plays it.
+static func land_only(id: String) -> bool:
+	return bool(entry(id).get("land_only", false))
+
+
+## The box's colour behind a land engine (its "ground", #733), or clear for
+## a fish game (the box's water).
+static func ground(id: String) -> Color:
+	var g := str(entry(id).get("ground", ""))
+	return Color(g) if g != "" else Color(0, 0, 0, 0)
+
+
+## The pale screen colour a land engine's ground gives an LCD look
+## ("ground_lcd", #733), or clear.
+static func ground_lcd(id: String) -> Color:
+	var g := str(entry(id).get("ground_lcd", ""))
+	return Color(g) if g != "" else Color(0, 0, 0, 0)
+
+
 static func kind(id: String) -> String:
 	return str(entry(id).get("kind", ""))
 

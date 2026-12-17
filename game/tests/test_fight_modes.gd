@@ -46,8 +46,11 @@ func _test_catalog() -> void:
 				pairs += 1
 				_check(v.size() == 2 and typeof(v[0]) in [TYPE_INT, TYPE_FLOAT] and typeof(v[1]) in [TYPE_INT, TYPE_FLOAT], "%s %s is an [easy, hard] pair of numbers" % [e.id, key])
 		_check(pairs >= 3, "%s has at least 3 values that change with difficulty" % e.id)
-	for id in ["slide_guide", "wake_trail", "shake_rub", "tap_tempo", "reel_spin", "beat_notes", "twin_drift"]:
+	for id in ["slide_guide", "wake_trail", "shake_rub", "reel_spin", "twin_drift"]:
 		_check(ids.has(id), "catalog has %s" % id)
+	# Tap Tempo and Beat Notes moved to land (#733): still built, no longer fish games.
+	for id in ["tap_tempo", "beat_notes"]:
+		_check(not ids.has(id) and FightCatalog.land_only(id) and FightCatalog.create(id, 120.0) != null, "%s is a land game's engine now" % id)
 	for id in ["hold_hop", "flick_hookset", "lost_ref"]:
 		_check(not ids.has(id), "%s was removed (2026-12-02)" % id)
 	# The box: 40 px gap and 80% speed; Reel Spin and Beat Notes play with no gap.
