@@ -1411,6 +1411,11 @@ msgstr "Locanda Ramen Bollente"
 msgid "Bone Meal Inn"
 msgstr "Locanda Farina d'Ossa"
 
+#. data/fight_modes.json: bone_sack.name
+#. data/land_games.json: bone_sack_game.name (a land game: Sinoi off the line)
+msgid "Bone Sack"
+msgstr "Sacco di ossa"
+
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
 msgid "Bone Wood"
@@ -2684,6 +2689,11 @@ msgstr "Trascina qui un pesce per buttarlo via"
 
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
 msgstr "Trascina qui un pesce o un pezzo di attrezzatura per saperne di più. L'attrezzatura viene confrontata con quella di Sinoi."
+
+#. data/fight_modes.json: bone_sack.hint
+#. data/land_games.json: bone_sack_game.hint (how to play it)
+msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
+msgstr "Trascina dalla sua mano nella direzione del lancio, più lontano per più forza, e lascia. Fai entrare le ossa nei sacchi che dondolano. Ogni errore è un sorso, e i sorsi fanno ondeggiare la mira."
 
 msgid "Drag it into the backpack"
 msgstr "Trascinalo nello zaino"
@@ -4008,6 +4018,9 @@ msgstr "*grugnito*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "Guardie a pesca"
+
+msgid "Gulp!"
+msgstr "Sorso!"
 
 #. data/restaurants.json: gyut_wrap.about (what the dish is)
 msgid "Gyut berries and black honey in a wrap the size of a fist."

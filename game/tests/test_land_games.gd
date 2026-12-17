@@ -57,6 +57,7 @@ func _init() -> void:
 	_night_watch()
 	_wood_hammering()
 	_tavern()
+	_bone_sack()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -400,6 +401,36 @@ func _tavern() -> void:
 	_check(paid == Tavern.prize("wood_hammering") and int(save.pearls) == 10 + paid, "won: the prize")
 	save.play.day = 6
 	_check(not Tavern.played(save, "wood_hammering"), "the next night he may play again")
+
+
+## Bone Sack (#743): bones into swinging sacks, in the tavern; every miss a
+## gulp that sways the aim a little more, and none with Generous timing.
+func _bone_sack() -> void:
+	_check(FightCatalog.land_only("bone_sack") and LandGames.entry("bone_sack_game").engine == "bone_sack", "Bone Sack is a land game on its own engine")
+	_check(Tavern.games().any(func(g): return str(g.game) == "bone_sack_game"), "it's played in the tavern")
+	var mode := FightCatalog.create("bone_sack", 120.0, {"seed": 6}, 0.3)
+	_check(mode.sacks.size() == 3, "three sacks")
+	# A bone falling into a sack's mouth.
+	var m: Vector2 = mode.sack_at(mode.sacks[0])
+	mode.bones = [{"at": m + Vector2(0, -2), "v": Vector2(0, 60), "done": false}]
+	_check(mode.step(0.05, {}) > 0.0, "a bone in a sack fills the meter")
+	# A bone off the box: a miss, a gulp.
+	mode.bones = [{"at": Vector2(2, 119), "v": Vector2(0, 200), "done": false}]
+	var got := mode.step(0.05, {})
+	_check(got < 0.0 and mode.misses == 1, "a miss drains it and counts a gulp")
+	mode.misses = 5
+	mode.time = 0.7
+	var was := AccessSettings.generous
+	AccessSettings.generous = false
+	_check(absf(mode.sway()) > 0.0, "gulps sway the aim")
+	AccessSettings.generous = true
+	_check(mode.sway() == 0.0, "never with Generous timing on")
+	AccessSettings.generous = was
+	_check(mode.pad_direct() and mode.pad_spot(Vector2.UP, 0.0).y < mode.hand().y, "the stick aims the throw")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "bone_sack_game", "land": true}, 3, 8, 700 + i).caught)
+	_check(won >= 7, "a good player sinks enough bones most nights (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

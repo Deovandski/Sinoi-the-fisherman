@@ -1411,6 +1411,11 @@ msgstr "Pousada Lámen Fervendo"
 msgid "Bone Meal Inn"
 msgstr "Pousada Farinha de Osso"
 
+#. data/fight_modes.json: bone_sack.name
+#. data/land_games.json: bone_sack_game.name (a land game: Sinoi off the line)
+msgid "Bone Sack"
+msgstr "Saco de ossos"
+
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
 msgid "Bone Wood"
@@ -2684,6 +2689,11 @@ msgstr "Arraste um peixe para cá para jogá-lo fora"
 
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
 msgstr "Arraste aqui um peixe ou um equipamento para saber mais. O equipamento é comparado com o de Sinoi."
+
+#. data/fight_modes.json: bone_sack.hint
+#. data/land_games.json: bone_sack_game.hint (how to play it)
+msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
+msgstr "Arraste da mão dele na direção do arremesso, mais longe para mais forte, e solte. Acerte ossos nos sacos que balançam. Cada erro é um gole, e os goles fazem a mira balançar."
 
 msgid "Drag it into the backpack"
 msgstr "Arraste para a mochila"
@@ -4008,6 +4018,9 @@ msgstr "*grunhido*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "Guardas pescando"
+
+msgid "Gulp!"
+msgstr "Gole!"
 
 #. data/restaurants.json: gyut_wrap.about (what the dish is)
 msgid "Gyut berries and black honey in a wrap the size of a fist."

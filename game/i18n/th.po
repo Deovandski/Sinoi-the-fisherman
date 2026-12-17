@@ -1406,6 +1406,11 @@ msgstr "โรงเตี๊ยมราเมงเดือด"
 msgid "Bone Meal Inn"
 msgstr "โรงเตี๊ยมผงกระดูก"
 
+#. data/fight_modes.json: bone_sack.name
+#. data/land_games.json: bone_sack_game.name (a land game: Sinoi off the line)
+msgid "Bone Sack"
+msgstr "ถุงกระดูก"
+
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
 msgid "Bone Wood"
@@ -2651,6 +2656,11 @@ msgstr "ลากปลามาที่นี่เพื่อทิ้ง"
 
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
 msgstr "ลากปลาหรืออุปกรณ์มาที่นี่เพื่อดูคำอธิบาย อุปกรณ์จะถูกเทียบกับของที่ซีนอยพกอยู่"
+
+#. data/fight_modes.json: bone_sack.hint
+#. data/land_games.json: bone_sack_game.hint (how to play it)
+msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
+msgstr "ลากจากมือเขาไปทางที่จะโยน ลากไกลยิ่งแรง แล้วปล่อย โยนกระดูกให้ลงถุงที่แกว่งไปมา พลาดแต่ละครั้งต้องดื่มอึกใหญ่ และยิ่งดื่มการเล็งก็ยิ่งโคลงเคลง"
 
 msgid "Drag it into the backpack"
 msgstr "ลากเข้าเป้"
@@ -3971,6 +3981,9 @@ msgstr "*ครืด*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "ยามไปตกปลา"
+
+msgid "Gulp!"
+msgstr "อึก!"
 
 #. data/restaurants.json: gyut_wrap.about (what the dish is)
 msgid "Gyut berries and black honey in a wrap the size of a fist."

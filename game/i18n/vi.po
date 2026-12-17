@@ -1406,6 +1406,11 @@ msgstr "Quán trọ Mì Ramen Sôi"
 msgid "Bone Meal Inn"
 msgstr "Quán trọ Bột Xương"
 
+#. data/fight_modes.json: bone_sack.name
+#. data/land_games.json: bone_sack_game.name (a land game: Sinoi off the line)
+msgid "Bone Sack"
+msgstr "Bao Xương"
+
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
 msgid "Bone Wood"
@@ -2651,6 +2656,11 @@ msgstr "Kéo cá vào đây để vứt đi"
 
 msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
 msgstr "Kéo một con cá hoặc món đồ nghề vào đây để tìm hiểu. Đồ nghề được so với đồ Sinoi đang mang."
+
+#. data/fight_modes.json: bone_sack.hint
+#. data/land_games.json: bone_sack_game.hint (how to play it)
+msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
+msgstr "Kéo từ tay ông theo hướng ném, kéo xa hơn thì ném mạnh hơn, rồi thả. Ném xương vào những cái bao đang đung đưa. Mỗi lần trượt là một ngụm, và những ngụm làm tay ngắm lảo đảo."
 
 msgid "Drag it into the backpack"
 msgstr "Kéo vào ba lô"
@@ -3971,6 +3981,9 @@ msgstr "*ừ hự*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "Lính canh đi câu"
+
+msgid "Gulp!"
+msgstr "Ực!"
 
 #. data/restaurants.json: gyut_wrap.about (what the dish is)
 msgid "Gyut berries and black honey in a wrap the size of a fist."
