@@ -47,6 +47,10 @@ msgstr "Một con %s đã biến mất khỏi ba lô của anh ấy."
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
 msgstr "Một khoản vay nặng lãi 500 bi Pearl ở Sanbi đến hạn sau ba ngày."
 
+#. data/junk.json: junk_salt.lore (a line about it)
+msgid "A bag of salt from Sanbi's salt works, for salting fish and roe."
+msgstr "Một túi muối từ ruộng muối Sanbi, để ướp cá và trứng cá."
+
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
 msgstr "Một đàn Bagarisa"
@@ -140,6 +144,9 @@ msgstr "Một chiếc vòng đá lấy từ đáy biển, đeo vào cổ ngườ
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "Bìa sơn xanh biển, viền vàng."
+
+msgid "A cup for the craving: steady hands for the rest of the day."
+msgstr "Một chén cho cơn thèm: tay vững suốt phần còn lại của ngày."
 
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "Chấm một chút dưới mắt: ban đêm cá cắn câu sớm hơn một chút trong chuyến này."
@@ -238,6 +245,10 @@ msgstr "Một chiếc nhẫn vàng ai đó đánh rơi xuống nước."
 #. data/achievements.json: a_good_tent.name
 msgid "A Good Tent"
 msgstr "Một chiếc lều tốt"
+
+#. data/junk.json: junk_bitter_gosutam.lore (a line about it)
+msgid "A Gosutam pressed too hard when it was opened: everything inside has turned bitter."
+msgstr "Một quả Gosutam bị bóp quá mạnh khi mở: mọi thứ bên trong đã đắng."
 
 msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
 msgstr "Biểu đồ khung hình ở góc trên bên phải mọi màn hình: xanh là mượt, đỏ là giật."
@@ -558,6 +569,14 @@ msgstr "Lời đồn: \"Hang của Blue Wozens ở gần Fiera's Hut.\""
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
 msgstr "Lời đồn: \"The Stinger đã hạ một con Sand Worm bằng tay không.\""
 
+#. data/crafting.json: salted_sabala.what (what it does)
+msgid "A Sabala salted for the road, the travel food of every Sanbi sailor. A snack: eaten, an energy bar back."
+msgstr "Một con Sabala ướp muối cho chuyến đi, món ăn đường dài của mọi thủy thủ Sanbi. Đồ ăn vặt: ăn vào, hồi một thanh năng lượng."
+
+#. data/junk.json: junk_salted_sabala.lore (a line about it)
+msgid "A salted Sabala: the travel food of every Sanbi sailor."
+msgstr "Sabala ướp muối: món ăn đường dài của mọi thủy thủ Sanbi."
+
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
 msgstr "Một con Sanbi còi cọc và mất ánh bạc. Nó ăn mọi thứ thành phố đổ xuống nước, và có vị y như vậy: thức ăn cho người nghèo."
@@ -650,6 +669,14 @@ msgstr "Chạm khi cá rỉa không có tác dụng gì."
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "Chạm khi cá rỉa làm cá sợ: cá cắn muộn hơn %s giây."
+
+#. data/crafting.json: tarukapa_charm.what (what it does)
+msgid "A Tarukapa head plate tied to braided rope, a charm against drowning. The next Ride the Swell he loses on the road, it gets him through anyway."
+msgstr "Tấm sọ Tarukapa buộc vào dây bện, bùa chống chết đuối. Lần tới cậu thua Cưỡi sóng lừng trên đường, nó vẫn đưa cậu qua."
+
+#. data/junk.json: junk_tarukapa_charm.lore (a line about it)
+msgid "A Tarukapa head plate tied to braided rope: a charm against drowning, Freeish folk say."
+msgstr "Tấm sọ Tarukapa buộc vào dây bện: bùa chống chết đuối, dân Freeish bảo vậy."
 
 #. data/restaurants.json: basi_pulp.about (what the dish is)
 msgid "A thick, filling paste, earthy and slightly bitter."
@@ -1248,6 +1275,10 @@ msgstr "Miếng còn lại"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "Hôm nay cắn câu nhiều hơn ở đây, nhờ thời tiết và mùa."
+
+#. data/junk.json: junk_bitter_gosutam.name (junk or treasure from the World Lore)
+msgid "Bitter Gosutam"
+msgstr "Gosutam đắng"
 
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
@@ -1891,6 +1922,10 @@ msgstr "Vỏ Cocona"
 msgid "Cocona shell"
 msgstr "Vỏ Cocona"
 
+#. data/junk.json: junk_cocona_water.name (junk or treasure from the World Lore)
+msgid "Cocona Water"
+msgstr "Nước Cocona"
+
 #. data/restaurants.json: cocona_stew.about (what the dish is)
 msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
 msgstr "Cocona, củ và thịt nướng lửa: món hầm của Tolerideme."
@@ -1992,6 +2027,14 @@ msgstr "Kiểm tra sức chịu của CPU"
 #. data/fight_modes.json: crab_thieves.name
 msgid "Crab Thieves"
 msgstr "Cua trộm"
+
+#. data/crafting.json: crack_a_cocona.name (a recipe: something Sinoi makes out of junk)
+msgid "Crack a Cocona"
+msgstr "Bổ một quả Cocona"
+
+#. data/crafting.json: crack_the_cocona.name (a craft game: how Sinoi makes something)
+msgid "Crack the Cocona"
+msgstr "Bổ quả Cocona"
 
 msgid "*crack*"
 msgstr "*rắc*"
@@ -2567,6 +2610,10 @@ msgstr "Kéo thứ gì đó vào đây để tìm hiểu"
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "Kéo cá vào ba lô, hoặc thả nó đi."
+
+#. data/crafting.json: steep_the_tea.hint (how to play it)
+msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
+msgstr "Kéo thìa để đẩy lá và cành ra khỏi chén. Cái nặng cần đẩy mạnh hơn."
 
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
@@ -3570,6 +3617,19 @@ msgstr "Lưỡi câu mạ vàng"
 msgid "Girdol Flowers"
 msgstr "Hoa Girdol"
 
+#. data/crafting.json: girdol_tea.what (what it does)
+msgid "Girdol flowers steeped by a fire or at an inn. On a trip, when the Steen craving shakes his hands, he drinks it: steady hands for the rest of the day. Steeped too long (Normal), it's too strong and costs an energy bar."
+msgstr "Hoa Girdol ngâm bên đống lửa hoặc ở nhà trọ. Trong chuyến, khi cơn thèm Steen làm tay cậu run, cậu uống nó: tay vững suốt phần còn lại của ngày. Ngâm quá lâu (Thường) thì quá đặc và mất một thanh năng lượng."
+
+#. data/junk.json: junk_girdol_tea.lore (a line about it)
+msgid "Girdol flowers steeped into a lemony tea that settles the stomach and the nerves. Too much makes you sick."
+msgstr "Hoa Girdol ngâm thành trà vị chanh, làm dịu dạ dày và thần kinh. Uống nhiều quá thì mệt."
+
+#. data/junk.json: junk_girdol_tea.name (junk or treasure from the World Lore)
+#. data/crafting.json: girdol_tea.name (a recipe: something Sinoi makes out of junk)
+msgid "Girdol Tea"
+msgstr "Trà Girdol"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3674,6 +3734,9 @@ msgstr "Kết thúc có hậu"
 msgid "Good Mood Inn"
 msgstr "Good Mood Inn"
 
+msgid "Goods"
+msgstr "Hàng hóa"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
 msgstr "Ngày’tốt’cho’tụi’nó’"
@@ -3693,6 +3756,10 @@ msgstr "Lần’này’trúng’đậm’"
 #. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
 msgid "Gosutam"
 msgstr "Gosutam"
+
+#. data/junk.json: junk_gosutam_flesh.name (junk or treasure from the World Lore)
+msgid "Gosutam Flesh"
+msgstr "Thịt Gosutam"
 
 #, c-format
 msgid "Got %s."
@@ -3739,6 +3806,14 @@ msgstr "Hạt Greenbread"
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
 msgstr "Lõi Greenbread"
+
+#. data/junk.json: junk_roasted_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds roasted by a fire. They taste like chocolate."
+msgstr "Hạt Greenbread rang bên lửa. Có vị như sô-cô-la."
+
+#. data/crafting.json: roasted_greenbread_beans.what (what it does)
+msgid "Greenbread seeds roasted by a road fire. They taste like chocolate. A snack: eaten, an energy bar back."
+msgstr "Hạt Greenbread rang bên đống lửa ven đường. Có vị như sô-cô-la. Đồ ăn vặt: ăn vào, hồi một thanh năng lượng."
 
 #. data/junk.json: junk_greenbread_beans.lore (a line about it)
 msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
@@ -4353,6 +4428,10 @@ msgstr "Giữ để chơi: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "Giữ để chơi: cứ giữ một ngón tay"
 
+#. data/crafting.json: open_the_gosutam.hint (how to play it)
+msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
+msgstr "Giữ để ấn vỏ, thả ra để mở. Dừng trong vòng gợn: ấn mạnh quá là nó đắng."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Chứa 4 Sanbi bên cạnh cần câu."
@@ -4499,6 +4578,10 @@ msgstr "Áo trắng, thêu hoa văn nhiều màu."
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "Trong ba lô, để tặng bé ở nhà tại Sanbi."
+
+#, c-format
+msgid "In your backpack: %d"
+msgstr "Trong ba lô: %d"
 
 #, c-format
 msgid "In your backpack: %s."
@@ -6060,6 +6143,12 @@ msgstr "Chỉ cần nặng Sapphire mới giữ nổi cá huyền thoại."
 msgid "only at %s"
 msgstr "chỉ ở %s"
 
+msgid "Only by a fire on the road, or in a town."
+msgstr "Chỉ bên đống lửa trên đường, hoặc trong thị trấn."
+
+msgid "Only by a fire on the road."
+msgstr "Chỉ bên đống lửa trên đường."
+
 msgid "Only fish can be thrown away"
 msgstr "Chỉ vứt được cá"
 
@@ -6073,13 +6162,29 @@ msgstr "Lên đĩa!"
 msgid "Open"
 msgstr "Mở"
 
+#. data/crafting.json: open_a_gosutam.name (a recipe: something Sinoi makes out of junk)
+msgid "Open a Gosutam"
+msgstr "Mở một quả Gosutam"
+
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "Biển khơi, đảo"
 
+#. data/crafting.json: open_the_gosutam.name (a craft game: how Sinoi makes something)
+msgid "Open the Gosutam"
+msgstr "Mở quả Gosutam"
+
 #. data/achievements.json: open_water.name
 msgid "Open Water"
 msgstr "Biển khơi"
+
+#. data/crafting.json: open_a_gosutam.what (what it does)
+msgid "Opened with care, the sweet flesh is a snack. Press too hard (Normal) and it turns bitter."
+msgstr "Mở cẩn thận thì phần thịt ngọt là đồ ăn vặt. Ấn mạnh quá (Thường) thì nó đắng."
+
+#. data/crafting.json: crack_a_cocona.what (what it does)
+msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
+msgstr "Bổ một quả Cocona như mở hộp quà ngẫu nhiên: nước của nó, một cái vỏ đáng giữ, hoặc thỉnh thoảng một viên ngọc trai."
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -6469,6 +6574,10 @@ msgstr "Nhấn ghim để theo dõi một nhiệm vụ, nhấn lần nữa để
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
 msgstr "Nhấn, kéo ngược lại rồi thả: mồi bay về phía bên kia. Thước đo cho biết bạn kéo mạnh cỡ nào, mỗi vòng trên mặt nước một vạch. Để ý mũi tên gió."
 
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "Ấn, kéo lùi rồi thả: hòn đá bay về phía ngược lại. Trúng vòng để bổ vỏ. Để ý gió."
+
 msgid "Previous"
 msgstr "Trước"
 
@@ -6818,6 +6927,15 @@ msgstr "Sự kiện dọc đường"
 msgid "Road Runner"
 msgstr "Kẻ chạy đường"
 
+#. data/crafting.json: roast_the_beans.name (a craft game: how Sinoi makes something)
+msgid "Roast the Beans"
+msgstr "Rang hạt"
+
+#. data/junk.json: junk_roasted_greenbread_beans.name (junk or treasure from the World Lore)
+#. data/crafting.json: roasted_greenbread_beans.name (a recipe: something Sinoi makes out of junk)
+msgid "Roasted Greenbread Beans"
+msgstr "Hạt Greenbread rang"
+
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
 msgstr "Sanbi đá"
@@ -7106,6 +7224,20 @@ msgstr "Thủy thủ nuôi một con Ambiru sống trong thùng trên boong. Khi
 msgid "Salauo"
 msgstr "Salauo"
 
+#. data/crafting.json: salt_it.name (a craft game: how Sinoi makes something)
+msgid "Salt It"
+msgstr "Ướp muối"
+
+#. data/junk.json: junk_salted_sabala.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_sabala.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Sabala"
+msgstr "Sabala ướp muối"
+
+#. data/junk.json: junk_salted_tainhamu_roe.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_tainhamu_roe.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Tainhamu Roe"
+msgstr "Trứng Tainhamu ướp muối"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "Mặn’trong’miệng’"
@@ -7177,6 +7309,10 @@ msgstr "Vương quốc Sanbi"
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
 msgstr "Búp bê vải Sanbi"
+
+#. data/junk.json: junk_salt.name (junk or treasure from the World Lore)
+msgid "Sanbi Salt"
+msgstr "Muối Sanbi"
 
 #. data/junk.json: junk_sanbi_scales.name (junk or treasure from the World Lore)
 msgid "Sanbi Scales"
@@ -8030,6 +8166,9 @@ msgstr "NẰM’YÊ’ĐÓ’!"
 msgid "Steady"
 msgstr "Đều tay"
 
+msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
+msgstr "Tay vững suốt phần còn lại của ngày, nhưng trà quá đặc: mất một thanh năng lượng."
+
 msgid "Steam Deck"
 msgstr "Steam Deck"
 
@@ -8060,6 +8199,10 @@ msgstr "STEEN’! MỘT’VIÊ’BI’STEEN’!"
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: Steen… do they have Steen there? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Steen’…dey’go’Steen’dere’?"
 msgstr "Steen’…bên’đó’có’Steen’không’?"
+
+#. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
+msgid "Steep the Tea"
+msgstr "Pha trà"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8296,6 +8439,14 @@ msgstr "Tainhamu"
 msgid "Tainhamu Roe"
 msgstr "Trứng Tainhamu"
 
+#. data/crafting.json: salted_tainhamu_roe.what (what it does)
+msgid "Tainhamu roe dried and salted: 'Sanbi gold', worth the most in Sanbi."
+msgstr "Trứng Tainhamu phơi khô và ướp muối: 'vàng Sanbi', đắt nhất ở Sanbi."
+
+#. data/junk.json: junk_salted_tainhamu_roe.lore (a line about it)
+msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
+msgstr "Trứng Tainhamu, phơi khô và ướp muối: 'vàng Sanbi'."
+
 msgid "Take away"
 msgstr "Mang đi"
 
@@ -8348,6 +8499,10 @@ msgstr "Chạm khi vòng gặp tay quay của xiên, mỗi nhịp. Giữ nhịp 
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "Chạm từng vòng tròn khi vòng ngoài khép lại, theo thứ tự số. Vòng kéo: giữ và đi theo quả bóng."
+
+#. data/crafting.json: salt_it.hint (how to play it)
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
+msgstr "Chạm từng vòng tròn khi vòng của nó khép lại, theo thứ tự số. Vòng kéo: giữ và theo muối."
 
 msgid "Tap it to rub its belly."
 msgstr "Chạm vào nó để gãi bụng."
@@ -8406,6 +8561,11 @@ msgstr "Chạm theo nhịp"
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
 msgstr "Tarukapa"
+
+#. data/junk.json: junk_tarukapa_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: tarukapa_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Tarukapa Charm"
+msgstr "Bùa Tarukapa"
 
 #. data/junk.json: junk_tarukapa_dish.name (junk or treasure from the World Lore)
 msgid "Tarukapa Dish"
@@ -8707,6 +8867,10 @@ msgstr "Huyền thoại của các huyền thoại. Giao ước của nó với 
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "Dây tự nổi lên. Kéo lưới để đẩy gỗ trôi và băng ra xa phao. Chúng đến nhanh có chậm có, từ mọi hướng, và những khối sẫm màu nặng phải đẩy mạnh hơn."
 
+#. data/junk.json: junk_cocona_water.lore (a line about it)
+msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
+msgstr "Chút nước trong quả Cocona, phần thịt chiếm hết phần còn lại. Màu của nó cho biết công dụng."
+
 msgid "The loan is due when it was."
 msgstr "Khoản vay vẫn đến hạn như cũ."
 
@@ -8829,6 +8993,9 @@ msgstr "The Sunken Egua Hotel"
 msgid "The taking at night, then game over"
 msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 
+msgid "The Tarukapa Charm held: Sinoi made it!"
+msgstr "Bùa Tarukapa đã giữ được: Sinoi qua rồi!"
+
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Time Keeper chỉ giờ theo nửa timehunk. Nó chạy khi bạn câu và chờ cá cắn: từ Monnalow là ban đêm, với cá khó hơn, như cá Hash, bán được nhiều hơn. Chạm vào đồng hồ để xem thêm."
 
@@ -8879,6 +9046,10 @@ msgstr[0] "Lễ hội White Roundie bắt đầu sau %d ngày."
 #, c-format
 msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
 msgstr "White Roundie đang từ Whiteland lên, và %s mở lễ hội đón chúng."
+
+#. data/junk.json: junk_gosutam_flesh.lore (a line about it)
+msgid "The whitish flesh around a Gosutam's seeds, opened with care: sweet, like vanilla."
+msgstr "Phần thịt trắng quanh hạt Gosutam, mở cẩn thận: ngọt như vani."
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Cả dàn nhân vật cúi chào bạn. Bạn đã làm tốt hơn Sinoi trong bộ truyện #HusbandOutWorld rất nhiều."
@@ -8961,6 +9132,9 @@ msgstr "Sương mù dày kéo đến, và con thuyền chạy chậm như rùa."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Có thứ lao về phía Sinoi. Trượt ngón tay qua trái phải để tránh. Càng lâu không va chạm càng tốt."
+
+msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
+msgstr "Đồ mang theo cho bàn chế tác, như muối Sanbi để ướp cá và trứng cá."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -9317,6 +9491,10 @@ msgstr "Xoay"
 
 msgid "Turn back"
 msgstr "Quay lại"
+
+#. data/crafting.json: roast_the_beans.hint (how to play it)
+msgid "Turn the beans in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "Trở hạt theo nhịp: gõ trống khi mỗi nốt tới vòng tròn, nốt lam ở giữa, nốt đen ở viền."
 
 msgid "Turn the coral!"
 msgstr "Xoay san hô!"

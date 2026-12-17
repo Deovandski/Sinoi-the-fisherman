@@ -34,11 +34,25 @@ static func dishes() -> Array:
 
 
 static func dish(id: String) -> Dictionary:
+	if is_made_snack(id):   # a made snack (issue #753): eaten like a dish
+		var e := Junk.entry(id)
+		return {"id": id, "name": str(e.name), "energy": int(e.get("bars", 1)), "uses": 1}
 	id = id.trim_prefix(PREFIX)
 	for d in dishes():
 		if str(d.id) == id:
 			return d
 	return {}
+
+
+## A snack he made at the craft bench (issue #753: Salted Sabala, Roasted
+## Greenbread Beans, Cocona Water, Gosutam Flesh): a junk item whose "use" is "food".
+static func is_made_snack(item: String) -> bool:
+	return item.begins_with(Junk.PREFIX) and str(Junk.entry(item).get("use", "")) == "food"
+
+
+## Anything he can eat from the backpack: a take-away dish or a made snack.
+static func is_snack(item: String) -> bool:
+	return item.begins_with(PREFIX) or is_made_snack(item)
 
 
 ## False for a village or a fishing spot (Deovandski on #710: a village is a
@@ -136,7 +150,7 @@ static func take_away(save: Dictionary, bag: Backpack, d: Dictionary) -> bool:
 static func bites(bag: Backpack) -> int:
 	var n := 0
 	for p in bag.pieces:
-		if str(p.item).begins_with(PREFIX):
+		if is_snack(str(p.item)):
 			n += int((p.get("data", {}) as Dictionary).get("left", 1))
 	return n
 
@@ -150,7 +164,7 @@ static func snack_kinds(bag: Backpack) -> Array:
 	for p in bag.pieces:
 		var item := str(p.item)
 		var left := int((p.get("data", {}) as Dictionary).get("left", 1))
-		if not item.begins_with(PREFIX) or left <= 0:
+		if not is_snack(item) or left <= 0:
 			continue
 		if at.has(item):
 			out[at[item]].left = int(out[at[item]].left) + left
@@ -165,7 +179,7 @@ static func snack_kinds(bag: Backpack) -> Array:
 ## "bars"}, or {} with nothing to eat.
 ## An empty pack stays in the backpack for a refill; a snack is gone.
 static func eat_carried(save: Dictionary, bag: Backpack, item := "") -> Dictionary:
-	var food := bag.pieces.filter(func(p): return str(p.item).begins_with(PREFIX) and int((p.get("data", {}) as Dictionary).get("left", 1)) > 0 \
+	var food := bag.pieces.filter(func(p): return is_snack(str(p.item)) and int((p.get("data", {}) as Dictionary).get("left", 1)) > 0 \
 			and (item == "" or str(p.item) == item))
 	if food.is_empty():
 		return {}

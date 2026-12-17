@@ -47,6 +47,10 @@ msgstr "Falta un %s en su mochila."
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
 msgstr "Un préstamo de usurero de 500 Pearls en Sanbi vence dentro de tres días."
 
+#. data/junk.json: junk_salt.lore (a line about it)
+msgid "A bag of salt from Sanbi's salt works, for salting fish and roe."
+msgstr "Un saco de sal de las salinas de Sanbi, para salar pescado y huevas."
+
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
 msgstr "Una manada de Bagarisa"
@@ -140,6 +144,9 @@ msgstr "Un collar de piedras del fondo del mar, que en el Soul Send Away de Sanb
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "Una tapa pintada de verde mar, con el borde dorado."
+
+msgid "A cup for the craving: steady hands for the rest of the day."
+msgstr "Una taza para el ansia: manos firmes el resto del día."
 
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "Un toque bajo los ojos: de noche los peces pican un poco antes en esta salida."
@@ -238,6 +245,10 @@ msgstr "Un anillo de oro que alguien perdió en el agua."
 #. data/achievements.json: a_good_tent.name
 msgid "A Good Tent"
 msgstr "Una Buena Tienda"
+
+#. data/junk.json: junk_bitter_gosutam.lore (a line about it)
+msgid "A Gosutam pressed too hard when it was opened: everything inside has turned bitter."
+msgstr "Un Gosutam apretado demasiado al abrirlo: todo lo de dentro se ha vuelto amargo."
 
 msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
 msgstr "Un gráfico de los fotogramas arriba a la derecha de cada pantalla: verde es fluido, rojo es un tirón."
@@ -559,6 +570,14 @@ msgstr "Un rumor: «La guarida de los Blue Wozens está cerca de Fiera's Hut.»"
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
 msgstr "Un rumor: «The Stinger venció a un Sand Worm con sus propias manos.»"
 
+#. data/crafting.json: salted_sabala.what (what it does)
+msgid "A Sabala salted for the road, the travel food of every Sanbi sailor. A snack: eaten, an energy bar back."
+msgstr "Un Sabala salado para el camino, la comida de viaje de todo marinero de Sanbi. Un tentempié: comido, una barra de energía de vuelta."
+
+#. data/junk.json: junk_salted_sabala.lore (a line about it)
+msgid "A salted Sabala: the travel food of every Sanbi sailor."
+msgstr "Un Sabala salado: la comida de viaje de todo marinero de Sanbi."
+
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
 msgstr "Un Sanbi que se quedó pequeño y perdió el brillo. Come todo lo que la ciudad echa al agua, y sabe a eso: comida para los pobres."
@@ -652,6 +671,14 @@ msgstr "Tocar cuando pican no hace nada."
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "Tocar cuando pican espanta al pez: la picada llega %s s más tarde."
+
+#. data/crafting.json: tarukapa_charm.what (what it does)
+msgid "A Tarukapa head plate tied to braided rope, a charm against drowning. The next Ride the Swell he loses on the road, it gets him through anyway."
+msgstr "Una placa de la cabeza de Tarukapa atada a cuerda trenzada, un amuleto contra el ahogamiento. La próxima vez que pierda Surfea el oleaje en el camino, lo saca adelante igualmente."
+
+#. data/junk.json: junk_tarukapa_charm.lore (a line about it)
+msgid "A Tarukapa head plate tied to braided rope: a charm against drowning, Freeish folk say."
+msgstr "Una placa de la cabeza de Tarukapa atada a cuerda trenzada: un amuleto contra el ahogamiento, dicen en Freeish."
 
 #. data/restaurants.json: basi_pulp.about (what the dish is)
 msgid "A thick, filling paste, earthy and slightly bitter."
@@ -1253,6 +1280,10 @@ msgstr "Bocados restantes"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "Pican más aquí hoy, por el tiempo y la estación."
+
+#. data/junk.json: junk_bitter_gosutam.name (junk or treasure from the World Lore)
+msgid "Bitter Gosutam"
+msgstr "Gosutam Amargo"
 
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
@@ -1896,6 +1927,10 @@ msgstr "Cáscara de Cocona"
 msgid "Cocona shell"
 msgstr "Cáscara de Cocona"
 
+#. data/junk.json: junk_cocona_water.name (junk or treasure from the World Lore)
+msgid "Cocona Water"
+msgstr "Agua de Cocona"
+
 #. data/restaurants.json: cocona_stew.about (what the dish is)
 msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
 msgstr "Cocona, raíces y carne asada al fuego: el guiso de Tolerideme."
@@ -1997,6 +2032,14 @@ msgstr "Prueba de estrés de la CPU"
 #. data/fight_modes.json: crab_thieves.name
 msgid "Crab Thieves"
 msgstr "Cangrejos Ladrones"
+
+#. data/crafting.json: crack_a_cocona.name (a recipe: something Sinoi makes out of junk)
+msgid "Crack a Cocona"
+msgstr "Abrir una Cocona"
+
+#. data/crafting.json: crack_the_cocona.name (a craft game: how Sinoi makes something)
+msgid "Crack the Cocona"
+msgstr "Abrir la Cocona"
 
 msgid "*crack*"
 msgstr "*crac*"
@@ -2600,6 +2643,10 @@ msgstr "Arrastra algo aquí para saber más"
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "Arrastra el pez a la mochila, o devuélvelo al agua."
+
+#. data/crafting.json: steep_the_tea.hint (how to play it)
+msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
+msgstr "Arrastra la cuchara para apartar hojas y ramitas de la taza. Las pesadas necesitan un empujón más fuerte."
 
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
@@ -3605,6 +3652,19 @@ msgstr "Anzuelo dorado"
 msgid "Girdol Flowers"
 msgstr "Flores de Girdol"
 
+#. data/crafting.json: girdol_tea.what (what it does)
+msgid "Girdol flowers steeped by a fire or at an inn. On a trip, when the Steen craving shakes his hands, he drinks it: steady hands for the rest of the day. Steeped too long (Normal), it's too strong and costs an energy bar."
+msgstr "Flores de Girdol en infusión junto a un fuego o en una posada. En una salida, cuando el ansia de Steen le hace temblar las manos, se la bebe: manos firmes el resto del día. Demasiado reposada (Normal), es demasiado fuerte y cuesta una barra de energía."
+
+#. data/junk.json: junk_girdol_tea.lore (a line about it)
+msgid "Girdol flowers steeped into a lemony tea that settles the stomach and the nerves. Too much makes you sick."
+msgstr "Flores de Girdol en infusión, un té alimonado que calma el estómago y los nervios. Demasiado sienta mal."
+
+#. data/junk.json: junk_girdol_tea.name (junk or treasure from the World Lore)
+#. data/crafting.json: girdol_tea.name (a recipe: something Sinoi makes out of junk)
+msgid "Girdol Tea"
+msgstr "Té de Girdol"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3709,6 +3769,9 @@ msgstr "Final bueno"
 msgid "Good Mood Inn"
 msgstr "Good Mood Inn"
 
+msgid "Goods"
+msgstr "Productos"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
 msgstr "Buen’día’pa’ellos’"
@@ -3728,6 +3791,10 @@ msgstr "Bue’na’pes’ca’es’ta’vez’"
 #. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
 msgid "Gosutam"
 msgstr "Gosutam"
+
+#. data/junk.json: junk_gosutam_flesh.name (junk or treasure from the World Lore)
+msgid "Gosutam Flesh"
+msgstr "Pulpa de Gosutam"
 
 #, c-format
 msgid "Got %s."
@@ -3774,6 +3841,14 @@ msgstr "Semillas de Greenbread"
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
 msgstr "Corazón de Greenbread"
+
+#. data/junk.json: junk_roasted_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds roasted by a fire. They taste like chocolate."
+msgstr "Semillas de Greenbread tostadas al fuego. Saben a chocolate."
+
+#. data/crafting.json: roasted_greenbread_beans.what (what it does)
+msgid "Greenbread seeds roasted by a road fire. They taste like chocolate. A snack: eaten, an energy bar back."
+msgstr "Semillas de Greenbread tostadas en un fuego del camino. Saben a chocolate. Un tentempié: comido, una barra de energía de vuelta."
 
 #. data/junk.json: junk_greenbread_beans.lore (a line about it)
 msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
@@ -4395,6 +4470,10 @@ msgstr "Mantener para jugar: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "Mantener para jugar: deja un dedo pulsado"
 
+#. data/crafting.json: open_the_gosutam.hint (how to play it)
+msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
+msgstr "Mantén pulsado para apretar la piel, suelta para abrirla. Para dentro de la onda: si aprietas demasiado, se vuelve amarga."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Caben 4 Sanbi junto a la caña."
@@ -4541,6 +4620,10 @@ msgstr "De blanco, con bordados de colores."
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "En la mochila, para dárselo en casa, en Sanbi."
+
+#, c-format
+msgid "In your backpack: %d"
+msgstr "En la mochila: %d"
 
 #, c-format
 msgid "In your backpack: %s."
@@ -6106,6 +6189,12 @@ msgstr "Solo una caña pesada Sapphire aguanta un pez legendario."
 msgid "only at %s"
 msgstr "solo en %s"
 
+msgid "Only by a fire on the road, or in a town."
+msgstr "Solo junto a un fuego en el camino, o en una ciudad."
+
+msgid "Only by a fire on the road."
+msgstr "Solo junto a un fuego en el camino."
+
 msgid "Only fish can be thrown away"
 msgstr "Solo se pueden tirar peces"
 
@@ -6119,13 +6208,29 @@ msgstr "¡Al disco!"
 msgid "Open"
 msgstr "Abrir"
 
+#. data/crafting.json: open_a_gosutam.name (a recipe: something Sinoi makes out of junk)
+msgid "Open a Gosutam"
+msgstr "Abrir un Gosutam"
+
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "Mar abierto, isla"
 
+#. data/crafting.json: open_the_gosutam.name (a craft game: how Sinoi makes something)
+msgid "Open the Gosutam"
+msgstr "Abrir el Gosutam"
+
 #. data/achievements.json: open_water.name
 msgid "Open Water"
 msgstr "Mar Abierto"
+
+#. data/crafting.json: open_a_gosutam.what (what it does)
+msgid "Opened with care, the sweet flesh is a snack. Press too hard (Normal) and it turns bitter."
+msgstr "Abierta con cuidado, la pulpa dulce es un tentempié. Si aprietas demasiado (Normal), se vuelve amarga."
+
+#. data/crafting.json: crack_a_cocona.what (what it does)
+msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
+msgstr "Abrir una Cocona es como abrir una caja de botín: su agua, una cáscara que merece la pena guardar o, de vez en cuando, una perla."
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -6516,6 +6621,10 @@ msgstr "Pulsa la chincheta para seguir una misión, y otra vez para dejar de seg
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
 msgstr "Pulsa, tira hacia atrás y suelta: el señuelo vuela hacia el otro lado. El indicador muestra la fuerza del tirón, una marca por cada anillo en el agua. Ojo con la flecha del viento."
 
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "Pulsa, tira hacia atrás y suelta: la piedra sale volando al otro lado. Dale al anillo para romper la cáscara. Ojo con el viento."
+
 msgid "Previous"
 msgstr "Anterior"
 
@@ -6865,6 +6974,15 @@ msgstr "Sucesos del camino"
 msgid "Road Runner"
 msgstr "Corredor del Camino"
 
+#. data/crafting.json: roast_the_beans.name (a craft game: how Sinoi makes something)
+msgid "Roast the Beans"
+msgstr "Tostar las Semillas"
+
+#. data/junk.json: junk_roasted_greenbread_beans.name (junk or treasure from the World Lore)
+#. data/crafting.json: roasted_greenbread_beans.name (a recipe: something Sinoi makes out of junk)
+msgid "Roasted Greenbread Beans"
+msgstr "Semillas de Greenbread Tostadas"
+
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
 msgstr "Sanbi de roca"
@@ -7153,6 +7271,20 @@ msgstr "Los marineros guardan un Ambiru vivo en un barril en cubierta. Cuando em
 msgid "Salauo"
 msgstr "Salauo"
 
+#. data/crafting.json: salt_it.name (a craft game: how Sinoi makes something)
+msgid "Salt It"
+msgstr "Salarlo"
+
+#. data/junk.json: junk_salted_sabala.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_sabala.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Sabala"
+msgstr "Sabala Salado"
+
+#. data/junk.json: junk_salted_tainhamu_roe.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_tainhamu_roe.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Tainhamu Roe"
+msgstr "Huevas de Tainhamu Saladas"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "Sal’en’la’bo’ca’"
@@ -7224,6 +7356,10 @@ msgstr "Reino de Sanbi"
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
 msgstr "Muñeca de trapo de Sanbi"
+
+#. data/junk.json: junk_salt.name (junk or treasure from the World Lore)
+msgid "Sanbi Salt"
+msgstr "Sal de Sanbi"
 
 #. data/junk.json: junk_sanbi_scales.name (junk or treasure from the World Lore)
 msgid "Sanbi Scales"
@@ -8085,6 +8221,9 @@ msgstr "¡QUIE’TO’AHÍ’!"
 msgid "Steady"
 msgstr "Constante"
 
+msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
+msgstr "Manos firmes el resto del día, pero estaba demasiado fuerte: una barra de energía perdida."
+
 msgid "Steam Deck"
 msgstr "Steam Deck"
 
@@ -8115,6 +8254,10 @@ msgstr "¡STEEN’! ¡U’NA’BO’LA’DE’STEEN’!"
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: Steen… do they have Steen there? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Steen’…dey’go’Steen’dere’?"
 msgstr "Steen’…¿hay’Steen’allí’?"
+
+#. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
+msgid "Steep the Tea"
+msgstr "Preparar el Té"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8351,6 +8494,14 @@ msgstr "Tainhamu"
 msgid "Tainhamu Roe"
 msgstr "Huevas de Tainhamu"
 
+#. data/crafting.json: salted_tainhamu_roe.what (what it does)
+msgid "Tainhamu roe dried and salted: 'Sanbi gold', worth the most in Sanbi."
+msgstr "Huevas de Tainhamu secas y saladas: 'el oro de Sanbi', que valen más en Sanbi."
+
+#. data/junk.json: junk_salted_tainhamu_roe.lore (a line about it)
+msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
+msgstr "Huevas de Tainhamu, secas y saladas: 'el oro de Sanbi'."
+
 msgid "Take away"
 msgstr "Para llevar"
 
@@ -8403,6 +8554,10 @@ msgstr "Toca cuando el anillo llegue a la manivela del espetón, en cada golpe. 
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "Toca cada círculo cuando se cierre su anillo, en orden numérico. Círculos de arrastre: mantén y sigue la bola."
+
+#. data/crafting.json: salt_it.hint (how to play it)
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
+msgstr "Toca cada círculo cuando se cierre su anillo, en orden numérico. Círculos de arrastre: mantén y sigue la sal."
 
 msgid "Tap it to rub its belly."
 msgstr "Tócalo para rascarle la barriga."
@@ -8461,6 +8616,11 @@ msgstr "Toca al ritmo"
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
 msgstr "Tarukapa"
+
+#. data/junk.json: junk_tarukapa_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: tarukapa_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Tarukapa Charm"
+msgstr "Amuleto de Tarukapa"
 
 #. data/junk.json: junk_tarukapa_dish.name (junk or treasure from the World Lore)
 msgid "Tarukapa Dish"
@@ -8762,6 +8922,10 @@ msgstr "La leyenda de las leyendas. Su trato con los pescadores de Sanbi sigue e
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "El sedal sube solo. Arrastra la red para apartar la madera y el hielo del corcho. Vienen rápidos y lentos, desde todos los ángulos, y los oscuros y pesados necesitan un empujón más fuerte."
 
+#. data/junk.json: junk_cocona_water.lore (a line about it)
+msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
+msgstr "La poca agua que guarda una Cocona, con la pulpa ocupando el resto. Su color dice lo que hace."
+
 msgid "The loan is due when it was."
 msgstr "El préstamo vence cuando vencía."
 
@@ -8884,6 +9048,9 @@ msgstr "The Sunken Egua Hotel"
 msgid "The taking at night, then game over"
 msgstr "El secuestro de noche, y luego fin de la partida"
 
+msgid "The Tarukapa Charm held: Sinoi made it!"
+msgstr "¡El Amuleto de Tarukapa aguantó: Sinoi lo ha conseguido!"
+
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "El Time Keeper da la hora en medios timehunks. Avanza mientras pescas y esperas un picotazo: desde Monnalow es de noche, con peces más difíciles, como los peces Hash, que pagan más. Toca el reloj para saber más."
 
@@ -8935,6 +9102,10 @@ msgstr[1] "El festival de los White Roundies empieza en %d días."
 #, c-format
 msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
 msgstr "Los White Roundies están subiendo desde Whiteland, y %s celebra un festival por su llegada."
+
+#. data/junk.json: junk_gosutam_flesh.lore (a line about it)
+msgid "The whitish flesh around a Gosutam's seeds, opened with care: sweet, like vanilla."
+msgstr "La pulpa blanquecina alrededor de las semillas de un Gosutam, abierto con cuidado: dulce, como la vainilla."
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Todo el reparto se inclina ante ti. Lo has hecho mucho mejor que Sinoi en la serie #HusbandOutWorld."
@@ -9017,6 +9188,9 @@ msgstr "Llega una niebla espesa y el barco avanza a paso de tortuga."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "Le vienen cosas a Sinoi. Desliza el dedo a izquierda y derecha para esquivarlas. Cuanto más tiempo sin chocar, mejor."
+
+msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
+msgstr "Cosas para llevar al banco de trabajo, como la sal de Sanbi para salar pescado y huevas."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -9373,6 +9547,10 @@ msgstr "Girar"
 
 msgid "Turn back"
 msgstr "Dar la vuelta"
+
+#. data/crafting.json: roast_the_beans.hint (how to play it)
+msgid "Turn the beans in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "Da la vuelta a las semillas a ritmo: toca el tambor cuando cada nota llegue al círculo, notas cian en el centro, notas negras en el borde."
 
 msgid "Turn the coral!"
 msgstr "¡Gira el coral!"

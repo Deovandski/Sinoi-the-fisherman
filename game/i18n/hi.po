@@ -47,6 +47,10 @@ msgstr "उसके बैग से एक %s गायब है।"
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
 msgstr "सनबी में 500 पर्ल का सूदख़ोर का क़र्ज़ तीन दिन में चुकाना है।"
 
+#. data/junk.json: junk_salt.lore (a line about it)
+msgid "A bag of salt from Sanbi's salt works, for salting fish and roe."
+msgstr "सनबी के नमक के खेतों का एक थैला नमक, मछली और अंडे नमकीन करने के लिए।"
+
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
 msgstr "बागरीसा का झुंड"
@@ -140,6 +144,9 @@ msgstr "समुद्र तल के पत्थरों का हार,
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "समुद्री हरे रंग में रँगा कवर, सुनहरे किनारे के साथ।"
+
+msgid "A cup for the craving: steady hands for the rest of the day."
+msgstr "तलब के लिए एक प्याला: आज दिन भर हाथ स्थिर।"
 
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "आँखों के नीचे थोड़ा सा: इस सफ़र में रात को मछलियाँ थोड़ा जल्दी काटती हैं।"
@@ -238,6 +245,10 @@ msgstr "किसी की पानी में गिरी सोने क
 #. data/achievements.json: a_good_tent.name
 msgid "A Good Tent"
 msgstr "एक अच्छा तंबू"
+
+#. data/junk.json: junk_bitter_gosutam.lore (a line about it)
+msgid "A Gosutam pressed too hard when it was opened: everything inside has turned bitter."
+msgstr "खोलते समय ज़्यादा दबाया गया गोसुटम: अंदर सब कड़वा हो गया।"
 
 msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
 msgstr "हर स्क्रीन पर ऊपर दाईं ओर फ़्रेम का ग्राफ़: हरा मतलब सहज, लाल मतलब अटकाव।"
@@ -559,6 +570,14 @@ msgstr "एक अफ़वाह: \"ब्लू वोज़ेन्स क�
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
 msgstr "एक अफ़वाह: \"द स्टिंगर ने नंगे हाथों से एक सैंड वर्म को हरा दिया।\""
 
+#. data/crafting.json: salted_sabala.what (what it does)
+msgid "A Sabala salted for the road, the travel food of every Sanbi sailor. A snack: eaten, an energy bar back."
+msgstr "सफ़र के लिए नमक लगी साबाला, सनबी के हर नाविक का रास्ते का खाना। नाश्ता: खाने पर एक ऊर्जा बार वापस।"
+
+#. data/junk.json: junk_salted_sabala.lore (a line about it)
+msgid "A salted Sabala: the travel food of every Sanbi sailor."
+msgstr "नमक लगी साबाला: सनबी के हर नाविक का रास्ते का खाना।"
+
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
 msgstr "एक सनबी जो छोटी रह गई और अपनी चमक खो बैठी। शहर पानी में जो भी फेंके, वह खा लेती है, और स्वाद भी वैसा ही: ग़रीबों का खाना।"
@@ -652,6 +671,14 @@ msgstr "कुतरने पर टैप करने से कुछ नह
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "कुतरने पर टैप करने से मछली डर जाती है: वह %s सेकंड बाद काटती है।"
+
+#. data/crafting.json: tarukapa_charm.what (what it does)
+msgid "A Tarukapa head plate tied to braided rope, a charm against drowning. The next Ride the Swell he loses on the road, it gets him through anyway."
+msgstr "तारुकापा की सिर की प्लेट गुँथी रस्सी से बँधी, डूबने से बचाने वाला ताबीज़। अगली बार सड़क पर लहरों की सवारी हारे, तब भी यह उसे पार करा देता है।"
+
+#. data/junk.json: junk_tarukapa_charm.lore (a line about it)
+msgid "A Tarukapa head plate tied to braided rope: a charm against drowning, Freeish folk say."
+msgstr "तारुकापा की सिर की प्लेट गुँथी रस्सी से बँधी: फ़्रीइश के लोग कहते हैं डूबने से बचाने वाला ताबीज़।"
 
 #. data/restaurants.json: basi_pulp.about (what the dish is)
 msgid "A thick, filling paste, earthy and slightly bitter."
@@ -1253,6 +1280,10 @@ msgstr "बचे हुए कौर"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "मौसम और ऋतु की वजह से आज यहाँ ज़्यादा काटती हैं।"
+
+#. data/junk.json: junk_bitter_gosutam.name (junk or treasure from the World Lore)
+msgid "Bitter Gosutam"
+msgstr "कड़वा गोसुटम"
 
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
@@ -1896,6 +1927,10 @@ msgstr "कोकोना का खोल"
 msgid "Cocona shell"
 msgstr "कोकोना खोल"
 
+#. data/junk.json: junk_cocona_water.name (junk or treasure from the World Lore)
+msgid "Cocona Water"
+msgstr "कोकोना का पानी"
+
 #. data/restaurants.json: cocona_stew.about (what the dish is)
 msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
 msgstr "कोकोना, जड़ें और आग पर भुना मांस: टॉलरिडीम का स्टू।"
@@ -1997,6 +2032,14 @@ msgstr "CPU स्ट्रेस टेस्ट"
 #. data/fight_modes.json: crab_thieves.name
 msgid "Crab Thieves"
 msgstr "चोर केकड़े"
+
+#. data/crafting.json: crack_a_cocona.name (a recipe: something Sinoi makes out of junk)
+msgid "Crack a Cocona"
+msgstr "कोकोना फोड़ो"
+
+#. data/crafting.json: crack_the_cocona.name (a craft game: how Sinoi makes something)
+msgid "Crack the Cocona"
+msgstr "कोकोना फोड़ना"
 
 msgid "*crack*"
 msgstr "*चटाक*"
@@ -2600,6 +2643,10 @@ msgstr "जानने के लिए कुछ यहाँ खींचे�
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "मछली को बैकपैक में खींचें, या वापस छोड़ दें।"
+
+#. data/crafting.json: steep_the_tea.hint (how to play it)
+msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
+msgstr "चम्मच खींचकर पत्तियाँ और टहनियाँ प्याले से दूर धकेलो। भारी वालों को ज़ोर से धकेलो।"
 
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
@@ -3605,6 +3652,19 @@ msgstr "सुनहरा काँटा"
 msgid "Girdol Flowers"
 msgstr "गर्डॉल के फूल"
 
+#. data/crafting.json: girdol_tea.what (what it does)
+msgid "Girdol flowers steeped by a fire or at an inn. On a trip, when the Steen craving shakes his hands, he drinks it: steady hands for the rest of the day. Steeped too long (Normal), it's too strong and costs an energy bar."
+msgstr "आग के पास या सराय में भिगोए गर्डॉल फूल। सफ़र में जब स्टीन की तलब से हाथ काँपें, वह पी लेता है: आज दिन भर हाथ स्थिर। ज़्यादा देर भिगोई (सामान्य) तो बहुत तेज़, एक ऊर्जा बार लगती है।"
+
+#. data/junk.json: junk_girdol_tea.lore (a line about it)
+msgid "Girdol flowers steeped into a lemony tea that settles the stomach and the nerves. Too much makes you sick."
+msgstr "गर्डॉल फूलों की नींबू जैसी चाय जो पेट और नसों को शांत करती है। ज़्यादा पी तो तबियत बिगड़ती है।"
+
+#. data/junk.json: junk_girdol_tea.name (junk or treasure from the World Lore)
+#. data/crafting.json: girdol_tea.name (a recipe: something Sinoi makes out of junk)
+msgid "Girdol Tea"
+msgstr "गर्डॉल चाय"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3709,6 +3769,9 @@ msgstr "अच्छा अंत"
 msgid "Good Mood Inn"
 msgstr "गुड मूड इन"
 
+msgid "Goods"
+msgstr "सामान"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
 msgstr "इन’का’अ’च्छा’दिन’"
@@ -3728,6 +3791,10 @@ msgstr "इस’बार’अच्छी’पकड़’"
 #. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
 msgid "Gosutam"
 msgstr "गोसुटम"
+
+#. data/junk.json: junk_gosutam_flesh.name (junk or treasure from the World Lore)
+msgid "Gosutam Flesh"
+msgstr "गोसुटम का गूदा"
 
 #, c-format
 msgid "Got %s."
@@ -3774,6 +3841,14 @@ msgstr "ग्रीनब्रेड के बीज"
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
 msgstr "ग्रीनब्रेड का गूदा"
+
+#. data/junk.json: junk_roasted_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds roasted by a fire. They taste like chocolate."
+msgstr "आग पर भुने ग्रीनब्रेड के बीज। चॉकलेट जैसा स्वाद।"
+
+#. data/crafting.json: roasted_greenbread_beans.what (what it does)
+msgid "Greenbread seeds roasted by a road fire. They taste like chocolate. A snack: eaten, an energy bar back."
+msgstr "सड़क की आग पर भुने ग्रीनब्रेड के बीज। चॉकलेट जैसा स्वाद। नाश्ता: खाने पर एक ऊर्जा बार वापस।"
 
 #. data/junk.json: junk_greenbread_beans.lore (a line about it)
 msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
@@ -4395,6 +4470,10 @@ msgstr "दबाकर खेलें: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "दबाकर खेलें: एक उँगली टिकाए रखें"
 
+#. data/crafting.json: open_the_gosutam.hint (how to play it)
+msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
+msgstr "छिलका दबाने के लिए दबाए रखो, खोलने के लिए छोड़ो। लहर के अंदर रुको: ज़्यादा दबाया तो कड़वा हो जाता है।"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "बंसी के साथ 4 सनबी आती हैं।"
@@ -4541,6 +4620,10 @@ msgstr "सफ़ेद कपड़े, रंगीन कढ़ाई के 
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "बैकपैक में, सनबी में घर पर उसे देने के लिए।"
+
+#, c-format
+msgid "In your backpack: %d"
+msgstr "बैकपैक में: %d"
 
 #, c-format
 msgid "In your backpack: %s."
@@ -6106,6 +6189,12 @@ msgstr "सिर्फ़ भारी सफ़ायर बंसी ही �
 msgid "only at %s"
 msgstr "सिर्फ़ %s में"
 
+msgid "Only by a fire on the road, or in a town."
+msgstr "सिर्फ़ सड़क पर आग के पास, या किसी शहर में।"
+
+msgid "Only by a fire on the road."
+msgstr "सिर्फ़ सड़क पर आग के पास।"
+
 msgid "Only fish can be thrown away"
 msgstr "सिर्फ़ मछली फेंकी जा सकती है"
 
@@ -6119,13 +6208,29 @@ msgstr "डिस्क पर!"
 msgid "Open"
 msgstr "खोलें"
 
+#. data/crafting.json: open_a_gosutam.name (a recipe: something Sinoi makes out of junk)
+msgid "Open a Gosutam"
+msgstr "गोसुटम खोलो"
+
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "खुला समुद्र, द्वीप"
 
+#. data/crafting.json: open_the_gosutam.name (a craft game: how Sinoi makes something)
+msgid "Open the Gosutam"
+msgstr "गोसुटम खोलना"
+
 #. data/achievements.json: open_water.name
 msgid "Open Water"
 msgstr "खुला समुद्र"
+
+#. data/crafting.json: open_a_gosutam.what (what it does)
+msgid "Opened with care, the sweet flesh is a snack. Press too hard (Normal) and it turns bitter."
+msgstr "ध्यान से खोलो तो मीठा गूदा नाश्ता है। ज़्यादा दबाया (सामान्य) तो कड़वा।"
+
+#. data/crafting.json: crack_a_cocona.what (what it does)
+msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
+msgstr "कोकोना खोलना लूट बॉक्स खोलने जैसा है: उसका पानी, रखने लायक खोल, या कभी-कभार एक मोती।"
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -6516,6 +6621,10 @@ msgstr "खोज ट्रैक करने के लिए पिन दब
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
 msgstr "दबाएँ, पीछे खींचें और छोड़ें: चारा उल्टी ओर उड़ता है। गेज बताता है कि आप कितनी ज़ोर से खींच रहे हैं, पानी पर हर छल्ले के लिए एक निशान। हवा के तीर का ध्यान रखें।"
 
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "दबाओ, पीछे खींचो और छोड़ो: पत्थर उलटी ओर उड़ता है। खोल फोड़ने के लिए छल्ले पर मारो। हवा का ध्यान रखो।"
+
 msgid "Previous"
 msgstr "पिछला"
 
@@ -6865,6 +6974,15 @@ msgstr "रास्ते की घटनाएँ"
 msgid "Road Runner"
 msgstr "सड़क का धावक"
 
+#. data/crafting.json: roast_the_beans.name (a craft game: how Sinoi makes something)
+msgid "Roast the Beans"
+msgstr "बीज भूनो"
+
+#. data/junk.json: junk_roasted_greenbread_beans.name (junk or treasure from the World Lore)
+#. data/crafting.json: roasted_greenbread_beans.name (a recipe: something Sinoi makes out of junk)
+msgid "Roasted Greenbread Beans"
+msgstr "भुने ग्रीनब्रेड बीज"
+
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
 msgstr "चट्टान सनबी"
@@ -7153,6 +7271,20 @@ msgstr "नाविक डेक पर एक पीपे में ज़ि
 msgid "Salauo"
 msgstr "सालाउओ"
 
+#. data/crafting.json: salt_it.name (a craft game: how Sinoi makes something)
+msgid "Salt It"
+msgstr "नमक लगाओ"
+
+#. data/junk.json: junk_salted_sabala.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_sabala.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Sabala"
+msgstr "नमक लगी साबाला"
+
+#. data/junk.json: junk_salted_tainhamu_roe.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_tainhamu_roe.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Tainhamu Roe"
+msgstr "नमक लगे टाइन्यामू अंडे"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "मुँह’में’नमक’"
@@ -7224,6 +7356,10 @@ msgstr "सनबी राज्य"
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
 msgstr "सनबी की कपड़े की गुड़िया"
+
+#. data/junk.json: junk_salt.name (junk or treasure from the World Lore)
+msgid "Sanbi Salt"
+msgstr "सनबी नमक"
 
 #. data/junk.json: junk_sanbi_scales.name (junk or treasure from the World Lore)
 msgid "Sanbi Scales"
@@ -8085,6 +8221,9 @@ msgstr "वहीं’रुक’!"
 msgid "Steady"
 msgstr "एक-सा"
 
+msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
+msgstr "आज दिन भर हाथ स्थिर, पर चाय बहुत तेज़ थी: एक ऊर्जा बार गई।"
+
 msgid "Steam Deck"
 msgstr "Steam Deck"
 
@@ -8115,6 +8254,10 @@ msgstr "स्टी’न’! एक’गेंद’का’स्टी’�
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: Steen… do they have Steen there? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Steen’…dey’go’Steen’dere’?"
 msgstr "स्टीन’…वहाँ’स्टीन’मिलेगा’?"
+
+#. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
+msgid "Steep the Tea"
+msgstr "चाय भिगोओ"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8351,6 +8494,14 @@ msgstr "ताइन्यामू"
 msgid "Tainhamu Roe"
 msgstr "टाइन्यामू के अंडे"
 
+#. data/crafting.json: salted_tainhamu_roe.what (what it does)
+msgid "Tainhamu roe dried and salted: 'Sanbi gold', worth the most in Sanbi."
+msgstr "सुखाए और नमक लगे टाइन्यामू अंडे: 'सनबी का सोना', सनबी में सबसे कीमती।"
+
+#. data/junk.json: junk_salted_tainhamu_roe.lore (a line about it)
+msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
+msgstr "टाइन्यामू अंडे, सुखाए और नमक लगे: 'सनबी का सोना'।"
+
 msgid "Take away"
 msgstr "पैक करवाओ"
 
@@ -8403,6 +8554,10 @@ msgstr "हर ताल पर, जब छल्ला सीख के हत�
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "हर गोले को तब टैप करें जब उसका छल्ला सिकुड़कर बंद हो, नंबर के क्रम में। खींचने वाले गोले: दबाए रखें और गेंद के पीछे चलें।"
+
+#. data/crafting.json: salt_it.hint (how to play it)
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
+msgstr "हर गोले को तब टैप करो जब उसका छल्ला बंद हो, अंकों के क्रम में। खींचने वाले गोले: दबाए रखो और नमक के साथ चलो।"
 
 msgid "Tap it to rub its belly."
 msgstr "उसका पेट सहलाने के लिए टैप करें।"
@@ -8461,6 +8616,11 @@ msgstr "ताल के साथ टैप करें"
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
 msgstr "तारुकापा"
+
+#. data/junk.json: junk_tarukapa_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: tarukapa_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Tarukapa Charm"
+msgstr "तारुकापा ताबीज़"
 
 #. data/junk.json: junk_tarukapa_dish.name (junk or treasure from the World Lore)
 msgid "Tarukapa Dish"
@@ -8762,6 +8922,10 @@ msgstr "दंतकथाओं की दंतकथा। जब तक म�
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "डोर अपने आप ऊपर उठती है। बहती लकड़ी और बर्फ़ को बॉबर से दूर धकेलने के लिए जाल खींचें। वे तेज़ और धीमे, हर कोण से आते हैं, और गहरे भारी टुकड़ों को ज़ोर से धकेलना पड़ता है।"
 
+#. data/junk.json: junk_cocona_water.lore (a line about it)
+msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
+msgstr "कोकोना में थोड़ा-सा पानी, बाकी गूदा भर देता है। उसका रंग बताता है कि वह क्या करता है।"
+
 msgid "The loan is due when it was."
 msgstr "कर्ज़ की तारीख़ वही रही।"
 
@@ -8884,6 +9048,9 @@ msgstr "द संकन एगुआ होटल"
 msgid "The taking at night, then game over"
 msgstr "रात में अपहरण, फिर खेल ख़त्म"
 
+msgid "The Tarukapa Charm held: Sinoi made it!"
+msgstr "तारुकापा ताबीज़ टिका रहा: सिनोई पार हो गया!"
+
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "टाइम कीपर आधे टाइमहंक में समय बताता है। यह तब चलता है जब आप मछली पकड़ते और काँटे पर मछली का इंतज़ार करते हैं: मोनालो से रात होती है, हैश मछलियों जैसी कठिन मछलियों के साथ, जो ज़्यादा दाम देती हैं। और जानने के लिए घड़ी पर टैप करें।"
 
@@ -8935,6 +9102,10 @@ msgstr[1] "व्हाइट राउंडी मेला %d दिनों
 #, c-format
 msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
 msgstr "व्हाइट राउंडीज़ व्हाइटलैंड से ऊपर आ रहे हैं, और %s उनके आने पर मेला लगाता है।"
+
+#. data/junk.json: junk_gosutam_flesh.lore (a line about it)
+msgid "The whitish flesh around a Gosutam's seeds, opened with care: sweet, like vanilla."
+msgstr "गोसुटम के बीजों के चारों ओर सफ़ेद गूदा, ध्यान से खोला: वनीला जैसा मीठा।"
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "पूरी कास्ट आपके आगे झुकती है। आपने #HusbandOutWorld सीरीज़ के सिनोई से कहीं बेहतर किया।"
@@ -9017,6 +9188,9 @@ msgstr "घनी धुंध छा जाती है, और नाव र�
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "चीज़ें सिनोई की ओर आ रही हैं। उनसे बचने के लिए उँगली बाएँ-दाएँ सरकाएँ। जितनी देर बिना टकराए, उतना अच्छा।"
+
+msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
+msgstr "क्राफ़्ट बेंच के लिए साथ रखने की चीज़ें, जैसे मछली और अंडे नमकीन करने के लिए सनबी का नमक।"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -9373,6 +9547,10 @@ msgstr "घुमाएँ"
 
 msgid "Turn back"
 msgstr "वापस मुड़ें"
+
+#. data/crafting.json: roast_the_beans.hint (how to play it)
+msgid "Turn the beans in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "ताल पर बीज पलटो: हर सुर गोले पर पहुँचे तो ढोल बजाओ, हल्के नीले सुर बीच में, काले सुर किनारे पर।"
 
 msgid "Turn the coral!"
 msgstr "मूंगा घुमाएँ!"

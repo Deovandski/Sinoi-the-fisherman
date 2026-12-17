@@ -129,9 +129,16 @@ static func has_materials(bag: Backpack, r: Dictionary) -> bool:
 	return not from.is_empty()
 
 
-## Whether he can make `r` now: the materials and the energy.
-static func can_make(save: Dictionary, bag: Backpack, r: Dictionary) -> bool:
-	return has_materials(bag, r) and int(save.get("play", {}).get("energy", 0)) >= bars()
+## Whether he can make `r` now: the materials, the energy, and (issue #753)
+## the place: `at` is where the bench is ("fire", "town", "deck"; "" anywhere).
+static func can_make(save: Dictionary, bag: Backpack, r: Dictionary, at := "") -> bool:
+	return has_materials(bag, r) and int(save.get("play", {}).get("energy", 0)) >= bars() and made_here(r, at)
+
+
+## Whether `r` can be made at `at` (its "where"; "" means anywhere).
+static func made_here(r: Dictionary, at: String) -> bool:
+	var where: Array = r.get("where", [])
+	return where.is_empty() or at == "" or where.has(at)
 
 
 # --- Making it ---------------------------------------------------------------------------
@@ -140,8 +147,8 @@ static func can_make(save: Dictionary, bag: Backpack, r: Dictionary) -> bool:
 ## and the time go, before the craft game: a failed craft loses them. Returns
 ## the Time Keeper's {"bars", "turned", "outcome"} ("outcome" is what a new
 ## day brought, Trip.dawn), or {} when he can't make it.
-static func start(save: Dictionary, bag: Backpack, r: Dictionary) -> Dictionary:
-	if not can_make(save, bag, r):
+static func start(save: Dictionary, bag: Backpack, r: Dictionary, at := "") -> Dictionary:
+	if not can_make(save, bag, r, at):
 		return {}
 	var from: Dictionary = r.get("from", {})
 	var spent := 0
@@ -184,6 +191,28 @@ static func worth(item: String, q: int) -> int:
 	return roundi(lerpf(float(p[0]), float(p[1]), clampf(q / top, 0.0, 1.0)))
 
 
+## What a craft makes at quality `q` (issue #753): its "makes", or a "roll"
+## (Crack a Cocona: the same in every game for the day and the place), or
+## its "bitter" item when it came out Normal (Open a Gosutam pressed too hard).
+static func made_item(save: Dictionary, r: Dictionary, q: int) -> String:
+	if str(r.get("bitter", "")) != "" and q <= 0:
+		return str(r.bitter)
+	var roll_id := str(r.get("roll", ""))
+	if roll_id != "":
+		var table: Dictionary = rules().get(roll_id, {})
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash("%s|%d|%s" % [roll_id, int(save.get("play", {}).get("day", 1)), str(save.get("location", ""))])
+		var sum := 0.0
+		for id in table:
+			sum += float(table[id])
+		var pick := rng.randf() * sum
+		for id in table:
+			pick -= float(table[id])
+			if pick <= 0.0:
+				return str(id)
+	return str(r.get("makes", ""))
+
+
 ## At least what went into a craft (`spent`, its pieces' worth), plus the
 ## rules' "worth_over" share for quality `q` (issue #757): a craft never
 ## loses money, even from a part cut from a 200-pearl fish.
@@ -208,7 +237,7 @@ static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, sh
 	if q >= 3:
 		Achievements.count(save, "prime_crafts")
 	Achievements.add_to_set(save, "recipes", str(r.get("id", "")))
-	var item := str(r.get("makes", ""))
+	var item := made_item(save, r, q)
 	if item != "":
 		var value := maxi(worth(item, q), worth_over(spent, q))
 		var data := Junk.catch_data(Junk.entry(item), value, str(save.get("location", "")))
@@ -442,6 +471,27 @@ static func use_line(save: Dictionary, bag: Backpack) -> bool:
 	return true
 
 
+## Girdol Tea drunk today (issue #753): steady hands, whatever the craving.
+static func steady(save: Dictionary) -> bool:
+	return int(effects(save).get("tea_day", -1)) == int(save.get("play", {}).get("day", 1))
+
+
+## The Steen craving's shake, unless he drank Girdol Tea today.
+static func shake(save: Dictionary) -> int:
+	return 0 if steady(save) else Steen.shake(save)
+
+
+## A Ride the Swell lost on the road: a Tarukapa Charm gets him through, and
+## it's spent (issue #753). Returns whether it did.
+static func use_charm(save: Dictionary, bag: Backpack) -> bool:
+	var charms := bag.fish().filter(func(p): return str(Junk.entry(str(p.item)).get("use", "")) == "charm")
+	if charms.is_empty():
+		return false
+	_take_one(bag, str(charms[0].item))
+	save.play.backpack = bag.to_dict()
+	return true
+
+
 ## A lit Fost Lamp in the backpack (issue #750): made fewer than "days" ago.
 static func has_lamp(save: Dictionary) -> bool:
 	var play: Dictionary = save.get("play", {})
@@ -495,6 +545,18 @@ static func use_carried(save: Dictionary, bag: Backpack, weather: String, night 
 					_take_one(bag, id)
 					effects(save)["lantern"] = true
 					used.append(id)
+			"tea":   # issue #753: when the craving shakes his hands
+				if Steen.shake(save) > 0 and not steady(save) and not used.has(id):
+					var teas := bag.fish().filter(func(h): return str(h.item) == id)
+					teas.sort_custom(func(a, b): return int(a.get("data", {}).get("quality", 0)) > int(b.get("data", {}).get("quality", 0)))   # the best brew first
+					var strong := int(teas[0].get("data", {}).get("quality", 0)) <= 0
+					bag.remove(teas[0])
+					effects(save)["tea_day"] = int(save.play.get("day", 1))
+					if strong:   # too strong: it costs a bar
+						save.play.energy = maxi(int(save.play.get("energy", 0)) - int(rules().get("tea", {}).get("strong_bars", 1)), 0)
+						used.append(id + ":strong")
+					else:
+						used.append(id)
 			"hook":   # issue #750: tied on when none is
 				if hook_left(save) <= 0 and not used.has(id):
 					var hooks := bag.fish().filter(func(h): return str(h.item) == id)
