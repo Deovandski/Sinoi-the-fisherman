@@ -301,6 +301,8 @@ func _test_cleaning() -> void:
 	var items := (made.items as Array).map(func(i): return str(i.item))
 	_check(bool(made.won) and items[0] == "junk_fish_meal" and items.has("junk_magatum_belly"), "meal and belly in the backpack (%s)" % str(items))
 	_check(int(made.value) == 110, "worth 1.1x the fish (%d)" % int(made.value))
+	var sets: Dictionary = Achievements.record(save).stats
+	_check((sets.get("cleaned", []) as Array).has("magatum") and (sets.get("craft_games", []) as Array).has("clean_the_catch"), "A Cut Above and Busy Hands count the cleaning")
 	_check(Crafting.held(bag, "junk_magatum_belly") >= 1 and Junk.is_part("junk_magatum_belly"), "the belly is a part, held")
 	_check(Junk.pieces(bag).size() == 1, "parts aren't junk for the cleanup bounty (only the boot)")
 	# A failed cleaning loses the fish.

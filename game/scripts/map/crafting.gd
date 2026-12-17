@@ -237,6 +237,7 @@ static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, sh
 	if q >= 3:
 		Achievements.count(save, "prime_crafts")
 	Achievements.add_to_set(save, "recipes", str(r.get("id", "")))
+	Achievements.add_to_set(save, "craft_games", str(r.get("game", "")))   # Busy Hands
 	var item := made_item(save, r, q)
 	if item != "":
 		var value := maxi(worth(item, q), worth_over(spent, q))
@@ -374,6 +375,8 @@ static func clean(save: Dictionary, bag: Backpack, fish_data: Dictionary, won: b
 	if not won:
 		return out
 	Achievements.count(save, "crafts")   # a craft; not a recipe, so Jack of All Trades still means the recipes
+	Achievements.add_to_set(save, "craft_games", clean_game())   # Busy Hands
+	Achievements.add_to_set(save, "cleaned", str(fish_data.get("fish", "")))   # A Cut Above
 	var place := str(save.get("location", ""))
 	for p in parts_for(fish_data, place, int(save.get("play", {}).get("day", 1))):
 		var data := Junk.catch_data(Junk.entry(str(p.item)), int(p.value), place)
