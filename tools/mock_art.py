@@ -2351,6 +2351,53 @@ def junk_icon(name):
         rect(img, 10, 1, 14, 5, "wood_dk")
         for x in range(10, 15):
             put(img, x, 1, "tan")
+    elif name == "salt":                       # goods (issue #753): a small sack of white salt
+        poly(img, [(4, 6), (12, 6), (13, 14), (3, 14)], "grey_lt")
+        rect(img, 5, 4, 11, 6, "white")
+        line(img, 5, 6, 11, 6, "wood")
+        for x, y in [(6, 9), (9, 11), (10, 8), (5, 12)]:
+            put(img, x, y, "white")
+    elif name == "salted_sabala":              # a stiff salted fish, white crust
+        ellipse(img, 8, 8, 6, 2.5, "blue")
+        poly(img, [(2, 8), (0, 5), (0, 11)], "blue")
+        for x in range(4, 13, 2):
+            put(img, x, 7, "white")
+            put(img, x + 1, 9, "white")
+        put(img, 12, 7, "ink")
+    elif name == "salted_tainhamu_roe":        # a golden slab of salted roe
+        rect(img, 3, 6, 13, 11, "gold")
+        for x in range(4, 13, 2):
+            put(img, x, 7, "yellow")
+            put(img, x + 1, 9, "orange")
+        line(img, 3, 12, 13, 12, "white")
+    elif name == "roasted_greenbread_beans":   # dark roasted beans
+        for x, y in [(5, 6), (10, 5), (7, 10), (11, 11), (4, 12)]:
+            ellipse(img, x, y, 2, 1.5, "wood_dk")
+            put(img, x, y - 1, "wood")
+    elif name == "girdol_tea":                 # a cup of yellow tea
+        rect(img, 3, 6, 11, 13, "grey_lt")
+        rect(img, 4, 7, 10, 9, "yellow")
+        line(img, 12, 8, 13, 9, "grey_lt")
+        line(img, 13, 10, 12, 11, "grey_lt")
+        put(img, 6, 4, "white")                 # steam
+        put(img, 8, 3, "white")
+    elif name == "tarukapa_charm":             # the head plate on a rope loop
+        line(img, 8, 1, 4, 6, "pine")
+        line(img, 8, 1, 12, 6, "pine")
+        ellipse(img, 8, 10, 5, 3, "green_dk")
+        ellipse(img, 8, 10, 3, 1.5, "cyan")
+    elif name == "cocona_water":               # a half shell of water
+        ellipse(img, 8, 10, 6, 4, "wood_dk")
+        ellipse(img, 8, 9, 5, 2, "cyan")
+        put(img, 6, 9, "white")
+    elif name == "gosutam_flesh":              # white segments in an open rind
+        ellipse(img, 8, 10, 6, 4, "plum_dk")
+        for x in (5, 8, 11):
+            disc(img, x, 9, 1.8, "white")
+    elif name == "bitter_gosutam":             # a mushed, darkened fruit
+        disc(img, 8, 9, 5, "wood_dk")
+        disc(img, 7, 8, 2.5, "plum_dk")
+        put(img, 10, 11, "green_dk")
     elif name == "rakuja_gel":             # crafted (issue #508): a jar of green gel
         rect(img, 4, 5, 12, 14, "grey_lt")
         rect(img, 5, 7, 11, 13, "green")

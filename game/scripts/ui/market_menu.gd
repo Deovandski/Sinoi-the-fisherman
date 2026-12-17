@@ -212,6 +212,14 @@ func _build() -> void:
 		gels.set_meta("section", "gels")
 		Explain.attach(gels, func() -> Dictionary: return {"title": tr("Nari Gel shop"), "text": tr("Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip.")})
 		tiles.append(gels)
+	# Goods to carry (issue #753): Sanbi Salt at Sanbi.
+	if not Junk.shop_at(place).is_empty():
+		var goods := UiParts.icon_tile(FishCatalog.art(str(Junk.shop_at(place)[0].item), 16), tr("Goods"), tr("Goods"), func():
+			var panel := GoodsShopPanel.open(self, place)
+			panel.closed.connect(func(): closed.emit()))
+		goods.set_meta("section", "goods")
+		Explain.attach(goods, func() -> Dictionary: return {"title": tr("Goods"), "text": tr("Things to carry for the craft bench, like Sanbi's salt for salting fish and roe.")})
+		tiles.append(goods)
 	if Food.has_restaurant(place):
 		var eat := UiParts.icon_tile(HudIcons.icon("eat"), tr("Eat"), tr("Restaurant"), _open_restaurant)
 		eat.set_meta("section", "eat")

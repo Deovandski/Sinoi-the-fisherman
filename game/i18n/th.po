@@ -47,6 +47,10 @@ msgstr "%s หายไปจากเป้ของเขาหนึ่งต
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
 msgstr "หนี้นอกระบบ 500 เพิร์ลที่ซันบีจะครบกำหนดในอีกสามวัน"
 
+#. data/junk.json: junk_salt.lore (a line about it)
+msgid "A bag of salt from Sanbi's salt works, for salting fish and roe."
+msgstr "เกลือหนึ่งถุงจากนาเกลือซันบี ไว้หมักปลาและไข่ปลา"
+
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
 msgstr "ฝูงบาการิซา"
@@ -140,6 +144,9 @@ msgstr "สร้อยคอหินจากก้นทะเล สวม�
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "ปกทาสีเขียวน้ำทะเล ขอบสีทอง"
+
+msgid "A cup for the craving: steady hands for the rest of the day."
+msgstr "ชาหนึ่งถ้วยแก้อยาก: มือนิ่งไปตลอดทั้งวัน"
 
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "แตะใต้ตาเล็กน้อย: ตอนกลางคืนปลากินเบ็ดเร็วขึ้นนิดหน่อยในทริปนี้"
@@ -238,6 +245,10 @@ msgstr "แหวนทองที่ใครทำหล่นน้ำ"
 #. data/achievements.json: a_good_tent.name
 msgid "A Good Tent"
 msgstr "เต็นท์ดีๆ"
+
+#. data/junk.json: junk_bitter_gosutam.lore (a line about it)
+msgid "A Gosutam pressed too hard when it was opened: everything inside has turned bitter."
+msgstr "โกซูตัมที่กดแรงเกินไปตอนแกะ ข้างในขมไปหมดแล้ว"
 
 msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
 msgstr "กราฟเฟรมที่มุมขวาบนของทุกหน้าจอ: เขียวคือลื่น แดงคือกระตุก"
@@ -558,6 +569,14 @@ msgstr "ข่าวลือ: \"รังของบลูโวเซนอ�
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
 msgstr "ข่าวลือ: \"เดอะสติงเกอร์ชนะแซนด์เวิร์มด้วยมือเปล่า\""
 
+#. data/crafting.json: salted_sabala.what (what it does)
+msgid "A Sabala salted for the road, the travel food of every Sanbi sailor. A snack: eaten, an energy bar back."
+msgstr "ซาบาลาหมักเกลือสำหรับเดินทาง เสบียงของกะลาสีซันบีทุกคน ของว่าง: กินแล้วได้พลังงานคืนหนึ่งขีด"
+
+#. data/junk.json: junk_salted_sabala.lore (a line about it)
+msgid "A salted Sabala: the travel food of every Sanbi sailor."
+msgstr "ซาบาลาหมักเกลือ: เสบียงเดินทางของกะลาสีซันบีทุกคน"
+
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
 msgstr "ซันบีที่โตไม่ขึ้นและหมดประกาย มันกินทุกอย่างที่เมืองทิ้งลงน้ำ และรสชาติก็อย่างนั้น: อาหารของคนจน"
@@ -650,6 +669,14 @@ msgstr "แตะตอนปลาตอดไม่มีผลอะไร"
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "แตะตอนปลาตอดทำให้ปลาตกใจ: ปลากินเบ็ดช้าลง %s วินาที"
+
+#. data/crafting.json: tarukapa_charm.what (what it does)
+msgid "A Tarukapa head plate tied to braided rope, a charm against drowning. The next Ride the Swell he loses on the road, it gets him through anyway."
+msgstr "แผ่นหัวทารูกาปาผูกกับเชือกถัก เครื่องรางกันจมน้ำ ครั้งหน้าที่เขาแพ้โต้คลื่นบนทาง มันจะพาเขาผ่านไปได้อยู่ดี"
+
+#. data/junk.json: junk_tarukapa_charm.lore (a line about it)
+msgid "A Tarukapa head plate tied to braided rope: a charm against drowning, Freeish folk say."
+msgstr "แผ่นหัวทารูกาปาผูกกับเชือกถัก: ชาวฟรีอิชว่าเป็นเครื่องรางกันจมน้ำ"
 
 #. data/restaurants.json: basi_pulp.about (what the dish is)
 msgid "A thick, filling paste, earthy and slightly bitter."
@@ -1248,6 +1275,10 @@ msgstr "เหลืออีก"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "วันนี้ที่นี่กินเบ็ดมากขึ้น เพราะอากาศและฤดูกาล"
+
+#. data/junk.json: junk_bitter_gosutam.name (junk or treasure from the World Lore)
+msgid "Bitter Gosutam"
+msgstr "โกซูตัมขม"
 
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
@@ -1891,6 +1922,10 @@ msgstr "กะลาโคโคนา"
 msgid "Cocona shell"
 msgstr "เปลือกโคโคนา"
 
+#. data/junk.json: junk_cocona_water.name (junk or treasure from the World Lore)
+msgid "Cocona Water"
+msgstr "น้ำโคโคนา"
+
 #. data/restaurants.json: cocona_stew.about (what the dish is)
 msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
 msgstr "โคโคนา รากไม้ และเนื้อย่างไฟ: สตูของโทเลอริดีม"
@@ -1992,6 +2027,14 @@ msgstr "ทดสอบภาระ CPU"
 #. data/fight_modes.json: crab_thieves.name
 msgid "Crab Thieves"
 msgstr "ปูขโมย"
+
+#. data/crafting.json: crack_a_cocona.name (a recipe: something Sinoi makes out of junk)
+msgid "Crack a Cocona"
+msgstr "ผ่าโคโคนา"
+
+#. data/crafting.json: crack_the_cocona.name (a craft game: how Sinoi makes something)
+msgid "Crack the Cocona"
+msgstr "ผ่าโคโคนากัน"
 
 msgid "*crack*"
 msgstr "*แกร๊ก*"
@@ -2567,6 +2610,10 @@ msgstr "ลากของมาที่นี่เพื่อดูคำอ
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "ลากปลาเข้าเป้ หรือปล่อยคืนไป"
+
+#. data/crafting.json: steep_the_tea.hint (how to play it)
+msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
+msgstr "ลากช้อนดันใบไม้และกิ่งไม้ออกห่างจากถ้วย อันหนักต้องดันแรงขึ้น"
 
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
@@ -3570,6 +3617,19 @@ msgstr "ตะขอชุบทอง"
 msgid "Girdol Flowers"
 msgstr "ดอกเกอร์ดอล"
 
+#. data/crafting.json: girdol_tea.what (what it does)
+msgid "Girdol flowers steeped by a fire or at an inn. On a trip, when the Steen craving shakes his hands, he drinks it: steady hands for the rest of the day. Steeped too long (Normal), it's too strong and costs an energy bar."
+msgstr "ดอกเกอร์ดอลชงข้างกองไฟหรือที่โรงเตี๊ยม ในทริป เมื่ออาการอยากสตีนทำให้มือสั่น เขาจะดื่ม: มือนิ่งไปตลอดทั้งวัน ชงนานไป (ธรรมดา) จะเข้มเกินและเสียพลังงานหนึ่งขีด"
+
+#. data/junk.json: junk_girdol_tea.lore (a line about it)
+msgid "Girdol flowers steeped into a lemony tea that settles the stomach and the nerves. Too much makes you sick."
+msgstr "ดอกเกอร์ดอลชงเป็นชารสมะนาว ช่วยให้ท้องและจิตใจสงบ ดื่มมากไปจะไม่สบาย"
+
+#. data/junk.json: junk_girdol_tea.name (junk or treasure from the World Lore)
+#. data/crafting.json: girdol_tea.name (a recipe: something Sinoi makes out of junk)
+msgid "Girdol Tea"
+msgstr "ชาเกอร์ดอล"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3674,6 +3734,9 @@ msgstr "ฉากจบดี"
 msgid "Good Mood Inn"
 msgstr "โรงเตี๊ยมกู๊ดมูด"
 
+msgid "Goods"
+msgstr "สินค้า"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
 msgstr "วัน’ดี’ของ’มัน’"
@@ -3693,6 +3756,10 @@ msgstr "รอบ’นี้’ได้’เยอะ’"
 #. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
 msgid "Gosutam"
 msgstr "โกซูตัม"
+
+#. data/junk.json: junk_gosutam_flesh.name (junk or treasure from the World Lore)
+msgid "Gosutam Flesh"
+msgstr "เนื้อโกซูตัม"
 
 #, c-format
 msgid "Got %s."
@@ -3739,6 +3806,14 @@ msgstr "เมล็ดกรีนเบรด"
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
 msgstr "แกนกรีนเบรด"
+
+#. data/junk.json: junk_roasted_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds roasted by a fire. They taste like chocolate."
+msgstr "เมล็ดกรีนเบรดคั่วข้างกองไฟ รสเหมือนช็อกโกแลต"
+
+#. data/crafting.json: roasted_greenbread_beans.what (what it does)
+msgid "Greenbread seeds roasted by a road fire. They taste like chocolate. A snack: eaten, an energy bar back."
+msgstr "เมล็ดกรีนเบรดคั่วที่กองไฟริมทาง รสเหมือนช็อกโกแลต ของว่าง: กินแล้วได้พลังงานคืนหนึ่งขีด"
 
 #. data/junk.json: junk_greenbread_beans.lore (a line about it)
 msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
@@ -4353,6 +4428,10 @@ msgstr "กดค้างเพื่อเล่น: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "กดค้างเพื่อเล่น: วางนิ้วค้างไว้"
 
+#. data/crafting.json: open_the_gosutam.hint (how to play it)
+msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
+msgstr "กดค้างเพื่อกดเปลือก ปล่อยเพื่อแกะ หยุดในระลอกคลื่น กดแรงไปจะขม"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "ใส่ซันบีได้ 4 ตัวข้างคันเบ็ด"
@@ -4499,6 +4578,10 @@ msgstr "ชุดขาวปักลายหลากสี"
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "อยู่ในกระเป๋าเป้ ไว้ให้เธอที่บ้านในซันบี"
+
+#, c-format
+msgid "In your backpack: %d"
+msgstr "ในกระเป๋าเป้: %d"
 
 #, c-format
 msgid "In your backpack: %s."
@@ -6060,6 +6143,12 @@ msgstr "มีแค่คันหนักแซฟไฟร์ที่รั
 msgid "only at %s"
 msgstr "เฉพาะที่ %s"
 
+msgid "Only by a fire on the road, or in a town."
+msgstr "เฉพาะที่กองไฟบนทาง หรือในเมือง"
+
+msgid "Only by a fire on the road."
+msgstr "เฉพาะที่กองไฟบนทาง"
+
 msgid "Only fish can be thrown away"
 msgstr "ทิ้งได้แค่ปลา"
 
@@ -6073,13 +6162,29 @@ msgstr "ขึ้นจาน!"
 msgid "Open"
 msgstr "เปิด"
 
+#. data/crafting.json: open_a_gosutam.name (a recipe: something Sinoi makes out of junk)
+msgid "Open a Gosutam"
+msgstr "แกะโกซูตัม"
+
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "ทะเลเปิด, เกาะ"
 
+#. data/crafting.json: open_the_gosutam.name (a craft game: how Sinoi makes something)
+msgid "Open the Gosutam"
+msgstr "แกะโกซูตัมกัน"
+
 #. data/achievements.json: open_water.name
 msgid "Open Water"
 msgstr "ทะเลเปิด"
+
+#. data/crafting.json: open_a_gosutam.what (what it does)
+msgid "Opened with care, the sweet flesh is a snack. Press too hard (Normal) and it turns bitter."
+msgstr "แกะอย่างระวัง เนื้อหวานเป็นของว่าง กดแรงไป (ธรรมดา) จะขม"
+
+#. data/crafting.json: crack_a_cocona.what (what it does)
+msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
+msgstr "ผ่าโคโคนาก็เหมือนเปิดกล่องสุ่ม: น้ำข้างใน กะลาที่ควรเก็บ หรือบางทีก็ได้ไข่มุก"
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -6469,6 +6574,10 @@ msgstr "กดหมุดเพื่อติดตามภารกิจ �
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
 msgstr "กด ดึงไปข้างหลังแล้วปล่อย: เหยื่อจะบินไปอีกทาง เกจบอกว่าคุณดึงแรงแค่ไหน มีขีดหนึ่งขีดต่อวงบนน้ำแต่ละวง ระวังลูกศรลม"
 
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "กด ดึงไปข้างหลังแล้วปล่อย: ก้อนหินจะพุ่งไปอีกทาง เล็งให้โดนวงเพื่อผ่ากะลา ระวังลม"
+
 msgid "Previous"
 msgstr "ก่อนหน้า"
 
@@ -6818,6 +6927,15 @@ msgstr "เหตุการณ์ระหว่างทาง"
 msgid "Road Runner"
 msgstr "นักวิ่งบนถนน"
 
+#. data/crafting.json: roast_the_beans.name (a craft game: how Sinoi makes something)
+msgid "Roast the Beans"
+msgstr "คั่วเมล็ด"
+
+#. data/junk.json: junk_roasted_greenbread_beans.name (junk or treasure from the World Lore)
+#. data/crafting.json: roasted_greenbread_beans.name (a recipe: something Sinoi makes out of junk)
+msgid "Roasted Greenbread Beans"
+msgstr "เมล็ดกรีนเบรดคั่ว"
+
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
 msgstr "ซันบีหิน"
@@ -7106,6 +7224,20 @@ msgstr "กะลาสีเลี้ยงแอมบิรุเป็นๆ
 msgid "Salauo"
 msgstr "ซาลาอูโอ"
 
+#. data/crafting.json: salt_it.name (a craft game: how Sinoi makes something)
+msgid "Salt It"
+msgstr "หมักเกลือ"
+
+#. data/junk.json: junk_salted_sabala.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_sabala.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Sabala"
+msgstr "ซาบาลาหมักเกลือ"
+
+#. data/junk.json: junk_salted_tainhamu_roe.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_tainhamu_roe.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Tainhamu Roe"
+msgstr "ไข่ปลาไทนยามูหมักเกลือ"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "เค็ม’ใน’ปาก’"
@@ -7177,6 +7309,10 @@ msgstr "อาณาจักรซันบี"
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
 msgstr "ตุ๊กตาผ้าซันบี"
+
+#. data/junk.json: junk_salt.name (junk or treasure from the World Lore)
+msgid "Sanbi Salt"
+msgstr "เกลือซันบี"
 
 #. data/junk.json: junk_sanbi_scales.name (junk or treasure from the World Lore)
 msgid "Sanbi Scales"
@@ -8030,6 +8166,9 @@ msgstr "อยู่’นิ่ง’ๆ’!"
 msgid "Steady"
 msgstr "สม่ำเสมอ"
 
+msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
+msgstr "มือนิ่งไปตลอดทั้งวัน แต่เข้มเกินไป: เสียพลังงานไปหนึ่งขีด"
+
 msgid "Steam Deck"
 msgstr "Steam Deck"
 
@@ -8060,6 +8199,10 @@ msgstr "สตีน’! สตีน’บอล’เดียว’ก็’�
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: Steen… do they have Steen there? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Steen’…dey’go’Steen’dere’?"
 msgstr "สตีน’…ที่’นั่น’มี’สตีน’ไหม’?"
+
+#. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
+msgid "Steep the Tea"
+msgstr "ชงชา"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8296,6 +8439,14 @@ msgstr "ไทนยามู"
 msgid "Tainhamu Roe"
 msgstr "ไข่ปลาไทนยามู"
 
+#. data/crafting.json: salted_tainhamu_roe.what (what it does)
+msgid "Tainhamu roe dried and salted: 'Sanbi gold', worth the most in Sanbi."
+msgstr "ไข่ปลาไทนยามูตากแห้งหมักเกลือ: 'ทองคำซันบี' มีค่ามากที่สุดในซันบี"
+
+#. data/junk.json: junk_salted_tainhamu_roe.lore (a line about it)
+msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
+msgstr "ไข่ปลาไทนยามู ตากแห้งหมักเกลือ: 'ทองคำซันบี'"
+
 msgid "Take away"
 msgstr "ซื้อกลับ"
 
@@ -8348,6 +8499,10 @@ msgstr "แตะตอนที่วงมาบรรจบกับด้า
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "แตะวงกลมแต่ละวงเมื่อวงนอกหดเข้ามา ตามลำดับตัวเลข วงลาก: กดค้างแล้วตามลูกบอล"
+
+#. data/crafting.json: salt_it.hint (how to play it)
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
+msgstr "แตะแต่ละวงเมื่อวงแหวนปิด ตามลำดับเลข วงลาก: กดค้างแล้วตามเกลือไป"
 
 msgid "Tap it to rub its belly."
 msgstr "แตะเพื่อลูบท้องมัน"
@@ -8406,6 +8561,11 @@ msgstr "แตะตามจังหวะ"
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
 msgstr "ทารูกาปา"
+
+#. data/junk.json: junk_tarukapa_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: tarukapa_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Tarukapa Charm"
+msgstr "เครื่องรางทารูกาปา"
 
 #. data/junk.json: junk_tarukapa_dish.name (junk or treasure from the World Lore)
 msgid "Tarukapa Dish"
@@ -8707,6 +8867,10 @@ msgstr "ตำนานแห่งตำนาน ข้อตกลงขอ�
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "สายลอยขึ้นเอง ลากสวิงเพื่อดันขอนไม้และน้ำแข็งออกจากทุ่น มันมาทั้งเร็วและช้า จากทุกทิศทาง และอันสีเข้มที่หนักต้องดันแรงกว่า"
 
+#. data/junk.json: junk_cocona_water.lore (a line about it)
+msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
+msgstr "น้ำเพียงเล็กน้อยในโคโคนา เนื้อกินที่ไปหมด สีของมันบอกว่าให้ผลอะไร"
+
 msgid "The loan is due when it was."
 msgstr "เงินกู้ยังครบกำหนดเท่าเดิม"
 
@@ -8829,6 +8993,9 @@ msgstr "โรงแรมซังเกนเอกัว"
 msgid "The taking at night, then game over"
 msgstr "การลักพาตัวยามค่ำคืน แล้วจบเกม"
 
+msgid "The Tarukapa Charm held: Sinoi made it!"
+msgstr "เครื่องรางทารูกาปาช่วยไว้: ซีนอยรอดแล้ว!"
+
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "ไทม์คีปเปอร์บอกเวลาเป็นครึ่งไทม์ฮังก์ มันเดินขณะที่คุณตกปลาและรอปลากินเบ็ด ตั้งแต่มอนนาโลว์เป็นกลางคืน มีปลาที่ยากกว่า อย่างปลาแฮช และขายได้ราคาดีกว่า แตะนาฬิกาเพื่อดูเพิ่ม"
 
@@ -8879,6 +9046,10 @@ msgstr[0] "เทศกาลไวต์ราวนดีจะเริ่ม
 #, c-format
 msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
 msgstr "ไวต์ราวนดีกำลังขึ้นมาจากไวต์แลนด์ และ %s จัดเทศกาลต้อนรับการมาถึงของพวกมัน"
+
+#. data/junk.json: junk_gosutam_flesh.lore (a line about it)
+msgid "The whitish flesh around a Gosutam's seeds, opened with care: sweet, like vanilla."
+msgstr "เนื้อสีขาวรอบเมล็ดโกซูตัม แกะอย่างระวัง: หวานเหมือนวานิลลา"
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "ตัวละครทั้งหมดโค้งให้คุณ คุณทำได้ดีกว่าซีนอยในซีรีส์ #HusbandOutWorld มาก"
@@ -8961,6 +9132,9 @@ msgstr "หมอกหนาลอยเข้ามา และเรือ�
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "มีของพุ่งเข้าหาซีนอย เลื่อนนิ้วซ้ายขวาเพื่อหลบ ยิ่งนานโดยไม่ชนยิ่งดี"
+
+msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
+msgstr "ของติดตัวสำหรับโต๊ะประดิษฐ์ เช่นเกลือซันบีไว้หมักปลาและไข่ปลา"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -9317,6 +9491,10 @@ msgstr "หมุน"
 
 msgid "Turn back"
 msgstr "เดินกลับ"
+
+#. data/crafting.json: roast_the_beans.hint (how to play it)
+msgid "Turn the beans in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "พลิกเมล็ดตามจังหวะ: ตีกลองเมื่อโน้ตแต่ละตัวถึงวงกลม โน้ตสีฟ้าตรงกลาง โน้ตสีดำที่ขอบ"
 
 msgid "Turn the coral!"
 msgstr "หมุนปะการัง!"

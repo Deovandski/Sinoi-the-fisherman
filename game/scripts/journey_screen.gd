@@ -421,7 +421,7 @@ func _night(i: int, extra: int, slow := 0) -> void:
 	card.chosen.connect(func(choice: Dictionary):
 		card.queue_free()
 		if choice.get("craft", false):   # craft, then pick the night again
-			var bench := CraftPanel.open(self, tr("By the fire."))
+			var bench := CraftPanel.open(self, tr("By the fire."), "fire")
 			bench.closed.connect(func(outcome: String):
 				_refresh()
 				if outcome == "threat" or outcome == "lost":
@@ -705,7 +705,7 @@ func _open_craft() -> void:
 		if c is RoadEventCard or c is LandGameRun:
 			return
 	_busy = true
-	var bench := CraftPanel.open(self, tr("On deck.") if on_water() else tr("By the fire."))
+	var bench := CraftPanel.open(self, tr("On deck.") if on_water() else tr("By the fire."), "deck" if on_water() else "fire")
 	bench.closed.connect(func(outcome: String):
 		if outcome == "threat" or outcome == "lost":
 			_save.play.journey = {}
@@ -837,7 +837,7 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		var escape := LandGameRun.new()
 		add_child(escape)
 		escape.hold = FightStage.first_time_hold(_save, "land:" + str(choice.play))
-		escape.shake = Steen.shake(_save)   # shaky hands while he craves (issue #435)
+		escape.shake = Crafting.shake(_save)   # shaky hands while he craves (issue #435), unless he drank Girdol Tea (#753)
 		# Days without Steen make the road's games harder too (issue #435).
 		var level := -1.0
 		var extra := Steen.difficulty(_save) + Awake.difficulty(_save) + ItanemaCare.difficulty(_save)
@@ -846,11 +846,16 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		escape.start(str(choice.play), tr(str(e.title)), level, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save))
 		escape.finished.connect(func(won: bool):
 			escape.queue_free()
+			var headline := tr("Made it!") if won else tr("Didn't make it.")
+			# A Tarukapa Charm (issue #753): a lost Ride the Swell, and it gets him through anyway.
+			if not won and str(choice.play) == "ride_the_swell" and Crafting.use_charm(_save, Bags.backpack(_save.play)):
+				won = true
+				headline = tr("The Tarukapa Charm held: Sinoi made it!")
 			if won:   # Road Runner, Every Escape (issue #513)
 				Achievements.count(_save, "land_won")
 				Achievements.add_to_set(_save, "land_games", str(choice.play))
 			card.visible = true
-			_resolve(card, choice.get("win" if won else "lose", {}), tr("Made it!") if won else tr("Didn't make it."), i))
+			_resolve(card, choice.get("win" if won else "lose", {}), headline, i))
 		return
 	_resolve(card, choice.get("do", {}), "", i)
 

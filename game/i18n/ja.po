@@ -47,6 +47,10 @@ msgstr "リュックから%sが1匹なくなっている。"
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
 msgstr "サンビでの500パールの高利貸しの借金が三日後に期限を迎える。"
 
+#. data/junk.json: junk_salt.lore (a line about it)
+msgid "A bag of salt from Sanbi's salt works, for salting fish and roe."
+msgstr "サンビの塩田の塩ひと袋。魚や卵を塩漬けにする。"
+
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
 msgstr "バガリサの群れ"
@@ -140,6 +144,9 @@ msgstr "海の底の石で作った首飾り。サンビのソウル・センド
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "海の緑に塗られ、金の縁取りの表紙。"
+
+msgid "A cup for the craving: steady hands for the rest of the day."
+msgstr "渇きに一杯：今日はもう手が震えない。"
 
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "目の下にひと塗り：この釣りの間、夜は魚が少し早く食いつく。"
@@ -238,6 +245,10 @@ msgstr "誰かが水に落とした金の指輪。"
 #. data/achievements.json: a_good_tent.name
 msgid "A Good Tent"
 msgstr "いいテント"
+
+#. data/junk.json: junk_bitter_gosutam.lore (a line about it)
+msgid "A Gosutam pressed too hard when it was opened: everything inside has turned bitter."
+msgstr "開けるとき強く押しすぎたゴスタム。中はすっかり苦くなった。"
 
 msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
 msgstr "どの画面でも右上にフレームのグラフを表示：緑はなめらか、赤はカクつき。"
@@ -558,6 +569,14 @@ msgstr "うわさ：「ブルーウォゼンズの隠れ家はフィエラの小
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
 msgstr "うわさ：「スティンガーが素手でサンドワームを倒したんだって」"
 
+#. data/crafting.json: salted_sabala.what (what it does)
+msgid "A Sabala salted for the road, the travel food of every Sanbi sailor. A snack: eaten, an energy bar back."
+msgstr "旅のために塩漬けにしたサバラ。サンビの船乗りみんなの旅の食べ物。おやつ：食べるとエネルギー1本回復。"
+
+#. data/junk.json: junk_salted_sabala.lore (a line about it)
+msgid "A salted Sabala: the travel food of every Sanbi sailor."
+msgstr "塩漬けのサバラ：サンビの船乗りみんなの旅の食べ物。"
+
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
 msgstr "小さいまま輝きを失ったサンビ。町が水に捨てるものを何でも食べ、味もそのとおり：貧しい人の食べ物。"
@@ -650,6 +669,14 @@ msgstr "前触れでタップしても何も起きない。"
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "前触れでタップすると魚が驚く：食いつきが%s秒遅れる。"
+
+#. data/crafting.json: tarukapa_charm.what (what it does)
+msgid "A Tarukapa head plate tied to braided rope, a charm against drowning. The next Ride the Swell he loses on the road, it gets him through anyway."
+msgstr "タルカパの頭の皿を編み縄に結んだ、おぼれないお守り。次に道でライド・ザ・スウェルに負けても、切り抜けさせてくれる。"
+
+#. data/junk.json: junk_tarukapa_charm.lore (a line about it)
+msgid "A Tarukapa head plate tied to braided rope: a charm against drowning, Freeish folk say."
+msgstr "タルカパの頭の皿を編み縄に結んだもの。おぼれないお守りだと、フリーイッシュの人は言う。"
 
 #. data/restaurants.json: basi_pulp.about (what the dish is)
 msgid "A thick, filling paste, earthy and slightly bitter."
@@ -1248,6 +1275,10 @@ msgstr "残り"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "天気と季節のおかげで、今日ここでよく食いつく。"
+
+#. data/junk.json: junk_bitter_gosutam.name (junk or treasure from the World Lore)
+msgid "Bitter Gosutam"
+msgstr "苦いゴスタム"
 
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
@@ -1891,6 +1922,10 @@ msgstr "ココナの殻"
 msgid "Cocona shell"
 msgstr "ココナの殻"
 
+#. data/junk.json: junk_cocona_water.name (junk or treasure from the World Lore)
+msgid "Cocona Water"
+msgstr "ココナの水"
+
 #. data/restaurants.json: cocona_stew.about (what the dish is)
 msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
 msgstr "ココナ、根菜、直火焼きの肉：トレリデメのシチュー。"
@@ -1992,6 +2027,14 @@ msgstr "CPU ストレステスト"
 #. data/fight_modes.json: crab_thieves.name
 msgid "Crab Thieves"
 msgstr "カニ泥棒"
+
+#. data/crafting.json: crack_a_cocona.name (a recipe: something Sinoi makes out of junk)
+msgid "Crack a Cocona"
+msgstr "ココナを割る"
+
+#. data/crafting.json: crack_the_cocona.name (a craft game: how Sinoi makes something)
+msgid "Crack the Cocona"
+msgstr "ココナを割ろう"
 
 msgid "*crack*"
 msgstr "*パキッ*"
@@ -2567,6 +2610,10 @@ msgstr "ここにドラッグすると説明が見られる"
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "魚をバックパックに入れるか、逃がしてください。"
+
+#. data/crafting.json: steep_the_tea.hint (how to play it)
+msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
+msgstr "スプーンをドラッグして、葉や枝をカップから押しのけよう。重いものは強く押すこと。"
 
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
@@ -3570,6 +3617,19 @@ msgstr "金メッキの針"
 msgid "Girdol Flowers"
 msgstr "ギルドルの花"
 
+#. data/crafting.json: girdol_tea.what (what it does)
+msgid "Girdol flowers steeped by a fire or at an inn. On a trip, when the Steen craving shakes his hands, he drinks it: steady hands for the rest of the day. Steeped too long (Normal), it's too strong and costs an energy bar."
+msgstr "たき火か宿で淹れたギルドルの花茶。釣りの途中、スティーンの渇きで手が震えたら飲む：今日はもう手が震えない。淹れすぎ（ふつう）は濃すぎて、エネルギーが1本減る。"
+
+#. data/junk.json: junk_girdol_tea.lore (a line about it)
+msgid "Girdol flowers steeped into a lemony tea that settles the stomach and the nerves. Too much makes you sick."
+msgstr "ギルドルの花を淹れた、レモンのようなお茶。胃と気持ちを落ち着かせる。飲みすぎると気分が悪くなる。"
+
+#. data/junk.json: junk_girdol_tea.name (junk or treasure from the World Lore)
+#. data/crafting.json: girdol_tea.name (a recipe: something Sinoi makes out of junk)
+msgid "Girdol Tea"
+msgstr "ギルドル茶"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3674,6 +3734,9 @@ msgstr "グッドエンディング"
 msgid "Good Mood Inn"
 msgstr "グッド・ムード・イン"
 
+msgid "Goods"
+msgstr "品物"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
 msgstr "い’い’日’だ’な’"
@@ -3693,6 +3756,10 @@ msgstr "こ’ん’か’い’は’た’い’りょ’う’"
 #. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
 msgid "Gosutam"
 msgstr "ゴスタム"
+
+#. data/junk.json: junk_gosutam_flesh.name (junk or treasure from the World Lore)
+msgid "Gosutam Flesh"
+msgstr "ゴスタムの果肉"
 
 #, c-format
 msgid "Got %s."
@@ -3739,6 +3806,14 @@ msgstr "グリーンブレッドの豆"
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
 msgstr "グリーンブレッドの芯"
+
+#. data/junk.json: junk_roasted_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds roasted by a fire. They taste like chocolate."
+msgstr "たき火で炒ったグリーンブレッドの種。チョコレートの味がする。"
+
+#. data/crafting.json: roasted_greenbread_beans.what (what it does)
+msgid "Greenbread seeds roasted by a road fire. They taste like chocolate. A snack: eaten, an energy bar back."
+msgstr "道のたき火で炒ったグリーンブレッドの種。チョコレートの味がする。おやつ：食べるとエネルギー1本回復。"
 
 #. data/junk.json: junk_greenbread_beans.lore (a line about it)
 msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
@@ -4353,6 +4428,10 @@ msgstr "長押しでプレイ：%s"
 msgid "Hold to play: keep a finger down"
 msgstr "長押しでプレイ：指を置いたままにしてね"
 
+#. data/crafting.json: open_the_gosutam.hint (how to play it)
+msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
+msgstr "長押しで皮を押し、離すと開く。波紋の内側で止めよう。押しすぎると苦くなる。"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿の横にサンビが 4 匹入る。"
@@ -4499,6 +4578,10 @@ msgstr "白い服に色とりどりの刺繍。"
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "バックパックへ。サンビの家で渡そう。"
+
+#, c-format
+msgid "In your backpack: %d"
+msgstr "バックパックに：%d"
 
 #, c-format
 msgid "In your backpack: %s."
@@ -6060,6 +6143,12 @@ msgstr "伝説の魚に耐えられるのは重いサファイアの竿だけ。
 msgid "only at %s"
 msgstr "%s だけ"
 
+msgid "Only by a fire on the road, or in a town."
+msgstr "道のたき火か、町でだけ。"
+
+msgid "Only by a fire on the road."
+msgstr "道のたき火でだけ。"
+
 msgid "Only fish can be thrown away"
 msgstr "捨てられるのは魚だけ"
 
@@ -6073,13 +6162,29 @@ msgstr "ディスクに乗れ！"
 msgid "Open"
 msgstr "開く"
 
+#. data/crafting.json: open_a_gosutam.name (a recipe: something Sinoi makes out of junk)
+msgid "Open a Gosutam"
+msgstr "ゴスタムを開ける"
+
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "外海、島"
 
+#. data/crafting.json: open_the_gosutam.name (a craft game: how Sinoi makes something)
+msgid "Open the Gosutam"
+msgstr "ゴスタムを開けよう"
+
 #. data/achievements.json: open_water.name
 msgid "Open Water"
 msgstr "大海原"
+
+#. data/crafting.json: open_a_gosutam.what (what it does)
+msgid "Opened with care, the sweet flesh is a snack. Press too hard (Normal) and it turns bitter."
+msgstr "そっと開ければ、甘い果肉はおやつ。押しすぎ（ふつう）だと苦くなる。"
+
+#. data/crafting.json: crack_a_cocona.what (what it does)
+msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
+msgstr "ココナを割るのはルートボックスを開けるようなもの。中の水、取っておく価値のある殻、たまに真珠。"
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -6469,6 +6574,10 @@ msgstr "ピンを押すとクエストを追跡し、もう一度押すとやめ
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
 msgstr "押して後ろに引き、離す：ルアーは反対へ飛ぶ。ゲージが引く強さを示し、水面の輪ごとに目盛りがある。風の矢印に注意。"
 
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "押して、後ろに引いて、離す：石は反対へ飛ぶ。輪に当てて殻を割ろう。風に注意。"
+
 msgid "Previous"
 msgstr "前へ"
 
@@ -6818,6 +6927,15 @@ msgstr "道中のできごと"
 msgid "Road Runner"
 msgstr "街道の走り屋"
 
+#. data/crafting.json: roast_the_beans.name (a craft game: how Sinoi makes something)
+msgid "Roast the Beans"
+msgstr "豆を炒る"
+
+#. data/junk.json: junk_roasted_greenbread_beans.name (junk or treasure from the World Lore)
+#. data/crafting.json: roasted_greenbread_beans.name (a recipe: something Sinoi makes out of junk)
+msgid "Roasted Greenbread Beans"
+msgstr "炒ったグリーンブレッドの豆"
+
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
 msgstr "岩サンビ"
@@ -7106,6 +7224,20 @@ msgstr "船乗りは甲板の樽で生きたアンビルを飼う。暴れ出し
 msgid "Salauo"
 msgstr "サラウオ"
 
+#. data/crafting.json: salt_it.name (a craft game: how Sinoi makes something)
+msgid "Salt It"
+msgstr "塩漬けにする"
+
+#. data/junk.json: junk_salted_sabala.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_sabala.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Sabala"
+msgstr "塩漬けサバラ"
+
+#. data/junk.json: junk_salted_tainhamu_roe.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_tainhamu_roe.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Tainhamu Roe"
+msgstr "塩漬けタイニャムの卵"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "く’ち’が’し’お’か’ら’い’"
@@ -7177,6 +7309,10 @@ msgstr "サンビ王国"
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
 msgstr "サンビの布人形"
+
+#. data/junk.json: junk_salt.name (junk or treasure from the World Lore)
+msgid "Sanbi Salt"
+msgstr "サンビの塩"
 
 #. data/junk.json: junk_sanbi_scales.name (junk or treasure from the World Lore)
 msgid "Sanbi Scales"
@@ -8030,6 +8166,9 @@ msgstr "じっ’と’し’て’ろ’！"
 msgid "Steady"
 msgstr "一定に"
 
+msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
+msgstr "今日はもう手が震えないが、濃すぎた：エネルギーが1本減った。"
+
 msgid "Steam Deck"
 msgstr "Steam Deck"
 
@@ -8060,6 +8199,10 @@ msgstr "スティーン’！ボ’ー’ル’いっ’こ’分’の’ステ
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: Steen… do they have Steen there? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Steen’…dey’go’Steen’dere’?"
 msgstr "ス’テ’ィ’ー’ン’…む’こ’う’に’あ’る’か’？"
+
+#. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
+msgid "Steep the Tea"
+msgstr "お茶を淹れる"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8296,6 +8439,14 @@ msgstr "タイニャム"
 msgid "Tainhamu Roe"
 msgstr "タイニャムの卵"
 
+#. data/crafting.json: salted_tainhamu_roe.what (what it does)
+msgid "Tainhamu roe dried and salted: 'Sanbi gold', worth the most in Sanbi."
+msgstr "干して塩漬けにしたタイニャムの卵：「サンビの黄金」。サンビで一番高く売れる。"
+
+#. data/junk.json: junk_salted_tainhamu_roe.lore (a line about it)
+msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
+msgstr "タイニャムの卵を干して塩漬けに：「サンビの黄金」。"
+
 msgid "Take away"
 msgstr "持ち帰り"
 
@@ -8348,6 +8499,10 @@ msgstr "輪が串のハンドルに重なる瞬間に、毎拍タップしよう
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "輪が閉じるタイミングで、番号順に円をタップ。ドラッグの円：押さえたままボールを追う。"
+
+#. data/crafting.json: salt_it.hint (how to play it)
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
+msgstr "輪が閉じるときに円をタップ。番号の順に。ドラッグの円は押さえて塩についていこう。"
 
 msgid "Tap it to rub its belly."
 msgstr "タップしておなかをなでる。"
@@ -8406,6 +8561,11 @@ msgstr "ビートに合わせてタップ"
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
 msgstr "タルカパ"
+
+#. data/junk.json: junk_tarukapa_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: tarukapa_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Tarukapa Charm"
+msgstr "タルカパのお守り"
 
 #. data/junk.json: junk_tarukapa_dish.name (junk or treasure from the World Lore)
 msgid "Tarukapa Dish"
@@ -8707,6 +8867,10 @@ msgstr "伝説の中の伝説。魚が自分の側を守るかぎり、サンビ
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "糸はひとりでに上がっていく。網をドラッグして流木や氷を浮きから押しのけよう。速いのも遅いのも、あらゆる角度から来る。黒っぽい重いやつは強く押さないと動かない。"
 
+#. data/junk.json: junk_cocona_water.lore (a line about it)
+msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
+msgstr "ココナが抱えるわずかな水。残りは果肉が占める。色で効き目がわかる。"
+
 msgid "The loan is due when it was."
 msgstr "期限はそのまま。"
 
@@ -8829,6 +8993,9 @@ msgstr "サンクン・エグア・ホテル"
 msgid "The taking at night, then game over"
 msgstr "夜の連れ去り、そしてゲームオーバー"
 
+msgid "The Tarukapa Charm held: Sinoi made it!"
+msgstr "タルカパのお守りがもった：シノイは切り抜けた！"
+
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "タイムキーパーは半タイムハンクで時を告げる。釣りをしたりアタリを待ったりすると進む：モナロウからは夜で、ハッシュの魚のような手ごわい魚が釣れて、高く売れる。時計をタップすると詳しく見られる。"
 
@@ -8879,6 +9046,10 @@ msgstr[0] "ホワイトラウンディー祭りまであと %d 日。"
 #, c-format
 msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
 msgstr "ホワイトラウンディーがホワイトランドからやって来る。%s では彼らの到来を祝う祭りが開かれる。"
+
+#. data/junk.json: junk_gosutam_flesh.lore (a line about it)
+msgid "The whitish flesh around a Gosutam's seeds, opened with care: sweet, like vanilla."
+msgstr "ゴスタムの種のまわりの白い果肉。そっと開ければ、バニラのように甘い。"
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "キャスト全員があなたにお辞儀をしている。#HusbandOutWorld シリーズのシノイよりずっと上手くやった。"
@@ -8961,6 +9132,9 @@ msgstr "濃い霧が立ちこめ、舟はのろのろとしか進まない。"
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "いろいろなものがシノイに向かってくる。指を左右に動かしてよけよう。ぶつからない時間が長いほど良い。"
+
+msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
+msgstr "作業台のための持ち物。魚や卵を塩漬けにするサンビの塩など。"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -9317,6 +9491,10 @@ msgstr "回す"
 
 msgid "Turn back"
 msgstr "引き返す"
+
+#. data/crafting.json: roast_the_beans.hint (how to play it)
+msgid "Turn the beans in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "リズムに合わせて豆を返そう：音符が円に来たら太鼓を叩く。水色の音符は中央、黒い音符は縁。"
 
 msgid "Turn the coral!"
 msgstr "サンゴを回せ！"

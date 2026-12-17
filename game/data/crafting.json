@@ -17,6 +17,11 @@
 		"'alt' (issue #750): a material that something else can stand in for (a Cocona shell for the vial, Nykuma mane for the Greenbread core).",
 		"Goods recipes (issue #757; Deovandski, Q1: \"yes. He can craft and sell.\"): Black Ink, Karkoi Scale Buttons, the Rusiara Whistle, the Botoruka Love Charm (worth twice as much in Deltacross: its 'markets' in junk.json) and the Bagarisa Fur Toothbrush (its wood is Someone's Picker, the only wood that comes up). From the World Lore's Crafted from Junk and Household › Bathroom (Q&A P15).",
 		"'worth_over' (issue #757): a made item is worth at least what went into it, plus this share by quality (Normal to Prime), so a craft never loses money: a part cut from a 200-pearl Bozumola is worth far more than the ink's usual price.",
+		"Road recipes (issue #753; Deovandski, 2026-12-13: \"I agree with all of it.\"): Salted Sabala and Salted Tainhamu Roe (with salt bought in Sanbi, junk.json 'shop'), Roasted Greenbread Beans, Girdol Tea, the Tarukapa Charm, Crack a Cocona and Open a Gosutam. From the World Lore's Fauna (Sabala, Tainhamu), Flora (Greenbread, Girdol, Cocona, Gosutam) and Crafted from Junk (Q&A P15).",
+		"'where' (issue #753): where a recipe can be made, when not everywhere: 'fire' (a road fire, or the bench on the road) and 'town' (a town's bench, where the inns are).",
+		"A recipe's 'from' may name a fish (Salted Sabala takes a Sabala).",
+		"'roll' (Crack a Cocona): what comes out is one of rules' list by weight, the same in every game for the day and the place. 'bitter' (Open a Gosutam): a Normal result makes that item instead (pressed too hard).",
+		"'tea': Girdol Tea, drunk by itself on a trip when the Steen craving shakes his hands: steady hands for the rest of that day; a Normal one is too strong and costs 'strong_bars'. The Tarukapa Charm: the next Ride the Swell lost on the road counts as made it, and the charm is spent. Food ('use': 'food', 'bars'): a snack, eaten like a take-away dish.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {
@@ -30,6 +35,8 @@
 			"wait": 0.5
 		},
 		"worth_over": [0.05, 0.1, 0.15, 0.2],
+		"cocona": {"junk_cocona_water": 5, "junk_cocona_shell": 3, "junk_loose_pearl": 1},
+		"tea": {"strong_bars": 1},
 		"hook": {"fights": 3, "head_start": 0.02, "prime": 0.025},
 		"lantern": {"wait": 0.8},
 		"lamp": {"days": 30, "share": 0.5, "events": ["wozen_pack", "blue_wozens", "bagarisa_herd", "walking_skin", "crocus"]},
@@ -155,6 +162,66 @@
 			"makes": "junk_bagarisa_fur_toothbrush",
 			"game": "bind_the_brush",
 			"what": "Bagarisa fur bound to a bit of wood: somebody's lost picker makes a fine handle."
+		},
+		{
+			"id": "salted_sabala",
+			"name": "Salted Sabala",
+			"from": {"sabala": 1, "junk_salt": 1},
+			"makes": "junk_salted_sabala",
+			"game": "salt_it",
+			"what": "A Sabala salted for the road, the travel food of every Sanbi sailor. A snack: eaten, an energy bar back."
+		},
+		{
+			"id": "salted_tainhamu_roe",
+			"name": "Salted Tainhamu Roe",
+			"from": {"junk_tainhamu_roe": 2, "junk_salt": 1},
+			"makes": "junk_salted_tainhamu_roe",
+			"game": "salt_it",
+			"what": "Tainhamu roe dried and salted: 'Sanbi gold', worth the most in Sanbi."
+		},
+		{
+			"id": "roasted_greenbread_beans",
+			"name": "Roasted Greenbread Beans",
+			"from": {"junk_greenbread_beans": 3},
+			"where": ["fire"],
+			"makes": "junk_roasted_greenbread_beans",
+			"game": "roast_the_beans",
+			"what": "Greenbread seeds roasted by a road fire. They taste like chocolate. A snack: eaten, an energy bar back."
+		},
+		{
+			"id": "girdol_tea",
+			"name": "Girdol Tea",
+			"from": {"junk_girdol_flowers": 2},
+			"where": ["fire", "town"],
+			"makes": "junk_girdol_tea",
+			"game": "steep_the_tea",
+			"what": "Girdol flowers steeped by a fire or at an inn. On a trip, when the Steen craving shakes his hands, he drinks it: steady hands for the rest of the day. Steeped too long (Normal), it's too strong and costs an energy bar."
+		},
+		{
+			"id": "tarukapa_charm",
+			"name": "Tarukapa Charm",
+			"from": {"junk_tarukapa_dish": 1, "junk_braided_rope": 1},
+			"makes": "junk_tarukapa_charm",
+			"game": "tie_the_charm",
+			"what": "A Tarukapa head plate tied to braided rope, a charm against drowning. The next Ride the Swell he loses on the road, it gets him through anyway."
+		},
+		{
+			"id": "crack_a_cocona",
+			"name": "Crack a Cocona",
+			"from": {"junk_cocona": 1},
+			"makes": "junk_cocona_water",
+			"roll": "cocona",
+			"game": "crack_the_cocona",
+			"what": "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
+		},
+		{
+			"id": "open_a_gosutam",
+			"name": "Open a Gosutam",
+			"from": {"junk_gosutam": 1},
+			"makes": "junk_gosutam_flesh",
+			"bitter": "junk_bitter_gosutam",
+			"game": "open_the_gosutam",
+			"what": "Opened with care, the sweet flesh is a snack. Press too hard (Normal) and it turns bitter."
 		}
 	],
 	"games": [
@@ -248,6 +315,41 @@
 			"hint": "Bind in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge.",
 			"engine": "tap_tempo",
 			"tuning": {"bpm": [85, 105], "roll": [0.0, 0.0], "both": [-0.3, 0.0]}
+		},
+		{
+			"id": "salt_it",
+			"name": "Salt It",
+			"hint": "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt.",
+			"engine": "beat_notes",
+			"tuning": {"bpm": [90, 110]}
+		},
+		{
+			"id": "roast_the_beans",
+			"name": "Roast the Beans",
+			"hint": "Turn the beans in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge.",
+			"engine": "tap_tempo",
+			"tuning": {"bpm": [80, 100], "roll": [0.0, 0.0], "both": [-0.3, -0.1]}
+		},
+		{
+			"id": "steep_the_tea",
+			"name": "Steep the Tea",
+			"hint": "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove.",
+			"engine": "line_guard",
+			"tuning": {"speed": [26, 40]}
+		},
+		{
+			"id": "crack_the_cocona",
+			"name": "Crack the Cocona",
+			"hint": "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind.",
+			"engine": "slingshot_cast",
+			"tuning": {"wind": [2, 10]}
+		},
+		{
+			"id": "open_the_gosutam",
+			"name": "Open the Gosutam",
+			"hint": "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter.",
+			"engine": "cast_length",
+			"tuning": {"drift": [0, 4]}
 		}
 	]
 }

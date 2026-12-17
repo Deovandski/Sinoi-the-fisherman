@@ -30,6 +30,7 @@ func _init() -> void:
 	_test_part_prices()
 	_test_gear_recipes_750()
 	_test_goods_757()
+	_test_road_recipes_753()
 	_check(SaveManagerScript.VERSION >= 52, "the save knows crafting (version 52)")
 	if _failures == 0:
 		print("CRAFTING OK")
@@ -38,7 +39,7 @@ func _init() -> void:
 
 func _test_data() -> void:
 	var recipes := Crafting.recipes()
-	_check(recipes.size() == 14, "fourteen recipes: the four Deo approved, five fishing gear (#750) and five goods (#757) (%d)" % recipes.size())
+	_check(recipes.size() == 21, "21 recipes: the four Deo approved, five fishing gear (#750), five goods (#757) and seven road recipes (#753) (%d)" % recipes.size())
 	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring", "cut_bait_sabala", "luchuka_tooth_hook", "nutaranha_line", "hotasol_lantern", "fost_lamp", "black_ink", "karkoi_scale_buttons", "rusiara_whistle", "botoruka_love_charm", "bagarisa_fur_toothbrush"]:
 		_check(not Crafting.recipe(id).is_empty(), "%s is a recipe" % id)
 	_check(Crafting.recipe("rakuja_gel").is_empty(), "Rakuja Gel is a nari gel: a Nari Gel shop makes it, not Sinoi (#755)")
@@ -46,7 +47,7 @@ func _test_data() -> void:
 		var from: Dictionary = r.get("from", {})
 		_check(not from.is_empty() and str(r.get("name", "")) != "" and str(r.get("what", "")) != "", "%s: a name, what it does, and what it takes" % r.id)
 		for item in from:
-			_check(Junk.is_junk(str(item)), "%s takes %s, a junk item" % [r.id, item])
+			_check(Junk.is_junk(str(item)) or not FishCatalog.entry(str(item)).is_empty(), "%s takes %s, a junk item or a fish (#753)" % [r.id, item])
 		var makes := str(r.get("makes", ""))
 		_check(makes != "" and Junk.is_junk(makes) and FishCatalog.art(makes, 16) != null and FishCatalog.art(makes, 32) != null, "%s makes %s, a backpack item with its pictures (#508)" % [r.id, makes])
 		_check(not Crafting.game(str(r.game)).is_empty(), "%s has its craft game" % r.id)
@@ -429,6 +430,77 @@ func _test_goods_757() -> void:
 	_check(Junk.price(charm, "Deltacross") == 24 and Junk.price(charm, "Sanbi") == 12, "a love charm sells for twice as much in Deltacross")
 	# The toothbrush's wood is Someone's Picker.
 	_check((Crafting.recipe("bagarisa_fur_toothbrush").from as Dictionary).has("junk_someones_picker"), "the toothbrush's handle is somebody's picker")
+
+
+## Road recipes (issue #753): salt from Sanbi, made snacks, the tea, the
+## charm, the Cocona's roll and the bitter Gosutam.
+func _test_road_recipes_753() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 10
+	var bag := Bags.backpack(save.play)
+	_check(Junk.shop_at("Sanbi").size() == 1 and Junk.shop_at("Forway").is_empty(), "salt is sold at Sanbi only")
+	_check(bool(Junk.buy(save, bag, "junk_salt", "Sanbi").ok) and int(save.pearls) == 8 and Crafting.held(bag, "junk_salt") == 1, "a bag of salt for 2")
+	_check(str(Junk.buy(save, bag, "junk_salt", "Forway").reason) == "shop", "not at Forway")
+	save.pearls = 1
+	_check(str(Junk.buy(save, bag, "junk_salt", "Sanbi").reason) == "pearls", "not without the balls")
+	# Salted Sabala: a fish and the salt.
+	var fish := bag.add_to_hand("sabala", 0, {"fish": "sabala", "value": 2, "quality": 0, "size_cm": 30})
+	bag.place(fish, bag.first_fit(fish))
+	Crafting.notice(save, bag)
+	var r := Crafting.recipe("salted_sabala")
+	_check(_ids(Crafting.known(save)).has("salted_sabala") and Crafting.can_make(save, bag, r), "a Sabala and salt: he can salt it")
+	_check(CraftPanel.material_name(r, "sabala") == "Sabala", "the card names the fish")
+	var sp := Crafting.start(save, bag, r)
+	var made := Crafting.finish(save, bag, r, true, 0.2, int(sp.spent))
+	_check(str(made.item) == "junk_salted_sabala" and Crafting.held(bag, "sabala") == 0, "salted")
+	# A made snack is eaten like a dish.
+	save.play.energy = 2
+	_check(Food.is_snack("junk_salted_sabala") and Food.bites(bag) == 1, "it's a snack in the backpack")
+	var ate := Food.eat_carried(save, bag)
+	_check(int(ate.bars) == 1 and int(save.play.energy) == 3 and Food.bites(bag) == 0, "eaten: an energy bar back")
+	# Only by a fire.
+	var beans := Crafting.recipe("roasted_greenbread_beans")
+	for i in 3:
+		_add(bag, "junk_greenbread_beans")
+	Crafting.notice(save, bag)
+	_check(not Crafting.can_make(save, bag, beans, "town") and Crafting.can_make(save, bag, beans, "fire"), "beans roast only by a road fire")
+	_check(CraftPanel.why_not(save, bag, beans, true, "town") != "", "and the card says why")
+	_check(Crafting.made_here(Crafting.recipe("girdol_tea"), "town") and not Crafting.made_here(Crafting.recipe("girdol_tea"), "deck"), "tea by a fire or in a town, not on deck")
+	# Girdol Tea: steady hands for the day; a Normal one costs a bar.
+	var s2: Dictionary = SaveManagerScript.default_data()
+	var b2 := Bags.backpack(s2.play)
+	var tea := b2.add_to_hand("junk_girdol_tea", 0, {"fish": "junk_girdol_tea", "junk": true, "value": 4, "quality": 0})
+	b2.place(tea, b2.first_fit(tea))
+	s2.play.energy = 5
+	_check(Crafting.use_carried(s2, b2, "clear").is_empty(), "no craving, no tea")
+	s2.play.steen = {"sticks": 0, "without": 5}   # days without Steen: craving
+	_check(Steen.shake(s2) > 0, "five days without Steen: shaky hands")
+	if Steen.shake(s2) > 0:
+		_check(Crafting.use_carried(s2, b2, "clear") == ["junk_girdol_tea:strong"] and int(s2.play.energy) == 4, "craving: a too-strong tea, a bar lost")
+		_check(Crafting.steady(s2) and Crafting.shake(s2) == 0, "steady hands for the rest of the day")
+		s2.play.day = int(s2.play.day) + 1
+		_check(not Crafting.steady(s2), "the next day the craving's back")
+	# The Tarukapa Charm.
+	var s3: Dictionary = SaveManagerScript.default_data()
+	var b3 := Bags.backpack(s3.play)
+	_check(not Crafting.use_charm(s3, b3), "no charm, no help")
+	_add(b3, "junk_tarukapa_charm")
+	_check(Crafting.use_charm(s3, b3) and Crafting.held(b3, "junk_tarukapa_charm") == 0, "a lost swell: the charm gets him through, and it's spent")
+	# Crack a Cocona: the same roll for the day and the place.
+	var s4: Dictionary = SaveManagerScript.default_data()
+	s4.location = "Sanbi"
+	var cocona := Crafting.recipe("crack_a_cocona")
+	var first := Crafting.made_item(s4, cocona, 2)
+	_check(first == Crafting.made_item(s4, cocona, 2) and (Crafting.rules().cocona as Dictionary).has(first), "the Cocona gives %s, the same every time that day there" % first)
+	var kinds := {}
+	for day in range(1, 60):
+		s4.play.day = day
+		kinds[Crafting.made_item(s4, cocona, 2)] = true
+	_check(kinds.size() >= 2, "other days, other Coconas (%s)" % str(kinds.keys()))
+	# Open a Gosutam: Normal is bitter.
+	var gosutam := Crafting.recipe("open_a_gosutam")
+	_check(Crafting.made_item(s4, gosutam, 0) == "junk_bitter_gosutam" and Crafting.made_item(s4, gosutam, 2) == "junk_gosutam_flesh", "pressed too hard it's bitter, opened well it's flesh")
+	_check(Food.is_snack("junk_gosutam_flesh") and not Food.is_snack("junk_bitter_gosutam"), "the flesh is a snack, the bitter one isn't")
 
 
 func _add(bag: Backpack, item: String) -> void:

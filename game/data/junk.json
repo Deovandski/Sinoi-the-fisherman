@@ -23,6 +23,7 @@
 		"'meal_buyers' (the World Lore, Kingdoms.md › Sanbi › Economy: fish meal is exported to Gandew and Tolerideme for farming): their markets pay 'factor' times Fish Meal's worth.",
 		"A part's 'markets' pays more at those places, times its worth (Sanbi Scales and Magatum Belly at Sanbi, which exports clothing made with the scales and prizes the belly).",
 		"'forage' items (issue #747; Deovandski, 2026-12-13: \"I agree with all of it.\") never come up on the line either: the road hands them over, from a won land game, a road event's choice, or a find by the roadside (road_events.json 'loot' and 'forage'). Their names and lines are the World Lore's (Flora.md, Fauna › Bagarisa; Q&A P15). Lehuj is goods only (Deo, Q4: \"goods only.\").",
+		"'shop' (issue #753): things a market sells to carry, by place and price: Sanbi Salt at Sanbi (the World Lore, Kingdoms.md › Sanbi › Economy: salt production), for Salted Sabala and Salted Tainhamu Roe. Kind 'goods': never on the line.",
 		"Chances, weights, worth, shapes and the cleanup pay are Claude's first guess, to tune by playing."
 	],
 	"rules": {
@@ -34,6 +35,7 @@
 		},
 		"stone_buyers": {"item": "junk_spent_nari_stone", "places": ["Forway", "Sanbi", "Tolerideme", "Freeish", "Gandew"], "factor": 4},
 		"meal_buyers": {"item": "junk_fish_meal", "places": ["Gandew", "Tolerideme"], "factor": 3},
+		"shop": {"junk_salt": {"places": ["Sanbi"], "pearls": 2}},
 		"cleanup": {"pearls": 2, "per_day": 3},
 		"hash": {
 			"share": {"1": 0.3, "2": 0.2, "3": 0.08},
@@ -76,6 +78,15 @@
 		{"id": "junk_rusiara_whistle", "kind": "crafted", "name": "Rusiara Whistle", "lore": "A dried Rusiara bladder. It still hums when blown into: a musical whistle.", "pearls": [8, 12], "shape": ["X"], "weight": 0},
 		{"id": "junk_botoruka_love_charm", "kind": "crafted", "name": "Botoruka Love Charm", "lore": "Dried Botoruka frills tied with braided rope. A love charm, worth the most in Deltacross.", "pearls": [10, 15], "shape": ["X"], "weight": 0, "markets": {"Deltacross": 2}},
 		{"id": "junk_bagarisa_fur_toothbrush", "kind": "crafted", "name": "Bagarisa Fur Toothbrush", "lore": "Bagarisa fur bound to a wooden handle: a toothbrush.", "pearls": [10, 12], "shape": ["X"], "weight": 0},
+		{"id": "junk_salt", "kind": "goods", "name": "Sanbi Salt", "lore": "A bag of salt from Sanbi's salt works, for salting fish and roe.", "pearls": [1, 1], "shape": ["X"], "weight": 0},
+		{"id": "junk_salted_sabala", "kind": "crafted", "name": "Salted Sabala", "lore": "A salted Sabala: the travel food of every Sanbi sailor.", "pearls": [4, 6], "shape": ["X"], "weight": 0, "use": "food", "bars": 1},
+		{"id": "junk_salted_tainhamu_roe", "kind": "crafted", "name": "Salted Tainhamu Roe", "lore": "Tainhamu roe, dried and salted: 'Sanbi gold'.", "pearls": [15, 25], "shape": ["X"], "weight": 0, "markets": {"Sanbi": 1.5}},
+		{"id": "junk_roasted_greenbread_beans", "kind": "crafted", "name": "Roasted Greenbread Beans", "lore": "Greenbread seeds roasted by a fire. They taste like chocolate.", "pearls": [4, 6], "shape": ["X"], "weight": 0, "use": "food", "bars": 1},
+		{"id": "junk_girdol_tea", "kind": "crafted", "name": "Girdol Tea", "lore": "Girdol flowers steeped into a lemony tea that settles the stomach and the nerves. Too much makes you sick.", "pearls": [3, 5], "shape": ["X"], "weight": 0, "use": "tea"},
+		{"id": "junk_tarukapa_charm", "kind": "crafted", "name": "Tarukapa Charm", "lore": "A Tarukapa head plate tied to braided rope: a charm against drowning, Freeish folk say.", "pearls": [12, 18], "shape": ["X"], "weight": 0, "use": "charm"},
+		{"id": "junk_cocona_water", "kind": "crafted", "name": "Cocona Water", "lore": "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does.", "pearls": [1, 2], "shape": ["X"], "weight": 0, "use": "food", "bars": 1},
+		{"id": "junk_gosutam_flesh", "kind": "crafted", "name": "Gosutam Flesh", "lore": "The whitish flesh around a Gosutam's seeds, opened with care: sweet, like vanilla.", "pearls": [3, 5], "shape": ["X"], "weight": 0, "use": "food", "bars": 1},
+		{"id": "junk_bitter_gosutam", "kind": "crafted", "name": "Bitter Gosutam", "lore": "A Gosutam pressed too hard when it was opened: everything inside has turned bitter.", "pearls": [1, 1], "shape": ["X"], "weight": 0},
 		{"id": "junk_fish_meal", "kind": "part", "name": "Fish Meal", "lore": "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms.", "pearls": [0, 1], "shape": ["X"], "weight": 0},
 		{"id": "junk_fish_oil", "kind": "part", "name": "Fish Oil", "lore": "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things.", "pearls": [2, 4], "shape": ["X"], "weight": 0},
 		{"id": "junk_sanbi_scales", "kind": "part", "name": "Sanbi Scales", "lore": "Scales for artisans to work on. Sanbi exports clothing made with them.", "pearls": [3, 6], "shape": ["X"], "weight": 0, "markets": {"Sanbi": 1.5}},

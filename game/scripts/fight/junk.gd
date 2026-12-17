@@ -155,6 +155,40 @@ static func factor(place: String, id: String) -> float:
 	return float((entry(id).get("markets", {}) as Dictionary).get(place, 1.0))
 
 
+## What `place`'s market sells to carry (issue #753, rules "shop": Sanbi
+## Salt at Sanbi): [{"item", "pearls"}].
+static func shop_at(place: String) -> Array:
+	var out := []
+	var shop: Dictionary = rules().get("shop", {})
+	for item in shop:
+		if (shop[item].get("places", []) as Array).has(place):
+			out.append({"item": str(item), "pearls": int(shop[item].get("pearls", 1))})
+	return out
+
+
+## Buys one `item` from `place`'s shop into the backpack. Returns {"ok",
+## "reason": "pearls" | "room" | "shop" | ""}.
+static func buy(save: Dictionary, bag: Backpack, item: String, place: String) -> Dictionary:
+	var price := -1
+	for s in shop_at(place):
+		if str(s.item) == item:
+			price = int(s.pearls)
+	if price < 0:
+		return {"ok": false, "reason": "shop"}
+	if int(save.get("pearls", 0)) < price:
+		return {"ok": false, "reason": "pearls"}
+	var e := entry(item)
+	var piece := bag.add_to_hand(item, 0, catch_data(e, int((e.get("pearls", [0, 0]) as Array)[0]), place))
+	var cell := bag.first_fit(piece)
+	if cell.x < 0:
+		bag.remove(piece)
+		return {"ok": false, "reason": "room"}
+	bag.place(piece, cell)
+	save.pearls = int(save.pearls) - price
+	save.play.backpack = bag.to_dict()
+	return {"ok": true, "reason": ""}
+
+
 ## Whether `place` buys Fish Meal in bulk (issue #745).
 static func is_meal_buyer(place: String) -> bool:
 	return (rules().get("meal_buyers", {}).get("places", []) as Array).has(place)

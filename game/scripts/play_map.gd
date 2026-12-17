@@ -1250,7 +1250,7 @@ func _open_restaurant() -> void:
 ## and backpack as the crafts left them.
 func _open_craft() -> void:
 	var where := tr("At home in %s.") % tr(_selected) if Inn.at_home(SaveManager.data) else tr("In %s.") % tr(_selected)
-	var bench := CraftPanel.open(self, where)
+	var bench := CraftPanel.open(self, where, "town")
 	bench.closed.connect(func(outcome: String):
 		if outcome == "threat" or outcome == "lost":
 			get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))

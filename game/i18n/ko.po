@@ -47,6 +47,10 @@ msgstr "배낭에서 %s 한 마리가 사라졌어요."
 msgid "A 500 pearl shark loan at Sanbi falls due in three days."
 msgstr "산비에서 빌린 500펄 사채가 사흘 뒤 만기예요."
 
+#. data/junk.json: junk_salt.lore (a line about it)
+msgid "A bag of salt from Sanbi's salt works, for salting fish and roe."
+msgstr "산비 염전의 소금 한 자루. 생선과 알을 절이는 데 쓴다."
+
 #. data/road_events.json: bagarisa_herd.title (an event on the road; kid friendly, plain words)
 msgid "A Bagarisa herd"
 msgstr "바가리사 떼"
@@ -140,6 +144,9 @@ msgstr "바다 밑바닥 돌로 만든 목걸이. 산비의 소울 센드 어웨
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "바다색 초록으로 칠하고 금테를 두른 표지."
+
+msgid "A cup for the craving: steady hands for the rest of the day."
+msgstr "갈망을 달래는 한 잔: 오늘 남은 동안 손이 떨리지 않는다."
 
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "눈 밑에 살짝: 이번 낚시 동안 밤에는 물고기가 조금 더 빨리 물어요."
@@ -238,6 +245,10 @@ msgstr "누군가 물에 빠뜨린 금반지."
 #. data/achievements.json: a_good_tent.name
 msgid "A Good Tent"
 msgstr "좋은 천막"
+
+#. data/junk.json: junk_bitter_gosutam.lore (a line about it)
+msgid "A Gosutam pressed too hard when it was opened: everything inside has turned bitter."
+msgstr "깔 때 너무 세게 누른 고수탐. 속이 몽땅 써졌다."
 
 msgid "A graph of the frames at the top right of every screen: green is smooth, red is a hitch."
 msgstr "모든 화면 오른쪽 위에 프레임 그래프가 나와요: 초록은 부드러움, 빨강은 끊김."
@@ -558,6 +569,14 @@ msgstr "소문: \"블루 워젠스 소굴은 피에라의 오두막 근처래.\"
 msgid "A rumour: \"The Stinger beat a Sand Worm with his bare hands.\""
 msgstr "소문: \"스팅어가 맨손으로 샌드 웜을 이겼대.\""
 
+#. data/crafting.json: salted_sabala.what (what it does)
+msgid "A Sabala salted for the road, the travel food of every Sanbi sailor. A snack: eaten, an energy bar back."
+msgstr "길 떠날 때 소금에 절인 사발라. 산비 선원 모두의 여행 식량. 간식: 먹으면 에너지 1칸 회복."
+
+#. data/junk.json: junk_salted_sabala.lore (a line about it)
+msgid "A salted Sabala: the travel food of every Sanbi sailor."
+msgstr "소금에 절인 사발라: 산비 선원 모두의 여행 식량."
+
 #. data/fish.json: dock_sanbi.lore
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
 msgstr "작게 자라 빛을 잃은 산비. 도시가 물에 버리는 건 뭐든 먹고, 맛도 그래요: 가난한 사람들의 음식."
@@ -650,6 +669,14 @@ msgstr "입질에 탭해도 아무 일도 없다."
 #, c-format
 msgid "A tap on a nibble scares the fish: the bite comes %s s later."
 msgstr "입질에 탭하면 물고기가 놀란다: %s초 늦게 문다."
+
+#. data/crafting.json: tarukapa_charm.what (what it does)
+msgid "A Tarukapa head plate tied to braided rope, a charm against drowning. The next Ride the Swell he loses on the road, it gets him through anyway."
+msgstr "타루카파 머리 접시를 땋은 밧줄에 묶은, 물에 빠지지 않게 해 주는 부적. 다음에 길에서 너울 타기를 지면, 그래도 넘어가게 해 준다."
+
+#. data/junk.json: junk_tarukapa_charm.lore (a line about it)
+msgid "A Tarukapa head plate tied to braided rope: a charm against drowning, Freeish folk say."
+msgstr "타루카파 머리 접시를 땋은 밧줄에 묶었다: 물에 빠지지 않게 해 주는 부적이라고 프리이시 사람들은 말한다."
 
 #. data/restaurants.json: basi_pulp.about (what the dish is)
 msgid "A thick, filling paste, earthy and slightly bitter."
@@ -1248,6 +1275,10 @@ msgstr "남은 개수"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "날씨와 계절 덕에 오늘 여기서 더 잘 물어요."
+
+#. data/junk.json: junk_bitter_gosutam.name (junk or treasure from the World Lore)
+msgid "Bitter Gosutam"
+msgstr "쓴 고수탐"
 
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
@@ -1891,6 +1922,10 @@ msgstr "코코나 껍데기"
 msgid "Cocona shell"
 msgstr "코코나 껍데기"
 
+#. data/junk.json: junk_cocona_water.name (junk or treasure from the World Lore)
+msgid "Cocona Water"
+msgstr "코코나 물"
+
 #. data/restaurants.json: cocona_stew.about (what the dish is)
 msgid "Cocona, roots and fire-broiled meat: Tolerideme's stew."
 msgstr "코코나, 뿌리채소, 불에 구운 고기: 톨레리데메의 스튜."
@@ -1992,6 +2027,14 @@ msgstr "CPU 스트레스 테스트"
 #. data/fight_modes.json: crab_thieves.name
 msgid "Crab Thieves"
 msgstr "게 도둑"
+
+#. data/crafting.json: crack_a_cocona.name (a recipe: something Sinoi makes out of junk)
+msgid "Crack a Cocona"
+msgstr "코코나 깨기"
+
+#. data/crafting.json: crack_the_cocona.name (a craft game: how Sinoi makes something)
+msgid "Crack the Cocona"
+msgstr "코코나를 깨자"
 
 msgid "*crack*"
 msgstr "*뚝*"
@@ -2567,6 +2610,10 @@ msgstr "여기로 끌어오면 설명을 볼 수 있어요"
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "물고기를 배낭에 넣거나 놓아주세요."
+
+#. data/crafting.json: steep_the_tea.hint (how to play it)
+msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
+msgstr "숟가락을 끌어 잎과 잔가지를 잔에서 밀어내. 무거운 건 더 세게 밀어."
 
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
@@ -3570,6 +3617,19 @@ msgstr "금도금 바늘"
 msgid "Girdol Flowers"
 msgstr "기르돌 꽃"
 
+#. data/crafting.json: girdol_tea.what (what it does)
+msgid "Girdol flowers steeped by a fire or at an inn. On a trip, when the Steen craving shakes his hands, he drinks it: steady hands for the rest of the day. Steeped too long (Normal), it's too strong and costs an energy bar."
+msgstr "모닥불이나 여관에서 우린 기르돌 꽃차. 출조 중 스틴 갈망으로 손이 떨리면 마신다: 오늘 남은 동안 손이 떨리지 않는다. 너무 오래 우리면(보통) 너무 진해서 에너지 1칸이 든다."
+
+#. data/junk.json: junk_girdol_tea.lore (a line about it)
+msgid "Girdol flowers steeped into a lemony tea that settles the stomach and the nerves. Too much makes you sick."
+msgstr "기르돌 꽃을 우린 레몬 맛 차. 속과 신경을 달래 준다. 너무 많이 마시면 탈이 난다."
+
+#. data/junk.json: junk_girdol_tea.name (junk or treasure from the World Lore)
+#. data/crafting.json: girdol_tea.name (a recipe: something Sinoi makes out of junk)
+msgid "Girdol Tea"
+msgstr "기르돌 차"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3674,6 +3734,9 @@ msgstr "좋은 엔딩"
 msgid "Good Mood Inn"
 msgstr "굿 무드 인"
 
+msgid "Goods"
+msgstr "물건"
+
 #. data/sinoi_lines.json: Sinoi mumbles (fish_more). It means: A good day for them. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Goo’day’fer’em’"
 msgstr "좋’은’날’이’여’"
@@ -3693,6 +3756,10 @@ msgstr "이’번’엔’많’이’잡’았’어’"
 #. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
 msgid "Gosutam"
 msgstr "고수탐"
+
+#. data/junk.json: junk_gosutam_flesh.name (junk or treasure from the World Lore)
+msgid "Gosutam Flesh"
+msgstr "고수탐 과육"
 
 #, c-format
 msgid "Got %s."
@@ -3739,6 +3806,14 @@ msgstr "그린브레드 씨앗"
 #. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
 msgid "Greenbread Core"
 msgstr "그린브레드 심"
+
+#. data/junk.json: junk_roasted_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds roasted by a fire. They taste like chocolate."
+msgstr "모닥불에 볶은 그린브레드 씨앗. 초콜릿 맛이 난다."
+
+#. data/crafting.json: roasted_greenbread_beans.what (what it does)
+msgid "Greenbread seeds roasted by a road fire. They taste like chocolate. A snack: eaten, an energy bar back."
+msgstr "길가 모닥불에 볶은 그린브레드 씨앗. 초콜릿 맛이 난다. 간식: 먹으면 에너지 1칸 회복."
 
 #. data/junk.json: junk_greenbread_beans.lore (a line about it)
 msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
@@ -4353,6 +4428,10 @@ msgstr "누르고 플레이: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "누르고 플레이: 손가락을 계속 대고 있어요"
 
+#. data/crafting.json: open_the_gosutam.hint (how to play it)
+msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
+msgstr "길게 눌러 껍질을 누르고, 떼면 열린다. 물결 안에서 멈춰. 너무 세게 누르면 써진다."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "낚싯대 옆에 산비 4마리가 들어가요."
@@ -4499,6 +4578,10 @@ msgstr "하얀 옷에 알록달록한 자수."
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "배낭에 넣었어요. 산비 집에서 건네주세요."
+
+#, c-format
+msgid "In your backpack: %d"
+msgstr "배낭에: %d"
 
 #, c-format
 msgid "In your backpack: %s."
@@ -6060,6 +6143,12 @@ msgstr "전설의 물고기는 무거운 사파이어 낚싯대만 버틸 수 �
 msgid "only at %s"
 msgstr "%s에서만"
 
+msgid "Only by a fire on the road, or in a town."
+msgstr "길가 모닥불이나 마을에서만."
+
+msgid "Only by a fire on the road."
+msgstr "길가 모닥불에서만."
+
 msgid "Only fish can be thrown away"
 msgstr "물고기만 버릴 수 있어요"
 
@@ -6073,13 +6162,29 @@ msgstr "원판 위로!"
 msgid "Open"
 msgstr "열기"
 
+#. data/crafting.json: open_a_gosutam.name (a recipe: something Sinoi makes out of junk)
+msgid "Open a Gosutam"
+msgstr "고수탐 까기"
+
 #. data/places.json: Endlessfog.water
 msgid "Open sea, island"
 msgstr "먼바다, 섬"
 
+#. data/crafting.json: open_the_gosutam.name (a craft game: how Sinoi makes something)
+msgid "Open the Gosutam"
+msgstr "고수탐을 까자"
+
 #. data/achievements.json: open_water.name
 msgid "Open Water"
 msgstr "탁 트인 바다"
+
+#. data/crafting.json: open_a_gosutam.what (what it does)
+msgid "Opened with care, the sweet flesh is a snack. Press too hard (Normal) and it turns bitter."
+msgstr "조심히 까면 달콤한 과육은 간식이 된다. 너무 세게 누르면(보통) 써진다."
+
+#. data/crafting.json: crack_a_cocona.what (what it does)
+msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
+msgstr "코코나를 까는 건 랜덤 박스를 여는 것 같다: 속의 물, 간직할 만한 껍데기, 가끔은 진주."
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -6469,6 +6574,10 @@ msgstr "핀을 누르면 퀘스트를 추적하고, 다시 누르면 멈춰요. 
 msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
 msgstr "눌러서 뒤로 당겼다 놓아요: 미끼가 반대쪽으로 날아가요. 게이지가 당기는 힘을 보여 주고, 물 위의 고리마다 눈금이 있어요. 바람 화살표를 조심해요."
 
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "누르고, 뒤로 당겼다가 놓아: 돌은 반대로 날아간다. 고리에 맞혀 껍데기를 깨. 바람을 조심해."
+
 msgid "Previous"
 msgstr "이전"
 
@@ -6818,6 +6927,15 @@ msgstr "길 위의 사건"
 msgid "Road Runner"
 msgstr "길 위의 질주자"
 
+#. data/crafting.json: roast_the_beans.name (a craft game: how Sinoi makes something)
+msgid "Roast the Beans"
+msgstr "씨앗 볶기"
+
+#. data/junk.json: junk_roasted_greenbread_beans.name (junk or treasure from the World Lore)
+#. data/crafting.json: roasted_greenbread_beans.name (a recipe: something Sinoi makes out of junk)
+msgid "Roasted Greenbread Beans"
+msgstr "볶은 그린브레드 씨앗"
+
 #. data/fish.json: dock_sanbi.aka
 msgid "Rock Sanbi"
 msgstr "바위 산비"
@@ -7106,6 +7224,20 @@ msgstr "선원들은 갑판의 통에 살아 있는 암비루를 길러요. 몸�
 msgid "Salauo"
 msgstr "살라우오"
 
+#. data/crafting.json: salt_it.name (a craft game: how Sinoi makes something)
+msgid "Salt It"
+msgstr "소금 절이기"
+
+#. data/junk.json: junk_salted_sabala.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_sabala.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Sabala"
+msgstr "절인 사발라"
+
+#. data/junk.json: junk_salted_tainhamu_roe.name (junk or treasure from the World Lore)
+#. data/crafting.json: salted_tainhamu_roe.name (a recipe: something Sinoi makes out of junk)
+msgid "Salted Tainhamu Roe"
+msgstr "절인 타이냐무 알"
+
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Salt in my mouth. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Sal’in’ma’mout’"
 msgstr "입’에’소’금’기’"
@@ -7177,6 +7309,10 @@ msgstr "산비 왕국"
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
 msgstr "산비 헝겊 인형"
+
+#. data/junk.json: junk_salt.name (junk or treasure from the World Lore)
+msgid "Sanbi Salt"
+msgstr "산비 소금"
 
 #. data/junk.json: junk_sanbi_scales.name (junk or treasure from the World Lore)
 msgid "Sanbi Scales"
@@ -8030,6 +8166,9 @@ msgstr "가’만’있’어’!"
 msgid "Steady"
 msgstr "일정하게"
 
+msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
+msgstr "오늘 남은 동안 손은 떨리지 않지만, 너무 진했다: 에너지 1칸을 잃었다."
+
 msgid "Steam Deck"
 msgstr "Steam Deck"
 
@@ -8060,6 +8199,10 @@ msgstr "스’틴’! 볼’한’푼’어’치’스’틴’!"
 #. data/road_lines.json: Sinoi mumbles on the road (steen). It means: Steen… do they have Steen there? Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Steen’…dey’go’Steen’dere’?"
 msgstr "스’틴’…거’기’스’틴’있’나’?"
+
+#. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
+msgid "Steep the Tea"
+msgstr "차 우리기"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8296,6 +8439,14 @@ msgstr "타이냐무"
 msgid "Tainhamu Roe"
 msgstr "타이냐무 알"
 
+#. data/crafting.json: salted_tainhamu_roe.what (what it does)
+msgid "Tainhamu roe dried and salted: 'Sanbi gold', worth the most in Sanbi."
+msgstr "말려서 소금에 절인 타이냐무 알: '산비의 황금', 산비에서 가장 비싸다."
+
+#. data/junk.json: junk_salted_tainhamu_roe.lore (a line about it)
+msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
+msgstr "타이냐무 알을 말려 소금에 절인 것: '산비의 황금'."
+
 msgid "Take away"
 msgstr "포장"
 
@@ -8348,6 +8499,10 @@ msgstr "고리가 꼬챙이 손잡이에 닿을 때, 박자마다 톡 눌러요.
 #. data/fight_modes.json: beat_notes.hint
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball."
 msgstr "고리가 좁혀질 때 번호 순서대로 원을 탭해요. 드래그 원: 누른 채 공을 따라가요."
+
+#. data/crafting.json: salt_it.hint (how to play it)
+msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
+msgstr "고리가 닫힐 때 원을 탭해, 숫자 순서대로. 끄는 원은 누른 채 소금을 따라가."
 
 msgid "Tap it to rub its belly."
 msgstr "탭해서 배를 문질러 줘요."
@@ -8406,6 +8561,11 @@ msgstr "박자에 맞춰 눌러요"
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
 msgstr "타루카파"
+
+#. data/junk.json: junk_tarukapa_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: tarukapa_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Tarukapa Charm"
+msgstr "타루카파 부적"
 
 #. data/junk.json: junk_tarukapa_dish.name (junk or treasure from the World Lore)
 msgid "Tarukapa Dish"
@@ -8707,6 +8867,10 @@ msgstr "전설 중의 전설. 물고기들이 제 몫을 지키는 한, 산비 �
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "줄은 저절로 올라가요. 그물을 끌어 떠내려오는 나무와 얼음을 찌에서 밀어내세요. 빠른 것도 느린 것도, 온갖 각도에서 와요. 어둡고 무거운 건 더 세게 밀어야 해요."
 
+#. data/junk.json: junk_cocona_water.lore (a line about it)
+msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
+msgstr "코코나에 든 얼마 안 되는 물. 나머지는 과육이 차지한다. 색이 효과를 알려 준다."
+
 msgid "The loan is due when it was."
 msgstr "대출 기한은 그대로예요."
 
@@ -8829,6 +8993,9 @@ msgstr "선큰 에구아 호텔"
 msgid "The taking at night, then game over"
 msgstr "밤의 납치, 그리고 게임 오버"
 
+msgid "The Tarukapa Charm held: Sinoi made it!"
+msgstr "타루카파 부적이 버텼다: 시노이가 해냈다!"
+
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "타임 키퍼는 반 타임헝크 단위로 시간을 알려 줘요. 낚시하고 입질을 기다리는 동안 흘러가요: 몬나로부터는 밤이고, 해시 물고기처럼 더 어려운 물고기가 잡히며 더 비싸게 팔려요. 시계를 탭하면 더 볼 수 있어요."
 
@@ -8879,6 +9046,10 @@ msgstr[0] "화이트 라운디 축제까지 %d일 남았어요."
 #, c-format
 msgid "The White Roundies are coming up from Whiteland, and %s holds a festival for their arrival."
 msgstr "화이트 라운디들이 화이트랜드에서 올라오고 있어요. %s에서는 그들의 도착을 맞는 축제를 열어요."
+
+#. data/junk.json: junk_gosutam_flesh.lore (a line about it)
+msgid "The whitish flesh around a Gosutam's seeds, opened with care: sweet, like vanilla."
+msgstr "고수탐 씨앗을 둘러싼 하얀 과육. 조심히 까면 바닐라처럼 달다."
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "모든 등장인물이 당신에게 고개 숙여 인사해요. #HusbandOutWorld 시리즈 속 시노이보다 훨씬 잘했어요."
@@ -8961,6 +9132,9 @@ msgstr "짙은 안개가 밀려와 배가 기어가듯 느려져요."
 #. data/land_games.json: duck_and_dodge.hint (how to play it)
 msgid "Things are coming at Sinoi. Slide your finger left and right to steer around them. The longer without a bump, the better."
 msgstr "이것저것 시노이에게 날아와요. 손가락을 왼쪽 오른쪽으로 움직여 피해요. 오래 안 부딪힐수록 좋아요."
+
+msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
+msgstr "작업대에 가져갈 물건. 생선과 알을 절일 산비 소금 같은 것."
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
@@ -9317,6 +9491,10 @@ msgstr "돌리기"
 
 msgid "Turn back"
 msgstr "되돌아가기"
+
+#. data/crafting.json: roast_the_beans.hint (how to play it)
+msgid "Turn the beans in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "박자에 맞춰 씨앗을 뒤집어: 음표가 원에 닿을 때 북을 쳐. 청록 음표는 가운데, 검은 음표는 가장자리."
 
 msgid "Turn the coral!"
 msgstr "산호를 돌려요!"

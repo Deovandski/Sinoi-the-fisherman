@@ -644,6 +644,10 @@ func _next_fish() -> void:
 				_toast(tr("Night-Sight Gel"), tr("A dab under his eyes: night bites come a little sooner this trip."))
 			"junk_hotasol_lantern":   # issue #750
 				_toast(tr("Hotasol Lantern"), tr("Lit for the night: night bites come a little sooner this trip."))
+			"junk_girdol_tea":   # issue #753
+				_toast(tr("Girdol Tea"), tr("A cup for the craving: steady hands for the rest of the day."))
+			"junk_girdol_tea:strong":
+				_toast(tr("Girdol Tea"), tr("Steady hands for the rest of the day, but it was too strong: an energy bar lost."))
 			"junk_luchuka_tooth_hook":
 				_toast(tr("Luchuka Tooth Hook"), tr("On the line: the next 3 fights start a little further along."))
 			_:
@@ -769,7 +773,7 @@ func _bite(hooked := false, quick := false) -> void:
 	# A better rod makes every fight easier; a reel gives a head start.
 	# Rakuja gel on the reel (a craft, issue #351): snow adds nothing.
 	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Crafting.weather_difficulty(_save, weather) + Steen.difficulty(_save) + ItanemaCare.difficulty(_save) + Awake.difficulty(_save) - float(fx.ease)
-	_stage.shake = Steen.shake(_save)   # shaky hands while he craves (issue #435): the box's picture shakes (#867)
+	_stage.shake = Crafting.shake(_save)   # shaky hands while he craves (issue #435): the box shakes (#867), unless he drank Girdol Tea (#753)
 	if bool(fish.get("junk", false)):   # junk is easy whatever the night or the weather
 		_fight.difficulty_bonus = 0.0
 	if float(fx.head_start) > 0.0:
@@ -1354,7 +1358,7 @@ func _snack_card(k: Dictionary) -> Control:
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 3)
 	var pic := TextureRect.new()
-	pic.texture = Gear.icon(str(k.item))
+	pic.texture = FishCatalog.art(str(k.item), 16) if Food.is_made_snack(str(k.item)) else Gear.icon(str(k.item))
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	box.add_child(pic)

@@ -80,6 +80,11 @@ Crafting ([10](10-main-loop.md)) is played the same way: each craft game runs on
 | Carve the Whistle (#757) | Shadow Taps | Rusiara Whistle |
 | Tie the Charm (#757) | Spinning Snag | Botoruka Love Charm |
 | Bind the Brush (#757) | Tap Tempo | Bagarisa Fur Toothbrush |
+| Salt It ([#753](https://github.com/Deovandski/Sinoi-the-fisherman/issues/753)) | Beat Notes | Salted Sabala, Salted Tainhamu Roe |
+| Roast the Beans (#753) | Tap Tempo | Roasted Greenbread Beans |
+| Steep the Tea (#753) | Line Guard | Girdol Tea |
+| Crack the Cocona (#753) | Slingshot Cast | Cocona Water, a Cocona Shell or a Loose Pearl |
+| Open the Gosutam (#753) | Cast Length | Gosutam Flesh, or Bitter Gosutam |
 | ~~Squeeze the Vine~~ | Cast Length | ~~Rakuja Gel~~: retired in #755, the gel comes from a Nari Gel shop |
 
 A craft's quality comes from how much of the game's clock is left when the meter fills (`LandGameRun.time_share()`).

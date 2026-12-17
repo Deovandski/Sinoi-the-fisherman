@@ -21,15 +21,17 @@ var _note_color := Color("ffd166")
 var _note_value := 0
 var _run: LandGameRun
 var _outcome := ""
+var at := ""   # where the bench is: "fire", "town", "deck" (issue #753: some recipes only by a fire)
 var _spent := 0   # what went into the craft in the game, for its worth (issue #757)
 
 
 ## Opens the bench over the screen `from` is on. `where_text` is its
 ## first line ("At the inn", "By the fire"). Every recipe shows; the ones he
 ## can't make are greyed out with why (why_not).
-static func open(from: Node, where_text := "") -> CraftPanel:
+static func open(from: Node, where_text := "", at_place := "") -> CraftPanel:
 	var panel := CraftPanel.new()
 	panel.where = where_text
+	panel.at = at_place
 	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
 	host.add_child(panel)
 	return panel
@@ -154,10 +156,10 @@ func _card(r: Dictionary, known: bool) -> PanelContainer:
 	var game: Dictionary = Crafting.game(str(r.game))
 	col.add_child(UiParts.paragraph(tr("Craft game: %s") % tr(str(game.get("name", r.game))), 7, Color("b55088")))
 	var b := UiParts.button(tr("Craft"), func(): _craft(r), 8)
-	b.disabled = not known or not Crafting.can_make(_save, _bag, r)
+	b.disabled = not known or not Crafting.can_make(_save, _bag, r, at)
 	b.set_meta("recipe", str(r.id))
 	col.add_child(b)
-	var why := why_not(_save, _bag, r, known)
+	var why := why_not(_save, _bag, r, known, at)
 	if why != "":
 		var note := UiParts.paragraph(why, 7, Color("f6a66f"))
 		note.set_meta("why", str(r.id))
@@ -272,7 +274,8 @@ static func clean_words(fish_data: Dictionary, made: Dictionary) -> String:
 static func material_name(r: Dictionary, id: String) -> String:
 	var names := []
 	for o in Crafting.options(r, id):
-		names.append(TranslationServer.translate(str(Junk.entry(o).get("name", o))))
+		var e := Junk.entry(o) if Junk.is_junk(o) else FishCatalog.entry(o)   # Salted Sabala takes a fish (#753)
+		names.append(TranslationServer.translate(str(e.get("name", o))))
 	var out: String = names[0]
 	for i in range(1, names.size()):
 		out = TranslationServer.translate("%s or %s") % [out, names[i]]
@@ -281,7 +284,7 @@ static func material_name(r: Dictionary, id: String) -> String:
 
 ## Why `r` can't be made now, in a few words ("" when it can): he has never
 ## held what it takes, he's missing some of it, or he has no energy left.
-static func why_not(save: Dictionary, bag: Backpack, r: Dictionary, known: bool) -> String:
+static func why_not(save: Dictionary, bag: Backpack, r: Dictionary, known: bool, at := "") -> String:
 	var from: Dictionary = r.get("from", {})
 	if not known:
 		var unseen := []
@@ -298,6 +301,8 @@ static func why_not(save: Dictionary, bag: Backpack, r: Dictionary, known: bool)
 		return TranslationServer.translate("Missing: %s.") % ", ".join(missing)
 	if int(save.get("play", {}).get("energy", 0)) < Crafting.bars():
 		return TranslationServer.translate("No energy left.")
+	if not Crafting.made_here(r, at):
+		return TranslationServer.translate("Only by a fire on the road.") if (r.get("where", []) as Array) == ["fire"] else TranslationServer.translate("Only by a fire on the road, or in a town.")
 	return ""
 
 
@@ -309,9 +314,9 @@ func _picture_of(r: Dictionary) -> String:
 
 
 func _craft(r: Dictionary) -> void:
-	if _run != null or not Crafting.can_make(_save, _bag, r):
+	if _run != null or not Crafting.can_make(_save, _bag, r, at):
 		return
-	var spent := Crafting.start(_save, _bag, r)
+	var spent := Crafting.start(_save, _bag, r, at)
 	if spent.is_empty():
 		return
 	if str(spent.get("outcome", "")) != "" and _outcome == "":
@@ -350,6 +355,8 @@ static func result_words(r: Dictionary, made: Dictionary) -> String:
 	if not bool(made.won):
 		return TranslationServer.translate("The %s didn't come out: what went into it is lost.") % name
 	var quality := TranslationServer.translate(Crafting.quality_name(int(made.quality)))
+	if str(made.get("item", "")) != "" and (r.has("roll") or r.has("bitter")):   # what came out of it (issue #753)
+		name = TranslationServer.translate(str(Junk.entry(str(made.item)).get("name", made.item)))
 	var words := TranslationServer.translate("Sinoi made a %s (%s).") % [name, quality]
 	if not bool(made.packed):
 		words += " " + TranslationServer.translate("No room for it in the backpack: it's in his hands.")

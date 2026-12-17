@@ -307,6 +307,8 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			bench.set("_note", CraftPanel.result_words(Crafting.recipe("braided_rope"), {"won": true, "quality": 3, "value": 6, "packed": true}) + " " + CraftPanel.result_words(Crafting.recipe("white_ink"), {"won": true, "quality": 2, "value": 11, "packed": false}))
 			bench.set("_note_value", 11)
 			bench.call("_build")
+			bench.set("at", "deck")   # issue #753: the longest "only by a fire" lines
+			bench.call("_build")
 			await _popup(code, "inn › Craft", bench)
 			# Nothing known yet: every recipe greyed out, with why.
 			var seen_before: Array = (save.play.craft_seen as Array).duplicate()
@@ -509,6 +511,12 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				gels.set("_note", TranslationServer.translate("There's no room in the backpack."))
 				gels.call("_build")
 				await _popup(code, "play_map › Forway's Nari Gel shop", gels)
+				# Sanbi's goods (issue #753): salt, with the note after buying.
+				var goods := GoodsShopPanel.open(screen, "Sanbi")
+				await _frames()
+				goods.set("_note", TranslationServer.translate("In your backpack: %s.") % TranslationServer.translate("Sanbi Salt"))
+				goods.call("_build")
+				await _popup(code, "play_map › Sanbi's goods", goods)
 				# The pop-up pointing at her handheld, the first time he's away (issue #849).
 				await _popup(code, "play_map › Itanema on the go", PointerTip.open(screen, screen.get("_itanema"), TranslationServer.translate("Take care of Itanema on the go!")))
 				save.play.itanema = keep_her
