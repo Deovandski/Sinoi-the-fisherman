@@ -121,6 +121,9 @@ msgstr "โคโคนาที่โตผิดรูปริมน้ำแ
 msgid "A cover painted sea green, with a gold edge."
 msgstr "ปกทาสีเขียวน้ำทะเล ขอบสีทอง"
 
+msgid "A dab under his eyes: night bites come a little sooner this trip."
+msgstr "แตะใต้ตาเล็กน้อย: ตอนกลางคืนปลากินเบ็ดเร็วขึ้นนิดหน่อยในทริปนี้"
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr "นักชักใยแห่งทะเลลึก เกี่ยวตะขอผ่านใยที่หมุนอยู่ แล้วบังคับเหยื่อลงไปหามัน"
@@ -1305,6 +1308,10 @@ msgstr "เบียร์ขนมปัง"
 
 msgid "Break"
 msgstr "ขาด"
+
+#, c-format
+msgid "Bring a %s: %s"
+msgstr "นำ%sมา: %s"
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "เอาของในคำขอเดียวมาให้ครบในครั้งเดียว แล้วฟอร์เวย์จะจ่ายสามเท่าของราคาตลาด มีคำขอใหม่ทุกเดือน"
@@ -4098,10 +4105,6 @@ msgstr "กดค้างเพื่อเล่น: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "กดค้างเพื่อเล่น: วางนิ้วค้างไว้"
 
-#. data/crafting.json: squeeze_the_vine.hint (how to play it)
-msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
-msgstr "กดค้างเพื่อบีบเถา ปล่อยก่อนที่เจลจะพุ่งออกมา ให้หยดตกลงในวงคลื่น: ตรงกลางดีที่สุด"
-
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "ใส่ซันบีได้ 4 ตัวข้างคันเบ็ด"
@@ -4231,6 +4234,10 @@ msgstr "ชุดขาวปักลายหลากสี"
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "อยู่ในกระเป๋าเป้ ไว้ให้เธอที่บ้านในซันบี"
+
+#, c-format
+msgid "In your backpack: %s."
+msgstr "ในกระเป๋าเป้: %s"
 
 msgid "In!"
 msgstr "เข้า!"
@@ -5154,6 +5161,18 @@ msgstr "เพลงตามหน้าจอ"
 msgid "Namesake"
 msgstr "ชื่อเดียวกัน"
 
+msgid "Nari Gel shop"
+msgstr "ร้านเจลนาริ"
+
+msgid "Nari gels"
+msgstr "เจลนาริ"
+
+msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
+msgstr "เจลนาริราคาเต็ม หรือทำให้ถูกลงถ้านำวัตถุดิบมา จะเข้ากระเป๋าเป้และใช้เองระหว่างทริป"
+
+msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
+msgstr "เจลนาริ ทำที่นี่ นำวัตถุดิบมาแล้วร้านจะทำให้ถูกลง"
+
 #, c-format
 msgid "Need %s"
 msgstr "ต้องมี %s"
@@ -5257,6 +5276,13 @@ msgstr "กะกลางคืน"
 
 msgid "(night)"
 msgstr "(กลางคืน)"
+
+#. data/junk.json: junk_night_sight_gel.name (junk or treasure from the World Lore)
+msgid "Night-Sight Gel"
+msgstr "เจลมองกลางคืน"
+
+msgid "Night-sight gel under his eyes."
+msgstr "เจลมองกลางคืนใต้ตาเขา"
 
 msgid "Nighttime"
 msgstr "กลางคืน"
@@ -6183,7 +6209,6 @@ msgid "Rakili"
 msgstr "ราคิลี"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
-#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "เจลราคูจา"
 
@@ -7530,10 +7555,6 @@ msgstr "ทำมันตกใจ"
 msgid "Spring"
 msgstr "ฤดูใบไม้ผลิ"
 
-#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
-msgid "Squeeze the Vine"
-msgstr "บีบเถา"
-
 msgid "Stable"
 msgstr "คอกม้า"
 
@@ -8002,8 +8023,8 @@ msgid "The aim sways over the fish below, side to side or sweeping off one edge 
 msgstr "เป้าเล็งแกว่งอยู่เหนือปลาข้างล่าง แกว่งไปมาซ้ายขวา หรือกวาดออกขอบหนึ่งแล้วโผล่กลับมาอีกขอบ กด ยิงฉมวก ตอนที่มันอยู่ตรงกลางตัวปลา"
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
-msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
-msgstr "เจลกันเยือกแข็งที่บีบจากเถาราคูจา ทาบนรอกตกปลาแล้วจะกันความหนาวไม่ให้เข้าสายเบ็ด"
+msgid "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "เจลนาริกันน้ำแข็งที่ร้านเจลนาริทำจากเถาราคูจา ทาบนรอกแล้วสายเบ็ดจะไม่เย็นจัด"
 
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
@@ -8334,10 +8355,6 @@ msgstr "ของขวัญจากราชาที่แท้จริง
 
 msgid "The True Sanbi King"
 msgstr "ราชาซันบีที่แท้จริง"
-
-#. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
-msgstr "เจลกันเยือกแข็งของเถา เก็บไว้ในกระเป๋าเป้ ในทริปที่หิมะตกเขาจะทามันบนรอกเอง: หิมะไม่ทำให้การสู้ของเขายากขึ้นจนกว่าทริปนั้นจะจบ"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -8867,6 +8884,9 @@ msgstr "ใช้"
 msgid "Used by himself"
 msgstr "เขาใช้เอง"
 
+msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
+msgstr "เขาใช้เองระหว่างทริปเมื่อถึงกลางคืน: ตอนกลางคืนปลากินเบ็ดเร็วขึ้นนิดหน่อยจนจบทริป"
+
 msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
 msgstr "เขาใช้เองระหว่างทริปเมื่อหิมะตก: หิมะไม่ทำให้การสู้ยากขึ้นจนกว่าทริปจะจบ"
 
@@ -9367,6 +9387,10 @@ msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay fo
 msgstr "คุณไม่ได้จับเซลาซารา คุณจับเสื้อขนของมัน ช่างตัดเสื้อฟอร์เวย์จ่ายเงินอยู่ดี"
 
 #, c-format
+msgid "You have no %s in your backpack."
+msgstr "ไม่มี%sในกระเป๋าเป้"
+
+#, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "คุณทำให้เขาตกปลาได้ %d วัน"
@@ -9436,6 +9460,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "ซันฟุกุ"
+
+#. data/junk.json: junk_night_sight_gel.lore (a line about it)
+msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
+msgstr "ตาของซันฟุกุ ร้านเจลนาริตากแห้งแล้วบดเป็นเจลนาริ แตะใต้ตาเล็กน้อย แล้วน้ำมืด ๆ จะอ่านง่ายขึ้น"
 
 msgid "Zone"
 msgstr "โซน"

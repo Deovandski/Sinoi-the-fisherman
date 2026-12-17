@@ -204,6 +204,14 @@ func _build() -> void:
 		toys.set_meta("section", "toys")
 		Explain.attach(toys, func() -> Dictionary: return {"title": tr("Toy store"), "text": tr("Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy.")})
 		tiles.append(toys)
+	# The Nari Gel shop (issue #755): every kingdom and Forway.
+	if GelShop.has_shop(place):
+		var gels := UiParts.icon_tile(HudIcons.icon("gel_shop"), tr("Nari gels"), tr("Nari Gel shop"), func():
+			var panel := GelShopPanel.open(self, place)
+			panel.closed.connect(func(): closed.emit()))
+		gels.set_meta("section", "gels")
+		Explain.attach(gels, func() -> Dictionary: return {"title": tr("Nari Gel shop"), "text": tr("Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip.")})
+		tiles.append(gels)
 	if Food.has_restaurant(place):
 		var eat := UiParts.icon_tile(HudIcons.icon("eat"), tr("Eat"), tr("Restaurant"), _open_restaurant)
 		eat.set_meta("section", "eat")

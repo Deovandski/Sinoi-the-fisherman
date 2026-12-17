@@ -217,6 +217,18 @@ static func has_gel(save: Dictionary) -> bool:
 	return bool(effects(save).get("gel", false))
 
 
+## The Night-Sight Gel on (issue #755): night bites come a little sooner.
+static func has_night_gel(save: Dictionary) -> bool:
+	return bool(effects(save).get("night", false))
+
+
+## A night cast's wait, as a share of the usual (1.0 by day or without the gel).
+static func night_wait(save: Dictionary, night: bool) -> float:
+	if not night or not has_night_gel(save):
+		return 1.0
+	return clampf(float(rules().get("night", {}).get("wait", 0.8)), 0.05, 1.0)
+
+
 ## What the weather adds to a fight, with the gel on (snow adds nothing).
 static func weather_difficulty(save: Dictionary, weather: String) -> float:
 	if weather == "snow" and has_gel(save):
@@ -226,9 +238,10 @@ static func weather_difficulty(save: Dictionary, weather: String) -> float:
 
 ## On a trip, what he carries goes to use by itself (issue #508): a Cut
 ## Bait onto the hook when none is on it, a Rakuja Gel onto the reel when it
-## snows and none is on it. Each takes one from the backpack (the least worth
-## first). Returns the items used ("junk_cut_bait", "junk_rakuja_gel").
-static func use_carried(save: Dictionary, bag: Backpack, weather: String) -> Array:
+## snows and none is on it, a Night-Sight Gel when it's night and none is on
+## (issue #755). Each takes one from the backpack (the least worth first).
+## Returns the items used ("junk_cut_bait", "junk_rakuja_gel", "junk_night_sight_gel").
+static func use_carried(save: Dictionary, bag: Backpack, weather: String, night := false) -> Array:
 	var used := []
 	for p in bag.fish():
 		var id := str(p.item)
@@ -244,6 +257,11 @@ static func use_carried(save: Dictionary, bag: Backpack, weather: String) -> Arr
 					effects(save)["gel"] = true
 					used.append(id)
 					Achievements.count(save, "gel_used")   # Cold Hands (issue #513)
+			"night":
+				if night and not has_night_gel(save) and not used.has(id):
+					_take_one(bag, id)
+					effects(save)["night"] = true
+					used.append(id)
 	if not used.is_empty():
 		save.play.backpack = bag.to_dict()
 	return used
@@ -255,7 +273,8 @@ static func _take_one(bag: Backpack, item: String) -> void:
 	bag.remove(pieces[0])
 
 
-## A fishing trip is over: the gel has worn off.
+## A fishing trip is over: the gels have worn off.
 static func trip_over(save: Dictionary) -> void:
 	if typeof(save.get("play", {}).get("crafted")) == TYPE_DICTIONARY:
 		save.play.crafted.erase("gel")
+		save.play.crafted.erase("night")

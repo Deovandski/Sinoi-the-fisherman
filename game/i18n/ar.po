@@ -121,6 +121,9 @@ msgstr "كوكونا نمت معوجّة عند الماء ثم سقطت فيه.
 msgid "A cover painted sea green, with a gold edge."
 msgstr "غلاف مطليّ بأخضر البحر، بحافة ذهبية."
 
+msgid "A dab under his eyes: night bites come a little sooner this trip."
+msgstr "لمسة تحت العينين: في الليل تعضّ الأسماك أسرع قليلًا في هذه الرحلة."
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr "ناسج شباك في أعماق البحر. اعلق الخطّاف عبر شبكتها الدوّارة، ثم أنزل الطُّعم إليها."
@@ -1330,6 +1333,10 @@ msgstr "بيرة الخبز"
 
 msgid "Break"
 msgstr "انقطع"
+
+#, c-format
+msgid "Bring a %s: %s"
+msgstr "أحضِر %s: %s"
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "أحضر لي كل ما في طلب واحد دفعة واحدة، وتدفع فورواي ثلاثة أضعاف سعر سوقها. طلبات جديدة كل شهر."
@@ -4308,10 +4315,6 @@ msgstr "العب بالضغط المستمر: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "العب بالضغط المستمر: أبقِ إصبعًا على الشاشة"
 
-#. data/crafting.json: squeeze_the_vine.hint (how to play it)
-msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
-msgstr "اضغط مطوّلًا لعصر الكرمة، وارفع إصبعك قبل أن يندفع الهلام. أسقط القطرة داخل التموّج: الوسط هو الأفضل."
-
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "تتسع لأربع سانبي بجانب الصنارة."
@@ -4441,6 +4444,10 @@ msgstr "بالأبيض، مع تطريز ملوّن."
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "في حقيبتك، لتعطيها إياها في البيت في سانبي."
+
+#, c-format
+msgid "In your backpack: %s."
+msgstr "في حقيبتك: %s."
 
 msgid "In!"
 msgstr "دخلت!"
@@ -5374,6 +5381,18 @@ msgstr "الموسيقى حسب الشاشة"
 msgid "Namesake"
 msgstr "السَّمِيّ"
 
+msgid "Nari Gel shop"
+msgstr "متجر هلام ناري"
+
+msgid "Nari gels"
+msgstr "هلام ناري"
+
+msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
+msgstr "هلام ناري بالسعر الكامل، أو يُصنع بأقل إن أحضرت المكوّن. يدخل الحقيبة ويستعمله وحده في الرحلة."
+
+msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
+msgstr "هلام ناري يُصنع هنا. أحضِر المكوّن ويصنعه المتجر بأقل."
+
 #, c-format
 msgid "Need %s"
 msgstr "تحتاج %s"
@@ -5477,6 +5496,13 @@ msgstr "نوبة ليلية"
 
 msgid "(night)"
 msgstr "(ليلًا)"
+
+#. data/junk.json: junk_night_sight_gel.name (junk or treasure from the World Lore)
+msgid "Night-Sight Gel"
+msgstr "هلام الرؤية الليلية"
+
+msgid "Night-sight gel under his eyes."
+msgstr "هلام الرؤية الليلية تحت عينيه."
 
 msgid "Nighttime"
 msgstr "الليل"
@@ -6418,7 +6444,6 @@ msgid "Rakili"
 msgstr "راكيلي"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
-#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "هلام راكوجا"
 
@@ -7805,10 +7830,6 @@ msgstr "أفزعتها"
 msgid "Spring"
 msgstr "الربيع"
 
-#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
-msgid "Squeeze the Vine"
-msgstr "اعصر الكرمة"
-
 msgid "Stable"
 msgstr "إسطبل"
 
@@ -8277,8 +8298,8 @@ msgid "The aim sways over the fish below, side to side or sweeping off one edge 
 msgstr "يتأرجح التصويب فوق السمكة في الأسفل، من جانب إلى جانب أو منطلقًا من طرف ليعود من الطرف الآخر. اضغط «أطلِق الحربة» حين يكون فوق منتصف السمكة."
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
-msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
-msgstr "الهلام المضاد للتجمّد المعصور من كرمة راكوجا. يُدهن على بكرة الصيد فيُبعد البرد عن الخيط."
+msgid "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "هلام ناري مضاد للتجمّد يصنعه متجر هلام ناري من كرمة راكوجا. يُدهن على البكرة فيُبعد البرد عن الخيط."
 
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
@@ -8609,10 +8630,6 @@ msgstr "هدية الملك الحقيقي. من الآن، بركته: كل س�
 
 msgid "The True Sanbi King"
 msgstr "ملك سانبي الحقيقي"
-
-#. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
-msgstr "هلام الكرمة المضاد للتجمّد، لحقيبة الظهر. في رحلة صيد مثلجة يدهن به البكرة وحده: الثلج لا يجعل معاركه أصعب حتى تنتهي تلك الرحلة."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -9147,6 +9164,9 @@ msgstr "استخدم"
 msgid "Used by himself"
 msgstr "يستعمله وحده"
 
+msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
+msgstr "يستعمله وحده في الرحلة حين يحلّ الليل: في الليل تعضّ الأسماك أسرع قليلًا حتى تنتهي الرحلة."
+
 msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
 msgstr "يستعمله وحده في رحلة صيد حين يتساقط الثلج: الثلج لا يجعل المعارك أصعب حتى تنتهي الرحلة."
 
@@ -9662,6 +9682,10 @@ msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay fo
 msgstr "لم تصطد سيلازارا، بل اصطدت معطفها. خيّاطو فورواي يدفعون ثمنه على أي حال."
 
 #, c-format
+msgid "You have no %s in your backpack."
+msgstr "ليس في حقيبتك %s."
+
+#, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "أبقيته يصطاد %d يوم."
@@ -9736,6 +9760,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "زانفوكو"
+
+#. data/junk.json: junk_night_sight_gel.lore (a line about it)
+msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
+msgstr "عيون زانفوكو، جففها متجر هلام ناري وطحنها هلامًا ناريًا. لمسة تحت العينين، ويصير الماء المظلم أسهل قراءة."
 
 msgid "Zone"
 msgstr "المنطقة"

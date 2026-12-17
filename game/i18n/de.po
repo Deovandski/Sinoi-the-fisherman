@@ -121,6 +121,9 @@ msgstr "Eine Cocona, die am Wasser falsch gewachsen und hineingefallen ist. Unge
 msgid "A cover painted sea green, with a gold edge."
 msgstr "Ein meergrün bemalter Einband mit Goldrand."
 
+msgid "A dab under his eyes: night bites come a little sooner this trip."
+msgstr "Ein Tupfer unter die Augen: Nachts beißen die Fische auf dieser Tour etwas früher."
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr "Ein Netzspinner der Tiefsee. Hak ihn durch sein kreisendes Netz und führ dann den Köder zu ihm hinab."
@@ -1310,6 +1313,10 @@ msgstr "Brotbier"
 
 msgid "Break"
 msgstr "Gerissen"
+
+#, c-format
+msgid "Bring a %s: %s"
+msgstr "Bring %s mit: %s"
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "Bring mir alles von einem Auftrag auf einmal, und Forway zahlt das Dreifache seines Marktpreises. Jeden Monat neue Aufträge."
@@ -4140,10 +4147,6 @@ msgstr "Halten zum Spielen: %s"
 msgid "Hold to play: keep a finger down"
 msgstr "Halten zum Spielen: lass einen Finger drauf"
 
-#. data/crafting.json: squeeze_the_vine.hint (how to play it)
-msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
-msgstr "Halte, um die Ranke auszupressen, und lass los, bevor das Gel herausspritzt. Triff mit dem Tropfen in den Kreis: Die Mitte ist am besten."
-
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Fasst 4 Sanbi neben der Rute."
@@ -4273,6 +4276,10 @@ msgstr "In Weiß, mit bunter Stickerei."
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "Im Rucksack, um es ihr zu Hause in Sanbi zu schenken."
+
+#, c-format
+msgid "In your backpack: %s."
+msgstr "Im Rucksack: %s."
 
 msgid "In!"
 msgstr "Drin!"
@@ -5198,6 +5205,18 @@ msgstr "Musik nach Bildschirm"
 msgid "Namesake"
 msgstr "Namensvetter"
 
+msgid "Nari Gel shop"
+msgstr "Nari-Gel-Laden"
+
+msgid "Nari gels"
+msgstr "Nari-Gels"
+
+msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
+msgstr "Nari-Gels zum vollen Preis, oder günstiger gemacht, wenn du die Zutat mitbringst. Sie kommen in den Rucksack und werden auf einer Tour von selbst benutzt."
+
+msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
+msgstr "Nari-Gels, hier gemacht. Bring die Zutat mit, dann macht der Laden es günstiger."
+
 #, c-format
 msgid "Need %s"
 msgstr "Nötig: %s"
@@ -5301,6 +5320,13 @@ msgstr "Nachtschicht"
 
 msgid "(night)"
 msgstr "(Nacht)"
+
+#. data/junk.json: junk_night_sight_gel.name (junk or treasure from the World Lore)
+msgid "Night-Sight Gel"
+msgstr "Nachtsicht-Gel"
+
+msgid "Night-sight gel under his eyes."
+msgstr "Nachtsicht-Gel unter seinen Augen."
 
 msgid "Nighttime"
 msgstr "Nacht"
@@ -6230,7 +6256,6 @@ msgid "Rakili"
 msgstr "Rakili"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
-#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "Rakuja-Gel"
 
@@ -7585,10 +7610,6 @@ msgstr "Verscheucht"
 msgid "Spring"
 msgstr "Frühling"
 
-#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
-msgid "Squeeze the Vine"
-msgstr "Press die Ranke aus"
-
 msgid "Stable"
 msgstr "Stall"
 
@@ -8057,8 +8078,8 @@ msgid "The aim sways over the fish below, side to side or sweeping off one edge 
 msgstr "Das Ziel schwankt über dem Fisch unten, hin und her oder über einen Rand hinaus und vom anderen wieder herein. Drück Harpune abfeuern, wenn es genau über der Mitte des Fisches ist."
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
-msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
-msgstr "Das Frostschutzgel, aus einer Rakuja-Ranke gepresst. Auf eine Angelrolle gerieben, hält es die Kälte von der Schnur fern."
+msgid "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "Das Frostschutz-Nari-Gel, das ein Nari-Gel-Laden aus einer Rakuja-Ranke macht. Auf eine Angelrolle gerieben, hält es die Kälte von der Schnur fern."
 
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
@@ -8389,10 +8410,6 @@ msgstr "Das Geschenk des True King. Ab jetzt sein Segen: Jeder Sanbi, den Sinoi 
 
 msgid "The True Sanbi King"
 msgstr "Der True Sanbi King"
-
-#. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
-msgstr "Das Frostschutzgel der Ranke, für den Rucksack. Bei Schnee reibt er es beim Angeln von selbst auf die Rolle: Schnee macht seine Kämpfe nicht schwerer, bis dieser Ausflug endet."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -8923,6 +8940,9 @@ msgstr "Nutzen"
 msgid "Used by himself"
 msgstr "Benutzt er von selbst"
 
+msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
+msgstr "Benutzt er von selbst auf einer Tour, sobald es Nacht ist: Nachts beißen die Fische bis zum Ende der Tour etwas früher."
+
 msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
 msgstr "Benutzt er von selbst, wenn es beim Angeln schneit: Schnee macht Kämpfe nicht schwerer, bis der Ausflug endet."
 
@@ -9426,6 +9446,10 @@ msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay fo
 msgstr "Du hast keine Selazara gefangen, sondern ihren Mantel. Forways Schneider zahlen trotzdem."
 
 #, c-format
+msgid "You have no %s in your backpack."
+msgstr "Du hast kein %s im Rucksack."
+
+#, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "Du hast ihn %d Tag fischen lassen."
@@ -9496,6 +9520,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "Zanfuku"
+
+#. data/junk.json: junk_night_sight_gel.lore (a line about it)
+msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
+msgstr "Zanfuku-Augen, getrocknet und von einem Nari-Gel-Laden zu einem Nari-Gel gemahlen. Ein Tupfer unter die Augen, und das dunkle Wasser ist leichter zu lesen."
 
 msgid "Zone"
 msgstr "Zone"

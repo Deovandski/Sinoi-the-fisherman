@@ -138,6 +138,10 @@ msgstr ""
 msgid "A cover painted sea green, with a gold edge."
 msgstr ""
 
+#: scripts/trip_screen.gd
+msgid "A dab under his eyes: night bites come a little sooner this trip."
+msgstr ""
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr ""
@@ -1096,6 +1100,7 @@ msgstr ""
 #: scripts/scenery_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
+#: scripts/ui/gel_shop_panel.gd
 #: scripts/ui/home_panel.gd
 #: scripts/ui/itanema_panel.gd
 #: scripts/ui/market_menu.gd
@@ -1495,6 +1500,11 @@ msgstr ""
 msgid "Break"
 msgstr ""
 
+#: scripts/ui/gel_shop_panel.gd
+#, c-format
+msgid "Bring a %s: %s"
+msgstr ""
+
 #: scripts/ui/scientist_panel.gd
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr ""
@@ -1577,6 +1587,7 @@ msgstr ""
 
 #: scripts/market_screen.gd
 #: scripts/style_shop_screen.gd
+#: scripts/ui/gel_shop_panel.gd
 #, c-format
 msgid "Buy: %s"
 msgstr ""
@@ -4768,10 +4779,6 @@ msgstr ""
 msgid "Hold to play: keep a finger down"
 msgstr ""
 
-#. data/crafting.json: squeeze_the_vine.hint (how to play it)
-msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
-msgstr ""
-
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr ""
@@ -4930,6 +4937,11 @@ msgstr ""
 
 #: scripts/ui/itanema_panel.gd
 msgid "In your backpack, to give her at home in Sanbi."
+msgstr ""
+
+#: scripts/ui/gel_shop_panel.gd
+#, c-format
+msgid "In your backpack: %s."
 msgstr ""
 
 #: scripts/fight/modes/cast_length.gd
@@ -6040,6 +6052,23 @@ msgstr ""
 msgid "Namesake"
 msgstr ""
 
+#: scripts/ui/gel_shop_panel.gd
+#: scripts/ui/market_menu.gd
+msgid "Nari Gel shop"
+msgstr ""
+
+#: scripts/ui/market_menu.gd
+msgid "Nari gels"
+msgstr ""
+
+#: scripts/ui/market_menu.gd
+msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
+msgstr ""
+
+#: scripts/ui/gel_shop_panel.gd
+msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
+msgstr ""
+
 #: scripts/play_map.gd
 #, c-format
 msgid "Need %s"
@@ -6159,6 +6188,15 @@ msgstr ""
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "(night)"
+msgstr ""
+
+#. data/junk.json: junk_night_sight_gel.name (junk or treasure from the World Lore)
+#: scripts/trip_screen.gd
+msgid "Night-Sight Gel"
+msgstr ""
+
+#: scripts/backpack/pocket.gd
+msgid "Night-sight gel under his eyes."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -6351,6 +6389,7 @@ msgstr ""
 
 #: scripts/map/food.gd
 #: scripts/style_shop_screen.gd
+#: scripts/ui/gel_shop_panel.gd
 #: scripts/ui/itanema_panel.gd
 msgid "Not enough balls."
 msgstr ""
@@ -7193,6 +7232,7 @@ msgstr ""
 msgid "Purplebread with Sandworm"
 msgstr ""
 
+#: scripts/ui/gel_shop_panel.gd
 #: scripts/ui/itanema_panel.gd
 #: scripts/ui/restaurant_panel.gd
 #: scripts/ui/scientist_panel.gd
@@ -7267,7 +7307,6 @@ msgid "Rakili"
 msgstr ""
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
-#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 #: scripts/trip_screen.gd
 msgid "Rakuja Gel"
 msgstr ""
@@ -8874,10 +8913,6 @@ msgstr ""
 msgid "Spring"
 msgstr ""
 
-#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
-msgid "Squeeze the Vine"
-msgstr ""
-
 #: scripts/market_screen.gd
 msgid "Stable"
 msgstr ""
@@ -9423,7 +9458,7 @@ msgid "The aim sways over the fish below, side to side or sweeping off one edge 
 msgstr ""
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
-msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgid "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
 msgstr ""
 
 #. data/fish.json: piratu.description
@@ -9811,10 +9846,6 @@ msgstr ""
 msgid "The True Sanbi King"
 msgstr ""
 
-#. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
-msgstr ""
-
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
 msgstr ""
@@ -9917,6 +9948,7 @@ msgstr ""
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr ""
 
+#: scripts/ui/gel_shop_panel.gd
 #: scripts/ui/itanema_panel.gd
 msgid "There's no room in the backpack."
 msgstr ""
@@ -10444,6 +10476,10 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Used by himself"
+msgstr ""
+
+#: scripts/backpack/pocket.gd
+msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr ""
 
 #: scripts/backpack/pocket.gd
@@ -11020,6 +11056,11 @@ msgstr ""
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr ""
 
+#: scripts/ui/gel_shop_panel.gd
+#, c-format
+msgid "You have no %s in your backpack."
+msgstr ""
+
 #: scripts/good_ending.gd
 #, c-format
 msgid "You kept him fishing for %d day."
@@ -11113,6 +11154,10 @@ msgstr ""
 
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
+msgstr ""
+
+#. data/junk.json: junk_night_sight_gel.lore (a line about it)
+msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
 msgstr ""
 
 #: scripts/play_map.gd

@@ -121,6 +121,9 @@ msgstr "一颗在水边长歪、掉进水里的科科纳。和所有哈什植物
 msgid "A cover painted sea green, with a gold edge."
 msgstr "涂成海绿色的封面，镶着金边。"
 
+msgid "A dab under his eyes: night bites come a little sooner this trip."
+msgstr "在眼下抹一点：这次出行，夜里鱼咬钩会快一些。"
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr "深海织网者。用钩子穿过它旋转的网，再把鱼饵引下去找它。"
@@ -1305,6 +1308,10 @@ msgstr "面包啤酒"
 
 msgid "Break"
 msgstr "断了"
+
+#, c-format
+msgid "Bring a %s: %s"
+msgstr "带来%s：%s"
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "一次把一份委托要的东西全带来，福威就按市价的三倍付钱。每个月都有新委托。"
@@ -4098,10 +4105,6 @@ msgstr "按住来玩：%s"
 msgid "Hold to play: keep a finger down"
 msgstr "按住来玩：一直按着一根手指"
 
-#. data/crafting.json: squeeze_the_vine.hint (how to play it)
-msgid "Hold to squeeze the vine, let go before the gel spurts out. Land the drop inside the ripple: the middle is best."
-msgstr "按住挤压藤蔓，在凝胶喷出来之前松手。让那一滴落进涟漪里：正中最好。"
-
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿旁还能放 4 条桑比。"
@@ -4231,6 +4234,10 @@ msgstr "一身白衣，绣着彩色花纹。"
 
 msgid "In your backpack, to give her at home in Sanbi."
 msgstr "放进背包，回桑比家里送给她。"
+
+#, c-format
+msgid "In your backpack: %s."
+msgstr "放进背包：%s。"
 
 msgid "In!"
 msgstr "进了！"
@@ -5154,6 +5161,18 @@ msgstr "各画面的音乐"
 msgid "Namesake"
 msgstr "同名之鱼"
 
+msgid "Nari Gel shop"
+msgstr "纳里凝胶店"
+
+msgid "Nari gels"
+msgstr "纳里凝胶"
+
+msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
+msgstr "纳里凝胶按原价出售，带来原料就能便宜做。它会放进背包，出行时自动使用。"
+
+msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
+msgstr "纳里凝胶，现场制作。带来原料，店里就便宜给你做。"
+
 #, c-format
 msgid "Need %s"
 msgstr "需要 %s"
@@ -5257,6 +5276,13 @@ msgstr "夜班"
 
 msgid "(night)"
 msgstr "（夜晚）"
+
+#. data/junk.json: junk_night_sight_gel.name (junk or treasure from the World Lore)
+msgid "Night-Sight Gel"
+msgstr "夜视凝胶"
+
+msgid "Night-sight gel under his eyes."
+msgstr "眼下抹着夜视凝胶。"
 
 msgid "Nighttime"
 msgstr "夜晚"
@@ -6183,7 +6209,6 @@ msgid "Rakili"
 msgstr "拉基利"
 
 #. data/junk.json: junk_rakuja_gel.name (junk or treasure from the World Lore)
-#. data/crafting.json: rakuja_gel.name (a recipe: something Sinoi makes out of junk)
 msgid "Rakuja Gel"
 msgstr "拉库贾凝胶"
 
@@ -7530,10 +7555,6 @@ msgstr "把它吓跑了"
 msgid "Spring"
 msgstr "春"
 
-#. data/crafting.json: squeeze_the_vine.name (a craft game: how Sinoi makes something)
-msgid "Squeeze the Vine"
-msgstr "挤藤蔓"
-
 msgid "Stable"
 msgstr "马厩"
 
@@ -8002,8 +8023,8 @@ msgid "The aim sways over the fish below, side to side or sweeping off one edge 
 msgstr "瞄准点在下方的鱼上摆动，要么左右来回，要么从一边扫出去、再从另一边进来。瞄准鱼的正中时，按“发射鱼叉”。"
 
 #. data/junk.json: junk_rakuja_gel.lore (a line about it)
-msgid "The antifreeze gel squeezed from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
-msgstr "从拉库贾藤里挤出的防冻凝胶。抹在渔轮上，能把寒气挡在鱼线外。"
+msgid "The antifreeze nari gel a Nari Gel shop makes from a Rakuja vine. Rubbed on a fishing reel, it keeps the cold out of the line."
+msgstr "纳里凝胶店用拉库贾藤做的防冻纳里凝胶。抹在渔轮上，能让鱼线不受冻。"
 
 #. data/fish.json: piratu.description
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
@@ -8334,10 +8355,6 @@ msgstr "真王的礼物。从此有他的祝福：西诺伊钓到的每条桑比
 
 msgid "The True Sanbi King"
 msgstr "真·桑比王"
-
-#. data/crafting.json: rakuja_gel.what (what it does)
-msgid "The vine's antifreeze gel, for the backpack. On a snowy trip he rubs it on the reel by itself: snow doesn't make his fights harder until that trip ends."
-msgstr "藤蔓的防冻凝胶，放进背包。下雪天钓鱼时他会自己抹在渔轮上：在那次钓鱼结束前，下雪不会让他的搏斗变难。"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -8867,6 +8884,9 @@ msgstr "使用"
 msgid "Used by himself"
 msgstr "他自己会用"
 
+msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
+msgstr "出行时一入夜他就自动使用：直到出行结束，夜里鱼咬钩会快一些。"
+
 msgid "Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends."
 msgstr "下雪的钓鱼途中他会自己用：在那次钓鱼结束前，下雪不会让搏斗变难。"
 
@@ -9367,6 +9387,10 @@ msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay fo
 msgstr "你抓到的不是塞拉扎拉，是它的外套。福威的裁缝照样付钱。"
 
 #, c-format
+msgid "You have no %s in your backpack."
+msgstr "你的背包里没有%s。"
+
+#, c-format
 msgid "You kept him fishing for %d day."
 msgid_plural "You kept him fishing for %d days."
 msgstr[0] "你让他钓了 %d 天鱼。"
@@ -9436,6 +9460,10 @@ msgstr "z"
 #. data/fish.json: zanfuku.name
 msgid "Zanfuku"
 msgstr "赞福库"
+
+#. data/junk.json: junk_night_sight_gel.lore (a line about it)
+msgid "Zanfuku eyes, dried and ground into a nari gel by a Nari Gel shop. A dab under the eyes, and the dark water is easier to read."
+msgstr "赞福库的眼睛，由纳里凝胶店晒干磨成纳里凝胶。在眼下抹一点，暗处的水面就看得更清楚。"
 
 msgid "Zone"
 msgstr "海域"

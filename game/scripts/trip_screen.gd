@@ -631,17 +631,23 @@ func _next_fish() -> void:
 		return
 	_trip_music()   # back from a big fight's fast song, if it no longer fits
 	# What he carries goes to use by itself (issue #508): cut bait onto the
-	# hook, Rakuja gel onto the reel when it snows.
-	for item in Crafting.use_carried(_save, _bag, _weather()):
+	# hook, Rakuja gel onto the reel when it snows, the Night-Sight Gel once
+	# it's night (issue #755).
+	var night := TimeKeeper.is_night(_save)
+	for item in Crafting.use_carried(_save, _bag, _weather(), night):
 		_store_bag()
 		Sound.play("pack")
-		if item == "junk_cut_bait":
-			_toast(tr("Cut Bait"), tr("On the hook: the next 3 bites come sooner."))
-		else:
-			_toast(tr("Rakuja Gel"), tr("On the reel: snow won't make fights harder this trip."))
+		match item:
+			"junk_cut_bait":
+				_toast(tr("Cut Bait"), tr("On the hook: the next 3 bites come sooner."))
+			"junk_night_sight_gel":
+				_toast(tr("Night-Sight Gel"), tr("A dab under his eyes: night bites come a little sooner this trip."))
+			_:
+				_toast(tr("Rakuja Gel"), tr("On the reel: snow won't make fights harder this trip."))
 	var wait := TimeKeeper.bite_wait()
-	# Cut bait on the hook (a craft, issue #351): the next bites come sooner.
-	_wait_left = _rng.randf_range(wait.x, wait.y) * Crafting.use_bait(_save)
+	# Cut bait on the hook (a craft, issue #351): the next bites come sooner;
+	# the Night-Sight Gel, a little sooner at night (issue #755).
+	_wait_left = _rng.randf_range(wait.x, wait.y) * Crafting.use_bait(_save) * Crafting.night_wait(_save, night)
 	_stage.clear()
 	_scene.waiting = true
 	_float_watch.start_wait()

@@ -1020,6 +1020,30 @@ const PLACES := {
 		".SSSSSSS.",
 		".........",
 	],
+	# The Night-Sight Gel (issue #755): a vial of grey-green gel with a
+	# Zanfuku eye's gold glint; and the Nari Gel shop's tile, a row of vials.
+	"night_sight_gel": [
+		"...bbb...",
+		"...SSS...",
+		"..SDDDS..",
+		"..SDgDS..",
+		"..SDYDS..",
+		"..SDDDS..",
+		"..SDDDS..",
+		"...SSS...",
+		".........",
+	],
+	"gel_shop": [
+		".........",
+		"b...b...b",
+		"S...S...S",
+		"eS.SYS.Sg",
+		"eS.SYS.Sg",
+		"eS.SYS.Sg",
+		"SS.SSS.SS",
+		"ZZZZZZZZZ",
+		".........",
+	],
 	# Sinoi's Steen (issue #435): a bundle of green stems tied with string.
 	"steen": [
 		"......ee.",
