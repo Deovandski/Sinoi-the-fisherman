@@ -1,7 +1,8 @@
 extends SceneTree
 ## Itanema at home (issue #839): her 3 pearls a day, a missed day costs her
 ## happiness and is owed, gifts sent home by Winga, her moods, and what her
-## sadness does to Sinoi; a toy store at every market.
+## sadness does to Sinoi; a toy store at every market; her handheld hidden at
+## home in Sanbi, and the pop-up the first time he's away (issue #849).
 
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
 
@@ -16,6 +17,7 @@ func _init() -> void:
 	_test_moods()
 	_test_stores()
 	_test_status()
+	_test_on_screen()
 	if _failures == 0:
 		print("ITANEMA CARE OK")
 	quit(1 if _failures > 0 else 0)
@@ -126,3 +128,28 @@ func _test_status() -> void:
 	ItanemaCare.state(save).happy = 80
 	ItanemaCare.state(save).owed = 3
 	_check(SinoiStatus.items(save).any(func(i): return str(i.id) == "itanema"), "and when her keep is owed")
+
+
+## Her handheld hides at home in Sanbi unless she's sad, and her keep still
+## runs there; the pop-up comes the first time he's away, once (issue #849).
+func _test_on_screen() -> void:
+	var save := _save()
+	_check(str(save.location) == ItanemaCare.HOME, "a new game starts in Sanbi")
+	_check(not ItanemaCare.on_screen(save), "hidden at home in Sanbi")
+	_check(not ItanemaCare.needs_intro(save), "no pop-up at home")
+	save.pearls = 10
+	ItanemaCare.morning(save)
+	_check(int(save.pearls) == 7, "her keep is still paid in Sanbi")
+	ItanemaCare.state(save).happy = 25
+	_check(ItanemaCare.on_screen(save), "shown at home when she's sad")
+	ItanemaCare.state(save).happy = 10
+	_check(ItanemaCare.on_screen(save), "and when she's very sad")
+	ItanemaCare.state(save).happy = 50
+	save.location = "Tastyleaf"
+	_check(ItanemaCare.on_screen(save), "shown away from Sanbi")
+	_check(ItanemaCare.needs_intro(save), "the pop-up the first time he's away")
+	ItanemaCare.intro_seen(save)
+	_check(not ItanemaCare.needs_intro(save), "only once")
+	save.location = ItanemaCare.HOME
+	_check(not ItanemaCare.on_screen(save), "hidden again back home")
+	_check(bool(ItanemaCare.new_state().has("intro")) and not bool(ItanemaCare.new_state().intro), "a new game hasn't seen it")

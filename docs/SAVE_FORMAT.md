@@ -254,6 +254,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 66 | `play.quests`: `first` quests (catch a fish, sell a fish, go to sleep) with `step` and `base`, and `first` / `first_told` on the quests (issue #840). |
 | 67 | `play.level`: at a place split in two (Waterfall's lower and upper docks), the one Sinoi is on: `"lower"`, `"upper"`, or `""` for the place's default (issue #848). |
 | 68 | `play.itanema`: Itanema at home, `happy` (0 to 100), `owed` (pearls owed for her keep), `last_gift` (day) and `mail` (gifts on their way by Winga: `gift`, `arrives`) (issue #839). |
+| 69 | `play.itanema` gains `intro`: true once the "Take care of Itanema on the go!" pop-up has shown, the first time Sinoi is away from Sanbi (issue #849). |
 
 ## Import rules
 

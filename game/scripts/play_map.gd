@@ -280,6 +280,7 @@ func _ready() -> void:
 		var panel := ItanemaPanel.open(self, str(SaveManager.data.get("location", "")))
 		panel.closed.connect(_refresh_status))
 	_itanema.set_meta("pad_focus", true)
+	_itanema.visible = ItanemaCare.on_screen(SaveManager.data)   # hidden at home in Sanbi unless she's sad (#849)
 	add_child(_itanema)
 	# The device's battery in the top bar is asked again now and then: the
 	# browser answers late, and the phone drains (#804).
@@ -352,6 +353,11 @@ func _ready() -> void:
 	if Loans.united_notice(SaveManager.data):
 		_united_notice()
 		return
+	# Away from Sanbi for the first time: Itanema's handheld comes out, and a
+	# pop-up points at it (issue #849).
+	if ItanemaCare.needs_intro(SaveManager.data):
+		_itanema_intro.call_deferred()
+		return
 	# A heads-up about the White Roundie festival, 20 and 10 days before (issue #164).
 	var due := Roundies.due_notice(SaveManager.data)
 	if not due.is_empty():
@@ -364,6 +370,18 @@ func _ready() -> void:
 	SaveManager.save_local()
 	if not offer.is_empty():
 		_show_offer(offer)
+
+
+## "Take care of Itanema on the go!", pointing at her handheld, the first
+## time Sinoi is away from Sanbi (issue #849); told once.
+func _itanema_intro() -> void:
+	if _itanema == null or not ItanemaCare.needs_intro(SaveManager.data):
+		return
+	_itanema.visible = true
+	_place_cards()
+	ItanemaCare.intro_seen(SaveManager.data)
+	SaveManager.save_local()
+	PointerTip.open(self, _itanema, tr("Take care of Itanema on the go!"))
 
 
 ## The loan sharks talked to each other (issue #680; Deovandski: "the debt
@@ -1821,6 +1839,7 @@ func _refresh_status() -> void:
 	_battery.show_for(SaveManager.data)
 	if _itanema != null:
 		_itanema.show_for(SaveManager.data)
+		_itanema.visible = ItanemaCare.on_screen(SaveManager.data)
 	_danger.refresh(SaveManager.data)
 	_forway.refresh(SaveManager.data)
 	if _journal_dot != null:

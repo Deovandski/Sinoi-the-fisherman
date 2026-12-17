@@ -6,7 +6,8 @@ extends Control
 ## box skin currently choose)"; from the Deovandski site's PixelPet). Its
 ## shell and screen take the fight box look (styles.json, data/itanema.json
 ## 'shells'); on the screen, her face shows her mood, and she blinks now and
-## then. A tap opens her panel.
+## then. A tap opens her panel. The map hides it at home in Sanbi unless
+## she's sad (ItanemaCare.on_screen, issue #849).
 ##
 ##   var pet := ItanemaHandheld.new()
 ##   pet.px = 1                       # screen pixels to a pixel of art

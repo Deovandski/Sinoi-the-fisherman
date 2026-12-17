@@ -433,6 +433,8 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				her.set("_note", TranslationServer.translate("Sent by Winga: it reaches her in %d day.").replace("%d", "3"))
 				her.call("_build")
 				await _popup(code, "play_map › Itanema and Forway's toy store", her)
+				# The pop-up pointing at her handheld, the first time he's away (issue #849).
+				await _popup(code, "play_map › Itanema on the go", PointerTip.open(screen, screen.get("_itanema"), TranslationServer.translate("Take care of Itanema on the go!")))
 				save.play.itanema = keep_her
 				save.pearls = keep_pearls
 				save.play.backpack = keep_pack
