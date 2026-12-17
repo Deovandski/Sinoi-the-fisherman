@@ -185,6 +185,11 @@ func has_x() -> bool:
 	return visible and _x.visible
 
 
+## The tiles open() made (buttons given as {"icon", "text"}), in order.
+func tiles() -> Array:
+	return _tiles.get_children()
+
+
 ## Where the caller adds a part of its own after open(): under the buttons,
 ## over `below` (the out-of-energy card's snacks, #802). Emptied by open().
 func extra() -> VBoxContainer:
