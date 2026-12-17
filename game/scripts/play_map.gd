@@ -1047,7 +1047,7 @@ func _build_road_row(trip: Dictionary) -> void:
 	row.stat(HudIcons.icon("night"), str(nights), Color("ffd166") if every > 0 else Color("eef6fa"), trip_info)
 	var danger := Skills.senses_danger(SaveManager.data)
 	if danger.count:
-		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way))
+		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way), Crafting.has_lamp(SaveManager.data))
 		var line := tr("Danger sense: the road looks quiet.") if ahead.is_empty() else tr_n("Danger sense: %d encounter on the way.", "Danger sense: %d encounters on the way.", ahead.size()) % ahead.size()
 		if danger.names and not ahead.is_empty():
 			var names := []

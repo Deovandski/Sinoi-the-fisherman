@@ -28,6 +28,7 @@ func _init() -> void:
 	_test_clean_rolls()
 	_test_cleaning()
 	_test_part_prices()
+	_test_gear_recipes_750()
 	_check(SaveManagerScript.VERSION >= 52, "the save knows crafting (version 52)")
 	if _failures == 0:
 		print("CRAFTING OK")
@@ -36,8 +37,8 @@ func _init() -> void:
 
 func _test_data() -> void:
 	var recipes := Crafting.recipes()
-	_check(recipes.size() == 4, "four recipes: the four Deo approved (%d)" % recipes.size())
-	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring"]:
+	_check(recipes.size() == 9, "nine recipes: the four Deo approved and the five fishing gear ones (#750) (%d)" % recipes.size())
+	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring", "cut_bait_sabala", "luchuka_tooth_hook", "nutaranha_line", "hotasol_lantern", "fost_lamp"]:
 		_check(not Crafting.recipe(id).is_empty(), "%s is a recipe" % id)
 	_check(Crafting.recipe("rakuja_gel").is_empty(), "Rakuja Gel is a nari gel: a Nari Gel shop makes it, not Sinoi (#755)")
 	for r in recipes:
@@ -315,6 +316,84 @@ func _test_part_prices() -> void:
 	var belly := Junk.catch_data(Junk.entry("junk_magatum_belly"), 20, "Sanbi")
 	_check(Junk.price(belly, "Sanbi") == 30 and Junk.price(belly, "Forway") == 20, "Sanbi pays more for the belly")
 	_check(Market.buys_piece("Forway", belly), "markets buy parts")
+
+
+## Fishing gear recipes (issue #750): stand-in materials, and what each
+## does on a trip, each smaller than the gear (Deo, Q5).
+func _test_gear_recipes_750() -> void:
+	# A Cocona shell stands in for the vial.
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	var lantern := Crafting.recipe("hotasol_lantern")
+	_add(bag, "junk_hotasol_glow")
+	_add(bag, "junk_cocona_shell")
+	Crafting.notice(save, bag)
+	_check(_ids(Crafting.known(save)).has("hotasol_lantern"), "a glow and a Cocona shell: the lantern shows")
+	_check(Crafting.can_make(save, bag, lantern), "and he can make it with the shell instead of the vial")
+	Crafting.start(save, bag, lantern)
+	_check(Crafting.held(bag, "junk_cocona_shell") == 0 and Crafting.held(bag, "junk_hotasol_glow") == 0, "the shell and the glow went into it")
+	_check(CraftPanel.material_name(lantern, "junk_empty_nari_gel_vial").contains("Cocona Shell"), "the card names the stand-in")
+	# The lantern: night bites a little sooner, not on top of the Night-Sight Gel.
+	var s2: Dictionary = SaveManagerScript.default_data()
+	var b2 := Bags.backpack(s2.play)
+	_add(b2, "junk_hotasol_lantern")
+	_check(Crafting.use_carried(s2, b2, "clear", false).is_empty(), "by day the lantern stays in the backpack")
+	_check(Crafting.use_carried(s2, b2, "clear", true) == ["junk_hotasol_lantern"], "at night it's lit")
+	_check(is_equal_approx(Crafting.night_wait(s2, true), 0.8) and Crafting.night_wait(s2, false) == 1.0, "night bites at 0.8 of the wait")
+	Crafting.effects(s2)["night"] = true
+	_check(is_equal_approx(Crafting.night_wait(s2, true), 0.8), "with the gel on too, still 0.8: they don't add up")
+	Crafting.trip_over(s2)
+	_check(not Crafting.has_lantern(s2), "the lantern goes out when the trip ends")
+	# The hook: 3 fights with a head start, below the cheapest reel's.
+	var s3: Dictionary = SaveManagerScript.default_data()
+	var b3 := Bags.backpack(s3.play)
+	_add(b3, "junk_luchuka_tooth_hook")
+	_check(Crafting.use_carried(s3, b3, "clear") == ["junk_luchuka_tooth_hook"] and Crafting.hook_left(s3) == 3, "the hook goes on: three fights")
+	var start := Crafting.use_hook(s3)
+	var cheapest := 1.0
+	for r in Gear.reels():
+		cheapest = minf(cheapest, float(r.get("head_start", 1.0)))
+	_check(start > 0.0 and start < cheapest and float(Crafting.rules().hook.prime) < cheapest, "a head start smaller than the cheapest reel's (%.3f < %.3f)" % [start, cheapest])
+	Crafting.use_hook(s3)
+	Crafting.use_hook(s3)
+	_check(Crafting.use_hook(s3) == 0.0 and Crafting.hook_left(s3) == 0, "after three fights it's worn")
+	# The line: one second try a trip.
+	var s4: Dictionary = SaveManagerScript.default_data()
+	var b4 := Bags.backpack(s4.play)
+	_add(b4, "junk_nutaranha_line")
+	_add(b4, "junk_nutaranha_line")
+	_check(Crafting.use_line(s4, b4) and Crafting.held(b4, "junk_nutaranha_line") == 1, "a fish got away: the line gives it a second try")
+	_check(not Crafting.use_line(s4, b4), "only once a trip")
+	Crafting.trip_over(s4)
+	_check(Crafting.use_line(s4, b4), "next trip, the other line")
+	# The Fost Lamp: lit for 30 days after it's made, beasts on every road.
+	var s5: Dictionary = SaveManagerScript.default_data()
+	s5.play.day = 10
+	var b5 := Bags.backpack(s5.play)
+	for id in ["junk_loose_fost_stone", "junk_river_glass", "junk_nykuma_mane"]:
+		_add(b5, id)
+	Crafting.notice(s5, b5)
+	var lamp := Crafting.recipe("fost_lamp")
+	_check(Crafting.can_make(s5, b5, lamp), "Nykuma mane stands in for the Greenbread core")
+	Crafting.start(s5, b5, lamp)
+	var made := Crafting.finish(s5, b5, lamp, true, 0.2)
+	var piece: Dictionary = b5.fish().filter(func(p): return str(p.item) == "junk_fost_lamp")[0]
+	_check(bool(made.won) and int(piece.data.until) == 40, "the lamp lights until day 40")
+	_check(Crafting.has_lamp(s5), "carried, it's lit")
+	s5.play.day = 40
+	_check(not Crafting.has_lamp(s5), "a month on, it's dark")
+	_check(RoadEvents.lamp_keeps_off("wozen_pack", "Freeish Forests") and RoadEvents.lamp_keeps_off("crocus", "Sanbi Coast & Swamps") and not RoadEvents.lamp_keeps_off("forway_patrol", "Forway Plains & Roads"), "beasts on any road (#750: \"anywhere\"), never people")
+	var trip := Travel.find("Forway", "Freeish")   # Wozen packs and a Bagarisa herd, far from the sea
+	var with_lamp := 0
+	var without := 0
+	for day in range(1, 400):
+		for r in RoadEvents.plan(day, trip):
+			if r.kind == "encounter" and RoadEvents.lamp_keeps_off(str(r.id), str(RoadEvents.leg_at(trip, int(r.i)).region)):
+				without += 1
+		for r in RoadEvents.plan(day, trip, 0.0, true):
+			if r.kind == "encounter" and RoadEvents.lamp_keeps_off(str(r.id), str(RoadEvents.leg_at(trip, int(r.i)).region)):
+				with_lamp += 1
+	_check(without > 0 and with_lamp < without, "with a lamp, fewer beasts (%d against %d)" % [with_lamp, without])
 
 
 func _add(bag: Backpack, item: String) -> void:

@@ -160,6 +160,10 @@ msgstr "เค้กแน่นๆ ขนาดเท่ากำปั้น �
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "ขนของวิงกาแฮชที่จมน้ำตาย ติดมากับสายเบ็ด สถานทูตไหนก็รับเป็นหลักฐานสำหรับค่าหัวแฮช"
 
+#. data/junk.json: junk_fost_lamp.lore (a line about it)
+msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
+msgstr "หินฟอสต์ขนาดกำปั้นในแก้วและไม้ เรืองแสงในน้ำเค็ม และสัตว์ร้ายจะไม่เข้าใกล้"
+
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
 msgstr "ทุ่นที่มีหน้าต่างจุดไฟ ส่องสว่างตอนกลางคืน"
@@ -178,6 +182,10 @@ msgstr "หน่วยลาดตระเวนฟอร์เวย์"
 #. data/junk.json: junk_loose_fost_stone.lore (a line about it)
 msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
 msgstr "หินฟอสต์จากท้องแม่น้ำระหว่างวอเตอร์ฟอลล์กับซันบี เรืองแสงเมื่อใกล้น้ำเค็ม"
+
+#. data/crafting.json: fost_lamp.what (what it does)
+msgid "A fost stone lit with a splash of seawater, set in glass and wood. Carried, it keeps beasts away on the road for a month."
+msgstr "หินฟอสต์ที่จุดด้วยน้ำทะเลนิดหน่อย ฝังในแก้วและไม้ พกติดตัวไว้ จะกันสัตว์ร้ายบนทางได้หนึ่งเดือน"
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
@@ -2029,6 +2037,7 @@ msgstr "ชำแหละปลาหนึ่งตัวเป็นปลา
 
 #. data/junk.json: junk_cut_bait.name (junk or treasure from the World Lore)
 #. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+#. data/crafting.json: cut_bait_sabala.name (a recipe: something Sinoi makes out of junk)
 msgid "Cut Bait"
 msgstr "เหยื่อหั่น"
 
@@ -2498,11 +2507,19 @@ msgstr "ลากปลาของซิโนยมาวางบนช่อ
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "ลากไปด้านข้างเพื่อหมุนวงปะการังให้เหยื่อตกลงผ่านช่องแต่ละช่อง เลี่ยงปะการังสีแดง ผ่านสามช่องติดกันแล้วมันจะทะลุวงถัดไป"
 
+#. data/crafting.json: fill_the_lantern.hint (how to play it)
+msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
+msgstr "ลากไปด้านข้างเพื่อหมุนวงให้แสงตกผ่านช่องทุกช่อง อย่าโดนสีแดง"
+
 msgid "Drag something here to learn about it"
 msgstr "ลากของมาที่นี่เพื่อดูคำอธิบาย"
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "ลากปลาเข้าเป้ หรือปล่อยคืนไป"
+
+#. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
+msgid "Draw the Line"
+msgstr "ดึงด้าย"
 
 #, c-format
 msgid "%drd"
@@ -2914,6 +2931,10 @@ msgstr "ฟีฮี"
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
 msgstr "ฟีฮีย่าง แช่น้ำราคูจาสองชั่วโมง แล้วต้มเป็นสตู"
 
+#. data/crafting.json: fill_the_lantern.name (a craft game: how Sinoi makes something)
+msgid "Fill the Lantern"
+msgstr "เติมตะเกียง"
+
 msgid "Fills his energy."
 msgstr "เติมพลังจนเต็ม"
 
@@ -3233,6 +3254,11 @@ msgstr "ฟอร์’เวย์’…ทหาร’เยอะ’ไป’
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fost Eye Inn"
 msgstr "โรงเตี๊ยมฟอสต์อาย"
+
+#. data/junk.json: junk_fost_lamp.name (junk or treasure from the World Lore)
+#. data/crafting.json: fost_lamp.name (a recipe: something Sinoi makes out of junk)
+msgid "Fost Lamp"
+msgstr "ตะเกียงฟอสต์"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -4307,6 +4333,19 @@ msgstr "โฮตาซอล"
 msgid "Hotasol Glow"
 msgstr "แสงโฮตาซอล"
 
+#. data/crafting.json: hotasol_lantern.what (what it does)
+msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
+msgstr "แสงโฮตาซอลปิดผนึกในขวดเล็กหรือกะลาโคโคนา ตกปลากลางคืน ปลากินเหยื่อเร็วขึ้นนิดหน่อยตลอดทริปที่เหลือ"
+
+#. data/junk.json: junk_hotasol_lantern.lore (a line about it)
+msgid "Hotasol glow sealed in a vial or a Cocona shell. It glows without oil or flame: light for fishing at night."
+msgstr "แสงโฮตาซอลปิดผนึกในขวดเล็กหรือกะลาโคโคนา เรืองแสงโดยไม่ต้องใช้น้ำมันหรือไฟ เป็นแสงสำหรับตกปลากลางคืน"
+
+#. data/junk.json: junk_hotasol_lantern.name (junk or treasure from the World Lore)
+#. data/crafting.json: hotasol_lantern.name (a recipe: something Sinoi makes out of junk)
+msgid "Hotasol Lantern"
+msgstr "ตะเกียงโฮตาซอล"
+
 msgid "How he travels"
 msgstr "วิธีเดินทาง"
 
@@ -4906,6 +4945,9 @@ msgstr "เฝ้าสาย"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "คัดลอกลิงก์แล้ว วางในข้อความหรือโพสต์ได้เลย"
 
+msgid "Lit for the night: night bites come a little sooner this trip."
+msgstr "จุดไว้สำหรับคืนนี้: ทริปนี้ปลากลางคืนกินเหยื่อเร็วขึ้นนิดหน่อย"
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "โหลดแล้ว: %s กดย้อนกลับ แล้วกดเล่น"
@@ -4995,6 +5037,19 @@ msgstr "ลูชูกา"
 #. data/junk.json: junk_luchuka_teeth.name (junk or treasure from the World Lore)
 msgid "Luchuka Teeth"
 msgstr "ฟันลูชูกา"
+
+#. data/junk.json: junk_luchuka_tooth_hook.lore (a line about it)
+msgid "Luchuka teeth tied to a braided rope into a sharper fish hook."
+msgstr "ฟันลูชูกาผูกกับเชือกถักเป็นเบ็ดที่คมกว่า"
+
+#. data/crafting.json: luchuka_tooth_hook.what (what it does)
+msgid "Luchuka teeth tied to braided rope: a sharper hook. On a trip, the next 3 fights start a little further along."
+msgstr "ฟันลูชูกาบนเชือกถัก: เบ็ดที่คมกว่า ในทริป 3 การต่อสู้ถัดไปจะเริ่มล้ำหน้าขึ้นนิดหน่อย"
+
+#. data/junk.json: junk_luchuka_tooth_hook.name (junk or treasure from the World Lore)
+#. data/crafting.json: luchuka_tooth_hook.name (a recipe: something Sinoi makes out of junk)
+msgid "Luchuka Tooth Hook"
+msgstr "เบ็ดฟันลูชูกา"
 
 #. data/achievements.json: lucky_line.name
 msgid "Lucky Line"
@@ -5333,6 +5388,10 @@ msgstr "ย้ายไปอีกฝั่ง"
 
 msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
 msgstr "ย้ายปลาขึ้นไปที่ลังของคนรับซื้อเพื่อขาย ชิปบอกราคาวันนี้ที่นี่ ปลาที่เหลือในกระเป๋าเป้จะถูกเก็บไว้"
+
+#. data/crafting.json: draw_the_line.hint (how to play it)
+msgid "Move your finger up and down in a steady rhythm to draw the slime out. When the tip flashes, flick up."
+msgstr "ขยับนิ้วขึ้นลงเป็นจังหวะสม่ำเสมอเพื่อดึงเมือกออกมา พอปลายคันกระพริบ ให้สะบัดขึ้น"
 
 #. data/fight_modes.json: ice_jig.hint
 msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
@@ -5726,9 +5785,22 @@ msgstr "\nจบสวย! ออกตัวก่อน +%d%%"
 msgid "Nutaranha"
 msgstr "นูทารันยา"
 
+#. data/junk.json: junk_nutaranha_line.name (junk or treasure from the World Lore)
+#. data/crafting.json: nutaranha_line.name (a recipe: something Sinoi makes out of junk)
+msgid "Nutaranha Line"
+msgstr "สายนูทารันยา"
+
 #. data/junk.json: junk_nutaranha_slime.name (junk or treasure from the World Lore)
 msgid "Nutaranha Slime"
 msgstr "เมือกนูทารันยา"
+
+#. data/crafting.json: nutaranha_line.what (what it does)
+msgid "Nutaranha slime drawn into the strongest thread. The first fish that gets away on a trip gets a second try."
+msgstr "เมือกนูทารันยาดึงเป็นด้ายที่เหนียวที่สุด ปลาตัวแรกที่หลุดในทริปจะได้ลองอีกครั้ง"
+
+#. data/junk.json: junk_nutaranha_line.lore (a line about it)
+msgid "Nutaranha slime drawn out and dried into the strongest thread: a fishing line that rarely snaps."
+msgstr "เมือกนูทารันยาดึงแล้วตากแห้งเป็นด้ายที่เหนียวที่สุด สายเบ็ดที่แทบไม่ขาด"
 
 #. data/fish.json: nykuma.name
 msgid "Nykuma"
@@ -5868,6 +5940,9 @@ msgstr[0] "บนเคาน์เตอร์: %d มัด แตะเพื
 
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "บนตะขอแล้ว: อีก 3 ครั้งถัดไปที่ปลากินเหยื่อจะมาเร็วขึ้น"
+
+msgid "On the line: the next 3 fights start a little further along."
+msgstr "ติดเบ็ดแล้ว: 3 การต่อสู้ถัดไปจะเริ่มล้ำหน้าขึ้นนิดหน่อย"
 
 msgid "On the reel: snow won't make fights harder this trip."
 msgstr "ทาบนรอกแล้ว: หิมะจะไม่ทำให้การสู้ยากขึ้นในทริปนี้"
@@ -6847,6 +6922,10 @@ msgid "%s only"
 msgstr "เฉพาะ%s"
 
 #, c-format
+msgid "%s or %s"
+msgstr "%s หรือ %s"
+
+#, c-format
 msgid "%s said no."
 msgstr "%sตอบว่าไม่"
 
@@ -6933,6 +7012,10 @@ msgstr "ซาบาลา"
 #. data/junk.json: junk_sabala_bait.name (junk or treasure from the World Lore)
 msgid "Sabala Bait"
 msgstr "เหยื่อซาบาลา"
+
+#. data/crafting.json: cut_bait_sabala.what (what it does)
+msgid "Sabala bait cut into strips for the hook. Fish bite sooner on it for the next few casts."
+msgstr "เหยื่อซาบาลาหั่นเป็นเส้นสำหรับเบ็ด ปลากินเหยื่อเร็วขึ้นในการเหวี่ยงอีกไม่กี่ครั้ง"
 
 #. data/itanema.json: moods.sad
 msgid "Sad"
@@ -7272,6 +7355,10 @@ msgstr "ออกเรือ: %s"
 #. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
 msgid "Set the Pearl"
 msgstr "ฝังไข่มุก"
+
+#. data/crafting.json: set_the_stone.name (a craft game: how Sinoi makes something)
+msgid "Set the Stone"
+msgstr "ฝังหิน"
 
 msgid "Settings"
 msgstr "การตั้งค่า"
@@ -8568,6 +8655,9 @@ msgstr "เดอะเมาน์เทนกรีตติง"
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "หัวใจดวงถัดไปเพิ่งเริ่ม ขายปลาที่นี่เพื่อเติมให้เต็ม"
 
+msgid "The Nutaranha Line holds! Once more!"
+msgstr "สายนูทารันยาทนไหว! อีกครั้ง!"
+
 #. data/water_map.json: S9.where
 msgid "The ocean to the right of Hifuna."
 msgstr "มหาสมุทรทางขวาของฮิฟูนา"
@@ -8828,9 +8918,17 @@ msgstr "ปล่อยคืนทั้งหมด"
 msgid "Thumbs"
 msgstr "นิ้วโป้ง"
 
+#. data/crafting.json: set_the_stone.hint (how to play it)
+msgid "Thumbs: keep one on each square while the stone and the glass drift."
+msgstr "นิ้วโป้ง: วางไว้บนช่องละนิ้วขณะที่หินกับแก้วลอยไป"
+
 #. data/fight_modes.json: twin_drift.hint
 msgid "Thumbs: keep one on each square. They drift at different speeds."
 msgstr "นิ้วโป้ง: วางไว้ข้างละสี่เหลี่ยม มันลอยด้วยความเร็วต่างกัน"
+
+#. data/crafting.json: tie_the_hook.name (a craft game: how Sinoi makes something)
+msgid "Tie the Hook"
+msgstr "ผูกเบ็ด"
 
 msgid "Tied!"
 msgstr "ผูกแล้ว!"
@@ -8992,6 +9090,10 @@ msgstr "ร้านของเล่น"
 
 msgid "Trace the knot"
 msgstr "ลากตามปม"
+
+#. data/crafting.json: tie_the_hook.hint (how to play it)
+msgid "Trace the knot from the green dot to the end without slipping off."
+msgstr "ลากตามปมจากจุดสีเขียวไปจนสุดโดยไม่ให้หลุด"
 
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."

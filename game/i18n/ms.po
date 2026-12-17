@@ -160,6 +160,10 @@ msgstr "Kek padat sebesar penumbuk, dicipta selepas seseorang kehilangan jari da
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Bulu daripada Winga Hash yang lemas, tersangkut pada tali. Mana-mana kedutaan menerimanya sebagai bukti untuk ganjaran Hash."
 
+#. data/junk.json: junk_fost_lamp.lore (a line about it)
+msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
+msgstr "Batu fost sebesar penumbuk, dalam kaca dan kayu. Ia bercahaya dalam air masin, dan binatang buas menjauhinya."
+
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
 msgstr "Pelampung dengan tingkap bercahaya yang menyala pada waktu malam."
@@ -178,6 +182,10 @@ msgstr "Rondaan Forway"
 #. data/junk.json: junk_loose_fost_stone.lore (a line about it)
 msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
 msgstr "Batu fost dari dasar sungai antara Waterfall dan Sanbi. Ia menyala berhampiran air masin."
+
+#. data/crafting.json: fost_lamp.what (what it does)
+msgid "A fost stone lit with a splash of seawater, set in glass and wood. Carried, it keeps beasts away on the road for a month."
+msgstr "Batu fost yang dinyalakan dengan sedikit air laut, dipasang dalam kaca dan kayu. Dibawa, ia menjauhkan binatang buas di jalan selama sebulan."
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
@@ -2029,6 +2037,7 @@ msgstr "Siang seekor ikan menjadi Serbuk Ikan dan bahagiannya, yang bersama-sama
 
 #. data/junk.json: junk_cut_bait.name (junk or treasure from the World Lore)
 #. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+#. data/crafting.json: cut_bait_sabala.name (a recipe: something Sinoi makes out of junk)
 msgid "Cut Bait"
 msgstr "Umpan Potong"
 
@@ -2498,11 +2507,19 @@ msgstr "Seret seekor ikan Sinoi ke petak merah untuk membuangnya terus: berguna 
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "Seret ke tepi untuk memusing gelang karang supaya umpan jatuh melalui setiap celah. Jauhi karang merah. Tiga celah berturut-turut dan ia menjunam melalui gelang seterusnya."
 
+#. data/crafting.json: fill_the_lantern.hint (how to play it)
+msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
+msgstr "Seret ke tepi untuk memusing gelang supaya cahaya jatuh melalui setiap celah. Elakkan yang merah."
+
 msgid "Drag something here to learn about it"
 msgstr "Seret sesuatu ke sini untuk tahu tentangnya"
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "Seret ikan ke dalam beg, atau lepaskannya."
+
+#. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
+msgid "Draw the Line"
+msgstr "Tarik Benang"
 
 #, c-format
 msgid "%drd"
@@ -2914,6 +2931,10 @@ msgstr "Fihi"
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
 msgstr "Fihi dipanggang, direndam dalam jus Rakuja selama dua jam, kemudian direbus jadi gulai."
 
+#. data/crafting.json: fill_the_lantern.name (a craft game: how Sinoi makes something)
+msgid "Fill the Lantern"
+msgstr "Isi Tanglung"
+
 msgid "Fills his energy."
 msgstr "Memenuhkan tenaganya."
 
@@ -3233,6 +3254,11 @@ msgstr "Forw’…ram’ai’sa’ngat’pe’ngawal’"
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fost Eye Inn"
 msgstr "Fost Eye Inn"
+
+#. data/junk.json: junk_fost_lamp.name (junk or treasure from the World Lore)
+#. data/crafting.json: fost_lamp.name (a recipe: something Sinoi makes out of junk)
+msgid "Fost Lamp"
+msgstr "Pelita Fost"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -4307,6 +4333,19 @@ msgstr "Hotasol"
 msgid "Hotasol Glow"
 msgstr "Cahaya Hotasol"
 
+#. data/crafting.json: hotasol_lantern.what (what it does)
+msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
+msgstr "Cahaya Hotasol yang dimeterai dalam botol kecil atau tempurung Cocona. Memancing pada waktu malam, ikan makan umpan lebih awal sepanjang baki perjalanan."
+
+#. data/junk.json: junk_hotasol_lantern.lore (a line about it)
+msgid "Hotasol glow sealed in a vial or a Cocona shell. It glows without oil or flame: light for fishing at night."
+msgstr "Cahaya Hotasol yang dimeterai dalam botol kecil atau tempurung Cocona. Ia bercahaya tanpa minyak atau api: cahaya untuk memancing malam."
+
+#. data/junk.json: junk_hotasol_lantern.name (junk or treasure from the World Lore)
+#. data/crafting.json: hotasol_lantern.name (a recipe: something Sinoi makes out of junk)
+msgid "Hotasol Lantern"
+msgstr "Tanglung Hotasol"
+
 msgid "How he travels"
 msgstr "Cara dia mengembara"
 
@@ -4906,6 +4945,9 @@ msgstr "Penjaga Tali"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Pautan disalin. Tampal dalam mesej atau hantaran."
 
+msgid "Lit for the night: night bites come a little sooner this trip."
+msgstr "Dinyalakan untuk malam: ikan malam makan umpan lebih awal dalam perjalanan ini."
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "Dimuatkan: %s. Tekan Kembali, kemudian Main."
@@ -4995,6 +5037,19 @@ msgstr "Luchuka"
 #. data/junk.json: junk_luchuka_teeth.name (junk or treasure from the World Lore)
 msgid "Luchuka Teeth"
 msgstr "Gigi Luchuka"
+
+#. data/junk.json: junk_luchuka_tooth_hook.lore (a line about it)
+msgid "Luchuka teeth tied to a braided rope into a sharper fish hook."
+msgstr "Gigi Luchuka diikat pada tali tocang menjadi mata kail yang lebih tajam."
+
+#. data/crafting.json: luchuka_tooth_hook.what (what it does)
+msgid "Luchuka teeth tied to braided rope: a sharper hook. On a trip, the next 3 fights start a little further along."
+msgstr "Gigi Luchuka pada tali tocang: mata kail lebih tajam. Dalam perjalanan, 3 pertarungan seterusnya bermula lebih ke depan."
+
+#. data/junk.json: junk_luchuka_tooth_hook.name (junk or treasure from the World Lore)
+#. data/crafting.json: luchuka_tooth_hook.name (a recipe: something Sinoi makes out of junk)
+msgid "Luchuka Tooth Hook"
+msgstr "Mata Kail Gigi Luchuka"
 
 #. data/achievements.json: lucky_line.name
 msgid "Lucky Line"
@@ -5333,6 +5388,10 @@ msgstr "Pindah ke seberang"
 
 msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
 msgstr "Gerakkan ikan ke atas ke dalam peti pembeli untuk menjualnya. Cip menunjukkan harga hari ini di sini. Ikan yang tinggal dalam beg galas anda disimpan."
+
+#. data/crafting.json: draw_the_line.hint (how to play it)
+msgid "Move your finger up and down in a steady rhythm to draw the slime out. When the tip flashes, flick up."
+msgstr "Gerakkan jari ke atas dan ke bawah dengan rentak tetap untuk menarik keluar lendir. Bila hujungnya berkelip, jentik ke atas."
 
 #. data/fight_modes.json: ice_jig.hint
 msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
@@ -5726,9 +5785,22 @@ msgstr "\nPenamat hebat! Mula awal +%d%%"
 msgid "Nutaranha"
 msgstr "Nutaranha"
 
+#. data/junk.json: junk_nutaranha_line.name (junk or treasure from the World Lore)
+#. data/crafting.json: nutaranha_line.name (a recipe: something Sinoi makes out of junk)
+msgid "Nutaranha Line"
+msgstr "Tali Nutaranha"
+
 #. data/junk.json: junk_nutaranha_slime.name (junk or treasure from the World Lore)
 msgid "Nutaranha Slime"
 msgstr "Lendir Nutaranha"
+
+#. data/crafting.json: nutaranha_line.what (what it does)
+msgid "Nutaranha slime drawn into the strongest thread. The first fish that gets away on a trip gets a second try."
+msgstr "Lendir Nutaranha ditarik menjadi benang paling kuat. Ikan pertama yang terlepas dalam perjalanan mendapat peluang kedua."
+
+#. data/junk.json: junk_nutaranha_line.lore (a line about it)
+msgid "Nutaranha slime drawn out and dried into the strongest thread: a fishing line that rarely snaps."
+msgstr "Lendir Nutaranha ditarik dan dikeringkan menjadi benang paling kuat: tali pancing yang jarang putus."
 
 #. data/fish.json: nykuma.name
 msgid "Nykuma"
@@ -5868,6 +5940,9 @@ msgstr[0] "Di kaunter: %d ikat. Ketik untuk ambil semula."
 
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "Pada mata kail: 3 gigitan seterusnya datang lebih cepat."
+
+msgid "On the line: the next 3 fights start a little further along."
+msgstr "Pada mata kail: 3 pertarungan seterusnya bermula lebih ke depan."
 
 msgid "On the reel: snow won't make fights harder this trip."
 msgstr "Pada kekili: salji tidak akan menjadikan pertarungan lebih sukar dalam trip ini."
@@ -6847,6 +6922,10 @@ msgid "%s only"
 msgstr "%s sahaja"
 
 #, c-format
+msgid "%s or %s"
+msgstr "%s atau %s"
+
+#, c-format
 msgid "%s said no."
 msgstr "%s kata tidak."
 
@@ -6933,6 +7012,10 @@ msgstr "Sabala"
 #. data/junk.json: junk_sabala_bait.name (junk or treasure from the World Lore)
 msgid "Sabala Bait"
 msgstr "Umpan Sabala"
+
+#. data/crafting.json: cut_bait_sabala.what (what it does)
+msgid "Sabala bait cut into strips for the hook. Fish bite sooner on it for the next few casts."
+msgstr "Umpan Sabala dipotong jalur untuk mata kail. Ikan makan umpan lebih awal untuk beberapa lontaran seterusnya."
 
 #. data/itanema.json: moods.sad
 msgid "Sad"
@@ -7272,6 +7355,10 @@ msgstr "Belayar: %s"
 #. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
 msgid "Set the Pearl"
 msgstr "Pasang Mutiara"
+
+#. data/crafting.json: set_the_stone.name (a craft game: how Sinoi makes something)
+msgid "Set the Stone"
+msgstr "Pasang Batu"
 
 msgid "Settings"
 msgstr "Tetapan"
@@ -8568,6 +8655,9 @@ msgstr "The Mountain Greeting"
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "Hati seterusnya baru bermula. Jual ikan di sini untuk mengisinya."
 
+msgid "The Nutaranha Line holds! Once more!"
+msgstr "Tali Nutaranha bertahan! Sekali lagi!"
+
 #. data/water_map.json: S9.where
 msgid "The ocean to the right of Hifuna."
 msgstr "Lautan di sebelah kanan Hifuna."
@@ -8828,9 +8918,17 @@ msgstr "Lepaskan semua"
 msgid "Thumbs"
 msgstr "Ibu jari"
 
+#. data/crafting.json: set_the_stone.hint (how to play it)
+msgid "Thumbs: keep one on each square while the stone and the glass drift."
+msgstr "Ibu jari: letak satu pada setiap petak sementara batu dan kaca hanyut."
+
 #. data/fight_modes.json: twin_drift.hint
 msgid "Thumbs: keep one on each square. They drift at different speeds."
 msgstr "Ibu jari: letak satu pada setiap segi empat. Ia hanyut pada kelajuan berbeza."
+
+#. data/crafting.json: tie_the_hook.name (a craft game: how Sinoi makes something)
+msgid "Tie the Hook"
+msgstr "Ikat Mata Kail"
 
 msgid "Tied!"
 msgstr "Terikat!"
@@ -8992,6 +9090,10 @@ msgstr "Kedai mainan"
 
 msgid "Trace the knot"
 msgstr "Ikut simpulan"
+
+#. data/crafting.json: tie_the_hook.hint (how to play it)
+msgid "Trace the knot from the green dot to the end without slipping off."
+msgstr "Ikut simpulan dari titik hijau hingga ke hujung tanpa tergelincir."
 
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."

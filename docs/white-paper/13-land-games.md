@@ -72,6 +72,10 @@ Crafting ([10](10-main-loop.md)) is played the same way: each craft game runs on
 | Grind the Coral | Reel Spin | White Ink |
 | Cut the Bait | Weed Cut | Cut Bait |
 | Set the Pearl | Harpoon Swing | Pearl Ring |
+| Tie the Hook ([#750](https://github.com/Deovandski/Sinoi-the-fisherman/issues/750)) | Knot Tying | Luchuka Tooth Hook |
+| Draw the Line (#750) | Ice Jig | Nutaranha Line |
+| Fill the Lantern (#750) | Coral Spiral | Hotasol Lantern |
+| Set the Stone (#750) | Twin Drift | Fost Lamp |
 | ~~Squeeze the Vine~~ | Cast Length | ~~Rakuja Gel~~: retired in #755, the gel comes from a Nari Gel shop |
 
 A craft's quality comes from how much of the game's clock is left when the meter fills (`LandGameRun.time_share()`).

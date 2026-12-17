@@ -160,6 +160,10 @@ msgstr "मुट्ठी जितना घना केक, जो किस
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "डूबे हुए हैश विंगा का एक पंख, डोरी में फँसा। कोई भी दूतावास इसे हैश इनाम के सबूत के तौर पर लेता है।"
 
+#. data/junk.json: junk_fost_lamp.lore (a line about it)
+msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
+msgstr "मुट्ठी भर का फ़ोस्ट पत्थर, काँच और लकड़ी में। खारे पानी में चमकता है, और जानवर दूर रहते हैं।"
+
 #. data/styles.json: lantern_float.about (a look sold at a style shop)
 msgid "A float with a lit window that glows at night."
 msgstr "एक तैरनी जिसकी जलती खिड़की रात में चमकती है।"
@@ -178,6 +182,10 @@ msgstr "फ़ॉरवे का गश्ती दल"
 #. data/junk.json: junk_loose_fost_stone.lore (a line about it)
 msgid "A fost stone from the riverbed between Waterfall and Sanbi. It lights up near salt water."
 msgstr "वॉटरफ़ॉल और सनबी के बीच नदी की तली से एक फ़ोस्ट पत्थर। खारे पानी के पास यह जल उठता है।"
+
+#. data/crafting.json: fost_lamp.what (what it does)
+msgid "A fost stone lit with a splash of seawater, set in glass and wood. Carried, it keeps beasts away on the road for a month."
+msgstr "समुद्री पानी के छींटे से जला फ़ोस्ट पत्थर, काँच और लकड़ी में जड़ा। साथ रखो तो एक महीने तक सड़क पर जानवर दूर रहते हैं।"
 
 #. data/road_events.json: stray_egua.text (an event on the road; kid friendly, plain words)
 msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
@@ -2034,6 +2042,7 @@ msgstr "एक मछली को फ़िश मील और उसके �
 
 #. data/junk.json: junk_cut_bait.name (junk or treasure from the World Lore)
 #. data/crafting.json: cut_bait.name (a recipe: something Sinoi makes out of junk)
+#. data/crafting.json: cut_bait_sabala.name (a recipe: something Sinoi makes out of junk)
 msgid "Cut Bait"
 msgstr "कटा चारा"
 
@@ -2531,11 +2540,19 @@ msgstr "सिनोई की कोई मछली लाल खाने प
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "मूंगे के छल्ले घुमाने के लिए बगल में खींचें, ताकि चारा हर दरार से गिरे। लाल मूंगे से दूर रहें। लगातार तीन दरारें, और वह अगले छल्ले के पार गोता लगा देता है।"
 
+#. data/crafting.json: fill_the_lantern.hint (how to play it)
+msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
+msgstr "छल्लों को घुमाने के लिए बगल में खींचो, ताकि चमक हर खाली जगह से गिरे। लाल से दूर रहो।"
+
 msgid "Drag something here to learn about it"
 msgstr "जानने के लिए कुछ यहाँ खींचें"
 
 msgid "Drag the fish into the backpack, or throw it back."
 msgstr "मछली को बैकपैक में खींचें, या वापस छोड़ दें।"
+
+#. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
+msgid "Draw the Line"
+msgstr "धागा खींचो"
 
 #, c-format
 msgid "%drd"
@@ -2949,6 +2966,10 @@ msgstr "फ़ीही"
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
 msgstr "फ़ीही भूनी, दो घंटे राकूजा रस में भिगोई, फिर स्टू में पकाई।"
 
+#. data/crafting.json: fill_the_lantern.name (a craft game: how Sinoi makes something)
+msgid "Fill the Lantern"
+msgstr "लालटेन भरो"
+
 msgid "Fills his energy."
 msgstr "उसकी ऊर्जा पूरी भर देता है।"
 
@@ -3268,6 +3289,11 @@ msgstr "फ़ॉर’वे’…बहुत’पहरे’दार’"
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fost Eye Inn"
 msgstr "फ़ोस्ट आई इन"
+
+#. data/junk.json: junk_fost_lamp.name (junk or treasure from the World Lore)
+#. data/crafting.json: fost_lamp.name (a recipe: something Sinoi makes out of junk)
+msgid "Fost Lamp"
+msgstr "फ़ोस्ट लैंप"
 
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
@@ -4349,6 +4375,19 @@ msgstr "होटासोल"
 msgid "Hotasol Glow"
 msgstr "होटासोल की चमक"
 
+#. data/crafting.json: hotasol_lantern.what (what it does)
+msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
+msgstr "होटासोल की चमक, शीशी या कोकोना के खोल में बंद। रात में मछली पकड़ते समय, बाकी सफ़र में काटे थोड़ा जल्दी लगते हैं।"
+
+#. data/junk.json: junk_hotasol_lantern.lore (a line about it)
+msgid "Hotasol glow sealed in a vial or a Cocona shell. It glows without oil or flame: light for fishing at night."
+msgstr "होटासोल की चमक, शीशी या कोकोना के खोल में बंद। बिना तेल या लौ के चमकती है: रात में मछली पकड़ने की रोशनी।"
+
+#. data/junk.json: junk_hotasol_lantern.name (junk or treasure from the World Lore)
+#. data/crafting.json: hotasol_lantern.name (a recipe: something Sinoi makes out of junk)
+msgid "Hotasol Lantern"
+msgstr "होटासोल लालटेन"
+
 msgid "How he travels"
 msgstr "वह कैसे जाता है"
 
@@ -4949,6 +4988,9 @@ msgstr "डोरी की रखवाली"
 msgid "Link copied. Paste it in a message or a post."
 msgstr "लिंक कॉपी हुआ। इसे किसी संदेश या पोस्ट में पेस्ट करें।"
 
+msgid "Lit for the night: night bites come a little sooner this trip."
+msgstr "रात के लिए जलाई: इस सफ़र में रात के काटे थोड़ा जल्दी लगते हैं।"
+
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
 msgstr "लोड हुआ: %s। वापस दबाएँ, फिर खेलें।"
@@ -5039,6 +5081,19 @@ msgstr "लुचुका"
 #. data/junk.json: junk_luchuka_teeth.name (junk or treasure from the World Lore)
 msgid "Luchuka Teeth"
 msgstr "लुचुका के दाँत"
+
+#. data/junk.json: junk_luchuka_tooth_hook.lore (a line about it)
+msgid "Luchuka teeth tied to a braided rope into a sharper fish hook."
+msgstr "लुचुका के दाँत गुँथी रस्सी से बँधे, एक तेज़ काँटा।"
+
+#. data/crafting.json: luchuka_tooth_hook.what (what it does)
+msgid "Luchuka teeth tied to braided rope: a sharper hook. On a trip, the next 3 fights start a little further along."
+msgstr "गुँथी रस्सी पर लुचुका के दाँत: तेज़ काँटा। सफ़र में अगली 3 लड़ाइयाँ थोड़ा आगे से शुरू होती हैं।"
+
+#. data/junk.json: junk_luchuka_tooth_hook.name (junk or treasure from the World Lore)
+#. data/crafting.json: luchuka_tooth_hook.name (a recipe: something Sinoi makes out of junk)
+msgid "Luchuka Tooth Hook"
+msgstr "लुचुका दाँत का काँटा"
 
 #. data/achievements.json: lucky_line.name
 msgid "Lucky Line"
@@ -5377,6 +5432,10 @@ msgstr "दूसरी ओर भेजें"
 
 msgid "Move fish up onto the buyer's crate to sell them. The chips show today's prices here. Fish left in your backpack are kept."
 msgstr "बेचने के लिए मछलियों को ऊपर ख़रीदार की टोकरी में डालें। चिप्स यहाँ के आज के दाम दिखाते हैं। बैकपैक में बची मछलियाँ आपके पास रहती हैं।"
+
+#. data/crafting.json: draw_the_line.hint (how to play it)
+msgid "Move your finger up and down in a steady rhythm to draw the slime out. When the tip flashes, flick up."
+msgstr "लसलसा खींचने के लिए उंगली एक जैसी लय में ऊपर-नीचे करो। सिरा चमके तो ऊपर झटको।"
 
 #. data/fight_modes.json: ice_jig.hint
 msgid "Move your finger up and down to jig, in a steady rhythm, as the track on the right shows. When the rod tip flashes, flick up hard. Then hold to reel and let go to ease off: the track says Slow or Faster."
@@ -5771,9 +5830,22 @@ msgstr "\nशानदार अंत! बढ़त +%d%%"
 msgid "Nutaranha"
 msgstr "नुटारान्या"
 
+#. data/junk.json: junk_nutaranha_line.name (junk or treasure from the World Lore)
+#. data/crafting.json: nutaranha_line.name (a recipe: something Sinoi makes out of junk)
+msgid "Nutaranha Line"
+msgstr "नुटारान्या डोरी"
+
 #. data/junk.json: junk_nutaranha_slime.name (junk or treasure from the World Lore)
 msgid "Nutaranha Slime"
 msgstr "नुटारान्या का लसलसा"
+
+#. data/crafting.json: nutaranha_line.what (what it does)
+msgid "Nutaranha slime drawn into the strongest thread. The first fish that gets away on a trip gets a second try."
+msgstr "नुटारान्या का लसलसा खींचकर सबसे मज़बूत धागा। सफ़र में पहली भागी मछली को दूसरा मौका मिलता है।"
+
+#. data/junk.json: junk_nutaranha_line.lore (a line about it)
+msgid "Nutaranha slime drawn out and dried into the strongest thread: a fishing line that rarely snaps."
+msgstr "नुटारान्या का लसलसा खींचकर सुखाया सबसे मज़बूत धागा: ऐसी डोरी जो शायद ही टूटे।"
 
 #. data/fish.json: nykuma.name
 msgid "Nykuma"
@@ -5914,6 +5986,9 @@ msgstr[1] "काउंटर पर: %d गट्ठर। वापस ले�
 
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "काँटे पर लगा: अगली 3 बार मछली जल्दी काटेगी।"
+
+msgid "On the line: the next 3 fights start a little further along."
+msgstr "काँटे पर: अगली 3 लड़ाइयाँ थोड़ा आगे से शुरू होती हैं।"
 
 msgid "On the reel: snow won't make fights harder this trip."
 msgstr "रील पर मला: इस यात्रा में बर्फ़ लड़ाइयों को कठिन नहीं बनाएगी।"
@@ -6894,6 +6969,10 @@ msgid "%s only"
 msgstr "सिर्फ़ %s"
 
 #, c-format
+msgid "%s or %s"
+msgstr "%s या %s"
+
+#, c-format
 msgid "%s said no."
 msgstr "%s ने ना कहा।"
 
@@ -6980,6 +7059,10 @@ msgstr "साबाला"
 #. data/junk.json: junk_sabala_bait.name (junk or treasure from the World Lore)
 msgid "Sabala Bait"
 msgstr "साबाला चारा"
+
+#. data/crafting.json: cut_bait_sabala.what (what it does)
+msgid "Sabala bait cut into strips for the hook. Fish bite sooner on it for the next few casts."
+msgstr "साबाला चारा काँटे के लिए पट्टियों में कटा। अगले कुछ फेंक में मछलियाँ जल्दी काटती हैं।"
 
 #. data/itanema.json: moods.sad
 msgid "Sad"
@@ -7324,6 +7407,10 @@ msgstr "पाल खोलें: %s"
 #. data/crafting.json: set_the_pearl.name (a craft game: how Sinoi makes something)
 msgid "Set the Pearl"
 msgstr "मोती जड़ो"
+
+#. data/crafting.json: set_the_stone.name (a craft game: how Sinoi makes something)
+msgid "Set the Stone"
+msgstr "पत्थर जड़ो"
 
 msgid "Settings"
 msgstr "सेटिंग्स"
@@ -8623,6 +8710,9 @@ msgstr "द माउंटेन ग्रीटिंग"
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "अगला दिल अभी-अभी शुरू हुआ है। इसे भरने के लिए यहाँ मछली बेचें।"
 
+msgid "The Nutaranha Line holds! Once more!"
+msgstr "नुटारान्या डोरी टिकी रही! एक बार और!"
+
 #. data/water_map.json: S9.where
 msgid "The ocean to the right of Hifuna."
 msgstr "हिफ़ूना के दाईं ओर का महासागर।"
@@ -8884,9 +8974,17 @@ msgstr "सब वापस छोड़ दो"
 msgid "Thumbs"
 msgstr "अंगूठे"
 
+#. data/crafting.json: set_the_stone.hint (how to play it)
+msgid "Thumbs: keep one on each square while the stone and the glass drift."
+msgstr "अंगूठे: पत्थर और काँच तैरें तब हर खाने पर एक-एक रखो।"
+
 #. data/fight_modes.json: twin_drift.hint
 msgid "Thumbs: keep one on each square. They drift at different speeds."
 msgstr "अंगूठे: हर वर्ग पर एक रखो। वे अलग-अलग गति से बहते हैं।"
+
+#. data/crafting.json: tie_the_hook.name (a craft game: how Sinoi makes something)
+msgid "Tie the Hook"
+msgstr "काँटा बाँधो"
 
 msgid "Tied!"
 msgstr "बंध गई!"
@@ -9048,6 +9146,10 @@ msgstr "खिलौनों की दुकान"
 
 msgid "Trace the knot"
 msgstr "गाँठ पर चलें"
+
+#. data/crafting.json: tie_the_hook.hint (how to play it)
+msgid "Trace the knot from the green dot to the end without slipping off."
+msgstr "हरे बिंदु से अंत तक गाँठ पर चलो, फिसलना मत।"
 
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
