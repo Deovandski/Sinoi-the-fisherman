@@ -216,7 +216,7 @@ msgstr "보고 싶은 것을 보여 주는, 주름 아가미가 달린 분홍 �
 
 #, c-format
 msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
-msgstr "배터리가 가득 차면 타임헝크 %d개만큼 낚시할 수 있어요(포인트마다 +%d)."
+msgstr "배터리가 가득 차면 timehunk %d개만큼 낚시할 수 있어요(포인트마다 +%d)."
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
@@ -559,7 +559,7 @@ msgstr "소문: \"푸레어 근처에서 푸라이에스를 봤대.\""
 
 #. data/road_events.json: omens.bahyum_mood (a sign or a rumour on the road)
 msgid "A rumour: \"Bahyum's mood tracker hit 5 last week.\""
-msgstr "소문: \"바혐의 기분 측정기가 지난주에 5를 찍었대.\""
+msgstr "소문: \"바흄의 기분 측정기가 지난주에 5를 찍었대.\""
 
 #. data/road_events.json: omens.flingas (a sign or a rumour on the road)
 msgid "A rumour: \"Flingas in winter again. Something's coming.\""
@@ -609,7 +609,7 @@ msgid "A shark loan is long overdue and the danger is high: each night the shark
 msgstr "사채가 한참 연체되어 위험이 높아요. 매일 밤 사채업자가 이타네마를 협박할 수 있어요."
 
 msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
-msgstr "포스트 런의 반짝이 개체: 같은 물고기지만, 겉모습 때문에 더 쳐주는 시장도 있고, 크루로는 덜 좋아해요."
+msgstr "포스트 개울의 반짝이 개체: 같은 물고기지만, 겉모습 때문에 더 쳐주는 시장도 있고, 크루로는 덜 좋아해요."
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "반짝이 한 마리! 겉모습 때문에 더 쳐주는 시장도 있어요."
@@ -662,7 +662,7 @@ msgstr "두 배 크기의 늪 메기. 미끼를 곁에 떨어뜨리고, 끌어�
 
 #. data/road_events.json: walking_skin.text (an event on the road; kid friendly, plain words)
 msgid "A swarm of Walking Skin drifts out of Bahyum, right across the path."
-msgstr "워킹 스킨 떼가 바혐에서 흘러나와 길을 가로질러요."
+msgstr "워킹 스킨 떼가 바흄에서 흘러나와 길을 가로질러요."
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "수레 뒤에 길들여진 에구아가 묶여 있었어요. 이제 시노이 거예요!"
@@ -695,7 +695,7 @@ msgid "A three-tailed weather fish. Ride the storm swell with it."
 msgstr "꼬리가 셋인 날씨 물고기. 함께 폭풍 너울을 타세요."
 
 msgid "A timehunk before Sinoi collapses"
-msgstr "시노이가 쓰러지기 1타임헝크 전"
+msgstr "시노이가 쓰러지기 1 timehunk 전"
 
 #. data/fish.json: galokamp.description
 msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
@@ -755,7 +755,7 @@ msgstr "스틴 없이 일주일: 싸움이 아주 어려워지고, 잠을 설치
 
 #. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
 msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
-msgstr "옷을 잘 차려입은 낯선 사람이 확실한 일에 쓸 공을 좀 빌려 달래요. 세 배로 갚겠다고 맹세하며, 피로 서명한 계약을 내밀어요."
+msgstr "옷을 잘 차려입은 낯선 사람이 확실한 일에 쓸 볼을 좀 빌려 달래요. 세 배로 갚겠다고 맹세하며, 피로 서명한 계약을 내밀어요."
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "화이트 라운디가 멀리 화이트랜드에서 물가로 기어 올라왔어요. 브라키 말은 못 하지만, 배낭을 쳐다보며 주둥이로 바다를 가리켜요."
@@ -771,7 +771,7 @@ msgstr "Winga가 표시 네 개가 그려진 쪽지를 떨어뜨린다. 사채�
 
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
-msgstr "철사 목줄과 살라우오 가죽 장갑: 엔들리스보일의 보일링 호수에서 낚시하려면 필요한 것. 엔들리스포그에서만 팔아요."
+msgstr "철사 목줄과 살라우오 가죽 장갑: 엔들리스보일의 끓는 호수에서 낚시하려면 필요한 것. 엔들리스포그에서만 팔아요."
 
 #. data/itanema.json: gifts.carved_hotasol.about
 msgid "A wooden Hotasol from Freeish Bay."
@@ -799,7 +799,7 @@ msgstr "톨레리데메 해의 나무 트루타와."
 
 #. data/itanema.json: gifts.carved_zanfuku.about
 msgid "A wooden Zanfuku from the Blood Lakes."
-msgstr "블러드 호수의 나무 잔후쿠."
+msgstr "피의 호수들의 나무 잔후쿠."
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
@@ -826,7 +826,7 @@ msgstr "다음 하트까지 절반쯤 왔어요. 여기서 계속 물고기를 �
 
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
-msgstr "어보브 더 클라우즈 호텔"
+msgstr "구름 위 호텔"
 
 msgid "Accessibility"
 msgstr "접근성"
@@ -887,7 +887,7 @@ msgstr "알데메리 산적"
 
 #. data/waters.json: S2.name
 msgid "Aldemeri Reach"
-msgstr "알데메리 리치"
+msgstr "알데메리 물길"
 
 msgid "All fish"
 msgstr "물고기 전부"
@@ -897,7 +897,7 @@ msgstr "하트 가득"
 
 #. data/inns.json: names.Old Fuhrair.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "All In Inn"
-msgstr "올 인 인"
+msgstr "올인 여관"
 
 msgid "Almost"
 msgstr "거의 다"
@@ -1119,16 +1119,16 @@ msgstr "산’비’로’돌’아’가’"
 
 #. data/waters.json: S9.name
 msgid "Badwater"
-msgstr "배드워터"
+msgstr "나쁜 물"
 
 #. data/fish.json: samiena.region
 #. data/fish.json: hash_samiena.region
 msgid "Badwater and Eastreach"
-msgstr "배드워터와 이스트리치"
+msgstr "나쁜 물와 동쪽 물길"
 
 #. data/fish.json: samiena.lore
 msgid "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull."
-msgstr "배드워터는 해시 생물이 죽는 곳이에요. 사미에나는 그걸 먹고도 병나지 않아요. 밤이면 선체 아래서 킥킥대요."
+msgstr "나쁜 물는 해시 생물이 죽는 곳이에요. 사미에나는 그걸 먹고도 병나지 않아요. 밤이면 선체 아래서 킥킥대요."
 
 #, c-format
 msgid "Bag %d/%d"
@@ -1165,7 +1165,7 @@ msgstr "가’방’에’물’고’기’가’득’"
 
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
-msgstr "바혐"
+msgstr "바흄"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -1186,11 +1186,11 @@ msgstr "알데메리 폐허에서 산적들이 기어 나와요. 시노이의 �
 
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
-msgstr "파란 모자를 쓴 산적들이 \"기부\"를 달래요. 싸우기보다 네 공을 가져가는 게 좋대요."
+msgstr "파란 모자를 쓴 산적들이 \"기부\"를 달래요. 싸우기보다 네 볼을 가져가는 게 좋대요."
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
-msgstr "바니아 트래블러스 인"
+msgstr "바니아 나그네 여관"
 
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
@@ -1307,11 +1307,11 @@ msgstr "검은 미드"
 
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
-msgstr "블랙 미드 인"
+msgstr "검은 벌꿀술 여관"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Blocked Road Inn"
-msgstr "블록트 로드 인"
+msgstr "막힌 길 여관"
 
 #. data/places.json: Blood.name
 msgid "Blood"
@@ -1324,12 +1324,12 @@ msgstr "블러드 호수"
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
-msgstr "블러드 호수와 스위트레이크"
+msgstr "피의 호수들와 스위트레이크"
 
 #. data/fish.json: nykuma.region
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
-msgstr "블러드 호수와 톨레리데메 바다"
+msgstr "피의 호수들와 톨레리데메 바다"
 
 #. data/itanema.json: gifts.doll_blood.name
 msgid "Blood rag doll"
@@ -1366,7 +1366,7 @@ msgstr "졸이면 네 왕국에서 가장 강한 접착제가 된다."
 #. data/fish.json: hash_salauo.region
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
-msgstr "보일링 호수"
+msgstr "끓는 호수"
 
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
@@ -1374,11 +1374,11 @@ msgstr "펄펄 끓는 라멘"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
-msgstr "보일링 라멘 인"
+msgstr "끓는 라멘 여관"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
-msgstr "본 밀 인"
+msgstr "뼛가루 여관"
 
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
@@ -1401,7 +1401,7 @@ msgid "Borrow %s"
 msgstr "%s 빌리기"
 
 msgid "Borrow balls from Forway, or pay back what you owe."
-msgstr "포웨이에서 공을 빌리거나, 빚을 갚아요."
+msgstr "포웨이에서 볼을 빌리거나, 빚을 갚아요."
 
 msgid "Borrow money fast. Pay it back on time, or the sharks get dangerous."
 msgstr "돈을 빨리 빌려요. 제때 갚지 않으면 사채업자들이 위험해져요."
@@ -1418,7 +1418,7 @@ msgstr "두 칸 모두!"
 
 #. data/inns.json: names.Gandew.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Both Tusks Hotel"
-msgstr "보스 터스크스 호텔"
+msgstr "두 엄니 호텔"
 
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
@@ -1495,11 +1495,11 @@ msgstr "한 마리 가져오기"
 
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
-msgstr "브로큰 비크 호텔"
+msgstr "부러진 부리 호텔"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
-msgstr "브로큰 너클"
+msgstr "부러진 주먹"
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
@@ -1524,7 +1524,7 @@ msgstr "침상"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
-msgstr "번트 반 투 인"
+msgstr "불탄 헛간 2호 여관"
 
 #. data/achievements.json: every_craft_game.name
 msgid "Busy Hands"
@@ -1674,7 +1674,7 @@ msgstr "캐스팅 거리"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
-msgstr "캐슬 무드 호스텔"
+msgstr "성 기분 호스텔"
 
 #. data/achievements.json: trophy_wall.about
 msgid "Catch 10 Hash fish."
@@ -1749,7 +1749,7 @@ msgstr "산비를 낚으세요."
 
 #. data/achievements.json: shiny_scales.about
 msgid "Catch a shiny fish in Fost Run."
-msgstr "포스트 런에서 반짝이는 물고기를 낚으세요."
+msgstr "포스트 개울에서 반짝이는 물고기를 낚으세요."
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1908,7 +1908,7 @@ msgstr "충돌처럼 게임을 종료해요. 다시 열면 충돌을 보고하�
 
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
-msgstr "클라우드 메이커 캠프"
+msgstr "구름 만드는 야영지"
 
 #. data/weather.json: weather cloudy
 msgid "Cloudy"
@@ -2068,7 +2068,7 @@ msgid "Craft"
 msgstr "만들기"
 
 msgid "Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps."
-msgstr "자기 전에 불가에서 만들어요: 만들 때마다 타임헝크 하나만큼의 시간과 기력이 들어요. 그다음 잘 곳을 골라요."
+msgstr "자기 전에 불가에서 만들어요: 만들 때마다 timehunk 하나만큼의 시간과 기력이 들어요. 그다음 잘 곳을 골라요."
 
 msgid "Craft by the fire"
 msgstr "모닥불 곁에서 만들기"
@@ -2128,17 +2128,17 @@ msgstr "크루로 늪지"
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
-msgstr "크루로 늪과 포크워터스"
+msgstr "크루로 늪과 갈래물"
 
 #. data/fish.json: topiela.region
 #. data/fish.json: hash_topiela.region
 msgid "Cruro Swamps and the banks of Lukewarm Lake"
-msgstr "크루로 늪과 루크웜 호수 기슭"
+msgstr "크루로 늪과 미지근한 호수 기슭"
 
 #. data/fish.json: piratu.region
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
-msgstr "크루로 늪과 셰어드 델타"
+msgstr "크루로 늪과 함께 쓰는 삼각주"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "크루로는 말을 못 하지만 이 녀석은 글을 쓴다. 오늘의 거래, 그의 수첩에서:"
@@ -2354,7 +2354,7 @@ msgstr[0] "%d 구간"
 #, c-format
 msgid "%d shiny one caught in Fost Run."
 msgid_plural "%d shiny ones caught in Fost Run."
-msgstr[0] "포스트 런에서 반짝이를 %d마리 잡았어요."
+msgstr[0] "포스트 개울에서 반짝이를 %d마리 잡았어요."
 
 #, c-format
 msgid "%d skill point to spend"
@@ -2404,7 +2404,7 @@ msgstr "%d/%d칸, 약"
 
 #. data/inns.json: names.Endlessfog.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Damp Blanket Hostel"
-msgstr "댐프 블랭킷 호스텔"
+msgstr "눅눅한 담요 호스텔"
 
 msgid "Danger sense"
 msgstr "위험 감지"
@@ -2505,12 +2505,12 @@ msgstr "델타크로스에는 물고기 싸움이 있어요. 갈로캄프 두 �
 
 #. data/waters.json: S4.name
 msgid "Deltamouth"
-msgstr "델타마우스"
+msgstr "삼각주 어귀"
 
 #. data/fish.json: galokamp.region
 #. data/fish.json: hash_galokamp.region
 msgid "Deltamouth and Sanbi Bay"
-msgstr "델타마우스와 산비 만"
+msgstr "삼각주 어귀와 산비 만"
 
 msgid "Demo"
 msgstr "데모"
@@ -2650,7 +2650,7 @@ msgstr "%d일"
 
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
-msgstr "드렌치드 인 퍼퓸 호텔"
+msgstr "향수에 젖은 호텔"
 
 #. data/junk.json: junk_zanfuku_eyes.lore (a line about it)
 msgid "Dried and ground for night-sight nari gels."
@@ -2715,7 +2715,7 @@ msgstr "드럼롤! 빠르게 탭!"
 
 #. data/inns.json: road.names Freeish-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Dry Wagon Inn"
-msgstr "드라이 왜건 인"
+msgstr "마른 수레 여관"
 
 #, c-format
 msgid "%dst"
@@ -2752,7 +2752,7 @@ msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps s
 msgstr "길의 원 하나마다 시노이의 배터리가 %d%% 줄어요. 어디서 자느냐에 따라 일어날 때 충전량이 달라요. 잠자리가 좋을수록 많아요."
 
 msgid "Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."
-msgstr "만들 때마다 타임헝크 하나만큼의 시간과 기력이 들어요. 실패하면 들어간 재료는 사라져요."
+msgstr "만들 때마다 timehunk 하나만큼의 시간과 기력이 들어요. 실패하면 들어간 재료는 사라져요."
 
 msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
 msgstr "물고기 미니게임마다 그 게임으로 싸우는 물고기를 보여 줘요. 숫자는 싸움의 몇 번째 구간인지예요. #1이 첫 구간이에요."
@@ -2772,7 +2772,7 @@ msgstr "싸움이 더 쉬워요."
 
 #. data/waters.json: S8.name
 msgid "Eastreach"
-msgstr "이스트리치"
+msgstr "동쪽 물길"
 
 msgid "Easy"
 msgstr "쉬움"
@@ -2836,7 +2836,7 @@ msgstr "비우기"
 
 #. data/inns.json: names.Tolerideme.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Empty Glass Hotel"
-msgstr "엠프티 글래스 호텔"
+msgstr "빈 잔 호텔"
 
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
@@ -2982,7 +2982,7 @@ msgstr "가을"
 
 #. data/inns.json: names.Tastyleaf.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fallen Leaf Hostel"
-msgstr "폴른 리프 호스텔"
+msgstr "낙엽 호스텔"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
@@ -2990,7 +2990,7 @@ msgstr "떨어지는 그린브레드"
 
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
-msgstr "폴링 록 태번"
+msgstr "떨어지는 바위 주점"
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
@@ -3118,7 +3118,7 @@ msgstr "첫 판매"
 
 #. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
 msgid "First Steam Inn"
-msgstr "퍼스트 스팀 인"
+msgstr "첫 김 여관"
 
 #. data/achievements.json: first_week.name
 msgid "First Week"
@@ -3142,7 +3142,7 @@ msgstr "물고기는 생선 장수에게"
 
 #. data/inns.json: names.Sanbi.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fish Gut Hostel"
-msgstr "피시 거트 호스텔"
+msgstr "생선 내장 호스텔"
 
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
@@ -3217,7 +3217,7 @@ msgid "Fis’ar’slee’pin’too’"
 msgstr "물’고’기’도’자’네’"
 
 msgid "Five days without sleep but one timehunk, with energy to fish: one more timehunk on a trip and he collapses."
-msgstr "1타임헝크만 더 버티면 5일째 못 잔 상태, 낚시할 에너지는 있음: 낚시에서 1타임헝크 더 보내면 쓰러져요."
+msgstr "1 timehunk만 더 버티면 5일째 못 잔 상태, 낚시할 에너지는 있음: 낚시에서 1 timehunk 더 보내면 쓰러져요."
 
 msgid "Five days without sleep, and his body gave out where he stood."
 msgstr "5일 동안 못 자고, 그 자리에서 몸이 버티지 못했어요."
@@ -3228,7 +3228,7 @@ msgstr "탭 다섯 개, 어부가 질 수 있는 최대예요."
 
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
-msgstr "픽스트 프라이스 호스텔"
+msgstr "정가 호스텔"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -3246,25 +3246,25 @@ msgstr "안개"
 
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
-msgstr "포그드 윈도 호텔"
+msgstr "김 서린 창 호텔"
 
 #. data/waters.json: S7.name
 msgid "Fogwater"
-msgstr "포그워터"
+msgstr "안개 물"
 
 #. data/fish.json: lyngame.region
 #. data/fish.json: hash_lyngame.region
 msgid "Fogwater and Aldemeri Reach"
-msgstr "포그워터와 알데메리 리치"
+msgstr "안개 물와 알데메리 물길"
 
 #. data/fish.json: selazara.region
 #. data/fish.json: hash_selazara.region
 msgid "Fogwater and the Whiteland Sea"
-msgstr "포그워터와 화이트랜드 해"
+msgstr "안개 물와 화이트랜드 바다"
 
 #. data/fish.json: lyngame.lore
 msgid "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives."
-msgstr "포그워터 선원들은 어제 못 본 섬에서 요리하지 않아요. 린가메 위에 불을 피우면 잠수해 버려요."
+msgstr "안개 물 선원들은 어제 못 본 섬에서 요리하지 않아요. 린가메 위에 불을 피우면 잠수해 버려요."
 
 msgid "Follow the ball"
 msgstr "공을 따라가요"
@@ -3282,7 +3282,7 @@ msgstr "휴대 반죽"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
-msgstr "푸드셰어 인"
+msgstr "음식 나눔 여관"
 
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
@@ -3293,7 +3293,7 @@ msgstr "숲 초록 칠"
 #. data/fish.json: hash_luchuka.region
 #. data/fish.json: hash_tarukapa.region
 msgid "Forkwaters and Freeish Bay"
-msgstr "포크워터스와 프리이시 만"
+msgstr "갈래물와 프리이시 만"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -3384,7 +3384,7 @@ msgstr "포’웨’이’…경’비’병’너’무’많’아’"
 
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fost Eye Inn"
-msgstr "포스트 아이 인"
+msgstr "포스트 눈 여관"
 
 #. data/junk.json: junk_fost_lamp.name (junk or treasure from the World Lore)
 #. data/crafting.json: fost_lamp.name (a recipe: something Sinoi makes out of junk)
@@ -3450,7 +3450,7 @@ msgstr "프리이시 만"
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
-msgstr "프리이시 만, 포크워터스와 루크웜 호수"
+msgstr "프리이시 만, 갈래물와 미지근한 호수"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -3581,7 +3581,7 @@ msgstr "가니라미 만"
 #. data/fish.json: dugoshi.region
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
-msgstr "가니라미 만과 미드워터"
+msgstr "가니라미 만과 가운데 물"
 
 #. data/places.json: Cocona Island.water
 msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
@@ -3619,7 +3619,7 @@ msgstr "일어나기"
 
 #. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Geyser Side Hostel"
-msgstr "가이저 사이드 호스텔"
+msgstr "간헐천 옆 호스텔"
 
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "찾아낸 선물과 보물이에요. 누르면 판매에 하나씩 더해져요."
@@ -3690,11 +3690,11 @@ msgstr "유리 찌"
 
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
-msgstr "글로잉 하버 인"
+msgstr "빛나는 항구 여관"
 
 #. data/inns.json: names.Tastyleaf.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Tree Hotel"
-msgstr "글로잉 트리 호텔"
+msgstr "빛나는 나무 호텔"
 
 msgid "Go fishing"
 msgstr "낚시하러 가기"
@@ -3757,7 +3757,7 @@ msgstr "좋은 엔딩"
 
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
-msgstr "굿 무드 인"
+msgstr "좋은 기분 여관"
 
 msgid "Goods"
 msgstr "물건"
@@ -3807,7 +3807,7 @@ msgstr "우수"
 
 #. data/inns.json: names.Blood.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Great Hunter Hotel"
-msgstr "그레이트 헌터 호텔"
+msgstr "위대한 사냥꾼 호텔"
 
 msgid "Great shaking!"
 msgstr "잘 흔들었어요!"
@@ -3818,7 +3818,7 @@ msgstr "초록 담요"
 
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
-msgstr "그린 서클 호텔"
+msgstr "초록 원 호텔"
 
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
@@ -3930,7 +3930,7 @@ msgstr "반"
 
 #. data/inns.json: names.Freeish.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half Face Hotel"
-msgstr "하프 페이스 호텔"
+msgstr "반쪽 얼굴 호텔"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
@@ -3942,7 +3942,7 @@ msgstr "일지의 절반"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
-msgstr "하프 크루로 게스트 헛"
+msgstr "하프 크루로 손님 오두막"
 
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
@@ -3953,7 +3953,7 @@ msgstr "절반쯤"
 
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
-msgstr "하프웨이 인"
+msgstr "중간 여관"
 
 msgid "Hand in"
 msgstr "납품"
@@ -4351,7 +4351,7 @@ msgstr "히푸나"
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
 msgid "Hifuna's lakes and the top of Lukewarm Lake"
-msgstr "히푸나의 호수들과 루크웜 호수 북쪽"
+msgstr "히푸나의 호수들과 미지근한 호수 북쪽"
 
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
@@ -4418,7 +4418,7 @@ msgstr "명중!"
 
 #. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Hive View Hotel"
-msgstr "하이브 뷰 호텔"
+msgstr "벌집 전망 호텔"
 
 msgid "Hold"
 msgstr "누르기"
@@ -4536,7 +4536,7 @@ msgstr "그가 약속을 지키면, %s부터 아무 포웨이 대사관에서나
 
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
-msgstr "루크웜 호수의 피히가 사람을 먹는다면, 해시 피히는 배를 먹어요. 대담한 자를 위한 현상금."
+msgstr "미지근한 호수의 피히가 사람을 먹는다면, 해시 피히는 배를 먹어요. 대담한 자를 위한 현상금."
 
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
@@ -4568,7 +4568,7 @@ msgstr "물고기 가죽 옷에 선원 반다나."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
-msgstr "포스트 런에서는 대략 %d마리 중 1마리가 반짝이예요."
+msgstr "포스트 개울에서는 대략 %d마리 중 1마리가 반짝이예요."
 
 #. data/water_map.json: S1.where
 msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
@@ -4654,7 +4654,7 @@ msgstr "팔 수 없어요. 시노이는 바다에 돌려보내요."
 
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
-msgstr "보일링 호수에서 나올 때 이미 익어 있어요. 다만 맨손으로 잡지 마요. 안 그러면 익는 건 당신이에요."
+msgstr "끓는 호수에서 나올 때 이미 익어 있어요. 다만 맨손으로 잡지 마요. 안 그러면 익는 건 당신이에요."
 
 msgid "It doesn't fit there"
 msgstr "거기엔 안 들어가요"
@@ -4687,7 +4687,7 @@ msgstr "물고기를 꿀꺽 삼키더니, 모래 위로 뭔가를 밀어 줘요:
 
 #. data/fish.json: trutawa.lore
 msgid "It leaps out of the cold lakes on wing-like fins to snatch insects mid-air. Fost Run's shiny ones fetch more."
-msgstr "날개 같은 지느러미로 찬 호수에서 뛰어올라 공중에서 벌레를 낚아채요. 포스트 런의 빛나는 것은 더 비싸요."
+msgstr "날개 같은 지느러미로 찬 호수에서 뛰어올라 공중에서 벌레를 낚아채요. 포스트 개울의 빛나는 것은 더 비싸요."
 
 #. data/fish.json: luchuka.lore
 msgid "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites."
@@ -4855,7 +4855,7 @@ msgid "Keep a copy of your game, bring one back, or start over."
 msgstr "게임 사본을 남기거나, 불러오거나, 처음부터 다시 시작하세요."
 
 msgid "Keep balls safe with Forway, where bandits can't take them."
-msgstr "포웨이에 공을 맡기면 도적이 가져갈 수 없어요."
+msgstr "포웨이에 볼을 맡기면 도적이 가져갈 수 없어요."
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
@@ -4975,7 +4975,7 @@ msgstr "작살 발사"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
-msgstr "레이지 모닝 호텔"
+msgstr "게으른 아침 호텔"
 
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
@@ -4987,7 +4987,7 @@ msgstr "가죽 배낭"
 
 #. data/junk.json: junk_leather_bag_of_balls.name (junk or treasure from the World Lore)
 msgid "Leather Bag of Balls"
-msgstr "공이 든 가죽 주머니"
+msgstr "볼이 든 가죽 주머니"
 
 #. data/styles.json: leather_journal.name (a look sold at a style shop)
 msgid "Leather cover"
@@ -5080,7 +5080,7 @@ msgstr "생활"
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
-msgstr "라이프 앤 오아시스 리조트"
+msgstr "생명과 오아시스 리조트"
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -5112,7 +5112,7 @@ msgstr "자주 생기는 때: %s"
 
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
-msgstr "라임 화이트 호텔"
+msgstr "석회빛 흰 호텔"
 
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
@@ -5152,7 +5152,7 @@ msgstr "잠김"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
-msgstr "롱 브리지 레스트"
+msgstr "긴 다리 쉼터"
 
 #. data/achievements.json: long_haul.name
 msgid "Long Haul"
@@ -5160,7 +5160,7 @@ msgstr "먼 길"
 
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
-msgstr "롱잉 포 선 호텔"
+msgstr "해를 그리는 호텔"
 
 #. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
 msgid "Lonllow Breadcake"
@@ -5168,7 +5168,7 @@ msgstr "론로 빵 케이크"
 
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
-msgstr "론로 브레드케이크 인"
+msgstr "론로 빵케이크 여관"
 
 #. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
 msgid "Loose Fost Stone"
@@ -5240,7 +5240,7 @@ msgstr "미지근한 어획"
 #. data/places.json: Flatland.water
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
-msgstr "루크웜 호수"
+msgstr "미지근한 호수"
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -5284,7 +5284,7 @@ msgid "Make every recipe."
 msgstr "모든 레시피를 만드세요."
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
-msgstr "낚싯줄에 걸려 올라온 잡동사니로 뭔가 만들어요: 밧줄, 잉크, 미끼, 반지. 만들 때마다 타임헝크 하나만큼의 시간과 기력이 들고, 미니게임이 결과를 정해요."
+msgstr "낚싯줄에 걸려 올라온 잡동사니로 뭔가 만들어요: 밧줄, 잉크, 미끼, 반지. 만들 때마다 timehunk 하나만큼의 시간과 기력이 들고, 미니게임이 결과를 정해요."
 
 #, c-format
 msgid "Makes her happier: +%d."
@@ -5440,17 +5440,17 @@ msgstr "미드리지 강변"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
-msgstr "미드워터"
+msgstr "가운데 물"
 
 #. data/fish.json: serrame.region
 #. data/fish.json: hash_serrame.region
 msgid "Midwater and Eastreach"
-msgstr "미드워터와 이스트리치"
+msgstr "가운데 물와 동쪽 물길"
 
 #. data/fish.json: ormorea.region
 #. data/fish.json: hash_ormorea.region
 msgid "Midwater and Otherside Strait"
-msgstr "미드워터와 아더사이드 해협"
+msgstr "가운데 물와 건너편 해협"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: Might buy a round… might not. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Migh’buy’a’roun’…migh’no’"
@@ -5582,7 +5582,7 @@ msgstr "이 시장이 사는 물고기를 모두 상자에 넣어요."
 
 #. data/inns.json: names.Wingarest.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Mud Hole Hostel"
-msgstr "머드 홀 호스텔"
+msgstr "진흙 구덩이 호스텔"
 
 msgid "Music"
 msgstr "음악"
@@ -5651,7 +5651,7 @@ msgstr "그물 훑기"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
-msgstr "네버 롭드 호텔"
+msgstr "털린 적 없는 호텔"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
@@ -5661,23 +5661,23 @@ msgid "New bounties every day, and every embassy posts its own."
 msgstr "현상금은 매일 바뀌고, 대사관마다 달라요."
 
 msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
-msgstr "새 모습, 공으로 내요. 배낭 자리를 차지하지 않고, 언제든 되돌릴 수 있어요."
+msgstr "새 모습, 볼로 내요. 배낭 자리를 차지하지 않고, 언제든 되돌릴 수 있어요."
 
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
-msgstr "뉴 네임 인"
+msgstr "새 이름 여관"
 
 msgid "New version ready: tap to update"
 msgstr "새 버전 준비 완료: 탭해서 업데이트"
 
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
-msgstr "뉴랜드 크로싱"
+msgstr "뉴랜드 나루"
 
 #. data/fish.json: tobilula.region
 #. data/fish.json: hash_tobilula.region
 msgid "Newland Crossing, Aldemeri Reach and Eastreach"
-msgstr "뉴랜드 크로싱, 알데메리 리치와 이스트리치"
+msgstr "뉴랜드 나루, 알데메리 물길와 동쪽 물길"
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: New spot, new luck. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "New’spot’, new’luck’"
@@ -5732,7 +5732,7 @@ msgstr "아직 아트가 없습니다"
 
 #. data/inns.json: names.Ganyrami.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "No Badge Hostel"
-msgstr "노 배지 호스텔"
+msgstr "배지 없는 호스텔"
 
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
@@ -5749,7 +5749,7 @@ msgstr "이 모드는 아직 데모가 없어요"
 
 #. data/inns.json: names.Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "No Door Lodge"
-msgstr "노 도어 로지"
+msgstr "문 없는 오두막"
 
 msgid "No energy left."
 msgstr "기력이 없어요."
@@ -5863,7 +5863,7 @@ msgstr "보통"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
-msgstr "노스 라이트 인"
+msgstr "북쪽 빛 여관"
 
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
@@ -5879,7 +5879,7 @@ msgid "Not caught yet."
 msgstr "아직 못 잡았어요."
 
 msgid "Not enough balls."
-msgstr "공이 모자라요."
+msgstr "볼이 모자라요."
 
 msgid "Not enough money for it yet"
 msgstr "아직 돈이 모자라요"
@@ -6140,7 +6140,7 @@ msgstr "길 위: %s"
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
-msgstr "온 타임 인"
+msgstr "제시간 여관"
 
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
@@ -6156,7 +6156,7 @@ msgstr "한 마리가 피 냄새를 맡으면 떼 전체가 알아요. 크루로
 
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
-msgstr "원 웨이 캠프"
+msgstr "일방통행 야영지"
 
 msgid "One-hand play"
 msgstr "한 손 플레이"
@@ -6235,16 +6235,16 @@ msgstr "반대쪽!"
 
 #. data/waters.json: S6.name
 msgid "Otherside Strait"
-msgstr "아더사이드 해협"
+msgstr "건너편 해협"
 
 #. data/fish.json: medgarupa.region
 #. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
-msgstr "아더사이드 해협과 알데메리 리치"
+msgstr "건너편 해협과 알데메리 물길"
 
 #. data/places.json: Sandwich.water
 msgid "Otherside Strait, off the island"
-msgstr "아더사이드 해협, 섬 앞바다"
+msgstr "건너편 해협, 섬 앞바다"
 
 msgid "Ouch!"
 msgstr "아야!"
@@ -6366,7 +6366,7 @@ msgstr "기운 텐트"
 
 #. data/inns.json: names.Sundeath.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Pathway Hostel"
-msgstr "패스웨이 호스텔"
+msgstr "오솔길 호스텔"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Paulin"
@@ -6779,7 +6779,7 @@ msgstr "빨간 담요"
 
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
-msgstr "레드 코너 호텔"
+msgstr "붉은 모퉁이 호텔"
 
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
@@ -7277,7 +7277,7 @@ msgstr "입’에’소’금’기’"
 
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
-msgstr "세임 아워 인"
+msgstr "같은 시각 여관"
 
 #. data/fish.json: samiena.name
 msgid "Samiena"
@@ -7299,7 +7299,7 @@ msgstr "산비 만"
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
-msgstr "산비 만과 미드워터"
+msgstr "산비 만과 가운데 물"
 
 #. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
 msgid "Sanbi Beer"
@@ -7358,7 +7358,7 @@ msgstr "산비 늪"
 
 #. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sandal Rack Hostel"
-msgstr "샌들 랙 호스텔"
+msgstr "샌들 걸이 호스텔"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
@@ -7632,7 +7632,7 @@ msgstr "공유"
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
-msgstr "셰어드 델타, 포크워터스와 델타마우스"
+msgstr "함께 쓰는 삼각주, 갈래물와 삼각주 어귀"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -7680,7 +7680,7 @@ msgstr "물가"
 
 #. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Shore Cast Inn"
-msgstr "쇼어 캐스트 인"
+msgstr "물가 낚시 여관"
 
 msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "펄이 모자라요? 포웨이 대사관이 나머지를 빌려줄 수 있어요."
@@ -7846,7 +7846,7 @@ msgstr "시노이는 오늘 밤 상인들의 모닥불에서 자요."
 
 #, c-format
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
-msgstr "시노이의 배터리는 낚시할수록 줄어요: 가득 차면 타임헝크 %d개를 버텨요. 다 떨어지면 낚시가 끝나요. 자면 다시 충전돼요."
+msgstr "시노이의 배터리는 낚시할수록 줄어요: 가득 차면 timehunk %d개를 버텨요. 다 떨어지면 낚시가 끝나요. 자면 다시 충전돼요."
 
 msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
 msgstr "산비에 있는 시노이의 집: 이타네마, 가져온 장난감, 그리고 그의 침대. 무료로 하루를 마치고 기력을 채워요."
@@ -7985,7 +7985,7 @@ msgstr "밀수꾼"
 
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
-msgstr "밀수꾼들이 시노이가 자기들을 본 걸 잊도록 공을 몇 개 달래요."
+msgstr "밀수꾼들이 시노이가 자기들을 본 걸 잊도록 볼을 몇 개 달래요."
 
 msgid "Snacks in your backpack"
 msgstr "배낭 속 간식"
@@ -8072,7 +8072,7 @@ msgstr "누군가의 피커"
 
 #. data/junk.json: junk_leather_bag_of_balls.lore (a line about it)
 msgid "Someone's purse, lost to the water with the balls still inside. Finders keepers."
-msgstr "누군가의 지갑. 공이 든 채로 물에 빠졌어요. 주운 사람이 임자."
+msgstr "누군가의 지갑. 볼이 든 채로 물에 빠졌어요. 주운 사람이 임자."
 
 #. data/junk.json: junk_half_eaten_fish.lore (a line about it)
 msgid "Something bigger got to it first. Good for scraps or bait."
@@ -8121,7 +8121,7 @@ msgstr "다 쓴 나리석"
 
 #. data/inns.json: names.Old Fuhrair.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Spent Sapphire Hotel"
-msgstr "스펜트 사파이어 호텔"
+msgstr "써 버린 사파이어 호텔"
 
 msgid "Spin anticlockwise"
 msgstr "시계 반대 방향으로 돌려요"
@@ -8247,7 +8247,7 @@ msgstr "뚫고 나아가!"
 
 #. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sticky Floor Hostel"
-msgstr "스티키 플로어 호스텔"
+msgstr "끈적한 바닥 호스텔"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "아직 먼 이야기예요. 물고기 감각이 클수록 시노이는 더 먼 날씨까지 느껴요."
@@ -8278,7 +8278,7 @@ msgid "Store all: %s"
 msgstr "모두 맡기기: %s"
 
 msgid "Store balls with Forway"
-msgstr "포웨이에 공 맡기기"
+msgstr "포웨이에 볼 맡기기"
 
 #. data/achievements.json: savings.about
 msgid "Store balls with Forway."
@@ -8301,16 +8301,16 @@ msgstr "폭풍을 타는 자"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
-msgstr "스톰 프루프 호텔"
+msgstr "폭풍에 끄떡없는 호텔"
 
 #. data/waters.json: S11.name
 msgid "Stormwater"
-msgstr "스톰워터"
+msgstr "폭풍 물"
 
 #. data/fish.json: ambiru.region
 #. data/fish.json: hash_ambiru.region
 msgid "Stormwater and Otherside Strait"
-msgstr "스톰워터와 아더사이드 해협"
+msgstr "폭풍 물와 건너편 해협"
 
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
@@ -8397,7 +8397,7 @@ msgstr "후원하기"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
-msgstr "스웜프 펄 헛"
+msgstr "늪 진주 오두막"
 
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
@@ -8692,22 +8692,22 @@ msgstr "배의 빛나는 반죽. 밤 등불과 나리 젤에 쓴다."
 
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
-msgstr "포웨이 해안, 셰어드 델타, 트라이앵글 섬 사이의 큰 만."
+msgstr "포웨이 해안, 함께 쓰는 삼각주, 트라이앵글 섬 사이의 큰 만."
 
 #. data/fish.json: fihi.lore
 msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
-msgstr "루크웜 호수의 큰 놈들은 사람을 먹는 법을 배웠어요. 프리이시에서는 작은 놈을 라쿠자 소스에 구워요."
+msgstr "미지근한 호수의 큰 놈들은 사람을 먹는 법을 배웠어요. 프리이시에서는 작은 놈을 라쿠자 소스에 구워요."
 
 msgid "The biggest backpack there is."
 msgstr "더 큰 배낭은 없어요."
 
 #. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Biggest Catch"
-msgstr "더 비기스트 캐치"
+msgstr "가장 큰 수확"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
-msgstr "더 블랙 배스텁"
+msgstr "검은 욕조"
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
@@ -8757,7 +8757,7 @@ msgstr "떨어진 그린브레드 열매의 심. 뼈, 쇠, 간 나리와 함께 
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
-msgstr "더 코르크스크루 앤 셔블"
+msgstr "코르크 따개와 삽"
 
 msgid "The CPU plays your other finger"
 msgstr "다른 손가락은 CPU가 맡아요"
@@ -8823,7 +8823,7 @@ msgstr "찌가 멈춘다. 배 아래의 물이 어두워진다."
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
-msgstr "플로팅 에구아 호텔"
+msgstr "떠다니는 에구아 호텔"
 
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
@@ -8889,7 +8889,7 @@ msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops.
 msgstr "왕국의 공용 마차: 기본 요금, 마차가 서는 곳에서 자요."
 
 msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
-msgstr "왕국의 재단사들이 게임을 꾸며 줘요: 공으로 사는 새 모습, 버튼과 미니게임에. 배낭 자리를 차지하지 않고, 언제든 되돌릴 수 있어요. 왕국마다 파는 게 달라요."
+msgstr "왕국의 재단사들이 게임을 꾸며 줘요: 볼로 사는 새 모습, 버튼과 미니게임에. 배낭 자리를 차지하지 않고, 언제든 되돌릴 수 있어요. 왕국마다 파는 게 달라요."
 
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "마지막 펄까지 갚았어요. 배지는 깨끗해졌고 대사관들도 다시 그를 받아 주지만, 포웨이는 다시는 빌려주지 않아요."
@@ -8944,7 +8944,7 @@ msgstr "상인들의 제안"
 
 #. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Mountain Greeting"
-msgstr "더 마운틴 그리팅"
+msgstr "산의 인사"
 
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "다음 하트는 이제 막 시작했어요. 여기서 물고기를 팔아 채워 봐요."
@@ -9021,11 +9021,11 @@ msgstr "사운드트랙"
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
-msgstr "스탬프트 폼 인"
+msgstr "도장 찍힌 서류 여관"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
-msgstr "선큰 에구아 호텔"
+msgstr "가라앉은 에구아 호텔"
 
 msgid "The taking at night, then game over"
 msgstr "밤의 납치, 그리고 게임 오버"
@@ -9034,7 +9034,7 @@ msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "타루카파 부적이 버텼다: 시노이가 해냈다!"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "타임 키퍼는 반 타임헝크 단위로 시간을 알려 줘요. 낚시하고 입질을 기다리는 동안 흘러가요: 몬나로부터는 밤이고, 해시 물고기처럼 더 어려운 물고기가 잡히며 더 비싸게 팔려요. 시계를 탭하면 더 볼 수 있어요."
+msgstr "시계는 반 timehunk 단위로 시간을 알려 줘요. 낚시하고 입질을 기다리는 동안 흘러가요: 몬나로부터는 밤이고, 해시 물고기처럼 더 어려운 물고기가 잡히며 더 비싸게 팔려요. 시계를 탭하면 더 볼 수 있어요."
 
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "마을 시장: 물고기를 팔고, 장비, 야영 도구, 스틴, 에구아를 사고, 재단사에 들르거나 밥을 먹는다. !는 해시 물고기를 산다는 뜻."
@@ -9144,7 +9144,7 @@ msgstr "그을린 양피지에 그린 세계 지도. 가장자리가 탔어요."
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
-msgstr "밤의 루크웜 호수에서 가장 무서운 것. 충격은 더 빨리 오고, 결코 지치지 않아요."
+msgstr "밤의 미지근한 호수에서 가장 무서운 것. 충격은 더 빨리 오고, 결코 지치지 않아요."
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "여기엔 시장이 없어요. 크루로가 물고기를 다른 물고기나 보물과 바꿔 줘요. 하루에 몇 건이에요."
@@ -9175,7 +9175,7 @@ msgstr "작업대에 가져갈 물건. 생선과 알을 절일 산비 소금 같
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
-msgstr "서드 코너 호스텔"
+msgstr "세 번째 모퉁이 호스텔"
 
 msgid "This"
 msgstr "이것"
@@ -9242,7 +9242,7 @@ msgid "Tied!"
 msgstr "묶었다!"
 
 msgid "Time Keeper"
-msgstr "타임 키퍼"
+msgstr "시계"
 
 msgid "Time to fish."
 msgstr "낚시할 시간이야."
@@ -9256,7 +9256,7 @@ msgstr "제목"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
-msgstr "투 베드 인"
+msgstr "잠자리로 여관"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
@@ -9307,7 +9307,7 @@ msgstr "톨레리데메 레드"
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
 msgid "Tolerideme Sea and Fost Run"
-msgstr "톨레리데메 바다와 포스트 런"
+msgstr "톨레리데메 바다와 포스트 개울"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
@@ -9575,7 +9575,7 @@ msgstr "고무 덩굴 두 가닥을 손으로 꼬아 만든 더 튼튼한 밧줄
 
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
-msgstr "투 펄 호스텔"
+msgstr "진주 두 알 호스텔"
 
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
@@ -9587,7 +9587,7 @@ msgstr "덩굴 두 가닥을 꼰 밧줄. 덩굴보다 비싸게 팔려요."
 
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
-msgstr "투 핸디드 볼 인"
+msgstr "두 손 사발 여관"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ugh’—slip’d’"
@@ -9734,7 +9734,7 @@ msgstr "언어를 추가하고 싶나요?"
 
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"
-msgstr "웜 애시 호스텔"
+msgstr "따뜻한 재 호스텔"
 
 msgid "Warnings"
 msgstr "경고"
@@ -9891,7 +9891,7 @@ msgstr "오늘 밤 시노이는 어디서 잘까요?"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
-msgstr "셰어드 델타가 미드워터와 만나는 곳, 윙가 비크 앞바다."
+msgstr "함께 쓰는 삼각주가 가운데 물와 만나는 곳, 윙가 비크 앞바다."
 
 #, c-format
 msgid "Where: %s"
@@ -9948,16 +9948,16 @@ msgstr "하얗다. 물감으로 쓴다."
 #. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
 msgid "Whiteland Sea"
-msgstr "화이트랜드 해"
+msgstr "화이트랜드 바다"
 
 #. data/fish.json: bozumola.region
 #. data/fish.json: hash_bozumola.region
 msgid "Whiteland Sea and Stormwater"
-msgstr "화이트랜드 해와 스톰워터"
+msgstr "화이트랜드 바다와 폭풍 물"
 
 #. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "WhiteLeaf Hotel/Tavern"
-msgstr "화이트리프 호텔/태번"
+msgstr "하얀 잎 호텔/주점"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
@@ -10108,7 +10108,7 @@ msgstr "색이 틀려요!"
 
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
-msgstr "롱 피트 호스텔"
+msgstr "엉뚱한 발 호스텔"
 
 msgid "Wrong wood!"
 msgstr "나무가 틀렸어!"

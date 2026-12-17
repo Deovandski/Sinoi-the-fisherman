@@ -216,7 +216,7 @@ msgstr "دلفين نهري وردي بخياشيم مزركشة يريك ما �
 
 #, c-format
 msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
-msgstr "البطارية الممتلئة تكفي %d تايم هانك من الصيد (+%d لكل نقطة)."
+msgstr "البطارية الممتلئة تكفي ⁦%d timehunk⁩ من الصيد (+%d لكل نقطة)."
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
@@ -619,7 +619,7 @@ msgid "A shark loan is long overdue and the danger is high: each night the shark
 msgstr "قرض مرابٍ متأخر منذ زمن والخطر عالٍ: كل ليلة قد يهدد المرابون إيتانيما."
 
 msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
-msgstr "سمكة لامعة من فوست ران: السمكة نفسها، لكن بعض الأسواق تدفع أكثر لمظهرها، والكرورو يحبونها أقل."
+msgstr "سمكة لامعة من مجرى فوست: السمكة نفسها، لكن بعض الأسواق تدفع أكثر لمظهرها، والكرورو يحبونها أقل."
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "سمكة لامعة! بعض الأسواق تدفع أكثر لمظهرها."
@@ -705,7 +705,7 @@ msgid "A three-tailed weather fish. Ride the storm swell with it."
 msgstr "سمكة الطقس ذات الذيول الثلاثة. اركب معها موج العاصفة."
 
 msgid "A timehunk before Sinoi collapses"
-msgstr "تايم هانك واحد قبل أن ينهار سينوي"
+msgstr "timehunk واحد قبل أن ينهار سينوي"
 
 #. data/fish.json: galokamp.description
 msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
@@ -781,7 +781,7 @@ msgstr "تُسقط وينغا قصاصة ورق عليها أربع علامات
 
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
-msgstr "سلك قائد وقفازات من جلد سالاوو: ما يلزم للصيد في بحيرة بويلينغ في إندلس بويل. لا يُباع إلا في إندلس فوغ."
+msgstr "سلك قائد وقفازات من جلد سالاوو: ما يلزم للصيد في البحيرة المغلية في إندلس بويل. لا يُباع إلا في إندلس فوغ."
 
 #. data/itanema.json: gifts.carved_hotasol.about
 msgid "A wooden Hotasol from Freeish Bay."
@@ -809,7 +809,7 @@ msgstr "تروتاوا خشبية من بحر توليريديمي."
 
 #. data/itanema.json: gifts.carved_zanfuku.about
 msgid "A wooden Zanfuku from the Blood Lakes."
-msgstr "زانفوكو خشبية من بحيرات بلاد."
+msgstr "زانفوكو خشبية من بحيرات الدم."
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
@@ -836,7 +836,7 @@ msgstr "في منتصف الطريق تقريبًا إلى القلب التال
 
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
-msgstr "فندق أبوف ذا كلاودز"
+msgstr "فندق فوق السحاب"
 
 msgid "Accessibility"
 msgstr "إمكانية الوصول"
@@ -897,7 +897,7 @@ msgstr "لصوص ألديميري"
 
 #. data/waters.json: S2.name
 msgid "Aldemeri Reach"
-msgstr "ألديميري ريتش"
+msgstr "مياه ألديميري"
 
 msgid "All fish"
 msgstr "كل السمك"
@@ -907,7 +907,7 @@ msgstr "كل القلوب"
 
 #. data/inns.json: names.Old Fuhrair.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "All In Inn"
-msgstr "نُزُل أول إن"
+msgstr "نُزل الكل أو لا شيء"
 
 msgid "Almost"
 msgstr "تقريبًا"
@@ -1040,7 +1040,7 @@ msgstr "في %s"
 
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
-msgstr "عند الغسق تضيء ضحاضح فريئيش باي بشرارات صفراء صغيرة: هوتاسول تبحث عن شريك. وكل مفترس يتبع الضوء."
+msgstr "عند الغسق تضيء ضحاضح خليج فريئيش بشرارات صفراء صغيرة: هوتاسول تبحث عن شريك. وكل مفترس يتبع الضوء."
 
 msgid "At Freeish, three days before the festival starts there."
 msgstr "في فريئيش، قبل ثلاثة أيام من بدء المهرجان هناك."
@@ -1139,16 +1139,16 @@ msgstr "راجِع’ع’سانبي’"
 
 #. data/waters.json: S9.name
 msgid "Badwater"
-msgstr "بادووتر"
+msgstr "المياه الرديئة"
 
 #. data/fish.json: samiena.region
 #. data/fish.json: hash_samiena.region
 msgid "Badwater and Eastreach"
-msgstr "بادووتر وإيستريتش"
+msgstr "المياه الرديئة والمياه الشرقية"
 
 #. data/fish.json: samiena.lore
 msgid "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull."
-msgstr "بادووتر حيث تموت مخلوقات هاش. ساميينا تأكلها ولا تمرض. ليلًا تقهقه تحت الهيكل."
+msgstr "المياه الرديئة حيث تموت مخلوقات هاش. ساميينا تأكلها ولا تمرض. ليلًا تقهقه تحت الهيكل."
 
 #, c-format
 msgid "Bag %d/%d"
@@ -1215,7 +1215,7 @@ msgstr "لصوص بقبعات زرقاء يطلبون «تبرّعًا». يفض
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
-msgstr "نُزُل بانيا ترافلرز"
+msgstr "نُزل المسافر في بانيا"
 
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
@@ -1332,11 +1332,11 @@ msgstr "ميد أسود"
 
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
-msgstr "نُزُل بلاك ميد"
+msgstr "نُزل شراب العسل الأسود"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Blocked Road Inn"
-msgstr "نُزُل بلوكد رود"
+msgstr "نُزل الطريق المسدود"
 
 #. data/places.json: Blood.name
 msgid "Blood"
@@ -1349,12 +1349,12 @@ msgstr "بحيرة بلاد"
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
-msgstr "بحيرات بلاد وسويت ليك"
+msgstr "بحيرات الدم وسويت ليك"
 
 #. data/fish.json: nykuma.region
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
-msgstr "بحيرات بلاد وبحر توليريديمي"
+msgstr "بحيرات الدم وبحر توليريديمي"
 
 #. data/itanema.json: gifts.doll_blood.name
 msgid "Blood rag doll"
@@ -1391,7 +1391,7 @@ msgstr "يُغلى حتى يصير أقوى غراء في الممالك الأ�
 #. data/fish.json: hash_salauo.region
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
-msgstr "بحيرة بويلينغ"
+msgstr "البحيرة المغلية"
 
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
@@ -1399,11 +1399,11 @@ msgstr "رامن يغلي"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
-msgstr "نُزُل بويلينغ رامن"
+msgstr "نُزل الرامن المغلي"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
-msgstr "نُزُل بون ميل"
+msgstr "نُزل مسحوق العظام"
 
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
@@ -1443,7 +1443,7 @@ msgstr "المربعان كلاهما!"
 
 #. data/inns.json: names.Gandew.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Both Tusks Hotel"
-msgstr "فندق بوث تاسكس"
+msgstr "فندق النابين"
 
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
@@ -1520,11 +1520,11 @@ msgstr "أحضر واحدة"
 
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
-msgstr "فندق بروكن بيك"
+msgstr "فندق المنقار المكسور"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
-msgstr "بروكن ناكل"
+msgstr "المفصل المكسور"
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
@@ -1549,7 +1549,7 @@ msgstr "سرير"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
-msgstr "نُزُل بيرنت بارن تو"
+msgstr "نُزل الحظيرة المحترقة أيضًا"
 
 #. data/achievements.json: every_craft_game.name
 msgid "Busy Hands"
@@ -1699,7 +1699,7 @@ msgstr "طول الرمية"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
-msgstr "بيت ضيافة كاسل مود"
+msgstr "نُزل مزاج القلعة"
 
 #. data/achievements.json: trophy_wall.about
 msgid "Catch 10 Hash fish."
@@ -1774,7 +1774,7 @@ msgstr "اصطد سانبي."
 
 #. data/achievements.json: shiny_scales.about
 msgid "Catch a shiny fish in Fost Run."
-msgstr "اصطد سمكة لامعة في فوست ران."
+msgstr "اصطد سمكة لامعة في مجرى فوست."
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1933,7 +1933,7 @@ msgstr "يُغلق اللعبة كما يفعل الانهيار. افتحها �
 
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
-msgstr "مخيم كلاود ميكر"
+msgstr "مخيم صانع الغيوم"
 
 #. data/weather.json: weather cloudy
 msgid "Cloudy"
@@ -1954,7 +1954,7 @@ msgstr "كوكونا"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
-msgstr "نُزُل كوكونا"
+msgstr "نُزل كوكونا"
 
 #. data/places.json: Cocona Island.name
 msgid "Cocona Island"
@@ -2093,7 +2093,7 @@ msgid "Craft"
 msgstr "اصنع"
 
 msgid "Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps."
-msgstr "اصنع قبل أن ينام، بجانب النار: كل صنعة تأخذ تايم هانك واحدًا من وقته وطاقته. ثم اختر أين ينام."
+msgstr "اصنع قبل أن ينام، بجانب النار: كل صنعة تأخذ timehunk واحدًا من وقته وطاقته. ثم اختر أين ينام."
 
 msgid "Craft by the fire"
 msgstr "اصنع بجانب النار"
@@ -2153,17 +2153,17 @@ msgstr "مستنقعات كرورو"
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
-msgstr "مستنقعات كرورو وفوركووترز"
+msgstr "مستنقعات كرورو والمياه المتفرّعة"
 
 #. data/fish.json: topiela.region
 #. data/fish.json: hash_topiela.region
 msgid "Cruro Swamps and the banks of Lukewarm Lake"
-msgstr "مستنقعات كرورو وضفاف بحيرة لوكوورم"
+msgstr "مستنقعات كرورو وضفاف البحيرة الفاترة"
 
 #. data/fish.json: piratu.region
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
-msgstr "مستنقعات كرورو وشيرد دلتا"
+msgstr "مستنقعات كرورو والدلتا المشتركة"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "الكرورو لا يتكلمون، لكن هذا يكتب. صفقات اليوم من دفتره:"
@@ -2499,12 +2499,12 @@ msgstr[5] "%d قسم"
 #, c-format
 msgid "%d shiny one caught in Fost Run."
 msgid_plural "%d shiny ones caught in Fost Run."
-msgstr[0] "لم تُصطد سمكة لامعة (%d) في فوست ران."
-msgstr[1] "اصطِيدت سمكة لامعة واحدة (%d) في فوست ران."
-msgstr[2] "اصطِيدت سمكتان لامعتان (%d) في فوست ران."
-msgstr[3] "اصطِيدت %d سمكات لامعة في فوست ران."
-msgstr[4] "اصطِيدت %d سمكة لامعة في فوست ران."
-msgstr[5] "اصطِيدت %d سمكة لامعة في فوست ران."
+msgstr[0] "لم تُصطد سمكة لامعة (%d) في مجرى فوست."
+msgstr[1] "اصطِيدت سمكة لامعة واحدة (%d) في مجرى فوست."
+msgstr[2] "اصطِيدت سمكتان لامعتان (%d) في مجرى فوست."
+msgstr[3] "اصطِيدت %d سمكات لامعة في مجرى فوست."
+msgstr[4] "اصطِيدت %d سمكة لامعة في مجرى فوست."
+msgstr[5] "اصطِيدت %d سمكة لامعة في مجرى فوست."
 
 #, c-format
 msgid "%d skill point to spend"
@@ -2564,7 +2564,7 @@ msgstr "%d/%d خانة، نحو"
 
 #. data/inns.json: names.Endlessfog.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Damp Blanket Hostel"
-msgstr "بيت ضيافة دامب بلانكت"
+msgstr "نُزل البطانية الرطبة"
 
 msgid "Danger sense"
 msgstr "حاسة الخطر"
@@ -2670,12 +2670,12 @@ msgstr "في دلتاكروس معارك أسماك. سمكتا غالوكامب
 
 #. data/waters.json: S4.name
 msgid "Deltamouth"
-msgstr "دلتاماوث"
+msgstr "مصبّ الدلتا"
 
 #. data/fish.json: galokamp.region
 #. data/fish.json: hash_galokamp.region
 msgid "Deltamouth and Sanbi Bay"
-msgstr "دلتاماوث وخليج سانبي"
+msgstr "مصبّ الدلتا وخليج سانبي"
 
 msgid "Demo"
 msgstr "عرض"
@@ -2815,7 +2815,7 @@ msgstr "%d"
 
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
-msgstr "فندق درينشد إن بيرفيوم"
+msgstr "فندق الغارق في العطر"
 
 #. data/junk.json: junk_zanfuku_eyes.lore (a line about it)
 msgid "Dried and ground for night-sight nari gels."
@@ -2880,7 +2880,7 @@ msgstr "قرع الطبول! انقر بسرعة!"
 
 #. data/inns.json: road.names Freeish-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Dry Wagon Inn"
-msgstr "نُزُل دراي واغن"
+msgstr "نُزل العربة الجافة"
 
 #, c-format
 msgid "%dst"
@@ -2922,7 +2922,7 @@ msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps s
 msgstr "كل دائرة من الطريق تستهلك %d%% من بطارية سينوي. مكان نومه يحدد كم يستيقظ مشحونًا: كلما كان الفراش أفضل، زاد."
 
 msgid "Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."
-msgstr "كل صنعة تأخذ تايم هانك واحدًا من وقته وطاقته. وإن فشلت، ضاع ما دخل فيها."
+msgstr "كل صنعة تأخذ timehunk واحدًا من وقته وطاقته. وإن فشلت، ضاع ما دخل فيها."
 
 msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
 msgstr "كل لعبة سمك والأسماك التي تقاتل بها. الرقم هو جزء المعركة الذي تلعبه: ‎#1 هو الأول."
@@ -2942,7 +2942,7 @@ msgstr "معارك أسهل."
 
 #. data/waters.json: S8.name
 msgid "Eastreach"
-msgstr "إيستريتش"
+msgstr "المياه الشرقية"
 
 msgid "Easy"
 msgstr "سهل"
@@ -3006,7 +3006,7 @@ msgstr "إفراغ"
 
 #. data/inns.json: names.Tolerideme.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Empty Glass Hotel"
-msgstr "فندق إمبتي غلاس"
+msgstr "فندق الكأس الفارغة"
 
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
@@ -3157,7 +3157,7 @@ msgstr "الخريف"
 
 #. data/inns.json: names.Tastyleaf.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fallen Leaf Hostel"
-msgstr "بيت ضيافة فولن ليف"
+msgstr "نُزل الورقة الساقطة"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
@@ -3165,7 +3165,7 @@ msgstr "غرينبريد يسقط"
 
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
-msgstr "حانة فولينغ روك"
+msgstr "حانة الصخرة الساقطة"
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
@@ -3293,7 +3293,7 @@ msgstr "أول بيعة"
 
 #. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
 msgid "First Steam Inn"
-msgstr "نُزُل فيرست ستيم"
+msgstr "نُزل البخار الأول"
 
 #. data/achievements.json: first_week.name
 msgid "First Week"
@@ -3317,7 +3317,7 @@ msgstr "السمك يذهب إلى تاجر السمك"
 
 #. data/inns.json: names.Sanbi.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fish Gut Hostel"
-msgstr "بيت ضيافة فيش غت"
+msgstr "نُزل أحشاء السمك"
 
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
@@ -3392,7 +3392,7 @@ msgid "Fis’ar’slee’pin’too’"
 msgstr "السمك’نايم’كمان’"
 
 msgid "Five days without sleep but one timehunk, with energy to fish: one more timehunk on a trip and he collapses."
-msgstr "خمسة أيام بلا نوم إلا تايم هانك واحدًا، ولديه طاقة للصيد: تايم هانك آخر في رحلة وينهار."
+msgstr "خمسة أيام بلا نوم إلا timehunk واحدًا، ولديه طاقة للصيد: timehunk آخر في رحلة وينهار."
 
 msgid "Five days without sleep, and his body gave out where he stood."
 msgstr "خمسة أيام بلا نوم، وخذله جسده حيث كان واقفًا."
@@ -3403,7 +3403,7 @@ msgstr "خمسة تبويبات، أقصى ما يحمله صياد."
 
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
-msgstr "بيت ضيافة فيكسد برايس"
+msgstr "نُزل السعر الثابت"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -3421,25 +3421,25 @@ msgstr "ضباب"
 
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
-msgstr "فندق فوغد ويندو"
+msgstr "فندق النافذة الضبابية"
 
 #. data/waters.json: S7.name
 msgid "Fogwater"
-msgstr "فوغووتر"
+msgstr "مياه الضباب"
 
 #. data/fish.json: lyngame.region
 #. data/fish.json: hash_lyngame.region
 msgid "Fogwater and Aldemeri Reach"
-msgstr "فوغووتر وألديميري ريتش"
+msgstr "مياه الضباب ومياه ألديميري"
 
 #. data/fish.json: selazara.region
 #. data/fish.json: hash_selazara.region
 msgid "Fogwater and the Whiteland Sea"
-msgstr "فوغووتر وبحر وايتلاند"
+msgstr "مياه الضباب وبحر وايت لاند"
 
 #. data/fish.json: lyngame.lore
 msgid "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives."
-msgstr "بحّارة فوغووتر لا يطبخون على جزيرة لم يروها أمس. أشعل نارًا على لينغامي فتغوص."
+msgstr "بحّارة مياه الضباب لا يطبخون على جزيرة لم يروها أمس. أشعل نارًا على لينغامي فتغوص."
 
 msgid "Follow the ball"
 msgstr "اتبع الكرة"
@@ -3457,7 +3457,7 @@ msgstr "عجينة طعام"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
-msgstr "نُزُل فود شير"
+msgstr "نُزل تقاسم الطعام"
 
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
@@ -3468,7 +3468,7 @@ msgstr "طلاء أخضر الغابة"
 #. data/fish.json: hash_luchuka.region
 #. data/fish.json: hash_tarukapa.region
 msgid "Forkwaters and Freeish Bay"
-msgstr "فوركووترز وفريئيش باي"
+msgstr "المياه المتفرّعة وخليج فريئيش"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -3559,7 +3559,7 @@ msgstr "فورواي’…حَرَس’كتير’أوي’"
 
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fost Eye Inn"
-msgstr "نُزُل فوست آي"
+msgstr "نُزل عين فوست"
 
 #. data/junk.json: junk_fost_lamp.name (junk or treasure from the World Lore)
 #. data/crafting.json: fost_lamp.name (a recipe: something Sinoi makes out of junk)
@@ -3625,7 +3625,7 @@ msgstr "خليج فريئيش"
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
-msgstr "فريئيش باي وفوركووترز وبحيرة لوكوورم"
+msgstr "خليج فريئيش والمياه المتفرّعة والبحيرة الفاترة"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -3756,7 +3756,7 @@ msgstr "خليج غانيرامي"
 #. data/fish.json: dugoshi.region
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
-msgstr "خليج غانيرامي وميدووتر"
+msgstr "خليج غانيرامي والمياه الوسطى"
 
 #. data/places.json: Cocona Island.water
 msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
@@ -3794,7 +3794,7 @@ msgstr "انهض"
 
 #. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Geyser Side Hostel"
-msgstr "بيت ضيافة غايزر سايد"
+msgstr "نُزل جانب الينبوع"
 
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "هدايا وكنوز وجدتها. اضغط واحدة لتضيفها إلى البيع."
@@ -3865,11 +3865,11 @@ msgstr "عوّامة زجاجية"
 
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
-msgstr "نُزُل غلوينغ هاربر"
+msgstr "نُزل الميناء المضيء"
 
 #. data/inns.json: names.Tastyleaf.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Tree Hotel"
-msgstr "فندق غلوينغ تري"
+msgstr "فندق الشجرة المضيئة"
 
 msgid "Go fishing"
 msgstr "اذهب للصيد"
@@ -3932,7 +3932,7 @@ msgstr "النهاية السعيدة"
 
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
-msgstr "نُزُل غود مود"
+msgstr "نُزل المزاج الجيد"
 
 msgid "Goods"
 msgstr "بضائع"
@@ -3982,7 +3982,7 @@ msgstr "ممتازة"
 
 #. data/inns.json: names.Blood.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Great Hunter Hotel"
-msgstr "فندق غريت هانتر"
+msgstr "فندق الصياد العظيم"
 
 msgid "Great shaking!"
 msgstr "هزّ رائع!"
@@ -3993,7 +3993,7 @@ msgstr "بطانية خضراء"
 
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
-msgstr "فندق غرين سيركل"
+msgstr "فندق الدائرة الخضراء"
 
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
@@ -4115,7 +4115,7 @@ msgstr "النصف"
 
 #. data/inns.json: names.Freeish.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half Face Hotel"
-msgstr "فندق هاف فيس"
+msgstr "فندق نصف الوجه"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
@@ -4127,7 +4127,7 @@ msgstr "نصف الدفتر"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
-msgstr "كوخ ضيافة هاف كرورو"
+msgstr "كوخ ضيوف نصف الكرورو"
 
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
@@ -4138,7 +4138,7 @@ msgstr "في المنتصف"
 
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
-msgstr "نُزُل هافواي"
+msgstr "نُزل منتصف الطريق"
 
 msgid "Hand in"
 msgstr "سلّم"
@@ -4561,7 +4561,7 @@ msgstr "هيفونا"
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
 msgid "Hifuna's lakes and the top of Lukewarm Lake"
-msgstr "بحيرات هيفونا وأعلى بحيرة لوكوورم"
+msgstr "بحيرات هيفونا وأعلى البحيرة الفاترة"
 
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
@@ -4628,7 +4628,7 @@ msgstr "إصابة!"
 
 #. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Hive View Hotel"
-msgstr "فندق هايف فيو"
+msgstr "فندق إطلالة الخلية"
 
 msgid "Hold"
 msgstr "أمسِك"
@@ -4746,7 +4746,7 @@ msgstr "إن وفى بالعقد، استلمها من أي سفارة لفور�
 
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
-msgstr "إن كانت فيهي بحيرة لوكوورم تأكل البشر، فإن الهاش منها تأكل القوارب. مكافأة للجريئين."
+msgstr "إن كانت فيهي البحيرة الفاترة تأكل البشر، فإن الهاش منها تأكل القوارب. مكافأة للجريئين."
 
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
@@ -4778,7 +4778,7 @@ msgstr "في جلد السمك ومنديل بحّار."
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
-msgstr "في فوست ران، نحو سمكة من كل %d سمكات لامعة."
+msgstr "في مجرى فوست، نحو سمكة من كل %d سمكات لامعة."
 
 #. data/water_map.json: S1.where
 msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
@@ -4864,7 +4864,7 @@ msgstr "لا يمكن بيعها. يعيدها سينوي إلى البحر."
 
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
-msgstr "تخرج من بحيرة بويلينغ مطبوخة. فقط لا تمسكها بيديك العاريتين، وإلا كنت أنت المطبوخ."
+msgstr "تخرج من البحيرة المغلية مطبوخة. فقط لا تمسكها بيديك العاريتين، وإلا كنت أنت المطبوخ."
 
 msgid "It doesn't fit there"
 msgstr "لا تتسع هناك"
@@ -4897,7 +4897,7 @@ msgstr "يبتلع السمكة، ثم يدفع إليك شيئًا عبر ال�
 
 #. data/fish.json: trutawa.lore
 msgid "It leaps out of the cold lakes on wing-like fins to snatch insects mid-air. Fost Run's shiny ones fetch more."
-msgstr "تقفز من البحيرات الباردة بزعانف كالأجنحة لتخطف الحشرات في الهواء. اللامعة من فوست ران تُباع بأكثر."
+msgstr "تقفز من البحيرات الباردة بزعانف كالأجنحة لتخطف الحشرات في الهواء. اللامعة من مجرى فوست تُباع بأكثر."
 
 #. data/fish.json: luchuka.lore
 msgid "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites."
@@ -5190,7 +5190,7 @@ msgstr "أطلِق الحربة"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
-msgstr "فندق ليزي مورنينغ"
+msgstr "فندق الصباح الكسول"
 
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
@@ -5295,7 +5295,7 @@ msgstr "الحياة"
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
-msgstr "منتجع لايف إن أويسس"
+msgstr "منتجع الحياة والواحة"
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -5327,7 +5327,7 @@ msgstr "أرجح في: %s"
 
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
-msgstr "فندق لايم وايت"
+msgstr "فندق الأبيض الجيري"
 
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
@@ -5367,7 +5367,7 @@ msgstr "مقفل"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
-msgstr "استراحة لونغ بريدج"
+msgstr "استراحة الجسر الطويل"
 
 #. data/achievements.json: long_haul.name
 msgid "Long Haul"
@@ -5375,7 +5375,7 @@ msgstr "رحلة طويلة"
 
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
-msgstr "فندق لونغينغ فور صن"
+msgstr "فندق الحنين إلى الشمس"
 
 #. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
 msgid "Lonllow Breadcake"
@@ -5383,7 +5383,7 @@ msgstr "كعكة خبز لونلو"
 
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
-msgstr "نُزُل لونلو بريدكيك"
+msgstr "نُزل كعكة خبز لونلو"
 
 #. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
 msgid "Loose Fost Stone"
@@ -5460,7 +5460,7 @@ msgstr "صيد فاتر"
 #. data/places.json: Flatland.water
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
-msgstr "بحيرة لوكوورم"
+msgstr "البحيرة الفاترة"
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -5504,7 +5504,7 @@ msgid "Make every recipe."
 msgstr "اصنع كل الوصفات."
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
-msgstr "اصنع شيئًا من الخردة التي تطلع مع الخيط: حبل، حبر، طُعم، خاتم. كل صنعة تأخذ تايم هانك واحدًا من وقته وطاقته، ولعبة صغيرة تقرر كيف تخرج."
+msgstr "اصنع شيئًا من الخردة التي تطلع مع الخيط: حبل، حبر، طُعم، خاتم. كل صنعة تأخذ timehunk واحدًا من وقته وطاقته، ولعبة صغيرة تقرر كيف تخرج."
 
 #, c-format
 msgid "Makes her happier: +%d."
@@ -5660,17 +5660,17 @@ msgstr "ضفة نهر ميدريدج"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
-msgstr "ميدووتر"
+msgstr "المياه الوسطى"
 
 #. data/fish.json: serrame.region
 #. data/fish.json: hash_serrame.region
 msgid "Midwater and Eastreach"
-msgstr "ميدووتر وإيستريتش"
+msgstr "المياه الوسطى والمياه الشرقية"
 
 #. data/fish.json: ormorea.region
 #. data/fish.json: hash_ormorea.region
 msgid "Midwater and Otherside Strait"
-msgstr "ميدووتر ومضيق أذرسايد"
+msgstr "المياه الوسطى ومضيق الضفة الأخرى"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: Might buy a round… might not. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Migh’buy’a’roun’…migh’no’"
@@ -5802,7 +5802,7 @@ msgstr "ينقل كل سمكة يشتريها هذا السوق إلى الصن�
 
 #. data/inns.json: names.Wingarest.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Mud Hole Hostel"
-msgstr "بيت ضيافة ماد هول"
+msgstr "نُزل حفرة الطين"
 
 msgid "Music"
 msgstr "الموسيقى"
@@ -5871,7 +5871,7 @@ msgstr "كنس الشبكة"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
-msgstr "فندق نيفر روبد"
+msgstr "فندق لم يُسرق قط"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
@@ -5885,19 +5885,19 @@ msgstr "مظاهر جديدة، تُدفع بالكرات. لا تشغل مكا�
 
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
-msgstr "نُزُل نيو نيم"
+msgstr "نُزل الاسم الجديد"
 
 msgid "New version ready: tap to update"
 msgstr "نسخة جديدة جاهزة: المس للتحديث"
 
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
-msgstr "نيولاند كروسينغ"
+msgstr "معبر نيولاند"
 
 #. data/fish.json: tobilula.region
 #. data/fish.json: hash_tobilula.region
 msgid "Newland Crossing, Aldemeri Reach and Eastreach"
-msgstr "نيولاند كروسينغ وألديميري ريتش وإيستريتش"
+msgstr "معبر نيولاند ومياه ألديميري والمياه الشرقية"
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: New spot, new luck. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "New’spot’, new’luck’"
@@ -5952,7 +5952,7 @@ msgstr "لا رسوم هنا بعد"
 
 #. data/inns.json: names.Ganyrami.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "No Badge Hostel"
-msgstr "بيت ضيافة نو بادج"
+msgstr "نُزل بلا شارة"
 
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
@@ -5969,7 +5969,7 @@ msgstr "لا عرض لهذا النمط بعد"
 
 #. data/inns.json: names.Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "No Door Lodge"
-msgstr "نُزُل نو دور"
+msgstr "نُزل بلا باب"
 
 msgid "No energy left."
 msgstr "لا طاقة متبقية."
@@ -6083,7 +6083,7 @@ msgstr "عادية"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
-msgstr "نُزُل نورث لايت"
+msgstr "نُزل ضوء الشمال"
 
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
@@ -6370,7 +6370,7 @@ msgstr "على الطريق: %s"
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
-msgstr "نُزُل أون تايم"
+msgstr "نُزل في الموعد"
 
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
@@ -6386,7 +6386,7 @@ msgstr "واحدة تشمّ الدم فيعرف السرب كله. في مستن
 
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
-msgstr "مخيم وان واي"
+msgstr "مخيم الاتجاه الواحد"
 
 msgid "One-hand play"
 msgstr "اللعب بيد واحدة"
@@ -6465,16 +6465,16 @@ msgstr "الاتجاه الآخر!"
 
 #. data/waters.json: S6.name
 msgid "Otherside Strait"
-msgstr "مضيق أذرسايد"
+msgstr "مضيق الضفة الأخرى"
 
 #. data/fish.json: medgarupa.region
 #. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
-msgstr "مضيق أذرسايد وألديميري ريتش"
+msgstr "مضيق الضفة الأخرى ومياه ألديميري"
 
 #. data/places.json: Sandwich.water
 msgid "Otherside Strait, off the island"
-msgstr "مضيق أذرسايد، قبالة الجزيرة"
+msgstr "مضيق الضفة الأخرى، قبالة الجزيرة"
 
 msgid "Ouch!"
 msgstr "آخ!"
@@ -6596,7 +6596,7 @@ msgstr "خيمة مرقّعة"
 
 #. data/inns.json: names.Sundeath.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Pathway Hostel"
-msgstr "بيت ضيافة باثواي"
+msgstr "نُزل الممر"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Paulin"
@@ -7014,7 +7014,7 @@ msgstr "بطانية حمراء"
 
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
-msgstr "فندق ريد كورنر"
+msgstr "فندق الركن الأحمر"
 
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
@@ -7512,7 +7512,7 @@ msgstr "مِلح’في’بُقّي’"
 
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
-msgstr "نُزُل سيم آور"
+msgstr "نُزل الساعة نفسها"
 
 #. data/fish.json: samiena.name
 msgid "Samiena"
@@ -7534,7 +7534,7 @@ msgstr "خليج سانبي"
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
-msgstr "خليج سانبي وميدووتر"
+msgstr "خليج سانبي والمياه الوسطى"
 
 #. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
 msgid "Sanbi Beer"
@@ -7593,7 +7593,7 @@ msgstr "مستنقعات سانبي"
 
 #. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sandal Rack Hostel"
-msgstr "بيت ضيافة صاندل راك"
+msgstr "نُزل رف الصنادل"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
@@ -7892,7 +7892,7 @@ msgstr "شارك"
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
-msgstr "شيرد دلتا وفوركووترز ودلتاماوث"
+msgstr "الدلتا المشتركة والمياه المتفرّعة ومصبّ الدلتا"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -7940,7 +7940,7 @@ msgstr "الشاطئ"
 
 #. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Shore Cast Inn"
-msgstr "نُزُل شور كاست"
+msgstr "نُزل الصيد من الشاطئ"
 
 msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "تنقصك البيرل؟ سفارة فورواي تقرضك الباقي."
@@ -8116,7 +8116,7 @@ msgstr "سينام سينوي الليلة عند نار مخيّم التجار
 
 #, c-format
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
-msgstr "بطارية سينوي تنفد وهو يصطاد: الممتلئة تكفي %d تايم هانك. حين تفرغ تنتهي الرحلة. النوم يشحنها من جديد."
+msgstr "بطارية سينوي تنفد وهو يصطاد: الممتلئة تكفي ⁦%d timehunk⁩. حين تفرغ تنتهي الرحلة. النوم يشحنها من جديد."
 
 msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
 msgstr "بيت سينوي في سانبي: إيتانيما، والألعاب التي تحملها لها، وسريره، مجانًا، لتنهي اليوم وتستعيد طاقتك."
@@ -8396,7 +8396,7 @@ msgstr "حجر ناري مستهلك"
 
 #. data/inns.json: names.Old Fuhrair.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Spent Sapphire Hotel"
-msgstr "فندق سبنت سافاير"
+msgstr "فندق السافاير المنفَق"
 
 msgid "Spin anticlockwise"
 msgstr "أدِر عكس عقارب الساعة"
@@ -8522,7 +8522,7 @@ msgstr "وجّه القارب عبره!"
 
 #. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sticky Floor Hostel"
-msgstr "بيت ضيافة ستيكي فلور"
+msgstr "نُزل الأرضية اللزجة"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "ما زال بعيدًا. كلما قويت حاسة الصيد أحسّ سينوي بالطقس أبعد."
@@ -8576,16 +8576,16 @@ msgstr "راكب العاصفة"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
-msgstr "فندق ستورم بروف"
+msgstr "فندق الصامد للعواصف"
 
 #. data/waters.json: S11.name
 msgid "Stormwater"
-msgstr "ستورمووتر"
+msgstr "مياه العواصف"
 
 #. data/fish.json: ambiru.region
 #. data/fish.json: hash_ambiru.region
 msgid "Stormwater and Otherside Strait"
-msgstr "ستورمووتر ومضيق أذرسايد"
+msgstr "مياه العواصف ومضيق الضفة الأخرى"
 
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
@@ -8672,7 +8672,7 @@ msgstr "ادعمنا"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
-msgstr "كوخ سوامب بيرل"
+msgstr "كوخ لؤلؤة المستنقع"
 
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
@@ -8701,7 +8701,7 @@ msgstr "سويت ليك"
 #. data/fish.json: rusiara.region
 #. data/fish.json: hash_rusiara.region
 msgid "Sweetlake and Freeish Bay"
-msgstr "سويت ليك وفريئيش باي"
+msgstr "سويت ليك وخليج فريئيش"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
 #. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
@@ -8967,22 +8967,22 @@ msgstr "عجينة البطن، لمصابيح الليل وهلامات نار�
 
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
-msgstr "الخليج الكبير بين ساحل فورواي وشيرد دلتا وجزيرة ترايانغل."
+msgstr "الخليج الكبير بين ساحل فورواي والدلتا المشتركة وجزيرة ترايانغل."
 
 #. data/fish.json: fihi.lore
 msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
-msgstr "الكبار في بحيرة لوكوورم تعلّموا أكل البشر. وفي فريئيش يشوون الصغار بصلصة الراكوجا."
+msgstr "الكبار في البحيرة الفاترة تعلّموا أكل البشر. وفي فريئيش يشوون الصغار بصلصة الراكوجا."
 
 msgid "The biggest backpack there is."
 msgstr "هذه أكبر حقيبة ظهر."
 
 #. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Biggest Catch"
-msgstr "ذا بيغست كاتش"
+msgstr "الصيدة الأكبر"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
-msgstr "ذا بلاك باثتب"
+msgstr "حوض الاستحمام الأسود"
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
@@ -9032,7 +9032,7 @@ msgstr "لبّ ثمرة غرينبريد سقطت. يدخل في خشب العظ
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
-msgstr "ذا كوركسكرو آند شافل"
+msgstr "المفتاح والمجرفة"
 
 msgid "The CPU plays your other finger"
 msgstr "الحاسوب يلعب إصبعك الآخر"
@@ -9098,7 +9098,7 @@ msgstr "تسكن العوامة. يظلم الماء تحت القارب."
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
-msgstr "فندق فلوتينغ إيغوا"
+msgstr "فندق الإيغوا العائمة"
 
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
@@ -9219,7 +9219,7 @@ msgstr "عرض التجار"
 
 #. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Mountain Greeting"
-msgstr "ذا ماونتن غريتينغ"
+msgstr "تحية الجبل"
 
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "القلب التالي بدأ للتو. بِع السمك هنا لتملأه."
@@ -9296,11 +9296,11 @@ msgstr "الموسيقى التصويرية"
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
-msgstr "نُزُل ستامبد فورم"
+msgstr "نُزل الاستمارة المختومة"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
-msgstr "فندق سانكن إيغوا"
+msgstr "فندق الإيغوا الغارقة"
 
 msgid "The taking at night, then game over"
 msgstr "الخطف ليلًا، ثم انتهاء اللعبة"
@@ -9309,7 +9309,7 @@ msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "صمدت تميمة تاروكابا: نجا سينوي!"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "تايم كيبر يخبر الوقت بأنصاف التايم هانك. يتقدّم وأنت تصطاد وتنتظر أن تعضّ سمكة: من مونالو يحلّ الليل، مع أسماك أصعب مثل أسماك الهاش، وثمنها أعلى. المس الساعة للمزيد."
+msgstr "حافظ الوقت يخبر الوقت بأنصاف الـtimehunk. يتقدّم وأنت تصطاد وتنتظر أن تعضّ سمكة: من مونالو يحلّ الليل، مع أسماك أصعب مثل أسماك الهاش، وثمنها أعلى. المس الساعة للمزيد."
 
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "سوق المدينة: بِع السمك، واشترِ العُدّة والمخيّمات والستين والإيغوا، ومُرّ بالخيّاط أو كُل. علامة ! تعني أنه يشتري أسماك الهاش."
@@ -9327,7 +9327,7 @@ msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands 
 msgstr "هدية الملك الحقيقي. من الآن، بركته: كل سانبي يصطاده سينوي أفضل بدرجة جودة."
 
 msgid "The True Sanbi King"
-msgstr "ملك سانبي الحقيقي"
+msgstr "«ملك سانبي الحقيقي»"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -9424,7 +9424,7 @@ msgstr "خريطة العالم على رقّ محروق، أطرافه متفح
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
-msgstr "أسوأ ما في بحيرة لوكوورم، ليلًا. صعقاتها أسرع، ولا تتعب أبدًا."
+msgstr "أسوأ ما في البحيرة الفاترة، ليلًا. صعقاتها أسرع، ولا تتعب أبدًا."
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "لا سوق هنا. كرورو يبادل السمك بسمك آخر أو بكنوز، بضعة عروض في اليوم."
@@ -9455,7 +9455,7 @@ msgstr "أشياء تحملها لطاولة الصنع، مثل ملح سانب
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
-msgstr "بيت ضيافة ثيرد كورنر"
+msgstr "نُزل الركن الثالث"
 
 msgid "This"
 msgstr "هذه"
@@ -9522,7 +9522,7 @@ msgid "Tied!"
 msgstr "رُبطت!"
 
 msgid "Time Keeper"
-msgstr "تايم كيبر"
+msgstr "حافظ الوقت"
 
 msgid "Time to fish."
 msgstr "حان وقت الصيد."
@@ -9536,7 +9536,7 @@ msgstr "العنوان"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
-msgstr "نُزُل تو بيد"
+msgstr "نُزل إلى الفراش"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
@@ -9587,7 +9587,7 @@ msgstr "أحمر توليريديمي"
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
 msgid "Tolerideme Sea and Fost Run"
-msgstr "بحر توليريديمي وفوست ران"
+msgstr "بحر توليريديمي ومجرى فوست"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
@@ -9855,7 +9855,7 @@ msgstr "قطعتان من الكرمة المطاطية مجدولتان بال�
 
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
-msgstr "بيت ضيافة تو بيرل"
+msgstr "نُزل اللؤلؤتين"
 
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
@@ -9867,7 +9867,7 @@ msgstr "كرمتان مجدولتان حبلًا. يُباع بأكثر من ا�
 
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
-msgstr "نُزُل تو هاندد بول"
+msgstr "نُزل الوعاء ذي اليدين"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ugh’—slip’d’"
@@ -10014,7 +10014,7 @@ msgstr "تريد إضافة لغة؟"
 
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"
-msgstr "بيت ضيافة وارم آش"
+msgstr "نُزل الرماد الدافئ"
 
 msgid "Warnings"
 msgstr "التحذيرات"
@@ -10181,7 +10181,7 @@ msgstr "أين ينام سينوي الليلة؟"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
-msgstr "حيث تلتقي شيرد دلتا بميدووتر، قبالة وينغا بيك."
+msgstr "حيث تلتقي الدلتا المشتركة بالمياه الوسطى، قبالة وينغا بيك."
 
 #, c-format
 msgid "Where: %s"
@@ -10238,16 +10238,16 @@ msgstr "بيضاء، للطلاء."
 #. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
 msgid "Whiteland Sea"
-msgstr "بحر وايتلاند"
+msgstr "بحر وايت لاند"
 
 #. data/fish.json: bozumola.region
 #. data/fish.json: hash_bozumola.region
 msgid "Whiteland Sea and Stormwater"
-msgstr "بحر وايتلاند وستورمووتر"
+msgstr "بحر وايت لاند ومياه العواصف"
 
 #. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "WhiteLeaf Hotel/Tavern"
-msgstr "فندق/حانة وايت ليف"
+msgstr "فندق/حانة الورقة البيضاء"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
@@ -10403,7 +10403,7 @@ msgstr "لون خاطئ!"
 
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
-msgstr "بيت ضيافة رونغ فيت"
+msgstr "نُزل الأقدام الخاطئة"
 
 msgid "Wrong wood!"
 msgstr "خشب خاطئ!"
