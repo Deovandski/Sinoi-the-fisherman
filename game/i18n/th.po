@@ -1367,6 +1367,10 @@ msgstr "ผ้าห่มสีน้ำเงิน"
 msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr "หญ้าสีฟ้า ยาประจำสำหรับอาการเมาค้าง สารพิษ และยาพิษ"
 
+#. data/road_events.json: blue_wozens_night.text (an event on the road; kid friendly, plain words)
+msgid "Blue hats creep round Sinoi's camp in the dark, after his balls."
+msgstr "หมวกสีฟ้าย่องวนรอบที่พักของซีนอยในความมืด หมายตาลูกบอลของเขา"
+
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
 msgstr "แผนที่พิมพ์เขียว"
@@ -4948,6 +4952,11 @@ msgstr "เก็บไว้ทั้งหมด"
 msgid "Keep walking"
 msgstr "เดินต่อไป"
 
+#. data/road_events.json: blue_wozens_night: a choice (a button)
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Keep watch!"
+msgstr "เฝ้ายาม!"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "วางนิ้วไว้บนวงที่เคลื่อนที่ วางนิ้วใต้กล่องได้: จุดสัมผัสนับที่เคอร์เซอร์ที่อยู่เหนือขึ้นไป"
@@ -5791,6 +5800,11 @@ msgstr "นกฮูกกลางคืน"
 msgid "Night Shift"
 msgstr "กะกลางคืน"
 
+#. data/fight_modes.json: night_watch.name
+#. data/land_games.json: keep_watch.name (a land game: Sinoi off the line)
+msgid "Night Watch"
+msgstr "เฝ้ายามกลางคืน"
+
 msgid "(night)"
 msgstr "(กลางคืน)"
 
@@ -6487,6 +6501,7 @@ msgid "Pay the fee and fish here until your energy runs out."
 msgstr "จ่ายค่าธรรมเนียมแล้วตกปลาที่นี่จนพลังหมด"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
 msgstr "จ่ายพวกมัน"
@@ -7520,16 +7535,11 @@ msgstr "สีเกล็ด"
 msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
 msgstr "เกล็ดให้ช่างฝีมือแปรรูป ซันบีส่งออกเสื้อผ้าที่ทำจากมัน"
 
-#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
-msgid "Scare Them Off"
-msgstr "ไล่มันไป"
-
-#. data/road_events.json: wozen_pack: a choice (a button)
-msgid "Scare them off!"
-msgstr "ไล่มันไป!"
-
 msgid "Scared it off!"
 msgstr "ทำปลาตกใจแล้ว!"
+
+msgid "Scared off!"
+msgstr "หนีไปแล้ว!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -8105,6 +8115,9 @@ msgstr "ผึง!"
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "ผึง!"
+
+msgid "Snatched!"
+msgstr "โดนฉก!"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
@@ -8830,6 +8843,10 @@ msgstr "อ่างอาบน้ำสีดำ"
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "บลูโวเซน"
+
+#. data/road_events.json: blue_wozens_night.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens at night"
+msgstr "บลูโวเซนยามค่ำคืน"
 
 #. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
@@ -10117,10 +10134,6 @@ msgstr "กรอบกว้าง: %s"
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "ช่วงจังหวะและเป้าหมายกว้างขึ้นในเกมจังหวะและเกมแตะ"
 
-#. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
-msgstr "สัตว์ป่าย่องออกมารอบค่าย แตะทีละตัวก่อนมันจะงับกระเป๋าเป้"
-
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr "ชนะเกมบนบก 10 ครั้งระหว่างทาง"
@@ -10242,6 +10255,11 @@ msgstr "เป้สาน"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "โวเซนวนรอบที่พักของซีนอย ดมปลาในกระเป๋าเป้ของเขา"
+
+#. data/fight_modes.json: night_watch.hint
+#. data/land_games.json: keep_watch.hint (how to play it)
+msgid "Wozens creep in from the dark. Drag round the fire to point the light at them: held in the light, they run. Don't let one reach the camp."
+msgstr "โวเซนย่องเข้ามาจากความมืด ลากรอบกองไฟเพื่อส่องไฟไปที่พวกมัน: โดนแสงแล้วมันจะหนี อย่าให้ตัวไหนมาถึงที่พัก"
 
 #. data/restaurants.json: wooly_filet.about (what the dish is)
 msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."

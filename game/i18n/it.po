@@ -1372,6 +1372,10 @@ msgstr "Coperta blu"
 msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr "Erba blu, il rimedio per eccellenza contro postumi, tossine e veleni."
 
+#. data/road_events.json: blue_wozens_night.text (an event on the road; kid friendly, plain words)
+msgid "Blue hats creep round Sinoi's camp in the dark, after his balls."
+msgstr "Cappelli blu girano intorno all'accampamento di Sinoi nel buio, a caccia delle sue palle."
+
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
 msgstr "Mappa a cianografia"
@@ -4991,6 +4995,11 @@ msgstr "Tienile tutte"
 msgid "Keep walking"
 msgstr "Tira dritto"
 
+#. data/road_events.json: blue_wozens_night: a choice (a button)
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Keep watch!"
+msgstr "Fai la guardia!"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Tieni il dito sull'anello che si muove. Appoggia il dito sotto il box: il tocco conta sul cursore appena sopra."
@@ -5835,6 +5844,11 @@ msgstr "Nottambulo"
 msgid "Night Shift"
 msgstr "Turno di notte"
 
+#. data/fight_modes.json: night_watch.name
+#. data/land_games.json: keep_watch.name (a land game: Sinoi off the line)
+msgid "Night Watch"
+msgstr "Guardia notturna"
+
 msgid "(night)"
 msgstr "(notte)"
 
@@ -6533,6 +6547,7 @@ msgid "Pay the fee and fish here until your energy runs out."
 msgstr "Paga la tariffa e pesca qui finché l'energia non finisce."
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
 msgstr "Pagarli"
@@ -7567,16 +7582,11 @@ msgstr "Colori delle squame"
 msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
 msgstr "Scaglie da lavorare per gli artigiani. Sanbi esporta abiti fatti con esse."
 
-#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
-msgid "Scare Them Off"
-msgstr "Falli scappare"
-
-#. data/road_events.json: wozen_pack: a choice (a button)
-msgid "Scare them off!"
-msgstr "Falli scappare!"
-
 msgid "Scared it off!"
 msgstr "Spaventato!"
+
+msgid "Scared off!"
+msgstr "Scacciato!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -8160,6 +8170,9 @@ msgstr "CRAC!"
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "Crac!"
+
+msgid "Snatched!"
+msgstr "Rubato!"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
@@ -8885,6 +8898,10 @@ msgstr "La Vasca Nera"
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "I Blue Wozens"
+
+#. data/road_events.json: blue_wozens_night.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens at night"
+msgstr "I Blue Wozens di notte"
 
 #. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
@@ -10175,10 +10192,6 @@ msgstr "Cornice larga: %s"
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "Finestre di colpo e bersagli più ampi nei giochi di ritmo e di tocco."
 
-#. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
-msgstr "Bestie selvatiche strisciano fuori intorno all'accampamento. Tocca ognuna prima che dia un morso allo zaino."
-
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr "Vinci 10 giochi di terra lungo la strada."
@@ -10301,6 +10314,11 @@ msgstr "Zaino intrecciato"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "Dei Wozens girano intorno all'accampamento di Sinoi, annusando i pesci nel suo zaino."
+
+#. data/fight_modes.json: night_watch.hint
+#. data/land_games.json: keep_watch.hint (how to play it)
+msgid "Wozens creep in from the dark. Drag round the fire to point the light at them: held in the light, they run. Don't let one reach the camp."
+msgstr "I Wozens si avvicinano dal buio. Trascina intorno al fuoco per puntare la luce su di loro: nella luce scappano. Non lasciarne arrivare nessuno all'accampamento."
 
 #. data/restaurants.json: wooly_filet.about (what the dish is)
 msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."

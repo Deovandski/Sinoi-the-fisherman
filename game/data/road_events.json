@@ -75,6 +75,19 @@
 			]
 		},
 		{
+			"id": "blue_wozens_night",
+			"kind": "bandits",
+			"regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps"],
+			"weight": 0.5,
+			"source": "Forway Plains & Roads 2, at night (issue #754)",
+			"title": "The Blue Wozens at night",
+			"text": "Blue hats creep round Sinoi's camp in the dark, after his balls.",
+			"choices": [
+				{"text": "Pay them", "do": {"pearls_pct": 0.15, "min": 3}},
+				{"text": "Keep watch!", "play": "keep_watch", "hero": "bandit", "win": {}, "lose": {"pearls_pct": 0.3, "min": 5}}
+			]
+		},
+		{
 			"id": "forway_patrol", "kind": "people", "regions": ["Forway Plains & Roads"], "source": "Forway Plains & Roads 3",
 			"title": "A Forway patrol", "text": "Forway guards stop Sinoi and ask to see his badge. It takes a long time.",
 			"choices": [
@@ -106,7 +119,7 @@
 			"title": "A Wozen pack", "text": "Wozens circle Sinoi's camp, sniffing at the fish in his backpack.",
 			"choices": [
 				{"text": "Throw them a fish", "do": {"fish_any": -1}},
-				{"text": "Scare them off!", "play": "scare_them_off", "win": {}, "lose": {"fish": -1, "energy": -1}}
+				{"text": "Keep watch!", "play": "keep_watch", "win": {}, "lose": {"fish": -1, "energy": -1}}
 			]
 		},
 		{

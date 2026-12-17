@@ -1367,6 +1367,10 @@ msgstr "青い毛布"
 msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr "青い草。二日酔い、毒素、毒の定番の薬。"
 
+#. data/road_events.json: blue_wozens_night.text (an event on the road; kid friendly, plain words)
+msgid "Blue hats creep round Sinoi's camp in the dark, after his balls."
+msgstr "青い帽子の連中が暗闇の中、シノイの野営地のまわりを忍び歩く。狙いは彼のボールだ。"
+
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
 msgstr "青写真の地図"
@@ -4948,6 +4952,11 @@ msgstr "全部取っておく"
 msgid "Keep walking"
 msgstr "そのまま歩く"
 
+#. data/road_events.json: blue_wozens_night: a choice (a button)
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Keep watch!"
+msgstr "見張れ！"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "動く輪に指を乗せ続けよう。指はボックスの下に置いてOK：タッチはそのすぐ上のカーソルで判定される。"
@@ -5791,6 +5800,11 @@ msgstr "夜ふかし"
 msgid "Night Shift"
 msgstr "夜勤"
 
+#. data/fight_modes.json: night_watch.name
+#. data/land_games.json: keep_watch.name (a land game: Sinoi off the line)
+msgid "Night Watch"
+msgstr "夜の見張り"
+
 msgid "(night)"
 msgstr "（夜）"
 
@@ -6487,6 +6501,7 @@ msgid "Pay the fee and fish here until your energy runs out."
 msgstr "料金を払って、体力がなくなるまでここで釣る。"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
 msgstr "払う"
@@ -7520,16 +7535,11 @@ msgstr "スケールカラー"
 msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
 msgstr "職人が加工するうろこ。サンビはこれで作った服を輸出している。"
 
-#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
-msgid "Scare Them Off"
-msgstr "スケア・ゼム・オフ"
-
-#. data/road_events.json: wozen_pack: a choice (a button)
-msgid "Scare them off!"
-msgstr "追い払え！"
-
 msgid "Scared it off!"
 msgstr "驚かせた！"
+
+msgid "Scared off!"
+msgstr "逃げていった！"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -8105,6 +8115,9 @@ msgstr "プツン！"
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "プツン！"
+
+msgid "Snatched!"
+msgstr "取られた！"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
@@ -8830,6 +8843,10 @@ msgstr "黒い浴槽"
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "ブルーウォゼンズ"
+
+#. data/road_events.json: blue_wozens_night.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens at night"
+msgstr "夜のブルーウォゼンズ"
 
 #. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
@@ -10117,10 +10134,6 @@ msgstr "ワイドフレーム：%s"
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "リズムやタップのゲームで、判定と的が広くなる。"
 
-#. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
-msgstr "野生の獣がキャンプのまわりから忍び出てくる。バックパックをかじられる前に、一匹ずつタップ。"
-
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr "道中で陸のゲームに10回勝つ。"
@@ -10242,6 +10255,11 @@ msgstr "編みのリュック"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "ウォゼンがシノイの野営地を取り囲み、バックパックの魚をくんくん嗅いでいる。"
+
+#. data/fight_modes.json: night_watch.hint
+#. data/land_games.json: keep_watch.hint (how to play it)
+msgid "Wozens creep in from the dark. Drag round the fire to point the light at them: held in the light, they run. Don't let one reach the camp."
+msgstr "ウォゼンが暗闇から忍び寄る。たき火のまわりをドラッグして光を向けよう：光に照らされると逃げていく。野営地まで来させるな。"
 
 #. data/restaurants.json: wooly_filet.about (what the dish is)
 msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."

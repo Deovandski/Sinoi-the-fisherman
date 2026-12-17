@@ -2079,7 +2079,7 @@ def build_fish():
 # 12 x 12, like the fish marker: what a land game draws where its fish game
 # draws the fish. Sinoi (grey hair, blue overalls, seen from the side or
 # above alike), his rowboat (seen from above, him in it) and a beast's dark
-# shadow (the wozens that Scare Them Off chases back).
+# shadow (the Wozens Night Watch lights up; Scare Them Off until #754).
 
 def draw_marker_sinoi():
     img = new(12, 12)
@@ -2165,8 +2165,24 @@ def draw_prize_sack():
     return img
 
 
+def draw_marker_bandit():
+    """A Blue Wozens bandit at night (#754): a shadowy figure in the
+    band's blue hat, caught in Sinoi's light."""
+    img = new(12, 12)
+    rect(img, 3, 1, 8, 2, "blue")           # the blue hat
+    rect(img, 2, 3, 9, 3, "blue")           # its brim
+    disc(img, 6, 5, 2, "grey_dk")           # a face in shadow
+    put(img, 5, 5, "white")                 # eyes in the light
+    put(img, 7, 5, "white")
+    rect(img, 4, 7, 8, 10, "navy_dk")       # a dark cloak
+    put(img, 3, 8, "navy_dk")
+    put(img, 9, 8, "navy_dk")
+    outline(img)
+    return img
+
+
 def build_land_markers():
-    for name, img in (("sinoi", draw_marker_sinoi()), ("boat", draw_marker_boat()), ("beast", draw_marker_beast()), ("soreno", draw_marker_soreno())):
+    for name, img in (("sinoi", draw_marker_sinoi()), ("boat", draw_marker_boat()), ("beast", draw_marker_beast()), ("soreno", draw_marker_soreno()), ("bandit", draw_marker_bandit())):
         save(img, os.path.join(OUT, "land", "hero_%s_marker12.png" % name))
     save(draw_prize_sack(), os.path.join(OUT, "land", "prize_sack.png"))
 

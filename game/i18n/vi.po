@@ -1367,6 +1367,10 @@ msgstr "Chăn xanh"
 msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr "Cỏ xanh lam, thuốc quen thuộc cho say xỉn, độc tố và chất độc."
 
+#. data/road_events.json: blue_wozens_night.text (an event on the road; kid friendly, plain words)
+msgid "Blue hats creep round Sinoi's camp in the dark, after his balls."
+msgstr "Những chiếc mũ xanh lảng vảng quanh trại của Sinoi trong bóng tối, nhắm vào bi của ông."
+
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
 msgstr "Bản đồ bản vẽ xanh"
@@ -4948,6 +4952,11 @@ msgstr "Giữ hết"
 msgid "Keep walking"
 msgstr "Đi tiếp"
 
+#. data/road_events.json: blue_wozens_night: a choice (a button)
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Keep watch!"
+msgstr "Canh gác!"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Giữ ngón tay trên vòng đang di chuyển. Đặt ngón tay dưới ô: chạm được tính ở con trỏ ngay phía trên."
@@ -5791,6 +5800,11 @@ msgstr "Cú đêm"
 msgid "Night Shift"
 msgstr "Ca đêm"
 
+#. data/fight_modes.json: night_watch.name
+#. data/land_games.json: keep_watch.name (a land game: Sinoi off the line)
+msgid "Night Watch"
+msgstr "Canh đêm"
+
 msgid "(night)"
 msgstr "(đêm)"
 
@@ -6487,6 +6501,7 @@ msgid "Pay the fee and fish here until your energy runs out."
 msgstr "Trả phí và câu ở đây cho đến khi hết năng lượng."
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
 msgstr "Trả tiền cho chúng"
@@ -7520,16 +7535,11 @@ msgstr "Màu vảy"
 msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
 msgstr "Vảy để thợ thủ công chế tác. Sanbi xuất khẩu quần áo làm từ chúng."
 
-#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
-msgid "Scare Them Off"
-msgstr "Đuổi chúng đi"
-
-#. data/road_events.json: wozen_pack: a choice (a button)
-msgid "Scare them off!"
-msgstr "Đuổi chúng đi!"
-
 msgid "Scared it off!"
 msgstr "Làm cá sợ rồi!"
+
+msgid "Scared off!"
+msgstr "Bỏ chạy rồi!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -8105,6 +8115,9 @@ msgstr "PHỰT!"
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "Phựt!"
+
+msgid "Snatched!"
+msgstr "Bị cướp!"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
@@ -8830,6 +8843,10 @@ msgstr "Bồn Tắm Đen"
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "Blue Wozens"
+
+#. data/road_events.json: blue_wozens_night.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens at night"
+msgstr "Blue Wozens về đêm"
 
 #. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
@@ -10117,10 +10134,6 @@ msgstr "Khung rộng: %s"
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "Khung trúng và mục tiêu rộng hơn trong các trò nhịp điệu và chạm."
 
-#. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
-msgstr "Thú hoang lẻn ra quanh trại. Chạm từng con trước khi nó đớp một miếng vào ba lô."
-
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr "Thắng 10 trò trên cạn trên đường."
@@ -10242,6 +10255,11 @@ msgstr "Ba lô đan"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "Wozen lượn quanh trại của Sinoi, đánh hơi cá trong ba lô của ông."
+
+#. data/fight_modes.json: night_watch.hint
+#. data/land_games.json: keep_watch.hint (how to play it)
+msgid "Wozens creep in from the dark. Drag round the fire to point the light at them: held in the light, they run. Don't let one reach the camp."
+msgstr "Wozen rón rén tiến lại từ bóng tối. Kéo quanh đống lửa để chiếu đèn vào chúng: trong ánh sáng, chúng bỏ chạy. Đừng để con nào tới được trại."
 
 #. data/restaurants.json: wooly_filet.about (what the dish is)
 msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."
