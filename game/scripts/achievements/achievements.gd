@@ -16,6 +16,10 @@ extends RefCounted
 ## Each returns the ids it just unlocked, and also queues them in `pending`,
 ## which the AchievementToasts autoload shows on screen and hands to Google
 ## Play (PlayGames) when that's connected.
+##
+## In a game with Dev Mode unlocked (DevMode.on, issue #731) nothing is
+## earned: the trackers count into play.dev_stats, a scratch copy that the
+## quests read, and nothing unlocks.
 
 const DATA := "res://data/achievements.json"
 ## Stats that are sets of ids (their value is how many). Issue #513 added
@@ -78,16 +82,26 @@ static func record(save: Dictionary) -> Dictionary:
 
 # --- Trackers ------------------------------------------------------------------------
 
+## The stats the trackers count into and progress() reads: the record's, or
+## in Dev Mode its scratch copy (issue #731).
+static func stats(save: Dictionary) -> Dictionary:
+	if not DevMode.on(save):
+		return record(save).stats
+	if typeof(save.play.get("dev_stats")) != TYPE_DICTIONARY:
+		save.play.dev_stats = {}
+	return save.play.dev_stats
+
+
 ## Adds `n` to a count.
 static func count(save: Dictionary, stat: String, n := 1) -> Array[String]:
-	var s: Dictionary = record(save).stats
+	var s: Dictionary = stats(save)
 	s[stat] = int(s.get(stat, 0)) + n
 	return _check(save)
 
 
 ## Keeps the highest value seen.
 static func highest(save: Dictionary, stat: String, value: int) -> Array[String]:
-	var s: Dictionary = record(save).stats
+	var s: Dictionary = stats(save)
 	if value > int(s.get(stat, 0)):
 		s[stat] = value
 	return _check(save)
@@ -95,7 +109,7 @@ static func highest(save: Dictionary, stat: String, value: int) -> Array[String]
 
 ## Adds an id to a set (the kinds of fish caught, the places visited).
 static func add_to_set(save: Dictionary, stat: String, id: String) -> Array[String]:
-	var s: Dictionary = record(save).stats
+	var s: Dictionary = stats(save)
 	if typeof(s.get(stat)) != TYPE_ARRAY:
 		s[stat] = []
 	if not (s[stat] as Array).has(id):
@@ -202,7 +216,7 @@ static func goal(a: Dictionary) -> int:
 
 ## How far along: the stat's value now (capped at the goal).
 static func progress(save: Dictionary, a: Dictionary) -> int:
-	var stats: Dictionary = record(save).stats
+	var stats: Dictionary = record(save).stats   # the real record: Dev Mode's scratch counts never show here
 	var stat := str(a.get("stat", ""))
 	var value := 0
 	if a.has("fish"):
@@ -225,6 +239,8 @@ static func incremental(a: Dictionary) -> bool:
 static func _check(save: Dictionary) -> Array[String]:
 	var r := record(save)
 	var fresh: Array[String] = []
+	if DevMode.on(save):   # nothing is earned in Dev Mode (issue #731)
+		return fresh
 	for a in all():
 		var id := str(a.id)
 		if r.unlocked.has(id):

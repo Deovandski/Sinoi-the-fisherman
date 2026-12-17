@@ -2300,6 +2300,9 @@ msgstr "详情"
 msgid "Dev Mode"
 msgstr "开发者模式"
 
+msgid "Dev Mode is on for this game, so it can't earn achievements. A new game locks it again."
+msgstr "本局已开启开发者模式，因此无法获得成就。开始新游戏会重新锁上。"
+
 msgid "Device language"
 msgstr "跟随设备语言"
 
@@ -4706,6 +4709,9 @@ msgstr "高利贷：危险%s。"
 
 msgid "Loans"
 msgstr "贷款"
+
+msgid "Locked"
+msgstr "已锁定"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
@@ -8788,9 +8794,15 @@ msgstr "星空之下"
 msgid "Under the stars"
 msgstr "星空下"
 
+msgid "Unlocked"
+msgstr "已解锁"
+
 #, c-format
 msgid "Unlocked %s"
 msgstr "已解锁 %s"
+
+msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
+msgstr "解锁开发者模式会打开所有测试画面和现成存档，但本局将不再获得成就。开始新游戏会重新锁上。"
 
 msgid "Unsure? See the quests!"
 msgstr "不确定？看看任务！"

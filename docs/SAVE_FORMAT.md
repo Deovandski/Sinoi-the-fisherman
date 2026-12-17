@@ -256,6 +256,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 68 | `play.itanema`: Itanema at home, `happy` (0 to 100), `owed` (pearls owed for her keep), `last_gift` (day) and `mail` (gifts on their way by Winga: `gift`, `arrives`) (issue #839). |
 | 69 | `play.itanema` gains `intro`: true once the "Take care of Itanema on the go!" pop-up has shown, the first time Sinoi is away from Sanbi (issue #849). |
 | 70 | `play.guide`: first catch guidance, `0` before his first trip (the Go fishing button flashes in Sanbi), `1` once he has gone fishing, `2` once the suggestions after his first fish have shown (issue #724). |
+| 71 | `play.dev`: true once Dev Mode is unlocked for this game (no achievements earned; a new game locks it again), and `play.dev_stats`, the achievement counts made meanwhile, for the quests only (issue #731). |
 
 ## Import rules
 

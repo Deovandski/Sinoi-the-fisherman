@@ -2300,6 +2300,9 @@ msgstr "자세히"
 msgid "Dev Mode"
 msgstr "개발자 모드"
 
+msgid "Dev Mode is on for this game, so it can't earn achievements. A new game locks it again."
+msgstr "이 게임은 개발자 모드가 켜져 있어서 업적을 얻을 수 없어요. 새 게임을 시작하면 다시 잠겨요."
+
 msgid "Device language"
 msgstr "기기 언어"
 
@@ -4706,6 +4709,9 @@ msgstr "사채업자: 위험 %s."
 
 msgid "Loans"
 msgstr "대출"
+
+msgid "Locked"
+msgstr "잠김"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
@@ -8788,9 +8794,15 @@ msgstr "별빛 아래"
 msgid "Under the stars"
 msgstr "별빛 아래"
 
+msgid "Unlocked"
+msgstr "잠금 해제됨"
+
 #, c-format
 msgid "Unlocked %s"
 msgstr "%s 달성"
+
+msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
+msgstr "개발자 모드를 잠금 해제하면 모든 테스트 화면과 준비된 저장 파일이 열리지만, 이 게임은 더 이상 업적을 얻지 못해요. 새 게임을 시작하면 다시 잠겨요."
 
 msgid "Unsure? See the quests!"
 msgstr "잘 모르겠다면? 퀘스트를 보세요!"

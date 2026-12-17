@@ -47,6 +47,7 @@ static func build(id: String, base: Dictionary) -> Dictionary:
 	var play: Dictionary = save.play
 	play.intro_seen = true
 	play.guide = FirstCatch.DONE   # no first-catch nudge in a ready-made game (#724)
+	play.dev = true   # a ready-made game earns no achievements (#731)
 	var l: Dictionary = play.loans
 	match id:
 		"good_ending":

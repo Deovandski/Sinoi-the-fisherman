@@ -199,7 +199,7 @@ static func refresh(save: Dictionary) -> void:
 ## Where a first step's counter stands: fish caught, fish sold, or when he
 ## last woke (a night's sleep moves it on, Awake.slept).
 static func first_count(save: Dictionary, step: String) -> float:
-	var stats: Dictionary = Achievements.record(save).stats
+	var stats: Dictionary = Achievements.stats(save)   # Dev Mode's scratch counts there (#731)
 	match step:
 		"catch":
 			return float(stats.get("fish_caught", 0))

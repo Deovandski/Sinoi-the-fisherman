@@ -2465,6 +2465,9 @@ msgstr "التفاصيل"
 msgid "Dev Mode"
 msgstr "وضع المطوّر"
 
+msgid "Dev Mode is on for this game, so it can't earn achievements. A new game locks it again."
+msgstr "وضع المطوّر مفعّل في هذه اللعبة، لذلك لا يمكنها كسب الإنجازات. لعبة جديدة تقفله من جديد."
+
 msgid "Device language"
 msgstr "لغة الجهاز"
 
@@ -4921,6 +4924,9 @@ msgstr "مرابو القروض: الخطر %s."
 
 msgid "Loans"
 msgstr "القروض"
+
+msgid "Locked"
+msgstr "مقفل"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
@@ -9068,9 +9074,15 @@ msgstr "تحت النجوم"
 msgid "Under the stars"
 msgstr "تحت النجوم"
 
+msgid "Unlocked"
+msgstr "مفتوح"
+
 #, c-format
 msgid "Unlocked %s"
 msgstr "تم فتح %s"
+
+msgid "Unlocking Dev Mode opens every test screen and ready-made save, but this game won't earn achievements any more. A new game locks it again."
+msgstr "فتح وضع المطوّر يفتح كل شاشات التجربة والحفظات الجاهزة، لكن هذه اللعبة لن تكسب الإنجازات بعد الآن. لعبة جديدة تقفله من جديد."
 
 msgid "Unsure? See the quests!"
 msgstr "لست متأكدًا؟ انظر إلى المهام!"
