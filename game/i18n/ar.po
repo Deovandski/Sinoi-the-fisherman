@@ -81,6 +81,10 @@ msgstr "الحقيبة الأفضل فيها تبويبات أكثر، كلها 
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "قرض كبير من فورواي وقرض مرابٍ في كل منطقة، ومحفظة فارغة."
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr "موجة كبيرة تضرب القارب فتتشقّق الألواح القديمة. ماء البحر يفور من الشقوق."
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "فقمة كبيرة العينين تنسلّ من جلدها. اركب الموج خلفها، ثم أمسكها بإصبعين."
@@ -763,6 +767,15 @@ msgstr "سمكة طين تمشي. اقفز بها عبر التيارات إلى
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr "حصان ماء بعُرف لزج. فكّ الخيط من عُرفها قبل أن تسحب الطُّعم إلى الأسفل."
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr "شقّت موجة بدن القارب. تتبّع كل شقّ من نقطته البيضاء إلى طرفه لتسدّه قبل أن يرتفع الماء. الشقوق المفتوحة تمتدّ وتتفرّع."
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr "موجة تشقّ البدن"
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "تتدفّق موجة تيار. اضغط في أي مكان لتسبح للأعلى، وارفع إصبعك لتغوص: أبقِ السمكة داخل الموجة."
@@ -1205,6 +1218,10 @@ msgstr "الشنطة’مليانة’سمك’"
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "باهيوم"
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
+msgstr "انزح الماء وادفع ثمن الإصلاح في الميناء"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -6740,6 +6757,15 @@ msgstr "لصق الحفظ"
 msgid "Pat it"
 msgstr "ربّت عليها"
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr "سُدَّه!"
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr "ترقيع القارب"
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "خيمة مرقّعة"
@@ -7870,6 +7896,9 @@ msgstr "أقدام بحّار"
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "بحر، ميناء"
+
+msgid "Sealed!"
+msgstr "سُدّ!"
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"

@@ -414,6 +414,19 @@
 			"tuning": {"balls": [5, 7], "power": [8, 8], "friction": [3.2, 3.2], "rival_miss": [0.08, 0.01], "rival_power": [0.85, 0.97]}
 		},
 		{
+			"id": "patch_boat",
+			"name": "Patch the Boat",
+			"script": "res://scripts/fight/modes/patch_boat.gd",
+			"land_only": true,
+			"ground": "3d2a1f",
+			"ground_lcd": "c9b48e",
+			"fingers": 1,
+			"kind": "follow",
+			"hint": "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split.",
+			"gap": 0,
+			"tuning": {"start_cracks": [2, 3], "spacing": [6.0, 3.5], "grow": [1.6, 0.9], "branch_at": [45, 30], "leak": [0.01, 0.016], "fill": [0.13, 0.1], "tolerance": [6, 4]}
+		},
+		{
 			"id": "net_haul",
 			"name": "Into the School",
 			"script": "res://scripts/fight/modes/net_sweep.gd",

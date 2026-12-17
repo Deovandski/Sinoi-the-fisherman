@@ -81,6 +81,10 @@ msgstr "Ein besserer Rucksack hat mehr Tabs, alle gleich groß: mehr Platz für 
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "Ein großer Forway-Kredit und ein Kredit beim Hai in jeder Region, bei leerer Geldbörse."
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr "Eine große Welle kracht gegen das Boot, und die alten Planken reißen. Meerwasser blubbert durch die Risse herein."
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "Eine großäugige Robbe, die aus ihrer Haut schlüpft. Reite ihr durch die Dünung nach und halt sie dann mit zwei Fingern."
@@ -755,6 +759,15 @@ msgstr "Ein laufender Schlammfisch. Lass ihn über die Strömungen ans Ufer hüp
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr "Ein Wasserpferd mit klebriger Mähne. Entwirr die Schnur aus seiner Mähne, bevor es den Köder in die Tiefe zieht."
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr "Eine Welle hat den Rumpf aufgerissen. Fahr jeden Riss vom weißen Punkt bis zur Spitze nach, um ihn abzudichten, bevor das Wasser steigt. Offene Risse wachsen und verzweigen sich."
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr "Eine Welle reißt den Rumpf auf"
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "Eine Strömungswelle fließt herein. Halt irgendwo gedrückt, um hochzuschwimmen, lass los, um zu sinken: Halt den Fisch in der Welle."
@@ -1189,6 +1202,10 @@ msgstr "Tasch’voll’Fisch’"
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "Bahyum"
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
+msgstr "Schöpfen und im Hafen die Reparatur zahlen"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -6556,6 +6573,15 @@ msgstr "Spielstand einfügen"
 msgid "Pat it"
 msgstr "Streicheln"
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr "Flick es!"
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr "Boot flicken"
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "Geflicktes Zelt"
@@ -7682,6 +7708,9 @@ msgstr "Seebeine"
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "Meer, Hafen"
+
+msgid "Sealed!"
+msgstr "Dicht!"
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"

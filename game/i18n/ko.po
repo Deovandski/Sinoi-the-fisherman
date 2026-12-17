@@ -81,6 +81,10 @@ msgstr "더 좋은 배낭일수록 탭이 많고, 탭은 모두 같은 크기예
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "포웨이의 큰 대출과 모든 지역의 사채, 그리고 빈 지갑."
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr "큰 파도가 배를 때려 낡은 판자가 갈라진다. 틈으로 바닷물이 보글보글 올라온다."
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "허물을 벗고 빠져나가는 눈 큰 물범. 너울을 넘어 쫓아간 뒤 두 손가락으로 잡으세요."
@@ -753,6 +757,15 @@ msgstr "걸어 다니는 진흙 물고기. 물살을 건너뛰어 기슭까지 �
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr "갈기가 끈적한 물말. 미끼를 끌고 들어가기 전에 갈기에서 줄을 풀어내세요."
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr "파도에 선체가 갈라졌다. 물이 차오르기 전에 흰 점부터 끝까지 각 틈을 따라 그어 메우자. 열린 틈은 번지고 갈라진다."
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr "파도가 선체를 가른다"
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "물살의 파도가 밀려와요. 아무 데나 누르면 위로 헤엄치고, 떼면 가라앉아요: 물고기를 파도 안에 두세요."
@@ -1185,6 +1198,10 @@ msgstr "가’방’에’물’고’기’가’득’"
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "바흄"
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
+msgstr "물을 퍼내고 항구에서 수리비를 낸다"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -6510,6 +6527,15 @@ msgstr "세이브 붙여넣기"
 msgid "Pat it"
 msgstr "쓰다듬기"
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr "메워!"
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr "배 고치기"
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "기운 텐트"
@@ -7635,6 +7661,9 @@ msgstr "바다 체질"
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "바다, 항구"
+
+msgid "Sealed!"
+msgstr "메웠다!"
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"

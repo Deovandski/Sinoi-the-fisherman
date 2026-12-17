@@ -81,6 +81,10 @@ msgstr "เป้ที่ดีกว่ามีแท็บมากกว่
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "เงินกู้ก้อนใหญ่จากฟอร์เวย์และหนี้นอกระบบในทุกภูมิภาค กระเป๋าเงินว่างเปล่า"
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr "คลื่นใหญ่ซัดเรือจนไม้กระดานเก่าแตก น้ำทะเลผุดขึ้นมาตามรอยแตก"
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "แมวน้ำตาโตที่ลื่นหลุดจากหนังตัวเอง โต้คลื่นตามมันไป แล้วจับด้วยสองนิ้ว"
@@ -753,6 +757,15 @@ msgstr "ปลาโคลนที่เดินได้ พามันก�
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr "ม้าน้ำแผงคอเหนียว แกะสายออกจากแผงคอก่อนที่มันจะลากเหยื่อลงไป"
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr "คลื่นทำให้ท้องเรือแตก ลากตามรอยแตกแต่ละเส้นจากจุดสีขาวไปจนสุดปลายเพื่ออุดก่อนน้ำจะท่วม รอยแตกที่ยังเปิดจะลามและแตกแขนง"
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr "คลื่นทำท้องเรือแตก"
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "คลื่นกระแสน้ำไหลเข้ามา กดค้างตรงไหนก็ได้เพื่อว่ายขึ้น ปล่อยเพื่อจม: รักษาปลาไว้ในคลื่น"
@@ -1185,6 +1198,10 @@ msgstr "ย่าม’เต็ม’ปลา’"
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "บาฮยุม"
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
+msgstr "วิดน้ำแล้วจ่ายค่าซ่อมที่ท่าเรือ"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -6510,6 +6527,15 @@ msgstr "วางเซฟ"
 msgid "Pat it"
 msgstr "ลูบหัวมัน"
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr "อุดเลย!"
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr "อุดเรือ"
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "เต็นท์ปะ"
@@ -7635,6 +7661,9 @@ msgstr "ขาเรือ"
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "ทะเล, ท่าเรือ"
+
+msgid "Sealed!"
+msgstr "อุดแล้ว!"
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"

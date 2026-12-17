@@ -59,6 +59,7 @@ func _init() -> void:
 	_tavern()
 	_bone_sack()
 	_stealball()
+	_patch_the_boat()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -485,6 +486,42 @@ func _stealball() -> void:
 		if flat.turn != flat.Turn.ROLLING:
 			break
 	_check(flat.balls[0].out and flat.mine == 0, "a sink zone takes the ball for the table")
+
+
+## Patch the Boat (#767): trace a crack to seal it; open ones let water in,
+## spread and split; played when a wave cracks the hull at sea.
+func _patch_the_boat() -> void:
+	_check(FightCatalog.land_only("patch_boat") and LandGames.entry("patch_the_boat").engine == "patch_boat", "Patch the Boat is a land game on its own engine")
+	_check(str(LandGames.entry("patch_the_boat").hero) == "boat", "with the boat's marker")
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var storm: Array = events.filter(func(e): return str(e.id) == "storm_leak")
+	_check(storm.size() == 1 and (storm[0].regions as Array).has("Sea & Islands") and (storm[0].choices as Array).any(func(c): return str(c.get("play", "")) == "patch_the_boat"), "a wave cracking the hull at sea plays it")
+	var mode := FightCatalog.create("patch_boat", 120.0, {"seed": 7}, 0.3)
+	_check(mode.open_cracks() >= 2, "it starts with cracks open (%d)" % mode.open_cracks())
+	# No hand on the hull: the water comes in.
+	var idle := 0.0
+	for i in 60:
+		idle += mode.step(1.0 / 60.0, {})
+	_check(idle < 0.0 and mode.water > 0.0, "open cracks let the water in (%.3f)" % idle)
+	# Tracing one crack all the way seals it.
+	var c: Dictionary = mode.cracks[0]
+	var got := 0.0
+	for i in 600:
+		if c.sealed:
+			break
+		got += mode.step(1.0 / 60.0, {0: mode.point_at(c.points, c.done + 2.0)})
+	_check(c.sealed, "tracing a crack from its dot to its tip seals it")
+	# An untraced crack spreads.
+	var open: Dictionary = mode.cracks.filter(func(k): return not k.sealed)[0]
+	var before: float = mode.length_of(open.points)
+	for i in 180:
+		mode.step(1.0 / 60.0, {})
+	_check(mode.length_of(open.points) > before, "an open crack spreads")
+	_check(PadPlay.no_hold("patch_boat"), "a controller's brush is always down")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "patch_the_boat", "land": true}, 3, 5, 900 + i).caught)
+	_check(won >= 7, "a middling player keeps the boat afloat most times (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

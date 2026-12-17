@@ -81,6 +81,10 @@ msgstr "良いバックパックほどタブが多く、どのタブも同じ大
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "フォーウェイの大きな借金と、全地域に高利貸しの借金。財布は空っぽ。"
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr "大波が船を打ち、古い板が割れた。割れ目から海水がぶくぶく湧いてくる。"
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "皮を脱ぎ捨てる大きな目のアザラシ。うねりを越えて追いかけ、2本の指で押さえろ。"
@@ -753,6 +757,15 @@ msgstr "歩く泥の魚。流れを跳び越えて岸まで運べ。"
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr "たてがみがねばつく水の馬。ルアーを引きずり込まれる前に、たてがみから糸をほどけ。"
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr "波で船体にひびが入った。水かさが増す前に、白い点から先端までひびをなぞってふさごう。ふさいでいないひびは広がり、枝分かれする。"
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr "波が船体を割る"
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "流れの波が入ってくる。どこかを押さえると上へ泳ぎ、離すと沈む：魚を波の中に保とう。"
@@ -1185,6 +1198,10 @@ msgstr "か’ば’ん’さ’か’な’で’い’っ’ぱ’い’"
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "バヒュム"
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
+msgstr "水をかき出して港で修理代を払う"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -6510,6 +6527,15 @@ msgstr "セーブを貼り付け"
 msgid "Pat it"
 msgstr "なでる"
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr "ふさげ！"
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr "船の修理"
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "つぎはぎのテント"
@@ -7635,6 +7661,9 @@ msgstr "船乗りの足"
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "海、港"
+
+msgid "Sealed!"
+msgstr "ふさいだ！"
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"

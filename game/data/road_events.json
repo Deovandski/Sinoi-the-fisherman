@@ -249,6 +249,18 @@
 			]
 		},
 		{
+			"id": "storm_leak",
+			"kind": "weather",
+			"regions": ["Sea & Islands"],
+			"source": "Deovandski, 2026-12-13 (issue #767); the Boat Repair profession (Professions.md)",
+			"title": "A wave cracks the hull",
+			"text": "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks.",
+			"choices": [
+				{"text": "Bail and pay for repairs at port", "do": {"pearls": -15}},
+				{"text": "Patch it!", "play": "patch_the_boat", "win": {}, "lose": {"pearls": -15, "energy": -1}}
+			]
+		},
+		{
 			"id": "giant_sanbi", "kind": "fauna", "good": true, "regions": ["Sea & Islands"], "source": "Sea & Islands 10",
 			"title": "A giant Sanbi", "text": "A giant Sanbi rises next to the boat and stares right at Sinoi.",
 			"choices": [

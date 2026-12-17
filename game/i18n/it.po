@@ -81,6 +81,10 @@ msgstr "Uno zaino migliore ha più schede, tutte della stessa misura: più posto
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "Un grosso prestito di Forway e un prestito da strozzino in ogni regione, con la borsa vuota."
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr "Un'onda enorme colpisce la barca e le vecchie assi si spaccano. L'acqua di mare gorgoglia dalle crepe."
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "Una foca dagli occhi grandi che sguscia fuori dalla pelle. Inseguila tra le onde, poi tienila con due dita."
@@ -755,6 +759,15 @@ msgstr "Un pesce di fango che cammina. Fallo saltare tra le correnti fino alla r
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr "Un cavallo d'acqua dalla criniera appiccicosa. Districa la lenza dalla criniera prima che trascini giù l'esca."
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr "Un'onda ha spaccato lo scafo. Ripassa ogni crepa dal punto bianco alla punta per sigillarla prima che l'acqua salga. Le crepe aperte si allargano e si diramano."
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr "Un'onda spacca lo scafo"
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "Arriva un'onda di corrente. Tieni premuto ovunque per nuotare su, molla per affondare: tieni il pesce dentro l'onda."
@@ -1189,6 +1202,10 @@ msgstr "Bor’sa’pie’na’di’pe’sce’"
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "Bahyum"
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
+msgstr "Svuotare e pagare la riparazione al porto"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -6556,6 +6573,15 @@ msgstr "Incolla salvataggio"
 msgid "Pat it"
 msgstr "Accarezzarla"
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr "Tappala!"
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr "Rattoppa la barca"
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "Tenda rattoppata"
@@ -7682,6 +7708,9 @@ msgstr "Piede marino"
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "Mare, porto"
+
+msgid "Sealed!"
+msgstr "Sigillata!"
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"

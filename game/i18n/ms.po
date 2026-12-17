@@ -81,6 +81,10 @@ msgstr "Beg galas yang lebih baik ada lebih banyak tab, semuanya sama saiz: lebi
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "Pinjaman besar Forway dan pinjaman along di setiap wilayah, dengan dompet kosong."
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr "Ombak besar menghempas bot dan papan lama merekah. Air laut menggelegak masuk melalui rekahan."
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "Anjing laut bermata besar yang menyelinap keluar dari kulitnya. Kejar ia merentas alun, kemudian pegang dengan dua jari."
@@ -753,6 +757,15 @@ msgstr "Ikan lumpur yang berjalan. Lompatkan ia merentas arus hingga ke tebing."
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr "Kuda air bersurai melekit. Leraikan tali dari surainya sebelum ia menyeret umpan ke bawah."
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr "Ombak merekahkan badan bot. Surih setiap rekahan dari titik putihnya hingga hujung untuk menampalnya sebelum air naik. Rekahan terbuka merebak dan bercabang."
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr "Ombak merekahkan badan bot"
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "Gelombang arus masuk. Tekan di mana-mana untuk berenang naik, lepas untuk tenggelam: kekalkan ikan dalam gelombang."
@@ -1185,6 +1198,10 @@ msgstr "Beg’pe’nuh’i’kan’"
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "Bahyum"
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
+msgstr "Timba air dan bayar pembaikan di pelabuhan"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -6510,6 +6527,15 @@ msgstr "Tampal simpanan"
 msgid "Pat it"
 msgstr "Usap ia"
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr "Tampal!"
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr "Tampal Bot"
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "Khemah bertampal"
@@ -7635,6 +7661,9 @@ msgstr "Kaki Laut"
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "Laut, pelabuhan"
+
+msgid "Sealed!"
+msgstr "Tertutup!"
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
