@@ -398,6 +398,10 @@ msgstr "错过一次咬钩，电池掉 %d%%。"
 msgid "A mix of every kingdom's clothes."
 msgstr "混搭了各王国的服装。"
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr "骨头、铁、纳里粉和格林布雷德果芯混成的东西。不如大多数木头有韧性，但耐用得多：可用于建筑、家具、盔甲和武器。"
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "出门一个月"
@@ -1371,6 +1375,15 @@ msgstr "博伊林拉门旅店"
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
 msgstr "博恩米尔旅店"
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr "骨木"
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
+msgstr "骨头、铁、纳里粉和一个格林布雷德果芯，混成比大多数木头更耐用的木料。做来卖的。"
 
 msgid "Bonk!"
 msgstr "咚！"
@@ -4886,6 +4899,10 @@ msgstr "库穆尔索"
 msgid "Kumurso Glow"
 msgstr "库穆尔索微光"
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr "系紧小袋"
+
 #. data/places.json: SweetLake.water
 msgid "Lake"
 msgstr "湖"
@@ -5457,6 +5474,10 @@ msgstr "没网住"
 #, c-format
 msgid "Missing: %s."
 msgstr "缺少：%s。"
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
+msgstr "搅拌骨木"
 
 msgid "Mixed ages"
 msgstr "老少混杂"
@@ -8223,6 +8244,10 @@ msgstr "还在后面。鱼感越强，西诺伊能感觉到越远的天气。"
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr "仍欠：%s。不再计息，但福威从每笔买卖中拿走 %d%%。"
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr "搅拌混料：手指顺着箭头绕碗滑动。卡住时碗沿会变红：放轻。松开了就快搅！"
+
 msgid "stone buyers here"
 msgstr "这里有收石商"
 
@@ -9346,9 +9371,22 @@ msgstr "顶级鱼竿"
 msgid "Topiela"
 msgstr "托皮耶拉"
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr "托皮耶拉小袋"
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
 msgstr "托皮耶拉皮"
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr "托皮耶拉皮鞣制后用编绳系成的防水小袋。做来卖的。"
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
+msgstr "托皮耶拉皮，鞣制后用编绳系成的防水小袋。能让小东西保持干燥。"
 
 msgid "Toss it"
 msgstr "扔掉"
@@ -9369,6 +9407,10 @@ msgstr "从绿点开始沿着绳结描到底，别滑出去。"
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "从绿点开始沿着绳结描到尽头，别滑出去。它会旋转扭动：稳着来。"
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
+msgstr "从绿点开始沿着系绳描到底，别滑出去。"
 
 msgid "Track a quest"
 msgstr "追踪任务"

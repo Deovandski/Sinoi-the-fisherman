@@ -398,6 +398,10 @@ msgstr "アタリを逃すと、バッテリーが %d%% 減る。"
 msgid "A mix of every kingdom's clothes."
 msgstr "どの王国の服もまぜたもの。"
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr "骨、鉄、挽いたナリ、グリーンブレッドの芯を混ぜたもの。たいていの木よりしなやかさはないが、ずっと長持ちする。建物、家具、鎧、武器に。"
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "一か月の旅"
@@ -1371,6 +1375,15 @@ msgstr "ボイリング・ラーメン・イン"
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
 msgstr "ボーン・ミール・イン"
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr "骨木"
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
+msgstr "骨、鉄、挽いたナリ、グリーンブレッドの芯を混ぜた、たいていの木より長持ちする材木。売るために作る。"
 
 msgid "Bonk!"
 msgstr "ゴツン！"
@@ -4886,6 +4899,10 @@ msgstr "クムルソ"
 msgid "Kumurso Glow"
 msgstr "クムルソの光"
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr "袋を編む"
+
 #. data/places.json: SweetLake.water
 msgid "Lake"
 msgstr "湖"
@@ -5457,6 +5474,10 @@ msgstr "網を外した"
 #, c-format
 msgid "Missing: %s."
 msgstr "足りない：%s。"
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
+msgstr "骨木を混ぜる"
 
 msgid "Mixed ages"
 msgstr "年齢まちまち"
@@ -8223,6 +8244,10 @@ msgstr "まだ先のこと。魚の勘が強いほど、シノイはもっと先
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr "残りの借金：%s。利息はもうないが、フォーウェイが売り上げの %d%% を取る。"
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr "混ぜよう：矢印の向きにボウルのまわりを指でなぞる。引っかかると縁が赤くなる：力を抜こう。ゆるんだら一気に混ぜよう！"
+
 msgid "stone buyers here"
 msgstr "ここに石買いがいる"
 
@@ -9346,9 +9371,22 @@ msgstr "最高の竿"
 msgid "Topiela"
 msgstr "トピエラ"
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr "トピエラの袋"
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
 msgstr "トピエラの皮"
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr "トピエラの皮をなめして編み縄で綴じた、水を通さない袋。売るために作る。"
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
+msgstr "トピエラの皮をなめして編み縄で綴じた、水を通さない袋。小物を濡らさない。"
 
 msgid "Toss it"
 msgstr "捨てる"
@@ -9369,6 +9407,10 @@ msgstr "緑の点から最後まで、外れずに結び目をなぞろう。"
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "緑の点から終わりまで、はみ出さずに結び目をなぞろう。回ったりくねったりするので、落ち着いて。"
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
+msgstr "緑の点から最後まで、外れずに綴じ紐をなぞろう。"
 
 msgid "Track a quest"
 msgstr "クエストを追跡"

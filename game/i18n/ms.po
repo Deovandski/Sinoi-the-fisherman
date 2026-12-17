@@ -398,6 +398,10 @@ msgstr "Gigitan yang terlepas menghabiskan %d%% baterinya."
 msgid "A mix of every kingdom's clothes."
 msgstr "Campuran pakaian semua kerajaan."
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr "Campuran tulang, besi, Nari yang dikisar dan teras Greenbread. Kurang lentur daripada kebanyakan kayu, tetapi tahan lebih lama: untuk binaan, perabot, perisai dan senjata."
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "Sebulan di luar"
@@ -1371,6 +1375,15 @@ msgstr "Boiling Ramen Inn"
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
 msgstr "Bone Meal Inn"
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr "Kayu Tulang"
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
+msgstr "Tulang, besi, Nari yang dikisar dan teras Greenbread, dicampur menjadi kayu yang lebih tahan daripada kebanyakan. Dibuat untuk dijual."
 
 msgid "Bonk!"
 msgstr "Bonk!"
@@ -4886,6 +4899,10 @@ msgstr "Kumurso"
 msgid "Kumurso Glow"
 msgstr "Cahaya Kumurso"
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr "Ikat Uncang"
+
 #. data/places.json: SweetLake.water
 msgid "Lake"
 msgstr "Tasik"
@@ -5457,6 +5474,10 @@ msgstr "Jaring terlepas"
 #, c-format
 msgid "Missing: %s."
 msgstr "Kurang: %s."
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
+msgstr "Campur Kayu Tulang"
 
 msgid "Mixed ages"
 msgstr "Umur bercampur"
@@ -8223,6 +8244,10 @@ msgstr "Masih jauh. Lebih banyak deria ikan buat Sinoi rasa cuaca lebih jauh."
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr "Masih berhutang: %s. Tiada faedah lagi, tetapi Forway mengambil %d%% daripada setiap jualan."
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr "Kacau campuran: luncurkan jari mengelilingi mangkuk ikut arah anak panah. Bila tersekat, bibirnya jadi merah: perlahankan. Bila ia lepas, kacau laju!"
+
 msgid "stone buyers here"
 msgstr "ada pembeli batu di sini"
 
@@ -9346,9 +9371,22 @@ msgstr "Joran Teratas"
 msgid "Topiela"
 msgstr "Topiela"
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr "Uncang Topiela"
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
 msgstr "Kulit Topiela"
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr "Kulit Topiela disamak dan diikat dengan tali tocang menjadi uncang kalis air. Dibuat untuk dijual."
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
+msgstr "Kulit Topiela, disamak dan diikat dengan tali tocang menjadi uncang kalis air. Ia memastikan barang kecil kekal kering."
 
 msgid "Toss it"
 msgstr "Buang"
@@ -9369,6 +9407,10 @@ msgstr "Ikut simpulan dari titik hijau hingga ke hujung tanpa tergelincir."
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "Ikut simpulan dari titik hijau ke hujung tanpa tergelincir. Ia berpusing dan berliuk: perlahan-lahan."
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
+msgstr "Ikut ikatan dari titik hijau hingga ke hujung tanpa tergelincir."
 
 msgid "Track a quest"
 msgstr "Jejaki misi"

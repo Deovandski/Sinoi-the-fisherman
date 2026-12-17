@@ -431,6 +431,10 @@ msgstr ""
 msgid "A mix of every kingdom's clothes."
 msgstr ""
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr ""
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr ""
@@ -1553,6 +1557,15 @@ msgstr ""
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
+msgstr ""
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr ""
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
 msgstr ""
 
 #: scripts/fight/modes/crab_thieves.gd
@@ -5674,6 +5687,10 @@ msgstr ""
 msgid "Kumurso Glow"
 msgstr ""
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr ""
+
 #. data/places.json: SweetLake.water
 #: scripts/map/travel.gd
 msgid "Lake"
@@ -6343,6 +6360,10 @@ msgstr ""
 #: scripts/ui/craft_panel.gd
 #, c-format
 msgid "Missing: %s."
+msgstr ""
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
 msgstr ""
 
 #: scripts/skills.gd
@@ -9625,6 +9646,10 @@ msgstr ""
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr ""
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr ""
+
 #: scripts/market_screen.gd
 msgid "stone buyers here"
 msgstr ""
@@ -10935,8 +10960,21 @@ msgstr ""
 msgid "Topiela"
 msgstr ""
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr ""
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
+msgstr ""
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr ""
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -10964,6 +11002,10 @@ msgstr ""
 
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
+msgstr ""
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
 msgstr ""
 
 #: scripts/ui/quests_list.gd

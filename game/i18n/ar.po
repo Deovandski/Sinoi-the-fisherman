@@ -398,6 +398,10 @@ msgstr "العضّة الفائتة تستهلك %d%% من بطاريته."
 msgid "A mix of every kingdom's clothes."
 msgstr "خليط من ملابس كل الممالك."
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr "خليط من العظم والحديد وناري المطحون ولبّ غرينبريد. أقل مرونة من معظم الخشب، لكنه يدوم أطول بكثير: للبناء والأثاث والدروع والأسلحة."
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "شهر في الخارج"
@@ -1396,6 +1400,15 @@ msgstr "نُزُل بويلينغ رامن"
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
 msgstr "نُزُل بون ميل"
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr "خشب العظم"
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
+msgstr "عظم وحديد وناري مطحون ولبّ غرينبريد، تُخلط في خشب يدوم أطول من معظمه. صُنع للبيع."
 
 msgid "Bonk!"
 msgstr "بونك!"
@@ -5101,6 +5114,10 @@ msgstr "كومورسو"
 msgid "Kumurso Glow"
 msgstr "وهج كومورسو"
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr "ربط الكيس"
+
 #. data/places.json: SweetLake.water
 msgid "Lake"
 msgstr "بحيرة"
@@ -5677,6 +5694,10 @@ msgstr "أفلتت الشبكة"
 #, c-format
 msgid "Missing: %s."
 msgstr "ينقص: %s."
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
+msgstr "خلط خشب العظم"
 
 msgid "Mixed ages"
 msgstr "أعمار مختلطة"
@@ -8498,6 +8519,10 @@ msgstr "ما زال بعيدًا. كلما قويت حاسة الصيد أحسّ
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr "المتبقي: %s. لا مزيد من الفائدة، لكن فورواي تأخذ %d%% من كل بيعة."
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr "حرّك الخليط: مرّر إصبعك حول الوعاء باتجاه الأسهم. حين يعلق تحمرّ الحافة: خفّف. وحين يلين، حرّك بسرعة!"
+
 msgid "stone buyers here"
 msgstr "هنا مشترو أحجار"
 
@@ -9626,9 +9651,22 @@ msgstr "أفضل صنارة"
 msgid "Topiela"
 msgstr "توبييلا"
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr "كيس توبييلا"
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
 msgstr "جلد توبييلا"
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr "جلد توبييلا مدبوغ ومربوط بحبل مجدول في كيس لا ينفذ منه الماء. صُنع للبيع."
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
+msgstr "جلد توبييلا، مدبوغ ومربوط بحبل مجدول في كيس لا ينفذ منه الماء. يحفظ الأشياء الصغيرة جافة."
 
 msgid "Toss it"
 msgstr "ارمه"
@@ -9649,6 +9687,10 @@ msgstr "تتبّع العقدة من النقطة الخضراء حتى النه
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "تتبّع العقدة من النقطة الخضراء حتى النهاية دون أن تنزلق. إنها تدور وتتلوّى: على مهلك."
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
+msgstr "تتبّع الرباط من النقطة الخضراء حتى النهاية دون أن تنزلق."
 
 msgid "Track a quest"
 msgstr "تتبّع مهمة"

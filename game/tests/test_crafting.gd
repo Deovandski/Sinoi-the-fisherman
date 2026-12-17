@@ -39,8 +39,8 @@ func _init() -> void:
 
 func _test_data() -> void:
 	var recipes := Crafting.recipes()
-	_check(recipes.size() == 21, "21 recipes: the four Deo approved, five fishing gear (#750), five goods (#757) and seven road recipes (#753) (%d)" % recipes.size())
-	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring", "cut_bait_sabala", "luchuka_tooth_hook", "nutaranha_line", "hotasol_lantern", "fost_lamp", "black_ink", "karkoi_scale_buttons", "rusiara_whistle", "botoruka_love_charm", "bagarisa_fur_toothbrush"]:
+	_check(recipes.size() == 23, "23 recipes: the four Deo approved, five fishing gear (#750), five goods (#757), seven road recipes (#753), the Topiela Pouch and Bone Wood (#759) (%d)" % recipes.size())
+	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring", "cut_bait_sabala", "luchuka_tooth_hook", "nutaranha_line", "hotasol_lantern", "fost_lamp", "black_ink", "karkoi_scale_buttons", "rusiara_whistle", "botoruka_love_charm", "bagarisa_fur_toothbrush", "topiela_pouch", "bone_wood"]:
 		_check(not Crafting.recipe(id).is_empty(), "%s is a recipe" % id)
 	_check(Crafting.recipe("rakuja_gel").is_empty(), "Rakuja Gel is a nari gel: a Nari Gel shop makes it, not Sinoi (#755)")
 	for r in recipes:

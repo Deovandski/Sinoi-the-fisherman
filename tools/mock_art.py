@@ -2398,6 +2398,21 @@ def junk_icon(name):
         disc(img, 8, 9, 5, "wood_dk")
         disc(img, 7, 8, 2.5, "plum_dk")
         put(img, 10, 11, "green_dk")
+    elif name == "topiela_pouch":              # crafted (issue #759): a laced green-brown pouch
+        poly(img, [(4, 5), (12, 5), (13, 14), (3, 14)], "green_dk")
+        line(img, 4, 5, 12, 5, "pine")
+        for x in (5, 8, 11):
+            put(img, x, 4, "tan")               # the lacing
+        line(img, 5, 3, 11, 3, "tan")
+        put(img, 6, 9, "teal_dk")
+        put(img, 10, 11, "teal_dk")
+    elif name == "bone_wood":                  # crafted: a pale grained plank
+        rect(img, 2, 6, 14, 11, "sand")
+        for y in (7, 9):
+            line(img, 3, y, 13, y, "grey_lt")
+        put(img, 6, 8, "grey")
+        put(img, 11, 10, "grey")
+        rect(img, 2, 6, 3, 11, "tan")
     elif name == "rakuja_gel":             # crafted (issue #508): a jar of green gel
         rect(img, 4, 5, 12, 14, "grey_lt")
         rect(img, 5, 7, 11, 13, "green")

@@ -398,6 +398,10 @@ msgstr "Une touche manquée vide %d %% de sa batterie."
 msgid "A mix of every kingdom's clothes."
 msgstr "Un mélange des habits de tous les royaumes."
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr "Un mélange d'os, de fer, de Nari moulu et de cœur de Greenbread. Moins souple que la plupart des bois, mais il dure bien plus longtemps : pour la construction, les meubles, les armures et les armes."
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "Un mois dehors"
@@ -1376,6 +1380,15 @@ msgstr "Boiling Ramen Inn"
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
 msgstr "Bone Meal Inn"
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr "Bois d'Os"
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
+msgstr "De l'os, du fer, du Nari moulu et un cœur de Greenbread, mélangés en un bois qui dure plus que la plupart. Fait pour être vendu."
 
 msgid "Bonk!"
 msgstr "Bonk !"
@@ -4929,6 +4942,10 @@ msgstr "Kumurso"
 msgid "Kumurso Glow"
 msgstr "Lueur de Kumurso"
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr "Lacer la Bourse"
+
 #. data/places.json: SweetLake.water
 msgid "Lake"
 msgstr "Lac"
@@ -5501,6 +5518,10 @@ msgstr "Épuisette ratée"
 #, c-format
 msgid "Missing: %s."
 msgstr "Il manque : %s."
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
+msgstr "Mélanger le Bois d'Os"
 
 msgid "Mixed ages"
 msgstr "Âges mêlés"
@@ -8278,6 +8299,10 @@ msgstr "C'est encore loin. Plus de flair laisse Sinoi sentir la météo plus loi
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr "Encore dû : %s. Plus d’intérêts, mais Forway prend %d%% de chaque vente."
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr "Remue le mélange : fais glisser ton doigt autour du bol dans le sens des flèches. Quand ça colle, le bord devient rouge : relâche. Quand ça cède, remue vite !"
+
 msgid "stone buyers here"
 msgstr "acheteurs de pierres ici"
 
@@ -9402,9 +9427,22 @@ msgstr "Canne d'exception"
 msgid "Topiela"
 msgstr "Topiela"
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr "Bourse en Topiela"
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
 msgstr "Peau de Topiela"
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr "De la peau de Topiela tannée et lacée de corde tressée en une bourse étanche. Faite pour être vendue."
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
+msgstr "De la peau de Topiela, tannée et lacée de corde tressée en une bourse étanche. Elle garde les petites choses au sec."
 
 msgid "Toss it"
 msgstr "Jeter"
@@ -9425,6 +9463,10 @@ msgstr "Suis le nœud du point vert jusqu'au bout sans déraper."
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "Suis le nœud du point vert jusqu'au bout sans déraper. Il tourne et ondule : reste calme."
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
+msgstr "Suis le laçage du point vert jusqu'au bout sans déraper."
 
 msgid "Track a quest"
 msgstr "Suivre une quête"

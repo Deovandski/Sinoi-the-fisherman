@@ -398,6 +398,10 @@ msgstr "입질을 놓치면 배터리가 %d%% 줄어요."
 msgid "A mix of every kingdom's clothes."
 msgstr "모든 왕국의 옷을 섞어 입었다."
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr "뼈, 쇠, 간 나리, 그린브레드 심을 섞은 것. 대부분의 나무보다 덜 휘지만 훨씬 오래간다. 건축, 가구, 갑옷, 무기에 쓴다."
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "한 달째 여정"
@@ -1371,6 +1375,15 @@ msgstr "보일링 라멘 인"
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
 msgstr "본 밀 인"
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr "뼈나무"
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
+msgstr "뼈, 쇠, 간 나리, 그린브레드 심 하나를 섞어 만든, 대부분보다 오래가는 나무. 팔려고 만든다."
 
 msgid "Bonk!"
 msgstr "쿵!"
@@ -4886,6 +4899,10 @@ msgstr "쿠무르소"
 msgid "Kumurso Glow"
 msgstr "쿠무르소의 빛"
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr "주머니 엮기"
+
 #. data/places.json: SweetLake.water
 msgid "Lake"
 msgstr "호수"
@@ -5457,6 +5474,10 @@ msgstr "그물을 놓쳤어요"
 #, c-format
 msgid "Missing: %s."
 msgstr "부족해요: %s."
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
+msgstr "뼈나무 섞기"
 
 msgid "Mixed ages"
 msgstr "나이가 섞임"
@@ -8223,6 +8244,10 @@ msgstr "아직 먼 이야기예요. 물고기 감각이 클수록 시노이는 �
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr "남은 빚: %s. 이자는 더 없지만, 포웨이가 판매액마다 %d%%를 가져가요."
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr "섞어: 화살표 방향으로 그릇 둘레를 손가락으로 돌려. 걸리면 가장자리가 빨개진다: 힘을 빼. 풀리면 빨리 섞어!"
+
 msgid "stone buyers here"
 msgstr "여기 돌 장수가 있어요"
 
@@ -9346,9 +9371,22 @@ msgstr "최고의 낚싯대"
 msgid "Topiela"
 msgstr "토피엘라"
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr "토피엘라 주머니"
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
 msgstr "토피엘라 가죽"
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr "토피엘라 가죽을 무두질해 땋은 밧줄로 엮은 방수 주머니. 팔려고 만든다."
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
+msgstr "토피엘라 가죽을 무두질해 땋은 밧줄로 엮은 방수 주머니. 작은 물건을 젖지 않게 해 준다."
 
 msgid "Toss it"
 msgstr "버리기"
@@ -9369,6 +9407,10 @@ msgstr "초록 점에서 끝까지 매듭을 따라가. 벗어나지 말고."
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "초록 점부터 끝까지 벗어나지 않고 매듭을 따라 그려요. 돌고 꼬불거려요: 차분하게."
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
+msgstr "초록 점에서 끝까지 끈을 따라가. 벗어나지 말고."
 
 msgid "Track a quest"
 msgstr "퀘스트 추적"

@@ -398,6 +398,10 @@ msgstr "พลาดปลากินเบ็ดหนึ่งครั้ง
 msgid "A mix of every kingdom's clothes."
 msgstr "ผสมเสื้อผ้าของทุกอาณาจักร"
 
+#. data/junk.json: junk_bone_wood.lore (a line about it)
+msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
+msgstr "ส่วนผสมของกระดูก เหล็ก นาริบด และแกนกรีนเบรด งอได้น้อยกว่าไม้ส่วนใหญ่ แต่ทนกว่ามาก ใช้สร้างบ้าน ทำเฟอร์นิเจอร์ ชุดเกราะ และอาวุธ"
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "ออกเดินทางหนึ่งเดือน"
@@ -1371,6 +1375,15 @@ msgstr "โรงเตี๊ยมบอยลิงราเมน"
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
 msgstr "โรงเตี๊ยมโบนมีล"
+
+#. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
+#. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
+msgid "Bone Wood"
+msgstr "ไม้กระดูก"
+
+#. data/crafting.json: bone_wood.what (what it does)
+msgid "Bone, iron, ground Nari and a Greenbread core, mixed into a wood that lasts longer than most. Made to sell."
+msgstr "กระดูก เหล็ก นาริบด และแกนกรีนเบรด ผสมเป็นไม้ที่ทนกว่าไม้ส่วนใหญ่ ทำไว้ขาย"
 
 msgid "Bonk!"
 msgstr "ป๊อก!"
@@ -4886,6 +4899,10 @@ msgstr "คุมูร์โซ"
 msgid "Kumurso Glow"
 msgstr "แสงคุมูร์โซ"
 
+#. data/crafting.json: lace_the_pouch.name (a craft game: how Sinoi makes something)
+msgid "Lace the Pouch"
+msgstr "ร้อยถุง"
+
 #. data/places.json: SweetLake.water
 msgid "Lake"
 msgstr "ทะเลสาบ"
@@ -5457,6 +5474,10 @@ msgstr "สวิงพลาด"
 #, c-format
 msgid "Missing: %s."
 msgstr "ขาด: %s"
+
+#. data/crafting.json: mix_the_bone_wood.name (a craft game: how Sinoi makes something)
+msgid "Mix the Bone Wood"
+msgstr "ผสมไม้กระดูก"
 
 msgid "Mixed ages"
 msgstr "อายุปนกัน"
@@ -8223,6 +8244,10 @@ msgstr "ยังอยู่ข้างหน้า สัมผัสปล�
 msgid "Still owed: %s. No more interest, but Forway takes %d%% of every sale."
 msgstr "ยังค้าง: %s ไม่มีดอกเบี้ยอีกแล้ว แต่ฟอร์เวย์จะหัก %d%% จากทุกการขาย"
 
+#. data/crafting.json: mix_the_bone_wood.hint (how to play it)
+msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
+msgstr "คนส่วนผสม: ลากนิ้ววนรอบชามตามลูกศร ถ้าติด ขอบจะเป็นสีแดง: ผ่อนมือ พอคล่องแล้ว คนเร็ว ๆ!"
+
 msgid "stone buyers here"
 msgstr "ที่นี่มีคนรับซื้อหิน"
 
@@ -9346,9 +9371,22 @@ msgstr "คันเบ็ดชั้นสุด"
 msgid "Topiela"
 msgstr "โทเปียลา"
 
+#. data/junk.json: junk_topiela_pouch.name (junk or treasure from the World Lore)
+#. data/crafting.json: topiela_pouch.name (a recipe: something Sinoi makes out of junk)
+msgid "Topiela Pouch"
+msgstr "ถุงโทเปียลา"
+
 #. data/junk.json: junk_topiela_skin.name (junk or treasure from the World Lore)
 msgid "Topiela Skin"
 msgstr "หนังโทเปียลา"
+
+#. data/crafting.json: topiela_pouch.what (what it does)
+msgid "Topiela skin tanned and laced with braided rope into a waterproof pouch. Made to sell."
+msgstr "หนังโทเปียลาฟอกแล้วร้อยด้วยเชือกถักเป็นถุงกันน้ำ ทำไว้ขาย"
+
+#. data/junk.json: junk_topiela_pouch.lore (a line about it)
+msgid "Topiela skin, tanned and laced with braided rope into a waterproof pouch. It keeps small things dry."
+msgstr "หนังโทเปียลา ฟอกแล้วร้อยด้วยเชือกถักเป็นถุงกันน้ำ ช่วยให้ของเล็ก ๆ แห้ง"
 
 msgid "Toss it"
 msgstr "ทิ้ง"
@@ -9369,6 +9407,10 @@ msgstr "ลากตามปมจากจุดสีเขียวไปจ
 #. data/fight_modes.json: knot_tying.hint
 msgid "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady."
 msgstr "ลากตามปมจากจุดสีเขียวไปจนสุดโดยไม่หลุด มันหมุนและบิดไปมา: ค่อย ๆ ทำ"
+
+#. data/crafting.json: lace_the_pouch.hint (how to play it)
+msgid "Trace the lacing from the green dot to the end without slipping off."
+msgstr "ลากตามเชือกร้อยจากจุดสีเขียวไปจนสุดโดยไม่ให้หลุด"
 
 msgid "Track a quest"
 msgstr "ติดตามภารกิจ"
