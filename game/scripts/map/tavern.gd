@@ -1,15 +1,21 @@
 class_name Tavern
 extends RefCounted
-## Tavern games (issue #744): the World Lore's games "usually done in
-## taverns" (Sports, Games and Passtime.md), played in the tavern of any
-## place with an inn Sinoi can pay for (the inn screen's Tavern card opens
-## TavernScreen). Each is a land game, played once a night, won or lost; won,
-## it pays its prize in pearls. land_games.json "tavern" lists them.
+## Tavern games (issues #744, #743, #742): the World Lore's games "usually
+## done in taverns" (Sports, Games and Passtime.md), played in the tavern of
+## any place with an inn Sinoi can pay for (the inn screen's Tavern card
+## opens TavernScreen). Each is a land game, played once a night, won or
+## lost. land_games.json "tavern" lists them: a game has a `prize` (pearls
+## for a win), or a `stake` (put up to play; a win pays it back twice), may
+## be kept to some towns (`places`), and may play on one of its engine's
+## tables (`tables`: the engine whose "tables" to pick from; the night's
+## table is the same roll for everyone, #636).
 ##
-##   Tavern.here(save)                       # a tavern where he is
-##   Tavern.games()                          # [{game, prize}]
-##   Tavern.played(save, "wood_hammering")   # already tonight
-##   Tavern.record(save, "wood_hammering", won)
+##   Tavern.here(save)                         # a tavern where he is
+##   Tavern.games_here(save)                   # the games in this tavern
+##   Tavern.can_play(save, "stealball_game")   # not played tonight, and the stake in his purse
+##   Tavern.start(save, "stealball_game")      # marks it played, takes the stake
+##   Tavern.finish(save, "stealball_game", won)  # pays a win; returns what it paid
+##   Tavern.overrides(save, "flat_steel_game") # tonight's table
 
 const KEY := "tavern"
 
@@ -18,16 +24,30 @@ static func games() -> Array:
 	return LandGames.data().get(KEY, {}).get("games", [])
 
 
-static func prize(game: String) -> int:
+static func _entry(game: String) -> Dictionary:
 	for g in games():
 		if str(g.game) == game:
-			return int(g.get("prize", 0))
-	return 0
+			return g
+	return {}
+
+
+static func prize(game: String) -> int:
+	return int(_entry(game).get("prize", 0))
+
+
+static func stake(game: String) -> int:
+	return int(_entry(game).get("stake", 0))
 
 
 ## A tavern wherever there's an inn to pay for.
 static func here(save: Dictionary) -> bool:
 	return not Inn.tiers_at(str(save.get("location", ""))).is_empty()
+
+
+## The games this town's tavern has (a game with `places` only there).
+static func games_here(save: Dictionary) -> Array:
+	var place := str(save.get("location", ""))
+	return games().filter(func(g): return not g.has("places") or (g.places as Array).has(place))
 
 
 static func _today(save: Dictionary) -> int:
@@ -44,14 +64,37 @@ static func played(save: Dictionary, game: String) -> bool:
 	return _tonight(save).has(game)
 
 
-## Marks `game` played tonight; won, pays its prize. Returns the pearls won.
-static func record(save: Dictionary, game: String, won: bool) -> int:
+static func can_play(save: Dictionary, game: String) -> bool:
+	return not played(save, game) and int(save.get("pearls", 0)) >= stake(game)
+
+
+## The game starts: played tonight from now, and the stake put up.
+static func start(save: Dictionary, game: String) -> void:
 	var done := _tonight(save).duplicate()
 	if not done.has(game):
 		done.append(game)
 	save.play[KEY] = {"day": _today(save), "played": done}
+	save["pearls"] = int(save.get("pearls", 0)) - stake(game)
+
+
+## The game is over: a win pays the prize, or the stake back twice.
+static func finish(save: Dictionary, game: String, won: bool) -> int:
 	if not won:
 		return 0
-	var paid := prize(game)
+	var paid := prize(game) + stake(game) * 2
 	save["pearls"] = int(save.get("pearls", 0)) + paid
 	return paid
+
+
+## Tonight's table for a game played on tables, the same roll for everyone
+## that night in that town.
+static func overrides(save: Dictionary, game: String) -> Dictionary:
+	var engine := str(_entry(game).get("tables", ""))
+	if engine == "":
+		return {}
+	var tables: Array = FightCatalog.entry(engine).get("tuning", {}).get("tables", [])
+	if tables.is_empty():
+		return {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("tavern-table|%s|%d|%s" % [game, _today(save), str(save.get("location", ""))])
+	return {"table": rng.randi() % tables.size()}

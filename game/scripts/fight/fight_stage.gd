@@ -1280,8 +1280,10 @@ func _draw_clock(bar: Rect2) -> void:
 		draw_rect(Rect2(line.end.x - w, line.position.y, w, line.size.y), color)
 	else:
 		draw_rect(Rect2(line.position, Vector2(w, line.size.y)), color)
-	# The seconds, at the meter's end edge on the cue's row ("0:23").
-	var label := "0:%02d" % ceili(time_left)
+	# The seconds, at the meter's end edge on the cue's row ("0:23"; a long
+	# land game's minutes too, "2:30", #742).
+	var secs := ceili(time_left)
+	var label := "%d:%02d" % [secs / 60, secs % 60]
 	var font := ThemeDB.fallback_font
 	var tw := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
 	var x := bar.position.x if is_layout_rtl() else bar.end.x - tw

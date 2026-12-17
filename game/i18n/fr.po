@@ -2695,6 +2695,11 @@ msgstr "Glisse ici un poisson ou du matériel pour en savoir plus. Le matériel 
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr "Fais glisser depuis sa main dans le sens du lancer, plus loin pour plus fort, puis lâche. Mets des os dans les sacs qui se balancent. Chaque raté, c'est une gorgée, et les gorgées font tanguer la visée."
 
+#. data/fight_modes.json: stealball.hint
+#. data/land_games.json: stealball_game.hint (how to play it)
+msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
+msgstr "Fais glisser depuis ta Pearl dans le sens de la pichenette, plus loin pour plus fort, puis lâche. Sors du carré les boules du milieu : chaque boule dehors est à toi. Tu joues à tour de rôle avec ton rival."
+
 msgid "Drag it into the backpack"
 msgstr "Glisse-le dans le sac"
 
@@ -3316,6 +3321,11 @@ msgstr "Cinq onglets, le maximum qu’un pêcheur puisse porter."
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
 msgstr "Auberge Prix Fixe"
+
+#. data/fight_modes.json: flat_steel.name
+#. data/land_games.json: flat_steel_game.name (a land game: Sinoi off the line)
+msgid "Flat Steel"
+msgstr "Flat Steel"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -4412,6 +4422,9 @@ msgstr "Il ne doit rien à celui-ci."
 
 msgid "He wakes the next morning, still worn out."
 msgstr "Il se réveille le lendemain matin, encore épuisé."
+
+msgid "He won the pot!"
+msgstr "Il a raflé la mise !"
 
 msgid "He won the prize!"
 msgstr "Il a gagné le prix !"
@@ -6055,6 +6068,9 @@ msgstr "Pas encore pêché."
 
 msgid "Not enough balls."
 msgstr "Pas assez de boules."
+
+msgid "Not enough in his purse for the stake."
+msgstr "Pas assez dans sa bourse pour la mise."
 
 msgid "Not enough money for it yet"
 msgstr "Pas encore assez d'argent"
@@ -8393,6 +8409,10 @@ msgstr "Écurie"
 msgid "Stained glass map"
 msgstr "Carte en vitrail"
 
+#, c-format
+msgid "Stake: %s. Win it back twice."
+msgstr "Mise : %s. Tu la récupères deux fois."
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "Le fixer aussi"
@@ -8428,6 +8448,16 @@ msgstr "Régulier"
 
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Des mains sûres jusqu'à la fin de la journée, mais il était trop fort : une barre d'énergie perdue."
+
+#. data/fight_modes.json: stealball.name
+#. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
+msgid "Stealball"
+msgstr "Stealball"
+
+#. data/fight_modes.json: flat_steel.hint
+#. data/land_games.json: flat_steel_game.hint (how to play it)
+msgid "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go."
+msgstr "Stealball sur la table du Flat Steel : ses zones ralentissent, accélèrent, font rebondir, divisent ou engloutissent une boule, et une boule engloutie revient à la table. Fais glisser depuis ta Pearl dans le sens de la pichenette, puis lâche."
 
 msgid "Steam Deck"
 msgstr "Steam Deck"
@@ -8486,6 +8516,9 @@ msgstr "Encore dû : %s. Plus d’intérêts, mais Forway prend %d%% de chaque v
 #. data/crafting.json: mix_the_bone_wood.hint (how to play it)
 msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
 msgstr "Remue le mélange : fais glisser ton doigt autour du bol dans le sens des flèches. Quand ça colle, le bord devient rouge : relâche. Quand ça cède, remue vite !"
+
+msgid "Stolen!"
+msgstr "Volée !"
 
 msgid "stone buyers here"
 msgstr "acheteurs de pierres ici"
@@ -9285,6 +9318,9 @@ msgstr "Auberge du Formulaire Tamponné"
 msgid "The Sunken Egua Hotel"
 msgstr "Hôtel de l'Egua Engloutie"
 
+msgid "The table takes it"
+msgstr "La table la prend"
+
 msgid "The taking at night, then game over"
 msgstr "L’enlèvement de nuit, puis partie terminée"
 
@@ -9410,8 +9446,14 @@ msgstr "La carte du monde sur un parchemin roussi, brûlé sur les bords."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "Le pire du Lac Tiède, la nuit. Ses décharges arrivent plus vite, et il ne se fatigue jamais."
 
+msgid "Their shot..."
+msgstr "Son tir..."
+
 msgid "Their turn..."
 msgstr "À eux..."
+
+msgid "Theirs!"
+msgstr "À eux !"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Il n'y a pas de marché ici. Un Cruro échange des poissons contre d'autres poissons ou des trésors, quelques offres par jour."
@@ -10499,6 +10541,9 @@ msgstr "Votre sauvegarde est de retour."
 
 msgid "Your rod"
 msgstr "Ta canne"
+
+msgid "Your shot!"
+msgstr "À toi de tirer !"
 
 msgid "Your swing!"
 msgstr "À toi de frapper !"

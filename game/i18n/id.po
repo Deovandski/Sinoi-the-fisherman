@@ -2662,6 +2662,11 @@ msgstr "Seret ikan atau perlengkapan ke sini untuk tahu tentangnya. Perlengkapan
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr "Geser dari tangannya ke arah lemparan, makin jauh makin kuat, lalu lepaskan. Masukkan tulang ke karung yang berayun. Tiap meleset berarti seteguk, dan tegukan membuat bidikan goyah."
 
+#. data/fight_modes.json: stealball.hint
+#. data/land_games.json: stealball_game.hint (how to play it)
+msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
+msgstr "Geser dari Pearl-mu ke arah sentilan, makin jauh makin kuat, lalu lepaskan. Keluarkan bola di tengah dari kotak: tiap bola yang keluar jadi milikmu. Bergantian dengan lawanmu."
+
 msgid "Drag it into the backpack"
 msgstr "Seret ke ransel"
 
@@ -3281,6 +3286,11 @@ msgstr "Lima tab, paling banyak yang bisa dibawa seorang nelayan."
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
 msgstr "Hostel Harga Pas"
+
+#. data/fight_modes.json: flat_steel.name
+#. data/land_games.json: flat_steel_game.name (a land game: Sinoi off the line)
+msgid "Flat Steel"
+msgstr "Flat Steel"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -4370,6 +4380,9 @@ msgstr "Ia tidak berutang apa pun pada yang ini."
 
 msgid "He wakes the next morning, still worn out."
 msgstr "Dia bangun keesokan paginya, masih lelah."
+
+msgid "He won the pot!"
+msgstr "Dia memenangkan taruhan!"
 
 msgid "He won the prize!"
 msgstr "Dia menang hadiah!"
@@ -6011,6 +6024,9 @@ msgstr "Belum tertangkap."
 
 msgid "Not enough balls."
 msgstr "Bola tidak cukup."
+
+msgid "Not enough in his purse for the stake."
+msgstr "Uang di kantongnya tidak cukup untuk taruhan."
 
 msgid "Not enough money for it yet"
 msgstr "Uangnya belum cukup"
@@ -8338,6 +8354,10 @@ msgstr "Kandang"
 msgid "Stained glass map"
 msgstr "Peta kaca patri"
 
+#, c-format
+msgid "Stake: %s. Win it back twice."
+msgstr "Taruhan: %s. Menang dan dapat dua kali lipat."
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "Balas menatap"
@@ -8373,6 +8393,16 @@ msgstr "Stabil"
 
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Tangan tenang sampai malam, tapi terlalu pekat: satu bar energi hilang."
+
+#. data/fight_modes.json: stealball.name
+#. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
+msgid "Stealball"
+msgstr "Stealball"
+
+#. data/fight_modes.json: flat_steel.hint
+#. data/land_games.json: flat_steel_game.hint (how to play it)
+msgid "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go."
+msgstr "Stealball di meja Flat Steel: zona-zonanya memperlambat, mempercepat, memantulkan, membelah atau menenggelamkan bola, dan bola yang tenggelam milik meja. Geser dari Pearl-mu ke arah sentilan, lalu lepaskan."
 
 msgid "Steam Deck"
 msgstr "Steam Deck"
@@ -8431,6 +8461,9 @@ msgstr "Masih berutang: %s. Tidak ada bunga lagi, tetapi Forway mengambil %d%% d
 #. data/crafting.json: mix_the_bone_wood.hint (how to play it)
 msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
 msgstr "Aduk campurannya: geser jari mengelilingi mangkuk searah panah. Kalau macet, tepinya jadi merah: kendurkan. Kalau sudah lepas, aduk cepat!"
+
+msgid "Stolen!"
+msgstr "Dicuri!"
 
 msgid "stone buyers here"
 msgstr "ada pembeli batu di sini"
@@ -9230,6 +9263,9 @@ msgstr "Penginapan Formulir Berstempel"
 msgid "The Sunken Egua Hotel"
 msgstr "Hotel Egua Tenggelam"
 
+msgid "The table takes it"
+msgstr "Meja mengambilnya"
+
 msgid "The taking at night, then game over"
 msgstr "Penculikan di malam hari, lalu permainan berakhir"
 
@@ -9354,8 +9390,14 @@ msgstr "Peta dunia di atas perkamen hangus, terbakar di tepinya."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "Hal terburuk di Danau Hangat, pada malam hari. Sengatannya datang lebih cepat, dan dia tak pernah lelah."
 
+msgid "Their shot..."
+msgstr "Giliran mereka..."
+
 msgid "Their turn..."
 msgstr "Giliran mereka..."
+
+msgid "Theirs!"
+msgstr "Milik mereka!"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Tidak ada pasar di sini. Seekor Cruro menukar ikan dengan ikan lain atau harta, beberapa tawaran sehari."
@@ -10439,6 +10481,9 @@ msgstr "Simpananmu sendiri sudah kembali."
 
 msgid "Your rod"
 msgstr "Joranmu"
+
+msgid "Your shot!"
+msgstr "Giliranmu!"
 
 msgid "Your swing!"
 msgstr "Giliranmu!"

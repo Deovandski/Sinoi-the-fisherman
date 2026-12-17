@@ -2662,6 +2662,11 @@ msgstr "물고기나 장비를 여기로 끌어오면 설명을 볼 수 있어�
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr "그의 손에서 던질 방향으로 끌어, 멀수록 세게, 그리고 떼자. 흔들리는 자루에 뼈를 넣어라. 빗나갈 때마다 한 모금, 마실수록 조준이 흔들린다."
 
+#. data/fight_modes.json: stealball.hint
+#. data/land_games.json: stealball_game.hint (how to play it)
+msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
+msgstr "네 펄에서 튕길 방향으로 끌어, 멀수록 세게, 그리고 떼자. 가운데 공들을 네모 밖으로 쳐내라: 밖으로 나간 공은 네 것. 상대와 번갈아 친다."
+
 msgid "Drag it into the backpack"
 msgstr "배낭으로 끌어다 놓으세요"
 
@@ -3281,6 +3286,11 @@ msgstr "탭 다섯 개, 어부가 질 수 있는 최대예요."
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
 msgstr "정가 호스텔"
+
+#. data/fight_modes.json: flat_steel.name
+#. data/land_games.json: flat_steel_game.name (a land game: Sinoi off the line)
+msgid "Flat Steel"
+msgstr "플랫 스틸"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -4370,6 +4380,9 @@ msgstr "이 사람에게는 빚이 없어요."
 
 msgid "He wakes the next morning, still worn out."
 msgstr "다음 날 아침 깨어났지만, 여전히 지쳐 있어요."
+
+msgid "He won the pot!"
+msgstr "판돈을 다 땄다!"
 
 msgid "He won the prize!"
 msgstr "상품을 땄다!"
@@ -6011,6 +6024,9 @@ msgstr "아직 못 잡았어요."
 
 msgid "Not enough balls."
 msgstr "볼이 모자라요."
+
+msgid "Not enough in his purse for the stake."
+msgstr "판돈을 걸 만큼 지갑이 넉넉하지 않다."
 
 msgid "Not enough money for it yet"
 msgstr "아직 돈이 모자라요"
@@ -8338,6 +8354,10 @@ msgstr "마구간"
 msgid "Stained glass map"
 msgstr "스테인드글라스 지도"
 
+#, c-format
+msgid "Stake: %s. Win it back twice."
+msgstr "판돈: %s. 이기면 두 배로 돌려받는다."
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "마주 쳐다보기"
@@ -8373,6 +8393,16 @@ msgstr "일정하게"
 
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "오늘 남은 동안 손은 떨리지 않지만, 너무 진했다: 에너지 1칸을 잃었다."
+
+#. data/fight_modes.json: stealball.name
+#. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
+msgid "Stealball"
+msgstr "스틸볼"
+
+#. data/fight_modes.json: flat_steel.hint
+#. data/land_games.json: flat_steel_game.hint (how to play it)
+msgid "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go."
+msgstr "플랫 스틸의 테이블에서 하는 스틸볼: 구역들이 공을 느리게, 빠르게, 튕기게, 갈라지게, 가라앉게 한다. 가라앉은 공은 테이블 것. 네 펄에서 튕길 방향으로 끌고 떼자."
 
 msgid "Steam Deck"
 msgstr "Steam Deck"
@@ -8431,6 +8461,9 @@ msgstr "남은 빚: %s. 이자는 더 없지만, 포웨이가 판매액마다 %d
 #. data/crafting.json: mix_the_bone_wood.hint (how to play it)
 msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
 msgstr "섞어: 화살표 방향으로 그릇 둘레를 손가락으로 돌려. 걸리면 가장자리가 빨개진다: 힘을 빼. 풀리면 빨리 섞어!"
+
+msgid "Stolen!"
+msgstr "훔쳤다!"
 
 msgid "stone buyers here"
 msgstr "여기 돌 장수가 있어요"
@@ -9230,6 +9263,9 @@ msgstr "도장 찍힌 서류 여관"
 msgid "The Sunken Egua Hotel"
 msgstr "가라앉은 에구아 호텔"
 
+msgid "The table takes it"
+msgstr "테이블이 가져갔다"
+
 msgid "The taking at night, then game over"
 msgstr "밤의 납치, 그리고 게임 오버"
 
@@ -9354,8 +9390,14 @@ msgstr "그을린 양피지에 그린 세계 지도. 가장자리가 탔어요."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "밤의 미지근한 호수에서 가장 무서운 것. 충격은 더 빨리 오고, 결코 지치지 않아요."
 
+msgid "Their shot..."
+msgstr "상대 차례..."
+
 msgid "Their turn..."
 msgstr "상대 차례..."
+
+msgid "Theirs!"
+msgstr "상대 것!"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "여기엔 시장이 없어요. 크루로가 물고기를 다른 물고기나 보물과 바꿔 줘요. 하루에 몇 건이에요."
@@ -10439,6 +10481,9 @@ msgstr "내 저장이 돌아왔어요."
 
 msgid "Your rod"
 msgstr "내 낚싯대"
+
+msgid "Your shot!"
+msgstr "네 차례!"
 
 msgid "Your swing!"
 msgstr "네 차례!"

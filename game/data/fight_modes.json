@@ -345,6 +345,23 @@
 			"tuning": {"sacks": [3, 3], "swing": [0.9, 1.8], "high": [0.3, 0.15], "mouth": [16, 11], "power": [4, 4], "fill": [0.17, 0.13], "miss": [0.03, 0.05], "gulp": [0.03, 0.04]}
 		},
 		{
+			"id": "flat_steel",
+			"name": "Flat Steel",
+			"script": "res://scripts/fight/modes/stealball.gd",
+			"land_only": true,
+			"ground": "1f2a24",
+			"ground_lcd": "b8c4ad",
+			"fingers": 1,
+			"kind": "slide",
+			"hint": "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go.",
+			"gap": 0,
+			"tuning": {"balls": [5, 7], "power": [8, 8], "friction": [3.2, 3.2], "rival_miss": [0.08, 0.01], "rival_power": [0.85, 0.97], "tables": [
+				[{"kind": "slow", "rect": [0.0, 0.35, 1.0, 0.3]}, {"kind": "sink", "rect": [0.8, 0.8, 0.2, 0.2]}],
+				[{"kind": "fast", "rect": [0.0, 0.0, 0.5, 1.0]}, {"kind": "bounce", "rect": [0.4, 0.6, 0.2, 0.2]}, {"kind": "hard", "rect": [0, 0, 0, 0]}],
+				[{"kind": "split", "rect": [0.3, 0.75, 0.4, 0.15]}, {"kind": "sink", "rect": [0.0, 0.0, 0.2, 0.2]}, {"kind": "slow", "rect": [0.6, 0.0, 0.4, 0.4]}]
+			]}
+		},
+		{
 			"id": "greenbread_catch",
 			"name": "Greenbread Catch",
 			"script": "res://scripts/fight/modes/greenbread_catch.gd",
@@ -382,6 +399,19 @@
 			"hint": "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins.",
 			"gap": 0,
 			"tuning": {"sway": [1.8, 1.1], "window": [0.4, 0.25], "raise": [0.8, 0.7], "sink": [0.22, 0.16], "rivals": [2, 2], "rival_skill": [0.35, 0.7]}
+		},
+		{
+			"id": "stealball",
+			"name": "Stealball",
+			"script": "res://scripts/fight/modes/stealball.gd",
+			"land_only": true,
+			"ground": "2b2118",
+			"ground_lcd": "cbb595",
+			"fingers": 1,
+			"kind": "slide",
+			"hint": "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival.",
+			"gap": 0,
+			"tuning": {"balls": [5, 7], "power": [8, 8], "friction": [3.2, 3.2], "rival_miss": [0.08, 0.01], "rival_power": [0.85, 0.97]}
 		},
 		{
 			"id": "net_haul",

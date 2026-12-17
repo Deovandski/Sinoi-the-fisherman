@@ -2662,6 +2662,11 @@ msgstr "把鱼或装备拖到这里来了解它。装备会和西诺伊带着的
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr "从他手边朝投掷方向拖动，拖得越远越用力，然后松开。把骨头扔进摇晃的袋子里。每失手一次就喝一大口，喝多了瞄准就会晃。"
 
+#. data/fight_modes.json: stealball.hint
+#. data/land_games.json: stealball_game.hint (how to play it)
+msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
+msgstr "从你的珀尔球朝弹出的方向拖动，拖得越远越用力，然后松开。把中间的球打出方框：打出去的每一颗都归你。和对手轮流出手。"
+
 msgid "Drag it into the backpack"
 msgstr "拖进背包"
 
@@ -3281,6 +3286,11 @@ msgstr "五个标签页，渔夫能背的最多了。"
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
 msgstr "定价旅舍"
+
+#. data/fight_modes.json: flat_steel.name
+#. data/land_games.json: flat_steel_game.name (a land game: Sinoi off the line)
+msgid "Flat Steel"
+msgstr "弗拉特斯蒂尔"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -4370,6 +4380,9 @@ msgstr "他不欠这个人钱。"
 
 msgid "He wakes the next morning, still worn out."
 msgstr "第二天早上他醒了，还是累坏了。"
+
+msgid "He won the pot!"
+msgstr "他赢下了彩池！"
 
 msgid "He won the prize!"
 msgstr "他赢得了奖品！"
@@ -6011,6 +6024,9 @@ msgstr "还没钓到。"
 
 msgid "Not enough balls."
 msgstr "球不够。"
+
+msgid "Not enough in his purse for the stake."
+msgstr "钱袋里的钱不够下注。"
 
 msgid "Not enough money for it yet"
 msgstr "钱还不够"
@@ -8338,6 +8354,10 @@ msgstr "马厩"
 msgid "Stained glass map"
 msgstr "彩绘玻璃地图"
 
+#, c-format
+msgid "Stake: %s. Win it back twice."
+msgstr "赌注：%s。赢了拿回两倍。"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "盯回去"
@@ -8373,6 +8393,16 @@ msgstr "稳住"
 
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "今天剩下的时间手都稳，但茶太浓了：少了一格体力。"
+
+#. data/fight_modes.json: stealball.name
+#. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
+msgid "Stealball"
+msgstr "斯蒂尔博尔"
+
+#. data/fight_modes.json: flat_steel.hint
+#. data/land_games.json: flat_steel_game.hint (how to play it)
+msgid "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go."
+msgstr "在弗拉特斯蒂尔的桌上玩斯蒂尔博尔：桌上的区域会让球减速、加速、弹开、分裂或沉没，沉没的球归桌子。从你的珀尔球朝弹出的方向拖动，然后松开。"
 
 msgid "Steam Deck"
 msgstr "Steam Deck"
@@ -8431,6 +8461,9 @@ msgstr "仍欠：%s。不再计息，但福威从每笔买卖中拿走 %d%%。"
 #. data/crafting.json: mix_the_bone_wood.hint (how to play it)
 msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
 msgstr "搅拌混料：手指顺着箭头绕碗滑动。卡住时碗沿会变红：放轻。松开了就快搅！"
+
+msgid "Stolen!"
+msgstr "抢到了！"
 
 msgid "stone buyers here"
 msgstr "这里有收石商"
@@ -9230,6 +9263,9 @@ msgstr "盖章表格旅馆"
 msgid "The Sunken Egua Hotel"
 msgstr "沉没埃瓜酒店"
 
+msgid "The table takes it"
+msgstr "被桌子收走了"
+
 msgid "The taking at night, then game over"
 msgstr "夜里被带走，然后游戏结束"
 
@@ -9354,8 +9390,14 @@ msgstr "画在烧焦羊皮纸上的世界地图，边缘已烧焦。"
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "夜里温湖最可怕的东西。它的电击来得更快，而且永不疲倦。"
 
+msgid "Their shot..."
+msgstr "对手出手……"
+
 msgid "Their turn..."
 msgstr "轮到他们了……"
+
+msgid "Theirs!"
+msgstr "归他们了！"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "这里没有市场。克鲁罗会用鱼换别的鱼或宝物，每天几笔交易。"
@@ -10439,6 +10481,9 @@ msgstr "你自己的存档回来了。"
 
 msgid "Your rod"
 msgstr "你的鱼竿"
+
+msgid "Your shot!"
+msgstr "轮到你出手！"
 
 msgid "Your swing!"
 msgstr "轮到你挥锤！"

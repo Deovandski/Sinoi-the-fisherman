@@ -2695,6 +2695,11 @@ msgstr "जानने के लिए कोई मछली या साम
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
 msgstr "उसके हाथ से फेंकने की दिशा में खींचो, ज़्यादा दूर तो ज़्यादा ज़ोर से, फिर छोड़ दो। झूलती बोरियों में हड्डियाँ डालो। हर चूक पर एक घूँट, और घूँट निशाना डगमगा देते हैं।"
 
+#. data/fight_modes.json: stealball.hint
+#. data/land_games.json: stealball_game.hint (how to play it)
+msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
+msgstr "अपनी पर्ल गेंद से उस दिशा में खींचो जिधर झटकना है, ज़्यादा दूर तो ज़्यादा ज़ोर, फिर छोड़ दो। बीच की गेंदों को चौकोर से बाहर मारो: बाहर गई हर गेंद तुम्हारी। विरोधी के साथ बारी-बारी से।"
+
 msgid "Drag it into the backpack"
 msgstr "बैकपैक में खींचें"
 
@@ -3316,6 +3321,11 @@ msgstr "पाँच टैब, एक मछुआरा जितना उठ
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
 msgstr "तय दाम हॉस्टल"
+
+#. data/fight_modes.json: flat_steel.name
+#. data/land_games.json: flat_steel_game.name (a land game: Sinoi off the line)
+msgid "Flat Steel"
+msgstr "फ़्लैट स्टील"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -4412,6 +4422,9 @@ msgstr "इसका उस पर कुछ बकाया नहीं।"
 
 msgid "He wakes the next morning, still worn out."
 msgstr "वह अगली सुबह जागता है, अब भी थका हुआ।"
+
+msgid "He won the pot!"
+msgstr "उसने पूरा दाँव जीत लिया!"
 
 msgid "He won the prize!"
 msgstr "उसने इनाम जीत लिया!"
@@ -6055,6 +6068,9 @@ msgstr "अभी पकड़ी नहीं।"
 
 msgid "Not enough balls."
 msgstr "गेंदें काफ़ी नहीं हैं।"
+
+msgid "Not enough in his purse for the stake."
+msgstr "दाँव के लिए थैली में काफ़ी नहीं।"
 
 msgid "Not enough money for it yet"
 msgstr "अभी इसके लिए पैसे कम हैं"
@@ -8393,6 +8409,10 @@ msgstr "अस्तबल"
 msgid "Stained glass map"
 msgstr "रंगीन काँच का नक्शा"
 
+#, c-format
+msgid "Stake: %s. Win it back twice."
+msgstr "दाँव: %s। जीतो तो दुगना वापस।"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "वापस घूरें"
@@ -8428,6 +8448,16 @@ msgstr "एक-सा"
 
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "आज दिन भर हाथ स्थिर, पर चाय बहुत तेज़ थी: एक ऊर्जा बार गई।"
+
+#. data/fight_modes.json: stealball.name
+#. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
+msgid "Stealball"
+msgstr "स्टीलबॉल"
+
+#. data/fight_modes.json: flat_steel.hint
+#. data/land_games.json: flat_steel_game.hint (how to play it)
+msgid "Stealball on Flat Steel's table: its zones slow, speed, bounce, split or sink a ball, and a sunk ball is the table's. Drag from your Pearl ball the way to flick it, and let go."
+msgstr "फ़्लैट स्टील की मेज़ पर स्टीलबॉल: इसके क्षेत्र गेंद को धीमा, तेज़, उछालते, बाँटते या डुबोते हैं, और डूबी गेंद मेज़ की होती है। अपनी पर्ल गेंद से झटकने की दिशा में खींचो और छोड़ दो।"
 
 msgid "Steam Deck"
 msgstr "Steam Deck"
@@ -8486,6 +8516,9 @@ msgstr "अब भी बकाया: %s। अब ब्याज नहीं
 #. data/crafting.json: mix_the_bone_wood.hint (how to play it)
 msgid "Stir the mix: slide your finger around the bowl the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, stir fast!"
 msgstr "मिश्रण चलाओ: तीरों की दिशा में कटोरे के चारों ओर उंगली घुमाओ। अटके तो किनारा लाल होता है: ढील दो। छूटे तो तेज़ चलाओ!"
+
+msgid "Stolen!"
+msgstr "छीन ली!"
 
 msgid "stone buyers here"
 msgstr "यहाँ पत्थर ख़रीदार हैं"
@@ -9285,6 +9318,9 @@ msgstr "मुहर लगे फ़ॉर्म की सराय"
 msgid "The Sunken Egua Hotel"
 msgstr "डूबा एगुआ होटल"
 
+msgid "The table takes it"
+msgstr "मेज़ ले गई"
+
 msgid "The taking at night, then game over"
 msgstr "रात में अपहरण, फिर खेल ख़त्म"
 
@@ -9410,8 +9446,14 @@ msgstr "झुलसे चर्मपत्र पर दुनिया क�
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "रात में गुनगुनी झील की सबसे बुरी चीज़। इसके झटके तेज़ आते हैं, और यह कभी नहीं थकती।"
 
+msgid "Their shot..."
+msgstr "उनकी बारी..."
+
 msgid "Their turn..."
 msgstr "उनकी बारी..."
+
+msgid "Theirs!"
+msgstr "उनकी!"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "यहाँ बाज़ार नहीं है। एक क्रूरो मछली के बदले दूसरी मछली या ख़ज़ाना देता है, दिन में कुछ सौदे।"
@@ -10499,6 +10541,9 @@ msgstr "आपका अपना सेव वापस आ गया।"
 
 msgid "Your rod"
 msgstr "आपकी छड़"
+
+msgid "Your shot!"
+msgstr "तुम्हारी बारी!"
 
 msgid "Your swing!"
 msgstr "तुम्हारी चोट!"
