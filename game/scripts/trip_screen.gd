@@ -658,6 +658,7 @@ func _next_fish() -> void:
 	_wait_left = _rng.randf_range(wait.x, wait.y) * Crafting.use_bait(_save) * Crafting.night_wait(_save, night)
 	_stage.clear()
 	_scene.waiting = true
+	_float_watch.helpers = BiteWatch.helps(_save)   # the red X and the green check (#882)
 	_float_watch.start_wait()
 
 
@@ -678,6 +679,7 @@ func _start_bite() -> void:
 	var rules: Dictionary = TimeKeeper.rules().get("bite_watch", {})
 	var window := float(rules.get("generous_window" if AccessSettings.generous else "window", 4.0))
 	Sound.play("bite")
+	_float_watch.helpers = BiteWatch.helps(_save)
 	_float_watch.bite(window / maxf(AccessSettings.game_speed, 0.1))
 
 
@@ -716,6 +718,7 @@ func _on_nibble() -> void:
 ## Hooked: the fight starts; within `quick` seconds, a Quick hook's head start.
 func _on_hooked(seconds: float) -> void:
 	_float_watch.stop()
+	BiteWatch.count_hook(_save)   # the helpers go until 3 bites slip away in a row (#882)
 	_scene.waiting = false
 	_bite(true, seconds <= float(TimeKeeper.rules().get("bite_watch", {}).get("quick", 1.0)))
 
@@ -726,6 +729,7 @@ func _on_hooked(seconds: float) -> void:
 func _on_missed() -> void:
 	Sound.play("escape")
 	_float_watch.slip()
+	BiteWatch.count_miss(_save)
 	var bars := Skills.miss_bars(_save)
 	if bars > 0.0 and not _spend(bars * TimeKeeper.timehunk_seconds()):
 		return

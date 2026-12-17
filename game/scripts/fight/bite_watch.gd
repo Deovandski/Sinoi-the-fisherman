@@ -16,10 +16,24 @@ extends Control
 ## The trip screen drives the clock (tick()), so the window waits while a
 ## panel is open, and puts it in the fight box's view (FightStage.box_view())
 ## so the box's look (LCD, glow) draws it too. It draws in the box's colours.
-## Hold to play hooks it by itself; Reduce flashing keeps "Bite!" steady.
+## Hold to play hooks it by itself.
+##
+## The helpers (issue #882; Deovandski: "if the "catch a fish" init quest is
+## active, then on the bobber minigame put up a red X above the bobber when it
+## moves but the player isn't supposed to click", and "instead of the "bite"
+## and a big circle above the bobber, have it be green and just a checkmark
+## that spins down with time"): with `helpers` on, a red X over the float on a
+## nibble, and on a bite a green checkmark over it in a ring that spins down
+## with the time left. They show while the first step "Catch a fish" is open,
+## then only after `help_after_misses` bites in a row slipped away, until the
+## next fish is hooked (helps(); "Once the user catches a fish, those helper
+## intros no longer show (unless the user fails 3 times in a row) then we show
+## again until the hook a fish"). Without them a bite is the float going under,
+## its splash and its sound.
 ##
 ##   var watch := BiteWatch.new()
 ##   stage.box_view().add_child(watch)
+##   watch.helpers = BiteWatch.helps(save)
 ##   watch.start_wait()
 ##   watch.hooked.connect(func(seconds): ...)
 ##   watch.bite(4.0)        # when the wait runs out
@@ -37,11 +51,14 @@ const LIGHT := Color("8fd3ff")
 const GOLD := Color("ffd166")        # FightMode.GOLD
 const WHITE := Color("eef6fa")       # FightMode.WHITE
 const RED := Color("ef476f")         # FightMode.RED
+const GREEN := Color("06d6a0")       # FightMode.GREEN
 const SCALE := 6.0                   # the float, drawn this many times its size
 const DIP_TIME := 0.45               # a nibble's dip
 const SLIP_TIME := 1.3
 
 var state := State.IDLE
+## The red X on nibbles and the green check on a bite (see above).
+var helpers := false
 var window := 4.0
 var _left := 0.0          # seconds of the bite window left
 var _taken := 0.0         # seconds since the bite
@@ -68,6 +85,27 @@ func _init() -> void:
 
 func _ready() -> void:
 	_float = Sheet.open("res://assets/placeholder/" + str(Styles.skin("bobber").get("art", "fx/bobber")))
+
+
+## Do the helpers show (see above)? While the first step "Catch a fish" is
+## open, or once `help_after_misses` bites in a row slipped away.
+static func helps(save: Dictionary) -> bool:
+	if Quests.first_open(save, "catch"):
+		return true
+	var after := int(TimeKeeper.rules().get("bite_watch", {}).get("help_after_misses", 3))
+	return int(save.get("play", {}).get("bite_misses", 0)) >= after
+
+
+## A bite slipped away: one more in a row.
+static func count_miss(save: Dictionary) -> void:
+	if save.has("play"):
+		save.play.bite_misses = int(save.play.get("bite_misses", 0)) + 1
+
+
+## A fish is hooked: the row of misses is over, and the helpers go.
+static func count_hook(save: Dictionary) -> void:
+	if save.has("play"):
+		save.play.bite_misses = 0
 
 
 ## Waiting for a bite: the float bobs; nibbles now and then.
@@ -245,30 +283,47 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	if state == State.WAIT and _note_left > 0.0:
 		_word(font, _note, Vector2(c.x, c.y - reach() * 0.8 - 6.0), 9, _note_color)
+	elif state == State.WAIT and _dip > 0.0 and helpers:
+		_cross(Vector2(c.x, top.y - 9.0))   # it moved, but don't tap: a nibble
 	match state:
 		State.BITE:
-			# A splash, then the ring that drains.
+			# A splash.
 			if _taken < 0.5:
 				for s in [-1.0, 1.0]:
 					draw_line(c + Vector2(s * fs.x * 0.4, 0), c + Vector2(s * fs.x * 0.7, -fs.y * 0.5), WHITE, 2.0)
-			var r := reach() * 0.8
-			draw_arc(c, r, 0.0, TAU, 48, RIPPLE, 3.0)
-			var share := clampf(_left / window, 0.0, 1.0)
-			draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * share, 48, GOLD if share > 0.3 else RED, 3.0)
-			var lit := AccessSettings.calm or fmod(_taken, 0.5) < 0.35
-			if lit:
-				_word(font, tr("Bite!"), Vector2(c.x, c.y - r - 6.0), 12, GOLD)
+			if not helpers:
+				return
+			# Tap it now: a green check over the float, in a ring that spins
+			# down with the time left (#882).
+			var spot := Vector2(c.x, top.y - 11.0)
+			_check_mark(spot, clampf(_left / window, 0.0, 1.0))
 			var pad := _pad()
-			var hint := tr("Click the float!") if pad != null and str(pad.get("kind")) == "mouse" else tr("Tap the float!")
 			if pad != null and pad.uses_buttons():
 				var glyph := ButtonGlyph.for_action("ui_accept")
 				if glyph != null:
 					var gs := glyph.get_size()
-					draw_texture(glyph, Vector2(c.x - gs.x / 2.0, c.y + r + 4.0).round())
-					return
-			_word(font, hint, Vector2(c.x, c.y + r + 12.0), 8, WHITE)
+					draw_texture(glyph, Vector2(spot.x + 10.0, spot.y - gs.y / 2.0).round())
 		State.SLIPPED:
 			_word(font, tr("It slipped away"), Vector2(c.x, c.y - reach() * 0.8 - 6.0), 9, RED)
+
+
+## A red X centred on `at`: the float moved, but this isn't the bite.
+func _cross(at: Vector2) -> void:
+	var r := 5.0
+	for d in [Vector2(r, r), Vector2(r, -r)]:
+		draw_line(at - d, at + d, Color("181425"), 4.0)
+		draw_line(at - d, at + d, RED, 2.0)
+
+
+## A green check centred on `at`, in a ring that's `share` full: it runs
+## round the other way as the window drains.
+func _check_mark(at: Vector2, share: float) -> void:
+	var r := 8.0
+	draw_arc(at, r, 0.0, TAU, 32, Color("181425"), 4.0)
+	draw_arc(at, r, -PI / 2.0, -PI / 2.0 + TAU * share, 32, GREEN, 2.0)
+	var pts := PackedVector2Array([at + Vector2(-4, 0), at + Vector2(-1, 3), at + Vector2(4, -3)])
+	draw_polyline(pts, Color("181425"), 4.0)
+	draw_polyline(pts, GREEN, 2.0)
 
 
 ## Words centred on `at` (their baseline), shrunk to fit the box.

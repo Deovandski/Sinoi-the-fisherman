@@ -97,6 +97,8 @@ Which fish bite comes from `fish.json`: each fish's `waters` (shore, lake, river
 
 ![Watch the float: a nibble tapped ("It's curious…"), a bite with its ring draining, and a bite that slipped away.](img/2026-12-12-watch-the-float.png)
 
+**The float's helpers** ([#882](https://github.com/Deovandski/Sinoi-the-fisherman/issues/882); Deovandski, 2026-12-17: "put up a red X above the bobber when it moves but the player isn't supposed to click", "instead of the "bite" and a big circle above the bobber, have it be green and just a checkmark that spins down with time", and "Once the user catches a fish, those helper intros no longer show (unless the user fails 3 times in a row) then we show again until the hook a fish"). A red X over the float on a nibble, and on a bite a green check over it in a ring that spins down with the time left. They show while the first step "Catch a fish" is open, then only after 3 bites in a row slipped away (`help_after_misses`, `play.bite_misses`), until the next fish is hooked. Without them a bite is the float going under, its splash and its sound; "Bite!" and the gold ring went (the picture above is from before).
+
 ![A trip: night picked on the map, the night-tinted dock with the energy bars, the first bite; then a catch, the backpack to pack it, and out of energy.](img/2026-12-02-trip.png)
 
 ### Junk, treasure and the net (built, [#349](https://github.com/Deovandski/Sinoi-the-fisherman/issues/349))
