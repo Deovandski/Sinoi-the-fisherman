@@ -30,6 +30,16 @@ static func flash(save: Dictionary) -> bool:
 	return stage(save) == NEW and str(save.get("location", "")) == ItanemaCare.HOME
 
 
+## Does the place card's Market button glow at `place` for the first step
+## "Sell a fish" (#880)? Not while Go fishing glows on the same card (issue
+## #885; Deovandski: "don't flash market if fishing is flashing on the
+## city/kingdom screen"): one nudge at a time.
+static func market_glows(save: Dictionary, place: String) -> bool:
+	if flash(save) and place == str(save.get("location", "")):
+		return false
+	return Quests.first_open(save, "sell")
+
+
 static func started(save: Dictionary) -> void:
 	if stage(save) == NEW:
 		save.play.guide = FISHING

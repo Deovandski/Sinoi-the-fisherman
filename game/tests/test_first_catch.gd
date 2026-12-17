@@ -13,6 +13,7 @@ func _init() -> void:
 	_test_first_trip()
 	_test_first_fish()
 	_test_ready_made()
+	_test_market_glow()
 	if _failures == 0:
 		print("FIRST CATCH OK")
 	quit(1 if _failures > 0 else 0)
@@ -57,6 +58,20 @@ func _test_first_fish() -> void:
 	_check(not FirstCatch.due(save) and not FirstCatch.flash(save), "then no more guidance")
 	FirstCatch.started(save)
 	_check(FirstCatch.stage(save) == FirstCatch.DONE, "a later trip doesn't bring it back")
+
+
+## One nudge at a time on the place card (issue #885): the Market button
+## glows for "Sell a fish" only once Go fishing doesn't.
+func _test_market_glow() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	Trip.begin_game(save)
+	save.location = ItanemaCare.HOME
+	_check(FirstCatch.flash(save), "a new game in Sanbi: Go fishing glows")
+	_check(not FirstCatch.market_glows(save, ItanemaCare.HOME), "so Sanbi's Market button doesn't")
+	FirstCatch.started(save)
+	_check(not FirstCatch.flash(save) and FirstCatch.market_glows(save, ItanemaCare.HOME), "after the first trip: Market glows until the first sale")
+	Achievements.count(save, "fish_sold")
+	_check(not FirstCatch.market_glows(save, ItanemaCare.HOME), "sold one: no more glow")
 
 
 func _test_ready_made() -> void:
