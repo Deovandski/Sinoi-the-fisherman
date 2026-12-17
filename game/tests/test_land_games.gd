@@ -27,7 +27,7 @@ func _init() -> void:
 	# What they draw (issue #262): Sinoi, his boat or a beast, not a fish.
 	for g in games:
 		var hero := str(g.get("hero", ""))
-		_check(hero in ["", "sinoi", "boat", "beast"] and (hero == "" or LandGames.hero_art(hero) != null), "%s draws %s" % [g.id, hero if hero != "" else "its engine's own picture"])
+		_check(hero in ["", "sinoi", "boat", "beast", "soreno"] and (hero == "" or LandGames.hero_art(hero) != null), "%s draws %s" % [g.id, hero if hero != "" else "its engine's own picture"])
 	_check(LandGames.create("run_for_it", 120.0).hero != null and FightCatalog.create("leap_hold", 120.0).hero == null, "a land game draws Sinoi; its fish game still draws the fish")
 	_check(LandGames.create("sneak_across", 120.0, {}, -1.0, "boat").hero == LandGames.hero_art("boat"), "the sea fog's Sneak Across draws the boat")
 
@@ -50,6 +50,9 @@ func _init() -> void:
 	_ride_the_swell()
 	_land_engines()
 	_wide_frame()
+	_shoo_the_soreno()
+	_prayer_call()
+	_prayer_day()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -191,6 +194,82 @@ func _wide_frame() -> void:
 	_check(frame.position.x < box.position.x and frame.end.x > box.end.x and frame.position.x >= 0.0 and frame.end.x <= 180.0, "the frame breaks out past the box, inside the screen (%s, box %s)" % [frame, box])
 	_check(frame.position.y < box.position.y and frame.end.y > box.end.y, "and takes in the meter above it")
 	stage.free()
+
+
+## Shoo the Soreno (#752): Crab Thieves' code with Sorenos round a grain
+## sack, played from the road.
+func _shoo_the_soreno() -> void:
+	var e := LandGames.entry("shoo_the_soreno")
+	_check(str(e.engine) == "crab_thieves", "Shoo the Soreno runs on Crab Thieves")
+	var mode := LandGames.create("shoo_the_soreno", 120.0)
+	_check(mode != null and mode.hero != null and mode.prize != null, "it draws Sorenos and a grain sack")
+	_check(LandGames.create("scare_them_off", 120.0).prize == null, "Scare Them Off keeps its own middle")
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var plays := events.filter(func(ev): return (ev.choices as Array).any(func(c): return str(c.get("play", "")) == "shoo_the_soreno"))
+	_check(plays.size() == 1 and str(plays[0].id) == "soreno_sacks", "the road plays it (Sorenos in the sacks)")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "shoo_the_soreno", "land": true}, 3, 5, 300 + i).caught)
+	_check(won >= 6, "a middling player shoos them off most nights (%d of 10)" % won)
+
+
+## The prayer's call and response (#752): the village's notes play
+## themselves and count nothing; the same notes come again for Sinoi.
+func _prayer_call() -> void:
+	var mode := LandGames.create("safe_fishing_prayer", 120.0, {"seed": 5, "phrase": 2}, 0.3)
+	var calls: Array = mode.notes.filter(func(n): return n.get("call", false))
+	var answers: Array = mode.notes.filter(func(n): return not n.get("call", false))
+	_check(not calls.is_empty() and calls.size() == answers.size(), "every village note has an answer (%d, %d)" % [calls.size(), answers.size()])
+	var bars: float = 2 * 4 * mode._beat
+	var same := true
+	for i in calls.size():
+		same = same and calls[i].kind == answers[i].kind and is_equal_approx(float(answers[i].t) - float(calls[i].t), bars)
+	_check(same, "the answer is the village's phrase again, two bars later")
+	# Through the village's first phrase with no touch: nothing lost or won.
+	var change := 0.0
+	var t := 0.0
+	while t < float(answers[0].t) - 0.3:
+		change += mode.step(1.0 / 60.0, {})
+		t += 1.0 / 60.0
+	_check(is_equal_approx(change, 0.0) and calls.all(func(n): return n.done), "the village plays its own notes; listening costs nothing")
+	_check(mode._next_note() == answers[0], "the next note to hit is Sinoi's")
+	# A good player wins the prayer in every season's length.
+	for phrase in [1, 2, 3]:
+		var won := 0
+		for i in 6:
+			var rules := LandGames.rules("safe_fishing_prayer")
+			var m := LandGames.create("safe_fishing_prayer", 120.0, {"seed": 900 + i, "phrase": phrase}, 0.3)
+			var cpu := CpuPlayer.new(m, 7.0, 900 + i)
+			var meter := float(rules.start)
+			var clock := 0.0
+			while clock < float(rules.time) and meter > 0.0 and meter < 1.0:
+				meter = clampf(meter + cpu.play(1.0 / 60.0 * FightCatalog.speed()) + m.step(1.0 / 60.0 * FightCatalog.speed(), cpu.fingers), 0.0, 1.0)
+				m.sounds.clear()
+				clock += 1.0 / 60.0
+			won += int(meter >= 1.0)
+		_check(won >= 4, "a good player wins a %d-bar prayer (%d of 6)" % [phrase, won])
+
+
+## The prayer's day (#752): once a day at the Sanbi docks, the phrase longer
+## as the year goes on, and a won prayer's head start until he sleeps.
+func _prayer_day() -> void:
+	_check(Prayer.here("Sanbi") and not Prayer.here("Forway"), "the Sanbi docks pray")
+	_check(LandGames.entry(Prayer.game()).engine == "tap_tempo", "on Tap Tempo's code")
+	var lengths := []
+	for season in Seasons.ALL:
+		for day in range(1, 400):
+			if Seasons.of(day) == season:
+				lengths.append(Prayer.phrase({"play": {"day": day}}))
+				break
+	_check(lengths.size() == 4 and lengths[0] <= lengths[1] and lengths[1] <= lengths[2] and lengths[2] <= lengths[3] and lengths[3] > lengths[0], "the call grows longer through the seasons %s" % [lengths])
+	var save := {"play": {"day": 10}}
+	_check(not Prayer.done_today(save) and Prayer.head_start(save) == 0.0, "no prayer yet: no blessing")
+	Prayer.record(save, false)
+	_check(Prayer.done_today(save) and not Prayer.blessed(save) and Prayer.head_start(save) == 0.0, "lost: prayed, no blessing")
+	Prayer.record(save, true)
+	_check(Prayer.blessed(save) and Prayer.head_start(save) > 0.0, "won: the sea listened")
+	save.play.day = 11
+	_check(not Prayer.done_today(save) and Prayer.head_start(save) == 0.0, "the next day it's gone, and he may pray again")
 
 
 func _check(ok: bool, what: String) -> void:

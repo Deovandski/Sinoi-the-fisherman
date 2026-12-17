@@ -20,6 +20,11 @@ extends FightMode
 ## overlapping circles under the lane, L in the centre notes' cyan and R in the
 ## edge notes' black. Tap L or R (a finger on each for a big note); a mouse's
 ## left click plays L and its right click R; each note carries its letter.
+##
+## Call and response (tuning "call" 1; the Safe Fishing Prayer, #752): the
+## village drums a phrase of "phrase" bars first, its notes faint, playing by
+## themselves on the drum; then the same phrase comes again for Sinoi to
+## answer. Only the answer counts.
 
 enum Kind { CENTER, EDGE, BOTH, ROLL }
 
@@ -104,9 +109,39 @@ func region(p: Vector2) -> int:
 ## Writes bars ahead until the lane is full.
 func _fill_chart() -> void:
 	while _next_bar < time + num("preempt", 1.4) + _beat * 8.0:
+		if calls():
+			_write_phrase(_next_bar)
+			continue
 		_write_bar(_next_bar)
 		_next_bar += _beat * 4.0
 		_bars += 1
+
+
+## True in call and response (#752).
+func calls() -> bool:
+	return num("call", 0.0) > 0.0
+
+
+## Call and response (#752): the village's phrase, then the same notes again
+## for Sinoi, one phrase later.
+func _write_phrase(start: float) -> void:
+	var bars := maxi(int(roundf(num("phrase", 1.0))), 1)
+	var bar := _beat * 4.0
+	var first := notes.size()
+	for i in bars:
+		_write_bar(start + i * bar)
+		_bars += 1
+	var answers := []
+	for n in notes.slice(first):
+		n["call"] = true
+		var a: Dictionary = n.duplicate()
+		a.erase("call")
+		a.t = float(n.t) + bars * bar
+		if a.has("end"):
+			a.end = float(n.end) + bars * bar
+		answers.append(a)
+	notes.append_array(answers)
+	_next_bar = start + bars * bar * 2.0
 
 
 ## One bar of four beats. Chances come from the tuning, so harder levels
@@ -153,6 +188,15 @@ func _step(_delta: float, _fingers: Dictionary) -> float:
 	for n in notes:
 		if n.done:
 			continue
+		if n.get("call", false):
+			# The village plays its own notes (#752): the drum lights and sounds.
+			if time >= n.t:
+				n.done = true
+				if n.kind != Kind.ROLL:
+					for part in ([Kind.CENTER, Kind.EDGE] if n.kind == Kind.BOTH else [n.kind]):
+						_flash[part] = time
+					sfx("tick" if n.kind != Kind.EDGE else "tock")
+			continue
 		if n.kind == Kind.ROLL:
 			if time > n.end:
 				n.done = true
@@ -173,6 +217,8 @@ func _step(_delta: float, _fingers: Dictionary) -> float:
 				change -= num("miss", 0.06)
 	notes = notes.filter(func(n): return not n.done or time - n.get("end", n.t) < 1.0)
 	cue = ""
+	if calls():
+		cue = tr("Listen to the village...") if _village_next() else tr("Your turn: drum it back!")
 	if rolling:
 		cue = tr("Drumroll! Tap fast!")
 	else:
@@ -182,12 +228,20 @@ func _step(_delta: float, _fingers: Dictionary) -> float:
 	return change
 
 
-## The next note still to hit (not a roll), or {}.
+## The next note still to hit (not a roll, not the village's), or {}.
 func _next_note() -> Dictionary:
 	for n in notes:
-		if not n.done and n.kind != Kind.ROLL:
+		if not n.done and n.kind != Kind.ROLL and not n.get("call", false):
 			return n
 	return {}
+
+
+## True while the next note to come is the village's (#752).
+func _village_next() -> bool:
+	for n in notes:
+		if not n.done:
+			return n.get("call", false)
+	return false
 
 
 ## A mouse (#604): the left click plays L, the right click R, wherever the
@@ -207,13 +261,13 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	var good := num("good", 0.12)
 	# A drumroll takes every tap.
 	for n in notes:
-		if not n.done and n.kind == Kind.ROLL and time >= n.t - good and time <= n.end:
+		if not n.done and n.kind == Kind.ROLL and not n.get("call", false) and time >= n.t - good and time <= n.end:
 			return num("roll_gain", 0.012)
 	# Otherwise the nearest unhit note within the window.
 	var best: Dictionary = {}
 	var best_off := INF
 	for n in notes:
-		if n.done or n.kind == Kind.ROLL:
+		if n.done or n.kind == Kind.ROLL or n.get("call", false):
 			continue
 		var off := absf(time - n.t)
 		if off <= good and off < best_off:
@@ -284,6 +338,10 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 			var x := note_x(n.t)
 			if x > lane.end.x + NOTE_RADIUS:
 				continue
+			if n.get("call", false):
+				# The village's note (#752): faint, it plays itself.
+				_draw_call(canvas, Vector2(x, y), n.kind)
+				continue
 			_draw_note(canvas, Vector2(x, y), n.kind)
 			_draw_letters(canvas, Vector2(x, y), n.kind)
 	_draw_venn(canvas)
@@ -314,6 +372,16 @@ static func _draw_letters(canvas: CanvasItem, at: Vector2, kind: int) -> void:
 			text(canvas, at, "LR", WHITE, 7)
 
 
+## The village's note (#752): its colour faint inside a white ring, its letter.
+static func _draw_call(canvas: CanvasItem, at: Vector2, kind: int) -> void:
+	var col := CYAN if kind == Kind.CENTER else Color("0a0d12")
+	canvas.draw_circle(at, NOTE_RADIUS, Color(col, 0.35))
+	ring(canvas, at, NOTE_RADIUS, Color(WHITE, 0.45), 1.0)
+	if kind == Kind.BOTH:
+		ring(canvas, at, NOTE_RADIUS + 3.0, Color(WHITE, 0.45), 1.0)
+	_draw_letters(canvas, at, kind)
+
+
 static func _draw_note(canvas: CanvasItem, at: Vector2, kind: int) -> void:
 	match kind:
 		Kind.CENTER:
@@ -336,7 +404,7 @@ func targets() -> Array:
 	var next := _next_note()
 	var rolling := false
 	for n in notes:
-		if not n.done and n.kind == Kind.ROLL and time >= n.t - num("good", 0.12):
+		if not n.done and n.kind == Kind.ROLL and not n.get("call", false) and time >= n.t - num("good", 0.12):
 			rolling = true
 	# Each target lights its part of the drum (issue #411): the centre, or the
 	# whole rim ring, never corner arrows.
@@ -376,7 +444,7 @@ func autoplay(_delta: float) -> Dictionary:
 	var c := spot(Kind.CENTER)
 	var rim := spot(Kind.EDGE)
 	for n in notes:
-		if not n.done and n.kind == Kind.ROLL and time >= n.t and time <= n.end and time >= _bot_roll and _bot_ups.is_empty():
+		if not n.done and n.kind == Kind.ROLL and not n.get("call", false) and time >= n.t and time <= n.end and time >= _bot_roll and _bot_ups.is_empty():
 			_bot_roll = time + 0.08
 			touches.append([0, c, true])
 			_bot_ups.append([time + 0.03, 0, c])

@@ -44,6 +44,7 @@ func go_back() -> bool:
 ## `note` goes under the hint (read by screen readers); `hero` replaces
 ## the game's marker (issue #262).
 ## `head_start` is added to the meter's start (an Egua's, issue #279).
+## `overrides` go over the game's tuning (the prayer's phrase this season, #752).
 ## Set `hold` before start() to hold the card (the first time, issue #347).
 ## Seconds the card holds before a touch starts the game (0: none).
 var hold := 0.0
@@ -56,7 +57,7 @@ func _fit_beside() -> void:
 		_stage.beside = ScreenFit.landscape(size)
 
 
-func start(id: String, title := "", difficulty := -1.0, footer := "", note := "", hero := "", head_start := 0.0) -> void:
+func start(id: String, title := "", difficulty := -1.0, footer := "", note := "", hero := "", head_start := 0.0, overrides := {}) -> void:
 	var rules := LandGames.rules(id)
 	var e := LandGames.entry(id)
 	_meter = clampf(float(rules.start) + head_start, 0.05, 0.95)
@@ -82,7 +83,7 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 	_stage.time_limit = _left
 	_stage.changed.connect(_on_changed)
 	_stage.ticked.connect(_on_ticked)
-	var mode := LandGames.create(id, _stage.pad_side(), {}, difficulty, hero)
+	var mode := LandGames.create(id, _stage.pad_side(), overrides, difficulty, hero)
 	_stage.play(mode, {
 		"title": title if title != "" else tr(str(e.get("name", id))),
 		"body": tr(str(e.get("hint", ""))) + ("\n\n" + note if note != "" else ""),

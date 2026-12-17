@@ -175,6 +175,10 @@ msgstr "Gelembung Rusiara kering yang masih berdengung saat ditiup: peluit musik
 msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
 msgstr "Gelembung Rusiara kering. Masih berdengung saat ditiup: peluit musik."
 
+#. data/road_events.json: soreno_sacks.text (an event on the road; kid friendly, plain words)
+msgid "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat."
+msgstr "Seorang petani berbagi api unggun dengan Sinoi. Di malam hari, Soreno berhamburan keluar dari karung bijinya, mencari apa saja untuk dimakan."
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Bulu dari Winga Hash yang tenggelam, tersangkut di tali pancing. Kedutaan mana pun menerimanya sebagai bukti untuk hadiah Hash."
@@ -1083,6 +1087,9 @@ msgstr "Kembali ke cincin!"
 #, c-format
 msgid "Back to %s"
 msgstr "Kembali ke %s"
+
+msgid "Back to the map"
+msgstr "Kembali ke peta"
 
 msgid "Background & Day/Night Cycle"
 msgstr "Latar & siklus siang/malam"
@@ -2897,6 +2904,12 @@ msgstr "Semua pencapaian sudah terbuka atau sudah jadi misi."
 msgid "Every catch is worth 20% more."
 msgstr "Setiap tangkapan bernilai 20% lebih."
 
+msgid "Every day people drum and chant on the Sanbi docks so the sea listens. Join in once a day: drum the village's call back, and if the sea hears, every fish fight that day starts a little fuller."
+msgstr "Setiap hari orang menabuh gendang dan bernyanyi di dermaga Sanbi supaya laut mendengar. Ikutlah sekali sehari: tabuh balik seruan desa, dan kalau laut mendengar, setiap pertarungan ikan hari itu dimulai sedikit lebih penuh."
+
+msgid "Every day, people dance on the docks and chant to the sea, hoping it listens."
+msgstr "Setiap hari, orang menari di dermaga dan bernyanyi untuk laut, berharap laut mendengar."
+
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "Setiap pesta di Deltacross punya cerita tentang orang asing memesona yang pergi sebelum fajar. Warga menyalahkan Botoruka."
@@ -4287,6 +4300,9 @@ msgstr "Dia ambruk, dan jiwanya pergi (permainan berakhir)"
 msgid "He collapses, then wakes"
 msgstr "Dia ambruk, lalu bangun"
 
+msgid "He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."
+msgstr "Dia menabuh Doa Memancing Selamat hari ini: setiap pertarungan ikan dimulai sedikit lebih penuh sampai dia tidur."
+
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
@@ -5099,6 +5115,10 @@ msgstr "Lepaskan"
 msgid "Let it run..."
 msgstr "Biarkan dia lari..."
 
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Let them be"
+msgstr "Biarkan saja"
+
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "Biarkan mereka memeriksa"
@@ -5173,6 +5193,9 @@ msgstr "Penjaga Senar"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Tautan disalin. Tempel di pesan atau unggahan."
+
+msgid "Listen to the village..."
+msgstr "Dengarkan desa..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "Dinyalakan untuk malam: ikan malam menyambar sedikit lebih cepat di perjalanan ini."
@@ -6631,6 +6654,9 @@ msgstr "LCD saku"
 msgid "Pock’ts’heavy’ today’"
 msgstr "Ko’cek’be’rat’ha’ri’i’ni’"
 
+msgid "Pray"
+msgstr "Berdoa"
+
 msgid "Prefers"
 msgstr "Lebih suka"
 
@@ -7300,6 +7326,10 @@ msgstr "Sedih"
 msgid "Saddled Up"
 msgstr "Siap Berpelana"
 
+#. data/land_games.json: safe_fishing_prayer.name (a land game: Sinoi off the line)
+msgid "Safe Fishing Prayer"
+msgstr "Doa Memancing Selamat"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "Perahu layar kecil"
@@ -7736,6 +7766,14 @@ msgstr "Sisik Berkilau"
 msgid "Shiny Shelf"
 msgstr "Rak Berkilau"
 
+#. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
+msgid "Shoo the Soreno"
+msgstr "Usir Soreno"
+
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Shoo them!"
+msgstr "Usir mereka!"
+
 msgid "Shore"
 msgstr "Pantai"
 
@@ -8157,6 +8195,14 @@ msgstr "Ada yang menggigit!"
 #. data/fish.json: tobilula.lore
 msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
 msgstr "Kadang ombak pecah menjadi ratusan ikan biru kecil yang berdengung di atas air dengan empat sayap bening. Seekor Magatum sedang mengejar mereka."
+
+#. data/road_events.json: soreno_sacks.title (an event on the road; kid friendly, plain words)
+msgid "Sorenos in the sacks"
+msgstr "Soreno di dalam karung"
+
+#. data/land_games.json: shoo_the_soreno.hint (how to play it)
+msgid "Sorenos poke out round the grain sack. Tap each one before it runs off with a mouthful of grain."
+msgstr "Soreno mengintip di sekitar karung biji. Ketuk masing-masing sebelum kabur membawa semulut biji."
 
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "Maaf! Muat ulang untuk bermain lagi. Gimnya akan menawarkan untuk melaporkan apa yang terjadi."
@@ -8841,6 +8887,9 @@ msgstr "Tanggal di kalender Vraki. Hari baru dimulai saat Sinoi tidur. Ketuk unt
 msgid "The Deep"
 msgstr "Laut Dalam"
 
+msgid "The docks pray once a day. Come back tomorrow."
+msgstr "Dermaga berdoa sekali sehari. Datang lagi besok."
+
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "Pantai timur, dari tanjung Aldemeri sampai Tastyleaf."
@@ -9049,6 +9098,15 @@ msgstr "Kawanan melompat di samping perahu. Usap melewatinya untuk menyerok yang
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "Laut antara tanjung Aldemeri dan Endlessfog, di timur Kerajaan Sanbi."
 
+msgid "The sea didn't hear him today."
+msgstr "Laut tidak mendengarnya hari ini."
+
+msgid "The sea listened"
+msgstr "Laut mendengar"
+
+msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
+msgstr "Laut mendengar. Setiap pertarungan ikan dimulai sedikit lebih penuh sampai dia tidur."
+
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "Zona laut tujuan dia berlayar. Ketuk untuk peta laut: setiap zona adalah perairan tersendiri."
 
@@ -9119,6 +9177,10 @@ msgstr "Hadiah True King. Mulai sekarang, berkahnya: setiap Sanbi yang Sinoi tan
 
 msgid "The True Sanbi King"
 msgstr "Raja Sanbi Sejati"
+
+#. data/land_games.json: safe_fishing_prayer.hint (how to play it)
+msgid "The village drums a call to the sea. Listen, then drum it back on L and R, beat for beat."
+msgstr "Desa menabuh seruan untuk laut. Dengarkan, lalu tabuh balik di L dan R, ketukan demi ketukan."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -10287,6 +10349,9 @@ msgstr "Simpananmu sendiri sudah kembali."
 
 msgid "Your rod"
 msgstr "Joranmu"
+
+msgid "Your turn: drum it back!"
+msgstr "Giliranmu: tabuh balik!"
 
 msgid "Yours"
 msgstr "Milikmu"

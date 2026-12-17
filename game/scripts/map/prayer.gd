@@ -1,0 +1,66 @@
+class_name Prayer
+extends RefCounted
+## The Safe Fishing Prayer (issue #752; the World Lore's Kingdoms.md, Sanbi ›
+## Festivals: "Everyday, some people can be seen by the dock flailing their
+## arms and feet in a rhythmic beat while looking at the sea and chanting
+## fishing songs in hopes it will catch the sea's attention and listen to
+## their request"). Once a day at the Sanbi docks Sinoi joins in: the land
+## game "safe_fishing_prayer", the village drumming a call and Sinoi drumming
+## it back. Won, the sea listened: every fish fight for the rest of that day
+## starts a little fuller. Its numbers are land_games.json "prayer".
+##
+##   Prayer.here("Sanbi")              # true where the docks pray
+##   Prayer.done_today(save)           # already prayed today, won or lost
+##   Prayer.record(save, won)          # after the game
+##   Prayer.head_start(save)           # 0.05 for the rest of a day it was won
+
+const KEY := "prayer"
+
+
+static func config() -> Dictionary:
+	return LandGames.data().get(KEY, {})
+
+
+## The land game it plays.
+static func game() -> String:
+	return str(config().get("game", "safe_fishing_prayer"))
+
+
+static func here(place: String) -> bool:
+	return (config().get("places", []) as Array).has(place)
+
+
+static func _today(save: Dictionary) -> int:
+	return int(save.get("play", {}).get("day", 1))
+
+
+## True once Sinoi prayed today, won or lost: once a day.
+static func done_today(save: Dictionary) -> bool:
+	var p: Dictionary = save.get("play", {}).get(KEY, {})
+	return int(p.get("day", 0)) == _today(save)
+
+
+## True for the rest of a day the sea listened.
+static func blessed(save: Dictionary) -> bool:
+	var p: Dictionary = save.get("play", {}).get(KEY, {})
+	return int(p.get("day", 0)) == _today(save) and bool(p.get("won", false))
+
+
+## How much fuller every fish fight starts today (0 unless blessed).
+static func head_start(save: Dictionary) -> float:
+	return float(config().get("head_start", 0.05)) if blessed(save) else 0.0
+
+
+## How many bars the village's call has in this season: longer as the year
+## goes on (spring's the shortest).
+static func phrase(save: Dictionary) -> int:
+	return maxi(int((config().get("phrase", {}) as Dictionary).get(Seasons.now(save), 1)), 1)
+
+
+## The tuning the game gets on top of its own: this season's phrase.
+static func overrides(save: Dictionary) -> Dictionary:
+	return {"phrase": phrase(save)}
+
+
+static func record(save: Dictionary, won: bool) -> void:
+	save.play[KEY] = {"day": _today(save), "won": won}

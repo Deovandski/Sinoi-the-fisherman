@@ -194,6 +194,10 @@ msgstr ""
 msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
 msgstr ""
 
+#. data/road_events.json: soreno_sacks.text (an event on the road; kid friendly, plain words)
+msgid "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat."
+msgstr ""
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr ""
@@ -1233,6 +1237,10 @@ msgstr ""
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Back to %s"
+msgstr ""
+
+#: scripts/prayer_screen.gd
+msgid "Back to the map"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -3363,6 +3371,14 @@ msgstr ""
 msgid "Every catch is worth 20% more."
 msgstr ""
 
+#: scripts/ui/explainers.gd
+msgid "Every day people drum and chant on the Sanbi docks so the sea listens. Join in once a day: drum the village's call back, and if the sea hears, every fish fight that day starts a little fuller."
+msgstr ""
+
+#: scripts/prayer_screen.gd
+msgid "Every day, people dance on the docks and chant to the sea, hoping it listens."
+msgstr ""
+
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr ""
@@ -4940,6 +4956,10 @@ msgstr ""
 msgid "He collapses, then wakes"
 msgstr ""
 
+#: scripts/sinoi_screen.gd
+msgid "He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."
+msgstr ""
+
 #: scripts/game_over.gd
 #, c-format
 msgid "He fished for %d day."
@@ -5907,6 +5927,10 @@ msgstr ""
 msgid "Let it run..."
 msgstr ""
 
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Let them be"
+msgstr ""
+
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr ""
@@ -5986,6 +6010,10 @@ msgstr ""
 
 #: scripts/ui/share_link.gd
 msgid "Link copied. Paste it in a message or a post."
+msgstr ""
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Listen to the village..."
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -6189,6 +6217,7 @@ msgstr ""
 #: scripts/embassy_screen.gd
 #: scripts/inn_screen.gd
 #: scripts/market_screen.gd
+#: scripts/prayer_screen.gd
 #: scripts/roundie_screen.gd
 #: scripts/shark_screen.gd
 #: scripts/sinoi_screen.gd
@@ -7732,6 +7761,10 @@ msgstr ""
 msgid "Pock’ts’heavy’ today’"
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Pray"
+msgstr ""
+
 #: scripts/sounds_screen.gd
 msgid "Prefers"
 msgstr ""
@@ -8525,6 +8558,13 @@ msgstr ""
 msgid "Saddled Up"
 msgstr ""
 
+#. data/land_games.json: safe_fishing_prayer.name (a land game: Sinoi off the line)
+#: scripts/play_map.gd
+#: scripts/prayer_screen.gd
+#: scripts/ui/explainers.gd
+msgid "Safe Fishing Prayer"
+msgstr ""
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr ""
@@ -9014,6 +9054,14 @@ msgstr ""
 
 #. data/achievements.json: shiny_shelf.name
 msgid "Shiny Shelf"
+msgstr ""
+
+#. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
+msgid "Shoo the Soreno"
+msgstr ""
+
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Shoo them!"
 msgstr ""
 
 #: scripts/map/travel.gd
@@ -9529,6 +9577,14 @@ msgstr ""
 
 #. data/fish.json: tobilula.lore
 msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
+msgstr ""
+
+#. data/road_events.json: soreno_sacks.title (an event on the road; kid friendly, plain words)
+msgid "Sorenos in the sacks"
+msgstr ""
+
+#. data/land_games.json: shoo_the_soreno.hint (how to play it)
+msgid "Sorenos poke out round the grain sack. Tap each one before it runs off with a mouthful of grain."
 msgstr ""
 
 #: scripts/autoload/lifecycle.gd
@@ -10313,6 +10369,10 @@ msgstr ""
 msgid "The Deep"
 msgstr ""
 
+#: scripts/prayer_screen.gd
+msgid "The docks pray once a day. Come back tomorrow."
+msgstr ""
+
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr ""
@@ -10551,6 +10611,18 @@ msgstr ""
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr ""
 
+#: scripts/prayer_screen.gd
+msgid "The sea didn't hear him today."
+msgstr ""
+
+#: scripts/sinoi_screen.gd
+msgid "The sea listened"
+msgstr ""
+
+#: scripts/prayer_screen.gd
+msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr ""
@@ -10637,6 +10709,10 @@ msgstr ""
 
 #: scripts/debug_menu.gd
 msgid "The True Sanbi King"
+msgstr ""
+
+#. data/land_games.json: safe_fishing_prayer.hint (how to play it)
+msgid "The village drums a call to the sea. Listen, then drum it back on L and R, beat for beat."
 msgstr ""
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
@@ -12003,6 +12079,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Your rod"
+msgstr ""
+
+#: scripts/fight/modes/tap_tempo.gd
+msgid "Your turn: drum it back!"
 msgstr ""
 
 #: scripts/market_screen.gd

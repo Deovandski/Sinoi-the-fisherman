@@ -2128,9 +2128,47 @@ def draw_marker_beast():
     return img
 
 
+def draw_marker_soreno():
+    """A Soreno (#752), the World Lore's grain pest: a small rat-and-shrew,
+    brown-grey, with a long thin tail and a pointed snout (Fauna.md)."""
+    img = new(12, 12)
+    ellipse(img, 5, 7, 3, 2, "grey_dk")     # body
+    ellipse(img, 5, 7, 2, 1, "grey")
+    disc(img, 8, 6, 2, "grey_dk")           # head
+    put(img, 10, 7, "pink_lt")              # pointed snout
+    put(img, 11, 7, "pink_lt")
+    put(img, 8, 3, "grey")                  # ears
+    put(img, 7, 4, "grey")
+    put(img, 9, 5, "ink")                   # eye
+    put(img, 4, 9, "grey_dk")               # feet
+    put(img, 7, 9, "grey_dk")
+    line(img, 2, 7, 0, 10, "pink_lt")       # long thin tail
+    outline(img)
+    return img
+
+
+def draw_prize_sack():
+    """Shoo the Soreno's prize (#752): a grain sack, tied at the top, with
+    grain spilling at its foot. 16 x 16."""
+    img = new(16, 16)
+    ellipse(img, 8, 10, 5, 5, "tan")        # the sack
+    ellipse(img, 8, 10, 4, 4, "sand")
+    rect(img, 6, 3, 10, 5, "tan")           # the neck
+    rect(img, 6, 5, 10, 5, "wood_dk")       # the tie
+    put(img, 5, 2, "tan")
+    put(img, 11, 2, "tan")
+    for x, y in ((6, 9), (9, 11), (7, 12), (10, 8)):
+        put(img, x, y, "tan")               # stitches
+    outline(img)
+    for x in (2, 3, 13, 14):                # grain spilled at the foot
+        put(img, x, 15, "gold")
+    return img
+
+
 def build_land_markers():
-    for name, img in (("sinoi", draw_marker_sinoi()), ("boat", draw_marker_boat()), ("beast", draw_marker_beast())):
+    for name, img in (("sinoi", draw_marker_sinoi()), ("boat", draw_marker_boat()), ("beast", draw_marker_beast()), ("soreno", draw_marker_soreno())):
         save(img, os.path.join(OUT, "land", "hero_%s_marker12.png" % name))
+    save(draw_prize_sack(), os.path.join(OUT, "land", "prize_sack.png"))
 
 
 def draw_grill_fish():

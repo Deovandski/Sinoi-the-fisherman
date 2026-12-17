@@ -71,8 +71,19 @@ static func wide_frame() -> bool:
 static func hero_art(hero: String) -> Texture2D:
 	if hero == "":
 		return null
+	return _art("hero_%s_marker12" % hero)
+
+
+## What a land game's thieves are after (#752): "sack" for Shoo the
+## Soreno's grain sack (assets/land/prize_<prize>.png); null for "".
+static func prize_art(prize: String) -> Texture2D:
+	return null if prize == "" else _art("prize_%s" % prize)
+
+
+## A land picture: the illustrator's, else the placeholder.
+static func _art(name: String) -> Texture2D:
 	for folder in ["res://assets/illustrations/land/", "res://assets/land/", "res://assets/placeholder/land/"]:
-		var path := "%shero_%s_marker12.png" % [folder, hero]
+		var path := "%s%s.png" % [folder, name]
 		if ResourceLoader.exists(path):
 			return load(path)
 	return null
@@ -93,4 +104,5 @@ static func create(id: String, side: float, overrides := {}, difficulty := -1.0,
 	var mode := FightCatalog.create(str(e.engine), side, tuning, difficulty)
 	if mode != null:
 		mode.hero = hero_art(hero if hero != "" else str(e.get("hero", "")))
+		mode.prize = prize_art(str(e.get("prize", "")))
 	return mode

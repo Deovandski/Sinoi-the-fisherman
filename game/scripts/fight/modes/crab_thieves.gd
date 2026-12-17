@@ -103,9 +103,15 @@ func autoplay(_delta: float) -> Dictionary:
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
-	# The hooked fish in the middle, hanging from the line (#180), wriggling.
 	var c := center()
 	var k := side / 120.0 * 1.5      # big enough to read, on any box size
+	if prize != null:
+		# A land game's prize instead of the fish (Shoo the Soreno's sack, #752).
+		var s := prize.get_size() * roundf(k)
+		canvas.draw_texture_rect(prize, Rect2((c - s / 2.0).round(), s), false)
+		_draw_holes(canvas)
+		return
+	# The hooked fish in the middle, hanging from the line (#180), wriggling.
 	var sway := sin(time * 5.0) * 0.25
 	var hook := c + Vector2(0, -12.0 * k)
 	canvas.draw_line(Vector2(c.x, 0), hook, Color(1, 1, 1, 0.5), 1.0)
@@ -117,6 +123,11 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	var tail := hook + d * 12.5 * k
 	canvas.draw_colored_polygon(PackedVector2Array([tail, tail + (d * 4.0 + d.orthogonal() * 4.0) * k, tail + (d * 4.0 - d.orthogonal() * 4.0) * k]), Color("8b9bb4"))
 	canvas.draw_circle(hook + (d * 3.0 + d.orthogonal() * 1.5) * k, 0.8 * k, Color("181425"))
+	_draw_holes(canvas)
+
+
+## The holes, their buttons and whatever is up out of them.
+func _draw_holes(canvas: CanvasItem) -> void:
 	for i in HOLES:
 		var h := hole(i)
 		canvas.draw_circle(h, 7.0, Color(0, 0, 0, 0.4))

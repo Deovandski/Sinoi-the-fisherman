@@ -175,6 +175,10 @@ msgstr "Une vessie de Rusiara séchée qui bourdonne encore quand on souffle ded
 msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
 msgstr "Une vessie de Rusiara séchée. Elle bourdonne encore quand on souffle dedans : un sifflet."
 
+#. data/road_events.json: soreno_sacks.text (an event on the road; kid friendly, plain words)
+msgid "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat."
+msgstr "Un fermier partage le feu de camp de Sinoi. La nuit, des Sorenos sortent en masse de ses sacs de grain, à la recherche de tout ce qui se mange."
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Une plume d'un Winga Hash noyé, prise à la ligne. Toute ambassade la prend comme preuve pour une prime Hash."
@@ -1086,6 +1090,9 @@ msgstr "Reviens sur l'anneau !"
 #, c-format
 msgid "Back to %s"
 msgstr "Retour à %s"
+
+msgid "Back to the map"
+msgstr "Retour à la carte"
 
 msgid "Background & Day/Night Cycle"
 msgstr "Décor et cycle jour/nuit"
@@ -2931,6 +2938,12 @@ msgstr "Tous les succès sont débloqués ou sont déjà des quêtes."
 msgid "Every catch is worth 20% more."
 msgstr "Chaque prise vaut 20 pour cent de plus."
 
+msgid "Every day people drum and chant on the Sanbi docks so the sea listens. Join in once a day: drum the village's call back, and if the sea hears, every fish fight that day starts a little fuller."
+msgstr "Chaque jour, des gens tambourinent et chantent sur les quais de Sanbi pour que la mer écoute. Joins-toi à eux une fois par jour : renvoie l'appel du village au tambour, et si la mer l'entend, chaque combat de poisson ce jour-là commence un peu plus rempli."
+
+msgid "Every day, people dance on the docks and chant to the sea, hoping it listens."
+msgstr "Chaque jour, des gens dansent sur les quais et chantent pour la mer, en espérant qu'elle écoute."
+
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "Chaque fête de Deltacross a son histoire d’inconnu charmant parti avant l’aube. Les gens accusent le Botoruka."
@@ -4327,6 +4340,9 @@ msgstr "Il s'effondre et son âme s'en va (game over)"
 msgid "He collapses, then wakes"
 msgstr "Il s'effondre, puis se réveille"
 
+msgid "He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."
+msgstr "Il a joué la Prière de la pêche sûre aujourd'hui : chaque combat de poisson commence un peu plus rempli jusqu'à ce qu'il dorme."
+
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
@@ -5142,6 +5158,10 @@ msgstr "Le laisser partir"
 msgid "Let it run..."
 msgstr "Laisse-le filer..."
 
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Let them be"
+msgstr "Laisse-les"
+
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "Les laisser fouiller"
@@ -5216,6 +5236,9 @@ msgstr "Garde de la ligne"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Lien copié. Colle-le dans un message ou une publication."
+
+msgid "Listen to the village..."
+msgstr "Écoute le village..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "Allumée pour la nuit : la nuit, ça mord un peu plus tôt pendant cette sortie."
@@ -6678,6 +6701,9 @@ msgstr "LCD de poche"
 msgid "Pock’ts’heavy’ today’"
 msgstr "Po’ches’lour’des’au’jour’d’hui’"
 
+msgid "Pray"
+msgstr "Prier"
+
 msgid "Prefers"
 msgstr "Préfère"
 
@@ -7347,6 +7373,10 @@ msgstr "Triste"
 msgid "Saddled Up"
 msgstr "En selle"
 
+#. data/land_games.json: safe_fishing_prayer.name (a land game: Sinoi off the line)
+msgid "Safe Fishing Prayer"
+msgstr "Prière de la pêche sûre"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "Petit voilier"
@@ -7788,6 +7818,14 @@ msgstr "Écailles brillantes"
 msgid "Shiny Shelf"
 msgstr "Étagère brillante"
 
+#. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
+msgid "Shoo the Soreno"
+msgstr "Chasse les Sorenos"
+
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Shoo them!"
+msgstr "Chasse-les !"
+
 msgid "Shore"
 msgstr "Rivage"
 
@@ -8212,6 +8250,14 @@ msgstr "Ça mord !"
 #. data/fish.json: tobilula.lore
 msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
 msgstr "Parfois les vagues éclatent en centaines de petits poissons bleus qui bourdonnent sur l’eau avec quatre ailes claires. Un Magatum les poursuit."
+
+#. data/road_events.json: soreno_sacks.title (an event on the road; kid friendly, plain words)
+msgid "Sorenos in the sacks"
+msgstr "Des Sorenos dans les sacs"
+
+#. data/land_games.json: shoo_the_soreno.hint (how to play it)
+msgid "Sorenos poke out round the grain sack. Tap each one before it runs off with a mouthful of grain."
+msgstr "Des Sorenos pointent le nez autour du sac de grain. Touche chacun avant qu'il ne file avec une bouchée de grain."
 
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "Désolé ! Recharge pour rejouer. Le jeu te proposera de signaler ce qui s’est passé."
@@ -8896,6 +8942,9 @@ msgstr "La date dans le calendrier Vraki. Un nouveau jour commence quand Sinoi d
 msgid "The Deep"
 msgstr "Les Abysses"
 
+msgid "The docks pray once a day. Come back tomorrow."
+msgstr "Les quais prient une fois par jour. Reviens demain."
+
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "La côte est, du cap d'Aldemeri jusqu'à Tastyleaf."
@@ -9104,6 +9153,15 @@ msgstr "Le banc saute près du bateau. Glisse à travers pour ramasser les saute
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "La mer entre le cap d'Aldemeri et Endlessfog, à l'est du royaume de Sanbi."
 
+msgid "The sea didn't hear him today."
+msgstr "La mer ne l'a pas entendu aujourd'hui."
+
+msgid "The sea listened"
+msgstr "La mer a écouté"
+
+msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
+msgstr "La mer a écouté. Chaque combat de poisson commence un peu plus rempli jusqu'à ce qu'il dorme."
+
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "La zone de mer vers laquelle il navigue. Touche pour la carte marine : chaque zone est une eau à part où pêcher."
 
@@ -9174,6 +9232,10 @@ msgstr "Le cadeau du True King. Désormais, sa bénédiction : chaque Sanbi que 
 
 msgid "The True Sanbi King"
 msgstr "Le Vrai Roi Sanbi"
+
+#. data/land_games.json: safe_fishing_prayer.hint (how to play it)
+msgid "The village drums a call to the sea. Listen, then drum it back on L and R, beat for beat."
+msgstr "Le village tambourine un appel à la mer. Écoute, puis renvoie-le sur L et R, battement pour battement."
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -10347,6 +10409,9 @@ msgstr "Votre sauvegarde est de retour."
 
 msgid "Your rod"
 msgstr "Ta canne"
+
+msgid "Your turn: drum it back!"
+msgstr "À toi : renvoie-le au tambour !"
 
 msgid "Yours"
 msgstr "À toi"

@@ -112,6 +112,10 @@ func _build() -> void:
 	if TrueKing.met(_save):
 		_box.add_child(_label(tr("The True King's blessing"), 9, Color("ffd166")))
 		_box.add_child(_label(tr("Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."), 7, Color("9fc3d6")))
+	# The Safe Fishing Prayer's blessing, for the rest of the day (#752).
+	if Prayer.blessed(_save):
+		_box.add_child(_label(tr("The sea listened"), 9, Color("ffd166")))
+		_box.add_child(_label(tr("He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."), 7, Color("9fc3d6")))
 	# Trinkets from the White Roundies (issue #161).
 	var mine := Roundies.owned(_save)
 	if not mine.is_empty():

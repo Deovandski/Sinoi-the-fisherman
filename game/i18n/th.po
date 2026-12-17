@@ -175,6 +175,10 @@ msgstr "กระเพาะลมรูเซียราตากแห้ง
 msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
 msgstr "กระเพาะลมรูเซียราตากแห้ง เป่าแล้วยังดังหึ่ง ๆ เป็นนกหวีดดนตรี"
 
+#. data/road_events.json: soreno_sacks.text (an event on the road; kid friendly, plain words)
+msgid "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat."
+msgstr "ชาวนาคนหนึ่งมานั่งผิงไฟกองเดียวกับซีนอย พอตกกลางคืน โซเรโนก็กรูออกมาจากกระสอบข้าวของเขา หาอะไรก็ได้ที่กินได้"
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "ขนของวิงกาแฮชที่จมน้ำตาย ติดมากับสายเบ็ด สถานทูตไหนก็รับเป็นหลักฐานสำหรับค่าหัวแฮช"
@@ -1083,6 +1087,9 @@ msgstr "กลับไปที่วง!"
 #, c-format
 msgid "Back to %s"
 msgstr "กลับไป %s"
+
+msgid "Back to the map"
+msgstr "กลับไปที่แผนที่"
 
 msgid "Background & Day/Night Cycle"
 msgstr "ฉากหลังและกลางวัน/กลางคืน"
@@ -2897,6 +2904,12 @@ msgstr "ความสำเร็จทุกอย่างปลดล็อ
 msgid "Every catch is worth 20% more."
 msgstr "ปลาทุกตัวมีค่าเพิ่ม 20%"
 
+msgid "Every day people drum and chant on the Sanbi docks so the sea listens. Join in once a day: drum the village's call back, and if the sea hears, every fish fight that day starts a little fuller."
+msgstr "ทุกวันผู้คนตีกลองและร้องเพลงที่ท่าเรือซันบีเพื่อให้ทะเลรับฟัง เข้าร่วมได้วันละครั้ง: ตีกลองตอบเสียงเรียกของหมู่บ้าน ถ้าทะเลได้ยิน การสู้กับปลาทุกครั้งในวันนั้นจะเริ่มด้วยเกจที่เต็มขึ้นอีกนิด"
+
+msgid "Every day, people dance on the docks and chant to the sea, hoping it listens."
+msgstr "ทุกวัน ผู้คนเต้นรำที่ท่าเรือและร้องเพลงให้ทะเล หวังว่าทะเลจะรับฟัง"
+
 #. data/fish.json: botoruka.lore
 msgid "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka."
 msgstr "ทุกงานเลี้ยงในเดลตาครอสมีเรื่องคนแปลกหน้าหน้าตาดีที่จากไปก่อนรุ่งสาง ชาวบ้านโทษโบโทรูกา"
@@ -4287,6 +4300,9 @@ msgstr "เขาล้มพับ และวิญญาณจากไป (
 msgid "He collapses, then wakes"
 msgstr "เขาล้มพับ แล้วตื่นขึ้น"
 
+msgid "He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."
+msgstr "วันนี้เขาตีกลองคำอธิษฐานประมงปลอดภัยแล้ว: การสู้กับปลาทุกครั้งจะเริ่มเต็มขึ้นอีกนิดจนกว่าเขาจะนอน"
+
 #, c-format
 msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
@@ -5099,6 +5115,10 @@ msgstr "ปล่อยคืน"
 msgid "Let it run..."
 msgstr "ปล่อยให้มันวิ่ง..."
 
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Let them be"
+msgstr "ปล่อยมันไป"
+
 #. data/road_events.json: sundeath_patrol: a choice (a button)
 msgid "Let them look"
 msgstr "ให้พวกเขาตรวจ"
@@ -5173,6 +5193,9 @@ msgstr "เฝ้าสาย"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "คัดลอกลิงก์แล้ว วางในข้อความหรือโพสต์ได้เลย"
+
+msgid "Listen to the village..."
+msgstr "ฟังหมู่บ้าน..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "จุดไว้สำหรับคืนนี้: ทริปนี้ปลากลางคืนกินเหยื่อเร็วขึ้นนิดหน่อย"
@@ -6631,6 +6654,9 @@ msgstr "จอ LCD พกพา"
 msgid "Pock’ts’heavy’ today’"
 msgstr "วัน’นี้’กระเป๋า’หนัก’"
 
+msgid "Pray"
+msgstr "อธิษฐาน"
+
 msgid "Prefers"
 msgstr "ชอบ"
 
@@ -7300,6 +7326,10 @@ msgstr "เศร้า"
 msgid "Saddled Up"
 msgstr "ขึ้นอานแล้ว"
 
+#. data/land_games.json: safe_fishing_prayer.name (a land game: Sinoi off the line)
+msgid "Safe Fishing Prayer"
+msgstr "คำอธิษฐานประมงปลอดภัย"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "เรือใบลำเล็ก"
@@ -7736,6 +7766,14 @@ msgstr "เกล็ดแวววาว"
 msgid "Shiny Shelf"
 msgstr "ชั้นวางแวววาว"
 
+#. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
+msgid "Shoo the Soreno"
+msgstr "ไล่โซเรโน"
+
+#. data/road_events.json: soreno_sacks: a choice (a button)
+msgid "Shoo them!"
+msgstr "ไล่มันไป!"
+
 msgid "Shore"
 msgstr "ชายฝั่ง"
 
@@ -8157,6 +8195,14 @@ msgstr "มีอะไรมากินเหยื่อ!"
 #. data/fish.json: tobilula.lore
 msgid "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them."
 msgstr "บางทีคลื่นก็แตกเป็นปลาสีฟ้าตัวเล็กนับร้อย บินหึ่งเหนือน้ำด้วยปีกใสสี่ปีก มากาตุมกำลังไล่พวกมัน"
+
+#. data/road_events.json: soreno_sacks.title (an event on the road; kid friendly, plain words)
+msgid "Sorenos in the sacks"
+msgstr "โซเรโนในกระสอบ"
+
+#. data/land_games.json: shoo_the_soreno.hint (how to play it)
+msgid "Sorenos poke out round the grain sack. Tap each one before it runs off with a mouthful of grain."
+msgstr "โซเรโนโผล่หัวรอบกระสอบข้าว แตะทีละตัวก่อนที่มันจะคาบข้าวเต็มปากหนีไป"
 
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "ขอโทษนะ! โหลดใหม่เพื่อเล่นต่อ เกมจะเสนอให้รายงานสิ่งที่เกิดขึ้น"
@@ -8841,6 +8887,9 @@ msgstr "วันที่ตามปฏิทินวรากี วัน�
 msgid "The Deep"
 msgstr "ทะเลลึก"
 
+msgid "The docks pray once a day. Come back tomorrow."
+msgstr "ท่าเรืออธิษฐานวันละครั้ง พรุ่งนี้มาใหม่นะ"
+
 #. data/water_map.json: S8.where
 msgid "The east coast, from the Aldemeri headland up to Tastyleaf."
 msgstr "ชายฝั่งตะวันออก จากแหลมอัลเดเมรีขึ้นไปถึงเทสตีลีฟ"
@@ -9049,6 +9098,15 @@ msgstr "ฝูงกระโดดผ่านข้างเรือ ลา�
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
 msgstr "ทะเลระหว่างแหลมอัลเดเมรีกับเอนด์เลสฟอก ทางตะวันออกของอาณาจักรซันบี"
 
+msgid "The sea didn't hear him today."
+msgstr "วันนี้ทะเลไม่ได้ยินเขา"
+
+msgid "The sea listened"
+msgstr "ทะเลรับฟังแล้ว"
+
+msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
+msgstr "ทะเลรับฟังแล้ว การสู้กับปลาทุกครั้งจะเริ่มเต็มขึ้นอีกนิดจนกว่าเขาจะนอน"
+
 msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
 msgstr "โซนทะเลที่เขาจะแล่นเรือไป แตะเพื่อเปิดแผนที่เดินเรือ: แต่ละโซนเป็นแหล่งน้ำต่างกัน"
 
@@ -9119,6 +9177,10 @@ msgstr "ของขวัญจากราชาที่แท้จริง
 
 msgid "The True Sanbi King"
 msgstr "«ราชาซันบีที่แท้จริง»"
+
+#. data/land_games.json: safe_fishing_prayer.hint (how to play it)
+msgid "The village drums a call to the sea. Listen, then drum it back on L and R, beat for beat."
+msgstr "หมู่บ้านตีกลองเรียกทะเล ฟังให้ดี แล้วตีตอบบน L และ R ทีละจังหวะ"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -10287,6 +10349,9 @@ msgstr "เซฟของคุณกลับมาแล้ว"
 
 msgid "Your rod"
 msgstr "คันเบ็ดของคุณ"
+
+msgid "Your turn: drum it back!"
+msgstr "ตาคุณแล้ว: ตีตอบกลับไป!"
 
 msgid "Yours"
 msgstr "ของคุณ"
