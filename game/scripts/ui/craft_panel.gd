@@ -102,6 +102,7 @@ func _build() -> void:
 		_box.add_child(UiParts.paragraph(on, 7, Color("b5e6ff")))
 	# Every recipe, the ones he knows first; the rest are greyed out, with
 	# why (Deovandski, on #507).
+	_box.add_child(_clean_card())
 	var known := Crafting.known(_save)
 	for r in known:
 		_box.add_child(_card(r, true))
@@ -162,6 +163,108 @@ func _card(r: Dictionary, known: bool) -> PanelContainer:
 		note.set_meta("why", str(r.id))
 		col.add_child(note)
 	return card
+
+
+## Clean the Catch (issue #745): a fish with parts in, Fish Meal and its
+## parts out. One button per kind of fish and quality he holds.
+func _clean_card() -> PanelContainer:
+	var card := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("262435")
+	var fish := Crafting.cleanable(_bag)
+	style.border_color = Color("8b6d9c") if not fish.is_empty() else Color("3a4466")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(4)
+	card.add_theme_stylebox_override("panel", style)
+	card.set_meta("clean", true)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	card.add_child(col)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 3)
+	var pic := TextureRect.new()
+	pic.texture = FishCatalog.art(str(Crafting.clean_rules().get("meal", "junk_fish_meal")), 16)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(pic)
+	head.add_child(UiParts.line(tr("Clean the Catch"), 9, Color("f3e3b3")))
+	col.add_child(head)
+	col.add_child(UiParts.paragraph(tr("Takes: one fish with parts (%d held)") % fish.size(), 7, Color("c0cbdc")))
+	col.add_child(UiParts.paragraph(tr("Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."), 7, Color("9fc3d6")))
+	var game: Dictionary = Crafting.game(Crafting.clean_game())
+	col.add_child(UiParts.paragraph(tr("Craft game: %s") % tr(str(game.get("name", Crafting.clean_game()))), 7, Color("b55088")))
+	var energy := int(_save.play.get("energy", 0)) >= Crafting.bars()
+	var groups := {}
+	for p in fish:
+		var key := "%s|%d" % [p.item, int(p.get("data", {}).get("quality", 0))]
+		if not groups.has(key):
+			groups[key] = p
+	for key in groups:
+		var p: Dictionary = groups[key]
+		var name := tr(str(FishCatalog.entry(str(p.item)).get("name", p.item)))
+		var quality := tr(Crafting.quality_name(int(p.get("data", {}).get("quality", 0))))
+		var b := UiParts.button(tr("Clean: %s (%s)") % [name, quality], func(): _clean(p), 8)
+		b.disabled = not energy
+		b.set_meta("clean", str(p.item))
+		col.add_child(b)
+	var why := ""
+	if fish.is_empty():
+		why = tr("No fish with parts in the backpack.")
+	elif not energy:
+		why = tr("No energy left.")
+	if why != "":
+		col.add_child(UiParts.paragraph(why, 7, Color("f6a66f")))
+	return card
+
+
+func _clean(piece: Dictionary) -> void:
+	if _run != null or not Crafting.can_clean(_save, _bag):
+		return
+	var spent := Crafting.start_clean(_save, _bag, piece)
+	if spent.is_empty():
+		return
+	if str(spent.get("outcome", "")) != "" and _outcome == "":
+		_outcome = str(spent.outcome)
+	var fish_data: Dictionary = spent.fish
+	get_node("/root/SaveManager").save_local()
+	Sound.play("pack")
+	_run = LandGameRun.new()
+	_run.stage_top = 18.0
+	add_child(_run)
+	var id := Crafting.clean_game()
+	_run.hold = FightStage.first_time_hold(_save, "land:" + id)
+	_run.start(id, tr(str(Crafting.game(id).get("name", id))))
+	_run.finished.connect(func(won: bool): _done_clean(fish_data, won), CONNECT_ONE_SHOT)
+
+
+func _done_clean(fish_data: Dictionary, won: bool) -> void:
+	var made := Crafting.clean(_save, _bag, fish_data, won)
+	get_node("/root/SaveManager").save_local()
+	await get_tree().create_timer(1.0).timeout
+	_run.queue_free()
+	_run = null
+	_note = clean_words(fish_data, made)
+	_note_color = Color("ffd166") if won else Color("f6757a")
+	_note_value = int(made.value)
+	if _outcome == "threat" or _outcome == "lost":
+		close()
+		return
+	_build()
+
+
+## The line after a cleaning ("Sinoi cleaned the Sanbi: Fish Meal, Sanbi
+## Scales.").
+static func clean_words(fish_data: Dictionary, made: Dictionary) -> String:
+	var fish := TranslationServer.translate(str(FishCatalog.entry(str(fish_data.get("fish", ""))).get("name", "")))
+	if not bool(made.won):
+		return TranslationServer.translate("The cleaning went wrong: the %s is lost.") % fish
+	var names := []
+	for it in made.items:
+		names.append(TranslationServer.translate(str(Junk.entry(str(it.item)).get("name", it.item))))
+	var words := TranslationServer.translate("Sinoi cleaned the %s: %s.") % [fish, ", ".join(names)]
+	if not bool(made.packed):
+		words += " " + TranslationServer.translate("Not all of it fit in the backpack: the rest is in his hands.")
+	return words
 
 
 ## Why `r` can't be made now, in a few words ("" when it can): he has never

@@ -1,0 +1,8 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | Clean the Catch: a craft that turns a fish into Fish Meal and its parts, on Depth Lane ("Follow the spine.") | Claude, approved by Deovandski | Built | Deo, 2026-12-13: "I agree with all of it. Seems interesting." The parts come from the World Lore's Fauna entries (Q&A P13, P15). | [10 › Crafting](../10-main-loop.md) |
+| 2026-12-16 | The pieces are worth 1.1x the whole fish between them | Claude | Built | So cleaning is a choice, not a must (the issue's first guess). Fixed prices per part couldn't work: a Magatum sells for 10 to 400. *(inferred)* | data/crafting.json › clean |
+| 2026-12-16 | Only fish with parts can be cleaned | Claude | Built | Fish Meal alone (0 or 1) would only lose him money, and the meal buyers' 3x would make every fish worth cleaning for Gandew. *(inferred)* | data/fish.json › parts |
+| 2026-12-16 | Gandew and Tolerideme buy Fish Meal at 3x | Claude, approved by Deovandski | Built | The World Lore: Sanbi exports fish meal to Gandew and Tolerideme for farming (Kingdoms.md › Sanbi › Economy). | data/junk.json › meal_buyers |
+| 2026-12-16 | Tainhamu pouch finds: false teeth, rings, a pearl | Claude, approved by Deovandski | Built | Fauna › Tainhamu: "lost rings, Pearls and somebody's false teeth"; Somebody's False Teeth is in Natural and Crafted Resources (P15). | data/crafting.json › clean.pouch |
+| 2026-12-16 | An achievement for cleaning each kind of fish | Claude | Proposed | The issue's idea; left for later, since a new achievement needs its medal art and store entries. **Why: ask Deo** whether he wants it. | — |

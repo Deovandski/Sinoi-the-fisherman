@@ -147,10 +147,22 @@ static func worth(e: Dictionary, rng: RandomNumberGenerator) -> int:
 
 ## A market's factor for an item: stone buyers pay more for spent stones.
 static func factor(place: String, id: String) -> float:
-	var buyers: Dictionary = rules().get("stone_buyers", {})
-	if id == str(buyers.get("item", "")) and (buyers.get("places", []) as Array).has(place):
-		return float(buyers.get("factor", 1.0))
-	return 1.0
+	for rule in ["stone_buyers", "meal_buyers"]:   # meal: Gandew and Tolerideme farm with it (issue #745)
+		var buyers: Dictionary = rules().get(rule, {})
+		if id == str(buyers.get("item", "")) and (buyers.get("places", []) as Array).has(place):
+			return float(buyers.get("factor", 1.0))
+	# A fish part some places pay more for (Sanbi Scales and Magatum Belly at Sanbi).
+	return float((entry(id).get("markets", {}) as Dictionary).get(place, 1.0))
+
+
+## Whether `place` buys Fish Meal in bulk (issue #745).
+static func is_meal_buyer(place: String) -> bool:
+	return (rules().get("meal_buyers", {}).get("places", []) as Array).has(place)
+
+
+## A fish part, cut at the craft bench (issue #745).
+static func is_part(id: String) -> bool:
+	return str(entry(id).get("kind", "")) == "part"
 
 
 static func is_stone_buyer(place: String) -> bool:

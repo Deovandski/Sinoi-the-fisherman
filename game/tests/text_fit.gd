@@ -300,6 +300,24 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			save.play.craft_seen = []
 			await _popup(code, "inn › Craft, nothing known", CraftPanel.open(screen, TranslationServer.translate("At the inn.")))
 			save.play.craft_seen = seen_before
+			# Clean the Catch (issue #745): a fish to clean, Prime, and the
+			# longest cleaning line.
+			var bag_before: Variant = (save.play.backpack as Dictionary).duplicate(true) if save.play.has("backpack") else null
+			var cbag := Bags.backpack(save.play)
+			for f in ["botoruka", "tainhamu"]:
+				var cp := cbag.add_to_hand(f, 0, {"fish": f, "value": 40, "quality": 3, "size_cm": 80})
+				cbag.place(cp, cbag.first_fit(cp))
+			save.play.backpack = cbag.to_dict()
+			var clean_bench := CraftPanel.open(screen, TranslationServer.translate("At the inn."))
+			await _frames()
+			clean_bench.set("_note", CraftPanel.clean_words({"fish": "botoruka"}, {"won": true, "packed": false, "items": [{"item": "junk_fish_meal"}, {"item": "junk_somebodys_false_teeth"}, {"item": "junk_botoruka_frills"}]}))
+			clean_bench.set("_note_value", 44)
+			clean_bench.call("_build")
+			await _popup(code, "inn › Craft › Clean the Catch", clean_bench)
+			if bag_before == null:
+				save.play.erase("backpack")
+			else:
+				save.play.backpack = bag_before
 		"boat_chart":
 			# The chart with the most zones and the longest names: Triangle,
 			# Otherside Strait picked, so its lore line shows (issue #432).

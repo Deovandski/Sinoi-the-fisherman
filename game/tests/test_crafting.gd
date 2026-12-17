@@ -25,6 +25,9 @@ func _init() -> void:
 	_test_junk_rules()
 	_test_why_not()
 	_test_pocket()
+	_test_clean_rolls()
+	_test_cleaning()
+	_test_part_prices()
 	_check(SaveManagerScript.VERSION >= 52, "the save knows crafting (version 52)")
 	if _failures == 0:
 		print("CRAFTING OK")
@@ -236,6 +239,82 @@ func _test_pocket() -> void:
 	row.free()
 	_check(HudIcons.icon("auto") != null and HudIcons.icon("cut_bait").get_width() == 9 and HudIcons.icon("rakuja_gel").get_width() == 9, "the Pocket's icons")
 	_check(NoticeChips.GLYPHS.has("A"), "the badge's A")
+
+
+## Clean the Catch (issue #745): what a fish gives, the same in every game,
+## and worth a bit more than the whole fish between them.
+func _test_clean_rolls() -> void:
+	var with_parts := 0
+	for f in FishCatalog.entries():
+		var parts: Array = f.get("parts", [])
+		if parts.is_empty():
+			continue
+		with_parts += 1
+		_check(not Market.is_hash(str(f.id)), "%s: no Hash fish has parts" % f.id)
+		for slot in parts:
+			_check(str(slot) == "pouch" or Junk.is_part(str(slot)), "%s's %s is a part" % [f.id, slot])
+	_check(with_parts == 21, "the 21 fish the World Lore gives parts (%d)" % with_parts)
+	for item in Junk.items().filter(func(e): return str(e.get("kind", "")) == "part"):
+		_check(FishCatalog.art(str(item.id), 16) != null and FishCatalog.art(str(item.id), 32) != null, "%s has its pictures" % item.id)
+		_check(float(item.get("weight", 0)) == 0.0, "%s never comes up on the line" % item.id)
+	var sanbi := {"fish": "sanbi", "value": 20, "quality": 3, "size_cm": 70}
+	var a := Crafting.parts_for(sanbi, "Sanbi", 4)
+	_check(a == Crafting.parts_for(sanbi, "Sanbi", 4), "the same fish, day and place: the same cut, every game")
+	_check(str(a[0].item) == "junk_fish_meal", "Fish Meal first")
+	_check(a.size() == 3 and str(a[1].item) == "junk_sanbi_scales" and str(a[2].item) == "junk_fish_oil", "a Prime Sanbi: meal, scales and oil")
+	var total := 0
+	for p in a:
+		total += int(p.value)
+	_check(total == 22, "between them worth 1.1x the fish (%d)" % total)
+	_check(int(a[1].value) > int(a[2].value), "the scales are worth more than the oil")
+	var normal := Crafting.parts_for({"fish": "sanbi", "value": 12, "quality": 0, "size_cm": 50}, "Sanbi", 4)
+	_check(normal.size() == 2, "a Normal one: meal and one part")
+	_check(Crafting.parts_for({"fish": "hash_magatum", "value": 50, "quality": 3}, "Sanbi", 4).is_empty(), "a Hash fish can't be cleaned")
+	_check(Crafting.parts_for({"fish": "junk_old_boot", "value": 1}, "Sanbi", 4).is_empty(), "junk can't be cleaned")
+	# A Prime Tainhamu's second slot is a pouch find.
+	var pouch := Crafting.parts_for({"fish": "tainhamu", "value": 4, "quality": 3, "size_cm": 30}, "Sanbi", 2)
+	var finds: Array = Crafting.clean_rules().pouch.keys()
+	_check(pouch.size() == 3 and str(pouch[1].item) == "junk_tainhamu_roe" and finds.has(str(pouch[2].item)), "a Prime Tainhamu: meal, roe and a pouch find (%s)" % str(pouch[-1].item))
+
+
+func _test_cleaning() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Sanbi"
+	var bag := Bags.backpack(save.play)
+	var none := Crafting.cleanable(bag)
+	_check(none.is_empty() and not Crafting.can_clean(save, bag), "no fish, nothing to clean")
+	var fish := bag.add_to_hand("magatum", 0, {"fish": "magatum", "value": 100, "quality": 2, "size_cm": 120, "place": "Sanbi"})
+	bag.place(fish, bag.first_fit(fish))
+	var boot := bag.add_to_hand("junk_old_boot", 0, Junk.catch_data(Junk.entry("junk_old_boot"), 1, "Sanbi"))
+	bag.place(boot, bag.first_fit(boot))
+	_check(Crafting.cleanable(bag).size() == 1, "the fish can be cleaned, the boot can't")
+	var energy := int(save.play.energy)
+	var spent := Crafting.start_clean(save, bag, fish)
+	_check(not spent.is_empty() and int(save.play.energy) == energy - 1, "cleaning takes an energy bar")
+	_check(str(spent.fish.fish) == "magatum" and not bag.pieces.has(fish), "the fish leaves the backpack")
+	var made := Crafting.clean(save, bag, spent.fish, true)
+	var items := (made.items as Array).map(func(i): return str(i.item))
+	_check(bool(made.won) and items[0] == "junk_fish_meal" and items.has("junk_magatum_belly"), "meal and belly in the backpack (%s)" % str(items))
+	_check(int(made.value) == 110, "worth 1.1x the fish (%d)" % int(made.value))
+	_check(Crafting.held(bag, "junk_magatum_belly") >= 1 and Junk.is_part("junk_magatum_belly"), "the belly is a part, held")
+	_check(Junk.pieces(bag).size() == 1, "parts aren't junk for the cleanup bounty (only the boot)")
+	# A failed cleaning loses the fish.
+	var f2 := bag.add_to_hand("sabala", 0, {"fish": "sabala", "value": 2, "quality": 0, "size_cm": 30})
+	var s2 := Crafting.start_clean(save, bag, f2)
+	var lost := Crafting.clean(save, bag, s2.fish, false)
+	_check(not bool(lost.won) and (lost.items as Array).is_empty() and Crafting.held(bag, "sabala") == 0, "failed: the fish is lost, nothing made")
+	save.play.energy = 0
+	var f3 := bag.add_to_hand("karkoi", 0, {"fish": "karkoi", "value": 3, "quality": 0})
+	_check(Crafting.start_clean(save, bag, f3).is_empty(), "no energy, no cleaning")
+
+
+func _test_part_prices() -> void:
+	var meal := Junk.catch_data(Junk.entry("junk_fish_meal"), 1, "Sanbi")
+	_check(Junk.price(meal, "Gandew") == 3 and Junk.price(meal, "Tolerideme") == 3 and Junk.price(meal, "Freeish") == 1, "Gandew and Tolerideme pay 3x for Fish Meal")
+	_check(Junk.is_meal_buyer("Gandew") and not Junk.is_meal_buyer("Sanbi"), "the meal buyers")
+	var belly := Junk.catch_data(Junk.entry("junk_magatum_belly"), 20, "Sanbi")
+	_check(Junk.price(belly, "Sanbi") == 30 and Junk.price(belly, "Forway") == 20, "Sanbi pays more for the belly")
+	_check(Market.buys_piece("Forway", belly), "markets buy parts")
 
 
 func _add(bag: Backpack, item: String) -> void:

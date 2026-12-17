@@ -12,6 +12,7 @@
 		"Rakuja Gel left crafting for the Nari Gel shops (issue #755; Deovandski: \"he cannot craft Nari gels\", and \"yes for Rakuja Gel as well\"), with its craft game, Squeeze the Vine; the shops' gels still go on by themselves on a trip, with the rules here: 'night' is the Night-Sight Gel's, the share of the usual wait for a night bite while it's on.",
 		"'quality': the share of the craft game's clock left when the meter fills, for each quality from Prime down (rewards.quality_names); anything slower is Normal. A made item's worth is its 'pearls' range, from the bottom at Normal to the top at Prime.",
 		"'games' are the craft games, a third family next to fish games and land games: like a land game, each runs on a fish game's code, its 'engine', with its own name, hint and tuning, so tuning one never changes a fish fight. Ready games stay locked: none of these runs on one.",
+		"'clean' (issue #745; Deovandski, 2026-12-13: \"I agree with all of it.\"): Clean the Catch, on the bench next to the recipes, takes one fish with 'parts' (fish.json) and gives 'meal' plus its parts: 'parts' is how many, [least, most] by the fish's quality, Normal to Prime. The pieces are worth 'factor' times the whole fish's worth between them (so it's a choice, not a must): Fish Meal its 'pearls' roll, the parts the rest, split by their 'pearls'. A 'pouch' slot (Tainhamu) is one of 'pouch' by weight instead (Fauna › Tainhamu: lost rings, Pearls and somebody's false teeth), worth its own roll. Rolled the same in every game: by the day, the place, the fish, its size and quality. A failed cleaning loses the fish, like any craft.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {
@@ -23,6 +24,13 @@
 		"bait": {
 			"bites": 3,
 			"wait": 0.5
+		},
+		"clean": {
+			"game": "clean_the_catch",
+			"factor": 1.1,
+			"meal": "junk_fish_meal",
+			"parts": [[1, 1], [1, 2], [1, 2], [2, 2]],
+			"pouch": {"junk_somebodys_false_teeth": 5, "junk_iron_ring": 3, "junk_loose_pearl": 1.5, "junk_gold_ring": 0.5}
 		}
 	},
 	"recipes": [
@@ -60,6 +68,13 @@
 		}
 	],
 	"games": [
+		{
+			"id": "clean_the_catch",
+			"name": "Clean the Catch",
+			"hint": "Follow the spine.",
+			"engine": "depth_lane",
+			"tuning": {"speed": [26, 40], "width": [26, 18], "wiggle": [0.4, 0.7]}
+		},
 		{
 			"id": "braid_the_rope",
 			"name": "Braid the Rope",

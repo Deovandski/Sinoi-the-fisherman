@@ -68,6 +68,7 @@ Crafting ([10](10-main-loop.md)) is played the same way: each craft game runs on
 | Craft game | Engine | Makes |
 | --- | --- | --- |
 | Braid the Rope | Tap Tempo | Braided Rope |
+| Clean the Catch ([#745](https://github.com/Deovandski/Sinoi-the-fisherman/issues/745)) | Depth Lane | Fish Meal and the fish's parts |
 | Grind the Coral | Reel Spin | White Ink |
 | Cut the Bait | Weed Cut | Cut Bait |
 | Set the Pearl | Harpoon Swing | Pearl Ring |
