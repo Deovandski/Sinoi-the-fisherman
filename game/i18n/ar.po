@@ -375,6 +375,12 @@ msgstr "الإيغوا الجديدة تأخذ القديمة جزءًا من ا
 msgid "A new game"
 msgstr "لعبة جديدة"
 
+msgid "A new game has started."
+msgstr "بدأت لعبة جديدة."
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "تبدأ لعبة جديدة كما بعد انتهاء اللعبة: المحفظة والديون والعتاد والتاريخ تبدأ من جديد. ويحتفظ بالإنجازات واليوميات ونقاط خبرته وقلوب التجار."
+
 msgid "A night at the road inn."
 msgstr "ليلة في نُزُل الطريق."
 
@@ -448,6 +454,9 @@ msgstr "سمكة صغيرة مخططة وسريعة، تعلق طوال النه
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "كرمة راكوجا لوّاها سمّ هيفونا. لا تصلح للاستعمال، مثل كل نباتات الهاش: لا يشتريها إلا العلماء، كتحفة غريبة."
+
+msgid "A ready-made game can't carry anything into a new one: starting it again erases everything, as a hard reset does."
+msgstr "اللعبة الجاهزة لا تنقل شيئًا إلى لعبة جديدة: البدء من جديد يمحو كل شيء، كإعادة الضبط الكاملة."
 
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
@@ -2830,6 +2839,9 @@ msgstr "كل عام تجف البرك، وكل عام تعود: بيضها ين�
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "الجميع يشترون هلام ناري، فتنتهي قواريره الفارغة في كل مكان، والماء منها."
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "سيُمحى كل شيء: اللعبة والإنجازات واليوميات ونقاط خبرته وقلوب التجار. صدّر نسخة أولًا إن كنت قد تريدها لاحقًا."
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "كل ما يحمله سينوي: سمكه وعدّته. الرقم هو عدد الأسماك فيها. انقر لفتحها وتحريك الأشياء؛ الحقيبة الأفضل فيها تبويبات أكثر."
 
@@ -3837,6 +3849,12 @@ msgstr "صعب"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "الطين الصلب"
+
+msgid "Hard reset"
+msgstr "إعادة ضبط كاملة"
+
+msgid "Hard reset?"
+msgstr "إعادة ضبط كاملة؟"
 
 msgid "Harder fights."
 msgstr "معارك أصعب."
@@ -6526,12 +6544,6 @@ msgstr "الإبلاغ عن مشكلة"
 msgid "Request %d"
 msgstr "الطلب %d"
 
-msgid "Reset save"
-msgstr "إعادة ضبط الحفظ"
-
-msgid "Reset save?"
-msgstr "إعادة ضبط الحفظ؟"
-
 msgid "Reset to default"
 msgstr "إعادة الافتراضي"
 
@@ -7663,6 +7675,12 @@ msgstr "ثلج"
 msgid "Snow on the Line"
 msgstr "ثلج على الخيط"
 
+msgid "Soft reset"
+msgstr "إعادة ضبط خفيفة"
+
+msgid "Soft reset?"
+msgstr "إعادة ضبط خفيفة؟"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "فورواي آند يو مبلولة"
@@ -7786,8 +7804,11 @@ msgstr "خريطة زجاج معشّق"
 msgid "Stare back"
 msgstr "حدّق فيه أيضًا"
 
-msgid "Start again from zero"
-msgstr "ابدأ من الصفر"
+msgid "Start again"
+msgstr "ابدأ من جديد"
+
+msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
+msgstr "عند البدء من جديد، يحتفظ باليوميات وبنقاط خبرته وبقلوب التجار."
 
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
@@ -8701,6 +8722,9 @@ msgstr "هذه"
 #, c-format
 msgid "This guy has made me open %d pull requests so far!"
 msgstr "هذا الرجل جعلني أفتح %d طلب سحب حتى الآن!"
+
+msgid "This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does."
+msgstr "هذه حفظة جاهزة من وضع المطوّر: البدء من جديد يمحو كل شيء، كإعادة الضبط الكاملة."
 
 msgid "This market doesn't buy Hash fish"
 msgstr "هذا السوق لا يشتري أسماك الهاش"
@@ -9676,9 +9700,6 @@ msgstr "عاد حفظك."
 
 msgid "Your rod"
 msgstr "صنارتك"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "ستُمحى لعبتك كلها: المحفظة والصيد واليوميات وكل ما يملكه سينوي. صدّر نسخة أولًا إن كنت قد تريدها لاحقًا."
 
 msgid "Yours"
 msgstr "لك"

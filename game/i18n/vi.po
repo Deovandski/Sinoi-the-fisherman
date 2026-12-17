@@ -370,6 +370,12 @@ msgstr "Egua mới nhận Egua cũ để trừ một phần tiền."
 msgid "A new game"
 msgstr "Trò chơi mới"
 
+msgid "A new game has started."
+msgstr "Một ván mới đã bắt đầu."
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "Một ván mới bắt đầu, như sau khi thua: túi tiền, nợ, đồ nghề và ngày tháng đều làm lại từ đầu. Anh giữ các thành tựu, Nhật ký, XP và những trái tim của thương nhân."
+
 msgid "A night at the road inn."
 msgstr "Một đêm ở quán trọ ven đường."
 
@@ -443,6 +449,9 @@ msgstr "Một con cá nhỏ có sọc, nhanh nhẹn, cắn câu cả ngày và m
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Một dây Rakuja bị chất độc của Hifuna làm cong queo. Không dùng được, như mọi loài cây Hash: chỉ nhà khoa học mua, làm đồ lạ."
+
+msgid "A ready-made game can't carry anything into a new one: starting it again erases everything, as a hard reset does."
+msgstr "Ván dựng sẵn không mang được gì sang ván mới: bắt đầu lại sẽ xóa mọi thứ, như đặt lại hoàn toàn."
 
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
@@ -2660,6 +2669,9 @@ msgstr "Năm nào ao cũng cạn, và năm nào nó cũng quay lại: trứng c�
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "Ai cũng mua gel nari, nên lọ rỗng của chúng ở khắp nơi, cả dưới nước."
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "Mọi thứ bị xóa: ván chơi, các thành tựu, Nhật ký, XP và những trái tim của thương nhân. Hãy xuất một bản sao trước nếu bạn có thể cần lại."
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "Mọi thứ Sinoi mang theo: cá và đồ nghề của ông. Con số là số cá bên trong. Chạm để mở và sắp xếp lại; ba lô tốt hơn có nhiều thẻ hơn."
 
@@ -3642,6 +3654,12 @@ msgstr "Khó"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "Bùn cứng"
+
+msgid "Hard reset"
+msgstr "Đặt lại hoàn toàn"
+
+msgid "Hard reset?"
+msgstr "Đặt lại hoàn toàn?"
 
 msgid "Harder fights."
 msgstr "Trận vật lộn khó hơn."
@@ -6291,12 +6309,6 @@ msgstr "Báo lỗi"
 msgid "Request %d"
 msgstr "Yêu cầu %d"
 
-msgid "Reset save"
-msgstr "Đặt lại bản lưu"
-
-msgid "Reset save?"
-msgstr "Đặt lại bản lưu?"
-
 msgid "Reset to default"
 msgstr "Khôi phục mặc định"
 
@@ -7388,6 +7400,12 @@ msgstr "Tuyết"
 msgid "Snow on the Line"
 msgstr "Tuyết trên dây câu"
 
+msgid "Soft reset"
+msgstr "Đặt lại nhẹ"
+
+msgid "Soft reset?"
+msgstr "Đặt lại nhẹ?"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "Forway and You ướt sũng"
@@ -7511,8 +7529,11 @@ msgstr "Bản đồ kính màu"
 msgid "Stare back"
 msgstr "Nhìn lại"
 
-msgid "Start again from zero"
-msgstr "Bắt đầu lại từ đầu"
+msgid "Start again"
+msgstr "Bắt đầu lại"
+
+msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
+msgstr "Khi bắt đầu lại, anh giữ Nhật ký, XP và những trái tim của thương nhân."
 
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
@@ -8421,6 +8442,9 @@ msgstr "Cái này"
 #, c-format
 msgid "This guy has made me open %d pull requests so far!"
 msgstr "Anh chàng này đã bắt tôi mở %d pull request rồi đấy!"
+
+msgid "This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does."
+msgstr "Đây là bản lưu dựng sẵn từ Chế độ Dev: bắt đầu lại sẽ xóa mọi thứ, như đặt lại hoàn toàn."
 
 msgid "This market doesn't buy Hash fish"
 msgstr "Chợ này không mua cá Hash"
@@ -9376,9 +9400,6 @@ msgstr "Bản lưu của bạn đã trở lại."
 
 msgid "Your rod"
 msgstr "Cần của bạn"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "Toàn bộ trò chơi sẽ bị xóa: túi tiền, cá đã bắt, nhật ký và mọi thứ Sinoi có. Hãy xuất một bản sao trước nếu bạn có thể muốn lấy lại."
 
 msgid "Yours"
 msgstr "Của bạn"

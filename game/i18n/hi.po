@@ -371,6 +371,12 @@ msgstr "नई एगुआ लेने पर पुरानी एगुआ 
 msgid "A new game"
 msgstr "नया खेल"
 
+msgid "A new game has started."
+msgstr "नया गेम शुरू हो गया।"
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "गेम ओवर के बाद की तरह नया गेम शुरू होता है: बटुआ, कर्ज़, सामान और तारीख फिर से शुरू होते हैं। वह उपलब्धियाँ, डायरी, अपना XP और व्यापारियों के दिल रखता है।"
+
 msgid "A night at the road inn."
 msgstr "रास्ते की सराय में एक रात।"
 
@@ -444,6 +450,9 @@ msgstr "एक फुर्तीली धारीदार छोटी म�
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "हिफ़ूना के ज़हर से मुड़ी राकूजा बेल। सभी हैश पौधों की तरह किसी काम की नहीं: इसे सिर्फ़ वैज्ञानिक ख़रीदते हैं, अजूबे के तौर पर।"
+
+msgid "A ready-made game can't carry anything into a new one: starting it again erases everything, as a hard reset does."
+msgstr "तैयार गेम नए गेम में कुछ नहीं ले जा सकता: फिर से शुरू करने पर सब कुछ मिट जाता है, पूरे रीसेट की तरह।"
 
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
@@ -2694,6 +2703,9 @@ msgstr "हर साल तालाब सूख जाते हैं, औ�
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "हर कोई नरी जेल ख़रीदता है, तो उनकी ख़ाली शीशियाँ हर जगह मिलती हैं, पानी में भी।"
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "सब कुछ मिट जाता है: गेम, उपलब्धियाँ, डायरी, उसका XP और व्यापारियों के दिल। अगर बाद में वापस चाहिए हो सकता है, तो पहले एक कॉपी एक्सपोर्ट कर लो।"
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "सिनोई जो कुछ साथ रखता है: उसकी मछलियाँ और उसका सामान। संख्या बताती है कि अंदर कितनी मछलियाँ हैं। खोलने और चीज़ें हिलाने के लिए टैप करें; बेहतर बस्ते में ज़्यादा टैब होते हैं।"
 
@@ -3681,6 +3693,12 @@ msgstr "कठिन"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "सख़्त कीचड़"
+
+msgid "Hard reset"
+msgstr "पूरा रीसेट"
+
+msgid "Hard reset?"
+msgstr "पूरा रीसेट?"
 
 msgid "Harder fights."
 msgstr "कठिन लड़ाइयाँ।"
@@ -6338,12 +6356,6 @@ msgstr "समस्या बताएँ"
 msgid "Request %d"
 msgstr "माँग %d"
 
-msgid "Reset save"
-msgstr "सेव रीसेट करें"
-
-msgid "Reset save?"
-msgstr "सेव रीसेट करें?"
-
 msgid "Reset to default"
 msgstr "डिफ़ॉल्ट पर लौटाएँ"
 
@@ -7443,6 +7455,12 @@ msgstr "बर्फ़"
 msgid "Snow on the Line"
 msgstr "डोर पर बर्फ़"
 
+msgid "Soft reset"
+msgstr "हल्का रीसेट"
+
+msgid "Soft reset?"
+msgstr "हल्का रीसेट?"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "भीगा हुआ फ़ॉरवे एंड यू"
@@ -7566,8 +7584,11 @@ msgstr "रंगीन काँच का नक्शा"
 msgid "Stare back"
 msgstr "वापस घूरें"
 
-msgid "Start again from zero"
-msgstr "शून्य से फिर शुरू करें"
+msgid "Start again"
+msgstr "फिर से शुरू करो"
+
+msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
+msgstr "फिर से शुरू करने पर वह अपनी डायरी, अपना XP और व्यापारियों के दिल साथ रखता है।"
 
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
@@ -8477,6 +8498,9 @@ msgstr "यह"
 #, c-format
 msgid "This guy has made me open %d pull requests so far!"
 msgstr "इस बंदे ने अब तक मुझसे %d पुल रिक्वेस्ट खुलवा दिए!"
+
+msgid "This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does."
+msgstr "यह डेव मोड का तैयार सेव है: फिर से शुरू करने पर सब कुछ मिट जाता है, पूरे रीसेट की तरह।"
 
 msgid "This market doesn't buy Hash fish"
 msgstr "यह बाज़ार हैश मछलियाँ नहीं ख़रीदता"
@@ -9436,9 +9460,6 @@ msgstr "आपका अपना सेव वापस आ गया।"
 
 msgid "Your rod"
 msgstr "आपकी छड़"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "आपका पूरा खेल मिट जाएगा: बटुआ, पकड़ी मछलियाँ, डायरी और सिनोई का सब कुछ। अगर बाद में वापस चाहिए हो सकता है, तो पहले एक प्रति एक्सपोर्ट कर लें।"
 
 msgid "Yours"
 msgstr "आपका"

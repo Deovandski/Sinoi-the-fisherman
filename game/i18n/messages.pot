@@ -407,6 +407,14 @@ msgstr ""
 msgid "A new game"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "A new game has started."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
 msgstr ""
@@ -491,6 +499,10 @@ msgstr ""
 
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "A ready-made game can't carry anything into a new one: starting it again erases everything, as a hard reset does."
 msgstr ""
 
 #. data/inns.json: amethyst.about
@@ -3122,6 +3134,10 @@ msgstr ""
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr ""
@@ -4254,6 +4270,14 @@ msgstr ""
 msgid "Hard Mud"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Hard reset"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Hard reset?"
+msgstr ""
+
 #: scripts/map/weather.gd
 msgid "Harder fights."
 msgstr ""
@@ -5128,6 +5152,7 @@ msgstr ""
 #: scripts/debug_menu.gd
 #: scripts/journal_screen.gd
 #: scripts/journey_screen.gd
+#: scripts/main.gd
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 #: scripts/ui/fish_popup.gd
@@ -7378,14 +7403,6 @@ msgstr ""
 msgid "Request %d"
 msgstr ""
 
-#: scripts/ui/settings_panel.gd
-msgid "Reset save"
-msgstr ""
-
-#: scripts/ui/settings_panel.gd
-msgid "Reset save?"
-msgstr ""
-
 #: scripts/ui/controls_panel.gd
 msgid "Reset to default"
 msgstr ""
@@ -8697,6 +8714,14 @@ msgstr ""
 msgid "Snow on the Line"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Soft reset"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Soft reset?"
+msgstr ""
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr ""
@@ -8839,7 +8864,11 @@ msgid "Stare back"
 msgstr ""
 
 #: scripts/game_over.gd
-msgid "Start again from zero"
+msgid "Start again"
+msgstr ""
+
+#: scripts/game_over.gd
+msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -9892,6 +9921,11 @@ msgstr ""
 #: scripts/main.gd
 #, c-format
 msgid "This guy has made me open %d pull requests so far!"
+msgstr ""
+
+#: scripts/game_over.gd
+#: scripts/ui/settings_panel.gd
+msgid "This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does."
 msgstr ""
 
 #: scripts/map/market_counter.gd
@@ -11023,10 +11057,6 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Your rod"
-msgstr ""
-
-#: scripts/ui/settings_panel.gd
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
 msgstr ""
 
 #: scripts/market_screen.gd

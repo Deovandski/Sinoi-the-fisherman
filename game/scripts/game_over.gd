@@ -58,8 +58,13 @@ func _ready() -> void:
 	series.pressed.connect(func(): Credits.open("series"))
 	column.add_child(series)
 	column.add_child(_label(tr_n("He fished for %d day.", "He fished for %d days.", int(play.get("day", 1))) % int(play.get("day", 1)), 8, Color("c0cbdc")))
+	# What a new game keeps (issue #726); nothing, from a ready-made save.
+	var keeps := tr("Starting again, he keeps his Journal, his XP and the merchants' hearts.")
+	if save != null and DevMode.ready_made(save.data):
+		keeps = tr("This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does.")
+	column.add_child(_label(keeps, 7, Color("ffe08a")))
 	var again := Button.new()
-	again.text = tr("Start again from zero")
+	again.text = tr("Start again")   # it keeps his record now (#726)
 	again.add_theme_font_size_override("font_size", 10)
 	again.custom_minimum_size = Vector2(0, 24)
 	again.pressed.connect(func():
@@ -68,8 +73,7 @@ func _ready() -> void:
 			StoryPreview.done(get_tree())
 			return
 		if save != null:
-			Trip.start_over(save.data)
-			save.save_local()
+			save.soft_reset()   # a game over's new game, or nothing kept from a ready-made save (#726)
 		get_tree().change_scene_to_file("res://scenes/main.tscn"))
 	column.add_child(again)
 

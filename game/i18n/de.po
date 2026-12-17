@@ -371,6 +371,12 @@ msgstr "Beim Kauf einer neuen Egua wird die alte angerechnet."
 msgid "A new game"
 msgstr "Ein neues Spiel"
 
+msgid "A new game has started."
+msgstr "Ein neues Spiel hat begonnen."
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "Ein neues Spiel beginnt, wie nach einem Spielende: Geldbeutel, Schulden, Ausrüstung und Datum fangen von vorn an. Er behält die Erfolge, das Tagebuch, seine EP und die Herzen der Händler."
+
 msgid "A night at the road inn."
 msgstr "Eine Nacht im Gasthaus an der Straße."
 
@@ -444,6 +450,9 @@ msgstr "Ein flinker kleiner Streifenfisch, der den ganzen Tag beißt und schnell
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Eine Rakuja-Ranke, von Hifunas Gift verkrümmt. Unbrauchbar wie alle Hash-Pflanzen: Nur Wissenschaftler kaufen sie, als Kuriosität."
+
+msgid "A ready-made game can't carry anything into a new one: starting it again erases everything, as a hard reset does."
+msgstr "Ein fertiger Spielstand nimmt nichts in ein neues Spiel mit: Neu anfangen löscht alles, wie ein harter Reset."
 
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
@@ -2694,6 +2703,9 @@ msgstr "Jedes Jahr trocknen die Teiche aus, und jedes Jahr kommt er zurück: Sei
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "Jeder kauft Nari-Gels, also landen ihre leeren Phiolen überall, auch im Wasser."
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "Alles wird gelöscht: das Spiel, die Erfolge, das Tagebuch, seine EP und die Herzen der Händler. Exportiere vorher eine Kopie, falls du sie zurückhaben willst."
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "Alles, was Sinoi bei sich trägt: seine Fische und seine Ausrüstung. Die Zahl ist die Anzahl der Fische darin. Tippe, um ihn zu öffnen und Dinge umzuräumen; ein besserer Rucksack hat mehr Tabs."
 
@@ -3681,6 +3693,12 @@ msgstr "Schwer"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "Harter Schlamm"
+
+msgid "Hard reset"
+msgstr "Harter Reset"
+
+msgid "Hard reset?"
+msgstr "Harter Reset?"
 
 msgid "Harder fights."
 msgstr "Härtere Kämpfe."
@@ -6338,12 +6356,6 @@ msgstr "Problem melden"
 msgid "Request %d"
 msgstr "Auftrag %d"
 
-msgid "Reset save"
-msgstr "Spielstand zurücksetzen"
-
-msgid "Reset save?"
-msgstr "Spielstand zurücksetzen?"
-
 msgid "Reset to default"
 msgstr "Standard wiederherstellen"
 
@@ -7443,6 +7455,12 @@ msgstr "Schnee"
 msgid "Snow on the Line"
 msgstr "Schnee auf der Schnur"
 
+msgid "Soft reset"
+msgstr "Sanfter Reset"
+
+msgid "Soft reset?"
+msgstr "Sanfter Reset?"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "Durchweichtes Forway and You"
@@ -7566,8 +7584,11 @@ msgstr "Buntglaskarte"
 msgid "Stare back"
 msgstr "Zurückstarren"
 
-msgid "Start again from zero"
-msgstr "Bei null anfangen"
+msgid "Start again"
+msgstr "Neu anfangen"
+
+msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
+msgstr "Beim Neuanfang behält er sein Tagebuch, seine EP und die Herzen der Händler."
 
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
@@ -8477,6 +8498,9 @@ msgstr "Diese"
 #, c-format
 msgid "This guy has made me open %d pull requests so far!"
 msgstr "Der Typ hat mich bisher %d Pull Requests öffnen lassen!"
+
+msgid "This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does."
+msgstr "Das ist ein fertiger Spielstand aus dem Dev-Modus: Neu anfangen löscht alles, wie ein harter Reset."
 
 msgid "This market doesn't buy Hash fish"
 msgstr "Dieser Markt kauft keine Hash-Fische"
@@ -9436,9 +9460,6 @@ msgstr "Dein eigener Spielstand ist zurück."
 
 msgid "Your rod"
 msgstr "Deine Rute"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "Dein ganzes Spiel wird gelöscht: der Geldbeutel, die Fänge, das Tagebuch und alles, was Sinoi besitzt. Exportiere vorher eine Kopie, falls du sie zurückhaben willst."
 
 msgid "Yours"
 msgstr "Deins"

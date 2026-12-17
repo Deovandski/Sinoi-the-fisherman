@@ -370,6 +370,12 @@ msgstr "Egua baharu menerima Egua lamanya sebagai sebahagian bayaran."
 msgid "A new game"
 msgstr "Permainan baharu"
 
+msgid "A new game has started."
+msgstr "Permainan baharu telah bermula."
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "Permainan baharu bermula, seperti selepas permainan tamat: dompet, hutang, peralatan dan tarikh bermula semula. Dia menyimpan pencapaian, Jurnal, XP dan hati pedagangnya."
+
 msgid "A night at the road inn."
 msgstr "Semalam di rumah tumpangan tepi jalan."
 
@@ -443,6 +449,9 @@ msgstr "Ikan kecil berjalur yang pantas, makan umpan sepanjang hari dan cepat pe
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Akar Rakuja yang bengkok kerana racun Hifuna. Tak boleh digunakan, seperti semua flora Hash: hanya saintis yang membelinya, sebagai barang pelik."
+
+msgid "A ready-made game can't carry anything into a new one: starting it again erases everything, as a hard reset does."
+msgstr "Permainan sedia tidak boleh membawa apa-apa ke permainan baharu: mula semula memadam semuanya, seperti tetapan semula penuh."
 
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
@@ -2660,6 +2669,9 @@ msgstr "Setiap tahun kolam kering, dan setiap tahun ia kembali: telurnya menungg
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "Semua orang membeli gel nari, jadi botol kosongnya ada di mana-mana, dalam air pun ada."
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "Semuanya dipadam: permainan, pencapaian, Jurnal, XP dan hati pedagangnya. Eksport satu salinan dahulu jika anda mungkin mahukannya semula."
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "Segala yang dibawa Sinoi: ikan dan peralatannya. Nombor itu ialah bilangan ikan di dalamnya. Ketik untuk membukanya dan mengalihkan barang; beg galas yang lebih baik ada lebih banyak tab."
 
@@ -3642,6 +3654,12 @@ msgstr "Sukar"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "Lumpur Keras"
+
+msgid "Hard reset"
+msgstr "Tetapan semula penuh"
+
+msgid "Hard reset?"
+msgstr "Tetapan semula penuh?"
 
 msgid "Harder fights."
 msgstr "Lawan lebih sukar."
@@ -6291,12 +6309,6 @@ msgstr "Laporkan masalah"
 msgid "Request %d"
 msgstr "Permintaan %d"
 
-msgid "Reset save"
-msgstr "Set semula simpanan"
-
-msgid "Reset save?"
-msgstr "Set semula simpanan?"
-
 msgid "Reset to default"
 msgstr "Set semula ke lalai"
 
@@ -7388,6 +7400,12 @@ msgstr "Salji"
 msgid "Snow on the Line"
 msgstr "Salji di Tali"
 
+msgid "Soft reset"
+msgstr "Tetapan semula ringan"
+
+msgid "Soft reset?"
+msgstr "Tetapan semula ringan?"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "Forway and You yang basah"
@@ -7511,8 +7529,11 @@ msgstr "Peta kaca berwarna"
 msgid "Stare back"
 msgstr "Renung balik"
 
-msgid "Start again from zero"
-msgstr "Mula semula dari kosong"
+msgid "Start again"
+msgstr "Mula semula"
+
+msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
+msgstr "Apabila bermula semula, dia menyimpan Jurnal, XP dan hati pedagangnya."
 
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
@@ -8421,6 +8442,9 @@ msgstr "Ini"
 #, c-format
 msgid "This guy has made me open %d pull requests so far!"
 msgstr "Lelaki ini sudah buat saya buka %d pull request setakat ini!"
+
+msgid "This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does."
+msgstr "Ini simpanan sedia daripada Mod Dev: mula semula memadam semuanya, seperti tetapan semula penuh."
 
 msgid "This market doesn't buy Hash fish"
 msgstr "Pasar ini tidak membeli ikan Hash"
@@ -9376,9 +9400,6 @@ msgstr "Simpanan anda sendiri sudah kembali."
 
 msgid "Your rod"
 msgstr "Joran anda"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "Seluruh permainan anda dipadam: dompet, tangkapan, jurnal dan semua milik Sinoi. Eksport salinan dahulu jika anda mungkin mahukannya semula."
 
 msgid "Yours"
 msgstr "Milik anda"

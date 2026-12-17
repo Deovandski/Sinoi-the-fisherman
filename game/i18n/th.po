@@ -370,6 +370,12 @@ msgstr "ซื้อเอกัวตัวใหม่ เอาตัวเ�
 msgid "A new game"
 msgstr "เกมใหม่"
 
+msgid "A new game has started."
+msgstr "เริ่มเกมใหม่แล้ว"
+
+msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
+msgstr "เริ่มเกมใหม่เหมือนหลังเกมจบ: กระเป๋าเงิน หนี้ อุปกรณ์ และวันที่เริ่มใหม่หมด เขายังเก็บความสำเร็จ บันทึกการตกปลา XP และหัวใจของพ่อค้าไว้"
+
 msgid "A night at the road inn."
 msgstr "คืนหนึ่งที่โรงเตี๊ยมริมทาง"
 
@@ -443,6 +449,9 @@ msgstr "ปลาลายตัวเล็กที่ว่องไว ก�
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "เถาราคูจาที่บิดเบี้ยวเพราะพิษของฮิฟูนา ใช้ไม่ได้ เหมือนพืชแฮชทุกชนิด มีแต่นักวิทยาศาสตร์ที่ซื้อ เป็นของแปลก"
+
+msgid "A ready-made game can't carry anything into a new one: starting it again erases everything, as a hard reset does."
+msgstr "เกมสำเร็จรูปนำอะไรไปเกมใหม่ไม่ได้ เริ่มใหม่จะลบทุกอย่าง เหมือนรีเซ็ตทั้งหมด"
 
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
@@ -2660,6 +2669,9 @@ msgstr "ทุกปีบ่อจะแห้ง และทุกปีม�
 msgid "Everyone buys nari gels, so their empty vials end up everywhere, the water included."
 msgstr "ใครๆ ก็ซื้อเจลนาริ ขวดเปล่าเลยมีอยู่ทุกที่ รวมทั้งในน้ำ"
 
+msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
+msgstr "ทุกอย่างจะถูกลบ: เกม ความสำเร็จ บันทึกการตกปลา XP และหัวใจของพ่อค้า ส่งออกสำเนาไว้ก่อนถ้าอาจอยากได้คืน"
+
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "ทุกอย่างที่ซีนอยพกติดตัว: ปลาและอุปกรณ์ ตัวเลขคือจำนวนปลาข้างใน แตะเพื่อเปิดและย้ายของ เป้ที่ดีกว่ามีแท็บมากกว่า"
 
@@ -3642,6 +3654,12 @@ msgstr "ยาก"
 #. data/restaurants.json: hard_mud.name (a dish from the World Lore, served at Sanbi, Flatland)
 msgid "Hard Mud"
 msgstr "โคลนแข็ง"
+
+msgid "Hard reset"
+msgstr "รีเซ็ตทั้งหมด"
+
+msgid "Hard reset?"
+msgstr "รีเซ็ตทั้งหมดไหม?"
 
 msgid "Harder fights."
 msgstr "การต่อสู้ยากขึ้น"
@@ -6291,12 +6309,6 @@ msgstr "แจ้งปัญหา"
 msgid "Request %d"
 msgstr "คำขอ %d"
 
-msgid "Reset save"
-msgstr "รีเซ็ตเซฟ"
-
-msgid "Reset save?"
-msgstr "รีเซ็ตเซฟไหม?"
-
 msgid "Reset to default"
 msgstr "คืนค่าเริ่มต้น"
 
@@ -7388,6 +7400,12 @@ msgstr "หิมะ"
 msgid "Snow on the Line"
 msgstr "หิมะบนสายเบ็ด"
 
+msgid "Soft reset"
+msgstr "รีเซ็ตแบบเบา"
+
+msgid "Soft reset?"
+msgstr "รีเซ็ตแบบเบาไหม?"
+
 #. data/junk.json: junk_soggy_forway_and_you.name (junk or treasure from the World Lore)
 msgid "Soggy Forway and You"
 msgstr "ฟอร์เวย์แอนด์ยูที่เปียกโชก"
@@ -7511,8 +7529,11 @@ msgstr "แผนที่กระจกสี"
 msgid "Stare back"
 msgstr "จ้องกลับ"
 
-msgid "Start again from zero"
-msgstr "เริ่มใหม่จากศูนย์"
+msgid "Start again"
+msgstr "เริ่มใหม่"
+
+msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
+msgstr "เมื่อเริ่มใหม่ เขายังเก็บบันทึกการตกปลา XP และหัวใจของพ่อค้าไว้"
 
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
@@ -8421,6 +8442,9 @@ msgstr "อันนี้"
 #, c-format
 msgid "This guy has made me open %d pull requests so far!"
 msgstr "หมอนี่ทำให้ผมเปิด pull request ไปแล้ว %d อัน!"
+
+msgid "This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does."
+msgstr "นี่คือเซฟสำเร็จรูปจากโหมดนักพัฒนา เริ่มใหม่จะลบทุกอย่าง เหมือนรีเซ็ตทั้งหมด"
 
 msgid "This market doesn't buy Hash fish"
 msgstr "ตลาดนี้ไม่รับซื้อปลาแฮช"
@@ -9376,9 +9400,6 @@ msgstr "เซฟของคุณกลับมาแล้ว"
 
 msgid "Your rod"
 msgstr "คันเบ็ดของคุณ"
-
-msgid "Your whole game is erased: the purse, the catches, the journal and everything Sinoi owns. Export a copy first if you might want it back."
-msgstr "เกมทั้งหมดจะถูกลบ ทั้งกระเป๋าเงิน ปลาที่จับได้ บันทึกการตกปลา และทุกอย่างที่ซีนอยมี ถ้าอาจอยากได้คืน ให้ส่งออกสำเนาไว้ก่อน"
 
 msgid "Yours"
 msgstr "ของคุณ"

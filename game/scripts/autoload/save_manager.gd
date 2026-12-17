@@ -19,7 +19,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 71
+const VERSION := 72
 ## Imports only (the game's own save has no limit). 32 MB is far beyond any
 ## real save, and a wrong file (a video, say) is turned away by its size before
 ## it's read (issue #134; it was 1 MB; checked before reading since #636).
@@ -262,8 +262,25 @@ func local_files() -> Array[String]:
 	return [save_path, backup_path(), save_path + ".tmp", unreadable_path(), older_path()]
 
 
+## Hard reset (Settings › Save, issue #726): the whole save goes, the
+## achievements, the Journal, his XP and the merchants' hearts too.
 func reset() -> void:
 	data = default_data()
+	save_local()
+	changed.emit()
+
+
+## Soft reset (issue #726; Deovandski: "Soft reset basically resets the save
+## as if it is a instant game over"): a new game, as after a game over's
+## Start again (Trip.start_over). The achievements, the Journal, his XP and
+## the merchants' hearts stay. A ready-made save from Dev Mode starts from
+## nothing instead, as the hard reset does ("Dev mode games require a full
+## fresh start (Hard reset) once one of its saves are loaded").
+func soft_reset() -> void:
+	if DevMode.ready_made(data):
+		data = default_data()
+	else:
+		Trip.start_over(data)
 	save_local()
 	changed.emit()
 
