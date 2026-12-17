@@ -79,7 +79,7 @@ static func place(kind: String) -> Dictionary:
 		"inn":
 			return _card(TranslationServer.translate("Inn"), TranslationServer.translate("Sleep here to end the day and fill your energy. Better rooms cost more and give more."), HudIcons.icon("inn"))
 		"home":
-			return _card(TranslationServer.translate("Home"), TranslationServer.translate("Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."), HudIcons.icon("home"))
+			return _card(TranslationServer.translate("Home"), TranslationServer.translate("Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."), HudIcons.icon("home"))
 		"embassy":
 			return _card(TranslationServer.translate("Forway embassy"), TranslationServer.translate("Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."), HudIcons.icon("embassy"))
 		"shark":

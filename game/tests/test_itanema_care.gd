@@ -18,6 +18,7 @@ func _init() -> void:
 	_test_stores()
 	_test_status()
 	_test_on_screen()
+	_test_home_gifts()
 	if _failures == 0:
 		print("ITANEMA CARE OK")
 	quit(1 if _failures > 0 else 0)
@@ -153,3 +154,35 @@ func _test_on_screen() -> void:
 	save.location = ItanemaCare.HOME
 	_check(not ItanemaCare.on_screen(save), "hidden again back home")
 	_check(bool(ItanemaCare.new_state().has("intro")) and not bool(ItanemaCare.new_state().intro), "a new game hasn't seen it")
+
+
+## Home in Sanbi (issue #729): a toy bought to carry goes in the backpack,
+## and given at home it makes her happier than by Winga, at once.
+func _test_home_gifts() -> void:
+	var save := _save()
+	Trip.begin_game(save)
+	var bag := Bags.backpack(save.play)
+	save.pearls = 40
+	_check(Junk.is_junk("junk_toy_doll_sanbi") and str(Junk.entry("junk_toy_doll_sanbi").kind) == "toy", "every gift is a backpack piece too")
+	_check(not bool(Junk.entry("junk_toy_doll_sanbi").get("market", true)), "no market buys a toy back")
+	var r := ItanemaCare.carry(save, bag, "doll_sanbi")
+	_check(bool(r.ok) and int(save.pearls) == 22, "Buy and carry: 18 balls, the doll in the backpack")
+	_check(ItanemaCare.carried(bag) == [{"gift": "doll_sanbi", "count": 1}], "he carries one Sanbi rag doll")
+	var purse := int(save.pearls)
+	save.pearls = 5
+	_check(str(ItanemaCare.carry(save, bag, "doll_forway").reason) == "pearls" and ItanemaCare.carried(bag).size() == 1, "short of balls: nothing bought")
+	save.pearls = purse
+	ItanemaCare.state(save).happy = 40
+	var more := ItanemaCare.give(save, bag, "doll_sanbi")
+	var expect := int(ItanemaCare.gift("doll_sanbi").happy) + int(ItanemaCare.config().in_person)
+	_check(more == expect and ItanemaCare.happy(save) == 40 + expect, "given in person: its happiness and the bonus (+%d)" % more)
+	_check(ItanemaCare.carried(bag).is_empty() and int(ItanemaCare.state(save).last_gift) == int(save.play.day), "the doll is hers now, her last gift today")
+	_check(ItanemaCare.give(save, bag, "doll_sanbi") == 0, "nothing left to give")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var toy_on_line := false
+	for i in 400:
+		var j := Junk.roll("ocean", "Sanbi", "summer", rng)
+		if not j.is_empty() and str(j.get("item", j.get("id", ""))).begins_with(Junk.TOY_PREFIX):
+			toy_on_line = true
+	_check(not toy_on_line, "a toy never comes up on the line")

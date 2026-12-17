@@ -1142,12 +1142,26 @@ func _build_places() -> void:
 	var stop := HBoxContainer.new()
 	stop.add_theme_constant_override("separation", 3)
 	var home := Inn.at_home(SaveManager.data)
-	stop.add_child(_place_button("home" if home else "inn", tr("Sleep at home (free)") if home else tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
+	# At home in Sanbi, Home (issue #729): Itanema, her gifts and his bed.
+	if home:
+		stop.add_child(_place_button("home", tr("Home"), tr("Home"), _open_home))
+	else:
+		stop.add_child(_place_button("inn", tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
 	# A restaurant (issue #712): the town's own dishes from the World Lore.
 	if Food.has_restaurant(_selected) and not Market.has_market(_selected) and _selected == str(SaveManager.data.get("location", "")):
 		stop.add_child(_place_button("eat", tr("Restaurant"), tr("Eat"), _open_restaurant))
 	stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
 	_box.add_child(stop)
+
+
+## Home in Sanbi (issue #729): Itanema playing with her doll, the toys to
+## give her, and bed. Closing it shows how the gifts left her.
+func _open_home() -> void:
+	var h := HomePanel.open(self)
+	h.closed.connect(func():
+		_refresh_status()
+		_refresh_pack_count()
+		_build_popup())
 
 
 ## The Market's menu over the map (Deovandski, 2026-12-13). Closing it shows

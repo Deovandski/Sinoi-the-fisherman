@@ -1358,6 +1358,9 @@ msgstr "รูปแบบปุ่ม"
 msgid "Buttons"
 msgstr "ปุ่ม"
 
+msgid "Buy and carry"
+msgstr "ซื้อแล้วถือไป"
+
 msgid "Buy and send home"
 msgstr "ซื้อแล้วส่งกลับบ้าน"
 
@@ -3335,6 +3338,12 @@ msgstr "ตะขอชุบทอง"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgid "Give"
+msgstr "ให้"
+
+msgid "Give a gift"
+msgstr "ให้ของขวัญ"
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr "ให้ปลาไวต์ราวนดีหนึ่งตัวในงานเทศกาลที่ฟรีอิช"
@@ -3963,6 +3972,9 @@ msgstr "คันหนักแซฟไฟร์"
 msgid "Her last gift reached her %d days ago."
 msgstr "ของขวัญชิ้นล่าสุดถึงมือเธอเมื่อ %d วันก่อน"
 
+msgid "Her last gift reached her today."
+msgstr "ของขวัญชิ้นล่าสุดถึงมือเธอวันนี้"
+
 msgid "Here"
 msgstr "ที่นี่"
 
@@ -4216,6 +4228,9 @@ msgstr "กำลังใช้"
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
 msgstr "ชุดขาวปักลายหลากสี"
+
+msgid "In your backpack, to give her at home in Sanbi."
+msgstr "อยู่ในกระเป๋าเป้ ไว้ให้เธอที่บ้านในซันบี"
 
 msgid "In!"
 msgstr "เข้า!"
@@ -5335,6 +5350,9 @@ msgstr "วันนี้ไม่มีสตีน เขาบ่นพึ�
 
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "ไม่มีขอบกะพริบหรือแสงวาบ และแผนที่โลกเปิดโดยไม่ซูม"
+
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr "ไม่มีของเล่นในกระเป๋าเป้ ร้านของเล่นทุกร้านมีขาย: เลือกซื้อแล้วถือไป แล้วมาให้เธอที่นี่"
 
 msgid "No way there from here."
 msgstr "จากที่นี่ไปไม่ได้"
@@ -7034,6 +7052,10 @@ msgid "She hasn't had a gift yet."
 msgstr "เธอยังไม่เคยได้ของขวัญเลย"
 
 #, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr "เธอกอด%sแน่น มีความสุขขึ้น: +%d"
+
+#, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
 msgstr "เธอต้องการ %d เพิร์ลต่อวัน และของขวัญบ้างเป็นครั้งคราว"
 
@@ -7225,8 +7247,8 @@ msgstr "คืนนี้ซีนอยจะนอนที่กองไฟ
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr "แบตเตอรี่ของซีนอยลดลงระหว่างตกปลา: เต็มแล้วอยู่ได้ %d ไทม์ฮังก์ พอหมดก็จบทริป นอนหลับแล้วจะชาร์จใหม่"
 
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
-msgstr "บ้านของซีนอยในซันบี นอนที่นี่ฟรี จบวันและเติมพลังให้เต็ม"
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
+msgstr "บ้านของซีนอยในซันบี: อิตาเนมา ของเล่นที่คุณถือมาให้เธอ และเตียงของเขา ฟรี เพื่อจบวันและเติมพลัง"
 
 msgid "Sinoi's level"
 msgstr "เลเวลของซีนอย"
@@ -8407,6 +8429,9 @@ msgstr "สิ่งที่แย่ที่สุดในทะเลสา
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ที่นี่ไม่มีตลาด ครูโรจะแลกปลากับปลาอื่นหรือสมบัติ วันละไม่กี่ข้อเสนอ"
+
+msgid "There's no room in the backpack."
+msgstr "กระเป๋าเป้ไม่มีที่ว่าง"
 
 msgid "There's no toy store here."
 msgstr "ที่นี่ไม่มีร้านของเล่น"

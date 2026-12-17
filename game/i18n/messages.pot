@@ -1096,6 +1096,7 @@ msgstr ""
 #: scripts/scenery_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
+#: scripts/ui/home_panel.gd
 #: scripts/ui/itanema_panel.gd
 #: scripts/ui/market_menu.gd
 #: scripts/ui/quests_list.gd
@@ -1554,6 +1555,10 @@ msgstr ""
 
 #: scripts/map/styles.gd
 msgid "Buttons"
+msgstr ""
+
+#: scripts/ui/itanema_panel.gd
+msgid "Buy and carry"
 msgstr ""
 
 #: scripts/ui/itanema_panel.gd
@@ -3908,6 +3913,14 @@ msgstr ""
 msgid "GitHub"
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "Give"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Give a gift"
+msgstr ""
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr ""
@@ -4614,6 +4627,10 @@ msgstr ""
 msgid "Her last gift reached her %d days ago."
 msgstr ""
 
+#: scripts/map/itanema_care.gd
+msgid "Her last gift reached her today."
+msgstr ""
+
 #: scripts/journal_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Here"
@@ -4768,6 +4785,7 @@ msgstr ""
 #: scripts/debug_menu.gd
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
+#: scripts/ui/home_panel.gd
 msgid "Home"
 msgstr ""
 
@@ -4908,6 +4926,10 @@ msgstr ""
 
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
+msgstr ""
+
+#: scripts/ui/itanema_panel.gd
+msgid "In your backpack, to give her at home in Sanbi."
 msgstr ""
 
 #: scripts/fight/modes/cast_length.gd
@@ -5076,6 +5098,7 @@ msgid "It's loosening"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/home_panel.gd
 #: scripts/ui/itanema_handheld.gd
 #: scripts/ui/itanema_panel.gd
 msgid "Itanema"
@@ -6258,6 +6281,10 @@ msgstr ""
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "No way there from here."
 msgstr ""
@@ -6324,6 +6351,7 @@ msgstr ""
 
 #: scripts/map/food.gd
 #: scripts/style_shop_screen.gd
+#: scripts/ui/itanema_panel.gd
 msgid "Not enough balls."
 msgstr ""
 
@@ -8259,6 +8287,11 @@ msgstr ""
 msgid "She hasn't had a gift yet."
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr ""
+
 #: scripts/map/itanema_care.gd
 #, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
@@ -8504,7 +8537,7 @@ msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When 
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -8549,6 +8582,7 @@ msgstr ""
 #: scripts/market_screen.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
+#: scripts/ui/home_panel.gd
 msgid "Sleep"
 msgstr ""
 
@@ -8557,7 +8591,6 @@ msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr ""
 
 #: scripts/inn_screen.gd
-#: scripts/play_map.gd
 msgid "Sleep at home (free)"
 msgstr ""
 
@@ -9885,6 +9918,10 @@ msgid "There's no market here. A Cruro trades fish for other fish or treasures, 
 msgstr ""
 
 #: scripts/ui/itanema_panel.gd
+msgid "There's no room in the backpack."
+msgstr ""
+
+#: scripts/ui/itanema_panel.gd
 msgid "There's no toy store here."
 msgstr ""
 
@@ -10158,6 +10195,7 @@ msgid "Toward an achievement"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/home_panel.gd
 #: scripts/ui/itanema_panel.gd
 #: scripts/ui/market_menu.gd
 msgid "Toy store"

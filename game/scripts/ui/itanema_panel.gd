@@ -117,11 +117,35 @@ func _card(g: Dictionary) -> PanelContainer:
 	col.add_child(UiParts.paragraph(tr(str(g.about)), 7, Color("9fc3d6")))
 	col.add_child(UiParts.paragraph(tr("Makes her happier: +%d.") % int(g.happy), 7, Color("63c74d")))
 	col.add_child(Money.text(tr("Costs %s"), [int(g.pearls)], 7, Color("ffd166")))
+	# One under the other: side by side, two long German labels wrapped and
+	# unwrapped each other forever (a flow row's resize loop).
+	var buy := VBoxContainer.new()
+	buy.add_theme_constant_override("separation", 2)
 	var send := UiParts.button(tr("Buy and send home"), func(): _send(g), 8)
 	send.disabled = int(_save.get("pearls", 0)) < int(g.pearls)
 	send.set_meta("send", str(g.id))
-	col.add_child(send)
+	buy.add_child(send)
+	# Or carry it, to give her at Home in person (issue #729).
+	var carry := UiParts.button(tr("Buy and carry"), func(): _carry(g), 8)
+	carry.disabled = int(_save.get("pearls", 0)) < int(g.pearls)
+	carry.set_meta("carry", str(g.id))
+	buy.add_child(carry)
+	col.add_child(buy)
 	return card
+
+
+func _carry(g: Dictionary) -> void:
+	var r := ItanemaCare.carry(_save, Bags.backpack(_save.play), str(g.id))
+	match str(r.reason):
+		"room":
+			_note = tr("There's no room in the backpack.")
+		"pearls":
+			_note = tr("Not enough balls.")
+		_:
+			_note = tr("In your backpack, to give her at home in Sanbi.")
+			Sound.play("coins")
+			get_node("/root/SaveManager").save_local()
+	_build()
 
 
 func _send(g: Dictionary) -> void:

@@ -1358,6 +1358,9 @@ msgstr "버튼 모양"
 msgid "Buttons"
 msgstr "버튼"
 
+msgid "Buy and carry"
+msgstr "사서 가져가기"
+
 msgid "Buy and send home"
 msgstr "사서 집으로 보내기"
 
@@ -3335,6 +3338,12 @@ msgstr "금도금 바늘"
 msgid "GitHub"
 msgstr "GitHub"
 
+msgid "Give"
+msgstr "주기"
+
+msgid "Give a gift"
+msgstr "선물 주기"
+
 #. data/achievements.json: festival_friend.about
 msgid "Give a White Roundie a fish at the festival in Freeish."
 msgstr "프리이시 축제에서 화이트 라운디에게 물고기를 주세요."
@@ -3963,6 +3972,9 @@ msgstr "무거운 사파이어 낚싯대"
 msgid "Her last gift reached her %d days ago."
 msgstr "마지막 선물이 %d일 전에 도착했어요."
 
+msgid "Her last gift reached her today."
+msgstr "마지막 선물은 오늘 받았어요."
+
 msgid "Here"
 msgstr "여기"
 
@@ -4216,6 +4228,9 @@ msgstr "사용 중"
 #. data/itanema.json: gifts.doll_freeish.about
 msgid "In white, with colored embroidery."
 msgstr "하얀 옷에 알록달록한 자수."
+
+msgid "In your backpack, to give her at home in Sanbi."
+msgstr "배낭에 넣었어요. 산비 집에서 건네주세요."
 
 msgid "In!"
 msgstr "들어갔다!"
@@ -5335,6 +5350,9 @@ msgstr "오늘은 스틴이 없다. 투덜대지만 아직 아무 일도 없다.
 
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "테두리와 화면이 깜빡이지 않고, 월드 맵도 확대 없이 열려요."
+
+msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
+msgstr "배낭에 장난감이 없어요. 장난감 가게마다 팔아요: 사서 가져가기를 고르고 여기서 건네주세요."
 
 msgid "No way there from here."
 msgstr "여기선 갈 길이 없어요."
@@ -7034,6 +7052,10 @@ msgid "She hasn't had a gift yet."
 msgstr "아직 선물을 받은 적이 없어요."
 
 #, c-format
+msgid "She hugs the %s. Happier: +%d."
+msgstr "%s을(를) 꼭 껴안아요. 더 행복해요: +%d."
+
+#, c-format
 msgid "She needs %d pearls a day, and a gift now and then."
 msgstr "그녀에게는 하루 %d펄과 가끔 선물이 필요해요."
 
@@ -7225,8 +7247,8 @@ msgstr "시노이는 오늘 밤 상인들의 모닥불에서 자요."
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
 msgstr "시노이의 배터리는 낚시할수록 줄어요: 가득 차면 타임헝크 %d개를 버텨요. 다 떨어지면 낚시가 끝나요. 자면 다시 충전돼요."
 
-msgid "Sinoi's home in Sanbi. Sleep here for free to end the day and fill your energy."
-msgstr "산비에 있는 시노이의 집이에요. 여기서는 공짜로 자고 하루를 마치며 기력을 채워요."
+msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
+msgstr "산비에 있는 시노이의 집: 이타네마, 가져온 장난감, 그리고 그의 침대. 무료로 하루를 마치고 기력을 채워요."
 
 msgid "Sinoi's level"
 msgstr "시노이의 레벨"
@@ -8407,6 +8429,9 @@ msgstr "밤의 루크웜 호수에서 가장 무서운 것. 충격은 더 빨리
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "여기엔 시장이 없어요. 크루로가 물고기를 다른 물고기나 보물과 바꿔 줘요. 하루에 몇 건이에요."
+
+msgid "There's no room in the backpack."
+msgstr "배낭에 자리가 없어요."
 
 msgid "There's no toy store here."
 msgstr "여기에는 장난감 가게가 없다."
