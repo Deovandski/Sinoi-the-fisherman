@@ -29,6 +29,7 @@ func _init() -> void:
 	_test_cleaning()
 	_test_part_prices()
 	_test_gear_recipes_750()
+	_test_goods_757()
 	_check(SaveManagerScript.VERSION >= 52, "the save knows crafting (version 52)")
 	if _failures == 0:
 		print("CRAFTING OK")
@@ -37,8 +38,8 @@ func _init() -> void:
 
 func _test_data() -> void:
 	var recipes := Crafting.recipes()
-	_check(recipes.size() == 9, "nine recipes: the four Deo approved and the five fishing gear ones (#750) (%d)" % recipes.size())
-	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring", "cut_bait_sabala", "luchuka_tooth_hook", "nutaranha_line", "hotasol_lantern", "fost_lamp"]:
+	_check(recipes.size() == 14, "fourteen recipes: the four Deo approved, five fishing gear (#750) and five goods (#757) (%d)" % recipes.size())
+	for id in ["braided_rope", "white_ink", "cut_bait", "pearl_ring", "cut_bait_sabala", "luchuka_tooth_hook", "nutaranha_line", "hotasol_lantern", "fost_lamp", "black_ink", "karkoi_scale_buttons", "rusiara_whistle", "botoruka_love_charm", "bagarisa_fur_toothbrush"]:
 		_check(not Crafting.recipe(id).is_empty(), "%s is a recipe" % id)
 	_check(Crafting.recipe("rakuja_gel").is_empty(), "Rakuja Gel is a nari gel: a Nari Gel shop makes it, not Sinoi (#755)")
 	for r in recipes:
@@ -58,7 +59,9 @@ func _test_data() -> void:
 		var from: Dictionary = r.from
 		for item in from:
 			parts += int((Junk.entry(str(item)).pearls as Array)[1]) * int(from[item])
-		_check(int((Junk.entry(str(r.makes)).pearls as Array)[1]) > parts, "%s at its best is worth more than its materials" % r.id)
+		# Its own range, or what went into it plus a share (issue #757: the
+		# lore prices the love charm and the toothbrush at ~12).
+		_check(maxi(int((Junk.entry(str(r.makes)).pearls as Array)[1]), Crafting.worth_over(parts, 3)) > parts, "%s at its best is worth more than its materials" % r.id)
 
 
 func _test_craft_games() -> void:
@@ -394,6 +397,38 @@ func _test_gear_recipes_750() -> void:
 			if r.kind == "encounter" and RoadEvents.lamp_keeps_off(str(r.id), str(RoadEvents.leg_at(trip, int(r.i)).region)):
 				with_lamp += 1
 	_check(without > 0 and with_lamp < without, "with a lamp, fewer beasts (%d against %d)" % [with_lamp, without])
+
+
+## Goods recipes (issue #757): made to sell, never at a loss, and the love
+## charm worth twice as much in Deltacross.
+func _test_goods_757() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var bag := Bags.backpack(save.play)
+	# Ink cut from a big Bozumola is worth more than ink's usual price.
+	var ink := bag.add_to_hand("junk_bozumola_ink", 0, Junk.catch_data(Junk.entry("junk_bozumola_ink"), 120, "Sanbi"))
+	bag.place(ink, bag.first_fit(ink))
+	_add(bag, "junk_empty_nari_gel_vial")
+	Crafting.notice(save, bag)
+	var r := Crafting.recipe("black_ink")
+	var spent := Crafting.start(save, bag, r)
+	_check(int(spent.spent) == 122, "what went into it is counted (%d)" % int(spent.spent))
+	var made := Crafting.finish(save, bag, r, true, 0.0, int(spent.spent))
+	_check(int(made.value) == roundi(122 * 1.05), "Normal black ink from a 120-pearl ink: worth what went in, plus 5%% (%d)" % int(made.value))
+	_check(Crafting.worth_over(100, 3) == 120 and Crafting.worth_over(0, 3) == 0, "Prime: plus 20%%; nothing in, nothing over")
+	# Small materials: the item's own range still counts.
+	var s2: Dictionary = SaveManagerScript.default_data()
+	var b2 := Bags.backpack(s2.play)
+	for i in 3:
+		_add(b2, "junk_karkoi_scales")
+	var buttons := Crafting.recipe("karkoi_scale_buttons")
+	var sp2 := Crafting.start(s2, b2, buttons)
+	var m2 := Crafting.finish(s2, b2, buttons, true, 0.6, int(sp2.spent))
+	_check(int(m2.value) == 14, "Prime buttons from cheap scales: the top of their range (%d)" % int(m2.value))
+	# The love charm: twice the worth in Deltacross.
+	var charm := Junk.catch_data(Junk.entry("junk_botoruka_love_charm"), 12, "Sanbi")
+	_check(Junk.price(charm, "Deltacross") == 24 and Junk.price(charm, "Sanbi") == 12, "a love charm sells for twice as much in Deltacross")
+	# The toothbrush's wood is Someone's Picker.
+	_check((Crafting.recipe("bagarisa_fur_toothbrush").from as Dictionary).has("junk_someones_picker"), "the toothbrush's handle is somebody's picker")
 
 
 func _add(bag: Backpack, item: String) -> void:

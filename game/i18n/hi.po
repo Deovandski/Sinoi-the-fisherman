@@ -156,6 +156,14 @@ msgstr "गहरे पानी की ड्रम मछली जो अप
 msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
 msgstr "मुट्ठी जितना घना केक, जो किसी की उँगली गियर में कटने के बाद बना। सफ़र के लिए बढ़िया।"
 
+#. data/crafting.json: rusiara_whistle.what (what it does)
+msgid "A dried Rusiara bladder that still hums when blown into: a musical whistle."
+msgstr "सूखा रुसियारा मूत्राशय जो फूँकने पर अब भी गुनगुनाता है: संगीत की सीटी।"
+
+#. data/junk.json: junk_rusiara_whistle.lore (a line about it)
+msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
+msgstr "सूखा रुसियारा मूत्राशय। फूँकने पर अब भी गुनगुनाता है: संगीत की सीटी।"
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "डूबे हुए हैश विंगा का एक पंख, डोरी में फँसा। कोई भी दूतावास इसे हैश इनाम के सबूत के तौर पर लेता है।"
@@ -1099,6 +1107,19 @@ msgstr "थैला %d/%d"
 msgid "Bagarisa Fur"
 msgstr "बागरीसा का फर"
 
+#. data/crafting.json: bagarisa_fur_toothbrush.what (what it does)
+msgid "Bagarisa fur bound to a bit of wood: somebody's lost picker makes a fine handle."
+msgstr "बागरीसा का फर लकड़ी के टुकड़े से बँधा: किसी का खोया पिकर बढ़िया हत्था बनता है।"
+
+#. data/junk.json: junk_bagarisa_fur_toothbrush.lore (a line about it)
+msgid "Bagarisa fur bound to a wooden handle: a toothbrush."
+msgstr "बागरीसा का फर लकड़ी के हत्थे से बँधा: एक टूथब्रश।"
+
+#. data/junk.json: junk_bagarisa_fur_toothbrush.name (junk or treasure from the World Lore)
+#. data/crafting.json: bagarisa_fur_toothbrush.name (a recipe: something Sinoi makes out of junk)
+msgid "Bagarisa Fur Toothbrush"
+msgstr "बागरीसा फर टूथब्रश"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "चीज़ के साथ बागरीसा की नाक"
@@ -1215,6 +1236,14 @@ msgstr "सबसे बड़ी: %.1f सेमी (%s)"
 msgid "Big’ci’y’, big’pri’es’"
 msgstr "बड़ा’शहर’, बड़े’दाम’"
 
+#. data/crafting.json: bind_the_brush.hint (how to play it)
+msgid "Bind in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "ताल पर बाँधो: हर सुर गोले पर पहुँचे तो ढोल बजाओ, हल्के नीले सुर बीच में, काले सुर किनारे पर।"
+
+#. data/crafting.json: bind_the_brush.name (a craft game: how Sinoi makes something)
+msgid "Bind the Brush"
+msgstr "ब्रश बाँधो"
+
 #. data/access.json: captions (Sound cues on screen, the bite sound)
 msgid "Bite!"
 msgstr "मछली फँसी!"
@@ -1228,6 +1257,11 @@ msgstr "मौसम और ऋतु की वजह से आज यहा�
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "काले शहद में पका वूली चीज़"
+
+#. data/junk.json: junk_black_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: black_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "Black Ink"
+msgstr "काली स्याही"
 
 #. data/junk.json: junk_bozumola_ink.lore (a line about it)
 msgid "Black ink for scribes and tattoo artists."
@@ -1351,6 +1385,11 @@ msgstr "बोटोरुका"
 msgid "Botoruka Frills"
 msgstr "बोटोरुका की झालरें"
 
+#. data/junk.json: junk_botoruka_love_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: botoruka_love_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Botoruka Love Charm"
+msgstr "बोटोरुका प्रेम ताबीज़"
+
 msgid "Bounties"
 msgstr "इनाम"
 
@@ -1369,6 +1408,14 @@ msgstr "बोज़ुमोला"
 #. data/junk.json: junk_bozumola_ink.name (junk or treasure from the World Lore)
 msgid "Bozumola Ink"
 msgstr "बोज़ुमोला स्याही"
+
+#. data/junk.json: junk_black_ink.lore (a line about it)
+msgid "Bozumola ink bottled in an empty nari gel vial: the same black ink scribes and tattoo artists buy."
+msgstr "बोज़ुमोला स्याही खाली नरी जेल शीशी में भरी: वही काली स्याही जो लिपिक और टैटू बनाने वाले खरीदते हैं।"
+
+#. data/crafting.json: black_ink.what (what it does)
+msgid "Bozumola ink bottled in the vial: the black ink scribes and tattoo artists buy."
+msgstr "बोज़ुमोला स्याही शीशी में भरी: काली स्याही जो लिपिक और टैटू बनाने वाले खरीदते हैं।"
 
 #. data/crafting.json: braid_the_rope.hint (how to play it)
 msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
@@ -1530,6 +1577,10 @@ msgstr "थोड़े मछली के तेल वाली कार्�
 
 msgid "Cards"
 msgstr "कार्ड"
+
+#. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
+msgid "Carve the Whistle"
+msgstr "सीटी तराशो"
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2569,6 +2620,14 @@ msgstr "सुखाकर पीसी जाती हैं, रात मे
 #. data/junk.json: junk_tainhamu_roe.lore (a line about it)
 msgid "Dried and salted: 'Sanbi gold'."
 msgstr "सुखाए और नमक लगाए: 'सनबी का सोना'।"
+
+#. data/junk.json: junk_botoruka_love_charm.lore (a line about it)
+msgid "Dried Botoruka frills tied with braided rope. A love charm, worth the most in Deltacross."
+msgstr "सूखी बोटोरुका झालरें गुँथी रस्सी से बँधीं। एक प्रेम ताबीज़, डेल्टाक्रॉस में सबसे कीमती।"
+
+#. data/crafting.json: botoruka_love_charm.what (what it does)
+msgid "Dried frills tied with braided rope. Love charms sell for the most in Deltacross."
+msgstr "सूखी झालरें गुँथी रस्सी से बँधीं। प्रेम ताबीज़ डेल्टाक्रॉस में सबसे महँगे बिकते हैं।"
 
 #. data/junk.json: junk_rusiara_bladder.lore (a line about it)
 msgid "Dried, it still hums when blown into; sold as a musical whistle."
@@ -4710,6 +4769,11 @@ msgstr "बस देखो"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "कारकोई"
+
+#. data/junk.json: junk_karkoi_scale_buttons.name (junk or treasure from the World Lore)
+#. data/crafting.json: karkoi_scale_buttons.name (a recipe: something Sinoi makes out of junk)
+msgid "Karkoi Scale Buttons"
+msgstr "कारकोई छिलके के बटन"
 
 #. data/junk.json: junk_karkoi_scales.name (junk or treasure from the World Lore)
 msgid "Karkoi Scales"
@@ -6892,6 +6956,11 @@ msgstr "रुसियारा"
 msgid "Rusiara Bladder"
 msgstr "रुसियारा का मूत्राशय"
 
+#. data/junk.json: junk_rusiara_whistle.name (junk or treasure from the World Lore)
+#. data/crafting.json: rusiara_whistle.name (a recipe: something Sinoi makes out of junk)
+msgid "Rusiara Whistle"
+msgstr "रुसियारा सीटी"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -7915,6 +7984,10 @@ msgstr "कभी लहरें फूटकर सैकड़ों छो�
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "माफ़ कीजिए! फिर से खेलने के लिए रीलोड करें। गेम आपको बताने का मौका देगा कि क्या हुआ।"
 
+#. data/crafting.json: sort_the_scales.name (a craft game: how Sinoi makes something)
+msgid "Sort the Scales"
+msgstr "छिलके छाँटो"
+
 msgid "Sound cues on screen"
 msgstr "आवाज़ें स्क्रीन पर"
 
@@ -8349,12 +8422,20 @@ msgstr "नीचे आती मछली की परछाइयों प�
 msgid "Tap the float!"
 msgstr "फ़्लोट पर टैप करें!"
 
+#. data/crafting.json: carve_the_whistle.hint (how to play it)
+msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
+msgstr "नीचे आते खाँचों पर टैप करो। दरारों पर नहीं, और कोई खाँचा छूटने मत दो।"
+
 msgid "Tap to close"
 msgstr "बंद करने के लिए टैप करें"
 
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "चारे को ऊपर उछालने के लिए टैप करें। वह हर छल्ले का सिर्फ़ अपने रंग वाला हिस्सा पार करता है; चमकती मछली उसका रंग बदल देती है।"
+
+#. data/crafting.json: sort_the_scales.hint (how to play it)
+msgid "Tap to kick the scale up. It only passes the part of each ring in its own colour."
+msgstr "छिलके को ऊपर उछालने के लिए टैप करो। वह हर छल्ले के अपने रंग वाले हिस्से से ही निकलता है।"
 
 #, c-format
 msgid "Tap to listen. %s %d · %s %d · %s %d"
@@ -8363,6 +8444,10 @@ msgstr "सुनने के लिए छुएँ। %s %d · %s %d · %s %d
 #. data/fight_modes.json: spinning_snag.hint
 msgid "Tap to throw a hook into the spinning kelp. It holds only in wood of its own colour and shape; the cartridge beside it shows the hooks to come. Never throw into a hook that's already there."
 msgstr "घूमती काई की गाँठ में काँटा फेंकने के लिए टैप करें। काँटा सिर्फ़ अपने ही रंग और आकार वाली लकड़ी में टिकता है; बगल वाला कारतूस आगे आने वाले काँटे दिखाता है। पहले से धँसे काँटे पर कभी न फेंकें।"
+
+#. data/crafting.json: tie_the_charm.hint (how to play it)
+msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
+msgstr "घूमती झालरों में गाँठ फेंकने के लिए टैप करो। वह वहीं टिकती है जहाँ रंग और आकार मिलें। पहले से लगी गाँठ पर कभी नहीं।"
 
 msgid "Tap to visit it."
 msgstr "देखने के लिए टैप करें।"
@@ -8508,9 +8593,17 @@ msgstr "सफ़ाई बिगड़ गई: %s गई।"
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "जितनी ठंड, उतना काटती है। नमक लगाकर सुखाई हुई, यही खाना नाविकों को सर्दी पार कराता है।"
 
+#. data/junk.json: junk_karkoi_scale_buttons.lore (a line about it)
+msgid "The colorful Karkoi scales, sorted by color and cut into buttons, sold to tailors."
+msgstr "रंग-बिरंगे कारकोई छिलके, रंग से छाँटकर बटन बनाए, दर्ज़ियों को बेचे जाते हैं।"
+
 #. data/junk.json: junk_karkoi_scales.lore (a line about it)
 msgid "The colorful ones, for buttons and trinkets."
 msgstr "रंग-बिरंगे वाले, बटन और छोटे गहनों के लिए।"
+
+#. data/crafting.json: karkoi_scale_buttons.what (what it does)
+msgid "The colorful scales, sorted by color and cut into buttons for tailors."
+msgstr "रंग-बिरंगे छिलके, रंग से छाँटकर दर्ज़ियों के लिए बटन बनाए।"
 
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
@@ -8981,6 +9074,10 @@ msgstr "अंगूठे: पत्थर और काँच तैरें 
 #. data/fight_modes.json: twin_drift.hint
 msgid "Thumbs: keep one on each square. They drift at different speeds."
 msgstr "अंगूठे: हर वर्ग पर एक रखो। वे अलग-अलग गति से बहते हैं।"
+
+#. data/crafting.json: tie_the_charm.name (a craft game: how Sinoi makes something)
+msgid "Tie the Charm"
+msgstr "ताबीज़ बाँधो"
 
 #. data/crafting.json: tie_the_hook.name (a craft game: how Sinoi makes something)
 msgid "Tie the Hook"

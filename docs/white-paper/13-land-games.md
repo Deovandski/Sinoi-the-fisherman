@@ -76,6 +76,10 @@ Crafting ([10](10-main-loop.md)) is played the same way: each craft game runs on
 | Draw the Line (#750) | Ice Jig | Nutaranha Line |
 | Fill the Lantern (#750) | Coral Spiral | Hotasol Lantern |
 | Set the Stone (#750) | Twin Drift | Fost Lamp |
+| Sort the Scales ([#757](https://github.com/Deovandski/Sinoi-the-fisherman/issues/757)) | Scale Colours | Karkoi Scale Buttons |
+| Carve the Whistle (#757) | Shadow Taps | Rusiara Whistle |
+| Tie the Charm (#757) | Spinning Snag | Botoruka Love Charm |
+| Bind the Brush (#757) | Tap Tempo | Bagarisa Fur Toothbrush |
 | ~~Squeeze the Vine~~ | Cast Length | ~~Rakuja Gel~~: retired in #755, the gel comes from a Nari Gel shop |
 
 A craft's quality comes from how much of the game's clock is left when the meter fills (`LandGameRun.time_share()`).

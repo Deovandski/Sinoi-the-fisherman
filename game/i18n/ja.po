@@ -156,6 +156,14 @@ msgstr "獲物を気絶させる深海のニベ。うなりを耐え、方向感
 msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
 msgstr "こぶし大のずっしりしたケーキ。誰かが歯車に指を挟まれてなくしたのがきっかけ。冒険にぴったり。"
 
+#. data/crafting.json: rusiara_whistle.what (what it does)
+msgid "A dried Rusiara bladder that still hums when blown into: a musical whistle."
+msgstr "干したルシアラの浮き袋。吹くとまだ鳴る、楽器の笛。"
+
+#. data/junk.json: junk_rusiara_whistle.lore (a line about it)
+msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
+msgstr "干したルシアラの浮き袋。吹くとまだ鳴る。楽器の笛。"
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "溺れたハッシュのWingaの羽根が、釣り糸に引っかかった。どの大使館もハッシュ懸賞の証拠として受け取る。"
@@ -1095,6 +1103,19 @@ msgstr "バッグ %d/%d"
 msgid "Bagarisa Fur"
 msgstr "バガリサの毛皮"
 
+#. data/crafting.json: bagarisa_fur_toothbrush.what (what it does)
+msgid "Bagarisa fur bound to a bit of wood: somebody's lost picker makes a fine handle."
+msgstr "バガリサの毛を木切れに結んだもの。誰かが落としたピッカーがいい柄になる。"
+
+#. data/junk.json: junk_bagarisa_fur_toothbrush.lore (a line about it)
+msgid "Bagarisa fur bound to a wooden handle: a toothbrush."
+msgstr "バガリサの毛を木の柄に結んだもの。歯ブラシ。"
+
+#. data/junk.json: junk_bagarisa_fur_toothbrush.name (junk or treasure from the World Lore)
+#. data/crafting.json: bagarisa_fur_toothbrush.name (a recipe: something Sinoi makes out of junk)
+msgid "Bagarisa Fur Toothbrush"
+msgstr "バガリサの毛の歯ブラシ"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "バガリサの鼻のチーズ添え"
@@ -1210,6 +1231,14 @@ msgstr "最大：%.1f cm（%s）"
 msgid "Big’ci’y’, big’pri’es’"
 msgstr "で’か’い’ま’ち’、た’か’い’ね’だ’ん’"
 
+#. data/crafting.json: bind_the_brush.hint (how to play it)
+msgid "Bind in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "リズムに合わせて結ぼう：音符が円に来たら太鼓を叩く。水色の音符は中央、黒い音符は縁。"
+
+#. data/crafting.json: bind_the_brush.name (a craft game: how Sinoi makes something)
+msgid "Bind the Brush"
+msgstr "ブラシを結ぶ"
+
 #. data/access.json: captions (Sound cues on screen, the bite sound)
 msgid "Bite!"
 msgstr "ヒット！"
@@ -1223,6 +1252,11 @@ msgstr "天気と季節のおかげで、今日ここでよく食いつく。"
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "黒蜜熟成ウーリーチーズ"
+
+#. data/junk.json: junk_black_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: black_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "Black Ink"
+msgstr "黒インク"
 
 #. data/junk.json: junk_bozumola_ink.lore (a line about it)
 msgid "Black ink for scribes and tattoo artists."
@@ -1346,6 +1380,11 @@ msgstr "ボトルカ"
 msgid "Botoruka Frills"
 msgstr "ボトルカのひれ飾り"
 
+#. data/junk.json: junk_botoruka_love_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: botoruka_love_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Botoruka Love Charm"
+msgstr "ボトルカの恋のお守り"
+
 msgid "Bounties"
 msgstr "懸賞"
 
@@ -1364,6 +1403,14 @@ msgstr "ボズモラ"
 #. data/junk.json: junk_bozumola_ink.name (junk or treasure from the World Lore)
 msgid "Bozumola Ink"
 msgstr "ボズモラのインク"
+
+#. data/junk.json: junk_black_ink.lore (a line about it)
+msgid "Bozumola ink bottled in an empty nari gel vial: the same black ink scribes and tattoo artists buy."
+msgstr "ボズモラのインクを空のナリジェルの小瓶に詰めたもの。書記や彫り師が買うのと同じ黒インク。"
+
+#. data/crafting.json: black_ink.what (what it does)
+msgid "Bozumola ink bottled in the vial: the black ink scribes and tattoo artists buy."
+msgstr "ボズモラのインクを小瓶に詰めたもの。書記や彫り師が買う黒インク。"
 
 #. data/crafting.json: braid_the_rope.hint (how to play it)
 msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
@@ -1525,6 +1572,10 @@ msgstr "カーベイのビールに魚油を少し。とても精がつくらし
 
 msgid "Cards"
 msgstr "カード"
+
+#. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
+msgid "Carve the Whistle"
+msgstr "笛を彫る"
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2536,6 +2587,14 @@ msgstr "干して挽き、暗視のナリジェルにする。"
 #. data/junk.json: junk_tainhamu_roe.lore (a line about it)
 msgid "Dried and salted: 'Sanbi gold'."
 msgstr "干して塩漬け：「サンビの黄金」。"
+
+#. data/junk.json: junk_botoruka_love_charm.lore (a line about it)
+msgid "Dried Botoruka frills tied with braided rope. A love charm, worth the most in Deltacross."
+msgstr "干したボトルカのひれ飾りを編み縄で結んだもの。恋のお守りで、デルタクロスで一番高く売れる。"
+
+#. data/crafting.json: botoruka_love_charm.what (what it does)
+msgid "Dried frills tied with braided rope. Love charms sell for the most in Deltacross."
+msgstr "干したひれ飾りを編み縄で結んだもの。恋のお守りはデルタクロスで一番高く売れる。"
 
 #. data/junk.json: junk_rusiara_bladder.lore (a line about it)
 msgid "Dried, it still hums when blown into; sold as a musical whistle."
@@ -4667,6 +4726,11 @@ msgstr "眺めるだけ"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "カルコイ"
+
+#. data/junk.json: junk_karkoi_scale_buttons.name (junk or treasure from the World Lore)
+#. data/crafting.json: karkoi_scale_buttons.name (a recipe: something Sinoi makes out of junk)
+msgid "Karkoi Scale Buttons"
+msgstr "カルコイのうろこのボタン"
 
 #. data/junk.json: junk_karkoi_scales.name (junk or treasure from the World Lore)
 msgid "Karkoi Scales"
@@ -6845,6 +6909,11 @@ msgstr "ルシアラ"
 msgid "Rusiara Bladder"
 msgstr "ルシアラの浮き袋"
 
+#. data/junk.json: junk_rusiara_whistle.name (junk or treasure from the World Lore)
+#. data/crafting.json: rusiara_whistle.name (a recipe: something Sinoi makes out of junk)
+msgid "Rusiara Whistle"
+msgstr "ルシアラの笛"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -7860,6 +7929,10 @@ msgstr "時々波がはじけ、何百もの小さな青い魚が4枚の透明�
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "ごめんなさい！再読み込みするとまた遊べます。何が起きたかを報告できるよう、ゲームが案内します。"
 
+#. data/crafting.json: sort_the_scales.name (a craft game: how Sinoi makes something)
+msgid "Sort the Scales"
+msgstr "うろこを仕分ける"
+
 msgid "Sound cues on screen"
 msgstr "効果音を文字で表示"
 
@@ -8294,12 +8367,20 @@ msgstr "流れてくる魚の影をタップしよう、どんな色でも。波
 msgid "Tap the float!"
 msgstr "ウキをタップ！"
 
+#. data/crafting.json: carve_the_whistle.hint (how to play it)
+msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
+msgstr "流れてくる刻み目をタップ。ひびには触れず、刻み目を見逃さないこと。"
+
 msgid "Tap to close"
 msgstr "タップで閉じる"
 
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "タップしてルアーを上へ蹴り上げる。ルアーは各輪のうち自分と同じ色の部分しか通れない。光る魚がルアーの色を変える。"
+
+#. data/crafting.json: sort_the_scales.hint (how to play it)
+msgid "Tap to kick the scale up. It only passes the part of each ring in its own colour."
+msgstr "タップでうろこを蹴り上げよう。輪のうち自分と同じ色の部分しか通れない。"
 
 #, c-format
 msgid "Tap to listen. %s %d · %s %d · %s %d"
@@ -8308,6 +8389,10 @@ msgstr "タップで再生。%s %d · %s %d · %s %d"
 #. data/fight_modes.json: spinning_snag.hint
 msgid "Tap to throw a hook into the spinning kelp. It holds only in wood of its own colour and shape; the cartridge beside it shows the hooks to come. Never throw into a hook that's already there."
 msgstr "タップして、回る海藻の結び目にフックを投げよう。フックは同じ色と形の木にしか刺さらない。横のカートリッジに次のフックが並んでいる。すでに刺さっているフックには投げないこと。"
+
+#. data/crafting.json: tie_the_charm.hint (how to play it)
+msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
+msgstr "回るひれ飾りにタップで結び目を投げよう。色と形が合う所にしかかからない。もう結び目がある所には投げないこと。"
 
 msgid "Tap to visit it."
 msgstr "タップして訪ねる。"
@@ -8453,9 +8538,17 @@ msgstr "さばくのに失敗した：%sはなくなった。"
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "寒いほどよく食いつく。塩漬けにして干せば、船乗りが冬を越す食べ物になる。"
 
+#. data/junk.json: junk_karkoi_scale_buttons.lore (a line about it)
+msgid "The colorful Karkoi scales, sorted by color and cut into buttons, sold to tailors."
+msgstr "色とりどりのカルコイのうろこを色ごとに分けて切ったボタン。仕立て屋に売る。"
+
 #. data/junk.json: junk_karkoi_scales.lore (a line about it)
 msgid "The colorful ones, for buttons and trinkets."
 msgstr "色とりどりのもの。ボタンや小物に。"
+
+#. data/crafting.json: karkoi_scale_buttons.what (what it does)
+msgid "The colorful scales, sorted by color and cut into buttons for tailors."
+msgstr "色とりどりのうろこを色ごとに分けて、仕立て屋向けのボタンに切る。"
 
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
@@ -8925,6 +9018,10 @@ msgstr "親指：石とガラスが漂うあいだ、それぞれの四角に一
 #. data/fight_modes.json: twin_drift.hint
 msgid "Thumbs: keep one on each square. They drift at different speeds."
 msgstr "親指：それぞれの四角に1本ずつ置いておこう。漂う速さはちがうよ。"
+
+#. data/crafting.json: tie_the_charm.name (a craft game: how Sinoi makes something)
+msgid "Tie the Charm"
+msgstr "お守りを結ぶ"
 
 #. data/crafting.json: tie_the_hook.name (a craft game: how Sinoi makes something)
 msgid "Tie the Hook"

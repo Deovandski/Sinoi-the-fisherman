@@ -144,6 +144,7 @@ static func start(save: Dictionary, bag: Backpack, r: Dictionary) -> Dictionary:
 	if not can_make(save, bag, r):
 		return {}
 	var from: Dictionary = r.get("from", {})
+	var spent := 0
 	for id in from:
 		# The material itself first, then what stands in for it; the least worth first.
 		var pieces := []
@@ -152,9 +153,12 @@ static func start(save: Dictionary, bag: Backpack, r: Dictionary) -> Dictionary:
 			some.sort_custom(func(a, b): return int(a.get("data", {}).get("value", 0)) < int(b.get("data", {}).get("value", 0)))
 			pieces.append_array(some)
 		for i in int(from[id]):
+			spent += int(pieces[i].get("data", {}).get("value", 0))
 			bag.remove(pieces[i])
 	save.play.backpack = bag.to_dict()
-	return TimeKeeper.play(save, TimeKeeper.timehunk_seconds() * bars())
+	var out := TimeKeeper.play(save, TimeKeeper.timehunk_seconds() * bars())
+	out["spent"] = spent   # what went into it, for its worth (issue #757)
+	return out
 
 
 ## The quality a craft gets (0 Normal .. 3 Prime) from the share of its
@@ -180,10 +184,20 @@ static func worth(item: String, q: int) -> int:
 	return roundi(lerpf(float(p[0]), float(p[1]), clampf(q / top, 0.0, 1.0)))
 
 
+## At least what went into a craft (`spent`, its pieces' worth), plus the
+## rules' "worth_over" share for quality `q` (issue #757): a craft never
+## loses money, even from a part cut from a 200-pearl fish.
+static func worth_over(spent: int, q: int) -> int:
+	if spent <= 0:
+		return 0
+	var over: Array = rules().get("worth_over", [0.0])
+	return roundi(spent * (1.0 + float(over[clampi(q, 0, over.size() - 1)])))
+
+
 ## After the craft game: made (`won`) it goes in the backpack; failed,
 ## nothing (the materials are already gone). Returns {"won", "quality",
 ## "item" (or ""), "value", "packed"}.
-static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, share_left: float) -> Dictionary:
+static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, share_left: float, spent := 0) -> Dictionary:
 	var out := {"won": won, "quality": 0, "item": "", "value": 0, "packed": true}
 	if not won:
 		return out
@@ -196,7 +210,7 @@ static func finish(save: Dictionary, bag: Backpack, r: Dictionary, won: bool, sh
 	Achievements.add_to_set(save, "recipes", str(r.get("id", "")))
 	var item := str(r.get("makes", ""))
 	if item != "":
-		var value := worth(item, q)
+		var value := maxi(worth(item, q), worth_over(spent, q))
 		var data := Junk.catch_data(Junk.entry(item), value, str(save.get("location", "")))
 		data["quality"] = q
 		data["crafted"] = true

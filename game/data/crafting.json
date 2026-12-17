@@ -15,6 +15,8 @@
 		"'clean' (issue #745; Deovandski, 2026-12-13: \"I agree with all of it.\"): Clean the Catch, on the bench next to the recipes, takes one fish with 'parts' (fish.json) and gives 'meal' plus its parts: 'parts' is how many, [least, most] by the fish's quality, Normal to Prime. The pieces are worth 'factor' times the whole fish's worth between them (so it's a choice, not a must): Fish Meal its 'pearls' roll, the parts the rest, split by their 'pearls'. A 'pouch' slot (Tainhamu) is one of 'pouch' by weight instead (Fauna › Tainhamu: lost rings, Pearls and somebody's false teeth), worth its own roll. Rolled the same in every game: by the day, the place, the fish, its size and quality. A failed cleaning loses the fish, like any craft.",
 		"Fishing gear recipes (issue #750; Deovandski, 2026-12-13: \"I agree with all of it.\"; Q5: crafted buffs stay smaller than gear): Cut Bait from Sabala Bait; the Luchuka Tooth Hook ('hook': the next 'fights' fights start 'head_start' further along, 'prime' when it's Prime, below the cheapest reel's); the Nutaranha Line (the first fish that gets away on a trip is fought again, once); the Hotasol Lantern ('lantern': at night a bite's wait is 'wait' of the usual for the rest of the trip, not on top of a Night-Sight Gel); the Fost Lamp ('lamp': never used up; for 'days' after it's made, while he carries it, an 'events' encounter on any road (the issue's beasts and the Crocus; Deovandski, 2026-12-17: \"Fost lamp keeps beasts away anywhere. The idea here is that the salt and the water catalysis with the stone to create light. Using ocean water is a quick way to get a fodt lamp working\"; World Lore P17, HusbandOutWorld#327) is skipped 'share' of the time; 'regions', if given, would limit it to those roads). Names and lines from the World Lore's Crafted from Junk and Household › Fost Lamp (Q&A P15).",
 		"'alt' (issue #750): a material that something else can stand in for (a Cocona shell for the vial, Nykuma mane for the Greenbread core).",
+		"Goods recipes (issue #757; Deovandski, Q1: \"yes. He can craft and sell.\"): Black Ink, Karkoi Scale Buttons, the Rusiara Whistle, the Botoruka Love Charm (worth twice as much in Deltacross: its 'markets' in junk.json) and the Bagarisa Fur Toothbrush (its wood is Someone's Picker, the only wood that comes up). From the World Lore's Crafted from Junk and Household › Bathroom (Q&A P15).",
+		"'worth_over' (issue #757): a made item is worth at least what went into it, plus this share by quality (Normal to Prime), so a craft never loses money: a part cut from a 200-pearl Bozumola is worth far more than the ink's usual price.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {
@@ -27,6 +29,7 @@
 			"bites": 3,
 			"wait": 0.5
 		},
+		"worth_over": [0.05, 0.1, 0.15, 0.2],
 		"hook": {"fights": 3, "head_start": 0.02, "prime": 0.025},
 		"lantern": {"wait": 0.8},
 		"lamp": {"days": 30, "share": 0.5, "events": ["wozen_pack", "blue_wozens", "bagarisa_herd", "walking_skin", "crocus"]},
@@ -112,6 +115,46 @@
 			"makes": "junk_fost_lamp",
 			"game": "set_the_stone",
 			"what": "A fost stone lit with a splash of seawater, set in glass and wood. Carried, it keeps beasts away on the road for a month."
+		},
+		{
+			"id": "black_ink",
+			"name": "Black Ink",
+			"from": {"junk_bozumola_ink": 1, "junk_empty_nari_gel_vial": 1},
+			"makes": "junk_black_ink",
+			"game": "grind_the_coral",
+			"what": "Bozumola ink bottled in the vial: the black ink scribes and tattoo artists buy."
+		},
+		{
+			"id": "karkoi_scale_buttons",
+			"name": "Karkoi Scale Buttons",
+			"from": {"junk_karkoi_scales": 3},
+			"makes": "junk_karkoi_scale_buttons",
+			"game": "sort_the_scales",
+			"what": "The colorful scales, sorted by color and cut into buttons for tailors."
+		},
+		{
+			"id": "rusiara_whistle",
+			"name": "Rusiara Whistle",
+			"from": {"junk_rusiara_bladder": 1},
+			"makes": "junk_rusiara_whistle",
+			"game": "carve_the_whistle",
+			"what": "A dried Rusiara bladder that still hums when blown into: a musical whistle."
+		},
+		{
+			"id": "botoruka_love_charm",
+			"name": "Botoruka Love Charm",
+			"from": {"junk_botoruka_frills": 2, "junk_braided_rope": 1},
+			"makes": "junk_botoruka_love_charm",
+			"game": "tie_the_charm",
+			"what": "Dried frills tied with braided rope. Love charms sell for the most in Deltacross."
+		},
+		{
+			"id": "bagarisa_fur_toothbrush",
+			"name": "Bagarisa Fur Toothbrush",
+			"from": {"junk_bagarisa_fur": 2, "junk_someones_picker": 1},
+			"makes": "junk_bagarisa_fur_toothbrush",
+			"game": "bind_the_brush",
+			"what": "Bagarisa fur bound to a bit of wood: somebody's lost picker makes a fine handle."
 		}
 	],
 	"games": [
@@ -177,6 +220,34 @@
 			"hint": "Thumbs: keep one on each square while the stone and the glass drift.",
 			"engine": "twin_drift",
 			"tuning": {"speed": [0.6, 1.0]}
+		},
+		{
+			"id": "sort_the_scales",
+			"name": "Sort the Scales",
+			"hint": "Tap to kick the scale up. It only passes the part of each ring in its own colour.",
+			"engine": "scale_colours",
+			"tuning": {"spin": [1.4, 2.0]}
+		},
+		{
+			"id": "carve_the_whistle",
+			"name": "Carve the Whistle",
+			"hint": "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past.",
+			"engine": "shadow_taps",
+			"tuning": {"speed": [80, 130]}
+		},
+		{
+			"id": "tie_the_charm",
+			"name": "Tie the Charm",
+			"hint": "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there.",
+			"engine": "spinning_snag",
+			"tuning": {"spin": [1.6, 2.6], "needed": [5, 7]}
+		},
+		{
+			"id": "bind_the_brush",
+			"name": "Bind the Brush",
+			"hint": "Bind in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge.",
+			"engine": "tap_tempo",
+			"tuning": {"bpm": [85, 105], "roll": [0.0, 0.0], "both": [-0.3, 0.0]}
 		}
 	]
 }

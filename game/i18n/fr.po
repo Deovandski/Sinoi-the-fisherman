@@ -156,6 +156,14 @@ msgstr "Un tambour des eaux profondes qui étourdit ses proies. Tiens bon face �
 msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
 msgstr "Un gâteau dense de la taille d'un poing, inventé après que quelqu'un a perdu un doigt dans les engrenages. Parfait pour l'aventure."
 
+#. data/crafting.json: rusiara_whistle.what (what it does)
+msgid "A dried Rusiara bladder that still hums when blown into: a musical whistle."
+msgstr "Une vessie de Rusiara séchée qui bourdonne encore quand on souffle dedans : un sifflet."
+
+#. data/junk.json: junk_rusiara_whistle.lore (a line about it)
+msgid "A dried Rusiara bladder. It still hums when blown into: a musical whistle."
+msgstr "Une vessie de Rusiara séchée. Elle bourdonne encore quand on souffle dedans : un sifflet."
+
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Une plume d'un Winga Hash noyé, prise à la ligne. Toute ambassade la prend comme preuve pour une prime Hash."
@@ -1099,6 +1107,19 @@ msgstr "Sac %d/%d"
 msgid "Bagarisa Fur"
 msgstr "Fourrure de Bagarisa"
 
+#. data/crafting.json: bagarisa_fur_toothbrush.what (what it does)
+msgid "Bagarisa fur bound to a bit of wood: somebody's lost picker makes a fine handle."
+msgstr "De la fourrure de Bagarisa liée à un bout de bois : le Picker que quelqu'un a perdu fait un bon manche."
+
+#. data/junk.json: junk_bagarisa_fur_toothbrush.lore (a line about it)
+msgid "Bagarisa fur bound to a wooden handle: a toothbrush."
+msgstr "De la fourrure de Bagarisa liée à un manche en bois : une brosse à dents."
+
+#. data/junk.json: junk_bagarisa_fur_toothbrush.name (junk or treasure from the World Lore)
+#. data/crafting.json: bagarisa_fur_toothbrush.name (a recipe: something Sinoi makes out of junk)
+msgid "Bagarisa Fur Toothbrush"
+msgstr "Brosse à Dents en Fourrure de Bagarisa"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "Nez de Bagarisa au fromage"
@@ -1215,6 +1236,14 @@ msgstr "Le plus gros : %.1f cm (%s)"
 msgid "Big’ci’y’, big’pri’es’"
 msgstr "Grand’ville’, grands’prix’"
 
+#. data/crafting.json: bind_the_brush.hint (how to play it)
+msgid "Bind in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge."
+msgstr "Lie en rythme : frappe le tambour quand chaque note atteint le cercle, notes cyan au centre, notes noires sur le bord."
+
+#. data/crafting.json: bind_the_brush.name (a craft game: how Sinoi makes something)
+msgid "Bind the Brush"
+msgstr "Lier la Brosse"
+
 #. data/access.json: captions (Sound cues on screen, the bite sound)
 msgid "Bite!"
 msgstr "Ça mord !"
@@ -1228,6 +1257,11 @@ msgstr "Mordent plus ici aujourd'hui, à cause du temps et de la saison."
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "Fromage de Wooly affiné au miel noir"
+
+#. data/junk.json: junk_black_ink.name (junk or treasure from the World Lore)
+#. data/crafting.json: black_ink.name (a recipe: something Sinoi makes out of junk)
+msgid "Black Ink"
+msgstr "Encre Noire"
 
 #. data/junk.json: junk_bozumola_ink.lore (a line about it)
 msgid "Black ink for scribes and tattoo artists."
@@ -1351,6 +1385,11 @@ msgstr "Botoruka"
 msgid "Botoruka Frills"
 msgstr "Volants de Botoruka"
 
+#. data/junk.json: junk_botoruka_love_charm.name (junk or treasure from the World Lore)
+#. data/crafting.json: botoruka_love_charm.name (a recipe: something Sinoi makes out of junk)
+msgid "Botoruka Love Charm"
+msgstr "Porte-bonheur d'Amour de Botoruka"
+
 msgid "Bounties"
 msgstr "Primes"
 
@@ -1369,6 +1408,14 @@ msgstr "Bozumola"
 #. data/junk.json: junk_bozumola_ink.name (junk or treasure from the World Lore)
 msgid "Bozumola Ink"
 msgstr "Encre de Bozumola"
+
+#. data/junk.json: junk_black_ink.lore (a line about it)
+msgid "Bozumola ink bottled in an empty nari gel vial: the same black ink scribes and tattoo artists buy."
+msgstr "De l'encre de Bozumola en fiole vide de gel nari : la même encre noire qu'achètent scribes et tatoueurs."
+
+#. data/crafting.json: black_ink.what (what it does)
+msgid "Bozumola ink bottled in the vial: the black ink scribes and tattoo artists buy."
+msgstr "De l'encre de Bozumola en fiole : l'encre noire qu'achètent scribes et tatoueurs."
 
 #. data/crafting.json: braid_the_rope.hint (how to play it)
 msgid "Braid in time: tap the drum as each note reaches the circle, cyan notes on the centre, black notes on the edge, big notes on both at once."
@@ -1530,6 +1577,10 @@ msgstr "Bière de Carbey avec un peu d'huile de poisson. Très aphrodisiaque, pa
 
 msgid "Cards"
 msgstr "Cartes"
+
+#. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
+msgid "Carve the Whistle"
+msgstr "Tailler le Sifflet"
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2569,6 +2620,14 @@ msgstr "Séchés et moulus pour les gels nari de vision nocturne."
 #. data/junk.json: junk_tainhamu_roe.lore (a line about it)
 msgid "Dried and salted: 'Sanbi gold'."
 msgstr "Séchées et salées : « l'or de Sanbi »."
+
+#. data/junk.json: junk_botoruka_love_charm.lore (a line about it)
+msgid "Dried Botoruka frills tied with braided rope. A love charm, worth the most in Deltacross."
+msgstr "Des volants de Botoruka séchés liés à de la corde tressée. Un porte-bonheur d'amour, qui vaut le plus à Deltacross."
+
+#. data/crafting.json: botoruka_love_charm.what (what it does)
+msgid "Dried frills tied with braided rope. Love charms sell for the most in Deltacross."
+msgstr "Des volants séchés liés à de la corde tressée. Les porte-bonheur d'amour valent le plus à Deltacross."
 
 #. data/junk.json: junk_rusiara_bladder.lore (a line about it)
 msgid "Dried, it still hums when blown into; sold as a musical whistle."
@@ -4710,6 +4769,11 @@ msgstr "Juste regarder"
 #. data/fish.json: karkoi.name
 msgid "Karkoi"
 msgstr "Karkoi"
+
+#. data/junk.json: junk_karkoi_scale_buttons.name (junk or treasure from the World Lore)
+#. data/crafting.json: karkoi_scale_buttons.name (a recipe: something Sinoi makes out of junk)
+msgid "Karkoi Scale Buttons"
+msgstr "Boutons en Écailles de Karkoi"
 
 #. data/junk.json: junk_karkoi_scales.name (junk or treasure from the World Lore)
 msgid "Karkoi Scales"
@@ -6892,6 +6956,11 @@ msgstr "Rusiara"
 msgid "Rusiara Bladder"
 msgstr "Vessie de Rusiara"
 
+#. data/junk.json: junk_rusiara_whistle.name (junk or treasure from the World Lore)
+#. data/crafting.json: rusiara_whistle.name (a recipe: something Sinoi makes out of junk)
+msgid "Rusiara Whistle"
+msgstr "Sifflet de Rusiara"
+
 #, c-format
 msgid "+%s"
 msgstr "+%s"
@@ -7915,6 +7984,10 @@ msgstr "Parfois les vagues éclatent en centaines de petits poissons bleus qui b
 msgid "Sorry! Reload to play again. The game will offer to report what happened."
 msgstr "Désolé ! Recharge pour rejouer. Le jeu te proposera de signaler ce qui s’est passé."
 
+#. data/crafting.json: sort_the_scales.name (a craft game: how Sinoi makes something)
+msgid "Sort the Scales"
+msgstr "Trier les Écailles"
+
 msgid "Sound cues on screen"
 msgstr "Sons affichés à l’écran"
 
@@ -8349,12 +8422,20 @@ msgstr "Touche les ombres de poissons qui descendent, quelle que soit leur coule
 msgid "Tap the float!"
 msgstr "Touche le flotteur !"
 
+#. data/crafting.json: carve_the_whistle.hint (how to play it)
+msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
+msgstr "Touche les encoches qui défilent. Jamais les fissures, et ne laisse passer aucune encoche."
+
 msgid "Tap to close"
 msgstr "Touche pour fermer"
 
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "Touche pour propulser le leurre vers le haut. Il ne passe que la partie de chaque anneau de sa couleur ; un poisson lumineux change sa couleur."
+
+#. data/crafting.json: sort_the_scales.hint (how to play it)
+msgid "Tap to kick the scale up. It only passes the part of each ring in its own colour."
+msgstr "Touche pour lancer l'écaille vers le haut. Elle ne passe que par la partie de chaque anneau de sa couleur."
 
 #, c-format
 msgid "Tap to listen. %s %d · %s %d · %s %d"
@@ -8363,6 +8444,10 @@ msgstr "Touche pour écouter. %s %d · %s %d · %s %d"
 #. data/fight_modes.json: spinning_snag.hint
 msgid "Tap to throw a hook into the spinning kelp. It holds only in wood of its own colour and shape; the cartridge beside it shows the hooks to come. Never throw into a hook that's already there."
 msgstr "Touche pour lancer un hameçon dans le nœud d’algues qui tourne. Il ne tient que dans le bois de sa couleur et de sa forme ; le chargeur à côté montre les hameçons à venir. Ne vise jamais un hameçon déjà planté."
+
+#. data/crafting.json: tie_the_charm.hint (how to play it)
+msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
+msgstr "Touche pour lancer un nœud dans les volants qui tournent. Il ne tient que là où la couleur et la forme vont ensemble. Jamais sur un nœud déjà posé."
 
 msgid "Tap to visit it."
 msgstr "Touchez pour la visiter."
@@ -8508,9 +8593,17 @@ msgstr "Le poisson a été raté : le %s est perdu."
 msgid "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter."
 msgstr "Plus il fait froid, mieux elle mord. Salée et séchée, c’est la nourriture qui fait passer l’hiver aux marins."
 
+#. data/junk.json: junk_karkoi_scale_buttons.lore (a line about it)
+msgid "The colorful Karkoi scales, sorted by color and cut into buttons, sold to tailors."
+msgstr "Les écailles colorées de Karkoi, triées par couleur et taillées en boutons, vendues aux tailleurs."
+
 #. data/junk.json: junk_karkoi_scales.lore (a line about it)
 msgid "The colorful ones, for buttons and trinkets."
 msgstr "Les colorées, pour les boutons et les babioles."
+
+#. data/crafting.json: karkoi_scale_buttons.what (what it does)
+msgid "The colorful scales, sorted by color and cut into buttons for tailors."
+msgstr "Les écailles colorées, triées par couleur et taillées en boutons pour les tailleurs."
 
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
@@ -8981,6 +9074,10 @@ msgstr "Pouces : garde-en un sur chaque carré pendant que la pierre et le verre
 #. data/fight_modes.json: twin_drift.hint
 msgid "Thumbs: keep one on each square. They drift at different speeds."
 msgstr "Pouces : garde-en un sur chaque carré. Ils dérivent à des vitesses différentes."
+
+#. data/crafting.json: tie_the_charm.name (a craft game: how Sinoi makes something)
+msgid "Tie the Charm"
+msgstr "Nouer le Porte-bonheur"
 
 #. data/crafting.json: tie_the_hook.name (a craft game: how Sinoi makes something)
 msgid "Tie the Hook"

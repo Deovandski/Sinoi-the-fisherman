@@ -21,6 +21,7 @@ var _note_color := Color("ffd166")
 var _note_value := 0
 var _run: LandGameRun
 var _outcome := ""
+var _spent := 0   # what went into the craft in the game, for its worth (issue #757)
 
 
 ## Opens the bench over the screen `from` is on. `where_text` is its
@@ -315,6 +316,7 @@ func _craft(r: Dictionary) -> void:
 		return
 	if str(spent.get("outcome", "")) != "" and _outcome == "":
 		_outcome = str(spent.outcome)
+	_spent = int(spent.get("spent", 0))
 	get_node("/root/SaveManager").save_local()
 	Sound.play("pack")
 	_run = LandGameRun.new()
@@ -327,7 +329,7 @@ func _craft(r: Dictionary) -> void:
 
 
 func _done(r: Dictionary, won: bool) -> void:
-	var made := Crafting.finish(_save, _bag, r, won, _run.time_share())
+	var made := Crafting.finish(_save, _bag, r, won, _run.time_share(), _spent)
 	get_node("/root/SaveManager").save_local()
 	await get_tree().create_timer(1.0).timeout
 	_run.queue_free()
