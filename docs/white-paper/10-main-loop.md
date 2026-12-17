@@ -629,7 +629,9 @@ Deovandski (2026-12-03): add achievements; Claude makes up the list; a new optio
 | Clean Waters | Hand in 10 junk at a Forway embassy's cleanup. | 10 |
 | Handmade | Craft something. | 5 |
 | Prime Work | Make a Prime craft. | 10 |
-| Jack of All Trades | Make every recipe. | 15 |
+| Jack of All Trades | Make every recipe. | 10 |
+| A Cut Above ([#875](https://github.com/Deovandski/Sinoi-the-fisherman/issues/875)) | Clean every kind of fish that has parts. | 5 |
+| Busy Hands (#875) | Win every craft game. | 5 |
 | Cold Hands | Fish the snow with Rakuja gel on the reel. | 5 |
 | Road Runner | Win 10 land games on the road. | 10 |
 | Every Escape | Win every land game. | 15 |
@@ -652,7 +654,7 @@ Deovandski (2026-12-03): add achievements; Claude makes up the list; a new optio
 | A Hundred Days | Reach day 100. | 25 |
 | Made It (hidden) | Reach the good ending. | 40 |
 
-- **Points** (#513, Deo: "I agree with all of it including the point redistribution"): five tiers, by how long or how hard it takes: 5 (it happens while playing), 10 (a little effort), 15 (a goal to chase), 25 (a long haul), 40 (the whole game). 970 of Play's 1,000, so there's room for a few more later. A test fails on a value that isn't a tier.
+- **Points** (#513, Deo: "I agree with all of it including the point redistribution"): five tiers, by how long or how hard it takes: 5 (it happens while playing), 10 (a little effort), 15 (a goal to chase), 25 (a long haul), 40 (the whole game). All 1,000 of Play's points are used now: A Cut Above and Busy Hands (#875, 5 each) took the last, with Jack of All Trades going from 15 to 10. A new achievement has to take its points from another. A test fails on a value that isn't a tier.
 - **Kinds of goal:** a count (catch 50 fish), a highest value (reach level 10), or a set (`goal: "all"` means every member: every kind of fish, weather, season, fish game, treasure, recipe, land game, sapphire piece). `member` asks for one member of a set (a fish in a storm: `weathers` with `member: "storm"`; the Fost-lit pavilion: `camps`).
 - **Hidden** (`"hidden": true`): shows as "Hidden achievement" until it's unlocked, so the good ending stays a surprise. Google Play and Game Center have the same state.
 - **Trackers** count the stats behind them in the save (`achievements.stats`), where things happen: a catch (night, Hash, kind, Prime, shiny, legend, the weather, the season and the fish game), junk and treasure on the line, a sale, a bounty, junk handed in, a craft (and a Prime one, and the recipe), Rakuja gel used, a trip between places (circles, places, the boat, the egua), an encounter on the road (met, slipped past with Danger sense, a land game won, a fish grilled), a barter, a bank deposit, gear bought (a rod that can land a legend, the sapphire set, the camps), Fish sense points, a night's sleep (the day, the sapphire inn, sleeping outside), a level, a loan paid off, the purse after anything that pays, and the good ending. `game/scripts/achievements/achievements.gd`. New stats are new keys in that open map, so they need no save version: an old count simply starts at 0.

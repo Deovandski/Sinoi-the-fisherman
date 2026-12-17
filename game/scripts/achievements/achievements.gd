@@ -26,7 +26,7 @@ const DATA := "res://data/achievements.json"
 ## the weathers and seasons a fish was caught in, the fish games that landed
 ## one, the treasures reeled in, the recipes made, the land games won, the
 ## sapphire pieces owned (rod, reel, net) and the camps owned.
-const SETS := ["species", "places", "trinkets", "weathers", "seasons", "modes_won", "treasures", "recipes", "land_games", "sapphire_gear", "camps"]
+const SETS := ["species", "places", "trinkets", "weathers", "seasons", "modes_won", "treasures", "recipes", "land_games", "sapphire_gear", "camps", "cleaned", "craft_games"]
 ## The pieces of Fully Rigged's set.
 const SAPPHIRE := ["rod", "reel", "net"]
 
@@ -209,6 +209,10 @@ static func goal(a: Dictionary) -> int:
 				return Crafting.recipes().size()
 			"land_games":   # the land games, not the craft games
 				return (LandGames.data().get("games", []) as Array).size()
+			"cleaned":   # every kind of fish with parts (#745)
+				return FishCatalog.entries().filter(func(f): return not Crafting.parts_of(str(f.id)).is_empty()).size()
+			"craft_games":
+				return Crafting.games().size()
 			"sapphire_gear":
 				return SAPPHIRE.size()
 	return int(g)

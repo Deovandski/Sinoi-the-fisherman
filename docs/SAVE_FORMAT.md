@@ -261,6 +261,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 72 | A journal entry gains `first_day` (the game day the fish was first caught), since the Journal now outlives a game over and the catch log doesn't. A new game (`Trip.start_over`, `Trip.begin_game`) keeps `journal`, `play.progress` and `play.hearts` (issue #726). And `play.ready_made`: true in a game loaded from Dev Mode's ready-made saves, which starts over from nothing (a game over's Start again or a soft reset clears the whole save, as the hard reset does). |
 | 73 | `play.crafted` may hold `night`: true while a Night-Sight Gel is on, until the trip ends (issue #755). The Nari Gel shops keep nothing in the save. |
 | 74 | `play.crafted` may hold `hook` (fights left with a Luchuka Tooth Hook) and `hook_start` (its head start), `lantern` (true while a Hotasol Lantern is lit, until the trip ends) and `line_used` (a Nutaranha Line gave a fish a second try this trip). A Fost Lamp's backpack data has `until`, the day it goes dark (issue #750). |
+| 75 | `achievements.stats` gains two lists: `cleaned` (the kinds of fish cleaned at the craft bench) and `craft_games` (the craft games won), for A Cut Above and Busy Hands. |
 
 ## Import rules
 
