@@ -1096,6 +1096,9 @@ msgstr "%sに戻る"
 msgid "Back to the map"
 msgstr "マップに戻る"
 
+msgid "Back to the tavern"
+msgstr "酒場に戻る"
+
 msgid "Background & Day/Night Cycle"
 msgstr "背景と昼夜サイクル"
 
@@ -1251,6 +1254,9 @@ msgstr "フォーウェイと高利貸しの両方に滞納"
 
 msgid "bell (up, then down)"
 msgstr "山なり（上がって下がる）"
+
+msgid "Bent!"
+msgstr "曲がった！"
 
 msgid "Better fish"
 msgstr "いい魚"
@@ -1894,6 +1900,9 @@ msgstr "水辺をきれいに"
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "きれいな水"
+
+msgid "Clean!"
+msgstr "きれい！"
 
 #, c-format
 msgid "Clean: %s (%s)"
@@ -3773,6 +3782,9 @@ msgstr "全部調べる"
 msgid "Go to sleep"
 msgstr "寝る"
 
+msgid "Go to the tavern"
+msgstr "酒場へ行く"
+
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "この場所へ行く。リールを回して行き方を選ぶ：普通の運賃なら王国の乗合馬車（海なら乗合船）、ただだが遅い徒歩、寝台と護衛つきの貸切馬車、エグアがいれば騎乗。商人がただで乗せてくれることもある。運賃は道中の丸すべてで数える。"
 
@@ -4346,6 +4358,9 @@ msgstr "この人には借りがない。"
 msgid "He wakes the next morning, still worn out."
 msgstr "翌朝目を覚ましたが、まだへとへとだ。"
 
+msgid "He won the prize!"
+msgstr "賞品を勝ち取った！"
+
 msgid "Head start"
 msgstr "先手"
 
@@ -4519,6 +4534,11 @@ msgstr "長押しでプレイ：指を置いたままにしてね"
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
 msgstr "長押しで皮を押し、離すと開く。波紋の内側で止めよう。押しすぎると苦くなる。"
 
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
+msgstr "長押しでハンマーを振り上げ、釘の頭が金の印の下に来たら離そう。かすめると釘が曲がる。先に釘を打ち込んだ人の勝ち。"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿の横にサンビが 4 匹入る。"
@@ -4680,6 +4700,9 @@ msgstr "入った！"
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
 msgstr "ペン画の地図"
+
+msgid "< Inn"
+msgstr "< 宿屋"
 
 msgid "Inn"
 msgstr "宿屋"
@@ -5979,6 +6002,9 @@ msgstr "ボールが足りない。"
 msgid "Not enough money for it yet"
 msgstr "まだお金が足りない"
 
+msgid "Not his night. Maybe tomorrow."
+msgstr "今夜はついてない。また明日。"
+
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
 msgstr "まだ知らない：シノイは%sを手にしたことがない。"
@@ -6647,6 +6673,9 @@ msgstr "一緒に遊ぶ"
 #, c-format
 msgid "Played %s"
 msgstr "%s を再生しました"
+
+msgid "Played tonight. Come back tomorrow night."
+msgstr "今夜はもう遊んだ。明日の夜にまた来よう。"
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
@@ -8449,6 +8478,9 @@ msgstr "嵐の海岸"
 msgid "Story"
 msgstr "ストーリー"
 
+msgid "Straight!"
+msgstr "まっすぐ！"
+
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "連続 %d（最高 %d）"
@@ -8471,6 +8503,9 @@ msgstr "サンデスの湖"
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
 msgstr "サンデスの布人形"
+
+msgid "Sunk it!"
+msgstr "打ち込んだ！"
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
@@ -8750,6 +8785,12 @@ msgstr "テイスティリーフの波止場"
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
 msgstr "テイスティリーフの布人形"
+
+msgid "Tavern"
+msgstr "酒場"
+
+msgid "Tavern games, played for a small prize. Each one once a night."
+msgstr "ちょっとした賞品をかけた酒場の遊び。どれも一晩に一回。"
 
 msgid "TBD"
 msgstr "未定"
@@ -9300,6 +9341,9 @@ msgstr "焦げた羊皮紙の世界地図。ふちは焼けている。"
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "夜のぬるま湖でいちばん恐ろしいもの。電撃はより速く、決して疲れない。"
 
+msgid "Their turn..."
+msgstr "相手の番…"
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ここに市場はない。クルロが魚をほかの魚や宝物と交換してくれる。一日に数件。"
 
@@ -9308,6 +9352,9 @@ msgstr "バックパックに空きがない。"
 
 msgid "There's no toy store here."
 msgstr "ここにはおもちゃ屋がない。"
+
+msgid "They won!"
+msgstr "相手の勝ち！"
 
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "奴らは話し合った。金貸しへの借金は今やひとつ、どの金貸しも取り立て、もう誰も取引も貸し付けもしない。"
@@ -10146,6 +10193,10 @@ msgstr "作るミニゲームを全部クリアする。"
 msgid "Win every land game."
 msgstr "すべての陸のゲームに勝つ。"
 
+#, c-format
+msgid "Win: %s"
+msgstr "勝てば：%s"
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "ウィンガの羽根"
@@ -10207,6 +10258,11 @@ msgstr "勝 %d 負 %d 連続 %d Lv %.1f"
 #, c-format
 msgid "Won %d, lost %d"
 msgstr "%d 勝 %d 敗"
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
+msgstr "釘打ち"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
@@ -10370,6 +10426,9 @@ msgstr "自分のセーブが戻った。"
 
 msgid "Your rod"
 msgstr "あなたの竿"
+
+msgid "Your swing!"
+msgstr "君の番！"
 
 msgid "Your turn: drum it back!"
 msgstr "君の番：叩き返そう！"

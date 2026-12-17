@@ -1096,6 +1096,9 @@ msgstr "Về %s"
 msgid "Back to the map"
 msgstr "Về bản đồ"
 
+msgid "Back to the tavern"
+msgstr "Về quán rượu"
+
 msgid "Background & Day/Night Cycle"
 msgstr "Phông nền & ngày/đêm"
 
@@ -1251,6 +1254,9 @@ msgstr "Nợ quá hạn cả Forway lẫn cho vay nặng lãi"
 
 msgid "bell (up, then down)"
 msgstr "hình chuông (lên rồi xuống)"
+
+msgid "Bent!"
+msgstr "Cong rồi!"
 
 msgid "Better fish"
 msgstr "Cá tốt hơn"
@@ -1894,6 +1900,9 @@ msgstr "Dọn sạch vùng nước"
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "Nước sạch"
+
+msgid "Clean!"
+msgstr "Chuẩn!"
 
 #, c-format
 msgid "Clean: %s (%s)"
@@ -3773,6 +3782,9 @@ msgstr "Lục soát hết"
 msgid "Go to sleep"
 msgstr "Đi ngủ"
 
+msgid "Go to the tavern"
+msgstr "Đến quán rượu"
+
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Đi đến nơi này. Xoay guồng để chọn cách đi: Xe Chung của vương quốc (hoặc Thuyền Chung trên biển) với giá vé thường, đi bộ miễn phí nhưng chậm hơn, Xe Riêng có giường và hộ tống, hoặc nếu có Egua thì cưỡi nó. Đôi khi thương nhân mời đi nhờ miễn phí. Giá vé tính mọi vòng trên đường."
 
@@ -4346,6 +4358,9 @@ msgstr "Anh không nợ người này gì cả."
 msgid "He wakes the next morning, still worn out."
 msgstr "Anh ấy tỉnh dậy sáng hôm sau, vẫn mệt rã rời."
 
+msgid "He won the prize!"
+msgstr "Ông thắng giải rồi!"
+
 msgid "Head start"
 msgstr "Khởi đầu sớm"
 
@@ -4519,6 +4534,11 @@ msgstr "Giữ để chơi: cứ giữ một ngón tay"
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
 msgstr "Giữ để ấn vỏ, thả ra để mở. Dừng trong vòng gợn: ấn mạnh quá là nó đắng."
 
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
+msgstr "Giữ để nâng búa, thả ra khi đầu đinh thẳng dưới vạch vàng. Đánh trượt sẽ làm cong đinh. Ai đóng ngập đinh trước thì thắng."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Chứa 4 Sanbi bên cạnh cần câu."
@@ -4680,6 +4700,9 @@ msgstr "Vào!"
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
 msgstr "Bản đồ phác họa mực"
+
+msgid "< Inn"
+msgstr "< Quán trọ"
 
 msgid "Inn"
 msgstr "Quán trọ"
@@ -5979,6 +6002,9 @@ msgstr "Không đủ bi."
 msgid "Not enough money for it yet"
 msgstr "Chưa đủ tiền"
 
+msgid "Not his night. Maybe tomorrow."
+msgstr "Không phải đêm của ông. Có lẽ mai."
+
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
 msgstr "Chưa biết: Sinoi chưa từng có %s."
@@ -6647,6 +6673,9 @@ msgstr "Chơi cùng chúng"
 #, c-format
 msgid "Played %s"
 msgstr "Đã phát %s"
+
+msgid "Played tonight. Come back tomorrow night."
+msgstr "Đêm nay đã chơi rồi. Tối mai quay lại nhé."
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
@@ -8449,6 +8478,9 @@ msgstr "Bờ biển bão tố"
 msgid "Story"
 msgstr "Cốt truyện"
 
+msgid "Straight!"
+msgstr "Thẳng rồi!"
+
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "Chuỗi %d (cao nhất %d)"
@@ -8471,6 +8503,9 @@ msgstr "Hồ Sundeath"
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
 msgstr "Búp bê vải Sundeath"
+
+msgid "Sunk it!"
+msgstr "Ngập đinh!"
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
@@ -8750,6 +8785,12 @@ msgstr "Bến tàu Tastyleaf"
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
 msgstr "Búp bê vải Tastyleaf"
+
+msgid "Tavern"
+msgstr "Quán rượu"
+
+msgid "Tavern games, played for a small prize. Each one once a night."
+msgstr "Trò chơi ở quán rượu, có giải nhỏ. Mỗi trò một lần mỗi đêm."
 
 msgid "TBD"
 msgstr "Chưa định"
@@ -9300,6 +9341,9 @@ msgstr "Bản đồ thế giới trên giấy da cháy sém, mép bị đốt."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "Thứ tệ nhất ở Hồ Âm Ấm, về đêm. Những cú giật đến nhanh hơn, và nó không bao giờ mệt."
 
+msgid "Their turn..."
+msgstr "Lượt họ..."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Ở đây không có chợ. Một Cruro đổi cá lấy cá khác hoặc báu vật, vài lời mời mỗi ngày."
 
@@ -9308,6 +9352,9 @@ msgstr "Ba lô không còn chỗ."
 
 msgid "There's no toy store here."
 msgstr "Ở đây không có tiệm đồ chơi."
+
+msgid "They won!"
+msgstr "Họ thắng rồi!"
 
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "Chúng đã bàn với nhau. Mọi khoản nợ với bọn cho vay giờ là một, tên nào cũng đòi, và không tên nào còn thỏa thuận hay cho vay nữa."
@@ -10146,6 +10193,10 @@ msgstr "Thắng mọi trò chế tác."
 msgid "Win every land game."
 msgstr "Thắng mọi trò trên cạn."
 
+#, c-format
+msgid "Win: %s"
+msgstr "Thắng: %s"
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "Lông vũ Winga"
@@ -10207,6 +10258,11 @@ msgstr "Thắng %d Thua %d Chuỗi %d Cấp %.1f"
 #, c-format
 msgid "Won %d, lost %d"
 msgstr "Thắng %d, thua %d"
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
+msgstr "Đóng đinh"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
@@ -10370,6 +10426,9 @@ msgstr "Bản lưu của bạn đã trở lại."
 
 msgid "Your rod"
 msgstr "Cần của bạn"
+
+msgid "Your swing!"
+msgstr "Lượt bạn!"
 
 msgid "Your turn: drum it back!"
 msgstr "Đến lượt bạn: đánh trống đáp lại!"

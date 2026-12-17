@@ -1096,6 +1096,9 @@ msgstr "Kembali ke %s"
 msgid "Back to the map"
 msgstr "Kembali ke peta"
 
+msgid "Back to the tavern"
+msgstr "Kembali ke kedai"
+
 msgid "Background & Day/Night Cycle"
 msgstr "Latar & siklus siang/malam"
 
@@ -1251,6 +1254,9 @@ msgstr "Menunggak di Forway dan rentenir"
 
 msgid "bell (up, then down)"
 msgstr "lonceng (naik, lalu turun)"
+
+msgid "Bent!"
+msgstr "Bengkok!"
 
 msgid "Better fish"
 msgstr "Ikan lebih baik"
@@ -1894,6 +1900,9 @@ msgstr "Bersihkan perairan"
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "Perairan Bersih"
+
+msgid "Clean!"
+msgstr "Mulus!"
 
 #, c-format
 msgid "Clean: %s (%s)"
@@ -3773,6 +3782,9 @@ msgstr "Geledah semuanya"
 msgid "Go to sleep"
 msgstr "Pergi tidur"
 
+msgid "Go to the tavern"
+msgstr "Pergi ke kedai"
+
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Pergi ke tempat ini. Putar gulungan untuk memilih caranya: Gerobak Bersama kerajaan (atau Perahu Bersama di laut) dengan ongkos biasa, berjalan kaki gratis tapi lebih lambat, Gerobak Pribadi dengan ranjang dan pengawal, atau kalau punya Egua, menungganginya. Kadang para pedagang menawarkan tumpangan gratis. Ongkosnya menghitung setiap lingkaran di sepanjang jalan."
 
@@ -4346,6 +4358,9 @@ msgstr "Ia tidak berutang apa pun pada yang ini."
 msgid "He wakes the next morning, still worn out."
 msgstr "Dia bangun keesokan paginya, masih lelah."
 
+msgid "He won the prize!"
+msgstr "Dia menang hadiah!"
+
 msgid "Head start"
 msgstr "Start awal"
 
@@ -4519,6 +4534,11 @@ msgstr "Tahan untuk main: biarkan satu jari menempel"
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
 msgstr "Tahan untuk menekan kulitnya, lepas untuk membukanya. Berhenti di dalam riak: kalau ditekan terlalu keras, jadi pahit."
 
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
+msgstr "Tahan untuk mengangkat palu, lepaskan saat kepala paku sejajar di bawah tanda emas. Pukulan menyerempet membengkokkan paku. Siapa duluan menancapkan paku, dia menang."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Muat 4 Sanbi di samping joran."
@@ -4680,6 +4700,9 @@ msgstr "Masuk!"
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
 msgstr "Peta sketsa tinta"
+
+msgid "< Inn"
+msgstr "< Penginapan"
 
 msgid "Inn"
 msgstr "Penginapan"
@@ -5979,6 +6002,9 @@ msgstr "Bola tidak cukup."
 msgid "Not enough money for it yet"
 msgstr "Uangnya belum cukup"
 
+msgid "Not his night. Maybe tomorrow."
+msgstr "Bukan malamnya. Mungkin besok."
+
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
 msgstr "Belum diketahui: Sinoi belum pernah memegang %s."
@@ -6647,6 +6673,9 @@ msgstr "Bermain dengan mereka"
 #, c-format
 msgid "Played %s"
 msgstr "Diputar %s"
+
+msgid "Played tonight. Come back tomorrow night."
+msgstr "Sudah dimainkan malam ini. Datang lagi besok malam."
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
@@ -8449,6 +8478,9 @@ msgstr "Pesisir berbadai"
 msgid "Story"
 msgstr "Cerita"
 
+msgid "Straight!"
+msgstr "Lurus!"
+
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "Beruntun %d (terbaik %d)"
@@ -8471,6 +8503,9 @@ msgstr "Danau Sundeath"
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
 msgstr "Boneka kain Sundeath"
+
+msgid "Sunk it!"
+msgstr "Tertancap!"
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
@@ -8750,6 +8785,12 @@ msgstr "Dermaga Tastyleaf"
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
 msgstr "Boneka kain Tastyleaf"
+
+msgid "Tavern"
+msgstr "Kedai"
+
+msgid "Tavern games, played for a small prize. Each one once a night."
+msgstr "Permainan kedai, untuk hadiah kecil. Masing-masing sekali semalam."
 
 msgid "TBD"
 msgstr "Belum pasti"
@@ -9300,6 +9341,9 @@ msgstr "Peta dunia di atas perkamen hangus, terbakar di tepinya."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "Hal terburuk di Danau Hangat, pada malam hari. Sengatannya datang lebih cepat, dan dia tak pernah lelah."
 
+msgid "Their turn..."
+msgstr "Giliran mereka..."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Tidak ada pasar di sini. Seekor Cruro menukar ikan dengan ikan lain atau harta, beberapa tawaran sehari."
 
@@ -9308,6 +9352,9 @@ msgstr "Tidak ada tempat di ransel."
 
 msgid "There's no toy store here."
 msgstr "Tidak ada toko mainan di sini."
+
+msgid "They won!"
+msgstr "Mereka menang!"
 
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "Mereka sudah bicara. Semua utang pada lintah darat kini satu, setiap lintah darat menagihnya, dan tak satu pun mau berunding atau meminjamkan lagi."
@@ -10146,6 +10193,10 @@ msgstr "Menangkan setiap permainan kerajinan."
 msgid "Win every land game."
 msgstr "Menangkan setiap permainan darat."
 
+#, c-format
+msgid "Win: %s"
+msgstr "Menang: %s"
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "Bulu Winga"
@@ -10207,6 +10258,11 @@ msgstr "Menang %d Kalah %d Beruntun %d Lv %.1f"
 #, c-format
 msgid "Won %d, lost %d"
 msgstr "Menang %d, kalah %d"
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
+msgstr "Palu Paku"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
@@ -10370,6 +10426,9 @@ msgstr "Simpananmu sendiri sudah kembali."
 
 msgid "Your rod"
 msgstr "Joranmu"
+
+msgid "Your swing!"
+msgstr "Giliranmu!"
 
 msgid "Your turn: drum it back!"
 msgstr "Giliranmu: tabuh balik!"

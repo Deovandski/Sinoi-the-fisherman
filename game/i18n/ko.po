@@ -1096,6 +1096,9 @@ msgstr "%s(으)로 돌아가기"
 msgid "Back to the map"
 msgstr "지도로 돌아가기"
 
+msgid "Back to the tavern"
+msgstr "선술집으로 돌아가기"
+
 msgid "Background & Day/Night Cycle"
 msgstr "배경과 낮/밤 주기"
 
@@ -1251,6 +1254,9 @@ msgstr "포웨이와 사채 모두 밀림"
 
 msgid "bell (up, then down)"
 msgstr "종 모양(올랐다가 내려감)"
+
+msgid "Bent!"
+msgstr "휘었다!"
 
 msgid "Better fish"
 msgstr "더 좋은 물고기"
@@ -1894,6 +1900,9 @@ msgstr "물가 청소"
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "깨끗한 물"
+
+msgid "Clean!"
+msgstr "깔끔해!"
 
 #, c-format
 msgid "Clean: %s (%s)"
@@ -3773,6 +3782,9 @@ msgstr "전부 뒤져 보기"
 msgid "Go to sleep"
 msgstr "잠자기"
 
+msgid "Go to the tavern"
+msgstr "선술집으로 가기"
+
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "이곳으로 가요. 릴을 돌려 방법을 고르세요: 기본 요금인 왕국의 공용 마차(바다에서는 공용 배), 공짜지만 느린 걷기, 침상과 호위가 있는 전용 마차, 에구아가 있다면 에구아 타기. 가끔 상인들이 공짜로 태워 주기도 해요. 요금은 가는 길의 모든 칸으로 계산해요."
 
@@ -4346,6 +4358,9 @@ msgstr "이 사람에게는 빚이 없어요."
 msgid "He wakes the next morning, still worn out."
 msgstr "다음 날 아침 깨어났지만, 여전히 지쳐 있어요."
 
+msgid "He won the prize!"
+msgstr "상품을 땄다!"
+
 msgid "Head start"
 msgstr "앞서가기"
 
@@ -4519,6 +4534,11 @@ msgstr "누르고 플레이: 손가락을 계속 대고 있어요"
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
 msgstr "길게 눌러 껍질을 누르고, 떼면 열린다. 물결 안에서 멈춰. 너무 세게 누르면 써진다."
 
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
+msgstr "길게 눌러 망치를 들어 올리고, 못대가리가 금색 표시 아래에 오면 떼자. 빗맞으면 못이 휜다. 먼저 못을 박아 넣는 사람이 이긴다."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "낚싯대 옆에 산비 4마리가 들어가요."
@@ -4680,6 +4700,9 @@ msgstr "들어갔다!"
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
 msgstr "펜 스케치 지도"
+
+msgid "< Inn"
+msgstr "< 여관"
 
 msgid "Inn"
 msgstr "여관"
@@ -5979,6 +6002,9 @@ msgstr "볼이 모자라요."
 msgid "Not enough money for it yet"
 msgstr "아직 돈이 모자라요"
 
+msgid "Not his night. Maybe tomorrow."
+msgstr "오늘 밤은 운이 없네. 내일 다시."
+
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
 msgstr "아직 몰라요: 시노이는 %s을(를) 가져 본 적이 없어요."
@@ -6647,6 +6673,9 @@ msgstr "같이 놀기"
 #, c-format
 msgid "Played %s"
 msgstr "%s 재생함"
+
+msgid "Played tonight. Come back tomorrow night."
+msgstr "오늘 밤엔 이미 했다. 내일 밤에 다시 오자."
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
@@ -8449,6 +8478,9 @@ msgstr "폭풍 해안"
 msgid "Story"
 msgstr "스토리"
 
+msgid "Straight!"
+msgstr "곧게 폈다!"
+
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "연속 %d (최고 %d)"
@@ -8471,6 +8503,9 @@ msgstr "선데스 호수"
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
 msgstr "선데스 헝겊 인형"
+
+msgid "Sunk it!"
+msgstr "박았다!"
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
@@ -8750,6 +8785,12 @@ msgstr "테이스티리프 부두"
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
 msgstr "테이스티리프 헝겊 인형"
+
+msgid "Tavern"
+msgstr "선술집"
+
+msgid "Tavern games, played for a small prize. Each one once a night."
+msgstr "작은 상품이 걸린 선술집 놀이. 하나당 하룻밤에 한 번."
 
 msgid "TBD"
 msgstr "미정"
@@ -9300,6 +9341,9 @@ msgstr "그을린 양피지에 그린 세계 지도. 가장자리가 탔어요."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "밤의 미지근한 호수에서 가장 무서운 것. 충격은 더 빨리 오고, 결코 지치지 않아요."
 
+msgid "Their turn..."
+msgstr "상대 차례..."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "여기엔 시장이 없어요. 크루로가 물고기를 다른 물고기나 보물과 바꿔 줘요. 하루에 몇 건이에요."
 
@@ -9308,6 +9352,9 @@ msgstr "배낭에 자리가 없어요."
 
 msgid "There's no toy store here."
 msgstr "여기에는 장난감 가게가 없다."
+
+msgid "They won!"
+msgstr "상대가 이겼다!"
 
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "놈들이 얘기를 나눴다. 사채 빚은 이제 하나, 어느 사채업자나 받아 가고, 아무도 거래도 대출도 더는 안 한다."
@@ -10146,6 +10193,10 @@ msgstr "제작 미니게임을 모두 이기기."
 msgid "Win every land game."
 msgstr "모든 육지 게임을 이기세요."
 
+#, c-format
+msgid "Win: %s"
+msgstr "승리: %s"
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "윙가 깃털"
@@ -10207,6 +10258,11 @@ msgstr "승 %d 패 %d 연속 %d Lv %.1f"
 #, c-format
 msgid "Won %d, lost %d"
 msgstr "%d승 %d패"
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
+msgstr "못 박기"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
@@ -10370,6 +10426,9 @@ msgstr "내 저장이 돌아왔어요."
 
 msgid "Your rod"
 msgstr "내 낚싯대"
+
+msgid "Your swing!"
+msgstr "네 차례!"
 
 msgid "Your turn: drum it back!"
 msgstr "네 차례: 되받아 쳐!"

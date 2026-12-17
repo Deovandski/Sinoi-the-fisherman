@@ -1,0 +1,5 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | Wood Hammering: hold to raise the hammer, let go as the swaying nail head lines up; a glancing hit bends the nail; Sinoi against two rivals, first to sink his nail (#744, L4) | Claude (minigame proposals doc), approved by Deovandski 2026-12-13 | Kept | The World Lore's tavern game (Hammerschlagen), so Sinoi's evenings have something besides sleep | [13](../13-land-games.md) |
+| 2026-12-17 | A Tavern card on the inn screen wherever there's an inn to pay for, listing the tavern games, each once a night for a small prize in pearls | Claude | Kept | The lore says these games are "usually done in taverns", and the ticket asks for a small prize; once a night keeps it from being a farm *(inferred)* | [13](../13-land-games.md) |
+| 2026-12-17 | A bent nail sways wider until a clean hit straightens it, and the straightening hit goes only half as far | Claude | Kept | The ticket's "a glancing hit bends the nail" needs a cost that can be undone *(inferred)* | [13](../13-land-games.md) |

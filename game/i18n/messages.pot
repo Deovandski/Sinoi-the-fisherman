@@ -1248,6 +1248,10 @@ msgstr ""
 msgid "Back to the map"
 msgstr ""
 
+#: scripts/tavern_screen.gd
+msgid "Back to the tavern"
+msgstr ""
+
 #: scripts/debug_menu.gd
 msgid "Background & Day/Night Cycle"
 msgstr ""
@@ -1427,6 +1431,10 @@ msgstr ""
 
 #: scripts/fish_test.gd
 msgid "bell (up, then down)"
+msgstr ""
+
+#: scripts/fight/modes/wood_hammer.gd
+msgid "Bent!"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -2139,6 +2147,10 @@ msgstr ""
 
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
+msgstr ""
+
+#: scripts/fight/modes/wood_hammer.gd
+msgid "Clean!"
 msgstr ""
 
 #: scripts/ui/craft_panel.gd
@@ -4374,6 +4386,10 @@ msgstr ""
 msgid "Go to sleep"
 msgstr ""
 
+#: scripts/inn_screen.gd
+msgid "Go to the tavern"
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr ""
@@ -5014,6 +5030,10 @@ msgstr ""
 msgid "He wakes the next morning, still worn out."
 msgstr ""
 
+#: scripts/tavern_screen.gd
+msgid "He won the prize!"
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Head start"
 msgstr ""
@@ -5203,6 +5223,11 @@ msgstr ""
 
 #. data/crafting.json: open_the_gosutam.hint (how to play it)
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
+msgstr ""
+
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr ""
 
 #. data/backpack.json: bags.woven.about
@@ -5401,6 +5426,10 @@ msgstr ""
 
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
+msgstr ""
+
+#: scripts/tavern_screen.gd
+msgid "< Inn"
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -6962,6 +6991,10 @@ msgstr ""
 msgid "Not enough money for it yet"
 msgstr ""
 
+#: scripts/tavern_screen.gd
+msgid "Not his night. Maybe tomorrow."
+msgstr ""
+
 #: scripts/ui/craft_panel.gd
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
@@ -7739,6 +7772,7 @@ msgstr ""
 #: scripts/land_test.gd
 #: scripts/main.gd
 #: scripts/road_test.gd
+#: scripts/tavern_screen.gd
 msgid "Play"
 msgstr ""
 
@@ -7749,6 +7783,10 @@ msgstr ""
 #: scripts/sounds_screen.gd
 #, c-format
 msgid "Played %s"
+msgstr ""
+
+#: scripts/tavern_screen.gd
+msgid "Played tonight. Come back tomorrow night."
 msgstr ""
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
@@ -9869,6 +9907,10 @@ msgstr ""
 msgid "Story"
 msgstr ""
 
+#: scripts/fight/modes/wood_hammer.gd
+msgid "Straight!"
+msgstr ""
+
 #: scripts/fish_test.gd
 #, c-format
 msgid "Streak %d (best %d)"
@@ -9892,6 +9934,10 @@ msgstr ""
 
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
+msgstr ""
+
+#: scripts/fight/modes/wood_hammer.gd
+msgid "Sunk it!"
 msgstr ""
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
@@ -10210,6 +10256,16 @@ msgstr ""
 
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
+msgstr ""
+
+#: scripts/inn_screen.gd
+#: scripts/tavern_screen.gd
+msgid "Tavern"
+msgstr ""
+
+#: scripts/inn_screen.gd
+#: scripts/tavern_screen.gd
+msgid "Tavern games, played for a small prize. Each one once a night."
 msgstr ""
 
 #: scripts/ui/status_lights.gd
@@ -10845,6 +10901,10 @@ msgstr ""
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr ""
 
+#: scripts/fight/modes/wood_hammer.gd
+msgid "Their turn..."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr ""
@@ -10857,6 +10917,10 @@ msgstr ""
 
 #: scripts/ui/itanema_panel.gd
 msgid "There's no toy store here."
+msgstr ""
+
+#: scripts/fight/modes/wood_hammer.gd
+msgid "They won!"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -11833,6 +11897,11 @@ msgstr ""
 msgid "Win every land game."
 msgstr ""
 
+#: scripts/tavern_screen.gd
+#, c-format
+msgid "Win: %s"
+msgstr ""
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr ""
@@ -11906,6 +11975,11 @@ msgstr ""
 #: scripts/land_test.gd
 #, c-format
 msgid "Won %d, lost %d"
+msgstr ""
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
 msgstr ""
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
@@ -12103,6 +12177,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Your rod"
+msgstr ""
+
+#: scripts/fight/modes/wood_hammer.gd
+msgid "Your swing!"
 msgstr ""
 
 #: scripts/fight/modes/tap_tempo.gd

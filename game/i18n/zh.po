@@ -1096,6 +1096,9 @@ msgstr "回到%s"
 msgid "Back to the map"
 msgstr "返回地图"
 
+msgid "Back to the tavern"
+msgstr "回酒馆"
+
 msgid "Background & Day/Night Cycle"
 msgstr "背景与昼夜循环"
 
@@ -1251,6 +1254,9 @@ msgstr "拖欠福威和高利贷"
 
 msgid "bell (up, then down)"
 msgstr "钟形（先升后降）"
+
+msgid "Bent!"
+msgstr "弯了！"
 
 msgid "Better fish"
 msgstr "更好的鱼"
@@ -1894,6 +1900,9 @@ msgstr "清理水域"
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "清澈的水"
+
+msgid "Clean!"
+msgstr "漂亮！"
 
 #, c-format
 msgid "Clean: %s (%s)"
@@ -3773,6 +3782,9 @@ msgstr "全部翻一遍"
 msgid "Go to sleep"
 msgstr "去睡觉"
 
+msgid "Go to the tavern"
+msgstr "去酒馆"
+
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "去这个地方。转动卷轴选择方式：王国的公共马车（海上是公共船）付普通车费，步行免费但更慢，私人马车有铺位和护卫，有埃瓜的话可以骑它。有时商人会免费捎他一程。车费按路上每一格计算。"
 
@@ -4346,6 +4358,9 @@ msgstr "他不欠这个人钱。"
 msgid "He wakes the next morning, still worn out."
 msgstr "第二天早上他醒了，还是累坏了。"
 
+msgid "He won the prize!"
+msgstr "他赢得了奖品！"
+
 msgid "Head start"
 msgstr "领先"
 
@@ -4519,6 +4534,11 @@ msgstr "按住来玩：一直按着一根手指"
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
 msgstr "按住压果皮，松手打开。在波纹内停下：压太狠就会变苦。"
 
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
+msgstr "按住举起锤子，等钉头对准金色标记下方时松开。打偏会把钉子打弯。谁先把钉子钉进去谁赢。"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿旁还能放 4 条桑比。"
@@ -4680,6 +4700,9 @@ msgstr "进了！"
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
 msgstr "钢笔素描地图"
+
+msgid "< Inn"
+msgstr "< 旅店"
 
 msgid "Inn"
 msgstr "旅店"
@@ -5979,6 +6002,9 @@ msgstr "球不够。"
 msgid "Not enough money for it yet"
 msgstr "钱还不够"
 
+msgid "Not his night. Maybe tomorrow."
+msgstr "今晚不走运。明天再试。"
+
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
 msgstr "还不会：西诺伊从没拿到过%s。"
@@ -6647,6 +6673,9 @@ msgstr "和它们一起玩"
 #, c-format
 msgid "Played %s"
 msgstr "已播放 %s"
+
+msgid "Played tonight. Come back tomorrow night."
+msgstr "今晚已经玩过了。明晚再来吧。"
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
@@ -8449,6 +8478,9 @@ msgstr "风暴海岸"
 msgid "Story"
 msgstr "剧情"
 
+msgid "Straight!"
+msgstr "直了！"
+
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "连胜 %d（最佳 %d）"
@@ -8471,6 +8503,9 @@ msgstr "桑德斯湖"
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
 msgstr "桑德斯布娃娃"
+
+msgid "Sunk it!"
+msgstr "钉进去了！"
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
@@ -8750,6 +8785,12 @@ msgstr "泰斯蒂利夫码头"
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
 msgstr "泰斯蒂利夫布娃娃"
+
+msgid "Tavern"
+msgstr "酒馆"
+
+msgid "Tavern games, played for a small prize. Each one once a night."
+msgstr "酒馆小游戏，赢点小奖品。每个每晚玩一次。"
 
 msgid "TBD"
 msgstr "待定"
@@ -9300,6 +9341,9 @@ msgstr "画在烧焦羊皮纸上的世界地图，边缘已烧焦。"
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "夜里温湖最可怕的东西。它的电击来得更快，而且永不疲倦。"
 
+msgid "Their turn..."
+msgstr "轮到他们了……"
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "这里没有市场。克鲁罗会用鱼换别的鱼或宝物，每天几笔交易。"
 
@@ -9308,6 +9352,9 @@ msgstr "背包里没有位置了。"
 
 msgid "There's no toy store here."
 msgstr "这里没有玩具店。"
+
+msgid "They won!"
+msgstr "他们赢了！"
 
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "他们谈过了。欠放贷人的债现在合成一笔，哪个放贷人都能收，也没人再谈交易或放贷了。"
@@ -10146,6 +10193,10 @@ msgstr "赢下每一个制作小游戏。"
 msgid "Win every land game."
 msgstr "赢下每一种陆地游戏。"
 
+#, c-format
+msgid "Win: %s"
+msgstr "赢了：%s"
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "温加羽毛"
@@ -10207,6 +10258,11 @@ msgstr "胜 %d 负 %d 连胜 %d 级 %.1f"
 #, c-format
 msgid "Won %d, lost %d"
 msgstr "赢 %d，输 %d"
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
+msgstr "敲钉子"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
@@ -10370,6 +10426,9 @@ msgstr "你自己的存档回来了。"
 
 msgid "Your rod"
 msgstr "你的鱼竿"
+
+msgid "Your swing!"
+msgstr "轮到你挥锤！"
 
 msgid "Your turn: drum it back!"
 msgstr "轮到你了：敲回去！"

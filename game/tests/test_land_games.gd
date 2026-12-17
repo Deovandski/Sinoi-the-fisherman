@@ -55,6 +55,8 @@ func _init() -> void:
 	_prayer_day()
 	_greenbread_catch()
 	_night_watch()
+	_wood_hammering()
+	_tavern()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -335,6 +337,69 @@ func _night_watch() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "keep_watch", "land": true}, 3, 5, 500 + i).caught)
 	_check(won >= 6, "a middling player keeps the camp most nights (%d of 10)" % won)
+
+
+## Wood Hammering (#744): hold, let go as the head lines up; a clean hit
+## sinks the nail, a glancing one bends it; a rival who sinks first wins.
+func _wood_hammering() -> void:
+	_check(FightCatalog.land_only("wood_hammer") and LandGames.entry("wood_hammering").engine == "wood_hammer", "Wood Hammering is a land game on its own engine")
+	_check(float(LandGames.rules("wood_hammering").start) < 0.1, "its meter is his nail, so it starts nearly empty")
+	var mode := FightCatalog.create("wood_hammer", 120.0, {"seed": 4}, 0.3)
+	_check(mode.rivals.size() == 2, "two rivals")
+	# A clean, full swing.
+	mode.holding = true
+	mode.power = 1.0
+	mode.time = 0.0   # the head's on the mark at the start
+	var got := mode.touch(0, mode.fixed_spot(), false)
+	_check(got > 0.1 and mode.depth > 0.1 and mode.turn == mode.Turn.RIVALS, "a clean hit drives the nail in, then the rivals swing (%.2f)" % got)
+	# Off the mark: bent.
+	mode.turn = mode.Turn.SINOI
+	mode.holding = true
+	mode.power = 1.0
+	mode.time = mode.num("sway", 1.6) / 4.0   # the head at its widest
+	var before: float = mode.depth
+	mode.touch(0, mode.fixed_spot(), false)
+	_check(mode.bent == 1 and is_equal_approx(mode.depth, before), "a glancing hit bends the nail and sinks nothing")
+	# A rival sinking first empties the meter.
+	mode = FightCatalog.create("wood_hammer", 120.0, {"seed": 4, "rival_skill": 1.0}, 0.3)
+	mode.turn = mode.Turn.RIVALS
+	mode._rival_index = 0
+	mode._rival_next = 0.0
+	mode.rivals[0].depth = 0.99
+	var lost := 0.0
+	for i in 200:
+		lost += mode.step(1.0 / 60.0, {})
+		if mode.turn == mode.Turn.DONE:
+			break
+	_check(mode.turn == mode.Turn.DONE and lost <= -1.0, "a rival who sinks first wins (%.2f)" % lost)
+	var won := 0
+	var beginner := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "wood_hammering", "land": true}, 3, 8, 600 + i).caught)
+		beginner += int(BotStress.fight({"id": "wood_hammering", "land": true}, 3, 2, 600 + i).caught)
+	_check(won >= 7, "a good player sinks his nail first most nights (%d of 10)" % won)
+	_check(beginner <= 3, "a beginner mostly doesn't (%d of 10)" % beginner)
+
+
+## The tavern (#744): wherever there's an inn to pay for; each game once a
+## night, won or lost; won, its prize.
+func _tavern() -> void:
+	_check(Tavern.games().any(func(g): return str(g.game) == "wood_hammering"), "Wood Hammering is played in the tavern")
+	for g in Tavern.games():
+		_check(not LandGames.entry(str(g.game)).is_empty() and int(g.prize) > 0, "%s is a land game with a prize" % g.game)
+	var town := ""
+	for p in JSON.parse_string(FileAccess.get_file_as_string("res://data/places.json")).places:
+		if not Inn.tiers_at(str(p.name)).is_empty():
+			town = str(p.name)
+			break
+	_check(town != "" and Tavern.here({"location": town, "play": {"day": 1}}), "a place with an inn has a tavern (%s)" % town)
+	var save := {"location": town, "pearls": 10, "play": {"day": 5}}
+	_check(not Tavern.played(save, "wood_hammering"), "not played yet tonight")
+	_check(Tavern.record(save, "wood_hammering", false) == 0 and Tavern.played(save, "wood_hammering") and int(save.pearls) == 10, "lost: played, no prize")
+	var paid := Tavern.record(save, "wood_hammering", true)
+	_check(paid == Tavern.prize("wood_hammering") and int(save.pearls) == 10 + paid, "won: the prize")
+	save.play.day = 6
+	_check(not Tavern.played(save, "wood_hammering"), "the next night he may play again")
 
 
 func _check(ok: bool, what: String) -> void:

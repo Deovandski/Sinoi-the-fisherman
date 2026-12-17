@@ -1096,6 +1096,9 @@ msgstr "กลับไป %s"
 msgid "Back to the map"
 msgstr "กลับไปที่แผนที่"
 
+msgid "Back to the tavern"
+msgstr "กลับไปที่โรงเหล้า"
+
 msgid "Background & Day/Night Cycle"
 msgstr "ฉากหลังและกลางวัน/กลางคืน"
 
@@ -1251,6 +1254,9 @@ msgstr "ค้างทั้งฟอร์เวย์และหนี้น
 
 msgid "bell (up, then down)"
 msgstr "ระฆัง (ขึ้นแล้วลง)"
+
+msgid "Bent!"
+msgstr "งอแล้ว!"
 
 msgid "Better fish"
 msgstr "ปลาดีกว่า"
@@ -1894,6 +1900,9 @@ msgstr "ช่วยทำความสะอาดน่านน้ำ"
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "น้ำใส"
+
+msgid "Clean!"
+msgstr "เข้าเป้า!"
 
 #, c-format
 msgid "Clean: %s (%s)"
@@ -3773,6 +3782,9 @@ msgstr "ค้นให้หมด"
 msgid "Go to sleep"
 msgstr "เข้านอน"
 
+msgid "Go to the tavern"
+msgstr "ไปที่โรงเหล้า"
+
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "ไปที่นี่ หมุนรอกเพื่อเลือกวิธี: เกวียนรวมของอาณาจักร (หรือเรือรวมในทะเล) ด้วยค่าโดยสารปกติ เดินฟรีแต่ช้ากว่า เกวียนส่วนตัวที่มีเตียงและผู้คุ้มกัน หรือถ้ามีเอกัวก็ขี่ไป บางครั้งพ่อค้าจะเสนอให้นั่งฟรี ค่าโดยสารนับทุกวงระหว่างทาง"
 
@@ -4346,6 +4358,9 @@ msgstr "เขาไม่ได้ติดหนี้คนนี้"
 msgid "He wakes the next morning, still worn out."
 msgstr "เขาตื่นขึ้นในเช้าวันรุ่งขึ้น ยังเหนื่อยล้าอยู่"
 
+msgid "He won the prize!"
+msgstr "เขาได้รางวัล!"
+
 msgid "Head start"
 msgstr "เริ่มได้เปรียบ"
 
@@ -4519,6 +4534,11 @@ msgstr "กดค้างเพื่อเล่น: วางนิ้วค�
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
 msgstr "กดค้างเพื่อกดเปลือก ปล่อยเพื่อแกะ หยุดในระลอกคลื่น กดแรงไปจะขม"
 
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
+msgstr "กดค้างเพื่อยกค้อน แล้วปล่อยตอนหัวตะปูตรงใต้เครื่องหมายสีทอง ตีเฉียดจะทำให้ตะปูงอ ใครตอกตะปูจมก่อนชนะ"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "ใส่ซันบีได้ 4 ตัวข้างคันเบ็ด"
@@ -4680,6 +4700,9 @@ msgstr "เข้า!"
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
 msgstr "แผนที่ภาพสเก็ตช์ปากกา"
+
+msgid "< Inn"
+msgstr "< โรงเตี๊ยม"
 
 msgid "Inn"
 msgstr "โรงเตี๊ยม"
@@ -5979,6 +6002,9 @@ msgstr "ลูกบอลไม่พอ"
 msgid "Not enough money for it yet"
 msgstr "เงินยังไม่พอ"
 
+msgid "Not his night. Maybe tomorrow."
+msgstr "คืนนี้ไม่ใช่คืนของเขา พรุ่งนี้ค่อยว่ากัน"
+
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
 msgstr "ยังไม่รู้: ซีนอยไม่เคยมี %s"
@@ -6647,6 +6673,9 @@ msgstr "เล่นกับพวกมัน"
 #, c-format
 msgid "Played %s"
 msgstr "เล่น %s แล้ว"
+
+msgid "Played tonight. Come back tomorrow night."
+msgstr "คืนนี้เล่นไปแล้ว คืนพรุ่งนี้มาใหม่นะ"
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
@@ -8449,6 +8478,9 @@ msgstr "ชายฝั่งพายุ"
 msgid "Story"
 msgstr "เนื้อเรื่อง"
 
+msgid "Straight!"
+msgstr "ตรงแล้ว!"
+
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "ต่อเนื่อง %d (ดีที่สุด %d)"
@@ -8471,6 +8503,9 @@ msgstr "ทะเลสาบซันเดธ"
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
 msgstr "ตุ๊กตาผ้าซันเดธ"
+
+msgid "Sunk it!"
+msgstr "จมมิด!"
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
@@ -8750,6 +8785,12 @@ msgstr "ท่าเรือเทสตีลีฟ"
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
 msgstr "ตุ๊กตาผ้าเทสตีลีฟ"
+
+msgid "Tavern"
+msgstr "โรงเหล้า"
+
+msgid "Tavern games, played for a small prize. Each one once a night."
+msgstr "เกมในโรงเหล้า ชิงรางวัลเล็กๆ แต่ละเกมเล่นได้คืนละครั้ง"
 
 msgid "TBD"
 msgstr "ยังไม่กำหนด"
@@ -9300,6 +9341,9 @@ msgstr "แผนที่โลกบนกระดาษหนังไหม
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "สิ่งที่แย่ที่สุดในทะเลสาบน้ำอุ่นยามค่ำคืน ไฟช็อตมาเร็วกว่า และมันไม่เคยเหนื่อย"
 
+msgid "Their turn..."
+msgstr "ตาพวกเขา..."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ที่นี่ไม่มีตลาด ครูโรจะแลกปลากับปลาอื่นหรือสมบัติ วันละไม่กี่ข้อเสนอ"
 
@@ -9308,6 +9352,9 @@ msgstr "กระเป๋าเป้ไม่มีที่ว่าง"
 
 msgid "There's no toy store here."
 msgstr "ที่นี่ไม่มีร้านของเล่น"
+
+msgid "They won!"
+msgstr "พวกเขาชนะ!"
 
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "พวกมันคุยกันแล้ว หนี้เจ้าหนี้นอกระบบทั้งหมดรวมเป็นก้อนเดียว เจ้าหนี้คนไหนก็ทวงได้ และไม่มีใครทำข้อตกลงหรือให้กู้อีก"
@@ -10146,6 +10193,10 @@ msgstr "ชนะมินิเกมงานประดิษฐ์ทุก
 msgid "Win every land game."
 msgstr "ชนะเกมบนบกให้ครบทุกเกม"
 
+#, c-format
+msgid "Win: %s"
+msgstr "ชนะ: %s"
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "ขนวิงกา"
@@ -10207,6 +10258,11 @@ msgstr "ชนะ %d แพ้ %d ต่อเนื่อง %d เลเวล
 #, c-format
 msgid "Won %d, lost %d"
 msgstr "ชนะ %d แพ้ %d"
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
+msgstr "ตอกตะปู"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
@@ -10370,6 +10426,9 @@ msgstr "เซฟของคุณกลับมาแล้ว"
 
 msgid "Your rod"
 msgstr "คันเบ็ดของคุณ"
+
+msgid "Your swing!"
+msgstr "ตาคุณตี!"
 
 msgid "Your turn: drum it back!"
 msgstr "ตาคุณแล้ว: ตีตอบกลับไป!"
