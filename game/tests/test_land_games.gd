@@ -27,7 +27,7 @@ func _init() -> void:
 	# What they draw (issue #262): Sinoi, his boat or a beast, not a fish.
 	for g in games:
 		var hero := str(g.get("hero", ""))
-		_check(hero in ["", "sinoi", "boat", "beast", "soreno"] and (hero == "" or LandGames.hero_art(hero) != null), "%s draws %s" % [g.id, hero if hero != "" else "its engine's own picture"])
+		_check(hero in ["", "sinoi", "boat", "beast", "soreno", "bandit"] and (hero == "" or LandGames.hero_art(hero) != null), "%s draws %s" % [g.id, hero if hero != "" else "its engine's own picture"])
 	_check(LandGames.create("run_for_it", 120.0).hero != null and FightCatalog.create("leap_hold", 120.0).hero == null, "a land game draws Sinoi; its fish game still draws the fish")
 	_check(LandGames.create("sneak_across", 120.0, {}, -1.0, "boat").hero == LandGames.hero_art("boat"), "the sea fog's Sneak Across draws the boat")
 
@@ -54,6 +54,7 @@ func _init() -> void:
 	_prayer_call()
 	_prayer_day()
 	_greenbread_catch()
+	_night_watch()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -204,7 +205,7 @@ func _shoo_the_soreno() -> void:
 	_check(str(e.engine) == "crab_thieves", "Shoo the Soreno runs on Crab Thieves")
 	var mode := LandGames.create("shoo_the_soreno", 120.0)
 	_check(mode != null and mode.hero != null and mode.prize != null, "it draws Sorenos and a grain sack")
-	_check(LandGames.create("scare_them_off", 120.0).prize == null, "Scare Them Off keeps its own middle")
+	_check(FightCatalog.create("crab_thieves", 120.0).prize == null, "the engine alone keeps its own middle")
 	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
 	var plays := events.filter(func(ev): return (ev.choices as Array).any(func(c): return str(c.get("play", "")) == "shoo_the_soreno"))
 	_check(plays.size() == 1 and str(plays[0].id) == "soreno_sacks", "the road plays it (Sorenos in the sacks)")
@@ -296,6 +297,44 @@ func _greenbread_catch() -> void:
 		hard += int(BotStress.fight({"id": "catch_the_greenbread", "land": true}, 10, 2, 400 + i).caught)
 	_check(won >= 6, "a middling player catches enough most times (%d of 10)" % won)
 	_check(hard <= 5, "a beginner on the hardest often doesn't (%d of 10)" % hard)
+
+
+## Night Watch (#754): Wozens as patches darker than the dark, Sinoi's light
+## sends them off; it plays round the camp in Scare Them Off's place, and for
+## the Blue Wozens at night, with an outline in high contrast.
+func _night_watch() -> void:
+	_check(FightCatalog.land_only("night_watch") and LandGames.entry("keep_watch").engine == "night_watch", "Night Watch is a land game on its own engine")
+	_check(LandGames.entry("scare_them_off").is_empty(), "Scare Them Off went")
+	_check(LandGames.hero_art("bandit") != null, "the bandit marker exists")
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var plays := {}
+	for e in events:
+		for c in e.choices:
+			if str(c.get("play", "")) == "keep_watch":
+				plays[str(e.id)] = str(c.get("hero", ""))
+	_check(plays.has("wozen_pack") and plays.get("blue_wozens_night", "") == "bandit", "the Wozen pack and the Blue Wozens at night play it (%s)" % [plays])
+	# A prowler in the light runs; one in the dark creeps on to the camp.
+	var mode := FightCatalog.create("night_watch", 120.0, {"seed": 2}, 0.5)
+	var lit := {"a": mode.aim, "d": 40.0, "lit": 0.0, "fled": false, "snatched": false}
+	mode.prowlers = [lit]
+	var got := 0.0
+	for i in 60:
+		got += mode.step(1.0 / 60.0, {})
+	_check(got > 0.0 and lit.fled, "held in the light, it runs (%.3f)" % got)
+	mode = FightCatalog.create("night_watch", 120.0, {"seed": 2}, 0.5)
+	mode.prowlers = [{"a": mode.aim + PI, "d": 20.0, "lit": 0.0, "fled": false, "snatched": false}]
+	got = 0.0
+	for i in 120:
+		got += mode.step(1.0 / 60.0, {})
+	_check(got < 0.0, "out of the light, it reaches the camp (%.3f)" % got)
+	# The finger points the light; a stick does too.
+	mode.touch(0, mode.camp() + Vector2(0, 30), true)
+	_check(is_equal_approx(mode.aim, PI / 2.0), "a finger under the fire points the light down")
+	_check(mode.pad_direct() and mode.pad_spot(Vector2.RIGHT, 0.0).x > mode.camp().x, "the stick points it too")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "keep_watch", "land": true}, 3, 5, 500 + i).caught)
+	_check(won >= 6, "a middling player keeps the camp most nights (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

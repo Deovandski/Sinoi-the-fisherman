@@ -1367,6 +1367,10 @@ msgstr "파란 담요"
 msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr "푸른 풀. 숙취, 독소, 독에 가장 먼저 찾는 약."
 
+#. data/road_events.json: blue_wozens_night.text (an event on the road; kid friendly, plain words)
+msgid "Blue hats creep round Sinoi's camp in the dark, after his balls."
+msgstr "파란 모자들이 어둠 속에서 시노이의 야영지 주위를 살금살금 돈다. 노리는 건 그의 볼이다."
+
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
 msgstr "청사진 지도"
@@ -4948,6 +4952,11 @@ msgstr "모두 남기기"
 msgid "Keep walking"
 msgstr "그냥 지나가기"
 
+#. data/road_events.json: blue_wozens_night: a choice (a button)
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Keep watch!"
+msgstr "망을 봐!"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "움직이는 고리 위에 손가락을 계속 올려 두세요. 손가락은 박스 아래에 두어도 돼요: 터치는 바로 위 커서에서 판정돼요."
@@ -5791,6 +5800,11 @@ msgstr "올빼미"
 msgid "Night Shift"
 msgstr "야간 근무"
 
+#. data/fight_modes.json: night_watch.name
+#. data/land_games.json: keep_watch.name (a land game: Sinoi off the line)
+msgid "Night Watch"
+msgstr "밤샘 경계"
+
 msgid "(night)"
 msgstr "(밤)"
 
@@ -6487,6 +6501,7 @@ msgid "Pay the fee and fish here until your energy runs out."
 msgstr "요금을 내고 기력이 다 떨어질 때까지 여기서 낚시해요."
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
 msgstr "돈 내기"
@@ -7520,16 +7535,11 @@ msgstr "비늘 색깔"
 msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
 msgstr "장인이 다루는 비늘. 산비는 이걸로 만든 옷을 수출한다."
 
-#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
-msgid "Scare Them Off"
-msgstr "쫓아 버리기"
-
-#. data/road_events.json: wozen_pack: a choice (a button)
-msgid "Scare them off!"
-msgstr "쫓아 버려!"
-
 msgid "Scared it off!"
 msgstr "놀라서 도망갔다!"
+
+msgid "Scared off!"
+msgstr "쫓아냈다!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -8105,6 +8115,9 @@ msgstr "툭!"
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "툭!"
+
+msgid "Snatched!"
+msgstr "빼앗겼다!"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
@@ -8830,6 +8843,10 @@ msgstr "검은 욕조"
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "블루 워젠스"
+
+#. data/road_events.json: blue_wozens_night.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens at night"
+msgstr "밤의 블루 워젠스"
 
 #. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
@@ -10117,10 +10134,6 @@ msgstr "넓은 테두리: %s"
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "리듬과 터치 게임에서 판정 범위와 목표가 넓어져요."
 
-#. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
-msgstr "야생 짐승들이 야영지 주위로 슬금슬금 기어 나와요. 배낭을 한 입 물기 전에 하나씩 탭하세요."
-
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr "길에서 육지 게임을 10번 이기세요."
@@ -10242,6 +10255,11 @@ msgstr "엮은 배낭"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "워젠들이 시노이의 야영지를 맴돌며 배낭 속 물고기 냄새를 맡아요."
+
+#. data/fight_modes.json: night_watch.hint
+#. data/land_games.json: keep_watch.hint (how to play it)
+msgid "Wozens creep in from the dark. Drag round the fire to point the light at them: held in the light, they run. Don't let one reach the camp."
+msgstr "워젠들이 어둠 속에서 다가온다. 모닥불 주위를 드래그해 빛을 비추자: 빛에 들면 달아난다. 하나도 야영지에 닿게 하지 마."
 
 #. data/restaurants.json: wooly_filet.about (what the dish is)
 msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."

@@ -34,7 +34,7 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 | Run for It | Leap Run (Trail Climb since #733) | The Blue Wozens, the Walking Skin, Aldemeri bandits |
 | Dodge the Herd | River Run | Bagarisa herd, sandstorm |
 | Sneak Across | Current Crossing | Crocus, sea fog |
-| Scare Them Off | Crab Thieves (was Tire It Out until #383) | Wozen pack |
+| ~~Scare Them Off~~ Night Watch | ~~Crab Thieves (was Tire It Out until #383)~~ Night Watch, its own (#754) | Wozen pack, the Blue Wozens at night |
 | ~~Duck and Dodge~~ Greenbread Catch | ~~Deep Drop (Side Step since #733)~~ Greenbread Catch, its own (#761) | Falling greenbread |
 | Ride the Swell | Wave Ride (Swell Ride since #733) | Ptaina, smugglers |
 | Into the School | Net Sweep (Net Haul since #733) | A huge school ([#375](https://github.com/Deovandski/Sinoi-the-fisherman/issues/375)) |
@@ -64,6 +64,15 @@ Under a falling Greenbread (the World Lore's Flora.md: a fruit the size of a per
 - **On the road:** the falling Greenbread event's choice is now **Catch the beans!**; won, 2 to 4 Greenbread Beans every time (and the core, 60%).
 - **Duck and Dodge went,** with its Deep Drop copy: it played nowhere else, and a land game nobody can meet would make Every Escape impossible.
 - The CPU at difficulty 3: skill 2 wins 8 of 20, skill 5 15, skill 8 17; at the hardest, 1, 4 and 8 *(the numbers are Claude's first guess)*.
+
+## Night Watch ([#754](https://github.com/Deovandski/Sinoi-the-fisherman/issues/754))
+
+Night at Sinoi's camp. Wozens hunt at night and their interface makes them near impossible to see or hear (the World Lore's Fauna.md), so they come in as patches darker than the dark. Deovandski approved it on 2026-12-13.
+
+- **The game** (`night_watch`, its own land engine): drag a finger round the fire to point Sinoi's light. A Wozen held in the light a moment runs off (the meter fills, a whole pack's worth once the pack has run); one that reaches the camp snatches a bite (the meter drains). Harder: bigger packs coming from all round at once, faster, and a narrower cone. A controller's stick (or the keyboard's arrows) points the light where it points, like Reel Spin's crank. Generous timing widens the cone.
+- **Seeing the dark:** in the LCD look a Wozen is a faint smudge, in full colour a patch darker than the night. High contrast makes the light the colour that counts and gives every dark patch a faint outline, so it can still be found.
+- **On the road:** the Wozen pack's **Keep watch!** (Scare Them Off went: it played nowhere else, and Crab Thieves stays for Shoo the Soreno), and a new event, **The Blue Wozens at night** (Forway Plains and the Sanbi coast, half as likely as their daytime "donation"): pay them, or keep watch, with the light showing a bandit in a blue hat (`hero_bandit`).
+- The CPU points straight at the nearest one, so it wins every night up to difficulty 6, most at 8, and none at 10, where three come at once; a person dragging round the fire finds it harder *(the numbers are Claude's first guess)*.
 
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 

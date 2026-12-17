@@ -1372,6 +1372,10 @@ msgstr "नीला कंबल"
 msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr "नीली घास, हैंगओवर, विषैले पदार्थों और ज़हर का सबसे भरोसेमंद इलाज।"
 
+#. data/road_events.json: blue_wozens_night.text (an event on the road; kid friendly, plain words)
+msgid "Blue hats creep round Sinoi's camp in the dark, after his balls."
+msgstr "नीली टोपियाँ अँधेरे में सिनोई के डेरे के चारों ओर दबे पाँव घूमती हैं, उसकी गेंदों के पीछे।"
+
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
 msgstr "ब्लूप्रिंट नक्शा"
@@ -4991,6 +4995,11 @@ msgstr "सब रख लो"
 msgid "Keep walking"
 msgstr "चलते रहो"
 
+#. data/road_events.json: blue_wozens_night: a choice (a button)
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Keep watch!"
+msgstr "पहरा दो!"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "चलते छल्ले पर उंगली टिकाए रखें। उंगली बॉक्स के नीचे रखें: छुअन ठीक ऊपर वाले कर्सर पर गिनी जाती है।"
@@ -5835,6 +5844,11 @@ msgstr "रात का उल्लू"
 msgid "Night Shift"
 msgstr "रात की पाली"
 
+#. data/fight_modes.json: night_watch.name
+#. data/land_games.json: keep_watch.name (a land game: Sinoi off the line)
+msgid "Night Watch"
+msgstr "रात का पहरा"
+
 msgid "(night)"
 msgstr "(रात)"
 
@@ -6533,6 +6547,7 @@ msgid "Pay the fee and fish here until your energy runs out."
 msgstr "फ़ीस दें और ऊर्जा ख़त्म होने तक यहाँ मछली पकड़ें।"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
 msgstr "उन्हें दे दें"
@@ -7567,16 +7582,11 @@ msgstr "शल्क के रंग"
 msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
 msgstr "कारीगरों के काम के छिलके। सनबी इनसे बने कपड़े निर्यात करता है।"
 
-#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
-msgid "Scare Them Off"
-msgstr "उन्हें भगाओ"
-
-#. data/road_events.json: wozen_pack: a choice (a button)
-msgid "Scare them off!"
-msgstr "उन्हें भगाओ!"
-
 msgid "Scared it off!"
 msgstr "डरा दिया!"
+
+msgid "Scared off!"
+msgstr "भाग गया!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -8160,6 +8170,9 @@ msgstr "चट!"
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "चट!"
+
+msgid "Snatched!"
+msgstr "छीन लिया!"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
@@ -8885,6 +8898,10 @@ msgstr "काला टब"
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "ब्लू वोज़ेन्स"
+
+#. data/road_events.json: blue_wozens_night.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens at night"
+msgstr "रात में ब्लू वोज़ेन्स"
 
 #. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
@@ -10175,10 +10192,6 @@ msgstr "चौड़ा फ़्रेम: %s"
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "ताल और टैप वाले खेलों में निशाने और लक्ष्य बड़े।"
 
-#. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
-msgstr "जंगली जानवर डेरे के चारों ओर से रेंगकर निकलते हैं। हर एक पर टैप करें, इससे पहले कि वह बस्ते को काट ले।"
-
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr "रास्ते में 10 ज़मीनी खेल जीतें।"
@@ -10301,6 +10314,11 @@ msgstr "बुना हुआ बैकपैक"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "वोज़ेन सिनोई के डेरे के चक्कर लगाते हैं, उसके बैकपैक की मछलियाँ सूँघते हुए।"
+
+#. data/fight_modes.json: night_watch.hint
+#. data/land_games.json: keep_watch.hint (how to play it)
+msgid "Wozens creep in from the dark. Drag round the fire to point the light at them: held in the light, they run. Don't let one reach the camp."
+msgstr "वोज़ेन अँधेरे से दबे पाँव आते हैं। आग के चारों ओर खींचकर उन पर रोशनी डालो: रोशनी में वे भाग जाते हैं। किसी को भी डेरे तक मत पहुँचने दो।"
 
 #. data/restaurants.json: wooly_filet.about (what the dish is)
 msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."

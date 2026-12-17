@@ -1367,6 +1367,10 @@ msgstr "Selimut biru"
 msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr "Rumput biru, ubat utama untuk mabuk, toksin dan racun."
 
+#. data/road_events.json: blue_wozens_night.text (an event on the road; kid friendly, plain words)
+msgid "Blue hats creep round Sinoi's camp in the dark, after his balls."
+msgstr "Topi-topi biru menyelinap di sekeliling khemah Sinoi dalam gelap, mengejar bolanya."
+
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
 msgstr "Peta pelan biru"
@@ -4948,6 +4952,11 @@ msgstr "Simpan semua"
 msgid "Keep walking"
 msgstr "Teruskan berjalan"
 
+#. data/road_events.json: blue_wozens_night: a choice (a button)
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Keep watch!"
+msgstr "Berjaga!"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Letak jari di atas gelang yang bergerak. Rehatkan jari di bawah kotak: sentuhan dikira pada kursor tepat di atasnya."
@@ -5791,6 +5800,11 @@ msgstr "Burung Hantu"
 msgid "Night Shift"
 msgstr "Syif malam"
 
+#. data/fight_modes.json: night_watch.name
+#. data/land_games.json: keep_watch.name (a land game: Sinoi off the line)
+msgid "Night Watch"
+msgstr "Kawalan Malam"
+
 msgid "(night)"
 msgstr "(malam)"
 
@@ -6487,6 +6501,7 @@ msgid "Pay the fee and fish here until your energy runs out."
 msgstr "Bayar yuran dan memancing di sini sehingga tenaga anda habis."
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
 msgstr "Bayar mereka"
@@ -7520,16 +7535,11 @@ msgstr "Warna Sisik"
 msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
 msgstr "Sisik untuk dikerjakan tukang. Sanbi mengeksport pakaian yang dibuat daripadanya."
 
-#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
-msgid "Scare Them Off"
-msgstr "Halau mereka"
-
-#. data/road_events.json: wozen_pack: a choice (a button)
-msgid "Scare them off!"
-msgstr "Halau mereka!"
-
 msgid "Scared it off!"
 msgstr "Takut lari!"
+
+msgid "Scared off!"
+msgstr "Lari ketakutan!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -8105,6 +8115,9 @@ msgstr "PUTUS!"
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "Putus!"
+
+msgid "Snatched!"
+msgstr "Dicuri!"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
@@ -8830,6 +8843,10 @@ msgstr "Tab Mandi Hitam"
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "Blue Wozens"
+
+#. data/road_events.json: blue_wozens_night.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens at night"
+msgstr "Blue Wozens pada waktu malam"
 
 #. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
@@ -10117,10 +10134,6 @@ msgstr "Bingkai lebar: %s"
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "Tetingkap sasaran dan sasaran lebih luas dalam permainan rentak dan ketik."
 
-#. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
-msgstr "Binatang liar merayap keluar di sekeliling kem. Ketik setiap satu sebelum ia menggigit beg galas."
-
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr "Menangi 10 permainan darat dalam perjalanan."
@@ -10242,6 +10255,11 @@ msgstr "Beg galas anyaman"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "Wozen mengelilingi khemah Sinoi, menghidu ikan dalam beg galasnya."
+
+#. data/fight_modes.json: night_watch.hint
+#. data/land_games.json: keep_watch.hint (how to play it)
+msgid "Wozens creep in from the dark. Drag round the fire to point the light at them: held in the light, they run. Don't let one reach the camp."
+msgstr "Wozen menyelinap dari kegelapan. Seret di sekeliling unggun api untuk menghala cahaya kepada mereka: dalam cahaya, mereka lari. Jangan biar seekor pun sampai ke khemah."
 
 #. data/restaurants.json: wooly_filet.about (what the dish is)
 msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."

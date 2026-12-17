@@ -143,7 +143,7 @@ func _draw_holes(canvas: CanvasItem) -> void:
 		var h := hole(crab.hole)
 		var rise := clampf(crab.t / 0.15, 0.0, 1.0)
 		var body := h + Vector2(0, -2.0 * rise)
-		# A land game (Scare Them Off, issue #383) draws its beast instead,
+		# A land game (Shoo the Soreno, #752; Scare Them Off until #754) draws its marker instead,
 		# on a pale patch so the dark beast reads against the dark hole.
 		if hero != null:
 			canvas.draw_circle(body, 7.0, Color(0.9, 0.85, 0.7, 0.45))

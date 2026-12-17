@@ -1549,6 +1549,10 @@ msgstr ""
 msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr ""
 
+#. data/road_events.json: blue_wozens_night.text (an event on the road; kid friendly, plain words)
+msgid "Blue hats creep round Sinoi's camp in the dark, after his balls."
+msgstr ""
+
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
 msgstr ""
@@ -5733,6 +5737,11 @@ msgstr ""
 msgid "Keep walking"
 msgstr ""
 
+#. data/road_events.json: blue_wozens_night: a choice (a button)
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Keep watch!"
+msgstr ""
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr ""
@@ -6726,6 +6735,11 @@ msgstr ""
 msgid "Night Shift"
 msgstr ""
 
+#. data/fight_modes.json: night_watch.name
+#. data/land_games.json: keep_watch.name (a land game: Sinoi off the line)
+msgid "Night Watch"
+msgstr ""
+
 #: scripts/ui/calendar_day_panel.gd
 msgid "(night)"
 msgstr ""
@@ -7566,6 +7580,7 @@ msgid "Pay the fee and fish here until your energy runs out."
 msgstr ""
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
 msgstr ""
@@ -8762,16 +8777,12 @@ msgstr ""
 msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
 msgstr ""
 
-#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
-msgid "Scare Them Off"
-msgstr ""
-
-#. data/road_events.json: wozen_pack: a choice (a button)
-msgid "Scare them off!"
-msgstr ""
-
 #: scripts/trip_screen.gd
 msgid "Scared it off!"
+msgstr ""
+
+#: scripts/fight/modes/night_watch.gd
+msgid "Scared off!"
 msgstr ""
 
 #. data/fish.json: sabala.lore
@@ -9478,6 +9489,10 @@ msgstr ""
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 #: scripts/fight/modes/ice_jig.gd
 msgid "Snap!"
+msgstr ""
+
+#: scripts/fight/modes/night_watch.gd
+msgid "Snatched!"
 msgstr ""
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
@@ -10302,6 +10317,10 @@ msgstr ""
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
+msgstr ""
+
+#. data/road_events.json: blue_wozens_night.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens at night"
 msgstr ""
 
 #. data/fight_modes.json: swell_ride.hint
@@ -11802,10 +11821,6 @@ msgstr ""
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr ""
 
-#. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
-msgstr ""
-
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr ""
@@ -11947,6 +11962,11 @@ msgstr ""
 
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
+msgstr ""
+
+#. data/fight_modes.json: night_watch.hint
+#. data/land_games.json: keep_watch.hint (how to play it)
+msgid "Wozens creep in from the dark. Drag round the fire to point the light at them: held in the light, they run. Don't let one reach the camp."
 msgstr ""
 
 #. data/restaurants.json: wooly_filet.about (what the dish is)

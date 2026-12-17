@@ -1392,6 +1392,10 @@ msgstr "بطانية زرقاء"
 msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
 msgstr "عشب أزرق، العلاج الأول لصداع الخمر والسموم."
 
+#. data/road_events.json: blue_wozens_night.text (an event on the road; kid friendly, plain words)
+msgid "Blue hats creep round Sinoi's camp in the dark, after his balls."
+msgstr "قبعات زرقاء تتسلّل حول مخيّم سينوي في الظلام، طمعًا في كراته."
+
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
 msgstr "خريطة مخطط أزرق"
@@ -5163,6 +5167,11 @@ msgstr "احتفظ بها كلها"
 msgid "Keep walking"
 msgstr "تابع السير"
 
+#. data/road_events.json: blue_wozens_night: a choice (a button)
+#. data/road_events.json: wozen_pack: a choice (a button)
+msgid "Keep watch!"
+msgstr "احرس!"
+
 #. data/fight_modes.json: slide_guide.hint
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "أبقِ إصبعك على الحلقة المتحركة. ضع إصبعك تحت الصندوق: اللمسة تُحسب عند المؤشر فوقه مباشرة."
@@ -6011,6 +6020,11 @@ msgstr "بومة الليل"
 msgid "Night Shift"
 msgstr "نوبة ليلية"
 
+#. data/fight_modes.json: night_watch.name
+#. data/land_games.json: keep_watch.name (a land game: Sinoi off the line)
+msgid "Night Watch"
+msgstr "حراسة الليل"
+
 msgid "(night)"
 msgstr "(ليلًا)"
 
@@ -6717,6 +6731,7 @@ msgid "Pay the fee and fish here until your energy runs out."
 msgstr "ادفع الرسم واصطد هنا حتى تنفد طاقتك."
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Pay them"
 msgstr "ادفع لهم"
@@ -7755,16 +7770,11 @@ msgstr "ألوان الحراشف"
 msgid "Scales for artisans to work on. Sanbi exports clothing made with them."
 msgstr "قشور يعمل عليها الحرفيون. تصدّر سانبي ملابس مصنوعة منها."
 
-#. data/land_games.json: scare_them_off.name (a land game: Sinoi off the line)
-msgid "Scare Them Off"
-msgstr "أخِفْها"
-
-#. data/road_events.json: wozen_pack: a choice (a button)
-msgid "Scare them off!"
-msgstr "أخِفْها!"
-
 msgid "Scared it off!"
 msgstr "أخفتها!"
+
+msgid "Scared off!"
+msgstr "هرب خائفًا!"
 
 #. data/fish.json: sabala.lore
 msgid "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land."
@@ -8380,6 +8390,9 @@ msgstr "طق!"
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 msgid "Snap!"
 msgstr "طق!"
+
+msgid "Snatched!"
+msgstr "سُرق!"
 
 #. data/land_games.json: sneak_across.name (a land game: Sinoi off the line)
 msgid "Sneak Across"
@@ -9105,6 +9118,10 @@ msgstr "حوض الاستحمام الأسود"
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
 msgstr "بلو ووزنز"
+
+#. data/road_events.json: blue_wozens_night.title (an event on the road; kid friendly, plain words)
+msgid "The Blue Wozens at night"
+msgstr "بلو ووزنز في الليل"
 
 #. data/fight_modes.json: swell_ride.hint
 #. data/land_games.json: ride_the_swell.hint (how to play it)
@@ -10407,10 +10424,6 @@ msgstr "إطار عريض: %s"
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "نوافذ إصابة وأهداف أوسع في ألعاب الإيقاع والنقر."
 
-#. data/land_games.json: scare_them_off.hint (how to play it)
-msgid "Wild beasts creep out round the camp. Tap each one before it snaps up a bite of the backpack."
-msgstr "وحوش برية تتسلل حول المخيّم. انقر على كل واحد قبل أن ينهش من حقيبة الظهر."
-
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr "اربح 10 ألعاب برية على الطريق."
@@ -10537,6 +10550,11 @@ msgstr "حقيبة ظهر منسوجة"
 #. data/road_events.json: wozen_pack.text (an event on the road; kid friendly, plain words)
 msgid "Wozens circle Sinoi's camp, sniffing at the fish in his backpack."
 msgstr "الووزن تدور حول مخيّم سينوي، تتشمّم الأسماك في حقيبته."
+
+#. data/fight_modes.json: night_watch.hint
+#. data/land_games.json: keep_watch.hint (how to play it)
+msgid "Wozens creep in from the dark. Drag round the fire to point the light at them: held in the light, they run. Don't let one reach the camp."
+msgstr "الووزن تتسلّل من الظلام. اسحب حول النار لتوجّه الضوء نحوها: في الضوء تهرب. لا تدع أيًّا منها يصل إلى المخيّم."
 
 #. data/restaurants.json: wooly_filet.about (what the dish is)
 msgid "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around."
