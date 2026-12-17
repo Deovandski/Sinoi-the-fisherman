@@ -21,6 +21,10 @@ var _restore: Button
 ## World, Story, and then inside of those the respective options would live
 ## inside"), in order. Their titles: title().
 const GROUPS := ["performance", "games", "world", "art", "story", "ready", "crash"]
+## Groups open even while Dev Mode is locked (Deovandski: "allow performance
+## button outside the lock switch since it does not alter the game in any
+## meaningful way"): Show performance only shows frame times.
+const OPEN_WHEN_LOCKED := ["performance"]
 ## The group that was open: back from a test screen lands in it again.
 static var open_group := ""
 
@@ -95,7 +99,7 @@ func go_back() -> bool:
 ## Shows the list of groups (`id` "") or one group's options. Locked (issue
 ## #731), only the list page's top, the warning and the switch.
 func show_group(id: String) -> void:
-	if not DevMode.on(SaveManager.data):
+	if not DevMode.on(SaveManager.data) and not id in OPEN_WHEN_LOCKED:
 		id = ""
 	open_group = id
 	for child in _column.get_children():
@@ -117,8 +121,9 @@ func show_group(id: String) -> void:
 			open_group = ""
 			_intro()
 			_lock()
-			if DevMode.on(SaveManager.data):
-				for gid in GROUPS:
+			var on := DevMode.on(SaveManager.data)
+			for gid in GROUPS:
+				if on or gid in OPEN_WHEN_LOCKED:
 					_column.add_child(_button(title_of(gid), func(): show_group(gid)))
 	# A controller lands on the first button of the new page.
 	var pad := get_node_or_null("/root/PadInput")
@@ -263,6 +268,8 @@ func _story_group() -> void:
 ## Games set just before the big moments, to load and play (issue #322).
 func _ready_made() -> void:
 	_column.add_child(_label(tr("Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is.")))
+	# Issue #726: a ready-made game only starts over from nothing.
+	_column.add_child(_label(tr("A ready-made game can't carry anything into a new one: starting it again erases everything, as a hard reset does.")))
 	for s in DebugSaves.list():
 		var b := _button(str(s.name), func(): _load_ready_made(s))
 		Explain.attach(b, str(s.name), str(s.about))

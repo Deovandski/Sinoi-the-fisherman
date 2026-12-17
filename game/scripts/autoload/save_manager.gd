@@ -273,9 +273,14 @@ func reset() -> void:
 ## Soft reset (issue #726; Deovandski: "Soft reset basically resets the save
 ## as if it is a instant game over"): a new game, as after a game over's
 ## Start again (Trip.start_over). The achievements, the Journal, his XP and
-## the merchants' hearts stay.
+## the merchants' hearts stay. A ready-made save from Dev Mode starts from
+## nothing instead, as the hard reset does ("Dev mode games require a full
+## fresh start (Hard reset) once one of its saves are loaded").
 func soft_reset() -> void:
-	Trip.start_over(data)
+	if DevMode.ready_made(data):
+		data = default_data()
+	else:
+		Trip.start_over(data)
 	save_local()
 	changed.emit()
 

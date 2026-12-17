@@ -197,9 +197,10 @@ func reset_save() -> void:
 
 ## The soft reset asks too (issue #726): a new game, as after a game over.
 func ask_soft_reset() -> void:
-	ConfirmPanel.ask(self, tr("Soft reset?"),
-		tr("A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."),
-		tr("Soft reset"), soft_reset_save, true)
+	var sentence := tr("A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts.")
+	if DevMode.ready_made(_saves().data):
+		sentence = tr("This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does.")
+	ConfirmPanel.ask(self, tr("Soft reset?"), sentence, tr("Soft reset"), soft_reset_save, true)
 
 
 func soft_reset_save() -> void:

@@ -13,6 +13,7 @@ func _init() -> void:
 	_test_first_day()
 	_test_first_game()
 	_test_resets()
+	_test_ready_made()
 	if _failures == 0:
 		print("CARRY OVER OK")
 	quit(1 if _failures > 0 else 0)
@@ -79,6 +80,28 @@ func _test_resets() -> void:
 	_check(int(sm.data.play.day) == 1 and not bool(sm.data.play.intro_seen) and CatchLog.total(sm.data) == 0, "a new game from the intro, its catch log empty")
 	sm.reset()
 	_check(int(sm.data.play.progress.level) == 1 and (sm.data.journal as Dictionary).is_empty() and Achievements.unlocked_count(sm.data) == 0, "the hard reset erases everything")
+	for f in sm.local_files():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
+	sm.free()
+
+
+## A ready-made save from Dev Mode starts over from nothing, a game over's
+## Start again or a soft reset alike: nothing it holds reaches a real game
+## (Deovandski: "Dev mode games require a full fresh start (Hard reset) once
+## one of its saves are loaded").
+func _test_ready_made() -> void:
+	var sm: Node = SaveManagerScript.new()
+	sm.save_path = "user://test_carry_over_ready.json"
+	var base := _played()
+	base.play.game_over = false
+	Achievements.count(base, "fish_caught")
+	sm.data = DebugSaves.build("threat", base)
+	_check(DevMode.ready_made(sm.data), "a ready-made save is marked as one")
+	_check(not DevMode.ready_made(_played()), "a real game isn't")
+	sm.data.play.progress.level = 9
+	sm.soft_reset()
+	_check(int(sm.data.play.progress.level) == 1 and (sm.data.journal as Dictionary).is_empty() and (sm.data.play.hearts as Dictionary).is_empty(), "starting it again keeps no Journal, XP or hearts")
+	_check(Achievements.unlocked_count(sm.data) == 0 and not DevMode.ready_made(sm.data) and not DevMode.on(sm.data), "a whole fresh save, as the hard reset gives")
 	for f in sm.local_files():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
 	sm.free()

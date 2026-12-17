@@ -450,6 +450,9 @@ msgstr "一日中かかって、すぐにへばる、すばしこい縞模様の
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "ヒフナの毒でねじれたラクジャのつる。ハッシュの植物はみな使えない。買うのは学者だけ、珍品として。"
 
+msgid "A ready-made game can't carry anything into a new one: starting it again erases everything, as a hard reset does."
+msgstr "用意されたセーブは新しいゲームに何も持ち越せません。やり直すと、完全リセットと同じくすべて消えます。"
+
 #. data/inns.json: amethyst.about
 msgid "A real bed and a hot meal."
 msgstr "ちゃんとしたベッドと温かい食事。"
@@ -8439,6 +8442,9 @@ msgstr "これ"
 #, c-format
 msgid "This guy has made me open %d pull requests so far!"
 msgstr "この人のせいで、もう%d件もプルリクエストを出したよ！"
+
+msgid "This is a ready-made save from Dev Mode: starting again erases everything, as a hard reset does."
+msgstr "これは開発者モードの用意されたセーブです。やり直すと、完全リセットと同じくすべて消えます。"
 
 msgid "This market doesn't buy Hash fish"
 msgstr "この市場はハッシュの魚を買わない"
