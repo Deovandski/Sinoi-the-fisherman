@@ -216,7 +216,7 @@ msgstr "一只粉色、长着褶鳃的河豚，让你看到你想看的东西。
 
 #, c-format
 msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
-msgstr "满电的电池够钓 %d 个泰姆汉克（每点 +%d）。"
+msgstr "满电的电池够钓 %d 个 timehunk（每点 +%d）。"
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
@@ -695,7 +695,7 @@ msgid "A three-tailed weather fish. Ride the storm swell with it."
 msgstr "三尾的天气鱼。随它一起乘着风暴巨浪。"
 
 msgid "A timehunk before Sinoi collapses"
-msgstr "西诺伊倒下前一个泰姆汉克"
+msgstr "西诺伊倒下前一个 timehunk"
 
 #. data/fish.json: galokamp.description
 msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
@@ -771,7 +771,7 @@ msgstr "一只 Winga 丢下一张纸条，上面有四个记号，每个放贷�
 
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
-msgstr "一根钢丝前导线和一副萨劳奥皮手套：在恩德莱斯博伊尔的博伊林湖钓鱼所需的装备。只在恩德莱斯福格有卖。"
+msgstr "一根钢丝前导线和一副萨劳奥皮手套：在恩德莱斯博伊尔的沸湖钓鱼所需的装备。只在恩德莱斯福格有卖。"
 
 #. data/itanema.json: gifts.carved_hotasol.about
 msgid "A wooden Hotasol from Freeish Bay."
@@ -799,7 +799,7 @@ msgstr "一条来自托勒里德梅海的木头特鲁塔瓦。"
 
 #. data/itanema.json: gifts.carved_zanfuku.about
 msgid "A wooden Zanfuku from the Blood Lakes."
-msgstr "一条来自布拉德湖群的木头赞福库。"
+msgstr "一条来自血湖群群的木头赞福库。"
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
@@ -826,7 +826,7 @@ msgstr "下一颗心大约过半。继续在这里卖鱼吧。"
 
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
-msgstr "阿博夫泽克劳兹酒店"
+msgstr "云上酒店"
 
 msgid "Accessibility"
 msgstr "无障碍"
@@ -887,7 +887,7 @@ msgstr "阿尔德梅里强盗"
 
 #. data/waters.json: S2.name
 msgid "Aldemeri Reach"
-msgstr "阿尔德梅里里奇"
+msgstr "阿尔德梅里水道"
 
 msgid "All fish"
 msgstr "全部的鱼"
@@ -897,7 +897,7 @@ msgstr "全部满心"
 
 #. data/inns.json: names.Old Fuhrair.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "All In Inn"
-msgstr "奥尔因旅店"
+msgstr "全押旅馆"
 
 msgid "Almost"
 msgstr "快满了"
@@ -1119,16 +1119,16 @@ msgstr "回’桑’比’"
 
 #. data/waters.json: S9.name
 msgid "Badwater"
-msgstr "巴德沃特"
+msgstr "恶水"
 
 #. data/fish.json: samiena.region
 #. data/fish.json: hash_samiena.region
 msgid "Badwater and Eastreach"
-msgstr "巴德沃特和伊斯特里奇"
+msgstr "恶水和东水道"
 
 #. data/fish.json: samiena.lore
 msgid "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull."
-msgstr "巴德沃特是哈什生物死去的地方。萨米埃纳吃掉它们，却不生病。夜里，它在船底下咯咯地笑。"
+msgstr "恶水是哈什生物死去的地方。萨米埃纳吃掉它们，却不生病。夜里，它在船底下咯咯地笑。"
 
 #, c-format
 msgid "Bag %d/%d"
@@ -1190,7 +1190,7 @@ msgstr "戴蓝帽子的强盗要一笔“捐款”。比起打架，他们更想
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
-msgstr "班尼亚旅人旅店"
+msgstr "巴尼亚旅人旅馆"
 
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
@@ -1307,11 +1307,11 @@ msgstr "黑蜜酒"
 
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
-msgstr "布莱克米德旅店"
+msgstr "黑蜜酒旅馆"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Blocked Road Inn"
-msgstr "布洛克特罗德旅店"
+msgstr "断路旅馆"
 
 #. data/places.json: Blood.name
 msgid "Blood"
@@ -1324,12 +1324,12 @@ msgstr "布拉德湖"
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
-msgstr "布拉德湖和斯威特莱克"
+msgstr "血湖群和斯威特莱克"
 
 #. data/fish.json: nykuma.region
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
-msgstr "布拉德湖和托勒里德梅海"
+msgstr "血湖群和托勒里德梅海"
 
 #. data/itanema.json: gifts.doll_blood.name
 msgid "Blood rag doll"
@@ -1366,7 +1366,7 @@ msgstr "熬煮成四个王国里最强的胶。"
 #. data/fish.json: hash_salauo.region
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
-msgstr "博伊林湖"
+msgstr "沸湖"
 
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
@@ -1374,11 +1374,11 @@ msgstr "沸腾拉面"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
-msgstr "博伊林拉门旅店"
+msgstr "沸腾拉面旅馆"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
-msgstr "博恩米尔旅店"
+msgstr "骨粉旅馆"
 
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
@@ -1418,7 +1418,7 @@ msgstr "两个方块！"
 
 #. data/inns.json: names.Gandew.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Both Tusks Hotel"
-msgstr "博斯塔斯克斯酒店"
+msgstr "双獠牙酒店"
 
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
@@ -1495,11 +1495,11 @@ msgstr "带一条来"
 
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
-msgstr "布罗肯比克酒店"
+msgstr "断喙旅馆"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
-msgstr "布罗肯纳克尔"
+msgstr "断指节"
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
@@ -1524,7 +1524,7 @@ msgstr "铺位"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
-msgstr "伯恩特巴恩图旅店"
+msgstr "又一个烧毁谷仓旅馆"
 
 #. data/achievements.json: every_craft_game.name
 msgid "Busy Hands"
@@ -1674,7 +1674,7 @@ msgstr "抛竿距离"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
-msgstr "卡斯尔穆德旅舍"
+msgstr "城堡心情旅舍"
 
 #. data/achievements.json: trophy_wall.about
 msgid "Catch 10 Hash fish."
@@ -1764,7 +1764,7 @@ msgstr "钓到你的第一条鱼。"
 
 #, c-format
 msgid "Caught %d  Lost %d"
-msgstr "钓到 %d  跑掉 %d"
+msgstr "钓到 %d 跑掉 %d"
 
 #, c-format
 msgid "Caught %s!"
@@ -1788,7 +1788,7 @@ msgstr "钓到了！"
 
 #, c-format
 msgid "Caught: %d   Best: %s"
-msgstr "钓到：%d   最好：%s"
+msgstr "钓到：%d 最好：%s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Catch it and we'll see. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ca’ch’it’ ’n’we’see’"
@@ -1905,7 +1905,7 @@ msgstr "像崩溃那样关闭游戏。再次打开时，游戏会提议报告这
 
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
-msgstr "克劳德梅克营地"
+msgstr "造云营地"
 
 #. data/weather.json: weather cloudy
 msgid "Cloudy"
@@ -2065,7 +2065,7 @@ msgid "Craft"
 msgstr "制作"
 
 msgid "Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps."
-msgstr "睡前在火边制作：每次制作花一个泰姆汉克的时间和体力。然后再选在哪里睡。"
+msgstr "睡前在火边制作：每次制作花一个 timehunk 的时间和体力。然后再选在哪里睡。"
 
 msgid "Craft by the fire"
 msgstr "在篝火旁制作"
@@ -2125,17 +2125,17 @@ msgstr "克鲁罗沼泽"
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
-msgstr "克鲁罗沼泽和福克沃特斯"
+msgstr "克鲁罗沼泽和分叉水"
 
 #. data/fish.json: topiela.region
 #. data/fish.json: hash_topiela.region
 msgid "Cruro Swamps and the banks of Lukewarm Lake"
-msgstr "克鲁罗沼泽和卢克沃姆湖岸边"
+msgstr "克鲁罗沼泽和温湖岸边"
 
 #. data/fish.json: piratu.region
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
-msgstr "克鲁罗沼泽和谢尔德三角洲"
+msgstr "克鲁罗沼泽和共享三角洲"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "克鲁罗不会说话，但这一位会写字。今天的交易，抄自他的本子："
@@ -2401,7 +2401,7 @@ msgstr "%d/%d 格，约"
 
 #. data/inns.json: names.Endlessfog.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Damp Blanket Hostel"
-msgstr "丹普布兰克特旅舍"
+msgstr "湿毯旅舍"
 
 msgid "Danger sense"
 msgstr "危险感知"
@@ -2502,12 +2502,12 @@ msgstr "德尔塔克罗斯有斗鱼。两条加洛坎普放进碗里，鸡冠一
 
 #. data/waters.json: S4.name
 msgid "Deltamouth"
-msgstr "德尔塔茅斯"
+msgstr "三角洲口"
 
 #. data/fish.json: galokamp.region
 #. data/fish.json: hash_galokamp.region
 msgid "Deltamouth and Sanbi Bay"
-msgstr "德尔塔茅斯和桑比湾"
+msgstr "三角洲口和桑比湾"
 
 msgid "Demo"
 msgstr "演示"
@@ -2647,7 +2647,7 @@ msgstr "%d日"
 
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
-msgstr "德伦奇丁珀弗姆酒店"
+msgstr "浸满香水酒店"
 
 #. data/junk.json: junk_zanfuku_eyes.lore (a line about it)
 msgid "Dried and ground for night-sight nari gels."
@@ -2712,7 +2712,7 @@ msgstr "鼓点！快速点击！"
 
 #. data/inns.json: road.names Freeish-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Dry Wagon Inn"
-msgstr "德赖瓦贡旅店"
+msgstr "干车旅馆"
 
 #, c-format
 msgid "%dst"
@@ -2749,7 +2749,7 @@ msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps s
 msgstr "路上每一圈让西诺伊的电池掉 %d%%。睡在哪里决定他醒来时有多满：床越好，越满。"
 
 msgid "Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."
-msgstr "每次制作花一个泰姆汉克的时间和体力。失败的话，用掉的材料就没了。"
+msgstr "每次制作花一个 timehunk 的时间和体力。失败的话，用掉的材料就没了。"
 
 msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
 msgstr "每个钓鱼小游戏，以及用它来搏斗的鱼。数字是它在搏斗中的段落：#1 是第一段。"
@@ -2769,7 +2769,7 @@ msgstr "搏斗更容易。"
 
 #. data/waters.json: S8.name
 msgid "Eastreach"
-msgstr "伊斯特里奇"
+msgstr "东水道"
 
 msgid "Easy"
 msgstr "简单"
@@ -2833,7 +2833,7 @@ msgstr "清空"
 
 #. data/inns.json: names.Tolerideme.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Empty Glass Hotel"
-msgstr "恩普蒂格拉斯酒店"
+msgstr "空杯酒店"
 
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
@@ -2979,7 +2979,7 @@ msgstr "秋"
 
 #. data/inns.json: names.Tastyleaf.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fallen Leaf Hostel"
-msgstr "福伦利夫旅舍"
+msgstr "落叶旅舍"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
@@ -2987,7 +2987,7 @@ msgstr "掉落的格林布雷德"
 
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
-msgstr "福林罗克酒馆"
+msgstr "落石酒馆"
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
@@ -3115,7 +3115,7 @@ msgstr "第一笔买卖"
 
 #. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
 msgid "First Steam Inn"
-msgstr "弗斯特斯蒂姆旅店"
+msgstr "初蒸旅馆"
 
 #. data/achievements.json: first_week.name
 msgid "First Week"
@@ -3139,7 +3139,7 @@ msgstr "鱼要交给鱼贩"
 
 #. data/inns.json: names.Sanbi.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fish Gut Hostel"
-msgstr "菲什加特旅舍"
+msgstr "鱼肠旅舍"
 
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
@@ -3214,7 +3214,7 @@ msgid "Fis’ar’slee’pin’too’"
 msgstr "鱼’也’在’睡’"
 
 msgid "Five days without sleep but one timehunk, with energy to fish: one more timehunk on a trip and he collapses."
-msgstr "五天没睡只差一个泰姆汉克，还有体力钓鱼：出门再钓一个泰姆汉克他就会倒下。"
+msgstr "五天没睡只差一个 timehunk，还有体力钓鱼：出门再钓一个 timehunk 他就会倒下。"
 
 msgid "Five days without sleep, and his body gave out where he stood."
 msgstr "五天没睡，他的身体就这样垮了。"
@@ -3225,7 +3225,7 @@ msgstr "五个标签页，渔夫能背的最多了。"
 
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
-msgstr "菲克斯特普赖斯旅舍"
+msgstr "定价旅舍"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -3243,25 +3243,25 @@ msgstr "雾"
 
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
-msgstr "福格德温多酒店"
+msgstr "雾窗酒店"
 
 #. data/waters.json: S7.name
 msgid "Fogwater"
-msgstr "福格沃特"
+msgstr "雾水"
 
 #. data/fish.json: lyngame.region
 #. data/fish.json: hash_lyngame.region
 msgid "Fogwater and Aldemeri Reach"
-msgstr "福格沃特和阿尔德梅里里奇"
+msgstr "雾水和阿尔德梅里水道"
 
 #. data/fish.json: selazara.region
 #. data/fish.json: hash_selazara.region
 msgid "Fogwater and the Whiteland Sea"
-msgstr "福格沃特和怀特兰海"
+msgstr "雾水和怀特兰海"
 
 #. data/fish.json: lyngame.lore
 msgid "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives."
-msgstr "福格沃特的水手从不在昨天没见过的岛上做饭。在林加梅背上生火，它就会潜下去。"
+msgstr "雾水的水手从不在昨天没见过的岛上做饭。在林加梅背上生火，它就会潜下去。"
 
 msgid "Follow the ball"
 msgstr "跟着球走"
@@ -3279,7 +3279,7 @@ msgstr "营养糊"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
-msgstr "富德谢尔旅店"
+msgstr "分食旅馆"
 
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
@@ -3290,7 +3290,7 @@ msgstr "森林绿漆"
 #. data/fish.json: hash_luchuka.region
 #. data/fish.json: hash_tarukapa.region
 msgid "Forkwaters and Freeish Bay"
-msgstr "福克沃特斯和弗里伊什湾"
+msgstr "分叉水和弗里伊什湾"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -3305,7 +3305,7 @@ msgid "Forway called in your debt. The interest has stopped, but until it's paid
 msgstr "福威已催收你的债务。利息已停止，但在还清之前，你卖出或上交的一切有 %d%% 归福威，这个大使馆也只收还款。"
 
 msgid "Forway called in your last loan. Your badge is clear, but Forway won't lend to you again."
-msgstr "福威催收过你上一笔贷款。你的徽章已清白，但福威不会再借钱给你了。"
+msgstr "福威催收过你上一笔贷款。你的身份牌已清白，但福威不会再借钱给你了。"
 
 msgid "Forway calls in the debt"
 msgstr "福威催收债务"
@@ -3321,11 +3321,11 @@ msgid "Forway embassy: closed on Forrday"
 msgstr "福威大使馆：福日闭馆"
 
 msgid "Forway guards found Sinoi. His badge is flagged, and the guilds have been told."
-msgstr "福威守卫找到了西诺伊。他的徽章被标记了，各公会也都收到了通知。"
+msgstr "福威守卫找到了西诺伊。他的身份牌被标记了，各公会也都收到了通知。"
 
 #. data/road_events.json: forway_patrol.text (an event on the road; kid friendly, plain words)
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
-msgstr "福威守卫拦下西诺伊，要看他的徽章。要花好长时间。"
+msgstr "福威守卫拦下西诺伊，要看他的身份牌。要花好长时间。"
 
 msgid "Forway loan"
 msgstr "福威贷款"
@@ -3381,7 +3381,7 @@ msgstr "福’威’…卫’兵’太’多’"
 
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fost Eye Inn"
-msgstr "福斯特艾旅店"
+msgstr "福斯特之眼旅馆"
 
 #. data/junk.json: junk_fost_lamp.name (junk or treasure from the World Lore)
 #. data/crafting.json: fost_lamp.name (a recipe: something Sinoi makes out of junk)
@@ -3447,7 +3447,7 @@ msgstr "弗里伊什湾"
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
-msgstr "弗里伊什湾、福克沃特斯和卢克沃姆湖"
+msgstr "弗里伊什湾、分叉水和温湖"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -3578,7 +3578,7 @@ msgstr "加尼拉米湾"
 #. data/fish.json: dugoshi.region
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
-msgstr "加尼拉米湾和米德沃特"
+msgstr "加尼拉米湾和中水"
 
 #. data/places.json: Cocona Island.water
 msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
@@ -3616,7 +3616,7 @@ msgstr "起来"
 
 #. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Geyser Side Hostel"
-msgstr "盖泽赛德旅舍"
+msgstr "间歇泉边旅舍"
 
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "你找到的礼物和宝物。点一个，把它加进这次出售。"
@@ -3687,11 +3687,11 @@ msgstr "玻璃浮漂"
 
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
-msgstr "格洛因哈伯旅店"
+msgstr "辉港旅馆"
 
 #. data/inns.json: names.Tastyleaf.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Tree Hotel"
-msgstr "格洛因特里酒店"
+msgstr "辉树酒店"
 
 msgid "Go fishing"
 msgstr "去钓鱼"
@@ -3754,7 +3754,7 @@ msgstr "好结局"
 
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
-msgstr "古德穆德旅店"
+msgstr "好心情旅馆"
 
 msgid "Goods"
 msgstr "货物"
@@ -3804,7 +3804,7 @@ msgstr "优秀"
 
 #. data/inns.json: names.Blood.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Great Hunter Hotel"
-msgstr "格雷特亨特酒店"
+msgstr "大猎人酒店"
 
 msgid "Great shaking!"
 msgstr "摇得好！"
@@ -3815,7 +3815,7 @@ msgstr "绿毯子"
 
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
-msgstr "格林瑟克尔酒店"
+msgstr "绿圈酒店"
 
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
@@ -3927,7 +3927,7 @@ msgstr "一半"
 
 #. data/inns.json: names.Freeish.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half Face Hotel"
-msgstr "哈夫费斯酒店"
+msgstr "半脸酒店"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
@@ -3939,7 +3939,7 @@ msgstr "半本日志"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
-msgstr "哈夫克鲁罗客屋"
+msgstr "半克鲁罗客屋"
 
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
@@ -3950,7 +3950,7 @@ msgstr "一半了"
 
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
-msgstr "哈夫韦旅店"
+msgstr "半途旅馆"
 
 msgid "Hand in"
 msgstr "上交"
@@ -4348,7 +4348,7 @@ msgstr "希富纳"
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
 msgid "Hifuna's lakes and the top of Lukewarm Lake"
-msgstr "希富纳的湖泊和卢克沃姆湖的北端"
+msgstr "希富纳的湖泊和温湖的北端"
 
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
@@ -4415,7 +4415,7 @@ msgstr "命中！"
 
 #. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Hive View Hotel"
-msgstr "海夫维尤酒店"
+msgstr "蜂巢景酒店"
 
 msgid "Hold"
 msgstr "按住"
@@ -4533,7 +4533,7 @@ msgstr "如果他守约，从%s起可在任何福威大使馆领取。"
 
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
-msgstr "要是卢克沃姆湖的菲希会吃人，那哈什的就会吃船。给胆大者的悬赏。"
+msgstr "要是温湖的菲希会吃人，那哈什的就会吃船。给胆大者的悬赏。"
 
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
@@ -4651,7 +4651,7 @@ msgstr "它不能出售。西诺伊把它放回大海。"
 
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
-msgstr "它从博伊林湖出来时就已经熟了。只是别空手去抓，不然被煮熟的就是你。"
+msgstr "它从沸湖出来时就已经熟了。只是别空手去抓，不然被煮熟的就是你。"
 
 msgid "It doesn't fit there"
 msgstr "放不下"
@@ -4972,7 +4972,7 @@ msgstr "发射鱼叉"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
-msgstr "莱齐莫宁酒店"
+msgstr "懒晨酒店"
 
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
@@ -5077,7 +5077,7 @@ msgstr "生活"
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
-msgstr "莱夫恩奥埃西斯度假村"
+msgstr "生命与绿洲度假村"
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -5109,7 +5109,7 @@ msgstr "更常见于：%s"
 
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
-msgstr "莱姆怀特酒店"
+msgstr "石灰白酒店"
 
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
@@ -5149,7 +5149,7 @@ msgstr "已锁定"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
-msgstr "朗布里奇歇脚处"
+msgstr "长桥客栈"
 
 #. data/achievements.json: long_haul.name
 msgid "Long Haul"
@@ -5157,7 +5157,7 @@ msgstr "长途跋涉"
 
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
-msgstr "朗金福桑酒店"
+msgstr "盼阳酒店"
 
 #. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
 msgid "Lonllow Breadcake"
@@ -5165,7 +5165,7 @@ msgstr "朗洛面包蛋糕"
 
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
-msgstr "隆洛布雷德凯克旅店"
+msgstr "朗洛面包糕旅馆"
 
 #. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
 msgid "Loose Fost Stone"
@@ -5237,7 +5237,7 @@ msgstr "温吞的收获"
 #. data/places.json: Flatland.water
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
-msgstr "卢克沃姆湖"
+msgstr "温湖"
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -5281,7 +5281,7 @@ msgid "Make every recipe."
 msgstr "把每种配方都做一遍。"
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
-msgstr "用钓上来的垃圾做点东西：绳子、墨水、鱼饵、戒指。每次制作花一个泰姆汉克的时间和体力，由一个小游戏决定做得怎样。"
+msgstr "用钓上来的垃圾做点东西：绳子、墨水、鱼饵、戒指。每次制作花一个 timehunk 的时间和体力，由一个小游戏决定做得怎样。"
 
 #, c-format
 msgid "Makes her happier: +%d."
@@ -5437,17 +5437,17 @@ msgstr "米德里奇河岸"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
-msgstr "米德沃特"
+msgstr "中水"
 
 #. data/fish.json: serrame.region
 #. data/fish.json: hash_serrame.region
 msgid "Midwater and Eastreach"
-msgstr "米德沃特和伊斯特里奇"
+msgstr "中水和东水道"
 
 #. data/fish.json: ormorea.region
 #. data/fish.json: hash_ormorea.region
 msgid "Midwater and Otherside Strait"
-msgstr "米德沃特和阿泽赛德海峡"
+msgstr "中水和彼岸海峡"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: Might buy a round… might not. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Migh’buy’a’roun’…migh’no’"
@@ -5579,7 +5579,7 @@ msgstr "把这个市场收的每条鱼都放进箱子。"
 
 #. data/inns.json: names.Wingarest.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Mud Hole Hostel"
-msgstr "马德霍尔旅舍"
+msgstr "泥坑旅舍"
 
 msgid "Music"
 msgstr "音乐"
@@ -5648,7 +5648,7 @@ msgstr "网捞"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
-msgstr "内弗罗布德酒店"
+msgstr "从未被抢酒店"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
@@ -5662,19 +5662,19 @@ msgstr "新样式，用球支付。不占背包空间，随时可以换回来。
 
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
-msgstr "纽内姆旅店"
+msgstr "新名旅馆"
 
 msgid "New version ready: tap to update"
 msgstr "新版本已就绪：点击更新"
 
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
-msgstr "纽兰克罗辛"
+msgstr "纽兰航道"
 
 #. data/fish.json: tobilula.region
 #. data/fish.json: hash_tobilula.region
 msgid "Newland Crossing, Aldemeri Reach and Eastreach"
-msgstr "纽兰克罗辛、阿尔德梅里里奇和伊斯特里奇"
+msgstr "纽兰航道、阿尔德梅里水道和东水道"
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: New spot, new luck. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "New’spot’, new’luck’"
@@ -5729,7 +5729,7 @@ msgstr "这里还没有美术"
 
 #. data/inns.json: names.Ganyrami.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "No Badge Hostel"
-msgstr "诺巴奇旅舍"
+msgstr "无身份牌旅舍"
 
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
@@ -5746,7 +5746,7 @@ msgstr "这个模式还没有演示"
 
 #. data/inns.json: names.Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "No Door Lodge"
-msgstr "诺多尔小屋"
+msgstr "无门小屋"
 
 msgid "No energy left."
 msgstr "没有体力了。"
@@ -5860,7 +5860,7 @@ msgstr "普通"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
-msgstr "诺斯莱特旅店"
+msgstr "北光旅馆"
 
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
@@ -6137,7 +6137,7 @@ msgstr "路上：%s"
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
-msgstr "昂泰姆旅店"
+msgstr "准时旅馆"
 
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
@@ -6153,7 +6153,7 @@ msgstr "一条闻到血，整群都知道。在克鲁罗沼泽，别把脚垂进
 
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
-msgstr "万韦营地"
+msgstr "单程营地"
 
 msgid "One-hand play"
 msgstr "单手游戏"
@@ -6232,16 +6232,16 @@ msgstr "反方向！"
 
 #. data/waters.json: S6.name
 msgid "Otherside Strait"
-msgstr "阿泽赛德海峡"
+msgstr "彼岸海峡"
 
 #. data/fish.json: medgarupa.region
 #. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
-msgstr "阿泽赛德海峡和阿尔德梅里里奇"
+msgstr "彼岸海峡和阿尔德梅里水道"
 
 #. data/places.json: Sandwich.water
 msgid "Otherside Strait, off the island"
-msgstr "奥瑟赛德海峡，在岛外"
+msgstr "彼岸海峡，在岛外"
 
 msgid "Ouch!"
 msgstr "哎哟！"
@@ -6363,7 +6363,7 @@ msgstr "打补丁的帐篷"
 
 #. data/inns.json: names.Sundeath.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Pathway Hostel"
-msgstr "帕斯韦旅舍"
+msgstr "小径旅舍"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Paulin"
@@ -6776,7 +6776,7 @@ msgstr "红毯子"
 
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
-msgstr "雷德科纳酒店"
+msgstr "红角酒店"
 
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
@@ -7068,7 +7068,7 @@ msgstr "+%s"
 
 #, c-format
 msgid "%s   Catches: %d"
-msgstr "%s   渔获：%d"
+msgstr "%s 渔获：%d"
 
 #, c-format
 msgid "%s %s, %d %s"
@@ -7274,7 +7274,7 @@ msgstr "嘴’里’有’盐’"
 
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
-msgstr "塞姆奥尔旅店"
+msgstr "同一时辰旅馆"
 
 #. data/fish.json: samiena.name
 msgid "Samiena"
@@ -7296,7 +7296,7 @@ msgstr "桑比湾"
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
-msgstr "桑比湾和米德沃特"
+msgstr "桑比湾和中水"
 
 #. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
 msgid "Sanbi Beer"
@@ -7355,7 +7355,7 @@ msgstr "桑比沼泽"
 
 #. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sandal Rack Hostel"
-msgstr "桑德尔拉克旅舍"
+msgstr "凉鞋架旅舍"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
@@ -7629,7 +7629,7 @@ msgstr "分享"
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
-msgstr "谢尔德三角洲、福克沃特斯和德尔塔茅斯"
+msgstr "共享三角洲、分叉水和三角洲口"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -7677,7 +7677,7 @@ msgstr "岸边"
 
 #. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Shore Cast Inn"
-msgstr "肖尔卡斯特旅店"
+msgstr "岸钓旅馆"
 
 msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "珀尔不够？福威大使馆可以借你剩下的。"
@@ -7843,7 +7843,7 @@ msgstr "西诺伊今晚会睡在商人的篝火旁。"
 
 #, c-format
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
-msgstr "西诺伊的电池边钓边掉：满电能撑 %d 个泰姆汉克。电量用完，这趟就结束了。睡一觉就能充满。"
+msgstr "西诺伊的电池边钓边掉：满电能撑 %d 个 timehunk。电量用完，这趟就结束了。睡一觉就能充满。"
 
 msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
 msgstr "西诺伊在桑比的家：伊塔内玛、你带给她的玩具，还有他的床，免费，结束一天并恢复体力。"
@@ -8118,7 +8118,7 @@ msgstr "用过的纳里石"
 
 #. data/inns.json: names.Old Fuhrair.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Spent Sapphire Hotel"
-msgstr "斯彭特萨菲尔酒店"
+msgstr "花光的萨菲尔酒店"
 
 msgid "Spin anticlockwise"
 msgstr "逆时针转"
@@ -8244,7 +8244,7 @@ msgstr "开过去！"
 
 #. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sticky Floor Hostel"
-msgstr "斯蒂基弗洛尔旅舍"
+msgstr "黏地板旅舍"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "还在后面。鱼感越强，西诺伊能感觉到越远的天气。"
@@ -8298,16 +8298,16 @@ msgstr "暴风骑手"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
-msgstr "斯托姆普鲁夫酒店"
+msgstr "防风暴酒店"
 
 #. data/waters.json: S11.name
 msgid "Stormwater"
-msgstr "斯托姆沃特"
+msgstr "风暴水"
 
 #. data/fish.json: ambiru.region
 #. data/fish.json: hash_ambiru.region
 msgid "Stormwater and Otherside Strait"
-msgstr "斯托姆沃特和阿泽赛德海峡"
+msgstr "风暴水和彼岸海峡"
 
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
@@ -8394,7 +8394,7 @@ msgstr "支持我们"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
-msgstr "斯旺普珀尔小屋"
+msgstr "沼珠小屋"
 
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
@@ -8686,22 +8686,22 @@ msgstr "腹部的荧光膏，用于夜灯和纳里凝胶。"
 
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
-msgstr "福威海岸、谢尔德三角洲与特赖安格尔岛之间的大海湾。"
+msgstr "福威海岸、共享三角洲与特赖安格尔岛之间的大海湾。"
 
 #. data/fish.json: fihi.lore
 msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
-msgstr "卢克沃姆湖里的大家伙学会了吃人。弗里伊什用拉库贾酱烤小的。"
+msgstr "温湖里的大家伙学会了吃人。弗里伊什用拉库贾酱烤小的。"
 
 msgid "The biggest backpack there is."
 msgstr "这是最大的背包了。"
 
 #. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Biggest Catch"
-msgstr "比格斯特卡奇"
+msgstr "最大的渔获"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
-msgstr "布莱克巴斯塔布"
+msgstr "黑浴缸"
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
@@ -8751,7 +8751,7 @@ msgstr "掉落的格林布雷德果实的果芯。和骨头、铁、纳里粉一
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
-msgstr "科克斯克鲁与沙弗尔"
+msgstr "开瓶器与铲子"
 
 msgid "The CPU plays your other finger"
 msgstr "CPU 替你按另一根手指"
@@ -8817,7 +8817,7 @@ msgstr "浮漂一动不动。船底的水变暗了。"
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
-msgstr "弗洛廷埃瓜酒店"
+msgstr "漂浮埃瓜酒店"
 
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
@@ -8886,7 +8886,7 @@ msgid "The kingdom's tailors dress up the game: new looks bought with balls, for
 msgstr "王国的裁缝为游戏换装：用球买新样式，给按钮和小游戏。它们不占背包空间，随时可以换回来。每个王国卖的都不一样。"
 
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
-msgstr "最后一枚珀尔还清了。他的徽章清白了，各大使馆又为他服务，但福威不会再借钱给他了。"
+msgstr "最后一枚珀尔还清了。他的身份牌清白了，各大使馆又为他服务，但福威不会再借钱给他了。"
 
 msgid "The last presses"
 msgstr "最近的按键"
@@ -8938,7 +8938,7 @@ msgstr "商人的提议"
 
 #. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Mountain Greeting"
-msgstr "芒滕格里廷"
+msgstr "山之问候"
 
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "下一颗心才刚开始。在这里卖鱼来填满它。"
@@ -9015,11 +9015,11 @@ msgstr "原声音乐"
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
-msgstr "斯坦普特福姆旅店"
+msgstr "盖章表格旅馆"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
-msgstr "桑肯埃瓜酒店"
+msgstr "沉没埃瓜酒店"
 
 msgid "The taking at night, then game over"
 msgstr "夜里被带走，然后游戏结束"
@@ -9028,7 +9028,7 @@ msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "塔鲁卡帕护符撑住了：西诺伊过关了！"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "泰姆基珀以半个泰姆汉克报时。你钓鱼和等鱼咬钩时它就会走：从蒙纳洛起是夜晚，有更难钓的鱼，比如哈什鱼，卖得更贵。点手表了解更多。"
+msgstr "时计以半个 timehunk 报时。你钓鱼和等鱼咬钩时它就会走：从蒙纳洛起是夜晚，有更难钓的鱼，比如哈什鱼，卖得更贵。点手表了解更多。"
 
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "城里的市场：卖鱼，买装备、营地、斯廷和埃瓜，找裁缝或吃饭。! 表示收购哈什鱼。"
@@ -9046,7 +9046,7 @@ msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands 
 msgstr "真王的礼物。从此有他的祝福：西诺伊钓到的每条桑比都高一档品质。"
 
 msgid "The True Sanbi King"
-msgstr "真·桑比王"
+msgstr "《真·桑比王》"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -9138,7 +9138,7 @@ msgstr "画在烧焦羊皮纸上的世界地图，边缘已烧焦。"
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
-msgstr "夜里卢克沃姆湖最可怕的东西。它的电击来得更快，而且永不疲倦。"
+msgstr "夜里温湖最可怕的东西。它的电击来得更快，而且永不疲倦。"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "这里没有市场。克鲁罗会用鱼换别的鱼或宝物，每天几笔交易。"
@@ -9169,7 +9169,7 @@ msgstr "给工作台带的东西，比如腌鱼和鱼子用的桑比盐。"
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
-msgstr "瑟德科纳旅舍"
+msgstr "第三角旅舍"
 
 msgid "This"
 msgstr "这个"
@@ -9236,7 +9236,7 @@ msgid "Tied!"
 msgstr "系好了！"
 
 msgid "Time Keeper"
-msgstr "泰姆基珀"
+msgstr "时计"
 
 msgid "Time to fish."
 msgstr "该去钓鱼了。"
@@ -9250,7 +9250,7 @@ msgstr "标题"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
-msgstr "图贝德旅店"
+msgstr "上床旅馆"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
@@ -9569,7 +9569,7 @@ msgstr "两段橡胶藤手工编成一根更结实的绳子，用来系船、织
 
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
-msgstr "图珀尔旅舍"
+msgstr "双珠旅舍"
 
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
@@ -9581,7 +9581,7 @@ msgstr "两根藤编成绳子。比藤值钱。"
 
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
-msgstr "图汉德德博尔旅店"
+msgstr "双耳碗旅馆"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ugh’—slip’d’"
@@ -9728,7 +9728,7 @@ msgstr "想要添加一种语言？"
 
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"
-msgstr "沃姆阿什旅舍"
+msgstr "暖灰旅舍"
 
 msgid "Warnings"
 msgstr "警示"
@@ -9852,7 +9852,7 @@ msgid "What the game hears"
 msgstr "游戏收到的"
 
 msgid "What they took covered it. His badge is clear, but Forway won't lend to him again."
-msgstr "拿走的东西已抵清债务。他的徽章清白了，但福威不会再借钱给他了。"
+msgstr "拿走的东西已抵清债务。他的身份牌清白了，但福威不会再借钱给他了。"
 
 msgid "What to do next?"
 msgstr "接下来做什么？"
@@ -9885,7 +9885,7 @@ msgstr "西诺伊今晚睡在哪里？"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
-msgstr "谢尔德三角洲与米德沃特交汇处，温加比克外海。"
+msgstr "共享三角洲与中水交汇处，温加比克外海。"
 
 #, c-format
 msgid "Where: %s"
@@ -9947,11 +9947,11 @@ msgstr "怀特兰海"
 #. data/fish.json: bozumola.region
 #. data/fish.json: hash_bozumola.region
 msgid "Whiteland Sea and Stormwater"
-msgstr "怀特兰海和斯托姆沃特"
+msgstr "怀特兰海和风暴水"
 
 #. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "WhiteLeaf Hotel/Tavern"
-msgstr "怀特利夫酒店/酒馆"
+msgstr "白叶酒店/酒馆"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
@@ -10102,7 +10102,7 @@ msgstr "颜色不对！"
 
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
-msgstr "朗菲特旅舍"
+msgstr "错脚旅舍"
 
 msgid "Wrong wood!"
 msgstr "木头不对！"
@@ -10189,7 +10189,7 @@ msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr "背包是空的。去钓点鱼，带点东西给它。"
 
 msgid "Your badge is flagged."
-msgstr "你的徽章被标记了。"
+msgstr "你的身份牌被标记了。"
 
 msgid "Your first fish!"
 msgstr "你的第一条鱼！"

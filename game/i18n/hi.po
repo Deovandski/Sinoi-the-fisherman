@@ -216,7 +216,7 @@ msgstr "झालरदार गलफड़ों वाली गुलाब
 
 #, c-format
 msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
-msgstr "पूरी भरी बैटरी %d टाइमहंक मछली पकड़ने तक चलती है (हर अंक पर +%d)।"
+msgstr "पूरी भरी बैटरी %d timehunk मछली पकड़ने तक चलती है (हर अंक पर +%d)।"
 
 #. data/road_events.json: giant_sanbi.title (an event on the road; kid friendly, plain words)
 msgid "A giant Sanbi"
@@ -611,7 +611,7 @@ msgid "A shark loan is long overdue and the danger is high: each night the shark
 msgstr "एक सूदख़ोर का क़र्ज़ बहुत पहले बकाया हो चुका है और ख़तरा ज़्यादा है: हर रात सूदख़ोर इटानेमा को धमका सकते हैं।"
 
 msgid "A shiny one from Fost Run: the same fish, but some markets pay more for its looks, and Cruros like it less."
-msgstr "फ़ोस्ट रन की चमकीली मछली: वही मछली, पर कुछ बाज़ार उसके रूप के लिए ज़्यादा देते हैं, और क्रूरो उसे कम पसंद करते हैं।"
+msgstr "फ़ॉस्ट धारा की चमकीली मछली: वही मछली, पर कुछ बाज़ार उसके रूप के लिए ज़्यादा देते हैं, और क्रूरो उसे कम पसंद करते हैं।"
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "चमकीली मछली! कुछ बाज़ार उसके रूप के लिए ज़्यादा देते हैं।"
@@ -697,7 +697,7 @@ msgid "A three-tailed weather fish. Ride the storm swell with it."
 msgstr "तीन पूँछ वाली मौसम मछली। इसके साथ तूफ़ानी लहर पर सवारी करो।"
 
 msgid "A timehunk before Sinoi collapses"
-msgstr "सिनोई के गिरने से एक टाइमहंक पहले"
+msgstr "सिनोई के गिरने से एक timehunk पहले"
 
 #. data/fish.json: galokamp.description
 msgid "A tiny reef fish with a big temper. It darts from coral to coral: slide it to the hook."
@@ -773,7 +773,7 @@ msgstr "एक विंगा चार निशानों वाला क�
 
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
-msgstr "तार का लीडर और सालाउओ की खाल के दस्ताने: एंडलेसबॉइल की बॉयलिंग झील में मछली पकड़ने के लिए यही चाहिए। सिर्फ़ एंडलेसफ़ॉग में बिकता है।"
+msgstr "तार का लीडर और सालाउओ की खाल के दस्ताने: एंडलेसबॉइल की उबलती झील में मछली पकड़ने के लिए यही चाहिए। सिर्फ़ एंडलेसफ़ॉग में बिकता है।"
 
 #. data/itanema.json: gifts.carved_hotasol.about
 msgid "A wooden Hotasol from Freeish Bay."
@@ -801,7 +801,7 @@ msgstr "टॉलरिडीम सागर की एक लकड़ी क�
 
 #. data/itanema.json: gifts.carved_zanfuku.about
 msgid "A wooden Zanfuku from the Blood Lakes."
-msgstr "ब्लड झीलों की एक लकड़ी की ज़ानफ़ुकु।"
+msgstr "ख़ूनी झीलों की एक लकड़ी की ज़ानफ़ुकु।"
 
 #. data/road_events.json: wozen_pack.title (an event on the road; kid friendly, plain words)
 msgid "A Wozen pack"
@@ -828,7 +828,7 @@ msgstr "अगले दिल का लगभग आधा रास्ता�
 
 #. data/inns.json: names.Waterfall.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Above the Clouds Hotel"
-msgstr "अबव द क्लाउड्स होटल"
+msgstr "बादलों के ऊपर होटल"
 
 msgid "Accessibility"
 msgstr "सुगम्यता"
@@ -889,7 +889,7 @@ msgstr "अल्डेमेरी के डाकू"
 
 #. data/waters.json: S2.name
 msgid "Aldemeri Reach"
-msgstr "अल्डेमेरी रीच"
+msgstr "अल्डेमेरी पाट"
 
 msgid "All fish"
 msgstr "सारी मछलियाँ"
@@ -899,7 +899,7 @@ msgstr "सारे दिल"
 
 #. data/inns.json: names.Old Fuhrair.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "All In Inn"
-msgstr "ऑल इन इन"
+msgstr "सब दाँव पर सराय"
 
 msgid "Almost"
 msgstr "लगभग"
@@ -1028,7 +1028,7 @@ msgstr "%s में"
 
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
-msgstr "साँझ को फ़्रीइश बे के उथले पानी में छोटी पीली चिंगारियाँ जलती हैं: होटासोल साथी ढूँढ रही हैं। हर शिकारी रोशनी के पीछे आता है।"
+msgstr "साँझ को फ़्रीइश खाड़ी के उथले पानी में छोटी पीली चिंगारियाँ जलती हैं: होटासोल साथी ढूँढ रही हैं। हर शिकारी रोशनी के पीछे आता है।"
 
 msgid "At Freeish, three days before the festival starts there."
 msgstr "फ़्रीइश में, वहाँ मेला शुरू होने से तीन दिन पहले।"
@@ -1123,16 +1123,16 @@ msgstr "वाप’स’सन’बी’"
 
 #. data/waters.json: S9.name
 msgid "Badwater"
-msgstr "बैडवॉटर"
+msgstr "बुरा पानी"
 
 #. data/fish.json: samiena.region
 #. data/fish.json: hash_samiena.region
 msgid "Badwater and Eastreach"
-msgstr "बैडवॉटर और ईस्टरीच"
+msgstr "बुरा पानी और पूर्वी पाट"
 
 #. data/fish.json: samiena.lore
 msgid "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull."
-msgstr "बैडवॉटर वह जगह है जहाँ हैश जीव मरते हैं। सामिएना उन्हें खाती है और बीमार नहीं पड़ती। रात को वह पतवार के नीचे खिलखिलाती है।"
+msgstr "बुरा पानी वह जगह है जहाँ हैश जीव मरते हैं। सामिएना उन्हें खाती है और बीमार नहीं पड़ती। रात को वह पतवार के नीचे खिलखिलाती है।"
 
 #, c-format
 msgid "Bag %d/%d"
@@ -1195,7 +1195,7 @@ msgstr "नीली टोपियों वाले डाकू \"दान
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
-msgstr "बान्हिया ट्रैवलर्स इन"
+msgstr "बन्हिया मुसाफ़िर सराय"
 
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
@@ -1312,11 +1312,11 @@ msgstr "काला मीड"
 
 #. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
-msgstr "ब्लैक मीड इन"
+msgstr "काली मधु-मदिरा सराय"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Blocked Road Inn"
-msgstr "ब्लॉक्ड रोड इन"
+msgstr "बंद सड़क सराय"
 
 #. data/places.json: Blood.name
 msgid "Blood"
@@ -1329,12 +1329,12 @@ msgstr "ब्लड झील"
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
-msgstr "ब्लड लेक्स और स्वीटलेक"
+msgstr "ख़ूनी झीलें और स्वीटलेक"
 
 #. data/fish.json: nykuma.region
 #. data/fish.json: hash_nykuma.region
 msgid "Blood Lakes and the Tolerideme Sea"
-msgstr "ब्लड लेक्स और टॉलरिडीम सी"
+msgstr "ख़ूनी झीलें और टॉलरिडीम सागर"
 
 #. data/itanema.json: gifts.doll_blood.name
 msgid "Blood rag doll"
@@ -1371,7 +1371,7 @@ msgstr "उबालकर चार राज्यों का सबसे �
 #. data/fish.json: hash_salauo.region
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
-msgstr "बॉयलिंग झील"
+msgstr "उबलती झील"
 
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
@@ -1379,11 +1379,11 @@ msgstr "उबलता रामेन"
 
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
-msgstr "बॉइलिंग रामेन इन"
+msgstr "उबलता रामेन सराय"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
-msgstr "बोन मील इन"
+msgstr "हड्डी-चूरा सराय"
 
 #. data/junk.json: junk_bone_wood.name (junk or treasure from the World Lore)
 #. data/crafting.json: bone_wood.name (a recipe: something Sinoi makes out of junk)
@@ -1423,7 +1423,7 @@ msgstr "दोनों खाने!"
 
 #. data/inns.json: names.Gandew.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Both Tusks Hotel"
-msgstr "बोथ टस्क्स होटल"
+msgstr "दोनों दाँत होटल"
 
 #. data/fish.json: botoruka.name
 msgid "Botoruka"
@@ -1500,15 +1500,15 @@ msgstr "एक लेकर आएँ"
 
 #. data/inns.json: names.Sanbi.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Beak Hotel"
-msgstr "ब्रोकन बीक होटल"
+msgstr "टूटी चोंच होटल"
 
 #. data/inns.json: names.Forway.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Broken Knuckle"
-msgstr "ब्रोकन नकल"
+msgstr "टूटी गाँठ"
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
-msgstr "आपके लिए लाए हैं Deovandski, #HusbandOutWorld सीरीज़ के लेखक और Wizard Deo Solutions के CEO/संस्थापक। मज़े करें! अगर आप मेरा साथ देना चाहते हैं, तो Amazon पर ई-बुक्स ख़रीदें, या World Lore का इस्तेमाल करके एक West March D&D कैंपेन चलाएँ।"
+msgstr "आपके लिए लाए हैं Deovandski, #HusbandOutWorld सीरीज़ के लेखक और Wizard Deo Solutions के CEO/संस्थापक। मज़े करें! अगर आप मेरा साथ देना चाहते हैं, तो Amazon पर ई-बुक्स ख़रीदें, या संसार का इस्तेमाल करके एक West March D&D कैंपेन चलाएँ।"
 
 #. data/credits.json: support_screen.maker
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
@@ -1529,7 +1529,7 @@ msgstr "बर्थ"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
-msgstr "बर्न्ट बार्न टू इन"
+msgstr "जला खलिहान भी सराय"
 
 #. data/achievements.json: every_craft_game.name
 msgid "Busy Hands"
@@ -1679,7 +1679,7 @@ msgstr "फेंकने की दूरी"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
-msgstr "कैसल मूड हॉस्टल"
+msgstr "क़िले का मिज़ाज हॉस्टल"
 
 #. data/achievements.json: trophy_wall.about
 msgid "Catch 10 Hash fish."
@@ -1754,7 +1754,7 @@ msgstr "एक सनबी पकड़ें।"
 
 #. data/achievements.json: shiny_scales.about
 msgid "Catch a shiny fish in Fost Run."
-msgstr "फ़ोस्ट रन में एक चमकीली मछली पकड़ें।"
+msgstr "फ़ॉस्ट धारा में एक चमकीली मछली पकड़ें।"
 
 #. data/achievements.json: every_fin.about
 msgid "Catch every kind of fish."
@@ -1910,7 +1910,7 @@ msgstr "गेम को वैसे ही बंद करता है ज�
 
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cloud Maker Camp"
-msgstr "क्लाउड मेकर कैंप"
+msgstr "बादल बनाने वालों का कैंप"
 
 #. data/weather.json: weather cloudy
 msgid "Cloudy"
@@ -1931,7 +1931,7 @@ msgstr "कोकोना"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
-msgstr "कोकोना इन"
+msgstr "कोकोना सराय"
 
 #. data/places.json: Cocona Island.name
 msgid "Cocona Island"
@@ -2070,7 +2070,7 @@ msgid "Craft"
 msgstr "बनाओ"
 
 msgid "Craft before he sleeps, by the fire: each craft takes a timehunk of his time and energy. Then pick where he sleeps."
-msgstr "सोने से पहले आग के पास बनाओ: हर बार बनाने में उसके समय और ऊर्जा का एक टाइमहंक लगता है। फिर चुनो वह कहाँ सोए।"
+msgstr "सोने से पहले आग के पास बनाओ: हर बार बनाने में उसके समय और ऊर्जा का एक timehunk लगता है। फिर चुनो वह कहाँ सोए।"
 
 msgid "Craft by the fire"
 msgstr "अलाव के पास बनाएँ"
@@ -2130,17 +2130,17 @@ msgstr "क्रूरो दलदल"
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
-msgstr "क्रूरो स्वैम्प्स और फ़ोर्कवॉटर्स"
+msgstr "क्रूरो दलदल और दोमुँही धाराएँ"
 
 #. data/fish.json: topiela.region
 #. data/fish.json: hash_topiela.region
 msgid "Cruro Swamps and the banks of Lukewarm Lake"
-msgstr "क्रूरो स्वैम्प्स और ल्यूकवॉर्म झील के किनारे"
+msgstr "क्रूरो दलदल और गुनगुनी झील के किनारे"
 
 #. data/fish.json: piratu.region
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
-msgstr "क्रूरो स्वैम्प्स और शेयर्ड डेल्टा"
+msgstr "क्रूरो दलदल और साझा डेल्टा"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "क्रूरो बोल नहीं सकते, पर यह लिखता है। आज के सौदे, इसकी कॉपी से:"
@@ -2380,8 +2380,8 @@ msgstr[1] "%d हिस्से"
 #, c-format
 msgid "%d shiny one caught in Fost Run."
 msgid_plural "%d shiny ones caught in Fost Run."
-msgstr[0] "फ़ोस्ट रन में %d चमकीली मछली पकड़ी।"
-msgstr[1] "फ़ोस्ट रन में %d चमकीली मछलियाँ पकड़ीं।"
+msgstr[0] "फ़ॉस्ट धारा में %d चमकीली मछली पकड़ी।"
+msgstr[1] "फ़ॉस्ट धारा में %d चमकीली मछलियाँ पकड़ीं।"
 
 #, c-format
 msgid "%d skill point to spend"
@@ -2433,7 +2433,7 @@ msgstr "%d/%d खाने, लगभग"
 
 #. data/inns.json: names.Endlessfog.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Damp Blanket Hostel"
-msgstr "डैम्प ब्लैंकेट हॉस्टल"
+msgstr "गीला कंबल हॉस्टल"
 
 msgid "Danger sense"
 msgstr "ख़तरे की भनक"
@@ -2535,12 +2535,12 @@ msgstr "डेल्टाक्रॉस में मछलियों की
 
 #. data/waters.json: S4.name
 msgid "Deltamouth"
-msgstr "डेल्टामाउथ"
+msgstr "डेल्टा-मुहाना"
 
 #. data/fish.json: galokamp.region
 #. data/fish.json: hash_galokamp.region
 msgid "Deltamouth and Sanbi Bay"
-msgstr "डेल्टामाउथ और सनबी खाड़ी"
+msgstr "डेल्टा-मुहाना और सनबी खाड़ी"
 
 msgid "Demo"
 msgstr "डेमो"
@@ -2680,7 +2680,7 @@ msgstr "%d"
 
 #. data/inns.json: names.Sundeath.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Drenched in Perfume Hotel"
-msgstr "ड्रेंच्ड इन परफ़्यूम होटल"
+msgstr "इत्र में सराबोर होटल"
 
 #. data/junk.json: junk_zanfuku_eyes.lore (a line about it)
 msgid "Dried and ground for night-sight nari gels."
@@ -2745,7 +2745,7 @@ msgstr "ढोल की थाप! जल्दी टैप करें!"
 
 #. data/inns.json: road.names Freeish-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Dry Wagon Inn"
-msgstr "ड्राई वैगन इन"
+msgstr "सूखी गाड़ी सराय"
 
 #, c-format
 msgid "%dst"
@@ -2783,7 +2783,7 @@ msgid "Each circle of the road drains %d%% of Sinoi's battery. Where he sleeps s
 msgstr "सड़क का हर घेरा सिनोई की बैटरी का %d%% लेता है। वह कहाँ सोता है, इससे तय होता है कि जागने पर कितना भरा होगा: बिस्तर जितना अच्छा, उतना ज़्यादा।"
 
 msgid "Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."
-msgstr "हर बार बनाने में उसके समय और ऊर्जा का एक टाइमहंक लगता है। नाकाम होने पर जो लगा था वह चला जाता है।"
+msgstr "हर बार बनाने में उसके समय और ऊर्जा का एक timehunk लगता है। नाकाम होने पर जो लगा था वह चला जाता है।"
 
 msgid "Each fish game and the fish that fight with it. The number is the section of the fight it plays: #1 is the first."
 msgstr "हर मछली वाला खेल और वे मछलियाँ जो उससे लड़ती हैं। संख्या लड़ाई का वह हिस्सा है जो वह खेलता है: #1 पहला है।"
@@ -2803,7 +2803,7 @@ msgstr "आसान लड़ाइयाँ।"
 
 #. data/waters.json: S8.name
 msgid "Eastreach"
-msgstr "ईस्टरीच"
+msgstr "पूर्वी पाट"
 
 msgid "Easy"
 msgstr "आसान"
@@ -2867,7 +2867,7 @@ msgstr "खाली करें"
 
 #. data/inns.json: names.Tolerideme.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Empty Glass Hotel"
-msgstr "एम्प्टी ग्लास होटल"
+msgstr "ख़ाली गिलास होटल"
 
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
@@ -2938,7 +2938,7 @@ msgid "Every heart is filled with these merchants."
 msgstr "इन व्यापारियों के साथ सारे दिल भर चुके हैं।"
 
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
-msgstr "सिनोई ने जो भी मछली पकड़ी है, हर किस्म: कितनी, सबसे बड़ी, सबसे बढ़िया, और वर्ल्ड लोर से हर एक के बारे में एक पंक्ति।"
+msgstr "सिनोई ने जो भी मछली पकड़ी है, हर किस्म: कितनी, सबसे बड़ी, सबसे बढ़िया, और संसार से हर एक के बारे में एक पंक्ति।"
 
 #, c-format
 msgid "Every pearl of fish Sinoi sells here makes friends with %s's merchants, and every 100 pearls fill a heart, up to 10. Hearts never go away. The more hearts, the likelier the merchants offer him a free ride in town: %d%% a day here now."
@@ -3014,7 +3014,7 @@ msgstr "पतझड़"
 
 #. data/inns.json: names.Tastyleaf.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fallen Leaf Hostel"
-msgstr "फ़ॉलन लीफ़ हॉस्टल"
+msgstr "गिरा पत्ता हॉस्टल"
 
 #. data/road_events.json: falling_greenbread.title (an event on the road; kid friendly, plain words)
 msgid "Falling Greenbread"
@@ -3022,7 +3022,7 @@ msgstr "गिरता ग्रीनब्रेड"
 
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
-msgstr "फ़ॉलिंग रॉक टैवर्न"
+msgstr "गिरती चट्टान सराय"
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
@@ -3150,7 +3150,7 @@ msgstr "पहली बिक्री"
 
 #. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
 msgid "First Steam Inn"
-msgstr "फ़र्स्ट स्टीम इन"
+msgstr "पहली भाप सराय"
 
 #. data/achievements.json: first_week.name
 msgid "First Week"
@@ -3174,7 +3174,7 @@ msgstr "मछलियाँ मछली ख़रीदार के पा�
 
 #. data/inns.json: names.Sanbi.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fish Gut Hostel"
-msgstr "फ़िश गट हॉस्टल"
+msgstr "मछली-अँतड़ी हॉस्टल"
 
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
@@ -3249,7 +3249,7 @@ msgid "Fis’ar’slee’pin’too’"
 msgstr "मछ’लि’याँ’भी’सो’रहीं’"
 
 msgid "Five days without sleep but one timehunk, with energy to fish: one more timehunk on a trip and he collapses."
-msgstr "एक टाइमहंक कम पाँच दिन बिना नींद, मछली पकड़ने की ऊर्जा बाकी: सफ़र पर एक और टाइमहंक और वह गिर जाएगा।"
+msgstr "एक timehunk कम पाँच दिन बिना नींद, मछली पकड़ने की ऊर्जा बाकी: सफ़र पर एक और timehunk और वह गिर जाएगा।"
 
 msgid "Five days without sleep, and his body gave out where he stood."
 msgstr "पाँच दिन बिना नींद, और उसका शरीर वहीं जवाब दे गया।"
@@ -3260,7 +3260,7 @@ msgstr "पाँच टैब, एक मछुआरा जितना उठ
 
 #. data/inns.json: names.Tolerideme.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fixed Price Hostel"
-msgstr "फ़िक्स्ड प्राइस हॉस्टल"
+msgstr "तय दाम हॉस्टल"
 
 #. data/places.json: Flatland.name
 msgid "Flatland"
@@ -3278,25 +3278,25 @@ msgstr "कोहरा"
 
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
-msgstr "फ़ॉग्ड विंडो होटल"
+msgstr "धुँधली खिड़की होटल"
 
 #. data/waters.json: S7.name
 msgid "Fogwater"
-msgstr "फ़ॉगवॉटर"
+msgstr "धुंध-जल"
 
 #. data/fish.json: lyngame.region
 #. data/fish.json: hash_lyngame.region
 msgid "Fogwater and Aldemeri Reach"
-msgstr "फ़ॉगवॉटर और अल्डेमेरी रीच"
+msgstr "धुंध-जल और अल्डेमेरी पाट"
 
 #. data/fish.json: selazara.region
 #. data/fish.json: hash_selazara.region
 msgid "Fogwater and the Whiteland Sea"
-msgstr "फ़ॉगवॉटर और व्हाइटलैंड सागर"
+msgstr "धुंध-जल और व्हाइटलैंड सागर"
 
 #. data/fish.json: lyngame.lore
 msgid "Fogwater sailors never cook on an island they didn't see yesterday. Light a fire on a Lyngame and it dives."
-msgstr "फ़ॉगवॉटर के नाविक ऐसे द्वीप पर खाना नहीं पकाते जो कल नहीं देखा। लिंगामे पर आग जलाओ और वह डूब जाता है।"
+msgstr "धुंध-जल के नाविक ऐसे द्वीप पर खाना नहीं पकाते जो कल नहीं देखा। लिंगामे पर आग जलाओ और वह डूब जाता है।"
 
 msgid "Follow the ball"
 msgstr "गेंद के पीछे चलें"
@@ -3314,7 +3314,7 @@ msgstr "फ़ूड पेस्ट"
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
-msgstr "फ़ूडशेयर इन"
+msgstr "खाना-बाँट सराय"
 
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
@@ -3325,7 +3325,7 @@ msgstr "जंगली हरा रंग"
 #. data/fish.json: hash_luchuka.region
 #. data/fish.json: hash_tarukapa.region
 msgid "Forkwaters and Freeish Bay"
-msgstr "फ़ोर्कवॉटर्स और फ़्रीइश बे"
+msgstr "दोमुँही धाराएँ और फ़्रीइश खाड़ी"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Forrday"
@@ -3416,7 +3416,7 @@ msgstr "फ़ॉर’वे’…बहुत’पहरे’दार’"
 
 #. data/inns.json: names.Sundeath.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fost Eye Inn"
-msgstr "फ़ोस्ट आई इन"
+msgstr "फ़ॉस्ट आँख सराय"
 
 #. data/junk.json: junk_fost_lamp.name (junk or treasure from the World Lore)
 #. data/crafting.json: fost_lamp.name (a recipe: something Sinoi makes out of junk)
@@ -3482,7 +3482,7 @@ msgstr "फ़्रीइश खाड़ी"
 #. data/fish.json: hotasol.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
-msgstr "फ़्रीइश बे, फ़ोर्कवॉटर्स और ल्यूकवॉर्म झील"
+msgstr "फ़्रीइश खाड़ी, दोमुँही धाराएँ और गुनगुनी झील"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -3613,7 +3613,7 @@ msgstr "गैनीरामी खाड़ी"
 #. data/fish.json: dugoshi.region
 #. data/fish.json: hash_dugoshi.region
 msgid "Ganyrami Bay and Midwater"
-msgstr "गैनीरामी खाड़ी और मिडवॉटर"
+msgstr "गैनीरामी खाड़ी और बीच का पानी"
 
 #. data/places.json: Cocona Island.water
 msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
@@ -3651,7 +3651,7 @@ msgstr "उठो"
 
 #. data/inns.json: names.Flatland.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Geyser Side Hostel"
-msgstr "गाइज़र साइड हॉस्टल"
+msgstr "गर्म सोते के किनारे हॉस्टल"
 
 msgid "Gifts and treasures you've found. Tap one to add it to the sale."
 msgstr "आपको मिले तोहफ़े और ख़ज़ाने। बिक्री में जोड़ने के लिए किसी को छुएँ।"
@@ -3722,11 +3722,11 @@ msgstr "काँच की तैरनी"
 
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
-msgstr "ग्लोइंग हार्बर इन"
+msgstr "चमकता बंदरगाह सराय"
 
 #. data/inns.json: names.Tastyleaf.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Tree Hotel"
-msgstr "ग्लोइंग ट्री होटल"
+msgstr "चमकता पेड़ होटल"
 
 msgid "Go fishing"
 msgstr "मछली पकड़ने चलें"
@@ -3789,7 +3789,7 @@ msgstr "अच्छा अंत"
 
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
-msgstr "गुड मूड इन"
+msgstr "अच्छा मूड सराय"
 
 msgid "Goods"
 msgstr "सामान"
@@ -3839,7 +3839,7 @@ msgstr "बढ़िया"
 
 #. data/inns.json: names.Blood.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Great Hunter Hotel"
-msgstr "ग्रेट हंटर होटल"
+msgstr "महान शिकारी होटल"
 
 msgid "Great shaking!"
 msgstr "बढ़िया हिलाया!"
@@ -3850,7 +3850,7 @@ msgstr "हरा कंबल"
 
 #. data/inns.json: names.Freeish.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Green Circle Hotel"
-msgstr "ग्रीन सर्कल होटल"
+msgstr "हरा घेरा होटल"
 
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
@@ -3964,7 +3964,7 @@ msgstr "आधा"
 
 #. data/inns.json: names.Freeish.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half Face Hotel"
-msgstr "हाफ़ फ़ेस होटल"
+msgstr "आधा चेहरा होटल"
 
 #. data/eguas.json: child.about (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Half the fare on every trip, and saddlebags: one more tab in the backpack."
@@ -3976,7 +3976,7 @@ msgstr "आधी डायरी"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
-msgstr "हाफ़-क्रूरो गेस्ट हट"
+msgstr "हाफ़-क्रूरो मेहमान झोंपड़ी"
 
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
@@ -3987,7 +3987,7 @@ msgstr "आधा रास्ता"
 
 #. data/inns.json: names.Waterfall.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Halfway Inn"
-msgstr "हाफ़वे इन"
+msgstr "आधे रास्ते की सराय"
 
 msgid "Hand in"
 msgstr "सौंपें"
@@ -4390,7 +4390,7 @@ msgstr "हिफ़ूना"
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
 msgid "Hifuna's lakes and the top of Lukewarm Lake"
-msgstr "हिफ़ूना की झीलें और ल्यूकवॉर्म झील का उत्तरी सिरा"
+msgstr "हिफ़ूना की झीलें और गुनगुनी झील का उत्तरी सिरा"
 
 #. data/fish.json: hash_karkoi.lore
 #. data/fish.json: hash_hotasol.lore
@@ -4457,7 +4457,7 @@ msgstr "निशाना!"
 
 #. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Hive View Hotel"
-msgstr "हाइव व्यू होटल"
+msgstr "छत्ता दर्शन होटल"
 
 msgid "Hold"
 msgstr "दबाए रखें"
@@ -4575,7 +4575,7 @@ msgstr "अगर वह वादा निभाए, तो %s से कि�
 
 #. data/fish.json: hash_fihi.lore
 msgid "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold."
-msgstr "अगर ल्यूकवॉर्म झील की फ़ीही इंसान खाती है, तो हैश वाली नावें खाती है। हिम्मतवालों के लिए इनाम।"
+msgstr "अगर गुनगुनी झील की फ़ीही इंसान खाती है, तो हैश वाली नावें खाती है। हिम्मतवालों के लिए इनाम।"
 
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
@@ -4607,7 +4607,7 @@ msgstr "मछली के चमड़े के कपड़े और ना
 
 #, c-format
 msgid "In Fost Run, about 1 fish in %d is a shiny one."
-msgstr "फ़ोस्ट रन में लगभग हर %d में से 1 मछली चमकीली होती है।"
+msgstr "फ़ॉस्ट धारा में लगभग हर %d में से 1 मछली चमकीली होती है।"
 
 #. data/water_map.json: S1.where
 msgid "In front of Sanbi, from Northpoint past Saltwater to Fastwater, and the inlet up to Fostwater."
@@ -4693,7 +4693,7 @@ msgstr "इसे बेचा नहीं जा सकता। सिनो�
 
 #. data/fish.json: salauo.lore
 msgid "It comes out of the Boiling Lake already cooked. Just don't grab it with your bare hands, or you're the one who's cooked."
-msgstr "यह बॉयलिंग झील से पकी-पकाई निकलती है। बस इसे नंगे हाथों से मत पकड़ना, वरना पकोगे तुम।"
+msgstr "यह उबलती झील से पकी-पकाई निकलती है। बस इसे नंगे हाथों से मत पकड़ना, वरना पकोगे तुम।"
 
 msgid "It doesn't fit there"
 msgstr "वहाँ नहीं समाता"
@@ -4726,7 +4726,7 @@ msgstr "वह मछली निगल जाता है, फिर रे�
 
 #. data/fish.json: trutawa.lore
 msgid "It leaps out of the cold lakes on wing-like fins to snatch insects mid-air. Fost Run's shiny ones fetch more."
-msgstr "वह पंख जैसे परों से ठंडी झीलों से उछलकर हवा में कीड़े झपटती है। फ़ोस्ट रन की चमकीली ज़्यादा में बिकती हैं।"
+msgstr "वह पंख जैसे परों से ठंडी झीलों से उछलकर हवा में कीड़े झपटती है। फ़ॉस्ट धारा की चमकीली ज़्यादा में बिकती हैं।"
 
 #. data/fish.json: luchuka.lore
 msgid "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites."
@@ -5015,7 +5015,7 @@ msgstr "भाला छोड़ें"
 
 #. data/inns.json: names.Wingarest.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lazy Morning Hotel"
-msgstr "लेज़ी मॉर्निंग होटल"
+msgstr "आलसी सुबह होटल"
 
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
@@ -5120,7 +5120,7 @@ msgstr "जीवन"
 
 #. data/inns.json: names.Flatland.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Life 'n' Oasis Resort"
-msgstr "लाइफ़ 'न' ओएसिस रिज़ॉर्ट"
+msgstr "ज़िंदगी 'न' नख़लिस्तान रिज़ॉर्ट"
 
 #. data/gear.json: weights.light.name
 msgid "Light"
@@ -5152,7 +5152,7 @@ msgstr "ज़्यादा संभावना: %s"
 
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
-msgstr "लाइम व्हाइट होटल"
+msgstr "चूना-सफ़ेद होटल"
 
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
@@ -5192,7 +5192,7 @@ msgstr "लॉक है"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Long Bridge Rest"
-msgstr "लॉन्ग ब्रिज रेस्ट"
+msgstr "लंबा पुल विश्राम"
 
 #. data/achievements.json: long_haul.name
 msgid "Long Haul"
@@ -5200,7 +5200,7 @@ msgstr "लंबा सफ़र"
 
 #. data/inns.json: names.Waterfall.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Longing for Sun Hotel"
-msgstr "लॉन्गिंग फ़ॉर सन होटल"
+msgstr "धूप की तड़प होटल"
 
 #. data/restaurants.json: lonllow_breadcake.name (a dish from the World Lore, served at Endlessfog)
 msgid "Lonllow Breadcake"
@@ -5208,7 +5208,7 @@ msgstr "लॉनलो ब्रेड केक"
 
 #. data/inns.json: names.Endlessfog.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lonllow Breadcake Inn"
-msgstr "लॉनलो ब्रेडकेक इन"
+msgstr "लॉनलो ब्रेडकेक सराय"
 
 #. data/junk.json: junk_loose_fost_stone.name (junk or treasure from the World Lore)
 msgid "Loose Fost Stone"
@@ -5281,7 +5281,7 @@ msgstr "गुनगुनी पकड़"
 #. data/places.json: Flatland.water
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
-msgstr "ल्यूकवॉर्म झील"
+msgstr "गुनगुनी झील"
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -5325,7 +5325,7 @@ msgid "Make every recipe."
 msgstr "हर नुस्खा बनाएँ।"
 
 msgid "Make something out of the junk that comes up on the line: rope, ink, bait, a ring. Each craft takes a timehunk of his time and energy, and a mini-game decides how it comes out."
-msgstr "डोर के साथ ऊपर आए कबाड़ से कुछ बनाओ: रस्सी, स्याही, चारा, अंगूठी। हर बार बनाने में उसके समय और ऊर्जा का एक टाइमहंक लगता है, और एक छोटा खेल तय करता है कि कैसा बनेगा।"
+msgstr "डोर के साथ ऊपर आए कबाड़ से कुछ बनाओ: रस्सी, स्याही, चारा, अंगूठी। हर बार बनाने में उसके समय और ऊर्जा का एक timehunk लगता है, और एक छोटा खेल तय करता है कि कैसा बनेगा।"
 
 #, c-format
 msgid "Makes her happier: +%d."
@@ -5481,17 +5481,17 @@ msgstr "मिडरिज नदी किनारा"
 
 #. data/waters.json: S3.name
 msgid "Midwater"
-msgstr "मिडवॉटर"
+msgstr "बीच का पानी"
 
 #. data/fish.json: serrame.region
 #. data/fish.json: hash_serrame.region
 msgid "Midwater and Eastreach"
-msgstr "मिडवॉटर और ईस्टरीच"
+msgstr "बीच का पानी और पूर्वी पाट"
 
 #. data/fish.json: ormorea.region
 #. data/fish.json: hash_ormorea.region
 msgid "Midwater and Otherside Strait"
-msgstr "मिडवॉटर और अदरसाइड जलडमरूमध्य"
+msgstr "बीच का पानी और उस पार जलडमरूमध्य"
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: Might buy a round… might not. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Migh’buy’a’roun’…migh’no’"
@@ -5623,7 +5623,7 @@ msgstr "यह बाज़ार जो भी मछली ख़रीदत�
 
 #. data/inns.json: names.Wingarest.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Mud Hole Hostel"
-msgstr "मड होल हॉस्टल"
+msgstr "कीचड़ गड्ढा हॉस्टल"
 
 msgid "Music"
 msgstr "संगीत"
@@ -5692,7 +5692,7 @@ msgstr "जाल का झाड़ू"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
-msgstr "नेवर रॉब्ड होटल"
+msgstr "कभी न लुटा होटल"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_unknown). It means: Never seen that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Nev’seen’da’un’"
@@ -5706,19 +5706,19 @@ msgstr "नए रूप, गेंदों से भुगतान। ये
 
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
-msgstr "न्यू नेम इन"
+msgstr "नया नाम सराय"
 
 msgid "New version ready: tap to update"
 msgstr "नया वर्शन तैयार: अपडेट के लिए टैप करें"
 
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
-msgstr "न्यूलैंड क्रॉसिंग"
+msgstr "न्यूलैंड पारघाट"
 
 #. data/fish.json: tobilula.region
 #. data/fish.json: hash_tobilula.region
 msgid "Newland Crossing, Aldemeri Reach and Eastreach"
-msgstr "न्यूलैंड क्रॉसिंग, अल्डेमेरी रीच और ईस्टरीच"
+msgstr "न्यूलैंड पारघाट, अल्डेमेरी पाट और पूर्वी पाट"
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: New spot, new luck. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "New’spot’, new’luck’"
@@ -5773,7 +5773,7 @@ msgstr "यहाँ अभी कोई चित्र नहीं"
 
 #. data/inns.json: names.Ganyrami.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "No Badge Hostel"
-msgstr "नो बैज हॉस्टल"
+msgstr "बिना बैज हॉस्टल"
 
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
@@ -5790,7 +5790,7 @@ msgstr "इस मोड का अभी कोई डेमो नहीं"
 
 #. data/inns.json: names.Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "No Door Lodge"
-msgstr "नो डोर लॉज"
+msgstr "बिना दरवाज़े का लॉज"
 
 msgid "No energy left."
 msgstr "ऊर्जा नहीं बची।"
@@ -5904,7 +5904,7 @@ msgstr "सामान्य"
 
 #. data/inns.json: road.names Forway-Sanbi (a road inn's name: write it by sound, as the glossary spells names)
 msgid "North Light Inn"
-msgstr "नॉर्थ लाइट इन"
+msgstr "उत्तरी रोशनी सराय"
 
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
@@ -6183,7 +6183,7 @@ msgstr "रास्ते में: %s"
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
-msgstr "ऑन टाइम इन"
+msgstr "समय पर सराय"
 
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
@@ -6199,7 +6199,7 @@ msgstr "एक को ख़ून की गंध आए तो पूरे �
 
 #. data/inns.json: names.Hifuna.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "One Way Camp"
-msgstr "वन वे कैंप"
+msgstr "एकतरफ़ा कैंप"
 
 msgid "One-hand play"
 msgstr "एक हाथ से खेलें"
@@ -6278,16 +6278,16 @@ msgstr "उल्टी तरफ़!"
 
 #. data/waters.json: S6.name
 msgid "Otherside Strait"
-msgstr "अदरसाइड जलडमरूमध्य"
+msgstr "उस पार जलडमरूमध्य"
 
 #. data/fish.json: medgarupa.region
 #. data/fish.json: hash_medgarupa.region
 msgid "Otherside Strait and Aldemeri Reach"
-msgstr "अदरसाइड जलडमरूमध्य और अल्डेमेरी रीच"
+msgstr "उस पार जलडमरूमध्य और अल्डेमेरी पाट"
 
 #. data/places.json: Sandwich.water
 msgid "Otherside Strait, off the island"
-msgstr "अदरसाइड जलडमरूमध्य, द्वीप के पास"
+msgstr "उस पार जलडमरूमध्य, द्वीप के पास"
 
 msgid "Ouch!"
 msgstr "आह!"
@@ -6409,7 +6409,7 @@ msgstr "पैबंद लगा तंबू"
 
 #. data/inns.json: names.Sundeath.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Pathway Hostel"
-msgstr "पाथवे हॉस्टल"
+msgstr "पगडंडी हॉस्टल"
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Paulin"
@@ -6823,7 +6823,7 @@ msgstr "लाल कंबल"
 
 #. data/inns.json: names.Forway.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Red Corner Hotel"
-msgstr "रेड कॉर्नर होटल"
+msgstr "लाल कोना होटल"
 
 #. data/styles.json: red.about (a look sold at a style shop)
 msgid "Red light on black, Tolerideme's red."
@@ -7139,7 +7139,7 @@ msgstr "%s, कठिनाई %d, CPU कौशल %d: %d में से %d �
 
 #, c-format
 msgid "%s bite more here, as the World Lore tells it."
-msgstr "%s यहाँ ज़्यादा काटती हैं, जैसा World Lore बताती है।"
+msgstr "%s यहाँ ज़्यादा काटती हैं, जैसा संसार बताती है।"
 
 #, c-format
 msgid "%s camping"
@@ -7321,7 +7321,7 @@ msgstr "मुँह’में’नमक’"
 
 #. data/inns.json: names.Triangle.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Same Hour Inn"
-msgstr "सेम आवर इन"
+msgstr "उसी घंटे की सराय"
 
 #. data/fish.json: samiena.name
 msgid "Samiena"
@@ -7343,7 +7343,7 @@ msgstr "सनबी खाड़ी"
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
-msgstr "सनबी खाड़ी और मिडवॉटर"
+msgstr "सनबी खाड़ी और बीच का पानी"
 
 #. data/restaurants.json: sanbi_beer.name (a dish from the World Lore, served at Sanbi)
 msgid "Sanbi Beer"
@@ -7402,7 +7402,7 @@ msgstr "सनबी के दलदल"
 
 #. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sandal Rack Hostel"
-msgstr "सैंडल रैक हॉस्टल"
+msgstr "चप्पल स्टैंड हॉस्टल"
 
 #. data/road_events.json: sandstorm.title (an event on the road; kid friendly, plain words)
 msgid "Sandstorm"
@@ -7681,7 +7681,7 @@ msgstr "शेयर करें"
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
-msgstr "शेयर्ड डेल्टा, फ़ोर्कवॉटर्स और डेल्टामाउथ"
+msgstr "साझा डेल्टा, दोमुँही धाराएँ और डेल्टा-मुहाना"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -7729,7 +7729,7 @@ msgstr "किनारा"
 
 #. data/inns.json: road.names Forway-Flatland (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Shore Cast Inn"
-msgstr "शोर कास्ट इन"
+msgstr "किनारे का काँटा सराय"
 
 msgid "Short of pearls? A Forway embassy can lend you the rest."
 msgstr "पर्ल कम हैं? फ़ॉरवे दूतावास बाक़ी उधार दे सकता है।"
@@ -7897,7 +7897,7 @@ msgstr "आज रात सिनोई व्यापारियों क�
 
 #, c-format
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
-msgstr "मछली पकड़ते हुए सिनोई की बैटरी घटती है: भरी हुई %d टाइमहंक चलती है। खाली होते ही यात्रा खत्म। सोने से फिर चार्ज होती है।"
+msgstr "मछली पकड़ते हुए सिनोई की बैटरी घटती है: भरी हुई %d timehunk चलती है। खाली होते ही यात्रा खत्म। सोने से फिर चार्ज होती है।"
 
 msgid "Sinoi's home in Sanbi: Itanema, the toys you carry to give her, and his bed, free, to end the day and fill your energy."
 msgstr "सनबी में सिनोई का घर: इटानेमा, उसके लिए लाए खिलौने, और उसका बिस्तर, मुफ़्त, दिन ख़त्म करने और ऊर्जा भरने के लिए।"
@@ -8173,7 +8173,7 @@ msgstr "इस्तेमाल हुआ नरी पत्थर"
 
 #. data/inns.json: names.Old Fuhrair.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Spent Sapphire Hotel"
-msgstr "स्पेंट सफ़ायर होटल"
+msgstr "ख़र्च हुआ सफ़ायर होटल"
 
 msgid "Spin anticlockwise"
 msgstr "घड़ी की उल्टी दिशा में घुमाएँ"
@@ -8299,7 +8299,7 @@ msgstr "उसमें से निकाल ले चलो!"
 
 #. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sticky Floor Hostel"
-msgstr "स्टिकी फ़्लोर हॉस्टल"
+msgstr "चिपचिपा फ़र्श हॉस्टल"
 
 msgid "Still ahead. More Fish sense lets Sinoi feel the weather further ahead."
 msgstr "अभी आगे है। ज़्यादा मछली की समझ से सिनोई और आगे का मौसम भाँप लेता है।"
@@ -8353,16 +8353,16 @@ msgstr "तूफ़ान का सवार"
 
 #. data/inns.json: names.Triangle.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Storm-Proof Hotel"
-msgstr "स्टॉर्म-प्रूफ़ होटल"
+msgstr "तूफ़ान-रोधी होटल"
 
 #. data/waters.json: S11.name
 msgid "Stormwater"
-msgstr "स्टॉर्मवॉटर"
+msgstr "तूफ़ानी पानी"
 
 #. data/fish.json: ambiru.region
 #. data/fish.json: hash_ambiru.region
 msgid "Stormwater and Otherside Strait"
-msgstr "स्टॉर्मवॉटर और अदरसाइड जलडमरूमध्य"
+msgstr "तूफ़ानी पानी और उस पार जलडमरूमध्य"
 
 #. data/places.json: Triangle.water
 msgid "Stormy coast"
@@ -8449,7 +8449,7 @@ msgstr "हमारा साथ दें"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
-msgstr "स्वैम्प पर्ल हट"
+msgstr "दलदली मोती झोंपड़ी"
 
 #. data/places.json: Cruro.water
 msgid "Swamp, channels"
@@ -8478,7 +8478,7 @@ msgstr "स्वीटलेक"
 #. data/fish.json: rusiara.region
 #. data/fish.json: hash_rusiara.region
 msgid "Sweetlake and Freeish Bay"
-msgstr "स्वीटलेक और फ़्रीइश बे"
+msgstr "स्वीटलेक और फ़्रीइश खाड़ी"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
 #. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
@@ -8741,22 +8741,22 @@ msgstr "पेट का लेप, रात के दीयों और न�
 
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
-msgstr "फ़ॉरवे के तट, शेयर्ड डेल्टा और ट्राइएंगल के द्वीप के बीच की बड़ी खाड़ी।"
+msgstr "फ़ॉरवे के तट, साझा डेल्टा और ट्राइएंगल के द्वीप के बीच की बड़ी खाड़ी।"
 
 #. data/fish.json: fihi.lore
 msgid "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce."
-msgstr "ल्यूकवॉर्म झील की बड़ी मछलियों ने इंसान खाना सीख लिया है। फ़्रीइश में छोटी मछलियाँ राकूजा सॉस में भूनी जाती हैं।"
+msgstr "गुनगुनी झील की बड़ी मछलियों ने इंसान खाना सीख लिया है। फ़्रीइश में छोटी मछलियाँ राकूजा सॉस में भूनी जाती हैं।"
 
 msgid "The biggest backpack there is."
 msgstr "इससे बड़ा बैकपैक नहीं है।"
 
 #. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Biggest Catch"
-msgstr "द बिगेस्ट कैच"
+msgstr "सबसे बड़ी पकड़"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
-msgstr "द ब्लैक बाथटब"
+msgstr "काला टब"
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
 msgid "The Blue Wozens"
@@ -8806,7 +8806,7 @@ msgstr "गिरे हुए ग्रीनब्रेड फल का ग�
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
-msgstr "द कॉर्कस्क्रू एंड शॉवल"
+msgstr "कॉर्कपेंच और फावड़ा"
 
 msgid "The CPU plays your other finger"
 msgstr "दूसरी उँगली CPU खेलता है"
@@ -8872,7 +8872,7 @@ msgstr "तैरता काँटा थम जाता है। नाव 
 
 #. data/inns.json: names.Deltacross.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Floating Egua Hotel"
-msgstr "द फ़्लोटिंग एगुआ होटल"
+msgstr "तैरता एगुआ होटल"
 
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
@@ -8993,7 +8993,7 @@ msgstr "व्यापारियों की पेशकश"
 
 #. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Mountain Greeting"
-msgstr "द माउंटेन ग्रीटिंग"
+msgstr "पहाड़ का अभिवादन"
 
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "अगला दिल अभी-अभी शुरू हुआ है। इसे भरने के लिए यहाँ मछली बेचें।"
@@ -9070,11 +9070,11 @@ msgstr "साउंडट्रैक"
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
-msgstr "द स्टैम्प्ड फ़ॉर्म इन"
+msgstr "मुहर लगे फ़ॉर्म की सराय"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
-msgstr "द संकन एगुआ होटल"
+msgstr "डूबा एगुआ होटल"
 
 msgid "The taking at night, then game over"
 msgstr "रात में अपहरण, फिर खेल ख़त्म"
@@ -9083,13 +9083,13 @@ msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "तारुकापा ताबीज़ टिका रहा: सिनोई पार हो गया!"
 
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "टाइम कीपर आधे टाइमहंक में समय बताता है। यह तब चलता है जब आप मछली पकड़ते और काँटे पर मछली का इंतज़ार करते हैं: मोनालो से रात होती है, हैश मछलियों जैसी कठिन मछलियों के साथ, जो ज़्यादा दाम देती हैं। और जानने के लिए घड़ी पर टैप करें।"
+msgstr "समयपाल आधे timehunk में समय बताता है। यह तब चलता है जब आप मछली पकड़ते और काँटे पर मछली का इंतज़ार करते हैं: मोनालो से रात होती है, हैश मछलियों जैसी कठिन मछलियों के साथ, जो ज़्यादा दाम देती हैं। और जानने के लिए घड़ी पर टैप करें।"
 
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "शहर का बाज़ार: मछली बेचें, सामान, डेरे, स्टीन और एगुआ ख़रीदें, दर्ज़ी के पास जाएँ या खाना खाएँ। ! का मतलब है कि यह हैश मछलियाँ ख़रीदता है।"
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
-msgstr "इस शहर के अपने पकवान, दुनिया की कहानी से। यहाँ का खाना अभी ऊर्जा लौटाता है; पैक किया नाश्ता अगली मछली पकड़ने की यात्रा में खाया जाता है।"
+msgstr "इस शहर के अपने पकवान, संसार से। यहाँ का खाना अभी ऊर्जा लौटाता है; पैक किया नाश्ता अगली मछली पकड़ने की यात्रा में खाया जाता है।"
 
 msgid "The True King's blessing"
 msgstr "ट्रू किंग का आशीर्वाद"
@@ -9101,7 +9101,7 @@ msgid "The True King's gift. From now on, his blessing: every Sanbi Sinoi lands 
 msgstr "ट्रू किंग का तोहफ़ा। अब से उसका आशीर्वाद: सिनोई की पकड़ी हर सनबी एक दर्जा बेहतर होती है।"
 
 msgid "The True Sanbi King"
-msgstr "ट्रू सनबी किंग"
+msgstr "असली सनबी राजा"
 
 #. data/road_events.json: waterfall_queue.text (an event on the road; kid friendly, plain words)
 msgid "The Waterfall elevator has a long line, and Sanbians go first."
@@ -9194,7 +9194,7 @@ msgstr "झुलसे चर्मपत्र पर दुनिया क�
 
 #. data/fish.json: hash_fihi.description
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
-msgstr "रात में ल्यूकवॉर्म झील की सबसे बुरी चीज़। इसके झटके तेज़ आते हैं, और यह कभी नहीं थकती।"
+msgstr "रात में गुनगुनी झील की सबसे बुरी चीज़। इसके झटके तेज़ आते हैं, और यह कभी नहीं थकती।"
 
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "यहाँ बाज़ार नहीं है। एक क्रूरो मछली के बदले दूसरी मछली या ख़ज़ाना देता है, दिन में कुछ सौदे।"
@@ -9225,7 +9225,7 @@ msgstr "क्राफ़्ट बेंच के लिए साथ रख�
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
-msgstr "थर्ड कॉर्नर हॉस्टल"
+msgstr "तीसरा कोना हॉस्टल"
 
 msgid "This"
 msgstr "यह"
@@ -9292,7 +9292,7 @@ msgid "Tied!"
 msgstr "बंध गई!"
 
 msgid "Time Keeper"
-msgstr "टाइम कीपर"
+msgstr "समयपाल"
 
 msgid "Time to fish."
 msgstr "मछली पकड़ने का वक़्त।"
@@ -9306,7 +9306,7 @@ msgstr "शीर्षक"
 
 #. data/inns.json: road.names Tolerideme-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "To Bed Inn"
-msgstr "टू बेड इन"
+msgstr "बिस्तर तक सराय"
 
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
@@ -9357,7 +9357,7 @@ msgstr "टॉलरिडीम लाल"
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
 msgid "Tolerideme Sea and Fost Run"
-msgstr "टॉलरिडीम सी और फ़ोस्ट रन"
+msgstr "टॉलरिडीम सागर और फ़ॉस्ट धारा"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
@@ -9625,7 +9625,7 @@ msgstr "रबर बेल के दो टुकड़े हाथ से �
 
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
-msgstr "टू पर्ल हॉस्टल"
+msgstr "दो मोती हॉस्टल"
 
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
@@ -9637,7 +9637,7 @@ msgstr "दो बेलें गूँथकर बनी रस्सी। �
 
 #. data/inns.json: names.Gandew.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two-Handed Bowl Inn"
-msgstr "टू-हैंडेड बाउल इन"
+msgstr "दो-हत्थी कटोरी सराय"
 
 #. data/sinoi_lines.json: Sinoi mumbles (lost). It means: Ugh, it slipped. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ugh’—slip’d’"
@@ -9784,7 +9784,7 @@ msgstr "कोई भाषा जुड़वानी है?"
 
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"
-msgstr "वॉर्म ऐश हॉस्टल"
+msgstr "गर्म राख हॉस्टल"
 
 msgid "Warnings"
 msgstr "चेतावनियाँ"
@@ -9943,7 +9943,7 @@ msgstr "आज रात सिनोई कहाँ सोएगा?"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
-msgstr "जहाँ शेयर्ड डेल्टा मिडवॉटर से मिलता है, विंगा बीक के पास।"
+msgstr "जहाँ साझा डेल्टा बीच का पानी से मिलता है, विंगा बीक के पास।"
 
 #, c-format
 msgid "Where: %s"
@@ -10005,11 +10005,11 @@ msgstr "व्हाइटलैंड सागर"
 #. data/fish.json: bozumola.region
 #. data/fish.json: hash_bozumola.region
 msgid "Whiteland Sea and Stormwater"
-msgstr "व्हाइटलैंड सागर और स्टॉर्मवॉटर"
+msgstr "व्हाइटलैंड सागर और तूफ़ानी पानी"
 
 #. data/inns.json: names.Tastyleaf.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "WhiteLeaf Hotel/Tavern"
-msgstr "व्हाइटलीफ़ होटल/टैवर्न"
+msgstr "सफ़ेदपत्ती होटल/सराय"
 
 #. data/sinoi_lines.json: Sinoi mumbles (big). It means: Whoa, a big one! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "WHOA’—bi’un’!"
@@ -10161,7 +10161,7 @@ msgstr "ग़लत रंग!"
 
 #. data/inns.json: names.Freeish.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Wrong Feet Hostel"
-msgstr "रॉन्ग फ़ीट हॉस्टल"
+msgstr "उल्टे पैर हॉस्टल"
 
 msgid "Wrong wood!"
 msgstr "ग़लत लकड़ी!"
@@ -10191,7 +10191,7 @@ msgid "You are here"
 msgstr "आप यहाँ हैं"
 
 msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
-msgstr "आपने एक सूदख़ोर से उधार लिया है। तय तारीख़ से पहले उसी इलाक़े के सूदख़ोर को चुका दें। कर्ज़ देर से होते ही पट्टी भरने लगती है: हरी, फिर पीली, फिर लाल। जितनी भरी, उतनी ज़्यादा संभावना कि रात को सूदख़ोर इटानेमा को धमकाएँ। नकली खाल, एक नारी जेल, सिनोई को कुछ रातें छिपाती है, पर उन्हें और नाराज़ करती है। सभी सूदख़ोर देखने और किसी से मोहलत माँगने के लिए कार्ड पर टैप करें।"
+msgstr "आपने एक सूदख़ोर से उधार लिया है। तय तारीख़ से पहले उसी इलाक़े के सूदख़ोर को चुका दें। कर्ज़ देर से होते ही पट्टी भरने लगती है: हरी, फिर पीली, फिर लाल। जितनी भरी, उतनी ज़्यादा संभावना कि रात को सूदख़ोर इटानेमा को धमकाएँ। नकली खाल, एक नरी जेल, सिनोई को कुछ रातें छिपाती है, पर उन्हें और नाराज़ करती है। सभी सूदख़ोर देखने और किसी से मोहलत माँगने के लिए कार्ड पर टैप करें।"
 
 #. data/credits.json: support_screen.series
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"
