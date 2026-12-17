@@ -94,6 +94,10 @@ msgstr ""
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr ""
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr ""
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr ""
@@ -824,6 +828,15 @@ msgstr ""
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr ""
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr ""
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr ""
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr ""
@@ -1349,6 +1362,10 @@ msgstr ""
 
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
+msgstr ""
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
 msgstr ""
 
 #: scripts/backpack/pocket.gd
@@ -7593,6 +7610,15 @@ msgstr ""
 msgid "Pat it"
 msgstr ""
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr ""
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr ""
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr ""
@@ -8896,6 +8922,10 @@ msgstr ""
 
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
+msgstr ""
+
+#: scripts/fight/modes/patch_boat.gd
+msgid "Sealed!"
 msgstr ""
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)

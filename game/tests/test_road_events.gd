@@ -181,9 +181,11 @@ func _test_seasons() -> void:
 	for season in ["summer", "winter"]:
 		var bandits := 0
 		var all := 0
+		# Every day of the season, every circle of the road: the day must stay
+		# in its season (the roll reads the season from the day).
 		for d in days[season]:
-			for k in 60:
-				var r := RoadEvents.roll(int(d) * 1000 + k, trip, k % int(trip.circles))
+			for k in int(trip.circles):
+				var r := RoadEvents.roll(int(d), trip, k)
 				if r.get("kind", "") == "encounter":
 					all += 1
 					if str(RoadEvents.event(str(r.id)).kind) == "bandits":

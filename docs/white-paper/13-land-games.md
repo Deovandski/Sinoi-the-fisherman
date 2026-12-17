@@ -91,6 +91,14 @@ The World Lore's table games (Sports, Games and Passtime.md): balls in the middl
 - **In the tavern:** Stealball in every tavern for a 5-pearl stake, Flat Steel only in Forway for 20 (a stake is put up to play, and a win pays it back twice; no stake in his purse, no game). Long clocks (150 and 180 s), so the stage's clock now shows minutes ("2:30").
 - The CPU wins about half its games at either difficulty: the break and the knocks decide a lot, as in the real thing *(the numbers are Claude's first guess)*.
 
+## Patch the Boat ([#767](https://github.com/Deovandski/Sinoi-the-fisherman/issues/767))
+
+The World Lore's Boat Repair (Professions.md), done in a hurry at sea. Deovandski approved it on 2026-12-13.
+
+- **The game** (`patch_boat`, its own land engine, the boat's marker): a wave has cracked the hull. Trace each crack with the pitch from its white dot to its tip to seal it. Every open crack lets water in (the meter drains, the water rises on the planks); a sealed one fills the meter a step. Open cracks keep spreading, and a long one splits off a branch, a crack of its own, so no two hulls are the same (unlike Knot Tying's fixed line). Harder: more cracks to start, new ones sooner, faster spreading and leaking, a tighter line. Touch: drag along the crack. A controller's stick or the arrows move the brush, always down (`no_hold`). Generous timing widens the line.
+- **On the road:** a new sea event, **A wave cracks the hull** (Sea & Islands, a weather event, so likelier in winter): bail and pay 15 pearls for repairs at port, or patch it; won, no repair bill, lost, the bill and an energy bar.
+- The CPU at the road's difficulty: skill 2 never keeps up, 5 wins 18 of 20, 8 and 10 every time; at the hardest only 8 and 10 do *(the numbers are Claude's first guess)*.
+
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
 Research by Deovandski and Claude. The stress test once had nobody win Ride the Swell in time. Wave Ride's retune (#338, a smooth landing fills 0.16, was 0.08) fixed that for the escape too, because the escape had no tuning of its own. That left a cliff: at the road's difficulty, a middling CPU (skill 5) won 1 ride in 30, and a good one (skill 7) won 27.

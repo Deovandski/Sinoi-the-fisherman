@@ -22,6 +22,7 @@
 		"Bone Sack (issue #743) joined the tavern: bones thrown into swinging sacks (its own engine, bone_sack); every miss is the lore's gulp of drink, which sways his aim a little more, and never with Generous timing on.",
 		"Stealball and Flat Steel (issue #742) joined the tavern: the World Lore's table games, Sinoi against an inn rival in turns, knocking the middle balls out of the square (one engine, stealball; flat_steel is the same with the Table Manager's zones in 'tables'). Their meter starts half full: each ball Sinoi steals fills a step, each the rival steals empties one.",
 		"A tavern game may have a 'stake' instead of a prize: he puts it up to play, and a win pays it back twice. 'places' keeps a game to some towns (Flat Steel to Forway, where the lore says it's most common), and 'tables' picks the night's table for an engine with tables, the same for every game on that day in that town.",
+		"Patch the Boat (issue #767): the World Lore's Boat Repair at sea, after a wave cracks the hull (road_events.json storm_leak): trace each crack to seal it while open ones spread and split (its own engine, patch_boat). Won, no repair bill.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -91,6 +92,15 @@
 			"hint": "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival.",
 			"start": 0.5,
 			"time": 150,
+			"tuning": {}
+		},
+		{
+			"id": "patch_the_boat",
+			"hero": "boat",
+			"name": "Patch the Boat",
+			"engine": "patch_boat",
+			"hint": "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split.",
+			"time": 30,
 			"tuning": {}
 		},
 		{

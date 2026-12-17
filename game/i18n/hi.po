@@ -81,6 +81,10 @@ msgstr "बेहतर बस्ते में ज़्यादा टै�
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "फ़ॉरवे का बड़ा क़र्ज़ और हर इलाक़े में एक सूदख़ोर का क़र्ज़, ख़ाली बटुए के साथ।"
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr "एक बड़ी लहर नाव से टकराती है और पुराने तख़्ते फट जाते हैं। दरारों से समुद्र का पानी बुलबुलाता ऊपर आता है।"
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "अपनी खाल से फिसल जाने वाली बड़ी आँखों की सील। लहरों के पार उसके पीछे जाओ, फिर दो उँगलियों से थामो।"
@@ -755,6 +759,15 @@ msgstr "चलने वाली कीचड़ मछली। उसे ध�
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr "चिपचिपे अयाल वाला जल-घोड़ा। चारा नीचे घसीटने से पहले डोर को उसके अयाल से सुलझाओ।"
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr "लहर ने पतवार में दरारें डाल दीं। पानी चढ़ने से पहले हर दरार को उसके सफ़ेद बिंदु से सिरे तक खींचकर भर दो। खुली दरारें फैलती और शाखाओं में बँटती हैं।"
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr "लहर पतवार चीर देती है"
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "धारा की एक लहर आती है। ऊपर तैरने के लिए कहीं भी दबाए रखें, डूबने के लिए छोड़ें: मछली को लहर के अंदर रखें।"
@@ -1189,6 +1202,10 @@ msgstr "थैला’मछ’ली’से’भरा’"
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "बाह्युम"
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
+msgstr "पानी उलीचो और बंदरगाह पर मरम्मत के पैसे दो"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -6556,6 +6573,15 @@ msgstr "सेव पेस्ट करें"
 msgid "Pat it"
 msgstr "उसे थपथपाएँ"
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr "भर दो!"
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr "नाव की मरम्मत"
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "पैबंद लगा तंबू"
@@ -7682,6 +7708,9 @@ msgstr "समुद्री पैर"
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "समुद्र, बंदरगाह"
+
+msgid "Sealed!"
+msgstr "भर गई!"
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"

@@ -81,6 +81,10 @@ msgstr "更好的背包有更多标签页，每页一样大：能装更多鱼。
 msgid "A big Forway loan and a shark loan in every region, with an empty purse."
 msgstr "一大笔福威贷款，每个地区都有一笔高利贷，钱袋空空。"
 
+#. data/road_events.json: storm_leak.text (an event on the road; kid friendly, plain words)
+msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
+msgstr "一个大浪拍向小船，老旧的木板裂开了。海水从裂缝里咕嘟咕嘟冒上来。"
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "会从皮里溜出去的大眼海豹。乘浪追上它，再用两根手指按住。"
@@ -753,6 +757,15 @@ msgstr "会走路的泥鱼。让它跳过一道道水流到岸边。"
 msgid "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down."
 msgstr "鬃毛黏糊糊的水马。在它把鱼饵拖下去之前，把鱼线从它的鬃毛里解开。"
 
+#. data/fight_modes.json: patch_boat.hint
+#. data/land_games.json: patch_the_boat.hint (how to play it)
+msgid "A wave cracked the hull. Trace each crack from its white dot to its tip to seal it before the water rises. Open cracks spread and split."
+msgstr "海浪把船体打裂了。从白点沿着每条裂缝描到尽头来把它封住，赶在水涨上来之前。没封住的裂缝会蔓延、分叉。"
+
+#. data/road_events.json: storm_leak.title (an event on the road; kid friendly, plain words)
+msgid "A wave cracks the hull"
+msgstr "海浪打裂了船体"
+
 #. data/fight_modes.json: leap_hold.hint
 msgid "A wave of current flows in. Hold anywhere to swim up, let go to sink: keep the fish inside the wave."
 msgstr "一道水流涌进来。按住任意处向上游，松开就下沉：让鱼保持在浪里。"
@@ -1185,6 +1198,10 @@ msgstr "包’里’满’是’鱼’"
 #. data/places.json: Bahyum.name
 msgid "Bahyum"
 msgstr "巴休姆"
+
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Bail and pay for repairs at port"
+msgstr "舀出水，到港口付修理费"
 
 #, c-format
 msgid "Bait on the hook: %d bite left."
@@ -6510,6 +6527,15 @@ msgstr "粘贴存档"
 msgid "Pat it"
 msgstr "摸摸它"
 
+#. data/road_events.json: storm_leak: a choice (a button)
+msgid "Patch it!"
+msgstr "补上！"
+
+#. data/fight_modes.json: patch_boat.name
+#. data/land_games.json: patch_the_boat.name (a land game: Sinoi off the line)
+msgid "Patch the Boat"
+msgstr "补船"
+
 #. data/gear.json: camp_patched_tent.name
 msgid "Patched tent"
 msgstr "打补丁的帐篷"
@@ -7635,6 +7661,9 @@ msgstr "海上的腿"
 #. data/places.json: Sanbi.water
 msgid "Sea, harbour"
 msgstr "海，港口"
+
+msgid "Sealed!"
+msgstr "封好了！"
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
