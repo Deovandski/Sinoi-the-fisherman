@@ -150,6 +150,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/quest_pin.tscn 2>&1 | tee /tmp/pin.log
           ! grep -q "SCRIPT ERROR" /tmp/pin.log
           grep -q "QUEST PIN OK" /tmp/pin.log
+          # The Journal from the home screen has no Quests page; quests start over each game (issue #878).
+          ~/godot/godot --headless --path game res://tests/journal_pages.tscn 2>&1 | tee /tmp/jpages.log
+          ! grep -q "SCRIPT ERROR" /tmp/jpages.log
+          grep -q "JOURNAL PAGES OK" /tmp/jpages.log
           # The road's circles: from the lore map, stones on the journey (issue #456).
           ~/godot/godot --headless --path game res://tests/route_stones.tscn 2>&1 | tee /tmp/stones.log
           ! grep -q "SCRIPT ERROR" /tmp/stones.log

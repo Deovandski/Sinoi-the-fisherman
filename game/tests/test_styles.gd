@@ -208,10 +208,10 @@ func _test_home_layers_702() -> void:
 		var s := Sheet.open(MenuScene.LAYERS + sheet)
 		_check(s != null and s.has_tag("sleep") and s.size == Vector2(240, 440), "%s lies on the sky's canvas" % sheet)
 	_check(Sheet.open(MenuScene.LAYERS + "menu_sinoi").slice("zzz", 0).x >= 0.0, "Sinoi's layer marks his snore")
-	# Things in the water (#703): 1 in 39 every 3 s (#787; it was 9), then one
+	# Things in the water (#703): 1 in 39 every second (#878; 3 s from #787, 9 before), then one
 	# of the list. No roll while one plays, so a long one (the bottle, the
 	# burial boat) is never cut off or doubled.
-	_check(MenuScene.odds() == 39 and is_equal_approx(MenuScene.every(), 3.0), "1 in 39 every 3 seconds (#787)")
+	_check(MenuScene.odds() == 39 and is_equal_approx(MenuScene.every(), 1.0), "1 in 39 every second (#878)")
 	var events: Array = MenuScene.events_data().get("events", [])
 	_check(events.size() >= 8 and str(events[0].id) == "king", "the King and the other seven are on the list")
 	for e in events:

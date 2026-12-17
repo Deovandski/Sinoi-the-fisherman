@@ -13,8 +13,8 @@ extends Control
 ## (menu/menu_boat) takes the tailor's boat paint, the rod (menu/menu_rod)
 ## shows the one he carries (tag <weight>_<ball>), and Sinoi (menu/menu_sinoi)
 ## carries the "zzz" slice. Now and then something pops up in the water
-## (game/data/menu_events.json): every 3 seconds a roll of 1 in 39 (9 until
-## #787: "every 1/39 every 3 seconds"), then one
+## (game/data/menu_events.json): every second a roll of 1 in 39 (9 seconds
+## until #787, 3 until #878: "1/39 every 1 sec"), then one
 ## of the list, each as likely (Deovandski on #703: "Have something appear at
 ## 1/39 chance in the background every 9 seconds, and then one of those will
 ## happen with equal probability. Keep a list in case we add more random
