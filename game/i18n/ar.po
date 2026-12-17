@@ -1111,6 +1111,9 @@ msgstr "العودة إلى %s"
 msgid "Back to the map"
 msgstr "العودة إلى الخريطة"
 
+msgid "Back to the tavern"
+msgstr "العودة إلى الحانة"
+
 msgid "Background & Day/Night Cycle"
 msgstr "الخلفية ودورة النهار والليل"
 
@@ -1276,6 +1279,9 @@ msgstr "متأخر مع فورواي ومع مرابٍ"
 
 msgid "bell (up, then down)"
 msgstr "جرس (يصعد ثم ينزل)"
+
+msgid "Bent!"
+msgstr "انثنى!"
 
 msgid "Better fish"
 msgstr "سمك أفضل"
@@ -1919,6 +1925,9 @@ msgstr "نظّف المياه"
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "مياه نظيفة"
+
+msgid "Clean!"
+msgstr "نظيفة!"
 
 #, c-format
 msgid "Clean: %s (%s)"
@@ -3948,6 +3957,9 @@ msgstr "فتّش كل شيء"
 msgid "Go to sleep"
 msgstr "اذهب للنوم"
 
+msgid "Go to the tavern"
+msgstr "اذهب إلى الحانة"
+
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "اذهب إلى هذا المكان. أدر البكرة لتختار الطريقة: العربة المشتركة للمملكة (أو المركب المشترك في البحر) بالأجرة العادية، أو المشي مجانًا لكنه أبطأ، أو عربة خاصة بسرير ومرافق، أو ركوب الإيغوا إن كانت لديك. أحيانًا يعرض التجار توصيلة مجانية. الأجرة تحسب كل دائرة في الطريق."
 
@@ -4556,6 +4568,9 @@ msgstr "لا يدين لهذا بشيء."
 msgid "He wakes the next morning, still worn out."
 msgstr "يستيقظ صباح اليوم التالي، وما زال منهكًا."
 
+msgid "He won the prize!"
+msgstr "ربح الجائزة!"
+
 msgid "Head start"
 msgstr "سبق"
 
@@ -4729,6 +4744,11 @@ msgstr "العب بالضغط المستمر: أبقِ إصبعًا على ال�
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
 msgstr "اضغط مطوّلًا لتضغط القشرة، وأفلت لتفتحها. توقّف داخل التموّج: إن ضغطت بقوة صارت مُرّة."
 
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
+msgstr "اضغط مطوّلًا لرفع المطرقة، وأفلت حين يصطفّ رأس المسمار تحت العلامة الذهبية. الضربة المائلة تثني المسمار. من يغرز مسماره أولًا يفوز."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "تتسع لأربع سانبي بجانب الصنارة."
@@ -4890,6 +4910,9 @@ msgstr "دخلت!"
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
 msgstr "خريطة رسم بالحبر"
+
+msgid "< Inn"
+msgstr "< النُّزُل"
 
 msgid "Inn"
 msgstr "النُّزُل"
@@ -6199,6 +6222,9 @@ msgstr "الكرات لا تكفي."
 msgid "Not enough money for it yet"
 msgstr "المال لا يكفي بعد"
 
+msgid "Not his night. Maybe tomorrow."
+msgstr "ليست ليلته. ربما غدًا."
+
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
 msgstr "غير معروفة بعد: لم يحمل سينوي %s قط."
@@ -6882,6 +6908,9 @@ msgstr "العب معها"
 #, c-format
 msgid "Played %s"
 msgstr "شُغِّل %s"
+
+msgid "Played tonight. Come back tomorrow night."
+msgstr "لُعبت الليلة. عد ليلة الغد."
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
@@ -8724,6 +8753,9 @@ msgstr "ساحل عاصف"
 msgid "Story"
 msgstr "القصة"
 
+msgid "Straight!"
+msgstr "استقام!"
+
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "سلسلة %d (الأفضل %d)"
@@ -8746,6 +8778,9 @@ msgstr "بحيرة صنديث"
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
 msgstr "دمية قماش من صنديث"
+
+msgid "Sunk it!"
+msgstr "غُرز!"
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
@@ -9025,6 +9060,12 @@ msgstr "أرصفة تيستي ليف"
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
 msgstr "دمية قماش من تيستي ليف"
+
+msgid "Tavern"
+msgstr "الحانة"
+
+msgid "Tavern games, played for a small prize. Each one once a night."
+msgstr "ألعاب الحانة، على جائزة صغيرة. كل لعبة مرة في الليلة."
 
 msgid "TBD"
 msgstr "لم يُحدَّد"
@@ -9580,6 +9621,9 @@ msgstr "خريطة العالم على رقّ محروق، أطرافه متفح
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "أسوأ ما في البحيرة الفاترة، ليلًا. صعقاتها أسرع، ولا تتعب أبدًا."
 
+msgid "Their turn..."
+msgstr "دورهم..."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "لا سوق هنا. كرورو يبادل السمك بسمك آخر أو بكنوز، بضعة عروض في اليوم."
 
@@ -9588,6 +9632,9 @@ msgstr "لا مكان في الحقيبة."
 
 msgid "There's no toy store here."
 msgstr "لا يوجد متجر ألعاب هنا."
+
+msgid "They won!"
+msgstr "فازوا هم!"
 
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "تحدّثوا فيما بينهم. كل ديون المُرابين صارت دينًا واحدًا، يجمعه أي مُرابٍ منهم، ولا أحد منهم يعقد صفقات أو يُقرض بعد الآن."
@@ -10436,6 +10483,10 @@ msgstr "افز بكل لعبة صنع."
 msgid "Win every land game."
 msgstr "اربح كل الألعاب البرية."
 
+#, c-format
+msgid "Win: %s"
+msgstr "الفوز: %s"
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "ريشة وينغا"
@@ -10502,6 +10553,11 @@ msgstr "فوز %d خسارة %d سلسلة %d مستوى %.1f"
 #, c-format
 msgid "Won %d, lost %d"
 msgstr "فاز %d، خسر %d"
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
+msgstr "دقّ المسمار"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
@@ -10670,6 +10726,9 @@ msgstr "عاد حفظك."
 
 msgid "Your rod"
 msgstr "صنارتك"
+
+msgid "Your swing!"
+msgstr "ضربتك!"
 
 msgid "Your turn: drum it back!"
 msgstr "دورك: ردّ بالطبل!"

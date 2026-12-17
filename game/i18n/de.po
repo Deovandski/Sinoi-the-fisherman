@@ -1099,6 +1099,9 @@ msgstr "Zurück nach %s"
 msgid "Back to the map"
 msgstr "Zurück zur Karte"
 
+msgid "Back to the tavern"
+msgstr "Zurück in die Schenke"
+
 msgid "Background & Day/Night Cycle"
 msgstr "Hintergrund & Tag-Nacht-Wechsel"
 
@@ -1256,6 +1259,9 @@ msgstr "Im Rückstand bei Forway und einem Hai"
 
 msgid "bell (up, then down)"
 msgstr "Glocke (hoch, dann runter)"
+
+msgid "Bent!"
+msgstr "Verbogen!"
 
 msgid "Better fish"
 msgstr "Bessere Fische"
@@ -1899,6 +1905,9 @@ msgstr "Räum die Gewässer auf"
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "Sauberes Wasser"
+
+msgid "Clean!"
+msgstr "Sauber!"
 
 #, c-format
 msgid "Clean: %s (%s)"
@@ -3808,6 +3817,9 @@ msgstr "Alles durchsuchen"
 msgid "Go to sleep"
 msgstr "Geh schlafen"
 
+msgid "Go to the tavern"
+msgstr "In die Schenke"
+
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Reise zu diesem Ort. Dreh die Rolle, um zu wählen wie: der Sammelwagen des Königreichs (oder das Sammelboot auf See) zum normalen Fahrpreis, zu Fuß gratis, aber langsamer, ein Privatwagen mit Koje und Begleitschutz oder, mit einem Egua, reiten. Manchmal bieten Händler eine Gratisfahrt an. Der Fahrpreis zählt jeden Kreis auf dem Weg."
 
@@ -4388,6 +4400,9 @@ msgstr "Diesem schuldet er nichts."
 msgid "He wakes the next morning, still worn out."
 msgstr "Er wacht am nächsten Morgen auf, immer noch erschöpft."
 
+msgid "He won the prize!"
+msgstr "Er hat den Preis gewonnen!"
+
 msgid "Head start"
 msgstr "Vorsprung"
 
@@ -4561,6 +4576,11 @@ msgstr "Halten zum Spielen: lass einen Finger drauf"
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
 msgstr "Halte gedrückt, um auf die Schale zu drücken, lass los, um sie zu öffnen. Hör innerhalb der Welle auf: zu fest gedrückt, wird sie bitter."
 
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
+msgstr "Halte, um den Hammer zu heben, und lass los, wenn der Nagelkopf unter der goldenen Marke steht. Ein Streifschlag verbiegt ihn. Wer den Nagel zuerst versenkt, gewinnt."
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Fasst 4 Sanbi neben der Rute."
@@ -4722,6 +4742,9 @@ msgstr "Drin!"
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
 msgstr "Tuschezeichnungskarte"
+
+msgid "< Inn"
+msgstr "< Gasthaus"
 
 msgid "Inn"
 msgstr "Gasthaus"
@@ -6023,6 +6046,9 @@ msgstr "Nicht genug Kugeln."
 msgid "Not enough money for it yet"
 msgstr "Noch nicht genug Geld dafür"
 
+msgid "Not his night. Maybe tomorrow."
+msgstr "Nicht seine Nacht. Vielleicht morgen."
+
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
 msgstr "Noch unbekannt: Sinoi hatte noch nie %s."
@@ -6694,6 +6720,9 @@ msgstr "Mit ihnen spielen"
 #, c-format
 msgid "Played %s"
 msgstr "%s abgespielt"
+
+msgid "Played tonight. Come back tomorrow night."
+msgstr "Heute Nacht schon gespielt. Komm morgen Nacht wieder."
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
@@ -8504,6 +8533,9 @@ msgstr "Stürmische Küste"
 msgid "Story"
 msgstr "Geschichte"
 
+msgid "Straight!"
+msgstr "Gerade!"
+
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "Serie %d (beste %d)"
@@ -8526,6 +8558,9 @@ msgstr "See bei Sundeath"
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
 msgstr "Stoffpuppe aus Sundeath"
+
+msgid "Sunk it!"
+msgstr "Versenkt!"
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
@@ -8805,6 +8840,12 @@ msgstr "Docks von Tastyleaf"
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
 msgstr "Stoffpuppe aus Tastyleaf"
+
+msgid "Tavern"
+msgstr "Schenke"
+
+msgid "Tavern games, played for a small prize. Each one once a night."
+msgstr "Schenkenspiele um einen kleinen Preis. Jedes einmal pro Nacht."
 
 msgid "TBD"
 msgstr "Offen"
@@ -9356,6 +9397,9 @@ msgstr "Die Weltkarte auf versengtem Pergament, an den Rändern verbrannt."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "Das Schlimmste im Lauwarmer See, nachts. Seine Stöße kommen schneller, und er wird nie müde."
 
+msgid "Their turn..."
+msgstr "Die anderen sind dran ..."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Hier gibt es keinen Markt. Ein Cruro tauscht Fische gegen andere Fische oder Schätze, ein paar Angebote am Tag."
 
@@ -9364,6 +9408,9 @@ msgstr "Im Rucksack ist kein Platz."
 
 msgid "There's no toy store here."
 msgstr "Hier gibt es keinen Spielzeugladen."
+
+msgid "They won!"
+msgstr "Die haben gewonnen!"
 
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "Sie haben geredet. Alle Schulden bei den Haien sind jetzt eine, jeder Hai treibt sie ein, und keiner macht mehr Deals oder verleiht etwas."
@@ -10204,6 +10251,10 @@ msgstr "Gewinne jedes Bastelspiel."
 msgid "Win every land game."
 msgstr "Gewinn jedes Landspiel."
 
+#, c-format
+msgid "Win: %s"
+msgstr "Sieg: %s"
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "Winga-Feder"
@@ -10266,6 +10317,11 @@ msgstr "Siege %d Niederlagen %d Serie %d Lv %.1f"
 #, c-format
 msgid "Won %d, lost %d"
 msgstr "%d gewonnen, %d verloren"
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
+msgstr "Nageln"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
@@ -10430,6 +10486,9 @@ msgstr "Dein eigener Spielstand ist zurück."
 
 msgid "Your rod"
 msgstr "Deine Rute"
+
+msgid "Your swing!"
+msgstr "Dein Schlag!"
 
 msgid "Your turn: drum it back!"
 msgstr "Du bist dran: Trommle es zurück!"

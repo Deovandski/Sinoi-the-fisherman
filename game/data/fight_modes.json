@@ -358,6 +358,19 @@
 			"tuning": {"spacing": [2.2, 2.0], "pack": [1.0, 2.6], "speed": [16, 26], "cone": [38, 22], "scare": [0.4, 0.6], "fill": [0.13, 0.12], "drain": [0.1, 0.14]}
 		},
 		{
+			"id": "wood_hammer",
+			"name": "Wood Hammering",
+			"script": "res://scripts/fight/modes/wood_hammer.gd",
+			"land_only": true,
+			"ground": "2b2118",
+			"ground_lcd": "cbb595",
+			"fingers": 1,
+			"kind": "timing",
+			"hint": "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins.",
+			"gap": 0,
+			"tuning": {"sway": [1.8, 1.1], "window": [0.4, 0.25], "raise": [0.8, 0.7], "sink": [0.22, 0.16], "rivals": [2, 2], "rival_skill": [0.35, 0.7]}
+		},
+		{
 			"id": "net_haul",
 			"name": "Into the School",
 			"script": "res://scripts/fight/modes/net_sweep.gd",

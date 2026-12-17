@@ -1099,6 +1099,9 @@ msgstr "%s वापस जाएँ"
 msgid "Back to the map"
 msgstr "नक्शे पर लौटें"
 
+msgid "Back to the tavern"
+msgstr "शराबख़ाने लौटें"
+
 msgid "Background & Day/Night Cycle"
 msgstr "पृष्ठभूमि और दिन/रात चक्र"
 
@@ -1256,6 +1259,9 @@ msgstr "फ़ॉरवे और सूदख़ोर दोनों का �
 
 msgid "bell (up, then down)"
 msgstr "घंटी (ऊपर, फिर नीचे)"
+
+msgid "Bent!"
+msgstr "मुड़ गई!"
 
 msgid "Better fish"
 msgstr "बेहतर मछलियाँ"
@@ -1899,6 +1905,9 @@ msgstr "पानी साफ़ करो"
 #. data/achievements.json: clean_waters.name
 msgid "Clean Waters"
 msgstr "साफ़ पानी"
+
+msgid "Clean!"
+msgstr "साफ़!"
 
 #, c-format
 msgid "Clean: %s (%s)"
@@ -3808,6 +3817,9 @@ msgstr "सब छान मारो"
 msgid "Go to sleep"
 msgstr "सो जाओ"
 
+msgid "Go to the tavern"
+msgstr "शराबख़ाने जाएँ"
+
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "इस जगह जाएँ। तरीक़ा चुनने के लिए रील घुमाएँ: सामान्य किराए पर राज्य की साझा गाड़ी (समंदर में साझा नाव), मुफ़्त पर धीमा पैदल, बर्थ और रक्षक वाली निजी गाड़ी, या एगुआ हो तो उस पर सवारी। कभी-कभी व्यापारी मुफ़्त सवारी देते हैं। किराया रास्ते के हर घेरे को गिनता है।"
 
@@ -4388,6 +4400,9 @@ msgstr "इसका उस पर कुछ बकाया नहीं।"
 msgid "He wakes the next morning, still worn out."
 msgstr "वह अगली सुबह जागता है, अब भी थका हुआ।"
 
+msgid "He won the prize!"
+msgstr "उसने इनाम जीत लिया!"
+
 msgid "Head start"
 msgstr "बढ़त"
 
@@ -4561,6 +4576,11 @@ msgstr "दबाकर खेलें: एक उँगली टिकाए 
 msgid "Hold to press the skin, let go to open it. Stop inside the ripple: press too hard and it turns bitter."
 msgstr "छिलका दबाने के लिए दबाए रखो, खोलने के लिए छोड़ो। लहर के अंदर रुको: ज़्यादा दबाया तो कड़वा हो जाता है।"
 
+#. data/fight_modes.json: wood_hammer.hint
+#. data/land_games.json: wood_hammering.hint (how to play it)
+msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
+msgstr "हथौड़ा उठाने के लिए दबाए रखो, और जब कील का सिर सुनहरे निशान के नीचे आए तब छोड़ दो। तिरछी चोट कील मोड़ देती है। जो पहले कील ठोक दे, वह जीतता है।"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "बंसी के साथ 4 सनबी आती हैं।"
@@ -4722,6 +4742,9 @@ msgstr "अंदर!"
 #. data/styles.json: ink_map.name (a look sold at a style shop)
 msgid "Ink sketch map"
 msgstr "स्याही रेखाचित्र नक्शा"
+
+msgid "< Inn"
+msgstr "< सराय"
 
 msgid "Inn"
 msgstr "सराय"
@@ -6023,6 +6046,9 @@ msgstr "गेंदें काफ़ी नहीं हैं।"
 msgid "Not enough money for it yet"
 msgstr "अभी इसके लिए पैसे कम हैं"
 
+msgid "Not his night. Maybe tomorrow."
+msgstr "आज उसकी रात नहीं। शायद कल।"
+
 #, c-format
 msgid "Not known yet: Sinoi has never held %s."
 msgstr "अभी पता नहीं: सिनोई के पास कभी %s नहीं रहा।"
@@ -6694,6 +6720,9 @@ msgstr "उनके साथ खेलें"
 #, c-format
 msgid "Played %s"
 msgstr "%s बजाया"
+
+msgid "Played tonight. Come back tomorrow night."
+msgstr "आज रात खेल चुके। कल रात फिर आना।"
 
 #. data/road_events.json: saynas.title (an event on the road; kid friendly, plain words)
 msgid "Playful Saynas"
@@ -8504,6 +8533,9 @@ msgstr "तूफ़ानी तट"
 msgid "Story"
 msgstr "कहानी"
 
+msgid "Straight!"
+msgstr "सीधी हो गई!"
+
 #, c-format
 msgid "Streak %d (best %d)"
 msgstr "लगातार %d (सबसे अच्छा %d)"
@@ -8526,6 +8558,9 @@ msgstr "सनडेथ झील"
 #. data/itanema.json: gifts.doll_sundeath.name
 msgid "Sundeath rag doll"
 msgstr "सनडेथ की कपड़े की गुड़िया"
+
+msgid "Sunk it!"
+msgstr "ठुक गई!"
 
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
@@ -8805,6 +8840,12 @@ msgstr "टेस्टीलीफ़ घाट"
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
 msgstr "टेस्टीलीफ़ की कपड़े की गुड़िया"
+
+msgid "Tavern"
+msgstr "शराबख़ाना"
+
+msgid "Tavern games, played for a small prize. Each one once a night."
+msgstr "शराबख़ाने के खेल, छोटे इनाम के लिए। हर खेल रात में एक बार।"
 
 msgid "TBD"
 msgstr "तय नहीं"
@@ -9356,6 +9397,9 @@ msgstr "झुलसे चर्मपत्र पर दुनिया क�
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "रात में गुनगुनी झील की सबसे बुरी चीज़। इसके झटके तेज़ आते हैं, और यह कभी नहीं थकती।"
 
+msgid "Their turn..."
+msgstr "उनकी बारी..."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "यहाँ बाज़ार नहीं है। एक क्रूरो मछली के बदले दूसरी मछली या ख़ज़ाना देता है, दिन में कुछ सौदे।"
 
@@ -9364,6 +9408,9 @@ msgstr "बैकपैक में जगह नहीं है।"
 
 msgid "There's no toy store here."
 msgstr "यहाँ खिलौनों की कोई दुकान नहीं है।"
+
+msgid "They won!"
+msgstr "वे जीत गए!"
 
 msgid "They've talked. Every shark debt is one now, every shark collects it, and none of them deals or lends any more."
 msgstr "उन्होंने आपस में बात कर ली है। सूदखोरों का सारा कर्ज़ अब एक है, हर सूदखोर उसे वसूलता है, और अब कोई सौदा या कर्ज़ नहीं देता।"
@@ -10204,6 +10251,10 @@ msgstr "हर क्राफ़्ट खेल जीतो।"
 msgid "Win every land game."
 msgstr "हर ज़मीनी खेल जीतें।"
 
+#, c-format
+msgid "Win: %s"
+msgstr "जीत: %s"
+
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "विंगा का पंख"
@@ -10266,6 +10317,11 @@ msgstr "जीत %d हार %d लगातार %d स्तर %.1f"
 #, c-format
 msgid "Won %d, lost %d"
 msgstr "%d जीते, %d हारे"
+
+#. data/fight_modes.json: wood_hammer.name
+#. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
+msgid "Wood Hammering"
+msgstr "कील ठोको"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
@@ -10430,6 +10486,9 @@ msgstr "आपका अपना सेव वापस आ गया।"
 
 msgid "Your rod"
 msgstr "आपकी छड़"
+
+msgid "Your swing!"
+msgstr "तुम्हारी चोट!"
 
 msgid "Your turn: drum it back!"
 msgstr "तुम्हारी बारी: ढोल से लौटाओ!"

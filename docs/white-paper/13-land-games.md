@@ -74,6 +74,13 @@ Night at Sinoi's camp. Wozens hunt at night and their interface makes them near 
 - **On the road:** the Wozen pack's **Keep watch!** (Scare Them Off went: it played nowhere else, and Crab Thieves stays for Shoo the Soreno), and a new event, **The Blue Wozens at night** (Forway Plains and the Sanbi coast, half as likely as their daytime "donation"): pay them, or keep watch, with the light showing a bandit in a blue hat (`hero_bandit`).
 - The CPU points straight at the nearest one, so it wins every night up to difficulty 6, most at 8, and none at 10, where three come at once; a person dragging round the fire finds it harder *(the numbers are Claude's first guess)*.
 
+## The tavern and Wood Hammering ([#744](https://github.com/Deovandski/Sinoi-the-fisherman/issues/744))
+
+The World Lore's tavern games are "usually done in taverns" (Sports, Games and Passtime.md), so they get one: the inn screen of any place with an inn Sinoi can pay for has a **Tavern** card, and the tavern (`TavernScreen`, `Tavern`) lists its games. Each is a land game, played once a night, won or lost (the save's `play.tavern`, version 79); won, it pays its prize. Bone Sack (#743) and the inn table games (#742) are meant to join the same list. Deovandski approved Wood Hammering on 2026-12-13.
+
+- **Wood Hammering** (`wood_hammer`, its own land engine; the lore's Isekai history is Hammerschlagen): Sinoi and two rivals, a nail each in a stump, one swing each in turn, first to sink his nail wins. Hold to raise the hammer (higher, harder), let go when the swaying nail head lines up under the gold mark. A clean hit drives it in; a glancing one bends it, and a bent nail sways wider until a clean hit straightens it (and goes only half as far). The meter is how far his nail is in, so it starts nearly empty and fills to win; a rival sinking first empties it. Harder: a faster sway, a narrower window, harder wood and better rivals. A Timing game: hold and let go anywhere, A on a controller, Space on the keyboard; Generous timing widens the window. Prize: 8 pearls.
+- The CPU at the tavern's difficulty: skill 2 never wins, 5 wins 8 of 20, 8 and 10 every time *(the numbers are Claude's first guess)*.
+
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
 Research by Deovandski and Claude. The stress test once had nobody win Ride the Swell in time. Wave Ride's retune (#338, a smooth landing fills 0.16, was 0.08) fixed that for the escape too, because the escape had no tuning of its own. That left a cliff: at the road's difficulty, a middling CPU (skill 5) won 1 ride in 30, and a good one (skill 7) won 27.

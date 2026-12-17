@@ -97,7 +97,22 @@ func _build() -> void:
 			_box.add_child(_rough(full, now))
 		else:
 			_box.add_child(_inn_card(Inn.tier(str(id)), full, now))
+	# The tavern's games (#744), wherever there's an inn to pay for.
+	if Tavern.here(_save):
+		_box.add_child(_tavern_card())
 	_box.add_child(_label(tr("Back home in %s, Sinoi sleeps for free and wakes with full energy.") % tr(Inn.home()), 7, Color("8b9bb4")))
+
+
+## The Tavern card (#744): its games, played for a small prize, once a night.
+func _tavern_card() -> PanelContainer:
+	var card := _card(Color("8f563b"))
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	card.add_child(col)
+	col.add_child(_label(tr("Tavern"), 9, Color("f3e3b3")))
+	col.add_child(_label(tr("Tavern games, played for a small prize. Each one once a night."), 7, Color("c0cbdc")))
+	col.add_child(UiParts.button(tr("Go to the tavern"), func(): get_tree().change_scene_to_file(TavernScreen.SCENE)))
+	return card
 
 
 func _inn_card(t: Dictionary, full: int, now: int) -> PanelContainer:
