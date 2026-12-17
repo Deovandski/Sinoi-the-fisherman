@@ -336,6 +336,9 @@ func _reach_stop() -> void:
 	if str(roll.get("kind", "")) == "omen":
 		# The rest stay a line in the footer (Deo: "Otherwise having it in the footer is fine").
 		_say(tr(str(RoadEvents.omen(str(roll.id)).get("text", ""))), Color("9fc3d6"))
+	elif str(roll.get("kind", "")) == "forage":
+		# Something by the roadside (issue #747), into the backpack, a line in the footer.
+		_say(RoadEvents.forage_words(_save, roll), Color("63c74d"))
 	elif _line_rng.randf() < RoadLines.chance("circle", _since_line):
 		mumble("circle")
 	_after_circle(i)

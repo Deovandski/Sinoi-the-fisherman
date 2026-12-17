@@ -240,6 +240,19 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			road.call("_say", longest)
 			await _frames()
 			_check(code, "journey › a rumour in the footer", road)
+			# A roadside find (issue #747), on a copy so the save keeps its backpack.
+			var picked: Dictionary = save.duplicate(true)
+			picked.play.backpack = {}
+			road.call("_say", RoadEvents.forage_words(picked, {"kind": "forage", "item": "junk_greenbread_beans", "count": 3}))
+			await _frames()
+			_check(code, "journey › a roadside find", road)
+			# A won land game's loot on the road card, one that didn't fit.
+			var card := RoadEventCard.new()
+			road.add_child(card)
+			card.show_result(tr("Made it!"), [{"what": "found", "amount": 3, "name": tr("Greenbread Beans"), "packed": true}, {"what": "found", "amount": 1, "name": tr("Somebody's False Teeth"), "packed": false}])
+			await _frames()
+			_check(code, "journey › loot on the road card", road)
+			card.queue_free()
 			var fish := FishCatalog.at_place("Sanbi").filter(func(f): return FishCatalog.can_be_legend(f))
 			road.call("_legend_word", {"kind": "legend", "fish": str(fish[0].id), "place": "Sanbi"}, int(save.play.get("day", 1)), 0)
 			await _frames()

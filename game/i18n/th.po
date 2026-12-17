@@ -55,6 +55,10 @@ msgstr "ฝูงบาการิซา"
 msgid "A bandit camp, left behind"
 msgstr "ค่ายโจรที่ถูกทิ้งไว้"
 
+#. data/junk.json: junk_cocona.lore (a line about it)
+msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
+msgstr "ผลไม้ชายหาดขนาดสองเท่าของมะพร้าว ผ่าลูกหนึ่งก็เหมือนเปิดกล่องสุ่ม"
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "ลูกปัดแก้วที่คลองในหนองน้ำขัดจนเรียบ ชาวครูโรนับเป็นสมบัติอย่างหนึ่ง"
@@ -198,6 +202,10 @@ msgstr "ซันบียักษ์โผล่ขึ้นข้างเร
 #. data/fish.json: serrame.description
 msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
 msgstr "ปลาฉนากร่อนที่หมดแรง โต้คลื่นของมัน ปัดเศษลอยน้ำออกจากสาย แล้วพุ่งฉมวกตอนมันร่อนผ่าน"
+
+#. data/junk.json: junk_emerenthy.lore (a line about it)
+msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
+msgstr "ดอกไม้ป่าเรืองแสง เขย่าแล้วเป็นคบเพลิงฉุกเฉิน แต่อยู่ได้ไม่นาน"
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
 msgid "A gold blanket from Gandew's tailor, sold at Flatland."
@@ -750,6 +758,10 @@ msgstr "ฝูงโวเซน"
 msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr "ปลากินพืชตัวย่นที่ดูดซับได้ทุกอย่าง หายากเมื่อลงใต้มาไกลขนาดนี้ จับให้แน่นตอนมันมุดลง"
 
+#. data/junk.json: junk_gosutam.lore (a line about it)
+msgid "A yard-tree fruit. Open it carefully: press too hard and it turns bitter."
+msgstr "ผลไม้จากต้นในสวนบ้าน แกะเบา ๆ นะ กดแรงไปจะขม"
+
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
 msgstr "เต่าเกาะตัวเล็ก (ตัวใหญ่ไม่มีใครยุ่ง) รักษาความลึก ไล่ปูออกจากตัวมัน แล้วจับด้วยสองนิ้ว"
@@ -1071,6 +1083,10 @@ msgstr "แบดวอเตอร์คือที่ที่สิ่งม
 msgid "Bag %d/%d"
 msgstr "ถุง %d/%d"
 
+#. data/junk.json: junk_bagarisa_fur.name (junk or treasure from the World Lore)
+msgid "Bagarisa Fur"
+msgstr "ขนบาการิซา"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "จมูกบาการิซาใส่ชีส"
@@ -1249,6 +1265,10 @@ msgstr "ไส้กรอกบลัด"
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "ผ้าห่มสีน้ำเงิน"
+
+#. data/junk.json: junk_lehuj.lore (a line about it)
+msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
+msgstr "หญ้าสีฟ้า ยาประจำสำหรับอาการเมาค้าง สารพิษ และยาพิษ"
 
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
@@ -1446,6 +1466,10 @@ msgstr "ข้างกองไฟ"
 
 msgid "By the fire."
 msgstr "ข้างกองไฟ"
+
+#, c-format
+msgid "By the roadside, Sinoi picks some %s (%d)."
+msgstr "ข้างทาง ซีนอยเก็บ%sมานิดหน่อย (%d)"
 
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
@@ -1783,6 +1807,10 @@ msgstr "งุ่มง่าม"
 #. data/places.json: Ganyrami.water
 msgid "Coast"
 msgstr "ชายฝั่ง"
+
+#. data/junk.json: junk_cocona.name (junk or treasure from the World Lore)
+msgid "Cocona"
+msgstr "โคโคนา"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
@@ -2651,6 +2679,10 @@ msgstr "ลิฟต์ขึ้น: %s"
 msgid "Embassy"
 msgstr "สถานทูต"
 
+#. data/junk.json: junk_emerenthy.name (junk or treasure from the World Lore)
+msgid "Emerenthy"
+msgstr "เอเมเรนธี"
+
 msgid "Empty"
 msgstr "ล้าง"
 
@@ -3223,6 +3255,10 @@ msgstr "พบแถว %s"
 msgid "Found: %s"
 msgstr "พบ: %s"
 
+#, c-format
+msgid "Found: %s (%d)."
+msgstr "พบ: %s (%d)"
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "สี่ฤดู"
@@ -3445,6 +3481,10 @@ msgstr "ของขวัญที่วิงกากำลังส่ง: %
 msgid "Gilded hook"
 msgstr "ตะขอชุบทอง"
 
+#. data/junk.json: junk_girdol_flowers.name (junk or treasure from the World Lore)
+msgid "Girdol Flowers"
+msgstr "ดอกเกอร์ดอล"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3565,6 +3605,10 @@ msgstr "ปลา’ดี’"
 msgid "Goo’haul’ dis’ tim’"
 msgstr "รอบ’นี้’ได้’เยอะ’"
 
+#. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
+msgid "Gosutam"
+msgstr "โกซูตัม"
+
 #, c-format
 msgid "Got %s."
 msgstr "ได้%s"
@@ -3602,6 +3646,18 @@ msgstr "โรงแรมกรีนเซอร์เคิล"
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
 msgstr "แสงเขียวบนจอดำ สีเขียวของฟรีอิช"
+
+#. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
+msgid "Greenbread Beans"
+msgstr "เมล็ดกรีนเบรด"
+
+#. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
+msgid "Greenbread Core"
+msgstr "แกนกรีนเบรด"
+
+#. data/junk.json: junk_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
+msgstr "เมล็ดกรีนเบรด ขนาดราว 2 ซม. คั่วแล้วรสเหมือนช็อกโกแลต"
 
 #. data/styles.json: plain_line.about (a look sold at a style shop)
 msgid "Grey line, nothing fancy."
@@ -4090,6 +4146,10 @@ msgstr "ที่นี่"
 
 msgid "Hidden achievement"
 msgstr "ความสำเร็จที่ซ่อนอยู่"
+
+#. data/junk.json: junk_bagarisa_fur.lore (a line about it)
+msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
+msgstr "หนังและขนจากฝูง ให้ช่างฝีมือแปรรูป เหม็นมาก"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -4743,6 +4803,14 @@ msgstr "ได้ตำนานมาแล้ว"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s ในตำนาน"
+
+#. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
+msgid "Lehuj"
+msgstr "เลฮุจ"
+
+#. data/junk.json: junk_girdol_flowers.lore (a line about it)
+msgid "Lemony and soothing as a tea. Too much upsets the stomach."
+msgstr "ชงเป็นชารสมะนาวช่วยให้ท้องสบาย ดื่มมากไปจะปวดท้อง"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Lend him some"
@@ -8305,6 +8373,10 @@ msgstr "แบบหลากสี ใช้ทำกระดุมและ�
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "ปะการังบดเป็นหมึกขาว บรรจุในขวดเล็ก ขายได้มากกว่าปะการัง"
+
+#. data/junk.json: junk_greenbread_core.lore (a line about it)
+msgid "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari."
+msgstr "แกนของผลกรีนเบรดที่ร่วงลงมา ใช้ทำไม้กระดูกร่วมกับกระดูก เหล็ก และนาริบด"
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"

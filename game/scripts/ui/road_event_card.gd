@@ -165,6 +165,11 @@ func _line(l: Dictionary) -> Control:
 			if not bool(l.get("packed", true)):
 				caught += " " + tr("No room in the backpack: it waits in the hand.")
 			return _label(caught, 7, good)
+		"found":   # forage and finds (issue #747)
+			var found := tr("Found: %s (%d).") % [str(l.get("name", "")), n]
+			if not bool(l.get("packed", true)):
+				found += " " + tr("No room in the backpack: it waits in the hand.")
+			return _label(found, 7, good)
 		"camp":
 			return _label(tr("Sinoi will sleep at the merchants' campfire tonight."), 7, good)
 		"egua":

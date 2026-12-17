@@ -55,6 +55,10 @@ msgstr "قطيع باغاريسا"
 msgid "A bandit camp, left behind"
 msgstr "مخيّم لصوص مهجور"
 
+#. data/junk.json: junk_cocona.lore (a line about it)
+msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
+msgstr "ثمرة شاطئية بضعف حجم جوز الهند. فتح واحدة يشبه فتح صندوق غنائم."
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "خرزة زجاج صقلتها قنوات المستنقع. يعدّها الكرورو من كنوزهم."
@@ -198,6 +202,10 @@ msgstr "سانبي عملاق يطفو بجانب القارب ويحدّق في
 #. data/fish.json: serrame.description
 msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
 msgstr "سمكة منشار تنزلق ثم تنهك. اركب موجتها، وأبعد الحطام الطافي عن خيطك، ثم ارمِها بالحربة وهي تمرّ."
+
+#. data/junk.json: junk_emerenthy.lore (a line about it)
+msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
+msgstr "زهرة غابة متوهجة. إذا هُزّت صارت شعلة طوارئ، لكنها لا تدوم طويلًا."
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
 msgid "A gold blanket from Gandew's tailor, sold at Flatland."
@@ -760,6 +768,10 @@ msgstr "قطيع ووزن"
 msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr "سمكة راعية مجعدة تمتص كل شيء. نادرة في هذا الجنوب: تمسّك بها حين تحفر."
 
+#. data/junk.json: junk_gosutam.lore (a line about it)
+msgid "A yard-tree fruit. Open it carefully: press too hard and it turns bitter."
+msgstr "ثمرة شجرة الحدائق المنزلية. افتحها بحذر: إن ضغطت بقوة صارت مُرّة."
+
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
 msgstr "سلحفاة جزيرة صغيرة (الكبيرة تُترك وشأنها). التزم بعمقها، وأبعد السلطعونات عنها، ثم أمسكها بإصبعين."
@@ -1091,6 +1103,10 @@ msgstr "بادووتر حيث تموت مخلوقات هاش. ساميينا ت�
 msgid "Bag %d/%d"
 msgstr "الحقيبة %d/%d"
 
+#. data/junk.json: junk_bagarisa_fur.name (junk or treasure from the World Lore)
+msgid "Bagarisa Fur"
+msgstr "فرو باغاريسا"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "أنف باغاريسا بالجبن"
@@ -1274,6 +1290,10 @@ msgstr "نقانق بلاد"
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "بطانية زرقاء"
+
+#. data/junk.json: junk_lehuj.lore (a line about it)
+msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
+msgstr "عشب أزرق، العلاج الأول لصداع الخمر والسموم."
 
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
@@ -1471,6 +1491,10 @@ msgstr "بجانب النار"
 
 msgid "By the fire."
 msgstr "بجانب النار."
+
+#, c-format
+msgid "By the roadside, Sinoi picks some %s (%d)."
+msgstr "على جانب الطريق، يقطف سينوي بعض %s (%d)."
 
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
@@ -1808,6 +1832,10 @@ msgstr "أخرق"
 #. data/places.json: Ganyrami.water
 msgid "Coast"
 msgstr "ساحل"
+
+#. data/junk.json: junk_cocona.name (junk or treasure from the World Lore)
+msgid "Cocona"
+msgstr "كوكونا"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
@@ -2821,6 +2849,10 @@ msgstr "المصعد صعودًا: %s"
 msgid "Embassy"
 msgstr "السفارة"
 
+#. data/junk.json: junk_emerenthy.name (junk or treasure from the World Lore)
+msgid "Emerenthy"
+msgstr "إيميرينثي"
+
 msgid "Empty"
 msgstr "إفراغ"
 
@@ -3398,6 +3430,10 @@ msgstr "يوجد حول %s"
 msgid "Found: %s"
 msgstr "عُثر على: %s"
 
+#, c-format
+msgid "Found: %s (%d)."
+msgstr "عُثر على: %s (%d)."
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "الفصول الأربعة"
@@ -3620,6 +3656,10 @@ msgstr "هدايا في الطريق مع وينغا: %d."
 msgid "Gilded hook"
 msgstr "خطّاف مذهّب"
 
+#. data/junk.json: junk_girdol_flowers.name (junk or treasure from the World Lore)
+msgid "Girdol Flowers"
+msgstr "أزهار غيردول"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3740,6 +3780,10 @@ msgstr "سمكة’منيحة’"
 msgid "Goo’haul’ dis’ tim’"
 msgstr "صيد’حلو’المرّة’دي’"
 
+#. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
+msgid "Gosutam"
+msgstr "غوسوتام"
+
 #, c-format
 msgid "Got %s."
 msgstr "حصل على %s."
@@ -3777,6 +3821,18 @@ msgstr "فندق غرين سيركل"
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
 msgstr "ضوء أخضر على شاشة سوداء، أخضر فريئيش."
+
+#. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
+msgid "Greenbread Beans"
+msgstr "بذور غرينبريد"
+
+#. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
+msgid "Greenbread Core"
+msgstr "لبّ غرينبريد"
+
+#. data/junk.json: junk_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
+msgstr "بذور غرينبريد، قطرها نحو 2 سم. محمّصةً طعمها كالشوكولاتة."
 
 #. data/styles.json: plain_line.about (a look sold at a style shop)
 msgid "Grey line, nothing fancy."
@@ -4300,6 +4356,10 @@ msgstr "هنا"
 
 msgid "Hidden achievement"
 msgstr "إنجاز مخفي"
+
+#. data/junk.json: junk_bagarisa_fur.lore (a line about it)
+msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
+msgstr "جلد وفرو من القطيع، يعمل عليه الحرفيون. رائحته فظيعة."
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -4958,6 +5018,14 @@ msgstr "أسطورة في الشبكة"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s أسطوري"
+
+#. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
+msgid "Lehuj"
+msgstr "ليهوج"
+
+#. data/junk.json: junk_girdol_flowers.lore (a line about it)
+msgid "Lemony and soothing as a tea. Too much upsets the stomach."
+msgstr "شاي بطعم الليمون ومهدّئ. الإكثار منه يزعج المعدة."
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Lend him some"
@@ -8580,6 +8648,10 @@ msgstr "الملوّنة، للأزرار والحُليّ الصغيرة."
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "المرجان مطحونًا حبرًا أبيض، معبّأً في القارورة. يُباع بأكثر من المرجان."
+
+#. data/junk.json: junk_greenbread_core.lore (a line about it)
+msgid "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari."
+msgstr "لبّ ثمرة غرينبريد سقطت. يدخل في خشب العظم مع العظم والحديد وناري المطحون."
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"

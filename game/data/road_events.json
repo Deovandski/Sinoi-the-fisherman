@@ -16,6 +16,8 @@
 		"It goes into the backpack, or waits in its hand when there's no room, and counts like any catch: journal, achievements, XP).",
 		"A 'play' choice has 'win' and 'lose' effects.",
 		"Danger sense (skills.json 'danger') counts the encounters ahead, then names them, then lets Sinoi slip past some.",
+		"'loot' (issue #747; Deovandski, 2026-12-13: \"I agree with all of it.\"), an effect: each entry's 'item' (a junk.json item, or 'junk' for any line junk) comes 'count' times [least, most], with its 'chance', into the backpack (or his hands). Won Duck and Dodge under a Greenbread, Greenbread core and beans; Dodge the Herd, Bagarisa fur; the guards share their Sabala bait; the bandits' leftovers hold line junk; the village festival hands out Gosutam.",
+		"'forage': when a circle has no encounter, omen or rumour, 'chances' › 'forage' is the chance Sinoi picks something by the roadside: one of the items whose 'regions' hold the road's region (the World Lore's Flora habitats: Cocona on the beaches and the delta, Gosutam from Freeish to Sanbi, Girdol on the lower plains, Lehuj in the whole lower region but the desert, Emerenthy in the Freeish forests), 'count' of them. It's a line in the footer, like an omen.",
 		"Every number is Claude's first guess: tune them here.",
 		"'weight' (optional, 1 by default) makes an event rarer or likelier among its region's.",
 		"'egua' ('child'): a tamed Egua left tied behind the cart, his if he has none (with one already, the effect's other parts only).",
@@ -23,7 +25,14 @@
 		"'legend' (issue #828, the road half of #728): word on the road that a legendary fish was seen at a fishing place near the road. It pops up and becomes a quest; for 'legend_rumour.days' days that fish's legends bite 'boost' times as often there."
 	],
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
-	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.04},
+	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.04, "forage": 0.06},
+	"forage": [
+		{"item": "junk_cocona", "regions": ["Sanbi Coast & Swamps", "Forway Plains & Roads"], "count": [1, 1]},
+		{"item": "junk_gosutam", "regions": ["Freeish Forests", "Sanbi Coast & Swamps"], "count": [1, 2]},
+		{"item": "junk_girdol_flowers", "regions": ["Forway Plains & Roads", "Buhraies Plains"], "count": [1, 3]},
+		{"item": "junk_lehuj", "regions": ["Forway Plains & Roads", "Buhraies Plains", "Freeish Forests", "Sanbi Coast & Swamps"], "count": [1, 2]},
+		{"item": "junk_emerenthy", "regions": ["Freeish Forests"], "count": [1, 3]}
+	],
 	"legend_rumour": {"days": 4, "boost": 6.0},
 	"school": {"water": "ocean", "bigger": 1.0, "streak": 5},
 	"seasons": {
@@ -37,7 +46,7 @@
 			"id": "bandit_leftovers", "kind": "bandits", "weight": 0.35, "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests"], "source": "A friend of Deovandski's and Deovandski, 2026-12-05 (issue #279)",
 			"title": "A bandit camp, left behind", "text": "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap.",
 			"choices": [
-				{"text": "Go through it all", "play": "sneak_across", "win": {"egua": "child", "pearls": 15}, "lose": {"pearls_pct": 10, "min": 10}},
+				{"text": "Go through it all", "play": "sneak_across", "win": {"egua": "child", "pearls": 15, "loot": [{"item": "junk", "count": [1, 2], "chance": 0.7}]}, "lose": {"pearls_pct": 10, "min": 10}},
 				{"text": "Push on: it's a trap", "do": {}}
 			]
 		},
@@ -54,7 +63,7 @@
 			"title": "A Bagarisa herd", "text": "A herd of Bagarisa blocks the road. They smell terrible and don't want to move.",
 			"choices": [
 				{"text": "Wait for them to pass", "do": {"energy": -1}},
-				{"text": "Run past them!", "play": "dodge_the_herd", "win": {}, "lose": {"energy": -2}}
+				{"text": "Run past them!", "play": "dodge_the_herd", "win": {"loot": [{"item": "junk_bagarisa_fur", "count": [1, 2], "chance": 0.6}]}, "lose": {"energy": -2}}
 			]
 		},
 		{
@@ -92,14 +101,14 @@
 			"id": "falling_greenbread", "kind": "weather", "regions": ["Freeish Forests"], "source": "Freeish Forests 4",
 			"title": "Falling Greenbread", "text": "A huge Greenbread fruit drops from high up. Look out!",
 			"choices": [
-				{"text": "Dodge it!", "play": "duck_and_dodge", "win": {}, "lose": {"energy": -2}}
+				{"text": "Dodge it!", "play": "duck_and_dodge", "win": {"loot": [{"item": "junk_greenbread_core", "count": [1, 1], "chance": 0.6}, {"item": "junk_greenbread_beans", "count": [1, 3], "chance": 0.8}]}, "lose": {"energy": -2}}
 			]
 		},
 		{
 			"id": "village_festival", "kind": "people", "good": true, "regions": ["Freeish Forests"], "source": "Freeish Forests 12",
 			"title": "A village festival", "text": "A village throws a party: free food, loud music and lots of dancing.",
 			"choices": [
-				{"text": "Join in", "do": {"energy": 2, "xp": 1}},
+				{"text": "Join in", "do": {"energy": 2, "xp": 1, "loot": [{"item": "junk_gosutam", "count": [1, 2], "chance": 0.6}]}},
 				{"text": "Keep going", "do": {}}
 			]
 		},
@@ -147,7 +156,7 @@
 			"id": "guards_fishing", "kind": "people", "good": true, "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 5",
 			"title": "Guards gone fishing", "text": "Off-duty Sanbi guards are fishing by the road and share their tricks.",
 			"choices": [
-				{"text": "Fish with them", "do": {"xp": 2, "energy": -1}},
+				{"text": "Fish with them", "do": {"xp": 2, "energy": -1, "loot": [{"item": "junk_sabala_bait", "count": [1, 2], "chance": 1.0}]}},
 				{"text": "Wave and keep going", "do": {}}
 			]
 		},

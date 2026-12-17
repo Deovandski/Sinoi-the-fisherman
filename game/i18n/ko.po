@@ -55,6 +55,10 @@ msgstr "바가리사 떼"
 msgid "A bandit camp, left behind"
 msgstr "버려진 산적 야영지"
 
+#. data/junk.json: junk_cocona.lore (a line about it)
+msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
+msgstr "코코넛 두 배만 한 바닷가 열매. 하나 까는 건 랜덤 박스를 여는 것 같다."
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "늪 수로가 매끈하게 다듬은 유리 구슬. 크루로들은 보물로 친다."
@@ -198,6 +202,10 @@ msgstr "거대한 산비가 배 옆에 떠올라 시노이를 똑바로 쳐다�
 #. data/fish.json: serrame.description
 msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
 msgstr "활공하다 지치는 톱가오리. 너울을 타고, 떠다니는 것들을 줄에서 밀어내고, 스쳐 지나갈 때 작살을 던지세요."
+
+#. data/junk.json: junk_emerenthy.lore (a line about it)
+msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
+msgstr "빛나는 숲속 꽃. 흔들면 비상용 횃불이 되지만 오래가진 않는다."
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
 msgid "A gold blanket from Gandew's tailor, sold at Flatland."
@@ -750,6 +758,10 @@ msgstr "워젠 무리"
 msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr "뭐든 빨아들이는 주름진 풀뜯이 물고기. 이렇게 남쪽에선 드물어요: 파고들 때 버텨요."
 
+#. data/junk.json: junk_gosutam.lore (a line about it)
+msgid "A yard-tree fruit. Open it carefully: press too hard and it turns bitter."
+msgstr "마당 나무의 열매. 조심해서 까야 한다: 너무 세게 누르면 쓴맛이 난다."
+
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
 msgstr "어린 섬거북(큰 것은 건드리지 않아요). 깊이를 지키고, 게를 쫓아낸 뒤, 두 손가락으로 잡으세요."
@@ -1071,6 +1083,10 @@ msgstr "배드워터는 해시 생물이 죽는 곳이에요. 사미에나는 �
 msgid "Bag %d/%d"
 msgstr "가방 %d/%d"
 
+#. data/junk.json: junk_bagarisa_fur.name (junk or treasure from the World Lore)
+msgid "Bagarisa Fur"
+msgstr "바가리사 모피"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "치즈를 곁들인 바가리사 코"
@@ -1249,6 +1265,10 @@ msgstr "블러드 소시지"
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "파란 담요"
+
+#. data/junk.json: junk_lehuj.lore (a line about it)
+msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
+msgstr "푸른 풀. 숙취, 독소, 독에 가장 먼저 찾는 약."
 
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
@@ -1446,6 +1466,10 @@ msgstr "모닥불 곁에서"
 
 msgid "By the fire."
 msgstr "모닥불 곁에서."
+
+#, c-format
+msgid "By the roadside, Sinoi picks some %s (%d)."
+msgstr "길가에서 시노이가 %s을(를) 조금 땄다 (%d)."
 
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
@@ -1783,6 +1807,10 @@ msgstr "서툰"
 #. data/places.json: Ganyrami.water
 msgid "Coast"
 msgstr "해안"
+
+#. data/junk.json: junk_cocona.name (junk or treasure from the World Lore)
+msgid "Cocona"
+msgstr "코코나"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
@@ -2651,6 +2679,10 @@ msgstr "승강기로 위로: %s"
 msgid "Embassy"
 msgstr "대사관"
 
+#. data/junk.json: junk_emerenthy.name (junk or treasure from the World Lore)
+msgid "Emerenthy"
+msgstr "에메렌시"
+
 msgid "Empty"
 msgstr "비우기"
 
@@ -3223,6 +3255,10 @@ msgstr "%s 주변에서 발견"
 msgid "Found: %s"
 msgstr "찾았다: %s"
 
+#, c-format
+msgid "Found: %s (%d)."
+msgstr "찾았다: %s (%d)."
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "사계절"
@@ -3445,6 +3481,10 @@ msgstr "Winga로 가는 중인 선물: %d."
 msgid "Gilded hook"
 msgstr "금도금 바늘"
 
+#. data/junk.json: junk_girdol_flowers.name (junk or treasure from the World Lore)
+msgid "Girdol Flowers"
+msgstr "기르돌 꽃"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3565,6 +3605,10 @@ msgstr "좋’은’고’기’"
 msgid "Goo’haul’ dis’ tim’"
 msgstr "이’번’엔’많’이’잡’았’어’"
 
+#. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
+msgid "Gosutam"
+msgstr "고수탐"
+
 #, c-format
 msgid "Got %s."
 msgstr "%s을(를) 얻었어요."
@@ -3602,6 +3646,18 @@ msgstr "그린 서클 호텔"
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
 msgstr "검은 화면에 초록 빛, 프리이시의 초록."
+
+#. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
+msgid "Greenbread Beans"
+msgstr "그린브레드 씨앗"
+
+#. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
+msgid "Greenbread Core"
+msgstr "그린브레드 심"
+
+#. data/junk.json: junk_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
+msgstr "그린브레드 씨앗. 지름 2cm쯤. 볶으면 초콜릿 맛이 난다."
 
 #. data/styles.json: plain_line.about (a look sold at a style shop)
 msgid "Grey line, nothing fancy."
@@ -4090,6 +4146,10 @@ msgstr "여기"
 
 msgid "Hidden achievement"
 msgstr "숨겨진 업적"
+
+#. data/junk.json: junk_bagarisa_fur.lore (a line about it)
+msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
+msgstr "무리에서 얻은 가죽과 털. 장인이 다룬다. 냄새가 지독하다."
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -4743,6 +4803,14 @@ msgstr "전설 낚기"
 #, c-format
 msgid "Legendary %s"
 msgstr "전설의 %s"
+
+#. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
+msgid "Lehuj"
+msgstr "레후지"
+
+#. data/junk.json: junk_girdol_flowers.lore (a line about it)
+msgid "Lemony and soothing as a tea. Too much upsets the stomach."
+msgstr "차로 마시면 레몬 맛에 속을 달래 준다. 너무 많이 마시면 배탈이 난다."
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Lend him some"
@@ -8305,6 +8373,10 @@ msgstr "알록달록한 것. 단추와 장신구에."
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "산호를 갈아 만든 흰 잉크를 병에 담았어요. 산호보다 비싸게 팔려요."
+
+#. data/junk.json: junk_greenbread_core.lore (a line about it)
+msgid "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari."
+msgstr "떨어진 그린브레드 열매의 심. 뼈, 쇠, 간 나리와 함께 뼈나무가 된다."
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"

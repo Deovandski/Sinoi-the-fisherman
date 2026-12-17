@@ -55,6 +55,10 @@ msgstr "Một đàn Bagarisa"
 msgid "A bandit camp, left behind"
 msgstr "Một trại cướp bị bỏ lại"
 
+#. data/junk.json: junk_cocona.lore (a line about it)
+msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
+msgstr "Một loại quả bãi biển to gấp đôi quả dừa. Bổ một quả giống như mở hộp quà ngẫu nhiên."
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "Một hạt thủy tinh được các kênh đầm lầy mài nhẵn. Người Cruro coi nó là một trong những báu vật của họ."
@@ -198,6 +202,10 @@ msgstr "Một con Sanbi khổng lồ trồi lên cạnh thuyền và nhìn chằ
 #. data/fish.json: serrame.description
 msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
 msgstr "Cá đao lướt bay rồi đuối sức. Cưỡi sóng của nó, đẩy rác trôi khỏi dây câu, rồi phóng lao khi nó lướt qua."
+
+#. data/junk.json: junk_emerenthy.lore (a line about it)
+msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
+msgstr "Một bông hoa rừng phát sáng. Lắc lên là thành đuốc khẩn cấp, nhưng không cháy lâu."
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
 msgid "A gold blanket from Gandew's tailor, sold at Flatland."
@@ -750,6 +758,10 @@ msgstr "Một bầy Wozen"
 msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr "Một con cá gặm cỏ nhăn nheo hút được mọi thứ. Hiếm khi xuống tận phía nam thế này: giữ chặt khi nó đào xuống."
 
+#. data/junk.json: junk_gosutam.lore (a line about it)
+msgid "A yard-tree fruit. Open it carefully: press too hard and it turns bitter."
+msgstr "Quả của cây trồng trong vườn. Mở nhẹ tay: bóp mạnh quá là nó đắng."
+
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
 msgstr "Rùa đảo còn non (con lớn thì để yên). Giữ đúng độ sâu của nó, xua lũ cua khỏi nó, rồi giữ bằng hai ngón tay."
@@ -1071,6 +1083,10 @@ msgstr "Badwater là nơi những sinh vật Hash chết đi. Samiena ăn chúng
 msgid "Bag %d/%d"
 msgstr "Túi %d/%d"
 
+#. data/junk.json: junk_bagarisa_fur.name (junk or treasure from the World Lore)
+msgid "Bagarisa Fur"
+msgstr "Lông Bagarisa"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "Mũi Bagarisa với phô mai"
@@ -1249,6 +1265,10 @@ msgstr "Xúc xích Blood"
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "Chăn xanh"
+
+#. data/junk.json: junk_lehuj.lore (a line about it)
+msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
+msgstr "Cỏ xanh lam, thuốc quen thuộc cho say xỉn, độc tố và chất độc."
 
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
@@ -1446,6 +1466,10 @@ msgstr "Bên đống lửa"
 
 msgid "By the fire."
 msgstr "Bên đống lửa."
+
+#, c-format
+msgid "By the roadside, Sinoi picks some %s (%d)."
+msgstr "Bên vệ đường, Sinoi hái một ít %s (%d)."
 
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
@@ -1783,6 +1807,10 @@ msgstr "Vụng về"
 #. data/places.json: Ganyrami.water
 msgid "Coast"
 msgstr "Bờ biển"
+
+#. data/junk.json: junk_cocona.name (junk or treasure from the World Lore)
+msgid "Cocona"
+msgstr "Cocona"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
@@ -2651,6 +2679,10 @@ msgstr "Thang máy lên: %s"
 msgid "Embassy"
 msgstr "Đại sứ quán"
 
+#. data/junk.json: junk_emerenthy.name (junk or treasure from the World Lore)
+msgid "Emerenthy"
+msgstr "Emerenthy"
+
 msgid "Empty"
 msgstr "Làm trống"
 
@@ -3223,6 +3255,10 @@ msgstr "Tìm thấy quanh %s"
 msgid "Found: %s"
 msgstr "Tìm thấy: %s"
 
+#, c-format
+msgid "Found: %s (%d)."
+msgstr "Tìm thấy: %s (%d)."
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "Bốn mùa"
@@ -3445,6 +3481,10 @@ msgstr "Quà đang trên đường bằng Winga: %d."
 msgid "Gilded hook"
 msgstr "Lưỡi câu mạ vàng"
 
+#. data/junk.json: junk_girdol_flowers.name (junk or treasure from the World Lore)
+msgid "Girdol Flowers"
+msgstr "Hoa Girdol"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3565,6 +3605,10 @@ msgstr "Cá’ngon’"
 msgid "Goo’haul’ dis’ tim’"
 msgstr "Lần’này’trúng’đậm’"
 
+#. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
+msgid "Gosutam"
+msgstr "Gosutam"
+
 #, c-format
 msgid "Got %s."
 msgstr "Nhận được %s."
@@ -3602,6 +3646,18 @@ msgstr "Green Circle Hotel"
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
 msgstr "Ánh xanh lục trên màn hình đen, màu xanh của Freeish."
+
+#. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
+msgid "Greenbread Beans"
+msgstr "Hạt Greenbread"
+
+#. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
+msgid "Greenbread Core"
+msgstr "Lõi Greenbread"
+
+#. data/junk.json: junk_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
+msgstr "Hạt Greenbread, cỡ 2 cm. Rang lên có vị như sô-cô-la."
 
 #. data/styles.json: plain_line.about (a look sold at a style shop)
 msgid "Grey line, nothing fancy."
@@ -4090,6 +4146,10 @@ msgstr "Ở đây"
 
 msgid "Hidden achievement"
 msgstr "Thành tựu ẩn"
+
+#. data/junk.json: junk_bagarisa_fur.lore (a line about it)
+msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
+msgstr "Da và lông từ đàn, để thợ thủ công chế tác. Hôi kinh khủng."
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -4743,6 +4803,14 @@ msgstr "Huyền thoại đã lên bờ"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s huyền thoại"
+
+#. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
+msgid "Lehuj"
+msgstr "Lehuj"
+
+#. data/junk.json: junk_girdol_flowers.lore (a line about it)
+msgid "Lemony and soothing as a tea. Too much upsets the stomach."
+msgstr "Pha trà thì vị chanh và dịu dạ dày. Uống nhiều quá thì đau bụng."
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Lend him some"
@@ -8305,6 +8373,10 @@ msgstr "Loại nhiều màu, làm cúc áo và đồ trang sức nhỏ."
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "San hô nghiền thành mực trắng, đóng vào lọ. Đáng giá hơn san hô."
+
+#. data/junk.json: junk_greenbread_core.lore (a line about it)
+msgid "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari."
+msgstr "Lõi của một quả Greenbread rụng. Dùng làm gỗ xương, cùng xương, sắt và Nari nghiền."
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"

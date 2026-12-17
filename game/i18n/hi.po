@@ -55,6 +55,10 @@ msgstr "बागरीसा का झुंड"
 msgid "A bandit camp, left behind"
 msgstr "छोड़ा हुआ डाकुओं का डेरा"
 
+#. data/junk.json: junk_cocona.lore (a line about it)
+msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
+msgstr "समुद्र तट का फल, नारियल से दुगना बड़ा। एक खोलना लूट बॉक्स खोलने जैसा है।"
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "दलदल की नहरों से घिसकर चिकना हुआ काँच का मनका। क्रूरो इसे अपने ख़ज़ानों में गिनते हैं।"
@@ -198,6 +202,10 @@ msgstr "एक विशाल सनबी नाव के पास उभर
 #. data/fish.json: serrame.description
 msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
 msgstr "सरकने वाली आरा-मछली जो थक जाती है। उसकी लहर पर सवार हो, बहती चीज़ें डोरी से दूर रखो, फिर पास से सरकते समय भाला मारो।"
+
+#. data/junk.json: junk_emerenthy.lore (a line about it)
+msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
+msgstr "चमकने वाला जंगली फूल। हिलाओ तो आपातकालीन मशाल बन जाता है, पर देर तक नहीं जलता।"
 
 #. data/styles.json: gold_blanket.about (a look sold at a style shop)
 msgid "A gold blanket from Gandew's tailor, sold at Flatland."
@@ -752,6 +760,10 @@ msgstr "वोज़ेन का झुंड"
 msgid "A wrinkly grazer that soaks up anything. Rare this far south: hold on as it digs in."
 msgstr "सब कुछ सोख लेने वाली झुर्रीदार चरने वाली मछली। इतने दक्षिण में कम मिलती है: जब यह धँसे तो पकड़े रहो।"
 
+#. data/junk.json: junk_gosutam.lore (a line about it)
+msgid "A yard-tree fruit. Open it carefully: press too hard and it turns bitter."
+msgstr "आँगन के पेड़ का फल। ध्यान से खोलो: ज़्यादा दबाया तो कड़वा हो जाता है।"
+
 #. data/fish.json: lyngame.description
 msgid "A young island turtle (the big ones are left alone). Keep to its depth, shoo the crabs off it, then hold it with two fingers."
 msgstr "छोटा द्वीप-कछुआ (बड़ों को कोई नहीं छेड़ता)। उसकी गहराई पर टिको, उस पर चढ़े केकड़े भगाओ, फिर दो उँगलियों से थामो।"
@@ -1075,6 +1087,10 @@ msgstr "बैडवॉटर वह जगह है जहाँ हैश ज
 msgid "Bag %d/%d"
 msgstr "थैला %d/%d"
 
+#. data/junk.json: junk_bagarisa_fur.name (junk or treasure from the World Lore)
+msgid "Bagarisa Fur"
+msgstr "बागरीसा का फर"
+
 #. data/restaurants.json: bagarisa_nose.name (a dish from the World Lore, served at Blood)
 msgid "Bagarisa Nose with Cheese"
 msgstr "चीज़ के साथ बागरीसा की नाक"
@@ -1254,6 +1270,10 @@ msgstr "ब्लड सॉसेज"
 #. data/styles.json: blue_blanket.name (a look sold at a style shop)
 msgid "Blue blanket"
 msgstr "नीला कंबल"
+
+#. data/junk.json: junk_lehuj.lore (a line about it)
+msgid "Blue grass, the go-to remedy for hangovers, toxins and poisons."
+msgstr "नीली घास, हैंगओवर, विषैले पदार्थों और ज़हर का सबसे भरोसेमंद इलाज।"
 
 #. data/styles.json: blueprint_map.name (a look sold at a style shop)
 msgid "Blueprint map"
@@ -1451,6 +1471,10 @@ msgstr "अलाव के पास"
 
 msgid "By the fire."
 msgstr "अलाव के पास।"
+
+#, c-format
+msgid "By the roadside, Sinoi picks some %s (%d)."
+msgstr "सड़क किनारे, सिनोई थोड़े %s तोड़ता है (%d)।"
 
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
@@ -1788,6 +1812,10 @@ msgstr "अनाड़ी"
 #. data/places.json: Ganyrami.water
 msgid "Coast"
 msgstr "तट"
+
+#. data/junk.json: junk_cocona.name (junk or treasure from the World Lore)
+msgid "Cocona"
+msgstr "कोकोना"
 
 #. data/inns.json: names.Cocona Island.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Cocona Inn"
@@ -2685,6 +2713,10 @@ msgstr "लिफ़्ट से ऊपर: %s"
 msgid "Embassy"
 msgstr "दूतावास"
 
+#. data/junk.json: junk_emerenthy.name (junk or treasure from the World Lore)
+msgid "Emerenthy"
+msgstr "एमेरेंथी"
+
 msgid "Empty"
 msgstr "खाली करें"
 
@@ -3258,6 +3290,10 @@ msgstr "%s के आसपास मिलती है"
 msgid "Found: %s"
 msgstr "मिला: %s"
 
+#, c-format
+msgid "Found: %s (%d)."
+msgstr "मिला: %s (%d)।"
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr "चारों मौसम"
@@ -3480,6 +3516,10 @@ msgstr "विंगा से रास्ते में तोहफ़े: 
 msgid "Gilded hook"
 msgstr "सुनहरा काँटा"
 
+#. data/junk.json: junk_girdol_flowers.name (junk or treasure from the World Lore)
+msgid "Girdol Flowers"
+msgstr "गर्डॉल के फूल"
+
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -3600,6 +3640,10 @@ msgstr "बढ़’िया’मछ’ली’"
 msgid "Goo’haul’ dis’ tim’"
 msgstr "इस’बार’अच्छी’पकड़’"
 
+#. data/junk.json: junk_gosutam.name (junk or treasure from the World Lore)
+msgid "Gosutam"
+msgstr "गोसुटम"
+
 #, c-format
 msgid "Got %s."
 msgstr "%s मिला।"
@@ -3637,6 +3681,18 @@ msgstr "ग्रीन सर्कल होटल"
 #. data/styles.json: greenish.about (a look sold at a style shop)
 msgid "Green light on a black screen, Freeish's green."
 msgstr "काली स्क्रीन पर हरी रोशनी, फ़्रीइश का हरा।"
+
+#. data/junk.json: junk_greenbread_beans.name (junk or treasure from the World Lore)
+msgid "Greenbread Beans"
+msgstr "ग्रीनब्रेड के बीज"
+
+#. data/junk.json: junk_greenbread_core.name (junk or treasure from the World Lore)
+msgid "Greenbread Core"
+msgstr "ग्रीनब्रेड का गूदा"
+
+#. data/junk.json: junk_greenbread_beans.lore (a line about it)
+msgid "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate."
+msgstr "ग्रीनब्रेड के बीज, करीब 2 सेमी के। भूनने पर चॉकलेट जैसा स्वाद।"
 
 #. data/styles.json: plain_line.about (a look sold at a style shop)
 msgid "Grey line, nothing fancy."
@@ -4132,6 +4188,10 @@ msgstr "यहाँ"
 
 msgid "Hidden achievement"
 msgstr "छिपी उपलब्धि"
+
+#. data/junk.json: junk_bagarisa_fur.lore (a line about it)
+msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
+msgstr "झुंड से मिली खाल और फर, कारीगरों के काम के लिए। भयानक बदबू आती है।"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -4786,6 +4846,14 @@ msgstr "किंवदंती पकड़ी"
 #, c-format
 msgid "Legendary %s"
 msgstr "पौराणिक %s"
+
+#. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
+msgid "Lehuj"
+msgstr "लेहुज"
+
+#. data/junk.json: junk_girdol_flowers.lore (a line about it)
+msgid "Lemony and soothing as a tea. Too much upsets the stomach."
+msgstr "चाय में नींबू जैसी और पेट को आराम देने वाली। ज़्यादा पी तो पेट बिगड़ता है।"
 
 #. data/road_events.json: stranger_loan: a choice (a button)
 msgid "Lend him some"
@@ -8360,6 +8428,10 @@ msgstr "रंग-बिरंगे वाले, बटन और छोटे
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "मूंगा पीसकर बनी सफ़ेद स्याही, शीशी में भरी। मूंगे से ज़्यादा में बिकती है।"
+
+#. data/junk.json: junk_greenbread_core.lore (a line about it)
+msgid "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari."
+msgstr "गिरे हुए ग्रीनब्रेड फल का गूदा। हड्डी, लोहे और पिसे नरी के साथ बोन वुड में जाता है।"
 
 #. data/inns.json: names.Tolerideme.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Corkscrew & Shovel"
