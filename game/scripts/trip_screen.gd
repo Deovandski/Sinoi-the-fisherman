@@ -662,6 +662,21 @@ func _next_fish() -> void:
 	_float_watch.start_wait()
 
 
+## The World Lore water region he fishes (waters.json id): the sea zone he
+## sailed to, else the spot's own water; "" where it's in none (End Lake).
+## The Journal keeps it for its water chips (issue #923).
+func _water_here() -> String:
+	var zone := str(_trip.get("water", ""))
+	if zone != "":
+		return zone
+	var place := str(_trip.get("place", ""))
+	var kind := str(_trip.get("kind", "shore"))
+	for f in Travel.fishing(place):   # the spot he's at, where a place has two of a kind (Waterfall's halves, #848)
+		if str(f.get("kind", "")) == kind and str(f.get("spot", "")) == str(_trip.get("spot", "")):
+			return str(f.get("water", ""))
+	return str(Waters.spot(place, kind).get("water", ""))
+
+
 ## The Hash band of the water he fishes (issue #721: Hash finds come up there).
 func _hash_band() -> int:
 	return Waters.band(str(_trip.get("place", "")), str(_trip.get("kind", "shore")), str(_trip.get("water", "")))
@@ -1020,7 +1035,7 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 		c["shiny"] = true
 	# The journal counts it now; its pearls come when it's sold (issue #60).
 	var entry := {"fish": c.fish, "pearls": 0, "quality": c.quality, "size_cm": c.size_cm, "streak": _streak, "caught_at": c.caught_at,
-		"day": int(_save.play.get("day", 1)), "place": c.place, "night": _night, "spot": str(_trip.get("spot", ""))}
+		"day": int(_save.play.get("day", 1)), "place": c.place, "night": _night, "spot": str(_trip.get("spot", "")), "water": _water_here()}
 	if young:
 		entry["young"] = true
 	if legend:

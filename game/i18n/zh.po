@@ -1017,11 +1017,23 @@ msgstr "一辆翻倒的车，一堆冷掉的火，被撕开的麻袋：强盗走
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "猫头鹰眼的夜鱼。从冰下把它抖上来，再在它滑走时让它留在水流里。"
 
+msgid "Any lake"
+msgstr "任何湖泊"
+
+msgid "Any ocean"
+msgstr "任何海洋"
+
+msgid "Any river"
+msgstr "任何河流"
+
 msgid "Any sale here now fills the next heart."
 msgstr "现在在这里卖什么都能填满下一颗心。"
 
 msgid "Any sale now"
 msgstr "再卖就满"
+
+msgid "Any shore"
+msgstr "任何岸边"
 
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
@@ -3344,6 +3356,10 @@ msgstr "渔轮抹着拉库贾凝胶在雪中钓鱼。"
 msgid "Fish with them"
 msgstr "和他们一起钓"
 
+#, c-format
+msgid "Fished from %s."
+msgstr "从%s钓。"
+
 #. data/achievements.json: the fishing group (a tab on the Achievements screen)
 msgid "Fishing"
 msgstr "钓鱼"
@@ -4292,6 +4308,10 @@ msgstr "哈什安比鲁"
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "哈什巴格纳祖"
+
+#, c-format
+msgid "Hash band %d."
+msgstr "哈什带 %d。"
 
 #. data/fish.json: hash_botoruka.name
 msgid "Hash Botoruka"
@@ -6242,6 +6262,9 @@ msgstr "背包里还不齐"
 msgid "Not all of it fit in the backpack: the rest is in his hands."
 msgstr "背包装不下全部：剩下的拿在他手里。"
 
+msgid "Not caught here yet."
+msgstr "还没在这里钓到。"
+
 msgid "Not caught yet."
 msgstr "还没钓到。"
 
@@ -7278,10 +7301,6 @@ msgstr "花 %s 补满"
 msgid "Refilled."
 msgstr "已补满。"
 
-#, c-format
-msgid "Region: %s"
-msgstr "地区：%s"
-
 msgid "Reload"
 msgstr "重新加载"
 
@@ -7731,6 +7750,10 @@ msgstr "平安！"
 msgid "Sail skiff"
 msgstr "帆船"
 
+#, c-format
+msgid "Sailed to from %s."
+msgstr "从%s出海可到。"
+
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "水手们在甲板的桶里养着一条活的安比鲁。它一开始扑腾，他们就掉头回港：两天后风暴就来了。"
@@ -7988,10 +8011,6 @@ msgstr "今’天’海’平’"
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr "第 %d/%d 段：%s"
-
-#, c-format
-msgid "Seen around %s. Not caught yet."
-msgstr "在 %s 一带出没。还没钓到。"
 
 #. data/fish.json: seijau.name
 msgid "Seijau"
@@ -8269,6 +8288,9 @@ msgstr "西诺伊倒下了"
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "西诺伊冲过去。左右滑动换道绕开挡路的东西，上滑跳过木头。抓住泡泡可以加速。"
+
+msgid "Sinoi doesn't fish here."
+msgstr "西诺伊不在这里钓鱼。"
 
 msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "西诺伊会吃掉他的食物，不会卖"
@@ -11025,6 +11047,9 @@ msgstr "你在%s。"
 #, c-format
 msgid "You're tracking %d already: stop one first."
 msgstr "你已经在追踪 %d 个了：先取消一个。"
+
+msgid "You've caught it here."
+msgstr "你在这里钓到过。"
 
 #, c-format
 msgid "Young %s"

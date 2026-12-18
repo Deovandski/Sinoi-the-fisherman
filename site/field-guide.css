@@ -75,6 +75,9 @@ html:is([lang|="ar"], [lang|="hi"], [lang|="th"]) .fg-kicker { letter-spacing: n
   line-height: 1.5;
   color: var(--ink, #132029);
 }
+/* A fish's waters (issue #923): salt water and fresh water told apart by the chip's edge. */
+.fg-chip--salt { border-color: #2ab7c9; border-inline-start-width: 4px; }
+.fg-chip--fresh { border-color: #6fa3c0; border-inline-start-width: 4px; }
 a.fg-chip { text-decoration: none; }
 a.fg-chip:hover, a.fg-chip:focus-visible { border-color: var(--sea-2, #16486a); }
 .fg-ball { vertical-align: -3px; image-rendering: pixelated; }

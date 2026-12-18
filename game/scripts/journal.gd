@@ -8,7 +8,11 @@ extends RefCounted
 ##
 ## Entry: {"caught", "pearls_total", "biggest_cm", "biggest_quality",
 ##         "best_quality", "first_caught_at", "last_caught_at"(, "shiny",
-##         "first_day", "biggest")}
+##         "first_day", "biggest", "waters")}
+##
+## "waters" (issue #923): the World Lore water regions (waters.json ids) it was
+## caught in, in the order first caught there: the Journal's water chips show
+## those in gold.
 ##
 ## "biggest" (issue #727, the Journal's photo): where and when the biggest one
 ## was caught: {"day", "place", "spot", "night", "shiny", "legend"}, as far as
@@ -42,6 +46,12 @@ static func record(journal: Dictionary, catch_entry: Dictionary) -> void:
 		e["shiny"] = int(e.get("shiny", 0)) + 1
 	if str(e.first_caught_at).is_empty():
 		e.first_caught_at = when
+	var water := str(catch_entry.get("water", ""))
+	if water != "":
+		var waters: Array = e.get("waters", [])
+		if not waters.has(water):
+			waters.append(water)
+		e["waters"] = waters
 	if catch_entry.has("day") and not e.has("first_day"):   # the first one, even across games
 		e["first_day"] = int(catch_entry.day)
 	e.last_caught_at = when
