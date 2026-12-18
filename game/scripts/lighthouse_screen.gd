@@ -1,6 +1,6 @@
 extends Control
 ## A shift at Forway's lighthouse (issue #758; Lighthouse): once a day, the
-## land game "lighthouse_shift". It counts as worked as soon as it starts,
+## land game "lighthouse_keeper_shift". It counts as worked as soon as it starts,
 ## and a timehunk of his time goes then, so leaving halfway is a day's shift
 ## lost. Won, the keeper pays: a card says so. Back to the map from the card.
 

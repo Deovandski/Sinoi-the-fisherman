@@ -268,6 +268,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 79 | `play.tavern` (`day`, `played`): the tavern games Sinoi played tonight (issue #744); each is played once a night, won or lost. |
 | 80 | `play.lighthouse` (`day`, `won`): the day Sinoi last worked a shift at Forway's lighthouse, and whether it went well; one a day, and a won shift paid the keeper's pearls (issue #758). |
 | 81 | `play.roundie.understood`: on a White Roundie visit, whether Sinoi talked with it in gestures (Roundie Trade) and it understood him; there only once he's tried, once a visit; true until the next fish he gives, which it pays back more gladly (issue #756). |
+| 82 | `play.fish_balls` (`day`, `won`, `paid`): the day Sinoi last worked a Fried Fish Balls stall in Sanbi, whether the queue stayed happy, and the takings paid; once a day (issue #763). `play.lighthouse` keeps `paid` too: both are DayJob jobs. |
 
 ## Import rules
 

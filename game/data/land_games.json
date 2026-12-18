@@ -33,6 +33,7 @@
 		"Egua Gait (issue #748): Sinoi on his Egua, outrunning trouble by its gaits (its own engine, egua_gait). A land game with 'mounted' is played as that other land game when Sinoi owns an Egua (Run for It becomes Ride for It); one with 'load': true is told how full his backpack is (0 to 1) on the road.",
 		"Wood People Herding (issue #751): shake the ground to herd Wood People to a fost stone and off the road (its own engine, wood_herd), on the road's new wood_people event.",
 		"Roundie Trade (issue #756): repeat a White Roundie's flipper gestures (its own engine, roundie_trade), at the sea's white_roundies event and on the shore (the Roundie's screen, once a visit: won, the next fish he gives is likelier to be paid back, and with a rarer trinket; data/roundies.json 'gestures').",
+		"Fish Ball Stall (issue #763): a day at a Fried Fish Balls stall, a chain of four steps a stick (its own engine, fish_balls). 'fish_balls' is the job: where, and that every stick sold pays, won or lost (the engine's price and poor_price). Lighthouse and the stall are DayJob jobs: once a day, a timehunk.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -44,6 +45,10 @@
 			{"game": "stealball_game", "stake": 5},
 			{"game": "territory_snipping", "prize": 7, "rivals": 3}
 		]
+	},
+	"fish_balls": {
+		"game": "fish_ball_stall",
+		"places": ["Sanbi"]
 	},
 	"lighthouse": {
 		"game": "lighthouse_keeper_shift",
@@ -181,6 +186,15 @@
 			"engine": "roundie_trade",
 			"hint": "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last.",
 			"time": 25,
+			"tuning": {}
+		},
+		{
+			"id": "fish_ball_stall",
+			"hero": "",
+			"name": "Fish Ball Stall",
+			"engine": "fish_balls",
+			"hint": "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls.",
+			"time": 40,
 			"tuning": {}
 		},
 		{

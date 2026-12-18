@@ -300,6 +300,10 @@ msgstr "سمكة نصف مأكولة قُطّعت شرائح في الحال. ت
 msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
 msgstr "سمكة نصف مأكولة مقطّعة شرائح، لحقيبة الظهر. في رحلة الصيد توضع على الصنارة وحدها: العضّات الـ 3 التالية تأتي أسرع."
 
+#, c-format
+msgid "A happy queue all day. His takings: %d pearls."
+msgstr "طابور سعيد طوال اليوم. ما جناه: %d بيرل."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "سمكة الهاش تُحسب نصف سمكة: ليس كل كرورو يرغب في أكلها. السمك الذي يعطيك إياه يذهب إلى حقيبتك."
 
@@ -1619,6 +1623,9 @@ msgstr "مَطَب’…"
 
 msgid "Bunk"
 msgstr "سرير"
+
+msgid "Burnt"
+msgstr "محترقة"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
@@ -3424,6 +3431,11 @@ msgstr "الأسبوع الأول"
 msgid "Fish"
 msgstr "السمك"
 
+#. data/fight_modes.json: fish_balls.name
+#. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
+msgid "Fish Ball Stall"
+msgstr "كشك كرات السمك"
+
 msgid "Fish bite as usual."
 msgstr "السمك يعضّ كالمعتاد."
 
@@ -3832,6 +3844,12 @@ msgstr "من الشاطئ"
 msgid "From: %s"
 msgstr "المصدر: %s"
 
+msgid "Fry"
+msgstr "اقلِ"
+
+msgid "Fry: hold, let go when golden"
+msgstr "اقلِ: اضغط مطولًا وأفلت حين تذهبّ"
+
 #. data/places.json: Fuhrair.name
 msgid "Fuhrair"
 msgstr "فورير"
@@ -4095,6 +4113,9 @@ msgstr "خاتم ذهب"
 msgid "Gold thread line"
 msgstr "خيط من الذهب"
 
+msgid "Golden!"
+msgstr "ذهبية!"
+
 msgid "Good"
 msgstr "جيد"
 
@@ -4234,6 +4255,9 @@ msgstr "اشوِ السمكة"
 msgid "Grilled Fihi with Rakuja Sauce"
 msgstr "فيهي مشوي بصلصة راكوجا"
 
+msgid "Grind"
+msgstr "اطحن"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "اطحن المرجان"
@@ -4241,6 +4265,9 @@ msgstr "اطحن المرجان"
 #. data/crafting.json: grind_the_coral.hint (how to play it)
 msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
 msgstr "اطحن المرجان: حرّك إصبعك حول الهاون باتجاه الأسهم. حين يعلق تحمرّ الحافة: خفّف. وحين ينفكّ، اطحن بسرعة!"
+
+msgid "Grind: circle the mortar"
+msgstr "اطحن: دوّر حول الهاون"
 
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
@@ -5762,6 +5789,11 @@ msgstr "طريق رئيسي"
 #. data/achievements.json: prime_work.about
 msgid "Make a Prime craft."
 msgstr "اصنع صنعة فاخرة."
+
+#. data/fight_modes.json: fish_balls.hint
+#. data/land_games.json: fish_ball_stall.hint (how to play it)
+msgid "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls."
+msgstr "اصنع سيخًا من عشر كرات مقلية في كل مرة: دوّر إصبعك حول الهاون لتطحن، وانقر لتلفّ، واضغط مطولًا لتقلي وأفلت حين تصير ذهبية، ثم انقر حين يصطف السيخ مع الكرات."
 
 #. data/achievements.json: every_recipe.about
 msgid "Make every recipe."
@@ -7556,6 +7588,12 @@ msgstr "الصنانير"
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "صنانير وبكرات وعُدّة، من تجار المدينة: الذين يصادقهم سينوي حين يبيع سمكه هنا (القلوب)."
 
+msgid "Roll"
+msgstr "لُفّ"
+
+msgid "Roll: tap for each pair of balls"
+msgstr "لُفّ: نقرة لكل كرتين"
+
 msgid "Room"
 msgstr "المساحة"
 
@@ -8335,6 +8373,9 @@ msgstr "سينوي"
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "عمل سينوي نوبة هنا اليوم. عُد غدًا."
 
+msgid "Sinoi already worked the stall today. Come back tomorrow."
+msgstr "عمل سينوي في الكشك اليوم. عُد غدًا."
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "سينوي نائم في قاربه والشمس تغيب."
@@ -8432,6 +8473,9 @@ msgstr "نفدت طاقة سينوي. نَم أولًا."
 msgid "Sinoi is too tired to work a shift. Rest or eat first."
 msgstr "سينوي متعب جدًا ليعمل نوبة. استرح أو كُل أولًا."
 
+msgid "Sinoi is too tired to work the stall. Rest or eat first."
+msgstr "سينوي متعب جدًا ليعمل في الكشك. استرح أو كُل أولًا."
+
 msgid "Sinoi keeps his gear"
 msgstr "سينوي يحتفظ بعدّته"
 
@@ -8524,6 +8568,12 @@ msgstr "قارب سينوي بالمجاديف مطليًّا بأزرق الب�
 
 msgid "Size"
 msgstr "الحجم"
+
+msgid "Skewer"
+msgstr "اشبك"
+
+msgid "Skewer: tap when it lines up"
+msgstr "اشبك: انقر حين يصطف"
 
 msgid "Skip"
 msgstr "تخطَّ"
@@ -8702,12 +8752,20 @@ msgid "Sold back at half the usual price."
 msgstr "بيعت بنصف السعر المعتاد."
 
 #, c-format
+msgid "Sold cheap: %d pearls"
+msgstr "بيع رخيصًا: %d بيرل"
+
+#, c-format
 msgid "Sold for %s."
 msgstr "بِيعت بـ %s."
 
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "بِيعت بـ %s؛ أخذت فورواي %s."
+
+#, c-format
+msgid "Sold! %d pearls"
+msgstr "بيع! %d بيرل"
 
 #. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
 msgid "Somebody's False Teeth"
@@ -8839,6 +8897,9 @@ msgstr "خريطة زجاج معشّق"
 #, c-format
 msgid "Stake: %s. Win it back twice."
 msgstr "الرهان: %s. اربح واسترده مضاعفًا."
+
+msgid "Stall"
+msgstr "الكشك"
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
@@ -9244,6 +9305,10 @@ msgstr "يحتاج: %s"
 #, c-format
 msgid "Takes: one fish with parts (%d held)"
 msgstr "يلزم: سمكة لها أجزاء (معك %d)"
+
+#, c-format
+msgid "Takings: %d pearls"
+msgstr "الدخل: %d بيرل"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -9752,6 +9817,10 @@ msgstr "طنين البتاينا يدير البوصلة ورأسَ قائد ا
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "المهام التي تتبّعها في اليوميات. انقر لفتحها."
 
+#, c-format
+msgid "The queue gave up and the stall closed early. His takings: %d pearls."
+msgstr "ملّ الطابور وأغلق الكشك مبكرًا. ما جناه: %d بيرل."
+
 msgid "The rival takes it"
 msgstr "المنافس يفوز"
 
@@ -9808,6 +9877,9 @@ msgstr "ماء البائع المحتال، ما زال مختومًا. لم ي
 
 msgid "The soundtrack"
 msgstr "الموسيقى التصويرية"
+
+msgid "The stall's owner needs a hand: grind, roll, fry and skewer, ten balls a stick, 5 pearls a stick."
+msgstr "صاحب الكشك يحتاج إلى مساعدة: اطحن ولُفّ واقلِ واشبك، عشر كرات في السيخ، 5 بيرل للسيخ."
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
@@ -10095,6 +10167,10 @@ msgstr "أسماك اليوم في %s"
 msgid "Today's Hash bounties"
 msgstr "مكافآت الهاش اليوم"
 
+#, c-format
+msgid "Today's takings: %d pearls."
+msgstr "دخل اليوم: %d بيرل."
+
 msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
 msgstr "طقس اليوم حيث يكون سينوي. يغيّر السمك الذي يعضّ وشدّة مقاومته. اضغط لتعرف المزيد."
 
@@ -10170,6 +10246,9 @@ msgstr "ارتطمت قوارب كثيرة بالصخور. لا يدفع الح�
 
 msgid "Too much water: it sputters"
 msgstr "ماء كثير: الضوء يتقطع"
+
+msgid "Too pale"
+msgstr "شاحبة جدًا"
 
 msgid "Too short"
 msgstr "قصير جدًا"

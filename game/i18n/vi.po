@@ -300,6 +300,10 @@ msgstr "Một con cá bị ăn dở, cắt thành dải ngay tại chỗ. Cá c�
 msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
 msgstr "Cá bị ăn dở cắt thành dải, để trong ba lô. Khi đi câu nó tự móc lên lưỡi câu: 3 lần cắn câu tới đến sớm hơn."
 
+#, c-format
+msgid "A happy queue all day. His takings: %d pearls."
+msgstr "Hàng người vui vẻ cả ngày. Tiền thu: %d bi Pearl."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Cá Hash chỉ tính nửa con: không phải Cruro nào cũng muốn ăn. Cá nó đưa sẽ vào ba lô của bạn."
 
@@ -1594,6 +1598,9 @@ msgstr "Xóc’…"
 
 msgid "Bunk"
 msgstr "Giường"
+
+msgid "Burnt"
+msgstr "Cháy"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
@@ -3249,6 +3256,11 @@ msgstr "Tuần đầu tiên"
 msgid "Fish"
 msgstr "Cá"
 
+#. data/fight_modes.json: fish_balls.name
+#. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
+msgid "Fish Ball Stall"
+msgstr "Quầy cá viên"
+
 msgid "Fish bite as usual."
 msgstr "Cá cắn câu như thường."
 
@@ -3657,6 +3669,12 @@ msgstr "Từ trên bờ"
 msgid "From: %s"
 msgstr "Nguồn: %s"
 
+msgid "Fry"
+msgstr "Chiên"
+
+msgid "Fry: hold, let go when golden"
+msgstr "Chiên: giữ, thả khi vàng"
+
 #. data/places.json: Fuhrair.name
 msgid "Fuhrair"
 msgstr "Fuhrair"
@@ -3920,6 +3938,9 @@ msgstr "Nhẫn vàng"
 msgid "Gold thread line"
 msgstr "Dây chỉ vàng"
 
+msgid "Golden!"
+msgstr "Vàng rồi!"
+
 msgid "Good"
 msgstr "Tốt"
 
@@ -4059,6 +4080,9 @@ msgstr "Nướng cá"
 msgid "Grilled Fihi with Rakuja Sauce"
 msgstr "Fihi nướng sốt Rakuja"
 
+msgid "Grind"
+msgstr "Xay"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "Nghiền san hô"
@@ -4066,6 +4090,9 @@ msgstr "Nghiền san hô"
 #. data/crafting.json: grind_the_coral.hint (how to play it)
 msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
 msgstr "Nghiền san hô: trượt ngón tay quanh cối theo chiều mũi tên. Khi bị kẹt, viền chuyển đỏ: nhẹ tay lại. Khi trơn, nghiền nhanh!"
+
+msgid "Grind: circle the mortar"
+msgstr "Xay: xoay vòng quanh cối"
 
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
@@ -5542,6 +5569,11 @@ msgstr "đường chính"
 #. data/achievements.json: prime_work.about
 msgid "Make a Prime craft."
 msgstr "Chế tạo một món Thượng hạng."
+
+#. data/fight_modes.json: fish_balls.hint
+#. data/land_games.json: fish_ball_stall.hint (how to play it)
+msgid "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls."
+msgstr "Làm từng xiên mười viên chiên: xoay ngón tay quanh cối để xay, chạm để vo, giữ để chiên và thả khi vàng, rồi chạm khi que xiên thẳng hàng với các viên."
 
 #. data/achievements.json: every_recipe.about
 msgid "Make every recipe."
@@ -7316,6 +7348,12 @@ msgstr "Cần câu"
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "Cần câu, máy câu và đồ nghề, từ các thương nhân trong thị trấn: những người Sinoi kết bạn khi bán cá ở đây (các trái tim)."
 
+msgid "Roll"
+msgstr "Vo"
+
+msgid "Roll: tap for each pair of balls"
+msgstr "Vo: chạm cho mỗi cặp viên"
+
 msgid "Room"
 msgstr "Chỗ"
 
@@ -8070,6 +8108,9 @@ msgstr "Sinoi"
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "Hôm nay Sinoi đã trực một ca ở đây rồi. Mai quay lại nhé."
 
+msgid "Sinoi already worked the stall today. Come back tomorrow."
+msgstr "Hôm nay Sinoi đã làm ở quầy rồi. Mai quay lại nhé."
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "Sinoi ngủ trên thuyền khi mặt trời lặn."
@@ -8156,6 +8197,9 @@ msgstr "Sinoi hết năng lượng rồi. Ngủ trước đã."
 
 msgid "Sinoi is too tired to work a shift. Rest or eat first."
 msgstr "Sinoi quá mệt để trực ca. Nghỉ ngơi hoặc ăn trước đã."
+
+msgid "Sinoi is too tired to work the stall. Rest or eat first."
+msgstr "Sinoi quá mệt để đứng quầy. Nghỉ ngơi hoặc ăn trước đã."
 
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi giữ đồ nghề của mình"
@@ -8249,6 +8293,12 @@ msgstr "Thuyền chèo của Sinoi sơn xanh biển."
 
 msgid "Size"
 msgstr "Kích thước"
+
+msgid "Skewer"
+msgstr "Xiên"
+
+msgid "Skewer: tap when it lines up"
+msgstr "Xiên: chạm khi thẳng hàng"
 
 msgid "Skip"
 msgstr "Bỏ qua"
@@ -8422,12 +8472,20 @@ msgid "Sold back at half the usual price."
 msgstr "Đã bán lại với nửa giá thường."
 
 #, c-format
+msgid "Sold cheap: %d pearls"
+msgstr "Bán rẻ: %d bi Pearl"
+
+#, c-format
 msgid "Sold for %s."
 msgstr "Đã bán được %s."
 
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Đã bán được %s; Forway lấy %s."
+
+#, c-format
+msgid "Sold! %d pearls"
+msgstr "Đã bán! %d bi Pearl"
 
 #. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
 msgid "Somebody's False Teeth"
@@ -8559,6 +8617,9 @@ msgstr "Bản đồ kính màu"
 #, c-format
 msgid "Stake: %s. Win it back twice."
 msgstr "Tiền cược: %s. Thắng thì được gấp đôi."
+
+msgid "Stall"
+msgstr "Quầy"
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
@@ -8964,6 +9025,10 @@ msgstr "Cần: %s"
 #, c-format
 msgid "Takes: one fish with parts (%d held)"
 msgstr "Cần: một con cá có bộ phận (đang có %d)"
+
+#, c-format
+msgid "Takings: %d pearls"
+msgstr "Tiền thu: %d bi Pearl"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -9472,6 +9537,10 @@ msgstr "Tiếng ngân của Ptaina làm la bàn và đầu người lái quay m�
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Các nhiệm vụ bạn theo dõi trong Nhật ký. Chạm để mở."
 
+#, c-format
+msgid "The queue gave up and the stall closed early. His takings: %d pearls."
+msgstr "Hàng người bỏ cuộc và quầy đóng sớm. Tiền thu: %d bi Pearl."
+
 msgid "The rival takes it"
 msgstr "Đối thủ thắng"
 
@@ -9528,6 +9597,9 @@ msgstr "Nước của tay lang băm, vẫn còn niêm phong. Chưa bao giờ đ�
 
 msgid "The soundtrack"
 msgstr "Nhạc nền"
+
+msgid "The stall's owner needs a hand: grind, roll, fry and skewer, ten balls a stick, 5 pearls a stick."
+msgstr "Chủ quầy cần giúp: xay, vo, chiên và xiên, mười viên một xiên, 5 bi Pearl một xiên."
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
@@ -9810,6 +9882,10 @@ msgstr "Cá hôm nay ở %s"
 msgid "Today's Hash bounties"
 msgstr "Tiền thưởng Hash hôm nay"
 
+#, c-format
+msgid "Today's takings: %d pearls."
+msgstr "Tiền thu hôm nay: %d bi Pearl."
+
 msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
 msgstr "Thời tiết hôm nay nơi Sinoi đang ở. Nó thay đổi loại cá cắn câu và độ khó khi kéo cá. Chạm để xem thêm."
 
@@ -9885,6 +9961,9 @@ msgstr "Quá nhiều thuyền đâm vào đá. Người gác không trả gì ch
 
 msgid "Too much water: it sputters"
 msgstr "Quá nhiều nước: đèn chập chờn"
+
+msgid "Too pale"
+msgstr "Còn nhạt"
 
 msgid "Too short"
 msgstr "Quá ngắn"

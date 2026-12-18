@@ -300,6 +300,10 @@ msgstr "ปลาที่ถูกกินไปครึ่งตัว ห�
 msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
 msgstr "ปลาที่ถูกกินไปครึ่งตัวหั่นเป็นเส้น เก็บไว้ในกระเป๋าเป้ ระหว่างทริปมันจะถูกเกี่ยวบนตะขอเอง: อีก 3 ครั้งถัดไปที่ปลากินเหยื่อจะมาเร็วขึ้น"
 
+#, c-format
+msgid "A happy queue all day. His takings: %d pearls."
+msgstr "คิวพอใจทั้งวัน รายได้ของเขา: %d เพิร์ล"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "ปลาแฮชนับเป็นครึ่งตัว: ไม่ใช่ครูโรทุกตัวอยากกิน ปลาที่มันให้จะเข้าเป้ของคุณ"
 
@@ -1594,6 +1598,9 @@ msgstr "โคลง’…"
 
 msgid "Bunk"
 msgstr "เตียง"
+
+msgid "Burnt"
+msgstr "ไหม้"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
@@ -3249,6 +3256,11 @@ msgstr "สัปดาห์แรก"
 msgid "Fish"
 msgstr "ปลา"
 
+#. data/fight_modes.json: fish_balls.name
+#. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
+msgid "Fish Ball Stall"
+msgstr "ร้านลูกชิ้นปลา"
+
 msgid "Fish bite as usual."
 msgstr "ปลากินเหยื่อตามปกติ"
 
@@ -3657,6 +3669,12 @@ msgstr "จากชายฝั่ง"
 msgid "From: %s"
 msgstr "ที่มา: %s"
 
+msgid "Fry"
+msgstr "ทอด"
+
+msgid "Fry: hold, let go when golden"
+msgstr "ทอด: กดค้าง ปล่อยเมื่อเหลืองทอง"
+
 #. data/places.json: Fuhrair.name
 msgid "Fuhrair"
 msgstr "ฟูแรร์"
@@ -3920,6 +3938,9 @@ msgstr "แหวนทอง"
 msgid "Gold thread line"
 msgstr "สายด้ายทอง"
 
+msgid "Golden!"
+msgstr "เหลืองทอง!"
+
 msgid "Good"
 msgstr "ดี"
 
@@ -4059,6 +4080,9 @@ msgstr "ย่างปลา"
 msgid "Grilled Fihi with Rakuja Sauce"
 msgstr "ฟีฮีย่างซอสราคูจา"
 
+msgid "Grind"
+msgstr "บด"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "บดปะการัง"
@@ -4066,6 +4090,9 @@ msgstr "บดปะการัง"
 #. data/crafting.json: grind_the_coral.hint (how to play it)
 msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
 msgstr "บดปะการัง: ลากนิ้ววนรอบครกตามทิศลูกศร เมื่อติด ขอบจะเป็นสีแดง: ผ่อนลง เมื่อคลาย บดเร็วๆ!"
+
+msgid "Grind: circle the mortar"
+msgstr "บด: วนรอบครก"
 
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
@@ -5542,6 +5569,11 @@ msgstr "ถนนสายหลัก"
 #. data/achievements.json: prime_work.about
 msgid "Make a Prime craft."
 msgstr "ประดิษฐ์ของชั้นยอด"
+
+#. data/fight_modes.json: fish_balls.hint
+#. data/land_games.json: fish_ball_stall.hint (how to play it)
+msgid "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls."
+msgstr "ทำลูกชิ้นทอดไม้ละสิบลูกทีละไม้: วนนิ้วรอบครกเพื่อบด แตะเพื่อปั้น กดค้างเพื่อทอดแล้วปล่อยเมื่อเหลืองทอง จากนั้นแตะเมื่อไม้เสียบตรงกับลูกชิ้น"
 
 #. data/achievements.json: every_recipe.about
 msgid "Make every recipe."
@@ -7316,6 +7348,12 @@ msgstr "คันเบ็ด"
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "คันเบ็ด รอก และอุปกรณ์ จากพ่อค้าในเมือง: คนที่ซีนอยผูกมิตรด้วยการขายปลาที่นี่ (หัวใจ)"
 
+msgid "Roll"
+msgstr "ปั้น"
+
+msgid "Roll: tap for each pair of balls"
+msgstr "ปั้น: แตะทีละสองลูก"
+
 msgid "Room"
 msgstr "ที่"
 
@@ -8070,6 +8108,9 @@ msgstr "ซีนอย"
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "วันนี้ซีนอยทำกะที่นี่ไปแล้ว พรุ่งนี้ค่อยมาใหม่"
 
+msgid "Sinoi already worked the stall today. Come back tomorrow."
+msgstr "วันนี้ซีนอยทำงานที่ร้านไปแล้ว พรุ่งนี้ค่อยมาใหม่"
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "ซีนอยหลับอยู่ในเรือขณะพระอาทิตย์ตก"
@@ -8156,6 +8197,9 @@ msgstr "ซีนอยหมดแรงแล้ว นอนก่อน"
 
 msgid "Sinoi is too tired to work a shift. Rest or eat first."
 msgstr "ซีนอยเหนื่อยเกินกว่าจะทำกะ พักหรือกินอะไรก่อน"
+
+msgid "Sinoi is too tired to work the stall. Rest or eat first."
+msgstr "ซีนอยเหนื่อยเกินกว่าจะทำงานที่ร้าน พักหรือกินอะไรก่อน"
 
 msgid "Sinoi keeps his gear"
 msgstr "ซีนอยเก็บอุปกรณ์ของเขาไว้"
@@ -8249,6 +8293,12 @@ msgstr "เรือพายของซีนอยทาสีฟ้าทะ
 
 msgid "Size"
 msgstr "ขนาด"
+
+msgid "Skewer"
+msgstr "เสียบ"
+
+msgid "Skewer: tap when it lines up"
+msgstr "เสียบ: แตะเมื่อตรงกัน"
 
 msgid "Skip"
 msgstr "ข้าม"
@@ -8422,12 +8472,20 @@ msgid "Sold back at half the usual price."
 msgstr "ขายคืนในราคาครึ่งหนึ่งของปกติ"
 
 #, c-format
+msgid "Sold cheap: %d pearls"
+msgstr "ขายถูก: %d เพิร์ล"
+
+#, c-format
 msgid "Sold for %s."
 msgstr "ขายได้ %s"
 
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "ขายได้ %s ฟอร์เวย์เอาไป %s"
+
+#, c-format
+msgid "Sold! %d pearls"
+msgstr "ขายแล้ว! %d เพิร์ล"
 
 #. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
 msgid "Somebody's False Teeth"
@@ -8559,6 +8617,9 @@ msgstr "แผนที่กระจกสี"
 #, c-format
 msgid "Stake: %s. Win it back twice."
 msgstr "เดิมพัน: %s ชนะได้คืนสองเท่า"
+
+msgid "Stall"
+msgstr "ร้าน"
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
@@ -8964,6 +9025,10 @@ msgstr "ใช้: %s"
 #, c-format
 msgid "Takes: one fish with parts (%d held)"
 msgstr "ต้องใช้: ปลาที่มีชิ้นส่วนหนึ่งตัว (มี %d ตัว)"
+
+#, c-format
+msgid "Takings: %d pearls"
+msgstr "รายได้: %d เพิร์ล"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -9472,6 +9537,10 @@ msgstr "เสียงหึ่งของปไตนาทำให้เข
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "ภารกิจที่คุณติดตามในสมุดบันทึก แตะเพื่อเปิด"
 
+#, c-format
+msgid "The queue gave up and the stall closed early. His takings: %d pearls."
+msgstr "คิวหมดความอดทนและร้านปิดเร็ว รายได้ของเขา: %d เพิร์ล"
+
 msgid "The rival takes it"
 msgstr "คู่แข่งชนะ"
 
@@ -9528,6 +9597,9 @@ msgstr "น้ำของพ่อค้าต้มตุ๋น ยังไ�
 
 msgid "The soundtrack"
 msgstr "เพลงประกอบ"
+
+msgid "The stall's owner needs a hand: grind, roll, fry and skewer, ten balls a stick, 5 pearls a stick."
+msgstr "เจ้าของร้านต้องการคนช่วย: บด ปั้น ทอด และเสียบ ไม้ละสิบลูก ไม้ละ 5 เพิร์ล"
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
@@ -9810,6 +9882,10 @@ msgstr "ปลาวันนี้ที่ %s"
 msgid "Today's Hash bounties"
 msgstr "ค่าหัวแฮชวันนี้"
 
+#, c-format
+msgid "Today's takings: %d pearls."
+msgstr "รายได้วันนี้: %d เพิร์ล"
+
 msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
 msgstr "อากาศวันนี้ที่ซีนอยอยู่ มันเปลี่ยนปลาที่กินเบ็ดและความดุของปลา แตะเพื่อดูเพิ่ม"
 
@@ -9885,6 +9961,9 @@ msgstr "เรือชนโขดหินมากเกินไป กะ�
 
 msgid "Too much water: it sputters"
 msgstr "น้ำมากเกินไป: แสงติด ๆ ดับ ๆ"
+
+msgid "Too pale"
+msgstr "ซีดเกินไป"
 
 msgid "Too short"
 msgstr "สั้นไป"

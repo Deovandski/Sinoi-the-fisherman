@@ -300,6 +300,10 @@ msgstr "Ikan setengah dimakan yang dipotong jadi irisan di tempat. Ikan lebih ce
 msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
 msgstr "Ikan setengah dimakan dipotong jadi irisan, untuk ransel. Saat memancing ia terpasang di kail dengan sendirinya: 3 gigitan berikutnya datang lebih cepat."
 
+#, c-format
+msgid "A happy queue all day. His takings: %d pearls."
+msgstr "Antrean senang seharian. Pendapatannya: %d Pearl."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Ikan Hash dihitung setengah: tidak semua Cruro mau memakannya. Ikan yang dia berikan masuk ke ranselmu."
 
@@ -1594,6 +1598,9 @@ msgstr "Ber’gun’cang’…"
 
 msgid "Bunk"
 msgstr "Ranjang"
+
+msgid "Burnt"
+msgstr "Gosong"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
@@ -3249,6 +3256,11 @@ msgstr "Minggu pertama"
 msgid "Fish"
 msgstr "Ikan"
 
+#. data/fight_modes.json: fish_balls.name
+#. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
+msgid "Fish Ball Stall"
+msgstr "Kios Bola Ikan"
+
 msgid "Fish bite as usual."
 msgstr "Ikan menggigit seperti biasa."
 
@@ -3657,6 +3669,12 @@ msgstr "Dari tepi"
 msgid "From: %s"
 msgstr "Sumber: %s"
 
+msgid "Fry"
+msgstr "Goreng"
+
+msgid "Fry: hold, let go when golden"
+msgstr "Goreng: tahan, lepas saat keemasan"
+
 #. data/places.json: Fuhrair.name
 msgid "Fuhrair"
 msgstr "Fuhrair"
@@ -3920,6 +3938,9 @@ msgstr "Cincin emas"
 msgid "Gold thread line"
 msgstr "Senar benang emas"
 
+msgid "Golden!"
+msgstr "Keemasan!"
+
 msgid "Good"
 msgstr "Bagus"
 
@@ -4059,6 +4080,9 @@ msgstr "Bakar Ikan"
 msgid "Grilled Fihi with Rakuja Sauce"
 msgstr "Fihi Panggang dengan Saus Rakuja"
 
+msgid "Grind"
+msgstr "Giling"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "Tumbuk Karang"
@@ -4066,6 +4090,9 @@ msgstr "Tumbuk Karang"
 #. data/crafting.json: grind_the_coral.hint (how to play it)
 msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
 msgstr "Tumbuk karang: geser jarimu mengelilingi lumpang searah panah. Saat macet, tepinya jadi merah: pelan-pelan. Saat lepas, tumbuk cepat!"
+
+msgid "Grind: circle the mortar"
+msgstr "Giling: putar di lesung"
 
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
@@ -5542,6 +5569,11 @@ msgstr "jalan utama"
 #. data/achievements.json: prime_work.about
 msgid "Make a Prime craft."
 msgstr "Buat barang Prima."
+
+#. data/fight_modes.json: fish_balls.hint
+#. data/land_games.json: fish_ball_stall.hint (how to play it)
+msgid "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls."
+msgstr "Buat satu tusuk berisi sepuluh bola goreng sekaligus: putar jari di lesung untuk menggiling, ketuk untuk menggulung, tahan untuk menggoreng dan lepas saat keemasan, lalu ketuk saat tusukan sejajar dengan bolanya."
 
 #. data/achievements.json: every_recipe.about
 msgid "Make every recipe."
@@ -7316,6 +7348,12 @@ msgstr "Joran"
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "Joran, gulungan dan perlengkapan, dari pedagang kota: yang jadi teman Sinoi karena ia menjual ikannya di sini (hati)."
 
+msgid "Roll"
+msgstr "Gulung"
+
+msgid "Roll: tap for each pair of balls"
+msgstr "Gulung: ketuk untuk tiap pasang bola"
+
 msgid "Room"
 msgstr "Ruang"
 
@@ -8070,6 +8108,9 @@ msgstr "Sinoi"
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "Sinoi sudah bekerja satu sif di sini hari ini. Kembali besok."
 
+msgid "Sinoi already worked the stall today. Come back tomorrow."
+msgstr "Sinoi sudah bekerja di kios hari ini. Kembali besok."
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "Sinoi tertidur di perahunya saat matahari terbenam."
@@ -8156,6 +8197,9 @@ msgstr "Energi Sinoi habis. Tidur dulu."
 
 msgid "Sinoi is too tired to work a shift. Rest or eat first."
 msgstr "Sinoi terlalu lelah untuk bekerja. Istirahat atau makan dulu."
+
+msgid "Sinoi is too tired to work the stall. Rest or eat first."
+msgstr "Sinoi terlalu lelah untuk menjaga kios. Istirahat atau makan dulu."
 
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi menyimpan perlengkapannya"
@@ -8249,6 +8293,12 @@ msgstr "Perahu dayung Sinoi dicat biru laut."
 
 msgid "Size"
 msgstr "Ukuran"
+
+msgid "Skewer"
+msgstr "Tusuk"
+
+msgid "Skewer: tap when it lines up"
+msgstr "Tusuk: ketuk saat sejajar"
 
 msgid "Skip"
 msgstr "Lewati"
@@ -8422,12 +8472,20 @@ msgid "Sold back at half the usual price."
 msgstr "Dijual kembali setengah harga biasa."
 
 #, c-format
+msgid "Sold cheap: %d pearls"
+msgstr "Terjual murah: %d Pearl"
+
+#, c-format
 msgid "Sold for %s."
 msgstr "Terjual seharga %s."
 
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Terjual seharga %s; Forway mengambil %s."
+
+#, c-format
+msgid "Sold! %d pearls"
+msgstr "Terjual! %d Pearl"
 
 #. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
 msgid "Somebody's False Teeth"
@@ -8559,6 +8617,9 @@ msgstr "Peta kaca patri"
 #, c-format
 msgid "Stake: %s. Win it back twice."
 msgstr "Taruhan: %s. Menang dan dapat dua kali lipat."
+
+msgid "Stall"
+msgstr "Kios"
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
@@ -8964,6 +9025,10 @@ msgstr "Butuh: %s"
 #, c-format
 msgid "Takes: one fish with parts (%d held)"
 msgstr "Perlu: satu ikan yang punya bagian (%d dibawa)"
+
+#, c-format
+msgid "Takings: %d pearls"
+msgstr "Pendapatan: %d Pearl"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -9472,6 +9537,10 @@ msgstr "Dengungan Ptaina memutar kompas dan kepala juru mudi. Kompas tidak memba
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Misi yang kamu lacak di Jurnal. Ketuk untuk membukanya."
 
+#, c-format
+msgid "The queue gave up and the stall closed early. His takings: %d pearls."
+msgstr "Antrean menyerah dan kios tutup lebih awal. Pendapatannya: %d Pearl."
+
 msgid "The rival takes it"
 msgstr "Lawan yang menang"
 
@@ -9528,6 +9597,9 @@ msgstr "Air si penjual obat palsu, masih tersegel. Tidak pernah sepadan harganya
 
 msgid "The soundtrack"
 msgstr "Soundtrack"
+
+msgid "The stall's owner needs a hand: grind, roll, fry and skewer, ten balls a stick, 5 pearls a stick."
+msgstr "Pemilik kios butuh bantuan: giling, gulung, goreng, dan tusuk, sepuluh bola setusuk, 5 Pearl setusuk."
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
@@ -9810,6 +9882,10 @@ msgstr "Ikan hari ini di %s"
 msgid "Today's Hash bounties"
 msgstr "Hadiah Hash hari ini"
 
+#, c-format
+msgid "Today's takings: %d pearls."
+msgstr "Pendapatan hari ini: %d Pearl."
+
 msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
 msgstr "Cuaca hari ini di tempat Sinoi. Cuaca mengubah ikan apa yang menggigit dan seberapa kuat mereka melawan. Ketuk untuk tahu lebih banyak."
 
@@ -9885,6 +9961,9 @@ msgstr "Terlalu banyak perahu kandas. Penjaga tidak membayar apa pun untuk sif i
 
 msgid "Too much water: it sputters"
 msgstr "Terlalu banyak air: nyalanya tersendat"
+
+msgid "Too pale"
+msgstr "Terlalu pucat"
 
 msgid "Too short"
 msgstr "Terlalu pendek"

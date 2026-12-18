@@ -300,6 +300,10 @@ msgstr "一条吃剩一半的鱼，当场切成条。用它钓，接下来几竿
 msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
 msgstr "吃剩一半的鱼切成条，放进背包。钓鱼时它会自己挂上鱼钩：接下来 3 次咬钩会来得更快。"
 
+#, c-format
+msgid "A happy queue all day. His takings: %d pearls."
+msgstr "一整天队伍都很满意。他的收入：%d 珀尔。"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "哈什鱼只算半条：不是每个克鲁罗都愿意吃。他给的鱼会放进你的背包。"
 
@@ -1594,6 +1598,9 @@ msgstr "颠’…"
 
 msgid "Bunk"
 msgstr "铺位"
+
+msgid "Burnt"
+msgstr "炸焦了"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
@@ -3249,6 +3256,11 @@ msgstr "第一周"
 msgid "Fish"
 msgstr "鱼"
 
+#. data/fight_modes.json: fish_balls.name
+#. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
+msgid "Fish Ball Stall"
+msgstr "鱼丸摊"
+
 msgid "Fish bite as usual."
 msgstr "鱼照常咬钩。"
 
@@ -3657,6 +3669,12 @@ msgstr "在岸边"
 msgid "From: %s"
 msgstr "出处：%s"
 
+msgid "Fry"
+msgstr "炸"
+
+msgid "Fry: hold, let go when golden"
+msgstr "炸：按住，金黄时松开"
+
 #. data/places.json: Fuhrair.name
 msgid "Fuhrair"
 msgstr "弗莱尔"
@@ -3920,6 +3938,9 @@ msgstr "金戒指"
 msgid "Gold thread line"
 msgstr "金丝线"
 
+msgid "Golden!"
+msgstr "金黄！"
+
 msgid "Good"
 msgstr "不错"
 
@@ -4059,6 +4080,9 @@ msgstr "烤鱼"
 msgid "Grilled Fihi with Rakuja Sauce"
 msgstr "拉库贾酱烤菲希"
 
+msgid "Grind"
+msgstr "磨"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "磨珊瑚"
@@ -4066,6 +4090,9 @@ msgstr "磨珊瑚"
 #. data/crafting.json: grind_the_coral.hint (how to play it)
 msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
 msgstr "磨珊瑚：沿箭头方向用手指绕研钵滑动。卡住时边缘变红：放慢。松开时，快磨！"
+
+msgid "Grind: circle the mortar"
+msgstr "磨：在研钵里画圈"
 
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
@@ -5542,6 +5569,11 @@ msgstr "主路"
 #. data/achievements.json: prime_work.about
 msgid "Make a Prime craft."
 msgstr "做出一件极品。"
+
+#. data/fight_modes.json: fish_balls.hint
+#. data/land_games.json: fish_ball_stall.hint (how to play it)
+msgid "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls."
+msgstr "一次做一串十个炸丸子：手指在研钵里画圈来磨，点一下搓丸子，按住下锅炸，金黄时松开，竹签对准丸子时点一下。"
 
 #. data/achievements.json: every_recipe.about
 msgid "Make every recipe."
@@ -7316,6 +7348,12 @@ msgstr "鱼竿"
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "钓竿、绕线轮和钓具，来自城里的商人：西诺伊在这里卖鱼时交上的朋友（红心）。"
 
+msgid "Roll"
+msgstr "搓"
+
+msgid "Roll: tap for each pair of balls"
+msgstr "搓：每点一下搓两个"
+
 msgid "Room"
 msgstr "空间"
 
@@ -8070,6 +8108,9 @@ msgstr "西诺伊"
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "西诺伊今天已经在这里值过班了。明天再来。"
 
+msgid "Sinoi already worked the stall today. Come back tomorrow."
+msgstr "西诺伊今天已经看过摊了。明天再来。"
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "太阳落山时，西诺伊在他的船上睡着了。"
@@ -8156,6 +8197,9 @@ msgstr "西诺伊没体力了。先睡觉。"
 
 msgid "Sinoi is too tired to work a shift. Rest or eat first."
 msgstr "西诺伊太累了，值不了班。先休息或吃点东西。"
+
+msgid "Sinoi is too tired to work the stall. Rest or eat first."
+msgstr "西诺伊太累了，看不了摊。先休息或吃点东西。"
 
 msgid "Sinoi keeps his gear"
 msgstr "西诺伊会留着他的装备"
@@ -8249,6 +8293,12 @@ msgstr "西诺伊的划艇，漆成海蓝色。"
 
 msgid "Size"
 msgstr "大小"
+
+msgid "Skewer"
+msgstr "串"
+
+msgid "Skewer: tap when it lines up"
+msgstr "串：对准时点"
 
 msgid "Skip"
 msgstr "跳过"
@@ -8422,12 +8472,20 @@ msgid "Sold back at half the usual price."
 msgstr "以平常价格的一半卖回。"
 
 #, c-format
+msgid "Sold cheap: %d pearls"
+msgstr "贱卖：%d 珀尔"
+
+#, c-format
 msgid "Sold for %s."
 msgstr "卖了 %s。"
 
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "卖了 %s；福威拿走了 %s。"
+
+#, c-format
+msgid "Sold! %d pearls"
+msgstr "卖出！%d 珀尔"
 
 #. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
 msgid "Somebody's False Teeth"
@@ -8559,6 +8617,9 @@ msgstr "彩绘玻璃地图"
 #, c-format
 msgid "Stake: %s. Win it back twice."
 msgstr "赌注：%s。赢了拿回两倍。"
+
+msgid "Stall"
+msgstr "摊位"
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
@@ -8964,6 +9025,10 @@ msgstr "需要：%s"
 #, c-format
 msgid "Takes: one fish with parts (%d held)"
 msgstr "需要：一条有部位的鱼（持有 %d）"
+
+#, c-format
+msgid "Takings: %d pearls"
+msgstr "收入：%d 珀尔"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -9472,6 +9537,10 @@ msgstr "普泰纳的嗡鸣让罗盘和舵手的脑袋一起打转。罗盘帮不
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "你在日志里追踪的任务。点一下打开。"
 
+#, c-format
+msgid "The queue gave up and the stall closed early. His takings: %d pearls."
+msgstr "队伍等不及走了，摊子提早收了。他的收入：%d 珀尔。"
+
 msgid "The rival takes it"
 msgstr "对手赢了"
 
@@ -9528,6 +9597,9 @@ msgstr "江湖骗子卖的水，还没开封。从来就不值那个价。"
 
 msgid "The soundtrack"
 msgstr "原声音乐"
+
+msgid "The stall's owner needs a hand: grind, roll, fry and skewer, ten balls a stick, 5 pearls a stick."
+msgstr "摊主需要帮手：磨、搓、炸、串，一串十个，一串5珀尔。"
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
@@ -9810,6 +9882,10 @@ msgstr "%s 今日之鱼"
 msgid "Today's Hash bounties"
 msgstr "今天的哈什悬赏"
 
+#, c-format
+msgid "Today's takings: %d pearls."
+msgstr "今天的收入：%d 珀尔。"
+
 msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
 msgstr "西诺伊所在地今天的天气。它会改变哪些鱼咬钩，以及它们挣扎得多厉害。点一下了解更多。"
 
@@ -9885,6 +9961,9 @@ msgstr "撞礁的船太多了。这一班看守一分钱也不付。"
 
 msgid "Too much water: it sputters"
 msgstr "水太多：光在闪"
+
+msgid "Too pale"
+msgstr "太白了"
 
 msgid "Too short"
 msgstr "太短"

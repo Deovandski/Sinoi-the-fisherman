@@ -324,6 +324,11 @@ msgstr ""
 msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
 msgstr ""
 
+#: scripts/fish_ball_screen.gd
+#, c-format
+msgid "A happy queue all day. His takings: %d pearls."
+msgstr ""
+
 #: scripts/barter_screen.gd
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr ""
@@ -1273,6 +1278,7 @@ msgstr ""
 msgid "Back to %s"
 msgstr ""
 
+#: scripts/fish_ball_screen.gd
 #: scripts/lighthouse_screen.gd
 #: scripts/prayer_screen.gd
 msgid "Back to the map"
@@ -1801,6 +1807,10 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "Bunk"
+msgstr ""
+
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Burnt"
 msgstr ""
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
@@ -3772,6 +3782,13 @@ msgstr ""
 msgid "Fish"
 msgstr ""
 
+#. data/fight_modes.json: fish_balls.name
+#. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
+#: scripts/fish_ball_screen.gd
+#: scripts/play_map.gd
+msgid "Fish Ball Stall"
+msgstr ""
+
 #: scripts/map/weather.gd
 msgid "Fish bite as usual."
 msgstr ""
@@ -4245,6 +4262,14 @@ msgstr ""
 msgid "From: %s"
 msgstr ""
 
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Fry"
+msgstr ""
+
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Fry: hold, let go when golden"
+msgstr ""
+
 #. data/places.json: Fuhrair.name
 msgid "Fuhrair"
 msgstr ""
@@ -4537,6 +4562,10 @@ msgstr ""
 msgid "Gold thread line"
 msgstr ""
 
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Golden!"
+msgstr ""
+
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/grill_spit.gd
 #: scripts/fight/modes/tap_tempo.gd
@@ -4692,12 +4721,20 @@ msgstr ""
 msgid "Grilled Fihi with Rakuja Sauce"
 msgstr ""
 
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Grind"
+msgstr ""
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr ""
 
 #. data/crafting.json: grind_the_coral.hint (how to play it)
 msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
+msgstr ""
+
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Grind: circle the mortar"
 msgstr ""
 
 #: scripts/shark_screen.gd
@@ -6416,6 +6453,11 @@ msgstr ""
 msgid "Make a Prime craft."
 msgstr ""
 
+#. data/fight_modes.json: fish_balls.hint
+#. data/land_games.json: fish_ball_stall.hint (how to play it)
+msgid "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls."
+msgstr ""
+
 #. data/achievements.json: every_recipe.about
 msgid "Make every recipe."
 msgstr ""
@@ -6433,6 +6475,7 @@ msgstr ""
 #: scripts/boat_chart.gd
 #: scripts/calendar_screen.gd
 #: scripts/embassy_screen.gd
+#: scripts/fish_ball_screen.gd
 #: scripts/inn_screen.gd
 #: scripts/lighthouse_screen.gd
 #: scripts/market_screen.gd
@@ -8540,6 +8583,14 @@ msgstr ""
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr ""
 
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Roll"
+msgstr ""
+
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Roll: tap for each pair of balls"
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Room"
 msgstr ""
@@ -9420,6 +9471,10 @@ msgstr ""
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr ""
 
+#: scripts/fish_ball_screen.gd
+msgid "Sinoi already worked the stall today. Come back tomorrow."
+msgstr ""
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr ""
@@ -9530,6 +9585,10 @@ msgstr ""
 
 #: scripts/lighthouse_screen.gd
 msgid "Sinoi is too tired to work a shift. Rest or eat first."
+msgstr ""
+
+#: scripts/fish_ball_screen.gd
+msgid "Sinoi is too tired to work the stall. Rest or eat first."
 msgstr ""
 
 #: scripts/backpack/backpack_view.gd
@@ -9644,6 +9703,14 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Size"
+msgstr ""
+
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Skewer"
+msgstr ""
+
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Skewer: tap when it lines up"
 msgstr ""
 
 #: scripts/intro.gd
@@ -9851,6 +9918,11 @@ msgstr ""
 msgid "Sold back at half the usual price."
 msgstr ""
 
+#: scripts/fight/modes/fish_ball_stall.gd
+#, c-format
+msgid "Sold cheap: %d pearls"
+msgstr ""
+
 #: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s."
@@ -9859,6 +9931,11 @@ msgstr ""
 #: scripts/market_screen.gd
 #, c-format
 msgid "Sold for %s; Forway took %s."
+msgstr ""
+
+#: scripts/fight/modes/fish_ball_stall.gd
+#, c-format
+msgid "Sold! %d pearls"
 msgstr ""
 
 #. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
@@ -10007,6 +10084,10 @@ msgstr ""
 #: scripts/tavern_screen.gd
 #, c-format
 msgid "Stake: %s. Win it back twice."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Stall"
 msgstr ""
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
@@ -10476,6 +10557,11 @@ msgstr ""
 #: scripts/ui/craft_panel.gd
 #, c-format
 msgid "Takes: one fish with parts (%d held)"
+msgstr ""
+
+#: scripts/fight/modes/fish_ball_stall.gd
+#, c-format
+msgid "Takings: %d pearls"
 msgstr ""
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
@@ -11056,6 +11142,11 @@ msgstr ""
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr ""
 
+#: scripts/fish_ball_screen.gd
+#, c-format
+msgid "The queue gave up and the stall closed early. His takings: %d pearls."
+msgstr ""
+
 #: scripts/fight/modes/territory_snip.gd
 msgid "The rival takes it"
 msgstr ""
@@ -11123,6 +11214,10 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "The soundtrack"
+msgstr ""
+
+#: scripts/fish_ball_screen.gd
+msgid "The stall's owner needs a hand: grind, roll, fry and skewer, ten balls a stick, 5 pearls a stick."
 msgstr ""
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
@@ -11464,6 +11559,11 @@ msgstr ""
 msgid "Today's Hash bounties"
 msgstr ""
 
+#: scripts/fish_ball_screen.gd
+#, c-format
+msgid "Today's takings: %d pearls."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
 msgstr ""
@@ -11553,6 +11653,10 @@ msgstr ""
 
 #: scripts/fight/modes/lighthouse_shift.gd
 msgid "Too much water: it sputters"
+msgstr ""
+
+#: scripts/fight/modes/fish_ball_stall.gd
+msgid "Too pale"
 msgstr ""
 
 #: scripts/fight/modes/cast_length.gd

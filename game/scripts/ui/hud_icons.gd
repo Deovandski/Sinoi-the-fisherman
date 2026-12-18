@@ -257,6 +257,22 @@ const PLACES := {
 		".ww..ww..ww..",
 		"w..ww..ww..ww",
 	],
+	# The fish ball stall (#763): a stick of fried balls over a counter.
+	"fish_balls": [
+		".............",
+		"......T......",
+		".....ZOZ.....",
+		"....ZOYOZ....",
+		".....ZOZ.....",
+		"....ZOYOZ....",
+		".....ZOZ.....",
+		"....ZOYOZ....",
+		".....ZTZ.....",
+		"......T......",
+		"rrrrrrrrrrrrr",
+		"ZbbbbbbbbbbbZ",
+		"ZZZZZZZZZZZZZ",
+	],
 	# Forway's scientist (issue #721): a flask of green with a bubble.
 	"science": [
 		"....ZZZZZ....",

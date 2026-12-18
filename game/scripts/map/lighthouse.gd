@@ -6,7 +6,7 @@ extends RefCounted
 ## Once a day Sinoi can work a shift: the land game "lighthouse_keeper_shift". It
 ## costs a timehunk of his time (and the energy a timehunk takes), won or
 ## lost, and a won shift pays `pay` pearls. Its numbers are land_games.json
-## "lighthouse".
+## "lighthouse". One of the DayJob jobs.
 ##
 ##   Lighthouse.here("Forway")          # true where a lighthouse hires
 ##   Lighthouse.done_today(save)        # already worked today
@@ -18,7 +18,7 @@ const KEY := "lighthouse"
 
 
 static func config() -> Dictionary:
-	return LandGames.data().get(KEY, {})
+	return DayJob.config(KEY)
 
 
 ## The land game it plays.
@@ -27,42 +27,31 @@ static func game() -> String:
 
 
 static func here(place: String) -> bool:
-	return (config().get("places", []) as Array).has(place)
+	return DayJob.here(KEY, place)
 
 
 static func pay() -> int:
 	return int(config().get("pay", 12))
 
 
-static func _today(save: Dictionary) -> int:
-	return int(save.get("play", {}).get("day", 1))
-
-
 ## True once Sinoi worked a shift today, won or lost: one a day.
 static func done_today(save: Dictionary) -> bool:
-	var p: Dictionary = save.get("play", {}).get(KEY, {})
-	return int(p.get("day", 0)) == _today(save)
+	return DayJob.done_today(save, KEY)
 
 
 ## True when he has no energy left to work a shift.
 static func tired(save: Dictionary) -> bool:
-	return int(save.get("play", {}).get("energy", 0)) <= 0
+	return DayJob.tired(save)
 
 
-## The shift starts: it counts for the day, and a timehunk of his time goes
-## (TimeKeeper.play: the clock moves on and the energy a timehunk takes).
+## The shift starts: it counts for the day, and a timehunk of his time goes.
 ## Returns TimeKeeper.play's result (a dawn it brought, if any).
 static func begin(save: Dictionary) -> Dictionary:
-	save.play[KEY] = {"day": _today(save), "won": false}
-	return TimeKeeper.play(save, TimeKeeper.timehunk_seconds())
+	return DayJob.begin(save, KEY)
 
 
 ## The shift is over: a won one pays. Returns what it paid.
 static func finish(save: Dictionary, won: bool) -> int:
-	var p: Dictionary = save.play.get(KEY, {})
-	p["won"] = won
-	save.play[KEY] = p
-	if not won:
-		return 0
-	save["pearls"] = int(save.get("pearls", 0)) + pay()
-	return pay()
+	var paid := pay() if won else 0
+	DayJob.record(save, KEY, won, paid)
+	return paid

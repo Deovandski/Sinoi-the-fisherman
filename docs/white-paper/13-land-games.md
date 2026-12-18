@@ -171,6 +171,15 @@ White Roundies can't speak Vraki but understand actions, and the better the meat
 - **On the shore:** **Talk with it first ▶** above the fish list, once a visit. Understood, the next fish he gives is likelier to be paid back (`gestures.payback_bonus`) and counts for more when the trinket is picked (`gestures.value_times`): better food, better items. Saved in the visit as `understood` (save version 81).
 - Harder: longer gestures, shown faster, less patience. The CPU repeats them a wave at a time and talks with it nearly every time, down to 7 of 16 at the hardest at skill 0 *(the numbers are Claude's first guess)*.
 
+## Fish Ball Stall ([#763](https://github.com/Deovandski/Sinoi-the-fisherman/issues/763))
+
+Fried Fish Balls are Sanbi's street food (Kingdoms.md › Sanbi: Sanbi fish dried and ground, mixed with Domar flour, fried, ten on a wooden stick, 5 pearls a stick). Deovandski approved it on 2026-12-13, and ruled on 2026-12-17 that it's a stall job in Sanbi, once a day like the lighthouse, with no ingredients from the backpack.
+
+- **The game** (`fish_balls`, its own land engine, 40 seconds): one stick at a time, a chain of four short steps. **Grind**: circle a finger round the mortar. **Roll**: tap, two balls a tap. **Fry**: hold to lower the basket and let go when they're golden (a gauge shows pale, golden, burnt). **Skewer**: the stick slides back and forth over the balls; tap when it's lined up. A stick's quality is its fry and its skewer: a good one sells for the lore's 5 pearls, a poor one for 3. Each stick sold fills the meter by its quality as the queue cheers up; dawdling on a step drains it. A controller or the keyboard: the stick circles the mortar, A does the rest.
+- **The job:** a **Stall** tile on Sanbi's place card. One day's work a day, a timehunk of his time as it starts, and **every stick sold pays**, won or lost; won, the queue stayed happy all day. The tile row splits into two when there are four tiles (Sanbi: home, craft, the stall and the prayer). The lighthouse and the stall now share one `DayJob` (once a day, a timehunk, the day's result kept in `play[key]`, save version 82).
+- **No overlap** with Grill the Fish (a fish game on the line, cooking one fish) or crafting (making things from junk): the stall is a day's work for pearls.
+- Harder: a quicker skewer, a tighter golden window, a less patient queue. The CPU, which circles steadily, lifts the basket at golden and skewers in line, keeps the queue happy every time from skill 5 *(the numbers are Claude's first guess)*.
+
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
 Research by Deovandski and Claude. The stress test once had nobody win Ride the Swell in time. Wave Ride's retune (#338, a smooth landing fills 0.16, was 0.08) fixed that for the escape too, because the escape had no tuning of its own. That left a cliff: at the road's difficulty, a middling CPU (skill 5) won 1 ride in 30, and a good one (skill 7) won 27.

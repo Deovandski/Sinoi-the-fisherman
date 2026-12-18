@@ -479,6 +479,19 @@
 			"tuning": {"length": [2, 3], "most": 6, "show": [0.7, 0.5], "fill": [0.24, 0.2], "wrong": [0.08, 0.12], "patience": [5.0, 3.5], "swipe": 10, "bot_pace": 0.45}
 		},
 		{
+			"id": "fish_balls",
+			"name": "Fish Ball Stall",
+			"script": "res://scripts/fight/modes/fish_ball_stall.gd",
+			"land_only": true,
+			"ground": "4b3d2c",
+			"ground_lcd": "c8b48c",
+			"fingers": 1,
+			"kind": "tap",
+			"hint": "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls.",
+			"gap": 0,
+			"tuning": {"grind": 1.2, "roll": 5, "fry": [1.4, 1.1], "golden": [0.3, 0.2], "slide": [45, 65], "line": [12, 8], "good": 0.5, "price": 5, "poor_price": 3, "fill": [0.22, 0.17], "slow": [3.5, 2.5], "impatience": [0.03, 0.05]}
+		},
+		{
 			"id": "smoke_read",
 			"name": "Read the Smoke",
 			"script": "res://scripts/fight/modes/smoke_read.gd",

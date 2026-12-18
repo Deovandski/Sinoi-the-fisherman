@@ -68,6 +68,7 @@ func _init() -> void:
 	_ride_for_it()
 	_wood_people_herding()
 	_roundie_trade()
+	_fish_ball_stall()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -890,6 +891,47 @@ func _roundie_trade() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "talk_with_a_roundie", "land": true}, 3, 5, 910 + i).caught)
 	_check(won >= 8, "someone watching closely talks with it most times (%d of 10)" % won)
+
+
+## Fish Ball Stall (#763): grind, roll, fry, skewer; every stick sold pays;
+## a day's work in Sanbi.
+func _fish_ball_stall() -> void:
+	_check(FightCatalog.land_only("fish_balls") and LandGames.entry("fish_ball_stall").engine == "fish_balls", "Fish Ball Stall runs on its own engine")
+	_check(FishBallStall.here("Sanbi") and not FishBallStall.here("Forway"), "Sanbi's stalls hire")
+	var mode: FightMode = FightCatalog.create("fish_balls", 120.0, {"seed": 3}, 0.3)
+	var c: Vector2 = mode.mortar()
+	_check(mode.phase == 0, "it starts at the mortar")
+	for k in 20:
+		mode.step(0.05, {0: c + Vector2.from_angle(k * 0.6) * 15.0})
+	_check(mode.phase == 1, "circling the mortar grinds the fish")
+	for k in 5:
+		mode.touch(0, c, true)
+	_check(mode.phase == 2, "five taps roll ten balls")
+	mode.touch(0, c, true)
+	mode.step(float(mode.tuning.get("fry", 1.4)) if typeof(mode.tuning.get("fry")) != TYPE_ARRAY else lerpf(1.4, 1.1, 0.3), {0: c})
+	mode.touch(0, c, false)
+	_check(mode.phase == 3 and mode._fry_q > 0.8, "let go at golden: well fried")
+	mode._skew_x = 0.0
+	var got: float = mode.touch(0, c, true)
+	_check(got > 0.0 and mode.sticks.size() == 1 and mode.phase == 0, "skewered lined up: a stick sold, and the next begins")
+	_check(mode.takings() == int(mode.tuning.get("price", 5)), "a good stick sells for the lore's 5 pearls")
+	var burnt: FightMode = FightCatalog.create("fish_balls", 120.0, {"seed": 3}, 0.3)
+	burnt.phase = 2
+	burnt.touch(0, c, true)
+	burnt.step(5.0, {0: c})
+	_check(burnt.phase == 3 and burnt._fry_q < 0.5, "left in too long: burnt")
+	burnt._skew_x = 30.0
+	burnt.touch(0, c, true)
+	_check(burnt.takings() == int(burnt.tuning.get("poor_price", 3)), "a poor stick sells cheaper")
+	# The job: once a day, a timehunk, the takings paid won or lost.
+	var save := {"pearls": 0, "play": {"day": 4, "energy": 6, "clock": 600.0, "bar_used": 0.0}}
+	FishBallStall.begin(save)
+	_check(FishBallStall.done_today(save) and int(save.play.energy) == 5, "a day at the stall takes a timehunk and counts for the day")
+	_check(FishBallStall.finish(save, false, 15) == 15 and int(save.pearls) == 15 and FishBallStall.paid_today(save) == 15, "every stick sold pays, even on a day the queue gave up")
+	var won := 0
+	for i in 8:
+		won += int(BotStress.fight({"id": "fish_ball_stall", "land": true}, 3, 5, 900 + i).caught)
+	_check(won >= 6, "a cook who knows the stall keeps the queue happy (%d of 8)" % won)
 
 
 func _check(ok: bool, what: String) -> void:
