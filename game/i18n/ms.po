@@ -2924,6 +2924,9 @@ msgstr "Awal"
 msgid "Ease off!"
 msgstr "Perlahan sikit!"
 
+msgid "Eased!"
+msgstr "Dilonggarkan!"
+
 msgid "Easier fights."
 msgstr "Lawan lebih mudah."
 
@@ -4794,6 +4797,9 @@ msgstr "Tahan untuk menekan kulitnya, lepaskan untuk membukanya. Berhenti di dal
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "Tahan untuk mengangkat tukul, lepaskan apabila kepala paku sejajar di bawah tanda emas. Pukulan menyerong membengkokkan paku. Siapa dulu membenamkan paku, dia menang."
 
+msgid "Hold!"
+msgstr "Tahan!"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Muat 4 Sanbi di sebelah joran."
@@ -5371,6 +5377,17 @@ msgstr "Lancar tempuling"
 msgid "Lazy Morning Hotel"
 msgstr "Hotel Pagi Malas"
 
+msgid "Lean against it!"
+msgstr "Condong melawannya!"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "Condong dan Brek"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "Condongkan joran melawan arah ikan berlari. Lebih sukar: tahan jari kedua untuk melonggarkan brek ketika tali tegang, dan jangan lepas terlalu awal."
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "Larian Lompat"
@@ -5434,6 +5451,9 @@ msgstr "Kurang masalah. Ada pengiring."
 
 msgid "Let go and press again"
 msgstr "Lepaskan dan tekan semula"
+
+msgid "Let go!"
+msgstr "Lepaskan!"
 
 msgid "Let go: no lane"
 msgstr "Lepaskan: tiada lorong"
@@ -5594,6 +5614,9 @@ msgstr "Batu Fost Lepas"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "Mutiara lepas"
+
+msgid "Loosen!"
+msgstr "Longgarkan!"
 
 #, c-format
 msgid "Lost %d day on the road."

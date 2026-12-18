@@ -2924,6 +2924,9 @@ msgstr "太早"
 msgid "Ease off!"
 msgstr "放松点！"
 
+msgid "Eased!"
+msgstr "放松了！"
+
 msgid "Easier fights."
 msgstr "搏斗更容易。"
 
@@ -4794,6 +4797,9 @@ msgstr "按住压果皮，松手打开。在波纹内停下：压太狠就会变
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "按住举起锤子，等钉头对准金色标记下方时松开。打偏会把钉子打弯。谁先把钉子钉进去谁赢。"
 
+msgid "Hold!"
+msgstr "按住！"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿旁还能放 4 条桑比。"
@@ -5371,6 +5377,17 @@ msgstr "发射鱼叉"
 msgid "Lazy Morning Hotel"
 msgstr "懒晨酒店"
 
+msgid "Lean against it!"
+msgstr "反方向倾！"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "倾竿与卸力"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "朝鱼游的反方向倾斜鱼竿。更难时，鱼线张力激增期间用第二根手指按住来放松卸力器，别太早松开。"
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "跃浪冲刺"
@@ -5434,6 +5451,9 @@ msgstr "麻烦更少。有护卫。"
 
 msgid "Let go and press again"
 msgstr "松手再按一次"
+
+msgid "Let go!"
+msgstr "松开！"
 
 msgid "Let go: no lane"
 msgstr "松手：没有水道"
@@ -5594,6 +5614,9 @@ msgstr "散落的福斯特石"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "散落的珍珠"
+
+msgid "Loosen!"
+msgstr "放松！"
 
 #, c-format
 msgid "Lost %d day on the road."

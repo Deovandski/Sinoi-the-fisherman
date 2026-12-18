@@ -183,6 +183,16 @@ From the minigame proposals of 2026-12-13 (item F3), approved by Deovandski with
 - **Which fish:** a second (or third) section for the **Karkoi** ("a lazy pond fish"; lakes and rivers) and the **Tainhamu** (a dock mullet in the shallows), and their Hash versions: Claude's pick, for "shallow spots and rivers".
 - **Balance** (the CPU player, 6 fights a cell): difficulty 0 caught by every skill; difficulty 5 four in six at skill 0; difficulty 10 none at skill 0, five in six at skill 5, all at skill 10. Claude's first numbers in `fight_modes.json`.
 
+## Lean and Drag ([#734](https://github.com/Deovandski/Sinoi-the-fisherman/issues/734))
+
+From the minigame proposals of 2026-12-13 (item F1), approved by Deovandski with no changes: read which way the fish runs and lean the rod against it. The World Lore's Fisherman profession (Professions.md), and Sinoi's Wozefaries blood that senses fish (Characters.md). Mode id `lean_drag`.
+- **How it plays:** the fish runs left or right across the top of the box; the rod stands at the bottom, and the line is green while it leans against the run, red while it leans with it. Leaning against fills the meter; leaning with it drains it. The fish turns now and then, its head flicking first.
+- **The drag, from difficulty 6:** the line's tension spikes. A warning bar flashes, then a second finger must hold to loosen the drag until the spike is over ("Eased!"). Not held, or let go too early, and it snaps progress back ("Snap!"). Holding it with no spike lets the fish take line, a slow drain. Below difficulty 6 it's a one-finger game.
+- **Harder:** more frequent turns, fake flicks (the head flicks and it doesn't turn), and the drag.
+- **Touch, controller, keyboard:** the first finger leans (where it is across the box), a second one loosens (a Follow game). A controller leans with the stick and loosens with R1 or A (#592); the keyboard's arrows and E, Space or K do the same. The ticket asked for the right trigger; a game's own buttons are buttons, so it's R1 (a trigger can't be read by a game yet). A mouse player gets the mouse helper for the second finger. **Generous timing** gives a longer warning before each spike.
+- **Which fish:** strong runners, the ticket's pick. A third section for the **Bagnazu** (a heavy catfish) and the **Samiena** (the laughing shark), and a fourth and third for their Hash versions; the Samiena and the Hash versions reach the drag. Claude's pick.
+- **Balance** (the CPU player, 6 fights a cell): difficulties 0 and 5 caught by every skill; difficulty 6 (the drag comes in) five in six at skill 0; difficulty 10 two in six at skill 0, five in six at skill 5, all at skill 10. Claude's first numbers in `fight_modes.json`.
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

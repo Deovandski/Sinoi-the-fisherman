@@ -2924,6 +2924,9 @@ msgstr "빠름"
 msgid "Ease off!"
 msgstr "살살!"
 
+msgid "Eased!"
+msgstr "풀었다!"
+
 msgid "Easier fights."
 msgstr "싸움이 더 쉬워요."
 
@@ -4794,6 +4797,9 @@ msgstr "길게 눌러 껍질을 누르고, 떼면 열린다. 물결 안에서 �
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "길게 눌러 망치를 들어 올리고, 못대가리가 금색 표시 아래에 오면 떼자. 빗맞으면 못이 휜다. 먼저 못을 박아 넣는 사람이 이긴다."
 
+msgid "Hold!"
+msgstr "버텨!"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "낚싯대 옆에 산비 4마리가 들어가요."
@@ -5371,6 +5377,17 @@ msgstr "작살 발사"
 msgid "Lazy Morning Hotel"
 msgstr "게으른 아침 호텔"
 
+msgid "Lean against it!"
+msgstr "반대로 기울여!"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "기울이기와 드랙"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "물고기가 달리는 반대쪽으로 낚싯대를 기울이자. 어려워지면 줄이 팽팽해지는 동안 두 번째 손가락으로 드랙을 풀고, 너무 일찍 떼지 말자."
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "도약 질주"
@@ -5434,6 +5451,9 @@ msgstr "말썽이 적어요. 호위 동행."
 
 msgid "Let go and press again"
 msgstr "손을 뗐다가 다시 눌러요"
+
+msgid "Let go!"
+msgstr "떼!"
 
 msgid "Let go: no lane"
 msgstr "손을 떼요: 길이 없어요"
@@ -5594,6 +5614,9 @@ msgstr "굴러다니는 포스트 돌"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "낱알 진주"
+
+msgid "Loosen!"
+msgstr "풀어!"
 
 #, c-format
 msgid "Lost %d day on the road."

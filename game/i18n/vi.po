@@ -2924,6 +2924,9 @@ msgstr "Sớm"
 msgid "Ease off!"
 msgstr "Nhẹ tay!"
 
+msgid "Eased!"
+msgstr "Đã nới!"
+
 msgid "Easier fights."
 msgstr "Trận vật lộn dễ hơn."
 
@@ -4794,6 +4797,9 @@ msgstr "Giữ để ấn vỏ, thả ra để mở. Dừng trong vòng gợn: �
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "Giữ để nâng búa, thả ra khi đầu đinh thẳng dưới vạch vàng. Đánh trượt sẽ làm cong đinh. Ai đóng ngập đinh trước thì thắng."
 
+msgid "Hold!"
+msgstr "Giữ!"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Chứa 4 Sanbi bên cạnh cần câu."
@@ -5371,6 +5377,17 @@ msgstr "Phóng lao"
 msgid "Lazy Morning Hotel"
 msgstr "Khách sạn Buổi Sáng Lười"
 
+msgid "Lean against it!"
+msgstr "Nghiêng ngược lại!"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "Nghiêng và Phanh"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "Nghiêng cần ngược hướng cá chạy. Khó hơn: giữ ngón thứ hai để nới phanh khi dây căng vọt, và đừng buông quá sớm."
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "Chạy nhảy"
@@ -5434,6 +5451,9 @@ msgstr "Ít rắc rối hơn. Có hộ tống."
 
 msgid "Let go and press again"
 msgstr "Buông ra rồi nhấn lại"
+
+msgid "Let go!"
+msgstr "Buông ra!"
 
 msgid "Let go: no lane"
 msgstr "Buông ra: không có làn"
@@ -5594,6 +5614,9 @@ msgstr "Đá Fost Rời"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "Ngọc trai rời"
+
+msgid "Loosen!"
+msgstr "Nới ra!"
 
 #, c-format
 msgid "Lost %d day on the road."

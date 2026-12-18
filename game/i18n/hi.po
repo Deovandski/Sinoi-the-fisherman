@@ -2958,6 +2958,9 @@ msgstr "जल्दी"
 msgid "Ease off!"
 msgstr "ढीला छोड़ें!"
 
+msgid "Eased!"
+msgstr "ढीला हुआ!"
+
 msgid "Easier fights."
 msgstr "आसान लड़ाइयाँ।"
 
@@ -4836,6 +4839,9 @@ msgstr "छिलका दबाने के लिए दबाए रखो,
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "हथौड़ा उठाने के लिए दबाए रखो, और जब कील का सिर सुनहरे निशान के नीचे आए तब छोड़ दो। तिरछी चोट कील मोड़ देती है। जो पहले कील ठोक दे, वह जीतता है।"
 
+msgid "Hold!"
+msgstr "पकड़े रहो!"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "बंसी के साथ 4 सनबी आती हैं।"
@@ -5414,6 +5420,17 @@ msgstr "भाला छोड़ें"
 msgid "Lazy Morning Hotel"
 msgstr "आलसी सुबह होटल"
 
+msgid "Lean against it!"
+msgstr "उल्टी तरफ़ झुकाओ!"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "झुकाव और ड्रैग"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "मछली जिस तरफ़ भाग रही है, छड़ उसकी उल्टी तरफ़ झुकाओ। कठिन होने पर, डोरी का तनाव बढ़ते समय दूसरी उंगली दबाए रखकर ड्रैग ढीला करो, और जल्दी मत छोड़ो।"
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "छलाँग दौड़"
@@ -5477,6 +5494,9 @@ msgstr "मुसीबत कम। एक रक्षक।"
 
 msgid "Let go and press again"
 msgstr "छोड़ें और फिर दबाएँ"
+
+msgid "Let go!"
+msgstr "छोड़ो!"
 
 msgid "Let go: no lane"
 msgstr "छोड़ दें: लेन नहीं है"
@@ -5637,6 +5657,9 @@ msgstr "ढीला फ़ोस्ट पत्थर"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "खुला मोती"
+
+msgid "Loosen!"
+msgstr "ढीला करो!"
 
 #, c-format
 msgid "Lost %d day on the road."

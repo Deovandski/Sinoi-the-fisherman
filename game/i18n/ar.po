@@ -3094,6 +3094,9 @@ msgstr "مبكر"
 msgid "Ease off!"
 msgstr "على مهلك!"
 
+msgid "Eased!"
+msgstr "تم الإرخاء!"
+
 msgid "Easier fights."
 msgstr "معارك أسهل."
 
@@ -5004,6 +5007,9 @@ msgstr "اضغط مطوّلًا لتضغط القشرة، وأفلت لتفتح�
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "اضغط مطوّلًا لرفع المطرقة، وأفلت حين يصطفّ رأس المسمار تحت العلامة الذهبية. الضربة المائلة تثني المسمار. من يغرز مسماره أولًا يفوز."
 
+msgid "Hold!"
+msgstr "اصمد!"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "تتسع لأربع سانبي بجانب الصنارة."
@@ -5586,6 +5592,17 @@ msgstr "أطلِق الحربة"
 msgid "Lazy Morning Hotel"
 msgstr "فندق الصباح الكسول"
 
+msgid "Lean against it!"
+msgstr "مِل عكسها!"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "الميل والفرامل"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "أمِل القصبة عكس اتجاه جري السمكة. في المستوى الأصعب، اضغط بإصبع ثانٍ لإرخاء الفرامل أثناء اشتداد شد الخيط، ولا ترفعه مبكرًا."
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "قفزة الجري"
@@ -5649,6 +5666,9 @@ msgstr "متاعب أقل. ومرافق حارس."
 
 msgid "Let go and press again"
 msgstr "أفلت ثم اضغط مجددًا"
+
+msgid "Let go!"
+msgstr "اتركه!"
 
 msgid "Let go: no lane"
 msgstr "أفلت: لا مسار"
@@ -5809,6 +5829,9 @@ msgstr "حجر فوست سائب"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "لؤلؤة سائبة"
+
+msgid "Loosen!"
+msgstr "أرخِ!"
 
 #, c-format
 msgid "Lost %d day on the road."
