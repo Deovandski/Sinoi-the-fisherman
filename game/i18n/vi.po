@@ -1973,6 +1973,10 @@ msgstr "Dai, nhưng ngon. Thợ săn làm ra món này để tận dụng từng
 msgid "Child Egua"
 msgstr "Egua con"
 
+#. data/fight_modes.json: chum_line.name
+msgid "Chum Line"
+msgstr "Vệt mồi rải"
+
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "Vòng %d trên %d · %s"
@@ -4743,6 +4747,9 @@ msgstr "Giữ số tiền bằng một bi Amethyst: 50 bi Pearl."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "Giữ số tiền bằng một bi Aquamarine: 500 bi Pearl."
 
+msgid "Hold longer!"
+msgstr "Giữ lâu hơn!"
+
 msgid "Hold on the lane"
 msgstr "Giữ trên làn"
 
@@ -4773,6 +4780,9 @@ msgstr "Giữ để nâng búa, thả ra khi đầu đinh thẳng dưới vạch
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Chứa 4 Sanbi bên cạnh cần câu."
+
+msgid "Hold…"
+msgstr "Giữ…"
 
 msgid "< Home"
 msgstr "< Trang chủ"
@@ -9259,6 +9269,10 @@ msgstr "Chạm vào các khấc khi chúng trôi xuống. Đừng chạm vết n
 msgid "Tap to close"
 msgstr "Chạm để đóng"
 
+#. data/fight_modes.json: chum_line.hint
+msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
+msgstr "Chạm để rải mồi kéo cái bóng lớn lại gần. Rải quá nhiều sẽ kéo cả đàn cá nhỏ và nó bỏ đi. Giữ khi nó nằm trong vòng."
+
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "Chạm để đá mồi lên. Nó chỉ qua được phần cùng màu trên mỗi vòng; cá phát sáng sẽ đổi màu mồi."
@@ -10137,6 +10151,9 @@ msgstr "Quá nhiều thuyền đâm vào đá. Người gác không trả gì ch
 
 msgid "Too much water: it sputters"
 msgstr "Quá nhiều nước: đèn chập chờn"
+
+msgid "Too much! It left."
+msgstr "Quá nhiều! Nó bỏ đi rồi."
 
 msgid "Too pale"
 msgstr "Còn nhạt"

@@ -1998,6 +1998,10 @@ msgstr "مطاطي لكنه لذيذ. صنعه الصيادون ليستفيدو
 msgid "Child Egua"
 msgstr "إيغوا صغيرة"
 
+#. data/fight_modes.json: chum_line.name
+msgid "Chum Line"
+msgstr "خطّ الطُّعم"
+
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "الدائرة %d من %d · %s"
@@ -4953,6 +4957,9 @@ msgstr "امتلك ما يساوي أميثيست واحدًا: 50 بيرل."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "امتلك ما يساوي أكوامارين واحدًا: 500 بيرل."
 
+msgid "Hold longer!"
+msgstr "اضغط مدة أطول!"
+
 msgid "Hold on the lane"
 msgstr "اضغط مطوّلًا على المسار"
 
@@ -4983,6 +4990,9 @@ msgstr "اضغط مطوّلًا لرفع المطرقة، وأفلت حين يص
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "تتسع لأربع سانبي بجانب الصنارة."
+
+msgid "Hold…"
+msgstr "اضغط مطوّلًا…"
 
 msgid "< Home"
 msgstr "< الرئيسية"
@@ -9539,6 +9549,10 @@ msgstr "انقر على الحزوز وهي تنزل. لا تنقر الشقوق
 msgid "Tap to close"
 msgstr "المس للإغلاق"
 
+#. data/fight_modes.json: chum_line.hint
+msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
+msgstr "انقر لرمي الطُّعم وجذب الظلّ الكبير. الكثير منه يجلب سربًا فيرحل. اضغط مطوّلًا حين يصير داخل الحلقة."
+
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "انقر لتركل الطُّعم للأعلى. لا يعبر إلا الجزء من كل حلقة الذي بلونه؛ والسمكة المتوهّجة تغيّر لونه."
@@ -10422,6 +10436,9 @@ msgstr "ارتطمت قوارب كثيرة بالصخور. لا يدفع الح�
 
 msgid "Too much water: it sputters"
 msgstr "ماء كثير: الضوء يتقطع"
+
+msgid "Too much! It left."
+msgstr "أكثر من اللازم! رحل."
 
 msgid "Too pale"
 msgstr "شاحبة جدًا"

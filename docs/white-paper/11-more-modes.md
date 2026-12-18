@@ -153,6 +153,15 @@ From the minigame proposals of 2026-12-13 (item F2), approved by Deovandski with
 - **Touch:** one finger, a tap (a Tap game: with the guides on, up to difficulty 7, the biting lip gets the corner arrows). **Controller:** a button per spot, placed as the spots are round the hook, as in Crab Thieves (Y the top, R1 upper right, B lower right, A the bottom, X lower left, L1 upper left). **Generous timing** widens the bite.
 - **Which fish:** the Dock Sanbi (in place of Wake Trail) and the Sanbi and Hash Sanbi (in place of Reel Spin): Claude's pick, since the decoys are theirs in the lore. Wake Trail is in Testing to become a snake game (#588), and Reel Spin was the most used game (17 fish).
 - **Balance** (the CPU player, 6 fights a cell): difficulty 0 caught by every skill; difficulty 5 four in six at skill 0; difficulty 10 none at skill 0, all at skill 5 and 10. Claude's first numbers in `fight_modes.json`.
+## Chum Line ([#739](https://github.com/Deovandski/Sinoi-the-fisherman/issues/739))
+
+From the minigame proposals of 2026-12-13 (item F6), approved by Deovandski with no changes: a game of restraint before a big fish. Nothing else in the fight box punishes doing too much. The scraps are the Fried Fish Balls' (World Lore, Kingdoms.md); chumming itself isn't in the lore.
+- **How it plays:** tap to drop chum, and the big shadow swims closer. Each handful also brings small fish round the bait; too many at once (they turn red as it gets close) and the big one leaves, draining the meter. It drifts away again if the chum stops. When it sits in the gold ring, hold to set the hook: a green arc fills, and "Hooked!" fills the meter. Holding too early spooks it.
+- **Harder:** a smaller safe chum budget, a shyer fish that drifts away faster, a smaller ring and a longer hold.
+- **Touch, mouse, controller:** one finger, tapped or held anywhere (a Timing game: a mouse and a controller's A play it at the box's middle, #600). A press under 0.22 s drops chum; a longer one is the hold. **Generous timing** widens the ring.
+- **Which fish:** the Fihi and the Piratu, and their Hash versions, in place of Reel Spin: Claude's pick, big fish that suit a slow approach, and Reel Spin was the most used game.
+- **Balance** (the CPU player, 6 fights a cell): difficulty 0 caught by every skill; difficulty 5 five in six at skill 0; difficulty 10 none at skill 0, all at skill 5 and 10. Claude's first numbers in `fight_modes.json`.
+- The mode fuzz test (`test_fight_modes.gd`) now pokes each game with its own seed, so adding a game no longer changes the others' runs (with one shared seed, a new game made Knot Tying's run fail).
 
 ## Open questions for Deovandski
 

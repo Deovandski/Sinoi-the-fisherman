@@ -1973,6 +1973,10 @@ msgstr "เหนียว แต่อร่อย นักล่าคิด�
 msgid "Child Egua"
 msgstr "ลูกเอกัว"
 
+#. data/fight_modes.json: chum_line.name
+msgid "Chum Line"
+msgstr "โปรยเหยื่อ"
+
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "วงที่ %d จาก %d · %s"
@@ -4743,6 +4747,9 @@ msgstr "มีเงินเท่าอเมทิสต์หนึ่งเ
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "มีเงินเท่าอความารีนหนึ่งเม็ด: 500 เพิร์ล"
 
+msgid "Hold longer!"
+msgstr "กดค้างนานกว่านี้!"
+
 msgid "Hold on the lane"
 msgstr "กดค้างบนช่องทาง"
 
@@ -4773,6 +4780,9 @@ msgstr "กดค้างเพื่อยกค้อน แล้วปล�
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "ใส่ซันบีได้ 4 ตัวข้างคันเบ็ด"
+
+msgid "Hold…"
+msgstr "กดค้าง…"
 
 msgid "< Home"
 msgstr "< หน้าแรก"
@@ -9259,6 +9269,10 @@ msgstr "แตะรอยบากขณะที่มันเลื่อน
 msgid "Tap to close"
 msgstr "แตะเพื่อปิด"
 
+#. data/fight_modes.json: chum_line.hint
+msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
+msgstr "แตะเพื่อโปรยเหยื่อล่อเงาใหญ่ให้เข้ามา โปรยมากไปจะมีฝูงปลาเล็กมาและมันจะหนีไป กดค้างเมื่อมันอยู่ในวง"
+
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "แตะเพื่อเตะเหยื่อขึ้น มันผ่านได้เฉพาะส่วนของแต่ละวงที่เป็นสีเดียวกับมัน ปลาเรืองแสงจะเปลี่ยนสีมัน"
@@ -10137,6 +10151,9 @@ msgstr "เรือชนโขดหินมากเกินไป กะ�
 
 msgid "Too much water: it sputters"
 msgstr "น้ำมากเกินไป: แสงติด ๆ ดับ ๆ"
+
+msgid "Too much! It left."
+msgstr "มากไป! มันหนีไปแล้ว"
 
 msgid "Too pale"
 msgstr "ซีดเกินไป"
