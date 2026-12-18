@@ -124,7 +124,9 @@ func _offer_row(offer: Dictionary) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	panel.add_child(row)
-	row.add_child(_icon(FishCatalog.art(str(offer.want), 16)))
+	var want := _icon(FishCatalog.art(str(offer.want), 16))
+	FishTap.attach(want, str(offer.want))   # a tap: the fish pop-up (#940)
+	row.add_child(want)
 	var want_name := tr(str(FishCatalog.entry(str(offer.want)).get("name", offer.want)))
 	var words := UiParts.paragraph("", 7, Color("eef6fa"))
 	words.text = tr("%d %s for %s") % [int(offer.count), want_name, _give_name(offer)]
@@ -132,7 +134,9 @@ func _offer_row(offer: Dictionary) -> Control:
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(words)
 	if str(offer.kind) == "fish":
-		row.add_child(_icon(FishCatalog.art(str(offer.give), 16)))
+		var give := _icon(FishCatalog.art(str(offer.give), 16))
+		FishTap.attach(give, str(offer.give))
+		row.add_child(give)
 	var b := Button.new()
 	b.add_theme_font_size_override("font_size", 7)
 	b.focus_mode = Control.FOCUS_NONE

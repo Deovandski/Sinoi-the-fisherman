@@ -20,6 +20,17 @@ const WIDTH := 132.0
 var _panel: PanelContainer
 var _title: Label
 var _art: TextureRect
+## The fish its picture is (issue #940): a tap on it opens the fish pop-up,
+## with no Journal button (leaving would end the trip). Set it after open();
+## open() clears it, so junk and a lost line have none.
+var fish_id := "":
+	set(value):
+		fish_id = FishTap.species(value)
+		if _art != null:
+			_art.mouse_filter = Control.MOUSE_FILTER_STOP if fish_id != "" else Control.MOUSE_FILTER_IGNORE
+			_art.focus_mode = Control.FOCUS_ALL if fish_id != "" else Control.FOCUS_NONE
+			_art.set_meta("pad_focus", fish_id != "")
+var _art_press := Vector2(-100, -100)
 var _lines: VBoxContainer
 var _buttons: HFlowContainer
 var _tiles: HBoxContainer   # buttons with an icon, like the city menu's (#802)
@@ -62,6 +73,8 @@ func _ready() -> void:
 	_art.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	_art.custom_minimum_size = Vector2(32, 32)
 	_art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art.gui_input.connect(_on_art_input)
 	col.add_child(_art)
 	_lines = VBoxContainer.new()
 	_lines.add_theme_constant_override("separation", 0)
@@ -111,6 +124,7 @@ func _ready() -> void:
 ## card; their indices follow on from `buttons`'.
 func open(art: Texture2D, title: String, lines: Array, buttons: Array, centre := Vector2(-1, -1), below: Array = []) -> void:
 	_title.text = title
+	fish_id = ""
 	_art.texture = art
 	_art.visible = art != null
 	# Detach the last dialog's lines now (queue_free alone leaves them in
@@ -214,3 +228,14 @@ func _place(centre: Vector2) -> void:
 func _choose(index: int) -> void:
 	visible = false
 	chosen.emit(index)
+
+
+## A tap on the fish's picture: its pop-up (issue #940).
+func _on_art_input(event: InputEvent) -> void:
+	if fish_id == "" or not (event is InputEventMouseButton) or event.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if event.pressed:
+		_art_press = event.position
+	elif _art_press.distance_to(event.position) <= FishTap.SLOP:
+		FishTap.open(self, fish_id, "", false)
+		_art.accept_event()

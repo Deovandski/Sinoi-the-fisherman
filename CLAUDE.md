@@ -246,6 +246,7 @@ godot --headless --path game -s res://tests/test_land_games.gd
 godot --headless --path game -s res://tests/test_camps_eguas.gd
 godot --headless --path game -s res://tests/test_ways.gd
 godot --headless --path game -s res://tests/test_fish_popup.gd
+godot --headless --path game -s res://tests/test_fish_tap.gd                # a tap on any fish picture opens its pop-up: calendar, bounties, barter, scientist, the catch card, the market's More button (issue #940)
 godot --headless --path game -s res://tests/test_fish_places.gd             # the Journal's fish map: found | still to find at every place, a shared fish counted at both (issue #664)
 godot --headless --path game -s res://tests/test_notice_chips.gd
 godot --headless --path game -s res://tests/test_game_status.gd             # the Ready / Testing / Needs work lights (issue #409)

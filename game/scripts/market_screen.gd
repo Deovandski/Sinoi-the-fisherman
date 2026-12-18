@@ -337,7 +337,14 @@ func _explain(piece: Dictionary) -> void:
 	_light_help(false)
 	_stall_view.show_ghost("", 0, Vector2.ZERO)
 	_mine_view.show_ghost("", 0, Vector2.ZERO)
-	ExplainDialog.show_for(self, Explainers.piece(_save, _place, piece))
+	var info := Explainers.piece(_save, _place, piece)
+	# A fish: its pop-up from here too (issue #940), without the Journal
+	# button (leaving would drop what's on the counter).
+	var data: Dictionary = piece.get("data", {})
+	var fish := FishTap.species(str(data.get("fish", piece.get("item", ""))))
+	if fish != "":
+		info["more"] = [tr("More about this fish"), func() -> void: FishTap.open(self, fish, _place, false)]
+	ExplainDialog.show_for(self, info)
 
 
 ## Fits both grids on the screen: the biggest cell (16 px at most) that

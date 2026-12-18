@@ -858,8 +858,9 @@ Deo, 2026-12-05: "Now when the user presses on a fish show a popup explaining ab
   - Today's price at that place's market ("Sells here today: 7 to 18"), when the market buys it.
 - **A dark fish** (not caught, and Fish sense doesn't cover it) stays "???" with its silhouette and no price: "Catch it, or grow Fish sense, to learn more."
 - **Journal** opens the Journal scrolled to that fish, with its card ringed in gold, and the Journal's Back comes back. On the fishing screen there's no Journal button, because leaving would end the trip. **Close**, a tap outside, or Back (#108) shuts the pop-up.
-- **Where:** a place's pop-up on the map (priced at that place), the fishing screen and the calendar, which are everywhere the chips are. Other fish pictures (the market, the backpack) don't open it yet.
-- Tests: `test_fish_popup.gd`.
+- **Where:** a place's pop-up on the map (priced at that place), the fishing screen and the calendar, which are everywhere the chips are.
+- **Any fish picture** (#940): a tap on a fish's picture opens the same pop-up (`FishTap`, `scripts/ui/fish_tap.gd`): the calendar's catch lists, the embassy's bounties, the Cruros' barter, the scientist's requests and the catch card ("Caught Sanbi!"). A shiny, young or legend fish opens its species. A drag (scrolling a list) isn't a tap, and junk and gear pictures open nothing. Sinoi stays out of it there, because the line he'd say is about today's chips: it's just the card. The catch card's has no Journal button (leaving would end the trip). In the market, holding a fish piece explains it as before, and the box has **More about this fish**, which opens the pop-up (no Journal button: leaving would drop what's on the counter). A controller reaches the picture, and A taps it. The Journal's own fish page is left as it is: it already is the fish's page.
+- Tests: `test_fish_popup.gd`, `test_fish_tap.gd`.
 
 ![The fish pop-up: a caught Sanbi on Sanbi's map pop-up, an uncaught Fihi ("???"), a Magatum on the fishing screen (no Journal button), and the Sanbi in Arabic (mirrored; the new words are still English).](img/2026-12-05-fish-popup.png)
 

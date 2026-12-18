@@ -99,6 +99,7 @@ func build() -> void:
 		art.texture = FishCatalog.art(str(c.get("fish", "")), 16)
 		art.custom_minimum_size = Vector2(16, 16)
 		art.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		FishTap.attach(art, str(c.get("fish", "")))   # a tap: the fish pop-up (#940)
 		row.add_child(art)
 		var fish := FishCatalog.entry(str(c.get("fish", "")))
 		var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
@@ -128,6 +129,7 @@ func _rolled_day(save: Dictionary) -> void:
 		art.texture = FishCatalog.art(str(id), 16)
 		art.custom_minimum_size = Vector2(16, 16)
 		art.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		FishTap.attach(art, str(id))   # a tap: the fish pop-up (#940)
 		row.add_child(art)
 		var fish := FishCatalog.entry(str(id))
 		var l := label(tr("%s (%d)") % [tr(str(fish.get("name", id))), int(kinds[id])], 7, Color("d7e6ec"), true)

@@ -326,6 +326,7 @@ func _bounties() -> void:
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		pic.custom_minimum_size = Vector2(16, 16)
 		pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		FishTap.attach(pic, str(bounty.fish))   # a tap: the fish pop-up (#940)
 		line.add_child(pic)
 		var col := VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
