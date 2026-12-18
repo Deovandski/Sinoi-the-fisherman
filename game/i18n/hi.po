@@ -4920,6 +4920,9 @@ msgstr "वह घाटों पर पानी पीते एगुआ क
 msgid "It got away"
 msgstr "वह भाग गई"
 
+msgid "It got bored"
+msgstr "वह ऊब गया"
+
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "यह हर दिन %d%% बढ़ता है। चुकाने तक, आप जो कुछ बेचें या सौंपें उसका %d%% फ़ॉरवे को जाता है।"
@@ -4978,6 +4981,21 @@ msgstr "मझोली या भारी बंसी चाहिए।"
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "दिन में दो पकड़ने के लिए ताक़तवर मछुआरा चाहिए, जब तक आप उस अकेले परिवार से न हों जिसे ट्रू सनबी किंग ने आशीर्वाद दिया। घाट पर उनके रोज़ के प्रार्थना-नृत्य के बारे में पूछें।"
+
+msgid "It tilts its head"
+msgstr "वह सिर टेढ़ा करता है"
+
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr "वह उलझन में सिर टेढ़ा करता है। शायद मछली ही बात करेगी।"
+
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr "वह समझ गया! अगली मछली का बदला वह ज़्यादा खुशी से देगा।"
+
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr "वह तुम्हें समझ गया। अगली मछली का बदला वह ज़्यादा खुशी से देगा।"
+
+msgid "It understood!"
+msgstr "समझ गया!"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -7367,6 +7385,10 @@ msgstr "खुले में"
 msgid "Roundie Friend"
 msgstr "राउंडी का दोस्त"
 
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr "राउंडी से अदला-बदली"
+
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
 msgstr "जल्दी से चप्पू चलाकर भागो!"
@@ -8999,6 +9021,17 @@ msgstr "लगता है: %s"
 msgid "Takes: one fish with parts (%d held)"
 msgstr "चाहिए: हिस्सों वाली एक मछली (%d पास में)"
 
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr "राउंडी से बात करो"
+
+msgid "Talk with it first ▶"
+msgstr "पहले उससे बात करो ▶"
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr "पहले उनसे बात करो"
+
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
 
@@ -10353,6 +10386,9 @@ msgstr "हिफ़ूना के ज़हर से बिगड़ी: ब
 msgid "War’…fi’ne’"
 msgstr "गरम’…ठीक’"
 
+msgid "Watch the Roundie"
+msgstr "राउंडी को देखो"
+
 #, c-format
 msgid "Water: %s"
 msgstr "पानी: %s"
@@ -10524,6 +10560,11 @@ msgstr "व्हाइट राउंडी"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "व्हाइट राउंडी नाव के साथ-साथ तैर रहे हैं। थोड़े खाने के बदले वे एक ख़ज़ाना देंगे।"
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
+msgstr "व्हाइट राउंडी अपने पंखों से बात करते हैं। राउंडी के इशारे देखो, फिर उसी क्रम में वही इशारे स्वाइप करो। हर समझा गया इशारा पिछले से एक लहर लंबा होता है।"
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
 msgid "White, for paint."
@@ -10846,6 +10887,10 @@ msgstr "तुम्हारी बारी!"
 
 msgid "Your swing!"
 msgstr "तुम्हारी चोट!"
+
+#, c-format
+msgid "Your turn: %d of %d"
+msgstr "तुम्हारी बारी: %d में से %d"
 
 msgid "Your turn: drum it back!"
 msgstr "तुम्हारी बारी: ढोल से लौटाओ!"

@@ -4920,6 +4920,9 @@ msgstr "Sie zieht trinkende Eguas an den Furten ins Wasser, bis du dich verbeugs
 msgid "It got away"
 msgstr "Er ist entwischt"
 
+msgid "It got bored"
+msgstr "Es langweilt sich"
+
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "Er wächst um %d%% am Tag. %d%% von allem, was du verkaufst oder abgibst, geht an Forway, bis er bezahlt ist."
@@ -4978,6 +4981,21 @@ msgstr "Dafür braucht es eine mittlere oder schwere Rute."
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "Zwei am Tag schafft nur ein starker Fischer, außer du stammst aus der einen Familie, die der True Sanbi King gesegnet hat. Frag an den Docks nach ihrem täglichen Gebetstanz."
+
+msgid "It tilts its head"
+msgstr "Es legt den Kopf schief"
+
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr "Es legt verwirrt den Kopf schief. Vielleicht spricht ja der Fisch für dich."
+
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr "Es hat dich verstanden! Den nächsten Fisch zahlt es lieber zurück."
+
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr "Es hat dich verstanden. Den nächsten Fisch zahlt es lieber zurück."
+
+msgid "It understood!"
+msgstr "Verstanden!"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -7367,6 +7385,10 @@ msgstr "Draußen"
 msgid "Roundie Friend"
 msgstr "Roundie-Freund"
 
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr "Roundie-Tausch"
+
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
 msgstr "Schnell wegrudern!"
@@ -8999,6 +9021,17 @@ msgstr "Braucht: %s"
 msgid "Takes: one fish with parts (%d held)"
 msgstr "Braucht: einen Fisch mit Teilen (%d dabei)"
 
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr "Mit einem Roundie reden"
+
+msgid "Talk with it first ▶"
+msgstr "Erst mit ihm reden ▶"
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr "Erst mit ihnen reden"
+
 msgid "Tap a place to see the way there."
 msgstr "Tippe auf einen Ort, um den Weg dorthin zu sehen."
 
@@ -10353,6 +10386,9 @@ msgstr "Von Hifunas Gift verzerrt: größer, gemeiner, und jeder Teil seines Kam
 msgid "War’…fi’ne’"
 msgstr "Warm’…passt’"
 
+msgid "Watch the Roundie"
+msgstr "Schau dem Roundie zu"
+
 #, c-format
 msgid "Water: %s"
 msgstr "Wasser: %s"
@@ -10524,6 +10560,11 @@ msgstr "White Roundies"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "White Roundies schwimmen neben dem Boot. Für etwas Futter tauschen sie einen Schatz."
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
+msgstr "White Roundies reden mit ihren Flossen. Schau dir die Winke des Roundies an und wisch sie in derselben Reihenfolge zurück. Jede Geste, die es versteht, ist einen Wink länger als die letzte."
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
 msgid "White, for paint."
@@ -10846,6 +10887,10 @@ msgstr "Dein Stoß!"
 
 msgid "Your swing!"
 msgstr "Dein Schlag!"
+
+#, c-format
+msgid "Your turn: %d of %d"
+msgstr "Du bist dran: %d von %d"
 
 msgid "Your turn: drum it back!"
 msgstr "Du bist dran: Trommle es zurück!"

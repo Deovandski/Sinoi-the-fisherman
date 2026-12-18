@@ -162,6 +162,15 @@ Wood People are trees, kinda: they map their surroundings by their vines and by 
 - **On the road:** a new event, **Wood People**, on the Buhraies Plains (the Buhraie made them) and in the Freeish Forests: wait for them to wander off (an energy bar) or herd them to the stone. Won: 1 XP and, 3 times in 10, a Loose Fost Stone (junk that's already in the game). Lost: 2 energy, going round them.
 - Harder: more of them, rocks in the way, and a stone that drifts. The CPU, which taps just past the one nearest the road on the far side from the stone, roots them most times on easy roads and about half the time at middling difficulty *(the numbers are Claude's first guess)*.
 
+## Roundie Trade ([#756](https://github.com/Deovandski/Sinoi-the-fisherman/issues/756))
+
+White Roundies can't speak Vraki but understand actions, and the better the meat, the likelier they pay the goodness back (Beasts.md › White Roundies, `data/roundies.json`). Deovandski approved it on 2026-12-13, and ruled on 2026-12-17 that Sinoi offers a real fish from his backpack, at the sea event and on the shore visits, festival included.
+
+- **Talk with a Roundie** (`roundie_trade`, its own land engine, 25 seconds): the Roundie waves a gesture with its flipper, a few waves up, down, left or right. Then Sinoi swipes them back in the same order (the stick, the d-pad or the arrows on a controller or keyboard). All of it right fills the meter and the next gesture is a wave longer; a wrong wave drains it and the Roundie shows the same one again; too long to answer, and it gets bored.
+- **At sea** (the White Roundies event): a new choice, **Talk with them first**. Understood, they take his best fish and pay it back with a trinket picked as for a fish worth half as much again, plus an ordinary one as before (a new road effect, `roundie_trade`). Not understood, they still trade a trinket for a fish, as when he just gives one.
+- **On the shore:** **Talk with it first ▶** above the fish list, once a visit. Understood, the next fish he gives is likelier to be paid back (`gestures.payback_bonus`) and counts for more when the trinket is picked (`gestures.value_times`): better food, better items. Saved in the visit as `understood` (save version 81).
+- Harder: longer gestures, shown faster, less patience. The CPU repeats them a wave at a time and talks with it nearly every time, down to 7 of 16 at the hardest at skill 0 *(the numbers are Claude's first guess)*.
+
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
 Research by Deovandski and Claude. The stress test once had nobody win Ride the Swell in time. Wave Ride's retune (#338, a smooth landing fills 0.16, was 0.08) fixed that for the escape too, because the escape had no tuning of its own. That left a cliff: at the road's difficulty, a middling CPU (skill 5) won 1 ride in 30, and a good one (skill 7) won 27.

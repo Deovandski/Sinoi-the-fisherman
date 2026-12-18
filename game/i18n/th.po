@@ -4878,6 +4878,9 @@ msgstr "มันลากเอกัวที่ลงกินน้ำที
 msgid "It got away"
 msgstr "มันหนีไปแล้ว"
 
+msgid "It got bored"
+msgstr "มันเบื่อแล้ว"
+
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "เพิ่มวันละ %d%% จนกว่าจะจ่ายหมด %d%% ของทุกอย่างที่ขายหรือส่งมอบจะตกเป็นของฟอร์เวย์"
@@ -4936,6 +4939,21 @@ msgstr "ต้องใช้คันขนาดกลางหรือคั
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "ต้องเป็นนักตกปลาแข็งแรงถึงจะได้วันละสองตัว เว้นแต่คุณมาจากครอบครัวเดียวที่ราชาซันบีที่แท้จริงอวยพร ลองถามที่ท่าเรือเรื่องการรำสวดประจำวันของพวกเขา"
+
+msgid "It tilts its head"
+msgstr "มันเอียงหัว"
+
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr "มันเอียงหัวงง ๆ ให้ปลาพูดแทนก็แล้วกัน"
+
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr "มันเข้าใจแล้ว! ปลาตัวต่อไปมันจะตอบแทนอย่างเต็มใจขึ้น"
+
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr "มันเข้าใจคุณ ปลาตัวต่อไปมันจะตอบแทนอย่างเต็มใจขึ้น"
+
+msgid "It understood!"
+msgstr "เข้าใจแล้ว!"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -7319,6 +7337,10 @@ msgstr "นอนกลางแจ้ง"
 msgid "Roundie Friend"
 msgstr "เพื่อนราวนดี"
 
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr "แลกของกับราวนดี"
+
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
 msgstr "พายเรือหนีเร็ว!"
@@ -8943,6 +8965,17 @@ msgstr "ใช้: %s"
 msgid "Takes: one fish with parts (%d held)"
 msgstr "ต้องใช้: ปลาที่มีชิ้นส่วนหนึ่งตัว (มี %d ตัว)"
 
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr "คุยกับราวนดี"
+
+msgid "Talk with it first ▶"
+msgstr "คุยกับมันก่อน ▶"
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr "คุยกับพวกมันก่อน"
+
 msgid "Tap a place to see the way there."
 msgstr "แตะสถานที่เพื่อดูเส้นทางไปที่นั่น"
 
@@ -10296,6 +10329,9 @@ msgstr "บิดเบี้ยวด้วยพิษของฮิฟูน
 msgid "War’…fi’ne’"
 msgstr "อุ่น’…ดี’"
 
+msgid "Watch the Roundie"
+msgstr "ดูราวนดี"
+
 #, c-format
 msgid "Water: %s"
 msgstr "น้ำ: %s"
@@ -10465,6 +10501,11 @@ msgstr "ไวต์ราวนดี"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "ไวต์ราวนดีว่ายเคียงข้างเรือ พวกมันจะแลกสมบัติกับอาหารนิดหน่อย"
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
+msgstr "ไวต์ราวนดีพูดด้วยครีบ ดูท่าโบกของราวนดี แล้วปัดโบกกลับตามลำดับเดิม ท่าทางที่มันเข้าใจแต่ละครั้งจะยาวขึ้นอีกหนึ่งโบก"
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
 msgid "White, for paint."
@@ -10785,6 +10826,10 @@ msgstr "ตาคุณดีด!"
 
 msgid "Your swing!"
 msgstr "ตาคุณตี!"
+
+#, c-format
+msgid "Your turn: %d of %d"
+msgstr "ตาคุณ: %d จาก %d"
 
 msgid "Your turn: drum it back!"
 msgstr "ตาคุณแล้ว: ตีตอบกลับไป!"

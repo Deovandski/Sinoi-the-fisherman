@@ -4878,6 +4878,9 @@ msgstr "Ia menyeret Egua yang minum di penyeberangan ke dalam air, sampai kamu m
 msgid "It got away"
 msgstr "Dia lolos"
 
+msgid "It got bored"
+msgstr "Ia bosan"
+
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "Bertambah %d%% sehari. Sampai lunas, %d%% dari semua yang kamu jual atau serahkan masuk ke Forway."
@@ -4936,6 +4939,21 @@ msgstr "Perlu joran sedang atau berat."
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "Butuh pemancing kuat untuk menaikkan dua ekor sehari, kecuali kamu dari satu-satunya keluarga yang diberkati True Sanbi King. Tanyakan di dermaga soal tarian doa harian mereka."
+
+msgid "It tilts its head"
+msgstr "Ia memiringkan kepala"
+
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr "Ia memiringkan kepala, bingung. Mungkin ikannya yang bicara."
+
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr "Ia mengerti! Ikan berikutnya akan dibalas dengan senang hati."
+
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr "Ia mengerti kamu. Ikan berikutnya akan dibalas dengan senang hati."
+
+msgid "It understood!"
+msgstr "Mengerti!"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -7319,6 +7337,10 @@ msgstr "Di alam terbuka"
 msgid "Roundie Friend"
 msgstr "Teman Roundie"
 
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr "Barter Roundie"
+
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
 msgstr "Dayung pergi cepat!"
@@ -8943,6 +8965,17 @@ msgstr "Butuh: %s"
 msgid "Takes: one fish with parts (%d held)"
 msgstr "Perlu: satu ikan yang punya bagian (%d dibawa)"
 
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr "Bicara dengan Roundie"
+
+msgid "Talk with it first ▶"
+msgstr "Bicara dengannya dulu ▶"
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr "Bicara dengan mereka dulu"
+
 msgid "Tap a place to see the way there."
 msgstr "Ketuk tempat untuk melihat jalannya."
 
@@ -10296,6 +10329,9 @@ msgstr "Diubah racun Hifuna: lebih besar, lebih ganas, dan setiap bagian pertaru
 msgid "War’…fi’ne’"
 msgstr "Ha’ngat’…o’ke’"
 
+msgid "Watch the Roundie"
+msgstr "Perhatikan Roundie"
+
 #, c-format
 msgid "Water: %s"
 msgstr "Perairan: %s"
@@ -10465,6 +10501,11 @@ msgstr "White Roundie"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "White Roundie berenang di samping perahu. Mereka mau menukar harta dengan sedikit makanan."
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
+msgstr "White Roundies bicara dengan sirip. Perhatikan lambaian Roundie, lalu geser lambaian yang sama dengan urutan yang sama. Setiap isyarat yang ia pahami lebih panjang satu lambaian dari sebelumnya."
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
 msgid "White, for paint."
@@ -10785,6 +10826,10 @@ msgstr "Giliranmu!"
 
 msgid "Your swing!"
 msgstr "Giliranmu!"
+
+#, c-format
+msgid "Your turn: %d of %d"
+msgstr "Giliranmu: %d dari %d"
 
 msgid "Your turn: drum it back!"
 msgstr "Giliranmu: tabuh balik!"

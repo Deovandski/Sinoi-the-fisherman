@@ -5634,6 +5634,10 @@ msgstr ""
 msgid "It got away"
 msgstr ""
 
+#: scripts/fight/modes/roundie_trade.gd
+msgid "It got bored"
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
@@ -5700,6 +5704,26 @@ msgstr ""
 
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
+msgstr ""
+
+#: scripts/fight/modes/roundie_trade.gd
+msgid "It tilts its head"
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr ""
+
+#: scripts/fight/modes/roundie_trade.gd
+msgid "It understood!"
 msgstr ""
 
 #: scripts/roundie_screen.gd
@@ -8541,6 +8565,10 @@ msgstr ""
 msgid "Roundie Friend"
 msgstr ""
 
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr ""
+
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
 msgstr ""
@@ -10450,6 +10478,18 @@ msgstr ""
 msgid "Takes: one fish with parts (%d held)"
 msgstr ""
 
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "Talk with it first ▶"
+msgstr ""
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr ""
+
 #: scripts/world_map.gd
 msgid "Tap a place to see the way there."
 msgstr ""
@@ -12023,6 +12063,10 @@ msgstr ""
 msgid "War’…fi’ne’"
 msgstr ""
 
+#: scripts/fight/modes/roundie_trade.gd
+msgid "Watch the Roundie"
+msgstr ""
+
 #: scripts/play_map.gd
 #: scripts/world_map.gd
 #, c-format
@@ -12222,6 +12266,11 @@ msgstr ""
 
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
+msgstr ""
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
 msgstr ""
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
@@ -12597,6 +12646,11 @@ msgstr ""
 
 #: scripts/fight/modes/wood_hammer.gd
 msgid "Your swing!"
+msgstr ""
+
+#: scripts/fight/modes/roundie_trade.gd
+#, c-format
+msgid "Your turn: %d of %d"
 msgstr ""
 
 #: scripts/fight/modes/tap_tempo.gd

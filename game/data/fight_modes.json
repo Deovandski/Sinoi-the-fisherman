@@ -466,6 +466,19 @@
 			"tuning": {"count": [3, 5], "rocks": [0, 3], "stone_move": [0, 12], "drift": [4, 6.5], "pull": 8, "sense": 40, "push": 75, "reach": 34, "root": 7, "cool": 0.3, "fill_all": 0.7, "drain": [0.04, 0.07], "bot_pace": 0.5}
 		},
 		{
+			"id": "roundie_trade",
+			"name": "Roundie Trade",
+			"script": "res://scripts/fight/modes/roundie_trade.gd",
+			"land_only": true,
+			"ground": "2a4d63",
+			"ground_lcd": "aeb8c0",
+			"fingers": 1,
+			"kind": "swipe",
+			"hint": "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last.",
+			"gap": 0,
+			"tuning": {"length": [2, 3], "most": 6, "show": [0.7, 0.5], "fill": [0.24, 0.2], "wrong": [0.08, 0.12], "patience": [5.0, 3.5], "swipe": 10, "bot_pace": 0.45}
+		},
+		{
 			"id": "smoke_read",
 			"name": "Read the Smoke",
 			"script": "res://scripts/fight/modes/smoke_read.gd",

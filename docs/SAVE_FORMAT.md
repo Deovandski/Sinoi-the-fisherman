@@ -136,7 +136,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `play.buff` | string | The inn whose buff Sinoi has (`amethyst`, `aquamarine`, `sapphire`; `data/inns.json`), or `""`. It lasts until he sleeps again (the next bed sets it, or clears it). Issues #126, #132. |
 | `play.trinkets` | object | Trinkets the White Roundies gave Sinoi, by id (`data/roundies.json`), and treasures from Cruro trades (`treasures` in `data/barter.json`, issue #206): how many he has. Markets buy them. Issue #161. |
 | `play.barter_done` | array | The Cruro trades already taken: `day\|place\|n` (each offer once a day). Issue #206. |
-| `play.roundie` | object | Today's White Roundie visit: `day`, `place` and `given` (fish it has eaten today; it takes `gifts_per_visit`). A new day or place starts it again. Issue #161. |
+| `play.roundie` | object | Today's White Roundie visit: `day`, `place` and `given` (fish it has eaten today; it takes `gifts_per_visit`), and `understood` once Sinoi has talked with it in gestures (Roundie Trade, #756). A new day or place starts it again. Issue #161. |
 | `play.news_seen` | array | Heads-ups already shown, so each shows once: `festival|<first day>|<days before>` for the White Roundie festival (20 and 10 days before). Issue #164. |
 | `seen_modes` | array | The mini-games the player has met (issue #347): a fight mode's id (`reel_spin`), or `land:<id>` for a land game. The first time one shows, its intro card holds 3 s whatever the player touches. A game over keeps it. |
 | `styles` | object | Looks bought with balls at a style shop (issue #581, `data/styles.json`; since version 54): `owned` (the ids bought; a default style, Driftwood, is owned without being listed) and one key per kind of look with the id in use (`buttons`: every screen's buttons; `minigames`: the fight box's look, issue #576, `lcd` by default). A style he doesn't own, or one no longer in the data, falls back to the default. A game over keeps it. The same record is also kept on the device, apart from the save, in `user://styles.json` (Deovandski: "do both. Both save and device."): anything it owns is owned in every save, and a save with no `styles` uses its picks, so a new game or a reset (#514) keeps what was bought. Missing means nothing bought and the defaults in use. |
@@ -267,6 +267,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 78 | `play.prayer` (`day`, `won`): the day Sinoi last joined the Safe Fishing Prayer at the Sanbi docks, and whether the sea listened; won, every fish fight that day starts a little fuller (issue #752). |
 | 79 | `play.tavern` (`day`, `played`): the tavern games Sinoi played tonight (issue #744); each is played once a night, won or lost. |
 | 80 | `play.lighthouse` (`day`, `won`): the day Sinoi last worked a shift at Forway's lighthouse, and whether it went well; one a day, and a won shift paid the keeper's pearls (issue #758). |
+| 81 | `play.roundie.understood`: on a White Roundie visit, whether Sinoi talked with it in gestures (Roundie Trade) and it understood him; there only once he's tried, once a visit; true until the next fish he gives, which it pays back more gladly (issue #756). |
 
 ## Import rules
 

@@ -11,6 +11,7 @@ extends RefCounted
 ##   var got := Roundies.give(save, catch_data, rng)   # {"trinket": id or ""}
 ##   Roundies.sell(save, "winga_feather")     # pearls kept
 ##   Roundies.festival_on(day)                # the White Roundie festival (issue #164)
+##   Roundies.understood(save, place)         # won Roundie Trade on this visit (issue #756)
 ##   Roundies.due_notice(save)                # a heads-up to show today, or {}
 
 const PATH := "res://data/roundies.json"
@@ -105,6 +106,41 @@ static func pick_trinket(value: int, rng: RandomNumberGenerator) -> String:
 	return str(trinkets()[-1].id) if not trinkets().is_empty() else ""
 
 
+## Roundie Trade (issue #756): the numbers for a Roundie that understood
+## Sinoi's gestures (data/roundies.json "gestures").
+static func _gestures() -> Dictionary:
+	return config().get("gestures", {})
+
+
+## What a fish worth `value` counts as when the Roundie understood him: more,
+## so the trinket it brings is rarer.
+static func gesture_value(value: int) -> int:
+	return int(round(value * float(_gestures().get("value_times", 1.5))))
+
+
+## Whether Sinoi and the Roundie on this visit understood each other (won
+## Roundie Trade): its next payback is likelier and rarer.
+static func understood(save: Dictionary, place: String) -> bool:
+	return bool(visit(save, place).get("understood", false))
+
+
+## Whether Sinoi already tried talking with it on this visit (once a visit).
+static func talked(save: Dictionary, place: String) -> bool:
+	return visit(save, place).has("understood")
+
+
+static func record_talk(save: Dictionary, place: String, won: bool) -> void:
+	visit(save, place)["understood"] = won
+
+
+## Keeps a trinket: play.trinkets, and the Trinkets achievement's set.
+static func keep(save: Dictionary, id: String) -> void:
+	var mine: Dictionary = save.play.get("trinkets", {})
+	mine[id] = int(mine.get(id, 0)) + 1
+	save.play["trinkets"] = mine
+	Achievements.add_to_set(save, "trinkets", id)
+
+
 ## Gives the Roundie at Sinoi's place one fish (its catch data from the
 ## backpack: "value" is what it was worth). Returns {"ok", "trinket"} (""
 ## when it just eats it happily). The caller takes the fish out of the bag.
@@ -118,13 +154,16 @@ static func give(save: Dictionary, catch_data: Dictionary, rng: RandomNumberGene
 	if festival:
 		Achievements.count(save, "festival_fed")
 	var value := int(catch_data.get("value", 0))
-	if rng.randf() >= payback_chance(value, festival):
+	# Understood (Roundie Trade, #756): likelier, and rarer, for the next fish.
+	var bonus := 0.0
+	if understood(save, place):
+		bonus = float(_gestures().get("payback_bonus", 0.25))
+		value = gesture_value(value)
+		visit(save, place)["understood"] = false
+	if rng.randf() >= minf(payback_chance(value, festival) + bonus, 1.0):
 		return {"ok": true, "trinket": ""}
 	var id := pick_trinket(value, rng)
-	var mine: Dictionary = save.play.get("trinkets", {})
-	mine[id] = int(mine.get(id, 0)) + 1
-	save.play["trinkets"] = mine
-	Achievements.add_to_set(save, "trinkets", id)
+	keep(save, id)
 	return {"ok": true, "trinket": id}
 
 

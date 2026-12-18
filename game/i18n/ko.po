@@ -4878,6 +4878,9 @@ msgstr "여울에서 물 마시는 에구아를 끌어들여요. 절하기 전�
 msgid "It got away"
 msgstr "도망갔어요"
 
+msgid "It got bored"
+msgstr "지루해졌다"
+
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "하루에 %d%%씩 늘어요. 다 갚을 때까지 팔거나 납품하는 모든 것의 %d%%가 포웨이로 가요."
@@ -4936,6 +4939,21 @@ msgstr "중간이나 무거운 낚싯대가 필요해요."
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "하루에 두 마리를 낚으려면 힘센 낚시꾼이어야 해요. 진정한 산비 왕이 축복한 그 가문 출신이 아니라면요. 부두에 매일 추는 기도의 춤에 대해 물어보세요."
+
+msgid "It tilts its head"
+msgstr "고개를 갸웃한다"
+
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr "고개를 갸웃하며 어리둥절해한다. 물고기가 대신 말해 주겠지."
+
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr "알아들었다! 다음 물고기에는 더 기꺼이 보답할 거야."
+
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr "알아들었다. 다음 물고기에는 더 기꺼이 보답할 거야."
+
+msgid "It understood!"
+msgstr "알아들었다!"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -7319,6 +7337,10 @@ msgstr "노숙"
 msgid "Roundie Friend"
 msgstr "라운디 친구"
 
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr "라운디 교환"
+
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
 msgstr "빨리 노 저어 도망쳐!"
@@ -8943,6 +8965,17 @@ msgstr "재료: %s"
 msgid "Takes: one fish with parts (%d held)"
 msgstr "필요: 부위가 있는 물고기 한 마리 (%d마리 소지)"
 
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr "라운디와 대화"
+
+msgid "Talk with it first ▶"
+msgstr "먼저 말 걸기 ▶"
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr "먼저 말 걸기"
+
 msgid "Tap a place to see the way there."
 msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
 
@@ -10296,6 +10329,9 @@ msgstr "히푸나의 독에 뒤틀렸어요. 더 크고 더 사나우며, 싸움
 msgid "War’…fi’ne’"
 msgstr "따’뜻’…좋’아’"
 
+msgid "Watch the Roundie"
+msgstr "라운디를 보세요"
+
 #, c-format
 msgid "Water: %s"
 msgstr "물: %s"
@@ -10465,6 +10501,11 @@ msgstr "화이트 라운디"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "화이트 라운디가 배 옆에서 헤엄쳐요. 먹을 걸 주면 보물을 바꿔 줘요."
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
+msgstr "화이트 라운디는 지느러미로 말합니다. 라운디의 손짓을 보고 같은 순서로 밀어서 따라 하세요. 알아들을 때마다 다음 손짓이 한 번씩 길어집니다."
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
 msgid "White, for paint."
@@ -10785,6 +10826,10 @@ msgstr "네 차례!"
 
 msgid "Your swing!"
 msgstr "네 차례!"
+
+#, c-format
+msgid "Your turn: %d of %d"
+msgstr "내 차례: %d / %d"
 
 msgid "Your turn: drum it back!"
 msgstr "네 차례: 되받아 쳐!"

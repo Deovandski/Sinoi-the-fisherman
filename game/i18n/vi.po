@@ -4878,6 +4878,9 @@ msgstr "Nó kéo những con Egua đang uống nước ở bến lội xuống, 
 msgid "It got away"
 msgstr "Nó thoát rồi"
 
+msgid "It got bored"
+msgstr "Nó chán rồi"
+
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "Nó tăng %d%% mỗi ngày. Đến khi trả xong, %d%% mọi thứ bạn bán hay nộp sẽ về Forway."
@@ -4936,6 +4939,21 @@ msgstr "Cần một cần câu vừa hoặc nặng."
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "Phải là người câu khỏe mới kéo được hai con một ngày, trừ khi bạn thuộc gia đình duy nhất được True Sanbi King ban phước. Hỏi bến tàu về điệu múa cầu nguyện hằng ngày của họ."
+
+msgid "It tilts its head"
+msgstr "Nó nghiêng đầu"
+
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr "Nó nghiêng đầu, bối rối. Có lẽ con cá sẽ nói thay bạn."
+
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr "Nó hiểu bạn rồi! Nó sẽ đáp lại con cá tiếp theo vui vẻ hơn."
+
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr "Nó hiểu bạn. Nó sẽ đáp lại con cá tiếp theo vui vẻ hơn."
+
+msgid "It understood!"
+msgstr "Hiểu rồi!"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -7319,6 +7337,10 @@ msgstr "Ngủ ngoài trời"
 msgid "Roundie Friend"
 msgstr "Bạn của Roundie"
 
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr "Đổi đồ với Roundie"
+
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
 msgstr "Chèo đi thật nhanh!"
@@ -8943,6 +8965,17 @@ msgstr "Cần: %s"
 msgid "Takes: one fish with parts (%d held)"
 msgstr "Cần: một con cá có bộ phận (đang có %d)"
 
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr "Nói chuyện với Roundie"
+
+msgid "Talk with it first ▶"
+msgstr "Nói chuyện với nó trước ▶"
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr "Nói chuyện với chúng trước"
+
 msgid "Tap a place to see the way there."
 msgstr "Chạm vào một nơi để xem đường đi."
 
@@ -10296,6 +10329,9 @@ msgstr "Bị chất độc Hifuna làm biến dạng: to hơn, hung dữ hơn, v
 msgid "War’…fi’ne’"
 msgstr "Ấm’…được’"
 
+msgid "Watch the Roundie"
+msgstr "Xem Roundie"
+
 #, c-format
 msgid "Water: %s"
 msgstr "Nước: %s"
@@ -10465,6 +10501,11 @@ msgstr "White Roundie"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "White Roundie bơi bên cạnh thuyền. Chúng sẽ đổi một món báu vật lấy chút đồ ăn."
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
+msgstr "White Roundies nói chuyện bằng vây. Xem Roundie vẫy, rồi vuốt lại đúng những cái vẫy đó theo đúng thứ tự. Mỗi cử chỉ nó hiểu sẽ dài hơn cử chỉ trước một cái vẫy."
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
 msgid "White, for paint."
@@ -10785,6 +10826,10 @@ msgstr "Lượt bạn búng!"
 
 msgid "Your swing!"
 msgstr "Lượt bạn!"
+
+#, c-format
+msgid "Your turn: %d of %d"
+msgstr "Lượt bạn: %d trên %d"
 
 msgid "Your turn: drum it back!"
 msgstr "Đến lượt bạn: đánh trống đáp lại!"

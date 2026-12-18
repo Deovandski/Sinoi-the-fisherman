@@ -4878,6 +4878,9 @@ msgstr "它在渡口把喝水的埃瓜拖下水，直到你鞠躬。它也鞠躬
 msgid "It got away"
 msgstr "它跑了"
 
+msgid "It got bored"
+msgstr "它不耐烦了"
+
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "每天涨 %d%%。还清之前，你卖出或上交的一切的 %d%% 归福威。"
@@ -4936,6 +4939,21 @@ msgstr "要一根中型或重型竿。"
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "要一天钓上两条，得是个强壮的渔夫，除非你出自真·桑比王祝福过的那个家族。去码头问问他们每天的祈祷舞。"
+
+msgid "It tilts its head"
+msgstr "它歪了歪头"
+
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr "它歪着头，一脸困惑。也许鱼会替你说话。"
+
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr "它听懂了！下一条鱼它会更乐意回礼。"
+
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr "它听懂了。下一条鱼它会更乐意回礼。"
+
+msgid "It understood!"
+msgstr "听懂了！"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -7319,6 +7337,10 @@ msgstr "露宿"
 msgid "Roundie Friend"
 msgstr "朗迪之友"
 
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr "朗迪交换"
+
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
 msgstr "赶紧划走！"
@@ -8943,6 +8965,17 @@ msgstr "需要：%s"
 msgid "Takes: one fish with parts (%d held)"
 msgstr "需要：一条有部位的鱼（持有 %d）"
 
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr "和朗迪说话"
+
+msgid "Talk with it first ▶"
+msgstr "先和它说话 ▶"
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr "先和它们说话"
+
 msgid "Tap a place to see the way there."
 msgstr "点一个地方，看看怎么去。"
 
@@ -10296,6 +10329,9 @@ msgstr "被希富纳的毒扭曲：更大、更凶，搏斗的每一段都更难
 msgid "War’…fi’ne’"
 msgstr "暖’…行’"
 
+msgid "Watch the Roundie"
+msgstr "看着朗迪"
+
 #, c-format
 msgid "Water: %s"
 msgstr "水域：%s"
@@ -10465,6 +10501,11 @@ msgstr "怀特朗迪"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "怀特朗迪在船边游。给点吃的，它们就拿宝贝来换。"
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
+msgstr "怀特朗迪用鳍说话。看朗迪挥动的方向，然后按同样的顺序滑回去。它每听懂一次，下一个手势就多挥一下。"
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
 msgid "White, for paint."
@@ -10785,6 +10826,10 @@ msgstr "轮到你出手！"
 
 msgid "Your swing!"
 msgstr "轮到你挥锤！"
+
+#, c-format
+msgid "Your turn: %d of %d"
+msgstr "轮到你：%d / %d"
 
 msgid "Your turn: drum it back!"
 msgstr "轮到你了：敲回去！"

@@ -67,6 +67,7 @@ func _init() -> void:
 	_fog_navigation()
 	_ride_for_it()
 	_wood_people_herding()
+	_roundie_trade()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -854,6 +855,41 @@ func _wood_people_herding() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "wood_people_herding", "land": true}, 0, 5, 920 + i).caught)
 	_check(won >= 7, "a herder who taps behind them gets them rooted on an easy road (%d of 10)" % won)
+
+
+## Roundie Trade (#756): repeat the Roundie's gestures; understood, it pays
+## back better, at sea and on the shore.
+func _roundie_trade() -> void:
+	_check(FightCatalog.land_only("roundie_trade") and LandGames.entry("talk_with_a_roundie").engine == "roundie_trade", "Roundie Trade runs on its own engine")
+	var mode: FightMode = FightCatalog.create("roundie_trade", 120.0, {"seed": 6}, 0.3)
+	var first: int = mode.gesture.size()
+	_check(mode.showing and first >= 2, "it starts by showing a gesture")
+	mode.touch(0, Vector2(60, 60), true)
+	_check(is_zero_approx(mode.touch(0, Vector2(60, 20), false)), "no answering while it shows")
+	mode.step(5.0, {})
+	_check(not mode.showing, "then it's Sinoi's turn")
+	var wrong := (int(mode.gesture[0]) + 1) % 4
+	_check(mode.wave(wrong) < 0.0 and mode.showing, "a wrong wave drains the meter and it shows the gesture again")
+	mode.step(5.0, {})
+	var got := 0.0
+	for d in mode.gesture.duplicate():
+		got += mode.wave(int(d))
+	_check(got > 0.0 and mode.gesture.size() == first + 1, "all of it right fills the meter, and the next gesture is a wave longer")
+	_check(mode.dir_of(Vector2(0, -20)) == 0 and mode.dir_of(Vector2(20, 2)) == 1 and mode.dir_of(Vector2(0, 20)) == 2 and mode.dir_of(Vector2(-20, 0)) == 3, "swipes read up, right, down and left")
+	# At sea: understood, they take the best fish and pay back better.
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var sea: Dictionary = events.filter(func(e): return str(e.id) == "white_roundies")[0]
+	_check((sea.choices as Array).any(func(c): return str(c.get("play", "")) == "talk_with_a_roundie"), "the sea's White Roundies can be talked with first")
+	_check(Roundies.gesture_value(20) > 20, "understood, a fish counts for more")
+	# On the shore: once a visit; understood, the next fish is likelier paid back.
+	var save := {"location": "Freeish", "play": {"day": 1}}
+	_check(not Roundies.talked(save, "Freeish"), "not talked yet")
+	Roundies.record_talk(save, "Freeish", true)
+	_check(Roundies.talked(save, "Freeish") and Roundies.understood(save, "Freeish"), "talked, and understood")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "talk_with_a_roundie", "land": true}, 3, 5, 910 + i).caught)
+	_check(won >= 8, "someone watching closely talks with it most times (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

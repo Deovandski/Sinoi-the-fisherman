@@ -32,6 +32,7 @@
 		"Fog Navigation (issue #768): the boat with no compass to trust, steered by the lighthouse's flashes and the surf (its own engine, fog_nav): fog_navigation in a sea fog, steer_past_the_ptaina when a Ptaina scrambles the compass (thin fog, the light plainer, the boat harder to hold).",
 		"Egua Gait (issue #748): Sinoi on his Egua, outrunning trouble by its gaits (its own engine, egua_gait). A land game with 'mounted' is played as that other land game when Sinoi owns an Egua (Run for It becomes Ride for It); one with 'load': true is told how full his backpack is (0 to 1) on the road.",
 		"Wood People Herding (issue #751): shake the ground to herd Wood People to a fost stone and off the road (its own engine, wood_herd), on the road's new wood_people event.",
+		"Roundie Trade (issue #756): repeat a White Roundie's flipper gestures (its own engine, roundie_trade), at the sea's white_roundies event and on the shore (the Roundie's screen, once a visit: won, the next fish he gives is likelier to be paid back, and with a rarer trinket; data/roundies.json 'gestures').",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -170,6 +171,15 @@
 			"name": "Wood People Herding",
 			"engine": "wood_herd",
 			"hint": "Wood People feel the ground shake. Tap the ground to push the ones near your tap away from it: herd them to the glowing fost stone, where they root, and keep them off the road.",
+			"time": 25,
+			"tuning": {}
+		},
+		{
+			"id": "talk_with_a_roundie",
+			"hero": "",
+			"name": "Talk with a Roundie",
+			"engine": "roundie_trade",
+			"hint": "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last.",
 			"time": 25,
 			"tuning": {}
 		},
