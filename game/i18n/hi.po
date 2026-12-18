@@ -14,6 +14,10 @@ msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about 
 msgstr "चट्टान में काटी गई 10,764 सीढ़ियाँ, हर एक 20 सेमी। मुफ़्त, पर लगभग %d मिनट और %s ऊर्जा बार लगते हैं।"
 
 #, c-format
+msgid "%.1f cm · %s"
+msgstr "%.1f सेमी · %s"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f पर्ल"
 
@@ -367,6 +371,9 @@ msgstr "रात में कोई दिग्गज या हैश मछ
 
 msgid "A legend or a Hash fish by day"
 msgstr "दिन में कोई दिग्गज या हैश मछली"
+
+msgid "A legend!"
+msgstr "एक किंवदंती!"
 
 #, c-format
 msgid "A legendary %s"
@@ -1136,6 +1143,9 @@ msgstr "नक्शे पर लौटें"
 msgid "Back to the tavern"
 msgstr "शराबख़ाने लौटें"
 
+msgid "Backdrop"
+msgstr "पृष्ठभूमि"
+
 msgid "Background & Day/Night Cycle"
 msgstr "पृष्ठभूमि और दिन/रात चक्र"
 
@@ -1678,6 +1688,7 @@ msgid "Calendar"
 msgstr "कैलेंडर"
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr "शांत"
 
@@ -1858,6 +1869,9 @@ msgstr "हर तरह की मछली पकड़ें।"
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "इसे पकड़ें, या मछली की समझ बढ़ाएँ, और जानने के लिए।"
 
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr "पहले एक पकड़ो: फिर सिनोई उसके साथ पोज़ दे सकता है।"
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr "बीज पकड़ो!"
@@ -1877,6 +1891,9 @@ msgstr "%s पकड़ी!"
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
 msgstr "एक %s पकड़ी: %s, %.1f सेमी। +%d XP।"
+
+msgid "Caught at night"
+msgstr "रात में पकड़ी"
 
 #, c-format
 msgid "Caught in %.1f s"
@@ -2154,6 +2171,9 @@ msgstr "*खाँसी* …धूल’"
 
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "वह फ़ाइल नहीं खुली। सेव का टेक्स्ट कॉपी करके 'सेव पेस्ट करें' आज़माएँ।"
+
+msgid "Couldn't save the picture there."
+msgstr "तस्वीर वहाँ सेव नहीं हो सकी।"
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Coul’fis’fro’ere’…"
@@ -3418,6 +3438,10 @@ msgstr "फ़्लैट स्टील"
 msgid "Flatland"
 msgstr "फ़्लैटलैंड"
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr "मसल्स दिखाते हुए"
+
 msgid "Flick!"
 msgstr "झटका!"
 
@@ -4037,6 +4061,9 @@ msgstr "एक %s मिला।"
 msgid "Got it"
 msgstr "मिल गई"
 
+msgid "Got it! Save it, or share it."
+msgstr "खिंच गई! सेव करो या शेयर करो।"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "पक’ड़’लि’या’!"
@@ -4259,6 +4286,10 @@ msgstr "हाथ से बना"
 #. data/itanema.json: moods.happy
 msgid "Happy"
 msgstr "ख़ुश"
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
+msgstr "खुशी का नाच"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4678,6 +4709,9 @@ msgstr "उच्च कंट्रास्ट"
 msgid "His %s has %d of %d left."
 msgstr "उसके %s में %d बचे हैं (कुल %d)।"
 
+msgid "His biggest yet"
+msgstr "अब तक की सबसे बड़ी"
+
 msgid "His Egua carries him for free."
 msgstr "उसकी एगुआ उसे मुफ़्त ले जाती है।"
 
@@ -4687,6 +4721,9 @@ msgstr "उसकी एगुआ किराया आधा कर देत�
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
 msgstr "सिनोई की एगुआ, बिना काठी।"
+
+msgid "His first one ever!"
+msgstr "उसकी पहली!"
 
 #, c-format
 msgid "His record: %d points."
@@ -5129,6 +5166,9 @@ msgstr "शामिल हों"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
 msgstr "खेलों में हिस्सा लो"
+
+msgid "< Journal"
+msgstr "< डायरी"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -5955,6 +5995,10 @@ msgstr "संगीत (दोहराव)"
 msgid "Music by screen"
 msgstr "स्क्रीन के हिसाब से संगीत"
 
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman में मेरी %s"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "हमनाम"
@@ -6266,6 +6310,9 @@ msgstr "अभी नहीं मिले: उससे उधार लें
 
 msgid "Not now"
 msgstr "अभी नहीं"
+
+msgid "Not saved."
+msgstr "सेव नहीं हुई।"
 
 msgid "Not sold here"
 msgstr "यहाँ नहीं बिकता"
@@ -6879,6 +6926,17 @@ msgstr "चुना: %s"
 msgid "Pickled Winga Eggs"
 msgstr "विंगा अंडों का अचार"
 
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr "तस्वीर %s नाम से डाउनलोड हुई।"
+
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr "तस्वीर गेम के फ़ोल्डर में सेव हुई: %s"
+
+msgid "Picture saved."
+msgstr "तस्वीर सेव हुई।"
+
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "खोज ट्रैक करने के लिए उसे पिन करो: जिन्हें तुम ट्रैक करते हो वे विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
 
@@ -6985,6 +7043,9 @@ msgstr "जेबी LCD"
 msgid "Pock’ts’heavy’ today’"
 msgstr "आज’जेब’भारी’"
 
+msgid "Pose"
+msgstr "पोज़"
+
 msgid "Pray"
 msgstr "प्रार्थना"
 
@@ -7047,6 +7108,10 @@ msgstr "उत्तम काम"
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "इनाम: %d पर्ल।"
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
+msgstr "गर्व से"
 
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
@@ -7876,12 +7941,19 @@ msgstr "सेव एक्सपोर्ट हो गया।"
 msgid "Save loaded."
 msgstr "सेव लोड हो गया।"
 
+msgid "Save picture"
+msgstr "तस्वीर सेव करें"
+
 msgid "Save reset."
 msgstr "सेव रीसेट हो गया।"
 
 #. data/achievements.json: savings.name
 msgid "Savings"
 msgstr "बचत"
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
+msgstr "सनबी बोलो!"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
@@ -8161,6 +8233,9 @@ msgstr "चमकीले शल्क"
 msgid "Shiny Shelf"
 msgstr "चमकीली शेल्फ़"
 
+msgid "Shiny!"
+msgstr "चमकीली!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "सोरेनो भगाओ"
@@ -8315,6 +8390,10 @@ msgstr "सिनोई %s पहुँच गया।"
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "सिनोई अब %s उठाए है।"
+
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
+msgstr "सिनोई अपनी सबसे बड़ी %s के साथ, जहाँ उसने उसे पकड़ा था, पोज़ देता है। तस्वीर सेव करो या शेयर करो।"
 
 msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
 msgstr "सिनोई पाँच दिन बिना सोए चलता रहा, जब तक वहीं गिर नहीं पड़ा। इस बार उसकी आत्मा जागने के बजाय दूर चली गई।"
@@ -9091,6 +9170,13 @@ msgstr "सुखाए और नमक लगे टाइन्यामू �
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr "टाइन्यामू अंडे, सुखाए और नमक लगे: 'सनबी का सोना'।"
 
+msgid "Take a pic"
+msgstr "फ़ोटो खींचो"
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr "डायरी की एक मछली के साथ सिनोई की फ़ोटो खींचो।"
+
 msgid "Take away"
 msgstr "पैक करवाओ"
 
@@ -9109,6 +9195,9 @@ msgstr "सब निकालो: %s"
 msgid "Take over %s's debt: you owe %s"
 msgstr "%s का कर्ज़ अपने ऊपर लें: आप पर %s"
 
+msgid "Take the picture"
+msgstr "फ़ोटो खींचें"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "पतवार संभालो!"
@@ -9118,6 +9207,9 @@ msgstr "पहले नई जगह से सामान निकाले�
 
 msgid "Take things out of the saddlebags first"
 msgstr "पहले काठी के थैलों से सामान निकालें"
+
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
+msgstr "व्यूफ़ाइंडर जैसा दिखा रहा है वैसी ही फ़ोटो खींचता है। फिर उसे सेव कर सकते हो, या अपने डिवाइस के शेयर मेनू से शेयर कर सकते हो। गेम कुछ नहीं भेजता।"
 
 #, c-format
 msgid "Takes: %s"

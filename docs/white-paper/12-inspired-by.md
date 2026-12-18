@@ -20,7 +20,7 @@ The research behind the game is done by both of us: Deovandski brings the games 
 | **Dave the Diver** | Night brings harder fish (night dives, here the Hash variants); a fight after the hit; the bar for controller play (Deo: "one of the best controllers experiences I've ever seen"): the controller's own buttons on screen, a choice of button style, no cursor for controller players, "Automate button tapping" (#534; here Hold to play, #541) | [02](02-design-direction.md), [11](11-more-modes.md), [15](15-controller-prompts.md) |
 | **Fields of Mistria** | A morning hint of where a legendary fish is that day: legend rumours that become quests (#728) | [research note](research/2026-12-13-engagement-mechanics.md) |
 | **Outer Wilds** (the ship log), **Hades** and New Game Plus | A record that carries over into a new game: the Journal, XP and merchant hearts (#726) | [research note](research/2026-12-13-engagement-mechanics.md) |
-| **Deovandski's PhotoShoot** (his website) | A picture of Sinoi with his catch, stamped with the stats and logos (#727) | [research note](research/2026-12-13-engagement-mechanics.md) |
+| **Deovandski's PhotoShoot** (his website) | A picture of Sinoi with his catch, stamped with the stats and logos; a held pose in a viewfinder, a white flash skipped with reduced motion, a picture saved bigger and crisp, nothing sent (#727) | [10](10-main-loop.md#take-a-pic-built-727), [research note](research/2026-12-13-engagement-mechanics.md) |
 | **Celeste** | Assist mode: game speed and other help a player turns on, with no penalty (here Settings › Accessibility, #610: Game speed, Generous timing and the rest) | [14](14-touch-standard.md) |
 
 ## The fight box

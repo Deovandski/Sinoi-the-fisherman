@@ -48,8 +48,8 @@
       "note": "the update check: this site's own index.service.worker.js"
     },
     "game/scripts/ui/share_link.gd": {
-      "open": 1,
-      "note": "the device's share sheet with the game's website, on a press"
+      "open": 2,
+      "note": "the device's share sheet, on a press: the game's website, or the Journal's photo as a file (Take a pic, #727)"
     },
     "tools/web_postexport.py": {
       "request": 1,

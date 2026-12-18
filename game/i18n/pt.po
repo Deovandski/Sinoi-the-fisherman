@@ -14,6 +14,10 @@ msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about 
 msgstr "10.764 degraus talhados no penhasco, 20 cm cada. De graça, mas leva uns %d minutos e %s barras de energia."
 
 #, c-format
+msgid "%.1f cm · %s"
+msgstr "%.1f cm · %s"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f Pearls"
 
@@ -367,6 +371,9 @@ msgstr "Uma lenda ou um peixe Hash à noite"
 
 msgid "A legend or a Hash fish by day"
 msgstr "Uma lenda ou um peixe Hash de dia"
+
+msgid "A legend!"
+msgstr "Uma lenda!"
 
 #, c-format
 msgid "A legendary %s"
@@ -1136,6 +1143,9 @@ msgstr "Voltar ao mapa"
 msgid "Back to the tavern"
 msgstr "Voltar à taverna"
 
+msgid "Backdrop"
+msgstr "Cenário"
+
 msgid "Background & Day/Night Cycle"
 msgstr "Cenário e ciclo dia/noite"
 
@@ -1678,6 +1688,7 @@ msgid "Calendar"
 msgstr "Calendário"
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr "Calmo"
 
@@ -1858,6 +1869,9 @@ msgstr "Pesque todo tipo de peixe."
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "Pesque-o, ou aumente seu faro de pesca, para saber mais."
 
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr "Pesque um primeiro: aí o Sinoi pode posar com ele."
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr "Pegue as sementes!"
@@ -1877,6 +1891,9 @@ msgstr "Pegou %s!"
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
 msgstr "Pescou um %s: %s, %.1f cm. +%d XP."
+
+msgid "Caught at night"
+msgstr "Pescado à noite"
 
 #, c-format
 msgid "Caught in %.1f s"
@@ -2154,6 +2171,9 @@ msgstr "*tosse* …po’ei’ra’"
 
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "Não deu para abrir esse arquivo. Tente copiar o texto do save e usar Colar save."
+
+msgid "Couldn't save the picture there."
+msgstr "Não deu para salvar a imagem aí."
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Coul’fis’fro’ere’…"
@@ -3418,6 +3438,10 @@ msgstr "Flat Steel"
 msgid "Flatland"
 msgstr "Flatland"
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr "Mostrando o muque"
+
 msgid "Flick!"
 msgstr "Puxe!"
 
@@ -4037,6 +4061,9 @@ msgstr "Ganhou um %s."
 msgid "Got it"
 msgstr "Peguei"
 
+msgid "Got it! Save it, or share it."
+msgstr "Pronto! Salve ou compartilhe."
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "PE’GUEI’!"
@@ -4259,6 +4286,10 @@ msgstr "Feito à Mão"
 #. data/itanema.json: moods.happy
 msgid "Happy"
 msgstr "Feliz"
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
+msgstr "Dança da alegria"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4678,6 +4709,9 @@ msgstr "Alto contraste"
 msgid "His %s has %d of %d left."
 msgstr "O %s dele tem %d de %d."
 
+msgid "His biggest yet"
+msgstr "O maior até agora"
+
 msgid "His Egua carries him for free."
 msgstr "A Egua dele o leva de graça."
 
@@ -4687,6 +4721,9 @@ msgstr "A Egua dele corta a passagem pela metade."
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
 msgstr "A Egua dele, em pelo."
+
+msgid "His first one ever!"
+msgstr "O primeiro de todos!"
 
 #, c-format
 msgid "His record: %d points."
@@ -5129,6 +5166,9 @@ msgstr "Entrar na festa"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
 msgstr "Entrar nos jogos"
+
+msgid "< Journal"
+msgstr "< Diário"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -5955,6 +5995,10 @@ msgstr "Música (em loop)"
 msgid "Music by screen"
 msgstr "Música por tela"
 
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr "Meu %s em Sinoi the Fisherman"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Xará"
@@ -6266,6 +6310,9 @@ msgstr "Ainda não conhecido: pegue um empréstimo com ele para poder escrever a
 
 msgid "Not now"
 msgstr "Agora não"
+
+msgid "Not saved."
+msgstr "Não salva."
 
 msgid "Not sold here"
 msgstr "Não vende aqui"
@@ -6879,6 +6926,17 @@ msgstr "Escolhido: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Ovos de Winga em conserva"
 
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr "Imagem baixada como %s."
+
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr "Imagem salva na pasta do jogo: %s"
+
+msgid "Picture saved."
+msgstr "Imagem salva."
+
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Fixe uma missão para acompanhá-la: as que você acompanha aparecem no mapa-múndi e enquanto pesca. Nada aqui é obrigatório, e nada expira."
 
@@ -6985,6 +7043,9 @@ msgstr "LCD de bolso"
 msgid "Pock’ts’heavy’ today’"
 msgstr "Bol’so’pe’sa’do’ho’je’"
 
+msgid "Pose"
+msgstr "Pose"
+
 msgid "Pray"
 msgstr "Rezar"
 
@@ -7047,6 +7108,10 @@ msgstr "Trabalho Excelente"
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "Prêmio: %d Pearls."
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
+msgstr "Orgulhoso"
 
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
@@ -7876,12 +7941,19 @@ msgstr "Save exportado."
 msgid "Save loaded."
 msgstr "Save carregado."
 
+msgid "Save picture"
+msgstr "Salvar imagem"
+
 msgid "Save reset."
 msgstr "Save zerado."
 
 #. data/achievements.json: savings.name
 msgid "Savings"
 msgstr "Poupança"
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
+msgstr "Diga Sanbi!"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
@@ -8161,6 +8233,9 @@ msgstr "Escamas Brilhantes"
 msgid "Shiny Shelf"
 msgstr "Estante Brilhante"
 
+msgid "Shiny!"
+msgstr "Brilhante!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "Espante os Sorenos"
@@ -8315,6 +8390,10 @@ msgstr "Sinoi chegou a %s."
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "Sinoi agora carrega a %s."
+
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
+msgstr "Sinoi posa com o seu maior %s, onde o pescou. Salve a imagem ou compartilhe."
 
 msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
 msgstr "Sinoi aguentou cinco dias sem dormir, até cair ali mesmo. Desta vez, a alma dele foi embora em vez de acordar."
@@ -9091,6 +9170,13 @@ msgstr "Ovas de Tainhamu secas e salgadas: 'ouro de Sanbi', que valem mais em Sa
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr "Ovas de Tainhamu, secas e salgadas: 'ouro de Sanbi'."
 
+msgid "Take a pic"
+msgstr "Tire uma foto"
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr "Tire uma foto do Sinoi com um peixe do Diário."
+
 msgid "Take away"
 msgstr "Para viagem"
 
@@ -9109,6 +9195,9 @@ msgstr "Sacar tudo: %s"
 msgid "Take over %s's debt: you owe %s"
 msgstr "Assumir a dívida de %s: você deve %s"
 
+msgid "Take the picture"
+msgstr "Tirar a foto"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "Assumir o leme!"
@@ -9118,6 +9207,9 @@ msgstr "Tire as coisas do espaço novo primeiro"
 
 msgid "Take things out of the saddlebags first"
 msgstr "Tire as coisas dos alforjes primeiro"
+
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
+msgstr "Tira a foto do jeito que o visor mostra. Depois você pode salvar ou compartilhar pelo menu de compartilhar do seu aparelho. O jogo não envia nada."
 
 #, c-format
 msgid "Takes: %s"

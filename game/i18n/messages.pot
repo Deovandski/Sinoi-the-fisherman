@@ -13,6 +13,11 @@ msgstr ""
 msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about %d minutes and %s energy bars."
 msgstr ""
 
+#: scripts/ui/photo_card.gd
+#, c-format
+msgid "%.1f cm · %s"
+msgstr ""
+
 #: scripts/balls.gd
 #, c-format
 msgid "%.1f pearls"
@@ -396,6 +401,10 @@ msgstr ""
 
 #: scripts/sounds_screen.gd
 msgid "A legend or a Hash fish by day"
+msgstr ""
+
+#: scripts/ui/photo_card.gd
+msgid "A legend!"
 msgstr ""
 
 #: scripts/map/quests.gd
@@ -1294,6 +1303,10 @@ msgstr ""
 msgid "Back to the tavern"
 msgstr ""
 
+#: scripts/photo_screen.gd
+msgid "Backdrop"
+msgstr ""
+
 #: scripts/debug_menu.gd
 msgid "Background & Day/Night Cycle"
 msgstr ""
@@ -1906,6 +1919,7 @@ msgid "Calendar"
 msgstr ""
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr ""
 
@@ -2099,6 +2113,10 @@ msgstr ""
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr ""
 
+#: scripts/photo_screen.gd
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr ""
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr ""
@@ -2121,6 +2139,10 @@ msgstr ""
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
+msgstr ""
+
+#: scripts/ui/photo_card.gd
+msgid "Caught at night"
 msgstr ""
 
 #: scripts/touch_test.gd
@@ -2440,6 +2462,10 @@ msgstr ""
 
 #: scripts/autoload/save_manager.gd
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
+msgstr ""
+
+#: scripts/ui/share_link.gd
+msgid "Couldn't save the picture there."
 msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -3940,6 +3966,10 @@ msgstr ""
 msgid "Flatland"
 msgstr ""
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr ""
+
 #: scripts/fight/modes/ice_jig.gd
 msgid "Flick!"
 msgstr ""
@@ -4644,6 +4674,10 @@ msgstr ""
 msgid "Got it"
 msgstr ""
 
+#: scripts/photo_screen.gd
+msgid "Got it! Save it, or share it."
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr ""
@@ -4883,6 +4917,10 @@ msgstr ""
 
 #. data/itanema.json: moods.happy
 msgid "Happy"
+msgstr ""
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
 msgstr ""
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
@@ -5348,6 +5386,10 @@ msgstr ""
 msgid "His %s has %d of %d left."
 msgstr ""
 
+#: scripts/ui/photo_card.gd
+msgid "His biggest yet"
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "His Egua carries him for free."
 msgstr ""
@@ -5358,6 +5400,10 @@ msgstr ""
 
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
+msgstr ""
+
+#: scripts/ui/photo_card.gd
+msgid "His first one ever!"
 msgstr ""
 
 #: scripts/festival_screen.gd
@@ -5893,6 +5939,10 @@ msgstr ""
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
+msgstr ""
+
+#: scripts/photo_screen.gd
+msgid "< Journal"
 msgstr ""
 
 #. data/intro_quests.json: cards.end
@@ -6875,6 +6925,11 @@ msgstr ""
 msgid "Music by screen"
 msgstr ""
 
+#: scripts/photo_screen.gd
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr ""
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr ""
@@ -7260,6 +7315,10 @@ msgstr ""
 #: scripts/play_map.gd
 #: scripts/ui/report_panel.gd
 msgid "Not now"
+msgstr ""
+
+#: scripts/ui/share_link.gd
+msgid "Not saved."
 msgstr ""
 
 #: scripts/map/market_counter.gd
@@ -7985,6 +8044,20 @@ msgstr ""
 msgid "Pickled Winga Eggs"
 msgstr ""
 
+#: scripts/ui/share_link.gd
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr ""
+
+#: scripts/ui/share_link.gd
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr ""
+
+#: scripts/ui/share_link.gd
+msgid "Picture saved."
+msgstr ""
+
 #: scripts/ui/quests_list.gd
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr ""
@@ -8104,6 +8177,10 @@ msgstr ""
 msgid "Pock’ts’heavy’ today’"
 msgstr ""
 
+#: scripts/photo_screen.gd
+msgid "Pose"
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "Pray"
 msgstr ""
@@ -8177,6 +8254,10 @@ msgstr ""
 #: scripts/festival_screen.gd
 #, c-format
 msgid "Prize: %d pearls."
+msgstr ""
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
 msgstr ""
 
 #. data/fish.json: ptaina.name
@@ -9118,6 +9199,7 @@ msgstr ""
 msgid "Sapphire reel"
 msgstr ""
 
+#: scripts/photo_screen.gd
 #: scripts/ui/settings_panel.gd
 msgid "Save"
 msgstr ""
@@ -9139,12 +9221,20 @@ msgstr ""
 msgid "Save loaded."
 msgstr ""
 
+#: scripts/ui/share_link.gd
+msgid "Save picture"
+msgstr ""
+
 #: scripts/ui/settings_panel.gd
 msgid "Save reset."
 msgstr ""
 
 #. data/achievements.json: savings.name
 msgid "Savings"
+msgstr ""
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
 msgstr ""
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
@@ -9412,6 +9502,7 @@ msgstr ""
 
 #: scripts/good_ending.gd
 #: scripts/main.gd
+#: scripts/photo_screen.gd
 msgid "Share"
 msgstr ""
 
@@ -9470,6 +9561,10 @@ msgstr ""
 
 #. data/achievements.json: shiny_shelf.name
 msgid "Shiny Shelf"
+msgstr ""
+
+#: scripts/ui/photo_card.gd
+msgid "Shiny!"
 msgstr ""
 
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
@@ -9667,6 +9762,11 @@ msgstr ""
 #: scripts/market_screen.gd
 #, c-format
 msgid "Sinoi now carries the %s."
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
 msgstr ""
 
 #: scripts/game_over.gd
@@ -10572,6 +10672,15 @@ msgstr ""
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr ""
 
+#: scripts/journal_screen.gd
+#: scripts/photo_screen.gd
+msgid "Take a pic"
+msgstr ""
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr ""
+
 #: scripts/ui/restaurant_panel.gd
 msgid "Take away"
 msgstr ""
@@ -10595,6 +10704,10 @@ msgstr ""
 msgid "Take over %s's debt: you owe %s"
 msgstr ""
 
+#: scripts/photo_screen.gd
+msgid "Take the picture"
+msgstr ""
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr ""
@@ -10605,6 +10718,10 @@ msgstr ""
 
 #: scripts/map/market_counter.gd
 msgid "Take things out of the saddlebags first"
+msgstr ""
+
+#: scripts/photo_screen.gd
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
 msgstr ""
 
 #: scripts/ui/craft_panel.gd

@@ -14,6 +14,10 @@ msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about 
 msgstr "10,764 anak tangga dipahat pada tebing, 20 cm setiap satu. Percuma, tetapi mengambil kira-kira %d minit dan %s bar tenaga."
 
 #, c-format
+msgid "%.1f cm · %s"
+msgstr "%.1f cm · %s"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f Pearl"
 
@@ -367,6 +371,9 @@ msgstr "Legenda atau ikan Hash waktu malam"
 
 msgid "A legend or a Hash fish by day"
 msgstr "Legenda atau ikan Hash waktu siang"
+
+msgid "A legend!"
+msgstr "Satu lagenda!"
 
 #, c-format
 msgid "A legendary %s"
@@ -1133,6 +1140,9 @@ msgstr "Kembali ke peta"
 msgid "Back to the tavern"
 msgstr "Kembali ke kedai"
 
+msgid "Backdrop"
+msgstr "Latar"
+
 msgid "Background & Day/Night Cycle"
 msgstr "Latar & kitaran siang/malam"
 
@@ -1673,6 +1683,7 @@ msgid "Calendar"
 msgstr "Kalendar"
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr "Tenang"
 
@@ -1853,6 +1864,9 @@ msgstr "Tangkap setiap jenis ikan."
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "Tangkap ia, atau tingkatkan Deria ikan, untuk tahu lebih lanjut."
 
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr "Tangkap seekor dulu: barulah Sinoi boleh bergaya dengannya."
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr "Tangkap biji itu!"
@@ -1872,6 +1886,9 @@ msgstr "Dapat %s!"
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
 msgstr "Dapat seekor %s: %s, %.1f cm. +%d XP."
+
+msgid "Caught at night"
+msgstr "Ditangkap waktu malam"
 
 #, c-format
 msgid "Caught in %.1f s"
@@ -2149,6 +2166,9 @@ msgstr "*batuk* …de’bu’"
 
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "Tak dapat buka fail itu. Cuba salin teks simpanan dan guna Tampal simpanan."
+
+msgid "Couldn't save the picture there."
+msgstr "Tak dapat simpan gambar di situ."
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Coul’fis’fro’ere’…"
@@ -3383,6 +3403,10 @@ msgstr "Flat Steel"
 msgid "Flatland"
 msgstr "Flatland"
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr "Tunjuk otot"
+
 msgid "Flick!"
 msgstr "Sentap!"
 
@@ -4002,6 +4026,9 @@ msgstr "Dapat %s."
 msgid "Got it"
 msgstr "Dapat"
 
+msgid "Got it! Save it, or share it."
+msgstr "Siap! Simpan atau kongsikan."
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "DA’PAT’!"
@@ -4220,6 +4247,10 @@ msgstr "Buatan Tangan"
 #. data/itanema.json: moods.happy
 msgid "Happy"
 msgstr "Gembira"
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
+msgstr "Tarian gembira"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4636,6 +4667,9 @@ msgstr "Kontras tinggi"
 msgid "His %s has %d of %d left."
 msgstr "%s miliknya tinggal %d daripada %d."
 
+msgid "His biggest yet"
+msgstr "Yang terbesar setakat ini"
+
 msgid "His Egua carries him for free."
 msgstr "Eguanya membawanya secara percuma."
 
@@ -4645,6 +4679,9 @@ msgstr "Eguanya memotong tambang separuh."
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
 msgstr "Egua miliknya, tanpa pelana."
+
+msgid "His first one ever!"
+msgstr "Yang pertama sekali!"
 
 #, c-format
 msgid "His record: %d points."
@@ -5086,6 +5123,9 @@ msgstr "Sertai"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
 msgstr "Sertai permainan"
+
+msgid "< Journal"
+msgstr "< Jurnal"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -5911,6 +5951,10 @@ msgstr "Muzik (berulang)"
 msgid "Music by screen"
 msgstr "Muzik mengikut skrin"
 
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr "%s saya dalam Sinoi the Fisherman"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Senama"
@@ -6222,6 +6266,9 @@ msgstr "Belum berjumpa: pinjam daripadanya supaya boleh menulis kepadanya."
 
 msgid "Not now"
 msgstr "Bukan sekarang"
+
+msgid "Not saved."
+msgstr "Tidak disimpan."
 
 msgid "Not sold here"
 msgstr "Tidak dijual di sini"
@@ -6831,6 +6878,17 @@ msgstr "Dipilih: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Telur Winga Jeruk"
 
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr "Gambar dimuat turun sebagai %s."
+
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr "Gambar disimpan dalam folder permainan: %s"
+
+msgid "Picture saved."
+msgstr "Gambar disimpan."
+
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Pin misi untuk menjejakinya: yang kamu jejaki muncul di peta dunia dan semasa memancing. Tiada apa di sini wajib, dan tiada apa yang tamat."
 
@@ -6937,6 +6995,9 @@ msgstr "LCD poket"
 msgid "Pock’ts’heavy’ today’"
 msgstr "Po’ket’be’rat’ha’ri’ni’"
 
+msgid "Pose"
+msgstr "Gaya"
+
 msgid "Pray"
 msgstr "Berdoa"
 
@@ -6999,6 +7060,10 @@ msgstr "Kerja Terbaik"
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "Hadiah: %d Pearl."
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
+msgstr "Bangga"
 
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
@@ -7828,12 +7893,19 @@ msgstr "Simpanan dieksport."
 msgid "Save loaded."
 msgstr "Simpanan dimuatkan."
 
+msgid "Save picture"
+msgstr "Simpan gambar"
+
 msgid "Save reset."
 msgstr "Simpanan diset semula."
 
 #. data/achievements.json: savings.name
 msgid "Savings"
 msgstr "Simpanan"
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
+msgstr "Sebut Sanbi!"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
@@ -8108,6 +8180,9 @@ msgstr "Sisik Berkilat"
 msgid "Shiny Shelf"
 msgstr "Rak Berkilat"
 
+msgid "Shiny!"
+msgstr "Berkilat!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "Halau Soreno"
@@ -8260,6 +8335,10 @@ msgstr "Sinoi tiba di %s."
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "Sinoi kini membawa %s."
+
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
+msgstr "Sinoi bergaya dengan %s terbesarnya, di tempat dia menangkapnya. Simpan gambar atau kongsikan."
 
 msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
 msgstr "Sinoi bertahan lima hari tanpa tidur, sehingga dia rebah di situ juga. Kali ini jiwanya hanyut pergi dan tidak bangun lagi."
@@ -9035,6 +9114,13 @@ msgstr "Telur Tainhamu dikeringkan dan digaram: 'emas Sanbi', paling bernilai di
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr "Telur Tainhamu, dikeringkan dan digaram: 'emas Sanbi'."
 
+msgid "Take a pic"
+msgstr "Ambil gambar"
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr "Ambil gambar Sinoi dengan ikan daripada Jurnal."
+
 msgid "Take away"
 msgstr "Bungkus"
 
@@ -9053,6 +9139,9 @@ msgstr "Keluarkan semua: %s"
 msgid "Take over %s's debt: you owe %s"
 msgstr "Ambil alih hutang %s: kau berhutang %s"
 
+msgid "Take the picture"
+msgstr "Ambil gambar"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "Ambil kemudi!"
@@ -9062,6 +9151,9 @@ msgstr "Keluarkan barang dari ruang baharu dahulu"
 
 msgid "Take things out of the saddlebags first"
 msgstr "Keluarkan barang dari beg pelana dahulu"
+
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
+msgstr "Mengambil gambar seperti yang ditunjukkan pemidang. Kemudian anda boleh menyimpannya atau berkongsi melalui menu kongsi peranti anda. Permainan tidak menghantar apa-apa."
 
 #, c-format
 msgid "Takes: %s"

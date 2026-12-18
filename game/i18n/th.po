@@ -14,6 +14,10 @@ msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about 
 msgstr "บันได 10,764 ขั้นที่สกัดเข้าไปในหน้าผา ขั้นละ 20 ซม. ไม่เสียเงิน แต่ใช้เวลาราว %d นาทีและพลังงาน %s ขีด"
 
 #, c-format
+msgid "%.1f cm · %s"
+msgstr "%.1f ซม. · %s"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f เพิร์ล"
 
@@ -367,6 +371,9 @@ msgstr "ปลาตำนานหรือปลาแฮชตอนกลา
 
 msgid "A legend or a Hash fish by day"
 msgstr "ปลาตำนานหรือปลาแฮชตอนกลางวัน"
+
+msgid "A legend!"
+msgstr "ตำนาน!"
 
 #, c-format
 msgid "A legendary %s"
@@ -1133,6 +1140,9 @@ msgstr "กลับไปที่แผนที่"
 msgid "Back to the tavern"
 msgstr "กลับไปที่โรงเหล้า"
 
+msgid "Backdrop"
+msgstr "ฉากหลัง"
+
 msgid "Background & Day/Night Cycle"
 msgstr "ฉากหลังและกลางวัน/กลางคืน"
 
@@ -1673,6 +1683,7 @@ msgid "Calendar"
 msgstr "ปฏิทิน"
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr "สงบ"
 
@@ -1853,6 +1864,9 @@ msgstr "จับปลาให้ครบทุกชนิด"
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "จับให้ได้ หรือฝึกสัมผัสปลา เพื่อรู้มากขึ้น"
 
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr "ตกให้ได้สักตัวก่อน แล้วซีนอยจะได้โพสท่ากับมัน"
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr "รับเมล็ดเลย!"
@@ -1872,6 +1886,9 @@ msgstr "ได้ %s!"
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
 msgstr "ได้ %s: %s, %.1f ซม. +%d XP"
+
+msgid "Caught at night"
+msgstr "ตกได้ตอนกลางคืน"
 
 #, c-format
 msgid "Caught in %.1f s"
@@ -2149,6 +2166,9 @@ msgstr "*ไอ* …ฝุ่น’"
 
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "เปิดไฟล์นั้นไม่ได้ ลองคัดลอกข้อความเซฟแล้วใช้ วางเซฟ"
+
+msgid "Couldn't save the picture there."
+msgstr "บันทึกภาพไว้ตรงนั้นไม่ได้"
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Coul’fis’fro’ere’…"
@@ -3383,6 +3403,10 @@ msgstr "แฟลตสตีล"
 msgid "Flatland"
 msgstr "แฟลตแลนด์"
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr "โชว์กล้าม"
+
 msgid "Flick!"
 msgstr "สะบัด!"
 
@@ -4002,6 +4026,9 @@ msgstr "ได้%s"
 msgid "Got it"
 msgstr "ได้แล้ว"
 
+msgid "Got it! Save it, or share it."
+msgstr "ได้แล้ว! บันทึกหรือแชร์เลย"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "ได้’แล้ว’!"
@@ -4220,6 +4247,10 @@ msgstr "งานทำมือ"
 #. data/itanema.json: moods.happy
 msgid "Happy"
 msgstr "มีความสุข"
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
+msgstr "เต้นดีใจ"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4636,6 +4667,9 @@ msgstr "คอนทราสต์สูง"
 msgid "His %s has %d of %d left."
 msgstr "%s ของเขาเหลือ %d จาก %d"
 
+msgid "His biggest yet"
+msgstr "ตัวใหญ่ที่สุดเท่าที่เคยได้"
+
 msgid "His Egua carries him for free."
 msgstr "เอกัวของเขาพาเขาไปฟรี"
 
@@ -4645,6 +4679,9 @@ msgstr "เอกัวของเขาลดค่าเดินทางค
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
 msgstr "เอกัวของซีนอย ไม่มีอานม้า"
+
+msgid "His first one ever!"
+msgstr "ตัวแรกเลย!"
 
 #, c-format
 msgid "His record: %d points."
@@ -5086,6 +5123,9 @@ msgstr "ร่วมสนุก"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
 msgstr "ร่วมเล่นเกม"
+
+msgid "< Journal"
+msgstr "< บันทึกการตกปลา"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -5911,6 +5951,10 @@ msgstr "เพลง (วนซ้ำ)"
 msgid "Music by screen"
 msgstr "เพลงตามหน้าจอ"
 
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr "%s ของฉันใน Sinoi the Fisherman"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "ชื่อเดียวกัน"
@@ -6222,6 +6266,9 @@ msgstr "ยังไม่เคยเจอ: ยืมเงินเขาก�
 
 msgid "Not now"
 msgstr "ไม่ใช่ตอนนี้"
+
+msgid "Not saved."
+msgstr "ยังไม่ได้บันทึก"
 
 msgid "Not sold here"
 msgstr "ที่นี่ไม่ขาย"
@@ -6831,6 +6878,17 @@ msgstr "เลือกแล้ว: %s"
 msgid "Pickled Winga Eggs"
 msgstr "ไข่วิงกาดอง"
 
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr "ดาวน์โหลดภาพเป็น %s แล้ว"
+
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr "บันทึกภาพไว้ในโฟลเดอร์ของเกมแล้ว: %s"
+
+msgid "Picture saved."
+msgstr "บันทึกภาพแล้ว"
+
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "ปักหมุดภารกิจเพื่อติดตาม: ภารกิจที่ติดตามจะแสดงบนแผนที่โลกและตอนตกปลา ไม่มีอะไรบังคับ และไม่มีอะไรหมดอายุ"
 
@@ -6937,6 +6995,9 @@ msgstr "จอ LCD พกพา"
 msgid "Pock’ts’heavy’ today’"
 msgstr "วัน’นี้’กระเป๋า’หนัก’"
 
+msgid "Pose"
+msgstr "ท่าโพส"
+
 msgid "Pray"
 msgstr "อธิษฐาน"
 
@@ -6999,6 +7060,10 @@ msgstr "งานชั้นยอด"
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "รางวัล: %d เพิร์ล"
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
+msgstr "ภูมิใจ"
 
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
@@ -7828,12 +7893,19 @@ msgstr "ส่งออกเซฟแล้ว"
 msgid "Save loaded."
 msgstr "โหลดเซฟแล้ว"
 
+msgid "Save picture"
+msgstr "บันทึกภาพ"
+
 msgid "Save reset."
 msgstr "รีเซ็ตเซฟแล้ว"
 
 #. data/achievements.json: savings.name
 msgid "Savings"
 msgstr "เงินออม"
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
+msgstr "พูดว่าซันบี!"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
@@ -8108,6 +8180,9 @@ msgstr "เกล็ดแวววาว"
 msgid "Shiny Shelf"
 msgstr "ชั้นวางแวววาว"
 
+msgid "Shiny!"
+msgstr "แวววาว!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "ไล่โซเรโน"
@@ -8260,6 +8335,10 @@ msgstr "ซีนอยไปถึง%sแล้ว"
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "ตอนนี้ซีนอยสะพาย %s"
+
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
+msgstr "ซีนอยโพสท่ากับ %s ตัวใหญ่ที่สุด ตรงที่เขาตกได้ บันทึกภาพหรือแชร์ก็ได้"
 
 msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
 msgstr "ซีนอยฝืนไม่นอนห้าวัน จนล้มลงตรงนั้น ครั้งนี้วิญญาณของเขาลอยจากไปแทนที่จะตื่นขึ้น"
@@ -9035,6 +9114,13 @@ msgstr "ไข่ปลาไทนยามูตากแห้งหมัก
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr "ไข่ปลาไทนยามู ตากแห้งหมักเกลือ: 'ทองคำซันบี'"
 
+msgid "Take a pic"
+msgstr "ถ่ายรูป"
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr "ถ่ายรูปซีนอยกับปลาจากบันทึกการตกปลา"
+
 msgid "Take away"
 msgstr "ซื้อกลับ"
 
@@ -9053,6 +9139,9 @@ msgstr "ถอนทั้งหมด: %s"
 msgid "Take over %s's debt: you owe %s"
 msgstr "รับช่วงหนี้ของ%s: เจ้าติดหนี้ %s"
 
+msgid "Take the picture"
+msgstr "ถ่ายเลย"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "คุมหางเสือ!"
@@ -9062,6 +9151,9 @@ msgstr "เอาของออกจากที่ว่างใหม่ก
 
 msgid "Take things out of the saddlebags first"
 msgstr "เอาของออกจากถุงอานก่อน"
+
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
+msgstr "ถ่ายภาพตามที่ช่องมองภาพแสดง จากนั้นบันทึกหรือแชร์ผ่านเมนูแชร์ของอุปกรณ์ได้ เกมไม่ส่งอะไรออกไป"
 
 #, c-format
 msgid "Takes: %s"

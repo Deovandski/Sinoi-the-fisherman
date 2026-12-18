@@ -1020,7 +1020,7 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 		c["shiny"] = true
 	# The journal counts it now; its pearls come when it's sold (issue #60).
 	var entry := {"fish": c.fish, "pearls": 0, "quality": c.quality, "size_cm": c.size_cm, "streak": _streak, "caught_at": c.caught_at,
-		"day": int(_save.play.get("day", 1)), "place": c.place, "night": _night}
+		"day": int(_save.play.get("day", 1)), "place": c.place, "night": _night, "spot": str(_trip.get("spot", ""))}
 	if young:
 		entry["young"] = true
 	if legend:
