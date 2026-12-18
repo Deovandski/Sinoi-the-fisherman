@@ -3929,6 +3929,10 @@ msgstr "주기: %s"
 msgid "Glass float"
 msgstr "유리 찌"
 
+#. data/fight_modes.json: glow_spear.name
+msgid "Glow Spear"
+msgstr "빛 작살"
+
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
 msgstr "빛나는 항구 여관"
@@ -4997,6 +5001,9 @@ msgstr "여울에서 물 마시는 에구아를 끌어들여요. 절하기 전�
 msgid "It got away"
 msgstr "도망갔어요"
 
+msgid "It got away!"
+msgstr "도망갔다!"
+
 msgid "It got bored"
 msgstr "지루해졌다"
 
@@ -5881,6 +5888,9 @@ msgstr "빗나감"
 
 msgid "Missed the net"
 msgstr "그물을 놓쳤어요"
+
+msgid "Missed: the light bends!"
+msgstr "빗나갔다: 빛이 굴절된다!"
 
 #, c-format
 msgid "Missing: %s."
@@ -8727,6 +8737,9 @@ msgstr "소리"
 msgid "South and east of Triangle."
 msgstr "트라이앵글의 남쪽과 동쪽."
 
+msgid "Speared!"
+msgstr "찔렀다!"
+
 #. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
 msgid "Spent Nari Stone"
 msgstr "다 쓴 나리석"
@@ -9579,6 +9592,10 @@ msgstr "게임이 멈췄어요"
 
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "게임의 메인 메뉴: 노을 진 하늘 위의 A Husband Out of This World 로고와 제목 Sinoi the Fisherman"
+
+#. data/fight_modes.json: glow_spear.hint
+msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
+msgstr "빛나는 모습은 빛이 꺾여 보이는 자리일 뿐, 물고기가 있는 곳이 아니다. 조금 앞쪽 아래로 던지자. 깊을수록 더 많이."
 
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "경비병이 사채업자의 협박 소식을 들었어요. 포웨이가 그들에게 갚을 부족한 돈을 빌려줄 수 있어요."

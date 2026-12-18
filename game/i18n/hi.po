@@ -3964,6 +3964,10 @@ msgstr "दें: %s"
 msgid "Glass float"
 msgstr "काँच की तैरनी"
 
+#. data/fight_modes.json: glow_spear.name
+msgid "Glow Spear"
+msgstr "रोशनी का भाला"
+
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
 msgstr "चमकता बंदरगाह सराय"
@@ -5039,6 +5043,9 @@ msgstr "वह घाटों पर पानी पीते एगुआ क
 msgid "It got away"
 msgstr "वह भाग गई"
 
+msgid "It got away!"
+msgstr "वह भाग गई!"
+
 msgid "It got bored"
 msgstr "वह ऊब गया"
 
@@ -5925,6 +5932,9 @@ msgstr "चूक गए"
 
 msgid "Missed the net"
 msgstr "जाल चूका"
+
+msgid "Missed: the light bends!"
+msgstr "चूक गए: रोशनी मुड़ती है!"
 
 #, c-format
 msgid "Missing: %s."
@@ -8783,6 +8793,9 @@ msgstr "आवाज़ें"
 msgid "South and east of Triangle."
 msgstr "ट्राइएंगल के दक्षिण और पूर्व में।"
 
+msgid "Speared!"
+msgstr "भेद दिया!"
+
 #. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
 msgid "Spent Nari Stone"
 msgstr "इस्तेमाल हुआ नरी पत्थर"
@@ -9635,6 +9648,10 @@ msgstr "गेम क्रैश हो गया"
 
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "गेम का मुख्य मेनू: डूबते सूरज के आसमान पर A Husband Out of This World का लोगो, और शीर्षक Sinoi the Fisherman"
+
+#. data/fight_modes.json: glow_spear.hint
+msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
+msgstr "चमक दिखाती है कि रोशनी मछली को कहाँ मोड़ती है, वह असल में कहाँ है यह नहीं। थोड़ा आगे और नीचे फेंको, जितनी गहरी तैरे उतना ज़्यादा।"
 
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "पहरेदार ने सूदख़ोरों की धमकी के बारे में सुना है। फ़ॉरवे उन्हें चुकाने के लिए कम पड़ रही रक़म उधार दे सकता है।"

@@ -4560,6 +4560,10 @@ msgstr ""
 msgid "Glass float"
 msgstr ""
 
+#. data/fight_modes.json: glow_spear.name
+msgid "Glow Spear"
+msgstr ""
+
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
 msgstr ""
@@ -5790,6 +5794,10 @@ msgstr ""
 msgid "It got away"
 msgstr ""
 
+#: scripts/fight/modes/glow_spear.gd
+msgid "It got away!"
+msgstr ""
+
 #: scripts/fight/modes/roundie_trade.gd
 msgid "It got bored"
 msgstr ""
@@ -6841,6 +6849,10 @@ msgstr ""
 
 #: scripts/fight/modes/weed_cut.gd
 msgid "Missed the net"
+msgstr ""
+
+#: scripts/fight/modes/glow_spear.gd
+msgid "Missed: the light bends!"
 msgstr ""
 
 #: scripts/ui/craft_panel.gd
@@ -10234,6 +10246,10 @@ msgstr ""
 msgid "South and east of Triangle."
 msgstr ""
 
+#: scripts/fight/modes/glow_spear.gd
+msgid "Speared!"
+msgstr ""
+
 #. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
 msgid "Spent Nari Stone"
 msgstr ""
@@ -11209,6 +11225,10 @@ msgstr ""
 
 #: scripts/support_screen.gd
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
+msgstr ""
+
+#. data/fight_modes.json: glow_spear.hint
+msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
 msgstr ""
 
 #: scripts/embassy_screen.gd

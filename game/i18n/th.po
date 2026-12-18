@@ -3929,6 +3929,10 @@ msgstr "ให้: %s"
 msgid "Glass float"
 msgstr "ทุ่นแก้ว"
 
+#. data/fight_modes.json: glow_spear.name
+msgid "Glow Spear"
+msgstr "หอกแสง"
+
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
 msgstr "โรงเตี๊ยมท่าเรือเรืองแสง"
@@ -4997,6 +5001,9 @@ msgstr "มันลากเอกัวที่ลงกินน้ำที
 msgid "It got away"
 msgstr "มันหนีไปแล้ว"
 
+msgid "It got away!"
+msgstr "มันหนีไปแล้ว!"
+
 msgid "It got bored"
 msgstr "มันเบื่อแล้ว"
 
@@ -5881,6 +5888,9 @@ msgstr "พลาด"
 
 msgid "Missed the net"
 msgstr "สวิงพลาด"
+
+msgid "Missed: the light bends!"
+msgstr "พลาด: แสงหักเห!"
 
 #, c-format
 msgid "Missing: %s."
@@ -8727,6 +8737,9 @@ msgstr "เสียง"
 msgid "South and east of Triangle."
 msgstr "ทางใต้และตะวันออกของไทรแองเกิล"
 
+msgid "Speared!"
+msgstr "แทงโดน!"
+
 #. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
 msgid "Spent Nari Stone"
 msgstr "หินนาริที่ใช้แล้ว"
@@ -9579,6 +9592,10 @@ msgstr "เกมหยุดทำงาน"
 
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "เมนูหลักของเกม: โลโก้ A Husband Out of This World บนท้องฟ้ายามพระอาทิตย์ตก และชื่อเกม Sinoi the Fisherman"
+
+#. data/fight_modes.json: glow_spear.hint
+msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
+msgstr "แสงเรืองแสดงตำแหน่งที่แสงหักเหตัวปลา ไม่ใช่ที่ที่ปลาอยู่จริง พุ่งไปข้างหน้าและต่ำกว่าเล็กน้อย ยิ่งลึกยิ่งต้องเผื่อมาก"
 
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "ยามได้ยินเรื่องที่เจ้าหนี้นอกระบบขู่แล้ว ฟอร์เวย์ให้กู้ส่วนที่ขาดเพื่อจ่ายพวกมันได้"

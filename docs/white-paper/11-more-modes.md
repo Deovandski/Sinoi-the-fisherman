@@ -163,6 +163,16 @@ From the minigame proposals of 2026-12-13 (item F6), approved by Deovandski with
 - **Balance** (the CPU player, 6 fights a cell): difficulty 0 caught by every skill; difficulty 5 five in six at skill 0; difficulty 10 none at skill 0, all at skill 5 and 10. Claude's first numbers in `fight_modes.json`.
 - The mode fuzz test (`test_fight_modes.gd`) now pokes each game with its own seed, so adding a game no longer changes the others' runs (with one shared seed, a new game made Knot Tying's run fail).
 
+## Glow Spear ([#738](https://github.com/Deovandski/Sinoi-the-fisherman/issues/738))
+
+From the minigame proposals of 2026-12-13 (item F5), approved by Deovandski with no changes: spearfishing where the fish shows where the light bends it, not where it is. Fost stones glow with water and salt, and the Kasabodi has a Shine Sense (World Lore, Fauna.md and Natural and Crafted Resources.md).
+- **How it plays:** a fish swims across under the surface; what you see is its glow, bent by the light. Its real body is a little ahead of the glow and below it, the more the deeper it swims. Tap there to spear it. A hit flashes the real fish green and fills the meter; a miss shows in red where it really was, and drains a little; a fish that swims off drains a little too. Unlike Harpoon Swing (timing a swing), this is aiming at a point you work out.
+- **Easy end:** a faint ring and line show where the fish really is, so it's learned in a try or two, and the guides' corner arrows point there. From the middle up neither shows: working the bend out is the game.
+- **Harder:** deeper fish (a bigger bend), faster fish, and a ripple that shifts the bend as it goes.
+- **Touch, controller:** one finger, a tap (a Tap game); a controller moves the finger with the stick and throws with A. **Generous timing** widens the hit.
+- **Which fish:** a second section for the Kasabodi (its Shine Sense) and the Trutawa (Fost Run's shiny ones), and their Hash versions: Claude's pick. The ticket suggested the Kasabodi's Crab Thieves sections, which became Scale Colours when Crab Thieves turned into a land game.
+- **Balance** (the CPU player, 6 fights a cell): difficulty 0 caught by every skill; difficulty 5 two in six at skill 0; difficulty 10 none at skill 0, all at skill 5 and 10. Claude's first numbers in `fight_modes.json`.
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.
