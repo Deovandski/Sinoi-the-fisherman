@@ -3321,6 +3321,10 @@ msgstr "魚はいつも通りかかる。"
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "ドマーの粉で衣をつけて揚げた魚。カジオカとバシのペーストと一緒に。"
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "フィッシュ・キャッチ・フィッシュ"
+
 msgid "Fish games"
 msgstr "釣りゲーム"
 
@@ -3831,6 +3835,9 @@ msgstr "ガニラミの布人形"
 msgid "Generous timing"
 msgstr "判定を甘く"
 
+msgid "Gently!"
+msgstr "そっと！"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "箱の下の矢印で、見つからずに渡り切ろう：上で 1 列前へ、左右で横へよけ、下で 1 歩下がる。待ちすぎないで：危険が迫ってくる。"
@@ -4057,12 +4064,18 @@ msgstr "%sを手に入れた。"
 msgid "Got it"
 msgstr "取った"
 
+msgid "Got it!"
+msgstr "つかんだ！"
+
 msgid "Got it! Save it, or share it."
 msgstr "撮れた！保存するか、シェアしよう。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "か’かっ’た’ぁ’！！"
+
+msgid "Grab it!"
+msgstr "つかめ！"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -4979,6 +4992,9 @@ msgstr "ふ’く’ろ’に’は’い’れ’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "鉄の指輪"
+
+msgid "It bolted!"
+msgstr "逃げられた！"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "売ることはできない。シノイは海に返す。"
@@ -8988,6 +9004,13 @@ msgstr "まっすぐ！"
 msgid "Streak %d (best %d)"
 msgstr "連続 %d（最高 %d）"
 
+msgid "Stroke it slowly"
+msgstr "ゆっくりなでて"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "魚の体に沿ってゆっくりなで、落ち着いたら上にはじいてつかもう。速すぎると逃げる。"
+
 msgid "Stuck!"
 msgstr "行き止まり！"
 
@@ -10180,6 +10203,9 @@ msgstr "短すぎ"
 
 msgid "Too slow"
 msgstr "遅すぎた"
+
+msgid "Too slow!"
+msgstr "遅すぎ！"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "遅すぎ！上の箱を押さえて加速。"

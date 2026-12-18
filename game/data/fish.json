@@ -125,7 +125,8 @@
 			"lore": "Thick around the Deltacross ferry, where a crossing costs 2 pearls and drinks float by in cocona shells.",
 			"description": "A lazy pond fish. It drifts about and gives up quickly.",
 			"sections": [
-				{"mode": "slide_guide", "difficulty": [0.1, 0.3]}
+				{"mode": "slide_guide", "difficulty": [0.1, 0.3]},
+				{"mode": "hand_tickle", "difficulty": [0.1, 0.25]}
 			]
 		},
 		{
@@ -329,7 +330,8 @@
 			"description": "A greedy dock mullet. Keep up with it, then shake loose whatever it swallowed.",
 			"sections": [
 				{"mode": "slide_guide", "difficulty": [0.15, 0.3]},
-				{"mode": "shake_rub", "difficulty": [0.15, 0.3]}
+				{"mode": "shake_rub", "difficulty": [0.15, 0.3]},
+				{"mode": "hand_tickle", "difficulty": [0.15, 0.3]}
 			]
 		},
 		{
@@ -770,7 +772,8 @@
 			"description": "A pond fish gone wrong. It still drifts, but it bites back now.",
 			"sections": [
 				{"mode": "slide_guide", "difficulty": [0.35, 0.6]},
-				{"mode": "reel_spin", "difficulty": [0.3, 0.5]}
+				{"mode": "reel_spin", "difficulty": [0.3, 0.5]},
+				{"mode": "hand_tickle", "difficulty": [0.35, 0.5]}
 			]
 		},
 		{
@@ -946,7 +949,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "slide_guide", "difficulty": [0.4, 0.55]},
-				{"mode": "shake_rub", "difficulty": [0.4, 0.55]}
+				{"mode": "shake_rub", "difficulty": [0.4, 0.55]},
+				{"mode": "hand_tickle", "difficulty": [0.4, 0.55]}
 			]
 		},
 		{

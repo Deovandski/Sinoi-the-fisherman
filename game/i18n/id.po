@@ -3321,6 +3321,10 @@ msgstr "Ikan menggigit seperti biasa."
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "Ikan berbalut tepung Domar lalu digoreng, dimakan dengan Cadioca dan Bubur Basi."
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "Fish Catch Fish"
+
 msgid "Fish games"
 msgstr "Permainan ikan"
 
@@ -3831,6 +3835,9 @@ msgstr "Boneka kain Ganyrami"
 msgid "Generous timing"
 msgstr "Waktu longgar"
 
+msgid "Gently!"
+msgstr "Pelan-pelan!"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "Seberangi tanpa tertangkap, dengan panah di bawah kotak: atas maju satu baris, kiri atau kanan menghindar ke samping, bawah mundur. Jangan menunggu terlalu lama: bahaya makin dekat."
@@ -4057,12 +4064,18 @@ msgstr "Mendapat %s."
 msgid "Got it"
 msgstr "Dapat"
 
+msgid "Got it!"
+msgstr "Dapat!"
+
 msgid "Got it! Save it, or share it."
 msgstr "Dapat! Simpan atau bagikan."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "KE’NA’!"
+
+msgid "Grab it!"
+msgstr "Tangkap!"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -4979,6 +4992,9 @@ msgstr "Ma’suk’ran’sel’sa’na’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "Cincin besi"
+
+msgid "It bolted!"
+msgstr "Ia kabur!"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "Tidak bisa dijual. Sinoi mengembalikannya ke laut."
@@ -8988,6 +9004,13 @@ msgstr "Lurus!"
 msgid "Streak %d (best %d)"
 msgstr "Beruntun %d (terbaik %d)"
 
+msgid "Stroke it slowly"
+msgstr "Usap pelan-pelan"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "Usap ikan pelan-pelan di sepanjang tubuhnya sampai tenang, lalu sentil ke atas untuk menangkapnya. Terlalu cepat, ia kabur."
+
 msgid "Stuck!"
 msgstr "Terjebak!"
 
@@ -10180,6 +10203,9 @@ msgstr "Terlalu pendek"
 
 msgid "Too slow"
 msgstr "Terlalu lambat"
+
+msgid "Too slow!"
+msgstr "Terlalu lambat!"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Terlalu lambat! Tahan kotak atas untuk menambah kecepatan."

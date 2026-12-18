@@ -3321,6 +3321,10 @@ msgstr "ปลากินเหยื่อตามปกติ"
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "ปลาชุบแป้งโดมาร์ทอด กินกับคาดิโอกาและบาซีบด"
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "ฟิชแคตช์ฟิช"
+
 msgid "Fish games"
 msgstr "เกมตกปลา"
 
@@ -3831,6 +3835,9 @@ msgstr "ตุ๊กตาผ้าแกนีรามี"
 msgid "Generous timing"
 msgstr "จังหวะผ่อนปรน"
 
+msgid "Gently!"
+msgstr "เบาๆ!"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "ข้ามไปโดยไม่ถูกจับ ด้วยลูกศรใต้กล่อง: ขึ้นเพื่อก้าวไปข้างหน้าหนึ่งแถว ซ้ายหรือขวาเพื่อหลบ ลงเพื่อถอยหลัง อย่ารอนานเกินไป: อันตรายใกล้เข้ามา"
@@ -4057,12 +4064,18 @@ msgstr "ได้%s"
 msgid "Got it"
 msgstr "ได้แล้ว"
 
+msgid "Got it!"
+msgstr "จับได้แล้ว!"
+
 msgid "Got it! Save it, or share it."
 msgstr "ได้แล้ว! บันทึกหรือแชร์เลย"
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "ได้’แล้ว’!"
+
+msgid "Grab it!"
+msgstr "คว้าเลย!"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -4979,6 +4992,9 @@ msgstr "ลง’ถุง’ไป’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "แหวนเหล็ก"
+
+msgid "It bolted!"
+msgstr "มันพุ่งหนีไป!"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "ขายไม่ได้ ซีนอยปล่อยมันคืนสู่ทะเล"
@@ -8988,6 +9004,13 @@ msgstr "ตรงแล้ว!"
 msgid "Streak %d (best %d)"
 msgstr "ต่อเนื่อง %d (ดีที่สุด %d)"
 
+msgid "Stroke it slowly"
+msgstr "ลูบช้าๆ"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "ลูบตัวปลาช้าๆ ไปตามลำตัวจนมันสงบ แล้วปัดขึ้นเพื่อคว้ามัน ถ้าเร็วเกินไป มันจะพุ่งหนี"
+
 msgid "Stuck!"
 msgstr "ติดแล้ว!"
 
@@ -10180,6 +10203,9 @@ msgstr "สั้นไป"
 
 msgid "Too slow"
 msgstr "ช้าเกินไป"
+
+msgid "Too slow!"
+msgstr "ช้าเกินไป!"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "ช้าเกินไป! กดค้างช่องบนเพื่อเร่งความเร็ว"

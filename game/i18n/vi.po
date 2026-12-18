@@ -3321,6 +3321,10 @@ msgstr "Cá cắn câu như thường."
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "Cá tẩm bột Domar rồi chiên, ăn cùng Cadioca và bột Basi nghiền."
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "Fish Catch Fish"
+
 msgid "Fish games"
 msgstr "Trò câu cá"
 
@@ -3831,6 +3835,9 @@ msgstr "Búp bê vải Ganyrami"
 msgid "Generous timing"
 msgstr "Căn giờ rộng rãi"
 
+msgid "Gently!"
+msgstr "Nhẹ thôi!"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "Băng qua mà không bị bắt, bằng các mũi tên dưới khung: lên để tiến một hàng, trái hoặc phải để né sang bên, xuống để lùi lại. Đừng chờ quá lâu: nguy hiểm đang đến gần."
@@ -4057,12 +4064,18 @@ msgstr "Nhận được một %s."
 msgid "Got it"
 msgstr "Được rồi"
 
+msgid "Got it!"
+msgstr "Bắt được rồi!"
+
 msgid "Got it! Save it, or share it."
 msgstr "Xong! Lưu lại hoặc chia sẻ nhé."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "BẮT’ĐƯỢ’RỒI’!"
+
+msgid "Grab it!"
+msgstr "Chộp lấy!"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -4979,6 +4992,9 @@ msgstr "Vào’túi’đi’mày’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "Nhẫn sắt"
+
+msgid "It bolted!"
+msgstr "Nó lao đi rồi!"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "Không thể bán. Sinoi thả nó về với biển."
@@ -8988,6 +9004,13 @@ msgstr "Thẳng rồi!"
 msgid "Streak %d (best %d)"
 msgstr "Chuỗi %d (cao nhất %d)"
 
+msgid "Stroke it slowly"
+msgstr "Vuốt thật chậm"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "Vuốt chậm dọc thân cá cho đến khi nó yên, rồi hất lên để chộp lấy. Nhanh quá thì nó lao đi."
+
 msgid "Stuck!"
 msgstr "Kẹt rồi!"
 
@@ -10180,6 +10203,9 @@ msgstr "Quá ngắn"
 
 msgid "Too slow"
 msgstr "Chậm quá"
+
+msgid "Too slow!"
+msgstr "Chậm quá!"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Chậm quá! Giữ ô trên để tăng tốc."
