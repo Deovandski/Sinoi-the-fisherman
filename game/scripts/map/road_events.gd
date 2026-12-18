@@ -9,7 +9,8 @@ extends RefCounted
 ## is a day and a night (issue #260): Sinoi sleeps at every circle (a
 ## campfire, a road inn or rough: RoadNights). The season sets the odds: a
 ## little more trouble in summer, less in winter, and one kind of event more
-## likely in each season (fauna in spring, bandits in summer...).
+## likely in each season (fauna in spring, bandits and plants in summer...;
+## plants rarer in winter, issue #901).
 ##
 ##   var plan := RoadEvents.plan(day, Travel.find("Sanbi", "Forway"))   # [{"i", "kind", "id"}]
 ##   var lines := RoadEvents.apply(save, choice.do, rng)                  # what it cost or gave

@@ -7,7 +7,7 @@
 		"Each circle rolls once, from the day, the road and the circle (scripts/map/road_events.gd), like the weather, so reloading changes nothing and Danger sense can see it coming.",
 		"'chances': per circle, an encounter or else an omen (10% an encounter: Deovandski, 2026-12-04, issue #260, 'with ebbs and flows depending on the season.",
 		"More fauna issues on spring, more bandits on summer').",
-		"'seasons': in each season the encounter chance is multiplied by 'rate', and events of a 'kind' (fauna, bandits, people, weather) are 'kinds' times as likely to be the one met.",
+		"'seasons': in each season the encounter chance is multiplied by 'rate', and events of a 'kind' (fauna, bandits, people, weather, flora) are 'kinds' times as likely to be the one met. Flora (plants: Wild Steen, Falling Greenbread; Deovandski, issue #901) is twice as likely in summer and half as likely in winter.",
 		"A circle is a day and a night (Deovandski: '1 circle = 1 night'): after every circle Sinoi sleeps on the road (campfires and road inns: inns.json 'road').",
 		"'good': an event that's no trouble (the music doesn't stop for it, #255).",
 		"A choice with 'play' is a land game (land_games.json, issue #257): won or lost, as its rules say.",
@@ -22,7 +22,7 @@
 		"'weight' (optional, 1 by default) makes an event rarer or likelier among its region's.",
 		"'egua' ('child'): a tamed Egua left tied behind the cart, his if he has none (with one already, the effect's other parts only).",
 		"The bandit camp left behind came from a friend of Deovandski's and Deovandski (issue #279), and asked for in the West March campaign too.",
-		"'steen' (issue #760), an effect: that many Steen bundles for his habit (he chews one at once if he was going without). Won Forage the Wilds by the road (wild_steen) gives them: Steen grows only in the wild, below about a kilometre up (Flora.md).",
+		"'steen' (issue #760), an effect: that many Steen bundles for his habit (he chews one at once if he was going without). Won Forage the Wilds by the road (wild_steen) gives them: Steen grows only in the wild, below about a kilometre up (Flora.md). Steen is never sold: not a thing Sinoi would ever do (Deovandski, issue #901).",
 		"'legend' (issue #828, the road half of #728): word on the road that a legendary fish was seen at a fishing place near the road. It pops up and becomes a quest; for 'legend_rumour.days' days that fish's legends bite 'boost' times as often there."
 	],
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
@@ -38,9 +38,9 @@
 	"school": {"water": "ocean", "bigger": 1.0, "streak": 5},
 	"seasons": {
 		"spring": {"rate": 1.0, "kinds": {"fauna": 2}},
-		"summer": {"rate": 1.2, "kinds": {"bandits": 2}},
+		"summer": {"rate": 1.2, "kinds": {"bandits": 2, "flora": 2}},
 		"fall": {"rate": 1.0, "kinds": {"people": 2}},
-		"winter": {"rate": 0.8, "kinds": {"weather": 2}}
+		"winter": {"rate": 0.8, "kinds": {"weather": 2, "flora": 0.5}}
 	},
 	"events": [
 		{
@@ -137,7 +137,7 @@
 			]
 		},
 		{
-			"id": "wild_steen", "kind": "fauna", "good": true, "regions": ["Forway Plains & Roads", "Buhraies Plains", "Freeish Forests", "Sanbi Coast & Swamps"], "weight": 0.8, "source": "Flora.md, Steen (issue #760)",
+			"id": "wild_steen", "kind": "flora", "good": true, "regions": ["Forway Plains & Roads", "Buhraies Plains", "Freeish Forests", "Sanbi Coast & Swamps"], "weight": 0.8, "source": "Flora.md, Steen (issue #760)",
 			"title": "Wild Steen", "text": "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it.",
 			"choices": [
 				{"text": "Forage for Steen", "play": "forage_the_wilds", "win": {"steen": 2, "xp": 1}, "lose": {"energy": -1}},
@@ -145,7 +145,7 @@
 			]
 		},
 		{
-			"id": "falling_greenbread", "kind": "weather", "regions": ["Freeish Forests"], "source": "Freeish Forests 4",
+			"id": "falling_greenbread", "kind": "flora", "regions": ["Freeish Forests"], "source": "Freeish Forests 4",
 			"title": "Falling Greenbread", "text": "A huge Greenbread fruit drops from high up. Look out!",
 			"choices": [
 				{"text": "Catch the beans!", "play": "catch_the_greenbread", "win": {"loot": [{"item": "junk_greenbread_core", "count": [1, 1], "chance": 0.6}, {"item": "junk_greenbread_beans", "count": [2, 4], "chance": 1.0}]}, "lose": {"energy": -2}}

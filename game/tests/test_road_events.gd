@@ -164,10 +164,11 @@ func _test_danger_sense() -> void:
 
 
 ## Each season makes one kind of trouble likelier (issue #260): bandits in
-## summer, fauna in spring, people in fall, weather in winter.
+## summer, fauna in spring, people in fall, weather in winter; plants (flora,
+## issue #901) are likelier in summer and rarer in winter.
 func _test_seasons() -> void:
 	for e in RoadEvents.config().get("events", []):
-		_check(str(e.get("kind", "")) in ["fauna", "bandits", "people", "weather"], "%s has a kind" % e.id)
+		_check(str(e.get("kind", "")) in ["fauna", "bandits", "people", "weather", "flora"], "%s has a kind" % e.id)
 	var days := {}
 	for day in range(1, 400):
 		var season := Seasons.of(day)
@@ -192,6 +193,9 @@ func _test_seasons() -> void:
 						bandits += 1
 		share[season] = float(bandits) / maxi(all, 1)
 	_check(share.summer > share.winter, "bandits are likelier in summer (%.2f) than in winter (%.2f)" % [share.summer, share.winter])
+	_check(str(RoadEvents.event("wild_steen").kind) == "flora" and str(RoadEvents.event("falling_greenbread").kind) == "flora", "Wild Steen and Falling Greenbread are plants")
+	var steen := RoadEvents.event("wild_steen")
+	_check(RoadEvents.weight(steen, "summer") > RoadEvents.weight(steen, "spring") and RoadEvents.weight(steen, "winter") < RoadEvents.weight(steen, "fall"), "plants are likelier in summer and rarer in winter")
 	_check(not RoadEvents.event("merchants_camp").is_empty() and RoadEvents.is_good(RoadEvents.event("merchants_camp")) and not RoadEvents.is_good(RoadEvents.event("blue_wozens")), "the merchants' campfire is a good event; the Blue Wozens aren't")
 
 
