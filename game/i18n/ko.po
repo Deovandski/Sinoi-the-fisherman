@@ -2672,6 +2672,10 @@ msgid "+%d%% here for its looks"
 msgstr "여기선 겉모습 때문에 +%d%%"
 
 #, c-format
+msgid "+%d%% in the desert"
+msgstr "사막에서 +%d%%"
+
+#, c-format
 msgid "%d%% left."
 msgstr "%d%% 남음."
 
@@ -3482,6 +3486,9 @@ msgstr "첫 주"
 
 msgid "Fish"
 msgstr "물고기"
+
+msgid "Fish are rare here"
+msgstr "여기선 물고기가 귀해요"
 
 #. data/fight_modes.json: fish_balls.name
 #. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
@@ -5155,6 +5162,10 @@ msgstr "(배낭에 있음)"
 
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "책 속의 시노이는 빚더미에 앉아 있었어요. 상황이 너무 나빠져서 사채업자들이 그의 친딸 이타네마를 데려갔고, 포웨이조차 그를 돕지 않았죠. 그는 운이 좋았어요. 네페르테리 여왕이 그를 도왔거든요."
+
+#, c-format
+msgid "In the desert, fish are rare: its market pays %d%% more for every fish."
+msgstr "사막에선 물고기가 귀해요: 이곳 시장은 모든 물고기에 %d%% 더 쳐줘요."
 
 msgid "In the net!"
 msgstr "그물에 들어왔다!"

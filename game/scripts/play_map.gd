@@ -975,6 +975,11 @@ func _build_place_row() -> void:
 		var mark := "up" if Market.likes_shiny(_selected) else ("down" if cruro else "")
 		row.chip(FishCatalog.art("sabala" + FishCatalog.SHINY_SUFFIX, 12), {"mark": mark, "tone": "orange" if cruro else "gold"},
 			{"title": tr("Shiny fish"), "text": " ".join(lines)})
+	# A desert town pays more for every fish (issue #963).
+	if Market.desert_factor(_selected) > 1.0:
+		var extra := roundi((Market.desert_factor(_selected) - 1.0) * 100.0)
+		row.chip(FishCatalog.art("sanbi", 12), {"mark": "up", "tone": "gold"},
+			{"title": tr("Fish are rare here"), "text": tr("In the desert, fish are rare: its market pays %d%% more for every fish.") % extra})
 	# The White Roundie festival (issue #164).
 	if _selected == Roundies.festival_place():
 		var today := int(SaveManager.data.play.get("day", 1))

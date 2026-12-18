@@ -2707,6 +2707,10 @@ msgid "+%d%% here for its looks"
 msgstr "यहाँ रूप के लिए +%d%%"
 
 #, c-format
+msgid "+%d%% in the desert"
+msgstr "रेगिस्तान में +%d%%"
+
+#, c-format
 msgid "%d%% left."
 msgstr "%d%% बाकी।"
 
@@ -3520,6 +3524,9 @@ msgstr "पहला हफ़्ता"
 
 msgid "Fish"
 msgstr "मछलियाँ"
+
+msgid "Fish are rare here"
+msgstr "यहाँ मछली दुर्लभ है"
 
 #. data/fight_modes.json: fish_balls.name
 #. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
@@ -5200,6 +5207,10 @@ msgstr "(बस्ते में)"
 
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "किताबों में, सिनोई क़र्ज़ में डूबा हुआ था। हालात इतने बिगड़ गए कि सूदख़ोर उसकी अपनी बेटी इटानेमा को ले गए, और फ़ॉरवे ने भी उसकी मदद करना बंद कर दिया। उसकी क़िस्मत अच्छी थी: रानी नेफ़रटेरी ने उसकी मदद की।"
+
+#, c-format
+msgid "In the desert, fish are rare: its market pays %d%% more for every fish."
+msgstr "रेगिस्तान में मछली दुर्लभ है: यहाँ का बाज़ार हर मछली के लिए %d%% ज़्यादा देता है।"
 
 msgid "In the net!"
 msgstr "जाल में!"
