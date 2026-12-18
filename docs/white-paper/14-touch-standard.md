@@ -95,6 +95,18 @@ The first three are Deovandski's rules. The other three came out of reading ever
 - **Harpoon Swing's autoplay** threw the moment the aim came within reach, so it hit the fish's edge: the full-skill CPU won Set the Pearl (a crafting game on it) 5 times in 8, fewer than at skill 5. It now throws as the aim passes closest to the middle, and wins every time.
 - **What the CPU can't tell us.** Its lag is the same on every press, so in a game whose beat or swing can be seen coming (Tap Tempo, Knot Tying, Shadow Taps, Beat Notes, Harpoon Swing) skill 5 misses windows a person would hit by playing ahead. Its spinning and steering are exact, so speed games (Reel Spin, Line Guard) read easier than they are. These are notes for playtesting, not retuning.
 
+**Playing ahead** ([#942](https://github.com/Deovandski/Sinoi-the-fisherman/issues/942), 2026-12-18), from the health pass's notes. Only the CPU changed: nobody plays any game differently. The rules are in `data/cpu_play.json`.
+- **Moves it can see coming** (a beat, a closing ring, a swing, a rhythm: Tap Tempo, Beat Notes, Knot Tying, Shadow Taps, Harpoon Swing, Scale Colours, Leap Hold, Cast Length, Wave Ride and their land copies, 15 games): a person plays ahead there, so the CPU's lag is now uneven and shorter, 0.3 to 0.8 of its reaction time, random each press. Reacting to a surprise keeps the full reaction time.
+- **Cranking** (Reel Spin): its crank runs up to 45% too fast or too slow at skill 0, drifting, instead of always at the band's middle.
+- **Reaching** (Line Guard, Deep Drop, Lean and Drag): its finger slides where it's needed no faster than 400 pixels a second (the box is 120 across), 60% slower at skill 0, instead of jumping there.
+- **What changed in the table** (4 fights a square, against the health pass's):
+  - Many timing games now show a slope from clumsy to good, instead of only skill 10 winning (skill 0 / 5 / 10 at difficulty 0): Knot Tying 0/0/4 → 0/4/4, Leap Hold 0/2/4 → 0/4/4, the Safe Fishing Prayer 0/3/4 → 0/4/4 (and 0/0/4 → 0/4/4 at difficulty 5), Into the School 0/0/4 → 3/4/4.
+  - Shadow Taps, and the craft games on Tap Tempo (Braid the Rope, Bind the Brush, Roast the Beans), still go only to skill 10: their windows are tighter than even a player who plays ahead. Those are the ones to try by hand.
+  - Reel Spin's hardest fish now beat a clumsy player (skill 0 at difficulty 10: 4 → 0).
+  - Line Guard and Deep Drop stay easy even at a hand's speed: those two really are easy, not just for the CPU.
+  - Over every game, skill 0 / 5 / 10 catch 312 / 557 / 809 of 852 fights (316 / 483 / 805 before).
+- Ride the Swell's check (#403) said skill 3 mostly loses. With the CPU playing ahead on the swell, skill 3 wins 9 rides in 10 and only skill 0 mostly loses, so the check now uses skill 0.
+
 ## Zone lights (#411)
 
 Deovandski, 2026-12-07, looking at Tap Tempo's corner arrows on the drum: "instead of using the arrow markers, let's have a highlight of the actual section. Like a light turned on behind it. This is a deviation, but it will become a new way to "guide" the player in some games where they touch in areas."

@@ -48,6 +48,14 @@ var last_at := Vector2(-1.0, -1.0)
 var _down := {}        # the autoplay's finger index -> pad position, held now (all of them)
 var _role := {}        # the autoplay's finger index -> "second" or "first"
 
+## How it plays the games a person plays ahead in, or at a speed (issue
+## #942, data/cpu_play.json).
+static var _play_data := {}
+var _foresees := false
+var _speeds := false
+var _reaches := false
+var _reach_at := {}   # finger index -> where its finger is (reach games)
+
 var _rng := RandomNumberGenerator.new()
 var _clock := 0.0
 var _queue: Array = []        # [when to do it, the autoplay's input]
@@ -61,6 +69,54 @@ func _init(p_mode: FightMode, p_skill := 10.0, seed := 0) -> void:
 	skill = clampf(p_skill, 0.0, 10.0)
 	_rng.seed = seed
 	_phase = Vector2(_rng.randf_range(0.0, TAU), _rng.randf_range(0.0, TAU))
+	if mode != null:
+		_foresees = (play_data().get("foresee", []) as Array).has(mode.id)
+		_speeds = (play_data().get("speed", []) as Array).has(mode.id)
+		_reaches = (play_data().get("reach", []) as Array).has(mode.id)
+
+
+static func play_data() -> Dictionary:
+	if _play_data.is_empty():
+		var f := FileAccess.open("res://data/cpu_play.json", FileAccess.READ)
+		if f != null:
+			var parsed = JSON.parse_string(f.get_as_text())
+			if parsed is Dictionary:
+				_play_data = parsed
+	return _play_data
+
+
+## The lag of this move: the full reaction time, or in a game whose moves
+## can be seen coming (issue #942) a shorter, uneven one, as a person who
+## plays ahead is never quite on time.
+func _lag() -> float:
+	var r := reaction()
+	if not _foresees or r <= 0.0:
+		return r
+	var lag: Array = play_data().get("lag", [0.3, 0.8])
+	return r * _rng.randf_range(float(lag[0]), float(lag[1]))
+
+
+## In a reach game (issue #942): a finger slides to where the autoplay wants
+## it no faster than a hand can, slower the clumsier.
+func _reach(index: int, at: Vector2, delta: float) -> Vector2:
+	if not _reaches or not _reach_at.has(index):
+		_reach_at[index] = at
+		return at
+	var best := float(play_data().get("reach_speed", 400.0))
+	var most := best * (1.0 - float(play_data().get("reach_slow", 0.6)) * clumsiness()) * delta
+	var now: Vector2 = (_reach_at[index] as Vector2).move_toward(at, most)
+	_reach_at[index] = now
+	return now
+
+
+## In a speed game (issue #942): the autoplay's clock runs a little fast or
+## slow, drifting, so the finger cranks, follows or steers at a speed a
+## little off (its path stays the autoplay's).
+func _speed(delta: float) -> float:
+	if not _speeds or clumsiness() <= 0.0:
+		return delta
+	var drift := sin(_clock * 0.8 + _phase.x) * float(play_data().get("speed_error", 0.45)) * clumsiness()
+	return delta * (1.0 + drift)
 
 
 ## How far below the best it plays, 0 (skill 10) to 1 (skill 0).
@@ -82,7 +138,7 @@ func play(delta: float) -> float:
 	if mode == null or not mode.has_autoplay():
 		_clock += delta
 		return 0.0
-	return play_input(delta, mode.autoplay(delta))
+	return play_input(delta, mode.autoplay(_speed(delta)))
 
 
 ## The same, with the autoplay's input for this frame already asked for (two
@@ -91,7 +147,7 @@ func play(delta: float) -> float:
 func play_input(delta: float, input: Dictionary) -> float:
 	_clock += delta
 	var change := 0.0
-	_queue.append([_clock + reaction(), _without_repeats(_assign(input))])
+	_queue.append([_clock + _lag(), _without_repeats(_assign(input))])
 	# A slip: let go of everything for a moment.
 	if _slip_left > 0.0:
 		_slip_left -= delta
@@ -123,8 +179,11 @@ func play_input(delta: float, input: Dictionary) -> float:
 		var roles: Dictionary = latest.get("roles", {})
 		for index in latest.fingers:
 			if _mine(str(roles.get(index, ""))):
-				held[int(index) + index_offset] = _off(latest.fingers[index], int(index) + index_offset)
+				held[int(index) + index_offset] = _off(_reach(int(index) + index_offset, latest.fingers[index], delta), int(index) + index_offset)
 				last_at = held[int(index) + index_offset]
+		for index in _reach_at.keys():
+			if not held.has(index):
+				_reach_at.erase(index)
 		fingers = held
 	return change
 

@@ -1,0 +1,17 @@
+{
+	"_about": [
+		"How the CPU player (scripts/fight/cpu_player.gd) plays the games whose moves a person can see coming, or that ask for a speed (issue #942, after the health pass #935). Only the CPU changes: nobody plays any game differently.",
+		"'foresee': games where a press can be seen coming (a beat, a closing ring, a swing, a rhythm). A person plays ahead there, so the CPU's fixed lag (its reaction time) becomes a smaller, uneven one: a press lands between 'lag' (the two shares) of its reaction time late, random each time.",
+		"Reacting to a surprise (a fish's sudden run, a dodge, a decoy) keeps the full reaction time: those games aren't listed.",
+		"'speed': games where the crank's speed matters (Reel Spin). The CPU cranks the right way at a speed off by up to 'speed_error' times its clumsiness, drifting slowly faster and slower, instead of always the right speed.",
+		"'reach': games where the finger has to get somewhere in time (catching, steering). The CPU's finger slides there at most 'reach_speed' pixels a second (the box is 120 across), 'reach_slow' times slower at its clumsiest, instead of jumping there.",
+		"Numbers are Claude's first guess, checked against the stress table (tests/test_stress.gd) and #935's."
+	],
+	"lag": [0.3, 0.8],
+	"speed_error": 0.45,
+	"reach_speed": 400,
+	"reach_slow": 0.6,
+	"foresee": ["beat_notes", "cast_length", "grill_spit", "harpoon_swing", "knot_tying", "leap_hold", "net_haul", "scale_colours", "shadow_taps", "spinning_snag", "swell_ride", "tap_tempo", "trail_climb", "wave_ride", "wood_hammer"],
+	"speed": ["reel_spin"],
+	"reach": ["deep_drop", "lean_drag", "line_guard"]
+}

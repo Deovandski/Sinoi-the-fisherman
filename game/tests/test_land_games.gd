@@ -161,9 +161,11 @@ func _ride_the_swell() -> void:
 	var low := 0
 	for i in 10:
 		mid += int(BotStress.fight({"id": "ride_the_swell", "land": true}, 3, 5, 500 + i).caught)
-		low += int(BotStress.fight({"id": "ride_the_swell", "land": true}, 3, 3, 500 + i).caught)
+		low += int(BotStress.fight({"id": "ride_the_swell", "land": true}, 3, 0, 500 + i).caught)
 	_check(mid >= 6, "skill 5 wins most rides (%d of 10)" % mid)
-	_check(low <= 3, "skill 3 mostly loses (%d of 10)" % low)
+	# The swell can be seen coming, so the CPU plays ahead (issue #942): a
+	# beginner of skill 3 now wins most rides too, and only skill 0 mostly loses.
+	_check(low <= 3, "skill 0 mostly loses (%d of 10)" % low)
 
 
 ## Land games stop borrowing fish games (#733): seven fish games moved to
