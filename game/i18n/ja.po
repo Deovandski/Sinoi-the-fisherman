@@ -1356,6 +1356,10 @@ msgstr "バッテリー"
 msgid "Battery saver"
 msgstr "バッテリー節約"
 
+#, c-format
+msgid "Beat %d of %d"
+msgstr "%d / %d 拍"
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "ビートノーツ"
@@ -4001,6 +4005,9 @@ msgstr "箱の下の矢印で、見つからずに渡り切ろう：上で 1 列
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "ホワイトラウンディーから小物を全種類もらう。"
 
+msgid "Get ready..."
+msgstr "準備して..."
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "箱の下の矢印で魚に流れを渡らせよう：上で 1 列前へ、左右で横へよけ、下で 1 列戻る。待ちすぎないで：流れが引っぱる。"
@@ -5062,6 +5069,9 @@ msgstr "ぬるま湖のフィヒが人を食うなら、ハッシュのほうは
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
 msgstr "夕暮れのスイートレイクで女の歌声が聞こえたら、それは女じゃない。歩き続けろ。"
+
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
+msgstr "タップが遅れて届くなら（テレビ、Bluetoothイヤホン、遅い画面）、リズムとタップのゲームはその分だけ早く判定します。"
 
 msgid "Illustrator WIP"
 msgstr "イラストレーター制作中"
@@ -6578,6 +6588,9 @@ msgstr "掛け金に財布が足りない。"
 msgid "Not enough money for it yet"
 msgstr "まだお金が足りない"
 
+msgid "Not enough taps on the beat. Try again."
+msgstr "拍に合ったタップが足りません。もう一度。"
+
 msgid "Not his night. Maybe tomorrow."
 msgstr "今夜はついてない。また明日。"
 
@@ -7684,6 +7697,9 @@ msgstr "問題を報告"
 msgid "Request %d"
 msgstr "依頼%d"
 
+msgid "Reset"
+msgstr "リセット"
+
 msgid "Reset to default"
 msgstr "初期設定に戻す"
 
@@ -8002,6 +8018,10 @@ msgstr "%s は次に寝るまで続く。"
 #, c-format
 msgid "%s market"
 msgstr "%s の市場"
+
+#, c-format
+msgid "%s ms"
+msgstr "%s ms"
 
 #, c-format
 msgid "%s on its way here: ready %s"
@@ -9647,6 +9667,9 @@ msgstr "まず話しかける"
 msgid "Tangle!"
 msgstr "絡まった！"
 
+msgid "Tap"
+msgstr "タップ"
+
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
 
@@ -9680,6 +9703,9 @@ msgstr "タップしておなかをなでる。"
 msgid "Tap Tempo"
 msgstr "タップテンポ"
 
+msgid "Tap test"
+msgstr "タップテスト"
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "カニが穴から顔を出したらタップしよう。魚をかじられる前に。"
@@ -9691,6 +9717,9 @@ msgstr "流れてくる魚の影をタップしよう、どんな色でも。波
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
 msgstr "流れてくる刻み目をタップ。ひびには触れず、刻み目を見逃さないこと。"
+
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
+msgstr "聞こえて見える拍ごとにパッドをタップしてください。この端末でタップがどれだけ遅れて届くかを覚えます。"
 
 msgid "Tap to close"
 msgstr "タップで閉じる"
@@ -9727,6 +9756,9 @@ msgstr "タップで起きる"
 
 msgid "Tap with the beat"
 msgstr "ビートに合わせてタップ"
+
+msgid "Tap!"
+msgstr "タップ！"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -10505,6 +10537,12 @@ msgstr "時計"
 msgid "Time to fish."
 msgstr "釣りの時間だ。"
 
+msgid "Timing offset"
+msgstr "タイミング補正"
+
+msgid "Timing test"
+msgstr "タイミングテスト"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "眠い"
@@ -10848,6 +10886,9 @@ msgstr "トルタワ"
 msgid "Trutawa Roe"
 msgstr "トルタワの卵"
 
+msgid "Try again"
+msgstr "もう一度"
+
 msgid "Turn"
 msgstr "回す"
 
@@ -10949,6 +10990,9 @@ msgid "Up’n’off’"
 msgstr "よ’っ’こ’ら’せ’"
 
 msgid "Use"
+msgstr "使う"
+
+msgid "Use it"
 msgstr "使う"
 
 msgid "Used by himself"
@@ -11629,6 +11673,17 @@ msgstr "君のショット！"
 
 msgid "Your swing!"
 msgstr "君の番！"
+
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr "タップが %d ms 早いです。"
+
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr "タップが %d ms 遅れています。"
+
+msgid "Your taps land right on the beat."
+msgstr "タップは拍にぴったりです。"
 
 #, c-format
 msgid "Your turn: %d of %d"

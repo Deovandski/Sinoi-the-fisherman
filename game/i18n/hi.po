@@ -1361,6 +1361,10 @@ msgstr "बैटरी"
 msgid "Battery saver"
 msgstr "बैटरी सेवर"
 
+#, c-format
+msgid "Beat %d of %d"
+msgstr "ताल %d / %d"
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "ताल के सुर"
@@ -4038,6 +4042,9 @@ msgstr "बॉक्स के नीचे के तीरों से, प�
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "व्हाइट राउंडियों से हर तरह की छोटी चीज़ पाएँ।"
 
+msgid "Get ready..."
+msgstr "तैयार हो जाइए..."
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "बॉक्स के नीचे के तीरों से मछली को धाराओं के पार ले जाएँ: ऊपर से एक पंक्ति आगे कूदें, बाएँ या दाएँ से बगल हटें, नीचे से पीछे कूदें। ज़्यादा देर न रुकें: धारा खींच रही है।"
@@ -5106,6 +5113,9 @@ msgstr "अगर गुनगुनी झील की फ़ीही इं�
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
 msgstr "साँझ को स्वीटलेक पर किसी औरत का गाना सुनो, तो वह औरत नहीं है। चलते रहो।"
+
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
+msgstr "अगर आपके टैप देर से पहुँचते हैं (टीवी, ब्लूटूथ हेडफ़ोन, धीमी स्क्रीन), तो लय और टैप वाले खेल उन्हें उतना ही पहले आँकते हैं।"
 
 msgid "Illustrator WIP"
 msgstr "चित्रकार का काम चल रहा"
@@ -6624,6 +6634,9 @@ msgstr "दाँव के लिए थैली में काफ़ी न
 msgid "Not enough money for it yet"
 msgstr "अभी इसके लिए पैसे कम हैं"
 
+msgid "Not enough taps on the beat. Try again."
+msgstr "ताल पर पर्याप्त टैप नहीं हुए। फिर कोशिश करें।"
+
 msgid "Not his night. Maybe tomorrow."
 msgstr "आज उसकी रात नहीं। शायद कल।"
 
@@ -7735,6 +7748,9 @@ msgstr "समस्या बताएँ"
 msgid "Request %d"
 msgstr "माँग %d"
 
+msgid "Reset"
+msgstr "रीसेट"
+
 msgid "Reset to default"
 msgstr "डिफ़ॉल्ट पर लौटाएँ"
 
@@ -8053,6 +8069,10 @@ msgstr "%s तब तक रहता है जब तक वह फिर स�
 #, c-format
 msgid "%s market"
 msgstr "%s बाज़ार"
+
+#, c-format
+msgid "%s ms"
+msgstr "%s ms"
 
 #, c-format
 msgid "%s on its way here: ready %s"
@@ -9706,6 +9726,9 @@ msgstr "पहले उनसे बात करो"
 msgid "Tangle!"
 msgstr "उलझ गई!"
 
+msgid "Tap"
+msgstr "टैप"
+
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
 
@@ -9739,6 +9762,9 @@ msgstr "उसका पेट सहलाने के लिए टैप क
 msgid "Tap Tempo"
 msgstr "टैप ताल"
 
+msgid "Tap test"
+msgstr "टैप टेस्ट"
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "केकड़ों को टैप करें जब वे अपने बिलों से निकलें, इससे पहले कि आपकी मछली काट लें।"
@@ -9750,6 +9776,9 @@ msgstr "नीचे आती मछली की परछाइयों प�
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
 msgstr "नीचे आते खाँचों पर टैप करो। दरारों पर नहीं, और कोई खाँचा छूटने मत दो।"
+
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
+msgstr "जो भी ताल आप सुनें और देखें, हर ताल पर पैड पर टैप करें। खेल सीखता है कि इस डिवाइस पर आपके टैप कितनी देर से पहुँचते हैं।"
 
 msgid "Tap to close"
 msgstr "बंद करने के लिए टैप करें"
@@ -9786,6 +9815,9 @@ msgstr "जागने के लिए टैप करें"
 
 msgid "Tap with the beat"
 msgstr "ताल के साथ टैप करें"
+
+msgid "Tap!"
+msgstr "टैप!"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -10565,6 +10597,12 @@ msgstr "समयपाल"
 msgid "Time to fish."
 msgstr "मछली पकड़ने का वक़्त।"
 
+msgid "Timing offset"
+msgstr "टाइमिंग ऑफ़सेट"
+
+msgid "Timing test"
+msgstr "टाइमिंग टेस्ट"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "थका हुआ"
@@ -10908,6 +10946,9 @@ msgstr "ट्रुटावा"
 msgid "Trutawa Roe"
 msgstr "ट्रुटावा के अंडे"
 
+msgid "Try again"
+msgstr "फिर कोशिश करें"
+
 msgid "Turn"
 msgstr "घुमाएँ"
 
@@ -11010,6 +11051,9 @@ msgstr "उठ’चल’"
 
 msgid "Use"
 msgstr "इस्तेमाल करें"
+
+msgid "Use it"
+msgstr "इसे लगाएँ"
 
 msgid "Used by himself"
 msgstr "वह अपने आप इस्तेमाल करता है"
@@ -11693,6 +11737,17 @@ msgstr "तुम्हारी बारी!"
 
 msgid "Your swing!"
 msgstr "तुम्हारी चोट!"
+
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr "आपके टैप %d ms पहले पहुँचते हैं।"
+
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr "आपके टैप %d ms देर से पहुँचते हैं।"
+
+msgid "Your taps land right on the beat."
+msgstr "आपके टैप ठीक ताल पर हैं।"
 
 #, c-format
 msgid "Your turn: %d of %d"

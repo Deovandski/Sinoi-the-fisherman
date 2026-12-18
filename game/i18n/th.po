@@ -1356,6 +1356,10 @@ msgstr "แบตเตอรี่"
 msgid "Battery saver"
 msgstr "ประหยัดแบตเตอรี่"
 
+#, c-format
+msgid "Beat %d of %d"
+msgstr "จังหวะ %d จาก %d"
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "โน้ตตามจังหวะ"
@@ -4001,6 +4005,9 @@ msgstr "ข้ามไปโดยไม่ถูกจับ ด้วยล�
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "ได้ของกระจุกกระจิกครบทุกชนิดจากไวต์ราวนดี"
 
+msgid "Get ready..."
+msgstr "เตรียมตัว..."
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "พาปลาข้ามกระแสน้ำด้วยลูกศรใต้กล่อง: ขึ้นเพื่อกระโดดไปข้างหน้าหนึ่งแถว ซ้ายหรือขวาเพื่อหลบ ลงเพื่อกระโดดถอยหลัง อย่ารอนานเกินไป: กระแสน้ำดึงอยู่"
@@ -5062,6 +5069,9 @@ msgstr "ถ้าฟีฮีในทะเลสาบน้ำอุ่นก
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
 msgstr "ถ้าได้ยินเสียงผู้หญิงร้องเพลงเหนือสวีตเลกตอนพลบค่ำ นั่นไม่ใช่ผู้หญิง เดินต่อไป"
+
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
+msgstr "ถ้าการแตะของคุณมาช้า (ทีวี หูฟังบลูทูธ จอช้า) เกมจังหวะและเกมแตะจะตัดสินให้เร็วขึ้นเท่านั้น"
 
 msgid "Illustrator WIP"
 msgstr "นักวาดกำลังทำ"
@@ -6578,6 +6588,9 @@ msgstr "เงินในถุงไม่พอวางเดิมพัน
 msgid "Not enough money for it yet"
 msgstr "เงินยังไม่พอ"
 
+msgid "Not enough taps on the beat. Try again."
+msgstr "แตะตรงจังหวะไม่พอ ลองอีกครั้ง"
+
 msgid "Not his night. Maybe tomorrow."
 msgstr "คืนนี้ไม่ใช่คืนของเขา พรุ่งนี้ค่อยว่ากัน"
 
@@ -7684,6 +7697,9 @@ msgstr "แจ้งปัญหา"
 msgid "Request %d"
 msgstr "คำขอ %d"
 
+msgid "Reset"
+msgstr "รีเซ็ต"
+
 msgid "Reset to default"
 msgstr "คืนค่าเริ่มต้น"
 
@@ -8002,6 +8018,10 @@ msgstr "%s อยู่จนกว่าเขาจะนอนอีกคร
 #, c-format
 msgid "%s market"
 msgstr "ตลาด %s"
+
+#, c-format
+msgid "%s ms"
+msgstr "%s มิลลิวินาที"
 
 #, c-format
 msgid "%s on its way here: ready %s"
@@ -9647,6 +9667,9 @@ msgstr "คุยกับพวกมันก่อน"
 msgid "Tangle!"
 msgstr "พันกัน!"
 
+msgid "Tap"
+msgstr "แตะ"
+
 msgid "Tap a place to see the way there."
 msgstr "แตะสถานที่เพื่อดูเส้นทางไปที่นั่น"
 
@@ -9680,6 +9703,9 @@ msgstr "แตะเพื่อลูบท้องมัน"
 msgid "Tap Tempo"
 msgstr "จังหวะแตะ"
 
+msgid "Tap test"
+msgstr "ทดสอบการแตะ"
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "แตะปูตอนที่มันโผล่ออกจากรู ก่อนที่มันจะงับปลาของคุณ"
@@ -9691,6 +9717,9 @@ msgstr "แตะเงาปลาตอนที่เลื่อนลงม
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
 msgstr "แตะรอยบากขณะที่มันเลื่อนลงมา อย่าแตะรอยร้าว และอย่าปล่อยให้รอยบากหลุดไป"
+
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
+msgstr "แตะแผ่นทุกจังหวะที่คุณได้ยินและเห็น เกมจะเรียนรู้ว่าการแตะของคุณมาช้าแค่ไหนบนเครื่องนี้"
 
 msgid "Tap to close"
 msgstr "แตะเพื่อปิด"
@@ -9727,6 +9756,9 @@ msgstr "แตะเพื่อตื่น"
 
 msgid "Tap with the beat"
 msgstr "แตะตามจังหวะ"
+
+msgid "Tap!"
+msgstr "แตะ!"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -10505,6 +10537,12 @@ msgstr "เครื่องบอกเวลา"
 msgid "Time to fish."
 msgstr "ได้เวลาตกปลาแล้ว"
 
+msgid "Timing offset"
+msgstr "ชดเชยจังหวะ"
+
+msgid "Timing test"
+msgstr "ทดสอบจังหวะ"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "ง่วง"
@@ -10848,6 +10886,9 @@ msgstr "ทรูตาวา"
 msgid "Trutawa Roe"
 msgstr "ไข่ปลาทรูตาวา"
 
+msgid "Try again"
+msgstr "ลองอีกครั้ง"
+
 msgid "Turn"
 msgstr "หมุน"
 
@@ -10950,6 +10991,9 @@ msgstr "ลุก’ไป’"
 
 msgid "Use"
 msgstr "ใช้"
+
+msgid "Use it"
+msgstr "ใช้ค่านี้"
 
 msgid "Used by himself"
 msgstr "เขาใช้เอง"
@@ -11629,6 +11673,17 @@ msgstr "ตาคุณดีด!"
 
 msgid "Your swing!"
 msgstr "ตาคุณตี!"
+
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr "การแตะของคุณเร็วไป %d มิลลิวินาที"
+
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr "การแตะของคุณช้าไป %d มิลลิวินาที"
+
+msgid "Your taps land right on the beat."
+msgstr "การแตะของคุณตรงจังหวะพอดี"
 
 #, c-format
 msgid "Your turn: %d of %d"

@@ -103,6 +103,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_shiny.gd
           ~/godot/godot --headless --path game -s res://tests/test_bug_report.gd
           ~/godot/godot --headless --path game -s res://tests/test_access.gd
+          ~/godot/godot --headless --path game -s res://tests/test_timing_offset.gd
           ~/godot/godot --headless --path game -s res://tests/test_junk.gd
           ~/godot/godot --headless --path game -s res://tests/test_net_and_line.gd
           ~/godot/godot --headless --path game -s res://tests/test_bait.gd

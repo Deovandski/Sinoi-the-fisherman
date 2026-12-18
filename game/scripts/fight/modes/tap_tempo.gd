@@ -198,12 +198,12 @@ func _step(_delta: float, _fingers: Dictionary) -> float:
 					sfx("tick" if n.kind != Kind.EDGE else "tock")
 			continue
 		if n.kind == Kind.ROLL:
-			if time > n.end:
+			if time - late() > n.end:
 				n.done = true
-			elif time >= n.t - good:
+			elif time - late() >= n.t - good:
 				rolling = true
 			continue
-		if time > n.t + good:
+		if time - late() > n.t + good:   # the player's Timing offset (#941)
 			n.done = true
 			if n.kind == Kind.BOTH and (n.center or n.edge):
 				# Only one part hit: half marks.
@@ -259,9 +259,10 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	_flash[part] = time
 	sfx("tick" if part == Kind.CENTER else "tock")
 	var good := num("good", 0.12)
+	var now := time - late()   # judged the player's Timing offset earlier (#941)
 	# A drumroll takes every tap.
 	for n in notes:
-		if not n.done and n.kind == Kind.ROLL and not n.get("call", false) and time >= n.t - good and time <= n.end:
+		if not n.done and n.kind == Kind.ROLL and not n.get("call", false) and now >= n.t - good and now <= n.end:
 			return num("roll_gain", 0.012)
 	# Otherwise the nearest unhit note within the window.
 	var best: Dictionary = {}
@@ -269,7 +270,7 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	for n in notes:
 		if n.done or n.kind == Kind.ROLL or n.get("call", false):
 			continue
-		var off := absf(time - n.t)
+		var off := absf(now - n.t)
 		if off <= good and off < best_off:
 			best = n
 			best_off = off

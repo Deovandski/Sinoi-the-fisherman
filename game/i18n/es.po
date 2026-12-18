@@ -1361,6 +1361,10 @@ msgstr "Batería"
 msgid "Battery saver"
 msgstr "Ahorro de batería"
 
+#, c-format
+msgid "Beat %d of %d"
+msgstr "Pulso %d de %d"
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "Notas al Ritmo"
@@ -4038,6 +4042,9 @@ msgstr "Cruza sin que te pillen, con las flechas bajo la caja: arriba avanzas un
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "Consigue todas las clases de baratijas de los White Roundies."
 
+msgid "Get ready..."
+msgstr "Prepárate..."
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "Lleva al pez a través de las corrientes con las flechas bajo la caja: arriba salta una fila adelante, a los lados se aparta, abajo salta atrás. No esperes demasiado: la corriente tira."
@@ -5106,6 +5113,9 @@ msgstr "Si los Fihi del Lago Tibio comen gente, los Hash comen barcos. Una recom
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
 msgstr "Si oyes a una mujer cantar sobre el Sweetlake al anochecer, no es una mujer. Sigue andando."
+
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
+msgstr "Si tus toques llegan tarde (una tele, auriculares Bluetooth, una pantalla lenta), los juegos de ritmo y de toques los juzgan ese tiempo antes."
 
 msgid "Illustrator WIP"
 msgstr "En curso por la ilustradora"
@@ -6624,6 +6634,9 @@ msgstr "No le alcanza la bolsa para la apuesta."
 msgid "Not enough money for it yet"
 msgstr "Aún no hay dinero suficiente"
 
+msgid "Not enough taps on the beat. Try again."
+msgstr "No hay suficientes toques al ritmo. Inténtalo de nuevo."
+
 msgid "Not his night. Maybe tomorrow."
 msgstr "No es su noche. Quizá mañana."
 
@@ -7735,6 +7748,9 @@ msgstr "Informar de un problema"
 msgid "Request %d"
 msgstr "Encargo %d"
 
+msgid "Reset"
+msgstr "Restablecer"
+
 msgid "Reset to default"
 msgstr "Restablecer"
 
@@ -8053,6 +8069,10 @@ msgstr "%s dura hasta que vuelva a dormir."
 #, c-format
 msgid "%s market"
 msgstr "Mercado de %s"
+
+#, c-format
+msgid "%s ms"
+msgstr "%s ms"
 
 #, c-format
 msgid "%s on its way here: ready %s"
@@ -9706,6 +9726,9 @@ msgstr "Hablarles primero"
 msgid "Tangle!"
 msgstr "¡Enredado!"
 
+msgid "Tap"
+msgstr "Tocar"
+
 msgid "Tap a place to see the way there."
 msgstr "Toca un lugar para ver cómo llegar."
 
@@ -9739,6 +9762,9 @@ msgstr "Tócalo para rascarle la barriga."
 msgid "Tap Tempo"
 msgstr "Ritmo de Toques"
 
+msgid "Tap test"
+msgstr "Prueba de toques"
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "Toca los cangrejos cuando salgan de sus agujeros, antes de que muerdan tu pez."
@@ -9750,6 +9776,9 @@ msgstr "Toca las sombras de peces mientras bajan, sean del color que sean. Nunca
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
 msgstr "Toca las muescas mientras bajan. Nunca las grietas, y no dejes pasar ninguna muesca."
+
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
+msgstr "Toca el pad con cada pulso que oigas y veas. El juego aprende con cuánto retraso llegan tus toques en este dispositivo."
 
 msgid "Tap to close"
 msgstr "Toca para cerrar"
@@ -9786,6 +9815,9 @@ msgstr "Toca para despertar"
 
 msgid "Tap with the beat"
 msgstr "Toca al ritmo"
+
+msgid "Tap!"
+msgstr "¡Toca!"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -10565,6 +10597,12 @@ msgstr "Reloj"
 msgid "Time to fish."
 msgstr "Hora de pescar."
 
+msgid "Timing offset"
+msgstr "Desfase de ritmo"
+
+msgid "Timing test"
+msgstr "Prueba de ritmo"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "Cansado"
@@ -10908,6 +10946,9 @@ msgstr "Trutawa"
 msgid "Trutawa Roe"
 msgstr "Huevas de Trutawa"
 
+msgid "Try again"
+msgstr "Otra vez"
+
 msgid "Turn"
 msgstr "Girar"
 
@@ -11010,6 +11051,9 @@ msgstr "Ar’ri’ba’y’en’mar’cha’"
 
 msgid "Use"
 msgstr "Usar"
+
+msgid "Use it"
+msgstr "Usarlo"
 
 msgid "Used by himself"
 msgstr "Lo usa él solo"
@@ -11693,6 +11737,17 @@ msgstr "¡Tu tiro!"
 
 msgid "Your swing!"
 msgstr "¡Tu golpe!"
+
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr "Tus toques llegan %d ms antes."
+
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr "Tus toques llegan %d ms tarde."
+
+msgid "Your taps land right on the beat."
+msgstr "Tus toques caen justo en el pulso."
 
 #, c-format
 msgid "Your turn: %d of %d"

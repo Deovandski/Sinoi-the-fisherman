@@ -1356,6 +1356,10 @@ msgstr "Pin"
 msgid "Battery saver"
 msgstr "Tiết kiệm pin"
 
+#, c-format
+msgid "Beat %d of %d"
+msgstr "Nhịp %d / %d"
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "Nốt theo nhịp"
@@ -4001,6 +4005,9 @@ msgstr "Băng qua mà không bị bắt, bằng các mũi tên dưới khung: l�
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "Nhận đủ mọi loại đồ lặt vặt từ các White Roundie."
 
+msgid "Get ready..."
+msgstr "Chuẩn bị..."
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "Đưa cá băng qua các dòng nước bằng các mũi tên dưới khung: lên để nhảy tới một hàng, trái hoặc phải để né sang bên, xuống để nhảy lùi. Đừng chờ quá lâu: dòng nước đang kéo."
@@ -5062,6 +5069,9 @@ msgstr "Nếu Fihi ở Hồ Âm Ấm ăn thịt người, thì Fihi Hash ăn c�
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
 msgstr "Nếu lúc chạng vạng bạn nghe tiếng phụ nữ hát trên Sweetlake, đó không phải phụ nữ. Cứ đi tiếp."
+
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
+msgstr "Nếu chạm của bạn tới muộn (TV, tai nghe Bluetooth, màn hình chậm), các trò nhịp điệu và chạm sẽ tính nó sớm hơn đúng chừng ấy."
 
 msgid "Illustrator WIP"
 msgstr "Họa sĩ đang làm"
@@ -6578,6 +6588,9 @@ msgstr "Không đủ tiền trong túi để đặt cược."
 msgid "Not enough money for it yet"
 msgstr "Chưa đủ tiền"
 
+msgid "Not enough taps on the beat. Try again."
+msgstr "Chưa đủ lần chạm đúng nhịp. Thử lại nhé."
+
 msgid "Not his night. Maybe tomorrow."
 msgstr "Không phải đêm của ông. Có lẽ mai."
 
@@ -7684,6 +7697,9 @@ msgstr "Báo lỗi"
 msgid "Request %d"
 msgstr "Yêu cầu %d"
 
+msgid "Reset"
+msgstr "Đặt lại"
+
 msgid "Reset to default"
 msgstr "Khôi phục mặc định"
 
@@ -8002,6 +8018,10 @@ msgstr "%s kéo dài đến khi ông ngủ lại."
 #, c-format
 msgid "%s market"
 msgstr "Chợ %s"
+
+#, c-format
+msgid "%s ms"
+msgstr "%s ms"
 
 #, c-format
 msgid "%s on its way here: ready %s"
@@ -9647,6 +9667,9 @@ msgstr "Nói chuyện với chúng trước"
 msgid "Tangle!"
 msgstr "Rối dây!"
 
+msgid "Tap"
+msgstr "Chạm"
+
 msgid "Tap a place to see the way there."
 msgstr "Chạm vào một nơi để xem đường đi."
 
@@ -9680,6 +9703,9 @@ msgstr "Chạm vào nó để gãi bụng."
 msgid "Tap Tempo"
 msgstr "Nhịp chạm"
 
+msgid "Tap test"
+msgstr "Thử chạm"
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "Chạm vào lũ cua khi chúng ló ra khỏi hang, trước khi chúng cắn cá của bạn."
@@ -9691,6 +9717,9 @@ msgstr "Chạm vào bóng cá khi chúng trôi xuống, màu gì cũng được.
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
 msgstr "Chạm vào các khấc khi chúng trôi xuống. Đừng chạm vết nứt, và đừng để khấc nào lọt qua."
+
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
+msgstr "Chạm vào ô theo mỗi nhịp bạn nghe và thấy. Trò chơi học xem chạm của bạn tới muộn bao nhiêu trên thiết bị này."
 
 msgid "Tap to close"
 msgstr "Chạm để đóng"
@@ -9727,6 +9756,9 @@ msgstr "Chạm để thức dậy"
 
 msgid "Tap with the beat"
 msgstr "Chạm theo nhịp"
+
+msgid "Tap!"
+msgstr "Chạm!"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -10505,6 +10537,12 @@ msgstr "Đồng hồ"
 msgid "Time to fish."
 msgstr "Đến giờ câu cá rồi."
 
+msgid "Timing offset"
+msgstr "Độ lệch thời gian"
+
+msgid "Timing test"
+msgstr "Thử thời gian"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "Mệt"
@@ -10848,6 +10886,9 @@ msgstr "Trutawa"
 msgid "Trutawa Roe"
 msgstr "Trứng Trutawa"
 
+msgid "Try again"
+msgstr "Thử lại"
+
 msgid "Turn"
 msgstr "Xoay"
 
@@ -10949,6 +10990,9 @@ msgid "Up’n’off’"
 msgstr "Dậy’đi’thôi’"
 
 msgid "Use"
+msgstr "Dùng"
+
+msgid "Use it"
 msgstr "Dùng"
 
 msgid "Used by himself"
@@ -11629,6 +11673,17 @@ msgstr "Lượt bạn búng!"
 
 msgid "Your swing!"
 msgstr "Lượt bạn!"
+
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr "Chạm của bạn sớm %d ms."
+
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr "Chạm của bạn muộn %d ms."
+
+msgid "Your taps land right on the beat."
+msgstr "Chạm của bạn đúng ngay nhịp."
 
 #, c-format
 msgid "Your turn: %d of %d"

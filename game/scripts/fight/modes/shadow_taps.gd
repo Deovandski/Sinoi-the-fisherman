@@ -64,24 +64,32 @@ func _step(delta: float, _fingers: Dictionary) -> float:
 		elif rng.randf() < num("trash", 0.0):
 			var other := (lane + 1 + rng.randi_range(0, LANES - 2)) % LANES
 			shadows.append({"lane": other, "y": -tile_h(), "kind": "trash", "done": false, "boot": rng.randf() < 0.5})
+	var back := _back()
 	for s in shadows:
 		s.y += num("speed", 60.0) * delta
-		if not s.done and s.kind == "fish" and s.y > side:
+		if not s.done and s.kind == "fish" and s.y - back > side:
 			s.done = true
 			out -= num("drain", 0.08)
 			judge(0.0)
 			pop(Vector2((s.lane + 0.5) * lane_w(), side - 8.0), tr("Missed"), RED)
 			sfx("miss")
-	shadows = shadows.filter(func(s): return s.y < side + 4.0)
+	shadows = shadows.filter(func(s): return s.y - back < side + 4.0)
 	return out
+
+
+## How far the shadows have moved during the player's Timing offset (#941):
+## a tap is judged against where they were that long ago.
+func _back() -> float:
+	return num("speed", 60.0) * late()
 
 
 func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	if not pressed:
 		return 0.0
 	var lane := clampi(int(at.x / lane_w()), 0, LANES - 1)
+	var back := _back()
 	for s in shadows:
-		if s.done or s.lane != lane or at.y < s.y - 4.0 or at.y > s.y + tile_h() + 4.0:
+		if s.done or s.lane != lane or at.y < s.y - back - 4.0 or at.y > s.y - back + tile_h() + 4.0:
 			continue
 		return _hit(s)
 	judge(0.0)
@@ -124,7 +132,7 @@ func pad_button(button: int, pressed: bool) -> void:
 		return
 	var best: Dictionary = {}
 	for s in shadows:
-		if s.done or s.lane != lane or s.y + tile_h() < side * 0.5 or s.y > side:
+		if s.done or s.lane != lane or s.y - _back() + tile_h() < side * 0.5 or s.y - _back() > side:
 			continue
 		if best.is_empty() or s.y > best.y:
 			best = s

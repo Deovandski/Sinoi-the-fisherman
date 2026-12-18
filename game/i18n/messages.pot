@@ -1562,6 +1562,11 @@ msgstr ""
 msgid "Battery saver"
 msgstr ""
 
+#: scripts/ui/timing_test_panel.gd
+#, c-format
+msgid "Beat %d of %d"
+msgstr ""
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr ""
@@ -2058,6 +2063,7 @@ msgstr ""
 
 #: scripts/ui/confirm_panel.gd
 #: scripts/ui/report_panel.gd
+#: scripts/ui/timing_test_panel.gd
 msgid "Cancel"
 msgstr ""
 
@@ -4655,6 +4661,10 @@ msgstr ""
 msgid "Get every kind of trinket from the White Roundies."
 msgstr ""
 
+#: scripts/ui/timing_test_panel.gd
+msgid "Get ready..."
+msgstr ""
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr ""
@@ -5857,6 +5867,10 @@ msgstr ""
 
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
 msgstr ""
 
 #: scripts/ui/status_lights.gd
@@ -7691,6 +7705,10 @@ msgstr ""
 msgid "Not enough money for it yet"
 msgstr ""
 
+#: scripts/ui/timing_test_panel.gd
+msgid "Not enough taps on the beat. Try again."
+msgstr ""
+
 #: scripts/tavern_screen.gd
 msgid "Not his night. Maybe tomorrow."
 msgstr ""
@@ -8999,6 +9017,10 @@ msgstr ""
 msgid "Request %d"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Reset"
+msgstr ""
+
 #: scripts/ui/controls_panel.gd
 msgid "Reset to default"
 msgstr ""
@@ -9379,6 +9401,11 @@ msgstr ""
 #: scripts/ui/market_menu.gd
 #, c-format
 msgid "%s market"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+#, c-format
+msgid "%s ms"
 msgstr ""
 
 #: scripts/embassy_screen.gd
@@ -11325,6 +11352,10 @@ msgstr ""
 msgid "Tangle!"
 msgstr ""
 
+#: scripts/ui/timing_test_panel.gd
+msgid "Tap"
+msgstr ""
+
 #: scripts/world_map.gd
 msgid "Tap a place to see the way there."
 msgstr ""
@@ -11362,6 +11393,10 @@ msgstr ""
 msgid "Tap Tempo"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Tap test"
+msgstr ""
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr ""
@@ -11372,6 +11407,10 @@ msgstr ""
 
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
+msgstr ""
+
+#: scripts/ui/timing_test_panel.gd
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr ""
 
 #: scripts/ui/money_info.gd
@@ -11413,6 +11452,10 @@ msgstr ""
 
 #: scripts/fight/modes/grill_spit.gd
 msgid "Tap with the beat"
+msgstr ""
+
+#: scripts/ui/timing_test_panel.gd
+msgid "Tap!"
 msgstr ""
 
 #. data/fish.json: tarukapa.name
@@ -12326,6 +12369,14 @@ msgstr ""
 msgid "Time to fish."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Timing offset"
+msgstr ""
+
+#: scripts/ui/timing_test_panel.gd
+msgid "Timing test"
+msgstr ""
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr ""
@@ -12741,6 +12792,10 @@ msgstr ""
 msgid "Trutawa Roe"
 msgstr ""
 
+#: scripts/ui/timing_test_panel.gd
+msgid "Try again"
+msgstr ""
+
 #: scripts/backpack/backpack_view.gd
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
@@ -12854,6 +12909,10 @@ msgstr ""
 
 #: scripts/style_shop_screen.gd
 msgid "Use"
+msgstr ""
+
+#: scripts/ui/timing_test_panel.gd
+msgid "Use it"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd
@@ -13642,6 +13701,20 @@ msgstr ""
 
 #: scripts/fight/modes/wood_hammer.gd
 msgid "Your swing!"
+msgstr ""
+
+#: scripts/ui/timing_test_panel.gd
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr ""
+
+#: scripts/ui/timing_test_panel.gd
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr ""
+
+#: scripts/ui/timing_test_panel.gd
+msgid "Your taps land right on the beat."
 msgstr ""
 
 #: scripts/fight/modes/roundie_trade.gd

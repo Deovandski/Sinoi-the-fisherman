@@ -1381,6 +1381,10 @@ msgstr "البطارية"
 msgid "Battery saver"
 msgstr "توفير البطارية"
 
+#, c-format
+msgid "Beat %d of %d"
+msgstr "النبضة %d من %d"
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "نغمات الإيقاع"
@@ -4186,6 +4190,9 @@ msgstr "اعبُر دون أن يُمسك بك، بالأسهم تحت المر�
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "احصل على كل أنواع التحف الصغيرة من الوايت راوندي."
 
+msgid "Get ready..."
+msgstr "استعد..."
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "اعبُر بالسمكة التيارات بالأسهم تحت المربع: الأعلى للقفز صفًّا إلى الأمام، واليمين أو اليسار للتنحّي، والأسفل للقفز إلى الخلف. لا تنتظر طويلًا: التيار يسحب."
@@ -5282,6 +5289,9 @@ msgstr "إن كانت فيهي البحيرة الفاترة تأكل البشر
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
 msgstr "إن سمعت امرأة تغنّي فوق سويت ليك عند الغسق، فهي ليست امرأة. واصل المشي."
+
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
+msgstr "إذا وصلت نقراتك متأخرة (تلفاز، سماعات بلوتوث، شاشة بطيئة)، تحكم عليها ألعاب الإيقاع والنقر قبل ذلك بالقدر نفسه."
 
 msgid "Illustrator WIP"
 msgstr "قيد عمل الرسّامة"
@@ -6808,6 +6818,9 @@ msgstr "لا يكفي ما في كيسه للرهان."
 msgid "Not enough money for it yet"
 msgstr "المال لا يكفي بعد"
 
+msgid "Not enough taps on the beat. Try again."
+msgstr "النقرات على الإيقاع غير كافية. حاول مجددًا."
+
 msgid "Not his night. Maybe tomorrow."
 msgstr "ليست ليلته. ربما غدًا."
 
@@ -7939,6 +7952,9 @@ msgstr "الإبلاغ عن مشكلة"
 msgid "Request %d"
 msgstr "الطلب %d"
 
+msgid "Reset"
+msgstr "إعادة الضبط"
+
 msgid "Reset to default"
 msgstr "إعادة الافتراضي"
 
@@ -8257,6 +8273,10 @@ msgstr "يدوم %s حتى ينام مجددًا."
 #, c-format
 msgid "%s market"
 msgstr "سوق %s"
+
+#, c-format
+msgid "%s ms"
+msgstr "%s مللي ثانية"
 
 #, c-format
 msgid "%s on its way here: ready %s"
@@ -9942,6 +9962,9 @@ msgstr "كلّمهم أولًا"
 msgid "Tangle!"
 msgstr "تشابك!"
 
+msgid "Tap"
+msgstr "انقر"
+
 msgid "Tap a place to see the way there."
 msgstr "المس مكانًا لترى الطريق إليه."
 
@@ -9975,6 +9998,9 @@ msgstr "المسه لتفرك بطنه."
 msgid "Tap Tempo"
 msgstr "إيقاع النقر"
 
+msgid "Tap test"
+msgstr "اختبار النقر"
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "انقر السلطعونات وهي تخرج من جحورها، قبل أن تقضم سمكتك."
@@ -9986,6 +10012,9 @@ msgstr "انقر ظلال السمك وهي تنزل، أيًّا كان لون�
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
 msgstr "انقر على الحزوز وهي تنزل. لا تنقر الشقوق، ولا تدع حزًّا يفوتك."
+
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
+msgstr "انقر على اللوحة مع كل نبضة تسمعها وتراها. تتعلم اللعبة كم تتأخر نقراتك على هذا الجهاز."
 
 msgid "Tap to close"
 msgstr "المس للإغلاق"
@@ -10022,6 +10051,9 @@ msgstr "المس لتستيقظ"
 
 msgid "Tap with the beat"
 msgstr "انقر مع الإيقاع"
+
+msgid "Tap!"
+msgstr "انقر!"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -10805,6 +10837,12 @@ msgstr "حافظ الوقت"
 msgid "Time to fish."
 msgstr "حان وقت الصيد."
 
+msgid "Timing offset"
+msgstr "إزاحة التوقيت"
+
+msgid "Timing test"
+msgstr "اختبار التوقيت"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "متعب"
@@ -11148,6 +11186,9 @@ msgstr "تروتاوا"
 msgid "Trutawa Roe"
 msgstr "بطارخ تروتاوا"
 
+msgid "Try again"
+msgstr "حاول مجددًا"
+
 msgid "Turn"
 msgstr "تدوير"
 
@@ -11250,6 +11291,9 @@ msgstr "قوم’ويلّا’"
 
 msgid "Use"
 msgstr "استخدم"
+
+msgid "Use it"
+msgstr "استخدمه"
 
 msgid "Used by himself"
 msgstr "يستعمله وحده"
@@ -11949,6 +11993,17 @@ msgstr "ضربتك!"
 
 msgid "Your swing!"
 msgstr "ضربتك!"
+
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr "تصل نقراتك مبكرة بـ %d مللي ثانية."
+
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr "تصل نقراتك متأخرة بـ %d مللي ثانية."
+
+msgid "Your taps land right on the beat."
+msgstr "نقراتك على الإيقاع تمامًا."
 
 #, c-format
 msgid "Your turn: %d of %d"

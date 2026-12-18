@@ -64,7 +64,7 @@ func touch(_index: int, _at: Vector2, pressed: bool) -> float:
 	if _tapped:
 		return _off_beat()
 	_tapped = true
-	return _judge_tap(time - _next_beat)
+	return _judge_tap(time - late() - _next_beat)   # judged his Timing offset earlier (#941)
 
 
 func _judge_tap(off: float) -> float:
@@ -113,7 +113,7 @@ func _step(delta: float, _fingers: Dictionary) -> float:
 	_flash = maxf(_flash - delta, 0.0)
 	_scorch = maxf(_scorch - delta, 0.0)
 	# The beat goes by: an untapped one scorches the side on the coals.
-	if time > _next_beat + num("good", 0.14):
+	if time - late() > _next_beat + num("good", 0.14):   # the player's Timing offset (#941)
 		if not _tapped:
 			_break(tr("Scorched!"))
 			_scorch = 0.6
