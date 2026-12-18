@@ -406,6 +406,10 @@ msgstr "ウッドピープルのゴムのようなつる。ロープになる。
 msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
 msgstr "ウキへの軽いタッチ：まずアタリの前触れでタップしても魚を驚かせなくなり、次に食いつきが早まり、逃したアタリで減る体力も少なくなる。"
 
+#, c-format
+msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
+msgstr "ここに延縄を仕掛けてある。明日から%d日のうちに、獲物が腐る前に上げよう。"
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "小さなトビウオ。水面をかすめては潜る間、波の中にとどめろ。"
@@ -1172,6 +1176,9 @@ msgstr "%s の家に帰って、シノイはただで眠り、体力満タンで
 
 msgid "Back into the wave!"
 msgstr "波に戻れ！"
+
+msgid "Back it goes"
+msgstr "海へお帰り"
 
 msgid "Back on the ring!"
 msgstr "輪に戻れ！"
@@ -2070,6 +2077,9 @@ msgstr "閉じる"
 msgid "Close Call"
 msgstr "危機一髪"
 
+msgid "Close it!"
+msgstr "閉じろ！"
+
 msgid "Close this card to keep fishing."
 msgstr "このカードを閉じると釣りを続けられる。"
 
@@ -2475,6 +2485,11 @@ msgid "%d hearts with merchants in %d towns"
 msgstr "%d つの町の商人とのハート %d 個"
 
 #, c-format
+msgid "%d inside!"
+msgid_plural "%d inside!"
+msgstr[0] "%d匹入った！"
+
+#, c-format
 msgid "%d kind"
 msgid_plural "%d kinds"
 msgstr[0] "%d種類"
@@ -2857,6 +2872,9 @@ msgstr "魚をバックパックに入れるか、逃がしてください。"
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
 msgstr "スプーンをドラッグして、葉や枝をカップから押しのけよう。重いものは強く押すこと。"
 
+msgid "Drag, then let go to throw"
+msgstr "引いて、離して投げる"
+
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "糸を引く"
@@ -3061,6 +3079,9 @@ msgstr "空のグラス・ホテル"
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
 msgstr "空のナリジェルの小瓶"
+
+msgid "Empty!"
+msgstr "空っぽ！"
 
 #. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Empty pockets, empty belly. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Emp’y’pock’ts’, emp’y’bell’"
@@ -4868,6 +4889,13 @@ msgstr "レーンの上で押さえて"
 msgid "Hold on tight"
 msgstr "しっかりつかまる"
 
+msgid "Hold to gather the net"
+msgstr "長押しで網をたぐる"
+
+#. data/fight_modes.json: cast_net.hint
+msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
+msgstr "長押しで網をたぐり、投げたい所へ引いて離そう。長い弧ほど網が大きく広がる。群れの影が輪の中にいるうちに閉じよう。"
+
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "押さえて糸を出し、離して投げる。ルアーを波紋の中に落とそう：真ん中がいちばん。"
@@ -5155,6 +5183,9 @@ msgstr "歌で獲物を水辺へ誘う。その歌のうねりに乗り、拍子
 msgid "It sinks back into the deep. A Sanbi bites at once."
 msgstr "それは深みへ沈んでいく。すぐにサンビが食いつく。"
 
+msgid "It sinks…"
+msgstr "沈んでいく…"
+
 msgid "It slipped away"
 msgstr "逃げられた"
 
@@ -5373,6 +5404,12 @@ msgstr "見張れ！"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "動く輪に指を乗せ続けよう。指はボックスの下に置いてOK：タッチはそのすぐ上のカーソルで判定される。"
 
+msgid "Keeper up, the rest back down"
+msgstr "良い魚は上へ、ほかは下へ"
+
+msgid "Kept!"
+msgstr "キープ！"
+
 #, c-format
 msgid "Kind: %s"
 msgstr "種類：%s"
@@ -5504,6 +5541,9 @@ msgstr "護衛に任せる"
 #, c-format
 msgid "Left behind: %s"
 msgstr "置いていく：%s"
+
+msgid "Left too long: the catch has rotted."
+msgstr "置きすぎた：獲物が腐ってしまった。"
 
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
@@ -5644,6 +5684,9 @@ msgstr "石灰白ホテル"
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
 msgstr "ラインガード"
+
+msgid "Line set"
+msgstr "延縄を仕掛けた"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "リンクをコピーした。メッセージや投稿に貼り付けてね。"
@@ -6530,6 +6573,9 @@ msgstr "そこではまだ釣れるものがない。"
 msgid "Nothing to take."
 msgstr "持っていくものはない。"
 
+msgid "Nothing worth keeping on it."
+msgstr "残す価値のあるものはない。"
+
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
@@ -7303,6 +7349,13 @@ msgstr "プタイナ"
 msgid "*ptoo*"
 msgstr "*ペッ*"
 
+#. data/fight_modes.json: run_line.hint
+msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
+msgstr "延縄を手繰り寄せよう：左、右と交互にタップ。良い魚は上へスワイプしてかごへ、小魚とゴミは下へはじいて戻そう。"
+
+msgid "Pull: left, right, left…"
+msgstr "引け：左、右、左…"
+
 msgid "Pump"
 msgstr "ポンプ"
 
@@ -7745,9 +7798,20 @@ msgstr "ラン・フォー・イット"
 msgid "Run for it!"
 msgstr "逃げろ！"
 
+#, c-format
+msgid "Run it from tomorrow, for %d days, before the catch rots."
+msgstr "明日から%d日のうちに、獲物が腐る前に上げよう。"
+
+msgid "Run line"
+msgstr "延縄を上げる"
+
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
 msgstr "横を走り抜ける！"
+
+#. data/fight_modes.json: run_line.name
+msgid "Run the Line"
+msgstr "延縄上げ"
 
 msgid "RUN!"
 msgstr "走れ！"
@@ -8331,6 +8395,13 @@ msgstr "セラメ"
 
 msgid "Services"
 msgstr "サービス"
+
+#, c-format
+msgid "Set a line or pots here from the boat, and run it on a later trip: from tomorrow, for %d days."
+msgstr "船からここに延縄かかごを仕掛けて、あとの釣りで上げよう：明日から%d日間。"
+
+msgid "Set line"
+msgstr "延縄を仕掛ける"
 
 #, c-format
 msgid "Set sail: %s"
@@ -9467,6 +9538,9 @@ msgstr "まず話しかける ▶"
 msgid "Talk with them first"
 msgstr "まず話しかける"
 
+msgid "Tangle!"
+msgstr "絡まった！"
+
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
 
@@ -9910,6 +9984,18 @@ msgstr "伝説の中の伝説。魚が自分の側を守るかぎり、サンビ
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "糸はひとりでに上がっていく。網をドラッグして流木や氷を浮きから押しのけよう。速いのも遅いのも、あらゆる角度から来る。黒っぽい重いやつは強く押さないと動かない。"
 
+msgid "The line set here is ready: pull it up."
+msgstr "ここの延縄は上げ時だ：引き上げよう。"
+
+msgid "The line set here was left too long: the catch has rotted, only junk is left on it."
+msgstr "ここの延縄は置きすぎた：獲物は腐り、ゴミしか残っていない。"
+
+msgid "The line snapped!"
+msgstr "延縄が切れた！"
+
+msgid "The line's in"
+msgstr "延縄を上げきった"
+
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
 msgstr "ココナが抱えるわずかな水。残りは果肉が占める。色で効き目がわかる。"
@@ -10271,6 +10357,10 @@ msgstr "捨てる"
 
 msgid "Throw back"
 msgstr "逃がす"
+
+#. data/fight_modes.json: cast_net.name
+msgid "Throw the Cast Net"
+msgstr "投網を打つ"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
@@ -11313,6 +11403,9 @@ msgstr "間違った足ホステル"
 
 msgid "Wrong wood!"
 msgstr "木がちがう！"
+
+msgid "Wrong!"
+msgstr "違う！"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

@@ -406,6 +406,10 @@ msgstr "Một đoạn dây leo cao su của Wood People. Dùng làm dây thừng
 msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
 msgstr "Chạm nhẹ vào phao: đầu tiên, chạm khi cá rỉa sẽ không còn làm cá sợ, sau đó khiến cá cắn sớm hơn, và lỡ một lần cá cắn sẽ tốn ít năng lượng hơn."
 
+#, c-format
+msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
+msgstr "Có dây câu giăng ở đây. Kéo lên từ ngày mai, trong %d ngày, trước khi mẻ cá bị thối."
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "Cá chuồn nhỏ. Giữ nó trong con sóng khi nó lướt và lặn."
@@ -1172,6 +1176,9 @@ msgstr "Về nhà ở %s, Sinoi ngủ miễn phí và thức dậy đầy năng 
 
 msgid "Back into the wave!"
 msgstr "Quay lại con sóng!"
+
+msgid "Back it goes"
+msgstr "Thả về nước"
 
 msgid "Back on the ring!"
 msgstr "Quay lại vòng!"
@@ -2070,6 +2077,9 @@ msgstr "Đóng"
 msgid "Close Call"
 msgstr "Thoát hiểm trong gang tấc"
 
+msgid "Close it!"
+msgstr "Đóng lưới!"
+
 msgid "Close this card to keep fishing."
 msgstr "Đóng thẻ này để câu tiếp."
 
@@ -2475,6 +2485,11 @@ msgid "%d hearts with merchants in %d towns"
 msgstr "%d trái tim với thương nhân ở %d thị trấn"
 
 #, c-format
+msgid "%d inside!"
+msgid_plural "%d inside!"
+msgstr[0] "%d con trong lưới!"
+
+#, c-format
 msgid "%d kind"
 msgid_plural "%d kinds"
 msgstr[0] "%d loài"
@@ -2857,6 +2872,9 @@ msgstr "Kéo cá vào ba lô, hoặc thả nó đi."
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
 msgstr "Kéo thìa để đẩy lá và cành ra khỏi chén. Cái nặng cần đẩy mạnh hơn."
 
+msgid "Drag, then let go to throw"
+msgstr "Kéo rồi thả để quăng"
+
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "Kéo sợi"
@@ -3061,6 +3079,9 @@ msgstr "Khách sạn Ly Rỗng"
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
 msgstr "Lọ gel nari rỗng"
+
+msgid "Empty!"
+msgstr "Trống trơn!"
 
 #. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Empty pockets, empty belly. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Emp’y’pock’ts’, emp’y’bell’"
@@ -4868,6 +4889,13 @@ msgstr "Giữ trên làn"
 msgid "Hold on tight"
 msgstr "Bám chặt vào"
 
+msgid "Hold to gather the net"
+msgstr "Giữ để gom lưới"
+
+#. data/fight_modes.json: cast_net.hint
+msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
+msgstr "Giữ để gom lưới, kéo về chỗ muốn quăng rồi thả: đường cong dài hơn làm lưới tung rộng hơn. Đóng lưới khi bóng đàn cá nằm trong vòng."
+
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "Giữ để nhả dây, thả ra để quăng. Thả mồi vào trong vòng gợn: chính giữa là tốt nhất."
@@ -5155,6 +5183,9 @@ msgstr "Nó hát gọi con mồi ra mép nước. Cưỡi con sóng của bài h
 msgid "It sinks back into the deep. A Sanbi bites at once."
 msgstr "Nó chìm trở lại xuống đáy sâu. Một con Sanbi cắn câu ngay."
 
+msgid "It sinks…"
+msgstr "Lưới đang chìm…"
+
 msgid "It slipped away"
 msgstr "Nó thoát mất rồi"
 
@@ -5373,6 +5404,12 @@ msgstr "Canh gác!"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Giữ ngón tay trên vòng đang di chuyển. Đặt ngón tay dưới ô: chạm được tính ở con trỏ ngay phía trên."
 
+msgid "Keeper up, the rest back down"
+msgstr "Cá tốt lên trên, còn lại xuống nước"
+
+msgid "Kept!"
+msgstr "Giữ lại!"
+
 #, c-format
 msgid "Kind: %s"
 msgstr "Loại: %s"
@@ -5504,6 +5541,9 @@ msgstr "Để đội hộ tống lo"
 #, c-format
 msgid "Left behind: %s"
 msgstr "Để lại: %s"
+
+msgid "Left too long: the catch has rotted."
+msgstr "Để quá lâu: mẻ cá đã thối."
 
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
@@ -5644,6 +5684,9 @@ msgstr "Khách sạn Trắng Vôi"
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
 msgstr "Canh dây"
+
+msgid "Line set"
+msgstr "Đã giăng dây"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Đã chép liên kết. Dán vào tin nhắn hoặc bài đăng."
@@ -6530,6 +6573,9 @@ msgstr "Ở đó chưa có gì để câu."
 msgid "Nothing to take."
 msgstr "Không có gì để lấy."
 
+msgid "Nothing worth keeping on it."
+msgstr "Chẳng có gì đáng giữ."
+
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
@@ -7303,6 +7349,13 @@ msgstr "Ptaina"
 msgid "*ptoo*"
 msgstr "*phì*"
 
+#. data/fight_modes.json: run_line.hint
+msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
+msgstr "Kéo dây từng tay: chạm trái, rồi phải. Vuốt mỗi con cá tốt lên giỏ, và hất cá nhỏ cùng rác trở xuống."
+
+msgid "Pull: left, right, left…"
+msgstr "Kéo: trái, phải, trái…"
+
 msgid "Pump"
 msgstr "Bơm"
 
@@ -7745,9 +7798,20 @@ msgstr "Chạy đi!"
 msgid "Run for it!"
 msgstr "Chạy thôi!"
 
+#, c-format
+msgid "Run it from tomorrow, for %d days, before the catch rots."
+msgstr "Kéo lên từ ngày mai, trong %d ngày, trước khi mẻ cá bị thối."
+
+msgid "Run line"
+msgstr "Kéo dây"
+
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
 msgstr "Chạy vụt qua chúng!"
+
+#. data/fight_modes.json: run_line.name
+msgid "Run the Line"
+msgstr "Kéo Dây Câu"
 
 msgid "RUN!"
 msgstr "CHẠY!"
@@ -8331,6 +8395,13 @@ msgstr "Serrame"
 
 msgid "Services"
 msgstr "Dịch vụ"
+
+#, c-format
+msgid "Set a line or pots here from the boat, and run it on a later trip: from tomorrow, for %d days."
+msgstr "Giăng dây câu hoặc lờ ở đây từ thuyền, rồi kéo lên vào chuyến sau: từ ngày mai, trong %d ngày."
+
+msgid "Set line"
+msgstr "Giăng dây"
 
 #, c-format
 msgid "Set sail: %s"
@@ -9467,6 +9538,9 @@ msgstr "Nói chuyện với nó trước ▶"
 msgid "Talk with them first"
 msgstr "Nói chuyện với chúng trước"
 
+msgid "Tangle!"
+msgstr "Rối dây!"
+
 msgid "Tap a place to see the way there."
 msgstr "Chạm vào một nơi để xem đường đi."
 
@@ -9910,6 +9984,18 @@ msgstr "Huyền thoại của các huyền thoại. Giao ước của nó với 
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "Dây tự nổi lên. Kéo lưới để đẩy gỗ trôi và băng ra xa phao. Chúng đến nhanh có chậm có, từ mọi hướng, và những khối sẫm màu nặng phải đẩy mạnh hơn."
 
+msgid "The line set here is ready: pull it up."
+msgstr "Dây giăng ở đây đã sẵn sàng: kéo lên đi."
+
+msgid "The line set here was left too long: the catch has rotted, only junk is left on it."
+msgstr "Dây giăng ở đây để quá lâu: mẻ cá đã thối, chỉ còn rác."
+
+msgid "The line snapped!"
+msgstr "Dây đứt rồi!"
+
+msgid "The line's in"
+msgstr "Đã kéo dây lên"
+
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
 msgstr "Chút nước trong quả Cocona, phần thịt chiếm hết phần còn lại. Màu của nó cho biết công dụng."
@@ -10271,6 +10357,10 @@ msgstr "Vứt đi"
 
 msgid "Throw back"
 msgstr "Thả đi"
+
+#. data/fight_modes.json: cast_net.name
+msgid "Throw the Cast Net"
+msgstr "Quăng Chài"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
@@ -11313,6 +11403,9 @@ msgstr "Nhà trọ Lộn Chân"
 
 msgid "Wrong wood!"
 msgstr "Sai gỗ rồi!"
+
+msgid "Wrong!"
+msgstr "Sai rồi!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

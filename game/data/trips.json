@@ -13,6 +13,7 @@
 		"'clock' › 'bite_watch' (issue #674; Deovandski, 2026-12-12: \"if a fish bits the user has to press A, click or touch the bobber to start fishing. Give the user 4 seconds to take action or the fish slips away\"): a bite gives 'window' seconds to hook it ('generous_window' with Generous timing), and hooking within 'quick' seconds adds 'quick_head_start' to the meter (Deovandski: \"Yes!\" to a Quick hook of +5%). Hold to play hooks after 'auto_hook' seconds. A tap on a nibble (the Hooking skill, skills.json) never brings the bite closer than 'min_wait' seconds.",
 		"The helpers on the float (issue #882; Deovandski: \"Once the user catches a fish, those helper intros no longer show (unless the user fails 3 times in a row)\"): a red X on a nibble and a green check on a bite, while the first step Catch a fish is open, and again after 'help_after_misses' bites in a row slipped away, until the next fish is hooked.",
 		"'clock' › 'water_read' (issue #740; Deovandski, 2026-12-18): Read the Water before the first cast at a spot each day; a good read multiplies the wait for the bite by 'wait' and takes 'ease' off the fish's first section's difficulty. Claude's first numbers.",
+		"'lines' (issue #737, Run the Line): a line or pots set from a boat at a spot waits 'wait' day(s), can be run for 'keep' days after that, and then the catch has rotted, only junk (Deovandski, 2026-12-18: \"Until the next day\"). Setting it takes 'set_seconds' of fishing time. It brings up 'hooks' (from..to) hooks: 'junk' of them junk, and of the fish 'small' are young ones to throw back. Claude's first numbers.",
 		"Energy went from 10 to 8 with the Time Keeper (issue #467; Deovandski: 'Tune the bars on this PR'): 8 timehunks are a whole day and night of fishing; Claude's first guess, to tune by playing."
 	],
 	"fee": 5,
@@ -34,6 +35,14 @@
 			"wait": 0.6,
 			"ease": 0.1
 		}
+	},
+	"lines": {
+		"wait": 1,
+		"keep": 3,
+		"set_seconds": 20,
+		"hooks": [4, 7],
+		"junk": 0.3,
+		"small": 0.35
 	},
 	"rest": {
 		"pearls": 8

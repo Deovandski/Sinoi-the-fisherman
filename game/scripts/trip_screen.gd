@@ -49,6 +49,10 @@ var _wait_left := -1.0           # seconds until the bite (issue #467)
 var _float_watch: BiteWatch
 var _water_read: WaterRead      # Read the Water before the first cast at a spot each day (#740)
 var _read_ease := 0.0           # a good read: the next fish's first section is this much easier
+var _net_spread := 0.0          # the cast net's widest spread that landed fish (#737)
+var _line_button: Button        # Set or run a line here, from a boat (#737)
+var _line_hooks: Array = []     # the line's hooks while it's run: {"keep", "fish"}
+var _line_kept: Array = []      # the hooks kept, once it's in
 var _slip_left := -1.0
 var _watch: TimeKeeperWatch
 var _watch_box: Control
@@ -239,6 +243,13 @@ func _add_chips() -> void:
 		_status_card = status
 	else:
 		status.free()
+	# A line or pots (#737): set one here from a boat, run it on a later trip.
+	# Under Sinoi's status, not in the top bar: there's no room left there.
+	if _from_boat():
+		_line_button = UiParts.small_button(tr("Set line"), _on_line)
+		_line_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		box.add_child(_line_button)
+		Explain.attach(_line_button, func() -> Dictionary: return {"title": tr("Run the Line"), "text": _line_words()})
 	var kind := _weather()
 	# Only the fish that can bite at this spot now (#800).
 	var here := func(c: Dictionary) -> Dictionary:
@@ -338,6 +349,7 @@ func _refresh() -> void:
 	_eat_button.visible = bites > 0
 	_eat_button.text = tr("Eat %d") % bites
 	_eat_button.disabled = _fight != null or int(_save.play.get("energy", 0)) >= Skills.max_energy(_save)
+	_refresh_line()
 	_scene.energy = int(_save.play.get("energy", 0))
 	_scene.energy_part = TimeKeeper.bar_left(_save)
 	_scene.tired = int(_save.play.get("energy", 0)) <= 1 or str(Awake.stage(_save).get("id", "")) == "delirious"   # #814
@@ -438,6 +450,7 @@ func _process(delta: float) -> void:
 	if _stage == null or _save.is_empty() or _trip.is_empty():
 		return
 	_update_watch()
+	_refresh_line()   # the line's button follows the waiting (#737)
 	# Standing by with no energy (#818; Deovandski: "Sinoi will just stand by
 	# as time continue to pass by until they go back to the map"): the clock
 	# moves, no energy is spent, nothing bites.
@@ -830,6 +843,12 @@ func _bite(hooked := false, quick := false) -> void:
 		fish = fish.duplicate(true)
 		var sections: Array = fish.get("sections", [])
 		fish.sections = [{"mode": comp_mode, "difficulty": (sections[0] as Dictionary).get("difficulty", [0.3, 0.5]) if not sections.is_empty() else [0.3, 0.5]}]
+	elif _net_on and not bool(fish.get("junk", false)):
+		# The net from a boat (#737): the bite is a school to throw the cast net over.
+		fish = fish.duplicate(true)
+		var sections: Array = fish.get("sections", [])
+		fish.sections = [{"mode": "cast_net", "difficulty": (sections[0] as Dictionary).get("difficulty", [0.3, 0.5]) if not sections.is_empty() else [0.3, 0.5]}]
+	_net_spread = 0.0
 	_fight = FishFight.new(fish, _stage.pad_side())
 	# A legend or a Hash fish (every Forway bounty is one): a fast song for
 	# the fight (issue #498).
@@ -899,9 +918,18 @@ func _on_changed(amount: float) -> void:
 			_stage.switch_to(_fight.make_mode(_stage.pad_side()), tr("Section %d/%d: %s") % [_fight.section + 1, _fight.section_count(), name])
 			_stage.play_sound("tick")
 		FishFight.Result.CAUGHT:
+			if _stage.mode != null and _stage.mode.get("best_spread") != null:
+				_net_spread = float(_stage.mode.get("best_spread"))   # the cast net's spread (#737)
+			if _stage.mode != null and _stage.mode.get("kept") != null and bool(_fight.fish.get("line", false)):
+				_line_kept = (_stage.mode.get("kept") as Array).duplicate()
 			_caught += 1
 			_on_caught()
 		FishFight.Result.ESCAPED:
+			if bool(_fight.fish.get("line", false)):   # the line snapped (#737): it's lost
+				Lines.clear(_save, _trip)
+				SaveManager.save_local()
+				_escaped(tr("The line snapped!"), false)
+				return
 			_escaped(tr("It got away"))
 			return
 	_refresh_meter()
@@ -973,6 +1001,9 @@ func _on_caught() -> void:
 	var fish := _fight.fish
 	_haul = []
 	_purse_only = false
+	if bool(fish.get("line", false)):
+		_line_haul()
+		return
 	if bool(fish.get("junk", false)):
 		_on_junk(fish)
 		return
@@ -1153,7 +1184,8 @@ func _on_junk(item: Dictionary) -> void:
 func _net_haul(first: Dictionary, xp: int, levels: int) -> void:
 	var net := _net()
 	var h: Array = net.get("haul", [2, 3])
-	var n := _rng.randi_range(int(h[0]), int(h[1]))
+	# The cast net (#737): a wider spread brings more of the net's range, 2 to 5 in all.
+	var n := clampi(int(h[0]) + roundi(_net_spread * float(int(h[1]) - int(h[0]))), 2, 5)
 	_haul = [_catch]
 	var names := [FishCatalog.display_name(first)]
 	var found := 0
@@ -1200,6 +1232,135 @@ func _net_haul(first: Dictionary, xp: int, levels: int) -> void:
 	else:
 		lines.append(tr("+%d XP") % xp)
 	_dialog.open(FishCatalog.art(str(_catch.fish) + FishCatalog.age_suffix(_catch), 32), tr_n("Hauled in %d catch!", "Hauled in %d catches!", names.size()) % names.size(),
+		lines, [tr("Keep them all"), tr("Throw them back")], _stage.position + _stage.box_rect().get_center())
+
+
+## The line here (#737): Set line, Line set (waiting for tomorrow) or Run line.
+func _refresh_line() -> void:
+	if _line_button == null:
+		return
+	var status := Lines.status(_save, _trip)
+	var text := tr("Run line") if status == Lines.READY or status == Lines.ROTTED else (tr("Line set") if status == Lines.WAITING else tr("Set line"))
+	if _line_button.text != text:   # only when it changes: it's checked every frame
+		_line_button.text = text
+	var waiting := _fight == null and not _water_read.is_open() and (_wait_left > 0.0 or _float_watch.state == BiteWatch.State.WAIT)
+	var off := not waiting or status == Lines.WAITING
+	if _line_button.disabled != off:
+		_line_button.disabled = off
+
+
+func _line_words() -> String:
+	var keep := int(Lines.rules().get("keep", 3))
+	match Lines.status(_save, _trip):
+		Lines.WAITING:
+			return tr("A line is set here. Run it from tomorrow, for %d days, before the catch rots.") % keep
+		Lines.READY:
+			return tr("The line set here is ready: pull it up.")
+		Lines.ROTTED:
+			return tr("The line set here was left too long: the catch has rotted, only junk is left on it.")
+	return tr("Set a line or pots here from the boat, and run it on a later trip: from tomorrow, for %d days.") % keep
+
+
+func _on_line() -> void:
+	if _fight != null or _water_read.is_open():
+		return
+	var status := Lines.status(_save, _trip)
+	if status == Lines.READY or status == Lines.ROTTED:
+		_run_line(status == Lines.ROTTED)
+		return
+	if not Lines.can_set(_save, _trip):
+		return
+	# Setting it takes a little fishing time (trips.json lines.set_seconds).
+	if not _spend(Lines.set_seconds()):
+		return
+	Lines.set_here(_save, _trip)
+	SaveManager.save_local()
+	Sound.play("pack")
+	_toast(tr("Line set"), tr("Run it from tomorrow, for %d days, before the catch rots.") % int(Lines.rules().get("keep", 3)))
+	_refresh()
+
+
+## Pulls the line up (#737): its hooks are fish to keep, young ones and junk
+## to throw back; a rotted line has only junk.
+func _run_line(rotted: bool) -> void:
+	_wait_left = -1.0
+	_slip_left = -1.0
+	_float_watch.stop()
+	_scene.waiting = false
+	var kind := str(_trip.get("kind", "shore"))
+	var place := str(_trip.get("place", ""))
+	var season := Seasons.now(_save)
+	var small := float(Lines.rules().get("small", 0.35))
+	_line_hooks = []
+	var for_mode := []
+	for i in Lines.hook_count(_rng):
+		var hook := {}
+		if rotted or _rng.randf() < float(Lines.rules().get("junk", 0.3)):
+			var junk := Junk.as_catch(Junk.pick_item("junk", kind, place, season, _rng), _rng)
+			hook = {"keep": false, "fish": junk}
+		else:
+			var fish := Trip.pick(kind, _night, _rng, place, _weather(), season, 0.0, Trip.net_can_haul, str(_trip.get("water", "")))
+			if fish.is_empty():
+				continue
+			if _rng.randf() < small:
+				hook = {"keep": false, "fish": FishCatalog.young(fish)}
+			else:
+				hook = {"keep": true, "fish": fish}
+		_line_hooks.append(hook)
+		var item := str(hook.fish.get("item", hook.fish.get("id", "")))
+		for_mode.append({"keep": bool(hook.keep), "art": FishCatalog.art(item, 16)})
+	var d := WaterRead.difficulty_for(_night, _hash_band())
+	_fight = FishFight.new({"id": "line", "line": true, "sections": [{"mode": "run_line", "difficulty": [d, d]}]}, _stage.pad_side())
+	_fight.time_limit = 0.0
+	_line_kept = []
+	var mode := FightCatalog.create("run_line", _stage.pad_side(), {}, d)
+	mode.set("hooks", for_mode)
+	var left := int(_save.play.energy)
+	_stage.play(mode, {
+		"title": tr("Run the Line"),
+		"body": tr(FightCatalog.entry("run_line").get("hint", "")) + ("\n" + tr("Left too long: the catch has rotted.") if rotted else ""),
+		"footer": tr_n("%d energy bar left", "%d energy bars left", left) % left,
+		"hold": FightStage.first_time_hold(_save, "run_line"),
+	})
+	Sound.play("splash")
+	_refresh()
+	_refresh_meter()
+
+
+## The line's in (#737): the keepers kept go in as a haul, and it's gone.
+func _line_haul() -> void:
+	Lines.clear(_save, _trip)
+	var names := []
+	var xp := 0
+	for i in _line_kept:
+		var hook: Dictionary = _line_hooks[int(i)]
+		if not bool(hook.keep):
+			continue
+		var c := _land(hook.fish, _fight.fight_accuracy())
+		_haul.append(c)
+		names.append(FishCatalog.display_name(hook.fish))
+		xp += Skills.xp_for(hook.fish, _save)
+	var levels := Skills.add_xp(_save, xp) if xp > 0 else 0
+	SaveManager.save_local()
+	_refresh()
+	_stage.time_left = -1.0
+	_stage.held = true
+	_scene.locked = true
+	if _haul.is_empty():
+		_purse_only = true   # nothing to keep: the card just closes
+		_dialog.open(null, tr("The line's in"), [tr("Nothing worth keeping on it.")], [tr("OK")], _stage.position + _stage.box_rect().get_center())
+		return
+	_catch = _haul[0]
+	_stage.play_sound("catch")
+	Sound.play("fanfare")
+	var lines: Array = [", ".join(names)]
+	if levels > 0:
+		lines.append(tr("+%d XP. Level up! Level %d") % [xp, int(Skills.progress(_save).level)])
+		Sound.play("coins")
+	else:
+		lines.append(tr("+%d XP") % xp)
+	var art := FishCatalog.art(str(_catch.fish) + FishCatalog.age_suffix(_catch), 32)
+	_dialog.open(art, tr_n("Hauled in %d catch!", "Hauled in %d catches!", names.size()) % names.size(),
 		lines, [tr("Keep them all"), tr("Throw them back")], _stage.position + _stage.box_rect().get_center())
 
 

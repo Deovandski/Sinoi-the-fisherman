@@ -406,6 +406,10 @@ msgstr "一截伍德皮普尔的橡胶藤。可以当绳子用。"
 msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
 msgstr "轻触浮漂：一开始，在鱼试咬时点击不再吓跑鱼；之后能让鱼更快咬钩，错过咬钩消耗的体力也更少。"
 
+#, c-format
+msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
+msgstr "这里下了一条延绳。从明天起%d天内收上来，别等渔获烂掉。"
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "小小的飞鱼。在它掠过和潜下时，把它留在浪里。"
@@ -1172,6 +1176,9 @@ msgstr "回到 %s 的家，西诺伊免费睡觉，醒来体力全满。"
 
 msgid "Back into the wave!"
 msgstr "回到浪里！"
+
+msgid "Back it goes"
+msgstr "放回水里"
 
 msgid "Back on the ring!"
 msgstr "回到圈上！"
@@ -2070,6 +2077,9 @@ msgstr "关闭"
 msgid "Close Call"
 msgstr "死里逃生"
 
+msgid "Close it!"
+msgstr "收网！"
+
 msgid "Close this card to keep fishing."
 msgstr "关闭这张卡片，继续钓鱼。"
 
@@ -2475,6 +2485,11 @@ msgid "%d hearts with merchants in %d towns"
 msgstr "在 %d 个城镇与商人共 %d 颗心"
 
 #, c-format
+msgid "%d inside!"
+msgid_plural "%d inside!"
+msgstr[0] "网住%d条！"
+
+#, c-format
 msgid "%d kind"
 msgid_plural "%d kinds"
 msgstr[0] "%d种"
@@ -2857,6 +2872,9 @@ msgstr "把鱼拖进背包，或者放生。"
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
 msgstr "拖动勺子把叶子和枝条推离杯子。重的要用力推。"
 
+msgid "Drag, then let go to throw"
+msgstr "拖动，然后松手抛出"
+
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "抽丝"
@@ -3061,6 +3079,9 @@ msgstr "空杯酒店"
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
 msgstr "空纳里凝胶瓶"
+
+msgid "Empty!"
+msgstr "空网！"
 
 #. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Empty pockets, empty belly. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Emp’y’pock’ts’, emp’y’bell’"
@@ -4868,6 +4889,13 @@ msgstr "在水道上按住"
 msgid "Hold on tight"
 msgstr "抓紧了"
 
+msgid "Hold to gather the net"
+msgstr "按住把网收拢"
+
+#. data/fight_modes.json: cast_net.hint
+msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
+msgstr "按住把网收拢，拖到要抛的地方再松手：弧线越长，网张得越开。趁鱼群的影子在圈里时收网。"
+
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "按住放线，松开抛竿。把鱼饵落在涟漪里：正中最好。"
@@ -5155,6 +5183,9 @@ msgstr "它用歌声把猎物唤到水边。乘上它歌声的浪，再跟上它
 msgid "It sinks back into the deep. A Sanbi bites at once."
 msgstr "它沉回深处。一条桑比立刻咬钩。"
 
+msgid "It sinks…"
+msgstr "正在下沉…"
+
 msgid "It slipped away"
 msgstr "它溜走了"
 
@@ -5373,6 +5404,12 @@ msgstr "守夜！"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "手指放在移动的圆环上。把手指放在框下面：触点算在它正上方的光标处。"
 
+msgid "Keeper up, the rest back down"
+msgstr "好鱼往上，其余往下"
+
+msgid "Kept!"
+msgstr "留下！"
+
 #, c-format
 msgid "Kind: %s"
 msgstr "类型：%s"
@@ -5504,6 +5541,9 @@ msgstr "交给护卫"
 #, c-format
 msgid "Left behind: %s"
 msgstr "留下：%s"
+
+msgid "Left too long: the catch has rotted."
+msgstr "放太久了：渔获已经烂了。"
 
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
@@ -5644,6 +5684,9 @@ msgstr "石灰白酒店"
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
 msgstr "护线"
+
+msgid "Line set"
+msgstr "延绳已下"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "链接已复制。粘贴到消息或帖子里。"
@@ -6530,6 +6573,9 @@ msgstr "那里还没有可钓的。"
 msgid "Nothing to take."
 msgstr "没什么可拿的。"
 
+msgid "Nothing worth keeping on it."
+msgstr "没有值得留下的。"
+
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
@@ -7303,6 +7349,13 @@ msgstr "普泰纳"
 msgid "*ptoo*"
 msgstr "*呸*"
 
+#. data/fight_modes.json: run_line.hint
+msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
+msgstr "一把一把收延绳：先点左边，再点右边。把每条好鱼往上划进篮子，把小鱼和垃圾往下弹回水里。"
+
+msgid "Pull: left, right, left…"
+msgstr "拉：左、右、左…"
+
 msgid "Pump"
 msgstr "加水"
 
@@ -7745,9 +7798,20 @@ msgstr "快跑"
 msgid "Run for it!"
 msgstr "快跑！"
 
+#, c-format
+msgid "Run it from tomorrow, for %d days, before the catch rots."
+msgstr "从明天起%d天内收上来，别等渔获烂掉。"
+
+msgid "Run line"
+msgstr "收延绳"
+
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
 msgstr "从它们旁边冲过去！"
+
+#. data/fight_modes.json: run_line.name
+msgid "Run the Line"
+msgstr "收延绳"
 
 msgid "RUN!"
 msgstr "快跑！"
@@ -8331,6 +8395,13 @@ msgstr "塞拉梅"
 
 msgid "Services"
 msgstr "服务"
+
+#, c-format
+msgid "Set a line or pots here from the boat, and run it on a later trip: from tomorrow, for %d days."
+msgstr "从船上在这里下延绳或笼子，之后出海时再收：从明天起，%d天内。"
+
+msgid "Set line"
+msgstr "下延绳"
 
 #, c-format
 msgid "Set sail: %s"
@@ -9467,6 +9538,9 @@ msgstr "先和它说话 ▶"
 msgid "Talk with them first"
 msgstr "先和它们说话"
 
+msgid "Tangle!"
+msgstr "缠住了！"
+
 msgid "Tap a place to see the way there."
 msgstr "点一个地方，看看怎么去。"
 
@@ -9910,6 +9984,18 @@ msgstr "传说中的传说。只要鱼守住自己那份约定，它和桑比渔
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "鱼线会自己往上升。拖动网子把浮木和冰块推离浮标。它们有快有慢，从各个角度来，深色的重家伙得用力推。"
 
+msgid "The line set here is ready: pull it up."
+msgstr "这里的延绳可以收了：拉上来吧。"
+
+msgid "The line set here was left too long: the catch has rotted, only junk is left on it."
+msgstr "这里的延绳放得太久：渔获烂了，只剩垃圾。"
+
+msgid "The line snapped!"
+msgstr "延绳断了！"
+
+msgid "The line's in"
+msgstr "延绳收上来了"
+
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
 msgstr "科科纳里那一点点水，其余都被果肉占满。水的颜色说明它有什么用。"
@@ -10271,6 +10357,10 @@ msgstr "扔掉"
 
 msgid "Throw back"
 msgstr "放生"
+
+#. data/fight_modes.json: cast_net.name
+msgid "Throw the Cast Net"
+msgstr "撒手抛网"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
@@ -11313,6 +11403,9 @@ msgstr "错脚旅舍"
 
 msgid "Wrong wood!"
 msgstr "木头不对！"
+
+msgid "Wrong!"
+msgstr "错了！"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

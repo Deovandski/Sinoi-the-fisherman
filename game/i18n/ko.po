@@ -406,6 +406,10 @@ msgstr "우드 피플의 고무 같은 덩굴 한 토막. 밧줄로 쓸 만해�
 msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
 msgstr "찌를 가볍게 건드리기: 처음에는 입질에 탭해도 물고기가 더는 놀라지 않고, 그다음엔 입질이 빨라지며, 놓친 입질에 드는 기력도 줄어든다."
 
+#, c-format
+msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
+msgstr "여기에 주낙을 놓아 두었다. 내일부터 %d일 안에, 잡힌 게 썩기 전에 걷어 올리자."
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "작은 날치. 수면을 스치고 잠기는 동안 물결 안에 두세요."
@@ -1172,6 +1176,9 @@ msgstr "%s의 집으로 돌아온 시노이는 공짜로 자고, 기력이 가�
 
 msgid "Back into the wave!"
 msgstr "파도로 돌아가요!"
+
+msgid "Back it goes"
+msgstr "물로 돌아가"
 
 msgid "Back on the ring!"
 msgstr "고리로 돌아가요!"
@@ -2070,6 +2077,9 @@ msgstr "닫기"
 msgid "Close Call"
 msgstr "아슬아슬"
 
+msgid "Close it!"
+msgstr "닫아!"
+
 msgid "Close this card to keep fishing."
 msgstr "이 카드를 닫으면 계속 낚시해요."
 
@@ -2475,6 +2485,11 @@ msgid "%d hearts with merchants in %d towns"
 msgstr "%d개 마을 상인과 하트 %d개"
 
 #, c-format
+msgid "%d inside!"
+msgid_plural "%d inside!"
+msgstr[0] "%d마리 들었다!"
+
+#, c-format
 msgid "%d kind"
 msgid_plural "%d kinds"
 msgstr[0] "%d종"
@@ -2857,6 +2872,9 @@ msgstr "물고기를 배낭에 넣거나 놓아주세요."
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
 msgstr "숟가락을 끌어 잎과 잔가지를 잔에서 밀어내. 무거운 건 더 세게 밀어."
 
+msgid "Drag, then let go to throw"
+msgstr "끌었다가 놓아서 던지기"
+
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "실 뽑기"
@@ -3061,6 +3079,9 @@ msgstr "빈 잔 호텔"
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
 msgstr "빈 나리 젤 병"
+
+msgid "Empty!"
+msgstr "텅 비었다!"
 
 #. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Empty pockets, empty belly. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Emp’y’pock’ts’, emp’y’bell’"
@@ -4868,6 +4889,13 @@ msgstr "길 위에서 누르고 있어요"
 msgid "Hold on tight"
 msgstr "꽉 잡기"
 
+msgid "Hold to gather the net"
+msgstr "길게 눌러 그물 모으기"
+
+#. data/fight_modes.json: cast_net.hint
+msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
+msgstr "길게 눌러 그물을 모으고, 던질 곳으로 끈 뒤 놓자. 호를 길게 그릴수록 넓게 펼쳐진다. 물고기 떼의 그림자가 고리 안에 있을 때 닫자."
+
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "누르고 있으면 줄이 풀리고, 떼면 던져요. 루어를 물결 안에 떨어뜨리세요: 한가운데가 최고예요."
@@ -5155,6 +5183,9 @@ msgstr "노래로 먹이를 물가로 불러요. 노래의 너울을 타고, 박
 msgid "It sinks back into the deep. A Sanbi bites at once."
 msgstr "그것이 다시 깊은 곳으로 가라앉는다. 곧바로 산비가 문다."
 
+msgid "It sinks…"
+msgstr "가라앉는 중…"
+
 msgid "It slipped away"
 msgstr "놓쳤다"
 
@@ -5373,6 +5404,12 @@ msgstr "망을 봐!"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "움직이는 고리 위에 손가락을 계속 올려 두세요. 손가락은 박스 아래에 두어도 돼요: 터치는 바로 위 커서에서 판정돼요."
 
+msgid "Keeper up, the rest back down"
+msgstr "좋은 놈은 위로, 나머진 아래로"
+
+msgid "Kept!"
+msgstr "챙겼다!"
+
 #, c-format
 msgid "Kind: %s"
 msgstr "종류: %s"
@@ -5504,6 +5541,9 @@ msgstr "호위에게 맡기기"
 #, c-format
 msgid "Left behind: %s"
 msgstr "두고 감: %s"
+
+msgid "Left too long: the catch has rotted."
+msgstr "너무 오래 두었다: 잡힌 게 썩었다."
 
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
@@ -5644,6 +5684,9 @@ msgstr "석회빛 흰 호텔"
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
 msgstr "라인 가드"
+
+msgid "Line set"
+msgstr "주낙을 놓았다"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "링크를 복사했어요. 메시지나 게시물에 붙여 넣으세요."
@@ -6530,6 +6573,9 @@ msgstr "거기선 아직 낚을 게 없어요."
 msgid "Nothing to take."
 msgstr "가져갈 게 없어요."
 
+msgid "Nothing worth keeping on it."
+msgstr "챙길 만한 게 없다."
+
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
@@ -7303,6 +7349,13 @@ msgstr "프타이나"
 msgid "*ptoo*"
 msgstr "*퉤*"
 
+#. data/fight_modes.json: run_line.hint
+msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
+msgstr "주낙을 손으로 번갈아 당기자: 왼쪽, 다음엔 오른쪽을 탭. 좋은 물고기는 위로 밀어 바구니에, 작은 물고기와 쓰레기는 아래로 튕겨 돌려보내자."
+
+msgid "Pull: left, right, left…"
+msgstr "당겨: 왼쪽, 오른쪽, 왼쪽…"
+
 msgid "Pump"
 msgstr "펌프"
 
@@ -7745,9 +7798,20 @@ msgstr "냅다 뛰어"
 msgid "Run for it!"
 msgstr "도망쳐!"
 
+#, c-format
+msgid "Run it from tomorrow, for %d days, before the catch rots."
+msgstr "내일부터 %d일 안에, 잡힌 게 썩기 전에 걷어 올리자."
+
+msgid "Run line"
+msgstr "주낙 걷기"
+
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
 msgstr "옆으로 뛰어 지나가기!"
+
+#. data/fight_modes.json: run_line.name
+msgid "Run the Line"
+msgstr "주낙 걷기"
 
 msgid "RUN!"
 msgstr "뛰어!"
@@ -8331,6 +8395,13 @@ msgstr "세라메"
 
 msgid "Services"
 msgstr "서비스"
+
+#, c-format
+msgid "Set a line or pots here from the boat, and run it on a later trip: from tomorrow, for %d days."
+msgstr "배에서 여기에 주낙이나 통발을 놓고, 다음 낚시 때 걷어 올리자: 내일부터 %d일간."
+
+msgid "Set line"
+msgstr "주낙 놓기"
 
 #, c-format
 msgid "Set sail: %s"
@@ -9467,6 +9538,9 @@ msgstr "먼저 말 걸기 ▶"
 msgid "Talk with them first"
 msgstr "먼저 말 걸기"
 
+msgid "Tangle!"
+msgstr "엉켰다!"
+
 msgid "Tap a place to see the way there."
 msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
 
@@ -9910,6 +9984,18 @@ msgstr "전설 중의 전설. 물고기들이 제 몫을 지키는 한, 산비 �
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "줄은 저절로 올라가요. 그물을 끌어 떠내려오는 나무와 얼음을 찌에서 밀어내세요. 빠른 것도 느린 것도, 온갖 각도에서 와요. 어둡고 무거운 건 더 세게 밀어야 해요."
 
+msgid "The line set here is ready: pull it up."
+msgstr "여기 놓은 주낙을 걷을 때다: 끌어 올리자."
+
+msgid "The line set here was left too long: the catch has rotted, only junk is left on it."
+msgstr "여기 놓은 주낙을 너무 오래 두었다: 잡힌 건 썩고 쓰레기만 남았다."
+
+msgid "The line snapped!"
+msgstr "주낙이 끊어졌다!"
+
+msgid "The line's in"
+msgstr "주낙을 다 걷었다"
+
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
 msgstr "코코나에 든 얼마 안 되는 물. 나머지는 과육이 차지한다. 색이 효과를 알려 준다."
@@ -10271,6 +10357,10 @@ msgstr "버리기"
 
 msgid "Throw back"
 msgstr "놓아주기"
+
+#. data/fight_modes.json: cast_net.name
+msgid "Throw the Cast Net"
+msgstr "투망 던지기"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
@@ -11313,6 +11403,9 @@ msgstr "엉뚱한 발 호스텔"
 
 msgid "Wrong wood!"
 msgstr "나무가 틀렸어!"
+
+msgid "Wrong!"
+msgstr "틀렸다!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

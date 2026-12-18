@@ -406,6 +406,10 @@ msgstr "Sepotong akar getah Wood People. Elok dibuat tali."
 msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
 msgstr "Sentuhan ringan pada pelampung: mula-mula, ketukan semasa ikan mencuit tidak lagi menakutkan ikan, kemudian ia membuat ikan memakan umpan lebih cepat, dan gigitan yang terlepas menelan kurang tenaga."
 
+#, c-format
+msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
+msgstr "Ada rawai dipasang di sini. Tariklah mulai esok, selama %d hari, sebelum tangkapannya busuk."
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "Ikan terbang kecil. Simpan ia dalam ombak semasa ia meluncur dan menyelam."
@@ -1172,6 +1176,9 @@ msgstr "Pulang ke rumah di %s, Sinoi tidur percuma dan bangun dengan tenaga penu
 
 msgid "Back into the wave!"
 msgstr "Kembali ke ombak!"
+
+msgid "Back it goes"
+msgstr "Pulangkan ke air"
 
 msgid "Back on the ring!"
 msgstr "Kembali ke gelang!"
@@ -2070,6 +2077,9 @@ msgstr "Tutup"
 msgid "Close Call"
 msgstr "Nyaris"
 
+msgid "Close it!"
+msgstr "Tutup!"
+
 msgid "Close this card to keep fishing."
 msgstr "Tutup kad ini untuk terus memancing."
 
@@ -2475,6 +2485,11 @@ msgid "%d hearts with merchants in %d towns"
 msgstr "%d hati dengan pedagang di %d pekan"
 
 #, c-format
+msgid "%d inside!"
+msgid_plural "%d inside!"
+msgstr[0] "%d di dalam!"
+
+#, c-format
 msgid "%d kind"
 msgid_plural "%d kinds"
 msgstr[0] "%d jenis"
@@ -2857,6 +2872,9 @@ msgstr "Seret ikan ke dalam beg, atau lepaskannya."
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
 msgstr "Seret sudu untuk menolak daun dan ranting jauh dari cawan. Yang berat perlu tolakan lebih kuat."
 
+msgid "Drag, then let go to throw"
+msgstr "Seret, kemudian lepas untuk melontar"
+
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "Tarik Benang"
@@ -3061,6 +3079,9 @@ msgstr "Hotel Gelas Kosong"
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
 msgstr "Botol kosong gel nari"
+
+msgid "Empty!"
+msgstr "Kosong!"
 
 #. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Empty pockets, empty belly. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Emp’y’pock’ts’, emp’y’bell’"
@@ -4868,6 +4889,13 @@ msgstr "Tahan di lorong"
 msgid "Hold on tight"
 msgstr "Pegang kuat-kuat"
 
+msgid "Hold to gather the net"
+msgstr "Tahan untuk menghimpun jala"
+
+#. data/fight_modes.json: cast_net.hint
+msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
+msgstr "Tahan untuk menghimpun jala, seret ke tempat lontaran dan lepaskan: lengkung yang lebih panjang mengembangkannya lebih luas. Tutup ketika bayang kawanan ikan berada dalam gelang."
+
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "Tekan untuk lepaskan tali, lepas untuk melontar. Jatuhkan umpan dalam riak: tengah paling baik."
@@ -5155,6 +5183,9 @@ msgstr "Ia menyanyi memanggil mangsa ke air. Tunggang alun lagunya, kemudian iku
 msgid "It sinks back into the deep. A Sanbi bites at once."
 msgstr "Ia tenggelam semula ke laut dalam. Seekor Sanbi terus menggigit."
 
+msgid "It sinks…"
+msgstr "Ia tenggelam…"
+
 msgid "It slipped away"
 msgstr "Ia terlepas"
 
@@ -5373,6 +5404,12 @@ msgstr "Berjaga!"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Letak jari di atas gelang yang bergerak. Rehatkan jari di bawah kotak: sentuhan dikira pada kursor tepat di atasnya."
 
+msgid "Keeper up, the rest back down"
+msgstr "Yang baik ke atas, selebihnya ke bawah"
+
+msgid "Kept!"
+msgstr "Disimpan!"
+
 #, c-format
 msgid "Kind: %s"
 msgstr "Jenis: %s"
@@ -5504,6 +5541,9 @@ msgstr "Serahkan kepada pengiring"
 #, c-format
 msgid "Left behind: %s"
 msgstr "Ditinggalkan: %s"
+
+msgid "Left too long: the catch has rotted."
+msgstr "Dibiarkan terlalu lama: tangkapannya sudah busuk."
 
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
@@ -5644,6 +5684,9 @@ msgstr "Hotel Putih Kapur"
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
 msgstr "Penjaga Tali"
+
+msgid "Line set"
+msgstr "Rawai dipasang"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Pautan disalin. Tampal dalam mesej atau hantaran."
@@ -6530,6 +6573,9 @@ msgstr "Belum ada apa nak dipancing di sana."
 msgid "Nothing to take."
 msgstr "Tiada apa untuk diambil."
 
+msgid "Nothing worth keeping on it."
+msgstr "Tiada yang patut disimpan."
+
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
@@ -7303,6 +7349,13 @@ msgstr "Ptaina"
 msgid "*ptoo*"
 msgstr "*ptuih*"
 
+#. data/fight_modes.json: run_line.hint
+msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
+msgstr "Tarik rawai tangan demi tangan: ketik kiri, kemudian kanan. Leret setiap ikan yang baik ke atas ke dalam bakul, dan jentik ikan kecil serta sampah kembali ke bawah."
+
+msgid "Pull: left, right, left…"
+msgstr "Tarik: kiri, kanan, kiri…"
+
 msgid "Pump"
 msgstr "Pam"
 
@@ -7745,9 +7798,20 @@ msgstr "Lari!"
 msgid "Run for it!"
 msgstr "Lari!"
 
+#, c-format
+msgid "Run it from tomorrow, for %d days, before the catch rots."
+msgstr "Tariklah mulai esok, selama %d hari, sebelum tangkapannya busuk."
+
+msgid "Run line"
+msgstr "Tarik rawai"
+
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
 msgstr "Lari melepasi mereka!"
+
+#. data/fight_modes.json: run_line.name
+msgid "Run the Line"
+msgstr "Tarik Rawai"
 
 msgid "RUN!"
 msgstr "LARI!"
@@ -8331,6 +8395,13 @@ msgstr "Serrame"
 
 msgid "Services"
 msgstr "Perkhidmatan"
+
+#, c-format
+msgid "Set a line or pots here from the boat, and run it on a later trip: from tomorrow, for %d days."
+msgstr "Pasang rawai atau bubu di sini dari bot, dan tariklah pada perjalanan kemudian: mulai esok, selama %d hari."
+
+msgid "Set line"
+msgstr "Pasang rawai"
 
 #, c-format
 msgid "Set sail: %s"
@@ -9467,6 +9538,9 @@ msgstr "Bercakap dengannya dahulu ▶"
 msgid "Talk with them first"
 msgstr "Bercakap dengan mereka dahulu"
 
+msgid "Tangle!"
+msgstr "Kusut!"
+
 msgid "Tap a place to see the way there."
 msgstr "Ketik satu tempat untuk lihat jalan ke sana."
 
@@ -9910,6 +9984,18 @@ msgstr "Lagenda segala lagenda. Perjanjiannya dengan nelayan Sanbi masih kekal, 
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "Tali naik sendiri. Seret jaring untuk menolak kayu hanyut dan ais jauh dari pelampung. Ia datang laju dan perlahan, dari setiap arah, dan yang gelap lagi berat perlu ditolak lebih kuat."
 
+msgid "The line set here is ready: pull it up."
+msgstr "Rawai di sini sudah sedia: tariklah."
+
+msgid "The line set here was left too long: the catch has rotted, only junk is left on it."
+msgstr "Rawai di sini dibiarkan terlalu lama: tangkapannya busuk, hanya sampah yang tinggal."
+
+msgid "The line snapped!"
+msgstr "Rawai putus!"
+
+msgid "The line's in"
+msgstr "Rawai sudah ditarik"
+
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
 msgstr "Sedikit air dalam Cocona, isinya mengambil selebihnya. Warnanya menunjukkan kesannya."
@@ -10271,6 +10357,10 @@ msgstr "Buang"
 
 msgid "Throw back"
 msgstr "Lepaskan"
+
+#. data/fight_modes.json: cast_net.name
+msgid "Throw the Cast Net"
+msgstr "Lontar Jala"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
@@ -11313,6 +11403,9 @@ msgstr "Asrama Kaki Salah"
 
 msgid "Wrong wood!"
 msgstr "Kayu salah!"
+
+msgid "Wrong!"
+msgstr "Salah!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"
