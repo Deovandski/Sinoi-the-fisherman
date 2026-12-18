@@ -351,16 +351,9 @@ func _legend_word(roll: Dictionary, day: int, i: int) -> void:
 	var until := day + RoadEvents.legend_days()
 	var id := Quests.add_rumour(_save, str(roll.fish), str(roll.place), until)
 	SaveManager.save_local()
-	var q := Quests.find(_save, id)
-	var v := Quests.view(_save, q)
-	var lines := [str(v.text), tr("It's in your quests now.") if bool(q.get("tracked", false)) else tr("It's in your quests now. Track it in the Journal.")]
-	var card := CatchDialog.new()
-	add_child(card)
-	card.chosen.connect(func(_c: int):
-		card.queue_free()
+	RumourCard.open(self, _save, id, tr("A rumour on the road"), func():
 		_busy = false
-		_after_circle(i), CONNECT_ONE_SHOT)
-	card.open(FishCatalog.art(str(roll.fish) + FishCatalog.LEGEND_SUFFIX, 32), tr("A rumour on the road"), lines, [tr("OK")])   # crowned, as legends are
+		_after_circle(i))
 	Sound.play("ui_tap")
 
 

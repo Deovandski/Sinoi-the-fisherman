@@ -589,8 +589,14 @@ msgstr "고리처럼 몸을 마는 바위 장어. 똬리 사이로 떨어진 뒤
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "돌돌 만 담요와 불빛용 포스트석. 맨땅보다 나아요."
 
+msgid "A rumour at the inn"
+msgstr "여관의 소문"
+
 msgid "A rumour on the road"
 msgstr "길 위의 소문"
+
+msgid "A rumour over a meal"
+msgstr "식사 자리의 소문"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -11060,12 +11066,20 @@ msgid "Wooly Filet Mignon"
 msgstr "울리 필레 미뇽"
 
 #, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "여관의 소문: 전설의 %s이(가) %s에서 목격됐어요. 그곳에선 전설이 %d배 더 자주 물어요, %s까지, 무거운 사파이어 낚싯대로."
+
+#, c-format
 msgid "Word from %s"
 msgstr "%s에서 온 소식"
 
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "길 위의 소문: 전설의 %s이(가) %s에서 목격됐어요. 그곳에선 전설이 %d배 더 자주 물어요, %s까지, 무거운 사파이어 낚싯대로."
+
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "식사 자리의 소문: 전설의 %s이(가) %s에서 목격됐어요. 그곳에선 전설이 %d배 더 자주 물어요, %s까지, 무거운 사파이어 낚싯대로."
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "중요한 소리를 화면 아래에 글자로 보여 줘요: 입질, 줄 끊김, 실수."

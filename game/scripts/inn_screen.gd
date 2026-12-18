@@ -27,13 +27,23 @@ static func go_to_bed(from: Node) -> void:
 
 
 static func _sleep(from: Node, save: Dictionary, id: String) -> void:
+	var place := str(save.get("location", ""))
+	var day := int(save.get("play", {}).get("day", 1))
 	var outcome := Inn.stay(save, id)
 	if outcome == "poor" or outcome == "nowhere":
 		return
 	from.get_node("/root/SaveManager").save_local()
 	Market.after_trip = false
 	# He spits his Steen stick out, gets into bed and snores (issue #171).
-	Bedtime.start(from, id, Trip.scene_after_sleep(outcome), Inn.lore_name(str(save.get("location", "")), id))
+	var to_bed := func(): Bedtime.start(from, id, Trip.scene_after_sleep(outcome), Inn.lore_name(place, id))
+	# Word of a legend at the inn's table (#728), before he goes up: an inn
+	# in town, not home or sleeping rough, and only after a quiet night.
+	if id != Inn.HOME and id != Inn.ROUGH and outcome == "" \
+			and RumourCard.from_town(from, save, place, day, "inn", TranslationServer.translate("A rumour at the inn"), to_bed):
+		from.get_node("/root/SaveManager").save_local()
+		Sound.play("ui_tap")
+		return
+	to_bed.call()
 
 
 func _ready() -> void:

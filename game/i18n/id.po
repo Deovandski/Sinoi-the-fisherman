@@ -589,8 +589,14 @@ msgstr "Belut batu yang melingkar menjadi cincin. Jatuh melewati lilitannya, lal
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "Selimut yang digulung dan batu fost sebagai penerang. Lebih baik dari tanah kosong."
 
+msgid "A rumour at the inn"
+msgstr "Kabar burung di penginapan"
+
 msgid "A rumour on the road"
 msgstr "Kabar burung di jalan"
+
+msgid "A rumour over a meal"
+msgstr "Kabar burung saat makan"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -11060,12 +11066,20 @@ msgid "Wooly Filet Mignon"
 msgstr "Filet Mignon Wooly"
 
 #, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Kabar di penginapan: %s legendaris terlihat di %s. Legendanya menggigit %d kali lebih sering di sana sampai %s, dengan joran safir berat."
+
+#, c-format
 msgid "Word from %s"
 msgstr "Kabar dari %s"
 
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "Kabar di jalan: %s legendaris terlihat di %s. Legendanya menggigit %d kali lebih sering di sana sampai %s, dengan joran safir berat."
+
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Kabar saat makan: %s legendaris terlihat di %s. Legendanya menggigit %d kali lebih sering di sana sampai %s, dengan joran safir berat."
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "Kata-kata di bawah layar untuk suara yang penting: umpan dimakan, tali putus, meleset."

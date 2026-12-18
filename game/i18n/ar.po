@@ -594,8 +594,14 @@ msgstr "ثعبان صخور يلتفّ كحلقة. اسقط عبر لفّاته�
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "بطانية ملفوفة وحجر فوست للإضاءة. أفضل من الأرض العارية."
 
+msgid "A rumour at the inn"
+msgstr "إشاعة في النُّزُل"
+
 msgid "A rumour on the road"
 msgstr "إشاعة على الطريق"
+
+msgid "A rumour over a meal"
+msgstr "إشاعة على الطعام"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -11360,12 +11366,20 @@ msgid "Wooly Filet Mignon"
 msgstr "فيليه مينيون وولي"
 
 #, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "يقال في النُّزُل: شوهد %s أسطوري في %s. تعلق أساطيره هناك أكثر بـ%d مرات حتى %s، بصنارة ياقوت ثقيلة."
+
+#, c-format
 msgid "Word from %s"
 msgstr "أخبار من %s"
 
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "يقال على الطريق: شوهد %s أسطوري في %s. تعلق أساطيره هناك أكثر بـ%d مرات حتى %s، بصنارة ياقوت ثقيلة."
+
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "يقال على الطعام: شوهد %s أسطوري في %s. تعلق أساطيره هناك أكثر بـ%d مرات حتى %s، بصنارة ياقوت ثقيلة."
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "كلمات أسفل الشاشة للأصوات المهمة: تعلّق سمكة، انقطاع الخيط، خطأ."

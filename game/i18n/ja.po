@@ -589,8 +589,14 @@ msgstr "輪になって丸まる岩ウナギ。とぐろの間を落ち、糸に
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "丸めた毛布と、明かり用のフォストストーン。地べたよりはまし。"
 
+msgid "A rumour at the inn"
+msgstr "宿のうわさ"
+
 msgid "A rumour on the road"
 msgstr "道中のうわさ"
+
+msgid "A rumour over a meal"
+msgstr "食事中のうわさ"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -11060,12 +11066,20 @@ msgid "Wooly Filet Mignon"
 msgstr "ウーリーのフィレミニョン"
 
 #, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "宿のうわさ：伝説の%sが%sで目撃された。そこでは伝説級が%d倍かかりやすい（%sまで、重いサファイアの竿で）。"
+
+#, c-format
 msgid "Word from %s"
 msgstr "%s からの知らせ"
 
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "道中のうわさ：伝説の%sが%sで目撃された。そこでは伝説級が%d倍かかりやすい（%sまで、重いサファイアの竿で）。"
+
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "食事中のうわさ：伝説の%sが%sで目撃された。そこでは伝説級が%d倍かかりやすい（%sまで、重いサファイアの竿で）。"
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "大事な音を画面下に文字で表示：ヒット、糸切れ、ミス。"

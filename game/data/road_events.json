@@ -25,10 +25,12 @@
 		"A choice with 'festival' (issue #765) plays that festival's three land games (land_games.json 'festivals'), once a year, and pays its prize.",
 		"'roundie_trade' (issue #756), an effect: the White Roundies understood Sinoi's gestures; they take his best fish and pay back a trinket picked as for a fish worth more (data/roundies.json 'gestures'); the sea's White Roundies add an ordinary one, as for any fish. Not understood, they still trade a trinket for a fish, as when he just gives one.",
 		"'steen' (issue #760), an effect: that many Steen bundles for his habit (he chews one at once if he was going without). Won Forage the Wilds by the road (wild_steen) gives them: Steen grows only in the wild, below about a kilometre up (Flora.md). Steen is never sold: not a thing Sinoi would ever do (Deovandski, issue #901).",
-		"'legend' (issue #828, the road half of #728): word on the road that a legendary fish was seen at a fishing place near the road. It pops up and becomes a quest; for 'legend_rumour.days' days that fish's legends bite 'boost' times as often there."
+		"'legend' (issue #828, the road half of #728): word on the road that a legendary fish was seen at a fishing place near the road. It pops up and becomes a quest; for 'legend_rumour.days' days that fish's legends bite 'boost' times as often there.",
+		"The town half of #728: a night at a town's inn, or a meal at its restaurant, brings word of a legend 'legend_rumour.town' of the time, about a fishing place in that town or one road away (RoadEvents.town_word, a seeded roll of the day and the town, #636).",
+		"Deovandski, 2026-12-18: the boost is 5 times, and about 1 road event, inn night or meal in 4 brings a rumour: 'legend' is 0.06 of the circles, about a quarter of the road's events (encounter 0.10 + omen 0.07 + legend 0.06)."
 	],
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
-	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.04, "forage": 0.06},
+	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.06, "forage": 0.06},
 	"forage": [
 		{"item": "junk_cocona", "regions": ["Sanbi Coast & Swamps", "Forway Plains & Roads"], "count": [1, 1]},
 		{"item": "junk_gosutam", "regions": ["Freeish Forests", "Sanbi Coast & Swamps"], "count": [1, 2]},
@@ -36,7 +38,7 @@
 		{"item": "junk_lehuj", "regions": ["Forway Plains & Roads", "Buhraies Plains", "Freeish Forests", "Sanbi Coast & Swamps"], "count": [1, 2]},
 		{"item": "junk_emerenthy", "regions": ["Freeish Forests"], "count": [1, 3]}
 	],
-	"legend_rumour": {"days": 4, "boost": 6.0},
+	"legend_rumour": {"days": 4, "boost": 5.0, "town": 0.25},
 	"school": {"water": "ocean", "bigger": 1.0, "streak": 5},
 	"seasons": {
 		"spring": {"rate": 1.0, "kinds": {"fauna": 2}},

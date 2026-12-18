@@ -589,8 +589,14 @@ msgstr "盘成一圈的岩鳗。穿过它的盘绕落下去，再解开它在你
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "一条卷起来的毯子，加一块照明用的福斯特石。总比光秃秃的地面强。"
 
+msgid "A rumour at the inn"
+msgstr "客栈里的传闻"
+
 msgid "A rumour on the road"
 msgstr "路上的传闻"
+
+msgid "A rumour over a meal"
+msgstr "饭桌上的传闻"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -11060,12 +11066,20 @@ msgid "Wooly Filet Mignon"
 msgstr "伍利菲力牛排"
 
 #, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "客栈里的传闻：传说中的%s在%s被人见到。它的传说级在那里上钩的机会是平时的%d倍，直到%s，需用重型蓝宝石竿。"
+
+#, c-format
 msgid "Word from %s"
 msgstr "来自 %s 的消息"
 
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "路上的传闻：传说中的%s在%s被人见到。它的传说级在那里上钩的机会是平时的%d倍，直到%s，需用重型蓝宝石竿。"
+
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "饭桌上的传闻：传说中的%s在%s被人见到。它的传说级在那里上钩的机会是平时的%d倍，直到%s，需用重型蓝宝石竿。"
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "重要的声音会在屏幕底部显示文字：咬钩、断线、失误。"

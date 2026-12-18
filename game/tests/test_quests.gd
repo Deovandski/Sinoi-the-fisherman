@@ -12,6 +12,7 @@ func _init() -> void:
 	_test_tracking()
 	_test_every_quest()
 	_test_rumours()
+	_test_town_rumours()
 	_test_achievements()
 	_test_contract_kept()
 	_test_contract_broken()
@@ -98,6 +99,41 @@ func _test_rumours() -> void:
 		rng.seed = k
 		told += 1 if FishCatalog.is_legend(Trip.age_roll(fish, {"kind": "ocean", "place": str(word.place)}, 1, false, {"rarity": 0.0}, rng, false, 6.0)) else 0
 	_check(told > plain * 3, "the bite roll takes the boost (%d legends against %d)" % [told, plain])
+
+
+## Word of a legend in town (#728; Deovandski, 2026-12-18: 5 times as often,
+## about 1 in 4): a night at an inn or a meal brings it, the same for the same
+## day and town, about a place in town or one road away, and its quest says
+## where he heard it.
+func _test_town_rumours() -> void:
+	_check(is_equal_approx(RoadEvents.legend_boost(), 5.0), "a rumour's legends bite 5 times as often")
+	var heard := 0
+	var near_ok := true
+	for day in range(1, 401):
+		var word := RoadEvents.town_word("Forway", day, "inn")
+		_check(word == RoadEvents.town_word("Forway", day, "inn"), "the same day and town hear the same (#636)")
+		if word.is_empty():
+			continue
+		heard += 1
+		var place := str(word.place)
+		var one_road := place == "Forway"
+		for r in Travel.routes():
+			if (str(r.from) == "Forway" and str(r.to) == place) or (str(r.to) == "Forway" and str(r.from) == place):
+				one_road = true
+		near_ok = near_ok and one_road and not Travel.fishing(place).is_empty() \
+			and FishCatalog.can_be_legend(FishCatalog.entry(str(word.fish)))
+	_check(heard > 60 and heard < 140, "about 1 night in 4 brings word (%d of 400)" % heard)
+	_check(near_ok, "about a fishing place in town or one road away, and a fish that can be a legend")
+	var save := _save()
+	var word := {}
+	for day in range(1, 50):
+		word = RoadEvents.town_word("Sanbi", day, "meal")
+		if not word.is_empty():
+			break
+	var id := Quests.add_rumour(save, str(word.fish), str(word.place), 9, "meal")
+	_check(str(Quests.find(save, id).get("from", "")) == "meal", "the quest keeps where he heard it")
+	_check(str(Quests.view(save, Quests.find(save, id)).text).begins_with("Word over a meal"), "and says so")
+	_check(Quests.heard(save, str(word.fish), str(word.place)), "the same word is already heard")
 
 
 func _test_achievements() -> void:

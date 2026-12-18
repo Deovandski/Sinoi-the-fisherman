@@ -165,6 +165,9 @@ func _eat(d: Dictionary) -> void:
 	_note_color = Color("63c74d")
 	get_node("/root/SaveManager").save_local()
 	_build()
+	# Word of a legend over the meal (#728).
+	if RumourCard.from_town(self, _save, place, int(_save.play.get("day", 1)), "meal", tr("A rumour over a meal"), Callable()):
+		get_node("/root/SaveManager").save_local()
 
 
 func _take(d: Dictionary) -> void:
