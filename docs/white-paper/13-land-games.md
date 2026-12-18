@@ -117,6 +117,15 @@ The World Lore's dart game (Sports, Games and Passtime.md: everyone plays at onc
 - **In the tavern:** every tavern, a 7-pearl prize. Festivals are #765's.
 - The CPU, which watches where the rival throws and keeps darts in hand to answer his, wins 16 of 20 nights at skill 0 and all 20 at skill 10 on the tavern's difficulty *(the numbers are Claude's first guess)*.
 
+## Forage the Wilds ([#760](https://github.com/Deovandski/Sinoi-the-fisherman/issues/760))
+
+Steen grows only in the wild, below about a kilometre up, and nobody has managed to farm it (Flora.md › Steen); Sinoi can't go a day without it (#435). Deovandski approved it on 2026-12-13.
+
+- **The game** (`forage`, its own land engine): a patch of a dozen plants, a few of them Steen. Tap a Steen to pick it (a controller moves a cursor and picks with A). Each one fills the meter a step; a weed drains it a little and shakes. Pick every Steen in a patch and a new one grows. Every plant is the same green, give or take, so only the **shape** tells, as the ticket asks: Steen is a fan of seven narrow leaflets with toothed edges. The easy weeds are clover, a fern and a rosette; the close ones are a toothed fan of five and a fan of seven broad, smooth leaves. Nothing points at the Steen: telling it apart is the game.
+- **By season:** the share of close look-alikes grows through the year (spring 10%, summer 25%, fall 45%, winter 65%), through a new `seasons` field on a land game, tuning the road passes for the season it's played in.
+- **On the road:** a new good event, **Wild Steen** (the plains, the Freeish forests and the Sanbi coast): forage, or walk on. Won: 2 Steen bundles for his habit (a new road effect, `steen`; he chews one at once if he was going without) and 1 XP. Lost: an energy bar spent looking. Selling Steen isn't in the game yet: the bundles go to his habit.
+- The CPU looks over the patch before each pick and now and then a close look-alike fools it: at the road's difficulty it wins 17 of 20 at skill 0 and every time from skill 2, all 20 in spring and 14 in winter at skill 5 *(the numbers are Claude's first guess)*.
+
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
 Research by Deovandski and Claude. The stress test once had nobody win Ride the Swell in time. Wave Ride's retune (#338, a smooth landing fills 0.16, was 0.08) fixed that for the escape too, because the escape had no tuning of its own. That left a cliff: at the road's difficulty, a middling CPU (skill 5) won 1 ride in 30, and a good one (skill 7) won 27.

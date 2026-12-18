@@ -492,6 +492,10 @@ msgstr "ليلة على الطريق تحت النجوم."
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "كعكة خبز غير حلوة كثيرًا، بحجم قبضتين."
 
+#. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
+msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
+msgstr "رقعة من النباتات البرية على جانب الطريق، وأنف سينوي يرتعش: في مكان ما هناك ينمو الستين، بين أعشاب تشبهه تمامًا."
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "قطعة من مخلوق هاش تُعدّ دليلًا: %s للواحدة."
@@ -3559,6 +3563,15 @@ msgstr "عجينة طعام"
 msgid "FoodShare Inn"
 msgstr "نُزل تقاسم الطعام"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Forage for Steen"
+msgstr "ابحث عن الستين"
+
+#. data/fight_modes.json: forage.name
+#. data/land_games.json: forage_the_wilds.name (a land game: Sinoi off the line)
+msgid "Forage the Wilds"
+msgstr "جمع البرية"
+
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
 msgstr "طلاء أخضر الغابة"
@@ -5200,6 +5213,9 @@ msgstr "خردة: %s"
 
 msgid "Just a ripple"
 msgstr "مجرد تموّج"
+
+msgid "Just a weed"
+msgstr "مجرد عشبة"
 
 msgid "Just begun"
 msgstr "بدأ للتو"
@@ -6908,6 +6924,16 @@ msgid "Pick up"
 msgstr "التقط"
 
 #, c-format
+msgid "Picked %d bundle of Steen."
+msgid_plural "Picked %d bundles of Steen."
+msgstr[0] "قطف %d حزمة من الستين."
+msgstr[1] "قطف %d حزمة من الستين."
+msgstr[2] "قطف %d حزمتين من الستين."
+msgstr[3] "قطف %d حزم من الستين."
+msgstr[4] "قطف %d حزمة من الستين."
+msgstr[5] "قطف %d حزمة من الستين."
+
+#, c-format
 msgid "Picked: %s"
 msgstr "المختار: %s"
 
@@ -8237,6 +8263,9 @@ msgstr[5] "يمضغ سينوي حزمة فورًا ويهدأ. ستين يكفي
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "يمضغ سينوي حزمة ستين كل صباح من تلقاء نفسه. بدونها يسوء حاله كل يوم: معارك أصعب، ونوم سيئ، ثم أسعار رديئة. يغلو ثمنه كلما بعُد السوق عن سانبي."
 
+msgid "Sinoi chews one at once. Calm again."
+msgstr "يمضغ سينوي واحدة في الحال. هدأ من جديد."
+
 #, c-format
 msgid "Sinoi cleaned the %s: %s."
 msgstr "نظّف سينوي %s: %s."
@@ -8764,6 +8793,10 @@ msgstr "يأتي الستين من حول سانبي: كلما بعُدت الم
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "ينمو الستين بريًّا حول سانبي، لذا هو أرخص هنا. يمضغ سينوي حزمة كل صباح."
 
+#, c-format
+msgid "Steen picked: %d"
+msgstr "الستين المقطوف: %d"
+
 msgid "Steen Sellers"
 msgstr "بائعو ستين"
 
@@ -8774,6 +8807,9 @@ msgstr "عود ستين"
 #. data/junk.json: junk_hash_steen_stick.lore (a line about it)
 msgid "Steen that grew warped by the water. Not even Sinoi will chew it: only scientists buy it, as a curio."
 msgstr "ستين نما معوجًّا عند الماء. حتى سينوي لا يمضغه: لا يشتريه إلا العلماء، كتحفة غريبة."
+
+msgid "Steen!"
+msgstr "ستين!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
@@ -10343,6 +10379,10 @@ msgstr "مشيًا"
 msgid "Walk down the Cliff Walk"
 msgstr "انزل ممشى الجرف"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Walk on"
+msgstr "امضِ"
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr "خذ الطريق الطويل"
@@ -10614,6 +10654,15 @@ msgstr "إطار عريض: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "نوافذ إصابة وأهداف أوسع في ألعاب الإيقاع والنقر."
+
+#. data/road_events.json: wild_steen.title (an event on the road; kid friendly, plain words)
+msgid "Wild Steen"
+msgstr "ستين بري"
+
+#. data/fight_modes.json: forage.hint
+#. data/land_games.json: forage_the_wilds.hint (how to play it)
+msgid "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment."
+msgstr "يختبئ الستين البري بين أعشاب تشبهه. الستين مروحة من سبع وريقات ضيقة بحواف مسننة: انقره لتقطفه. العشبة تضيع عليك لحظة."
 
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."

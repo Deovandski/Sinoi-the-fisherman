@@ -487,6 +487,10 @@ msgstr "Một đêm trên đường dưới bầu trời sao."
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "Bánh mì ngọt vừa phải, to bằng hai nắm tay."
 
+#. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
+msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
+msgstr "Một khoảnh cây dại bên đường, và mũi Sinoi giật giật: đâu đó trong đó có Steen, lẫn giữa đám cỏ dại trông y hệt."
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "Một mảnh sinh vật Hash được tính là bằng chứng: %s mỗi mảnh."
@@ -3384,6 +3388,15 @@ msgstr "Thức ăn dạng bột"
 msgid "FoodShare Inn"
 msgstr "Quán trọ Chia Cơm"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Forage for Steen"
+msgstr "Tìm Steen"
+
+#. data/fight_modes.json: forage.name
+#. data/land_games.json: forage_the_wilds.name (a land game: Sinoi off the line)
+msgid "Forage the Wilds"
+msgstr "Hái lượm nơi hoang dã"
+
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
 msgstr "Sơn xanh rừng"
@@ -4985,6 +4998,9 @@ msgstr "Rác: %s"
 
 msgid "Just a ripple"
 msgstr "Chỉ là gợn nước"
+
+msgid "Just a weed"
+msgstr "Chỉ là cỏ dại"
 
 msgid "Just begun"
 msgstr "Mới bắt đầu"
@@ -6673,6 +6689,11 @@ msgid "Pick up"
 msgstr "Nhặt lên"
 
 #, c-format
+msgid "Picked %d bundle of Steen."
+msgid_plural "Picked %d bundles of Steen."
+msgstr[0] "Đã hái %d bó Steen."
+
+#, c-format
 msgid "Picked: %s"
 msgstr "Đã chọn: %s"
 
@@ -7972,6 +7993,9 @@ msgstr[0] "Sinoi nhai ngay một bó và bình tĩnh lại. Còn Steen cho %d ng
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "Mỗi sáng Sinoi tự nhai một bó Steen. Không có nó, anh ấy tệ hơn mỗi ngày: trận đấu khó hơn, ngủ kém, rồi bán được giá thấp. Chợ càng xa Sanbi thì càng đắt."
 
+msgid "Sinoi chews one at once. Calm again."
+msgstr "Sinoi nhai ngay một bó. Bình tĩnh trở lại."
+
 #, c-format
 msgid "Sinoi cleaned the %s: %s."
 msgstr "Sinoi đã làm con %s: %s."
@@ -8489,6 +8513,10 @@ msgstr "Steen đến từ quanh Sanbi: càng xa, đường đi càng cộng thê
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "Steen mọc hoang quanh Sanbi, nên ở đây rẻ nhất. Mỗi sáng Sinoi nhai một bó."
 
+#, c-format
+msgid "Steen picked: %d"
+msgstr "Steen đã hái: %d"
+
 msgid "Steen Sellers"
 msgstr "Người bán Steen"
 
@@ -8499,6 +8527,9 @@ msgstr "Cọng Steen"
 #. data/junk.json: junk_hash_steen_stick.lore (a line about it)
 msgid "Steen that grew warped by the water. Not even Sinoi will chew it: only scientists buy it, as a curio."
 msgstr "Steen mọc cong queo bên bờ nước. Đến Sinoi cũng không nhai: chỉ nhà khoa học mua, làm đồ lạ."
+
+msgid "Steen!"
+msgstr "Steen!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
@@ -10063,6 +10094,10 @@ msgstr "Đi bộ"
 msgid "Walk down the Cliff Walk"
 msgstr "Đi xuống Lối Vách Đá"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Walk on"
+msgstr "Đi tiếp"
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr "Đi đường vòng xa"
@@ -10324,6 +10359,15 @@ msgstr "Khung rộng: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "Khung trúng và mục tiêu rộng hơn trong các trò nhịp điệu và chạm."
+
+#. data/road_events.json: wild_steen.title (an event on the road; kid friendly, plain words)
+msgid "Wild Steen"
+msgstr "Steen hoang"
+
+#. data/fight_modes.json: forage.hint
+#. data/land_games.json: forage_the_wilds.hint (how to play it)
+msgid "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment."
+msgstr "Steen hoang trốn giữa đám cỏ dại giống nó. Steen là một chiếc quạt gồm bảy lá chét hẹp, mép có răng cưa: chạm vào để hái. Cỏ dại làm mất một chút thời gian."
 
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."

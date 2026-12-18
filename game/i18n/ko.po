@@ -487,6 +487,10 @@ msgstr "별 아래 길 위에서 보낸 밤."
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "너무 달지 않은 빵 케이크. 주먹 두 개만 하다."
 
+#. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
+msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
+msgstr "길가에 야생 풀숲이 있고, 시노이의 코가 씰룩인다. 저 안 어딘가에 똑같이 생긴 잡초에 섞여 스틴이 자라고 있다."
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "해시 생물의 조각은 증거가 된다: 하나에 %s."
@@ -3384,6 +3388,15 @@ msgstr "휴대 반죽"
 msgid "FoodShare Inn"
 msgstr "음식 나눔 여관"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Forage for Steen"
+msgstr "스틴 찾기"
+
+#. data/fight_modes.json: forage.name
+#. data/land_games.json: forage_the_wilds.name (a land game: Sinoi off the line)
+msgid "Forage the Wilds"
+msgstr "야생 채집"
+
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
 msgstr "숲 초록 칠"
@@ -4985,6 +4998,9 @@ msgstr "쓰레기: %s"
 
 msgid "Just a ripple"
 msgstr "그냥 물결이에요"
+
+msgid "Just a weed"
+msgstr "그냥 잡초"
 
 msgid "Just begun"
 msgstr "막 시작"
@@ -6673,6 +6689,11 @@ msgid "Pick up"
 msgstr "집기"
 
 #, c-format
+msgid "Picked %d bundle of Steen."
+msgid_plural "Picked %d bundles of Steen."
+msgstr[0] "스틴 %d다발을 땄다."
+
+#, c-format
 msgid "Picked: %s"
 msgstr "고른 것: %s"
 
@@ -7972,6 +7993,9 @@ msgstr[0] "시노이가 바로 한 다발을 씹고 진정했다. 스틴이 %d�
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "시노이는 매일 아침 알아서 스틴 한 묶음을 씹는다. 없으면 날마다 나빠진다: 싸움이 어려워지고, 잠을 설치고, 그다음엔 값을 덜 받는다. 산비에서 먼 시장일수록 비싸다."
 
+msgid "Sinoi chews one at once. Calm again."
+msgstr "시노이가 바로 하나 씹는다. 다시 차분해졌다."
+
 #, c-format
 msgid "Sinoi cleaned the %s: %s."
 msgstr "시노이가 %s을(를) 손질했다: %s."
@@ -8489,6 +8513,10 @@ msgstr "스틴은 산비 주변에서 온다: 멀수록 운송비가 값에 더�
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "스틴은 산비 주변에서 야생으로 자라서 여기가 가장 싸다. 시노이는 매일 아침 한 묶음을 씹는다."
 
+#, c-format
+msgid "Steen picked: %d"
+msgstr "딴 스틴: %d"
+
 msgid "Steen Sellers"
 msgstr "스틴 상인"
 
@@ -8499,6 +8527,9 @@ msgstr "스틴 줄기"
 #. data/junk.json: junk_hash_steen_stick.lore (a line about it)
 msgid "Steen that grew warped by the water. Not even Sinoi will chew it: only scientists buy it, as a curio."
 msgstr "물가에서 비뚤게 자란 스틴. 시노이조차 씹지 않는다. 학자만 사 간다, 신기한 물건으로."
+
+msgid "Steen!"
+msgstr "스틴!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
@@ -10063,6 +10094,10 @@ msgstr "걷기"
 msgid "Walk down the Cliff Walk"
 msgstr "절벽 계단길 내려가기"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Walk on"
+msgstr "계속 가기"
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr "멀리 돌아가기"
@@ -10324,6 +10359,15 @@ msgstr "넓은 테두리: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "리듬과 터치 게임에서 판정 범위와 목표가 넓어져요."
+
+#. data/road_events.json: wild_steen.title (an event on the road; kid friendly, plain words)
+msgid "Wild Steen"
+msgstr "야생 스틴"
+
+#. data/fight_modes.json: forage.hint
+#. data/land_games.json: forage_the_wilds.hint (how to play it)
+msgid "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment."
+msgstr "야생 스틴은 닮은 잡초 사이에 숨어 있다. 스틴은 가장자리가 톱니 같은 좁은 작은잎 일곱 장이 부채처럼 펼쳐져 있다. 탭해서 따자. 잡초를 건드리면 잠깐 시간을 버린다."
 
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
