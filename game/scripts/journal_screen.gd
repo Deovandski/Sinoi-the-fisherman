@@ -4,8 +4,10 @@ extends Control
 ## as in the fish pop-up). A caught fish shows its best quality as stars and
 ## four tiles (Deovandski chose "C, tiles", #445): how many, the biggest, the
 ## average payoff (in balls) and the day it was first caught; hold one for
-## the sentence. Then the region, and a short lore teaser (see CLAUDE.md,
-## "Nudge the lore"; its "Read more" button went in #458). Fish not caught yet show "???" and where they're seen.
+## the sentence. Then its waters as chips (WaterChips, issue #923: where he's
+## caught it first, in gold; the first 3 and "+N"), and a short lore teaser
+## (see CLAUDE.md, "Nudge the lore"; its "Read more" button went in #458).
+## Fish not caught yet show "???", and their waters only once Fish sense knows them.
 ## The Merchants page (issue #282) is the overview of Sinoi's hearts with
 ## every town's merchants, on a map and in hints (issue #462).
 ## The Quests page (issues #723, #826; Deovandski: "Have it be part of the
@@ -290,7 +292,6 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	column.add_theme_constant_override("separation", 1)
 	panel.add_child(column)
 	var caught := int(e.get("caught", 0))
-	var region := str(fish.get("region", ""))
 	# Fish sense (issue #82): where and when it bites, once Sinoi has a sense for it.
 	var sense := ""
 	if Skills.sensed(SaveManager.data).has(str(fish.id)):
@@ -313,8 +314,10 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	if caught == 0:
 		name.text = "???"
 		name.add_theme_color_override("font_color", Color("6fa3c0"))
-		column.add_child(_line(tr("Seen around %s. Not caught yet.") % tr(region) if region != "" else tr("Not caught yet."), Color("6fa3c0")))
+		column.add_child(_line(tr("Not caught yet."), Color("6fa3c0")))
+		# Its waters only once it's known (issue #923, Deovandski: "Nothing until known"): Fish sense knows it.
 		if sense != "":
+			column.add_child(WaterChips.make(fish, []))
 			column.add_child(_line(sense, Color("63c74d"), true))
 		return panel
 	name.text = tr(str(fish.name))
@@ -357,18 +360,8 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 	var shiny := int(e.get("shiny", 0))
 	if shiny > 0:
 		column.add_child(_line(tr_n("%d shiny one caught in Fost Run.", "%d shiny ones caught in Fost Run.", shiny) % shiny, Color("fff1a8")))
-	if region != "":
-		var where := HBoxContainer.new()
-		where.add_theme_constant_override("separation", 2)
-		var pin := TextureRect.new()
-		pin.texture = HudIcons.icon("pin")
-		pin.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		pin.custom_minimum_size = Vector2(9, 9)
-		where.add_child(pin)
-		where.add_child(_line(tr(region), Color("9fc3d6")))
-		where.mouse_filter = Control.MOUSE_FILTER_STOP
-		Explain.attach(where, fish_name, tr("Region: %s") % tr(region), HudIcons.icon("pin"))
-		column.add_child(where)
+	# Its waters as chips (issue #923): where he's caught it first, in gold.
+	column.add_child(WaterChips.make(fish, e.get("waters", [])))
 	# Another name people use for it (the Dock Sanbi's "Rock Sanbi", issue #268).
 	if str(fish.get("aka", "")) != "":
 		column.add_child(_line(tr("Also called: %s") % tr(str(fish.aka))))

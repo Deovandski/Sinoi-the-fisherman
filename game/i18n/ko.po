@@ -1017,11 +1017,23 @@ msgstr "뒤집힌 수레, 식은 불, 찢긴 자루: 산적들이 서둘러 떠�
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "올빼미 눈의 밤 물고기. 얼음 아래에서 까딱여 올리고, 미끄러져 달아날 때 물살 안에 붙잡아 두세요."
 
+msgid "Any lake"
+msgstr "어느 호수든"
+
+msgid "Any ocean"
+msgstr "어느 바다든"
+
+msgid "Any river"
+msgstr "어느 강이든"
+
 msgid "Any sale here now fills the next heart."
 msgstr "지금 여기서 무엇이든 팔면 다음 하트가 차요."
 
 msgid "Any sale now"
 msgstr "아무거나 팔면"
+
+msgid "Any shore"
+msgstr "어느 물가든"
 
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
@@ -3344,6 +3356,10 @@ msgstr "릴에 라쿠자 젤을 바르고 눈 속에서 낚시하세요."
 msgid "Fish with them"
 msgstr "같이 낚시하기"
 
+#, c-format
+msgid "Fished from %s."
+msgstr "%s에서 낚는다."
+
 #. data/achievements.json: the fishing group (a tab on the Achievements screen)
 msgid "Fishing"
 msgstr "낚시"
@@ -4292,6 +4308,10 @@ msgstr "해시 암비루"
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "해시 바그나주"
+
+#, c-format
+msgid "Hash band %d."
+msgstr "해시 등급 %d."
 
 #. data/fish.json: hash_botoruka.name
 msgid "Hash Botoruka"
@@ -6242,6 +6262,9 @@ msgstr "배낭에 다 있지 않음"
 msgid "Not all of it fit in the backpack: the rest is in his hands."
 msgstr "배낭에 다 들어가지 않았다. 나머지는 손에 들었다."
 
+msgid "Not caught here yet."
+msgstr "아직 여기서 못 잡았어요."
+
 msgid "Not caught yet."
 msgstr "아직 못 잡았어요."
 
@@ -7278,10 +7301,6 @@ msgstr "%s에 다시 채우기"
 msgid "Refilled."
 msgstr "다시 채웠다."
 
-#, c-format
-msgid "Region: %s"
-msgstr "지역: %s"
-
 msgid "Reload"
 msgstr "새로고침"
 
@@ -7731,6 +7750,10 @@ msgstr "무사!"
 msgid "Sail skiff"
 msgstr "돛단 작은 배"
 
+#, c-format
+msgid "Sailed to from %s."
+msgstr "%s에서 배로 간다."
+
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "선원들은 갑판의 통에 살아 있는 암비루를 길러요. 몸부림치기 시작하면 항구로 돌아가요. 이틀 뒤 폭풍이 와요."
@@ -7988,10 +8011,6 @@ msgstr "오’늘’바’다’잔’잔’하’네’"
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr "구간 %d/%d: %s"
-
-#, c-format
-msgid "Seen around %s. Not caught yet."
-msgstr "%s 근처에서 목격. 아직 못 잡았어요."
 
 #. data/fish.json: seijau.name
 msgid "Seijau"
@@ -8269,6 +8288,9 @@ msgstr "시노이가 쓰러졌어요"
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 가로막는 것을 피하고, 위로 밀어 통나무를 넘어요. 거품을 잡으면 빨라져요."
+
+msgid "Sinoi doesn't fish here."
+msgstr "시노이는 여기서 낚시하지 않는다."
 
 msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "시노이는 음식을 먹지, 팔지 않는다"
@@ -11025,6 +11047,9 @@ msgstr "지금 %s에 있다."
 #, c-format
 msgid "You're tracking %d already: stop one first."
 msgstr "이미 %d개를 추적 중이에요: 먼저 하나를 그만두세요."
+
+msgid "You've caught it here."
+msgstr "여기서 잡은 적이 있다."
 
 #, c-format
 msgid "Young %s"

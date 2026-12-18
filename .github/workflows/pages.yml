@@ -82,6 +82,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_illustrations.gd
           ~/godot/godot --headless --path game -s res://tests/test_steen.gd
           ~/godot/godot --headless --path game -s res://tests/test_photo.gd
+          ~/godot/godot --headless --path game -s res://tests/test_water_chips.gd
           ~/godot/godot --headless --path game -s res://tests/test_sinoi_status.gd
           ~/godot/godot --headless --path game -s res://tests/test_bite_watch.gd
           ~/godot/godot --headless --path game -s res://tests/test_battery.gd

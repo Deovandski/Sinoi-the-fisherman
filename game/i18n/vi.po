@@ -1017,11 +1017,23 @@ msgstr "Một chiếc xe bị lật, đống lửa đã nguội, bao tải rách
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "Cá đêm mắt cú. Giật nó lên qua lớp băng, rồi giữ nó trong dòng nước khi nó lướt đi."
 
+msgid "Any lake"
+msgstr "Hồ nào cũng có"
+
+msgid "Any ocean"
+msgstr "Biển nào cũng có"
+
+msgid "Any river"
+msgstr "Sông nào cũng có"
+
 msgid "Any sale here now fills the next heart."
 msgstr "Giờ bán gì ở đây cũng làm đầy trái tim tiếp theo."
 
 msgid "Any sale now"
 msgstr "Bán gì cũng đầy"
+
+msgid "Any shore"
+msgstr "Bờ nào cũng có"
 
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
@@ -3344,6 +3356,10 @@ msgstr "Câu trong tuyết với gel Rakuja trên ống cuộn."
 msgid "Fish with them"
 msgstr "Câu cùng họ"
 
+#, c-format
+msgid "Fished from %s."
+msgstr "Câu từ %s."
+
 #. data/achievements.json: the fishing group (a tab on the Achievements screen)
 msgid "Fishing"
 msgstr "Câu cá"
@@ -4292,6 +4308,10 @@ msgstr "Hash Ambiru"
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "Hash Bagnazu"
+
+#, c-format
+msgid "Hash band %d."
+msgstr "Mức Hash %d."
 
 #. data/fish.json: hash_botoruka.name
 msgid "Hash Botoruka"
@@ -6242,6 +6262,9 @@ msgstr "Chưa đủ trong ba lô"
 msgid "Not all of it fit in the backpack: the rest is in his hands."
 msgstr "Không phải tất cả vừa ba lô: phần còn lại cậu cầm trên tay."
 
+msgid "Not caught here yet."
+msgstr "Chưa câu được ở đây."
+
 msgid "Not caught yet."
 msgstr "Chưa câu được."
 
@@ -7278,10 +7301,6 @@ msgstr "Nạp lại với giá %s"
 msgid "Refilled."
 msgstr "Đã nạp lại."
 
-#, c-format
-msgid "Region: %s"
-msgstr "Vùng: %s"
-
 msgid "Reload"
 msgstr "Tải lại"
 
@@ -7731,6 +7750,10 @@ msgstr "An toàn!"
 msgid "Sail skiff"
 msgstr "Thuyền buồm nhỏ"
 
+#, c-format
+msgid "Sailed to from %s."
+msgstr "Đi thuyền ra từ %s."
+
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "Thủy thủ nuôi một con Ambiru sống trong thùng trên boong. Khi nó bắt đầu quẫy, họ quay về cảng: hai ngày sau bão tới."
@@ -7988,10 +8011,6 @@ msgstr "Hôm’nay’biển’lặng’"
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr "Đoạn %d/%d: %s"
-
-#, c-format
-msgid "Seen around %s. Not caught yet."
-msgstr "Thấy quanh %s. Chưa câu được."
 
 #. data/fish.json: seijau.name
 msgid "Seijau"
@@ -8269,6 +8288,9 @@ msgstr "Sinoi đã gục ngã"
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "Sinoi lao qua. Vuốt trái hoặc phải để đổi làn tránh những thứ cản đường, vuốt lên để nhảy qua khúc gỗ. Nhặt bong bóng để tăng tốc."
+
+msgid "Sinoi doesn't fish here."
+msgstr "Sinoi không câu ở đây."
 
 msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "Sinoi ăn đồ ăn của mình, không bán"
@@ -11025,6 +11047,9 @@ msgstr "Bạn đang ở %s."
 #, c-format
 msgid "You're tracking %d already: stop one first."
 msgstr "Bạn đã theo dõi %d rồi: bỏ một cái trước."
+
+msgid "You've caught it here."
+msgstr "Bạn đã câu được nó ở đây."
 
 #, c-format
 msgid "Young %s"

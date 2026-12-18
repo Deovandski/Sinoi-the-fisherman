@@ -1032,11 +1032,23 @@ msgstr "عربة مقلوبة، ونار باردة، وأكياس ممزّقة:
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "سمكة ليل بعيني بومة. حرّكها لأعلى عبر الجليد، ثم أبقها داخل التيار وهي تنزلق بعيدًا."
 
+msgid "Any lake"
+msgstr "أي بحيرة"
+
+msgid "Any ocean"
+msgstr "أي محيط"
+
+msgid "Any river"
+msgstr "أي نهر"
+
 msgid "Any sale here now fills the next heart."
 msgstr "أي بيعة هنا الآن تملأ القلب التالي."
 
 msgid "Any sale now"
 msgstr "أي بيعة الآن"
+
+msgid "Any shore"
+msgstr "أي شاطئ"
 
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
@@ -3519,6 +3531,10 @@ msgstr "اصطد في الثلج وهلام راكوجا على البكرة."
 msgid "Fish with them"
 msgstr "اصطد معهم"
 
+#, c-format
+msgid "Fished from %s."
+msgstr "يُصطاد من %s."
+
 #. data/achievements.json: the fishing group (a tab on the Achievements screen)
 msgid "Fishing"
 msgstr "الصيد"
@@ -4487,6 +4503,10 @@ msgstr "هاش أمبيرو"
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "هاش باغنازو"
+
+#, c-format
+msgid "Hash band %d."
+msgstr "نطاق الهاش %d."
 
 #. data/fish.json: hash_botoruka.name
 msgid "Hash Botoruka"
@@ -6462,6 +6482,9 @@ msgstr "ليس كله في الحقيبة"
 msgid "Not all of it fit in the backpack: the rest is in his hands."
 msgstr "لم يتّسع كل شيء في حقيبة الظهر: الباقي في يديه."
 
+msgid "Not caught here yet."
+msgstr "لم تُصطد هنا بعد."
+
 msgid "Not caught yet."
 msgstr "لم تُصطد بعد."
 
@@ -7518,10 +7541,6 @@ msgstr "أعد ملأها مقابل %s"
 msgid "Refilled."
 msgstr "أُعيد ملؤها."
 
-#, c-format
-msgid "Region: %s"
-msgstr "المنطقة: %s"
-
 msgid "Reload"
 msgstr "إعادة التحميل"
 
@@ -7971,6 +7990,10 @@ msgstr "نجا!"
 msgid "Sail skiff"
 msgstr "زورق شراعي"
 
+#, c-format
+msgid "Sailed to from %s."
+msgstr "يُبحَر إليه من %s."
+
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "يحتفظ البحّارة بأمبيرو حيّة في برميل على السطح. حين تبدأ بالتخبّط يعودون إلى الميناء: العاصفة تأتي بعد يومين."
@@ -8228,10 +8251,6 @@ msgstr "البحر’هادي’النهارده’"
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr "القسم %d/%d: %s"
-
-#, c-format
-msgid "Seen around %s. Not caught yet."
-msgstr "شوهدت حول %s. لم تُصطد بعد."
 
 #. data/fish.json: seijau.name
 msgid "Seijau"
@@ -8539,6 +8558,9 @@ msgstr "انهار سينوي"
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "يندفع سينوي. اسحب يمينًا أو يسارًا لتغيير المسار حول ما يعترض الطريق، وإلى الأعلى للقفز فوق جذع. التقط الفقاعات لدفعة سرعة."
+
+msgid "Sinoi doesn't fish here."
+msgstr "سينوي لا يصطاد هنا."
 
 msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "سينوي يأكل طعامه ولا يبيعه"
@@ -11330,6 +11352,9 @@ msgstr "أنت عند %s."
 #, c-format
 msgid "You're tracking %d already: stop one first."
 msgstr "أنت تتبّع %d بالفعل: أوقف واحدة أولًا."
+
+msgid "You've caught it here."
+msgstr "اصطدتها هنا."
 
 #, c-format
 msgid "Young %s"

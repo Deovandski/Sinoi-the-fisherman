@@ -250,6 +250,7 @@ godot --headless --path game -s res://tests/test_notice_chips.gd
 godot --headless --path game -s res://tests/test_game_status.gd             # the Ready / Testing / Needs work lights (issue #409)
 godot --headless --path game -s res://tests/test_illustrations.gd           # the illustrator's art comes first (issue #433)
 godot --headless --path game -s res://tests/test_steen.gd                   # Sinoi's Steen habit: mornings, stages, prices (issue #435)
+godot --headless --path game -s res://tests/test_water_chips.gd            # the Journal's water chips: the waters each fish was caught in (gold, first), the first 3 and +N, place and kind chips, where each water is fished from (issue #923)
 godot --headless --path game -s res://tests/test_photo.gd                   # Take a pic: the Journal's biggest (where and when), held up or beside him to scale, the backdrop, the record line, Say Sanbi! (issue #727)
 godot --headless --path game -s res://tests/test_sinoi_status.gd            # Sinoi's status: shown only when something is bad, flashing on the map and the trip screen, steady with Reduce flashing (issue #640)
 godot --headless --path game -s res://tests/test_bite_watch.gd              # watch the float: a bite waits 4 s for a tap or A, nibbles, the Hooking skill (issue #674)

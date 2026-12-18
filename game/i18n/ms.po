@@ -1017,11 +1017,23 @@ msgstr "Pedati terbalik, unggun api sejuk, guni terkoyak: penyamun pergi tergesa
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "Ikan malam bermata burung hantu. Sentak ia naik melalui ais, kemudian kekalkan ia dalam arus semasa ia meluncur pergi."
 
+msgid "Any lake"
+msgstr "Mana-mana tasik"
+
+msgid "Any ocean"
+msgstr "Mana-mana lautan"
+
+msgid "Any river"
+msgstr "Mana-mana sungai"
+
 msgid "Any sale here now fills the next heart."
 msgstr "Jualan apa pun di sini sekarang mengisi hati seterusnya."
 
 msgid "Any sale now"
 msgstr "Jualan apa pun"
+
+msgid "Any shore"
+msgstr "Mana-mana pantai"
 
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
@@ -3344,6 +3356,10 @@ msgstr "Memancing dalam salji dengan gel Rakuja pada kekili."
 msgid "Fish with them"
 msgstr "Memancing bersama mereka"
 
+#, c-format
+msgid "Fished from %s."
+msgstr "Dipancing dari %s."
+
 #. data/achievements.json: the fishing group (a tab on the Achievements screen)
 msgid "Fishing"
 msgstr "Memancing"
@@ -4292,6 +4308,10 @@ msgstr "Hash Ambiru"
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "Hash Bagnazu"
+
+#, c-format
+msgid "Hash band %d."
+msgstr "Tahap Hash %d."
 
 #. data/fish.json: hash_botoruka.name
 msgid "Hash Botoruka"
@@ -6242,6 +6262,9 @@ msgstr "Tak semua dalam beg"
 msgid "Not all of it fit in the backpack: the rest is in his hands."
 msgstr "Tidak semuanya muat dalam beg galas: selebihnya di tangannya."
 
+msgid "Not caught here yet."
+msgstr "Belum ditangkap di sini."
+
 msgid "Not caught yet."
 msgstr "Belum ditangkap."
 
@@ -7278,10 +7301,6 @@ msgstr "Isi semula dengan %s"
 msgid "Refilled."
 msgstr "Sudah diisi semula."
 
-#, c-format
-msgid "Region: %s"
-msgstr "Wilayah: %s"
-
 msgid "Reload"
 msgstr "Muat semula"
 
@@ -7731,6 +7750,10 @@ msgstr "Selamat!"
 msgid "Sail skiff"
 msgstr "Perahu layar kecil"
 
+#, c-format
+msgid "Sailed to from %s."
+msgstr "Dilayari dari %s."
+
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "Kelasi menyimpan Ambiru hidup dalam tong di geladak. Bila ia mula meronta, mereka pulang ke pelabuhan: ribut tiba dalam dua hari."
@@ -7988,10 +8011,6 @@ msgstr "Laut’te’nang’ha’ri’ni’"
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr "Bahagian %d/%d: %s"
-
-#, c-format
-msgid "Seen around %s. Not caught yet."
-msgstr "Dilihat sekitar %s. Belum ditangkap."
 
 #. data/fish.json: seijau.name
 msgid "Seijau"
@@ -8269,6 +8288,9 @@ msgstr "Sinoi rebah"
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "Sinoi meluru. Leret ke kiri atau kanan untuk tukar lorong mengelak apa yang menghalang, ke atas untuk melompat batang kayu. Ambil gelembung untuk tambah laju."
+
+msgid "Sinoi doesn't fish here."
+msgstr "Sinoi tidak memancing di sini."
 
 msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "Sinoi makan makanannya, dia tidak menjualnya"
@@ -11025,6 +11047,9 @@ msgstr "Anda di %s."
 #, c-format
 msgid "You're tracking %d already: stop one first."
 msgstr "Kamu sudah menjejaki %d: hentikan satu dahulu."
+
+msgid "You've caught it here."
+msgstr "Kau pernah menangkapnya di sini."
 
 #, c-format
 msgid "Young %s"

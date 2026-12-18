@@ -1020,11 +1020,23 @@ msgstr "Un carro volcado, una hoguera fría, sacos rotos: los bandidos se fueron
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "Un pez nocturno con ojos de búho. Súbelo a tirones por el hielo y mantenlo en la corriente cuando se escurra."
 
+msgid "Any lake"
+msgstr "Cualquier lago"
+
+msgid "Any ocean"
+msgstr "Cualquier océano"
+
+msgid "Any river"
+msgstr "Cualquier río"
+
 msgid "Any sale here now fills the next heart."
 msgstr "Cualquier venta aquí ahora llena el próximo corazón."
 
 msgid "Any sale now"
 msgstr "Cualquier venta"
+
+msgid "Any shore"
+msgstr "Cualquier orilla"
 
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
@@ -3379,6 +3391,10 @@ msgstr "Pesca en la nieve con gel de Rakuja en el carrete."
 msgid "Fish with them"
 msgstr "Pescar con ellos"
 
+#, c-format
+msgid "Fished from %s."
+msgstr "Se pesca desde %s."
+
 #. data/achievements.json: the fishing group (a tab on the Achievements screen)
 msgid "Fishing"
 msgstr "Pesca"
@@ -4331,6 +4347,10 @@ msgstr "Hash Ambiru"
 #. data/fish.json: hash_bagnazu.name
 msgid "Hash Bagnazu"
 msgstr "Hash Bagnazu"
+
+#, c-format
+msgid "Hash band %d."
+msgstr "Nivel Hash %d."
 
 #. data/fish.json: hash_botoruka.name
 msgid "Hash Botoruka"
@@ -6286,6 +6306,9 @@ msgstr "No está todo en la mochila"
 msgid "Not all of it fit in the backpack: the rest is in his hands."
 msgstr "No cupo todo en la mochila: el resto lo lleva en las manos."
 
+msgid "Not caught here yet."
+msgstr "Aún sin pescar aquí."
+
 msgid "Not caught yet."
 msgstr "Aún sin pescar."
 
@@ -7326,10 +7349,6 @@ msgstr "Rellenarlo por %s"
 msgid "Refilled."
 msgstr "Rellenado."
 
-#, c-format
-msgid "Region: %s"
-msgstr "Región: %s"
-
 msgid "Reload"
 msgstr "Recargar"
 
@@ -7779,6 +7798,10 @@ msgstr "¡A salvo!"
 msgid "Sail skiff"
 msgstr "Esquife de vela"
 
+#, c-format
+msgid "Sailed to from %s."
+msgstr "Se navega hasta allí desde %s."
+
 #. data/fish.json: ambiru.lore
 msgid "Sailors keep a live Ambiru in a barrel on deck. When it starts thrashing, they turn back to port: the storm comes in two days."
 msgstr "Los marineros guardan un Ambiru vivo en un barril en cubierta. Cuando empieza a sacudirse, vuelven a puerto: la tormenta llega en dos días."
@@ -8036,10 +8059,6 @@ msgstr "El’mar’es’tá’cal’mo’hoy’"
 #, c-format
 msgid "Section %d/%d: %s"
 msgstr "Tramo %d/%d: %s"
-
-#, c-format
-msgid "Seen around %s. Not caught yet."
-msgstr "Visto cerca de %s. Aún sin pescar."
 
 #. data/fish.json: seijau.name
 msgid "Seijau"
@@ -8323,6 +8342,9 @@ msgstr "Sinoi se ha desplomado"
 #. data/land_games.json: dodge_the_herd.hint (how to play it)
 msgid "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost."
 msgstr "Sinoi pasa a toda prisa. Desliza a izquierda o derecha para cambiar de carril y esquivar lo que estorba, hacia arriba para saltar un tronco. Coge las burbujas para ir más rápido."
+
+msgid "Sinoi doesn't fish here."
+msgstr "Sinoi no pesca aquí."
 
 msgid "Sinoi eats his food, he doesn't sell it"
 msgstr "Sinoi se come su comida, no la vende"
@@ -11086,6 +11108,9 @@ msgstr "Estás en los %s."
 #, c-format
 msgid "You're tracking %d already: stop one first."
 msgstr "Ya sigues %d: deja una primero."
+
+msgid "You've caught it here."
+msgstr "Lo pescaste aquí."
 
 #, c-format
 msgid "Young %s"

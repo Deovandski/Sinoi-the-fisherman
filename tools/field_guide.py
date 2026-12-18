@@ -262,7 +262,16 @@ def _fish_card(f: dict, w: dict) -> list:
         out.append(f'      <dd>{_chips([pl["name"] for pl in lives_in(f)])}</dd>')
     else:
         out.append(f'      <dd>{_e(w["anywhere"])}</dd>')
-    if f.get("region"):
+    if f.get("habitat"):
+        # Its waters as chips, salt and fresh apart (issue #923), as the game's Journal shows them.
+        all_waters = waters()
+        chips = []
+        for wid in f["habitat"]:
+            wat = all_waters.get(wid, {})
+            kind = "salt" if wat.get("group") == "salt" else "fresh"
+            chips.append(f'<span class="fg-chip fg-chip--{kind}">{_e(wat.get("name", wid))}</span>')
+        out += [f'      <dt>{_e(w["region"])}</dt>', f'      <dd>{" ".join(chips)}</dd>']
+    elif f.get("region"):
         out += [f'      <dt>{_e(w["region"])}</dt>', f'      <dd>{_chips([f["region"]])}</dd>']
     if more:
         out += [f'      <dt>{_e(w["more_in"])}</dt>', f'      <dd>{_chips(more)}</dd>']
