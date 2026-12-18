@@ -407,6 +407,10 @@ msgid "A light touch on the float: first a tap on a nibble stops scaring the fis
 msgstr "फ़्लोट पर हल्का स्पर्श: पहले, मछली के कुतरने पर टैप करने से वह नहीं डरती, फिर इससे मछली जल्दी काटती है, और चूके हुए काटे में कम ऊर्जा लगती है।"
 
 #, c-format
+msgid "A line is ready to run at %s"
+msgstr "%s में डोरी निकालने के लिए तैयार है"
+
+#, c-format
 msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
 msgstr "यहाँ एक कटिया-डोरी लगी है। कल से %d दिन के भीतर उसे खींच लो, इससे पहले कि पकड़ सड़ जाए।"
 
@@ -425,6 +429,10 @@ msgstr "चट्टानों का नन्हा चोर। जब त�
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
 msgstr "कान खड़े किए लकड़ी का एक छोटा सोरेनो, पानी पर डोलता हुआ।"
+
+#, c-format
+msgid "A loan falls due in %s"
+msgstr "%s में कर्ज़ की तारीख़ आ गई"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -681,6 +689,9 @@ msgstr "फ़ॉस्ट धारा की चमकीली मछली: 
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "चमकीली मछली! कुछ बाज़ार उसके रूप के लिए ज़्यादा देते हैं।"
+
+msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
+msgstr "सोने से पहले एक छोटा कार्ड: दिन की मछलियाँ और गेंदें, और कल क्या है।"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1318,6 +1329,14 @@ msgstr "%s का चारा लगा: उसकी मछलियाँ ज
 msgid "Baked Crocus with Tastyleaf"
 msgstr "टेस्टीलीफ़ के साथ बेक्ड क्रोकस"
 
+#, c-format
+msgid "Balls in: %s"
+msgstr "आई गेंदें: %s"
+
+#, c-format
+msgid "Balls out: %s"
+msgstr "गई गेंदें: %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "गेंदें’खन’खना’रहीं’"
@@ -1387,6 +1406,10 @@ msgstr "घंटी (ऊपर, फिर नीचे)"
 
 msgid "Bent!"
 msgstr "मुड़ गई!"
+
+#, c-format
+msgid "Best: %s, %s, %.1f cm"
+msgstr "सबसे अच्छी: %s, %s, %.1f सेमी"
 
 msgid "Better fish"
 msgstr "बेहतर मछलियाँ"
@@ -2505,6 +2528,12 @@ msgstr[0] "%d मछली"
 msgstr[1] "%d मछलियाँ"
 
 #, c-format
+msgid "%d fish caught"
+msgid_plural "%d fish caught"
+msgstr[0] "%d मछली पकड़ी"
+msgstr[1] "%d मछलियाँ पकड़ीं"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "इस फेरे में %d मछली पकड़ी"
@@ -2725,6 +2754,9 @@ msgstr "दिन और रात"
 msgid "Day fishing"
 msgstr "दिन में मछली पकड़ना"
 
+msgid "Day in review"
+msgstr "दिन की झलक"
+
 msgid "Days at sea"
 msgstr "समुद्र में दिन"
 
@@ -2879,6 +2911,9 @@ msgstr "झुंड से बचो"
 
 msgid "Does he wake up?"
 msgstr "क्या वह जागेगा?"
+
+msgid "Don't show again"
+msgstr "फिर न दिखाएँ"
 
 msgid "Done"
 msgstr "हो गया"
@@ -4224,6 +4259,9 @@ msgstr "अच्छा अंत"
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
 msgstr "अच्छा मूड सराय"
+
+msgid "Good night"
+msgstr "शुभ रात्रि"
 
 msgid "Goods"
 msgstr "सामान"
@@ -5613,6 +5651,14 @@ msgstr "लालटेन तैरनी"
 msgid "Larger text"
 msgstr "बड़ा टेक्स्ट"
 
+#, c-format
+msgid "Last day of the word about %s at %s"
+msgstr "%s की ख़बर (%s में) का आख़िरी दिन"
+
+#, c-format
+msgid "Last day to run the line at %s"
+msgstr "%s में डोरी निकालने का आख़िरी दिन"
+
 msgid "Late"
 msgstr "देर हो गई"
 
@@ -6472,6 +6518,9 @@ msgstr "यहाँ अभी कोई चित्र नहीं"
 msgid "No Badge Hostel"
 msgstr "बिना बैज हॉस्टल"
 
+msgid "No balls in or out."
+msgstr "कोई गेंद आई या गई नहीं।"
+
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
 msgstr "कोई कंबल नहीं"
@@ -6500,6 +6549,9 @@ msgstr "इस महीने अभी कोई मछली नहीं प
 
 msgid "No fish caught."
 msgstr "कोई मछली नहीं पकड़ी।"
+
+msgid "No fish today."
+msgstr "आज कोई मछली नहीं।"
 
 msgid "No fish with parts in the backpack."
 msgstr "बैकपैक में हिस्सों वाली कोई मछली नहीं।"
@@ -6683,6 +6735,9 @@ msgstr "यहाँ कुछ भी आपके असली सेव को
 
 msgid "Nothing in hand"
 msgstr "हाथ में कुछ नहीं"
+
+msgid "Nothing on the books. Go fishing!"
+msgstr "कुछ तय नहीं। मछली पकड़ने चलें!"
 
 msgid "Nothing on the counter"
 msgstr "काउंटर पर कुछ नहीं"
@@ -7110,6 +7165,10 @@ msgstr "\"किसी और का कर्ज़दार है? मैं 
 #, c-format
 msgid "Owed for her keep: %d pearls, paid first in the morning."
 msgstr "उसके ख़र्च का बकाया: %d पर्ल, सुबह सबसे पहले चुकाया जाता है।"
+
+#, c-format
+msgid "Owed now: %s (was %s)"
+msgstr "अभी बकाया: %s (पहले %s)"
 
 #, c-format
 msgid "Owed to them all: %s."
@@ -7560,6 +7619,14 @@ msgstr "गुणवत्ता"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "क्वालिटी बॉबर"
+
+#, c-format
+msgid "Quest: %s"
+msgstr "क्वेस्ट: %s"
+
+#, c-format
+msgid "Quest: %s (%d of %d)"
+msgstr "क्वेस्ट: %s (%d में से %d)"
 
 msgid "Quests"
 msgstr "खोजें"
@@ -9284,6 +9351,10 @@ msgstr "फिर से शुरू करो"
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "फिर से शुरू करने पर वह अपनी डायरी, अपना XP और व्यापारियों के दिल साथ रखता है।"
 
+#, c-format
+msgid "Starts tomorrow: %s at %s"
+msgstr "कल से शुरू: %s, %s में"
+
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
 msgstr "तारे’निकल’आए’"
@@ -10038,6 +10109,12 @@ msgstr "धारा खींच रही है: बढ़ते रहें
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "व्राकी कैलेंडर की तारीख़। सिनोई के सोने पर नया दिन शुरू होता है। कैलेंडर खोलने के लिए छुएँ।"
 
+msgid "The day in review"
+msgstr "दिन की झलक"
+
+msgid "The day in review, then bed"
+msgstr "दिन की झलक, फिर सोना"
+
 #. data/fish.json: nutaranha.region
 #. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
@@ -10682,6 +10759,9 @@ msgstr "टॉलरिडीम सागर और फ़ॉस्ट धा�
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
 msgstr "टॉलडे"
+
+msgid "Tomorrow"
+msgstr "कल"
 
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."

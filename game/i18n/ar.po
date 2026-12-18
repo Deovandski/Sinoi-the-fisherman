@@ -407,6 +407,10 @@ msgid "A light touch on the float: first a tap on a nibble stops scaring the fis
 msgstr "لمسة خفيفة على العوّامة: في البداية لا يعود النقر عند النقنقة يُخيف السمك، ثم يجعل السمكة تعضّ أسرع، ويكلّف تفويت العضّة طاقة أقل."
 
 #, c-format
+msgid "A line is ready to run at %s"
+msgstr "خيط جاهز للسحب في %s"
+
+#, c-format
 msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
 msgstr "هنا خيط صيد منصوب. اسحبه بدءًا من الغد، خلال %d أيام، قبل أن يفسد الصيد."
 
@@ -425,6 +429,10 @@ msgstr "لصّ صغير بين الصخور. أبعِد السرطانات عن 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
 msgstr "سورينو خشبي صغير، أذناه مرفوعتان، يتمايل على الماء."
+
+#, c-format
+msgid "A loan falls due in %s"
+msgstr "قرض يستحق في %s"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -689,6 +697,9 @@ msgstr "سمكة لامعة من مجرى فوست: السمكة نفسها، ل
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "سمكة لامعة! بعض الأسواق تدفع أكثر لمظهرها."
+
+msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
+msgstr "بطاقة قصيرة قبل النوم: سمك اليوم وكراته، وما يحمله الغد."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1338,6 +1349,14 @@ msgstr "بطُعم %s: أسماكه تملأ مزيدًا من الصنانير.
 msgid "Baked Crocus with Tastyleaf"
 msgstr "كروكوس مخبوز مع تيستي ليف"
 
+#, c-format
+msgid "Balls in: %s"
+msgstr "كرات داخلة: %s"
+
+#, c-format
+msgid "Balls out: %s"
+msgstr "كرات خارجة: %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "الكُرات’بتِرِن’"
@@ -1407,6 +1426,10 @@ msgstr "جرس (يصعد ثم ينزل)"
 
 msgid "Bent!"
 msgstr "انثنى!"
+
+#, c-format
+msgid "Best: %s, %s, %.1f cm"
+msgstr "الأفضل: %s، %s، %.1f سم"
 
 msgid "Better fish"
 msgstr "سمك أفضل"
@@ -2569,6 +2592,16 @@ msgstr[4] "%d سمكة"
 msgstr[5] "%d سمكة"
 
 #, c-format
+msgid "%d fish caught"
+msgid_plural "%d fish caught"
+msgstr[0] "%d سمكة مصطادة"
+msgstr[1] "سمكة (%d) مصطادة"
+msgstr[2] "سمكتان (%d) مصطادتان"
+msgstr[3] "%d أسماك مصطادة"
+msgstr[4] "%d سمكة مصطادة"
+msgstr[5] "%d سمكة مصطادة"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "%d سمكة في هذه الرحلة"
@@ -2865,6 +2898,9 @@ msgstr "نهارًا وليلًا"
 msgid "Day fishing"
 msgstr "الصيد نهارًا"
 
+msgid "Day in review"
+msgstr "مراجعة اليوم"
+
 msgid "Days at sea"
 msgstr "أيام في البحر"
 
@@ -3019,6 +3055,9 @@ msgstr "تفادَ القطيع"
 
 msgid "Does he wake up?"
 msgstr "هل سيستيقظ؟"
+
+msgid "Don't show again"
+msgstr "لا تُظهرها مجددًا"
 
 msgid "Done"
 msgstr "تم"
@@ -4372,6 +4411,9 @@ msgstr "النهاية السعيدة"
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
 msgstr "نُزل المزاج الجيد"
+
+msgid "Good night"
+msgstr "تصبح على خير"
 
 msgid "Goods"
 msgstr "بضائع"
@@ -5793,6 +5835,14 @@ msgstr "عوّامة فانوس"
 msgid "Larger text"
 msgstr "نص أكبر"
 
+#, c-format
+msgid "Last day of the word about %s at %s"
+msgstr "آخر يوم لخبر %s في %s"
+
+#, c-format
+msgid "Last day to run the line at %s"
+msgstr "آخر يوم لسحب الخيط في %s"
+
 msgid "Late"
 msgstr "متأخر"
 
@@ -6656,6 +6706,9 @@ msgstr "لا رسوم هنا بعد"
 msgid "No Badge Hostel"
 msgstr "نُزل بلا شارة"
 
+msgid "No balls in or out."
+msgstr "لا كرات داخلة ولا خارجة."
+
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
 msgstr "بلا بطانية"
@@ -6684,6 +6737,9 @@ msgstr "لم تُصطد أي سمكة هذا الشهر بعد"
 
 msgid "No fish caught."
 msgstr "لم تُصطد أي سمكة."
+
+msgid "No fish today."
+msgstr "لا سمك اليوم."
 
 msgid "No fish with parts in the backpack."
 msgstr "لا سمكة لها أجزاء في حقيبة الظهر."
@@ -6867,6 +6923,9 @@ msgstr "لا شيء هنا يمسّ حفظك الحقيقي."
 
 msgid "Nothing in hand"
 msgstr "لا شيء في اليد"
+
+msgid "Nothing on the books. Go fishing!"
+msgstr "لا شيء في الجدول. اذهب للصيد!"
 
 msgid "Nothing on the counter"
 msgstr "لا شيء على المنضدة"
@@ -7306,6 +7365,10 @@ msgstr "«مدين لواحد من الآخرين؟ سأسوّي الأمر مع
 #, c-format
 msgid "Owed for her keep: %d pearls, paid first in the morning."
 msgstr "مستحق لنفقتها: %d بيرل، يُدفع أولًا في الصباح."
+
+#, c-format
+msgid "Owed now: %s (was %s)"
+msgstr "المستحق الآن: %s (كان %s)"
 
 #, c-format
 msgid "Owed to them all: %s."
@@ -7764,6 +7827,14 @@ msgstr "الجودة"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "عوّامة الجودة"
+
+#, c-format
+msgid "Quest: %s"
+msgstr "مهمة: %s"
+
+#, c-format
+msgid "Quest: %s (%d of %d)"
+msgstr "مهمة: %s (%d من %d)"
 
 msgid "Quests"
 msgstr "المهام"
@@ -9520,6 +9591,10 @@ msgstr "ابدأ من جديد"
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "عند البدء من جديد، يحتفظ باليوميات وبنقاط خبرته وبقلوب التجار."
 
+#, c-format
+msgid "Starts tomorrow: %s at %s"
+msgstr "يبدأ غدًا: %s في %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
 msgstr "النجوم’طلعت’"
@@ -10274,6 +10349,12 @@ msgstr "التيار يسحب: واصل!"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "التاريخ في تقويم فراكي. يبدأ يوم جديد حين ينام سينوي. اضغط لتفتح التقويم."
 
+msgid "The day in review"
+msgstr "مراجعة اليوم"
+
+msgid "The day in review, then bed"
+msgstr "مراجعة اليوم، ثم النوم"
+
 #. data/fish.json: nutaranha.region
 #. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
@@ -10922,6 +11003,9 @@ msgstr "بحر توليريديمي ومجرى فوست"
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
 msgstr "تولداي"
+
+msgid "Tomorrow"
+msgstr "غدًا"
 
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."

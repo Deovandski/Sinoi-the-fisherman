@@ -407,6 +407,10 @@ msgid "A light touch on the float: first a tap on a nibble stops scaring the fis
 msgstr "Un toque ligero en el flotador: primero, tocar cuando pican ya no espanta a los peces; luego hace que piquen antes, y fallar una picada cuesta menos energía."
 
 #, c-format
+msgid "A line is ready to run at %s"
+msgstr "Hay un sedal listo para recoger en %s"
+
+#, c-format
 msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
 msgstr "Aquí hay un palangre calado. Levántalo desde mañana, durante %d días, antes de que la captura se pudra."
 
@@ -425,6 +429,10 @@ msgstr "Un ladronzuelo de las rocas. Aparta los cangrejos de tu captura mientras
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
 msgstr "Un pequeño Soreno de madera, con las orejas de punta, meciéndose en el agua."
+
+#, c-format
+msgid "A loan falls due in %s"
+msgstr "Un préstamo vence en %s"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -681,6 +689,9 @@ msgstr "Uno brillante de Fost Run: el mismo pez, pero algunos mercados pagan má
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "¡Uno brillante! Algunos mercados pagan más por su aspecto."
+
+msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
+msgstr "Una tarjeta corta antes de dormir: los peces y las bolas del día, y lo que trae mañana."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1318,6 +1329,14 @@ msgstr "Cebado con %s: sus peces llenan más anzuelos. Levántalo desde mañana,
 msgid "Baked Crocus with Tastyleaf"
 msgstr "Crocus al horno con Tastyleaf"
 
+#, c-format
+msgid "Balls in: %s"
+msgstr "Bolas que entran: %s"
+
+#, c-format
+msgid "Balls out: %s"
+msgstr "Bolas que salen: %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "Las’bo’las’tin’ti’ne’an’"
@@ -1387,6 +1406,10 @@ msgstr "campana (sube y luego baja)"
 
 msgid "Bent!"
 msgstr "¡Doblado!"
+
+#, c-format
+msgid "Best: %s, %s, %.1f cm"
+msgstr "El mejor: %s, %s, %.1f cm"
 
 msgid "Better fish"
 msgstr "Mejores peces"
@@ -2505,6 +2528,12 @@ msgstr[0] "%d pez"
 msgstr[1] "%d peces"
 
 #, c-format
+msgid "%d fish caught"
+msgid_plural "%d fish caught"
+msgstr[0] "%d pez pescado"
+msgstr[1] "%d peces pescados"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "%d pez pescado en esta salida"
@@ -2725,6 +2754,9 @@ msgstr "día y noche"
 msgid "Day fishing"
 msgstr "Pesca de día"
 
+msgid "Day in review"
+msgstr "Resumen del día"
+
 msgid "Days at sea"
 msgstr "Días en el mar"
 
@@ -2879,6 +2911,9 @@ msgstr "Esquiva la manada"
 
 msgid "Does he wake up?"
 msgstr "¿Se despertará?"
+
+msgid "Don't show again"
+msgstr "No volver a mostrar"
 
 msgid "Done"
 msgstr "Hecho"
@@ -4224,6 +4259,9 @@ msgstr "Final bueno"
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
 msgstr "Posada Buen Humor"
+
+msgid "Good night"
+msgstr "Buenas noches"
 
 msgid "Goods"
 msgstr "Productos"
@@ -5613,6 +5651,14 @@ msgstr "Flotador farol"
 msgid "Larger text"
 msgstr "Texto más grande"
 
+#, c-format
+msgid "Last day of the word about %s at %s"
+msgstr "Último día del rumor sobre %s en %s"
+
+#, c-format
+msgid "Last day to run the line at %s"
+msgstr "Último día para recoger el sedal en %s"
+
 msgid "Late"
 msgstr "Tarde"
 
@@ -6472,6 +6518,9 @@ msgstr "Aún no hay arte aquí"
 msgid "No Badge Hostel"
 msgstr "Albergue Sin Insignia"
 
+msgid "No balls in or out."
+msgstr "Ninguna bola entra ni sale."
+
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
 msgstr "Sin manta"
@@ -6500,6 +6549,9 @@ msgstr "Aún no has pescado nada este mes"
 
 msgid "No fish caught."
 msgstr "Ningún pez pescado."
+
+msgid "No fish today."
+msgstr "Hoy no hay peces."
 
 msgid "No fish with parts in the backpack."
 msgstr "No hay peces con partes en la mochila."
@@ -6683,6 +6735,9 @@ msgstr "Nada de aquí toca tu partida real."
 
 msgid "Nothing in hand"
 msgstr "Nada en la mano"
+
+msgid "Nothing on the books. Go fishing!"
+msgstr "Nada en la agenda. ¡A pescar!"
 
 msgid "Nothing on the counter"
 msgstr "Nada en el mostrador"
@@ -7110,6 +7165,10 @@ msgstr "«¿Le debes a uno de los otros? Lo arreglo yo con él. Me cobra un %d%%
 #, c-format
 msgid "Owed for her keep: %d pearls, paid first in the morning."
 msgstr "Debido por su manutención: %d Pearls, pagados primero por la mañana."
+
+#, c-format
+msgid "Owed now: %s (was %s)"
+msgstr "Debes ahora: %s (antes %s)"
 
 #, c-format
 msgid "Owed to them all: %s."
@@ -7560,6 +7619,14 @@ msgstr "Calidad"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "Boya de calidad"
+
+#, c-format
+msgid "Quest: %s"
+msgstr "Misión: %s"
+
+#, c-format
+msgid "Quest: %s (%d of %d)"
+msgstr "Misión: %s (%d de %d)"
 
 msgid "Quests"
 msgstr "Misiones"
@@ -9284,6 +9351,10 @@ msgstr "Empezar de nuevo"
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "Al empezar de nuevo, conserva su Diario, su XP y los corazones de los mercaderes."
 
+#, c-format
+msgid "Starts tomorrow: %s at %s"
+msgstr "Empieza mañana: %s en %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
 msgstr "Sa’lie’ron’las’es’tre’llas’"
@@ -10038,6 +10109,12 @@ msgstr "La corriente tira: ¡sigue!"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "La fecha en el calendario vraki. Un día nuevo empieza cuando Sinoi duerme. Toca para abrir el calendario."
 
+msgid "The day in review"
+msgstr "El día en resumen"
+
+msgid "The day in review, then bed"
+msgstr "El día en resumen, y a la cama"
+
 #. data/fish.json: nutaranha.region
 #. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
@@ -10682,6 +10759,9 @@ msgstr "Tolerideme Sea y Fost Run"
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
 msgstr "Tollday"
+
+msgid "Tomorrow"
+msgstr "Mañana"
 
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."

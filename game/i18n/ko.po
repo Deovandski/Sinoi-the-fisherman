@@ -407,6 +407,10 @@ msgid "A light touch on the float: first a tap on a nibble stops scaring the fis
 msgstr "찌를 가볍게 건드리기: 처음에는 입질에 탭해도 물고기가 더는 놀라지 않고, 그다음엔 입질이 빨라지며, 놓친 입질에 드는 기력도 줄어든다."
 
 #, c-format
+msgid "A line is ready to run at %s"
+msgstr "%s의 낚싯줄을 걷을 때예요"
+
+#, c-format
 msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
 msgstr "여기에 주낙을 놓아 두었다. 내일부터 %d일 안에, 잡힌 게 썩기 전에 걷어 올리자."
 
@@ -425,6 +429,10 @@ msgstr "바위틈의 작은 도둑. 버티는 동안 게가 잡은 고기에 손
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
 msgstr "귀를 쫑긋 세운 작은 나무 소레노가 물 위에서 까딱거린다."
+
+#, c-format
+msgid "A loan falls due in %s"
+msgstr "%s의 대출 기한이 돼요"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -679,6 +687,9 @@ msgstr "포스트 개울의 반짝이 개체: 같은 물고기지만, 겉모습 
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "반짝이 한 마리! 겉모습 때문에 더 쳐주는 시장도 있어요."
+
+msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
+msgstr "잠들기 전 짧은 카드: 오늘의 물고기와 볼, 그리고 내일 있을 일."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1313,6 +1324,14 @@ msgstr "%s 미끼를 달았다: 그 물고기가 더 많은 바늘에 걸린다.
 msgid "Baked Crocus with Tastyleaf"
 msgstr "테이스티리프를 곁들인 크로커스 구이"
 
+#, c-format
+msgid "Balls in: %s"
+msgstr "들어온 볼: %s"
+
+#, c-format
+msgid "Balls out: %s"
+msgstr "나간 볼: %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "볼’이’짤’랑’짤’랑’"
@@ -1382,6 +1401,10 @@ msgstr "종 모양(올랐다가 내려감)"
 
 msgid "Bent!"
 msgstr "휘었다!"
+
+#, c-format
+msgid "Best: %s, %s, %.1f cm"
+msgstr "최고: %s, %s, %.1f cm"
 
 msgid "Better fish"
 msgstr "더 좋은 물고기"
@@ -2489,6 +2512,11 @@ msgid_plural "%d fish"
 msgstr[0] "물고기 %d마리"
 
 #, c-format
+msgid "%d fish caught"
+msgid_plural "%d fish caught"
+msgstr[0] "물고기 %d마리 잡음"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "이번 낚시에서 %d마리"
@@ -2690,6 +2718,9 @@ msgstr "낮과 밤"
 msgid "Day fishing"
 msgstr "낮 낚시"
 
+msgid "Day in review"
+msgstr "하루 돌아보기"
+
 msgid "Days at sea"
 msgstr "바다에서 보낼 날"
 
@@ -2844,6 +2875,9 @@ msgstr "무리 피하기"
 
 msgid "Does he wake up?"
 msgstr "깨어날까요?"
+
+msgid "Don't show again"
+msgstr "다시 보지 않기"
 
 msgid "Done"
 msgstr "완료"
@@ -4187,6 +4221,9 @@ msgstr "좋은 엔딩"
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
 msgstr "좋은 기분 여관"
+
+msgid "Good night"
+msgstr "잘 자요"
 
 msgid "Goods"
 msgstr "물건"
@@ -5568,6 +5605,14 @@ msgstr "등불 찌"
 msgid "Larger text"
 msgstr "큰 글자"
 
+#, c-format
+msgid "Last day of the word about %s at %s"
+msgstr "%s 소문(%s)의 마지막 날"
+
+#, c-format
+msgid "Last day to run the line at %s"
+msgstr "%s의 낚싯줄을 걷을 마지막 날"
+
 msgid "Late"
 msgstr "늦었어요"
 
@@ -6426,6 +6471,9 @@ msgstr "아직 아트가 없습니다"
 msgid "No Badge Hostel"
 msgstr "배지 없는 호스텔"
 
+msgid "No balls in or out."
+msgstr "들어오거나 나간 볼 없음."
+
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
 msgstr "담요 없음"
@@ -6454,6 +6502,9 @@ msgstr "이번 달은 아직 잡은 물고기가 없어요"
 
 msgid "No fish caught."
 msgstr "잡은 물고기 없음."
+
+msgid "No fish today."
+msgstr "오늘은 물고기 없음."
 
 msgid "No fish with parts in the backpack."
 msgstr "배낭에 손질할 물고기가 없다."
@@ -6637,6 +6688,9 @@ msgstr "여기서 하는 건 진짜 세이브에 영향을 주지 않아요."
 
 msgid "Nothing in hand"
 msgstr "손에 든 게 없음"
+
+msgid "Nothing on the books. Go fishing!"
+msgstr "예정 없음. 낚시하러 가요!"
 
 msgid "Nothing on the counter"
 msgstr "카운터가 비어 있어요"
@@ -7061,6 +7115,10 @@ msgstr "\"딴 놈한테 빚졌어? 그놈이랑은 내가 해결하지. 그놈�
 #, c-format
 msgid "Owed for her keep: %d pearls, paid first in the morning."
 msgstr "그녀 생활비 미납: %d펄, 아침에 먼저 내요."
+
+#, c-format
+msgid "Owed now: %s (was %s)"
+msgstr "지금 빚: %s (이전 %s)"
 
 #, c-format
 msgid "Owed to them all: %s."
@@ -7509,6 +7567,14 @@ msgstr "품질"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "품질 찌"
+
+#, c-format
+msgid "Quest: %s"
+msgstr "퀘스트: %s"
+
+#, c-format
+msgid "Quest: %s (%d of %d)"
+msgstr "퀘스트: %s (%d / %d)"
 
 msgid "Quests"
 msgstr "퀘스트"
@@ -9225,6 +9291,10 @@ msgstr "다시 시작"
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "다시 시작해도 일지와 XP, 상인들의 하트는 그대로 남아요."
 
+#, c-format
+msgid "Starts tomorrow: %s at %s"
+msgstr "내일 시작: %s, %s에서"
+
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
 msgstr "별’떴’다’"
@@ -9979,6 +10049,12 @@ msgstr "물살이 당겨요: 계속 가요!"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "브라키 달력의 날짜예요. 시노이가 자면 새 날이 시작돼요. 누르면 달력이 열려요."
 
+msgid "The day in review"
+msgstr "하루 돌아보기"
+
+msgid "The day in review, then bed"
+msgstr "하루 돌아보기, 그리고 잠자리로"
+
 #. data/fish.json: nutaranha.region
 #. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
@@ -10622,6 +10698,9 @@ msgstr "톨레리데메 바다와 포스트 개울"
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
 msgstr "톨데이"
+
+msgid "Tomorrow"
+msgstr "내일"
 
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."

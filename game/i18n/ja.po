@@ -407,6 +407,10 @@ msgid "A light touch on the float: first a tap on a nibble stops scaring the fis
 msgstr "ウキへの軽いタッチ：まずアタリの前触れでタップしても魚を驚かせなくなり、次に食いつきが早まり、逃したアタリで減る体力も少なくなる。"
 
 #, c-format
+msgid "A line is ready to run at %s"
+msgstr "%s の仕掛けが引き上げどき"
+
+#, c-format
 msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
 msgstr "ここに延縄を仕掛けてある。明日から%d日のうちに、獲物が腐る前に上げよう。"
 
@@ -425,6 +429,10 @@ msgstr "岩場の小さな泥棒。暴れている間、カニを獲物に近づ
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
 msgstr "耳を立てた小さな木彫りのソレノが、水にぷかぷか浮かぶ。"
+
+#, c-format
+msgid "A loan falls due in %s"
+msgstr "%s の借金が期限"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -679,6 +687,9 @@ msgstr "フォスト川のキラキラ個体：同じ魚だが、見た目のた
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "キラキラの一匹！見た目のために高く払う市場もある。"
+
+msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
+msgstr "寝る前の短いカード：その日の魚とボール、そして明日のこと。"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1313,6 +1324,14 @@ msgstr "%sで餌付け済み：その魚が多くの針にかかる。明日か�
 msgid "Baked Crocus with Tastyleaf"
 msgstr "クロッカスのテイスティリーフ焼き"
 
+#, c-format
+msgid "Balls in: %s"
+msgstr "入ったボール：%s"
+
+#, c-format
+msgid "Balls out: %s"
+msgstr "出たボール：%s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "ボ’ー’ル’が’じゃ’ら’じゃ’ら’"
@@ -1382,6 +1401,10 @@ msgstr "山なり（上がって下がる）"
 
 msgid "Bent!"
 msgstr "曲がった！"
+
+#, c-format
+msgid "Best: %s, %s, %.1f cm"
+msgstr "いちばん：%s、%s、%.1f cm"
 
 msgid "Better fish"
 msgstr "いい魚"
@@ -2489,6 +2512,11 @@ msgid_plural "%d fish"
 msgstr[0] "%d 匹"
 
 #, c-format
+msgid "%d fish caught"
+msgid_plural "%d fish caught"
+msgstr[0] "%d 匹釣った"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "今回の釣りで %d 匹"
@@ -2690,6 +2718,9 @@ msgstr "昼も夜も"
 msgid "Day fishing"
 msgstr "昼の釣り"
 
+msgid "Day in review"
+msgstr "一日のふりかえり"
+
 msgid "Days at sea"
 msgstr "海上の日数"
 
@@ -2844,6 +2875,9 @@ msgstr "ドッジ・ザ・ハード"
 
 msgid "Does he wake up?"
 msgstr "目を覚ますか？"
+
+msgid "Don't show again"
+msgstr "もう表示しない"
 
 msgid "Done"
 msgstr "完了"
@@ -4187,6 +4221,9 @@ msgstr "グッドエンディング"
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
 msgstr "上機嫌の宿"
+
+msgid "Good night"
+msgstr "おやすみ"
 
 msgid "Goods"
 msgstr "品物"
@@ -5568,6 +5605,14 @@ msgstr "ランタンの浮き"
 msgid "Larger text"
 msgstr "大きな文字"
 
+#, c-format
+msgid "Last day of the word about %s at %s"
+msgstr "%s のうわさ（%s）は今日まで"
+
+#, c-format
+msgid "Last day to run the line at %s"
+msgstr "%s の仕掛けを上げる最終日"
+
 msgid "Late"
 msgstr "遅い"
 
@@ -6426,6 +6471,9 @@ msgstr "まだアートがありません"
 msgid "No Badge Hostel"
 msgstr "身分証なしホステル"
 
+msgid "No balls in or out."
+msgstr "ボールの出入りなし。"
+
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
 msgstr "毛布なし"
@@ -6454,6 +6502,9 @@ msgstr "今月はまだ一匹も釣れていない"
 
 msgid "No fish caught."
 msgstr "魚は釣れなかった。"
+
+msgid "No fish today."
+msgstr "今日は魚なし。"
 
 msgid "No fish with parts in the backpack."
 msgstr "バックパックに部位の取れる魚がない。"
@@ -6637,6 +6688,9 @@ msgstr "ここで何をしても本物のセーブには影響しない。"
 
 msgid "Nothing in hand"
 msgstr "手に何もない"
+
+msgid "Nothing on the books. Go fishing!"
+msgstr "予定なし。釣りに行こう！"
 
 msgid "Nothing on the counter"
 msgstr "カウンターに何もない"
@@ -7061,6 +7115,10 @@ msgstr "「他の奴に借りがあるのか？そいつとは俺が話をつけ
 #, c-format
 msgid "Owed for her keep: %d pearls, paid first in the morning."
 msgstr "彼女の生活費の未払い：%dパール。朝いちばんに払う。"
+
+#, c-format
+msgid "Owed now: %s (was %s)"
+msgstr "いまの借金：%s（前は %s）"
 
 #, c-format
 msgid "Owed to them all: %s."
@@ -7509,6 +7567,14 @@ msgstr "品質"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "上物ウキ"
+
+#, c-format
+msgid "Quest: %s"
+msgstr "クエスト：%s"
+
+#, c-format
+msgid "Quest: %s (%d of %d)"
+msgstr "クエスト：%s（%d / %d）"
 
 msgid "Quests"
 msgstr "クエスト"
@@ -9225,6 +9291,10 @@ msgstr "やり直す"
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "やり直しても、日誌と経験値、商人たちのハートはそのまま残る。"
 
+#, c-format
+msgid "Starts tomorrow: %s at %s"
+msgstr "明日から：%s（%s）"
+
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
 msgstr "ほ’し’が’で’て’る’"
@@ -9979,6 +10049,12 @@ msgstr "流れに引かれる：進み続けろ！"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "ヴラキ暦の日付。シノイが眠ると新しい日になる。タップでカレンダーを開く。"
 
+msgid "The day in review"
+msgstr "一日のふりかえり"
+
+msgid "The day in review, then bed"
+msgstr "一日のふりかえり、そして寝る"
+
 #. data/fish.json: nutaranha.region
 #. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
@@ -10622,6 +10698,9 @@ msgstr "トレリデメ海とフォスト川"
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
 msgstr "トールデイ"
+
+msgid "Tomorrow"
+msgstr "明日"
 
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."

@@ -289,6 +289,7 @@ static func sleep(save: Dictionary) -> String:
 	var play: Dictionary = save.play
 	play.trip = {}
 	var outcome := dawn(save)
+	DayLedger.slept(save)   # the day in review, before bed (#937)
 	play.energy = Skills.max_energy(save)
 	# He wakes at sunrise (the Time Keeper, issue #467), rested (#814).
 	TimeKeeper.wake(save)
@@ -301,6 +302,7 @@ static func sleep(save: Dictionary) -> String:
 ## what he stored with Forway and his morning Steen. Returns what the night brought ("" for nothing).
 static func dawn(save: Dictionary) -> String:
 	var play: Dictionary = save.play
+	DayLedger.close_day(save)   # the day in review (#937), before it ends
 	play.day = int(play.get("day", 1)) + 1
 	# His Egua's keep: a pearl a night (issue #279).
 	Egua.nightly(save)
@@ -313,6 +315,7 @@ static func dawn(save: Dictionary) -> String:
 	# Itanema at home: her pearls, the day's drop, gifts landing (issue #839).
 	ItanemaCare.morning(save)
 	Achievements.highest(save, "day", int(play.day))
+	DayLedger.start_day(save)
 	if outcome == "lost":
 		play.game_over = true
 	return outcome

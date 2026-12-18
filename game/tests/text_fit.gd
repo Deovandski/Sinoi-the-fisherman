@@ -171,6 +171,23 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			var none := TimingTestPanel.show_for(screen)
 			none.call("_finish")
 			await _popup(code, "main › Timing test › too few taps", none)
+			# The day in review before bed (issue #937): a busy day, and a quiet one.
+			var busy := DayLedger.review(SaveManager.data)
+			busy["fish"] = 12
+			busy["best"] = {"fish": "magatum", "quality": 3, "size_cm": 142.5}
+			busy["in"] = 18273
+			busy["out"] = 640
+			busy["debt_was"] = 250
+			busy["debt"] = 1250
+			busy["tomorrow"] = [
+				TranslationServer.translate("Quest: %s (%d of %d)") % [TranslationServer.translate("A stranger's blood contract"), 3, 10],
+				TranslationServer.translate("Starts tomorrow: %s at %s") % [TranslationServer.translate("Sanbi Spring Cast"), "Sanbi"],
+				TranslationServer.translate("Last day of the word about %s at %s") % [TranslationServer.translate("Magatum"), "Waterfall"],
+				TranslationServer.translate("A loan falls due in %s") % "Freeish",
+			]
+			await _popup(code, "main › The day in review", DayReviewCard.show_for(screen, busy))
+			var quiet := {"day": 3, "fish": 0, "best": {}, "in": 0, "out": 0, "debt_was": 0, "debt": 0, "tomorrow": []}
+			await _popup(code, "main › The day in review (quiet)", DayReviewCard.show_for(screen, quiet))
 			await _popup(code, "main › Report issue after a crash", ReportPanel.show_for(screen, true))
 			screen.call("_older_save_notice")   # issue #514
 			await _frames()

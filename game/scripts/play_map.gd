@@ -358,6 +358,12 @@ func _ready() -> void:
 	if ItanemaCare.needs_intro(SaveManager.data):
 		_itanema_intro.call_deferred()
 		return
+	# The day in review (#937), after a night with no bedtime scene (the
+	# deck, a camp on the road): yesterday's card first.
+	var review := DayLedger.take()
+	if not review.is_empty():
+		DayReviewCard.show_for(self, review, SaveManager.data)
+		return
 	# A fishing competition he took part in is over: where he placed (#725).
 	var result := Competitions.due_result(SaveManager.data)
 	if not result.is_empty():

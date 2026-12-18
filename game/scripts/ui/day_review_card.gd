@@ -1,0 +1,109 @@
+class_name DayReviewCard
+extends OverlayPanel
+## The day in review (issue #937): the card before bed. Today (the fish, the
+## best of them, the balls in and out, what he owes now if that changed),
+## then Tomorrow (DayLedger.tomorrow's lines). One tap on Good night closes
+## it (so does Back, or a tap outside); Don't show again turns it off
+## (Settings › Accessibility › Day in review turns it back on).
+##
+##   DayReviewCard.show_for(self, DayLedger.review(save))
+##
+## `done` fires as it closes, so the bedtime scene can go on.
+
+signal done
+
+var review: Dictionary = {}
+var save: Dictionary = {}
+var _closed := false
+
+
+static func show_for(from: Node, p_review: Dictionary, p_save: Dictionary = {}) -> DayReviewCard:
+	var c := DayReviewCard.new()
+	c.review = p_review
+	c.save = p_save
+	c.border = Color("ffd166")
+	OverlayPanel.open(c, from)
+	return c
+
+
+func build() -> void:
+	super.build()
+	box.add_child(label(tr("The day in review"), 9, Color("ffd166"), true))
+	box.add_child(label(VrakiDate.text(int(review.get("day", 1))), 7, Color("9fc3d6"), true))
+	box.add_child(_heading(tr("Today")))
+	var fish := int(review.get("fish", 0))
+	var best: Dictionary = review.get("best", {})
+	if fish == 0:
+		box.add_child(_line(tr("No fish today.")))
+	else:
+		box.add_child(_line(tr_n("%d fish caught", "%d fish caught", fish) % fish))
+		if not best.is_empty():
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override("separation", 3)
+			var art := TextureRect.new()
+			art.texture = FishCatalog.art(str(best.get("fish", "")), 16)
+			art.custom_minimum_size = Vector2(16, 16)
+			art.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+			art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(art)
+			var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
+			var quality := str(names[clampi(int(best.get("quality", 0)), 0, names.size() - 1)])
+			var f := FishCatalog.entry(str(best.get("fish", "")))
+			var l := label(tr("Best: %s, %s, %.1f cm") % [tr(str(f.get("name", best.get("fish", "")))), tr(quality), float(best.get("size_cm", 0.0))], 7, Color("eef6fa"), true)
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			l.custom_minimum_size.x = WIDTH - 40
+			row.add_child(l)
+			box.add_child(row)
+	var gained := int(review.get("in", 0))
+	var spent := int(review.get("out", 0))
+	if gained > 0:
+		box.add_child(_money(tr("Balls in: %s"), gained, Color("63c74d")))
+	if spent > 0:
+		box.add_child(_money(tr("Balls out: %s"), spent, Color("e8a0a0")))
+	if gained == 0 and spent == 0:
+		box.add_child(_line(tr("No balls in or out.")))
+	var was := int(review.get("debt_was", 0))
+	var owed := int(review.get("debt", 0))
+	if owed != was:
+		var m := Money.text(tr("Owed now: %s (was %s)"), [owed, was], 7, Color("ffd166"), false)
+		m.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		box.add_child(m)
+	box.add_child(_heading(tr("Tomorrow")))
+	var ahead: Array = review.get("tomorrow", [])
+	if ahead.is_empty():
+		box.add_child(_line(tr("Nothing on the books. Go fishing!")))
+	for t in ahead:
+		box.add_child(_line("• " + str(t)))
+	var row2 := UiParts.flow_row()
+	var night := UiParts.small_button(tr("Good night"), close)
+	night.add_to_group("close_button")
+	row2.add_child(night)
+	row2.add_child(UiParts.small_button(tr("Don't show again"), func():
+		if not save.is_empty():
+			DayLedger.set_wanted(save, false)
+			var sm := get_node_or_null("/root/SaveManager")
+			if sm != null:
+				sm.save_local()
+		close()))
+	box.add_child(row2)
+
+
+func close() -> void:
+	if not _closed:
+		_closed = true
+		done.emit()
+	super.close()
+
+
+func _heading(text: String) -> Label:
+	return label(text, 8, Color("f3e3b3"), true)
+
+
+func _line(text: String) -> Label:
+	return label(text, 7, Color("d7e6ec"), true)
+
+
+func _money(format: String, amount: int, color: Color) -> Control:
+	var m := Money.text(format, [amount], 7, color, false)
+	m.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	return m
