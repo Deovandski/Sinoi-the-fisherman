@@ -23,6 +23,9 @@ var always: Array = []:
 		queue_redraw()
 var bottom := 0.0
 var bottom_from := Callable()
+## Holds still (issue #964): the rain, snow, fog and flashes stop where they
+## are, behind the fight's intro card. They go on when it's false again.
+var still := false
 
 var _t := 0.0
 var _flash := 0.0
@@ -35,7 +38,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if kind == "clear" and always.is_empty():
+	if (kind == "clear" and always.is_empty()) or still:
 		return
 	_t += delta
 	if kind == "storm":

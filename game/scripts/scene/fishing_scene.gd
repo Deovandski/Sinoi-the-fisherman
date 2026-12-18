@@ -313,10 +313,14 @@ func _auto() -> String:
 
 
 func _process(delta: float) -> void:
-	_time += delta
+	var intro := stage != null and stage.intro_showing()
+	# The scenery holds still behind the fight's intro card (issue #964): the
+	# water, the clouds and the float stop, so the card is what moves. Sinoi
+	# goes on, or a card that opens as he casts would leave him frozen mid-cast.
+	if not intro:
+		_time += delta
 	_tag_time += delta
 	_read_trend(delta)
-	var intro := stage != null and stage.intro_showing()
 	if _one_shot:
 		if not _hold_last and _sinoi != null and _tag_time >= _sinoi.length(_tag):
 			_next()

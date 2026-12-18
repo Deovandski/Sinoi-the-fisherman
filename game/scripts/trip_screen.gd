@@ -457,6 +457,7 @@ func _process(delta: float) -> void:
 	var step := _clock.step(delta)
 	if _stage == null or _save.is_empty() or _trip.is_empty():
 		return
+	_sky.still = _stage.intro_showing()   # the weather holds still behind the intro card (#964)
 	_update_watch()
 	_refresh_line()   # the line's button follows the waiting (#737)
 	# Standing by with no energy (#818; Deovandski: "Sinoi will just stand by
