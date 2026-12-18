@@ -161,6 +161,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/quest_pin.tscn 2>&1 | tee /tmp/pin.log
           ! grep -q "SCRIPT ERROR" /tmp/pin.log
           grep -q "QUEST PIN OK" /tmp/pin.log
+          # Deo's warning when an easing setting turns on (issue #949).
+          ~/godot/godot --headless --path game res://tests/forgiveness_warning.tscn 2>&1 | tee /tmp/forgive.log
+          ! grep -q "SCRIPT ERROR" /tmp/forgive.log
+          grep -q "FORGIVENESS OK" /tmp/forgive.log
           # The Journal from the home screen has no Quests page; quests start over each game (issue #878).
           ~/godot/godot --headless --path game res://tests/journal_pages.tscn 2>&1 | tee /tmp/jpages.log
           ! grep -q "SCRIPT ERROR" /tmp/jpages.log
