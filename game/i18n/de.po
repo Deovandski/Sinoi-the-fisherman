@@ -21,6 +21,16 @@ msgstr "%.1f cm · %s"
 msgid "%.1f pearls"
 msgstr "%.1f Pearls"
 
+#, c-format
+msgid "%.1f timehunks after sunrise"
+msgstr "%.1f Timehunks nach Sonnenaufgang"
+
+msgid "1st place"
+msgstr "1. Platz"
+
+msgid "2nd place"
+msgstr "2. Platz"
+
 msgid "3 days before a shark loan is due"
 msgstr "3 Tage bevor ein Kredit beim Hai fällig ist"
 
@@ -32,6 +42,9 @@ msgstr "3 Tage vor dem guten Ende"
 
 msgid "3 days before the White Roundie festival"
 msgstr "3 Tage vor dem White-Roundie-Fest"
+
+msgid "3rd place"
+msgstr "3. Platz"
 
 msgid "7 bundles: a week"
 msgstr "7 Bündel: eine Woche"
@@ -200,6 +213,10 @@ msgstr "Eine Feder eines ertrunkenen Hash-Winga, an der Leine hängen geblieben.
 #. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
 msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
 msgstr "Ein paar Wood People schlurfen über den Weg und tasten mit ihren Ranken den Boden ab. In der Nähe glitzert ein Fost-Stein im Gras: Davon fühlen sie sich angezogen."
+
+#, c-format
+msgid "A fishing competition: the %s."
+msgstr "Ein Angelwettbewerb: %s."
 
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
@@ -1101,6 +1118,14 @@ msgstr "Assets: alle Grafiken"
 msgid "At %s"
 msgstr "In %s"
 
+#, c-format
+msgid "At %s, for %d days from %s."
+msgstr "In %s, %d Tage ab %s."
+
+#, c-format
+msgid "At %s, on %s."
+msgstr "In %s, am %s."
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "In der Dämmerung leuchten die Flachwasser der Freeish-Bucht voller gelber Funken: Hotasols auf Partnersuche. Jeder Räuber folgt dem Leuchten."
@@ -1353,6 +1378,10 @@ msgstr "Zwischen Triangles Insel und Endlessfog."
 msgid "Big lake (north end)"
 msgstr "Großer See (Nordende)"
 
+#. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Big Lake Cup"
+msgstr "Großer-See-Pokal"
+
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
 msgstr "Größer, fleckiger und viel wütender als jeder Hafenthunfisch. Nicht zum Essen; fürs Kopfgeld."
@@ -1474,6 +1503,10 @@ msgstr "Eingekocht zum stärksten Leim der vier Königreiche."
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "Kochender See"
+
+#. data/competitions.json: boiling_lake_dare.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Boiling Lake Dare"
+msgstr "Kochender-See-Mutprobe"
 
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
@@ -1946,6 +1979,10 @@ msgstr "Krieg’d’Aug’n’nich’auf’"
 msgid "Centre and edge at once!"
 msgstr "Mitte und Rand gleichzeitig!"
 
+#. data/achievements.json: champion.name
+msgid "Champion"
+msgstr "Champion"
+
 msgid "Check out the Github Repo for the open source code! Enjoy! :)"
 msgstr "Schau dir das GitHub-Repo mit dem offenen Quellcode an! Viel Spaß! :)"
 
@@ -2274,6 +2311,10 @@ msgstr "Überquere das Meer mit einem Boot."
 msgid "Cruro"
 msgstr "Cruro"
 
+#. data/competitions.json: cruro_channel_hunt.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Cruro Channel Hunt"
+msgstr "Cruro-Kanaljagd"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "Cruro-Jäger"
@@ -2452,6 +2493,12 @@ msgstr[1] "(%d Herzen bei den Händlern hier.)"
 #, c-format
 msgid "%d hearts with merchants in %d towns"
 msgstr "%d Herzen bei Händlern in %d Orten"
+
+#, c-format
+msgid "%d kind"
+msgid_plural "%d kinds"
+msgstr[0] "%d Art"
+msgstr[1] "%d Arten"
 
 #, c-format
 msgid "%d m"
@@ -2680,6 +2727,10 @@ msgstr "Tief’s’Wass’r’…groß’Fisch’da’unt’n’"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Im Delirium"
+
+#. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Delta Dash"
+msgstr "Delta-Sprint"
 
 #. data/fish.json: karkoi.region
 #. data/fish.json: hash_karkoi.region
@@ -3055,6 +3106,10 @@ msgstr "Leer’Tasch’, leer’Bauch’"
 msgid "End Lake"
 msgstr "End Lake"
 
+#. data/competitions.json: end_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "End Lake Cup"
+msgstr "End-Lake-Pokal"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "Endlessboil"
@@ -3206,6 +3261,10 @@ msgstr "Fallendes Greenbread"
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
 msgstr "Taverne Fallender Fels"
+
+#. data/competitions.json: falls_climb_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Falls Climb Cup"
+msgstr "Fälle-Aufstieg-Pokal"
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
@@ -3499,6 +3558,10 @@ msgstr "Schwimmer"
 msgid "Fog"
 msgstr "Nebel"
 
+#. data/competitions.json: fog_line_legend_hunt.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Fog Line Legend Hunt"
+msgstr "Nebellinie-Legendenjagd"
+
 #. data/fight_modes.json: fog_nav.name
 #. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
 msgid "Fog Navigation"
@@ -3732,6 +3795,10 @@ msgstr "Freeish-Grünlich"
 msgid "Freeish rag doll"
 msgstr "Stoffpuppe aus Freeish"
 
+#. data/competitions.json: freeish_river_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Freeish River Cup"
+msgstr "Freeish-Flusspokal"
+
 #. data/spots.json: freeish_river.name
 msgid "Freeish riverbank"
 msgstr "Flussufer von Freeish"
@@ -3870,6 +3937,10 @@ msgstr "Ganyrami Bay und Mittwasser"
 #. data/places.json: Cocona Island.water
 msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
 msgstr "Ganyrami Bay, wo das Wasser von Ganyrami auf den Ozean trifft"
+
+#. data/competitions.json: ganyrami_coast_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Ganyrami Coast Run"
+msgstr "Ganyrami-Küstenlauf"
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
@@ -4797,6 +4868,10 @@ msgstr "Sein allererster!"
 msgid "His record: %d points."
 msgstr "Sein Rekord: %d Punkte."
 
+#, c-format
+msgid "His result: %s."
+msgstr "Sein Ergebnis: %s."
+
 msgid "His Winga mail is on its way."
 msgstr "Seine Winga-Post ist unterwegs."
 
@@ -5389,6 +5464,9 @@ msgstr "Fang 5 Legenden."
 msgid "Land a fish with every fish game."
 msgstr "Fang mit jedem Fischspiel einen Fisch."
 
+msgid "Land a legend during its days."
+msgstr "Lande in diesen Tagen eine Legende."
+
 #. data/achievements.json: legend_landed.about
 msgid "Land a legend."
 msgstr "Fang eine Legende."
@@ -5746,6 +5824,10 @@ msgstr "Lauwarmer Fang"
 msgid "Lukewarm Lake"
 msgstr "Lauwarmer See"
 
+#. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Lukewarm Lake Derby"
+msgstr "Lauwarmer-See-Derby"
+
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
 msgstr "Lauert in den Sümpfen von Sanbi, wo die Cruros genau die Pearls ernten, die du in der Tasche hast. Pass auf den Crocus auf."
@@ -6072,6 +6154,10 @@ msgstr "Meist ausgewachsene"
 msgid "Mostly young"
 msgstr "Meist junge"
 
+#. data/competitions.json: mountain_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Mountain Lakes Cup"
+msgstr "Bergseen-Pokal"
+
 msgid "Move"
 msgstr "Bewegen"
 
@@ -6285,6 +6371,9 @@ msgstr "Herberge Ohne Tür"
 msgid "No energy left."
 msgstr "Keine Energie mehr."
 
+msgid "no fish"
+msgstr "kein Fisch"
+
 msgid "No fish caught this month yet"
 msgstr "Diesen Monat noch kein Fisch gefangen"
 
@@ -6310,8 +6399,14 @@ msgstr "Hier gibt es keine Hash-Fische. Der Fost Stone im Wasser hält sie fern.
 msgid "No junk in your backpack."
 msgstr "Kein Müll im Rucksack."
 
+msgid "No legend landed in time."
+msgstr "Keine Legende rechtzeitig gelandet."
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "Noch keine Quests. Das Spiel fügt welche hinzu, wenn etwas passiert, und du kannst eine Errungenschaft anpeilen."
+
+msgid "No ribbon this time."
+msgstr "Diesmal keine Schleife."
 
 msgid "No road or sea lane leads there."
 msgstr "Keine Straße und keine Seeroute führt dorthin."
@@ -6616,6 +6711,10 @@ msgstr "Old Fuhrair"
 msgid "Old Fuhrair ice"
 msgstr "Eis von Old Fuhrair"
 
+#. data/competitions.json: old_fuhrair_river_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Old Fuhrair River Run"
+msgstr "Old-Fuhrair-Flusslauf"
+
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "Alter Hase"
@@ -6698,6 +6797,9 @@ msgstr "Auf den Felsen!"
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "Gasthaus Pünktlich"
+
+msgid "On today!"
+msgstr "Heute!"
 
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
@@ -7235,6 +7337,10 @@ msgstr "Erstklassige Arbeit"
 msgid "Prize: %d pearls."
 msgstr "Preis: %d Pearls."
 
+#, c-format
+msgid "Prize: %s."
+msgstr "Preis: %s."
+
 #. data/photo.json: poses.proud (a pose for the Journal's photo)
 msgid "Proud"
 msgstr "Stolz"
@@ -7498,6 +7604,9 @@ msgstr "Ergebnisse kopiert"
 #, c-format
 msgid "Reward: %s"
 msgstr "Belohnung: %s"
+
+msgid "Ribbons"
+msgstr "Schleifen"
 
 msgid "Ride"
 msgstr "Reiten"
@@ -7850,6 +7959,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: heute %s gegenüber dem üblichen Preis dieses Markts."
 
 #, c-format
+msgid "%s: %s, %d %s"
+msgstr "%s: %s, %d %s"
+
+#, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr "%s: %s, bis er wieder schläft."
 
@@ -7982,6 +8095,10 @@ msgstr "Docks von Sanbi"
 msgid "Sanbi Dockyard"
 msgstr "Werft von Sanbi"
 
+#. data/competitions.json: sanbi_fish_catch_fish.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Fish Catch Fish"
+msgstr "Sanbi Fish Catch Fish"
+
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "Sanbi-Fisch getrocknet, gemahlen, mit Domar-Mehl vermischt und frittiert: zehn Bällchen an einem Holzspieß."
@@ -8010,10 +8127,18 @@ msgstr "Sanbi-Salz"
 msgid "Sanbi Scales"
 msgstr "Sanbi-Schuppen"
 
+#. data/competitions.json: sanbi_spring_cast.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Spring Cast"
+msgstr "Sanbi-Frühlingswurf"
+
 #. data/fish.json: bagnazu.region
 #. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
 msgstr "Sümpfe von Sanbi"
+
+#. data/competitions.json: sanbi_year_end_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Year End Catch"
+msgstr "Sanbi-Jahresendfang"
 
 #. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sandal Rack Hostel"
@@ -8416,6 +8541,12 @@ msgstr "Sinoi schläft in seinem Boot, während die Sonne untergeht."
 msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
 msgstr "Sinoi hat sich vor 29 Tagen 200 Pearls bei Forway geliehen und nie etwas gezahlt. Noch eine Nacht, und die Wachen holen seine Sachen."
 
+msgid "Sinoi came second."
+msgstr "Sinoi wurde Zweiter."
+
+msgid "Sinoi came third."
+msgstr "Sinoi wurde Dritter."
+
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "Sinoi kann nicht schreiben, also malt er eine Bitte und schickt sie mit Winga-Post, von jeder Botschaft Forways. Je weiter der Kredithai, desto länger dauert die Antwort. Anfangs sind sie geduldig, aber mit jedem Ja steigt die Schuld mehr, und sie sagen seltener ja."
 
@@ -8507,6 +8638,9 @@ msgstr "Sinoi ist zu müde für den Stand. Erst ausruhen oder essen."
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi behält seine Ausrüstung"
 
+msgid "Sinoi landed a legend: he won!"
+msgstr "Sinoi hat eine Legende gelandet: Er hat gewonnen!"
+
 #, c-format
 msgid "Sinoi made a %s (%s)."
 msgstr "Fertig: %s (%s)."
@@ -8565,6 +8699,9 @@ msgstr "Sinoi wacht nach einer Nacht darin mit mindestens %d%% Energie auf."
 
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "Sinoi schläft heute Nacht am Lagerfeuer der Händler."
+
+msgid "Sinoi won!"
+msgstr "Sinoi hat gewonnen!"
 
 #, c-format
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
@@ -9095,6 +9232,10 @@ msgstr "Bei Forway eingelagert: %s"
 msgid "Storm"
 msgstr "Sturm"
 
+#. data/competitions.json: storm_coast_challenge.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Storm Coast Challenge"
+msgstr "Sturmküsten-Herausforderung"
+
 #. data/achievements.json: storm_rider.name
 msgid "Storm Rider"
 msgstr "Sturmreiter"
@@ -9258,6 +9399,10 @@ msgstr "Sweetlake und Freeish-Bucht"
 #. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "Sweetlake-Flaschenwasser"
+
+#. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "SweetLake Sweet Catch"
+msgstr "SweetLake-Süßfang"
 
 #. data/crafting.json: cut_the_bait.hint (how to play it)
 msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
@@ -9481,6 +9626,10 @@ msgstr "Schmeckt umwerfend, geht aber unglaublich schnell durch dich durch."
 msgid "Tastyleaf"
 msgstr "Tastyleaf"
 
+#. data/competitions.json: tastyleaf_coast_haul.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Tastyleaf Coast Haul"
+msgstr "Tastyleaf-Küstenfang"
+
 #. data/spots.json: tastyleaf_docks.name
 msgid "Tastyleaf docks"
 msgstr "Docks von Tastyleaf"
@@ -9570,6 +9719,10 @@ msgstr "Der gepanzerte Riese der Sümpfe. Harpunier ihn, wenn er auftaucht, jag 
 msgid "The belly paste, for night lamps and nari gels."
 msgstr "Die Bauchpaste, für Nachtlampen und Nari-Gele."
 
+#, c-format
+msgid "The best of the other fishermen: %s."
+msgstr "Das Beste der anderen Angler: %s."
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "Der große Golf zwischen der Küste von Forway, dem Shared Delta und Triangles Insel."
@@ -9584,6 +9737,9 @@ msgstr "Der größte Rucksack, den es gibt."
 #. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Biggest Catch"
 msgstr "Der Größte Fang"
+
+msgid "The biggest single fish wins."
+msgstr "Der größte einzelne Fisch gewinnt."
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -9705,6 +9861,9 @@ msgstr "Der Kampfkasten, wie er ist."
 #. data/inns.json: sapphire.about
 msgid "The finest suite and a royal banquet."
 msgstr "Die feinste Suite und ein königliches Bankett."
+
+msgid "The first fish landed after sunrise wins."
+msgstr "Der erste Fisch nach Sonnenaufgang gewinnt."
 
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
@@ -9845,6 +10004,12 @@ msgstr "Das Lagerfeuer der Händler (gratis)"
 
 msgid "The merchants' offer"
 msgstr "Das Angebot der Händler"
+
+msgid "The most fish in the day wins."
+msgstr "Die meisten Fische des Tages gewinnen."
+
+msgid "The most kinds of fish in the day wins."
+msgstr "Die meisten Fischarten des Tages gewinnen."
 
 #. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Mountain Greeting"
@@ -10213,6 +10378,9 @@ msgstr "Titel"
 msgid "To Bed Inn"
 msgstr "Gasthaus Ab ins Bett"
 
+msgid "To take part, fish there on the day. No sign-up, no fee."
+msgstr "Zum Mitmachen am Tag dort angeln. Keine Anmeldung, keine Gebühr."
+
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
 msgstr "Tobilula"
@@ -10554,6 +10722,10 @@ msgstr "Dreh den Spieß im Takt: tippe, wenn der Ring den Griff trifft. Halte ei
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "Zwillingsdrift"
+
+#. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Twin Lakes Cup"
+msgstr "Zwillingsseen-Pokal"
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -11019,6 +11191,10 @@ msgstr "Wilder Steen versteckt sich zwischen Unkraut, das ihm ähnelt. Steen ist
 msgid "Win 10 land games on the road."
 msgstr "Gewinn unterwegs 10 Landspiele."
 
+#. data/achievements.json: champion.about
+msgid "Win a fishing competition."
+msgstr "Gewinne einen Angelwettbewerb."
+
 #. data/achievements.json: every_craft_game.about
 msgid "Win every craft game."
 msgstr "Gewinne jedes Bastelspiel."
@@ -11071,6 +11247,10 @@ msgstr "Wingarest"
 #. data/spots.json: wingarest_lake.name
 msgid "Wingarest lake"
 msgstr "See bei Wingarest"
+
+#. data/competitions.json: wingarest_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Wingarest Lake Cup"
+msgstr "Wingarest-Seepokal"
 
 #. data/calendar.json: season
 msgid "Winter"

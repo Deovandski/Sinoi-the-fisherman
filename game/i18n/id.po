@@ -21,6 +21,16 @@ msgstr "%.1f cm · %s"
 msgid "%.1f pearls"
 msgstr "%.1f Pearl"
 
+#, c-format
+msgid "%.1f timehunks after sunrise"
+msgstr "%.1f timehunk setelah matahari terbit"
+
+msgid "1st place"
+msgstr "Juara 1"
+
+msgid "2nd place"
+msgstr "Juara 2"
+
 msgid "3 days before a shark loan is due"
 msgstr "3 hari sebelum pinjaman rentenir jatuh tempo"
 
@@ -32,6 +42,9 @@ msgstr "3 hari sebelum akhir yang baik"
 
 msgid "3 days before the White Roundie festival"
 msgstr "3 hari sebelum festival White Roundie"
+
+msgid "3rd place"
+msgstr "Juara 3"
 
 msgid "7 bundles: a week"
 msgstr "7 ikat: seminggu"
@@ -200,6 +213,10 @@ msgstr "Bulu dari Winga Hash yang tenggelam, tersangkut di tali pancing. Kedutaa
 #. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
 msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
 msgstr "Beberapa Wood People melintasi jalan perlahan, meraba tanah dengan sulur mereka. Sebuah Batu Fost berkilau di rumput dekat situ: mereka tertarik padanya."
+
+#, c-format
+msgid "A fishing competition: the %s."
+msgstr "Lomba memancing: %s."
 
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
@@ -1098,6 +1115,14 @@ msgstr "Aset: semua gambar"
 msgid "At %s"
 msgstr "Di %s"
 
+#, c-format
+msgid "At %s, for %d days from %s."
+msgstr "Di %s, %d hari mulai %s."
+
+#, c-format
+msgid "At %s, on %s."
+msgstr "Di %s, pada %s."
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "Saat senja, perairan dangkal Teluk Freeish menyala dengan percikan kuning kecil: Hotasol mencari pasangan. Setiap pemangsa mengikuti cahayanya."
@@ -1348,6 +1373,10 @@ msgstr "Antara pulau Triangle dan Endlessfog."
 msgid "Big lake (north end)"
 msgstr "Danau besar (ujung utara)"
 
+#. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Big Lake Cup"
+msgstr "Piala Danau Besar"
+
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
 msgstr "Lebih besar, lebih belang, dan jauh lebih galak dari tuna pelabuhan mana pun. Bukan untuk dimakan; untuk hadiah."
@@ -1469,6 +1498,10 @@ msgstr "Direbus jadi lem terkuat di empat kerajaan."
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "Danau Mendidih"
+
+#. data/competitions.json: boiling_lake_dare.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Boiling Lake Dare"
+msgstr "Tantangan Danau Mendidih"
 
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
@@ -1941,6 +1974,10 @@ msgstr "Ma’ta’nggak’bi’sa’me’lek’"
 msgid "Centre and edge at once!"
 msgstr "Tengah dan tepi sekaligus!"
 
+#. data/achievements.json: champion.name
+msgid "Champion"
+msgstr "Juara"
+
 msgid "Check out the Github Repo for the open source code! Enjoy! :)"
 msgstr "Lihat repo GitHub untuk kode sumber terbuka! Selamat bersenang-senang! :)"
 
@@ -2269,6 +2306,10 @@ msgstr "Seberangi laut dengan kapal."
 msgid "Cruro"
 msgstr "Cruro"
 
+#. data/competitions.json: cruro_channel_hunt.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Cruro Channel Hunt"
+msgstr "Perburuan Kanal Cruro"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "Pemburu Cruro"
@@ -2432,6 +2473,11 @@ msgstr[0] "(%d hati dengan pedagang di sini.)"
 #, c-format
 msgid "%d hearts with merchants in %d towns"
 msgstr "%d hati dengan pedagang di %d kota"
+
+#, c-format
+msgid "%d kind"
+msgid_plural "%d kinds"
+msgstr[0] "%d jenis"
 
 #, c-format
 msgid "%d m"
@@ -2647,6 +2693,10 @@ msgstr "Air’da’lam’…i’kan’be’sar’di’ba’wah’"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Mengigau"
+
+#. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Delta Dash"
+msgstr "Lari Cepat Delta"
 
 #. data/fish.json: karkoi.region
 #. data/fish.json: hash_karkoi.region
@@ -3021,6 +3071,10 @@ msgstr "Ko’cek’ko’song’, pe’rut’ko’song’"
 msgid "End Lake"
 msgstr "End Lake"
 
+#. data/competitions.json: end_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "End Lake Cup"
+msgstr "Piala End Lake"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "Endlessboil"
@@ -3171,6 +3225,10 @@ msgstr "Greenbread jatuh"
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
 msgstr "Kedai Batu Jatuh"
+
+#. data/competitions.json: falls_climb_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Falls Climb Cup"
+msgstr "Piala Pendakian Air Terjun"
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
@@ -3464,6 +3522,10 @@ msgstr "Pelampung"
 msgid "Fog"
 msgstr "Kabut"
 
+#. data/competitions.json: fog_line_legend_hunt.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Fog Line Legend Hunt"
+msgstr "Perburuan Legenda Garis Kabut"
+
 #. data/fight_modes.json: fog_nav.name
 #. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
 msgid "Fog Navigation"
@@ -3697,6 +3759,10 @@ msgstr "Kehijauan Freeish"
 msgid "Freeish rag doll"
 msgstr "Boneka kain Freeish"
 
+#. data/competitions.json: freeish_river_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Freeish River Cup"
+msgstr "Piala Sungai Freeish"
+
 #. data/spots.json: freeish_river.name
 msgid "Freeish riverbank"
 msgstr "Tepi sungai Freeish"
@@ -3835,6 +3901,10 @@ msgstr "Ganyrami Bay dan Perairan Tengah"
 #. data/places.json: Cocona Island.water
 msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
 msgstr "Ganyrami Bay, tempat air Ganyrami bertemu samudra"
+
+#. data/competitions.json: ganyrami_coast_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Ganyrami Coast Run"
+msgstr "Lari Pantai Ganyrami"
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
@@ -4755,6 +4825,10 @@ msgstr "Yang pertama kali!"
 msgid "His record: %d points."
 msgstr "Rekornya: %d poin."
 
+#, c-format
+msgid "His result: %s."
+msgstr "Hasilnya: %s."
+
 msgid "His Winga mail is on its way."
 msgstr "Surat Winga-nya sedang dalam perjalanan."
 
@@ -5346,6 +5420,9 @@ msgstr "Tangkap 5 legenda."
 msgid "Land a fish with every fish game."
 msgstr "Tangkap ikan dengan setiap permainan ikan."
 
+msgid "Land a legend during its days."
+msgstr "Tangkap legenda selama hari-hari itu."
+
 #. data/achievements.json: legend_landed.about
 msgid "Land a legend."
 msgstr "Tangkap sebuah legenda."
@@ -5702,6 +5779,10 @@ msgstr "Tangkapan suam-suam kuku"
 msgid "Lukewarm Lake"
 msgstr "Danau Hangat"
 
+#. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Lukewarm Lake Derby"
+msgstr "Derby Danau Hangat"
+
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
 msgstr "Bersembunyi di rawa Sanbi, tempat para Cruro memanen Pearl yang ada di sakumu. Awas Crocus."
@@ -6028,6 +6109,10 @@ msgstr "Kebanyakan dewasa"
 msgid "Mostly young"
 msgstr "Kebanyakan muda"
 
+#. data/competitions.json: mountain_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Mountain Lakes Cup"
+msgstr "Piala Danau Pegunungan"
+
 msgid "Move"
 msgstr "Gerak"
 
@@ -6241,6 +6326,9 @@ msgstr "Pondokan Tanpa Pintu"
 msgid "No energy left."
 msgstr "Energi habis."
 
+msgid "no fish"
+msgstr "tidak ada ikan"
+
 msgid "No fish caught this month yet"
 msgstr "Belum ada ikan bulan ini"
 
@@ -6266,8 +6354,14 @@ msgstr "Tidak ada ikan Hash di sini. Fost Stone di dalam air menjauhkan mereka."
 msgid "No junk in your backpack."
 msgstr "Tidak ada sampah di ranselmu."
 
+msgid "No legend landed in time."
+msgstr "Tidak ada legenda tepat waktu."
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "Belum ada misi. Permainan menambahkannya saat sesuatu terjadi, dan kamu bisa membidik sebuah pencapaian."
+
+msgid "No ribbon this time."
+msgstr "Tidak ada pita kali ini."
 
 msgid "No road or sea lane leads there."
 msgstr "Tidak ada jalan atau jalur laut ke sana."
@@ -6571,6 +6665,10 @@ msgstr "Old Fuhrair"
 msgid "Old Fuhrair ice"
 msgstr "Es Old Fuhrair"
 
+#. data/competitions.json: old_fuhrair_river_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Old Fuhrair River Run"
+msgstr "Lari Sungai Old Fuhrair"
+
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "Kawakan"
@@ -6652,6 +6750,9 @@ msgstr "Kandas di karang!"
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "Penginapan Tepat Waktu"
+
+msgid "On today!"
+msgstr "Hari ini!"
 
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
@@ -7187,6 +7288,10 @@ msgstr "Karya Prima"
 msgid "Prize: %d pearls."
 msgstr "Hadiah: %d Pearl."
 
+#, c-format
+msgid "Prize: %s."
+msgstr "Hadiah: %s."
+
 #. data/photo.json: poses.proud (a pose for the Journal's photo)
 msgid "Proud"
 msgstr "Bangga"
@@ -7450,6 +7555,9 @@ msgstr "Hasil disalin"
 #, c-format
 msgid "Reward: %s"
 msgstr "Hadiah: %s"
+
+msgid "Ribbons"
+msgstr "Pita"
 
 msgid "Ride"
 msgstr "Berkuda"
@@ -7802,6 +7910,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s dibanding harga biasa pasar ini hari ini."
 
 #, c-format
+msgid "%s: %s, %d %s"
+msgstr "%s: %s, %d %s"
+
+#, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr "%s: %s, sampai dia tidur lagi."
 
@@ -7934,6 +8046,10 @@ msgstr "Dermaga Sanbi"
 msgid "Sanbi Dockyard"
 msgstr "Galangan Kapal Sanbi"
 
+#. data/competitions.json: sanbi_fish_catch_fish.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Fish Catch Fish"
+msgstr "Sanbi Fish Catch Fish"
+
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "Ikan Sanbi dikeringkan, digiling, dicampur tepung Domar lalu digoreng: sepuluh bola di tusuk kayu."
@@ -7962,10 +8078,18 @@ msgstr "Garam Sanbi"
 msgid "Sanbi Scales"
 msgstr "Sisik Sanbi"
 
+#. data/competitions.json: sanbi_spring_cast.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Spring Cast"
+msgstr "Lemparan Musim Semi Sanbi"
+
 #. data/fish.json: bagnazu.region
 #. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
 msgstr "Rawa Sanbi"
+
+#. data/competitions.json: sanbi_year_end_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Year End Catch"
+msgstr "Tangkapan Akhir Tahun Sanbi"
 
 #. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sandal Rack Hostel"
@@ -8363,6 +8487,12 @@ msgstr "Sinoi tertidur di perahunya saat matahari terbenam."
 msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
 msgstr "Sinoi meminjam 200 Pearl dari Forway 29 hari lalu dan tidak pernah membayar. Satu malam lagi dan penjaga datang mengambil barang-barangnya."
 
+msgid "Sinoi came second."
+msgstr "Sinoi juara kedua."
+
+msgid "Sinoi came third."
+msgstr "Sinoi juara ketiga."
+
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "Sinoi tidak bisa menulis, jadi ia menggambar permohonan dan mengirimnya lewat surat Winga, dari kedutaan Forway mana pun. Makin jauh rentenirnya, makin lama jawabannya. Awalnya mereka sabar, tetapi setiap kali bilang ya, utangnya naik lebih banyak, dan mereka makin jarang bilang ya."
 
@@ -8452,6 +8582,9 @@ msgstr "Sinoi terlalu lelah untuk menjaga kios. Istirahat atau makan dulu."
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi menyimpan perlengkapannya"
 
+msgid "Sinoi landed a legend: he won!"
+msgstr "Sinoi menangkap legenda: dia menang!"
+
 #, c-format
 msgid "Sinoi made a %s (%s)."
 msgstr "Jadi: %s (%s)."
@@ -8510,6 +8643,9 @@ msgstr "Sinoi bangun dengan setidaknya %d%% energi setelah semalam di dalamnya."
 
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "Sinoi akan tidur di api unggun para pedagang malam ini."
+
+msgid "Sinoi won!"
+msgstr "Sinoi menang!"
 
 #, c-format
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
@@ -9039,6 +9175,10 @@ msgstr "Disimpan di Forway: %s"
 msgid "Storm"
 msgstr "Badai"
 
+#. data/competitions.json: storm_coast_challenge.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Storm Coast Challenge"
+msgstr "Tantangan Pantai Badai"
+
 #. data/achievements.json: storm_rider.name
 msgid "Storm Rider"
 msgstr "Penunggang Badai"
@@ -9202,6 +9342,10 @@ msgstr "Sweetlake dan Teluk Freeish"
 #. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "Air kemasan Sweetlake"
+
+#. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "SweetLake Sweet Catch"
+msgstr "Tangkapan Manis SweetLake"
 
 #. data/crafting.json: cut_the_bait.hint (how to play it)
 msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
@@ -9425,6 +9569,10 @@ msgstr "Rasanya luar biasa, tapi keluar dari tubuh cepat sekali."
 msgid "Tastyleaf"
 msgstr "Tastyleaf"
 
+#. data/competitions.json: tastyleaf_coast_haul.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Tastyleaf Coast Haul"
+msgstr "Tangkapan Pantai Tastyleaf"
+
 #. data/spots.json: tastyleaf_docks.name
 msgid "Tastyleaf docks"
 msgstr "Dermaga Tastyleaf"
@@ -9514,6 +9662,10 @@ msgstr "Raksasa berzirah di rawa. Tombak ia saat muncul, kejar ia menyusuri kana
 msgid "The belly paste, for night lamps and nari gels."
 msgstr "Pasta perut, untuk lampu malam dan gel nari."
 
+#, c-format
+msgid "The best of the other fishermen: %s."
+msgstr "Terbaik dari pemancing lain: %s."
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "Teluk besar antara pantai Forway, Shared Delta, dan pulau Triangle."
@@ -9528,6 +9680,9 @@ msgstr "Ransel terbesar yang ada."
 #. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Biggest Catch"
 msgstr "Tangkapan Terbesar"
+
+msgid "The biggest single fish wins."
+msgstr "Ikan tunggal terbesar menang."
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -9649,6 +9804,9 @@ msgstr "Kotak pertarungan apa adanya."
 #. data/inns.json: sapphire.about
 msgid "The finest suite and a royal banquet."
 msgstr "Suite terbaik dan perjamuan kerajaan."
+
+msgid "The first fish landed after sunrise wins."
+msgstr "Ikan pertama setelah matahari terbit menang."
 
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
@@ -9789,6 +9947,12 @@ msgstr "Api unggun para pedagang (gratis)"
 
 msgid "The merchants' offer"
 msgstr "Tawaran para pedagang"
+
+msgid "The most fish in the day wins."
+msgstr "Ikan terbanyak dalam sehari menang."
+
+msgid "The most kinds of fish in the day wins."
+msgstr "Jenis ikan terbanyak dalam sehari menang."
 
 #. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Mountain Greeting"
@@ -10156,6 +10320,9 @@ msgstr "Judul"
 msgid "To Bed Inn"
 msgstr "Penginapan Ke Ranjang"
 
+msgid "To take part, fish there on the day. No sign-up, no fee."
+msgstr "Untuk ikut, memancinglah di sana pada hari itu. Tanpa pendaftaran, tanpa biaya."
+
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
 msgstr "Tobilula"
@@ -10497,6 +10664,10 @@ msgstr "Putar tusukan ikut ketukan: ketuk saat cincin bertemu gagang. Jaga ritme
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "Hanyut Kembar"
+
+#. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Twin Lakes Cup"
+msgstr "Piala Danau Kembar"
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -10960,6 +11131,10 @@ msgstr "Steen liar bersembunyi di antara gulma yang mirip dengannya. Steen berbe
 msgid "Win 10 land games on the road."
 msgstr "Menangkan 10 permainan darat di jalan."
 
+#. data/achievements.json: champion.about
+msgid "Win a fishing competition."
+msgstr "Menangkan lomba memancing."
+
 #. data/achievements.json: every_craft_game.about
 msgid "Win every craft game."
 msgstr "Menangkan setiap permainan kerajinan."
@@ -11011,6 +11186,10 @@ msgstr "Wingarest"
 #. data/spots.json: wingarest_lake.name
 msgid "Wingarest lake"
 msgstr "Danau Wingarest"
+
+#. data/competitions.json: wingarest_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Wingarest Lake Cup"
+msgstr "Piala Danau Wingarest"
 
 #. data/calendar.json: season
 msgid "Winter"

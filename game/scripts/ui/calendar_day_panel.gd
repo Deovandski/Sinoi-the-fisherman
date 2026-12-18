@@ -34,6 +34,14 @@ func build() -> void:
 		fest.chip(HudIcons.icon("pennant"), {"mark": "dot", "tone": "gold"},
 			{"title": tr("White Roundie festival"), "text": tr("The White Roundie festival in %s.") % tr(Roundies.festival_place())})
 		box.add_child(fest)
+	# The fishing competitions on that day (#725).
+	var comps := Competitions.on_day(_day)
+	if not comps.is_empty():
+		var row := NoticeChips.new(HudIcons.icon("pin"))
+		for c in comps:
+			row.chip(HudIcons.icon("pennant"), {"mark": "dot", "tone": "gold"},
+				{"title": tr(str(c.name)), "text": Competitions.when_text(c, Competitions.next_start(c, _day)) + " " + Competitions.type_text(str(c.type))})
+		box.add_child(row)
 	var place := DayLog.place_on(save, _day)
 	if _day == _today and place == "":
 		place = str(save.get("location", ""))

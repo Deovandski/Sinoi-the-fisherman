@@ -722,6 +722,20 @@ From the series (World Lore, Beasts: **White Roundies**; art in `Illustrations/B
 - **Heads-ups** (Deovandski: "20 days before it happens then again at 10"): "Word from Freeish" opens on the map 20 days before and again 10 days before, once each (`play.news_seen`). One missed while away (asleep at an inn, travelling) still shows while it's inside its window.
 - The odds, the three a day and the prices are Claude's first guesses, in `game/data/roundies.json`. Rules: `game/scripts/map/roundies.gd`; screen: `roundie_screen.gd`; art: `characters/white_roundie` (idle, eat, purr); sound: `sfx/rumble`; tests: `test_roundies.gd`. Save v24 (`play.trinkets`, `play.roundie`).
 
+## Fishing competitions (built, [#725](https://github.com/Deovandski/Sinoi-the-fisherman/issues/725))
+
+Deovandski, 2026-12-13: "sinoi is not the social type. We should still add fishing competitions just by themselves I'd say around 20 or so throughout the year all over the map. That way it gives a reason for the user to travel around as well." The 20 are the issue's list, built as listed (Deovandski, 2026-12-18), in `data/competitions.json`, read by `Competitions` (`scripts/map/competitions.gd`).
+- **The lore:** World Lore, Sports, Games and Passtime: competitions are held in some places, usually Sanbi, and are won by size, time or quantity. Sanbi holds three, the most of any place (the issue's text says four, its list three).
+- **When and where:** each on the same date every year, at one fishing spot; two Legendary hunts last five days.
+- **Taking part:** fish at its spot on its days. No sign-up and no fee. Only fish caught there and then count, never junk.
+- **What wins:** the biggest single fish, the most fish, the first fish landed after sunrise, the most kinds, or (a Legendary hunt) landing a legend.
+- **The other fishermen:** their results, first to third, are a seeded roll of the competition and the year (#636), the same in every game.
+- **The Sanbi Fish Catch Fish** is the lore's sport, fishing by hand, so every fight there that day is Fish Catch Fish (#736; Deovandski, 2026-12-18).
+- **The heads-up:** once, 20 days before (like the White Roundie festival's). The place's map pop-up shows a gold pennant chip with the days to go, or a dot while it's on; the calendar shows the pennant on its days and names the competition in the day's panel. Starting a trip at its spot that day, a toast names it and what wins.
+- **The result:** once it's over, the map says where he placed against the best of the other fishermen, and pays the prize: 60, 30 or 15 pearls for the top three, 150 for landing the legend in a Legendary hunt. The top three get a **ribbon** in the Journal's Ribbons card.
+- **Champion** (Deovandski, 2026-12-18: "One 'Champion' only"): one achievement for winning any competition. The achievements were at Google Play's 1,000 points, so Saddled Up went from 10 to 5 (a first time: the 5 tier).
+- The rivals' numbers and the prizes are Claude's first guesses, to tune by playing.
+
 ## Weather (built, #145)
 
 Deovandski (2026-12-03): weather changes fishing; some fish are easier, some harder, some don't show up at all and others are more likely to bite. Sensing the next days' weather belongs to Fish sense (#147).

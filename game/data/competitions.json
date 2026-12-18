@@ -1,0 +1,45 @@
+{
+	"_about": [
+		"Fishing competitions (issue #725; Deovandski, 2026-12-13: \"We should still add fishing competitions just by themselves I'd say around 20 or so throughout the year all over the map. That way it gives a reason for the user to travel around as well.\" Sinoi is not the social type, so competitions only, no social festivals).",
+		"The 20 below are the issue's list, built as listed (Deovandski, 2026-12-18): 'name', 'place', 'spot' (the fishing spot it's held at, spots.json), 'month' and 'day' it starts, 'days' it lasts (1 unless said), and 'type', what wins.",
+		"World Lore, Sports, Games and Passtime: \"Fish Catch Fish & Fishing Competitions. Held in some locales, but usually Sanbi\", and \"Wins can be considered by catch size, time, or quantity depending on the competition.\" So Sanbi holds three, the most of any place (the issue says four, but its list has three).",
+		"Types: 'biggest' (the largest single fish, in cm), 'most' (the most fish), 'fastest' (the first fish landed after sunrise, in the world's minutes since sunrise), 'kinds' (the most kinds of fish), 'legend' (land a legend during its days: no rivals).",
+		"'mode' (Deovandski, 2026-12-18): every fight there that day is played with that fish game. The Sanbi Fish Catch Fish is the lore's sport, fishing by hand, so it's played with Fish Catch Fish (hand_tickle, #736).",
+		"Sinoi takes part by fishing at its spot on its days: no sign-up and no fee. Only catches there and then count; junk never does.",
+		"'rivals': the other fishermen's results, first to third, each a from..to range rolled once a year for each competition (a seeded roll of the competition and the year, #636). For 'fastest', fewer minutes is better.",
+		"'prizes': pearls for first, second and third; 'legend_prize' for landing the legend in a Legendary hunt. A win also counts toward the Champion achievement and puts a ribbon in the Journal.",
+		"'notice_days': the map gives one heads-up that many days before (like the White Roundie festival's), and the calendar shows a pennant on its days.",
+		"Rivals' numbers and prizes are Claude's first guesses, to tune by playing."
+	],
+	"notice_days": 20,
+	"prizes": [60, 30, 15],
+	"legend_prize": 150,
+	"rivals": {
+		"biggest": [[0.85, 1.0], [0.7, 0.85], [0.55, 0.7]],
+		"most": [[9, 13], [6, 9], [4, 6]],
+		"fastest": [[90, 140], [140, 220], [220, 330]],
+		"kinds": [[4, 6], [3, 4], [2, 3]]
+	},
+	"competitions": [
+		{"id": "sanbi_spring_cast", "name": "Sanbi Spring Cast", "place": "Sanbi", "spot": "sanbi_docks", "month": "Asa", "day": 5, "type": "most"},
+		{"id": "tastyleaf_coast_haul", "name": "Tastyleaf Coast Haul", "place": "Tastyleaf", "spot": "tastyleaf_docks", "month": "Asa", "day": 18, "type": "most"},
+		{"id": "lukewarm_lake_derby", "name": "Lukewarm Lake Derby", "place": "Flatland", "spot": "flatland_lake", "month": "Asa", "day": 30, "type": "biggest"},
+		{"id": "falls_climb_cup", "name": "Falls Climb Cup", "place": "Waterfall", "spot": "waterfall_lower", "month": "Asa", "day": 45, "type": "fastest"},
+		{"id": "twin_lakes_cup", "name": "Twin Lakes Cup", "place": "Tolerideme", "spot": "tolerideme_lake", "month": "Asa", "day": 60, "type": "biggest"},
+		{"id": "cruro_channel_hunt", "name": "Cruro Channel Hunt", "place": "Cruro", "spot": "cruro_river", "month": "Asa", "day": 75, "type": "kinds"},
+		{"id": "sanbi_fish_catch_fish", "name": "Sanbi Fish Catch Fish", "place": "Sanbi", "spot": "sanbi_bay", "month": "Paulin", "day": 10, "type": "biggest", "mode": "hand_tickle"},
+		{"id": "end_lake_cup", "name": "End Lake Cup", "place": "Forway", "spot": "end_lake", "month": "Paulin", "day": 25, "type": "biggest"},
+		{"id": "ganyrami_coast_run", "name": "Ganyrami Coast Run", "place": "Ganyrami", "spot": "ganyrami_shore", "month": "Paulin", "day": 40, "type": "most"},
+		{"id": "fog_line_legend_hunt", "name": "Fog Line Legend Hunt", "place": "Endlessfog", "spot": "endlessfog", "month": "Paulin", "day": 55, "days": 5, "type": "legend"},
+		{"id": "wingarest_lake_cup", "name": "Wingarest Lake Cup", "place": "Wingarest", "spot": "wingarest_lake", "month": "Paulin", "day": 70, "type": "kinds"},
+		{"id": "delta_dash", "name": "Delta Dash", "place": "Deltacross", "spot": "deltacross", "month": "Paulin", "day": 85, "type": "fastest"},
+		{"id": "storm_coast_challenge", "name": "Storm Coast Challenge", "place": "Triangle", "spot": "triangle_shore", "month": "Paulin", "day": 100, "type": "biggest"},
+		{"id": "big_lake_cup", "name": "Big Lake Cup", "place": "Fuhrair", "spot": "fuhrair_lake", "month": "Moacir", "day": 10, "type": "biggest"},
+		{"id": "old_fuhrair_river_run", "name": "Old Fuhrair River Run", "place": "Old Fuhrair", "spot": "old_fuhrair", "month": "Moacir", "day": 25, "type": "most"},
+		{"id": "sweetlake_sweet_catch", "name": "SweetLake Sweet Catch", "place": "SweetLake", "spot": "sweetlake", "month": "Moacir", "day": 40, "type": "kinds"},
+		{"id": "mountain_lakes_cup", "name": "Mountain Lakes Cup", "place": "Blood", "spot": "blood_lake", "month": "Moacir", "day": 60, "type": "biggest"},
+		{"id": "boiling_lake_dare", "name": "Boiling Lake Dare", "place": "Endlessboil", "spot": "endlessboil", "month": "Moacir", "day": 75, "days": 5, "type": "legend"},
+		{"id": "freeish_river_cup", "name": "Freeish River Cup", "place": "Freeish", "spot": "freeish_river", "month": "Adrian", "day": 20, "type": "fastest"},
+		{"id": "sanbi_year_end_catch", "name": "Sanbi Year End Catch", "place": "Sanbi", "spot": "sanbi_bay", "month": "Adrian", "day": 70, "type": "biggest"}
+	]
+}

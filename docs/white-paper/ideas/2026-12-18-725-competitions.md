@@ -1,0 +1,8 @@
+| Date | Idea | From | Status | Why | Where |
+|---|---|---|---|---|---|
+| 2026-12-18 | 20 fishing competitions a year, on the issue's names, dates, places and types | Deovandski (#725) | Built | His words on #725, and "Build as listed" on 2026-12-18: a reason to travel, and Sinoi isn't the social type, so no festivals. | [10 › Fishing competitions](../10-main-loop.md) |
+| 2026-12-18 | The Sanbi Fish Catch Fish is fished by hand, with Fish Catch Fish | Claude, picked by Deovandski | Built | The lore's sport is fishing by hand; he picked it on 2026-12-18. | [10 › Fishing competitions](../10-main-loop.md) |
+| 2026-12-18 | One Champion achievement; Saddled Up goes from 10 to 5 points to make room | Deovandski | Built | "One 'Champion' only" on 2026-12-18; the list was at Google Play's 1,000 points, and Saddled Up is a first time (the 5 tier) *(inferred)*. | `game/data/achievements.json` |
+| 2026-12-18 | Taking part is fishing at the spot on the day: no sign-up, no fee | Claude | Built | The fewest steps for a competition that only asks for a day's fishing *(inferred)*. | [10 › Fishing competitions](../10-main-loop.md) |
+| 2026-12-18 | One heads-up 20 days before each competition, not two | Claude | Built | 20 competitions with two heads-ups each would be a pop-up every nine days or so; the pennant chip and the calendar still show them *(inferred)*. | [10 › Fishing competitions](../10-main-loop.md) |
+| 2026-12-18 | Ribbons stay in the save's play part, so a new game starts without them | Claude | Built | The new-game carry-over (#726) keeps the Journal's fish and his level only; ribbons can be added to it if Deovandski wants *(inferred)*. | `docs/SAVE_FORMAT.md` |
