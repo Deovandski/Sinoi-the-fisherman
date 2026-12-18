@@ -243,7 +243,7 @@
 			"title": "A Ptaina", "text": "A Ptaina stuns the fish around the boat, and the helmsman too.",
 			"choices": [
 				{"text": "Hold on tight", "do": {"energy": -1}},
-				{"text": "Take the wheel!", "play": "ride_the_swell", "win": {"xp": 2}, "lose": {"energy": -2}}
+				{"text": "Take the wheel!", "play": "steer_past_the_ptaina", "win": {"xp": 2}, "lose": {"energy": -2}}
 			]
 		},
 		{
@@ -259,7 +259,7 @@
 			"title": "Sea fog", "text": "Thick fog rolls in, and the boat slows to a crawl.",
 			"choices": [
 				{"text": "Wait for it to clear", "do": {"days": 1}},
-				{"text": "Steer through it!", "play": "sneak_across", "hero": "boat", "win": {}, "lose": {"days": 1, "energy": -1}}
+				{"text": "Steer through it!", "play": "fog_navigation", "win": {}, "lose": {"days": 1, "energy": -1}}
 			]
 		},
 		{

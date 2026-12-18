@@ -3392,6 +3392,11 @@ msgstr "Boias"
 msgid "Fog"
 msgstr "Neblina"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "Navegar na neblina"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "Hotel Janela Embaçada"
@@ -7298,6 +7303,9 @@ msgstr "Sementes de Greenbread Torradas"
 msgid "Rock Sanbi"
 msgstr "Sanbi-da-pedra"
 
+msgid "Rocks!"
+msgstr "Pedras!"
+
 msgid "Rod"
 msgstr "Vara"
 
@@ -8588,6 +8596,9 @@ msgstr "Constante"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Mãos firmes pelo resto do dia, mas estava forte demais: uma barra de energia perdida."
 
+msgid "Steady: on course"
+msgstr "Firme: no rumo"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8639,6 +8650,10 @@ msgstr "Steen’…lá’tem’Steen’?"
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "Fazer o Chá"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "Passar pela Ptaina"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8806,6 +8821,16 @@ msgstr "O sol se põe em %s."
 
 msgid "Support us"
 msgstr "Apoie-nos"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "Arrebentação perto"
+
+msgid "Surf to the left!"
+msgstr "Arrebentação à esquerda!"
+
+msgid "Surf to the right!"
+msgstr "Arrebentação à direita!"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9188,6 +9213,11 @@ msgstr "As coloridas, para botões e bijuterias."
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "As escamas coloridas, separadas por cor e cortadas em botões para alfaiates."
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "A bússola não ajuda. Deslize à esquerda ou à direita do meio para virar a proa. Siga para o clarão do farol e para longe do som da arrebentação nas pedras (aparecem ondas quebrando desse lado)."
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "O coral moído em tinta branca, engarrafada no frasco. Vale mais que o coral."
@@ -9418,6 +9448,10 @@ msgstr "A pérola encaixada no anel. Vende como um anel de pérola, por mais que
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "A pérola balança sobre o anel lá embaixo. Toque para encaixá-la quando estiver sobre o meio do anel."
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "O zumbido da Ptaina faz girar a bússola e a cabeça do timoneiro. A bússola não ajuda. Deslize à esquerda ou à direita do meio para virar a proa. Siga para o clarão do farol e para longe do som da arrebentação nas pedras (aparecem ondas quebrando desse lado)."
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "As missões que você acompanha no Diário. Toque para abri-las."

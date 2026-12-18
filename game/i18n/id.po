@@ -3357,6 +3357,11 @@ msgstr "Pelampung"
 msgid "Fog"
 msgstr "Kabut"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "Berlayar di Kabut"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "Hotel Jendela Berembun"
@@ -7250,6 +7255,9 @@ msgstr "Biji Greenbread Panggang"
 msgid "Rock Sanbi"
 msgstr "Sanbi Batu"
 
+msgid "Rocks!"
+msgstr "Karang!"
+
 msgid "Rod"
 msgstr "Joran"
 
@@ -8532,6 +8540,9 @@ msgstr "Stabil"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Tangan tenang sampai malam, tapi terlalu pekat: satu bar energi hilang."
 
+msgid "Steady: on course"
+msgstr "Mantap: di jalur"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8583,6 +8594,10 @@ msgstr "Steen’…di’sa’na’a’da’Steen’?"
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "Seduh Teh"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "Melewati Ptaina"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8750,6 +8765,16 @@ msgstr "Matahari terbenam di %s."
 
 msgid "Support us"
 msgstr "Dukung kami"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "Ombak di dekat sini"
+
+msgid "Surf to the left!"
+msgstr "Ombak di kiri!"
+
+msgid "Surf to the right!"
+msgstr "Ombak di kanan!"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9132,6 +9157,11 @@ msgstr "Yang berwarna-warni, untuk kancing dan pernak-pernik."
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "Sisik warna-warni, dipilah per warna dan dipotong jadi kancing untuk penjahit."
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "Kompas tidak membantu. Geser ke kiri atau kanan dari tengah untuk membelokkan haluan. Arahkan ke kilatan mercusuar, dan jauhi suara ombak menghantam karang (ombak pecah terlihat di sisi itu)."
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "Karang ditumbuk jadi tinta putih, dimasukkan ke botol kecil itu. Lebih mahal daripada karangnya."
@@ -9362,6 +9392,10 @@ msgstr "Mutiara dipasang di cincin. Laku seperti cincin mutiara, lebih mahal dar
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Mutiara berayun di atas cincin di bawah. Ketuk untuk memasangnya saat ada di atas tengah cincin."
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "Dengungan Ptaina memutar kompas dan kepala juru mudi. Kompas tidak membantu. Geser ke kiri atau kanan dari tengah untuk membelokkan haluan. Arahkan ke kilatan mercusuar, dan jauhi suara ombak menghantam karang (ombak pecah terlihat di sisi itu)."
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Misi yang kamu lacak di Jurnal. Ketuk untuk membukanya."

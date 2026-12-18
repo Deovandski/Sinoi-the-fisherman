@@ -25,6 +25,8 @@ static func build_all() -> Dictionary:
 	out["sizzle2"] = sizzle(0.28, 0.17, 4)
 	out["sizzle3"] = sizzle(0.34, 0.25, 5)
 	out["steam"] = steam(0.6, 0.18)
+	# Fog Navigation (#768): the wash of surf on rocks nearby.
+	out["surf"] = surf(0.9, 0.3)
 	return out
 
 
@@ -68,6 +70,22 @@ static func steam(length: float, volume: float) -> AudioStreamWAV:
 		var u := float(i) / count
 		var swell := sin(PI * u) * (1.0 - u * 0.4)
 		data.encode_s16(i * 2, int(clampf((white - low) * swell * volume * 1.6, -1.0, 1.0) * 32767.0))
+	return _wav(data)
+
+
+## Surf: a low wash of noise that swells and falls back, like a wave on rocks.
+static func surf(length: float, volume: float) -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 91
+	var count := int(RATE * length)
+	var data := PackedByteArray()
+	data.resize(count * 2)
+	var low := 0.0
+	for i in count:
+		low = lerpf(low, rng.randf_range(-1.0, 1.0), 0.08)
+		var u := float(i) / count
+		var swell := sin(PI * minf(u * 1.6, 1.0)) * (1.0 - u) + (1.0 - u) * 0.3
+		data.encode_s16(i * 2, int(clampf(low * swell * volume * 4.0, -1.0, 1.0) * 32767.0))
 	return _wav(data)
 
 

@@ -3357,6 +3357,11 @@ msgstr "찌"
 msgid "Fog"
 msgstr "안개"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "안개 속 항해"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "김 서린 창 호텔"
@@ -7250,6 +7255,9 @@ msgstr "볶은 그린브레드 씨앗"
 msgid "Rock Sanbi"
 msgstr "바위 산비"
 
+msgid "Rocks!"
+msgstr "바위다!"
+
 msgid "Rod"
 msgstr "낚싯대"
 
@@ -8532,6 +8540,9 @@ msgstr "일정하게"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "오늘 남은 동안 손은 떨리지 않지만, 너무 진했다: 에너지 1칸을 잃었다."
 
+msgid "Steady: on course"
+msgstr "안정: 항로 위"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8583,6 +8594,10 @@ msgstr "스’틴’…거’기’스’틴’있’나’?"
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "차 우리기"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "프타이나를 지나라"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8750,6 +8765,16 @@ msgstr "%s에 해가 집니다."
 
 msgid "Support us"
 msgstr "후원하기"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "가까이서 파도 소리"
+
+msgid "Surf to the left!"
+msgstr "왼쪽에 파도!"
+
+msgid "Surf to the right!"
+msgstr "오른쪽에 파도!"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9132,6 +9157,11 @@ msgstr "알록달록한 것. 단추와 장신구에."
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "알록달록한 비늘을 색별로 골라 재단사용 단추로 자른다."
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "나침반은 소용없다. 가운데에서 왼쪽이나 오른쪽으로 밀어 뱃머리를 돌리세요. 등대의 불빛을 향해 가고, 바위에 부서지는 파도 소리에서 멀어지세요 (그쪽에 흰 물결이 보입니다)."
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "산호를 갈아 만든 흰 잉크를 병에 담았어요. 산호보다 비싸게 팔려요."
@@ -9362,6 +9392,10 @@ msgstr "반지에 박은 진주. 진주 반지로 팔려서, 따로따로보다 
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "진주가 아래 반지 위에서 흔들려요. 반지 한가운데 위에 오면 탭해서 박아요."
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "프타이나의 웅웅거림에 나침반도 키잡이의 머리도 빙글빙글 돈다. 나침반은 소용없다. 가운데에서 왼쪽이나 오른쪽으로 밀어 뱃머리를 돌리세요. 등대의 불빛을 향해 가고, 바위에 부서지는 파도 소리에서 멀어지세요 (그쪽에 흰 물결이 보입니다)."
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "일지에서 추적 중인 퀘스트예요. 탭하면 열려요."

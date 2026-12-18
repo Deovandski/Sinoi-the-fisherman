@@ -1,0 +1,6 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | Fog Navigation: steer by the lighthouse flashes and the surf when the compass wanders (#768, L21) | Claude (minigame proposals doc), approved by Deovandski 2026-12-13 | Kept | The Ptaina disrupts compasses (Fauna.md, #271), and the sea fog already stops boats on the road | [13](../13-land-games.md) |
+| 2026-12-17 | The surf has a visual twin: white breakers on the side it comes from, always drawn, plus a caption for Sound cues on screen | Claude, from the ticket's "sound cues need a visual twin" | Kept | A player with the sound off must still be able to steer *(inferred)* | [13](../13-land-games.md) |
+| 2026-12-17 | Two land games on one engine: Fog Navigation (the sea fog, from Sneak Across) and Steer Past the Ptaina (the Ptaina, from Ride the Swell; thin fog, a stronger current, a spinning compass) | Claude, from the ticket's "for sea_fog and ptaina" | Kept | A Ptaina brings no fog but scrambles the compass, so the same game with other numbers *(inferred)* | [13](../13-land-games.md) |
+| 2026-12-17 | No gauge of where the boat is in the lane | Claude | Kept | It would make the light and the surf pointless; the rocks closing in through the fog are the only hint *(inferred)* | [13](../13-land-games.md) |

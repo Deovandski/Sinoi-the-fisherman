@@ -3357,6 +3357,11 @@ msgstr "浮漂"
 msgid "Fog"
 msgstr "雾"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "雾中航行"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "雾窗酒店"
@@ -7250,6 +7255,9 @@ msgstr "烤格林布雷德豆"
 msgid "Rock Sanbi"
 msgstr "岩石桑比"
 
+msgid "Rocks!"
+msgstr "礁石！"
+
 msgid "Rod"
 msgstr "竿"
 
@@ -8532,6 +8540,9 @@ msgstr "稳住"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "今天剩下的时间手都稳，但茶太浓了：少了一格体力。"
 
+msgid "Steady: on course"
+msgstr "稳住：航向正确"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8583,6 +8594,10 @@ msgstr "斯’廷’…那’边’有’斯’廷’吗’？"
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "泡茶"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "绕过普泰纳"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8750,6 +8765,16 @@ msgstr "%s日落。"
 
 msgid "Support us"
 msgstr "支持我们"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "附近有浪声"
+
+msgid "Surf to the left!"
+msgstr "左边有浪！"
+
+msgid "Surf to the right!"
+msgstr "右边有浪！"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9132,6 +9157,11 @@ msgstr "彩色的那种，做纽扣和小饰品。"
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "彩色的鳞片，按颜色分好切成纽扣卖给裁缝。"
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "罗盘帮不上忙。在中间偏左或偏右滑动来转动船头。朝灯塔的闪光驶去，远离礁石上的浪声（那一侧会出现白浪）。"
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "珊瑚磨成白墨水，装进小瓶里。比珊瑚值钱。"
@@ -9362,6 +9392,10 @@ msgstr "珍珠镶进戒指里。能当珍珠戒指卖，比两样分开卖更值
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "珍珠在下面的戒指上方摇摆。等它在戒指正中上方时点击镶上。"
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "普泰纳的嗡鸣让罗盘和舵手的脑袋一起打转。罗盘帮不上忙。在中间偏左或偏右滑动来转动船头。朝灯塔的闪光驶去，远离礁石上的浪声（那一侧会出现白浪）。"
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "你在日志里追踪的任务。点一下打开。"

@@ -3903,6 +3903,11 @@ msgstr ""
 msgid "Fog"
 msgstr ""
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr ""
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr ""
@@ -8458,6 +8463,10 @@ msgstr ""
 msgid "Rock Sanbi"
 msgstr ""
 
+#: scripts/fight/modes/fog_nav.gd
+msgid "Rocks!"
+msgstr ""
+
 #: scripts/trip_screen.gd
 msgid "Rod"
 msgstr ""
@@ -9973,6 +9982,10 @@ msgstr ""
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr ""
 
+#: scripts/fight/modes/fog_nav.gd
+msgid "Steady: on course"
+msgstr ""
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -10031,6 +10044,10 @@ msgstr ""
 
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
+msgstr ""
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
 msgstr ""
 
 #. data/fight_modes.json: wake_trail.hint
@@ -10222,6 +10239,18 @@ msgstr ""
 #: scripts/main.gd
 #: scripts/support_screen.gd
 msgid "Support us"
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr ""
+
+#: scripts/fight/modes/fog_nav.gd
+msgid "Surf to the left!"
+msgstr ""
+
+#: scripts/fight/modes/fog_nav.gd
+msgid "Surf to the right!"
 msgstr ""
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
@@ -10661,6 +10690,11 @@ msgstr ""
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr ""
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr ""
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr ""
@@ -10927,6 +10961,10 @@ msgstr ""
 
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
+msgstr ""
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr ""
 
 #: scripts/ui/quest_tracker.gd

@@ -3357,6 +3357,11 @@ msgstr "Phao"
 msgid "Fog"
 msgstr "Sương mù"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "Lái thuyền trong sương"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "Khách sạn Cửa Sổ Mờ Sương"
@@ -7250,6 +7255,9 @@ msgstr "Hạt Greenbread rang"
 msgid "Rock Sanbi"
 msgstr "Sanbi đá"
 
+msgid "Rocks!"
+msgstr "Đá ngầm!"
+
 msgid "Rod"
 msgstr "Cần"
 
@@ -8532,6 +8540,9 @@ msgstr "Đều tay"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Tay vững suốt phần còn lại của ngày, nhưng trà quá đặc: mất một thanh năng lượng."
 
+msgid "Steady: on course"
+msgstr "Vững: đúng hướng"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8583,6 +8594,10 @@ msgstr "Steen’…bên’đó’có’Steen’không’?"
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "Pha trà"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "Vượt qua Ptaina"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8750,6 +8765,16 @@ msgstr "Hoàng hôn lúc %s."
 
 msgid "Support us"
 msgstr "Ủng hộ"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "Sóng vỗ gần đây"
+
+msgid "Surf to the left!"
+msgstr "Sóng bên trái!"
+
+msgid "Surf to the right!"
+msgstr "Sóng bên phải!"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9132,6 +9157,11 @@ msgstr "Loại nhiều màu, làm cúc áo và đồ trang sức nhỏ."
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "Vảy nhiều màu, chia theo màu và cắt thành cúc cho thợ may."
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "La bàn không giúp được gì. Vuốt sang trái hoặc phải của giữa để xoay mũi thuyền. Lái về phía chớp sáng của hải đăng, và tránh xa tiếng sóng vỗ vào đá (sóng vỡ hiện ra ở phía đó)."
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "San hô nghiền thành mực trắng, đóng vào lọ. Đáng giá hơn san hô."
@@ -9362,6 +9392,10 @@ msgstr "Ngọc trai gắn vào nhẫn. Bán như một chiếc nhẫn ngọc tra
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Ngọc trai đung đưa trên chiếc nhẫn bên dưới. Chạm để gắn khi nó ở ngay trên giữa nhẫn."
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "Tiếng ngân của Ptaina làm la bàn và đầu người lái quay mòng mòng. La bàn không giúp được gì. Vuốt sang trái hoặc phải của giữa để xoay mũi thuyền. Lái về phía chớp sáng của hải đăng, và tránh xa tiếng sóng vỗ vào đá (sóng vỡ hiện ra ở phía đó)."
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Các nhiệm vụ bạn theo dõi trong Nhật ký. Chạm để mở."

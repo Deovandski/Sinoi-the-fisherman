@@ -33,10 +33,10 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 | --- | --- | --- |
 | Run for It | Leap Run (Trail Climb since #733) | The Blue Wozens, the Walking Skin, Aldemeri bandits |
 | Dodge the Herd | River Run | Bagarisa herd, sandstorm |
-| Sneak Across | Current Crossing | Crocus, sea fog |
+| Sneak Across | Current Crossing | Crocus, ~~sea fog~~ (Fog Navigation since #768) |
 | ~~Scare Them Off~~ Night Watch | ~~Crab Thieves (was Tire It Out until #383)~~ Night Watch, its own (#754) | Wozen pack, the Blue Wozens at night |
 | ~~Duck and Dodge~~ Greenbread Catch | ~~Deep Drop (Side Step since #733)~~ Greenbread Catch, its own (#761) | Falling greenbread |
-| Ride the Swell | Wave Ride (Swell Ride since #733) | Ptaina, smugglers |
+| Ride the Swell | Wave Ride (Swell Ride since #733) | ~~Ptaina~~ (Steer Past the Ptaina since #768), smugglers |
 | Into the School | Net Sweep (Net Haul since #733) | A huge school ([#375](https://github.com/Deovandski/Sinoi-the-fisherman/issues/375)) |
 
 The names and hints are Claude's first draft *(waiting for Deo)*.
@@ -135,6 +135,16 @@ The World Lore's Lighthouse Keeper (Professions.md: "Easy job, but kinda boring,
 - **The job:** a **Lighthouse** button on Forway's place card, when Sinoi is there. One shift a day. It costs a timehunk of his time (and the energy that takes) as soon as it starts, won or lost, and a won shift pays **12 pearls**. With no energy left, the keeper sends him off to rest or eat. Saved as `play.lighthouse` (save version 80).
 - Harder: more boats, faster, a thirstier stone that wears out sooner, a narrower beam. The CPU, which keeps the beam on the boat nearest the rocks, pumps under the band's middle and swaps when no boat is in trouble, wins nearly every shift at the job's difficulty and 12 to 16 of 16 at the hardest *(the numbers are Claude's first guess)*.
 
+## Fog Navigation ([#768](https://github.com/Deovandski/Sinoi-the-fisherman/issues/768))
+
+Steering the boat when the compass is no help: in a sea fog, or near a Ptaina, whose ultrasonic vibrations disrupt compasses and the sense of orientation (Fauna.md, Lore Consistency #271). Deovandski approved it on 2026-12-13.
+
+- **The game** (`fog_nav`, its own land engine, 20 seconds): the boat sails up the box along a safe lane between rocks. The sea's current keeps turning the bow; sliding a finger left or right of the middle turns it back (the stick or the arrow keys on a controller or keyboard, the pointer on a mouse). On the lane the meter fills; off it, it drains a little; past the edge the boat hits the rocks (the meter drops, and the boat is pushed off).
+- **What tells the way:** the **lighthouse** flashes every couple of seconds, ahead of the bow when the course is right and to the side it's off by, dimmer in thicker fog. The **surf** on the rocks near the boat sounds ("surf", a new sound, captioned "Surf nearby" for Sound cues on screen), louder and quicker the closer they are, and for a player with the sound off, white breakers show on that side (the ticket's visual twin). The **compass** in the corner wanders, no help, as the ticket asks.
+- **Two land games on it:** **Fog Navigation** for the sea fog's "Steer through it!" (it took the fog from Sneak Across): won, he arrives without losing time; lost, a day and an energy bar. **Steer Past the Ptaina** for the Ptaina's "Take the wheel!" (it took the Ptaina from Ride the Swell): thin fog and a plainer light, but the bow is harder to hold and the compass spins; won, 2 XP; lost, 2 energy.
+- Harder: thicker fog, fewer flashes, a stronger current, a narrower lane. The CPU, which steers towards where it last saw the light and away from the surf, wins most crossings on the road's difficulty and from 1 in 16 (skill 0) to 16 in 16 (skill 10) at the hardest *(the numbers are Claude's first guess)*.
+- The sea counts as land here, as Patch the Boat already has it; the question is still open in "Land and fishing, split" above.
+
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
 Research by Deovandski and Claude. The stress test once had nobody win Ride the Swell in time. Wave Ride's retune (#338, a smooth landing fills 0.16, was 0.08) fixed that for the escape too, because the escape had no tuning of its own. That left a cliff: at the road's difficulty, a middling CPU (skill 5) won 1 ride in 30, and a good one (skill 7) won 27.
@@ -200,7 +210,7 @@ The results last until the screen closes; they aren't saved. The Debug menu is n
 
 ## Still open
 
-- **Art** ([#262](https://github.com/Deovandski/Sinoi-the-fisherman/issues/262); Deovandski, 2026-12-04: "yes"): land games draw a 12 x 12 marker where their fish game draws the fish (`hero` in `land_games.json`). Sinoi in Run for It, Dodge the Herd, Sneak Across and Duck and Dodge, without the line in Duck and Dodge. A beast's shadow in Scare Them Off. His boat in the sea fog's Sneak Across (the event's choice sets `"hero": "boat"`). Ride the Swell keeps its engine's skiff. The engines draw the marker through `FightMode.draw_hero()`, so fish games are unchanged. The markers are placeholders from `tools/mock_art.py`; their sizes and names are in the [illustrator brief](../art/illustrator-brief.md).
+- **Art** ([#262](https://github.com/Deovandski/Sinoi-the-fisherman/issues/262); Deovandski, 2026-12-04: "yes"): land games draw a 12 x 12 marker where their fish game draws the fish (`hero` in `land_games.json`). Sinoi in Run for It, Dodge the Herd, Sneak Across and Duck and Dodge, without the line in Duck and Dodge. A beast's shadow in Scare Them Off. His boat in the sea fog's Sneak Across (the event's choice set `"hero": "boat"`) until Fog Navigation took the fog (#768), which draws its own boat, turned by its heading. Ride the Swell keeps its engine's skiff. The engines draw the marker through `FightMode.draw_hero()`, so fish games are unchanged. The markers are placeholders from `tools/mock_art.py`; their sizes and names are in the [illustrator brief](../art/illustrator-brief.md).
 
   ![The six land games with their markers: Run for It, Dodge the Herd, Sneak Across, Scare Them Off (a beast's shadow), Duck and Dodge, Ride the Swell (the skiff).](img/2026-12-04-land-heroes.png)
 - ~~**Land-only engines:** a game that makes no sense on a line (a market haggle, a festival game) can be added as a land game without being a fish mode. It needs its own engine.~~ Done in [#733](https://github.com/Deovandski/Sinoi-the-fisherman/issues/733): see "Land-only engines" above.
