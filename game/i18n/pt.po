@@ -3356,6 +3356,10 @@ msgstr "Os peixes mordem como sempre."
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "Peixe empanado em farinha de Domar e frito, comido com Cadioca e purê de Basi."
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "Fish Catch Fish"
+
 msgid "Fish games"
 msgstr "Jogos de peixe"
 
@@ -3866,6 +3870,9 @@ msgstr "Boneca de pano de Ganyrami"
 msgid "Generous timing"
 msgstr "Tempo generoso"
 
+msgid "Gently!"
+msgstr "Devagar!"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "Atravesse sem ser pego, com as setas embaixo da caixa: para cima avança uma fileira, para os lados desvia, para baixo recua. Não espere demais: o perigo se aproxima."
@@ -4092,12 +4099,18 @@ msgstr "Ganhou um %s."
 msgid "Got it"
 msgstr "Peguei"
 
+msgid "Got it!"
+msgstr "Peguei!"
+
 msgid "Got it! Save it, or share it."
 msgstr "Pronto! Salve ou compartilhe."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "PE’GUEI’!"
+
+msgid "Grab it!"
+msgstr "Agarra!"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -5021,6 +5034,9 @@ msgstr "Pro’sa’co’co’cê’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "Anel de ferro"
+
+msgid "It bolted!"
+msgstr "Disparou!"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "Não pode ser vendido. Sinoi o devolve ao mar."
@@ -9044,6 +9060,13 @@ msgstr "Reto!"
 msgid "Streak %d (best %d)"
 msgstr "Sequência %d (melhor %d)"
 
+msgid "Stroke it slowly"
+msgstr "Acaricie devagar"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "Acaricie o peixe devagar ao longo do corpo até ele se acalmar, depois deslize para cima para agarrá-lo. Rápido demais, e ele dispara."
+
 msgid "Stuck!"
 msgstr "Preso!"
 
@@ -10237,6 +10260,9 @@ msgstr "Curto demais"
 
 msgid "Too slow"
 msgstr "Lento demais"
+
+msgid "Too slow!"
+msgstr "Lento demais!"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Devagar demais! Segure a caixa de cima para acelerar."

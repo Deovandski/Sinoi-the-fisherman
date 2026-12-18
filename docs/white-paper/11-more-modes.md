@@ -173,6 +173,16 @@ From the minigame proposals of 2026-12-13 (item F5), approved by Deovandski with
 - **Which fish:** a second section for the Kasabodi (its Shine Sense) and the Trutawa (Fost Run's shiny ones), and their Hash versions: Claude's pick. The ticket suggested the Kasabodi's Crab Thieves sections, which became Scale Colours when Crab Thieves turned into a land game.
 - **Balance** (the CPU player, 6 fights a cell): difficulty 0 caught by every skill; difficulty 5 two in six at skill 0; difficulty 10 none at skill 0, all at skill 5 and 10. Claude's first numbers in `fight_modes.json`.
 
+## Fish Catch Fish ([#736](https://github.com/Deovandski/Sinoi-the-fisherman/issues/736))
+
+From the minigame proposals of 2026-12-13 (item F3), approved by Deovandski with no changes: catching a fish by hand, the World Lore's sport of the same name (Sports, Games and Passtime.md: "Fish, while being able to swim, is the Fish Catch Fish"). Mode id `hand_tickle`.
+- **How it plays:** a fish rests in the shallows. Stroke it slowly along its body and its calm bar fills; stroke too fast and it bolts to another spot, losing most of its calm and draining the meter a little. When it's calm a gold ring counts the grab window down: flick up to grab it, and a good grab fills the meter in one go (two or three grabs land it). Too late and it wakes. The only game that wants slow and gentle, then fast once.
+- **Its own stroke check:** the hand's speed, smoothed over a quarter of a second, against a safe speed. Shake Rub's code (Ready, locked) isn't touched or reused.
+- **Harder:** a narrower safe speed, a fish that drifts about while you work, and a shorter grab window.
+- **Touch, controller, keyboard:** one finger strokes, then flicks up (a Follow game, with the finger right on the fish). A controller moves its hand with the stick and grabs with A (#592); the keyboard's arrows and Space or K do the same. The hand's top speed is below the safe speed up to about difficulty 6.7, so the arrows can be held there; above it, push gently or tap them. **Generous timing** widens the grab window.
+- **Which fish:** a second (or third) section for the **Karkoi** ("a lazy pond fish"; lakes and rivers) and the **Tainhamu** (a dock mullet in the shallows), and their Hash versions: Claude's pick, for "shallow spots and rivers".
+- **Balance** (the CPU player, 6 fights a cell): difficulty 0 caught by every skill; difficulty 5 four in six at skill 0; difficulty 10 none at skill 0, five in six at skill 5, all at skill 10. Claude's first numbers in `fight_modes.json`.
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

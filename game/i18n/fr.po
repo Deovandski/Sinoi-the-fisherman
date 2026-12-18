@@ -3356,6 +3356,10 @@ msgstr "Les poissons mordent comme d'habitude."
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "Poisson pané à la farine de Domar et frit, servi avec du Cadioca et de la purée de Basi."
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "Fish Catch Fish"
+
 msgid "Fish games"
 msgstr "Jeux de poissons"
 
@@ -3866,6 +3870,9 @@ msgstr "Poupée de chiffon de Ganyrami"
 msgid "Generous timing"
 msgstr "Timing généreux"
 
+msgid "Gently!"
+msgstr "Doucement !"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "Traverse sans te faire prendre, avec les flèches sous le cadre : haut pour avancer d’une rangée, gauche ou droite pour t’écarter, bas pour reculer. N’attends pas trop : le danger approche."
@@ -4092,12 +4099,18 @@ msgstr "Obtenu : %s."
 msgid "Got it"
 msgstr "Attrapé"
 
+msgid "Got it!"
+msgstr "Je l’ai !"
+
 msgid "Got it! Save it, or share it."
 msgstr "C’est dans la boîte ! Enregistre-la ou partage-la."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "J’T’AI’EU’!"
+
+msgid "Grab it!"
+msgstr "Attrape-le !"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -5021,6 +5034,9 @@ msgstr "Dans’l’sac’toi’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "Bague en fer"
+
+msgid "It bolted!"
+msgstr "Il a filé !"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "Il ne peut pas être vendu. Sinoi le rend à la mer."
@@ -9044,6 +9060,13 @@ msgstr "Droit !"
 msgid "Streak %d (best %d)"
 msgstr "Série %d (record %d)"
 
+msgid "Stroke it slowly"
+msgstr "Caresse-le lentement"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "Caresse lentement le poisson le long du corps jusqu’à ce qu’il soit calme, puis donne un coup vers le haut pour l’attraper. Trop vite, et il file."
+
 msgid "Stuck!"
 msgstr "Coincé !"
 
@@ -10237,6 +10260,9 @@ msgstr "Trop court"
 
 msgid "Too slow"
 msgstr "Trop lent"
+
+msgid "Too slow!"
+msgstr "Trop lent !"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Trop lent ! Maintiens la case du haut pour accélérer."

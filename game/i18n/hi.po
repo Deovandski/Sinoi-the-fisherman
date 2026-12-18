@@ -3356,6 +3356,10 @@ msgstr "मछलियाँ हमेशा की तरह काटती �
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "डोमार आटे में लपेटकर तली मछली, कैडियोका और बासी पल्प के साथ।"
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "फ़िश कैच फ़िश"
+
 msgid "Fish games"
 msgstr "मछली के खेल"
 
@@ -3866,6 +3870,9 @@ msgstr "गैनीरामी की कपड़े की गुड़ि�
 msgid "Generous timing"
 msgstr "उदार टाइमिंग"
 
+msgid "Gently!"
+msgstr "धीरे से!"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "बॉक्स के नीचे के तीरों से, पकड़े बिना पार करें: ऊपर से एक पंक्ति आगे, बाएँ या दाएँ से बगल हटें, नीचे से पीछे हटें। ज़्यादा देर न रुकें: ख़तरा पास आ रहा है।"
@@ -4092,12 +4099,18 @@ msgstr "एक %s मिला।"
 msgid "Got it"
 msgstr "मिल गई"
 
+msgid "Got it!"
+msgstr "पकड़ ली!"
+
 msgid "Got it! Save it, or share it."
 msgstr "खिंच गई! सेव करो या शेयर करो।"
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "पक’ड़’लि’या’!"
+
+msgid "Grab it!"
+msgstr "पकड़ो!"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -5021,6 +5034,9 @@ msgstr "चल’थै’ले’में’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "लोहे की अंगूठी"
+
+msgid "It bolted!"
+msgstr "वह भाग निकली!"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "इसे बेचा नहीं जा सकता। सिनोई इसे समुद्र को लौटा देता है।"
@@ -9044,6 +9060,13 @@ msgstr "सीधी हो गई!"
 msgid "Streak %d (best %d)"
 msgstr "लगातार %d (सबसे अच्छा %d)"
 
+msgid "Stroke it slowly"
+msgstr "धीरे-धीरे सहलाओ"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "मछली को उसके शरीर पर धीरे-धीरे सहलाओ जब तक वह शांत न हो, फिर ऊपर झटककर पकड़ लो। बहुत तेज़ी से करोगे तो वह भाग जाएगी।"
+
 msgid "Stuck!"
 msgstr "फँस गए!"
 
@@ -10237,6 +10260,9 @@ msgstr "बहुत छोटा"
 
 msgid "Too slow"
 msgstr "बहुत धीमे"
+
+msgid "Too slow!"
+msgstr "बहुत देर हो गई!"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "बहुत धीमे! तेज़ होने के लिए ऊपर वाला खाना दबाए रखें।"

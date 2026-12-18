@@ -1,0 +1,5 @@
+| Date | Idea | From | Status | Why | Where |
+|---|---|---|---|---|---|
+| 2026-12-18 | Fish Catch Fish: stroke the fish slowly until it's calm, then flick up to grab it | Claude (proposals doc F3), approved by Deovandski | Built | Approved with no changes on 2026-12-13: the World Lore's hand-fishing sport, and the only game that rewards being slow, then fast once. | [11 › Fish Catch Fish](../11-more-modes.md) |
+| 2026-12-18 | Fish Catch Fish on a controller: the stick moves a hand, A grabs; the hand's top speed is safe up to about difficulty 6.7 | Claude | Built | The ticket's "left stick slow push, A to grab; keyboard arrows then space". Held arrow keys push full, so the top speed keeps the keyboard playable on every fish that has it now *(inferred)*. | [11 › Fish Catch Fish](../11-more-modes.md) |
+| 2026-12-18 | Fish Catch Fish is a section for the Karkoi and the Tainhamu (and their Hash versions) | Claude | Built | The ticket asked for shallow spots and rivers: a lazy river and pond fish and a dock mullet in the shallows suit a catch by hand *(inferred)*. Deo can move it. | `game/data/fish.json` |

@@ -3321,6 +3321,10 @@ msgstr "鱼照常咬钩。"
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "鱼裹上多玛面粉油炸，配卡迪奥卡和巴西泥吃。"
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "菲什卡奇菲什"
+
 msgid "Fish games"
 msgstr "钓鱼小游戏"
 
@@ -3831,6 +3835,9 @@ msgstr "加尼拉米布娃娃"
 msgid "Generous timing"
 msgstr "宽松判定"
 
+msgid "Gently!"
+msgstr "轻点！"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "用框下面的箭头穿过去，别被抓到：上往前走一排，左右闪到旁边，下往后退。别等太久：危险越来越近。"
@@ -4057,12 +4064,18 @@ msgstr "得到了一个%s。"
 msgid "Got it"
 msgstr "抓到了"
 
+msgid "Got it!"
+msgstr "抓到了！"
+
 msgid "Got it! Save it, or share it."
 msgstr "拍到了！保存或分享吧。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "逮’住’了’！"
+
+msgid "Grab it!"
+msgstr "抓住它！"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -4979,6 +4992,9 @@ msgstr "进’袋’子’去’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "铁戒指"
+
+msgid "It bolted!"
+msgstr "它窜走了！"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "它不能出售。西诺伊把它放回大海。"
@@ -8988,6 +9004,13 @@ msgstr "直了！"
 msgid "Streak %d (best %d)"
 msgstr "连胜 %d（最佳 %d）"
 
+msgid "Stroke it slowly"
+msgstr "慢慢抚摸它"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "顺着鱼身慢慢抚摸，等它安静下来，再向上一划抓住它。太快它就会窜走。"
+
 msgid "Stuck!"
 msgstr "卡住了！"
 
@@ -10180,6 +10203,9 @@ msgstr "太短"
 
 msgid "Too slow"
 msgstr "太慢了"
+
+msgid "Too slow!"
+msgstr "太慢了！"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "太慢了！按住上面的方框加速。"

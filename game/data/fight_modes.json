@@ -327,6 +327,16 @@
 			"tuning": {"depth_min": [0.2, 0.45], "depth_max": [0.5, 0.95], "ahead": [5, 8], "lift": [8, 14], "ripple": [0, 4], "speed": [14, 24], "reach": [13, 10], "hint": [1, 0], "fill": [0.14, 0.11], "drain": [0.04, 0.06]}
 		},
 		{
+			"id": "hand_tickle",
+			"name": "Fish Catch Fish",
+			"script": "res://scripts/fight/modes/hand_tickle.gd",
+			"fingers": 1,
+			"kind": "follow",
+			"gap": 0,
+			"hint": "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts.",
+			"tuning": {"safe": [46, 28], "min_speed": [3, 5], "calm_time": [2.0, 2.6], "decay": [0.08, 0.15], "grab": [1.8, 0.8], "flick": [90, 110], "reach": [14, 11], "shift": [0, 9], "pad_speed": [34, 34], "bolt": [0.05, 0.1], "late": [0.04, 0.08], "fill": [0.42, 0.34], "drain": [0.008, 0.012]}
+		},
+		{
 			"id": "crab_thieves",
 			"name": "Crab Thieves",
 			"script": "res://scripts/fight/modes/crab_thieves.gd",

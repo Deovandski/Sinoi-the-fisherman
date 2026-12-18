@@ -3356,6 +3356,10 @@ msgstr "I pesci abboccano come al solito."
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "Pesce impanato nella farina di Domar e fritto, con Cadioca e purea di Basi."
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "Fish Catch Fish"
+
 msgid "Fish games"
 msgstr "Giochi di pesca"
 
@@ -3866,6 +3870,9 @@ msgstr "Bambola di pezza di Ganyrami"
 msgid "Generous timing"
 msgstr "Tempi generosi"
 
+msgid "Gently!"
+msgstr "Piano!"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "Attraversa senza farti prendere, con le frecce sotto il riquadro: su avanzi di una fila, a sinistra o a destra ti scansi, giù indietreggi. Non aspettare troppo: il pericolo si avvicina."
@@ -4092,12 +4099,18 @@ msgstr "Ottenuto: %s."
 msgid "Got it"
 msgstr "Preso"
 
+msgid "Got it!"
+msgstr "Preso!"
+
 msgid "Got it! Save it, or share it."
 msgstr "Fatto! Salvala o condividila."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "PRE’SO’!"
+
+msgid "Grab it!"
+msgstr "Afferralo!"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -5021,6 +5034,9 @@ msgstr "Nel’sac’co’tu’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "Anello di ferro"
+
+msgid "It bolted!"
+msgstr "È schizzato via!"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "Non si può vendere. Sinoi lo lascia tornare al mare."
@@ -9044,6 +9060,13 @@ msgstr "Dritto!"
 msgid "Streak %d (best %d)"
 msgstr "Serie %d (migliore %d)"
 
+msgid "Stroke it slowly"
+msgstr "Accarezzalo piano"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "Accarezza piano il pesce lungo il corpo finché è calmo, poi scatta verso l’alto per afferrarlo. Troppo veloce e schizza via."
+
 msgid "Stuck!"
 msgstr "Bloccato!"
 
@@ -10237,6 +10260,9 @@ msgstr "Troppo corto"
 
 msgid "Too slow"
 msgstr "Troppo lento"
+
+msgid "Too slow!"
+msgstr "Troppo lento!"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Troppo lento! Tieni premuto il riquadro in alto per accelerare."

@@ -3321,6 +3321,10 @@ msgstr "물고기가 평소대로 물어요."
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "도마르 가루를 입혀 튀긴 생선. 카디오카와 바시 퓌레와 함께 먹는다."
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "피시 캐치 피시"
+
 msgid "Fish games"
 msgstr "낚시 게임"
 
@@ -3831,6 +3835,9 @@ msgstr "가니라미 헝겊 인형"
 msgid "Generous timing"
 msgstr "넉넉한 판정"
 
+msgid "Gently!"
+msgstr "살살!"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "상자 아래 화살표로 들키지 않고 건너요: 위는 한 줄 앞으로, 왼쪽이나 오른쪽은 옆으로 비키기, 아래는 한 걸음 물러나기. 너무 오래 기다리지 마요: 위험이 다가와요."
@@ -4057,12 +4064,18 @@ msgstr "%s을(를) 얻었어요."
 msgid "Got it"
 msgstr "잡았다"
 
+msgid "Got it!"
+msgstr "잡았다!"
+
 msgid "Got it! Save it, or share it."
 msgstr "찍었다! 저장하거나 공유하자."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "잡’았’다’!"
+
+msgid "Grab it!"
+msgstr "잡아!"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -4979,6 +4992,9 @@ msgstr "가’방’으’로’들’어’가’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "쇠반지"
+
+msgid "It bolted!"
+msgstr "달아났다!"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "팔 수 없어요. 시노이는 바다에 돌려보내요."
@@ -8988,6 +9004,13 @@ msgstr "곧게 폈다!"
 msgid "Streak %d (best %d)"
 msgstr "연속 %d (최고 %d)"
 
+msgid "Stroke it slowly"
+msgstr "천천히 쓰다듬기"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "물고기 몸을 따라 천천히 쓰다듬어 진정시킨 뒤, 위로 튕겨 잡자. 너무 빠르면 달아난다."
+
 msgid "Stuck!"
 msgstr "갇혔어요!"
 
@@ -10180,6 +10203,9 @@ msgstr "너무 짧아요"
 
 msgid "Too slow"
 msgstr "너무 늦었다"
+
+msgid "Too slow!"
+msgstr "너무 늦었다!"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "너무 느려요! 위쪽 칸을 눌러 속도를 올리세요."

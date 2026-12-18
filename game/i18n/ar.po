@@ -3496,6 +3496,10 @@ msgstr "السمك يعضّ كالمعتاد."
 msgid "Fish breaded in Domar flour and fried, eaten with Cadioca and Basi Pulp."
 msgstr "سمك مغطّى بدقيق دومار ومقلي، يؤكل مع كاديوكا وهريس باسي."
 
+#. data/fight_modes.json: hand_tickle.name
+msgid "Fish Catch Fish"
+msgstr "فيش كاتش فيش"
+
 msgid "Fish games"
 msgstr "ألعاب السمك"
 
@@ -4006,6 +4010,9 @@ msgstr "دمية قماش من غانيرامي"
 msgid "Generous timing"
 msgstr "توقيت متسامح"
 
+msgid "Gently!"
+msgstr "بلطف!"
+
 #. data/land_games.json: sneak_across.hint (how to play it)
 msgid "Get across without being caught, with the arrows under the box: up steps forward a row, left and right sidestep, down steps back. Don't wait too long: the danger closes in."
 msgstr "اعبُر دون أن يُمسك بك، بالأسهم تحت المربع: الأعلى للتقدّم صفًّا، واليمين أو اليسار للتنحّي، والأسفل للتراجع. لا تنتظر طويلًا: الخطر يقترب."
@@ -4232,12 +4239,18 @@ msgstr "حصل على %s."
 msgid "Got it"
 msgstr "أمسكتها"
 
+msgid "Got it!"
+msgstr "أمسكتها!"
+
 msgid "Got it! Save it, or share it."
 msgstr "التُقطت! احفظها أو شاركها."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "مَسَك’تك’!"
+
+msgid "Grab it!"
+msgstr "أمسكها!"
 
 #. data/fish.json: rewards.quality_names
 msgid "Great"
@@ -5189,6 +5202,9 @@ msgstr "عَ’الكيس’"
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
 msgstr "خاتم حديد"
+
+msgid "It bolted!"
+msgstr "لقد فرّت!"
 
 msgid "It can't be sold. Sinoi lets it go back to the sea."
 msgstr "لا يمكن بيعها. يعيدها سينوي إلى البحر."
@@ -9268,6 +9284,13 @@ msgstr "استقام!"
 msgid "Streak %d (best %d)"
 msgstr "سلسلة %d (الأفضل %d)"
 
+msgid "Stroke it slowly"
+msgstr "داعبها ببطء"
+
+#. data/fight_modes.json: hand_tickle.hint
+msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr "داعب السمكة ببطء على طول جسمها حتى تهدأ، ثم اسحب إلى الأعلى بسرعة لتمسكها. إن أسرعت فرّت."
+
 msgid "Stuck!"
 msgstr "عالق!"
 
@@ -10465,6 +10488,9 @@ msgstr "قصير جدًا"
 
 msgid "Too slow"
 msgstr "بطيء جدًّا"
+
+msgid "Too slow!"
+msgstr "بطيء جدًا!"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "بطيء جدًا! اضغط مطولًا على المربع العلوي لتسرع."
