@@ -251,7 +251,7 @@ func _test_nights() -> void:
 ## finds by the roadside, never on the line.
 func _test_forage_747() -> void:
 	var forage := Junk.items().filter(func(e): return str(e.get("kind", "")) == "forage")
-	_check(forage.size() == 8, "eight forage items (%d)" % forage.size())
+	_check(forage.size() == 9, "nine forage items, Grubs too (#938) (%d)" % forage.size())
 	for e in forage:
 		_check(float(e.get("weight", 0)) == 0.0 and FishCatalog.art(str(e.id), 16) != null, "%s never comes up on the line, and has its picture" % e.id)
 	for f in RoadEvents.config().get("forage", []):

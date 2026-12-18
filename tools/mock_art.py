@@ -2552,6 +2552,25 @@ def junk_icon(name):
         for i, (x, y) in enumerate([(4, 5), (9, 4), (6, 9), (11, 9), (8, 13)]):
             disc(img, x, y, 2.2, cols[i % 2])
             put(img, x - 1, y - 1, "white" if name != "ambiru_scales" else "grey")
+    elif name in ("hotasol_bait", "tobilula_bait", "dock_sanbi_bait"):   # issue #938: a jar of cut fish
+        col = {"hotasol_bait": "yellow", "tobilula_bait": "teal_dk", "dock_sanbi_bait": "grey_dk"}[name]
+        rect(img, 4, 5, 11, 14, "cyan")         # the jar
+        rect(img, 5, 6, 10, 13, "navy_dk")
+        for i, y in enumerate((7, 9, 11)):
+            rect(img, 5 + i, y, 9 + (i % 2), y + 1, col)   # cut strips inside
+        rect(img, 3, 3, 12, 4, "wood_dk")       # the lid
+    elif name == "grubs":                      # issue #938: a jar of wet moss and fat grubs
+        rect(img, 4, 5, 11, 14, "cyan")
+        rect(img, 5, 6, 10, 13, "green_dk")     # the moss
+        for (x, y) in ((6, 8), (8, 10), (6, 12)):
+            rect(img, x, y, x + 2, y, "sand")   # the grubs
+            put(img, x + 2, y, "tan")
+        rect(img, 3, 3, 12, 4, "wood_dk")
+    elif name in ("fihi_roe", "sanbi_roe", "ptaina_roe", "trutawa_roe", "magatum_roe"):   # issue #938
+        col = {"fihi_roe": "red", "sanbi_roe": "orange", "ptaina_roe": "pink_lt", "trutawa_roe": "orange", "magatum_roe": "gold"}[name]
+        for (x, y) in ((5, 6), (8, 5), (11, 7), (4, 9), (7, 9), (10, 10), (6, 12), (9, 13)):
+            disc(img, x, y, 1.6, col)
+            put(img, x - 1, y - 1, "white")     # the shine on each egg
     elif name == "sabala_bait":                # a little bucket of cut fish
         poly(img, [(3, 6), (13, 6), (12, 14), (4, 14)], "grey")
         rect(img, 4, 7, 12, 8, "grey_lt")

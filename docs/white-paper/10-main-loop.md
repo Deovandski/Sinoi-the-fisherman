@@ -137,6 +137,21 @@ From the minigame proposals (F4 and F7), approved by Deo on 2026-12-13 with no c
 
 ![Throw the Cast Net in the LCD and full-colour looks (a throw over the school, then one that misses it), and Run the Line: pulled up, a keeper swiped up, the basket filling.](img/2026-12-18-net-and-line.png)
 
+### Bait (built, [#938](https://github.com/Deovandski/Sinoi-the-fisherman/issues/938))
+
+Deovandski on 2026-12-02: "certain places hold certain items, another reason to travel… a bait only sold at Deltacross". On 2026-12-18 he asked for a proposal from the World Lore and the reference games, then picked from it. Research by Deovandski and Claude.
+
+- **A fish bites what it eats.** The World Lore says who eats whom, water by water (Fauna.md › Food Chains), so each bait draws the fish one step up its food chain. The lines are in HusbandOutWorld Q&A P19 (HusbandOutWorld#422).
+  - **Sabala Bait** draws the coast and bays: Sanbi, Magatum, Serrame, Ormorea, Medgarupa. It's sold at every dock's market (the lore: "sold by the bucket at every dock").
+  - **Hotasol Bait** draws the lowland rivers and Lukewarm Lake: Luchuka, Rusiara, Botoruka, Tarukapa, Fihi. It's sold only at Deltacross, and comes from cleaning a Hotasol.
+  - **Tobilula Bait** (the open sea: Magatum, Serrame, Ambiru) and **Dock Sanbi Bait** (the swamp: Bagnazu, Topiela, Piraspa, Piratu) come only from cleaning those fish.
+  - **Grubs** draw the insect eaters: Hotasol, Karkoi, Trutawa, Rakili. They're sold at every market and found while foraging on the road (Deo: "grubs is fine", "everywhere").
+  - **Roe** draws its own kind, like Stardew Valley's targeted bait: Fihi, Sanbi, Ptaina, Trutawa and Magatum roe. Tainhamu Roe isn't bait (Deo: "every row except tainhamu roe"). Cleaning those fish gives roe now and then (`crafting.json` › `clean` › `roe`, 30%). A Trutawa can now be cleaned for its roe alone.
+- **One bait on the hook** at a time, as in Stardew Valley. A piece lasts 3 bites. Every bait makes bites come sooner, like the Cut Bait. A bait that picks the fish also makes them bite **3 times as often** (Deo picked 3 of 2, 3 and 5), but only where they can already bite: season, time of day, weather and water still decide. That's unlike Stardew's Magic Bait and Sea of Thieves, where the wrong bait locks a fish away.
+- **He picks the bait.** On the trip screen, a **Bait** button under Sinoi's status shows what's on the hook and how many bites it has left. A tap opens the picker: every bait in the backpack, how many, what it draws and which of those bite here now. The Cut Bait still goes on by itself, and so does the kind he picked last, while he carries more. A bait he hasn't picked never goes on by itself, so a roe isn't spent without asking.
+- **Baited lines** (Deo: yes, like DREDGE's crab pots): a line set from a boat (#737) takes a fish-picking bait off the hook. When it's run, its fish are picked with the bait's factor, and half as much junk comes up.
+- Rules: `Bait` (`scripts/map/bait.gd`), `data/bait.json`, and the hook in `Crafting`. The picker is `BaitPanel`. Save version 89. Tests: `test_bait.gd`.
+
 ### Hash finds and Forway's scientist (built, [#721](https://github.com/Deovandski/Sinoi-the-fisherman/issues/721))
 
 Deovandski on [#691](https://github.com/Deovandski/Sinoi-the-fisherman/issues/691) (2026-12-13): the Hash finds are "a good start. It tracks to the lore"; a bounty on the pieces "If there is a bounty, then sure"; and "just like the embassy/tailor tab, let's create a scientist tab. Forway will have it and it will be basically bounties for random fish, but given by a scientist in Forway. Pull a look-alike from world lore for the UX proposal. Prices are 3x market if you bring the specific combo of fish the scientist wants." His later answers: "Go with Luny lookalike. Closed on Forrday? Yes. … Have it be monthly/seasonal so there is enough time to go back around. Should he ask for the Hash pieces too? Yes. XP for handing one over? Yes." The finds are in the World Lore's Q&A ([HusbandOutWorld#245](https://github.com/Deovandski/HusbandOutWorld/pull/245)).

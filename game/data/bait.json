@@ -1,0 +1,26 @@
+{
+	"_about": [
+		"Bait that picks the fish (issue #938; Deovandski, 2026-12-18). A fish bites what it eats, so each bait draws the fish one step up its food chain (the World Lore's Fauna.md › Food Chains and HusbandOutWorld Q&A P19).",
+		"'draws': the fish each bait draws (a fish's Hash variant and its young and legends too). The items are junk.json's, with 'use': 'bait'; where they come from is there and in fish.json ('parts', 'roe').",
+		"Sabala Bait: the coast and bays (\"cut Sabala catches Sanbi, Magatum and anything else with teeth\"). Hotasol Bait: the lowland rivers and Lukewarm Lake. Tobilula Bait: the open sea. Dock Sanbi Bait: the swamp's mud and carrion eaters and their hunters. Grubs: the insect eaters. Each roe: its own kind (not Tainhamu Roe, Deovandski: \"every row except tainhamu roe\").",
+		"'rules': one bait on the hook at a time, lasting 'bites' bites (as the Cut Bait, crafting.json 'bait'); with it on, bites come sooner like the Cut Bait, and its fish bite 'factor' times as often, only where they can already bite (Deovandski: 3 times, 'Recommended'). He picks the bait; only a bait that draws nothing (the Cut Bait) or the kind he picked last goes on by itself.",
+		"'line' (Deovandski: yes, lines take bait too): a line set with bait on the hook takes it; when it's run, its fish are picked with the bait's factor and 'junk' times as much junk comes up on it."
+	],
+	"rules": {
+		"factor": 3.0,
+		"bites": 3,
+		"line": {"junk": 0.5}
+	},
+	"draws": {
+		"junk_dock_sanbi_bait": ["bagnazu", "topiela", "piraspa", "piratu"],
+		"junk_fihi_roe": ["fihi"],
+		"junk_grubs": ["hotasol", "karkoi", "trutawa", "rakili"],
+		"junk_hotasol_bait": ["luchuka", "rusiara", "botoruka", "tarukapa", "fihi"],
+		"junk_magatum_roe": ["magatum"],
+		"junk_ptaina_roe": ["ptaina"],
+		"junk_sabala_bait": ["sanbi", "magatum", "serrame", "ormorea", "medgarupa"],
+		"junk_sanbi_roe": ["sanbi"],
+		"junk_tobilula_bait": ["magatum", "serrame", "ambiru"],
+		"junk_trutawa_roe": ["trutawa"]
+	}
+}

@@ -274,6 +274,7 @@ godot --headless --path game -s res://tests/test_bug_report.gd             # Rep
 godot --headless --path game -s res://tests/test_access.gd                  # accessibility: game speed, generous timing, left-handed, larger text, captions, high contrast (issue #610)
 godot --headless --path game -s res://tests/test_junk.gd                    # junk and treasure on the line, End Lake, junk bounties, stone buyers and the net (issue #349)
 godot --headless --path game -s res://tests/test_net_and_line.gd            # Throw the Cast Net and Run the Line: the net's spread, sorting the hooks, a line set from a boat, ready the next day for 3 days, then rotted (issue #737)
+godot --headless --path game -s res://tests/test_bait.gd                    # bait: each draws its fish 3 times as often where they bite, one on the hook, his pick, where each comes from, roe from cleaning, baited lines (issue #938)
 godot --headless --path game -s res://tests/test_crafting.gd                # crafting: recipes from the junk, an energy bar and a timehunk, quality from the clock, lost on a fail, cut bait and Rakuja gel (issue #351)
 godot --headless --path game -s res://tests/test_gel_shop.gd                # the Nari Gel shops: every kingdom and Forway, full price or 40% with the ingredient, Rakuja Gel no longer crafted, the Night-Sight Gel at night (issue #755)
 godot --headless --path game -s res://tests/test_restaurants.gd             # restaurants: each town's dishes from the World Lore, energy back now or carried for a trip, Waterfall's Finger Cake Pack (issue #712)

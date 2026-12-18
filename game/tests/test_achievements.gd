@@ -80,7 +80,7 @@ func _more_achievements() -> void:
 	_check(Achievements.goal(Achievements.entry("all_weathers")) == Weather.kinds().size() and Achievements.goal(Achievements.entry("four_seasons")) == 4, "every weather, every season")
 	_check(Achievements.goal(Achievements.entry("every_game")) == FightCatalog.entries().size(), "every fish game")
 	_check(Achievements.goal(Achievements.entry("every_recipe")) == Crafting.recipes().size() and Achievements.goal(Achievements.entry("fully_rigged")) == 3, "every recipe; rod, reel and net")
-	_check(Achievements.goal(Achievements.entry("every_cut")) == 21 and Achievements.goal(Achievements.entry("every_craft_game")) == Crafting.games().size(), "every kind of fish with parts (21); every craft game")
+	_check(Achievements.goal(Achievements.entry("every_cut")) == 23 and Achievements.goal(Achievements.entry("every_craft_game")) == Crafting.games().size(), "every kind of fish with parts or roe (23, #938); every craft game")
 	_check(Achievements.goal(Achievements.entry("every_escape")) == (LandGames.data().games as Array).size() and Achievements.goal(Achievements.entry("every_escape")) < LandGames.entries().size(), "every land game, not the craft games")
 	var treasures := Junk.items().filter(func(j): return str(j.get("kind", "")) == "treasure").size()
 	_check(treasures > 0 and Achievements.goal(Achievements.entry("every_treasure")) == treasures, "every treasure (%d)" % treasures)

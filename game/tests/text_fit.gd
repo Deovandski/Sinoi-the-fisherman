@@ -409,10 +409,19 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			save.play.trip = {"place": "Sanbi", "kind": "ocean", "spot": "sanbi_bay", "night": false}
 			Lines.set_here(save, save.play.trip)
 			save.play.day = int(save.play.get("day", 1)) + 1
+			# Bait (#938): the longest name on the hook, two more kinds carried.
+			var bait_bag := Bags.backpack(save.play)
+			for item in ["junk_grubs", "junk_magatum_roe", "junk_dock_sanbi_bait"]:
+				var piece := bait_bag.add_to_hand(item, 0, Junk.catch_data(Junk.entry(item), 1, "Sanbi"))
+				bait_bag.place(piece, bait_bag.first_fit(piece))
+			save.play.backpack = bait_bag.to_dict()
+			Crafting.effects(save)["bait"] = 3
+			Crafting.effects(save)["bait_item"] = "junk_dock_sanbi_bait"
 			var boat: Node = load("res://scenes/trip.tscn").instantiate()
 			get_tree().root.add_child(boat)
 			await _frames()
 			_check(code, "trip › from a boat, the net and a line ready", boat)
+			await _popup(code, "trip › bait", OverlayPanel.open(BaitPanel.make(save, Bags.backpack(save.play), ["bagnazu", "magatum"]), boat))
 			boat.queue_free()
 			await get_tree().process_frame
 			save["play"] = before

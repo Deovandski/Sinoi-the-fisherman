@@ -789,6 +789,13 @@ msgstr "سمكة صحراوية صغيرة وعنيدة. انقرها لتخرج
 msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
 msgstr "لعبة ملفوفة بقماش أحمر، من زيكو هاف كرورو إلى إيتانيما."
 
+#. data/junk.json: junk_fihi_roe.lore (a line about it)
+#. data/junk.json: junk_sanbi_roe.lore (a line about it)
+#. data/junk.json: junk_ptaina_roe.lore (a line about it)
+#. data/junk.json: junk_magatum_roe.lore (a line about it)
+msgid "A treat to some, or bait for more of its own kind."
+msgstr "طعام شهي عند البعض، أو طُعم يجذب المزيد من نوعه."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "الرحلة تكلّف %s؛ معك %s."
@@ -1307,6 +1314,12 @@ msgstr "باهيوم"
 msgid "Bail and pay for repairs at port"
 msgstr "انزح الماء وادفع ثمن الإصلاح في الميناء"
 
+msgid "Bait"
+msgstr "طُعم"
+
+msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
+msgstr "الطُّعم على الصنارة يجعل السمك يعضّ أسرع، والطُّعم المصنوع من طعام سمكة يجذب تلك السمكة: تعضّ ثلاثة أضعاف حيث يمكنها أن تعضّ."
+
 #, c-format
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
@@ -1316,6 +1329,10 @@ msgstr[2] "الطُّعم على الصنارة: بقيت عضّتان (%d)."
 msgstr[3] "الطُّعم على الصنارة: بقيت %d عضّات."
 msgstr[4] "الطُّعم على الصنارة: بقيت %d عضّة."
 msgstr[5] "الطُّعم على الصنارة: بقيت %d عضّة."
+
+#, c-format
+msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
+msgstr "بطُعم %s: أسماكه تملأ مزيدًا من الصنانير. اسحبه بدءًا من الغد، خلال %d أيام."
 
 #. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
 msgid "Baked Crocus with Tastyleaf"
@@ -1433,8 +1450,15 @@ msgstr "ربط الفرشاة"
 msgid "Bite!"
 msgstr "تعلّقت!"
 
+msgid "Bites come sooner."
+msgstr "العضّات تأتي أسرع."
+
 msgid "Bites left"
 msgstr "اللقمات الباقية"
+
+#, c-format
+msgid "Biting here now: %s."
+msgstr "يعضّ هنا الآن: %s."
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "تعضّ هنا أكثر اليوم، بسبب الطقس والموسم."
@@ -2406,6 +2430,14 @@ msgstr[5] "طُعم مقطّع على الصنارة: %d عضّة أخرى تأ�
 msgid "Cut the Bait"
 msgstr "قطّع الطُّعم"
 
+#. data/junk.json: junk_tobilula_bait.lore (a line about it)
+msgid "Cut up for bait. It draws the open sea's hunters."
+msgstr "يُقطَّع طُعمًا. يجذب صيّادي البحر المفتوح."
+
+#. data/junk.json: junk_hotasol_bait.lore (a line about it)
+msgid "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else."
+msgstr "يُقطَّع طُعمًا. يُباع بالبرطمان على أرصفة دلتاكروس، ولا مكان غيرها."
+
 #. data/junk.json: junk_sabala_bait.lore (a line about it)
 msgid "Cut, sold by the bucket at every dock."
 msgstr "مقطّع، يُباع بالدلو في كل رصيف."
@@ -2973,6 +3005,10 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "سانبي الرصيف"
 
+#. data/junk.json: junk_dock_sanbi_bait.name (junk or treasure from the World Lore)
+msgid "Dock Sanbi Bait"
+msgstr "طُعم سانبي الرصيف"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "تفادَ القطيع"
@@ -3053,6 +3089,10 @@ msgstr "اسحب ثم اترك لترمي"
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "سحب الخيط"
+
+#, c-format
+msgid "Draws %s. Bites come sooner."
+msgstr "يجذب %s. العضّات تأتي أسرع."
 
 #, c-format
 msgid "%drd"
@@ -3461,6 +3501,10 @@ msgstr "أسرع!"
 msgid "Faster: less trouble."
 msgstr "أسرع: متاعب أقل."
 
+#. data/junk.json: junk_grubs.lore (a line about it)
+msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr "يرقات ودود سمينة تُحفر من ضفاف الأنهار وأرض الغابة، تُحفظ في برطمان من الطحلب الرطب."
+
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
 msgstr "تطعمه %d مرات أثناء الرحلة، +%d%% طاقة كل مرة."
@@ -3508,6 +3552,10 @@ msgstr "قتال أسهل"
 #. data/fish.json: fihi.name
 msgid "Fihi"
 msgstr "فيهي"
+
+#. data/junk.json: junk_fihi_roe.name (junk or treasure from the World Lore)
+msgid "Fihi Fish Roe"
+msgstr "بطارخ فيهي"
 
 #. data/restaurants.json: grilled_fihi.about (what the dish is)
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
@@ -4491,6 +4539,10 @@ msgstr[3] "يزيد %d%% يوميًا. متأخر %d أيام."
 msgstr[4] "يزيد %d%% يوميًا. متأخر %d يومًا."
 msgstr[5] "يزيد %d%% يوميًا. متأخر %d يوم."
 
+#. data/junk.json: junk_grubs.name (junk or treasure from the World Lore)
+msgid "Grubs"
+msgstr "دود"
+
 msgid "*grunt*"
 msgstr "*غررر*"
 
@@ -5177,6 +5229,10 @@ msgstr "وجبات ساخنة"
 msgid "Hotasol"
 msgstr "هوتاسول"
 
+#. data/junk.json: junk_hotasol_bait.name (junk or treasure from the World Lore)
+msgid "Hotasol Bait"
+msgstr "طُعم هوتاسول"
+
 #. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
 msgid "Hotasol Glow"
 msgstr "وهج هوتاسول"
@@ -5469,6 +5525,10 @@ msgstr "صارت الآن في مهامك. تتبّعها في اليوميات.
 
 msgid "It's loosening"
 msgstr "إنها ترتخي"
+
+#. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
+msgid "It's the only thing it's really good for."
+msgstr "هذا كل ما يصلح له حقًا."
 
 msgid "Itanema"
 msgstr "إيتانيما"
@@ -6082,6 +6142,10 @@ msgstr "ماغاتوم"
 #. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
 msgid "Magatum Belly"
 msgstr "بطن ماغاتوم"
+
+#. data/junk.json: junk_magatum_roe.name (junk or treasure from the World Lore)
+msgid "Magatum Roe"
+msgstr "بطارخ ماغاتوم"
 
 msgid "Main menu"
 msgstr "القائمة الرئيسية"
@@ -6791,6 +6855,12 @@ msgstr "لا شيء في اليد"
 msgid "Nothing on the counter"
 msgstr "لا شيء على المنضدة"
 
+msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgstr "لا شيء على الصنارة الآن. انقر لتختار طُعمًا من الحقيبة."
+
+msgid "Nothing on the hook."
+msgstr "لا شيء على الصنارة."
+
 msgid "Nothing owed."
 msgstr "لا دين."
 
@@ -7007,6 +7077,32 @@ msgstr[3] "على المنضدة: %d حزم. انقر لاستعادتها."
 msgstr[4] "على المنضدة: %d حزمة. انقر لاستعادتها."
 msgstr[5] "على المنضدة: %d حزمة. انقر لاستعادتها."
 
+#, c-format
+msgid "On the hook: %s, for %d more bite."
+msgid_plural "On the hook: %s, for %d more bites."
+msgstr[0] "على الصنارة: %s، لـ%d عضّة أخرى."
+msgstr[1] "على الصنارة: %s، لـ%d عضّة أخرى."
+msgstr[2] "على الصنارة: %s، لـ%d عضّتين أخريين."
+msgstr[3] "على الصنارة: %s، لـ%d عضّات أخرى."
+msgstr[4] "على الصنارة: %s، لـ%d عضّة أخرى."
+msgstr[5] "على الصنارة: %s، لـ%d عضّة أخرى."
+
+#, c-format
+msgid "On the hook: %s."
+msgstr "على الصنارة: %s."
+
+#, c-format
+msgid "On the hook: %s. It draws %s."
+msgstr "على الصنارة: %s. يجذب %s."
+
+#, c-format
+msgid "On the hook: its fish bite more, and the next %d bites come sooner."
+msgstr "على الصنارة: أسماكه تعضّ أكثر، والعضّات الـ%d التالية تأتي أسرع."
+
+#, c-format
+msgid "On the hook: the next %d bites come sooner."
+msgstr "على الصنارة: العضّات الـ%d التالية تأتي أسرع."
+
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "على الصنارة: العضّات الـ 3 التالية تأتي أسرع."
 
@@ -7116,6 +7212,10 @@ msgstr "إن فُتح بعناية فاللبّ الحلو وجبة خفيفة. 
 #. data/crafting.json: crack_a_cocona.what (what it does)
 msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
 msgstr "فتح الكوكونا يشبه فتح صندوق غنائم: ماؤها، أو قشرة تستحق الاحتفاظ، أو لؤلؤة بين حين وآخر."
+
+#. data/junk.json: junk_trutawa_roe.lore (a line about it)
+msgid "Orange pearls of roe; a Forway treat, or bait for more of its own kind."
+msgstr "لآلئ برتقالية من البطارخ؛ طعام شهي في فورواي، أو طُعم يجذب المزيد من نوعه."
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -7596,6 +7696,10 @@ msgstr "فخور"
 msgid "Ptaina"
 msgstr "بتاينا"
 
+#. data/junk.json: junk_ptaina_roe.name (junk or treasure from the World Lore)
+msgid "Ptaina Fish Roe"
+msgstr "بطارخ بتاينا"
+
 msgid "*ptoo*"
 msgstr "*تفو*"
 
@@ -7634,6 +7738,9 @@ msgstr "ضع 5 نقاط في حاسة الصيد."
 
 msgid "Put back"
 msgstr "أعده"
+
+msgid "Put it on the hook"
+msgstr "ضعه على الصنارة"
 
 msgid "Quality"
 msgstr "الجودة"
@@ -8367,6 +8474,10 @@ msgstr "فيش كاتش فيش سانبي"
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "سمك سانبي مجفف ومطحون، مخلوط بدقيق دومار ومقلي: عشر كرات على عود خشبي."
+
+#. data/junk.json: junk_sanbi_roe.name (junk or treasure from the World Lore)
+msgid "Sanbi Fish Roe"
+msgstr "بطارخ سانبي"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -10712,6 +10823,10 @@ msgstr "للمشاركة، اصطد هناك في ذلك اليوم. بلا تس
 msgid "Tobilula"
 msgstr "توبيلولا"
 
+#. data/junk.json: junk_tobilula_bait.name (junk or treasure from the World Lore)
+msgid "Tobilula Bait"
+msgstr "طُعم توبيلولا"
+
 msgid "Today"
 msgstr "اليوم"
 
@@ -11028,6 +11143,10 @@ msgstr "ملك سانبي الحقيقي"
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "تروتاوا"
+
+#. data/junk.json: junk_trutawa_roe.name (junk or treasure from the World Lore)
+msgid "Trutawa Roe"
+msgstr "بطارخ تروتاوا"
 
 msgid "Turn"
 msgstr "تدوير"

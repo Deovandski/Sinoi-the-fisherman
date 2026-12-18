@@ -781,6 +781,13 @@ msgstr "रेगिस्तान की एक मज़बूत छोट�
 msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
 msgstr "लाल कपड़े में लिपटा खिलौना, ज़ीको हाफ़-क्रूरो की ओर से इटानेमा के लिए।"
 
+#. data/junk.json: junk_fihi_roe.lore (a line about it)
+#. data/junk.json: junk_sanbi_roe.lore (a line about it)
+#. data/junk.json: junk_ptaina_roe.lore (a line about it)
+#. data/junk.json: junk_magatum_roe.lore (a line about it)
+msgid "A treat to some, or bait for more of its own kind."
+msgstr "कुछ लोगों के लिए स्वादिष्ट, या अपनी ही किस्म को और खींचने वाला चारा।"
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "एक फेरे का ख़र्च %s; आपके पास %s।"
@@ -1291,11 +1298,21 @@ msgstr "बाह्युम"
 msgid "Bail and pay for repairs at port"
 msgstr "पानी उलीचो और बंदरगाह पर मरम्मत के पैसे दो"
 
+msgid "Bait"
+msgstr "चारा"
+
+msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
+msgstr "काँटे पर चारा हो तो मछली जल्दी काटती है, और किसी मछली के भोजन से बना चारा उसी मछली को खींचता है: जहाँ वह काट सकती है, वहाँ तीन गुना ज़्यादा काटती है।"
+
 #, c-format
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "काँटे पर चारा: %d बार और।"
 msgstr[1] "काँटे पर चारा: %d बार और।"
+
+#, c-format
+msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
+msgstr "%s का चारा लगा: उसकी मछलियाँ ज़्यादा काँटे भरती हैं। कल से %d दिन के भीतर खींच लो।"
 
 #. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
 msgid "Baked Crocus with Tastyleaf"
@@ -1413,8 +1430,15 @@ msgstr "ब्रश बाँधो"
 msgid "Bite!"
 msgstr "मछली फँसी!"
 
+msgid "Bites come sooner."
+msgstr "मछली जल्दी काटती है।"
+
 msgid "Bites left"
 msgstr "बचे हुए कौर"
+
+#, c-format
+msgid "Biting here now: %s."
+msgstr "यहाँ अभी काट रही हैं: %s।"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "मौसम और ऋतु की वजह से आज यहाँ ज़्यादा काटती हैं।"
@@ -2382,6 +2406,14 @@ msgstr[1] "काँटे पर कटा चारा: %d और बार �
 msgid "Cut the Bait"
 msgstr "चारा काटो"
 
+#. data/junk.json: junk_tobilula_bait.lore (a line about it)
+msgid "Cut up for bait. It draws the open sea's hunters."
+msgstr "काटकर चारा बनाया। खुले समुद्र के शिकारियों को खींचता है।"
+
+#. data/junk.json: junk_hotasol_bait.lore (a line about it)
+msgid "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else."
+msgstr "काटकर चारा बनाया। डेल्टाक्रॉस के घाट पर मर्तबान में बिकता है, और कहीं नहीं।"
+
 #. data/junk.json: junk_sabala_bait.lore (a line about it)
 msgid "Cut, sold by the bucket at every dock."
 msgstr "कटा हुआ, हर घाट पर बाल्टी भर बिकता है।"
@@ -2833,6 +2865,10 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "घाट सनबी"
 
+#. data/junk.json: junk_dock_sanbi_bait.name (junk or treasure from the World Lore)
+msgid "Dock Sanbi Bait"
+msgstr "घाट सनबी चारा"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "झुंड से बचो"
@@ -2913,6 +2949,10 @@ msgstr "खींचो, फिर फेंकने के लिए छोड
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "धागा खींचो"
+
+#, c-format
+msgid "Draws %s. Bites come sooner."
+msgstr "%s को खींचता है। मछली जल्दी काटती है।"
 
 #, c-format
 msgid "%drd"
@@ -3313,6 +3353,10 @@ msgstr "और तेज़!"
 msgid "Faster: less trouble."
 msgstr "तेज़: मुसीबत कम।"
 
+#. data/junk.json: junk_grubs.lore (a line about it)
+msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr "नदी किनारों और जंगल की ज़मीन से खोदे मोटे कीड़े और लार्वा, गीली काई के मर्तबान में रखे।"
+
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
 msgstr "यात्रा में उसे %d बार खिलाता है, हर बार ऊर्जा +%d%%।"
@@ -3360,6 +3404,10 @@ msgstr "लड़ाई आसान"
 #. data/fish.json: fihi.name
 msgid "Fihi"
 msgstr "फ़ीही"
+
+#. data/junk.json: junk_fihi_roe.name (junk or treasure from the World Lore)
+msgid "Fihi Fish Roe"
+msgstr "फ़ीही के अंडे"
 
 #. data/restaurants.json: grilled_fihi.about (what the dish is)
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
@@ -4335,6 +4383,10 @@ msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] "रोज़ %d%% बढ़ता है। %d दिन देर हो चुकी है।"
 msgstr[1] "रोज़ %d%% बढ़ता है। %d दिन देर हो चुकी है।"
 
+#. data/junk.json: junk_grubs.name (junk or treasure from the World Lore)
+msgid "Grubs"
+msgstr "कीड़े"
+
 msgid "*grunt*"
 msgstr "*घुर्र*"
 
@@ -5001,6 +5053,10 @@ msgstr "गरम खाना"
 msgid "Hotasol"
 msgstr "होटासोल"
 
+#. data/junk.json: junk_hotasol_bait.name (junk or treasure from the World Lore)
+msgid "Hotasol Bait"
+msgstr "होटासोल चारा"
+
 #. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
 msgid "Hotasol Glow"
 msgstr "होटासोल की चमक"
@@ -5289,6 +5345,10 @@ msgstr "यह अब तुम्हारी खोजों में है�
 
 msgid "It's loosening"
 msgstr "ढीली हो रही है"
+
+#. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
+msgid "It's the only thing it's really good for."
+msgstr "बस इसी काम का है यह सचमुच।"
 
 msgid "Itanema"
 msgstr "इटानेमा"
@@ -5898,6 +5958,10 @@ msgstr "मागाटुम"
 #. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
 msgid "Magatum Belly"
 msgstr "मागाटुम का पेट"
+
+#. data/junk.json: junk_magatum_roe.name (junk or treasure from the World Lore)
+msgid "Magatum Roe"
+msgstr "मागाटुम के अंडे"
 
 msgid "Main menu"
 msgstr "मुख्य मेनू"
@@ -6607,6 +6671,12 @@ msgstr "हाथ में कुछ नहीं"
 msgid "Nothing on the counter"
 msgstr "काउंटर पर कुछ नहीं"
 
+msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgstr "अभी काँटे पर कुछ नहीं। थैले से चारा चुनने के लिए टैप करो।"
+
+msgid "Nothing on the hook."
+msgstr "काँटे पर कुछ नहीं।"
+
 msgid "Nothing owed."
 msgstr "कुछ बकाया नहीं।"
 
@@ -6815,6 +6885,28 @@ msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "काउंटर पर: %d गट्ठर। वापस लेने के लिए टैप करें।"
 msgstr[1] "काउंटर पर: %d गट्ठर। वापस लेने के लिए टैप करें।"
 
+#, c-format
+msgid "On the hook: %s, for %d more bite."
+msgid_plural "On the hook: %s, for %d more bites."
+msgstr[0] "काँटे पर: %s, %d और काट के लिए।"
+msgstr[1] "काँटे पर: %s, %d और काटों के लिए।"
+
+#, c-format
+msgid "On the hook: %s."
+msgstr "काँटे पर: %s।"
+
+#, c-format
+msgid "On the hook: %s. It draws %s."
+msgstr "काँटे पर: %s। यह %s को खींचता है।"
+
+#, c-format
+msgid "On the hook: its fish bite more, and the next %d bites come sooner."
+msgstr "काँटे पर: उसकी मछलियाँ ज़्यादा काटती हैं, और अगली %d बार मछली जल्दी काटेगी।"
+
+#, c-format
+msgid "On the hook: the next %d bites come sooner."
+msgstr "काँटे पर: अगली %d बार मछली जल्दी काटेगी।"
+
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "काँटे पर लगा: अगली 3 बार मछली जल्दी काटेगी।"
 
@@ -6924,6 +7016,10 @@ msgstr "ध्यान से खोलो तो मीठा गूदा न
 #. data/crafting.json: crack_a_cocona.what (what it does)
 msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
 msgstr "कोकोना खोलना लूट बॉक्स खोलने जैसा है: उसका पानी, रखने लायक खोल, या कभी-कभार एक मोती।"
+
+#. data/junk.json: junk_trutawa_roe.lore (a line about it)
+msgid "Orange pearls of roe; a Forway treat, or bait for more of its own kind."
+msgstr "संतरी मोतियों जैसे अंडे; फ़ॉरवे का स्वादिष्ट व्यंजन, या अपनी ही किस्म को और खींचने वाला चारा।"
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -7396,6 +7492,10 @@ msgstr "गर्व से"
 msgid "Ptaina"
 msgstr "प्टाइना"
 
+#. data/junk.json: junk_ptaina_roe.name (junk or treasure from the World Lore)
+msgid "Ptaina Fish Roe"
+msgstr "प्टाइना के अंडे"
+
 msgid "*ptoo*"
 msgstr "*थू*"
 
@@ -7434,6 +7534,9 @@ msgstr "मछली की समझ में 5 अंक लगाएँ।"
 
 msgid "Put back"
 msgstr "वापस रखें"
+
+msgid "Put it on the hook"
+msgstr "काँटे पर लगाओ"
 
 msgid "Quality"
 msgstr "गुणवत्ता"
@@ -8167,6 +8270,10 @@ msgstr "सनबी फ़िश कैच फ़िश"
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "सनबी मछली सुखाकर, पीसकर, डोमार आटे में मिलाकर तली: लकड़ी की सींक पर दस गोलियाँ।"
+
+#. data/junk.json: junk_sanbi_roe.name (junk or treasure from the World Lore)
+msgid "Sanbi Fish Roe"
+msgstr "सनबी के अंडे"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -10476,6 +10583,10 @@ msgstr "भाग लेने के लिए उस दिन वहाँ �
 msgid "Tobilula"
 msgstr "टोबिलुला"
 
+#. data/junk.json: junk_tobilula_bait.name (junk or treasure from the World Lore)
+msgid "Tobilula Bait"
+msgstr "टोबिलुला चारा"
+
 msgid "Today"
 msgstr "आज"
 
@@ -10792,6 +10903,10 @@ msgstr "ट्रू सनबी किंग"
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "ट्रुटावा"
+
+#. data/junk.json: junk_trutawa_roe.name (junk or treasure from the World Lore)
+msgid "Trutawa Roe"
+msgstr "ट्रुटावा के अंडे"
 
 msgid "Turn"
 msgstr "घुमाएँ"

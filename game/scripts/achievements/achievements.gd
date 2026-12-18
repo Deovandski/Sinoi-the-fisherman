@@ -209,8 +209,8 @@ static func goal(a: Dictionary) -> int:
 				return Crafting.recipes().size()
 			"land_games":   # the land games, not the craft games
 				return (LandGames.data().get("games", []) as Array).size()
-			"cleaned":   # every kind of fish with parts (#745)
-				return FishCatalog.entries().filter(func(f): return not Crafting.parts_of(str(f.id)).is_empty()).size()
+			"cleaned":   # every kind of fish with parts (#745), or roe (#938)
+				return FishCatalog.entries().filter(func(f): return Crafting.can_clean_piece({"item": str(f.id)})).size()
 			"craft_games":
 				return Crafting.games().size()
 			"sapphire_gear":

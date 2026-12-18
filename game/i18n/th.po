@@ -779,6 +779,13 @@ msgstr "ปลาทะเลทรายตัวเล็กที่ทรห
 msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
 msgstr "ของเล่นห่อผ้าแดง จากซีโก ฮาล์ฟ ครูโร ถึงอิตาเนมา"
 
+#. data/junk.json: junk_fihi_roe.lore (a line about it)
+#. data/junk.json: junk_sanbi_roe.lore (a line about it)
+#. data/junk.json: junk_ptaina_roe.lore (a line about it)
+#. data/junk.json: junk_magatum_roe.lore (a line about it)
+msgid "A treat to some, or bait for more of its own kind."
+msgstr "ของอร่อยสำหรับบางคน หรือเหยื่อล่อพวกเดียวกันให้มามากขึ้น"
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "ออกไปตกปลาครั้งหนึ่ง %s คุณมี %s"
@@ -1287,10 +1294,20 @@ msgstr "บาฮยุม"
 msgid "Bail and pay for repairs at port"
 msgstr "วิดน้ำแล้วจ่ายค่าซ่อมที่ท่าเรือ"
 
+msgid "Bait"
+msgstr "เหยื่อ"
+
+msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
+msgstr "เหยื่อบนเบ็ดทำให้ปลากินเร็วขึ้น และเหยื่อที่ทำจากอาหารของปลาชนิดไหนจะล่อปลาชนิดนั้น: มันกินบ่อยขึ้นสามเท่าในที่ที่มันกินได้"
+
 #, c-format
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "เหยื่อบนตะขอ: เหลืออีก %d ครั้ง"
+
+#, c-format
+msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
+msgstr "ใส่เหยื่อ %s แล้ว: ปลาของมันติดเบ็ดได้มากขึ้น กู้ขึ้นได้ตั้งแต่พรุ่งนี้ ภายใน %d วัน"
 
 #. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
 msgid "Baked Crocus with Tastyleaf"
@@ -1408,8 +1425,15 @@ msgstr "มัดแปรง"
 msgid "Bite!"
 msgstr "ปลากินเบ็ด!"
 
+msgid "Bites come sooner."
+msgstr "ปลากินเร็วขึ้น"
+
 msgid "Bites left"
 msgstr "เหลืออีก"
+
+#, c-format
+msgid "Biting here now: %s."
+msgstr "กำลังกินอยู่ที่นี่: %s"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "วันนี้ที่นี่กินเบ็ดมากขึ้น เพราะอากาศและฤดูกาล"
@@ -2376,6 +2400,14 @@ msgstr[0] "เหยื่อหั่นบนตะขอ: อีก %d คร
 msgid "Cut the Bait"
 msgstr "หั่นเหยื่อ"
 
+#. data/junk.json: junk_tobilula_bait.lore (a line about it)
+msgid "Cut up for bait. It draws the open sea's hunters."
+msgstr "หั่นทำเหยื่อ ล่อนักล่าแห่งทะเลเปิด"
+
+#. data/junk.json: junk_hotasol_bait.lore (a line about it)
+msgid "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else."
+msgstr "หั่นทำเหยื่อ ขายเป็นขวดที่ท่าเรือเดลตาครอส ที่อื่นไม่มี"
+
 #. data/junk.json: junk_sabala_bait.lore (a line about it)
 msgid "Cut, sold by the bucket at every dock."
 msgstr "หั่นแล้ว ขายเป็นถังที่ท่าเรือทุกแห่ง"
@@ -2798,6 +2830,10 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "ซันบีท่าเรือ"
 
+#. data/junk.json: junk_dock_sanbi_bait.name (junk or treasure from the World Lore)
+msgid "Dock Sanbi Bait"
+msgstr "เหยื่อซันบีท่าเรือ"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "หลบฝูงสัตว์"
@@ -2878,6 +2914,10 @@ msgstr "ลากแล้วปล่อยเพื่อเหวี่ยง
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "ดึงด้าย"
+
+#, c-format
+msgid "Draws %s. Bites come sooner."
+msgstr "ล่อ %s ปลากินเร็วขึ้น"
 
 #, c-format
 msgid "%drd"
@@ -3276,6 +3316,10 @@ msgstr "เร็วอีก!"
 msgid "Faster: less trouble."
 msgstr "เร็วกว่า: ปัญหาน้อยกว่า"
 
+#. data/junk.json: junk_grubs.lore (a line about it)
+msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr "หนอนและตัวอ่อนอ้วน ๆ ที่ขุดจากริมตลิ่งและพื้นป่า เก็บไว้ในขวดมอสเปียก"
+
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
 msgstr "กินได้ %d ครั้งระหว่างตกปลา ครั้งละพลัง +%d%%"
@@ -3323,6 +3367,10 @@ msgstr "สู้ง่ายขึ้น"
 #. data/fish.json: fihi.name
 msgid "Fihi"
 msgstr "ฟีฮี"
+
+#. data/junk.json: junk_fihi_roe.name (junk or treasure from the World Lore)
+msgid "Fihi Fish Roe"
+msgstr "ไข่ปลาฟีฮี"
 
 #. data/restaurants.json: grilled_fihi.about (what the dish is)
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
@@ -4296,6 +4344,10 @@ msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] "เพิ่มวันละ %d%% เลยกำหนดมา %d วัน"
 
+#. data/junk.json: junk_grubs.name (junk or treasure from the World Lore)
+msgid "Grubs"
+msgstr "หนอน"
+
 msgid "*grunt*"
 msgstr "*ครืด*"
 
@@ -4957,6 +5009,10 @@ msgstr "อาหารร้อนๆ"
 msgid "Hotasol"
 msgstr "โฮตาซอล"
 
+#. data/junk.json: junk_hotasol_bait.name (junk or treasure from the World Lore)
+msgid "Hotasol Bait"
+msgstr "เหยื่อโฮตาซอล"
+
 #. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
 msgid "Hotasol Glow"
 msgstr "แสงโฮตาซอล"
@@ -5244,6 +5300,10 @@ msgstr "เพิ่มในภารกิจของคุณแล้ว �
 
 msgid "It's loosening"
 msgstr "มันเริ่มหลวม"
+
+#. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
+msgid "It's the only thing it's really good for."
+msgstr "มันมีประโยชน์จริง ๆ แค่อย่างเดียวนี่แหละ"
 
 msgid "Itanema"
 msgstr "อิตาเนมา"
@@ -5852,6 +5912,10 @@ msgstr "มากาตุม"
 #. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
 msgid "Magatum Belly"
 msgstr "ท้องมากาตุม"
+
+#. data/junk.json: junk_magatum_roe.name (junk or treasure from the World Lore)
+msgid "Magatum Roe"
+msgstr "ไข่ปลามากาตุม"
 
 msgid "Main menu"
 msgstr "เมนูหลัก"
@@ -6561,6 +6625,12 @@ msgstr "ไม่มีอะไรในมือ"
 msgid "Nothing on the counter"
 msgstr "ไม่มีอะไรบนเคาน์เตอร์"
 
+msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgstr "ตอนนี้ไม่มีอะไรบนเบ็ด แตะเพื่อเลือกเหยื่อจากเป้"
+
+msgid "Nothing on the hook."
+msgstr "ไม่มีอะไรบนเบ็ด"
+
 msgid "Nothing owed."
 msgstr "ไม่มีหนี้"
 
@@ -6767,6 +6837,27 @@ msgid "On the counter: %d bundle. Tap to take them back."
 msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "บนเคาน์เตอร์: %d มัด แตะเพื่อเอาคืน"
 
+#, c-format
+msgid "On the hook: %s, for %d more bite."
+msgid_plural "On the hook: %s, for %d more bites."
+msgstr[0] "บนเบ็ด: %s ใช้ได้อีก %d ครั้ง"
+
+#, c-format
+msgid "On the hook: %s."
+msgstr "บนเบ็ด: %s"
+
+#, c-format
+msgid "On the hook: %s. It draws %s."
+msgstr "บนเบ็ด: %s ล่อ %s"
+
+#, c-format
+msgid "On the hook: its fish bite more, and the next %d bites come sooner."
+msgstr "บนเบ็ด: ปลาของมันกินบ่อยขึ้น และอีก %d ครั้งต่อไปปลาจะกินเร็วขึ้น"
+
+#, c-format
+msgid "On the hook: the next %d bites come sooner."
+msgstr "บนเบ็ด: อีก %d ครั้งต่อไปปลาจะกินเร็วขึ้น"
+
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "บนตะขอแล้ว: อีก 3 ครั้งถัดไปที่ปลากินเหยื่อจะมาเร็วขึ้น"
 
@@ -6876,6 +6967,10 @@ msgstr "แกะอย่างระวัง เนื้อหวานเ�
 #. data/crafting.json: crack_a_cocona.what (what it does)
 msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
 msgstr "ผ่าโคโคนาก็เหมือนเปิดกล่องสุ่ม: น้ำข้างใน กะลาที่ควรเก็บ หรือบางทีก็ได้ไข่มุก"
+
+#. data/junk.json: junk_trutawa_roe.lore (a line about it)
+msgid "Orange pearls of roe; a Forway treat, or bait for more of its own kind."
+msgstr "ไข่ปลาสีส้มเม็ดเหมือนมุก ของอร่อยแห่งฟอร์เวย์ หรือเหยื่อล่อพวกเดียวกันให้มามากขึ้น"
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -7346,6 +7441,10 @@ msgstr "ภูมิใจ"
 msgid "Ptaina"
 msgstr "ปไตนา"
 
+#. data/junk.json: junk_ptaina_roe.name (junk or treasure from the World Lore)
+msgid "Ptaina Fish Roe"
+msgstr "ไข่ปลาปไตนา"
+
 msgid "*ptoo*"
 msgstr "*ถุย*"
 
@@ -7384,6 +7483,9 @@ msgstr "ลงแต้มสัมผัสปลา 5 แต้ม"
 
 msgid "Put back"
 msgstr "วางคืน"
+
+msgid "Put it on the hook"
+msgstr "ใส่เบ็ด"
 
 msgid "Quality"
 msgstr "คุณภาพ"
@@ -8117,6 +8219,10 @@ msgstr "ฟิชแคตช์ฟิชซันบี"
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "ปลาซันบีตากแห้ง บด ผสมแป้งโดมาร์แล้วทอด: สิบลูกเสียบไม้"
+
+#. data/junk.json: junk_sanbi_roe.name (junk or treasure from the World Lore)
+msgid "Sanbi Fish Roe"
+msgstr "ไข่ปลาซันบี"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -10417,6 +10523,10 @@ msgstr "จะร่วมแข่งก็แค่ตกปลาที่น
 msgid "Tobilula"
 msgstr "โทบิลูลา"
 
+#. data/junk.json: junk_tobilula_bait.name (junk or treasure from the World Lore)
+msgid "Tobilula Bait"
+msgstr "เหยื่อโทบิลูลา"
+
 msgid "Today"
 msgstr "วันนี้"
 
@@ -10733,6 +10843,10 @@ msgstr "ราชาซันบีที่แท้จริง"
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "ทรูตาวา"
+
+#. data/junk.json: junk_trutawa_roe.name (junk or treasure from the World Lore)
+msgid "Trutawa Roe"
+msgstr "ไข่ปลาทรูตาวา"
 
 msgid "Turn"
 msgstr "หมุน"

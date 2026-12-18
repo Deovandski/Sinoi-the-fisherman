@@ -24,6 +24,7 @@
 		"A part's 'markets' pays more at those places, times its worth (Sanbi Scales and Magatum Belly at Sanbi, which exports clothing made with the scales and prizes the belly).",
 		"'forage' items (issue #747; Deovandski, 2026-12-13: \"I agree with all of it.\") never come up on the line either: the road hands them over, from a won land game, a road event's choice, or a find by the roadside (road_events.json 'loot' and 'forage'). Their names and lines are the World Lore's (Flora.md, Fauna › Bagarisa; Q&A P15). Lehuj is goods only (Deo, Q4: \"goods only.\").",
 		"'shop' (issue #753): things a market sells to carry, by place and price: Sanbi Salt at Sanbi (the World Lore, Kingdoms.md › Sanbi › Economy: salt production), for Salted Sabala and Salted Tainhamu Roe. Kind 'goods': never on the line.",
+		"Bait (issue #938; HusbandOutWorld Q&A P19): items with 'use': 'bait' and an entry in bait.json draw their fish; Sabala Bait is sold at every dock's market, Hotasol Bait only at Deltacross, Grubs at every market ('*'), and Tobilula Bait, Dock Sanbi Bait and the roe come from cleaning the catch.",
 		"Chances, weights, worth, shapes and the cleanup pay are Claude's first guess, to tune by playing."
 	],
 	"rules": {
@@ -35,7 +36,12 @@
 		},
 		"stone_buyers": {"item": "junk_spent_nari_stone", "places": ["Forway", "Sanbi", "Tolerideme", "Freeish", "Gandew"], "factor": 4},
 		"meal_buyers": {"item": "junk_fish_meal", "places": ["Gandew", "Tolerideme"], "factor": 3},
-		"shop": {"junk_salt": {"places": ["Sanbi"], "pearls": 2}},
+		"shop": {
+			"junk_grubs": {"places": ["*"], "pearls": 1},
+			"junk_hotasol_bait": {"places": ["Deltacross"], "pearls": 2},
+			"junk_sabala_bait": {"places": ["Cocona Island", "Endlessfog", "Forway", "Freeish", "Ganyrami", "Sanbi", "Sandwich", "Tastyleaf", "Triangle"], "pearls": 1},
+			"junk_salt": {"places": ["Sanbi"], "pearls": 2}
+		},
 		"cleanup": {"pearls": 2, "per_day": 3},
 		"hash": {
 			"share": {"1": 0.3, "2": 0.2, "3": 0.08},
@@ -79,6 +85,7 @@
 		{"id": "junk_botoruka_love_charm", "kind": "crafted", "name": "Botoruka Love Charm", "lore": "Dried Botoruka frills tied with braided rope. A love charm, worth the most in Deltacross.", "pearls": [10, 15], "shape": ["X"], "weight": 0, "markets": {"Deltacross": 2}},
 		{"id": "junk_bagarisa_fur_toothbrush", "kind": "crafted", "name": "Bagarisa Fur Toothbrush", "lore": "Bagarisa fur bound to a wooden handle: a toothbrush.", "pearls": [10, 12], "shape": ["X"], "weight": 0},
 		{"id": "junk_salt", "kind": "goods", "name": "Sanbi Salt", "lore": "A bag of salt from Sanbi's salt works, for salting fish and roe.", "pearls": [1, 1], "shape": ["X"], "weight": 0},
+		{"id": "junk_grubs", "kind": "forage", "name": "Grubs", "lore": "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss.", "pearls": [1, 1], "shape": ["X"], "weight": 0, "use": "bait"},
 		{"id": "junk_salted_sabala", "kind": "crafted", "name": "Salted Sabala", "lore": "A salted Sabala: the travel food of every Sanbi sailor.", "pearls": [4, 6], "shape": ["X"], "weight": 0, "use": "food", "bars": 1},
 		{"id": "junk_salted_tainhamu_roe", "kind": "crafted", "name": "Salted Tainhamu Roe", "lore": "Tainhamu roe, dried and salted: 'Sanbi gold'.", "pearls": [15, 25], "shape": ["X"], "weight": 0, "markets": {"Sanbi": 1.5}},
 		{"id": "junk_roasted_greenbread_beans", "kind": "crafted", "name": "Roasted Greenbread Beans", "lore": "Greenbread seeds roasted by a fire. They taste like chocolate.", "pearls": [4, 6], "shape": ["X"], "weight": 0, "use": "food", "bars": 1},
@@ -93,7 +100,7 @@
 		{"id": "junk_fish_oil", "kind": "part", "name": "Fish Oil", "lore": "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things.", "pearls": [2, 4], "shape": ["X"], "weight": 0},
 		{"id": "junk_sanbi_scales", "kind": "part", "name": "Sanbi Scales", "lore": "Scales for artisans to work on. Sanbi exports clothing made with them.", "pearls": [3, 6], "shape": ["X"], "weight": 0, "markets": {"Sanbi": 1.5}},
 		{"id": "junk_karkoi_scales", "kind": "part", "name": "Karkoi Scales", "lore": "The colorful ones, for buttons and trinkets.", "pearls": [2, 4], "shape": ["X"], "weight": 0},
-		{"id": "junk_sabala_bait", "kind": "part", "name": "Sabala Bait", "lore": "Cut, sold by the bucket at every dock.", "pearls": [1, 1], "shape": ["X"], "weight": 0},
+		{"id": "junk_sabala_bait", "kind": "part", "name": "Sabala Bait", "lore": "Cut, sold by the bucket at every dock.", "pearls": [1, 1], "shape": ["X"], "weight": 0, "use": "bait"},
 		{"id": "junk_luchuka_teeth", "kind": "part", "name": "Luchuka Teeth", "lore": "Trinkets and fish hooks.", "pearls": [2, 5], "shape": ["X"], "weight": 0},
 		{"id": "junk_nutaranha_slime", "kind": "part", "name": "Nutaranha Slime", "lore": "Dries into the strongest thread.", "pearls": [4, 8], "shape": ["X"], "weight": 0},
 		{"id": "junk_hotasol_glow", "kind": "part", "name": "Hotasol Glow", "lore": "The belly paste, for night lamps and nari gels.", "pearls": [4, 8], "shape": ["X"], "weight": 0},
@@ -109,6 +116,14 @@
 		{"id": "junk_zanfuku_eyes", "kind": "part", "name": "Zanfuku Eyes", "lore": "Dried and ground for night-sight nari gels.", "pearls": [4, 8], "shape": ["X"], "weight": 0},
 		{"id": "junk_magatum_belly", "kind": "part", "name": "Magatum Belly", "lore": "The fatty cut; the most expensive part of any fish in Sanbi.", "pearls": [15, 30], "shape": ["XX"], "weight": 0, "markets": {"Sanbi": 1.5}},
 		{"id": "junk_tainhamu_roe", "kind": "part", "name": "Tainhamu Roe", "lore": "Dried and salted: 'Sanbi gold'.", "pearls": [3, 6], "shape": ["X"], "weight": 0},
+		{"id": "junk_hotasol_bait", "kind": "part", "name": "Hotasol Bait", "lore": "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else.", "pearls": [1, 2], "shape": ["X"], "weight": 0, "use": "bait"},
+		{"id": "junk_tobilula_bait", "kind": "part", "name": "Tobilula Bait", "lore": "Cut up for bait. It draws the open sea's hunters.", "pearls": [1, 1], "shape": ["X"], "weight": 0, "use": "bait"},
+		{"id": "junk_dock_sanbi_bait", "kind": "part", "name": "Dock Sanbi Bait", "lore": "It's the only thing it's really good for.", "pearls": [1, 1], "shape": ["X"], "weight": 0, "use": "bait"},
+		{"id": "junk_fihi_roe", "kind": "part", "name": "Fihi Fish Roe", "lore": "A treat to some, or bait for more of its own kind.", "pearls": [3, 5], "shape": ["X"], "weight": 0, "use": "bait"},
+		{"id": "junk_sanbi_roe", "kind": "part", "name": "Sanbi Fish Roe", "lore": "A treat to some, or bait for more of its own kind.", "pearls": [3, 5], "shape": ["X"], "weight": 0, "use": "bait"},
+		{"id": "junk_ptaina_roe", "kind": "part", "name": "Ptaina Fish Roe", "lore": "A treat to some, or bait for more of its own kind.", "pearls": [3, 5], "shape": ["X"], "weight": 0, "use": "bait"},
+		{"id": "junk_trutawa_roe", "kind": "part", "name": "Trutawa Roe", "lore": "Orange pearls of roe; a Forway treat, or bait for more of its own kind.", "pearls": [2, 4], "shape": ["X"], "weight": 0, "use": "bait"},
+		{"id": "junk_magatum_roe", "kind": "part", "name": "Magatum Roe", "lore": "A treat to some, or bait for more of its own kind.", "pearls": [3, 6], "shape": ["X"], "weight": 0, "use": "bait"},
 		{"id": "junk_somebodys_false_teeth", "kind": "part", "name": "Somebody's False Teeth", "lore": "A set of false teeth, found in a Tainhamu's pouch when the fish is cleaned. A good story, and worth about nothing.", "pearls": [0, 1], "shape": ["X"], "weight": 0},
 		{"id": "junk_greenbread_core", "kind": "forage", "name": "Greenbread Core", "lore": "The core of a fallen Greenbread fruit. It goes into bone wood, with bone, iron and ground Nari.", "pearls": [2, 4], "shape": ["X"], "weight": 0},
 		{"id": "junk_greenbread_beans", "kind": "forage", "name": "Greenbread Beans", "lore": "Greenbread seeds, about 2 cm across. Roasted, they taste like chocolate.", "pearls": [1, 2], "shape": ["X"], "weight": 0},

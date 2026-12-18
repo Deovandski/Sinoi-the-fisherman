@@ -51,6 +51,7 @@ var _water_read: WaterRead      # Read the Water before the first cast at a spot
 var _read_ease := 0.0           # a good read: the next fish's first section is this much easier
 var _net_spread := 0.0          # the cast net's widest spread that landed fish (#737)
 var _line_button: Button        # Set or run a line here, from a boat (#737)
+var _bait_button: Button        # the bait on the hook, and picking another (#938)
 var _line_hooks: Array = []     # the line's hooks while it's run: {"keep", "fish"}
 var _line_kept: Array = []      # the hooks kept, once it's in
 var _slip_left := -1.0
@@ -250,6 +251,12 @@ func _add_chips() -> void:
 		_line_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		box.add_child(_line_button)
 		Explain.attach(_line_button, func() -> Dictionary: return {"title": tr("Run the Line"), "text": _line_words()})
+	# The bait on the hook, and picking another (#938): only while he has some.
+	_bait_button = UiParts.small_button(tr("Bait"), _on_bait)
+	_bait_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	box.add_child(_bait_button)
+	Explain.attach(_bait_button, func() -> Dictionary: return {"title": tr("Bait"), "text": _bait_words()})
+	_refresh_bait()
 	var kind := _weather()
 	# Only the fish that can bite at this spot now (#800).
 	var here := func(c: Dictionary) -> Dictionary:
@@ -337,6 +344,7 @@ func _weather() -> String:
 
 func _refresh() -> void:
 	_refresh_tracker()
+	_refresh_bait()
 	var place := tr(str(Travel.place(str(_trip.get("place", ""))).get("name", "")))
 	# Out at sea, the zone he sailed to names the water (issue #432).
 	var zone := Waters.name_of(str(_trip.get("water", "")))
@@ -673,6 +681,8 @@ func _next_fish() -> void:
 		match item:
 			"junk_cut_bait":
 				_toast(tr("Cut Bait"), tr("On the hook: the next 3 bites come sooner."))
+			var bait when Bait.is_bait(str(bait)):   # a bait that picks the fish, his pick (#938)
+				_toast(Bait.tr_name(str(bait)), tr("On the hook: its fish bite more, and the next %d bites come sooner.") % Bait.bites())
 			"junk_night_sight_gel":
 				_toast(tr("Night-Sight Gel"), tr("A dab under his eyes: night bites come a little sooner this trip."))
 			"junk_hotasol_lantern":   # issue #750
@@ -827,8 +837,9 @@ func _bite(hooked := false, quick := false) -> void:
 		var allowed: Callable = landable if _snapped_last else Callable()
 		if _net_on:   # a net hauls light and medium fish, never a Hash one (Deovandski)
 			allowed = Trip.net_can_haul
+		# The bait this cast went out with draws its fish (issue #938); a net isn't baited.
 		fish = Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
-			float(fx.rarity), allowed, str(_trip.get("water", "")))
+			float(fx.rarity), allowed, str(_trip.get("water", "")), "" if _net_on else Crafting.cast_bait(_save))
 		var landable_only := _snapped_last
 		_snapped_last = false
 		# Young, adult or a legend (issues #45, #269).
@@ -1249,6 +1260,48 @@ func _refresh_line() -> void:
 		_line_button.disabled = off
 
 
+## The bait button (#938): what's on the hook and how many bites it has
+## left, or just "Bait"; shown only while he has bait on the hook or with him.
+func _refresh_bait() -> void:
+	if _bait_button == null or not is_instance_valid(_bait_button):
+		return
+	var on := Crafting.bait_item(_save)
+	var show := on != "" or not Bait.carried(_bag).is_empty()
+	if _bait_button.visible != show:
+		_bait_button.visible = show
+	var text := tr("Bait")
+	if on != "":
+		text = tr("%s ×%d") % [Bait.tr_name(on), Crafting.bait_left(_save)]
+	if _bait_button.text != text:
+		_bait_button.text = text
+	var off := _fight != null or _water_read.is_open()
+	if _bait_button.disabled != off:
+		_bait_button.disabled = off
+
+
+func _bait_words() -> String:
+	var on := Crafting.bait_item(_save)
+	var words := tr("Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite.")
+	if on == "":
+		return words + "\n" + tr("Nothing on the hook now. Tap to pick a bait from the backpack.")
+	var draws := Bait.draws(on).map(func(id): return tr(str(FishCatalog.entry(str(id)).get("name", id))))
+	if draws.is_empty():
+		return words + "\n" + tr("On the hook: %s.") % Bait.tr_name(on)
+	return words + "\n" + tr("On the hook: %s. It draws %s.") % [Bait.tr_name(on), ", ".join(draws)]
+
+
+func _on_bait() -> void:
+	if _fight != null or _water_read.is_open():
+		return
+	var here := Trip.pool(str(_trip.get("kind", "shore")), _night, str(_trip.get("place", "")), str(_trip.get("water", ""))).map(func(f): return str(f.get("hash_of", f.id)))
+	var panel := BaitPanel.make(_save, _bag, here)
+	panel.hooked.connect(func(item: String):
+		_store_bag()
+		Sound.play("pack")
+		_toast(Bait.tr_name(item), tr("On the hook: the next %d bites come sooner.") % Bait.bites() if not Bait.picks_fish(item) else tr("On the hook: its fish bite more, and the next %d bites come sooner.") % Bait.bites()))
+	OverlayPanel.open(panel, self)
+
+
 func _line_words() -> String:
 	var keep := int(Lines.rules().get("keep", 3))
 	match Lines.status(_save, _trip):
@@ -1273,10 +1326,16 @@ func _on_line() -> void:
 	# Setting it takes a little fishing time (trips.json lines.set_seconds).
 	if not _spend(Lines.set_seconds()):
 		return
-	Lines.set_here(_save, _trip)
+	# A bait that picks the fish goes on the line with it (issue #938).
+	var bait := Crafting.take_bait(_save) if Bait.picks_fish(Crafting.bait_item(_save)) else ""
+	Lines.set_here(_save, _trip, bait)
 	SaveManager.save_local()
 	Sound.play("pack")
-	_toast(tr("Line set"), tr("Run it from tomorrow, for %d days, before the catch rots.") % int(Lines.rules().get("keep", 3)))
+	if bait != "":
+		_toast(tr("Line set"), tr("Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days.") % [Bait.tr_name(bait), int(Lines.rules().get("keep", 3))])
+	else:
+		_toast(tr("Line set"), tr("Run it from tomorrow, for %d days, before the catch rots.") % int(Lines.rules().get("keep", 3)))
+	_refresh_bait()
 	_refresh()
 
 
@@ -1291,15 +1350,16 @@ func _run_line(rotted: bool) -> void:
 	var place := str(_trip.get("place", ""))
 	var season := Seasons.now(_save)
 	var small := float(Lines.rules().get("small", 0.35))
+	var bait := Lines.bait_of(_save, _trip)   # issue #938: its fish fill more hooks, less junk
 	_line_hooks = []
 	var for_mode := []
 	for i in Lines.hook_count(_rng):
 		var hook := {}
-		if rotted or _rng.randf() < float(Lines.rules().get("junk", 0.3)):
+		if rotted or _rng.randf() < float(Lines.rules().get("junk", 0.3)) * Bait.line_junk(bait):
 			var junk := Junk.as_catch(Junk.pick_item("junk", kind, place, season, _rng), _rng)
 			hook = {"keep": false, "fish": junk}
 		else:
-			var fish := Trip.pick(kind, _night, _rng, place, _weather(), season, 0.0, Trip.net_can_haul, str(_trip.get("water", "")))
+			var fish := Trip.pick(kind, _night, _rng, place, _weather(), season, 0.0, Trip.net_can_haul, str(_trip.get("water", "")), bait)
 			if fish.is_empty():
 				continue
 			if _rng.randf() < small:
