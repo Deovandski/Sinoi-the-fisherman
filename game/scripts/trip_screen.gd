@@ -47,6 +47,8 @@ var _wait_left := -1.0           # seconds until the bite (issue #467)
 ## Watch the float (issue #674): the bite waits in the fight box for a tap or
 ## A; a miss shows for a moment before the next wait.
 var _float_watch: BiteWatch
+var _water_read: WaterRead      # Read the Water before the first cast at a spot each day (#740)
+var _read_ease := 0.0           # a good read: the next fish's first section is this much easier
 var _slip_left := -1.0
 var _watch: TimeKeeperWatch
 var _watch_box: Control
@@ -115,6 +117,10 @@ func _ready() -> void:
 	_float_watch.nibble_tapped.connect(_on_nibble)
 	_float_watch.hooked.connect(_on_hooked)
 	_float_watch.missed.connect(_on_missed)
+	_water_read = WaterRead.new()
+	_stage.box_view().add_child(_water_read)
+	_water_read.chose.connect(_on_water_read)
+	_water_read.skipped.connect(_on_water_read.bind(false))
 	_sky.kind = _weather()
 	_sky.always = SpotCatalog.spot(str(_trip.get("spot", ""))).get("always", [])   # Endlessfog's fog (#838)
 	_scene.weather = _sky.kind
@@ -434,6 +440,8 @@ func _process(delta: float) -> void:
 		return
 	if _over or _stage.held or _dialog.visible or _pack.is_open() or _panels_open > 0:
 		return
+	if _water_read.is_open():
+		return   # reading the water: no time passes (#740)
 	if _wait_left > 0.0:
 		# Waiting for a bite counts (Deovandski: "have waiting for a bit count
 		# as time. That way we can add value for having different type of tackles").
@@ -658,7 +666,26 @@ func _next_fish() -> void:
 	_wait_left = _rng.randf_range(wait.x, wait.y) * Crafting.use_bait(_save) * Crafting.night_wait(_save, night)
 	_stage.clear()
 	_scene.waiting = true
+	# Read the Water (#740): before the first cast at a spot each day. It can
+	# always be skipped; a good read brings the bite sooner and eases the
+	# first section (Deovandski, 2026-12-18).
+	var read_key := WaterRead.key(int(_save.play.get("day", 1)), _trip)
+	if WaterRead.due(read_key):
+		WaterRead.mark(read_key)
+		_water_read.start(read_key, WaterRead.difficulty_for(night, _hash_band()))
+		return
 	_float_watch.helpers = BiteWatch.helps(_save)   # the red X and the green check (#882)
+	_float_watch.start_wait()
+
+
+## The water read (or skipped, `good` false): then he waits for the bite.
+func _on_water_read(good: bool) -> void:
+	if good:
+		var rules: Dictionary = TimeKeeper.rules().get("water_read", {})
+		_wait_left *= float(rules.get("wait", 0.6))
+		_read_ease = float(rules.get("ease", 0.1))
+		Sound.play("hit")
+	_float_watch.helpers = BiteWatch.helps(_save)
 	_float_watch.start_wait()
 
 
@@ -795,6 +822,9 @@ func _bite(hooked := false, quick := false) -> void:
 	_stage.shake = Crafting.shake(_save)   # shaky hands while he craves (issue #435): the box shakes (#867), unless he drank Girdol Tea (#753)
 	if bool(fish.get("junk", false)):   # junk is easy whatever the night or the weather
 		_fight.difficulty_bonus = 0.0
+	else:
+		_fight.first_ease = _read_ease   # a good read of the water (#740)
+	_read_ease = 0.0
 	if float(fx.head_start) > 0.0:
 		_fight.start = minf(_fight.start + float(fx.head_start), 0.9)
 		_fight.restart()
@@ -1458,6 +1488,9 @@ func go_back() -> bool:
 		return true
 	if _dialog.has_x():   # the out-of-energy card: B is its X (#818)
 		_dialog.close_x()
+		return true
+	if _water_read.is_open():   # B or Esc skips reading the water (#740)
+		_water_read.skip()
 		return true
 	_leave()
 	return true

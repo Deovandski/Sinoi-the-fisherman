@@ -3338,6 +3338,9 @@ msgstr "Cá thì đưa cho người mua cá"
 msgid "Fish Gut Hostel"
 msgstr "Nhà trọ Ruột Cá"
 
+msgid "Fish hold here!"
+msgstr "Cá ở đây!"
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "Bột cá"
@@ -5504,6 +5507,9 @@ msgstr "Cuộc sống"
 msgid "Life 'n' Oasis Resort"
 msgstr "Khu nghỉ dưỡng Sống và Ốc Đảo"
 
+msgid "Lift!"
+msgstr "Nhấc lên!"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "Nhẹ"
@@ -5925,6 +5931,9 @@ msgstr "Trượt"
 msgid "Missed"
 msgstr "Hụt"
 
+msgid "Missed it!"
+msgstr "Trượt rồi!"
+
 msgid "Missed the net"
 msgstr "Trượt vợt"
 
@@ -6097,9 +6106,16 @@ msgstr "Phải’bán’cái’gì’đó’"
 msgid "Net"
 msgstr "Lưới"
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr "Vợt cá"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "Vớt bằng vợt"
+
+msgid "Netted!"
+msgstr "Vào vợt rồi!"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
@@ -6365,6 +6381,9 @@ msgstr "Chưa lưu."
 
 msgid "Not sold here"
 msgstr "Không bán ở đây"
+
+msgid "Not there"
+msgstr "Không phải chỗ đó"
 
 msgid "Not tonight"
 msgstr "Tối nay không"
@@ -7305,6 +7324,9 @@ msgstr "Đọc khói"
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
 msgstr "Đọc khói"
+
+msgid "Read the water"
+msgstr "Đọc mặt nước"
 
 msgid "Ready"
 msgstr "Sẵn sàng"
@@ -8551,6 +8573,9 @@ msgstr "Ngủ ngoài trời (miễn phí)"
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "Dẫn trượt"
+
+msgid "Slide the net"
+msgstr "Trượt vợt"
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -9871,6 +9896,10 @@ msgstr "Bùa Tarukapa đã giữ được: Sinoi qua rồi!"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Đồng hồ chỉ giờ theo nửa timehunk. Nó chạy khi bạn câu và chờ cá cắn: từ Monnalow là ban đêm, với cá khó hơn, như cá Hash, bán được nhiều hơn. Chạm vào đồng hồ để xem thêm."
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr "Con cá mệt nhảy lên cạnh thuyền. Giữ để đặt vợt xuống nước và trượt đến chỗ nó sẽ rơi, rồi thả ra để nhấc vợt khi nó rơi vào."
+
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "Chợ của thị trấn: bán cá, mua đồ nghề, trại, Steen và Egua, ghé thợ may hoặc ăn. Dấu ! nghĩa là chợ mua cá Hash."
 
@@ -10483,6 +10512,9 @@ msgstr "Ư’—tuột’rồi’"
 msgid "Ugh’—stron’un’"
 msgstr "Ư’—con’này’khỏe’"
 
+msgid "Under it!"
+msgstr "Ngay dưới nó!"
+
 #. data/achievements.json: under_the_stars.name
 msgid "Under the Stars"
 msgstr "Dưới bầu trời sao"
@@ -10795,6 +10827,9 @@ msgstr "Ở đâu"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "Tối nay Sinoi ngủ ở đâu?"
+
+msgid "Where seams, foam and shade meet"
+msgstr "Nơi dòng chảy, bọt và bóng râm gặp nhau"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

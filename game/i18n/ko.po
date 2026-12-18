@@ -3338,6 +3338,9 @@ msgstr "물고기는 생선 장수에게"
 msgid "Fish Gut Hostel"
 msgstr "생선 내장 호스텔"
 
+msgid "Fish hold here!"
+msgstr "여기 물고기가 있다!"
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "피시밀"
@@ -5504,6 +5507,9 @@ msgstr "생활"
 msgid "Life 'n' Oasis Resort"
 msgstr "생명과 오아시스 리조트"
 
+msgid "Lift!"
+msgstr "들어!"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "가벼움"
@@ -5925,6 +5931,9 @@ msgstr "놓침"
 msgid "Missed"
 msgstr "빗나감"
 
+msgid "Missed it!"
+msgstr "놓쳤다!"
+
 msgid "Missed the net"
 msgstr "그물을 놓쳤어요"
 
@@ -6097,9 +6106,16 @@ msgstr "뭐’라’도’팔’아’야’지’"
 msgid "Net"
 msgstr "그물"
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr "뜰채"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "그물 훑기"
+
+msgid "Netted!"
+msgstr "뜰채에 담았다!"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
@@ -6365,6 +6381,9 @@ msgstr "저장하지 않았다."
 
 msgid "Not sold here"
 msgstr "여기서는 안 팔아요"
+
+msgid "Not there"
+msgstr "거기가 아니야"
 
 msgid "Not tonight"
 msgstr "오늘 밤은 됐어"
@@ -7305,6 +7324,9 @@ msgstr "연기 읽기"
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
 msgstr "연기를 읽는다"
+
+msgid "Read the water"
+msgstr "물 읽기"
 
 msgid "Ready"
 msgstr "완성"
@@ -8551,6 +8573,9 @@ msgstr "노숙 (무료)"
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "슬라이드 가이드"
+
+msgid "Slide the net"
+msgstr "뜰채를 밀어"
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -9871,6 +9896,10 @@ msgstr "타루카파 부적이 버텼다: 시노이가 해냈다!"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "시계는 반 timehunk 단위로 시간을 알려 줘요. 낚시하고 입질을 기다리는 동안 흘러가요: 몬나로부터는 밤이고, 해시 물고기처럼 더 어려운 물고기가 잡히며 더 비싸게 팔려요. 시계를 탭하면 더 볼 수 있어요."
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr "지친 물고기가 배 옆에서 뛰어오른다. 길게 눌러 뜰채를 물에 넣고 떨어질 곳 밑으로 옮긴 뒤, 떨어질 때 손을 떼서 들어 올리자."
+
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "마을 시장: 물고기를 팔고, 장비, 야영 도구, 스틴, 에구아를 사고, 재단사에 들르거나 밥을 먹는다. !는 해시 물고기를 산다는 뜻."
 
@@ -10483,6 +10512,9 @@ msgstr "으’—놓’쳤’"
 msgid "Ugh’—stron’un’"
 msgstr "으’—힘’쎈’놈’"
 
+msgid "Under it!"
+msgstr "그 밑으로!"
+
 #. data/achievements.json: under_the_stars.name
 msgid "Under the Stars"
 msgstr "별빛 아래"
@@ -10795,6 +10827,9 @@ msgstr "어디서"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "오늘 밤 시노이는 어디서 잘까요?"
+
+msgid "Where seams, foam and shade meet"
+msgstr "물살의 경계, 거품, 그늘이 만나는 곳"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

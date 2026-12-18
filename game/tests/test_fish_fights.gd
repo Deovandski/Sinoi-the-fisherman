@@ -61,18 +61,24 @@ func _test_data() -> void:
 
 func _test_sections() -> void:
 	var fight := FishFight.new(FishCatalog.entry("magatum"), SIDE, {"seed": 1})
-	_check(fight.section_count() == 3, "magatum has three sections")
-	_check(fight.fills == [0.25, 0.0, 0.0], "the first section starts a quarter full, the rest empty")
-	# The modes come from fish.json (they moved in #656), not from here.
+	# The modes come from fish.json (they moved in #656), not from here; Net It
+	# ends the fight of every fish that reaches 1 m (#740).
 	var modes: Array = FishCatalog.entry("magatum").sections.map(func(x): return str(x.mode))
+	var empty: Array[float] = [0.25]
+	for i in modes.size() - 1:
+		empty.append(0.0)
+	_check(modes.size() >= 3 and fight.section_count() == modes.size(), "magatum has a section for each of its modes")
+	_check(modes[-1] == "net_it", "a fish that reaches 1 m ends with Net It")
+	_check(fight.fills == empty, "the first section starts a quarter full, the rest empty")
 	_check(fight.section_mode_id() == modes[0], "the first section uses its own mode")
 	_check(fight.add(0.8) == FishFight.Result.SECTION_DONE, "filling a section moves to the next")
 	_check(fight.section == 1 and fight.fills[0] == 1.0 and is_equal_approx(fight.fills[1], 0.25), "the next section starts a quarter full")
 	_check(fight.section_mode_id() == modes[1] and modes[1] != modes[0], "the next section switches mode")
-	fight.add(0.8)
+	for i in modes.size() - 2:
+		fight.add(0.8)
 	_check(fight.add(0.8) == FishFight.Result.CAUGHT, "filling the last section catches the fish")
 	fight.restart()
-	_check(fight.section == 0 and fight.fills == [0.25, 0.0, 0.0], "restart goes back to the first section")
+	_check(fight.section == 0 and fight.fills == empty, "restart goes back to the first section")
 
 
 func _test_difficulty_climbs() -> void:

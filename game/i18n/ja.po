@@ -3338,6 +3338,9 @@ msgstr "魚は魚屋へ"
 msgid "Fish Gut Hostel"
 msgstr "魚わたホステル"
 
+msgid "Fish hold here!"
+msgstr "魚はここにいる！"
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "フィッシュミール"
@@ -5504,6 +5507,9 @@ msgstr "暮らし"
 msgid "Life 'n' Oasis Resort"
 msgstr "命とオアシスのリゾート"
 
+msgid "Lift!"
+msgstr "上げて！"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "軽い"
@@ -5925,6 +5931,9 @@ msgstr "ミス"
 msgid "Missed"
 msgstr "外れ"
 
+msgid "Missed it!"
+msgstr "外した！"
+
 msgid "Missed the net"
 msgstr "網を外した"
 
@@ -6097,9 +6106,16 @@ msgstr "な’ん’か’う’ら’ね’え’と’"
 msgid "Net"
 msgstr "網"
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr "タモ網"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "ネットスイープ"
+
+msgid "Netted!"
+msgstr "網に入った！"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
@@ -6365,6 +6381,9 @@ msgstr "保存しなかった。"
 
 msgid "Not sold here"
 msgstr "ここでは売っていない"
+
+msgid "Not there"
+msgstr "そこじゃない"
 
 msgid "Not tonight"
 msgstr "今夜はやめる"
@@ -7305,6 +7324,9 @@ msgstr "煙を読む"
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
 msgstr "煙を読む"
+
+msgid "Read the water"
+msgstr "水を読む"
 
 msgid "Ready"
 msgstr "完成"
@@ -8551,6 +8573,9 @@ msgstr "野宿（無料）"
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "スライドガイド"
+
+msgid "Slide the net"
+msgstr "網をすべらせて"
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -9871,6 +9896,10 @@ msgstr "タルカパのお守りがもった：シノイは切り抜けた！"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "時計は半timehunkで時を告げる。釣りをしたりアタリを待ったりすると進む：モナロウからは夜で、ハッシュの魚のような手ごわい魚が釣れて、高く売れる。時計をタップすると詳しく見られる。"
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr "疲れた魚が船のそばで跳ねる。長押しで網を水に入れ、落ちる所の下へすべらせ、落ちてきたら指を離して網を上げよう。"
+
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "町の市場：魚を売り、道具や野営道具、スティーン、エグアを買い、仕立屋に寄り、食事もできる。! はハッシュの魚を買う印。"
 
@@ -10483,6 +10512,9 @@ msgstr "う’—に’げ’た’"
 msgid "Ugh’—stron’un’"
 msgstr "う’—つ’え’ぇ’や’つ’"
 
+msgid "Under it!"
+msgstr "その下へ！"
+
 #. data/achievements.json: under_the_stars.name
 msgid "Under the Stars"
 msgstr "星空の下"
@@ -10795,6 +10827,9 @@ msgstr "どこで"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "今夜シノイはどこで寝る？"
+
+msgid "Where seams, foam and shade meet"
+msgstr "流れの境目と泡と日陰が交わる所"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

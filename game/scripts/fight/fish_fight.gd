@@ -32,6 +32,8 @@ var last_carry := 0.0
 var start := START
 ## Added to every section's difficulty (night fishing, issue #59).
 var difficulty_bonus := 0.0
+## Taken off the first section's difficulty (a good read of the water, #740).
+var first_ease := 0.0
 var carry_max := 0.25
 var carry_threshold := 0.5
 ## Seconds to win a section (0 = no limit), and what's left of the current one.
@@ -98,7 +100,7 @@ func difficulty() -> float:
 	var r := section_range()
 	var u := section_progress()
 	var weight := sin(PI * u) if curve() == "bell" else u
-	return clampf(lerpf(r.x, r.y, weight) + difficulty_bonus, 0.0, 1.0)
+	return clampf(lerpf(r.x, r.y, weight) + difficulty_bonus - (first_ease if section == 0 else 0.0), 0.0, 1.0)
 
 
 ## Builds the mode for the current section at its current difficulty.

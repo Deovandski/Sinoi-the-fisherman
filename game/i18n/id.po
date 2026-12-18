@@ -3338,6 +3338,9 @@ msgstr "Ikan pergi ke penjual ikan"
 msgid "Fish Gut Hostel"
 msgstr "Hostel Isi Perut Ikan"
 
+msgid "Fish hold here!"
+msgstr "Ikan di sini!"
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "Tepung Ikan"
@@ -5504,6 +5507,9 @@ msgstr "Kehidupan"
 msgid "Life 'n' Oasis Resort"
 msgstr "Resor Hidup dan Oasis"
 
+msgid "Lift!"
+msgstr "Angkat!"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "Ringan"
@@ -5925,6 +5931,9 @@ msgstr "Meleset"
 msgid "Missed"
 msgstr "Meleset"
 
+msgid "Missed it!"
+msgstr "Meleset!"
+
 msgid "Missed the net"
 msgstr "Jaring meleset"
 
@@ -6097,9 +6106,16 @@ msgstr "Ha’rus’ju’al’se’su’a’tu’"
 msgid "Net"
 msgstr "Jala"
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr "Serok"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "Sapuan Jaring"
+
+msgid "Netted!"
+msgstr "Masuk serok!"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
@@ -6365,6 +6381,9 @@ msgstr "Tidak disimpan."
 
 msgid "Not sold here"
 msgstr "Tidak dijual di sini"
+
+msgid "Not there"
+msgstr "Bukan di situ"
 
 msgid "Not tonight"
 msgstr "Tidak malam ini"
@@ -7305,6 +7324,9 @@ msgstr "Baca Asap"
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
 msgstr "Baca asapnya"
+
+msgid "Read the water"
+msgstr "Baca air"
 
 msgid "Ready"
 msgstr "Siap"
@@ -8551,6 +8573,9 @@ msgstr "Tidur di alam terbuka (gratis)"
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "Panduan Geser"
+
+msgid "Slide the net"
+msgstr "Geser seroknya"
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -9871,6 +9896,10 @@ msgstr "Jimat Tarukapa bertahan: Sinoi berhasil!"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Penunjuk waktu menunjukkan waktu dalam setengah timehunk. Ia berjalan saat kamu memancing dan menunggu umpan dimakan: mulai Monnalow sudah malam, dengan ikan yang lebih sulit, seperti ikan Hash, yang lebih mahal. Ketuk jamnya untuk lebih lanjut."
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr "Ikan yang lelah melompat di samping perahu. Tahan untuk menaruh serok di air dan geser ke bawah tempat ia akan mendarat, lalu lepas untuk mengangkat saat ia jatuh ke dalamnya."
+
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "Pasar kota: jual ikan, beli perlengkapan, kemah, Steen dan Egua, ke penjahit atau makan. Tanda ! berarti pasar ini membeli ikan Hash."
 
@@ -10483,6 +10512,9 @@ msgstr "Ugh’—le’pas’"
 msgid "Ugh’—stron’un’"
 msgstr "Ugh’—kuat’ni’"
 
+msgid "Under it!"
+msgstr "Di bawahnya!"
+
 #. data/achievements.json: under_the_stars.name
 msgid "Under the Stars"
 msgstr "Di bawah bintang"
@@ -10795,6 +10827,9 @@ msgstr "Di mana"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "Di mana Sinoi tidur malam ini?"
+
+msgid "Where seams, foam and shade meet"
+msgstr "Tempat arus, buih, dan bayangan bertemu"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
