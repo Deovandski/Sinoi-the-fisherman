@@ -1,0 +1,19 @@
+# Dependabot (Deovandski, 2026-12-18): once a week, one pull request that moves
+# the GitHub Actions in .github/workflows/ to their newer releases. Its pull
+# requests come from dependabot[bot] and aren't outside contributions
+# (CLAUDE.md, "Outside contributions"); Deovandski reviews and merges them.
+# Here the actions are pinned to commits (# vX.Y.Z after each): Dependabot moves
+# the commit and the comment together, and tools/pin_actions.py --check (CI)
+# still checks every pin.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "Actions"
