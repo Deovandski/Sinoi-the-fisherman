@@ -864,6 +864,13 @@ msgstr ""
 msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
 msgstr ""
 
+#. data/junk.json: junk_fihi_roe.lore (a line about it)
+#. data/junk.json: junk_sanbi_roe.lore (a line about it)
+#. data/junk.json: junk_ptaina_roe.lore (a line about it)
+#. data/junk.json: junk_magatum_roe.lore (a line about it)
+msgid "A treat to some, or bait for more of its own kind."
+msgstr ""
+
 #: scripts/boat_chart.gd
 #: scripts/play_map.gd
 #, c-format
@@ -1480,12 +1487,26 @@ msgstr ""
 msgid "Bail and pay for repairs at port"
 msgstr ""
 
+#: scripts/trip_screen.gd
+#: scripts/ui/bait_panel.gd
+msgid "Bait"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
+msgstr ""
+
 #: scripts/backpack/pocket.gd
 #, c-format
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] ""
 msgstr[1] ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
+msgstr ""
 
 #. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
 msgid "Baked Crocus with Tastyleaf"
@@ -1619,8 +1640,17 @@ msgstr ""
 msgid "Bite!"
 msgstr ""
 
+#: scripts/ui/bait_panel.gd
+msgid "Bites come sooner."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Bites left"
+msgstr ""
+
+#: scripts/ui/bait_panel.gd
+#, c-format
+msgid "Biting here now: %s."
 msgstr ""
 
 #: scripts/ui/map_fish_panel.gd
@@ -2359,6 +2389,7 @@ msgid "Climb the Cliff Walk"
 msgstr ""
 
 #: scripts/play_map.gd
+#: scripts/ui/bait_panel.gd
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/fish_popup.gd
 #: scripts/ui/settings_panel.gd
@@ -2711,6 +2742,14 @@ msgstr[1] ""
 
 #. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
 msgid "Cut the Bait"
+msgstr ""
+
+#. data/junk.json: junk_tobilula_bait.lore (a line about it)
+msgid "Cut up for bait. It draws the open sea's hunters."
+msgstr ""
+
+#. data/junk.json: junk_hotasol_bait.lore (a line about it)
+msgid "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else."
 msgstr ""
 
 #. data/junk.json: junk_sabala_bait.lore (a line about it)
@@ -3255,6 +3294,10 @@ msgstr ""
 msgid "Dock Sanbi"
 msgstr ""
 
+#. data/junk.json: junk_dock_sanbi_bait.name (junk or treasure from the World Lore)
+msgid "Dock Sanbi Bait"
+msgstr ""
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr ""
@@ -3347,6 +3390,11 @@ msgstr ""
 
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
+msgstr ""
+
+#: scripts/ui/bait_panel.gd
+#, c-format
+msgid "Draws %s. Bites come sooner."
 msgstr ""
 
 #: scripts/map/vraki_date.gd
@@ -3817,6 +3865,10 @@ msgstr ""
 msgid "Faster: less trouble."
 msgstr ""
 
+#. data/junk.json: junk_grubs.lore (a line about it)
+msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr ""
+
 #: scripts/backpack/gear.gd
 #: scripts/ui/restaurant_panel.gd
 #, c-format
@@ -3875,6 +3927,10 @@ msgstr ""
 
 #. data/fish.json: fihi.name
 msgid "Fihi"
+msgstr ""
+
+#. data/junk.json: junk_fihi_roe.name (junk or treasure from the World Lore)
+msgid "Fihi Fish Roe"
 msgstr ""
 
 #. data/restaurants.json: grilled_fihi.about (what the dish is)
@@ -4989,6 +5045,10 @@ msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] ""
 msgstr[1] ""
 
+#. data/junk.json: junk_grubs.name (junk or treasure from the World Lore)
+msgid "Grubs"
+msgstr ""
+
 #: scripts/barter_screen.gd
 msgid "*grunt*"
 msgstr ""
@@ -5740,6 +5800,10 @@ msgstr ""
 msgid "Hotasol"
 msgstr ""
 
+#. data/junk.json: junk_hotasol_bait.name (junk or treasure from the World Lore)
+msgid "Hotasol Bait"
+msgstr ""
+
 #. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
 msgid "Hotasol Glow"
 msgstr ""
@@ -6091,6 +6155,10 @@ msgstr ""
 
 #: scripts/fight/modes/spinning_snag.gd
 msgid "It's loosening"
+msgstr ""
+
+#. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
+msgid "It's the only thing it's really good for."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -6802,6 +6870,10 @@ msgstr ""
 
 #. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
 msgid "Magatum Belly"
+msgstr ""
+
+#. data/junk.json: junk_magatum_roe.name (junk or treasure from the World Lore)
+msgid "Magatum Roe"
 msgstr ""
 
 #: scripts/sounds_screen.gd
@@ -7682,6 +7754,14 @@ msgstr ""
 msgid "Nothing on the counter"
 msgstr ""
 
+#: scripts/trip_screen.gd
+msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgstr ""
+
+#: scripts/ui/bait_panel.gd
+msgid "Nothing on the hook."
+msgstr ""
+
 #: scripts/ui/shark_status.gd
 msgid "Nothing owed."
 msgstr ""
@@ -7926,6 +8006,33 @@ msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/ui/bait_panel.gd
+#, c-format
+msgid "On the hook: %s, for %d more bite."
+msgid_plural "On the hook: %s, for %d more bites."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "On the hook: %s."
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "On the hook: %s. It draws %s."
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "On the hook: its fish bite more, and the next %d bites come sooner."
+msgstr ""
+
+#: scripts/trip_screen.gd
+#, c-format
+msgid "On the hook: the next %d bites come sooner."
+msgstr ""
+
 #: scripts/trip_screen.gd
 msgid "On the hook: the next 3 bites come sooner."
 msgstr ""
@@ -8056,6 +8163,10 @@ msgstr ""
 
 #. data/crafting.json: crack_a_cocona.what (what it does)
 msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
+msgstr ""
+
+#. data/junk.json: junk_trutawa_roe.lore (a line about it)
+msgid "Orange pearls of roe; a Forway treat, or bait for more of its own kind."
 msgstr ""
 
 #. data/fish.json: ormorea.name
@@ -8607,6 +8718,10 @@ msgstr ""
 msgid "Ptaina"
 msgstr ""
 
+#. data/junk.json: junk_ptaina_roe.name (junk or treasure from the World Lore)
+msgid "Ptaina Fish Roe"
+msgstr ""
+
 #: scripts/bedtime.gd
 msgid "*ptoo*"
 msgstr ""
@@ -8654,6 +8769,10 @@ msgstr ""
 
 #: scripts/backpack/backpack_view.gd
 msgid "Put back"
+msgstr ""
+
+#: scripts/ui/bait_panel.gd
+msgid "Put it on the hook"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -9299,6 +9418,8 @@ msgstr ""
 msgid "%s waits at the %s embassy."
 msgstr ""
 
+#: scripts/trip_screen.gd
+#: scripts/ui/bait_panel.gd
 #: scripts/ui/scientist_panel.gd
 #, c-format
 msgid "%s ×%d"
@@ -9510,6 +9631,10 @@ msgstr ""
 
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
+msgstr ""
+
+#. data/junk.json: junk_sanbi_roe.name (junk or treasure from the World Lore)
+msgid "Sanbi Fish Roe"
 msgstr ""
 
 #. data/spots.json: boats.sanbi_boat.name
@@ -12221,6 +12346,10 @@ msgstr ""
 msgid "Tobilula"
 msgstr ""
 
+#. data/junk.json: junk_tobilula_bait.name (junk or treasure from the World Lore)
+msgid "Tobilula Bait"
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Today"
 msgstr ""
@@ -12606,6 +12735,10 @@ msgstr ""
 
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
+msgstr ""
+
+#. data/junk.json: junk_trutawa_roe.name (junk or treasure from the World Lore)
+msgid "Trutawa Roe"
 msgstr ""
 
 #: scripts/backpack/backpack_view.gd

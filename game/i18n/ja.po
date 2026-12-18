@@ -779,6 +779,13 @@ msgstr "砂漠のたくましい小魚。泥の中へ潜り戻る前にタップ
 msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
 msgstr "赤い布で包んだおもちゃ。ジコ・ハーフ・クルロからイタネマへ。"
 
+#. data/junk.json: junk_fihi_roe.lore (a line about it)
+#. data/junk.json: junk_sanbi_roe.lore (a line about it)
+#. data/junk.json: junk_ptaina_roe.lore (a line about it)
+#. data/junk.json: junk_magatum_roe.lore (a line about it)
+msgid "A treat to some, or bait for more of its own kind."
+msgstr "好む人もいる珍味。同じ種類をもっと寄せる餌にもなる。"
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "釣りの旅は %s かかる。所持金は %s。"
@@ -1287,10 +1294,20 @@ msgstr "バヒュム"
 msgid "Bail and pay for repairs at port"
 msgstr "水をかき出して港で修理代を払う"
 
+msgid "Bait"
+msgstr "餌"
+
+msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
+msgstr "針に餌をつけると早く食いつく。魚が食べるものから作った餌はその魚を寄せ、食いつける場所では3倍よく食いつく。"
+
 #, c-format
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "針にエサ：あと %d 回のアタリ。"
+
+#, c-format
+msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
+msgstr "%sで餌付け済み：その魚が多くの針にかかる。明日から%d日のうちに上げよう。"
 
 #. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
 msgid "Baked Crocus with Tastyleaf"
@@ -1408,8 +1425,15 @@ msgstr "ブラシを結ぶ"
 msgid "Bite!"
 msgstr "ヒット！"
 
+msgid "Bites come sooner."
+msgstr "早く食いつく。"
+
 msgid "Bites left"
 msgstr "残り"
+
+#, c-format
+msgid "Biting here now: %s."
+msgstr "いまここで食いつく：%s。"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "天気と季節のおかげで、今日ここでよく食いつく。"
@@ -2376,6 +2400,14 @@ msgstr[0] "針に切ったエサ：あと %d 回のアタリが早く来る。"
 msgid "Cut the Bait"
 msgstr "エサを切れ"
 
+#. data/junk.json: junk_tobilula_bait.lore (a line about it)
+msgid "Cut up for bait. It draws the open sea's hunters."
+msgstr "切って餌にする。外洋の狩人を寄せる。"
+
+#. data/junk.json: junk_hotasol_bait.lore (a line about it)
+msgid "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else."
+msgstr "切って餌にする。デルタクロスの桟橋で瓶売りされ、ほかでは売っていない。"
+
 #. data/junk.json: junk_sabala_bait.lore (a line about it)
 msgid "Cut, sold by the bucket at every dock."
 msgstr "切って、どの桟橋でもバケツ売りされる。"
@@ -2798,6 +2830,10 @@ msgstr "%d日"
 msgid "Dock Sanbi"
 msgstr "桟橋サンビ"
 
+#. data/junk.json: junk_dock_sanbi_bait.name (junk or treasure from the World Lore)
+msgid "Dock Sanbi Bait"
+msgstr "桟橋サンビの餌"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "ドッジ・ザ・ハード"
@@ -2878,6 +2914,10 @@ msgstr "引いて、離して投げる"
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "糸を引く"
+
+#, c-format
+msgid "Draws %s. Bites come sooner."
+msgstr "%sを寄せる。早く食いつく。"
 
 #, c-format
 msgid "%drd"
@@ -3276,6 +3316,10 @@ msgstr "もっと速く！"
 msgid "Faster: less trouble."
 msgstr "速い：トラブルが少ない。"
 
+#. data/junk.json: junk_grubs.lore (a line about it)
+msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr "川岸や森の地面から掘った太った幼虫を、湿った苔の瓶に入れたもの。"
+
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
 msgstr "釣りの途中で %d 回食べられる。1回ごとに体力 +%d%%。"
@@ -3323,6 +3367,10 @@ msgstr "戦いが楽に"
 #. data/fish.json: fihi.name
 msgid "Fihi"
 msgstr "フィヒ"
+
+#. data/junk.json: junk_fihi_roe.name (junk or treasure from the World Lore)
+msgid "Fihi Fish Roe"
+msgstr "フィヒの卵"
 
 #. data/restaurants.json: grilled_fihi.about (what the dish is)
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
@@ -4296,6 +4344,10 @@ msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] "1日 %d%% 増える。%d 日遅れている。"
 
+#. data/junk.json: junk_grubs.name (junk or treasure from the World Lore)
+msgid "Grubs"
+msgstr "幼虫"
+
 msgid "*grunt*"
 msgstr "*グルル*"
 
@@ -4957,6 +5009,10 @@ msgstr "あったかごはん"
 msgid "Hotasol"
 msgstr "ホタソル"
 
+#. data/junk.json: junk_hotasol_bait.name (junk or treasure from the World Lore)
+msgid "Hotasol Bait"
+msgstr "ホタソルの餌"
+
 #. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
 msgid "Hotasol Glow"
 msgstr "ホタソルの光"
@@ -5244,6 +5300,10 @@ msgstr "クエストに追加された。日誌で追跡しよう。"
 
 msgid "It's loosening"
 msgstr "ゆるんできた"
+
+#. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
+msgid "It's the only thing it's really good for."
+msgstr "本当に役に立つのはそれだけだ。"
 
 msgid "Itanema"
 msgstr "イタネマ"
@@ -5852,6 +5912,10 @@ msgstr "マガトゥム"
 #. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
 msgid "Magatum Belly"
 msgstr "マガトゥムの腹身"
+
+#. data/junk.json: junk_magatum_roe.name (junk or treasure from the World Lore)
+msgid "Magatum Roe"
+msgstr "マガトゥムの卵"
 
 msgid "Main menu"
 msgstr "メインメニュー"
@@ -6561,6 +6625,12 @@ msgstr "手に何もない"
 msgid "Nothing on the counter"
 msgstr "カウンターに何もない"
 
+msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgstr "いま針には何もない。タップしてリュックから餌を選ぼう。"
+
+msgid "Nothing on the hook."
+msgstr "針には何もない。"
+
 msgid "Nothing owed."
 msgstr "借りはない。"
 
@@ -6767,6 +6837,27 @@ msgid "On the counter: %d bundle. Tap to take them back."
 msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "カウンターに%d束。タップで戻す。"
 
+#, c-format
+msgid "On the hook: %s, for %d more bite."
+msgid_plural "On the hook: %s, for %d more bites."
+msgstr[0] "針に：%s、あと%d回の食いつき。"
+
+#, c-format
+msgid "On the hook: %s."
+msgstr "針に：%s。"
+
+#, c-format
+msgid "On the hook: %s. It draws %s."
+msgstr "針に：%s。%sを寄せる。"
+
+#, c-format
+msgid "On the hook: its fish bite more, and the next %d bites come sooner."
+msgstr "針に：その魚がよく食いつき、次の%d回は早く食いつく。"
+
+#, c-format
+msgid "On the hook: the next %d bites come sooner."
+msgstr "針に：次の%d回は早く食いつく。"
+
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "針につけた：次の3回のアタリが早く来る。"
 
@@ -6876,6 +6967,10 @@ msgstr "そっと開ければ、甘い果肉はおやつ。押しすぎ（ふつ
 #. data/crafting.json: crack_a_cocona.what (what it does)
 msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
 msgstr "ココナを割るのはルートボックスを開けるようなもの。中の水、取っておく価値のある殻、たまに真珠。"
+
+#. data/junk.json: junk_trutawa_roe.lore (a line about it)
+msgid "Orange pearls of roe; a Forway treat, or bait for more of its own kind."
+msgstr "オレンジの真珠のような卵。フォーウェイの珍味で、同じ種類をもっと寄せる餌にもなる。"
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -7346,6 +7441,10 @@ msgstr "誇らしげ"
 msgid "Ptaina"
 msgstr "プタイナ"
 
+#. data/junk.json: junk_ptaina_roe.name (junk or treasure from the World Lore)
+msgid "Ptaina Fish Roe"
+msgstr "プタイナの卵"
+
 msgid "*ptoo*"
 msgstr "*ペッ*"
 
@@ -7384,6 +7483,9 @@ msgstr "魚の勘に5ポイント振る。"
 
 msgid "Put back"
 msgstr "元に戻す"
+
+msgid "Put it on the hook"
+msgstr "針につける"
 
 msgid "Quality"
 msgstr "品質"
@@ -8117,6 +8219,10 @@ msgstr "サンビ・フィッシュ・キャッチ・フィッシュ"
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "サンビの魚を干して挽き、ドマーの粉を混ぜて揚げたもの：木の串に10個。"
+
+#. data/junk.json: junk_sanbi_roe.name (junk or treasure from the World Lore)
+msgid "Sanbi Fish Roe"
+msgstr "サンビの卵"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -10417,6 +10523,10 @@ msgstr "参加するには、当日そこで釣るだけ。登録も参加費も
 msgid "Tobilula"
 msgstr "トビルラ"
 
+#. data/junk.json: junk_tobilula_bait.name (junk or treasure from the World Lore)
+msgid "Tobilula Bait"
+msgstr "トビルラの餌"
+
 msgid "Today"
 msgstr "今日"
 
@@ -10733,6 +10843,10 @@ msgstr "真のサンビ王"
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "トルタワ"
+
+#. data/junk.json: junk_trutawa_roe.name (junk or treasure from the World Lore)
+msgid "Trutawa Roe"
+msgstr "トルタワの卵"
 
 msgid "Turn"
 msgstr "回す"

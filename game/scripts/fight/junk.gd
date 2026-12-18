@@ -156,13 +156,15 @@ static func factor(place: String, id: String) -> float:
 
 
 ## What `place`'s market sells to carry (issue #753, rules "shop": Sanbi
-## Salt at Sanbi): [{"item", "pearls"}].
+## Salt at Sanbi; bait, issue #938): [{"item", "pearls"}], by name.
 static func shop_at(place: String) -> Array:
 	var out := []
 	var shop: Dictionary = rules().get("shop", {})
 	for item in shop:
-		if (shop[item].get("places", []) as Array).has(place):
+		var places: Array = shop[item].get("places", [])
+		if places.has(place) or places.has("*"):   # "*": every market (Grubs, issue #938)
 			out.append({"item": str(item), "pearls": int(shop[item].get("pearls", 1))})
+	out.sort_custom(func(a, b): return TranslationServer.translate(str(entry(a.item).get("name", ""))) < TranslationServer.translate(str(entry(b.item).get("name", ""))))
 	return out
 
 

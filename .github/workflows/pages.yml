@@ -105,6 +105,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_access.gd
           ~/godot/godot --headless --path game -s res://tests/test_junk.gd
           ~/godot/godot --headless --path game -s res://tests/test_net_and_line.gd
+          ~/godot/godot --headless --path game -s res://tests/test_bait.gd
           ~/godot/godot --headless --path game -s res://tests/test_crafting.gd
           ~/godot/godot --headless --path game -s res://tests/test_gel_shop.gd
           ~/godot/godot --headless --path game -s res://tests/test_true_king.gd

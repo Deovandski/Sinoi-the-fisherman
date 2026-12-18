@@ -10,7 +10,8 @@ extends RefCounted
 ##   Lines.status(save, trip)         # "", "waiting", "ready" or "rotted"
 ##   Lines.clear(save, trip)          # run (or lost): gone
 ##
-## In the save, play.lines: {"place|spot": {"set": the day it was set}}.
+## In the save, play.lines: {"place|spot": {"set": the day it was set,
+## "bait": the bait it took, if any (issue #938)}}.
 ## The rules are trips.json "lines".
 
 const NONE := ""
@@ -45,8 +46,18 @@ static func can_set(save: Dictionary, trip: Dictionary) -> bool:
 	return boat and not state(save).has(key(trip))
 
 
-static func set_here(save: Dictionary, trip: Dictionary) -> void:
-	state(save)[key(trip)] = {"set": _day(save)}
+## Sets a line here, with `bait` on it (issue #938: a bait that picks the
+## fish, taken off the hook) or none.
+static func set_here(save: Dictionary, trip: Dictionary, bait := "") -> void:
+	var line := {"set": _day(save)}
+	if bait != "":
+		line["bait"] = bait
+	state(save)[key(trip)] = line
+
+
+## The bait on the line here (issue #938), "" for none.
+static func bait_of(save: Dictionary, trip: Dictionary) -> String:
+	return str((state(save).get(key(trip), {}) as Dictionary).get("bait", ""))
 
 
 ## Where the line at this spot stands today.

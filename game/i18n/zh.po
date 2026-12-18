@@ -779,6 +779,13 @@ msgstr "一种顽强的沙漠小鱼。趁它钻回泥里之前把它点上来。
 msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
 msgstr "用红布包着的玩具，济科·哈夫·克鲁罗送给伊塔内玛的。"
 
+#. data/junk.json: junk_fihi_roe.lore (a line about it)
+#. data/junk.json: junk_sanbi_roe.lore (a line about it)
+#. data/junk.json: junk_ptaina_roe.lore (a line about it)
+#. data/junk.json: junk_magatum_roe.lore (a line about it)
+msgid "A treat to some, or bait for more of its own kind."
+msgstr "有人视为美味，也可做饵引来更多同类。"
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "出一趟要 %s；你有 %s。"
@@ -1287,10 +1294,20 @@ msgstr "巴休姆"
 msgid "Bail and pay for repairs at port"
 msgstr "舀出水，到港口付修理费"
 
+msgid "Bait"
+msgstr "鱼饵"
+
+msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
+msgstr "钩上挂饵，鱼会更快咬钩；用鱼的食物做的饵能引来那种鱼：在它能咬钩的地方，咬钩次数是平时的三倍。"
+
 #, c-format
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "钩上有鱼饵：还剩 %d 次咬钩。"
+
+#, c-format
+msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
+msgstr "已挂%s：它引来的鱼会挂满更多鱼钩。从明天起%d天内收上来。"
 
 #. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
 msgid "Baked Crocus with Tastyleaf"
@@ -1408,8 +1425,15 @@ msgstr "绑牙刷"
 msgid "Bite!"
 msgstr "咬钩了！"
 
+msgid "Bites come sooner."
+msgstr "咬钩更快。"
+
 msgid "Bites left"
 msgstr "剩余份数"
+
+#, c-format
+msgid "Biting here now: %s."
+msgstr "这里正在咬钩：%s。"
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "今天这里因天气和季节咬钩更多。"
@@ -2376,6 +2400,14 @@ msgstr[0] "钩上有切好的鱼饵：还有 %d 次咬钩会来得更快。"
 msgid "Cut the Bait"
 msgstr "切鱼饵"
 
+#. data/junk.json: junk_tobilula_bait.lore (a line about it)
+msgid "Cut up for bait. It draws the open sea's hunters."
+msgstr "切碎做饵。能引来远洋的猎手。"
+
+#. data/junk.json: junk_hotasol_bait.lore (a line about it)
+msgid "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else."
+msgstr "切碎做饵。在德尔塔克罗斯码头按罐卖，别处没有。"
+
 #. data/junk.json: junk_sabala_bait.lore (a line about it)
 msgid "Cut, sold by the bucket at every dock."
 msgstr "切好，在每个码头按桶卖。"
@@ -2798,6 +2830,10 @@ msgstr "%d日"
 msgid "Dock Sanbi"
 msgstr "码头桑比"
 
+#. data/junk.json: junk_dock_sanbi_bait.name (junk or treasure from the World Lore)
+msgid "Dock Sanbi Bait"
+msgstr "码头桑比鱼饵"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "躲开兽群"
@@ -2878,6 +2914,10 @@ msgstr "拖动，然后松手抛出"
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "抽丝"
+
+#, c-format
+msgid "Draws %s. Bites come sooner."
+msgstr "引来%s。咬钩更快。"
 
 #, c-format
 msgid "%drd"
@@ -3276,6 +3316,10 @@ msgstr "再快点！"
 msgid "Faster: less trouble."
 msgstr "更快：麻烦更少。"
 
+#. data/junk.json: junk_grubs.lore (a line about it)
+msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr "从河岸和林地挖来的肥虫和幼虫，装在一罐湿苔藓里。"
+
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
 msgstr "钓鱼时能吃 %d 次，每次体力 +%d%%。"
@@ -3323,6 +3367,10 @@ msgstr "搏斗更轻松"
 #. data/fish.json: fihi.name
 msgid "Fihi"
 msgstr "菲希"
+
+#. data/junk.json: junk_fihi_roe.name (junk or treasure from the World Lore)
+msgid "Fihi Fish Roe"
+msgstr "菲希鱼子"
 
 #. data/restaurants.json: grilled_fihi.about (what the dish is)
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
@@ -4296,6 +4344,10 @@ msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] "每天涨 %d%%。已经逾期 %d 天。"
 
+#. data/junk.json: junk_grubs.name (junk or treasure from the World Lore)
+msgid "Grubs"
+msgstr "虫饵"
+
 msgid "*grunt*"
 msgstr "*咕噜*"
 
@@ -4957,6 +5009,10 @@ msgstr "热腾腾的饭"
 msgid "Hotasol"
 msgstr "霍塔索尔"
 
+#. data/junk.json: junk_hotasol_bait.name (junk or treasure from the World Lore)
+msgid "Hotasol Bait"
+msgstr "霍塔索尔鱼饵"
+
 #. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
 msgid "Hotasol Glow"
 msgstr "霍塔索尔荧光"
@@ -5244,6 +5300,10 @@ msgstr "已加入你的任务。可在日志里追踪。"
 
 msgid "It's loosening"
 msgstr "松了"
+
+#. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
+msgid "It's the only thing it's really good for."
+msgstr "这是它唯一真正的用处。"
 
 msgid "Itanema"
 msgstr "伊塔内玛"
@@ -5852,6 +5912,10 @@ msgstr "马加图姆"
 #. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
 msgid "Magatum Belly"
 msgstr "马加图姆鱼腩"
+
+#. data/junk.json: junk_magatum_roe.name (junk or treasure from the World Lore)
+msgid "Magatum Roe"
+msgstr "马加图姆鱼子"
 
 msgid "Main menu"
 msgstr "主菜单"
@@ -6561,6 +6625,12 @@ msgstr "手上没东西"
 msgid "Nothing on the counter"
 msgstr "柜台上什么都没有"
 
+msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgstr "钩上现在什么都没有。点一下从背包里选饵。"
+
+msgid "Nothing on the hook."
+msgstr "钩上什么都没有。"
+
 msgid "Nothing owed."
 msgstr "不欠钱。"
 
@@ -6767,6 +6837,27 @@ msgid "On the counter: %d bundle. Tap to take them back."
 msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "柜台上：%d捆。点一下取回。"
 
+#, c-format
+msgid "On the hook: %s, for %d more bite."
+msgid_plural "On the hook: %s, for %d more bites."
+msgstr[0] "钩上：%s，还能用%d次咬钩。"
+
+#, c-format
+msgid "On the hook: %s."
+msgstr "钩上：%s。"
+
+#, c-format
+msgid "On the hook: %s. It draws %s."
+msgstr "钩上：%s。它引来%s。"
+
+#, c-format
+msgid "On the hook: its fish bite more, and the next %d bites come sooner."
+msgstr "钩上：它引来的鱼更常咬钩，接下来%d次咬钩会更快。"
+
+#, c-format
+msgid "On the hook: the next %d bites come sooner."
+msgstr "钩上：接下来%d次咬钩会更快。"
+
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "挂上鱼钩：接下来 3 次咬钩会来得更快。"
 
@@ -6876,6 +6967,10 @@ msgstr "小心打开，甜甜的果肉就是零食。按太用力（普通）就
 #. data/crafting.json: crack_a_cocona.what (what it does)
 msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
 msgstr "打开科科纳就像开战利品箱：里面的水、值得留的壳，偶尔还有一颗珍珠。"
+
+#. data/junk.json: junk_trutawa_roe.lore (a line about it)
+msgid "Orange pearls of roe; a Forway treat, or bait for more of its own kind."
+msgstr "橙色珍珠般的鱼子；福威的美味，也可做饵引来更多同类。"
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -7346,6 +7441,10 @@ msgstr "得意"
 msgid "Ptaina"
 msgstr "普泰纳"
 
+#. data/junk.json: junk_ptaina_roe.name (junk or treasure from the World Lore)
+msgid "Ptaina Fish Roe"
+msgstr "普泰纳鱼子"
+
 msgid "*ptoo*"
 msgstr "*呸*"
 
@@ -7384,6 +7483,9 @@ msgstr "在鱼感上投入 5 点。"
 
 msgid "Put back"
 msgstr "放回"
+
+msgid "Put it on the hook"
+msgstr "挂到钩上"
 
 msgid "Quality"
 msgstr "品质"
@@ -8117,6 +8219,10 @@ msgstr "桑比菲什卡奇菲什"
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "桑比鱼晒干、磨碎，掺多玛面粉油炸：一根木签串十颗。"
+
+#. data/junk.json: junk_sanbi_roe.name (junk or treasure from the World Lore)
+msgid "Sanbi Fish Roe"
+msgstr "桑比鱼子"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -10417,6 +10523,10 @@ msgstr "想参加，当天去那里钓鱼就行。无需报名，无需费用。
 msgid "Tobilula"
 msgstr "托比卢拉"
 
+#. data/junk.json: junk_tobilula_bait.name (junk or treasure from the World Lore)
+msgid "Tobilula Bait"
+msgstr "托比卢拉鱼饵"
+
 msgid "Today"
 msgstr "今天"
 
@@ -10733,6 +10843,10 @@ msgstr "真·桑比王"
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "特鲁塔瓦"
+
+#. data/junk.json: junk_trutawa_roe.name (junk or treasure from the World Lore)
+msgid "Trutawa Roe"
+msgstr "特鲁塔瓦鱼子"
 
 msgid "Turn"
 msgstr "转向"

@@ -779,6 +779,13 @@ msgstr "강인한 사막의 작은 물고기. 진흙 속으로 다시 꿈틀대�
 msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
 msgstr "빨간 천으로 싼 장난감. 지코 하프 크루로가 이타네마에게 주는 선물이에요."
 
+#. data/junk.json: junk_fihi_roe.lore (a line about it)
+#. data/junk.json: junk_sanbi_roe.lore (a line about it)
+#. data/junk.json: junk_ptaina_roe.lore (a line about it)
+#. data/junk.json: junk_magatum_roe.lore (a line about it)
+msgid "A treat to some, or bait for more of its own kind."
+msgstr "누군가에겐 별미이고, 같은 종류를 더 끌어들이는 미끼도 된다."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "낚시 여행은 %s 들어요. 가진 돈은 %s."
@@ -1287,10 +1294,20 @@ msgstr "바흄"
 msgid "Bail and pay for repairs at port"
 msgstr "물을 퍼내고 항구에서 수리비를 낸다"
 
+msgid "Bait"
+msgstr "미끼"
+
+msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
+msgstr "바늘에 미끼를 달면 입질이 빨라지고, 물고기가 먹는 것으로 만든 미끼는 그 물고기를 끌어들인다: 물 수 있는 곳에서 세 배 더 자주 문다."
+
 #, c-format
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "바늘에 미끼: 입질 %d번 남음."
+
+#, c-format
+msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
+msgstr "%s 미끼를 달았다: 그 물고기가 더 많은 바늘에 걸린다. 내일부터 %d일 안에 걷어 올리자."
 
 #. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
 msgid "Baked Crocus with Tastyleaf"
@@ -1408,8 +1425,15 @@ msgstr "칫솔 묶기"
 msgid "Bite!"
 msgstr "입질!"
 
+msgid "Bites come sooner."
+msgstr "입질이 빨라진다."
+
 msgid "Bites left"
 msgstr "남은 개수"
+
+#, c-format
+msgid "Biting here now: %s."
+msgstr "지금 여기서 무는 것: %s."
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "날씨와 계절 덕에 오늘 여기서 더 잘 물어요."
@@ -2376,6 +2400,14 @@ msgstr[0] "바늘에 자른 미끼: 앞으로 %d번의 입질이 더 빨리 와�
 msgid "Cut the Bait"
 msgstr "미끼 자르기"
 
+#. data/junk.json: junk_tobilula_bait.lore (a line about it)
+msgid "Cut up for bait. It draws the open sea's hunters."
+msgstr "잘라서 미끼로 쓴다. 먼바다의 사냥꾼을 끌어들인다."
+
+#. data/junk.json: junk_hotasol_bait.lore (a line about it)
+msgid "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else."
+msgstr "잘라서 미끼로 쓴다. 델타크로스 부두에서 병째 팔고, 다른 곳엔 없다."
+
 #. data/junk.json: junk_sabala_bait.lore (a line about it)
 msgid "Cut, sold by the bucket at every dock."
 msgstr "잘라서 부두마다 양동이째 판다."
@@ -2798,6 +2830,10 @@ msgstr "%d일"
 msgid "Dock Sanbi"
 msgstr "부두 산비"
 
+#. data/junk.json: junk_dock_sanbi_bait.name (junk or treasure from the World Lore)
+msgid "Dock Sanbi Bait"
+msgstr "부두 산비 미끼"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "무리 피하기"
@@ -2878,6 +2914,10 @@ msgstr "끌었다가 놓아서 던지기"
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "실 뽑기"
+
+#, c-format
+msgid "Draws %s. Bites come sooner."
+msgstr "%s 끌어들임. 입질이 빨라진다."
 
 #, c-format
 msgid "%drd"
@@ -3276,6 +3316,10 @@ msgstr "더 빨리!"
 msgid "Faster: less trouble."
 msgstr "더 빨라요: 말썽이 적어요."
 
+#. data/junk.json: junk_grubs.lore (a line about it)
+msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr "강둑과 숲 바닥에서 파낸 통통한 굼벵이와 애벌레를 젖은 이끼 병에 담은 것."
+
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
 msgstr "낚시 중에 %d번 먹을 수 있다. 한 번에 기력 +%d%%."
@@ -3323,6 +3367,10 @@ msgstr "싸움이 쉬워짐"
 #. data/fish.json: fihi.name
 msgid "Fihi"
 msgstr "피히"
+
+#. data/junk.json: junk_fihi_roe.name (junk or treasure from the World Lore)
+msgid "Fihi Fish Roe"
+msgstr "피히 알"
 
 #. data/restaurants.json: grilled_fihi.about (what the dish is)
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
@@ -4296,6 +4344,10 @@ msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] "하루에 %d%%씩 늘어요. %d일 연체됐어요."
 
+#. data/junk.json: junk_grubs.name (junk or treasure from the World Lore)
+msgid "Grubs"
+msgstr "굼벵이"
+
 msgid "*grunt*"
 msgstr "*끄응*"
 
@@ -4957,6 +5009,10 @@ msgstr "따뜻한 식사"
 msgid "Hotasol"
 msgstr "호타솔"
 
+#. data/junk.json: junk_hotasol_bait.name (junk or treasure from the World Lore)
+msgid "Hotasol Bait"
+msgstr "호타솔 미끼"
+
 #. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
 msgid "Hotasol Glow"
 msgstr "호타솔 빛"
@@ -5244,6 +5300,10 @@ msgstr "이제 퀘스트에 있어요. 일지에서 추적하세요."
 
 msgid "It's loosening"
 msgstr "느슨해지고 있어요"
+
+#. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
+msgid "It's the only thing it's really good for."
+msgstr "그것 말고는 정말 쓸 데가 없다."
 
 msgid "Itanema"
 msgstr "이타네마"
@@ -5852,6 +5912,10 @@ msgstr "마가툼"
 #. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
 msgid "Magatum Belly"
 msgstr "마가툼 뱃살"
+
+#. data/junk.json: junk_magatum_roe.name (junk or treasure from the World Lore)
+msgid "Magatum Roe"
+msgstr "마가툼 알"
 
 msgid "Main menu"
 msgstr "메인 메뉴"
@@ -6561,6 +6625,12 @@ msgstr "손에 든 게 없음"
 msgid "Nothing on the counter"
 msgstr "카운터가 비어 있어요"
 
+msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgstr "지금 바늘엔 아무것도 없다. 탭해서 배낭에서 미끼를 고르자."
+
+msgid "Nothing on the hook."
+msgstr "바늘엔 아무것도 없다."
+
 msgid "Nothing owed."
 msgstr "빚 없음."
 
@@ -6767,6 +6837,27 @@ msgid "On the counter: %d bundle. Tap to take them back."
 msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "카운터에 %d묶음. 탭하면 되돌린다."
 
+#, c-format
+msgid "On the hook: %s, for %d more bite."
+msgid_plural "On the hook: %s, for %d more bites."
+msgstr[0] "바늘에: %s, %d번 더 입질."
+
+#, c-format
+msgid "On the hook: %s."
+msgstr "바늘에: %s."
+
+#, c-format
+msgid "On the hook: %s. It draws %s."
+msgstr "바늘에: %s. %s 끌어들인다."
+
+#, c-format
+msgid "On the hook: its fish bite more, and the next %d bites come sooner."
+msgstr "바늘에: 그 물고기가 더 자주 물고, 다음 %d번은 입질이 빨라진다."
+
+#, c-format
+msgid "On the hook: the next %d bites come sooner."
+msgstr "바늘에: 다음 %d번은 입질이 빨라진다."
+
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "바늘에 끼웠어요: 다음 3번의 입질이 더 빨리 와요."
 
@@ -6876,6 +6967,10 @@ msgstr "조심히 까면 달콤한 과육은 간식이 된다. 너무 세게 누
 #. data/crafting.json: crack_a_cocona.what (what it does)
 msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
 msgstr "코코나를 까는 건 랜덤 박스를 여는 것 같다: 속의 물, 간직할 만한 껍데기, 가끔은 진주."
+
+#. data/junk.json: junk_trutawa_roe.lore (a line about it)
+msgid "Orange pearls of roe; a Forway treat, or bait for more of its own kind."
+msgstr "주황색 진주 같은 알. 포웨이의 별미이자, 같은 종류를 더 끌어들이는 미끼."
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -7346,6 +7441,10 @@ msgstr "뿌듯함"
 msgid "Ptaina"
 msgstr "프타이나"
 
+#. data/junk.json: junk_ptaina_roe.name (junk or treasure from the World Lore)
+msgid "Ptaina Fish Roe"
+msgstr "프타이나 알"
+
 msgid "*ptoo*"
 msgstr "*퉤*"
 
@@ -7384,6 +7483,9 @@ msgstr "물고기 감각에 5포인트를 넣으세요."
 
 msgid "Put back"
 msgstr "제자리로"
+
+msgid "Put it on the hook"
+msgstr "바늘에 달기"
 
 msgid "Quality"
 msgstr "품질"
@@ -8117,6 +8219,10 @@ msgstr "산비 피시 캐치 피시"
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "산비 생선을 말려 갈고 도마르 가루와 섞어 튀긴 것: 나무 꼬치에 열 알."
+
+#. data/junk.json: junk_sanbi_roe.name (junk or treasure from the World Lore)
+msgid "Sanbi Fish Roe"
+msgstr "산비 알"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -10417,6 +10523,10 @@ msgstr "참가하려면 그날 거기서 낚시하면 된다. 등록도 참가�
 msgid "Tobilula"
 msgstr "토빌룰라"
 
+#. data/junk.json: junk_tobilula_bait.name (junk or treasure from the World Lore)
+msgid "Tobilula Bait"
+msgstr "토빌룰라 미끼"
+
 msgid "Today"
 msgstr "오늘"
 
@@ -10733,6 +10843,10 @@ msgstr "진정한 산비 왕"
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "트루타와"
+
+#. data/junk.json: junk_trutawa_roe.name (junk or treasure from the World Lore)
+msgid "Trutawa Roe"
+msgstr "트루타와 알"
 
 msgid "Turn"
 msgstr "돌리기"

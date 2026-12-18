@@ -258,7 +258,7 @@ func _test_clean_rolls() -> void:
 		_check(not Market.is_hash(str(f.id)), "%s: no Hash fish has parts" % f.id)
 		for slot in parts:
 			_check(str(slot) == "pouch" or Junk.is_part(str(slot)), "%s's %s is a part" % [f.id, slot])
-	_check(with_parts == 21, "the 21 fish the World Lore gives parts (%d)" % with_parts)
+	_check(with_parts == 22, "the 22 fish the World Lore gives parts (%d)" % with_parts)
 	for item in Junk.items().filter(func(e): return str(e.get("kind", "")) == "part"):
 		_check(FishCatalog.art(str(item.id), 16) != null and FishCatalog.art(str(item.id), 32) != null, "%s has its pictures" % item.id)
 		_check(float(item.get("weight", 0)) == 0.0, "%s never comes up on the line" % item.id)
@@ -273,7 +273,7 @@ func _test_clean_rolls() -> void:
 	_check(total == 22, "between them worth 1.1x the fish (%d)" % total)
 	_check(int(a[1].value) > int(a[2].value), "the scales are worth more than the oil")
 	var normal := Crafting.parts_for({"fish": "sanbi", "value": 12, "quality": 0, "size_cm": 50}, "Sanbi", 4)
-	_check(normal.size() == 2, "a Normal one: meal and one part")
+	_check(normal.filter(func(x): return not str(x.item).ends_with("_roe")).size() == 2, "a Normal one: meal and one part (and now and then its roe, #938)")
 	_check(Crafting.parts_for({"fish": "hash_magatum", "value": 50, "quality": 3}, "Sanbi", 4).is_empty(), "a Hash fish can't be cleaned")
 	_check(Crafting.parts_for({"fish": "junk_old_boot", "value": 1}, "Sanbi", 4).is_empty(), "junk can't be cleaned")
 	# A Prime Tainhamu's second slot is a pouch find.
@@ -440,7 +440,8 @@ func _test_road_recipes_753() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	save.pearls = 10
 	var bag := Bags.backpack(save.play)
-	_check(Junk.shop_at("Sanbi").size() == 1 and Junk.shop_at("Forway").is_empty(), "salt is sold at Sanbi only")
+	var sells := func(place: String, item: String) -> bool: return Junk.shop_at(place).any(func(x): return str(x.item) == item)
+	_check(sells.call("Sanbi", "junk_salt") and not sells.call("Forway", "junk_salt"), "salt is sold at Sanbi only")
 	_check(bool(Junk.buy(save, bag, "junk_salt", "Sanbi").ok) and int(save.pearls) == 8 and Crafting.held(bag, "junk_salt") == 1, "a bag of salt for 2")
 	_check(str(Junk.buy(save, bag, "junk_salt", "Forway").reason) == "shop", "not at Forway")
 	save.pearls = 1

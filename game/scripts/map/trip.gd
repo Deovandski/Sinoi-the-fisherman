@@ -141,8 +141,9 @@ static func changes_here(changes: Dictionary, kind: String, night: bool, place :
 ## each one's chance is multiplied by 1 + rarity x (1 - bite). `allowed`, when
 ## valid, keeps only the fish it returns true for (unless that leaves none).
 ## `water` is the ocean zone he sailed to (issue #432): its Hash band, The Deep
-## and its leaning fish change who bites.
-static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "") -> Dictionary:
+## and its leaning fish change who bites. `bait` is the bait on the hook
+## (issue #938): its fish bite Bait.factor() times as often.
+static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "", bait := "") -> Dictionary:
 	# Nothing of the hour lives there: the other hour's bite instead (#796).
 	if pool(kind, night, place, water).is_empty():
 		night = not night
@@ -164,6 +165,7 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 		var w := bite * (Weather.bite(weather, f) if weather != "" else 1.0) * Seasons.bite(season, f)
 		w *= 1.0 + rarity * maxf(1.0 - bite, 0.0)
 		w *= Waters.zone_bite(water, f)   # the zone's Deep and leaning fish (issue #432)
+		w *= Bait.factor(bait, f)   # the bait on the hook draws its fish (issue #938)
 		if f.has("hash_of"):
 			w *= hash_spread(place, kind, water)   # rarer the farther from Hifuna (issue #254)
 		weights.append(w)

@@ -779,6 +779,13 @@ msgstr "Một con cá sa mạc nhỏ mà dai sức. Chạm để kéo nó lên t
 msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
 msgstr "Một món đồ chơi gói vải đỏ, Zico Half-Cruro tặng Itanema."
 
+#. data/junk.json: junk_fihi_roe.lore (a line about it)
+#. data/junk.json: junk_sanbi_roe.lore (a line about it)
+#. data/junk.json: junk_ptaina_roe.lore (a line about it)
+#. data/junk.json: junk_magatum_roe.lore (a line about it)
+msgid "A treat to some, or bait for more of its own kind."
+msgstr "Món ngon với một số người, hoặc mồi để dụ thêm đồng loại của nó."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "Một chuyến câu tốn %s; bạn có %s."
@@ -1287,10 +1294,20 @@ msgstr "Bahyum"
 msgid "Bail and pay for repairs at port"
 msgstr "Tát nước và trả tiền sửa ở cảng"
 
+msgid "Bait"
+msgstr "Mồi"
+
+msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
+msgstr "Mồi trên lưỡi câu làm cá cắn sớm hơn, và mồi làm từ thức ăn của một loài cá sẽ dụ loài cá đó: nó cắn thường gấp ba ở nơi nó có thể cắn."
+
 #, c-format
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "Mồi trên lưỡi câu: còn %d lần cắn câu."
+
+#, c-format
+msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
+msgstr "Đã móc mồi %s: cá của nó vào nhiều lưỡi câu hơn. Kéo lên từ ngày mai, trong %d ngày."
 
 #. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
 msgid "Baked Crocus with Tastyleaf"
@@ -1408,8 +1425,15 @@ msgstr "Buộc bàn chải"
 msgid "Bite!"
 msgstr "Cá cắn câu!"
 
+msgid "Bites come sooner."
+msgstr "Cá cắn sớm hơn."
+
 msgid "Bites left"
 msgstr "Miếng còn lại"
+
+#, c-format
+msgid "Biting here now: %s."
+msgstr "Đang cắn ở đây: %s."
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "Hôm nay cắn câu nhiều hơn ở đây, nhờ thời tiết và mùa."
@@ -2376,6 +2400,14 @@ msgstr[0] "Mồi cắt trên lưỡi câu: thêm %d lần cắn câu đến sớ
 msgid "Cut the Bait"
 msgstr "Cắt mồi"
 
+#. data/junk.json: junk_tobilula_bait.lore (a line about it)
+msgid "Cut up for bait. It draws the open sea's hunters."
+msgstr "Cắt làm mồi. Nó dụ các loài săn mồi ngoài khơi."
+
+#. data/junk.json: junk_hotasol_bait.lore (a line about it)
+msgid "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else."
+msgstr "Cắt làm mồi. Bán theo hũ ở bến Deltacross, và không ở đâu khác."
+
 #. data/junk.json: junk_sabala_bait.lore (a line about it)
 msgid "Cut, sold by the bucket at every dock."
 msgstr "Cắt khúc, bán theo xô ở mọi bến."
@@ -2798,6 +2830,10 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "Sanbi bến tàu"
 
+#. data/junk.json: junk_dock_sanbi_bait.name (junk or treasure from the World Lore)
+msgid "Dock Sanbi Bait"
+msgstr "Mồi Sanbi bến tàu"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "Né đàn thú"
@@ -2878,6 +2914,10 @@ msgstr "Kéo rồi thả để quăng"
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "Kéo sợi"
+
+#, c-format
+msgid "Draws %s. Bites come sooner."
+msgstr "Dụ %s. Cá cắn sớm hơn."
 
 #, c-format
 msgid "%drd"
@@ -3276,6 +3316,10 @@ msgstr "Nhanh nữa!"
 msgid "Faster: less trouble."
 msgstr "Nhanh hơn: ít rắc rối hơn."
 
+#. data/junk.json: junk_grubs.lore (a line about it)
+msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr "Sâu và ấu trùng béo đào từ bờ sông và nền rừng, giữ trong hũ rêu ướt."
+
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
 msgstr "Cho anh ấy ăn %d lần trong chuyến câu, mỗi lần +%d%% năng lượng."
@@ -3323,6 +3367,10 @@ msgstr "Kéo cá dễ hơn"
 #. data/fish.json: fihi.name
 msgid "Fihi"
 msgstr "Fihi"
+
+#. data/junk.json: junk_fihi_roe.name (junk or treasure from the World Lore)
+msgid "Fihi Fish Roe"
+msgstr "Trứng Fihi"
 
 #. data/restaurants.json: grilled_fihi.about (what the dish is)
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
@@ -4296,6 +4344,10 @@ msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] "Tăng %d%% mỗi ngày. Đã trễ %d ngày."
 
+#. data/junk.json: junk_grubs.name (junk or treasure from the World Lore)
+msgid "Grubs"
+msgstr "Sâu"
+
 msgid "*grunt*"
 msgstr "*ừ hự*"
 
@@ -4957,6 +5009,10 @@ msgstr "Bữa ăn nóng hổi"
 msgid "Hotasol"
 msgstr "Hotasol"
 
+#. data/junk.json: junk_hotasol_bait.name (junk or treasure from the World Lore)
+msgid "Hotasol Bait"
+msgstr "Mồi Hotasol"
+
 #. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
 msgid "Hotasol Glow"
 msgstr "Ánh sáng Hotasol"
@@ -5244,6 +5300,10 @@ msgstr "Giờ nó nằm trong nhiệm vụ của bạn. Theo dõi trong Nhật k
 
 msgid "It's loosening"
 msgstr "Nó đang lỏng ra"
+
+#. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
+msgid "It's the only thing it's really good for."
+msgstr "Đó là thứ duy nhất nó thật sự có ích."
 
 msgid "Itanema"
 msgstr "Itanema"
@@ -5852,6 +5912,10 @@ msgstr "Magatum"
 #. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
 msgid "Magatum Belly"
 msgstr "Bụng Magatum"
+
+#. data/junk.json: junk_magatum_roe.name (junk or treasure from the World Lore)
+msgid "Magatum Roe"
+msgstr "Trứng Magatum"
 
 msgid "Main menu"
 msgstr "Menu chính"
@@ -6561,6 +6625,12 @@ msgstr "Tay không cầm gì"
 msgid "Nothing on the counter"
 msgstr "Trên quầy chưa có gì"
 
+msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgstr "Chưa có gì trên lưỡi câu. Chạm để chọn mồi trong ba lô."
+
+msgid "Nothing on the hook."
+msgstr "Chưa có gì trên lưỡi câu."
+
 msgid "Nothing owed."
 msgstr "Không nợ gì."
 
@@ -6767,6 +6837,27 @@ msgid "On the counter: %d bundle. Tap to take them back."
 msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "Trên quầy: %d bó. Chạm để lấy lại."
 
+#, c-format
+msgid "On the hook: %s, for %d more bite."
+msgid_plural "On the hook: %s, for %d more bites."
+msgstr[0] "Trên lưỡi câu: %s, còn %d lần cắn."
+
+#, c-format
+msgid "On the hook: %s."
+msgstr "Trên lưỡi câu: %s."
+
+#, c-format
+msgid "On the hook: %s. It draws %s."
+msgstr "Trên lưỡi câu: %s. Nó dụ %s."
+
+#, c-format
+msgid "On the hook: its fish bite more, and the next %d bites come sooner."
+msgstr "Trên lưỡi câu: cá của nó cắn nhiều hơn, và %d lần cắn tới đến sớm hơn."
+
+#, c-format
+msgid "On the hook: the next %d bites come sooner."
+msgstr "Trên lưỡi câu: %d lần cắn tới đến sớm hơn."
+
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "Trên lưỡi câu: 3 lần cắn câu tới đến sớm hơn."
 
@@ -6876,6 +6967,10 @@ msgstr "Mở cẩn thận thì phần thịt ngọt là đồ ăn vặt. Ấn m�
 #. data/crafting.json: crack_a_cocona.what (what it does)
 msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
 msgstr "Bổ một quả Cocona như mở hộp quà ngẫu nhiên: nước của nó, một cái vỏ đáng giữ, hoặc thỉnh thoảng một viên ngọc trai."
+
+#. data/junk.json: junk_trutawa_roe.lore (a line about it)
+msgid "Orange pearls of roe; a Forway treat, or bait for more of its own kind."
+msgstr "Những hạt trứng cam như ngọc; món ngon ở Forway, hoặc mồi để dụ thêm đồng loại của nó."
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -7346,6 +7441,10 @@ msgstr "Tự hào"
 msgid "Ptaina"
 msgstr "Ptaina"
 
+#. data/junk.json: junk_ptaina_roe.name (junk or treasure from the World Lore)
+msgid "Ptaina Fish Roe"
+msgstr "Trứng Ptaina"
+
 msgid "*ptoo*"
 msgstr "*phì*"
 
@@ -7384,6 +7483,9 @@ msgstr "Dồn 5 điểm vào Giác quan câu cá."
 
 msgid "Put back"
 msgstr "Đặt lại"
+
+msgid "Put it on the hook"
+msgstr "Móc lên lưỡi câu"
 
 msgid "Quality"
 msgstr "Chất lượng"
@@ -8117,6 +8219,10 @@ msgstr "Sanbi Fish Catch Fish"
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "Cá Sanbi phơi khô, xay, trộn bột Domar rồi chiên: mười viên trên một que gỗ."
+
+#. data/junk.json: junk_sanbi_roe.name (junk or treasure from the World Lore)
+msgid "Sanbi Fish Roe"
+msgstr "Trứng Sanbi"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -10417,6 +10523,10 @@ msgstr "Muốn tham gia, hãy câu ở đó vào ngày ấy. Không đăng ký, 
 msgid "Tobilula"
 msgstr "Tobilula"
 
+#. data/junk.json: junk_tobilula_bait.name (junk or treasure from the World Lore)
+msgid "Tobilula Bait"
+msgstr "Mồi Tobilula"
+
 msgid "Today"
 msgstr "Hôm nay"
 
@@ -10733,6 +10843,10 @@ msgstr "True Sanbi King"
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "Trutawa"
+
+#. data/junk.json: junk_trutawa_roe.name (junk or treasure from the World Lore)
+msgid "Trutawa Roe"
+msgstr "Trứng Trutawa"
 
 msgid "Turn"
 msgstr "Xoay"

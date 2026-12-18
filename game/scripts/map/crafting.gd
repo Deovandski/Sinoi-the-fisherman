@@ -276,8 +276,16 @@ static func parts_of(fish: String) -> Array:
 	return FishCatalog.entry(fish).get("parts", [])
 
 
+## A fish's roe (fish.json "roe", issue #938), "" for none: cleaning gives it
+## now and then, on top of the parts.
+static func roe_of(fish: String) -> String:
+	if Junk.is_junk(fish) or Gear.is_gear(fish) or Market.is_hash(fish):
+		return ""
+	return str(FishCatalog.entry(fish).get("roe", ""))
+
+
 static func can_clean_piece(piece: Dictionary) -> bool:
-	return not parts_of(str(piece.item)).is_empty()
+	return not parts_of(str(piece.item)).is_empty() or roe_of(str(piece.item)) != ""
 
 
 ## The fish in the backpack he can clean, the least worth first.
@@ -298,7 +306,8 @@ static func can_clean(save: Dictionary, bag: Backpack) -> bool:
 static func parts_for(data: Dictionary, place: String, day: int) -> Array:
 	var fish := str(data.get("fish", ""))
 	var slots := parts_of(fish)
-	if slots.is_empty():
+	var roe := roe_of(fish)
+	if slots.is_empty() and roe == "":
 		return []
 	var rules_c := clean_rules()
 	var rng := RandomNumberGenerator.new()
@@ -312,7 +321,7 @@ static func parts_for(data: Dictionary, place: String, day: int) -> Array:
 	var meal_value := mini(rng.randi_range(int(mp[0]), int(mp[1])), budget)
 	var out := [{"item": meal, "value": meal_value}]
 	var cut := []   # the parts that share the budget (indexes into out)
-	for i in n:
+	for i in (n if not slots.is_empty() else 0):
 		var slot := str(slots[i % slots.size()])
 		if slot == "pouch":
 			var find := _pouch_find(rng)
@@ -321,6 +330,10 @@ static func parts_for(data: Dictionary, place: String, day: int) -> Array:
 		else:
 			out.append({"item": slot, "value": 0})
 			cut.append(out.size() - 1)
+	# Now and then its roe too (issue #938), worth its own roll.
+	if roe != "" and rng.randf() < float(rules_c.get("roe", 0.3)):
+		var rp: Array = Junk.entry(roe).get("pearls", [1, 1])
+		out.append({"item": roe, "value": rng.randi_range(int(rp[0]), int(rp[1]))})
 	# The rest of the budget, split by the parts' usual worth (a belly is worth
 	# more than the oil); every part at least 1.
 	var left := maxi(budget - meal_value, 0)
@@ -403,18 +416,57 @@ static func effects(save: Dictionary) -> Dictionary:
 	return play.crafted
 
 
-## Cut bait on the hook: how many bites still come sooner.
+## Bait on the hook: how many bites still come sooner.
 static func bait_left(save: Dictionary) -> int:
 	return int(effects(save).get("bait", 0))
 
 
-## A cast with cut bait on: the wait's share (1.0 without), and one bait used.
+## Which bait is on the hook (issue #938): "" for none. The Cut Bait's own
+## bites from before #938 count as the Cut Bait.
+static func bait_item(save: Dictionary) -> String:
+	if bait_left(save) <= 0:
+		return ""
+	return str(effects(save).get("bait_item", "junk_cut_bait"))
+
+
+## The bait this cast went out with (issue #938): what draws the bite that
+## follows. Set by use_bait(), "" when none was on.
+static func cast_bait(save: Dictionary) -> String:
+	return str(effects(save).get("cast_bait", ""))
+
+
+## A cast with bait on: the wait's share (1.0 without), and one bite of it
+## used. Remembers which bait the cast took (cast_bait()).
 static func use_bait(save: Dictionary) -> float:
 	var left := bait_left(save)
 	if left <= 0:
+		effects(save)["cast_bait"] = ""
 		return 1.0
+	effects(save)["cast_bait"] = bait_item(save)
 	effects(save)["bait"] = left - 1
 	return clampf(float(rules().get("bait", {}).get("wait", 0.5)), 0.05, 1.0)
+
+
+## Puts one `item` from the backpack on the hook (issue #938): it lasts
+## Bait.bites() bites, and what was on the hook before is spent. It's also his
+## pick, so it goes on by itself when the last one's done. False when he has none.
+static func hook_bait(save: Dictionary, bag: Backpack, item: String) -> bool:
+	if not bag.fish().any(func(p): return str(p.item) == item):
+		return false
+	_take_one(bag, item)
+	effects(save)["bait"] = Bait.bites()
+	effects(save)["bait_item"] = item
+	effects(save)["bait_pick"] = item
+	return true
+
+
+## Takes the bait off the hook (issue #938: a line set from a boat takes it):
+## the bait that was on, "" for none.
+static func take_bait(save: Dictionary) -> String:
+	var item := bait_item(save)
+	effects(save)["bait"] = 0
+	effects(save)["bait_item"] = ""
+	return item
 
 
 ## Rakuja gel on the reel: snow doesn't make fights harder.
@@ -528,9 +580,14 @@ static func use_carried(save: Dictionary, bag: Backpack, weather: String, night 
 		var id := str(p.item)
 		match str(Junk.entry(id).get("use", "")):
 			"bait":
-				if bait_left(save) <= 0 and not used.has(id):
+				# The plain bait (the Cut Bait) goes on by itself, and a bait
+				# that picks the fish only when it's his pick (issue #938).
+				var mine := str(effects(save).get("bait_pick", ""))
+				if bait_left(save) <= 0 and used.filter(func(u): return Bait.is_bait(str(u))).is_empty() \
+						and (not Bait.picks_fish(id) or id == mine) and _bait_first(bag, id, mine):
 					_take_one(bag, id)
 					effects(save)["bait"] = int(rules().get("bait", {}).get("bites", 3))
+					effects(save)["bait_item"] = id
 					used.append(id)
 			"gel":
 				if weather == "snow" and not has_gel(save) and not used.has(id):
@@ -573,6 +630,13 @@ static func use_carried(save: Dictionary, bag: Backpack, weather: String, night 
 	if not used.is_empty():
 		save.play.backpack = bag.to_dict()
 	return used
+
+
+## Of the baits that may go on by themselves, his pick comes first (issue #938).
+static func _bait_first(bag: Backpack, id: String, mine: String) -> bool:
+	if id == mine or mine == "":
+		return true
+	return not bag.fish().any(func(p): return str(p.item) == mine)
 
 
 static func _take_one(bag: Backpack, item: String) -> void:

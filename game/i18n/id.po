@@ -779,6 +779,13 @@ msgstr "Ikan gurun kecil yang tangguh. Ketuk untuk menariknya sebelum ia menggel
 msgid "A toy wrapped in red cloth, from Zico Half-Cruro for Itanema."
 msgstr "Mainan terbungkus kain merah, dari Zico Half-Cruro untuk Itanema."
 
+#. data/junk.json: junk_fihi_roe.lore (a line about it)
+#. data/junk.json: junk_sanbi_roe.lore (a line about it)
+#. data/junk.json: junk_ptaina_roe.lore (a line about it)
+#. data/junk.json: junk_magatum_roe.lore (a line about it)
+msgid "A treat to some, or bait for more of its own kind."
+msgstr "Hidangan bagi sebagian orang, atau umpan untuk lebih banyak jenisnya sendiri."
+
 #, c-format
 msgid "A trip costs %s; you have %s."
 msgstr "Satu perjalanan memancing %s; kamu punya %s."
@@ -1287,10 +1294,20 @@ msgstr "Bahyum"
 msgid "Bail and pay for repairs at port"
 msgstr "Timba air dan bayar perbaikan di pelabuhan"
 
+msgid "Bait"
+msgstr "Umpan"
+
+msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
+msgstr "Umpan di kail membuat ikan menggigit lebih cepat, dan umpan dari makanan seekor ikan menarik ikan itu: ia menggigit tiga kali lebih sering di tempat ia bisa menggigit."
+
 #, c-format
 msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "Umpan di kail: sisa %d gigitan."
+
+#, c-format
+msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
+msgstr "Diberi umpan %s: ikannya mengisi lebih banyak kail. Tarik mulai besok, selama %d hari."
 
 #. data/restaurants.json: baked_crocus.name (a dish from the World Lore, served at Tastyleaf)
 msgid "Baked Crocus with Tastyleaf"
@@ -1408,8 +1425,15 @@ msgstr "Ikat Sikat"
 msgid "Bite!"
 msgstr "Umpan dimakan!"
 
+msgid "Bites come sooner."
+msgstr "Gigitan datang lebih cepat."
+
 msgid "Bites left"
 msgstr "Gigitan tersisa"
+
+#, c-format
+msgid "Biting here now: %s."
+msgstr "Sedang menggigit di sini: %s."
 
 msgid "Biting more here today, from the weather and the season."
 msgstr "Lebih sering menyambar di sini hari ini, karena cuaca dan musim."
@@ -2376,6 +2400,14 @@ msgstr[0] "Umpan potong di kail: %d gigitan lagi datang lebih cepat."
 msgid "Cut the Bait"
 msgstr "Potong Umpan"
 
+#. data/junk.json: junk_tobilula_bait.lore (a line about it)
+msgid "Cut up for bait. It draws the open sea's hunters."
+msgstr "Dipotong untuk umpan. Ia menarik pemburu laut lepas."
+
+#. data/junk.json: junk_hotasol_bait.lore (a line about it)
+msgid "Cut up for bait. Sold by the jar at Deltacross's docks, and nowhere else."
+msgstr "Dipotong untuk umpan. Dijual per toples di dermaga Deltacross, dan tidak di tempat lain."
+
 #. data/junk.json: junk_sabala_bait.lore (a line about it)
 msgid "Cut, sold by the bucket at every dock."
 msgstr "Dipotong, dijual per ember di setiap dermaga."
@@ -2798,6 +2830,10 @@ msgstr "%d"
 msgid "Dock Sanbi"
 msgstr "Sanbi Dermaga"
 
+#. data/junk.json: junk_dock_sanbi_bait.name (junk or treasure from the World Lore)
+msgid "Dock Sanbi Bait"
+msgstr "Umpan Sanbi Dermaga"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "Hindari kawanan"
@@ -2878,6 +2914,10 @@ msgstr "Geser, lalu lepas untuk melempar"
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "Tarik Benang"
+
+#, c-format
+msgid "Draws %s. Bites come sooner."
+msgstr "Menarik %s. Gigitan datang lebih cepat."
 
 #, c-format
 msgid "%drd"
@@ -3276,6 +3316,10 @@ msgstr "Lebih cepat!"
 msgid "Faster: less trouble."
 msgstr "Lebih cepat: lebih sedikit masalah."
 
+#. data/junk.json: junk_grubs.lore (a line about it)
+msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr "Belatung dan larva gemuk yang digali dari tepi sungai dan tanah hutan, disimpan dalam toples berisi lumut basah."
+
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
 msgstr "Mengenyangkannya %d kali saat memancing, +%d%% energi setiap kali."
@@ -3323,6 +3367,10 @@ msgstr "Pertarungan lebih mudah"
 #. data/fish.json: fihi.name
 msgid "Fihi"
 msgstr "Fihi"
+
+#. data/junk.json: junk_fihi_roe.name (junk or treasure from the World Lore)
+msgid "Fihi Fish Roe"
+msgstr "Telur Fihi"
 
 #. data/restaurants.json: grilled_fihi.about (what the dish is)
 msgid "Fihi grilled, soaked in Rakuja juice for two hours, then boiled into a stew."
@@ -4296,6 +4344,10 @@ msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
 msgstr[0] "Bertambah %d%% sehari. Sudah telat %d hari."
 
+#. data/junk.json: junk_grubs.name (junk or treasure from the World Lore)
+msgid "Grubs"
+msgstr "Belatung"
+
 msgid "*grunt*"
 msgstr "*dengus*"
 
@@ -4957,6 +5009,10 @@ msgstr "Makanan Hangat"
 msgid "Hotasol"
 msgstr "Hotasol"
 
+#. data/junk.json: junk_hotasol_bait.name (junk or treasure from the World Lore)
+msgid "Hotasol Bait"
+msgstr "Umpan Hotasol"
+
 #. data/junk.json: junk_hotasol_glow.name (junk or treasure from the World Lore)
 msgid "Hotasol Glow"
 msgstr "Cahaya Hotasol"
@@ -5244,6 +5300,10 @@ msgstr "Sekarang ada di misimu. Lacak di Jurnal."
 
 msgid "It's loosening"
 msgstr "Mulai longgar"
+
+#. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
+msgid "It's the only thing it's really good for."
+msgstr "Hanya itu gunanya yang sebenarnya."
 
 msgid "Itanema"
 msgstr "Itanema"
@@ -5852,6 +5912,10 @@ msgstr "Magatum"
 #. data/junk.json: junk_magatum_belly.name (junk or treasure from the World Lore)
 msgid "Magatum Belly"
 msgstr "Perut Magatum"
+
+#. data/junk.json: junk_magatum_roe.name (junk or treasure from the World Lore)
+msgid "Magatum Roe"
+msgstr "Telur Magatum"
 
 msgid "Main menu"
 msgstr "Menu utama"
@@ -6561,6 +6625,12 @@ msgstr "Tangan kosong"
 msgid "Nothing on the counter"
 msgstr "Tidak ada apa-apa di meja"
 
+msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgstr "Tidak ada apa-apa di kail sekarang. Ketuk untuk memilih umpan dari tas."
+
+msgid "Nothing on the hook."
+msgstr "Tidak ada apa-apa di kail."
+
 msgid "Nothing owed."
 msgstr "Tidak ada utang."
 
@@ -6767,6 +6837,27 @@ msgid "On the counter: %d bundle. Tap to take them back."
 msgid_plural "On the counter: %d bundles. Tap to take them back."
 msgstr[0] "Di meja: %d ikat. Ketuk untuk mengambil kembali."
 
+#, c-format
+msgid "On the hook: %s, for %d more bite."
+msgid_plural "On the hook: %s, for %d more bites."
+msgstr[0] "Di kail: %s, untuk %d gigitan lagi."
+
+#, c-format
+msgid "On the hook: %s."
+msgstr "Di kail: %s."
+
+#, c-format
+msgid "On the hook: %s. It draws %s."
+msgstr "Di kail: %s. Ia menarik %s."
+
+#, c-format
+msgid "On the hook: its fish bite more, and the next %d bites come sooner."
+msgstr "Di kail: ikannya lebih sering menggigit, dan %d gigitan berikutnya datang lebih cepat."
+
+#, c-format
+msgid "On the hook: the next %d bites come sooner."
+msgstr "Di kail: %d gigitan berikutnya datang lebih cepat."
+
 msgid "On the hook: the next 3 bites come sooner."
 msgstr "Di kail: 3 gigitan berikutnya datang lebih cepat."
 
@@ -6876,6 +6967,10 @@ msgstr "Dibuka hati-hati, dagingnya yang manis jadi camilan. Ditekan terlalu ker
 #. data/crafting.json: crack_a_cocona.what (what it does)
 msgid "Opening a Cocona is like opening a loot box: its water, a shell worth keeping, or now and then a pearl."
 msgstr "Membuka Cocona seperti membuka kotak loot: airnya, batok yang layak disimpan, atau sesekali sebutir mutiara."
+
+#. data/junk.json: junk_trutawa_roe.lore (a line about it)
+msgid "Orange pearls of roe; a Forway treat, or bait for more of its own kind."
+msgstr "Mutiara telur ikan berwarna oranye; hidangan Forway, atau umpan untuk lebih banyak jenisnya sendiri."
 
 #. data/fish.json: ormorea.name
 msgid "Ormorea"
@@ -7346,6 +7441,10 @@ msgstr "Bangga"
 msgid "Ptaina"
 msgstr "Ptaina"
 
+#. data/junk.json: junk_ptaina_roe.name (junk or treasure from the World Lore)
+msgid "Ptaina Fish Roe"
+msgstr "Telur Ptaina"
+
 msgid "*ptoo*"
 msgstr "*cuih*"
 
@@ -7384,6 +7483,9 @@ msgstr "Taruh 5 poin di Insting ikan."
 
 msgid "Put back"
 msgstr "Kembalikan"
+
+msgid "Put it on the hook"
+msgstr "Pasang di kail"
 
 msgid "Quality"
 msgstr "Kualitas"
@@ -8117,6 +8219,10 @@ msgstr "Sanbi Fish Catch Fish"
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "Ikan Sanbi dikeringkan, digiling, dicampur tepung Domar lalu digoreng: sepuluh bola di tusuk kayu."
+
+#. data/junk.json: junk_sanbi_roe.name (junk or treasure from the World Lore)
+msgid "Sanbi Fish Roe"
+msgstr "Telur Sanbi"
 
 #. data/spots.json: boats.sanbi_boat.name
 msgid "Sanbi fishing boat"
@@ -10417,6 +10523,10 @@ msgstr "Untuk ikut, memancinglah di sana pada hari itu. Tanpa pendaftaran, tanpa
 msgid "Tobilula"
 msgstr "Tobilula"
 
+#. data/junk.json: junk_tobilula_bait.name (junk or treasure from the World Lore)
+msgid "Tobilula Bait"
+msgstr "Umpan Tobilula"
+
 msgid "Today"
 msgstr "Hari ini"
 
@@ -10733,6 +10843,10 @@ msgstr "True Sanbi King"
 #. data/fish.json: trutawa.name
 msgid "Trutawa"
 msgstr "Trutawa"
+
+#. data/junk.json: junk_trutawa_roe.name (junk or treasure from the World Lore)
+msgid "Trutawa Roe"
+msgstr "Telur Trutawa"
 
 msgid "Turn"
 msgstr "Putar"
