@@ -14,6 +14,10 @@ msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about 
 msgstr "凿进悬崖的10,764级台阶，每级20厘米。免费，但大约要%d分钟和%s格体力。"
 
 #, c-format
+msgid "%.1f cm · %s"
+msgstr "%.1f cm · %s"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f 珀尔"
 
@@ -367,6 +371,9 @@ msgstr "夜晚的传说鱼或哈什鱼"
 
 msgid "A legend or a Hash fish by day"
 msgstr "白天的传说鱼或哈什鱼"
+
+msgid "A legend!"
+msgstr "传说！"
 
 #, c-format
 msgid "A legendary %s"
@@ -1133,6 +1140,9 @@ msgstr "返回地图"
 msgid "Back to the tavern"
 msgstr "回酒馆"
 
+msgid "Backdrop"
+msgstr "背景"
+
 msgid "Background & Day/Night Cycle"
 msgstr "背景与昼夜循环"
 
@@ -1673,6 +1683,7 @@ msgid "Calendar"
 msgstr "日历"
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr "平静"
 
@@ -1853,6 +1864,9 @@ msgstr "钓到每一种鱼。"
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "钓到它，或提升鱼感，就能了解更多。"
 
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr "先钓一条吧：然后西诺伊就能和它合影。"
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr "接住豆子！"
@@ -1872,6 +1886,9 @@ msgstr "钓到了%s！"
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
 msgstr "钓到了 %s：%s，%.1f 厘米。+%d 经验。"
+
+msgid "Caught at night"
+msgstr "夜里钓到"
 
 #, c-format
 msgid "Caught in %.1f s"
@@ -2149,6 +2166,9 @@ msgstr "*咳* …灰’"
 
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "无法打开那个文件。试试复制存档文本，然后用“粘贴存档”。"
+
+msgid "Couldn't save the picture there."
+msgstr "无法把照片存在那里。"
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Coul’fis’fro’ere’…"
@@ -3383,6 +3403,10 @@ msgstr "弗拉特斯蒂尔"
 msgid "Flatland"
 msgstr "弗拉特兰"
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr "秀肌肉"
+
 msgid "Flick!"
 msgstr "甩！"
 
@@ -4002,6 +4026,9 @@ msgstr "得到了一个%s。"
 msgid "Got it"
 msgstr "抓到了"
 
+msgid "Got it! Save it, or share it."
+msgstr "拍到了！保存或分享吧。"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "逮’住’了’！"
@@ -4220,6 +4247,10 @@ msgstr "手工制作"
 #. data/itanema.json: moods.happy
 msgid "Happy"
 msgstr "开心"
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
+msgstr "开心舞"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4636,6 +4667,9 @@ msgstr "高对比度"
 msgid "His %s has %d of %d left."
 msgstr "他的%s还剩 %d / %d。"
 
+msgid "His biggest yet"
+msgstr "目前最大的一条"
+
 msgid "His Egua carries him for free."
 msgstr "他的埃瓜免费驮着他走。"
 
@@ -4645,6 +4679,9 @@ msgstr "他的埃瓜让路费减半。"
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
 msgstr "西诺伊的埃瓜，没披东西。"
+
+msgid "His first one ever!"
+msgstr "第一条！"
 
 #, c-format
 msgid "His record: %d points."
@@ -5086,6 +5123,9 @@ msgstr "加入"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
 msgstr "参加比赛"
+
+msgid "< Journal"
+msgstr "< 日志"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -5911,6 +5951,10 @@ msgstr "音乐（循环）"
 msgid "Music by screen"
 msgstr "各画面的音乐"
 
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr "我在 Sinoi the Fisherman 里钓到的%s"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "同名之鱼"
@@ -6222,6 +6266,9 @@ msgstr "还没见过：向他借过钱才能给他写信。"
 
 msgid "Not now"
 msgstr "现在不了"
+
+msgid "Not saved."
+msgstr "未保存。"
 
 msgid "Not sold here"
 msgstr "这里不卖"
@@ -6831,6 +6878,17 @@ msgstr "已选：%s"
 msgid "Pickled Winga Eggs"
 msgstr "腌Winga蛋"
 
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr "照片已下载为 %s。"
+
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr "照片已保存在游戏文件夹：%s"
+
+msgid "Picture saved."
+msgstr "照片已保存。"
+
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "钉住一个任务来追踪：追踪的任务会显示在世界地图上和钓鱼时。这里没有必做的，也没有会过期的。"
 
@@ -6937,6 +6995,9 @@ msgstr "掌上液晶"
 msgid "Pock’ts’heavy’ today’"
 msgstr "今’天’兜’里’沉’"
 
+msgid "Pose"
+msgstr "姿势"
+
 msgid "Pray"
 msgstr "祈祷"
 
@@ -6999,6 +7060,10 @@ msgstr "极品手艺"
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "奖品：%d 珀尔。"
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
+msgstr "得意"
 
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
@@ -7828,12 +7893,19 @@ msgstr "存档已导出。"
 msgid "Save loaded."
 msgstr "存档已读取。"
 
+msgid "Save picture"
+msgstr "保存照片"
+
 msgid "Save reset."
 msgstr "存档已重置。"
 
 #. data/achievements.json: savings.name
 msgid "Savings"
 msgstr "存款"
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
+msgstr "说桑比！"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
@@ -8108,6 +8180,9 @@ msgstr "闪亮的鳞片"
 msgid "Shiny Shelf"
 msgstr "闪亮的收藏"
 
+msgid "Shiny!"
+msgstr "闪亮！"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "赶走索雷诺"
@@ -8260,6 +8335,10 @@ msgstr "西诺伊到达了%s。"
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "西诺伊现在背着%s。"
+
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
+msgstr "西诺伊在钓到它的地方，和他最大的%s合影。可以保存照片或分享。"
 
 msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
 msgstr "西诺伊五天没睡硬撑着，直到当场倒下。这一次，他的灵魂飘走了，没有醒来。"
@@ -9035,6 +9114,13 @@ msgstr "晒干腌过的泰尼亚穆鱼子：「桑比黄金」，在桑比最值
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr "泰尼亚穆鱼子，晒干腌过：「桑比黄金」。"
 
+msgid "Take a pic"
+msgstr "拍张照"
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr "和日志里的一条鱼一起给西诺伊拍张照。"
+
 msgid "Take away"
 msgstr "外带"
 
@@ -9053,6 +9139,9 @@ msgstr "全部取出：%s"
 msgid "Take over %s's debt: you owe %s"
 msgstr "接手欠%s的债：你欠 %s"
 
+msgid "Take the picture"
+msgstr "拍照"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "去掌舵！"
@@ -9062,6 +9151,9 @@ msgstr "先把新空间里的东西拿出来"
 
 msgid "Take things out of the saddlebags first"
 msgstr "先把鞍袋里的东西拿出来"
+
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
+msgstr "按取景框里的样子拍照。之后可以保存，或用设备自带的分享菜单分享。游戏不会发送任何东西。"
 
 #, c-format
 msgid "Takes: %s"

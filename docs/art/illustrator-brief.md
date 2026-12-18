@@ -279,3 +279,10 @@ Upscale with **nearest neighbor** only.
 ## The title (issue #553)
 
 The home screen's title, "Sinoi the Fisherman", isn't a placeholder: it's set in the series' own type, like the series' logo ("Sinoi" and "Fisherman" in Jazzier, a small "THE" in Brioso Pro), by `tools/title_art.py`, and sits above "from the series" and the series' logo. It isn't part of the art to replace; a new title would be Deo's call.
+
+## The Journal's photos (issue #727)
+
+Take a pic draws its pictures from the game's own art, so nothing new is needed for it: the fishing spots' backgrounds (in each season), Sinoi's sprite sheet (his `catch`, `idle`, `strain` and `shake` poses, held on their last frame) and the fish's 32 px pictures. When your versions arrive, the photos use them too. Two things to keep in mind:
+
+- In the `catch` pose a small fish is held up over his head at the sheet's `hold` point, as on a trip. A fish over 60 cm stands on its tail beside him, so a fish picture that reads well turned upright helps.
+- The scene is shown twice as big, cropped to a square around Sinoi, with the stats over the bottom quarter: his feet stand about two thirds of the way down.

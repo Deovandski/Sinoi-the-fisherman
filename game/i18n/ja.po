@@ -14,6 +14,10 @@ msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about 
 msgstr "崖に刻まれた10,764段の階段、一段20センチ。無料だが、約%d分と体力%s本かかる。"
 
 #, c-format
+msgid "%.1f cm · %s"
+msgstr "%.1f cm · %s"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f パール"
 
@@ -367,6 +371,9 @@ msgstr "夜の伝説の魚かハッシュの魚"
 
 msgid "A legend or a Hash fish by day"
 msgstr "昼の伝説の魚かハッシュの魚"
+
+msgid "A legend!"
+msgstr "伝説だ！"
 
 #, c-format
 msgid "A legendary %s"
@@ -1133,6 +1140,9 @@ msgstr "マップに戻る"
 msgid "Back to the tavern"
 msgstr "酒場に戻る"
 
+msgid "Backdrop"
+msgstr "背景"
+
 msgid "Background & Day/Night Cycle"
 msgstr "背景と昼夜サイクル"
 
@@ -1673,6 +1683,7 @@ msgid "Calendar"
 msgstr "カレンダー"
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr "落ち着き"
 
@@ -1853,6 +1864,9 @@ msgstr "すべての種類の魚を釣る。"
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "釣り上げるか、魚の勘を磨けばもっと分かる。"
 
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr "まず一匹釣ろう。そうすればシノイが一緒にポーズできる。"
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr "豆を受け止めろ！"
@@ -1872,6 +1886,9 @@ msgstr "%s を釣った！"
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
 msgstr "%s を釣った：%s、%.1f cm。+%d XP。"
+
+msgid "Caught at night"
+msgstr "夜に釣った"
 
 #, c-format
 msgid "Caught in %.1f s"
@@ -2149,6 +2166,9 @@ msgstr "*ゴホッ* …ほ’こ’り’"
 
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "そのファイルを開けませんでした。セーブのテキストをコピーして「セーブを貼り付け」を使ってください。"
+
+msgid "Couldn't save the picture there."
+msgstr "そこには写真を保存できなかった。"
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Coul’fis’fro’ere’…"
@@ -3383,6 +3403,10 @@ msgstr "フラットスチール"
 msgid "Flatland"
 msgstr "フラットランド"
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr "力こぶ"
+
 msgid "Flick!"
 msgstr "はじけ！"
 
@@ -4002,6 +4026,9 @@ msgstr "%sを手に入れた。"
 msgid "Got it"
 msgstr "取った"
 
+msgid "Got it! Save it, or share it."
+msgstr "撮れた！保存するか、シェアしよう。"
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "か’かっ’た’ぁ’！！"
@@ -4220,6 +4247,10 @@ msgstr "手作り"
 #. data/itanema.json: moods.happy
 msgid "Happy"
 msgstr "ご機嫌"
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
+msgstr "喜びのダンス"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4636,6 +4667,9 @@ msgstr "ハイコントラスト"
 msgid "His %s has %d of %d left."
 msgstr "%s：残り %d / %d。"
 
+msgid "His biggest yet"
+msgstr "今までで一番大きい"
+
 msgid "His Egua carries him for free."
 msgstr "彼のエグアがただで運んでくれる。"
 
@@ -4645,6 +4679,9 @@ msgstr "彼のエグアが運賃を半分にする。"
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
 msgstr "シノイのエグア、裸馬のまま。"
+
+msgid "His first one ever!"
+msgstr "はじめての一匹！"
 
 #, c-format
 msgid "His record: %d points."
@@ -5086,6 +5123,9 @@ msgstr "参加する"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
 msgstr "競技に参加する"
+
+msgid "< Journal"
+msgstr "< 日誌"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -5911,6 +5951,10 @@ msgstr "音楽（ループ）"
 msgid "Music by screen"
 msgstr "画面ごとの音楽"
 
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman で釣った %s"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "名の由来"
@@ -6222,6 +6266,9 @@ msgstr "まだ会っていない：借りれば手紙を出せるようになる
 
 msgid "Not now"
 msgstr "今はいい"
+
+msgid "Not saved."
+msgstr "保存しなかった。"
 
 msgid "Not sold here"
 msgstr "ここでは売っていない"
@@ -6831,6 +6878,17 @@ msgstr "選択：%s"
 msgid "Pickled Winga Eggs"
 msgstr "ウィンガの卵の酢漬け"
 
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr "写真を %s としてダウンロードした。"
+
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr "写真をゲームのフォルダに保存した：%s"
+
+msgid "Picture saved."
+msgstr "写真を保存した。"
+
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "クエストをピン留めして追跡：追跡中のものはワールドマップと釣りの画面に表示される。必須のものはなく、期限もない。"
 
@@ -6937,6 +6995,9 @@ msgstr "ポケット液晶"
 msgid "Pock’ts’heavy’ today’"
 msgstr "き’ょ’う’は’ふ’と’こ’ろ’が’お’も’い’"
 
+msgid "Pose"
+msgstr "ポーズ"
+
 msgid "Pray"
 msgstr "祈る"
 
@@ -6999,6 +7060,10 @@ msgstr "極上の仕事"
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "賞品：%d パール。"
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
+msgstr "誇らしげ"
 
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
@@ -7828,12 +7893,19 @@ msgstr "セーブを書き出しました。"
 msgid "Save loaded."
 msgstr "セーブを読み込みました。"
 
+msgid "Save picture"
+msgstr "写真を保存"
+
 msgid "Save reset."
 msgstr "セーブをリセットしました。"
 
 #. data/achievements.json: savings.name
 msgid "Savings"
 msgstr "貯金"
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
+msgstr "はい、サンビ！"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
@@ -8108,6 +8180,9 @@ msgstr "光る鱗"
 msgid "Shiny Shelf"
 msgstr "光るコレクション"
 
+msgid "Shiny!"
+msgstr "キラキラ！"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "ソレノを追い払え"
@@ -8260,6 +8335,10 @@ msgstr "シノイは%sに着いた。"
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "シノイは今 %s を背負っている。"
+
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
+msgstr "シノイが釣った場所で、一番大きな%sとポーズを取る。写真は保存もシェアもできる。"
 
 msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
 msgstr "シノイは5日間眠らずに頑張り続け、その場で倒れた。今回、魂は目覚めることなく漂い去った。"
@@ -9035,6 +9114,13 @@ msgstr "干して塩漬けにしたタイニャムの卵：「サンビの黄金
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr "タイニャムの卵を干して塩漬けに：「サンビの黄金」。"
 
+msgid "Take a pic"
+msgstr "写真を撮ろう"
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr "日誌の魚と一緒にシノイの写真を撮る。"
+
 msgid "Take away"
 msgstr "持ち帰り"
 
@@ -9053,6 +9139,9 @@ msgstr "全部引き出す：%s"
 msgid "Take over %s's debt: you owe %s"
 msgstr "%sの借金を引き受ける：借りは%s"
 
+msgid "Take the picture"
+msgstr "撮影する"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "舵を取れ！"
@@ -9062,6 +9151,9 @@ msgstr "先に新しい場所から物を出そう"
 
 msgid "Take things out of the saddlebags first"
 msgstr "先に鞍袋から物を出して"
+
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
+msgstr "ファインダーに見えているとおりに写真を撮る。そのあと保存したり、端末のシェアメニューでシェアしたりできる。ゲームは何も送らない。"
 
 #, c-format
 msgid "Takes: %s"

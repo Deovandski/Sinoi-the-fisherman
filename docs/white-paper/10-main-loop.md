@@ -893,6 +893,21 @@ Deovandski (2026-12-02): to unlock some things, give **treasures** (found while 
   ![The fishing screen on a phone with five tracked quests, their names showing above the Time Keeper.](img/2026-12-16-quest-names.png)
 - **Dev Mode › World › Journal** (Deovandski: "here all possible quests will be active. Show an id per quest as well"): the button is the world map's Journal icon, and its Quests page shows every quest there can be (a step toward every achievement, the stranger's contract out, kept and broken) on a copy of a fresh game, each with its id (`#12 trophy_wall`). The player's save is never touched (`Quests.every_quest()`).
 
+## Take a pic (built, [#727](https://github.com/Deovandski/Sinoi-the-fisherman/issues/727))
+
+Deovandski (on #727): "have a "take a pic" or camera icon on the journal. That will have sinoi standing and either holding the fish, or by it (depending on the size) and getting a picture taken", and "the stats will appear. Also the game and story logo will appear stamped on the top". He then picked a square picture, his biggest of that fish, a few poses, a backdrop picker and an achievement.
+- **The camera** is on each caught fish's card in the Journal (Fish page), beside its stars. It opens the photo screen (`PhotoScreen`, `scenes/photo.tscn`); back goes to the Journal at that fish.
+- **The picture** (`PhotoCard`) is square, 180 game pixels, saved 1080 x 1080 and crisp (nearest scaling). The scene is the fishing scene itself (`FishingScene`, drawn twice as big): the spot's own backdrop in the season of the catch, Sinoi's own sprite and the fish's own picture (the shiny or crowned one when the biggest was). Caught at night, the night's green tint. Up to 60 cm he holds it up (the catch pose); bigger, it stands on its tail beside him, to scale. The game's title and the series' logo are stamped at the top; along the bottom, the fish, its size and quality, the spot and the in-game date, and its record (first one, biggest yet, shiny, a legend, caught at night).
+- **Poses and backdrops:** two reels pick Proud, Calm, Flexing or Happy dance (his own animations, held on their last frame), and the backdrop: where the biggest was caught first, then the other spots he has fished at. L2/R2 turn the pose.
+- **The shutter** flashes white (a soft fade with Reduce flashing and motion) with the "snap" sound (captioned with Sound cues on screen). Then **Save** (a download on the web, the system's save dialog elsewhere) and **Share** (the browser's share sheet with the picture where it can take a file, else a download; the Android app's own share sheet comes with [#215](https://github.com/Deovandski/Sinoi-the-fisherman/issues/215)). The game sends nothing; PRIVACY.md says so.
+- **Say Sanbi!** (Collection, 5 points) for the first picture.
+- The Journal keeps where and when the biggest of each fish was caught (`journal.<id>.biggest`, save version 84). A Journal from before has none until a bigger one is caught; then the picture uses the fish's own region's spot and no date.
+- The numbers (the 60 cm hold, Sinoi's 170 cm, the zoom, where his feet stand) are in `data/photo.json`. Sinoi's height is a guess: the lore gives none.
+
+  ![Four pictures: a Sabala held up on Sanbi's docks; a 180 cm Magatum standing beside him on Forway's docks; a shiny Ptaina at his feet on a boat; a Karkoi at his feet on Freeish's riverbank.](img/2026-12-18-take-a-pic.png)
+
+  ![The photo screen after the shutter: the viewfinder with a night catch, the Pose and Backdrop reels, and Save and Share.](img/2026-12-18-take-a-pic-screen.png)
+
 ## Places with nothing to do yet
 
 Gandew, Hifuna and Bahyum have no water to fish (Sundeath fishes the Midridge Ponds since [#708](https://github.com/Deovandski/Sinoi-the-fisherman/issues/708), and Endlessboil is a fishing spot) (Bahyum: Deovandski, 2026-12-02; Sinoi fishes from Tolerideme instead). They stay on the map, but Sinoi never goes to any of them, or to Fuhrair, Old Fuhrair or Endlessboil: too dangerous, too cold or too hot ([#200](https://github.com/Deovandski/Sinoi-the-fisherman/issues/200), [chapter 09](09-world-map.md)). Something to do there comes later (errands, above).

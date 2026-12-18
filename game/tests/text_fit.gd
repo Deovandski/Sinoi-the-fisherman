@@ -107,6 +107,7 @@ func _made_up_save(sm: Node, code: String) -> void:
 	for ach in Quests.achievements_open(save).slice(0, 4):
 		Quests.add_achievement(save, str(ach.id))
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
+	PhotoScreen.fish = "magatum"   # Take a pic (#727): the made-up save's biggest Magatum
 
 
 func _screen(code: String, name: String) -> void:
@@ -196,6 +197,12 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			over.queue_free()
 			StoryPreview.active = false
 			StoryPreview.mode = ""
+		"photo":
+			# After the shutter (#727): Save, Share and its line.
+			screen.get("_after").visible = true
+			screen.get("_note").text = tr("Picture saved in the game's folder: %s") % "/home/someone/.local/share/godot/app_userdata/Sinoi the Fisherman/sinoi-magatum-20261218-101500.png"
+			await _frames()
+			_check(code, "photo › taken", screen)
 		"journal":
 			# The Merchants page: its map and hint chips (issue #462).
 			if screen.has_method("_fill_merchants"):

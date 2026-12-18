@@ -220,6 +220,17 @@ func caught(icon: Texture2D, big := false) -> void:
 	say("big" if big else "catch", true)
 
 
+## A held pose for the Journal's photo (#727): `tag` played once and held on
+## its last frame, `held` in his hands where the pose has a hold point (the
+## catch); nothing said.
+func pose(tag: String, held: Texture2D = null) -> void:
+	_held_fish = held
+	_queue.clear()
+	_say = ""
+	_quiet = 1.0e9
+	_play(tag, true)
+
+
 ## The catch dialog closed: Sinoi casts again.
 func release() -> void:
 	_held_fish = null

@@ -14,6 +14,10 @@ msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about 
 msgstr "10.764 bậc đá đục vào vách, mỗi bậc 20 cm. Miễn phí, nhưng mất khoảng %d phút và %s thanh năng lượng."
 
 #, c-format
+msgid "%.1f cm · %s"
+msgstr "%.1f cm · %s"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f bi Pearl"
 
@@ -367,6 +371,9 @@ msgstr "Cá huyền thoại hoặc cá Hash ban đêm"
 
 msgid "A legend or a Hash fish by day"
 msgstr "Cá huyền thoại hoặc cá Hash ban ngày"
+
+msgid "A legend!"
+msgstr "Một huyền thoại!"
 
 #, c-format
 msgid "A legendary %s"
@@ -1133,6 +1140,9 @@ msgstr "Về bản đồ"
 msgid "Back to the tavern"
 msgstr "Về quán rượu"
 
+msgid "Backdrop"
+msgstr "Phông nền"
+
 msgid "Background & Day/Night Cycle"
 msgstr "Phông nền & ngày/đêm"
 
@@ -1673,6 +1683,7 @@ msgid "Calendar"
 msgstr "Lịch"
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr "Bình tĩnh"
 
@@ -1853,6 +1864,9 @@ msgstr "Câu mọi loại cá."
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "Câu được nó, hoặc nâng giác quan câu cá, để biết thêm."
 
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr "Hãy câu một con trước: rồi Sinoi mới tạo dáng cùng nó được."
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr "Hứng hạt đi!"
@@ -1872,6 +1886,9 @@ msgstr "Câu được %s!"
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
 msgstr "Câu được %s: %s, %.1f cm. +%d XP."
+
+msgid "Caught at night"
+msgstr "Câu được ban đêm"
 
 #, c-format
 msgid "Caught in %.1f s"
@@ -2149,6 +2166,9 @@ msgstr "*ho* …bụi’"
 
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "Không mở được tệp đó. Thử chép văn bản bản lưu rồi dùng Dán bản lưu."
+
+msgid "Couldn't save the picture there."
+msgstr "Không lưu được ảnh ở đó."
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Coul’fis’fro’ere’…"
@@ -3383,6 +3403,10 @@ msgstr "Flat Steel"
 msgid "Flatland"
 msgstr "Flatland"
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr "Khoe cơ bắp"
+
 msgid "Flick!"
 msgstr "Hất!"
 
@@ -4002,6 +4026,9 @@ msgstr "Nhận được một %s."
 msgid "Got it"
 msgstr "Được rồi"
 
+msgid "Got it! Save it, or share it."
+msgstr "Xong! Lưu lại hoặc chia sẻ nhé."
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "BẮT’ĐƯỢ’RỒI’!"
@@ -4220,6 +4247,10 @@ msgstr "Đồ thủ công"
 #. data/itanema.json: moods.happy
 msgid "Happy"
 msgstr "Vui"
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
+msgstr "Điệu nhảy vui mừng"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4636,6 +4667,9 @@ msgstr "Tương phản cao"
 msgid "His %s has %d of %d left."
 msgstr "%s của anh ấy còn %d trên %d."
 
+msgid "His biggest yet"
+msgstr "Con lớn nhất từ trước tới nay"
+
 msgid "His Egua carries him for free."
 msgstr "Egua của ông chở ông miễn phí."
 
@@ -4645,6 +4679,9 @@ msgstr "Egua của ông giảm nửa giá đi đường."
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
 msgstr "Egua của anh ấy, không yên."
+
+msgid "His first one ever!"
+msgstr "Con đầu tiên!"
 
 #, c-format
 msgid "His record: %d points."
@@ -5086,6 +5123,9 @@ msgstr "Tham gia"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
 msgstr "Tham gia trò chơi"
+
+msgid "< Journal"
+msgstr "< Nhật ký"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -5911,6 +5951,10 @@ msgstr "Nhạc (lặp)"
 msgid "Music by screen"
 msgstr "Nhạc theo màn hình"
 
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr "Con %s của tôi trong Sinoi the Fisherman"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "Trùng tên"
@@ -6222,6 +6266,9 @@ msgstr "Chưa gặp: vay ông ta để có thể viết thư cho ông ta."
 
 msgid "Not now"
 msgstr "Để sau"
+
+msgid "Not saved."
+msgstr "Chưa lưu."
 
 msgid "Not sold here"
 msgstr "Không bán ở đây"
@@ -6831,6 +6878,17 @@ msgstr "Đã chọn: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Trứng Winga ngâm chua"
 
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr "Đã tải ảnh về với tên %s."
+
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr "Đã lưu ảnh trong thư mục của trò chơi: %s"
+
+msgid "Picture saved."
+msgstr "Đã lưu ảnh."
+
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Ghim một nhiệm vụ để theo dõi: những nhiệm vụ bạn theo dõi hiện trên bản đồ thế giới và khi câu cá. Không gì ở đây là bắt buộc, và không gì hết hạn."
 
@@ -6937,6 +6995,9 @@ msgstr "LCD bỏ túi"
 msgid "Pock’ts’heavy’ today’"
 msgstr "Hôm’nay’túi’nặng’"
 
+msgid "Pose"
+msgstr "Tư thế"
+
 msgid "Pray"
 msgstr "Cầu nguyện"
 
@@ -6999,6 +7060,10 @@ msgstr "Tay nghề thượng hạng"
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "Giải thưởng: %d bi Pearl."
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
+msgstr "Tự hào"
 
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
@@ -7828,12 +7893,19 @@ msgstr "Đã xuất bản lưu."
 msgid "Save loaded."
 msgstr "Đã tải bản lưu."
 
+msgid "Save picture"
+msgstr "Lưu ảnh"
+
 msgid "Save reset."
 msgstr "Đã đặt lại bản lưu."
 
 #. data/achievements.json: savings.name
 msgid "Savings"
 msgstr "Tiền tiết kiệm"
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
+msgstr "Nói Sanbi nào!"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
@@ -8108,6 +8180,9 @@ msgstr "Vảy óng ánh"
 msgid "Shiny Shelf"
 msgstr "Kệ óng ánh"
 
+msgid "Shiny!"
+msgstr "Óng ánh!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "Đuổi Soreno"
@@ -8260,6 +8335,10 @@ msgstr "Sinoi đã đến %s."
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "Giờ Sinoi đeo %s."
+
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
+msgstr "Sinoi tạo dáng với con %s lớn nhất của mình, ở nơi anh câu được nó. Lưu ảnh hoặc chia sẻ."
 
 msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
 msgstr "Sinoi cố gắng năm ngày không ngủ, cho đến khi gục ngay tại chỗ. Lần này linh hồn anh ấy trôi đi thay vì tỉnh lại."
@@ -9035,6 +9114,13 @@ msgstr "Trứng Tainhamu phơi khô và ướp muối: 'vàng Sanbi', đắt nh�
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr "Trứng Tainhamu, phơi khô và ướp muối: 'vàng Sanbi'."
 
+msgid "Take a pic"
+msgstr "Chụp ảnh"
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr "Chụp ảnh Sinoi với một con cá trong Nhật ký."
+
 msgid "Take away"
 msgstr "Mang đi"
 
@@ -9053,6 +9139,9 @@ msgstr "Rút tất cả: %s"
 msgid "Take over %s's debt: you owe %s"
 msgstr "Nhận khoản nợ của %s: bạn nợ %s"
 
+msgid "Take the picture"
+msgstr "Chụp"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "Cầm lái!"
@@ -9062,6 +9151,9 @@ msgstr "Lấy đồ ra khỏi chỗ mới trước đã"
 
 msgid "Take things out of the saddlebags first"
 msgstr "Hãy lấy đồ ra khỏi túi yên trước"
+
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
+msgstr "Chụp ảnh đúng như khung ngắm đang hiện. Sau đó bạn có thể lưu hoặc chia sẻ qua menu chia sẻ của thiết bị. Trò chơi không gửi gì cả."
 
 #, c-format
 msgid "Takes: %s"

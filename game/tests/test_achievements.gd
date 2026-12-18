@@ -64,7 +64,7 @@ func _init() -> void:
 
 ## Issue #513: 43 more, five tiers of points, and the stats behind them.
 func _more_achievements() -> void:
-	_check(Achievements.all().size() == 74, "74 achievements, Chewy Skin the last (issue #690; A Cut Above and Busy Hands after Jack of All Trades) (%d)" % Achievements.all().size())
+	_check(Achievements.all().size() == 75, "75 achievements (Say Sanbi!, #727, in Collection; Chewy Skin the last, #690) (%d)" % Achievements.all().size())
 	for a in Achievements.all():
 		_check(int(a.points) in [5, 10, 15, 25, 40], "%s is on a tier (%d)" % [a.id, int(a.points)])
 	# Every stat is one the game counts somewhere.

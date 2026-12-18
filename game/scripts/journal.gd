@@ -8,7 +8,11 @@ extends RefCounted
 ##
 ## Entry: {"caught", "pearls_total", "biggest_cm", "biggest_quality",
 ##         "best_quality", "first_caught_at", "last_caught_at"(, "shiny",
-##         "first_day")}
+##         "first_day", "biggest")}
+##
+## "biggest" (issue #727, the Journal's photo): where and when the biggest one
+## was caught: {"day", "place", "spot", "night", "shiny", "legend"}, as far as
+## its catch said.
 ##
 ## It outlives a game over (issue #726): a new game keeps the Journal, so
 ## each entry keeps its own first day ("first_day", the game day), which the
@@ -32,6 +36,7 @@ static func record(journal: Dictionary, catch_entry: Dictionary) -> void:
 	if size > float(e.biggest_cm):
 		e.biggest_cm = size
 		e.biggest_quality = quality
+		e["biggest"] = biggest_of(catch_entry)
 	e.best_quality = maxi(int(e.best_quality), quality)
 	if bool(catch_entry.get("shiny", false)):   # Fost Run's shiny version (issue #360)
 		e["shiny"] = int(e.get("shiny", 0)) + 1
@@ -41,6 +46,19 @@ static func record(journal: Dictionary, catch_entry: Dictionary) -> void:
 		e["first_day"] = int(catch_entry.day)
 	e.last_caught_at = when
 	journal[id] = e
+
+
+## Where and when a catch was made, for the Journal's photo (#727): only the
+## keys the catch has.
+static func biggest_of(catch_entry: Dictionary) -> Dictionary:
+	var out := {}
+	for key in ["day", "place", "spot"]:
+		if catch_entry.has(key):
+			out[key] = catch_entry[key]
+	for key in ["night", "shiny", "legend"]:
+		if bool(catch_entry.get(key, false)):
+			out[key] = true
+	return out
 
 
 ## Builds a journal from a whole catch log (used to upgrade older saves).

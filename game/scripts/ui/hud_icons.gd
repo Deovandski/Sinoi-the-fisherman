@@ -59,6 +59,18 @@ const ROWS := {
 		".NNNNNNZ.",
 		"..WWWWWZ.",
 	],
+	# The camera (Take a pic, issue #727): a dark box, a silver lens, a gold flash.
+	"camera": [
+		".........",
+		"..DD..YY.",
+		".ZZZZZZZ.",
+		".ZDDSDDZ.",
+		".ZDSwSDZ.",
+		".ZDSWSDZ.",
+		".ZDDSDDZ.",
+		".ZZZZZZZ.",
+		".........",
+	],
 	"backpack": [
 		"...KKK...",
 		"..K...K..",

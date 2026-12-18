@@ -14,6 +14,10 @@ msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about 
 msgstr "10,764 درجة محفورة في الجرف، كل درجة 20 سم. مجانًا، لكنها تستغرق نحو %d دقيقة و%s من أشرطة الطاقة."
 
 #, c-format
+msgid "%.1f cm · %s"
+msgstr "%.1f سم · %s"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f بيرل"
 
@@ -367,6 +371,9 @@ msgstr "سمكة أسطورية أو سمكة هاش ليلًا"
 
 msgid "A legend or a Hash fish by day"
 msgstr "سمكة أسطورية أو سمكة هاش نهارًا"
+
+msgid "A legend!"
+msgstr "أسطورة!"
 
 #, c-format
 msgid "A legendary %s"
@@ -1148,6 +1155,9 @@ msgstr "العودة إلى الخريطة"
 msgid "Back to the tavern"
 msgstr "العودة إلى الحانة"
 
+msgid "Backdrop"
+msgstr "الخلفية"
+
 msgid "Background & Day/Night Cycle"
 msgstr "الخلفية ودورة النهار والليل"
 
@@ -1698,6 +1708,7 @@ msgid "Calendar"
 msgstr "التقويم"
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr "هادئ"
 
@@ -1878,6 +1889,9 @@ msgstr "اصطد كل أنواع السمك."
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "اصطده، أو نمِّ حاسة الصيد، لتعرف أكثر."
 
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr "اصطد واحدة أولًا: بعدها يستطيع سينوي أن يتصوّر معها."
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr "التقط البذور!"
@@ -1897,6 +1911,9 @@ msgstr "اصطدت %s!"
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
 msgstr "اصطاد %s: %s، %.1f سم. +%d خبرة."
+
+msgid "Caught at night"
+msgstr "اصطيدت ليلًا"
 
 #, c-format
 msgid "Caught in %.1f s"
@@ -2174,6 +2191,9 @@ msgstr "*يسعل* …غُبار’"
 
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "تعذّر فتح هذا الملف. جرّب نسخ نص الحفظ واستخدم «لصق الحفظ»."
+
+msgid "Couldn't save the picture there."
+msgstr "تعذّر حفظ الصورة هناك."
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Coul’fis’fro’ere’…"
@@ -3558,6 +3578,10 @@ msgstr "فلات ستيل"
 msgid "Flatland"
 msgstr "فلاتلاند"
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr "استعراض العضلات"
+
 msgid "Flick!"
 msgstr "انفض!"
 
@@ -4177,6 +4201,9 @@ msgstr "حصل على %s."
 msgid "Got it"
 msgstr "أمسكتها"
 
+msgid "Got it! Save it, or share it."
+msgstr "التُقطت! احفظها أو شاركها."
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "مَسَك’تك’!"
@@ -4415,6 +4442,10 @@ msgstr "صنع يدوي"
 #. data/itanema.json: moods.happy
 msgid "Happy"
 msgstr "سعيدة"
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
+msgstr "رقصة الفرح"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4846,6 +4877,9 @@ msgstr "تباين عالٍ"
 msgid "His %s has %d of %d left."
 msgstr "بقي في %s الذي معه %d من %d."
 
+msgid "His biggest yet"
+msgstr "أكبرها حتى الآن"
+
 msgid "His Egua carries him for free."
 msgstr "الإيغوا خاصته تحمله مجانًا."
 
@@ -4855,6 +4889,9 @@ msgstr "الإيغوا خاصته تخفّض الأجرة إلى النصف."
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
 msgstr "إيغوا سينوي، بلا سرج."
+
+msgid "His first one ever!"
+msgstr "أول واحدة على الإطلاق!"
 
 #, c-format
 msgid "His record: %d points."
@@ -5301,6 +5338,9 @@ msgstr "انضمّ"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
 msgstr "شارك في الألعاب"
+
+msgid "< Journal"
+msgstr "< اليوميات"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -6131,6 +6171,10 @@ msgstr "الموسيقى (تكرار)"
 msgid "Music by screen"
 msgstr "الموسيقى حسب الشاشة"
 
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr "%s خاصتي في Sinoi the Fisherman"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "السَّمِيّ"
@@ -6442,6 +6486,9 @@ msgstr "لم يلتقِه بعد: اقترض منه لتستطيع مراسلت�
 
 msgid "Not now"
 msgstr "ليس الآن"
+
+msgid "Not saved."
+msgstr "لم تُحفظ."
 
 msgid "Not sold here"
 msgstr "لا يُباع هنا"
@@ -7071,6 +7118,17 @@ msgstr "المختار: %s"
 msgid "Pickled Winga Eggs"
 msgstr "بيض وينغا مخلّل"
 
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr "نُزّلت الصورة باسم %s."
+
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr "حُفظت الصورة في مجلد اللعبة: %s"
+
+msgid "Picture saved."
+msgstr "حُفظت الصورة."
+
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "ثبّت مهمة لتتبّعها: المهام التي تتبّعها تظهر على خريطة العالم وأثناء الصيد. لا شيء هنا إلزامي، ولا شيء ينتهي."
 
@@ -7177,6 +7235,9 @@ msgstr "شاشة جيب"
 msgid "Pock’ts’heavy’ today’"
 msgstr "جيبي’تقيل’النهارده’"
 
+msgid "Pose"
+msgstr "الوضعية"
+
 msgid "Pray"
 msgstr "صلِّ"
 
@@ -7239,6 +7300,10 @@ msgstr "عمل فاخر"
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "الجائزة: %d بيرل."
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
+msgstr "فخور"
 
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
@@ -8068,12 +8133,19 @@ msgstr "تم تصدير الحفظ."
 msgid "Save loaded."
 msgstr "تم تحميل الحفظ."
 
+msgid "Save picture"
+msgstr "احفظ الصورة"
+
 msgid "Save reset."
 msgstr "تمت إعادة ضبط الحفظ."
 
 #. data/achievements.json: savings.name
 msgid "Savings"
 msgstr "مدخرات"
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
+msgstr "قل سانبي!"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
@@ -8373,6 +8445,9 @@ msgstr "قشور لامعة"
 msgid "Shiny Shelf"
 msgstr "رف لامع"
 
+msgid "Shiny!"
+msgstr "لامعة!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "اطرد السورينو"
@@ -8535,6 +8610,10 @@ msgstr "وصل سينوي إلى %s."
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "يحمل سينوي الآن %s."
+
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
+msgstr "يتصوّر سينوي مع أكبر %s لديه، حيث اصطاده. احفظ الصورة أو شاركها."
 
 msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
 msgstr "واصل سينوي خمسة أيام بلا نوم، حتى سقط حيث كان واقفًا. هذه المرة انجرفت روحه بعيدًا بدل أن يستيقظ."
@@ -9315,6 +9394,13 @@ msgstr "بطارخ تاينيامو مجففة ومملّحة: «ذهب سانب
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr "بطارخ تاينيامو، مجففة ومملّحة: «ذهب سانبي»."
 
+msgid "Take a pic"
+msgstr "التقط صورة"
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr "التقط صورة لسينوي مع سمكة من اليوميات."
+
 msgid "Take away"
 msgstr "سفري"
 
@@ -9333,6 +9419,9 @@ msgstr "اسحب الكل: %s"
 msgid "Take over %s's debt: you owe %s"
 msgstr "تولَّ دين %s: أنت مدين بـ%s"
 
+msgid "Take the picture"
+msgstr "التقط الصورة"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "خذ الدفة!"
@@ -9342,6 +9431,9 @@ msgstr "أخرج الأشياء من المساحة الجديدة أولاً"
 
 msgid "Take things out of the saddlebags first"
 msgstr "أخرِج الأشياء من خُرج السرج أولًا"
+
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
+msgstr "يلتقط الصورة كما يُظهرها المنظار. بعدها يمكنك حفظها أو مشاركتها من قائمة المشاركة في جهازك. اللعبة لا ترسل شيئًا."
 
 #, c-format
 msgid "Takes: %s"

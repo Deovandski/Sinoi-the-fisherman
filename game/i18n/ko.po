@@ -14,6 +14,10 @@ msgid "10,764 steps carved into the cliff, 20 cm each. Free, but it takes about 
 msgstr "절벽에 깎아 만든 10,764개의 계단, 한 칸에 20cm. 무료지만 약 %d분과 체력 %s칸이 든다."
 
 #, c-format
+msgid "%.1f cm · %s"
+msgstr "%.1f cm · %s"
+
+#, c-format
 msgid "%.1f pearls"
 msgstr "%.1f 펄"
 
@@ -367,6 +371,9 @@ msgstr "밤의 전설 물고기나 해시 물고기"
 
 msgid "A legend or a Hash fish by day"
 msgstr "낮의 전설 물고기나 해시 물고기"
+
+msgid "A legend!"
+msgstr "전설이다!"
 
 #, c-format
 msgid "A legendary %s"
@@ -1133,6 +1140,9 @@ msgstr "지도로 돌아가기"
 msgid "Back to the tavern"
 msgstr "선술집으로 돌아가기"
 
+msgid "Backdrop"
+msgstr "배경"
+
 msgid "Background & Day/Night Cycle"
 msgstr "배경과 낮/밤 주기"
 
@@ -1673,6 +1683,7 @@ msgid "Calendar"
 msgstr "달력"
 
 #. data/steen.json: stages.calm.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
+#. data/photo.json: poses.calm (a pose for the Journal's photo)
 msgid "Calm"
 msgstr "평온"
 
@@ -1853,6 +1864,9 @@ msgstr "모든 종류의 물고기를 낚으세요."
 msgid "Catch it, or grow Fish sense, to learn more."
 msgstr "잡거나 물고기 감각을 키우면 더 알 수 있어요."
 
+msgid "Catch one first: then Sinoi can pose with it."
+msgstr "먼저 한 마리 잡자. 그러면 시노이가 함께 포즈를 취할 수 있다."
+
 #. data/road_events.json: falling_greenbread: a choice (a button)
 msgid "Catch the beans!"
 msgstr "씨앗을 받아!"
@@ -1872,6 +1886,9 @@ msgstr "%s 잡았다!"
 #, c-format
 msgid "Caught a %s: %s, %.1f cm. +%d XP."
 msgstr "%s 잡았어요: %s, %.1f cm. +%d XP."
+
+msgid "Caught at night"
+msgstr "밤에 잡음"
 
 #, c-format
 msgid "Caught in %.1f s"
@@ -2149,6 +2166,9 @@ msgstr "*콜록* …먼’지’"
 
 msgid "Couldn't open that file. Try copying the save text and using Paste save."
 msgstr "그 파일을 열 수 없습니다. 세이브 텍스트를 복사해서 '세이브 붙여넣기'를 써 보세요."
+
+msgid "Couldn't save the picture there."
+msgstr "그곳에 사진을 저장할 수 없었다."
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Could fish from here… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Coul’fis’fro’ere’…"
@@ -3383,6 +3403,10 @@ msgstr "플랫 스틸"
 msgid "Flatland"
 msgstr "플랫랜드"
 
+#. data/photo.json: poses.flex (a pose for the Journal's photo)
+msgid "Flexing"
+msgstr "근육 자랑"
+
 msgid "Flick!"
 msgstr "튕겨!"
 
@@ -4002,6 +4026,9 @@ msgstr "%s을(를) 얻었어요."
 msgid "Got it"
 msgstr "잡았다"
 
+msgid "Got it! Save it, or share it."
+msgstr "찍었다! 저장하거나 공유하자."
+
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
 msgstr "잡’았’다’!"
@@ -4220,6 +4247,10 @@ msgstr "손수 만든"
 #. data/itanema.json: moods.happy
 msgid "Happy"
 msgstr "행복"
+
+#. data/photo.json: poses.dance (a pose for the Journal's photo)
+msgid "Happy dance"
+msgstr "기쁨의 춤"
 
 #. data/styles.json: red_boat.name (a look sold at a style shop)
 msgid "Harbour red paint"
@@ -4636,6 +4667,9 @@ msgstr "고대비"
 msgid "His %s has %d of %d left."
 msgstr "그의 %s: %d / %d 남음."
 
+msgid "His biggest yet"
+msgstr "지금까지 가장 큰 것"
+
 msgid "His Egua carries him for free."
 msgstr "그의 에구아가 그를 공짜로 태워 줘요."
 
@@ -4645,6 +4679,9 @@ msgstr "그의 에구아가 요금을 반으로 줄여요."
 #. data/styles.json: no_blanket.about (a look sold at a style shop)
 msgid "His Egua, bare-backed."
 msgstr "시노이의 에구아, 맨등 그대로."
+
+msgid "His first one ever!"
+msgstr "첫 번째 물고기!"
 
 #, c-format
 msgid "His record: %d points."
@@ -5086,6 +5123,9 @@ msgstr "함께하기"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join the games"
 msgstr "경기에 참가하기"
+
+msgid "< Journal"
+msgstr "< 일지"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -5911,6 +5951,10 @@ msgstr "음악 (반복)"
 msgid "Music by screen"
 msgstr "화면별 음악"
 
+#, c-format
+msgid "My %s in Sinoi the Fisherman"
+msgstr "Sinoi the Fisherman에서 잡은 나의 %s"
+
 #. data/achievements.json: namesake.name
 msgid "Namesake"
 msgstr "이름의 주인"
@@ -6222,6 +6266,9 @@ msgstr "아직 만나지 않음: 그에게 빌리면 편지를 쓸 수 있어요
 
 msgid "Not now"
 msgstr "지금은 됐어요"
+
+msgid "Not saved."
+msgstr "저장하지 않았다."
 
 msgid "Not sold here"
 msgstr "여기서는 안 팔아요"
@@ -6831,6 +6878,17 @@ msgstr "고른 것: %s"
 msgid "Pickled Winga Eggs"
 msgstr "Winga 알 절임"
 
+#, c-format
+msgid "Picture downloaded as %s."
+msgstr "사진을 %s(으)로 내려받았다."
+
+#, c-format
+msgid "Picture saved in the game's folder: %s"
+msgstr "사진을 게임 폴더에 저장했다: %s"
+
+msgid "Picture saved."
+msgstr "사진을 저장했다."
+
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "퀘스트를 고정해 추적하세요: 추적하는 퀘스트는 세계 지도와 낚시 중에 보여요. 여기엔 필수인 것도, 만료되는 것도 없어요."
 
@@ -6937,6 +6995,9 @@ msgstr "포켓 LCD"
 msgid "Pock’ts’heavy’ today’"
 msgstr "오’늘’은’주’머’니’가’두’둑’"
 
+msgid "Pose"
+msgstr "포즈"
+
 msgid "Pray"
 msgstr "기도"
 
@@ -6999,6 +7060,10 @@ msgstr "최상의 솜씨"
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "상품: %d 펄."
+
+#. data/photo.json: poses.proud (a pose for the Journal's photo)
+msgid "Proud"
+msgstr "뿌듯함"
 
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
@@ -7828,12 +7893,19 @@ msgstr "세이브를 내보냈습니다."
 msgid "Save loaded."
 msgstr "세이브를 불러왔습니다."
 
+msgid "Save picture"
+msgstr "사진 저장"
+
 msgid "Save reset."
 msgstr "세이브를 초기화했어요."
 
 #. data/achievements.json: savings.name
 msgid "Savings"
 msgstr "저축"
+
+#. data/achievements.json: say_sanbi.name
+msgid "Say Sanbi!"
+msgstr "산비 하세요!"
 
 #. data/road_events.json: saynas.text (an event on the road; kid friendly, plain words)
 msgid "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while."
@@ -8108,6 +8180,9 @@ msgstr "반짝이는 비늘"
 msgid "Shiny Shelf"
 msgstr "반짝이는 진열장"
 
+msgid "Shiny!"
+msgstr "반짝이!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "소레노 쫓아내기"
@@ -8260,6 +8335,10 @@ msgstr "시노이가 %s에 도착했어요."
 #, c-format
 msgid "Sinoi now carries the %s."
 msgstr "시노이가 이제 %s을(를) 메고 있어요."
+
+#, c-format
+msgid "Sinoi poses with his biggest %s, where he caught it. Save the picture or share it."
+msgstr "시노이가 잡은 곳에서 가장 큰 %s와 포즈를 취한다. 사진을 저장하거나 공유하자."
 
 msgid "Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."
 msgstr "시노이는 5일 동안 잠도 안 자고 버티다가 그 자리에서 쓰러졌어요. 이번에는 깨어나지 못하고 영혼이 떠나갔어요."
@@ -9035,6 +9114,13 @@ msgstr "말려서 소금에 절인 타이냐무 알: '산비의 황금', 산비�
 msgid "Tainhamu roe, dried and salted: 'Sanbi gold'."
 msgstr "타이냐무 알을 말려 소금에 절인 것: '산비의 황금'."
 
+msgid "Take a pic"
+msgstr "사진 찍기"
+
+#. data/achievements.json: say_sanbi.about
+msgid "Take a picture of Sinoi with a fish from the Journal."
+msgstr "일지의 물고기와 함께 시노이의 사진을 찍는다."
+
 msgid "Take away"
 msgstr "포장"
 
@@ -9053,6 +9139,9 @@ msgstr "모두 찾기: %s"
 msgid "Take over %s's debt: you owe %s"
 msgstr "%s의 빚 넘겨받기: 빚 %s"
 
+msgid "Take the picture"
+msgstr "사진 찍기"
+
 #. data/road_events.json: ptaina: a choice (a button)
 msgid "Take the wheel!"
 msgstr "키를 잡아!"
@@ -9062,6 +9151,9 @@ msgstr "새 공간에서 물건부터 빼세요"
 
 msgid "Take things out of the saddlebags first"
 msgstr "먼저 안장 주머니에서 물건을 빼요"
+
+msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
+msgstr "뷰파인더에 보이는 그대로 사진을 찍는다. 그다음 저장하거나 기기의 공유 메뉴로 공유할 수 있다. 게임은 아무것도 보내지 않는다."
 
 #, c-format
 msgid "Takes: %s"
