@@ -358,12 +358,26 @@ func _ready() -> void:
 	if ItanemaCare.needs_intro(SaveManager.data):
 		_itanema_intro.call_deferred()
 		return
+	# A fishing competition he took part in is over: where he placed (#725).
+	var result := Competitions.due_result(SaveManager.data)
+	if not result.is_empty():
+		Competitions.settle(SaveManager.data, result)
+		SaveManager.save_local()
+		OverlayPanel.open(CompetitionPanel.result(result), self)
+		return
 	# A heads-up about the White Roundie festival, 20 and 10 days before (issue #164).
 	var due := Roundies.due_notice(SaveManager.data)
 	if not due.is_empty():
 		Roundies.mark_seen(SaveManager.data, str(due.key))
 		SaveManager.save_local()
 		OverlayPanel.open(FestivalNotice.new(due), self)
+		return
+	# A heads-up about a fishing competition, 20 days before (#725).
+	var comp := Competitions.due_notice(SaveManager.data)
+	if not comp.is_empty():
+		Roundies.mark_seen(SaveManager.data, str(comp.key))
+		SaveManager.save_local()
+		OverlayPanel.open(CompetitionPanel.notice(comp), self)
 		return
 	# Overheard at the tavern: merchants with room on their wagon (issue #282).
 	var offer := Merchants.roll_town(SaveManager.data)
@@ -965,6 +979,17 @@ func _build_place_row() -> void:
 		elif left <= 20:
 			row.chip(HudIcons.icon("pennant"), {"text": "%dd" % left, "tone": "gold"},
 				{"title": tr("White Roundie festival"), "text": tr_n("The White Roundie festival starts in %d day.", "The White Roundie festival starts in %d days.", left) % left})
+	# Fishing competitions here (#725): on today, or within 20 days.
+	for comp in Competitions.at_place(SaveManager.data, _selected):
+		var c := Competitions.entry(str(comp.id))
+		var days_left := int(comp.start) - int(SaveManager.data.play.get("day", 1))
+		var about := Competitions.when_text(c, int(comp.start)) + " " + Competitions.type_text(str(c.type))
+		if bool(comp.on):
+			row.chip(HudIcons.icon("pennant"), {"mark": "dot", "tone": "gold"},
+				{"title": tr(str(c.name)), "text": tr("On today!") + " " + about})
+		elif days_left <= int(Competitions.data().get("notice_days", 20)):
+			row.chip(HudIcons.icon("pennant"), {"text": "%dd" % days_left, "tone": "gold"},
+				{"title": tr(str(c.name)), "text": about})
 	# A White Roundie on the shore, in winter (issue #161): a tap visits it.
 	if _selected == _map.here and Roundies.here(SaveManager.data, _selected):
 		row.chip(HudIcons.icon("roundie"), {"tone": "gold"},

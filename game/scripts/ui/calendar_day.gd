@@ -16,7 +16,7 @@ var rest := false
 var count := 0
 var fish_art: Texture2D
 var sky: Texture2D
-var festival := false   # the White Roundie festival (issue #164)
+var festival := false   # the White Roundie festival (issue #164), or a fishing competition (#725)
 
 var _down := false
 

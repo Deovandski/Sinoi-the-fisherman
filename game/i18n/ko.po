@@ -21,6 +21,16 @@ msgstr "%.1f cm · %s"
 msgid "%.1f pearls"
 msgstr "%.1f 펄"
 
+#, c-format
+msgid "%.1f timehunks after sunrise"
+msgstr "해돋이 후 %.1f 타임헝크"
+
+msgid "1st place"
+msgstr "1위"
+
+msgid "2nd place"
+msgstr "2위"
+
 msgid "3 days before a shark loan is due"
 msgstr "사채 만기 3일 전"
 
@@ -32,6 +42,9 @@ msgstr "좋은 엔딩 3일 전"
 
 msgid "3 days before the White Roundie festival"
 msgstr "화이트 라운디 축제 3일 전"
+
+msgid "3rd place"
+msgstr "3위"
 
 msgid "7 bundles: a week"
 msgstr "7묶음: 일주일"
@@ -200,6 +213,10 @@ msgstr "물에 빠져 죽은 해시 Winga의 깃털이 낚싯줄에 걸렸다. �
 #. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
 msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
 msgstr "우드 피플 몇이 덩굴로 땅을 더듬으며 느릿느릿 길을 건넌다. 근처 풀밭에서 포스트 돌이 반짝인다. 우드 피플은 그 돌에 끌린다."
+
+#, c-format
+msgid "A fishing competition: the %s."
+msgstr "낚시 대회: %s."
 
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
@@ -1098,6 +1115,14 @@ msgstr "에셋: 모든 아트"
 msgid "At %s"
 msgstr "현재 위치: %s"
 
+#, c-format
+msgid "At %s, for %d days from %s."
+msgstr "%s, %d일간 (%s부터)."
+
+#, c-format
+msgid "At %s, on %s."
+msgstr "%s, %s."
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "해 질 녘 프리이시 만의 얕은 물에 작은 노란 불꽃이 켜져요. 짝을 찾는 호타솔이에요. 모든 포식자가 빛을 따라와요."
@@ -1348,6 +1373,10 @@ msgstr "트라이앵글 섬과 엔들리스포그 사이."
 msgid "Big lake (north end)"
 msgstr "큰 호수 (북쪽 끝)"
 
+#. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Big Lake Cup"
+msgstr "큰 호수 컵"
+
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
 msgstr "어느 항구의 참치보다 크고, 얼룩덜룩하고, 훨씬 사나워요. 먹으려는 게 아니라 현상금 때문이에요."
@@ -1469,6 +1498,10 @@ msgstr "졸이면 네 왕국에서 가장 강한 접착제가 된다."
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "끓는 호수"
+
+#. data/competitions.json: boiling_lake_dare.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Boiling Lake Dare"
+msgstr "끓는 호수 도전"
 
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
@@ -1941,6 +1974,10 @@ msgstr "눈’이’안’떠’져’"
 msgid "Centre and edge at once!"
 msgstr "가운데와 가장자리를 동시에!"
 
+#. data/achievements.json: champion.name
+msgid "Champion"
+msgstr "챔피언"
+
 msgid "Check out the Github Repo for the open source code! Enjoy! :)"
 msgstr "GitHub 저장소에서 오픈 소스 코드를 확인해 보세요! 즐기세요! :)"
 
@@ -2269,6 +2306,10 @@ msgstr "배로 바다를 건너세요."
 msgid "Cruro"
 msgstr "크루로"
 
+#. data/competitions.json: cruro_channel_hunt.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Cruro Channel Hunt"
+msgstr "크루로 수로 사냥"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "크루로 사냥꾼"
@@ -2432,6 +2473,11 @@ msgstr[0] "(이곳 상인과 하트 %d개.)"
 #, c-format
 msgid "%d hearts with merchants in %d towns"
 msgstr "%d개 마을 상인과 하트 %d개"
+
+#, c-format
+msgid "%d kind"
+msgid_plural "%d kinds"
+msgstr[0] "%d종"
 
 #, c-format
 msgid "%d m"
@@ -2647,6 +2693,10 @@ msgstr "깊’은’물’…큰’놈’있’겠’어’"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "정신 혼미"
+
+#. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Delta Dash"
+msgstr "델타 대시"
 
 #. data/fish.json: karkoi.region
 #. data/fish.json: hash_karkoi.region
@@ -3021,6 +3071,10 @@ msgstr "빈’주’머’니’, 빈’배’"
 msgid "End Lake"
 msgstr "엔드 호수"
 
+#. data/competitions.json: end_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "End Lake Cup"
+msgstr "엔드 호수 컵"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "엔들리스보일"
@@ -3171,6 +3225,10 @@ msgstr "떨어지는 그린브레드"
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
 msgstr "떨어지는 바위 주점"
+
+#. data/competitions.json: falls_climb_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Falls Climb Cup"
+msgstr "폭포 오르기 컵"
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
@@ -3464,6 +3522,10 @@ msgstr "찌"
 msgid "Fog"
 msgstr "안개"
 
+#. data/competitions.json: fog_line_legend_hunt.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Fog Line Legend Hunt"
+msgstr "안개선 전설 사냥"
+
 #. data/fight_modes.json: fog_nav.name
 #. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
 msgid "Fog Navigation"
@@ -3697,6 +3759,10 @@ msgstr "프리이시 그린"
 msgid "Freeish rag doll"
 msgstr "프리이시 헝겊 인형"
 
+#. data/competitions.json: freeish_river_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Freeish River Cup"
+msgstr "프리이시 강 컵"
+
 #. data/spots.json: freeish_river.name
 msgid "Freeish riverbank"
 msgstr "프리이시 강변"
@@ -3835,6 +3901,10 @@ msgstr "가니라미 만과 가운데 물"
 #. data/places.json: Cocona Island.water
 msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
 msgstr "가니라미 만, 가니라미의 물이 바다와 만나는 곳"
+
+#. data/competitions.json: ganyrami_coast_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Ganyrami Coast Run"
+msgstr "가니라미 해안 런"
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
@@ -4755,6 +4825,10 @@ msgstr "첫 번째 물고기!"
 msgid "His record: %d points."
 msgstr "최고 기록: %d점."
 
+#, c-format
+msgid "His result: %s."
+msgstr "그의 성적: %s."
+
 msgid "His Winga mail is on its way."
 msgstr "Winga 편지가 가는 중이에요."
 
@@ -5346,6 +5420,9 @@ msgstr "전설 5마리를 낚아 올리세요."
 msgid "Land a fish with every fish game."
 msgstr "모든 물고기 게임으로 물고기를 낚아 올리세요."
 
+msgid "Land a legend during its days."
+msgstr "그 기간 안에 전설을 낚아라."
+
 #. data/achievements.json: legend_landed.about
 msgid "Land a legend."
 msgstr "전설을 낚아 올리세요."
@@ -5702,6 +5779,10 @@ msgstr "미지근한 어획"
 msgid "Lukewarm Lake"
 msgstr "미지근한 호수"
 
+#. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Lukewarm Lake Derby"
+msgstr "미지근한 호수 더비"
+
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
 msgstr "산비의 늪에 숨어 살아요. 바로 그곳에서 크루로가 당신 주머니 속 펄을 거둬요. 크로커스를 조심하세요."
@@ -6028,6 +6109,10 @@ msgstr "대부분 다 자란 물고기"
 msgid "Mostly young"
 msgstr "대부분 어린 물고기"
 
+#. data/competitions.json: mountain_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Mountain Lakes Cup"
+msgstr "산 호수 컵"
+
 msgid "Move"
 msgstr "이동"
 
@@ -6241,6 +6326,9 @@ msgstr "문 없는 오두막"
 msgid "No energy left."
 msgstr "기력이 없어요."
 
+msgid "no fish"
+msgstr "물고기 없음"
+
 msgid "No fish caught this month yet"
 msgstr "이번 달은 아직 잡은 물고기가 없어요"
 
@@ -6266,8 +6354,14 @@ msgstr "여기엔 해시 물고기가 없어요. 물속의 포스트 스톤이 �
 msgid "No junk in your backpack."
 msgstr "가방에 쓰레기가 없어요."
 
+msgid "No legend landed in time."
+msgstr "기한 안에 전설을 낚지 못했다."
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "아직 퀘스트가 없어요. 일이 생기면 게임이 추가하고, 업적을 목표로 삼을 수도 있어요."
+
+msgid "No ribbon this time."
+msgstr "이번엔 리본이 없다."
 
 msgid "No road or sea lane leads there."
 msgstr "그곳으로 가는 길도 뱃길도 없어요."
@@ -6571,6 +6665,10 @@ msgstr "옛 푸레어"
 msgid "Old Fuhrair ice"
 msgstr "옛 푸레어 얼음 위"
 
+#. data/competitions.json: old_fuhrair_river_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Old Fuhrair River Run"
+msgstr "옛 푸레어 강 런"
+
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "베테랑"
@@ -6652,6 +6750,9 @@ msgstr "바위에 부딪혔다!"
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "제시간 여관"
+
+msgid "On today!"
+msgstr "오늘 열림!"
 
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
@@ -7187,6 +7288,10 @@ msgstr "최상의 솜씨"
 msgid "Prize: %d pearls."
 msgstr "상품: %d 펄."
 
+#, c-format
+msgid "Prize: %s."
+msgstr "상금: %s."
+
 #. data/photo.json: poses.proud (a pose for the Journal's photo)
 msgid "Proud"
 msgstr "뿌듯함"
@@ -7450,6 +7555,9 @@ msgstr "결과 복사됨"
 #, c-format
 msgid "Reward: %s"
 msgstr "보상: %s"
+
+msgid "Ribbons"
+msgstr "리본"
 
 msgid "Ride"
 msgstr "타고 가기"
@@ -7802,6 +7910,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: 오늘은 이 시장의 평소 가격보다 %s."
 
 #, c-format
+msgid "%s: %s, %d %s"
+msgstr "%s: %s, %d %s"
+
+#, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr "%s: %s, 다시 잘 때까지."
 
@@ -7934,6 +8046,10 @@ msgstr "산비 부두"
 msgid "Sanbi Dockyard"
 msgstr "산비 조선소"
 
+#. data/competitions.json: sanbi_fish_catch_fish.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Fish Catch Fish"
+msgstr "산비 피시 캐치 피시"
+
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "산비 생선을 말려 갈고 도마르 가루와 섞어 튀긴 것: 나무 꼬치에 열 알."
@@ -7962,10 +8078,18 @@ msgstr "산비 소금"
 msgid "Sanbi Scales"
 msgstr "산비 비늘"
 
+#. data/competitions.json: sanbi_spring_cast.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Spring Cast"
+msgstr "산비 봄 첫 캐스팅"
+
 #. data/fish.json: bagnazu.region
 #. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
 msgstr "산비 늪"
+
+#. data/competitions.json: sanbi_year_end_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Year End Catch"
+msgstr "산비 연말 낚시"
 
 #. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sandal Rack Hostel"
@@ -8363,6 +8487,12 @@ msgstr "해가 질 무렵 배에서 잠든 시노이."
 msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
 msgstr "시노이는 29일 전에 포웨이에서 200펄을 빌리고 한 번도 갚지 않았어요. 하룻밤만 더 지나면 경비대가 소지품을 가지러 와요."
 
+msgid "Sinoi came second."
+msgstr "시노이는 2위를 했다."
+
+msgid "Sinoi came third."
+msgstr "시노이는 3위를 했다."
+
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "시노이는 글을 못 써서, 부탁하는 그림을 그려 아무 포웨이 대사관에서나 Winga 편지로 보내요. 사채업자가 멀수록 답장이 늦어요. 처음엔 너그럽지만, 좋다고 할 때마다 빚이 더 늘고, 좋다고 하는 일도 줄어요."
 
@@ -8452,6 +8582,9 @@ msgstr "시노이는 너무 지쳐서 노점 일을 못 한다. 먼저 쉬거나
 msgid "Sinoi keeps his gear"
 msgstr "시노이는 장비를 버리지 않아요"
 
+msgid "Sinoi landed a legend: he won!"
+msgstr "시노이가 전설을 낚았다: 우승!"
+
 #, c-format
 msgid "Sinoi made a %s (%s)."
 msgstr "완성: %s (%s)."
@@ -8510,6 +8643,9 @@ msgstr "여기서 하룻밤 자면 시노이는 적어도 기력 %d%%로 일어�
 
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "시노이는 오늘 밤 상인들의 모닥불에서 자요."
+
+msgid "Sinoi won!"
+msgstr "시노이 우승!"
 
 #, c-format
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
@@ -9039,6 +9175,10 @@ msgstr "포웨이에 맡긴 돈: %s"
 msgid "Storm"
 msgstr "폭풍"
 
+#. data/competitions.json: storm_coast_challenge.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Storm Coast Challenge"
+msgstr "폭풍 해안 챌린지"
+
 #. data/achievements.json: storm_rider.name
 msgid "Storm Rider"
 msgstr "폭풍을 타는 자"
@@ -9202,6 +9342,10 @@ msgstr "스위트레이크와 프리이시 만"
 #. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "스위트레이크 생수"
+
+#. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "SweetLake Sweet Catch"
+msgstr "스위트레이크 달콤한 낚시"
 
 #. data/crafting.json: cut_the_bait.hint (how to play it)
 msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
@@ -9425,6 +9569,10 @@ msgstr "맛은 끝내주지만, 믿을 수 없이 빨리 몸을 통과한다."
 msgid "Tastyleaf"
 msgstr "테이스티리프"
 
+#. data/competitions.json: tastyleaf_coast_haul.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Tastyleaf Coast Haul"
+msgstr "테이스티리프 해안 낚시"
+
 #. data/spots.json: tastyleaf_docks.name
 msgid "Tastyleaf docks"
 msgstr "테이스티리프 부두"
@@ -9514,6 +9662,10 @@ msgstr "늪의 갑옷 거인. 떠오를 때 작살을 던지고, 물길을 따�
 msgid "The belly paste, for night lamps and nari gels."
 msgstr "배의 빛나는 반죽. 밤 등불과 나리 젤에 쓴다."
 
+#, c-format
+msgid "The best of the other fishermen: %s."
+msgstr "다른 낚시꾼들의 최고 기록: %s."
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "포웨이 해안, 함께 쓰는 삼각주, 트라이앵글 섬 사이의 큰 만."
@@ -9528,6 +9680,9 @@ msgstr "더 큰 배낭은 없어요."
 #. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Biggest Catch"
 msgstr "가장 큰 수확"
+
+msgid "The biggest single fish wins."
+msgstr "가장 큰 한 마리가 이긴다."
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -9649,6 +9804,9 @@ msgstr "미니게임 상자, 그대로."
 #. data/inns.json: sapphire.about
 msgid "The finest suite and a royal banquet."
 msgstr "최고의 스위트룸과 왕실 연회."
+
+msgid "The first fish landed after sunrise wins."
+msgstr "해돋이 후 첫 물고기를 낚은 사람이 이긴다."
 
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
@@ -9789,6 +9947,12 @@ msgstr "상인들의 모닥불 (무료)"
 
 msgid "The merchants' offer"
 msgstr "상인들의 제안"
+
+msgid "The most fish in the day wins."
+msgstr "그날 가장 많이 낚은 사람이 이긴다."
+
+msgid "The most kinds of fish in the day wins."
+msgstr "그날 가장 많은 종류를 낚은 사람이 이긴다."
 
 #. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Mountain Greeting"
@@ -10156,6 +10320,9 @@ msgstr "제목"
 msgid "To Bed Inn"
 msgstr "잠자리로 여관"
 
+msgid "To take part, fish there on the day. No sign-up, no fee."
+msgstr "참가하려면 그날 거기서 낚시하면 된다. 등록도 참가비도 없다."
+
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
 msgstr "토빌룰라"
@@ -10497,6 +10664,10 @@ msgstr "박자에 맞춰 꼬챙이를 돌려요: 고리가 손잡이에 닿으�
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "트윈 드리프트"
+
+#. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Twin Lakes Cup"
+msgstr "쌍둥이 호수 컵"
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -10960,6 +11131,10 @@ msgstr "야생 스틴은 닮은 잡초 사이에 숨어 있다. 스틴은 가장
 msgid "Win 10 land games on the road."
 msgstr "길에서 육지 게임을 10번 이기세요."
 
+#. data/achievements.json: champion.about
+msgid "Win a fishing competition."
+msgstr "낚시 대회에서 우승하기."
+
 #. data/achievements.json: every_craft_game.about
 msgid "Win every craft game."
 msgstr "제작 미니게임을 모두 이기기."
@@ -11011,6 +11186,10 @@ msgstr "윙가레스트"
 #. data/spots.json: wingarest_lake.name
 msgid "Wingarest lake"
 msgstr "윙가레스트 호수"
+
+#. data/competitions.json: wingarest_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Wingarest Lake Cup"
+msgstr "윙가레스트 호수 컵"
 
 #. data/calendar.json: season
 msgid "Winter"

@@ -170,6 +170,11 @@ func _ready() -> void:
 
 	_add_sense_badges()
 	_add_chips()
+	# A fishing competition here today (#725): a word as he starts.
+	var comp := Competitions.on_at(_save, str(_trip.get("place", "")), str(_trip.get("spot", "")))
+	if comp != "":
+		var c := Competitions.entry(comp)
+		_toast.call_deferred(tr(str(c.name)), Competitions.type_text(str(c.type)))
 	_add_watch()
 	# A title that wraps to a second line (a long place and weather in a
 	# long language, issue #346) moves the scene down under it.
@@ -818,6 +823,13 @@ func _bite(hooked := false, quick := false) -> void:
 		if not _net_on and not Gear.can_land(fx, fish):
 			_snap(fish)
 			return
+	# A competition fished with one game (#725: the Sanbi Fish Catch Fish is
+	# fished by hand): every fight there that day is that game.
+	var comp_mode := Competitions.mode_at(_save, str(_trip.get("place", "")), str(_trip.get("spot", "")))
+	if comp_mode != "" and not bool(fish.get("junk", false)):
+		fish = fish.duplicate(true)
+		var sections: Array = fish.get("sections", [])
+		fish.sections = [{"mode": comp_mode, "difficulty": (sections[0] as Dictionary).get("difficulty", [0.3, 0.5]) if not sections.is_empty() else [0.3, 0.5]}]
 	_fight = FishFight.new(fish, _stage.pad_side())
 	# A legend or a Hash fish (every Forway bounty is one): a fast song for
 	# the fight (issue #498).
@@ -1080,6 +1092,7 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 	if shiny:
 		entry["shiny"] = true
 	CatchLog.add(_save, entry)
+	Competitions.on_catch(_save, entry, TimeKeeper.minute(_save))   # a competition on here today (#725)
 	Journal.record(_save.journal, entry)
 	# Achievements (issue #136): the catch, its kind, day or night; and its
 	# quality, shiny or legend, weather, season and fish game (issue #513).

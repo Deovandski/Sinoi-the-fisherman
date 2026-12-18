@@ -167,6 +167,9 @@ func _fill() -> void:
 	# The True Sanbi King, once met (issue #690): a page of its own, never a catch.
 	if TrueKing.met(SaveManager.data):
 		_list.add_child(_king_card())
+	# Ribbons from the fishing competitions (#725), once he has one.
+	if not Competitions.ribbons(SaveManager.data).is_empty():
+		_list.add_child(_ribbons_card())
 	var species := 0
 	var total := 0
 	for fish in FishCatalog.entries():
@@ -253,6 +256,28 @@ func _numbers(save: Dictionary, id: String) -> String:
 
 
 ## The True Sanbi King's page (issue #690): Met, not caught.
+## The ribbons he won at fishing competitions (#725): the newest first.
+func _ribbons_card() -> Control:
+	var panel := PanelContainer.new()
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color("1b1630")
+	box.border_color = Color("ffd166")
+	box.set_border_width_all(1)
+	box.set_content_margin_all(4)
+	panel.add_theme_stylebox_override("panel", box)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 2)
+	panel.add_child(column)
+	column.add_child(UiParts.line(tr("Ribbons"), 9, Color("ffd166")))
+	var all: Array = Competitions.ribbons(SaveManager.data).duplicate()
+	all.reverse()
+	for r in all:
+		var c := Competitions.entry(str(r.id))
+		var place: String = [tr("1st place"), tr("2nd place"), tr("3rd place")][clampi(int(r.rank) - 1, 0, 2)]
+		column.add_child(_line(tr("%s: %s, %d %s") % [place, tr(str(c.get("name", r.id))), int(r.year), tr("A.G.")], Color("ffd166") if int(r.rank) == 1 else Color("c0cbdc"), true))
+	return panel
+
+
 func _king_card() -> Control:
 	var panel := PanelContainer.new()
 	var box := StyleBoxFlat.new()

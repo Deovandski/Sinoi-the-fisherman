@@ -21,6 +21,16 @@ msgstr "%.1f सेमी · %s"
 msgid "%.1f pearls"
 msgstr "%.1f पर्ल"
 
+#, c-format
+msgid "%.1f timehunks after sunrise"
+msgstr "सूर्योदय के %.1f timehunk बाद"
+
+msgid "1st place"
+msgstr "पहला स्थान"
+
+msgid "2nd place"
+msgstr "दूसरा स्थान"
+
 msgid "3 days before a shark loan is due"
 msgstr "सूदख़ोर का क़र्ज़ चुकाने की तारीख़ से 3 दिन पहले"
 
@@ -32,6 +42,9 @@ msgstr "अच्छे अंत से 3 दिन पहले"
 
 msgid "3 days before the White Roundie festival"
 msgstr "व्हाइट राउंडी मेले से 3 दिन पहले"
+
+msgid "3rd place"
+msgstr "तीसरा स्थान"
 
 msgid "7 bundles: a week"
 msgstr "7 गट्ठर: एक हफ़्ता"
@@ -200,6 +213,10 @@ msgstr "डूबे हुए हैश विंगा का एक पंख
 #. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
 msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
 msgstr "कुछ वुड पीपल अपनी बेलों से ज़मीन टटोलते हुए धीरे-धीरे रास्ता पार कर रहे हैं। पास की घास में एक फ़ोस्ट पत्थर चमक रहा है: वे उसकी ओर खिंचते हैं।"
+
+#, c-format
+msgid "A fishing competition: the %s."
+msgstr "एक मछली पकड़ने की प्रतियोगिता: %s।"
 
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
@@ -1101,6 +1118,14 @@ msgstr "एसेट: सारे चित्र"
 msgid "At %s"
 msgstr "%s में"
 
+#, c-format
+msgid "At %s, for %d days from %s."
+msgstr "%s में, %d दिन, %s से।"
+
+#, c-format
+msgid "At %s, on %s."
+msgstr "%s में, %s को।"
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "साँझ को फ़्रीइश खाड़ी के उथले पानी में छोटी पीली चिंगारियाँ जलती हैं: होटासोल साथी ढूँढ रही हैं। हर शिकारी रोशनी के पीछे आता है।"
@@ -1353,6 +1378,10 @@ msgstr "ट्राइएंगल के द्वीप और एंडल�
 msgid "Big lake (north end)"
 msgstr "बड़ी झील (उत्तरी छोर)"
 
+#. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Big Lake Cup"
+msgstr "बड़ी झील कप"
+
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
 msgstr "किसी भी बंदरगाह की टूना से बड़ी, ज़्यादा धब्बेदार और कहीं ज़्यादा ग़ुस्सैल। खाने के लिए नहीं; इनाम के लिए।"
@@ -1474,6 +1503,10 @@ msgstr "उबालकर चार राज्यों का सबसे �
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "उबलती झील"
+
+#. data/competitions.json: boiling_lake_dare.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Boiling Lake Dare"
+msgstr "उबलती झील चुनौती"
 
 #. data/restaurants.json: boiling_ramen.name (a dish from the World Lore, served at Flatland)
 msgid "Boiling Ramen"
@@ -1946,6 +1979,10 @@ msgstr "आँखें’खुल’नहीं’रहीं’"
 msgid "Centre and edge at once!"
 msgstr "बीच और किनारा एक साथ!"
 
+#. data/achievements.json: champion.name
+msgid "Champion"
+msgstr "चैंपियन"
+
 msgid "Check out the Github Repo for the open source code! Enjoy! :)"
 msgstr "ओपन सोर्स कोड के लिए GitHub रिपो देखें! मज़े करें! :)"
 
@@ -2274,6 +2311,10 @@ msgstr "नाव से समुद्र पार करें।"
 msgid "Cruro"
 msgstr "क्रूरो"
 
+#. data/competitions.json: cruro_channel_hunt.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Cruro Channel Hunt"
+msgstr "क्रूरो नहर शिकार"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "क्रूरो शिकारी"
@@ -2452,6 +2493,12 @@ msgstr[1] "(यहाँ के व्यापारियों के सा�
 #, c-format
 msgid "%d hearts with merchants in %d towns"
 msgstr "%d दिल, %d क़स्बों के व्यापारियों के साथ"
+
+#, c-format
+msgid "%d kind"
+msgid_plural "%d kinds"
+msgstr[0] "%d किस्म"
+msgstr[1] "%d किस्में"
 
 #, c-format
 msgid "%d m"
@@ -2680,6 +2727,10 @@ msgstr "गहरा’पानी’…नीचे’बड़ी’मछ’
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "बदहवास"
+
+#. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Delta Dash"
+msgstr "डेल्टा दौड़"
 
 #. data/fish.json: karkoi.region
 #. data/fish.json: hash_karkoi.region
@@ -3055,6 +3106,10 @@ msgstr "खाली’जेब’, खाली’पेट’"
 msgid "End Lake"
 msgstr "एंड झील"
 
+#. data/competitions.json: end_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "End Lake Cup"
+msgstr "एंड झील कप"
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "एंडलेसबॉइल"
@@ -3206,6 +3261,10 @@ msgstr "गिरता ग्रीनब्रेड"
 #. data/inns.json: names.Old Fuhrair.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Falling Rock Tavern"
 msgstr "गिरती चट्टान सराय"
+
+#. data/competitions.json: falls_climb_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Falls Climb Cup"
+msgstr "झरना चढ़ाई कप"
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
@@ -3499,6 +3558,10 @@ msgstr "तैरनियाँ"
 msgid "Fog"
 msgstr "कोहरा"
 
+#. data/competitions.json: fog_line_legend_hunt.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Fog Line Legend Hunt"
+msgstr "कोहरा रेखा पौराणिक शिकार"
+
 #. data/fight_modes.json: fog_nav.name
 #. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
 msgid "Fog Navigation"
@@ -3732,6 +3795,10 @@ msgstr "फ़्रीइश हरियाला"
 msgid "Freeish rag doll"
 msgstr "फ़्रीइश की कपड़े की गुड़िया"
 
+#. data/competitions.json: freeish_river_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Freeish River Cup"
+msgstr "फ़्रीइश नदी कप"
+
 #. data/spots.json: freeish_river.name
 msgid "Freeish riverbank"
 msgstr "फ़्रीइश नदी किनारा"
@@ -3870,6 +3937,10 @@ msgstr "गैनीरामी खाड़ी और बीच का पा�
 #. data/places.json: Cocona Island.water
 msgid "Ganyrami Bay, where the Ganyrami water meets the ocean"
 msgstr "गैनीरामी बे, जहाँ गैनीरामी का पानी समुद्र से मिलता है"
+
+#. data/competitions.json: ganyrami_coast_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Ganyrami Coast Run"
+msgstr "गैनीरामी तट दौड़"
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
@@ -4797,6 +4868,10 @@ msgstr "उसकी पहली!"
 msgid "His record: %d points."
 msgstr "उसका रिकॉर्ड: %d अंक।"
 
+#, c-format
+msgid "His result: %s."
+msgstr "उसका नतीजा: %s।"
+
 msgid "His Winga mail is on its way."
 msgstr "उसकी विंगा डाक रास्ते में है।"
 
@@ -5389,6 +5464,9 @@ msgstr "5 किंवदंती मछलियाँ पकड़ें।"
 msgid "Land a fish with every fish game."
 msgstr "हर मछली खेल से एक मछली पकड़ें।"
 
+msgid "Land a legend during its days."
+msgstr "उन दिनों में एक पौराणिक मछली पकड़ो।"
+
 #. data/achievements.json: legend_landed.about
 msgid "Land a legend."
 msgstr "एक किंवदंती मछली पकड़ें।"
@@ -5746,6 +5824,10 @@ msgstr "गुनगुनी पकड़"
 msgid "Lukewarm Lake"
 msgstr "गुनगुनी झील"
 
+#. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Lukewarm Lake Derby"
+msgstr "गुनगुनी झील डर्बी"
+
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
 msgstr "सनबी के दलदलों में छिपी रहती है, जहाँ क्रूरो वही पर्ल बटोरते हैं जो आपकी जेब में हैं। क्रोकस से सावधान।"
@@ -6072,6 +6154,10 @@ msgstr "ज़्यादातर वयस्क"
 msgid "Mostly young"
 msgstr "ज़्यादातर युवा"
 
+#. data/competitions.json: mountain_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Mountain Lakes Cup"
+msgstr "पहाड़ी झीलें कप"
+
 msgid "Move"
 msgstr "चलें"
 
@@ -6285,6 +6371,9 @@ msgstr "बिना दरवाज़े का लॉज"
 msgid "No energy left."
 msgstr "ऊर्जा नहीं बची।"
 
+msgid "no fish"
+msgstr "कोई मछली नहीं"
+
 msgid "No fish caught this month yet"
 msgstr "इस महीने अभी कोई मछली नहीं पकड़ी"
 
@@ -6310,8 +6399,14 @@ msgstr "यहाँ हैश मछलियाँ नहीं हैं। �
 msgid "No junk in your backpack."
 msgstr "बस्ते में कोई कचरा नहीं।"
 
+msgid "No legend landed in time."
+msgstr "समय पर कोई पौराणिक मछली नहीं पकड़ी।"
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "अभी कोई खोज नहीं। चीज़ें होने पर खेल कुछ जोड़ता है, और तुम किसी उपलब्धि को निशाना बना सकते हो।"
+
+msgid "No ribbon this time."
+msgstr "इस बार कोई रिबन नहीं।"
 
 msgid "No road or sea lane leads there."
 msgstr "वहाँ कोई सड़क या समुद्री रास्ता नहीं जाता।"
@@ -6616,6 +6711,10 @@ msgstr "ओल्ड फ़ुरेयर"
 msgid "Old Fuhrair ice"
 msgstr "ओल्ड फ़ुरेयर की बर्फ़"
 
+#. data/competitions.json: old_fuhrair_river_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Old Fuhrair River Run"
+msgstr "ओल्ड फ़ुरेयर नदी दौड़"
+
 #. data/achievements.json: old_hand.name
 msgid "Old Hand"
 msgstr "पुराना उस्ताद"
@@ -6698,6 +6797,9 @@ msgstr "चट्टानों से टकराई!"
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "समय पर सराय"
+
+msgid "On today!"
+msgstr "आज!"
 
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
@@ -7235,6 +7337,10 @@ msgstr "उत्तम काम"
 msgid "Prize: %d pearls."
 msgstr "इनाम: %d पर्ल।"
 
+#, c-format
+msgid "Prize: %s."
+msgstr "इनाम: %s।"
+
 #. data/photo.json: poses.proud (a pose for the Journal's photo)
 msgid "Proud"
 msgstr "गर्व से"
@@ -7498,6 +7604,9 @@ msgstr "नतीजे कॉपी हुए"
 #, c-format
 msgid "Reward: %s"
 msgstr "इनाम: %s"
+
+msgid "Ribbons"
+msgstr "रिबन"
 
 msgid "Ride"
 msgstr "सवारी"
@@ -7850,6 +7959,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: आज इस बाज़ार के सामान्य दाम से %s।"
 
 #, c-format
+msgid "%s: %s, %d %s"
+msgstr "%s: %s, %d %s"
+
+#, c-format
 msgid "%s: %s, until he sleeps again."
 msgstr "%s: %s, जब तक वह फिर से न सोए।"
 
@@ -7982,6 +8095,10 @@ msgstr "सनबी घाट"
 msgid "Sanbi Dockyard"
 msgstr "सनबी गोदी"
 
+#. data/competitions.json: sanbi_fish_catch_fish.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Fish Catch Fish"
+msgstr "सनबी फ़िश कैच फ़िश"
+
 #. data/restaurants.json: fried_fish_balls.about (what the dish is)
 msgid "Sanbi fish dried, ground, mixed with Domar flour and fried: ten balls on a wooden stick."
 msgstr "सनबी मछली सुखाकर, पीसकर, डोमार आटे में मिलाकर तली: लकड़ी की सींक पर दस गोलियाँ।"
@@ -8010,10 +8127,18 @@ msgstr "सनबी नमक"
 msgid "Sanbi Scales"
 msgstr "सनबी के छिलके"
 
+#. data/competitions.json: sanbi_spring_cast.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Spring Cast"
+msgstr "सनबी वसंत कास्ट"
+
 #. data/fish.json: bagnazu.region
 #. data/fish.json: hash_bagnazu.region
 msgid "Sanbi swamps"
 msgstr "सनबी के दलदल"
+
+#. data/competitions.json: sanbi_year_end_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Sanbi Year End Catch"
+msgstr "सनबी साल-अंत पकड़"
 
 #. data/inns.json: names.Gandew.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sandal Rack Hostel"
@@ -8416,6 +8541,12 @@ msgstr "सूरज ढलते समय अपनी नाव में स
 msgid "Sinoi borrowed 200 pearls from Forway 29 days ago and never paid. One more night and the guards come for his belongings."
 msgstr "सिनोई ने 29 दिन पहले फ़ॉरवे से 200 पर्ल उधार लिए और कभी कुछ नहीं चुकाया। एक रात और, और पहरेदार उसका सामान लेने आ जाएँगे।"
 
+msgid "Sinoi came second."
+msgstr "सिनोई दूसरे स्थान पर रहा।"
+
+msgid "Sinoi came third."
+msgstr "सिनोई तीसरे स्थान पर रहा।"
+
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "सिनोई लिख नहीं सकता, इसलिए वह विनती का एक चित्र बनाता है और किसी भी फ़ॉरवे दूतावास से विंगा डाक से भेजता है। सूदख़ोर जितना दूर, जवाब उतनी देर से। शुरू में वे धैर्य रखते हैं, पर हर हाँ के साथ कर्ज़ और ज़्यादा बढ़ता है, और वे कम बार हाँ कहते हैं।"
 
@@ -8507,6 +8638,9 @@ msgstr "सिनोई ठेले पर काम करने के लि
 msgid "Sinoi keeps his gear"
 msgstr "सिनोई अपना सामान रखता है"
 
+msgid "Sinoi landed a legend: he won!"
+msgstr "सिनोई ने पौराणिक मछली पकड़ी: वह जीता!"
+
 #, c-format
 msgid "Sinoi made a %s (%s)."
 msgstr "बन गया: %s (%s)।"
@@ -8565,6 +8699,9 @@ msgstr "इसमें एक रात सोने के बाद सिन
 
 msgid "Sinoi will sleep at the merchants' campfire tonight."
 msgstr "आज रात सिनोई व्यापारियों के अलाव पर सोएगा।"
+
+msgid "Sinoi won!"
+msgstr "सिनोई जीता!"
 
 #, c-format
 msgid "Sinoi's battery drains as he fishes: a full one lasts %d timehunks. When it's empty, the trip ends. Sleeping charges it again."
@@ -9095,6 +9232,10 @@ msgstr "फ़ॉरवे के पास जमा: %s"
 msgid "Storm"
 msgstr "तूफ़ान"
 
+#. data/competitions.json: storm_coast_challenge.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Storm Coast Challenge"
+msgstr "तूफ़ानी तट चुनौती"
+
 #. data/achievements.json: storm_rider.name
 msgid "Storm Rider"
 msgstr "तूफ़ान का सवार"
@@ -9258,6 +9399,10 @@ msgstr "स्वीटलेक और फ़्रीइश खाड़ी"
 #. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
 msgid "Sweetlake Bottled Water"
 msgstr "स्वीटलेक बोतलबंद पानी"
+
+#. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "SweetLake Sweet Catch"
+msgstr "स्वीटलेक मीठी पकड़"
 
 #. data/crafting.json: cut_the_bait.hint (how to play it)
 msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
@@ -9481,6 +9626,10 @@ msgstr "स्वाद लाजवाब, पर पेट से अविश
 msgid "Tastyleaf"
 msgstr "टेस्टीलीफ़"
 
+#. data/competitions.json: tastyleaf_coast_haul.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Tastyleaf Coast Haul"
+msgstr "टेस्टीलीफ़ तट पकड़"
+
 #. data/spots.json: tastyleaf_docks.name
 msgid "Tastyleaf docks"
 msgstr "टेस्टीलीफ़ घाट"
@@ -9570,6 +9719,10 @@ msgstr "दलदल का कवचधारी दानव। ऊपर आ�
 msgid "The belly paste, for night lamps and nari gels."
 msgstr "पेट का लेप, रात के दीयों और नरी जेल के लिए।"
 
+#, c-format
+msgid "The best of the other fishermen: %s."
+msgstr "दूसरे मछुआरों का सबसे अच्छा: %s।"
+
 #. data/water_map.json: S3.where
 msgid "The big gulf between the Forway coast, the Shared Delta and Triangle's island."
 msgstr "फ़ॉरवे के तट, साझा डेल्टा और ट्राइएंगल के द्वीप के बीच की बड़ी खाड़ी।"
@@ -9584,6 +9737,9 @@ msgstr "इससे बड़ा बैकपैक नहीं है।"
 #. data/inns.json: names.Sanbi.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Biggest Catch"
 msgstr "सबसे बड़ी पकड़"
+
+msgid "The biggest single fish wins."
+msgstr "सबसे बड़ी एक मछली जीतती है।"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -9705,6 +9861,9 @@ msgstr "लड़ाई का डिब्बा, जैसा है वैस
 #. data/inns.json: sapphire.about
 msgid "The finest suite and a royal banquet."
 msgstr "सबसे बढ़िया सुइट और एक शाही दावत।"
+
+msgid "The first fish landed after sunrise wins."
+msgstr "सूर्योदय के बाद पहली मछली पकड़ने वाला जीतता है।"
 
 #. data/fight_modes.json: river_run.hint
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
@@ -9845,6 +10004,12 @@ msgstr "व्यापारियों का अलाव (मुफ़्�
 
 msgid "The merchants' offer"
 msgstr "व्यापारियों की पेशकश"
+
+msgid "The most fish in the day wins."
+msgstr "दिन में सबसे ज़्यादा मछलियाँ जीतती हैं।"
+
+msgid "The most kinds of fish in the day wins."
+msgstr "दिन में सबसे ज़्यादा किस्में जीतती हैं।"
 
 #. data/inns.json: names.Gandew.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Mountain Greeting"
@@ -10213,6 +10378,9 @@ msgstr "शीर्षक"
 msgid "To Bed Inn"
 msgstr "बिस्तर तक सराय"
 
+msgid "To take part, fish there on the day. No sign-up, no fee."
+msgstr "भाग लेने के लिए उस दिन वहाँ मछली पकड़ो। न पंजीकरण, न शुल्क।"
+
 #. data/fish.json: tobilula.name
 msgid "Tobilula"
 msgstr "टोबिलुला"
@@ -10554,6 +10722,10 @@ msgstr "ताल पर सीख घुमाएँ: जब छल्ला �
 #. data/fight_modes.json: twin_drift.name
 msgid "Twin Drift"
 msgstr "जुड़वाँ बहाव"
+
+#. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Twin Lakes Cup"
+msgstr "जुड़वाँ झीलें कप"
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -11019,6 +11191,10 @@ msgstr "जंगली स्टीन अपने जैसी दिखन�
 msgid "Win 10 land games on the road."
 msgstr "रास्ते में 10 ज़मीनी खेल जीतें।"
 
+#. data/achievements.json: champion.about
+msgid "Win a fishing competition."
+msgstr "एक मछली पकड़ने की प्रतियोगिता जीतो।"
+
 #. data/achievements.json: every_craft_game.about
 msgid "Win every craft game."
 msgstr "हर क्राफ़्ट खेल जीतो।"
@@ -11071,6 +11247,10 @@ msgstr "विंगारेस्ट"
 #. data/spots.json: wingarest_lake.name
 msgid "Wingarest lake"
 msgstr "विंगारेस्ट झील"
+
+#. data/competitions.json: wingarest_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
+msgid "Wingarest Lake Cup"
+msgstr "विंगारेस्ट झील कप"
 
 #. data/calendar.json: season
 msgid "Winter"

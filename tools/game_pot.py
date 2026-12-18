@@ -128,6 +128,8 @@ def collect() -> dict:
         add(po_escape(w), None, "#. data/calendar.json: weekday (a name: written by sound)")
     if cal.get("era"):
         add(po_escape(cal["era"]), None, "#. data/calendar.json: era (After Ganyrami)")
+    for c in data("competitions.json").get("competitions", []):   # issue #725
+        add(po_escape(c["name"]), None, f"#. data/competitions.json: {c['id']}.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)")
     for k, sk in data("fish_skills.json").get("skills", {}).items():   # issue #741
         add(po_escape(sk["name"]), None, f"#. data/fish_skills.json: {k}.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)")
     for k, n in data("weather.json").get("names", {}).items():
