@@ -902,7 +902,7 @@ Deovandski (on #727): "have a "take a pic" or camera icon on the journal. That w
 - **The shutter** flashes white (a soft fade with Reduce flashing and motion) with the "snap" sound (captioned with Sound cues on screen). Then **Save** (a download on the web, the system's save dialog elsewhere) and **Share** (the browser's share sheet with the picture where it can take a file, else a download; in the Android app, the phone's own share sheet, through the game's small Android plugin, [#215](https://github.com/Deovandski/Sinoi-the-fisherman/issues/215), which the main menu's Share uses too). The game sends nothing; PRIVACY.md says so.
 - **Say Sanbi!** (Collection, 5 points) for the first picture.
 - The Journal keeps where and when the biggest of each fish was caught (`journal.<id>.biggest`, save version 84). A Journal from before has none until a bigger one is caught; then the picture uses the fish's own region's spot and no date.
-- The numbers (the 60 cm hold, Sinoi's 170 cm, the zoom, where his feet stand) are in `data/photo.json`. Sinoi's height is a guess: the lore gives none.
+- The numbers (the 60 cm hold, Sinoi's 165 cm, the zoom, where his feet stand) are in `data/photo.json`. His height is the World Lore's, read from his picture with the Harry Height Ruler ([#917](https://github.com/Deovandski/Sinoi-the-fisherman/issues/917); HusbandOutWorld #415).
 
   ![Four pictures: a Sabala held up on Sanbi's docks; a 180 cm Magatum standing beside him on Forway's docks; a shiny Ptaina at his feet on a boat; a Karkoi at his feet on Freeish's riverbank.](img/2026-12-18-take-a-pic.png)
 

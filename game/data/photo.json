@@ -3,7 +3,7 @@
 		"Take a pic (issue #727): the Journal's photo of Sinoi with his biggest of a fish, square, stamped with the game's and the series' logos, with its stats along the bottom.",
 		"The picture is drawn at `size` game pixels and saved `scale` times bigger, crisp (1080 x 1080).",
 		"`world_zoom`: the scene (the backdrop, Sinoi and the fish) is drawn that many times bigger than the logos and the stats.",
-		"Up to `hold_cm` he holds the fish up; bigger, he stands beside it, drawn to scale with his own height, `sinoi_cm` (Claude's guess: the lore gives no height), which his sprite draws `sinoi_px` tall.",
+		"Up to `hold_cm` he holds the fish up; bigger, he stands beside it, drawn to scale with his own height, `sinoi_cm`, which his sprite draws `sinoi_px` tall. His height is the World Lore's: 165 cm, read from his picture with the Harry Height Ruler (HusbandOutWorld, Characters › Sinoi Sanbi-East; World Lore Q&A › Lore Consistency #415).",
 		"`poses`: the poses picked before the shutter: Sinoi's own animations (tags in his sprite sheet), held on their last frame; only `catch` has a hold point, so a small fish in another pose lies at his feet.",
 		"`feet`: how far down the scene his feet stand (0 the top, 1 the bottom), so the stats card under them doesn't cover him.",
 		"Every number is Claude's first guess: tune them here."
@@ -12,7 +12,7 @@
 	"scale": 6,
 	"world_zoom": 2,
 	"hold_cm": 60,
-	"sinoi_cm": 170,
+	"sinoi_cm": 165,
 	"sinoi_px": 35,
 	"feet": 0.68,
 	"poses": [
