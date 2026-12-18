@@ -1419,6 +1419,10 @@ msgstr "ब्लूप्रिंट नक्शा"
 msgid "Boat paint"
 msgstr "नाव का रंग"
 
+#, c-format
+msgid "Boats home: %d"
+msgstr "घर लौटी नावें: %d"
+
 #. data/junk.json: junk_nykuma_mane.lore (a line about it)
 msgid "Boiled down into the strongest glue in the four kingdoms."
 msgstr "उबालकर चार राज्यों का सबसे मज़बूत गोंद बनता है।"
@@ -2742,6 +2746,11 @@ msgstr "उसके हाथ से फेंकने की दिशा म
 msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
 msgstr "अपनी पर्ल गेंद से उस दिशा में खींचो जिधर झटकना है, ज़्यादा दूर तो ज़्यादा ज़ोर, फिर छोड़ दो। बीच की गेंदों को चौकोर से बाहर मारो: बाहर गई हर गेंद तुम्हारी। विरोधी के साथ बारी-बारी से।"
 
+#. data/fight_modes.json: lighthouse_shift.hint
+#. data/land_games.json: lighthouse_keeper_shift.hint (how to play it)
+msgid "Drag in the box to point the beam at the boats: a boat left too long in the dark runs on the rocks. Press Pump to keep the Fost Stone's glow in the green band, and Swap the stone when it goes dim, between boats."
+msgstr "डिब्बे में खींचकर रोशनी नावों पर डालो: अंधेरे में बहुत देर रही नाव चट्टानों से टकरा जाती है। पंप दबाकर फ़ोस्ट पत्थर की चमक हरी पट्टी में रखो, और पत्थर मंद पड़े तो दो नावों के बीच उसे बदलो।"
+
 msgid "Drag it into the backpack"
 msgstr "बैकपैक में खींचें"
 
@@ -3506,6 +3515,9 @@ msgstr "जब तक क़र्ज़ चुकता नहीं होत�
 msgid "Forway's cut"
 msgstr "फ़ॉरवे का हिस्सा"
 
+msgid "Forway's lighthouse"
+msgstr "फ़ॉरवे का प्रकाशस्तंभ"
+
 msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
 msgstr "फ़ॉरवे का नोटिस आ गया है और सनबी में सूदख़ोर का क़र्ज़ दो दिन देर से है, बटुआ लगभग ख़ाली: नक्शा सिनोई की स्थिति और दोनों कार्ड दिखाता है।"
 
@@ -3618,6 +3630,9 @@ msgstr "ताज़ी मछली! आओ, देख तो लो!"
 #, c-format
 msgid "Fresh fish, fair prices in %s!"
 msgstr "ताज़ी मछली, %s में सही दाम!"
+
+msgid "Fresh stone"
+msgstr "नया पत्थर"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -5343,6 +5358,14 @@ msgstr "हल्की सफ़ायर बंसी"
 msgid "Light, simple clothes for the muggy forest."
 msgstr "उमस भरे जंगल के लिए हल्के, सादे कपड़े।"
 
+msgid "Lighthouse"
+msgstr "प्रकाशस्तंभ"
+
+#. data/fight_modes.json: lighthouse_shift.name
+#. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
+msgid "Lighthouse Keeper Shift"
+msgstr "प्रकाशस्तंभ रखवाले की पारी"
+
 #, c-format
 msgid "Likelier in: %s"
 msgstr "ज़्यादा संभावना: %s"
@@ -6395,6 +6418,9 @@ msgstr "%s की ओर"
 msgid "On the road: %s"
 msgstr "रास्ते में: %s"
 
+msgid "On the rocks!"
+msgstr "चट्टानों से टकराई!"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "समय पर सराय"
@@ -6920,6 +6946,12 @@ msgstr "प्टाइना"
 
 msgid "*ptoo*"
 msgstr "*थू*"
+
+msgid "Pump"
+msgstr "पंप"
+
+msgid "Pump: the light is weak"
+msgstr "पंप करो: रोशनी कमज़ोर है"
 
 #. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
 msgid "Purplebread with Sandworm"
@@ -7543,6 +7575,9 @@ msgstr "ज़ीन कसी"
 msgid "Safe Fishing Prayer"
 msgstr "सुरक्षित मछली-पकड़ की प्रार्थना"
 
+msgid "Safe!"
+msgstr "सुरक्षित!"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "छोटी पाल-नाव"
@@ -8021,6 +8056,9 @@ msgstr "देखें गेम क्या जोड़ता है"
 msgid "Sinoi"
 msgstr "सिनोई"
 
+msgid "Sinoi already worked a shift here today. Come back tomorrow."
+msgstr "सिनोई आज यहाँ एक पारी कर चुका है। कल फिर आना।"
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "सूरज ढलते समय अपनी नाव में सोया सिनोई।"
@@ -8106,6 +8144,9 @@ msgstr "सिनोई रास्ते में है। घर लौट�
 
 msgid "Sinoi is out of energy. Sleep first."
 msgstr "सिनोई की ऊर्जा ख़त्म है। पहले सोएँ।"
+
+msgid "Sinoi is too tired to work a shift. Rest or eat first."
+msgstr "सिनोई पारी करने के लिए बहुत थका है। पहले आराम करो या खाओ।"
 
 msgid "Sinoi keeps his gear"
 msgstr "सिनोई अपना सामान रखता है"
@@ -8774,6 +8815,9 @@ msgstr "दलदली मोती झोंपड़ी"
 msgid "Swamp, channels"
 msgstr "दलदल, नहरें"
 
+msgid "Swap"
+msgstr "बदलो"
+
 #, c-format
 msgid "Swap the sticks: %s"
 msgstr "स्टिक अदला-बदली: %s"
@@ -9110,6 +9154,10 @@ msgstr "रात में ब्लू वोज़ेन्स"
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "नाव लहर पर सवार है। लहर से नीचे जाते समय गोता लगाने के लिए नीचे वाला खाना दबाए रखें; चोटी से उड़ने के लिए छोड़ दें। तेज़ होने के लिए ऊपर वाला खाना दबाए रखें। उस पार की ढलान पर उतरें।"
 
+#, c-format
+msgid "The boats came home safe. The keeper pays him %d pearls."
+msgstr "नावें सुरक्षित लौट आईं। रखवाला उसे %d पर्ल देता है।"
+
 #. data/fish.json: hash_sanbi.description
 msgid "The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder."
 msgstr "हिफ़ूना के ज़हर से बिगड़ी कहानी की मछली। सनबी की लड़ाई का हर हिस्सा, और कठिन।"
@@ -9271,6 +9319,9 @@ msgstr "जर्नल, जैसा है वैसा।"
 msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
 msgstr "डायरी, जैसी विश्व मानचित्र पर है। इसका खोज पेज हर संभव खोज दिखाता है, हर एक अपनी id के साथ, सेव की एक कॉपी पर।"
 
+msgid "The keeper needs a hand: keep the Fost Stone glowing and the boats off the rocks."
+msgstr "रखवाले को मदद चाहिए: फ़ोस्ट पत्थर जलता रखो और नावों को चट्टानों से दूर।"
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "किस तरह के पानी में मछली पकड़नी है। हर एक की अपनी मछलियाँ हैं।"
 
@@ -9431,6 +9482,9 @@ msgstr "साउंडट्रैक"
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
 msgstr "मुहर लगे फ़ॉर्म की सराय"
+
+msgid "The stone has gone dim: swap it"
+msgstr "पत्थर मंद पड़ गया: उसे बदलो"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
@@ -9776,6 +9830,12 @@ msgstr "इतनी गर्म कि देर तक पकड़ी न �
 
 msgid "Too long"
 msgstr "बहुत लंबा"
+
+msgid "Too many boats ran on the rocks. The keeper pays nothing for that shift."
+msgstr "बहुत सारी नावें चट्टानों से टकरा गईं। उस पारी का रखवाला कुछ नहीं देता।"
+
+msgid "Too much water: it sputters"
+msgstr "बहुत ज़्यादा पानी: रोशनी टिमटिमा रही है"
 
 msgid "Too short"
 msgstr "बहुत छोटा"

@@ -63,6 +63,7 @@ func _init() -> void:
 	_read_the_smoke()
 	_territory_snipping()
 	_forage_the_wilds()
+	_lighthouse_shift()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -669,6 +670,63 @@ func _forage_the_wilds() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "forage_the_wilds", "land": true}, 3, 5, 990 + i).caught)
 	_check(won >= 7, "a careful forager fills his pocket most times on the road's difficulty (%d of 10)" % won)
+
+
+## Lighthouse Keeper Shift (#758): the Fost Stone's glow in its band, the
+## beam on the boats, the stone swapped when it dims; a shift a day at
+## Forway's lighthouse, a timehunk of his time, pearls when won.
+func _lighthouse_shift() -> void:
+	_check(FightCatalog.land_only("lighthouse_shift") and LandGames.entry("lighthouse_keeper_shift").engine == "lighthouse_shift", "Lighthouse Keeper Shift is a land game on its own engine")
+	_check(Lighthouse.here("Forway") and not Lighthouse.here("Sanbi"), "Forway's lighthouse hires")
+	var mode: FightMode = FightCatalog.create("lighthouse_shift", 120.0, {"seed": 7}, 0.3)
+	var full: float = mode.reach()
+	mode.glow = 0.1
+	_check(mode.reach() < full, "a thirsty stone's beam reaches less far")
+	var before: float = mode.glow
+	var rects: Dictionary = mode.band_buttons(FightCatalog.box_gap())
+	mode.touch(1, (rects["Pump"] as Rect2).get_center(), true)
+	mode.touch(1, (rects["Pump"] as Rect2).get_center(), false)
+	_check(mode.glow > before, "Pump gives it water")
+	mode.glow = 0.6
+	mode.step(1.0, {})
+	_check(mode.glow < 0.6 and mode.wear > 0.0, "the stone drinks and wears as the shift goes on")
+	# A boat in the beam keeps its bearings; one in the dark loses them.
+	mode.boats = [{"at": Vector2(60, 40), "speed": 0.0, "dark": 1.0, "gone": false}]
+	mode.glow = 0.6
+	mode.step(0.016, {0: Vector2(60, 40)})
+	_check(mode.lit(Vector2(60, 40)) and float(mode.boats[0].dark) < 1.0, "the beam follows the finger and lights the boat")
+	mode.step(0.016, {0: Vector2(5, 60)})
+	_check(not mode.lit(Vector2(60, 40)) and float(mode.boats[0].dark) > 0.98, "out of the beam, it's in the dark again")
+	var crash: FightMode = FightCatalog.create("lighthouse_shift", 120.0, {"seed": 8}, 0.3)
+	crash.boats = [{"at": Vector2(60, 40), "speed": 0.0, "dark": 10.0, "gone": false}]
+	_check(crash.step(0.016, {0: Vector2(5, 60)}) < 0.0 and crash.wrecked == 1, "too long in the dark: on the rocks")
+	var home: FightMode = FightCatalog.create("lighthouse_shift", 120.0, {"seed": 9}, 0.3)
+	home.boats = [{"at": Vector2(130, 40), "speed": 20.0, "dark": 0.0, "gone": false}]
+	_check(home.step(0.016, {}) > 0.0 and home.saved == 1, "across the box: home safe")
+	# The stone dims for good and is swapped, with dark while it goes in.
+	mode.wear = 1.0
+	mode.glow = 0.6
+	_check(mode.reach() < full, "a stone dimmed for good barely lights")
+	mode.touch(1, (rects["Swap"] as Rect2).get_center(), true)
+	_check(is_zero_approx(mode.reach()), "while the new stone goes in, it's dark")
+	mode.step(2.0, {})
+	_check(mode.wear < 0.5 and mode.reach() > 0.0, "a fresh stone lights again")
+	var fresh: FightMode = FightCatalog.create("lighthouse_shift", 120.0, {"seed": 10}, 0.3)
+	fresh.touch(1, (rects["Swap"] as Rect2).get_center(), true)
+	_check(is_zero_approx(fresh.swapping), "a fresh stone stays in")
+	# A shift a day: a timehunk, pearls when won.
+	var save := {"pearls": 0, "play": {"day": 5, "energy": 8, "clock": 600.0, "bar_used": 0.0}}
+	Lighthouse.begin(save)
+	_check(Lighthouse.done_today(save) and int(save.play.energy) == 7, "a shift takes a timehunk's energy and counts for the day")
+	_check(Lighthouse.finish(save, true) == Lighthouse.pay() and int(save.pearls) == Lighthouse.pay(), "a won shift pays the keeper's pearls")
+	var lost := {"pearls": 0, "play": {"day": 5, "energy": 8, "clock": 600.0, "bar_used": 0.0}}
+	Lighthouse.begin(lost)
+	_check(Lighthouse.finish(lost, false) == 0 and int(lost.pearls) == 0, "a lost one pays nothing")
+	_check(Lighthouse.tired({"play": {"energy": 0}}), "no energy, no shift")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "lighthouse_keeper_shift", "land": true}, 3, 5, 950 + i).caught)
+	_check(won >= 7, "a steady keeper gets the boats home on most shifts (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

@@ -240,6 +240,23 @@ const PLACES := {
 		".ww..ww..ww..",
 		"w..ww..ww..ww",
 	],
+	# Forway's lighthouse (#758): a white tower, a red band, the Fost Stone
+	# glowing over the water.
+	"lighthouse": [
+		"..Y.......Y..",
+		"...Y..w..Y...",
+		".....ZZZ.....",
+		"....ZwwwZ....",
+		".....ZZZ.....",
+		".....ZWZ.....",
+		".....ZrZ.....",
+		".....ZWZ.....",
+		"....ZWWWZ....",
+		"....ZrrrZ....",
+		"...ZZZZZZZ...",
+		".ww..ww..ww..",
+		"w..ww..ww..ww",
+	],
 	# Forway's scientist (issue #721): a flask of green with a bubble.
 	"science": [
 		"....ZZZZZ....",

@@ -1414,6 +1414,10 @@ msgstr "แผนที่พิมพ์เขียว"
 msgid "Boat paint"
 msgstr "สีเรือ"
 
+#, c-format
+msgid "Boats home: %d"
+msgstr "เรือกลับถึงฝั่ง: %d"
+
 #. data/junk.json: junk_nykuma_mane.lore (a line about it)
 msgid "Boiled down into the strongest glue in the four kingdoms."
 msgstr "เคี่ยวเป็นกาวที่เหนียวที่สุดในสี่อาณาจักร"
@@ -2709,6 +2713,11 @@ msgstr "ลากจากมือเขาไปทางที่จะโย
 msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
 msgstr "ลากจากลูกเพิร์ลของคุณไปทางที่จะดีด ลากไกลยิ่งแรง แล้วปล่อย ดีดลูกตรงกลางให้ออกจากสี่เหลี่ยม: ลูกที่ออกไปเป็นของคุณ ผลัดกันกับคู่แข่ง"
 
+#. data/fight_modes.json: lighthouse_shift.hint
+#. data/land_games.json: lighthouse_keeper_shift.hint (how to play it)
+msgid "Drag in the box to point the beam at the boats: a boat left too long in the dark runs on the rocks. Press Pump to keep the Fost Stone's glow in the green band, and Swap the stone when it goes dim, between boats."
+msgstr "ลากในกรอบเพื่อส่องลำแสงไปที่เรือ เรือที่อยู่ในความมืดนานเกินไปจะชนโขดหิน กด สูบน้ำ เพื่อให้แสงของหินฟอสต์อยู่ในแถบสีเขียว และ เปลี่ยน หินเมื่อมันหรี่ลง ระหว่างเรือแต่ละลำ"
+
 msgid "Drag it into the backpack"
 msgstr "ลากเข้าเป้"
 
@@ -3471,6 +3480,9 @@ msgstr "ฟอร์เวย์หัก %d%% ของทุกอย่าง
 msgid "Forway's cut"
 msgstr "ส่วนแบ่งของฟอร์เวย์"
 
+msgid "Forway's lighthouse"
+msgstr "ประภาคารฟอร์เวย์"
+
 msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
 msgstr "หนังสือแจ้งจากฟอร์เวย์มาถึงแล้ว และหนี้นอกระบบที่ซันบีเลยกำหนดมาสองวัน กระเป๋าเงินแทบว่าง: แผนที่จะแสดงสถานะของซีนอยและการ์ดทั้งสองใบ"
 
@@ -3583,6 +3595,9 @@ msgstr "ปลาสดจ้า! มาดูก่อนได้!"
 #, c-format
 msgid "Fresh fish, fair prices in %s!"
 msgstr "ปลาสด ราคายุติธรรมใน%s!"
+
+msgid "Fresh stone"
+msgstr "หินก้อนใหม่"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -5300,6 +5315,14 @@ msgstr "คันเบาแซฟไฟร์"
 msgid "Light, simple clothes for the muggy forest."
 msgstr "เสื้อผ้าเบาและเรียบง่ายสำหรับป่าที่อบอ้าว"
 
+msgid "Lighthouse"
+msgstr "ประภาคาร"
+
+#. data/fight_modes.json: lighthouse_shift.name
+#. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
+msgid "Lighthouse Keeper Shift"
+msgstr "กะผู้ดูแลประภาคาร"
+
 #, c-format
 msgid "Likelier in: %s"
 msgstr "เกิดบ่อยใน: %s"
@@ -6349,6 +6372,9 @@ msgstr "กำลังไป%s"
 msgid "On the road: %s"
 msgstr "ระหว่างทาง: %s"
 
+msgid "On the rocks!"
+msgstr "ชนโขดหิน!"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "โรงเตี๊ยมตรงเวลา"
@@ -6872,6 +6898,12 @@ msgstr "ปไตนา"
 
 msgid "*ptoo*"
 msgstr "*ถุย*"
+
+msgid "Pump"
+msgstr "สูบน้ำ"
+
+msgid "Pump: the light is weak"
+msgstr "สูบน้ำ: แสงอ่อนแล้ว"
 
 #. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
 msgid "Purplebread with Sandworm"
@@ -7495,6 +7527,9 @@ msgstr "ขึ้นอานแล้ว"
 msgid "Safe Fishing Prayer"
 msgstr "คำอธิษฐานประมงปลอดภัย"
 
+msgid "Safe!"
+msgstr "ปลอดภัย!"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "เรือใบลำเล็ก"
@@ -7968,6 +8003,9 @@ msgstr "ดูสิ่งที่เกมแนบไปด้วย"
 msgid "Sinoi"
 msgstr "ซีนอย"
 
+msgid "Sinoi already worked a shift here today. Come back tomorrow."
+msgstr "วันนี้ซีนอยทำกะที่นี่ไปแล้ว พรุ่งนี้ค่อยมาใหม่"
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "ซีนอยหลับอยู่ในเรือขณะพระอาทิตย์ตก"
@@ -8051,6 +8089,9 @@ msgstr "ซีนอยอยู่ระหว่างทาง กด เด�
 
 msgid "Sinoi is out of energy. Sleep first."
 msgstr "ซีนอยหมดแรงแล้ว นอนก่อน"
+
+msgid "Sinoi is too tired to work a shift. Rest or eat first."
+msgstr "ซีนอยเหนื่อยเกินกว่าจะทำกะ พักหรือกินอะไรก่อน"
 
 msgid "Sinoi keeps his gear"
 msgstr "ซีนอยเก็บอุปกรณ์ของเขาไว้"
@@ -8718,6 +8759,9 @@ msgstr "กระท่อมไข่มุกบึง"
 msgid "Swamp, channels"
 msgstr "หนองน้ำ, ลำคลอง"
 
+msgid "Swap"
+msgstr "เปลี่ยน"
+
 #, c-format
 msgid "Swap the sticks: %s"
 msgstr "สลับสติ๊ก: %s"
@@ -9054,6 +9098,10 @@ msgstr "บลูโวเซนยามค่ำคืน"
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "เรือโต้คลื่น กดค้างช่องล่างตอนลงคลื่นเพื่อดำลง ปล่อยเพื่อพุ่งออกจากยอดคลื่น กดค้างช่องบนเพื่อเร่งความเร็ว ลงจอดบนทางลาดลงอีกฝั่ง"
 
+#, c-format
+msgid "The boats came home safe. The keeper pays him %d pearls."
+msgstr "เรือกลับมาอย่างปลอดภัย ผู้ดูแลจ่ายให้เขา %d เพิร์ล"
+
 #. data/fish.json: hash_sanbi.description
 msgid "The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder."
 msgstr "ปลาในเนื้อเรื่องที่ถูกพิษของฮิฟูนาบิดเบือน ทุกช่วงของการต่อสู้ซันบียากขึ้น"
@@ -9215,6 +9263,9 @@ msgstr "บันทึกแบบเดิม"
 msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
 msgstr "สมุดบันทึก แบบเดียวกับบนแผนที่โลก หน้าภารกิจแสดงทุกภารกิจที่เป็นไปได้ พร้อม id แต่ละอัน บนสำเนาของเซฟ"
 
+msgid "The keeper needs a hand: keep the Fost Stone glowing and the boats off the rocks."
+msgstr "ผู้ดูแลประภาคารต้องการคนช่วย: ทำให้หินฟอสต์สว่างไว้และให้เรือห่างจากโขดหิน"
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "ประเภทของน้ำที่จะตกปลา แต่ละแบบมีปลาของตัวเอง"
 
@@ -9375,6 +9426,9 @@ msgstr "เพลงประกอบ"
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
 msgstr "โรงเตี๊ยมแบบฟอร์มประทับตรา"
+
+msgid "The stone has gone dim: swap it"
+msgstr "หินหรี่ลงแล้ว: เปลี่ยนเสีย"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
@@ -9719,6 +9773,12 @@ msgstr "ร้อนเกินกว่าจะถือนาน แตะ�
 
 msgid "Too long"
 msgstr "ยาวไป"
+
+msgid "Too many boats ran on the rocks. The keeper pays nothing for that shift."
+msgstr "เรือชนโขดหินมากเกินไป กะนี้ผู้ดูแลไม่จ่ายอะไรเลย"
+
+msgid "Too much water: it sputters"
+msgstr "น้ำมากเกินไป: แสงติด ๆ ดับ ๆ"
 
 msgid "Too short"
 msgstr "สั้นไป"
