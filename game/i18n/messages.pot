@@ -210,6 +210,10 @@ msgstr ""
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr ""
 
+#. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
+msgstr ""
+
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
 msgstr ""
@@ -5207,6 +5211,10 @@ msgstr ""
 msgid "Her last gift reached her today."
 msgstr ""
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Herd them to the stone"
+msgstr ""
+
 #: scripts/journal_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Here"
@@ -7450,6 +7458,10 @@ msgstr ""
 msgid "On the road to %s"
 msgstr ""
 
+#: scripts/fight/modes/wood_herd.gd
+msgid "On the road! Tap behind them"
+msgstr ""
+
 #: scripts/land_test.gd
 #, c-format
 msgid "On the road: %s"
@@ -8506,6 +8518,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Room"
+msgstr ""
+
+#: scripts/fight/modes/wood_herd.gd
+msgid "Rooted!"
 msgstr ""
 
 #. data/styles.json: rope.name (a look sold at a style shop)
@@ -11895,6 +11911,10 @@ msgstr ""
 msgid "Wait for them to pass"
 msgstr ""
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Wait for them to wander off"
+msgstr ""
+
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
 msgstr ""
@@ -12344,6 +12364,25 @@ msgstr ""
 #. data/fight_modes.json: wood_hammer.name
 #. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
 msgid "Wood Hammering"
+msgstr ""
+
+#. data/road_events.json: wood_people.title (an event on the road; kid friendly, plain words)
+msgid "Wood People"
+msgstr ""
+
+#. data/fight_modes.json: wood_herd.hint
+#. data/land_games.json: wood_people_herding.hint (how to play it)
+msgid "Wood People feel the ground shake. Tap the ground to push the ones near your tap away from it: herd them to the glowing fost stone, where they root, and keep them off the road."
+msgstr ""
+
+#. data/fight_modes.json: wood_herd.name
+#. data/land_games.json: wood_people_herding.name (a land game: Sinoi off the line)
+msgid "Wood People Herding"
+msgstr ""
+
+#: scripts/fight/modes/wood_herd.gd
+#, c-format
+msgid "Wood People left: %d"
 msgstr ""
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)

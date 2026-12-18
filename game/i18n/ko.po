@@ -190,6 +190,10 @@ msgstr "한 농부가 시노이의 모닥불을 함께 쓴다. 밤이 되자 소
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "물에 빠져 죽은 해시 Winga의 깃털이 낚싯줄에 걸렸다. 어느 대사관이든 해시 현상금의 증거로 받아 준다."
 
+#. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
+msgstr "우드 피플 몇이 덩굴로 땅을 더듬으며 느릿느릿 길을 건넌다. 근처 풀밭에서 포스트 돌이 반짝인다. 우드 피플은 그 돌에 끌린다."
+
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
 msgstr "주먹만 한 포스트 돌을 유리와 나무에 넣은 것. 짠물에서 빛나고, 짐승들이 가까이 오지 않는다."
@@ -4517,6 +4521,10 @@ msgstr "마지막 선물이 %d일 전에 도착했어요."
 msgid "Her last gift reached her today."
 msgstr "마지막 선물은 오늘 받았어요."
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Herd them to the stone"
+msgstr "돌로 몰아가기"
+
 msgid "Here"
 msgstr "여기"
 
@@ -6386,6 +6394,9 @@ msgstr "길 위"
 msgid "On the road to %s"
 msgstr "%s(으)로 가는 길"
 
+msgid "On the road! Tap behind them"
+msgstr "길에 나왔다! 뒤를 탭하세요"
+
 #, c-format
 msgid "On the road: %s"
 msgstr "길 위: %s"
@@ -7289,6 +7300,9 @@ msgstr "낚싯대, 릴, 채비. 마을 상인들에게서: 시노이가 여기�
 
 msgid "Room"
 msgstr "자리"
+
+msgid "Rooted!"
+msgstr "뿌리내렸다!"
 
 #. data/styles.json: rope.name (a look sold at a style shop)
 msgid "Rope & brass"
@@ -10180,6 +10194,10 @@ msgstr "기다리기"
 msgid "Wait for them to pass"
 msgstr "지나갈 때까지 기다리기"
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Wait for them to wander off"
+msgstr "떠날 때까지 기다리기"
+
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
 msgstr "줄 서서 기다리기"
@@ -10573,6 +10591,24 @@ msgstr "%d승 %d패"
 #. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
 msgid "Wood Hammering"
 msgstr "못 박기"
+
+#. data/road_events.json: wood_people.title (an event on the road; kid friendly, plain words)
+msgid "Wood People"
+msgstr "우드 피플"
+
+#. data/fight_modes.json: wood_herd.hint
+#. data/land_games.json: wood_people_herding.hint (how to play it)
+msgid "Wood People feel the ground shake. Tap the ground to push the ones near your tap away from it: herd them to the glowing fost stone, where they root, and keep them off the road."
+msgstr "우드 피플은 땅의 울림을 느낍니다. 땅을 탭하면 탭한 곳 근처의 우드 피플이 밀려납니다: 빛나는 포스트 돌로 몰아가면 뿌리를 내립니다. 길에는 못 나가게 하세요."
+
+#. data/fight_modes.json: wood_herd.name
+#. data/land_games.json: wood_people_herding.name (a land game: Sinoi off the line)
+msgid "Wood People Herding"
+msgstr "우드 피플 몰이"
+
+#, c-format
+msgid "Wood People left: %d"
+msgstr "남은 우드 피플: %d"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."

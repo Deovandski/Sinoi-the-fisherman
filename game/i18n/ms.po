@@ -190,6 +190,10 @@ msgstr "Seorang petani berkongsi unggun api Sinoi. Pada waktu malam, Soreno berp
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Bulu daripada Winga Hash yang lemas, tersangkut pada tali. Mana-mana kedutaan menerimanya sebagai bukti untuk ganjaran Hash."
 
+#. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
+msgstr "Beberapa Wood People melintas jalan perlahan-lahan, menyentuh tanah dengan sulur mereka. Sebiji Batu Fost berkilau dalam rumput berdekatan: mereka tertarik kepadanya."
+
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
 msgstr "Batu fost sebesar penumbuk, dalam kaca dan kayu. Ia bercahaya dalam air masin, dan binatang buas menjauhinya."
@@ -4517,6 +4521,10 @@ msgstr "Hadiah terakhirnya sampai %d hari lalu."
 msgid "Her last gift reached her today."
 msgstr "Hadiah terakhirnya sampai kepadanya hari ini."
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Herd them to the stone"
+msgstr "Giring mereka ke batu"
+
 msgid "Here"
 msgstr "Di sini"
 
@@ -6386,6 +6394,9 @@ msgstr "Di jalan"
 msgid "On the road to %s"
 msgstr "Dalam perjalanan ke %s"
 
+msgid "On the road! Tap behind them"
+msgstr "Di jalan! Ketik di belakang mereka"
+
 #, c-format
 msgid "On the road: %s"
 msgstr "Di jalan: %s"
@@ -7289,6 +7300,9 @@ msgstr "Joran, kekili dan kelengkapan, daripada pedagang bandar: yang Sinoi jadi
 
 msgid "Room"
 msgstr "Ruang"
+
+msgid "Rooted!"
+msgstr "Berakar!"
 
 #. data/styles.json: rope.name (a look sold at a style shop)
 msgid "Rope & brass"
@@ -10180,6 +10194,10 @@ msgstr "Tunggu mereka"
 msgid "Wait for them to pass"
 msgstr "Tunggu mereka lalu"
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Wait for them to wander off"
+msgstr "Tunggu mereka beredar"
+
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
 msgstr "Beratur"
@@ -10573,6 +10591,24 @@ msgstr "Menang %d, kalah %d"
 #. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
 msgid "Wood Hammering"
 msgstr "Ketuk Paku"
+
+#. data/road_events.json: wood_people.title (an event on the road; kid friendly, plain words)
+msgid "Wood People"
+msgstr "Wood People"
+
+#. data/fight_modes.json: wood_herd.hint
+#. data/land_games.json: wood_people_herding.hint (how to play it)
+msgid "Wood People feel the ground shake. Tap the ground to push the ones near your tap away from it: herd them to the glowing fost stone, where they root, and keep them off the road."
+msgstr "Wood People dapat rasa tanah bergegar. Ketik tanah untuk menolak yang dekat dengan ketikan anda menjauh: giring mereka ke Batu Fost yang bercahaya, tempat mereka berakar, dan jauhkan mereka dari jalan."
+
+#. data/fight_modes.json: wood_herd.name
+#. data/land_games.json: wood_people_herding.name (a land game: Sinoi off the line)
+msgid "Wood People Herding"
+msgstr "Menggiring Wood People"
+
+#, c-format
+msgid "Wood People left: %d"
+msgstr "Wood People yang tinggal: %d"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."

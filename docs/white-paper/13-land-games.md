@@ -154,6 +154,14 @@ Sinoi on his Egua, outrunning trouble (Fauna.md › Egua: the heavy horse that c
 - **On the road:** Run for It's events (the Blue Wozens by day, the Walking Skin, the Aldemeri bandits) play Ride for It when he owns an Egua: `mounted` on a land game names the game played on his Egua, and `load` asks for the backpack's fill. Wins and losses are the events' own.
 - Harder: a faster, surging threat and a thirstier Egua. The CPU, which canters while there's breath, gallops when the threat is close and walks and pets once the gap is safe, gets away every time with a light pack, and with a full one up to the hardest, where it never does *(the numbers are Claude's first guess)*.
 
+## Wood People Herding ([#751](https://github.com/Deovandski/Sinoi-the-fisherman/issues/751))
+
+Wood People are trees, kinda: they map their surroundings by their vines and by ground and wind vibrations, they're drawn to fost stones, and a fost stone jammed in their tops roots them in place (Beasts.md › Wood People, which also says they can be tricked into following you like a herd). Deovandski approved it on 2026-12-13.
+
+- **The game** (`wood_herd`, its own land engine, 25 seconds): a few Wood People amble towards the road along the bottom of the box. A tap on the ground sends a vibration that pushes the ones near it away from the tap, harder the closer they are; they also lean towards the fost stone when they're near it. One that reaches the stone roots there and the meter fills its share; one on the road drains it while it's there. Root them all to pass. A controller or the keyboard moves a cursor and taps with A.
+- **On the road:** a new event, **Wood People**, on the Buhraies Plains (the Buhraie made them) and in the Freeish Forests: wait for them to wander off (an energy bar) or herd them to the stone. Won: 1 XP and, 3 times in 10, a Loose Fost Stone (junk that's already in the game). Lost: 2 energy, going round them.
+- Harder: more of them, rocks in the way, and a stone that drifts. The CPU, which taps just past the one nearest the road on the far side from the stone, roots them most times on easy roads and about half the time at middling difficulty *(the numbers are Claude's first guess)*.
+
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
 Research by Deovandski and Claude. The stress test once had nobody win Ride the Swell in time. Wave Ride's retune (#338, a smooth landing fills 0.16, was 0.08) fixed that for the escape too, because the escape had no tuning of its own. That left a cliff: at the road's difficulty, a middling CPU (skill 5) won 1 ride in 30, and a good one (skill 7) won 27.

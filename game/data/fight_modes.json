@@ -453,6 +453,19 @@
 			"tuning": {"gaits": [0.5, 0.85, 1.15, 1.45], "chase": [0.78, 0.87], "surge": [0.15, 0.22], "tire": [0.08, 0.095], "load_weight": 0.8, "rest": 0.08, "pet": 0.3, "back": 0.35, "pace": 0.25, "safe": [0.45, 0.5], "fill": [0.06, 0.05], "drain": 0.03, "caught": [0.18, 0.22], "swipe": 10}
 		},
 		{
+			"id": "wood_herd",
+			"name": "Wood People Herding",
+			"script": "res://scripts/fight/modes/wood_herd.gd",
+			"land_only": true,
+			"ground": "4f6b3a",
+			"ground_lcd": "b4c090",
+			"fingers": 1,
+			"kind": "tap",
+			"hint": "Wood People feel the ground shake. Tap the ground to push the ones near your tap away from it: herd them to the glowing fost stone, where they root, and keep them off the road.",
+			"gap": 0,
+			"tuning": {"count": [3, 5], "rocks": [0, 3], "stone_move": [0, 12], "drift": [4, 6.5], "pull": 8, "sense": 40, "push": 75, "reach": 34, "root": 7, "cool": 0.3, "fill_all": 0.7, "drain": [0.04, 0.07], "bot_pace": 0.5}
+		},
+		{
 			"id": "smoke_read",
 			"name": "Read the Smoke",
 			"script": "res://scripts/fight/modes/smoke_read.gd",

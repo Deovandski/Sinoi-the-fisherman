@@ -190,6 +190,10 @@ msgstr "Một người nông dân ngồi chung đống lửa trại với Sinoi.
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Một chiếc lông của một con Winga Hash chết đuối, mắc vào dây câu. Đại sứ quán nào cũng nhận làm bằng chứng cho tiền thưởng Hash."
 
+#. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
+msgstr "Vài Wood People lững thững băng qua đường, dùng dây leo dò mặt đất. Một viên Đá Fost lấp lánh trong cỏ gần đó: chúng bị nó thu hút."
+
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
 msgstr "Một viên đá fost cỡ nắm tay, bọc kính và gỗ. Nó sáng trong nước mặn, và thú dữ tránh xa."
@@ -4517,6 +4521,10 @@ msgstr "Món quà cuối cùng đến với bé %d ngày trước."
 msgid "Her last gift reached her today."
 msgstr "Món quà gần nhất đã đến tay bé hôm nay."
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Herd them to the stone"
+msgstr "Lùa chúng đến viên đá"
+
 msgid "Here"
 msgstr "Ở đây"
 
@@ -6386,6 +6394,9 @@ msgstr "Trên đường"
 msgid "On the road to %s"
 msgstr "Trên đường đến %s"
 
+msgid "On the road! Tap behind them"
+msgstr "Trên đường! Chạm phía sau chúng"
+
 #, c-format
 msgid "On the road: %s"
 msgstr "Trên đường: %s"
@@ -7289,6 +7300,9 @@ msgstr "Cần câu, máy câu và đồ nghề, từ các thương nhân trong t
 
 msgid "Room"
 msgstr "Chỗ"
+
+msgid "Rooted!"
+msgstr "Đã bén rễ!"
 
 #. data/styles.json: rope.name (a look sold at a style shop)
 msgid "Rope & brass"
@@ -10180,6 +10194,10 @@ msgstr "Đợi họ"
 msgid "Wait for them to pass"
 msgstr "Đợi chúng đi qua"
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Wait for them to wander off"
+msgstr "Chờ chúng đi chỗ khác"
+
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
 msgstr "Xếp hàng"
@@ -10573,6 +10591,24 @@ msgstr "Thắng %d, thua %d"
 #. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
 msgid "Wood Hammering"
 msgstr "Đóng đinh"
+
+#. data/road_events.json: wood_people.title (an event on the road; kid friendly, plain words)
+msgid "Wood People"
+msgstr "Wood People"
+
+#. data/fight_modes.json: wood_herd.hint
+#. data/land_games.json: wood_people_herding.hint (how to play it)
+msgid "Wood People feel the ground shake. Tap the ground to push the ones near your tap away from it: herd them to the glowing fost stone, where they root, and keep them off the road."
+msgstr "Wood People cảm nhận được mặt đất rung. Chạm xuống đất để đẩy những con ở gần chỗ chạm ra xa: lùa chúng đến viên Đá Fost đang sáng, nơi chúng bén rễ, và giữ chúng tránh xa con đường."
+
+#. data/fight_modes.json: wood_herd.name
+#. data/land_games.json: wood_people_herding.name (a land game: Sinoi off the line)
+msgid "Wood People Herding"
+msgstr "Lùa Wood People"
+
+#, c-format
+msgid "Wood People left: %d"
+msgstr "Wood People còn lại: %d"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
