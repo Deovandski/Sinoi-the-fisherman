@@ -110,16 +110,32 @@ func has_autoplay() -> bool:
 	return true
 
 
-## Throws when the aim is close to the fish's middle.
-func autoplay(_delta: float) -> Dictionary:
-	if _reload > 0.0:
+## Throws as the aim passes closest to the fish's middle (the health pass:
+## throwing the moment it came within reach hit the fish's edge, so the best
+## player filled less than a late one). Takes any hit before the fish dives
+## (issue #338: on hard, with the aim bobbing, the middle seldom came in time).
+var _auto_rel := Vector2.INF
+
+
+func autoplay(delta: float) -> Dictionary:
+	var rel := aim - fish
+	var last := _auto_rel
+	_auto_rel = rel
+	if _reload > 0.0 or last == Vector2.INF or delta <= 0.0:
 		return {}
-	# Waits for the middle, but takes any hit before the fish dives (issue
-	# #338: on hard, with the aim bobbing, the middle seldom came in time).
 	var picky := 0.45 if _wait < num("patience", 5.0) * 0.5 else 0.85
-	if aim.distance_to(fish) < fish_radius() * picky:
-		var at := button().get_center()
-		return {"touches": [[0, at, true], [0, at, false]]}
+	var r := fish_radius()
+	if rel.length() >= r:
+		return {}
+	# Where it's heading: the closest it will come, and when.
+	var v := (rel - last) / delta
+	var soon := 0.0 if v.length_squared() < 0.0001 else -rel.dot(v) / v.length_squared()
+	var closest := (rel + v * clampf(soon, 0.0, 1.0)).length()
+	# Throw now if this is as close as it gets (or close enough to the middle).
+	if soon <= delta or rel.length() < r * 0.15 or (closest > r * picky and rel.length() < r * picky):
+		if rel.length() < r * picky or soon <= delta and rel.length() < r * 0.85:
+			var at := button().get_center()
+			return {"touches": [[0, at, true], [0, at, false]]}
 	return {}
 
 
