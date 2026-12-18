@@ -40,6 +40,9 @@ var cue := ""
 ## (#596: Reef Slide boxed in). The trip spends them on the Time Keeper,
 ## through FightStage.take_lost_seconds().
 var lost_seconds := 0.0
+## Seconds left on a land game's clock (#746), told by LandGameRun every
+## frame; -1 when there's none (a fish fight).
+var clock_left := -1.0
 ## Which way the cue says to turn, drawn as a curved arrow right after its
 ## text (issue #413): 1 clockwise, -1 anticlockwise, 0 none.
 var cue_turn := 0
@@ -265,6 +268,12 @@ var on_buttons := false
 ## starts fresh (#612: Wake Trail's wake).
 func fish_ended() -> void:
 	pass
+
+
+## A land game decided by the score when its clock runs out (#746:
+## Territory Snipping) says whether Sinoi won; any other loses on time.
+func won_at_time_up() -> bool:
+	return false
 
 
 ## Left-handed layout (#610): this game's own control strip sits on the other

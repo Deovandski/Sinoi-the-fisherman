@@ -61,6 +61,7 @@ func _init() -> void:
 	_stealball()
 	_patch_the_boat()
 	_read_the_smoke()
+	_territory_snipping()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -568,6 +569,58 @@ func _read_the_smoke() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "read_the_smoke", "land": true}, 3, 5, 950 + i).caught)
 	_check(won >= 8, "a careful reader gets through on the road's difficulty (%d of 10)" % won)
+
+
+## Territory Snipping (#746): the World Lore's dart game in the tavern, on
+## the Playground's board: a dart claims, a dart on the other's cancels both,
+## smaller is worth more, more points when the 25-second clock runs out wins.
+func _territory_snipping() -> void:
+	_check(FightCatalog.land_only("territory_snip") and LandGames.entry("territory_snipping").engine == "territory_snip", "Territory Snipping is a land game on its own engine")
+	_check(Tavern.games().any(func(g): return str(g.game) == "territory_snipping"), "it's played in the tavern")
+	_check(is_equal_approx(float(LandGames.rules("territory_snipping").time), 25.0), "on the lore's 25-second clock")
+	var mode: FightMode = FightCatalog.create("territory_snip", 120.0, {"seed": 4, "scatter": 0.0, "rival_saves": 0}, 0.3)
+	_check(int(mode.left.you) == 10 and int(mode.left.rival) == 10, "10 darts each")
+	var c: Vector2 = mode.center()
+	_check(int(mode.zone_at(c).value) == 10 and int(mode.zone_at(c + Vector2(mode.radius() * 0.8, 0)).value) == 1, "the tiny centre is worth the most, the big outer ground the least")
+	_check(mode.zone_at(c + Vector2(mode.radius() * 1.2, 0)).is_empty(), "off the board is nothing")
+	mode.touch(0, c, true)
+	_check(int(mode.scores().you) == 10, "a dart claims its territory")
+	mode._land("rival", c)
+	_check(int(mode.scores().you) == 0 and int(mode.scores().rival) == 0, "a dart where the other's is cancels both")
+	# Each town's regular has his own habit, the same every night.
+	var save := {"location": "Forway", "play": {"day": 3}}
+	var later := {"location": "Forway", "play": {"day": 9}}
+	_check(Tavern.overrides(save, "territory_snipping").has("habit") and Tavern.regular(save, "territory_snipping") == Tavern.regular(later, "territory_snipping"), "a town's regular keeps his habit night after night")
+	var habits := {}
+	for town in ["Forway", "Sanbi", "Gandew", "Freeish", "Waterfall", "Cruro"]:
+		habits[Tavern.regular({"location": town}, "territory_snipping")] = true
+	_check(habits.size() >= 2, "towns have different regulars")
+	# The habits show where he throws.
+	var outer := 0
+	var centre := 0
+	var other_outer := 0
+	var other_centre := 0
+	for i in 5:
+		var a: FightMode = FightCatalog.create("territory_snip", 120.0, {"seed": 40 + i, "habit": 0, "rival_saves": 0}, 0.3)
+		var b: FightMode = FightCatalog.create("territory_snip", 120.0, {"seed": 40 + i, "habit": 1, "rival_saves": 0}, 0.3)
+		for k in 8:
+			a._rival_throw()
+			b._rival_throw()
+		centre += a.darts.filter(func(d): return int(a.zones[int(d.zone)].value) >= 5).size()
+		other_centre += b.darts.filter(func(d): return int(b.zones[int(d.zone)].value) >= 5).size()
+		outer += b.darts.filter(func(d): return int(b.zones[int(d.zone)].value) <= 1).size()
+		other_outer += a.darts.filter(func(d): return int(a.zones[int(d.zone)].value) <= 1).size()
+	_check(centre > other_centre * 2 and outer > other_outer * 2, "the centre-lover goes for the middle, the other for the big ground (%d vs %d, %d vs %d)" % [centre, other_centre, outer, other_outer])
+	# Time's up: more points wins, a draw loses.
+	var up: FightMode = FightCatalog.create("territory_snip", 120.0, {"seed": 5, "scatter": 0.0}, 0.3)
+	up.touch(0, up.center(), true)
+	_check(up.won_at_time_up(), "ahead when the clock runs out: a win")
+	up._land("rival", up.center())
+	_check(not up.won_at_time_up(), "a draw: the house keeps the pot")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "territory_snipping", "land": true}, 3, 5, 970 + i).caught)
+	_check(won >= 6, "a thoughtful thrower wins most nights on the tavern's difficulty (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

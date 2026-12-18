@@ -171,6 +171,9 @@ msgstr "一种会把猎物震晕的深水石首鱼。熬过它的嗡鸣，在方
 msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
 msgstr "拳头大小的扎实蛋糕，起源于有人被齿轮夹掉了一根手指。冒险必备。"
 
+msgid "A draw: the house keeps the pot"
+msgstr "平局：赌注归店家"
+
 #. data/crafting.json: rusiara_whistle.what (what it does)
 msgid "A dried Rusiara bladder that still hums when blown into: a musical whistle."
 msgstr "晒干的鲁西亚拉鳔，吹进去还会嗡嗡响：一支乐器哨子。"
@@ -1671,6 +1674,9 @@ msgstr "去不了"
 
 msgid "Cancel"
 msgstr "取消"
+
+msgid "Cancelled!"
+msgstr "抵消！"
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -6213,6 +6219,9 @@ msgstr "泰斯蒂利夫外海"
 msgid "Off the beat"
 msgstr "没踩上节拍"
 
+msgid "Off the board"
+msgstr "脱靶"
+
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
 msgstr "特赖安格尔外海"
@@ -8801,6 +8810,11 @@ msgstr "点一个地方，看看怎么去。"
 msgid "Tap a snack to eat it."
 msgstr "点一下零食就能吃掉。"
 
+#. data/fight_modes.json: territory_snip.hint
+#. data/land_games.json: territory_snipping.hint (how to play it)
+msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
+msgstr "点一块领地，把飞镖投过去。飞镖会占下所在的领地；落在对手飞镖所在的领地上，双方的飞镖一起作废。领地越小，分值越高。大家同时投。"
+
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "点一个海域。每个海域都是一片不同的水域。"
 
@@ -8907,6 +8921,11 @@ msgstr "待定"
 
 msgid "Tent"
 msgstr "帐篷"
+
+#. data/fight_modes.json: territory_snip.name
+#. data/land_games.json: territory_snipping.name (a land game: Sinoi off the line)
+msgid "Territory Snipping"
+msgstr "特里托里斯尼平"
 
 msgid "Testing"
 msgstr "测试中"
@@ -9264,6 +9283,9 @@ msgstr "珍珠在下面的戒指上方摇摆。等它在戒指正中上方时点
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "你在日志里追踪的任务。点一下打开。"
+
+msgid "The rival takes it"
+msgstr "对手赢了"
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
@@ -10477,6 +10499,10 @@ msgstr "*哈欠* …眼’皮’沉…"
 msgid "*yawn* …nigh’"
 msgstr "*哈欠* …晚’了’"
 
+#, c-format
+msgid "You %d · Rival %d"
+msgstr "你 %d · 对手 %d"
+
 msgid "You are here"
 msgstr "你在这里"
 
@@ -10518,6 +10544,9 @@ msgstr "你欠福威 %s"
 #, c-format
 msgid "You owe him %s"
 msgstr "你欠他 %s"
+
+msgid "You win the board!"
+msgstr "靶盘归你了！"
 
 #, c-format
 msgid "You're on the %s."
