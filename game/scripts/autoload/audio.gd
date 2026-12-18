@@ -160,6 +160,7 @@ func music(name: String) -> void:
 	var s := _stream_at(_at)
 	if s != null:
 		_cross_to(s)
+		_collect(_playlist[_at])
 
 
 ## The playlist's track at `i`: looping when it's the only one.
@@ -186,6 +187,21 @@ func _next_track() -> void:
 	var s := _stream_at(_at)
 	if s != null:
 		_cross_to(s)
+		_collect(_playlist[_at])
+
+
+## A song starts: the song collection notes it (issue #953), and the save is
+## written the first time so it's kept. Not in Dev Mode or a Debug › Story
+## preview, which leave the save as it was.
+func _collect(track: String) -> void:
+	if StoryPreview.active:   # Debug › Story leaves the save as it was (#322)
+		return
+	var scene := get_tree().current_scene
+	if scene != null and scene.scene_file_path.ends_with("debug.tscn"):   # Dev Mode isn't play, as with achievements (#731)
+		return
+	var sm := get_node_or_null("/root/SaveManager")
+	if sm != null and Jukebox.collect(sm.data, track):
+		sm.save_local()
 
 
 func _process(_delta: float) -> void:

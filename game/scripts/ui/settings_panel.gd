@@ -99,6 +99,7 @@ func show_group(id: String) -> void:
 		"sounds":
 			box.add_child(_slider_row(tr("Music"), "music_volume", ""))
 			box.add_child(_slider_row(tr("Sound effects"), "sounds_volume", "coin"))
+			box.add_child(_jukebox_row())
 			box.add_child(_soundtrack_row())
 		"language":
 			box.add_child(_language_row())
@@ -311,6 +312,45 @@ func _slider_row(title: String, key: String, sample: String) -> VBoxContainer:
 			Sound.play(sample)
 		_save())
 	col.add_child(slider)
+	return col
+
+
+## Home screen song (issue #953): the songs heard so far, by title, and the
+## ones not heard yet as "???". Pick one for the home screen, or By vibe.
+func _jukebox_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	var sm := get_node_or_null("/root/SaveManager")
+	var save: Dictionary = sm.data if sm != null else {}
+	var all := MusicCatalog.all()
+	var heard := Jukebox.heard(save)
+	col.add_child(label(tr("Home screen song"), 8, Color("eef6fa")))
+	col.add_child(label(tr_n("%d of %d song collected. Each one is yours the first time it plays.", "%d of %d songs collected. Each one is yours the first time it plays.", all.size()) % [all.filter(func(t): return heard.has(t)).size(), all.size()], 7, Color("9fc3d6"), true))
+	var buttons := {}
+	var mark := func() -> void:
+		var picked := Jukebox.pick(save) if heard.has(Jukebox.pick(save)) else ""
+		for id in buttons:
+			(buttons[id] as Button).set_pressed_no_signal(id == picked)
+	var choose := func(id: String) -> void:
+		Jukebox.set_pick(save, id)
+		_save()
+		mark.call()
+		# On the home screen, the pick plays now.
+		var scene := get_tree().current_scene
+		if scene != null and scene.scene_file_path.ends_with("main.tscn"):
+			Sound.music(Jukebox.home_track(save))
+	var by_vibe := UiParts.small_button(tr("By vibe"), func(): choose.call(""))
+	by_vibe.toggle_mode = true
+	buttons[""] = by_vibe
+	col.add_child(by_vibe)
+	for id in all:
+		var known := heard.has(id)
+		var b := UiParts.small_button(MusicCatalog.title_of(id) if known else "???", func(): choose.call(id))
+		b.toggle_mode = true
+		b.disabled = not known
+		buttons[id] = b
+		col.add_child(b)
+	mark.call()
 	return col
 
 

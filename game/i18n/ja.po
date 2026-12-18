@@ -1790,6 +1790,9 @@ msgstr "たき火のそばで。"
 msgid "By the roadside, Sinoi picks some %s (%d)."
 msgstr "道ばたで、シノイは%sを少し摘んだ（%d）。"
 
+msgid "By vibe"
+msgstr "雰囲気で"
+
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
 msgstr "カジオカと揚げ魚"
@@ -2608,6 +2611,11 @@ msgstr "ハート %d / %d"
 #, c-format
 msgid "%d of %d pearls to the next heart."
 msgstr "次のハートまで %d / %d パール。"
+
+#, c-format
+msgid "%d of %d song collected. Each one is yours the first time it plays."
+msgid_plural "%d of %d songs collected. Each one is yours the first time it plays."
+msgstr[0] "%d / %d 曲を収集。初めて流れたときに手に入るよ。"
 
 #, c-format
 msgid "%d pearl"
@@ -5044,6 +5052,9 @@ msgstr "%s の自宅"
 
 msgid "Home screen sky"
 msgstr "ホーム画面の空"
+
+msgid "Home screen song"
+msgstr "ホーム画面の曲"
 
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"

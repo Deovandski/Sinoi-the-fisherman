@@ -2055,6 +2055,10 @@ msgstr ""
 msgid "By the roadside, Sinoi picks some %s (%d)."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "By vibe"
+msgstr ""
+
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
 msgstr ""
@@ -3023,6 +3027,13 @@ msgstr ""
 #, c-format
 msgid "%d of %d pearls to the next heart."
 msgstr ""
+
+#: scripts/ui/settings_panel.gd
+#, c-format
+msgid "%d of %d song collected. Each one is yours the first time it plays."
+msgid_plural "%d of %d songs collected. Each one is yours the first time it plays."
+msgstr[0] ""
+msgstr[1] ""
 
 #: scripts/balls.gd
 #, c-format
@@ -5846,6 +5857,10 @@ msgstr ""
 
 #: scripts/map/styles.gd
 msgid "Home screen sky"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Home screen song"
 msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).

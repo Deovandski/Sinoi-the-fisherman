@@ -19,7 +19,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 90
+const VERSION := 91
 ## Imports only (the game's own save has no limit). 32 MB is far beyond any
 ## real save, and a wrong file (a video, say) is turned away by its size before
 ## it's read (issue #134; it was 1 MB; checked before reading since #636).
@@ -60,6 +60,8 @@ static func default_data() -> Dictionary:
 		"catches_rolled": 0,
 		# One entry per fish species caught (see Journal.record()).
 		"journal": {},
+		# The songs heard so far (issue #953, the jukebox), kept over a new game.
+		"songs_heard": [],
 		"settings": {
 			"timing_forgiveness": 0,
 			"left_handed": false,
@@ -73,6 +75,8 @@ static func default_data() -> Dictionary:
 			"battery_saver": false,
 			# The day in review before bed (issue #937). On by default.
 			"day_review": true,
+			# The home screen's song (issue #953): "" plays it by vibe.
+			"home_song": "",
 		},
 		# Where Sinoi is on the world map (a place id in data/places.json).
 		"location": Travel.start(),

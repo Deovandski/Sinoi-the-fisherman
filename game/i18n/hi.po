@@ -1795,6 +1795,9 @@ msgstr "अलाव के पास।"
 msgid "By the roadside, Sinoi picks some %s (%d)."
 msgstr "सड़क किनारे, सिनोई थोड़े %s तोड़ता है (%d)।"
 
+msgid "By vibe"
+msgstr "माहौल के हिसाब से"
+
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
 msgstr "तली मछली के साथ कैडियोका"
@@ -2635,6 +2638,12 @@ msgstr "%d / %d दिल"
 #, c-format
 msgid "%d of %d pearls to the next heart."
 msgstr "अगले दिल तक %d / %d पर्ल।"
+
+#, c-format
+msgid "%d of %d song collected. Each one is yours the first time it plays."
+msgid_plural "%d of %d songs collected. Each one is yours the first time it plays."
+msgstr[0] "%d गाना जमा हुआ, कुल %d में से। हर गाना पहली बार बजते ही आपका हो जाता है।"
+msgstr[1] "%d गाने जमा हुए, कुल %d में से। हर गाना पहली बार बजते ही आपका हो जाता है।"
 
 #, c-format
 msgid "%d pearl"
@@ -5089,6 +5098,9 @@ msgstr "%s में घर"
 
 msgid "Home screen sky"
 msgstr "होम स्क्रीन का आसमान"
+
+msgid "Home screen song"
+msgstr "होम स्क्रीन का गाना"
 
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"

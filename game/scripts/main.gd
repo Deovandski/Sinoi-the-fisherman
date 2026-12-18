@@ -36,7 +36,7 @@ func _ready() -> void:
 	SaveManager.message.connect(_show_status)
 	_watch_for_web_update()
 	_refresh()
-	Sound.music("title")
+	Sound.music(Jukebox.home_track(SaveManager.data))   # the jukebox's pick, or by vibe (#953)
 	# The game closed unexpectedly last time: offer to report it (issue #475).
 	if BugReport.crashed():
 		(func(): ReportPanel.show_for(self, true)).call_deferred()
