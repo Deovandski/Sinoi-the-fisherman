@@ -193,6 +193,26 @@ From the minigame proposals of 2026-12-13 (item F1), approved by Deovandski with
 - **Which fish:** strong runners, the ticket's pick. A third section for the **Bagnazu** (a heavy catfish) and the **Samiena** (the laughing shark), and a fourth and third for their Hash versions; the Samiena and the Hash versions reach the drag. Claude's pick.
 - **Balance** (the CPU player, 6 fights a cell): difficulties 0 and 5 caught by every skill; difficulty 6 (the drag comes in) five in six at skill 0; difficulty 10 two in six at skill 0, five in six at skill 5, all at skill 10. Claude's first numbers in `fight_modes.json`.
 
+## Net It and Read the Water ([#740](https://github.com/Deovandski/Sinoi-the-fisherman/issues/740))
+
+From the minigame proposals of 2026-12-13 (items F8 and F9), approved by Deovandski with no changes: two short beats around a fight. His picks on 2026-12-18 are below.
+
+**Net It** (mode id `net_it`): the finish of a big fish's fight. Carrying the catch out of the boat is the World Lore's Fisherman (Professions.md).
+- **How it plays:** the tired fish breaches beside the boat, from a swirl in the water to where it will land. Hold a finger to put the landing net in the water, slide it under where the fish will land, and let go to lift as it drops in. Netted, the meter fills a big step; two good nets land most fish. A miss (lifted too soon, too late, or in the wrong place) drains it, and the fish leaps again: the "one more short section" of the proposal, inside the same section.
+- **Easy:** a faint ripple shows where it will land, a big net and a long lift window. **Harder:** a faster breach, a smaller net and a shorter window.
+- **Touch, controller, keyboard:** a Slide game, one finger. A controller slides the net with the stick and lifts with A (#592); the keyboard's arrows and Space or K do the same. **Generous timing** widens the lift window.
+- **Which fish** (Deovandski: "Heavy fish 1 m and up"): the last section of every fish whose size reaches 100 cm, and of the Hash versions of those, at the range of the fish's own last section. That's 48 fish.
+- **Balance** (the CPU player, 6 fights a cell): every skill lands it at difficulties 0 and 5; at 10, all at skills 5 and 10, none at skill 0. A short finisher, easy until the hard end. Claude's first numbers in `fight_modes.json`.
+
+**Read the Water** (`scripts/fight/water_read.gd`): before the cast, not a fight-box game. Sinoi's Wozefaries blood senses fish and weather (Characters.md).
+- **When** (Deovandski): before the first cast at a spot each day. It isn't saved: after a fresh start of the game the same spot may offer it again that day.
+- **How it plays:** the fight box shows the water and its signs: a seam where two currents meet (a dark line), a line of foam (white dots), the shade of a bank (a dark patch). Tap where they meet. "Fish hold here!" shows the spot; a pick elsewhere shows "Not there" and the spot.
+- **A good read** (Deovandski: both): the bite comes sooner (the wait × 0.6) and the fish's first section is a little easier (0.1 off its difficulty). Both numbers are in `trips.json` › `clock` › `water_read`.
+- **Harder** at night and on water high on Hash fish: fewer signs, fainter, and up to two decoys.
+- **Skippable:** a Skip button, and B or Esc. No time passes while reading.
+- **Rolls:** the signs are a seeded roll of the day and the spot (#636), the same in every game.
+- **Controller:** a cursor on the stick (the keyboard's arrows), A (Enter, Space) picks. **Generous timing** widens a good read.
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

@@ -3338,6 +3338,9 @@ msgstr "鱼要交给鱼贩"
 msgid "Fish Gut Hostel"
 msgstr "鱼肠旅舍"
 
+msgid "Fish hold here!"
+msgstr "鱼就在这里！"
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "鱼粉"
@@ -5504,6 +5507,9 @@ msgstr "生活"
 msgid "Life 'n' Oasis Resort"
 msgstr "生命与绿洲度假村"
 
+msgid "Lift!"
+msgstr "抬起！"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "轻型"
@@ -5925,6 +5931,9 @@ msgstr "失误"
 msgid "Missed"
 msgstr "没中"
 
+msgid "Missed it!"
+msgstr "没接住！"
+
 msgid "Missed the net"
 msgstr "没网住"
 
@@ -6097,9 +6106,16 @@ msgstr "得’卖’点’啥’"
 msgid "Net"
 msgstr "网"
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr "抄网"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "网捞"
+
+msgid "Netted!"
+msgstr "进网了！"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
@@ -6365,6 +6381,9 @@ msgstr "未保存。"
 
 msgid "Not sold here"
 msgstr "这里不卖"
+
+msgid "Not there"
+msgstr "不在那里"
 
 msgid "Not tonight"
 msgstr "今晚不了"
@@ -7305,6 +7324,9 @@ msgstr "辨读烟雾"
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
 msgstr "辨读烟雾"
+
+msgid "Read the water"
+msgstr "观察水面"
 
 msgid "Ready"
 msgstr "就绪"
@@ -8551,6 +8573,9 @@ msgstr "露宿（免费）"
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "滑动引导"
+
+msgid "Slide the net"
+msgstr "滑动抄网"
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -9871,6 +9896,10 @@ msgstr "塔鲁卡帕护符撑住了：西诺伊过关了！"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "时计以半个 timehunk 报时。你钓鱼和等鱼咬钩时它就会走：从蒙纳洛起是夜晚，有更难钓的鱼，比如哈什鱼，卖得更贵。点手表了解更多。"
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr "疲惫的鱼在船边跃起。按住把抄网放进水里，滑到它要落下的地方，等它落进来时松手抬网。"
+
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "城里的市场：卖鱼，买装备、营地、斯廷和埃瓜，找裁缝或吃饭。! 表示收购哈什鱼。"
 
@@ -10483,6 +10512,9 @@ msgstr "呃’—溜’了’"
 msgid "Ugh’—stron’un’"
 msgstr "呃’—劲’儿’真’大’"
 
+msgid "Under it!"
+msgstr "到它下面！"
+
 #. data/achievements.json: under_the_stars.name
 msgid "Under the Stars"
 msgstr "星空之下"
@@ -10795,6 +10827,9 @@ msgstr "地点"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "西诺伊今晚睡在哪里？"
+
+msgid "Where seams, foam and shade meet"
+msgstr "水流交界、泡沫与阴影交汇处"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

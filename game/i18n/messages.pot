@@ -3887,6 +3887,10 @@ msgstr ""
 msgid "Fish Gut Hostel"
 msgstr ""
 
+#: scripts/fight/water_read.gd
+msgid "Fish hold here!"
+msgstr ""
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr ""
@@ -6394,6 +6398,10 @@ msgstr ""
 msgid "Life 'n' Oasis Resort"
 msgstr ""
 
+#: scripts/fight/modes/net_it.gd
+msgid "Lift!"
+msgstr ""
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr ""
@@ -6895,6 +6903,10 @@ msgstr ""
 msgid "Missed"
 msgstr ""
 
+#: scripts/fight/modes/net_it.gd
+msgid "Missed it!"
+msgstr ""
+
 #: scripts/fight/modes/weed_cut.gd
 msgid "Missed the net"
 msgstr ""
@@ -7105,8 +7117,16 @@ msgstr ""
 msgid "Net"
 msgstr ""
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr ""
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
+msgstr ""
+
+#: scripts/fight/modes/net_it.gd
+msgid "Netted!"
 msgstr ""
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
@@ -7439,6 +7459,10 @@ msgstr ""
 
 #: scripts/map/market_counter.gd
 msgid "Not sold here"
+msgstr ""
+
+#: scripts/fight/water_read.gd
+msgid "Not there"
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -8543,6 +8567,10 @@ msgstr ""
 
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
+msgstr ""
+
+#: scripts/fight/water_read.gd
+msgid "Read the water"
 msgstr ""
 
 #: scripts/fight/game_status.gd
@@ -9986,6 +10014,7 @@ msgstr ""
 msgid "Skewer: tap when it lines up"
 msgstr ""
 
+#: scripts/fight/water_read.gd
 #: scripts/intro.gd
 #: scripts/itanema.gd
 #: scripts/winga_mail_screen.gd
@@ -10034,6 +10063,10 @@ msgstr ""
 
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
+msgstr ""
+
+#: scripts/fight/modes/net_it.gd
+msgid "Slide the net"
 msgstr ""
 
 #. data/fight_modes.json: depth_lane.hint
@@ -10335,6 +10368,7 @@ msgstr ""
 msgid "Splash"
 msgstr ""
 
+#: scripts/fight/modes/net_it.gd
 #: scripts/fight/modes/wave_ride.gd
 msgid "Splash!"
 msgstr ""
@@ -11559,6 +11593,10 @@ msgstr ""
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr ""
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr ""
@@ -12000,6 +12038,7 @@ msgstr ""
 
 #: scripts/fight/modes/chum_line.gd
 #: scripts/fight/modes/fake_lips.gd
+#: scripts/fight/modes/net_it.gd
 msgid "Too soon!"
 msgstr ""
 
@@ -12288,6 +12327,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Ugh, a strong one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ugh’—stron’un’"
+msgstr ""
+
+#: scripts/fight/modes/net_it.gd
+msgid "Under it!"
 msgstr ""
 
 #. data/achievements.json: under_the_stars.name
@@ -12650,6 +12693,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Where does Sinoi sleep tonight?"
+msgstr ""
+
+#: scripts/fight/water_read.gd
+msgid "Where seams, foam and shade meet"
 msgstr ""
 
 #. data/water_map.json: S4.where

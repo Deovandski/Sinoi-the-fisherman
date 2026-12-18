@@ -3373,6 +3373,9 @@ msgstr "मछलियाँ मछली ख़रीदार के पा�
 msgid "Fish Gut Hostel"
 msgstr "मछली-अँतड़ी हॉस्टल"
 
+msgid "Fish hold here!"
+msgstr "मछलियाँ यहाँ हैं!"
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "फ़िश मील"
@@ -5547,6 +5550,9 @@ msgstr "जीवन"
 msgid "Life 'n' Oasis Resort"
 msgstr "ज़िंदगी 'न' नख़लिस्तान रिज़ॉर्ट"
 
+msgid "Lift!"
+msgstr "उठाओ!"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "हल्की"
@@ -5969,6 +5975,9 @@ msgstr "चूक"
 msgid "Missed"
 msgstr "चूक गए"
 
+msgid "Missed it!"
+msgstr "चूक गए!"
+
 msgid "Missed the net"
 msgstr "जाल चूका"
 
@@ -6141,9 +6150,16 @@ msgstr "कुछ’बेचना’पड़ेगा’"
 msgid "Net"
 msgstr "जाल"
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr "लैंडिंग जाल"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "जाल का झाड़ू"
+
+msgid "Netted!"
+msgstr "जाल में आ गई!"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
@@ -6409,6 +6425,9 @@ msgstr "सेव नहीं हुई।"
 
 msgid "Not sold here"
 msgstr "यहाँ नहीं बिकता"
+
+msgid "Not there"
+msgstr "वहाँ नहीं"
 
 msgid "Not tonight"
 msgstr "आज रात नहीं"
@@ -7353,6 +7372,9 @@ msgstr "धुआँ पढ़ो"
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
 msgstr "धुआँ पढ़ो"
+
+msgid "Read the water"
+msgstr "पानी पढ़ो"
 
 msgid "Ready"
 msgstr "तैयार"
@@ -8606,6 +8628,9 @@ msgstr "खुले में सोएँ (मुफ़्त)"
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "स्लाइड गाइड"
+
+msgid "Slide the net"
+msgstr "जाल खिसकाओ"
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -9927,6 +9952,10 @@ msgstr "तारुकापा ताबीज़ टिका रहा: स�
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "समयपाल आधे timehunk में समय बताता है। यह तब चलता है जब आप मछली पकड़ते और काँटे पर मछली का इंतज़ार करते हैं: मोनालो से रात होती है, हैश मछलियों जैसी कठिन मछलियों के साथ, जो ज़्यादा दाम देती हैं। और जानने के लिए घड़ी पर टैप करें।"
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr "थकी मछली नाव के पास उछलती है। जाल को पानी में रखने के लिए दबाए रखो और उसे वहाँ खिसकाओ जहाँ वह गिरेगी, फिर उसके गिरते ही छोड़कर जाल उठाओ।"
+
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "शहर का बाज़ार: मछली बेचें, सामान, डेरे, स्टीन और एगुआ ख़रीदें, दर्ज़ी के पास जाएँ या खाना खाएँ। ! का मतलब है कि यह हैश मछलियाँ ख़रीदता है।"
 
@@ -10540,6 +10569,9 @@ msgstr "उफ़’—फिसल’गई’"
 msgid "Ugh’—stron’un’"
 msgstr "उफ़’—तग’ड़ी’है’"
 
+msgid "Under it!"
+msgstr "उसके नीचे!"
+
 #. data/achievements.json: under_the_stars.name
 msgid "Under the Stars"
 msgstr "तारों के नीचे"
@@ -10854,6 +10886,9 @@ msgstr "कहाँ"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "आज रात सिनोई कहाँ सोएगा?"
+
+msgid "Where seams, foam and shade meet"
+msgstr "जहाँ धारा की सीमा, झाग और छाया मिलते हैं"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

@@ -3513,6 +3513,9 @@ msgstr "السمك يذهب إلى تاجر السمك"
 msgid "Fish Gut Hostel"
 msgstr "نُزل أحشاء السمك"
 
+msgid "Fish hold here!"
+msgstr "السمك هنا!"
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "مسحوق السمك"
@@ -5719,6 +5722,9 @@ msgstr "الحياة"
 msgid "Life 'n' Oasis Resort"
 msgstr "منتجع الحياة والواحة"
 
+msgid "Lift!"
+msgstr "ارفع!"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "خفيفة"
@@ -6145,6 +6151,9 @@ msgstr "أخطأت"
 msgid "Missed"
 msgstr "فاتتك"
 
+msgid "Missed it!"
+msgstr "فاتتك!"
+
 msgid "Missed the net"
 msgstr "أفلتت الشبكة"
 
@@ -6317,9 +6326,16 @@ msgstr "لازم’أبيع’حاجة’"
 msgid "Net"
 msgstr "شبكة"
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr "شبكة الإنزال"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "كنس الشبكة"
+
+msgid "Netted!"
+msgstr "في الشبكة!"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
@@ -6585,6 +6601,9 @@ msgstr "لم تُحفظ."
 
 msgid "Not sold here"
 msgstr "لا يُباع هنا"
+
+msgid "Not there"
+msgstr "ليس هناك"
 
 msgid "Not tonight"
 msgstr "ليس الليلة"
@@ -7545,6 +7564,9 @@ msgstr "قراءة الدخان"
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
 msgstr "اقرأ الدخان"
+
+msgid "Read the water"
+msgstr "اقرأ الماء"
 
 msgid "Ready"
 msgstr "جاهز"
@@ -8826,6 +8848,9 @@ msgstr "النوم في العراء (مجانًا)"
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "دليل الانزلاق"
+
+msgid "Slide the net"
+msgstr "حرّك الشبكة"
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -10151,6 +10176,10 @@ msgstr "صمدت تميمة تاروكابا: نجا سينوي!"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "حافظ الوقت يخبر الوقت بأنصاف الـtimehunk. يتقدّم وأنت تصطاد وتنتظر أن تعضّ سمكة: من مونالو يحلّ الليل، مع أسماك أصعب مثل أسماك الهاش، وثمنها أعلى. المس الساعة للمزيد."
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr "تقفز السمكة المتعبة بجانب القارب. اضغط مطولًا لتضع الشبكة في الماء وحرّكها تحت مكان سقوطها، ثم ارفع إصبعك لترفعها حين تسقط فيها."
+
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "سوق المدينة: بِع السمك، واشترِ العُدّة والمخيّمات والستين والإيغوا، ومُرّ بالخيّاط أو كُل. علامة ! تعني أنه يشتري أسماك الهاش."
 
@@ -10768,6 +10797,9 @@ msgstr "أُف’—فلتت’"
 msgid "Ugh’—stron’un’"
 msgstr "أُف’—قوية’"
 
+msgid "Under it!"
+msgstr "تحتها!"
+
 #. data/achievements.json: under_the_stars.name
 msgid "Under the Stars"
 msgstr "تحت النجوم"
@@ -11090,6 +11122,9 @@ msgstr "أين"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "أين ينام سينوي الليلة؟"
+
+msgid "Where seams, foam and shade meet"
+msgstr "حيث تلتقي حدود التيار والرغوة والظل"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

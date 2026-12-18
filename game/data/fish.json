@@ -145,7 +145,8 @@
 			"sections": [
 				{"mode": "cast_length", "difficulty": [0.2, 0.4]},
 				{"mode": "reel_spin", "difficulty": [0.3, 0.5]},
-				{"mode": "lean_drag", "difficulty": [0.3, 0.5]}
+				{"mode": "lean_drag", "difficulty": [0.3, 0.5]},
+				{"mode": "net_it", "difficulty": [0.3, 0.5]}
 			]
 		},
 		{
@@ -165,7 +166,8 @@
 			"sections": [
 				{"mode": "slingshot_cast", "difficulty": [0.3, 0.5]},
 				{"mode": "wave_ride", "difficulty": [0.4, 0.6]},
-				{"mode": "scale_colours", "difficulty": [0.4, 0.6]}
+				{"mode": "scale_colours", "difficulty": [0.4, 0.6]},
+				{"mode": "net_it", "difficulty": [0.4, 0.6]}
 			]
 		},
 		{
@@ -183,7 +185,8 @@
 			"sections": [
 				{"mode": "shake_rub", "difficulty": [0.4, 0.6]},
 				{"mode": "depth_lane", "difficulty": [0.4, 0.6]},
-				{"mode": "reel_spin", "difficulty": [0.5, 0.7]}
+				{"mode": "reel_spin", "difficulty": [0.5, 0.7]},
+				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
 		},
 		{
@@ -205,7 +208,8 @@
 				{"mode": "wake_trail", "difficulty": [0.5, 0.7]},
 				{"mode": "fake_lips", "difficulty": [0.5, 0.7]},
 				{"mode": "shake_rub", "difficulty": [0.3, 0.5]},
-				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
+				{"mode": "twin_drift", "difficulty": [0.6, 0.8]},
+				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
 		},
 		{
@@ -224,7 +228,8 @@
 			"sections": [
 				{"mode": "shadow_taps", "difficulty": [0.45, 0.7]},
 				{"mode": "harpoon_swing", "difficulty": [0.55, 0.8]},
-				{"mode": "chum_line", "difficulty": [0.65, 0.9]}
+				{"mode": "chum_line", "difficulty": [0.65, 0.9]},
+				{"mode": "net_it", "difficulty": [0.65, 0.9]}
 			]
 		},
 		{
@@ -423,7 +428,8 @@
 			"description": "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it.",
 			"sections": [
 				{"mode": "weed_cut", "difficulty": [0.3, 0.5]},
-				{"mode": "deep_drop", "difficulty": [0.35, 0.55]}
+				{"mode": "deep_drop", "difficulty": [0.35, 0.55]},
+				{"mode": "net_it", "difficulty": [0.35, 0.55]}
 			]
 		},
 		{
@@ -442,7 +448,8 @@
 			"description": "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps.",
 			"sections": [
 				{"mode": "weed_cut", "difficulty": [0.3, 0.5]},
-				{"mode": "net_sweep", "difficulty": [0.35, 0.55]}
+				{"mode": "net_sweep", "difficulty": [0.35, 0.55]},
+				{"mode": "net_it", "difficulty": [0.35, 0.55]}
 			]
 		},
 		{
@@ -460,7 +467,8 @@
 			"description": "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line.",
 			"sections": [
 				{"mode": "coral_spiral", "difficulty": [0.35, 0.55]},
-				{"mode": "knot_tying", "difficulty": [0.4, 0.6]}
+				{"mode": "knot_tying", "difficulty": [0.4, 0.6]},
+				{"mode": "net_it", "difficulty": [0.4, 0.6]}
 			]
 		},
 		{
@@ -478,7 +486,8 @@
 			"description": "A tusked cod of the cold south. Jig it up, then keep the ice off the line.",
 			"sections": [
 				{"mode": "ice_jig", "difficulty": [0.35, 0.55]},
-				{"mode": "line_guard", "difficulty": [0.4, 0.6]}
+				{"mode": "line_guard", "difficulty": [0.4, 0.6]},
+				{"mode": "net_it", "difficulty": [0.4, 0.6]}
 			]
 		},
 		{
@@ -497,7 +506,8 @@
 			"description": "A snapping turtle of the fords. Reel against its grip, then get it across the current.",
 			"sections": [
 				{"mode": "reel_spin", "difficulty": [0.4, 0.6]},
-				{"mode": "line_guard", "difficulty": [0.4, 0.6]}
+				{"mode": "line_guard", "difficulty": [0.4, 0.6]},
+				{"mode": "net_it", "difficulty": [0.4, 0.6]}
 			]
 		},
 		{
@@ -516,7 +526,8 @@
 			"description": "It sings its prey to the water. Ride the swell of its song, then keep its beat.",
 			"sections": [
 				{"mode": "leap_hold", "difficulty": [0.4, 0.6]},
-				{"mode": "shadow_taps", "difficulty": [0.45, 0.65]}
+				{"mode": "shadow_taps", "difficulty": [0.45, 0.65]},
+				{"mode": "net_it", "difficulty": [0.45, 0.65]}
 			]
 		},
 		{
@@ -534,7 +545,8 @@
 			"description": "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers.",
 			"sections": [
 				{"mode": "wave_ride", "difficulty": [0.4, 0.6]},
-				{"mode": "twin_drift", "difficulty": [0.45, 0.65]}
+				{"mode": "twin_drift", "difficulty": [0.45, 0.65]},
+				{"mode": "net_it", "difficulty": [0.45, 0.65]}
 			]
 		},
 		{
@@ -553,7 +565,8 @@
 			"description": "A water horse with a sticky mane. Untangle the line from its mane before it drags the lure down.",
 			"sections": [
 				{"mode": "knot_tying", "difficulty": [0.4, 0.6]},
-				{"mode": "deep_drop", "difficulty": [0.45, 0.65]}
+				{"mode": "deep_drop", "difficulty": [0.45, 0.65]},
+				{"mode": "net_it", "difficulty": [0.45, 0.65]}
 			]
 		},
 		{
@@ -572,7 +585,8 @@
 			"sections": [
 				{"mode": "wave_ride", "difficulty": [0.4, 0.6]},
 				{"mode": "line_guard", "difficulty": [0.45, 0.65]},
-				{"mode": "harpoon_swing", "difficulty": [0.5, 0.7]}
+				{"mode": "harpoon_swing", "difficulty": [0.5, 0.7]},
+				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
 		},
 		{
@@ -590,7 +604,8 @@
 			"sections": [
 				{"mode": "harpoon_swing", "difficulty": [0.45, 0.65]},
 				{"mode": "line_guard", "difficulty": [0.5, 0.7]},
-				{"mode": "lean_drag", "difficulty": [0.5, 0.7]}
+				{"mode": "lean_drag", "difficulty": [0.5, 0.7]},
+				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
 		},
 		{
@@ -609,7 +624,8 @@
 			"sections": [
 				{"mode": "weed_cut", "difficulty": [0.45, 0.65]},
 				{"mode": "shake_rub", "difficulty": [0.45, 0.65]},
-				{"mode": "wake_trail", "difficulty": [0.5, 0.7]}
+				{"mode": "wake_trail", "difficulty": [0.5, 0.7]},
+				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
 		},
 		{
@@ -628,7 +644,8 @@
 			"sections": [
 				{"mode": "coral_spiral", "difficulty": [0.45, 0.65]},
 				{"mode": "depth_lane", "difficulty": [0.55, 0.75]},
-				{"mode": "shake_rub", "difficulty": [0.4, 0.6]}
+				{"mode": "shake_rub", "difficulty": [0.4, 0.6]},
+				{"mode": "net_it", "difficulty": [0.4, 0.6]}
 			]
 		},
 		{
@@ -647,7 +664,8 @@
 			"sections": [
 				{"mode": "scale_colours", "difficulty": [0.45, 0.65]},
 				{"mode": "shadow_taps", "difficulty": [0.5, 0.7]},
-				{"mode": "depth_lane", "difficulty": [0.5, 0.7]}
+				{"mode": "depth_lane", "difficulty": [0.5, 0.7]},
+				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
 		},
 		{
@@ -667,7 +685,8 @@
 			"sections": [
 				{"mode": "deep_drop", "difficulty": [0.45, 0.65]},
 				{"mode": "shadow_taps", "difficulty": [0.5, 0.7]},
-				{"mode": "reel_spin", "difficulty": [0.55, 0.75]}
+				{"mode": "reel_spin", "difficulty": [0.55, 0.75]},
+				{"mode": "net_it", "difficulty": [0.55, 0.75]}
 			]
 		},
 		{
@@ -687,7 +706,8 @@
 			"sections": [
 				{"mode": "harpoon_swing", "difficulty": [0.5, 0.7]},
 				{"mode": "leap_hold", "difficulty": [0.5, 0.7]},
-				{"mode": "chum_line", "difficulty": [0.6, 0.8]}
+				{"mode": "chum_line", "difficulty": [0.6, 0.8]},
+				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
 		},
 		{
@@ -706,7 +726,8 @@
 			"sections": [
 				{"mode": "depth_lane", "difficulty": [0.5, 0.7]},
 				{"mode": "deep_drop", "difficulty": [0.55, 0.75]},
-				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
+				{"mode": "twin_drift", "difficulty": [0.6, 0.8]},
+				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
 		},
 		{
@@ -775,7 +796,8 @@
 			"sections": [
 				{"mode": "slide_guide", "difficulty": [0.35, 0.6]},
 				{"mode": "reel_spin", "difficulty": [0.3, 0.5]},
-				{"mode": "hand_tickle", "difficulty": [0.35, 0.5]}
+				{"mode": "hand_tickle", "difficulty": [0.35, 0.5]},
+				{"mode": "net_it", "difficulty": [0.35, 0.5]}
 			]
 		},
 		{
@@ -794,7 +816,8 @@
 				{"mode": "cast_length", "difficulty": [0.45, 0.65]},
 				{"mode": "reel_spin", "difficulty": [0.5, 0.7]},
 				{"mode": "wake_trail", "difficulty": [0.5, 0.7]},
-				{"mode": "lean_drag", "difficulty": [0.5, 0.7]}
+				{"mode": "lean_drag", "difficulty": [0.5, 0.7]},
+				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
 		},
 		{
@@ -812,7 +835,8 @@
 			"sections": [
 				{"mode": "slingshot_cast", "difficulty": [0.55, 0.75]},
 				{"mode": "wave_ride", "difficulty": [0.6, 0.8]},
-				{"mode": "scale_colours", "difficulty": [0.6, 0.8]}
+				{"mode": "scale_colours", "difficulty": [0.6, 0.8]},
+				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
 		},
 		{
@@ -832,7 +856,8 @@
 				{"mode": "wake_trail", "difficulty": [0.7, 0.9]},
 				{"mode": "fake_lips", "difficulty": [0.7, 0.9]},
 				{"mode": "shake_rub", "difficulty": [0.45, 0.65]},
-				{"mode": "twin_drift", "difficulty": [0.8, 0.95]}
+				{"mode": "twin_drift", "difficulty": [0.8, 0.95]},
+				{"mode": "net_it", "difficulty": [0.8, 0.95]}
 			]
 		},
 		{
@@ -849,7 +874,8 @@
 			"sections": [
 				{"mode": "shadow_taps", "difficulty": [0.65, 0.9]},
 				{"mode": "harpoon_swing", "difficulty": [0.75, 1.0]},
-				{"mode": "chum_line", "difficulty": [0.8, 1.0]}
+				{"mode": "chum_line", "difficulty": [0.8, 1.0]},
+				{"mode": "net_it", "difficulty": [0.8, 1.0]}
 			]
 		},
 		{
@@ -953,7 +979,8 @@
 			"sections": [
 				{"mode": "slide_guide", "difficulty": [0.4, 0.55]},
 				{"mode": "shake_rub", "difficulty": [0.4, 0.55]},
-				{"mode": "hand_tickle", "difficulty": [0.4, 0.55]}
+				{"mode": "hand_tickle", "difficulty": [0.4, 0.55]},
+				{"mode": "net_it", "difficulty": [0.4, 0.55]}
 			]
 		},
 		{
@@ -971,7 +998,8 @@
 			"sections": [
 				{"mode": "leap_hold", "difficulty": [0.45, 0.65]},
 				{"mode": "cast_length", "difficulty": [0.45, 0.65]},
-				{"mode": "glow_spear", "difficulty": [0.45, 0.65]}
+				{"mode": "glow_spear", "difficulty": [0.45, 0.65]},
+				{"mode": "net_it", "difficulty": [0.45, 0.65]}
 			]
 		},
 		{
@@ -988,7 +1016,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "wake_trail", "difficulty": [0.45, 0.65]},
-				{"mode": "knot_tying", "difficulty": [0.45, 0.65]}
+				{"mode": "knot_tying", "difficulty": [0.45, 0.65]},
+				{"mode": "net_it", "difficulty": [0.45, 0.65]}
 			]
 		},
 		{
@@ -1005,7 +1034,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "wave_ride", "difficulty": [0.5, 0.7]},
-				{"mode": "deep_drop", "difficulty": [0.5, 0.7]}
+				{"mode": "deep_drop", "difficulty": [0.5, 0.7]},
+				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
 		},
 		{
@@ -1022,7 +1052,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "ice_jig", "difficulty": [0.5, 0.7]},
-				{"mode": "leap_hold", "difficulty": [0.55, 0.75]}
+				{"mode": "leap_hold", "difficulty": [0.55, 0.75]},
+				{"mode": "net_it", "difficulty": [0.55, 0.75]}
 			]
 		},
 		{
@@ -1039,7 +1070,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "weed_cut", "difficulty": [0.55, 0.75]},
-				{"mode": "deep_drop", "difficulty": [0.6, 0.8]}
+				{"mode": "deep_drop", "difficulty": [0.6, 0.8]},
+				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
 		},
 		{
@@ -1056,7 +1088,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "weed_cut", "difficulty": [0.55, 0.75]},
-				{"mode": "net_sweep", "difficulty": [0.6, 0.8]}
+				{"mode": "net_sweep", "difficulty": [0.6, 0.8]},
+				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
 		},
 		{
@@ -1073,7 +1106,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "coral_spiral", "difficulty": [0.6, 0.8]},
-				{"mode": "knot_tying", "difficulty": [0.65, 0.85]}
+				{"mode": "knot_tying", "difficulty": [0.65, 0.85]},
+				{"mode": "net_it", "difficulty": [0.65, 0.85]}
 			]
 		},
 		{
@@ -1090,7 +1124,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "ice_jig", "difficulty": [0.6, 0.8]},
-				{"mode": "line_guard", "difficulty": [0.65, 0.85]}
+				{"mode": "line_guard", "difficulty": [0.65, 0.85]},
+				{"mode": "net_it", "difficulty": [0.65, 0.85]}
 			]
 		},
 		{
@@ -1107,7 +1142,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "reel_spin", "difficulty": [0.65, 0.85]},
-				{"mode": "line_guard", "difficulty": [0.65, 0.85]}
+				{"mode": "line_guard", "difficulty": [0.65, 0.85]},
+				{"mode": "net_it", "difficulty": [0.65, 0.85]}
 			]
 		},
 		{
@@ -1124,7 +1160,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "leap_hold", "difficulty": [0.65, 0.85]},
-				{"mode": "shadow_taps", "difficulty": [0.7, 0.9]}
+				{"mode": "shadow_taps", "difficulty": [0.7, 0.9]},
+				{"mode": "net_it", "difficulty": [0.7, 0.9]}
 			]
 		},
 		{
@@ -1141,7 +1178,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "wave_ride", "difficulty": [0.65, 0.85]},
-				{"mode": "twin_drift", "difficulty": [0.7, 0.9]}
+				{"mode": "twin_drift", "difficulty": [0.7, 0.9]},
+				{"mode": "net_it", "difficulty": [0.7, 0.9]}
 			]
 		},
 		{
@@ -1158,7 +1196,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "knot_tying", "difficulty": [0.65, 0.85]},
-				{"mode": "deep_drop", "difficulty": [0.7, 0.9]}
+				{"mode": "deep_drop", "difficulty": [0.7, 0.9]},
+				{"mode": "net_it", "difficulty": [0.7, 0.9]}
 			]
 		},
 		{
@@ -1176,7 +1215,8 @@
 			"sections": [
 				{"mode": "wave_ride", "difficulty": [0.65, 0.85]},
 				{"mode": "line_guard", "difficulty": [0.7, 0.9]},
-				{"mode": "harpoon_swing", "difficulty": [0.75, 0.95]}
+				{"mode": "harpoon_swing", "difficulty": [0.75, 0.95]},
+				{"mode": "net_it", "difficulty": [0.75, 0.95]}
 			]
 		},
 		{
@@ -1194,7 +1234,8 @@
 			"sections": [
 				{"mode": "harpoon_swing", "difficulty": [0.7, 0.9]},
 				{"mode": "line_guard", "difficulty": [0.75, 0.95]},
-				{"mode": "lean_drag", "difficulty": [0.75, 0.95]}
+				{"mode": "lean_drag", "difficulty": [0.75, 0.95]},
+				{"mode": "net_it", "difficulty": [0.75, 0.95]}
 			]
 		},
 		{
@@ -1212,7 +1253,8 @@
 			"sections": [
 				{"mode": "weed_cut", "difficulty": [0.7, 0.9]},
 				{"mode": "shake_rub", "difficulty": [0.7, 0.9]},
-				{"mode": "wake_trail", "difficulty": [0.75, 0.95]}
+				{"mode": "wake_trail", "difficulty": [0.75, 0.95]},
+				{"mode": "net_it", "difficulty": [0.75, 0.95]}
 			]
 		},
 		{
@@ -1230,7 +1272,8 @@
 			"sections": [
 				{"mode": "coral_spiral", "difficulty": [0.7, 0.9]},
 				{"mode": "depth_lane", "difficulty": [0.8, 1.0]},
-				{"mode": "shake_rub", "difficulty": [0.65, 0.85]}
+				{"mode": "shake_rub", "difficulty": [0.65, 0.85]},
+				{"mode": "net_it", "difficulty": [0.65, 0.85]}
 			]
 		},
 		{
@@ -1248,7 +1291,8 @@
 			"sections": [
 				{"mode": "scale_colours", "difficulty": [0.7, 0.9]},
 				{"mode": "shadow_taps", "difficulty": [0.75, 0.95]},
-				{"mode": "depth_lane", "difficulty": [0.75, 0.95]}
+				{"mode": "depth_lane", "difficulty": [0.75, 0.95]},
+				{"mode": "net_it", "difficulty": [0.75, 0.95]}
 			]
 		},
 		{
@@ -1266,7 +1310,8 @@
 			"sections": [
 				{"mode": "deep_drop", "difficulty": [0.7, 0.9]},
 				{"mode": "shadow_taps", "difficulty": [0.75, 0.95]},
-				{"mode": "reel_spin", "difficulty": [0.8, 1.0]}
+				{"mode": "reel_spin", "difficulty": [0.8, 1.0]},
+				{"mode": "net_it", "difficulty": [0.8, 1.0]}
 			]
 		},
 		{
@@ -1284,7 +1329,8 @@
 			"sections": [
 				{"mode": "harpoon_swing", "difficulty": [0.75, 0.95]},
 				{"mode": "leap_hold", "difficulty": [0.75, 0.95]},
-				{"mode": "chum_line", "difficulty": [0.85, 1.0]}
+				{"mode": "chum_line", "difficulty": [0.85, 1.0]},
+				{"mode": "net_it", "difficulty": [0.85, 1.0]}
 			]
 		},
 		{
@@ -1302,7 +1348,8 @@
 			"sections": [
 				{"mode": "depth_lane", "difficulty": [0.75, 0.95]},
 				{"mode": "deep_drop", "difficulty": [0.8, 1.0]},
-				{"mode": "twin_drift", "difficulty": [0.85, 1.0]}
+				{"mode": "twin_drift", "difficulty": [0.85, 1.0]},
+				{"mode": "net_it", "difficulty": [0.85, 1.0]}
 			]
 		},
 		{
@@ -1353,7 +1400,8 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "slide_guide", "difficulty": [0.55, 0.75]},
-				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
+				{"mode": "twin_drift", "difficulty": [0.6, 0.8]},
+				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
 		}
 	]

@@ -3373,6 +3373,9 @@ msgstr "Les poissons vont au poissonnier"
 msgid "Fish Gut Hostel"
 msgstr "Auberge des Tripes de Poisson"
 
+msgid "Fish hold here!"
+msgstr "Les poissons sont là !"
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "Farine de Poisson"
@@ -5547,6 +5550,9 @@ msgstr "Vie"
 msgid "Life 'n' Oasis Resort"
 msgstr "Resort Vie et Oasis"
 
+msgid "Lift!"
+msgstr "Lève !"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "Légère"
@@ -5969,6 +5975,9 @@ msgstr "Raté"
 msgid "Missed"
 msgstr "Manqué"
 
+msgid "Missed it!"
+msgstr "Raté !"
+
 msgid "Missed the net"
 msgstr "Épuisette ratée"
 
@@ -6141,9 +6150,16 @@ msgstr "Faut’ven’dre’un’truc’"
 msgid "Net"
 msgstr "Filet"
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr "Épuisette"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "Coup d'épuisette"
+
+msgid "Netted!"
+msgstr "Dans l’épuisette !"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
@@ -6409,6 +6425,9 @@ msgstr "Pas enregistrée."
 
 msgid "Not sold here"
 msgstr "Pas vendu ici"
+
+msgid "Not there"
+msgstr "Pas là"
 
 msgid "Not tonight"
 msgstr "Pas ce soir"
@@ -7353,6 +7372,9 @@ msgstr "Lire la fumée"
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
 msgstr "Lire la fumée"
+
+msgid "Read the water"
+msgstr "Lis l’eau"
 
 msgid "Ready"
 msgstr "Prêt"
@@ -8606,6 +8628,9 @@ msgstr "Dormir à la belle étoile (gratuit)"
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "Guide glissé"
+
+msgid "Slide the net"
+msgstr "Glisse l’épuisette"
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -9927,6 +9952,10 @@ msgstr "Le Porte-bonheur de Tarukapa a tenu : Sinoi s'en est sorti !"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "Le garde-temps donne l'heure en demi-timehunks. Il avance pendant que tu pêches et attends une touche : dès Monnalow, c'est la nuit, avec des poissons plus durs, comme les poissons Hash, qui rapportent plus. Touche la montre pour en savoir plus."
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr "Le poisson fatigué saute près du bateau. Maintiens pour mettre l’épuisette à l’eau et glisse-la là où il va retomber, puis lâche pour la lever quand il tombe dedans."
+
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "Le marché de la ville : vendre du poisson, acheter du matériel, des camps, du Steen et des Eguas, voir le tailleur ou manger. Un ! veut dire qu'il achète les poissons Hash."
 
@@ -10540,6 +10569,9 @@ msgstr "Ugh’—il’a’glis’sé’"
 msgid "Ugh’—stron’un’"
 msgstr "Ugh’—un’cos’taud’"
 
+msgid "Under it!"
+msgstr "Dessous !"
+
 #. data/achievements.json: under_the_stars.name
 msgid "Under the Stars"
 msgstr "À la belle étoile"
@@ -10854,6 +10886,9 @@ msgstr "Où"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "Où Sinoi dort-il ce soir ?"
+
+msgid "Where seams, foam and shade meet"
+msgstr "Là où courants, écume et ombre se rejoignent"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

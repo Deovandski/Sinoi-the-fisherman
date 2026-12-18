@@ -3373,6 +3373,9 @@ msgstr "Peixes vão para o peixeiro"
 msgid "Fish Gut Hostel"
 msgstr "Albergue Tripas de Peixe"
 
+msgid "Fish hold here!"
+msgstr "Os peixes estão aqui!"
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "Farinha de Peixe"
@@ -5547,6 +5550,9 @@ msgstr "Vida"
 msgid "Life 'n' Oasis Resort"
 msgstr "Resort Vida e Oásis"
 
+msgid "Lift!"
+msgstr "Levante!"
+
 #. data/gear.json: weights.light.name
 msgid "Light"
 msgstr "Leve"
@@ -5969,6 +5975,9 @@ msgstr "Errou"
 msgid "Missed"
 msgstr "Errou"
 
+msgid "Missed it!"
+msgstr "Errou!"
+
 msgid "Missed the net"
 msgstr "Errou a rede"
 
@@ -6141,9 +6150,16 @@ msgstr "Te’nho’que’ven’der’al’gu’ma’coi’sa’"
 msgid "Net"
 msgstr "Rede"
 
+#. data/fight_modes.json: net_it.name
+msgid "Net It"
+msgstr "Puçá"
+
 #. data/fight_modes.json: net_sweep.name
 msgid "Net Sweep"
 msgstr "Varrida de Rede"
+
+msgid "Netted!"
+msgstr "No puçá!"
 
 #. data/inns.json: names.Ganyrami.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Never Robbed Hotel"
@@ -6409,6 +6425,9 @@ msgstr "Não salva."
 
 msgid "Not sold here"
 msgstr "Não vende aqui"
+
+msgid "Not there"
+msgstr "Não aí"
 
 msgid "Not tonight"
 msgstr "Hoje não"
@@ -7353,6 +7372,9 @@ msgstr "Ler a fumaça"
 #. data/road_events.json: nari_smoke: a choice (a button)
 msgid "Read the smoke"
 msgstr "Ler a fumaça"
+
+msgid "Read the water"
+msgstr "Leia a água"
 
 msgid "Ready"
 msgstr "Pronto"
@@ -8606,6 +8628,9 @@ msgstr "Dormir ao relento (grátis)"
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "Guia Deslizante"
+
+msgid "Slide the net"
+msgstr "Deslize o puçá"
 
 #. data/fight_modes.json: depth_lane.hint
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -9927,6 +9952,10 @@ msgstr "O Amuleto de Tarukapa aguentou: Sinoi conseguiu!"
 msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
 msgstr "O relógio marca o tempo em meios timehunks. Ele anda enquanto você pesca e espera uma fisgada: a partir de Monnalow é noite, com peixes mais difíceis, como os peixes Hash, que pagam mais. Toque no relógio para saber mais."
 
+#. data/fight_modes.json: net_it.hint
+msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
+msgstr "O peixe cansado salta ao lado do barco. Segure para pôr o puçá na água e deslize-o para onde ele vai cair, depois solte para levantar quando ele cair dentro."
+
 msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
 msgstr "O mercado da cidade: vender peixe, comprar equipamento, acampamentos, Steen e Eguas, ir ao alfaiate ou comer. Um ! quer dizer que compra peixes Hash."
 
@@ -10540,6 +10569,9 @@ msgstr "Ugh’—es’ca’pou’"
 msgid "Ugh’—stron’un’"
 msgstr "Ugh’—es’se’é’for’te’"
 
+msgid "Under it!"
+msgstr "Embaixo!"
+
 #. data/achievements.json: under_the_stars.name
 msgid "Under the Stars"
 msgstr "Sob as estrelas"
@@ -10854,6 +10886,9 @@ msgstr "Onde"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "Onde Sinoi dorme esta noite?"
+
+msgid "Where seams, foam and shade meet"
+msgstr "Onde correntes, espuma e sombra se encontram"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
