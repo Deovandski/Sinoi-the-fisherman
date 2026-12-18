@@ -535,6 +535,9 @@ msgstr "ちゃんとしたベッドと温かい食事。"
 msgid "A real pearl, not the coin, found loose in the mud."
 msgstr "お金のパールじゃない、本物の真珠。泥の中に転がっていた。"
 
+msgid "A real signal"
+msgstr "本物の合図"
+
 #. data/styles.json: red_blanket.about (a look sold at a style shop)
 msgid "A red blanket on his Egua's back."
 msgstr "エグアの背に赤い毛布。"
@@ -1223,6 +1226,9 @@ msgstr "アルデメリの廃墟から山賊が出てくる。シノイの釣り
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "青い帽子の山賊が「寄付」を求めてくる。戦うより、きみのボールを取るほうがいいらしい。"
+
+msgid "Bandits' fake"
+msgstr "山賊の偽物"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
@@ -2040,6 +2046,15 @@ msgstr "色とりどりの重ね着と小さな帽子。"
 #, c-format
 msgid "Colour %d"
 msgstr "色 %d"
+
+#. data/fight_modes.json: smoke_read.hint
+#. data/land_games.json: read_the_smoke.hint (how to play it)
+msgid "Coloured smoke ahead: a Nari signal, or bandits faking one? A real one puffs steady, round and true to its colour. Press the tick for real, the cross for fake."
+msgstr "前方に色つきの煙：ナリの合図か、山賊の偽物か？本物は一定の間隔で、丸く、正しい色で上がる。本物ならチェック、偽物ならバツを押そう。"
+
+#. data/road_events.json: nari_smoke.text (an event on the road; kid friendly, plain words)
+msgid "Coloured smoke rises ahead: a Nari signal, or bandits faking one to draw travellers in?"
+msgstr "前方に色つきの煙が上がる。ナリの合図か、それとも旅人をおびき寄せる山賊の偽物か？"
 
 msgid "Combo!"
 msgstr "コンボ！"
@@ -3810,6 +3825,10 @@ msgstr "%sへ進む"
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "ゲームで遊んでおいで。でも開発者や好奇心旺盛なタイプなら、Deoが舞台裏を見せて刺激をあげたいんだって！"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Go the long way round"
+msgstr "遠回りする"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
@@ -6950,11 +6969,23 @@ msgstr "無料で読む"
 msgid "Read the series"
 msgstr "シリーズを読む"
 
+#. data/fight_modes.json: smoke_read.name
+#. data/land_games.json: read_the_smoke.name (a land game: Sinoi off the line)
+msgid "Read the Smoke"
+msgstr "煙を読む"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Read the smoke"
+msgstr "煙を読む"
+
 msgid "Ready"
 msgstr "完成"
 
 msgid "Ready-made saves"
 msgstr "用意済みのセーブ"
+
+msgid "Real or fake?"
+msgstr "本物か偽物か？"
 
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
 msgid "Red blanket"
@@ -8170,6 +8201,10 @@ msgstr "ちょっとしたおまけ：いい魚、多めのお金、めずらし
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: I can smell the sea… Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Smel’da’sea’…Sanb’"
 msgstr "う’み’の’に’お’い’…サ’ン’ビ’"
+
+#. data/road_events.json: nari_smoke.title (an event on the road; kid friendly, plain words)
+msgid "Smoke over the road"
+msgstr "道の上の煙"
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
@@ -9634,6 +9669,9 @@ msgstr "長すぎ"
 
 msgid "Too short"
 msgstr "短すぎ"
+
+msgid "Too slow"
+msgstr "遅すぎた"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "遅すぎ！上の箱を押さえて加速。"

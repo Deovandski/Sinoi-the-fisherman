@@ -535,6 +535,9 @@ msgstr "Katil sebenar dan hidangan panas."
 msgid "A real pearl, not the coin, found loose in the mud."
 msgstr "Mutiara sebenar, bukan syiling Pearl, terjumpa dalam lumpur."
 
+msgid "A real signal"
+msgstr "Isyarat sebenar"
+
 #. data/styles.json: red_blanket.about (a look sold at a style shop)
 msgid "A red blanket on his Egua's back."
 msgstr "Selimut merah di belakang Egua miliknya."
@@ -1223,6 +1226,9 @@ msgstr "Penyamun keluar dari runtuhan Aldemeri. Mereka mahu kelengkapan memancin
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "Penyamun bertopi biru meminta \"derma\". Mereka lebih suka ambil bola anda daripada bergaduh."
+
+msgid "Bandits' fake"
+msgstr "Tipu muslihat penyamun"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
@@ -2040,6 +2046,15 @@ msgstr "Lapisan berwarna-warni dan topi kecil."
 #, c-format
 msgid "Colour %d"
 msgstr "Warna %d"
+
+#. data/fight_modes.json: smoke_read.hint
+#. data/land_games.json: read_the_smoke.hint (how to play it)
+msgid "Coloured smoke ahead: a Nari signal, or bandits faking one? A real one puffs steady, round and true to its colour. Press the tick for real, the cross for fake."
+msgstr "Asap berwarna di depan: isyarat Nari, atau penyamun yang memalsukannya? Yang sebenar berkepul sekata, bulat dan tepat warnanya. Tekan tanda betul untuk sebenar, pangkah untuk palsu."
+
+#. data/road_events.json: nari_smoke.text (an event on the road; kid friendly, plain words)
+msgid "Coloured smoke rises ahead: a Nari signal, or bandits faking one to draw travellers in?"
+msgstr "Asap berwarna naik di depan: isyarat Nari, atau penyamun yang memalsukannya untuk memancing pengembara?"
 
 msgid "Combo!"
 msgstr "Kombo!"
@@ -3810,6 +3825,10 @@ msgstr "Teruskan ke %s"
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "Pergilah main permainan ini, tapi kalau anda pembangun, atau jenis yang ingin tahu, Deo mahu memberi inspirasi dengan menunjukkan bagaimana sosej dibuat!"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Go the long way round"
+msgstr "Ikut jalan jauh"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
@@ -6950,11 +6969,23 @@ msgstr "Baca percuma"
 msgid "Read the series"
 msgstr "Baca siri"
 
+#. data/fight_modes.json: smoke_read.name
+#. data/land_games.json: read_the_smoke.name (a land game: Sinoi off the line)
+msgid "Read the Smoke"
+msgstr "Baca Asap"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Read the smoke"
+msgstr "Baca asap itu"
+
 msgid "Ready"
 msgstr "Sedia"
 
 msgid "Ready-made saves"
 msgstr "Simpanan siap"
+
+msgid "Real or fake?"
+msgstr "Sebenar atau palsu?"
 
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
 msgid "Red blanket"
@@ -8170,6 +8201,10 @@ msgstr "Tambahan kecil: ikan yang lebih baik, lebih banyak wang, ikan yang lebih
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: I can smell the sea… Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Smel’da’sea’…Sanb’"
 msgstr "Bau’laut’…Sanb’"
+
+#. data/road_events.json: nari_smoke.title (an event on the road; kid friendly, plain words)
+msgid "Smoke over the road"
+msgstr "Asap di atas jalan"
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
@@ -9634,6 +9669,9 @@ msgstr "Terlalu panjang"
 
 msgid "Too short"
 msgstr "Terlalu pendek"
+
+msgid "Too slow"
+msgstr "Terlalu lambat"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Terlalu perlahan! Tekan lama kotak atas untuk laju."

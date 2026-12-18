@@ -536,6 +536,9 @@ msgstr "Ein richtiges Bett und eine warme Mahlzeit."
 msgid "A real pearl, not the coin, found loose in the mud."
 msgstr "Eine echte Perle, keine Pearl-Münze, lose im Schlamm gefunden."
 
+msgid "A real signal"
+msgstr "Ein echtes Signal"
+
 #. data/styles.json: red_blanket.about (a look sold at a style shop)
 msgid "A red blanket on his Egua's back."
 msgstr "Eine rote Decke auf dem Rücken seiner Egua."
@@ -1228,6 +1231,9 @@ msgstr "Banditen klettern aus den Ruinen von Aldemeri. Sie wollen Sinois Angelze
 #. data/road_events.json: blue_wozens.text (an event on the road; kid friendly, plain words)
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "Banditen mit blauen Hüten bitten um eine „Spende“. Sie nehmen lieber deine Kugeln, als zu kämpfen."
+
+msgid "Bandits' fake"
+msgstr "Fälschung der Banditen"
 
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
@@ -2045,6 +2051,15 @@ msgstr "Bunte Schichten und ein kleiner Hut."
 #, c-format
 msgid "Colour %d"
 msgstr "Farbe %d"
+
+#. data/fight_modes.json: smoke_read.hint
+#. data/land_games.json: read_the_smoke.hint (how to play it)
+msgid "Coloured smoke ahead: a Nari signal, or bandits faking one? A real one puffs steady, round and true to its colour. Press the tick for real, the cross for fake."
+msgstr "Farbiger Rauch voraus: ein Nari-Signal oder eine Fälschung von Banditen? Ein echtes pufft gleichmäßig, rund und genau in seiner Farbe. Drück den Haken für echt, das Kreuz für falsch."
+
+#. data/road_events.json: nari_smoke.text (an event on the road; kid friendly, plain words)
+msgid "Coloured smoke rises ahead: a Nari signal, or bandits faking one to draw travellers in?"
+msgstr "Farbiger Rauch steigt vor ihm auf: ein Nari-Signal oder Banditen, die eins fälschen, um Reisende anzulocken?"
 
 msgid "Combo!"
 msgstr "Kombo!"
@@ -3845,6 +3860,10 @@ msgstr "Weiter nach %s"
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "Geh lieber spielen, aber wenn du Entwickler bist oder einfach neugierig, will Deo dich inspirieren und zeigt dir, wie die Wurst gemacht wird!"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Go the long way round"
+msgstr "Den langen Umweg nehmen"
 
 #. data/road_events.json: bandit_leftovers: a choice (a button)
 msgid "Go through it all"
@@ -6997,11 +7016,23 @@ msgstr "Kostenlos lesen"
 msgid "Read the series"
 msgstr "Die Reihe lesen"
 
+#. data/fight_modes.json: smoke_read.name
+#. data/land_games.json: read_the_smoke.name (a land game: Sinoi off the line)
+msgid "Read the Smoke"
+msgstr "Rauch lesen"
+
+#. data/road_events.json: nari_smoke: a choice (a button)
+msgid "Read the smoke"
+msgstr "Den Rauch lesen"
+
 msgid "Ready"
 msgstr "Fertig"
 
 msgid "Ready-made saves"
 msgstr "Fertige Spielstände"
+
+msgid "Real or fake?"
+msgstr "Echt oder falsch?"
 
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
 msgid "Red blanket"
@@ -8225,6 +8256,10 @@ msgstr "Kleine Extras: bessere Fische, mehr Geld, seltenere Fische. Sinoi kann v
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: I can smell the sea… Sanbi. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Smel’da’sea’…Sanb’"
 msgstr "Riech’ das’Meer’…Sanb’"
+
+#. data/road_events.json: nari_smoke.title (an event on the road; kid friendly, plain words)
+msgid "Smoke over the road"
+msgstr "Rauch über der Straße"
 
 #. data/road_events.json: omens.smoke (a sign or a rumour on the road)
 msgid "Smoke rises far away. Someone's cooking, or something's burning."
@@ -9690,6 +9725,9 @@ msgstr "Zu lang"
 
 msgid "Too short"
 msgstr "Zu kurz"
+
+msgid "Too slow"
+msgstr "Zu langsam"
 
 msgid "Too slow! Hold the top box to speed up."
 msgstr "Zu langsam! Halt das obere Feld gedrückt, um schneller zu werden."

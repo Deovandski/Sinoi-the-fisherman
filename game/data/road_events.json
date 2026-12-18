@@ -88,6 +88,19 @@
 			]
 		},
 		{
+			"id": "nari_smoke",
+			"kind": "bandits",
+			"regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps"],
+			"weight": 0.7,
+			"source": "Deovandski, 2026-12-13 (issue #766); the Nari signal bombs (Science - Nari Bombs.md)",
+			"title": "Smoke over the road",
+			"text": "Coloured smoke rises ahead: a Nari signal, or bandits faking one to draw travellers in?",
+			"choices": [
+				{"text": "Go the long way round", "do": {"energy": -1}},
+				{"text": "Read the smoke", "play": "read_the_smoke", "win": {"xp": 2}, "lose": {"pearls_pct": 0.15, "min": 5}}
+			]
+		},
+		{
 			"id": "forway_patrol", "kind": "people", "regions": ["Forway Plains & Roads"], "source": "Forway Plains & Roads 3",
 			"title": "A Forway patrol", "text": "Forway guards stop Sinoi and ask to see his badge. It takes a long time.",
 			"choices": [

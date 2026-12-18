@@ -401,6 +401,19 @@
 			"tuning": {"sway": [1.8, 1.1], "window": [0.4, 0.25], "raise": [0.8, 0.7], "sink": [0.22, 0.16], "rivals": [2, 2], "rival_skill": [0.35, 0.7]}
 		},
 		{
+			"id": "smoke_read",
+			"name": "Read the Smoke",
+			"script": "res://scripts/fight/modes/smoke_read.gd",
+			"land_only": true,
+			"ground": "1b1f2e",
+			"ground_lcd": "a9aebe",
+			"fingers": 1,
+			"kind": "tap",
+			"hint": "Coloured smoke ahead: a Nari signal, or bandits faking one? A real one puffs steady, round and true to its colour. Press the tick for real, the cross for fake.",
+			"gap": 0,
+			"tuning": {"look": [6.0, 4.5], "beat": [0.7, 0.6], "stutter": [0.45, 0.12], "lumpy": [0.6, 0.1], "hue": [0.35, 0.08], "fill": [0.2, 0.17], "wrong": [0.18, 0.22], "late": [0.05, 0.08]}
+		},
+		{
 			"id": "stealball",
 			"name": "Stealball",
 			"script": "res://scripts/fight/modes/stealball.gd",
