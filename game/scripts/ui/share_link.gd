@@ -10,7 +10,7 @@ extends RefCounted
 ##   (navigator.share). The press that calls this counts as the gesture the
 ##   browser needs.
 ## - The Android app (#215): the phone's own share sheet, through the game's
-##   Android plugin (`SinoiShare`, android/plugins/sinoi-share).
+##   Android plugin (`SinoiShare`, android/sinoi-share/, added by game/addons/sinoi_share/).
 ## - Anywhere it can't open (desktop browsers without a share sheet; a share
 ##   that fails; an Android build without the plugin): the text and link go to
 ##   the clipboard and `on_note` gets a line saying so, to show the player.

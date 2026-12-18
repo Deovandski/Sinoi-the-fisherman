@@ -5,8 +5,12 @@
 # must never be committed.
 .godot/
 **/.godot/
-# Android build template, installed per machine for Gradle builds
+# Android build template, installed per machine for Gradle builds (tools/android_build.py)
 game/android/
+# The game's Android share plugin, built from android/sinoi-share/ (issue #215)
+game/addons/sinoi_share/bin/
+android/sinoi-share/.gradle/
+android/sinoi-share/local.properties
 # Mono/C# leftovers (the project is GDScript-only)
 .mono/
 data_*/

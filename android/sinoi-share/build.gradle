@@ -1,0 +1,29 @@
+plugins {
+    // The same Android Gradle Plugin as Godot 4.7.2's build template (config.gradle), so one set of downloads serves both.
+    id 'com.android.library' version '8.6.1'
+}
+
+android {
+    namespace 'com.wizarddeo.sinoishare'
+    compileSdk 36   // as Godot's build template
+    buildToolsVersion '36.1.0'
+
+    defaultConfig {
+        minSdk 24   // as Godot's build template
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+}
+
+dependencies {
+    // Godot itself, only to compile against: the game's own engine is in the app.
+    // Its version is tools/godot.sha512's.
+    compileOnly 'org.godotengine:godot:4.7.2.stable'
+}
