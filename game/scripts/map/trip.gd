@@ -187,7 +187,11 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 ## bites only if the rod (`fx`, Gear.effects) can hold it.
 ## `boost` multiplies the legend chance (word of a legend, Quests.legend_boost, #828).
 static func age_roll(fish: Dictionary, trip: Dictionary, day: int, night: bool, fx: Dictionary, rng: RandomNumberGenerator, landable_only := false, boost := 1.0) -> Dictionary:
-	var age := FishCatalog.age_in(fish, str(trip.get("kind", "shore")))
+	var kind := str(trip.get("kind", "shore"))
+	var water := str(trip.get("water", ""))   # a sea zone sailed to, else the spot's own water
+	if water == "":
+		water = str(Waters.spot(str(trip.get("place", "")), kind).get("water", ""))
+	var age := FishCatalog.age_in(fish, kind, water)
 	if age == "young" or (age == "" and rng.randf() < FishCatalog.young_share(str(trip.get("place", "")), day, night)):
 		return FishCatalog.young(fish)
 	if FishCatalog.can_be_legend(fish) and rng.randf() < FishCatalog.legend_chance(fish, float(fx.get("rarity", 0.0))) * boost \

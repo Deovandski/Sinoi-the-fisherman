@@ -82,7 +82,8 @@ func _test_prices() -> void:
 	_check(Steen.price("Sanbi") == 3, "3 pearls a bundle in Sanbi (Deovandski)")
 	_check(Steen.price("Triangle") == 3 and Steen.price("Forway") == 3, "the same in the rest of the Sanbi region")
 	_check(Steen.price("Tolerideme") > 3, "more in Tolerideme (%d)" % Steen.price("Tolerideme"))
-	_check(Steen.price("Freeish") > Steen.price("Tolerideme"), "more still farther away (Freeish %d)" % Steen.price("Freeish"))
+	_check(Steen.price("Freeish") == 3 and Steen.price("Deltacross") == 3, "3 in the Freeish region too (World Lore P8, #893)")
+	_check(Steen.price("Flatland") > Steen.price("Tolerideme"), "more still in the Gandew region, where it's carried (Flatland %d)" % Steen.price("Flatland"))
 	for p in Travel.places():
 		var id := str(p.id)
 		if Market.has_market(id) and not Travel.off_limits(id):

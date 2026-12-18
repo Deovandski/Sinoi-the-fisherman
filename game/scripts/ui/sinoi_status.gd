@@ -170,7 +170,7 @@ static func items(save: Dictionary) -> Array:
 		if int(o.ready) <= int(save.play.get("day", 1)):
 			to_collect += int(o.amount)
 	if banked > 0 or to_collect > 0:
-		var text := TranslationServer.translate("It grows %s a day, and bandits can't take it.") % Bank.rate_text()
+		var text := TranslationServer.translate("It grows %s a month, and bandits can't take it.") % Bank.rate_text()
 		if to_collect > 0:
 			text += " " + TranslationServer.translate("Something is ready to collect at a Forway embassy.")
 		var short := str(banked) if banked < 1000 else "%dk" % (banked / 1000)

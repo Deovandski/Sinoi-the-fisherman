@@ -5,7 +5,8 @@
 		"Characters.md › Sinoi: 'Steen dependent, he loves the stuff too much. He chews on it all day long.'",
 		"Deovandski (2026-12-09, issue #435): follow the lore; he chews by himself every morning; 'sell it everywhere but increase price according to transport in other kingdoms'; '3 pearl for a bundle of sticks that lasts 1 days for someone as heavy usage as Sinoi'.",
 		"Each morning he chews one bundle if he has one; otherwise one more day goes by without it.",
-		"'pearls' is a bundle's price in its 'home_regions' (Steen grows wild around Sanbi: Economy.md's Sanbi region).",
+		"'pearls' is a bundle's price in its 'home_regions': about 3 Pearls in the Sanbi and Freeish regions (World Lore, Flora.md › Steen, from the Sinoi Q&A's P8; the game follows P8, HusbandOutWorld #300, issue #893).",
+		"The lore's other prices, about 4 in the Tolerideme region and 5 to 6 in the Gandew region 'where it has to be carried', come from the freight below.",
 		"Elsewhere a bundle travels from the nearest home-region place: 'freight_per_circle' pearls for every circle of the road (rounded up), as the West March campaign charges more for goods away from where they come from.",
 		"3 pearls fits the lore's Pearl tier (Economy.md › Pearl: common food and beer) and the campaign's rations (2 to 5 pearls a day).",
 		"'start_sticks' is how many bundles a new game starts with.",
@@ -17,7 +18,7 @@
 		"The numbers are Claude's first guess; tune them here."
 	],
 	"pearls": 3,
-	"home_regions": ["sanbi"],
+	"home_regions": ["sanbi", "freeish"],
 	"freight_per_circle": 0.25,
 	"start_sticks": 5,
 	"tremor": {"every": [3.0, 6.0], "lasts": 0.6, "step": 0.06},

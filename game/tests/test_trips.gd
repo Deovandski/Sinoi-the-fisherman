@@ -177,6 +177,7 @@ func _init() -> void:
 	_check(plain_legends > want_plain * 0.4 and plain_legends < want_plain * 1.8 and FishCatalog.legend_chance(FishCatalog.entry("sanbi")) < FishCatalog.legend_chance(hs), "a plain Sanbi is a legend now and then, rarer than a Hash one (%d of 4000)" % plain_legends)
 	_test_ocean_zones()
 	_test_first_fish_homes()
+	_test_widened_waters()
 	_test_chips_here()
 	_test_boiling_lake_708()
 
@@ -305,7 +306,7 @@ func _test_first_fish_homes() -> void:
 	var bagnazu: Array = where.call("bagnazu")
 	_check(bagnazu.has("Cruro") and bagnazu.has("Waterfall") and bagnazu.has("Forway") and not bagnazu.has("Flatland"), "the Bagnazu in the Cruro Swamps, Fost Run and End Lake (%s)" % [bagnazu])
 	var magatum: Array = where.call("magatum")
-	_check(magatum.has("Sanbi") and not magatum.has("Sandwich") and not magatum.has("Ganyrami"), "the Magatum off Fostwater (%s)" % [magatum])
+	_check(magatum.has("Sanbi") and not magatum.has("Flatland"), "the Magatum off Fostwater, in salt water only (%s)" % [magatum])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	for p in Travel.places():
@@ -358,3 +359,28 @@ func _test_chips_here() -> void:
 							ok = false
 	_check(ok, "no weather row lists a fish that doesn't bite at the spot")
 
+
+
+## The lore-consistency review widened six fishes' waters (HusbandOutWorld
+## #275, issues #893 and #905), and Fost Run's Bagnazu are young ones.
+func _test_widened_waters() -> void:
+	var fish := func(id: String) -> Dictionary: return FishCatalog.entry(id)
+	_check(FishCatalog.lives_at(fish.call("karkoi"), "Flatland", "lake"), "the Karkoi in Lukewarm Lake too")
+	_check(FishCatalog.lives_at(fish.call("bagnazu"), "Freeish", "", "F7") and FishCatalog.lives_at(fish.call("bagnazu"), "", "", "F5"), "the Bagnazu in the lowland rivers too")
+	_check(FishCatalog.lives_at(fish.call("magatum"), "Forway", "shore") and FishCatalog.lives_at(fish.call("magatum"), "", "", "S11"), "the Magatum along the coast and out at sea too")
+	_check(FishCatalog.lives_at(fish.call("trutawa"), "Blood", "lake") or FishCatalog.lives_at(fish.call("trutawa"), "", "", "F8"), "the Trutawa in the Blood Lakes")
+	_check(FishCatalog.lives_at(fish.call("trutawa"), "", "", "F9"), "and Sweetlake")
+	_check(FishCatalog.lives_at(fish.call("medgarupa"), "", "", "S3"), "the Medgarupa in Midwater")
+	_check(FishCatalog.lives_at(fish.call("tobilula"), "", "", "S11"), "the Tobilula in Stormwater")
+	for id in ["karkoi", "bagnazu", "magatum", "trutawa", "medgarupa", "tobilula"]:
+		_check(fish.call("hash_" + id).get("habitat") == fish.call(id).get("habitat"), "the Hash %s lives where its plain fish does" % id)
+	# Only young Bagnazu in Fost Run (Waterfall's river), adults or young by the day's school elsewhere.
+	var bag: Dictionary = fish.call("bagnazu")
+	_check(FishCatalog.age_in(bag, "river", "F3") == "young" and FishCatalog.age_in(bag, "river", "F5") == "", "Fost Run's Bagnazu are young")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	for i in 20:
+		var got := Trip.age_roll(bag, {"place": "Waterfall", "kind": "river"}, 10, false, {}, rng)
+		_check(bool(got.get("young", false)), "a Bagnazu on Fost Run's line is young")
+		if not bool(got.get("young", false)):
+			break

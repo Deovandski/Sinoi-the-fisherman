@@ -112,9 +112,14 @@ const YOUNG_SUFFIX := "_young"
 
 
 ## The age a fish always has in water of `kind` ("young", "adult"), or ""
-## when the day's school decides (fish.json "age_by_water", issue #268).
-static func age_in(fish: Dictionary, kind: String) -> String:
-	return str(fish.get("age_by_water", {}).get(kind, ""))
+## when the day's school decides (fish.json "age_by_water", issue #268). A
+## water region's id there ("F3") goes before the kind: only young Bagnazu
+## live in Fost Run (World Lore, Fauna › Bagnazu; issue #893).
+static func age_in(fish: Dictionary, kind: String, water := "") -> String:
+	var by: Dictionary = fish.get("age_by_water", {})
+	if water != "" and by.has(water):
+		return str(by[water])
+	return str(by.get(kind, ""))
 
 
 ## The young version of a fish: rules.young.scale (0.5) of everything the

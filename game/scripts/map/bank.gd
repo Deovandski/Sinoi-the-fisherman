@@ -4,8 +4,9 @@ extends RefCounted
 ## Banking Services: "Forway pays interest for storing money with it instead
 ## of carrying it around. The benefit is having less balls for bandits to
 ## steal."). Pure functions on the save; the numbers are loans.json › bank.
-## - At any Forway embassy Sinoi stores balls: at once, and they grow 0.5% a
-##   game day. Road events only take what he carries.
+## - At any Forway embassy Sinoi stores balls: at once, and they grow half a
+##   percent a month, a little each night (issue #893). Road events only take
+##   what he carries.
 ## - Taking balls out waits two nights while the embassy writes to Forway,
 ##   then he collects them at the embassy he asked at.
 ## - The stranger's loan (the road event stranger_loan): a share of what he
@@ -25,11 +26,19 @@ static func config() -> Dictionary:
 	return Loans.config().get("bank", {})
 
 
+## The month's rate (World Lore: half a percent a month, HusbandOutWorld #302, issue #893).
 static func rate() -> float:
-	return float(config().get("rate", 0.005))
+	return float(config().get("rate_month", 0.005))
 
 
-## The daily rate in words: 0.005 -> "0.5%".
+## The night's share of it on game day `day`: the month's rate over that Vraki
+## month's days (85 or 110), so a whole month of nights adds the month's rate.
+static func daily_rate(day: int) -> float:
+	var month: Dictionary = VrakiDate.months()[int(VrakiDate.of(day).month_index)]
+	return rate() / float(maxi(int(month.get("days", 30)), 1))
+
+
+## The month's rate in words: 0.005 -> "0.5%".
 static func rate_text() -> String:
 	var p := rate() * 100.0
 	return ("%d%%" % roundi(p)) if is_equal_approx(p, roundf(p)) else ("%s%%" % String.num(p, 1))
@@ -188,8 +197,8 @@ static func take_broken(save: Dictionary) -> Array:
 ## contracts that fall due: kept ones wait at any embassy, times over.
 static func overnight(save: Dictionary) -> void:
 	var b := state(save)
-	b.stored = float(b.stored) * (1.0 + rate())
 	var today := int(save.play.get("day", 1))
+	b.stored = float(b.stored) * (1.0 + daily_rate(today))
 	var left := []
 	for l in b.lent:
 		if int(l.due) > today:
