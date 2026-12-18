@@ -6,7 +6,7 @@
 		"'no_hash': no Hash fish at all (Fost Run: 'There is no Hash fish there at all').",
 		"'bands' says how often a Hash fish bites in each band, times its usual bite (Trip.hash_spread()); The map's Fish sense chip shows bands 1 and 2 as ▲ (red, orange), 3 as a dot, 4 and 5 as ▼ and no Hash fish as ✕.",
 		"Those numbers are Claude's first guess, Deovandski's to set.",
-		"Each fishing spot in places.json names its water ('water'), and may give its own 'band' where the lore splits a water (Lukewarm Lake is band 1 at its north end, by Fuhrair).",
+		"Each fishing spot in places.json names its water ('water'), and may give its own 'band' where the lore splits a water. None does today: Lukewarm Lake is band 2 all over, its north end by Fuhrair too (HusbandOutWorld #299 dropped its band 1 note; issue #904).",
 		"Ocean zones (issue #432; Deovandski picked the boat chart on 2026-12-10): a city's ocean spot lists the sea zones Sinoi can sail to ('zones' in places.json), each fishing as its own water: its Hash band, The Deep and the fish that lean to it.",
 		"'deep': the water has The Deep, the dark blue trenches (World Lore Q&A › World Map, W6: mid-Midwater, Otherside Strait, Newland Crossing).",
 		"'lean': fish that bite more there, times their usual bite, read from each fish's Habitat line in the World Lore's Fauna.md: the Sanbi 'mainly on the ocean to the right of Sanbi Kingdom' (Aldemeri Reach, Eastreach), the Ptaina 'mostly near Deltas' (Deltamouth), the Magatum that 'runs off Fostwater' (Sanbi Bay). A Hash fish leans the way its plain fish does.",
