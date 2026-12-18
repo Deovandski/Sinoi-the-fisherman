@@ -1414,6 +1414,10 @@ msgstr "Peta cetak biru"
 msgid "Boat paint"
 msgstr "Cat perahu"
 
+#, c-format
+msgid "Boats home: %d"
+msgstr "Perahu pulang: %d"
+
 #. data/junk.json: junk_nykuma_mane.lore (a line about it)
 msgid "Boiled down into the strongest glue in the four kingdoms."
 msgstr "Direbus jadi lem terkuat di empat kerajaan."
@@ -2709,6 +2713,11 @@ msgstr "Geser dari tangannya ke arah lemparan, makin jauh makin kuat, lalu lepas
 msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
 msgstr "Geser dari Pearl-mu ke arah sentilan, makin jauh makin kuat, lalu lepaskan. Keluarkan bola di tengah dari kotak: tiap bola yang keluar jadi milikmu. Bergantian dengan lawanmu."
 
+#. data/fight_modes.json: lighthouse_shift.hint
+#. data/land_games.json: lighthouse_keeper_shift.hint (how to play it)
+msgid "Drag in the box to point the beam at the boats: a boat left too long in the dark runs on the rocks. Press Pump to keep the Fost Stone's glow in the green band, and Swap the stone when it goes dim, between boats."
+msgstr "Seret di dalam kotak untuk mengarahkan sorotan ke perahu: perahu yang terlalu lama dalam gelap akan kandas di batu karang. Tekan Pompa agar cahaya Batu Fost tetap di pita hijau, dan Ganti batunya saat meredup, di sela perahu."
+
 msgid "Drag it into the backpack"
 msgstr "Seret ke ransel"
 
@@ -3471,6 +3480,9 @@ msgstr "Forway mengambil %d%% dari semua yang kamu jual atau serahkan sampai pin
 msgid "Forway's cut"
 msgstr "Bagian Forway"
 
+msgid "Forway's lighthouse"
+msgstr "Mercusuar Forway"
+
 msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
 msgstr "Pemberitahuan Forway sudah datang dan pinjaman rentenir di Sanbi telat dua hari, dengan dompet hampir kosong: peta menampilkan status Sinoi dan kedua kartu."
 
@@ -3583,6 +3595,9 @@ msgstr "Ikan segar! Ayo lihat-lihat!"
 #, c-format
 msgid "Fresh fish, fair prices in %s!"
 msgstr "Ikan segar, harga adil di %s!"
+
+msgid "Fresh stone"
+msgstr "Batu baru"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -5300,6 +5315,14 @@ msgstr "Joran ringan Sapphire"
 msgid "Light, simple clothes for the muggy forest."
 msgstr "Pakaian ringan dan sederhana untuk hutan yang pengap."
 
+msgid "Lighthouse"
+msgstr "Mercusuar"
+
+#. data/fight_modes.json: lighthouse_shift.name
+#. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
+msgid "Lighthouse Keeper Shift"
+msgstr "Sif penjaga mercusuar"
+
 #, c-format
 msgid "Likelier in: %s"
 msgstr "Lebih sering di: %s"
@@ -6349,6 +6372,9 @@ msgstr "Dalam perjalanan ke %s"
 msgid "On the road: %s"
 msgstr "Di jalan: %s"
 
+msgid "On the rocks!"
+msgstr "Kandas di karang!"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "Penginapan Tepat Waktu"
@@ -6872,6 +6898,12 @@ msgstr "Ptaina"
 
 msgid "*ptoo*"
 msgstr "*cuih*"
+
+msgid "Pump"
+msgstr "Pompa"
+
+msgid "Pump: the light is weak"
+msgstr "Pompa: cahayanya lemah"
 
 #. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
 msgid "Purplebread with Sandworm"
@@ -7495,6 +7527,9 @@ msgstr "Siap Berpelana"
 msgid "Safe Fishing Prayer"
 msgstr "Doa Memancing Selamat"
 
+msgid "Safe!"
+msgstr "Selamat!"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "Perahu layar kecil"
@@ -7968,6 +8003,9 @@ msgstr "Tampilkan yang ditambahkan game"
 msgid "Sinoi"
 msgstr "Sinoi"
 
+msgid "Sinoi already worked a shift here today. Come back tomorrow."
+msgstr "Sinoi sudah bekerja satu sif di sini hari ini. Kembali besok."
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "Sinoi tertidur di perahunya saat matahari terbenam."
@@ -8051,6 +8089,9 @@ msgstr "Sinoi sedang di jalan. Tekan Putar balik untuk pulang."
 
 msgid "Sinoi is out of energy. Sleep first."
 msgstr "Energi Sinoi habis. Tidur dulu."
+
+msgid "Sinoi is too tired to work a shift. Rest or eat first."
+msgstr "Sinoi terlalu lelah untuk bekerja. Istirahat atau makan dulu."
 
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi menyimpan perlengkapannya"
@@ -8718,6 +8759,9 @@ msgstr "Pondok Pearl Rawa"
 msgid "Swamp, channels"
 msgstr "Rawa, kanal"
 
+msgid "Swap"
+msgstr "Ganti"
+
 #, c-format
 msgid "Swap the sticks: %s"
 msgstr "Tukar stik: %s"
@@ -9054,6 +9098,10 @@ msgstr "Blue Wozens di malam hari"
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "Perahu menunggang gelombang. Tahan kotak bawah saat menuruni ombak untuk menukik; lepaskan untuk terbang dari puncak. Tahan kotak atas untuk menambah kecepatan. Mendaratlah di turunan seberang."
 
+#, c-format
+msgid "The boats came home safe. The keeper pays him %d pearls."
+msgstr "Perahu-perahu pulang dengan selamat. Penjaga membayarnya %d Pearl."
+
 #. data/fish.json: hash_sanbi.description
 msgid "The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder."
 msgstr "Ikan kanon, dibengkokkan oleh racun Hifuna. Setiap bagian pertarungan Sanbi, lebih sulit."
@@ -9215,6 +9263,9 @@ msgstr "Jurnal apa adanya."
 msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
 msgstr "Jurnal, seperti di peta dunia. Halaman Misinya menampilkan semua misi yang mungkin, masing-masing dengan id, pada salinan simpanan."
 
+msgid "The keeper needs a hand: keep the Fost Stone glowing and the boats off the rocks."
+msgstr "Penjaga butuh bantuan: jaga Batu Fost tetap menyala dan perahu jauh dari karang."
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "Jenis air untuk memancing. Masing-masing punya ikannya sendiri."
 
@@ -9375,6 +9426,9 @@ msgstr "Soundtrack"
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
 msgstr "Penginapan Formulir Berstempel"
+
+msgid "The stone has gone dim: swap it"
+msgstr "Batunya meredup: ganti"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
@@ -9719,6 +9773,12 @@ msgstr "Terlalu panas untuk dipegang lama: ketukan cepat, jangan pernah tahan la
 
 msgid "Too long"
 msgstr "Terlalu panjang"
+
+msgid "Too many boats ran on the rocks. The keeper pays nothing for that shift."
+msgstr "Terlalu banyak perahu kandas. Penjaga tidak membayar apa pun untuk sif itu."
+
+msgid "Too much water: it sputters"
+msgstr "Terlalu banyak air: nyalanya tersendat"
 
 msgid "Too short"
 msgstr "Terlalu pendek"

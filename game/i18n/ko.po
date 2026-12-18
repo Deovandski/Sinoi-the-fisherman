@@ -1414,6 +1414,10 @@ msgstr "청사진 지도"
 msgid "Boat paint"
 msgstr "배 칠"
 
+#, c-format
+msgid "Boats home: %d"
+msgstr "무사히 돌아온 배: %d"
+
 #. data/junk.json: junk_nykuma_mane.lore (a line about it)
 msgid "Boiled down into the strongest glue in the four kingdoms."
 msgstr "졸이면 네 왕국에서 가장 강한 접착제가 된다."
@@ -2709,6 +2713,11 @@ msgstr "그의 손에서 던질 방향으로 끌어, 멀수록 세게, 그리고
 msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
 msgstr "네 펄에서 튕길 방향으로 끌어, 멀수록 세게, 그리고 떼자. 가운데 공들을 네모 밖으로 쳐내라: 밖으로 나간 공은 네 것. 상대와 번갈아 친다."
 
+#. data/fight_modes.json: lighthouse_shift.hint
+#. data/land_games.json: lighthouse_keeper_shift.hint (how to play it)
+msgid "Drag in the box to point the beam at the boats: a boat left too long in the dark runs on the rocks. Press Pump to keep the Fost Stone's glow in the green band, and Swap the stone when it goes dim, between boats."
+msgstr "상자 안을 드래그해 빛줄기를 배에 비추세요. 어둠 속에 너무 오래 있는 배는 바위에 부딪힙니다. 펌프를 눌러 포스트 돌의 빛을 초록 띠 안에 두고, 돌이 흐려지면 배와 배 사이에 교체하세요."
+
 msgid "Drag it into the backpack"
 msgstr "배낭으로 끌어다 놓으세요"
 
@@ -3471,6 +3480,9 @@ msgstr "대출을 다 갚을 때까지 팔거나 바치는 모든 것의 %d%%를
 msgid "Forway's cut"
 msgstr "포웨이의 몫"
 
+msgid "Forway's lighthouse"
+msgstr "포웨이 등대"
+
 msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
 msgstr "포웨이의 통지가 왔고, 산비의 사채는 이틀 늦었으며 지갑은 거의 비었어요: 지도에 시노이의 상태와 두 카드가 모두 보여요."
 
@@ -3583,6 +3595,9 @@ msgstr "싱싱한 생선이요! 구경하고 가세요!"
 #, c-format
 msgid "Fresh fish, fair prices in %s!"
 msgstr "싱싱한 생선, %s에서 정직한 가격!"
+
+msgid "Fresh stone"
+msgstr "새 돌"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -5300,6 +5315,14 @@ msgstr "가벼운 사파이어 낚싯대"
 msgid "Light, simple clothes for the muggy forest."
 msgstr "후덥지근한 숲에 맞는 가볍고 소박한 옷."
 
+msgid "Lighthouse"
+msgstr "등대"
+
+#. data/fight_modes.json: lighthouse_shift.name
+#. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
+msgid "Lighthouse Keeper Shift"
+msgstr "등대지기 근무"
+
 #, c-format
 msgid "Likelier in: %s"
 msgstr "자주 생기는 때: %s"
@@ -6349,6 +6372,9 @@ msgstr "%s(으)로 가는 길"
 msgid "On the road: %s"
 msgstr "길 위: %s"
 
+msgid "On the rocks!"
+msgstr "바위에 부딪혔다!"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "제시간 여관"
@@ -6872,6 +6898,12 @@ msgstr "프타이나"
 
 msgid "*ptoo*"
 msgstr "*퉤*"
+
+msgid "Pump"
+msgstr "펌프"
+
+msgid "Pump: the light is weak"
+msgstr "펌프: 빛이 약하다"
 
 #. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
 msgid "Purplebread with Sandworm"
@@ -7495,6 +7527,9 @@ msgstr "안장 준비 완료"
 msgid "Safe Fishing Prayer"
 msgstr "안전한 낚시 기도"
 
+msgid "Safe!"
+msgstr "무사!"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "돛단 작은 배"
@@ -7968,6 +8003,9 @@ msgstr "게임이 덧붙이는 내용 보기"
 msgid "Sinoi"
 msgstr "시노이"
 
+msgid "Sinoi already worked a shift here today. Come back tomorrow."
+msgstr "시노이는 오늘 이미 여기서 근무했다. 내일 다시 오자."
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "해가 질 무렵 배에서 잠든 시노이."
@@ -8051,6 +8089,9 @@ msgstr "시노이는 길 위에 있어요. 집으로 가려면 되돌아가기�
 
 msgid "Sinoi is out of energy. Sleep first."
 msgstr "시노이 기력이 다 떨어졌어요. 먼저 자요."
+
+msgid "Sinoi is too tired to work a shift. Rest or eat first."
+msgstr "시노이는 너무 지쳐서 근무할 수 없다. 먼저 쉬거나 먹자."
 
 msgid "Sinoi keeps his gear"
 msgstr "시노이는 장비를 버리지 않아요"
@@ -8718,6 +8759,9 @@ msgstr "늪 진주 오두막"
 msgid "Swamp, channels"
 msgstr "늪, 수로"
 
+msgid "Swap"
+msgstr "교체"
+
 #, c-format
 msgid "Swap the sticks: %s"
 msgstr "스틱 바꾸기: %s"
@@ -9054,6 +9098,10 @@ msgstr "밤의 블루 워젠스"
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "배가 너울을 타요. 파도를 내려갈 때 아래쪽 칸을 눌러 다이브하고, 마루에서 떼면 날아올라요. 위쪽 칸을 누르면 빨라져요. 건너편 내리막에 착수하세요."
 
+#, c-format
+msgid "The boats came home safe. The keeper pays him %d pearls."
+msgstr "배들이 무사히 돌아왔다. 등대지기가 %d 펄을 준다."
+
 #. data/fish.json: hash_sanbi.description
 msgid "The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder."
 msgstr "히푸나의 독에 뒤틀린 정사 물고기. 산비 싸움의 모든 구간이 더 어려워요."
@@ -9215,6 +9263,9 @@ msgstr "일지, 그대로."
 msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
 msgstr "월드 맵의 일지와 같아요. 퀘스트 페이지에 가능한 모든 퀘스트가 각각 id와 함께, 저장 사본 위에 보여요."
 
+msgid "The keeper needs a hand: keep the Fost Stone glowing and the boats off the rocks."
+msgstr "등대지기가 일손이 필요하다: 포스트 돌의 빛을 지키고 배들을 바위에서 멀리하자."
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "낚시할 물의 종류예요. 저마다 다른 물고기가 있어요."
 
@@ -9375,6 +9426,9 @@ msgstr "사운드트랙"
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
 msgstr "도장 찍힌 서류 여관"
+
+msgid "The stone has gone dim: swap it"
+msgstr "돌이 흐려졌다: 교체하자"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
@@ -9719,6 +9773,12 @@ msgstr "너무 뜨거워 오래 못 쥐어요: 빠르게 탭하고, 절대 길�
 
 msgid "Too long"
 msgstr "너무 길어요"
+
+msgid "Too many boats ran on the rocks. The keeper pays nothing for that shift."
+msgstr "바위에 부딪힌 배가 너무 많다. 이번 근무는 보수가 없다."
+
+msgid "Too much water: it sputters"
+msgstr "물이 너무 많다: 빛이 깜빡인다"
 
 msgid "Too short"
 msgstr "너무 짧아요"

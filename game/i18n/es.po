@@ -1419,6 +1419,10 @@ msgstr "Mapa de plano azul"
 msgid "Boat paint"
 msgstr "Pintura del barco"
 
+#, c-format
+msgid "Boats home: %d"
+msgstr "Barcos a salvo: %d"
+
 #. data/junk.json: junk_nykuma_mane.lore (a line about it)
 msgid "Boiled down into the strongest glue in the four kingdoms."
 msgstr "Hervida hasta ser el pegamento más fuerte de los cuatro reinos."
@@ -2742,6 +2746,11 @@ msgstr "Arrastra desde su mano hacia donde lanzar, más lejos para más fuerza, 
 msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
 msgstr "Arrastra desde tu Pearl hacia donde quieras lanzarla, más lejos para más fuerza, y suelta. Saca del cuadrado las bolas del centro: cada una que sale es tuya. Por turnos con tu rival."
 
+#. data/fight_modes.json: lighthouse_shift.hint
+#. data/land_games.json: lighthouse_keeper_shift.hint (how to play it)
+msgid "Drag in the box to point the beam at the boats: a boat left too long in the dark runs on the rocks. Press Pump to keep the Fost Stone's glow in the green band, and Swap the stone when it goes dim, between boats."
+msgstr "Arrastra en el recuadro para apuntar el haz a los barcos: un barco que pasa demasiado tiempo a oscuras encalla en las rocas. Pulsa Bombear para mantener el brillo de la Piedra Fost en la franja verde, y Cambia la piedra cuando se apague, entre un barco y otro."
+
 msgid "Drag it into the backpack"
 msgstr "Arrástralo a la mochila"
 
@@ -3506,6 +3515,9 @@ msgstr "Forway se queda el %d%% de todo lo que vendas o entregues hasta que pagu
 msgid "Forway's cut"
 msgstr "La parte de Forway"
 
+msgid "Forway's lighthouse"
+msgstr "El faro de Forway"
+
 msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
 msgstr "Ha llegado el aviso de Forway y un préstamo de usurero en Sanbi lleva dos días de retraso, con poco en el monedero: el mapa muestra el estado de Sinoi y las dos tarjetas."
 
@@ -3618,6 +3630,9 @@ msgstr "¡Pescado fresco! ¡Ven a echar un vistazo!"
 #, c-format
 msgid "Fresh fish, fair prices in %s!"
 msgstr "¡Pescado fresco, precios justos en %s!"
+
+msgid "Fresh stone"
+msgstr "Piedra nueva"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -5343,6 +5358,14 @@ msgstr "Caña ligera Sapphire"
 msgid "Light, simple clothes for the muggy forest."
 msgstr "Ropa ligera y sencilla para el bosque bochornoso."
 
+msgid "Lighthouse"
+msgstr "Faro"
+
+#. data/fight_modes.json: lighthouse_shift.name
+#. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
+msgid "Lighthouse Keeper Shift"
+msgstr "Turno de farero"
+
 #, c-format
 msgid "Likelier in: %s"
 msgstr "Más probable en: %s"
@@ -6395,6 +6418,9 @@ msgstr "De camino a %s"
 msgid "On the road: %s"
 msgstr "En el camino: %s"
 
+msgid "On the rocks!"
+msgstr "¡A las rocas!"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "Posada Puntual"
@@ -6920,6 +6946,12 @@ msgstr "Ptaina"
 
 msgid "*ptoo*"
 msgstr "*ptú*"
+
+msgid "Pump"
+msgstr "Bombear"
+
+msgid "Pump: the light is weak"
+msgstr "Bombea: la luz está débil"
 
 #. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
 msgid "Purplebread with Sandworm"
@@ -7543,6 +7575,9 @@ msgstr "Ensillado"
 msgid "Safe Fishing Prayer"
 msgstr "Oración de la Pesca Segura"
 
+msgid "Safe!"
+msgstr "¡A salvo!"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "Esquife de vela"
@@ -8021,6 +8056,9 @@ msgstr "Mostrar lo que añade el juego"
 msgid "Sinoi"
 msgstr "Sinoi"
 
+msgid "Sinoi already worked a shift here today. Come back tomorrow."
+msgstr "Sinoi ya hizo un turno aquí hoy. Vuelve mañana."
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "Sinoi dormido en su barca mientras se pone el sol."
@@ -8106,6 +8144,9 @@ msgstr "Sinoi está en el camino. Pulsa Dar la vuelta para volver a casa."
 
 msgid "Sinoi is out of energy. Sleep first."
 msgstr "Sinoi no tiene energía. Duerme primero."
+
+msgid "Sinoi is too tired to work a shift. Rest or eat first."
+msgstr "Sinoi está demasiado cansado para un turno. Descansa o come primero."
 
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi se queda con su equipo"
@@ -8774,6 +8815,9 @@ msgstr "Cabaña Pearl del Pantano"
 msgid "Swamp, channels"
 msgstr "Pantano, canales"
 
+msgid "Swap"
+msgstr "Cambiar"
+
 #, c-format
 msgid "Swap the sticks: %s"
 msgstr "Intercambiar sticks: %s"
@@ -9110,6 +9154,10 @@ msgstr "Los Blue Wozens de noche"
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "El barco cabalga una ola. Mantén la caja de abajo al bajar una ola para zambullirte; suelta para salir volando de la cresta. Mantén la caja de arriba para acelerar. Aterriza en la bajada del otro lado."
 
+#, c-format
+msgid "The boats came home safe. The keeper pays him %d pearls."
+msgstr "Los barcos llegaron a salvo. El farero le paga %d Pearls."
+
 #. data/fish.json: hash_sanbi.description
 msgid "The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder."
 msgstr "El pez canónico, deformado por el veneno de Hifuna. Cada tramo de la pelea del Sanbi, más difícil."
@@ -9271,6 +9319,9 @@ msgstr "El diario tal cual."
 msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
 msgstr "El Diario, como en el mapa del mundo. Su página de Misiones muestra todas las misiones posibles, cada una con su id, en una copia de la partida."
 
+msgid "The keeper needs a hand: keep the Fost Stone glowing and the boats off the rocks."
+msgstr "El farero necesita ayuda: mantén la Piedra Fost brillando y los barcos lejos de las rocas."
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "El tipo de agua donde pescar. Cada una tiene sus propios peces."
 
@@ -9431,6 +9482,9 @@ msgstr "La banda sonora"
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
 msgstr "Posada del Formulario Sellado"
+
+msgid "The stone has gone dim: swap it"
+msgstr "La piedra se ha apagado: cámbiala"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
@@ -9776,6 +9830,12 @@ msgstr "Demasiado caliente para sujetarlo mucho: toques rápidos, nunca un agarr
 
 msgid "Too long"
 msgstr "Demasiado largo"
+
+msgid "Too many boats ran on the rocks. The keeper pays nothing for that shift."
+msgstr "Demasiados barcos encallaron. El farero no paga nada por ese turno."
+
+msgid "Too much water: it sputters"
+msgstr "Demasiada agua: chisporrotea"
 
 msgid "Too short"
 msgstr "Demasiado corto"

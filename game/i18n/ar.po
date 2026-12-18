@@ -1439,6 +1439,10 @@ msgstr "خريطة مخطط أزرق"
 msgid "Boat paint"
 msgstr "طلاء القارب"
 
+#, c-format
+msgid "Boats home: %d"
+msgstr "قوارب عادت: %d"
+
 #. data/junk.json: junk_nykuma_mane.lore (a line about it)
 msgid "Boiled down into the strongest glue in the four kingdoms."
 msgstr "يُغلى حتى يصير أقوى غراء في الممالك الأربع."
@@ -2874,6 +2878,11 @@ msgstr "اسحب من يده باتجاه الرمية، أبعد لرمية أ�
 msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
 msgstr "اسحب من كرة البيرل خاصتك باتجاه النقرة، أبعد لضربة أقوى، ثم أفلت. أخرج الكرات من وسط المربّع: كل كرة تخرج لك. بالتناوب مع خصمك."
 
+#. data/fight_modes.json: lighthouse_shift.hint
+#. data/land_games.json: lighthouse_keeper_shift.hint (how to play it)
+msgid "Drag in the box to point the beam at the boats: a boat left too long in the dark runs on the rocks. Press Pump to keep the Fost Stone's glow in the green band, and Swap the stone when it goes dim, between boats."
+msgstr "اسحب في المربع لتوجيه الشعاع إلى القوارب: القارب الذي يبقى في الظلام طويلًا يرتطم بالصخور. اضغط «ضخ» لتبقى إضاءة حجر فوست في الشريط الأخضر، و«بدّل» الحجر حين يخفت، بين قارب وآخر."
+
 msgid "Drag it into the backpack"
 msgstr "اسحبها إلى الحقيبة"
 
@@ -3646,6 +3655,9 @@ msgstr "تأخذ فورواي %d%% من كل ما تبيعه أو تسلّمه �
 msgid "Forway's cut"
 msgstr "حصة فورواي"
 
+msgid "Forway's lighthouse"
+msgstr "منارة فورواي"
+
 msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
 msgstr "وصل إشعار فورواي، وقرض المرابي في سانبي متأخر يومين، والمحفظة شبه فارغة: تعرض الخريطة حالة سينوي والبطاقتين."
 
@@ -3758,6 +3770,9 @@ msgstr "سمك طازج! تعال وألقِ نظرة!"
 #, c-format
 msgid "Fresh fish, fair prices in %s!"
 msgstr "سمك طازج، بأسعار عادلة في %s!"
+
+msgid "Fresh stone"
+msgstr "حجر جديد"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -5515,6 +5530,14 @@ msgstr "صنارة سافاير خفيفة"
 msgid "Light, simple clothes for the muggy forest."
 msgstr "ملابس خفيفة وبسيطة للغابة الرطبة."
 
+msgid "Lighthouse"
+msgstr "المنارة"
+
+#. data/fight_modes.json: lighthouse_shift.name
+#. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
+msgid "Lighthouse Keeper Shift"
+msgstr "نوبة حارس المنارة"
+
 #, c-format
 msgid "Likelier in: %s"
 msgstr "أرجح في: %s"
@@ -6579,6 +6602,9 @@ msgstr "في الطريق إلى %s"
 msgid "On the road: %s"
 msgstr "على الطريق: %s"
 
+msgid "On the rocks!"
+msgstr "على الصخور!"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "نُزل في الموعد"
@@ -7112,6 +7138,12 @@ msgstr "بتاينا"
 
 msgid "*ptoo*"
 msgstr "*تفو*"
+
+msgid "Pump"
+msgstr "ضخ"
+
+msgid "Pump: the light is weak"
+msgstr "اضخ: الضوء ضعيف"
 
 #. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
 msgid "Purplebread with Sandworm"
@@ -7735,6 +7767,9 @@ msgstr "أسرِج"
 msgid "Safe Fishing Prayer"
 msgstr "صلاة الصيد الآمن"
 
+msgid "Safe!"
+msgstr "نجا!"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "زورق شراعي"
@@ -8233,6 +8268,9 @@ msgstr "اعرض ما تضيفه اللعبة"
 msgid "Sinoi"
 msgstr "سينوي"
 
+msgid "Sinoi already worked a shift here today. Come back tomorrow."
+msgstr "عمل سينوي نوبة هنا اليوم. عُد غدًا."
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "سينوي نائم في قاربه والشمس تغيب."
@@ -8326,6 +8364,9 @@ msgstr "سينوي على الطريق. اضغط «ارجع» للعودة إل�
 
 msgid "Sinoi is out of energy. Sleep first."
 msgstr "نفدت طاقة سينوي. نَم أولًا."
+
+msgid "Sinoi is too tired to work a shift. Rest or eat first."
+msgstr "سينوي متعب جدًا ليعمل نوبة. استرح أو كُل أولًا."
 
 msgid "Sinoi keeps his gear"
 msgstr "سينوي يحتفظ بعدّته"
@@ -8998,6 +9039,9 @@ msgstr "كوخ لؤلؤة المستنقع"
 msgid "Swamp, channels"
 msgstr "مستنقع، قنوات"
 
+msgid "Swap"
+msgstr "بدّل"
+
 #, c-format
 msgid "Swap the sticks: %s"
 msgstr "تبديل العصوين: %s"
@@ -9334,6 +9378,10 @@ msgstr "بلو ووزنز في الليل"
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "يركب القارب موجة. اضغط مطولًا على المربع السفلي وأنت تنزل موجة لتغوص؛ ارفع إصبعك لتطير من القمة. اضغط مطولًا على المربع العلوي لتسرع. اهبط على المنحدر في الجهة الأخرى."
 
+#, c-format
+msgid "The boats came home safe. The keeper pays him %d pearls."
+msgstr "عادت القوارب سالمة. يدفع له الحارس %d بيرل."
+
 #. data/fish.json: hash_sanbi.description
 msgid "The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder."
 msgstr "السمكة الأصلية وقد شوّهها سمّ هيفونا. كل قسم من قتال السانبي، أصعب."
@@ -9495,6 +9543,9 @@ msgstr "اليوميات كما هي."
 msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
 msgstr "اليوميات، كما على خريطة العالم. صفحة المهام فيها تُظهر كل مهمة ممكنة، كلٌّ بمعرّفها، على نسخة من الحفظ."
 
+msgid "The keeper needs a hand: keep the Fost Stone glowing and the boats off the rocks."
+msgstr "الحارس يحتاج إلى مساعدة: أبقِ حجر فوست مضيئًا والقوارب بعيدة عن الصخور."
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "نوع الماء الذي تصطاد فيه. لكل نوع سمكه."
 
@@ -9655,6 +9706,9 @@ msgstr "الموسيقى التصويرية"
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
 msgstr "نُزل الاستمارة المختومة"
+
+msgid "The stone has gone dim: swap it"
+msgstr "خفت الحجر: بدّله"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
@@ -10004,6 +10058,12 @@ msgstr "حارة جدًا لتمسكها طويلًا: نقرات سريعة، �
 
 msgid "Too long"
 msgstr "طويل جدًا"
+
+msgid "Too many boats ran on the rocks. The keeper pays nothing for that shift."
+msgstr "ارتطمت قوارب كثيرة بالصخور. لا يدفع الحارس شيئًا عن تلك النوبة."
+
+msgid "Too much water: it sputters"
+msgstr "ماء كثير: الضوء يتقطع"
 
 msgid "Too short"
 msgstr "قصير جدًا"

@@ -414,6 +414,19 @@
 			"tuning": {"plants": [11, 14], "steen": [3, 2], "close": [0.2, 0.5], "fill": [0.15, 0.13], "wrong": [0.1, 0.14], "look": [1.6, 2.0], "fooled": [0.15, 0.25]}
 		},
 		{
+			"id": "lighthouse_shift",
+			"name": "Lighthouse Keeper Shift",
+			"script": "res://scripts/fight/modes/lighthouse_shift.gd",
+			"land_only": true,
+			"ground": "12263a",
+			"ground_lcd": "9fb4b0",
+			"fingers": 2,
+			"kind": "slide",
+			"hint": "Drag in the box to point the beam at the boats: a boat left too long in the dark runs on the rocks. Press Pump to keep the Fost Stone's glow in the green band, and Swap the stone when it goes dim, between boats.",
+			"gap": 0,
+			"tuning": {"thirst": [0.07, 0.1], "pump": 0.1, "low": 0.45, "high": 0.8, "width": [0.26, 0.2], "patience": [2.8, 2.0], "crash": [0.18, 0.22], "safe": [0.15, 0.1], "speed": [20, 28], "every": [3.0, 2.2], "life": [11, 8], "swap": 1.2, "dim": 0.2}
+		},
+		{
 			"id": "smoke_read",
 			"name": "Read the Smoke",
 			"script": "res://scripts/fight/modes/smoke_read.gd",

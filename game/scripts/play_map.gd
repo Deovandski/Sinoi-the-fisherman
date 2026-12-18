@@ -1150,6 +1150,12 @@ func _build_places() -> void:
 	if Food.has_restaurant(_selected) and not Market.has_market(_selected) and _selected == str(SaveManager.data.get("location", "")):
 		stop.add_child(_place_button("eat", tr("Restaurant"), tr("Eat"), _open_restaurant))
 	stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
+	# A shift at Forway's lighthouse (#758): once a day, a timehunk, pearls if won.
+	if Lighthouse.here(_selected) and _selected == str(SaveManager.data.get("location", "")):
+		var shift := _place_button("lighthouse", tr("Lighthouse Keeper Shift"), tr("Lighthouse"), func(): get_tree().change_scene_to_file("res://scenes/lighthouse.tscn"))
+		if Lighthouse.done_today(SaveManager.data):
+			shift.modulate = Color(1, 1, 1, 0.45)   # worked today: it still opens, to say so
+		stop.add_child(shift)
 	# The Safe Fishing Prayer on the Sanbi docks (#752): once a day.
 	if Prayer.here(_selected) and _selected == str(SaveManager.data.get("location", "")):
 		var pray := _place_button("prayer", tr("Safe Fishing Prayer"), tr("Pray"), func(): get_tree().change_scene_to_file("res://scenes/prayer.tscn"))

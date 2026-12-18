@@ -266,6 +266,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 77 | `play.quests.intro` (`stage`, `end`): the intro quest line (issue #887). Its steps are quests of kind `intro` (was `first`), with `step`, `stage`, `base` and, for a step the game reports, `happened`. Zico's gift is the toy `junk_toy_zico_gift`. |
 | 78 | `play.prayer` (`day`, `won`): the day Sinoi last joined the Safe Fishing Prayer at the Sanbi docks, and whether the sea listened; won, every fish fight that day starts a little fuller (issue #752). |
 | 79 | `play.tavern` (`day`, `played`): the tavern games Sinoi played tonight (issue #744); each is played once a night, won or lost. |
+| 80 | `play.lighthouse` (`day`, `won`): the day Sinoi last worked a shift at Forway's lighthouse, and whether it went well; one a day, and a won shift paid the keeper's pearls (issue #758). |
 
 ## Import rules
 

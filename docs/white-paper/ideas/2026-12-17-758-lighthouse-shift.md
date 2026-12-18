@@ -1,0 +1,5 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | Lighthouse Keeper Shift: pump the Fost Stone's glow into a band, sweep the beam over passing boats, swap the stone when it dims (#758, L11) | Claude (minigame proposals doc), approved by Deovandski 2026-12-13 | Kept | The World Lore's Lighthouse Keeper, at Forway's lighthouse | [13](../13-land-games.md) |
+| 2026-12-17 | A boat in the beam gets its bearings back, instead of the dark only adding up | Claude | Kept | With two or three boats out at once, a sweeping beam has to be able to save them all; the first try lost almost every shift *(inferred)* | [13](../13-land-games.md) |
+| 2026-12-17 | The job: once a day at Forway, a timehunk spent as it starts, 12 pearls when won, none when lost, not offered with no energy | Claude | Kept | The ticket's "pays pearls and costs time"; once a day like the Safe Fishing Prayer, so it can't stand in for fishing *(inferred)* | [13](../13-land-games.md) |

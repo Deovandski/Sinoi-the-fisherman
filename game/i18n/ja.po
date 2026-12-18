@@ -1414,6 +1414,10 @@ msgstr "青写真の地図"
 msgid "Boat paint"
 msgstr "船の塗装"
 
+#, c-format
+msgid "Boats home: %d"
+msgstr "帰港した船：%d"
+
 #. data/junk.json: junk_nykuma_mane.lore (a line about it)
 msgid "Boiled down into the strongest glue in the four kingdoms."
 msgstr "煮詰めると四王国で一番強い接着剤になる。"
@@ -2709,6 +2713,11 @@ msgstr "彼の手から投げたい方へドラッグ、遠いほど強く、離
 msgid "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival."
 msgstr "自分のパールから弾きたい方へドラッグ、遠いほど強く、離して弾こう。真ん中のボールを四角の外へはじき出せ：出たボールは君のもの。相手と交代で打つ。"
 
+#. data/fight_modes.json: lighthouse_shift.hint
+#. data/land_games.json: lighthouse_keeper_shift.hint (how to play it)
+msgid "Drag in the box to point the beam at the boats: a boat left too long in the dark runs on the rocks. Press Pump to keep the Fost Stone's glow in the green band, and Swap the stone when it goes dim, between boats."
+msgstr "枠の中をドラッグして光を船に向けよう。暗闇に長く置かれた船は岩に乗り上げる。「ポンプ」でフォストの石の光を緑の帯に保ち、石が暗くなったら船と船のあいだに「交換」しよう。"
+
 msgid "Drag it into the backpack"
 msgstr "バックパックにドラッグ"
 
@@ -3471,6 +3480,9 @@ msgstr "借金を返すまで、売ったり納めたりしたものの %d%% を
 msgid "Forway's cut"
 msgstr "フォーウェイの取り分"
 
+msgid "Forway's lighthouse"
+msgstr "フォーウェイの灯台"
+
 msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
 msgstr "フォーウェイの通知が届き、サンビの高利貸しの借金は2日遅れ、財布はほぼ空：マップにシノイの状態と両方のカードが出る。"
 
@@ -3583,6 +3595,9 @@ msgstr "新鮮な魚だよ！見ていってくれ！"
 #, c-format
 msgid "Fresh fish, fair prices in %s!"
 msgstr "新鮮な魚、%sでいちばん良心的な値段！"
+
+msgid "Fresh stone"
+msgstr "新しい石"
 
 #. data/road_events.json: omens.tracks (a sign or a rumour on the road)
 msgid "Fresh tracks cross the road. Something big came this way."
@@ -5300,6 +5315,14 @@ msgstr "軽いサファイアの竿"
 msgid "Light, simple clothes for the muggy forest."
 msgstr "蒸し暑い森向けの軽くて素朴な服。"
 
+msgid "Lighthouse"
+msgstr "灯台"
+
+#. data/fight_modes.json: lighthouse_shift.name
+#. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
+msgid "Lighthouse Keeper Shift"
+msgstr "灯台守の勤務"
+
 #, c-format
 msgid "Likelier in: %s"
 msgstr "起こりやすい季節：%s"
@@ -6349,6 +6372,9 @@ msgstr "%sへ向かう途中"
 msgid "On the road: %s"
 msgstr "道中：%s"
 
+msgid "On the rocks!"
+msgstr "岩に乗り上げた！"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "時間どおりの宿"
@@ -6872,6 +6898,12 @@ msgstr "プタイナ"
 
 msgid "*ptoo*"
 msgstr "*ペッ*"
+
+msgid "Pump"
+msgstr "ポンプ"
+
+msgid "Pump: the light is weak"
+msgstr "ポンプ：光が弱い"
 
 #. data/restaurants.json: purplebread_sandworm.name (a dish from the World Lore, served at Sundeath)
 msgid "Purplebread with Sandworm"
@@ -7495,6 +7527,9 @@ msgstr "鞍をつけて"
 msgid "Safe Fishing Prayer"
 msgstr "安全な漁の祈り"
 
+msgid "Safe!"
+msgstr "無事！"
+
 #. data/spots.json: boats.skiff.name
 msgid "Sail skiff"
 msgstr "帆の小舟"
@@ -7968,6 +8003,9 @@ msgstr "ゲームが追加する内容を表示"
 msgid "Sinoi"
 msgstr "シノイ"
 
+msgid "Sinoi already worked a shift here today. Come back tomorrow."
+msgstr "シノイは今日もうここで勤務した。また明日。"
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "日が沈むころ、船で眠るシノイ。"
@@ -8051,6 +8089,9 @@ msgstr "シノイは旅の途中。家に帰るなら「引き返す」を押し
 
 msgid "Sinoi is out of energy. Sleep first."
 msgstr "シノイは体力切れ。先に寝よう。"
+
+msgid "Sinoi is too tired to work a shift. Rest or eat first."
+msgstr "シノイは疲れすぎて勤務できない。先に休むか食べよう。"
 
 msgid "Sinoi keeps his gear"
 msgstr "シノイは道具を手放さない"
@@ -8718,6 +8759,9 @@ msgstr "沼の真珠小屋"
 msgid "Swamp, channels"
 msgstr "沼、水路"
 
+msgid "Swap"
+msgstr "交換"
+
 #, c-format
 msgid "Swap the sticks: %s"
 msgstr "スティックを入れ替え：%s"
@@ -9054,6 +9098,10 @@ msgstr "夜のブルーウォゼンズ"
 msgid "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope."
 msgstr "船がうねりに乗る。波を下るとき下の箱を押さえてダイブ、波頭で離して飛び出す。上の箱を押さえると加速。向こう側の下り坂に着水しよう。"
 
+#, c-format
+msgid "The boats came home safe. The keeper pays him %d pearls."
+msgstr "船は無事に帰った。灯台守は %d パール払ってくれた。"
+
 #. data/fish.json: hash_sanbi.description
 msgid "The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder."
 msgstr "ヒフナの毒にゆがめられた正典の魚。サンビの戦いのどの区間も、より難しい。"
@@ -9215,6 +9263,9 @@ msgstr "日誌、そのまま。"
 msgid "The Journal, as on the world map. Its Quests page shows every quest there can be, each with its id, on a copy of the save."
 msgstr "ワールドマップと同じ日誌。クエストのページには考えられるすべてのクエストが、それぞれIDつきで、セーブのコピー上に表示される。"
 
+msgid "The keeper needs a hand: keep the Fost Stone glowing and the boats off the rocks."
+msgstr "灯台守が手を貸してほしいそうだ。フォストの石を光らせ続け、船を岩から遠ざけよう。"
+
 msgid "The kind of water to fish in. Each one has its own fish."
 msgstr "釣る水の種類。それぞれに違う魚がいる。"
 
@@ -9375,6 +9426,9 @@ msgstr "サウンドトラック"
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
 msgstr "判押し書類の宿"
+
+msgid "The stone has gone dim: swap it"
+msgstr "石が暗くなった：交換しよう"
 
 #. data/inns.json: names.Deltacross.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Sunken Egua Hotel"
@@ -9719,6 +9773,12 @@ msgstr "熱すぎて長くは持てない。素早くタップ、長押しは禁
 
 msgid "Too long"
 msgstr "長すぎ"
+
+msgid "Too many boats ran on the rocks. The keeper pays nothing for that shift."
+msgstr "岩に乗り上げた船が多すぎた。この勤務の給料はなし。"
+
+msgid "Too much water: it sputters"
+msgstr "水が多すぎる：光がちらつく"
 
 msgid "Too short"
 msgstr "短すぎ"
