@@ -1812,6 +1812,9 @@ msgstr "بجانب النار."
 msgid "By the roadside, Sinoi picks some %s (%d)."
 msgstr "على جانب الطريق، يقطف سينوي بعض %s (%d)."
 
+msgid "By vibe"
+msgstr "حسب الأجواء"
+
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
 msgstr "كاديوكا مع سمك مقلي"
@@ -2740,6 +2743,16 @@ msgstr "%d من %d قلوب"
 #, c-format
 msgid "%d of %d pearls to the next heart."
 msgstr "%d من %d بيرل حتى القلب التالي."
+
+#, c-format
+msgid "%d of %d song collected. Each one is yours the first time it plays."
+msgid_plural "%d of %d songs collected. Each one is yours the first time it plays."
+msgstr[0] "جُمعت %d من %d أغنية. كل أغنية لك من أول مرة تُعزف."
+msgstr[1] "جُمعت %d من %d أغنية. كل أغنية لك من أول مرة تُعزف."
+msgstr[2] "جُمعت %d من %d أغنية. كل أغنية لك من أول مرة تُعزف."
+msgstr[3] "جُمعت %d من %d أغنيات. كل أغنية لك من أول مرة تُعزف."
+msgstr[4] "جُمعت %d من %d أغنية. كل أغنية لك من أول مرة تُعزف."
+msgstr[5] "جُمعت %d من %d أغنية. كل أغنية لك من أول مرة تُعزف."
 
 #, c-format
 msgid "%d pearl"
@@ -5259,6 +5272,9 @@ msgstr "البيت في %s"
 
 msgid "Home screen sky"
 msgstr "سماء الشاشة الرئيسية"
+
+msgid "Home screen song"
+msgstr "أغنية الشاشة الرئيسية"
 
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"

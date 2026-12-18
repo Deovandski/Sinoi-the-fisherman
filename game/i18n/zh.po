@@ -1787,6 +1787,9 @@ msgstr "篝火旁。"
 msgid "By the roadside, Sinoi picks some %s (%d)."
 msgstr "路边，西诺伊采了些%s（%d）。"
 
+msgid "By vibe"
+msgstr "按氛围"
+
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
 msgstr "卡迪奥卡配炸鱼"
@@ -2605,6 +2608,11 @@ msgstr "%d / %d 颗心"
 #, c-format
 msgid "%d of %d pearls to the next heart."
 msgstr "离下一颗心还差 %d / %d 珀尔。"
+
+#, c-format
+msgid "%d of %d song collected. Each one is yours the first time it plays."
+msgid_plural "%d of %d songs collected. Each one is yours the first time it plays."
+msgstr[0] "已收集 %d / %d 首。每首歌第一次播放时就归你了。"
 
 #, c-format
 msgid "%d pearl"
@@ -5034,6 +5042,9 @@ msgstr "%s 的家"
 
 msgid "Home screen sky"
 msgstr "主界面天空"
+
+msgid "Home screen song"
+msgstr "主屏幕歌曲"
 
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"

@@ -89,7 +89,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
     "sounds_volume": 0.6,
     "language": "",
     "battery_saver": false,
-    "day_review": true
+    "day_review": true,
+    "home_song": ""
   },
   "playtest": {
     "fight_modes": {
@@ -173,6 +174,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `journal.<id>.biggest_cm`, `.biggest_quality` | float, int | The biggest catch and that catch's quality tier. |
 | `journal.<id>.biggest` | object | Where and when the biggest was caught (issue #727, since version 84): its catch's `day`, `place` and `spot`, and `night`, `shiny` and `legend` when true. Take a pic poses Sinoi there with it; a Journal from before version 84 has none until a bigger one is caught. |
 | `journal.<id>.waters` | array | The World Lore water regions (waters.json ids) it was caught in, in the order first caught there (issue #923, since version 85). The Journal's water chips show those first, in gold; an entry from before has none until the next catch. |
+| `songs_heard` | array | Deo's songs heard so far (issue #953, the song collection; since version 91): track ids from `game/data/music.json`, in the order first heard. Kept over a new game, like the Journal. Missing means none. |
 | `journal.<id>.best_quality` | int | The best quality tier caught. |
 | `journal.<id>.first_caught_at`, `.last_caught_at` | string | When the first and latest were caught. |
 | `settings.timing_forgiveness` | int | Accessibility timing window (0 = default). |
@@ -180,6 +182,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `settings.music_volume`, `settings.sounds_volume` | float | Music and sound effects volume, 0 to 1 (0 = off; the home screen's gear; issue #91). |
 | `settings.language` | string | The game's language: `""` follows the device's language (English when the game doesn't have it), or `zh`, `ja`, `pt`, `es`, `ar`, `ko`, `ms`, `th`, `de`, `vi`, `it`, `fr`, `hi`, `id`, `en` (Settings; issue #212). |
 | `settings.battery_saver` | bool | Battery saver: at most 60 frames a second (Settings; issue #451). Off (`false`) by default and when missing. |
+| `settings.home_song` | string | The home screen's song (issue #953; Settings › Sounds › Home screen song): a track id from `game/data/music.json` the player has heard, or `""` (by vibe, the default and when missing). |
 | `settings.day_review` | bool | The day in review before bed (issue #937; Settings › Accessibility › Day in review, or the card's "Don't show again"). On (`true`) by default and when missing. |
 | `playtest.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
 | `….fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
@@ -285,6 +288,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 88 | `play.lines`: lines or pots set at a spot, run on a later trip (issue #737). |
 | 89 | `play.crafted` may hold `bait_item`, `bait_pick` and `cast_bait`, and a line in `play.lines` may hold `bait` (issue #938). |
 | 90 | `play.ledger`: the day's balls in and out and what he owed at its start, and `settings.day_review` (issue #937). |
+| 91 | `songs_heard` and `settings.home_song`: the song collection and the home screen's pick (issue #953). |
 
 ## Import rules
 

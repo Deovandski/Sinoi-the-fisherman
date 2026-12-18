@@ -1787,6 +1787,9 @@ msgstr "Di dekat api."
 msgid "By the roadside, Sinoi picks some %s (%d)."
 msgstr "Di tepi jalan, Sinoi memetik sedikit %s (%d)."
 
+msgid "By vibe"
+msgstr "Sesuai suasana"
+
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
 msgstr "Cadioca dengan Ikan Goreng"
@@ -2605,6 +2608,11 @@ msgstr "%d dari %d hati"
 #, c-format
 msgid "%d of %d pearls to the next heart."
 msgstr "%d dari %d Pearl menuju hati berikutnya."
+
+#, c-format
+msgid "%d of %d song collected. Each one is yours the first time it plays."
+msgid_plural "%d of %d songs collected. Each one is yours the first time it plays."
+msgstr[0] "%d dari %d lagu terkumpul. Setiap lagu jadi milikmu saat pertama kali diputar."
 
 #, c-format
 msgid "%d pearl"
@@ -5034,6 +5042,9 @@ msgstr "Rumah di %s"
 
 msgid "Home screen sky"
 msgstr "Langit layar utama"
+
+msgid "Home screen song"
+msgstr "Lagu layar utama"
 
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"

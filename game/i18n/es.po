@@ -1792,6 +1792,9 @@ msgstr "Junto al fuego."
 msgid "By the roadside, Sinoi picks some %s (%d)."
 msgstr "Junto al camino, Sinoi recoge algo de %s (%d)."
 
+msgid "By vibe"
+msgstr "Según el ambiente"
+
 #. data/restaurants.json: cadioca_fried_fish.name (a dish from the World Lore, served at Freeish)
 msgid "Cadioca with Fried Fish"
 msgstr "Cadioca con pescado frito"
@@ -2632,6 +2635,12 @@ msgstr "%d de %d corazones"
 #, c-format
 msgid "%d of %d pearls to the next heart."
 msgstr "%d de %d Pearls para el siguiente corazón."
+
+#, c-format
+msgid "%d of %d song collected. Each one is yours the first time it plays."
+msgid_plural "%d of %d songs collected. Each one is yours the first time it plays."
+msgstr[0] "%d de %d canción reunida. Cada una es tuya la primera vez que suena."
+msgstr[1] "%d de %d canciones reunidas. Cada una es tuya la primera vez que suena."
 
 #, c-format
 msgid "%d pearl"
@@ -5079,6 +5088,9 @@ msgstr "En casa, en %s"
 
 msgid "Home screen sky"
 msgstr "Cielo de la pantalla de inicio"
+
+msgid "Home screen song"
+msgstr "Canción de la pantalla de inicio"
 
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"

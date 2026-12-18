@@ -327,6 +327,7 @@ Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and n
   - **Coming back to a vibe** starts a track over; it doesn't pick up where it left off. "I agree."
   - **Trouble on the road** (Deo: "When 'bad' random events on the road happens have the sound effect of music scratch to a halt and fade out. When the event is done, fade in and continue"): a record scratch (a placeholder `scratch` effect), and the track slows and fades to a stop. After the event, the same track fades back in where it stopped. Good events (`good` in `road_events.json`) don't stop it. Debug › Road events does the same.
   - Code: `scripts/autoload/audio.gd` (`scratch()`, `unscratch()`), `Sound.scratch()`; tests in `test_sounds.gd`.
+- **The song collection** ([#953](https://github.com/Deovandski/Sinoi-the-fisherman/issues/953); picked by Deovandski from Claude's proposals, 2026-12-18): each of Deo's songs is collected the first time it plays in a game (`songs_heard`, kept over a new game like the Journal). Settings › Sounds › **Home screen song** lists them by title, the ones not heard yet as "???", with how many are collected; pick one and the home screen plays it (Deovandski: "Home screen only"), or **By vibe**, the default. Every other screen stays by vibe. `Jukebox` (`scripts/audio/jukebox.gd`); the Audio autoload collects a song as it starts (not in Dev Mode or a Debug › Story preview, which leave the save alone). Tests: `test_jukebox.gd`.
 
 ![Debug with the Music and Sound switches, and Debug › Sounds.](img/2026-12-02-sounds.png)
 
