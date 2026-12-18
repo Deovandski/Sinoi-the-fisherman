@@ -291,6 +291,7 @@ godot --headless --path game res://tests/lifecycle.tscn                     # go
 godot --headless --path game res://tests/new_game.tscn                      # a new game (no save, unreadable save, intro first) starts with 25 pearls; look for NEW GAME OK
 godot --headless --path game res://tests/out_of_energy.tscn                 # the out-of-energy card: its X, snacks eaten one tap at a time, standing by while the clock runs (issue #818); look for OUT OF ENERGY OK
 godot --headless --path game res://tests/first_bite.tscn                   # a bite starts the fight, the box shakes only while he craves Steen (issue #867); look for FIRST BITE OK
+godot --headless --path game res://tests/forgiveness_warning.tscn          # Deo's warning every time Generous timing, Hold to play or a slower Game speed turns on, never for the Timing offset (issue #949); look for FORGIVENESS OK
 godot --headless --path game res://tests/quest_pin.tscn                     # the Quests page's pin tracks a quest; a tap on the card doesn't, so the list scrolls (issue #830); look for QUEST PIN OK
 godot --headless --path game res://tests/journal_pages.tscn                 # the Journal from the home screen: Fish and Merchants, no Quests; a new game's quests start over (issue #878); look for JOURNAL PAGES OK
 godot --headless --path game res://tests/market_badge.tscn                  # the Hash Sanbi badge on Market and Fishmonger only while carrying a Hash fish; the Fishmonger glows while "Sell a fish" is open (issue #880); look for MARKET BADGE OK

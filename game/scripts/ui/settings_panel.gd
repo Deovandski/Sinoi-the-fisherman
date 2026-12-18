@@ -405,6 +405,8 @@ func _hold_row() -> VBoxContainer:
 	show.call(bool(pad.hold_to_play))
 	flip.toggled.connect(func(on: bool):
 		pad.set_hold_to_play(on)
+		if on:
+			warn_forgiveness()
 		Sound.play("ui_tap")
 		show.call(on))
 	col.add_child(flip)
@@ -427,10 +429,27 @@ func _access_row(key: String, title: String, what: String) -> VBoxContainer:
 	flip.toggled.connect(func(now: bool):
 		AccessSettings.set_flag(key, now)
 		Sound.play("ui_tap")
-		show.call(now))
+		show.call(now)
+		if now and key in FORGIVING:
+			warn_forgiveness())
 	col.add_child(flip)
 	col.add_child(label(what, 7, Color("9fc3d6"), true))
 	return col
+
+
+## The settings that make the mini-games easier (#949): turning one on shows
+## Deo's warning. Hold to play and a slower Game speed warn too.
+const FORGIVING := ["generous"]
+
+
+## Deo's warning (chapter 02 › Forgiveness and accessibility, issue #949):
+## every time a forgiveness setting is switched on. OK closes it; the
+## setting stays on.
+func warn_forgiveness() -> ExplainDialog:
+	return ExplainDialog.show_for(self, {
+		"title": tr("A word from Deo"),
+		"text": tr("Use this for accessibility, not to cheese the game! Otherwise you only have yourself to blame when you're bored"),
+	})
 
 
 ## Game speed (#610): each press takes the next speed, 100% to 70% and round.
@@ -447,10 +466,13 @@ func _speed_row() -> VBoxContainer:
 		for k in list.size():
 			if is_equal_approx(float(list[k]), AccessSettings.game_speed):
 				i = k
+		var was := AccessSettings.game_speed
 		AccessSettings.game_speed = float(list[(i + 1) % list.size()])
 		AccessSettings.save()
 		Sound.play("ui_tap")
-		show.call())
+		show.call()
+		if is_equal_approx(was, 1.0) and AccessSettings.game_speed < 1.0:
+			warn_forgiveness())
 	col.add_child(pick)
 	col.add_child(label(tr("Slows every mini-game down, for more time to react."), 7, Color("9fc3d6"), true))
 	return col
