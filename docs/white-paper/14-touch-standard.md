@@ -90,6 +90,11 @@ The first three are Deovandski's rules. The other three came out of reading ever
 - **Leap Hold** (and Run for It on it) and **Deep Drop** fill 0.08 / 0.065 (were 0.07 / 0.05): their hard fights ended a hair short. **Duck and Dodge** (on Deep Drop) fills 0.09 / 0.08 of its own, for its 20-second land clock.
 - Now every game is caught by the full-skill CPU at every difficulty, and skill 0 / 5 / 10 catch 34 / 52 / 105 of 105.
 
+**Health pass** (2026-12-18, [#935](https://github.com/Deovandski/Sinoi-the-fisherman/issues/935)), after the Dec 13 batch of games: 71 games, four fights a square, plus each land game eight times at its own difficulty, and the frame times of every fish game in the trip screen.
+- No script errors, and no game's frames stood out: run alone, every fish game's median was 13 to 17 ms in the software renderer, with no hitch.
+- **Harpoon Swing's autoplay** threw the moment the aim came within reach, so it hit the fish's edge: the full-skill CPU won Set the Pearl (a crafting game on it) 5 times in 8, fewer than at skill 5. It now throws as the aim passes closest to the middle, and wins every time.
+- **What the CPU can't tell us.** Its lag is the same on every press, so in a game whose beat or swing can be seen coming (Tap Tempo, Knot Tying, Shadow Taps, Beat Notes, Harpoon Swing) skill 5 misses windows a person would hit by playing ahead. Its spinning and steering are exact, so speed games (Reel Spin, Line Guard) read easier than they are. These are notes for playtesting, not retuning.
+
 ## Zone lights (#411)
 
 Deovandski, 2026-12-07, looking at Tap Tempo's corner arrows on the drum: "instead of using the arrow markers, let's have a highlight of the actual section. Like a light turned on behind it. This is a deviation, but it will become a new way to "guide" the player in some games where they touch in areas."
