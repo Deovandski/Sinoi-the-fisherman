@@ -165,7 +165,7 @@ static func move() -> Texture2D:
 ## The glyphs for a name used in prompts and in text ({btn:…}, ButtonText):
 ## an action PadInput binds, "move" (the d-pad or the arrow keys), "tabs" (L1
 ## and R1), "triggers" (L2 and R2: every carousel, #836), "stick1" / "stick2" (finger 1's and finger 2's stick, after Swap
-## the sticks), or "dpad", "lstick", "rstick", "arrows".
+## the sticks), "zoom" (zoom out and in, #939), or "dpad", "lstick", "rstick", "arrows".
 static func named(what: String) -> Array:
 	var pad := _pad()
 	match what:
@@ -181,6 +181,8 @@ static func named(what: String) -> Array:
 			return [tex("lstick" if left else "rstick")]
 		"dpad", "lstick", "rstick", "arrows":
 			return [tex(what)]
+		"zoom":   # the world map's zoom out and in (issue #939)
+			return [for_action("zoom_out"), for_action("zoom_in")].filter(func(t): return t != null)
 	if pad != null and pad.bindings.has(what):
 		var t := for_action(what)
 		return [t] if t != null else []

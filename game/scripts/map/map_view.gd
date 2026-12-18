@@ -109,6 +109,21 @@ var fish_rows := {}:
 		queue_redraw()
 var _fish_hits: Array = []   # [{"rect", "place", "id"}], from the last draw
 
+## Zooming by hand (issue #939): pinch, the mouse wheel or a trackpad, the
+## + and - buttons at the map's right edge (`zoom_buttons`), and the Play
+## map's zoom_in and zoom_out actions; between the whole world's width and
+## MAX_ZOOM times the art.
+const MAX_ZOOM := 2.0
+const STEP := 1.25           # one press of + or -, one wheel notch is a third of it
+var zoom_buttons := true:
+	set(value):
+		zoom_buttons = value
+		if _zoom_box != null:
+			_zoom_box.visible = value
+var _zoom_box: VBoxContainer
+var _touches := {}           # screen touch index -> where (pinching)
+var _pinched := false        # a pinch happened during this press: no tap
+
 var _press_at := Vector2.ZERO
 var _press_offset := Vector2.ZERO
 var _pressed := false
@@ -123,6 +138,19 @@ func _ready() -> void:
 	clip_contents = true
 	texture = Art.tex(ART)
 	resized.connect(_clamp)
+	_zoom_box = VBoxContainer.new()
+	_zoom_box.add_theme_constant_override("separation", 2)
+	_zoom_box.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	_zoom_box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_zoom_box.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_zoom_box.offset_right = -3
+	_zoom_box.visible = zoom_buttons
+	add_child(_zoom_box)
+	for sign in ["+", "-"]:
+		var b := UiParts.small_button(sign, func(): zoom_by(STEP if sign == "+" else 1.0 / STEP))
+		b.focus_mode = Control.FOCUS_NONE   # a controller zooms with its own buttons
+		b.custom_minimum_size = Vector2(14, 14)
+		_zoom_box.add_child(b)
 	# The picture is drawn by a layer of its own behind the rest, smoothly
 	# (mipmaps for zoomed out), while the places and icons stay pixel art.
 	_paper = Control.new()
@@ -219,6 +247,27 @@ func _clamp() -> void:
 	queue_redraw()
 
 
+## The closest it zooms out: the whole world's width (or the art's size, on
+## a screen wider than the map).
+func min_zoom() -> float:
+	return minf(fit_zoom(), 1.0)
+
+
+## Zooms by `factor` around `pivot` (in this control; the middle by default),
+## keeping the spot under it in place (issue #939).
+func zoom_by(factor: float, pivot := Vector2(-1, -1)) -> void:
+	if pivot.x < 0.0:
+		pivot = size / 2.0
+	var z := clampf(zoom * factor, min_zoom(), MAX_ZOOM)
+	if is_equal_approx(z, zoom):
+		return
+	var spot := (pivot - offset) / zoom
+	zoom = z
+	offset = pivot - spot * z
+	_clamp()
+	last_drag_ms = Time.get_ticks_msec()   # like a pan: a back gesture now isn't a back
+
+
 ## Moves the map by `d` screen pixels (a controller's right stick, issue #560).
 func pan_by(d: Vector2) -> void:
 	offset += d
@@ -226,8 +275,39 @@ func pan_by(d: Vector2) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	# Zooming by hand (issue #939): the wheel, a trackpad's pinch, two fingers.
+	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		zoom_by(pow(STEP, 1.0 / 3.0) if event.button_index == MOUSE_BUTTON_WHEEL_UP else pow(STEP, -1.0 / 3.0), event.position)
+		accept_event()
+		return
+	if event is InputEventMagnifyGesture:
+		zoom_by(event.factor, event.position)
+		accept_event()
+		return
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_touches[event.index] = event.position
+		else:
+			_touches.erase(event.index)
+		if _touches.size() >= 2:
+			_pinched = true
+		return   # the first finger's emulated mouse does the rest
+	if event is InputEventScreenDrag:
+		if _touches.size() >= 2 and _touches.has(event.index):
+			var other: Vector2 = _touches[_touches.keys().filter(func(i): return i != event.index)[0]]
+			var before: float = (_touches[event.index] as Vector2).distance_to(other)
+			var after: float = event.position.distance_to(other)
+			_touches[event.index] = event.position
+			if before > 4.0:
+				zoom_by(after / before, (event.position + other) / 2.0)
+			accept_event()
+		elif _touches.has(event.index):
+			_touches[event.index] = event.position
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
+			if _touches.size() < 2:
+				_pinched = false
 			_pressed = true
 			_dragging = false
 			_press_at = event.position
@@ -236,7 +316,9 @@ func _gui_input(event: InputEvent) -> void:
 			_pressed = false
 			if _dragging:
 				last_drag_ms = Time.get_ticks_msec()
-			if not _dragging:
+			if _pinched:   # it was a pinch, not a tap
+				_pinched = _touches.size() > 0
+			elif not _dragging:
 				for h in _fish_hits:   # a fish chip under a name first (#785)
 					if (h.rect as Rect2).has_point(event.position):
 						fish_picked.emit(str(h.place), str(h.id))
@@ -247,6 +329,11 @@ func _gui_input(event: InputEvent) -> void:
 				queue_redraw()
 		accept_event()
 	elif event is InputEventMouseMotion and _pressed:
+		if _touches.size() >= 2:   # pinching: the zoom moves the map
+			_press_at = event.position
+			_press_offset = offset
+			accept_event()
+			return
 		if _dragging or event.position.distance_to(_press_at) > TAP_SLOP:
 			_dragging = true
 			last_drag_ms = Time.get_ticks_msec()

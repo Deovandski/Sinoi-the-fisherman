@@ -265,3 +265,14 @@ Issue [#848](https://github.com/Deovandski/Sinoi-the-fisherman/issues/848). Deov
 - **Fishing from the map:** a place's spots open from the panel once more places have spots.
 - **Pinch to zoom:** the map is shown at one size for now; dragging is enough at 720 x 360.
 - **Final art:** the illustrator's pixel map, with the names drawn by the game (no text baked into art, so it can be translated) — see the [illustrator brief](../art/illustrator-brief.md).
+
+## Zooming by hand ([#939](https://github.com/Deovandski/Sinoi-the-fisherman/issues/939))
+
+Deovandski picked it on 2026-12-18, from the ideas left open since #47 ("Pinch to zoom the map").
+- **Touch:** two fingers pinch, around the spot between them. A pinch never picks a place when the fingers lift.
+- **The mouse and a trackpad:** the wheel zooms around the pointer (a third of a step a notch), and so does a trackpad's pinch.
+- **Buttons:** + and - at the map's right edge, halfway down; on a wide screen they move left with the docked panel.
+- **A controller and the keyboard:** R3 zooms in and L3 out (the stick clicks: the shoulders are the tabs and the triggers turn the travel reel), and + and - on the keyboard. Both are in Settings › Controls to remap, and the legend shows them as Zoom.
+- It goes from the whole world's width to twice the art's size. The opening zoom-in to Sinoi plays as before, and "Reduce flashing and motion" still skips it; zooming by hand stays.
+- The code is `MapView.zoom_by()`, and the test is `test_map_zoom.gd`.
+

@@ -47,8 +47,11 @@ const DEFAULTS := {
 	"ui_explain": {"pad": [["button", JOY_BUTTON_Y]], "key": [KEY_I]},
 	# Today's fish at the place picked on the map, as a group (issue #789).
 	"ui_fish": {"pad": [["button", JOY_BUTTON_X]], "key": [KEY_F]},
+	# Zooming the world map by hand (issue #939): the stick clicks, and + and -.
+	"zoom_in": {"pad": [["button", JOY_BUTTON_RIGHT_STICK]], "key": [KEY_EQUAL, KEY_KP_ADD]},
+	"zoom_out": {"pad": [["button", JOY_BUTTON_LEFT_STICK]], "key": [KEY_MINUS, KEY_KP_SUBTRACT]},
 }
-const ACTIONS := ["finger_1", "finger_2", "ui_accept", "ui_cancel", "ui_explain", "ui_fish"]
+const ACTIONS := ["finger_1", "finger_2", "ui_accept", "ui_cancel", "ui_explain", "ui_fish", "zoom_in", "zoom_out"]
 const CONTROLS_PATH := "user://controls.json"
 ## Short names for the controller's buttons, as the Steam Deck labels them.
 const PAD_NAMES := {
