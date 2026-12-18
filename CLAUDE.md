@@ -223,6 +223,7 @@ godot --headless --path game -s res://tests/test_stress.gd                 # the
 godot --headless --path game -s res://tests/test_fishing_scene.gd
 godot --headless --path game -s res://tests/test_backpack.gd
 godot --headless --path game -s res://tests/test_world_map.gd
+godot --headless --path game -s res://tests/test_map_zoom.gd                # zooming the world map by hand: + and -, the wheel and a trackpad around the pointer, a pinch with no tap, R3/L3 and the keys (issue #939)
 godot --headless --path game -s res://tests/test_assets.gd
 godot --headless --path game -s res://tests/test_intro.gd
 godot --headless --path game -s res://tests/test_trips.gd

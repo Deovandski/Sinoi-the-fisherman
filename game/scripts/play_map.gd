@@ -1708,7 +1708,7 @@ func prompts() -> Array:
 	# B closes a floating pop-up, or takes the docked panel back to Sinoi's
 	# place, before it goes home (go_back()).
 	var home := (docked() and _selected == _map.here) or (not docked() and not _popup.visible)
-	out.append_array([["move", tr("Move")], ["ui_accept", tr("Open")]] + fish + [["ui_cancel", tr("Home") if home else tr("Back")]])
+	out.append_array([["move", tr("Move")], ["ui_accept", tr("Open")]] + fish + [["zoom", tr("Zoom")], ["ui_cancel", tr("Home") if home else tr("Back")]])
 	return out
 
 
@@ -1780,6 +1780,11 @@ func _input(event: InputEvent) -> void:
 	# Today's fish at the picked place, as a group (#789).
 	if event.is_action_pressed("ui_fish") and _map.fish_rows.has(_fish_place()):
 		OverlayPanel.open(MapFishPanel.new(_fish_place()), self)
+		get_viewport().set_input_as_handled()
+		return
+	# Zoom the map by hand (issue #939).
+	if event.is_action_pressed("zoom_in") or event.is_action_pressed("zoom_out"):
+		_map.zoom_by(MapView.STEP if event.is_action_pressed("zoom_in") else 1.0 / MapView.STEP)
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:

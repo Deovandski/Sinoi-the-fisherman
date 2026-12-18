@@ -33,6 +33,8 @@ static func titles() -> Dictionary:
 		"ui_cancel": TranslationServer.translate("Back"),
 		"ui_explain": TranslationServer.translate("What's this?"),
 		"ui_fish": TranslationServer.translate("Today's fish"),
+		"zoom_in": TranslationServer.translate("Zoom in"),
+		"zoom_out": TranslationServer.translate("Zoom out"),
 	}
 
 
