@@ -3392,6 +3392,11 @@ msgstr "Schwimmer"
 msgid "Fog"
 msgstr "Nebel"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "Nebelfahrt"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "Hotel Beschlagenes Fenster"
@@ -7298,6 +7303,9 @@ msgstr "Geröstete Greenbread-Bohnen"
 msgid "Rock Sanbi"
 msgstr "Fels-Sanbi"
 
+msgid "Rocks!"
+msgstr "Felsen!"
+
 msgid "Rod"
 msgstr "Rute"
 
@@ -8588,6 +8596,9 @@ msgstr "Gleichmäßig"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Ruhige Hände für den Rest des Tages, aber er war zu stark: ein Energiebalken weg."
 
+msgid "Steady: on course"
+msgstr "Ruhig: auf Kurs"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8639,6 +8650,10 @@ msgstr "Steen’…ham’die’da’Steen’?"
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "Den Tee aufgießen"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "An der Ptaina vorbei"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8806,6 +8821,16 @@ msgstr "Sonnenuntergang bei %s."
 
 msgid "Support us"
 msgstr "Unterstütze uns"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "Brandung in der Nähe"
+
+msgid "Surf to the left!"
+msgstr "Brandung links!"
+
+msgid "Surf to the right!"
+msgstr "Brandung rechts!"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9188,6 +9213,11 @@ msgstr "Die bunten, für Knöpfe und Schmuck."
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "Die bunten Schuppen, nach Farbe sortiert und zu Knöpfen für Schneider geschnitten."
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "Der Kompass hilft nicht. Wisch links oder rechts der Mitte, um den Bug zu drehen. Steuer zum Blitz des Leuchtturms und weg vom Rauschen der Brandung an den Felsen (auf der Seite zeigen sich Brecher)."
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "Die Koralle zu weißer Tinte gemahlen und in die Phiole gefüllt. Bringt mehr als die Koralle."
@@ -9418,6 +9448,10 @@ msgstr "Die Perle in den Ring gesetzt. Verkauft sich wie ein Perlenring, für me
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Die Perle schwingt über dem Ring unten. Tipp, um sie zu setzen, wenn sie über der Mitte des Rings ist."
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "Das Summen der Ptaina dreht den Kompass und den Kopf des Steuermanns. Der Kompass hilft nicht. Wisch links oder rechts der Mitte, um den Bug zu drehen. Steuer zum Blitz des Leuchtturms und weg vom Rauschen der Brandung an den Felsen (auf der Seite zeigen sich Brecher)."
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Die Quests, die du im Tagebuch verfolgst. Tippe, um sie zu öffnen."

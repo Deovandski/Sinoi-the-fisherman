@@ -29,6 +29,7 @@
 		"Forage the Wilds (issue #760): wild Steen among look-alike weeds, told only by its shape (its own engine, forage); won on the road, Sinoi picks Steen bundles (road_events.json wild_steen).",
 		"A land game may have 'seasons': tuning for each season, over its own, when the road plays it (Forage the Wilds' look-alikes come closer as the year goes on).",
 		"Lighthouse Keeper Shift (issue #758): the World Lore's Lighthouse Keeper at Forway's lighthouse: keep the Fost Stone's glow in its band, the beam on the boats, and swap the stone when it dims (its own engine, lighthouse_shift). 'lighthouse' says where and what it pays: a shift a day, a timehunk of his time, `pay` pearls when won.",
+		"Fog Navigation (issue #768): the boat with no compass to trust, steered by the lighthouse's flashes and the surf (its own engine, fog_nav): fog_navigation in a sea fog, steer_past_the_ptaina when a Ptaina scrambles the compass (thin fog, the light plainer, the boat harder to hold).",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -133,6 +134,22 @@
 			"hint": "Drag in the box to point the beam at the boats: a boat left too long in the dark runs on the rocks. Press Pump to keep the Fost Stone's glow in the green band, and Swap the stone when it goes dim, between boats.",
 			"time": 30,
 			"tuning": {}
+		},
+		{
+			"id": "fog_navigation",
+			"hero": "boat",
+			"name": "Fog Navigation",
+			"engine": "fog_nav",
+			"hint": "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side).",
+			"tuning": {}
+		},
+		{
+			"id": "steer_past_the_ptaina",
+			"hero": "boat",
+			"name": "Steer Past the Ptaina",
+			"engine": "fog_nav",
+			"hint": "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side).",
+			"tuning": {"fog": 0.15, "drift": [1.0, 1.35], "wander": 14.0}
 		},
 		{
 			"id": "patch_the_boat",

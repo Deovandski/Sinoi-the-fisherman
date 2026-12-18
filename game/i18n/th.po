@@ -3357,6 +3357,11 @@ msgstr "ทุ่น"
 msgid "Fog"
 msgstr "หมอก"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "ล่องเรือฝ่าหมอก"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "โรงแรมหน้าต่างฝ้า"
@@ -7250,6 +7255,9 @@ msgstr "เมล็ดกรีนเบรดคั่ว"
 msgid "Rock Sanbi"
 msgstr "ซันบีหิน"
 
+msgid "Rocks!"
+msgstr "โขดหิน!"
+
 msgid "Rod"
 msgstr "คันเบ็ด"
 
@@ -8532,6 +8540,9 @@ msgstr "สม่ำเสมอ"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "มือนิ่งไปตลอดทั้งวัน แต่เข้มเกินไป: เสียพลังงานไปหนึ่งขีด"
 
+msgid "Steady: on course"
+msgstr "มั่นคง: ตรงเส้นทาง"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8583,6 +8594,10 @@ msgstr "สตีน’…ที่’นั่น’มี’สตีน’ไ
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "ชงชา"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "ผ่านปไตนาไปให้ได้"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8750,6 +8765,16 @@ msgstr "พระอาทิตย์ตกที่ %s"
 
 msgid "Support us"
 msgstr "สนับสนุนเรา"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "คลื่นซัดอยู่ใกล้ ๆ"
+
+msgid "Surf to the left!"
+msgstr "คลื่นทางซ้าย!"
+
+msgid "Surf to the right!"
+msgstr "คลื่นทางขวา!"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9132,6 +9157,11 @@ msgstr "แบบหลากสี ใช้ทำกระดุมและ�
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "เกล็ดหลากสี คัดตามสีแล้วตัดเป็นกระดุมสำหรับช่างตัดเสื้อ"
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "เข็มทิศช่วยอะไรไม่ได้ ปัดไปทางซ้ายหรือขวาของกลางเพื่อหันหัวเรือ มุ่งไปทางแสงวาบของประภาคาร และหนีเสียงคลื่นซัดโขดหิน (จะเห็นฟองคลื่นแตกทางด้านนั้น)"
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "ปะการังบดเป็นหมึกขาว บรรจุในขวดเล็ก ขายได้มากกว่าปะการัง"
@@ -9362,6 +9392,10 @@ msgstr "ไข่มุกฝังในแหวน ขายได้เห�
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "ไข่มุกแกว่งอยู่เหนือแหวนข้างล่าง แตะเพื่อฝังเมื่อมันอยู่เหนือกลางแหวน"
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "เสียงหึ่งของปไตนาทำให้เข็มทิศและหัวของคนถือหางเสือหมุนติ้ว เข็มทิศช่วยอะไรไม่ได้ ปัดไปทางซ้ายหรือขวาของกลางเพื่อหันหัวเรือ มุ่งไปทางแสงวาบของประภาคาร และหนีเสียงคลื่นซัดโขดหิน (จะเห็นฟองคลื่นแตกทางด้านนั้น)"
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "ภารกิจที่คุณติดตามในสมุดบันทึก แตะเพื่อเปิด"

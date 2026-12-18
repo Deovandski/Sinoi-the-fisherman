@@ -3392,6 +3392,11 @@ msgstr "Flotteurs"
 msgid "Fog"
 msgstr "Brouillard"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "Navigation dans le brouillard"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "Hôtel de la Fenêtre Embuée"
@@ -7298,6 +7303,9 @@ msgstr "Graines de Greenbread Grillées"
 msgid "Rock Sanbi"
 msgstr "Sanbi des rochers"
 
+msgid "Rocks!"
+msgstr "Rochers !"
+
 msgid "Rod"
 msgstr "Canne"
 
@@ -8588,6 +8596,9 @@ msgstr "Régulier"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Des mains sûres jusqu'à la fin de la journée, mais il était trop fort : une barre d'énergie perdue."
 
+msgid "Steady: on course"
+msgstr "Stable : bon cap"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8639,6 +8650,10 @@ msgstr "Steen’…ils’ont’du’Steen’là’-bas’?"
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "Infuser le Thé"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "Passer la Ptaina"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8806,6 +8821,16 @@ msgstr "Le soleil se couche à %s."
 
 msgid "Support us"
 msgstr "Nous soutenir"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "Ressac tout près"
+
+msgid "Surf to the left!"
+msgstr "Ressac à gauche !"
+
+msgid "Surf to the right!"
+msgstr "Ressac à droite !"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9188,6 +9213,11 @@ msgstr "Les colorées, pour les boutons et les babioles."
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "Les écailles colorées, triées par couleur et taillées en boutons pour les tailleurs."
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "La boussole ne sert à rien. Glisse à gauche ou à droite du milieu pour tourner la proue. Dirige-toi vers l’éclat du phare, et loin du bruit du ressac sur les rochers (des brisants apparaissent de ce côté)."
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "Le corail broyé en encre blanche, mise en fiole. Vaut plus que le corail."
@@ -9418,6 +9448,10 @@ msgstr "La perle sertie dans la bague. Se vend comme une bague à perle, plus ch
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "La perle oscille au-dessus de la bague en bas. Touche pour la sertir quand elle est au-dessus du milieu de la bague."
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "Le bourdonnement de la Ptaina fait tourner la boussole et la tête du barreur. La boussole ne sert à rien. Glisse à gauche ou à droite du milieu pour tourner la proue. Dirige-toi vers l’éclat du phare, et loin du bruit du ressac sur les rochers (des brisants apparaissent de ce côté)."
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Les quêtes que tu suis dans le Journal. Touche pour les ouvrir."

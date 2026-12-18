@@ -3357,6 +3357,11 @@ msgstr "浮き"
 msgid "Fog"
 msgstr "霧"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "霧の航海"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "曇り窓ホテル"
@@ -7250,6 +7255,9 @@ msgstr "炒ったグリーンブレッドの豆"
 msgid "Rock Sanbi"
 msgstr "岩サンビ"
 
+msgid "Rocks!"
+msgstr "岩だ！"
+
 msgid "Rod"
 msgstr "竿"
 
@@ -8532,6 +8540,9 @@ msgstr "一定に"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "今日はもう手が震えないが、濃すぎた：エネルギーが1本減った。"
 
+msgid "Steady: on course"
+msgstr "安定：航路どおり"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8583,6 +8594,10 @@ msgstr "ス’テ’ィ’ー’ン’…む’こ’う’に’あ’る’か
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "お茶を淹れる"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "プタイナをかわせ"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8750,6 +8765,16 @@ msgstr "%sに日の入り。"
 
 msgid "Support us"
 msgstr "応援する"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "近くで波が砕ける"
+
+msgid "Surf to the left!"
+msgstr "左に波の音！"
+
+msgid "Surf to the right!"
+msgstr "右に波の音！"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9132,6 +9157,11 @@ msgstr "色とりどりのもの。ボタンや小物に。"
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "色とりどりのうろこを色ごとに分けて、仕立て屋向けのボタンに切る。"
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "コンパスは役に立たない。中央より左右にスライドして船首を回そう。灯台の光に向かって進み、岩に砕ける波の音から離れよう（その側に白波が見える）。"
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "サンゴをすりつぶした白いインク。小瓶に入っている。サンゴより高く売れる。"
@@ -9362,6 +9392,10 @@ msgstr "指輪にはめた真珠。真珠の指輪として売れて、別々よ
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "真珠が下の指輪の上で揺れる。指輪の真ん中の上に来たらタップしてはめる。"
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "プタイナのうなりでコンパスも舵手の頭もぐるぐる回る。コンパスは役に立たない。中央より左右にスライドして船首を回そう。灯台の光に向かって進み、岩に砕ける波の音から離れよう（その側に白波が見える）。"
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "日誌で追跡しているクエスト。タップで開く。"

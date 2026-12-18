@@ -64,6 +64,7 @@ func _init() -> void:
 	_territory_snipping()
 	_forage_the_wilds()
 	_lighthouse_shift()
+	_fog_navigation()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -727,6 +728,51 @@ func _lighthouse_shift() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "lighthouse_keeper_shift", "land": true}, 3, 5, 950 + i).caught)
 	_check(won >= 7, "a steady keeper gets the boats home on most shifts (%d of 10)" % won)
+
+
+## Fog Navigation (#768): the compass wanders; steer by the lighthouse's
+## flashes and the surf, which has a visual twin. The sea fog and the
+## Ptaina play it.
+func _fog_navigation() -> void:
+	_check(FightCatalog.land_only("fog_nav") and LandGames.entry("fog_navigation").engine == "fog_nav" and LandGames.entry("steer_past_the_ptaina").engine == "fog_nav", "Fog Navigation and Steer Past the Ptaina run on their own engine")
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var plays := {}
+	for e in events:
+		for c in e.choices:
+			if c.has("play"):
+				plays[str(e.id)] = plays.get(str(e.id), []) + [str(c.play)]
+	_check((plays.get("sea_fog", []) as Array).has("fog_navigation") and (plays.get("ptaina", []) as Array).has("steer_past_the_ptaina"), "the sea fog and the Ptaina play them")
+	var mode: FightMode = FightCatalog.create("fog_nav", 120.0, {"seed": 3, "drift": 0.0}, 0.3)
+	mode.heading = 0.0
+	mode.offset = 0.0
+	_check(is_zero_approx(mode.light_bearing()), "on course, the light shows dead ahead")
+	mode.heading = 0.3
+	_check(mode.light_bearing() < 0.0, "the bow turned right: the light shows to the left")
+	mode.heading = 0.0
+	mode.step(0.5, {0: Vector2(110, 90)})
+	_check(mode.heading > 0.0, "a finger right of the middle turns the bow right")
+	mode.heading = 0.4
+	var before: float = mode.offset
+	mode.step(0.5, {})
+	_check(mode.offset > before, "a bow turned right carries the boat right")
+	var on: FightMode = FightCatalog.create("fog_nav", 120.0, {"seed": 3, "drift": 0.0}, 0.3)
+	on.heading = 0.0
+	_check(on.step(0.1, {}) > 0.0, "on the lane, the meter fills")
+	on.offset = 0.99
+	on.heading = 0.5
+	_check(on.step(0.1, {}) < 0.0 and on.hits == 1 and absf(on.offset) < 0.99, "past the edge: the rocks, and the boat pushed off")
+	# The surf: a sound with a caption (its breakers are drawn whatever the sound).
+	var surf: FightMode = FightCatalog.create("fog_nav", 120.0, {"seed": 3, "drift": 0.0}, 0.3)
+	surf.offset = 0.8
+	surf.heading = 0.0
+	surf.sounds.clear()
+	surf.step(0.016, {})
+	var access: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/access.json"))
+	_check(surf.sounds.has("surf") and access.captions.has("surf") and Blip.build_all().has("surf"), "near the rocks, the surf sounds, with a caption")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "fog_navigation", "land": true}, 3, 5, 940 + i).caught)
+	_check(won >= 7, "a sailor who reads the light and the surf gets through most fogs (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

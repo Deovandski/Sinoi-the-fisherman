@@ -3357,6 +3357,11 @@ msgstr "Pelampung"
 msgid "Fog"
 msgstr "Kabus"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "Belayar dalam Kabus"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "Hotel Tingkap Berwap"
@@ -7250,6 +7255,9 @@ msgstr "Biji Greenbread Panggang"
 msgid "Rock Sanbi"
 msgstr "Sanbi Batu"
 
+msgid "Rocks!"
+msgstr "Batu!"
+
 msgid "Rod"
 msgstr "Joran"
 
@@ -8532,6 +8540,9 @@ msgstr "Tetap"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Tangan tenang sepanjang hari, tetapi terlalu pekat: satu bar tenaga hilang."
 
+msgid "Steady: on course"
+msgstr "Mantap: di laluan"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8583,6 +8594,10 @@ msgstr "Steen’…sa’na’a’da’Steen’?"
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "Rendam Teh"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "Melepasi Ptaina"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8750,6 +8765,16 @@ msgstr "Matahari terbenam pada %s."
 
 msgid "Support us"
 msgstr "Sokong kami"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "Ombak berhampiran"
+
+msgid "Surf to the left!"
+msgstr "Ombak di kiri!"
+
+msgid "Surf to the right!"
+msgstr "Ombak di kanan!"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9132,6 +9157,11 @@ msgstr "Yang berwarna-warni, untuk butang dan perhiasan kecil."
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "Sisik berwarna-warni, diasingkan ikut warna dan dipotong jadi butang untuk tukang jahit."
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "Kompas tidak membantu. Leret ke kiri atau kanan tengah untuk memusingkan haluan. Halakan ke arah kilauan rumah api, dan jauhi bunyi ombak memukul batu (ombak pecah kelihatan di sisi itu)."
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "Karang ditumbuk menjadi dakwat putih, dibotolkan dalam botol kecil itu. Lebih berharga daripada karang."
@@ -9362,6 +9392,10 @@ msgstr "Mutiara dipasang pada cincin. Dijual seperti cincin mutiara, lebih mahal
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Mutiara berayun di atas cincin di bawah. Ketik untuk memasangnya apabila ia berada di atas tengah cincin."
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "Dengungan Ptaina memusingkan kompas dan kepala jurumudi. Kompas tidak membantu. Leret ke kiri atau kanan tengah untuk memusingkan haluan. Halakan ke arah kilauan rumah api, dan jauhi bunyi ombak memukul batu (ombak pecah kelihatan di sisi itu)."
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Misi yang kamu jejaki dalam Jurnal. Ketik untuk membukanya."

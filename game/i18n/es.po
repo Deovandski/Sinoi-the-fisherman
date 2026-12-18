@@ -3392,6 +3392,11 @@ msgstr "Flotadores"
 msgid "Fog"
 msgstr "Niebla"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "Navegar en la niebla"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "Hotel Ventana Empañada"
@@ -7298,6 +7303,9 @@ msgstr "Semillas de Greenbread Tostadas"
 msgid "Rock Sanbi"
 msgstr "Sanbi de roca"
 
+msgid "Rocks!"
+msgstr "¡Rocas!"
+
 msgid "Rod"
 msgstr "Caña"
 
@@ -8588,6 +8596,9 @@ msgstr "Constante"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "Manos firmes el resto del día, pero estaba demasiado fuerte: una barra de energía perdida."
 
+msgid "Steady: on course"
+msgstr "Firme: en rumbo"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8639,6 +8650,10 @@ msgstr "Steen’…¿hay’Steen’allí’?"
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "Preparar el Té"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "Esquivar a la Ptaina"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8806,6 +8821,16 @@ msgstr "Anochece en %s."
 
 msgid "Support us"
 msgstr "Apóyanos"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "Olas cerca"
+
+msgid "Surf to the left!"
+msgstr "¡Olas a la izquierda!"
+
+msgid "Surf to the right!"
+msgstr "¡Olas a la derecha!"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9188,6 +9213,11 @@ msgstr "Las de colores, para botones y baratijas."
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "Las escamas de colores, separadas por color y cortadas en botones para sastres."
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "La brújula no sirve. Desliza a la izquierda o a la derecha del centro para girar la proa. Pon rumbo al destello del faro y aléjate del ruido de las olas en las rocas (en ese lado se ven rompientes)."
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "El coral molido en tinta blanca, embotellada en el vial. Vale más que el coral."
@@ -9418,6 +9448,10 @@ msgstr "La perla engastada en el anillo. Se vende como un anillo con perla, por 
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "La perla se balancea sobre el anillo de abajo. Toca para engastarla cuando esté sobre el centro del anillo."
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "El zumbido de la Ptaina hace girar la brújula y la cabeza del timonel. La brújula no sirve. Desliza a la izquierda o a la derecha del centro para girar la proa. Pon rumbo al destello del faro y aléjate del ruido de las olas en las rocas (en ese lado se ven rompientes)."
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Las misiones que sigues en el Diario. Toca para abrirlas."

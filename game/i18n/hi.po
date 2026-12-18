@@ -3392,6 +3392,11 @@ msgstr "तैरनियाँ"
 msgid "Fog"
 msgstr "कोहरा"
 
+#. data/fight_modes.json: fog_nav.name
+#. data/land_games.json: fog_navigation.name (a land game: Sinoi off the line)
+msgid "Fog Navigation"
+msgstr "कोहरे में नाव"
+
 #. data/inns.json: names.Endlessfog.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Fogged Window Hotel"
 msgstr "धुँधली खिड़की होटल"
@@ -7298,6 +7303,9 @@ msgstr "भुने ग्रीनब्रेड बीज"
 msgid "Rock Sanbi"
 msgstr "चट्टान सनबी"
 
+msgid "Rocks!"
+msgstr "चट्टानें!"
+
 msgid "Rod"
 msgstr "बंसी"
 
@@ -8588,6 +8596,9 @@ msgstr "एक-सा"
 msgid "Steady hands for the rest of the day, but it was too strong: an energy bar lost."
 msgstr "आज दिन भर हाथ स्थिर, पर चाय बहुत तेज़ थी: एक ऊर्जा बार गई।"
 
+msgid "Steady: on course"
+msgstr "स्थिर: सही दिशा में"
+
 #. data/fight_modes.json: stealball.name
 #. data/land_games.json: stealball_game.name (a land game: Sinoi off the line)
 msgid "Stealball"
@@ -8639,6 +8650,10 @@ msgstr "स्टीन’…वहाँ’स्टीन’मिलेगा
 #. data/crafting.json: steep_the_tea.name (a craft game: how Sinoi makes something)
 msgid "Steep the Tea"
 msgstr "चाय भिगोओ"
+
+#. data/land_games.json: steer_past_the_ptaina.name (a land game: Sinoi off the line)
+msgid "Steer Past the Ptaina"
+msgstr "प्टाइना से बचकर निकलो"
 
 #. data/fight_modes.json: wake_trail.hint
 msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
@@ -8806,6 +8821,16 @@ msgstr "%s पर सूर्यास्त।"
 
 msgid "Support us"
 msgstr "हमारा साथ दें"
+
+#. data/access.json: captions (Sound cues on screen, the surf sound)
+msgid "Surf nearby"
+msgstr "पास में लहरें"
+
+msgid "Surf to the left!"
+msgstr "बाईं ओर लहरें!"
+
+msgid "Surf to the right!"
+msgstr "दाईं ओर लहरें!"
 
 #. data/inns.json: names.Cruro.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Swamp Pearl Hut"
@@ -9188,6 +9213,11 @@ msgstr "रंग-बिरंगे वाले, बटन और छोटे
 msgid "The colorful scales, sorted by color and cut into buttons for tailors."
 msgstr "रंग-बिरंगे छिलके, रंग से छाँटकर दर्ज़ियों के लिए बटन बनाए।"
 
+#. data/fight_modes.json: fog_nav.hint
+#. data/land_games.json: fog_navigation.hint (how to play it)
+msgid "The compass is no help. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "कम्पास किसी काम का नहीं। नाव का मुँह मोड़ने के लिए बीच से बाएँ या दाएँ स्लाइड करो। प्रकाशस्तंभ की चमक की ओर चलो, और चट्टानों पर लहरों की आवाज़ से दूर (उस तरफ़ टूटती लहरें दिखती हैं)।"
+
 #. data/crafting.json: white_ink.what (what it does)
 msgid "The coral ground into white ink, bottled in the vial. Sells for more than the coral."
 msgstr "मूंगा पीसकर बनी सफ़ेद स्याही, शीशी में भरी। मूंगे से ज़्यादा में बिकती है।"
@@ -9418,6 +9448,10 @@ msgstr "अंगूठी में जड़ा मोती। मोती �
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "मोती नीचे की अंगूठी के ऊपर झूलता है। जब वह अंगूठी के बीच के ऊपर हो तब जड़ने के लिए टैप करो।"
+
+#. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
+msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
+msgstr "प्टाइना की गूँज कम्पास और पतवार वाले का सिर दोनों घुमा देती है। कम्पास किसी काम का नहीं। नाव का मुँह मोड़ने के लिए बीच से बाएँ या दाएँ स्लाइड करो। प्रकाशस्तंभ की चमक की ओर चलो, और चट्टानों पर लहरों की आवाज़ से दूर (उस तरफ़ टूटती लहरें दिखती हैं)।"
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "डायरी में तुम्हारे ट्रैक किए खोज। खोलने के लिए टैप करो।"
