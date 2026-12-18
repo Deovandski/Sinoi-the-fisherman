@@ -162,6 +162,9 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			var forgive := SettingsPanel.show_for(screen)
 			await _popup(code, "main › Deo's warning", forgive.warn_forgiveness())   # issue #949
 			forgive.queue_free()
+			# A fish's records by place (issue #954), three places long.
+			var rec := {"places": {"Sanbi": {"caught": 128, "biggest_cm": 142.5, "best_quality": 3}, "Waterfall": {"caught": 7, "biggest_cm": 98.0, "best_quality": 2}, "Tolerideme": {"caught": 1, "biggest_cm": 12.5, "best_quality": 0}}}
+			await _popup(code, "main › Records by place", ExplainDialog.show_for(screen, Journal.records_info(FishCatalog.entry("magatum"), rec)))
 			# Timing offset's tap test (issue #941): running, a result, too few taps.
 			await _popup(code, "main › Timing test", TimingTestPanel.show_for(screen))
 			var tt := TimingTestPanel.show_for(screen)

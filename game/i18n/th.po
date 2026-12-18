@@ -6424,6 +6424,14 @@ msgstr "หน้าตาใหม่ จ่ายด้วยลูกบอ�
 msgid "New Name Inn"
 msgstr "โรงเตี๊ยมชื่อใหม่"
 
+#, c-format
+msgid "New record! The biggest %s at %s."
+msgstr "สถิติใหม่! %s ตัวใหญ่ที่สุดที่ %s"
+
+#, c-format
+msgid "New record! The biggest %s yet."
+msgstr "สถิติใหม่! %s ตัวใหญ่ที่สุดเท่าที่เคยจับ"
+
 msgid "New version ready: tap to update"
 msgstr "มีเวอร์ชันใหม่: แตะเพื่ออัปเดต"
 
@@ -7718,6 +7726,9 @@ msgstr "เซฟสำเร็จรูป"
 msgid "Real or fake?"
 msgstr "จริงหรือปลอม?"
 
+msgid "Records by place"
+msgstr "สถิติตามสถานที่"
+
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
 msgid "Red blanket"
 msgstr "ผ้าห่มสีแดง"
@@ -8182,6 +8193,10 @@ msgid "%s, until he sleeps again."
 msgstr "%s จนกว่าเขาจะนอนอีกครั้ง"
 
 #, c-format
+msgid "%s: %d caught, biggest %.1f cm, best %s"
+msgstr "%s: จับได้ %d ตัว ใหญ่สุด %.1f ซม. ดีสุด %s"
+
+#, c-format
 msgid "%s: %d of %d"
 msgstr "%s: %d จาก %d"
 
@@ -8216,6 +8231,10 @@ msgstr "%s: กินเหยื่อมากขึ้น"
 #, c-format
 msgid "%s: none bite"
 msgstr "%s: ไม่กินเหยื่อเลย"
+
+#, c-format
+msgid "%s: records by place"
+msgstr "%s: สถิติตามสถานที่"
 
 #. data/fish.json: sabala.name
 msgid "Sabala"
@@ -10120,6 +10139,10 @@ msgstr "กล่องต่อสู้แบบเดิม"
 #. data/inns.json: sapphire.about
 msgid "The finest suite and a royal banquet."
 msgstr "ห้องสวีตที่ดีที่สุดและงานเลี้ยงแบบราชวงศ์"
+
+#, c-format
+msgid "The first %s at %s!"
+msgstr "%s ตัวแรกที่ %s!"
 
 msgid "The first fish landed after sunrise wins."
 msgstr "คนแรกที่ได้ปลาหลังพระอาทิตย์ขึ้นชนะ"

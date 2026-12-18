@@ -8,7 +8,11 @@ extends RefCounted
 ##
 ## Entry: {"caught", "pearls_total", "biggest_cm", "biggest_quality",
 ##         "best_quality", "first_caught_at", "last_caught_at"(, "shiny",
-##         "first_day", "biggest", "waters")}
+##         "first_day", "biggest", "waters", "places")}
+##
+## "places" (issue #954): its records at each place it was caught, by place id:
+## {"caught", "biggest_cm", "best_quality", "first_day"}. news() says which
+## records a catch is about to break, for the catch card's "New record!".
 ##
 ## "waters" (issue #923): the World Lore water regions (waters.json ids) it was
 ## caught in, in the order first caught there: the Journal's water chips show
@@ -54,8 +58,70 @@ static func record(journal: Dictionary, catch_entry: Dictionary) -> void:
 		e["waters"] = waters
 	if catch_entry.has("day") and not e.has("first_day"):   # the first one, even across games
 		e["first_day"] = int(catch_entry.day)
+	var place := str(catch_entry.get("place", ""))
+	if place != "":   # its record at this place (#954)
+		var places: Dictionary = e.get("places", {})
+		var p: Dictionary = places.get(place, {"caught": 0, "biggest_cm": 0.0, "best_quality": 0})
+		p.caught = int(p.caught) + 1
+		p.biggest_cm = maxf(float(p.biggest_cm), size)
+		p.best_quality = maxi(int(p.best_quality), quality)
+		if catch_entry.has("day") and not p.has("first_day"):
+			p["first_day"] = int(catch_entry.day)
+		places[place] = p
+		e["places"] = places
 	e.last_caught_at = when
 	journal[id] = e
+
+
+## The records a catch breaks (issue #954), before it's recorded: "biggest"
+## (bigger than any before), "place_biggest" (the biggest at this place, not
+## the biggest ever), "first_here" (the first of its kind at this place).
+## None for the first of a kind at all: that's its own moment.
+static func news(journal: Dictionary, catch_entry: Dictionary) -> Array:
+	var e: Dictionary = journal.get(str(catch_entry.get("fish", "")), {})
+	if e.is_empty() or int(e.get("caught", 0)) == 0:
+		return []
+	var size := float(catch_entry.get("size_cm", 0.0))
+	if size > float(e.get("biggest_cm", 0.0)):
+		return ["biggest"]
+	var place := str(catch_entry.get("place", ""))
+	if place == "":
+		return []
+	var p: Dictionary = (e.get("places", {}) as Dictionary).get(place, {})
+	if p.is_empty():
+		return ["first_here"]
+	if size > float(p.get("biggest_cm", 0.0)):
+		return ["place_biggest"]
+	return []
+
+
+## A record in words for the catch card: "New record! The biggest Sanbi yet."
+static func news_text(kind: String, fish_name: String, place_name: String) -> String:
+	match kind:
+		"biggest":
+			return TranslationServer.translate("New record! The biggest %s yet.") % fish_name
+		"place_biggest":
+			return TranslationServer.translate("New record! The biggest %s at %s.") % [fish_name, place_name]
+		"first_here":
+			return TranslationServer.translate("The first %s at %s!") % [fish_name, place_name]
+	return ""
+
+
+## A fish's records at each place it was caught (issue #954), for the
+## explain box: a line a place, biggest first: how many, the biggest and the
+## best quality.
+static func records_info(fish: Dictionary, e: Dictionary) -> Dictionary:
+	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
+	var places: Dictionary = e.get("places", {})
+	var ids := places.keys()
+	ids.sort_custom(func(a, b): return float(places[a].get("biggest_cm", 0.0)) > float(places[b].get("biggest_cm", 0.0)))
+	var lines := []
+	for id in ids:
+		var p: Dictionary = places[id]
+		var best := TranslationServer.translate(str(names[clampi(int(p.get("best_quality", 0)), 0, names.size() - 1)]))
+		lines.append(TranslationServer.translate("%s: %d caught, biggest %.1f cm, best %s") % [TranslationServer.translate(str(Travel.place(str(id)).get("name", id))),
+			int(p.get("caught", 0)), float(p.get("biggest_cm", 0.0)), best])
+	return {"title": TranslationServer.translate("%s: records by place") % TranslationServer.translate(str(fish.get("name", ""))), "icon": HudIcons.icon("ruler"), "text": "\n".join(lines)}
 
 
 ## Where and when a catch was made, for the Journal's photo (#727): only the
