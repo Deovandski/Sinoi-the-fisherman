@@ -307,6 +307,16 @@
 			"tuning": {"turns": [2, 3.5], "squiggle": [2.0, 3.0], "tolerance": [9, 6], "fill": [0.2, 0.15], "drain": [0.08, 0.12]}
 		},
 		{
+			"id": "chum_line",
+			"name": "Chum Line",
+			"script": "res://scripts/fight/modes/chum_line.gd",
+			"fingers": 1,
+			"kind": "timing",
+			"gap": 0,
+			"hint": "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring.",
+			"tuning": {"pull": [0.25, 0.2], "limit": [5, 4], "calm": [0.9, 0.7], "drift": [0.03, 0.06], "centre": [0.25, 0.18], "tap_max": [0.22, 0.22], "hook": [0.35, 0.5], "fill": [0.3, 0.24], "drain": [0.08, 0.12]}
+		},
+		{
 			"id": "crab_thieves",
 			"name": "Crab Thieves",
 			"script": "res://scripts/fight/modes/crab_thieves.gd",

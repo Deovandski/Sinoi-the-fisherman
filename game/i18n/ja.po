@@ -1973,6 +1973,10 @@ msgstr "かみごたえがあるけど、おいしい。肉を余さず使うた
 msgid "Child Egua"
 msgstr "子どものエグア"
 
+#. data/fight_modes.json: chum_line.name
+msgid "Chum Line"
+msgstr "撒き餌"
+
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "丸 %d / %d · %s"
@@ -4743,6 +4747,9 @@ msgstr "アメジスト1つ分を持つ：50 パール。"
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "アクアマリン1つ分を持つ：500 パール。"
 
+msgid "Hold longer!"
+msgstr "もっと長く押さえて！"
+
 msgid "Hold on the lane"
 msgstr "レーンの上で押さえて"
 
@@ -4773,6 +4780,9 @@ msgstr "長押しでハンマーを振り上げ、釘の頭が金の印の下に
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿の横にサンビが 4 匹入る。"
+
+msgid "Hold…"
+msgstr "押さえて…"
 
 msgid "< Home"
 msgstr "< ホーム"
@@ -9259,6 +9269,10 @@ msgstr "流れてくる刻み目をタップ。ひびには触れず、刻み目
 msgid "Tap to close"
 msgstr "タップで閉じる"
 
+#. data/fight_modes.json: chum_line.hint
+msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
+msgstr "タップで撒き餌をまいて大きな影を寄せる。まきすぎると小魚の群れが来て逃げてしまう。輪の中に来たら長押し。"
+
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "タップしてルアーを上へ蹴り上げる。ルアーは各輪のうち自分と同じ色の部分しか通れない。光る魚がルアーの色を変える。"
@@ -10137,6 +10151,9 @@ msgstr "岩に乗り上げた船が多すぎた。この勤務の給料はなし
 
 msgid "Too much water: it sputters"
 msgstr "水が多すぎる：光がちらつく"
+
+msgid "Too much! It left."
+msgstr "まきすぎ！逃げた。"
 
 msgid "Too pale"
 msgstr "白すぎる"

@@ -1978,6 +1978,10 @@ msgstr "Caoutchouteux, mais délicieux. Les chasseurs l'ont inventé pour ne rie
 msgid "Child Egua"
 msgstr "Jeune Egua"
 
+#. data/fight_modes.json: chum_line.name
+msgid "Chum Line"
+msgstr "Traînée d’appât"
+
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "Cercle %d sur %d · %s"
@@ -4785,6 +4789,9 @@ msgstr "Possède la valeur d'un Amethyst : 50 Pearls."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "Possède la valeur d'un Aquamarine : 500 Pearls."
 
+msgid "Hold longer!"
+msgstr "Tiens plus longtemps !"
+
 msgid "Hold on the lane"
 msgstr "Maintiens sur le couloir"
 
@@ -4815,6 +4822,9 @@ msgstr "Maintiens pour lever le marteau, lâche quand la tête du clou est sous 
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Contient 4 Sanbi à côté de la canne."
+
+msgid "Hold…"
+msgstr "Tiens…"
 
 msgid "< Home"
 msgstr "< Accueil"
@@ -9315,6 +9325,10 @@ msgstr "Touche les encoches qui défilent. Jamais les fissures, et ne laisse pas
 msgid "Tap to close"
 msgstr "Touche pour fermer"
 
+#. data/fight_modes.json: chum_line.hint
+msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
+msgstr "Touche pour jeter de l’appât et attirer la grande ombre. Trop en attire un banc, et elle s’en va. Maintiens quand elle est dans l’anneau."
+
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "Touche pour propulser le leurre vers le haut. Il ne passe que la partie de chaque anneau de sa couleur ; un poisson lumineux change sa couleur."
@@ -10194,6 +10208,9 @@ msgstr "Trop de bateaux se sont échoués. Le gardien ne paie rien pour ce servi
 
 msgid "Too much water: it sputters"
 msgstr "Trop d’eau : elle crachote"
+
+msgid "Too much! It left."
+msgstr "Trop ! Elle est partie."
 
 msgid "Too pale"
 msgstr "Trop pâle"

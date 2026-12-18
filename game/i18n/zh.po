@@ -1973,6 +1973,10 @@ msgstr "有嚼劲，但很美味。猎人发明它，好把肉的每一点都用
 msgid "Child Egua"
 msgstr "幼年埃瓜"
 
+#. data/fight_modes.json: chum_line.name
+msgid "Chum Line"
+msgstr "撒饵"
+
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "第 %d / %d 个圆圈 · %s"
@@ -4743,6 +4747,9 @@ msgstr "攒够一个阿米西斯特的钱：50 珀尔。"
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "攒够一个阿夸马林的钱：500 珀尔。"
 
+msgid "Hold longer!"
+msgstr "再按久一点！"
+
 msgid "Hold on the lane"
 msgstr "在水道上按住"
 
@@ -4773,6 +4780,9 @@ msgstr "按住举起锤子，等钉头对准金色标记下方时松开。打偏
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿旁还能放 4 条桑比。"
+
+msgid "Hold…"
+msgstr "按住…"
 
 msgid "< Home"
 msgstr "< 主页"
@@ -9259,6 +9269,10 @@ msgstr "音符往下滚时点刻痕。别点裂缝，也别漏掉任何刻痕。
 msgid "Tap to close"
 msgstr "点击关闭"
 
+#. data/fight_modes.json: chum_line.hint
+msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
+msgstr "点按撒饵，把大影子引过来。撒太多会招来一群小鱼，它就走了。它进圈时按住。"
+
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "点击把鱼饵往上踢。它只能穿过每个环上和它同色的部分；发光的鱼会改变它的颜色。"
@@ -10137,6 +10151,9 @@ msgstr "撞礁的船太多了。这一班看守一分钱也不付。"
 
 msgid "Too much water: it sputters"
 msgstr "水太多：光在闪"
+
+msgid "Too much! It left."
+msgstr "太多了！它走了。"
 
 msgid "Too pale"
 msgstr "太白了"

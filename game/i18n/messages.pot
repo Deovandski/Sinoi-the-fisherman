@@ -2241,6 +2241,10 @@ msgstr ""
 msgid "Child Egua"
 msgstr ""
 
+#. data/fight_modes.json: chum_line.name
+msgid "Chum Line"
+msgstr ""
+
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Circle %d of %d · %s"
@@ -5477,6 +5481,10 @@ msgstr ""
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr ""
 
+#: scripts/fight/modes/chum_line.gd
+msgid "Hold longer!"
+msgstr ""
+
 #: scripts/fight/modes/depth_lane.gd
 msgid "Hold on the lane"
 msgstr ""
@@ -5511,6 +5519,10 @@ msgstr ""
 msgid "Holds 4 Sanbi next to the rod."
 msgstr ""
 
+#: scripts/fight/modes/chum_line.gd
+msgid "Hold…"
+msgstr ""
+
 #: scripts/achievements_screen.gd
 #: scripts/play_map.gd
 #: scripts/support_screen.gd
@@ -5537,6 +5549,7 @@ msgstr ""
 msgid "Hom’…"
 msgstr ""
 
+#: scripts/fight/modes/chum_line.gd
 #: scripts/fight/modes/fake_lips.gd
 #: scripts/fight/modes/ice_jig.gd
 #: scripts/fight/modes/reef_slide.gd
@@ -10846,6 +10859,10 @@ msgstr ""
 msgid "Tap to close"
 msgstr ""
 
+#. data/fight_modes.json: chum_line.hint
+msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
+msgstr ""
+
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr ""
@@ -11880,6 +11897,10 @@ msgstr ""
 msgid "Too much water: it sputters"
 msgstr ""
 
+#: scripts/fight/modes/chum_line.gd
+msgid "Too much! It left."
+msgstr ""
+
 #: scripts/fight/modes/fish_ball_stall.gd
 msgid "Too pale"
 msgstr ""
@@ -11896,6 +11917,7 @@ msgstr ""
 msgid "Too slow! Hold the top box to speed up."
 msgstr ""
 
+#: scripts/fight/modes/chum_line.gd
 #: scripts/fight/modes/fake_lips.gd
 msgid "Too soon!"
 msgstr ""

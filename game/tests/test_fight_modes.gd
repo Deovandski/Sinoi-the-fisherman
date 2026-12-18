@@ -64,8 +64,9 @@ func _test_catalog() -> void:
 ## judgement totals sane and respects its finger count.
 func _test_every_mode_runs() -> void:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
 	for e in FightCatalog.entries():
+		# Each game's own poking (#739): a game added to the list doesn't change the others'.
+		rng.seed = ("poke|" + str(e.id)).hash()
 		var mode := FightCatalog.create(e.id, SIDE, {"seed": 3})
 		_check(mode != null, "%s builds" % e.id)
 		if mode == null:

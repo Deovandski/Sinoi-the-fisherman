@@ -1978,6 +1978,10 @@ msgstr "चबाने में सख़्त, पर स्वादिष�
 msgid "Child Egua"
 msgstr "बच्ची एगुआ"
 
+#. data/fight_modes.json: chum_line.name
+msgid "Chum Line"
+msgstr "चारे की लकीर"
+
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "घेरा %d / %d · %s"
@@ -4785,6 +4789,9 @@ msgstr "एक एमेथिस्ट जितना रखें: 50 पर�
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "एक एक्वामरीन जितना रखें: 500 पर्ल।"
 
+msgid "Hold longer!"
+msgstr "और देर दबाओ!"
+
 msgid "Hold on the lane"
 msgstr "लेन पर दबाए रखें"
 
@@ -4815,6 +4822,9 @@ msgstr "हथौड़ा उठाने के लिए दबाए रख�
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "बंसी के साथ 4 सनबी आती हैं।"
+
+msgid "Hold…"
+msgstr "दबाए रखो…"
 
 msgid "< Home"
 msgstr "< होम"
@@ -9315,6 +9325,10 @@ msgstr "नीचे आते खाँचों पर टैप करो। 
 msgid "Tap to close"
 msgstr "बंद करने के लिए टैप करें"
 
+#. data/fight_modes.json: chum_line.hint
+msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
+msgstr "चारा डालने के लिए टैप करो और बड़ी परछाईं को पास बुलाओ। ज़्यादा डालोगे तो छोटी मछलियों का झुंड आएगा और वह चली जाएगी। जब वह घेरे में हो, दबाए रखो।"
+
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "चारे को ऊपर उछालने के लिए टैप करें। वह हर छल्ले का सिर्फ़ अपने रंग वाला हिस्सा पार करता है; चमकती मछली उसका रंग बदल देती है।"
@@ -10194,6 +10208,9 @@ msgstr "बहुत सारी नावें चट्टानों स�
 
 msgid "Too much water: it sputters"
 msgstr "बहुत ज़्यादा पानी: रोशनी टिमटिमा रही है"
+
+msgid "Too much! It left."
+msgstr "बहुत ज़्यादा! वह चली गई।"
 
 msgid "Too pale"
 msgstr "बहुत कच्ची"

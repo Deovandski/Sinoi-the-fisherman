@@ -1973,6 +1973,10 @@ msgstr "질기지만 맛있다. 사냥꾼들이 고기를 하나도 남김없이
 msgid "Child Egua"
 msgstr "아기 에구아"
 
+#. data/fight_modes.json: chum_line.name
+msgid "Chum Line"
+msgstr "밑밥 뿌리기"
+
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "원 %d / %d · %s"
@@ -4743,6 +4747,9 @@ msgstr "애머시스트 하나만큼 모으세요: 50 펄."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "아쿠아마린 하나만큼 모으세요: 500 펄."
 
+msgid "Hold longer!"
+msgstr "더 길게 눌러!"
+
 msgid "Hold on the lane"
 msgstr "길 위에서 누르고 있어요"
 
@@ -4773,6 +4780,9 @@ msgstr "길게 눌러 망치를 들어 올리고, 못대가리가 금색 표시 
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "낚싯대 옆에 산비 4마리가 들어가요."
+
+msgid "Hold…"
+msgstr "누르고 있어…"
 
 msgid "< Home"
 msgstr "< 홈"
@@ -9259,6 +9269,10 @@ msgstr "내려오는 홈을 탭해. 금은 건드리지 말고, 홈을 놓치지
 msgid "Tap to close"
 msgstr "탭해서 닫기"
 
+#. data/fight_modes.json: chum_line.hint
+msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
+msgstr "탭해서 밑밥을 뿌려 큰 그림자를 끌어들이자. 너무 많이 뿌리면 작은 물고기 떼가 몰려와 떠나 버린다. 고리 안에 들어오면 길게 누르자."
+
 #. data/fight_modes.json: scale_colours.hint
 msgid "Tap to kick the lure up. It only passes the part of each ring in its own colour; a glowing fish changes its colour."
 msgstr "탭해서 루어를 위로 차올려요. 루어는 각 고리에서 자기와 같은 색 부분만 지나갈 수 있어요. 빛나는 물고기가 색을 바꿔요."
@@ -10137,6 +10151,9 @@ msgstr "바위에 부딪힌 배가 너무 많다. 이번 근무는 보수가 없
 
 msgid "Too much water: it sputters"
 msgstr "물이 너무 많다: 빛이 깜빡인다"
+
+msgid "Too much! It left."
+msgstr "너무 많아! 가 버렸다."
 
 msgid "Too pale"
 msgstr "너무 허옇다"
