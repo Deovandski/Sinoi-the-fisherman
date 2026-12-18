@@ -317,6 +317,16 @@
 			"tuning": {"pull": [0.25, 0.2], "limit": [5, 4], "calm": [0.9, 0.7], "drift": [0.03, 0.06], "centre": [0.25, 0.18], "tap_max": [0.22, 0.22], "hook": [0.35, 0.5], "fill": [0.3, 0.24], "drain": [0.08, 0.12]}
 		},
 		{
+			"id": "glow_spear",
+			"name": "Glow Spear",
+			"script": "res://scripts/fight/modes/glow_spear.gd",
+			"fingers": 1,
+			"kind": "tap",
+			"gap": 0,
+			"hint": "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims.",
+			"tuning": {"depth_min": [0.2, 0.45], "depth_max": [0.5, 0.95], "ahead": [5, 8], "lift": [8, 14], "ripple": [0, 4], "speed": [14, 24], "reach": [13, 10], "hint": [1, 0], "fill": [0.14, 0.11], "drain": [0.04, 0.06]}
+		},
+		{
 			"id": "crab_thieves",
 			"name": "Crab Thieves",
 			"script": "res://scripts/fight/modes/crab_thieves.gd",

@@ -3929,6 +3929,10 @@ msgstr "あげる：%s"
 msgid "Glass float"
 msgstr "ガラスの浮き"
 
+#. data/fight_modes.json: glow_spear.name
+msgid "Glow Spear"
+msgstr "光のヤス"
+
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
 msgstr "輝く港の宿"
@@ -4997,6 +5001,9 @@ msgstr "浅瀬で水を飲むエグアを引きずり込む。お辞儀をする
 msgid "It got away"
 msgstr "逃げられた"
 
+msgid "It got away!"
+msgstr "逃げられた！"
+
 msgid "It got bored"
 msgstr "飽きてしまった"
 
@@ -5881,6 +5888,9 @@ msgstr "外れ"
 
 msgid "Missed the net"
 msgstr "網を外した"
+
+msgid "Missed: the light bends!"
+msgstr "外れ：光が曲がっている！"
 
 #, c-format
 msgid "Missing: %s."
@@ -8727,6 +8737,9 @@ msgstr "サウンド"
 msgid "South and east of Triangle."
 msgstr "トライアングルの南と東。"
 
+msgid "Speared!"
+msgstr "仕留めた！"
+
 #. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
 msgid "Spent Nari Stone"
 msgstr "使い切ったナリストーン"
@@ -9579,6 +9592,10 @@ msgstr "ゲームがクラッシュしました"
 
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "ゲームのメインメニュー：夕焼け空に A Husband Out of This World のロゴと、タイトル Sinoi the Fisherman"
+
+#. data/fight_modes.json: glow_spear.hint
+msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
+msgstr "光って見えるのは光で曲がった姿で、本当の位置ではない。少し前の下を狙おう。深いほどずれは大きい。"
 
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "衛兵は高利貸しの脅しのことを聞いている。フォーウェイなら、奴らに払う足りない分を貸してくれる。"

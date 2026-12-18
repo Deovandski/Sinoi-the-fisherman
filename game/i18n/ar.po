@@ -4104,6 +4104,10 @@ msgstr "أعطِ: %s"
 msgid "Glass float"
 msgstr "عوّامة زجاجية"
 
+#. data/fight_modes.json: glow_spear.name
+msgid "Glow Spear"
+msgstr "رمح الضوء"
+
 #. data/inns.json: road.names Sanbi-Waterfall (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Glowing Harbor Inn"
 msgstr "نُزل الميناء المضيء"
@@ -5207,6 +5211,9 @@ msgstr "تسحب الإيغوا الشاربة إلى الماء عند المخ
 msgid "It got away"
 msgstr "هربت"
 
+msgid "It got away!"
+msgstr "لقد هربت!"
+
 msgid "It got bored"
 msgstr "ملّ"
 
@@ -6101,6 +6108,9 @@ msgstr "فاتتك"
 
 msgid "Missed the net"
 msgstr "أفلتت الشبكة"
+
+msgid "Missed: the light bends!"
+msgstr "أخطأت: الضوء ينكسر!"
 
 #, c-format
 msgid "Missing: %s."
@@ -9007,6 +9017,9 @@ msgstr "الأصوات"
 msgid "South and east of Triangle."
 msgstr "جنوب ترايانغل وشرقها."
 
+msgid "Speared!"
+msgstr "أصبتها!"
+
 #. data/junk.json: junk_spent_nari_stone.name (junk or treasure from the World Lore)
 msgid "Spent Nari Stone"
 msgstr "حجر ناري مستهلك"
@@ -9859,6 +9872,10 @@ msgstr "تعطّلت اللعبة"
 
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "القائمة الرئيسية للعبة: شعار A Husband Out of This World فوق سماء الغروب، والعنوان Sinoi the Fisherman"
+
+#. data/fight_modes.json: glow_spear.hint
+msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
+msgstr "يُظهر التوهّج مكان السمكة كما يكسره الضوء، لا مكانها الحقيقي. ارمِ أمامها قليلًا وأسفلها، وأكثر كلما سبحت أعمق."
 
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "سمع الحارس بتهديد المرابين. تستطيع فورواي أن تُقرضك ما ينقصك لتدفع لهم."
