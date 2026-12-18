@@ -133,7 +133,7 @@ func _test_fast_screens() -> void:
 	_check(MusicCatalog.tracks("big_fight:night") == ["half-time-shadow"], "a big fight at night plays Half-Time Shadow")
 	var TripScreen := load("res://scripts/trip_screen.gd")
 	_check(TripScreen.music_screen({"place": "Flatland", "kind": "lake"}, false) == "hash_waters", "Lukewarm Lake (Hash band 2) plays the Hash waters' music")
-	_check(TripScreen.music_screen({"place": "Fuhrair", "kind": "lake"}, true) == "hash_waters", "and its north end (band 1) too, at night")
+	_check(TripScreen.music_screen({"place": "Fuhrair", "kind": "lake"}, true) == "hash_waters", "and its north end (band 2, #904) too, at night")
 	var calm: String = TripScreen.music_screen({"place": "Sanbi", "kind": "shore"}, false)
 	_check(Waters.band("Sanbi", "shore") > 2 and calm == "day", "a calmer water plays the day's music (band %d)" % Waters.band("Sanbi", "shore"))
 	_check(TripScreen.big_fight({"id": "hash_karkoi"}), "a Hash fish is a big fight")
