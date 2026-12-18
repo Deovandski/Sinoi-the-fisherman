@@ -31,6 +31,8 @@
 		"Sabala and the Dock Sanbi (Deovandski, 2026-12-04: easier fish in the Sanbi Kingdom, the start, especially by day) are light, easy fights for the starter rod; their numbers are Claude's first guess.",
 		"'age_by_water' (optional) fixes the age by the kind of water instead of the day's school: the Sanbi is young by the Sanbi Kingdom's shore and adult in the ocean, and the Hash Sanbi is out in the ocean at night (Deovandski, 2026-12-04, issue #268: 'Have younger and rock sanbi by Sanbi Kingdom shore and adult Sanbi in the ocean.",
 		"The getting into Hash at night').",
+		"A water region's id there ('F3') goes before the kind: the Bagnazu in Fost Run are young, small ones (World Lore, Fauna › Bagnazu: 'Fost Run (only young, small ones)'; issue #893).",
+		"The Karkoi, Bagnazu and Magatum live in every water the World Lore's Food Chains give them (HusbandOutWorld #275, 'Widen Q18'; issue #893), and the Trutawa, Medgarupa and Tobilula gained waters in the same review (issue #905); each Hash fish lives where its plain fish does.",
 		"How often a Hash fish bites at a place follows its water's Hash band in the World Lore (data/waters.json, issue #254).",
 		"'aka' is another name people use for it (the Dock Sanbi's 'Rock Sanbi': 'Like cultural lingo evolution')."
 	],
@@ -110,7 +112,7 @@
 		},
 		{
 			"id": "karkoi", "waters": ["lake", "river"], "times": ["day", "night"], "weight": "light",
-			"habitat": ["F6", "F7", "F5"],
+			"habitat": ["F6", "F7", "F5", "F1"],
 			"seasons": {"spring": 1.3, "summer": 1.2, "winter": 0.6},
 			"name": "Karkoi",
 			"based_on": "carp (German Karpfen + Japanese koi)",
@@ -128,7 +130,7 @@
 		},
 		{
 			"id": "bagnazu", "waters": ["river", "lake"], "times": ["night", "day"], "weight": "medium",
-			"habitat": ["F4", "F3"], "spots": ["end_lake"],
+			"habitat": ["F4", "F3", "F5", "F7", "F6"], "age_by_water": {"F3": "young"}, "spots": ["end_lake"],
 			"seasons": {"summer": 1.4, "fall": 1.1, "winter": 0.5},
 			"name": "Bagnazu",
 			"based_on": "catfish (Portuguese bagre + Japanese namazu)",
@@ -146,7 +148,7 @@
 		},
 		{
 			"id": "magatum", "waters": ["ocean", "shore"], "times": ["day"], "weight": "medium",
-			"habitat": ["S1", "S2"],
+			"habitat": ["S1", "S2", "S3", "S5", "S4", "S10", "S8", "S11"],
 			"seasons": {"summer": 1.5, "fall": 1.2, "winter": 0.4},
 			"name": "Magatum",
 			"based_on": "tuna (Japanese maguro + Portuguese atum)",
@@ -260,7 +262,7 @@
 		},
 		{
 			"id": "tobilula", "waters": ["ocean"], "times": ["day"], "weight": "light",
-			"habitat": ["S10", "S2", "S8"], "bite": 1.3,
+			"habitat": ["S10", "S2", "S8", "S11"], "bite": 1.3,
 			"seasons": {"summer": 1.5, "winter": 0.5},
 			"name": "Tobilula",
 			"based_on": "flying fish, with a dragonfly's four clear wings (World Lore, Fauna.md; the name comes from Japanese tobiuo (flying fish) and Portuguese libélula (dragonfly))",
@@ -331,7 +333,7 @@
 		},
 		{
 			"id": "trutawa", "waters": ["lake", "river"], "times": ["day"], "weight": "light",
-			"habitat": ["F2", "F3"], "bite": 1.1,
+			"habitat": ["F2", "F3", "F8", "F9"], "bite": 1.1,
 			"seasons": {"spring": 1.3, "summer": 1.2, "winter": 0.5},
 			"name": "Trutawa",
 			"based_on": "trout, with an eagle's wing-like pectoral fins and hooked jaw (World Lore, Fauna.md; the name comes from Portuguese truta (trout) and Japanese washi (eagle))",
@@ -606,7 +608,7 @@
 		},
 		{
 			"id": "medgarupa", "waters": ["ocean"], "times": ["day"], "weight": "heavy",
-			"habitat": ["S6", "S2"], "bite": 0.35,
+			"habitat": ["S6", "S2", "S3"], "bite": 0.35,
 			"seasons": {"summer": 1.2, "winter": 0.8},
 			"name": "Medgarupa",
 			"based_on": "grouper, with a bear's bulk, small ears and arm-like fins (World Lore, Fauna.md; the name comes from Russian medved' (bear) and Portuguese garoupa (grouper))",
@@ -754,7 +756,7 @@
 		},
 		{
 			"id": "hash_karkoi", "hash_of": "karkoi", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "weight": "medium", "bite": 0.4,
-			"habitat": ["F6", "F7", "F5"],
+			"habitat": ["F6", "F7", "F5", "F1"],
 			"name": "Hash Karkoi",
 			"based_on": "Hash variant of Karkoi (World Lore: Hifuna's radiation, spread through the ecosystem)",
 			"pearls": [8, 16],
@@ -771,7 +773,7 @@
 		},
 		{
 			"id": "hash_bagnazu", "hash_of": "bagnazu", "bounty": true, "waters": ["river", "lake"], "times": ["night"], "weight": "heavy", "bite": 0.4,
-			"habitat": ["F4", "F3"], "spots": ["end_lake"],
+			"habitat": ["F4", "F3", "F5", "F7", "F6"], "spots": ["end_lake"],
 			"name": "Hash Bagnazu",
 			"based_on": "Hash variant of Bagnazu (World Lore: Hifuna's radiation, spread through the ecosystem)",
 			"pearls": [10, 20],
@@ -789,7 +791,7 @@
 		},
 		{
 			"id": "hash_magatum", "hash_of": "magatum", "bounty": true, "waters": ["ocean", "shore"], "times": ["night"], "weight": "heavy", "bite": 0.4,
-			"habitat": ["S1", "S2"],
+			"habitat": ["S1", "S2", "S3", "S5", "S4", "S10", "S8", "S11"],
 			"name": "Hash Magatum",
 			"based_on": "Hash variant of Magatum (World Lore: Hifuna's radiation, spread through the ecosystem)",
 			"pearls": [14, 30],
@@ -878,7 +880,7 @@
 		},
 		{
 			"id": "hash_tobilula", "hash_of": "tobilula", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "medium",
-			"habitat": ["S10", "S2", "S8"], "bite": 0.4,
+			"habitat": ["S10", "S2", "S8", "S11"], "bite": 0.4,
 			"name": "Hash Tobilula",
 			"based_on": "Hash variant of Tobilula (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
 			"pearls": [7, 14],
@@ -946,7 +948,7 @@
 		},
 		{
 			"id": "hash_trutawa", "hash_of": "trutawa", "bounty": true, "waters": ["lake", "river"], "times": ["night"], "weight": "medium",
-			"habitat": ["F2", "F3"], "bite": 0.4,
+			"habitat": ["F2", "F3", "F8", "F9"], "bite": 0.4,
 			"name": "Hash Trutawa",
 			"based_on": "Hash variant of Trutawa (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
 			"pearls": [11, 22],
@@ -1203,7 +1205,7 @@
 		},
 		{
 			"id": "hash_medgarupa", "hash_of": "medgarupa", "bounty": true, "waters": ["ocean"], "times": ["night"], "weight": "heavy",
-			"habitat": ["S6", "S2"], "bite": 0.4,
+			"habitat": ["S6", "S2", "S3"], "bite": 0.4,
 			"name": "Hash Medgarupa",
 			"based_on": "Hash variant of Medgarupa (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
 			"pearls": [19, 38],

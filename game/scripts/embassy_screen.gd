@@ -395,7 +395,7 @@ func _hand_in_junk() -> void:
 
 ## Storing balls with Forway, and the stranger's blood contracts (issue #270).
 func _banking() -> void:
-	_box.add_child(_label(tr_n("What you store grows %s a day, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back.", "What you store grows %s a day, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back.", Bank.wait_days(_place)) % [Bank.rate_text(), Bank.wait_days(_place)], 7, Color("c0cbdc")))
+	_box.add_child(_label(tr_n("What you store grows %s a month, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back.", "What you store grows %s a month, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back.", Bank.wait_days(_place)) % [Bank.rate_text(), Bank.wait_days(_place)], 7, Color("c0cbdc")))
 	var stored := Bank.stored(_save)
 	var have := Money.text(tr("Stored with Forway: %s"), [stored], 8, Color("ffd166"))
 	have.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT

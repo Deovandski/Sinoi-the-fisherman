@@ -1,5 +1,5 @@
 extends SceneTree
-## Storing balls with Forway (issue #270): stored at once, 0.5% a day, out in
+## Storing balls with Forway (issue #270): stored at once, half a percent a month (#893), out in
 ## two days at the embassy it was asked at; road events only take what he
 ## carries; the stranger's blood contract comes back three times over or
 ## never.
@@ -13,6 +13,7 @@ var _failures := 0
 func _init() -> void:
 	_test_store()
 	_test_interest()
+	_test_a_month()
 	_test_take_out()
 	_test_road_takes_only_carried()
 	_test_stranger()
@@ -43,10 +44,24 @@ func _test_interest() -> void:
 	Bank.deposit(save, 0)
 	save.pearls = 200
 	Bank.deposit(save, 200)
-	_check(is_equal_approx(Bank.rate(), 0.005) and Bank.rate_text() == "0.5%", "0.5% a day (Deo)")
+	_check(is_equal_approx(Bank.rate(), 0.005) and Bank.rate_text() == "0.5%", "half a percent a month (World Lore, #893)")
+	var day := int(save.play.day)
+	_check(is_equal_approx(Bank.daily_rate(day), 0.005 / float(VrakiDate.months()[int(VrakiDate.of(day).month_index)].days)), "a night adds the month's rate over the month's days")
 	for d in 10:
 		Trip.dawn(save)
-	_check(Bank.stored(save) == floori(200.0 * pow(1.005, 10)), "ten days later: %d (200 x 1.005^10)" % Bank.stored(save))
+	_check(Bank.stored(save) == 200, "ten nights add less than a ball to 200 (%d)" % Bank.stored(save))
+
+
+## A whole Vraki month of nights adds half a percent (HusbandOutWorld #302, issue #893).
+func _test_a_month() -> void:
+	var save := _save(0)
+	save.pearls = 20000
+	Bank.deposit(save, 20000)
+	var days := int(VrakiDate.months()[int(VrakiDate.of(int(save.play.day)).month_index)].days)
+	for d in days:
+		Bank.overnight(save)
+	var got := Bank.stored(save)
+	_check(got >= 20100 and got <= 20101, "a month of nights: 20,000 grows to about 20,100 (%d)" % got)
 
 
 func _test_take_out() -> void:
@@ -67,7 +82,7 @@ func _test_take_out() -> void:
 	_check(Bank.waiting_elsewhere(save, "Forway").size() == 1, "Forway's embassy says it waits at Sanbi")
 	_check(Bank.collect(save, "Forway") == 0, "it can't be collected at Forway")
 	_check(Bank.collect(save, "Sanbi") == 40 and int(save.pearls) == 40 and Bank.state(save).out.is_empty(), "collected at Sanbi")
-	_check(Bank.withdraw(save, -1, "Sanbi") == floori(60.0 * pow(1.005, wait)), "take out all")
+	_check(Bank.withdraw(save, -1, "Sanbi") == floori(60.0 * pow(1.0 + Bank.daily_rate(day), wait)), "take out all")
 	_check(Bank.stored(save) == 0, "nothing left stored")
 
 

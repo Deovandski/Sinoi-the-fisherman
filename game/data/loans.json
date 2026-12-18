@@ -24,7 +24,7 @@
 		"He can beg for more time by Winga mail while Itanema is threatened too, and a yes or a bought month then also moves the threat's last day on.",
 		"'forway' › 'call_in' (issue #327; Deovandski, 2026-12-06: Sinoi \"would get punished if his debt got to a point where he couldn't pay off\"; his picks of 2026-12-10): a Forway notice comes when the loan reaches 'warn_times' what he borrowed or 'warn_days' days pass with no payment, whichever first; Forway calls it in at 'default_times' or 'default_days'.",
 		"Calling it in: his hearts with every market are gone, his belongings above the starter set are seized at 'seize_share' of their worth (gear, camps, his Egua, a bigger bag, trinkets, treasure), his purse and what he stored with Forway pay at full value, the interest stops, Forway takes 'garnish' of every sale, and embassies only take payments. Paid off, they serve him again but never lend to him again. It never ends the game.",
-		"'bank' (issue #270; World Lore, Embassies & Guilds › Banking Services: Forway pays interest for storing money with it instead of carrying it around, so bandits have less to steal): Sinoi stores balls at any Forway embassy and they grow 'rate' a game day (Deovandski, 2026-12-10: 0.5% a day).",
+		"'bank' (issue #270; World Lore, Embassies & Guilds › Banking Services: Forway pays interest for storing money with it instead of carrying it around, so bandits have less to steal): Sinoi stores balls at any Forway embassy and they grow 'rate_month' a month: half a percent a month, as the World Lore has it (Embassies & Guilds › Banking Services; it was 0.5% a day until HusbandOutWorld #302 ruled on it, issue #893). It's added a little each night, the month's rate shared over that Vraki month's days, so a month of nights adds it all.",
 		"Storing is at once; taking out waits 'wait_days' nights while the embassy writes to Forway (the lore: it takes a few days for the money to become available; Deovandski: 2 days), and it's collected at the embassy it was asked at. Since issue #680 that wait is a Winga to Forway and back (winga.json; at Forway itself, a day: Deovandski, \"Forway is always back to Forway for 'crosscheck'\"); 'wait_days' is only the fallback. No fee and no limit (Deovandski). 'amounts' are the store and take-out buttons (Claude's pick).",
 		"Road events only take what he carries, never what's stored.",
 		"'stranger' (issue #270; Deovandski, 2026-12-04: 'a random event where you lend a stranger balls and have the chance to make it big or never returned... Contract signed in blood'): the road event stranger_loan asks for 'share' (from, to) of what he carries, at least 'min'.",
@@ -53,7 +53,7 @@
 		}
 	},
 	"bank": {
-		"rate": 0.005,
+		"rate_month": 0.005,
 		"wait_days": 2,
 		"amounts": [10, 50, 100],
 		"stranger": {
