@@ -213,6 +213,18 @@ From the minigame proposals of 2026-12-13 (items F8 and F9), approved by Deovand
 - **Rolls:** the signs are a seeded roll of the day and the spot (#636), the same in every game.
 - **Controller:** a cursor on the stick (the keyboard's arrows), A (Enter, Space) picks. **Generous timing** widens a good read.
 
+## Fish skills ([#741](https://github.com/Deovandski/Sinoi-the-fisherman/issues/741))
+
+From the minigame proposals of 2026-12-13 (item F10), approved by Deovandski with no changes: a fish's lore skill (World Lore, Fauna.md) as a short twist over whatever game its section plays, so each fish feels like itself without a new game per fish. His picks on 2026-12-18 are below.
+- **How it works:** a fish section in `fish.json` names a skill with `"skill"`; the skills and their numbers are in `data/fish_skills.json`. `FishFight` hands the skill to the mode it makes, and `FightStage` steps it and draws it over the box (`scripts/fight/fish_skill.gd`). No game's own code changes, and the controls are the host game's. Each skill starts only once the section's difficulty reaches its `from`, and its first burst shows its name in a banner.
+- **Stillwater** (Luchuka and Hash Luchuka, on Weed Cut): the water goes still and hides the game for a moment.
+- **Flash School** (Sabala, on Slide Guide): silver decoy flashes across the box. Slide Guide is Ready, so this needed Deovandski's OK, given on 2026-12-18 ("Overlay on Slide Guide"); its code is unchanged. Steady, dimmer flashes with Reduce flashing and motion.
+- **Heat Bloom** (Salauo and Hash Salauo, on Reel Spin, never Shake Rub): a boiling zone drifts about the box, and a finger in it drains the meter.
+- **Tremor** (Bagnazu and Hash Bagnazu, on Reel Spin): the box shakes for a moment. Off with Generous timing and with Reduce flashing and motion.
+- **Fog:** Sea Steam is the Gufajira's, and a Gufajira can't be caught with a rod, so its fog goes on foggy weather (Deovandski, 2026-12-18): while the weather is Fog, or at Endlessfog, the box's edges dim in any fight. Off with Generous timing.
+- **Left out:** Rusiara's song, which would pull at the player's controls; that fights the touch and accessibility rules (the ticket).
+- The CPU stress tables don't see the skills (they're the stage's, not the game's), so how much harder each makes a fight is to tune by playing. Claude's first numbers.
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

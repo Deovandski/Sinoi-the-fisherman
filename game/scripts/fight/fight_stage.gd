@@ -263,11 +263,20 @@ var _tremor_at := Vector2.ZERO
 
 ## The picture's jump right now (Vector2.ZERO when steady).
 func tremor_offset() -> Vector2:
-	return _tremor_at
+	return _shown_shake
+
+
+## The box's shake as drawn: the craving's (above) and a fish's Tremor (#741).
+var _shown_shake := Vector2.ZERO
+
+
+## Fog over the box (#741): the Gufajira's Sea Steam can't be caught, so its
+## fog goes on foggy weather (Deovandski, 2026-12-18): the edges dim in any
+## fight while the weather is Fog. Set by the trip. Off with Generous timing.
+var fog := false
 
 
 func _tremor(delta: float) -> void:
-	var was := _tremor_at
 	if shake <= 0 or AccessSettings.calm or mode == null or demo:
 		_tremor_at = Vector2.ZERO
 	else:
@@ -289,8 +298,12 @@ func _tremor(delta: float) -> void:
 			if _tremor_wait <= 0.0:
 				_tremor_left = float(t.get("lasts", 0.6))
 				_tremor_step = 0.0
-	if _tremor_at != was and _view != null:
-		_view.position = box_rect().position + _tremor_at
+	var total := _tremor_at
+	if mode != null and mode.fish_skill != null and not demo:
+		total += mode.fish_skill.offset()
+	if total != _shown_shake and _view != null:
+		_shown_shake = total
+		_view.position = box_rect().position + total
 
 
 ## The box's own view (issue #674): what's added here is clipped to the box
@@ -656,7 +669,7 @@ func _layout() -> void:
 		_side = floorf(minf(size.x - 16.0, (size.y - MIDDLE - 2.0) / 2.0))
 	if mode != null:
 		mode.side = _side
-	_view.position = box_rect().position + _tremor_at
+	_view.position = box_rect().position + _shown_shake
 	_view.size = box_rect().size
 	if _view.material is ShaderMaterial and (_view.material as ShaderMaterial).shader != null and (_view.material as ShaderMaterial).shader.resource_path == STYLE_SHADER:
 		(_view.material as ShaderMaterial).set_shader_parameter("px", _screen_scale())   # the look's dot matrix (#576)
@@ -742,6 +755,7 @@ func _process(delta: float) -> void:
 		# than FightClock lets one frame move it; the session's times (ticked)
 		# stay in real seconds, so a freeze never gives extra time.
 		var amount := playing.step(game_delta, fingers)
+		amount += _step_skill(playing, game_delta, fingers)
 		ticked.emit(delta, playing.take_judgement())
 		_report(amount)
 		for sound in playing.sounds:
@@ -751,6 +765,19 @@ func _process(delta: float) -> void:
 	queue_redraw()
 	_view.queue_redraw()
 	_overlay.queue_redraw()
+
+
+## A fish's lore skill over the game (#741): stepped with it, its first
+## burst names it in a banner; returns the meter change (Heat Bloom's boil).
+func _step_skill(playing: FightMode, delta: float, fingers: Dictionary) -> float:
+	var skill := playing.fish_skill
+	if skill == null or demo:
+		return 0.0
+	var change := skill.step(delta, playing.difficulty, fingers, playing.side)
+	if not skill.announced and skill.burst > 0.0:
+		skill.announced = true
+		show_banner(tr(skill.title()))
+	return change
 
 
 ## One frame of the Demo: the CPU player's touches go to the mode, and the
@@ -1297,6 +1324,11 @@ func _draw_box() -> void:
 	_view.draw_rect(rect, box_colour())
 	if mode != null:
 		mode.draw_pad(_view, true)
+		# A fish's lore skill, and fog on foggy weather (#741), over the game.
+		if mode.fish_skill != null and not demo:
+			mode.fish_skill.draw(_view, mode.side, box_colour())
+		if fog and not AccessSettings.generous:
+			FishSkill.draw_fog(_view, mode.side, box_colour())
 	if mode != null:
 		_draw_touch_standard()
 		# The Demo's CPU player: a ring where each of its fingers plays.

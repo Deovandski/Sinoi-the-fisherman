@@ -461,6 +461,9 @@ var screen_tint := Color(0, 0, 0, 0)
 ## The hooked fish's own 16 px art (FishFight sets it), for a mode that draws
 ## the fish itself (River Run, #576). Null in a land game or a test.
 var fish_art: Texture2D = null
+## The fish's lore skill on this section (#741), drawn and stepped by
+## FightStage over the game; null for none. The game itself never reads it.
+var fish_skill: FishSkill = null
 
 
 ## True when this mode draws `look_id` itself, so the box puts no shader over

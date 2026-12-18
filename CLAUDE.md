@@ -252,6 +252,7 @@ godot --headless --path game -s res://tests/test_illustrations.gd           # th
 godot --headless --path game -s res://tests/test_steen.gd                   # Sinoi's Steen habit: mornings, stages, prices (issue #435)
 godot --headless --path game -s res://tests/test_water_chips.gd            # the Journal's water chips: the waters each fish was caught in (gold, first), the first 3 and +N, place and kind chips, where each water is fished from (issue #923)
 godot --headless --path game -s res://tests/test_net_it_water_read.gd      # Net It ends every 1 m fish's fight; Read the Water: the same signs for a spot and day, once a day, a good read eases the first section (issue #740)
+godot --headless --path game -s res://tests/test_fish_skills.gd           # fish skills over the games: Stillwater, Flash School, Heat Bloom, Tremor, only from their difficulty, Tremor off with Generous or Reduce motion (issue #741)
 godot --headless --path game -s res://tests/test_photo.gd                   # Take a pic: the Journal's biggest (where and when), held up or beside him to scale, the backdrop, the record line, Say Sanbi! (issue #727)
 godot --headless --path game -s res://tests/test_sinoi_status.gd            # Sinoi's status: shown only when something is bad, flashing on the map and the trip screen, steady with Reduce flashing (issue #640)
 godot --headless --path game -s res://tests/test_bite_watch.gd              # watch the float: a bite waits 4 s for a tap or A, nibbles, the Hooking skill (issue #674)

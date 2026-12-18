@@ -88,7 +88,7 @@
 			"lore": "Schools flash past the Sanbi docks every morning: the first fish most Sanbi fishers ever land.",
 			"description": "A quick little striped fish that bites all day and tires fast.",
 			"sections": [
-				{"mode": "slide_guide", "difficulty": [0.05, 0.2]}
+				{"mode": "slide_guide", "difficulty": [0.05, 0.2], "skill": "flash_school"}
 			]
 		},
 		{
@@ -144,7 +144,7 @@
 			"description": "A heavy bottom-feeder. Land the lure by it, then reel it up.",
 			"sections": [
 				{"mode": "cast_length", "difficulty": [0.2, 0.4]},
-				{"mode": "reel_spin", "difficulty": [0.3, 0.5]},
+				{"mode": "reel_spin", "difficulty": [0.3, 0.5], "skill": "tremor"},
 				{"mode": "lean_drag", "difficulty": [0.3, 0.5]},
 				{"mode": "net_it", "difficulty": [0.3, 0.5]}
 			]
@@ -447,7 +447,7 @@
 			"lore": "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites.",
 			"description": "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps.",
 			"sections": [
-				{"mode": "weed_cut", "difficulty": [0.3, 0.5]},
+				{"mode": "weed_cut", "difficulty": [0.3, 0.5], "skill": "stillwater"},
 				{"mode": "net_sweep", "difficulty": [0.35, 0.55]},
 				{"mode": "net_it", "difficulty": [0.35, 0.55]}
 			]
@@ -761,7 +761,7 @@
 			"description": "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil.",
 			"sections": [
 				{"mode": "shake_rub", "difficulty": [0.4, 0.6]},
-				{"mode": "reel_spin", "difficulty": [0.45, 0.65]}
+				{"mode": "reel_spin", "difficulty": [0.45, 0.65], "skill": "heat_bloom"}
 			]
 		},
 		{
@@ -814,7 +814,7 @@
 			"description": "A swamp catfish twice its size. Land the lure by it, reel it up, then chase it down.",
 			"sections": [
 				{"mode": "cast_length", "difficulty": [0.45, 0.65]},
-				{"mode": "reel_spin", "difficulty": [0.5, 0.7]},
+				{"mode": "reel_spin", "difficulty": [0.5, 0.7], "skill": "tremor"},
 				{"mode": "wake_trail", "difficulty": [0.5, 0.7]},
 				{"mode": "lean_drag", "difficulty": [0.5, 0.7]},
 				{"mode": "net_it", "difficulty": [0.5, 0.7]}
@@ -1087,7 +1087,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "weed_cut", "difficulty": [0.55, 0.75]},
+				{"mode": "weed_cut", "difficulty": [0.55, 0.75], "skill": "stillwater"},
 				{"mode": "net_sweep", "difficulty": [0.6, 0.8]},
 				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
@@ -1383,7 +1383,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "shake_rub", "difficulty": [0.65, 0.85]},
-				{"mode": "reel_spin", "difficulty": [0.7, 0.9]}
+				{"mode": "reel_spin", "difficulty": [0.7, 0.9], "skill": "heat_bloom"}
 			]
 		},
 		{
