@@ -1686,6 +1686,9 @@ msgstr "Hủy"
 msgid "Cancelled!"
 msgstr "Bị hủy!"
 
+msgid "Canter"
+msgstr "Phi nước kiệu"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "Ba lô vải bạt"
@@ -1863,6 +1866,9 @@ msgstr "Câu được trong %.1f giây"
 #, c-format
 msgid "Caught in %d s on average."
 msgstr "Bắt được trung bình sau %d giây."
+
+msgid "Caught up!"
+msgstr "Bị đuổi kịp!"
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
@@ -2905,6 +2911,10 @@ msgstr "Sách điện tử trên Amazon"
 msgid "Egua blankets"
 msgstr "Chăn cho Egua"
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr "Nhịp bước Egua"
+
 msgid "Eguas"
 msgstr "Egua"
 
@@ -3670,6 +3680,9 @@ msgstr "Nhận %d XP."
 #, c-format
 msgid "Gained %d%% energy."
 msgstr "Được thêm %d%% năng lượng."
+
+msgid "Gallop"
+msgstr "Phi nước đại"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -6494,6 +6507,9 @@ msgstr "Úi!"
 msgid "Ouch! Spiny!"
 msgstr "Úi! Gai!"
 
+msgid "Out of breath"
+msgstr "Hết hơi"
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "Hết năng lượng"
@@ -7167,6 +7183,10 @@ msgstr "Đi cùng"
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
 msgstr "Cưỡi một con egua."
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
+msgstr "Cưỡi mà chạy!"
 
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
@@ -8833,6 +8853,11 @@ msgstr "Vuốt và cá sẽ trượt cho đến khi đụng san hô. Nhặt bi P
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "Vuốt qua những con cá đang nhảy để vớt chúng; ba con một lần vuốt là combo. Nhấc ngón tay lên trước khi chạm con có gai."
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr "Vuốt lên để đi nhanh hơn, vuốt xuống để đi chậm hơn, giữ khoảng cách với mối nguy phía sau. Đi nhanh làm Egua mệt, càng mệt khi ba lô đầy: chậm lại thành đi bộ và giữ yên để vuốt ve nó, nó sẽ lấy lại hơi."
+
 msgid "Switch"
 msgstr "Switch"
 
@@ -9995,6 +10020,9 @@ msgstr "Đồ trang sức nhỏ và lưỡi câu."
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "Bức tường chiến lợi phẩm"
+
+msgid "Trot"
+msgstr "Chạy nước kiệu"
 
 msgid "trouble"
 msgstr "rắc rối"

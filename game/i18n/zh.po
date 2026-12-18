@@ -1686,6 +1686,9 @@ msgstr "取消"
 msgid "Cancelled!"
 msgstr "抵消！"
 
+msgid "Canter"
+msgstr "慢跑"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "帆布背包"
@@ -1863,6 +1866,9 @@ msgstr "用时 %.1f 秒钓到"
 #, c-format
 msgid "Caught in %d s on average."
 msgstr "平均 %d 秒钓到。"
+
+msgid "Caught up!"
+msgstr "被追上了！"
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
@@ -2905,6 +2911,10 @@ msgstr "亚马逊电子书"
 msgid "Egua blankets"
 msgstr "埃瓜毯子"
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr "埃瓜步法"
+
 msgid "Eguas"
 msgstr "埃瓜"
 
@@ -3670,6 +3680,9 @@ msgstr "获得了 %d 经验。"
 #, c-format
 msgid "Gained %d%% energy."
 msgstr "体力增加了 %d%%。"
+
+msgid "Gallop"
+msgstr "狂奔"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -6494,6 +6507,9 @@ msgstr "哎哟！"
 msgid "Ouch! Spiny!"
 msgstr "哎哟！有刺！"
 
+msgid "Out of breath"
+msgstr "喘不过气"
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "没体力了"
@@ -7167,6 +7183,10 @@ msgstr "搭他们的车"
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
 msgstr "骑一匹埃瓜。"
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
+msgstr "骑着逃"
 
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
@@ -8833,6 +8853,11 @@ msgstr "一滑，鱼就一直滑到撞上珊瑚。捡起珀尔，在潮水把你
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "划过跃起的鱼把它们捞起；一划捞三条算连击。在碰到带刺的鱼之前抬起手指。"
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr "上滑换更快的步法，下滑换更慢的步法，别让身后的麻烦追上。步法越快埃瓜越累，背包满时更累：放慢到慢走，按住不动摸摸它，它就能喘过气来。"
+
 msgid "Switch"
 msgstr "Switch"
 
@@ -9995,6 +10020,9 @@ msgstr "小饰品和鱼钩。"
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "战利品墙"
+
+msgid "Trot"
+msgstr "小跑"
 
 msgid "trouble"
 msgstr "麻烦"

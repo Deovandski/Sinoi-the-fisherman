@@ -1691,6 +1691,9 @@ msgstr "Cancelar"
 msgid "Cancelled!"
 msgstr "¡Anulados!"
 
+msgid "Canter"
+msgstr "Medio galope"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "Mochila de lona"
@@ -1868,6 +1871,9 @@ msgstr "Pescado en %.1f s"
 #, c-format
 msgid "Caught in %d s on average."
 msgstr "Atrapado en %d s de media."
+
+msgid "Caught up!"
+msgstr "¡Te alcanzan!"
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
@@ -2939,6 +2945,10 @@ msgstr "eBooks en Amazon"
 msgid "Egua blankets"
 msgstr "Mantas de Egua"
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr "Paso de la Egua"
+
 msgid "Eguas"
 msgstr "Eguas"
 
@@ -3705,6 +3715,9 @@ msgstr "Ha ganado %d XP."
 #, c-format
 msgid "Gained %d%% energy."
 msgstr "Ganó un %d%% de energía."
+
+msgid "Gallop"
+msgstr "Galope"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -6540,6 +6553,9 @@ msgstr "¡Ay!"
 msgid "Ouch! Spiny!"
 msgstr "¡Ay! ¡Pincha!"
 
+msgid "Out of breath"
+msgstr "Sin aliento"
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "Sin energía"
@@ -7215,6 +7231,10 @@ msgstr "Ir con ellos"
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
 msgstr "Monta una egua."
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
+msgstr "¡A galopar!"
 
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
@@ -8889,6 +8909,11 @@ msgstr "Desliza y el pez resbala hasta chocar con el coral. Recoge Pearls y lleg
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "Desliza a través de los peces que saltan para recogerlos; tres de un barrido es combo. Levanta el dedo antes de tocar uno con espinas."
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr "Desliza hacia arriba para un paso más rápido y hacia abajo para uno más lento, y mantente por delante del peligro que te sigue. Los pasos rápidos cansan a la Egua, más aún con la mochila llena: baja al paso y mantén pulsado para acariciarla, y recupera el aliento."
+
 msgid "Switch"
 msgstr "Switch"
 
@@ -10052,6 +10077,9 @@ msgstr "Baratijas y anzuelos."
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "Muro de trofeos"
+
+msgid "Trot"
+msgstr "Trote"
 
 msgid "trouble"
 msgstr "problema"

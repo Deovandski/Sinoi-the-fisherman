@@ -56,6 +56,25 @@ static func rules(id := "") -> Dictionary:
 	}
 
 
+## The land game the road plays for `id` (#748): its `mounted` game when
+## Sinoi owns an Egua (Run for It becomes Ride for It), else `id` itself.
+static func road_game(id: String, save: Dictionary) -> String:
+	var mounted := str(entry(id).get("mounted", ""))
+	return mounted if mounted != "" and Egua.owns(save) else id
+
+
+## Everything the road tells a land game about Sinoi's day: its season's
+## tuning (#760) and, for a game with `load`, how full his backpack is, 0
+## to 1 (#748: the Egua carries it).
+static func road_tuning(id: String, save: Dictionary) -> Dictionary:
+	var out := season_tuning(id, Seasons.now(save))
+	if bool(entry(id).get("load", false)):
+		var bag := Bags.backpack(save.get("play", {}))
+		var all := bag.used_cells() + bag.free_cells()
+		out["load"] = float(bag.used_cells()) / float(maxi(all, 1))
+	return out
+
+
 ## The game's tuning for `season` (its "seasons", #760: Forage the Wilds'
 ## look-alikes come closer as the year goes on), to pass as overrides; {}
 ## when it has none.

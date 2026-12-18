@@ -833,6 +833,8 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
 		return
 	if choice.has("play"):
+		choice = choice.duplicate()
+		choice["play"] = LandGames.road_game(str(choice.play), _save)   # on his Egua (#748)
 		card.visible = false
 		var escape := LandGameRun.new()
 		add_child(escape)
@@ -843,7 +845,7 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		var extra := Steen.difficulty(_save) + Awake.difficulty(_save) + ItanemaCare.difficulty(_save)
 		if extra > 0.0:
 			level = clampf(float(LandGames.rules(str(choice.play)).difficulty) + extra, 0.0, 1.0)
-		escape.start(str(choice.play), tr(str(e.title)), level, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save), LandGames.season_tuning(str(choice.play), Seasons.now(_save)))
+		escape.start(str(choice.play), tr(str(e.title)), level, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save), LandGames.road_tuning(str(choice.play), _save))
 		escape.finished.connect(func(won: bool):
 			escape.queue_free()
 			var headline := tr("Made it!") if won else tr("Didn't make it.")

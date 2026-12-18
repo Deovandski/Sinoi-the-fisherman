@@ -1711,6 +1711,9 @@ msgstr "إلغاء"
 msgid "Cancelled!"
 msgstr "أُلغيا!"
 
+msgid "Canter"
+msgstr "خَبَب سريع"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "حقيبة ظهر من القماش"
@@ -1888,6 +1891,9 @@ msgstr "اصطيدت في %.1f ث"
 #, c-format
 msgid "Caught in %d s on average."
 msgstr "اصطاده في %d ث في المتوسط."
+
+msgid "Caught up!"
+msgstr "لحقوا بك!"
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
@@ -3075,6 +3081,10 @@ msgstr "الكتب الإلكترونية على أمازون"
 msgid "Egua blankets"
 msgstr "بطانيات إيغوا"
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr "مشية الإيغوا"
+
 msgid "Eguas"
 msgstr "الإيغوا"
 
@@ -3845,6 +3855,9 @@ msgstr "كسب %d XP."
 #, c-format
 msgid "Gained %d%% energy."
 msgstr "كسب %d%% طاقة."
+
+msgid "Gallop"
+msgstr "عَدْو"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -6724,6 +6737,9 @@ msgstr "آخ!"
 msgid "Ouch! Spiny!"
 msgstr "آخ! شائكة!"
 
+msgid "Out of breath"
+msgstr "انقطع نفَسه"
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "نفدت الطاقة"
@@ -7407,6 +7423,10 @@ msgstr "اركب معهم"
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
 msgstr "اركب إيغوا."
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
+msgstr "اهرب راكبًا!"
 
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
@@ -9113,6 +9133,11 @@ msgstr "اسحب فتنزلق السمكة حتى تصطدم بالمرجان. �
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "مرّر عبر الأسماك القافزة لتجرفها؛ ثلاث في مسحة واحدة سلسلة. ارفع إصبعك قبل أن يلمس سمكة شائكة."
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr "اسحب لأعلى لمشية أسرع ولأسفل لمشية أبطأ، لتبقى متقدمًا على الخطر خلفك. المشيات السريعة تُتعب الإيغوا، وأكثر مع حقيبة ممتلئة: خفّف إلى المشي واضغط بلا حركة لتربّت عليها فتستعيد أنفاسها."
+
 msgid "Switch"
 msgstr "Switch"
 
@@ -10280,6 +10305,9 @@ msgstr "حُليّ صغيرة وصنانير."
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "جدار الجوائز"
+
+msgid "Trot"
+msgstr "خَبَب"
 
 msgid "trouble"
 msgstr "متاعب"

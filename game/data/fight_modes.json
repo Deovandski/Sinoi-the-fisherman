@@ -440,6 +440,19 @@
 			"tuning": {"drift": [0.8, 1.1], "turn": 1.6, "speed": [0.5, 0.62], "lane": [0.5, 0.42], "fill": [0.05, 0.045], "drain": 0.01, "crash": [0.15, 0.2], "flash": 0.45, "flash_every": [1.8, 2.6], "fog": [0.4, 0.75], "wander": 6.0}
 		},
 		{
+			"id": "egua_gait",
+			"name": "Egua Gait",
+			"script": "res://scripts/fight/modes/egua_gait.gd",
+			"land_only": true,
+			"ground": "6b8f4e",
+			"ground_lcd": "b9c28a",
+			"fingers": 1,
+			"kind": "swipe",
+			"hint": "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back.",
+			"gap": 0,
+			"tuning": {"gaits": [0.5, 0.85, 1.15, 1.45], "chase": [0.78, 0.87], "surge": [0.15, 0.22], "tire": [0.08, 0.095], "load_weight": 0.8, "rest": 0.08, "pet": 0.3, "back": 0.35, "pace": 0.25, "safe": [0.45, 0.5], "fill": [0.06, 0.05], "drain": 0.03, "caught": [0.18, 0.22], "swipe": 10}
+		},
+		{
 			"id": "smoke_read",
 			"name": "Read the Smoke",
 			"script": "res://scripts/fight/modes/smoke_read.gd",

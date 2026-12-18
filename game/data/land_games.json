@@ -30,6 +30,7 @@
 		"A land game may have 'seasons': tuning for each season, over its own, when the road plays it (Forage the Wilds' look-alikes come closer as the year goes on).",
 		"Lighthouse Keeper Shift (issue #758): the World Lore's Lighthouse Keeper at Forway's lighthouse: keep the Fost Stone's glow in its band, the beam on the boats, and swap the stone when it dims (its own engine, lighthouse_shift). 'lighthouse' says where and what it pays: a shift a day, a timehunk of his time, `pay` pearls when won.",
 		"Fog Navigation (issue #768): the boat with no compass to trust, steered by the lighthouse's flashes and the surf (its own engine, fog_nav): fog_navigation in a sea fog, steer_past_the_ptaina when a Ptaina scrambles the compass (thin fog, the light plainer, the boat harder to hold).",
+		"Egua Gait (issue #748): Sinoi on his Egua, outrunning trouble by its gaits (its own engine, egua_gait). A land game with 'mounted' is played as that other land game when Sinoi owns an Egua (Run for It becomes Ride for It); one with 'load': true is told how full his backpack is (0 to 1) on the road.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -60,6 +61,7 @@
 			"name": "Run for It",
 			"engine": "trail_climb",
 			"hint": "Sinoi runs along a winding trail. Hold anywhere to climb, let go to drop: keep him on the trail.",
+			"mounted": "ride_for_it",
 			"tuning": {}
 		},
 		{
@@ -150,6 +152,16 @@
 			"engine": "fog_nav",
 			"hint": "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side).",
 			"tuning": {"fog": 0.15, "drift": [1.0, 1.35], "wander": 14.0}
+		},
+		{
+			"id": "ride_for_it",
+			"hero": "beast",
+			"name": "Ride for It",
+			"engine": "egua_gait",
+			"hint": "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back.",
+			"load": true,
+			"time": 25,
+			"tuning": {}
 		},
 		{
 			"id": "patch_the_boat",

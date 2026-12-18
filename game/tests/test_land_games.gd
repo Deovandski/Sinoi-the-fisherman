@@ -65,6 +65,7 @@ func _init() -> void:
 	_forage_the_wilds()
 	_lighthouse_shift()
 	_fog_navigation()
+	_ride_for_it()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -773,6 +774,53 @@ func _fog_navigation() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "fog_navigation", "land": true}, 3, 5, 940 + i).caught)
 	_check(won >= 7, "a sailor who reads the light and the surf gets through most fogs (%d of 10)" % won)
+
+
+## Egua Gait (#748): on his Egua, Run for It becomes Ride for It; gaits
+## against the chase, breath against the load, petting to rest.
+func _ride_for_it() -> void:
+	_check(FightCatalog.land_only("egua_gait") and LandGames.entry("ride_for_it").engine == "egua_gait", "Ride for It runs on its own engine")
+	var on_foot := {"play": {}}
+	var riding := {"play": {}}
+	Egua.give(riding, str(Egua.kinds()[0].id))
+	_check(LandGames.road_game("run_for_it", on_foot) == "run_for_it" and LandGames.road_game("run_for_it", riding) == "ride_for_it", "without an Egua he runs, with one he rides")
+	_check(LandGames.road_game("read_the_smoke", riding) == "read_the_smoke", "other games stay as they are")
+	_check(is_zero_approx(float(LandGames.road_tuning("ride_for_it", {"play": {}}).get("load", -1.0))), "an empty backpack is no load")
+	var mode: FightMode = FightCatalog.create("egua_gait", 120.0, {"seed": 4}, 0.3)
+	var g: int = mode.gait
+	mode.touch(0, Vector2(60, 80), true)
+	mode.touch(0, Vector2(60, 50), false)
+	_check(mode.gait == g + 1, "a swipe up: a faster gait")
+	mode.touch(0, Vector2(60, 50), true)
+	mode.touch(0, Vector2(60, 80), false)
+	_check(mode.gait == g, "a swipe down: a slower one")
+	var light: FightMode = FightCatalog.create("egua_gait", 120.0, {"seed": 4, "load": 0.0}, 0.3)
+	var heavy: FightMode = FightCatalog.create("egua_gait", 120.0, {"seed": 4, "load": 1.0}, 0.3)
+	_check(heavy.tire_rate(3) > light.tire_rate(3) and light.tire_rate(3) > light.tire_rate(1), "a gallop tires it more than a trot, and more again under a full load")
+	var rest: FightMode = FightCatalog.create("egua_gait", 120.0, {"seed": 4}, 0.3)
+	rest.gait = 0
+	rest.stamina = 0.5
+	rest.step(0.5, {})
+	var plain: float = rest.stamina
+	rest.touch(0, Vector2(60, 80), true)
+	rest.step(0.3, {0: Vector2(60, 80)})
+	rest.step(0.5, {0: Vector2(60, 80)})
+	_check(rest.petting and rest.stamina - plain > 0.1, "at a walk, a hand held still pets it and it gets its breath back faster")
+	var tired: FightMode = FightCatalog.create("egua_gait", 120.0, {"seed": 4}, 0.3)
+	tired.gait = 3
+	tired.stamina = 0.01
+	tired.step(0.5, {})
+	_check(tired.spent and tired.gait == 0, "out of breath, it drops to a walk")
+	tired.shift(true)
+	_check(tired.gait == 0, "and won't go faster until it's back")
+	var chased: FightMode = FightCatalog.create("egua_gait", 120.0, {"seed": 4}, 0.3)
+	chased.gap = 0.01
+	chased.gait = 0
+	_check(chased.step(0.5, {}) < 0.0 and chased.catches == 1, "caught up: the meter drops")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "ride_for_it", "land": true}, 3, 5, 930 + i).caught)
+	_check(won >= 7, "a rider who knows his Egua gets away most times (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

@@ -1691,6 +1691,9 @@ msgstr "रद्द करें"
 msgid "Cancelled!"
 msgstr "रद्द!"
 
+msgid "Canter"
+msgstr "सरपट"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "कैनवस बैकपैक"
@@ -1868,6 +1871,9 @@ msgstr "%.1f सेकंड में पकड़ी"
 #, c-format
 msgid "Caught in %d s on average."
 msgstr "औसतन %d सेकंड में पकड़ी।"
+
+msgid "Caught up!"
+msgstr "पकड़ लिया!"
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
@@ -2939,6 +2945,10 @@ msgstr "Amazon पर ई-बुक"
 msgid "Egua blankets"
 msgstr "एगुआ के कंबल"
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr "एगुआ की चाल"
+
 msgid "Eguas"
 msgstr "एगुआ"
 
@@ -3705,6 +3715,9 @@ msgstr "%d XP मिले।"
 #, c-format
 msgid "Gained %d%% energy."
 msgstr "%d%% ऊर्जा मिली।"
+
+msgid "Gallop"
+msgstr "पूरी सरपट"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -6540,6 +6553,9 @@ msgstr "आह!"
 msgid "Ouch! Spiny!"
 msgstr "आह! काँटे!"
 
+msgid "Out of breath"
+msgstr "साँस फूल गई"
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "ऊर्जा ख़त्म"
@@ -7215,6 +7231,10 @@ msgstr "साथ चलें"
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
 msgstr "एक एगुआ की सवारी करें।"
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
+msgstr "सवार होकर भागो"
 
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
@@ -8889,6 +8909,11 @@ msgstr "स्वाइप करें और मछली मूंगे स�
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "उछलती मछलियों के आर-पार स्वाइप करके उन्हें बटोरें; एक स्वाइप में तीन कॉम्बो है। काँटेदार मछली छूने से पहले उंगली उठा लें।"
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr "तेज़ चाल के लिए ऊपर स्वाइप करो, धीमी के लिए नीचे, ताकि पीछे आती मुसीबत से आगे रहो। तेज़ चालें एगुआ को थकाती हैं, भरे बस्ते के साथ और ज़्यादा: धीमे चलो और उसे सहलाने के लिए स्थिर दबाए रखो, उसकी साँस लौट आएगी।"
+
 msgid "Switch"
 msgstr "Switch"
 
@@ -10052,6 +10077,9 @@ msgstr "छोटे गहने और मछली के काँटे।"
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "ट्रॉफ़ी की दीवार"
+
+msgid "Trot"
+msgstr "दुलकी"
 
 msgid "trouble"
 msgstr "मुसीबत"

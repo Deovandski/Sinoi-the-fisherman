@@ -31,7 +31,7 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 
 | Land game | Engine | On the road |
 | --- | --- | --- |
-| Run for It | Leap Run (Trail Climb since #733) | The Blue Wozens, the Walking Skin, Aldemeri bandits |
+| Run for It | Leap Run (Trail Climb since #733); Ride for It on his Egua (#748) | The Blue Wozens, the Walking Skin, Aldemeri bandits |
 | Dodge the Herd | River Run | Bagarisa herd, sandstorm |
 | Sneak Across | Current Crossing | Crocus, ~~sea fog~~ (Fog Navigation since #768) |
 | ~~Scare Them Off~~ Night Watch | ~~Crab Thieves (was Tire It Out until #383)~~ Night Watch, its own (#754) | Wozen pack, the Blue Wozens at night |
@@ -144,6 +144,15 @@ Steering the boat when the compass is no help: in a sea fog, or near a Ptaina, w
 - **Two land games on it:** **Fog Navigation** for the sea fog's "Steer through it!" (it took the fog from Sneak Across): won, he arrives without losing time; lost, a day and an energy bar. **Steer Past the Ptaina** for the Ptaina's "Take the wheel!" (it took the Ptaina from Ride the Swell): thin fog and a plainer light, but the bow is harder to hold and the compass spins; won, 2 XP; lost, 2 energy.
 - Harder: thicker fog, fewer flashes, a stronger current, a narrower lane. The CPU, which steers towards where it last saw the light and away from the surf, wins most crossings on the road's difficulty and from 1 in 16 (skill 0) to 16 in 16 (skill 10) at the hardest *(the numbers are Claude's first guess)*.
 - The sea counts as land here, as Patch the Boat already has it; the question is still open in "Land and fishing, split" above.
+
+## Egua Gait ([#748](https://github.com/Deovandski/Sinoi-the-fisherman/issues/748))
+
+Sinoi on his Egua, outrunning trouble (Fauna.md › Egua: the heavy horse that carries the four kingdoms' trade, and loves to be petted). Deovandski approved it on 2026-12-13, and ruled on 2026-12-17 that it plays only when Sinoi owns an Egua; on foot, Run for It stays as it is.
+
+- **Ride for It** (`egua_gait`, its own land engine, 25 seconds): the threat comes from the left; the gap to it is the bar along the top. Four gaits, walk, trot, canter and gallop: one faster than the threat opens the gap, a slower one closes it, and the threat surges now and then. Faster gaits tire the Egua (the green breath bar), more so under a heavy load: the road tells the game how full his backpack is. At a walk it gets its breath back, faster while Sinoi pets it; spent, it drops to a walk until it's breathing again. With a good gap the meter fills; caught, it drops and the Egua breaks away.
+- **Controls:** swipe up for a faster gait, down for a slower one, and hold still to pet (at a walk or a trot). A controller: up and down on the d-pad or the stick, hold A to pet; the keyboard: the arrows and Space.
+- **On the road:** Run for It's events (the Blue Wozens by day, the Walking Skin, the Aldemeri bandits) play Ride for It when he owns an Egua: `mounted` on a land game names the game played on his Egua, and `load` asks for the backpack's fill. Wins and losses are the events' own.
+- Harder: a faster, surging threat and a thirstier Egua. The CPU, which canters while there's breath, gallops when the threat is close and walks and pets once the gap is safe, gets away every time with a light pack, and with a full one up to the hardest, where it never does *(the numbers are Claude's first guess)*.
 
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 
