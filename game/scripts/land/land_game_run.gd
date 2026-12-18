@@ -122,6 +122,12 @@ func _end(won: bool) -> void:
 	finished.emit(won)
 
 
+## The game being played, for a screen that reads its result when it ends
+## (the stall's takings, #763); null before it starts.
+func game_mode() -> FightMode:
+	return _stage.mode if _stage != null else null
+
+
 ## How full the meter is (0..1), for a picture drawn over the game (the
 ## grill's fish, issue #430).
 func meter() -> float:

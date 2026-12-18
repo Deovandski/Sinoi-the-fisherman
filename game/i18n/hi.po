@@ -300,6 +300,10 @@ msgstr "आधी खाई मछली, वहीं पट्टियों 
 msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
 msgstr "आधी खाई मछली पट्टियों में कटी, बैकपैक के लिए। यात्रा में यह अपने आप काँटे पर लग जाती है: अगली 3 बार मछली जल्दी काटेगी।"
 
+#, c-format
+msgid "A happy queue all day. His takings: %d pearls."
+msgstr "पूरे दिन ख़ुश कतार। उसकी कमाई: %d पर्ल।"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "हैश मछली आधी गिनी जाती है: हर क्रूरो उसे खाना नहीं चाहता। वह जो मछली देता है, वो आपके बैकपैक में जाती है।"
 
@@ -1599,6 +1603,9 @@ msgstr "ऊबड़’…"
 
 msgid "Bunk"
 msgstr "बर्थ"
+
+msgid "Burnt"
+msgstr "जल गईं"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
@@ -3284,6 +3291,11 @@ msgstr "पहला हफ़्ता"
 msgid "Fish"
 msgstr "मछलियाँ"
 
+#. data/fight_modes.json: fish_balls.name
+#. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
+msgid "Fish Ball Stall"
+msgstr "मछली की गोलियों का ठेला"
+
 msgid "Fish bite as usual."
 msgstr "मछलियाँ हमेशा की तरह काटती हैं।"
 
@@ -3692,6 +3704,12 @@ msgstr "किनारे से"
 msgid "From: %s"
 msgstr "स्रोत: %s"
 
+msgid "Fry"
+msgstr "तलो"
+
+msgid "Fry: hold, let go when golden"
+msgstr "तलो: दबाए रखो, सुनहरी होने पर छोड़ो"
+
 #. data/places.json: Fuhrair.name
 msgid "Fuhrair"
 msgstr "फ़ुरेयर"
@@ -3955,6 +3973,9 @@ msgstr "सोने की अंगूठी"
 msgid "Gold thread line"
 msgstr "सोने के धागे की डोर"
 
+msgid "Golden!"
+msgstr "सुनहरी!"
+
 msgid "Good"
 msgstr "अच्छा"
 
@@ -4094,6 +4115,9 @@ msgstr "मछली भूनो"
 msgid "Grilled Fihi with Rakuja Sauce"
 msgstr "राकूजा सॉस के साथ भुनी फ़ीही"
 
+msgid "Grind"
+msgstr "पीसो"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "मूंगा पीसो"
@@ -4101,6 +4125,9 @@ msgstr "मूंगा पीसो"
 #. data/crafting.json: grind_the_coral.hint (how to play it)
 msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
 msgstr "मूंगा पीसो: तीरों की दिशा में खरल के चारों ओर उँगली फिराओ। अटकने पर किनारा लाल हो जाता है: धीमे करो। ढीला होने पर, तेज़ पीसो!"
+
+msgid "Grind: circle the mortar"
+msgstr "पीसो: खरल में गोल घुमाओ"
 
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
@@ -4920,6 +4947,9 @@ msgstr "वह घाटों पर पानी पीते एगुआ क
 msgid "It got away"
 msgstr "वह भाग गई"
 
+msgid "It got bored"
+msgstr "वह ऊब गया"
+
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "यह हर दिन %d%% बढ़ता है। चुकाने तक, आप जो कुछ बेचें या सौंपें उसका %d%% फ़ॉरवे को जाता है।"
@@ -4978,6 +5008,21 @@ msgstr "मझोली या भारी बंसी चाहिए।"
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "दिन में दो पकड़ने के लिए ताक़तवर मछुआरा चाहिए, जब तक आप उस अकेले परिवार से न हों जिसे ट्रू सनबी किंग ने आशीर्वाद दिया। घाट पर उनके रोज़ के प्रार्थना-नृत्य के बारे में पूछें।"
+
+msgid "It tilts its head"
+msgstr "वह सिर टेढ़ा करता है"
+
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr "वह उलझन में सिर टेढ़ा करता है। शायद मछली ही बात करेगी।"
+
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr "वह समझ गया! अगली मछली का बदला वह ज़्यादा खुशी से देगा।"
+
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr "वह तुम्हें समझ गया। अगली मछली का बदला वह ज़्यादा खुशी से देगा।"
+
+msgid "It understood!"
+msgstr "समझ गया!"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -5568,6 +5613,11 @@ msgstr "मुख्य सड़क"
 #. data/achievements.json: prime_work.about
 msgid "Make a Prime craft."
 msgstr "एक उत्तम चीज़ बनाएँ।"
+
+#. data/fight_modes.json: fish_balls.hint
+#. data/land_games.json: fish_ball_stall.hint (how to play it)
+msgid "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls."
+msgstr "एक बार में दस तली गोलियों की एक सींक बनाओ: पीसने के लिए खरल में उँगली घुमाओ, बेलने के लिए टैप करो, तलने के लिए दबाए रखो और सुनहरी होने पर छोड़ो, फिर सींक गोलियों की सीध में आए तो टैप करो।"
 
 #. data/achievements.json: every_recipe.about
 msgid "Make every recipe."
@@ -7346,6 +7396,12 @@ msgstr "छड़ें"
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "बंसियाँ, रीलें और सामान, शहर के व्यापारियों से: जिनसे सिनोई यहाँ अपनी मछलियाँ बेचकर दोस्ती करता है (दिल)।"
 
+msgid "Roll"
+msgstr "बेलो"
+
+msgid "Roll: tap for each pair of balls"
+msgstr "बेलो: हर जोड़ी गोलियों के लिए टैप"
+
 msgid "Room"
 msgstr "जगह"
 
@@ -7366,6 +7422,10 @@ msgstr "खुले में"
 #. data/achievements.json: roundie_friend.name
 msgid "Roundie Friend"
 msgstr "राउंडी का दोस्त"
+
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr "राउंडी से अदला-बदली"
 
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
@@ -8101,6 +8161,9 @@ msgstr "सिनोई"
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "सिनोई आज यहाँ एक पारी कर चुका है। कल फिर आना।"
 
+msgid "Sinoi already worked the stall today. Come back tomorrow."
+msgstr "सिनोई आज ठेले पर काम कर चुका है। कल फिर आना।"
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "सूरज ढलते समय अपनी नाव में सोया सिनोई।"
@@ -8189,6 +8252,9 @@ msgstr "सिनोई की ऊर्जा ख़त्म है। पह�
 
 msgid "Sinoi is too tired to work a shift. Rest or eat first."
 msgstr "सिनोई पारी करने के लिए बहुत थका है। पहले आराम करो या खाओ।"
+
+msgid "Sinoi is too tired to work the stall. Rest or eat first."
+msgstr "सिनोई ठेले पर काम करने के लिए बहुत थका है। पहले आराम करो या खाओ।"
 
 msgid "Sinoi keeps his gear"
 msgstr "सिनोई अपना सामान रखता है"
@@ -8282,6 +8348,12 @@ msgstr "सिनोई की चप्पू वाली नाव, समु
 
 msgid "Size"
 msgstr "आकार"
+
+msgid "Skewer"
+msgstr "सींक में पिरोओ"
+
+msgid "Skewer: tap when it lines up"
+msgstr "पिरोओ: सीध में आए तो टैप करो"
 
 msgid "Skip"
 msgstr "छोड़ें"
@@ -8456,12 +8528,20 @@ msgid "Sold back at half the usual price."
 msgstr "सामान्य दाम के आधे पर वापस बेचा।"
 
 #, c-format
+msgid "Sold cheap: %d pearls"
+msgstr "सस्ते में बिकी: %d पर्ल"
+
+#, c-format
 msgid "Sold for %s."
 msgstr "%s में बिकी।"
 
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "%s में बिकी; फ़ॉरवे ने %s लिए।"
+
+#, c-format
+msgid "Sold! %d pearls"
+msgstr "बिक गई! %d पर्ल"
 
 #. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
 msgid "Somebody's False Teeth"
@@ -8593,6 +8673,9 @@ msgstr "रंगीन काँच का नक्शा"
 #, c-format
 msgid "Stake: %s. Win it back twice."
 msgstr "दाँव: %s। जीतो तो दुगना वापस।"
+
+msgid "Stall"
+msgstr "ठेला"
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
@@ -8998,6 +9081,21 @@ msgstr "लगता है: %s"
 #, c-format
 msgid "Takes: one fish with parts (%d held)"
 msgstr "चाहिए: हिस्सों वाली एक मछली (%d पास में)"
+
+#, c-format
+msgid "Takings: %d pearls"
+msgstr "कमाई: %d पर्ल"
+
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr "राउंडी से बात करो"
+
+msgid "Talk with it first ▶"
+msgstr "पहले उससे बात करो ▶"
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr "पहले उनसे बात करो"
 
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
@@ -9495,6 +9593,10 @@ msgstr "प्टाइना की गूँज कम्पास और प�
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "डायरी में तुम्हारे ट्रैक किए खोज। खोलने के लिए टैप करो।"
 
+#, c-format
+msgid "The queue gave up and the stall closed early. His takings: %d pearls."
+msgstr "कतार ऊब गई और ठेला जल्दी बंद हुआ। उसकी कमाई: %d पर्ल।"
+
 msgid "The rival takes it"
 msgstr "प्रतिद्वंद्वी जीत गया"
 
@@ -9551,6 +9653,9 @@ msgstr "ठग का पानी, अब भी सीलबंद। कभ�
 
 msgid "The soundtrack"
 msgstr "साउंडट्रैक"
+
+msgid "The stall's owner needs a hand: grind, roll, fry and skewer, ten balls a stick, 5 pearls a stick."
+msgstr "ठेले के मालिक को मदद चाहिए: पीसो, बेलो, तलो और पिरोओ, एक सींक में दस गोलियाँ, एक सींक 5 पर्ल।"
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
@@ -9834,6 +9939,10 @@ msgstr "%s में आज की मछलियाँ"
 msgid "Today's Hash bounties"
 msgstr "आज के हैश इनाम"
 
+#, c-format
+msgid "Today's takings: %d pearls."
+msgstr "आज की कमाई: %d पर्ल।"
+
 msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
 msgstr "जहाँ सिनोई है, वहाँ का आज का मौसम। इससे बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और कितना लड़ती हैं। और जानने के लिए छुएँ।"
 
@@ -9909,6 +10018,9 @@ msgstr "बहुत सारी नावें चट्टानों स�
 
 msgid "Too much water: it sputters"
 msgstr "बहुत ज़्यादा पानी: रोशनी टिमटिमा रही है"
+
+msgid "Too pale"
+msgstr "बहुत कच्ची"
 
 msgid "Too short"
 msgstr "बहुत छोटा"
@@ -10353,6 +10465,9 @@ msgstr "हिफ़ूना के ज़हर से बिगड़ी: ब
 msgid "War’…fi’ne’"
 msgstr "गरम’…ठीक’"
 
+msgid "Watch the Roundie"
+msgstr "राउंडी को देखो"
+
 #, c-format
 msgid "Water: %s"
 msgstr "पानी: %s"
@@ -10524,6 +10639,11 @@ msgstr "व्हाइट राउंडी"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "व्हाइट राउंडी नाव के साथ-साथ तैर रहे हैं। थोड़े खाने के बदले वे एक ख़ज़ाना देंगे।"
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
+msgstr "व्हाइट राउंडी अपने पंखों से बात करते हैं। राउंडी के इशारे देखो, फिर उसी क्रम में वही इशारे स्वाइप करो। हर समझा गया इशारा पिछले से एक लहर लंबा होता है।"
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
 msgid "White, for paint."
@@ -10846,6 +10966,10 @@ msgstr "तुम्हारी बारी!"
 
 msgid "Your swing!"
 msgstr "तुम्हारी चोट!"
+
+#, c-format
+msgid "Your turn: %d of %d"
+msgstr "तुम्हारी बारी: %d में से %d"
 
 msgid "Your turn: drum it back!"
 msgstr "तुम्हारी बारी: ढोल से लौटाओ!"

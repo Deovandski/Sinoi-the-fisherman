@@ -1156,12 +1156,30 @@ func _build_places() -> void:
 		if Lighthouse.done_today(SaveManager.data):
 			shift.modulate = Color(1, 1, 1, 0.45)   # worked today: it still opens, to say so
 		stop.add_child(shift)
+	# A day at a fish ball stall in Sanbi (#763): once a day, a timehunk, the takings.
+	if FishBallStall.here(_selected) and _selected == str(SaveManager.data.get("location", "")):
+		var stall := _place_button("fish_balls", tr("Fish Ball Stall"), tr("Stall"), func(): get_tree().change_scene_to_file("res://scenes/fish_balls.tscn"))
+		if FishBallStall.done_today(SaveManager.data):
+			stall.modulate = Color(1, 1, 1, 0.45)   # worked today: it still opens, to say so
+		stop.add_child(stall)
 	# The Safe Fishing Prayer on the Sanbi docks (#752): once a day.
 	if Prayer.here(_selected) and _selected == str(SaveManager.data.get("location", "")):
 		var pray := _place_button("prayer", tr("Safe Fishing Prayer"), tr("Pray"), func(): get_tree().change_scene_to_file("res://scenes/prayer.tscn"))
 		if Prayer.done_today(SaveManager.data):
 			pray.modulate = Color(1, 1, 1, 0.45)   # done today: it still opens, to say so
 		stop.add_child(pray)
+	if stop.get_child_count() > 3:
+		# Four or more (Sanbi: home, craft, the stall and the prayer, #763):
+		# two rows, so the tiles keep room for their words.
+		var tiles := stop.get_children()
+		var second := HBoxContainer.new()
+		second.add_theme_constant_override("separation", 3)
+		for t in tiles.slice(ceili(tiles.size() / 2.0)):
+			stop.remove_child(t)
+			second.add_child(t)
+		_box.add_child(stop)
+		_box.add_child(second)
+		return
 	_box.add_child(stop)
 
 

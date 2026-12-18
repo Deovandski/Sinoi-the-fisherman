@@ -300,6 +300,10 @@ msgstr "Un pez medio comido cortado en tiras en el momento. Los peces pican ante
 msgid "A half-eaten fish cut into strips, for the backpack. On a trip it goes on the hook by itself: the next 3 bites come sooner."
 msgstr "Un pez medio comido cortado en tiras, para la mochila. En una salida va al anzuelo solo: las próximas 3 picadas llegan antes."
 
+#, c-format
+msgid "A happy queue all day. His takings: %d pearls."
+msgstr "Una cola contenta todo el día. Lo que ganó: %d Pearls."
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Un pez Hash cuenta la mitad: no todos los Cruros quieren comérselo. Los peces que te da van a tu mochila."
 
@@ -1599,6 +1603,9 @@ msgstr "Ba’che’…"
 
 msgid "Bunk"
 msgstr "Litera"
+
+msgid "Burnt"
+msgstr "Quemado"
 
 #. data/inns.json: names.Aldemeri.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Burnt Barn Too Inn"
@@ -3284,6 +3291,11 @@ msgstr "Primera semana"
 msgid "Fish"
 msgstr "Peces"
 
+#. data/fight_modes.json: fish_balls.name
+#. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
+msgid "Fish Ball Stall"
+msgstr "Puesto de bolas de pescado"
+
 msgid "Fish bite as usual."
 msgstr "Los peces pican como siempre."
 
@@ -3692,6 +3704,12 @@ msgstr "Desde la orilla"
 msgid "From: %s"
 msgstr "Origen: %s"
 
+msgid "Fry"
+msgstr "Freír"
+
+msgid "Fry: hold, let go when golden"
+msgstr "Freír: mantén pulsado, suelta cuando estén doradas"
+
 #. data/places.json: Fuhrair.name
 msgid "Fuhrair"
 msgstr "Fuhrair"
@@ -3955,6 +3973,9 @@ msgstr "Anillo de oro"
 msgid "Gold thread line"
 msgstr "Sedal de hilo de oro"
 
+msgid "Golden!"
+msgstr "¡Doradas!"
+
 msgid "Good"
 msgstr "Bien"
 
@@ -4094,6 +4115,9 @@ msgstr "Asar el pez"
 msgid "Grilled Fihi with Rakuja Sauce"
 msgstr "Fihi a la parrilla con salsa de Rakuja"
 
+msgid "Grind"
+msgstr "Moler"
+
 #. data/crafting.json: grind_the_coral.name (a craft game: how Sinoi makes something)
 msgid "Grind the Coral"
 msgstr "Muele el coral"
@@ -4101,6 +4125,9 @@ msgstr "Muele el coral"
 #. data/crafting.json: grind_the_coral.hint (how to play it)
 msgid "Grind the coral: slide your finger around the mortar the way the arrows go. When it sticks, the rim turns red: ease off. When it gives, grind fast!"
 msgstr "Muele el coral: desliza el dedo alrededor del mortero en el sentido de las flechas. Cuando se atasque, el borde se pone rojo: afloja. Cuando ceda, ¡muele rápido!"
+
+msgid "Grind: circle the mortar"
+msgstr "Moler: haz círculos en el mortero"
 
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
@@ -4920,6 +4947,9 @@ msgstr "Arrastra al agua a las Eguas que beben en los vados, hasta que te inclin
 msgid "It got away"
 msgstr "Se escapó"
 
+msgid "It got bored"
+msgstr "Se aburrió"
+
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr "Crece un %d%% al día. Hasta que lo pagues, el %d%% de todo lo que vendas o entregues va para Forway."
@@ -4978,6 +5008,21 @@ msgstr "Hace falta una caña mediana o pesada."
 #. data/fish.json: sanbi.lore
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "Hace falta un pescador fuerte para sacar dos al día, a menos que seas de la única familia bendecida por el True Sanbi King. Pregunta en los muelles por su danza de oración diaria."
+
+msgid "It tilts its head"
+msgstr "Ladea la cabeza"
+
+msgid "It tilts its head, puzzled. Maybe the fish will do the talking."
+msgstr "Ladea la cabeza, confundido. Quizá el pez hable por ti."
+
+msgid "It understood you! It'll pay the next fish back more gladly."
+msgstr "¡Te entendió! Pagará con más ganas el próximo pez."
+
+msgid "It understood you. It'll pay the next fish back more gladly."
+msgstr "Te entendió. Pagará con más ganas el próximo pez."
+
+msgid "It understood!"
+msgstr "¡Entendido!"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -5568,6 +5613,11 @@ msgstr "camino principal"
 #. data/achievements.json: prime_work.about
 msgid "Make a Prime craft."
 msgstr "Fabrica algo Excelente."
+
+#. data/fight_modes.json: fish_balls.hint
+#. data/land_games.json: fish_ball_stall.hint (how to play it)
+msgid "Make a stick of ten fried balls at a time: circle a finger round the mortar to grind, tap to roll, hold to fry and let go when they're golden, then tap when the stick lines up with the balls."
+msgstr "Haz un palito de diez bolas fritas cada vez: haz círculos con el dedo en el mortero para moler, toca para rodar, mantén para freír y suelta cuando estén doradas, y toca cuando el palito quede alineado con las bolas."
 
 #. data/achievements.json: every_recipe.about
 msgid "Make every recipe."
@@ -7346,6 +7396,12 @@ msgstr "Cañas"
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "Cañas, carretes y aparejos, de los mercaderes de la ciudad: con los que Sinoi hace amistad vendiendo aquí su pescado (los corazones)."
 
+msgid "Roll"
+msgstr "Rodar"
+
+msgid "Roll: tap for each pair of balls"
+msgstr "Rodar: un toque por cada par de bolas"
+
 msgid "Room"
 msgstr "Espacio"
 
@@ -7366,6 +7422,10 @@ msgstr "Al raso"
 #. data/achievements.json: roundie_friend.name
 msgid "Roundie Friend"
 msgstr "Amigo de los Roundies"
+
+#. data/fight_modes.json: roundie_trade.name
+msgid "Roundie Trade"
+msgstr "Trueque con Roundies"
 
 #. data/road_events.json: smugglers: a choice (a button)
 msgid "Row away fast!"
@@ -8101,6 +8161,9 @@ msgstr "Sinoi"
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "Sinoi ya hizo un turno aquí hoy. Vuelve mañana."
 
+msgid "Sinoi already worked the stall today. Come back tomorrow."
+msgstr "Sinoi ya trabajó en el puesto hoy. Vuelve mañana."
+
 #. data/styles.json: sunset_sky.about (a look sold at a style shop)
 msgid "Sinoi asleep in his boat as the sun goes down."
 msgstr "Sinoi dormido en su barca mientras se pone el sol."
@@ -8189,6 +8252,9 @@ msgstr "Sinoi no tiene energía. Duerme primero."
 
 msgid "Sinoi is too tired to work a shift. Rest or eat first."
 msgstr "Sinoi está demasiado cansado para un turno. Descansa o come primero."
+
+msgid "Sinoi is too tired to work the stall. Rest or eat first."
+msgstr "Sinoi está demasiado cansado para el puesto. Descansa o come primero."
 
 msgid "Sinoi keeps his gear"
 msgstr "Sinoi se queda con su equipo"
@@ -8282,6 +8348,12 @@ msgstr "La barca de remos de Sinoi pintada de azul mar."
 
 msgid "Size"
 msgstr "Tamaño"
+
+msgid "Skewer"
+msgstr "Ensartar"
+
+msgid "Skewer: tap when it lines up"
+msgstr "Ensartar: toca cuando quede alineado"
 
 msgid "Skip"
 msgstr "Saltar"
@@ -8456,12 +8528,20 @@ msgid "Sold back at half the usual price."
 msgstr "Vendida a la mitad del precio habitual."
 
 #, c-format
+msgid "Sold cheap: %d pearls"
+msgstr "Vendido barato: %d Pearls"
+
+#, c-format
 msgid "Sold for %s."
 msgstr "Vendido por %s."
 
 #, c-format
 msgid "Sold for %s; Forway took %s."
 msgstr "Vendido por %s; Forway se quedó %s."
+
+#, c-format
+msgid "Sold! %d pearls"
+msgstr "¡Vendido! %d Pearls"
 
 #. data/junk.json: junk_somebodys_false_teeth.name (junk or treasure from the World Lore)
 msgid "Somebody's False Teeth"
@@ -8593,6 +8673,9 @@ msgstr "Mapa de vidriera"
 #, c-format
 msgid "Stake: %s. Win it back twice."
 msgstr "Apuesta: %s. Si ganas, te la devuelven doble."
+
+msgid "Stall"
+msgstr "Puesto"
 
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
@@ -8998,6 +9081,21 @@ msgstr "Lleva: %s"
 #, c-format
 msgid "Takes: one fish with parts (%d held)"
 msgstr "Necesita: un pez con partes (%d en la mochila)"
+
+#, c-format
+msgid "Takings: %d pearls"
+msgstr "Ganancias: %d Pearls"
+
+#. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
+msgid "Talk with a Roundie"
+msgstr "Hablar con un Roundie"
+
+msgid "Talk with it first ▶"
+msgstr "Hablarle primero ▶"
+
+#. data/road_events.json: white_roundies: a choice (a button)
+msgid "Talk with them first"
+msgstr "Hablarles primero"
 
 msgid "Tap a place to see the way there."
 msgstr "Toca un lugar para ver cómo llegar."
@@ -9495,6 +9593,10 @@ msgstr "El zumbido de la Ptaina hace girar la brújula y la cabeza del timonel. 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Las misiones que sigues en el Diario. Toca para abrirlas."
 
+#, c-format
+msgid "The queue gave up and the stall closed early. His takings: %d pearls."
+msgstr "La cola se cansó y el puesto cerró pronto. Lo que ganó: %d Pearls."
+
 msgid "The rival takes it"
 msgstr "El rival se lo lleva"
 
@@ -9551,6 +9653,9 @@ msgstr "El agua del charlatán, aún sellada. Nunca valió lo que costaba."
 
 msgid "The soundtrack"
 msgstr "La banda sonora"
+
+msgid "The stall's owner needs a hand: grind, roll, fry and skewer, ten balls a stick, 5 pearls a stick."
+msgstr "El dueño del puesto necesita ayuda: moler, rodar, freír y ensartar, diez bolas por palito, 5 Pearls el palito."
 
 #. data/inns.json: names.Forway.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Stamped Form Inn"
@@ -9834,6 +9939,10 @@ msgstr "Peces de hoy en %s"
 msgid "Today's Hash bounties"
 msgstr "Recompensas Hash de hoy"
 
+#, c-format
+msgid "Today's takings: %d pearls."
+msgstr "Ganancias de hoy: %d Pearls."
+
 msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
 msgstr "El tiempo de hoy donde está Sinoi. Cambia qué peces pican y lo fuerte que luchan. Toca para saber más."
 
@@ -9909,6 +10018,9 @@ msgstr "Demasiados barcos encallaron. El farero no paga nada por ese turno."
 
 msgid "Too much water: it sputters"
 msgstr "Demasiada agua: chisporrotea"
+
+msgid "Too pale"
+msgstr "Demasiado pálidas"
 
 msgid "Too short"
 msgstr "Demasiado corto"
@@ -10353,6 +10465,9 @@ msgstr "Deformado por el veneno de Hifuna: más grande, más fiero y con cada pa
 msgid "War’…fi’ne’"
 msgstr "Ca’len’ti’to’…bien’"
 
+msgid "Watch the Roundie"
+msgstr "Mira al Roundie"
+
 #, c-format
 msgid "Water: %s"
 msgstr "Agua: %s"
@@ -10524,6 +10639,11 @@ msgstr "White Roundies"
 #. data/road_events.json: white_roundies.text (an event on the road; kid friendly, plain words)
 msgid "White Roundies swim alongside the boat. They'll trade a treasure for some food."
 msgstr "Unos White Roundies nadan junto al barco. Cambian un tesoro por un poco de comida."
+
+#. data/fight_modes.json: roundie_trade.hint
+#. data/land_games.json: talk_with_a_roundie.hint (how to play it)
+msgid "White Roundies talk with their flippers. Watch the Roundie's waves, then swipe the same ones back in the same order. Each gesture it understands is a wave longer than the last."
+msgstr "Los White Roundies hablan con las aletas. Mira los gestos del Roundie y repítelos deslizando, en el mismo orden. Cada gesto que entiende tiene un movimiento más que el anterior."
 
 #. data/junk.json: junk_ambiru_scales.lore (a line about it)
 msgid "White, for paint."
@@ -10846,6 +10966,10 @@ msgstr "¡Tu tiro!"
 
 msgid "Your swing!"
 msgstr "¡Tu golpe!"
+
+#, c-format
+msgid "Your turn: %d of %d"
+msgstr "Tu turno: %d de %d"
 
 msgid "Your turn: drum it back!"
 msgstr "¡Tu turno: devuélvelo con el tambor!"

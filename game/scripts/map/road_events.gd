@@ -405,6 +405,27 @@ static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenera
 			mine[str(t.id)] = int(mine.get(str(t.id), 0)) + 1
 			play.trinkets = mine
 			out.append({"what": "trinket", "amount": 1, "name": TranslationServer.translate(str(t.name))})
+	# Roundie Trade (issue #756): understood, the White Roundies take his best
+	# fish and pay it back with a trinket picked as for a better one.
+	if int(effects.get("roundie_trade", 0)) > 0:
+		var bag := Bags.backpack(play)
+		var best: Dictionary = {}
+		for p in bag.fish():
+			if Junk.is_junk(str(p.get("data", {}).get("fish", p.item))):
+				continue
+			if best.is_empty() or float(p.get("data", {}).get("value", 0)) > float(best.get("data", {}).get("value", 0)):
+				best = p
+		if best.is_empty():
+			out.append({"what": "nothing", "name": "fish"})
+		else:
+			var name := FishCatalog.piece_name(best)
+			var id := Roundies.pick_trinket(Roundies.gesture_value(int(best.get("data", {}).get("value", 0))), rng)
+			bag.remove(best)
+			play.backpack = bag.to_dict()
+			out.append({"what": "fish", "amount": -1, "name": name})
+			if id != "":
+				Roundies.keep(save, id)
+				out.append({"what": "trinket", "amount": 1, "name": TranslationServer.translate(str(Roundies.trinket(id).get("name", id)))})
 	# Forage and finds (issue #747): last, so the rolls above stay as they were.
 	for l in effects.get("loot", []):
 		if rng.randf() >= float(l.get("chance", 1.0)):

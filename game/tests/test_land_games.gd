@@ -67,6 +67,8 @@ func _init() -> void:
 	_fog_navigation()
 	_ride_for_it()
 	_wood_people_herding()
+	_roundie_trade()
+	_fish_ball_stall()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -854,6 +856,82 @@ func _wood_people_herding() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "wood_people_herding", "land": true}, 0, 5, 920 + i).caught)
 	_check(won >= 7, "a herder who taps behind them gets them rooted on an easy road (%d of 10)" % won)
+
+
+## Roundie Trade (#756): repeat the Roundie's gestures; understood, it pays
+## back better, at sea and on the shore.
+func _roundie_trade() -> void:
+	_check(FightCatalog.land_only("roundie_trade") and LandGames.entry("talk_with_a_roundie").engine == "roundie_trade", "Roundie Trade runs on its own engine")
+	var mode: FightMode = FightCatalog.create("roundie_trade", 120.0, {"seed": 6}, 0.3)
+	var first: int = mode.gesture.size()
+	_check(mode.showing and first >= 2, "it starts by showing a gesture")
+	mode.touch(0, Vector2(60, 60), true)
+	_check(is_zero_approx(mode.touch(0, Vector2(60, 20), false)), "no answering while it shows")
+	mode.step(5.0, {})
+	_check(not mode.showing, "then it's Sinoi's turn")
+	var wrong := (int(mode.gesture[0]) + 1) % 4
+	_check(mode.wave(wrong) < 0.0 and mode.showing, "a wrong wave drains the meter and it shows the gesture again")
+	mode.step(5.0, {})
+	var got := 0.0
+	for d in mode.gesture.duplicate():
+		got += mode.wave(int(d))
+	_check(got > 0.0 and mode.gesture.size() == first + 1, "all of it right fills the meter, and the next gesture is a wave longer")
+	_check(mode.dir_of(Vector2(0, -20)) == 0 and mode.dir_of(Vector2(20, 2)) == 1 and mode.dir_of(Vector2(0, 20)) == 2 and mode.dir_of(Vector2(-20, 0)) == 3, "swipes read up, right, down and left")
+	# At sea: understood, they take the best fish and pay back better.
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var sea: Dictionary = events.filter(func(e): return str(e.id) == "white_roundies")[0]
+	_check((sea.choices as Array).any(func(c): return str(c.get("play", "")) == "talk_with_a_roundie"), "the sea's White Roundies can be talked with first")
+	_check(Roundies.gesture_value(20) > 20, "understood, a fish counts for more")
+	# On the shore: once a visit; understood, the next fish is likelier paid back.
+	var save := {"location": "Freeish", "play": {"day": 1}}
+	_check(not Roundies.talked(save, "Freeish"), "not talked yet")
+	Roundies.record_talk(save, "Freeish", true)
+	_check(Roundies.talked(save, "Freeish") and Roundies.understood(save, "Freeish"), "talked, and understood")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "talk_with_a_roundie", "land": true}, 3, 5, 910 + i).caught)
+	_check(won >= 8, "someone watching closely talks with it most times (%d of 10)" % won)
+
+
+## Fish Ball Stall (#763): grind, roll, fry, skewer; every stick sold pays;
+## a day's work in Sanbi.
+func _fish_ball_stall() -> void:
+	_check(FightCatalog.land_only("fish_balls") and LandGames.entry("fish_ball_stall").engine == "fish_balls", "Fish Ball Stall runs on its own engine")
+	_check(FishBallStall.here("Sanbi") and not FishBallStall.here("Forway"), "Sanbi's stalls hire")
+	var mode: FightMode = FightCatalog.create("fish_balls", 120.0, {"seed": 3}, 0.3)
+	var c: Vector2 = mode.mortar()
+	_check(mode.phase == 0, "it starts at the mortar")
+	for k in 20:
+		mode.step(0.05, {0: c + Vector2.from_angle(k * 0.6) * 15.0})
+	_check(mode.phase == 1, "circling the mortar grinds the fish")
+	for k in 5:
+		mode.touch(0, c, true)
+	_check(mode.phase == 2, "five taps roll ten balls")
+	mode.touch(0, c, true)
+	mode.step(float(mode.tuning.get("fry", 1.4)) if typeof(mode.tuning.get("fry")) != TYPE_ARRAY else lerpf(1.4, 1.1, 0.3), {0: c})
+	mode.touch(0, c, false)
+	_check(mode.phase == 3 and mode._fry_q > 0.8, "let go at golden: well fried")
+	mode._skew_x = 0.0
+	var got: float = mode.touch(0, c, true)
+	_check(got > 0.0 and mode.sticks.size() == 1 and mode.phase == 0, "skewered lined up: a stick sold, and the next begins")
+	_check(mode.takings() == int(mode.tuning.get("price", 5)), "a good stick sells for the lore's 5 pearls")
+	var burnt: FightMode = FightCatalog.create("fish_balls", 120.0, {"seed": 3}, 0.3)
+	burnt.phase = 2
+	burnt.touch(0, c, true)
+	burnt.step(5.0, {0: c})
+	_check(burnt.phase == 3 and burnt._fry_q < 0.5, "left in too long: burnt")
+	burnt._skew_x = 30.0
+	burnt.touch(0, c, true)
+	_check(burnt.takings() == int(burnt.tuning.get("poor_price", 3)), "a poor stick sells cheaper")
+	# The job: once a day, a timehunk, the takings paid won or lost.
+	var save := {"pearls": 0, "play": {"day": 4, "energy": 6, "clock": 600.0, "bar_used": 0.0}}
+	FishBallStall.begin(save)
+	_check(FishBallStall.done_today(save) and int(save.play.energy) == 5, "a day at the stall takes a timehunk and counts for the day")
+	_check(FishBallStall.finish(save, false, 15) == 15 and int(save.pearls) == 15 and FishBallStall.paid_today(save) == 15, "every stick sold pays, even on a day the queue gave up")
+	var won := 0
+	for i in 8:
+		won += int(BotStress.fight({"id": "fish_ball_stall", "land": true}, 3, 5, 900 + i).caught)
+	_check(won >= 6, "a cook who knows the stall keeps the queue happy (%d of 8)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

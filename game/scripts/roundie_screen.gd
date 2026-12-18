@@ -4,6 +4,9 @@ extends Control
 ## Freeish, or sometimes Sanbi. Sinoi can give it fish from his backpack (up
 ## to three a day); the better the fish, the likelier it pays him back with a
 ## trinket. Tap it to rub its belly: the hair on its neck rumbles like a purr.
+## Once a visit Sinoi can talk with it in gestures first (Roundie Trade,
+## issue #756): understood, the next fish he gives is likelier to be paid
+## back, and with a rarer trinket.
 
 const ART := "res://assets/placeholder/characters/white_roundie"
 const ART_H := 96.0
@@ -19,6 +22,7 @@ var _t := 0.0
 var _tag := "idle"
 var _tag_t := 0.0
 var _rng := RandomNumberGenerator.new()
+var _talk: LandGameRun
 
 
 func _ready() -> void:
@@ -136,6 +140,11 @@ func _build() -> void:
 		_box.add_child(_label(tr("It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."), 8, Color("eef6fa")))
 	else:
 		_box.add_child(_label(tr_n("It will eat %d more fish today. The better the fish, the likelier it pays you back.", "It will eat %d more fish today. The better the fish, the likelier it pays you back.", left) % left, 7, Color("eef6fa")))
+		# Roundie Trade (#756): talk in gestures first, once a visit.
+		if Roundies.understood(_save, _place):
+			_box.add_child(_label(tr("It understood you. It'll pay the next fish back more gladly."), 7, Color("63c74d")))
+		elif not Roundies.talked(_save, _place):
+			_box.add_child(UiParts.button(tr("Talk with it first ▶"), _start_talk))
 		var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
 		for piece in _bag.fish():
 			var data: Dictionary = piece.get("data", {})
@@ -169,6 +178,34 @@ func _build() -> void:
 		if _bag.fish().is_empty():
 			_box.add_child(_label(tr("Your backpack is empty. Go fishing and come back with something for it."), 7, Color("8b9bb4")))
 	_box.add_child(_label(tr("Tap it to rub its belly."), 7, Color("8b9bb4")))
+
+
+## Roundie Trade over the shore (#756): its gestures, then back to the list.
+func _start_talk() -> void:
+	if _talk != null:
+		return
+	_talk = LandGameRun.new()
+	_talk.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_talk)
+	_talk.finished.connect(func(won: bool):
+		Roundies.record_talk(_save, _place, won)
+		if won:
+			Achievements.count(_save, "land_won")
+			Achievements.add_to_set(_save, "land_games", "talk_with_a_roundie")
+		_note.text = tr("It understood you! It'll pay the next fish back more gladly.") if won else tr("It tilts its head, puzzled. Maybe the fish will do the talking.")
+		get_node("/root/SaveManager").save_local()
+		_talk.queue_free()
+		_talk = null
+		_build())
+	_talk.start("talk_with_a_roundie", tr("White Roundie"))
+
+
+## Back while talking: the talk plays out.
+func go_back() -> bool:
+	if _talk != null:
+		return true
+	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
+	return true
 
 
 func _give(piece: Dictionary) -> void:

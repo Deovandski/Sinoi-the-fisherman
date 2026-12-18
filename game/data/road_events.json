@@ -22,6 +22,7 @@
 		"'weight' (optional, 1 by default) makes an event rarer or likelier among its region's.",
 		"'egua' ('child'): a tamed Egua left tied behind the cart, his if he has none (with one already, the effect's other parts only).",
 		"The bandit camp left behind came from a friend of Deovandski's and Deovandski (issue #279), and asked for in the West March campaign too.",
+		"'roundie_trade' (issue #756), an effect: the White Roundies understood Sinoi's gestures; they take his best fish and pay back a trinket picked as for a fish worth more (data/roundies.json 'gestures'); the sea's White Roundies add an ordinary one, as for any fish. Not understood, they still trade a trinket for a fish, as when he just gives one.",
 		"'steen' (issue #760), an effect: that many Steen bundles for his habit (he chews one at once if he was going without). Won Forage the Wilds by the road (wild_steen) gives them: Steen grows only in the wild, below about a kilometre up (Flora.md). Steen is never sold: not a thing Sinoi would ever do (Deovandski, issue #901).",
 		"'legend' (issue #828, the road half of #728): word on the road that a legendary fish was seen at a fishing place near the road. It pops up and becomes a quest; for 'legend_rumour.days' days that fish's legends bite 'boost' times as often there."
 	],
@@ -259,6 +260,7 @@
 			"title": "White Roundies", "text": "White Roundies swim alongside the boat. They'll trade a treasure for some food.",
 			"choices": [
 				{"text": "Give them a fish", "do": {"fish_any": -1, "trinket": 1}},
+				{"text": "Talk with them first", "play": "talk_with_a_roundie", "win": {"roundie_trade": 1, "trinket": 1}, "lose": {"fish_any": -1, "trinket": 1}},
 				{"text": "Wave goodbye", "do": {}}
 			]
 		},
