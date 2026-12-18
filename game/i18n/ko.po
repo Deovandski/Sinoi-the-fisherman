@@ -461,6 +461,9 @@ msgstr "새 게임이 시작되었어요."
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr "게임 오버 후처럼 새 게임이 시작돼요. 지갑, 빚, 장비, 날짜는 처음부터 다시 시작해요. 업적, 일지, XP, 상인들의 하트는 그대로 남아요."
 
+msgid "A new record!"
+msgstr "신기록!"
+
 msgid "A night at the road inn."
 msgstr "길가 여관에서 보낸 밤."
 
@@ -3154,9 +3157,16 @@ msgstr "됐’어’"
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr "정말로 오래된 빵으로 발효시켰다. 싸고, 맛은 들쭉날쭉하다."
 
+msgid "Festival"
+msgstr "축제"
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
 msgstr "축제 친구"
+
+#, c-format
+msgid "Festival score: %d"
+msgstr "축제 점수: %d"
 
 #, c-format
 msgid "Fewer %s."
@@ -4004,6 +4014,10 @@ msgstr "우수"
 msgid "Great Hunter Hotel"
 msgstr "위대한 사냥꾼 호텔"
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr "위대한 사냥꾼 대회"
+
 msgid "Great shaking!"
 msgstr "잘 흔들었어요!"
 
@@ -4632,6 +4646,10 @@ msgstr "그의 에구아가 요금을 반으로 줄여요."
 msgid "His Egua, bare-backed."
 msgstr "시노이의 에구아, 맨등 그대로."
 
+#, c-format
+msgid "His record: %d points."
+msgstr "최고 기록: %d점."
+
 msgid "His Winga mail is on its way."
 msgstr "Winga 편지가 가는 중이에요."
 
@@ -5064,6 +5082,10 @@ msgstr "장신구"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "함께하기"
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
+msgstr "경기에 참가하기"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -6974,6 +6996,10 @@ msgstr "최상의 시간"
 msgid "Prime Work"
 msgstr "최상의 솜씨"
 
+#, c-format
+msgid "Prize: %d pearls."
+msgstr "상품: %d 펄."
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "프타이나"
@@ -7598,6 +7624,10 @@ msgid "%s: fewer bite"
 msgstr "%s: 덜 물어요"
 
 #, c-format
+msgid "%s: game %d of %d"
+msgstr "%s: %d번째 경기 (총 %d)"
+
+#, c-format
 msgid "%s: more bite"
 msgstr "%s: 더 많이 물어요"
 
@@ -7833,6 +7863,14 @@ msgstr "학자"
 msgid "Scorched!"
 msgstr "탔어요!"
 
+#, c-format
+msgid "Score so far: %d"
+msgstr "지금까지 점수: %d"
+
+#, c-format
+msgid "Score: %d (%s)"
+msgstr "점수: %d (%s)"
+
 msgid "*scribble scribble*"
 msgstr "*사각사각*"
 
@@ -7999,6 +8037,10 @@ msgstr "흔들기"
 msgid "Shake and follow games play by holding a finger down."
 msgstr "흔들기와 따라가기 게임을 손가락을 대고만 있어도 할 수 있어요."
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr "배 흔들기 축제"
+
 msgid "Shake the phone"
 msgstr "폰을 흔들어요"
 
@@ -8104,6 +8146,9 @@ msgstr "게임이 덧붙이는 내용 보기"
 
 msgid "Sinoi"
 msgstr "시노이"
+
+msgid "Sinoi already took part this year. Come back next year."
+msgstr "시노이는 올해 이미 참가했다. 내년에 다시 오자."
 
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "시노이는 오늘 이미 여기서 근무했다. 내일 다시 오자."
@@ -9748,6 +9793,9 @@ msgstr "상대 차례..."
 msgid "Theirs!"
 msgstr "상대 것!"
 
+msgid "There's no festival here today."
+msgstr "오늘 여기엔 축제가 없다."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "여기엔 시장이 없어요. 크루로가 물고기를 다른 물고기나 보물과 바꿔 줘요. 하루에 몇 건이에요."
 
@@ -10276,6 +10324,10 @@ msgstr "낚시하다가 바늘에 미끼가 없으면 알아서 써요: 다음 3
 msgid "Very sad"
 msgstr "아주 슬픔"
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr "마을 축제"
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr "5곳을 방문하세요."
@@ -10565,6 +10617,10 @@ msgstr "파란 종이에 흰 선, 산비의 파랑."
 
 msgid "White Roundie"
 msgstr "화이트 라운디"
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
+msgstr "화이트 라운디 축제"
 
 msgid "White Roundie festival"
 msgstr "화이트 라운디 축제"

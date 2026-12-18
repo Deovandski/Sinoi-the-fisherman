@@ -1120,6 +1120,13 @@ func _build_places() -> void:
 			lab.tooltip_text = tr("Forway's scientist: closed on Forrday")
 			lab.modulate = Color(1, 1, 1, 0.45)
 		row.add_child(lab)
+	# A festival on here today (#765): its three games, once a year.
+	var festival := Festival.on_today(SaveManager.data, _selected)
+	if festival != "" and _selected == str(SaveManager.data.get("location", "")):
+		var fest := _place_button("festival", tr(str(Festival.entry(festival).get("name", ""))), tr("Festival"), func(): get_tree().change_scene_to_file("res://scenes/festival.tscn"))
+		if not Festival.can_play(SaveManager.data, festival):
+			fest.modulate = Color(1, 1, 1, 0.45)   # played this year: it still opens, to say so
+		row.add_child(fest)
 	if row.get_child_count() > 3:
 		# Four or more (a kingdom with its tailor, #576): two rows, so the tiles
 		# keep room for their words.

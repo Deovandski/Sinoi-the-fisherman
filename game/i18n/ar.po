@@ -466,6 +466,9 @@ msgstr "بدأت لعبة جديدة."
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr "تبدأ لعبة جديدة كما بعد انتهاء اللعبة: المحفظة والديون والعتاد والتاريخ تبدأ من جديد. ويحتفظ بالإنجازات واليوميات ونقاط خبرته وقلوب التجار."
 
+msgid "A new record!"
+msgstr "رقم قياسي جديد!"
+
 msgid "A night at the road inn."
 msgstr "ليلة في نُزُل الطريق."
 
@@ -3329,9 +3332,16 @@ msgstr "اِنسَ’ها’"
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr "مخمّرة من خبز قديم حرفيًا. رخيصة، وطعمها يتفاوت كثيرًا."
 
+msgid "Festival"
+msgstr "مهرجان"
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
 msgstr "صديق المهرجان"
+
+#, c-format
+msgid "Festival score: %d"
+msgstr "نقاط المهرجان: %d"
 
 #, c-format
 msgid "Fewer %s."
@@ -4179,6 +4189,10 @@ msgstr "ممتازة"
 msgid "Great Hunter Hotel"
 msgstr "فندق الصياد العظيم"
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr "مسابقة الصياد العظيم/الصيادة العظيمة"
+
 msgid "Great shaking!"
 msgstr "هزّ رائع!"
 
@@ -4842,6 +4856,10 @@ msgstr "الإيغوا خاصته تخفّض الأجرة إلى النصف."
 msgid "His Egua, bare-backed."
 msgstr "إيغوا سينوي، بلا سرج."
 
+#, c-format
+msgid "His record: %d points."
+msgstr "رقمه القياسي: %d نقطة."
+
 msgid "His Winga mail is on its way."
 msgstr "بريد وينغا الخاص به في الطريق."
 
@@ -5279,6 +5297,10 @@ msgstr "حُليّ"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "انضمّ"
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
+msgstr "شارك في الألعاب"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -7214,6 +7236,10 @@ msgstr "وقت الفخامة"
 msgid "Prime Work"
 msgstr "عمل فاخر"
 
+#, c-format
+msgid "Prize: %d pearls."
+msgstr "الجائزة: %d بيرل."
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "بتاينا"
@@ -7838,6 +7864,10 @@ msgid "%s: fewer bite"
 msgstr "%s: تعض أقل"
 
 #, c-format
+msgid "%s: game %d of %d"
+msgstr "%s: اللعبة %d من %d"
+
+#, c-format
 msgid "%s: more bite"
 msgstr "%s: تعض أكثر"
 
@@ -8073,6 +8103,14 @@ msgstr "عالمة"
 msgid "Scorched!"
 msgstr "احترق!"
 
+#, c-format
+msgid "Score so far: %d"
+msgstr "النقاط حتى الآن: %d"
+
+#, c-format
+msgid "Score: %d (%s)"
+msgstr "النقاط: %d (%s)"
+
 msgid "*scribble scribble*"
 msgstr "*خربشة خربشة*"
 
@@ -8264,6 +8302,10 @@ msgstr "الهزّ"
 msgid "Shake and follow games play by holding a finger down."
 msgstr "ألعاب الهزّ والتتبّع تُلعب بإبقاء إصبع على الشاشة."
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr "مهرجان هزّ البطن"
+
 msgid "Shake the phone"
 msgstr "هُزّ الهاتف"
 
@@ -8369,6 +8411,9 @@ msgstr "اعرض ما تضيفه اللعبة"
 
 msgid "Sinoi"
 msgstr "سينوي"
+
+msgid "Sinoi already took part this year. Come back next year."
+msgstr "شارك سينوي هذا العام. عُد العام القادم."
 
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "عمل سينوي نوبة هنا اليوم. عُد غدًا."
@@ -10033,6 +10078,9 @@ msgstr "دورهم..."
 msgid "Theirs!"
 msgstr "لهم!"
 
+msgid "There's no festival here today."
+msgstr "لا مهرجان هنا اليوم."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "لا سوق هنا. كرورو يبادل السمك بسمك آخر أو بكنوز، بضعة عروض في اليوم."
 
@@ -10561,6 +10609,10 @@ msgstr "يستعمله وحده في رحلة صيد كلما لم يكن على
 msgid "Very sad"
 msgstr "حزينة جدًا"
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr "مهرجان القرية"
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr "زُر 5 أماكن."
@@ -10860,6 +10912,10 @@ msgstr "خطوط بيضاء على ورق أزرق، أزرق سانبي."
 
 msgid "White Roundie"
 msgstr "وايت راوندي"
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
+msgstr "مهرجان الوايت راوندي"
 
 msgid "White Roundie festival"
 msgstr "مهرجان وايت راوندي"

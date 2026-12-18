@@ -811,6 +811,9 @@ func _show_event(e: Dictionary, i: int) -> void:
 	var card := RoadEventCard.new()
 	add_child(card)
 	var choices: Array = (e.get("choices", []) as Array).duplicate()
+	for k in choices.size():   # a festival's games: once a year (#765)
+		if (choices[k] as Dictionary).has("festival") and not Festival.can_play(_save, str(choices[k].festival)):
+			choices[k] = (choices[k] as Dictionary).merged({"poor": true})
 	var j: Dictionary = _save.play.journey
 	if int(j.get("slips", 0)) < int(Skills.senses_danger(_save).slips):
 		choices.append({"slip": true})
@@ -831,6 +834,18 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 	if choice.get("escort", false):
 		card.show_result(tr("The escort handled it. Nothing lost."), [])
 		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
+		return
+	if choice.has("festival"):   # a festival's three games (#765)
+		card.visible = false
+		var fest := FestivalRun.new()
+		add_child(fest)
+		fest.finished.connect(func(total: int, scores: Array):
+			fest.queue_free()
+			var got := Festival.finish(_save, str(choice.festival), total, false)   # the card pays it
+			var headline := tr("Festival score: %d") % total + ("  " + tr("A new record!") if bool(got.record) else "")
+			card.visible = true
+			_resolve(card, {"pearls": int(got.prize)} if int(got.prize) > 0 else {}, headline, i))
+		fest.start(str(choice.festival), _save)
 		return
 	if choice.has("play"):
 		choice = choice.duplicate()

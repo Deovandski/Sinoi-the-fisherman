@@ -461,6 +461,9 @@ msgstr "Permainan baru telah dimulai."
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr "Permainan baru dimulai, seperti setelah permainan berakhir: dompet, utang, perlengkapan, dan tanggal dimulai lagi. Dia menyimpan pencapaian, Jurnal, XP, dan hati para pedagangnya."
 
+msgid "A new record!"
+msgstr "Rekor baru!"
+
 msgid "A night at the road inn."
 msgstr "Semalam di penginapan pinggir jalan."
 
@@ -3154,9 +3157,16 @@ msgstr "Lu’pa’kan’"
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr "Difermentasi dari roti yang benar-benar basi. Murah, dan rasanya sangat beragam."
 
+msgid "Festival"
+msgstr "Festival"
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
 msgstr "Teman festival"
+
+#, c-format
+msgid "Festival score: %d"
+msgstr "Skor festival: %d"
 
 #, c-format
 msgid "Fewer %s."
@@ -4004,6 +4014,10 @@ msgstr "Hebat"
 msgid "Great Hunter Hotel"
 msgstr "Hotel Pemburu Besar"
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr "Kompetisi Pemburu Agung"
+
 msgid "Great shaking!"
 msgstr "Kocokan mantap!"
 
@@ -4632,6 +4646,10 @@ msgstr "Eguanya memotong ongkos jadi setengah."
 msgid "His Egua, bare-backed."
 msgstr "Egua miliknya, tanpa pelana."
 
+#, c-format
+msgid "His record: %d points."
+msgstr "Rekornya: %d poin."
+
 msgid "His Winga mail is on its way."
 msgstr "Surat Winga-nya sedang dalam perjalanan."
 
@@ -5064,6 +5082,10 @@ msgstr "Perhiasan"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "Ikut bergabung"
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
+msgstr "Ikut permainannya"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -6974,6 +6996,10 @@ msgstr "Masa Prima"
 msgid "Prime Work"
 msgstr "Karya Prima"
 
+#, c-format
+msgid "Prize: %d pearls."
+msgstr "Hadiah: %d Pearl."
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "Ptaina"
@@ -7598,6 +7624,10 @@ msgid "%s: fewer bite"
 msgstr "%s: lebih sedikit menyambar"
 
 #, c-format
+msgid "%s: game %d of %d"
+msgstr "%s: permainan %d dari %d"
+
+#, c-format
 msgid "%s: more bite"
 msgstr "%s: lebih banyak menyambar"
 
@@ -7833,6 +7863,14 @@ msgstr "Ilmuwan"
 msgid "Scorched!"
 msgstr "Gosong!"
 
+#, c-format
+msgid "Score so far: %d"
+msgstr "Skor sejauh ini: %d"
+
+#, c-format
+msgid "Score: %d (%s)"
+msgstr "Skor: %d (%s)"
+
 msgid "*scribble scribble*"
 msgstr "*corat-coret*"
 
@@ -7999,6 +8037,10 @@ msgstr "Kocok"
 msgid "Shake and follow games play by holding a finger down."
 msgstr "Permainan goyang dan ikuti dimainkan dengan menahan satu jari."
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr "Festival Goyang Perut"
+
 msgid "Shake the phone"
 msgstr "Kocok ponsel"
 
@@ -8104,6 +8146,9 @@ msgstr "Tampilkan yang ditambahkan game"
 
 msgid "Sinoi"
 msgstr "Sinoi"
+
+msgid "Sinoi already took part this year. Come back next year."
+msgstr "Sinoi sudah ikut tahun ini. Kembali tahun depan."
 
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "Sinoi sudah bekerja satu sif di sini hari ini. Kembali besok."
@@ -9748,6 +9793,9 @@ msgstr "Giliran mereka..."
 msgid "Theirs!"
 msgstr "Milik mereka!"
 
+msgid "There's no festival here today."
+msgstr "Tidak ada festival di sini hari ini."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Tidak ada pasar di sini. Seekor Cruro menukar ikan dengan ikan lain atau harta, beberapa tawaran sehari."
 
@@ -10276,6 +10324,10 @@ msgstr "Dipakai sendiri olehnya saat memancing, setiap kali tidak ada umpan di k
 msgid "Very sad"
 msgstr "Sangat sedih"
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr "Festival Desa"
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr "Kunjungi 5 tempat."
@@ -10565,6 +10617,10 @@ msgstr "Garis putih di kertas biru, biru Sanbi."
 
 msgid "White Roundie"
 msgstr "White Roundie"
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
+msgstr "Festival White Roundies"
 
 msgid "White Roundie festival"
 msgstr "Festival White Roundie"

@@ -76,7 +76,7 @@ Night at Sinoi's camp. Wozens hunt at night and their interface makes them near 
 
 ## The tavern and Wood Hammering ([#744](https://github.com/Deovandski/Sinoi-the-fisherman/issues/744))
 
-The World Lore's tavern games are "usually done in taverns" (Sports, Games and Passtime.md), so they get one: the inn screen of any place with an inn Sinoi can pay for has a **Tavern** card, and the tavern (`TavernScreen`, `Tavern`) lists its games. Each is a land game, played once a night, won or lost (the save's `play.tavern`, version 79); won, it pays its prize. Bone Sack (#743), the inn table games (#742) and Territory Snipping (#746) joined the same list. Deovandski approved Wood Hammering on 2026-12-13.
+The World Lore's tavern games are "usually done in taverns" (Sports, Games and Passtime.md), so they get one: the inn screen of any place with an inn Sinoi can pay for has a **Tavern** card, and the tavern (`TavernScreen`, `Tavern`) lists its games. Each is a land game, played once a night, won or lost (the save's `play.tavern`, version 79); won, it pays its prize. Bone Sack (#743), the inn table games (#742) and Territory Snipping (#746) joined the same list. Festivals are their own thing (Festival Day, #765). Deovandski approved Wood Hammering on 2026-12-13.
 
 - **Wood Hammering** (`wood_hammer`, its own land engine; the lore's Isekai history is Hammerschlagen): Sinoi and two rivals, a nail each in a stump, one swing each in turn, first to sink his nail wins. Hold to raise the hammer (higher, harder), let go when the swaying nail head lines up under the gold mark. A clean hit drives it in; a glancing one bends it, and a bent nail sways wider until a clean hit straightens it (and goes only half as far). The meter is how far his nail is in, so it starts nearly empty and fills to win; a rival sinking first empties it. Harder: a faster sway, a narrower window, harder wood and better rivals. A Timing game: hold and let go anywhere, A on a controller, Space on the keyboard; Generous timing widens the window. Prize: 8 pearls.
 - The CPU at the tavern's difficulty: skill 2 never wins, 5 wins 8 of 20, 8 and 10 every time *(the numbers are Claude's first guess)*.
@@ -179,6 +179,22 @@ Fried Fish Balls are Sanbi's street food (Kingdoms.md › Sanbi: Sanbi fish drie
 - **The job:** a **Stall** tile on Sanbi's place card. One day's work a day, a timehunk of his time as it starts, and **every stick sold pays**, won or lost; won, the queue stayed happy all day. The tile row splits into two when there are four tiles (Sanbi: home, craft, the stall and the prayer). The lighthouse and the stall now share one `DayJob` (once a day, a timehunk, the day's result kept in `play[key]`, save version 82).
 - **No overlap** with Grill the Fish (a fish game on the line, cooking one fish) or crafting (making things from junk): the stall is a day's work for pearls.
 - Harder: a quicker skewer, a tighter golden window, a less patient queue. The CPU, which circles steadily, lifts the basket at golden and skewers in line, keeps the queue happy every time from skill 5 *(the numbers are Claude's first guess)*.
+
+## Festival Day ([#765](https://github.com/Deovandski/Sinoi-the-fisherman/issues/765))
+
+On a festival's days, Sinoi can take part in its games: three short land games, one after another, with a combined score, a record and a prize. Deovandski approved it on 2026-12-13, and on 2026-12-17 picked the festivals: the White Roundie festival at Freeish, Shake Belly at Tolerideme, the Great Hunter/Huntress competition at Blood, and the village festival on the road.
+
+| Festival | Where and when | Games (from its theme) |
+| --- | --- | --- |
+| Great Hunter/Huntress Competition | Blood, the first two weeks of Asa (City.md: tree cutting, hunting, surviving, gathering…) | Wood Hammering, Forage the Wilds, Dodge the Herd |
+| Shake Belly Festival | Tolerideme, the last three days of Adrian (Kingdoms.md: households cook, the rest shake their bellies at the doors for food) | Grill the Fish, the Safe Fishing Prayer's rhythm, Catch the Greenbread |
+| White Roundie Festival | Freeish, the Roundie festival's days (#164, #272) | Talk with a Roundie, Into the School, Territory Snipping |
+| Village Festival | the Freeish Forests road event ("Join the games") | Territory Snipping, Catch the Greenbread, the Safe Fishing Prayer's rhythm |
+
+- **The runner** (`FestivalRun`): the three games in a row, each at this year's festival difficulty, with the score so far under the title. A won game scores 100 plus up to 50 for the time left; a lost one up to 80 for how full its meter got (`festival_rules`).
+- **Where:** a **Festival** tile on the place card at its town on its days; the village's on the road event. Each is played once a year (the tile fades, the road's choice greys out, after).
+- **Prize and record:** a pearl for every 15 points, 10 more for beating the record; the year's score and the best are kept in `play.festivals` (save version 83). The games start at 0.3 difficulty and get 0.08 harder a year since the game's first, up to 0.85.
+- The calendar marks the Roundie festival already; the others aren't on it yet.
 
 ## Ride the Swell's clock ([#403](https://github.com/Deovandski/Sinoi-the-fisherman/issues/403))
 

@@ -69,6 +69,7 @@ func _init() -> void:
 	_wood_people_herding()
 	_roundie_trade()
 	_fish_ball_stall()
+	_festival_day()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -932,6 +933,39 @@ func _fish_ball_stall() -> void:
 	for i in 8:
 		won += int(BotStress.fight({"id": "fish_ball_stall", "land": true}, 3, 5, 900 + i).caught)
 	_check(won >= 6, "a cook who knows the stall keeps the queue happy (%d of 8)" % won)
+
+
+## Festival Day (#765): three land games, a combined score, a record and a
+## prize, once a year, on each festival's days.
+func _festival_day() -> void:
+	var ids := ["great_hunter", "roundies", "shake_belly", "village"]
+	for id in ids:
+		_check(Festival.games(id).size() == 3 and Festival.games(id).all(func(g): return not LandGames.entry(str(g)).is_empty()), "%s chains three land games" % id)
+	var year := int(VrakiDate.of(1).year) + 1
+	var hunt := VrakiDate.day_of(year, "Asa", 3)
+	_check(Festival.on("great_hunter", hunt) and not Festival.on("great_hunter", VrakiDate.day_of(year, "Asa", 20)), "the Great Hunter competition: the first two weeks of Asa")
+	var adrian := int(VrakiDate.months()[VrakiDate.month_index("Adrian")].days)
+	_check(Festival.on("shake_belly", VrakiDate.day_of(year, "Adrian", adrian)) and not Festival.on("shake_belly", VrakiDate.day_of(year, "Adrian", adrian - 3)), "Shake Belly: the last three days of Adrian")
+	var roundie_day := Roundies.festival_start(year)
+	_check(Festival.on("roundies", roundie_day) == Roundies.festival_on(roundie_day), "the Roundie festival follows the White Roundies' own")
+	var save := {"pearls": 0, "location": "Blood", "play": {"day": hunt}}
+	_check(Festival.on_today(save, "Blood") == "great_hunter" and Festival.on_today(save, "Sanbi") == "", "on at its place, on its days")
+	_check(Festival.can_play(save, "great_hunter"), "not played yet this year")
+	_check(Festival.score(true, 1.0, 0.5) > Festival.score(true, 1.0, 0.0) and Festival.score(true, 1.0, 0.0) > Festival.score(false, 0.9, 0.0), "a win scores more with time to spare, and more than a loss")
+	var first := Festival.finish(save, "great_hunter", 300)
+	_check(int(first.prize) > 0 and int(save.pearls) == int(first.prize) and Festival.record(save, "great_hunter") == 300, "the score is kept as the record, and the prize paid")
+	_check(not Festival.can_play(save, "great_hunter"), "once a year")
+	save.play.day = VrakiDate.day_of(year + 1, "Asa", 3)
+	_check(Festival.can_play(save, "great_hunter"), "and again the next year")
+	var before := int(save.pearls)
+	var again := Festival.finish(save, "great_hunter", 360, false)
+	_check(bool(again.record) and int(save.pearls) == before and Festival.record(save, "great_hunter") == 360, "a better score is a new record; the road pays it itself")
+	var low := {"play": {"day": VrakiDate.day_of(year, "Asa", 3)}}
+	var high := {"play": {"day": VrakiDate.day_of(year + 4, "Asa", 3)}}
+	_check(Festival.difficulty(high) > Festival.difficulty(low), "the games get harder every year")
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var village: Dictionary = events.filter(func(e): return str(e.id) == "village_festival")[0]
+	_check((village.choices as Array).any(func(c): return str(c.get("festival", "")) == "village"), "the road's village festival has its games")
 
 
 func _check(ok: bool, what: String) -> void:

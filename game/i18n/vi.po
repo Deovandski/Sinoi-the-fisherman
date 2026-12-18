@@ -461,6 +461,9 @@ msgstr "Một ván mới đã bắt đầu."
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr "Một ván mới bắt đầu, như sau khi thua: túi tiền, nợ, đồ nghề và ngày tháng đều làm lại từ đầu. Anh giữ các thành tựu, Nhật ký, XP và những trái tim của thương nhân."
 
+msgid "A new record!"
+msgstr "Kỷ lục mới!"
+
 msgid "A night at the road inn."
 msgstr "Một đêm ở quán trọ ven đường."
 
@@ -3154,9 +3157,16 @@ msgstr "Quên’đi’"
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr "Lên men từ bánh mì cũ thật sự. Rẻ, và vị thì thay đổi thất thường."
 
+msgid "Festival"
+msgstr "Lễ hội"
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
 msgstr "Bạn lễ hội"
+
+#, c-format
+msgid "Festival score: %d"
+msgstr "Điểm lễ hội: %d"
 
 #, c-format
 msgid "Fewer %s."
@@ -4004,6 +4014,10 @@ msgstr "Tốt"
 msgid "Great Hunter Hotel"
 msgstr "Khách sạn Thợ Săn Lớn"
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr "Cuộc thi Thợ săn Vĩ đại"
+
 msgid "Great shaking!"
 msgstr "Lắc hay lắm!"
 
@@ -4632,6 +4646,10 @@ msgstr "Egua của ông giảm nửa giá đi đường."
 msgid "His Egua, bare-backed."
 msgstr "Egua của anh ấy, không yên."
 
+#, c-format
+msgid "His record: %d points."
+msgstr "Kỷ lục của anh: %d điểm."
+
 msgid "His Winga mail is on its way."
 msgstr "Thư Winga của anh đang trên đường."
 
@@ -5064,6 +5082,10 @@ msgstr "Trang sức"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "Tham gia"
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
+msgstr "Tham gia trò chơi"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -6974,6 +6996,10 @@ msgstr "Thời khắc thượng hạng"
 msgid "Prime Work"
 msgstr "Tay nghề thượng hạng"
 
+#, c-format
+msgid "Prize: %d pearls."
+msgstr "Giải thưởng: %d bi Pearl."
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "Ptaina"
@@ -7598,6 +7624,10 @@ msgid "%s: fewer bite"
 msgstr "%s: cắn câu ít hơn"
 
 #, c-format
+msgid "%s: game %d of %d"
+msgstr "%s: trò %d trên %d"
+
+#, c-format
 msgid "%s: more bite"
 msgstr "%s: cắn câu nhiều hơn"
 
@@ -7833,6 +7863,14 @@ msgstr "Nhà khoa học"
 msgid "Scorched!"
 msgstr "Cháy rồi!"
 
+#, c-format
+msgid "Score so far: %d"
+msgstr "Điểm đến giờ: %d"
+
+#, c-format
+msgid "Score: %d (%s)"
+msgstr "Điểm: %d (%s)"
+
 msgid "*scribble scribble*"
 msgstr "*nguệch ngoạc*"
 
@@ -7999,6 +8037,10 @@ msgstr "Lắc"
 msgid "Shake and follow games play by holding a finger down."
 msgstr "Các trò lắc và trò đi theo chơi được chỉ bằng cách giữ một ngón tay."
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr "Lễ hội Lắc Bụng"
+
 msgid "Shake the phone"
 msgstr "Lắc điện thoại"
 
@@ -8104,6 +8146,9 @@ msgstr "Xem trò chơi thêm gì vào"
 
 msgid "Sinoi"
 msgstr "Sinoi"
+
+msgid "Sinoi already took part this year. Come back next year."
+msgstr "Năm nay Sinoi đã tham gia rồi. Năm sau quay lại nhé."
 
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "Hôm nay Sinoi đã trực một ca ở đây rồi. Mai quay lại nhé."
@@ -9748,6 +9793,9 @@ msgstr "Lượt họ..."
 msgid "Theirs!"
 msgstr "Của họ!"
 
+msgid "There's no festival here today."
+msgstr "Hôm nay ở đây không có lễ hội."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Ở đây không có chợ. Một Cruro đổi cá lấy cá khác hoặc báu vật, vài lời mời mỗi ngày."
 
@@ -10276,6 +10324,10 @@ msgstr "Cậu tự dùng trong chuyến câu, mỗi khi lưỡi câu không có 
 msgid "Very sad"
 msgstr "Rất buồn"
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr "Lễ hội làng"
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr "Ghé thăm 5 nơi."
@@ -10565,6 +10617,10 @@ msgstr "Nét trắng trên giấy xanh, màu xanh của Sanbi."
 
 msgid "White Roundie"
 msgstr "White Roundie"
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
+msgstr "Lễ hội White Roundies"
 
 msgid "White Roundie festival"
 msgstr "Lễ hội White Roundie"
