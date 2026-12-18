@@ -16,6 +16,7 @@ extends OverlayPanel
 ##       "mark": 1,                         # the tapped chip: 1 more, -1 fewer, 0 none
 ##       "reasons": [{"icon": tex, "title": "Cloudy today", "mark": 1}],
 ##       "journal": true,                   # false where leaving the screen would lose something
+##       "say": true,                       # false: no mumble (a picture outside the chips, #940)
 ##   })
 
 const LINES := "res://data/sinoi_lines.json"
@@ -85,10 +86,12 @@ func build() -> void:
 	sinoi.tag = "idle"
 	sinoi.fit = Vector2(26, 36)
 	top.add_child(sinoi)
-	said = FishPopup.mumble(FishPopup.moment_for(known, int(opts.get("mark", 1))))
+	said = FishPopup.mumble(FishPopup.moment_for(known, int(opts.get("mark", 1)))) if bool(opts.get("say", true)) else ""
 	if said != "":
 		top.add_child(_Tail.new())
 		top.add_child(_bubble(said))
+	else:
+		top.visible = false   # no line, no Sinoi: just the card (#940)
 
 	# The fish.
 	var head := HBoxContainer.new()

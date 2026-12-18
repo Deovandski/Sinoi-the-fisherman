@@ -12,6 +12,7 @@ extends OverlayPanel
 ##       "rows": [["Fights easier", "0%", "5%", 1]],    # last: 1 better, -1 worse, 0 same
 ##       "price": 80,                                   # optional, shown as balls
 ##       "money": ["Owe Forway %s", [120]],             # optional, a line with balls (issue #305)
+##       "more": [tr("More about this fish"), callable],  # optional, a button above OK (issue #940)
 ##   })
 
 const GOOD := Color("63c74d")
@@ -81,6 +82,11 @@ func build() -> void:
 		box.add_child(line)
 	if info.has("price"):
 		box.add_child(Money.text(tr("Price: %s"), [int(info.price)], 7, Color("ffd166"), false))
+	if info.has("more"):
+		var m: Array = info.more
+		box.add_child(UiParts.button(str(m[0]), func() -> void:
+			close()
+			(m[1] as Callable).call(), 8))
 	var ok := Button.new()
 	ok.text = tr("OK")
 	ok.add_theme_font_size_override("font_size", 8)

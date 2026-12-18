@@ -1050,6 +1050,7 @@ func _on_caught() -> void:
 	_dialog.open(FishCatalog.art(item, 32), tr("Caught %s!") % FishCatalog.display_name(FishCatalog.shiny(fish) if bool(_catch.get("shiny", false)) else fish), lines + [
 		Money.text(tr("Worth about %s"), [int(_catch.value)], 8, Color("c9dbe4")),
 	], [tr("Keep"), tr("Throw back")], _stage.position + _stage.box_rect().get_center())
+	_dialog.fish_id = item   # a tap on its picture: the fish pop-up (#940)
 
 
 func _on_dialog(choice: int) -> void:

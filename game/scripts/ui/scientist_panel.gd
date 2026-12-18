@@ -142,6 +142,7 @@ func _card(r: Dictionary, n: int) -> PanelContainer:
 		ic.texture = FishCatalog.art(id, 16)
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		FishTap.attach(ic, id)   # a tap: the fish pop-up (#940); junk and Hash pieces do nothing
 		line.add_child(ic)
 		var name := tr(str(Junk.entry(id).get("name", "")) if Junk.is_junk(id) else str(FishCatalog.entry(id).get("name", id)))
 		var text := tr("%s ×%d") % [name, int(it.count)]
