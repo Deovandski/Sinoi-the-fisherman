@@ -2958,6 +2958,9 @@ msgstr "Tôt"
 msgid "Ease off!"
 msgstr "Doucement !"
 
+msgid "Eased!"
+msgstr "Détendu !"
+
 msgid "Easier fights."
 msgstr "Combats plus faciles."
 
@@ -4836,6 +4839,9 @@ msgstr "Maintiens pour presser la peau, relâche pour l'ouvrir. Arrête-toi dans
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "Maintiens pour lever le marteau, lâche quand la tête du clou est sous la marque dorée. Un coup de biais tord le clou. Le premier à enfoncer son clou gagne."
 
+msgid "Hold!"
+msgstr "Tiens !"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Contient 4 Sanbi à côté de la canne."
@@ -5414,6 +5420,17 @@ msgstr "Lancer le harpon"
 msgid "Lazy Morning Hotel"
 msgstr "Hôtel du Matin Paresseux"
 
+msgid "Lean against it!"
+msgstr "Penche contre lui !"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "Penche et frein"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "Penche la canne à l’opposé de la course du poisson. Plus dur : garde un deuxième doigt pour desserrer le frein quand la ligne se tend, et ne lâche pas trop tôt."
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "Course de saut"
@@ -5477,6 +5494,9 @@ msgstr "Moins d’ennuis. Une escorte."
 
 msgid "Let go and press again"
 msgstr "Lâche et appuie à nouveau"
+
+msgid "Let go!"
+msgstr "Lâche !"
 
 msgid "Let go: no lane"
 msgstr "Lâche : pas de couloir"
@@ -5637,6 +5657,9 @@ msgstr "Pierre fost détachée"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "Perle libre"
+
+msgid "Loosen!"
+msgstr "Desserre !"
 
 #, c-format
 msgid "Lost %d day on the road."

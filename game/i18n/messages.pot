@@ -3391,6 +3391,10 @@ msgstr ""
 msgid "Ease off!"
 msgstr ""
 
+#: scripts/fight/modes/lean_drag.gd
+msgid "Eased!"
+msgstr ""
+
 #: scripts/map/weather.gd
 msgid "Easier fights."
 msgstr ""
@@ -5535,6 +5539,10 @@ msgstr ""
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr ""
 
+#: scripts/fight/modes/lean_drag.gd
+msgid "Hold!"
+msgstr ""
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr ""
@@ -6243,6 +6251,18 @@ msgstr ""
 msgid "Lazy Morning Hotel"
 msgstr ""
 
+#: scripts/fight/modes/lean_drag.gd
+msgid "Lean against it!"
+msgstr ""
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr ""
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr ""
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr ""
@@ -6312,6 +6332,10 @@ msgstr ""
 
 #: scripts/fight/modes/depth_lane.gd
 msgid "Let go and press again"
+msgstr ""
+
+#: scripts/fight/modes/lean_drag.gd
+msgid "Let go!"
 msgstr ""
 
 #: scripts/fight/modes/depth_lane.gd
@@ -6496,6 +6520,10 @@ msgstr ""
 
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
+msgstr ""
+
+#: scripts/fight/modes/lean_drag.gd
+msgid "Loosen!"
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
@@ -10111,6 +10139,7 @@ msgstr ""
 
 #. data/access.json: captions (Sound cues on screen, the snap sound)
 #: scripts/fight/modes/ice_jig.gd
+#: scripts/fight/modes/lean_drag.gd
 msgid "Snap!"
 msgstr ""
 

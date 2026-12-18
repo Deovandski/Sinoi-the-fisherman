@@ -2924,6 +2924,9 @@ msgstr "早い"
 msgid "Ease off!"
 msgstr "ゆるめて！"
 
+msgid "Eased!"
+msgstr "ゆるめた！"
+
 msgid "Easier fights."
 msgstr "戦いがやさしくなる。"
 
@@ -4794,6 +4797,9 @@ msgstr "長押しで皮を押し、離すと開く。波紋の内側で止めよ
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "長押しでハンマーを振り上げ、釘の頭が金の印の下に来たら離そう。かすめると釘が曲がる。先に釘を打ち込んだ人の勝ち。"
 
+msgid "Hold!"
+msgstr "そのまま！"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "竿の横にサンビが 4 匹入る。"
@@ -5371,6 +5377,17 @@ msgstr "モリを放つ"
 msgid "Lazy Morning Hotel"
 msgstr "怠けた朝ホテル"
 
+msgid "Lean against it!"
+msgstr "逆に傾けて！"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "傾けてドラグ"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "魚が走る向きと逆に竿を傾けよう。難しくなると、糸が張りつめる間は二本目の指でドラグをゆるめ、早く離さないこと。"
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "リープラン"
@@ -5434,6 +5451,9 @@ msgstr "トラブルが少ない。護衛つき。"
 
 msgid "Let go and press again"
 msgstr "離してもう一度押して"
+
+msgid "Let go!"
+msgstr "離して！"
 
 msgid "Let go: no lane"
 msgstr "離して：レーンがない"
@@ -5594,6 +5614,9 @@ msgstr "転がったフォストの石"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "ばらの真珠"
+
+msgid "Loosen!"
+msgstr "ゆるめて！"
 
 #, c-format
 msgid "Lost %d day on the road."

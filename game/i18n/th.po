@@ -2924,6 +2924,9 @@ msgstr "เร็วไป"
 msgid "Ease off!"
 msgstr "ผ่อนหน่อย!"
 
+msgid "Eased!"
+msgstr "ผ่อนแล้ว!"
+
 msgid "Easier fights."
 msgstr "การต่อสู้ง่ายขึ้น"
 
@@ -4794,6 +4797,9 @@ msgstr "กดค้างเพื่อกดเปลือก ปล่อ�
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "กดค้างเพื่อยกค้อน แล้วปล่อยตอนหัวตะปูตรงใต้เครื่องหมายสีทอง ตีเฉียดจะทำให้ตะปูงอ ใครตอกตะปูจมก่อนชนะ"
 
+msgid "Hold!"
+msgstr "ค้างไว้!"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "ใส่ซันบีได้ 4 ตัวข้างคันเบ็ด"
@@ -5371,6 +5377,17 @@ msgstr "ยิงฉมวก"
 msgid "Lazy Morning Hotel"
 msgstr "โรงแรมเช้าขี้เกียจ"
 
+msgid "Lean against it!"
+msgstr "เอนสวนทาง!"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "เอนคันกับเบรก"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "เอนคันเบ็ดสวนทางที่ปลาวิ่ง ระดับยากขึ้น ให้กดนิ้วที่สองค้างไว้เพื่อผ่อนเบรกตอนสายตึงพุ่ง และอย่าปล่อยเร็วเกินไป"
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "วิ่งกระโดด"
@@ -5434,6 +5451,9 @@ msgstr "ปัญหาน้อยกว่า มีผู้คุ้มก�
 
 msgid "Let go and press again"
 msgstr "ปล่อยแล้วกดใหม่"
+
+msgid "Let go!"
+msgstr "ปล่อย!"
 
 msgid "Let go: no lane"
 msgstr "ปล่อย: ไม่มีช่องทาง"
@@ -5594,6 +5614,9 @@ msgstr "หินฟอสต์หลุด"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "ไข่มุกร่วง"
+
+msgid "Loosen!"
+msgstr "ผ่อน!"
 
 #, c-format
 msgid "Lost %d day on the road."

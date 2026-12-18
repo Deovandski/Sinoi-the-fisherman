@@ -2958,6 +2958,9 @@ msgstr "Pronto"
 msgid "Ease off!"
 msgstr "¡Afloja!"
 
+msgid "Eased!"
+msgstr "¡Aflojado!"
+
 msgid "Easier fights."
 msgstr "Peleas más fáciles."
 
@@ -4836,6 +4839,9 @@ msgstr "Mantén pulsado para apretar la piel, suelta para abrirla. Para dentro d
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "Mantén para levantar el martillo y suelta cuando la cabeza del clavo quede bajo la marca dorada. Un golpe de refilón dobla el clavo. Gana el primero en hundir su clavo."
 
+msgid "Hold!"
+msgstr "¡Aguanta!"
+
 #. data/backpack.json: bags.woven.about
 msgid "Holds 4 Sanbi next to the rod."
 msgstr "Caben 4 Sanbi junto a la caña."
@@ -5414,6 +5420,17 @@ msgstr "Lanzar arpón"
 msgid "Lazy Morning Hotel"
 msgstr "Hotel Mañana Perezosa"
 
+msgid "Lean against it!"
+msgstr "¡Inclínate en contra!"
+
+#. data/fight_modes.json: lean_drag.name
+msgid "Lean and Drag"
+msgstr "Inclina y freno"
+
+#. data/fight_modes.json: lean_drag.hint
+msgid "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early."
+msgstr "Inclina la caña contra el sentido en que corre el pez. Más difícil: mantén un segundo dedo para aflojar el freno cuando la tensión del sedal se dispare, y no sueltes antes de tiempo."
+
 #. data/fight_modes.json: leap_hold.name
 msgid "Leap Run"
 msgstr "Carrera de Saltos"
@@ -5477,6 +5494,9 @@ msgstr "Menos problemas. Una escolta."
 
 msgid "Let go and press again"
 msgstr "Suelta y pulsa otra vez"
+
+msgid "Let go!"
+msgstr "¡Suelta!"
 
 msgid "Let go: no lane"
 msgstr "Suelta: no hay carril"
@@ -5637,6 +5657,9 @@ msgstr "Piedra Fost Suelta"
 #. data/junk.json: junk_loose_pearl.name (junk or treasure from the World Lore)
 msgid "Loose Pearl"
 msgstr "Perla suelta"
+
+msgid "Loosen!"
+msgstr "¡Afloja!"
 
 #, c-format
 msgid "Lost %d day on the road."

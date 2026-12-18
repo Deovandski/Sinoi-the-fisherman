@@ -337,6 +337,16 @@
 			"tuning": {"safe": [46, 28], "min_speed": [3, 5], "calm_time": [2.0, 2.6], "decay": [0.08, 0.15], "grab": [1.8, 0.8], "flick": [90, 110], "reach": [14, 11], "shift": [0, 9], "pad_speed": [34, 34], "bolt": [0.05, 0.1], "late": [0.04, 0.08], "fill": [0.42, 0.34], "drain": [0.008, 0.012]}
 		},
 		{
+			"id": "lean_drag",
+			"name": "Lean and Drag",
+			"script": "res://scripts/fight/modes/lean_drag.gd",
+			"fingers": 2,
+			"kind": "follow",
+			"gap": 0,
+			"hint": "Lean the rod against the way the fish runs. Harder, hold a second finger to loosen the drag while the line's tension spikes, and don't let go too early.",
+			"tuning": {"turn": [2.6, 1.1], "tell": [0.5, 0.3], "fake": [0, 0.35], "swim": [25, 40], "fill": [0.1, 0.09], "drain": [0.07, 0.11], "idle": [0.01, 0.02], "take_line": [0.04, 0.06], "drag_from": 0.6, "spike_every": [5, 3.5], "spike_warn": [0.7, 0.45], "spike_time": [1.0, 1.4], "snap": [0.1, 0.12]}
+		},
+		{
 			"id": "crab_thieves",
 			"name": "Crab Thieves",
 			"script": "res://scripts/fight/modes/crab_thieves.gd",
