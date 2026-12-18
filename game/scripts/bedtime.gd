@@ -30,6 +30,7 @@ var _leaving := false
 var _font: Font
 var _spat := false
 var _snoring := false
+var _card: DayReviewCard = null   # the day in review, first (#937)
 
 
 ## Plays the bedtime scene for `id` (where he sleeps), then opens `then`.
@@ -74,10 +75,23 @@ static func starts(sheet: Sheet) -> Array[float]:
 func _ready() -> void:
 	theme = UiTheme.build()
 	_font = get_theme_default_font()
+	# The day in review comes first (issue #937); the scene waits for it.
+	var review := DayLedger.take()
+	if not review.is_empty():
+		var sm := get_node_or_null("/root/SaveManager")
+		# A Debug › Story preview changes nothing: no "Don't show again" there.
+		var keep: Dictionary = sm.data if sm != null and next_scene != StoryPreview.BACK else {}
+		_card = DayReviewCard.show_for(self, review, keep)
+		_card.done.connect(func():
+			_card = null
+			Sound.play("sleep"))
+		return
 	Sound.play("sleep")
 
 
 func _process(delta: float) -> void:
+	if _card != null:
+		return
 	_time += delta
 	var sheet := sheet_for(place)
 	if sheet != null:
@@ -103,6 +117,8 @@ func _spit_time(sheet: Sheet) -> float:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if _card != null:
+		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		finish()
 		accept_event()

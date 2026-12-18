@@ -407,6 +407,10 @@ msgid "A light touch on the float: first a tap on a nibble stops scaring the fis
 msgstr "สัมผัสทุ่นเบา ๆ: ตอนแรก การแตะตอนปลาตอดจะไม่ทำให้ปลาตกใจอีก จากนั้นจะทำให้ปลากินเบ็ดเร็วขึ้น และการพลาดปลากินเบ็ดจะเสียพลังน้อยลง"
 
 #, c-format
+msgid "A line is ready to run at %s"
+msgstr "สายเบ็ดที่ %s พร้อมให้กู้แล้ว"
+
+#, c-format
 msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
 msgstr "มีสายเบ็ดราววางไว้ที่นี่ กู้ขึ้นได้ตั้งแต่พรุ่งนี้ ภายใน %d วัน ก่อนปลาจะเน่า"
 
@@ -425,6 +429,10 @@ msgstr "หัวขโมยตัวน้อยแห่งโขดหิน
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
 msgstr "โซเรโนไม้ตัวเล็ก หูตั้ง ลอยกระเพื่อมบนน้ำ"
+
+#, c-format
+msgid "A loan falls due in %s"
+msgstr "เงินกู้ที่ %s ครบกำหนด"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -679,6 +687,9 @@ msgstr "ตัวแวววาวจากธารฟอสต์: ปลา�
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "ตัวแวววาว! บางตลาดจ่ายมากขึ้นเพราะหน้าตา"
+
+msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
+msgstr "การ์ดสั้นๆ ก่อนนอน: ปลาและลูกบอลของวันนี้ และสิ่งที่รออยู่พรุ่งนี้"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1313,6 +1324,14 @@ msgstr "ใส่เหยื่อ %s แล้ว: ปลาของมัน
 msgid "Baked Crocus with Tastyleaf"
 msgstr "โครคัสอบกับเทสตีลีฟ"
 
+#, c-format
+msgid "Balls in: %s"
+msgstr "ลูกบอลเข้า: %s"
+
+#, c-format
+msgid "Balls out: %s"
+msgstr "ลูกบอลออก: %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "ลูก’บอล’กรุ๊ง’กริ๊ง’"
@@ -1382,6 +1401,10 @@ msgstr "ระฆัง (ขึ้นแล้วลง)"
 
 msgid "Bent!"
 msgstr "งอแล้ว!"
+
+#, c-format
+msgid "Best: %s, %s, %.1f cm"
+msgstr "ดีที่สุด: %s, %s, %.1f ซม."
 
 msgid "Better fish"
 msgstr "ปลาดีกว่า"
@@ -2489,6 +2512,11 @@ msgid_plural "%d fish"
 msgstr[0] "ปลา %d ตัว"
 
 #, c-format
+msgid "%d fish caught"
+msgid_plural "%d fish caught"
+msgstr[0] "จับปลาได้ %d ตัว"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "ทริปนี้จับปลาได้ %d ตัว"
@@ -2690,6 +2718,9 @@ msgstr "ทั้งกลางวันและกลางคืน"
 msgid "Day fishing"
 msgstr "ตกปลากลางวัน"
 
+msgid "Day in review"
+msgstr "สรุปวัน"
+
 msgid "Days at sea"
 msgstr "วันในทะเล"
 
@@ -2844,6 +2875,9 @@ msgstr "หลบฝูงสัตว์"
 
 msgid "Does he wake up?"
 msgstr "เขาจะตื่นไหม?"
+
+msgid "Don't show again"
+msgstr "ไม่ต้องแสดงอีก"
 
 msgid "Done"
 msgstr "เสร็จ"
@@ -4187,6 +4221,9 @@ msgstr "ฉากจบดี"
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
 msgstr "โรงเตี๊ยมอารมณ์ดี"
+
+msgid "Good night"
+msgstr "ราตรีสวัสดิ์"
 
 msgid "Goods"
 msgstr "สินค้า"
@@ -5568,6 +5605,14 @@ msgstr "ทุ่นตะเกียง"
 msgid "Larger text"
 msgstr "ตัวหนังสือใหญ่ขึ้น"
 
+#, c-format
+msgid "Last day of the word about %s at %s"
+msgstr "วันสุดท้ายของข่าวลือเรื่อง %s ที่ %s"
+
+#, c-format
+msgid "Last day to run the line at %s"
+msgstr "วันสุดท้ายที่จะกู้สายเบ็ดที่ %s"
+
 msgid "Late"
 msgstr "ช้าไป"
 
@@ -6426,6 +6471,9 @@ msgstr "ยังไม่มีภาพตรงนี้"
 msgid "No Badge Hostel"
 msgstr "โฮสเทลไร้บัตร"
 
+msgid "No balls in or out."
+msgstr "ไม่มีลูกบอลเข้าหรือออก"
+
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
 msgstr "ไม่มีผ้าห่ม"
@@ -6454,6 +6502,9 @@ msgstr "เดือนนี้ยังไม่ได้ปลาเลย"
 
 msgid "No fish caught."
 msgstr "ไม่ได้ปลาเลย"
+
+msgid "No fish today."
+msgstr "วันนี้ไม่ได้ปลา"
 
 msgid "No fish with parts in the backpack."
 msgstr "ไม่มีปลาที่ชำแหละได้ในกระเป๋าเป้"
@@ -6637,6 +6688,9 @@ msgstr "ไม่มีอะไรตรงนี้แตะต้องเซ
 
 msgid "Nothing in hand"
 msgstr "ไม่มีอะไรในมือ"
+
+msgid "Nothing on the books. Go fishing!"
+msgstr "ไม่มีอะไรในตาราง ไปตกปลากัน!"
 
 msgid "Nothing on the counter"
 msgstr "ไม่มีอะไรบนเคาน์เตอร์"
@@ -7061,6 +7115,10 @@ msgstr "\"ติดหนี้คนอื่นอยู่เหรอ? ข�
 #, c-format
 msgid "Owed for her keep: %d pearls, paid first in the morning."
 msgstr "ค้างค่าเลี้ยงดูเธอ: %d เพิร์ล จ่ายก่อนในตอนเช้า"
+
+#, c-format
+msgid "Owed now: %s (was %s)"
+msgstr "หนี้ตอนนี้: %s (เดิม %s)"
 
 #, c-format
 msgid "Owed to them all: %s."
@@ -7509,6 +7567,14 @@ msgstr "คุณภาพ"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "ทุ่นคุณภาพ"
+
+#, c-format
+msgid "Quest: %s"
+msgstr "เควสต์: %s"
+
+#, c-format
+msgid "Quest: %s (%d of %d)"
+msgstr "เควสต์: %s (%d จาก %d)"
 
 msgid "Quests"
 msgstr "ภารกิจ"
@@ -9225,6 +9291,10 @@ msgstr "เริ่มใหม่"
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "เมื่อเริ่มใหม่ เขายังเก็บบันทึกการตกปลา XP และหัวใจของพ่อค้าไว้"
 
+#, c-format
+msgid "Starts tomorrow: %s at %s"
+msgstr "เริ่มพรุ่งนี้: %s ที่ %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
 msgstr "ดาว’ขึ้น’แล้ว’"
@@ -9979,6 +10049,12 @@ msgstr "กระแสน้ำดึง: ไปต่อ!"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "วันที่ตามปฏิทินวรากี วันใหม่เริ่มเมื่อซีนอยนอน แตะเพื่อเปิดปฏิทิน"
 
+msgid "The day in review"
+msgstr "สรุปวันนี้"
+
+msgid "The day in review, then bed"
+msgstr "สรุปวันนี้ แล้วเข้านอน"
+
 #. data/fish.json: nutaranha.region
 #. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
@@ -10622,6 +10698,9 @@ msgstr "ทะเลโทเลอริดีมและธารฟอสต
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
 msgstr "ทอลเดย์"
+
+msgid "Tomorrow"
+msgstr "พรุ่งนี้"
 
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."

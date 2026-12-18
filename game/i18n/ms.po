@@ -407,6 +407,10 @@ msgid "A light touch on the float: first a tap on a nibble stops scaring the fis
 msgstr "Sentuhan ringan pada pelampung: mula-mula, ketukan semasa ikan mencuit tidak lagi menakutkan ikan, kemudian ia membuat ikan memakan umpan lebih cepat, dan gigitan yang terlepas menelan kurang tenaga."
 
 #, c-format
+msgid "A line is ready to run at %s"
+msgstr "Tali sedia untuk ditarik di %s"
+
+#, c-format
 msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
 msgstr "Ada rawai dipasang di sini. Tariklah mulai esok, selama %d hari, sebelum tangkapannya busuk."
 
@@ -425,6 +429,10 @@ msgstr "Pencuri kecil di celah batu. Jauhkan ketam dari tangkapan kamu semasa ia
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
 msgstr "Soreno kayu kecil, telinga tegak, terapung-apung di air."
+
+#, c-format
+msgid "A loan falls due in %s"
+msgstr "Pinjaman jatuh tempo di %s"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -679,6 +687,9 @@ msgstr "Yang berkilat dari Fost Run: ikan yang sama, tetapi sesetengah pasar bay
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "Yang berkilat! Sesetengah pasar bayar lebih kerana rupanya."
+
+msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
+msgstr "Kad ringkas sebelum tidur: ikan dan bola hari ini, dan apa yang menanti esok."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1313,6 +1324,14 @@ msgstr "Diumpan dengan %s: ikannya memenuhi lebih banyak mata kail. Tariklah mul
 msgid "Baked Crocus with Tastyleaf"
 msgstr "Crocus Bakar dengan Tastyleaf"
 
+#, c-format
+msgid "Balls in: %s"
+msgstr "Bola masuk: %s"
+
+#, c-format
+msgid "Balls out: %s"
+msgstr "Bola keluar: %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "Bo’la’ber’ding’ding’"
@@ -1382,6 +1401,10 @@ msgstr "loceng (naik, kemudian turun)"
 
 msgid "Bent!"
 msgstr "Bengkok!"
+
+#, c-format
+msgid "Best: %s, %s, %.1f cm"
+msgstr "Terbaik: %s, %s, %.1f cm"
 
 msgid "Better fish"
 msgstr "Ikan lebih baik"
@@ -2489,6 +2512,11 @@ msgid_plural "%d fish"
 msgstr[0] "%d ekor ikan"
 
 #, c-format
+msgid "%d fish caught"
+msgid_plural "%d fish caught"
+msgstr[0] "%d ikan ditangkap"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "%d ikan ditangkap dalam perjalanan ini"
@@ -2690,6 +2718,9 @@ msgstr "siang dan malam"
 msgid "Day fishing"
 msgstr "Memancing siang"
 
+msgid "Day in review"
+msgstr "Ringkasan hari"
+
 msgid "Days at sea"
 msgstr "Hari di laut"
 
@@ -2844,6 +2875,9 @@ msgstr "Elak kawanan"
 
 msgid "Does he wake up?"
 msgstr "Adakah dia akan bangun?"
+
+msgid "Don't show again"
+msgstr "Jangan tunjuk lagi"
 
 msgid "Done"
 msgstr "Selesai"
@@ -4187,6 +4221,9 @@ msgstr "Pengakhiran baik"
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
 msgstr "Rumah Tumpangan Suasana Baik"
+
+msgid "Good night"
+msgstr "Selamat malam"
 
 msgid "Goods"
 msgstr "Barangan"
@@ -5568,6 +5605,14 @@ msgstr "Pelampung tanglung"
 msgid "Larger text"
 msgstr "Teks lebih besar"
 
+#, c-format
+msgid "Last day of the word about %s at %s"
+msgstr "Hari terakhir khabar tentang %s di %s"
+
+#, c-format
+msgid "Last day to run the line at %s"
+msgstr "Hari terakhir untuk menarik tali di %s"
+
 msgid "Late"
 msgstr "Lewat"
 
@@ -6426,6 +6471,9 @@ msgstr "Belum ada seni di sini"
 msgid "No Badge Hostel"
 msgstr "Asrama Tanpa Lencana"
 
+msgid "No balls in or out."
+msgstr "Tiada bola masuk atau keluar."
+
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
 msgstr "Tiada selimut"
@@ -6454,6 +6502,9 @@ msgstr "Belum ada ikan bulan ini"
 
 msgid "No fish caught."
 msgstr "Tiada ikan ditangkap."
+
+msgid "No fish today."
+msgstr "Tiada ikan hari ini."
 
 msgid "No fish with parts in the backpack."
 msgstr "Tiada ikan yang ada bahagian dalam beg galas."
@@ -6637,6 +6688,9 @@ msgstr "Tiada apa di sini menyentuh simpanan sebenar anda."
 
 msgid "Nothing in hand"
 msgstr "Tiada apa di tangan"
+
+msgid "Nothing on the books. Go fishing!"
+msgstr "Tiada apa-apa dirancang. Pergi memancing!"
 
 msgid "Nothing on the counter"
 msgstr "Tiada apa di kaunter"
@@ -7061,6 +7115,10 @@ msgstr "\"Berhutang dengan salah seorang yang lain? Biar aku selesaikan dengan d
 #, c-format
 msgid "Owed for her keep: %d pearls, paid first in the morning."
 msgstr "Hutang untuk sara hidupnya: %d Pearls, dibayar dahulu pada waktu pagi."
+
+#, c-format
+msgid "Owed now: %s (was %s)"
+msgstr "Hutang sekarang: %s (dulu %s)"
 
 #, c-format
 msgid "Owed to them all: %s."
@@ -7509,6 +7567,14 @@ msgstr "Kualiti"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "Pelampung kualiti"
+
+#, c-format
+msgid "Quest: %s"
+msgstr "Misi: %s"
+
+#, c-format
+msgid "Quest: %s (%d of %d)"
+msgstr "Misi: %s (%d daripada %d)"
 
 msgid "Quests"
 msgstr "Misi"
@@ -9225,6 +9291,10 @@ msgstr "Mula semula"
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "Apabila bermula semula, dia menyimpan Jurnal, XP dan hati pedagangnya."
 
+#, c-format
+msgid "Starts tomorrow: %s at %s"
+msgstr "Bermula esok: %s di %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
 msgstr "Bin’tang’dah’ke’lu’ar’"
@@ -9979,6 +10049,12 @@ msgstr "Arus menarik: teruskan!"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "Tarikh dalam kalendar Vraki. Hari baharu bermula bila Sinoi tidur. Ketik untuk membuka kalendar."
 
+msgid "The day in review"
+msgstr "Ringkasan hari ini"
+
+msgid "The day in review, then bed"
+msgstr "Ringkasan hari ini, kemudian tidur"
+
 #. data/fish.json: nutaranha.region
 #. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
@@ -10622,6 +10698,9 @@ msgstr "Tolerideme Sea dan Fost Run"
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
 msgstr "Tollday"
+
+msgid "Tomorrow"
+msgstr "Esok"
 
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."

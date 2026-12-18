@@ -407,6 +407,10 @@ msgid "A light touch on the float: first a tap on a nibble stops scaring the fis
 msgstr "Chạm nhẹ vào phao: đầu tiên, chạm khi cá rỉa sẽ không còn làm cá sợ, sau đó khiến cá cắn sớm hơn, và lỡ một lần cá cắn sẽ tốn ít năng lượng hơn."
 
 #, c-format
+msgid "A line is ready to run at %s"
+msgstr "Dây câu sẵn sàng để thu ở %s"
+
+#, c-format
 msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
 msgstr "Có dây câu giăng ở đây. Kéo lên từ ngày mai, trong %d ngày, trước khi mẻ cá bị thối."
 
@@ -425,6 +429,10 @@ msgstr "Tên trộm nhỏ của ghềnh đá. Giữ cua tránh xa mẻ cá trong
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
 msgstr "Một chú Soreno gỗ nhỏ, vểnh tai, dập dềnh trên mặt nước."
+
+#, c-format
+msgid "A loan falls due in %s"
+msgstr "Khoản vay đến hạn ở %s"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -679,6 +687,9 @@ msgstr "Một con óng ánh từ Fost Run: vẫn là loài cá đó, nhưng vài
 
 msgid "A shiny one! Some markets pay more for its looks."
 msgstr "Một con óng ánh! Vài chợ trả nhiều hơn vì vẻ ngoài của nó."
+
+msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
+msgstr "Một tấm thẻ ngắn trước khi ngủ: cá và bi trong ngày, và ngày mai có gì."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -1313,6 +1324,14 @@ msgstr "Đã móc mồi %s: cá của nó vào nhiều lưỡi câu hơn. Kéo l
 msgid "Baked Crocus with Tastyleaf"
 msgstr "Crocus nướng lò với Tastyleaf"
 
+#, c-format
+msgid "Balls in: %s"
+msgstr "Bi vào: %s"
+
+#, c-format
+msgid "Balls out: %s"
+msgstr "Bi ra: %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "Bi’leng’keng’"
@@ -1382,6 +1401,10 @@ msgstr "hình chuông (lên rồi xuống)"
 
 msgid "Bent!"
 msgstr "Cong rồi!"
+
+#, c-format
+msgid "Best: %s, %s, %.1f cm"
+msgstr "Tốt nhất: %s, %s, %.1f cm"
 
 msgid "Better fish"
 msgstr "Cá tốt hơn"
@@ -2489,6 +2512,11 @@ msgid_plural "%d fish"
 msgstr[0] "%d con cá"
 
 #, c-format
+msgid "%d fish caught"
+msgid_plural "%d fish caught"
+msgstr[0] "Đã bắt %d con cá"
+
+#, c-format
 msgid "%d fish caught this trip"
 msgid_plural "%d fish caught this trip"
 msgstr[0] "Câu được %d con cá chuyến này"
@@ -2690,6 +2718,9 @@ msgstr "ngày và đêm"
 msgid "Day fishing"
 msgstr "Câu cá ban ngày"
 
+msgid "Day in review"
+msgstr "Tổng kết ngày"
+
 msgid "Days at sea"
 msgstr "Ngày trên biển"
 
@@ -2844,6 +2875,9 @@ msgstr "Né đàn thú"
 
 msgid "Does he wake up?"
 msgstr "Anh ấy có tỉnh lại không?"
+
+msgid "Don't show again"
+msgstr "Đừng hiện nữa"
 
 msgid "Done"
 msgstr "Xong"
@@ -4187,6 +4221,9 @@ msgstr "Kết thúc có hậu"
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
 msgstr "Quán trọ Vui Vẻ"
+
+msgid "Good night"
+msgstr "Chúc ngủ ngon"
 
 msgid "Goods"
 msgstr "Hàng hóa"
@@ -5568,6 +5605,14 @@ msgstr "Phao đèn lồng"
 msgid "Larger text"
 msgstr "Chữ lớn hơn"
 
+#, c-format
+msgid "Last day of the word about %s at %s"
+msgstr "Ngày cuối của tin đồn về %s ở %s"
+
+#, c-format
+msgid "Last day to run the line at %s"
+msgstr "Ngày cuối để thu dây câu ở %s"
+
 msgid "Late"
 msgstr "Trễ"
 
@@ -6426,6 +6471,9 @@ msgstr "Chưa có hình ở đây"
 msgid "No Badge Hostel"
 msgstr "Nhà trọ Không Thẻ Bài"
 
+msgid "No balls in or out."
+msgstr "Không có bi vào hay ra."
+
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
 msgstr "Không chăn"
@@ -6454,6 +6502,9 @@ msgstr "Tháng này chưa câu được con nào"
 
 msgid "No fish caught."
 msgstr "Chưa câu được cá nào."
+
+msgid "No fish today."
+msgstr "Hôm nay không có cá."
 
 msgid "No fish with parts in the backpack."
 msgstr "Không có con cá nào có bộ phận trong ba lô."
@@ -6637,6 +6688,9 @@ msgstr "Không có gì ở đây ảnh hưởng đến bản lưu thật của b
 
 msgid "Nothing in hand"
 msgstr "Tay không cầm gì"
+
+msgid "Nothing on the books. Go fishing!"
+msgstr "Chẳng có việc gì. Đi câu thôi!"
 
 msgid "Nothing on the counter"
 msgstr "Trên quầy chưa có gì"
@@ -7061,6 +7115,10 @@ msgstr "\"Nợ một tên khác à? Để tao lo với hắn. Hắn lấy của 
 #, c-format
 msgid "Owed for her keep: %d pearls, paid first in the morning."
 msgstr "Còn nợ tiền nuôi bé: %d Pearls, trả trước vào buổi sáng."
+
+#, c-format
+msgid "Owed now: %s (was %s)"
+msgstr "Đang nợ: %s (trước %s)"
 
 #, c-format
 msgid "Owed to them all: %s."
@@ -7509,6 +7567,14 @@ msgstr "Chất lượng"
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
 msgstr "Phao chất lượng"
+
+#, c-format
+msgid "Quest: %s"
+msgstr "Nhiệm vụ: %s"
+
+#, c-format
+msgid "Quest: %s (%d of %d)"
+msgstr "Nhiệm vụ: %s (%d / %d)"
 
 msgid "Quests"
 msgstr "Nhiệm vụ"
@@ -9225,6 +9291,10 @@ msgstr "Bắt đầu lại"
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr "Khi bắt đầu lại, anh giữ Nhật ký, XP và những trái tim của thương nhân."
 
+#, c-format
+msgid "Starts tomorrow: %s at %s"
+msgstr "Bắt đầu ngày mai: %s ở %s"
+
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
 msgstr "Sao’lên’rồi’"
@@ -9979,6 +10049,12 @@ msgstr "Dòng nước kéo: cứ tiếp tục!"
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr "Ngày theo lịch Vraki. Một ngày mới bắt đầu khi Sinoi ngủ. Chạm để mở lịch."
 
+msgid "The day in review"
+msgstr "Tổng kết một ngày"
+
+msgid "The day in review, then bed"
+msgstr "Tổng kết một ngày, rồi đi ngủ"
+
 #. data/fish.json: nutaranha.region
 #. data/fish.json: hash_nutaranha.region
 msgid "The Deep"
@@ -10622,6 +10698,9 @@ msgstr "Tolerideme Sea và Fost Run"
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
 msgstr "Tollday"
+
+msgid "Tomorrow"
+msgstr "Ngày mai"
 
 #, c-format
 msgid "Tonight's chance they go for Itanema: %d%%."

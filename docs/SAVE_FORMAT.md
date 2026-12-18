@@ -88,7 +88,8 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
     "music_volume": 1.0,
     "sounds_volume": 0.6,
     "language": "",
-    "battery_saver": false
+    "battery_saver": false,
+    "day_review": true
   },
   "playtest": {
     "fight_modes": {
@@ -158,6 +159,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `play.quests` | object | The Quests list in the Journal (issue #723; since version 62). `list`: each quest's `id`, `kind` (`contract`, the stranger's blood contract; `achievement`, a step toward the achievement `ach`; `rumour`, word on the road of a legendary `fish` seen at `place`, holding until day `until`, since version 65, #828, and `from`, where Sinoi heard it: `road`, `inn` or `meal`, since version 86, #728 (missing means the road); `intro`, a step of the intro quest line, `step` from `data/intro_quests.json`, its `stage`, done once its counter passes `base` or the game reports it (`happened`), since version 77, #887; it was `first` from version 66, #840). The quests also keep `intro`: `stage` (the last stage handed out) and `end` (the end card was shown), `state` (`open`, `done` or `failed`), `tracked` (shown on the world map and the fishing screen; at most 5 open ones, since version 64, #826), `news` (true until the player has looked at the list), `day` (the game day it was added) and the kind's own fields (a contract's `amount`, `due` and, once kept, `back`). `next`: the next id. Missing means no quests. |
 | `play.competitions` | object | Fishing competitions he took part in (issue #725, `data/competitions.json`; since version 87), by competition id, for the year he last fished one: `year` (the Vraki year it was held in), `count` (fish caught there and then), `kinds` (the fish ids), `biggest` (cm), `first` (the world's minutes after sunrise his first fish was landed; -1 for none), `legend` (a legend landed), and once told on the map: `told`, `rank` (1 to 3, 4 for no ribbon) and `prize` (pearls paid). Missing means none. |
 | `play.ribbons` | array | His placings in the top three of fishing competitions, oldest first (issue #725; since version 87): each `id` (the competition), `year` and `rank` (1 to 3). The Journal's Ribbons card shows them. Missing means none. |
+| `play.ledger` | object | The day in review (issue #937, `DayLedger`; since version 90): `in` and `out`, the pearls the purse gained and lost today (counted each time the game is saved and at dawn), `last`, the purse when it was last counted, and `debt`, what he owed (Forway and every loan shark) when the day began. `in` and `out` start over at dawn. Missing means a fresh count from now. |
 | `play.lines` | object | Lines (or pots) set from a boat, to run on a later trip (issue #737, `Lines`, `trips.json` › `lines`; since version 88), by `place|spot`: `set` (the day it was set) and, since version 89, `bait` (the bait it took from the hook, issue #938; missing for none). It can be run from the next day for 3 days; after that the catch has rotted (only junk). Gone once run, or lost if it snaps. Missing means none. |
 | `play.science` | object | Forway's scientist (issue #721; since version 61): the ids of this month's requests already handed over, under the month's key (`"1024-Asa"`). Only the current month is kept. Missing means none. |
 | `play.steen` | object | Sinoi's Steen habit (issue #435, since version 43; `data/steen.json`): `sticks` (the bundles he carries, a day each; a new game starts with 5) and `without` (days since he last chewed: 0 when he chewed this morning). Every night he chews one if he has one, else `without` grows; it picks the stage (calm, out of Steen, itchy, craving, withdrawn). Missing means a fresh habit. |
@@ -178,6 +180,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `settings.music_volume`, `settings.sounds_volume` | float | Music and sound effects volume, 0 to 1 (0 = off; the home screen's gear; issue #91). |
 | `settings.language` | string | The game's language: `""` follows the device's language (English when the game doesn't have it), or `zh`, `ja`, `pt`, `es`, `ar`, `ko`, `ms`, `th`, `de`, `vi`, `it`, `fr`, `hi`, `id`, `en` (Settings; issue #212). |
 | `settings.battery_saver` | bool | Battery saver: at most 60 frames a second (Settings; issue #451). Off (`false`) by default and when missing. |
+| `settings.day_review` | bool | The day in review before bed (issue #937; Settings › Accessibility › Day in review, or the card's "Don't show again"). On (`true`) by default and when missing. |
 | `playtest.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
 | `….fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
 | `….fight_modes.<id>.levels` | object | Results per difficulty level, keyed by the level as a string (`"0"` to `"10"`). |
@@ -281,6 +284,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 87 | `play.competitions` and `play.ribbons`: the fishing competitions he took part in and his ribbons (issue #725). |
 | 88 | `play.lines`: lines or pots set at a spot, run on a later trip (issue #737). |
 | 89 | `play.crafted` may hold `bait_item`, `bait_pick` and `cast_bait`, and a line in `play.lines` may hold `bait` (issue #938). |
+| 90 | `play.ledger`: the day's balls in and out and what he owed at its start, and `settings.day_review` (issue #937). |
 
 ## Import rules
 

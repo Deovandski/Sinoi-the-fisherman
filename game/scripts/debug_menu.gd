@@ -271,6 +271,10 @@ func _story_group() -> void:
 		beds.append(_small(tr(str(t.name)), func(): Bedtime.start(self, id, StoryPreview.BACK)))
 	beds.append(_small(tr("Rough"), func(): Bedtime.start(self, Inn.ROUGH, StoryPreview.BACK)))
 	_column.add_child(_row(beds))
+	# The day in review before bed (issue #937), from this save's day so far.
+	_column.add_child(_small(tr("The day in review, then bed"), func():
+		DayLedger.pending = DayLedger.review(SaveManager.data)
+		Bedtime.start(self, Inn.HOME, StoryPreview.BACK)))
 	_column.add_child(_story(tr("The sharks' threat (Winga mail)"), "res://scenes/itanema.tscn", "threat"))
 	_column.add_child(_story(tr("The taking at night, then game over"), "res://scenes/itanema.tscn", "ending"))
 	_column.add_child(_story(tr("Winga mail: Sinoi asks a loan shark for more time"), WingaMailScreen.SCENE, "send"))

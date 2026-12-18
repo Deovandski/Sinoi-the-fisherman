@@ -19,7 +19,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 89
+const VERSION := 90
 ## Imports only (the game's own save has no limit). 32 MB is far beyond any
 ## real save, and a wrong file (a video, say) is turned away by its size before
 ## it's read (issue #134; it was 1 MB; checked before reading since #636).
@@ -71,6 +71,8 @@ static func default_data() -> Dictionary:
 			"language": "",
 			# Battery saver (issue #451): at most 60 frames a second. Off by default.
 			"battery_saver": false,
+			# The day in review before bed (issue #937). On by default.
+			"day_review": true,
 		},
 		# Where Sinoi is on the world map (a place id in data/places.json).
 		"location": Travel.start(),
@@ -180,6 +182,7 @@ static func _same_kind(a, b) -> bool:
 ## its name. The app closed or killed halfway through (Android does that) leaves
 ## the last good save, never a half-written one.
 func save_local() -> bool:
+	DayLedger.count(data)   # the day's balls in and out (#937)
 	data["updated_at"] = Time.get_datetime_string_from_system(true)
 	var ok := write_safely(save_path, to_compact_json(), backup_path())
 	if OS.has_feature("web"):

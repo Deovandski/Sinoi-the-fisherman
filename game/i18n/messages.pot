@@ -446,6 +446,11 @@ msgstr ""
 msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
 msgstr ""
 
+#: scripts/map/day_ledger.gd
+#, c-format
+msgid "A line is ready to run at %s"
+msgstr ""
+
 #: scripts/trip_screen.gd
 #, c-format
 msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
@@ -465,6 +470,11 @@ msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
+msgstr ""
+
+#: scripts/map/day_ledger.gd
+#, c-format
+msgid "A loan falls due in %s"
 msgstr ""
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
@@ -756,6 +766,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "A shiny one! Some markets pay more for its looks."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
 msgstr ""
 
 #. data/fish.json: dock_sanbi.description
@@ -1512,6 +1526,16 @@ msgstr ""
 msgid "Baked Crocus with Tastyleaf"
 msgstr ""
 
+#: scripts/ui/day_review_card.gd
+#, c-format
+msgid "Balls in: %s"
+msgstr ""
+
+#: scripts/ui/day_review_card.gd
+#, c-format
+msgid "Balls out: %s"
+msgstr ""
+
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr ""
@@ -1594,6 +1618,11 @@ msgstr ""
 
 #: scripts/fight/modes/wood_hammer.gd
 msgid "Bent!"
+msgstr ""
+
+#: scripts/ui/day_review_card.gd
+#, c-format
+msgid "Best: %s, %s, %.1f cm"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -2863,6 +2892,13 @@ msgid_plural "%d fish"
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/ui/day_review_card.gd
+#, c-format
+msgid "%d fish caught"
+msgid_plural "%d fish caught"
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/trip_screen.gd
 #, c-format
 msgid "%d fish caught this trip"
@@ -3130,6 +3166,10 @@ msgstr ""
 msgid "Day fishing"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Day in review"
+msgstr ""
+
 #: scripts/boat_chart.gd
 msgid "Days at sea"
 msgstr ""
@@ -3310,6 +3350,10 @@ msgstr ""
 
 #: scripts/collapse_screen.gd
 msgid "Does he wake up?"
+msgstr ""
+
+#: scripts/ui/day_review_card.gd
+msgid "Don't show again"
 msgstr ""
 
 #: scripts/backpack/pack_overlay.gd
@@ -4870,6 +4914,10 @@ msgstr ""
 
 #. data/inns.json: names.Bahyum.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Good Mood Inn"
+msgstr ""
+
+#: scripts/ui/day_review_card.gd
+msgid "Good night"
 msgstr ""
 
 #: scripts/ui/goods_shop_panel.gd
@@ -6481,6 +6529,16 @@ msgstr ""
 msgid "Larger text"
 msgstr ""
 
+#: scripts/map/day_ledger.gd
+#, c-format
+msgid "Last day of the word about %s at %s"
+msgstr ""
+
+#: scripts/map/day_ledger.gd
+#, c-format
+msgid "Last day to run the line at %s"
+msgstr ""
+
 #: scripts/fight/modes/grill_spit.gd
 msgid "Late"
 msgstr ""
@@ -7500,6 +7558,10 @@ msgstr ""
 msgid "No Badge Hostel"
 msgstr ""
 
+#: scripts/ui/day_review_card.gd
+msgid "No balls in or out."
+msgstr ""
+
 #. data/styles.json: no_blanket.name (a look sold at a style shop)
 msgid "No blanket"
 msgstr ""
@@ -7534,6 +7596,10 @@ msgstr ""
 
 #: scripts/ui/calendar_day_panel.gd
 msgid "No fish caught."
+msgstr ""
+
+#: scripts/ui/day_review_card.gd
+msgid "No fish today."
 msgstr ""
 
 #: scripts/ui/craft_panel.gd
@@ -7770,6 +7836,10 @@ msgstr ""
 
 #: scripts/backpack/backpack_view.gd
 msgid "Nothing in hand"
+msgstr ""
+
+#: scripts/ui/day_review_card.gd
+msgid "Nothing on the books. Go fishing!"
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -8277,6 +8347,11 @@ msgstr ""
 #: scripts/map/itanema_care.gd
 #, c-format
 msgid "Owed for her keep: %d pearls, paid first in the morning."
+msgstr ""
+
+#: scripts/ui/day_review_card.gd
+#, c-format
+msgid "Owed now: %s (was %s)"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -8803,6 +8878,16 @@ msgstr ""
 
 #. data/gear.json: tackle_quality_bobber.name
 msgid "Quality bobber"
+msgstr ""
+
+#: scripts/map/day_ledger.gd
+#, c-format
+msgid "Quest: %s"
+msgstr ""
+
+#: scripts/map/day_ledger.gd
+#, c-format
+msgid "Quest: %s (%d of %d)"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -10841,6 +10926,11 @@ msgstr ""
 msgid "Starting again, he keeps his Journal, his XP and the merchants' hearts."
 msgstr ""
 
+#: scripts/map/day_ledger.gd
+#, c-format
+msgid "Starts tomorrow: %s at %s"
+msgstr ""
+
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: The stars are out. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Star’s’ou’"
 msgstr ""
@@ -11708,6 +11798,14 @@ msgstr ""
 msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
 msgstr ""
 
+#: scripts/ui/day_review_card.gd
+msgid "The day in review"
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "The day in review, then bed"
+msgstr ""
+
 #. data/fish.json: nutaranha.region
 #. data/fish.json: hash_nutaranha.region
 #: scripts/boat_chart.gd
@@ -12405,6 +12503,7 @@ msgstr ""
 msgid "Tobilula Bait"
 msgstr ""
 
+#: scripts/ui/day_review_card.gd
 #: scripts/ui/explainers.gd
 msgid "Today"
 msgstr ""
@@ -12469,6 +12568,10 @@ msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Tollday"
+msgstr ""
+
+#: scripts/ui/day_review_card.gd
+msgid "Tomorrow"
 msgstr ""
 
 #: scripts/ui/danger_bar.gd
