@@ -60,10 +60,25 @@ func _init() -> void:
 	_test_explainers()
 	_test_sections()
 	_test_throw_away()
+	_test_desert()
 
 	if _failures == 0:
 		print("All market tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Desert towns pay more for every fish (issue #963).
+func _test_desert() -> void:
+	_check(Market.desert_factor("Sundeath") > 1.0 and Market.desert_factor("Gandew") > 1.0, "the desert towns pay more")
+	_check(is_equal_approx(Market.desert_factor("Sanbi"), 1.0), "elsewhere, no desert extra")
+	var day := 7
+	var fish := {"fish": "sanbi", "value": 40}
+	var here := Market.price(fish, "Sundeath", day)
+	var plain: float = 40.0 * Market.factor("Sundeath", "sanbi") * Market.swing(day, "Sundeath", "sanbi")
+	_check(here == maxi(1, roundi(plain * Market.desert_factor("Sundeath"))), "a fish sells for the desert extra in Sundeath (%d)" % here)
+	var junk := str(Junk.items()[0].id)
+	var piece := {"fish": junk, "value": 10}
+	_check(Market.price(piece, "Sundeath", day) == Junk.price(piece, "Sundeath", 1.0), "junk keeps its own price")
 
 
 ## Cruro barter (issue #206).

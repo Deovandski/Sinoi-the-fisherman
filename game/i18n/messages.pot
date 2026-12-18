@@ -3111,6 +3111,11 @@ msgstr ""
 msgid "+%d%% here for its looks"
 msgstr ""
 
+#: scripts/market_screen.gd
+#, c-format
+msgid "+%d%% in the desert"
+msgstr ""
+
 #: scripts/ui/explainers.gd
 #, c-format
 msgid "%d%% left."
@@ -4071,6 +4076,10 @@ msgstr ""
 #: scripts/trip_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Fish"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Fish are rare here"
 msgstr ""
 
 #. data/fight_modes.json: fish_balls.name
@@ -5979,6 +5988,11 @@ msgstr ""
 
 #: scripts/good_ending.gd
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
+msgstr ""
+
+#: scripts/play_map.gd
+#, c-format
+msgid "In the desert, fish are rare: its market pays %d%% more for every fish."
 msgstr ""
 
 #: scripts/fight/modes/weed_cut.gd

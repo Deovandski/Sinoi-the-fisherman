@@ -2675,6 +2675,10 @@ msgid "+%d%% here for its looks"
 msgstr "ที่นี่ +%d%% เพราะหน้าตา"
 
 #, c-format
+msgid "+%d%% in the desert"
+msgstr "+%d%% ในทะเลทราย"
+
+#, c-format
 msgid "%d%% left."
 msgstr "เหลือ %d%%"
 
@@ -3485,6 +3489,9 @@ msgstr "สัปดาห์แรก"
 
 msgid "Fish"
 msgstr "ปลา"
+
+msgid "Fish are rare here"
+msgstr "ที่นี่ปลาหายาก"
 
 #. data/fight_modes.json: fish_balls.name
 #. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
@@ -5158,6 +5165,10 @@ msgstr "(อยู่ในเป้)"
 
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "ในหนังสือ ซีนอยจมอยู่กับหนี้ สถานการณ์แย่ลงจนเจ้าหนี้นอกระบบพาอิตาเนมา ลูกสาวแท้ ๆ ของเขาไป และแม้แต่ฟอร์เวย์ก็เลิกช่วยเขา เขาโชคดี: ราชินีเนเฟอร์เตรีช่วยเขาไว้"
+
+#, c-format
+msgid "In the desert, fish are rare: its market pays %d%% more for every fish."
+msgstr "ในทะเลทรายปลาหายาก: ตลาดที่นี่จ่ายเพิ่ม %d%% สำหรับปลาทุกตัว"
 
 msgid "In the net!"
 msgstr "ลงสวิง!"

@@ -15,6 +15,7 @@
 		"Forway embassies post bounties for them too (issue #84).",
 		"Which places are interested is Claude's first pick (issue #83), without Cruro (no market) and Fuhrair and Gandew (Sinoi never goes there): Deovandski, 2026-12-04, issue #268.",
 		"'shiny' (issue #360): what a market pays for a shiny fish from Fost Run (waters.json 'shiny'), times its usual price, because some like it for the looks (Deovandski: 'Some merchants and people like it more purely for the looks'). Forway and Gandew pay double, Freeish 1.5 times (Deovandski, 2026-12-10); elsewhere it sells like any other.",
+		"'desert' (issue #963; Deovandski, 2026-12-18: \"sure. Add that.\"): the desert towns pay more for every fish, Hash ones too, because fish are rare there. Sundeath (Sinoi goes there) and Gandew (he doesn't, too hot: it's here for when he does) pay half as much again; the number is Claude's pick.",
 		"'sections' are the Market's menu in a town (Deovandski, 2026-12-13): each button opens the market with only these stalls; after a trip the market shows them all."
 	],
 	"sections": {
@@ -81,6 +82,7 @@
 		}
 	],
 	"shiny": {"Forway": 2.0, "Gandew": 2.0, "Freeish": 1.5},
+	"desert": {"Sundeath": 1.5, "Gandew": 1.5},
 	"hash": {
 		"extra": 1.6,
 		"interested": ["Sanbi", "Forway", "Tolerideme", "Freeish", "Ganyrami", "Endlessfog"]

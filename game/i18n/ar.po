@@ -2850,6 +2850,10 @@ msgid "+%d%% here for its looks"
 msgstr "+%d%% هنا لمظهرها"
 
 #, c-format
+msgid "+%d%% in the desert"
+msgstr "+%d%% في الصحراء"
+
+#, c-format
 msgid "%d%% left."
 msgstr "تبقّى %d%%."
 
@@ -3675,6 +3679,9 @@ msgstr "الأسبوع الأول"
 
 msgid "Fish"
 msgstr "السمك"
+
+msgid "Fish are rare here"
+msgstr "السمك نادر هنا"
 
 #. data/fight_modes.json: fish_balls.name
 #. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
@@ -5383,6 +5390,10 @@ msgstr "(في الحقيبة)"
 
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "في الكتب، كان سينوي غارقًا في الديون. ساءت الأمور حتى أخذ المرابون إيتانيما، ابنته، وحتى فورواي توقفت عن مساعدته. كان محظوظًا: الملكة نفرتيري ساعدته."
+
+#, c-format
+msgid "In the desert, fish are rare: its market pays %d%% more for every fish."
+msgstr "في الصحراء السمك نادر: يدفع سوقها %d%% أكثر مقابل كل سمكة."
 
 msgid "In the net!"
 msgstr "في الشبكة!"

@@ -134,8 +134,14 @@ static func price(catch_data: Dictionary, place: String, day: int, barter := 1.0
 		if not wants_hash(place):
 			return 0
 		var extra := float(config().get("hash", {}).get("extra", 1.6))
-		return maxi(1, roundi(value * extra * swing(day, place, fish) * barter))
-	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish) * barter * shiny_factor(catch_data, place)))
+		return maxi(1, roundi(value * extra * swing(day, place, fish) * barter * desert_factor(place)))
+	return maxi(1, roundi(value * factor(place, fish) * swing(day, place, fish) * barter * shiny_factor(catch_data, place) * desert_factor(place)))
+
+
+## What a desert town pays for any fish, times its usual price (issue #963):
+## markets.json "desert" by place (Sundeath and Gandew 1.5); 1 elsewhere.
+static func desert_factor(place: String) -> float:
+	return float(config().get("desert", {}).get(place, 1.0))
 
 
 ## What a market pays for a shiny fish's looks, times its usual price (issue

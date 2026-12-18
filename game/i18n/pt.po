@@ -2710,6 +2710,10 @@ msgid "+%d%% here for its looks"
 msgstr "+%d%% aqui pela aparência"
 
 #, c-format
+msgid "+%d%% in the desert"
+msgstr "+%d%% no deserto"
+
+#, c-format
 msgid "%d%% left."
 msgstr "Restam %d%%."
 
@@ -3523,6 +3527,9 @@ msgstr "Primeira semana"
 
 msgid "Fish"
 msgstr "Peixes"
+
+msgid "Fish are rare here"
+msgstr "Peixe é raro aqui"
 
 #. data/fight_modes.json: fish_balls.name
 #. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
@@ -5203,6 +5210,10 @@ msgstr "(na mochila)"
 
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "Nos livros, Sinoi estava afundado em dívidas. A coisa ficou tão feia que os agiotas levaram Itanema, a própria filha dele, e até a Forway parou de ajudá-lo. Ele teve sorte: a rainha Neferteri o ajudou."
+
+#, c-format
+msgid "In the desert, fish are rare: its market pays %d%% more for every fish."
+msgstr "No deserto, peixe é raro: o mercado paga %d%% a mais por cada peixe."
 
 msgid "In the net!"
 msgstr "Na rede!"

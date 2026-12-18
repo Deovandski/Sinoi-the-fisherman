@@ -2675,6 +2675,10 @@ msgid "+%d%% here for its looks"
 msgstr "+%d%% ở đây vì vẻ ngoài"
 
 #, c-format
+msgid "+%d%% in the desert"
+msgstr "+%d%% ở sa mạc"
+
+#, c-format
 msgid "%d%% left."
 msgstr "Còn %d%%."
 
@@ -3485,6 +3489,9 @@ msgstr "Tuần đầu tiên"
 
 msgid "Fish"
 msgstr "Cá"
+
+msgid "Fish are rare here"
+msgstr "Cá hiếm ở đây"
 
 #. data/fight_modes.json: fish_balls.name
 #. data/land_games.json: fish_ball_stall.name (a land game: Sinoi off the line)
@@ -5158,6 +5165,10 @@ msgstr "(trong ba lô)"
 
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "Trong sách, Sinoi nợ ngập đầu. Mọi chuyện tệ đến mức bọn cho vay nặng lãi bắt Itanema, con gái ruột của ông, và ngay cả Forway cũng thôi giúp ông. Ông gặp may: Nữ hoàng Neferteri đã giúp ông."
+
+#, c-format
+msgid "In the desert, fish are rare: its market pays %d%% more for every fish."
+msgstr "Ở sa mạc cá rất hiếm: chợ ở đây trả thêm %d%% cho mỗi con cá."
 
 msgid "In the net!"
 msgstr "Vào vợt!"
