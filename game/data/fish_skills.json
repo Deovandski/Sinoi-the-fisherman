@@ -1,0 +1,21 @@
+{
+	"_about": [
+		"Fish skills on their fights (issue #741; proposals doc F10, approved by Deovandski with no changes): a fish's lore skill (World Lore, Fauna.md) as a short twist drawn over whatever game its section plays, so each fish feels like itself without a new game per fish.",
+		"A fish section in fish.json names one with 'skill'; FightStage draws it over the box (FishSkill, scripts/fight/fish_skill.gd), so no game's own code changes and the controls are the host game's.",
+		"'name': the lore's name for the skill. 'from': it starts only once the section's difficulty reaches this (0..1). 'every': seconds between two bursts, from..to. 'lasts': seconds a burst lasts.",
+		"stillwater (Luchuka): it stills the water, a cloak; the box goes still and hides the game for a moment ('cover': how much it hides, 0..1).",
+		"flash_school (Sabala): the school flickers its stripes at once; 'decoys' silver flashes across the box. Drawn over Slide Guide, Sabala's only section, with Deovandski's OK on 2026-12-18 (Slide Guide's code is unchanged).",
+		"heat_bloom (Salauo): it boils the water around it; a boiling zone ('radius', box widths) drifts about, and a finger in it drains the meter ('drain' a second).",
+		"tremor (Bagnazu): it shakes the bottom; the box shakes ('pixels') for a moment. Off with Generous timing and with Reduce flashing and motion.",
+		"Sea Steam is the Gufajira's, and a Gufajira can't be caught with a rod, so its fog goes on foggy weather instead (Deovandski, 2026-12-18): 'fog' dims the box's edges ('dim', 0..1; 'clear', the share of the box left clear) in any fight while the weather is Fog. Off with Generous timing.",
+		"Rusiara's song is left out on purpose: pulling at the player's controls fights the touch and accessibility rules (the ticket).",
+		"Claude's first numbers."
+	],
+	"skills": {
+		"stillwater": {"name": "Stillwater", "from": 0.35, "every": [4.0, 6.5], "lasts": 0.9, "cover": 0.85},
+		"flash_school": {"name": "Flash School", "from": 0.1, "every": [2.5, 4.0], "lasts": 0.3, "decoys": 5},
+		"heat_bloom": {"name": "Heat Bloom", "from": 0.5, "every": [0.0, 0.0], "lasts": 0.0, "radius": 0.17, "drain": 0.06},
+		"tremor": {"name": "Tremor", "from": 0.35, "every": [3.0, 5.0], "lasts": 0.6, "pixels": 2}
+	},
+	"fog": {"dim": 0.7, "clear": 0.55}
+}

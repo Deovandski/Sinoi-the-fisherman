@@ -103,6 +103,13 @@ func difficulty() -> float:
 	return clampf(lerpf(r.x, r.y, weight) + difficulty_bonus - (first_ease if section == 0 else 0.0), 0.0, 1.0)
 
 
+## The current section's fish skill (fish_skills.json), "" for none (#741).
+func section_skill() -> String:
+	if fish.get("sections", []).is_empty():
+		return ""
+	return str(fish.sections[section].get("skill", ""))
+
+
 ## Builds the mode for the current section at its current difficulty.
 func make_mode(side := -1.0) -> FightMode:
 	if side > 0.0:
@@ -110,6 +117,7 @@ func make_mode(side := -1.0) -> FightMode:
 	var made := FightCatalog.create(section_mode_id(), _side, _overrides, difficulty())
 	if made != null and not fish.is_empty():
 		made.fish_art = FishCatalog.art(str(fish.get("id", "")), 16)   # River Run swims the fish itself (#576)
+		made.fish_skill = FishSkill.make(section_skill())   # its lore skill on this section (#741)
 	return made
 
 

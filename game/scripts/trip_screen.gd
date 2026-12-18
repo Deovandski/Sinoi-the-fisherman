@@ -124,6 +124,7 @@ func _ready() -> void:
 	_sky.kind = _weather()
 	_sky.always = SpotCatalog.spot(str(_trip.get("spot", ""))).get("always", [])   # Endlessfog's fog (#838)
 	_scene.weather = _sky.kind
+	_stage.fog = _foggy()   # fog dims the fight box's edges (#741)
 	_sky.offset_top = STAGE_TOP
 	_sky.bottom_from = func() -> float: return size.y if _stage.beside else _stage.meter_top() - 2.0
 	_scene.season = Seasons.now(_save)   # the backgrounds follow the seasons (issue #154)
@@ -309,6 +310,11 @@ func _add_sense_badges() -> void:
 
 
 ## Today's weather where the trip is.
+## Fog on the water: the weather's, or a spot that's always foggy (Endlessfog).
+func _foggy() -> bool:
+	return _sky.kind == "fog" or (_sky.always as Array).has("fog")
+
+
 func _weather() -> String:
 	return Weather.at(int(_save.play.get("day", 1)), str(_trip.get("place", "")))
 
@@ -542,6 +548,7 @@ func _turn(kind: String) -> void:
 func _new_day() -> void:
 	_sky.kind = _weather()
 	_scene.weather = _sky.kind
+	_stage.fog = _foggy()
 	var season := Seasons.now(_save)
 	if season != _scene.season:
 		_scene.season = season
