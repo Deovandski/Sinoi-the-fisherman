@@ -400,6 +400,23 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				for d in screen.get_children():
 					if d is CatchDialog and d != screen.get("_dialog"):
 						d.queue_free()
+			# From a boat with a net and a line ready (#737): Rod, Run line,
+			# Eat and the bag in the top bar.
+			var before: Dictionary = (save.play as Dictionary).duplicate(true)
+			var pearls := int(save.get("pearls", 0))
+			save.pearls = pearls + 1000
+			Gear.buy(save, "net_pearl")
+			save.play.trip = {"place": "Sanbi", "kind": "ocean", "spot": "sanbi_bay", "night": false}
+			Lines.set_here(save, save.play.trip)
+			save.play.day = int(save.play.get("day", 1)) + 1
+			var boat: Node = load("res://scenes/trip.tscn").instantiate()
+			get_tree().root.add_child(boat)
+			await _frames()
+			_check(code, "trip › from a boat, the net and a line ready", boat)
+			boat.queue_free()
+			await get_tree().process_frame
+			save["play"] = before
+			save.pearls = pearls
 		"play_map":
 			# Each place's pop-up, where Sinoi is and away.
 			for p in Travel.places():

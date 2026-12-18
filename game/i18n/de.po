@@ -406,6 +406,10 @@ msgstr "Ein Stück der gummiartigen Ranke der Wood People. Gut als Seil."
 msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
 msgstr "Ein leichtes Händchen an der Pose: Erst verscheucht ein Tippen beim Knabbern die Fische nicht mehr, dann holt es den Biss früher, und ein verpasster Biss kostet weniger Energie."
 
+#, c-format
+msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
+msgstr "Hier ist eine Leine ausgelegt. Hol sie ab morgen ein, %d Tage lang, bevor der Fang verdirbt."
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "Ein kleiner fliegender Fisch. Halt ihn in der Welle, während er gleitet und taucht."
@@ -1175,6 +1179,9 @@ msgstr "Zurück zu Hause in %s schläft Sinoi umsonst und wacht mit voller Energ
 
 msgid "Back into the wave!"
 msgstr "Zurück in die Welle!"
+
+msgid "Back it goes"
+msgstr "Zurück damit"
 
 msgid "Back on the ring!"
 msgstr "Zurück auf den Ring!"
@@ -2075,6 +2082,9 @@ msgstr "Schließen"
 msgid "Close Call"
 msgstr "Knapp davongekommen"
 
+msgid "Close it!"
+msgstr "Zuziehen!"
+
 msgid "Close this card to keep fishing."
 msgstr "Schließ diese Karte, um weiterzuangeln."
 
@@ -2495,6 +2505,12 @@ msgid "%d hearts with merchants in %d towns"
 msgstr "%d Herzen bei Händlern in %d Orten"
 
 #, c-format
+msgid "%d inside!"
+msgid_plural "%d inside!"
+msgstr[0] "%d drin!"
+msgstr[1] "%d drin!"
+
+#, c-format
 msgid "%d kind"
 msgid_plural "%d kinds"
 msgstr[0] "%d Art"
@@ -2891,6 +2907,9 @@ msgstr "Zieh den Fisch in den Rucksack oder wirf ihn zurück."
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
 msgstr "Zieh den Löffel, um Blätter und Zweige von der Tasse wegzuschieben. Die schweren brauchen einen kräftigeren Stoß."
 
+msgid "Drag, then let go to throw"
+msgstr "Ziehen, dann loslassen zum Werfen"
+
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "Den Faden ziehen"
@@ -3096,6 +3115,9 @@ msgstr "Hotel Leeres Glas"
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
 msgstr "Leere Nari-Gel-Phiole"
+
+msgid "Empty!"
+msgstr "Leer!"
 
 #. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Empty pockets, empty belly. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Emp’y’pock’ts’, emp’y’bell’"
@@ -4911,6 +4933,13 @@ msgstr "Halte auf der Bahn"
 msgid "Hold on tight"
 msgstr "Gut festhalten"
 
+msgid "Hold to gather the net"
+msgstr "Halten, um das Netz zu raffen"
+
+#. data/fight_modes.json: cast_net.hint
+msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
+msgstr "Halte gedrückt, um das Netz zu raffen, zieh dahin, wo du es werfen willst, und lass los: ein längerer Bogen breitet es weiter aus. Zieh es zu, solange die Schatten des Schwarms im Ring sind."
+
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "Halt gedrückt, um Schnur zu geben, lass los zum Werfen. Lande den Köder im Wellenring: die Mitte ist am besten."
@@ -5198,6 +5227,9 @@ msgstr "Er singt seine Beute ans Wasser. Reite die Welle seines Gesangs und halt
 msgid "It sinks back into the deep. A Sanbi bites at once."
 msgstr "Er sinkt zurück in die Tiefe. Sofort beißt ein Sanbi."
 
+msgid "It sinks…"
+msgstr "Es sinkt …"
+
 msgid "It slipped away"
 msgstr "Er ist entwischt"
 
@@ -5417,6 +5449,12 @@ msgstr "Halt Wache!"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Halte den Finger auf dem wandernden Ring. Leg den Finger unter die Box: Die Berührung zählt am Cursor direkt darüber."
 
+msgid "Keeper up, the rest back down"
+msgstr "Guter Fang nach oben, der Rest zurück"
+
+msgid "Kept!"
+msgstr "Behalten!"
+
 #, c-format
 msgid "Kind: %s"
 msgstr "Art: %s"
@@ -5548,6 +5586,9 @@ msgstr "Der Eskorte überlassen"
 #, c-format
 msgid "Left behind: %s"
 msgstr "Zurückgelassen: %s"
+
+msgid "Left too long: the catch has rotted."
+msgstr "Zu lange liegen gelassen: Der Fang ist verdorben."
 
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
@@ -5688,6 +5729,9 @@ msgstr "Hotel Kalkweiß"
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
 msgstr "Schnurwache"
+
+msgid "Line set"
+msgstr "Leine liegt"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "Link kopiert. Füg ihn in eine Nachricht oder einen Beitrag ein."
@@ -6575,6 +6619,9 @@ msgstr "Dort gibt es noch nichts zu fischen."
 msgid "Nothing to take."
 msgstr "Nichts zu holen."
 
+msgid "Nothing worth keeping on it."
+msgstr "Nichts drauf, das sich lohnt."
+
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
@@ -7352,6 +7399,13 @@ msgstr "Ptaina"
 msgid "*ptoo*"
 msgstr "*pfft*"
 
+#. data/fight_modes.json: run_line.hint
+msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
+msgstr "Zieh die Leine Hand über Hand ein: links tippen, dann rechts. Wisch jeden guten Fang nach oben in den Korb und schnipp kleine Fische und Müll zurück nach unten."
+
+msgid "Pull: left, right, left…"
+msgstr "Ziehen: links, rechts, links …"
+
 msgid "Pump"
 msgstr "Pumpen"
 
@@ -7794,9 +7848,20 @@ msgstr "Lauf los"
 msgid "Run for it!"
 msgstr "Nichts wie weg!"
 
+#, c-format
+msgid "Run it from tomorrow, for %d days, before the catch rots."
+msgstr "Hol sie ab morgen ein, %d Tage lang, bevor der Fang verdirbt."
+
+msgid "Run line"
+msgstr "Leine einholen"
+
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
 msgstr "An ihnen vorbeirennen!"
+
+#. data/fight_modes.json: run_line.name
+msgid "Run the Line"
+msgstr "Leine einholen"
 
 msgid "RUN!"
 msgstr "LAUF!"
@@ -8385,6 +8450,13 @@ msgstr "Serrame"
 
 msgid "Services"
 msgstr "Dienste"
+
+#, c-format
+msgid "Set a line or pots here from the boat, and run it on a later trip: from tomorrow, for %d days."
+msgstr "Leg hier vom Boot aus eine Leine oder Reusen aus und hol sie auf einem späteren Ausflug ein: ab morgen, %d Tage lang."
+
+msgid "Set line"
+msgstr "Leine legen"
 
 #, c-format
 msgid "Set sail: %s"
@@ -9524,6 +9596,9 @@ msgstr "Erst mit ihm reden ▶"
 msgid "Talk with them first"
 msgstr "Erst mit ihnen reden"
 
+msgid "Tangle!"
+msgstr "Verheddert!"
+
 msgid "Tap a place to see the way there."
 msgstr "Tippe auf einen Ort, um den Weg dorthin zu sehen."
 
@@ -9967,6 +10042,18 @@ msgstr "Die Legende der Legenden. Sein Pakt mit Sanbis Fischern gilt noch, solan
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "Die Schnur steigt von selbst. Zieh das Netz, um Treibholz und Eis vom Schwimmer wegzuschieben. Sie kommen schnell und langsam, aus allen Richtungen, und die dunklen, schweren brauchen einen kräftigeren Stoß."
 
+msgid "The line set here is ready: pull it up."
+msgstr "Die Leine hier ist bereit: Hol sie ein."
+
+msgid "The line set here was left too long: the catch has rotted, only junk is left on it."
+msgstr "Die Leine hier lag zu lange: Der Fang ist verdorben, nur Müll ist noch dran."
+
+msgid "The line snapped!"
+msgstr "Die Leine ist gerissen!"
+
+msgid "The line's in"
+msgstr "Die Leine ist drin"
+
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
 msgstr "Das bisschen Wasser in einer Cocona, den Rest nimmt das Fruchtfleisch ein. Seine Farbe sagt, was es bewirkt."
@@ -10329,6 +10416,10 @@ msgstr "Wegwerfen"
 
 msgid "Throw back"
 msgstr "Zurückwerfen"
+
+#. data/fight_modes.json: cast_net.name
+msgid "Throw the Cast Net"
+msgstr "Das Wurfnetz werfen"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
@@ -11374,6 +11465,9 @@ msgstr "Herberge Falsche Füße"
 
 msgid "Wrong wood!"
 msgstr "Falsches Holz!"
+
+msgid "Wrong!"
+msgstr "Falsch!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"

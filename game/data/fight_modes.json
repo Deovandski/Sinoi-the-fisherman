@@ -357,6 +357,28 @@
 			"tuning": {"gap": [1.2, 0.7], "air": [1.5, 0.9], "height": [40, 55], "net": [34, 18], "lift": [0.45, 0.2], "late": [0.22, 0.08], "net_speed": [70, 70], "hint": [1, 0], "fill": [0.42, 0.34], "miss": [0.1, 0.15]}
 		},
 		{
+			"id": "cast_net",
+			"name": "Throw the Cast Net",
+			"script": "res://scripts/fight/modes/cast_net.gd",
+			"land_only": true,
+			"fingers": 1,
+			"kind": "slide",
+			"gap": 0,
+			"hint": "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring.",
+			"tuning": {"shadows": [7, 5], "swim": [10, 22], "gather": [0.7, 0.9], "ring": [28, 22], "sink": [0.8, 1.6], "close": [2.6, 1.3], "wind": [0, 10], "aim_speed": [90, 90], "fill": [0.3, 0.25], "each": [0.25, 0.2], "empty": [0.08, 0.12]}
+		},
+		{
+			"id": "run_line",
+			"name": "Run the Line",
+			"script": "res://scripts/fight/modes/run_line.gd",
+			"land_only": true,
+			"fingers": 1,
+			"kind": "tap",
+			"gap": 0,
+			"hint": "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down.",
+			"tuning": {"hooks": [5, 7], "junk": [0.25, 0.45], "pulls": [3, 4], "tangle": [0, 1], "tangle_drain": [0.04, 0.06], "swipe": [10, 10], "fill": [0.75, 0.75], "wrong": [0.08, 0.12], "pace": [0.25, 0.25]}
+		},
+		{
 			"id": "crab_thieves",
 			"name": "Crab Thieves",
 			"script": "res://scripts/fight/modes/crab_thieves.gd",

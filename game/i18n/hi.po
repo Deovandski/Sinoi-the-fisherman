@@ -406,6 +406,10 @@ msgstr "वुड पीपल की रबर जैसी बेल का �
 msgid "A light touch on the float: first a tap on a nibble stops scaring the fish, then it brings the bite sooner, and a missed bite costs less energy."
 msgstr "फ़्लोट पर हल्का स्पर्श: पहले, मछली के कुतरने पर टैप करने से वह नहीं डरती, फिर इससे मछली जल्दी काटती है, और चूके हुए काटे में कम ऊर्जा लगती है।"
 
+#, c-format
+msgid "A line is set here. Run it from tomorrow, for %d days, before the catch rots."
+msgstr "यहाँ एक कटिया-डोरी लगी है। कल से %d दिन के भीतर उसे खींच लो, इससे पहले कि पकड़ सड़ जाए।"
+
 #. data/fish.json: tobilula.description
 msgid "A little flying fish. Keep it inside the wave as it skims and dives."
 msgstr "छोटी उड़न मछली। सरकते और डूबते हुए उसे लहर के अंदर रखो।"
@@ -1175,6 +1179,9 @@ msgstr "%s में घर लौटकर सिनोई मुफ़्त �
 
 msgid "Back into the wave!"
 msgstr "लहर में वापस!"
+
+msgid "Back it goes"
+msgstr "वापस पानी में"
 
 msgid "Back on the ring!"
 msgstr "छल्ले पर वापस!"
@@ -2075,6 +2082,9 @@ msgstr "बंद करें"
 msgid "Close Call"
 msgstr "बाल-बाल बचे"
 
+msgid "Close it!"
+msgstr "बंद करो!"
+
 msgid "Close this card to keep fishing."
 msgstr "मछली पकड़ते रहने के लिए यह कार्ड बंद करो।"
 
@@ -2495,6 +2505,12 @@ msgid "%d hearts with merchants in %d towns"
 msgstr "%d दिल, %d क़स्बों के व्यापारियों के साथ"
 
 #, c-format
+msgid "%d inside!"
+msgid_plural "%d inside!"
+msgstr[0] "%d अंदर!"
+msgstr[1] "%d अंदर!"
+
+#, c-format
 msgid "%d kind"
 msgid_plural "%d kinds"
 msgstr[0] "%d किस्म"
@@ -2891,6 +2907,9 @@ msgstr "मछली को बैकपैक में खींचें, य
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
 msgstr "चम्मच खींचकर पत्तियाँ और टहनियाँ प्याले से दूर धकेलो। भारी वालों को ज़ोर से धकेलो।"
 
+msgid "Drag, then let go to throw"
+msgstr "खींचो, फिर फेंकने के लिए छोड़ो"
+
 #. data/crafting.json: draw_the_line.name (a craft game: how Sinoi makes something)
 msgid "Draw the Line"
 msgstr "धागा खींचो"
@@ -3096,6 +3115,9 @@ msgstr "ख़ाली गिलास होटल"
 #. data/junk.json: junk_empty_nari_gel_vial.name (junk or treasure from the World Lore)
 msgid "Empty Nari Gel Vial"
 msgstr "नरी जेल की ख़ाली शीशी"
+
+msgid "Empty!"
+msgstr "ख़ाली!"
 
 #. data/road_lines.json: Sinoi mumbles on the road (broke). It means: Empty pockets, empty belly. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Emp’y’pock’ts’, emp’y’bell’"
@@ -4911,6 +4933,13 @@ msgstr "लेन पर दबाए रखें"
 msgid "Hold on tight"
 msgstr "कसकर पकड़ें"
 
+msgid "Hold to gather the net"
+msgstr "जाल समेटने के लिए दबाए रखो"
+
+#. data/fight_modes.json: cast_net.hint
+msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
+msgstr "जाल समेटने के लिए दबाए रखो, जहाँ फेंकना हो वहाँ खींचो और छोड़ दो: लंबा चाप उसे ज़्यादा फैलाता है। जब झुंड की परछाइयाँ घेरे के अंदर हों, तब बंद करो।"
+
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr "डोरी छोड़ने के लिए दबाए रखें, फेंकने के लिए छोड़ें। चारा लहर के घेरे के अंदर गिराएँ: बीच सबसे अच्छा।"
@@ -5198,6 +5227,9 @@ msgstr "वह गाकर शिकार को पानी तक बुल
 msgid "It sinks back into the deep. A Sanbi bites at once."
 msgstr "वह वापस गहराई में डूब जाता है। तुरंत एक सनबी काँटा पकड़ती है।"
 
+msgid "It sinks…"
+msgstr "डूब रहा है…"
+
 msgid "It slipped away"
 msgstr "वह फिसल गई"
 
@@ -5417,6 +5449,12 @@ msgstr "पहरा दो!"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "चलते छल्ले पर उंगली टिकाए रखें। उंगली बॉक्स के नीचे रखें: छुअन ठीक ऊपर वाले कर्सर पर गिनी जाती है।"
 
+msgid "Keeper up, the rest back down"
+msgstr "अच्छी ऊपर, बाकी नीचे"
+
+msgid "Kept!"
+msgstr "रख ली!"
+
 #, c-format
 msgid "Kind: %s"
 msgstr "प्रकार: %s"
@@ -5548,6 +5586,9 @@ msgstr "रक्षकों पर छोड़ दें"
 #, c-format
 msgid "Left behind: %s"
 msgstr "छोड़ा गया: %s"
+
+msgid "Left too long: the catch has rotted."
+msgstr "बहुत देर तक छोड़ी: पकड़ सड़ गई।"
 
 #. data/fish.json: topiela.lore
 msgid "Left your catch on the bank overnight? Gone. A Topiela crawled out of the swamp on its fin-legs and sank back into the mud."
@@ -5688,6 +5729,9 @@ msgstr "चूना-सफ़ेद होटल"
 #. data/fight_modes.json: line_guard.name
 msgid "Line Guard"
 msgstr "डोरी की रखवाली"
+
+msgid "Line set"
+msgstr "डोरी लग गई"
 
 msgid "Link copied. Paste it in a message or a post."
 msgstr "लिंक कॉपी हुआ। इसे किसी संदेश या पोस्ट में पेस्ट करें।"
@@ -6575,6 +6619,9 @@ msgstr "वहाँ अभी पकड़ने को कुछ नहीं�
 msgid "Nothing to take."
 msgstr "लेने को कुछ नहीं।"
 
+msgid "Nothing worth keeping on it."
+msgstr "रखने लायक कुछ नहीं।"
+
 #, c-format
 msgid "Nothing yet: the first loan is due in %d day."
 msgid_plural "Nothing yet: the first loan is due in %d days."
@@ -7352,6 +7399,13 @@ msgstr "प्टाइना"
 msgid "*ptoo*"
 msgstr "*थू*"
 
+#. data/fight_modes.json: run_line.hint
+msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
+msgstr "डोरी हाथ-हाथ खींचो: बाएँ, फिर दाएँ टैप करो। हर अच्छी मछली ऊपर टोकरी में सरकाओ, और छोटी मछलियाँ व कचरा नीचे वापस झटको।"
+
+msgid "Pull: left, right, left…"
+msgstr "खींचो: बाएँ, दाएँ, बाएँ…"
+
 msgid "Pump"
 msgstr "पंप"
 
@@ -7794,9 +7848,20 @@ msgstr "भागो!"
 msgid "Run for it!"
 msgstr "भागो!"
 
+#, c-format
+msgid "Run it from tomorrow, for %d days, before the catch rots."
+msgstr "कल से %d दिन के भीतर उसे खींच लो, इससे पहले कि पकड़ सड़ जाए।"
+
+msgid "Run line"
+msgstr "डोरी खींचो"
+
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
 msgstr "उनके पास से दौड़ जाएँ!"
+
+#. data/fight_modes.json: run_line.name
+msgid "Run the Line"
+msgstr "डोरी खींचना"
 
 msgid "RUN!"
 msgstr "भागो!"
@@ -8385,6 +8450,13 @@ msgstr "सेरामे"
 
 msgid "Services"
 msgstr "सेवाएँ"
+
+#, c-format
+msgid "Set a line or pots here from the boat, and run it on a later trip: from tomorrow, for %d days."
+msgstr "नाव से यहाँ डोरी या पिंजरे लगाओ, और अगली बार खींचो: कल से, %d दिन तक।"
+
+msgid "Set line"
+msgstr "डोरी लगाओ"
 
 #, c-format
 msgid "Set sail: %s"
@@ -9524,6 +9596,9 @@ msgstr "पहले उससे बात करो ▶"
 msgid "Talk with them first"
 msgstr "पहले उनसे बात करो"
 
+msgid "Tangle!"
+msgstr "उलझ गई!"
+
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
 
@@ -9967,6 +10042,18 @@ msgstr "दंतकथाओं की दंतकथा। जब तक म�
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
 msgstr "डोर अपने आप ऊपर उठती है। बहती लकड़ी और बर्फ़ को बॉबर से दूर धकेलने के लिए जाल खींचें। वे तेज़ और धीमे, हर कोण से आते हैं, और गहरे भारी टुकड़ों को ज़ोर से धकेलना पड़ता है।"
 
+msgid "The line set here is ready: pull it up."
+msgstr "यहाँ लगी डोरी तैयार है: खींच लो।"
+
+msgid "The line set here was left too long: the catch has rotted, only junk is left on it."
+msgstr "यहाँ लगी डोरी बहुत देर रही: पकड़ सड़ गई, सिर्फ़ कचरा बचा है।"
+
+msgid "The line snapped!"
+msgstr "डोरी टूट गई!"
+
+msgid "The line's in"
+msgstr "डोरी खिंच गई"
+
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
 msgstr "कोकोना में थोड़ा-सा पानी, बाकी गूदा भर देता है। उसका रंग बताता है कि वह क्या करता है।"
@@ -10329,6 +10416,10 @@ msgstr "फेंकें"
 
 msgid "Throw back"
 msgstr "वापस छोड़ें"
+
+#. data/fight_modes.json: cast_net.name
+msgid "Throw the Cast Net"
+msgstr "फेंकने वाला जाल डालो"
 
 #. data/road_events.json: wozen_pack: a choice (a button)
 #. data/road_events.json: pink_winga: a choice (a button)
@@ -11374,6 +11465,9 @@ msgstr "उल्टे पैर हॉस्टल"
 
 msgid "Wrong wood!"
 msgstr "ग़लत लकड़ी!"
+
+msgid "Wrong!"
+msgstr "ग़लत!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (fish_none). It means: Wrong day for that one. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wro’day’fer’da’un’"
