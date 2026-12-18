@@ -22,6 +22,7 @@
 		"'weight' (optional, 1 by default) makes an event rarer or likelier among its region's.",
 		"'egua' ('child'): a tamed Egua left tied behind the cart, his if he has none (with one already, the effect's other parts only).",
 		"The bandit camp left behind came from a friend of Deovandski's and Deovandski (issue #279), and asked for in the West March campaign too.",
+		"'steen' (issue #760), an effect: that many Steen bundles for his habit (he chews one at once if he was going without). Won Forage the Wilds by the road (wild_steen) gives them: Steen grows only in the wild, below about a kilometre up (Flora.md).",
 		"'legend' (issue #828, the road half of #728): word on the road that a legendary fish was seen at a fishing place near the road. It pops up and becomes a quest; for 'legend_rumour.days' days that fish's legends bite 'boost' times as often there."
 	],
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
@@ -133,6 +134,14 @@
 			"choices": [
 				{"text": "Throw them a fish", "do": {"fish_any": -1}},
 				{"text": "Keep watch!", "play": "keep_watch", "win": {}, "lose": {"fish": -1, "energy": -1}}
+			]
+		},
+		{
+			"id": "wild_steen", "kind": "fauna", "good": true, "regions": ["Forway Plains & Roads", "Buhraies Plains", "Freeish Forests", "Sanbi Coast & Swamps"], "weight": 0.8, "source": "Flora.md, Steen (issue #760)",
+			"title": "Wild Steen", "text": "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it.",
+			"choices": [
+				{"text": "Forage for Steen", "play": "forage_the_wilds", "win": {"steen": 2, "xp": 1}, "lose": {"energy": -1}},
+				{"text": "Walk on", "do": {}}
 			]
 		},
 		{

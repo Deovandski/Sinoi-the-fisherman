@@ -401,6 +401,19 @@
 			"tuning": {"sway": [1.8, 1.1], "window": [0.4, 0.25], "raise": [0.8, 0.7], "sink": [0.22, 0.16], "rivals": [2, 2], "rival_skill": [0.35, 0.7]}
 		},
 		{
+			"id": "forage",
+			"name": "Forage the Wilds",
+			"script": "res://scripts/fight/modes/forage.gd",
+			"land_only": true,
+			"ground": "4b3d2c",
+			"ground_lcd": "c8b48c",
+			"fingers": 1,
+			"kind": "tap",
+			"hint": "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment.",
+			"gap": 0,
+			"tuning": {"plants": [11, 14], "steen": [3, 2], "close": [0.2, 0.5], "fill": [0.15, 0.13], "wrong": [0.1, 0.14], "look": [1.6, 2.0], "fooled": [0.15, 0.25]}
+		},
+		{
 			"id": "smoke_read",
 			"name": "Read the Smoke",
 			"script": "res://scripts/fight/modes/smoke_read.gd",

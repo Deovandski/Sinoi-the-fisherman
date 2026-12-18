@@ -487,6 +487,10 @@ msgstr "Semalam di jalan di bawah bintang."
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "Kue roti yang tidak terlalu manis, sebesar dua kepalan tangan."
 
+#. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
+msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
+msgstr "Sepetak tanaman liar di tepi jalan, dan hidung Sinoi berkedut: ada Steen tumbuh di situ, di antara gulma yang mirip sekali."
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "Potongan makhluk Hash dihitung sebagai bukti: %s per buah."
@@ -3384,6 +3388,15 @@ msgstr "Pasta Makanan"
 msgid "FoodShare Inn"
 msgstr "Penginapan Makan Bersama"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Forage for Steen"
+msgstr "Cari Steen"
+
+#. data/fight_modes.json: forage.name
+#. data/land_games.json: forage_the_wilds.name (a land game: Sinoi off the line)
+msgid "Forage the Wilds"
+msgstr "Mencari di Alam Liar"
+
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
 msgstr "Cat hijau hutan"
@@ -4985,6 +4998,9 @@ msgstr "Sampah: %s"
 
 msgid "Just a ripple"
 msgstr "Cuma riak"
+
+msgid "Just a weed"
+msgstr "Cuma gulma"
 
 msgid "Just begun"
 msgstr "Baru mulai"
@@ -6673,6 +6689,11 @@ msgid "Pick up"
 msgstr "Ambil"
 
 #, c-format
+msgid "Picked %d bundle of Steen."
+msgid_plural "Picked %d bundles of Steen."
+msgstr[0] "Memetik %d ikat Steen."
+
+#, c-format
 msgid "Picked: %s"
 msgstr "Dipilih: %s"
 
@@ -7972,6 +7993,9 @@ msgstr[0] "Sinoi langsung mengunyah seikat dan tenang kembali. Steen untuk %d ha
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "Sinoi mengunyah seikat Steen setiap pagi sendiri. Tanpanya dia makin parah setiap hari: pertarungan lebih sulit, tidur buruk, lalu harga jelek. Makin jauh pasar dari Sanbi, makin mahal."
 
+msgid "Sinoi chews one at once. Calm again."
+msgstr "Sinoi langsung mengunyah satu. Tenang lagi."
+
 #, c-format
 msgid "Sinoi cleaned the %s: %s."
 msgstr "Sinoi membersihkan %s: %s."
@@ -8489,6 +8513,10 @@ msgstr "Steen datang dari sekitar Sanbi: makin jauh, makin banyak ongkos jalan y
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "Steen tumbuh liar di sekitar Sanbi, jadi di sini paling murah. Sinoi mengunyah seikat setiap pagi."
 
+#, c-format
+msgid "Steen picked: %d"
+msgstr "Steen dipetik: %d"
+
 msgid "Steen Sellers"
 msgstr "Penjual Steen"
 
@@ -8499,6 +8527,9 @@ msgstr "Batang Steen"
 #. data/junk.json: junk_hash_steen_stick.lore (a line about it)
 msgid "Steen that grew warped by the water. Not even Sinoi will chew it: only scientists buy it, as a curio."
 msgstr "Steen yang tumbuh bengkok di tepi air. Sinoi pun tak mau mengunyahnya: hanya ilmuwan yang membelinya, sebagai barang aneh."
+
+msgid "Steen!"
+msgstr "Steen!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
@@ -10063,6 +10094,10 @@ msgstr "Jalan kaki"
 msgid "Walk down the Cliff Walk"
 msgstr "Turuni Jalur Tebing"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Walk on"
+msgstr "Jalan terus"
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr "Ambil jalan memutar"
@@ -10324,6 +10359,15 @@ msgstr "Bingkai lebar: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "Jendela tepat dan sasaran lebih lebar di gim ritme dan ketuk."
+
+#. data/road_events.json: wild_steen.title (an event on the road; kid friendly, plain words)
+msgid "Wild Steen"
+msgstr "Steen liar"
+
+#. data/fight_modes.json: forage.hint
+#. data/land_games.json: forage_the_wilds.hint (how to play it)
+msgid "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment."
+msgstr "Steen liar bersembunyi di antara gulma yang mirip dengannya. Steen berbentuk kipas tujuh anak daun sempit dengan tepi bergerigi: ketuk untuk memetiknya. Gulma membuang waktu sebentar."
 
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."

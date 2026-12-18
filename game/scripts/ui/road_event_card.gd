@@ -170,6 +170,11 @@ func _line(l: Dictionary) -> Control:
 			if not bool(l.get("packed", true)):
 				found += " " + tr("No room in the backpack: it waits in the hand.")
 			return _label(found, 7, good)
+		"steen":   # wild Steen picked (issue #760)
+			var steen := tr_n("Picked %d bundle of Steen.", "Picked %d bundles of Steen.", n) % n
+			if bool(l.get("chewed", false)):
+				steen += " " + tr("Sinoi chews one at once. Calm again.")
+			return _label(steen, 7, good)
 		"camp":
 			return _label(tr("Sinoi will sleep at the merchants' campfire tonight."), 7, good)
 		"egua":

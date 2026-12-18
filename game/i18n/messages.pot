@@ -539,6 +539,10 @@ msgstr ""
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr ""
 
+#. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
+msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
@@ -3930,6 +3934,15 @@ msgstr ""
 msgid "FoodShare Inn"
 msgstr ""
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Forage for Steen"
+msgstr ""
+
+#. data/fight_modes.json: forage.name
+#. data/land_games.json: forage_the_wilds.name (a land game: Sinoi off the line)
+msgid "Forage the Wilds"
+msgstr ""
+
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
 msgstr ""
@@ -5774,6 +5787,10 @@ msgstr ""
 
 #: scripts/fight/modes/shadow_taps.gd
 msgid "Just a ripple"
+msgstr ""
+
+#: scripts/fight/modes/forage.gd
+msgid "Just a weed"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -7783,6 +7800,13 @@ msgstr ""
 msgid "Pick up"
 msgstr ""
 
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Picked %d bundle of Steen."
+msgid_plural "Picked %d bundles of Steen."
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/road_test.gd
 #, c-format
 msgid "Picked: %s"
@@ -9299,6 +9323,10 @@ msgstr[1] ""
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr ""
 
+#: scripts/ui/road_event_card.gd
+msgid "Sinoi chews one at once. Calm again."
+msgstr ""
+
 #: scripts/ui/craft_panel.gd
 #, c-format
 msgid "Sinoi cleaned the %s: %s."
@@ -9917,6 +9945,11 @@ msgstr ""
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr ""
 
+#: scripts/fight/modes/forage.gd
+#, c-format
+msgid "Steen picked: %d"
+msgstr ""
+
 #: scripts/ui/market_menu.gd
 msgid "Steen Sellers"
 msgstr ""
@@ -9927,6 +9960,10 @@ msgstr ""
 
 #. data/junk.json: junk_hash_steen_stick.lore (a line about it)
 msgid "Steen that grew warped by the water. Not even Sinoi will chew it: only scientists buy it, as a curio."
+msgstr ""
+
+#: scripts/fight/modes/forage.gd
+msgid "Steen!"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -11750,6 +11787,10 @@ msgstr ""
 msgid "Walk down the Cliff Walk"
 msgstr ""
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Walk on"
+msgstr ""
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr ""
@@ -12045,6 +12086,15 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "Wider hit windows and targets in the rhythm and tap games."
+msgstr ""
+
+#. data/road_events.json: wild_steen.title (an event on the road; kid friendly, plain words)
+msgid "Wild Steen"
+msgstr ""
+
+#. data/fight_modes.json: forage.hint
+#. data/land_games.json: forage_the_wilds.hint (how to play it)
+msgid "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment."
 msgstr ""
 
 #. data/achievements.json: road_runner.about

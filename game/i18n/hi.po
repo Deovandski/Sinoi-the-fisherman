@@ -488,6 +488,10 @@ msgstr "तारों के नीचे रास्ते पर एक र
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "ज़्यादा मीठा नहीं, दो मुट्ठी जितना ब्रेड केक।"
 
+#. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
+msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
+msgstr "सड़क किनारे जंगली पौधों का एक झुरमुट, और सिनोई की नाक फड़कती है: उसमें कहीं स्टीन उग रहा है, बिलकुल उसके जैसी दिखने वाली घास-फूस के बीच।"
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "हैश जीव का एक टुकड़ा सबूत गिना जाता है: हर एक %s।"
@@ -3419,6 +3423,15 @@ msgstr "फ़ूड पेस्ट"
 msgid "FoodShare Inn"
 msgstr "खाना-बाँट सराय"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Forage for Steen"
+msgstr "स्टीन ढूँढो"
+
+#. data/fight_modes.json: forage.name
+#. data/land_games.json: forage_the_wilds.name (a land game: Sinoi off the line)
+msgid "Forage the Wilds"
+msgstr "जंगल से बीनना"
+
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
 msgstr "जंगली हरा रंग"
@@ -5028,6 +5041,9 @@ msgstr "कचरा: %s"
 
 msgid "Just a ripple"
 msgstr "बस एक लहर"
+
+msgid "Just a weed"
+msgstr "बस खरपतवार"
 
 msgid "Just begun"
 msgstr "अभी शुरू"
@@ -6720,6 +6736,12 @@ msgid "Pick up"
 msgstr "उठाएँ"
 
 #, c-format
+msgid "Picked %d bundle of Steen."
+msgid_plural "Picked %d bundles of Steen."
+msgstr[0] "स्टीन का %d गट्ठा तोड़ा।"
+msgstr[1] "स्टीन के %d गट्ठे तोड़े।"
+
+#, c-format
 msgid "Picked: %s"
 msgstr "चुना: %s"
 
@@ -8025,6 +8047,9 @@ msgstr[1] "सिनोई तुरंत एक गट्ठर चबात�
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "सिनोई हर सुबह अपने आप स्टीन का एक गट्ठर चबाता है। उसके बिना वह हर दिन बिगड़ता जाता है: कठिन लड़ाइयाँ, ख़राब नींद, फिर कम दाम। बाज़ार सनबी से जितना दूर, उतना महँगा।"
 
+msgid "Sinoi chews one at once. Calm again."
+msgstr "सिनोई तुरंत एक चबाता है। फिर से शांत।"
+
 #, c-format
 msgid "Sinoi cleaned the %s: %s."
 msgstr "सिनोई ने %s साफ़ की: %s।"
@@ -8544,6 +8569,10 @@ msgstr "स्टीन सनबी के आसपास से आता ह
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "स्टीन सनबी के आसपास जंगली उगता है, इसलिए यहाँ सबसे सस्ता है। सिनोई हर सुबह एक गट्ठर चबाता है।"
 
+#, c-format
+msgid "Steen picked: %d"
+msgstr "तोड़ा गया स्टीन: %d"
+
 msgid "Steen Sellers"
 msgstr "स्टीन विक्रेता"
 
@@ -8554,6 +8583,9 @@ msgstr "स्टीन की डंडी"
 #. data/junk.json: junk_hash_steen_stick.lore (a line about it)
 msgid "Steen that grew warped by the water. Not even Sinoi will chew it: only scientists buy it, as a curio."
 msgstr "पानी के किनारे टेढ़ा उगा स्टीन। सिनोई भी इसे नहीं चबाता: इसे सिर्फ़ वैज्ञानिक ख़रीदते हैं, अजूबे के तौर पर।"
+
+msgid "Steen!"
+msgstr "स्टीन!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
@@ -10119,6 +10151,10 @@ msgstr "पैदल"
 msgid "Walk down the Cliff Walk"
 msgstr "चट्टान की सीढ़ियाँ उतरें"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Walk on"
+msgstr "आगे बढ़ो"
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr "लंबा घुमावदार रास्ता लें"
@@ -10382,6 +10418,15 @@ msgstr "चौड़ा फ़्रेम: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "ताल और टैप वाले खेलों में निशाने और लक्ष्य बड़े।"
+
+#. data/road_events.json: wild_steen.title (an event on the road; kid friendly, plain words)
+msgid "Wild Steen"
+msgstr "जंगली स्टीन"
+
+#. data/fight_modes.json: forage.hint
+#. data/land_games.json: forage_the_wilds.hint (how to play it)
+msgid "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment."
+msgstr "जंगली स्टीन अपने जैसी दिखने वाली खरपतवार में छिपा है। स्टीन किनारों पर दाँतेदार सात पतली पत्तियों का पंखा है: तोड़ने के लिए उस पर टैप करो। खरपतवार पर एक पल बर्बाद होता है।"
 
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."

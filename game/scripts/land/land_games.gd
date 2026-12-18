@@ -56,6 +56,13 @@ static func rules(id := "") -> Dictionary:
 	}
 
 
+## The game's tuning for `season` (its "seasons", #760: Forage the Wilds'
+## look-alikes come closer as the year goes on), to pass as overrides; {}
+## when it has none.
+static func season_tuning(id: String, season: String) -> Dictionary:
+	return (entry(id).get("seasons", {}) as Dictionary).get(season, {}).duplicate()
+
+
 ## Whether land games (and craft games) play in the wide frame (#733;
 ## Deovandski approved "an optional wider frame for land games that breaks
 ## out of the fight box"): off until Dev Mode › Games › Wide frame turns it

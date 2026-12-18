@@ -487,6 +487,10 @@ msgstr "คืนหนึ่งบนถนนใต้แสงดาว"
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "ขนมปังเค้กไม่หวานมาก ขนาดสองกำปั้น"
 
+#. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
+msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
+msgstr "พืชป่าดงหนึ่งข้างทาง จมูกของซีนอยกระตุก: มีสตีนขึ้นอยู่ตรงไหนสักแห่งในนั้น ปนกับวัชพืชที่หน้าตาเหมือนกันเปี๊ยบ"
+
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr "ชิ้นส่วนสัตว์แฮชนับเป็นหลักฐาน: ชิ้นละ %s"
@@ -3384,6 +3388,15 @@ msgstr "อาหารแป้งเปียก"
 msgid "FoodShare Inn"
 msgstr "โรงเตี๊ยมแบ่งอาหาร"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Forage for Steen"
+msgstr "หาสตีน"
+
+#. data/fight_modes.json: forage.name
+#. data/land_games.json: forage_the_wilds.name (a land game: Sinoi off the line)
+msgid "Forage the Wilds"
+msgstr "เก็บของป่า"
+
 #. data/styles.json: green_boat.name (a look sold at a style shop)
 msgid "Forest green paint"
 msgstr "สีเขียวป่า"
@@ -4985,6 +4998,9 @@ msgstr "ขยะ: %s"
 
 msgid "Just a ripple"
 msgstr "แค่ระลอกน้ำ"
+
+msgid "Just a weed"
+msgstr "แค่วัชพืช"
 
 msgid "Just begun"
 msgstr "เพิ่งเริ่ม"
@@ -6673,6 +6689,11 @@ msgid "Pick up"
 msgstr "หยิบ"
 
 #, c-format
+msgid "Picked %d bundle of Steen."
+msgid_plural "Picked %d bundles of Steen."
+msgstr[0] "เก็บสตีนได้ %d มัด"
+
+#, c-format
 msgid "Picked: %s"
 msgstr "เลือกแล้ว: %s"
 
@@ -7972,6 +7993,9 @@ msgstr[0] "ซีนอยเคี้ยวไปหนึ่งมัดทั
 msgid "Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."
 msgstr "ซีนอยเคี้ยวสตีนหนึ่งมัดทุกเช้าเอง ถ้าไม่มี เขาจะแย่ลงทุกวัน: การต่อสู้ยากขึ้น นอนไม่หลับ แล้วก็ขายได้ราคาต่ำ ตลาดยิ่งไกลจากซันบี ยิ่งแพง"
 
+msgid "Sinoi chews one at once. Calm again."
+msgstr "ซีนอยเคี้ยวทันทีหนึ่งมัด กลับมาสงบแล้ว"
+
 #, c-format
 msgid "Sinoi cleaned the %s: %s."
 msgstr "ซีนอยชำแหละ%sแล้ว: %s"
@@ -8489,6 +8513,10 @@ msgstr "สตีนมาจากรอบซันบี: ยิ่งไก�
 msgid "Steen grows wild around Sanbi, so it's cheapest here. Sinoi chews a bundle every morning."
 msgstr "สตีนขึ้นเองรอบซันบี ที่นี่จึงถูกที่สุด ซีนอยเคี้ยวหนึ่งมัดทุกเช้า"
 
+#, c-format
+msgid "Steen picked: %d"
+msgstr "สตีนที่เก็บได้: %d"
+
 msgid "Steen Sellers"
 msgstr "คนขายสตีน"
 
@@ -8499,6 +8527,9 @@ msgstr "ก้านสตีน"
 #. data/junk.json: junk_hash_steen_stick.lore (a line about it)
 msgid "Steen that grew warped by the water. Not even Sinoi will chew it: only scientists buy it, as a curio."
 msgstr "สตีนที่โตบิดเบี้ยวริมน้ำ ขนาดซีนอยยังไม่เคี้ยว มีแต่นักวิทยาศาสตร์ที่ซื้อ เป็นของแปลก"
+
+msgid "Steen!"
+msgstr "สตีน!"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_bad). It means: Steen! A single ball's worth of Steen! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STEEN’! SIN’BAL’O’STEEN’!"
@@ -10063,6 +10094,10 @@ msgstr "เดิน"
 msgid "Walk down the Cliff Walk"
 msgstr "เดินลงทางเดินหน้าผา"
 
+#. data/road_events.json: wild_steen: a choice (a button)
+msgid "Walk on"
+msgstr "เดินต่อ"
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Walk the long way round"
 msgstr "เดินอ้อมทางไกล"
@@ -10324,6 +10359,15 @@ msgstr "กรอบกว้าง: %s"
 
 msgid "Wider hit windows and targets in the rhythm and tap games."
 msgstr "ช่วงจังหวะและเป้าหมายกว้างขึ้นในเกมจังหวะและเกมแตะ"
+
+#. data/road_events.json: wild_steen.title (an event on the road; kid friendly, plain words)
+msgid "Wild Steen"
+msgstr "สตีนป่า"
+
+#. data/fight_modes.json: forage.hint
+#. data/land_games.json: forage_the_wilds.hint (how to play it)
+msgid "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment."
+msgstr "สตีนป่าซ่อนอยู่ในวัชพืชที่หน้าตาคล้ายกัน สตีนเป็นใบย่อยแคบเจ็ดใบเรียงเป็นรูปพัด ขอบหยักเป็นฟันเลื่อย แตะเพื่อเก็บ แตะวัชพืชจะเสียเวลาไปนิดหนึ่ง"
 
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."

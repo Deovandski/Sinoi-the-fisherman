@@ -62,6 +62,7 @@ func _init() -> void:
 	_patch_the_boat()
 	_read_the_smoke()
 	_territory_snipping()
+	_forage_the_wilds()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -621,6 +622,53 @@ func _territory_snipping() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "territory_snipping", "land": true}, 3, 5, 970 + i).caught)
 	_check(won >= 6, "a thoughtful thrower wins most nights on the tavern's difficulty (%d of 10)" % won)
+
+
+## Forage the Wilds (#760): Steen among look-alike weeds, told by shape;
+## played by the road, won it gives Steen bundles; closer weeds later in
+## the year.
+func _forage_the_wilds() -> void:
+	_check(FightCatalog.land_only("forage") and LandGames.entry("forage_the_wilds").engine == "forage", "Forage the Wilds is a land game on its own engine")
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var wild: Array = events.filter(func(e): return str(e.id) == "wild_steen")
+	_check(wild.size() == 1 and (wild[0].choices as Array).any(func(c): return str(c.get("play", "")) == "forage_the_wilds" and int(c.get("win", {}).get("steen", 0)) > 0), "wild Steen by the road plays it, and a win gives Steen")
+	var mode: FightMode = FightCatalog.create("forage", 120.0, {"seed": 6}, 0.3)
+	var steen: Array = mode.plants.filter(func(p): return str(p.kind) == "steen")
+	_check(steen.size() >= 2 and steen.size() < mode.plants.size(), "a patch has a few Steen among weeds")
+	_check(mode.targets().is_empty(), "nothing points at the Steen: telling it apart is the game")
+	var weed: Dictionary = mode.plants.filter(func(p): return str(p.kind) != "steen")[0]
+	_check(mode.touch(0, weed.at, true) < 0.0, "a weed drains the meter")
+	_check(is_zero_approx(mode.touch(0, weed.at, true)), "the same shaking weed again costs nothing more")
+	var left: int = mode.steen_left()
+	_check(mode.touch(0, steen[0].at, true) > 0.0 and mode.steen_left() == left - 1, "a Steen fills it and is picked")
+	_check(is_zero_approx(mode.touch(0, Vector2(-50, -50), true)), "bare ground does nothing")
+	var patch: Array = mode.plants.duplicate()
+	for p in mode.plants.filter(func(q): return str(q.kind) == "steen"):
+		mode.touch(0, p.at, true)
+	_check(mode.picked == steen.size() and mode.plants != patch and mode.steen_left() > 0, "every Steen picked, a new patch grows")
+	# Only the shape tells: every plant is the same green, give or take.
+	var tints: Array = mode.plants.map(func(p): return absf(float(p.tint)))
+	_check(tints.all(func(t): return t <= 0.06), "no colour tell")
+	# Later in the year, closer look-alikes.
+	var spring := LandGames.season_tuning("forage_the_wilds", "spring")
+	var winter := LandGames.season_tuning("forage_the_wilds", "winter")
+	_check(float(winter.close) > float(spring.close), "winter's weeds look more like Steen than spring's")
+	var near := 0
+	var far := 0
+	for i in 10:
+		var w: FightMode = FightCatalog.create("forage", 120.0, winter.merged({"seed": 60 + i}), 0.3)
+		var sp: FightMode = FightCatalog.create("forage", 120.0, spring.merged({"seed": 60 + i}), 0.3)
+		near += w.plants.filter(func(p): return str(p.kind) in ["fan5", "broad7"]).size()
+		far += sp.plants.filter(func(p): return str(p.kind) in ["fan5", "broad7"]).size()
+	_check(near > far, "more close look-alikes in winter (%d) than spring (%d)" % [near, far])
+	# A win's Steen goes to his habit, and he chews one if he went without.
+	var save := {"play": {"steen": {"sticks": 0, "without": 2}}}
+	var lines := RoadEvents.apply(save, {"steen": 2}, RandomNumberGenerator.new())
+	_check(Steen.sticks(save) == 1 and Steen.without(save) == 0 and lines[0].what == "steen" and lines[0].chewed, "two bundles: he chews one at once and keeps one")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "forage_the_wilds", "land": true}, 3, 5, 990 + i).caught)
+	_check(won >= 7, "a careful forager fills his pocket most times on the road's difficulty (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

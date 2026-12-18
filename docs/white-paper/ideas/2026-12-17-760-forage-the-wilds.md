@@ -1,0 +1,6 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | Forage the Wilds: spot wild Steen among look-alike weeds and tap to pick it (#760, L13) | Claude (minigame proposals doc), approved by Deovandski 2026-12-13 | Kept | Steen only grows wild (Flora.md), and Sinoi's habit needs it | [13](../13-land-games.md) |
+| 2026-12-17 | Look-alikes differ by shape only: every plant is the same green, give or take; nothing points at the Steen | Claude, from the ticket's "differ by shape, not only colour" | Kept | A colour tell would shut out colour-blind players and make the game a colour match *(inferred)* | [13](../13-land-games.md) |
+| 2026-12-17 | Closer look-alikes later in the year, through a land game's `seasons` tuning | Claude, from the ticket's "closer look-alikes, by season" | Kept | One small field any land game can use, passed by the road for the day's season *(inferred)* | [13](../13-land-games.md) |
+| 2026-12-17 | Played on the road (Wild Steen, a good event); a win gives 2 Steen bundles for his habit and 1 XP, a loss an energy bar | Claude | Kept | Steen grows by the road in the wild; the reward feeds the habit the ticket names. Selling Steen waits for a way to sell it *(inferred)* | [13](../13-land-games.md) |

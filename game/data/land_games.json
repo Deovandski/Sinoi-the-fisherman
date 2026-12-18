@@ -26,6 +26,8 @@
 		"Read the Smoke (issue #766): a Nari signal bomb's coloured smoke, or bandits faking one (the lore's signal colours: red help, cyan done, green safe, yellow retreat); a real one puffs steady, round and true, a fake stutters, comes out lumpy and is a little off-colour (its own engine, smoke_read). The road plays it before bandits could be waiting (road_events.json nari_smoke).",
 		"Territory Snipping (issue #746): the World Lore's dart game, on the board HusbandOutWorld's Playground plays it on (its content/territory-snipping.json): 10 darts each, 25 seconds, everyone at once; a dart claims its territory, a dart where the other's is cancels both, and the smaller the territory, the more it's worth (its own engine, territory_snip). Its meter is who's ahead, so it starts half full.",
 		"A tavern game may have 'rivals': how many regulars it has, each with a habit to learn (Territory Snipping's 0 goes for the centre, 1 for the big outer ground, 2 works one side). Each town has its own regular, the same every night.",
+		"Forage the Wilds (issue #760): wild Steen among look-alike weeds, told only by its shape (its own engine, forage); won on the road, Sinoi picks Steen bundles (road_events.json wild_steen).",
+		"A land game may have 'seasons': tuning for each season, over its own, when the road plays it (Forage the Wilds' look-alikes come closer as the year goes on).",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -106,6 +108,15 @@
 			"hint": "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once.",
 			"start": 0.5,
 			"time": 25,
+			"tuning": {}
+		},
+		{
+			"id": "forage_the_wilds",
+			"hero": "sinoi",
+			"name": "Forage the Wilds",
+			"engine": "forage",
+			"hint": "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment.",
+			"seasons": {"spring": {"close": 0.1}, "summer": {"close": 0.25}, "fall": {"close": 0.45}, "winter": {"close": 0.65}},
 			"tuning": {}
 		},
 		{

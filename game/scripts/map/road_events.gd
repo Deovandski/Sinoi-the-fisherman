@@ -315,7 +315,7 @@ static func encounters(start_day: int, trip: Dictionary, cut := 0.0, lamp := fal
 
 ## Applies an event's effects to the save; returns what happened, for the
 ## screen to say: [{"what": "pearls" | "fish" | "tackle" | "xp" | "energy" |
-## "days" | "trinket" | "camp" | "egua" | "catch" | "lent" | "found" | "nothing", "amount": int, "name": String}].
+## "days" | "trinket" | "camp" | "egua" | "catch" | "lent" | "found" | "steen" | "nothing", "amount": int, "name": String}].
 ## A night lost ("days") and tonight's camp ("camp") are only reported: the
 ## journey screen sleeps them.
 static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenerator) -> Array:
@@ -391,6 +391,11 @@ static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenera
 			out.append({"what": "lent", "amount": int(lent.amount), "due": int(lent.due)})
 		else:
 			out.append({"what": "nothing", "name": "lend"})
+	# Wild Steen picked (issue #760): bundles for his habit; he chews one at
+	# once if he was going without.
+	if int(effects.get("steen", 0)) > 0:
+		var chewed := Steen.add(save, int(effects.steen))
+		out.append({"what": "steen", "amount": int(effects.steen), "chewed": chewed})
 	if int(effects.get("trinket", 0)) > 0:
 		var all := Roundies.trinkets()
 		if not all.is_empty():
