@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The game's share plugin (issue #215). No permissions: the share sheet needs none,
+     and the photos are handed over through a provider of our own, read-only, for
+     files in the app's own cache only. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- How Godot finds the plugin (Godot Android plugins v2). -->
+        <meta-data
+            android:name="org.godotengine.plugin.v2.SinoiShare"
+            android:value="com.wizarddeo.sinoishare.SinoiShare" />
+        <provider
+            android:name="com.wizarddeo.sinoishare.SinoiShareFiles"
+            android:authorities="${applicationId}.sinoishare"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

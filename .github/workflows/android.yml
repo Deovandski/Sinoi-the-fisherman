@@ -9,9 +9,9 @@ name: Android debug build
 on:
   push:
     branches: [main]
-    paths: ["game/**", "tools/get_godot.py", "tools/godot.sha512", ".github/workflows/**"]
+    paths: ["game/**", "android/**", "tools/get_godot.py", "tools/godot.sha512", "tools/android_build.py", ".github/workflows/**"]
   pull_request:
-    paths: ["game/**", "tools/get_godot.py", "tools/godot.sha512", ".github/workflows/**"]
+    paths: ["game/**", "android/**", "tools/get_godot.py", "tools/godot.sha512", "tools/android_build.py", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -52,7 +52,23 @@ jobs:
       - name: Install Android build tools
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "build-tools;35.0.1" "platforms;android-35"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "build-tools;36.1.0" "platforms;android-36"   # Godot 4.7.2's build template (config.gradle)
+
+      # Gradle's downloads, kept between runs. Every file in it is still checked against the
+      # verification-metadata.xml files on each build, so the cache can't slip anything in.
+      - name: Cache Gradle downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ hashFiles('android/**/verification-metadata.xml', 'android/sinoi-share/gradle/wrapper/gradle-wrapper.properties') }}
+
+      # The game's own Android plugin, the phone's share sheet (issue #215), and Godot's build
+      # template from the checked export templates. Gradle runs only its pinned, checked
+      # wrapper and download, and every library is checked against the repo's checksums.
+      - name: Build the share plugin and install the Android build template
+        run: python3 tools/android_build.py
 
       - name: Import project (also creates editor settings)
         run: ~/godot/godot --headless --path game --import
@@ -97,9 +113,17 @@ jobs:
           test -f build/android/sinoi-the-fisherman-debug.apk
           ls -la build/android
 
+      - name: The share plugin is in the app, with no permissions
+        run: |
+          "$ANDROID_HOME/build-tools/36.1.0/aapt2" dump xmltree --file AndroidManifest.xml build/android/sinoi-the-fisherman-debug.apk \
+            | grep -q 'org.godotengine.plugin.v2.SinoiShare'
+          if "$ANDROID_HOME/build-tools/36.1.0/aapt2" dump permissions build/android/sinoi-the-fisherman-debug.apk | grep -q 'uses-permission'; then
+            echo "The app asks for a permission"; exit 1
+          fi
+
       - name: Show package, SDK levels and permissions
         run: |
-          "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump badging build/android/sinoi-the-fisherman-debug.apk \
+          "$ANDROID_HOME/build-tools/36.1.0/aapt2" dump badging build/android/sinoi-the-fisherman-debug.apk \
             | grep -E "^package:|sdkVersion|targetSdkVersion|uses-permission|application-label:" || true
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -11,7 +11,7 @@ One Godot 4.7 project (`game/`) builds both versions:
 ## Tools
 
 - [Godot 4.7.x](https://godotengine.org) standard build (not .NET), plus its export templates (Editor > Manage Export Templates > Download). Or let `python3 tools/get_godot.py --templates web android` fetch the exact version CI uses into `~/godot` (Windows, macOS and Linux): it installs a download only when its SHA-512 matches `tools/godot.sha512` (see "What the builds trust" below).
-- For Android: OpenJDK 17 (e.g. Eclipse Temurin) and the Android SDK (Android Studio's SDK Manager: platform-tools, build-tools 35.0.1, platform 35 and 36, command-line tools). In Godot: Editor > Editor Settings > Export > Android, set the Java SDK and Android SDK paths.
+- For Android: OpenJDK 17 (e.g. Eclipse Temurin) and the Android SDK (Android Studio's SDK Manager: platform-tools, build-tools 36.1.0, platform 36, command-line tools), with `ANDROID_HOME` set to it. In Godot: Editor > Editor Settings > Export > Android, set the Java SDK and Android SDK paths. The app is a **Gradle build** (#215): run `python3 tools/android_build.py` once before exporting (see "Android debug build").
 
 ## Run and test
 
@@ -105,12 +105,13 @@ Nothing the website or the game does reaches another site by itself, and CI only
 
 - **Godot:** `python3 tools/get_godot.py` downloads the editor and the export templates from Godot's GitHub releases and installs a file only when its SHA-512 matches the line for it in `tools/godot.sha512`. A swapped, damaged or cut-off download stops the build and is deleted. Both workflows use it, and they cache what it installed under a key made from that file. The file is also the one place the Godot version is written (the stats page reads it from there). To change the version: `python3 tools/get_godot.py --pin 4.7.3-stable`, compare the new lines with the release's `SHA512-SUMS.txt` on GitHub, and commit the change. `sha512sum --check tools/godot.sha512` checks files you downloaded yourself.
 - **GitHub Actions:** every `uses:` in `.github/workflows/` names a commit, with the release in a comment (`actions/checkout@3d3c… # v7.0.1`). A tag like `@v7` can be moved to other code; a commit can't. `python3 tools/pin_actions.py --write` pins a newly added action, `--update` (with `--write`) moves them all to the newest release of the same major version, and CI runs `--check`. Run `--update` now and then: GitHub retires old Node versions and warns first.
+- **Gradle (the Android app, #215):** the plugin (`android/sinoi-share/`) and Godot's build template use Gradle 8.11.1 through Gradle's own wrapper jar (its SHA-256 from gradle.org's release checksums, checked by `tools/android_build.py`), and the Gradle download is pinned with `distributionSha256Sum`. Every library and Gradle plugin they fetch from Google's and Maven Central's repositories is checked against `android/sinoi-share/gradle/verification-metadata.xml` and `android/godot-build/verification-metadata.xml` (Gradle's dependency verification): a library that isn't listed, or doesn't match, stops the build. Those checksums were written by Gradle from the first download (`--write-verification-metadata sha256`; `python3 tools/android_build.py --write-verification` for the template's) and are kept from then on. After a Godot or Gradle upgrade, write them again and read the diff before committing it. The Android SDK comes from Google's `sdkmanager`, which checks each package against Google's own list.
 - **Outside contacts:** `python3 tools/check_outbound.py --config tools/outbound.json` lists every file the pages load from another site (none), every network request and link-opening call in `site/` and `game/scripts/`, and every outside site a link goes to. With `--check` (CI) it fails on anything not agreed in `tools/outbound.json`: a file loaded from another site, a link to a site that isn't listed there and named in `PRIVACY.md`, or a file whose number of requests or link-opening calls changed. It reads the source, not the exported engine in `site/play/`.
 
 ## Google Play achievements (later)
 
 The achievements (`game/data/achievements.json`, issue #136) already unlock in the game. To send them to Google Play Games as well:
-1. In Google Play Console, create each achievement with the same name and description. Make the ones with a goal over 1 **incremental**, with that many steps. Use the same points (970 of Play's 1,000). Mark the ones with `"hidden": true` as **Hidden**, the rest as **Revealed**. The translations are already in `game/i18n/<lang>.po`, for Play's localized names and descriptions.
+1. In Google Play Console, create each achievement with the same name and description. Make the ones with a goal over 1 **incremental**, with that many steps. Use the same points (all of Play's 1,000: a new achievement's points come from another's). Mark the ones with `"hidden": true` as **Hidden**, the rest as **Revealed**. The translations are already in `game/i18n/<lang>.po`, for Play's localized names and descriptions.
 2. Copy each achievement ID that Play gives into its `play_games_id` in `achievements.json`.
 3. Add a Play Games Services plugin for Godot 4 to the Android export. `game/scripts/achievements/play_games.gd` finds the plugin by its engine singleton, then unlocks achievements (or sets their steps) as they happen.
 
@@ -124,6 +125,15 @@ The web build and phones without Play keep working as they do now.
 The medals are the game's own (`game/scripts/achievements/medals.gd`), drawn by `game/tests/store_medals.gd`: nothing is drawn twice. `--sheet` also redraws `docs/art/mock/achievements.png` for the illustrator.
 
 ## Android debug build (test phones)
+
+The app is built with Gradle so it can carry the game's own Android plugin, the phone's share sheet (#215; `android/sinoi-share/`, a few lines of Java). Before the first export, and after a Godot upgrade:
+
+```
+python3 tools/get_godot.py --templates android    # the export templates, checked
+python3 tools/android_build.py                    # builds the plugin, installs Godot's build template into game/android/
+```
+
+`android_build.py` builds `sinoi-share.aar` into `game/addons/sinoi_share/bin/` (the export plugin there adds it to the app) and installs Godot's Android build template from the checked export templates, with its Gradle pinned like the plugin's (see "What the builds trust"). Without the AAR the app still builds, and its Share button saves the picture or copies the link instead. Both folders are ignored by git.
 
 Godot creates a debug keystore automatically the first time you export. With a phone in developer mode and USB debugging on:
 
@@ -149,7 +159,7 @@ Release signing happens **only on the maintainer's machine**. The release keysto
    ```
    keytool -genkeypair -v -keystore ~/keys/sinoi-release.keystore -alias sinoi -keyalg RSA -keysize 2048 -validity 10000
    ```
-2. In the Android preset, enable **Gradle build** (Project > Install Android Build Template) and set the export format to **AAB**. The installed `game/android/` folder is ignored by git.
+2. Run `python3 tools/android_build.py` (the preset already uses the **Gradle build**; don't use Project > Install Android Build Template, which installs it without the pinned Gradle), and set the export format to **AAB**. The installed `game/android/` folder is ignored by git.
 3. Provide the keystore through environment variables (preferred) instead of typing it into the preset:
    ```
    export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=~/keys/sinoi-release.keystore

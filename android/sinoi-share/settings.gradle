@@ -1,0 +1,24 @@
+// The game's own Android plugin (issue #215): the phone's share sheet for the
+// game's link and the Journal's photos. Builds sinoi-share.aar, which the
+// export plugin in game/addons/sinoi_share/ adds to the Android build.
+//
+//   ./gradlew assembleRelease     (then tools/android_build.py copies the AAR)
+//
+// Every download is checked: the Gradle distribution against
+// gradle/wrapper/gradle-wrapper.properties' distributionSha256Sum, every library
+// against gradle/verification-metadata.xml.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "sinoi-share"
