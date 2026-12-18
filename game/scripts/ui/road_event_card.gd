@@ -80,7 +80,7 @@ func show_event(e: Dictionary, choices: Array) -> void:
 			b = Money.button(words + ": %s", [int(choice.price)], func(): chosen.emit(choice), 8)
 		else:
 			b = Button.new()
-			b.text = ("▶ " + words) if choice.has("play") else words
+			b.text = ("▶ " + words) if choice.has("play") or choice.has("festival") else words
 			b.add_theme_font_size_override("font_size", 8)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.pressed.connect(func(): chosen.emit(choice))

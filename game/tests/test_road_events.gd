@@ -44,6 +44,8 @@ func _init() -> void:
 		for c in e.choices:
 			if c.has("play"):
 				_check(not LandGames.entry(str(c.play)).is_empty() and c.has("win") and c.has("lose"), "%s: '%s' plays a land game" % [e.id, c.text])
+			elif c.has("festival"):   # a festival's three games (#765)
+				_check(not Festival.entry(str(c.festival)).is_empty(), "%s: '%s' plays a festival's games" % [e.id, c.text])
 			else:
 				_check(c.has("do"), "%s: '%s' does something" % [e.id, c.text])
 	for region in regions:

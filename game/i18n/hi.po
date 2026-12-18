@@ -462,6 +462,9 @@ msgstr "नया गेम शुरू हो गया।"
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr "गेम ओवर के बाद की तरह नया गेम शुरू होता है: बटुआ, कर्ज़, सामान और तारीख फिर से शुरू होते हैं। वह उपलब्धियाँ, डायरी, अपना XP और व्यापारियों के दिल रखता है।"
 
+msgid "A new record!"
+msgstr "नया रिकॉर्ड!"
+
 msgid "A night at the road inn."
 msgstr "रास्ते की सराय में एक रात।"
 
@@ -3189,9 +3192,16 @@ msgstr "भू’ल’जा’"
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr "सचमुच पुरानी ब्रेड से बनी। सस्ती, और स्वाद बहुत बदलता है।"
 
+msgid "Festival"
+msgstr "उत्सव"
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
 msgstr "मेले का दोस्त"
+
+#, c-format
+msgid "Festival score: %d"
+msgstr "उत्सव के अंक: %d"
 
 #, c-format
 msgid "Fewer %s."
@@ -4039,6 +4049,10 @@ msgstr "बढ़िया"
 msgid "Great Hunter Hotel"
 msgstr "महान शिकारी होटल"
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr "महान शिकारी प्रतियोगिता"
+
 msgid "Great shaking!"
 msgstr "बढ़िया हिलाया!"
 
@@ -4674,6 +4688,10 @@ msgstr "उसकी एगुआ किराया आधा कर देत�
 msgid "His Egua, bare-backed."
 msgstr "सिनोई की एगुआ, बिना काठी।"
 
+#, c-format
+msgid "His record: %d points."
+msgstr "उसका रिकॉर्ड: %d अंक।"
+
 msgid "His Winga mail is on its way."
 msgstr "उसकी विंगा डाक रास्ते में है।"
 
@@ -5107,6 +5125,10 @@ msgstr "गहना"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "शामिल हों"
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
+msgstr "खेलों में हिस्सा लो"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -7022,6 +7044,10 @@ msgstr "उत्तम समय"
 msgid "Prime Work"
 msgstr "उत्तम काम"
 
+#, c-format
+msgid "Prize: %d pearls."
+msgstr "इनाम: %d पर्ल।"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "प्टाइना"
@@ -7646,6 +7672,10 @@ msgid "%s: fewer bite"
 msgstr "%s: कम चारा पकड़ती हैं"
 
 #, c-format
+msgid "%s: game %d of %d"
+msgstr "%s: खेल %d में से %d"
+
+#, c-format
 msgid "%s: more bite"
 msgstr "%s: ज़्यादा चारा पकड़ती हैं"
 
@@ -7881,6 +7911,14 @@ msgstr "वैज्ञानिक"
 msgid "Scorched!"
 msgstr "जल गया!"
 
+#, c-format
+msgid "Score so far: %d"
+msgstr "अब तक के अंक: %d"
+
+#, c-format
+msgid "Score: %d (%s)"
+msgstr "अंक: %d (%s)"
+
 msgid "*scribble scribble*"
 msgstr "*घसीट घसीट*"
 
@@ -8052,6 +8090,10 @@ msgstr "हिलाना"
 msgid "Shake and follow games play by holding a finger down."
 msgstr "हिलाने और पीछा करने वाले खेल एक उँगली टिकाए रखकर खेले जाते हैं।"
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr "पेट हिलाओ उत्सव"
+
 msgid "Shake the phone"
 msgstr "फ़ोन हिलाएँ"
 
@@ -8157,6 +8199,9 @@ msgstr "देखें गेम क्या जोड़ता है"
 
 msgid "Sinoi"
 msgstr "सिनोई"
+
+msgid "Sinoi already took part this year. Come back next year."
+msgstr "सिनोई इस साल हिस्सा ले चुका है। अगले साल फिर आना।"
 
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "सिनोई आज यहाँ एक पारी कर चुका है। कल फिर आना।"
@@ -9805,6 +9850,9 @@ msgstr "उनकी बारी..."
 msgid "Theirs!"
 msgstr "उनकी!"
 
+msgid "There's no festival here today."
+msgstr "आज यहाँ कोई उत्सव नहीं है।"
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "यहाँ बाज़ार नहीं है। एक क्रूरो मछली के बदले दूसरी मछली या ख़ज़ाना देता है, दिन में कुछ सौदे।"
 
@@ -10333,6 +10381,10 @@ msgstr "यात्रा में जब भी काँटे पर चा
 msgid "Very sad"
 msgstr "बहुत उदास"
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr "गाँव का उत्सव"
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr "5 जगहों पर जाएँ।"
@@ -10624,6 +10676,10 @@ msgstr "नीले काग़ज़ पर सफ़ेद रेखाए�
 
 msgid "White Roundie"
 msgstr "व्हाइट राउंडी"
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
+msgstr "व्हाइट राउंडी उत्सव"
 
 msgid "White Roundie festival"
 msgstr "व्हाइट राउंडी मेला"

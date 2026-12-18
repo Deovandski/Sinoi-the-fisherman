@@ -257,6 +257,22 @@ const PLACES := {
 		".ww..ww..ww..",
 		"w..ww..ww..ww",
 	],
+	# A festival (#765): bunting on a string between two poles.
+	"festival": [
+		".............",
+		"P...........P",
+		"PZZ.......ZZP",
+		"P.rZZ...ZZY.P",
+		"P.r.YZZZe.Y.P",
+		"P.r.Y.r.e...P",
+		"P...Y.r.e...P",
+		"P.....r.....P",
+		"P...........P",
+		"P...........P",
+		"P...........P",
+		"P...........P",
+		"GGGGGGGGGGGGG",
+	],
 	# The fish ball stall (#763): a stick of fried balls over a counter.
 	"fish_balls": [
 		".............",

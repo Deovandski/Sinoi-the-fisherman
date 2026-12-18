@@ -462,6 +462,9 @@ msgstr "Um jogo novo começou."
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr "Um jogo novo começa, como depois de um fim de jogo: a bolsa, as dívidas, o equipamento e a data recomeçam. Ele mantém as conquistas, o Diário, a XP e os corações dos mercadores."
 
+msgid "A new record!"
+msgstr "Novo recorde!"
+
 msgid "A night at the road inn."
 msgstr "Uma noite na pousada da estrada."
 
@@ -3189,9 +3192,16 @@ msgstr "Es’que’ce’"
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr "Fermentada de pão literalmente velho. Barata, e o sabor varia muito."
 
+msgid "Festival"
+msgstr "Festa"
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
 msgstr "Amigo do festival"
+
+#, c-format
+msgid "Festival score: %d"
+msgstr "Pontos da festa: %d"
 
 #, c-format
 msgid "Fewer %s."
@@ -4039,6 +4049,10 @@ msgstr "Ótimo"
 msgid "Great Hunter Hotel"
 msgstr "Hotel Grande Caçador"
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr "Competição do Grande Caçador/da Grande Caçadora"
+
 msgid "Great shaking!"
 msgstr "Bela sacudida!"
 
@@ -4674,6 +4688,10 @@ msgstr "A Egua dele corta a passagem pela metade."
 msgid "His Egua, bare-backed."
 msgstr "A Egua dele, em pelo."
 
+#, c-format
+msgid "His record: %d points."
+msgstr "Recorde dele: %d pontos."
+
 msgid "His Winga mail is on its way."
 msgstr "O correio Winga dele está a caminho."
 
@@ -5107,6 +5125,10 @@ msgstr "Joia"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "Entrar na festa"
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
+msgstr "Entrar nos jogos"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -7022,6 +7044,10 @@ msgstr "Hora Excelente"
 msgid "Prime Work"
 msgstr "Trabalho Excelente"
 
+#, c-format
+msgid "Prize: %d pearls."
+msgstr "Prêmio: %d Pearls."
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "Ptaina"
@@ -7646,6 +7672,10 @@ msgid "%s: fewer bite"
 msgstr "%s: mordem menos"
 
 #, c-format
+msgid "%s: game %d of %d"
+msgstr "%s: jogo %d de %d"
+
+#, c-format
 msgid "%s: more bite"
 msgstr "%s: mordem mais"
 
@@ -7881,6 +7911,14 @@ msgstr "Cientista"
 msgid "Scorched!"
 msgstr "Queimou!"
 
+#, c-format
+msgid "Score so far: %d"
+msgstr "Pontos até agora: %d"
+
+#, c-format
+msgid "Score: %d (%s)"
+msgstr "Pontos: %d (%s)"
+
 msgid "*scribble scribble*"
 msgstr "*rabisco rabisco*"
 
@@ -8052,6 +8090,10 @@ msgstr "Sacudir"
 msgid "Shake and follow games play by holding a finger down."
 msgstr "Os jogos de sacudir e de seguir são jogados segurando um dedo na tela."
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr "Festa do Balança-Barriga"
+
 msgid "Shake the phone"
 msgstr "Sacuda o celular"
 
@@ -8157,6 +8199,9 @@ msgstr "Mostrar o que o jogo adiciona"
 
 msgid "Sinoi"
 msgstr "Sinoi"
+
+msgid "Sinoi already took part this year. Come back next year."
+msgstr "Sinoi já participou este ano. Volte no ano que vem."
 
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "Sinoi já fez um turno aqui hoje. Volte amanhã."
@@ -9805,6 +9850,9 @@ msgstr "Vez deles..."
 msgid "Theirs!"
 msgstr "Dele!"
 
+msgid "There's no festival here today."
+msgstr "Não tem festa aqui hoje."
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Não há mercado aqui. Um Cruro troca peixes por outros peixes ou tesouros, algumas ofertas por dia."
 
@@ -10333,6 +10381,10 @@ msgstr "Ele usa sozinho numa pescaria, sempre que não há isca no anzol: as pr�
 msgid "Very sad"
 msgstr "Muito triste"
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr "Festa da vila"
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr "Visite 5 lugares."
@@ -10624,6 +10676,10 @@ msgstr "Linhas brancas em papel azul, o azul de Sanbi."
 
 msgid "White Roundie"
 msgstr "White Roundie"
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
+msgstr "Festa dos White Roundies"
 
 msgid "White Roundie festival"
 msgstr "Festival dos White Roundies"

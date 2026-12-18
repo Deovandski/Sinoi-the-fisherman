@@ -504,6 +504,11 @@ msgstr ""
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr ""
 
+#: scripts/festival_screen.gd
+#: scripts/journey_screen.gd
+msgid "A new record!"
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "A night at the road inn."
 msgstr ""
@@ -1278,6 +1283,7 @@ msgstr ""
 msgid "Back to %s"
 msgstr ""
 
+#: scripts/festival_screen.gd
 #: scripts/fish_ball_screen.gd
 #: scripts/lighthouse_screen.gd
 #: scripts/prayer_screen.gd
@@ -3660,8 +3666,18 @@ msgstr ""
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr ""
 
+#: scripts/festival_screen.gd
+#: scripts/play_map.gd
+msgid "Festival"
+msgstr ""
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
+msgstr ""
+
+#: scripts/journey_screen.gd
+#, c-format
+msgid "Festival score: %d"
 msgstr ""
 
 #: scripts/map/seasons.gd
@@ -4640,6 +4656,10 @@ msgstr ""
 msgid "Great Hunter Hotel"
 msgstr ""
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr ""
+
 #: scripts/fight/modes/shake_rub.gd
 msgid "Great shaking!"
 msgstr ""
@@ -5340,6 +5360,11 @@ msgstr ""
 msgid "His Egua, bare-backed."
 msgstr ""
 
+#: scripts/festival_screen.gd
+#, c-format
+msgid "His record: %d points."
+msgstr ""
+
 #: scripts/map/loans.gd
 msgid "His Winga mail is on its way."
 msgstr ""
@@ -5864,6 +5889,10 @@ msgstr ""
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
+msgstr ""
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
 msgstr ""
 
 #. data/intro_quests.json: cards.end
@@ -6475,6 +6504,7 @@ msgstr ""
 #: scripts/boat_chart.gd
 #: scripts/calendar_screen.gd
 #: scripts/embassy_screen.gd
+#: scripts/festival_screen.gd
 #: scripts/fish_ball_screen.gd
 #: scripts/inn_screen.gd
 #: scripts/lighthouse_screen.gd
@@ -8144,6 +8174,11 @@ msgstr ""
 msgid "Prime Work"
 msgstr ""
 
+#: scripts/festival_screen.gd
+#, c-format
+msgid "Prize: %d pearls."
+msgstr ""
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr ""
@@ -8886,6 +8921,11 @@ msgstr ""
 msgid "%s: fewer bite"
 msgstr ""
 
+#: scripts/land/festival_run.gd
+#, c-format
+msgid "%s: game %d of %d"
+msgstr ""
+
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: more bite"
@@ -9141,6 +9181,16 @@ msgstr ""
 msgid "Scorched!"
 msgstr ""
 
+#: scripts/land/festival_run.gd
+#, c-format
+msgid "Score so far: %d"
+msgstr ""
+
+#: scripts/festival_screen.gd
+#, c-format
+msgid "Score: %d (%s)"
+msgstr ""
+
 #: scripts/winga_mail_screen.gd
 msgid "*scribble scribble*"
 msgstr ""
@@ -9340,6 +9390,10 @@ msgstr ""
 msgid "Shake and follow games play by holding a finger down."
 msgstr ""
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr ""
+
 #: scripts/fight/modes/shake_rub.gd
 msgid "Shake the phone"
 msgstr ""
@@ -9465,6 +9519,10 @@ msgstr ""
 #: scripts/true_king_scene.gd
 #: scripts/ui/sinoi_panel.gd
 msgid "Sinoi"
+msgstr ""
+
+#: scripts/festival_screen.gd
+msgid "Sinoi already took part this year. Come back next year."
 msgstr ""
 
 #: scripts/lighthouse_screen.gd
@@ -11390,6 +11448,10 @@ msgstr ""
 msgid "Theirs!"
 msgstr ""
 
+#: scripts/festival_screen.gd
+msgid "There's no festival here today."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr ""
@@ -12023,6 +12085,10 @@ msgstr ""
 msgid "Very sad"
 msgstr ""
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr ""
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr ""
@@ -12353,6 +12419,10 @@ msgstr ""
 
 #: scripts/roundie_screen.gd
 msgid "White Roundie"
+msgstr ""
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
 msgstr ""
 
 #: scripts/play_map.gd

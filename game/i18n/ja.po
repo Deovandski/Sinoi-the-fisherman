@@ -461,6 +461,9 @@ msgstr "新しいゲームが始まりました。"
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr "ゲームオーバーの後のように新しいゲームが始まります。財布、借金、道具、日付は最初から。実績、日誌、経験値、商人たちのハートはそのまま残ります。"
 
+msgid "A new record!"
+msgstr "新記録！"
+
 msgid "A night at the road inn."
 msgstr "街道の宿屋での一夜。"
 
@@ -3154,9 +3157,16 @@ msgstr "や’め’と’け’"
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr "本当に古くなったパンから造る。安くて、味のばらつきがすごい。"
 
+msgid "Festival"
+msgstr "祭り"
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
 msgstr "祭りの友"
+
+#, c-format
+msgid "Festival score: %d"
+msgstr "祭りの得点：%d"
 
 #, c-format
 msgid "Fewer %s."
@@ -4004,6 +4014,10 @@ msgstr "上"
 msgid "Great Hunter Hotel"
 msgstr "偉大な狩人ホテル"
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr "偉大なる狩人大会"
+
 msgid "Great shaking!"
 msgstr "いい振りだ！"
 
@@ -4632,6 +4646,10 @@ msgstr "彼のエグアが運賃を半分にする。"
 msgid "His Egua, bare-backed."
 msgstr "シノイのエグア、裸馬のまま。"
 
+#, c-format
+msgid "His record: %d points."
+msgstr "記録：%d 点。"
+
 msgid "His Winga mail is on its way."
 msgstr "Winga便は届けられている途中。"
 
@@ -5064,6 +5082,10 @@ msgstr "装身具"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "参加する"
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
+msgstr "競技に参加する"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -6974,6 +6996,10 @@ msgstr "極上の時"
 msgid "Prime Work"
 msgstr "極上の仕事"
 
+#, c-format
+msgid "Prize: %d pearls."
+msgstr "賞品：%d パール。"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "プタイナ"
@@ -7598,6 +7624,10 @@ msgid "%s: fewer bite"
 msgstr "%s：あまり食いつかない"
 
 #, c-format
+msgid "%s: game %d of %d"
+msgstr "%s：第%d競技（全%d）"
+
+#, c-format
 msgid "%s: more bite"
 msgstr "%s：よく食いつく"
 
@@ -7833,6 +7863,14 @@ msgstr "学者"
 msgid "Scorched!"
 msgstr "焦げた！"
 
+#, c-format
+msgid "Score so far: %d"
+msgstr "ここまでの得点：%d"
+
+#, c-format
+msgid "Score: %d (%s)"
+msgstr "得点：%d（%s）"
+
 msgid "*scribble scribble*"
 msgstr "*カリカリ*"
 
@@ -7999,6 +8037,10 @@ msgstr "シェイク"
 msgid "Shake and follow games play by holding a finger down."
 msgstr "振る・追いかけるゲームが、指を置いたままで遊べます。"
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr "腹ゆらし祭り"
+
 msgid "Shake the phone"
 msgstr "スマホを振る"
 
@@ -8104,6 +8146,9 @@ msgstr "ゲームが追加する内容を表示"
 
 msgid "Sinoi"
 msgstr "シノイ"
+
+msgid "Sinoi already took part this year. Come back next year."
+msgstr "シノイは今年もう参加した。また来年。"
 
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "シノイは今日もうここで勤務した。また明日。"
@@ -9748,6 +9793,9 @@ msgstr "相手の番…"
 msgid "Theirs!"
 msgstr "相手の分！"
 
+msgid "There's no festival here today."
+msgstr "今日はここで祭りはない。"
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ここに市場はない。クルロが魚をほかの魚や宝物と交換してくれる。一日に数件。"
 
@@ -10276,6 +10324,10 @@ msgstr "釣りの途中、針にエサがないときに自分で使う：次の
 msgid "Very sad"
 msgstr "とても悲しい"
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr "村の祭り"
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr "5か所を訪れる。"
@@ -10565,6 +10617,10 @@ msgstr "青い紙に白い線、サンビの青。"
 
 msgid "White Roundie"
 msgstr "ホワイトラウンディー"
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
+msgstr "ホワイトラウンディー祭り"
 
 msgid "White Roundie festival"
 msgstr "ホワイトラウンディー祭り"

@@ -461,6 +461,9 @@ msgstr "เริ่มเกมใหม่แล้ว"
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr "เริ่มเกมใหม่เหมือนหลังเกมจบ: กระเป๋าเงิน หนี้ อุปกรณ์ และวันที่เริ่มใหม่หมด เขายังเก็บความสำเร็จ บันทึกการตกปลา XP และหัวใจของพ่อค้าไว้"
 
+msgid "A new record!"
+msgstr "สถิติใหม่!"
+
 msgid "A night at the road inn."
 msgstr "คืนหนึ่งที่โรงเตี๊ยมริมทาง"
 
@@ -3154,9 +3157,16 @@ msgstr "ช่าง’มัน’"
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr "หมักจากขนมปังเก่าจริงๆ ราคาถูก และรสชาติไม่แน่นอนเลย"
 
+msgid "Festival"
+msgstr "เทศกาล"
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
 msgstr "เพื่อนงานเทศกาล"
+
+#, c-format
+msgid "Festival score: %d"
+msgstr "คะแนนเทศกาล: %d"
 
 #, c-format
 msgid "Fewer %s."
@@ -4004,6 +4014,10 @@ msgstr "ดีมาก"
 msgid "Great Hunter Hotel"
 msgstr "โรงแรมนักล่าผู้ยิ่งใหญ่"
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr "การแข่งขันนักล่าผู้ยิ่งใหญ่"
+
 msgid "Great shaking!"
 msgstr "เขย่าดีมาก!"
 
@@ -4632,6 +4646,10 @@ msgstr "เอกัวของเขาลดค่าเดินทางค
 msgid "His Egua, bare-backed."
 msgstr "เอกัวของซีนอย ไม่มีอานม้า"
 
+#, c-format
+msgid "His record: %d points."
+msgstr "สถิติของเขา: %d คะแนน"
+
 msgid "His Winga mail is on its way."
 msgstr "จดหมายวิงก้าของเขากำลังเดินทาง"
 
@@ -5064,6 +5082,10 @@ msgstr "เครื่องประดับ"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "ร่วมสนุก"
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
+msgstr "ร่วมเล่นเกม"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -6974,6 +6996,10 @@ msgstr "ช่วงเวลาชั้นยอด"
 msgid "Prime Work"
 msgstr "งานชั้นยอด"
 
+#, c-format
+msgid "Prize: %d pearls."
+msgstr "รางวัล: %d เพิร์ล"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "ปไตนา"
@@ -7598,6 +7624,10 @@ msgid "%s: fewer bite"
 msgstr "%s: กินเหยื่อน้อยลง"
 
 #, c-format
+msgid "%s: game %d of %d"
+msgstr "%s: เกมที่ %d จาก %d"
+
+#, c-format
 msgid "%s: more bite"
 msgstr "%s: กินเหยื่อมากขึ้น"
 
@@ -7833,6 +7863,14 @@ msgstr "นักวิทยาศาสตร์"
 msgid "Scorched!"
 msgstr "ไหม้แล้ว!"
 
+#, c-format
+msgid "Score so far: %d"
+msgstr "คะแนนจนถึงตอนนี้: %d"
+
+#, c-format
+msgid "Score: %d (%s)"
+msgstr "คะแนน: %d (%s)"
+
 msgid "*scribble scribble*"
 msgstr "*ขีดๆ เขียนๆ*"
 
@@ -7999,6 +8037,10 @@ msgstr "เขย่า"
 msgid "Shake and follow games play by holding a finger down."
 msgstr "เกมเขย่าและเกมตามเป้า เล่นได้ด้วยการวางนิ้วค้างไว้"
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr "เทศกาลเขย่าพุง"
+
 msgid "Shake the phone"
 msgstr "เขย่าโทรศัพท์"
 
@@ -8104,6 +8146,9 @@ msgstr "ดูสิ่งที่เกมแนบไปด้วย"
 
 msgid "Sinoi"
 msgstr "ซีนอย"
+
+msgid "Sinoi already took part this year. Come back next year."
+msgstr "ปีนี้ซีนอยร่วมไปแล้ว ปีหน้าค่อยมาใหม่"
 
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "วันนี้ซีนอยทำกะที่นี่ไปแล้ว พรุ่งนี้ค่อยมาใหม่"
@@ -9748,6 +9793,9 @@ msgstr "ตาพวกเขา..."
 msgid "Theirs!"
 msgstr "ของเขา!"
 
+msgid "There's no festival here today."
+msgstr "วันนี้ที่นี่ไม่มีเทศกาล"
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ที่นี่ไม่มีตลาด ครูโรจะแลกปลากับปลาอื่นหรือสมบัติ วันละไม่กี่ข้อเสนอ"
 
@@ -10276,6 +10324,10 @@ msgstr "เขาใช้เองระหว่างทริปเมื่
 msgid "Very sad"
 msgstr "เศร้ามาก"
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr "เทศกาลหมู่บ้าน"
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr "ไปเยือน 5 แห่ง"
@@ -10565,6 +10617,10 @@ msgstr "เส้นขาวบนกระดาษสีฟ้า สีฟ�
 
 msgid "White Roundie"
 msgstr "ไวต์ราวนดี"
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
+msgstr "เทศกาลไวต์ราวนดี"
 
 msgid "White Roundie festival"
 msgstr "เทศกาลไวต์ราวนดี"

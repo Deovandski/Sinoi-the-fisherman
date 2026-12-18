@@ -34,6 +34,7 @@
 		"Wood People Herding (issue #751): shake the ground to herd Wood People to a fost stone and off the road (its own engine, wood_herd), on the road's new wood_people event.",
 		"Roundie Trade (issue #756): repeat a White Roundie's flipper gestures (its own engine, roundie_trade), at the sea's white_roundies event and on the shore (the Roundie's screen, once a visit: won, the next fish he gives is likelier to be paid back, and with a rarer trinket; data/roundies.json 'gestures').",
 		"Fish Ball Stall (issue #763): a day at a Fried Fish Balls stall, a chain of four steps a stick (its own engine, fish_balls). 'fish_balls' is the job: where, and that every stick sold pays, won or lost (the engine's price and poor_price). Lighthouse and the stall are DayJob jobs: once a day, a timehunk.",
+		"Festival Day (issue #765): 'festivals' are the festivals Sinoi can take part in, each with its `place`, when it's on (`when`: 'roundies' follows the White Roundie festival; else `month` with `from` and `days`, or its `last` days; none for the road's village festival) and the three land games it chains. 'festival_rules': a won game scores `win` plus up to `spare` for the time left, a lost one up to `loss` for the meter; a pearl for every `per_pearl` points, `record_bonus` more for beating the record; the games start at `base` difficulty and get `harder` a year, up to `hardest`.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -46,6 +47,13 @@
 			{"game": "territory_snipping", "prize": 7, "rivals": 3}
 		]
 	},
+	"festivals": {
+		"great_hunter": {"name": "Great Hunter/Huntress Competition", "place": "Blood", "month": "Asa", "from": 1, "days": 14, "source": "City.md, Blood: Festivals", "games": ["wood_hammering", "forage_the_wilds", "dodge_the_herd"]},
+		"roundies": {"name": "White Roundie Festival", "place": "Freeish", "when": "roundies", "source": "Beasts.md, White Roundies (issues #164, #272)", "games": ["talk_with_a_roundie", "into_the_school", "territory_snipping"]},
+		"shake_belly": {"name": "Shake Belly Festival", "place": "Tolerideme", "month": "Adrian", "last": 3, "source": "Kingdoms.md, Tolerideme: Festivals", "games": ["grill_fish", "safe_fishing_prayer", "catch_the_greenbread"]},
+		"village": {"name": "Village Festival", "source": "Freeish Forests 12 (the road's village_festival event)", "games": ["territory_snipping", "catch_the_greenbread", "safe_fishing_prayer"]}
+	},
+	"festival_rules": {"win": 100, "spare": 50, "loss": 80, "per_pearl": 15, "record_bonus": 10, "base": 0.3, "harder": 0.08, "hardest": 0.85},
 	"fish_balls": {
 		"game": "fish_ball_stall",
 		"places": ["Sanbi"]

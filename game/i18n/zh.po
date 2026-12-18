@@ -461,6 +461,9 @@ msgstr "新游戏开始了。"
 msgid "A new game starts, as after a game over: the purse, debts, gear and date start over. He keeps the achievements, the Journal, his XP and the merchants' hearts."
 msgstr "像游戏结束后那样开始新游戏：钱袋、债务、装备和日期都重新开始。他会保留成就、日志、经验值和商人们的好感心。"
 
+msgid "A new record!"
+msgstr "新纪录！"
+
 msgid "A night at the road inn."
 msgstr "路边旅店的一夜。"
 
@@ -3154,9 +3157,16 @@ msgstr "算’了’吧’"
 msgid "Fermented from literally old bread. Cheap, and the taste varies wildly."
 msgstr "用真正放旧的面包发酵而成。便宜，味道差别很大。"
 
+msgid "Festival"
+msgstr "节日"
+
 #. data/achievements.json: festival_friend.name
 msgid "Festival Friend"
 msgstr "节日之友"
+
+#, c-format
+msgid "Festival score: %d"
+msgstr "节日得分：%d"
 
 #, c-format
 msgid "Fewer %s."
@@ -4004,6 +4014,10 @@ msgstr "优秀"
 msgid "Great Hunter Hotel"
 msgstr "大猎人酒店"
 
+#. data/land_games.json: festivals.great_hunter.name (a festival with games Sinoi can take part in)
+msgid "Great Hunter/Huntress Competition"
+msgstr "伟大猎人大赛"
+
 msgid "Great shaking!"
 msgstr "摇得好！"
 
@@ -4632,6 +4646,10 @@ msgstr "他的埃瓜让路费减半。"
 msgid "His Egua, bare-backed."
 msgstr "西诺伊的埃瓜，没披东西。"
 
+#, c-format
+msgid "His record: %d points."
+msgstr "他的纪录：%d 分。"
+
 msgid "His Winga mail is on its way."
 msgstr "他的 Winga 信正在路上。"
 
@@ -5064,6 +5082,10 @@ msgstr "首饰"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Join in"
 msgstr "加入"
+
+#. data/road_events.json: village_festival: a choice (a button)
+msgid "Join the games"
+msgstr "参加比赛"
 
 #. data/intro_quests.json: cards.end
 msgid "Journal"
@@ -6974,6 +6996,10 @@ msgstr "极品时刻"
 msgid "Prime Work"
 msgstr "极品手艺"
 
+#, c-format
+msgid "Prize: %d pearls."
+msgstr "奖品：%d 珀尔。"
+
 #. data/fish.json: ptaina.name
 msgid "Ptaina"
 msgstr "普泰纳"
@@ -7598,6 +7624,10 @@ msgid "%s: fewer bite"
 msgstr "%s：咬钩更少"
 
 #, c-format
+msgid "%s: game %d of %d"
+msgstr "%s：第 %d 项，共 %d 项"
+
+#, c-format
 msgid "%s: more bite"
 msgstr "%s：咬钩更多"
 
@@ -7833,6 +7863,14 @@ msgstr "科学家"
 msgid "Scorched!"
 msgstr "烤焦了！"
 
+#, c-format
+msgid "Score so far: %d"
+msgstr "目前得分：%d"
+
+#, c-format
+msgid "Score: %d (%s)"
+msgstr "得分：%d（%s）"
+
 msgid "*scribble scribble*"
 msgstr "*唰唰唰*"
 
@@ -7999,6 +8037,10 @@ msgstr "摇晃"
 msgid "Shake and follow games play by holding a finger down."
 msgstr "摇晃和跟随类游戏，按住一根手指就能玩。"
 
+#. data/land_games.json: festivals.shake_belly.name (a festival with games Sinoi can take part in)
+msgid "Shake Belly Festival"
+msgstr "摇肚子节"
+
 msgid "Shake the phone"
 msgstr "摇晃手机"
 
@@ -8104,6 +8146,9 @@ msgstr "显示游戏附加的内容"
 
 msgid "Sinoi"
 msgstr "西诺伊"
+
+msgid "Sinoi already took part this year. Come back next year."
+msgstr "西诺伊今年已经参加过了。明年再来。"
 
 msgid "Sinoi already worked a shift here today. Come back tomorrow."
 msgstr "西诺伊今天已经在这里值过班了。明天再来。"
@@ -9748,6 +9793,9 @@ msgstr "轮到他们了……"
 msgid "Theirs!"
 msgstr "归他们了！"
 
+msgid "There's no festival here today."
+msgstr "今天这里没有节日。"
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "这里没有市场。克鲁罗会用鱼换别的鱼或宝物，每天几笔交易。"
 
@@ -10276,6 +10324,10 @@ msgstr "钓鱼途中钩上没鱼饵时他会自己用：接下来 3 次咬钩会
 msgid "Very sad"
 msgstr "非常难过"
 
+#. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
+msgid "Village Festival"
+msgstr "村庄节日"
+
 #. data/achievements.json: wanderer.about
 msgid "Visit 5 places."
 msgstr "去过 5 个地方。"
@@ -10565,6 +10617,10 @@ msgstr "蓝纸上的白线，桑比的蓝色。"
 
 msgid "White Roundie"
 msgstr "怀特朗迪"
+
+#. data/land_games.json: festivals.roundies.name (a festival with games Sinoi can take part in)
+msgid "White Roundie Festival"
+msgstr "怀特朗迪节"
 
 msgid "White Roundie festival"
 msgstr "怀特朗迪节"
