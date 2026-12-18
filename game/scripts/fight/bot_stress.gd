@@ -56,6 +56,7 @@ static func fight(game: Dictionary, difficulty: int, skill: int, seed: int, pad_
 	var speed := FightCatalog.speed()
 	var t := 0.0
 	while t < limit:
+		mode.clock_left = limit - t if game.land else -1.0
 		meter += cpu.play(DT * speed)
 		meter += mode.step(DT * speed, cpu.fingers)
 		mode.sounds.clear()
@@ -64,8 +65,9 @@ static func fight(game: Dictionary, difficulty: int, skill: int, seed: int, pad_
 		if meter >= 1.0:
 			return {"caught": true, "time": t}
 		if meter <= 0.0:
-			break
-	return {"caught": false, "time": t}
+			return {"caught": false, "time": t}
+	# Time's up: a land game decided by the score says who won (#746).
+	return {"caught": game.land and mode.won_at_time_up(), "time": t}
 
 
 ## All the tries of one cell: {"caught": how many, "tries", "time": the

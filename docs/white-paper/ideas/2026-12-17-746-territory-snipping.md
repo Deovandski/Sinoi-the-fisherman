@@ -1,0 +1,6 @@
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-17 | Territory Snipping: the World Lore's dart game, everyone throwing at once, a dart claims, two cancel, smaller is worth more, 10 darts in 25 seconds (#746, L5) | Claude (minigame proposals doc), approved by Deovandski 2026-12-13 | Kept | The series' own game, with its board and rules already on HusbandOutWorld's Playground | [13](../13-land-games.md) |
+| 2026-12-17 | Each town's tavern has its own regular, with a habit (the centre, the big outer ground, one side), the same every night | Claude, from the ticket's "rivals with habits to learn" | Kept | A habit is only worth learning if the same rival comes back *(inferred)* | [13](../13-land-games.md) |
+| 2026-12-17 | A land game can be decided by its score when its clock runs out (`won_at_time_up`), instead of always losing on time | Claude | Kept | The lore's 25-second rule ends the round on the clock, so time running out can't mean a loss *(inferred)* | [13](../13-land-games.md) |
+| 2026-12-17 | A draw loses: the house keeps the pot | Claude | Kept | A win has to be a win; the meter has no middle way out *(inferred)* | [13](../13-land-games.md) |

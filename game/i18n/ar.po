@@ -171,6 +171,9 @@ msgstr "سمكة طبّال من المياه العميقة تصعق ما تص�
 msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
 msgstr "كعكة كثيفة بحجم القبضة، صُنعت بعد أن فقد أحدهم إصبعًا في التروس. رائعة للمغامرة."
 
+msgid "A draw: the house keeps the pot"
+msgstr "تعادل: يحتفظ صاحب المكان بالرهان"
+
 #. data/crafting.json: rusiara_whistle.what (what it does)
 msgid "A dried Rusiara bladder that still hums when blown into: a musical whistle."
 msgstr "مثانة روسيارا مجففة ما زالت تطنّ إذا نُفخ فيها: صفّارة موسيقية."
@@ -1696,6 +1699,9 @@ msgstr "لا يمكن الذهاب إلى هناك"
 
 msgid "Cancel"
 msgstr "إلغاء"
+
+msgid "Cancelled!"
+msgstr "أُلغيا!"
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -6438,6 +6444,9 @@ msgstr "قبالة تيستي ليف"
 msgid "Off the beat"
 msgstr "خارج الإيقاع"
 
+msgid "Off the board"
+msgstr "خارج اللوحة"
+
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
 msgstr "قبالة ترايانغل"
@@ -9076,6 +9085,11 @@ msgstr "المس مكانًا لترى الطريق إليه."
 msgid "Tap a snack to eat it."
 msgstr "انقر على وجبة خفيفة لتأكلها."
 
+#. data/fight_modes.json: territory_snip.hint
+#. data/land_games.json: territory_snipping.hint (how to play it)
+msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
+msgstr "انقر منطقة لترمي سهمًا عليها. السهم يستولي على منطقته، والسهم الذي يقع حيث سهم المنافس يلغي الاثنين. كلما صغرت المنطقة زادت قيمتها. الجميع يرمون في الوقت نفسه."
+
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "المس منطقة. كل منطقة مياه مختلفة للصيد."
 
@@ -9182,6 +9196,11 @@ msgstr "لم يُحدَّد"
 
 msgid "Tent"
 msgstr "خيمة"
+
+#. data/fight_modes.json: territory_snip.name
+#. data/land_games.json: territory_snipping.name (a land game: Sinoi off the line)
+msgid "Territory Snipping"
+msgstr "تيريتوري سنيبينغ"
 
 msgid "Testing"
 msgstr "قيد الاختبار"
@@ -9539,6 +9558,9 @@ msgstr "تتأرجح اللؤلؤة فوق الخاتم في الأسفل. ان�
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "المهام التي تتبّعها في اليوميات. انقر لفتحها."
+
+msgid "The rival takes it"
+msgstr "المنافس يفوز"
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
@@ -10772,6 +10794,10 @@ msgstr "*يتثاءب* …عيو’ثقي’…"
 msgid "*yawn* …nigh’"
 msgstr "*يتثاءب* …ليل’"
 
+#, c-format
+msgid "You %d · Rival %d"
+msgstr "أنت %d · المنافس %d"
+
 msgid "You are here"
 msgstr "أنت هنا"
 
@@ -10818,6 +10844,9 @@ msgstr "عليك لفورواي %s"
 #, c-format
 msgid "You owe him %s"
 msgstr "عليك له %s"
+
+msgid "You win the board!"
+msgstr "اللوحة لك!"
 
 #, c-format
 msgid "You're on the %s."

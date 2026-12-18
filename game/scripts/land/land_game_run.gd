@@ -109,8 +109,10 @@ func _on_ticked(delta: float, _judgement: Vector2) -> void:
 		return
 	_left -= delta
 	_stage.time_left = maxf(_left, 0.0)
+	if _stage.mode != null:
+		_stage.mode.clock_left = maxf(_left, 0.0)
 	if _left <= 0.0:
-		_end(false)
+		_end(_stage.mode != null and _stage.mode.won_at_time_up())
 
 
 func _end(won: bool) -> void:

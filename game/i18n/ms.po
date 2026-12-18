@@ -171,6 +171,9 @@ msgstr "Ikan gelama laut dalam yang memengsankan mangsanya. Tahan dengungnya, ke
 msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
 msgstr "Kek padat sebesar penumbuk, dicipta selepas seseorang kehilangan jari dalam gear. Sesuai untuk pengembaraan."
 
+msgid "A draw: the house keeps the pot"
+msgstr "Seri: rumah simpan taruhannya"
+
 #. data/crafting.json: rusiara_whistle.what (what it does)
 msgid "A dried Rusiara bladder that still hums when blown into: a musical whistle."
 msgstr "Pundi Rusiara kering yang masih berdengung bila ditiup: wisel muzik."
@@ -1671,6 +1674,9 @@ msgstr "Tak boleh ke sana"
 
 msgid "Cancel"
 msgstr "Batal"
+
+msgid "Cancelled!"
+msgstr "Terbatal!"
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -6213,6 +6219,9 @@ msgstr "Lepas pantai Tastyleaf"
 msgid "Off the beat"
 msgstr "Lari rentak"
 
+msgid "Off the board"
+msgstr "Terkeluar papan"
+
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
 msgstr "Lepas pantai Triangle"
@@ -8801,6 +8810,11 @@ msgstr "Ketik satu tempat untuk lihat jalan ke sana."
 msgid "Tap a snack to eat it."
 msgstr "Ketik snek untuk memakannya."
 
+#. data/fight_modes.json: territory_snip.hint
+#. data/land_games.json: territory_snipping.hint (how to play it)
+msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
+msgstr "Ketik satu wilayah untuk membaling dart ke situ. Dart menawan wilayahnya, dan dart yang jatuh di tempat dart lawan membatalkan kedua-duanya. Lebih kecil wilayahnya, lebih tinggi nilainya. Semua orang membaling serentak."
+
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "Ketik satu zon. Setiap zon ialah perairan tersendiri."
 
@@ -8907,6 +8921,11 @@ msgstr "Belum pasti"
 
 msgid "Tent"
 msgstr "Khemah"
+
+#. data/fight_modes.json: territory_snip.name
+#. data/land_games.json: territory_snipping.name (a land game: Sinoi off the line)
+msgid "Territory Snipping"
+msgstr "Territory Snipping"
 
 msgid "Testing"
 msgstr "Sedang diuji"
@@ -9264,6 +9283,9 @@ msgstr "Mutiara berayun di atas cincin di bawah. Ketik untuk memasangnya apabila
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Misi yang kamu jejaki dalam Jurnal. Ketik untuk membukanya."
+
+msgid "The rival takes it"
+msgstr "Lawan menang"
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
@@ -10477,6 +10499,10 @@ msgstr "*menguap* …mat’berat…"
 msgid "*yawn* …nigh’"
 msgstr "*menguap* …ma’lam’"
 
+#, c-format
+msgid "You %d · Rival %d"
+msgstr "Kamu %d · Lawan %d"
+
 msgid "You are here"
 msgstr "Kau di sini"
 
@@ -10518,6 +10544,9 @@ msgstr "Kau berhutang %s kepada Forway"
 #, c-format
 msgid "You owe him %s"
 msgstr "Kau berhutang %s kepadanya"
+
+msgid "You win the board!"
+msgstr "Kamu menang papan!"
 
 #, c-format
 msgid "You're on the %s."

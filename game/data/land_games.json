@@ -24,6 +24,8 @@
 		"A tavern game may have a 'stake' instead of a prize: he puts it up to play, and a win pays it back twice. 'places' keeps a game to some towns (Flat Steel to Forway, where the lore says it's most common), and 'tables' picks the night's table for an engine with tables, the same for every game on that day in that town.",
 		"Patch the Boat (issue #767): the World Lore's Boat Repair at sea, after a wave cracks the hull (road_events.json storm_leak): trace each crack to seal it while open ones spread and split (its own engine, patch_boat). Won, no repair bill.",
 		"Read the Smoke (issue #766): a Nari signal bomb's coloured smoke, or bandits faking one (the lore's signal colours: red help, cyan done, green safe, yellow retreat); a real one puffs steady, round and true, a fake stutters, comes out lumpy and is a little off-colour (its own engine, smoke_read). The road plays it before bandits could be waiting (road_events.json nari_smoke).",
+		"Territory Snipping (issue #746): the World Lore's dart game, on the board HusbandOutWorld's Playground plays it on (its content/territory-snipping.json): 10 darts each, 25 seconds, everyone at once; a dart claims its territory, a dart where the other's is cancels both, and the smaller the territory, the more it's worth (its own engine, territory_snip). Its meter is who's ahead, so it starts half full.",
+		"A tavern game may have 'rivals': how many regulars it has, each with a habit to learn (Territory Snipping's 0 goes for the centre, 1 for the big outer ground, 2 works one side). Each town has its own regular, the same every night.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {"start": 0.35, "time": 20.0, "difficulty": 0.3},
@@ -32,7 +34,8 @@
 			{"game": "wood_hammering", "prize": 8},
 			{"game": "bone_sack_game", "prize": 6},
 			{"game": "flat_steel_game", "stake": 20, "places": ["Forway"], "tables": "flat_steel"},
-			{"game": "stealball_game", "stake": 5}
+			{"game": "stealball_game", "stake": 5},
+			{"game": "territory_snipping", "prize": 7, "rivals": 3}
 		]
 	},
 	"prayer": {
@@ -93,6 +96,16 @@
 			"hint": "Drag from your Pearl ball the way to flick it, further for harder, and let go. Knock the balls in the middle out of the square: each one out is yours. Take turns with your rival.",
 			"start": 0.5,
 			"time": 150,
+			"tuning": {}
+		},
+		{
+			"id": "territory_snipping",
+			"hero": "",
+			"name": "Territory Snipping",
+			"engine": "territory_snip",
+			"hint": "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once.",
+			"start": 0.5,
+			"time": 25,
 			"tuning": {}
 		},
 		{

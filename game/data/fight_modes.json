@@ -414,6 +414,19 @@
 			"tuning": {"look": [6.0, 4.5], "beat": [0.7, 0.6], "stutter": [0.45, 0.12], "lumpy": [0.6, 0.1], "hue": [0.35, 0.08], "fill": [0.2, 0.17], "wrong": [0.18, 0.22], "late": [0.05, 0.08]}
 		},
 		{
+			"id": "territory_snip",
+			"name": "Territory Snipping",
+			"script": "res://scripts/fight/modes/territory_snip.gd",
+			"land_only": true,
+			"ground": "2b2118",
+			"ground_lcd": "cbb595",
+			"fingers": 1,
+			"kind": "tap",
+			"hint": "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once.",
+			"gap": 0,
+			"tuning": {"darts": 10, "cool": 0.35, "scatter": [2.5, 2.5], "rival_scatter": [8.0, 4.5], "rival_pace": [1.5, 1.1], "rival_saves": [0, 2]}
+		},
+		{
 			"id": "stealball",
 			"name": "Stealball",
 			"script": "res://scripts/fight/modes/stealball.gd",

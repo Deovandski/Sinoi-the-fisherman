@@ -171,6 +171,9 @@ msgstr "Un tambour des eaux profondes qui étourdit ses proies. Tiens bon face �
 msgid "A dense cake the size of a fist, made after someone lost a finger on the cogs. Great for adventuring."
 msgstr "Un gâteau dense de la taille d'un poing, inventé après que quelqu'un a perdu un doigt dans les engrenages. Parfait pour l'aventure."
 
+msgid "A draw: the house keeps the pot"
+msgstr "Égalité : la maison garde la mise"
+
 #. data/crafting.json: rusiara_whistle.what (what it does)
 msgid "A dried Rusiara bladder that still hums when blown into: a musical whistle."
 msgstr "Une vessie de Rusiara séchée qui bourdonne encore quand on souffle dedans : un sifflet."
@@ -1676,6 +1679,9 @@ msgstr "Impossible d'y aller"
 
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Cancelled!"
+msgstr "Annulés !"
 
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
@@ -6258,6 +6264,9 @@ msgstr "Au large de Tastyleaf"
 msgid "Off the beat"
 msgstr "À contretemps"
 
+msgid "Off the board"
+msgstr "Hors de la cible"
+
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
 msgstr "Au large de Triangle"
@@ -8856,6 +8865,11 @@ msgstr "Touche un lieu pour voir le chemin."
 msgid "Tap a snack to eat it."
 msgstr "Touche un en-cas pour le manger."
 
+#. data/fight_modes.json: territory_snip.hint
+#. data/land_games.json: territory_snipping.hint (how to play it)
+msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
+msgstr "Touche un territoire pour y lancer une fléchette. Une fléchette prend son territoire, et une qui tombe là où est celle du rival les annule toutes les deux. Plus le territoire est petit, plus il rapporte. Tout le monde lance en même temps."
+
 msgid "Tap a zone. Each one fishes as its own water."
 msgstr "Touche une zone. Chacune est une eau à part où pêcher."
 
@@ -8962,6 +8976,11 @@ msgstr "À définir"
 
 msgid "Tent"
 msgstr "Tente"
+
+#. data/fight_modes.json: territory_snip.name
+#. data/land_games.json: territory_snipping.name (a land game: Sinoi off the line)
+msgid "Territory Snipping"
+msgstr "Territory Snipping"
 
 msgid "Testing"
 msgstr "En test"
@@ -9319,6 +9338,9 @@ msgstr "La perle oscille au-dessus de la bague en bas. Touche pour la sertir qua
 
 msgid "The quests you track in the Journal. Tap to open them."
 msgstr "Les quêtes que tu suis dans le Journal. Touche pour les ouvrir."
+
+msgid "The rival takes it"
+msgstr "Le rival l’emporte"
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
@@ -10536,6 +10558,10 @@ msgstr "*bâille* …yeux’lourds…"
 msgid "*yawn* …nigh’"
 msgstr "*bâille* …nuit’"
 
+#, c-format
+msgid "You %d · Rival %d"
+msgstr "Toi %d · Rival %d"
+
 msgid "You are here"
 msgstr "Tu es ici"
 
@@ -10578,6 +10604,9 @@ msgstr "Tu dois %s à Forway"
 #, c-format
 msgid "You owe him %s"
 msgstr "Tu lui dois %s"
+
+msgid "You win the board!"
+msgstr "Tu gagnes la cible !"
 
 #, c-format
 msgid "You're on the %s."
