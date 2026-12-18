@@ -589,8 +589,14 @@ msgstr "ปลาไหลหินที่ขดเป็นวง ทิ้�
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "ผ้าห่มม้วนกับหินฟอสต์ไว้ส่องทาง ดีกว่านอนพื้นเปล่า"
 
+msgid "A rumour at the inn"
+msgstr "ข่าวลือที่โรงเตี๊ยม"
+
 msgid "A rumour on the road"
 msgstr "ข่าวลือระหว่างทาง"
+
+msgid "A rumour over a meal"
+msgstr "ข่าวลือระหว่างมื้ออาหาร"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -11060,12 +11066,20 @@ msgid "Wooly Filet Mignon"
 msgstr "ฟิเลมิยองวูลลี"
 
 #, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "ข่าวลือที่โรงเตี๊ยม: มีคนเห็น %s ในตำนานที่ %s ตัวในตำนานจะกินเบ็ดที่นั่นบ่อยขึ้น %d เท่าจนถึง %s ด้วยคันเบ็ดไพลินหนัก"
+
+#, c-format
 msgid "Word from %s"
 msgstr "ข่าวจาก %s"
 
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "ข่าวลือระหว่างทาง: มีคนเห็น %s ในตำนานที่ %s ตัวในตำนานจะกินเบ็ดที่นั่นบ่อยขึ้น %d เท่าจนถึง %s ด้วยคันเบ็ดไพลินหนัก"
+
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "ข่าวลือระหว่างมื้ออาหาร: มีคนเห็น %s ในตำนานที่ %s ตัวในตำนานจะกินเบ็ดที่นั่นบ่อยขึ้น %d เท่าจนถึง %s ด้วยคันเบ็ดไพลินหนัก"
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "ข้อความด้านล่างจอสำหรับเสียงสำคัญ: ปลากินเบ็ด สายขาด พลาด"

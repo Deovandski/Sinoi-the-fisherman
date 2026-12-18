@@ -652,8 +652,16 @@ msgstr ""
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr ""
 
+#: scripts/inn_screen.gd
+msgid "A rumour at the inn"
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "A rumour on the road"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+msgid "A rumour over a meal"
 msgstr ""
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
@@ -5945,11 +5953,11 @@ msgstr ""
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr ""
 
-#: scripts/journey_screen.gd
+#: scripts/ui/rumour_card.gd
 msgid "It's in your quests now."
 msgstr ""
 
-#: scripts/journey_screen.gd
+#: scripts/ui/rumour_card.gd
 msgid "It's in your quests now. Track it in the Journal."
 msgstr ""
 
@@ -7650,12 +7658,12 @@ msgstr ""
 
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fish_test.gd
-#: scripts/journey_screen.gd
 #: scripts/main.gd
 #: scripts/play_map.gd
 #: scripts/touch_test.gd
 #: scripts/ui/explain_dialog.gd
 #: scripts/ui/pointer_tip.gd
+#: scripts/ui/rumour_card.gd
 msgid "OK"
 msgstr ""
 
@@ -12949,6 +12957,11 @@ msgstr ""
 msgid "Wooly Filet Mignon"
 msgstr ""
 
+#: scripts/map/quests.gd
+#, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr ""
+
 #: scripts/ui/festival_notice.gd
 #, c-format
 msgid "Word from %s"
@@ -12957,6 +12970,11 @@ msgstr ""
 #: scripts/map/quests.gd
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr ""
+
+#: scripts/map/quests.gd
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr ""
 
 #: scripts/ui/settings_panel.gd

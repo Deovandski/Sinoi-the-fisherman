@@ -285,6 +285,38 @@ static func legend_word(trip: Dictionary, leg: Dictionary, rng: RandomNumberGene
 	return {"kind": "legend", "fish": str(fish[rng.randi() % fish.size()].id), "place": place}
 
 
+## Word of a legend in town (the town half of #728; Deovandski: "That would
+## also happen in town when Sinoi sleeps somewhere Or eat somewhere"): a
+## night at the inn (`source` "inn") or a meal ("meal") at `place` brings it
+## `legend_rumour.town` of the time, about a fishing place in town or one road
+## away. A seeded roll of the source, the day and the town (#636), so a
+## replayed day hears the same. {} when there's no word.
+static func town_word(place: String, day: int, source: String) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = ("town_rumour|%s|%d|%s" % [source, day, place]).hash()
+	if rng.randf() >= float(config().get("legend_rumour", {}).get("town", 0.25)):
+		return {}
+	var near: Array = []
+	if not Travel.fishing(place).is_empty():
+		near.append(place)
+	for r in Travel.routes():
+		var other := ""
+		if str(r.get("from", "")) == place:
+			other = str(r.get("to", ""))
+		elif str(r.get("to", "")) == place:
+			other = str(r.get("from", ""))
+		if other != "" and not near.has(other) and not Travel.fishing(other).is_empty():
+			near.append(other)
+	near.sort()
+	if near.is_empty():
+		return {}
+	var at: String = near[rng.randi() % near.size()]
+	var fish := FishCatalog.at_place(at).filter(func(f): return FishCatalog.can_be_legend(f))
+	if fish.is_empty():
+		return {}
+	return {"kind": "legend", "fish": str(fish[rng.randi() % fish.size()].id), "place": at, "from": source}
+
+
 ## How long word of a legend holds, in days, and how many times as often its
 ## legends bite there meanwhile (road_events.json "legend_rumour").
 static func legend_days() -> int:
@@ -292,7 +324,7 @@ static func legend_days() -> int:
 
 
 static func legend_boost() -> float:
-	return float(config().get("legend_rumour", {}).get("boost", 6.0))
+	return float(config().get("legend_rumour", {}).get("boost", 5.0))
 
 
 ## Every circle that holds something on a trip set out on `start_day` (circle

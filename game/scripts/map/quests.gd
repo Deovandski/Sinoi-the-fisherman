@@ -91,14 +91,23 @@ static func add_achievement(save: Dictionary, ach_id: String) -> int:
 	return add(save, {"kind": "achievement", "ach": ach_id, "tracked": true})
 
 
-## Word of a legendary `fish` at `place` (RoadEvents.legend_word), holding
-## until day `until`: a tracked quest with news. The same word again adds
-## nothing.
-static func add_rumour(save: Dictionary, fish: String, place: String, until: int) -> int:
+## Word of a legendary `fish` at `place` (RoadEvents.legend_word, or
+## town_word), holding until day `until`: a tracked quest with news. `from`
+## is where Sinoi heard it: "road", "inn" or "meal" (#728). The same word
+## again adds nothing (-1 when it's already a quest; heard() tells).
+static func add_rumour(save: Dictionary, fish: String, place: String, until: int, from := "road") -> int:
 	for q in list(save):
 		if str(q.kind) == "rumour" and str(q.state) == OPEN and str(q.get("fish", "")) == fish and str(q.get("place", "")) == place:
 			return int(q.id)
-	return add(save, {"kind": "rumour", "fish": fish, "place": place, "until": until, "news": true, "tracked": true})
+	return add(save, {"kind": "rumour", "fish": fish, "place": place, "until": until, "news": true, "tracked": true, "from": from})
+
+
+## Whether word of a legendary `fish` at `place` is already an open quest.
+static func heard(save: Dictionary, fish: String, place: String) -> bool:
+	for q in list(save):
+		if str(q.kind) == "rumour" and str(q.state) == OPEN and str(q.get("fish", "")) == fish and str(q.get("place", "")) == place:
+			return true
+	return false
 
 
 ## How many times as often `fish`'s legends bite at `place` on `day`: the
@@ -295,6 +304,12 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 			elif str(q.state) == FAILED:
 				text = TranslationServer.translate("The word went cold: no legendary %s was landed at %s in time.") % [name, place]
 			else:
-				text = TranslationServer.translate("Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod.") % [name, place, roundi(RoadEvents.legend_boost()), VrakiDate.text(int(q.get("until", 0)))]
+				var said := TranslationServer.translate("Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod.")
+				match str(q.get("from", "road")):   # where he heard it (#728)
+					"inn":
+						said = TranslationServer.translate("Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod.")
+					"meal":
+						said = TranslationServer.translate("Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod.")
+				text = said % [name, place, roundi(RoadEvents.legend_boost()), VrakiDate.text(int(q.get("until", 0)))]
 			return {"title": TranslationServer.translate("A legendary %s") % name, "text": text, "progress": [], "icon": FishCatalog.art(str(q.get("fish", "")) + FishCatalog.LEGEND_SUFFIX, 16) if not fish.is_empty() else HudIcons.icon("quest")}
 	return {"title": str(q.get("title", "")), "text": str(q.get("text", "")), "progress": [], "icon": HudIcons.icon("quest")}

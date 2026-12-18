@@ -589,8 +589,14 @@ msgstr "Lươn đá cuộn thành vòng. Rơi qua các vòng cuộn của nó, r
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "Một tấm chăn cuộn và một viên đá fost để soi đường. Tốt hơn nằm đất trống."
 
+msgid "A rumour at the inn"
+msgstr "Lời đồn ở quán trọ"
+
 msgid "A rumour on the road"
 msgstr "Lời đồn trên đường"
+
+msgid "A rumour over a meal"
+msgstr "Lời đồn trong bữa ăn"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -11060,12 +11066,20 @@ msgid "Wooly Filet Mignon"
 msgstr "Thăn bò Wooly"
 
 #, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Lời đồn ở quán trọ: một con %s huyền thoại được thấy ở %s. Con huyền thoại của nó cắn câu ở đó nhiều gấp %d lần đến %s, với cần câu sapphire nặng."
+
+#, c-format
 msgid "Word from %s"
 msgstr "Tin từ %s"
 
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "Lời đồn trên đường: một con %s huyền thoại được thấy ở %s. Con huyền thoại của nó cắn câu ở đó nhiều gấp %d lần đến %s, với cần câu sapphire nặng."
+
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Lời đồn trong bữa ăn: một con %s huyền thoại được thấy ở %s. Con huyền thoại của nó cắn câu ở đó nhiều gấp %d lần đến %s, với cần câu sapphire nặng."
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "Chữ ở cuối màn hình cho các âm thanh quan trọng: cá cắn câu, đứt dây, trượt."

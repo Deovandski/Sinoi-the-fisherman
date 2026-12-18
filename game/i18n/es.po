@@ -590,8 +590,14 @@ msgstr "Una morena de roca que se enrosca en un anillo. Cae por sus vueltas y de
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "Una manta enrollada y una piedra fost para alumbrarse. Mejor que el suelo pelado."
 
+msgid "A rumour at the inn"
+msgstr "Un rumor en la posada"
+
 msgid "A rumour on the road"
 msgstr "Un rumor en el camino"
+
+msgid "A rumour over a meal"
+msgstr "Un rumor durante la comida"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -11120,12 +11126,20 @@ msgid "Wooly Filet Mignon"
 msgstr "Solomillo de Wooly"
 
 #, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Se dice en la posada: un %s legendario fue visto en %s. Sus leyendas pican %d veces más allí hasta %s, con una caña pesada de zafiro."
+
+#, c-format
 msgid "Word from %s"
 msgstr "Noticias de %s"
 
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "Se dice en el camino: un %s legendario fue visto en %s. Sus leyendas pican %d veces más allí hasta %s, con una caña pesada de zafiro."
+
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Se dice durante la comida: un %s legendario fue visto en %s. Sus leyendas pican %d veces más allí hasta %s, con una caña pesada de zafiro."
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "Palabras en la parte inferior de la pantalla para los sonidos importantes: una picada, un sedal roto, un fallo."

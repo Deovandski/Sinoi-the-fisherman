@@ -590,8 +590,14 @@ msgstr "छल्ले में लिपटने वाली चट्ट�
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr "एक लपेटा हुआ कंबल और रोशनी के लिए एक फ़ॉस्ट पत्थर। नंगी ज़मीन से बेहतर।"
 
+msgid "A rumour at the inn"
+msgstr "सराय की अफ़वाह"
+
 msgid "A rumour on the road"
 msgstr "रास्ते की अफ़वाह"
+
+msgid "A rumour over a meal"
+msgstr "खाने पर अफ़वाह"
 
 #. data/road_events.json: omens.fuhraies (a sign or a rumour on the road)
 msgid "A rumour: \"A Fuhraies was seen near Fuhrair.\""
@@ -11120,12 +11126,20 @@ msgid "Wooly Filet Mignon"
 msgstr "वूली फ़िले मिन्यों"
 
 #, c-format
+msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "सराय की अफ़वाह: एक पौराणिक %s %s में देखी गई। वहाँ उसकी पौराणिक मछलियाँ %d गुना ज़्यादा फँसती हैं, %s तक, भारी नीलम की छड़ी से।"
+
+#, c-format
 msgid "Word from %s"
 msgstr "%s से ख़बर"
 
 #, c-format
 msgid "Word on the road: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "रास्ते की अफ़वाह: एक पौराणिक %s %s में देखी गई। वहाँ उसकी पौराणिक मछलियाँ %d गुना ज़्यादा फँसती हैं, %s तक, भारी नीलम की छड़ी से।"
+
+#, c-format
+msgid "Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "खाने पर अफ़वाह: एक पौराणिक %s %s में देखी गई। वहाँ उसकी पौराणिक मछलियाँ %d गुना ज़्यादा फँसती हैं, %s तक, भारी नीलम की छड़ी से।"
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "ज़रूरी आवाज़ों के लिए स्क्रीन के नीचे शब्द: मछली फँसना, डोर टूटना, चूकना।"
