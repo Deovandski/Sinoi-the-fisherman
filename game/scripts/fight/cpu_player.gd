@@ -66,6 +66,7 @@ var _phase := Vector2.ZERO
 
 func _init(p_mode: FightMode, p_skill := 10.0, seed := 0) -> void:
 	mode = p_mode
+	mode.by_cpu = true   # no Timing offset for the CPU (#941); the mouse helper turns it back off
 	skill = clampf(p_skill, 0.0, 10.0)
 	_rng.seed = seed
 	_phase = Vector2(_rng.randf_range(0.0, TAU), _rng.randf_range(0.0, TAU))

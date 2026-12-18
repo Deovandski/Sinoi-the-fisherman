@@ -40,6 +40,9 @@ var cue := ""
 ## (#596: Reef Slide boxed in). The trip spends them on the Time Keeper,
 ## through FightStage.take_lost_seconds().
 var lost_seconds := 0.0
+## True while the CPU plays the whole game (CpuPlayer, a demo): it has no
+## lag, so Timing offset leaves it alone (#941).
+var by_cpu := false
 ## Seconds left on a land game's clock (#746), told by LandGameRun every
 ## frame; -1 when there's none (a fish fight).
 var clock_left := -1.0
@@ -214,6 +217,14 @@ func pop(at: Vector2, label: String, color: Color) -> void:
 
 func sfx(sound: String) -> void:
 	sounds.append(sound)
+
+
+## How much earlier this game judges a tap (issue #941): the player's Timing
+## offset in seconds where data/access.json › offset › games lists it, 0
+## elsewhere and while the CPU plays. Shift only the judging, never the
+## drawing, or the shift cancels itself out.
+func late() -> float:
+	return 0.0 if by_cpu else AccessSettings.late(id)
 
 
 ## A tuning number at the current difficulty: plain numbers as they are,

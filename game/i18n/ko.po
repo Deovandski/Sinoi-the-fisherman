@@ -1356,6 +1356,10 @@ msgstr "배터리"
 msgid "Battery saver"
 msgstr "배터리 절약"
 
+#, c-format
+msgid "Beat %d of %d"
+msgstr "%d / %d 박"
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "비트 노트"
@@ -4001,6 +4005,9 @@ msgstr "상자 아래 화살표로 들키지 않고 건너요: 위는 한 줄 �
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "화이트 라운디에게서 모든 종류의 장신구를 받으세요."
 
+msgid "Get ready..."
+msgstr "준비..."
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "상자 아래 화살표로 물고기가 물살을 건너게 해요: 위는 한 줄 앞으로, 왼쪽이나 오른쪽은 옆으로 비키기, 아래는 뒤로 한 줄. 너무 오래 기다리지 마요: 물살이 끌어당겨요."
@@ -5062,6 +5069,9 @@ msgstr "미지근한 호수의 피히가 사람을 먹는다면, 해시 피히�
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
 msgstr "해 질 녘 스위트레이크 위로 여자가 노래하는 소리가 들리면, 그건 여자가 아니에요. 계속 걸으세요."
+
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
+msgstr "탭이 늦게 도착한다면(TV, 블루투스 헤드폰, 느린 화면) 리듬과 탭 게임이 그만큼 일찍 판정합니다."
 
 msgid "Illustrator WIP"
 msgstr "일러스트레이터 작업 중"
@@ -6581,6 +6591,9 @@ msgstr "판돈을 걸 만큼 지갑이 넉넉하지 않다."
 msgid "Not enough money for it yet"
 msgstr "아직 돈이 모자라요"
 
+msgid "Not enough taps on the beat. Try again."
+msgstr "박자에 맞는 탭이 부족해요. 다시 해 보세요."
+
 msgid "Not his night. Maybe tomorrow."
 msgstr "오늘 밤은 운이 없네. 내일 다시."
 
@@ -7687,6 +7700,9 @@ msgstr "문제 보고"
 msgid "Request %d"
 msgstr "의뢰 %d"
 
+msgid "Reset"
+msgstr "초기화"
+
 msgid "Reset to default"
 msgstr "기본값으로 되돌리기"
 
@@ -8005,6 +8021,10 @@ msgstr "%s 효과는 다시 잘 때까지 계속돼요."
 #, c-format
 msgid "%s market"
 msgstr "%s 시장"
+
+#, c-format
+msgid "%s ms"
+msgstr "%s ms"
 
 #, c-format
 msgid "%s on its way here: ready %s"
@@ -9650,6 +9670,9 @@ msgstr "먼저 말 걸기"
 msgid "Tangle!"
 msgstr "엉켰다!"
 
+msgid "Tap"
+msgstr "탭"
+
 msgid "Tap a place to see the way there."
 msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
 
@@ -9683,6 +9706,9 @@ msgstr "탭해서 배를 문질러 줘요."
 msgid "Tap Tempo"
 msgstr "탭 템포"
 
+msgid "Tap test"
+msgstr "탭 테스트"
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "구멍에서 튀어나오는 게를 탭하세요. 물고기를 한입 뜯기 전에."
@@ -9694,6 +9720,9 @@ msgstr "내려오는 물고기 그림자를 색에 상관없이 톡 눌러요. �
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
 msgstr "내려오는 홈을 탭해. 금은 건드리지 말고, 홈을 놓치지 마."
+
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
+msgstr "들리고 보이는 박자마다 패드를 탭하세요. 이 기기에서 탭이 얼마나 늦게 도착하는지 게임이 배웁니다."
 
 msgid "Tap to close"
 msgstr "탭해서 닫기"
@@ -9730,6 +9759,9 @@ msgstr "탭해서 일어나기"
 
 msgid "Tap with the beat"
 msgstr "박자에 맞춰 눌러요"
+
+msgid "Tap!"
+msgstr "탭!"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -10508,6 +10540,12 @@ msgstr "시계"
 msgid "Time to fish."
 msgstr "낚시할 시간이야."
 
+msgid "Timing offset"
+msgstr "타이밍 보정"
+
+msgid "Timing test"
+msgstr "타이밍 테스트"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "피곤함"
@@ -10851,6 +10889,9 @@ msgstr "트루타와"
 msgid "Trutawa Roe"
 msgstr "트루타와 알"
 
+msgid "Try again"
+msgstr "다시 하기"
+
 msgid "Turn"
 msgstr "돌리기"
 
@@ -10952,6 +10993,9 @@ msgid "Up’n’off’"
 msgstr "일’어’나’서’가’자’"
 
 msgid "Use"
+msgstr "사용"
+
+msgid "Use it"
 msgstr "사용"
 
 msgid "Used by himself"
@@ -11632,6 +11676,17 @@ msgstr "네 차례!"
 
 msgid "Your swing!"
 msgstr "네 차례!"
+
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr "탭이 %d ms 빨라요."
+
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr "탭이 %d ms 늦어요."
+
+msgid "Your taps land right on the beat."
+msgstr "탭이 박자에 딱 맞아요."
 
 #, c-format
 msgid "Your turn: %d of %d"

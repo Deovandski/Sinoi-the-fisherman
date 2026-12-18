@@ -61,7 +61,7 @@ Deovandski asked to try one box instead of two: the finger rests just **below** 
 
 ### Forgiveness and accessibility (decided)
 
-- Timing-forgiveness settings like osu! and Project Diva, plus latency calibration.
+- Timing-forgiveness settings like osu! and Project Diva, plus latency calibration (built: Generous timing, #610, and Timing offset, #941, [chapter 14](14-touch-standard.md#accessibility-610)).
 - **Design intent: players beat hard fish with bait and tackle, not settings.** The settings exist for accessibility.
 - Warning shown when the forgiveness settings are changed (Deovandski's wording): "Use this for accessibility, not to cheese the game! Otherwise you only have yourself to blame when you're bored"
 

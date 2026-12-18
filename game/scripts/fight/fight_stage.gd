@@ -93,6 +93,8 @@ var demo := false:
 	set(value):
 		demo = value
 		_cpu = null
+		if mode != null:
+			mode.by_cpu = demo   # a demo has no lag (#941)
 		if demo:
 			_intro_left = 0.0
 			if mode != null:
@@ -1117,6 +1119,7 @@ func _helper_input(delta: float) -> Dictionary:
 		_helper.share = "second"
 		_helper.index_offset = HELPER_FINGER
 		_helper.person_at = func() -> Vector2: return _mouse_at
+		mode.by_cpu = false   # the player plays the first finger, with his lag (#941)
 		show_banner(tr("The CPU plays your other finger"))
 	_report(_helper.play(delta))
 	return _helper.fingers

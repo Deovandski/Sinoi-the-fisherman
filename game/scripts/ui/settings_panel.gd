@@ -110,6 +110,7 @@ func show_group(id: String) -> void:
 			box.add_child(_access_row("high_contrast", tr("High contrast"), tr("Mini-games in greys: the colour that counts shows white, the rest dark.")))
 			box.add_child(_speed_row())
 			box.add_child(_access_row("generous", tr("Generous timing"), tr("Wider hit windows and targets in the rhythm and tap games.")))
+			box.add_child(_offset_row())
 			box.add_child(_access_row("calm", tr("Reduce flashing and motion"), tr("No strobing borders or flashes, and the world map opens without zooming.")))
 			box.add_child(_access_row("captions", tr("Sound cues on screen"), tr("Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss.")))
 			box.add_child(_access_row("one_hand", tr("One-hand play"), tr("On a touch screen, the CPU plays the second finger in two-finger games.")))
@@ -452,6 +453,55 @@ func _speed_row() -> VBoxContainer:
 	col.add_child(pick)
 	col.add_child(label(tr("Slows every mini-game down, for more time to react."), 7, Color("9fc3d6"), true))
 	return col
+
+
+## Timing offset (#941): how late this device's taps land, in ms, from the
+## tap test or the slider. The rhythm and tap games judge taps that much
+## earlier (data/access.json › offset).
+func _offset_row() -> VBoxContainer:
+	var rules := AccessSettings.offset_rules()
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	var head := HBoxContainer.new()
+	var title := label(tr("Timing offset"), 8, Color("eef6fa"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var value := label("", 8, Color("9fc3d6"))
+	head.add_child(value)
+	col.add_child(head)
+	var slider := HSlider.new()
+	slider.min_value = int(rules.get("min", -100))
+	slider.max_value = int(rules.get("max", 250))
+	slider.step = int(rules.get("step", 10))
+	slider.custom_minimum_size = Vector2(0, 14)
+	slider.focus_mode = Control.FOCUS_ALL
+	_style_slider(slider)
+	slider.value = AccessSettings.timing_offset
+	value.text = offset_text(AccessSettings.timing_offset)
+	slider.value_changed.connect(func(v: float):
+		AccessSettings.timing_offset = AccessSettings.clamp_offset(roundi(v))
+		value.text = offset_text(AccessSettings.timing_offset))
+	slider.drag_ended.connect(func(_changed: bool): AccessSettings.save())
+	col.add_child(slider)
+	var row := UiParts.flow_row()
+	row.add_child(UiParts.small_button(tr("Tap test"), func():
+		TimingTestPanel.show_for(self, func(ms: int) -> void:
+			slider.set_value_no_signal(ms)
+			value.text = offset_text(ms))))
+	row.add_child(UiParts.small_button(tr("Reset"), func():
+		AccessSettings.timing_offset = 0
+		AccessSettings.save()
+		Sound.play("ui_tap")
+		slider.set_value_no_signal(0)
+		value.text = offset_text(0)))
+	col.add_child(row)
+	col.add_child(label(tr("If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."), 7, Color("9fc3d6"), true))
+	return col
+
+
+## An offset as the setting shows it: "+40 ms", "-20 ms", "0 ms".
+static func offset_text(ms: int) -> String:
+	return TranslationServer.translate("%s ms") % (("+%d" % ms) if ms > 0 else str(ms))
 
 
 ## Report issue (issue #475): a title, a description and what the game adds

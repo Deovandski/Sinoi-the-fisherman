@@ -1356,6 +1356,10 @@ msgstr "电池"
 msgid "Battery saver"
 msgstr "省电模式"
 
+#, c-format
+msgid "Beat %d of %d"
+msgstr "第 %d 拍，共 %d 拍"
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "节拍音符"
@@ -4001,6 +4005,9 @@ msgstr "用框下面的箭头穿过去，别被抓到：上往前走一排，左
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "从怀特朗迪那里集齐每一种小玩意。"
 
+msgid "Get ready..."
+msgstr "准备..."
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "用框下面的箭头带鱼穿过水流：上往前跳一排，左右闪到旁边，下往后跳。别等太久：水流在拉。"
@@ -5062,6 +5069,9 @@ msgstr "要是温湖的菲希会吃人，那哈什的就会吃船。给胆大者
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
 msgstr "如果你在黄昏听见斯威特莱克上有女人在唱歌，那不是女人。继续走。"
+
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
+msgstr "如果你的点击到得晚（电视、蓝牙耳机、较慢的屏幕），节奏和点击游戏会提前这么多来判定。"
 
 msgid "Illustrator WIP"
 msgstr "画师制作中"
@@ -6581,6 +6591,9 @@ msgstr "钱袋里的钱不够下注。"
 msgid "Not enough money for it yet"
 msgstr "钱还不够"
 
+msgid "Not enough taps on the beat. Try again."
+msgstr "跟上节拍的点击不够。再试一次。"
+
 msgid "Not his night. Maybe tomorrow."
 msgstr "今晚不走运。明天再试。"
 
@@ -7687,6 +7700,9 @@ msgstr "报告问题"
 msgid "Request %d"
 msgstr "委托 %d"
 
+msgid "Reset"
+msgstr "重置"
+
 msgid "Reset to default"
 msgstr "恢复默认"
 
@@ -8005,6 +8021,10 @@ msgstr "%s 持续到他再次睡觉。"
 #, c-format
 msgid "%s market"
 msgstr "%s 市场"
+
+#, c-format
+msgid "%s ms"
+msgstr "%s 毫秒"
 
 #, c-format
 msgid "%s on its way here: ready %s"
@@ -9650,6 +9670,9 @@ msgstr "先和它们说话"
 msgid "Tangle!"
 msgstr "缠住了！"
 
+msgid "Tap"
+msgstr "点击"
+
 msgid "Tap a place to see the way there."
 msgstr "点一个地方，看看怎么去。"
 
@@ -9683,6 +9706,9 @@ msgstr "点它来揉揉肚子。"
 msgid "Tap Tempo"
 msgstr "敲击节奏"
 
+msgid "Tap test"
+msgstr "点击测试"
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "螃蟹从洞里冒出来时点击它们，别让它们咬到你的鱼。"
@@ -9694,6 +9720,9 @@ msgstr "鱼影往下滚时就点，不管什么颜色。别点涟漪或垃圾，
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
 msgstr "音符往下滚时点刻痕。别点裂缝，也别漏掉任何刻痕。"
+
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
+msgstr "跟着你听到和看到的每一拍点击这块板。游戏会记下你的点击在这台设备上晚到多少。"
 
 msgid "Tap to close"
 msgstr "点击关闭"
@@ -9730,6 +9759,9 @@ msgstr "点一下醒来"
 
 msgid "Tap with the beat"
 msgstr "跟着节拍点"
+
+msgid "Tap!"
+msgstr "点！"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -10508,6 +10540,12 @@ msgstr "时计"
 msgid "Time to fish."
 msgstr "该去钓鱼了。"
 
+msgid "Timing offset"
+msgstr "时机偏移"
+
+msgid "Timing test"
+msgstr "时机测试"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "疲惫"
@@ -10851,6 +10889,9 @@ msgstr "特鲁塔瓦"
 msgid "Trutawa Roe"
 msgstr "特鲁塔瓦鱼子"
 
+msgid "Try again"
+msgstr "再试一次"
+
 msgid "Turn"
 msgstr "转向"
 
@@ -10952,6 +10993,9 @@ msgid "Up’n’off’"
 msgstr "起’身’走’"
 
 msgid "Use"
+msgstr "使用"
+
+msgid "Use it"
 msgstr "使用"
 
 msgid "Used by himself"
@@ -11632,6 +11676,17 @@ msgstr "轮到你出手！"
 
 msgid "Your swing!"
 msgstr "轮到你挥锤！"
+
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr "你的点击早了 %d 毫秒。"
+
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr "你的点击晚了 %d 毫秒。"
+
+msgid "Your taps land right on the beat."
+msgstr "你的点击正好踩在拍子上。"
 
 #, c-format
 msgid "Your turn: %d of %d"

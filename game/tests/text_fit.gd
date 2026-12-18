@@ -159,6 +159,18 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			await _popup(code, "main › Money", MoneyInfo.show_for(screen, 18273))
 			await _popup(code, "main › Report issue", ReportPanel.show_for(screen))   # issue #475
 			await _popup(code, "main › Controls", ControlsPanel.show_for(screen))   # issue #528
+			# Timing offset's tap test (issue #941): running, a result, too few taps.
+			await _popup(code, "main › Timing test", TimingTestPanel.show_for(screen))
+			var tt := TimingTestPanel.show_for(screen)
+			var late_taps := []
+			for b in tt.get("_beats"):
+				late_taps.append(float(b) + 0.04)
+			tt.set("_taps", late_taps)
+			tt.call("_finish")
+			await _popup(code, "main › Timing test › result", tt)
+			var none := TimingTestPanel.show_for(screen)
+			none.call("_finish")
+			await _popup(code, "main › Timing test › too few taps", none)
 			await _popup(code, "main › Report issue after a crash", ReportPanel.show_for(screen, true))
 			screen.call("_older_save_notice")   # issue #514
 			await _frames()

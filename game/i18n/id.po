@@ -1356,6 +1356,10 @@ msgstr "Baterai"
 msgid "Battery saver"
 msgstr "Penghemat baterai"
 
+#, c-format
+msgid "Beat %d of %d"
+msgstr "Ketukan %d dari %d"
+
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "Not Irama"
@@ -4001,6 +4005,9 @@ msgstr "Seberangi tanpa tertangkap, dengan panah di bawah kotak: atas maju satu 
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "Dapatkan semua jenis pernak-pernik dari para White Roundie."
 
+msgid "Get ready..."
+msgstr "Bersiap..."
+
 #. data/fight_modes.json: current_crossing.hint
 msgid "Get the fish across the currents with the arrows under the box: up hops forward a row, left and right sidestep, down hops back. Don't wait too long: the current pulls."
 msgstr "Bawa ikan menyeberangi arus dengan panah di bawah kotak: atas melompat maju satu baris, kiri atau kanan menghindar ke samping, bawah melompat mundur. Jangan menunggu terlalu lama: arus menarik."
@@ -5062,6 +5069,9 @@ msgstr "Kalau Fihi Danau Hangat makan orang, yang Hash makan perahu. Hadiah bagi
 #. data/fish.json: rusiara.lore
 msgid "If you hear a woman singing over Sweetlake at dusk, it isn't a woman. Keep walking."
 msgstr "Kalau kamu dengar perempuan bernyanyi di atas Sweetlake saat senja, itu bukan perempuan. Terus jalan."
+
+msgid "If your taps land late (a TV, Bluetooth headphones, a slow screen), the rhythm and tap games judge them that much earlier."
+msgstr "Jika ketukanmu tiba terlambat (TV, headphone Bluetooth, layar lambat), permainan ritme dan ketuk menilainya lebih awal sebanyak itu."
 
 msgid "Illustrator WIP"
 msgstr "Sedang digarap ilustrator"
@@ -6581,6 +6591,9 @@ msgstr "Uang di kantongnya tidak cukup untuk taruhan."
 msgid "Not enough money for it yet"
 msgstr "Uangnya belum cukup"
 
+msgid "Not enough taps on the beat. Try again."
+msgstr "Ketukan yang pas dengan irama kurang. Coba lagi."
+
 msgid "Not his night. Maybe tomorrow."
 msgstr "Bukan malamnya. Mungkin besok."
 
@@ -7687,6 +7700,9 @@ msgstr "Laporkan masalah"
 msgid "Request %d"
 msgstr "Permintaan %d"
 
+msgid "Reset"
+msgstr "Atur ulang"
+
 msgid "Reset to default"
 msgstr "Kembalikan ke bawaan"
 
@@ -8005,6 +8021,10 @@ msgstr "%s berlaku sampai dia tidur lagi."
 #, c-format
 msgid "%s market"
 msgstr "Pasar %s"
+
+#, c-format
+msgid "%s ms"
+msgstr "%s ms"
 
 #, c-format
 msgid "%s on its way here: ready %s"
@@ -9650,6 +9670,9 @@ msgstr "Bicara dengan mereka dulu"
 msgid "Tangle!"
 msgstr "Kusut!"
 
+msgid "Tap"
+msgstr "Ketuk"
+
 msgid "Tap a place to see the way there."
 msgstr "Ketuk tempat untuk melihat jalannya."
 
@@ -9683,6 +9706,9 @@ msgstr "Ketuk untuk menggosok perutnya."
 msgid "Tap Tempo"
 msgstr "Tempo Ketuk"
 
+msgid "Tap test"
+msgstr "Tes ketuk"
+
 #. data/fight_modes.json: crab_thieves.hint
 msgid "Tap the crabs as they pop out of their holes, before they take a bite of your fish."
 msgstr "Ketuk kepiting saat mereka muncul dari lubang, sebelum menggigit ikanmu."
@@ -9694,6 +9720,9 @@ msgstr "Ketuk bayangan ikan saat turun, apa pun warnanya. Jangan pernah riak ata
 #. data/crafting.json: carve_the_whistle.hint (how to play it)
 msgid "Tap the notches as they scroll down. Never the cracks, and don't let a notch slip past."
 msgstr "Ketuk takik saat turun. Jangan retakannya, dan jangan biarkan takik lolos."
+
+msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
+msgstr "Ketuk pad di setiap ketukan yang kamu dengar dan lihat. Game belajar seberapa terlambat ketukanmu tiba di perangkat ini."
 
 msgid "Tap to close"
 msgstr "Ketuk untuk menutup"
@@ -9730,6 +9759,9 @@ msgstr "Ketuk untuk bangun"
 
 msgid "Tap with the beat"
 msgstr "Ketuk ikut ketukan"
+
+msgid "Tap!"
+msgstr "Ketuk!"
 
 #. data/fish.json: tarukapa.name
 msgid "Tarukapa"
@@ -10508,6 +10540,12 @@ msgstr "Penunjuk waktu"
 msgid "Time to fish."
 msgstr "Waktunya memancing."
 
+msgid "Timing offset"
+msgstr "Selisih waktu"
+
+msgid "Timing test"
+msgstr "Tes waktu"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "Lelah"
@@ -10851,6 +10889,9 @@ msgstr "Trutawa"
 msgid "Trutawa Roe"
 msgstr "Telur Trutawa"
 
+msgid "Try again"
+msgstr "Coba lagi"
+
 msgid "Turn"
 msgstr "Putar"
 
@@ -10952,6 +10993,9 @@ msgid "Up’n’off’"
 msgstr "Ba’ngun’, ja’lan’"
 
 msgid "Use"
+msgstr "Pakai"
+
+msgid "Use it"
 msgstr "Pakai"
 
 msgid "Used by himself"
@@ -11632,6 +11676,17 @@ msgstr "Giliranmu!"
 
 msgid "Your swing!"
 msgstr "Giliranmu!"
+
+#, c-format
+msgid "Your taps land %d ms early."
+msgstr "Ketukanmu tiba %d ms lebih awal."
+
+#, c-format
+msgid "Your taps land %d ms late."
+msgstr "Ketukanmu tiba %d ms terlambat."
+
+msgid "Your taps land right on the beat."
+msgstr "Ketukanmu pas di irama."
 
 #, c-format
 msgid "Your turn: %d of %d"

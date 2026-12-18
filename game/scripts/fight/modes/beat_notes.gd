@@ -92,10 +92,16 @@ func _now() -> float:
 	return time - num("offset_ms", 0.0) / 1000.0
 
 
+## The clock a tap is judged on: the player's Timing offset earlier (#941).
+## Drawing keeps _now(), so a late device's circles still close on the beat.
+func _tap_now() -> float:
+	return _now() - late()
+
+
 func _step(delta: float, fingers: Dictionary) -> float:
 	_generate()
 	var change := 0.0
-	var now := _now()
+	var now := _tap_now()
 	# Metronome.
 	var beat_index := floori((time - _origin) / _beat)
 	if beat_index != _last_beat_index:
@@ -144,7 +150,7 @@ func _follow(n: Dictionary, now: float, delta: float, fingers: Dictionary) -> fl
 
 
 func touch(index: int, at: Vector2, pressed: bool) -> float:
-	var now := _now()
+	var now := _tap_now()
 	if not pressed:
 		for n in notes:
 			if n.state == "held" and n.finger == index:
