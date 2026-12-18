@@ -1686,6 +1686,9 @@ msgstr "취소"
 msgid "Cancelled!"
 msgstr "상쇄!"
 
+msgid "Canter"
+msgstr "구보"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "캔버스 배낭"
@@ -1863,6 +1866,9 @@ msgstr "%.1f초 만에 잡음"
 #, c-format
 msgid "Caught in %d s on average."
 msgstr "평균 %d초에 잡음."
+
+msgid "Caught up!"
+msgstr "따라잡혔다!"
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
@@ -2905,6 +2911,10 @@ msgstr "아마존 전자책"
 msgid "Egua blankets"
 msgstr "에구아 담요"
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr "에구아 걸음"
+
 msgid "Eguas"
 msgstr "에구아"
 
@@ -3670,6 +3680,9 @@ msgstr "XP %d을(를) 얻었어요."
 #, c-format
 msgid "Gained %d%% energy."
 msgstr "기력이 %d%% 늘었어요."
+
+msgid "Gallop"
+msgstr "질주"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -6494,6 +6507,9 @@ msgstr "아야!"
 msgid "Ouch! Spiny!"
 msgstr "아야! 가시!"
 
+msgid "Out of breath"
+msgstr "숨이 찬다"
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "기력 없음"
@@ -7167,6 +7183,10 @@ msgstr "함께 타기"
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
 msgstr "에구아를 타세요."
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
+msgstr "타고 달려"
 
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
@@ -8833,6 +8853,11 @@ msgstr "밀면 물고기가 산호에 부딪힐 때까지 미끄러져요. 펄�
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "뛰어오르는 물고기를 훑어 건져요. 한 번에 세 마리면 콤보. 가시 있는 물고기에 닿기 전에 손가락을 떼세요."
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr "위로 밀면 더 빠른 걸음, 아래로 밀면 더 느린 걸음으로 바꿔 뒤에서 오는 위험보다 앞서 가세요. 빠른 걸음일수록 에구아가 지치고, 배낭이 가득하면 더 지칩니다: 평보로 늦추고 가만히 누르고 있으면 쓰다듬어 숨을 돌리게 할 수 있어요."
+
 msgid "Switch"
 msgstr "Switch"
 
@@ -9995,6 +10020,9 @@ msgstr "장신구와 낚싯바늘."
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "트로피 벽"
+
+msgid "Trot"
+msgstr "속보"
 
 msgid "trouble"
 msgstr "말썽"

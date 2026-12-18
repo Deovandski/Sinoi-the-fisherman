@@ -1923,6 +1923,10 @@ msgstr ""
 msgid "Cancelled!"
 msgstr ""
 
+#: scripts/fight/modes/egua_gait.gd
+msgid "Canter"
+msgstr ""
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr ""
@@ -2107,6 +2111,10 @@ msgstr ""
 #: scripts/bot_test.gd
 #, c-format
 msgid "Caught in %d s on average."
+msgstr ""
+
+#: scripts/fight/modes/egua_gait.gd
+msgid "Caught up!"
 msgstr ""
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
@@ -3365,6 +3373,10 @@ msgstr ""
 msgid "Egua blankets"
 msgstr ""
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr ""
+
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 #: scripts/ui/market_menu.gd
@@ -4257,6 +4269,10 @@ msgstr ""
 #: scripts/ui/road_event_card.gd
 #, c-format
 msgid "Gained %d%% energy."
+msgstr ""
+
+#: scripts/fight/modes/egua_gait.gd
+msgid "Gallop"
 msgstr ""
 
 #. data/fish.json: galokamp.name
@@ -7574,6 +7590,10 @@ msgstr ""
 msgid "Ouch! Spiny!"
 msgstr ""
 
+#: scripts/fight/modes/egua_gait.gd
+msgid "Out of breath"
+msgstr ""
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 #: scripts/trip_screen.gd
 msgid "Out of energy"
@@ -8365,6 +8385,10 @@ msgstr ""
 
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
+msgstr ""
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
 msgstr ""
 
 #. data/fight_modes.json: swell_ride.name
@@ -10313,6 +10337,11 @@ msgstr ""
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr ""
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr ""
+
 #: scripts/ui/controls_panel.gd
 msgid "Switch"
 msgstr ""
@@ -11686,6 +11715,10 @@ msgstr ""
 msgid "Trophy Wall"
 msgstr ""
 
+#: scripts/fight/modes/egua_gait.gd
+msgid "Trot"
+msgstr ""
+
 #: scripts/road_test.gd
 msgid "trouble"
 msgstr ""
@@ -11897,6 +11930,7 @@ msgstr ""
 msgid "Wake’me’wen’we’dere’"
 msgstr ""
 
+#: scripts/fight/modes/egua_gait.gd
 #: scripts/map/travel.gd
 msgid "Walk"
 msgstr ""

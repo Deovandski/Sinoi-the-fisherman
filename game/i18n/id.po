@@ -1686,6 +1686,9 @@ msgstr "Batal"
 msgid "Cancelled!"
 msgstr "Batal!"
 
+msgid "Canter"
+msgstr "Lari sedang"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "Ransel kanvas"
@@ -1863,6 +1866,9 @@ msgstr "Ditangkap dalam %.1f d"
 #, c-format
 msgid "Caught in %d s on average."
 msgstr "Tertangkap rata-rata dalam %d dtk."
+
+msgid "Caught up!"
+msgstr "Tersusul!"
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
@@ -2905,6 +2911,10 @@ msgstr "eBook di Amazon"
 msgid "Egua blankets"
 msgstr "Selimut Egua"
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr "Langkah Egua"
+
 msgid "Eguas"
 msgstr "Egua"
 
@@ -3670,6 +3680,9 @@ msgstr "Mendapat %d XP."
 #, c-format
 msgid "Gained %d%% energy."
 msgstr "Dapat %d%% energi."
+
+msgid "Gallop"
+msgstr "Pacu"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -6494,6 +6507,9 @@ msgstr "Aduh!"
 msgid "Ouch! Spiny!"
 msgstr "Aduh! Berduri!"
 
+msgid "Out of breath"
+msgstr "Kehabisan napas"
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "Energi habis"
@@ -7167,6 +7183,10 @@ msgstr "Ikut menumpang"
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
 msgstr "Tunggangi seekor egua."
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
+msgstr "Tunggang dan Lari!"
 
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
@@ -8833,6 +8853,11 @@ msgstr "Usap dan ikan meluncur sampai menabrak karang. Ambil Pearl dan capai kai
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "Usap melewati ikan yang melompat untuk menyerok mereka; tiga dalam satu usapan adalah kombo. Angkat jari sebelum menyentuh yang berduri."
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr "Geser ke atas untuk langkah lebih cepat, ke bawah untuk yang lebih lambat, agar tetap di depan bahaya di belakang. Langkah cepat membuat Egua lelah, apalagi dengan ransel penuh: pelankan ke jalan dan tahan diam untuk mengelusnya, dan napasnya pulih."
+
 msgid "Switch"
 msgstr "Switch"
 
@@ -9995,6 +10020,9 @@ msgstr "Pernak-pernik dan mata kail."
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "Dinding trofi"
+
+msgid "Trot"
+msgstr "Lari kecil"
 
 msgid "trouble"
 msgstr "masalah"

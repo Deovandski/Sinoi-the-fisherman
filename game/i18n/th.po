@@ -1686,6 +1686,9 @@ msgstr "ยกเลิก"
 msgid "Cancelled!"
 msgstr "หักล้างกัน!"
 
+msgid "Canter"
+msgstr "วิ่งเหยาะเร็ว"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "เป้ผ้าใบ"
@@ -1863,6 +1866,9 @@ msgstr "จับได้ใน %.1f วิ"
 #, c-format
 msgid "Caught in %d s on average."
 msgstr "จับได้เฉลี่ยใน %d วินาที"
+
+msgid "Caught up!"
+msgstr "ตามทันแล้ว!"
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
@@ -2905,6 +2911,10 @@ msgstr "อีบุ๊กบน Amazon"
 msgid "Egua blankets"
 msgstr "ผ้าห่มเอกัว"
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr "ท่าวิ่งของเอกัว"
+
 msgid "Eguas"
 msgstr "เอกัว"
 
@@ -3670,6 +3680,9 @@ msgstr "ได้ %d XP"
 #, c-format
 msgid "Gained %d%% energy."
 msgstr "ได้พลัง %d%%"
+
+msgid "Gallop"
+msgstr "ควบเต็มที่"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -6494,6 +6507,9 @@ msgstr "โอ๊ย!"
 msgid "Ouch! Spiny!"
 msgstr "โอ๊ย! หนาม!"
 
+msgid "Out of breath"
+msgstr "หมดแรง"
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "หมดพลัง"
@@ -7167,6 +7183,10 @@ msgstr "ติดรถไปด้วย"
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
 msgstr "ขี่เอกัว"
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
+msgstr "ขี่หนี"
 
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
@@ -8833,6 +8853,11 @@ msgstr "ปัดแล้วปลาจะไถลไปจนชนปะก
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "ปัดผ่านปลาที่กระโดดเพื่อตักมัน สามตัวในปัดเดียวคือคอมโบ ยกนิ้วขึ้นก่อนจะโดนตัวที่มีหนาม"
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr "ปัดขึ้นเพื่อเปลี่ยนเป็นท่าที่เร็วขึ้น ปัดลงเพื่อท่าที่ช้าลง คอยนำหน้าอันตรายที่ตามมาข้างหลัง ท่าเร็วทำให้เอกัวเหนื่อย ยิ่งเป้เต็มยิ่งเหนื่อย ชะลอเป็นเดินแล้วแตะค้างไว้นิ่ง ๆ เพื่อลูบมัน มันจะหายเหนื่อย"
+
 msgid "Switch"
 msgstr "Switch"
 
@@ -9995,6 +10020,9 @@ msgstr "เครื่องประดับเล็ก ๆ และเบ�
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "กำแพงถ้วยรางวัล"
+
+msgid "Trot"
+msgstr "วิ่งเหยาะ"
 
 msgid "trouble"
 msgstr "ปัญหา"

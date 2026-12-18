@@ -1686,6 +1686,9 @@ msgstr "キャンセル"
 msgid "Cancelled!"
 msgstr "相殺！"
 
+msgid "Canter"
+msgstr "駆け足"
+
 #. data/backpack.json: bags.canvas.name
 msgid "Canvas backpack"
 msgstr "帆布のリュック"
@@ -1863,6 +1866,9 @@ msgstr "%.1f 秒で釣った"
 #, c-format
 msgid "Caught in %d s on average."
 msgstr "平均 %d 秒で釣れた。"
+
+msgid "Caught up!"
+msgstr "追いつかれた！"
 
 #. data/access.json: captions (Sound cues on screen, the catch sound)
 msgid "Caught!"
@@ -2905,6 +2911,10 @@ msgstr "Amazon の電子書籍"
 msgid "Egua blankets"
 msgstr "エグアの毛布"
 
+#. data/fight_modes.json: egua_gait.name
+msgid "Egua Gait"
+msgstr "エグアの歩様"
+
 msgid "Eguas"
 msgstr "エグア"
 
@@ -3670,6 +3680,9 @@ msgstr "XP を %d 得た。"
 #, c-format
 msgid "Gained %d%% energy."
 msgstr "体力が %d%% 増えた。"
+
+msgid "Gallop"
+msgstr "襲歩"
 
 #. data/fish.json: galokamp.name
 msgid "Galokamp"
@@ -6494,6 +6507,9 @@ msgstr "痛っ！"
 msgid "Ouch! Spiny!"
 msgstr "痛っ！トゲだ！"
 
+msgid "Out of breath"
+msgstr "息切れ"
+
 #. data/access.json: captions (Sound cues on screen, the energy_out sound)
 msgid "Out of energy"
 msgstr "体力切れ"
@@ -7167,6 +7183,10 @@ msgstr "乗せてもらう"
 #. data/achievements.json: saddled_up.about
 msgid "Ride an egua."
 msgstr "エグアに乗る。"
+
+#. data/land_games.json: ride_for_it.name (a land game: Sinoi off the line)
+msgid "Ride for It"
+msgstr "エグアで逃げろ"
 
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
@@ -8833,6 +8853,11 @@ msgstr "スワイプすると魚はサンゴにぶつかるまで滑る。パー
 msgid "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one."
 msgstr "跳ねる魚をスワイプですくい取ろう。1回で3匹ならコンボ。トゲのある魚に触れる前に指を離して。"
 
+#. data/fight_modes.json: egua_gait.hint
+#. data/land_games.json: ride_for_it.hint (how to play it)
+msgid "Swipe up for a faster gait, down for a slower one, to keep ahead of the trouble behind. Faster gaits tire the Egua, more so with a full backpack: ease to a walk and hold still to pet it, and it gets its breath back."
+msgstr "上にスワイプで速い歩様、下にスワイプで遅い歩様。後ろから来る危険より先を行こう。速い歩様ほどエグアは疲れ、リュックが重いともっと疲れる。並足に落としてじっと押さえればなでてあげられて、息が戻る。"
+
 msgid "Switch"
 msgstr "Switch"
 
@@ -9995,6 +10020,9 @@ msgstr "小物と釣り針。"
 #. data/achievements.json: trophy_wall.name
 msgid "Trophy Wall"
 msgstr "トロフィーの壁"
+
+msgid "Trot"
+msgstr "速歩"
 
 msgid "trouble"
 msgstr "トラブル"
