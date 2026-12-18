@@ -571,6 +571,16 @@
 			"hint": "The boat rides a swell. Hold the bottom box on the way down a wave to dive; let go to fly off the crest. Hold the top box to speed up. Land on the far side's downslope.",
 			"gap": 0,
 			"tuning": {"swell": [14, 18], "gravity": [220, 240], "top": [170, 160], "accel": [90, 70], "landing": [0.45, 0.4], "crawl": [34, 46], "drag": [0.2, 0.3], "fill": [0.16, 0.14], "drain": [0.06, 0.1]}
+		},
+		{
+			"id": "fake_lips",
+			"name": "Fake Lips",
+			"script": "res://scripts/fight/modes/fake_lips.gd",
+			"fingers": 1,
+			"kind": "tap",
+			"gap": 0,
+			"hint": "Lips flicker round the hook, and most are decoys. Tap the one that bites, snapping shut, while it bites.",
+			"tuning": {"decoys": [2, 5], "gap": [1.5, 1.1], "bite": [0.8, 0.3], "fake_twitch": [0.0, 0.5], "reach": [13, 11], "fill": [0.12, 0.09], "drain": [0.06, 0.12]}
 		}
 	]
 }

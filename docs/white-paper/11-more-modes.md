@@ -145,6 +145,15 @@ Every new mode is in `game/data/fight_modes.json`, can be picked on the fight-bo
 
 Every chapter 11 mode still in (five were cut after playtests: Twin Lures, Leaping Catch, Sand Sift, the tap Leap Run and Tire It Out) is playable on the fight-box test screen, with a Demo. None is in a fish's sections yet: which ones stay, and for which fish, comes from the playtests.
 
+## Fake Lips ([#735](https://github.com/Deovandski/Sinoi-the-fisherman/issues/735))
+
+From the minigame proposals of 2026-12-13 (item F2), approved by Deovandski with no changes. The World Lore's Sanbi grow fake lips and tails as decoys, and the Dock Sanbi spits fake lips (Fauna › Sanbi), so this is their game: telling a real bite from a fake one.
+- **How it plays:** three to six pairs of lips flicker on spots round the hook; one is real. Now and then it bites: it snaps shut and down. Tap it while it bites (a "Hooked!" fills the meter); a tap on a decoy drains it, a tap on the real one before it bites drains a little, and a bite let go by drains too. After each bite the lips move to new spots.
+- **Harder:** more decoys, shorter bites, and decoys that twitch too. A decoy's twitch is a sideways shimmy with its mouth open, never the real one's snap shut and down: told apart by motion, not colour, so every look and High contrast read it.
+- **Touch:** one finger, a tap (a Tap game: with the guides on, up to difficulty 7, the biting lip gets the corner arrows). **Controller:** a button per spot, placed as the spots are round the hook, as in Crab Thieves (Y the top, R1 upper right, B lower right, A the bottom, X lower left, L1 upper left). **Generous timing** widens the bite.
+- **Which fish:** the Dock Sanbi (in place of Wake Trail) and the Sanbi and Hash Sanbi (in place of Reel Spin): Claude's pick, since the decoys are theirs in the lore. Wake Trail is in Testing to become a snake game (#588), and Reel Spin was the most used game (17 fish).
+- **Balance** (the CPU player, 6 fights a cell): difficulty 0 caught by every skill; difficulty 5 four in six at skill 0; difficulty 10 none at skill 0, all at skill 5 and 10. Claude's first numbers in `fight_modes.json`.
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

@@ -106,7 +106,7 @@
 			"lore": "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor.",
 			"description": "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling.",
 			"sections": [
-				{"mode": "wake_trail", "difficulty": [0.1, 0.25]},
+				{"mode": "fake_lips", "difficulty": [0.1, 0.25]},
 				{"mode": "shake_rub", "difficulty": [0.1, 0.25]}
 			]
 		},
@@ -201,7 +201,7 @@
 			"description": "Placeholder fight for the canon fish. Chase its wake, keep its beat, catch your breath shaking it loose, then hold it with two fingers.",
 			"sections": [
 				{"mode": "wake_trail", "difficulty": [0.5, 0.7]},
-				{"mode": "reel_spin", "difficulty": [0.5, 0.7]},
+				{"mode": "fake_lips", "difficulty": [0.5, 0.7]},
 				{"mode": "shake_rub", "difficulty": [0.3, 0.5]},
 				{"mode": "twin_drift", "difficulty": [0.6, 0.8]}
 			]
@@ -822,7 +822,7 @@
 			"description": "The canon fish, warped by Hifuna's poison. Every section of the Sanbi's fight, harder.",
 			"sections": [
 				{"mode": "wake_trail", "difficulty": [0.7, 0.9]},
-				{"mode": "reel_spin", "difficulty": [0.7, 0.9]},
+				{"mode": "fake_lips", "difficulty": [0.7, 0.9]},
 				{"mode": "shake_rub", "difficulty": [0.45, 0.65]},
 				{"mode": "twin_drift", "difficulty": [0.8, 0.95]}
 			]

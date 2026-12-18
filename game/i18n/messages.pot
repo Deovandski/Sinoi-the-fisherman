@@ -183,6 +183,10 @@ msgstr ""
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr ""
 
+#: scripts/fight/modes/fake_lips.gd
+msgid "A decoy!"
+msgstr ""
+
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
 msgstr ""
@@ -3639,6 +3643,10 @@ msgstr ""
 msgid "Export save"
 msgstr ""
 
+#. data/fight_modes.json: fake_lips.name
+msgid "Fake Lips"
+msgstr ""
+
 #: scripts/shark_screen.gd
 msgid "Fake Skin (nari gel)"
 msgstr ""
@@ -5529,6 +5537,7 @@ msgstr ""
 msgid "Hom’…"
 msgstr ""
 
+#: scripts/fight/modes/fake_lips.gd
 #: scripts/fight/modes/ice_jig.gd
 #: scripts/fight/modes/reef_slide.gd
 msgid "Hooked!"
@@ -6370,6 +6379,10 @@ msgstr ""
 
 #: scripts/ui/share_link.gd
 msgid "Link copied. Paste it in a message or a post."
+msgstr ""
+
+#. data/fight_modes.json: fake_lips.hint
+msgid "Lips flicker round the hook, and most are decoys. Tap the one that bites, snapping shut, while it bites."
 msgstr ""
 
 #: scripts/fight/modes/tap_tempo.gd
@@ -11851,6 +11864,10 @@ msgstr ""
 msgid "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil."
 msgstr ""
 
+#: scripts/fight/modes/fake_lips.gd
+msgid "Too late!"
+msgstr ""
+
 #: scripts/fight/modes/cast_length.gd
 msgid "Too long"
 msgstr ""
@@ -11877,6 +11894,10 @@ msgstr ""
 
 #: scripts/fight/modes/wave_ride.gd
 msgid "Too slow! Hold the top box to speed up."
+msgstr ""
+
+#: scripts/fight/modes/fake_lips.gd
+msgid "Too soon!"
 msgstr ""
 
 #: scripts/trip_screen.gd
