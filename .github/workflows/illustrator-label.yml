@@ -7,7 +7,8 @@ name: Illustrator label
 # - one from someone other than Deovandski that touches anything outside
 #   game/assets/illustrations/ gets "needs-deo-interview" (CLAUDE.md, "Outside
 #   contributions"; #636: every outside PR with code, not only one that also
-#   has art).
+#   has art), except Dependabot moving the pinned actions in .github/workflows/
+#   (Deovandski, 2026-12-18).
 # It never checks out, downloads or runs anything from the PR: it finds the PR
 # through the API and reads only the list of changed file names.
 on:
@@ -44,6 +45,12 @@ jobs:
           art=$(printf '%s\n' "$files" | grep -c '^game/assets/illustrations/' || true)
           other=$(printf '%s\n' "$files" | grep -v '^game/assets/illustrations/' | grep -c . || true)
           echo "PR #$pr by $author: illustration files: $art, other files: $other"
+          # Dependabot moving the pinned actions isn't an outside contribution
+          # (CLAUDE.md, Deovandski 2026-12-18); anything else it touches is.
+          if [ "$author" = "dependabot[bot]" ] && ! printf '%s\n' "$files" | grep -v '^\.github/workflows/' | grep -q .; then
+            echo "PR #$pr by Dependabot only moves the pinned actions: nothing to label."
+            exit 0
+          fi
           if [ "$art" -gt 0 ]; then
             gh api -X POST "repos/$REPO/issues/$pr/labels" -f "labels[]=Illustrator" >/dev/null
           fi
