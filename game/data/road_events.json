@@ -160,6 +160,14 @@
 			]
 		},
 		{
+			"id": "wood_people", "kind": "fauna", "regions": ["Buhraies Plains", "Freeish Forests"], "source": "Beasts.md, Wood People (issue #751)",
+			"title": "Wood People", "text": "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those.",
+			"choices": [
+				{"text": "Wait for them to wander off", "do": {"energy": -1}},
+				{"text": "Herd them to the stone", "play": "wood_people_herding", "win": {"xp": 1, "loot": [{"item": "junk_loose_fost_stone", "count": [1, 1], "chance": 0.3}]}, "lose": {"energy": -2}}
+			]
+		},
+		{
 			"id": "walking_skin", "kind": "fauna", "regions": ["Buhraies Plains"], "source": "Buhraies Plains 3",
 			"title": "Walking Skin", "text": "A swarm of Walking Skin drifts out of Bahyum, right across the path.",
 			"choices": [

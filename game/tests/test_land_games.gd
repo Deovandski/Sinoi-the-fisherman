@@ -66,6 +66,7 @@ func _init() -> void:
 	_lighthouse_shift()
 	_fog_navigation()
 	_ride_for_it()
+	_wood_people_herding()
 
 	if _failures == 0:
 		print("All land game tests passed.")
@@ -821,6 +822,38 @@ func _ride_for_it() -> void:
 	for i in 10:
 		won += int(BotStress.fight({"id": "ride_for_it", "land": true}, 3, 5, 930 + i).caught)
 	_check(won >= 7, "a rider who knows his Egua gets away most times (%d of 10)" % won)
+
+
+## Wood People Herding (#751): a tap shakes the ground and pushes them
+## away; they root at the fost stone; on the road they block it.
+func _wood_people_herding() -> void:
+	_check(FightCatalog.land_only("wood_herd") and LandGames.entry("wood_people_herding").engine == "wood_herd", "Wood People Herding runs on its own engine")
+	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
+	var ev: Array = events.filter(func(e): return str(e.id) == "wood_people")
+	_check(ev.size() == 1 and (ev[0].choices as Array).any(func(c): return str(c.get("play", "")) == "wood_people_herding"), "the Wood People on the road play it")
+	var mode: FightMode = FightCatalog.create("wood_herd", 120.0, {"seed": 5, "count": 3, "rocks": 0, "drift": 0.0, "pull": 0.0}, 0.3)
+	_check(mode.people.size() == 3 and mode.left() == 3, "three Wood People to herd")
+	var one: Dictionary = mode.people[0]
+	var at: Vector2 = one.at
+	mode.touch(0, at + Vector2(0, 8), true)
+	mode.step(0.2, {})
+	_check(float(one.at.y) < at.y, "a tap below one pushes it up, away from the tap")
+	var far: Dictionary = mode.people[2]
+	var far_at: Vector2 = far.at
+	_check(far_at.distance_to(at) > float(mode.tuning.get("reach", 34)) or (far.at as Vector2).distance_to(far_at) < 6.0, "one far from the tap barely moves")
+	one.at = mode.stone + Vector2(3, 0)
+	one.vel = Vector2.ZERO
+	_check(mode.step(0.016, {}) > 0.0 and bool(one.rooted) and mode.left() == 2, "at the fost stone it roots, and the meter fills")
+	var road: FightMode = FightCatalog.create("wood_herd", 120.0, {"seed": 5, "count": 3, "rocks": 0, "drift": 0.0, "pull": 0.0}, 0.3)
+	road.people[1].at = Vector2(60, road.road_top() + 4.0)
+	_check(road.step(0.5, {}) < 0.0, "one on the road drains it")
+	var hard: FightMode = FightCatalog.create("wood_herd", 120.0, {"seed": 5}, 1.0)
+	var easy: FightMode = FightCatalog.create("wood_herd", 120.0, {"seed": 5}, 0.0)
+	_check(hard.people.size() > easy.people.size() and hard.rocks.size() > easy.rocks.size(), "harder: more of them, and rocks in the way")
+	var won := 0
+	for i in 10:
+		won += int(BotStress.fight({"id": "wood_people_herding", "land": true}, 0, 5, 920 + i).caught)
+	_check(won >= 7, "a herder who taps behind them gets them rooted on an easy road (%d of 10)" % won)
 
 
 func _check(ok: bool, what: String) -> void:

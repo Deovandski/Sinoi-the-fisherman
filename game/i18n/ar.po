@@ -190,6 +190,10 @@ msgstr "مزارع يشارك سينوي نار المخيّم. في الليل�
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "ريشة من وينغا هاش غريقة، علقت بالخيط. أي سفارة تقبلها دليلًا لمكافأة هاش."
 
+#. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
+msgstr "بعض الوود بيبول يعبرون الطريق ببطء، يتحسسون الأرض بكرومهم. حجر فوست يلمع في العشب قريبًا: إنهم ينجذبون إليه."
+
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
 msgstr "حجر فوست بحجم قبضة اليد في زجاج وخشب. يتوهج في الماء المالح، وتبتعد عنه الوحوش."
@@ -4727,6 +4731,10 @@ msgstr "وصلتها آخر هدية قبل %d أيام."
 msgid "Her last gift reached her today."
 msgstr "وصلتها آخر هدية اليوم."
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Herd them to the stone"
+msgstr "اسُقهم إلى الحجر"
+
 msgid "Here"
 msgstr "هنا"
 
@@ -6616,6 +6624,9 @@ msgstr "على الطريق"
 msgid "On the road to %s"
 msgstr "في الطريق إلى %s"
 
+msgid "On the road! Tap behind them"
+msgstr "على الطريق! انقر خلفهم"
+
 #, c-format
 msgid "On the road: %s"
 msgstr "على الطريق: %s"
@@ -7529,6 +7540,9 @@ msgstr "صنانير وبكرات وعُدّة، من تجار المدينة: �
 
 msgid "Room"
 msgstr "المساحة"
+
+msgid "Rooted!"
+msgstr "تجذّر!"
 
 #. data/styles.json: rope.name (a look sold at a style shop)
 msgid "Rope & brass"
@@ -10465,6 +10479,10 @@ msgstr "انتظرهم"
 msgid "Wait for them to pass"
 msgstr "انتظر حتى تمرّ"
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Wait for them to wander off"
+msgstr "انتظر حتى يبتعدوا"
+
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
 msgstr "انتظر في الطابور"
@@ -10873,6 +10891,24 @@ msgstr "فاز %d، خسر %d"
 #. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
 msgid "Wood Hammering"
 msgstr "دقّ المسمار"
+
+#. data/road_events.json: wood_people.title (an event on the road; kid friendly, plain words)
+msgid "Wood People"
+msgstr "وود بيبول"
+
+#. data/fight_modes.json: wood_herd.hint
+#. data/land_games.json: wood_people_herding.hint (how to play it)
+msgid "Wood People feel the ground shake. Tap the ground to push the ones near your tap away from it: herd them to the glowing fost stone, where they root, and keep them off the road."
+msgstr "يشعر الوود بيبول باهتزاز الأرض. انقر الأرض لتدفع القريبين من نقرتك بعيدًا عنها: اسُقهم إلى حجر فوست المضيء حيث يتجذرون، وأبعدهم عن الطريق."
+
+#. data/fight_modes.json: wood_herd.name
+#. data/land_games.json: wood_people_herding.name (a land game: Sinoi off the line)
+msgid "Wood People Herding"
+msgstr "سَوق الوود بيبول"
+
+#, c-format
+msgid "Wood People left: %d"
+msgstr "الوود بيبول الباقون: %d"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."

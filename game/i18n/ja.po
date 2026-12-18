@@ -190,6 +190,10 @@ msgstr "農夫がシノイのたき火に加わった。夜になると、ソレ
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "溺れたハッシュのWingaの羽根が、釣り糸に引っかかった。どの大使館もハッシュ懸賞の証拠として受け取る。"
 
+#. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
+msgstr "ウッドピープルが何体か、つるで地面を探りながらのそのそと道を横切っていく。近くの草むらでフォストの石が光っている。ウッドピープルはあれに引き寄せられる。"
+
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
 msgstr "こぶし大のフォストの石を、ガラスと木に収めたもの。塩水で光り、獣は寄りつかない。"
@@ -4517,6 +4521,10 @@ msgstr "最後の贈り物が届いたのは%d日前。"
 msgid "Her last gift reached her today."
 msgstr "最後の贈り物が届いたのは今日。"
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Herd them to the stone"
+msgstr "石まで追い込む"
+
 msgid "Here"
 msgstr "ここでは"
 
@@ -6386,6 +6394,9 @@ msgstr "道中"
 msgid "On the road to %s"
 msgstr "%sへ向かう途中"
 
+msgid "On the road! Tap behind them"
+msgstr "道に出た！後ろをタップ"
+
 #, c-format
 msgid "On the road: %s"
 msgstr "道中：%s"
@@ -7289,6 +7300,9 @@ msgstr "竿、リール、仕掛け。町の商人たちから：ここで魚を
 
 msgid "Room"
 msgstr "場所"
+
+msgid "Rooted!"
+msgstr "根付いた！"
 
 #. data/styles.json: rope.name (a look sold at a style shop)
 msgid "Rope & brass"
@@ -10180,6 +10194,10 @@ msgstr "待つ"
 msgid "Wait for them to pass"
 msgstr "通り過ぎるのを待つ"
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Wait for them to wander off"
+msgstr "立ち去るのを待つ"
+
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
 msgstr "並んで待つ"
@@ -10573,6 +10591,24 @@ msgstr "%d 勝 %d 敗"
 #. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
 msgid "Wood Hammering"
 msgstr "釘打ち"
+
+#. data/road_events.json: wood_people.title (an event on the road; kid friendly, plain words)
+msgid "Wood People"
+msgstr "ウッドピープル"
+
+#. data/fight_modes.json: wood_herd.hint
+#. data/land_games.json: wood_people_herding.hint (how to play it)
+msgid "Wood People feel the ground shake. Tap the ground to push the ones near your tap away from it: herd them to the glowing fost stone, where they root, and keep them off the road."
+msgstr "ウッドピープルは地面の揺れを感じる。地面をタップすると、近くにいるものがタップから離れる。光るフォストの石まで追い込めば根付く。道には出さないように。"
+
+#. data/fight_modes.json: wood_herd.name
+#. data/land_games.json: wood_people_herding.name (a land game: Sinoi off the line)
+msgid "Wood People Herding"
+msgstr "ウッドピープル追い"
+
+#, c-format
+msgid "Wood People left: %d"
+msgstr "残りのウッドピープル：%d"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."

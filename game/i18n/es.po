@@ -190,6 +190,10 @@ msgstr "Un granjero comparte la hoguera de Sinoi. De noche, los Sorenos salen a 
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
 msgstr "Una pluma de un Winga Hash ahogado, enganchada en el sedal. Cualquier embajada la acepta como prueba para una recompensa Hash."
 
+#. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
+msgstr "Unos Wood People cruzan el camino despacio, tanteando el suelo con sus lianas. Una Piedra Fost brilla en la hierba cerca: les atraen."
+
 #. data/junk.json: junk_fost_lamp.lore (a line about it)
 msgid "A fist-sized fost stone in glass and wood. It glows in salt water, and beasts keep away from it."
 msgstr "Una piedra fost del tamaño de un puño, en cristal y madera. Brilla en agua salada, y las bestias se mantienen lejos."
@@ -4559,6 +4563,10 @@ msgstr "Su último regalo le llegó hace %d días."
 msgid "Her last gift reached her today."
 msgstr "Su último regalo le llegó hoy."
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Herd them to the stone"
+msgstr "Llevarlos hasta la piedra"
+
 msgid "Here"
 msgstr "Aquí"
 
@@ -6432,6 +6440,9 @@ msgstr "En el camino"
 msgid "On the road to %s"
 msgstr "De camino a %s"
 
+msgid "On the road! Tap behind them"
+msgstr "¡En el camino! Toca detrás de ellos"
+
 #, c-format
 msgid "On the road: %s"
 msgstr "En el camino: %s"
@@ -7337,6 +7348,9 @@ msgstr "Cañas, carretes y aparejos, de los mercaderes de la ciudad: con los que
 
 msgid "Room"
 msgstr "Espacio"
+
+msgid "Rooted!"
+msgstr "¡Enraizado!"
 
 #. data/styles.json: rope.name (a look sold at a style shop)
 msgid "Rope & brass"
@@ -10237,6 +10251,10 @@ msgstr "Esperarlos"
 msgid "Wait for them to pass"
 msgstr "Esperar a que pasen"
 
+#. data/road_events.json: wood_people: a choice (a button)
+msgid "Wait for them to wander off"
+msgstr "Esperar a que se vayan"
+
 #. data/road_events.json: waterfall_queue: a choice (a button)
 msgid "Wait in line"
 msgstr "Hacer cola"
@@ -10633,6 +10651,24 @@ msgstr "%d ganados, %d perdidos"
 #. data/land_games.json: wood_hammering.name (a land game: Sinoi off the line)
 msgid "Wood Hammering"
 msgstr "Martillazo"
+
+#. data/road_events.json: wood_people.title (an event on the road; kid friendly, plain words)
+msgid "Wood People"
+msgstr "Wood People"
+
+#. data/fight_modes.json: wood_herd.hint
+#. data/land_games.json: wood_people_herding.hint (how to play it)
+msgid "Wood People feel the ground shake. Tap the ground to push the ones near your tap away from it: herd them to the glowing fost stone, where they root, and keep them off the road."
+msgstr "Los Wood People notan cuando tiembla el suelo. Toca el suelo para empujar lejos a los que estén cerca del toque: llévalos hasta la Piedra Fost brillante, donde echan raíces, y mantenlos fuera del camino."
+
+#. data/fight_modes.json: wood_herd.name
+#. data/land_games.json: wood_people_herding.name (a land game: Sinoi off the line)
+msgid "Wood People Herding"
+msgstr "Arrear Wood People"
+
+#, c-format
+msgid "Wood People left: %d"
+msgstr "Wood People restantes: %d"
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."
