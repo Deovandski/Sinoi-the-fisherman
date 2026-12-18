@@ -344,12 +344,12 @@ The game's clock is the series' **Time Keeper** (Deovandski, 2026-12-10: "instea
 ## Markets: prices by place and day (built, #60)
 
 - Each fish has a **base price per region** (`data/markets.json`): a fish from far away is worth more where it's rare, and local fish are cheap at home. The regions are the World Lore's four economic regions (Economy.md; Deovandski, 2026-12-04, [#268](https://github.com/Deovandski/Sinoi-the-fisherman/issues/268): "follow the lore"; until then the game had its own four, which stay as the weather's climates):
-  - **Sanbi:** Forway, Sanbi, Waterfall, Triangle, Tastyleaf, Endlessfog (and Endlessboil). It exports Sanbi and fish, so sea fish are cheap there.
-  - **Tolerideme:** Forway, Tolerideme, Waterfall, Tastyleaf, Wingarest (and Bahyum). Lake fish are cheap.
-  - **Freeish:** Forway, Triangle, Deltacross, Freeish, Blood, SweetLake, Sundeath (and Ganyrami).
+  - **Sanbi:** Forway, Sanbi, Waterfall, Triangle, Tastyleaf, Endlessfog (and Endlessboil, Sandwich). It exports Sanbi and fish, so sea fish are cheap there.
+  - **Tolerideme:** Forway, Tolerideme, Waterfall, Wingarest (and Bahyum). Lake fish are cheap. Not Tastyleaf: Tolerideme's region ends right at the cliff (HusbandOutWorld #300, [#903](https://github.com/Deovandski/Sinoi-the-fisherman/issues/903)).
+  - **Freeish:** Forway, Triangle, Deltacross, Freeish, Blood, SweetLake, Sundeath (and Ganyrami, Cocona Island, Midridge).
   - **Gandew:** Forway, Flatland, Gandew, Sundeath (and Fuhrair, Old Fuhrair). Inland and dry: every fish is dear.
-  - Places in brackets are Claude's placement ("any other village within its shared boundaries").
-  - A place in two or more regions (Forway is in all four) averages their prices, and `home` says whose loan shark works there: Forway, Triangle and Tastyleaf have Sanbi's, Waterfall Tolerideme's, Sundeath Gandew's.
+  - Places in brackets were Claude's placement ("any other village within its shared boundaries"); the lore has since taken them (HusbandOutWorld #300). It also puts Cruro and Aldemeri in Sanbi's region, which have no market, and Hifuna in none.
+  - A place in two or more regions (Forway is in all four) averages their prices, and `home` says whose loan shark works there: Forway and Triangle have Sanbi's (and Tastyleaf, now in Sanbi's region alone), Waterfall Tolerideme's, Sundeath Gandew's.
   - The factors are Claude's first guess: Magatum 0.9x in Sanbi and 1.5x in Gandew, Karkoi 0.8x around Tolerideme and Freeish and 1.3x in Sanbi.
 - Every game day the price moves from the base by up to ±25%. The roll comes from the day, the place and the fish, so a price doesn't change by reloading, and travelling to a better market is a real choice.
 - A fish's price = its catch value (quality and size from its pearl range, [chapter 06](06-fish-fights.md), 1.2x at night) × the region's factor × the day's swing.
