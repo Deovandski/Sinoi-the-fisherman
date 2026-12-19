@@ -72,21 +72,26 @@ func set_tabs(list: Array, start := 0) -> void:
 		_row.add_child(b)
 		_buttons.append(b)
 	selected = clampi(start, 0, maxi(tabs.size() - 1, 0))
+	_compact = false
+	_font_size = FONT
 	_fit()
 	_style()
 
 
 ## A word never breaks in the middle: a size smaller first (never below 6),
-## then labels on the picked tab only. Measured on the row's width.
+## then labels on the picked tab only. Measured on the row's width. It only
+## ever steps that way until the tabs are set again: going back would widen
+## the row, which could step it again, round and round (it once filled
+## Godot's message queue).
 func _fit() -> void:
 	if _buttons.is_empty() or _row.size.x <= 0.0:
 		return
 	var font: Font = _buttons[0].get_theme_font("font")
 	var each := _row.size.x / _buttons.size() - 6.0   # its frame and margins
-	var size := FONT
+	var size := _font_size
 	if _widest(font, size) > each:
 		size = FONT - 1
-	var compact := _widest(font, size) > each
+	var compact := _compact or _widest(font, size) > each
 	if compact == _compact and size == _font_size:
 		return
 	_compact = compact
