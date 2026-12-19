@@ -2242,6 +2242,9 @@ msgstr "连击！"
 msgid "Communicable"
 msgstr "可联系"
 
+msgid "Condition"
+msgstr "耐久"
+
 #. data/styles.json: contour_map.name (a look sold at a style shop)
 msgid "Contour map"
 msgstr "等高线地图"
@@ -6052,6 +6055,9 @@ msgstr "市场：收哈什鱼，还会多给钱"
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr "市场多付 %d%%；贷款利率低 %d%%（每点：+%d%%，-%d%%）。"
 
+msgid "Markets sell new ones, and repair worn ones before they break."
+msgstr "市场卖新的，也能在磨坏之前修好旧的。"
+
 msgid "Markets sell them."
 msgstr "市场有卖。"
 
@@ -7795,6 +7801,10 @@ msgstr "移除"
 msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
 msgstr "从桑比、菲希和普泰纳炼出。用于酿啤酒、拌食物和润滑东西。"
 
+#, c-format
+msgid "Repair (%s): %s"
+msgstr "修理（%s）：%s"
+
 msgid "Report issue"
 msgstr "报告问题"
 
@@ -8139,6 +8149,10 @@ msgstr "只有%s"
 #, c-format
 msgid "%s or %s"
 msgstr "%s或%s"
+
+#, c-format
+msgid "%s repaired: as good as new."
+msgstr "%s修好了：跟新的一样。"
 
 #, c-format
 msgid "%s said no."
@@ -11104,6 +11118,9 @@ msgstr "解锁开发者模式会打开所有测试画面和现成存档，但本
 msgid "Unsure? See the quests!"
 msgstr "不确定？看看任务！"
 
+msgid "Until you buy another, you fish with your old starter rod."
+msgstr "在买到新的之前，你只能用旧的新手鱼竿钓鱼。"
+
 #. data/junk.json: junk_fish_meal.lore (a line about it)
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "鱼的边角料，或不宜食用的鱼，磨成粉。桑比把它运到甘杜和托勒里德梅去肥田。"
@@ -11650,6 +11667,19 @@ msgstr "世界"
 msgid "World map"
 msgstr "世界地图"
 
+msgid "Worn down to nothing, it broke. It's gone from your backpack."
+msgstr "磨到尽头，它断了。它已经不在你的背包里了。"
+
+msgid "Worn gear"
+msgstr "装备磨损"
+
+#, c-format
+msgid "Worn: %s. Fights are harder, and it breaks at 0%%. The Rods and Reels stalls repair it."
+msgstr "磨损：%s。搏斗更难，到0%%就会断。鱼竿和渔轮摊位可以修理。"
+
+msgid "Worn: fights are harder with it, and it breaks at 0%. The Rods and Reels stalls repair it."
+msgstr "磨损：用它搏斗更难，到0%就会断。鱼竿和渔轮摊位可以修理。"
+
 #, c-format
 msgid "Worth %s"
 msgstr "价值 %s"
@@ -11782,6 +11812,10 @@ msgstr "你在这里钓到过。"
 #, c-format
 msgid "Young %s"
 msgstr "幼年%s"
+
+#, c-format
+msgid "Your %s broke!"
+msgstr "你的%s断了！"
 
 msgid "Your backpack"
 msgstr "你的背包"

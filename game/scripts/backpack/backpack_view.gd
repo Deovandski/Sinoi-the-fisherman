@@ -81,6 +81,7 @@ const TAB_PLAIN := Color("3a4466")
 ## The "used by himself" tag (issue #510).
 const AUTO_TAG := Color("ffd166")
 const AUTO_INK := Color("412402")
+const WORN_TAG := Color("e63946")   # worn gear (issue #950)
 
 var bag: Backpack:
 	set(value):
@@ -901,6 +902,12 @@ func _draw_piece(piece: Dictionary, origin: Vector2, picked: bool, dim := false)
 		var tag := Rect2(Vector2(box.end.x - 5.0, box.position.y), Vector2(5, 7))
 		draw_rect(tag, AUTO_TAG * tint)
 		NoticeChips.draw_glyphs(self, "A", tag.position + Vector2(1, 1), AUTO_INK * tint)
+	# Worn gear (issue #950): a red ! tag in the box's bottom-left corner.
+	if Gear.is_gear(str(piece.item)) and Wear.is_worn(Wear.live_save(), str(piece.item)):
+		var box := Rect2(origin, Vector2(Backpack.box(cells) * c))
+		var tag := Rect2(Vector2(box.position.x, box.end.y - 7.0), Vector2(5, 7))
+		draw_rect(tag, WORN_TAG * tint)
+		NoticeChips.draw_glyphs(self, "!", tag.position + Vector2(1, 1), Color.WHITE * tint)
 
 
 ## The fish's icon turned `turns` quarter turns clockwise, made once and kept

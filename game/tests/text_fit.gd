@@ -165,6 +165,11 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			# A fish's records by place (issue #954), three places long.
 			var rec := {"places": {"Sanbi": {"caught": 128, "biggest_cm": 142.5, "best_quality": 3}, "Waterfall": {"caught": 7, "biggest_cm": 98.0, "best_quality": 2}, "Tolerideme": {"caught": 1, "biggest_cm": 12.5, "best_quality": 0}}}
 			await _popup(code, "main › Records by place", ExplainDialog.show_for(screen, Journal.records_info(FishCatalog.entry("magatum"), rec)))
+			# A worn rod held (issue #950): its condition and the warning.
+			var had_wear: Variant = save.play.get("gear_wear", {})
+			save.play.gear_wear = {"rod_medium_aquamarine": 12.0}
+			await _popup(code, "main › A worn rod", ExplainDialog.show_for(screen, Explainers.gear(save, {"item": "rod_medium_aquamarine", "left": true})))
+			save.play.gear_wear = had_wear
 			# Timing offset's tap test (issue #941): running, a result, too few taps.
 			await _popup(code, "main › Timing test", TimingTestPanel.show_for(screen))
 			var tt := TimingTestPanel.show_for(screen)
@@ -457,6 +462,11 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			await _frames()
 			_check(code, "trip › from a boat, the net and a line ready", boat)
 			await _popup(code, "trip › bait", OverlayPanel.open(BaitPanel.make(save, Bags.backpack(save.play), ["bagnazu", "magatum"]), boat))
+			# Gear wear (#950): the card when the longest-named rod breaks.
+			boat.set("_broken", [Gear.entry("rod_medium_aquamarine")])
+			boat.call("_show_broken")
+			await _frames()
+			_check(code, "trip › the rod broke", boat)
 			boat.queue_free()
 			await get_tree().process_frame
 			save["play"] = before

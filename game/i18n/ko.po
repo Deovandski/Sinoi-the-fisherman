@@ -2242,6 +2242,9 @@ msgstr "콤보!"
 msgid "Communicable"
 msgstr "연락 가능"
 
+msgid "Condition"
+msgstr "상태"
+
 #. data/styles.json: contour_map.name (a look sold at a style shop)
 msgid "Contour map"
 msgstr "등고선 지도"
@@ -6052,6 +6055,9 @@ msgstr "시장: 해시 물고기를 사고, 웃돈을 줘요"
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr "시장 가격 %d%% 더, 대출 이자 %d%% 덜 (포인트당: +%d%%, -%d%%)."
 
+msgid "Markets sell new ones, and repair worn ones before they break."
+msgstr "시장에서는 새것을 팔고, 닳은 것은 부서지기 전에 고쳐 줘요."
+
 msgid "Markets sell them."
 msgstr "시장에서 팔아요."
 
@@ -7795,6 +7801,10 @@ msgstr "삭제"
 msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
 msgstr "산비, 피히, 프타이나에서 짜낸 기름. 맥주, 음식, 윤활에 쓴다."
 
+#, c-format
+msgid "Repair (%s): %s"
+msgstr "수리 (%s): %s"
+
 msgid "Report issue"
 msgstr "문제 보고"
 
@@ -8139,6 +8149,10 @@ msgstr "%s만"
 #, c-format
 msgid "%s or %s"
 msgstr "%s 또는 %s"
+
+#, c-format
+msgid "%s repaired: as good as new."
+msgstr "%s 수리 완료: 새것 같아요."
 
 #, c-format
 msgid "%s said no."
@@ -11104,6 +11118,9 @@ msgstr "개발자 모드를 잠금 해제하면 모든 테스트 화면과 준�
 msgid "Unsure? See the quests!"
 msgstr "잘 모르겠다면? 퀘스트를 보세요!"
 
+msgid "Until you buy another, you fish with your old starter rod."
+msgstr "새로 살 때까지는 예전 초보용 낚싯대로 낚시해요."
+
 #. data/junk.json: junk_fish_meal.lore (a line about it)
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "쓰지 않는 생선 부위나 먹지 못하는 생선을 간 것. 산비는 간듀와 톨레리데메에 농사용으로 보낸다."
@@ -11650,6 +11667,19 @@ msgstr "세계"
 msgid "World map"
 msgstr "세계 지도"
 
+msgid "Worn down to nothing, it broke. It's gone from your backpack."
+msgstr "다 닳아서 부서졌어요. 배낭에서 사라졌어요."
+
+msgid "Worn gear"
+msgstr "닳은 장비"
+
+#, c-format
+msgid "Worn: %s. Fights are harder, and it breaks at 0%%. The Rods and Reels stalls repair it."
+msgstr "닳음: %s. 싸움이 더 어려워지고, 0%%가 되면 부서져요. 낚싯대·릴 가판대에서 고쳐 줘요."
+
+msgid "Worn: fights are harder with it, and it breaks at 0%. The Rods and Reels stalls repair it."
+msgstr "닳음: 이걸로는 싸움이 더 어려워지고, 0%가 되면 부서져요. 낚싯대·릴 가판대에서 고쳐 줘요."
+
 #, c-format
 msgid "Worth %s"
 msgstr "가치 %s"
@@ -11782,6 +11812,10 @@ msgstr "여기서 잡은 적이 있다."
 #, c-format
 msgid "Young %s"
 msgstr "어린 %s"
+
+#, c-format
+msgid "Your %s broke!"
+msgstr "%s이(가) 부서졌어요!"
 
 msgid "Your backpack"
 msgstr "내 배낭"

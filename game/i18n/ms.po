@@ -2242,6 +2242,9 @@ msgstr "Kombo!"
 msgid "Communicable"
 msgstr "Boleh dihubungi"
 
+msgid "Condition"
+msgstr "Keadaan"
+
 #. data/styles.json: contour_map.name (a look sold at a style shop)
 msgid "Contour map"
 msgstr "Peta kontur"
@@ -6052,6 +6055,9 @@ msgstr "Pasar: membeli ikan Hash, dan bayar lebih"
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr "Pasar bayar %d%% lebih; kadar pinjaman %d%% lebih rendah (setiap mata: +%d%%, -%d%%)."
 
+msgid "Markets sell new ones, and repair worn ones before they break."
+msgstr "Pasar menjual yang baharu dan membaiki yang haus sebelum patah."
+
 msgid "Markets sell them."
 msgstr "Pasar menjualnya."
 
@@ -7795,6 +7801,10 @@ msgstr "Buang"
 msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
 msgstr "Diperah daripada Sanbi, Fihi dan Ptaina. Untuk bir, dicampur dalam makanan dan untuk menggris barang."
 
+#, c-format
+msgid "Repair (%s): %s"
+msgstr "Baiki (%s): %s"
+
 msgid "Report issue"
 msgstr "Laporkan masalah"
 
@@ -8139,6 +8149,10 @@ msgstr "%s sahaja"
 #, c-format
 msgid "%s or %s"
 msgstr "%s atau %s"
+
+#, c-format
+msgid "%s repaired: as good as new."
+msgstr "%s dibaiki: macam baharu."
 
 #, c-format
 msgid "%s said no."
@@ -11104,6 +11118,9 @@ msgstr "Membuka Mod Dev membuka setiap skrin ujian dan simpanan sedia, tetapi pe
 msgid "Unsure? See the quests!"
 msgstr "Tak pasti? Lihat misi!"
 
+msgid "Until you buy another, you fish with your old starter rod."
+msgstr "Sehingga kamu beli yang lain, kamu memancing dengan joran permulaan lamamu."
+
 #. data/junk.json: junk_fish_meal.lore (a line about it)
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "Bahagian ikan yang tidak digunakan, atau ikan yang tidak elok dimakan, dikisar. Sanbi menghantarnya ke Gandew dan Tolerideme untuk ladang mereka."
@@ -11650,6 +11667,19 @@ msgstr "Dunia"
 msgid "World map"
 msgstr "Peta dunia"
 
+msgid "Worn down to nothing, it broke. It's gone from your backpack."
+msgstr "Haus habis, ia patah. Ia sudah tiada dalam beg galasmu."
+
+msgid "Worn gear"
+msgstr "Peralatan haus"
+
+#, c-format
+msgid "Worn: %s. Fights are harder, and it breaks at 0%%. The Rods and Reels stalls repair it."
+msgstr "Haus: %s. Pertarungan lebih sukar, dan ia patah pada 0%%. Gerai Joran dan Kekili membaikinya."
+
+msgid "Worn: fights are harder with it, and it breaks at 0%. The Rods and Reels stalls repair it."
+msgstr "Haus: pertarungan lebih sukar dengannya, dan ia patah pada 0%. Gerai Joran dan Kekili membaikinya."
+
 #, c-format
 msgid "Worth %s"
 msgstr "Bernilai %s"
@@ -11782,6 +11812,10 @@ msgstr "Kau pernah menangkapnya di sini."
 #, c-format
 msgid "Young %s"
 msgstr "%s muda"
+
+#, c-format
+msgid "Your %s broke!"
+msgstr "%s kamu patah!"
 
 msgid "Your backpack"
 msgstr "Beg galas anda"

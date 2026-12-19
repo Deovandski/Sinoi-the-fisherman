@@ -2242,6 +2242,9 @@ msgstr "คอมโบ!"
 msgid "Communicable"
 msgstr "ติดต่อได้"
 
+msgid "Condition"
+msgstr "สภาพ"
+
 #. data/styles.json: contour_map.name (a look sold at a style shop)
 msgid "Contour map"
 msgstr "แผนที่เส้นชั้นความสูง"
@@ -6052,6 +6055,9 @@ msgstr "ตลาด: รับซื้อปลาแฮช และให้
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr "ตลาดจ่ายเพิ่ม %d%% ดอกเบี้ยเงินกู้ลด %d%% (ต่อแต้ม: +%d%%, -%d%%)"
 
+msgid "Markets sell new ones, and repair worn ones before they break."
+msgstr "ตลาดขายของใหม่ และซ่อมของที่สึกก่อนมันจะพัง"
+
 msgid "Markets sell them."
 msgstr "ตลาดมีขาย"
 
@@ -7795,6 +7801,10 @@ msgstr "ลบ"
 msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
 msgstr "สกัดจากซันบี ฟีฮี และปไตนา ใช้ทำเบียร์ ผสมอาหาร และหล่อลื่นของ"
 
+#, c-format
+msgid "Repair (%s): %s"
+msgstr "ซ่อม (%s): %s"
+
 msgid "Report issue"
 msgstr "แจ้งปัญหา"
 
@@ -8139,6 +8149,10 @@ msgstr "เฉพาะ%s"
 #, c-format
 msgid "%s or %s"
 msgstr "%s หรือ %s"
+
+#, c-format
+msgid "%s repaired: as good as new."
+msgstr "ซ่อม%sแล้ว: เหมือนใหม่"
 
 #, c-format
 msgid "%s said no."
@@ -11104,6 +11118,9 @@ msgstr "การปลดล็อกโหมดนักพัฒนาจะ
 msgid "Unsure? See the quests!"
 msgstr "ไม่แน่ใจ? ดูภารกิจสิ!"
 
+msgid "Until you buy another, you fish with your old starter rod."
+msgstr "จนกว่าจะซื้อคันใหม่ เธอต้องตกปลาด้วยคันเบ็ดมือใหม่อันเก่า"
+
 #. data/junk.json: junk_fish_meal.lore (a line about it)
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "เศษปลาที่ไม่ได้ใช้ หรือปลาที่กินไม่ได้ บดเป็นผง ซันบีส่งไปแกนดิวและโทเลอริดีมเพื่อใช้ทำไร่"
@@ -11650,6 +11667,19 @@ msgstr "โลก"
 msgid "World map"
 msgstr "แผนที่โลก"
 
+msgid "Worn down to nothing, it broke. It's gone from your backpack."
+msgstr "สึกจนหมด มันพังแล้ว ไม่อยู่ในเป้แล้ว"
+
+msgid "Worn gear"
+msgstr "อุปกรณ์สึก"
+
+#, c-format
+msgid "Worn: %s. Fights are harder, and it breaks at 0%%. The Rods and Reels stalls repair it."
+msgstr "สึก: %s การต่อสู้ยากขึ้น และจะพังที่ 0%% แผงคันเบ็ดและรอกซ่อมให้ได้"
+
+msgid "Worn: fights are harder with it, and it breaks at 0%. The Rods and Reels stalls repair it."
+msgstr "สึก: ใช้มันแล้วการต่อสู้ยากขึ้น และจะพังที่ 0% แผงคันเบ็ดและรอกซ่อมให้ได้"
+
 #, c-format
 msgid "Worth %s"
 msgstr "มูลค่า %s"
@@ -11782,6 +11812,10 @@ msgstr "เคยจับได้ที่นี่"
 #, c-format
 msgid "Young %s"
 msgstr "%s วัยเยาว์"
+
+#, c-format
+msgid "Your %s broke!"
+msgstr "%s ของเธอพังแล้ว!"
 
 msgid "Your backpack"
 msgstr "กระเป๋าเป้ของคุณ"

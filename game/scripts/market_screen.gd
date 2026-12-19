@@ -585,6 +585,33 @@ func _build_head() -> void:
 	elif _tab in MarketCounter.GEAR_TABS and not _shown.is_empty():
 		for chip in BuffChips.of(Gear.entry(str(_shown.item))):
 			_head.add_child(BuffChips.make(chip, on_about))
+	if _tab == "rods" or _tab == "reels":
+		_add_repair()
+
+
+## The Rods and Reels stalls repair his worn rod or reel (issue #950): a
+## button with the price, paid at once (it isn't part of the Deal).
+func _add_repair() -> void:
+	for id in Wear.pieces(Bags.backpack(_save.play)):
+		if Gear.kind_of(str(id)) + "s" != _tab:
+			continue
+		var price := Wear.repair_price(_save, str(id))
+		if price <= 0:
+			continue
+		var name := tr(str(Gear.entry(str(id)).get("name", id)))
+		var b := Money.button(tr("Repair (%s): %s") % [Wear.percent(_save, str(id)), "%s"], [price], _repair.bind(str(id)), 7)
+		b.disabled = int(_save.get("pearls", 0)) < price
+		b.tooltip_text = name
+		_head.add_child(b)
+		Explain.attach(b, func() -> Dictionary: return Explainers.gear(_save, {"item": str(id)}))
+
+
+func _repair(id: String) -> void:
+	if Wear.repair(_save, id) == "":
+		Sound.play("coins")
+		_say(tr("%s repaired: as good as new.") % tr(str(Gear.entry(id).get("name", id))))
+		SaveManager.save_local()
+	_refresh()
 
 
 ## Today's price for `fish` here against this market's usual one.

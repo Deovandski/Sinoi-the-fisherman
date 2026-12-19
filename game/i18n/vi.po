@@ -2242,6 +2242,9 @@ msgstr "Combo!"
 msgid "Communicable"
 msgstr "Liên lạc được"
 
+msgid "Condition"
+msgstr "Độ bền"
+
 #. data/styles.json: contour_map.name (a look sold at a style shop)
 msgid "Contour map"
 msgstr "Bản đồ đường đồng mức"
@@ -6052,6 +6055,9 @@ msgstr "Chợ: mua cá Hash, và trả thêm"
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr "Chợ trả thêm %d%%; lãi vay thấp hơn %d%% (mỗi điểm: +%d%%, -%d%%)."
 
+msgid "Markets sell new ones, and repair worn ones before they break."
+msgstr "Chợ bán đồ mới và sửa đồ mòn trước khi gãy."
+
 msgid "Markets sell them."
 msgstr "Chợ có bán."
 
@@ -7795,6 +7801,10 @@ msgstr "Gỡ"
 msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
 msgstr "Ép từ Sanbi, Fihi và Ptaina. Dùng cho bia, trộn vào thức ăn và bôi trơn đồ vật."
 
+#, c-format
+msgid "Repair (%s): %s"
+msgstr "Sửa (%s): %s"
+
 msgid "Report issue"
 msgstr "Báo lỗi"
 
@@ -8139,6 +8149,10 @@ msgstr "Chỉ có %s"
 #, c-format
 msgid "%s or %s"
 msgstr "%s hoặc %s"
+
+#, c-format
+msgid "%s repaired: as good as new."
+msgstr "Đã sửa %s: như mới."
 
 #, c-format
 msgid "%s said no."
@@ -11104,6 +11118,9 @@ msgstr "Mở khóa Chế độ Dev sẽ mở mọi màn hình thử và bản l�
 msgid "Unsure? See the quests!"
 msgstr "Chưa chắc? Xem nhiệm vụ!"
 
+msgid "Until you buy another, you fish with your old starter rod."
+msgstr "Cho đến khi mua cái khác, cậu câu bằng cần câu cũ lúc mới bắt đầu."
+
 #. data/junk.json: junk_fish_meal.lore (a line about it)
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "Phần cá không dùng đến, hoặc cá không ăn được, nghiền ra. Sanbi chở sang Gandew và Tolerideme để bón ruộng."
@@ -11650,6 +11667,19 @@ msgstr "Thế giới"
 msgid "World map"
 msgstr "Bản đồ thế giới"
 
+msgid "Worn down to nothing, it broke. It's gone from your backpack."
+msgstr "Mòn đến hết, nó đã gãy. Nó không còn trong ba lô nữa."
+
+msgid "Worn gear"
+msgstr "Đồ nghề bị mòn"
+
+#, c-format
+msgid "Worn: %s. Fights are harder, and it breaks at 0%%. The Rods and Reels stalls repair it."
+msgstr "Bị mòn: %s. Trận đấu khó hơn, và nó gãy ở 0%%. Sạp Cần câu và Máy câu sửa được."
+
+msgid "Worn: fights are harder with it, and it breaks at 0%. The Rods and Reels stalls repair it."
+msgstr "Bị mòn: trận đấu khó hơn khi dùng nó, và nó gãy ở 0%. Sạp Cần câu và Máy câu sửa được."
+
 #, c-format
 msgid "Worth %s"
 msgstr "Trị giá %s"
@@ -11782,6 +11812,10 @@ msgstr "Bạn đã câu được nó ở đây."
 #, c-format
 msgid "Young %s"
 msgstr "%s non"
+
+#, c-format
+msgid "Your %s broke!"
+msgstr "%s của cậu gãy rồi!"
 
 msgid "Your backpack"
 msgstr "Ba lô của bạn"

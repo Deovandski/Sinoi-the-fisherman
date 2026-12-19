@@ -2247,6 +2247,9 @@ msgstr "Combo!"
 msgid "Communicable"
 msgstr "Contatável"
 
+msgid "Condition"
+msgstr "Estado"
+
 #. data/styles.json: contour_map.name (a look sold at a style shop)
 msgid "Contour map"
 msgstr "Mapa de curvas de nível"
@@ -6100,6 +6103,9 @@ msgstr "Mercado: compra peixes Hash, e paga a mais"
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr "Mercados pagam %d%% a mais; juros %d%% menores (por ponto: +%d%%, -%d%%)."
 
+msgid "Markets sell new ones, and repair worn ones before they break."
+msgstr "Os mercados vendem novos e consertam os gastos antes que quebrem."
+
 msgid "Markets sell them."
 msgstr "Os mercados vendem."
 
@@ -7848,6 +7854,10 @@ msgstr "Remover"
 msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
 msgstr "Extraído de Sanbi, Fihi e Ptaina. Usado em cerveja, misturado na comida e para lubrificar coisas."
 
+#, c-format
+msgid "Repair (%s): %s"
+msgstr "Consertar (%s): %s"
+
 msgid "Report issue"
 msgstr "Relatar problema"
 
@@ -8192,6 +8202,10 @@ msgstr "Só %s"
 #, c-format
 msgid "%s or %s"
 msgstr "%s ou %s"
+
+#, c-format
+msgid "%s repaired: as good as new."
+msgstr "%s consertado: novinho em folha."
 
 #, c-format
 msgid "%s said no."
@@ -11166,6 +11180,9 @@ msgstr "Desbloquear o Modo Dev abre todas as telas de teste e saves prontos, mas
 msgid "Unsure? See the quests!"
 msgstr "Na dúvida? Veja as missões!"
 
+msgid "Until you buy another, you fish with your old starter rod."
+msgstr "Até comprar outra, você pesca com sua velha vara de iniciante."
+
 #. data/junk.json: junk_fish_meal.lore (a line about it)
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "Partes de peixe que sobram, ou peixe que não serve para comer, moídos. Sanbi manda para Gandew e Tolerideme, para suas lavouras."
@@ -11715,6 +11732,19 @@ msgstr "Mundo"
 msgid "World map"
 msgstr "Mapa do mundo"
 
+msgid "Worn down to nothing, it broke. It's gone from your backpack."
+msgstr "Gasto até o fim, quebrou. Sumiu da sua mochila."
+
+msgid "Worn gear"
+msgstr "Equipamento gasto"
+
+#, c-format
+msgid "Worn: %s. Fights are harder, and it breaks at 0%%. The Rods and Reels stalls repair it."
+msgstr "Gasto: %s. As lutas ficam mais difíceis, e quebra em 0%%. As bancas de Varas e Molinetes consertam."
+
+msgid "Worn: fights are harder with it, and it breaks at 0%. The Rods and Reels stalls repair it."
+msgstr "Gasto: as lutas ficam mais difíceis com ele, e quebra em 0%. As bancas de Varas e Molinetes consertam."
+
 #, c-format
 msgid "Worth %s"
 msgstr "Vale %s"
@@ -11848,6 +11878,10 @@ msgstr "Você pescou um aqui."
 #, c-format
 msgid "Young %s"
 msgstr "%s jovem"
+
+#, c-format
+msgid "Your %s broke!"
+msgstr "Seu %s quebrou!"
 
 msgid "Your backpack"
 msgstr "Sua mochila"
