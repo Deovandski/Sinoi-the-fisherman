@@ -395,6 +395,14 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 		records.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		records.add_to_group("journal_records")
 		column.add_child(records)
+	# Its pictures in the Photo album (issue #952).
+	var shots := PhotoAlbum.count_of(SaveManager.data, str(fish.get("id", "")))
+	if shots > 0:
+		var album := UiParts.small_button(tr("Photo album (%d)") % shots, func(): AlbumScreen.open(get_tree(), str(fish.get("id", ""))))
+		album.icon = HudIcons.icon("camera")
+		album.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		album.add_to_group("journal_album")
+		column.add_child(album)
 	# Another name people use for it (the Dock Sanbi's "Rock Sanbi", issue #268).
 	if str(fish.get("aka", "")) != "":
 		column.add_child(_line(tr("Also called: %s") % tr(str(fish.aka))))

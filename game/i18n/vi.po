@@ -2817,6 +2817,9 @@ msgstr "Biển sâu, gần các vùng châu thổ"
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "Nước’sâu’…cá’to’dưới’đó’"
 
+msgid "Delete"
+msgstr "Xóa"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Mê sảng"
@@ -3409,6 +3412,12 @@ msgstr "Nhanh hơn: ít rắc rối hơn."
 #. data/junk.json: junk_grubs.lore (a line about it)
 msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
 msgstr "Sâu và ấu trùng béo đào từ bờ sông và nền rừng, giữ trong hũ rêu ướt."
+
+msgid "Favourite"
+msgstr "Yêu thích"
+
+msgid "Favourites stay when the album is full; the oldest of the rest makes room."
+msgstr "Ảnh yêu thích được giữ khi album đầy; ảnh cũ nhất trong số còn lại sẽ nhường chỗ."
 
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
@@ -4321,8 +4330,8 @@ msgstr "Được rồi"
 msgid "Got it!"
 msgstr "Bắt được rồi!"
 
-msgid "Got it! Save it, or share it."
-msgstr "Xong! Lưu lại hoặc chia sẻ nhé."
+msgid "Got it! It's in the Photo album. Save it, or share it."
+msgstr "Xong! Ảnh đã vào album. Lưu lại hoặc chia sẻ."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
@@ -6612,6 +6621,9 @@ msgstr "Không có rác trong ba lô."
 msgid "No legend landed in time."
 msgstr "Không câu được huyền thoại kịp."
 
+msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
+msgstr "Chưa có ảnh nào. Chụp một tấm từ trang của một con cá trong Nhật ký, bằng máy ảnh."
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "Chưa có nhiệm vụ. Trò chơi sẽ thêm khi có chuyện xảy ra, và bạn có thể nhắm tới một thành tựu."
 
@@ -7391,6 +7403,13 @@ msgstr "Hoàn hảo!"
 
 msgid "Performance"
 msgstr "Hiệu năng"
+
+msgid "Photo album"
+msgstr "Album ảnh"
+
+#, c-format
+msgid "Photo album (%d)"
+msgstr "Album ảnh (%d)"
 
 msgid "Pick up"
 msgstr "Nhặt lên"

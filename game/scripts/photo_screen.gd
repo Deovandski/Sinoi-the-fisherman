@@ -154,9 +154,10 @@ func _take() -> void:
 	await RenderingServer.frame_post_draw
 	_png = _card.picture().save_png_to_buffer()
 	_after.visible = true
-	_note.text = tr("Got it! Save it, or share it.")
 	var save: Dictionary = SaveManager.data
 	Achievements.count(save, "photos_taken")
+	PhotoAlbum.add(save, fish, _pose_id(), _spot_id(), _entry)   # into the Photo album (issue #952)
+	_note.text = tr("Got it! It's in the Photo album. Save it, or share it.")
 	SaveManager.save_local()
 
 

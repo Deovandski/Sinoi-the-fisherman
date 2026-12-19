@@ -2854,6 +2854,9 @@ msgstr "Océan profond, près des deltas"
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "Eau’pro’fond’…gros’pois’son’là’des’sous’"
 
+msgid "Delete"
+msgstr "Supprimer"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Délirant"
@@ -3448,6 +3451,12 @@ msgstr "Plus rapide : moins d’ennuis."
 #. data/junk.json: junk_grubs.lore (a line about it)
 msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
 msgstr "De grosses larves et des vers blancs déterrés des berges et du sol de la forêt, gardés dans un bocal de mousse humide."
+
+msgid "Favourite"
+msgstr "Favorite"
+
+msgid "Favourites stay when the album is full; the oldest of the rest makes room."
+msgstr "Les favorites restent quand l'album est plein ; la plus ancienne des autres laisse la place."
 
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
@@ -4360,8 +4369,8 @@ msgstr "Attrapé"
 msgid "Got it!"
 msgstr "Je l’ai !"
 
-msgid "Got it! Save it, or share it."
-msgstr "C’est dans la boîte ! Enregistre-la ou partage-la."
+msgid "Got it! It's in the Photo album. Save it, or share it."
+msgstr "C'est fait ! Elle est dans l'album photo. Enregistre-la ou partage-la."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
@@ -6660,6 +6669,9 @@ msgstr "Aucun déchet dans ton sac."
 msgid "No legend landed in time."
 msgstr "Aucune légende prise à temps."
 
+msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
+msgstr "Pas encore de photos. Prends-en une depuis la page d'un poisson dans le Journal, avec l'appareil."
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "Pas encore de quêtes. Le jeu en ajoute au fil des événements, et tu peux viser un succès."
 
@@ -7443,6 +7455,13 @@ msgstr "Parfait !"
 
 msgid "Performance"
 msgstr "Performances"
+
+msgid "Photo album"
+msgstr "Album photo"
+
+#, c-format
+msgid "Photo album (%d)"
+msgstr "Album photo (%d)"
 
 msgid "Pick up"
 msgstr "Prendre"

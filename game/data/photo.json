@@ -6,7 +6,8 @@
 		"Up to `hold_cm` he holds the fish up; bigger, he stands beside it, drawn to scale with his own height, `sinoi_cm`, which his sprite draws `sinoi_px` tall. His height is the World Lore's: 165 cm, read from his picture with the Harry Height Ruler (HusbandOutWorld, Characters › Sinoi Sanbi-East; World Lore Q&A › Lore Consistency #415).",
 		"`poses`: the poses picked before the shutter: Sinoi's own animations (tags in his sprite sheet), held on their last frame; only `catch` has a hold point, so a small fish in another pose lies at his feet.",
 		"`feet`: how far down the scene his feet stand (0 the top, 1 the bottom), so the stats card under them doesn't cover him.",
-		"Every number is Claude's first guess: tune them here."
+		"Every number is Claude's first guess: tune them here.",
+		"`album_max` (issue #952): the Photo album keeps that many pictures; past it the oldest that isn't a favourite goes."
 	],
 	"size": 180,
 	"scale": 6,
@@ -15,6 +16,7 @@
 	"sinoi_cm": 165,
 	"sinoi_px": 35,
 	"feet": 0.68,
+	"album_max": 60,
 	"poses": [
 		{"id": "proud", "name": "Proud", "tag": "catch"},
 		{"id": "calm", "name": "Calm", "tag": "idle"},

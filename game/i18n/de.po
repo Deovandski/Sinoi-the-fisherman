@@ -2854,6 +2854,9 @@ msgstr "Tiefer Ozean, nahe den Deltas"
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "Tief’s’Wass’r’…groß’Fisch’da’unt’n’"
 
+msgid "Delete"
+msgstr "Löschen"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Im Delirium"
@@ -3448,6 +3451,12 @@ msgstr "Schneller: weniger Ärger."
 #. data/junk.json: junk_grubs.lore (a line about it)
 msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
 msgstr "Fette Maden und Larven, an Flussufern und im Waldboden gegraben, in einem Glas mit nassem Moos."
+
+msgid "Favourite"
+msgstr "Favorit"
+
+msgid "Favourites stay when the album is full; the oldest of the rest makes room."
+msgstr "Favoriten bleiben, wenn das Album voll ist; das älteste der übrigen macht Platz."
 
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
@@ -4360,8 +4369,8 @@ msgstr "Hab ihn"
 msgid "Got it!"
 msgstr "Hab ihn!"
 
-msgid "Got it! Save it, or share it."
-msgstr "Hab’s! Speicher es oder teil es."
+msgid "Got it! It's in the Photo album. Save it, or share it."
+msgstr "Geschafft! Es ist im Fotoalbum. Speichere oder teile es."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
@@ -6660,6 +6669,9 @@ msgstr "Kein Müll im Rucksack."
 msgid "No legend landed in time."
 msgstr "Keine Legende rechtzeitig gelandet."
 
+msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
+msgstr "Noch keine Bilder. Mach eins auf der Seite eines Fischs im Tagebuch, mit der Kamera."
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "Noch keine Quests. Das Spiel fügt welche hinzu, wenn etwas passiert, und du kannst eine Errungenschaft anpeilen."
 
@@ -7443,6 +7455,13 @@ msgstr "Perfekt!"
 
 msgid "Performance"
 msgstr "Leistung"
+
+msgid "Photo album"
+msgstr "Fotoalbum"
+
+#, c-format
+msgid "Photo album (%d)"
+msgstr "Fotoalbum (%d)"
 
 msgid "Pick up"
 msgstr "Aufheben"

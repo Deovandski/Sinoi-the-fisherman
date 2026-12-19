@@ -2817,6 +2817,9 @@ msgstr "ทะเลลึก ใกล้สามเหลี่ยมปา�
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "น้ำ’ลึก’…ปลา’ใหญ่’อยู่’ข้าง’ล่าง’"
 
+msgid "Delete"
+msgstr "ลบ"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "เพ้อ"
@@ -3409,6 +3412,12 @@ msgstr "เร็วกว่า: ปัญหาน้อยกว่า"
 #. data/junk.json: junk_grubs.lore (a line about it)
 msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
 msgstr "หนอนและตัวอ่อนอ้วน ๆ ที่ขุดจากริมตลิ่งและพื้นป่า เก็บไว้ในขวดมอสเปียก"
+
+msgid "Favourite"
+msgstr "รายการโปรด"
+
+msgid "Favourites stay when the album is full; the oldest of the rest makes room."
+msgstr "เมื่ออัลบั้มเต็ม รูปโปรดจะยังอยู่ รูปที่เก่าที่สุดในที่เหลือจะหลีกทางให้"
 
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
@@ -4321,8 +4330,8 @@ msgstr "ได้แล้ว"
 msgid "Got it!"
 msgstr "จับได้แล้ว!"
 
-msgid "Got it! Save it, or share it."
-msgstr "ได้แล้ว! บันทึกหรือแชร์เลย"
+msgid "Got it! It's in the Photo album. Save it, or share it."
+msgstr "ได้แล้ว! อยู่ในอัลบั้มรูปแล้ว บันทึกหรือแชร์ได้เลย"
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
@@ -6612,6 +6621,9 @@ msgstr "ไม่มีขยะในเป้"
 msgid "No legend landed in time."
 msgstr "ไม่ได้ปลาในตำนานทันเวลา"
 
+msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
+msgstr "ยังไม่มีรูปเลย ถ่ายสักรูปจากหน้าของปลาในบันทึกการตกปลาด้วยกล้อง"
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "ยังไม่มีภารกิจ เกมจะเพิ่มให้เมื่อมีเรื่องเกิดขึ้น และคุณเล็งความสำเร็จได้"
 
@@ -7391,6 +7403,13 @@ msgstr "เพอร์เฟกต์!"
 
 msgid "Performance"
 msgstr "ประสิทธิภาพ"
+
+msgid "Photo album"
+msgstr "อัลบั้มรูป"
+
+#, c-format
+msgid "Photo album (%d)"
+msgstr "อัลบั้มรูป (%d)"
 
 msgid "Pick up"
 msgstr "หยิบ"
