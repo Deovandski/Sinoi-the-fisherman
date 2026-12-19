@@ -7367,6 +7367,9 @@ msgstr "돈 내고 새치기하기"
 msgid "Pay what you have: %s"
 msgstr "있는 만큼 갚기: %s"
 
+msgid "Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it."
+msgstr "블루 워젠스에게 돈을 내면 호감을 얻고, 그들의 '기부금'이 줄어요. 도망치면 호감을 잃어요."
+
 #, c-format
 msgid "Pays about %s (three times Forway's market)"
 msgstr "약 %s 지급 (포웨이 시장 가격의 세 배)"
@@ -9419,6 +9422,9 @@ msgstr "판돈: %s. 이기면 두 배로 돌려받는다."
 msgid "Stall"
 msgstr "노점"
 
+msgid "Standing on the road"
+msgstr "길 위의 평판"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "마주 쳐다보기"
@@ -10185,6 +10191,9 @@ msgstr "다른 손가락은 CPU가 맡아요"
 msgid "The crate is full: sell these first"
 msgstr "상자가 꽉 찼어요: 이것부터 파세요"
 
+msgid "The Cruros"
+msgstr "크루로들"
+
 msgid "The current pulls: keep going!"
 msgstr "물살이 당겨요: 계속 가요!"
 
@@ -10671,6 +10680,9 @@ msgstr "배낭에 자리가 없어요."
 msgid "There's no toy store here."
 msgstr "여기에는 장난감 가게가 없다."
 
+msgid "They know you: they wave you through"
+msgstr "아는 사이예요: 손짓으로 지나가게 해 줘요"
+
 msgid "They won!"
 msgstr "상대가 이겼다!"
 
@@ -11022,6 +11034,9 @@ msgstr "거래했어요. %s이(가) 배낭에 있어요."
 msgid "Trader"
 msgstr "물물교환"
 
+msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
+msgstr "마을에서든 길에서든 크루로와 거래하면 친해져요. 덜 요구하고, 더 주고, 길에서 물고기를 더 비싸게 사 줘요."
+
 msgid "Trash!"
 msgstr "쓰레기!"
 
@@ -11307,6 +11322,9 @@ msgstr "새벽까지 기다리기"
 
 msgid "Wait until dusk"
 msgstr "해질녘까지 기다리기"
+
+msgid "Waiting for their patrols, or helping them along, earns Forway's trust. Trusted, a patrol waves Sinoi through."
+msgstr "순찰대를 기다리거나 도와주면 포웨이의 신뢰를 얻어요. 신뢰받으면 순찰대가 시노이를 통과시켜 줘요."
 
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"

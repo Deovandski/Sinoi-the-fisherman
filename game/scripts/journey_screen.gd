@@ -816,7 +816,8 @@ func _show_event(e: Dictionary, i: int) -> void:
 		card.show_result(tr("Your Emerenthy lights the way: the Wood People guide Sinoi past."), [])
 		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
 		return
-	var choices: Array = (e.get("choices", []) as Array).duplicate()
+	# His standing with Forway, the Blue Wozens and the Cruros (issue #969).
+	var choices: Array = Factions.dress(_save, e, e.get("choices", []) as Array)
 	for k in choices.size():   # a festival's games: once a year (#765)
 		if (choices[k] as Dictionary).has("festival") and not Festival.can_play(_save, str(choices[k].festival)):
 			choices[k] = (choices[k] as Dictionary).merged({"poor": true})
@@ -884,9 +885,11 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 			if won:   # Road Runner, Every Escape (issue #513)
 				Achievements.count(_save, "land_won")
 				Achievements.add_to_set(_save, "land_games", str(choice.play))
+			Factions.chose(_save, choice, won)   # issue #969
 			card.visible = true
 			_resolve(card, choice.get("win" if won else "lose", {}), headline, i))
 		return
+	Factions.chose(_save, choice)   # issue #969
 	_resolve(card, choice.get("do", {}), "", i)
 
 

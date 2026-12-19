@@ -218,6 +218,18 @@ func _fill_merchants() -> void:
 		if _from_debug:
 			box.add_child(_line(_numbers(save, id), Color("8b9bb4"), true))
 		_list.add_child(card)
+	# His standing on the road (issue #969): Forway, the Blue Wozens, the Cruros.
+	_list.add_child(_line(tr("Standing on the road"), Color("f3e3b3")))
+	for who in Factions.WHO:
+		var card := PanelContainer.new()
+		card.add_to_group("journal_standing")
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 1)
+		card.add_child(box)
+		box.add_child(_line(Factions.name_of(who), Color("ffd166")))
+		box.add_child(HeartRow.new(Factions.hearts(save, who), Factions.max_hearts(who)))
+		box.add_child(_line(Factions.about(who), Color("c0cbdc"), true))
+		_list.add_child(card)
 
 
 ## The next heart's hint (issue #462): the chip's words, then what a hold

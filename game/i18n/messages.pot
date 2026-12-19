@@ -4408,6 +4408,7 @@ msgid "Forrday"
 msgstr ""
 
 #. data/places.json: Forway.name
+#: scripts/map/factions.gd
 msgid "Forway"
 msgstr ""
 
@@ -8659,6 +8660,10 @@ msgstr ""
 msgid "Pay what you have: %s"
 msgstr ""
 
+#: scripts/map/factions.gd
+msgid "Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it."
+msgstr ""
+
 #: scripts/ui/scientist_panel.gd
 #, c-format
 msgid "Pays about %s (three times Forway's market)"
@@ -11100,6 +11105,10 @@ msgstr ""
 msgid "Stall"
 msgstr ""
 
+#: scripts/journal_screen.gd
+msgid "Standing on the road"
+msgstr ""
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr ""
@@ -11904,6 +11913,7 @@ msgid "The Black Bathtub"
 msgstr ""
 
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
+#: scripts/map/factions.gd
 msgid "The Blue Wozens"
 msgstr ""
 
@@ -11979,6 +11989,10 @@ msgstr ""
 #: scripts/map/market_counter.gd
 #: scripts/market_screen.gd
 msgid "The crate is full: sell these first"
+msgstr ""
+
+#: scripts/map/factions.gd
+msgid "The Cruros"
 msgstr ""
 
 #: scripts/fight/modes/current_crossing.gd
@@ -12556,6 +12570,10 @@ msgstr ""
 msgid "There's no toy store here."
 msgstr ""
 
+#: scripts/map/factions.gd
+msgid "They know you: they wave you through"
+msgstr ""
+
 #: scripts/fight/modes/wood_hammer.gd
 msgid "They won!"
 msgstr ""
@@ -12990,6 +13008,10 @@ msgstr ""
 msgid "Trader"
 msgstr ""
 
+#: scripts/map/factions.gd
+msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
+msgstr ""
+
 #: scripts/fight/modes/shadow_taps.gd
 msgid "Trash!"
 msgstr ""
@@ -13314,6 +13336,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Wait until dusk"
+msgstr ""
+
+#: scripts/map/factions.gd
+msgid "Waiting for their patrols, or helping them along, earns Forway's trust. Trusted, a patrol waves Sinoi through."
 msgstr ""
 
 #. data/fight_modes.json: wake_trail.name
