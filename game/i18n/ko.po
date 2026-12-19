@@ -6424,6 +6424,14 @@ msgstr "새 모습, 볼로 내요. 배낭 자리를 차지하지 않고, 언제�
 msgid "New Name Inn"
 msgstr "새 이름 여관"
 
+#, c-format
+msgid "New record! The biggest %s at %s."
+msgstr "신기록! 가장 큰 %s (%s)."
+
+#, c-format
+msgid "New record! The biggest %s yet."
+msgstr "신기록! 지금까지 가장 큰 %s."
+
 msgid "New version ready: tap to update"
 msgstr "새 버전 준비 완료: 탭해서 업데이트"
 
@@ -7718,6 +7726,9 @@ msgstr "미리 만든 저장"
 msgid "Real or fake?"
 msgstr "진짜일까 가짜일까?"
 
+msgid "Records by place"
+msgstr "장소별 기록"
+
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
 msgid "Red blanket"
 msgstr "빨간 담요"
@@ -8182,6 +8193,10 @@ msgid "%s, until he sleeps again."
 msgstr "%s, 다시 잘 때까지."
 
 #, c-format
+msgid "%s: %d caught, biggest %.1f cm, best %s"
+msgstr "%s: %d마리, 최대 %.1f cm, 최고 %s"
+
+#, c-format
 msgid "%s: %d of %d"
 msgstr "%s: %d / %d"
 
@@ -8216,6 +8231,10 @@ msgstr "%s: 더 많이 물어요"
 #, c-format
 msgid "%s: none bite"
 msgstr "%s: 안 물어요"
+
+#, c-format
+msgid "%s: records by place"
+msgstr "%s: 장소별 기록"
 
 #. data/fish.json: sabala.name
 msgid "Sabala"
@@ -10120,6 +10139,10 @@ msgstr "미니게임 상자, 그대로."
 #. data/inns.json: sapphire.about
 msgid "The finest suite and a royal banquet."
 msgstr "최고의 스위트룸과 왕실 연회."
+
+#, c-format
+msgid "The first %s at %s!"
+msgstr "첫 %s (%s)!"
 
 msgid "The first fish landed after sunrise wins."
 msgstr "해돋이 후 첫 물고기를 낚은 사람이 이긴다."

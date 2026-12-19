@@ -387,6 +387,14 @@ func _card(fish: Dictionary, e: Dictionary, names: Array) -> Control:
 		column.add_child(_line(tr_n("%d shiny one caught in Fost Run.", "%d shiny ones caught in Fost Run.", shiny) % shiny, Color("fff1a8")))
 	# Its waters as chips (issue #923): where he's caught it first, in gold.
 	column.add_child(WaterChips.make(fish, e.get("waters", [])))
+	# Its records at each place (issue #954).
+	var places: Dictionary = e.get("places", {})
+	if not places.is_empty():
+		var records := UiParts.small_button(tr("Records by place"), func(): ExplainDialog.show_for(self, Journal.records_info(fish, e)))
+		records.icon = HudIcons.icon("ruler")
+		records.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		records.add_to_group("journal_records")
+		column.add_child(records)
 	# Another name people use for it (the Dock Sanbi's "Rock Sanbi", issue #268).
 	if str(fish.get("aka", "")) != "":
 		column.add_child(_line(tr("Also called: %s") % tr(str(fish.aka))))

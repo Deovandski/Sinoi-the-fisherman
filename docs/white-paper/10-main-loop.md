@@ -945,6 +945,13 @@ Deovandski (2026-12-02): to unlock some things, give **treasures** (found while 
   ![The fishing screen on a phone with five tracked quests, their names showing above the Time Keeper.](img/2026-12-16-quest-names.png)
 - **Dev Mode › World › Journal** (Deovandski: "here all possible quests will be active. Show an id per quest as well"): the button is the world map's Journal icon, and its Quests page shows every quest there can be (a step toward every achievement, the stranger's contract out, kept and broken) on a copy of a fresh game, each with its id (`#12 trophy_wall`). The player's save is never touched (`Quests.every_quest()`).
 
+## Fish records (built, [#954](https://github.com/Deovandski/Sinoi-the-fisherman/issues/954))
+
+Picked by Deovandski from Claude's proposals (2026-12-18). The Journal already kept each fish's biggest, best quality and first and last catch; now it keeps them **at each place** too (`journal.<id>.places`, save version 92): how many, the biggest, the best quality and the first day there.
+- **On the catch card**, under the size: "New record! The biggest Sanbi yet." when it beats the fish's biggest anywhere; else "New record! The biggest Sanbi at Waterfall." when it beats that place's; else "The first Sanbi at Waterfall!" for the first of its kind there. The very first of a kind says nothing more: that's its own moment. `Journal.news()` works it out before the catch is recorded.
+- **In the Journal**, a fish caught somewhere gets **Records by place** under its water chips: a line a place, biggest first ("Waterfall: 7 caught, biggest 98.0 cm, best Great").
+- It's the Journal's, so it carries over a new game (#726). An entry from before version 92 starts its places from the next catch. Tests: `test_fish_records.gd`.
+
 ## Take a pic (built, [#727](https://github.com/Deovandski/Sinoi-the-fisherman/issues/727))
 
 Deovandski (on #727): "have a "take a pic" or camera icon on the journal. That will have sinoi standing and either holding the fish, or by it (depending on the size) and getting a picture taken", and "the stats will appear. Also the game and story logo will appear stamped on the top". He then picked a square picture, his biggest of that fish, a few poses, a backdrop picker and an achievement.

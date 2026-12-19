@@ -7502,6 +7502,16 @@ msgstr ""
 msgid "New Name Inn"
 msgstr ""
 
+#: scripts/journal.gd
+#, c-format
+msgid "New record! The biggest %s at %s."
+msgstr ""
+
+#: scripts/journal.gd
+#, c-format
+msgid "New record! The biggest %s yet."
+msgstr ""
+
 #: scripts/main.gd
 msgid "New version ready: tap to update"
 msgstr ""
@@ -9055,6 +9065,10 @@ msgstr ""
 msgid "Real or fake?"
 msgstr ""
 
+#: scripts/journal_screen.gd
+msgid "Records by place"
+msgstr ""
+
 #. data/styles.json: red_blanket.name (a look sold at a style shop)
 msgid "Red blanket"
 msgstr ""
@@ -9615,6 +9629,11 @@ msgstr ""
 msgid "%s, until he sleeps again."
 msgstr ""
 
+#: scripts/journal.gd
+#, c-format
+msgid "%s: %d caught, biggest %.1f cm, best %s"
+msgstr ""
+
 #: scripts/achievements_screen.gd
 #, c-format
 msgid "%s: %d of %d"
@@ -9658,6 +9677,11 @@ msgstr ""
 #: scripts/ui/fish_popup.gd
 #, c-format
 msgid "%s: none bite"
+msgstr ""
+
+#: scripts/journal.gd
+#, c-format
+msgid "%s: records by place"
 msgstr ""
 
 #. data/fish.json: sabala.name
@@ -11883,6 +11907,11 @@ msgstr ""
 
 #. data/inns.json: sapphire.about
 msgid "The finest suite and a royal banquet."
+msgstr ""
+
+#: scripts/journal.gd
+#, c-format
+msgid "The first %s at %s!"
 msgstr ""
 
 #: scripts/map/competitions.gd

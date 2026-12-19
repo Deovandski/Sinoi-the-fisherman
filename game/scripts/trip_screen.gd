@@ -1043,6 +1043,8 @@ func _on_caught() -> void:
 		lines.insert(0, tr("The True King's gift. From now on, his blessing: every Sanbi Sinoi lands is a quality better."))
 	if bool(_catch.get("shiny", false)):   # Fost Run's shiny version (issue #360)
 		lines.append(tr("A shiny one! Some markets pay more for its looks."))
+	for kind in _catch.get("records", []):   # issue #954
+		lines.append(Journal.news_text(str(kind), FishCatalog.display_name(fish), tr(str(Travel.place(str(_catch.place)).get("name", _catch.place)))))
 	if levels > 0:
 		lines.append(tr("+%d XP. Level up! Level %d") % [xp, int(Skills.progress(_save).level)])
 		Sound.play("coins")
@@ -1137,6 +1139,7 @@ func _land(fish: Dictionary, accuracy: float) -> Dictionary:
 		entry["shiny"] = true
 	CatchLog.add(_save, entry)
 	Competitions.on_catch(_save, entry, TimeKeeper.minute(_save))   # a competition on here today (#725)
+	c["records"] = Journal.news(_save.journal, entry)   # "New record!" on the card (#954)
 	Journal.record(_save.journal, entry)
 	# Achievements (issue #136): the catch, its kind, day or night; and its
 	# quality, shiny or legend, weather, season and fish game (issue #513).
