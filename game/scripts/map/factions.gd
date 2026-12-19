@@ -7,6 +7,8 @@ extends RefCounted
 ## "standing_lose"), and it changes how their road events go: a Forway
 ## patrol waves him through, the Wozens' "donation" is smaller, Cruro hunters
 ## pay more for a fish. The Cruros' standing is the Cruro hearts of #959.
+## Forway's loans count too (Deovandski, on #982): one paid off before Forway
+## calls it in earns a heart's worth, and a debt called in costs two.
 ##
 ##   Factions.hearts(save, "forway")         # 0..max (also "wozens", "cruros")
 ##   Factions.dress(save, event, choices)    # the event's choices as his standing makes them
@@ -84,6 +86,18 @@ static func chose(save: Dictionary, choice: Dictionary, won: Variant = null) -> 
 	return filled
 
 
+## A Forway loan paid off (Loans, through ForwayDebt.paid_off): paid before
+## Forway called it in, it earns "forway_repaid" points; after, nothing.
+static func loan_repaid(save: Dictionary, was_default: bool) -> void:
+	if not was_default:
+		add(save, "forway", int(rules().get("forway_repaid", 3)))
+
+
+## Forway calls the debt in (ForwayDebt.call_in): it costs "forway_default".
+static func loan_called_in(save: Dictionary) -> void:
+	add(save, "forway", int(rules().get("forway_default", -6)))
+
+
 ## The faction's name, for the Journal and the cards.
 static func name_of(who: String) -> String:
 	match who:
@@ -98,7 +112,7 @@ static func name_of(who: String) -> String:
 static func about(who: String) -> String:
 	match who:
 		"forway":
-			return TranslationServer.translate("Waiting for their patrols, or helping them along, earns Forway's trust. Trusted, a patrol waves Sinoi through.")
+			return TranslationServer.translate("Waiting for their patrols, helping them along, or paying back a Forway loan in time earns Forway's trust. Trusted, a patrol waves Sinoi through.")
 		"wozens":
 			return TranslationServer.translate("Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it.")
 	return TranslationServer.translate("Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road.")

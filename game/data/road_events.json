@@ -32,6 +32,7 @@
 		"'emerenthy' (issue #967; Deovandski, 2026-12-18, picked 'night events + Wood People'; Flora › Emerenthy: 'you can also rip them off the ground and shake them as an emergency torch, but they don't last that long', and 'if Trunk people like you, they will get the methyl to guide you'): with an Emerenthy in the backpack, one is used by itself (a Pocket item) on the events in 'easier', whose game then plays 'steps' easier (a step is 0.1 of the difficulty), and on those in 'pass', where the Wood People guide him past. One a event. Which events, and two steps, are Claude's first guess.",
 		"'forway_escort' (issue #968; Deovandski, 2026-12-18, picked from West March's road): at a Forway embassy Sinoi can book an escort for his next trip. It costs 'per_circle' balls a circle, added to the fare and paid when he leaves; on that trip the encounters in 'skips' (the bandits who stop travellers) still roll the same, but the escort waves them off. The price and which events it skips are Claude's first guess.",
 		"'standing' (issue #969; Deovandski, 2026-12-18, picked faction standing from West March's road): Sinoi's standing with Forway, the Blue Wozens and the Cruros, in hearts like the merchants'. A choice's 'standing' (or, for a game, 'standing_win' and 'standing_lose') adds points: every 'per_heart' points a heart, up to 'max'. The Cruros' are the Cruro hearts of #959 (a road trade counts as a barter worth 'cruro_points').",
+		"Forway's loans count too (Deovandski, 2026-12-19, on #982): a Forway loan paid off before Forway calls it in earns 'forway_repaid' points, and Forway calling the debt in costs 'forway_default'.",
 		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'wozen_discount' off their donation's share (never under 'wozen_floor' of it); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess."
 	],
 	"emerenthy": {
@@ -50,7 +51,9 @@
 		"wozen_discount": 0.15,
 		"wozen_floor": 0.25,
 		"cruro_trade": 2,
-		"cruro_points": 15
+		"cruro_points": 15,
+		"forway_repaid": 3,
+		"forway_default": -6
 	},
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
 	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.06, "forage": 0.06},

@@ -154,6 +154,7 @@ static func paid(save: Dictionary) -> void:
 ## The loan is paid off. After a default his badge is clear, but Forway
 ## never lends to him again.
 static func paid_off(save: Dictionary, was_default: bool) -> void:
+	Factions.loan_repaid(save, was_default)   # standing with Forway (issue #969)
 	if was_default:
 		Loans.loans(save)["forway_banned"] = true
 		Loans.loans(save)["forway_notice"] = "paid"
@@ -167,6 +168,7 @@ static func call_in(save: Dictionary) -> Dictionary:
 	var f := _forway(save)
 	f.default_day = int(play.get("day", 1))
 	f.erase("warned_day")
+	Factions.loan_called_in(save)   # standing with Forway (issue #969)
 	var half := float(rules().get("seize_share", 0.5))
 	var taken := {"purse": 0, "stored": 0, "gear": 0, "egua": "", "bag": "", "trinkets": 0, "worth": 0, "hearts": false}
 	# His hearts with every market: Forway flags his badge and tells the guilds.

@@ -2,7 +2,7 @@ extends SceneTree
 ## Faction standing (issue #969): Forway, the Blue Wozens and the Cruros, in
 ## hearts; earned by road choices; a patrol that waves him through, a
 ## smaller Wozen donation, a better Cruro trade on the road; the Cruros'
-## standing is the Cruro hearts of #959.
+## standing is the Cruro hearts of #959; Forway loans paid in time or called in.
 ##   godot --headless --path game -s res://tests/test_factions.gd
 
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
@@ -15,6 +15,7 @@ func _initialize() -> void:
 	_test_patrol()
 	_test_wozens()
 	_test_cruros()
+	_test_forway_loans()
 	print("FACTIONS: %s (%d failures)" % ["OK" if _failures == 0 else "FAILED", _failures])
 	quit(1 if _failures > 0 else 0)
 
@@ -78,6 +79,26 @@ func _test_cruros() -> void:
 	save.play.cruro_hearts = {"Cruro": 400}
 	_check(Factions.hearts(save, "cruros") == 4, "the Cruros' standing is their hearts")
 	_check(int(Factions.dress(save, e, e.choices)[0].do.pearls) == base + 4 * int(Factions.rules().cruro_trade), "they pay more for a fish")
+
+
+# Forway's loans count (Deovandski, on #982): paid off in time, a heart's
+# worth; called in, two hearts' worth gone; paid after a default, nothing.
+func _test_forway_loans() -> void:
+	var save := _save()
+	var amount: int = Loans.forway_amounts()[0]
+	_check(Loans.borrow_forway(save, amount), "borrowed from Forway")
+	save.pearls = amount * 2
+	Loans.pay_forway(save)
+	_check(Loans.forway_owed(save) == 0, "paid it all back")
+	var repaid := int(Factions.rules().forway_repaid)
+	_check(Factions.points(save, "forway") == repaid, "a loan paid off in time earns standing")
+	_check(Loans.borrow_forway(save, amount), "borrowed again")
+	ForwayDebt.call_in(save)
+	_check(Factions.points(save, "forway") == maxi(repaid + int(Factions.rules().forway_default), 0), "Forway calling the debt in costs it")
+	save.pearls = 100000
+	Loans.pay_forway(save)
+	_check(Loans.forway_owed(save) == 0, "paid off after the default")
+	_check(Factions.points(save, "forway") == maxi(repaid + int(Factions.rules().forway_default), 0), "paid after a default: nothing back")
 
 
 func _check(ok: bool, what: String) -> void:
