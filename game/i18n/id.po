@@ -1207,6 +1207,9 @@ msgstr "Kembali"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "Pulang ke rumah di %s, Sinoi tidur gratis dan bangun dengan energi penuh."
 
+msgid "Back in the backpack."
+msgstr "Kembali ke ransel."
+
 msgid "Back into the wave!"
 msgstr "Kembali ke ombak!"
 
@@ -1435,6 +1438,10 @@ msgstr "Lebih seru dengan"
 msgid "Between Triangle's island and Endlessfog."
 msgstr "Antara pulau Triangle dan Endlessfog."
 
+#. data/home.json: tanks.big_glass_tank.name
+msgid "Big Glass Tank"
+msgstr "Akuarium Kaca Besar"
+
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
 msgstr "Danau besar (ujung utara)"
@@ -1442,6 +1449,10 @@ msgstr "Danau besar (ujung utara)"
 #. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Big Lake Cup"
 msgstr "Piala Danau Besar"
+
+#. data/home.json: tanks.big_barrel.name
+msgid "Big Water Barrel"
+msgstr "Tong Air Besar"
 
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
@@ -1779,6 +1790,10 @@ msgstr "Beli dan kirim ke rumah"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "Beli Fake Skin: %s"
+
+#, c-format
+msgid "Buy the %s: %s"
+msgstr "Beli %s: %s"
 
 #, c-format
 msgid "Buy time: %s"
@@ -4196,6 +4211,10 @@ msgstr "Beri: %s"
 msgid "Glass float"
 msgstr "Pelampung kaca"
 
+#. data/home.json: tanks.glass_tank.name
+msgid "Glass Tank"
+msgstr "Akuarium Kaca"
+
 #. data/fight_modes.json: glow_spear.name
 msgid "Glow Spear"
 msgstr "Tombak Cahaya"
@@ -5217,6 +5236,9 @@ msgstr "Di depan Sanbi, dari Northpoint melewati Saltwater sampai Fastwater, dan
 msgid "In hunting clothes for warm weather."
 msgstr "Memakai pakaian berburu untuk cuaca hangat."
 
+msgid "In it goes. Itanema presses her nose to it."
+msgstr "Masuk. Itanema menempelkan hidungnya."
+
 #. data/itanema.json: gifts.doll_sundeath.about
 msgid "In Sundeath's Egyptian-themed clothes."
 msgstr "Memakai pakaian bergaya Mesir dari Sundeath."
@@ -5447,6 +5469,10 @@ msgstr "Itanema sedih di rumah. Khawatir tentangnya membuat pertarungannya lebih
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "Itanema sangat sedih di rumah. Khawatir tentangnya membuat pertarungannya jauh lebih sulit, dan ia lebih cepat lelah."
+
+#, c-format
+msgid "Itanema loves watching them: +%d happiness every morning."
+msgstr "Itanema suka melihat mereka: +%d keceriaan setiap pagi."
 
 #, c-format
 msgid "Itanema wants a %s"
@@ -5901,6 +5927,9 @@ msgstr "Dengarkan desa..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "Dinyalakan untuk malam: ikan malam menyambar sedikit lebih cepat di perjalanan ini."
+
+msgid "Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."
+msgstr "Ikan hidup dari ranselmu masuk ke sini. Makin banyak ikan dan jenisnya, makin senang Itanema setiap pagi."
 
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
@@ -6662,6 +6691,9 @@ msgstr "Ransel penuh: ikannya menunggu di tangan."
 #, c-format
 msgid "No room in your backpack for the %s. Make some and come back."
 msgstr "Tidak ada tempat di ranselmu untuk: %s. Kosongkan sedikit lalu kembali."
+
+msgid "No room in your backpack."
+msgstr "Tidak ada tempat di ransel."
 
 msgid "No room on the counter"
 msgstr "Tidak ada tempat di meja"
@@ -7679,6 +7711,9 @@ msgstr "Taruh 5 poin di Insting ikan."
 msgid "Put back"
 msgstr "Kembalikan"
 
+msgid "Put in"
+msgstr "Masukkan"
+
 msgid "Put it on the hook"
 msgstr "Pasang di kail"
 
@@ -8306,6 +8341,10 @@ msgstr "%s: %d tertangkap, terbesar %.1f cm, terbaik %s"
 #, c-format
 msgid "%s: %d of %d"
 msgstr "%s: %d dari %d"
+
+#, c-format
+msgid "%s: %d of %d fish"
+msgstr "%s: %d dari %d ikan"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."
@@ -9844,6 +9883,9 @@ msgstr "Bawa pulang"
 msgid "Take care of Itanema on the go!"
 msgstr "Rawat Itanema walau sedang dalam perjalanan!"
 
+msgid "Take out"
+msgstr "Keluarkan"
+
 #, c-format
 msgid "Take out %s"
 msgstr "Tarik %s"
@@ -10088,6 +10130,10 @@ msgstr "Tidak jadi (%s): bahan yang dipakai hilang."
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%s masuk ke ranselnya, untuk perjalanan memancing berikutnya."
+
+#, c-format
+msgid "The %s is home. The fish moved in."
+msgstr "%s sudah datang. Ikan-ikannya sudah pindah."
 
 #, c-format
 msgid "The %s never came. Itanema is sad."
@@ -11429,6 +11475,10 @@ msgstr "Ha’ngat’…o’ke’"
 
 msgid "Watch the Roundie"
 msgstr "Perhatikan Roundie"
+
+#. data/home.json: tanks.barrel.name
+msgid "Water Barrel"
+msgstr "Tong Air"
 
 #, c-format
 msgid "Water: %s"

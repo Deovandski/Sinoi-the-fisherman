@@ -611,7 +611,11 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				for toy in ["junk_toy_doll_tolerideme", "junk_toy_carved_kasabodi"]:
 					var tp := toy_bag.add_to_hand(toy, 0, {"value": 0})
 					toy_bag.place(tp, toy_bag.first_fit(tp))
+				# The tank (issue #951): two fish in the barrel, one to put in.
+				var fp := toy_bag.add_to_hand("magatum", 0, {"fish": "magatum", "value": 9})
+				toy_bag.place(fp, toy_bag.first_fit(fp))
 				save.play.backpack = toy_bag.to_dict()
+				HomeTank.state(save).fish = [{"item": "sanbi", "data": {"fish": "sanbi", "value": 5}}, {"item": "karkoi" + FishCatalog.YOUNG_SUFFIX, "data": {"fish": "karkoi", "young": true, "value": 2}}]
 				var home := HomePanel.open(screen)
 				await _frames()
 				home.set("_note", TranslationServer.translate("She hugs the %s. Happier: +%d.") % [TranslationServer.translate("Tolerideme rag doll"), 35])

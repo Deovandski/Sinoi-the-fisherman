@@ -5,8 +5,8 @@ extends Control
 ## there's going to be the options to give a gift to Itanema (which can be
 ## something that Sinoi has in the backpack ...) and Sleep option as well").
 ## Itanema playing with her doll, how she is, the toys he carries to give her
-## in person (ItanemaCare.give: a toy's happiness plus a bonus), the toy store
-## and Sleep. Back closes it.
+## in person (ItanemaCare.give: a toy's happiness plus a bonus), the tank of
+## live fish (HomeTank, issue #951), the toy store and Sleep. Back closes it.
 ##
 ##   var home := HomePanel.open(self)
 ##   home.closed.connect(func(): ...)
@@ -121,6 +121,7 @@ func _build() -> void:
 	# The intro quest line (#887): the Finger Cakes she asked for.
 	if IntroQuests.open(_save, "bring_cakes"):
 		_box.add_child(_cakes_row())
+	_build_tank()
 	# The toy store and bed.
 	var row := UiParts.flow_row(3)
 	if ItanemaCare.has_store(ItanemaCare.HOME):
@@ -130,6 +131,81 @@ func _build() -> void:
 	sleep.set_meta("sleep", true)
 	row.add_child(sleep)
 	_box.add_child(row)
+
+
+## The tank (issue #951): its picture with the fish in it, each fish to take
+## out, the backpack's fish to put in, and a bigger one to buy.
+func _build_tank() -> void:
+	var tank := HomeTank.step(_save)
+	var list := HomeTank.fish(_save)
+	_box.add_child(UiParts.line(tr("%s: %d of %d fish") % [tr(str(tank.get("name", ""))), list.size(), HomeTank.capacity(_save)], 9, Color("f3e3b3")))
+	_box.add_child(TankView.new(_save))
+	var bonus := HomeTank.mood_bonus(_save)
+	if bonus > 0:
+		_box.add_child(UiParts.paragraph(tr("Itanema loves watching them: +%d happiness every morning.") % bonus, 7, Color("9fc3d6")))
+	else:
+		_box.add_child(UiParts.paragraph(tr("Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."), 7, Color("9fc3d6")))
+	for i in list.size():
+		_box.add_child(_fish_row(list[i], tr("Take out"), _take_out.bind(i), false, "take"))
+	var bag := Bags.backpack(_save.play)
+	var full := HomeTank.is_full(_save)
+	for p in HomeTank.candidates(bag):
+		_box.add_child(_fish_row(p, tr("Put in"), _put_in.bind(int(p.id)), full, "put"))
+	var next := HomeTank.next_step(_save)
+	if not next.is_empty():
+		var buy := Money.button(tr("Buy the %s: %s") % [tr(str(next.get("name", ""))), "%s"], [int(next.get("pearls", 0))], _upgrade, 8)   # the price drawn as balls
+		buy.disabled = int(_save.get("pearls", 0)) < int(next.get("pearls", 0))
+		buy.set_meta("tank_upgrade", true)
+		_box.add_child(buy)
+
+
+func _fish_row(piece: Dictionary, label: String, on_press: Callable, off: bool, kind: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	var pic := TextureRect.new()
+	pic.texture = FishCatalog.art(str(piece.item), 16)
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.custom_minimum_size = Vector2(16, 16)
+	row.add_child(pic)
+	var name := UiParts.line(FishCatalog.piece_name(piece), 8, Color("eef6fa"))
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(name)
+	var b := UiParts.small_button(label, on_press)
+	b.disabled = off
+	b.set_meta("tank", kind)
+	row.add_child(b)
+	return row
+
+
+func _put_in(piece_id: int) -> void:
+	var bag := Bags.backpack(_save.play)
+	for p in HomeTank.candidates(bag):
+		if int(p.id) == piece_id and HomeTank.put(_save, bag, p):
+			_note = tr("In it goes. Itanema presses her nose to it.")
+			Sound.play("pack")
+			break
+	get_node("/root/SaveManager").save_local()
+	_build()
+
+
+func _take_out(i: int) -> void:
+	if HomeTank.take(_save, Bags.backpack(_save.play), i):
+		_note = tr("Back in the backpack.")
+		Sound.play("pack")
+	else:
+		_note = tr("No room in your backpack.")
+	get_node("/root/SaveManager").save_local()
+	_build()
+
+
+func _upgrade() -> void:
+	var name := tr(str(HomeTank.next_step(_save).get("name", "")))
+	if HomeTank.upgrade(_save) == "":
+		_note = tr("The %s is home. The fish moved in.") % name
+		Sound.play("fanfare")
+	get_node("/root/SaveManager").save_local()
+	_build()
 
 
 func _toy_row(t: Dictionary) -> Control:

@@ -90,7 +90,7 @@ static func morning(save: Dictionary) -> int:
 	var today := int(save.get("play", {}).get("day", 1))
 	_deliver(save, today)
 	ItanemaWish.morning(save)   # a new wish, or a missed one (issue #962)
-	var h := happy(save) - int(cfg.get("daily_drop", 2))
+	var h := happy(save) - int(cfg.get("daily_drop", 2)) + HomeTank.mood_bonus(save)   # the tank at home (issue #951)
 	var due := int(cfg.get("daily_pearls", 3)) + int(s.get("owed", 0))
 	var pearls := int(save.get("pearls", 0))
 	var paid := mini(due, pearls)
