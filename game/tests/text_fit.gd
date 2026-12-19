@@ -295,6 +295,19 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			await _frames()
 			_check(code, "journey › loot on the road card", road)
 			card.queue_free()
+			# An Emerenthy shaken as a torch (issue #967): the Wood People guide him past.
+			var keep_bag: Variant = (save.play.get("backpack", {}) as Dictionary).duplicate(true)
+			var em_bag := Bags.backpack(save.play)
+			var em := em_bag.add_to_hand("junk_emerenthy", 0, {"value": 1})
+			em_bag.place(em, em_bag.first_fit(em))
+			save.play.backpack = em_bag.to_dict()
+			road.call("_show_event", RoadEvents.event("wood_people"), 0)
+			await _frames()
+			_check(code, "journey › the Wood People guide him past", road)
+			for c in road.get_children():
+				if c is RoadEventCard:
+					c.queue_free()
+			save.play.backpack = keep_bag
 			var fish := FishCatalog.at_place("Sanbi").filter(func(f): return FishCatalog.can_be_legend(f))
 			road.call("_legend_word", {"kind": "legend", "fish": str(fish[0].id), "place": "Sanbi"}, int(save.play.get("day", 1)), 0)
 			await _frames()

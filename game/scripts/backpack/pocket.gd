@@ -41,6 +41,8 @@ static func when(item: String) -> String:
 			return TranslationServer.translate("Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends.")
 		"night":
 			return TranslationServer.translate("Used by himself on a trip once it's night: night bites come a little sooner until the trip ends.")
+		"torch":   # issue #967
+			return TranslationServer.translate("Used by himself on the road, shaken as a torch: the Blue Wozens at night, a Wozen pack and sea fog are easier, and the Wood People guide him past.")
 	return ""
 
 

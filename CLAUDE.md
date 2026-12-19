@@ -245,6 +245,7 @@ godot --headless --path game -s res://tests/test_roundies.gd
 godot --headless --path game -s res://tests/test_languages.gd
 godot --headless --path game -s res://tests/test_gear.gd
 godot --headless --path game -s res://tests/test_road_events.gd
+godot --headless --path game -s res://tests/test_emerenthy.gd               # Emerenthy as a torch on the road: a Pocket item, one an event, night Wozens, a Wozen pack and sea fog easier, the Wood People guide him past (issue #967)
 godot --headless --path game -s res://tests/test_land_games.gd
 godot --headless --path game -s res://tests/test_camps_eguas.gd
 godot --headless --path game -s res://tests/test_ways.gd
