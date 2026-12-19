@@ -352,7 +352,7 @@ func _process(_delta: float) -> void:
 func _route_points() -> PackedVector2Array:
 	var pts := PackedVector2Array()
 	for leg in trip.get("legs", []):
-		var path := Travel.path(str(leg.from), str(leg.to))
+		var path := Travel.path(str(leg.from), str(leg.to), str(leg.get("via", "")))
 		var leg_pts := PackedVector2Array()
 		if path.size() < 2:
 			leg_pts = PackedVector2Array([screen_pos(str(leg.from)), screen_pos(str(leg.to))])

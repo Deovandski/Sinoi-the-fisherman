@@ -86,13 +86,24 @@ def table_after(text, heading):
     return rows[1:]  # drop the header
 
 
+def split_via(cell):
+    """A second road between the same two places names a place it passes (issue #987):
+    "Triangle (by Sandwich)" -> ("Triangle", "Sandwich"); otherwise (cell, "")."""
+    m = re.match(r"^(.*?)\s*\((?:by|via)\s+([^)]+)\)\s*$", cell.strip(), re.I)
+    return (m.group(1).strip(), m.group(2).strip()) if m else (cell.strip(), "")
+
+
 def routes_from(readme):
     routes = []
     for cells in table_after(readme, "## Route lengths"):
         if len(cells) < 3 or not cells[2].isdigit():
             continue
-        routes.append({"from": cells[0], "to": cells[1], "circles": int(cells[2]),
-                       "look": cells[3] if len(cells) > 3 else "", "region": cells[4] if len(cells) > 4 else ""})
+        (a, via_a), (b, via_b) = split_via(cells[0]), split_via(cells[1])
+        r = {"from": a, "to": b, "circles": int(cells[2]),
+             "look": cells[3] if len(cells) > 3 else "", "region": cells[4] if len(cells) > 4 else ""}
+        if via_a or via_b:
+            r["via"] = via_a or via_b   # which of two roads joining the same places (issue #987)
+        routes.append(r)
     edges = []
     for cells in table_after(readme, "### Off the edge of the map"):
         if len(cells) >= 3 and cells[2].isdigit():
@@ -132,10 +143,12 @@ def add_paths(routes, edges, lore):
     circles = {c["id"]: c for c in lore["circles"]}
     with open(PLACES) as f:
         places = {key(p["id"]): (p["x"], p["y"]) for p in json.load(f)["places"]}
+    # A road is its two ends and, where two roads join the same places, the place it passes (issue #987).
     by_ends = {}
     for r in lore["routes"]:
-        by_ends[(key(r["from"]), key(r["to"]))] = r["ids"]
-        by_ends[(key(r["to"]), key(r["from"]))] = list(reversed(r["ids"]))
+        v = key(r.get("via", ""))
+        by_ends[(key(r["from"]), key(r["to"]), v)] = r["ids"]
+        by_ends[(key(r["to"]), key(r["from"]), v)] = list(reversed(r["ids"]))
 
     def fill(r, ids, a, b):
         pts = [(circles[i]["x"] / W, circles[i]["y"] / H) for i in ids]
@@ -151,9 +164,9 @@ def add_paths(routes, edges, lore):
 
     for r in routes:
         a, b = places.get(key(r["from"])), places.get(key(r["to"]))
-        ids = by_ends.get((key(r["from"]), key(r["to"])))
+        ids = by_ends.get((key(r["from"]), key(r["to"]), key(r.get("via", ""))))
         if a is None or b is None or not ids:
-            print("  no lore route for %s - %s" % (r["from"], r["to"]))
+            print("  no lore route for %s - %s%s" % (r["from"], r["to"], " by " + r["via"] if r.get("via") else ""))
             continue
         # A lane that runs off the map's edge ("to the north edge") stops at its
         # last circle, not with a line across the map to the town's marker.
@@ -175,9 +188,10 @@ def add_paths(routes, edges, lore):
 # lane, and its roads run along that chain to the towns at its ends. Road counts are Deo's to rule
 # (HusbandOutWorld CLAUDE.md): these chains are for him to check.
 #   (village, the circle it sits by, [(the town, how the chain is built)])
-# A chain is a list of pieces: ("route", from, to) a lore road's circles in that direction,
-# ("lane", from) a lore lane's circles, or ("lane_at", start circle) the unnamed lane that starts at
-# that circle; each piece may be cut ("after"/"upto" a circle).
+# A chain is a list of pieces: ("route", from, to) a lore road's circles in that direction (with
+# "via" in its cut: the second road between those places, issue #987), ("lane", from) a lore lane's
+# circles, ("lane_at", start circle) the unnamed lane that starts at that circle, or ("circle", n) one
+# circle; each piece may be cut ("after"/"upto"/"from"/"before" a circle, "reverse").
 VILLAGES = [
     ("Midridge", 155, [
         ("Freeish", [("route", "old-fuhrair", "freeish", {"after": 155})]),
@@ -188,6 +202,9 @@ VILLAGES = [
     ("Sandwich", 221, [
         ("Endlessfog", [("lane_at", 172, {"before": 221, "reverse": True}), ("route", "sanbi", "endlessfog", {"from": 166})]),
         ("Sanbi", [("lane_at", 172, {"before": 221, "reverse": True}), ("route", "endlessfog", "sanbi", {"from": 166})]),
+        # Deovandski, 2026-12-19 (#987, HusbandOutWorld#429): "Sandwich is a village so players don't pick the
+        # road, but the destination"; Triangle to Sandwich is "269, 248, 244, 241, 238, 229, 221, 268".
+        ("Triangle", [("circle", 268), ("route", "triangle", "endlessfog", {"via": "sandwich", "after": 258, "upto": 221, "reverse": True})]),
     ]),
 ]
 
@@ -197,18 +214,22 @@ def village_routes(lore):
     region of the road or lane it follows. A road the lore map has itself (HusbandOutWorld#246,
     Deovandski's ruling of 2026-12-13: circles 266, 267 and 268 fill the gaps to the villages) is
     taken from there as it is; the chains below are only for one it doesn't have yet."""
-    routes = {(key(r["from"]), key(r["to"])): r for r in lore["routes"]}
+    routes = {(key(r["from"]), key(r["to"]), key(r.get("via", ""))): r for r in lore["routes"]}
     out = []
     for village, _at, roads in VILLAGES:
         for town, pieces in roads:
-            own = routes.get((key(village), key(town)))
+            own = routes.get((key(village), key(town), ""))
             ids, look, region = [], "", ""
             for piece in pieces:
                 cut = piece[-1] if isinstance(piece[-1], dict) else {}
+                if piece[0] == "circle":
+                    ids.append(piece[1])
+                    continue
                 if piece[0] == "route":
-                    r = routes.get((key(piece[1]), key(piece[2])))
-                    chain = list(r["ids"]) if r else list(reversed(routes[(key(piece[2]), key(piece[1]))]["ids"]))
-                    parent = r or routes[(key(piece[2]), key(piece[1]))]
+                    v = key(cut.get("via", ""))
+                    r = routes.get((key(piece[1]), key(piece[2]), v))
+                    chain = list(r["ids"]) if r else list(reversed(routes[(key(piece[2]), key(piece[1]), v)]["ids"]))
+                    parent = r or routes[(key(piece[2]), key(piece[1]), v)]
                     look = look or parent.get("look", "")
                     region = region or parent.get("table", "")
                 elif piece[0] == "lane":
@@ -220,6 +241,8 @@ def village_routes(lore):
                 chain = list(chain)
                 if "after" in cut:
                     chain = chain[chain.index(cut["after"]) + 1:]
+                if "upto" in cut:
+                    chain = chain[:chain.index(cut["upto"]) + 1]
                 if "from" in cut:
                     chain = chain[chain.index(cut["from"]):]
                 if "before" in cut:
