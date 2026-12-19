@@ -2952,6 +2952,67 @@ def itanema_cake(frame):
     return outline(img, "ink")
 
 
+def home_tank(kind):
+    """Home (issue #951): what Sinoi keeps live fish in, 96 x 48, water where
+    home.json's "water" says, the fish drawn over it by the game: a water
+    barrel, a bigger barrel, then a glass tank and a bigger one."""
+    w, h = 96, 48
+    img = new(w, h)
+    if kind in ("barrel", "big_barrel"):
+        half = 22 if kind == "barrel" else 30
+        for y in range(7, 45):                                      # the staves, bulging in the middle
+            b = round(4 * ((y - 26) / 19.0) ** 2)
+            line(img, 48 - half + b, y, 47 + half - b, y, "wood")
+            for x in range(48 - half + 4, 47 + half, 6):
+                if 48 - half + b < x < 47 + half - b:
+                    put(img, x, y, "wood_dk")
+        for y in (11, 26, 41):                                      # the hoops
+            b = round(4 * ((y - 26) / 19.0) ** 2)
+            line(img, 48 - half + b, y, 47 + half - b, y, "grey_dk")
+        rect(img, 48 - half + 6, 13, 47 + half - 6, 39, "blue_dk")  # the water, seen through
+        rect(img, 48 - half + 6, 13, 47 + half - 6, 15, "blue")
+        b = round(4 * (19 / 19.0) ** 2)
+        line(img, 48 - half + b, 6, 47 + half - b, 6, "wood_dk")    # the rim
+    else:
+        x0, x1, y0 = (10, 85, 8) if kind == "glass_tank" else (4, 91, 6)
+        rect(img, x0, y0, x1, 44, "grey_lt")                        # the glass
+        rect(img, x0 + 1, y0 + 2, x1 - 1, 42, "blue_dk")            # the water
+        rect(img, x0 + 1, y0 + 2, x1 - 1, y0 + 3, "blue")
+        rect(img, x0 + 1, 39, x1 - 1, 42, "tan")                    # sand
+        for x in range(x0 + 6, x1 - 4, 11):                         # weed
+            line(img, x, 38, x + 1, 32, "green")
+        rect(img, x0 - 2, 44, x1 + 2, 46, "wood_dk")                # the stand
+        line(img, x0 + 3, y0 + 4, x0 + 3, y0 + 9, "white")          # a glint
+    return outline(img, "ink")
+
+
+def home_shelf():
+    """Home (issue #960): the treasure shelf, a plank on two brackets against
+    the wall, 136 x 24, room for 8 things 16 wide from x = 4; the game draws
+    them standing on it (their feet at y = 18)."""
+    w, h = 136, 24
+    img = new(w, h)
+    rect(img, 1, 18, w - 2, 20, "wood")                             # the plank
+    line(img, 1, 18, w - 2, 18, "tan")
+    rect(img, 1, 21, w - 2, 21, "wood_dk")
+    for x in (10, w - 12):                                          # the brackets
+        rect(img, x, 21, x + 1, 23, "wood_dk")
+        line(img, x + 2, 21, x + 2 + 1, 22, "wood_dk")
+    return outline(img, "ink")
+
+
+def build_home_tanks():
+    with open(os.path.join(ROOT, "game", "data", "home.json")) as f:
+        kinds = [t["id"] for t in json.load(f)["tanks"]]
+    sheet = new(100 * len(kinds), 52, RGB["navy_dk"])
+    for i, k in enumerate(kinds):
+        img = home_tank(k)
+        save(img, os.path.join(OUT, "home", "tank_%s.png" % k))
+        sheet.alpha_composite(img, (100 * i + 2, 2))
+    save(scaled(sheet, 3), os.path.join(DOCS, "home_tanks.png"))
+    save(home_shelf(), os.path.join(OUT, "home", "shelf.png"))   # issue #960
+
+
 def build_intro_line():
     hi = [draw_zico(wave=w, jaw=j) for w, j in [(0, False), (1, True), (2, False), (3, True)]]
     write_sheet(os.path.join(OUT, "characters", "zico.png"), [("hi", hi, [200, 200, 200, 200])])
@@ -5396,6 +5457,7 @@ def main():
     build_junk()
     build_toys()
     build_intro_line()
+    build_home_tanks()          # issue #951
     build_scientist()
     boats = build_boats()
     spots = build_spots()

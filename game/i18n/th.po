@@ -1207,6 +1207,9 @@ msgstr "ย้อนกลับ"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "กลับบ้านที่ %s ซีนอยนอนฟรีและตื่นมาพลังเต็ม"
 
+msgid "Back in the backpack."
+msgstr "กลับเข้ากระเป๋าเป้แล้ว"
+
 msgid "Back into the wave!"
 msgstr "กลับเข้าคลื่น!"
 
@@ -1435,6 +1438,10 @@ msgstr "เล่นดีกว่าด้วย"
 msgid "Between Triangle's island and Endlessfog."
 msgstr "ระหว่างเกาะไทรแองเกิลกับเอนด์เลสฟอก"
 
+#. data/home.json: tanks.big_glass_tank.name
+msgid "Big Glass Tank"
+msgstr "ตู้กระจกใหญ่"
+
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
 msgstr "ทะเลสาบใหญ่ (ปลายด้านเหนือ)"
@@ -1442,6 +1449,10 @@ msgstr "ทะเลสาบใหญ่ (ปลายด้านเหนื�
 #. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Big Lake Cup"
 msgstr "ถ้วยทะเลสาบใหญ่"
+
+#. data/home.json: tanks.big_barrel.name
+msgid "Big Water Barrel"
+msgstr "ถังน้ำใหญ่"
 
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
@@ -1779,6 +1790,10 @@ msgstr "ซื้อแล้วส่งกลับบ้าน"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "ซื้อเฟกสกิน: %s"
+
+#, c-format
+msgid "Buy the %s: %s"
+msgstr "ซื้อ%s: %s"
 
 #, c-format
 msgid "Buy time: %s"
@@ -3897,6 +3912,9 @@ msgstr "สี่แท็บ: ใส่ปลาซันบีได้ 16 ต
 msgid "Free"
 msgstr "ฟรี"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "ฟรีและทันที: แยกสมบัติกลับเป็นของที่ใช้ทำมัน ไว้ประดิษฐ์หรือแยกขาย"
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "ข้อเสนอนั่งรถฟรี: %d%% ต่อวัน"
@@ -4195,6 +4213,10 @@ msgstr "ให้: %s"
 #. data/styles.json: glass_float.name (a look sold at a style shop)
 msgid "Glass float"
 msgstr "ทุ่นแก้ว"
+
+#. data/home.json: tanks.glass_tank.name
+msgid "Glass Tank"
+msgstr "ตู้กระจก"
 
 #. data/fight_modes.json: glow_spear.name
 msgid "Glow Spear"
@@ -5217,6 +5239,9 @@ msgstr "หน้าซันบี จากนอร์ทพอยต์ผ�
 msgid "In hunting clothes for warm weather."
 msgstr "ใส่ชุดล่าสัตว์สำหรับอากาศอุ่น"
 
+msgid "In it goes. Itanema presses her nose to it."
+msgstr "ปล่อยลงไปแล้ว อิตาเนมาเอาจมูกแนบดู"
+
 #. data/itanema.json: gifts.doll_sundeath.about
 msgid "In Sundeath's Egyptian-themed clothes."
 msgstr "ใส่ชุดสไตล์อียิปต์ของซันเดธ"
@@ -5284,6 +5309,10 @@ msgstr "โรงเตี๊ยม: อยู่ที่ไหนบ้าง"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "บุกฝูงปลา"
+
+#, c-format
+msgid "Into: %s"
+msgstr "ได้: %s"
 
 msgid "Intro (webcomic)"
 msgstr "อินโทร (เว็บคอมิก)"
@@ -5447,6 +5476,10 @@ msgstr "อิตาเนมาที่บ้านเศร้า ควา�
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "อิตาเนมาที่บ้านเศร้ามาก ความเป็นห่วงเธอทำให้การต่อสู้ของเขายากขึ้นมาก และเขาเหนื่อยเร็วขึ้น"
+
+#, c-format
+msgid "Itanema loves watching them: +%d happiness every morning."
+msgstr "อิตาเนมาชอบดูพวกมัน: ความสุข +%d ทุกเช้า"
 
 #, c-format
 msgid "Itanema wants a %s"
@@ -5901,6 +5934,9 @@ msgstr "ฟังหมู่บ้าน..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "จุดไว้สำหรับคืนนี้: ทริปนี้ปลากลางคืนกินเหยื่อเร็วขึ้นนิดหน่อย"
+
+msgid "Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."
+msgstr "ปลาเป็นจากกระเป๋าเป้ใส่ไว้ตรงนี้ได้ ยิ่งปลามากและหลายชนิด อิตาเนมายิ่งมีความสุขทุกเช้า"
 
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
@@ -6663,6 +6699,9 @@ msgstr "กระเป๋าเป้เต็ม: ถือไว้ในม�
 msgid "No room in your backpack for the %s. Make some and come back."
 msgstr "เป้ไม่มีที่ใส่ %s เคลียร์ที่แล้วค่อยกลับมา"
 
+msgid "No room in your backpack."
+msgstr "กระเป๋าเป้ไม่มีที่ว่าง"
+
 msgid "No room on the counter"
 msgstr "ไม่มีที่บนเคาน์เตอร์"
 
@@ -7064,6 +7103,9 @@ msgstr "ระหว่างทาง: %s"
 
 msgid "On the rocks!"
 msgstr "ชนโขดหิน!"
+
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "วางบนชั้นแล้ว อิตาเนมามองไม่วางตา"
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
@@ -7679,8 +7721,14 @@ msgstr "ลงแต้มสัมผัสปลา 5 แต้ม"
 msgid "Put back"
 msgstr "วางคืน"
 
+msgid "Put in"
+msgstr "ใส่"
+
 msgid "Put it on the hook"
 msgstr "ใส่เบ็ด"
+
+msgid "Put on"
+msgstr "วาง"
 
 msgid "Quality"
 msgstr "คุณภาพ"
@@ -7963,6 +8011,9 @@ msgstr "นั่งรถ: บ่อยมาก"
 
 msgid "Right now it is"
 msgstr "ตอนนี้คือ"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "แหวน ไข่มุก ทองคำ และหินสวยจากน้ำวางไว้ตรงนี้ให้อิตาเนมาดู ยิ่งชั้นเต็ม เธอยิ่งมีความสุขทุกเช้า"
 
 msgid "rising"
 msgstr "ไต่ขึ้น"
@@ -8306,6 +8357,10 @@ msgstr "%s: จับได้ %d ตัว ใหญ่สุด %.1f ซม. �
 #, c-format
 msgid "%s: %d of %d"
 msgstr "%s: %d จาก %d"
+
+#, c-format
+msgid "%s: %d of %d fish"
+msgstr "%s: %d จาก %d ตัว"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."
@@ -9054,6 +9109,10 @@ msgstr "Sinoi the Fisherman มีเว็บไซต์ทางการ: �
 #, c-format
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman: %s"
+
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "ซีนอยแยก%sแล้ว: %s"
 
 msgid "Sinoi turns back."
 msgstr "ซีนอยเดินกลับ"
@@ -9838,11 +9897,24 @@ msgstr "ถ่ายรูป"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "ถ่ายรูปซีนอยกับปลาจากบันทึกการตกปลา"
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "แยก: %s"
+
 msgid "Take away"
 msgstr "ซื้อกลับ"
 
 msgid "Take care of Itanema on the go!"
 msgstr "ดูแลอิตาเนมาระหว่างเดินทางด้วยนะ!"
+
+msgid "Take It Apart"
+msgstr "แยกชิ้น"
+
+msgid "Take off"
+msgstr "เอาลง"
+
+msgid "Take out"
+msgstr "เอาออก"
 
 #, c-format
 msgid "Take out %s"
@@ -10088,6 +10160,10 @@ msgstr "ทำไม่สำเร็จ (%s): ของที่ใส่ล�
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%sอยู่ในเป้ของเขาแล้ว ไว้ตกปลาครั้งหน้า"
+
+#, c-format
+msgid "The %s is home. The fish moved in."
+msgstr "%sมาถึงบ้านแล้ว ปลาย้ายเข้าไปแล้ว"
 
 #, c-format
 msgid "The %s never came. Itanema is sad."
@@ -11092,6 +11168,10 @@ msgid "Treasure map"
 msgstr "แผนที่สมบัติ"
 
 #, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "ชั้นสมบัติ: %d จาก %d"
+
+#, c-format
 msgid "Treasure! %s"
 msgstr "สมบัติ! %s"
 
@@ -11429,6 +11509,10 @@ msgstr "อุ่น’…ดี’"
 
 msgid "Watch the Roundie"
 msgstr "ดูราวนดี"
+
+#. data/home.json: tanks.barrel.name
+msgid "Water Barrel"
+msgstr "ถังน้ำ"
 
 #, c-format
 msgid "Water: %s"

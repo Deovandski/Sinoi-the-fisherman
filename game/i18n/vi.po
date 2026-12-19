@@ -1207,6 +1207,9 @@ msgstr "Quay lại"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "Về nhà ở %s, Sinoi ngủ miễn phí và thức dậy đầy năng lượng."
 
+msgid "Back in the backpack."
+msgstr "Đã về lại ba lô."
+
 msgid "Back into the wave!"
 msgstr "Quay lại con sóng!"
 
@@ -1435,6 +1438,10 @@ msgstr "Tốt hơn với"
 msgid "Between Triangle's island and Endlessfog."
 msgstr "Giữa đảo của Triangle và Endlessfog."
 
+#. data/home.json: tanks.big_glass_tank.name
+msgid "Big Glass Tank"
+msgstr "Bể Kính Lớn"
+
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
 msgstr "Hồ lớn (đầu phía bắc)"
@@ -1442,6 +1449,10 @@ msgstr "Hồ lớn (đầu phía bắc)"
 #. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Big Lake Cup"
 msgstr "Cúp Hồ Lớn"
+
+#. data/home.json: tanks.big_barrel.name
+msgid "Big Water Barrel"
+msgstr "Thùng Nước Lớn"
 
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
@@ -1779,6 +1790,10 @@ msgstr "Mua và gửi về nhà"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "Mua Fake Skin: %s"
+
+#, c-format
+msgid "Buy the %s: %s"
+msgstr "Mua %s: %s"
 
 #, c-format
 msgid "Buy time: %s"
@@ -3897,6 +3912,9 @@ msgstr "Bốn thẻ: chứa được 16 con Sanbi."
 msgid "Free"
 msgstr "Miễn phí"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "Miễn phí và ngay lập tức: tháo một món báu thành những thứ làm nên nó, để chế tạo hoặc bán riêng."
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "Lời mời đi nhờ miễn phí: %d%% mỗi ngày."
@@ -4195,6 +4213,10 @@ msgstr "Cho: %s"
 #. data/styles.json: glass_float.name (a look sold at a style shop)
 msgid "Glass float"
 msgstr "Phao thủy tinh"
+
+#. data/home.json: tanks.glass_tank.name
+msgid "Glass Tank"
+msgstr "Bể Kính"
 
 #. data/fight_modes.json: glow_spear.name
 msgid "Glow Spear"
@@ -5217,6 +5239,9 @@ msgstr "Trước Sanbi, từ Northpoint qua Saltwater đến Fastwater, và vị
 msgid "In hunting clothes for warm weather."
 msgstr "Mặc đồ đi săn cho ngày nắng ấm."
 
+msgid "In it goes. Itanema presses her nose to it."
+msgstr "Thả vào nào. Itanema áp mũi vào xem."
+
 #. data/itanema.json: gifts.doll_sundeath.about
 msgid "In Sundeath's Egyptian-themed clothes."
 msgstr "Mặc trang phục kiểu Ai Cập của Sundeath."
@@ -5284,6 +5309,10 @@ msgstr "Quán trọ: nằm ở đâu"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "Vào Đàn Cá"
+
+#, c-format
+msgid "Into: %s"
+msgstr "Thành: %s"
 
 msgid "Intro (webcomic)"
 msgstr "Mở đầu (truyện tranh web)"
@@ -5447,6 +5476,10 @@ msgstr "Itanema ở nhà đang buồn. Lo cho bé khiến các trận đấu c�
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "Itanema ở nhà rất buồn. Lo cho bé khiến các trận đấu của anh khó hơn nhiều, và anh mau mệt hơn."
+
+#, c-format
+msgid "Itanema loves watching them: +%d happiness every morning."
+msgstr "Itanema mê ngắm chúng: +%d niềm vui mỗi sáng."
 
 #, c-format
 msgid "Itanema wants a %s"
@@ -5901,6 +5934,9 @@ msgstr "Lắng nghe làng..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "Thắp cho đêm nay: chuyến này cá đêm cắn sớm hơn một chút."
+
+msgid "Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."
+msgstr "Cá sống trong ba lô của bạn thả vào đây. Càng nhiều cá, càng nhiều loài, Itanema càng vui mỗi sáng."
 
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
@@ -6663,6 +6699,9 @@ msgstr "Ba lô hết chỗ: nó nằm trên tay."
 msgid "No room in your backpack for the %s. Make some and come back."
 msgstr "Ba lô không còn chỗ cho: %s. Dọn chỗ rồi quay lại."
 
+msgid "No room in your backpack."
+msgstr "Ba lô hết chỗ."
+
 msgid "No room on the counter"
 msgstr "Hết chỗ trên quầy"
 
@@ -7064,6 +7103,9 @@ msgstr "Trên đường: %s"
 
 msgid "On the rocks!"
 msgstr "Đâm vào đá!"
+
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "Lên kệ rồi. Itanema cứ ngắm mãi."
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
@@ -7679,8 +7721,14 @@ msgstr "Dồn 5 điểm vào Giác quan câu cá."
 msgid "Put back"
 msgstr "Đặt lại"
 
+msgid "Put in"
+msgstr "Thả vào"
+
 msgid "Put it on the hook"
 msgstr "Móc lên lưỡi câu"
+
+msgid "Put on"
+msgstr "Đặt lên"
 
 msgid "Quality"
 msgstr "Chất lượng"
@@ -7963,6 +8011,9 @@ msgstr "Đi nhờ: rất thường"
 
 msgid "Right now it is"
 msgstr "Bây giờ là"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "Nhẫn, ngọc trai, vàng và đá đẹp vớt từ dưới nước đặt ở đây cho Itanema ngắm. Kệ càng đầy, mỗi sáng cô bé càng vui."
 
 msgid "rising"
 msgstr "tăng dần"
@@ -8306,6 +8357,10 @@ msgstr "%s: bắt %d con, lớn nhất %.1f cm, tốt nhất %s"
 #, c-format
 msgid "%s: %d of %d"
 msgstr "%s: %d/%d"
+
+#, c-format
+msgid "%s: %d of %d fish"
+msgstr "%s: %d trên %d con cá"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."
@@ -9054,6 +9109,10 @@ msgstr "Sinoi the Fisherman có trang web chính thức: thông tin kỹ thuật
 #, c-format
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman: %s"
+
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "Sinoi đã tháo %s: %s."
 
 msgid "Sinoi turns back."
 msgstr "Sinoi quay lại."
@@ -9838,11 +9897,24 @@ msgstr "Chụp ảnh"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "Chụp ảnh Sinoi với một con cá trong Nhật ký."
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "Tháo: %s"
+
 msgid "Take away"
 msgstr "Mang đi"
 
 msgid "Take care of Itanema on the go!"
 msgstr "Chăm sóc Itanema cả khi đang đi xa nhé!"
+
+msgid "Take It Apart"
+msgstr "Tháo ra"
+
+msgid "Take off"
+msgstr "Lấy xuống"
+
+msgid "Take out"
+msgstr "Lấy ra"
 
 #, c-format
 msgid "Take out %s"
@@ -10088,6 +10160,10 @@ msgstr "Không thành (%s): những gì đã bỏ vào đều mất."
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%s vào ba lô của anh ấy, cho chuyến câu tới."
+
+#, c-format
+msgid "The %s is home. The fish moved in."
+msgstr "%s đã về nhà. Cá đã dọn sang."
 
 #, c-format
 msgid "The %s never came. Itanema is sad."
@@ -11092,6 +11168,10 @@ msgid "Treasure map"
 msgstr "Bản đồ kho báu"
 
 #, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "Kệ báu vật: %d trên %d"
+
+#, c-format
 msgid "Treasure! %s"
 msgstr "Kho báu! %s"
 
@@ -11429,6 +11509,10 @@ msgstr "Ấm’…được’"
 
 msgid "Watch the Roundie"
 msgstr "Xem Roundie"
+
+#. data/home.json: tanks.barrel.name
+msgid "Water Barrel"
+msgstr "Thùng Nước"
 
 #, c-format
 msgid "Water: %s"

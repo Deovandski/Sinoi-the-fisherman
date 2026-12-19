@@ -1207,6 +1207,9 @@ msgstr "戻る"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "%s の家に帰って、シノイはただで眠り、体力満タンで目覚める。"
 
+msgid "Back in the backpack."
+msgstr "バックパックに戻した。"
+
 msgid "Back into the wave!"
 msgstr "波に戻れ！"
 
@@ -1435,6 +1438,10 @@ msgstr "おすすめ"
 msgid "Between Triangle's island and Endlessfog."
 msgstr "トライアングルの島とエンドレスフォグの間。"
 
+#. data/home.json: tanks.big_glass_tank.name
+msgid "Big Glass Tank"
+msgstr "大きなガラス水槽"
+
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
 msgstr "大きな湖（北の端）"
@@ -1442,6 +1449,10 @@ msgstr "大きな湖（北の端）"
 #. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Big Lake Cup"
 msgstr "大湖杯"
+
+#. data/home.json: tanks.big_barrel.name
+msgid "Big Water Barrel"
+msgstr "大きな水樽"
 
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
@@ -1779,6 +1790,10 @@ msgstr "買って家に送る"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "フェイクスキンを買う：%s"
+
+#, c-format
+msgid "Buy the %s: %s"
+msgstr "%sを買う：%s"
 
 #, c-format
 msgid "Buy time: %s"
@@ -3897,6 +3912,9 @@ msgstr "タブ4つ：サンビ16匹分。"
 msgid "Free"
 msgstr "無料"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "無料ですぐ：宝物を元の材料に戻す。作るのにも、ばらで売るのにも。"
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "ただ乗りの誘い：1日 %d%%。"
@@ -4195,6 +4213,10 @@ msgstr "あげる：%s"
 #. data/styles.json: glass_float.name (a look sold at a style shop)
 msgid "Glass float"
 msgstr "ガラスの浮き"
+
+#. data/home.json: tanks.glass_tank.name
+msgid "Glass Tank"
+msgstr "ガラス水槽"
 
 #. data/fight_modes.json: glow_spear.name
 msgid "Glow Spear"
@@ -5217,6 +5239,9 @@ msgstr "サンビの正面、ノースポイントからソルトウォーター
 msgid "In hunting clothes for warm weather."
 msgstr "暖かい日のための狩りの服。"
 
+msgid "In it goes. Itanema presses her nose to it."
+msgstr "ぽちゃん。イタネマが鼻をくっつける。"
+
 #. data/itanema.json: gifts.doll_sundeath.about
 msgid "In Sundeath's Egyptian-themed clothes."
 msgstr "サンデスのエジプト風の服。"
@@ -5284,6 +5309,10 @@ msgstr "宿屋：どこにあるか"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "群れの中へ"
+
+#, c-format
+msgid "Into: %s"
+msgstr "中身：%s"
 
 msgid "Intro (webcomic)"
 msgstr "イントロ（ウェブコミック）"
@@ -5447,6 +5476,10 @@ msgstr "イタネマは家で悲しんでいる。彼女が心配で、戦いが
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "イタネマは家でとても悲しんでいる。彼女が心配で、戦いがずっと難しくなり、疲れやすくなる。"
+
+#, c-format
+msgid "Itanema loves watching them: +%d happiness every morning."
+msgstr "イタネマは見るのが大好き：毎朝 しあわせ +%d。"
 
 #, c-format
 msgid "Itanema wants a %s"
@@ -5901,6 +5934,9 @@ msgstr "村の音を聞いて…"
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "夜に向けて灯した：この釣りでは夜の食いつきが少し早くなる。"
+
+msgid "Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."
+msgstr "バックパックの生きた魚をここに入れられる。魚が多く、種類が多いほど、イタネマは毎朝うれしい。"
 
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
@@ -6663,6 +6699,9 @@ msgstr "バックパックに空きがない：手に持っておく。"
 msgid "No room in your backpack for the %s. Make some and come back."
 msgstr "バックパックに%sを入れる場所がない。空けてからまた来よう。"
 
+msgid "No room in your backpack."
+msgstr "バックパックに空きがない。"
+
 msgid "No room on the counter"
 msgstr "カウンターに置く場所がない"
 
@@ -7064,6 +7103,9 @@ msgstr "道中：%s"
 
 msgid "On the rocks!"
 msgstr "岩に乗り上げた！"
+
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "棚に飾った。イタネマが目を離さない。"
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
@@ -7679,8 +7721,14 @@ msgstr "魚の勘に5ポイント振る。"
 msgid "Put back"
 msgstr "元に戻す"
 
+msgid "Put in"
+msgstr "入れる"
+
 msgid "Put it on the hook"
 msgstr "針につける"
+
+msgid "Put on"
+msgstr "飾る"
 
 msgid "Quality"
 msgstr "品質"
@@ -7963,6 +8011,9 @@ msgstr "ただ乗り：とてもよくある"
 
 msgid "Right now it is"
 msgstr "いまは"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "水から拾った指輪、真珠、金、きれいな石をここに飾って、イタネマに見せよう。棚がいっぱいなほど、彼女は毎朝うれしい。"
 
 msgid "rising"
 msgstr "上昇"
@@ -8306,6 +8357,10 @@ msgstr "%s：%d匹、最大 %.1f cm、最高 %s"
 #, c-format
 msgid "%s: %d of %d"
 msgstr "%s：%d / %d"
+
+#, c-format
+msgid "%s: %d of %d fish"
+msgstr "%s：%d / %d 匹"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."
@@ -9054,6 +9109,10 @@ msgstr "Sinoi the Fisherman には公式ウェブサイトがある：技術情�
 #, c-format
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman：%s"
+
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "シノイは%sをばらした：%s。"
 
 msgid "Sinoi turns back."
 msgstr "シノイは引き返す。"
@@ -9838,11 +9897,24 @@ msgstr "写真を撮ろう"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "日誌の魚と一緒にシノイの写真を撮る。"
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "ばらす：%s"
+
 msgid "Take away"
 msgstr "持ち帰り"
 
 msgid "Take care of Itanema on the go!"
 msgstr "旅先でもイタネマのお世話をしよう！"
+
+msgid "Take It Apart"
+msgstr "ばらす"
+
+msgid "Take off"
+msgstr "下ろす"
+
+msgid "Take out"
+msgstr "出す"
 
 #, c-format
 msgid "Take out %s"
@@ -10088,6 +10160,10 @@ msgstr "うまくいかなかった（%s）：使った材料はなくなった�
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%sをリュックに入れた。次の釣りのために。"
+
+#, c-format
+msgid "The %s is home. The fish moved in."
+msgstr "%sが届いた。魚たちも引っ越した。"
 
 #, c-format
 msgid "The %s never came. Itanema is sad."
@@ -11092,6 +11168,10 @@ msgid "Treasure map"
 msgstr "宝の地図"
 
 #, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "宝物の棚：%d / %d"
+
+#, c-format
 msgid "Treasure! %s"
 msgstr "お宝！%s"
 
@@ -11429,6 +11509,10 @@ msgstr "あ’っ’た’け’え’…わ’る’く’ね’え’"
 
 msgid "Watch the Roundie"
 msgstr "ラウンディーを見て"
+
+#. data/home.json: tanks.barrel.name
+msgid "Water Barrel"
+msgstr "水樽"
 
 #, c-format
 msgid "Water: %s"

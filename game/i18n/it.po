@@ -1210,6 +1210,9 @@ msgstr "Indietro"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "Tornato a casa a %s, Sinoi dorme gratis e si sveglia con l'energia piena."
 
+msgid "Back in the backpack."
+msgstr "Di nuovo nello zaino."
+
 msgid "Back into the wave!"
 msgstr "Torna nell'onda!"
 
@@ -1440,6 +1443,10 @@ msgstr "Meglio con"
 msgid "Between Triangle's island and Endlessfog."
 msgstr "Tra l'isola di Triangle ed Endlessfog."
 
+#. data/home.json: tanks.big_glass_tank.name
+msgid "Big Glass Tank"
+msgstr "Vasca di Vetro Grande"
+
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
 msgstr "Grande lago (estremità nord)"
@@ -1447,6 +1454,10 @@ msgstr "Grande lago (estremità nord)"
 #. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Big Lake Cup"
 msgstr "Coppa del Grande Lago"
+
+#. data/home.json: tanks.big_barrel.name
+msgid "Big Water Barrel"
+msgstr "Barile d'Acqua Grande"
 
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
@@ -1784,6 +1795,10 @@ msgstr "Compra e manda a casa"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "Compra Fake Skin: %s"
+
+#, c-format
+msgid "Buy the %s: %s"
+msgstr "Compra %s: %s"
 
 #, c-format
 msgid "Buy time: %s"
@@ -3936,6 +3951,9 @@ msgstr "Quattro schede: posto per 16 Sanbi."
 msgid "Free"
 msgstr "Gratis"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "Gratis e subito: un tesoro torna a ciò di cui è fatto, per l'artigianato o da vendere a pezzi."
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "Offerta di passaggio gratis: %d%% al giorno."
@@ -4234,6 +4252,10 @@ msgstr "Dai: %s"
 #. data/styles.json: glass_float.name (a look sold at a style shop)
 msgid "Glass float"
 msgstr "Galleggiante di vetro"
+
+#. data/home.json: tanks.glass_tank.name
+msgid "Glass Tank"
+msgstr "Vasca di Vetro"
 
 #. data/fight_modes.json: glow_spear.name
 msgid "Glow Spear"
@@ -5263,6 +5285,9 @@ msgstr "Davanti a Sanbi, da Northpoint oltre Saltwater fino a Fastwater, e l'ins
 msgid "In hunting clothes for warm weather."
 msgstr "In abiti da caccia per il caldo."
 
+msgid "In it goes. Itanema presses her nose to it."
+msgstr "Dentro. Itanema ci schiaccia il naso."
+
 #. data/itanema.json: gifts.doll_sundeath.about
 msgid "In Sundeath's Egyptian-themed clothes."
 msgstr "Negli abiti in stile egizio di Sundeath."
@@ -5330,6 +5355,10 @@ msgstr "Locande: dove sono"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "Nel Banco"
+
+#, c-format
+msgid "Into: %s"
+msgstr "Diventa: %s"
 
 msgid "Intro (webcomic)"
 msgstr "Intro (webcomic)"
@@ -5494,6 +5523,10 @@ msgstr "Itanema è triste a casa. La preoccupazione per lei rende le sue lotte p
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "Itanema è molto triste a casa. La preoccupazione per lei rende le sue lotte molto più dure, e si stanca prima."
+
+#, c-format
+msgid "Itanema loves watching them: +%d happiness every morning."
+msgstr "Itanema adora guardarli: +%d di allegria ogni mattina."
 
 #, c-format
 msgid "Itanema wants a %s"
@@ -5948,6 +5981,9 @@ msgstr "Ascolta il villaggio..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "Accesa per la notte: di notte abboccano un po' prima in questa gita."
+
+msgid "Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."
+msgstr "Qui vanno i pesci vivi dal tuo zaino. Più pesci e più specie, più Itanema è felice ogni mattina."
 
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
@@ -6711,6 +6747,9 @@ msgstr "Niente spazio nello zaino: aspetta in mano."
 msgid "No room in your backpack for the %s. Make some and come back."
 msgstr "Non c'è posto nello zaino per: %s. Fai spazio e torna."
 
+msgid "No room in your backpack."
+msgstr "Niente spazio nello zaino."
+
 msgid "No room on the counter"
 msgstr "Niente spazio sul banco"
 
@@ -7115,6 +7154,9 @@ msgstr "In viaggio: %s"
 
 msgid "On the rocks!"
 msgstr "Sugli scogli!"
+
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "Sulla mensola. Itanema non riesce a staccarci gli occhi."
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
@@ -7732,8 +7774,14 @@ msgstr "Metti 5 punti in Fiuto da pescatore."
 msgid "Put back"
 msgstr "Rimetti a posto"
 
+msgid "Put in"
+msgstr "Metti"
+
 msgid "Put it on the hook"
 msgstr "Mettila all'amo"
+
+msgid "Put on"
+msgstr "Metti"
 
 msgid "Quality"
 msgstr "Qualità"
@@ -8016,6 +8064,9 @@ msgstr "Passaggi: molto spesso"
 
 msgid "Right now it is"
 msgstr "Adesso è"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "Anelli, perle, oro e pietre belle dall'acqua vanno qui, perché Itanema li guardi. Più è piena la mensola, più lei è felice ogni mattina."
 
 msgid "rising"
 msgstr "in salita"
@@ -8359,6 +8410,10 @@ msgstr "%s: %d presi, il più grande %.1f cm, il migliore %s"
 #, c-format
 msgid "%s: %d of %d"
 msgstr "%s: %d su %d"
+
+#, c-format
+msgid "%s: %d of %d fish"
+msgstr "%s: %d di %d pesci"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."
@@ -9114,6 +9169,10 @@ msgstr "Sinoi the Fisherman ha un sito ufficiale: informazioni tecniche, il codi
 #, c-format
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman: %s"
+
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "Sinoi ha smontato %s: %s."
 
 msgid "Sinoi turns back."
 msgstr "Sinoi torna indietro."
@@ -9899,11 +9958,24 @@ msgstr "Scatta una foto"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "Scatta una foto di Sinoi con un pesce del Diario."
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "Smonta: %s"
+
 msgid "Take away"
 msgstr "Da asporto"
 
 msgid "Take care of Itanema on the go!"
 msgstr "Prenditi cura di Itanema anche in viaggio!"
+
+msgid "Take It Apart"
+msgstr "Smonta"
+
+msgid "Take off"
+msgstr "Togli"
+
+msgid "Take out"
+msgstr "Togli"
 
 #, c-format
 msgid "Take out %s"
@@ -10149,6 +10221,10 @@ msgstr "Non è riuscito (%s): ciò che ci è andato è perso."
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%s va nel suo zaino, per la prossima pesca."
+
+#, c-format
+msgid "The %s is home. The fish moved in."
+msgstr "%s è arrivato. I pesci hanno traslocato."
 
 #, c-format
 msgid "The %s never came. Itanema is sad."
@@ -11154,6 +11230,10 @@ msgid "Treasure map"
 msgstr "Mappa del tesoro"
 
 #, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "Mensola dei tesori: %d di %d"
+
+#, c-format
 msgid "Treasure! %s"
 msgstr "Tesoro! %s"
 
@@ -11491,6 +11571,10 @@ msgstr "Cal’do’…va’be’ne’"
 
 msgid "Watch the Roundie"
 msgstr "Guarda il Roundie"
+
+#. data/home.json: tanks.barrel.name
+msgid "Water Barrel"
+msgstr "Barile d'Acqua"
 
 #, c-format
 msgid "Water: %s"

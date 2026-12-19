@@ -1387,6 +1387,10 @@ msgstr ""
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "Back in the backpack."
+msgstr ""
+
 #: scripts/fight/modes/leap_hold.gd
 msgid "Back into the wave!"
 msgstr ""
@@ -1662,12 +1666,20 @@ msgstr ""
 msgid "Between Triangle's island and Endlessfog."
 msgstr ""
 
+#. data/home.json: tanks.big_glass_tank.name
+msgid "Big Glass Tank"
+msgstr ""
+
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
 msgstr ""
 
 #. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Big Lake Cup"
+msgstr ""
+
+#. data/home.json: tanks.big_barrel.name
+msgid "Big Water Barrel"
 msgstr ""
 
 #. data/fish.json: hash_magatum.lore
@@ -2039,6 +2051,11 @@ msgstr ""
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "Buy the %s: %s"
 msgstr ""
 
 #: scripts/shark_screen.gd
@@ -4568,6 +4585,10 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr ""
+
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Free ride offered: %d%% a day."
@@ -4896,6 +4917,10 @@ msgstr ""
 
 #. data/styles.json: glass_float.name (a look sold at a style shop)
 msgid "Glass float"
+msgstr ""
+
+#. data/home.json: tanks.glass_tank.name
+msgid "Glass Tank"
 msgstr ""
 
 #. data/fight_modes.json: glow_spear.name
@@ -6062,6 +6087,10 @@ msgstr ""
 msgid "In hunting clothes for warm weather."
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "In it goes. Itanema presses her nose to it."
+msgstr ""
+
 #. data/itanema.json: gifts.doll_sundeath.about
 msgid "In Sundeath's Egyptian-themed clothes."
 msgstr ""
@@ -6150,6 +6179,11 @@ msgstr ""
 #. data/fight_modes.json: net_haul.name
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Into: %s"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -6354,6 +6388,11 @@ msgstr ""
 
 #: scripts/map/itanema_care.gd
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "Itanema loves watching them: +%d happiness every morning."
 msgstr ""
 
 #: scripts/map/itanema_wish.gd
@@ -6885,6 +6924,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "Lit for the night: night bites come a little sooner this trip."
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -7813,6 +7856,10 @@ msgstr ""
 msgid "No room in your backpack for the %s. Make some and come back."
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "No room in your backpack."
+msgstr ""
+
 #: scripts/map/market_counter.gd
 msgid "No room on the counter"
 msgstr ""
@@ -8308,6 +8355,10 @@ msgstr ""
 
 #: scripts/fight/modes/lighthouse_shift.gd
 msgid "On the rocks!"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "On the shelf. Itanema can't stop looking at it."
 msgstr ""
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
@@ -9031,8 +9082,16 @@ msgstr ""
 msgid "Put back"
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "Put in"
+msgstr ""
+
 #: scripts/ui/bait_panel.gd
 msgid "Put it on the hook"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Put on"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -9369,6 +9428,10 @@ msgstr ""
 
 #: scripts/ui/time_keeper_panel.gd
 msgid "Right now it is"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
 msgstr ""
 
 #: scripts/fish_test.gd
@@ -9781,6 +9844,11 @@ msgstr ""
 #: scripts/achievements_screen.gd
 #, c-format
 msgid "%s: %d of %d"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "%s: %d of %d fish"
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -10666,6 +10734,11 @@ msgstr ""
 #: scripts/main.gd
 #, c-format
 msgid "Sinoi the Fisherman: %s"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Sinoi took the %s apart: %s."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -11584,12 +11657,29 @@ msgstr ""
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Take apart: %s"
+msgstr ""
+
 #: scripts/ui/restaurant_panel.gd
 msgid "Take away"
 msgstr ""
 
 #: scripts/play_map.gd
 msgid "Take care of Itanema on the go!"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+msgid "Take It Apart"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Take off"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Take out"
 msgstr ""
 
 #: scripts/embassy_screen.gd
@@ -11877,6 +11967,11 @@ msgstr ""
 #: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "The %s is home. The fish moved in."
 msgstr ""
 
 #: scripts/map/itanema_wish.gd
@@ -13076,6 +13171,11 @@ msgstr ""
 msgid "Treasure map"
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr ""
+
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Treasure! %s"
@@ -13457,6 +13557,10 @@ msgstr ""
 
 #: scripts/fight/modes/roundie_trade.gd
 msgid "Watch the Roundie"
+msgstr ""
+
+#. data/home.json: tanks.barrel.name
+msgid "Water Barrel"
 msgstr ""
 
 #: scripts/play_map.gd

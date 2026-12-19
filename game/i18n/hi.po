@@ -1210,6 +1210,9 @@ msgstr "वापस"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "%s में घर लौटकर सिनोई मुफ़्त सोता है और पूरी ऊर्जा के साथ जागता है।"
 
+msgid "Back in the backpack."
+msgstr "बैकपैक में वापस।"
+
 msgid "Back into the wave!"
 msgstr "लहर में वापस!"
 
@@ -1440,6 +1443,10 @@ msgstr "इसके साथ बेहतर"
 msgid "Between Triangle's island and Endlessfog."
 msgstr "ट्राइएंगल के द्वीप और एंडलेसफ़ॉग के बीच।"
 
+#. data/home.json: tanks.big_glass_tank.name
+msgid "Big Glass Tank"
+msgstr "बड़ा काँच का टैंक"
+
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
 msgstr "बड़ी झील (उत्तरी छोर)"
@@ -1447,6 +1454,10 @@ msgstr "बड़ी झील (उत्तरी छोर)"
 #. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Big Lake Cup"
 msgstr "बड़ी झील कप"
+
+#. data/home.json: tanks.big_barrel.name
+msgid "Big Water Barrel"
+msgstr "बड़ा पानी का पीपा"
 
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
@@ -1784,6 +1795,10 @@ msgstr "ख़रीदो और घर भेजो"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "फ़ेक स्किन ख़रीदें: %s"
+
+#, c-format
+msgid "Buy the %s: %s"
+msgstr "%s खरीदें: %s"
 
 #, c-format
 msgid "Buy time: %s"
@@ -3936,6 +3951,9 @@ msgstr "चार टैब: 16 सनबी की जगह।"
 msgid "Free"
 msgstr "मुफ़्त"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "मुफ़्त और तुरंत: खज़ाना वापस उन चीज़ों में जिनसे वह बना है, शिल्प के लिए या अलग बेचने के लिए।"
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "मुफ़्त सवारी की पेशकश: रोज़ %d%%।"
@@ -4234,6 +4252,10 @@ msgstr "दें: %s"
 #. data/styles.json: glass_float.name (a look sold at a style shop)
 msgid "Glass float"
 msgstr "काँच की तैरनी"
+
+#. data/home.json: tanks.glass_tank.name
+msgid "Glass Tank"
+msgstr "काँच का टैंक"
 
 #. data/fight_modes.json: glow_spear.name
 msgid "Glow Spear"
@@ -5263,6 +5285,9 @@ msgstr "सनबी के सामने, नॉर्थपॉइंट स�
 msgid "In hunting clothes for warm weather."
 msgstr "गर्म मौसम के शिकारी कपड़े पहने।"
 
+msgid "In it goes. Itanema presses her nose to it."
+msgstr "छपाक। इटानेमा उस पर नाक सटा देती है।"
+
 #. data/itanema.json: gifts.doll_sundeath.about
 msgid "In Sundeath's Egyptian-themed clothes."
 msgstr "सनडेथ के मिस्री अंदाज़ के कपड़े पहने।"
@@ -5330,6 +5355,10 @@ msgstr "सराय: कहाँ हैं"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "झुंड के अंदर"
+
+#, c-format
+msgid "Into: %s"
+msgstr "इससे: %s"
 
 msgid "Intro (webcomic)"
 msgstr "इंट्रो (वेबकॉमिक)"
@@ -5494,6 +5523,10 @@ msgstr "इटानेमा घर पर उदास है। उसकी 
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "इटानेमा घर पर बहुत उदास है। उसकी चिंता से उसकी लड़ाइयाँ बहुत मुश्किल होती हैं, और वह जल्दी थकता है।"
+
+#, c-format
+msgid "Itanema loves watching them: +%d happiness every morning."
+msgstr "इटानेमा को उन्हें देखना बहुत पसंद है: हर सुबह खुशी +%d।"
 
 #, c-format
 msgid "Itanema wants a %s"
@@ -5948,6 +5981,9 @@ msgstr "गाँव को सुनो..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "रात के लिए जलाई: इस सफ़र में रात के काटे थोड़ा जल्दी लगते हैं।"
+
+msgid "Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."
+msgstr "आपके बैकपैक की ज़िंदा मछलियाँ यहाँ जाती हैं। जितनी ज़्यादा मछलियाँ और जितनी ज़्यादा किस्में, इटानेमा हर सुबह उतनी खुश।"
 
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
@@ -6711,6 +6747,9 @@ msgstr "बस्ते में जगह नहीं: यह हाथ म�
 msgid "No room in your backpack for the %s. Make some and come back."
 msgstr "आपके बैग में %s के लिए जगह नहीं है। जगह बनाकर फिर आइए।"
 
+msgid "No room in your backpack."
+msgstr "बैकपैक में जगह नहीं।"
+
 msgid "No room on the counter"
 msgstr "काउंटर पर जगह नहीं है"
 
@@ -7115,6 +7154,9 @@ msgstr "रास्ते में: %s"
 
 msgid "On the rocks!"
 msgstr "चट्टानों से टकराई!"
+
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "शेल्फ़ पर रख दिया। इटानेमा की नज़र उससे हटती नहीं।"
 
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
@@ -7732,8 +7774,14 @@ msgstr "मछली की समझ में 5 अंक लगाएँ।"
 msgid "Put back"
 msgstr "वापस रखें"
 
+msgid "Put in"
+msgstr "डालें"
+
 msgid "Put it on the hook"
 msgstr "काँटे पर लगाओ"
+
+msgid "Put on"
+msgstr "रखें"
 
 msgid "Quality"
 msgstr "गुणवत्ता"
@@ -8016,6 +8064,9 @@ msgstr "सवारी: बहुत अक्सर"
 
 msgid "Right now it is"
 msgstr "अभी है"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "पानी से मिली अँगूठियाँ, मोती, सोना और सुंदर पत्थर यहाँ रखें, इटानेमा के देखने के लिए। शेल्फ़ जितना भरा, वह हर सुबह उतनी खुश।"
 
 msgid "rising"
 msgstr "बढ़ती"
@@ -8359,6 +8410,10 @@ msgstr "%s: %d पकड़ी, सबसे बड़ी %.1f सेमी, स
 #, c-format
 msgid "%s: %d of %d"
 msgstr "%s: %d / %d"
+
+#, c-format
+msgid "%s: %d of %d fish"
+msgstr "%s: %d/%d मछलियाँ"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."
@@ -9114,6 +9169,10 @@ msgstr "Sinoi the Fisherman की एक आधिकारिक वेबस�
 #, c-format
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman: %s"
+
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "सिनोई ने %s खोल दी: %s।"
 
 msgid "Sinoi turns back."
 msgstr "सिनोई वापस मुड़ता है।"
@@ -9899,11 +9958,24 @@ msgstr "फ़ोटो खींचो"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "डायरी की एक मछली के साथ सिनोई की फ़ोटो खींचो।"
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "अलग करें: %s"
+
 msgid "Take away"
 msgstr "पैक करवाओ"
 
 msgid "Take care of Itanema on the go!"
 msgstr "सफ़र में भी इटानेमा का ख़याल रखो!"
+
+msgid "Take It Apart"
+msgstr "अलग करें"
+
+msgid "Take off"
+msgstr "उतारें"
+
+msgid "Take out"
+msgstr "निकालें"
 
 #, c-format
 msgid "Take out %s"
@@ -10149,6 +10221,10 @@ msgstr "नहीं बना (%s): जो लगा था वह चला �
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%s उसके बस्ते में गया, अगली मछली पकड़ने की यात्रा के लिए।"
+
+#, c-format
+msgid "The %s is home. The fish moved in."
+msgstr "%s घर आ गया। मछलियाँ उसमें चली गईं।"
 
 #, c-format
 msgid "The %s never came. Itanema is sad."
@@ -11154,6 +11230,10 @@ msgid "Treasure map"
 msgstr "ख़ज़ाने का नक्शा"
 
 #, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "खज़ाने की शेल्फ़: %d/%d"
+
+#, c-format
 msgid "Treasure! %s"
 msgstr "ख़ज़ाना! %s"
 
@@ -11491,6 +11571,10 @@ msgstr "गरम’…ठीक’"
 
 msgid "Watch the Roundie"
 msgstr "राउंडी को देखो"
+
+#. data/home.json: tanks.barrel.name
+msgid "Water Barrel"
+msgstr "पानी का पीपा"
 
 #, c-format
 msgid "Water: %s"
