@@ -12,6 +12,7 @@ var _failures := 0
 func _ready() -> void:
 	await get_tree().process_frame
 	_test_circles()
+	_test_two_roads()
 	await _test_journey()
 	if _failures == 0:
 		print("STONES OK")
@@ -21,7 +22,7 @@ func _ready() -> void:
 func _test_circles() -> void:
 	var short := []
 	for r in Travel.routes():
-		if Travel.circles(str(r.from), str(r.to)).size() != int(r.circles):
+		if Travel.circles(str(r.from), str(r.to), str(r.get("via", ""))).size() != int(r.circles):
 			short.append("%s-%s" % [r.from, r.to])
 	_check(short.is_empty(), "every road has one circle on the map per circle it takes (not: %s)" % [short])
 	var there := Travel.circles("Forway", "Sanbi")
@@ -31,6 +32,25 @@ func _test_circles() -> void:
 	_check(not back.is_empty() and (back[0].at as Vector2).is_equal_approx(there[5].at) and (back[5].at as Vector2).is_equal_approx(there[0].at), "and the way back meets them the other way round")
 	_check((there[0].color as Color).is_equal_approx(Color("517bf3")), "a circle has its colour from the lore map (Forway to Sanbi is blue)")
 	_check(Travel.circles("Sanbi", "Nowhere").is_empty(), "no circles where there's no road")
+
+
+## Two roads between the same places (issue #987): Triangle to Endlessfog is 15
+## circles by the north, or 17 by Sandwich. The trip takes the shorter, and its
+## leg draws that road's own circles, never the other's.
+func _test_two_roads() -> void:
+	var north := Travel.circles("Triangle", "Endlessfog")
+	var south := Travel.circles("Triangle", "Endlessfog", "Sandwich")
+	_check(north.size() == 15 and south.size() == 17, "Triangle to Endlessfog: 15 circles by the north, 17 by Sandwich")
+	_check(not (north[0].at as Vector2).is_equal_approx(south[0].at), "the two roads leave Triangle on different circles")
+	_check((north[14].at as Vector2).is_equal_approx(south[16].at), "and meet at Endlessfog's last circle")
+	var back := Travel.circles("Endlessfog", "Triangle", "Sandwich")
+	_check(back.size() == 17 and (back[0].at as Vector2).is_equal_approx(south[16].at), "the Sandwich road the other way round")
+	_check(Travel.path("Triangle", "Endlessfog", "Sandwich").size() == 19, "its path: Triangle, its 17 circles, Endlessfog")
+	_check(Travel.circles("Triangle", "Endlessfog", "Nowhere").is_empty(), "no circles for a road that isn't there")
+	var trip := Travel.find("Triangle", "Endlessfog")
+	_check(int(trip.get("circles", 0)) == 15 and str(trip.legs[0].get("via", "x")) == "", "the trip takes the shorter road, by the north")
+	_check(Travel.circles(str(trip.legs[0].from), str(trip.legs[0].to), str(trip.legs[0].via)).size() == int(trip.legs[0].circles), "and its leg draws that road's own circles")
+	_check(Travel.water(trip) == "all" and Travel.is_water("Triangle", "Endlessfog", "Sandwich"), "both are at sea")
 
 
 func _test_journey() -> void:

@@ -47,16 +47,30 @@ static func routes() -> Array:
 	return _routes
 
 
+## Whether route `r` is the road from `a` to `b` that passes `via` (issue #987:
+## two roads can join the same places, Triangle to Endlessfog by the north or
+## by Sandwich; "" is the one without a via): 1 listed that way round, -1 the
+## other way, 0 not this road.
+static func _ends(r: Dictionary, a: String, b: String, via: String) -> int:
+	if str(r.get("via", "")) != via:
+		return 0
+	if str(r.from) == a and str(r.to) == b:
+		return 1
+	return -1 if str(r.from) == b and str(r.to) == a else 0
+
+
 ## Where a road or lane runs on the map (issues #251, #456): its first town,
 ## one point per circle, then its other town, as fractions of the map, from
 ## `from` to `to` (turned round when the route is listed the other way). The
 ## circles come from the lore site's map data. Empty when there's no path.
-static func path(from: String, to: String) -> Array[Vector2]:
+## `via` picks one of two roads between the same places (a leg's "via").
+static func path(from: String, to: String, via := "") -> Array[Vector2]:
 	var out: Array[Vector2] = []
 	for r in routes():
-		var forward: bool = str(r.from) == from and str(r.to) == to
-		if not forward and not (str(r.from) == to and str(r.to) == from):
+		var way := _ends(r, from, to, via)
+		if way == 0:
 			continue
+		var forward := way == 1
 		for p in r.get("path", []):
 			out.append(Vector2(float(p[0]), float(p[1])))
 		# The towns at its ends, where the map draws them (POINT_DROP); a
@@ -83,12 +97,14 @@ static func point(id: String) -> Vector2:
 ## meets them (path points 1 to n: the first is the town, and a lane that runs
 ## off the map's edge has no town at its end): [{"at": Vector2 (fractions of the map), "color": Color}], one
 ## per circle the road takes. Empty when the road has no circles on the map.
-static func circles(from: String, to: String) -> Array:
+## `via` picks one of two roads between the same places (a leg's "via").
+static func circles(from: String, to: String, via := "") -> Array:
 	var out := []
 	for r in routes():
-		var forward: bool = str(r.from) == from and str(r.to) == to
-		if not forward and not (str(r.from) == to and str(r.to) == from):
+		var way := _ends(r, from, to, via)
+		if way == 0:
 			continue
+		var forward := way == 1
 		var pts: Array = r.get("path", [])
 		var looks: Array = r.get("looks", [])
 		var n := int(r.circles)
@@ -195,7 +211,9 @@ static func off_limits_text(id: String) -> String:
 
 
 ## The fewest circles from `from` to `to`: {"from", "to", "circles",
-## "legs": [{"from", "to", "circles"}]}, or {} if no road or lane joins them
+## "legs": [{"from", "to", "circles", "via"}]}, or {} if no road or lane joins them
+## (a leg's "via" names which of two roads between the same places it takes,
+## "" for the only or the unnamed one; the shorter is taken, issue #987)
 ## (or `to` is off limits; routes never pass through an off-limits place or
 ## along a closed road).
 static func find(from: String, to: String) -> Dictionary:
@@ -219,13 +237,13 @@ static func find(from: String, to: String) -> Dictionary:
 			var d := int(dist[u]) + int(r.circles)
 			if not dist.has(v) or d < int(dist[v]):
 				dist[v] = d
-				prev[v] = [u, int(r.circles)]
+				prev[v] = [u, int(r.circles), str(r.get("via", ""))]
 	if not dist.has(to):
 		return {}
 	var legs := []
 	var v := to
 	while v != from:
-		legs.push_front({"from": prev[v][0], "to": v, "circles": prev[v][1]})
+		legs.push_front({"from": prev[v][0], "to": v, "circles": prev[v][1], "via": prev[v][2]})
 		v = prev[v][0]
 	return {"from": from, "to": to, "circles": int(dist[to]), "legs": legs}
 
@@ -256,11 +274,11 @@ static func way(id: String) -> Dictionary:
 
 ## True for a road or lane out at sea ("water_regions" in places.json): no
 ## road inns, campfires or camps there, and the Shared Boat runs it.
-static func is_water(a: String, b: String) -> bool:
+static func is_water(a: String, b: String, via := "") -> bool:
 	_load()
 	var regions: Array = _travel.get("water_regions", [])
 	for r in routes():
-		if (str(r.from) == a and str(r.to) == b) or (str(r.from) == b and str(r.to) == a):
+		if _ends(r, a, b, via) != 0:
 			return regions.has(str(r.get("region", "")))
 	return false
 
@@ -270,7 +288,7 @@ static func water(trip: Dictionary) -> String:
 	var wet := 0
 	var legs: Array = trip.get("legs", [])
 	for leg in legs:
-		if is_water(str(leg.from), str(leg.to)):
+		if is_water(str(leg.from), str(leg.to), str(leg.get("via", ""))):
 			wet += 1
 	return "none" if wet == 0 else ("all" if wet == legs.size() else "some")
 

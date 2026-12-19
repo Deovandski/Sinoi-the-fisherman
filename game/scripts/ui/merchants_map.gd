@@ -51,7 +51,7 @@ static func where_sinoi_is(save: Dictionary) -> Vector2:
 			for leg in trip.get("legs", []):
 				var n := int(leg.circles)
 				if i < n:
-					var dots := Travel.circles(str(leg.from), str(leg.to))
+					var dots := Travel.circles(str(leg.from), str(leg.to), str(leg.get("via", "")))
 					if dots.size() == n:
 						return dots[i].at
 					break

@@ -102,7 +102,7 @@ static func price(id: String) -> int:
 static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := Travel.DEFAULT_WAY) -> Array:
 	var out := []
 	var leg := RoadEvents.leg_at(trip, i)
-	var at_sea := not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to))
+	var at_sea := not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to), str(leg.get("via", "")))
 	# The merchants' campfire: after meeting them on the road, or every night
 	# of a merchant's ride when he has no bunk (with his own Egua): he sleeps
 	# with the merchants the whole way (#630).

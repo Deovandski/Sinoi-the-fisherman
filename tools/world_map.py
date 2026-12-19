@@ -86,13 +86,24 @@ def table_after(text, heading):
     return rows[1:]  # drop the header
 
 
+def split_via(cell):
+    """A second road between the same two places names a place it passes (issue #987):
+    "Triangle (by Sandwich)" -> ("Triangle", "Sandwich"); otherwise (cell, "")."""
+    m = re.match(r"^(.*?)\s*\((?:by|via)\s+([^)]+)\)\s*$", cell.strip(), re.I)
+    return (m.group(1).strip(), m.group(2).strip()) if m else (cell.strip(), "")
+
+
 def routes_from(readme):
     routes = []
     for cells in table_after(readme, "## Route lengths"):
         if len(cells) < 3 or not cells[2].isdigit():
             continue
-        routes.append({"from": cells[0], "to": cells[1], "circles": int(cells[2]),
-                       "look": cells[3] if len(cells) > 3 else "", "region": cells[4] if len(cells) > 4 else ""})
+        (a, via_a), (b, via_b) = split_via(cells[0]), split_via(cells[1])
+        r = {"from": a, "to": b, "circles": int(cells[2]),
+             "look": cells[3] if len(cells) > 3 else "", "region": cells[4] if len(cells) > 4 else ""}
+        if via_a or via_b:
+            r["via"] = via_a or via_b   # which of two roads joining the same places (issue #987)
+        routes.append(r)
     edges = []
     for cells in table_after(readme, "### Off the edge of the map"):
         if len(cells) >= 3 and cells[2].isdigit():
@@ -132,10 +143,12 @@ def add_paths(routes, edges, lore):
     circles = {c["id"]: c for c in lore["circles"]}
     with open(PLACES) as f:
         places = {key(p["id"]): (p["x"], p["y"]) for p in json.load(f)["places"]}
+    # A road is its two ends and, where two roads join the same places, the place it passes (issue #987).
     by_ends = {}
     for r in lore["routes"]:
-        by_ends[(key(r["from"]), key(r["to"]))] = r["ids"]
-        by_ends[(key(r["to"]), key(r["from"]))] = list(reversed(r["ids"]))
+        v = key(r.get("via", ""))
+        by_ends[(key(r["from"]), key(r["to"]), v)] = r["ids"]
+        by_ends[(key(r["to"]), key(r["from"]), v)] = list(reversed(r["ids"]))
 
     def fill(r, ids, a, b):
         pts = [(circles[i]["x"] / W, circles[i]["y"] / H) for i in ids]
@@ -151,9 +164,9 @@ def add_paths(routes, edges, lore):
 
     for r in routes:
         a, b = places.get(key(r["from"])), places.get(key(r["to"]))
-        ids = by_ends.get((key(r["from"]), key(r["to"])))
+        ids = by_ends.get((key(r["from"]), key(r["to"]), key(r.get("via", ""))))
         if a is None or b is None or not ids:
-            print("  no lore route for %s - %s" % (r["from"], r["to"]))
+            print("  no lore route for %s - %s%s" % (r["from"], r["to"], " by " + r["via"] if r.get("via") else ""))
             continue
         # A lane that runs off the map's edge ("to the north edge") stops at its
         # last circle, not with a line across the map to the town's marker.
@@ -197,7 +210,7 @@ def village_routes(lore):
     region of the road or lane it follows. A road the lore map has itself (HusbandOutWorld#246,
     Deovandski's ruling of 2026-12-13: circles 266, 267 and 268 fill the gaps to the villages) is
     taken from there as it is; the chains below are only for one it doesn't have yet."""
-    routes = {(key(r["from"]), key(r["to"])): r for r in lore["routes"]}
+    routes = {(key(r["from"]), key(r["to"])): r for r in lore["routes"] if not r.get("via")}
     out = []
     for village, _at, roads in VILLAGES:
         for town, pieces in roads:

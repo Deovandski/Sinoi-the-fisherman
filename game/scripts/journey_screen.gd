@@ -190,10 +190,10 @@ func _build_route() -> void:
 	var leg_ends: Array[int] = []   # the last point of each leg
 	var on_circles: Array = []      # per leg: the points of its circles, or [] (issue #456)
 	for leg in _trip.get("legs", []):
-		var path := Travel.path(str(leg.from), str(leg.to))
+		var path := Travel.path(str(leg.from), str(leg.to), str(leg.get("via", "")))
 		if path.size() < 2:
 			path = [Travel.point(str(leg.from)), Travel.point(str(leg.to))]
-		var dots := Travel.circles(str(leg.from), str(leg.to))
+		var dots := Travel.circles(str(leg.from), str(leg.to), str(leg.get("via", "")))
 		var marks: Array[int] = []   # where each of the leg's circles is in _pts
 		for p in path:
 			if _pts.is_empty() or _pts[_pts.size() - 1].distance_to(p) > 0.0001:
@@ -242,7 +242,7 @@ func _show_stones() -> void:
 	var out := []
 	var i := 0
 	for leg in _trip.get("legs", []):
-		var dots := Travel.circles(str(leg.from), str(leg.to))
+		var dots := Travel.circles(str(leg.from), str(leg.to), str(leg.get("via", "")))
 		for k in int(leg.circles):
 			var at: Vector2 = dots[k].at if dots.size() == int(leg.circles) else _point_at(_stops[i + 1])
 			var color: Color = dots[k].color if dots.size() == int(leg.circles) else Travel.look_color("grey")
@@ -718,7 +718,7 @@ func _open_craft() -> void:
 ## a road night), the deck at sea.
 func _rough_here(i: int) -> String:
 	var leg := RoadEvents.leg_at(_trip, i)
-	return Inn.DECK if not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to)) else RoadNights.CAMPFIRE
+	return Inn.DECK if not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to), str(leg.get("via", ""))) else RoadNights.CAMPFIRE
 
 
 ## The travelling merchants are heading his way: the rest of the trip on
