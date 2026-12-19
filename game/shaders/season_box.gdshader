@@ -16,6 +16,10 @@ uniform vec4 water_from : source_color = vec4(0.086, 0.196, 0.29, 1.0);
 uniform vec4 water_to : source_color = vec4(0.086, 0.196, 0.29, 1.0);
 uniform vec4 keep[6];
 uniform int keep_count = 0;
+// Issue #965: the work this shader does for every pixel is kept small. The
+// season's green is read once (its brightness is its largest channel, as
+// to_hsv() would give), and a season that turns no greens (summer) skips the
+// hue test. Each pixel comes out exactly as before.
 
 vec3 to_hsv(vec3 c) {
 	vec4 k = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
@@ -32,6 +36,7 @@ void fragment() {
 	for (int i = 0; i < keep_count; i++) {
 		if (distance(c.rgb, keep[i].rgb) < 0.04) {
 			kept = true;
+			break;
 		}
 	}
 	if (distance(c.rgb, water_from.rgb) < 0.02) {
@@ -40,11 +45,15 @@ void fragment() {
 		kept = true;
 	}
 	if (!kept) {
-		vec3 hsv = to_hsv(c.rgb);
-		// How "leafy green" this is: green to teal hues, not grey.
-		float leaf = smoothstep(0.14, 0.2, hsv.x) * (1.0 - smoothstep(0.46, 0.52, hsv.x)) * smoothstep(0.12, 0.3, hsv.y);
-		vec3 swapped = green_to.rgb * (hsv.z / max(to_hsv(green_to.rgb).z, 0.01));
-		vec3 rgb = mix(c.rgb, clamp(swapped, 0.0, 1.0), leaf * green_amount);
+		vec3 rgb = c.rgb;
+		if (green_amount > 0.0) {
+			vec3 hsv = to_hsv(c.rgb);
+			// How "leafy green" this is: green to teal hues, not grey.
+			float leaf = smoothstep(0.14, 0.2, hsv.x) * (1.0 - smoothstep(0.46, 0.52, hsv.x)) * smoothstep(0.12, 0.3, hsv.y);
+			float green_value = max(green_to.r, max(green_to.g, green_to.b));
+			vec3 swapped = green_to.rgb * (hsv.z / max(green_value, 0.01));
+			rgb = mix(c.rgb, clamp(swapped, 0.0, 1.0), leaf * green_amount);
+		}
 		float grey = dot(rgb, vec3(0.299, 0.587, 0.114));
 		rgb = mix(vec3(grey), rgb, saturation);
 		rgb = mix(rgb, rgb * tint.rgb * 1.25, tint_amount);
