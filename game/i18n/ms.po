@@ -2817,6 +2817,9 @@ msgstr "Lautan dalam, dekat delta"
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "Air’dalam’…i’kan’be’sar’ka’ta’ba’wah’"
 
+msgid "Delete"
+msgstr "Padam"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Meracau"
@@ -3409,6 +3412,12 @@ msgstr "Lebih laju: kurang masalah."
 #. data/junk.json: junk_grubs.lore (a line about it)
 msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
 msgstr "Ulat dan larva gemuk digali dari tebing sungai dan lantai hutan, disimpan dalam balang lumut basah."
+
+msgid "Favourite"
+msgstr "Kegemaran"
+
+msgid "Favourites stay when the album is full; the oldest of the rest makes room."
+msgstr "Kegemaran kekal apabila album penuh; yang paling lama daripada yang lain memberi ruang."
 
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
@@ -4321,8 +4330,8 @@ msgstr "Dapat"
 msgid "Got it!"
 msgstr "Dapat!"
 
-msgid "Got it! Save it, or share it."
-msgstr "Siap! Simpan atau kongsikan."
+msgid "Got it! It's in the Photo album. Save it, or share it."
+msgstr "Siap! Ia ada dalam album foto. Simpan atau kongsikan."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
@@ -6612,6 +6621,9 @@ msgstr "Tiada sampah dalam beg anda."
 msgid "No legend landed in time."
 msgstr "Tiada legenda ditangkap tepat masa."
 
+msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
+msgstr "Belum ada gambar. Ambil satu dari halaman ikan dalam Jurnal, dengan kamera."
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "Belum ada misi. Permainan menambahnya apabila sesuatu berlaku, dan kamu boleh menyasarkan pencapaian."
 
@@ -7391,6 +7403,13 @@ msgstr "Sempurna!"
 
 msgid "Performance"
 msgstr "Prestasi"
+
+msgid "Photo album"
+msgstr "Album foto"
+
+#, c-format
+msgid "Photo album (%d)"
+msgstr "Album foto (%d)"
 
 msgid "Pick up"
 msgstr "Angkat"

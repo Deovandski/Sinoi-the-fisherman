@@ -2817,6 +2817,9 @@ msgstr "깊은 바다, 삼각주 근처"
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "깊’은’물’…큰’놈’있’겠’어’"
 
+msgid "Delete"
+msgstr "삭제"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "정신 혼미"
@@ -3409,6 +3412,12 @@ msgstr "더 빨라요: 말썽이 적어요."
 #. data/junk.json: junk_grubs.lore (a line about it)
 msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
 msgstr "강둑과 숲 바닥에서 파낸 통통한 굼벵이와 애벌레를 젖은 이끼 병에 담은 것."
+
+msgid "Favourite"
+msgstr "즐겨찾기"
+
+msgid "Favourites stay when the album is full; the oldest of the rest makes room."
+msgstr "앨범이 가득 차도 즐겨찾기는 남고, 나머지 중 가장 오래된 사진이 자리를 비워요."
 
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
@@ -4321,8 +4330,8 @@ msgstr "잡았다"
 msgid "Got it!"
 msgstr "잡았다!"
 
-msgid "Got it! Save it, or share it."
-msgstr "찍었다! 저장하거나 공유하자."
+msgid "Got it! It's in the Photo album. Save it, or share it."
+msgstr "찍었어요! 사진 앨범에 넣었어요. 저장하거나 공유하세요."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
@@ -6612,6 +6621,9 @@ msgstr "가방에 쓰레기가 없어요."
 msgid "No legend landed in time."
 msgstr "기한 안에 전설을 낚지 못했다."
 
+msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
+msgstr "아직 사진이 없어요. 일지의 물고기 페이지에서 카메라로 한 장 찍어 보세요."
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "아직 퀘스트가 없어요. 일이 생기면 게임이 추가하고, 업적을 목표로 삼을 수도 있어요."
 
@@ -7391,6 +7403,13 @@ msgstr "퍼펙트!"
 
 msgid "Performance"
 msgstr "성능"
+
+msgid "Photo album"
+msgstr "사진 앨범"
+
+#, c-format
+msgid "Photo album (%d)"
+msgstr "사진 앨범 (%d)"
 
 msgid "Pick up"
 msgstr "집기"

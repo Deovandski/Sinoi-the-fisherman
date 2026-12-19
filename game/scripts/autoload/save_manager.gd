@@ -19,7 +19,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 96
+const VERSION := 97
 ## Imports only (the game's own save has no limit). 32 MB is far beyond any
 ## real save, and a wrong file (a video, say) is turned away by its size before
 ## it's read (issue #134; it was 1 MB; checked before reading since #636).
@@ -62,6 +62,8 @@ static func default_data() -> Dictionary:
 		"journal": {},
 		# The songs heard so far (issue #953, the jukebox), kept over a new game.
 		"songs_heard": [],
+		# The Photo album (issue #952, PhotoAlbum): each picture's recipe.
+		"album": [],
 		"settings": {
 			"timing_forgiveness": 0,
 			"left_handed": false,

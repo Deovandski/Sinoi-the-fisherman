@@ -3002,6 +3002,9 @@ msgstr "المحيط العميق، قرب الدلتا"
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "مَيّة’غويطة’…في’سمك’كبير’تحت’"
 
+msgid "Delete"
+msgstr "حذف"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "هذيان"
@@ -3604,6 +3607,12 @@ msgstr "أسرع: متاعب أقل."
 #. data/junk.json: junk_grubs.lore (a line about it)
 msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
 msgstr "يرقات ودود سمينة تُحفر من ضفاف الأنهار وأرض الغابة، تُحفظ في برطمان من الطحلب الرطب."
+
+msgid "Favourite"
+msgstr "مفضّلة"
+
+msgid "Favourites stay when the album is full; the oldest of the rest makes room."
+msgstr "تبقى المفضّلة حين يمتلئ الألبوم، وتفسح أقدم البقية المكان."
 
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
@@ -4516,8 +4525,8 @@ msgstr "أمسكتها"
 msgid "Got it!"
 msgstr "أمسكتها!"
 
-msgid "Got it! Save it, or share it."
-msgstr "التُقطت! احفظها أو شاركها."
+msgid "Got it! It's in the Photo album. Save it, or share it."
+msgstr "تم! إنها في ألبوم الصور. احفظها أو شاركها."
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
@@ -6852,6 +6861,9 @@ msgstr "لا خردة في حقيبتك."
 msgid "No legend landed in time."
 msgstr "لم تُصطد أسطورة في الوقت."
 
+msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
+msgstr "لا صور بعد. التقط واحدة من صفحة سمكة في اليوميات، بالكاميرا."
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "لا مهام بعد. تضيف اللعبة بعضها مع ما يحدث، ويمكنك أن تستهدف إنجازًا."
 
@@ -7651,6 +7663,13 @@ msgstr "ممتاز!"
 
 msgid "Performance"
 msgstr "الأداء"
+
+msgid "Photo album"
+msgstr "ألبوم الصور"
+
+#, c-format
+msgid "Photo album (%d)"
+msgstr "ألبوم الصور (%d)"
 
 msgid "Pick up"
 msgstr "التقط"

@@ -971,6 +971,8 @@ Deovandski (on #727): "have a "take a pic" or camera icon on the journal. That w
 
   ![The photo screen after the shutter: the viewfinder with a night catch, the Pose and Backdrop reels, and Save and Share.](img/2026-12-18-take-a-pic-screen.png)
 
+**The Photo album** ([#952](https://github.com/Deovandski/Sinoi-the-fisherman/issues/952); Deovandski picked it from Claude's proposals). Every picture taken goes into the album ("Got it! It's in the Photo album."). It keeps the picture's recipe (the fish, the pose, the backdrop, the day, and what the card shows of the catch then), not the image, and PhotoCard draws it again when it's opened, so saves stay small and the illustrator's art shows up in old pictures too. A fish's page in the Journal has **Photo album (N)**, which opens at its newest picture; ‹ › flip through every picture, and each can be made a **favourite**, **deleted**, **saved** or **shared** again. Up to 60 (`photo.json` › `album_max`): past it the oldest that isn't a favourite goes. It's kept over a new game, like the Journal. Code `PhotoAlbum`, `AlbumScreen`; test `test_photo_album.gd`. Showing a favourite on the Journal's cover is left for later.
+
 ## Places with nothing to do yet
 
 Gandew, Hifuna and Bahyum have no water to fish (Sundeath fishes the Midridge Ponds since [#708](https://github.com/Deovandski/Sinoi-the-fisherman/issues/708), and Endlessboil is a fishing spot) (Bahyum: Deovandski, 2026-12-02; Sinoi fishes from Tolerideme instead). They stay on the map, but Sinoi never goes to any of them, or to Fuhrair, Old Fuhrair or Endlessboil: too dangerous, too cold or too hot ([#200](https://github.com/Deovandski/Sinoi-the-fisherman/issues/200), [chapter 09](09-world-map.md)). Something to do there comes later (errands, above).

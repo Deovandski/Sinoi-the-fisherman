@@ -177,6 +177,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `journal.<id>.biggest_cm`, `.biggest_quality` | float, int | The biggest catch and that catch's quality tier. |
 | `journal.<id>.biggest` | object | Where and when the biggest was caught (issue #727, since version 84): its catch's `day`, `place` and `spot`, and `night`, `shiny` and `legend` when true. Take a pic poses Sinoi there with it; a Journal from before version 84 has none until a bigger one is caught. |
 | `journal.<id>.waters` | array | The World Lore water regions (waters.json ids) it was caught in, in the order first caught there (issue #923, since version 85). The Journal's water chips show those first, in gold; an entry from before has none until the next catch. |
+| `album` | array | The Photo album (issue #952, `PhotoAlbum`; since version 97): each picture's recipe, oldest first: `{"fish", "pose", "spot", "day", "entry" (the catch's `caught`, `biggest_cm`, `biggest_quality`, `biggest`, `first_day` when it was taken), "fav"}`. Up to `photo.json` › `album_max`; past it the oldest that isn't a favourite goes. Kept over a new game, like the Journal. |
 | `songs_heard` | array | Deo's songs heard so far (issue #953, the song collection; since version 91): track ids from `game/data/music.json`, in the order first heard. Kept over a new game, like the Journal. Missing means none. |
 | `journal.<id>.places` | object | Its records at each place (issue #954, since version 92), by place id: `caught`, `biggest_cm`, `best_quality` and `first_day` (the game day of its first catch there). The catch card's "New record!" and the Journal's Records by place read it; an entry from before has none until the next catch. |
 | `journal.<id>.best_quality` | int | The best quality tier caught. |
@@ -298,6 +299,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 94 | `play.cruro_hearts`: hearts with each Cruro (issue #959); a Cruro's offer may want junk or give gear (issue #958). |
 | 95 | `play.forway_escort`: a Forway escort booked for the next trip, or with him (issue #968). |
 | 96 | `play.quests`: a new kind, `"wish"` (Itanema wants a toy, issue #962), with `w`, `gift`, `cheap`, `dear` and `until`. |
+| 97 | `album`: the Photo album, each picture's recipe (issue #952). |
 
 ## Import rules
 

@@ -3046,6 +3046,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/achievements_screen.gd
+#: scripts/album_screen.gd
 #, c-format
 msgid "%d of %d"
 msgstr ""
@@ -3290,6 +3291,10 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (boat). It means: Deep water… big fish down there. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
+msgstr ""
+
+#: scripts/album_screen.gd
+msgid "Delete"
 msgstr ""
 
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
@@ -3988,6 +3993,14 @@ msgstr ""
 
 #. data/junk.json: junk_grubs.lore (a line about it)
 msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
+msgstr ""
+
+#: scripts/album_screen.gd
+msgid "Favourite"
+msgstr ""
+
+#: scripts/album_screen.gd
+msgid "Favourites stay when the album is full; the oldest of the rest makes room."
 msgstr ""
 
 #: scripts/backpack/gear.gd
@@ -5044,7 +5057,7 @@ msgid "Got it!"
 msgstr ""
 
 #: scripts/photo_screen.gd
-msgid "Got it! Save it, or share it."
+msgid "Got it! It's in the Photo album. Save it, or share it."
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -6401,6 +6414,7 @@ msgstr ""
 msgid "Join the games"
 msgstr ""
 
+#: scripts/album_screen.gd
 #: scripts/photo_screen.gd
 msgid "< Journal"
 msgstr ""
@@ -7471,6 +7485,7 @@ msgstr ""
 msgid "Music by screen"
 msgstr ""
 
+#: scripts/album_screen.gd
 #: scripts/photo_screen.gd
 #, c-format
 msgid "My %s in Sinoi the Fisherman"
@@ -7740,6 +7755,10 @@ msgstr ""
 
 #: scripts/ui/competition_panel.gd
 msgid "No legend landed in time."
+msgstr ""
+
+#: scripts/album_screen.gd
+msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr ""
 
 #: scripts/ui/quests_list.gd
@@ -8685,6 +8704,15 @@ msgstr ""
 #: scripts/debug_menu.gd
 #: scripts/ui/settings_panel.gd
 msgid "Performance"
+msgstr ""
+
+#: scripts/album_screen.gd
+msgid "Photo album"
+msgstr ""
+
+#: scripts/journal_screen.gd
+#, c-format
+msgid "Photo album (%d)"
 msgstr ""
 
 #: scripts/backpack/backpack_view.gd
@@ -9981,6 +10009,7 @@ msgstr ""
 msgid "Sapphire reel"
 msgstr ""
 
+#: scripts/album_screen.gd
 #: scripts/photo_screen.gd
 #: scripts/ui/settings_panel.gd
 msgid "Save"
@@ -10286,6 +10315,7 @@ msgstr ""
 msgid "*shakes* …can’hol’da’rod’"
 msgstr ""
 
+#: scripts/album_screen.gd
 #: scripts/good_ending.gd
 #: scripts/main.gd
 #: scripts/photo_screen.gd

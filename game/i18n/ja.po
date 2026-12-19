@@ -2817,6 +2817,9 @@ msgstr "深い海、三角州の近く"
 msgid "Dee’wa’er’…bi’fis’dow’dere’"
 msgstr "ふ’か’い’…で’か’い’の’い’る’ぞ’"
 
+msgid "Delete"
+msgstr "削除"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "朦朧"
@@ -3409,6 +3412,12 @@ msgstr "速い：トラブルが少ない。"
 #. data/junk.json: junk_grubs.lore (a line about it)
 msgid "Fat grubs and larvae dug from riverbanks and the forest floor, kept in a jar of wet moss."
 msgstr "川岸や森の地面から掘った太った幼虫を、湿った苔の瓶に入れたもの。"
+
+msgid "Favourite"
+msgstr "お気に入り"
+
+msgid "Favourites stay when the album is full; the oldest of the rest makes room."
+msgstr "アルバムがいっぱいになっても、お気に入りは残り、ほかの一番古い写真が場所を空ける。"
 
 #, c-format
 msgid "Feeds him %d times during a trip, +%d%% energy each."
@@ -4321,8 +4330,8 @@ msgstr "取った"
 msgid "Got it!"
 msgstr "つかんだ！"
 
-msgid "Got it! Save it, or share it."
-msgstr "撮れた！保存するか、シェアしよう。"
+msgid "Got it! It's in the Photo album. Save it, or share it."
+msgstr "撮れた！アルバムに入れたよ。保存するか、シェアしよう。"
 
 #. data/sinoi_lines.json: Sinoi mumbles (hook). It means: Got you! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "GOT’CHA’!"
@@ -6612,6 +6621,9 @@ msgstr "バッグにゴミはない。"
 msgid "No legend landed in time."
 msgstr "期限内に伝説は釣れなかった。"
 
+msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
+msgstr "まだ写真がない。日誌の魚のページでカメラを使って撮ろう。"
+
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "まだクエストはない。出来事に応じてゲームが追加するし、実績を目指すこともできる。"
 
@@ -7391,6 +7403,13 @@ msgstr "パーフェクト！"
 
 msgid "Performance"
 msgstr "パフォーマンス"
+
+msgid "Photo album"
+msgstr "アルバム"
+
+#, c-format
+msgid "Photo album (%d)"
+msgstr "アルバム（%d）"
 
 msgid "Pick up"
 msgstr "持ち上げる"

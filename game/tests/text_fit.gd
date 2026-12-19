@@ -105,6 +105,10 @@ func _made_up_save(sm: Node, code: String) -> void:
 	save.play.quests = {"list": [], "next": 1}
 	Quests.add_contract(save, 1250, int(save.play.get("day", 1)) + 3)
 	ItanemaWish.morning(save)   # day 11: Itanema's wish is a quest (issue #962)
+	# Two pictures in the Photo album, one a favourite (issue #952).
+	for f in (save.journal as Dictionary).keys().slice(0, 2):
+		PhotoAlbum.add(save, str(f), "proud", "", save.journal[f])
+	PhotoAlbum.toggle_fav(save, 0)
 	for ach in Quests.achievements_open(save).slice(0, 4):
 		Quests.add_achievement(save, str(ach.id))
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
