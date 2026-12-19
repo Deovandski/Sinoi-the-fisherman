@@ -5435,9 +5435,20 @@ msgstr "イタネマは家で悲しんでいる。彼女が心配で、戦いが
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "イタネマは家でとても悲しんでいる。彼女が心配で、戦いがずっと難しくなり、疲れやすくなる。"
 
+#, c-format
+msgid "Itanema wants a %s"
+msgstr "イタネマは%sが欲しい"
+
 #. data/intro_quests.json: cards.cakes
 msgid "Itanema wants Finger Cakes!"
 msgstr "イタネマはフィンガーケーキが食べたい！"
+
+msgid "Itanema wished for this one!"
+msgstr "イタネマが欲しがっていたのはこれ！"
+
+#, c-format
+msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
+msgstr "イタネマがウィンガで手紙をくれた：%sが欲しいんだって。%sのおもちゃ屋が一番安く、%sのが一番高い。送るか、家で手渡ししてあげて。期限は%s。"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -8762,6 +8773,10 @@ msgstr "サ’メ’ど’も’が’ボ’ー’ル’か’え’せ’と’
 msgid "Sharp Senses"
 msgstr "鋭い勘"
 
+#, c-format
+msgid "She got her %s in time, and she won't put it down."
+msgstr "%sが間に合って届き、ずっと手放さない。"
+
 msgid "She has it now."
 msgstr "もう届いている。"
 
@@ -10034,6 +10049,10 @@ msgstr "うまくいかなかった（%s）：使った材料はなくなった�
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%sをリュックに入れた。次の釣りのために。"
+
+#, c-format
+msgid "The %s never came. Itanema is sad."
+msgstr "%sは届かなかった。イタネマは悲しんでいる。"
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."

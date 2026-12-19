@@ -104,6 +104,7 @@ func _made_up_save(sm: Node, code: String) -> void:
 	# Five tracked quests (issue #826): the tracker on the map and the trip screen.
 	save.play.quests = {"list": [], "next": 1}
 	Quests.add_contract(save, 1250, int(save.play.get("day", 1)) + 3)
+	ItanemaWish.morning(save)   # day 11: Itanema's wish is a quest (issue #962)
 	for ach in Quests.achievements_open(save).slice(0, 4):
 		Quests.add_achievement(save, str(ach.id))
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})

@@ -116,18 +116,22 @@ func _card(g: Dictionary) -> PanelContainer:
 	col.add_child(UiParts.line(tr(str(g.name)), 9, Color("f3e3b3")))
 	col.add_child(UiParts.paragraph(tr(str(g.about)), 7, Color("9fc3d6")))
 	col.add_child(UiParts.paragraph(tr("Makes her happier: +%d.") % int(g.happy), 7, Color("63c74d")))
-	col.add_child(Money.text(tr("Costs %s"), [int(g.pearls)], 7, Color("ffd166")))
+	var cost := ItanemaWish.price(_save, str(g.id), place)   # her wish's price here (issue #962)
+	var wish := ItanemaWish.at(int(_save.play.get("day", 1)))
+	if not wish.is_empty() and str(wish.gift) == str(g.id):
+		col.add_child(UiParts.paragraph(tr("Itanema wished for this one!"), 7, Color("f6757a")))
+	col.add_child(Money.text(tr("Costs %s"), [cost], 7, Color("ffd166")))
 	# One under the other: side by side, two long German labels wrapped and
 	# unwrapped each other forever (a flow row's resize loop).
 	var buy := VBoxContainer.new()
 	buy.add_theme_constant_override("separation", 2)
 	var send := UiParts.button(tr("Buy and send home"), func(): _send(g), 8)
-	send.disabled = int(_save.get("pearls", 0)) < int(g.pearls)
+	send.disabled = int(_save.get("pearls", 0)) < cost
 	send.set_meta("send", str(g.id))
 	buy.add_child(send)
 	# Or carry it, to give her at Home in person (issue #729).
 	var carry := UiParts.button(tr("Buy and carry"), func(): _carry(g), 8)
-	carry.disabled = int(_save.get("pearls", 0)) < int(g.pearls)
+	carry.disabled = int(_save.get("pearls", 0)) < cost
 	carry.set_meta("carry", str(g.id))
 	buy.add_child(carry)
 	col.add_child(buy)

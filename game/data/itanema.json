@@ -10,7 +10,10 @@
 		"The gifts are the World Lore's toys (HusbandOutWorld P16, Deovandski 2026-12-16: \"Carved fishes from different places. Rag dolls in different clothing.\"): a carved fish of each place's own fish (its Fauna habitat) and a rag doll in each place's clothing (City.md and Kingdoms.md).",
 		"'no_toys' are markets with no toy store: Bahyum is a castle of Walking Skins (Beasts.md), nobody makes toys there.",
 		"Home in Sanbi (issue #729; Deovandski: \"give a gift to Itanema (which can be something that Sinoi has in the backpack\"): a toy can also be bought to carry, a backpack piece of its own (Junk's \"junk_toy_<gift>\"), and given to her at home. Given in person it adds 'in_person' more happiness than its 'happy' (Deovandski picked \"Toys, plus a bonus\"; the number is Claude's first guess).",
-		"'zico_gift' is no store's ('sold_at' is empty): Zico Half-Cruro hands it to Sinoi for her in the intro quest line (issue #887, intro_quests.json), and he gives it to her at Home like any toy he carries."
+		"'zico_gift' is no store's ('sold_at' is empty): Zico Half-Cruro hands it to Sinoi for her in the intro quest line (issue #887, intro_quests.json), and he gives it to her at Home like any toy he carries.",
+		"'wish' (issue #962; Deovandski, 2026-12-18: 'One new Quest: Itanema wants a specific toy, which can be bought at X for cheaper or closer for more balls.'): from day 'first', every 'every' days she writes by Winga for one toy, a quest until 'lasts' days later.",
+		"Its toy is sold for 'cheap' of its price at the farthest store from Sanbi that has it, and 'dear' at the nearest: travel or pay. The toy, and which stores, are the same rolls in every game (#636).",
+		"It reaching her in time (sent, or given at home) makes her 'happy' happier on top of the toy's own; missing it makes her 'sad' less happy. The numbers are Claude's first guess."
 	],
 	"in_person": 5,
 	"start": 70,
@@ -34,6 +37,15 @@
 		"red": "a3232f"
 	},
 	"no_toys": ["Bahyum"],
+	"wish": {
+		"first": 6,
+		"every": 12,
+		"lasts": 9,
+		"cheap": 0.6,
+		"dear": 1.6,
+		"happy": 15,
+		"sad": 12
+	},
 	"gifts": [
 		{"id": "carved_sanbi", "name": "Carved Sanbi", "about": "A wooden Sanbi, painted like the ones off the docks.", "pearls": 12, "happy": 22, "sold_at": ["Sanbi", "Tastyleaf", "Triangle", "Endlessfog"]},
 		{"id": "carved_karkoi", "name": "Carved Karkoi", "about": "A wooden Karkoi, like the ones around the ferry.", "pearls": 12, "happy": 22, "sold_at": ["Deltacross"]},

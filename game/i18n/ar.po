@@ -5670,9 +5670,20 @@ msgstr "إيتانيما حزينة في البيت. القلق عليها يج�
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "إيتانيما حزينة جدًا في البيت. القلق عليها يجعل قتاله أصعب بكثير، ويتعب أسرع."
 
+#, c-format
+msgid "Itanema wants a %s"
+msgstr "إيتانيما تريد %s"
+
 #. data/intro_quests.json: cards.cakes
 msgid "Itanema wants Finger Cakes!"
 msgstr "إيتانيما تريد فينغر كيك!"
+
+msgid "Itanema wished for this one!"
+msgstr "هذه بالذات ما تمنّته إيتانيما!"
+
+#, c-format
+msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
+msgstr "كتبت إيتانيما عبر وينغا: تتمنى %s. أرخص ما يكون في متجر ألعاب %s وأغلى ما يكون في متجر %s. أرسلها أو أعطها إياها في البيت قبل %s."
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -9052,6 +9063,10 @@ msgstr "القروش’عايزين’كُراتهم’…"
 msgid "Sharp Senses"
 msgstr "حواس حادة"
 
+#, c-format
+msgid "She got her %s in time, and she won't put it down."
+msgstr "وصلتها %s في الوقت المناسب، ولا تتركها من يدها."
+
 msgid "She has it now."
 msgstr "لقد وصلتها الآن."
 
@@ -10339,6 +10354,10 @@ msgstr "لم تنجح (%s): ضاع ما دخل فيها."
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "وضع %s في حقيبة ظهره، لرحلة الصيد القادمة."
+
+#, c-format
+msgid "The %s never came. Itanema is sad."
+msgstr "لم تصل %s أبدًا. إيتانيما حزينة."
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."

@@ -5435,9 +5435,20 @@ msgstr "이타네마가 집에서 슬퍼해요. 그녀가 걱정돼서 싸움이
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "이타네마가 집에서 아주 슬퍼해요. 그녀가 걱정돼서 싸움이 훨씬 어렵고, 더 빨리 지쳐요."
 
+#, c-format
+msgid "Itanema wants a %s"
+msgstr "이타네마가 %s을(를) 갖고 싶어 해요"
+
 #. data/intro_quests.json: cards.cakes
 msgid "Itanema wants Finger Cakes!"
 msgstr "이타네마가 핑거 케이크를 먹고 싶어 해요!"
+
+msgid "Itanema wished for this one!"
+msgstr "이타네마가 바라던 바로 그거예요!"
+
+#, c-format
+msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
+msgstr "이타네마가 윙가 편으로 편지를 보냈어요: %s을(를) 정말 갖고 싶대요. %s 장난감 가게가 가장 싸고, %s 가게가 가장 비싸요. 보내 주거나 집에서 직접 주세요. 기한은 %s."
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -8762,6 +8773,10 @@ msgstr "상’어’들’이’볼’내’놓’으’래’…"
 msgid "Sharp Senses"
 msgstr "예리한 감각"
 
+#, c-format
+msgid "She got her %s in time, and she won't put it down."
+msgstr "%s을(를) 제때 받고는 손에서 놓지를 않아요."
+
 msgid "She has it now."
 msgstr "지금 받았어요."
 
@@ -10034,6 +10049,10 @@ msgstr "만들지 못했어요 (%s): 들어간 재료는 사라졌어요."
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%s을(를) 배낭에 넣었다. 다음 낚시에 먹으려고."
+
+#, c-format
+msgid "The %s never came. Itanema is sad."
+msgstr "%s은(는) 끝내 오지 않았어요. 이타네마가 슬퍼해요."
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."
