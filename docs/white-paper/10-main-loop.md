@@ -981,5 +981,5 @@ The `play` section of the save ([save format](../SAVE_FORMAT.md)): whether the i
 
 ## Still open
 
-- What treasures are for, beyond selling them (ask Deo as gear and people come in).
+- What treasures are for: **settled** on 2026-12-18 (Deovandski: "trade with Cruro, put at home, or sell, maybe break down for crafting."): Cruro trades (#958), a shelf at home and breaking down for crafting (#960).
 - Who gives quests: **settled** on 2026-12-13 (#732): the Quests list and rumours, not people's requests (see "Gifts, quests and bonds" above).
