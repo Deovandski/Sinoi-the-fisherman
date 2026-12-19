@@ -21,6 +21,10 @@ uniform float grid = 0.0;
 uniform float scanlines = 0.0;
 // How many window pixels one game pixel takes (the screen's whole scale).
 uniform float px = 1.0;
+// Issue #965: the work done for every pixel is kept small. The distance to
+// the water is worked out once, the glow's brightness curve only on a glowing
+// screen, and the search for a signal colour stops at the first match (no two
+// are that close). Each pixel comes out exactly as before.
 
 void fragment() {
 	vec4 c = COLOR;
@@ -30,16 +34,21 @@ void fragment() {
 		if (distance(c.rgb, keep[i].rgb) < 0.04) {
 			rgb = keep_to[i].rgb;
 			kept = true;
+			break;
 		}
 	}
 	if (!kept) {
 		// How much it stands out from the water, in three steps.
-		float stand = smoothstep(0.04, 0.42, distance(c.rgb, water.rgb));
-		float luma = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+		float to_water = distance(c.rgb, water.rgb);
+		float stand = smoothstep(0.04, 0.42, to_water);
 		// A glowing screen lights what's bright; an LCD inks what stands out.
-		float amount = glow ? max(pow(luma, 1.6) * 1.1, stand * 0.3) : stand;
+		float amount = stand;
+		if (glow) {
+			float luma = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+			amount = max(pow(luma, 1.6) * 1.1, stand * 0.3);
+		}
 		amount = ceil(amount * 3.0 - 0.15) / 3.0;
-		if (distance(c.rgb, water.rgb) < 0.03) {
+		if (to_water < 0.03) {
 			amount = 0.0;   // the water itself is the screen
 		}
 		rgb = mix(backdrop.rgb, ink.rgb, clamp(amount, 0.0, 1.0));
