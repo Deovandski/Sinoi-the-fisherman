@@ -2723,11 +2723,16 @@ msgid "Cross the sea on a boat."
 msgstr ""
 
 #. data/places.json: Cruro.name
+#: scripts/barter_screen.gd
 msgid "Cruro"
 msgstr ""
 
 #. data/competitions.json: cruro_channel_hunt.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Cruro Channel Hunt"
+msgstr ""
+
+#: scripts/barter_screen.gd
+msgid "Cruro hearts"
 msgstr ""
 
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
@@ -2759,6 +2764,10 @@ msgstr ""
 
 #: scripts/barter_screen.gd
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
+msgstr ""
+
+#: scripts/barter_screen.gd
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
 msgstr ""
 
 #. data/gear.json: tackle_curiosity_lure.name
@@ -3825,6 +3834,11 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "Every text a size up, from the next screen on."
+msgstr ""
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
 msgstr ""
 
 #. data/achievements.json: every_treasure.name
@@ -7712,6 +7726,11 @@ msgstr ""
 #: scripts/map/road_events.gd
 #: scripts/ui/road_event_card.gd
 msgid "No room in the backpack: it waits in the hand."
+msgstr ""
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
 msgstr ""
 
 #: scripts/map/market_counter.gd
@@ -12860,6 +12879,11 @@ msgstr ""
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr ""
 
+#: scripts/barter_screen.gd
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "Trader"
 msgstr ""
@@ -13823,6 +13847,10 @@ msgstr ""
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr ""
 
+#: scripts/barter_screen.gd
+msgid "You have it"
+msgstr ""
+
 #: scripts/ui/gel_shop_panel.gd
 #, c-format
 msgid "You have no %s in your backpack."
@@ -14070,4 +14098,9 @@ msgstr ""
 #: scripts/market_screen.gd
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
+msgstr ""
+
+#: scripts/barter_screen.gd
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
 msgstr ""

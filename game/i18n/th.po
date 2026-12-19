@@ -2380,6 +2380,9 @@ msgstr "ครูโร"
 msgid "Cruro Channel Hunt"
 msgstr "ล่าคลองครูโร"
 
+msgid "Cruro hearts"
+msgstr "หัวใจครูโร"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "นักล่าครูโร"
@@ -2409,6 +2412,9 @@ msgstr "บึงครูโรและสามเหลี่ยมปาก
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "ครูโรพูดไม่ได้ แต่ตัวนี้เขียนหนังสือเป็น ข้อเสนอแลกของวันนี้จากสมุดของมัน:"
+
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
+msgstr "ครูโรชอบหมึก ขนนก สมุดไว้เขียน และของแวววาว แม้แต่ขยะที่ไม่มีตลาดไหนอยาก"
 
 #. data/gear.json: tackle_curiosity_lure.name
 msgid "Curiosity lure"
@@ -3272,6 +3278,10 @@ msgstr "ทุกสายพันธุ์อยู่ในบันทึก
 
 msgid "Every text a size up, from the next screen on."
 msgstr "ตัวหนังสือทั้งหมดใหญ่ขึ้นหนึ่งขนาด ตั้งแต่หน้าจอถัดไป"
+
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
+msgstr "ทุกการแลกทำให้สนิทกับครูโรตัวนี้มากขึ้น หัวใจเขาเต็มได้ถึง %d ดวง ยิ่งหัวใจมาก เขายิ่งขอน้อย ยิ่งให้ของดี และปลาแฮช ปลาแวววาว หรือปลาเด็กก็นับได้มากขึ้น"
 
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
@@ -6590,6 +6600,10 @@ msgstr "เป้ไม่มีที่ว่าง"
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "กระเป๋าเป้เต็ม: ถือไว้ในมือก่อน"
+
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
+msgstr "เป้ไม่มีที่ใส่ %s เคลียร์ที่แล้วค่อยกลับมา"
 
 msgid "No room on the counter"
 msgstr "ไม่มีที่บนเคาน์เตอร์"
@@ -10927,6 +10941,10 @@ msgstr "แลกได้ %s แล้ว %s ตลาดไหนก็รั�
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr "แลกแล้ว %s อยู่ในมือของเป้: ไปจัดใส่บนแผนที่"
 
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr "แลกแล้ว %s อยู่ในเป้แล้ว"
+
 msgid "Trader"
 msgstr "แลกของ"
 
@@ -11767,6 +11785,9 @@ msgstr "อ่านทุกอย่างได้ฟรีบนเว็บ
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "คุณไม่ได้จับเซลาซารา คุณจับเสื้อขนของมัน ช่างตัดเสื้อฟอร์เวย์จ่ายเงินอยู่ดี"
 
+msgid "You have it"
+msgstr "มีแล้ว"
+
 #, c-format
 msgid "You have no %s in your backpack."
 msgstr "ไม่มี%sในกระเป๋าเป้"
@@ -11975,3 +11996,7 @@ msgstr "ซีรีส์ “A Husband Out of This World” © และ ™ De
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
 msgstr "+♥ พ่อค้าที่นี่ชอบซีนอยมากขึ้น: %d จาก %d หัวใจ"
+
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
+msgstr "+♥ ครูโรตัวนี้ชอบซีนอยมากขึ้น: %d จาก %d ดวง"

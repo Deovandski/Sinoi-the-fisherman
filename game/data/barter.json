@@ -13,7 +13,11 @@
 		"The numbers are Claude's first guess.",
 		"The treasures are Deovandski's OK'd list (2026-12-04, issue #268: 'fost stone alongside river glass.",
 		"Gold nugget, ores, and more.",
-		"Yes.'): river glass, a Cruro tooth, a bone hook, a fost stone (World Lore: found in river and lake beds from Waterfall to the Sanbi Kingdom; it glows in salt water), iron ore and a gold nugget; the blurbs are Claude's."
+		"Yes.'): river glass, a Cruro tooth, a bone hook, a fost stone (World Lore: found in river and lake beds from Waterfall to the Sanbi Kingdom; it glows in salt water), iron ore and a gold nugget; the blurbs are Claude's.",
+		"What Cruros want (issue #958; Deovandski, 2026-12-18: 'Cruros want ink, wing feather, journals for writing, and shiny things. So some of the junk could be carried to Cruro to be traded with them while most other people don't care about it.'): 'junk_share' of the offers want junk from 'wants_junk' instead of a fish, each worth that many pearls to a Cruro (more than markets pay, or something where markets pay nothing).",
+		"Gear (issue #958; Deovandski: 'Cruros trade gear: yes'): an offer may give a rod, a reel or tackle ('gives' gear). It asks enough of the wanted thing to cover 'gear' 'share' of the piece's price, at most 'max_count'; a rod or reel replaces the one he carries, like buying one, and it has to fit in the backpack. No legend rod and nothing sold at one market only.",
+		"Cruro hearts (issue #959; Deovandski, 2026-12-18: 'have Cruros have heart like merchant, and with enough trades they also give better stuff', then 'No spin or gacha like. The Cruro just asks less for the barter and offer better things to batter. Also they are more leniant on the batter.'): every trade adds points ('hearts' 'points', the trade's worth kept between the two numbers), every 'per_heart' make a heart, up to 'max'.",
+		"Each heart makes the Cruro ask 'asks_less' less (a share of the count, never under 1), give 'better' more ('generosity' grows, so the offers reach dearer fish, treasures and gear) and be 'lenient' more with a Hash, shiny or young fish (its count moves that share of the way to a whole one). The offers stay the same rolls for the day and the place (issue #636). Numbers are Claude's first guess."
 	],
 	"places": ["Cruro"],
 	"offers_per_day": 3,
@@ -24,7 +28,38 @@
 	"gives": {
 		"fish": 45,
 		"trinket": 30,
-		"treasure": 25
+		"treasure": 25,
+		"gear": 15
+	},
+	"junk_share": 0.35,
+	"wants_junk": {
+		"junk_black_ink": 10,
+		"junk_bozumola_ink": 8,
+		"junk_gold_nugget": 80,
+		"junk_gold_ring": 110,
+		"junk_hash_winga_feather": 10,
+		"junk_iron_ring": 12,
+		"junk_jewelry": 120,
+		"junk_loose_fost_stone": 12,
+		"junk_loose_pearl": 30,
+		"junk_pearl_ring": 75,
+		"junk_river_glass": 8,
+		"junk_soggy_forway_and_you": 12,
+		"junk_white_coral": 7,
+		"junk_white_ink": 14,
+		"junk_winga_writing_feather": 6
+	},
+	"gear": {
+		"share": 0.6,
+		"max_count": 6
+	},
+	"hearts": {
+		"per_heart": 100,
+		"max": 10,
+		"points": [10, 40],
+		"asks_less": 0.05,
+		"better": 0.06,
+		"lenient": 0.06
 	},
 	"treasures": [
 		{

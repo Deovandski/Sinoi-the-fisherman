@@ -2380,6 +2380,9 @@ msgstr "크루로"
 msgid "Cruro Channel Hunt"
 msgstr "크루로 수로 사냥"
 
+msgid "Cruro hearts"
+msgstr "크루로 하트"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "크루로 사냥꾼"
@@ -2409,6 +2412,9 @@ msgstr "크루로 늪과 함께 쓰는 삼각주"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "크루로는 말을 못 하지만 이 녀석은 글을 쓴다. 오늘의 거래, 그의 수첩에서:"
+
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
+msgstr "크루로는 잉크, 깃털, 글 쓸 책, 반짝이는 것을 좋아해요. 시장에서 아무도 안 사는 잡동사니라도요."
 
 #. data/gear.json: tackle_curiosity_lure.name
 msgid "Curiosity lure"
@@ -3272,6 +3278,10 @@ msgstr "일지에 모든 종이 있고 산비에서 산비 97마리를 낚은 �
 
 msgid "Every text a size up, from the next screen on."
 msgstr "다음 화면부터 모든 글자가 한 단계 커져요."
+
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
+msgstr "거래할 때마다 이 크루로와 친해지고, 하트는 %d개까지 차요. 하트가 많을수록 덜 요구하고, 더 좋은 걸 주고, 해시 물고기나 반짝이는 물고기, 어린 물고기를 더 쳐줘요."
 
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
@@ -6590,6 +6600,10 @@ msgstr "배낭에 자리가 없다."
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "배낭에 자리가 없어요: 손에 들고 있어요."
+
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
+msgstr "배낭에 %s 넣을 자리가 없어요. 자리를 비우고 다시 와요."
 
 msgid "No room on the counter"
 msgstr "카운터에 자리가 없어요"
@@ -10927,6 +10941,10 @@ msgstr "%s(으)로 교환했어요. %s 어느 시장이든 사 줘요."
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr "교환 완료. %s은(는) 배낭의 손에 있어요: 지도에서 넣어 두세요."
 
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr "거래했어요. %s이(가) 배낭에 있어요."
+
 msgid "Trader"
 msgstr "물물교환"
 
@@ -11767,6 +11785,9 @@ msgstr "공식 웹사이트에서 모든 내용을 무료로 읽을 수 있어�
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "셀라자라를 잡은 게 아니라 그 외투를 잡은 거예요. 포웨이의 재단사들은 어느 쪽이든 값을 쳐줘요."
 
+msgid "You have it"
+msgstr "이미 있어요"
+
 #, c-format
 msgid "You have no %s in your backpack."
 msgstr "배낭에 %s(이)가 없어요."
@@ -11975,3 +11996,7 @@ msgstr "“A Husband Out of This World” 시리즈 © 및 ™ Deovandski Skibin
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
 msgstr "+♥ 이곳 상인들이 시노이를 더 좋아해요: 하트 %d / %d."
+
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
+msgstr "+♥ 이 크루로가 시노이를 더 좋아해요: 하트 %d/%d."
