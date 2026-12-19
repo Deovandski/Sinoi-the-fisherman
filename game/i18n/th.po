@@ -5128,6 +5128,10 @@ msgstr "เหยื่อโฮตาซอล"
 msgid "Hotasol Glow"
 msgstr "แสงโฮตาซอล"
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr "แสงของโฮตาซอลที่ร้านเจลนาริบดเป็นเจลนาริ ทาบนเหยื่อปลอมแล้วจะเรืองแสงเหมือนโฮตาซอลที่กำลังเกี้ยวพาราสี และปลาที่กินโฮตาซอลจะตามมา"
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr "แสงโฮตาซอลปิดผนึกในขวดเล็กหรือกะลาโคโคนา ตกปลากลางคืน ปลากินเหยื่อเร็วขึ้นนิดหน่อยตลอดทริปที่เหลือ"
@@ -6022,6 +6026,13 @@ msgstr "ทะเลสาบน้ำอุ่น"
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
 msgstr "ดาร์บี้ทะเลสาบน้ำอุ่น"
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+msgid "Lure Glow Gel"
+msgstr "เจลเหยื่อเรืองแสง"
+
+msgid "Lure glow gel on the lure."
+msgstr "ทาเจลเรืองแสงบนเหยื่อแล้ว"
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -8083,6 +8094,9 @@ msgstr "ถูไปมา!"
 
 msgid "Rub its belly"
 msgstr "ลูบท้องมัน"
+
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
+msgstr "ทาบนเหยื่อแล้ว: เรืองแสงเหมือนโฮตาซอลที่กำลังเกี้ยวพาราสี ปลาที่กินโฮตาซอลจะกินเบ็ดบ่อยขึ้นจนจบทริป"
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
@@ -11254,6 +11268,9 @@ msgstr "ใช้สิ่งนี้เพื่อการเข้าถึ
 
 msgid "Used by himself"
 msgstr "เขาใช้เอง"
+
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
+msgstr "เขาใช้เองระหว่างทริปตอนพลบค่ำหรือกลางคืน: ปลาที่กินโฮตาซอลจะกินเบ็ดบ่อยขึ้นจนจบทริป"
 
 msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr "เขาใช้เองระหว่างทริปเมื่อถึงกลางคืน: ตอนกลางคืนปลากินเบ็ดเร็วขึ้นนิดหน่อยจนจบทริป"

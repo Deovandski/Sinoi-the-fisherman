@@ -5128,6 +5128,10 @@ msgstr "ホタソルの餌"
 msgid "Hotasol Glow"
 msgstr "ホタソルの光"
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr "ナリジェル店がホタソルの光をすりつぶして作ったナリジェル。ルアーに塗ると求愛中のホタソルのように光り、ホタソルを食べる魚がついてくる。"
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr "ホタソルの光を小瓶かココナの殻に封じたもの。夜釣りでは、その釣りのあいだ少し早く食いつく。"
@@ -6022,6 +6026,13 @@ msgstr "ぬるま湖"
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
 msgstr "ぬるま湖ダービー"
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+msgid "Lure Glow Gel"
+msgstr "ルアー光ジェル"
+
+msgid "Lure glow gel on the lure."
+msgstr "ルアーに光ジェル。"
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -8083,6 +8094,9 @@ msgstr "前後にこすれ！"
 
 msgid "Rub its belly"
 msgstr "おなかをなでる"
+
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
+msgstr "ルアーに塗った：求愛中のホタソルのように光る。ホタソルを食べる魚が、旅の終わりまでよく食いつく。"
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
@@ -11254,6 +11268,9 @@ msgstr "これはアクセシビリティのため。ズルするためじゃな
 
 msgid "Used by himself"
 msgstr "自分で使う"
+
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
+msgstr "旅の途中、夕暮れか夜に自分で使う：ホタソルを食べる魚が、旅の終わりまでよく食いつく。"
 
 msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr "釣りの途中で夜になると自分で使う：釣りが終わるまで、夜は魚が少し早く食いつく。"

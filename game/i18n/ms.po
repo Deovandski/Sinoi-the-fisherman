@@ -5128,6 +5128,10 @@ msgstr "Umpan Hotasol"
 msgid "Hotasol Glow"
 msgstr "Cahaya Hotasol"
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr "Cahaya Hotasol dikisar menjadi gel nari oleh kedai Gel Nari. Disapu pada umpan tiruan, ia bercahaya seperti Hotasol yang mengawan, dan ikan yang makan Hotasol mengikutinya."
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr "Cahaya Hotasol yang dimeterai dalam botol kecil atau tempurung Cocona. Memancing pada waktu malam, ikan makan umpan lebih awal sepanjang baki perjalanan."
@@ -6022,6 +6026,13 @@ msgstr "Tasik Suam"
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
 msgstr "Derby Tasik Suam"
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+msgid "Lure Glow Gel"
+msgstr "Gel Cahaya Umpan"
+
+msgid "Lure glow gel on the lure."
+msgstr "Gel cahaya pada umpan."
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -8083,6 +8094,9 @@ msgstr "Gosok ke depan ke belakang!"
 
 msgid "Rub its belly"
 msgstr "Gosok perutnya"
+
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
+msgstr "Disapu pada umpan: ia bercahaya seperti Hotasol yang mengawan. Ikan yang makan Hotasol lebih kerap memagut hingga perjalanan tamat."
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
@@ -11254,6 +11268,9 @@ msgstr "Guna ini untuk kebolehcapaian, bukan untuk menipu permainan! Kalau tidak
 
 msgid "Used by himself"
 msgstr "Digunakan sendiri olehnya"
+
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
+msgstr "Digunakan sendiri dalam perjalanan pada senja atau waktu malam: ikan yang makan Hotasol lebih kerap memagut hingga perjalanan tamat."
 
 msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr "Digunakannya sendiri dalam perjalanan apabila malam tiba: pada waktu malam ikan memakan umpan lebih awal sedikit sehingga perjalanan tamat."

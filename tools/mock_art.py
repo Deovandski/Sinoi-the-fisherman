@@ -2478,6 +2478,12 @@ def junk_icon(name):
         disc(img, 8, 9, 1.2, "yellow")         # the eye's gold
         put(img, 8, 9, "ink")
         rect(img, 6, 2, 10, 3, "wood")         # the stopper
+    elif name == "lure_glow_gel":          # issue #966, from a Nari Gel shop: a vial of Hotasol glow
+        rect(img, 6, 4, 10, 14, "grey_lt")
+        rect(img, 7, 6, 9, 13, "gold")
+        rect(img, 7, 8, 9, 11, "yellow")       # the glow, brightest in the middle
+        put(img, 8, 9, "white")
+        rect(img, 6, 2, 10, 3, "wood")         # the stopper
     elif name == "white_ink":              # crafted (issue #351): the vial, filled white
         rect(img, 6, 4, 10, 14, "grey_lt")
         rect(img, 7, 6, 9, 13, "white")

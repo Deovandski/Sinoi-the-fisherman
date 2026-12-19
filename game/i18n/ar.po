@@ -5358,6 +5358,10 @@ msgstr "طُعم هوتاسول"
 msgid "Hotasol Glow"
 msgstr "وهج هوتاسول"
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr "وهج الهوتاسول مطحونًا في هلام ناري يصنعه متجر هلام ناري. يُدهن على الطُّعم الصناعي فيتوهّج كهوتاسول يتودّد، فتتبعه الأسماك التي تأكل الهوتاسول."
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr "وهج هوتاسول مختوم في قارورة أو قشرة كوكونا. عند الصيد ليلًا، تعضّ الأسماك أبكر قليلًا بقية الرحلة."
@@ -6262,6 +6266,13 @@ msgstr "البحيرة الفاترة"
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
 msgstr "ديربي البحيرة الفاترة"
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+msgid "Lure Glow Gel"
+msgstr "هلام وهج الطُّعم"
+
+msgid "Lure glow gel on the lure."
+msgstr "هلام الوهج على الطُّعم."
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -8348,6 +8359,9 @@ msgstr "افرك ذهابًا وإيابًا!"
 
 msgid "Rub its belly"
 msgstr "افرك بطنه"
+
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
+msgstr "دُهن على الطُّعم: يتوهّج كهوتاسول يتودّد. الأسماك التي تأكل الهوتاسول تعضّ أكثر حتى نهاية الرحلة."
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
@@ -11564,6 +11578,9 @@ msgstr "استخدم هذا لإمكانية الوصول، لا للغش في �
 
 msgid "Used by himself"
 msgstr "يستعمله وحده"
+
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
+msgstr "يستعمله بنفسه في الرحلة عند الغسق أو في الليل: الأسماك التي تأكل الهوتاسول تعضّ أكثر حتى نهاية الرحلة."
 
 msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr "يستعمله وحده في الرحلة حين يحلّ الليل: في الليل تعضّ الأسماك أسرع قليلًا حتى تنتهي الرحلة."

@@ -479,6 +479,11 @@ static func has_night_gel(save: Dictionary) -> bool:
 	return bool(effects(save).get("night", false))
 
 
+## The Lure Glow Gel is on the lure (issue #966).
+static func has_glow(save: Dictionary) -> bool:
+	return bool(effects(save).get("glow", false))
+
+
 ## A night cast's wait, as a share of the usual (1.0 by day or with nothing
 ## on). The Night-Sight Gel and a Hotasol Lantern (issue #750) don't add up:
 ## the better one counts.
@@ -573,6 +578,7 @@ static func weather_difficulty(save: Dictionary, weather: String) -> float:
 ## Bait onto the hook when none is on it, a Rakuja Gel onto the reel when it
 ## snows and none is on it, a Night-Sight Gel when it's night and none is on
 ## (issue #755). Each takes one from the backpack (the least worth first).
+## (issue #755), a Lure Glow Gel at dusk or at night (issue #966).
 ## Returns the items used ("junk_cut_bait", "junk_rakuja_gel", "junk_night_sight_gel").
 static func use_carried(save: Dictionary, bag: Backpack, weather: String, night := false) -> Array:
 	var used := []
@@ -599,6 +605,11 @@ static func use_carried(save: Dictionary, bag: Backpack, weather: String, night 
 				if night and not has_night_gel(save) and not used.has(id):
 					_take_one(bag, id)
 					effects(save)["night"] = true
+					used.append(id)
+			"glow":   # issue #966: on the lure at dusk or at night
+				if (night or LureGlow.time(save)) and not has_glow(save) and not used.has(id):
+					_take_one(bag, id)
+					effects(save)["glow"] = true
 					used.append(id)
 			"lantern":   # issue #750: lit once it's night
 				if night and not has_lantern(save) and not used.has(id):
@@ -650,5 +661,6 @@ static func trip_over(save: Dictionary) -> void:
 	if typeof(save.get("play", {}).get("crafted")) == TYPE_DICTIONARY:
 		save.play.crafted.erase("gel")
 		save.play.crafted.erase("night")
+		save.play.crafted.erase("glow")        # issue #966
 		save.play.crafted.erase("lantern")     # issue #750
 		save.play.crafted.erase("line_used")

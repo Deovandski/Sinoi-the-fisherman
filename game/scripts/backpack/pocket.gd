@@ -41,6 +41,8 @@ static func when(item: String) -> String:
 			return TranslationServer.translate("Used by himself on a trip when it snows: snow doesn't make fights harder until the trip ends.")
 		"night":
 			return TranslationServer.translate("Used by himself on a trip once it's night: night bites come a little sooner until the trip ends.")
+		"glow":   # issue #966
+			return TranslationServer.translate("Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends.")
 		"torch":   # issue #967
 			return TranslationServer.translate("Used by himself on the road, shaken as a torch: the Blue Wozens at night, a Wozen pack and sea fog are easier, and the Wood People guide him past.")
 	return ""
@@ -56,6 +58,8 @@ static func now_line(save: Dictionary) -> String:
 		parts.append(TranslationServer.translate("Rakuja gel on the reel."))
 	if Crafting.has_night_gel(save):
 		parts.append(TranslationServer.translate("Night-sight gel under his eyes."))
+	if Crafting.has_glow(save):   # issue #966
+		parts.append(TranslationServer.translate("Lure glow gel on the lure."))
 	return " ".join(parts)
 
 

@@ -5959,6 +5959,10 @@ msgstr ""
 msgid "Hotasol Glow"
 msgstr ""
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr ""
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr ""
@@ -7025,6 +7029,15 @@ msgstr ""
 
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
+msgstr ""
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+#: scripts/trip_screen.gd
+msgid "Lure Glow Gel"
+msgstr ""
+
+#: scripts/backpack/pocket.gd
+msgid "Lure glow gel on the lure."
 msgstr ""
 
 #. data/fish.json: bagnazu.lore
@@ -9505,6 +9518,10 @@ msgstr ""
 
 #: scripts/roundie_screen.gd
 msgid "Rub its belly"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr ""
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
@@ -13260,6 +13277,10 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd
 msgid "Used by himself"
+msgstr ""
+
+#: scripts/backpack/pocket.gd
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
 msgstr ""
 
 #: scripts/backpack/pocket.gd

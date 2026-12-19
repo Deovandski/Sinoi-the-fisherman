@@ -5128,6 +5128,10 @@ msgstr "호타솔 미끼"
 msgid "Hotasol Glow"
 msgstr "호타솔 빛"
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr "나리 젤 가게가 호타솔의 빛을 갈아 만든 나리 젤. 루어에 바르면 구애하는 호타솔처럼 빛나고, 호타솔을 먹는 물고기들이 따라온다."
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr "호타솔 빛을 작은 병이나 코코나 껍데기에 봉한 것. 밤낚시 때 남은 출조 동안 입질이 조금 빨라진다."
@@ -6022,6 +6026,13 @@ msgstr "미지근한 호수"
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
 msgstr "미지근한 호수 더비"
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+msgid "Lure Glow Gel"
+msgstr "루어 발광 젤"
+
+msgid "Lure glow gel on the lure."
+msgstr "루어에 발광 젤."
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -8083,6 +8094,9 @@ msgstr "앞뒤로 문질러!"
 
 msgid "Rub its belly"
 msgstr "배를 문질러 주기"
+
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
+msgstr "루어에 발랐다: 구애하는 호타솔처럼 빛난다. 호타솔을 먹는 물고기가 여정이 끝날 때까지 더 자주 문다."
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
@@ -11254,6 +11268,9 @@ msgstr "이건 접근성을 위한 거예요, 게임을 꼼수로 깨려는 게 
 
 msgid "Used by himself"
 msgstr "알아서 쓰는 것"
+
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
+msgstr "여정 중 해 질 녘이나 밤에 알아서 쓴다: 호타솔을 먹는 물고기가 여정이 끝날 때까지 더 자주 문다."
 
 msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr "낚시 중 밤이 되면 저절로 써요: 낚시가 끝날 때까지 밤에는 물고기가 조금 더 빨리 물어요."
