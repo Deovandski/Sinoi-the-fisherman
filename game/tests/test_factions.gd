@@ -32,7 +32,7 @@ func _choice(event_id: String, k: int) -> Dictionary:
 
 func _test_earning() -> void:
 	var save := _save()
-	for who in Factions.WHO:
+	for who in Factions.who():
 		_check(Factions.hearts(save, who) == 0, "no standing with %s to start" % who)
 	var per := int(Factions.rules().per_heart)
 	for n in per:
@@ -66,7 +66,7 @@ func _test_wozens() -> void:
 	_check(two < base, "two hearts: a smaller donation (%.3f < %.3f)" % [two, base])
 	save.play.standing = {"wozens": 999}
 	var most := float(Factions.dress(save, e, e.choices)[0].do.pearls_pct)
-	_check(most >= base * float(Factions.rules().wozen_floor) - 0.0001, "never under the floor")
+	_check(most >= base * float(Factions.rules().toll_floor) - 0.0001, "never under the floor")
 	_check(float(e.choices[0].do.pearls_pct) == base, "the data itself is untouched")
 
 

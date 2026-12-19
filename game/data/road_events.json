@@ -33,7 +33,12 @@
 		"'forway_escort' (issue #968; Deovandski, 2026-12-18, picked from West March's road): at a Forway embassy Sinoi can book an escort for his next trip. It costs 'per_circle' balls a circle, added to the fare and paid when he leaves; on that trip the encounters in 'skips' (the bandits who stop travellers) still roll the same, but the escort waves them off. The price and which events it skips are Claude's first guess.",
 		"'standing' (issue #969; Deovandski, 2026-12-18, picked faction standing from West March's road): Sinoi's standing with Forway, the Blue Wozens and the Cruros, in hearts like the merchants'. A choice's 'standing' (or, for a game, 'standing_win' and 'standing_lose') adds points: every 'per_heart' points a heart, up to 'max'. The Cruros' are the Cruro hearts of #959 (a road trade counts as a barter worth 'cruro_points').",
 		"Forway's loans count too (Deovandski, 2026-12-19, on #982): a Forway loan paid off before Forway calls it in earns 'forway_repaid' points, and Forway calling the debt in costs 'forway_default'.",
-		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'wozen_discount' off their donation's share (never under 'wozen_floor' of it); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess."
+		"The lore map's factions and danger (issue #983; Deovandski, 2026-12-19: \"Pull in all the factions and the map changes\", HusbandOutWorld #426): every circle of a road has its danger, bandits, beasts and nature, 1 to 3, and the factions whose ground it's on (routes.json, from the lore map by tools/world_map.py).",
+		"'danger': an encounter is 'chance' times as likely by each type's level (the three averaged: across every road about as many as before, fewer on the safest, more on the wildest); a faction's or a bandit event is 'weight' times as likely by the bandits' level, a beast's by the beasts', the weather's by nature's ('types' says which kind goes by which), but never a good one (a stray Egua, a passing school). The numbers are Claude's first guess.",
+		"An event with a 'faction' (a lore id) happens only on that faction's ground: anywhere there when it names no regions, else in those regions too.",
+		"'standing' › 'factions': every faction on the lore map Sinoi can have standing with, besides Forway and the Cruros (the Blue Wozens of #969, then the rest of the lore's factions, A to Z): its key in the save, its lore id, its name and what its hearts do. 'friend' (optional): at that many hearts, its events offer that choice first (they know him). A faction's toll (a choice's 'pearls_pct') gets 'toll_discount' smaller a heart, never under 'toll_floor' of it, as the Wozens' 'donation' did.",
+		"The factions' events are Claude's, from each faction's World Lore entry (Factions.md, as of HusbandOutWorld #426), kid friendly; Broken Tip is gone, so it has none.",
+		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'toll_discount' off their donation's share (never under 'toll_floor' of it; every faction's toll since #983); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess."
 	],
 	"emerenthy": {
 		"steps": 2,
@@ -48,12 +53,30 @@
 		"per_heart": 3,
 		"max": 5,
 		"forway_wave": 2,
-		"wozen_discount": 0.15,
-		"wozen_floor": 0.25,
+		"toll_discount": 0.15,
+		"toll_floor": 0.25,
 		"cruro_trade": 2,
 		"cruro_points": 15,
 		"forway_repaid": 3,
-		"forway_default": -6
+		"forway_default": -6,
+		"factions": [
+			{"id": "wozens", "lore": "blue-wozens", "name": "The Blue Wozens", "about": "Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it."},
+			{"id": "bagarisa", "lore": "bagarisa-brothers", "name": "The Bagarisa Brothers", "about": "Vigilantes who think everyone's guilty until proven innocent. Answering them straight earns their trust, and the ones who know him shake on it and let him pass.", "friend": {"hearts": 2, "text": "They know you: a tusk handshake, and you're on your way", "do": {}}},
+			{"id": "beer_balls", "lore": "beer-balls", "name": "The Beer Balls (and alike)", "about": "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller.", "friend": {"hearts": 3, "text": "They know you: they raise a mug and let you pass", "do": {}}},
+			{"id": "black_magina", "lore": "black-magina", "name": "Black Magina", "about": "They put travellers to sleep to search their bags, and never hurt anyone. Leaving them a fish earns their favour, and they let him walk on wide awake.", "friend": {"hearts": 2, "text": "They know you: they let you walk on, wide awake", "do": {}}},
+			{"id": "black_sapphires", "lore": "black-sapphires", "name": "The Black Sapphires", "about": "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."},
+			{"id": "fallen_tree", "lore": "fallen-tree", "name": "The Fallen Tree", "about": "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts.", "friend": {"hearts": 2, "text": "They know you: they show you a short cut", "do": {"energy": 1}}},
+			{"id": "hidden_soreno", "lore": "hidden-soreno", "name": "The Hidden Soreno", "about": "Rich Forway's quiet agents. A good answer earns their favour, and they pay well for it."},
+			{"id": "pps", "lore": "pps", "name": "The PPs", "about": "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema.", "friend": {"hearts": 2, "text": "They know you: they wave and ask after Itanema", "do": {}}},
+			{"id": "red_winga", "lore": "red-winga", "name": "Red Winga", "about": "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."},
+			{"id": "triangle_lovers", "lore": "triangle-lovers", "name": "The Triangle Lovers", "about": "They run Triangle City from the shadows. Paying the \"city fee\" earns their favour, and the next fee is smaller.", "friend": {"hearts": 3, "text": "They know you: no fee for a well-behaved visitor", "do": {}}},
+			{"id": "wood_people_guild", "lore": "wood-people", "name": "The Wood People (bandits)", "about": "Bandits who sell protection from the Wood People, or set the Wood People on those who won't pay. Paying earns their favour, and the fee gets smaller."}
+		]
+	},
+	"danger": {
+		"chance": [0.85, 1.1, 1.4],
+		"weight": [0.5, 1.0, 2.0],
+		"types": {"bandits": 0, "fauna": 1, "weather": 2}
 	},
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
 	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.06, "forage": 0.06},
@@ -99,7 +122,7 @@
 			]
 		},
 		{
-			"id": "blue_wozens", "kind": "bandits", "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps"], "source": "Forway Plains & Roads 2",
+			"id": "blue_wozens", "kind": "bandits", "faction": "blue-wozens", "source": "Forway Plains & Roads 2",
 			"title": "The Blue Wozens", "text": "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight.",
 			"choices": [
 				{"text": "Pay them", "do": {"pearls_pct": 0.15, "min": 3}, "standing": {"wozens": 1}},
@@ -109,7 +132,7 @@
 		{
 			"id": "blue_wozens_night",
 			"kind": "bandits",
-			"regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps"],
+			"faction": "blue-wozens",
 			"weight": 0.5,
 			"source": "Forway Plains & Roads 2, at night (issue #754)",
 			"title": "The Blue Wozens at night",
@@ -248,7 +271,7 @@
 			]
 		},
 		{
-			"id": "aldemeri_bandits", "kind": "bandits", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 7",
+			"id": "aldemeri_bandits", "kind": "bandits", "faction": "beer-balls", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 7",
 			"title": "Aldemeri bandits", "text": "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle.",
 			"choices": [
 				{"text": "Hand it over", "do": {"tackle": -1}},
@@ -304,7 +327,7 @@
 			]
 		},
 		{
-			"id": "smugglers", "kind": "bandits", "regions": ["Sea & Islands"], "source": "Sea & Islands 9",
+			"id": "smugglers", "kind": "bandits", "faction": "beer-balls", "regions": ["Sea & Islands"], "source": "Sea & Islands 9",
 			"title": "Smugglers", "text": "Smugglers want some balls to make sure Sinoi forgets he saw them.",
 			"choices": [
 				{"text": "Pay them", "do": {"pearls_pct": 0.1, "min": 3}},
@@ -336,6 +359,86 @@
 			"choices": [
 				{"text": "Cast into the school!", "play": "into_the_school", "win": {"catch": 1}, "lose": {}},
 				{"text": "Just watch", "do": {"xp": 1}}
+			]
+		},
+		{
+			"id": "bagarisa_brothers", "kind": "people", "faction": "bagarisa-brothers", "weight": 0.6, "source": "Factions.md, Bagarisa Brothers (issue #983)",
+			"title": "The Bagarisa Brothers", "text": "Two men in bright red block the road, fists up: \"Guilty until proven innocent!\" They want to know where Sinoi's catch came from.",
+			"choices": [
+				{"text": "Tell them the truth, slowly", "do": {"energy": -1}, "standing": {"bagarisa": 1}},
+				{"text": "Run for it!", "play": "run_for_it", "win": {}, "lose": {"energy": -2}, "standing_win": {"bagarisa": -1}}
+			]
+		},
+		{
+			"id": "beer_balls", "kind": "bandits", "faction": "beer-balls", "weight": 0.6, "source": "Factions.md, Beer Balls (issue #983)",
+			"title": "The Beer Balls", "text": "Round men under a \"Beer Balls\" sign want \"beer money\". Half the bandits around here use the name, so who knows who they really are.",
+			"choices": [
+				{"text": "Pay for their beer", "do": {"pearls_pct": 0.1, "min": 2}, "standing": {"beer_balls": 1}},
+				{"text": "Run for it!", "play": "run_for_it", "win": {}, "lose": {"pearls_pct": 0.2, "min": 4}, "standing_win": {"beer_balls": -1}}
+			]
+		},
+		{
+			"id": "black_magina", "kind": "bandits", "faction": "black-magina", "source": "Factions.md, Black Magina (issue #983)",
+			"title": "Sweet smoke", "text": "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone.",
+			"choices": [
+				{"text": "Hold your breath and run!", "play": "run_for_it", "win": {}, "lose": {"fish_any": -1, "energy": -1}, "standing_win": {"black_magina": -1}},
+				{"text": "Leave a fish on the road for them", "do": {"fish_any": -1}, "standing": {"black_magina": 1}}
+			]
+		},
+		{
+			"id": "black_sapphires", "kind": "people", "faction": "black-sapphires", "weight": 0.4, "source": "Factions.md, Black Sapphires (issue #983)",
+			"title": "A Sapphire's stare", "text": "A Sapphire adventurer watches Sinoi for a long time, then walks on. People whisper that the Black Sapphires make people disappear.",
+			"choices": [
+				{"text": "Keep your head down and walk", "do": {"energy": -1}},
+				{"text": "Nod politely", "do": {"xp": 1}, "standing": {"black_sapphires": 1}}
+			]
+		},
+		{
+			"id": "fallen_tree", "kind": "people", "faction": "fallen-tree", "source": "Factions.md, Fallen Tree (issue #983)",
+			"title": "The Fallen Tree", "text": "Ragged ex-adventurers step out of the trees. They're after Forway's guards and treasure, not fishermen, but they look hungry.",
+			"choices": [
+				{"text": "Share a fish", "do": {"fish_any": -1, "xp": 1}, "standing": {"fallen_tree": 2}},
+				{"text": "Wish them luck and walk on", "do": {}}
+			]
+		},
+		{
+			"id": "hidden_soreno", "kind": "people", "faction": "hidden-soreno", "weight": 0.5, "source": "Factions.md, Hidden Soreno (issue #983)",
+			"title": "A quiet stranger", "text": "A well-dressed stranger asks, very quietly, who Sinoi saw on the road today, and pays for a good answer.",
+			"choices": [
+				{"text": "Tell them", "do": {"pearls": 6}, "standing": {"hidden_soreno": 1}},
+				{"text": "You saw nobody", "do": {}}
+			]
+		},
+		{
+			"id": "pps", "kind": "people", "faction": "pps", "weight": 0.6, "source": "Factions.md, PPs (issue #983)",
+			"title": "The PPs", "text": "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema.",
+			"choices": [
+				{"text": "Explain, very carefully", "do": {"energy": -1}, "standing": {"pps": 1}},
+				{"text": "Run for it!", "play": "run_for_it", "win": {}, "lose": {"energy": -2}, "standing_win": {"pps": -1}}
+			]
+		},
+		{
+			"id": "red_winga", "kind": "people", "faction": "red-winga", "weight": 0.6, "source": "Factions.md, Red Winga (issue #983)",
+			"title": "A charming stranger", "text": "A charming stranger buys Sinoi a cup of tea by the road and asks about everyone he knows. \"We are here to please you.\"",
+			"choices": [
+				{"text": "Chat away", "do": {"energy": 1}, "standing": {"red_winga": 1}},
+				{"text": "Drink up and go", "do": {"energy": 1}}
+			]
+		},
+		{
+			"id": "triangle_lovers", "kind": "bandits", "faction": "triangle-lovers", "source": "Factions.md, Triangle Lovers (issue #983)",
+			"title": "The city fee", "text": "A man with a metal badge says Triangle likes well-behaved visitors, and that well-behaved visitors pay the city fee.",
+			"choices": [
+				{"text": "Pay the fee", "do": {"pearls_pct": 0.08, "min": 2}, "standing": {"triangle_lovers": 1}},
+				{"text": "Behave very well instead", "do": {"energy": -1}}
+			]
+		},
+		{
+			"id": "wood_people_guild", "kind": "bandits", "faction": "wood-people", "weight": 1.5, "source": "Factions.md, Wood People (issue #983)",
+			"title": "Protection money", "text": "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up.",
+			"choices": [
+				{"text": "Pay for protection", "do": {"pearls_pct": 0.1, "min": 3}, "standing": {"wood_people_guild": 1}},
+				{"text": "No thanks", "play": "wood_people_herding", "win": {"xp": 1}, "lose": {"energy": -2}, "standing_win": {"wood_people_guild": -1}}
 			]
 		},
 		{

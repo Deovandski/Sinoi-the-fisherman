@@ -220,7 +220,7 @@ func _fill_merchants() -> void:
 		_list.add_child(card)
 	# His standing on the road (issue #969): Forway, the Blue Wozens, the Cruros.
 	_list.add_child(_line(tr("Standing on the road"), Color("f3e3b3")))
-	for who in Factions.WHO:
+	for who in Factions.shown(save):   # the three, then the factions he has met (#983)
 		var card := PanelContainer.new()
 		card.add_to_group("journal_standing")
 		var box := VBoxContainer.new()

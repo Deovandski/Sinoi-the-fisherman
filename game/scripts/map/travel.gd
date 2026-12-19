@@ -24,6 +24,7 @@ const POINT_DROP := 5.0
 const FOOT_MAP := Vector2(720, 360)   # the map the feet are measured on
 
 static var _routes: Array = []
+static var _factions: Array = []   # the lore map's factions (Sinoi #983)
 static var _places: Array = []
 static var _travel := {}
 static var _kingdoms := {}
@@ -36,6 +37,7 @@ static func _load() -> void:
 	var r := _read(ROUTES)
 	_routes = r.get("routes", [])
 	_looks = r.get("looks", {})
+	_factions = r.get("factions", [])
 	var p := _read(PLACES)
 	_places = p.get("places", [])
 	_travel = p.get("travel", {})
@@ -83,6 +85,31 @@ static func path(from: String, to: String, via := "") -> Array[Vector2]:
 			out.reverse()
 		break
 	return out
+
+
+## What circle `k` (0-based, in the order he meets them) of the road from
+## `from` to `to` holds on the lore map (Sinoi #983, HusbandOutWorld #426):
+## {"danger": [bandits, beasts, nature], each 1 to 3, "factions": [lore ids]}
+## whose ground it's on. {} when the road has no such data.
+static func circle_at(from: String, to: String, k: int, via := "") -> Dictionary:
+	for r in routes():
+		var way := _ends(r, from, to, via)
+		if way == 0:
+			continue
+		var danger: Array = r.get("danger", [])
+		if danger.is_empty():
+			return {}
+		var n := danger.size()
+		var i := clampi(k if way == 1 else n - 1 - k, 0, n - 1)
+		var groups: Array = r.get("factions", [])
+		return {"danger": danger[i], "factions": groups[i] if i < groups.size() else []}
+	return {}
+
+
+## The factions on the lore map's Factions layer (routes.json "factions").
+static func factions() -> Array:
+	_load()
+	return _factions
 
 
 ## Where the map draws place `id`, as fractions of the map: its point, moved

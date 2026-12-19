@@ -150,6 +150,14 @@ msgstr "Une couchette à bord (gratuit)"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "Une caravane de marchands itinérants a allumé un grand feu de camp. Ils font signe à Sinoi : il y a du ragoût, des chansons et de la place près du feu."
 
+#. data/road_events.json: red_winga.title (an event on the road; kid friendly, plain words)
+msgid "A charming stranger"
+msgstr "Un charmant inconnu"
+
+#. data/road_events.json: red_winga.text (an event on the road; kid friendly, plain words)
+msgid "A charming stranger buys Sinoi a cup of tea by the road and asks about everyone he knows. \"We are here to please you.\""
+msgstr "Un charmant inconnu offre à Sinoi une tasse de thé au bord de la route et l'interroge sur tous ceux qu'il connaît. « Nous sommes là pour vous plaire. »"
+
 #. data/junk.json: junk_cocona_shell.lore (a line about it)
 msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
 msgstr "Une coque de Cocona que quelqu'un a laissée filer dans le ruisseau après avoir bu, comme le font les Drink Floaters de Deltacross. Certains s'en servent de tasse."
@@ -454,6 +462,10 @@ msgstr "Une pépite d’or, emportée dans l’eau d’on ne sait où."
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "Un Magatum qui ne sort que la nuit. Son combat culmine au milieu, et le sommet est haut."
 
+#. data/road_events.json: triangle_lovers.text (an event on the road; kid friendly, plain words)
+msgid "A man with a metal badge says Triangle likes well-behaved visitors, and that well-behaved visitors pay the city fee."
+msgstr "Un homme avec un insigne en métal dit que Triangle aime les visiteurs sages, et que les visiteurs sages paient la taxe de la ville."
+
 #. data/gear.json: camp_fost_pavilion.about
 msgid "A merchant's travelling tent, with a cot and fost stone lamps. Almost an inn."
 msgstr "La tente de voyage d'un marchand, avec un lit de camp et des lampes en pierre fost. Presque une auberge."
@@ -590,6 +602,10 @@ msgstr "Une bourse dans le filet : %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "Un petit poisson rayé et vif qui mord toute la journée et se fatigue vite."
 
+#. data/road_events.json: hidden_soreno.title (an event on the road; kid friendly, plain words)
+msgid "A quiet stranger"
+msgstr "Un inconnu discret"
+
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "Une liane de Rakuja tordue par le poison de Hifuna. Inutilisable comme toute flore Hash : seuls les scientifiques l'achètent, comme curiosité."
@@ -679,6 +695,14 @@ msgstr "Un Sanbi resté petit, qui a perdu son éclat. Il mange tout ce que la v
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
 msgstr "Une tempête de sable cache la route. Sinoi ne voit plus rien."
+
+#. data/road_events.json: black_sapphires.text (an event on the road; kid friendly, plain words)
+msgid "A Sapphire adventurer watches Sinoi for a long time, then walks on. People whisper that the Black Sapphires make people disappear."
+msgstr "Un aventurier Saphir observe Sinoi longuement, puis s'en va. On murmure que les Black Sapphires font disparaître les gens."
+
+#. data/road_events.json: black_sapphires.title (an event on the road; kid friendly, plain words)
+msgid "A Sapphire's stare"
+msgstr "Le regard d'un Saphir"
 
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "Un flair pour les ennuis sur la route : d'abord combien l'attendent, puis ce que c'est, puis comment les éviter."
@@ -867,6 +891,10 @@ msgstr "Une semaine sans Steen : les combats sont beaucoup plus durs, il dort ma
 #. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
 msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
 msgstr "Un inconnu bien habillé veut emprunter quelques boules pour un coup sûr. Il rendra le triple, jure-t-il, sur un contrat signé avec du sang."
+
+#. data/road_events.json: hidden_soreno.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks, very quietly, who Sinoi saw on the road today, and pays for a good answer."
+msgstr "Un inconnu bien habillé demande, tout bas, qui Sinoi a vu sur la route aujourd'hui, et paie pour une bonne réponse."
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "Un White Roundie s'est hissé sur le rivage, venu tout droit de Whiteland. Il ne parle pas vraki, mais il lorgne ton sac et pointe le museau vers la mer."
@@ -1082,6 +1110,10 @@ msgstr "Un chariot renversé, un feu éteint, des sacs éventrés : des bandits 
 #. data/fish.json: zanfuku.description
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "Un poisson de nuit aux yeux de hibou. Remonte-le par à-coups à travers la glace, puis garde-le dans le courant quand il s’éloigne en glissant."
+
+#. data/road_events.json: standing.factions.black_sapphires.about (what standing with them does, in the Journal)
+msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
+msgstr "Une légende urbaine dans les rangs de Forway. Rester poli sous leur regard, c'est tout ce qu'on peut faire."
 
 msgid "Any lake"
 msgstr "Tout lac"
@@ -1367,6 +1399,10 @@ msgstr "Des bandits sortent des ruines d'Aldemeri. Ils veulent le matériel de p
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "Des bandits en chapeau bleu demandent un « don ». Ils préfèrent prendre tes boules que se battre."
 
+#. data/road_events.json: standing.factions.wood_people_guild.about (what standing with them does, in the Journal)
+msgid "Bandits who sell protection from the Wood People, or set the Wood People on those who won't pay. Paying earns their favour, and the fee gets smaller."
+msgstr "Des bandits qui vendent de la protection contre les Wood People, ou lâchent les Wood People sur ceux qui ne paient pas. Payer gagne leur faveur, et la taxe baisse."
+
 msgid "Bandits' fake"
 msgstr "Une ruse de bandits"
 
@@ -1415,6 +1451,10 @@ msgstr "Coucher :"
 
 msgid "Before the sharks' threat"
 msgstr "Avant la menace des usuriers"
+
+#. data/road_events.json: triangle_lovers: a choice (a button)
+msgid "Behave very well instead"
+msgstr "Être très sage plutôt"
 
 msgid "Behind on Forway and a shark"
 msgstr "En retard avec Forway et un usurier"
@@ -1512,6 +1552,10 @@ msgstr "Encre Noire"
 #. data/junk.json: junk_bozumola_ink.lore (a line about it)
 msgid "Black ink for scribes and tattoo artists."
 msgstr "De l'encre noire pour les scribes et les tatoueurs."
+
+#. data/road_events.json: standing.factions.black_magina.name (a faction from the World Lore, as in Factions.md)
+msgid "Black Magina"
+msgstr "Black Magina"
 
 #. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
 msgid "Black Mead"
@@ -2082,6 +2126,14 @@ msgstr "Le centre et le bord à la fois !"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "Champion"
+
+#. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
+msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
+msgstr "De charmants courtiers en informations dans les villes : « Nous sommes là pour vous plaire. » Bavarder gagne leur faveur, et ils lui offrent le thé."
+
+#. data/road_events.json: red_winga: a choice (a button)
+msgid "Chat away"
+msgstr "Bavarder"
 
 msgid "Check out the Github Repo for the open source code! Enjoy! :)"
 msgstr "Va voir le dépôt GitHub pour le code open source ! Amuse-toi bien ! :)"
@@ -3105,6 +3157,10 @@ msgstr "Cadre en bois flotté"
 msgid "Drink Floaters"
 msgstr "Boissons flottantes"
 
+#. data/road_events.json: red_winga: a choice (a button)
+msgid "Drink up and go"
+msgstr "Boire et partir"
+
 #. data/restaurants.json: drink_floaters.about (what the dish is)
 msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
 msgstr "Des boissons dans des coques de Cocona ; une fois fini, laisse la coque descendre le courant."
@@ -3389,6 +3445,10 @@ msgstr "Tout est effacé : la partie, les succès, le Journal, son XP et les cœ
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "Tout ce que Sinoi transporte : ses poissons et son matériel. Le nombre est le nombre de poissons dedans. Touchez pour l’ouvrir et déplacer les choses ; un meilleur sac a plus d’onglets."
 
+#. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
+msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
+msgstr "D'anciens aventuriers en fuite, après les gardes et le trésor de Forway, pas après les pêcheurs. Partager un poisson fait des amis, et les amis connaissent les raccourcis."
+
 msgid "Exchange rates"
 msgstr "Taux de change"
 
@@ -3398,6 +3458,10 @@ msgstr "Épuisé"
 
 msgid "Expert"
 msgstr "Expert"
+
+#. data/road_events.json: pps: a choice (a button)
+msgid "Explain, very carefully"
+msgstr "S'expliquer, très prudemment"
 
 msgid "Export cancelled."
 msgstr "Export annulé."
@@ -4564,6 +4628,10 @@ msgstr "Moitié prix sur chaque trajet, et des sacoches : un onglet de plus dans
 msgid "Half the Journal"
 msgstr "La moitié du journal"
 
+#. data/road_events.json: standing.factions.beer_balls.about (what standing with them does, in the Journal)
+msgid "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller."
+msgstr "La moitié des bandits de la route utilisent ce nom. Payer leur bière gagne leur faveur, et le prochain « argent pour la bière » est plus petit."
+
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
 msgstr "Hutte d'hôtes Half-Cruro"
@@ -5144,6 +5212,10 @@ msgstr "Maintiens pour presser la peau, relâche pour l'ouvrir. Arrête-toi dans
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "Maintiens pour lever le marteau, lâche quand la tête du clou est sous la marque dorée. Un coup de biais tord le clou. Le premier à enfoncer son clou gagne."
 
+#. data/road_events.json: black_magina: a choice (a button)
+msgid "Hold your breath and run!"
+msgstr "Retiens ton souffle et cours !"
+
 msgid "Hold!"
 msgstr "Tiens !"
 
@@ -5677,6 +5749,10 @@ msgstr "Monte la garde !"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "Garde le doigt sur l'anneau qui bouge. Pose le doigt sous la boîte : le toucher compte au curseur juste au-dessus."
 
+#. data/road_events.json: black_sapphires: a choice (a button)
+msgid "Keep your head down and walk"
+msgstr "Tête baissée, et on marche"
+
 msgid "Keeper up, the rest back down"
 msgstr "Les bons en haut, le reste à l’eau"
 
@@ -5815,6 +5891,10 @@ msgstr "Bourse en cuir pleine de boules"
 #. data/styles.json: leather_journal.name (a look sold at a style shop)
 msgid "Leather cover"
 msgstr "Couverture en cuir"
+
+#. data/road_events.json: black_magina: a choice (a button)
+msgid "Leave a fish on the road for them"
+msgstr "Leur laisser un poisson sur la route"
 
 msgid "Leave it to the escort"
 msgstr "Laisser faire l'escorte"
@@ -6280,6 +6360,10 @@ msgstr "Fais 25 rencontres sur la route."
 #. data/achievements.json: true_king.about
 msgid "Meet the True Sanbi King."
 msgstr "Rencontrer le True Sanbi King."
+
+#. data/road_events.json: wood_people_guild.text (an event on the road; kid friendly, plain words)
+msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
+msgstr "Des hommes avec un insigne caché sous le manteau proposent à Sinoi une protection contre les Wood People, contre paiement. S'il refuse, les Wood People pourraient bien se montrer."
 
 msgid "Merchant hearts"
 msgstr "Cœurs des marchands"
@@ -6766,6 +6850,10 @@ msgstr "Pas de Steen aujourd'hui. Il ronchonne, mais ça ne fait encore rien."
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "Plus de bords qui clignotent ni de flashs, et la carte du monde s’ouvre sans zoom."
 
+#. data/road_events.json: wood_people_guild: a choice (a button)
+msgid "No thanks"
+msgstr "Non merci"
+
 msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
 msgstr "Aucun jouet dans ton sac. Chaque magasin de jouets en vend : choisis Acheter et emporter, et offre-le-lui ici."
 
@@ -6777,6 +6865,10 @@ msgstr "Aucun chemin vers l’hameçon : un nouveau récif"
 
 msgid "Nobody buys that: toss it"
 msgstr "Personne n’achète ça : jette-le"
+
+#. data/road_events.json: black_sapphires: a choice (a button)
+msgid "Nod politely"
+msgstr "Saluer poliment de la tête"
 
 msgid "None"
 msgstr "Aucun"
@@ -7437,6 +7529,14 @@ msgstr "Rembourse un prêt de Forway."
 msgid "Pay back a loan shark."
 msgstr "Rembourse un usurier."
 
+#. data/road_events.json: wood_people_guild: a choice (a button)
+msgid "Pay for protection"
+msgstr "Payer la protection"
+
+#. data/road_events.json: beer_balls: a choice (a button)
+msgid "Pay for their beer"
+msgstr "Payer leur bière"
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "Tout rembourser : %s"
@@ -7444,6 +7544,10 @@ msgstr "Tout rembourser : %s"
 #, c-format
 msgid "Pay something within %d days, or Forway calls the debt in."
 msgstr "Paie quelque chose d’ici %d jours, sinon Forway réclame la dette."
+
+#. data/road_events.json: triangle_lovers: a choice (a button)
+msgid "Pay the fee"
+msgstr "Payer la taxe"
 
 msgid "Pay the fee and fish here until your energy runs out."
 msgstr "Paie le droit et pêche ici jusqu'à ce que ton énergie s'épuise."
@@ -7472,6 +7576,7 @@ msgstr "Payer pour passer devant"
 msgid "Pay what you have: %s"
 msgstr "Rembourser ce que tu as : %s"
 
+#. data/road_events.json: standing.factions.wozens.about (what standing with them does, in the Journal)
 msgid "Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it."
 msgstr "Payer les Blue Wozens te vaut leur faveur, et leur « don » diminue. Les fuir te la coûte."
 
@@ -7723,6 +7828,10 @@ msgstr "Prix : %d Pearls."
 msgid "Prize: %s."
 msgstr "Prix : %s."
 
+#. data/road_events.json: wood_people_guild.title (an event on the road; kid friendly, plain words)
+msgid "Protection money"
+msgstr "Racket"
+
 #. data/photo.json: poses.proud (a pose for the Journal's photo)
 msgid "Proud"
 msgstr "Fier"
@@ -7817,6 +7926,10 @@ msgstr "Quitter le jeu"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "Ar’rête’de’gi’go’ter’, pois’son’!"
+
+#. data/road_events.json: fallen_tree.text (an event on the road; kid friendly, plain words)
+msgid "Ragged ex-adventurers step out of the trees. They're after Forway's guards and treasure, not fishermen, but they look hungry."
+msgstr "D'anciens aventuriers en haillons sortent des arbres. Ils en veulent aux gardes et au trésor de Forway, pas aux pêcheurs, mais ils ont l'air affamés."
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -7938,6 +8051,10 @@ msgstr "Rouge sur blanc, le flotteur de tout pêcheur qui débute."
 msgid "Red silk line"
 msgstr "Fil de soie rouge"
 
+#. data/road_events.json: standing.factions.red_winga.name (a faction from the World Lore, as in Factions.md)
+msgid "Red Winga"
+msgstr "Red Winga"
+
 msgid "Reduce flashing and motion"
 msgstr "Réduire les clignotements et le mouvement"
 
@@ -8027,6 +8144,10 @@ msgstr "Récompense : %s"
 
 msgid "Ribbons"
 msgstr "Rubans"
+
+#. data/road_events.json: standing.factions.hidden_soreno.about (what standing with them does, in the Journal)
+msgid "Rich Forway's quiet agents. A good answer earns their favour, and they pay well for it."
+msgstr "Les agents discrets des riches de Forway. Une bonne réponse gagne leur faveur, et ils la paient bien."
 
 msgid "Ride"
 msgstr "À cheval"
@@ -8167,6 +8288,10 @@ msgstr "Cadre de corde"
 msgid "Rough"
 msgstr "À la belle étoile"
 
+#. data/road_events.json: beer_balls.text (an event on the road; kid friendly, plain words)
+msgid "Round men under a \"Beer Balls\" sign want \"beer money\". Half the bandits around here use the name, so who knows who they really are."
+msgstr "Des hommes ronds sous une enseigne « Beer Balls » veulent de l'« argent pour la bière ». La moitié des bandits du coin utilisent ce nom, alors allez savoir qui ils sont vraiment."
+
 #. data/achievements.json: roundie_friend.name
 msgid "Roundie Friend"
 msgstr "Ami des Roundies"
@@ -8217,6 +8342,9 @@ msgstr "Cours !"
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
+#. data/road_events.json: bagarisa_brothers: a choice (a button)
+#. data/road_events.json: beer_balls: a choice (a button)
+#. data/road_events.json: pps: a choice (a button)
 msgid "Run for it!"
 msgstr "Fuir !"
 
@@ -8908,6 +9036,10 @@ msgstr "*tremble* …peux’pas’te’nir’la’canne’"
 
 msgid "Share"
 msgstr "Partager"
+
+#. data/road_events.json: fallen_tree: a choice (a button)
+msgid "Share a fish"
+msgstr "Partager un poisson"
 
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
@@ -9873,6 +10005,14 @@ msgstr "Sucré et noisetté : fruit et viande sur une brochette."
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "« Elle est mignonne, ta petite. Elle dort comme une souche. Paie-nous tout avant le %s, ou la prochaine fois on l'emmène. »"
 
+#. data/road_events.json: black_magina.title (an event on the road; kid friendly, plain words)
+msgid "Sweet smoke"
+msgstr "Fumée sucrée"
+
+#. data/road_events.json: black_magina.text (an event on the road; kid friendly, plain words)
+msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone."
+msgstr "Une fumée sucrée traverse la route et les paupières de Sinoi s'alourdissent. Les Black Magina endorment les voyageurs pour fouiller leurs sacs, mais ne font jamais de mal à personne."
+
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "SweetLake"
@@ -10166,6 +10306,14 @@ msgstr "Jeux de taverne, pour un petit prix. Chacun une fois par nuit."
 msgid "TBD"
 msgstr "À définir"
 
+#. data/road_events.json: hidden_soreno: a choice (a button)
+msgid "Tell them"
+msgstr "Le leur dire"
+
+#. data/road_events.json: bagarisa_brothers: a choice (a button)
+msgid "Tell them the truth, slowly"
+msgstr "Leur dire la vérité, lentement"
+
 msgid "Tent"
 msgstr "Tente"
 
@@ -10242,6 +10390,19 @@ msgstr "Le gel nari antigel qu'une boutique de gels nari fait avec une liane de 
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
 msgstr "Le géant cuirassé des marais. Harponne-le quand il remonte, poursuis-le dans le chenal, puis ramène-le."
 
+#. data/road_events.json: bagarisa_brothers.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.bagarisa.name (a faction from the World Lore, as in Factions.md)
+msgid "The Bagarisa Brothers"
+msgstr "Les Bagarisa Brothers"
+
+#. data/road_events.json: beer_balls.title (an event on the road; kid friendly, plain words)
+msgid "The Beer Balls"
+msgstr "Les Beer Balls"
+
+#. data/road_events.json: standing.factions.beer_balls.name (a faction from the World Lore, as in Factions.md)
+msgid "The Beer Balls (and alike)"
+msgstr "Les Beer Balls (et compagnie)"
+
 #. data/junk.json: junk_hotasol_glow.lore (a line about it)
 msgid "The belly paste, for night lamps and nari gels."
 msgstr "La pâte du ventre, pour les lampes de nuit et les gels nari."
@@ -10272,7 +10433,12 @@ msgstr "Le plus gros poisson gagne."
 msgid "The Black Bathtub"
 msgstr "La Baignoire Noire"
 
+#. data/road_events.json: standing.factions.black_sapphires.name (a faction from the World Lore, as in Factions.md)
+msgid "The Black Sapphires"
+msgstr "Les Black Sapphires"
+
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.wozens.name (a faction from the World Lore, as in Factions.md)
 msgid "The Blue Wozens"
 msgstr "Les Blue Wozens"
 
@@ -10298,6 +10464,10 @@ msgstr "La carte que Sinoi reçoit à chaque cercle : une auberge de route, un f
 
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "Les personnages de A Husband Out of This World saluent sous le titre"
+
+#. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
+msgid "The city fee"
+msgstr "La taxe de la ville"
 
 #, c-format
 msgid "The cleaning went wrong: the %s is lost."
@@ -10386,6 +10556,11 @@ msgstr "L’escorte s’occupe de tous les ennuis."
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
 msgstr "La faible lueur verte d'un Kumurso, prise dans un bout de sa peau. Les scientifiques l'achètent."
 
+#. data/road_events.json: fallen_tree.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.fallen_tree.name (a faction from the World Lore, as in Factions.md)
+msgid "The Fallen Tree"
+msgstr "Le Fallen Tree"
+
 #. data/junk.json: junk_magatum_belly.lore (a line about it)
 msgid "The fatty cut; the most expensive part of any fish in Sanbi."
 msgstr "Le morceau gras ; la partie la plus chère de tous les poissons de Sanbi."
@@ -10451,6 +10626,10 @@ msgstr "Le garde a entendu parler de la menace des usuriers. Forway peut te prê
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
 msgstr "La plaque de la tête ; un porte-bonheur contre la noyade, disent les gens de Freeish."
+
+#. data/road_events.json: standing.factions.hidden_soreno.name (a faction from the World Lore, as in Factions.md)
+msgid "The Hidden Soreno"
+msgstr "Les Hidden Soreno"
 
 #. data/styles.json: dawn_sky.about (a look sold at a style shop)
 msgid "The home screen at first light."
@@ -10597,6 +10776,11 @@ msgstr "La perle sertie dans la bague. Se vend comme une bague à perle, plus ch
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "La perle oscille au-dessus de la bague en bas. Touche pour la sertir quand elle est au-dessus du milieu de la bague."
 
+#. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
+msgid "The PPs"
+msgstr "Les PPs"
+
 #. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "Le bourdonnement de la Ptaina fait tourner la boussole et la tête du barreur. La boussole ne sert à rien. Glisse à gauche ou à droite du milieu pour tourner la proue. Dirige-toi vers l’éclat du phare, et loin du bruit du ressac sur les rochers (des brisants apparaissent de ce côté)."
@@ -10701,6 +10885,10 @@ msgstr "Le marché de la ville : vendre du poisson, acheter du matériel, des ca
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Les plats de la ville, tirés de l’Univers. Un repas ici rend de l'énergie tout de suite ; un en-cas à emporter se mange pendant la prochaine sortie de pêche."
 
+#. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
+msgid "The Triangle Lovers"
+msgstr "Les Triangle Lovers"
+
 msgid "The True King's blessing"
 msgstr "La bénédiction du True King"
 
@@ -10754,6 +10942,10 @@ msgstr "La chair blanchâtre autour des graines d'un Gosutam ouvert avec soin : 
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Toute la distribution s’incline devant vous. Vous avez fait bien mieux que Sinoi dans la série #HusbandOutWorld."
+
+#. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
+msgid "The Wood People (bandits)"
+msgstr "Les Wood People (bandits)"
 
 #, c-format
 msgid "The word went cold: no legendary %s was landed at %s in time."
@@ -10832,8 +11024,40 @@ msgstr "Il n'y a plus de place dans le sac."
 msgid "There's no toy store here."
 msgstr "Il n'y a pas de magasin de jouets ici."
 
+#. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
+msgid "They know you: a tusk handshake, and you're on your way"
+msgstr "Ils te connaissent : une poignée de défenses, et tu reprends la route"
+
+#. data/road_events.json: standing.factions.triangle_lovers.friend (a choice, a button: they know Sinoi)
+msgid "They know you: no fee for a well-behaved visitor"
+msgstr "Ils te connaissent : pas de taxe pour un visiteur sage"
+
+#. data/road_events.json: standing.factions.black_magina.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they let you walk on, wide awake"
+msgstr "Ils te connaissent : ils te laissent passer bien éveillé"
+
+#. data/road_events.json: standing.factions.beer_balls.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they raise a mug and let you pass"
+msgstr "Ils te connaissent : ils lèvent leur chope et te laissent passer"
+
+#. data/road_events.json: standing.factions.fallen_tree.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they show you a short cut"
+msgstr "Ils te connaissent : ils te montrent un raccourci"
+
+#. data/road_events.json: standing.factions.pps.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they wave and ask after Itanema"
+msgstr "Elles te connaissent : elles saluent et demandent des nouvelles d'Itanema"
+
 msgid "They know you: they wave you through"
 msgstr "Ils te connaissent : ils te font signe de passer"
+
+#. data/road_events.json: standing.factions.black_magina.about (what standing with them does, in the Journal)
+msgid "They put travellers to sleep to search their bags, and never hurt anyone. Leaving them a fish earns their favour, and they let him walk on wide awake."
+msgstr "Ils endorment les voyageurs pour fouiller leurs sacs, et ne font jamais de mal à personne. Leur laisser un poisson gagne leur faveur, et ils le laissent passer bien éveillé."
+
+#. data/road_events.json: standing.factions.triangle_lovers.about (what standing with them does, in the Journal)
+msgid "They run Triangle City from the shadows. Paying the \"city fee\" earns their favour, and the next fee is smaller."
+msgstr "Ils dirigent Triangle City dans l'ombre. Payer la « taxe de la ville » gagne leur faveur, et la taxe suivante est plus petite."
 
 msgid "They won!"
 msgstr "Ils ont gagné !"
@@ -11333,6 +11557,10 @@ msgstr "Deux énormes yeux vitreux te fixent comme un hibou. Les montagnards le 
 msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
 msgstr "Deux bouts de liane caoutchouteuse tressés à la main en une corde plus solide, pour amarrer, faire des filets et attacher."
 
+#. data/road_events.json: bagarisa_brothers.text (an event on the road; kid friendly, plain words)
+msgid "Two men in bright red block the road, fists up: \"Guilty until proven innocent!\" They want to know where Sinoi's catch came from."
+msgstr "Deux hommes en rouge vif barrent la route, poings levés : « Coupable jusqu'à preuve du contraire ! » Ils veulent savoir d'où vient la pêche de Sinoi."
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "Auberge des Deux Pearl"
@@ -11429,6 +11657,10 @@ msgstr "Il s'en sert tout seul en route, secouée comme une torche : les Blue Wo
 #. data/itanema.json: moods.very_sad
 msgid "Very sad"
 msgstr "Très triste"
+
+#. data/road_events.json: standing.factions.bagarisa.about (what standing with them does, in the Journal)
+msgid "Vigilantes who think everyone's guilty until proven innocent. Answering them straight earns their trust, and the ones who know him shake on it and let him pass."
+msgstr "Des justiciers pour qui tout le monde est coupable jusqu'à preuve du contraire. Répondre franchement gagne leur confiance, et ceux qui le connaissent lui serrent la main et le laissent passer."
 
 #. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
 msgid "Village Festival"
@@ -11872,6 +12104,10 @@ msgstr "Coupe du lac de Wingarest"
 msgid "Winter"
 msgstr "Hiver"
 
+#. data/road_events.json: fallen_tree: a choice (a button)
+msgid "Wish them luck and walk on"
+msgstr "Leur souhaiter bonne chance et continuer"
+
 msgid "With it"
 msgstr "Avec"
 
@@ -11881,6 +12117,14 @@ msgstr "Sevrage"
 
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
+
+#. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
+msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
+msgstr "Des aventurières qui veillent sur les femmes et les enfants, et se trompent parfois. S'expliquer gagne leur confiance, et celles qui le connaissent demandent juste des nouvelles d'Itanema."
+
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "Des aventurières à plaques d'identité encerclent Sinoi : quelqu'un a dit qu'un homme s'enfuyait avec le jouet d'un enfant. C'est le cadeau qu'il rapporte à Itanema."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
@@ -12077,6 +12321,10 @@ msgstr "Tu dois %s à Forway"
 #, c-format
 msgid "You owe him %s"
 msgstr "Tu lui dois %s"
+
+#. data/road_events.json: hidden_soreno: a choice (a button)
+msgid "You saw nobody"
+msgstr "Tu n'as vu personne"
 
 msgid "You win the board!"
 msgstr "Tu gagnes la cible !"

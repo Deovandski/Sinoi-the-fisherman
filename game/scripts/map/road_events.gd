@@ -45,9 +45,42 @@ static func encounter_chance(season: String) -> float:
 	return float(config().get("chances", {}).get("encounter", 0.1)) * float(season_odds(season).rate)
 
 
-## How likely event `e` is to be the one met in `season` (its kind's weight).
-static func weight(e: Dictionary, season: String) -> float:
-	return float(season_odds(season).kinds.get(str(e.get("kind", "")), 1.0)) * float(e.get("weight", 1.0))
+## How likely event `e` is to be the one met in `season` (its kind's weight),
+## and on a circle of `danger` ([bandits, beasts, nature], 1 to 3, the lore
+## map's Danger types: #983): a faction's or a bandit event by the bandits'
+## level, a beast's by the beasts', the weather's by nature's.
+static func weight(e: Dictionary, season: String, danger: Array = []) -> float:
+	var w := float(season_odds(season).kinds.get(str(e.get("kind", "")), 1.0)) * float(e.get("weight", 1.0))
+	var type := danger_type(e)
+	if type >= 0 and danger.size() == 3 and not is_good(e):   # a stray Egua isn't a danger
+		var by: Array = danger_rules().get("weight", [1.0, 1.0, 1.0])
+		w *= float(by[clampi(int(danger[type]) - 1, 0, by.size() - 1)])
+	return w
+
+
+## The danger rules (road_events.json "danger", issue #983).
+static func danger_rules() -> Dictionary:
+	return config().get("danger", {})
+
+
+## Which of the three danger types an event goes by (0 bandits, 1 beasts,
+## 2 nature), -1 none: a faction's event by the bandits, the rest by kind.
+static func danger_type(e: Dictionary) -> int:
+	if e.has("faction"):
+		return 0
+	return int((danger_rules().get("types", {}) as Dictionary).get(str(e.get("kind", "")), -1))
+
+
+## How much likelier an encounter is on a circle of `danger` than the plain
+## chance: the three types' factors, averaged.
+static func danger_factor(danger: Array) -> float:
+	if danger.size() != 3:
+		return 1.0
+	var by: Array = danger_rules().get("chance", [1.0, 1.0, 1.0])
+	var sum := 0.0
+	for level in danger:
+		sum += float(by[clampi(int(level) - 1, 0, by.size() - 1)])
+	return sum / 3.0
 
 
 ## True for an event that's no trouble (the music plays on).
@@ -69,9 +102,27 @@ static func omen(id: String) -> Dictionary:
 	return {}
 
 
-## The encounters that can happen in `region`.
-static func events_in(region: String) -> Array:
-	return (config().get("events", []) as Array).filter(func(e): return (e.get("regions", []) as Array).has(region))
+## The encounters that can happen in `region`. With `factions` (the lore
+## ids whose ground the circle is on, #983), a faction's event happens only on
+## its ground: anywhere there when it names no regions, else in those too.
+static func events_in(region: String, factions: Variant = null) -> Array:
+	return (config().get("events", []) as Array).filter(func(e): return can_meet(e, region, factions))
+
+
+static func can_meet(e: Dictionary, region: String, factions: Variant) -> bool:
+	var regions: Array = e.get("regions", [])
+	if not e.has("faction"):
+		return regions.has(region)
+	if factions == null:   # no ground known: its regions, as before
+		return regions.has(region)
+	if not (factions as Array).has(str(e.faction)):
+		return false
+	return regions.is_empty() or regions.has(region)
+
+
+## What circle `k` of a leg holds on the lore map: {"danger", "factions"}.
+static func ground(leg: Dictionary) -> Dictionary:
+	return Travel.circle_at(str(leg.get("from", "")), str(leg.get("to", "")), int(leg.get("k", 0)), str(leg.get("via", "")))
 
 
 ## Which leg circle `i` (0-based, counted over the whole trip) is on:
@@ -81,7 +132,7 @@ static func leg_at(trip: Dictionary, i: int) -> Dictionary:
 	for leg in trip.get("legs", []):
 		var n := int(leg.circles)
 		if left < n:
-			return {"from": str(leg.from), "to": str(leg.to), "region": _region(str(leg.from), str(leg.to)), "k": left, "n": n}
+			return {"from": str(leg.from), "to": str(leg.to), "via": str(leg.get("via", "")), "region": _region(str(leg.from), str(leg.to)), "k": left, "n": n}
 		left -= n
 	return {}
 
@@ -175,17 +226,20 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false) 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("road|%d|%s|%s|%d" % [day, leg.from, leg.to, int(leg.k)])
 	var season := Seasons.of(day)
-	var chance := maxf(encounter_chance(season) - cut, 0.0)
+	# The circle's danger and factions, from the lore map (#983).
+	var here := ground(leg)
+	var danger: Array = here.get("danger", [])
+	var chance := maxf(encounter_chance(season) * danger_factor(danger) - cut, 0.0)
 	var r := rng.randf()
-	var pool := events_in(str(leg.region))
+	var pool := events_in(str(leg.region), here.get("factions") if here.has("factions") else null)
 	if r < chance and not pool.is_empty():
 		var total := 0.0
 		for e in pool:
-			total += weight(e, season)
+			total += weight(e, season, danger)
 		var pick := rng.randf() * total
 		var met: Dictionary = pool[pool.size() - 1]
 		for e in pool:
-			pick -= weight(e, season)
+			pick -= weight(e, season, danger)
 			if pick <= 0.0:
 				met = e
 				break

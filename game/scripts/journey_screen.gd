@@ -817,6 +817,7 @@ func _show_event(e: Dictionary, i: int) -> void:
 		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
 		return
 	# His standing with Forway, the Blue Wozens and the Cruros (issue #969).
+	Factions.meet(_save, Factions.of_event(e))   # the Journal shows them from now on (#983)
 	var choices: Array = Factions.dress(_save, e, e.get("choices", []) as Array)
 	for k in choices.size():   # a festival's games: once a year (#765)
 		if (choices[k] as Dictionary).has("festival") and not Festival.can_play(_save, str(choices[k].festival)):

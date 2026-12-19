@@ -136,6 +136,33 @@ def spread(points, n):
     return out
 
 
+# --- Danger and factions along the roads (Sinoi #983, HusbandOutWorld #426) --------------
+
+def inside(x, y, poly):
+    """Whether the point is inside the polygon (a ray cast)."""
+    hit = False
+    j = len(poly) - 1
+    for i in range(len(poly)):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            hit = not hit
+        j = i
+    return hit
+
+
+def factions_at(lore, x, y):
+    """The factions whose ground holds the point (the lore map's Factions layer), A to Z, leaving
+    out a faction that's gone (Broken Tip, history)."""
+    out = []
+    for f in lore.get("factions", []):
+        if f.get("gone"):
+            continue
+        if any(inside(x, y, poly) for a in f.get("areas", []) for poly in a.get("shapes", [])):
+            out.append(f["id"])
+    return out
+
+
 def add_paths(routes, edges, lore):
     """Puts each route's "path" (its towns and circles, as fractions of the map) and its circles'
     "looks" in, from the lore map's data."""
@@ -153,14 +180,23 @@ def add_paths(routes, edges, lore):
     def fill(r, ids, a, b):
         pts = [(circles[i]["x"] / W, circles[i]["y"] / H) for i in ids]
         looks = [circles[i]["look"] for i in ids]
+        # Each circle's danger, [bandits, beasts, nature], 1 to 3 (the lore map's Danger types layer),
+        # and the factions whose ground it's on (its Factions layer): HusbandOutWorld #426.
+        levels = (lore.get("danger", {}) or {}).get("circles", {})
+        danger = [list(levels.get(str(i), [1, 1, 1])) for i in ids]
+        groups = [factions_at(lore, circles[i]["x"], circles[i]["y"]) for i in ids]
         if len(pts) != r["circles"]:
             print("  %s - %s: the lore map has %d circles, the table %d; spaced evenly"
                   % (r["from"], r.get("to", r.get("heading")), len(pts), r["circles"]))
             ends = [a] + pts + ([b] if b else [])
             pts = spread(ends if b else ends + [pts[-1]], r["circles"])
             looks = [looks[min(round(k * len(looks) / r["circles"]), len(looks) - 1)] for k in range(r["circles"])]
+            danger = [danger[min(round(k * len(danger) / r["circles"]), len(danger) - 1)] for k in range(r["circles"])]
+            groups = [groups[min(round(k * len(groups) / r["circles"]), len(groups) - 1)] for k in range(r["circles"])]
         r["path"] = [[round(x, 4), round(y, 4)] for x, y in [a] + pts + ([b] if b else [])]
         r["looks"] = looks
+        r["danger"] = danger
+        r["factions"] = groups
 
     for r in routes:
         a, b = places.get(key(r["from"])), places.get(key(r["to"]))
@@ -279,6 +315,13 @@ def main():
         "looks": lore["looks"],
         "routes": routes,
         "off_the_map": edges,
+        # The lore map's Factions and Danger types layers (HusbandOutWorld #426): every faction (its
+        # name, colour and where it works, in the lore's words) and each town's danger, [bandits,
+        # beasts, nature], 1 to 3. Each route has the same for its circles ("danger", "factions").
+        "factions": [{"id": f["id"], "name": f["name"], "color": f["color"], "where": f.get("where", ""),
+                      **({"gone": True} if f.get("gone") else {})} for f in lore.get("factions", [])],
+        "town_danger": {k: [v.get("bandits", 1), v.get("beasts", 1), v.get("nature", 1)]
+                        for k, v in (lore.get("danger", {}) or {}).get("places", {}).items()},
     }
     os.makedirs(os.path.dirname(OUT_ROUTES), exist_ok=True)
     text = json.dumps(data, indent="\t", ensure_ascii=False)
@@ -286,6 +329,10 @@ def main():
     text = re.sub(r"\[\s*(-?[\d.]+),\s*(-?[\d.]+)\s*\]", r"[\1, \2]", text)
     text = re.sub(r'"path": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"path": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
     text = re.sub(r'"looks": \[\s*((?:"[^"]*",?\s*)+)\]', lambda m: '"looks": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
+    # Each circle's danger and factions on one line, like the path.
+    text = re.sub(r'\[\s*(\d),\s*(\d),\s*(\d)\s*\]', r"[\1, \2, \3]", text)
+    text = re.sub(r'"danger": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"danger": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
+    text = re.sub(r'"factions": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"factions": [' + ", ".join("[" + ", ".join(re.findall(r'"[^"]*"', g)) + "]" for g in re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
     with open(OUT_ROUTES, "w") as f:
         f.write(text + "\n")
     print("wrote %s: %d routes, %d off the map" % (os.path.relpath(OUT_ROUTES, ROOT), len(routes), len(edges)))
