@@ -143,8 +143,10 @@ static func changes_here(changes: Dictionary, kind: String, night: bool, place :
 ## valid, keeps only the fish it returns true for (unless that leaves none).
 ## `water` is the ocean zone he sailed to (issue #432): its Hash band, The Deep
 ## and its leaning fish change who bites. `bait` is the bait on the hook
-## (issue #938): its fish bite Bait.factor() times as often.
-static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "", bait := "") -> Dictionary:
+## (issue #938): its fish bite Bait.factor() times as often. `glow`: the Lure
+## Glow Gel shows (issue #966): the fish that eat Hotasol bite LureGlow.factor()
+## times as often.
+static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "", bait := "", glow := false) -> Dictionary:
 	# Nothing of the hour lives there: the other hour's bite instead (#796).
 	if pool(kind, night, place, water).is_empty():
 		night = not night
@@ -167,6 +169,8 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 		w *= 1.0 + rarity * maxf(1.0 - bite, 0.0)
 		w *= Waters.zone_bite(water, f)   # the zone's Deep and leaning fish (issue #432)
 		w *= Bait.factor(bait, f)   # the bait on the hook draws its fish (issue #938)
+		if glow:
+			w *= LureGlow.factor(f)   # the glowing lure draws the Hotasol eaters (issue #966)
 		if f.has("hash_of"):
 			w *= hash_spread(place, kind, water)   # rarer the farther from Hifuna (issue #254)
 		weights.append(w)

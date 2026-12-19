@@ -5174,6 +5174,10 @@ msgstr "होटासोल चारा"
 msgid "Hotasol Glow"
 msgstr "होटासोल की चमक"
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr "नारी जेल की दुकान में होटासोल की चमक पीसकर बनी नारी जेल। चारे पर मलने से यह प्रणय करते होटासोल की तरह चमकती है, और होटासोल खाने वाली मछलियाँ उसके पीछे आती हैं।"
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr "होटासोल की चमक, शीशी या कोकोना के खोल में बंद। रात में मछली पकड़ते समय, बाकी सफ़र में काटे थोड़ा जल्दी लगते हैं।"
@@ -6070,6 +6074,13 @@ msgstr "गुनगुनी झील"
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
 msgstr "गुनगुनी झील डर्बी"
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+msgid "Lure Glow Gel"
+msgstr "चारा चमक जेल"
+
+msgid "Lure glow gel on the lure."
+msgstr "चारे पर चमक जेल।"
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -8133,6 +8144,9 @@ msgstr "आगे-पीछे रगड़ें!"
 
 msgid "Rub its belly"
 msgstr "इसका पेट सहलाएँ"
+
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
+msgstr "चारे पर मली गई: यह प्रणय करते होटासोल की तरह चमकती है। होटासोल खाने वाली मछलियाँ यात्रा खत्म होने तक ज़्यादा काटती हैं।"
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
@@ -11301,6 +11315,9 @@ msgstr "इसे सुलभता के लिए इस्तेमाल �
 
 msgid "Used by himself"
 msgstr "वह अपने आप इस्तेमाल करता है"
+
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
+msgstr "यात्रा में शाम ढलते या रात में वह खुद लगाता है: होटासोल खाने वाली मछलियाँ यात्रा खत्म होने तक ज़्यादा काटती हैं।"
 
 msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr "सफ़र में रात होते ही वह इसे अपने आप लगाता है: सफ़र ख़त्म होने तक रात को मछलियाँ थोड़ा जल्दी काटती हैं।"

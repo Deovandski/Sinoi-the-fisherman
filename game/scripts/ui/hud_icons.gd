@@ -1110,6 +1110,19 @@ const PLACES := {
 		"...SSS...",
 		".........",
 	],
+	# The Lure Glow Gel (issue #966): a vial of Hotasol glow, gold, with a
+	# spark of light at its heart.
+	"lure_glow_gel": [
+		"...bbb...",
+		"...SSS...",
+		"..SOOOS..",
+		"..SOWOS..",
+		"..SYYYS..",
+		"..SOYOS..",
+		"..SOOOS..",
+		"...SSS...",
+		".........",
+	],
 	"gel_shop": [
 		".........",
 		"b...b...b",

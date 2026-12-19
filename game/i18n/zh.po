@@ -5128,6 +5128,10 @@ msgstr "霍塔索尔鱼饵"
 msgid "Hotasol Glow"
 msgstr "霍塔索尔荧光"
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr "由纳里凝胶店将霍塔索尔的荧光研磨成的纳里凝胶。抹在拟饵上，它会像求偶的霍塔索尔一样发光，吃霍塔索尔的鱼都会追过来。"
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr "把霍塔索尔荧光封进小瓶或科科纳壳里。夜里钓鱼时，这次出行剩下的时间里鱼会咬得早一点。"
@@ -6022,6 +6026,13 @@ msgstr "温湖"
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
 msgstr "温湖德比"
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+msgid "Lure Glow Gel"
+msgstr "拟饵荧光凝胶"
+
+msgid "Lure glow gel on the lure."
+msgstr "拟饵上抹着荧光凝胶。"
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -8080,6 +8091,9 @@ msgstr "来回搓！"
 
 msgid "Rub its belly"
 msgstr "揉揉它的肚子"
+
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
+msgstr "抹在拟饵上：它像求偶的霍塔索尔一样发光。吃霍塔索尔的鱼在这趟出行结束前更常咬钩。"
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
@@ -11239,6 +11253,9 @@ msgstr "这是为无障碍准备的，不是让你钻游戏空子的！不然等
 
 msgid "Used by himself"
 msgstr "他自己会用"
+
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
+msgstr "出行时在黄昏或夜里由他自己用上：吃霍塔索尔的鱼在这趟出行结束前更常咬钩。"
 
 msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr "出行时一入夜他就自动使用：直到出行结束，夜里鱼咬钩会快一些。"

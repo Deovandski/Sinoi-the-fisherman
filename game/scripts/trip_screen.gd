@@ -682,7 +682,7 @@ func _next_fish() -> void:
 	_trip_music()   # back from a big fight's fast song, if it no longer fits
 	# What he carries goes to use by itself (issue #508): cut bait onto the
 	# hook, Rakuja gel onto the reel when it snows, the Night-Sight Gel once
-	# it's night (issue #755).
+	# it's night (issue #755), the Lure Glow Gel at dusk (issue #966).
 	var night := TimeKeeper.is_night(_save)
 	for item in Crafting.use_carried(_save, _bag, _weather(), night):
 		_store_bag()
@@ -694,6 +694,8 @@ func _next_fish() -> void:
 				_toast(Bait.tr_name(str(bait)), tr("On the hook: its fish bite more, and the next %d bites come sooner.") % Bait.bites())
 			"junk_night_sight_gel":
 				_toast(tr("Night-Sight Gel"), tr("A dab under his eyes: night bites come a little sooner this trip."))
+			"junk_lure_glow_gel":   # issue #966
+				_toast(tr("Lure Glow Gel"), tr("Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."))
 			"junk_hotasol_lantern":   # issue #750
 				_toast(tr("Hotasol Lantern"), tr("Lit for the night: night bites come a little sooner this trip."))
 			"junk_girdol_tea":   # issue #753
@@ -848,7 +850,8 @@ func _bite(hooked := false, quick := false) -> void:
 			allowed = Trip.net_can_haul
 		# The bait this cast went out with draws its fish (issue #938); a net isn't baited.
 		fish = Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
-			float(fx.rarity), allowed, str(_trip.get("water", "")), "" if _net_on else Crafting.cast_bait(_save))
+			float(fx.rarity), allowed, str(_trip.get("water", "")), "" if _net_on else Crafting.cast_bait(_save),
+			not _net_on and LureGlow.on(_save))   # the Lure Glow Gel (issue #966)
 		var landable_only := _snapped_last
 		_snapped_last = false
 		# Young, adult or a legend (issues #45, #269).

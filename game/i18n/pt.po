@@ -5174,6 +5174,10 @@ msgstr "Isca de Hotasol"
 msgid "Hotasol Glow"
 msgstr "Brilho de Hotasol"
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr "Brilho de Hotasol moído em gel nari por uma loja de Gel Nari. Esfregado numa isca, brilha como um Hotasol cortejando, e os peixes que comem Hotasol vão atrás."
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr "Brilho de Hotasol selado num frasco ou numa casca de Cocona. Pescando à noite, as mordidas vêm um pouco mais cedo pelo resto da viagem."
@@ -6070,6 +6074,13 @@ msgstr "Lago Morno"
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
 msgstr "Derby do Lago Morno"
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+msgid "Lure Glow Gel"
+msgstr "Gel de Brilho para Isca"
+
+msgid "Lure glow gel on the lure."
+msgstr "Gel de brilho na isca."
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -8133,6 +8144,9 @@ msgstr "Esfregue pra lá e pra cá!"
 
 msgid "Rub its belly"
 msgstr "Coçar a barriga dele"
+
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
+msgstr "Esfregado na isca: brilha como um Hotasol cortejando. Os peixes que comem Hotasol mordem mais até o fim da viagem."
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
@@ -11301,6 +11315,9 @@ msgstr "Use isso para acessibilidade, não para trapacear no jogo! Senão, a cul
 
 msgid "Used by himself"
 msgstr "Ele usa sozinho"
+
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
+msgstr "Usado por ele mesmo numa viagem ao anoitecer ou à noite: os peixes que comem Hotasol mordem mais até o fim da viagem."
 
 msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr "Usado por ele mesmo numa pescaria quando anoitece: à noite os peixes mordem um pouco antes até a pescaria acabar."

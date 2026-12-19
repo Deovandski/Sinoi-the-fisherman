@@ -5128,6 +5128,10 @@ msgstr "Mồi Hotasol"
 msgid "Hotasol Glow"
 msgstr "Ánh sáng Hotasol"
 
+#. data/junk.json: junk_lure_glow_gel.lore (a line about it)
+msgid "Hotasol glow ground into a nari gel by a Nari Gel shop. Rubbed on a lure, it glows like a courting Hotasol, and the fish that eat Hotasol follow it."
+msgstr "Ánh sáng Hotasol được tiệm Gel Nari nghiền thành gel nari. Xoa lên mồi giả, nó phát sáng như Hotasol đang tìm bạn tình, và những loài cá ăn Hotasol sẽ bám theo."
+
 #. data/crafting.json: hotasol_lantern.what (what it does)
 msgid "Hotasol glow sealed in a vial or a Cocona shell. Fishing at night, bites come a little sooner for the rest of the trip."
 msgstr "Ánh sáng Hotasol niêm trong lọ nhỏ hoặc vỏ Cocona. Câu đêm thì cá cắn sớm hơn một chút đến hết chuyến."
@@ -6022,6 +6026,13 @@ msgstr "Hồ Âm Ấm"
 #. data/competitions.json: lukewarm_lake_derby.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Lukewarm Lake Derby"
 msgstr "Derby Hồ Âm Ấm"
+
+#. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
+msgid "Lure Glow Gel"
+msgstr "Gel Mồi Phát Sáng"
+
+msgid "Lure glow gel on the lure."
+msgstr "Gel phát sáng trên mồi."
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -8080,6 +8091,9 @@ msgstr "Chà qua chà lại!"
 
 msgid "Rub its belly"
 msgstr "Gãi bụng nó"
+
+msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
+msgstr "Xoa lên mồi: nó phát sáng như Hotasol đang tìm bạn tình. Những loài cá ăn Hotasol cắn câu nhiều hơn cho đến hết chuyến."
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
@@ -11239,6 +11253,9 @@ msgstr "Dùng cái này cho trợ năng, đừng dùng để ăn gian trò chơi
 
 msgid "Used by himself"
 msgstr "Cậu tự dùng"
+
+msgid "Used by himself on a trip at dusk or at night: the fish that eat Hotasol bite more often until the trip ends."
+msgstr "Tự dùng trong chuyến đi lúc chạng vạng hoặc ban đêm: những loài cá ăn Hotasol cắn câu nhiều hơn cho đến hết chuyến."
 
 msgid "Used by himself on a trip once it's night: night bites come a little sooner until the trip ends."
 msgstr "Anh tự dùng trong chuyến câu khi trời tối: ban đêm cá cắn câu sớm hơn một chút cho đến hết chuyến."
