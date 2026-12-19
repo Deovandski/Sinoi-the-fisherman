@@ -230,6 +230,18 @@ msgstr "Un flotteur avec une fenêtre allumée qui luit la nuit."
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr "Une volée de Winga roses tourne au-dessus de lui. Elles sont magnifiques, et n'aiment pas les visiteurs."
 
+msgid "A Forway escort"
+msgstr "Une escorte de Forway"
+
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
+msgstr "Un garde de Forway t'accompagne pendant ce voyage, compris dans le prix. Les Blue Wozens, les bandits d'Aldemeri et les contrebandiers te laissent passer."
+
+msgid "A Forway guard goes with you on your next trip and waves off the bandits."
+msgstr "Un garde de Forway t'accompagne lors de ton prochain voyage et chasse les bandits."
+
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
+msgstr "Un garde de Forway t'accompagne lors de ton prochain voyage, où que tu ailles. Les Blue Wozens, les bandits d'Aldemeri et les contrebandiers voient l'insigne et te laissent passer."
+
 msgid "A Forway notice"
 msgstr "Un avis de Forway"
 
@@ -1602,6 +1614,12 @@ msgstr "Bonk !"
 msgid "Bony, used as a grater."
 msgstr "Osseuse, sert de râpe."
 
+msgid "Book an escort"
+msgstr "Réserver une escorte"
+
+msgid "Booked for your next trip."
+msgstr "Réservée pour ton prochain voyage."
+
 #, c-format
 msgid "Borrow %s"
 msgstr "Emprunter %s"
@@ -1830,6 +1848,9 @@ msgstr "Impossible d'y aller"
 
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Cancel the escort"
+msgstr "Annuler l'escorte"
 
 msgid "Cancelled!"
 msgstr "Annulés !"
@@ -3258,6 +3279,9 @@ msgstr "Énergie : %d%%"
 #, c-format
 msgid "Energy: %d%%."
 msgstr "Énergie : %d %%."
+
+msgid "Escort"
+msgstr "Escorte"
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -8150,8 +8174,16 @@ msgid "%s (%d)"
 msgstr "%s (%d)"
 
 #, c-format
+msgid "%s (escorted)"
+msgstr "%s (escorté)"
+
+#, c-format
 msgid "+%s (test)"
 msgstr "+%s (test)"
+
+#, c-format
+msgid "%s a circle, added to the fare when you leave."
+msgstr "%s par cercle, ajouté au prix du voyage au départ."
 
 #, c-format
 msgid "%s at %s"
@@ -10252,6 +10284,10 @@ msgstr "Le flotteur s'immobilise. L'eau s'assombrit sous la barque."
 msgid "The Floating Egua Hotel"
 msgstr "Hôtel de l'Egua Flottante"
 
+#, c-format
+msgid "The Forway escort waves off: %s."
+msgstr "L'escorte de Forway chasse : %s."
+
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
 msgstr "Le look en couleurs dans lequel la boîte a d'abord été peinte, avec les couleurs de chaque saison."
@@ -11921,6 +11957,9 @@ msgstr "Ton Emerenthy éclaire le chemin : les Wood People guident Sinoi."
 
 msgid "Your Emerenthy lit the way."
 msgstr "Ton Emerenthy a éclairé le chemin."
+
+msgid "Your escort is with you on this trip."
+msgstr "Ton escorte est avec toi pendant ce voyage."
 
 msgid "Your first fish!"
 msgstr "Ton premier poisson !"

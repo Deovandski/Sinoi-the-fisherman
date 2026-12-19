@@ -257,6 +257,23 @@ msgstr ""
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr ""
 
+#: scripts/embassy_screen.gd
+#: scripts/play_map.gd
+msgid "A Forway escort"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "A Forway guard goes with you on your next trip and waves off the bandits."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "A Forway notice"
 msgstr ""
@@ -1828,6 +1845,14 @@ msgid "Bony, used as a grater."
 msgstr ""
 
 #: scripts/embassy_screen.gd
+msgid "Book an escort"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Booked for your next trip."
+msgstr ""
+
+#: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Borrow %s"
@@ -2102,6 +2127,10 @@ msgstr ""
 #: scripts/ui/report_panel.gd
 #: scripts/ui/timing_test_panel.gd
 msgid "Cancel"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Cancel the escort"
 msgstr ""
 
 #: scripts/fight/modes/territory_snip.gd
@@ -3765,6 +3794,10 @@ msgstr ""
 #: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "Energy: %d%%."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Escort"
 msgstr ""
 
 #. data/achievements.json: eventful.name
@@ -9506,9 +9539,19 @@ msgstr ""
 msgid "%s (%d)"
 msgstr ""
 
+#: scripts/play_map.gd
+#, c-format
+msgid "%s (escorted)"
+msgstr ""
+
 #: scripts/world_map.gd
 #, c-format
 msgid "+%s (test)"
+msgstr ""
+
+#: scripts/embassy_screen.gd
+#, c-format
+msgid "%s a circle, added to the fare when you leave."
 msgstr ""
 
 #: scripts/ui/calendar_day_panel.gd
@@ -11971,6 +12014,11 @@ msgstr ""
 msgid "The Floating Egua Hotel"
 msgstr ""
 
+#: scripts/journey_screen.gd
+#, c-format
+msgid "The Forway escort waves off: %s."
+msgstr ""
+
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
 msgstr ""
@@ -13938,6 +13986,10 @@ msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "Your Emerenthy lit the way."
+msgstr ""
+
+#: scripts/embassy_screen.gd
+msgid "Your escort is with you on this trip."
 msgstr ""
 
 #: scripts/trip_screen.gd

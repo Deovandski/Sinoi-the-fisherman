@@ -1088,10 +1088,14 @@ func _build_road_row(trip: Dictionary) -> void:
 		if danger.names and not ahead.is_empty():
 			var names := []
 			for r in ahead:
-				names.append(tr(str(RoadEvents.event(str(r.id)).get("title", ""))))
+				var met := tr(str(RoadEvents.event(str(r.id)).get("title", "")))
+				# The ones a booked Forway escort waves off say so (issue #968).
+				names.append(tr("%s (escorted)") % met if ForwayEscort.booked(SaveManager.data) and ForwayEscort.skips(str(r.id)) else met)
 			line += " " + ", ".join(names) + "."
 		var look := {"mark": "check"} if ahead.is_empty() else {"text": str(ahead.size()), "tone": "red"}
 		row.chip(HudIcons.icon("danger"), look, {"title": tr("Danger sense"), "text": line})
+	if ForwayEscort.booked(SaveManager.data):   # issue #968
+		row.chip(HudIcons.icon("pennant"), {"mark": "check"}, {"title": tr("A Forway escort"), "text": tr("A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass.")})
 	row.custom_minimum_size.x = INNER_W
 	_road_box.add_child(row)
 

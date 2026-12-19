@@ -334,8 +334,11 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			# loan. The save comes back after.
 			if screen.has_method("_build"):
 				var keep: Dictionary = save.duplicate(true)
-				for kind in ["loan", "store", "bounties", "junk"]:
+				for kind in ["loan", "store", "bounties", "junk", "escort"]:
 					await _embassy_panel(code, screen, kind, "embassy › " + kind)
+				# A Forway escort booked (issue #968).
+				ForwayEscort.book(save, true)
+				await _embassy_panel(code, screen, "escort", "embassy › escort › booked")
 				Loans.loans(save).forway = {"owed": 480.0, "since_day": 1, "borrowed": 200.0, "last_paid": 1, "warned_day": 6}
 				screen.call("_build")
 				await _frames()
