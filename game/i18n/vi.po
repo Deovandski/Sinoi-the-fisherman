@@ -230,6 +230,18 @@ msgstr "Một chiếc phao có ô cửa sáng đèn, phát sáng vào ban đêm.
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr "Một đàn Winga hồng bay lượn trên đầu. Chúng rất đẹp, và không thích khách lạ."
 
+msgid "A Forway escort"
+msgstr "Hộ tống của Forway"
+
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
+msgstr "Một lính gác Forway đi cùng cậu chuyến này, đã tính trong giá. Blue Wozens, cướp Aldemeri và bọn buôn lậu để cậu đi qua."
+
+msgid "A Forway guard goes with you on your next trip and waves off the bandits."
+msgstr "Một lính gác Forway đi cùng cậu chuyến tới và đuổi bọn cướp."
+
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
+msgstr "Một lính gác Forway đi cùng cậu chuyến tới, đi đâu cũng được. Blue Wozens, cướp Aldemeri và bọn buôn lậu thấy huy hiệu thì để cậu đi qua."
+
 msgid "A Forway notice"
 msgstr "Thông báo của Forway"
 
@@ -1597,6 +1609,12 @@ msgstr "Cốp!"
 msgid "Bony, used as a grater."
 msgstr "Đầy xương, dùng làm bàn nạo."
 
+msgid "Book an escort"
+msgstr "Thuê hộ tống"
+
+msgid "Booked for your next trip."
+msgstr "Đã thuê cho chuyến tới."
+
 #, c-format
 msgid "Borrow %s"
 msgstr "Vay %s"
@@ -1825,6 +1843,9 @@ msgstr "Không đi được"
 
 msgid "Cancel"
 msgstr "Hủy"
+
+msgid "Cancel the escort"
+msgstr "Hủy hộ tống"
 
 msgid "Cancelled!"
 msgstr "Bị hủy!"
@@ -3220,6 +3241,9 @@ msgstr "Năng lượng: %d%%"
 #, c-format
 msgid "Energy: %d%%."
 msgstr "Năng lượng: %d%%."
+
+msgid "Escort"
+msgstr "Hộ tống"
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -8097,8 +8121,16 @@ msgid "%s (%d)"
 msgstr "%s (%d)"
 
 #, c-format
+msgid "%s (escorted)"
+msgstr "%s (có hộ tống)"
+
+#, c-format
 msgid "+%s (test)"
 msgstr "+%s (thử)"
+
+#, c-format
+msgid "%s a circle, added to the fare when you leave."
+msgstr "%s mỗi vòng, cộng vào tiền xe khi lên đường."
 
 #, c-format
 msgid "%s at %s"
@@ -10191,6 +10223,10 @@ msgstr "Phao đứng yên. Nước dưới thuyền tối sầm."
 msgid "The Floating Egua Hotel"
 msgstr "Khách sạn Egua Nổi"
 
+#, c-format
+msgid "The Forway escort waves off: %s."
+msgstr "Hộ tống của Forway đuổi đi: %s."
+
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
 msgstr "Diện mạo đủ màu mà chiếc hộp được tô lúc đầu, với màu của từng mùa."
@@ -11855,6 +11891,9 @@ msgstr "Emerenthy soi đường: Wood People dẫn Sinoi đi qua."
 
 msgid "Your Emerenthy lit the way."
 msgstr "Emerenthy đã soi đường."
+
+msgid "Your escort is with you on this trip."
+msgstr "Hộ tống đang đi cùng cậu chuyến này."
 
 msgid "Your first fish!"
 msgstr "Con cá đầu tiên của bạn!"

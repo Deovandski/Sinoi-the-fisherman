@@ -230,6 +230,18 @@ msgstr "明かりの灯った窓がある浮き。夜に光る。"
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr "ピンクのウィンガの群れが頭上を回っている。美しいが、よそ者は嫌いだ。"
 
+msgid "A Forway escort"
+msgstr "フォーウェイの護衛"
+
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
+msgstr "フォーウェイの衛兵がこの旅に同行する（料金込み）。ブルーウォゼンズ、アルデメリの山賊、密輸業者は通してくれる。"
+
+msgid "A Forway guard goes with you on your next trip and waves off the bandits."
+msgstr "フォーウェイの衛兵が次の旅に同行して、山賊を追い払う。"
+
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
+msgstr "フォーウェイの衛兵が次の旅に同行する。行き先はどこでもいい。ブルーウォゼンズ、アルデメリの山賊、密輸業者は記章を見て通してくれる。"
+
 msgid "A Forway notice"
 msgstr "フォーウェイからの通知"
 
@@ -1597,6 +1609,12 @@ msgstr "ゴツン！"
 msgid "Bony, used as a grater."
 msgstr "骨ばっていて、おろし金に使われる。"
 
+msgid "Book an escort"
+msgstr "護衛を頼む"
+
+msgid "Booked for your next trip."
+msgstr "次の旅の護衛を頼んだ。"
+
 #, c-format
 msgid "Borrow %s"
 msgstr "%s 借りる"
@@ -1825,6 +1843,9 @@ msgstr "行けない"
 
 msgid "Cancel"
 msgstr "キャンセル"
+
+msgid "Cancel the escort"
+msgstr "護衛を取り消す"
 
 msgid "Cancelled!"
 msgstr "相殺！"
@@ -3220,6 +3241,9 @@ msgstr "体力：%d%%"
 #, c-format
 msgid "Energy: %d%%."
 msgstr "体力：%d%%。"
+
+msgid "Escort"
+msgstr "護衛"
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -8097,8 +8121,16 @@ msgid "%s (%d)"
 msgstr "%s（%d）"
 
 #, c-format
+msgid "%s (escorted)"
+msgstr "%s（護衛つき）"
+
+#, c-format
 msgid "+%s (test)"
 msgstr "+%s（テスト）"
+
+#, c-format
+msgid "%s a circle, added to the fare when you leave."
+msgstr "1サークルごとに%s、出発時に運賃に加算。"
 
 #, c-format
 msgid "%s at %s"
@@ -10191,6 +10223,10 @@ msgstr "ウキが止まる。舟の下の水が暗くなる。"
 msgid "The Floating Egua Hotel"
 msgstr "浮かぶエグア・ホテル"
 
+#, c-format
+msgid "The Forway escort waves off: %s."
+msgstr "フォーウェイの護衛が追い払った：%s。"
+
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
 msgstr "箱が最初に塗られたフルカラーの見た目。季節ごとの色つき。"
@@ -11855,6 +11891,9 @@ msgstr "エメレンシーが道を照らす：ウッドピープルがシノイ
 
 msgid "Your Emerenthy lit the way."
 msgstr "エメレンシーが道を照らしてくれた。"
+
+msgid "Your escort is with you on this trip."
+msgstr "この旅には護衛がついている。"
 
 msgid "Your first fish!"
 msgstr "初めての魚！"

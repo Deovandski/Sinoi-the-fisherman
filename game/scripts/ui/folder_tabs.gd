@@ -31,11 +31,17 @@ var body := VBoxContainer.new()   # what the picked tab shows; the caller fills 
 var _row := HBoxContainer.new()
 var _panel := PanelContainer.new()
 var _buttons: Array[Button] = []
+## Too narrow for a tab's longest word even at size 6 (five tabs on a 180-wide
+## phone, a long language): only the picked tab is labelled, and it's twice
+## as wide (issue #968). The panel's title names it anyway.
+var _compact := false
+var _font_size := FONT
 
 
 func _init() -> void:
 	add_theme_constant_override("separation", 0)
 	_row.add_theme_constant_override("separation", 0)
+	_row.resized.connect(_fit)
 	add_child(_row)
 	add_child(_panel)
 	body.add_theme_constant_override("separation", 3)
@@ -66,7 +72,42 @@ func set_tabs(list: Array, start := 0) -> void:
 		_row.add_child(b)
 		_buttons.append(b)
 	selected = clampi(start, 0, maxi(tabs.size() - 1, 0))
+	_compact = false
+	_font_size = FONT
+	_fit()
 	_style()
+
+
+## A word never breaks in the middle: a size smaller first (never below 6),
+## then labels on the picked tab only. Measured on the row's width. It only
+## ever steps that way until the tabs are set again: going back would widen
+## the row, which could step it again, round and round (it once filled
+## Godot's message queue).
+func _fit() -> void:
+	if _buttons.is_empty() or _row.size.x <= 0.0:
+		return
+	var font: Font = _buttons[0].get_theme_font("font")
+	var each := _row.size.x / _buttons.size() - 6.0   # its frame and margins
+	var size := _font_size
+	if _widest(font, size) > each:
+		size = FONT - 1
+	var compact := _compact or _widest(font, size) > each
+	if compact == _compact and size == _font_size:
+		return
+	_compact = compact
+	_font_size = size
+	for b in _buttons:
+		b.add_theme_font_size_override("font_size", size)
+	_style()
+
+
+## The widest single word of any tab's label at `size`.
+func _widest(font: Font, size: int) -> float:
+	var widest := 0.0
+	for t in tabs:
+		for word in str(t.get("text", "")).split(" ", false):
+			widest = maxf(widest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x)
+	return widest
 
 
 ## The button of tab `i` (for a badge or an Explain).
@@ -114,6 +155,8 @@ func _style() -> void:
 	for i in _buttons.size():
 		var b := _buttons[i]
 		var picked := i == selected
+		b.text = str(tabs[i].get("text", "")) if picked or not _compact else ""
+		b.size_flags_stretch_ratio = 2.0 if picked and _compact else 1.0
 		var box := StyleBoxFlat.new()
 		box.bg_color = BG if picked else BEHIND
 		box.border_color = line if picked else DIM

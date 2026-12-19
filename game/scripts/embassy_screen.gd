@@ -17,6 +17,7 @@ const LOAN := "loan"
 const STORE := "store"
 const BOUNTIES := "bounties"
 const JUNK := "junk"
+const ESCORT := "escort"   # a Forway escort for the road (issue #968)
 
 var _save: Dictionary
 var _place := ""
@@ -114,14 +115,14 @@ func _build() -> void:
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_home.add_child(line)
 	# Forway called the debt in (issue #327): this window only takes payments.
-	var kinds := [LOAN] if flagged else [LOAN, STORE, BOUNTIES, JUNK]
+	var kinds := [LOAN] if flagged else [LOAN, STORE, BOUNTIES, JUNK, ESCORT]
 	_kinds = kinds
 	if not kinds.has(_tab):
 		_tab = LOAN
-	var words := {LOAN: tr("Loan"), STORE: tr("Store"), BOUNTIES: tr("Bounties"), JUNK: tr("Junk")}
+	var words := {LOAN: tr("Loan"), STORE: tr("Store"), BOUNTIES: tr("Bounties"), JUNK: tr("Junk"), ESCORT: tr("Escort")}
 	var list := []
 	for kind in kinds:
-		list.append({"icon": HudIcons.icon("embassy_" + kind), "text": str(words[kind]), "color": colour(kind)})
+		list.append({"icon": HudIcons.icon("pennant" if kind == ESCORT else "embassy_" + kind), "text": str(words[kind]), "color": colour(kind)})
 	_tabs = FolderTabs.new()
 	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tabs.set_tabs(list, kinds.find(_tab))
@@ -217,6 +218,8 @@ static func title(kind: String) -> String:
 			return TranslationServer.translate("Store balls with Forway")
 		BOUNTIES:
 			return TranslationServer.translate("Today's Hash bounties")
+		ESCORT:
+			return TranslationServer.translate("A Forway escort")
 	return TranslationServer.translate("Clean up the waters")
 
 
@@ -229,6 +232,8 @@ static func about(kind: String) -> String:
 			return TranslationServer.translate("Keep balls safe with Forway, where bandits can't take them.")
 		BOUNTIES:
 			return TranslationServer.translate("Forway pays for the Hash fish on today's list.")
+		ESCORT:
+			return TranslationServer.translate("A Forway guard goes with you on your next trip and waves off the bandits.")
 	return TranslationServer.translate("Forway pays for junk you bring in from the water.")
 
 
@@ -263,6 +268,31 @@ func fill(kind: String, into: VBoxContainer) -> void:
 			_bounties()
 		JUNK:
 			_junk()
+		ESCORT:
+			_escort()
+
+
+## A Forway escort for the next trip (issue #968): booked here, paid with
+## the fare when he leaves.
+func _escort() -> void:
+	_box.add_child(_label(tr("A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."), 7, Color("c0cbdc")))
+	var cost := Money.text(tr("%s a circle, added to the fare when you leave."), [ForwayEscort.per_circle()], 7, Color("ffd166"), false)
+	cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_box.add_child(cost)
+	if ForwayEscort.with_him(_save):
+		_box.add_child(_label(tr("Your escort is with you on this trip."), 8, Color("8fd3ff")))
+	elif ForwayEscort.booked(_save):
+		_box.add_child(_label(tr("Booked for your next trip."), 8, Color("63c74d")))
+		_box.add_child(UiParts.button(tr("Cancel the escort"), func():
+			ForwayEscort.book(_save, false)
+			get_node("/root/SaveManager").save_local()
+			_refresh()))
+	else:
+		_box.add_child(UiParts.button(tr("Book an escort"), func():
+			ForwayEscort.book(_save, true)
+			get_node("/root/SaveManager").save_local()
+			Sound.play("ui_tap")
+			_refresh()))
 
 
 func _loan() -> void:

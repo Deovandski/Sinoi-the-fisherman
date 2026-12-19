@@ -230,6 +230,18 @@ msgstr "एक तैरनी जिसकी जलती खिड़की �
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr "गुलाबी विंगा का एक झुंड ऊपर चक्कर लगा रहा है। वे सुंदर हैं, और उन्हें मेहमान पसंद नहीं।"
 
+msgid "A Forway escort"
+msgstr "फ़ॉरवे का अनुरक्षक"
+
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
+msgstr "फ़ॉरवे का एक पहरेदार इस यात्रा में आपके साथ है, दाम में शामिल। ब्लू वोज़ेन्स, अल्डेमेरी के डाकू और तस्कर आपको जाने देते हैं।"
+
+msgid "A Forway guard goes with you on your next trip and waves off the bandits."
+msgstr "फ़ॉरवे का एक पहरेदार अगली यात्रा में आपके साथ चलता है और डाकुओं को भगा देता है।"
+
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
+msgstr "फ़ॉरवे का एक पहरेदार अगली यात्रा में आपके साथ चलता है, आप जहाँ भी जाएँ। ब्लू वोज़ेन्स, अल्डेमेरी के डाकू और तस्कर बिल्ला देखकर आपको जाने देते हैं।"
+
 msgid "A Forway notice"
 msgstr "फ़ॉरवे का नोटिस"
 
@@ -1602,6 +1614,12 @@ msgstr "धप!"
 msgid "Bony, used as a grater."
 msgstr "हड्डीदार, कद्दूकस की तरह इस्तेमाल होती है।"
 
+msgid "Book an escort"
+msgstr "अनुरक्षक बुक करें"
+
+msgid "Booked for your next trip."
+msgstr "अगली यात्रा के लिए बुक है।"
+
 #, c-format
 msgid "Borrow %s"
 msgstr "%s उधार लें"
@@ -1830,6 +1848,9 @@ msgstr "वहाँ नहीं जा सकते"
 
 msgid "Cancel"
 msgstr "रद्द करें"
+
+msgid "Cancel the escort"
+msgstr "अनुरक्षक रद्द करें"
 
 msgid "Cancelled!"
 msgstr "रद्द!"
@@ -3258,6 +3279,9 @@ msgstr "ऊर्जा: %d%%"
 #, c-format
 msgid "Energy: %d%%."
 msgstr "ऊर्जा: %d%%।"
+
+msgid "Escort"
+msgstr "अनुरक्षक"
 
 #. data/achievements.json: eventful.name
 msgid "Eventful"
@@ -8150,8 +8174,16 @@ msgid "%s (%d)"
 msgstr "%s (%d)"
 
 #, c-format
+msgid "%s (escorted)"
+msgstr "%s (अनुरक्षक के साथ)"
+
+#, c-format
 msgid "+%s (test)"
 msgstr "+%s (टेस्ट)"
+
+#, c-format
+msgid "%s a circle, added to the fare when you leave."
+msgstr "हर घेरे के %s, निकलते समय किराए में जुड़ते हैं।"
 
 #, c-format
 msgid "%s at %s"
@@ -10252,6 +10284,10 @@ msgstr "तैरता काँटा थम जाता है। नाव 
 msgid "The Floating Egua Hotel"
 msgstr "तैरता एगुआ होटल"
 
+#, c-format
+msgid "The Forway escort waves off: %s."
+msgstr "फ़ॉरवे के अनुरक्षक ने भगा दिया: %s।"
+
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
 msgstr "वह पूरे रंगों वाला रूप जिसमें डिब्बा पहली बार रंगा गया था, हर मौसम के रंगों के साथ।"
@@ -11921,6 +11957,9 @@ msgstr "आपका एमेरेंथी रास्ता रोशन �
 
 msgid "Your Emerenthy lit the way."
 msgstr "आपके एमेरेंथी ने रास्ता रोशन किया।"
+
+msgid "Your escort is with you on this trip."
+msgstr "आपका अनुरक्षक इस यात्रा में आपके साथ है।"
 
 msgid "Your first fish!"
 msgstr "तुम्हारी पहली मछली!"

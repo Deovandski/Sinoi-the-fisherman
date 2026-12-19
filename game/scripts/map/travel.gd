@@ -356,7 +356,8 @@ static func price_for(save: Dictionary, trip: Dictionary, way_id := DEFAULT_WAY)
 	var fare := price(trip) * float(w.get("fare", 1.0))
 	if bool(w.get("egua", false)):
 		fare *= Egua.fare_factor(save)
-	return roundi(fare) + int(w.get("per_circle", 0)) * int(trip.get("circles", 0))
+	var escort := ForwayEscort.price(trip) if ForwayEscort.booked(save) else 0   # issue #968
+	return roundi(fare) + int(w.get("per_circle", 0)) * int(trip.get("circles", 0)) + escort
 
 
 ## The chance of an encounter is cut by this much on this way (the guards;
@@ -404,6 +405,7 @@ static func go(save: Dictionary, to: String, way_id := DEFAULT_WAY) -> Dictionar
 	if int(save.get("pearls", 0)) < cost:
 		return {"ok": false, "reason": "pearls", "trip": trip}
 	save["pearls"] = int(save.get("pearls", 0)) - cost
+	ForwayEscort.set_off(save)   # a booked Forway escort goes with him (issue #968)
 	if way_id == "merchant":
 		Merchants.use_offer(save)
 	save["location"] = to

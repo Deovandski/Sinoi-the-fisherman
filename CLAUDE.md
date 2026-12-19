@@ -248,6 +248,7 @@ godot --headless --path game -s res://tests/test_gear.gd
 godot --headless --path game -s res://tests/test_gear_wear.gd               # gear wear: fights wear the rod and reel, worn makes fights harder, at 0 it breaks, the starter never wears, a market repairs (issue #950)
 godot --headless --path game -s res://tests/test_road_events.gd
 godot --headless --path game -s res://tests/test_emerenthy.gd               # Emerenthy as a torch on the road: a Pocket item, one an event, night Wozens, a Wozen pack and sea fog easier, the Wood People guide him past (issue #967)
+godot --headless --path game -s res://tests/test_forway_escort.gd           # a Forway escort: booked at an embassy, paid with the fare by the circles, waves off the bandits on the same rolls, gone on arrival (issue #968)
 godot --headless --path game -s res://tests/test_land_games.gd
 godot --headless --path game -s res://tests/test_camps_eguas.gd
 godot --headless --path game -s res://tests/test_ways.gd

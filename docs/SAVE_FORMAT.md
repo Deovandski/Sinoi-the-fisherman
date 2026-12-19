@@ -145,6 +145,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `styles` | object | Looks bought with balls at a style shop (issue #581, `data/styles.json`; since version 54): `owned` (the ids bought; a default style, Driftwood, is owned without being listed) and one key per kind of look with the id in use (`buttons`: every screen's buttons; `minigames`: the fight box's look, issue #576, `lcd` by default). A style he doesn't own, or one no longer in the data, falls back to the default. A game over keeps it. The same record is also kept on the device, apart from the save, in `user://styles.json` (Deovandski: "do both. Both save and device."): anything it owns is owned in every save, and a save with no `styles` uses its picks, so a new game or a reset (#514) keeps what was bought. Missing means nothing bought and the defaults in use. |
 | `true_king` | object | The True Sanbi King's encounter (issue #690; since version 60): `met_day` (the game day Sinoi met him) and `met_at` (the time, UTC). Empty until then. Once he's met, every Sanbi (and Hash Sanbi, never Dock Sanbi) lands a quality better, and the Journal shows the King as Met. A game over keeps it. |
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
+| `play.forway_escort` | string | A Forway escort for the road (issue #968, `ForwayEscort`, `road_events.json` › `forway_escort`; since version 95): `"booked"` at an embassy for the next trip (its price is added to the fare), `"on"` while it travels with him (bandits who stop travellers are waved off), `""` or missing for none. |
 | `play.game_over` | bool | The loan sharks came, or his soul left when he collapsed: Play shows the game over screen until the player starts again from zero. |
 | `play.game_over_why` | string | Why the game is over: `"soul"` when his soul left as he collapsed (issue #814, since version 63); missing or `""` for the loan sharks. |
 | `play.gear_wear` | object | Gear wear (issue #950, `Wear`, `gear.json` › `wear`; since version 93): each carried rod's and reel's condition by gear id, 0 to 100. Missing means new. Below 25 it's worn (fights are harder); at 0 it breaks and is taken out of the backpack. A repair or a new one takes it off the list. The starter rod never wears. |
@@ -295,6 +296,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 92 | `journal.<id>.places`: each fish's records at each place (issue #954). |
 | 93 | `play.gear_wear`: each rod's and reel's condition (issue #950). |
 | 94 | `play.cruro_hearts`: hearts with each Cruro (issue #959); a Cruro's offer may want junk or give gear (issue #958). |
+| 95 | `play.forway_escort`: a Forway escort booked for the next trip, or with him (issue #968). |
 
 ## Import rules
 

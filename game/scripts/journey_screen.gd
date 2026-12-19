@@ -323,6 +323,11 @@ func _reach_stop() -> void:
 	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()), Crafting.has_lamp(_save))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
+		# A Forway escort (issue #968): the bandits still come, and it waves them off.
+		if ForwayEscort.with_him(_save) and ForwayEscort.skips(str(roll.id)):
+			_say(tr("The Forway escort waves off: %s.") % tr(str(RoadEvents.event(str(roll.id)).get("title", ""))), Color("8fd3ff"))
+			_after_circle(i)
+			return
 		_busy = true
 		_show_event(RoadEvents.event(str(roll.id)), i)
 		return
@@ -755,6 +760,7 @@ func _arrive() -> void:
 	var goal := _goal()
 	_save.location = goal
 	_save.play.journey = {}
+	ForwayEscort.done(_save)   # issue #968
 	SaveManager.save_local()
 	_t = 0.0
 	_at = 0 if goal == str(_trip.from) else int(_trip.circles) + 1
