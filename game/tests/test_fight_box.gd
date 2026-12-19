@@ -18,6 +18,7 @@ func _initialize() -> void:
 	_test_intro()
 	_test_seasons()
 	_test_looks()
+	_test_baked_look()
 	_test_finger_colours()
 	_test_guides_off()
 	_test_header_686()
@@ -185,11 +186,11 @@ func _test_intro() -> void:
 func _test_looks() -> void:
 	var stage := _stage()
 	stage.look = Styles.LCD
-	var m := stage._view.material as ShaderMaterial
+	var m := stage._look_material as ShaderMaterial
 	_check(m != null and m.shader.resource_path == FightStage.STYLE_SHADER, "looks: the LCD look puts the style shader on the box")
 	for s in Styles.of_kind(Styles.MINIGAMES):
 		stage.look = str(s.id)
-		var mat := stage._view.material as ShaderMaterial
+		var mat := stage._look_material as ShaderMaterial
 		if Styles.look_settings(str(s.id)).is_empty():
 			_check(mat == null or mat.shader.resource_path == FightStage.SEASON_SHADER, "looks: %s is the full-colour look" % s.id)
 		else:
@@ -198,19 +199,19 @@ func _test_looks() -> void:
 	# The LCD leans to the season (Deovandski, #576: "yes").
 	stage.look = Styles.LCD
 	stage.season = ""
-	var plain := Color((stage._view.material as ShaderMaterial).get_shader_parameter("backdrop"))
+	var plain := Color((stage._look_material as ShaderMaterial).get_shader_parameter("backdrop"))
 	stage.season = "fall"
-	var fall := Color((stage._view.material as ShaderMaterial).get_shader_parameter("backdrop"))
+	var fall := Color((stage._look_material as ShaderMaterial).get_shader_parameter("backdrop"))
 	_check(not plain.is_equal_approx(fall), "looks: the LCD screen leans to the season's tint")
 	stage.look = "red"
-	var red_fall := Color((stage._view.material as ShaderMaterial).get_shader_parameter("backdrop"))
+	var red_fall := Color((stage._look_material as ShaderMaterial).get_shader_parameter("backdrop"))
 	_check(red_fall.is_equal_approx(Color(str(Styles.look_settings("red").backdrop))), "looks: the other looks keep their own screen")
 	stage.season = ""
 	stage.look = Styles.LCD
 	stage.play(FightCatalog.create("river_run", stage.pad_side()))
-	_check(stage._view.material == null and stage.mode.look == Styles.LCD, "looks: River Run draws its LCD itself")
+	_check(stage._look_material == null and stage.mode.look == Styles.LCD, "looks: River Run draws its LCD itself")
 	stage.look = "greenish"
-	_check(stage._view.material != null, "looks: River Run takes the shader for the other looks")
+	_check(stage._look_material != null, "looks: River Run takes the shader for the other looks")
 	stage.look = Styles.LCD
 	stage.season = "winter"
 	_check(stage.mode.screen_tint.a > 0.0, "looks: River Run's own LCD leans to the season too")
@@ -218,23 +219,45 @@ func _test_looks() -> void:
 
 
 ## The box takes the season's colours (issue #173), summer included.
+# The look colours the finished box once (issue #965): the box is drawn
+# plainly into a CanvasGroup, whose material is the look's baked twin, with
+# the same settings; nothing drawn in the box carries a shader of its own.
+func _test_baked_look() -> void:
+	var stage := _stage()
+	stage.look = Styles.LCD
+	var look := stage._look_material as ShaderMaterial
+	var baked := stage._group.material as ShaderMaterial
+	_check(stage._view.material == null and stage._view.get_parent() == stage._group, "baked: the box draws plainly inside the group")
+	_check(baked != null and baked.shader.resource_path.ends_with("box_style_baked.gdshader"), "baked: the group has the look's baked shader")
+	if baked != null and look != null:
+		_check(Color(baked.get_shader_parameter("backdrop")).is_equal_approx(Color(look.get_shader_parameter("backdrop"))), "baked: the same backdrop as the look")
+	stage.look = Styles.FULL_COLOUR
+	stage.season = "winter"
+	baked = stage._group.material as ShaderMaterial
+	_check(baked != null and baked.shader.resource_path.ends_with("season_box_baked.gdshader"), "baked: the season's colours are baked too")
+	AccessSettings.high_contrast = true
+	stage.look = Styles.LCD
+	_check(stage._group.material is ShaderMaterial and (stage._group.material as ShaderMaterial).shader.resource_path.ends_with("box_style_baked.gdshader"), "baked: high contrast too")
+	AccessSettings.high_contrast = false
+
+
 func _test_seasons() -> void:
 	for season in Seasons.ALL:
 		_check(not FightCatalog.season_look(season).is_empty(), "seasons: %s has a look in fight_modes.json" % season)
 	var stage := _stage()
 	stage.look = Styles.FULL_COLOUR   # the seasons show in the full-colour look (#576)
-	_check(stage._view.material == null, "seasons: no season, no recolouring")
+	_check(stage._look_material == null, "seasons: no season, no recolouring")
 	stage.season = "winter"
-	var m := stage._view.material as ShaderMaterial
+	var m := stage._look_material as ShaderMaterial
 	_check(m != null and m.shader != null, "seasons: winter puts the season shader on the box")
 	if m != null:
 		var look := FightCatalog.season_look("winter")
 		_check(Color(m.get_shader_parameter("water_to")).is_equal_approx(Color(str(look.water))), "seasons: the box's water takes winter's colour")
 		_check(int(m.get_shader_parameter("keep_count")) == 5, "seasons: the signal colours are kept as they are")
 	stage.season = ""
-	_check(stage._view.material == null, "seasons: no season is the plain look again")
+	_check(stage._look_material == null, "seasons: no season is the plain look again")
 	stage.season = "summer"
-	_check(stage._view.material != null, "seasons: summer has its own look (dark and sunny)")
+	_check(stage._look_material != null, "seasons: summer has its own look (dark and sunny)")
 	stage.queue_free()
 
 

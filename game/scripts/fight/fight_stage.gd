@@ -120,6 +120,12 @@ var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
 var _side := 120.0
 var _view: Control
+## The box is drawn into this group, and the look colours the picture it
+## makes, once (issue #965): every pixel coloured once instead of every thing
+## drawn over it. Its material is the look's baked shader (`_baked()`); the
+## intro card's preview keeps the drawn-on one.
+var _group: CanvasGroup
+var _look_material: Material   # the look as drawn on each thing (the preview's)
 ## The season the box is coloured for (issue #173): "spring", "summer",
 ## "fall" or "winter" (Seasons.now(save)); "" is the plain look.
 var season := "":
@@ -184,7 +190,11 @@ func _ready() -> void:
 	_view.clip_contents = true
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_view.draw.connect(_draw_box)
-	add_child(_view)
+	_group = CanvasGroup.new()
+	_group.fit_margin = 0.0
+	_group.clear_margin = 2.0
+	add_child(_group)
+	_group.add_child(_view)
 	_apply_look()
 	_overlay = Control.new()
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -381,15 +391,12 @@ func line_target() -> Vector2:
 
 const SEASON_SHADER := "res://shaders/season_box.gdshader"
 const STYLE_SHADER := "res://shaders/box_style.gdshader"
-## The season shader (and since #576 the look's) are the game's only custom shaders. Under one, each kind of
-## drawing (rectangles, lines, circles, polygons, text, pictures) is compiled
-## the first time it's used, and mid-fight that froze a frame and the notes
-## jumped (issue #447). So the first time a mini-game shows in a session, one
-## of each kind is drawn outside the box (its clipping hides them) for
-## WARM_UP_MS, while the card is up: long enough for the compiled versions to
-## take over before play.
-const WARM_UP_MS := 1500
-static var _warm_since := -1   # when the warm-up started (msec), -1 not yet
+## The season shader (and since #576 the look's) are the game's only custom
+## shaders. Drawn on each thing, every kind of drawing compiled a version of
+## it the first time, and mid-fight that froze a frame (issue #447), so the
+## stage drew one of each kind outside the box while the card was up. Since
+## #965 the box is drawn plainly into a CanvasGroup and the look colours the
+## finished picture (the baked shaders), one compile, while the card is up.
 ## The box's water (behind every mode); the season shader recolours it.
 const BOX_WATER := Color("16324a")
 
@@ -444,9 +451,9 @@ func _apply_look() -> void:
 		if mode != null:
 			mode.look = ""
 			mode.screen_tint = Color(0, 0, 0, 0)
-		_view.material = _contrast_material()
+		_set_look_material(_contrast_material())
 		if _preview != null:
-			_preview.set_look(_view.material, "")
+			_preview.set_look(_look_material, "")
 		return
 	if mode != null:
 		mode.look = id
@@ -458,9 +465,49 @@ func _apply_look() -> void:
 		m = _season_material()
 	else:
 		m = _style_material(Styles.look_settings(id))
-	_view.material = m
+	_set_look_material(m)
 	if _preview != null:
 		_preview.set_look(m, id)
+
+
+const BAKED := {
+	"res://shaders/box_style.gdshader": "res://shaders/box_style_baked.gdshader",
+	"res://shaders/season_box.gdshader": "res://shaders/season_box_baked.gdshader",
+}
+
+
+## The look `m` (or none) on the box: its baked twin on the group, which
+## colours the finished picture once (issue #965); `m` itself is kept for the
+## preview and for the uniforms that change later.
+func _set_look_material(m: Material) -> void:
+	_look_material = m
+	_view.material = null
+	_group.material = _baked(m)
+
+
+func _baked(m: Material) -> Material:
+	if not (m is ShaderMaterial) or (m as ShaderMaterial).shader == null:
+		return m
+	var path := (m as ShaderMaterial).shader.resource_path
+	if not BAKED.has(path):
+		return m
+	# A fresh material with every uniform copied (swapping a duplicate's shader
+	# drops its arrays: the kept signal colours).
+	var src := m as ShaderMaterial
+	var b := ShaderMaterial.new()
+	b.shader = load(str(BAKED[path]))
+	for u in src.shader.get_shader_uniform_list():
+		var v: Variant = src.get_shader_parameter(str(u.name))
+		if v != null:
+			b.set_shader_parameter(str(u.name), v)
+	return b
+
+
+## Sets a uniform on the look, drawn-on and baked alike.
+func _look_param(name: String, value: Variant) -> void:
+	for m in [_look_material, _group.material if _group != null else null]:
+		if m is ShaderMaterial:
+			(m as ShaderMaterial).set_shader_parameter(name, value)
 
 
 ## High contrast (#610): a glowing screen in greys, dark behind; the colour
@@ -490,6 +537,8 @@ func _update_contrast(m: ShaderMaterial) -> void:
 		else:
 			inks.append(Color("5c5c5c"))
 	m.set_shader_parameter("keep_to", PackedColorArray(inks))
+	if m == _look_material:
+		_look_param("keep_to", PackedColorArray(inks))
 
 
 ## The signal colours, in the order a look's "signals" lists their inks.
@@ -673,8 +722,8 @@ func _layout() -> void:
 		mode.side = _side
 	_view.position = box_rect().position + _shown_shake
 	_view.size = box_rect().size
-	if _view.material is ShaderMaterial and (_view.material as ShaderMaterial).shader != null and (_view.material as ShaderMaterial).shader.resource_path == STYLE_SHADER:
-		(_view.material as ShaderMaterial).set_shader_parameter("px", _screen_scale())   # the look's dot matrix (#576)
+	if _look_material is ShaderMaterial and (_look_material as ShaderMaterial).shader != null and (_look_material as ShaderMaterial).shader.resource_path == STYLE_SHADER:
+		_look_param("px", _screen_scale())   # the look's dot matrix (#576)
 	if _preview != null:
 		var spot: Rect2 = _card_layout().preview
 		_preview.position = spot.position
@@ -709,8 +758,8 @@ func _process(delta: float) -> void:
 		return
 	_refresh_gap()
 	_tremor(delta)
-	if AccessSettings.high_contrast and _view.material is ShaderMaterial:
-		_update_contrast(_view.material)   # the colour that counts can change (#610)
+	if AccessSettings.high_contrast and _look_material is ShaderMaterial:
+		_update_contrast(_look_material)   # the colour that counts can change (#610)
 	# Every frame, so the clock keeps learning the phone's normal frame.
 	var game_delta := _clock.step(delta) * speed()
 	_preview.visible = _intro_left > 0.0
@@ -1373,35 +1422,6 @@ func _draw_box() -> void:
 		border = Color("ffd166")
 		_view.draw_rect(rect, Color(1, 0.82, 0.4, 0.15 if calm else (0.3 if blink else 0.1)))
 	_view.draw_rect(rect.grow(-(line - 1.0) / 2.0), border, false, line)
-	if mode != null and _view.material != null:
-		_warm_up()
-
-
-## One of each kind of drawing the modes use, fully opaque and half see-through
-## (sharp subpixel text needs full alpha, so the two are drawn differently),
-## outside the box where it's never seen, for the session's first WARM_UP_MS
-## with a mini-game on (issue #447).
-func _warm_up() -> void:
-	var now := Time.get_ticks_msec()
-	if _warm_since < 0:
-		_warm_since = now
-	if now - _warm_since > WARM_UP_MS:
-		return
-	var at := Vector2(-200, -200)
-	for ink: Color in [FightMode.GREEN, Color(FightMode.GOLD, 0.5)]:
-		_view.draw_rect(Rect2(at, Vector2(4, 4)), ink)
-		_view.draw_rect(Rect2(at, Vector2(6, 6)), ink, false, 1.0)
-		_view.draw_line(at, at + Vector2(6, 0), ink, 1.0)
-		_view.draw_line(at, at + Vector2(6, 4), ink, 3.0)
-		_view.draw_polyline(PackedVector2Array([at, at + Vector2(4, 2), at + Vector2(6, 6)]), ink, 1.0)
-		_view.draw_polyline(PackedVector2Array([at, at + Vector2(4, 2), at + Vector2(6, 6)]), ink, 3.0)
-		_view.draw_circle(at, 4.0, ink)
-		FightMode.ring(_view, at, 6.0, ink, 1.0)
-		FightMode.ring(_view, at, 6.0, ink, 2.0)
-		_view.draw_colored_polygon(PackedVector2Array([at, at + Vector2(6, 0), at + Vector2(2, 6)]), ink)
-		_view.draw_texture(HudIcons.icon("hook"), at, ink)
-		_view.draw_texture_rect(HudIcons.icon("hook"), Rect2(at, Vector2(18, 18)), false, ink)
-		FightMode.text(_view, at, tr("Perfect"), ink)
 
 
 ## The fingers on the pad, left to right, whichever touched first (issue
