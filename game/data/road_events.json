@@ -28,8 +28,14 @@
 		"'steen' (issue #760), an effect: that many Steen bundles for his habit (he chews one at once if he was going without). Won Forage the Wilds by the road (wild_steen) gives them: Steen grows only in the wild, below about a kilometre up (Flora.md). Steen is never sold: not a thing Sinoi would ever do (Deovandski, issue #901).",
 		"'legend' (issue #828, the road half of #728): word on the road that a legendary fish was seen at a fishing place near the road. It pops up and becomes a quest; for 'legend_rumour.days' days that fish's legends bite 'boost' times as often there.",
 		"The town half of #728: a night at a town's inn, or a meal at its restaurant, brings word of a legend 'legend_rumour.town' of the time, about a fishing place in that town or one road away (RoadEvents.town_word, a seeded roll of the day and the town, #636).",
-		"Deovandski, 2026-12-18: the boost is 5 times, and about 1 road event, inn night or meal in 4 brings a rumour: 'legend' is 0.06 of the circles, about a quarter of the road's events (encounter 0.10 + omen 0.07 + legend 0.06)."
+		"Deovandski, 2026-12-18: the boost is 5 times, and about 1 road event, inn night or meal in 4 brings a rumour: 'legend' is 0.06 of the circles, about a quarter of the road's events (encounter 0.10 + omen 0.07 + legend 0.06).",
+		"'emerenthy' (issue #967; Deovandski, 2026-12-18, picked 'night events + Wood People'; Flora › Emerenthy: 'you can also rip them off the ground and shake them as an emergency torch, but they don't last that long', and 'if Trunk people like you, they will get the methyl to guide you'): with an Emerenthy in the backpack, one is used by itself (a Pocket item) on the events in 'easier', whose game then plays 'steps' easier (a step is 0.1 of the difficulty), and on those in 'pass', where the Wood People guide him past. One a event. Which events, and two steps, are Claude's first guess."
 	],
+	"emerenthy": {
+		"steps": 2,
+		"easier": ["blue_wozens_night", "sea_fog", "wozen_pack"],
+		"pass": ["wood_people"]
+	},
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
 	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.06, "forage": 0.06},
 	"forage": [

@@ -13150,6 +13150,10 @@ msgstr ""
 msgid "Used by himself on a trip, whenever no bait is on the hook: the next 3 bites come sooner."
 msgstr ""
 
+#: scripts/backpack/pocket.gd
+msgid "Used by himself on the road, shaken as a torch: the Blue Wozens at night, a Wozen pack and sea fog are easier, and the Wood People guide him past."
+msgstr ""
+
 #. data/itanema.json: moods.very_sad
 msgid "Very sad"
 msgstr ""
@@ -13926,6 +13930,14 @@ msgstr ""
 #: scripts/embassy_screen.gd
 #: scripts/ui/forway_card.gd
 msgid "Your badge is flagged."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Your Emerenthy lights the way: the Wood People guide Sinoi past."
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "Your Emerenthy lit the way."
 msgstr ""
 
 #: scripts/trip_screen.gd

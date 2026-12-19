@@ -211,6 +211,34 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false) 
 	return {}
 
 
+## What an Emerenthy does on encounter `id` (issue #967): "easier" (its
+## game plays two steps easier), "pass" (the Wood People guide him past) or
+## "" (nothing).
+static func torch_for(id: String) -> String:
+	var em: Dictionary = config().get("emerenthy", {})
+	if (em.get("pass", []) as Array).has(id):
+		return "pass"
+	if (em.get("easier", []) as Array).has(id):
+		return "easier"
+	return ""
+
+
+## How much easier an Emerenthy makes the game (a share of the difficulty).
+static func torch_ease() -> float:
+	return float(config().get("emerenthy", {}).get("steps", 2)) * 0.1
+
+
+## Uses one Emerenthy from the backpack, if he has one (issue #967).
+static func use_torch(save: Dictionary) -> bool:
+	var bag := Bags.backpack(save.play)
+	for p in bag.pieces:
+		if str(p.item) == "junk_emerenthy":
+			bag.remove(p)
+			save.play.backpack = bag.to_dict()
+			return true
+	return false
+
+
 ## Whether a Fost Lamp keeps this encounter away on a road in `region`
 ## (any road unless the rules name "regions").
 static func lamp_keeps_off(id: String, region: String) -> bool:

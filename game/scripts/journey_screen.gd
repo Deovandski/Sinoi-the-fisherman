@@ -803,6 +803,13 @@ func _show_event(e: Dictionary, i: int) -> void:
 	Achievements.count(_save, "encounters")   # Eventful (issue #513)
 	var card := RoadEventCard.new()
 	add_child(card)
+	# An Emerenthy shaken as a torch (issue #967): the Wood People guide him past.
+	if RoadEvents.torch_for(str(e.id)) == "pass" and RoadEvents.use_torch(_save):
+		SaveManager.save_local()
+		card.show_event(e, [])
+		card.show_result(tr("Your Emerenthy lights the way: the Wood People guide Sinoi past."), [])
+		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
+		return
 	var choices: Array = (e.get("choices", []) as Array).duplicate()
 	for k in choices.size():   # a festival's games: once a year (#765)
 		if (choices[k] as Dictionary).has("festival") and not Festival.can_play(_save, str(choices[k].festival)):
@@ -851,12 +858,19 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		# Days without Steen make the road's games harder too (issue #435).
 		var level := -1.0
 		var extra := Steen.difficulty(_save) + Awake.difficulty(_save) + ItanemaCare.difficulty(_save)
-		if extra > 0.0:
+		# An Emerenthy shaken as a torch (issue #967): two steps easier.
+		var torch := RoadEvents.torch_for(str(e.id)) == "easier" and RoadEvents.use_torch(_save)
+		if torch:
+			extra -= RoadEvents.torch_ease()
+			SaveManager.save_local()
+		if extra != 0.0:
 			level = clampf(float(LandGames.rules(str(choice.play)).difficulty) + extra, 0.0, 1.0)
 		escape.start(str(choice.play), tr(str(e.title)), level, "", "", str(choice.get("hero", "")), Egua.escape_bonus(_save), LandGames.road_tuning(str(choice.play), _save))
 		escape.finished.connect(func(won: bool):
 			escape.queue_free()
 			var headline := tr("Made it!") if won else tr("Didn't make it.")
+			if torch:
+				headline += " " + tr("Your Emerenthy lit the way.")
 			# A Tarukapa Charm (issue #753): a lost Ride the Swell, and it gets him through anyway.
 			if not won and str(choice.play) == "ride_the_swell" and Crafting.use_charm(_save, Bags.backpack(_save.play)):
 				won = true
