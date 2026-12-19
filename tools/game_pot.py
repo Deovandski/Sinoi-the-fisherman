@@ -161,6 +161,8 @@ def collect() -> dict:
     for g in itanema.get("gifts", []):
         for key in ("name", "about"):
             add(po_escape(g[key]), None, f"#. data/itanema.json: gifts.{g['id']}.{key}")
+    for t in data("home.json").get("tanks", []):   # issue #951
+        add(po_escape(t["name"]), None, f"#. data/home.json: tanks.{t['id']}.name")
     intro = data("intro_quests.json")   # issue #887
     for sid, st in intro.get("steps", {}).items():
         for key in ("title", "text"):

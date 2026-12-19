@@ -1387,6 +1387,10 @@ msgstr ""
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "Back in the backpack."
+msgstr ""
+
 #: scripts/fight/modes/leap_hold.gd
 msgid "Back into the wave!"
 msgstr ""
@@ -1662,12 +1666,20 @@ msgstr ""
 msgid "Between Triangle's island and Endlessfog."
 msgstr ""
 
+#. data/home.json: tanks.big_glass_tank.name
+msgid "Big Glass Tank"
+msgstr ""
+
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
 msgstr ""
 
 #. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Big Lake Cup"
+msgstr ""
+
+#. data/home.json: tanks.big_barrel.name
+msgid "Big Water Barrel"
 msgstr ""
 
 #. data/fish.json: hash_magatum.lore
@@ -2039,6 +2051,11 @@ msgstr ""
 #: scripts/shark_screen.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "Buy the %s: %s"
 msgstr ""
 
 #: scripts/shark_screen.gd
@@ -4898,6 +4915,10 @@ msgstr ""
 msgid "Glass float"
 msgstr ""
 
+#. data/home.json: tanks.glass_tank.name
+msgid "Glass Tank"
+msgstr ""
+
 #. data/fight_modes.json: glow_spear.name
 msgid "Glow Spear"
 msgstr ""
@@ -6062,6 +6083,10 @@ msgstr ""
 msgid "In hunting clothes for warm weather."
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "In it goes. Itanema presses her nose to it."
+msgstr ""
+
 #. data/itanema.json: gifts.doll_sundeath.about
 msgid "In Sundeath's Egyptian-themed clothes."
 msgstr ""
@@ -6354,6 +6379,11 @@ msgstr ""
 
 #: scripts/map/itanema_care.gd
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "Itanema loves watching them: +%d happiness every morning."
 msgstr ""
 
 #: scripts/map/itanema_wish.gd
@@ -6885,6 +6915,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "Lit for the night: night bites come a little sooner this trip."
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -7811,6 +7845,10 @@ msgstr ""
 #: scripts/barter_screen.gd
 #, c-format
 msgid "No room in your backpack for the %s. Make some and come back."
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "No room in your backpack."
 msgstr ""
 
 #: scripts/map/market_counter.gd
@@ -9031,6 +9069,10 @@ msgstr ""
 msgid "Put back"
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "Put in"
+msgstr ""
+
 #: scripts/ui/bait_panel.gd
 msgid "Put it on the hook"
 msgstr ""
@@ -9781,6 +9823,11 @@ msgstr ""
 #: scripts/achievements_screen.gd
 #, c-format
 msgid "%s: %d of %d"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "%s: %d of %d fish"
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -11592,6 +11639,10 @@ msgstr ""
 msgid "Take care of Itanema on the go!"
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "Take out"
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Take out %s"
@@ -11877,6 +11928,11 @@ msgstr ""
 #: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "The %s is home. The fish moved in."
 msgstr ""
 
 #: scripts/map/itanema_wish.gd
@@ -13457,6 +13513,10 @@ msgstr ""
 
 #: scripts/fight/modes/roundie_trade.gd
 msgid "Watch the Roundie"
+msgstr ""
+
+#. data/home.json: tanks.barrel.name
+msgid "Water Barrel"
 msgstr ""
 
 #: scripts/play_map.gd
