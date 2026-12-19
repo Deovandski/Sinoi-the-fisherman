@@ -7367,6 +7367,9 @@ msgstr "จ่ายเงินเพื่อลัดคิว"
 msgid "Pay what you have: %s"
 msgstr "จ่ายเท่าที่มี: %s"
 
+msgid "Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it."
+msgstr "จ่ายเงินให้บลูโวเซนจะได้ใจพวกเขา และ \"เงินบริจาค\" ของพวกเขาจะน้อยลง หนีพวกเขาจะเสียใจไป"
+
 #, c-format
 msgid "Pays about %s (three times Forway's market)"
 msgstr "จ่ายราว %s (สามเท่าของตลาดฟอร์เวย์)"
@@ -9419,6 +9422,9 @@ msgstr "เดิมพัน: %s ชนะได้คืนสองเท่�
 msgid "Stall"
 msgstr "ร้าน"
 
+msgid "Standing on the road"
+msgstr "ชื่อเสียงระหว่างทาง"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "จ้องกลับ"
@@ -10185,6 +10191,9 @@ msgstr "CPU เล่นนิ้วที่สองให้คุณ"
 msgid "The crate is full: sell these first"
 msgstr "ลังเต็มแล้ว: ขายพวกนี้ก่อน"
 
+msgid "The Cruros"
+msgstr "พวกครูโร"
+
 msgid "The current pulls: keep going!"
 msgstr "กระแสน้ำดึง: ไปต่อ!"
 
@@ -10671,6 +10680,9 @@ msgstr "กระเป๋าเป้ไม่มีที่ว่าง"
 msgid "There's no toy store here."
 msgstr "ที่นี่ไม่มีร้านของเล่น"
 
+msgid "They know you: they wave you through"
+msgstr "พวกเขารู้จักเธอ: โบกมือให้ผ่านไป"
+
 msgid "They won!"
 msgstr "พวกเขาชนะ!"
 
@@ -11022,6 +11034,9 @@ msgstr "แลกแล้ว %s อยู่ในเป้แล้ว"
 msgid "Trader"
 msgstr "แลกของ"
 
+msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
+msgstr "แลกของกับครูโร ทั้งในหมู่บ้านและระหว่างทาง จะได้เพื่อน พวกเขาขอน้อยลง ให้มากขึ้น และจ่ายค่าปลาระหว่างทางมากขึ้น"
+
 msgid "Trash!"
 msgstr "ขยะ!"
 
@@ -11307,6 +11322,9 @@ msgstr "รอจนรุ่งเช้า"
 
 msgid "Wait until dusk"
 msgstr "รอจนพลบค่ำ"
+
+msgid "Waiting for their patrols, helping them along, or paying back a Forway loan in time earns Forway's trust. Trusted, a patrol waves Sinoi through."
+msgstr "การรอหน่วยลาดตระเวน ช่วยเหลือพวกเขา หรือคืนเงินกู้ฟอร์เวย์ตรงเวลา จะได้ความไว้ใจจากฟอร์เวย์ เมื่อไว้ใจแล้ว หน่วยลาดตระเวนจะโบกให้ซีนอยผ่านไป"
 
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"

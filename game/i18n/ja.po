@@ -7367,6 +7367,9 @@ msgstr "お金を払って割り込む"
 msgid "Pay what you have: %s"
 msgstr "あるだけ返す：%s"
 
+msgid "Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it."
+msgstr "ブルーウォゼンズに払えば気に入られ、「寄付」は少なくなる。逃げれば嫌われる。"
+
 #, c-format
 msgid "Pays about %s (three times Forway's market)"
 msgstr "約%s支払い（フォーウェイの市場の3倍）"
@@ -9419,6 +9422,9 @@ msgstr "掛け金：%s。勝てば2倍で戻る。"
 msgid "Stall"
 msgstr "屋台"
 
+msgid "Standing on the road"
+msgstr "道中の評判"
+
 #. data/road_events.json: giant_sanbi: a choice (a button)
 msgid "Stare back"
 msgstr "見つめ返す"
@@ -10185,6 +10191,9 @@ msgstr "もう一本の指は CPU が担当"
 msgid "The crate is full: sell these first"
 msgstr "箱がいっぱい：先にこれを売ろう"
 
+msgid "The Cruros"
+msgstr "クルロたち"
+
 msgid "The current pulls: keep going!"
 msgstr "流れに引かれる：進み続けろ！"
 
@@ -10671,6 +10680,9 @@ msgstr "バックパックに空きがない。"
 msgid "There's no toy store here."
 msgstr "ここにはおもちゃ屋がない。"
 
+msgid "They know you: they wave you through"
+msgstr "顔なじみ：手を振って通してくれる"
+
 msgid "They won!"
 msgstr "相手の勝ち！"
 
@@ -11022,6 +11034,9 @@ msgstr "取引した。%sはバックパックの中。"
 msgid "Trader"
 msgstr "交易人"
 
+msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
+msgstr "村でも道中でもクルロと取引すれば仲良くなる。求める数は減り、くれる物は増え、道中では魚を高く買ってくれる。"
+
 msgid "Trash!"
 msgstr "ゴミ！"
 
@@ -11307,6 +11322,9 @@ msgstr "夜明けまで待つ"
 
 msgid "Wait until dusk"
 msgstr "夕暮れまで待つ"
+
+msgid "Waiting for their patrols, helping them along, or paying back a Forway loan in time earns Forway's trust. Trusted, a patrol waves Sinoi through."
+msgstr "巡回隊を待つ、手を貸す、フォーウェイの借金を期限内に返す。どれもフォーウェイの信頼につながる。信頼されれば、巡回隊はシノイを通してくれる。"
 
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"

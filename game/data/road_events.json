@@ -30,7 +30,10 @@
 		"The town half of #728: a night at a town's inn, or a meal at its restaurant, brings word of a legend 'legend_rumour.town' of the time, about a fishing place in that town or one road away (RoadEvents.town_word, a seeded roll of the day and the town, #636).",
 		"Deovandski, 2026-12-18: the boost is 5 times, and about 1 road event, inn night or meal in 4 brings a rumour: 'legend' is 0.06 of the circles, about a quarter of the road's events (encounter 0.10 + omen 0.07 + legend 0.06).",
 		"'emerenthy' (issue #967; Deovandski, 2026-12-18, picked 'night events + Wood People'; Flora › Emerenthy: 'you can also rip them off the ground and shake them as an emergency torch, but they don't last that long', and 'if Trunk people like you, they will get the methyl to guide you'): with an Emerenthy in the backpack, one is used by itself (a Pocket item) on the events in 'easier', whose game then plays 'steps' easier (a step is 0.1 of the difficulty), and on those in 'pass', where the Wood People guide him past. One a event. Which events, and two steps, are Claude's first guess.",
-		"'forway_escort' (issue #968; Deovandski, 2026-12-18, picked from West March's road): at a Forway embassy Sinoi can book an escort for his next trip. It costs 'per_circle' balls a circle, added to the fare and paid when he leaves; on that trip the encounters in 'skips' (the bandits who stop travellers) still roll the same, but the escort waves them off. The price and which events it skips are Claude's first guess."
+		"'forway_escort' (issue #968; Deovandski, 2026-12-18, picked from West March's road): at a Forway embassy Sinoi can book an escort for his next trip. It costs 'per_circle' balls a circle, added to the fare and paid when he leaves; on that trip the encounters in 'skips' (the bandits who stop travellers) still roll the same, but the escort waves them off. The price and which events it skips are Claude's first guess.",
+		"'standing' (issue #969; Deovandski, 2026-12-18, picked faction standing from West March's road): Sinoi's standing with Forway, the Blue Wozens and the Cruros, in hearts like the merchants'. A choice's 'standing' (or, for a game, 'standing_win' and 'standing_lose') adds points: every 'per_heart' points a heart, up to 'max'. The Cruros' are the Cruro hearts of #959 (a road trade counts as a barter worth 'cruro_points').",
+		"Forway's loans count too (Deovandski, 2026-12-19, on #982): a Forway loan paid off before Forway calls it in earns 'forway_repaid' points, and Forway calling the debt in costs 'forway_default'.",
+		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'wozen_discount' off their donation's share (never under 'wozen_floor' of it); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess."
 	],
 	"emerenthy": {
 		"steps": 2,
@@ -40,6 +43,17 @@
 	"forway_escort": {
 		"per_circle": 6,
 		"skips": ["aldemeri_bandits", "blue_wozens", "blue_wozens_night", "smugglers"]
+	},
+	"standing": {
+		"per_heart": 3,
+		"max": 5,
+		"forway_wave": 2,
+		"wozen_discount": 0.15,
+		"wozen_floor": 0.25,
+		"cruro_trade": 2,
+		"cruro_points": 15,
+		"forway_repaid": 3,
+		"forway_default": -6
 	},
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
 	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.06, "forage": 0.06},
@@ -88,8 +102,8 @@
 			"id": "blue_wozens", "kind": "bandits", "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps"], "source": "Forway Plains & Roads 2",
 			"title": "The Blue Wozens", "text": "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight.",
 			"choices": [
-				{"text": "Pay them", "do": {"pearls_pct": 0.15, "min": 3}},
-				{"text": "Run for it!", "play": "run_for_it", "win": {}, "lose": {"pearls_pct": 0.3, "min": 5}}
+				{"text": "Pay them", "do": {"pearls_pct": 0.15, "min": 3}, "standing": {"wozens": 1}},
+				{"text": "Run for it!", "play": "run_for_it", "win": {}, "lose": {"pearls_pct": 0.3, "min": 5}, "standing_win": {"wozens": -1}}
 			]
 		},
 		{
@@ -101,8 +115,8 @@
 			"title": "The Blue Wozens at night",
 			"text": "Blue hats creep round Sinoi's camp in the dark, after his balls.",
 			"choices": [
-				{"text": "Pay them", "do": {"pearls_pct": 0.15, "min": 3}},
-				{"text": "Keep watch!", "play": "keep_watch", "hero": "bandit", "win": {}, "lose": {"pearls_pct": 0.3, "min": 5}}
+				{"text": "Pay them", "do": {"pearls_pct": 0.15, "min": 3}, "standing": {"wozens": 1}},
+				{"text": "Keep watch!", "play": "keep_watch", "hero": "bandit", "win": {}, "lose": {"pearls_pct": 0.3, "min": 5}, "standing_win": {"wozens": -1}}
 			]
 		},
 		{
@@ -122,8 +136,8 @@
 			"id": "forway_patrol", "kind": "people", "regions": ["Forway Plains & Roads"], "source": "Forway Plains & Roads 3",
 			"title": "A Forway patrol", "text": "Forway guards stop Sinoi and ask to see his badge. It takes a long time.",
 			"choices": [
-				{"text": "Wait for them", "do": {"energy": -1}},
-				{"text": "Give them a fish to hurry up", "do": {"fish_any": -1}}
+				{"text": "Wait for them", "do": {"energy": -1}, "standing": {"forway": 1}},
+				{"text": "Give them a fish to hurry up", "do": {"fish_any": -1}, "standing": {"forway": 2}}
 			]
 		},
 		{
@@ -221,7 +235,7 @@
 			"id": "cruro_hunters", "kind": "people", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 2",
 			"title": "Cruro hunters", "text": "Cruro hunters block the path and grunt at Sinoi's backpack.",
 			"choices": [
-				{"text": "Trade them a fish", "do": {"fish_any": -1, "pearls": 5}},
+				{"text": "Trade them a fish", "do": {"fish_any": -1, "pearls": 5}, "standing": {"cruros": 1}},
 				{"text": "Walk the long way round", "do": {"energy": -1}}
 			]
 		},
