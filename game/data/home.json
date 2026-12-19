@@ -3,6 +3,7 @@
 		"Sinoi's home in Sanbi (issue #729), and what's kept there.",
 		"'tanks' (issue #951; Deovandski, 2026-12-18: \"Upgradable tank\"; 2026-12-19: a water barrel first, then a glass tank): live fish from the backpack, any fish he has caught, young ones too, never junk; taken back out when he likes. It starts as the first one, and each next one is bought at Home for its 'pearls' (a balls sink). 'fish' is how many it holds.",
 		"Each one's picture is home/tank_<id>.png, 96 x 48; 'water' is where its fish are drawn in it (x, y, width, height), 16 x 16 each, closer together when they don't fit.",
+		"'shelf' (issue #960; Deovandski: treasures to \"put at home\"): a shelf beside the tank with 'slots' places, for any treasure (junk.json kind 'treasure', but not a purse) and the pretty things in 'items'. Looking at them only. Itanema likes a full one: a point a morning for every 'per_point' on it, at most 'max_day'.",
 		"'mood': a fuller, more varied tank makes Itanema happier each morning: a point for every 'fish_per_point' fish and for every 'kinds_per_point' kinds, at most 'max_day' a day. Nothing else: no balls or XP from it (active play only). The prices and the numbers are Claude's first guess."
 	],
 	"tanks": [
@@ -11,6 +12,12 @@
 		{"id": "glass_tank", "name": "Glass Tank", "fish": 10, "pearls": 250, "water": [12, 11, 72, 26]},
 		{"id": "big_glass_tank", "name": "Big Glass Tank", "fish": 15, "pearls": 600, "water": [6, 9, 84, 28]}
 	],
+	"shelf": {
+		"slots": 8,
+		"items": ["junk_white_coral", "junk_river_glass", "junk_loose_fost_stone"],
+		"per_point": 4,
+		"max_day": 1
+	},
 	"mood": {
 		"fish_per_point": 5,
 		"kinds_per_point": 3,

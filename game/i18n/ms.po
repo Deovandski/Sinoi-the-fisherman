@@ -3912,6 +3912,9 @@ msgstr "Empat tab: muat 16 Sanbi."
 msgid "Free"
 msgstr "Percuma"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "Percuma dan serta-merta: harta dikembalikan kepada bahan asalnya, untuk kraf atau dijual berasingan."
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "Tawaran tumpang percuma: %d%% sehari."
@@ -5306,6 +5309,10 @@ msgstr "Rumah tumpangan: di mana letaknya"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "Ke Dalam Kawanan"
+
+#, c-format
+msgid "Into: %s"
+msgstr "Menjadi: %s"
 
 msgid "Intro (webcomic)"
 msgstr "Pengenalan (komik web)"
@@ -7097,6 +7104,9 @@ msgstr "Di jalan: %s"
 msgid "On the rocks!"
 msgstr "Terkandas di batu!"
 
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "Di atas rak. Itanema tidak berhenti memandangnya."
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "Rumah Tumpangan Tepat Masa"
@@ -7717,6 +7727,9 @@ msgstr "Masukkan"
 msgid "Put it on the hook"
 msgstr "Pasang pada mata kail"
 
+msgid "Put on"
+msgstr "Letak"
+
 msgid "Quality"
 msgstr "Kualiti"
 
@@ -7998,6 +8011,9 @@ msgstr "Tumpang: sangat kerap"
 
 msgid "Right now it is"
 msgstr "Sekarang ialah"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "Cincin, mutiara, emas dan batu cantik dari air diletakkan di sini, untuk Itanema tatap. Lebih penuh raknya, lebih gembira dia setiap pagi."
 
 msgid "rising"
 msgstr "meningkat"
@@ -9094,6 +9110,10 @@ msgstr "Sinoi the Fisherman ada laman web rasmi: maklumat teknikal, kod sumber t
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman: %s"
 
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "Sinoi menceraikan %s: %s."
+
 msgid "Sinoi turns back."
 msgstr "Sinoi patah balik."
 
@@ -9877,11 +9897,21 @@ msgstr "Ambil gambar"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "Ambil gambar Sinoi dengan ikan daripada Jurnal."
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "Ceraikan: %s"
+
 msgid "Take away"
 msgstr "Bungkus"
 
 msgid "Take care of Itanema on the go!"
 msgstr "Jaga Itanema walaupun dalam perjalanan!"
+
+msgid "Take It Apart"
+msgstr "Ceraikan"
+
+msgid "Take off"
+msgstr "Ambil"
 
 msgid "Take out"
 msgstr "Keluarkan"
@@ -11136,6 +11166,10 @@ msgstr "Pedagang kembara"
 #. data/styles.json: treasure_map.name (a look sold at a style shop)
 msgid "Treasure map"
 msgstr "Peta harta karun"
+
+#, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "Rak harta: %d daripada %d"
 
 #, c-format
 msgid "Treasure! %s"

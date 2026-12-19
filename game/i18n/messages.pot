@@ -4585,6 +4585,10 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr ""
+
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Free ride offered: %d%% a day."
@@ -6175,6 +6179,11 @@ msgstr ""
 #. data/fight_modes.json: net_haul.name
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Into: %s"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -8348,6 +8357,10 @@ msgstr ""
 msgid "On the rocks!"
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr ""
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr ""
@@ -9077,6 +9090,10 @@ msgstr ""
 msgid "Put it on the hook"
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "Put on"
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Quality"
 msgstr ""
@@ -9411,6 +9428,10 @@ msgstr ""
 
 #: scripts/ui/time_keeper_panel.gd
 msgid "Right now it is"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
 msgstr ""
 
 #: scripts/fish_test.gd
@@ -10715,6 +10736,11 @@ msgstr ""
 msgid "Sinoi the Fisherman: %s"
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "Sinoi turns back."
 msgstr ""
@@ -11631,12 +11657,25 @@ msgstr ""
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+#, c-format
+msgid "Take apart: %s"
+msgstr ""
+
 #: scripts/ui/restaurant_panel.gd
 msgid "Take away"
 msgstr ""
 
 #: scripts/play_map.gd
 msgid "Take care of Itanema on the go!"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+msgid "Take It Apart"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Take off"
 msgstr ""
 
 #: scripts/ui/home_panel.gd
@@ -13130,6 +13169,11 @@ msgstr ""
 
 #. data/styles.json: treasure_map.name (a look sold at a style shop)
 msgid "Treasure map"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+#, c-format
+msgid "Treasure shelf: %d of %d"
 msgstr ""
 
 #: scripts/trip_screen.gd

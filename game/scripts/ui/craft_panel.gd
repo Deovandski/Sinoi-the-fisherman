@@ -106,6 +106,9 @@ func _build() -> void:
 	# Every recipe, the ones he knows first; the rest are greyed out, with
 	# why (Deovandski, on #507).
 	_box.add_child(_clean_card())
+	var apart := Crafting.apartable(_bag)
+	if not apart.is_empty():   # issue #960: only while he carries one
+		_box.add_child(_apart_card(apart))
 	var known := Crafting.known(_save)
 	for r in known:
 		_box.add_child(_card(r, true))
@@ -217,6 +220,69 @@ func _clean_card() -> PanelContainer:
 	if why != "":
 		col.add_child(UiParts.paragraph(why, 7, Color("f6a66f")))
 	return card
+
+
+## Take a treasure apart (issue #960): free and at once, for the treasures
+## it's made of.
+func _apart_card(apart: Array) -> PanelContainer:
+	var card := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("262435")
+	style.border_color = Color("8b6d9c")
+	style.set_border_width_all(1)
+	style.set_content_margin_all(4)
+	card.add_theme_stylebox_override("panel", style)
+	card.set_meta("apart", true)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	card.add_child(col)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 3)
+	var pic := TextureRect.new()
+	pic.texture = FishCatalog.art("junk_loose_pearl", 16)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(pic)
+	head.add_child(UiParts.line(tr("Take It Apart"), 9, Color("f3e3b3")))
+	col.add_child(head)
+	col.add_child(UiParts.paragraph(tr("Free and at once: a treasure back into what it's made of, for crafting or to sell apart."), 7, Color("9fc3d6")))
+	var seen := {}
+	for p in apart:
+		if seen.has(str(p.item)):
+			continue
+		seen[str(p.item)] = true
+		var parts := []
+		var into := Crafting.apart_of(str(p.item))
+		for id in into:
+			var n := int(into[id])
+			parts.append(tr(str(Junk.entry(str(id)).get("name", id))) + ("" if n == 1 else " ×%d" % n))
+		var b := UiParts.button(tr("Take apart: %s") % tr(str(Junk.entry(str(p.item)).get("name", p.item))), func(): _take_apart(p), 8)
+		b.set_meta("apart", str(p.item))
+		col.add_child(b)
+		col.add_child(UiParts.paragraph(tr("Into: %s") % ", ".join(parts), 7, Color("c0cbdc")))
+	return card
+
+
+func _take_apart(piece: Dictionary) -> void:
+	var name := tr(str(Junk.entry(str(piece.item)).get("name", piece.item)))
+	var made := Crafting.take_apart(_save, _bag, piece)
+	if made.is_empty():
+		return
+	get_node("/root/SaveManager").save_local()
+	Sound.play("pack")
+	var names := []
+	var value := 0
+	var packed := true
+	for it in made:
+		names.append(tr(str(Junk.entry(str(it.item)).get("name", it.item))))
+		value += int(it.value)
+		packed = packed and bool(it.packed)
+	_note = tr("Sinoi took the %s apart: %s.") % [name, ", ".join(names)]
+	if not packed:
+		_note += " " + tr("Not all of it fit in the backpack: the rest is in his hands.")
+	_note_color = Color("ffd166")
+	_note_value = value
+	_build()
 
 
 func _clean(piece: Dictionary) -> void:

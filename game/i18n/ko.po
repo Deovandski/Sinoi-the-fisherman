@@ -3912,6 +3912,9 @@ msgstr "탭 네 개: 산비 16마리분."
 msgid "Free"
 msgstr "무료"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "무료, 바로: 보물을 원래 재료로 되돌린다. 제작에 쓰거나 따로 팔 수 있다."
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "공짜 동승 제안: 하루 %d%%."
@@ -5306,6 +5309,10 @@ msgstr "여관: 어디에 있나"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "물고기 떼 속으로"
+
+#, c-format
+msgid "Into: %s"
+msgstr "나오는 것: %s"
 
 msgid "Intro (webcomic)"
 msgstr "인트로(웹툰)"
@@ -7097,6 +7104,9 @@ msgstr "길 위: %s"
 msgid "On the rocks!"
 msgstr "바위에 부딪혔다!"
 
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "선반에 올렸다. 이타네마가 눈을 떼지 못한다."
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "제시간 여관"
@@ -7717,6 +7727,9 @@ msgstr "넣기"
 msgid "Put it on the hook"
 msgstr "바늘에 달기"
 
+msgid "Put on"
+msgstr "올리기"
+
 msgid "Quality"
 msgstr "품질"
 
@@ -7998,6 +8011,9 @@ msgstr "동승: 아주 자주"
 
 msgid "Right now it is"
 msgstr "지금은"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "물에서 건진 반지, 진주, 금, 예쁜 돌을 여기 두고 이타네마가 구경하게 한다. 선반이 찰수록 그녀는 매일 아침 더 행복하다."
 
 msgid "rising"
 msgstr "상승"
@@ -9094,6 +9110,10 @@ msgstr "Sinoi the Fisherman에는 공식 웹사이트가 있어요. 기술 정�
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman: %s"
 
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "시노이가 %s을(를) 분해했다: %s."
+
 msgid "Sinoi turns back."
 msgstr "시노이가 되돌아가요."
 
@@ -9877,11 +9897,21 @@ msgstr "사진 찍기"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "일지의 물고기와 함께 시노이의 사진을 찍는다."
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "분해: %s"
+
 msgid "Take away"
 msgstr "포장"
 
 msgid "Take care of Itanema on the go!"
 msgstr "길 위에서도 이타네마를 돌봐 주세요!"
+
+msgid "Take It Apart"
+msgstr "분해하기"
+
+msgid "Take off"
+msgstr "내리기"
 
 msgid "Take out"
 msgstr "꺼내기"
@@ -11136,6 +11166,10 @@ msgstr "떠돌이 상인들"
 #. data/styles.json: treasure_map.name (a look sold at a style shop)
 msgid "Treasure map"
 msgstr "보물 지도"
+
+#, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "보물 선반: %d / %d"
 
 #, c-format
 msgid "Treasure! %s"

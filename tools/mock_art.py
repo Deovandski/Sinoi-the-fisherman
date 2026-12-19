@@ -2986,6 +2986,21 @@ def home_tank(kind):
     return outline(img, "ink")
 
 
+def home_shelf():
+    """Home (issue #960): the treasure shelf, a plank on two brackets against
+    the wall, 136 x 24, room for 8 things 16 wide from x = 4; the game draws
+    them standing on it (their feet at y = 18)."""
+    w, h = 136, 24
+    img = new(w, h)
+    rect(img, 1, 18, w - 2, 20, "wood")                             # the plank
+    line(img, 1, 18, w - 2, 18, "tan")
+    rect(img, 1, 21, w - 2, 21, "wood_dk")
+    for x in (10, w - 12):                                          # the brackets
+        rect(img, x, 21, x + 1, 23, "wood_dk")
+        line(img, x + 2, 21, x + 2 + 1, 22, "wood_dk")
+    return outline(img, "ink")
+
+
 def build_home_tanks():
     with open(os.path.join(ROOT, "game", "data", "home.json")) as f:
         kinds = [t["id"] for t in json.load(f)["tanks"]]
@@ -2995,6 +3010,7 @@ def build_home_tanks():
         save(img, os.path.join(OUT, "home", "tank_%s.png" % k))
         sheet.alpha_composite(img, (100 * i + 2, 2))
     save(scaled(sheet, 3), os.path.join(DOCS, "home_tanks.png"))
+    save(home_shelf(), os.path.join(OUT, "home", "shelf.png"))   # issue #960
 
 
 def build_intro_line():

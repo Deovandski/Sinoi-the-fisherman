@@ -122,6 +122,7 @@ func _build() -> void:
 	if IntroQuests.open(_save, "bring_cakes"):
 		_box.add_child(_cakes_row())
 	_build_tank()
+	_build_shelf()
 	# The toy store and bed.
 	var row := UiParts.flow_row(3)
 	if ItanemaCare.has_store(ItanemaCare.HOME):
@@ -159,7 +160,43 @@ func _build_tank() -> void:
 		_box.add_child(buy)
 
 
-func _fish_row(piece: Dictionary, label: String, on_press: Callable, off: bool, kind: String) -> Control:
+## The treasure shelf (issue #960): what's on it, each to take off, and the
+## treasures in the backpack to put on.
+func _build_shelf() -> void:
+	var list := HomeShelf.items(_save)
+	_box.add_child(UiParts.line(tr("Treasure shelf: %d of %d") % [list.size(), HomeShelf.slots()], 9, Color("f3e3b3")))
+	_box.add_child(ShelfView.new(_save))
+	if list.is_empty():
+		_box.add_child(UiParts.paragraph(tr("Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."), 7, Color("9fc3d6")))
+	for i in list.size():
+		_box.add_child(_fish_row(list[i], tr("Take off"), _shelf_off.bind(i), false, "shelf_off", true))
+	var full := HomeShelf.is_full(_save)
+	for p in HomeShelf.candidates(Bags.backpack(_save.play)):
+		_box.add_child(_fish_row(p, tr("Put on"), _shelf_on.bind(int(p.id)), full, "shelf_on", true))
+
+
+func _shelf_on(piece_id: int) -> void:
+	var bag := Bags.backpack(_save.play)
+	for p in HomeShelf.candidates(bag):
+		if int(p.id) == piece_id and HomeShelf.put(_save, bag, p):
+			_note = tr("On the shelf. Itanema can't stop looking at it.")
+			Sound.play("pack")
+			break
+	get_node("/root/SaveManager").save_local()
+	_build()
+
+
+func _shelf_off(i: int) -> void:
+	if HomeShelf.take(_save, Bags.backpack(_save.play), i):
+		_note = tr("Back in the backpack.")
+		Sound.play("pack")
+	else:
+		_note = tr("No room in your backpack.")
+	get_node("/root/SaveManager").save_local()
+	_build()
+
+
+func _fish_row(piece: Dictionary, label: String, on_press: Callable, off: bool, kind: String, junk := false) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 	var pic := TextureRect.new()
@@ -168,7 +205,7 @@ func _fish_row(piece: Dictionary, label: String, on_press: Callable, off: bool, 
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	pic.custom_minimum_size = Vector2(16, 16)
 	row.add_child(pic)
-	var name := UiParts.line(FishCatalog.piece_name(piece), 8, Color("eef6fa"))
+	var name := UiParts.line(tr(str(Junk.entry(str(piece.item)).get("name", piece.item))) if junk else FishCatalog.piece_name(piece), 8, Color("eef6fa"))
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(name)
 	var b := UiParts.small_button(label, on_press)

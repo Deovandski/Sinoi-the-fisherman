@@ -24,6 +24,7 @@
 		"'roll' (Crack a Cocona): what comes out is one of rules' list by weight, the same in every game for the day and the place. 'bitter' (Open a Gosutam): a Normal result makes that item instead (pressed too hard).",
 		"'tea': Girdol Tea, drunk by itself on a trip when the Steen craving shakes his hands: steady hands for the rest of that day; a Normal one is too strong and costs 'strong_bars'. The Tarukapa Charm: the next Ride the Swell lost on the road counts as made it, and the charm is spent. Food ('use': 'food', 'bars'): a snack, eaten like a take-away dish.",
 		"The Topiela Pouch and Bone Wood (issue #759; Deovandski, 2026-12-17: the pouch \"Just goods for now\", Bone Wood \"Craft and sell it\"): made and sold, nothing more yet. The pouch is Crafted from Junk › Topiela Pouch; Bone Wood is Natural Resources › Bone Wood (bone, iron, ground Nari and Greenbread fruit core: a half-eaten fish's bones, an iron ring, a spent nari stone ground down, and a Greenbread core).",
+		"'take_apart' (issue #960; Deovandski, 2026-12-19, \"all good\" to Claude's list): a treasure taken apart on the bench for the treasures it's made of, free and at once: the Pearl Ring back into its Iron Ring and Loose Pearl (the hand-set ring of P14, undone), Jewelry into 2 Loose Pearls. Gold stays whole (melting it is a smith's job), the Kumurso Glow is the scientist's, the Leather Bag of Balls gives its balls. Each part is worth its own roll, the same in every game for the day, the place and the piece.",
 		"Every number is Claude's first guess: tune them here."
 	],
 	"rules": {
@@ -42,6 +43,10 @@
 		"hook": {"fights": 3, "head_start": 0.02, "prime": 0.025},
 		"lantern": {"wait": 0.8},
 		"lamp": {"days": 30, "share": 0.5, "events": ["wozen_pack", "blue_wozens", "bagarisa_herd", "walking_skin", "crocus"]},
+		"take_apart": {
+			"junk_pearl_ring": {"junk_iron_ring": 1, "junk_loose_pearl": 1},
+			"junk_jewelry": {"junk_loose_pearl": 2}
+		},
 		"clean": {
 			"game": "clean_the_catch",
 			"factor": 1.1,
