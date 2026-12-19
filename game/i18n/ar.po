@@ -2267,6 +2267,9 @@ msgstr "سلسلة!"
 msgid "Communicable"
 msgstr "يمكن مراسلته"
 
+msgid "Condition"
+msgstr "الحالة"
+
 #. data/styles.json: contour_map.name (a look sold at a style shop)
 msgid "Contour map"
 msgstr "خريطة خطوط الكنتور"
@@ -6292,6 +6295,9 @@ msgstr "السوق: يشتري أسماك الهاش، ويدفع زيادة"
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr "الأسواق تدفع %d%% أكثر؛ فوائد القروض أقل بـ %d%% (لكل نقطة: +%d%%، -%d%%)."
 
+msgid "Markets sell new ones, and repair worn ones before they break."
+msgstr "تبيع الأسواق الجديدة، وتصلح البالية قبل أن تنكسر."
+
 msgid "Markets sell them."
 msgstr "تبيعها الأسواق."
 
@@ -8060,6 +8066,10 @@ msgstr "إزالة"
 msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
 msgstr "يُستخرج من سانبي وفيهي وبتاينا. للجعة وخلطه بالطعام وتشحيم الأشياء."
 
+#, c-format
+msgid "Repair (%s): %s"
+msgstr "إصلاح (%s): %s"
+
 msgid "Report issue"
 msgstr "الإبلاغ عن مشكلة"
 
@@ -8404,6 +8414,10 @@ msgstr "%s فقط"
 #, c-format
 msgid "%s or %s"
 msgstr "%s أو %s"
+
+#, c-format
+msgid "%s repaired: as good as new."
+msgstr "تم إصلاح %s: كالجديد."
 
 #, c-format
 msgid "%s said no."
@@ -11414,6 +11428,9 @@ msgstr "فتح وضع المطوّر يفتح كل شاشات التجربة و�
 msgid "Unsure? See the quests!"
 msgstr "لست متأكدًا؟ انظر إلى المهام!"
 
+msgid "Until you buy another, you fish with your old starter rod."
+msgstr "حتى تشتري أخرى، ستصطاد بصنارة المبتدئين القديمة."
+
 #. data/junk.json: junk_fish_meal.lore (a line about it)
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "بقايا السمك، أو سمك لا يصلح للأكل، مطحونة. ترسله سانبي إلى غانديو وتوليريديمي لمزارعهما."
@@ -11975,6 +11992,19 @@ msgstr "العالم"
 msgid "World map"
 msgstr "خريطة العالم"
 
+msgid "Worn down to nothing, it broke. It's gone from your backpack."
+msgstr "بلي حتى النهاية فانكسر. لم يعد في حقيبتك."
+
+msgid "Worn gear"
+msgstr "عدة بالية"
+
+#, c-format
+msgid "Worn: %s. Fights are harder, and it breaks at 0%%. The Rods and Reels stalls repair it."
+msgstr "بالية: %s. القتال أصعب، وتنكسر عند 0%%. أكشاك الصنانير والبكرات تصلحها."
+
+msgid "Worn: fights are harder with it, and it breaks at 0%. The Rods and Reels stalls repair it."
+msgstr "بالية: القتال أصعب بها، وتنكسر عند 0%. أكشاك الصنانير والبكرات تصلحها."
+
 #, c-format
 msgid "Worth %s"
 msgstr "قيمته %s"
@@ -12112,6 +12142,10 @@ msgstr "اصطدتها هنا."
 #, c-format
 msgid "Young %s"
 msgstr "%s صغير"
+
+#, c-format
+msgid "Your %s broke!"
+msgstr "انكسرت %s!"
 
 msgid "Your backpack"
 msgstr "حقيبة ظهرك"

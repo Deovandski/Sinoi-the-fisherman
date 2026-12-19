@@ -299,6 +299,7 @@ static func buy(save: Dictionary, id: String) -> String:
 		return "room"
 	save.pearls = int(save.get("pearls", 0)) - price
 	play.backpack = bag.to_dict()
+	Wear.fresh(save, id)   # as good as new (issue #950)
 	Achievements.bought(save, id)   # Top Rod, Fully Rigged, A Good Tent (issue #513)
 	return ""
 

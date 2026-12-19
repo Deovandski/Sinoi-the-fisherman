@@ -146,6 +146,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `achievements` | object | Achievements (issue #136, `data/achievements.json`): `stats` (counts such as `fish_caught`, `night_caught`, `hash_caught`, `fish_sold`, `bounties`, `circles`, `forway_repaid`, `shark_repaid`, `sapphire_inn`, `slept_outside`; highest values `pearls_held`, `level`, `day`; and the lists `species` and `places`) and `unlocked` (achievement id: the date it was unlocked). A game over keeps it. |
 | `play.game_over` | bool | The loan sharks came, or his soul left when he collapsed: Play shows the game over screen until the player starts again from zero. |
 | `play.game_over_why` | string | Why the game is over: `"soul"` when his soul left as he collapsed (issue #814, since version 63); missing or `""` for the loan sharks. |
+| `play.gear_wear` | object | Gear wear (issue #950, `Wear`, `gear.json` › `wear`; since version 93): each carried rod's and reel's condition by gear id, 0 to 100. Missing means new. Below 25 it's worn (fights are harder); at 0 it breaks and is taken out of the backpack. A repair or a new one takes it off the list. The starter rod never wears. |
 | `play.woke` | number | When Sinoi last woke (issue #814, since version 63; `data/sleep.json`), in minutes on the Time Keeper counted from day 0's sunrise (`Awake.now()`): day × 1440 plus the minutes since sunrise. Any night's sleep sets it to now; the days since pick his stage (rested, tired, exhausted, delirious), and at 5 days he collapses. |
 | `play.level` | string | At a place split in two levels (`places.json` `levels`: Waterfall's Lower and Upper Docks, issue #848, since version 67), the one Sinoi is on: `"lower"`, `"upper"`, or `""` for the place's default. Set on arriving (by the side he came from) and by the elevator or the Cliff Walk (`Levels`). |
 | `play.made_it` | int | The day the good ending was shown (0: not yet): Sinoi made it to the date in `data/calendar.json` `good_ending` (Asa 1st, 1025 A.G.) without a game over, and the Play map showed it once. Issue #321. |
@@ -291,6 +292,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 90 | `play.ledger`: the day's balls in and out and what he owed at its start, and `settings.day_review` (issue #937). |
 | 91 | `songs_heard` and `settings.home_song`: the song collection and the home screen's pick (issue #953). |
 | 92 | `journal.<id>.places`: each fish's records at each place (issue #954). |
+| 93 | `play.gear_wear`: each rod's and reel's condition (issue #950). |
 
 ## Import rules
 

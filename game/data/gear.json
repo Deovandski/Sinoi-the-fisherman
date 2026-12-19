@@ -18,8 +18,27 @@
 		"A net hauls light and medium fish only and never a Hash fish (Deovandski), adds 'quality' to each catch's quality roll (net fish are lower quality; a better net less so), and brings up 'junk' times the usual junk.",
 		"While the net is out, energy drains twice as fast (Deovandski: two energy bars a cast, double a rod's; on 2026-12-10, since energy follows the Time Keeper: energy drains twice as fast). Like rods and reels, a new net replaces the old one. Prices, hauls, quality and junk are Claude's first guess.",
 		"'legend' (issue #269; Deovandski, 2026-12-04: \"Only the top rod/tackle can handle those legends\") marks the rod that can land a legend fish (fish.json rules.legend): the heavy sapphire rod, the top one.",
-		"'sold_at' (issue #708): a piece only those markets sell; the Heat-proof leader is Endlessfog's, the tackle the Boiling Lake at Endlessboil needs (places.json 'needs'). Its name and price are Claude's first guess; the Salauo-skin gloves are from the World Lore (Fauna.md › Salauo Skin: heat-proof gloves)."
+		"'sold_at' (issue #708): a piece only those markets sell; the Heat-proof leader is Endlessfog's, the tackle the Boiling Lake at Endlessboil needs (places.json 'needs'). Its name and price are Claude's first guess; the Salauo-skin gloves are from the World Lore (Fauna.md › Salauo Skin: heat-proof gloves).",
+		"'wear' (issue #950; Deovandski, 2026-12-18: \"We give the warning and if the user does not fix.... Breaks.\"): rods and reels wear in fights, from 100% new.",
+		"A fight wears the carried rod 'per_fight' points, times the fish's 'weight' class, 'legend' for a legend, 'hash' for a Hash fish and 'long' when it lasted over 'long_seconds'; a snapped line strains it 'snap' times. The reel wears 'reel' of what the rod does. A better ball wears slower ('ball').",
+		"Below 'warn' the piece is worn: a mark on it in the backpack, a line when a trip starts, and each worn piece makes fights 'harder' (added to the difficulty). At 0 it breaks and is gone; with no rod he fishes with the starter, which never wears. Junk, a net, a line and the CPU's fights wear nothing.",
+		"Repair at any market's Rods or Reels stall puts it back to 100%: 'repair' of its price (at least 'repair_min_base' for a free rod) for each point missing, rounded up. The numbers are Claude's first guess: tune them here."
 	],
+	"wear": {
+		"warn": 25.0,
+		"per_fight": 1.0,
+		"weight": {"light": 1.0, "medium": 1.6, "heavy": 2.4},
+		"legend": 3.0,
+		"hash": 2.0,
+		"long_seconds": 45.0,
+		"long": 1.5,
+		"snap": 3.0,
+		"reel": 0.7,
+		"ball": {"pearl": 1.0, "amethyst": 0.85, "aquamarine": 0.7, "sapphire": 0.55},
+		"harder": 0.06,
+		"repair": 0.004,
+		"repair_min_base": 120
+	},
 	"weights": [
 		{
 			"id": "light",

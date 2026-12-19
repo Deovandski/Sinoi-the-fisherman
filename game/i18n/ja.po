@@ -2242,6 +2242,9 @@ msgstr "コンボ！"
 msgid "Communicable"
 msgstr "連絡できる"
 
+msgid "Condition"
+msgstr "状態"
+
 #. data/styles.json: contour_map.name (a look sold at a style shop)
 msgid "Contour map"
 msgstr "等高線の地図"
@@ -6052,6 +6055,9 @@ msgstr "市場：ハッシュの魚を買い取り、上乗せしてくれる"
 msgid "Markets pay %d%% more; loan rates %d%% lower (a point: +%d%%, -%d%%)."
 msgstr "市場が %d%% 多く払い、ローン金利が %d%% 下がる（1ポイント：+%d%%、-%d%%）。"
 
+msgid "Markets sell new ones, and repair worn ones before they break."
+msgstr "市場では新品を売っていて、壊れる前に傷んだ道具も直してくれる。"
+
 msgid "Markets sell them."
 msgstr "市場で売っている。"
 
@@ -7795,6 +7801,10 @@ msgstr "削除"
 msgid "Rendered from Sanbi, Fihi and Ptaina. Used for beer, mixing with food and greasing things."
 msgstr "サンビ、フィヒ、プタイナから取った油。ビールや料理に混ぜたり、潤滑に使ったりする。"
 
+#, c-format
+msgid "Repair (%s): %s"
+msgstr "修理（%s）：%s"
+
 msgid "Report issue"
 msgstr "問題を報告"
 
@@ -8139,6 +8149,10 @@ msgstr "%sのみ"
 #, c-format
 msgid "%s or %s"
 msgstr "%sか%s"
+
+#, c-format
+msgid "%s repaired: as good as new."
+msgstr "%sを修理した：新品同様。"
 
 #, c-format
 msgid "%s said no."
@@ -11104,6 +11118,9 @@ msgstr "開発者モードのロックを解除すると、すべてのテスト
 msgid "Unsure? See the quests!"
 msgstr "迷ったら？クエストを見よう！"
 
+msgid "Until you buy another, you fish with your old starter rod."
+msgstr "新しいのを買うまでは、古い初心者用の竿で釣ることになる。"
+
 #. data/junk.json: junk_fish_meal.lore (a line about it)
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "魚の使わない部分や、食べられない魚を挽いたもの。サンビはガンデューとトレリデメに畑用に送っている。"
@@ -11650,6 +11667,19 @@ msgstr "世界"
 msgid "World map"
 msgstr "世界地図"
 
+msgid "Worn down to nothing, it broke. It's gone from your backpack."
+msgstr "すり減りきって壊れた。バックパックからなくなった。"
+
+msgid "Worn gear"
+msgstr "傷んだ道具"
+
+#, c-format
+msgid "Worn: %s. Fights are harder, and it breaks at 0%%. The Rods and Reels stalls repair it."
+msgstr "傷み：%s。戦いが難しくなり、0%%で壊れる。竿とリールの店で直せる。"
+
+msgid "Worn: fights are harder with it, and it breaks at 0%. The Rods and Reels stalls repair it."
+msgstr "傷み：これだと戦いが難しくなり、0%で壊れる。竿とリールの店で直せる。"
+
 #, c-format
 msgid "Worth %s"
 msgstr "価値 %s"
@@ -11782,6 +11812,10 @@ msgstr "ここで釣ったことがある。"
 #, c-format
 msgid "Young %s"
 msgstr "幼い%s"
+
+#, c-format
+msgid "Your %s broke!"
+msgstr "%sが壊れた！"
 
 msgid "Your backpack"
 msgstr "あなたのバックパック"

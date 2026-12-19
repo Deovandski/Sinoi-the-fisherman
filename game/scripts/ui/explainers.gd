@@ -287,6 +287,10 @@ static func gear(save: Dictionary, p: Dictionary) -> Dictionary:
 	if is_his or p.get("left", false):
 		out["head"] = ["", TranslationServer.translate("Yours")]
 		out["rows"] = _stats(e, room)
+		if Wear.wears(item):   # issue #950
+			(out.rows as Array).append([TranslationServer.translate("Condition"), Wear.percent(save, item), Wear.condition(save, item)])
+			if Wear.is_worn(save, item):
+				out.text = TranslationServer.translate("Worn: fights are harder with it, and it breaks at 0%. The Rods and Reels stalls repair it.") + " " + str(out.text)
 		return out
 	if p.get("for_sale", false):
 		out["price"] = MarketCounter.gear_price(item)

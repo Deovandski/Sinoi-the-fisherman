@@ -25,6 +25,10 @@ var _fight: FishFight
 ## A fish too heavy for the rod just snapped the line (issue #45).
 var _snapped := false
 var _snapped_last := false
+## Gear wear (issue #950): how long this fight has run, and what broke in it.
+var _fight_secs := 0.0
+var _broken: Array = []
+var _broke_card := false
 var _bag: Backpack
 var _streak := 0
 var _caught := 0
@@ -180,6 +184,10 @@ func _ready() -> void:
 	if comp != "":
 		var c := Competitions.entry(comp)
 		_toast.call_deferred(tr(str(c.name)), Competitions.type_text(str(c.type)))
+	# Worn gear (issue #950): a word as he starts, after the competition's.
+	var worn := Wear.warning(_save, _bag)
+	if worn != "":
+		get_tree().create_timer(3.2 if comp != "" else 0.1).timeout.connect(func(): if is_inside_tree(): _toast(tr("Worn gear"), worn))
 	_add_watch()
 	# A title that wraps to a second line (a long place and weather in a
 	# long language, issue #346) moves the scene down under it.
@@ -861,6 +869,7 @@ func _bite(hooked := false, quick := false) -> void:
 		var sections: Array = fish.get("sections", [])
 		fish.sections = [{"mode": "cast_net", "difficulty": (sections[0] as Dictionary).get("difficulty", [0.3, 0.5]) if not sections.is_empty() else [0.3, 0.5]}]
 	_net_spread = 0.0
+	_fight_secs = 0.0
 	_fight = FishFight.new(fish, _stage.pad_side())
 	# A legend or a Hash fish (every Forway bounty is one): a fast song for
 	# the fight (issue #498).
@@ -868,7 +877,7 @@ func _bite(hooked := false, quick := false) -> void:
 		Sound.music_for("big_fight", _night)
 	# A better rod makes every fight easier; a reel gives a head start.
 	# Rakuja gel on the reel (a craft, issue #351): snow adds nothing.
-	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Crafting.weather_difficulty(_save, weather) + Steen.difficulty(_save) + ItanemaCare.difficulty(_save) + Awake.difficulty(_save) - float(fx.ease)
+	_fight.difficulty_bonus = (Trip.night_difficulty() if _night else 0.0) + Crafting.weather_difficulty(_save, weather) + Steen.difficulty(_save) + ItanemaCare.difficulty(_save) + Awake.difficulty(_save) + Wear.difficulty(_save, _bag) - float(fx.ease)
 	_stage.shake = Crafting.shake(_save)   # shaky hands while he craves (issue #435): the box shakes (#867), unless he drank Girdol Tea (#753)
 	if bool(fish.get("junk", false)):   # junk is easy whatever the night or the weather
 		_fight.difficulty_bonus = 0.0
@@ -911,6 +920,7 @@ func _on_ticked(delta: float, judgement: Vector2) -> void:
 	if _fight == null:
 		return
 	_fight.add_judgement(judgement)
+	_fight_secs += delta
 	if _stage.mode != null:
 		_stage.mode.difficulty = _fight.difficulty()
 	# No time limit since the Time Keeper (issue #467; Deovandski: "If the
@@ -954,6 +964,7 @@ func _on_changed(amount: float) -> void:
 func _snap(fish: Dictionary) -> void:
 	_snapped_last = true
 	_snapped = true
+	_wear(fish, 0.0, true)
 	var r := TimeKeeper.play(_save, TimeKeeper.snap_seconds())
 	if str(r.turned) != "":
 		_turn(str(r.turned))
@@ -998,6 +1009,8 @@ func _escaped(banner: String, second_try := true) -> void:
 		_refresh_meter()
 		return
 	_streak = 0
+	if _fight != null:
+		_wear(_fight.fish, _fight_secs)
 	_stage.show_banner(banner)
 	Sound.play("escape")
 	_stage.play_sound("miss")
@@ -1021,6 +1034,7 @@ func _on_caught() -> void:
 		return
 	_catch = _land(fish, _fight.fight_accuracy())
 	_streak += 1
+	_wear(fish, _fight_secs)
 	# XP: one a fish, double for a Hash fish (issue #82); a net's haul earns
 	# the XP of the fish fought for only.
 	var xp := Skills.xp_for(fish, _save)
@@ -1061,8 +1075,9 @@ func _on_dialog(choice: int) -> void:
 		if choice >= 0 and choice < _over_actions.size():
 			(_over_actions[choice] as Callable).call()
 		return
-	if _snapped:
+	if _snapped or _broke_card:
 		_snapped = false
+		_broke_card = false
 		_stage.held = false
 		_after_fish()
 		return
@@ -1447,6 +1462,33 @@ func _toggle_net() -> void:
 	_scene.say("cast", true)
 
 
+## A fight is over (issue #950): the rod and reel wear; a net, a line and
+## junk wear nothing. What breaks is taken out of the backpack and told
+## after the fish.
+func _wear(fish: Dictionary, seconds: float, snapped := false) -> void:
+	if _net_on:
+		return
+	var broke := Wear.after_fight(_save, _bag, fish, seconds, snapped)
+	if not broke.is_empty():
+		_broken.append_array(broke)
+		_store_bag()
+	SaveManager.save_local()
+
+
+## The card for gear that broke (issue #950).
+func _show_broken() -> void:
+	var e: Dictionary = _broken.pop_front()
+	_broke_card = true
+	_stage.held = true
+	Sound.play("escape")
+	var lines := [tr("Worn down to nothing, it broke. It's gone from your backpack.")]
+	if Gear.kind_of(str(e.get("id", ""))) == "rod":
+		lines.append(tr("Until you buy another, you fish with your old starter rod."))
+	lines.append(tr("Markets sell new ones, and repair worn ones before they break."))
+	_dialog.open(Gear.icon(str(e.get("id", ""))), tr("Your %s broke!") % tr(str(e.get("name", ""))), lines,
+		[tr("Fish on")], _stage.position + _stage.box_rect().get_center())
+
+
 func _after_pack() -> void:
 	_stage.held = false
 	_refresh()
@@ -1456,6 +1498,9 @@ func _after_pack() -> void:
 ## After a fish (caught or not): the next bite, or the end of the trip.
 func _after_fish() -> void:
 	_fight = null
+	if not _broken.is_empty():
+		_show_broken()
+		return
 	if int(_save.play.get("energy", 0)) <= 0:
 		FirstCatch.done(_save)   # the out-of-energy card says what's next
 		_trip_over()
