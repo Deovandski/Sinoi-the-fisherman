@@ -3912,6 +3912,9 @@ msgstr "四个标签页：能装 16 条桑比。"
 msgid "Free"
 msgstr "免费"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "免费、立刻完成：把宝物拆回原来的材料，用来制作或分开卖。"
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "免费搭车提议：每天 %d%%。"
@@ -5306,6 +5309,10 @@ msgstr "旅店：在哪里"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "冲进鱼群"
+
+#, c-format
+msgid "Into: %s"
+msgstr "拆成：%s"
 
 msgid "Intro (webcomic)"
 msgstr "开场（网络漫画）"
@@ -7097,6 +7104,9 @@ msgstr "路上：%s"
 msgid "On the rocks!"
 msgstr "撞礁了！"
 
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "放上架子了。伊塔内玛看得目不转睛。"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "准时旅馆"
@@ -7717,6 +7727,9 @@ msgstr "放入"
 msgid "Put it on the hook"
 msgstr "挂到钩上"
 
+msgid "Put on"
+msgstr "放上"
+
 msgid "Quality"
 msgstr "品质"
 
@@ -7998,6 +8011,9 @@ msgstr "搭车：很常有"
 
 msgid "Right now it is"
 msgstr "现在是"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "水里捞到的戒指、珍珠、金子和漂亮的石头都放在这里给伊塔内玛看。架子越满，她每天早上越开心。"
 
 msgid "rising"
 msgstr "上升"
@@ -9094,6 +9110,10 @@ msgstr "Sinoi the Fisherman 有官方网站：技术信息、开源代码，以�
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman：%s"
 
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "西诺伊把%s拆开了：%s。"
+
 msgid "Sinoi turns back."
 msgstr "西诺伊掉头了。"
 
@@ -9877,11 +9897,21 @@ msgstr "拍张照"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "和日志里的一条鱼一起给西诺伊拍张照。"
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "拆开：%s"
+
 msgid "Take away"
 msgstr "外带"
 
 msgid "Take care of Itanema on the go!"
 msgstr "在路上也要照顾好伊塔内玛！"
+
+msgid "Take It Apart"
+msgstr "拆开"
+
+msgid "Take off"
+msgstr "拿下"
 
 msgid "Take out"
 msgstr "取出"
@@ -11136,6 +11166,10 @@ msgstr "行商"
 #. data/styles.json: treasure_map.name (a look sold at a style shop)
 msgid "Treasure map"
 msgstr "藏宝图"
+
+#, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "宝物架：%d / %d"
 
 #, c-format
 msgid "Treasure! %s"

@@ -3912,6 +3912,9 @@ msgstr "Bốn thẻ: chứa được 16 con Sanbi."
 msgid "Free"
 msgstr "Miễn phí"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "Miễn phí và ngay lập tức: tháo một món báu thành những thứ làm nên nó, để chế tạo hoặc bán riêng."
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "Lời mời đi nhờ miễn phí: %d%% mỗi ngày."
@@ -5306,6 +5309,10 @@ msgstr "Quán trọ: nằm ở đâu"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "Vào Đàn Cá"
+
+#, c-format
+msgid "Into: %s"
+msgstr "Thành: %s"
 
 msgid "Intro (webcomic)"
 msgstr "Mở đầu (truyện tranh web)"
@@ -7097,6 +7104,9 @@ msgstr "Trên đường: %s"
 msgid "On the rocks!"
 msgstr "Đâm vào đá!"
 
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "Lên kệ rồi. Itanema cứ ngắm mãi."
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "Quán trọ Đúng Giờ"
@@ -7717,6 +7727,9 @@ msgstr "Thả vào"
 msgid "Put it on the hook"
 msgstr "Móc lên lưỡi câu"
 
+msgid "Put on"
+msgstr "Đặt lên"
+
 msgid "Quality"
 msgstr "Chất lượng"
 
@@ -7998,6 +8011,9 @@ msgstr "Đi nhờ: rất thường"
 
 msgid "Right now it is"
 msgstr "Bây giờ là"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "Nhẫn, ngọc trai, vàng và đá đẹp vớt từ dưới nước đặt ở đây cho Itanema ngắm. Kệ càng đầy, mỗi sáng cô bé càng vui."
 
 msgid "rising"
 msgstr "tăng dần"
@@ -9094,6 +9110,10 @@ msgstr "Sinoi the Fisherman có trang web chính thức: thông tin kỹ thuật
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman: %s"
 
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "Sinoi đã tháo %s: %s."
+
 msgid "Sinoi turns back."
 msgstr "Sinoi quay lại."
 
@@ -9877,11 +9897,21 @@ msgstr "Chụp ảnh"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "Chụp ảnh Sinoi với một con cá trong Nhật ký."
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "Tháo: %s"
+
 msgid "Take away"
 msgstr "Mang đi"
 
 msgid "Take care of Itanema on the go!"
 msgstr "Chăm sóc Itanema cả khi đang đi xa nhé!"
+
+msgid "Take It Apart"
+msgstr "Tháo ra"
+
+msgid "Take off"
+msgstr "Lấy xuống"
 
 msgid "Take out"
 msgstr "Lấy ra"
@@ -11136,6 +11166,10 @@ msgstr "Thương nhân lữ hành"
 #. data/styles.json: treasure_map.name (a look sold at a style shop)
 msgid "Treasure map"
 msgstr "Bản đồ kho báu"
+
+#, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "Kệ báu vật: %d trên %d"
 
 #, c-format
 msgid "Treasure! %s"

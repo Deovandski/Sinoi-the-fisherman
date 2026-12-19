@@ -3951,6 +3951,9 @@ msgstr "चार टैब: 16 सनबी की जगह।"
 msgid "Free"
 msgstr "मुफ़्त"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "मुफ़्त और तुरंत: खज़ाना वापस उन चीज़ों में जिनसे वह बना है, शिल्प के लिए या अलग बेचने के लिए।"
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "मुफ़्त सवारी की पेशकश: रोज़ %d%%।"
@@ -5352,6 +5355,10 @@ msgstr "सराय: कहाँ हैं"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "झुंड के अंदर"
+
+#, c-format
+msgid "Into: %s"
+msgstr "इससे: %s"
 
 msgid "Intro (webcomic)"
 msgstr "इंट्रो (वेबकॉमिक)"
@@ -7148,6 +7155,9 @@ msgstr "रास्ते में: %s"
 msgid "On the rocks!"
 msgstr "चट्टानों से टकराई!"
 
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "शेल्फ़ पर रख दिया। इटानेमा की नज़र उससे हटती नहीं।"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "समय पर सराय"
@@ -7770,6 +7780,9 @@ msgstr "डालें"
 msgid "Put it on the hook"
 msgstr "काँटे पर लगाओ"
 
+msgid "Put on"
+msgstr "रखें"
+
 msgid "Quality"
 msgstr "गुणवत्ता"
 
@@ -8051,6 +8064,9 @@ msgstr "सवारी: बहुत अक्सर"
 
 msgid "Right now it is"
 msgstr "अभी है"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "पानी से मिली अँगूठियाँ, मोती, सोना और सुंदर पत्थर यहाँ रखें, इटानेमा के देखने के लिए। शेल्फ़ जितना भरा, वह हर सुबह उतनी खुश।"
 
 msgid "rising"
 msgstr "बढ़ती"
@@ -9154,6 +9170,10 @@ msgstr "Sinoi the Fisherman की एक आधिकारिक वेबस�
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman: %s"
 
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "सिनोई ने %s खोल दी: %s।"
+
 msgid "Sinoi turns back."
 msgstr "सिनोई वापस मुड़ता है।"
 
@@ -9938,11 +9958,21 @@ msgstr "फ़ोटो खींचो"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "डायरी की एक मछली के साथ सिनोई की फ़ोटो खींचो।"
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "अलग करें: %s"
+
 msgid "Take away"
 msgstr "पैक करवाओ"
 
 msgid "Take care of Itanema on the go!"
 msgstr "सफ़र में भी इटानेमा का ख़याल रखो!"
+
+msgid "Take It Apart"
+msgstr "अलग करें"
+
+msgid "Take off"
+msgstr "उतारें"
 
 msgid "Take out"
 msgstr "निकालें"
@@ -11198,6 +11228,10 @@ msgstr "घुमंतू व्यापारी"
 #. data/styles.json: treasure_map.name (a look sold at a style shop)
 msgid "Treasure map"
 msgstr "ख़ज़ाने का नक्शा"
+
+#, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "खज़ाने की शेल्फ़: %d/%d"
 
 #, c-format
 msgid "Treasure! %s"

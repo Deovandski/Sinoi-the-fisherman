@@ -390,6 +390,9 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			for f in ["botoruka", "tainhamu"]:
 				var cp := cbag.add_to_hand(f, 0, {"fish": f, "value": 40, "quality": 3, "size_cm": 80})
 				cbag.place(cp, cbag.first_fit(cp))
+			for t in ["junk_pearl_ring", "junk_jewelry"]:   # Take It Apart (issue #960)
+				var tp := cbag.add_to_hand(t, 0, {"fish": t, "junk": true, "value": 50})
+				cbag.place(tp, cbag.first_fit(tp))
 			save.play.backpack = cbag.to_dict()
 			var clean_bench := CraftPanel.open(screen, TranslationServer.translate("At the inn."))
 			await _frames()
@@ -614,6 +617,10 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				# The tank (issue #951): two fish in the barrel, one to put in.
 				var fp := toy_bag.add_to_hand("magatum", 0, {"fish": "magatum", "value": 9})
 				toy_bag.place(fp, toy_bag.first_fit(fp))
+				save.play.backpack = toy_bag.to_dict()
+				HomeShelf.items(save).append({"item": "junk_pearl_ring", "data": {"value": 40}})   # the shelf (issue #960)
+				var sp := toy_bag.add_to_hand("junk_gold_nugget", 0, {"fish": "junk_gold_nugget", "junk": true, "value": 60})
+				toy_bag.place(sp, toy_bag.first_fit(sp))
 				save.play.backpack = toy_bag.to_dict()
 				HomeTank.state(save).fish = [{"item": "sanbi", "data": {"fish": "sanbi", "value": 5}}, {"item": "karkoi" + FishCatalog.YOUNG_SUFFIX, "data": {"fish": "karkoi", "young": true, "value": 2}}]
 				var home := HomePanel.open(screen)

@@ -407,6 +407,44 @@ static func clean(save: Dictionary, bag: Backpack, fish_data: Dictionary, won: b
 	return out
 
 
+# --- Take a treasure apart (issue #960) ---------------------------------------------------
+
+## What `item` comes apart into ({} when it doesn't): {part: how many}.
+static func apart_of(item: String) -> Dictionary:
+	return (rules().get("take_apart", {}) as Dictionary).get(item, {})
+
+
+## The treasures in the backpack that come apart.
+static func apartable(bag: Backpack) -> Array:
+	return bag.fish().filter(func(p): return not apart_of(str(p.item)).is_empty())
+
+
+## Takes `piece` apart: it leaves the backpack and its parts go in (what
+## doesn't fit, in his hands). Free and at once. Each part is worth its own
+## roll, the same in every game for the day, the place and the piece.
+## Returns [{"item", "value", "packed"}] ([] when it doesn't come apart).
+static func take_apart(save: Dictionary, bag: Backpack, piece: Dictionary) -> Array:
+	var parts := apart_of(str(piece.get("item", "")))
+	if parts.is_empty() or not bag.pieces.has(piece):
+		return []
+	var place := str(save.get("location", ""))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("apart|%d|%s|%s|%d" % [int(save.get("play", {}).get("day", 1)), place, str(piece.item), int(piece.get("data", {}).get("value", 0))])
+	bag.remove(piece)
+	var out := []
+	for id in parts:
+		for n in int(parts[id]):
+			var range_p: Array = Junk.entry(str(id)).get("pearls", [1, 1])
+			var value := rng.randi_range(int(range_p[0]), int(range_p[1]))
+			var p := bag.add_to_hand(str(id), 0, Junk.catch_data(Junk.entry(str(id)), value, place))
+			var cell := bag.first_fit(p)
+			if cell.x >= 0:
+				bag.place(p, cell)
+			out.append({"item": str(id), "value": value, "packed": cell.x >= 0})
+	save.play.backpack = bag.to_dict()
+	return out
+
+
 # --- What a craft leaves on the line -----------------------------------------------------
 
 static func effects(save: Dictionary) -> Dictionary:

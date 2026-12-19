@@ -3912,6 +3912,9 @@ msgstr "タブ4つ：サンビ16匹分。"
 msgid "Free"
 msgstr "無料"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "無料ですぐ：宝物を元の材料に戻す。作るのにも、ばらで売るのにも。"
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "ただ乗りの誘い：1日 %d%%。"
@@ -5306,6 +5309,10 @@ msgstr "宿屋：どこにあるか"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "群れの中へ"
+
+#, c-format
+msgid "Into: %s"
+msgstr "中身：%s"
 
 msgid "Intro (webcomic)"
 msgstr "イントロ（ウェブコミック）"
@@ -7097,6 +7104,9 @@ msgstr "道中：%s"
 msgid "On the rocks!"
 msgstr "岩に乗り上げた！"
 
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "棚に飾った。イタネマが目を離さない。"
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "時間どおりの宿"
@@ -7717,6 +7727,9 @@ msgstr "入れる"
 msgid "Put it on the hook"
 msgstr "針につける"
 
+msgid "Put on"
+msgstr "飾る"
+
 msgid "Quality"
 msgstr "品質"
 
@@ -7998,6 +8011,9 @@ msgstr "ただ乗り：とてもよくある"
 
 msgid "Right now it is"
 msgstr "いまは"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "水から拾った指輪、真珠、金、きれいな石をここに飾って、イタネマに見せよう。棚がいっぱいなほど、彼女は毎朝うれしい。"
 
 msgid "rising"
 msgstr "上昇"
@@ -9094,6 +9110,10 @@ msgstr "Sinoi the Fisherman には公式ウェブサイトがある：技術情�
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman：%s"
 
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "シノイは%sをばらした：%s。"
+
 msgid "Sinoi turns back."
 msgstr "シノイは引き返す。"
 
@@ -9877,11 +9897,21 @@ msgstr "写真を撮ろう"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "日誌の魚と一緒にシノイの写真を撮る。"
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "ばらす：%s"
+
 msgid "Take away"
 msgstr "持ち帰り"
 
 msgid "Take care of Itanema on the go!"
 msgstr "旅先でもイタネマのお世話をしよう！"
+
+msgid "Take It Apart"
+msgstr "ばらす"
+
+msgid "Take off"
+msgstr "下ろす"
 
 msgid "Take out"
 msgstr "出す"
@@ -11136,6 +11166,10 @@ msgstr "旅の商人たち"
 #. data/styles.json: treasure_map.name (a look sold at a style shop)
 msgid "Treasure map"
 msgstr "宝の地図"
+
+#, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "宝物の棚：%d / %d"
 
 #, c-format
 msgid "Treasure! %s"

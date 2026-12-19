@@ -3951,6 +3951,9 @@ msgstr "Quatro abas: espaço para 16 Sanbi."
 msgid "Free"
 msgstr "Grátis"
 
+msgid "Free and at once: a treasure back into what it's made of, for crafting or to sell apart."
+msgstr "De graça e na hora: um tesouro de volta ao que o compõe, para artesanato ou para vender as partes."
+
 #, c-format
 msgid "Free ride offered: %d%% a day."
 msgstr "Oferta de carona grátis: %d%% por dia."
@@ -5352,6 +5355,10 @@ msgstr "Pousadas: onde ficam"
 #. data/land_games.json: into_the_school.name (a land game: Sinoi off the line)
 msgid "Into the School"
 msgstr "No Cardume"
+
+#, c-format
+msgid "Into: %s"
+msgstr "Vira: %s"
 
 msgid "Intro (webcomic)"
 msgstr "Introdução (webcomic)"
@@ -7148,6 +7155,9 @@ msgstr "Na estrada: %s"
 msgid "On the rocks!"
 msgstr "Nas pedras!"
 
+msgid "On the shelf. Itanema can't stop looking at it."
+msgstr "Na prateleira. Itanema não tira os olhos."
+
 #. data/inns.json: names.Tolerideme.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "On Time Inn"
 msgstr "Pousada Pontual"
@@ -7770,6 +7780,9 @@ msgstr "Pôr"
 msgid "Put it on the hook"
 msgstr "Pôr no anzol"
 
+msgid "Put on"
+msgstr "Pôr"
+
 msgid "Quality"
 msgstr "Qualidade"
 
@@ -8051,6 +8064,9 @@ msgstr "Caronas: muito frequentes"
 
 msgid "Right now it is"
 msgstr "Agora é"
+
+msgid "Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning."
+msgstr "Anéis, pérolas, ouro e pedras bonitas da água ficam aqui, para Itanema admirar. Quanto mais cheia a prateleira, mais feliz ela fica toda manhã."
 
 msgid "rising"
 msgstr "subindo"
@@ -9154,6 +9170,10 @@ msgstr "Sinoi the Fisherman tem um site oficial: informações técnicas, o cód
 msgid "Sinoi the Fisherman: %s"
 msgstr "Sinoi the Fisherman: %s"
 
+#, c-format
+msgid "Sinoi took the %s apart: %s."
+msgstr "Sinoi desmontou %s: %s."
+
 msgid "Sinoi turns back."
 msgstr "Sinoi dá meia-volta."
 
@@ -9938,11 +9958,21 @@ msgstr "Tire uma foto"
 msgid "Take a picture of Sinoi with a fish from the Journal."
 msgstr "Tire uma foto do Sinoi com um peixe do Diário."
 
+#, c-format
+msgid "Take apart: %s"
+msgstr "Desmontar: %s"
+
 msgid "Take away"
 msgstr "Para viagem"
 
 msgid "Take care of Itanema on the go!"
 msgstr "Cuide da Itanema mesmo na estrada!"
+
+msgid "Take It Apart"
+msgstr "Desmontar"
+
+msgid "Take off"
+msgstr "Tirar"
 
 msgid "Take out"
 msgstr "Tirar"
@@ -11198,6 +11228,10 @@ msgstr "Mercadores viajantes"
 #. data/styles.json: treasure_map.name (a look sold at a style shop)
 msgid "Treasure map"
 msgstr "Mapa do tesouro"
+
+#, c-format
+msgid "Treasure shelf: %d of %d"
+msgstr "Prateleira de tesouros: %d de %d"
 
 #, c-format
 msgid "Treasure! %s"
