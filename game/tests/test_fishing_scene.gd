@@ -17,6 +17,7 @@ func _initialize() -> void:
 	await _test_reactions()
 	await _test_catch_dialog()
 	await _test_mumbles()
+	await _test_still_behind_card()
 	if _failures == 0:
 		print("All fishing scene tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -109,6 +110,30 @@ func _make() -> Array:
 	root.add_child(stage)
 	scene.stage = stage
 	return [scene, stage]
+
+
+## The scene and the weather hold still behind the intro card (issue #964).
+func _test_still_behind_card() -> void:
+	var made := _make()
+	var scene: FishingScene = made[0]
+	var stage: FightStage = made[1]
+	stage.play(FightCatalog.create("tap_tempo", stage.pad_side(), {"seed": 1}), {"title": "Tap Tempo", "body": "", "footer": ""})
+	var t0: float = scene._time
+	for i in 10:
+		scene._process(0.05)
+	_check(is_equal_approx(scene._time, t0), "the water, clouds and float hold still while the intro card shows (Sinoi goes on)")
+	stage._intro_left = 0.0
+	scene._process(0.05)
+	_check(scene._time > t0, "they move again once the fight starts")
+	var sky := WeatherOverlay.new()
+	sky.kind = "rain"
+	sky.still = true
+	sky._process(0.5)
+	_check(is_equal_approx(sky._t, 0.0), "the rain holds still")
+	sky.still = false
+	sky._process(0.5)
+	_check(sky._t > 0.0, "and falls again")
+	sky.free()
 
 
 func _test_reactions() -> void:
