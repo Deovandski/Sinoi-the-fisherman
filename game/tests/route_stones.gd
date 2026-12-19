@@ -36,7 +36,9 @@ func _test_circles() -> void:
 
 ## Two roads between the same places (issue #987): Triangle to Endlessfog is 15
 ## circles by the north, or 17 by Sandwich. The trip takes the shorter, and its
-## leg draws that road's own circles, never the other's.
+## leg draws that road's own circles, never the other's. The player picks the
+## destination, never the road (Deovandski, 2026-12-19): the southern road is
+## how Triangle reaches Sandwich, 8 circles.
 func _test_two_roads() -> void:
 	var north := Travel.circles("Triangle", "Endlessfog")
 	var south := Travel.circles("Triangle", "Endlessfog", "Sandwich")
@@ -51,6 +53,10 @@ func _test_two_roads() -> void:
 	_check(int(trip.get("circles", 0)) == 15 and str(trip.legs[0].get("via", "x")) == "", "the trip takes the shorter road, by the north")
 	_check(Travel.circles(str(trip.legs[0].from), str(trip.legs[0].to), str(trip.legs[0].via)).size() == int(trip.legs[0].circles), "and its leg draws that road's own circles")
 	_check(Travel.water(trip) == "all" and Travel.is_water("Triangle", "Endlessfog", "Sandwich"), "both are at sea")
+	var to_sandwich := Travel.find("Triangle", "Sandwich")
+	_check(int(to_sandwich.get("circles", 0)) == 8 and to_sandwich.legs.size() == 1, "Triangle to Sandwich: 8 circles, the southern road (not round by Endlessfog)")
+	var stones := Travel.circles("Triangle", "Sandwich")
+	_check(stones.size() == 8 and (stones[0].at as Vector2).is_equal_approx(south[1].at), "it leaves Triangle on the Sandwich road's second circle (269)")
 
 
 func _test_journey() -> void:

@@ -188,9 +188,10 @@ def add_paths(routes, edges, lore):
 # lane, and its roads run along that chain to the towns at its ends. Road counts are Deo's to rule
 # (HusbandOutWorld CLAUDE.md): these chains are for him to check.
 #   (village, the circle it sits by, [(the town, how the chain is built)])
-# A chain is a list of pieces: ("route", from, to) a lore road's circles in that direction,
-# ("lane", from) a lore lane's circles, or ("lane_at", start circle) the unnamed lane that starts at
-# that circle; each piece may be cut ("after"/"upto" a circle).
+# A chain is a list of pieces: ("route", from, to) a lore road's circles in that direction (with
+# "via" in its cut: the second road between those places, issue #987), ("lane", from) a lore lane's
+# circles, ("lane_at", start circle) the unnamed lane that starts at that circle, or ("circle", n) one
+# circle; each piece may be cut ("after"/"upto"/"from"/"before" a circle, "reverse").
 VILLAGES = [
     ("Midridge", 155, [
         ("Freeish", [("route", "old-fuhrair", "freeish", {"after": 155})]),
@@ -201,6 +202,9 @@ VILLAGES = [
     ("Sandwich", 221, [
         ("Endlessfog", [("lane_at", 172, {"before": 221, "reverse": True}), ("route", "sanbi", "endlessfog", {"from": 166})]),
         ("Sanbi", [("lane_at", 172, {"before": 221, "reverse": True}), ("route", "endlessfog", "sanbi", {"from": 166})]),
+        # Deovandski, 2026-12-19 (#987, HusbandOutWorld#429): "Sandwich is a village so players don't pick the
+        # road, but the destination"; Triangle to Sandwich is "269, 248, 244, 241, 238, 229, 221, 268".
+        ("Triangle", [("circle", 268), ("route", "triangle", "endlessfog", {"via": "sandwich", "after": 258, "upto": 221, "reverse": True})]),
     ]),
 ]
 
@@ -210,18 +214,22 @@ def village_routes(lore):
     region of the road or lane it follows. A road the lore map has itself (HusbandOutWorld#246,
     Deovandski's ruling of 2026-12-13: circles 266, 267 and 268 fill the gaps to the villages) is
     taken from there as it is; the chains below are only for one it doesn't have yet."""
-    routes = {(key(r["from"]), key(r["to"])): r for r in lore["routes"] if not r.get("via")}
+    routes = {(key(r["from"]), key(r["to"]), key(r.get("via", ""))): r for r in lore["routes"]}
     out = []
     for village, _at, roads in VILLAGES:
         for town, pieces in roads:
-            own = routes.get((key(village), key(town)))
+            own = routes.get((key(village), key(town), ""))
             ids, look, region = [], "", ""
             for piece in pieces:
                 cut = piece[-1] if isinstance(piece[-1], dict) else {}
+                if piece[0] == "circle":
+                    ids.append(piece[1])
+                    continue
                 if piece[0] == "route":
-                    r = routes.get((key(piece[1]), key(piece[2])))
-                    chain = list(r["ids"]) if r else list(reversed(routes[(key(piece[2]), key(piece[1]))]["ids"]))
-                    parent = r or routes[(key(piece[2]), key(piece[1]))]
+                    v = key(cut.get("via", ""))
+                    r = routes.get((key(piece[1]), key(piece[2]), v))
+                    chain = list(r["ids"]) if r else list(reversed(routes[(key(piece[2]), key(piece[1]), v)]["ids"]))
+                    parent = r or routes[(key(piece[2]), key(piece[1]), v)]
                     look = look or parent.get("look", "")
                     region = region or parent.get("table", "")
                 elif piece[0] == "lane":
@@ -233,6 +241,8 @@ def village_routes(lore):
                 chain = list(chain)
                 if "after" in cut:
                     chain = chain[chain.index(cut["after"]) + 1:]
+                if "upto" in cut:
+                    chain = chain[:chain.index(cut["upto"]) + 1]
                 if "from" in cut:
                     chain = chain[chain.index(cut["from"]):]
                 if "before" in cut:
