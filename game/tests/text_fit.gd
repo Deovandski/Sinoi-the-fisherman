@@ -109,6 +109,9 @@ func _made_up_save(sm: Node, code: String) -> void:
 	for f in (save.journal as Dictionary).keys().slice(0, 2):
 		PhotoAlbum.add(save, str(f), "proud", "", save.journal[f])
 	PhotoAlbum.toggle_fav(save, 0)
+	# Every faction met on the road (issue #983): their cards on the Journal's Merchants page.
+	for f in Factions.factions():
+		Factions.meet(save, str(f.id))
 	for ach in Quests.achievements_open(save).slice(0, 4):
 		Quests.add_achievement(save, str(ach.id))
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
@@ -318,6 +321,16 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				if c is RoadEventCard:
 					c.queue_free()
 			save.play.backpack = keep_bag
+			# A faction's event, its longest (issue #983), with a friend's way past first.
+			var keep_standing: Variant = (save.play.get("standing", {}) as Dictionary).duplicate(true)
+			Factions.add(save, "pps", 3 * int(Factions.rules().per_heart))
+			road.call("_show_event", RoadEvents.event("pps"), 0)
+			await _frames()
+			_check(code, "journey › the PPs, who know him", road)
+			for c in road.get_children():
+				if c is RoadEventCard:
+					c.queue_free()
+			save.play.standing = keep_standing
 			var fish := FishCatalog.at_place("Sanbi").filter(func(f): return FishCatalog.can_be_legend(f))
 			road.call("_legend_word", {"kind": "legend", "fish": str(fish[0].id), "place": "Sanbi"}, int(save.play.get("day", 1)), 0)
 			await _frames()

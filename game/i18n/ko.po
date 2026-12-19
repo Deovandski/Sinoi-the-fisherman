@@ -150,6 +150,14 @@ msgstr "배 안의 침상 (무료)"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "떠돌이 상인 행렬이 큰 모닥불을 피웠어요. 시노이에게 손짓해요: 스튜도 있고, 노래도 있고, 불가에 자리도 있어요."
 
+#. data/road_events.json: red_winga.title (an event on the road; kid friendly, plain words)
+msgid "A charming stranger"
+msgstr "매력적인 낯선 이"
+
+#. data/road_events.json: red_winga.text (an event on the road; kid friendly, plain words)
+msgid "A charming stranger buys Sinoi a cup of tea by the road and asks about everyone he knows. \"We are here to please you.\""
+msgstr "매력적인 낯선 이가 길가에서 시노이에게 차 한 잔을 사 주며 그가 아는 모든 사람에 대해 묻는다. \"우리는 당신을 기쁘게 하려고 여기 있어요.\""
+
 #. data/junk.json: junk_cocona_shell.lore (a line about it)
 msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
 msgstr "델타크로스의 드링크 플로터들처럼, 누가 다 마시고 냇물에 띄워 보낸 코코나 껍데기. 컵으로 쓰는 사람도 있다."
@@ -454,6 +462,10 @@ msgstr "어디서 떠내려왔는지 모를 금덩이."
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "밤에만 나오는 마가툼. 싸움은 한가운데서 절정인데, 그 절정이 높아요."
 
+#. data/road_events.json: triangle_lovers.text (an event on the road; kid friendly, plain words)
+msgid "A man with a metal badge says Triangle likes well-behaved visitors, and that well-behaved visitors pay the city fee."
+msgstr "금속 배지를 단 남자가 말하길, 트라이앵글은 얌전한 방문객을 좋아하고, 얌전한 방문객은 도시 요금을 낸단다."
+
 #. data/gear.json: camp_fost_pavilion.about
 msgid "A merchant's travelling tent, with a cot and fost stone lamps. Almost an inn."
 msgstr "상인의 여행용 천막, 간이침대와 포스트석 등불이 있어요. 거의 여관이에요."
@@ -589,6 +601,10 @@ msgstr "그물에 지갑이: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "하루 종일 물고 금방 지치는, 재빠른 줄무늬 작은 물고기."
 
+#. data/road_events.json: hidden_soreno.title (an event on the road; kid friendly, plain words)
+msgid "A quiet stranger"
+msgstr "조용한 낯선 이"
+
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "히푸나의 독에 뒤틀린 라쿠자 덩굴. 모든 해시 식물처럼 쓸 수 없다. 학자만 사 간다, 신기한 물건으로."
@@ -678,6 +694,14 @@ msgstr "작게 자라 빛을 잃은 산비. 도시가 물에 버리는 건 뭐�
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
 msgstr "모래 폭풍에 길이 가려져요. 시노이는 아무것도 안 보여요."
+
+#. data/road_events.json: black_sapphires.text (an event on the road; kid friendly, plain words)
+msgid "A Sapphire adventurer watches Sinoi for a long time, then walks on. People whisper that the Black Sapphires make people disappear."
+msgstr "사파이어 모험가가 시노이를 한참 바라보더니 가 버린다. 블랙 사파이어스는 사람을 사라지게 한다는 소문이 있다."
+
+#. data/road_events.json: black_sapphires.title (an event on the road; kid friendly, plain words)
+msgid "A Sapphire's stare"
+msgstr "사파이어의 시선"
 
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "길 위의 말썽을 알아채는 감각: 먼저 얼마나 기다리는지, 다음엔 무엇인지, 그다음엔 어떻게 빠져나가는지."
@@ -865,6 +889,10 @@ msgstr "스틴 없이 일주일: 싸움이 아주 어려워지고, 잠을 설치
 #. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
 msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
 msgstr "옷을 잘 차려입은 낯선 사람이 확실한 일에 쓸 볼을 좀 빌려 달래요. 세 배로 갚겠다고 맹세하며, 피로 서명한 계약을 내밀어요."
+
+#. data/road_events.json: hidden_soreno.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks, very quietly, who Sinoi saw on the road today, and pays for a good answer."
+msgstr "옷을 잘 차려입은 낯선 이가 아주 조용히, 오늘 길에서 누구를 봤는지 시노이에게 묻고 좋은 대답에 돈을 준다."
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "화이트 라운디가 멀리 화이트랜드에서 물가로 기어 올라왔어요. 브라키 말은 못 하지만, 배낭을 쳐다보며 주둥이로 바다를 가리켜요."
@@ -1079,6 +1107,10 @@ msgstr "뒤집힌 수레, 식은 불, 찢긴 자루: 산적들이 서둘러 떠�
 #. data/fish.json: zanfuku.description
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "올빼미 눈의 밤 물고기. 얼음 아래에서 까딱여 올리고, 미끄러져 달아날 때 물살 안에 붙잡아 두세요."
+
+#. data/road_events.json: standing.factions.black_sapphires.about (what standing with them does, in the Journal)
+msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
+msgstr "포웨이 내부의 도시 전설. 그들의 시선 아래에서 예의를 지키는 것 말고는 할 수 있는 게 없다."
 
 msgid "Any lake"
 msgstr "어느 호수든"
@@ -1362,6 +1394,10 @@ msgstr "알데메리 폐허에서 산적들이 기어 나와요. 시노이의 �
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "파란 모자를 쓴 산적들이 \"기부\"를 달래요. 싸우기보다 네 볼을 가져가는 게 좋대요."
 
+#. data/road_events.json: standing.factions.wood_people_guild.about (what standing with them does, in the Journal)
+msgid "Bandits who sell protection from the Wood People, or set the Wood People on those who won't pay. Paying earns their favour, and the fee gets smaller."
+msgstr "우드 피플로부터 지켜 준다며 보호비를 받고, 안 내는 사람에게는 우드 피플을 몰아붙이는 도적. 돈을 내면 호감을 얻고 요금도 줄어든다."
+
 msgid "Bandits' fake"
 msgstr "산적의 가짜"
 
@@ -1410,6 +1446,10 @@ msgstr "잠자리:"
 
 msgid "Before the sharks' threat"
 msgstr "사채업자 협박 전"
+
+#. data/road_events.json: triangle_lovers: a choice (a button)
+msgid "Behave very well instead"
+msgstr "그냥 아주 얌전히 굴기"
 
 msgid "Behind on Forway and a shark"
 msgstr "포웨이와 사채 모두 밀림"
@@ -1507,6 +1547,10 @@ msgstr "검은 잉크"
 #. data/junk.json: junk_bozumola_ink.lore (a line about it)
 msgid "Black ink for scribes and tattoo artists."
 msgstr "필경사와 문신사가 쓰는 검은 잉크."
+
+#. data/road_events.json: standing.factions.black_magina.name (a faction from the World Lore, as in Factions.md)
+msgid "Black Magina"
+msgstr "블랙 마지나"
 
 #. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
 msgid "Black Mead"
@@ -2077,6 +2121,14 @@ msgstr "가운데와 가장자리를 동시에!"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "챔피언"
+
+#. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
+msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
+msgstr "도시의 매력적인 정보상. \"우리는 당신을 기쁘게 하려고 여기 있어요.\" 수다를 떨면 호감을 얻고, 차도 사 준다."
+
+#. data/road_events.json: red_winga: a choice (a button)
+msgid "Chat away"
+msgstr "실컷 수다 떨기"
 
 msgid "Check out the Github Repo for the open source code! Enjoy! :)"
 msgstr "GitHub 저장소에서 오픈 소스 코드를 확인해 보세요! 즐기세요! :)"
@@ -3068,6 +3120,10 @@ msgstr "유목 틀"
 msgid "Drink Floaters"
 msgstr "떠내려가는 음료"
 
+#. data/road_events.json: red_winga: a choice (a button)
+msgid "Drink up and go"
+msgstr "다 마시고 가기"
+
 #. data/restaurants.json: drink_floaters.about (what the dish is)
 msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
 msgstr "코코나 껍데기에 담은 음료. 다 마시면 껍데기를 물에 띄워 보내자."
@@ -3351,6 +3407,10 @@ msgstr "모든 것이 지워져요: 게임, 업적, 일지, XP, 상인들의 하
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "시노이가 지닌 모든 것: 물고기와 장비. 숫자는 안에 든 물고기 수예요. 눌러서 열고 물건을 옮길 수 있어요. 더 좋은 배낭일수록 탭이 많아요."
 
+#. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
+msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
+msgstr "도망 중인 전직 모험가. 노리는 건 포웨이의 경비병과 보물이지 어부가 아니다. 물고기를 나누면 친구가 되고, 친구는 지름길을 안다."
+
 msgid "Exchange rates"
 msgstr "환율"
 
@@ -3360,6 +3420,10 @@ msgstr "탈진"
 
 msgid "Expert"
 msgstr "고수"
+
+#. data/road_events.json: pps: a choice (a button)
+msgid "Explain, very carefully"
+msgstr "아주 조심스럽게 설명하기"
 
 msgid "Export cancelled."
 msgstr "내보내기를 취소했습니다."
@@ -4523,6 +4587,10 @@ msgstr "모든 이동 요금 반값, 그리고 안장 주머니: 배낭 탭이 �
 msgid "Half the Journal"
 msgstr "일지의 절반"
 
+#. data/road_events.json: standing.factions.beer_balls.about (what standing with them does, in the Journal)
+msgid "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller."
+msgstr "이 길 도적의 절반이 이 이름을 쓴다. 맥주를 사 주면 호감을 얻고, 다음 \"맥주값\"은 줄어든다."
+
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
 msgstr "하프 크루로 손님 오두막"
@@ -5098,6 +5166,10 @@ msgstr "길게 눌러 껍질을 누르고, 떼면 열린다. 물결 안에서 �
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "길게 눌러 망치를 들어 올리고, 못대가리가 금색 표시 아래에 오면 떼자. 빗맞으면 못이 휜다. 먼저 못을 박아 넣는 사람이 이긴다."
 
+#. data/road_events.json: black_magina: a choice (a button)
+msgid "Hold your breath and run!"
+msgstr "숨 참고 뛰어!"
+
 msgid "Hold!"
 msgstr "버텨!"
 
@@ -5630,6 +5702,10 @@ msgstr "망을 봐!"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "움직이는 고리 위에 손가락을 계속 올려 두세요. 손가락은 박스 아래에 두어도 돼요: 터치는 바로 위 커서에서 판정돼요."
 
+#. data/road_events.json: black_sapphires: a choice (a button)
+msgid "Keep your head down and walk"
+msgstr "고개 숙이고 걷기"
+
 msgid "Keeper up, the rest back down"
 msgstr "좋은 놈은 위로, 나머진 아래로"
 
@@ -5768,6 +5844,10 @@ msgstr "볼이 든 가죽 주머니"
 #. data/styles.json: leather_journal.name (a look sold at a style shop)
 msgid "Leather cover"
 msgstr "가죽 표지"
+
+#. data/road_events.json: black_magina: a choice (a button)
+msgid "Leave a fish on the road for them"
+msgstr "길에 물고기 한 마리 두고 가기"
 
 msgid "Leave it to the escort"
 msgstr "호위에게 맡기기"
@@ -6232,6 +6312,10 @@ msgstr "길에서 25번의 조우를 만나세요."
 #. data/achievements.json: true_king.about
 msgid "Meet the True Sanbi King."
 msgstr "진정한 산비 왕을 만나기."
+
+#. data/road_events.json: wood_people_guild.text (an event on the road; kid friendly, plain words)
+msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
+msgstr "외투 속에 배지를 숨긴 남자들이 시노이에게 돈을 받고 우드 피플로부터 지켜 주겠다고 한다. 거절하면 우드 피플이 불쑥 나타날지도 모른다."
 
 msgid "Merchant hearts"
 msgstr "상인 하트"
@@ -6718,6 +6802,10 @@ msgstr "오늘은 스틴이 없다. 투덜대지만 아직 아무 일도 없다.
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "테두리와 화면이 깜빡이지 않고, 월드 맵도 확대 없이 열려요."
 
+#. data/road_events.json: wood_people_guild: a choice (a button)
+msgid "No thanks"
+msgstr "괜찮아요"
+
 msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
 msgstr "배낭에 장난감이 없어요. 장난감 가게마다 팔아요: 사서 가져가기를 고르고 여기서 건네주세요."
 
@@ -6729,6 +6817,10 @@ msgstr "바늘까지 갈 길이 없어요: 새 산호초"
 
 msgid "Nobody buys that: toss it"
 msgstr "아무도 안 사요: 버리세요"
+
+#. data/road_events.json: black_sapphires: a choice (a button)
+msgid "Nod politely"
+msgstr "공손히 고개 끄덕이기"
 
 msgid "None"
 msgstr "없음"
@@ -7386,6 +7478,14 @@ msgstr "포웨이 대출을 갚으세요."
 msgid "Pay back a loan shark."
 msgstr "사채업자에게 빚을 갚으세요."
 
+#. data/road_events.json: wood_people_guild: a choice (a button)
+msgid "Pay for protection"
+msgstr "보호비 내기"
+
+#. data/road_events.json: beer_balls: a choice (a button)
+msgid "Pay for their beer"
+msgstr "맥주 사 주기"
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "전부 갚기: %s"
@@ -7393,6 +7493,10 @@ msgstr "전부 갚기: %s"
 #, c-format
 msgid "Pay something within %d days, or Forway calls the debt in."
 msgstr "%d일 안에 조금이라도 갚지 않으면 포웨이가 빚을 회수해요."
+
+#. data/road_events.json: triangle_lovers: a choice (a button)
+msgid "Pay the fee"
+msgstr "요금 내기"
 
 msgid "Pay the fee and fish here until your energy runs out."
 msgstr "요금을 내고 기력이 다 떨어질 때까지 여기서 낚시해요."
@@ -7420,6 +7524,7 @@ msgstr "돈 내고 새치기하기"
 msgid "Pay what you have: %s"
 msgstr "있는 만큼 갚기: %s"
 
+#. data/road_events.json: standing.factions.wozens.about (what standing with them does, in the Journal)
 msgid "Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it."
 msgstr "블루 워젠스에게 돈을 내면 호감을 얻고, 그들의 '기부금'이 줄어요. 도망치면 호감을 잃어요."
 
@@ -7670,6 +7775,10 @@ msgstr "상품: %d 펄."
 msgid "Prize: %s."
 msgstr "상금: %s."
 
+#. data/road_events.json: wood_people_guild.title (an event on the road; kid friendly, plain words)
+msgid "Protection money"
+msgstr "보호비"
+
 #. data/photo.json: poses.proud (a pose for the Journal's photo)
 msgid "Proud"
 msgstr "뿌듯함"
@@ -7764,6 +7873,10 @@ msgstr "게임 종료"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "그’만’꿈’틀’대’, 이’놈’의’물’고’기’!"
+
+#. data/road_events.json: fallen_tree.text (an event on the road; kid friendly, plain words)
+msgid "Ragged ex-adventurers step out of the trees. They're after Forway's guards and treasure, not fishermen, but they look hungry."
+msgstr "누더기 차림의 전직 모험가들이 나무 사이에서 나온다. 노리는 건 포웨이의 경비병과 보물이지 어부가 아니지만, 배가 고파 보인다."
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -7885,6 +7998,10 @@ msgstr "빨강 위에 하양. 낚시꾼이라면 누구나 처음 쓰는 찌."
 msgid "Red silk line"
 msgstr "빨간 비단 줄"
 
+#. data/road_events.json: standing.factions.red_winga.name (a faction from the World Lore, as in Factions.md)
+msgid "Red Winga"
+msgstr "레드 윙가"
+
 msgid "Reduce flashing and motion"
 msgstr "깜빡임과 움직임 줄이기"
 
@@ -7974,6 +8091,10 @@ msgstr "보상: %s"
 
 msgid "Ribbons"
 msgstr "리본"
+
+#. data/road_events.json: standing.factions.hidden_soreno.about (what standing with them does, in the Journal)
+msgid "Rich Forway's quiet agents. A good answer earns their favour, and they pay well for it."
+msgstr "포웨이 부자들의 조용한 요원. 좋은 대답은 호감을 얻고, 값도 후하게 쳐 준다."
 
 msgid "Ride"
 msgstr "타고 가기"
@@ -8114,6 +8235,10 @@ msgstr "밧줄 틀"
 msgid "Rough"
 msgstr "노숙"
 
+#. data/road_events.json: beer_balls.text (an event on the road; kid friendly, plain words)
+msgid "Round men under a \"Beer Balls\" sign want \"beer money\". Half the bandits around here use the name, so who knows who they really are."
+msgstr "\"비어 볼스\" 간판 아래 통통한 남자들이 \"맥주값\"을 달라고 한다. 이 근처 도적 절반이 이 이름을 쓰니, 진짜 누군지는 아무도 모른다."
+
 #. data/achievements.json: roundie_friend.name
 msgid "Roundie Friend"
 msgstr "라운디 친구"
@@ -8164,6 +8289,9 @@ msgstr "냅다 뛰어"
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
+#. data/road_events.json: bagarisa_brothers: a choice (a button)
+#. data/road_events.json: beer_balls: a choice (a button)
+#. data/road_events.json: pps: a choice (a button)
 msgid "Run for it!"
 msgstr "도망쳐!"
 
@@ -8850,6 +8978,10 @@ msgstr "*덜덜* …낚’싯’대’못’잡’겠’어’"
 
 msgid "Share"
 msgstr "공유"
+
+#. data/road_events.json: fallen_tree: a choice (a button)
+msgid "Share a fish"
+msgstr "물고기 나누기"
 
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
@@ -9812,6 +9944,14 @@ msgstr "달콤하고 고소하다: 과일과 고기 꼬치."
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "\"딸이 참 귀엽더군. 돌처럼 푹 자던데. %s까지 다 갚아. 아니면 다음엔 데려간다.\""
 
+#. data/road_events.json: black_magina.title (an event on the road; kid friendly, plain words)
+msgid "Sweet smoke"
+msgstr "달콤한 연기"
+
+#. data/road_events.json: black_magina.text (an event on the road; kid friendly, plain words)
+msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone."
+msgstr "달콤한 연기가 길 위로 퍼지고 시노이의 눈꺼풀이 무거워진다. 블랙 마지나는 여행자를 재워 가방을 뒤지지만, 절대 아무도 다치게 하지 않는다."
+
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "스위트레이크"
@@ -10105,6 +10245,14 @@ msgstr "작은 상품이 걸린 선술집 놀이. 하나당 하룻밤에 한 번
 msgid "TBD"
 msgstr "미정"
 
+#. data/road_events.json: hidden_soreno: a choice (a button)
+msgid "Tell them"
+msgstr "말해 주기"
+
+#. data/road_events.json: bagarisa_brothers: a choice (a button)
+msgid "Tell them the truth, slowly"
+msgstr "천천히 사실대로 말하기"
+
 msgid "Tent"
 msgstr "텐트"
 
@@ -10181,6 +10329,19 @@ msgstr "나리 젤 가게가 라쿠자 덩굴로 만드는 동결 방지 나리 
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
 msgstr "늪의 갑옷 거인. 떠오를 때 작살을 던지고, 물길을 따라 쫓은 뒤 감아올리세요."
 
+#. data/road_events.json: bagarisa_brothers.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.bagarisa.name (a faction from the World Lore, as in Factions.md)
+msgid "The Bagarisa Brothers"
+msgstr "바가리사 브라더스"
+
+#. data/road_events.json: beer_balls.title (an event on the road; kid friendly, plain words)
+msgid "The Beer Balls"
+msgstr "비어 볼스"
+
+#. data/road_events.json: standing.factions.beer_balls.name (a faction from the World Lore, as in Factions.md)
+msgid "The Beer Balls (and alike)"
+msgstr "비어 볼스(와 그 비슷한 무리)"
+
 #. data/junk.json: junk_hotasol_glow.lore (a line about it)
 msgid "The belly paste, for night lamps and nari gels."
 msgstr "배의 빛나는 반죽. 밤 등불과 나리 젤에 쓴다."
@@ -10211,7 +10372,12 @@ msgstr "가장 큰 한 마리가 이긴다."
 msgid "The Black Bathtub"
 msgstr "검은 욕조"
 
+#. data/road_events.json: standing.factions.black_sapphires.name (a faction from the World Lore, as in Factions.md)
+msgid "The Black Sapphires"
+msgstr "블랙 사파이어스"
+
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.wozens.name (a faction from the World Lore, as in Factions.md)
 msgid "The Blue Wozens"
 msgstr "블루 워젠스"
 
@@ -10237,6 +10403,10 @@ msgstr "시노이가 원마다 받는 카드: 길가 여관, 큰길의 모닥불
 
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "제목 아래에서 인사하는 A Husband Out of This World 등장인물들"
+
+#. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
+msgid "The city fee"
+msgstr "도시 요금"
 
 #, c-format
 msgid "The cleaning went wrong: the %s is lost."
@@ -10325,6 +10495,11 @@ msgstr "호위가 어떤 말썽이든 처리해요."
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
 msgstr "쿠무르소가 내는 희미한 초록빛이 그 가죽 조각에 남아 있다. 학자가 사 간다."
 
+#. data/road_events.json: fallen_tree.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.fallen_tree.name (a faction from the World Lore, as in Factions.md)
+msgid "The Fallen Tree"
+msgstr "폴른 트리"
+
 #. data/junk.json: junk_magatum_belly.lore (a line about it)
 msgid "The fatty cut; the most expensive part of any fish in Sanbi."
 msgstr "기름진 부위. 산비에서 어느 물고기든 가장 비싼 부분."
@@ -10390,6 +10565,10 @@ msgstr "경비병이 사채업자의 협박 소식을 들었어요. 포웨이가
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
 msgstr "머리의 접시. 물에 빠지지 않게 해 주는 부적이라고 프리이시 사람들은 말한다."
+
+#. data/road_events.json: standing.factions.hidden_soreno.name (a faction from the World Lore, as in Factions.md)
+msgid "The Hidden Soreno"
+msgstr "히든 소레노"
 
 #. data/styles.json: dawn_sky.about (a look sold at a style shop)
 msgid "The home screen at first light."
@@ -10536,6 +10715,11 @@ msgstr "반지에 박은 진주. 진주 반지로 팔려서, 따로따로보다 
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "진주가 아래 반지 위에서 흔들려요. 반지 한가운데 위에 오면 탭해서 박아요."
 
+#. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
+msgid "The PPs"
+msgstr "PPs"
+
 #. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "프타이나의 웅웅거림에 나침반도 키잡이의 머리도 빙글빙글 돈다. 나침반은 소용없다. 가운데에서 왼쪽이나 오른쪽으로 밀어 뱃머리를 돌리세요. 등대의 불빛을 향해 가고, 바위에 부서지는 파도 소리에서 멀어지세요 (그쪽에 흰 물결이 보입니다)."
@@ -10640,6 +10824,10 @@ msgstr "마을 시장: 물고기를 팔고, 장비, 야영 도구, 스틴, 에�
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "이 마을만의 요리, 세계관 설정에서. 여기서 먹으면 바로 기력이 돌아오고, 포장한 간식은 다음 낚시 중에 먹는다."
 
+#. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
+msgid "The Triangle Lovers"
+msgstr "트라이앵글 러버스"
+
 msgid "The True King's blessing"
 msgstr "진정한 왕의 축복"
 
@@ -10692,6 +10880,10 @@ msgstr "고수탐 씨앗을 둘러싼 하얀 과육. 조심히 까면 바닐라�
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "모든 등장인물이 당신에게 고개 숙여 인사해요. #HusbandOutWorld 시리즈 속 시노이보다 훨씬 잘했어요."
+
+#. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
+msgid "The Wood People (bandits)"
+msgstr "우드 피플(도적)"
 
 #, c-format
 msgid "The word went cold: no legendary %s was landed at %s in time."
@@ -10770,8 +10962,40 @@ msgstr "배낭에 자리가 없어요."
 msgid "There's no toy store here."
 msgstr "여기에는 장난감 가게가 없다."
 
+#. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
+msgid "They know you: a tusk handshake, and you're on your way"
+msgstr "아는 사이: 엄니 악수 한 번이면 가던 길 가면 된다"
+
+#. data/road_events.json: standing.factions.triangle_lovers.friend (a choice, a button: they know Sinoi)
+msgid "They know you: no fee for a well-behaved visitor"
+msgstr "아는 사이: 얌전한 방문객은 요금 면제"
+
+#. data/road_events.json: standing.factions.black_magina.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they let you walk on, wide awake"
+msgstr "아는 사이: 정신 말짱한 채로 보내 준다"
+
+#. data/road_events.json: standing.factions.beer_balls.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they raise a mug and let you pass"
+msgstr "아는 사이: 잔을 들어 올리고 지나가게 해 준다"
+
+#. data/road_events.json: standing.factions.fallen_tree.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they show you a short cut"
+msgstr "아는 사이: 지름길을 알려 준다"
+
+#. data/road_events.json: standing.factions.pps.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they wave and ask after Itanema"
+msgstr "아는 사이: 손을 흔들며 이타네마 안부를 묻는다"
+
 msgid "They know you: they wave you through"
 msgstr "아는 사이예요: 손짓으로 지나가게 해 줘요"
+
+#. data/road_events.json: standing.factions.black_magina.about (what standing with them does, in the Journal)
+msgid "They put travellers to sleep to search their bags, and never hurt anyone. Leaving them a fish earns their favour, and they let him walk on wide awake."
+msgstr "여행자를 재워 가방을 뒤지지만, 절대 아무도 다치게 하지 않는다. 물고기를 두고 가면 호감을 얻고, 정신 말짱한 채로 보내 준다."
+
+#. data/road_events.json: standing.factions.triangle_lovers.about (what standing with them does, in the Journal)
+msgid "They run Triangle City from the shadows. Paying the \"city fee\" earns their favour, and the next fee is smaller."
+msgstr "그림자 속에서 트라이앵글 시티를 쥐고 있다. \"도시 요금\"을 내면 호감을 얻고, 다음 요금은 줄어든다."
 
 msgid "They won!"
 msgstr "상대가 이겼다!"
@@ -11271,6 +11495,10 @@ msgstr "커다란 유리 같은 눈이 올빼미처럼 마주 봐요. 산사람�
 msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
 msgstr "고무 덩굴 두 가닥을 손으로 꼬아 만든 더 튼튼한 밧줄. 배를 매고, 그물을 짜고, 묶는 데 써요."
 
+#. data/road_events.json: bagarisa_brothers.text (an event on the road; kid friendly, plain words)
+msgid "Two men in bright red block the road, fists up: \"Guilty until proven innocent!\" They want to know where Sinoi's catch came from."
+msgstr "새빨간 옷의 남자 둘이 주먹을 들고 길을 막는다. \"무죄가 증명될 때까지는 유죄다!\" 시노이가 잡은 물고기가 어디서 났는지 알고 싶어 한다."
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "진주 두 알 호스텔"
@@ -11367,6 +11595,10 @@ msgstr "길에서 저절로 써요. 흔들면 횃불이 돼요: 밤의 블루 �
 #. data/itanema.json: moods.very_sad
 msgid "Very sad"
 msgstr "아주 슬픔"
+
+#. data/road_events.json: standing.factions.bagarisa.about (what standing with them does, in the Journal)
+msgid "Vigilantes who think everyone's guilty until proven innocent. Answering them straight earns their trust, and the ones who know him shake on it and let him pass."
+msgstr "무죄가 증명될 때까지 모두 유죄라고 믿는 자경단. 솔직하게 대답하면 신뢰를 얻고, 아는 사이면 악수하고 지나가게 해 준다."
 
 #. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
 msgid "Village Festival"
@@ -11807,6 +12039,10 @@ msgstr "윙가레스트 호수 컵"
 msgid "Winter"
 msgstr "겨울"
 
+#. data/road_events.json: fallen_tree: a choice (a button)
+msgid "Wish them luck and walk on"
+msgstr "행운을 빌어 주고 계속 걷기"
+
 msgid "With it"
 msgstr "넣으면"
 
@@ -11816,6 +12052,14 @@ msgstr "금단"
 
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
+
+#. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
+msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
+msgstr "여자와 아이들을 지키는 여성 모험가들, 가끔은 잘못 판단한다. 해명하면 신뢰를 얻고, 아는 사이면 이타네마 안부만 묻는다."
+
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "인식표를 단 여성 모험가들이 시노이를 에워싼다. 어떤 남자가 아이 장난감을 들고 도망친다는 말을 들었단다. 그건 그가 이타네마에게 가져가는 선물이다."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
@@ -12011,6 +12255,10 @@ msgstr "포웨이에 갚을 돈 %s"
 #, c-format
 msgid "You owe him %s"
 msgstr "그에게 갚을 돈 %s"
+
+#. data/road_events.json: hidden_soreno: a choice (a button)
+msgid "You saw nobody"
+msgstr "아무도 못 봤어"
 
 msgid "You win the board!"
 msgstr "판은 당신 것!"

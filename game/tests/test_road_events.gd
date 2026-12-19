@@ -26,8 +26,10 @@ func _init() -> void:
 			if r.kind == "encounter":
 				encounters += 1
 				var e := RoadEvents.event(str(r.id))
-				var region := str(RoadEvents.leg_at(trip, int(r.i)).region)
-				_check((e.regions as Array).has(region), "%s happens in its own region (%s)" % [r.id, region])
+				var leg := RoadEvents.leg_at(trip, int(r.i))
+				var region := str(leg.region)
+				var here := RoadEvents.ground(leg)   # a faction's event: on its ground (#983)
+				_check(RoadEvents.can_meet(e, region, here.get("factions") if here.has("factions") else null), "%s happens in its own region (%s)" % [r.id, region])
 			else:
 				omens += 1
 		circles += int(trip.circles)

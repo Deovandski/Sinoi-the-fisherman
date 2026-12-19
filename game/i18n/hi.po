@@ -150,6 +150,14 @@ msgstr "जहाज़ पर बर्थ (मुफ़्त)"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "घुमंतू व्यापारियों के कारवाँ ने एक बड़ा अलाव जला रखा है। वे सिनोई को बुलाते हैं: शोरबा है, गाने हैं और आग के पास जगह है।"
 
+#. data/road_events.json: red_winga.title (an event on the road; kid friendly, plain words)
+msgid "A charming stranger"
+msgstr "एक आकर्षक अजनबी"
+
+#. data/road_events.json: red_winga.text (an event on the road; kid friendly, plain words)
+msgid "A charming stranger buys Sinoi a cup of tea by the road and asks about everyone he knows. \"We are here to please you.\""
+msgstr "एक आकर्षक अजनबी सड़क किनारे सिनोई को एक प्याला चाय पिलाता है और उसके हर जानने वाले के बारे में पूछता है। «हम यहाँ आपको खुश करने के लिए हैं।»"
+
 #. data/junk.json: junk_cocona_shell.lore (a line about it)
 msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
 msgstr "कोकोना का खोल जिसे किसी ने पीने के बाद धारा में छोड़ दिया, जैसे डेल्टाक्रॉस के ड्रिंक फ़्लोटर करते हैं। कुछ लोग इसे प्याले की तरह इस्तेमाल करते हैं।"
@@ -454,6 +462,10 @@ msgstr "सोने की एक डली, न जाने कहाँ स�
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "एक मागाटुम जो सिर्फ़ रात में निकलती है। इसकी लड़ाई बीच में चरम पर होती है, और चरम ऊँचा है।"
 
+#. data/road_events.json: triangle_lovers.text (an event on the road; kid friendly, plain words)
+msgid "A man with a metal badge says Triangle likes well-behaved visitors, and that well-behaved visitors pay the city fee."
+msgstr "धातु का बिल्ला लगाए एक आदमी कहता है कि ट्राइएंगल को शरीफ़ मेहमान पसंद हैं, और शरीफ़ मेहमान शहर का शुल्क देते हैं।"
+
 #. data/gear.json: camp_fost_pavilion.about
 msgid "A merchant's travelling tent, with a cot and fost stone lamps. Almost an inn."
 msgstr "एक व्यापारी का सफ़री तंबू, खाट और फ़ॉस्ट पत्थर के लैंपों के साथ। लगभग एक सराय।"
@@ -590,6 +602,10 @@ msgstr "जाल में एक बटुआ: %s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "एक फुर्तीली धारीदार छोटी मछली, जो दिनभर फँसती है और जल्दी थक जाती है।"
 
+#. data/road_events.json: hidden_soreno.title (an event on the road; kid friendly, plain words)
+msgid "A quiet stranger"
+msgstr "एक चुप अजनबी"
+
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "हिफ़ूना के ज़हर से मुड़ी राकूजा बेल। सभी हैश पौधों की तरह किसी काम की नहीं: इसे सिर्फ़ वैज्ञानिक ख़रीदते हैं, अजूबे के तौर पर।"
@@ -679,6 +695,14 @@ msgstr "एक सनबी जो छोटी रह गई और अपन�
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
 msgstr "रेतीले तूफ़ान ने सड़क ढक दी है। सिनोई को कुछ नहीं दिखता।"
+
+#. data/road_events.json: black_sapphires.text (an event on the road; kid friendly, plain words)
+msgid "A Sapphire adventurer watches Sinoi for a long time, then walks on. People whisper that the Black Sapphires make people disappear."
+msgstr "एक सफ़ायर साहसी देर तक सिनोई को घूरता है, फिर चला जाता है। लोग फुसफुसाते हैं कि ब्लैक सफ़ायर्स लोगों को गायब कर देते हैं।"
+
+#. data/road_events.json: black_sapphires.title (an event on the road; kid friendly, plain words)
+msgid "A Sapphire's stare"
+msgstr "एक सफ़ायर की नज़र"
 
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "रास्ते की मुसीबतों की भनक: पहले कितनी इंतज़ार कर रही हैं, फिर वे क्या हैं, फिर उनसे कैसे बच निकलें।"
@@ -867,6 +891,10 @@ msgstr "स्टीन के बिना एक हफ़्ता: लड़
 #. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
 msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
 msgstr "अच्छे कपड़ों में एक अजनबी एक पक्के सौदे के लिए कुछ गेंदें उधार माँगता है। वह क़सम खाता है कि तिगुना लौटाएगा, खून से दस्तख़त किए अनुबंध पर।"
+
+#. data/road_events.json: hidden_soreno.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks, very quietly, who Sinoi saw on the road today, and pays for a good answer."
+msgstr "अच्छे कपड़ों वाला एक अजनबी बहुत धीमे से पूछता है कि आज सिनोई ने सड़क पर किसे देखा, और अच्छे जवाब के पैसे देता है।"
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "एक व्हाइट राउंडी दूर व्हाइटलैंड से घिसटता हुआ किनारे पर आ गया है। वह व्राकी नहीं बोल सकता, पर आपके बैकपैक को घूरता है और थूथन से समुद्र की ओर इशारा करता है।"
@@ -1082,6 +1110,10 @@ msgstr "उलटी गाड़ी, ठंडी आग, फटी बोर�
 #. data/fish.json: zanfuku.description
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "उल्लू जैसी आँखों वाली रात की मछली। बर्फ़ के नीचे से झटके देकर ऊपर लाओ, फिर सरककर भागते समय उसे धारा के भीतर रखो।"
+
+#. data/road_events.json: standing.factions.black_sapphires.about (what standing with them does, in the Journal)
+msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
+msgstr "फ़ॉरवे की कतारों में एक शहरी किंवदंती। उनकी नज़र के नीचे शिष्ट बने रहना ही बस आपके हाथ में है।"
 
 msgid "Any lake"
 msgstr "कोई भी झील"
@@ -1367,6 +1399,10 @@ msgstr "अल्डेमेरी के खंडहरों से डा�
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "नीली टोपियों वाले डाकू \"दान\" माँगते हैं। वे लड़ने के बजाय आपकी गेंदें लेना पसंद करते हैं।"
 
+#. data/road_events.json: standing.factions.wood_people_guild.about (what standing with them does, in the Journal)
+msgid "Bandits who sell protection from the Wood People, or set the Wood People on those who won't pay. Paying earns their favour, and the fee gets smaller."
+msgstr "डाकू जो वुड पीपल से हिफ़ाज़त बेचते हैं, या जो पैसे न दे उस पर वुड पीपल छोड़ देते हैं। पैसे देने से उनकी मेहरबानी मिलती है, और शुल्क घटता है।"
+
 msgid "Bandits' fake"
 msgstr "डाकुओं की चाल"
 
@@ -1415,6 +1451,10 @@ msgstr "सोने का समय:"
 
 msgid "Before the sharks' threat"
 msgstr "सूदख़ोरों की धमकी से पहले"
+
+#. data/road_events.json: triangle_lovers: a choice (a button)
+msgid "Behave very well instead"
+msgstr "बल्कि बहुत अच्छे से पेश आएँ"
 
 msgid "Behind on Forway and a shark"
 msgstr "फ़ॉरवे और सूदख़ोर दोनों का बकाया"
@@ -1512,6 +1552,10 @@ msgstr "काली स्याही"
 #. data/junk.json: junk_bozumola_ink.lore (a line about it)
 msgid "Black ink for scribes and tattoo artists."
 msgstr "लिपिकों और टैटू बनाने वालों के लिए काली स्याही।"
+
+#. data/road_events.json: standing.factions.black_magina.name (a faction from the World Lore, as in Factions.md)
+msgid "Black Magina"
+msgstr "ब्लैक मजीना"
 
 #. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
 msgid "Black Mead"
@@ -2082,6 +2126,14 @@ msgstr "बीच और किनारा एक साथ!"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "चैंपियन"
+
+#. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
+msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
+msgstr "शहरों के आकर्षक सूचना-दलाल: «हम यहाँ आपको खुश करने के लिए हैं।» बातें करने से उनकी मेहरबानी मिलती है, और वे उसे चाय पिलाते हैं।"
+
+#. data/road_events.json: red_winga: a choice (a button)
+msgid "Chat away"
+msgstr "खूब बातें करें"
 
 msgid "Check out the Github Repo for the open source code! Enjoy! :)"
 msgstr "ओपन सोर्स कोड के लिए GitHub रिपो देखें! मज़े करें! :)"
@@ -3105,6 +3157,10 @@ msgstr "बहती लकड़ी का फ़्रेम"
 msgid "Drink Floaters"
 msgstr "तैरते पेय"
 
+#. data/road_events.json: red_winga: a choice (a button)
+msgid "Drink up and go"
+msgstr "पीकर चल दें"
+
 #. data/restaurants.json: drink_floaters.about (what the dish is)
 msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
 msgstr "कोकोना के खोल में पेय; ख़त्म होने पर खोल को धारा में बहने दो।"
@@ -3389,6 +3445,10 @@ msgstr "सब कुछ मिट जाता है: गेम, उपलब�
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "सिनोई जो कुछ साथ रखता है: उसकी मछलियाँ और उसका सामान। संख्या बताती है कि अंदर कितनी मछलियाँ हैं। खोलने और चीज़ें हिलाने के लिए टैप करें; बेहतर बस्ते में ज़्यादा टैब होते हैं।"
 
+#. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
+msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
+msgstr "भागे हुए पूर्व-साहसी, जिनके निशाने पर फ़ॉरवे के पहरेदार और खज़ाना हैं, मछुआरे नहीं। एक मछली बाँटने से दोस्त बनते हैं, और दोस्त छोटे रास्ते जानते हैं।"
+
 msgid "Exchange rates"
 msgstr "विनिमय दरें"
 
@@ -3398,6 +3458,10 @@ msgstr "थका-हारा"
 
 msgid "Expert"
 msgstr "माहिर"
+
+#. data/road_events.json: pps: a choice (a button)
+msgid "Explain, very carefully"
+msgstr "बहुत सावधानी से समझाएँ"
 
 msgid "Export cancelled."
 msgstr "एक्सपोर्ट रद्द हुआ।"
@@ -4564,6 +4628,10 @@ msgstr "हर यात्रा पर आधा किराया, और �
 msgid "Half the Journal"
 msgstr "आधी डायरी"
 
+#. data/road_events.json: standing.factions.beer_balls.about (what standing with them does, in the Journal)
+msgid "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller."
+msgstr "सड़क के आधे डाकू यही नाम इस्तेमाल करते हैं। उनकी बीयर के पैसे देने से मेहरबानी मिलती है, और अगला «बीयर का पैसा» कम होता है।"
+
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
 msgstr "हाफ़-क्रूरो मेहमान झोंपड़ी"
@@ -5144,6 +5212,10 @@ msgstr "छिलका दबाने के लिए दबाए रखो,
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "हथौड़ा उठाने के लिए दबाए रखो, और जब कील का सिर सुनहरे निशान के नीचे आए तब छोड़ दो। तिरछी चोट कील मोड़ देती है। जो पहले कील ठोक दे, वह जीतता है।"
 
+#. data/road_events.json: black_magina: a choice (a button)
+msgid "Hold your breath and run!"
+msgstr "साँस रोको और भागो!"
+
 msgid "Hold!"
 msgstr "पकड़े रहो!"
 
@@ -5677,6 +5749,10 @@ msgstr "पहरा दो!"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "चलते छल्ले पर उंगली टिकाए रखें। उंगली बॉक्स के नीचे रखें: छुअन ठीक ऊपर वाले कर्सर पर गिनी जाती है।"
 
+#. data/road_events.json: black_sapphires: a choice (a button)
+msgid "Keep your head down and walk"
+msgstr "सिर झुकाकर चलते रहें"
+
 msgid "Keeper up, the rest back down"
 msgstr "अच्छी ऊपर, बाकी नीचे"
 
@@ -5815,6 +5891,10 @@ msgstr "गेंदों से भरा चमड़े का बटुआ"
 #. data/styles.json: leather_journal.name (a look sold at a style shop)
 msgid "Leather cover"
 msgstr "चमड़े का कवर"
+
+#. data/road_events.json: black_magina: a choice (a button)
+msgid "Leave a fish on the road for them"
+msgstr "सड़क पर उनके लिए एक मछली छोड़ दें"
 
 msgid "Leave it to the escort"
 msgstr "रक्षकों पर छोड़ दें"
@@ -6280,6 +6360,10 @@ msgstr "रास्ते में 25 मुठभेड़ों का स�
 #. data/achievements.json: true_king.about
 msgid "Meet the True Sanbi King."
 msgstr "ट्रू सनबी किंग से मिलो।"
+
+#. data/road_events.json: wood_people_guild.text (an event on the road; kid friendly, plain words)
+msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
+msgstr "कोट में बिल्ला छिपाए कुछ आदमी सिनोई को शुल्क लेकर वुड पीपल से हिफ़ाज़त देने की पेशकश करते हैं। मना करे, तो वुड पीपल यूँ ही आ धमक सकते हैं।"
 
 msgid "Merchant hearts"
 msgstr "व्यापारियों के दिल"
@@ -6766,6 +6850,10 @@ msgstr "आज स्टीन नहीं। वह बड़बड़ात�
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "किनारे और चमक नहीं झपकते, और विश्व मानचित्र बिना ज़ूम के खुलता है।"
 
+#. data/road_events.json: wood_people_guild: a choice (a button)
+msgid "No thanks"
+msgstr "नहीं, शुक्रिया"
+
 msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
 msgstr "बैकपैक में कोई खिलौना नहीं। हर खिलौने की दुकान बेचती है: खरीदो और साथ ले चलो चुनो, और यहाँ उसे दो।"
 
@@ -6777,6 +6865,10 @@ msgstr "काँटे तक कोई रास्ता नहीं: नई
 
 msgid "Nobody buys that: toss it"
 msgstr "इसे कोई नहीं ख़रीदता: फेंक दो"
+
+#. data/road_events.json: black_sapphires: a choice (a button)
+msgid "Nod politely"
+msgstr "शिष्टता से सिर हिलाएँ"
 
 msgid "None"
 msgstr "कोई नहीं"
@@ -7437,6 +7529,14 @@ msgstr "फ़ॉरवे का एक क़र्ज़ चुकाएँ�
 msgid "Pay back a loan shark."
 msgstr "एक सूदख़ोर का क़र्ज़ चुकाएँ।"
 
+#. data/road_events.json: wood_people_guild: a choice (a button)
+msgid "Pay for protection"
+msgstr "हिफ़ाज़त के पैसे दें"
+
+#. data/road_events.json: beer_balls: a choice (a button)
+msgid "Pay for their beer"
+msgstr "उनकी बीयर के पैसे दें"
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "पूरा चुकाएँ: %s"
@@ -7444,6 +7544,10 @@ msgstr "पूरा चुकाएँ: %s"
 #, c-format
 msgid "Pay something within %d days, or Forway calls the debt in."
 msgstr "%d दिन के भीतर कुछ चुकाओ, वरना फ़ॉरवे क़र्ज़ वसूल लेगा।"
+
+#. data/road_events.json: triangle_lovers: a choice (a button)
+msgid "Pay the fee"
+msgstr "शुल्क दें"
 
 msgid "Pay the fee and fish here until your energy runs out."
 msgstr "फ़ीस दें और ऊर्जा ख़त्म होने तक यहाँ मछली पकड़ें।"
@@ -7472,6 +7576,7 @@ msgstr "क़तार तोड़ने के लिए पैसे दे�
 msgid "Pay what you have: %s"
 msgstr "जितना है उतना चुकाएँ: %s"
 
+#. data/road_events.json: standing.factions.wozens.about (what standing with them does, in the Journal)
 msgid "Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it."
 msgstr "ब्लू वोज़ेन्स को पैसे देने से उनकी मेहरबानी मिलती है, और उनका \"दान\" घटता है। उनसे भागने पर वह खो जाती है।"
 
@@ -7723,6 +7828,10 @@ msgstr "इनाम: %d पर्ल।"
 msgid "Prize: %s."
 msgstr "इनाम: %s।"
 
+#. data/road_events.json: wood_people_guild.title (an event on the road; kid friendly, plain words)
+msgid "Protection money"
+msgstr "हिफ़ाज़त का पैसा"
+
 #. data/photo.json: poses.proud (a pose for the Journal's photo)
 msgid "Proud"
 msgstr "गर्व से"
@@ -7817,6 +7926,10 @@ msgstr "गेम से बाहर निकलें"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "हिल’ना’बंद’कर’, म’छली’!"
+
+#. data/road_events.json: fallen_tree.text (an event on the road; kid friendly, plain words)
+msgid "Ragged ex-adventurers step out of the trees. They're after Forway's guards and treasure, not fishermen, but they look hungry."
+msgstr "फटेहाल पूर्व-साहसी पेड़ों से निकल आते हैं। उनके निशाने पर फ़ॉरवे के पहरेदार और खज़ाना हैं, मछुआरे नहीं, पर वे भूखे लगते हैं।"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -7938,6 +8051,10 @@ msgstr "सफ़ेद पर लाल, वह तैरनी जिससे
 msgid "Red silk line"
 msgstr "लाल रेशम की डोर"
 
+#. data/road_events.json: standing.factions.red_winga.name (a faction from the World Lore, as in Factions.md)
+msgid "Red Winga"
+msgstr "रेड विंगा"
+
 msgid "Reduce flashing and motion"
 msgstr "झपकना और हलचल कम करें"
 
@@ -8027,6 +8144,10 @@ msgstr "इनाम: %s"
 
 msgid "Ribbons"
 msgstr "रिबन"
+
+#. data/road_events.json: standing.factions.hidden_soreno.about (what standing with them does, in the Journal)
+msgid "Rich Forway's quiet agents. A good answer earns their favour, and they pay well for it."
+msgstr "फ़ॉरवे के अमीरों के चुपचाप एजेंट। अच्छा जवाब उनकी मेहरबानी पाता है, और वे उसके अच्छे पैसे देते हैं।"
 
 msgid "Ride"
 msgstr "सवारी"
@@ -8167,6 +8288,10 @@ msgstr "रस्सी का फ़्रेम"
 msgid "Rough"
 msgstr "खुले में"
 
+#. data/road_events.json: beer_balls.text (an event on the road; kid friendly, plain words)
+msgid "Round men under a \"Beer Balls\" sign want \"beer money\". Half the bandits around here use the name, so who knows who they really are."
+msgstr "«बीयर बॉल्स» के बोर्ड के नीचे गोल-मटोल आदमी «बीयर का पैसा» माँगते हैं। यहाँ के आधे डाकू यही नाम इस्तेमाल करते हैं, तो कौन जाने वे असल में कौन हैं।"
+
 #. data/achievements.json: roundie_friend.name
 msgid "Roundie Friend"
 msgstr "राउंडी का दोस्त"
@@ -8217,6 +8342,9 @@ msgstr "भागो!"
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
+#. data/road_events.json: bagarisa_brothers: a choice (a button)
+#. data/road_events.json: beer_balls: a choice (a button)
+#. data/road_events.json: pps: a choice (a button)
 msgid "Run for it!"
 msgstr "भागो!"
 
@@ -8908,6 +9036,10 @@ msgstr "*काँपता है* …छड़ी’पकड़’ी’न�
 
 msgid "Share"
 msgstr "शेयर करें"
+
+#. data/road_events.json: fallen_tree: a choice (a button)
+msgid "Share a fish"
+msgstr "एक मछली बाँटें"
 
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
@@ -9873,6 +10005,14 @@ msgstr "मीठा और मेवे जैसा: सींक पर फ�
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "\"प्यारी बिटिया है तुम्हारी। पत्थर जैसी गहरी नींद सोती है। %s तक सब चुका दो, वरना अगली बार हम उसे ले जाएँगे।\""
 
+#. data/road_events.json: black_magina.title (an event on the road; kid friendly, plain words)
+msgid "Sweet smoke"
+msgstr "मीठा धुआँ"
+
+#. data/road_events.json: black_magina.text (an event on the road; kid friendly, plain words)
+msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone."
+msgstr "मीठा धुआँ सड़क पर फैलता है और सिनोई की पलकें भारी हो जाती हैं। ब्लैक मजीना यात्रियों को सुलाकर उनके थैले टटोलते हैं, पर कभी किसी को चोट नहीं पहुँचाते।"
+
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "स्वीटलेक"
@@ -10166,6 +10306,14 @@ msgstr "शराबख़ाने के खेल, छोटे इनाम 
 msgid "TBD"
 msgstr "तय नहीं"
 
+#. data/road_events.json: hidden_soreno: a choice (a button)
+msgid "Tell them"
+msgstr "उन्हें बता दें"
+
+#. data/road_events.json: bagarisa_brothers: a choice (a button)
+msgid "Tell them the truth, slowly"
+msgstr "धीरे-धीरे सच बताएँ"
+
 msgid "Tent"
 msgstr "तंबू"
 
@@ -10242,6 +10390,19 @@ msgstr "नरी जेल की दुकान राकूजा बेल 
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
 msgstr "दलदल का कवचधारी दानव। ऊपर आए तो भाला मारो, नहर में उसका पीछा करो, फिर खींचो।"
 
+#. data/road_events.json: bagarisa_brothers.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.bagarisa.name (a faction from the World Lore, as in Factions.md)
+msgid "The Bagarisa Brothers"
+msgstr "बागरीसा ब्रदर्स"
+
+#. data/road_events.json: beer_balls.title (an event on the road; kid friendly, plain words)
+msgid "The Beer Balls"
+msgstr "बीयर बॉल्स"
+
+#. data/road_events.json: standing.factions.beer_balls.name (a faction from the World Lore, as in Factions.md)
+msgid "The Beer Balls (and alike)"
+msgstr "बीयर बॉल्स (और उनके जैसे)"
+
 #. data/junk.json: junk_hotasol_glow.lore (a line about it)
 msgid "The belly paste, for night lamps and nari gels."
 msgstr "पेट का लेप, रात के दीयों और नरी जेल के लिए।"
@@ -10272,7 +10433,12 @@ msgstr "सबसे बड़ी एक मछली जीतती है।"
 msgid "The Black Bathtub"
 msgstr "काला टब"
 
+#. data/road_events.json: standing.factions.black_sapphires.name (a faction from the World Lore, as in Factions.md)
+msgid "The Black Sapphires"
+msgstr "ब्लैक सफ़ायर्स"
+
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.wozens.name (a faction from the World Lore, as in Factions.md)
 msgid "The Blue Wozens"
 msgstr "ब्लू वोज़ेन्स"
 
@@ -10298,6 +10464,10 @@ msgstr "वह कार्ड जो सिनोई को हर घेरे
 
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "शीर्षक के नीचे झुकते A Husband Out of This World के किरदार"
+
+#. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
+msgid "The city fee"
+msgstr "शहर का शुल्क"
 
 #, c-format
 msgid "The cleaning went wrong: the %s is lost."
@@ -10386,6 +10556,11 @@ msgstr "रक्षक हर मुसीबत सँभाल लेता �
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
 msgstr "कुमुर्सो की हल्की हरी चमक, उसकी खाल के एक टुकड़े में क़ैद। वैज्ञानिक इसे ख़रीदते हैं।"
 
+#. data/road_events.json: fallen_tree.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.fallen_tree.name (a faction from the World Lore, as in Factions.md)
+msgid "The Fallen Tree"
+msgstr "फ़ॉलन ट्री"
+
 #. data/junk.json: junk_magatum_belly.lore (a line about it)
 msgid "The fatty cut; the most expensive part of any fish in Sanbi."
 msgstr "चर्बी वाला टुकड़ा; सनबी में किसी भी मछली का सबसे महँगा हिस्सा।"
@@ -10451,6 +10626,10 @@ msgstr "पहरेदार ने सूदख़ोरों की धम�
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
 msgstr "सिर की प्लेट; फ़्रीइश के लोग कहते हैं डूबने से बचाने वाला ताबीज़।"
+
+#. data/road_events.json: standing.factions.hidden_soreno.name (a faction from the World Lore, as in Factions.md)
+msgid "The Hidden Soreno"
+msgstr "हिडन सोरेनो"
 
 #. data/styles.json: dawn_sky.about (a look sold at a style shop)
 msgid "The home screen at first light."
@@ -10597,6 +10776,11 @@ msgstr "अंगूठी में जड़ा मोती। मोती �
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "मोती नीचे की अंगूठी के ऊपर झूलता है। जब वह अंगूठी के बीच के ऊपर हो तब जड़ने के लिए टैप करो।"
 
+#. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
+msgid "The PPs"
+msgstr "PPs"
+
 #. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "प्टाइना की गूँज कम्पास और पतवार वाले का सिर दोनों घुमा देती है। कम्पास किसी काम का नहीं। नाव का मुँह मोड़ने के लिए बीच से बाएँ या दाएँ स्लाइड करो। प्रकाशस्तंभ की चमक की ओर चलो, और चट्टानों पर लहरों की आवाज़ से दूर (उस तरफ़ टूटती लहरें दिखती हैं)।"
@@ -10701,6 +10885,10 @@ msgstr "शहर का बाज़ार: मछली बेचें, स�
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "इस शहर के अपने पकवान, संसार से। यहाँ का खाना अभी ऊर्जा लौटाता है; पैक किया नाश्ता अगली मछली पकड़ने की यात्रा में खाया जाता है।"
 
+#. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
+msgid "The Triangle Lovers"
+msgstr "ट्राइएंगल लवर्स"
+
 msgid "The True King's blessing"
 msgstr "ट्रू किंग का आशीर्वाद"
 
@@ -10754,6 +10942,10 @@ msgstr "गोसुटम के बीजों के चारों ओर 
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "पूरी कास्ट आपके आगे झुकती है। आपने #HusbandOutWorld सीरीज़ के सिनोई से कहीं बेहतर किया।"
+
+#. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
+msgid "The Wood People (bandits)"
+msgstr "वुड पीपल (डाकू)"
 
 #, c-format
 msgid "The word went cold: no legendary %s was landed at %s in time."
@@ -10832,8 +11024,40 @@ msgstr "बैकपैक में जगह नहीं है।"
 msgid "There's no toy store here."
 msgstr "यहाँ खिलौनों की कोई दुकान नहीं है।"
 
+#. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
+msgid "They know you: a tusk handshake, and you're on your way"
+msgstr "वे आपको जानते हैं: दाँतों वाला हाथ मिलाया, और आप चल दिए"
+
+#. data/road_events.json: standing.factions.triangle_lovers.friend (a choice, a button: they know Sinoi)
+msgid "They know you: no fee for a well-behaved visitor"
+msgstr "वे आपको जानते हैं: शरीफ़ मेहमान से कोई शुल्क नहीं"
+
+#. data/road_events.json: standing.factions.black_magina.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they let you walk on, wide awake"
+msgstr "वे आपको जानते हैं: आपको पूरी तरह जागते हुए जाने देते हैं"
+
+#. data/road_events.json: standing.factions.beer_balls.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they raise a mug and let you pass"
+msgstr "वे आपको जानते हैं: जाम उठाकर आपको जाने देते हैं"
+
+#. data/road_events.json: standing.factions.fallen_tree.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they show you a short cut"
+msgstr "वे आपको जानते हैं: आपको छोटा रास्ता दिखाते हैं"
+
+#. data/road_events.json: standing.factions.pps.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they wave and ask after Itanema"
+msgstr "वे आपको जानती हैं: हाथ हिलाकर इटानेमा का हाल पूछती हैं"
+
 msgid "They know you: they wave you through"
 msgstr "वे आपको जानते हैं: हाथ हिलाकर जाने देते हैं"
+
+#. data/road_events.json: standing.factions.black_magina.about (what standing with them does, in the Journal)
+msgid "They put travellers to sleep to search their bags, and never hurt anyone. Leaving them a fish earns their favour, and they let him walk on wide awake."
+msgstr "वे यात्रियों को सुलाकर उनके थैले टटोलते हैं, और कभी किसी को चोट नहीं पहुँचाते। उनके लिए मछली छोड़ने से मेहरबानी मिलती है, और वे उसे पूरी तरह जागते हुए जाने देते हैं।"
+
+#. data/road_events.json: standing.factions.triangle_lovers.about (what standing with them does, in the Journal)
+msgid "They run Triangle City from the shadows. Paying the \"city fee\" earns their favour, and the next fee is smaller."
+msgstr "वे परदे के पीछे से ट्राइएंगल सिटी चलाते हैं। «शहर का शुल्क» देने से उनकी मेहरबानी मिलती है, और अगला शुल्क कम होता है।"
 
 msgid "They won!"
 msgstr "वे जीत गए!"
@@ -11333,6 +11557,10 @@ msgstr "दो बड़ी काँच जैसी आँखें उल्�
 msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
 msgstr "रबर बेल के दो टुकड़े हाथ से गूँथकर बनी ज़्यादा मज़बूत रस्सी, नाव बाँधने, जाल और कसने के लिए।"
 
+#. data/road_events.json: bagarisa_brothers.text (an event on the road; kid friendly, plain words)
+msgid "Two men in bright red block the road, fists up: \"Guilty until proven innocent!\" They want to know where Sinoi's catch came from."
+msgstr "चटक लाल कपड़ों में दो आदमी मुट्ठियाँ ताने रास्ता रोकते हैं: «बेगुनाही साबित होने तक दोषी!» वे जानना चाहते हैं कि सिनोई की मछलियाँ कहाँ से आईं।"
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "दो मोती हॉस्टल"
@@ -11429,6 +11657,10 @@ msgstr "रास्ते में अपने आप इस्तेमा�
 #. data/itanema.json: moods.very_sad
 msgid "Very sad"
 msgstr "बहुत उदास"
+
+#. data/road_events.json: standing.factions.bagarisa.about (what standing with them does, in the Journal)
+msgid "Vigilantes who think everyone's guilty until proven innocent. Answering them straight earns their trust, and the ones who know him shake on it and let him pass."
+msgstr "खुद इंसाफ़ करने वाले, जिनके लिए हर कोई बेगुनाही साबित होने तक दोषी है। सीधा जवाब देने से उनका भरोसा मिलता है, और जो उसे जानते हैं वे हाथ मिलाकर जाने देते हैं।"
 
 #. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
 msgid "Village Festival"
@@ -11872,6 +12104,10 @@ msgstr "विंगारेस्ट झील कप"
 msgid "Winter"
 msgstr "सर्दी"
 
+#. data/road_events.json: fallen_tree: a choice (a button)
+msgid "Wish them luck and walk on"
+msgstr "शुभकामनाएँ देकर आगे बढ़ें"
+
 msgid "With it"
 msgstr "इसके साथ"
 
@@ -11881,6 +12117,14 @@ msgstr "छटपटाहट"
 
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
+
+#. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
+msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
+msgstr "महिला साहसी जो औरतों और बच्चों का ध्यान रखती हैं, और कभी-कभी गलत समझ बैठती हैं। सफ़ाई देने से उनका भरोसा मिलता है, और जो उसे जानती हैं वे बस इटानेमा का हाल पूछती हैं।"
+
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "पहचान-पट्टियाँ पहनी महिला साहसी सिनोई को घेर लेती हैं: किसी ने कहा कि एक आदमी किसी बच्चे का खिलौना लेकर भाग रहा है। यह वह तोहफ़ा है जो वह इटानेमा के लिए घर ले जा रहा है।"
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
@@ -12077,6 +12321,10 @@ msgstr "आप पर फ़ॉरवे का %s बकाया है"
 #, c-format
 msgid "You owe him %s"
 msgstr "आप पर उसका %s बकाया है"
+
+#. data/road_events.json: hidden_soreno: a choice (a button)
+msgid "You saw nobody"
+msgstr "आपने किसी को नहीं देखा"
 
 msgid "You win the board!"
 msgstr "बोर्ड तुम्हारा!"

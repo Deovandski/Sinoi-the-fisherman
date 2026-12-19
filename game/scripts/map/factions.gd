@@ -9,14 +9,76 @@ extends RefCounted
 ## pay more for a fish. The Cruros' standing is the Cruro hearts of #959.
 ## Forway's loans count too (Deovandski, on #982): one paid off before Forway
 ## calls it in earns a heart's worth, and a debt called in costs two.
+## Every faction on the lore map counts since #983 (road_events.json
+## "standing" › "factions"): their events happen on their ground, a heart
+## makes a faction's toll smaller, and with enough hearts ("friend") they
+## know him and let him pass. The Journal shows Forway, the Cruros and the
+## Wozens always, and each other faction once he has met it.
 ##
-##   Factions.hearts(save, "forway")         # 0..max (also "wozens", "cruros")
+##   Factions.hearts(save, "forway")         # 0..max (also "cruros" and each faction's id)
+##   Factions.of_event(event)                # the faction's id an event belongs to, "" none
+##   Factions.met(save, "pps")               # he has met them on the road
 ##   Factions.dress(save, event, choices)    # the event's choices as his standing makes them
 ##   Factions.chose(save, choice, won)       # what a choice earned (won: null for a plain choice)
 ##
-## In the save, play.standing: {"forway": points, "wozens": points}.
+## In the save, play.standing: {who: points}; a faction he has met is there,
+## at 0 points if he earned none.
 
-const WHO := ["forway", "wozens", "cruros"]
+## Forway and the Cruros; the rest come from road_events.json (`who()`).
+const WHO := ["forway", "cruros"]
+## Shown in the Journal before he meets them.
+const ALWAYS := ["forway", "wozens", "cruros"]
+
+
+## Every faction he can have standing with: Forway, the Cruros, then the lore
+## map's factions in road_events.json's order.
+static func who() -> Array:
+	var out: Array = WHO.duplicate()
+	for f in factions():
+		out.append(str(f.id))
+	return out
+
+
+## The lore map's factions as the game knows them (road_events.json).
+static func factions() -> Array:
+	return rules().get("factions", [])
+
+
+static func faction(id: String) -> Dictionary:
+	for f in factions():
+		if str(f.id) == id:
+			return f
+	return {}
+
+
+## The faction's id an event belongs to (its "faction", a lore id), "" none.
+static func of_event(e: Dictionary) -> String:
+	var lore := str(e.get("faction", ""))
+	if lore == "":
+		return ""
+	for f in factions():
+		if str(f.get("lore", "")) == lore:
+			return str(f.id)
+	return ""
+
+
+## He has met `who` on the road: from now on the Journal shows them.
+static func meet(save: Dictionary, who: String) -> void:
+	if who == "" or who == "cruros":
+		return
+	var table: Dictionary = save.play.get("standing", {})
+	if not table.has(who):
+		table[who] = 0
+	save.play["standing"] = table
+
+
+static func met(save: Dictionary, who: String) -> bool:
+	return ALWAYS.has(who) or (save.get("play", {}).get("standing", {}) as Dictionary).has(who)
+
+
+## The factions the Journal shows: the three always, then the ones he met.
+static func shown(save: Dictionary) -> Array:
+	return who().filter(func(w): return met(save, str(w)))
 
 
 static func rules() -> Dictionary:
@@ -58,13 +120,17 @@ static func dress(save: Dictionary, e: Dictionary, choices: Array) -> Array:
 	var r := rules()
 	var out := []
 	var id := str(e.get("id", ""))
+	var who := of_event(e)
 	if id == "forway_patrol" and hearts(save, "forway") >= int(r.get("forway_wave", 2)):
 		out.append({"text": TranslationServer.translate("They know you: they wave you through"), "do": {}, "standing": {"forway": 1}})
+	var friend: Dictionary = faction(who).get("friend", {})
+	if not friend.is_empty() and hearts(save, who) >= int(friend.get("hearts", 99)):
+		out.append({"text": TranslationServer.translate(str(friend.text)), "do": (friend.get("do", {}) as Dictionary).duplicate(true), "standing": {who: 1}})
 	for c in choices:
 		var d: Dictionary = (c as Dictionary).duplicate(true)
 		var effects: Dictionary = d.get("do", {})
-		if id.begins_with("blue_wozens") and effects.has("pearls_pct"):
-			var cut := clampf(1.0 - float(r.get("wozen_discount", 0.15)) * hearts(save, "wozens"), float(r.get("wozen_floor", 0.25)), 1.0)
+		if who != "" and effects.has("pearls_pct"):   # a faction's toll, smaller a heart (the Wozens' donation, #969)
+			var cut := clampf(1.0 - float(r.get("toll_discount", 0.15)) * hearts(save, who), float(r.get("toll_floor", 0.25)), 1.0)
 			effects.pearls_pct = float(effects.pearls_pct) * cut
 			effects["min"] = maxi(1, roundi(float(effects.get("min", 0)) * cut))
 		if id == "cruro_hunters" and effects.has("pearls"):
@@ -103,9 +169,9 @@ static func name_of(who: String) -> String:
 	match who:
 		"forway":
 			return TranslationServer.translate("Forway")
-		"wozens":
-			return TranslationServer.translate("The Blue Wozens")
-	return TranslationServer.translate("The Cruros")
+		"cruros":
+			return TranslationServer.translate("The Cruros")
+	return TranslationServer.translate(str(faction(who).get("name", who)))
 
 
 ## What its hearts do, for the Journal.
@@ -113,6 +179,6 @@ static func about(who: String) -> String:
 	match who:
 		"forway":
 			return TranslationServer.translate("Waiting for their patrols, helping them along, or paying back a Forway loan in time earns Forway's trust. Trusted, a patrol waves Sinoi through.")
-		"wozens":
-			return TranslationServer.translate("Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it.")
-	return TranslationServer.translate("Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road.")
+		"cruros":
+			return TranslationServer.translate("Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road.")
+	return TranslationServer.translate(str(faction(who).get("about", "")))

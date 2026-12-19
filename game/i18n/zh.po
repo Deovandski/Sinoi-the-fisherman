@@ -150,6 +150,14 @@ msgstr "船上的铺位（免费）"
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
 msgstr "一支行商车队生起了一大堆篝火。他们招手叫西诺伊过去：有炖菜、有歌，火边还有位置。"
 
+#. data/road_events.json: red_winga.title (an event on the road; kid friendly, plain words)
+msgid "A charming stranger"
+msgstr "迷人的陌生人"
+
+#. data/road_events.json: red_winga.text (an event on the road; kid friendly, plain words)
+msgid "A charming stranger buys Sinoi a cup of tea by the road and asks about everyone he knows. \"We are here to please you.\""
+msgstr "一位迷人的陌生人在路边请西诺伊喝杯茶，打听他认识的每一个人。“我们来这里就是为了让您满意。”"
+
 #. data/junk.json: junk_cocona_shell.lore (a line about it)
 msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
 msgstr "有人喝完后放入溪流的科科纳壳，就像德尔塔克罗斯的漂流饮客那样。有人拿它当杯子。"
@@ -454,6 +462,10 @@ msgstr "一块金子，不知从哪儿被水冲来的。"
 msgid "A Magatum that only comes out at night. Its fight peaks in the middle, and the peak is high."
 msgstr "只在夜里出没的马加图姆。它的搏斗在中间达到顶峰，而且顶峰很高。"
 
+#. data/road_events.json: triangle_lovers.text (an event on the road; kid friendly, plain words)
+msgid "A man with a metal badge says Triangle likes well-behaved visitors, and that well-behaved visitors pay the city fee."
+msgstr "一个戴金属徽章的人说，特赖安格尔喜欢守规矩的访客，而守规矩的访客都会交城市费。"
+
 #. data/gear.json: camp_fost_pavilion.about
 msgid "A merchant's travelling tent, with a cot and fost stone lamps. Almost an inn."
 msgstr "商人的旅行帐篷，有行军床和福斯特石灯。差不多算一家旅店了。"
@@ -589,6 +601,10 @@ msgstr "网里有个钱袋：%s"
 msgid "A quick little striped fish that bites all day and tires fast."
 msgstr "一种带条纹的灵巧小鱼，整天咬钩，很快就没力气。"
 
+#. data/road_events.json: hidden_soreno.title (an event on the road; kid friendly, plain words)
+msgid "A quiet stranger"
+msgstr "沉默的陌生人"
+
 #. data/junk.json: junk_hash_rakuja_vine.lore (a line about it)
 msgid "A Rakuja vine warped by Hifuna's poison. Unfit to use, like all Hash flora: only scientists buy it, as a curio."
 msgstr "一根被希富纳的毒扭曲的拉库贾藤。和所有哈什植物一样没法用：只有科学家会买，当作稀奇玩意儿。"
@@ -678,6 +694,14 @@ msgstr "一条长不大、失去光泽的桑比。城里往水里倒什么它就
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
 msgstr "沙尘暴遮住了路。西诺伊什么也看不见。"
+
+#. data/road_events.json: black_sapphires.text (an event on the road; kid friendly, plain words)
+msgid "A Sapphire adventurer watches Sinoi for a long time, then walks on. People whisper that the Black Sapphires make people disappear."
+msgstr "一名萨菲尔冒险者盯着西诺伊看了很久，然后走开了。人们悄悄说，布莱克萨菲尔斯会让人消失。"
+
+#. data/road_events.json: black_sapphires.title (an event on the road; kid friendly, plain words)
+msgid "A Sapphire's stare"
+msgstr "萨菲尔的注视"
 
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "对路上麻烦的直觉：先知道有多少，再知道是什么，最后知道怎么溜过去。"
@@ -865,6 +889,10 @@ msgstr "一周没有斯廷：搏斗难得多，他睡不好，讨价还价也像
 #. data/road_events.json: stranger_loan.text (an event on the road; kid friendly, plain words)
 msgid "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood."
 msgstr "一个衣着体面的陌生人想借些球去做一笔稳赚的买卖。他发誓会还三倍，立下用血签的契约。"
+
+#. data/road_events.json: hidden_soreno.text (an event on the road; kid friendly, plain words)
+msgid "A well-dressed stranger asks, very quietly, who Sinoi saw on the road today, and pays for a good answer."
+msgstr "一位衣着讲究的陌生人轻声问西诺伊今天在路上见过谁，并为好答案付钱。"
 
 msgid "A White Roundie hauled itself onto the shore, all the way from Whiteland. It can't speak Vraki, but it eyes your backpack and points its snout at the sea."
 msgstr "一只怀特朗迪从遥远的怀特兰爬上了岸。它不会说弗拉基语，但盯着你的背包，用鼻子指向大海。"
@@ -1079,6 +1107,10 @@ msgstr "一辆翻倒的车，一堆冷掉的火，被撕开的麻袋：强盗走
 #. data/fish.json: zanfuku.description
 msgid "An owl-eyed night fish. Jig it up through the ice, then keep it in the current as it glides away."
 msgstr "猫头鹰眼的夜鱼。从冰下把它抖上来，再在它滑走时让它留在水流里。"
+
+#. data/road_events.json: standing.factions.black_sapphires.about (what standing with them does, in the Journal)
+msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
+msgstr "福威内部的一个都市传说。在他们的注视下保持礼貌，是谁都能做的全部。"
 
 msgid "Any lake"
 msgstr "任何湖泊"
@@ -1362,6 +1394,10 @@ msgstr "强盗从阿尔德梅里的废墟里爬出来。他们想要西诺伊的
 msgid "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight."
 msgstr "戴蓝帽子的强盗要一笔“捐款”。比起打架，他们更想拿走你的球。"
 
+#. data/road_events.json: standing.factions.wood_people_guild.about (what standing with them does, in the Journal)
+msgid "Bandits who sell protection from the Wood People, or set the Wood People on those who won't pay. Paying earns their favour, and the fee gets smaller."
+msgstr "出售“防伍德皮普尔保护”的盗匪，谁不付钱就把伍德皮普尔引过去。付钱能赢得他们的好感，费用也会变少。"
+
 msgid "Bandits' fake"
 msgstr "强盗的假信号"
 
@@ -1410,6 +1446,10 @@ msgstr "睡觉："
 
 msgid "Before the sharks' threat"
 msgstr "高利贷威胁之前"
+
+#. data/road_events.json: triangle_lovers: a choice (a button)
+msgid "Behave very well instead"
+msgstr "干脆表现得特别乖"
 
 msgid "Behind on Forway and a shark"
 msgstr "拖欠福威和高利贷"
@@ -1507,6 +1547,10 @@ msgstr "黑墨"
 #. data/junk.json: junk_bozumola_ink.lore (a line about it)
 msgid "Black ink for scribes and tattoo artists."
 msgstr "给抄写员和纹身师用的黑墨。"
+
+#. data/road_events.json: standing.factions.black_magina.name (a faction from the World Lore, as in Factions.md)
+msgid "Black Magina"
+msgstr "布莱克玛吉纳"
 
 #. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
 msgid "Black Mead"
@@ -2077,6 +2121,14 @@ msgstr "中心和边缘同时按！"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "冠军"
+
+#. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
+msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
+msgstr "城里迷人的情报贩子：“我们来这里就是为了让您满意。”聊天能赢得他们的好感，他们还会请他喝茶。"
+
+#. data/road_events.json: red_winga: a choice (a button)
+msgid "Chat away"
+msgstr "尽情聊天"
 
 msgid "Check out the Github Repo for the open source code! Enjoy! :)"
 msgstr "去 GitHub 仓库看看开源代码吧！玩得开心！:)"
@@ -3068,6 +3120,10 @@ msgstr "浮木框"
 msgid "Drink Floaters"
 msgstr "漂流饮料"
 
+#. data/road_events.json: red_winga: a choice (a button)
+msgid "Drink up and go"
+msgstr "喝完就走"
+
 #. data/restaurants.json: drink_floaters.about (what the dish is)
 msgid "Drinks in Cocona shells; let the shell go down the stream when you're done."
 msgstr "装在科科纳壳里的饮料；喝完就让壳顺流漂走。"
@@ -3351,6 +3407,10 @@ msgstr "一切都会被抹去：游戏、成就、日志、经验值和商人们
 msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
 msgstr "西诺伊随身带的一切：鱼和装备。数字是里面鱼的数量。点开它可以挪动东西；更好的背包有更多标签页。"
 
+#. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
+msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
+msgstr "逃亡中的前冒险者，盯的是福威的卫兵和财宝，不是渔夫。分一条鱼就能交朋友，而朋友知道捷径。"
+
 msgid "Exchange rates"
 msgstr "汇率"
 
@@ -3360,6 +3420,10 @@ msgstr "筋疲力尽"
 
 msgid "Expert"
 msgstr "高手"
+
+#. data/road_events.json: pps: a choice (a button)
+msgid "Explain, very carefully"
+msgstr "非常小心地解释"
 
 msgid "Export cancelled."
 msgstr "已取消导出。"
@@ -4523,6 +4587,10 @@ msgstr "每次出行车费减半，还有鞍袋：背包多一个标签页。"
 msgid "Half the Journal"
 msgstr "半本日志"
 
+#. data/road_events.json: standing.factions.beer_balls.about (what standing with them does, in the Journal)
+msgid "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller."
+msgstr "路上一半的盗匪都用这个名字。请他们喝啤酒能赢得好感，下一次的“啤酒钱”也会少些。"
+
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
 msgstr "半克鲁罗客屋"
@@ -5098,6 +5166,10 @@ msgstr "按住压果皮，松手打开。在波纹内停下：压太狠就会变
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "按住举起锤子，等钉头对准金色标记下方时松开。打偏会把钉子打弯。谁先把钉子钉进去谁赢。"
 
+#. data/road_events.json: black_magina: a choice (a button)
+msgid "Hold your breath and run!"
+msgstr "屏住呼吸，快跑！"
+
 msgid "Hold!"
 msgstr "按住！"
 
@@ -5630,6 +5702,10 @@ msgstr "守夜！"
 msgid "Keep your finger on the moving ring. Rest your finger under the box: the touch counts at the cursor just above it."
 msgstr "手指放在移动的圆环上。把手指放在框下面：触点算在它正上方的光标处。"
 
+#. data/road_events.json: black_sapphires: a choice (a button)
+msgid "Keep your head down and walk"
+msgstr "低头继续走"
+
 msgid "Keeper up, the rest back down"
 msgstr "好鱼往上，其余往下"
 
@@ -5768,6 +5844,10 @@ msgstr "装着球的皮袋"
 #. data/styles.json: leather_journal.name (a look sold at a style shop)
 msgid "Leather cover"
 msgstr "皮革封面"
+
+#. data/road_events.json: black_magina: a choice (a button)
+msgid "Leave a fish on the road for them"
+msgstr "在路上给他们留一条鱼"
 
 msgid "Leave it to the escort"
 msgstr "交给护卫"
@@ -6232,6 +6312,10 @@ msgstr "在路上遇到 25 次事件。"
 #. data/achievements.json: true_king.about
 msgid "Meet the True Sanbi King."
 msgstr "遇见真·桑比王。"
+
+#. data/road_events.json: wood_people_guild.text (an event on the road; kid friendly, plain words)
+msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
+msgstr "几个把徽章藏在外套里的人，向西诺伊兜售防伍德皮普尔的保护，要收费。他要是拒绝，伍德皮普尔说不定就冒出来了。"
 
 msgid "Merchant hearts"
 msgstr "商人之心"
@@ -6718,6 +6802,10 @@ msgstr "今天没有斯廷。他在嘟囔，但还没什么影响。"
 msgid "No strobing borders or flashes, and the world map opens without zooming."
 msgstr "边框和画面不再闪烁，世界地图打开时也不缩放。"
 
+#. data/road_events.json: wood_people_guild: a choice (a button)
+msgid "No thanks"
+msgstr "不用了，谢谢"
+
 msgid "No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."
 msgstr "背包里没有玩具。每家玩具店都有卖：选择“买下带走”，然后在这里送给她。"
 
@@ -6729,6 +6817,10 @@ msgstr "没有路通到鱼钩：换一片新珊瑚礁"
 
 msgid "Nobody buys that: toss it"
 msgstr "没人收这个：扔掉吧"
+
+#. data/road_events.json: black_sapphires: a choice (a button)
+msgid "Nod politely"
+msgstr "礼貌地点点头"
 
 msgid "None"
 msgstr "无"
@@ -7386,6 +7478,14 @@ msgstr "还清一笔福威贷款。"
 msgid "Pay back a loan shark."
 msgstr "还清一笔高利贷。"
 
+#. data/road_events.json: wood_people_guild: a choice (a button)
+msgid "Pay for protection"
+msgstr "付保护费"
+
+#. data/road_events.json: beer_balls: a choice (a button)
+msgid "Pay for their beer"
+msgstr "请他们喝啤酒"
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "全部还清：%s"
@@ -7393,6 +7493,10 @@ msgstr "全部还清：%s"
 #, c-format
 msgid "Pay something within %d days, or Forway calls the debt in."
 msgstr "%d 天内还一点钱，否则福威就催收债务。"
+
+#. data/road_events.json: triangle_lovers: a choice (a button)
+msgid "Pay the fee"
+msgstr "交费"
 
 msgid "Pay the fee and fish here until your energy runs out."
 msgstr "付钱，在这里钓鱼，直到体力用完。"
@@ -7420,6 +7524,7 @@ msgstr "付钱插队"
 msgid "Pay what you have: %s"
 msgstr "能还多少还多少：%s"
 
+#. data/road_events.json: standing.factions.wozens.about (what standing with them does, in the Journal)
 msgid "Paying the Blue Wozens earns their favour, and their \"donation\" gets smaller. Running from them costs it."
 msgstr "给布卢沃增斯钱会赢得他们的好感，他们的“捐款”也会变少。从他们手里逃走则会失去好感。"
 
@@ -7670,6 +7775,10 @@ msgstr "奖品：%d 珀尔。"
 msgid "Prize: %s."
 msgstr "奖品：%s。"
 
+#. data/road_events.json: wood_people_guild.title (an event on the road; kid friendly, plain words)
+msgid "Protection money"
+msgstr "保护费"
+
 #. data/photo.json: poses.proud (a pose for the Journal's photo)
 msgid "Proud"
 msgstr "得意"
@@ -7764,6 +7873,10 @@ msgstr "退出游戏"
 #. data/sinoi_lines.json: Sinoi mumbles (steen_itchy). It means: Quit wiggling, you fish! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Quit’wigglin’, ya’fis’!"
 msgstr "别’扭’了’，你’这’鱼’！"
+
+#. data/road_events.json: fallen_tree.text (an event on the road; kid friendly, plain words)
+msgid "Ragged ex-adventurers step out of the trees. They're after Forway's guards and treasure, not fishermen, but they look hungry."
+msgstr "衣衫褴褛的前冒险者从树林里走出来。他们盯的是福威的卫兵和财宝，不是渔夫，但看起来很饿。"
 
 #. data/styles.json: rain_sky.name (a look sold at a style shop)
 #. data/weather.json: weather rain
@@ -7885,6 +7998,10 @@ msgstr "上红下白，每个渔夫起步用的浮漂。"
 msgid "Red silk line"
 msgstr "红丝线"
 
+#. data/road_events.json: standing.factions.red_winga.name (a faction from the World Lore, as in Factions.md)
+msgid "Red Winga"
+msgstr "雷德温加"
+
 msgid "Reduce flashing and motion"
 msgstr "减少闪烁和动态效果"
 
@@ -7974,6 +8091,10 @@ msgstr "奖励：%s"
 
 msgid "Ribbons"
 msgstr "绶带"
+
+#. data/road_events.json: standing.factions.hidden_soreno.about (what standing with them does, in the Journal)
+msgid "Rich Forway's quiet agents. A good answer earns their favour, and they pay well for it."
+msgstr "福威富人手下的低调探子。好答案能赢得他们的好感，他们也付得大方。"
 
 msgid "Ride"
 msgstr "骑乘"
@@ -8114,6 +8235,10 @@ msgstr "麻绳框"
 msgid "Rough"
 msgstr "露宿"
 
+#. data/road_events.json: beer_balls.text (an event on the road; kid friendly, plain words)
+msgid "Round men under a \"Beer Balls\" sign want \"beer money\". Half the bandits around here use the name, so who knows who they really are."
+msgstr "几个圆滚滚的男人站在“比尔博尔斯”招牌下，要“啤酒钱”。这一带一半的盗匪都用这个名字，谁知道他们到底是谁。"
+
 #. data/achievements.json: roundie_friend.name
 msgid "Roundie Friend"
 msgstr "朗迪之友"
@@ -8164,6 +8289,9 @@ msgstr "快跑"
 #. data/road_events.json: blue_wozens: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
+#. data/road_events.json: bagarisa_brothers: a choice (a button)
+#. data/road_events.json: beer_balls: a choice (a button)
+#. data/road_events.json: pps: a choice (a button)
 msgid "Run for it!"
 msgstr "快跑！"
 
@@ -8850,6 +8978,10 @@ msgstr "*发抖* …拿’不’住’竿’"
 
 msgid "Share"
 msgstr "分享"
+
+#. data/road_events.json: fallen_tree: a choice (a button)
+msgid "Share a fish"
+msgstr "分一条鱼"
 
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
@@ -9812,6 +9944,14 @@ msgstr "甜甜的带坚果香：水果和肉串在一根签子上。"
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr "“你家姑娘真可爱。睡得像块石头。%s之前把钱全还上，不然下次我们就把她带走。”"
 
+#. data/road_events.json: black_magina.title (an event on the road; kid friendly, plain words)
+msgid "Sweet smoke"
+msgstr "甜烟"
+
+#. data/road_events.json: black_magina.text (an event on the road; kid friendly, plain words)
+msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone."
+msgstr "一阵甜甜的烟飘过路面，西诺伊的眼皮越来越沉。布莱克玛吉纳会让旅人睡着再翻他们的包，但从不伤人。"
+
 #. data/places.json: SweetLake.name
 msgid "SweetLake"
 msgstr "斯威特莱克"
@@ -10105,6 +10245,14 @@ msgstr "酒馆小游戏，赢点小奖品。每个每晚玩一次。"
 msgid "TBD"
 msgstr "待定"
 
+#. data/road_events.json: hidden_soreno: a choice (a button)
+msgid "Tell them"
+msgstr "告诉他们"
+
+#. data/road_events.json: bagarisa_brothers: a choice (a button)
+msgid "Tell them the truth, slowly"
+msgstr "慢慢说出实话"
+
 msgid "Tent"
 msgstr "帐篷"
 
@@ -10181,6 +10329,19 @@ msgstr "纳里凝胶店用拉库贾藤做的防冻纳里凝胶。抹在渔轮上
 msgid "The armored giant of the swamps. Spear it when it surfaces, chase it down the channel, then reel it in."
 msgstr "沼泽里的披甲巨兽。它浮上来时用叉刺它，顺着水道追它，再收线。"
 
+#. data/road_events.json: bagarisa_brothers.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.bagarisa.name (a faction from the World Lore, as in Factions.md)
+msgid "The Bagarisa Brothers"
+msgstr "巴加里萨兄弟"
+
+#. data/road_events.json: beer_balls.title (an event on the road; kid friendly, plain words)
+msgid "The Beer Balls"
+msgstr "比尔博尔斯"
+
+#. data/road_events.json: standing.factions.beer_balls.name (a faction from the World Lore, as in Factions.md)
+msgid "The Beer Balls (and alike)"
+msgstr "比尔博尔斯（及冒名者）"
+
 #. data/junk.json: junk_hotasol_glow.lore (a line about it)
 msgid "The belly paste, for night lamps and nari gels."
 msgstr "腹部的荧光膏，用于夜灯和纳里凝胶。"
@@ -10211,7 +10372,12 @@ msgstr "单条最大的鱼获胜。"
 msgid "The Black Bathtub"
 msgstr "黑浴缸"
 
+#. data/road_events.json: standing.factions.black_sapphires.name (a faction from the World Lore, as in Factions.md)
+msgid "The Black Sapphires"
+msgstr "布莱克萨菲尔斯"
+
 #. data/road_events.json: blue_wozens.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.wozens.name (a faction from the World Lore, as in Factions.md)
 msgid "The Blue Wozens"
 msgstr "布卢沃增斯"
 
@@ -10237,6 +10403,10 @@ msgstr "西诺伊在每个圆圈拿到的卡片：路边旅店、主路上的篝
 
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "《A Husband Out of This World》的角色们在标题下鞠躬"
+
+#. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
+msgid "The city fee"
+msgstr "城市费"
 
 #, c-format
 msgid "The cleaning went wrong: the %s is lost."
@@ -10325,6 +10495,11 @@ msgstr "护卫会处理一切麻烦。"
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
 msgstr "库穆尔索散出的淡淡绿光，留在一片它的皮上。科学家会买。"
 
+#. data/road_events.json: fallen_tree.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.fallen_tree.name (a faction from the World Lore, as in Factions.md)
+msgid "The Fallen Tree"
+msgstr "福伦特里"
+
 #. data/junk.json: junk_magatum_belly.lore (a line about it)
 msgid "The fatty cut; the most expensive part of any fish in Sanbi."
 msgstr "肥美的部位；桑比任何鱼身上最贵的部分。"
@@ -10390,6 +10565,10 @@ msgstr "守卫听说了高利贷的威胁。福威可以借给你还他们还差
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
 msgstr "头顶的甲片；弗里伊什人说它是防溺水的护符。"
+
+#. data/road_events.json: standing.factions.hidden_soreno.name (a faction from the World Lore, as in Factions.md)
+msgid "The Hidden Soreno"
+msgstr "希登索雷诺"
 
 #. data/styles.json: dawn_sky.about (a look sold at a style shop)
 msgid "The home screen at first light."
@@ -10536,6 +10715,11 @@ msgstr "珍珠镶进戒指里。能当珍珠戒指卖，比两样分开卖更值
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "珍珠在下面的戒指上方摇摆。等它在戒指正中上方时点击镶上。"
 
+#. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
+#. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
+msgid "The PPs"
+msgstr "PPs"
+
 #. data/land_games.json: steer_past_the_ptaina.hint (how to play it)
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "普泰纳的嗡鸣让罗盘和舵手的脑袋一起打转。罗盘帮不上忙。在中间偏左或偏右滑动来转动船头。朝灯塔的闪光驶去，远离礁石上的浪声（那一侧会出现白浪）。"
@@ -10640,6 +10824,10 @@ msgstr "城里的市场：卖鱼，买装备、营地、斯廷和埃瓜，找裁
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "本镇自己的菜，来自世界设定。在这里吃马上恢复体力；外带的小吃在下次钓鱼时吃。"
 
+#. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
+msgid "The Triangle Lovers"
+msgstr "特赖安格尔洛弗斯"
+
 msgid "The True King's blessing"
 msgstr "真王的祝福"
 
@@ -10692,6 +10880,10 @@ msgstr "戈斯塔姆种子周围的白色果肉，小心打开：甜甜的，像
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "全体角色向你鞠躬。你比 #HusbandOutWorld 系列里的西诺伊做得好多了。"
+
+#. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
+msgid "The Wood People (bandits)"
+msgstr "伍德皮普尔（盗匪）"
 
 #, c-format
 msgid "The word went cold: no legendary %s was landed at %s in time."
@@ -10770,8 +10962,40 @@ msgstr "背包里没有位置了。"
 msgid "There's no toy store here."
 msgstr "这里没有玩具店。"
 
+#. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
+msgid "They know you: a tusk handshake, and you're on your way"
+msgstr "他们认得你：碰一碰獠牙手势，你就可以走了"
+
+#. data/road_events.json: standing.factions.triangle_lovers.friend (a choice, a button: they know Sinoi)
+msgid "They know you: no fee for a well-behaved visitor"
+msgstr "他们认得你：守规矩的访客免交费"
+
+#. data/road_events.json: standing.factions.black_magina.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they let you walk on, wide awake"
+msgstr "他们认得你：让你清醒地继续上路"
+
+#. data/road_events.json: standing.factions.beer_balls.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they raise a mug and let you pass"
+msgstr "他们认得你：举起酒杯放你过去"
+
+#. data/road_events.json: standing.factions.fallen_tree.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they show you a short cut"
+msgstr "他们认得你：给你指了条捷径"
+
+#. data/road_events.json: standing.factions.pps.friend (a choice, a button: they know Sinoi)
+msgid "They know you: they wave and ask after Itanema"
+msgstr "她们认得你：挥挥手，问起伊塔内玛"
+
 msgid "They know you: they wave you through"
 msgstr "他们认得你：挥手让你过去"
+
+#. data/road_events.json: standing.factions.black_magina.about (what standing with them does, in the Journal)
+msgid "They put travellers to sleep to search their bags, and never hurt anyone. Leaving them a fish earns their favour, and they let him walk on wide awake."
+msgstr "他们让旅人睡着再翻包，从不伤人。给他们留条鱼能赢得好感，他们会让他清醒地继续上路。"
+
+#. data/road_events.json: standing.factions.triangle_lovers.about (what standing with them does, in the Journal)
+msgid "They run Triangle City from the shadows. Paying the \"city fee\" earns their favour, and the next fee is smaller."
+msgstr "他们在暗中掌控特赖安格尔城。交“城市费”能赢得他们的好感，下一次的费用会更少。"
 
 msgid "They won!"
 msgstr "他们赢了！"
@@ -11271,6 +11495,10 @@ msgstr "两只巨大的玻璃般的眼睛像猫头鹰一样瞪着你。山里人
 msgid "Two lengths of rubbery vine braided by hand into a stronger rope, for mooring, nets and lashing."
 msgstr "两段橡胶藤手工编成一根更结实的绳子，用来系船、织网和捆绑。"
 
+#. data/road_events.json: bagarisa_brothers.text (an event on the road; kid friendly, plain words)
+msgid "Two men in bright red block the road, fists up: \"Guilty until proven innocent!\" They want to know where Sinoi's catch came from."
+msgstr "两个穿鲜红衣服的男人举着拳头拦住去路：“未证明清白之前，一律有罪！”他们想知道西诺伊的渔获是从哪来的。"
+
 #. data/inns.json: names.Deltacross.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Two Pearl Hostel"
 msgstr "双珠旅舍"
@@ -11367,6 +11595,10 @@ msgstr "路上会自己用，摇亮当火把：夜里的布卢沃增斯、一群
 #. data/itanema.json: moods.very_sad
 msgid "Very sad"
 msgstr "非常难过"
+
+#. data/road_events.json: standing.factions.bagarisa.about (what standing with them does, in the Journal)
+msgid "Vigilantes who think everyone's guilty until proven innocent. Answering them straight earns their trust, and the ones who know him shake on it and let him pass."
+msgstr "认为人人在证明清白前都有罪的义警。老实回答能赢得信任，认得他的人会握手放行。"
 
 #. data/land_games.json: festivals.village.name (a festival with games Sinoi can take part in)
 msgid "Village Festival"
@@ -11807,6 +12039,10 @@ msgstr "温加雷斯特湖杯"
 msgid "Winter"
 msgstr "冬"
 
+#. data/road_events.json: fallen_tree: a choice (a button)
+msgid "Wish them luck and walk on"
+msgstr "祝他们好运，继续走"
+
 msgid "With it"
 msgstr "加上它"
 
@@ -11816,6 +12052,14 @@ msgstr "戒断"
 
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
+
+#. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
+msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
+msgstr "保护妇女和孩子的女冒险者，有时也会判断错。好好解释能赢得她们的信任，认得他的人只会问起伊塔内玛。"
+
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "戴着身份牌的女冒险者把西诺伊团团围住：有人说一个男人拿着孩子的玩具逃跑。那是他要带回家给伊塔内玛的礼物。"
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
@@ -12011,6 +12255,10 @@ msgstr "你欠福威 %s"
 #, c-format
 msgid "You owe him %s"
 msgstr "你欠他 %s"
+
+#. data/road_events.json: hidden_soreno: a choice (a button)
+msgid "You saw nobody"
+msgstr "你谁也没看见"
 
 msgid "You win the board!"
 msgstr "靶盘归你了！"

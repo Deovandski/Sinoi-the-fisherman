@@ -247,6 +247,7 @@ godot --headless --path game -s res://tests/test_languages.gd
 godot --headless --path game -s res://tests/test_gear.gd
 godot --headless --path game -s res://tests/test_gear_wear.gd               # gear wear: fights wear the rod and reel, worn makes fights harder, at 0 it breaks, the starter never wears, a market repairs (issue #950)
 godot --headless --path game -s res://tests/test_road_events.gd
+godot --headless --path game -s res://tests/test_faction_ground.gd           # the lore map's factions and danger on the road: each circle's levels and factions, a faction's event only on its ground, every faction's standing, toll and friends (issue #983)
 godot --headless --path game -s res://tests/test_factions.gd                # standing with Forway, the Blue Wozens and the Cruros: earned on the road, a patrol that waves him through, a smaller donation, a better Cruro trade (issue #969)
 godot --headless --path game -s res://tests/test_emerenthy.gd               # Emerenthy as a torch on the road: a Pocket item, one an event, night Wozens, a Wozen pack and sea fog easier, the Wood People guide him past (issue #967)
 godot --headless --path game -s res://tests/test_forway_escort.gd           # a Forway escort: booked at an embassy, paid with the fare by the circles, waves off the bandits on the same rolls, gone on arrival (issue #968)

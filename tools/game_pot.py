@@ -221,6 +221,11 @@ def collect() -> dict:
             add(po_escape(c["text"]), None, f"#. data/road_events.json: {e['id']}: a choice (a button)")
     for o in road.get("omens", []):
         add(po_escape(o["text"]), None, f"#. data/road_events.json: omens.{o['id']} (a sign or a rumour on the road)")
+    for f in road.get("standing", {}).get("factions", []):   # issue #983
+        add(po_escape(f["name"]), None, f"#. data/road_events.json: standing.factions.{f['id']}.name (a faction from the World Lore, as in Factions.md)")
+        add(po_escape(f["about"]), None, f"#. data/road_events.json: standing.factions.{f['id']}.about (what standing with them does, in the Journal)")
+        if f.get("friend"):
+            add(po_escape(f["friend"]["text"]), None, f"#. data/road_events.json: standing.factions.{f['id']}.friend (a choice, a button: they know Sinoi)")
     tagline = data("credits.json").get("tagline")
     if tagline:
         add(po_escape(tagline), None, "#. data/credits.json: tagline (the text the main menu's Share sends)")
