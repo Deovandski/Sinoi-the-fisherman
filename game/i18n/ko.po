@@ -1207,6 +1207,9 @@ msgstr "뒤로"
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr "%s의 집으로 돌아온 시노이는 공짜로 자고, 기력이 가득 찬 채 일어나요."
 
+msgid "Back in the backpack."
+msgstr "배낭에 다시 넣었다."
+
 msgid "Back into the wave!"
 msgstr "파도로 돌아가요!"
 
@@ -1435,6 +1438,10 @@ msgstr "추천"
 msgid "Between Triangle's island and Endlessfog."
 msgstr "트라이앵글 섬과 엔들리스포그 사이."
 
+#. data/home.json: tanks.big_glass_tank.name
+msgid "Big Glass Tank"
+msgstr "큰 유리 수조"
+
 #. data/places.json: Fuhrair.water
 msgid "Big lake (north end)"
 msgstr "큰 호수 (북쪽 끝)"
@@ -1442,6 +1449,10 @@ msgstr "큰 호수 (북쪽 끝)"
 #. data/competitions.json: big_lake_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Big Lake Cup"
 msgstr "큰 호수 컵"
+
+#. data/home.json: tanks.big_barrel.name
+msgid "Big Water Barrel"
+msgstr "큰 물통"
 
 #. data/fish.json: hash_magatum.lore
 msgid "Bigger, patchier and far angrier than any harbor tuna. Not for eating; for the bounty."
@@ -1779,6 +1790,10 @@ msgstr "사서 집으로 보내기"
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr "페이크 스킨 사기: %s"
+
+#, c-format
+msgid "Buy the %s: %s"
+msgstr "%s 사기: %s"
 
 #, c-format
 msgid "Buy time: %s"
@@ -4196,6 +4211,10 @@ msgstr "주기: %s"
 msgid "Glass float"
 msgstr "유리 찌"
 
+#. data/home.json: tanks.glass_tank.name
+msgid "Glass Tank"
+msgstr "유리 수조"
+
 #. data/fight_modes.json: glow_spear.name
 msgid "Glow Spear"
 msgstr "빛 작살"
@@ -5217,6 +5236,9 @@ msgstr "산비 앞바다, 노스포인트에서 솔트워터를 지나 패스트
 msgid "In hunting clothes for warm weather."
 msgstr "따뜻한 날씨용 사냥 옷차림."
 
+msgid "In it goes. Itanema presses her nose to it."
+msgstr "퐁당. 이타네마가 코를 바짝 댄다."
+
 #. data/itanema.json: gifts.doll_sundeath.about
 msgid "In Sundeath's Egyptian-themed clothes."
 msgstr "선데스의 이집트풍 옷차림."
@@ -5447,6 +5469,10 @@ msgstr "이타네마가 집에서 슬퍼해요. 그녀가 걱정돼서 싸움이
 
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "이타네마가 집에서 아주 슬퍼해요. 그녀가 걱정돼서 싸움이 훨씬 어렵고, 더 빨리 지쳐요."
+
+#, c-format
+msgid "Itanema loves watching them: +%d happiness every morning."
+msgstr "이타네마는 구경하는 걸 좋아한다: 매일 아침 행복 +%d."
 
 #, c-format
 msgid "Itanema wants a %s"
@@ -5901,6 +5927,9 @@ msgstr "마을 소리를 들어 봐..."
 
 msgid "Lit for the night: night bites come a little sooner this trip."
 msgstr "밤을 위해 켰다: 이번 출조에선 밤 입질이 조금 빨라진다."
+
+msgid "Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning."
+msgstr "배낭의 살아 있는 물고기를 여기에 넣는다. 물고기가 많고 종류가 많을수록 이타네마는 매일 아침 더 행복하다."
 
 #, c-format
 msgid "Loaded: %s. Press Back, then Play."
@@ -6662,6 +6691,9 @@ msgstr "배낭에 자리가 없어요: 손에 들고 있어요."
 #, c-format
 msgid "No room in your backpack for the %s. Make some and come back."
 msgstr "배낭에 %s 넣을 자리가 없어요. 자리를 비우고 다시 와요."
+
+msgid "No room in your backpack."
+msgstr "배낭에 자리가 없다."
 
 msgid "No room on the counter"
 msgstr "카운터에 자리가 없어요"
@@ -7679,6 +7711,9 @@ msgstr "물고기 감각에 5포인트를 넣으세요."
 msgid "Put back"
 msgstr "제자리로"
 
+msgid "Put in"
+msgstr "넣기"
+
 msgid "Put it on the hook"
 msgstr "바늘에 달기"
 
@@ -8306,6 +8341,10 @@ msgstr "%s: %d마리, 최대 %.1f cm, 최고 %s"
 #, c-format
 msgid "%s: %d of %d"
 msgstr "%s: %d / %d"
+
+#, c-format
+msgid "%s: %d of %d fish"
+msgstr "%s: %d / %d마리"
 
 #, c-format
 msgid "%s: %s against this market's usual price today."
@@ -9844,6 +9883,9 @@ msgstr "포장"
 msgid "Take care of Itanema on the go!"
 msgstr "길 위에서도 이타네마를 돌봐 주세요!"
 
+msgid "Take out"
+msgstr "꺼내기"
+
 #, c-format
 msgid "Take out %s"
 msgstr "%s 찾기"
@@ -10088,6 +10130,10 @@ msgstr "만들지 못했어요 (%s): 들어간 재료는 사라졌어요."
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%s을(를) 배낭에 넣었다. 다음 낚시에 먹으려고."
+
+#, c-format
+msgid "The %s is home. The fish moved in."
+msgstr "%s이(가) 집에 왔다. 물고기들도 이사했다."
 
 #, c-format
 msgid "The %s never came. Itanema is sad."
@@ -11429,6 +11475,10 @@ msgstr "따’뜻’…좋’아’"
 
 msgid "Watch the Roundie"
 msgstr "라운디를 보세요"
+
+#. data/home.json: tanks.barrel.name
+msgid "Water Barrel"
+msgstr "물통"
 
 #, c-format
 msgid "Water: %s"
