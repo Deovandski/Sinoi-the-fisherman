@@ -331,6 +331,14 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				if c is RoadEventCard:
 					c.queue_free()
 			save.play.standing = keep_standing
+			# The Hash creatures' longest cards (issue #991): the Hash Steen and the Hifuna beast.
+			for id in ["hash_steen", "hifuna_beast"]:
+				road.call("_show_event", RoadEvents.event(id), 0)
+				await _frames()
+				_check(code, "journey › %s" % id, road)
+				for c in road.get_children():
+					if c is RoadEventCard:
+						c.queue_free()
 			var fish := FishCatalog.at_place("Sanbi").filter(func(f): return FishCatalog.can_be_legend(f))
 			road.call("_legend_word", {"kind": "legend", "fish": str(fish[0].id), "place": "Sanbi"}, int(save.play.get("day", 1)), 0)
 			await _frames()

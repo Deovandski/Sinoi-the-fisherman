@@ -348,8 +348,28 @@ msgstr "Ikan separuh dimakan dipotong menjadi jalur, untuk beg galas. Dalam trip
 msgid "A happy queue all day. His takings: %d pearls."
 msgstr "Barisan gembira sepanjang hari. Pendapatannya: %d Pearl."
 
+#. data/road_events.json: hash_egua.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Egua"
+msgstr "Egua Hash"
+
+#. data/road_events.json: hash_fish_boat.title (an event on the road; kid friendly, plain words)
+msgid "A Hash fish"
+msgstr "Ikan Hash"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Ikan Hash dikira separuh: bukan semua Cruro nak makannya. Ikan yang dia beri masuk ke beg kau."
+
+#. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Winga"
+msgstr "Winga Hash"
+
+#. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly"
+msgstr "Wooly Hash"
+
+#. data/road_events.json: hash_wooly.text (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head."
+msgstr "Seekor Wooly Hash, lebih besar dan lebih tegap daripada mana-mana Wooly, menghalang jalan dan menundukkan kepalanya."
 
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
@@ -362,6 +382,10 @@ msgstr "Ikan matahari berjiwa berat. Bawa umpan turun kepadanya, ketik menembusi
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
 msgstr "Sekawan Bagarisa menghalang jalan. Baunya teruk sekali dan mereka tak mahu bergerak."
+
+#. data/road_events.json: hifuna_beast.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna beast"
+msgstr "Binatang Hifuna"
 
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
@@ -906,6 +930,10 @@ msgstr "Seekor Winga membawa sampul biru bermeterai hitam Forway: bayaran pinjam
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "Seekor Winga menjatuhkan sehelai kertas dengan empat tanda, satu untuk setiap ah long."
 
+#. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
+msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
+msgstr "Seekor Winga yang sayapnya terlalu besar untuknya menjunam sambil menjerit ke arah ikan dalam beg galas Sinoi."
+
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "Perambut dawai dan sarung tangan kulit Salauo: apa yang perlu untuk memancing di Tasik Mendidih di Endlessboil. Dijual hanya di Endlessfog."
@@ -1091,6 +1119,10 @@ msgstr[0] "Jawapan dijangka terbang balik dalam kira-kira %d hari."
 
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "Egua membawa Sinoi dan barangnya: perjalanan lebih murah, beg pelana untuk beg galas, dan kurang masalah di jalan. Membela seekor berharga satu Pearl semalam."
+
+#. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
+msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
+msgstr "Seekor Egua dua kali ganda saiz yang lain, botak bertompok dan penuh gigi, menghentak kaki dan mendengus pada Sinoi."
 
 msgid "An escort. Road inns at half price."
 msgstr "Ada pengiring. Rumah tumpangan tepi jalan separuh harga."
@@ -2984,6 +3016,10 @@ msgstr "Sanbi Jeti"
 msgid "Dock Sanbi Bait"
 msgstr "Umpan Sanbi Jeti"
 
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Dodge it!"
+msgstr "Elak!"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "Elak kawanan"
@@ -3474,6 +3510,10 @@ msgstr "Fanfara"
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
 msgstr "Jauh dan Luas"
+
+#. data/road_events.json: hifuna_beast.text (an event on the road; kid friendly, plain words)
+msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst."
+msgstr "Jauh di sana, makhluk Hash yang tua mengembang dan bercahaya. Pengembara memanggilnya binatang Hifuna: di hujung hayatnya, ia meletup."
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
@@ -4185,6 +4225,10 @@ msgstr "Seberang tanpa ditangkap, dengan anak panah di bawah kotak: atas melangk
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "Dapatkan setiap jenis perhiasan kecil daripada White Roundie."
 
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Get far away, fast!"
+msgstr "Lari jauh, cepat!"
+
 msgid "Get ready..."
 msgstr "Bersedia..."
 
@@ -4844,6 +4888,10 @@ msgstr "Hash Selazara"
 msgid "Hash Serrame"
 msgstr "Hash Serrame"
 
+#. data/road_events.json: hash_steen.title (an event on the road; kid friendly, plain words)
+msgid "Hash Steen"
+msgstr "Steen Hash"
+
 #. data/junk.json: junk_hash_steen_stick.name (junk or treasure from the World Lore)
 msgid "Hash Steen Stick"
 msgstr "Batang Steen Hash"
@@ -5015,6 +5063,10 @@ msgstr "Pencapaian tersembunyi"
 #. data/junk.json: junk_bagarisa_fur.lore (a line about it)
 msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
 msgstr "Kulit dan bulu daripada kawanan, untuk dikerjakan tukang. Baunya teruk sekali."
+
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Hide in a ditch till it's over"
+msgstr "Sembunyi dalam parit sampai habis"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -5695,6 +5747,7 @@ msgstr "Teruskan berjalan"
 
 #. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: wozen_pack: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
 msgid "Keep watch!"
 msgstr "Berjaga!"
 
@@ -5848,6 +5901,10 @@ msgstr "Kulit buku kulit"
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Leave a fish on the road for them"
 msgstr "Tinggalkan seekor ikan di jalan untuk mereka"
+
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Leave it"
+msgstr "Biarkan"
 
 msgid "Leave it to the escort"
 msgstr "Serahkan kepada pengiring"
@@ -7572,6 +7629,10 @@ msgstr "Album foto"
 msgid "Photo album (%d)"
 msgstr "Album foto (%d)"
 
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Pick some for a scientist"
+msgstr "Petik sedikit untuk saintis"
+
 msgid "Pick up"
 msgstr "Angkat"
 
@@ -8110,6 +8171,10 @@ msgstr "Tunggang seekor egua."
 msgid "Ride for It"
 msgstr "Tunggang dan Lari!"
 
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+msgid "Ride it out!"
+msgstr "Bertahan!"
+
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -8292,6 +8357,7 @@ msgstr "Lari!"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 #. data/road_events.json: beer_balls: a choice (a button)
 #. data/road_events.json: pps: a choice (a button)
+#. data/road_events.json: hash_egua: a choice (a button)
 msgid "Run for it!"
 msgstr "Lari!"
 
@@ -9525,6 +9591,10 @@ msgstr "Sesuatu yang jauh lebih besar daripada bot naik dari laut dalam."
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Ada sesuatu yang sedia untuk diambil di kedutaan Forway."
 
+#. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
+msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
+msgstr "Sesuatu dua kali ganda saiz mana-mana ikan mengelilingi bot, bercahaya samar. Ikan Hash: ia melanggar badan bot, lagi dan lagi."
+
 msgid "Something wrong? Tell us, and the game adds what we need to fix it."
 msgstr "Ada yang tak kena? Beritahu kami, dan permainan menambah apa yang kami perlukan untuk membaikinya."
 
@@ -9688,6 +9758,10 @@ msgstr "Steam Deck"
 
 msgid "Steen"
 msgstr "Steen"
+
+#. data/road_events.json: hash_steen.text (an event on the road; kid friendly, plain words)
+msgid "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it."
+msgstr "Steen di tepi jalan! Tapi ia berpintal, hijau keperangan dan berbau minyak hangus: Steen Hash, tak boleh dikunyah. Mungkin saintis mahu."
 
 msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
 msgstr "Steen datang dari sekitar Sanbi: lebih jauh, lebih banyak kos perjalanan ditambah pada harganya. Sinoi mengunyah seikat setiap pagi."
@@ -11051,6 +11125,12 @@ msgstr "Buang"
 msgid "Throw back"
 msgstr "Lepaskan"
 
+#. data/road_events.json: hash_egua: a choice (a button)
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
+msgid "Throw it a fish"
+msgstr "Lempar seekor ikan kepadanya"
+
 #. data/fight_modes.json: cast_net.name
 msgid "Throw the Cast Net"
 msgstr "Lontar Jala"
@@ -11622,6 +11702,10 @@ msgstr "Beg galas pengembara"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "Tunggu sampai cerah"
+
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Wait for it to wander off"
+msgstr "Tunggu ia pergi sendiri"
 
 msgid "Wait for the lane"
 msgstr "Tunggu lorong"

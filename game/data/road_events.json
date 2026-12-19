@@ -33,8 +33,10 @@
 		"'forway_escort' (issue #968; Deovandski, 2026-12-18, picked from West March's road): at a Forway embassy Sinoi can book an escort for his next trip. It costs 'per_circle' balls a circle, added to the fare and paid when he leaves; on that trip the encounters in 'skips' (the bandits who stop travellers) still roll the same, but the escort waves them off. The price and which events it skips are Claude's first guess.",
 		"'standing' (issue #969; Deovandski, 2026-12-18, picked faction standing from West March's road): Sinoi's standing with Forway, the Blue Wozens and the Cruros, in hearts like the merchants'. A choice's 'standing' (or, for a game, 'standing_win' and 'standing_lose') adds points: every 'per_heart' points a heart, up to 'max'. The Cruros' are the Cruro hearts of #959 (a road trade counts as a barter worth 'cruro_points').",
 		"Forway's loans count too (Deovandski, 2026-12-19, on #982): a Forway loan paid off before Forway calls it in earns 'forway_repaid' points, and Forway calling the debt in costs 'forway_default'.",
-		"The lore map's factions and danger (issue #983; Deovandski, 2026-12-19: \"Pull in all the factions and the map changes\", HusbandOutWorld #426): every circle of a road has its danger, bandits, beasts and nature, 1 to 3, and the factions whose ground it's on (routes.json, from the lore map by tools/world_map.py).",
-		"'danger': an encounter is 'chance' times as likely by each type's level (the three averaged: across every road about as many as before, fewer on the safest, more on the wildest); a faction's or a bandit event is 'weight' times as likely by the bandits' level, a beast's by the beasts', the weather's by nature's ('types' says which kind goes by which), but never a good one (a stray Egua, a passing school). The numbers are Claude's first guess.",
+		"The lore map's factions and danger (issue #983; Deovandski, 2026-12-19: \"Pull in all the factions and the map changes\", HusbandOutWorld #426): every circle of a road has its danger, bandits and nature, 1 to 3 (beasts too until #991), and the factions whose ground it's on (routes.json, from the lore map by tools/world_map.py).",
+		"'danger': an encounter is 'chance' times as likely by the bandits' and nature's levels and 'hash_chance' by the circle's Hash band (1 Most to 5 Rarest), the three averaged (across every road about as many as before, fewer on the safest, more on the wildest; band 1 adds about a fifth, band 2 a tenth, bands 3 to 5 count as the calmest level); a faction's or a bandit event is 'weight' times as likely by the bandits' level, the weather's by nature's, and an animal's or a Hash creature's 'hash_weight' times as likely by the Hash band ('types' says which kind goes by which), but never a good one (a stray Egua, a passing school). The numbers are Claude's first guess.",
+		"Hash replaced beasts (issue #991; HusbandOutWorld #435, Deovandski, 2026-12-19: \"Change the encounter roll\"): every circle also has its Hash band, as the lore site works it out (routes.json 'hash'). Deovandski picked, on #991: the band weighs the animals (more trouble near Hifuna), it widens the roll like the West March campaign's (band 1 adds two encounter numbers, band 2 one: 'hash_chance'), and Hash creatures show up on the road.",
+		"An event with 'hash_bands' happens only on a circle of those bands: the Hash creatures near Hifuna (kind 'hash'). They are Claude's, from Beasts.md › Hash {X}: bigger, balder, angrier versions of the animals, a piece of one is proof for an embassy's bounty, and old ones can burst at the end of their life (the Hifuna beasts).",
 		"An event with a 'faction' (a lore id) happens only on that faction's ground: anywhere there when it names no regions, else in those regions too.",
 		"'standing' › 'factions': every faction on the lore map Sinoi can have standing with, besides Forway and the Cruros (the Blue Wozens of #969, then the rest of the lore's factions, A to Z): its key in the save, its lore id, its name and what its hearts do. 'friend' (optional): at that many hearts, its events offer that choice first (they know him). A faction's toll (a choice's 'pearls_pct') gets 'toll_discount' smaller a heart, never under 'toll_floor' of it, as the Wozens' 'donation' did.",
 		"The factions' events are Claude's, from each faction's World Lore entry (Factions.md, as of HusbandOutWorld #426), kid friendly; Broken Tip is gone, so it has none.",
@@ -75,8 +77,10 @@
 	},
 	"danger": {
 		"chance": [0.85, 1.1, 1.4],
+		"hash_chance": [1.45, 1.15, 0.85, 0.85, 0.85],
 		"weight": [0.5, 1.0, 2.0],
-		"types": {"bandits": 0, "fauna": 1, "weather": 2}
+		"hash_weight": [2.0, 1.5, 1.0, 0.6, 0.5],
+		"types": {"bandits": "bandits", "fauna": "hash", "hash": "hash", "weather": "nature"}
 	},
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
 	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.06, "forage": 0.06},
@@ -439,6 +443,54 @@
 			"choices": [
 				{"text": "Pay for protection", "do": {"pearls_pct": 0.1, "min": 3}, "standing": {"wood_people_guild": 1}},
 				{"text": "No thanks", "play": "wood_people_herding", "win": {"xp": 1}, "lose": {"energy": -2}, "standing_win": {"wood_people_guild": -1}}
+			]
+		},
+		{
+			"id": "hash_egua", "kind": "hash", "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X} (issue #991)",
+			"title": "A Hash Egua", "text": "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi.",
+			"choices": [
+				{"text": "Run for it!", "play": "run_for_it", "win": {"loot": [{"item": "junk_hash_egua_hoof", "count": [1, 1], "chance": 0.4}]}, "lose": {"energy": -2}},
+				{"text": "Throw it a fish", "do": {"fish_any": -1}}
+			]
+		},
+		{
+			"id": "hash_fish_boat", "kind": "hash", "hash_bands": [1, 2], "regions": ["Sea & Islands"], "source": "Beasts.md, Hash {X} (issue #991)",
+			"title": "A Hash fish", "text": "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again.",
+			"choices": [
+				{"text": "Ride it out!", "play": "ride_the_swell", "win": {"xp": 2}, "lose": {"energy": -2}},
+				{"text": "Throw it a fish", "do": {"fish_any": -1}}
+			]
+		},
+		{
+			"id": "hash_steen", "kind": "hash", "good": true, "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X}: Hash Flora (issue #991)",
+			"title": "Hash Steen", "text": "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it.",
+			"choices": [
+				{"text": "Pick some for a scientist", "do": {"loot": [{"item": "junk_hash_steen_stick", "count": [1, 2], "chance": 1.0}]}},
+				{"text": "Leave it", "do": {}}
+			]
+		},
+		{
+			"id": "hash_winga", "kind": "hash", "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X} (issue #991)",
+			"title": "A Hash Winga", "text": "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching.",
+			"choices": [
+				{"text": "Keep watch!", "play": "keep_watch", "win": {"loot": [{"item": "junk_hash_winga_feather", "count": [1, 1], "chance": 0.5}]}, "lose": {"fish": -1}},
+				{"text": "Throw it a fish", "do": {"fish_any": -1}}
+			]
+		},
+		{
+			"id": "hash_wooly", "kind": "hash", "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X} (issue #991)",
+			"title": "A Hash Wooly", "text": "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head.",
+			"choices": [
+				{"text": "Dodge it!", "play": "dodge_the_herd", "win": {"loot": [{"item": "junk_hash_wooly_tuft", "count": [1, 1], "chance": 0.5}]}, "lose": {"energy": -2}},
+				{"text": "Wait for it to wander off", "do": {"energy": -1}}
+			]
+		},
+		{
+			"id": "hifuna_beast", "kind": "hash", "weight": 0.5, "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X}: the Hifuna beasts (issue #991)",
+			"title": "A Hifuna beast", "text": "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst.",
+			"choices": [
+				{"text": "Get far away, fast!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2}},
+				{"text": "Hide in a ditch till it's over", "do": {"energy": -1, "days": 1}}
 			]
 		},
 		{

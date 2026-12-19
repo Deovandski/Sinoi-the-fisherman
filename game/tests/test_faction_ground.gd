@@ -40,7 +40,7 @@ func _test_ground_data() -> void:
 		var d: Array = r.get("danger", [])
 		_check(d.size() == int(r.circles) and (r.get("factions", []) as Array).size() == int(r.circles), "%s - %s: a danger and factions for each circle" % [r.from, r.to])
 		for lv in d:
-			_check((lv as Array).size() == 3 and (lv as Array).all(func(x): return int(x) >= 1 and int(x) <= 3), "%s - %s: levels 1 to 3" % [r.from, r.to])
+			_check((lv as Array).size() == 2 and (lv as Array).all(func(x): return int(x) >= 1 and int(x) <= 3), "%s - %s: bandits and nature, 1 to 3" % [r.from, r.to])
 	var first := Travel.circle_at("Forway", "Sanbi", 0)
 	var last := Travel.circle_at("Sanbi", "Forway", int(Travel.find("Forway", "Sanbi").circles) - 1)
 	_check(first == last, "the same circle read from either end")
@@ -64,15 +64,14 @@ func _test_on_their_ground() -> void:
 
 
 func _test_danger() -> void:
-	_check(RoadEvents.danger_factor([1, 1, 1]) < 1.0 and RoadEvents.danger_factor([3, 3, 3]) > RoadEvents.danger_factor([2, 2, 2]), "the wilder the circle, the likelier an encounter")
+	var at := func(b: int, n: int, h := 5) -> Dictionary: return {"danger": [b, n], "hash": h}
+	_check(RoadEvents.danger_factor(at.call(1, 1)) < 1.0 and RoadEvents.danger_factor(at.call(3, 3)) > RoadEvents.danger_factor(at.call(2, 2)), "the wilder the circle, the likelier an encounter")
 	var bandit := RoadEvents.event("blue_wozens")
-	_check(RoadEvents.weight(bandit, "spring", [3, 1, 1]) > RoadEvents.weight(bandit, "spring", [1, 1, 1]), "bandits likelier where the bandits are 3")
-	var beast := RoadEvents.event("wozen_pack")
-	_check(RoadEvents.weight(beast, "spring", [1, 3, 1]) > RoadEvents.weight(beast, "spring", [3, 1, 1]), "a beast goes by the beasts' level")
+	_check(RoadEvents.weight(bandit, "spring", at.call(3, 1)) > RoadEvents.weight(bandit, "spring", at.call(1, 1)), "bandits likelier where the bandits are 3")
 	var fog := RoadEvents.event("sea_fog")
-	_check(RoadEvents.weight(fog, "spring", [1, 1, 3]) > RoadEvents.weight(fog, "spring", [1, 1, 1]), "the weather goes by nature's")
+	_check(RoadEvents.weight(fog, "spring", at.call(1, 3)) > RoadEvents.weight(fog, "spring", at.call(1, 1)), "the weather goes by nature's")
 	var egua := RoadEvents.event("stray_egua")
-	_check(RoadEvents.weight(egua, "spring", [1, 1, 1]) == RoadEvents.weight(egua, "spring", [1, 3, 1]), "a stray Egua is no danger")
+	_check(RoadEvents.weight(egua, "spring", at.call(1, 1, 1)) == RoadEvents.weight(egua, "spring", at.call(1, 1, 5)), "a stray Egua is no danger")
 
 
 func _test_every_faction() -> void:

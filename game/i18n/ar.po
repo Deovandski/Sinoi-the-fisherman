@@ -348,8 +348,28 @@ msgstr "سمكة نصف مأكولة مقطّعة شرائح، لحقيبة ال
 msgid "A happy queue all day. His takings: %d pearls."
 msgstr "طابور سعيد طوال اليوم. ما جناه: %d بيرل."
 
+#. data/road_events.json: hash_egua.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Egua"
+msgstr "إيغوا هاش"
+
+#. data/road_events.json: hash_fish_boat.title (an event on the road; kid friendly, plain words)
+msgid "A Hash fish"
+msgstr "سمكة هاش"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "سمكة الهاش تُحسب نصف سمكة: ليس كل كرورو يرغب في أكلها. السمك الذي يعطيك إياه يذهب إلى حقيبتك."
+
+#. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Winga"
+msgstr "وينغا هاش"
+
+#. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly"
+msgstr "وولي هاش"
+
+#. data/road_events.json: hash_wooly.text (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head."
+msgstr "وولي هاش، أكبر وأقوى من أي وولي، يسدّ الطريق ويخفض رأسه."
 
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
@@ -362,6 +382,10 @@ msgstr "سمكة شمس ثقيلة الروح. أنزل الطُّعم إليه�
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
 msgstr "قطيع من الباغاريسا يسدّ الطريق. رائحتها فظيعة ولا تريد أن تتحرك."
+
+#. data/road_events.json: hifuna_beast.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna beast"
+msgstr "وحش هيفونا"
 
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
@@ -916,6 +940,10 @@ msgstr "وينغا تحمل ظرفًا أزرق بختم فورواي الأسو
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "تُسقط وينغا قصاصة ورق عليها أربع علامات، علامة لكل مُرابٍ."
 
+#. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
+msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
+msgstr "وينغا بجناحين أكبر منها بكثير تنقضّ صارخةً على السمك في حقيبة سينوي."
+
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "سلك قائد وقفازات من جلد سالاوو: ما يلزم للصيد في البحيرة المغلية في إندلس بويل. لا يُباع إلا في إندلس فوغ."
@@ -1106,6 +1134,10 @@ msgstr[5] "يُتوقع أن يعود الرد طائرًا بعد نحو %d ي�
 
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "الإيغوا تحمل سينوي وأغراضه: رحلات أرخص، وخُرج سرج لحقيبة الظهر، ومتاعب أقل على الطريق. الاحتفاظ بواحدة يكلّف بيرل واحدًا في الليلة."
+
+#. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
+msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
+msgstr "إيغوا بضعف حجم أي إيغوا أخرى، صلعاء في بقع وكلها أسنان، تضرب الأرض بحوافرها وتنفخ في وجه سينوي."
 
 msgid "An escort. Road inns at half price."
 msgstr "مرافق حارس. ونُزُل الطريق بنصف السعر."
@@ -3169,6 +3201,10 @@ msgstr "سانبي الرصيف"
 msgid "Dock Sanbi Bait"
 msgstr "طُعم سانبي الرصيف"
 
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Dodge it!"
+msgstr "تفادَها!"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "تفادَ القطيع"
@@ -3669,6 +3705,10 @@ msgstr "نفير"
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
 msgstr "في كل مكان"
+
+#. data/road_events.json: hifuna_beast.text (an event on the road; kid friendly, plain words)
+msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst."
+msgstr "في البعيد، مخلوق هاش عجوز ينتفخ ويتوهّج. يسمّيها المغامرون وحوش هيفونا: في نهاية حياتها تنفجر."
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
@@ -4380,6 +4420,10 @@ msgstr "اعبُر دون أن يُمسك بك، بالأسهم تحت المر�
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "احصل على كل أنواع التحف الصغيرة من الوايت راوندي."
 
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Get far away, fast!"
+msgstr "ابتعد بسرعة!"
+
 msgid "Get ready..."
 msgstr "استعد..."
 
@@ -5059,6 +5103,10 @@ msgstr "هاش سيلازارا"
 msgid "Hash Serrame"
 msgstr "هاش سيرامي"
 
+#. data/road_events.json: hash_steen.title (an event on the road; kid friendly, plain words)
+msgid "Hash Steen"
+msgstr "ستين هاش"
+
 #. data/junk.json: junk_hash_steen_stick.name (junk or treasure from the World Lore)
 msgid "Hash Steen Stick"
 msgstr "عود ستين هاش"
@@ -5245,6 +5293,10 @@ msgstr "إنجاز مخفي"
 #. data/junk.json: junk_bagarisa_fur.lore (a line about it)
 msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
 msgstr "جلد وفرو من القطيع، يعمل عليه الحرفيون. رائحته فظيعة."
+
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Hide in a ditch till it's over"
+msgstr "اختبئ في خندق حتى ينتهي الأمر"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -5930,6 +5982,7 @@ msgstr "تابع السير"
 
 #. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: wozen_pack: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
 msgid "Keep watch!"
 msgstr "احرس!"
 
@@ -6083,6 +6136,10 @@ msgstr "غلاف جلدي"
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Leave a fish on the road for them"
 msgstr "اترك لهم سمكة على الطريق"
+
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Leave it"
+msgstr "اتركها"
 
 msgid "Leave it to the escort"
 msgstr "اترك الأمر للحراسة"
@@ -7832,6 +7889,10 @@ msgstr "ألبوم الصور"
 msgid "Photo album (%d)"
 msgstr "ألبوم الصور (%d)"
 
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Pick some for a scientist"
+msgstr "اقطف بعضها لعالِم"
+
 msgid "Pick up"
 msgstr "التقط"
 
@@ -8375,6 +8436,10 @@ msgstr "اركب إيغوا."
 msgid "Ride for It"
 msgstr "اهرب راكبًا!"
 
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+msgid "Ride it out!"
+msgstr "اصمد!"
+
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -8557,6 +8622,7 @@ msgstr "اهرب!"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 #. data/road_events.json: beer_balls: a choice (a button)
 #. data/road_events.json: pps: a choice (a button)
+#. data/road_events.json: hash_egua: a choice (a button)
 msgid "Run for it!"
 msgstr "اهرب!"
 
@@ -9830,6 +9896,10 @@ msgstr "شيء أكبر من القارب بكثير يصعد من الأعما�
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "شيءٌ جاهز للاستلام في سفارة لفورواي."
 
+#. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
+msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
+msgstr "شيء بضعف حجم أي سمكة يدور حول القارب ويتوهّج قليلًا. سمكة هاش: تصدم الهيكل مرة بعد مرة."
+
 msgid "Something wrong? Tell us, and the game adds what we need to fix it."
 msgstr "هناك خطأ؟ أخبرنا، وستضيف اللعبة ما نحتاجه لإصلاحه."
 
@@ -9993,6 +10063,10 @@ msgstr "Steam Deck"
 
 msgid "Steen"
 msgstr "ستين"
+
+#. data/road_events.json: hash_steen.text (an event on the road; kid friendly, plain words)
+msgid "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it."
+msgstr "ستين على جانب الطريق! لكنها ملتوية، خضراء بنية، ورائحتها زيت محروق: ستين هاش، لا تصلح للمضغ. قد يريدها عالِم."
 
 msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
 msgstr "يأتي الستين من حول سانبي: كلما بعُدت المسافة، زاد الطريق من ثمنه. يمضغ سينوي حزمة كل صباح."
@@ -11361,6 +11435,12 @@ msgstr "رمي"
 msgid "Throw back"
 msgstr "إعادة إلى الماء"
 
+#. data/road_events.json: hash_egua: a choice (a button)
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
+msgid "Throw it a fish"
+msgstr "ارمِ لها سمكة"
+
 #. data/fight_modes.json: cast_net.name
 msgid "Throw the Cast Net"
 msgstr "رمي شبكة الطرح"
@@ -11932,6 +12012,10 @@ msgstr "حقيبة ظهر الرحّالة"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "انتظر حتى ينقشع"
+
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Wait for it to wander off"
+msgstr "انتظر حتى يبتعد"
 
 msgid "Wait for the lane"
 msgstr "انتظر المسار"
