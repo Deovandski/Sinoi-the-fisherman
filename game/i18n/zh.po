@@ -2380,6 +2380,9 @@ msgstr "克鲁罗"
 msgid "Cruro Channel Hunt"
 msgstr "克鲁罗水道狩猎"
 
+msgid "Cruro hearts"
+msgstr "克鲁罗之心"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "克鲁罗猎人"
@@ -2409,6 +2412,9 @@ msgstr "克鲁罗沼泽和共享三角洲"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "克鲁罗不会说话，但这一位会写字。今天的交易，抄自他的本子："
+
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
+msgstr "克鲁罗喜欢墨水、羽毛、能写字的本子和亮晶晶的东西，连市场不要的破烂也要。"
 
 #. data/gear.json: tackle_curiosity_lure.name
 msgid "Curiosity lure"
@@ -3272,6 +3278,10 @@ msgstr "日志里已有每一种鱼，并在桑比钓到了97条桑比。再钓�
 
 msgid "Every text a size up, from the next screen on."
 msgstr "所有文字放大一号，从下一个画面起生效。"
+
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
+msgstr "每次交换都让你和这个克鲁罗更亲近，他的心最多能装满%d颗。心越多，他要得越少，给得越好，哈什鱼、闪光鱼或幼鱼也算得越多。"
 
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
@@ -6590,6 +6600,10 @@ msgstr "背包没有空位了。"
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "背包没地方了：它先放在手上。"
+
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
+msgstr "背包里放不下：%s。腾出地方再来。"
 
 msgid "No room on the counter"
 msgstr "柜台上没地方了"
@@ -10927,6 +10941,10 @@ msgstr "换到了%s。%s 任何市场都收。"
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr "成交。%s 在你背包的手上：去地图上把它装好。"
 
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr "换好了。%s在你的背包里。"
+
 msgid "Trader"
 msgstr "易货商"
 
@@ -11767,6 +11785,9 @@ msgstr "你可以在官方网站上免费阅读全部内容！如果你想支持
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "你抓到的不是塞拉扎拉，是它的外套。福威的裁缝照样付钱。"
 
+msgid "You have it"
+msgstr "已经有了"
+
 #, c-format
 msgid "You have no %s in your backpack."
 msgstr "你的背包里没有%s。"
@@ -11975,3 +11996,7 @@ msgstr "“A Husband Out of This World”系列 © 与 ™ Deovandski Skibinski 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
 msgstr "+♥ 这里的商人更喜欢西诺伊了：%d / %d 颗心。"
+
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
+msgstr "+♥ 这个克鲁罗更喜欢西诺伊了：%d/%d颗心。"

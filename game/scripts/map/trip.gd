@@ -62,8 +62,9 @@ static func start_over(save: Dictionary) -> void:
 
 
 ## What a new game keeps from the last one (issue #726): his XP, level and
-## skills, and the merchants' hearts in every town.
-const CARRIED := ["progress", "hearts"]
+## skills, and the merchants' hearts in every town; the Cruros' hearts too
+## (issue #959: "have Cruros have heart like merchant").
+const CARRIED := ["progress", "hearts", "cruro_hearts"]
 
 
 ## Where to go after sleeping: the sharks' Winga mail if they threatened

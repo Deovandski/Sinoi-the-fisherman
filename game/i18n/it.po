@@ -2385,6 +2385,9 @@ msgstr "Cruro"
 msgid "Cruro Channel Hunt"
 msgstr "Caccia nei canali di Cruro"
 
+msgid "Cruro hearts"
+msgstr "Cuori del Cruro"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "Cacciatori cruro"
@@ -2414,6 +2417,9 @@ msgstr "Cruro Swamps e Shared Delta"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "I Cruro non parlano, ma questo scrive. Gli scambi di oggi, dal suo quaderno:"
+
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
+msgstr "I Cruro adorano inchiostro, piume, libri su cui scrivere e cose luccicanti, perfino la cianfrusaglia che nessun mercato vuole."
 
 #. data/gear.json: tackle_curiosity_lure.name
 msgid "Curiosity lure"
@@ -3310,6 +3316,10 @@ msgstr "Ogni specie è nel diario e ha pescato 97 Sanbi, a Sanbi. Pescane altri 
 
 msgid "Every text a size up, from the next screen on."
 msgstr "Tutto il testo una misura più grande, dalla prossima schermata."
+
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
+msgstr "Ogni scambio ti fa più amico di questo Cruro, e i suoi cuori si riempiono fino a %d. Più cuori, meno chiede, migliore è ciò che dà, e più vale un pesce Hash, luccicante o giovane."
 
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
@@ -6638,6 +6648,10 @@ msgstr "Niente spazio nello zaino."
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "Niente spazio nello zaino: aspetta in mano."
+
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
+msgstr "Non c'è posto nello zaino per: %s. Fai spazio e torna."
 
 msgid "No room on the counter"
 msgstr "Niente spazio sul banco"
@@ -10989,6 +11003,10 @@ msgstr "Scambiato con %s. %s Qualsiasi mercato lo compra."
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr "Fatto. Il %s è nella mano dello zaino: sistemalo sulla mappa."
 
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr "Scambiato. %s è nel tuo zaino."
+
 msgid "Trader"
 msgstr "Baratto"
 
@@ -11832,6 +11850,9 @@ msgstr "Puoi leggere tutto gratis sul sito ufficiale! Se vuoi sostenere la serie
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "Non hai preso una Selazara, hai preso il suo cappotto. I sarti di Forway pagano comunque."
 
+msgid "You have it"
+msgstr "Ce l'hai già"
+
 #, c-format
 msgid "You have no %s in your backpack."
 msgstr "Non hai %s nello zaino."
@@ -12041,3 +12062,7 @@ msgstr "Serie “A Husband Out of This World” © e ™ Deovandski Skibinski Ju
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
 msgstr "+♥ I mercanti di qui apprezzano di più Sinoi: %d cuori su %d."
+
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
+msgstr "+♥ Questo Cruro vuole più bene a Sinoi: %d cuori su %d."

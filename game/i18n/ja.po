@@ -2380,6 +2380,9 @@ msgstr "クルロ"
 msgid "Cruro Channel Hunt"
 msgstr "クルロ水路狩り"
 
+msgid "Cruro hearts"
+msgstr "クルロのハート"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "クルロの狩人"
@@ -2409,6 +2412,9 @@ msgstr "クルロ湿地と共有の三角州"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "クルロは話せないが、この一匹は字が書ける。今日の取引は彼の帳面から："
+
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
+msgstr "クルロはインク、羽根、書きこめる本、ピカピカした物が大好き。市場が欲しがらないガラクタでもね。"
 
 #. data/gear.json: tackle_curiosity_lure.name
 msgid "Curiosity lure"
@@ -3272,6 +3278,10 @@ msgstr "日誌にすべての種が載り、サンビで97匹のサンビを釣�
 
 msgid "Every text a size up, from the next screen on."
 msgstr "次の画面から、すべての文字がひと回り大きくなる。"
+
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
+msgstr "取引するたびにこのクルロと仲良くなり、ハートは%d個までたまる。ハートが多いほど、求める数は少なく、くれる物は良くなり、ハッシュや光る魚、若い魚も多めに数えてくれる。"
 
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
@@ -6590,6 +6600,10 @@ msgstr "リュックに空きがない。"
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "バックパックに空きがない：手に持っておく。"
+
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
+msgstr "バックパックに%sを入れる場所がない。空けてからまた来よう。"
 
 msgid "No room on the counter"
 msgstr "カウンターに置く場所がない"
@@ -10927,6 +10941,10 @@ msgstr "%s と交換した。%s どの市場でも買い取ってくれる。"
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr "交換成立。%s はバックパックの手元にある：地図で詰めよう。"
 
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr "取引した。%sはバックパックの中。"
+
 msgid "Trader"
 msgstr "交易人"
 
@@ -11767,6 +11785,9 @@ msgstr "公式サイトですべて無料で読めます！シリーズを応援
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "セラザラを釣ったんじゃない、毛皮を釣ったんだ。フォーウェイの仕立屋はどちらでも金を払う。"
 
+msgid "You have it"
+msgstr "持ってる"
+
 #, c-format
 msgid "You have no %s in your backpack."
 msgstr "バックパックに%sがない。"
@@ -11975,3 +11996,7 @@ msgstr "「A Husband Out of This World」シリーズ © および ™ Deovandsk
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
 msgstr "+♥ ここの商人たちはシノイをもっと気に入った：ハート %d / %d。"
+
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
+msgstr "+♥ このクルロはシノイをもっと気に入った：ハート%d/%d。"

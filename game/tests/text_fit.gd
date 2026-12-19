@@ -397,6 +397,23 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("grill")
 				await _frames()
 				_check(code, "road_test › By the fire", screen)
+		"barter":
+			# Cruro's barter (issues #958, #959): hearts, junk wanted and gear given (day 3).
+			var was_at := str(save.get("location", ""))
+			var was_day := int(save.play.get("day", 1))
+			save.location = "Cruro"
+			save.play.day = 3
+			save.play.cruro_hearts = {"Cruro": 340}
+			var cruro: Node = load("res://scenes/barter.tscn").instantiate()
+			get_tree().root.add_child(cruro)
+			await _frames()
+			_check(code, "barter › at Cruro, with hearts, junk and gear", cruro)
+			await _popup(code, "barter › Cruro hearts", ExplainDialog.show_for(cruro, {"title": TranslationServer.translate("Cruro hearts"), "text": TranslationServer.translate("Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts.") % Barter.max_hearts()}))
+			cruro.queue_free()
+			await get_tree().process_frame
+			save.location = was_at
+			save.play.day = was_day
+			save.play.erase("cruro_hearts")
 		"trip":
 			# The Time Keeper's panel by day and by night, and the sunset card (issue #467).
 			for m in [630.0, 1290.0]:

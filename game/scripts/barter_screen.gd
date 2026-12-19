@@ -3,7 +3,10 @@ extends Control
 ## driftwood counter keeps today's offers in his journal (Cruros can't speak,
 ## only grunt; the smart ones write). Each offer wants some of one fish (a
 ## Hash fish counts for half) and gives another fish, a trinket or a
-## treasure. Fish he gives go to the backpack's hand.
+## treasure. Fish he gives go to the backpack's hand. Some offers want junk a
+## Cruro likes, and some give gear (issue #958). Every trade fills his hearts
+## (issue #959): more hearts, he asks less, gives more, and is kinder about
+## Hash, shiny and young fish.
 
 const ART := "res://assets/placeholder/characters/cruro"
 
@@ -106,10 +109,21 @@ func _build() -> void:
 		_box.remove_child(child)
 		if child != _note:
 			child.queue_free()
+	var hearts := HBoxContainer.new()
+	hearts.add_theme_constant_override("separation", 3)
+	hearts.mouse_filter = Control.MOUSE_FILTER_STOP
+	var who := UiParts.small_label(Color("c0cbdc"))
+	who.text = tr("Cruro")
+	hearts.add_child(who)
+	hearts.add_child(HeartRow.new(Barter.hearts(_save, _place), Barter.max_hearts()))
+	_box.add_child(hearts)
+	Explain.attach(hearts, func() -> Dictionary:
+		return {"title": tr("Cruro hearts"), "text": tr("Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts.") % Barter.max_hearts()})
 	_box.add_child(_label(tr("Cruros can't talk, but this one writes. Today's trades, from his journal:"), 7, Color("c0cbdc")))
 	for offer in Barter.offers(_save, _place):
 		_box.add_child(_offer_row(offer))
 	_box.add_child(_label(tr("A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."), 7, Color("8b9bb4")))
+	_box.add_child(_label(tr("Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."), 7, Color("8b9bb4")))
 	_box.add_child(_note)
 
 
@@ -124,10 +138,12 @@ func _offer_row(offer: Dictionary) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 3)
 	panel.add_child(row)
+	var junk := str(offer.get("want_kind", "")) == "junk"
 	var want := _icon(FishCatalog.art(str(offer.want), 16))
-	FishTap.attach(want, str(offer.want))   # a tap: the fish pop-up (#940)
+	if not junk:
+		FishTap.attach(want, str(offer.want))   # a tap: the fish pop-up (#940)
 	row.add_child(want)
-	var want_name := tr(str(FishCatalog.entry(str(offer.want)).get("name", offer.want)))
+	var want_name := tr(str((Junk.entry(str(offer.want)) if junk else FishCatalog.entry(str(offer.want))).get("name", offer.want)))
 	var words := UiParts.paragraph("", 7, Color("eef6fa"))
 	words.text = tr("%d %s for %s") % [int(offer.count), want_name, _give_name(offer)]
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -137,11 +153,19 @@ func _offer_row(offer: Dictionary) -> Control:
 		var give := _icon(FishCatalog.art(str(offer.give), 16))
 		FishTap.attach(give, str(offer.give))
 		row.add_child(give)
+	elif str(offer.kind) == "gear":   # issue #958: hold it to compare with yours
+		var gear := _icon(Gear.icon(str(offer.give)))
+		gear.mouse_filter = Control.MOUSE_FILTER_STOP
+		Explain.attach(gear, func() -> Dictionary: return Explainers.gear(_save, {"item": str(offer.give)}))
+		row.add_child(gear)
 	var b := Button.new()
 	b.add_theme_font_size_override("font_size", 7)
 	b.focus_mode = Control.FOCUS_NONE
 	if bool(offer.done):
 		b.text = tr("Done")
+		b.disabled = true
+	elif Barter.owns_gear(_bag, offer):
+		b.text = tr("You have it")
 		b.disabled = true
 	elif Barter.can_take(_bag, offer):
 		b.text = tr("Trade")
@@ -161,6 +185,8 @@ func _give_name(offer: Dictionary) -> String:
 			var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
 			var quality: String = names[clampi(int(offer.get("quality", 0)), 0, names.size() - 1)]
 			return tr("a %s %s") % [tr(quality), tr(str(FishCatalog.entry(give).get("name", give)))]
+		"gear":
+			return tr(str(Gear.entry(give).get("name", give)))
 	var item := Roundies.trinket(give)
 	return tr(str(item.get("name", give)))
 
@@ -168,15 +194,24 @@ func _give_name(offer: Dictionary) -> String:
 func _trade(offer: Dictionary) -> void:
 	var done := Barter.take(_save, _bag, offer)
 	if not bool(done.get("ok", false)):
+		if str(done.get("why", "")) == "room":
+			_note.text = tr("No room in your backpack for the %s. Make some and come back.") % _give_name(offer)
+			_play("grunt")
 		return
 	SaveManager.save_local()
 	Sound.play("coin")
 	_play("nod")
+	if int(done.get("hearts", 0)) > 0:
+		Sound.play("fanfare")
 	if str(offer.kind) == "fish":
 		_note.text = tr("Traded. The %s is in your backpack's hand: pack it on the map.") % tr(str(FishCatalog.entry(str(offer.give)).get("name", offer.give)))
+	elif str(offer.kind) == "gear":
+		_note.text = tr("Traded. The %s is in your backpack.") % _give_name(offer)
 	else:
 		var item := Roundies.trinket(str(offer.give))
 		_note.text = tr("Traded for the %s. %s Any market buys it.") % [tr(str(item.get("name", offer.give))), tr(str(item.get("about", "")))]
+	if int(done.get("hearts", 0)) > 0:
+		_note.text += " " + tr("+♥ This Cruro likes Sinoi more: %d of %d hearts.") % [Barter.hearts(_save, _place), Barter.max_hearts()]
 	_build()
 
 

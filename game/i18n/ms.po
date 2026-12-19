@@ -2380,6 +2380,9 @@ msgstr "Cruro"
 msgid "Cruro Channel Hunt"
 msgstr "Buruan Terusan Cruro"
 
+msgid "Cruro hearts"
+msgstr "Hati Cruro"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "Pemburu Cruro"
@@ -2409,6 +2412,9 @@ msgstr "Cruro Swamps dan Shared Delta"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "Cruro tak boleh bercakap, tapi yang ini menulis. Tawaran hari ini, dari bukunya:"
+
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
+msgstr "Cruro suka dakwat, bulu, buku untuk ditulis dan benda berkilat, malah barang buangan yang pasar tak mahu."
 
 #. data/gear.json: tackle_curiosity_lure.name
 msgid "Curiosity lure"
@@ -3272,6 +3278,10 @@ msgstr "Setiap spesies ada dalam jurnal dan 97 Sanbi sudah ditangkap, di Sanbi. 
 
 msgid "Every text a size up, from the next screen on."
 msgstr "Semua teks satu saiz lebih besar, mulai skrin seterusnya."
+
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
+msgstr "Setiap tukaran mengeratkan persahabatan dengan Cruro ini, dan hatinya penuh hingga %d. Lebih banyak hati, lebih sedikit dia minta, lebih baik yang dia beri, dan lebih bernilai ikan Hash, berkilat atau muda."
 
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
@@ -6590,6 +6600,10 @@ msgstr "Tiada ruang dalam beg galas."
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "Tiada ruang dalam beg galas: ia menunggu di tangan."
+
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
+msgstr "Tiada ruang dalam beg galas untuk: %s. Kosongkan sedikit dan datang semula."
 
 msgid "No room on the counter"
 msgstr "Tiada ruang di kaunter"
@@ -10927,6 +10941,10 @@ msgstr "Ditukar dengan %s. %s Mana-mana pasar membelinya."
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr "Sudah ditukar. %s ada di tangan beg kau: susun di peta."
 
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr "Sudah ditukar. %s ada dalam beg galasmu."
+
 msgid "Trader"
 msgstr "Barter"
 
@@ -11767,6 +11785,9 @@ msgstr "Anda boleh membaca semuanya secara percuma di laman web rasmi! Jika anda
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "Kamu bukan tangkap Selazara, kamu tangkap kotnya. Tukang jahit Forway tetap bayar."
 
+msgid "You have it"
+msgstr "Kamu sudah ada"
+
 #, c-format
 msgid "You have no %s in your backpack."
 msgstr "Anda tiada %s dalam beg galas."
@@ -11975,3 +11996,7 @@ msgstr "Siri “A Husband Out of This World” © dan ™ Deovandski Skibinski J
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
 msgstr "+♥ Pedagang di sini lebih suka Sinoi: %d daripada %d hati."
+
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
+msgstr "+♥ Cruro ini lebih suka Sinoi: %d daripada %d hati."

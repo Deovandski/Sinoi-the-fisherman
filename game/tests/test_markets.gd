@@ -105,6 +105,8 @@ func _test_barter() -> void:
 			_check(not FishCatalog.entry(str(o.want)).has("hash_of") and int(o.count) >= 1, "he asks for plain fish")
 			if str(o.kind) == "fish":
 				_check(str(o.give) != str(o.want) and not FishCatalog.entry(str(o.give)).is_empty(), "he gives a different fish")
+			elif str(o.kind) == "gear":   # issue #958
+				_check(not Gear.entry(str(o.give)).is_empty(), "he gives known gear")
 			else:
 				_check(not Roundies.trinket(str(o.give)).is_empty(), "he gives a known trinket or treasure")
 	_check(kinds.has("fish") and kinds.has("trinket") and kinds.has("treasure"), "fish, trinkets and treasures all come up")
@@ -137,6 +139,8 @@ func _test_barter() -> void:
 	if str(offer.kind) == "fish":
 		var fresh: Dictionary = bag.pieces[-1]
 		_check(str(fresh.item) == str(offer.give) and bool(fresh.data.traded) and int(fresh.data.value) > 0, "his fish goes to the backpack's hand")
+	elif str(offer.kind) == "gear":   # issue #958
+		_check(bag.pieces.any(func(p): return str(p.item) == str(offer.give)), "the gear goes in the backpack")
 	else:
 		_check(int(save.play.trinkets.get(str(offer.give), 0)) == 1, "the trinket or treasure is kept")
 	_check(int(got.gave.size()) >= 1 and str(got.gave[0]) == want, "the plain fish goes first")

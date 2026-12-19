@@ -229,6 +229,7 @@ godot --headless --path game -s res://tests/test_assets.gd
 godot --headless --path game -s res://tests/test_intro.gd
 godot --headless --path game -s res://tests/test_trips.gd
 godot --headless --path game -s res://tests/test_markets.gd
+godot --headless --path game -s res://tests/test_cruro.gd                   # Cruros: offers that want junk (ink, feathers, books, shiny things) or give gear; hearts that ask less, give more and count Hash fish more (issues #958, #959)
 godot --headless --path game -s res://tests/test_money.gd
 godot --headless --path game -s res://tests/test_sounds.gd
 godot --headless --path game -s res://tests/test_jukebox.gd                 # the song collection: songs collected as they first play, the home screen's pick, kept over a new game (issue #953)

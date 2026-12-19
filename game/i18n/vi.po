@@ -2380,6 +2380,9 @@ msgstr "Cruro"
 msgid "Cruro Channel Hunt"
 msgstr "Cuộc săn kênh Cruro"
 
+msgid "Cruro hearts"
+msgstr "Trái tim của Cruro"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "Thợ săn Cruro"
@@ -2409,6 +2412,9 @@ msgstr "Cruro Swamps và Shared Delta"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "Cruro không biết nói, nhưng con này biết viết. Các vụ đổi hôm nay, chép từ sổ của nó:"
+
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
+msgstr "Cruro mê mực, lông chim, sổ để viết và đồ lấp lánh, kể cả đồ bỏ đi mà chợ chẳng ai mua."
 
 #. data/gear.json: tackle_curiosity_lure.name
 msgid "Curiosity lure"
@@ -3272,6 +3278,10 @@ msgstr "Mọi loài đã có trong nhật ký và đã câu được 97 con Sanb
 
 msgid "Every text a size up, from the next screen on."
 msgstr "Mọi chữ to lên một cỡ, từ màn hình tiếp theo."
+
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
+msgstr "Mỗi lần đổi chác là thân với Cruro này hơn, trái tim của ông đầy dần đến %d. Càng nhiều tim, ông càng đòi ít, càng cho đồ tốt, và cá Hash, cá lấp lánh hay cá non càng được tính nhiều."
 
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
@@ -6590,6 +6600,10 @@ msgstr "Ba lô không còn chỗ."
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "Ba lô hết chỗ: nó nằm trên tay."
+
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
+msgstr "Ba lô không còn chỗ cho: %s. Dọn chỗ rồi quay lại."
 
 msgid "No room on the counter"
 msgstr "Hết chỗ trên quầy"
@@ -10927,6 +10941,10 @@ msgstr "Đã đổi lấy %s. %s Chợ nào cũng mua."
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr "Đã đổi. %s đang ở tay ba lô: xếp nó trên bản đồ."
 
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr "Đã đổi. %s đã ở trong ba lô."
+
 msgid "Trader"
 msgstr "Đổi chác"
 
@@ -11767,6 +11785,9 @@ msgstr "Bạn có thể đọc mọi thứ miễn phí trên trang web chính th
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "Bạn không bắt được Selazara, bạn bắt được cái áo khoác của nó. Thợ may Forway vẫn trả tiền."
 
+msgid "You have it"
+msgstr "Đã có rồi"
+
 #, c-format
 msgid "You have no %s in your backpack."
 msgstr "Bạn không có %s trong ba lô."
@@ -11975,3 +11996,7 @@ msgstr "Bộ truyện “A Husband Out of This World” © và ™ Deovandski Sk
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
 msgstr "+♥ Thương nhân ở đây quý Sinoi hơn: %d trên %d trái tim."
+
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
+msgstr "+♥ Cruro này quý Sinoi hơn: %d trên %d tim."

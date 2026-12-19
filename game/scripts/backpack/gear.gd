@@ -291,17 +291,46 @@ static func buy(save: Dictionary, id: String) -> String:
 	var price := int(e.get("pearls", 0))
 	if int(save.get("pearls", 0)) < price:
 		return "pearls"
+	var why := _put_in(save, bag, id)
+	if why != "":
+		return why
+	save.pearls = int(save.get("pearls", 0)) - price
+	Achievements.bought(save, id)   # Top Rod, Fully Rigged, A Good Tent (issue #513)
+	return ""
+
+
+## Gives `id` without paying (a Cruro's trade, issue #958): "" when it's in
+## the backpack, or "unknown", "owned" or "room".
+static func give(save: Dictionary, id: String) -> String:
+	if entry(id).is_empty():
+		return "unknown"
+	var bag := Bags.backpack(save.play)
+	for p in bag.pieces:
+		if str(p.item) == id and kind_of(id) != "camp":
+			return "owned"
+	return _put_in(save, bag, id)
+
+
+## Puts `id` in `bag` (a rod, reel or net replacing his), and the backpack in
+## the save; "room" (and nothing saved) when it doesn't fit.
+static func _put_in(save: Dictionary, bag: Backpack, id: String) -> String:
+	if not place_in(bag, id):
+		return "room"
+	save.play.backpack = bag.to_dict()
+	Wear.fresh(save, id)   # as good as new (issue #950)
+	return ""
+
+
+## Puts `id` in `bag`, a rod, reel or net taking the place of his; false
+## when it doesn't fit (the old one is gone from `bag` either way, so try it
+## on a copy first when that matters). Nothing is saved.
+static func place_in(bag: Backpack, id: String) -> bool:
+	var kind := kind_of(id)
 	if kind == "rod" or kind == "reel" or kind == "net":
 		for p in bag.pieces.duplicate():
 			if kind_of(str(p.item)) == kind:
 				bag.remove(p)
-	if not fit_in(bag, id):
-		return "room"
-	save.pearls = int(save.get("pearls", 0)) - price
-	play.backpack = bag.to_dict()
-	Wear.fresh(save, id)   # as good as new (issue #950)
-	Achievements.bought(save, id)   # Top Rod, Fully Rigged, A Good Tent (issue #513)
-	return ""
+	return fit_in(bag, id)
 
 
 ## Adds `id` to `bag` where it first fits, trying each turn; false (and

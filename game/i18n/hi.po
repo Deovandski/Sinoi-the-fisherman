@@ -2385,6 +2385,9 @@ msgstr "क्रूरो"
 msgid "Cruro Channel Hunt"
 msgstr "क्रूरो नहर शिकार"
 
+msgid "Cruro hearts"
+msgstr "क्रूरो के दिल"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "क्रूरो शिकारी"
@@ -2414,6 +2417,9 @@ msgstr "क्रूरो दलदल और साझा डेल्टा"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "क्रूरो बोल नहीं सकते, पर यह लिखता है। आज के सौदे, इसकी कॉपी से:"
+
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
+msgstr "क्रूरो को स्याही, पंख, लिखने के लिए किताबें और चमकीली चीज़ें बहुत पसंद हैं, वह कबाड़ भी जो कोई बाज़ार नहीं चाहता।"
 
 #. data/gear.json: tackle_curiosity_lure.name
 msgid "Curiosity lure"
@@ -3310,6 +3316,10 @@ msgstr "डायरी में हर प्रजाति है और स
 
 msgid "Every text a size up, from the next screen on."
 msgstr "हर लिखावट एक आकार बड़ी, अगली स्क्रीन से।"
+
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
+msgstr "हर अदला-बदली से इस क्रूरो से दोस्ती बढ़ती है, और उसके दिल %d तक भरते हैं। जितने ज़्यादा दिल, वह उतना कम माँगता है, उतना बेहतर देता है, और हैश, चमकीली या छोटी मछली उतनी ज़्यादा गिनी जाती है।"
 
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
@@ -6638,6 +6648,10 @@ msgstr "बस्ते में जगह नहीं है।"
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "बस्ते में जगह नहीं: यह हाथ में रहेगी।"
+
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
+msgstr "आपके बैग में %s के लिए जगह नहीं है। जगह बनाकर फिर आइए।"
 
 msgid "No room on the counter"
 msgstr "काउंटर पर जगह नहीं है"
@@ -10989,6 +11003,10 @@ msgstr "%s के बदले सौदा हुआ। %s कोई भी ब
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr "सौदा हो गया। %s आपके बैकपैक के हाथ में है: नक्शे पर उसे जमा लें।"
 
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr "बदल लिया। %s आपके बैग में है।"
+
 msgid "Trader"
 msgstr "अदला-बदली"
 
@@ -11832,6 +11850,9 @@ msgstr "आप आधिकारिक वेबसाइट पर सब क�
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "तुमने सेलाज़ारा नहीं पकड़ी, उसका कोट पकड़ा। फ़ॉरवे के दर्ज़ी फिर भी पैसे देते हैं।"
 
+msgid "You have it"
+msgstr "आपके पास है"
+
 #, c-format
 msgid "You have no %s in your backpack."
 msgstr "तुम्हारे बैकपैक में %s नहीं है।"
@@ -12041,3 +12062,7 @@ msgstr "“A Husband Out of This World” सीरीज़ © और ™ Deova
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
 msgstr "+♥ यहाँ के व्यापारी सिनोई को और पसंद करते हैं: %d / %d दिल।"
+
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
+msgstr "+♥ यह क्रूरो सिनोई को और पसंद करता है: %d दिल, कुल %d में से।"

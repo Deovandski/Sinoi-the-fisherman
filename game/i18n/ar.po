@@ -2405,6 +2405,9 @@ msgstr "كرورو"
 msgid "Cruro Channel Hunt"
 msgstr "صيد قنوات كرورو"
 
+msgid "Cruro hearts"
+msgstr "قلوب الكرورو"
+
 #. data/road_events.json: cruro_hunters.title (an event on the road; kid friendly, plain words)
 msgid "Cruro hunters"
 msgstr "صيادو الكرورو"
@@ -2434,6 +2437,9 @@ msgstr "مستنقعات كرورو والدلتا المشتركة"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "الكرورو لا يتكلمون، لكن هذا يكتب. صفقات اليوم من دفتره:"
+
+msgid "Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."
+msgstr "يحب الكرورو الحبر والريش والدفاتر للكتابة والأشياء اللامعة، حتى الخردة التي لا يريدها أي سوق."
 
 #. data/gear.json: tackle_curiosity_lure.name
 msgid "Curiosity lure"
@@ -3462,6 +3468,10 @@ msgstr "كل الأنواع في اليوميات وقد اصطاد 97 سانب�
 
 msgid "Every text a size up, from the next screen on."
 msgstr "كل النصوص أكبر بدرجة، من الشاشة التالية."
+
+#, c-format
+msgid "Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts."
+msgstr "كل مقايضة تقرّبك من هذا الكرورو، وتمتلئ قلوبه حتى %d. كلما زادت القلوب طلب أقل، وأعطى أفضل، وحُسبت سمكة الهاش أو اللامعة أو الصغيرة أكثر."
 
 #. data/achievements.json: every_treasure.name
 msgid "Every Treasure"
@@ -6830,6 +6840,10 @@ msgstr "لا مكان في حقيبة الظهر."
 
 msgid "No room in the backpack: it waits in the hand."
 msgstr "لا مكان في حقيبة الظهر: تنتظر في اليد."
+
+#, c-format
+msgid "No room in your backpack for the %s. Make some and come back."
+msgstr "لا مكان في حقيبتك لـ: %s. أفرغ مكانًا وعد."
 
 msgid "No room on the counter"
 msgstr "لا مكان على المنضدة"
@@ -11237,6 +11251,10 @@ msgstr "قايضت مقابل %s. %s أي سوق يشتريها."
 msgid "Traded. The %s is in your backpack's hand: pack it on the map."
 msgstr "تمت المقايضة. الـ%s في يد حقيبتك: رتّبها على الخريطة."
 
+#, c-format
+msgid "Traded. The %s is in your backpack."
+msgstr "تمت المقايضة. %s في حقيبتك."
+
 msgid "Trader"
 msgstr "مقايضة"
 
@@ -12092,6 +12110,9 @@ msgstr "يمكنكم قراءة كل شيء مجانًا على الموقع ا�
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "لم تصطد سيلازارا، بل اصطدت معطفها. خيّاطو فورواي يدفعون ثمنه على أي حال."
 
+msgid "You have it"
+msgstr "لديك واحدة"
+
 #, c-format
 msgid "You have no %s in your backpack."
 msgstr "ليس في حقيبتك %s."
@@ -12305,3 +12326,7 @@ msgstr "سلسلة «A Husband Out of This World» © و™ Deovandski Skibinski
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
 msgstr "+♥ تجار هذا المكان صاروا يحبون سينوي أكثر: %d من %d قلوب."
+
+#, c-format
+msgid "+♥ This Cruro likes Sinoi more: %d of %d hearts."
+msgstr "+♥ هذا الكرورو يحب سينوي أكثر: %d من %d قلوب."
