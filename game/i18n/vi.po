@@ -5435,9 +5435,20 @@ msgstr "Itanema ở nhà đang buồn. Lo cho bé khiến các trận đấu c�
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr "Itanema ở nhà rất buồn. Lo cho bé khiến các trận đấu của anh khó hơn nhiều, và anh mau mệt hơn."
 
+#, c-format
+msgid "Itanema wants a %s"
+msgstr "Itanema muốn: %s"
+
 #. data/intro_quests.json: cards.cakes
 msgid "Itanema wants Finger Cakes!"
 msgstr "Itanema muốn ăn Finger Cake!"
+
+msgid "Itanema wished for this one!"
+msgstr "Itanema ước có món này!"
+
+#, c-format
+msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
+msgstr "Itanema viết thư qua Winga: em rất muốn %s. Rẻ nhất ở cửa hàng đồ chơi tại %s và đắt nhất ở %s. Gửi về, hoặc tặng em ở nhà, trước %s."
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -8762,6 +8773,10 @@ msgstr "Bọn’cá’mập’đòi’bi’…"
 msgid "Sharp Senses"
 msgstr "Giác quan nhạy bén"
 
+#, c-format
+msgid "She got her %s in time, and she won't put it down."
+msgstr "Em nhận được %s kịp lúc, và không chịu buông ra."
+
 msgid "She has it now."
 msgstr "Bé đã có nó rồi."
 
@@ -10034,6 +10049,10 @@ msgstr "Không thành (%s): những gì đã bỏ vào đều mất."
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
 msgstr "%s vào ba lô của anh ấy, cho chuyến câu tới."
+
+#, c-format
+msgid "The %s never came. Itanema is sad."
+msgstr "%s mãi không đến. Itanema buồn lắm."
 
 #. data/fight_modes.json: harpoon_swing.hint
 msgid "The aim sways over the fish below, side to side or sweeping off one edge and back in the other. Press Launch harpoon when it's over the fish's middle."

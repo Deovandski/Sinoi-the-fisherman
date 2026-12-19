@@ -24,6 +24,8 @@ extends RefCounted
 ## - "achievement": a step toward an achievement the player picked; done when
 ##   it unlocks.
 ## - "intro": a step of the intro quest line (IntroQuests, issue #887).
+## - "wish": Itanema wants a toy (ItanemaWish, issue #962): done when it reaches
+##   her in time, failed when its last day passes.
 ## - "rumour": word on the road that a legendary fish was seen at a place
 ##   (#828, the road half of #728): its legends bite more often there until
 ##   "until"; done when that legend is landed there, failed when the word
@@ -294,6 +296,8 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 				"progress": [n, goal] if goal > 1 else [], "icon": AchievementMedals.texture(a, "unlocked" if str(q.state) == DONE else "locked")}
 		IntroQuests.KIND:
 			return IntroQuests.view(save, q)
+		ItanemaWish.KIND:
+			return ItanemaWish.view(save, q)
 		"rumour":
 			var fish := FishCatalog.entry(str(q.get("fish", "")))
 			var name := FishCatalog.display_name(fish) if not fish.is_empty() else str(q.get("fish", ""))

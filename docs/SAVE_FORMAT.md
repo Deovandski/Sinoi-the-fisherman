@@ -297,6 +297,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 93 | `play.gear_wear`: each rod's and reel's condition (issue #950). |
 | 94 | `play.cruro_hearts`: hearts with each Cruro (issue #959); a Cruro's offer may want junk or give gear (issue #958). |
 | 95 | `play.forway_escort`: a Forway escort booked for the next trip, or with him (issue #968). |
+| 96 | `play.quests`: a new kind, `"wish"` (Itanema wants a toy, issue #962), with `w`, `gift`, `cheap`, `dear` and `until`. |
 
 ## Import rules
 

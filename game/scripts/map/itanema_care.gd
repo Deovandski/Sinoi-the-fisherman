@@ -89,6 +89,7 @@ static func morning(save: Dictionary) -> int:
 	var cfg := config()
 	var today := int(save.get("play", {}).get("day", 1))
 	_deliver(save, today)
+	ItanemaWish.morning(save)   # a new wish, or a missed one (issue #962)
 	var h := happy(save) - int(cfg.get("daily_drop", 2))
 	var due := int(cfg.get("daily_pearls", 3)) + int(s.get("owed", 0))
 	var pearls := int(save.get("pearls", 0))
@@ -123,9 +124,10 @@ static func gift(id: String) -> Dictionary:
 ## at once. Returns the day it lands, or -1 when he can't pay.
 static func send(save: Dictionary, id: String, place: String) -> int:
 	var g := gift(id)
-	if g.is_empty() or int(save.get("pearls", 0)) < int(g.get("pearls", 0)):
+	var cost := ItanemaWish.price(save, id, place)   # her wish: cheap far, dear near (issue #962)
+	if g.is_empty() or int(save.get("pearls", 0)) < cost:
 		return -1
-	save.pearls = int(save.get("pearls", 0)) - int(g.pearls)
+	save.pearls = int(save.get("pearls", 0)) - cost
 	var today := int(save.get("play", {}).get("day", 1))
 	var arrives := today + maxi(Winga.days(place, HOME), 0)
 	(state(save).mail as Array).append({"gift": id, "arrives": arrives})
@@ -139,7 +141,8 @@ static func carry(save: Dictionary, bag: Backpack, id: String) -> Dictionary:
 	var g := gift(id)
 	if g.is_empty():
 		return {"ok": false, "reason": ""}
-	if int(save.get("pearls", 0)) < int(g.get("pearls", 0)):
+	var cost := ItanemaWish.price(save, id, str(save.get("location", "")))   # issue #962
+	if int(save.get("pearls", 0)) < cost:
 		return {"ok": false, "reason": "pearls"}
 	var item := Junk.TOY_PREFIX + id
 	var piece := bag.add_to_hand(item, 0, {"value": 0, "gift": id})
@@ -148,7 +151,7 @@ static func carry(save: Dictionary, bag: Backpack, id: String) -> Dictionary:
 		bag.remove(piece)
 		return {"ok": false, "reason": "room"}
 	bag.place(piece, cell)
-	save.pearls = int(save.get("pearls", 0)) - int(g.pearls)
+	save.pearls = int(save.get("pearls", 0)) - cost
 	save.play.backpack = bag.to_dict()
 	return {"ok": true, "reason": ""}
 
@@ -179,6 +182,7 @@ static func give(save: Dictionary, bag: Backpack, id: String) -> int:
 	var before := happy(save)
 	s.happy = clampi(before + int(gift(id).get("happy", 0)) + int(config().get("in_person", 5)), 0, 100)
 	s.last_gift = int(save.get("play", {}).get("day", 1))
+	ItanemaWish.got(save, id)   # the toy she wished for (issue #962)
 	return happy(save) - before
 
 
@@ -190,6 +194,7 @@ static func _deliver(save: Dictionary, today: int) -> void:
 		if int(m.get("arrives", 0)) <= today:
 			s.happy = clampi(int(s.get("happy", 70)) + int(gift(str(m.gift)).get("happy", 0)), 0, 100)
 			s.last_gift = today
+			ItanemaWish.got(save, str(m.gift))   # the toy she wished for (issue #962)
 		else:
 			keep.append(m)
 	s.mail = keep

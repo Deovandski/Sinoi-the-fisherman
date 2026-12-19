@@ -6338,8 +6338,22 @@ msgstr ""
 msgid "Itanema is very sad at home. Worrying about her makes his fights much harder, and he tires faster."
 msgstr ""
 
+#: scripts/map/itanema_wish.gd
+#, c-format
+msgid "Itanema wants a %s"
+msgstr ""
+
 #. data/intro_quests.json: cards.cakes
 msgid "Itanema wants Finger Cakes!"
+msgstr ""
+
+#: scripts/ui/itanema_panel.gd
+msgid "Itanema wished for this one!"
+msgstr ""
+
+#: scripts/map/itanema_wish.gd
+#, c-format
+msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
 msgstr ""
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
@@ -10291,6 +10305,11 @@ msgstr ""
 msgid "Sharp Senses"
 msgstr ""
 
+#: scripts/map/itanema_wish.gd
+#, c-format
+msgid "She got her %s in time, and she won't put it down."
+msgstr ""
+
 #: scripts/ui/itanema_panel.gd
 msgid "She has it now."
 msgstr ""
@@ -11802,6 +11821,11 @@ msgstr ""
 #: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "The %s goes in his backpack, for the next fishing trip."
+msgstr ""
+
+#: scripts/map/itanema_wish.gd
+#, c-format
+msgid "The %s never came. Itanema is sad."
 msgstr ""
 
 #. data/fight_modes.json: harpoon_swing.hint
