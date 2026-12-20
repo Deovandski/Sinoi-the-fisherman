@@ -162,7 +162,7 @@ static func hash_sense(save: Dictionary, place: String) -> int:
 		return -1
 	var best := -1
 	for f in Travel.fishing(place):
-		var b := Waters.band(place, str(f.kind))
+		var b := Waters.band(place, str(f.kind), "" if f.has("band") else str(f.get("water", "")))   # each spot's own water (#993)
 		if b > 0 and (best <= 0 or b < best):
 			best = b
 		elif b == 0 and best < 0:

@@ -57,12 +57,12 @@ static func lives_at(fish: Dictionary, place: String, kind: String, water := "")
 		return true
 	if water != "":
 		return habitat.has(water)
-	var spot := Waters.spot(place, kind)
-	if habitat.has(str(spot.get("water", ""))):
-		return true
-	for z in spot.get("zones", []):
-		if habitat.has(str(z.get("water", ""))):
+	for spot in Waters.spots_of(place, kind):   # any of the place's spots of that kind (#993)
+		if habitat.has(str(spot.get("water", ""))):
 			return true
+		for z in spot.get("zones", []):
+			if habitat.has(str(z.get("water", ""))):
+				return true
 	return false
 
 
