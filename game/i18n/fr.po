@@ -3918,6 +3918,14 @@ msgstr "Cueillette sauvage"
 msgid "Forest green paint"
 msgstr "Peinture vert forêt"
 
+#. data/places.json: Fork Point.name
+msgid "Fork Point"
+msgstr "Fork Point"
+
+#. data/spots.json: fork_point_river.name
+msgid "Fork Point riverbank"
+msgstr "Berges de Fork Point"
+
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
 #. data/fish.json: hash_luchuka.region
@@ -6494,6 +6502,14 @@ msgstr "Mi-Eaux et Détroit d'Otherside"
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "P’têt’ une’tour’née’…p’têt’pas’"
 
+#. data/places.json: Minala.name
+msgid "Minala"
+msgstr "Minala"
+
+#. data/spots.json: minala_river.name
+msgid "Minala riverbank"
+msgstr "Berges de Minala"
+
 #. data/styles.json: miners_steel.name (a look sold at a style shop)
 msgid "Miner's steel"
 msgstr "Acier de mineur"
@@ -7249,6 +7265,9 @@ msgstr "Par une nuit calme, une énorme tête chauve et sombre surgit près de t
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "Sur écran tactile, le processeur joue le deuxième doigt dans les jeux à deux doigts."
+
+msgid "On deck on the water, inns or campfires ashore."
+msgstr "Sur le pont sur l'eau, auberges ou feux de camp à terre."
 
 msgid "On deck."
 msgstr "Sur le pont."
@@ -10754,6 +10773,9 @@ msgstr "Le genre dont on fait l’encre blanche. On en trouve près de Cruroland
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "Le bateau commun du royaume : le prix normal. Il n’y a pas d’auberges en mer."
 
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
+msgstr "Le Chariot et le Bateau partagés du royaume : le tarif normal. Sur l'eau, il dort sur le pont ou dans une auberge du port."
+
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Le chariot commun du royaume : le prix normal, et il dort là où il s’arrête."
 
@@ -11654,6 +11676,10 @@ msgstr "Deux hommes en rouge vif barrent la route, poings levés : « Coupable j
 msgid "Two Pearl Hostel"
 msgstr "Auberge des Deux Pearl"
 
+#. data/places.json: Minala.water
+msgid "Two rivers"
+msgstr "Deux rivières"
+
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "Deux onglets : de la place pour 8 Sanbi."
@@ -12028,6 +12054,10 @@ msgstr "Là où courants, écume et ombre se rejoignent"
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
 msgstr "Là où le Shared Delta rejoint Mi-Eaux, au large de Winga Beak."
+
+#. data/places.json: Fork Point.water
+msgid "Where two rivers meet"
+msgstr "Là où deux rivières se rejoignent"
 
 #, c-format
 msgid "Where: %s"

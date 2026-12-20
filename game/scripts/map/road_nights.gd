@@ -14,7 +14,9 @@ extends RefCounted
 ##   main road and every other circle elsewhere.)
 ## - the travelling merchants' campfire, when that event invited him: free,
 ##   as good as an amethyst inn;
-## - on deck, out at sea (issue #282: no inns, campfires or camps there).
+## - on deck, out at sea (issue #282: no inns, campfires or camps there),
+##   circle by circle (#994: the lore map's water circles); a road inn the
+##   World Lore names on the water is a harbour stop the boat calls at.
 ## A private or merchant's wagon (or boat) gives him a bunk every night, and
 ## on a merchant's ride road inns cost less (Travel.inn_share).
 ## Where the road inns stand never changes, whichever way he walks the road.
@@ -33,7 +35,7 @@ const DECK := Inn.DECK
 ## `a` to `b`: an inn tier id, or "" for none.
 static func inn_on(a: String, b: String, k: int) -> String:
 	var r := _route(a, b)
-	if r.is_empty() or Travel.is_water(a, b):   # no inns out at sea (issue #282)
+	if r.is_empty():
 		return ""
 	var n := int(r.circles)
 	var ck := k if str(r.from) == a else n - 1 - k   # counted the way routes.json lists the road
@@ -102,7 +104,7 @@ static func price(id: String) -> int:
 static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := Travel.DEFAULT_WAY) -> Array:
 	var out := []
 	var leg := RoadEvents.leg_at(trip, i)
-	var at_sea := not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to), str(leg.get("via", "")))
+	var at_sea := not leg.is_empty() and Travel.water_on(str(leg.from), str(leg.to), int(leg.k), str(leg.get("via", "")))
 	# The merchants' campfire: after meeting them on the road, or every night
 	# of a merchant's ride when he has no bunk (with his own Egua): he sleeps
 	# with the merchants the whole way (#630).
@@ -110,16 +112,19 @@ static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := 
 		out.append({"id": MERCHANTS, "price": 0})
 	if Travel.has_bunk(save, way_id):
 		out.append({"id": Inn.WAGON, "price": 0})
+	var inn := inn_at(trip, i)
 	if at_sea:
 		out.append({"id": DECK, "price": 0})
-		return out
-	var inn := inn_at(trip, i)
+		if inn == "":
+			return out
 	if inn != "":
 		var o := {"id": inn, "price": roundi(price(inn) * Travel.inn_share(way_id))}
 		var lore := name_at(trip, i)
 		if lore != "":
 			o["name"] = lore
 		out.append(o)
+	if at_sea:   # a harbour stop: the inn ashore, or the deck (#994)
+		return out
 	# A campfire on every road on land, so his camp is always pitched by one;
 	# rough is no longer a road night (#783).
 	if not save.is_empty():

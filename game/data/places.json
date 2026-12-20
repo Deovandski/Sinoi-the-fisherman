@@ -456,6 +456,34 @@
 			]
 		},
 		{
+			"id": "Minala",
+			"name": "Minala",
+			"kind": "village",
+			"x": 0.3525,
+			"y": 0.466,
+			"water": "Two rivers",
+			"fishing": [
+				{
+					"kind": "river", "water": "F5",
+					"spot": "minala_river"
+				}
+			]
+		},
+		{
+			"id": "Fork Point",
+			"name": "Fork Point",
+			"kind": "village",
+			"x": 0.4055,
+			"y": 0.438,
+			"water": "Where two rivers meet",
+			"fishing": [
+				{
+					"kind": "river", "water": "F5",
+					"spot": "fork_point_river"
+				}
+			]
+		},
+		{
 			"id": "Endlessboil",
 			"name": "Endlessboil",
 			"kind": "fishing_spot",

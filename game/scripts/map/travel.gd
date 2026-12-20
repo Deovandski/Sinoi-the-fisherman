@@ -304,25 +304,57 @@ static func way(id: String) -> Dictionary:
 	return _travel.get("ways", {}).get(id, {"fare": 1.0})
 
 
-## True for a road or lane out at sea ("water_regions" in places.json): no
-## road inns, campfires or camps there, and the Shared Boat runs it.
+## True for a road or lane on the water all the way: the Shared Boat runs it.
 static func is_water(a: String, b: String, via := "") -> bool:
-	_load()
-	var regions: Array = _travel.get("water_regions", [])
 	for r in routes():
 		if _ends(r, a, b, via) != 0:
-			return regions.has(str(r.get("region", "")))
+			var w := _water_of(r)
+			return not w.is_empty() and w.all(func(x): return x)
 	return false
 
 
-## How much of the trip is on the water: "none", "some" or "all".
+## True when circle `k` (0-based, counted from `a`) of the road from `a` to
+## `b` is on the water (#994; Deovandski, 2026-12-19: the lore map's deep
+## blue circles are "by boat"): no campfires or camps there, a night on deck,
+## and only a road inn the World Lore names (a harbour stop).
+static func water_on(a: String, b: String, k: int, via := "") -> bool:
+	for r in routes():
+		var way := _ends(r, a, b, via)
+		if way == 0:
+			continue
+		var w := _water_of(r)
+		if w.is_empty():
+			return false
+		return w[clampi(k if way == 1 else w.size() - 1 - k, 0, w.size() - 1)]
+	return false
+
+
+## Each circle of route `r`, true on the water: routes.json "water", from the
+## lore map; a road without it goes by its region ("water_regions" in
+## places.json, as before #994).
+static func _water_of(r: Dictionary) -> Array:
+	_load()
+	var w: Array = r.get("water", [])
+	if w.size() == int(r.get("circles", 0)) and not w.is_empty():
+		return w.map(func(x): return int(x) == 1)
+	var wet := (_travel.get("water_regions", []) as Array).has(str(r.get("region", "")))
+	var out := []
+	out.resize(int(r.get("circles", 0)))
+	out.fill(wet)
+	return out
+
+
+## How much of the trip is on the water, circle by circle: "none", "some" or
+## "all".
 static func water(trip: Dictionary) -> String:
 	var wet := 0
-	var legs: Array = trip.get("legs", [])
-	for leg in legs:
-		if is_water(str(leg.from), str(leg.to), str(leg.get("via", ""))):
-			wet += 1
-	return "none" if wet == 0 else ("all" if wet == legs.size() else "some")
+	var all := 0
+	for leg in trip.get("legs", []):
+		for k in int(leg.get("circles", 0)):
+			all += 1
+			if water_on(str(leg.from), str(leg.to), k, str(leg.get("via", ""))):
+				wet += 1
+	return "none" if wet == 0 else ("all" if wet == all else "some")
 
 
 ## The ways Sinoi can pick for `trip`, in the reel's order: without an Egua

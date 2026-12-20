@@ -206,7 +206,7 @@ func _test_seasons() -> void:
 ## Nights on the road (issue #260): campfires and road inns.
 func _test_nights() -> void:
 	var main := Travel.find("Sanbi", "Forway")
-	var other := Travel.find("Sanbi", "Cruro")   # a land road off the main roads (sea lanes have no inns, #282)
+	var other := Travel.find("Freeish", "Ganyrami")   # a land road off the main roads (sea lanes have no inns, #282; Sanbi to Cruro is by boat since #994)
 	# A road inn only where the World Lore names one (#806).
 	var named := 0
 	var only_named := true
@@ -216,7 +216,7 @@ func _test_nights() -> void:
 			only_named = only_named and ((inn != "") == (RoadNights.name_at(trip, i) != ""))
 			if inn != "":
 				named += 1
-	_check(only_named and named == 2, "road inns stand only where the lore names one (%d between Sanbi and Forway, none to Cruro)" % named)
+	_check(only_named and named == 2, "road inns stand only where the lore names one (%d between Sanbi and Forway, none to Ganyrami)" % named)
 	var sea := Travel.find("Sanbi", "Endlessfog")
 	_check(range(int(sea.circles)).all(func(k): return RoadNights.inn_at(sea, k) == ""), "sea lanes have none (issue #282)")
 	var back := Travel.find("Forway", "Sanbi")

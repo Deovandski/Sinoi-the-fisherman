@@ -30,7 +30,7 @@ func _test_circles() -> void:
 	var path := Travel.path("Forway", "Sanbi")
 	_check(there.size() == 6 and (there[0].at as Vector2).is_equal_approx(path[1]) and (there[5].at as Vector2).is_equal_approx(path[6]), "Forway to Sanbi: its 6 circles, between its two towns")
 	_check(not back.is_empty() and (back[0].at as Vector2).is_equal_approx(there[5].at) and (back[5].at as Vector2).is_equal_approx(there[0].at), "and the way back meets them the other way round")
-	_check((there[0].color as Color).is_equal_approx(Color("517bf3")), "a circle has its colour from the lore map (Forway to Sanbi is blue)")
+	_check((there[0].color as Color).is_equal_approx(Color("00e5e5")), "a circle has its colour from the lore map (Forway to Sanbi is cyan, #994)")
 	_check(Travel.circles("Sanbi", "Nowhere").is_empty(), "no circles where there's no road")
 
 

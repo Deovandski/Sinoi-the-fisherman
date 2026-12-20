@@ -60,7 +60,15 @@ func _test_prices() -> void:
 
 
 func _test_quest_done() -> void:
+	# A wish whose toy can reach her by Winga in 4 days (some are sold only far
+	# away, Blood's doll: those he brings home himself).
 	var day := int(ItanemaWish.rules().first)
+	for k in 30:
+		var at := int(ItanemaWish.rules().first) + k * int(ItanemaWish.rules().every)
+		var wk := ItanemaWish.at(at)
+		if ItanemaCare.gifts_at("Sanbi").any(func(g): return str(g.id) == str(wk.gift)) or Winga.days(str(wk.dear), "Sanbi") <= 4:
+			day = at
+			break
 	var save := _save(day)
 	ItanemaWish.morning(save)
 	var qs := Quests.list(save).filter(func(q): return str(q.kind) == ItanemaWish.KIND)

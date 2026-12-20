@@ -7,7 +7,7 @@
 		"'energy' is the share of his full energy he wakes with (never less than he had); 'extra' adds bars on top of full.",
 		"'buff' lasts until he sleeps again (issue #132; it was until his energy ran out): 'xp' more XP per fish, 'sense' more fish he has a sense for, 'market' more for what he sells (0.1 = +10%).",
 		"'rough' is sleeping outside, free, when he can't pay.",
-		"A village (places.json 'kind', issue #710) has only the inns its line here names: Cocona Island its Cocona Inn (amethyst, World Lore Q&A › Places to Sleep, Q64); Midridge and Sandwich none, so he sleeps outside (Deovandski: \"No inn either except Cocona Island that has a Cocona Inn, amethyst level\").",
+		"A village (places.json 'kind', issue #710) has only the inns its line here names: Cocona Island its Cocona Inn (amethyst, World Lore Q&A › Places to Sleep, Q64); Midridge, Sandwich, Minala and Fork Point none (#994), so he sleeps outside (Deovandski: \"No inn either except Cocona Island that has a Cocona Inn, amethyst level\").",
 		"'only_pearl' places (no market: nothing much there) have just the pearl inn.",
 		"'road' is the nights between towns (Deovandski, 2026-12-04, issue #260: 'add campfires and more inns on main roads … On other routes have inns every other circle.",
 		"Also on the road only a few inns are of higher quality and they are a bit more expensive compared to city ones.",

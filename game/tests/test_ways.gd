@@ -34,7 +34,9 @@ func _test_water() -> void:
 	_check(Travel.is_water("Forway", "Triangle"), "the lane to Triangle is out at sea")
 	_check(not Travel.is_water("Forway", "Sanbi"), "the road from Forway to Sanbi isn't")
 	_check(Travel.water(Travel.find("Forway", "Triangle")) == "all", "Forway to Triangle is all water")
-	_check(Travel.water(Travel.find("Sanbi", "Tolerideme")) == "none", "Sanbi to Tolerideme is all land")
+	_check(Travel.water(Travel.find("Freeish", "Ganyrami")) == "none", "Freeish to Ganyrami is all land")
+	_check(Travel.water(Travel.find("Sanbi", "Tolerideme")) == "all", "Sanbi to Tolerideme is by boat, through Waterfall (#994)")
+	_check(Travel.water(Travel.find("Freeish", "Deltacross")) == "some", "Freeish to Deltacross is partly by boat (#994)")
 	var t := Travel.find("Forway", "Triangle")
 	_check(Travel.way_name("shared", t) == "Shared Boat" and Travel.way_name("shared", Travel.find("Sanbi", "Forway")) == "Shared Wagon", "the Shared Wagon is a Shared Boat on the water")
 	for k in int(t.circles):
@@ -43,7 +45,7 @@ func _test_water() -> void:
 
 func _test_ways_offered() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
-	var land := Travel.find("Sanbi", "Tolerideme")
+	var land := Travel.find("Forway", "Flatland")
 	var sea := Travel.find("Forway", "Triangle")
 	_check(Travel.ways_for(save, land) == ["shared", "walk", "private"], "without an Egua on land: shared, walk, private (%s)" % [Travel.ways_for(save, land)])
 	_check(Travel.ways_for(save, sea) == ["shared", "private"], "no walking on the water")

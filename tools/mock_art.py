@@ -3964,6 +3964,39 @@ def bg_flatland_lakes():
     return L, water, {"stand_x": 44, "vantage": "boat"}
 
 
+@spot("minala_river", "Minala, a small village by two rivers: it floods every spring, so every house stands on stilts.", "shore")
+def bg_minala_river():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "grey_lt"])
+    clouds(L["clouds"], 291, 8, 12, 50)
+    ridge(L["far"], HORIZON, HORIZON - 10, "green_dk", 292, rough=0.4)
+    blob_trees(L["far"], HORIZON - 1, 293, 0, BG_W, colors=("green_dk", "green", "pine"), r=(4, 6), gap=(6, 12))
+    for x in range(X + 80, X + 140, 11):   # the stilts, standing in the water: the river floods every spring
+        rect(L["near"], x, HORIZON - 1, x + 1, HORIZON + 8, "wood_dk")
+        rect(L["near"], x + 6, HORIZON - 1, x + 7, HORIZON + 8, "wood_dk")
+    houses(L["near"], HORIZON - 1, 294, X + 79, X + 140, wall="wood", roof="tan", tall=(4, 6))
+    bank(L, "green", "green_dk")
+    reeds(L["fg"], 0, X + 24, STAND + 6, 295)
+    water = water_frames(HORIZON, "navy_dk", "teal_dk", "blue_dk", "grey_lt", 296, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("fork_point_river", "Fork Point, where two rivers meet: a quiet village of people who wanted a peaceful life, not too far from Forway.", "shore")
+def bg_fork_point_river():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "pink_lt", "tan"])
+    clouds(L["clouds"], 301, 7, 12, 45, ("white", "pink_lt"))
+    ridge(L["far"], HORIZON, HORIZON - 14, "green_dk", 302, rough=0.5)
+    poly(L["far"], [(X + 96, HORIZON), (X + 112, HORIZON - 12), (X + 128, HORIZON)], "blue_dk")   # the other river, coming in
+    blob_trees(L["far"], HORIZON - 1, 303, 0, X + 94, colors=("green_dk", "green", "pine"), r=(4, 6), gap=(7, 13))
+    blob_trees(L["far"], HORIZON - 1, 304, X + 130, BG_W, colors=("green_dk", "green", "pine"), r=(4, 6), gap=(7, 13))
+    houses(L["far"], HORIZON + 1, 305, X + 132, X + 170, wall="sand", roof="rust", tall=(4, 7))
+    bank(L, "green", "green_dk")
+    reeds(L["fg"], 0, X + 22, STAND + 6, 306)
+    water = water_frames(HORIZON, "navy_dk", "teal_dk", "blue_dk", "grey_lt", 307, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
 # --- Seasons (issue #154) ------------------------------------------------------------------------
 # The Vraki months are the seasons (Asa spring, Paulin summer, Moacir fall,
 # Adrian winter). Every spot above is drawn in summer; the other three are

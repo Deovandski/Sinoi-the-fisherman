@@ -3879,6 +3879,14 @@ msgstr "야생 채집"
 msgid "Forest green paint"
 msgstr "숲 초록 칠"
 
+#. data/places.json: Fork Point.name
+msgid "Fork Point"
+msgstr "포크포인트"
+
+#. data/spots.json: fork_point_river.name
+msgid "Fork Point riverbank"
+msgstr "포크포인트 강변"
+
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
 #. data/fish.json: hash_luchuka.region
@@ -6446,6 +6454,14 @@ msgstr "가운데 물와 건너편 해협"
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "한’잔’살’까’…말’까’"
 
+#. data/places.json: Minala.name
+msgid "Minala"
+msgstr "미날라"
+
+#. data/spots.json: minala_river.name
+msgid "Minala riverbank"
+msgstr "미날라 강변"
+
 #. data/styles.json: miners_steel.name (a look sold at a style shop)
 msgid "Miner's steel"
 msgstr "광부의 강철"
@@ -7200,6 +7216,9 @@ msgstr "고요한 밤, 거대하고 검은 대머리가 배 옆에 떠올라 빤
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "터치 화면에서 두 손가락 미니게임의 두 번째 손가락을 CPU가 맡아요."
+
+msgid "On deck on the water, inns or campfires ashore."
+msgstr "물 위에선 갑판, 뭍에선 여관이나 모닥불."
 
 msgid "On deck."
 msgstr "갑판에서."
@@ -10693,6 +10712,9 @@ msgstr "흰 잉크를 만드는 종류. 크루로랜드 근처에서 나요."
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "왕국의 공용 배: 기본 요금. 바다 위에는 여관이 없어요."
 
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
+msgstr "왕국의 합승 마차와 배: 기본 요금. 물 위에선 갑판이나 항구 여관에서 잔다."
+
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "왕국의 공용 마차: 기본 요금, 마차가 서는 곳에서 자요."
 
@@ -11592,6 +11614,10 @@ msgstr "새빨간 옷의 남자 둘이 주먹을 들고 길을 막는다. \"무�
 msgid "Two Pearl Hostel"
 msgstr "진주 두 알 호스텔"
 
+#. data/places.json: Minala.water
+msgid "Two rivers"
+msgstr "두 강"
+
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "탭 두 개: 산비 8마리분."
@@ -11964,6 +11990,10 @@ msgstr "물살의 경계, 거품, 그늘이 만나는 곳"
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
 msgstr "함께 쓰는 삼각주가 가운데 물와 만나는 곳, 윙가 비크 앞바다."
+
+#. data/places.json: Fork Point.water
+msgid "Where two rivers meet"
+msgstr "두 강이 만나는 곳"
 
 #, c-format
 msgid "Where: %s"
