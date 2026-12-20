@@ -224,11 +224,15 @@
 			"x": 0.365,
 			"y": 0.23,
 			"foot": [0, 11],
-			"water": "Lukewarm Lake",
+			"water": "Lukewarm Lake and the Flatland Lakes",
 			"fishing": [
 				{
 					"kind": "lake", "water": "F1",
-					"spot": "flatland_lake"
+					"spot": "flatland_lake", "name": "Lukewarm Lake"
+				},
+				{
+					"kind": "lake", "water": "F13",
+					"spot": "flatland_lakes", "name": "Flatland Lakes"
 				}
 			]
 		},

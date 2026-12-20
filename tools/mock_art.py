@@ -3950,6 +3950,20 @@ def bg_midridge_river():
     return L, water, {"stand_x": 36, "vantage": "shore"}
 
 
+@spot("flatland_lakes", "The Flatland Lakes: the ponds in Flatland's oasis, the town grown around them, Fuhrair's peaks far behind.", "boat")
+def bg_flatland_lakes():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue_dk", "blue", "cyan", "grey_lt"])
+    clouds(L["clouds"], 281, 7, 12, 45)
+    ridge(L["far"], HORIZON, HORIZON - 34, "grey", 282, rough=0.7, x0=X + 100)     # Fuhrair, far off
+    ridge(L["far"], HORIZON, HORIZON - 5, "green_dk", 283, rough=0.3)
+    houses(L["far"], HORIZON + 1, 284, X + 70, X + 150, wall="sand", roof="rust", tall=(4, 8))   # the town around the oasis
+    blob_trees(L["far"], HORIZON - 1, 285, 0, BG_W, colors=("green_dk", "green", "pine"), r=(3, 5), gap=(12, 22))
+    reeds(L["far"], X + 60, X + 100, HORIZON + 1, 286)
+    water = water_frames(HORIZON, "navy_dk", "teal_dk", "blue_dk", "grey_lt", 287, calm=True)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
 # --- Seasons (issue #154) ------------------------------------------------------------------------
 # The Vraki months are the seasons (Asa spring, Paulin summer, Moacir fall,
 # Adrian winter). Every spot above is drawn in summer; the other three are

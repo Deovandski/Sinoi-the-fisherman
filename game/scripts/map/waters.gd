@@ -35,6 +35,12 @@ static func spot(place: String, kind: String) -> Dictionary:
 	return {}
 
 
+## Every fishing spot at `place` for water of `kind`: more than one where a
+## place has two of a kind (Flatland's Lukewarm Lake and Flatland Lakes, #993).
+static func spots_of(place: String, kind: String) -> Array:
+	return Travel.fishing(place).filter(func(f): return str(f.get("kind", "")) == kind)
+
+
 ## The water a fishing spot is in, or {} when it isn't known.
 static func water_at(place: String, kind: String) -> Dictionary:
 	return entry(str(spot(place, kind).get("water", "")))

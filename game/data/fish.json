@@ -739,7 +739,7 @@
 		},
 		{
 			"id": "rakili", "waters": ["lake"], "times": ["day"], "weight": "light",
-			"habitat": ["F10"], "bite": 1.4,
+			"habitat": ["F10", "F13"], "bite": 1.4,
 			"seasons": {"spring": 1.5, "summer": 0.6},
 			"name": "Rakili",
 			"based_on": "killifish, with a camel's fat hump (World Lore, Fauna.md; the name comes from Japanese rakuda (camel) and killi(fish))",
@@ -1361,7 +1361,7 @@
 		},
 		{
 			"id": "hash_rakili", "hash_of": "rakili", "bounty": true, "waters": ["lake"], "times": ["night"], "weight": "medium",
-			"habitat": ["F10"], "bite": 0.4,
+			"habitat": ["F10", "F13"], "bite": 0.4,
 			"name": "Hash Rakili",
 			"based_on": "Hash variant of Rakili (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
 			"pearls": [7, 14],

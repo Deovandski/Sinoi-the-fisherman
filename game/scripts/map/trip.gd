@@ -248,6 +248,8 @@ static func start(save: Dictionary, place: String, fishing: Dictionary) -> Dicti
 	var water := str(fishing.get("water", "")) if str(fishing.get("kind", "")) == "ocean" else ""
 	if water != "":
 		Waters.pick_zone(save, place, water)
+	elif Waters.spots_of(place, str(fishing.get("kind", ""))).size() > 1:
+		water = str(fishing.get("water", ""))   # two of a kind here (Flatland's lakes, #993): the one he picked
 	for i in days_for(place, fishing):
 		var outcome := Inn.sleep_as(save, Inn.DECK, 0)
 		if outcome != "":
