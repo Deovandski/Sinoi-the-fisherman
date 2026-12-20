@@ -3879,6 +3879,14 @@ msgstr "Mencari di Alam Liar"
 msgid "Forest green paint"
 msgstr "Cat hijau hutan"
 
+#. data/places.json: Fork Point.name
+msgid "Fork Point"
+msgstr "Fork Point"
+
+#. data/spots.json: fork_point_river.name
+msgid "Fork Point riverbank"
+msgstr "Tepi sungai Fork Point"
+
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
 #. data/fish.json: hash_luchuka.region
@@ -6446,6 +6454,14 @@ msgstr "Perairan Tengah dan Selat Otherside"
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "Mung’kin’trak’tir’se’pu’tar’an’…mung’kin’ng’gak’"
 
+#. data/places.json: Minala.name
+msgid "Minala"
+msgstr "Minala"
+
+#. data/spots.json: minala_river.name
+msgid "Minala riverbank"
+msgstr "Tepi sungai Minala"
+
 #. data/styles.json: miners_steel.name (a look sold at a style shop)
 msgid "Miner's steel"
 msgstr "Baja penambang"
@@ -7200,6 +7216,9 @@ msgstr "Di malam tenang, kepala botak besar dan gelap muncul di samping perahu d
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "Di layar sentuh, CPU memainkan jari kedua di gim dua jari."
+
+msgid "On deck on the water, inns or campfires ashore."
+msgstr "Di dek saat di air, penginapan atau api unggun di darat."
 
 msgid "On deck."
 msgstr "Di geladak."
@@ -10693,6 +10712,9 @@ msgstr "Jenis yang dipakai untuk tinta putih. Ditemukan dekat Cruroland."
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "Perahu Bersama kerajaan: ongkos biasa. Tidak ada penginapan di tengah laut."
 
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
+msgstr "Kereta dan Perahu Bersama kerajaan: ongkos biasa. Di air ia tidur di dek, atau di penginapan pelabuhan."
+
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Gerobak Bersama kerajaan: ongkos biasa, dan dia tidur di mana gerobak berhenti."
 
@@ -11592,6 +11614,10 @@ msgstr "Dua pria berbaju merah menyala menghadang jalan, tinju terangkat: “Ber
 msgid "Two Pearl Hostel"
 msgstr "Hostel Dua Pearl"
 
+#. data/places.json: Minala.water
+msgid "Two rivers"
+msgstr "Dua sungai"
+
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "Dua tab: muat 8 Sanbi."
@@ -11964,6 +11990,10 @@ msgstr "Tempat arus, buih, dan bayangan bertemu"
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
 msgstr "Tempat Shared Delta bertemu Perairan Tengah, di lepas Winga Beak."
+
+#. data/places.json: Fork Point.water
+msgid "Where two rivers meet"
+msgstr "Tempat dua sungai bertemu"
 
 #, c-format
 msgid "Where: %s"

@@ -1566,6 +1566,8 @@ static func way_perks(id: String, trip: Dictionary) -> String:
 		"walk":
 			return TranslationServer.translate("Slower, and more trouble.")
 		"shared":
+			if wet == "some":   # part of the way by boat (#994)
+				return TranslationServer.translate("On deck on the water, inns or campfires ashore.")
 			return TranslationServer.translate("Sleep on deck.") if wet == "all" else TranslationServer.translate("Inns, campfires or his camp.")
 		"private":
 			return TranslationServer.translate("A bunk every night. An escort.")
@@ -1584,6 +1586,8 @@ static func way_note(id: String, trip := {}, save := {}) -> String:
 		"walk":
 			return TranslationServer.translate("On foot: no fare, but every other circle takes an extra night, and trouble finds him more often.")
 		"shared":
+			if Travel.water(trip) == "some":   # #994
+				return TranslationServer.translate("The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn.")
 			return TranslationServer.translate("The kingdom's Shared Boat: the plain fare. There are no inns out at sea.") if Travel.water(trip) == "all" else TranslationServer.translate("The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops.")
 		"private":
 			return TranslationServer.translate("Dearer, with a bunk every night, guards, and an escort who handles any trouble.")

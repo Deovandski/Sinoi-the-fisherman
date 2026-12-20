@@ -44,7 +44,7 @@ func _test_camp_nights() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	save.pearls = 1000
 	Gear.buy(save, "camp_oiled_tent")
-	var trip := Travel.find("Sanbi", "Tolerideme")
+	var trip := Travel.find("Forway", "Flatland")   # on land (Sanbi to Tolerideme is by boat since #994)
 	var ids := RoadNights.options(trip, 0, "", save).map(func(o): return str(o.id))
 	var camp := ""
 	for id in ids:

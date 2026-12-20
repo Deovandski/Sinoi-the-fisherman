@@ -3879,6 +3879,14 @@ msgstr "野草摘み"
 msgid "Forest green paint"
 msgstr "森の緑の塗装"
 
+#. data/places.json: Fork Point.name
+msgid "Fork Point"
+msgstr "フォークポイント"
+
+#. data/spots.json: fork_point_river.name
+msgid "Fork Point riverbank"
+msgstr "フォークポイントの川岸"
+
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
 #. data/fish.json: hash_luchuka.region
@@ -6446,6 +6454,14 @@ msgstr "中の水と向こう岸海峡"
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "い’っ’ぱ’い’お’ご’る’か’…や’め’と’く’"
 
+#. data/places.json: Minala.name
+msgid "Minala"
+msgstr "ミナラ"
+
+#. data/spots.json: minala_river.name
+msgid "Minala riverbank"
+msgstr "ミナラの川岸"
+
 #. data/styles.json: miners_steel.name (a look sold at a style shop)
 msgid "Miner's steel"
 msgstr "鉱夫の鋼"
@@ -7200,6 +7216,9 @@ msgstr "静かな夜、巨大な黒い禿げ頭が船の横に浮かんで、じ
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "タッチ画面で、2本指のミニゲームの2本目をCPUが操作する。"
+
+msgid "On deck on the water, inns or campfires ashore."
+msgstr "水の上では甲板、岸では宿かたき火。"
 
 msgid "On deck."
 msgstr "甲板で。"
@@ -10693,6 +10712,9 @@ msgstr "白いインクに使う種類。クルロランドの近くで見つか
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "王国の乗合船：普通の運賃。海の上に宿屋はない。"
 
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
+msgstr "王国の乗合馬車と船：ふつうの運賃。水の上では甲板か港の宿で眠る。"
+
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "王国の乗合馬車：普通の運賃。止まった所で寝る。"
 
@@ -11592,6 +11614,10 @@ msgstr "真っ赤な服の男が二人、拳を上げて道をふさぐ。「無
 msgid "Two Pearl Hostel"
 msgstr "真珠ふたつホステル"
 
+#. data/places.json: Minala.water
+msgid "Two rivers"
+msgstr "二つの川"
+
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "タブ2つ：サンビ8匹分。"
@@ -11964,6 +11990,10 @@ msgstr "流れの境目と泡と日陰が交わる所"
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
 msgstr "共有の三角州が中の水に注ぐところ。ウィンガ・ビークの沖。"
+
+#. data/places.json: Fork Point.water
+msgid "Where two rivers meet"
+msgstr "二つの川が出会うところ"
 
 #, c-format
 msgid "Where: %s"

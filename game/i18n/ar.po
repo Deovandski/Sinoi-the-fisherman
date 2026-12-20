@@ -4074,6 +4074,14 @@ msgstr "جمع البرية"
 msgid "Forest green paint"
 msgstr "طلاء أخضر الغابة"
 
+#. data/places.json: Fork Point.name
+msgid "Fork Point"
+msgstr "فورك بوينت"
+
+#. data/spots.json: fork_point_river.name
+msgid "Fork Point riverbank"
+msgstr "ضفة نهر فورك بوينت"
+
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
 #. data/fish.json: hash_luchuka.region
@@ -6686,6 +6694,14 @@ msgstr "المياه الوسطى ومضيق الضفة الأخرى"
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "يمكن’أعزم’…يمكن’لأ’"
 
+#. data/places.json: Minala.name
+msgid "Minala"
+msgstr "مينالا"
+
+#. data/spots.json: minala_river.name
+msgid "Minala riverbank"
+msgstr "ضفة نهر مينالا"
+
 #. data/styles.json: miners_steel.name (a look sold at a style shop)
 msgid "Miner's steel"
 msgstr "فولاذ المنجم"
@@ -7445,6 +7461,9 @@ msgstr "في ليلة هادئة يطفو رأس أصلع ضخم داكن بجا
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "على شاشة اللمس، يلعب الحاسوب بالإصبع الثاني في ألعاب الإصبعين."
+
+msgid "On deck on the water, inns or campfires ashore."
+msgstr "على الماء ينام على السطح، وعلى البر نُزُل أو نار مخيم."
 
 msgid "On deck."
 msgstr "على سطح القارب."
@@ -10998,6 +11017,9 @@ msgstr "النوع الذي يُصنع منه الحبر الأبيض. يوجد 
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "المركب المشترك للمملكة: الأجرة العادية. لا نُزُل في عرض البحر."
 
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
+msgstr "عربة المملكة وقاربها المشتركان: الأجرة العادية. على الماء ينام على السطح أو في نُزُل الميناء."
+
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "العربة المشتركة للمملكة: الأجرة العادية، وينام حيث تتوقف."
 
@@ -11902,6 +11924,10 @@ msgstr "رجلان بالأحمر الفاقع يسدّان الطريق، قب�
 msgid "Two Pearl Hostel"
 msgstr "نُزل اللؤلؤتين"
 
+#. data/places.json: Minala.water
+msgid "Two rivers"
+msgstr "نهران"
+
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "تبويبان: متسع لـ8 أسماك سانبي."
@@ -12284,6 +12310,10 @@ msgstr "حيث تلتقي حدود التيار والرغوة والظل"
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
 msgstr "حيث تلتقي الدلتا المشتركة بالمياه الوسطى، قبالة وينغا بيك."
+
+#. data/places.json: Fork Point.water
+msgid "Where two rivers meet"
+msgstr "حيث يلتقي نهران"
 
 #, c-format
 msgid "Where: %s"

@@ -718,7 +718,7 @@ func _open_craft() -> void:
 ## a road night), the deck at sea.
 func _rough_here(i: int) -> String:
 	var leg := RoadEvents.leg_at(_trip, i)
-	return Inn.DECK if not leg.is_empty() and Travel.is_water(str(leg.from), str(leg.to), str(leg.get("via", ""))) else RoadNights.CAMPFIRE
+	return Inn.DECK if not leg.is_empty() and Travel.water_on(str(leg.from), str(leg.to), int(leg.k), str(leg.get("via", ""))) else RoadNights.CAMPFIRE
 
 
 ## The travelling merchants are heading his way: the rest of the trip on

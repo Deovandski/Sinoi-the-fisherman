@@ -235,6 +235,9 @@ def add_paths(routes, edges, lore):
         r["danger"] = danger
         r["hash"] = bands
         r["factions"] = groups
+        # By boat (#994; Deovandski, 2026-12-19: "standardize all waterways with a deep blue color"):
+        # 1 for each circle on the water, 0 on land.
+        r["water"] = [1 if l == "deep blue" else 0 for l in looks]
 
     for r in routes:
         a, b = places.get(key(r["from"])), places.get(key(r["to"]))
@@ -280,6 +283,15 @@ VILLAGES = [
         # road, but the destination"; Triangle to Sandwich is "269, 248, 244, 241, 238, 229, 221, 268".
         ("Triangle", [("circle", 268), ("route", "triangle", "endlessfog", {"via": "sandwich", "after": 258, "upto": 221, "reverse": True})]),
     ]),
+    # Deovandski, 2026-12-19 (#994, HusbandOutWorld#447): boat lanes up the rivers from Deltacross to
+    # Minala to Fork Point (270 to 275), and Fork Point's road to Forway (111). The lore map has them.
+    ("Minala", 272, [
+        ("Deltacross", [("region", "Forway Plains & Roads")]),
+        ("Fork Point", [("region", "Forway Plains & Roads")]),
+    ]),
+    ("Fork Point", 275, [
+        ("Forway", [("region", "Forway Plains & Roads")]),
+    ]),
 ]
 
 
@@ -293,9 +305,15 @@ def village_routes(lore):
     for village, _at, roads in VILLAGES:
         for town, pieces in roads:
             own = routes.get((key(village), key(town), ""))
+            back = routes.get((key(town), key(village), "")) if not own else None
+            if back:   # the lore map lists it the other way (Deltacross to Minala)
+                own = dict(back, ids=list(reversed(back["ids"])))
             ids, look, region = [], "", ""
             for piece in pieces:
                 cut = piece[-1] if isinstance(piece[-1], dict) else {}
+                if piece[0] == "region":   # the road's region, where no road of the table runs alongside
+                    region = piece[1]
+                    continue
                 if piece[0] == "circle":
                     ids.append(piece[1])
                     continue
@@ -372,6 +390,7 @@ def main():
     text = re.sub(r'"looks": \[\s*((?:"[^"]*",?\s*)+)\]', lambda m: '"looks": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
     # Each circle's danger and factions on one line, like the path.
     text = re.sub(r'\[\s*(\d),\s*(\d)\s*\]', r"[\1, \2]", text)
+    text = re.sub(r'"water": \[\s*((?:\d,?\s*)+)\]', lambda m: '"water": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
     text = re.sub(r'"hash": \[\s*((?:\d,?\s*)+)\]', lambda m: '"hash": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
     text = re.sub(r'\{\s*"bandits": (\d),\s*"nature": (\d),\s*"hash": (\d)\s*\}', r'{"bandits": \1, "nature": \2, "hash": \3}', text)
     text = re.sub(r'"danger": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"danger": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)

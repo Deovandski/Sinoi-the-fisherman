@@ -3879,6 +3879,14 @@ msgstr "เก็บของป่า"
 msgid "Forest green paint"
 msgstr "สีเขียวป่า"
 
+#. data/places.json: Fork Point.name
+msgid "Fork Point"
+msgstr "ฟอร์กพอยต์"
+
+#. data/spots.json: fork_point_river.name
+msgid "Fork Point riverbank"
+msgstr "ริมแม่น้ำฟอร์กพอยต์"
+
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
 #. data/fish.json: hash_luchuka.region
@@ -6446,6 +6454,14 @@ msgstr "น่านน้ำกลางและช่องแคบฝั่
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "เลี้ยง’สัก’รอบ’…หรือ’ไม่’ดี’"
 
+#. data/places.json: Minala.name
+msgid "Minala"
+msgstr "มินาลา"
+
+#. data/spots.json: minala_river.name
+msgid "Minala riverbank"
+msgstr "ริมแม่น้ำมินาลา"
+
 #. data/styles.json: miners_steel.name (a look sold at a style shop)
 msgid "Miner's steel"
 msgstr "เหล็กกล้านักขุด"
@@ -7200,6 +7216,9 @@ msgstr "ในคืนสงบ หัวโล้นสีเข้มขน�
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "บนจอสัมผัส CPU จะเล่นนิ้วที่สองในมินิเกมสองนิ้ว"
+
+msgid "On deck on the water, inns or campfires ashore."
+msgstr "บนน้ำนอนบนดาดฟ้าเรือ บนฝั่งมีโรงเตี๊ยมหรือกองไฟ"
 
 msgid "On deck."
 msgstr "บนดาดฟ้าเรือ"
@@ -10693,6 +10712,9 @@ msgstr "ชนิดที่ใช้ทำหมึกขาว พบได�
 msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
 msgstr "เรือรวมของอาณาจักร: ค่าโดยสารปกติ กลางทะเลไม่มีโรงเตี๊ยม"
 
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
+msgstr "รถม้าและเรือรวมของอาณาจักร: ค่าโดยสารปกติ บนน้ำเขานอนบนดาดฟ้าเรือหรือที่โรงเตี๊ยมท่าเรือ"
+
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "เกวียนรวมของอาณาจักร: ค่าโดยสารปกติ และนอนที่ที่มันจอด"
 
@@ -11592,6 +11614,10 @@ msgstr "ชายสองคนในชุดแดงสดยืนขวา
 msgid "Two Pearl Hostel"
 msgstr "โฮสเทลสองไข่มุก"
 
+#. data/places.json: Minala.water
+msgid "Two rivers"
+msgstr "แม่น้ำสองสาย"
+
 #. data/backpack.json: bags.canvas.about
 msgid "Two tabs: room for 8 Sanbi."
 msgstr "สองแท็บ: ใส่ปลาซันบีได้ 8 ตัว"
@@ -11964,6 +11990,10 @@ msgstr "ที่ที่รอยต่อกระแสน้ำ ฟอง �
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
 msgstr "ที่ที่สามเหลี่ยมปากแม่น้ำร่วมบรรจบน่านน้ำกลาง นอกชายฝั่งวิงกาบีก"
+
+#. data/places.json: Fork Point.water
+msgid "Where two rivers meet"
+msgstr "ที่ซึ่งแม่น้ำสองสายมาบรรจบ"
 
 #, c-format
 msgid "Where: %s"
