@@ -163,6 +163,40 @@ def factions_at(lore, x, y):
     return out
 
 
+def circle_levels(v):
+    """A circle's [bandits, nature], 1 to 3. Before HusbandOutWorld #435 the lore map kept
+    [bandits, beasts, nature]; beasts went when Hash replaced them."""
+    v = list(v or [1, 1])
+    return [v[0], v[2]] if len(v) == 3 else v
+
+
+def hash_bands(lore, local):
+    """Every road circle's and city's Hash band, 1 Most to 5 Rarest (Danger types › Hash,
+    HusbandOutWorld #435): {"circles": {id: band}, "places": {id: band}}. The lore site's
+    published copy carries them ("danger" › "hash" › "bands"); the raw file has only what they
+    come from, so they're worked out here the same way, with the lore's own tools/hash_bands.py:
+    the author's rulings first, else the band of the spot."""
+    hd = (lore.get("danger", {}) or {}).get("hash")
+    if not hd:
+        return {"circles": {}, "places": {}}
+    if hd.get("bands"):
+        return {"circles": {str(k): int(v) for k, v in hd["bands"].get("circles", {}).items()},
+                "places": {str(k): int(v) for k, v in hd["bands"].get("places", {}).items()}}
+    import tempfile
+    import types
+    tool = types.ModuleType("hash_bands")
+    exec(compile(read("tools/hash_bands.py", local, LORE_RAW).decode("utf-8"), "hash_bands.py", "exec"), tool.__dict__)
+    water = json.loads(read("content/" + lore.get("water", "water-regions.json"), local, LORE_RAW).decode("utf-8"))
+    with tempfile.NamedTemporaryFile(suffix=".png") as pic:
+        pic.write(read(lore["pictures"]["plain"], local, LORE_RAW))
+        pic.flush()
+        at, _picture = tool.compute(lore, water, pic.name)
+        circles = {str(c["id"]): int(hd.get("circles", {}).get(str(c["id"])) or at(c["x"], c["y"])) for c in lore["circles"]}
+        places = {str(p["id"]): int(hd.get("places", {}).get(p["id"]) or at(p["x"], p["y"]))
+                  for p in lore.get("places", []) if p["id"] in (lore["danger"].get("places") or {})}
+    return {"circles": circles, "places": places}
+
+
 def add_paths(routes, edges, lore):
     """Puts each route's "path" (its towns and circles, as fractions of the map) and its circles'
     "looks" in, from the lore map's data."""
@@ -180,10 +214,12 @@ def add_paths(routes, edges, lore):
     def fill(r, ids, a, b):
         pts = [(circles[i]["x"] / W, circles[i]["y"] / H) for i in ids]
         looks = [circles[i]["look"] for i in ids]
-        # Each circle's danger, [bandits, beasts, nature], 1 to 3 (the lore map's Danger types layer),
-        # and the factions whose ground it's on (its Factions layer): HusbandOutWorld #426.
+        # Each circle's danger, [bandits, nature], 1 to 3, and its Hash band, 1 to 5 (the lore map's
+        # Danger types layer: HusbandOutWorld #426 and #435), and the factions whose ground it's on
+        # (its Factions layer).
         levels = (lore.get("danger", {}) or {}).get("circles", {})
-        danger = [list(levels.get(str(i), [1, 1, 1])) for i in ids]
+        danger = [circle_levels(levels.get(str(i))) for i in ids]
+        bands = [int(lore["hash_bands"]["circles"].get(str(i), 5)) for i in ids]
         groups = [factions_at(lore, circles[i]["x"], circles[i]["y"]) for i in ids]
         if len(pts) != r["circles"]:
             print("  %s - %s: the lore map has %d circles, the table %d; spaced evenly"
@@ -192,10 +228,12 @@ def add_paths(routes, edges, lore):
             pts = spread(ends if b else ends + [pts[-1]], r["circles"])
             looks = [looks[min(round(k * len(looks) / r["circles"]), len(looks) - 1)] for k in range(r["circles"])]
             danger = [danger[min(round(k * len(danger) / r["circles"]), len(danger) - 1)] for k in range(r["circles"])]
+            bands = [bands[min(round(k * len(bands) / r["circles"]), len(bands) - 1)] for k in range(r["circles"])]
             groups = [groups[min(round(k * len(groups) / r["circles"]), len(groups) - 1)] for k in range(r["circles"])]
         r["path"] = [[round(x, 4), round(y, 4)] for x, y in [a] + pts + ([b] if b else [])]
         r["looks"] = looks
         r["danger"] = danger
+        r["hash"] = bands
         r["factions"] = groups
 
     for r in routes:
@@ -303,6 +341,7 @@ def main():
     readme = read(README, args.vraki).decode("utf-8")
     routes, edges = routes_from(readme)
     lore = json.loads(read(LORE_DATA, args.lore, LORE_RAW).decode("utf-8"))
+    lore["hash_bands"] = hash_bands(lore, args.lore)
     villages = village_routes(lore)
     lore = dict(lore, routes=[r for r in lore["routes"] if not str(r.get("table", "")).startswith("Village roads")]
                 + [{"from": v["from"], "to": v["to"], "ids": v.pop("ids")} for v in villages])
@@ -315,12 +354,14 @@ def main():
         "looks": lore["looks"],
         "routes": routes,
         "off_the_map": edges,
-        # The lore map's Factions and Danger types layers (HusbandOutWorld #426): every faction (its
-        # name, colour and where it works, in the lore's words) and each town's danger, [bandits,
-        # beasts, nature], 1 to 3. Each route has the same for its circles ("danger", "factions").
+        # The lore map's Factions and Danger types layers (HusbandOutWorld #426, #435): every faction
+        # (its name, colour and where it works, in the lore's words) and each town's danger: bandits
+        # and nature, 1 to 3, and its Hash band, 1 to 5. Each route has the same for its circles
+        # ("danger" [bandits, nature], "hash", "factions").
         "factions": [{"id": f["id"], "name": f["name"], "color": f["color"], "where": f.get("where", ""),
                       **({"gone": True} if f.get("gone") else {})} for f in lore.get("factions", [])],
-        "town_danger": {k: [v.get("bandits", 1), v.get("beasts", 1), v.get("nature", 1)]
+        "town_danger": {k: {"bandits": v.get("bandits", 1), "nature": v.get("nature", 1),
+                            "hash": int(lore["hash_bands"]["places"].get(k, 5))}
                         for k, v in (lore.get("danger", {}) or {}).get("places", {}).items()},
     }
     os.makedirs(os.path.dirname(OUT_ROUTES), exist_ok=True)
@@ -330,7 +371,9 @@ def main():
     text = re.sub(r'"path": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"path": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
     text = re.sub(r'"looks": \[\s*((?:"[^"]*",?\s*)+)\]', lambda m: '"looks": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
     # Each circle's danger and factions on one line, like the path.
-    text = re.sub(r'\[\s*(\d),\s*(\d),\s*(\d)\s*\]', r"[\1, \2, \3]", text)
+    text = re.sub(r'\[\s*(\d),\s*(\d)\s*\]', r"[\1, \2]", text)
+    text = re.sub(r'"hash": \[\s*((?:\d,?\s*)+)\]', lambda m: '"hash": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
+    text = re.sub(r'\{\s*"bandits": (\d),\s*"nature": (\d),\s*"hash": (\d)\s*\}', r'{"bandits": \1, "nature": \2, "hash": \3}', text)
     text = re.sub(r'"danger": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"danger": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
     text = re.sub(r'"factions": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"factions": [' + ", ".join("[" + ", ".join(re.findall(r'"[^"]*"', g)) + "]" for g in re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
     with open(OUT_ROUTES, "w") as f:

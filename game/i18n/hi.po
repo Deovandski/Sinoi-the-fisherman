@@ -348,8 +348,28 @@ msgstr "आधी खाई मछली पट्टियों में क�
 msgid "A happy queue all day. His takings: %d pearls."
 msgstr "पूरे दिन ख़ुश कतार। उसकी कमाई: %d पर्ल।"
 
+#. data/road_events.json: hash_egua.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Egua"
+msgstr "हैश एगुआ"
+
+#. data/road_events.json: hash_fish_boat.title (an event on the road; kid friendly, plain words)
+msgid "A Hash fish"
+msgstr "हैश मछली"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "हैश मछली आधी गिनी जाती है: हर क्रूरो उसे खाना नहीं चाहता। वह जो मछली देता है, वो आपके बैकपैक में जाती है।"
+
+#. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Winga"
+msgstr "हैश विंगा"
+
+#. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly"
+msgstr "हैश वूली"
+
+#. data/road_events.json: hash_wooly.text (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head."
+msgstr "किसी भी वूली से बड़ा और तगड़ा एक हैश वूली रास्ता रोककर सिर झुकाता है।"
 
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
@@ -362,6 +382,10 @@ msgstr "भारी आत्मा वाली सनफ़िश। चा�
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
 msgstr "बागरीसा का एक झुंड सड़क रोके खड़ा है। उनसे भयानक बदबू आती है और वे हटना नहीं चाहते।"
+
+#. data/road_events.json: hifuna_beast.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna beast"
+msgstr "हिफ़ूना जानवर"
 
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
@@ -908,6 +932,10 @@ msgstr "एक विंगा फ़ॉरवे की काली मुह�
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "एक विंगा चार निशानों वाला कागज़ का टुकड़ा गिराती है, हर सूदखोर का एक।"
 
+#. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
+msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
+msgstr "अपने से बहुत बड़े पंखों वाला एक विंगा चीख़ता हुआ सिनोई के थैले की मछलियों पर झपटता है।"
+
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "तार का लीडर और सालाउओ की खाल के दस्ताने: एंडलेसबॉइल की उबलती झील में मछली पकड़ने के लिए यही चाहिए। सिर्फ़ एंडलेसफ़ॉग में बिकता है।"
@@ -1094,6 +1122,10 @@ msgstr[1] "जवाब लगभग %d दिनों में उड़क�
 
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "एगुआ सिनोई और उसका सामान ढोती है: सस्ती यात्राएँ, बैकपैक के लिए काठी के थैले, और रास्ते में कम मुसीबत। एक रखने का ख़र्च हर रात एक पर्ल।"
+
+#. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
+msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
+msgstr "किसी भी दूसरे से दुगना बड़ा एक एगुआ, जगह-जगह से गंजा और दाँतों से भरा, सिनोई पर पैर पटकता और फुफकारता है।"
 
 msgid "An escort. Road inns at half price."
 msgstr "एक रक्षक। रास्ते की सराय आधे दाम पर।"
@@ -3021,6 +3053,10 @@ msgstr "घाट सनबी"
 msgid "Dock Sanbi Bait"
 msgstr "घाट सनबी चारा"
 
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Dodge it!"
+msgstr "बचिए!"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "झुंड से बचो"
@@ -3513,6 +3549,10 @@ msgstr "धूमधाम"
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
 msgstr "दूर-दूर तक"
+
+#. data/road_events.json: hifuna_beast.text (an event on the road; kid friendly, plain words)
+msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst."
+msgstr "दूर, एक बूढ़ा हैश जीव फूलता और चमकता है। साहसी इन्हें हिफ़ूना जानवर कहते हैं: जीवन के अंत में ये फट जाते हैं।"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
@@ -4224,6 +4264,10 @@ msgstr "बॉक्स के नीचे के तीरों से, प�
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "व्हाइट राउंडियों से हर तरह की छोटी चीज़ पाएँ।"
 
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Get far away, fast!"
+msgstr "जल्दी से दूर जाइए!"
+
 msgid "Get ready..."
 msgstr "तैयार हो जाइए..."
 
@@ -4887,6 +4931,10 @@ msgstr "हैश सेलाज़ारा"
 msgid "Hash Serrame"
 msgstr "हैश सेरामे"
 
+#. data/road_events.json: hash_steen.title (an event on the road; kid friendly, plain words)
+msgid "Hash Steen"
+msgstr "हैश स्टीन"
+
 #. data/junk.json: junk_hash_steen_stick.name (junk or treasure from the World Lore)
 msgid "Hash Steen Stick"
 msgstr "हैश स्टीन डंठल"
@@ -5061,6 +5109,10 @@ msgstr "छिपी उपलब्धि"
 #. data/junk.json: junk_bagarisa_fur.lore (a line about it)
 msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
 msgstr "झुंड से मिली खाल और फर, कारीगरों के काम के लिए। भयानक बदबू आती है।"
+
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Hide in a ditch till it's over"
+msgstr "ख़त्म होने तक खाई में छिपिए"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -5742,6 +5794,7 @@ msgstr "चलते रहो"
 
 #. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: wozen_pack: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
 msgid "Keep watch!"
 msgstr "पहरा दो!"
 
@@ -5895,6 +5948,10 @@ msgstr "चमड़े का कवर"
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Leave a fish on the road for them"
 msgstr "सड़क पर उनके लिए एक मछली छोड़ दें"
+
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Leave it"
+msgstr "रहने दीजिए"
 
 msgid "Leave it to the escort"
 msgstr "रक्षकों पर छोड़ दें"
@@ -7624,6 +7681,10 @@ msgstr "फ़ोटो एल्बम"
 msgid "Photo album (%d)"
 msgstr "फ़ोटो एल्बम (%d)"
 
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Pick some for a scientist"
+msgstr "किसी वैज्ञानिक के लिए तोड़िए"
+
 msgid "Pick up"
 msgstr "उठाएँ"
 
@@ -8163,6 +8224,10 @@ msgstr "एक एगुआ की सवारी करें।"
 msgid "Ride for It"
 msgstr "सवार होकर भागो"
 
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+msgid "Ride it out!"
+msgstr "डटे रहिए!"
+
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -8345,6 +8410,7 @@ msgstr "भागो!"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 #. data/road_events.json: beer_balls: a choice (a button)
 #. data/road_events.json: pps: a choice (a button)
+#. data/road_events.json: hash_egua: a choice (a button)
 msgid "Run for it!"
 msgstr "भागो!"
 
@@ -9586,6 +9652,10 @@ msgstr "नाव से कहीं बड़ी कोई चीज़ गह
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "किसी फ़ॉरवे दूतावास में कुछ लेने के लिए तैयार है।"
 
+#. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
+msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
+msgstr "किसी भी मछली से दुगनी बड़ी कोई चीज़ हल्की-सी चमकती हुई नाव के चारों ओर घूमती है। एक हैश मछली: वह बार-बार नाव से टकराती है।"
+
 msgid "Something wrong? Tell us, and the game adds what we need to fix it."
 msgstr "कुछ गड़बड़? हमें बताएँ, और ठीक करने के लिए जो चाहिए वह गेम जोड़ देगा।"
 
@@ -9749,6 +9819,10 @@ msgstr "Steam Deck"
 
 msgid "Steen"
 msgstr "स्टीन"
+
+#. data/road_events.json: hash_steen.text (an event on the road; kid friendly, plain words)
+msgid "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it."
+msgstr "रास्ते के किनारे स्टीन! पर वह मुड़ी-तुड़ी, हरी-भूरी है और जले तेल जैसी महकती है: हैश स्टीन, चबाने लायक नहीं। किसी वैज्ञानिक को चाहिए हो सकती है।"
 
 msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
 msgstr "स्टीन सनबी के आसपास से आता है: जितना दूर, रास्ता उतना ही दाम बढ़ाता है। सिनोई हर सुबह एक गट्ठर चबाता है।"
@@ -11113,6 +11187,12 @@ msgstr "फेंकें"
 msgid "Throw back"
 msgstr "वापस छोड़ें"
 
+#. data/road_events.json: hash_egua: a choice (a button)
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
+msgid "Throw it a fish"
+msgstr "उसे एक मछली फेंकिए"
+
 #. data/fight_modes.json: cast_net.name
 msgid "Throw the Cast Net"
 msgstr "फेंकने वाला जाल डालो"
@@ -11684,6 +11764,10 @@ msgstr "यात्री का बैकपैक"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "छँटने का इंतज़ार करें"
+
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Wait for it to wander off"
+msgstr "उसके चले जाने का इंतज़ार कीजिए"
 
 msgid "Wait for the lane"
 msgstr "लेन का इंतज़ार करें"

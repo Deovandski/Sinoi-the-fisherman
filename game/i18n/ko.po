@@ -348,8 +348,28 @@ msgstr "먹다 남은 물고기를 길게 잘라 배낭에. 낚시할 때 저절
 msgid "A happy queue all day. His takings: %d pearls."
 msgstr "하루 종일 줄 선 손님들이 만족했다. 수입: %d 펄."
 
+#. data/road_events.json: hash_egua.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Egua"
+msgstr "해시 에구아"
+
+#. data/road_events.json: hash_fish_boat.title (an event on the road; kid friendly, plain words)
+msgid "A Hash fish"
+msgstr "해시 물고기"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "해시 물고기는 반 마리로 쳐요: 크루로가 다 먹고 싶어 하는 건 아니거든요. 그가 주는 물고기는 배낭에 들어가요."
+
+#. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Winga"
+msgstr "해시 Winga"
+
+#. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly"
+msgstr "해시 울리"
+
+#. data/road_events.json: hash_wooly.text (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head."
+msgstr "어떤 울리보다 크고 억센 해시 울리가 길을 막고 고개를 숙인다."
 
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
@@ -362,6 +382,10 @@ msgstr "영혼이 무거운 개복치. 미끼를 내려 다가가고, 먹물을 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
 msgstr "바가리사 떼가 길을 막고 있어요. 냄새가 지독하고 비킬 생각이 없어요."
+
+#. data/road_events.json: hifuna_beast.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna beast"
+msgstr "히푸나 짐승"
 
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
@@ -906,6 +930,10 @@ msgstr "윙가가 포웨이의 검은 봉인이 찍힌 파란 봉투를 가져�
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "Winga가 표시 네 개가 그려진 쪽지를 떨어뜨린다. 사채업자 한 명당 하나씩."
 
+#. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
+msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
+msgstr "몸에 비해 날개가 너무 큰 Winga가 꽥꽥대며 시노이 배낭 속 물고기를 향해 내리꽂힌다."
+
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "철사 목줄과 살라우오 가죽 장갑: 엔들리스보일의 끓는 호수에서 낚시하려면 필요한 것. 엔들리스포그에서만 팔아요."
@@ -1091,6 +1119,10 @@ msgstr[0] "답장은 약 %d일 뒤에 날아와요."
 
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "에구아가 시노이와 짐을 실어 날라요: 여행이 싸지고, 배낭에 안장 주머니가 생기고, 길 위의 말썽도 줄어요. 한 마리 기르는 데 하룻밤 펄 하나가 들어요."
+
+#. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
+msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
+msgstr "다른 놈보다 두 배는 크고, 털이 군데군데 빠지고 이빨투성이인 에구아가 시노이에게 발을 구르며 콧김을 뿜는다."
 
 msgid "An escort. Road inns at half price."
 msgstr "호위 동행. 길가 여관 반값."
@@ -2984,6 +3016,10 @@ msgstr "부두 산비"
 msgid "Dock Sanbi Bait"
 msgstr "부두 산비 미끼"
 
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Dodge it!"
+msgstr "피해!"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "무리 피하기"
@@ -3474,6 +3510,10 @@ msgstr "팡파르"
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
 msgstr "멀리 그리고 널리"
+
+#. data/road_events.json: hifuna_beast.text (an event on the road; kid friendly, plain words)
+msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst."
+msgstr "저 멀리, 늙은 해시 생물이 부풀며 빛난다. 모험가들은 히푸나 짐승이라 부른다: 생의 끝에 터져 버린다."
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
@@ -4185,6 +4225,10 @@ msgstr "상자 아래 화살표로 들키지 않고 건너요: 위는 한 줄 �
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "화이트 라운디에게서 모든 종류의 장신구를 받으세요."
 
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Get far away, fast!"
+msgstr "빨리 멀리 도망쳐!"
+
 msgid "Get ready..."
 msgstr "준비..."
 
@@ -4844,6 +4888,10 @@ msgstr "해시 셀라자라"
 msgid "Hash Serrame"
 msgstr "해시 세라메"
 
+#. data/road_events.json: hash_steen.title (an event on the road; kid friendly, plain words)
+msgid "Hash Steen"
+msgstr "해시 스틴"
+
 #. data/junk.json: junk_hash_steen_stick.name (junk or treasure from the World Lore)
 msgid "Hash Steen Stick"
 msgstr "해시 스틴 줄기"
@@ -5015,6 +5063,10 @@ msgstr "숨겨진 업적"
 #. data/junk.json: junk_bagarisa_fur.lore (a line about it)
 msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
 msgstr "무리에서 얻은 가죽과 털. 장인이 다룬다. 냄새가 지독하다."
+
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Hide in a ditch till it's over"
+msgstr "끝날 때까지 도랑에 숨기"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -5695,6 +5747,7 @@ msgstr "그냥 지나가기"
 
 #. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: wozen_pack: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
 msgid "Keep watch!"
 msgstr "망을 봐!"
 
@@ -5848,6 +5901,10 @@ msgstr "가죽 표지"
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Leave a fish on the road for them"
 msgstr "길에 물고기 한 마리 두고 가기"
+
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Leave it"
+msgstr "내버려 두기"
 
 msgid "Leave it to the escort"
 msgstr "호위에게 맡기기"
@@ -7572,6 +7629,10 @@ msgstr "사진 앨범"
 msgid "Photo album (%d)"
 msgstr "사진 앨범 (%d)"
 
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Pick some for a scientist"
+msgstr "과학자를 위해 따기"
+
 msgid "Pick up"
 msgstr "집기"
 
@@ -8110,6 +8171,10 @@ msgstr "에구아를 타세요."
 msgid "Ride for It"
 msgstr "타고 달려"
 
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+msgid "Ride it out!"
+msgstr "버텨!"
+
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -8292,6 +8357,7 @@ msgstr "냅다 뛰어"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 #. data/road_events.json: beer_balls: a choice (a button)
 #. data/road_events.json: pps: a choice (a button)
+#. data/road_events.json: hash_egua: a choice (a button)
 msgid "Run for it!"
 msgstr "도망쳐!"
 
@@ -9525,6 +9591,10 @@ msgstr "배보다 훨씬 큰 무언가가 깊은 곳에서 떠오른다."
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "포웨이 대사관에 찾을 것이 있어요."
 
+#. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
+msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
+msgstr "어떤 물고기보다 두 배는 큰 무언가가 희미하게 빛나며 배 주위를 돈다. 해시 물고기다: 선체에 자꾸자꾸 부딪친다."
+
 msgid "Something wrong? Tell us, and the game adds what we need to fix it."
 msgstr "뭔가 잘못됐나요? 알려 주세요. 고치는 데 필요한 건 게임이 덧붙여요."
 
@@ -9688,6 +9758,10 @@ msgstr "Steam Deck"
 
 msgid "Steen"
 msgstr "스틴"
+
+#. data/road_events.json: hash_steen.text (an event on the road; kid friendly, plain words)
+msgid "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it."
+msgstr "길가에 스틴이다! 그런데 비틀리고 초록빛 갈색에 탄 기름 냄새가 난다: 해시 스틴, 씹을 수 없다. 과학자라면 원할지도."
 
 msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
 msgstr "스틴은 산비 주변에서 온다: 멀수록 운송비가 값에 더해진다. 시노이는 매일 아침 한 묶음을 씹는다."
@@ -11051,6 +11125,12 @@ msgstr "버리기"
 msgid "Throw back"
 msgstr "놓아주기"
 
+#. data/road_events.json: hash_egua: a choice (a button)
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
+msgid "Throw it a fish"
+msgstr "물고기 한 마리 던져 주기"
+
 #. data/fight_modes.json: cast_net.name
 msgid "Throw the Cast Net"
 msgstr "투망 던지기"
@@ -11622,6 +11702,10 @@ msgstr "여행자의 배낭"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "걷힐 때까지 기다리기"
+
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Wait for it to wander off"
+msgstr "저절로 떠날 때까지 기다리기"
 
 msgid "Wait for the lane"
 msgstr "길을 기다려요"

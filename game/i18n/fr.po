@@ -348,8 +348,28 @@ msgstr "Un poisson à moitié mangé coupé en lanières, pour le sac. En sortie
 msgid "A happy queue all day. His takings: %d pearls."
 msgstr "Une file contente toute la journée. Sa recette : %d Pearls."
 
+#. data/road_events.json: hash_egua.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Egua"
+msgstr "Un Egua Hash"
+
+#. data/road_events.json: hash_fish_boat.title (an event on the road; kid friendly, plain words)
+msgid "A Hash fish"
+msgstr "Un poisson Hash"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Un poisson Hash compte pour moitié : tous les Cruros n'en veulent pas. Les poissons qu'il donne vont dans ton sac."
+
+#. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Winga"
+msgstr "Une Winga Hash"
+
+#. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly"
+msgstr "Un Wooly Hash"
+
+#. data/road_events.json: hash_wooly.text (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head."
+msgstr "Un Wooly Hash, plus grand et plus costaud que n'importe quel Wooly, barre la route et baisse la tête."
 
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
@@ -362,6 +382,10 @@ msgstr "Un poisson-lune à l’âme lourde. Guide le leurre jusqu’à lui, touc
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
 msgstr "Un troupeau de Bagarisa bloque la route. Ils sentent terriblement mauvais et ne veulent pas bouger."
+
+#. data/road_events.json: hifuna_beast.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna beast"
+msgstr "Une bête de Hifuna"
 
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
@@ -908,6 +932,10 @@ msgstr "Une Winga apporte une enveloppe bleue au sceau noir de Forway : tu es en
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "Une Winga lâche un bout de papier avec quatre marques, une par usurier."
 
+#. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
+msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
+msgstr "Une Winga aux ailes bien trop grandes pour elle pique en criant sur les poissons du sac de Sinoi."
+
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "Un bas de ligne en acier et des gants en peau de Salauo : ce qu'il faut pour pêcher dans le Le lac bouillant à Endlessboil. Vendu seulement à Endlessfog."
@@ -1094,6 +1122,10 @@ msgstr[1] "Une réponse devrait revenir dans environ %d jours."
 
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "Une Egua porte Sinoi et ses affaires : des voyages moins chers, des sacoches pour le sac à dos et moins d'ennuis sur la route. En garder une coûte une Pearl par nuit."
+
+#. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
+msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
+msgstr "Un Egua deux fois plus grand que les autres, pelé par endroits et tout en dents, piaffe et souffle sur Sinoi."
 
 msgid "An escort. Road inns at half price."
 msgstr "Une escorte. Les auberges de la route à moitié prix."
@@ -3021,6 +3053,10 @@ msgstr "Sanbi des quais"
 msgid "Dock Sanbi Bait"
 msgstr "Appât de Sanbi des quais"
 
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Dodge it!"
+msgstr "Esquive-le !"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "Évite le troupeau"
@@ -3513,6 +3549,10 @@ msgstr "Fanfare"
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
 msgstr "Par monts et par vaux"
+
+#. data/road_events.json: hifuna_beast.text (an event on the road; kid friendly, plain words)
+msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst."
+msgstr "Au loin, une vieille créature Hash enfle et luit. Les aventuriers les appellent bêtes de Hifuna : à la fin de leur vie, elles éclatent."
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
@@ -4224,6 +4264,10 @@ msgstr "Traverse sans te faire prendre, avec les flèches sous le cadre : haut p
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "Obtiens toutes les sortes de babioles des White Roundies."
 
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Get far away, fast!"
+msgstr "Loin d'ici, vite !"
+
 msgid "Get ready..."
 msgstr "Prépare-toi..."
 
@@ -4887,6 +4931,10 @@ msgstr "Hash Selazara"
 msgid "Hash Serrame"
 msgstr "Hash Serrame"
 
+#. data/road_events.json: hash_steen.title (an event on the road; kid friendly, plain words)
+msgid "Hash Steen"
+msgstr "Steen Hash"
+
 #. data/junk.json: junk_hash_steen_stick.name (junk or treasure from the World Lore)
 msgid "Hash Steen Stick"
 msgstr "Tige de Steen Hash"
@@ -5061,6 +5109,10 @@ msgstr "Succès caché"
 #. data/junk.json: junk_bagarisa_fur.lore (a line about it)
 msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
 msgstr "Peau et fourrure du troupeau, pour les artisans. Ça sent horriblement mauvais."
+
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Hide in a ditch till it's over"
+msgstr "Se cacher dans un fossé jusqu'à la fin"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -5742,6 +5794,7 @@ msgstr "Passer son chemin"
 
 #. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: wozen_pack: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
 msgid "Keep watch!"
 msgstr "Monte la garde !"
 
@@ -5895,6 +5948,10 @@ msgstr "Couverture en cuir"
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Leave a fish on the road for them"
 msgstr "Leur laisser un poisson sur la route"
+
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Leave it"
+msgstr "Le laisser"
 
 msgid "Leave it to the escort"
 msgstr "Laisser faire l'escorte"
@@ -7624,6 +7681,10 @@ msgstr "Album photo"
 msgid "Photo album (%d)"
 msgstr "Album photo (%d)"
 
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Pick some for a scientist"
+msgstr "En cueillir pour un savant"
+
 msgid "Pick up"
 msgstr "Prendre"
 
@@ -8163,6 +8224,10 @@ msgstr "Monte une egua."
 msgid "Ride for It"
 msgstr "File à cheval !"
 
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+msgid "Ride it out!"
+msgstr "Tiens bon !"
+
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -8345,6 +8410,7 @@ msgstr "Cours !"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 #. data/road_events.json: beer_balls: a choice (a button)
 #. data/road_events.json: pps: a choice (a button)
+#. data/road_events.json: hash_egua: a choice (a button)
 msgid "Run for it!"
 msgstr "Fuir !"
 
@@ -9586,6 +9652,10 @@ msgstr "Quelque chose de bien plus grand que la barque remonte des profondeurs."
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Quelque chose t’attend dans une ambassade de Forway."
 
+#. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
+msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
+msgstr "Quelque chose de deux fois plus grand que n'importe quel poisson tourne autour du bateau, avec une faible lueur. Un poisson Hash : il cogne la coque, encore et encore."
+
 msgid "Something wrong? Tell us, and the game adds what we need to fix it."
 msgstr "Un souci ? Dis-le-nous, et le jeu ajoute ce qu’il nous faut pour le corriger."
 
@@ -9749,6 +9819,10 @@ msgstr "Steam Deck"
 
 msgid "Steen"
 msgstr "Steen"
+
+#. data/road_events.json: hash_steen.text (an event on the road; kid friendly, plain words)
+msgid "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it."
+msgstr "Du Steen au bord de la route ! Mais il est tordu, vert-brun et sent l'huile brûlée : du Steen Hash, impossible à mâcher. Un savant le voudrait peut-être."
 
 msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
 msgstr "Le Steen vient des environs de Sanbi : plus c'est loin, plus la route s'ajoute au prix. Sinoi en mâche une botte chaque matin."
@@ -11113,6 +11187,12 @@ msgstr "Jeter"
 msgid "Throw back"
 msgstr "Relâcher"
 
+#. data/road_events.json: hash_egua: a choice (a button)
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
+msgid "Throw it a fish"
+msgstr "Lui lancer un poisson"
+
 #. data/fight_modes.json: cast_net.name
 msgid "Throw the Cast Net"
 msgstr "Lancer l’épervier"
@@ -11684,6 +11764,10 @@ msgstr "Sac à dos du voyageur"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "Attendre qu'il se lève"
+
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Wait for it to wander off"
+msgstr "Attendre qu'il s'en aille"
 
 msgid "Wait for the lane"
 msgstr "Attends le couloir"

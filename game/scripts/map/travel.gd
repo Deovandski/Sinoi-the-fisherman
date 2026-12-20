@@ -89,8 +89,9 @@ static func path(from: String, to: String, via := "") -> Array[Vector2]:
 
 ## What circle `k` (0-based, in the order he meets them) of the road from
 ## `from` to `to` holds on the lore map (Sinoi #983, HusbandOutWorld #426):
-## {"danger": [bandits, beasts, nature], each 1 to 3, "factions": [lore ids]}
-## whose ground it's on. {} when the road has no such data.
+## {"danger": [bandits, nature], each 1 to 3, "hash": its Hash band, 1 Most to
+## 5 Rarest (HusbandOutWorld #435, which replaced beasts), "factions": [lore
+## ids] whose ground it's on}. {} when the road has no such data.
 static func circle_at(from: String, to: String, k: int, via := "") -> Dictionary:
 	for r in routes():
 		var way := _ends(r, from, to, via)
@@ -102,7 +103,11 @@ static func circle_at(from: String, to: String, k: int, via := "") -> Dictionary
 		var n := danger.size()
 		var i := clampi(k if way == 1 else n - 1 - k, 0, n - 1)
 		var groups: Array = r.get("factions", [])
-		return {"danger": danger[i], "factions": groups[i] if i < groups.size() else []}
+		var bands: Array = r.get("hash", [])
+		var levels: Array = danger[i]
+		if levels.size() == 3:   # [bandits, beasts, nature], before #435
+			levels = [levels[0], levels[2]]
+		return {"danger": levels, "hash": int(bands[i]) if i < bands.size() else 5, "factions": groups[i] if i < groups.size() else []}
 	return {}
 
 

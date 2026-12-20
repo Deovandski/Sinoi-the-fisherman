@@ -29,7 +29,7 @@ func _init() -> void:
 				var leg := RoadEvents.leg_at(trip, int(r.i))
 				var region := str(leg.region)
 				var here := RoadEvents.ground(leg)   # a faction's event: on its ground (#983)
-				_check(RoadEvents.can_meet(e, region, here.get("factions") if here.has("factions") else null), "%s happens in its own region (%s)" % [r.id, region])
+				_check(RoadEvents.can_meet(e, region, here.get("factions") if here.has("factions") else null, int(here.get("hash", 0))), "%s happens in its own region (%s)" % [r.id, region])
 			else:
 				omens += 1
 		circles += int(trip.circles)
@@ -172,7 +172,7 @@ func _test_danger_sense() -> void:
 ## issue #901) are likelier in summer and rarer in winter.
 func _test_seasons() -> void:
 	for e in RoadEvents.config().get("events", []):
-		_check(str(e.get("kind", "")) in ["fauna", "bandits", "people", "weather", "flora"], "%s has a kind" % e.id)
+		_check(str(e.get("kind", "")) in ["fauna", "bandits", "people", "weather", "flora", "hash"], "%s has a kind" % e.id)
 	var days := {}
 	for day in range(1, 400):
 		var season := Seasons.of(day)

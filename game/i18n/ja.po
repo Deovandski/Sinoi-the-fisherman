@@ -348,8 +348,28 @@ msgstr "食べかけの魚を細く切ってバックパックへ。釣りのと
 msgid "A happy queue all day. His takings: %d pearls."
 msgstr "一日中、行列は大満足。売り上げ：%d パール。"
 
+#. data/road_events.json: hash_egua.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Egua"
+msgstr "ハッシュ・エグア"
+
+#. data/road_events.json: hash_fish_boat.title (an event on the road; kid friendly, plain words)
+msgid "A Hash fish"
+msgstr "ハッシュの魚"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "ハッシュの魚は半分扱い：クルロがみんな食べたがるわけじゃない。もらった魚はバックパックに入る。"
+
+#. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Winga"
+msgstr "ハッシュ・Winga"
+
+#. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly"
+msgstr "ハッシュ・ウーリー"
+
+#. data/road_events.json: hash_wooly.text (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head."
+msgstr "どのウーリーより大きくてたくましいハッシュ・ウーリーが、道をふさいで頭を下げた。"
 
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
@@ -362,6 +382,10 @@ msgstr "魂の重いマンボウ。ルアーを下ろして近づき、墨の中
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
 msgstr "バガリサの群れが道をふさいでいる。ひどいにおいで、動こうとしない。"
+
+#. data/road_events.json: hifuna_beast.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna beast"
+msgstr "ヒフナの獣"
 
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
@@ -906,6 +930,10 @@ msgstr "ウィンガが、フォーウェイの黒い封印つきの青い封筒
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "Wingaが、印が4つ付いた紙切れを落としていく。金貸し一人にひとつずつ。"
 
+#. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
+msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
+msgstr "翼が体に合わないほど大きなWingaが、叫びながらシノイの背負い袋の魚めがけて急降下してくる。"
+
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "ワイヤーのリーダーとサラウオ革の手袋。エンドレスボイルの沸騰湖で釣るのに必要な道具。エンドレスフォグでしか売っていない。"
@@ -1091,6 +1119,10 @@ msgstr[0] "返事はあと %d 日ほどで飛んで戻る。"
 
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "エグアはシノイと荷物を運ぶ：旅が安くなり、バックパックに鞍袋が付き、道中のトラブルも減る。飼うには一晩 1 パールかかる。"
+
+#. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
+msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
+msgstr "ほかの倍は大きく、あちこち毛が抜けて歯だらけのエグアが、シノイに向かって足を踏み鳴らし、鼻を鳴らす。"
 
 msgid "An escort. Road inns at half price."
 msgstr "護衛つき。街道の宿屋は半額。"
@@ -2984,6 +3016,10 @@ msgstr "桟橋サンビ"
 msgid "Dock Sanbi Bait"
 msgstr "桟橋サンビの餌"
 
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Dodge it!"
+msgstr "よけろ！"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "ドッジ・ザ・ハード"
@@ -3474,6 +3510,10 @@ msgstr "ファンファーレ"
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
 msgstr "遠く広く"
+
+#. data/road_events.json: hifuna_beast.text (an event on the road; kid friendly, plain words)
+msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst."
+msgstr "遠くで、年老いたハッシュの生き物がふくらんで光っている。冒険者はヒフナの獣と呼ぶ：命の終わりに、はじけるのだ。"
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
@@ -4185,6 +4225,10 @@ msgstr "箱の下の矢印で、見つからずに渡り切ろう：上で 1 列
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "ホワイトラウンディーから小物を全種類もらう。"
 
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Get far away, fast!"
+msgstr "急いで遠くへ！"
+
 msgid "Get ready..."
 msgstr "準備して..."
 
@@ -4844,6 +4888,10 @@ msgstr "ハッシュ・セラザラ"
 msgid "Hash Serrame"
 msgstr "ハッシュ・セラメ"
 
+#. data/road_events.json: hash_steen.title (an event on the road; kid friendly, plain words)
+msgid "Hash Steen"
+msgstr "ハッシュ・スティーン"
+
 #. data/junk.json: junk_hash_steen_stick.name (junk or treasure from the World Lore)
 msgid "Hash Steen Stick"
 msgstr "ハッシュ・スティーンの枝"
@@ -5015,6 +5063,10 @@ msgstr "隠し実績"
 #. data/junk.json: junk_bagarisa_fur.lore (a line about it)
 msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
 msgstr "群れから取った皮と毛。職人が加工する。ひどいにおいだ。"
+
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Hide in a ditch till it's over"
+msgstr "終わるまで溝に隠れる"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -5695,6 +5747,7 @@ msgstr "そのまま歩く"
 
 #. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: wozen_pack: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
 msgid "Keep watch!"
 msgstr "見張れ！"
 
@@ -5848,6 +5901,10 @@ msgstr "革の表紙"
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Leave a fish on the road for them"
 msgstr "道に魚を一匹置いていく"
+
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Leave it"
+msgstr "放っておく"
 
 msgid "Leave it to the escort"
 msgstr "護衛に任せる"
@@ -7572,6 +7629,10 @@ msgstr "アルバム"
 msgid "Photo album (%d)"
 msgstr "アルバム（%d）"
 
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Pick some for a scientist"
+msgstr "学者のために摘む"
+
 msgid "Pick up"
 msgstr "持ち上げる"
 
@@ -8110,6 +8171,10 @@ msgstr "エグアに乗る。"
 msgid "Ride for It"
 msgstr "エグアで逃げろ"
 
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+msgid "Ride it out!"
+msgstr "しのげ！"
+
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -8292,6 +8357,7 @@ msgstr "ラン・フォー・イット"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 #. data/road_events.json: beer_balls: a choice (a button)
 #. data/road_events.json: pps: a choice (a button)
+#. data/road_events.json: hash_egua: a choice (a button)
 msgid "Run for it!"
 msgstr "逃げろ！"
 
@@ -9525,6 +9591,10 @@ msgstr "舟よりはるかに大きな何かが、深みから浮かんでくる
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "フォーウェイ大使館に受け取れるものがある。"
 
+#. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
+msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
+msgstr "どんな魚の倍もある何かが、かすかに光りながら舟のまわりを回る。ハッシュの魚だ：何度も何度も船体にぶつかってくる。"
+
 msgid "Something wrong? Tell us, and the game adds what we need to fix it."
 msgstr "不具合？ 教えてください。直すのに必要な情報はゲームが添えます。"
 
@@ -9688,6 +9758,10 @@ msgstr "Steam Deck"
 
 msgid "Steen"
 msgstr "スティーン"
+
+#. data/road_events.json: hash_steen.text (an event on the road; kid friendly, plain words)
+msgid "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it."
+msgstr "道ばたにスティーン！でもねじれて緑と茶色で、焦げた油のにおい：ハッシュ・スティーン、噛めたものじゃない。学者なら欲しがるかも。"
 
 msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
 msgstr "スティーンはサンビの周りから来る：遠いほど運び賃が値段に上乗せされる。シノイは毎朝1束噛む。"
@@ -11051,6 +11125,12 @@ msgstr "捨てる"
 msgid "Throw back"
 msgstr "逃がす"
 
+#. data/road_events.json: hash_egua: a choice (a button)
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
+msgid "Throw it a fish"
+msgstr "魚を一匹投げてやる"
+
 #. data/fight_modes.json: cast_net.name
 msgid "Throw the Cast Net"
 msgstr "投網を打つ"
@@ -11622,6 +11702,10 @@ msgstr "旅人のリュック"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "晴れるのを待つ"
+
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Wait for it to wander off"
+msgstr "どこかへ行くのを待つ"
 
 msgid "Wait for the lane"
 msgstr "レーンを待って"

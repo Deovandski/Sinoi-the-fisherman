@@ -348,8 +348,28 @@ msgstr "Cá bị ăn dở cắt thành dải, để trong ba lô. Khi đi câu n
 msgid "A happy queue all day. His takings: %d pearls."
 msgstr "Hàng người vui vẻ cả ngày. Tiền thu: %d bi Pearl."
 
+#. data/road_events.json: hash_egua.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Egua"
+msgstr "Một con Egua Hash"
+
+#. data/road_events.json: hash_fish_boat.title (an event on the road; kid friendly, plain words)
+msgid "A Hash fish"
+msgstr "Một con cá Hash"
+
 msgid "A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."
 msgstr "Cá Hash chỉ tính nửa con: không phải Cruro nào cũng muốn ăn. Cá nó đưa sẽ vào ba lô của bạn."
+
+#. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Winga"
+msgstr "Một con Winga Hash"
+
+#. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly"
+msgstr "Một con Wooly Hash"
+
+#. data/road_events.json: hash_wooly.text (an event on the road; kid friendly, plain words)
+msgid "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head."
+msgstr "Một con Wooly Hash, to và khỏe hơn mọi con Wooly, chắn ngang đường và cúi đầu xuống."
 
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
@@ -362,6 +382,10 @@ msgstr "Cá mặt trăng linh hồn nặng nề. Dẫn mồi xuống tới nó, 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
 msgstr "Một đàn Bagarisa chắn ngang đường. Chúng hôi kinh khủng và không chịu nhúc nhích."
+
+#. data/road_events.json: hifuna_beast.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna beast"
+msgstr "Một con quái Hifuna"
 
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
@@ -906,6 +930,10 @@ msgstr "Một con Winga mang tới phong bì xanh có dấu niêm đen của For
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
 msgstr "Một con Winga thả xuống mẩu giấy có bốn dấu, mỗi dấu cho một tay cho vay nặng lãi."
 
+#. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
+msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
+msgstr "Một con Winga có đôi cánh quá to so với thân lao xuống, rít lên, nhắm vào cá trong ba lô của Sinoi."
+
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "Một dây trục bằng thép và đôi găng da Salauo: thứ cần có để câu ở Hồ Sôi tại Endlessboil. Chỉ bán ở Endlessfog."
@@ -1091,6 +1119,10 @@ msgstr[0] "Hồi âm sẽ bay về sau khoảng %d ngày."
 
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "Egua chở Sinoi và đồ đạc: đi đường rẻ hơn, túi yên cho ba lô, và ít rắc rối hơn trên đường. Nuôi một con tốn một bi Pearl mỗi đêm."
+
+#. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
+msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
+msgstr "Một con Egua to gấp đôi con khác, trụi lông từng mảng và toàn răng, giậm chân và khịt mũi vào Sinoi."
 
 msgid "An escort. Road inns at half price."
 msgstr "Có hộ tống. Quán trọ ven đường nửa giá."
@@ -2984,6 +3016,10 @@ msgstr "Sanbi bến tàu"
 msgid "Dock Sanbi Bait"
 msgstr "Mồi Sanbi bến tàu"
 
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Dodge it!"
+msgstr "Né nó!"
+
 #. data/land_games.json: dodge_the_herd.name (a land game: Sinoi off the line)
 msgid "Dodge the Herd"
 msgstr "Né đàn thú"
@@ -3474,6 +3510,10 @@ msgstr "Kèn hiệu"
 #. data/achievements.json: far_and_wide.name
 msgid "Far and Wide"
 msgstr "Khắp chốn"
+
+#. data/road_events.json: hifuna_beast.text (an event on the road; kid friendly, plain words)
+msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst."
+msgstr "Đằng xa, một sinh vật Hash già phình lên và phát sáng. Dân phiêu lưu gọi chúng là quái Hifuna: cuối đời, chúng nổ tung."
 
 #. data/fish.json: magatum.description
 msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
@@ -4185,6 +4225,10 @@ msgstr "Băng qua mà không bị bắt, bằng các mũi tên dưới khung: l�
 msgid "Get every kind of trinket from the White Roundies."
 msgstr "Nhận đủ mọi loại đồ lặt vặt từ các White Roundie."
 
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Get far away, fast!"
+msgstr "Chạy thật xa, nhanh!"
+
 msgid "Get ready..."
 msgstr "Chuẩn bị..."
 
@@ -4844,6 +4888,10 @@ msgstr "Hash Selazara"
 msgid "Hash Serrame"
 msgstr "Hash Serrame"
 
+#. data/road_events.json: hash_steen.title (an event on the road; kid friendly, plain words)
+msgid "Hash Steen"
+msgstr "Steen Hash"
+
 #. data/junk.json: junk_hash_steen_stick.name (junk or treasure from the World Lore)
 msgid "Hash Steen Stick"
 msgstr "Cành Steen Hash"
@@ -5015,6 +5063,10 @@ msgstr "Thành tựu ẩn"
 #. data/junk.json: junk_bagarisa_fur.lore (a line about it)
 msgid "Hide and fur from the herd, for artisans to work on. It smells terrible."
 msgstr "Da và lông từ đàn, để thợ thủ công chế tác. Hôi kinh khủng."
+
+#. data/road_events.json: hifuna_beast: a choice (a button)
+msgid "Hide in a ditch till it's over"
+msgstr "Trốn dưới mương cho đến khi xong"
 
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
@@ -5695,6 +5747,7 @@ msgstr "Đi tiếp"
 
 #. data/road_events.json: blue_wozens_night: a choice (a button)
 #. data/road_events.json: wozen_pack: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
 msgid "Keep watch!"
 msgstr "Canh gác!"
 
@@ -5848,6 +5901,10 @@ msgstr "Bìa da"
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Leave a fish on the road for them"
 msgstr "Để lại một con cá trên đường cho họ"
+
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Leave it"
+msgstr "Để đó"
 
 msgid "Leave it to the escort"
 msgstr "Để đội hộ tống lo"
@@ -7572,6 +7629,10 @@ msgstr "Album ảnh"
 msgid "Photo album (%d)"
 msgstr "Album ảnh (%d)"
 
+#. data/road_events.json: hash_steen: a choice (a button)
+msgid "Pick some for a scientist"
+msgstr "Hái một ít cho nhà khoa học"
+
 msgid "Pick up"
 msgstr "Nhặt lên"
 
@@ -8110,6 +8171,10 @@ msgstr "Cưỡi một con egua."
 msgid "Ride for It"
 msgstr "Cưỡi mà chạy!"
 
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+msgid "Ride it out!"
+msgstr "Giữ vững!"
+
 #. data/fight_modes.json: swell_ride.name
 #. data/land_games.json: ride_the_swell.name (a land game: Sinoi off the line)
 msgid "Ride the Swell"
@@ -8292,6 +8357,7 @@ msgstr "Chạy đi!"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 #. data/road_events.json: beer_balls: a choice (a button)
 #. data/road_events.json: pps: a choice (a button)
+#. data/road_events.json: hash_egua: a choice (a button)
 msgid "Run for it!"
 msgstr "Chạy thôi!"
 
@@ -9525,6 +9591,10 @@ msgstr "Một thứ to hơn chiếc thuyền rất nhiều trồi lên từ đá
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Có thứ đang chờ nhận ở một đại sứ quán Forway."
 
+#. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
+msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
+msgstr "Thứ gì đó to gấp đôi mọi con cá lượn quanh thuyền, phát sáng lờ mờ. Một con cá Hash: nó húc vào thân thuyền, hết lần này đến lần khác."
+
 msgid "Something wrong? Tell us, and the game adds what we need to fix it."
 msgstr "Có gì sai? Hãy cho chúng tôi biết, trò chơi sẽ thêm những gì cần để sửa."
 
@@ -9688,6 +9758,10 @@ msgstr "Steam Deck"
 
 msgid "Steen"
 msgstr "Steen"
+
+#. data/road_events.json: hash_steen.text (an event on the road; kid friendly, plain words)
+msgid "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it."
+msgstr "Steen bên đường! Nhưng nó xoắn lại, xanh nâu và có mùi dầu cháy: Steen Hash, không nhai được. Có lẽ nhà khoa học muốn."
 
 msgid "Steen comes from around Sanbi: the farther away, the more the road adds to its price. Sinoi chews a bundle every morning."
 msgstr "Steen đến từ quanh Sanbi: càng xa, đường đi càng cộng thêm vào giá. Mỗi sáng Sinoi nhai một bó."
@@ -11051,6 +11125,12 @@ msgstr "Vứt đi"
 msgid "Throw back"
 msgstr "Thả đi"
 
+#. data/road_events.json: hash_egua: a choice (a button)
+#. data/road_events.json: hash_fish_boat: a choice (a button)
+#. data/road_events.json: hash_winga: a choice (a button)
+msgid "Throw it a fish"
+msgstr "Ném cho nó một con cá"
+
 #. data/fight_modes.json: cast_net.name
 msgid "Throw the Cast Net"
 msgstr "Quăng Chài"
@@ -11622,6 +11702,10 @@ msgstr "Ba lô của lữ khách"
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Wait for it to clear"
 msgstr "Đợi sương tan"
+
+#. data/road_events.json: hash_wooly: a choice (a button)
+msgid "Wait for it to wander off"
+msgstr "Chờ nó tự bỏ đi"
 
 msgid "Wait for the lane"
 msgstr "Chờ làn"
