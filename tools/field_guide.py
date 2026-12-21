@@ -18,6 +18,8 @@ import html
 import json
 import pathlib
 
+import habitats  # tools/habitats.py: where each fish lives, from the World Lore (issue #998)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAME = ROOT / "game"
 DATA = GAME / "data"
@@ -45,7 +47,8 @@ def words() -> dict:
 
 
 def fish() -> list:
-    return _data("fish.json").get("fish", [])
+    """Every fish, with its 'habitat' from the World Lore (game/data/habitats.json), as FishCatalog gives it."""
+    return habitats.apply(_data("fish.json").get("fish", []), _data("habitats.json"))
 
 
 def season_names() -> dict:
