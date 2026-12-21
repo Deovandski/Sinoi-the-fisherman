@@ -387,6 +387,10 @@ msgstr "बागरीसा का एक झुंड सड़क रोक�
 msgid "A Hifuna beast"
 msgstr "हिफ़ूना जानवर"
 
+#. data/road_events.json: hifuna_wood_people.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna Person"
+msgstr ""
+
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
 msgstr "फँसी मछली पकड़ के %d%% करीब से शुरू होती है।"
@@ -939,6 +943,10 @@ msgstr "अपने से बहुत बड़े पंखों वाल�
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "तार का लीडर और सालाउओ की खाल के दस्ताने: एंडलेसबॉइल की उबलती झील में मछली पकड़ने के लिए यही चाहिए। सिर्फ़ एंडलेसफ़ॉग में बिकता है।"
+
+#. data/road_events.json: hifuna_wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A Wood Person gone wrong: scarred bark, vines whipping at everything around it, even the trees. A Hifuna Person, and it has seen Sinoi."
+msgstr ""
 
 #. data/itanema.json: gifts.carved_hotasol.about
 msgid "A wooden Hotasol from Freeish Bay."
@@ -5127,6 +5135,10 @@ msgstr "झुंड से मिली खाल और फर, कारी�
 msgid "Hide in a ditch till it's over"
 msgstr "ख़त्म होने तक खाई में छिपिए"
 
+#. data/road_events.json: hifuna_wood_people: a choice (a button)
+msgid "Hide until it moves on"
+msgstr ""
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "उनके गुज़रने तक छिपें"
@@ -8433,6 +8445,7 @@ msgid "Run for It"
 msgstr "भागो!"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: hifuna_wood_people: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 #. data/road_events.json: bagarisa_brothers: a choice (a button)

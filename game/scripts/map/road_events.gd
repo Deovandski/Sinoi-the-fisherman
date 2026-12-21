@@ -16,8 +16,11 @@ extends RefCounted
 ##   var lines := RoadEvents.apply(save, choice.do, rng)                  # what it cost or gave
 
 const PATH := "res://data/road_events.json"
+## The World Lore's land areas under each circle (issue #999; tools/road_lands.py).
+const LANDS_PATH := "res://data/road_lands.json"
 
 static var _data := {}
+static var _lands := {}
 
 
 static func config() -> Dictionary:
@@ -51,6 +54,8 @@ static func encounter_chance(season: String) -> float:
 ## nature's, an animal's or a Hash creature's by the circle's Hash band.
 static func weight(e: Dictionary, season: String, here: Dictionary = {}) -> float:
 	var w := float(season_odds(season).kinds.get(str(e.get("kind", "")), 1.0)) * float(e.get("weight", 1.0))
+	if grounded(e) and here.has("lands"):   # rarer where the lore has it only "also" (#999)
+		w *= lore_match(e, here)
 	if here.is_empty() or is_good(e):   # a stray Egua isn't a danger
 		return w
 	match danger_type(e):
@@ -121,15 +126,20 @@ static func omen(id: String) -> Dictionary:
 ## The encounters that can happen in `region`. With `factions` (the lore
 ## ids whose ground the circle is on, #983), a faction's event happens only on
 ## its ground: anywhere there when it names no regions, else in those too. A
-## Hash creature's ("hash_bands", #991) only on a circle of those bands.
-static func events_in(region: String, factions: Variant = null, band := 0) -> Array:
-	return (config().get("events", []) as Array).filter(func(e): return can_meet(e, region, factions, band))
+## Hash creature's ("hash_bands", #991) only on a circle of those bands. An
+## event that names its World Lore entry ("lore"), its lands ("lands") or a
+## town it keeps near ("near") happens only on a circle there (issue #999),
+## so only with `spot` (spot_at()).
+static func events_in(region: String, factions: Variant = null, band := 0, spot: Dictionary = {}) -> Array:
+	return (config().get("events", []) as Array).filter(func(e): return can_meet(e, region, factions, band, spot))
 
 
-static func can_meet(e: Dictionary, region: String, factions: Variant, band := 0) -> bool:
+static func can_meet(e: Dictionary, region: String, factions: Variant, band := 0, spot: Dictionary = {}) -> bool:
 	var regions: Array = e.get("regions", [])
 	if e.has("hash_bands") and not (e.hash_bands as Array).has(float(band)) and not (e.hash_bands as Array).has(band):
 		return false
+	if grounded(e):
+		return lore_match(e, spot) > 0.0
 	if not e.has("faction"):
 		return regions.has(region)
 	if factions == null:   # no ground known: its regions, as before
@@ -142,6 +152,111 @@ static func can_meet(e: Dictionary, region: String, factions: Variant, band := 0
 ## What circle `k` of a leg holds on the lore map: {"danger", "hash", "factions"}.
 static func ground(leg: Dictionary) -> Dictionary:
 	return Travel.circle_at(str(leg.get("from", "")), str(leg.get("to", "")), int(leg.get("k", 0)), str(leg.get("via", "")))
+
+
+# --- The World Lore's lands (issue #999) -------------------------------------------------------
+
+static func lands_data() -> Dictionary:
+	if _lands.is_empty():
+		var file := FileAccess.open(LANDS_PATH, FileAccess.READ)
+		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+		_lands = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+	return _lands
+
+
+## The lore's land areas circle `k` of a leg touches (road_lands.json, from
+## the lore's habitats.json): area ids, [] on open water or off the map.
+static func lands_on(leg: Dictionary) -> Array:
+	var a := str(leg.get("from", ""))
+	var b := str(leg.get("to", ""))
+	var k := int(leg.get("k", 0))
+	for r in lands_data().get("routes", []):
+		var way := Travel._ends(r, a, b, str(leg.get("via", "")))
+		if way == 0:
+			continue
+		var lands: Array = r.get("lands", [])
+		if lands.is_empty():
+			return []
+		return lands[clampi(k if way == 1 else lands.size() - 1 - k, 0, lands.size() - 1)]
+	return []
+
+
+## Everything circle `i` of `trip` is: its leg ({"from", "to", "via",
+## "region", "k", "n"}), its ground on the lore map ({"danger", "hash",
+## "factions"}) and its lands ({"lands"}, issue #999).
+static func spot_at(trip: Dictionary, i: int) -> Dictionary:
+	var leg := leg_at(trip, i)
+	if leg.is_empty():
+		return {}
+	var spot := leg.duplicate()
+	spot.merge(ground(leg), true)
+	spot["lands"] = lands_on(leg)
+	return spot
+
+
+## The rules for events and finds placed by the World Lore (road_events.json
+## "lore_ground"): "also" (how likely where the entry is only also found),
+## "near" (how many circles from a town count as near it), "off" (the regions
+## where none happen: the sea lanes).
+static func lore_rules() -> Dictionary:
+	return config().get("lore_ground", {})
+
+
+## True for an event or a find placed by the World Lore: it names its entry
+## ("lore"), its lands ("lands") or a town it keeps near ("near").
+static func grounded(e: Dictionary) -> bool:
+	return e.has("lore") or e.has("lands") or e.has("near")
+
+
+## The World Lore entries an event or find names (one, or a list).
+static func lore_names(e: Dictionary) -> Array:
+	var l: Variant = e.get("lore", [])
+	return [str(l)] if typeof(l) == TYPE_STRING else (l as Array).map(func(x): return str(x))
+
+
+## How well circle `spot` (spot_at()) fits an event or find placed by the
+## World Lore: 1 where its entry lives ("main"), on its lands or near its
+## town, "also" where the entry is only also found, 0 elsewhere, on the sea
+## lanes, and when the circle isn't known.
+static func lore_match(e: Dictionary, spot: Dictionary) -> float:
+	if spot.is_empty() or not spot.has("lands"):
+		return 0.0
+	var rules := lore_rules()
+	if (rules.get("off", []) as Array).has(str(spot.get("region", ""))):
+		return 0.0
+	var lands: Array = spot.lands
+	for land in e.get("lands", []):
+		if lands.has(str(land)):
+			return 1.0
+	var near := int(rules.get("near", 2))
+	for town in e.get("near", []):
+		var k := int(spot.get("k", 0))
+		var n := int(spot.get("n", 0))
+		if (str(spot.get("from", "")) == str(town) and k < near) or (str(spot.get("to", "")) == str(town) and n - 1 - k < near):
+			return 1.0
+	var entries: Dictionary = lands_data().get("entries", {})
+	var best := 0.0
+	for name in lore_names(e):
+		var entry: Dictionary = entries.get(name, {})
+		for land in entry.get("main", []):
+			if lands.has(str(land)):
+				return 1.0
+		for land in entry.get("also", []):
+			if lands.has(str(land)):
+				best = float(rules.get("also", 0.35))
+	return best
+
+
+## Where an event or a find placed by the World Lore happens, in words for
+## Dev Mode: its entries, its lands and the towns it keeps near.
+static func lore_where(e: Dictionary) -> Array:
+	var names: Dictionary = lands_data().get("areas", {})
+	var out := lore_names(e)
+	for land in e.get("lands", []):
+		out.append(str(names.get(str(land), land)))
+	for town in e.get("near", []):
+		out.append(str(town))
+	return out
 
 
 ## Which leg circle `i` (0-based, counted over the whole trip) is on:
@@ -245,11 +360,12 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false) 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("road|%d|%s|%s|%d" % [day, leg.from, leg.to, int(leg.k)])
 	var season := Seasons.of(day)
-	# The circle's danger, Hash band and factions, from the lore map (#983, #991).
-	var here := ground(leg)
+	# The circle's danger, Hash band and factions, from the lore map (#983,
+	# #991), and its lands (#999).
+	var here := spot_at(trip, i)
 	var chance := maxf(encounter_chance(season) * danger_factor(here) - cut, 0.0)
 	var r := rng.randf()
-	var pool := events_in(str(leg.region), here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)))
+	var pool := events_in(str(leg.region), here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)), here)
 	if r < chance and not pool.is_empty():
 		var total := 0.0
 		for e in pool:
@@ -277,7 +393,7 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false) 
 	# Something by the roadside (issue #747): after the rest, so their rolls
 	# stay as they were.
 	if r >= chance + omen + legend and r < chance + omen + legend + float(config().get("chances", {}).get("forage", 0.0)):
-		var found := roadside(str(leg.region), rng)
+		var found := roadside(str(leg.region), rng, here)
 		if not found.is_empty():
 			return found
 	return {}
@@ -321,11 +437,27 @@ static func lamp_keeps_off(id: String, region: String) -> bool:
 
 ## What Sinoi can pick by the roadside in `region` (road_events.json
 ## "forage"): {"kind": "forage", "item", "count"}, or {} when nothing grows there.
-static func roadside(region: String, rng: RandomNumberGenerator) -> Dictionary:
-	var pool := (config().get("forage", []) as Array).filter(func(f): return (f.get("regions", []) as Array).has(region))
+## A find that names its World Lore entry grows only where the lore puts it
+## (issue #999: on circle `spot`, spot_at()), rarer where it's only "also" found.
+static func roadside(region: String, rng: RandomNumberGenerator, spot: Dictionary = {}) -> Dictionary:
+	var pool := []
+	var weights := []
+	var total := 0.0
+	for f in config().get("forage", []):
+		var w := lore_match(f, spot) if grounded(f) else (1.0 if (f.get("regions", []) as Array).has(region) else 0.0)
+		if w > 0.0:
+			pool.append(f)
+			weights.append(w)
+			total += w
 	if pool.is_empty():
 		return {}
-	var f: Dictionary = pool[rng.randi() % pool.size()]
+	var pick := rng.randf() * total
+	var f: Dictionary = pool[pool.size() - 1]
+	for j in pool.size():
+		pick -= float(weights[j])
+		if pick <= 0.0:
+			f = pool[j]
+			break
 	var c: Array = f.get("count", [1, 1])
 	return {"kind": "forage", "item": str(f.item), "count": rng.randi_range(int(c[0]), int(c[1]))}
 

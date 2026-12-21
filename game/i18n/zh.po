@@ -387,6 +387,10 @@ msgstr "一群巴加里萨挡住了路。它们臭得要命，还不肯挪窝。
 msgid "A Hifuna beast"
 msgstr "一头希富纳兽"
 
+#. data/road_events.json: hifuna_wood_people.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna Person"
+msgstr ""
+
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
 msgstr "上钩的鱼一开始就离钓起近 %d%%。"
@@ -937,6 +941,10 @@ msgstr "一只翅膀大得离谱的 Winga 尖叫着，俯冲向西诺伊背包�
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "一根钢丝前导线和一副萨劳奥皮手套：在恩德莱斯博伊尔的沸湖钓鱼所需的装备。只在恩德莱斯福格有卖。"
+
+#. data/road_events.json: hifuna_wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A Wood Person gone wrong: scarred bark, vines whipping at everything around it, even the trees. A Hifuna Person, and it has seen Sinoi."
+msgstr ""
 
 #. data/itanema.json: gifts.carved_hotasol.about
 msgid "A wooden Hotasol from Freeish Bay."
@@ -5081,6 +5089,10 @@ msgstr "从兽群身上得来的皮毛，供工匠加工。臭得要命。"
 msgid "Hide in a ditch till it's over"
 msgstr "躲进沟里等它结束"
 
+#. data/road_events.json: hifuna_wood_people: a choice (a button)
+msgid "Hide until it moves on"
+msgstr ""
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "躲到它们过去"
@@ -8380,6 +8392,7 @@ msgid "Run for It"
 msgstr "快跑"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: hifuna_wood_people: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
