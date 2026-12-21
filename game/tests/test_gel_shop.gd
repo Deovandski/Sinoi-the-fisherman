@@ -64,7 +64,7 @@ func _test_buy() -> void:
 	_check(bool(r.ok) and int(r.paid) == 14 and int(save.pearls) == 86, "with Zanfuku Eyes: 14 pearls (%s)" % str(r))
 	_check(Crafting.held(bag, "junk_night_sight_gel") == 1 and Crafting.held(bag, "junk_zanfuku_eyes") == 0 and Crafting.held(bag, "zanfuku") == 1, "the gel in the backpack, the eyes gone, the fish kept")
 	var full := GelShop.buy(save, bag, "rakuja_gel", false)
-	_check(bool(full.ok) and int(full.paid) == 20 and Crafting.held(bag, "junk_rakuja_gel") == 1, "Rakuja Gel at full price, no vine needed")
+	_check(bool(full.ok) and int(full.paid) == 8 and Crafting.held(bag, "junk_rakuja_gel") == 1, "Rakuja Gel at full price, the lore's ~8 pearls a Tier I dose (#1003), no vine needed")
 
 
 func _test_night_gel() -> void:
