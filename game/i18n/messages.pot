@@ -120,6 +120,10 @@ msgstr ""
 msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
 msgstr ""
 
+#. data/road_events.json: big_winga.title (an event on the road; kid friendly, plain words)
+msgid "A Big Winga"
+msgstr ""
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr ""
@@ -156,6 +160,10 @@ msgstr ""
 msgid "A brown leather cover, worn soft."
 msgstr ""
 
+#. data/road_events.json: brunto.text (an event on the road; kid friendly, plain words)
+msgid "A Brunto, whose family escaped some boat long ago, swings down from a tree and walks with Sinoi for a while."
+msgstr ""
+
 #: scripts/market_screen.gd
 msgid "A bundle: 1 day"
 msgstr ""
@@ -178,6 +186,10 @@ msgstr ""
 
 #. data/road_events.json: red_winga.text (an event on the road; kid friendly, plain words)
 msgid "A charming stranger buys Sinoi a cup of tea by the road and asks about everyone he knows. \"We are here to please you.\""
+msgstr ""
+
+#. data/road_events.json: monica_swarm.text (an event on the road; kid friendly, plain words)
+msgid "A cloud of Monica butterflies swirls over something big that died in the grass. Beautiful from afar. Up close, not so much."
 msgstr ""
 
 #. data/junk.json: junk_cocona_shell.lore (a line about it)
@@ -210,6 +222,10 @@ msgstr ""
 
 #: scripts/fight/modes/fake_lips.gd
 msgid "A decoy!"
+msgstr ""
+
+#. data/road_events.json: sweet_sting.text (an event on the road; kid friendly, plain words)
+msgid "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its black honey. Best not to get in her way."
 msgstr ""
 
 #. data/fish.json: nutaranha.description
@@ -268,6 +284,10 @@ msgstr ""
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
 msgid "A Forway escort"
+msgstr ""
+
+#. data/road_events.json: big_winga.text (an event on the road; kid friendly, plain words)
+msgid "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -421,6 +441,10 @@ msgstr ""
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
 msgstr ""
 
+#. data/road_events.json: wooly_herd.text (an event on the road; kid friendly, plain words)
+msgid "A herd of wild Woolies, shaggy and stubborn, fills the mountain path. Far up the slope, one lets out a scream that echoes off the peaks."
+msgstr ""
+
 #. data/road_events.json: hifuna_beast.title (an event on the road; kid friendly, plain words)
 msgid "A Hifuna beast"
 msgstr ""
@@ -452,6 +476,14 @@ msgstr ""
 
 #: scripts/main.gd
 msgid "A Husband Out of This World"
+msgstr ""
+
+#. data/road_events.json: koalin.title (an event on the road; kid friendly, plain words)
+msgid "A Koalin"
+msgstr ""
+
+#. data/road_events.json: koalin.text (an event on the road; kid friendly, plain words)
+msgid "A Koalin watches from the trees, its white beard fanned out. A heavy, gloomy feeling settles on Sinoi."
 msgstr ""
 
 #. data/junk.json: junk_hash_lakata_cap.lore (a line about it)
@@ -567,6 +599,10 @@ msgstr ""
 msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
 msgstr ""
 
+#. data/road_events.json: monica_swarm.title (an event on the road; kid friendly, plain words)
+msgid "A Monica Swarm"
+msgstr ""
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr ""
@@ -585,6 +621,10 @@ msgstr[1] ""
 
 #. data/styles.json: rope.about (a look sold at a style shop)
 msgid "A navy panel in a rope frame, with brass knots on the corners."
+msgstr ""
+
+#. data/junk.json: junk_wood_yabuca.lore (a line about it)
+msgid "A nearly head-sized Yabuca from the Wood People's branches. Tasty, if you can get it."
 msgstr ""
 
 #: scripts/fight/modes/knot_tying.gd
@@ -798,6 +838,10 @@ msgstr ""
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
 msgstr ""
 
+#. data/road_events.json: sand_worm.title (an event on the road; kid friendly, plain words)
+msgid "A Sand Worm"
+msgstr ""
+
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
 msgstr ""
@@ -891,6 +935,10 @@ msgstr ""
 
 #. data/road_events.json: walking_skin.text (an event on the road; kid friendly, plain words)
 msgid "A swarm of Walking Skin drifts out of Bahyum, right across the path."
+msgstr ""
+
+#. data/road_events.json: sweet_sting.title (an event on the road; kid friendly, plain words)
+msgid "A Sweet Sting"
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
@@ -1023,6 +1071,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "A White Roundie is on the shore!"
+msgstr ""
+
+#. data/road_events.json: brunto.title (an event on the road; kid friendly, plain words)
+msgid "A wild Brunto"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -1452,6 +1504,10 @@ msgstr ""
 #: scripts/play_map.gd
 #: scripts/ui/controls_panel.gd
 msgid "Back"
+msgstr ""
+
+#. data/road_events.json: koalin: a choice (a button)
+msgid "Back away slowly"
 msgstr ""
 
 #: scripts/inn_screen.gd
@@ -2153,6 +2209,10 @@ msgstr ""
 #: scripts/ui/goods_shop_panel.gd
 #, c-format
 msgid "Buy: %s"
+msgstr ""
+
+#. data/junk.json: junk_buzeta.name (junk or treasure from the World Lore)
+msgid "Buzeta"
 msgstr ""
 
 #: scripts/skills.gd
@@ -4757,6 +4817,10 @@ msgstr ""
 msgid "Freeish riverbank"
 msgstr ""
 
+#. data/road_events.json: sweet_sting: a choice (a button)
+msgid "Freeze until she's gone"
+msgstr ""
+
 #: scripts/ui/market_menu.gd
 msgid "Fresh fish! Come and have a look!"
 msgstr ""
@@ -5019,6 +5083,10 @@ msgstr ""
 msgid "Give a White Roundie a fish."
 msgstr ""
 
+#. data/road_events.json: monica_swarm: a choice (a button)
+msgid "Give it a wide berth"
+msgstr ""
+
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr ""
@@ -5098,6 +5166,7 @@ msgid "Go play the game instead, but if you're a dev, or the curious type, then 
 msgstr ""
 
 #. data/road_events.json: nari_smoke: a choice (a button)
+#. data/road_events.json: sand_worm: a choice (a button)
 msgid "Go the long way round"
 msgstr ""
 
@@ -6062,6 +6131,10 @@ msgstr ""
 
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Hold your breath and run!"
+msgstr ""
+
+#. data/road_events.json: monica_swarm: a choice (a button)
+msgid "Hold your nose and walk on"
 msgstr ""
 
 #: scripts/fight/modes/lean_drag.gd
@@ -9284,6 +9357,10 @@ msgstr ""
 msgid "Push on: it's a trap"
 msgstr ""
 
+#. data/road_events.json: koalin: a choice (a button)
+msgid "Push through the gloom!"
+msgstr ""
+
 #. data/achievements.json: sharp_senses.about
 msgid "Put 5 points into Fish sense."
 msgstr ""
@@ -9848,6 +9925,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "Run line"
+msgstr ""
+
+#. data/road_events.json: sand_worm: a choice (a button)
+msgid "Run past it!"
 msgstr ""
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
@@ -11220,6 +11301,10 @@ msgstr ""
 msgid "Sneak across!"
 msgstr ""
 
+#. data/road_events.json: sweet_sting: a choice (a button)
+msgid "Sneak past!"
+msgstr ""
+
 #. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: (snores) What? I'm not sleeping. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*snore* …wha’? No’sleep’n’"
 msgstr ""
@@ -11419,6 +11504,10 @@ msgstr ""
 
 #. data/calendar.json: season
 msgid "Spring"
+msgstr ""
+
+#. data/road_events.json: wooly_herd: a choice (a button)
+msgid "Squeeze past!"
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -12645,6 +12734,10 @@ msgstr ""
 msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
 msgstr ""
 
+#. data/junk.json: junk_buzeta.lore (a line about it)
+msgid "The mango of the southern forests. Dried, it's a road snack all the kingdoms buy."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "The merchants have heard: his hearts are gone."
 msgstr ""
@@ -12721,6 +12814,10 @@ msgstr ""
 
 #: scripts/fight/modes/territory_snip.gd
 msgid "The rival takes it"
+msgstr ""
+
+#. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
+msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr ""
 
 #. data/fight_modes.json: net_haul.hint
@@ -13799,6 +13896,10 @@ msgstr ""
 msgid "Wait for them"
 msgstr ""
 
+#. data/road_events.json: wooly_herd: a choice (a button)
+msgid "Wait for them to move"
+msgstr ""
+
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Wait for them to pass"
 msgstr ""
@@ -13863,6 +13964,10 @@ msgstr ""
 msgid "Walk the long way round"
 msgstr ""
 
+#. data/road_events.json: brunto: a choice (a button)
+msgid "Walk together"
+msgstr ""
+
 #. data/road_events.json: walking_skin.title (an event on the road; kid friendly, plain words)
 msgid "Walking Skin"
 msgstr ""
@@ -13917,6 +14022,10 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: Warm… fine. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "War’…fi’ne’"
+msgstr ""
+
+#. data/road_events.json: big_winga: a choice (a button)
+msgid "Watch it fly"
 msgstr ""
 
 #: scripts/fight/modes/roundie_trade.gd
@@ -14190,6 +14299,10 @@ msgstr ""
 msgid "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment."
 msgstr ""
 
+#. data/road_events.json: wooly_herd.title (an event on the road; kid friendly, plain words)
+msgid "Wild Woolies"
+msgstr ""
+
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr ""
@@ -14324,6 +14437,10 @@ msgstr ""
 #: scripts/fight/modes/wood_herd.gd
 #, c-format
 msgid "Wood People left: %d"
+msgstr ""
+
+#. data/junk.json: junk_wood_yabuca.name (junk or treasure from the World Lore)
+msgid "Wood Yabuca"
 msgstr ""
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)

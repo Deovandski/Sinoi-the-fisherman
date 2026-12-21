@@ -5,6 +5,7 @@
 		"'wary' places say so on the Roundie's screen.",
 		"They can't speak Vraki but understand actions; 'they might seem to exchange items randomly, but the better the meat, the higher chances they will try to payback the goodness.' Rub their belly and the hair on their neck rumbles like a purr.",
 		"'visits': each winter day, the chance one is on the shore at that place (the same all day).",
+		"Ganyrami and Cocona Island are on Ganyrami Bay, \"Freeish's shore, where the White Roundies arrive each winter\" (HusbandOutWorld water-regions.json, S5; issue #1001, the lore's White Roundies also on the coast): a little less often than Freeish.",
 		"It eats up to 'gifts_per_visit' fish a day.",
 		"A fish worth v pearls gets a trinket back with chance 'payback.base' + v x 'payback.per_pearl', up to 'payback.max'; which trinket is drawn by 'weight', times (1 + v x 'better_fish') so better fish bring rarer ones.",
 		"'pearls' is what a market pays for one (Forway takes its share while you owe it).",
@@ -16,7 +17,7 @@
 		"It starts on the first Forrday after the White Roundies show up in winter (Deovandski, 2026-12-04, World Lore Q&A Q11, issue #272: 'Whenever the White Roundies start to show up...",
 		"In the game we can have that first Forrday'): Adrian 5th, since every month starts on a Freeday."
 	],
-	"visits": {"Freeish": 0.6, "Sanbi": 0.25, "Endlessfog": 0.25, "Triangle": 0.15},
+	"visits": {"Freeish": 0.6, "Ganyrami": 0.4, "Cocona Island": 0.4, "Sanbi": 0.25, "Endlessfog": 0.25, "Triangle": 0.15},
 	"wary": ["Triangle"],
 	"gifts_per_visit": 3,
 	"festival": {"place": "Freeish", "month": "Adrian", "from": 1, "on": "Forrday", "days": 5, "notices": [20, 10], "gifts_per_visit": 6, "payback_bonus": 0.2},
