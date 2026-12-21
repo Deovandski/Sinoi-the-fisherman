@@ -65,9 +65,11 @@ static func is_water(id: String) -> bool:
 
 ## Gives every fish its 'habitat' from the World Lore (issue #998; Deovandski:
 ## "pull from HusbandOutWorld and update the game accordingly"): the waters
-## of its entry's 'main', then fish.json's 'habitat_add'. A Hash fish takes
-## its plain fish's. A fish with 'places' or 'habitat_lore': false takes
-## nothing from the lore. tools/habitats.py's game_habitats() does the same.
+## of its entry's 'main', then fish.json's 'habitat_add'; and its 'also', the
+## waters of the entry's 'also' and fish.json's 'also_add', where it bites
+## fewer (issue #996). A Hash fish takes its plain fish's. A fish with
+## 'places' or 'habitat_lore': false takes nothing from the lore.
+## tools/habitats.py's game_habitats() does the same.
 static func _apply_habitats() -> void:
 	var by_id := {}
 	for f in _entries:
@@ -85,6 +87,11 @@ static func _apply_habitats() -> void:
 			if not main.has(w):
 				main.append(w)
 		f["habitat"] = main
+		var also: Array = []
+		for w in (lore.get("also", []) as Array) + (plain.get("also_add", []) as Array):
+			if is_water(str(w)) and not main.has(w) and not also.has(w):
+				also.append(w)
+		f["also"] = also
 
 
 ## Whether `fish` lives at the spot for `kind` water at `place` (issues #29,
@@ -92,8 +99,9 @@ static func _apply_habitats() -> void:
 ## World Lore's water regions, waters.json ids) to spots on those waters. At
 ## sea, `water` is the zone he sailed to and only that zone counts; without
 ## it, a sea spot counts any zone it reaches. A fish with a habitat lives
-## nowhere when the place isn't known.
-static func lives_at(fish: Dictionary, place: String, kind: String, water := "") -> bool:
+## nowhere when the place isn't known. `also`: its 'also' waters count too,
+## where it bites fewer (issue #996); the map's chips leave them out.
+static func lives_at(fish: Dictionary, place: String, kind: String, water := "", also := true) -> bool:
 	if place == "" and water == "":   # no place: any water of that kind (#796)
 		return true
 	var places: Array = fish.get("places", [])
@@ -107,6 +115,8 @@ static func lives_at(fish: Dictionary, place: String, kind: String, water := "")
 	var habitat: Array = fish.get("habitat", [])
 	if habitat.is_empty():
 		return true
+	if also:
+		habitat = habitat + (fish.get("also", []) as Array)
 	if water != "":
 		return habitat.has(water)
 	for spot in Waters.spots_of(place, kind):   # any of the place's spots of that kind (#993)
@@ -120,7 +130,9 @@ static func lives_at(fish: Dictionary, place: String, kind: String, water := "")
 
 ## The fish that live at `place` (issue #664): any of its fishing spots'
 ## kinds is one of the fish's waters and the fish lives there (lives_at), by
-## day or at night. A fish of two places is in both lists.
+## day or at night. A fish of two places is in both lists. Only where it
+## lives, not its 'also' waters (issue #996; Deovandski: "For the world map
+## chips, only where the f given is most prevalent it will appear").
 static func at_place(place: String) -> Array:
 	var kinds: Array = []
 	for f in Travel.fishing(place):
@@ -128,9 +140,25 @@ static func at_place(place: String) -> Array:
 	var out := []
 	for fish in entries():
 		var waters: Array = fish.get("waters", [])
-		if kinds.any(func(k): return waters.has(k) and lives_at(fish, place, k)):
+		if kinds.any(func(k): return waters.has(k) and lives_at(fish, place, k, "", false)):
 			out.append(fish)
 	return out
+
+
+## How often `fish` bites at the spot for `kind` water at `place` (or in sea
+## zone `water`), times its usual bite (issue #996): waters.json 'also' (a
+## third) where the World Lore only says it is also found, fewer, sometimes;
+## 1 where it lives, and for a fish with no habitat.
+static func habitat_bite(fish: Dictionary, place: String, kind: String, water := "") -> float:
+	var habitat: Array = fish.get("habitat", [])
+	if habitat.is_empty():
+		return 1.0
+	var here := water
+	if here == "":
+		here = str(Waters.spot(place, kind).get("water", ""))
+	if here == "" or habitat.has(here) or not (fish.get("also", []) as Array).has(here):
+		return 1.0
+	return Waters.also_bite()
 
 
 static func entry(id: String) -> Dictionary:

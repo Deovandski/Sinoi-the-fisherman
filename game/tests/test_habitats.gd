@@ -15,6 +15,8 @@ func _init() -> void:
 	_test_game_rules_on_top()
 	_test_hash_follows_plain()
 	_test_waters_are_known()
+	_test_also_waters()
+	_test_chips_only_where_it_lives()
 	if _failures == 0:
 		print("HABITATS OK")
 	quit(1 if _failures > 0 else 0)
@@ -44,8 +46,6 @@ func _test_game_rules_on_top() -> void:
 	# 'places' keeps a fish to the game's places, with no habitat (the Dock Sanbi).
 	_check(not FishCatalog.entry("dock_sanbi").has("habitat"), "the Dock Sanbi keeps to its places")
 	# 'habitat_add': a water the lore's 'main' doesn't name, at its full bite.
-	var magatum: Array = FishCatalog.entry("magatum").habitat
-	_check(magatum.slice(0, 2) == ["S1", "S2"] and magatum.has("S11"), "the Magatum: the lore's Sanbi Bay and Aldemeri Reach, then the game's coast and sea")
 	_check((FishCatalog.entry("rakili").habitat as Array).has("F13"), "the Rakili in the Flatland Lakes")
 	# 'habitat_lore': false takes nothing from the lore.
 	_check(not FishCatalog.entry("ptaina").has("habitat"), "the Ptaina takes nothing from the lore yet")
@@ -55,7 +55,7 @@ func _test_hash_follows_plain() -> void:
 	for f in FishCatalog.entries():
 		if f.has("hash_of"):
 			var plain := FishCatalog.entry(str(f.hash_of))
-			_check(f.get("habitat") == plain.get("habitat"), "the %s lives where its plain fish does" % f.name)
+			_check(f.get("habitat") == plain.get("habitat") and f.get("also") == plain.get("also"), "the %s lives where its plain fish does" % f.name)
 
 
 func _test_waters_are_known() -> void:
@@ -63,6 +63,53 @@ func _test_waters_are_known() -> void:
 		for w in (e.main as Array) + (e.also as Array):
 			if FishCatalog.is_water(str(w)):
 				_check(not Waters.entry(str(w)).is_empty(), "%s's water %s is in waters.json" % [e.name, w])
+
+
+## "Also found, fewer, sometimes" (issue #996; Deovandski: "yes"): a fish
+## bites in its lore 'also' waters at a third of its usual bite.
+func _test_also_waters() -> void:
+	var magatum := FishCatalog.entry("magatum")
+	_check(magatum.habitat == ["S1", "S2"], "the Magatum lives in Sanbi Bay and the Aldemeri Reach (%s)" % str(magatum.habitat))
+	_check((magatum.also as Array).has("S3") and (magatum.also as Array).has("S6"), "and is also found along the coast and out at sea")
+	_check(is_equal_approx(Waters.also_bite(), 0.333), "a third of its usual bite")
+	_check(FishCatalog.lives_at(magatum, "Forway", "shore") and is_equal_approx(FishCatalog.habitat_bite(magatum, "Forway", "shore"), Waters.also_bite()), "at Forway's shore (Midwater), fewer")
+	_check(is_equal_approx(FishCatalog.habitat_bite(magatum, "Sanbi", "shore"), 1.0), "at Sanbi's docks, its full bite")
+	_check(is_equal_approx(FishCatalog.habitat_bite(magatum, "Triangle", "ocean", "S6"), Waters.also_bite()), "in a sea zone it is also found in, fewer")
+	_check(not FishCatalog.lives_at(magatum, "Freeish", "river"), "never in fresh water")
+	var bagnazu := FishCatalog.entry("bagnazu")
+	_check(not (bagnazu.habitat as Array).has("F3") and (bagnazu.also as Array).has("F3"), "the Bagnazu's Fost Run is an 'also' water")
+	_check(FishCatalog.age_in(bagnazu, "river", "F3") == "young", "and only young ones there")
+	# The Sabala and the Sanbi left 'places' for the lore's waters.
+	for id in ["sabala", "sanbi", "hash_sanbi"]:
+		var f := FishCatalog.entry(id)
+		_check(not f.has("places") and (f.habitat as Array).has("S1"), "the %s lives by the lore's waters" % f.name)
+	_check(FishCatalog.lives_at(FishCatalog.entry("sanbi"), "Forway", "shore") and FishCatalog.habitat_bite(FishCatalog.entry("sanbi"), "Forway", "shore") < 1.0, "a Sanbi now and then at Forway")
+	_check(not FishCatalog.lives_at(FishCatalog.entry("sabala"), "Ganyrami", "shore"), "but never at Ganyrami")
+	# The Fihi also bites, fewer, in the Tolerideme Sea (fish.json 'also_add').
+	var fihi := FishCatalog.entry("fihi")
+	_check((fihi.also as Array).has("F2") and FishCatalog.habitat_bite(fihi, "Wingarest", "lake") < 1.0, "the Fihi fewer in the Tolerideme Sea")
+	# A pick weighs it: at Forway's shore the Magatum bites a third as often as it would.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var at_forway := 0
+	var at_sanbi := 0
+	for i in 600:
+		if str(Trip.pick("shore", false, rng, "Forway", "", "summer", 0.0, func(f): return ["magatum", "galokamp"].has(str(f.id))).id) == "magatum":
+			at_forway += 1
+		if str(Trip.pick("shore", false, rng, "Sanbi", "", "summer", 0.0, func(f): return ["magatum", "tainhamu"].has(str(f.id))).id) == "magatum":
+			at_sanbi += 1
+	_check(at_forway > 0 and at_forway < at_sanbi, "fewer at Forway than at Sanbi (%d, %d of 600)" % [at_forway, at_sanbi])
+
+
+## "For the world map chips, only where the f given is most prevalent it will
+## appear" (#996): the map's fish, the Journal's water chips and Fish sense
+## leave the 'also' waters out.
+func _test_chips_only_where_it_lives() -> void:
+	var forway := FishCatalog.at_place("Forway").map(func(f): return str(f.id))
+	_check(not forway.has("magatum") and not forway.has("sanbi"), "Forway's map fish leave out the Magatum and the Sanbi (%s)" % str(forway))
+	_check(FishCatalog.at_place("Sanbi").map(func(f): return str(f.id)).has("magatum"), "Sanbi's list has the Magatum")
+	var chips := WaterChips.chips_for(FishCatalog.entry("magatum"), [])
+	_check(chips.size() == 2, "the Journal's chips: only its own waters (%d)" % chips.size())
 
 
 func _check(ok: bool, what: String) -> void:

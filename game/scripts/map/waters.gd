@@ -123,6 +123,13 @@ static func rules() -> Dictionary:
 	return data().get("zones", {})
 
 
+## How often a fish bites in a water it is only also found in, fewer,
+## sometimes (World Lore habitats 'also', issue #996): waters.json 'also',
+## times its usual bite.
+static func also_bite() -> float:
+	return float(data().get("also", 1.0 / 3.0))
+
+
 ## What one step out costs: pearls on the boat fee, days at sea.
 static func step_pearls() -> int:
 	return int(rules().get("step", {}).get("pearls", 1))
