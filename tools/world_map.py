@@ -12,7 +12,9 @@ the table stays the one source for how far a trip is. This script writes
 
 - game/data/routes.json: every road and sea lane with its circle count (and
   the lanes that run off the map), and each one's "path": its towns and its
-  circles, as fractions of the map;
+  circles, as fractions of the map; and the lands past the map's edge
+  ("edge_lands", the lore's places with 'off_map', #1002) with which way each
+  lies and its nature level;
 - game/assets/placeholder/map/world_map.webp: the map at 2400 x 1200 (#574), a
   placeholder until the illustrator's pixel map.
 
@@ -349,6 +351,20 @@ def village_routes(lore):
     return out
 
 
+def edge_lands(lore):
+    """The lands past the map's edge (Sinoi #1002): the lore's places with 'off_map', A to Z by id."""
+    w, h = lore["size"]   # the map the lore's x and y are measured on (4000 x 2000)
+    nature = (lore.get("danger", {}) or {}).get("off_map", {}) or {}
+    if isinstance(nature, list):   # the shape before HusbandOutWorld #439: [{"name", "nature", ...}]
+        nature = {key(n.get("name", "")): n for n in nature}
+    out = []
+    for p in sorted((p for p in lore["places"] if p.get("off_map")), key=lambda p: p["id"]):
+        out.append({"id": p["id"], "name": p["name"], "toward": p["off_map"],
+                    "x": round(p["x"] / w, 4), "y": round(p["y"] / h, 4),
+                    "nature": int((nature.get(p["id"]) or {}).get("nature", 0))})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--vraki", help="a local clone of Deovandski/Vraki-West-March-Campaign-D-D (default: fetch from GitHub)")
@@ -372,6 +388,12 @@ def main():
         "looks": lore["looks"],
         "routes": routes,
         "off_the_map": edges,
+        # The lands past the map's edge (Sinoi #1002, HusbandOutWorld #439): each one's point on the
+        # lore map (where its name sits on the art, as fractions of the map), which way it lies and
+        # its nature level (the lore's danger › off_map, 1 to 3, 0 when the lore gives none).
+        # Deovandski, 2026-12-22: "we can still port it over, and let the user pick it, but show the
+        # \"Too dangerous for Sinoi\" warning."
+        "edge_lands": edge_lands(lore),
         # The lore map's Factions and Danger types layers (HusbandOutWorld #426, #435): every faction
         # (its name, colour and where it works, in the lore's words) and each town's danger: bandits
         # and nature, 1 to 3, and its Hash band, 1 to 5. Each route has the same for its circles

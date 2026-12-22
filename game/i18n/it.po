@@ -414,6 +414,21 @@ msgstr "A Husband Out of This World"
 msgid "A Lakata mushroom cap gone strange by Hifuna's water. Only scientists buy it, as a curio."
 msgstr "Un cappello di Lakata diventato strano vicino all'acqua di Hifuna. Lo comprano solo gli scienziati, come curiosità."
 
+msgid "A land past the map's edge, to the east."
+msgstr ""
+
+msgid "A land past the map's edge, to the north-west."
+msgstr ""
+
+msgid "A land past the map's edge, to the south-west."
+msgstr ""
+
+msgid "A land past the map's edge, to the south."
+msgstr ""
+
+msgid "A land past the map's edge."
+msgstr ""
+
 #. data/fish.json: samiena.description
 msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
 msgstr "Uno squalo spazzino che ride. Arpionalo mentre gira, poi tieni lontani dalla lenza gli avanzi che insegue."
@@ -6680,6 +6695,15 @@ msgstr "Gel Nari a prezzo pieno, o fatti per meno se porti l'ingrediente. Vanno 
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr "Gel Nari, fatti qui. Porta l'ingrediente e il negozio te lo fa per meno."
 
+msgid "Nature there: High danger."
+msgstr ""
+
+msgid "Nature there: Low danger."
+msgstr ""
+
+msgid "Nature there: Watch out."
+msgstr ""
+
 #, c-format
 msgid "Need %s"
 msgstr "Serve %s"
@@ -6755,6 +6779,10 @@ msgstr "Nuovo record! Il %s più grande finora."
 
 msgid "New version ready: tap to update"
 msgstr "Nuova versione pronta: tocca per aggiornare"
+
+#. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
+msgid "Newland"
+msgstr ""
 
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
@@ -10021,6 +10049,10 @@ msgstr "Bambola di pezza di Sundeath"
 msgid "Sunk it!"
 msgstr "Piantato!"
 
+#. data/routes.json: edge_lands.sunland.name (a land in the World Lore: write it as the glossary does)
+msgid "Sunland"
+msgstr ""
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "Sunnahigh"
@@ -12119,6 +12151,10 @@ msgstr "I White Roundie parlano con le pinne. Guarda i gesti del Roundie, poi ri
 msgid "White, for paint."
 msgstr "Bianche, per la vernice."
 
+#. data/routes.json: edge_lands.whiteland.name (a land in the World Lore: write it as the glossary does)
+msgid "Whiteland"
+msgstr ""
+
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
@@ -12279,6 +12315,10 @@ msgstr "Guidare i Wood People"
 #, c-format
 msgid "Wood People left: %d"
 msgstr "Wood People rimasti: %d"
+
+#. data/routes.json: edge_lands.woodland.name (a land in the World Lore: write it as the glossary does)
+msgid "Woodland"
+msgstr ""
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."

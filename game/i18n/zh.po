@@ -414,6 +414,21 @@ msgstr "A Husband Out of This World"
 msgid "A Lakata mushroom cap gone strange by Hifuna's water. Only scientists buy it, as a curio."
 msgstr "一顶在希富纳的水边变得古怪的拉卡塔蘑菇盖。只有科学家会买，当作稀奇玩意儿。"
 
+msgid "A land past the map's edge, to the east."
+msgstr ""
+
+msgid "A land past the map's edge, to the north-west."
+msgstr ""
+
+msgid "A land past the map's edge, to the south-west."
+msgstr ""
+
+msgid "A land past the map's edge, to the south."
+msgstr ""
+
+msgid "A land past the map's edge."
+msgstr ""
+
 #. data/fish.json: samiena.description
 msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
 msgstr "会笑的食腐鲨。它绕圈时用叉刺它，再挡开它追来的残渣，别让它们碰到鱼线。"
@@ -6632,6 +6647,15 @@ msgstr "纳里凝胶按原价出售，带来原料就能便宜做。它会放进
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr "纳里凝胶，现场制作。带来原料，店里就便宜给你做。"
 
+msgid "Nature there: High danger."
+msgstr ""
+
+msgid "Nature there: Low danger."
+msgstr ""
+
+msgid "Nature there: Watch out."
+msgstr ""
+
 #, c-format
 msgid "Need %s"
 msgstr "需要 %s"
@@ -6707,6 +6731,10 @@ msgstr "新纪录！迄今最大的%s。"
 
 msgid "New version ready: tap to update"
 msgstr "新版本已就绪：点击更新"
+
+#. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
+msgid "Newland"
+msgstr ""
 
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
@@ -9960,6 +9988,10 @@ msgstr "桑德斯布娃娃"
 msgid "Sunk it!"
 msgstr "钉进去了！"
 
+#. data/routes.json: edge_lands.sunland.name (a land in the World Lore: write it as the glossary does)
+msgid "Sunland"
+msgstr ""
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "苏纳海"
@@ -12055,6 +12087,10 @@ msgstr "怀特朗迪用鳍说话。看朗迪挥动的方向，然后按同样的
 msgid "White, for paint."
 msgstr "白色，用来做颜料。"
 
+#. data/routes.json: edge_lands.whiteland.name (a land in the World Lore: write it as the glossary does)
+msgid "Whiteland"
+msgstr ""
+
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
@@ -12214,6 +12250,10 @@ msgstr "驱赶伍德皮普尔"
 #, c-format
 msgid "Wood People left: %d"
 msgstr "剩下的伍德皮普尔：%d"
+
+#. data/routes.json: edge_lands.woodland.name (a land in the World Lore: write it as the glossary does)
+msgid "Woodland"
+msgstr ""
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)
 msgid "Wooly cheese left in Sweetlake's black honey vaults for about three months."

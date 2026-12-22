@@ -46,6 +46,7 @@ The Vraki campaign's [route table](https://github.com/Deovandski/Vraki-West-Marc
 - **Price: 5 pearls a circle**, flat (`places.json` › `travel`). 5 pearls is the Vraki campaign's price of passage on a merchant boat *(inferred as a fair starting point; tune with the economy)*.
 - Examples: Sanbi to Forway 6 circles (30 pearls); Sanbi to Endlessfog 13 (65); Forway to Cruro 16 (80), through Sanbi.
 - The lanes off the map (toward Newland and the far south and west) aren't travelled yet.
+- **The lands past the map's edge** ([#1002](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1002); Deovandski, 2026-12-22: "You know what, we can still port it over, and let the user pick it, but show the "Too dangerous for Sinoi" warning."): Newland (east), Whiteland (south), Woodland (south-west) and Sunland (north-west) sit at the map's edge where the lore map puts them (HusbandOutWorld `content/world-map.json`, places with `off_map`, through `tools/world_map.py` into `routes.json` › `edge_lands`), as an arrow the way each lies with its name inside the map. A tap, the d-pad or a click picks one like a place; its pop-up shows him scared, "Too dangerous for Sinoi. He'll never go there.", which way it lies and its nature level when the lore gives one. Nothing travels there (`Travel.off_limits`). Code: `Travel.edge_lands()`, `MapView._edge_land()`; test: `tests/test_world_map.gd` › `_test_edge_lands()`.
 
 ## On the road (road events)
 
