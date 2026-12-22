@@ -286,7 +286,7 @@ godot --headless --path game -s res://tests/test_treasure_shelf.gd          # tr
 godot --headless --path game -s res://tests/test_first_catch.gd             # first catch guidance: the Go fishing button flashes in Sanbi until the first trip, three suggestions after the first fish, once (issue #724)
 godot --headless --path game -s res://tests/test_dev_mode.gd               # Dev Mode's lock: unlocked for one game, no achievements earned (scratch counts for the quests), a new game locks it, ready-made saves in Dev Mode (issue #731)
 godot --headless --path game -s res://tests/test_carry_over.gd             # a new game keeps the Journal (with first days), his XP and level, and the merchants' hearts; the rest starts over (issue #726)
-godot --headless --path game -s res://tests/test_levels.gd                  # Waterfall's two halves: arriving by side, each half's fishing, the elevator (fare and fish as goods) and the Cliff Walk (issue #848)
+godot --headless --path game -s res://tests/test_levels.gd                  # Waterfall's two halves: arriving by side, each half's fishing, the elevator (fare and fish as goods), the Cliff Walk (issue #848) and both on trips through Waterfall (lore Q12)
 godot --headless --path game -s res://tests/test_winga.gd                   # Winga mail takes real time (2 circles a day), and loan sharks taking over debts until they organize (issue #680)
 godot --headless --path game -s res://tests/test_time_keeper.gd             # the Time Keeper: the lore's half timehunks, the game's clock, energy, sunset and sunrise (issue #467)
 godot --headless --path game -s res://tests/test_bank.gd                    # storing balls with Forway: 0.5% a day, out in two days, and the stranger's blood contract (issue #270)

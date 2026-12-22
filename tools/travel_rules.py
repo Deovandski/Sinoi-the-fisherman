@@ -25,7 +25,7 @@ and --check fails where one differs from the lore's, naming the file and the
 key: change the game's number (or, if the game is right, the lore first).
 
 What the lore has and the game doesn't play (food, going off the roads, the
-Deltacross ferry, Waterfall's elevators) is listed, not failed. What the game has and the lore
+Deltacross ferry) is listed, not failed. What the game has and the lore
 doesn't (energy, encounter odds, the Merchant's Wagon, closed roads, Fork
 Point left out) is the game's own: World Lore Q&A › Travel › G1.
 """
@@ -135,6 +135,19 @@ def differences(rules):
     for t in rules["nights"]["tiers"]:
         same("inns.json", "tiers.%s.price" % t["id"], tiers.get(t["id"], {}).get("price"), t["price"])
     same("inns.json", "road.markup", inns.get("road", {}).get("markup"), rules["nights"]["road_markup"])
+
+    # Waterfall's elevator and Cliff Walk (lore T9, Q12): the game's levels play the lore's numbers.
+    by_id = {key(p.get("id", "")): p for p in places.get("places", [])}
+    for c in rules.get("crossings", []):
+        if c.get("kind") != "elevator":
+            continue
+        lv = by_id.get(key(c["place"]), {}).get("levels", {})
+        name = by_id.get(key(c["place"]), {}).get("id", c["place"])
+        same("places.json", "%s.levels.elevator.pearls" % name, lv.get("elevator", {}).get("pearls"), c.get("person"))
+        mins = c.get("walk_minutes_to") or []
+        if len(mins) == 2:   # to the upper side (up), to the lower side (down)
+            same("places.json", "%s.levels.walk.up.minutes" % name, lv.get("walk", {}).get("up", {}).get("minutes"), mins[0])
+            same("places.json", "%s.levels.walk.down.minutes" % name, lv.get("walk", {}).get("down", {}).get("minutes"), mins[1])
     return out
 
 
@@ -146,7 +159,8 @@ def not_played(rules):
     if rules.get("off_road"):
         rows.append("going off the roads: %s Km a day" % rules["off_road"]["km_per_day"])
     for f in rules.get("crossings", rules.get("ferries", [])):
-        rows.append("the %s: %s pearls a person" % (f["name"], f["person"]))
+        if f.get("kind") != "elevator":   # the elevator is played (Waterfall's levels, #848)
+            rows.append("the %s: %s pearls a person" % (f["name"], f["person"]))
     return rows
 
 
