@@ -1234,6 +1234,9 @@ msgstr "سمكة ليل بعيني بومة. حرّكها لأعلى عبر ال
 msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
 msgstr "أسطورة متداولة داخل صفوف فورواي. كل ما يمكن فعله هو التزام الأدب تحت أنظارهم."
 
+msgid "Animals"
+msgstr ""
+
 msgid "Any lake"
 msgstr "أي بحيرة"
 
@@ -1255,6 +1258,9 @@ msgstr "أي شاطئ"
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
 msgstr "في أي طقس"
+
+msgid "Approved"
+msgstr ""
 
 msgid "Aquamarine"
 msgstr "أكوامارين"
@@ -1528,6 +1534,13 @@ msgstr "كرات خارجة: %s"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "الكُرات’بتِرِن’"
+
+msgid "Bandits"
+msgstr ""
+
+#, c-format
+msgid "Bandits %d, nature %d, Hash band %d"
+msgstr ""
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
@@ -2335,6 +2348,10 @@ msgstr "خطّ الطُّعم"
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "الدائرة %d من %d · %s"
+
+#, c-format
+msgid "Circle %d of %d, %s to %s"
+msgstr ""
 
 msgid "Clash!"
 msgstr "تصادم!"
@@ -5109,6 +5126,9 @@ msgstr "هاش بوزومولا"
 msgid "Hash Cocona"
 msgstr "كوكونا هاش"
 
+msgid "Hash creatures"
+msgstr ""
+
 #. data/fish.json: hash_dugoshi.name
 msgid "Hash Dugoshi"
 msgstr "هاش دوغوشي"
@@ -5734,6 +5754,10 @@ msgstr "استيراد الحفظ"
 #, c-format
 msgid "In %s."
 msgstr "في %s."
+
+#, c-format
+msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
+msgstr ""
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "في القتال، يحرّك {btn:stick1} الإصبع 1 ويحرّك {btn:stick2} الإصبع 2. خارج القتال، يحرّك {btn:stick2} مؤشرًا. اضغط زرًا بالأسفل، ثم الزر الجديد."
@@ -6472,6 +6496,10 @@ msgstr "نوبة حارس المنارة"
 msgid "Likelier in: %s"
 msgstr "أرجح في: %s"
 
+#, c-format
+msgid "Likeliest: %s"
+msgstr ""
+
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
 msgstr "فندق الأبيض الجيري"
@@ -7201,6 +7229,9 @@ msgstr "هلام الرؤية الليلية"
 msgid "Night-sight gel under his eyes."
 msgstr "هلام الرؤية الليلية تحت عينيه."
 
+msgid "Nights"
+msgstr ""
+
 msgid "Nighttime"
 msgstr "الليل"
 
@@ -7280,6 +7311,9 @@ msgstr "لا مهام بعد. تضيف اللعبة بعضها مع ما يحد�
 
 msgid "No ribbon this time."
 msgstr "لا شريط هذه المرة."
+
+msgid "No road event can happen here."
+msgstr ""
 
 msgid "No road or sea lane leads there."
 msgstr "لا طريق ولا ممر بحري يؤدي إلى هناك."
@@ -7545,6 +7579,24 @@ msgstr "محيط"
 #, c-format
 msgid "Ocean off %s"
 msgstr "المحيط قبالة %s"
+
+msgid "Odds: a roadside find"
+msgstr ""
+
+msgid "Odds: a sign"
+msgstr ""
+
+msgid "Odds: an encounter"
+msgstr ""
+
+msgid "Odds: anything happens"
+msgstr ""
+
+msgid "Odds: off"
+msgstr ""
+
+msgid "Odds: word of a legend"
+msgstr ""
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -8106,6 +8158,9 @@ msgstr "بكرة بيرل"
 msgid "Pearl Ring"
 msgstr "خاتم لؤلؤ"
 
+msgid "People"
+msgstr ""
+
 msgid "Perfect"
 msgstr "ممتاز"
 
@@ -8223,6 +8278,9 @@ msgstr "ألواحٌ من الشاطئ، بمساميرها."
 #. data/styles.json: wood_frame.about (a look sold at a style shop)
 msgid "Planks round the fight box, nails and all."
 msgstr "ألواح حول صندوق المعركة، بمساميرها."
+
+msgid "Plants"
+msgstr ""
 
 msgid "Play"
 msgstr "العب"
@@ -8653,6 +8711,10 @@ msgid "Results copied"
 msgstr "تم نسخ النتائج"
 
 #, c-format
+msgid "Review: %s"
+msgstr ""
+
+#, c-format
 msgid "Reward: %s"
 msgstr "المكافأة: %s"
 
@@ -9072,6 +9134,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s مقارنة بسعر هذا السوق المعتاد اليوم."
 
 #, c-format
+msgid "%s: %s%%"
+msgstr ""
+
+#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s، %d %s"
 
@@ -9399,6 +9465,10 @@ msgstr "سُدّ!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "غلاف من جلد الفقمة"
+
+#, c-format
+msgid "Season: %s"
+msgstr ""
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -10764,6 +10834,9 @@ msgstr ""
 msgid "Tap"
 msgstr "انقر"
 
+msgid "Tap a circle for its odds."
+msgstr ""
+
 msgid "Tap a place to see the way there."
 msgstr "المس مكانًا لترى الطريق إليه."
 
@@ -11797,6 +11870,9 @@ msgstr "العنوان"
 msgid "To Bed Inn"
 msgstr "نُزل إلى الفراش"
 
+msgid "To review"
+msgstr ""
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "للمشاركة، اصطد هناك في ذلك اليوم. بلا تسجيل ولا رسوم."
 
@@ -12513,6 +12589,9 @@ msgstr "شو’هاد’؟"
 
 msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
 msgstr "«تحدّثنا، كلنا. صار دينًا واحدًا الآن، وكل واحد منا يجمعه. لا مزيد من الصفقات، ولا مزيد من القروض.»"
+
+msgid "Weather"
+msgstr ""
 
 #, c-format
 msgid "Weather: %d day ahead."

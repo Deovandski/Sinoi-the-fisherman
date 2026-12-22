@@ -110,6 +110,46 @@ static func is_good(e: Dictionary) -> bool:
 	return bool(e.get("good", false))
 
 
+## The kinds of road event, the order Dev Mode groups them in (Debug › Road
+## events and the debug world map's odds): every event has one kind, and the
+## seasons go by it.
+const KINDS := ["people", "bandits", "fauna", "hash", "flora", "weather"]
+
+
+## A kind's name for Dev Mode.
+static func kind_name(kind: String) -> String:
+	match kind:
+		"people":
+			return TranslationServer.translate("People")
+		"bandits":
+			return TranslationServer.translate("Bandits")
+		"fauna":
+			return TranslationServer.translate("Animals")
+		"hash":
+			return TranslationServer.translate("Hash creatures")
+		"flora":
+			return TranslationServer.translate("Plants")
+		"weather":
+			return TranslationServer.translate("Weather")
+	return kind
+
+
+## The events grouped by kind, in KINDS' order (a kind not in KINDS after
+## them): [{"kind", "name", "events": [event]}], each group's events in
+## road_events.json's order. A kind with no events is left out.
+static func groups() -> Array:
+	var kinds: Array = KINDS.duplicate()
+	for e in config().get("events", []):
+		if not kinds.has(str(e.get("kind", ""))):
+			kinds.append(str(e.get("kind", "")))
+	var out := []
+	for kind in kinds:
+		var list := (config().get("events", []) as Array).filter(func(e): return str(e.get("kind", "")) == kind)
+		if not list.is_empty():
+			out.append({"kind": kind, "name": kind_name(kind), "events": list})
+	return out
+
+
 static func event(id: String) -> Dictionary:
 	for e in config().get("events", []):
 		if str(e.id) == id:
@@ -448,12 +488,10 @@ static func roadside(region: String, rng: RandomNumberGenerator, spot: Dictionar
 	var pool := []
 	var weights := []
 	var total := 0.0
-	for f in config().get("forage", []):
-		var w := lore_match(f, spot) if grounded(f) else (1.0 if (f.get("regions", []) as Array).has(region) else 0.0)
-		if w > 0.0:
-			pool.append(f)
-			weights.append(w)
-			total += w
+	for found in forage_pool(region, spot):
+		pool.append(found[0])
+		weights.append(found[1])
+		total += float(found[1])
 	if pool.is_empty():
 		return {}
 	var pick := rng.randf() * total
@@ -465,6 +503,17 @@ static func roadside(region: String, rng: RandomNumberGenerator, spot: Dictionar
 			break
 	var c: Array = f.get("count", [1, 1])
 	return {"kind": "forage", "item": str(f.item), "count": rng.randi_range(int(c[0]), int(c[1]))}
+
+
+## What can be picked by the roadside in `region` on circle `spot`, in
+## road_events.json's order: [[find, weight]] (roadside(); Dev Mode's odds).
+static func forage_pool(region: String, spot: Dictionary = {}) -> Array:
+	var out := []
+	for f in config().get("forage", []):
+		var w := lore_match(f, spot) if grounded(f) else (1.0 if (f.get("regions", []) as Array).has(region) else 0.0)
+		if w > 0.0:
+			out.append([f, w])
+	return out
 
 
 ## Puts `count` of `item` (a junk.json item) in the backpack, or his hands when
@@ -574,6 +623,63 @@ static func plan(start_day: int, trip: Dictionary, cut := 0.0, lamp := false) ->
 			r["i"] = i
 			out.append(r)
 	return out
+
+
+## The odds at circle `i` of `trip` in `season` (Dev Mode's world map;
+## Deovandski, 2026-12-22: "have the circles show the odds of a given event
+## happening"): what roll() brings there, each as a share of 1, worked out
+## from the very chances, pools and weights roll() uses, in its order, so
+## they're what the road brings over many days of that season:
+## {"any", "encounter", "omen", "legend", "forage", "events": {id: share}}
+## ("omen" is all the signs together; each one is an equal share of it). A
+## lit Fost Lamp isn't counted.
+static func odds(season: String, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
+	var out := {"any": 0.0, "encounter": 0.0, "omen": 0.0, "legend": 0.0, "forage": 0.0, "events": {}}
+	var leg := leg_at(trip, i)
+	if leg.is_empty():
+		return out
+	var here := spot_at(trip, i)
+	var chances: Dictionary = config().get("chances", {})
+	var chance := maxf(encounter_chance(season) * danger_factor(here) - cut, 0.0)
+	var omen := float(chances.get("omen", 0.07))
+	var legend := float(chances.get("legend", 0.0))
+	var forage := float(chances.get("forage", 0.0))
+	var pool := events_in(str(leg.region), here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)), here)
+	# roll() takes one number and walks its bands in turn: the encounter's
+	# [0, chance), then each band up to its end that the ones before left.
+	var taken := 0.0
+	if not pool.is_empty():
+		taken = minf(chance, 1.0)
+		out.encounter = taken
+		var total := 0.0
+		for e in pool:
+			total += weight(e, season, here)
+		for e in pool:
+			out.events[str(e.id)] = taken * weight(e, season, here) / total if total > 0.0 else 0.0
+	if not (config().get("omens", []) as Array).is_empty():
+		var end := minf(chance + omen, 1.0)
+		out.omen = maxf(end - taken, 0.0)
+		taken = maxf(taken, end)
+	var legend_end := minf(chance + omen + legend, 1.0)
+	out.legend = maxf(legend_end - taken, 0.0) * legend_share(trip, leg)
+	if not forage_pool(str(leg.region), here).is_empty():
+		out.forage = maxf(minf(legend_end + forage, 1.0) - legend_end, 0.0)
+	out.any = float(out.encounter) + float(out.omen) + float(out.legend) + float(out.forage)
+	return out
+
+
+## How much of the time word of a legend finds a fish (legend_word()): the
+## share of the fishing places near the road that have a fish that can bite
+## as a legend.
+static func legend_share(trip: Dictionary, leg: Dictionary) -> float:
+	var near: Array = []
+	for p in [str(leg.get("to", "")), str(leg.get("from", "")), str(trip.get("to", ""))]:
+		if p != "" and not near.has(p) and not Travel.fishing(p).is_empty():
+			near.append(p)
+	if near.is_empty():
+		return 0.0
+	var some := near.filter(func(p): return not FishCatalog.at_place(p).filter(func(f): return FishCatalog.can_be_legend(f)).is_empty())
+	return float(some.size()) / near.size()
 
 
 ## The encounters only.

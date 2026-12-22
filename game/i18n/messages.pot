@@ -1351,6 +1351,10 @@ msgstr ""
 msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
 msgstr ""
 
+#: scripts/map/road_events.gd
+msgid "Animals"
+msgstr ""
+
 #: scripts/ui/water_chips.gd
 msgid "Any lake"
 msgstr ""
@@ -1377,6 +1381,10 @@ msgstr ""
 
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
+msgstr ""
+
+#: scripts/map/road_event_status.gd
+msgid "Approved"
 msgstr ""
 
 #: scripts/ui/money.gd
@@ -1720,6 +1728,15 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
+msgstr ""
+
+#: scripts/map/road_events.gd
+msgid "Bandits"
+msgstr ""
+
+#: scripts/world_map.gd
+#, c-format
+msgid "Bandits %d, nature %d, Hash band %d"
 msgstr ""
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
@@ -2626,6 +2643,11 @@ msgstr ""
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Circle %d of %d · %s"
+msgstr ""
+
+#: scripts/world_map.gd
+#, c-format
+msgid "Circle %d of %d, %s to %s"
 msgstr ""
 
 #: scripts/fight/modes/spinning_snag.gd
@@ -5668,6 +5690,10 @@ msgstr ""
 msgid "Hash Cocona"
 msgstr ""
 
+#: scripts/map/road_events.gd
+msgid "Hash creatures"
+msgstr ""
+
 #. data/fish.json: hash_dugoshi.name
 msgid "Hash Dugoshi"
 msgstr ""
@@ -6366,6 +6392,11 @@ msgstr ""
 #: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "In %s."
+msgstr ""
+
+#: scripts/world_map.gd
+#, c-format
+msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr ""
 
 #: scripts/ui/controls_panel.gd
@@ -7251,6 +7282,11 @@ msgstr ""
 msgid "Likelier in: %s"
 msgstr ""
 
+#: scripts/world_map.gd
+#, c-format
+msgid "Likeliest: %s"
+msgstr ""
+
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
 msgstr ""
@@ -8118,6 +8154,10 @@ msgstr ""
 msgid "Night-sight gel under his eyes."
 msgstr ""
 
+#: scripts/road_test.gd
+msgid "Nights"
+msgstr ""
+
 #: scripts/play_map.gd
 #: scripts/scenery_test.gd
 #: scripts/trip_screen.gd
@@ -8220,6 +8260,10 @@ msgstr ""
 
 #: scripts/ui/competition_panel.gd
 msgid "No ribbon this time."
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "No road event can happen here."
 msgstr ""
 
 #: scripts/world_map.gd
@@ -8545,6 +8589,30 @@ msgstr ""
 #: scripts/boat_chart.gd
 #, c-format
 msgid "Ocean off %s"
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "Odds: a roadside find"
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "Odds: a sign"
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "Odds: an encounter"
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "Odds: anything happens"
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "Odds: off"
+msgstr ""
+
+#: scripts/world_map.gd
+msgid "Odds: word of a legend"
 msgstr ""
 
 #. data/fish.json: kasabodi.lore
@@ -9186,6 +9254,10 @@ msgstr ""
 msgid "Pearl Ring"
 msgstr ""
 
+#: scripts/map/road_events.gd
+msgid "People"
+msgstr ""
+
 #: scripts/fight/fight_stage.gd
 #: scripts/fight/modes/beat_notes.gd
 #: scripts/fight/modes/tap_tempo.gd
@@ -9317,6 +9389,10 @@ msgstr ""
 
 #. data/styles.json: wood_frame.about (a look sold at a style shop)
 msgid "Planks round the fight box, nails and all."
+msgstr ""
+
+#: scripts/map/road_events.gd
+msgid "Plants"
 msgstr ""
 
 #: scripts/land_test.gd
@@ -9827,6 +9903,11 @@ msgstr ""
 msgid "Results copied"
 msgstr ""
 
+#: scripts/road_test.gd
+#, c-format
+msgid "Review: %s"
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Reward: %s"
@@ -10329,6 +10410,11 @@ msgstr ""
 msgid "%s: %s against this market's usual price today."
 msgstr ""
 
+#: scripts/world_map.gd
+#, c-format
+msgid "%s: %s%%"
+msgstr ""
+
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%s: %s, %d %s"
@@ -10689,6 +10775,11 @@ msgstr ""
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
+msgstr ""
+
+#: scripts/world_map.gd
+#, c-format
+msgid "Season: %s"
 msgstr ""
 
 #. data/achievements.json: seasoned.name
@@ -12276,6 +12367,10 @@ msgid "Tap"
 msgstr ""
 
 #: scripts/world_map.gd
+msgid "Tap a circle for its odds."
+msgstr ""
+
+#: scripts/world_map.gd
 msgid "Tap a place to see the way there."
 msgstr ""
 
@@ -13463,6 +13558,10 @@ msgstr ""
 msgid "To Bed Inn"
 msgstr ""
 
+#: scripts/map/road_event_status.gd
+msgid "To review"
+msgstr ""
+
 #: scripts/ui/competition_panel.gd
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr ""
@@ -14298,6 +14397,10 @@ msgstr ""
 
 #: scripts/shark_screen.gd
 msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
+msgstr ""
+
+#: scripts/map/road_events.gd
+msgid "Weather"
 msgstr ""
 
 #: scripts/sinoi_screen.gd

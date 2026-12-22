@@ -1219,6 +1219,9 @@ msgstr "フクロウの目の夜の魚。氷の下からしゃくり上げ、滑
 msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
 msgstr "フォーウェイの内部に潜む都市伝説。その視線の下で礼儀正しくしているほかない。"
 
+msgid "Animals"
+msgstr ""
+
 msgid "Any lake"
 msgstr "どの湖でも"
 
@@ -1240,6 +1243,9 @@ msgstr "どの岸でも"
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
 msgstr "どんな天気でも"
+
+msgid "Approved"
+msgstr ""
 
 msgid "Aquamarine"
 msgstr "アクアマリン"
@@ -1503,6 +1509,13 @@ msgstr "出たボール：%s"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "ボ’ー’ル’が’じゃ’ら’じゃ’ら’"
+
+msgid "Bandits"
+msgstr ""
+
+#, c-format
+msgid "Bandits %d, nature %d, Hash band %d"
+msgstr ""
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
@@ -2310,6 +2323,10 @@ msgstr "撒き餌"
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "丸 %d / %d · %s"
+
+#, c-format
+msgid "Circle %d of %d, %s to %s"
+msgstr ""
 
 msgid "Clash!"
 msgstr "ぶつかった！"
@@ -4894,6 +4911,9 @@ msgstr "ハッシュ・ボズモラ"
 msgid "Hash Cocona"
 msgstr "ハッシュ・ココナ"
 
+msgid "Hash creatures"
+msgstr ""
+
 #. data/fish.json: hash_dugoshi.name
 msgid "Hash Dugoshi"
 msgstr "ハッシュ・ドゥゴシ"
@@ -5504,6 +5524,10 @@ msgstr "セーブを読み込む"
 #, c-format
 msgid "In %s."
 msgstr "%sで。"
+
+#, c-format
+msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
+msgstr ""
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "ファイト中は {btn:stick1} で指 1、{btn:stick2} で指 2 を動かします。それ以外では {btn:stick2} でポインターを動かします。下のボタンを押してから、新しいボタンを押してください。"
@@ -6237,6 +6261,10 @@ msgstr "灯台守の勤務"
 msgid "Likelier in: %s"
 msgstr "起こりやすい季節：%s"
 
+#, c-format
+msgid "Likeliest: %s"
+msgstr ""
+
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
 msgstr "石灰白ホテル"
@@ -6961,6 +6989,9 @@ msgstr "夜目のジェル"
 msgid "Night-sight gel under his eyes."
 msgstr "目の下に夜目のジェル。"
 
+msgid "Nights"
+msgstr ""
+
 msgid "Nighttime"
 msgstr "夜"
 
@@ -7040,6 +7071,9 @@ msgstr "まだクエストはない。出来事に応じてゲームが追加す
 
 msgid "No ribbon this time."
 msgstr "今回はリボンなし。"
+
+msgid "No road event can happen here."
+msgstr ""
 
 msgid "No road or sea lane leads there."
 msgstr "道も航路もない。"
@@ -7300,6 +7334,24 @@ msgstr "海"
 #, c-format
 msgid "Ocean off %s"
 msgstr "%s沖の海"
+
+msgid "Odds: a roadside find"
+msgstr ""
+
+msgid "Odds: a sign"
+msgstr ""
+
+msgid "Odds: an encounter"
+msgstr ""
+
+msgid "Odds: anything happens"
+msgstr ""
+
+msgid "Odds: off"
+msgstr ""
+
+msgid "Odds: word of a legend"
+msgstr ""
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -7846,6 +7898,9 @@ msgstr "パールのリール"
 msgid "Pearl Ring"
 msgstr "真珠の指輪"
 
+msgid "People"
+msgstr ""
+
 msgid "Perfect"
 msgstr "パーフェクト"
 
@@ -7958,6 +8013,9 @@ msgstr "浜辺の板、釘もそのまま。"
 #. data/styles.json: wood_frame.about (a look sold at a style shop)
 msgid "Planks round the fight box, nails and all."
 msgstr "ミニゲームの箱を囲む板。釘もそのまま。"
+
+msgid "Plants"
+msgstr ""
 
 msgid "Play"
 msgstr "プレイ"
@@ -8388,6 +8446,10 @@ msgid "Results copied"
 msgstr "結果をコピーしました"
 
 #, c-format
+msgid "Review: %s"
+msgstr ""
+
+#, c-format
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
@@ -8807,6 +8869,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s：今日はこの市場のいつもの値段から%s。"
 
 #, c-format
+msgid "%s: %s%%"
+msgstr ""
+
+#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s：%s、%d %s"
 
@@ -9134,6 +9200,10 @@ msgstr "ふさいだ！"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "アザラシ革の表紙"
+
+#, c-format
+msgid "Season: %s"
+msgstr ""
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -10459,6 +10529,9 @@ msgstr ""
 msgid "Tap"
 msgstr "タップ"
 
+msgid "Tap a circle for its odds."
+msgstr ""
+
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
 
@@ -11487,6 +11560,9 @@ msgstr "タイトル"
 msgid "To Bed Inn"
 msgstr "寝床への宿"
 
+msgid "To review"
+msgstr ""
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "参加するには、当日そこで釣るだけ。登録も参加費もなし。"
 
@@ -12203,6 +12279,9 @@ msgstr "な’ん’だ’そ’りゃ’"
 
 msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
 msgstr "「俺たちは話し合った、全員でな。借金はもうひとつだけ、俺たちの誰もが取り立てる。取引も貸し付けももう無しだ。」"
+
+msgid "Weather"
+msgstr ""
 
 #, c-format
 msgid "Weather: %d day ahead."

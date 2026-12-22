@@ -1219,6 +1219,9 @@ msgstr "ปลากลางคืนตานกฮูก กระตุก�
 msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
 msgstr "ตำนานเมืองในหมู่คนของฟอร์เวย์ สิ่งเดียวที่ทำได้คือสุภาพไว้เมื่ออยู่ใต้สายตาของพวกเขา"
 
+msgid "Animals"
+msgstr ""
+
 msgid "Any lake"
 msgstr "ทะเลสาบไหนก็ได้"
 
@@ -1240,6 +1243,9 @@ msgstr "ชายฝั่งไหนก็ได้"
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
 msgstr "ทุกสภาพอากาศ"
+
+msgid "Approved"
+msgstr ""
 
 msgid "Aquamarine"
 msgstr "อความารีน"
@@ -1503,6 +1509,13 @@ msgstr "ลูกบอลออก: %s"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "ลูก’บอล’กรุ๊ง’กริ๊ง’"
+
+msgid "Bandits"
+msgstr ""
+
+#, c-format
+msgid "Bandits %d, nature %d, Hash band %d"
+msgstr ""
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
@@ -2310,6 +2323,10 @@ msgstr "โปรยเหยื่อ"
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "วงที่ %d จาก %d · %s"
+
+#, c-format
+msgid "Circle %d of %d, %s to %s"
+msgstr ""
 
 msgid "Clash!"
 msgstr "ชนกัน!"
@@ -4894,6 +4911,9 @@ msgstr "แฮชโบซูโมลา"
 msgid "Hash Cocona"
 msgstr "โคโคนาแฮช"
 
+msgid "Hash creatures"
+msgstr ""
+
 #. data/fish.json: hash_dugoshi.name
 msgid "Hash Dugoshi"
 msgstr "แฮชดูโกชิ"
@@ -5504,6 +5524,10 @@ msgstr "นำเข้าเซฟ"
 #, c-format
 msgid "In %s."
 msgstr "ใน %s"
+
+#, c-format
+msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
+msgstr ""
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "ระหว่างสู้ {btn:stick1} ขยับนิ้ว 1 และ {btn:stick2} ขยับนิ้ว 2 นอกการต่อสู้ {btn:stick2} ขยับตัวชี้ กดปุ่มด้านล่าง แล้วกดปุ่มใหม่"
@@ -6237,6 +6261,10 @@ msgstr "กะผู้ดูแลประภาคาร"
 msgid "Likelier in: %s"
 msgstr "เกิดบ่อยใน: %s"
 
+#, c-format
+msgid "Likeliest: %s"
+msgstr ""
+
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
 msgstr "โรงแรมขาวปูน"
@@ -6961,6 +6989,9 @@ msgstr "เจลมองกลางคืน"
 msgid "Night-sight gel under his eyes."
 msgstr "เจลมองกลางคืนใต้ตาเขา"
 
+msgid "Nights"
+msgstr ""
+
 msgid "Nighttime"
 msgstr "กลางคืน"
 
@@ -7040,6 +7071,9 @@ msgstr "ยังไม่มีภารกิจ เกมจะเพิ่�
 
 msgid "No ribbon this time."
 msgstr "รอบนี้ไม่ได้ริบบิ้น"
+
+msgid "No road event can happen here."
+msgstr ""
 
 msgid "No road or sea lane leads there."
 msgstr "ไม่มีถนนหรือเส้นทางเรือไปที่นั่น"
@@ -7300,6 +7334,24 @@ msgstr "มหาสมุทร"
 #, c-format
 msgid "Ocean off %s"
 msgstr "ทะเลนอกชายฝั่ง%s"
+
+msgid "Odds: a roadside find"
+msgstr ""
+
+msgid "Odds: a sign"
+msgstr ""
+
+msgid "Odds: an encounter"
+msgstr ""
+
+msgid "Odds: anything happens"
+msgstr ""
+
+msgid "Odds: off"
+msgstr ""
+
+msgid "Odds: word of a legend"
+msgstr ""
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -7846,6 +7898,9 @@ msgstr "รอกเพิร์ล"
 msgid "Pearl Ring"
 msgstr "แหวนไข่มุก"
 
+msgid "People"
+msgstr ""
+
 msgid "Perfect"
 msgstr "เพอร์เฟกต์"
 
@@ -7958,6 +8013,9 @@ msgstr "แผ่นไม้จากชายหาด ตะปูยัง�
 #. data/styles.json: wood_frame.about (a look sold at a style shop)
 msgid "Planks round the fight box, nails and all."
 msgstr "แผ่นไม้รอบกล่องต่อสู้ ตะปูครบ"
+
+msgid "Plants"
+msgstr ""
 
 msgid "Play"
 msgstr "เล่น"
@@ -8388,6 +8446,10 @@ msgid "Results copied"
 msgstr "คัดลอกผลแล้ว"
 
 #, c-format
+msgid "Review: %s"
+msgstr ""
+
+#, c-format
 msgid "Reward: %s"
 msgstr "รางวัล: %s"
 
@@ -8807,6 +8869,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: วันนี้ %s เทียบกับราคาปกติของตลาดนี้"
 
 #, c-format
+msgid "%s: %s%%"
+msgstr ""
+
+#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9134,6 +9200,10 @@ msgstr "อุดแล้ว!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "ปกหนังแมวน้ำ"
+
+#, c-format
+msgid "Season: %s"
+msgstr ""
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -10459,6 +10529,9 @@ msgstr ""
 msgid "Tap"
 msgstr "แตะ"
 
+msgid "Tap a circle for its odds."
+msgstr ""
+
 msgid "Tap a place to see the way there."
 msgstr "แตะสถานที่เพื่อดูเส้นทางไปที่นั่น"
 
@@ -11487,6 +11560,9 @@ msgstr "หัวข้อ"
 msgid "To Bed Inn"
 msgstr "โรงเตี๊ยมไปนอน"
 
+msgid "To review"
+msgstr ""
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "จะร่วมแข่งก็แค่ตกปลาที่นั่นในวันนั้น ไม่ต้องสมัคร ไม่มีค่าธรรมเนียม"
 
@@ -12203,6 +12279,9 @@ msgstr "อะ’ไร’น่ะ’?"
 
 msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
 msgstr "\"พวกข้าคุยกันแล้ว ทุกคน ตอนนี้หนี้มีก้อนเดียว และพวกข้าทุกคนทวงได้ ไม่มีข้อตกลงอีก ไม่มีให้กู้อีก\""
+
+msgid "Weather"
+msgstr ""
 
 #, c-format
 msgid "Weather: %d day ahead."

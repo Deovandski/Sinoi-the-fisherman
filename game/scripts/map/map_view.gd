@@ -21,6 +21,8 @@ extends Control
 signal picked(id: String)
 ## A fish chip under a place's name was tapped (#785).
 signal fish_picked(place: String, fish: String)
+## A mark on a circle was tapped (Dev Mode's odds): its index in `marks`.
+signal mark_picked(i: int)
 
 const ART := "res://assets/placeholder/map/world_map.webp"
 ## The map's layout in game pixels at zoom 1: where places, roads and circles
@@ -118,6 +120,22 @@ var edge_lands := true:
 		edge_lands = value
 		queue_redraw()
 var _edge_hits: Array = []   # [{"rect", "id"}], each name's box from the last draw
+## Dev Mode's marks on the road's circles (the debug world map's odds;
+## Deovandski, 2026-12-22: "have the circles show the odds of a given event
+## happening"): [{"at": Vector2 (fractions of the map), "color": Color,
+## "text": String}], a dot on each circle with its text over it, once the
+## circles are far enough apart to read it (MARK_TEXT_GAP). Tapping one sends
+## mark_picked. Drawn over the roads and under the towns.
+var marks: Array = []:
+	set(value):
+		marks = value
+		queue_redraw()
+var mark_selected := -1:
+	set(value):
+		mark_selected = value
+		queue_redraw()
+const MARK_TEXT_GAP := 13.0   # screen pixels between circles needed to show their text
+const MARK_HIT := 7.0
 const EDGE := Color("e9b0a0")   # the edge lands' arrows and names: a warmer, warier white
 const ARROW := 4.0              # an arrow's length from its middle to its tip
 
@@ -255,6 +273,44 @@ func place_at(at: Vector2) -> String:
 	return best
 
 
+## The mark nearest `at` (in this control) within a finger's reach, or -1.
+func mark_at(at: Vector2) -> int:
+	var best := -1
+	var best_d := MARK_HIT
+	for k in marks.size():
+		var d := _mark_pos(k).distance_to(at)
+		if d <= best_d:
+			best = k
+			best_d = d
+	return best
+
+
+func _mark_pos(k: int) -> Vector2:
+	return offset + (marks[k].at as Vector2) * map_size() * zoom
+
+
+## The marks: a dot on each circle, its text over it when there's room.
+func _marks(font: Font) -> void:
+	var r := clampf(2.0 * zoom, 2.0, 4.0)
+	var room := CIRCLE_STEP * map_size().x * zoom >= MARK_TEXT_GAP
+	var view := Rect2(Vector2(-10, -10), size + Vector2(20, 20))
+	for k in marks.size():
+		var c := _mark_pos(k)
+		if not view.has_point(c):
+			continue
+		draw_circle(c, r + 1.0, INK)
+		draw_circle(c, r, marks[k].color)
+		if k == mark_selected:
+			draw_arc(c, r + 3.0, 0.0, TAU, 16, PICKED, 1.0)
+		var text := str(marks[k].get("text", ""))
+		if text == "" or not (room or k == mark_selected):
+			continue
+		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+		var pos := (c + Vector2(-w / 2.0, -r - 2.0)).round()
+		draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, INK)
+		draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, marks[k].color.lightened(0.35))
+
+
 ## True while the player is panning the map, or just was: a swipe in from the
 ## screen's edge then is the phone's back gesture caught mid-pan, not a back.
 func panning(within_ms := 900) -> bool:
@@ -346,7 +402,13 @@ func _gui_input(event: InputEvent) -> void:
 						fish_picked.emit(str(h.place), str(h.id))
 						accept_event()
 						return
-				selected = place_at(event.position)
+				var mark := mark_at(event.position)
+				var place := place_at(event.position)
+				if mark >= 0 and (place == "" or _mark_pos(mark).distance_to(event.position) < screen_pos(place).distance_to(event.position)):
+					mark_picked.emit(mark)
+					accept_event()
+					return
+				selected = place
 				picked.emit(selected)
 				queue_redraw()
 		accept_event()
@@ -533,6 +595,8 @@ func _draw() -> void:
 	_stone_icons()
 	_fish_hits.clear()
 	var font := ThemeDB.fallback_font
+	if not marks.is_empty():
+		_marks(font)
 	for p in Travel.places():
 		var id := str(p.id)
 		var at := screen_pos(id)

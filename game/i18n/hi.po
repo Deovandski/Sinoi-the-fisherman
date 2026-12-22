@@ -1222,6 +1222,9 @@ msgstr "उल्लू जैसी आँखों वाली रात क�
 msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
 msgstr "फ़ॉरवे की कतारों में एक शहरी किंवदंती। उनकी नज़र के नीचे शिष्ट बने रहना ही बस आपके हाथ में है।"
 
+msgid "Animals"
+msgstr ""
+
 msgid "Any lake"
 msgstr "कोई भी झील"
 
@@ -1243,6 +1246,9 @@ msgstr "कोई भी किनारा"
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
 msgstr "हर मौसम में"
+
+msgid "Approved"
+msgstr ""
 
 msgid "Aquamarine"
 msgstr "एक्वामरीन"
@@ -1508,6 +1514,13 @@ msgstr "गई गेंदें: %s"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "गेंदें’खन’खना’रहीं’"
+
+msgid "Bandits"
+msgstr ""
+
+#, c-format
+msgid "Bandits %d, nature %d, Hash band %d"
+msgstr ""
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
@@ -2315,6 +2328,10 @@ msgstr "चारे की लकीर"
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "घेरा %d / %d · %s"
+
+#, c-format
+msgid "Circle %d of %d, %s to %s"
+msgstr ""
 
 msgid "Clash!"
 msgstr "भिड़ंत!"
@@ -4937,6 +4954,9 @@ msgstr "हैश बोज़ुमोला"
 msgid "Hash Cocona"
 msgstr "हैश कोकोना"
 
+msgid "Hash creatures"
+msgstr ""
+
 #. data/fish.json: hash_dugoshi.name
 msgid "Hash Dugoshi"
 msgstr "हैश डुगोशी"
@@ -5550,6 +5570,10 @@ msgstr "सेव इंपोर्ट करें"
 #, c-format
 msgid "In %s."
 msgstr "%s में।"
+
+#, c-format
+msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
+msgstr ""
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "लड़ाई में {btn:stick1} उँगली 1 और {btn:stick2} उँगली 2 चलाता है। लड़ाई के बाहर {btn:stick2} पॉइंटर चलाता है। नीचे एक बटन दबाएँ, फिर नया बटन।"
@@ -6284,6 +6308,10 @@ msgstr "प्रकाशस्तंभ रखवाले की पारी
 msgid "Likelier in: %s"
 msgstr "ज़्यादा संभावना: %s"
 
+#, c-format
+msgid "Likeliest: %s"
+msgstr ""
+
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
 msgstr "चूना-सफ़ेद होटल"
@@ -7009,6 +7037,9 @@ msgstr "रात की नज़र वाली जेल"
 msgid "Night-sight gel under his eyes."
 msgstr "आँखों के नीचे रात की नज़र वाली जेल।"
 
+msgid "Nights"
+msgstr ""
+
 msgid "Nighttime"
 msgstr "रात"
 
@@ -7088,6 +7119,9 @@ msgstr "अभी कोई खोज नहीं। चीज़ें हो�
 
 msgid "No ribbon this time."
 msgstr "इस बार कोई रिबन नहीं।"
+
+msgid "No road event can happen here."
+msgstr ""
 
 msgid "No road or sea lane leads there."
 msgstr "वहाँ कोई सड़क या समुद्री रास्ता नहीं जाता।"
@@ -7349,6 +7383,24 @@ msgstr "समुद्र"
 #, c-format
 msgid "Ocean off %s"
 msgstr "%s के पास समुद्र"
+
+msgid "Odds: a roadside find"
+msgstr ""
+
+msgid "Odds: a sign"
+msgstr ""
+
+msgid "Odds: an encounter"
+msgstr ""
+
+msgid "Odds: anything happens"
+msgstr ""
+
+msgid "Odds: off"
+msgstr ""
+
+msgid "Odds: word of a legend"
+msgstr ""
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -7898,6 +7950,9 @@ msgstr "पर्ल रील"
 msgid "Pearl Ring"
 msgstr "मोती की अंगूठी"
 
+msgid "People"
+msgstr ""
+
 msgid "Perfect"
 msgstr "परफ़ेक्ट"
 
@@ -8011,6 +8066,9 @@ msgstr "किनारे से लाए तख़्ते, कीलों 
 #. data/styles.json: wood_frame.about (a look sold at a style shop)
 msgid "Planks round the fight box, nails and all."
 msgstr "लड़ाई के डिब्बे के चारों ओर तख़्ते, कीलों समेत।"
+
+msgid "Plants"
+msgstr ""
 
 msgid "Play"
 msgstr "खेलें"
@@ -8441,6 +8499,10 @@ msgid "Results copied"
 msgstr "नतीजे कॉपी हुए"
 
 #, c-format
+msgid "Review: %s"
+msgstr ""
+
+#, c-format
 msgid "Reward: %s"
 msgstr "इनाम: %s"
 
@@ -8860,6 +8922,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: आज इस बाज़ार के सामान्य दाम से %s।"
 
 #, c-format
+msgid "%s: %s%%"
+msgstr ""
+
+#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9187,6 +9253,10 @@ msgstr "भर गई!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "सील की खाल का कवर"
+
+#, c-format
+msgid "Season: %s"
+msgstr ""
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -10520,6 +10590,9 @@ msgstr ""
 msgid "Tap"
 msgstr "टैप"
 
+msgid "Tap a circle for its odds."
+msgstr ""
+
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
 
@@ -11549,6 +11622,9 @@ msgstr "शीर्षक"
 msgid "To Bed Inn"
 msgstr "बिस्तर तक सराय"
 
+msgid "To review"
+msgstr ""
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "भाग लेने के लिए उस दिन वहाँ मछली पकड़ो। न पंजीकरण, न शुल्क।"
 
@@ -12265,6 +12341,9 @@ msgstr "ये’क्या’है’?"
 
 msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
 msgstr "\"हमने बात कर ली, हम सबने। अब कर्ज़ एक ही है, और हम में से हर कोई उसे वसूलेगा। न और सौदे, न और कर्ज़।\""
+
+msgid "Weather"
+msgstr ""
 
 #, c-format
 msgid "Weather: %d day ahead."

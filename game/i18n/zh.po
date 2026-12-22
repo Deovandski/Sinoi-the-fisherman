@@ -1219,6 +1219,9 @@ msgstr "猫头鹰眼的夜鱼。从冰下把它抖上来，再在它滑走时让
 msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
 msgstr "福威内部的一个都市传说。在他们的注视下保持礼貌，是谁都能做的全部。"
 
+msgid "Animals"
+msgstr ""
+
 msgid "Any lake"
 msgstr "任何湖泊"
 
@@ -1240,6 +1243,9 @@ msgstr "任何岸边"
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
 msgstr "风雨无阻"
+
+msgid "Approved"
+msgstr ""
 
 msgid "Aquamarine"
 msgstr "阿夸马林"
@@ -1503,6 +1509,13 @@ msgstr "支出球：%s"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "球’在’叮’当’响’"
+
+msgid "Bandits"
+msgstr ""
+
+#, c-format
+msgid "Bandits %d, nature %d, Hash band %d"
+msgstr ""
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
@@ -2310,6 +2323,10 @@ msgstr "撒饵"
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "第 %d / %d 个圆圈 · %s"
+
+#, c-format
+msgid "Circle %d of %d, %s to %s"
+msgstr ""
 
 msgid "Clash!"
 msgstr "相撞！"
@@ -4894,6 +4911,9 @@ msgstr "哈什博祖莫拉"
 msgid "Hash Cocona"
 msgstr "哈什科科纳"
 
+msgid "Hash creatures"
+msgstr ""
+
 #. data/fish.json: hash_dugoshi.name
 msgid "Hash Dugoshi"
 msgstr "哈什杜戈希"
@@ -5504,6 +5524,10 @@ msgstr "导入存档"
 #, c-format
 msgid "In %s."
 msgstr "在%s。"
+
+#, c-format
+msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
+msgstr ""
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "搏斗时，{btn:stick1} 移动手指 1，{btn:stick2} 移动手指 2。不在搏斗时，{btn:stick2} 移动指针。先按下面的按钮，再按新的键。"
@@ -6237,6 +6261,10 @@ msgstr "灯塔看守班"
 msgid "Likelier in: %s"
 msgstr "更常见于：%s"
 
+#, c-format
+msgid "Likeliest: %s"
+msgstr ""
+
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
 msgstr "石灰白酒店"
@@ -6961,6 +6989,9 @@ msgstr "夜视凝胶"
 msgid "Night-sight gel under his eyes."
 msgstr "眼下抹着夜视凝胶。"
 
+msgid "Nights"
+msgstr ""
+
 msgid "Nighttime"
 msgstr "夜晚"
 
@@ -7040,6 +7071,9 @@ msgstr "还没有任务。随着事情发生，游戏会添加一些，你也可
 
 msgid "No ribbon this time."
 msgstr "这次没有绶带。"
+
+msgid "No road event can happen here."
+msgstr ""
 
 msgid "No road or sea lane leads there."
 msgstr "没有道路或航线通往那里。"
@@ -7300,6 +7334,24 @@ msgstr "海"
 #, c-format
 msgid "Ocean off %s"
 msgstr "%s外海"
+
+msgid "Odds: a roadside find"
+msgstr ""
+
+msgid "Odds: a sign"
+msgstr ""
+
+msgid "Odds: an encounter"
+msgstr ""
+
+msgid "Odds: anything happens"
+msgstr ""
+
+msgid "Odds: off"
+msgstr ""
+
+msgid "Odds: word of a legend"
+msgstr ""
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -7846,6 +7898,9 @@ msgstr "珀尔渔轮"
 msgid "Pearl Ring"
 msgstr "珍珠戒指"
 
+msgid "People"
+msgstr ""
+
 msgid "Perfect"
 msgstr "完美"
 
@@ -7958,6 +8013,9 @@ msgstr "海岸边捡来的木板，连钉子都还在。"
 #. data/styles.json: wood_frame.about (a look sold at a style shop)
 msgid "Planks round the fight box, nails and all."
 msgstr "小游戏框四周的木板，连钉子都在。"
+
+msgid "Plants"
+msgstr ""
 
 msgid "Play"
 msgstr "开始"
@@ -8388,6 +8446,10 @@ msgid "Results copied"
 msgstr "结果已复制"
 
 #, c-format
+msgid "Review: %s"
+msgstr ""
+
+#, c-format
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
@@ -8807,6 +8869,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s：今天比这个市场平常的价格%s。"
 
 #, c-format
+msgid "%s: %s%%"
+msgstr ""
+
+#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s：%s，%d %s"
 
@@ -9134,6 +9200,10 @@ msgstr "封好了！"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "海豹皮封面"
+
+#, c-format
+msgid "Season: %s"
+msgstr ""
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -10459,6 +10529,9 @@ msgstr ""
 msgid "Tap"
 msgstr "点击"
 
+msgid "Tap a circle for its odds."
+msgstr ""
+
 msgid "Tap a place to see the way there."
 msgstr "点一个地方，看看怎么去。"
 
@@ -11487,6 +11560,9 @@ msgstr "标题"
 msgid "To Bed Inn"
 msgstr "上床旅馆"
 
+msgid "To review"
+msgstr ""
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "想参加，当天去那里钓鱼就行。无需报名，无需费用。"
 
@@ -12203,6 +12279,9 @@ msgstr "那’啥’?"
 
 msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
 msgstr "“我们谈过了，所有人。现在只有一笔债，我们谁都能收。不再谈交易，不再放贷。”"
+
+msgid "Weather"
+msgstr ""
 
 #, c-format
 msgid "Weather: %d day ahead."
