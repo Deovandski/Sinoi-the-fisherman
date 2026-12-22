@@ -347,6 +347,36 @@
 			"tuning": {"turn": [2.6, 1.1], "tell": [0.5, 0.3], "fake": [0, 0.35], "swim": [25, 40], "fill": [0.1, 0.09], "drain": [0.07, 0.11], "idle": [0.01, 0.02], "take_line": [0.04, 0.06], "drag_from": 0.6, "spike_every": [5, 3.5], "spike_warn": [0.7, 0.45], "spike_time": [1.0, 1.4], "snap": [0.1, 0.12]}
 		},
 		{
+			"id": "bow_to_it",
+			"name": "Bow to It",
+			"script": "res://scripts/fight/modes/bow_to_it.gd",
+			"fingers": 1,
+			"kind": "timing",
+			"gap": 0,
+			"hint": "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down.",
+			"tuning": {"swim": [1.9, 1.3], "warn": [0.8, 0.45], "fake": [0, 0.35], "air": [1.3, 0.95], "react": [0.5, 0.28], "catch": [0.7, 0.4], "double": [0, 0.4], "hold": [0.03, 0.025], "slack": [0.04, 0.06], "fill": [0.16, 0.13], "snap": [0.08, 0.13]}
+		},
+		{
+			"id": "tempt_fish",
+			"name": "Tempt the Fish",
+			"script": "res://scripts/fight/modes/tempt_fish.gd",
+			"fingers": 1,
+			"kind": "slide",
+			"gap": 0,
+			"hint": "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off.",
+			"tuning": {"level": [15, 11], "tease": [0.14, 0.135], "bored": [0.05, 0.1], "wild": [8, 7], "swim": [5, 12], "patience": [2.6, 1.7], "still": [0.45, 0.6], "jerk": 3.0, "lure": 260, "pad_speed": 90, "fill": [0.26, 0.27], "spook": [0.06, 0.1], "drain": [0.012, 0.02]}
+		},
+		{
+			"id": "off_the_rocks",
+			"name": "Off the Rocks",
+			"script": "res://scripts/fight/modes/off_the_rocks.gd",
+			"fingers": 1,
+			"kind": "slide",
+			"gap": 0,
+			"hint": "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt.",
+			"tuning": {"rocks": [3, 5], "size": [10, 12], "scroll": [10, 17], "swim": [12, 19], "bolt": [32, 50], "bolt_time": [0.6, 0.8], "every": [3.2, 1.8], "tell": [0.5, 0.3], "pull": [50, 46], "clear": [8, 9], "shy": 2.0, "fill": [0.07, 0.06], "drain": [0.09, 0.14]}
+		},
+		{
 			"id": "net_it",
 			"name": "Net It",
 			"script": "res://scripts/fight/modes/net_it.gd",

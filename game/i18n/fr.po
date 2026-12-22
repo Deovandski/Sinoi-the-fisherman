@@ -85,8 +85,8 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr "Une perle de verre que les canaux du marais ont polie. Les Cruros la comptent parmi leurs trésors."
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
-msgstr "Un mérou grand comme un ours. Glisse hors de sa grotte, tiens sa profondeur quand il tire vers le fond, puis secoue-toi de son étreinte."
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
+msgstr ""
 
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d%%."
@@ -290,8 +290,8 @@ msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "Une Egua amicale arrive au trot et porte le sac de Sinoi un moment."
 
 #. data/fish.json: botoruka.description
-msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
-msgstr "Un dauphin de rivière rose aux branchies à volants, qui te montre ce que tu veux voir. Tiens-toi à sa vraie couleur, touche sa vraie ombre, puis tiens-toi à sa profondeur."
+msgid "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth."
+msgstr ""
 
 #, c-format
 msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
@@ -306,8 +306,8 @@ msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "Un Sanbi géant surgit à côté du bateau et fixe Sinoi droit dans les yeux."
 
 #. data/fish.json: serrame.description
-msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
-msgstr "Un poisson-scie planeur qui s’épuise. Chevauche sa houle, écarte les débris de ta ligne, puis harponne-le quand il passe."
+msgid "A gliding sawfish that burns out. Ride its swell, bow to it as it takes off, then spear it as it glides past."
+msgstr ""
 
 #. data/junk.json: junk_emerenthy.lore (a line about it)
 msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
@@ -510,16 +510,16 @@ msgid "A line is set here. Run it from tomorrow, for %d days, before the catch r
 msgstr "Une ligne est posée ici. Relève-la à partir de demain, pendant %d jours, avant que la prise ne pourrisse."
 
 #. data/fish.json: tobilula.description
-msgid "A little flying fish. Keep it inside the wave as it skims and dives."
-msgstr "Un petit poisson volant. Garde-le dans la vague pendant qu’il plane et plonge."
+msgid "A little flying fish. Keep it inside the wave as it skims and dives, then scoop it out of the leaping swarm."
+msgstr ""
 
 #. data/fish.json: hotasol.description
 msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
 msgstr "Un petit poisson qui brille. Frappe le leurre à travers les anneaux de sa couleur ; quand il clignote, la couleur change."
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
-msgstr "Un petit voleur des rochers. Éloigne les crabes de ta prise pendant qu’il se bat."
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
+msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
@@ -723,8 +723,8 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr "Une bague sertie d’une perle, perdue dans l’eau."
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
-msgstr "Une murène de rocher qui s’enroule en anneau. Descends à travers ses spires, puis défais les nœuds qu’elle a faits dans ta ligne."
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
+msgstr ""
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -821,8 +821,8 @@ msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same b
 msgstr "Un petit cousin tout simple du Sanbi qui vit près des quais : les mêmes grosses lèvres et les mêmes yeux, deux fois moins de combat, et il ne vaut presque rien."
 
 #. data/fish.json: tarukapa.description
-msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
-msgstr "Une tortue alligator des gués. Ramène contre sa prise, puis fais-lui traverser le courant."
+msgid "A snapping turtle of the fords. Reel against its grip, then bow to it when it leaps."
+msgstr ""
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "Une écurie : des Eguas au prix habituel. En garder une coûte une Pearl par nuit."
@@ -1186,8 +1186,8 @@ msgid "An active, touch-first pixel-art fishing game set in the world of #Husban
 msgstr "Un jeu de pêche actif en pixel art, pensé pour le tactile, dans le monde de #HusbandOutWorld."
 
 #. data/fish.json: luchuka.description
-msgid "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps."
-msgstr "Un chasseur à l’affût dans les roseaux. Coupe-le des herbes, puis attrape-le à l’épuisette quand il saute."
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then tempt it into one last strike."
+msgstr ""
 
 #, c-format
 msgid "An answer should fly back in about %d day."
@@ -1833,6 +1833,13 @@ msgstr "Tableau des primes"
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Prime encaissée"
+
+#. data/fight_modes.json: bow_to_it.name
+msgid "Bow to It"
+msgstr ""
+
+msgid "Bowed!"
+msgstr ""
 
 #. data/fish.json: bozumola.name
 msgid "Bozumola"
@@ -5208,6 +5215,9 @@ msgstr "Les mener à la pierre"
 msgid "Here"
 msgstr "Ici"
 
+msgid "Here it comes…"
+msgstr ""
+
 msgid "Hidden achievement"
 msgstr "Succès caché"
 
@@ -5346,12 +5356,19 @@ msgstr "Maintiens sur le couloir"
 msgid "Hold on tight"
 msgstr "Bien s'accrocher"
 
+msgid "Hold still…"
+msgstr ""
+
 msgid "Hold to gather the net"
 msgstr "Maintiens pour rassembler le filet"
 
 #. data/fight_modes.json: cast_net.hint
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "Maintiens pour rassembler le filet, glisse là où le lancer et lâche : un arc plus long l'étale davantage. Ferme-le pendant que les ombres du banc sont dans le cercle."
+
+#. data/fight_modes.json: bow_to_it.hint
+msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
@@ -5683,6 +5700,9 @@ msgstr "Il s’est échappé"
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "Il déploie ses nageoires-ailes, jaillit de l’eau et fait la course avec ton navire, scie en avant, jusqu’à se fatiguer et retomber."
 
+msgid "It struck!"
+msgstr ""
+
 #. data/fish.json: tainhamu.lore
 msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
 msgstr "Il remplit sa poche de joue jusqu’à doubler de taille. Les gamins des quais de Sanbi l’ouvrent et trouvent des bagues et des Pearls perdues."
@@ -5720,6 +5740,9 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "Il mangera encore %d poisson aujourd'hui. Meilleur est le poisson, plus il a de chances de te le rendre."
 msgstr[1] "Il mangera encore %d poissons aujourd'hui. Meilleur est le poisson, plus il a de chances de te le rendre."
+
+msgid "It's bolting! Pull away"
+msgstr ""
 
 msgid "It's curious…"
 msgstr "Il est curieux…"
@@ -5884,6 +5907,9 @@ msgstr "Dépose tes boules chez Forway, où les bandits ne peuvent pas les prend
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
 msgstr "Continuer"
+
+msgid "Keep it off the rocks"
+msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
@@ -6152,6 +6178,9 @@ msgstr "Niveau %d : un point de compétence à dépenser"
 #, c-format
 msgid "Level up! Level %d"
 msgstr "Niveau supérieur ! Niveau %d"
+
+msgid "Level with its eyes"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Let's move. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’mov’"
@@ -7300,6 +7329,10 @@ msgstr "À contretemps"
 
 msgid "Off the board"
 msgstr "Hors de la cible"
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
+msgstr ""
 
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
@@ -9622,6 +9655,10 @@ msgstr "Glisse l’épuisette"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
 msgstr "Glisse de haut en bas sur la bande de gauche pour garder le leurre dans le couloir de profondeur du poisson, et garde le doigt sur Maintenir sous le cadre. Là où le couloir s’interrompt (X), lâche ; là où il revient (>), retrouve-le et maintiens de nouveau."
 
+#. data/fight_modes.json: tempt_fish.hint
+msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Fais glisser ton doigt autour du disque dans le sens des flèches pour rembobiner. Quand le poisson file, le bord devient rouge : relâche ou la ligne casse. Quand il nage vers toi, mouline vite !"
@@ -10553,6 +10590,10 @@ msgstr "Le leur dire"
 msgid "Tell them the truth, slowly"
 msgstr "Leur dire la vérité, lentement"
 
+#. data/fight_modes.json: tempt_fish.name
+msgid "Tempt the Fish"
+msgstr ""
+
 msgid "Tent"
 msgstr "Tente"
 
@@ -10823,6 +10864,10 @@ msgstr "Le premier poisson pris après le lever du soleil gagne."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "Le poisson file vers l’aval. Glisse à gauche ou à droite pour changer de couloir et éviter les rochers, vers le haut pour lever la ligne au-dessus d’un tronc. Attrape les bulles."
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "Le poisson que Hifuna n'arrive pas à tuer. La nuit, il luit d'un vert pâle, ce qui n'est jamais bon signe."
@@ -10943,6 +10988,9 @@ msgstr "La ligne a cassé !"
 
 msgid "The line's in"
 msgstr "La ligne est relevée"
+
+msgid "The line's rubbing!"
+msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."
@@ -11543,6 +11591,9 @@ msgstr "Trop de bateaux se sont échoués. Le gardien ne paie rien pour ce servi
 msgid "Too much water: it sputters"
 msgstr "Trop d’eau : elle crachote"
 
+msgid "Too much!"
+msgstr ""
+
 msgid "Too much! It left."
 msgstr "Trop ! Elle est partie."
 
@@ -11800,6 +11851,9 @@ msgstr "Dérive double"
 #. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Twin Lakes Cup"
 msgstr "Coupe des Lacs jumeaux"
+
+msgid "Twitch it"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."

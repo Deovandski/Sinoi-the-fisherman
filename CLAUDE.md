@@ -211,6 +211,7 @@ godot --headless --path game -s res://tests/test_save_manager.gd        # tests 
 godot --headless --path game -s res://tests/test_fight_modes.gd
 godot --headless --path game -s res://tests/test_more_modes.gd
 godot --headless --path game -s res://tests/test_fish_fights.gd
+godot --headless --path game -s res://tests/test_review_fish_games.gd        # the fishing games of the 2026-12-22 review: the one rule each is about (issues #1023 to #1028)
 godot --headless --path game -s res://tests/test_fight_box.gd
 godot --headless --path game -s res://tests/test_fight_clock.gd              # a frozen frame moves the mini-games at most twice a normal frame (issue #449)
 godot --headless --path game -s res://tests/test_touch_standard.gd

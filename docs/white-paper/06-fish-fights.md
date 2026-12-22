@@ -216,6 +216,22 @@ Deovandski approved the rule on 2026-12-13: a game belongs on the line when the 
 
 Junk on the line fought on Tap Tempo or Beat Notes now fights on Line Guard or Weed Cut (`junk.json` `fight.modes`), and the Every Trick achievement counts only the games still on the line.
 
+## The review's new fishing games ([#1023](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1023) to [#1029](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1029))
+
+The mini game review of 2026-12-22 found 26 fishing games next to 45 land and craft games. Deovandski: "From what I can tell it seems that we need more fishing games and we're doing very good on the other mini games", then, of the six proposed, "go for it all". What each game is: [chapter 11](11-more-modes.md). Which fish got which, from each fish's lore line (Claude's pick; a Hash fish follows its plain fish unless it's named):
+
+| Fish | Was | Now | Why |
+| --- | --- | --- | --- |
+| Tarukapa | Line Guard | Bow to It | it drags drinking Eguas under, "until you bow" |
+| Serrame | Line Guard | Bow to It | it launches out of the water and races your ship |
+| Botoruka | Scale Colours | Tempt the Fish | a charming stranger, on its own terms |
+| Luchuka | Net Sweep | Tempt the Fish | an ambush hunter that lies in the reeds like a log |
+| Hash Galokamp | Coral Spiral | Tempt the Fish | a fighter: it only needs provoking |
+| Tobilula | (new second section) | Net Sweep | hundreds of them burst out of the waves at once |
+| Ormorea | Coral Spiral | Off the Rocks | it lives in the rocks under Forway's lighthouse |
+| Medgarupa | Coral Spiral | Off the Rocks | it sits in its reef cave |
+| Kasabodi | Scale Colours | Off the Rocks | fishermen follow it home to its rock nest |
+
 ## The fish test screen
 
 ![The fish test in the web build (2026-11-22, still with two boxes): the title screen's new Fish test button, the fish drop-down, Bagnazu's intro card (two sections), and Bagnazu's first section (Reel Spin) with the two-segment meter between the boxes.](img/2026-11-22-fish-test.png)

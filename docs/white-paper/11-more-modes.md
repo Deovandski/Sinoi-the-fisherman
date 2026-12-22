@@ -225,6 +225,41 @@ From the minigame proposals of 2026-12-13 (item F10), approved by Deovandski wit
 - **Left out:** Rusiara's song, which would pull at the player's controls; that fights the touch and accessibility rules (the ticket).
 - The CPU stress tables don't see the skills (they're the stage's, not the game's), so how much harder each makes a fight is to tune by playing. Claude's first numbers.
 
+## Bow to It ([#1023](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1023))
+
+From the mini game review of 2026-12-22 (item N3), approved by Deovandski ("go for it all"). The first fish game where the skill is giving line. The Tarukapa's lore line asks for it ("until you bow"), and anglers do the same for a leaping tarpon. Mode id `bow_to_it`.
+- **How it plays:** hold to keep the line tight (a slow fill). A shadow rises under a gold ring, and the fish leaps: let go, so the line hangs slack, and hold again as it splashes down. "Bowed!" fills a big step. Holding through the leap, or pulling again while it's in the air, snaps progress back. A slack line while it swims drains slowly.
+- **Harder:** a shorter warning and leap, shadows that turn back, and a second leap right after the first.
+- **Touch, mouse, controller:** one finger, held anywhere (a Timing game, played at a fixed spot on a mouse and a controller, #600). **Generous timing** widens both windows.
+- **Not Leaping Catch** (cut, #180), which was tapping the top of the jump. Here the right move is to let go.
+- **The fish's own picture leaps** (`fish_art`, as in River Run), so each fish's fight looks like that fish.
+- **Balance** (the CPU player, 6 fights a cell): caught by every skill at every difficulty, in 16 to 24 seconds. Claude's first numbers in `fight_modes.json`.
+
+![Bow to It in the LCD and full-colour looks: a shadow rising under its ring with the line tight, then the fish in the air with the line slack.](img/2026-12-22-bow-to-it.png)
+
+## Tempt the Fish ([#1024](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1024))
+
+From the mini game review of 2026-12-22 (item N1), approved by Deovandski ("go for it all"). Working a lure in front of a fish you can see, which nothing in the fight box did. Mode id `tempt_fish`.
+- **How it plays:** slide up and down to bring the lure level with the fish's eyes, and twitch it there. Each twitch raises its interest (the bar over its head). When the bar is full its mouth opens: hold still, a ring closes round the lure, and it strikes. Too much twitching, before or after, puts it off: it turns away and the meter drains. Twitches at the wrong depth do nothing.
+- **Harder:** it drifts up and down more, its eye level is narrower, it bores sooner, and it's easier to put off. Its eye level is drawn in up to difficulty 5.
+- **Touch, controller, keyboard:** one finger, only its height counts, so it can stay at the edge clear of the picture (a Slide game). A controller moves the lure with the stick, the keyboard with its arrows. **Generous timing** widens the eye level.
+- **Not Depth Lane** (stay on a line) **or Chum Line** (count your taps): this reads a mood.
+- **Net Sweep moved** from the Luchuka to the Tobilula, as a second section: hundreds of them burst out of the waves at once.
+- **Balance** (the CPU player, 6 fights a cell): caught by nearly every skill at every difficulty, in 15 to 29 seconds. Claude's first numbers in `fight_modes.json`.
+
+![Tempt the Fish in the LCD and full-colour looks: the fish striking the lure, and the lure held still while the ring closes.](img/2026-12-22-tempt-fish.png)
+
+## Off the Rocks ([#1025](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1025))
+
+From the mini game review of 2026-12-22 (item N4), approved by Deovandski ("go for it all"). A hooked fish heads for cover to cut the line. Mode id `off_the_rocks`.
+- **How it plays:** seen from above, the boat draws the fish along and rocks come down the box. The fish always leans towards the nearest one, and now and then it flicks (a gold ring) and bolts for it. Drag the way you want to pull it: the farther the finger, the harder the pull. Open water fills the meter; the line rubbing on a rock drains it.
+- **Harder:** more and bigger rocks, faster water, stronger and more frequent bolts, a shorter flick. New rocks always leave a way through (a test checks it).
+- **Touch, controller, keyboard:** one finger (a Slide game). The ticket said Follow; Slide leaves out the green tick, which would sit on the fish. A controller pulls with the stick, the keyboard with its arrows. **Generous timing** lengthens the flick.
+- **Not Lean and Drag,** which is left or right only.
+- **Balance** (the CPU player, 6 fights a cell): 13 to 25 seconds up to difficulty 8; at 10, four in six at skill 0 and all from skill 5. Claude's first numbers in `fight_modes.json`.
+
+![Off the Rocks in the LCD and full-colour looks: the fish led between the rocks, and bolting with a ring round it.](img/2026-12-22-off-the-rocks.png)
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

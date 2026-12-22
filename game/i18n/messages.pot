@@ -100,7 +100,7 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr ""
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
 msgstr ""
 
 #: scripts/inn_screen.gd
@@ -323,7 +323,7 @@ msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr ""
 
 #. data/fish.json: botoruka.description
-msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
+msgid "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth."
 msgstr ""
 
 #: scripts/sinoi_screen.gd
@@ -340,7 +340,7 @@ msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr ""
 
 #. data/fish.json: serrame.description
-msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
+msgid "A gliding sawfish that burns out. Ride its swell, bow to it as it takes off, then spear it as it glides past."
 msgstr ""
 
 #. data/junk.json: junk_emerenthy.lore (a line about it)
@@ -562,7 +562,7 @@ msgid "A line is set here. Run it from tomorrow, for %d days, before the catch r
 msgstr ""
 
 #. data/fish.json: tobilula.description
-msgid "A little flying fish. Keep it inside the wave as it skims and dives."
+msgid "A little flying fish. Keep it inside the wave as it skims and dives, then scoop it out of the leaping swarm."
 msgstr ""
 
 #. data/fish.json: hotasol.description
@@ -570,7 +570,7 @@ msgid "A little panfish that glows. Kick the lure through the rings in its colou
 msgstr ""
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
 msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
@@ -803,7 +803,7 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr ""
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
 msgstr ""
 
 #. data/gear.json: camp_bedroll.about
@@ -910,7 +910,7 @@ msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same b
 msgstr ""
 
 #. data/fish.json: tarukapa.description
-msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
+msgid "A snapping turtle of the fords. Reel against its grip, then bow to it when it leaps."
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -1312,7 +1312,7 @@ msgid "An active, touch-first pixel-art fishing game set in the world of #Husban
 msgstr ""
 
 #. data/fish.json: luchuka.description
-msgid "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps."
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then tempt it into one last strike."
 msgstr ""
 
 #: scripts/winga_mail_screen.gd
@@ -2078,6 +2078,14 @@ msgstr ""
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
+msgstr ""
+
+#. data/fight_modes.json: bow_to_it.name
+msgid "Bow to It"
+msgstr ""
+
+#: scripts/fight/modes/bow_to_it.gd
+msgid "Bowed!"
 msgstr ""
 
 #. data/fish.json: bozumola.name
@@ -5966,6 +5974,10 @@ msgstr ""
 msgid "Here"
 msgstr ""
 
+#: scripts/fight/modes/bow_to_it.gd
+msgid "Here it comes…"
+msgstr ""
+
 #: scripts/achievements_screen.gd
 msgid "Hidden achievement"
 msgstr ""
@@ -6119,12 +6131,20 @@ msgstr ""
 msgid "Hold on tight"
 msgstr ""
 
+#: scripts/fight/modes/tempt_fish.gd
+msgid "Hold still…"
+msgstr ""
+
 #: scripts/fight/modes/cast_net.gd
 msgid "Hold to gather the net"
 msgstr ""
 
 #. data/fight_modes.json: cast_net.hint
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
+msgstr ""
+
+#. data/fight_modes.json: bow_to_it.hint
+msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
 msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
@@ -6157,6 +6177,7 @@ msgstr ""
 msgid "Hold your nose and walk on"
 msgstr ""
 
+#: scripts/fight/modes/bow_to_it.gd
 #: scripts/fight/modes/lean_drag.gd
 msgid "Hold!"
 msgstr ""
@@ -6529,6 +6550,10 @@ msgstr ""
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr ""
 
+#: scripts/fight/modes/tempt_fish.gd
+msgid "It struck!"
+msgstr ""
+
 #. data/fish.json: tainhamu.lore
 msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
 msgstr ""
@@ -6576,6 +6601,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] ""
 msgstr[1] ""
+
+#: scripts/fight/modes/off_the_rocks.gd
+msgid "It's bolting! Pull away"
+msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "It's curious…"
@@ -6780,6 +6809,10 @@ msgstr ""
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
+msgstr ""
+
+#: scripts/fight/modes/off_the_rocks.gd
+msgid "Keep it off the rocks"
 msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
@@ -7049,6 +7082,7 @@ msgstr ""
 msgid "Let go and press again"
 msgstr ""
 
+#: scripts/fight/modes/bow_to_it.gd
 #: scripts/fight/modes/lean_drag.gd
 msgid "Let go!"
 msgstr ""
@@ -7091,6 +7125,10 @@ msgstr ""
 #: scripts/ui/scientist_panel.gd
 #, c-format
 msgid "Level up! Level %d"
+msgstr ""
+
+#: scripts/fight/modes/tempt_fish.gd
+msgid "Level with its eyes"
 msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Let's move. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -8477,6 +8515,10 @@ msgstr ""
 
 #: scripts/fight/modes/territory_snip.gd
 msgid "Off the board"
+msgstr ""
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
 msgstr ""
 
 #. data/spots.json: triangle_sea.name
@@ -11225,6 +11267,10 @@ msgstr ""
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
 msgstr ""
 
+#. data/fight_modes.json: tempt_fish.hint
+msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr ""
@@ -11323,6 +11369,7 @@ msgid "SNAP!"
 msgstr ""
 
 #. data/access.json: captions (Sound cues on screen, the snap sound)
+#: scripts/fight/modes/bow_to_it.gd
 #: scripts/fight/modes/ice_jig.gd
 #: scripts/fight/modes/lean_drag.gd
 msgid "Snap!"
@@ -12296,6 +12343,10 @@ msgstr ""
 msgid "Tell them the truth, slowly"
 msgstr ""
 
+#. data/fight_modes.json: tempt_fish.name
+msgid "Tempt the Fish"
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "Tent"
 msgstr ""
@@ -12603,6 +12654,10 @@ msgstr ""
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr ""
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr ""
@@ -12742,6 +12797,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "The line's in"
+msgstr ""
+
+#: scripts/fight/modes/off_the_rocks.gd
+msgid "The line's rubbing!"
 msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)
@@ -13455,6 +13514,10 @@ msgstr ""
 msgid "Too much water: it sputters"
 msgstr ""
 
+#: scripts/fight/modes/tempt_fish.gd
+msgid "Too much!"
+msgstr ""
+
 #: scripts/fight/modes/chum_line.gd
 msgid "Too much! It left."
 msgstr ""
@@ -13471,6 +13534,7 @@ msgstr ""
 msgid "Too slow"
 msgstr ""
 
+#: scripts/fight/modes/bow_to_it.gd
 #: scripts/fight/modes/hand_tickle.gd
 msgid "Too slow!"
 msgstr ""
@@ -13764,6 +13828,10 @@ msgstr ""
 
 #. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Twin Lakes Cup"
+msgstr ""
+
+#: scripts/fight/modes/tempt_fish.gd
+msgid "Twitch it"
 msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
