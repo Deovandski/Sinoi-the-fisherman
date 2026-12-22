@@ -56,6 +56,7 @@ func build() -> void:
 	# following a controller's focus.
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED   # _center turns it on
 	_scroll.follow_focus = true
 	_panel.add_child(_scroll)
 	box = VBoxContainer.new()
@@ -109,6 +110,11 @@ func _center() -> void:
 			_bar_on = true
 		elif want.y < room - 24.0:
 			_bar_on = false
+		# No bar at all until it's needed, and its room kept while it is: one that
+		# showed itself for a moment, as words wrapped onto a new line, widened the
+		# panel, which unwrapped them and hid it again: the same loop, and a crash
+		# (the Magatum's card in French with Larger text).
+		_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE if _bar_on else ScrollContainer.SCROLL_MODE_DISABLED
 		var bar := 0.0
 		if _bar_on:
 			bar = float(_scroll.get_v_scroll_bar().get_combined_minimum_size().x) + 2.0
