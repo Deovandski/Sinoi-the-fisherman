@@ -17,7 +17,7 @@
 		"A 'play' choice has 'win' and 'lose' effects.",
 		"Danger sense (skills.json 'danger') counts the encounters ahead, then names them, then lets Sinoi slip past some.",
 		"'loot' (issue #747; Deovandski, 2026-12-13: \"I agree with all of it.\"), an effect: each entry's 'item' (a junk.json item, or 'junk' for any line junk) comes 'count' times [least, most], with its 'chance', into the backpack (or his hands). Won Greenbread Catch under a falling Greenbread (#761), Greenbread core and always beans; Dodge the Herd, Bagarisa fur; the guards share their Sabala bait; the bandits' leftovers hold line junk; the village festival hands out Gosutam.",
-		"'forage': when a circle has no encounter, omen or rumour, 'chances' › 'forage' is the chance Sinoi picks something by the roadside: one of the items whose 'regions' hold the road's region (the World Lore's Flora habitats: Cocona on the beaches and the delta, Gosutam from Freeish to Sanbi, Girdol on the lower plains, Lehuj in the whole lower region but the desert, Emerenthy in the Freeish forests), 'count' of them. It's a line in the footer, like an omen.",
+		"'forage': when a circle has no encounter, omen or rumour, 'chances' › 'forage' is the chance Sinoi picks something by the roadside: one of the items that grows there (a 'lore' item where the World Lore puts its plant, issue #999; else by 'regions', the road's region), 'count' of them. It's a line in the footer, like an omen.",
 		"Grubs (issue #938; HusbandOutWorld Q&A P19: \"dug from riverbanks and the forest floor… a forager turns them up on the road\"): bait for the insect eaters.",
 		"Every number is Claude's first guess: tune them here.",
 		"'weight' (optional, 1 by default) makes an event rarer or likelier among its region's.",
@@ -38,6 +38,10 @@
 		"Hash replaced beasts (issue #991; HusbandOutWorld #435, Deovandski, 2026-12-19: \"Change the encounter roll\"): every circle also has its Hash band, as the lore site works it out (routes.json 'hash'). Deovandski picked, on #991: the band weighs the animals (more trouble near Hifuna), it widens the roll like the West March campaign's (band 1 adds two encounter numbers, band 2 one: 'hash_chance'), and Hash creatures show up on the road.",
 		"An event with 'hash_bands' happens only on a circle of those bands: the Hash creatures near Hifuna (kind 'hash'). They are Claude's, from Beasts.md › Hash {X}: bigger, balder, angrier versions of the animals, a piece of one is proof for an embassy's bounty, and old ones can burst at the end of their life (the Hifuna beasts).",
 		"An event with a 'faction' (a lore id) happens only on that faction's ground: anywhere there when it names no regions, else in those regions too.",
+		"The World Lore's lands (issue #999; HusbandOutWorld #445, content/habitats.json): an event or a find with 'lore' (a Fauna, Flora or Beasts entry, or a list of them) happens only on a circle that touches that entry's areas (each circle's 'lands' in game/data/routes.json, from tools/world_map.py; each entry's 'main' and 'also' in game/data/habitats.json, from tools/habitats.py), and 'lore_ground' › 'also' times as likely where the entry is only also found.",
+		"'lands' (area ids) puts an event on those lands instead (the desert's sandstorms and Sundeath patrols), and 'near' (towns) on the first 'lore_ground' › 'near' circles out of those towns too. None of these happen on the 'off' regions (the sea lanes) or where the circle isn't known.",
+		"Deovandski, 2026-12-21, on #999: \"wood people only stays in the plane, or close to Tastyleaf. Hifuna people appears sometimes near Tastyleaf and Hifuna. And yes for Hash creatures.\" So the Wood People keep to the Buhraies Plains and near Tastyleaf (no longer the Freeish Forests), the Hifuna Wood People turn up now and then near Tastyleaf and in Hifuna, and each Hash creature keeps to its plain kind's lands (a Hash Wooly where the Woolies live).",
+		"New creatures and plants on the roads (issue #1001; Deovandski, 2026-12-21: \"based on the update world map zoning.\"): what the World Lore's habitats now put on the game's roads, each from its entry (kid friendly, a nudge, not a summary): a Monica Swarm on the plains, a Sand Worm in the desert, a wild Wooly herd in the Fuhrair Mountains, a Koalin in the Sanbi and Cruro Forests, a Sweet Sting by SweetLake, a Brunto in the Freeish Region, a Forway guard's Big Winga over the kingdoms; by the roadside, Buzeta in the southern forests and Wood Yabuca on the Buhraies Plains. Events and numbers are Claude's first guess.",
 		"'standing' › 'factions': every faction on the lore map Sinoi can have standing with, besides Forway and the Cruros (the Blue Wozens of #969, then the rest of the lore's factions, A to Z): its key in the save, its lore id, its name and what its hearts do. 'friend' (optional): at that many hearts, its events offer that choice first (they know him). A faction's toll (a choice's 'pearls_pct') gets 'toll_discount' smaller a heart, never under 'toll_floor' of it, as the Wozens' 'donation' did.",
 		"The factions' events are Claude's, from each faction's World Lore entry (Factions.md, as of HusbandOutWorld #426), kid friendly; Broken Tip is gone, so it has none.",
 		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'toll_discount' off their donation's share (never under 'toll_floor' of it; every faction's toll since #983); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess."
@@ -84,13 +88,16 @@
 	},
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
 	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.06, "forage": 0.06},
+	"lore_ground": {"also": 0.35, "near": 2, "off": ["Sea & Islands"]},
 	"forage": [
-		{"item": "junk_cocona", "regions": ["Sanbi Coast & Swamps", "Forway Plains & Roads"], "count": [1, 1]},
-		{"item": "junk_gosutam", "regions": ["Freeish Forests", "Sanbi Coast & Swamps"], "count": [1, 2]},
-		{"item": "junk_girdol_flowers", "regions": ["Forway Plains & Roads", "Buhraies Plains"], "count": [1, 3]},
+		{"item": "junk_cocona", "lore": "Cocona", "count": [1, 1]},
+		{"item": "junk_gosutam", "lore": "Gosutam", "count": [1, 2]},
+		{"item": "junk_girdol_flowers", "lore": "Girdol", "count": [1, 3]},
 		{"item": "junk_grubs", "regions": ["Forway Plains & Roads", "Freeish Forests", "Sanbi Coast & Swamps"], "count": [1, 2]},
-		{"item": "junk_lehuj", "regions": ["Forway Plains & Roads", "Buhraies Plains", "Freeish Forests", "Sanbi Coast & Swamps"], "count": [1, 2]},
-		{"item": "junk_emerenthy", "regions": ["Freeish Forests"], "count": [1, 3]}
+		{"item": "junk_lehuj", "lore": "Lehuj", "count": [1, 2]},
+		{"item": "junk_emerenthy", "lore": "Emerenthy", "count": [1, 3]},
+		{"item": "junk_buzeta", "lore": "Buzeta", "count": [1, 2]},
+		{"item": "junk_wood_yabuca", "lore": "Wood Yabuca", "count": [1, 1]}
 	],
 	"legend_rumour": {"days": 4, "boost": 5.0, "town": 0.25},
 	"school": {"water": "ocean", "bigger": 1.0, "streak": 5},
@@ -118,7 +125,7 @@
 			]
 		},
 		{
-			"id": "bagarisa_herd", "kind": "fauna", "regions": ["Forway Plains & Roads"], "source": "Forway Plains & Roads 1",
+			"id": "bagarisa_herd", "kind": "fauna", "lore": "Bagarisa", "source": "Forway Plains & Roads 1",
 			"title": "A Bagarisa herd", "text": "A herd of Bagarisa blocks the road. They smell terrible and don't want to move.",
 			"choices": [
 				{"text": "Wait for them to pass", "do": {"energy": -1}},
@@ -168,7 +175,7 @@
 			]
 		},
 		{
-			"id": "stray_egua", "kind": "fauna", "good": true, "regions": ["Forway Plains & Roads", "Freeish Forests"], "source": "Forway Plains & Roads 12",
+			"id": "stray_egua", "kind": "fauna", "good": true, "lore": "Egua", "source": "Forway Plains & Roads 12",
 			"title": "A stray Egua", "text": "A friendly Egua trots up and carries Sinoi's pack for a while.",
 			"choices": [
 				{"text": "Pat it", "do": {"energy": 1}}
@@ -177,7 +184,7 @@
 		{
 			"id": "soreno_sacks",
 			"kind": "fauna",
-			"regions": ["Forway Plains & Roads", "Buhraies Plains"],
+			"lore": "Soreno",
 			"source": "Deovandski, 2026-12-13 (issue #752); the Soreno, the World Lore's grain pest (Fauna.md)",
 			"title": "Sorenos in the sacks",
 			"text": "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat.",
@@ -187,7 +194,7 @@
 			]
 		},
 		{
-			"id": "wozen_pack", "kind": "fauna", "regions": ["Freeish Forests", "Forway Plains & Roads"], "source": "Freeish Forests 1",
+			"id": "wozen_pack", "kind": "fauna", "lore": "Wozen", "source": "Freeish Forests 1",
 			"title": "A Wozen pack", "text": "Wozens circle Sinoi's camp, sniffing at the fish in his backpack.",
 			"choices": [
 				{"text": "Throw them a fish", "do": {"fish_any": -1}},
@@ -195,7 +202,7 @@
 			]
 		},
 		{
-			"id": "wild_steen", "kind": "flora", "good": true, "regions": ["Forway Plains & Roads", "Buhraies Plains", "Freeish Forests", "Sanbi Coast & Swamps"], "weight": 0.8, "source": "Flora.md, Steen (issue #760)",
+			"id": "wild_steen", "kind": "flora", "good": true, "lore": "Steen", "weight": 0.8, "source": "Flora.md, Steen (issue #760)",
 			"title": "Wild Steen", "text": "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it.",
 			"choices": [
 				{"text": "Forage for Steen", "play": "forage_the_wilds", "win": {"steen": 2, "xp": 1}, "lose": {"energy": -1}},
@@ -203,7 +210,7 @@
 			]
 		},
 		{
-			"id": "falling_greenbread", "kind": "flora", "regions": ["Freeish Forests"], "source": "Freeish Forests 4",
+			"id": "falling_greenbread", "kind": "flora", "lore": "Greenbread", "source": "Freeish Forests 4",
 			"title": "Falling Greenbread", "text": "A huge Greenbread fruit drops from high up. Look out!",
 			"choices": [
 				{"text": "Catch the beans!", "play": "catch_the_greenbread", "win": {"loot": [{"item": "junk_greenbread_core", "count": [1, 1], "chance": 0.6}, {"item": "junk_greenbread_beans", "count": [2, 4], "chance": 1.0}]}, "lose": {"energy": -2}}
@@ -219,7 +226,7 @@
 			]
 		},
 		{
-			"id": "wood_people", "kind": "fauna", "regions": ["Buhraies Plains", "Freeish Forests"], "source": "Beasts.md, Wood People (issue #751)",
+			"id": "wood_people", "kind": "fauna", "lore": "Wood People", "near": ["Tastyleaf"], "source": "Beasts.md, Wood People (issue #751)",
 			"title": "Wood People", "text": "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those.",
 			"choices": [
 				{"text": "Wait for them to wander off", "do": {"energy": -1}},
@@ -227,7 +234,69 @@
 			]
 		},
 		{
-			"id": "walking_skin", "kind": "fauna", "regions": ["Buhraies Plains"], "source": "Buhraies Plains 3",
+			"id": "hifuna_wood_people", "kind": "fauna", "weight": 0.4, "lore": "Hifuna Wood People", "near": ["Tastyleaf"], "source": "Beasts.md, Hifuna Wood People (issue #999)",
+			"title": "A Hifuna Person", "text": "A Wood Person gone wrong: scarred bark, vines whipping at everything around it, even the trees. A Hifuna Person, and it has seen Sinoi.",
+			"choices": [
+				{"text": "Run for it!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2}},
+				{"text": "Hide until it moves on", "do": {"energy": -1, "days": 1}}
+			]
+		},
+		{
+			"id": "monica_swarm", "kind": "fauna", "weight": 0.6, "lore": "Monica Swarm", "source": "Beasts.md, Monica Swarm (issue #1001)",
+			"title": "A Monica Swarm", "text": "A cloud of Monica butterflies swirls over something big that died in the grass. Beautiful from afar. Up close, not so much.",
+			"choices": [
+				{"text": "Give it a wide berth", "do": {"energy": -1}},
+				{"text": "Hold your nose and walk on", "do": {"xp": -1}}
+			]
+		},
+		{
+			"id": "sand_worm", "kind": "fauna", "lore": "Sand Worms", "source": "Beasts.md, Sand Worms (issue #1001)",
+			"title": "A Sand Worm", "text": "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it.",
+			"choices": [
+				{"text": "Go the long way round", "do": {"energy": -1}},
+				{"text": "Run past it!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2, "fish": -1}}
+			]
+		},
+		{
+			"id": "wooly_herd", "kind": "fauna", "lore": "Wooly", "source": "Fauna.md, Wooly (issue #1001)",
+			"title": "Wild Woolies", "text": "A herd of wild Woolies, shaggy and stubborn, fills the mountain path. Far up the slope, one lets out a scream that echoes off the peaks.",
+			"choices": [
+				{"text": "Wait for them to move", "do": {"energy": -1}},
+				{"text": "Squeeze past!", "play": "dodge_the_herd", "win": {}, "lose": {"energy": -2}}
+			]
+		},
+		{
+			"id": "koalin", "kind": "fauna", "weight": 0.6, "lore": "Koalin", "source": "Beasts.md, Koalin (issue #1001)",
+			"title": "A Koalin", "text": "A Koalin watches from the trees, its white beard fanned out. A heavy, gloomy feeling settles on Sinoi.",
+			"choices": [
+				{"text": "Back away slowly", "do": {"energy": -1}},
+				{"text": "Push through the gloom!", "play": "run_for_it", "win": {}, "lose": {"energy": -2, "xp": -2}}
+			]
+		},
+		{
+			"id": "sweet_sting", "kind": "fauna", "lore": "Sweet Sting", "source": "Beasts.md, Sweet Sting (issue #1001)",
+			"title": "A Sweet Sting", "text": "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its black honey. Best not to get in her way.",
+			"choices": [
+				{"text": "Freeze until she's gone", "do": {"energy": -1}},
+				{"text": "Sneak past!", "play": "sneak_across", "win": {}, "lose": {"energy": -2}}
+			]
+		},
+		{
+			"id": "brunto", "kind": "fauna", "good": true, "weight": 0.5, "lore": "Bruntos", "source": "Beasts.md, Bruntos (issue #1001)",
+			"title": "A wild Brunto", "text": "A Brunto, whose family escaped some boat long ago, swings down from a tree and walks with Sinoi for a while.",
+			"choices": [
+				{"text": "Walk together", "do": {"energy": 1}}
+			]
+		},
+		{
+			"id": "big_winga", "kind": "fauna", "good": true, "weight": 0.5, "lore": "Big Wingas", "source": "Beasts.md, Big Wingas (issue #1001)",
+			"title": "A Big Winga", "text": "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun.",
+			"choices": [
+				{"text": "Watch it fly", "do": {"xp": 1}}
+			]
+		},
+		{
+			"id": "walking_skin", "kind": "fauna", "lore": "Walking {X} Skin", "source": "Buhraies Plains 3",
 			"title": "Walking Skin", "text": "A swarm of Walking Skin drifts out of Bahyum, right across the path.",
 			"choices": [
 				{"text": "Hide until they pass", "do": {"energy": -1}},
@@ -235,7 +304,7 @@
 			]
 		},
 		{
-			"id": "pink_winga", "kind": "fauna", "regions": ["Buhraies Plains"], "source": "Buhraies Plains 5",
+			"id": "pink_winga", "kind": "fauna", "lore": "Pink Winga", "source": "Buhraies Plains 5",
 			"title": "Pink Winga", "text": "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors.",
 			"choices": [
 				{"text": "Keep low and walk on", "do": {"energy": -1}},
@@ -251,7 +320,7 @@
 			]
 		},
 		{
-			"id": "crocus", "kind": "fauna", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 1",
+			"id": "crocus", "kind": "fauna", "lore": "Crocus", "source": "Sanbi Coast & Swamps 1",
 			"title": "Crocus in the reeds", "text": "Two Crocus hide in the reeds, waiting for a snack.",
 			"choices": [
 				{"text": "Sneak across!", "play": "sneak_across", "win": {}, "lose": {"fish": -1}},
@@ -283,7 +352,7 @@
 			]
 		},
 		{
-			"id": "sandstorm", "kind": "weather", "regions": ["Desert"], "source": "Desert 6",
+			"id": "sandstorm", "kind": "weather", "lands": ["gandew-desert"], "source": "Desert 6",
 			"title": "Sandstorm", "text": "A sandstorm hides the road. Sinoi can't see a thing.",
 			"choices": [
 				{"text": "Wait it out", "do": {"days": 1}},
@@ -291,14 +360,14 @@
 			]
 		},
 		{
-			"id": "saynas", "kind": "fauna", "good": true, "regions": ["Desert"], "source": "Desert 9",
+			"id": "saynas", "kind": "fauna", "good": true, "lore": "Sayna", "source": "Desert 9",
 			"title": "Playful Saynas", "text": "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while.",
 			"choices": [
 				{"text": "Play with them", "do": {"energy": 1, "xp": 1}}
 			]
 		},
 		{
-			"id": "sundeath_patrol", "kind": "people", "regions": ["Desert"], "source": "Desert 12",
+			"id": "sundeath_patrol", "kind": "people", "lands": ["gandew-desert"], "source": "Desert 12",
 			"title": "A Sundeath patrol", "text": "A Sundeath patrol is looking for someone guilty, and they check every bag.",
 			"choices": [
 				{"text": "Let them look", "do": {"fish_any": -1}},
@@ -446,7 +515,7 @@
 			]
 		},
 		{
-			"id": "hash_egua", "kind": "hash", "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X} (issue #991)",
+			"id": "hash_egua", "kind": "hash", "hash_bands": [1, 2], "lore": "Egua", "source": "Beasts.md, Hash {X} (issue #991)",
 			"title": "A Hash Egua", "text": "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi.",
 			"choices": [
 				{"text": "Run for it!", "play": "run_for_it", "win": {"loot": [{"item": "junk_hash_egua_hoof", "count": [1, 1], "chance": 0.4}]}, "lose": {"energy": -2}},
@@ -462,7 +531,7 @@
 			]
 		},
 		{
-			"id": "hash_steen", "kind": "hash", "good": true, "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X}: Hash Flora (issue #991)",
+			"id": "hash_steen", "kind": "hash", "good": true, "hash_bands": [1, 2], "lore": "Steen", "source": "Beasts.md, Hash {X}: Hash Flora (issue #991)",
 			"title": "Hash Steen", "text": "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it.",
 			"choices": [
 				{"text": "Pick some for a scientist", "do": {"loot": [{"item": "junk_hash_steen_stick", "count": [1, 2], "chance": 1.0}]}},
@@ -470,7 +539,7 @@
 			]
 		},
 		{
-			"id": "hash_winga", "kind": "hash", "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X} (issue #991)",
+			"id": "hash_winga", "kind": "hash", "hash_bands": [1, 2], "lore": ["Winga", "Pink Winga"], "source": "Beasts.md, Hash {X} (issue #991)",
 			"title": "A Hash Winga", "text": "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching.",
 			"choices": [
 				{"text": "Keep watch!", "play": "keep_watch", "win": {"loot": [{"item": "junk_hash_winga_feather", "count": [1, 1], "chance": 0.5}]}, "lose": {"fish": -1}},
@@ -478,7 +547,7 @@
 			]
 		},
 		{
-			"id": "hash_wooly", "kind": "hash", "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X} (issue #991)",
+			"id": "hash_wooly", "kind": "hash", "hash_bands": [1, 2], "lore": "Wooly", "source": "Beasts.md, Hash {X} (issue #991)",
 			"title": "A Hash Wooly", "text": "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head.",
 			"choices": [
 				{"text": "Dodge it!", "play": "dodge_the_herd", "win": {"loot": [{"item": "junk_hash_wooly_tuft", "count": [1, 1], "chance": 0.5}]}, "lose": {"energy": -2}},

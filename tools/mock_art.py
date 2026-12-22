@@ -2685,6 +2685,15 @@ def junk_icon(name):
         for dx, dy in [(-3, -2), (3, -2), (0, -4), (0, 1)]:
             disc(img, 8 + dx, 7 + dy, 2, "grey_lt")
         disc(img, 8, 6, 1.5, "yellow")
+    elif name == "buzeta":                     # a mango-like fruit, a leaf (issue #1001)
+        ellipse(img, 8, 9, 4.5, 5.5, "orange")
+        ellipse(img, 7, 8, 2, 2.5, "yellow")
+        line(img, 8, 3, 11, 2, "green_dk")
+    elif name == "wood_yabuca":                # a big round fruit off a Wood Person (issue #1001)
+        disc(img, 8, 9, 6, "red")
+        disc(img, 6, 7, 2, "pink_lt")
+        line(img, 8, 3, 8, 1, "wood_dk")
+        put(img, 9, 2, "green_dk")
     elif name == "somebodys_false_teeth":      # a set of false teeth
         ellipse(img, 8, 8, 6, 4, "pink_lt")
         for x in range(4, 13, 2):

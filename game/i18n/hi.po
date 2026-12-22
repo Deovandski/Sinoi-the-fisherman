@@ -102,6 +102,10 @@ msgstr "फ़ॉरवे का बड़ा क़र्ज़ और हर 
 msgid "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks."
 msgstr "एक बड़ी लहर नाव से टकराती है और पुराने तख़्ते फट जाते हैं। दरारों से समुद्र का पानी बुलबुलाता ऊपर आता है।"
 
+#. data/road_events.json: big_winga.title (an event on the road; kid friendly, plain words)
+msgid "A Big Winga"
+msgstr ""
+
 #. data/fish.json: selazara.description
 msgid "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers."
 msgstr "अपनी खाल से फिसल जाने वाली बड़ी आँखों की सील। लहरों के पार उसके पीछे जाओ, फिर दो उँगलियों से थामो।"
@@ -137,6 +141,10 @@ msgstr "भुरभुरा, चर्बी वाला नाश्ता, 
 msgid "A brown leather cover, worn soft."
 msgstr "भूरे चमड़े का कवर, इस्तेमाल से मुलायम।"
 
+#. data/road_events.json: brunto.text (an event on the road; kid friendly, plain words)
+msgid "A Brunto, whose family escaped some boat long ago, swings down from a tree and walks with Sinoi for a while."
+msgstr ""
+
 msgid "A bundle: 1 day"
 msgstr "एक गट्ठर: 1 दिन"
 
@@ -157,6 +165,10 @@ msgstr "एक आकर्षक अजनबी"
 #. data/road_events.json: red_winga.text (an event on the road; kid friendly, plain words)
 msgid "A charming stranger buys Sinoi a cup of tea by the road and asks about everyone he knows. \"We are here to please you.\""
 msgstr "एक आकर्षक अजनबी सड़क किनारे सिनोई को एक प्याला चाय पिलाता है और उसके हर जानने वाले के बारे में पूछता है। «हम यहाँ आपको खुश करने के लिए हैं।»"
+
+#. data/road_events.json: monica_swarm.text (an event on the road; kid friendly, plain words)
+msgid "A cloud of Monica butterflies swirls over something big that died in the grass. Beautiful from afar. Up close, not so much."
+msgstr ""
 
 #. data/junk.json: junk_cocona_shell.lore (a line about it)
 msgid "A Cocona shell someone let go into the stream after a drink, as Deltacross's Drink Floaters do. Some use it as a cup."
@@ -186,6 +198,10 @@ msgstr "आँखों के नीचे थोड़ा सा: इस स�
 
 msgid "A decoy!"
 msgstr "नकली चारा!"
+
+#. data/road_events.json: sweet_sting.text (an event on the road; kid friendly, plain words)
+msgid "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its black honey. Best not to get in her way."
+msgstr ""
 
 #. data/fish.json: nutaranha.description
 msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
@@ -240,6 +256,10 @@ msgstr "गुलाबी विंगा का एक झुंड ऊपर 
 
 msgid "A Forway escort"
 msgstr "फ़ॉरवे का अनुरक्षक"
+
+#. data/road_events.json: big_winga.text (an event on the road; kid friendly, plain words)
+msgid "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun."
+msgstr ""
 
 msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
 msgstr "फ़ॉरवे का एक पहरेदार इस यात्रा में आपके साथ है, दाम में शामिल। ब्लू वोज़ेन्स, अल्डेमेरी के डाकू और तस्कर आपको जाने देते हैं।"
@@ -383,9 +403,17 @@ msgstr "भारी आत्मा वाली सनफ़िश। चा�
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
 msgstr "बागरीसा का एक झुंड सड़क रोके खड़ा है। उनसे भयानक बदबू आती है और वे हटना नहीं चाहते।"
 
+#. data/road_events.json: wooly_herd.text (an event on the road; kid friendly, plain words)
+msgid "A herd of wild Woolies, shaggy and stubborn, fills the mountain path. Far up the slope, one lets out a scream that echoes off the peaks."
+msgstr ""
+
 #. data/road_events.json: hifuna_beast.title (an event on the road; kid friendly, plain words)
 msgid "A Hifuna beast"
 msgstr "हिफ़ूना जानवर"
+
+#. data/road_events.json: hifuna_wood_people.title (an event on the road; kid friendly, plain words)
+msgid "A Hifuna Person"
+msgstr ""
 
 #, c-format
 msgid "A hooked fish starts %d%% closer to landed."
@@ -409,6 +437,14 @@ msgstr "सौ दिन"
 
 msgid "A Husband Out of This World"
 msgstr "A Husband Out of This World"
+
+#. data/road_events.json: koalin.title (an event on the road; kid friendly, plain words)
+msgid "A Koalin"
+msgstr ""
+
+#. data/road_events.json: koalin.text (an event on the road; kid friendly, plain words)
+msgid "A Koalin watches from the trees, its white beard fanned out. A heavy, gloomy feeling settles on Sinoi."
+msgstr ""
 
 #. data/junk.json: junk_hash_lakata_cap.lore (a line about it)
 msgid "A Lakata mushroom cap gone strange by Hifuna's water. Only scientists buy it, as a curio."
@@ -527,6 +563,10 @@ msgstr "हर राज्य के कपड़ों का मेल।"
 msgid "A mixture of bone, iron, ground Nari and Greenbread core. Less flexible than most wood, but it lasts much longer: for building, furniture, armor and weapons."
 msgstr "हड्डी, लोहे, पिसे नरी और ग्रीनब्रेड गूदे का मिश्रण। ज़्यादातर लकड़ी से कम लचीली, पर कहीं ज़्यादा टिकाऊ: निर्माण, फ़र्नीचर, कवच और हथियारों के लिए।"
 
+#. data/road_events.json: monica_swarm.title (an event on the road; kid friendly, plain words)
+msgid "A Monica Swarm"
+msgstr ""
+
 #. data/achievements.json: a_month_out.name
 msgid "A Month Out"
 msgstr "एक महीना बाहर"
@@ -544,6 +584,10 @@ msgstr[1] "एक नरी जेल जो सिनोई को %d रात
 #. data/styles.json: rope.about (a look sold at a style shop)
 msgid "A navy panel in a rope frame, with brass knots on the corners."
 msgstr "रस्सी के फ़्रेम में गहरा नीला पैनल, कोनों पर पीतल की गाँठें।"
+
+#. data/junk.json: junk_wood_yabuca.lore (a line about it)
+msgid "A nearly head-sized Yabuca from the Wood People's branches. Tasty, if you can get it."
+msgstr ""
 
 msgid "A neat knot!"
 msgstr "बढ़िया गाँठ!"
@@ -731,6 +775,10 @@ msgstr "नमक लगी साबाला: सनबी के हर न�
 msgid "A Sanbi that stayed small and lost its shine. It eats whatever the city tips into the water, and tastes like it: food for the poor."
 msgstr "एक सनबी जो छोटी रह गई और अपनी चमक खो बैठी। शहर पानी में जो भी फेंके, वह खा लेती है, और स्वाद भी वैसा ही: ग़रीबों का खाना।"
 
+#. data/road_events.json: sand_worm.title (an event on the road; kid friendly, plain words)
+msgid "A Sand Worm"
+msgstr ""
+
 #. data/road_events.json: sandstorm.text (an event on the road; kid friendly, plain words)
 msgid "A sandstorm hides the road. Sinoi can't see a thing."
 msgstr "रेतीले तूफ़ान ने सड़क ढक दी है। सिनोई को कुछ नहीं दिखता।"
@@ -817,6 +865,10 @@ msgstr "दुगुने आकार की दलदली कैटफ़�
 #. data/road_events.json: walking_skin.text (an event on the road; kid friendly, plain words)
 msgid "A swarm of Walking Skin drifts out of Bahyum, right across the path."
 msgstr "वॉकिंग स्किन का एक झुंड बाह्युम से बहकर निकलता है, ठीक रास्ते के आर-पार।"
+
+#. data/road_events.json: sweet_sting.title (an event on the road; kid friendly, plain words)
+msgid "A Sweet Sting"
+msgstr ""
 
 msgid "A tamed Egua was tied behind the cart. It's Sinoi's now!"
 msgstr "गाड़ी के पीछे एक पालतू एगुआ बँधी थी। अब वह सिनोई की है!"
@@ -941,6 +993,10 @@ msgstr "एक व्हाइट राउंडी दूर व्हाइ�
 msgid "A White Roundie is on the shore!"
 msgstr "किनारे पर एक व्हाइट राउंडी है!"
 
+#. data/road_events.json: brunto.title (an event on the road; kid friendly, plain words)
+msgid "A wild Brunto"
+msgstr ""
+
 msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."
 msgstr "एक विंगा फ़ॉरवे की काली मुहर वाला नीला लिफ़ाफ़ा लाती है: तुम्हारे क़र्ज़ की किस्त बकाया है।"
 
@@ -954,6 +1010,10 @@ msgstr "अपने से बहुत बड़े पंखों वाल�
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
 msgstr "तार का लीडर और सालाउओ की खाल के दस्ताने: एंडलेसबॉइल की उबलती झील में मछली पकड़ने के लिए यही चाहिए। सिर्फ़ एंडलेसफ़ॉग में बिकता है।"
+
+#. data/road_events.json: hifuna_wood_people.text (an event on the road; kid friendly, plain words)
+msgid "A Wood Person gone wrong: scarred bark, vines whipping at everything around it, even the trees. A Hifuna Person, and it has seen Sinoi."
+msgstr ""
 
 #. data/itanema.json: gifts.carved_hotasol.about
 msgid "A wooden Hotasol from Freeish Bay."
@@ -1284,6 +1344,10 @@ msgstr "< वापस"
 
 msgid "Back"
 msgstr "वापस"
+
+#. data/road_events.json: koalin: a choice (a button)
+msgid "Back away slowly"
+msgstr ""
 
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
@@ -1898,6 +1962,10 @@ msgstr "समय ख़रीदो: %s"
 #, c-format
 msgid "Buy: %s"
 msgstr "ख़रीदें: %s"
+
+#. data/junk.json: junk_buzeta.name (junk or treasure from the World Lore)
+msgid "Buzeta"
+msgstr ""
 
 msgid "by day"
 msgstr "दिन में"
@@ -4127,6 +4195,10 @@ msgstr "फ़्रीइश नदी कप"
 msgid "Freeish riverbank"
 msgstr "फ़्रीइश नदी किनारा"
 
+#. data/road_events.json: sweet_sting: a choice (a button)
+msgid "Freeze until she's gone"
+msgstr ""
+
 msgid "Fresh fish! Come and have a look!"
 msgstr "ताज़ी मछली! आओ, देख तो लो!"
 
@@ -4361,6 +4433,10 @@ msgstr "फ़्रीइश के मेले में किसी व्�
 msgid "Give a White Roundie a fish."
 msgstr "किसी व्हाइट राउंडी को एक मछली दें।"
 
+#. data/road_events.json: monica_swarm: a choice (a button)
+msgid "Give it a wide berth"
+msgstr ""
+
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "सनबी में घर पर इटानेमा को 10 फ़िंगर केक दो।"
@@ -4430,6 +4506,7 @@ msgid "Go play the game instead, but if you're a dev, or the curious type, then 
 msgstr "जाओ, गेम खेलो, पर अगर तुम डेवलपर हो, या जिज्ञासु क़िस्म के हो, तो Deo तुम्हें दिखाकर प्रेरित करना चाहता है कि पर्दे के पीछे सब कैसे बनता है!"
 
 #. data/road_events.json: nari_smoke: a choice (a button)
+#. data/road_events.json: sand_worm: a choice (a button)
 msgid "Go the long way round"
 msgstr "लंबा रास्ता घूमकर जाओ"
 
@@ -5142,6 +5219,10 @@ msgstr "झुंड से मिली खाल और फर, कारी�
 msgid "Hide in a ditch till it's over"
 msgstr "ख़त्म होने तक खाई में छिपिए"
 
+#. data/road_events.json: hifuna_wood_people: a choice (a button)
+msgid "Hide until it moves on"
+msgstr ""
+
 #. data/road_events.json: walking_skin: a choice (a button)
 msgid "Hide until they pass"
 msgstr "उनके गुज़रने तक छिपें"
@@ -5295,6 +5376,10 @@ msgstr "हथौड़ा उठाने के लिए दबाए रख�
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Hold your breath and run!"
 msgstr "साँस रोको और भागो!"
+
+#. data/road_events.json: monica_swarm: a choice (a button)
+msgid "Hold your nose and walk on"
+msgstr ""
 
 msgid "Hold!"
 msgstr "पकड़े रहो!"
@@ -7993,6 +8078,10 @@ msgstr "सीधे पार निकलें!"
 msgid "Push on: it's a trap"
 msgstr "आगे बढ़ो: यह जाल है"
 
+#. data/road_events.json: koalin: a choice (a button)
+msgid "Push through the gloom!"
+msgstr ""
+
 #. data/achievements.json: sharp_senses.about
 msgid "Put 5 points into Fish sense."
 msgstr "मछली की समझ में 5 अंक लगाएँ।"
@@ -8461,6 +8550,7 @@ msgid "Run for It"
 msgstr "भागो!"
 
 #. data/road_events.json: blue_wozens: a choice (a button)
+#. data/road_events.json: hifuna_wood_people: a choice (a button)
 #. data/road_events.json: walking_skin: a choice (a button)
 #. data/road_events.json: aldemeri_bandits: a choice (a button)
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
@@ -8476,6 +8566,10 @@ msgstr "कल से %d दिन के भीतर उसे खींच �
 
 msgid "Run line"
 msgstr "डोरी खींचो"
+
+#. data/road_events.json: sand_worm: a choice (a button)
+msgid "Run past it!"
+msgstr ""
 
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Run past them!"
@@ -9623,6 +9717,10 @@ msgstr "चुपके से पार करो"
 msgid "Sneak across!"
 msgstr "चुपके से पार करो!"
 
+#. data/road_events.json: sweet_sting: a choice (a button)
+msgid "Sneak past!"
+msgstr ""
+
 #. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: (snores) What? I'm not sleeping. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "*snore* …wha’? No’sleep’n’"
 msgstr "*खर्राटे* …क्या’? सो’नहीं’रहा’"
@@ -9799,6 +9897,10 @@ msgstr "डरा दिया"
 #. data/calendar.json: season
 msgid "Spring"
 msgstr "वसंत"
+
+#. data/road_events.json: wooly_herd: a choice (a button)
+msgid "Squeeze past!"
+msgstr ""
 
 msgid "Stable"
 msgstr "अस्तबल"
@@ -10865,6 +10967,10 @@ msgstr "स्थानीय लोग इससे दूर रहते ह�
 msgid "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better."
 msgstr "चारा डूब रहा है। ऊपर आती मछलियों और जेलीफ़िश से बचाने के लिए उंगली बाएँ-दाएँ सरकाएँ। बिना टकराए जितना गहरा, उतना अच्छा।"
 
+#. data/junk.json: junk_buzeta.lore (a line about it)
+msgid "The mango of the southern forests. Dried, it's a road snack all the kingdoms buy."
+msgstr ""
+
 msgid "The merchants have heard: his hearts are gone."
 msgstr "व्यापारियों ने सुन लिया: उसकी सारी साख चली गई।"
 
@@ -10931,6 +11037,10 @@ msgstr "कतार ऊब गई और ठेला जल्दी बंद
 
 msgid "The rival takes it"
 msgstr "प्रतिद्वंद्वी जीत गया"
+
+#. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
+msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
+msgstr ""
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
@@ -11843,6 +11953,10 @@ msgstr "लेन का इंतज़ार करें"
 msgid "Wait for them"
 msgstr "उनका इंतज़ार करें"
 
+#. data/road_events.json: wooly_herd: a choice (a button)
+msgid "Wait for them to move"
+msgstr ""
+
 #. data/road_events.json: bagarisa_herd: a choice (a button)
 msgid "Wait for them to pass"
 msgstr "उनके गुज़रने का इंतज़ार करें"
@@ -11898,6 +12012,10 @@ msgstr "आगे बढ़ो"
 msgid "Walk the long way round"
 msgstr "लंबा घुमावदार रास्ता लें"
 
+#. data/road_events.json: brunto: a choice (a button)
+msgid "Walk together"
+msgstr ""
+
 #. data/road_events.json: walking_skin.title (an event on the road; kid friendly, plain words)
 msgid "Walking Skin"
 msgstr "वॉकिंग स्किन"
@@ -11951,6 +12069,10 @@ msgstr "हिफ़ूना के ज़हर से बिगड़ी: ब
 #. data/road_lines.json: Sinoi mumbles on the road (night). It means: Warm… fine. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "War’…fi’ne’"
 msgstr "गरम’…ठीक’"
+
+#. data/road_events.json: big_winga: a choice (a button)
+msgid "Watch it fly"
+msgstr ""
 
 msgid "Watch the Roundie"
 msgstr "राउंडी को देखो"
@@ -12194,6 +12316,10 @@ msgstr "जंगली स्टीन"
 msgid "Wild Steen hides among weeds that look like it. Steen is a fan of seven narrow leaflets with toothed edges: tap it to pick it. A weed wastes a moment."
 msgstr "जंगली स्टीन अपने जैसी दिखने वाली खरपतवार में छिपा है। स्टीन किनारों पर दाँतेदार सात पतली पत्तियों का पंखा है: तोड़ने के लिए उस पर टैप करो। खरपतवार पर एक पल बर्बाद होता है।"
 
+#. data/road_events.json: wooly_herd.title (an event on the road; kid friendly, plain words)
+msgid "Wild Woolies"
+msgstr ""
+
 #. data/achievements.json: road_runner.about
 msgid "Win 10 land games on the road."
 msgstr "रास्ते में 10 ज़मीनी खेल जीतें।"
@@ -12315,6 +12441,10 @@ msgstr "वुड पीपल हाँकना"
 #, c-format
 msgid "Wood People left: %d"
 msgstr "बचे वुड पीपल: %d"
+
+#. data/junk.json: junk_wood_yabuca.name (junk or treasure from the World Lore)
+msgid "Wood Yabuca"
+msgstr ""
 
 #. data/routes.json: edge_lands.woodland.name (a land in the World Lore: write it as the glossary does)
 msgid "Woodland"
