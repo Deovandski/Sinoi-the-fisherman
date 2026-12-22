@@ -111,9 +111,22 @@ func _init() -> void:
 	Roundies.give(fest, {"fish": "sanbi", "value": 10}, rng)
 	_check(Achievements.is_unlocked(fest, "festival_friend"), "Festival Friend unlocks")
 	_check(Roundies.next_festival(start + 10) == Roundies.festival_start(1017) and VrakiDate.is_rest_day(Roundies.festival_start(1017)), "then it's next year's, on a Forrday too")
+	_gift_rolls()
 	if _failures == 0:
 		print("All roundie tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## A gift's thank-you is the day's roll (#636): the same in every game for the
+## day, the place and the fish's turn, another roll for the next fish.
+func _gift_rolls() -> void:
+	var save := {"play": {"day": 40}}
+	var again := {"play": {"day": 40}}
+	_check(Roundies.gift_rng(save, "Freeish").seed == Roundies.gift_rng(again, "Freeish").seed, "the same gift rolls the same in every game")
+	Roundies.visit(save, "Freeish").given = 1
+	_check(Roundies.gift_rng(save, "Freeish").seed != Roundies.gift_rng(again, "Freeish").seed, "the next fish has its own roll")
+	again.play.day = 41
+	_check(Roundies.gift_rng(again, "Freeish").seed != Roundies.gift_rng({"play": {"day": 40}}, "Freeish").seed, "and so has another day")
 
 
 func _check(ok: bool, label: String) -> void:

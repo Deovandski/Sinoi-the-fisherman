@@ -89,7 +89,12 @@ func _test_forway_loans() -> void:
 	_check(Loans.borrow_forway(save, amount), "borrowed from Forway")
 	save.pearls = amount * 2
 	Loans.pay_forway(save)
-	_check(Loans.forway_owed(save) == 0, "paid it all back")
+	_check(Loans.forway_owed(save) == 0 and Factions.points(save, "forway") == 0, "borrowed and paid back the same day: nothing earned")
+	_check(Loans.borrow_forway(save, amount), "borrowed again")
+	save.play.day = int(save.play.get("day", 1)) + 1
+	save.pearls = amount * 2
+	Loans.pay_forway(save)
+	_check(Loans.forway_owed(save) == 0, "paid it all back the next day")
 	var repaid := int(Factions.rules().forway_repaid)
 	_check(Factions.points(save, "forway") == repaid, "a loan paid off in time earns standing")
 	_check(Loans.borrow_forway(save, amount), "borrowed again")

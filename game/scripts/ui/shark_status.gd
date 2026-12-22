@@ -15,7 +15,6 @@ const PORTRAIT := Vector2(24, 26)
 ## Where the shark's head and shoulders are in his 48 x 48 frame.
 const HEAD := Rect2(12, 9, 24, 26)
 
-var _t := 0.0
 
 
 func build() -> void:
@@ -99,18 +98,14 @@ func _ask(region: String) -> void:
 	WingaMailScreen.start(self, "send", region)
 
 
-func _process(delta: float) -> void:
-	_t += delta
-	for face in find_children("*", "Control", true, false):
-		if face is _Portrait:
-			face.t = _t
-			face.queue_redraw()
-
-
 ## A loan shark's head and shoulders, flipping his pearl.
 class _Portrait extends Control:
 	var sheet: Sheet
 	var t := 0.0
+
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.1, 0.16))

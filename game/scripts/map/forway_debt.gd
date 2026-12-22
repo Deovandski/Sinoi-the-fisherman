@@ -153,8 +153,9 @@ static func paid(save: Dictionary) -> void:
 
 ## The loan is paid off. After a default his badge is clear, but Forway
 ## never lends to him again.
-static func paid_off(save: Dictionary, was_default: bool) -> void:
-	Factions.loan_repaid(save, was_default)   # standing with Forway (issue #969)
+static func paid_off(save: Dictionary, was_default: bool, same_day := false) -> void:
+	if not same_day:   # borrowed and paid back the same day costs nothing, so it earns nothing
+		Factions.loan_repaid(save, was_default)   # standing with Forway (issue #969)
 	if was_default:
 		Loans.loans(save)["forway_banned"] = true
 		Loans.loans(save)["forway_notice"] = "paid"
