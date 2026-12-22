@@ -315,10 +315,6 @@
   "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
   "t": "अल्फ़ा से आगे (शायद 0.7 या 0.8 के आसपास; कब, यह Deo बताएँगे), फ़ॉर्मेट सिर्फ़ बढ़ता है, और हर बदलाव के साथ एक चरण आता है जो पुराने सेव को अपग्रेड करता है।"
  },
- "707254d78f9b": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
-  "t": "Android ऐप का अपना वर्कफ़्लो है: गेम में हर बदलाव पर टेस्ट फ़ोनों के लिए एक डीबग APK, जिसे मौक़े पर बनी एक बार की चाबी से साइन किया जाता है। कोई कीस्टोर, पासवर्ड या दूसरा राज़ कभी रिपॉज़िटरी में नहीं होता, और रिलीज़ बिल्ड कभी CI में नहीं बनते। यही वर्कफ़्लो Google Play और Game Center के लिए उपलब्धियों के पदक बनाता है, साथ में हर भाषा वाली Play की इंपोर्ट फ़ाइल, और उन्हें APK के साथ रखता है (issue #517)। तीसरा वर्कफ़्लो गेम को Linux के लिए बनाता है, ताकि Steam रिलीज़ से पहले उसे Steam Deck पर परखा जा सके (issue #522)।"
- },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
   "t": "आपने इंजन रूम ढूँढ लिया। यह बताता है कि Sinoi the Fisherman कैसे जोड़ा गया है: इसे कौन बनाता है, आपके फ़ोन पर क्या रहता है, चौदह भाषाएँ साथ कैसे चलती हैं, और हर हिस्सा वहाँ क्यों है। पहले फ़्लोचार्ट, फिर शब्द।"
@@ -482,6 +478,10 @@
  "a071715225c9": {
   "en": "Ready to merge",
   "t": "मर्ज के लिए तैयार"
+ },
+ "a20444936f7e": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "Android ऐप का अपना वर्कफ़्लो है: गेम में हर बदलाव पर टेस्ट फ़ोनों के लिए एक डीबग APK, जिसे मौक़े पर बनी एक बार की चाबी से साइन किया जाता है। यह Gradle बिल्ड है, ताकि ऐप गेम का अपना छोटा Android प्लगइन, यानी फ़ोन का शेयर मेन्यू, साथ ले जा सके (issue #215); Gradle जो भी लाइब्रेरी लाता है, उसे रिपॉज़िटरी में रखे चेकसम से जाँचा जाता है। कोई कीस्टोर, पासवर्ड या दूसरा राज़ कभी रिपॉज़िटरी में नहीं होता, और रिलीज़ बिल्ड कभी CI में नहीं बनते। यही वर्कफ़्लो Google Play और Game Center के लिए उपलब्धियों के पदक बनाता है, साथ में हर भाषा वाली Play की इंपोर्ट फ़ाइल, और उन्हें APK के साथ रखता है (issue #517)। तीसरा वर्कफ़्लो गेम को Linux के लिए बनाता है, ताकि Steam रिलीज़ से पहले उसे Steam Deck पर परखा जा सके (issue #522)।"
  },
  "a2555f9323d2": {
   "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",

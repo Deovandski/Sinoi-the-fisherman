@@ -315,10 +315,6 @@
   "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
   "t": "A partir do alpha (provavelmente perto da 0.7 ou 0.8; Deo diz quando), o formato só cresce, e cada mudança vem com um passo que atualiza os saves mais antigos."
  },
- "707254d78f9b": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
-  "t": "O app Android tem o próprio workflow: um APK de debug para os celulares de teste a cada mudança no jogo, assinado com uma chave descartável criada na hora. Nenhum keystore, senha ou outro segredo fica no repositório, e builds de lançamento nunca são feitos na CI. O mesmo workflow desenha as medalhas das conquistas para o Google Play e o Game Center, com o arquivo de importação do Play em todos os idiomas, e as guarda junto ao APK (issue #517). Um terceiro workflow gera o jogo para Linux, para testar no Steam Deck antes do lançamento na Steam (issue #522)."
- },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
   "t": "Você achou a casa de máquinas. É assim que Sinoi the Fisherman é montado: o que faz o build, o que fica no seu celular, como catorze idiomas acompanham, e por que cada peça está ali. Fluxogramas primeiro, palavras depois."
@@ -482,6 +478,10 @@
  "a071715225c9": {
   "en": "Ready to merge",
   "t": "Pronto para merge"
+ },
+ "a20444936f7e": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "O app Android tem o próprio workflow: um APK de debug para os celulares de teste a cada mudança no jogo, assinado com uma chave descartável criada na hora. É um build com Gradle, para que o app possa levar o pequeno plugin Android do próprio jogo, o menu de compartilhar do celular (issue #215); cada biblioteca que o Gradle baixa é conferida com somas de verificação guardadas no repositório. Nenhum keystore, senha ou outro segredo fica no repositório, e builds de lançamento nunca são feitos na CI. O mesmo workflow desenha as medalhas das conquistas para o Google Play e o Game Center, com o arquivo de importação do Play em todos os idiomas, e as guarda junto ao APK (issue #517). Um terceiro workflow gera o jogo para Linux, para testar no Steam Deck antes do lançamento na Steam (issue #522)."
  },
  "a2555f9323d2": {
   "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",

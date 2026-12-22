@@ -315,10 +315,6 @@
   "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
   "t": "À partir de l’alpha (sans doute vers la 0.7 ou la 0.8 ; Deo dira quand), le format ne fait que grandir, et chaque changement s’accompagne d’une étape qui met à niveau les sauvegardes plus anciennes."
  },
- "707254d78f9b": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
-  "t": "L’appli Android a son propre workflow : un APK de débogage pour les téléphones de test à chaque changement du jeu, signé avec une clé jetable créée sur place. Aucun keystore, mot de passe ni autre secret n’est jamais dans le dépôt, et les builds de publication ne sont jamais faits en CI. Le même workflow dessine les médailles des succès pour Google Play et Game Center, avec le fichier d'import de Play dans toutes les langues, et les garde à côté de l'APK (issue #517). Un troisième workflow construit le jeu pour Linux, pour le tester sur un Steam Deck avant la sortie sur Steam (issue #522)."
- },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
   "t": "Vous avez trouvé la salle des machines. Voici comment Sinoi the Fisherman est assemblé : ce qui le construit, ce qui reste sur votre téléphone, comment quatorze langues suivent le rythme, et pourquoi chaque pièce est là. Les organigrammes d’abord, les mots ensuite."
@@ -482,6 +478,10 @@
  "a071715225c9": {
   "en": "Ready to merge",
   "t": "Prêt à fusionner"
+ },
+ "a20444936f7e": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "L’appli Android a son propre workflow : un APK de débogage pour les téléphones de test à chaque changement du jeu, signé avec une clé jetable créée sur place. C’est un build Gradle, pour que l’appli puisse embarquer le petit plugin Android du jeu, le menu de partage du téléphone (issue #215) ; chaque bibliothèque que Gradle télécharge est vérifiée à l’aide de sommes de contrôle conservées dans le dépôt. Aucun keystore, mot de passe ni autre secret n’est jamais dans le dépôt, et les builds de publication ne sont jamais faits en CI. Le même workflow dessine les médailles des succès pour Google Play et Game Center, avec le fichier d'import de Play dans toutes les langues, et les garde à côté de l'APK (issue #517). Un troisième workflow construit le jeu pour Linux, pour le tester sur un Steam Deck avant la sortie sur Steam (issue #522)."
  },
  "a2555f9323d2": {
   "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
