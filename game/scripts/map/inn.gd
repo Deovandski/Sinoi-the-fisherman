@@ -199,11 +199,6 @@ static func market_bonus(save: Dictionary) -> float:
 	return float(buff(save).get("market", 0.0))
 
 
-## Ends the buff (the next night does this through stay()).
-static func clear_buff(save: Dictionary) -> void:
-	save.play.buff = ""
-
-
 ## The buff in a few words: "+1 XP a fish, +1 fish sense".
 static func describe_buff(b: Dictionary) -> String:
 	var parts: Array[String] = []

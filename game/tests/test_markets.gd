@@ -131,7 +131,6 @@ func _test_barter() -> void:
 		bag.add_to_hand(hash_id, 0, {"fish": hash_id, "value": 30})
 	_check(is_equal_approx(Barter.have(bag, offer), float(offer.count)), "two Hash fish count as one")
 	bag.add_to_hand(want, 0, {"fish": want, "value": 3})
-	var before := bag.pieces.size()
 	var got := Barter.take(save, bag, offer)
 	_check(bool(got.ok), "the trade goes through")
 	_check(bool(Barter.offers(save, "Cruro")[0].done), "and it's done for today")

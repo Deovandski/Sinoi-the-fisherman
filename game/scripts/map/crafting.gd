@@ -600,11 +600,6 @@ static func has_lamp(save: Dictionary) -> bool:
 	return false
 
 
-## The days a Fost Lamp (its backpack data) still lights, from `day` (0: spent).
-static func lamp_days(data: Dictionary, day: int) -> int:
-	return maxi(int(data.get("until", 0)) - day, 0)
-
-
 ## What the weather adds to a fight, with the gel on (snow adds nothing).
 static func weather_difficulty(save: Dictionary, weather: String) -> float:
 	if weather == "snow" and has_gel(save):

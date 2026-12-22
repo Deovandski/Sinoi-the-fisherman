@@ -30,7 +30,6 @@ var warn := 0.0                # seconds left of the warning before one
 var _turn_in := 0.0
 var _fake := false
 var _spike_in := 0.0
-var _held_through := true
 var _lean_index := -1
 var _lean_at := Vector2.INF
 var _order: Array = []         # fingers in the order they went down

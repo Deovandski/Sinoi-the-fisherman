@@ -557,7 +557,6 @@ static func _silhouette(tex: Texture2D) -> Texture2D:
 
 
 func _draw_pixel() -> void:
-	var n := float(lanes())
 	var u_fish := _u_fish()
 	# The fish's shadow on the water while it jumps.
 	if _air > 0.0:

@@ -101,7 +101,6 @@ func _test_stranger() -> void:
 	_check(not RoadEvents.event("stranger_loan").is_empty(), "the stranger's offer is a road event")
 	var rng := RandomNumberGenerator.new()
 	var kept := 0
-	var broken := 0
 	for seed in 60:
 		rng.seed = seed
 		var save := _save(100)
@@ -118,7 +117,6 @@ func _test_stranger() -> void:
 			var before := int(save.pearls)   # less the nights' keep for Itanema (#839)
 			_check(Bank.collect_repaid(save) == lent * 3 and int(save.pearls) == before + lent * 3, "collected at an embassy")
 		else:
-			broken += 1
 			_check(Bank.take_broken(save) == [lent] and Bank.take_broken(save).is_empty(), "never returned: told once")
 	_check(kept > 10 and kept < 30, "about 1 in 3 come back (%d of 60)" % kept)
 	var poor := _save(3)

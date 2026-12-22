@@ -1109,11 +1109,6 @@ func _add_row(row: NoticeChips, always := false) -> void:
 		row.free()
 
 
-## A short number for a chip: 1234 as 1k (the sentence has the exact one).
-static func _short(n: int) -> String:
-	return str(n) if n < 1000 else "%dk" % (n / 1000)
-
-
 ## The places at Sinoi's spot as a row of icons (issue #186: the player
 ## learns the symbols; each screen says its name): the market (with a notice
 ## when it buys Hash fish), the inn or his home, the Forway embassy and the

@@ -31,7 +31,6 @@ static var open_group := ""
 var _column: VBoxContainer
 var _title: Label
 var _scroll: ScrollContainer
-var _header: DevModeHeader
 
 
 func _ready() -> void:
