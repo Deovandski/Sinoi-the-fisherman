@@ -290,8 +290,8 @@ msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "Eine freundliche Egua trabt heran und trägt eine Weile Sinois Gepäck."
 
 #. data/fish.json: botoruka.description
-msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
-msgstr "Ein rosa Flussdelfin mit Rüschenkiemen, der dir zeigt, was du sehen willst. Bleib bei seiner echten Farbe, tipp seinen echten Schatten an und bleib dann bei seiner Tiefe."
+msgid "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth."
+msgstr ""
 
 #, c-format
 msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
@@ -510,8 +510,8 @@ msgid "A line is set here. Run it from tomorrow, for %d days, before the catch r
 msgstr "Hier ist eine Leine ausgelegt. Hol sie ab morgen ein, %d Tage lang, bevor der Fang verdirbt."
 
 #. data/fish.json: tobilula.description
-msgid "A little flying fish. Keep it inside the wave as it skims and dives."
-msgstr "Ein kleiner fliegender Fisch. Halt ihn in der Welle, während er gleitet und taucht."
+msgid "A little flying fish. Keep it inside the wave as it skims and dives, then scoop it out of the leaping swarm."
+msgstr ""
 
 #. data/fish.json: hotasol.description
 msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
@@ -1186,8 +1186,8 @@ msgid "An active, touch-first pixel-art fishing game set in the world of #Husban
 msgstr "Ein aktives Pixel-Art-Angelspiel für Touchscreens, angesiedelt in der Welt von #HusbandOutWorld."
 
 #. data/fish.json: luchuka.description
-msgid "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps."
-msgstr "Ein Lauerjäger im Schilf. Schneid ihn aus dem Kraut und kescher ihn, wenn er springt."
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then tempt it into one last strike."
+msgstr ""
 
 #, c-format
 msgid "An answer should fly back in about %d day."
@@ -5356,6 +5356,9 @@ msgstr "Halte auf der Bahn"
 msgid "Hold on tight"
 msgstr "Gut festhalten"
 
+msgid "Hold still…"
+msgstr ""
+
 msgid "Hold to gather the net"
 msgstr "Halten, um das Netz zu raffen"
 
@@ -5696,6 +5699,9 @@ msgstr "Er ist entwischt"
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "Er spreizt seine Flügelflossen, schießt aus dem Wasser und liefert sich mit deinem Schiff ein Rennen, Säge voran, bis er müde zurückplumpst."
+
+msgid "It struck!"
+msgstr ""
 
 #. data/fish.json: tainhamu.lore
 msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
@@ -6166,6 +6172,9 @@ msgstr "Stufe %d: ein Fertigkeitspunkt zu vergeben"
 #, c-format
 msgid "Level up! Level %d"
 msgstr "Stufe gestiegen! Stufe %d"
+
+msgid "Level with its eyes"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Let's move. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’mov’"
@@ -9636,6 +9645,10 @@ msgstr "Schieb den Kescher"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
 msgstr "Schieb den Streifen links rauf und runter, damit der Köder in der Tiefenbahn des Fisches bleibt, und halt Halten unter dem Kasten gedrückt. Wo die Bahn abbricht (X), lass los; wo sie wiederkommt (>), such sie und halt wieder."
 
+#. data/fight_modes.json: tempt_fish.hint
+msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "Zieh den Finger in Pfeilrichtung um die Scheibe, um einzuholen. Wenn der Fisch flieht, wird der Rand rot: nachlassen, sonst reißt die Schnur. Schwimmt er auf dich zu, kurbel schnell!"
@@ -10566,6 +10579,10 @@ msgstr "Es ihnen sagen"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 msgid "Tell them the truth, slowly"
 msgstr "Ihnen langsam die Wahrheit sagen"
+
+#. data/fight_modes.json: tempt_fish.name
+msgid "Tempt the Fish"
+msgstr ""
 
 msgid "Tent"
 msgstr "Zelt"
@@ -11557,6 +11574,9 @@ msgstr "Zu viele Boote sind auf die Felsen gelaufen. Für diese Schicht zahlt de
 msgid "Too much water: it sputters"
 msgstr "Zu viel Wasser: Er stottert"
 
+msgid "Too much!"
+msgstr ""
+
 msgid "Too much! It left."
 msgstr "Zu viel! Er ist weg."
 
@@ -11814,6 +11834,9 @@ msgstr "Zwillingsdrift"
 #. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Twin Lakes Cup"
 msgstr "Zwillingsseen-Pokal"
+
+msgid "Twitch it"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."

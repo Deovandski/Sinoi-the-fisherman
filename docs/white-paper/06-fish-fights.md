@@ -224,6 +224,10 @@ The mini game review of 2026-12-22 found 26 fishing games next to 45 land and cr
 | --- | --- | --- | --- |
 | Tarukapa | Line Guard | Bow to It | it drags drinking Eguas under, "until you bow" |
 | Serrame | Line Guard | Bow to It | it launches out of the water and races your ship |
+| Botoruka | Scale Colours | Tempt the Fish | a charming stranger, on its own terms |
+| Luchuka | Net Sweep | Tempt the Fish | an ambush hunter that lies in the reeds like a log |
+| Hash Galokamp | Coral Spiral | Tempt the Fish | a fighter: it only needs provoking |
+| Tobilula | (new second section) | Net Sweep | hundreds of them burst out of the waves at once |
 
 ## The fish test screen
 

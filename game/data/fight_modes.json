@@ -357,6 +357,16 @@
 			"tuning": {"swim": [1.9, 1.3], "warn": [0.8, 0.45], "fake": [0, 0.35], "air": [1.3, 0.95], "react": [0.5, 0.28], "catch": [0.7, 0.4], "double": [0, 0.4], "hold": [0.03, 0.025], "slack": [0.04, 0.06], "fill": [0.16, 0.13], "snap": [0.08, 0.13]}
 		},
 		{
+			"id": "tempt_fish",
+			"name": "Tempt the Fish",
+			"script": "res://scripts/fight/modes/tempt_fish.gd",
+			"fingers": 1,
+			"kind": "slide",
+			"gap": 0,
+			"hint": "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off.",
+			"tuning": {"level": [15, 11], "tease": [0.14, 0.135], "bored": [0.05, 0.1], "wild": [8, 7], "swim": [5, 12], "patience": [2.6, 1.7], "still": [0.45, 0.6], "jerk": 3.0, "lure": 260, "pad_speed": 90, "fill": [0.26, 0.27], "spook": [0.06, 0.1], "drain": [0.012, 0.02]}
+		},
+		{
 			"id": "net_it",
 			"name": "Net It",
 			"script": "res://scripts/fight/modes/net_it.gd",

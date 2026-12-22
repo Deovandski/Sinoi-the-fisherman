@@ -323,7 +323,7 @@ msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr ""
 
 #. data/fish.json: botoruka.description
-msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
+msgid "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth."
 msgstr ""
 
 #: scripts/sinoi_screen.gd
@@ -562,7 +562,7 @@ msgid "A line is set here. Run it from tomorrow, for %d days, before the catch r
 msgstr ""
 
 #. data/fish.json: tobilula.description
-msgid "A little flying fish. Keep it inside the wave as it skims and dives."
+msgid "A little flying fish. Keep it inside the wave as it skims and dives, then scoop it out of the leaping swarm."
 msgstr ""
 
 #. data/fish.json: hotasol.description
@@ -1312,7 +1312,7 @@ msgid "An active, touch-first pixel-art fishing game set in the world of #Husban
 msgstr ""
 
 #. data/fish.json: luchuka.description
-msgid "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps."
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then tempt it into one last strike."
 msgstr ""
 
 #: scripts/winga_mail_screen.gd
@@ -6131,6 +6131,10 @@ msgstr ""
 msgid "Hold on tight"
 msgstr ""
 
+#: scripts/fight/modes/tempt_fish.gd
+msgid "Hold still…"
+msgstr ""
+
 #: scripts/fight/modes/cast_net.gd
 msgid "Hold to gather the net"
 msgstr ""
@@ -6544,6 +6548,10 @@ msgstr ""
 
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
+msgstr ""
+
+#: scripts/fight/modes/tempt_fish.gd
+msgid "It struck!"
 msgstr ""
 
 #. data/fish.json: tainhamu.lore
@@ -7109,6 +7117,10 @@ msgstr ""
 #: scripts/ui/scientist_panel.gd
 #, c-format
 msgid "Level up! Level %d"
+msgstr ""
+
+#: scripts/fight/modes/tempt_fish.gd
+msgid "Level with its eyes"
 msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Let's move. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -11243,6 +11255,10 @@ msgstr ""
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
 msgstr ""
 
+#. data/fight_modes.json: tempt_fish.hint
+msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr ""
@@ -12313,6 +12329,10 @@ msgstr ""
 
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 msgid "Tell them the truth, slowly"
+msgstr ""
+
+#. data/fight_modes.json: tempt_fish.name
+msgid "Tempt the Fish"
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -13474,6 +13494,10 @@ msgstr ""
 msgid "Too much water: it sputters"
 msgstr ""
 
+#: scripts/fight/modes/tempt_fish.gd
+msgid "Too much!"
+msgstr ""
+
 #: scripts/fight/modes/chum_line.gd
 msgid "Too much! It left."
 msgstr ""
@@ -13784,6 +13808,10 @@ msgstr ""
 
 #. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Twin Lakes Cup"
+msgstr ""
+
+#: scripts/fight/modes/tempt_fish.gd
+msgid "Twitch it"
 msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)

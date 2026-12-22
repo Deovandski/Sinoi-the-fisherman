@@ -290,8 +290,8 @@ msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "一匹友好的埃瓜小跑过来，帮西诺伊驮了一阵行李。"
 
 #. data/fish.json: botoruka.description
-msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
-msgstr "一只粉色、长着褶鳃的河豚，让你看到你想看的东西。守住它真正的颜色，点中它真正的影子，再守住它的深度。"
+msgid "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth."
+msgstr ""
 
 #, c-format
 msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
@@ -510,8 +510,8 @@ msgid "A line is set here. Run it from tomorrow, for %d days, before the catch r
 msgstr "这里下了一条延绳。从明天起%d天内收上来，别等渔获烂掉。"
 
 #. data/fish.json: tobilula.description
-msgid "A little flying fish. Keep it inside the wave as it skims and dives."
-msgstr "小小的飞鱼。在它掠过和潜下时，把它留在浪里。"
+msgid "A little flying fish. Keep it inside the wave as it skims and dives, then scoop it out of the leaping swarm."
+msgstr ""
 
 #. data/fish.json: hotasol.description
 msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
@@ -1184,8 +1184,8 @@ msgid "An active, touch-first pixel-art fishing game set in the world of #Husban
 msgstr "一款以动作为主、为触屏打造的像素风钓鱼游戏，故事发生在 #HusbandOutWorld 的世界里。"
 
 #. data/fish.json: luchuka.description
-msgid "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps."
-msgstr "芦苇丛中的伏击猎手。把它从水草中割出来，再趁它跃起时一把捞起。"
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then tempt it into one last strike."
+msgstr ""
 
 #, c-format
 msgid "An answer should fly back in about %d day."
@@ -5310,6 +5310,9 @@ msgstr "在水道上按住"
 msgid "Hold on tight"
 msgstr "抓紧了"
 
+msgid "Hold still…"
+msgstr ""
+
 msgid "Hold to gather the net"
 msgstr "按住把网收拢"
 
@@ -5650,6 +5653,9 @@ msgstr "它溜走了"
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "它展开翼鳍，跃出水面，锯子朝前和你的船赛跑，直到累了才扑通落回去。"
+
+msgid "It struck!"
+msgstr ""
 
 #. data/fish.json: tainhamu.lore
 msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
@@ -6119,6 +6125,9 @@ msgstr "%d 级：有一个技能点可用"
 #, c-format
 msgid "Level up! Level %d"
 msgstr "升级了！等级 %d"
+
+msgid "Level with its eyes"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Let's move. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’mov’"
@@ -9576,6 +9585,10 @@ msgstr "滑动抄网"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
 msgstr "在左边的滑条上上下滑动，让鱼饵保持在鱼的深度通道里，同时按住框下方的“按住”。通道断开处（X）松手；通道重新出现处（>）找到它，再按住。"
 
+#. data/fight_modes.json: tempt_fish.hint
+msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "手指顺着箭头的方向绕着圆盘滑动来收线。鱼逃跑时边缘变红：放松，不然线会断。鱼朝你游来时，快速猛摇！"
@@ -10505,6 +10518,10 @@ msgstr "告诉他们"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 msgid "Tell them the truth, slowly"
 msgstr "慢慢说出实话"
+
+#. data/fight_modes.json: tempt_fish.name
+msgid "Tempt the Fish"
+msgstr ""
 
 msgid "Tent"
 msgstr "帐篷"
@@ -11495,6 +11512,9 @@ msgstr "撞礁的船太多了。这一班看守一分钱也不付。"
 msgid "Too much water: it sputters"
 msgstr "水太多：光在闪"
 
+msgid "Too much!"
+msgstr ""
+
 msgid "Too much! It left."
 msgstr "太多了！它走了。"
 
@@ -11752,6 +11772,9 @@ msgstr "双指漂移"
 #. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Twin Lakes Cup"
 msgstr "双子湖杯"
+
+msgid "Twitch it"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."

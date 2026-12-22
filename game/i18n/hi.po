@@ -290,8 +290,8 @@ msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "एक दोस्ताना एगुआ दुलकी चाल से आती है और कुछ देर सिनोई का सामान ढोती है।"
 
 #. data/fish.json: botoruka.description
-msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
-msgstr "झालरदार गलफड़ों वाली गुलाबी नदी डॉल्फ़िन, जो वही दिखाती है जो तुम देखना चाहते हो। उसके असली रंग पर टिको, उसकी असली परछाईं पर टैप करो, फिर उसकी गहराई पर टिको।"
+msgid "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth."
+msgstr ""
 
 #, c-format
 msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
@@ -510,8 +510,8 @@ msgid "A line is set here. Run it from tomorrow, for %d days, before the catch r
 msgstr "यहाँ एक कटिया-डोरी लगी है। कल से %d दिन के भीतर उसे खींच लो, इससे पहले कि पकड़ सड़ जाए।"
 
 #. data/fish.json: tobilula.description
-msgid "A little flying fish. Keep it inside the wave as it skims and dives."
-msgstr "छोटी उड़न मछली। सरकते और डूबते हुए उसे लहर के अंदर रखो।"
+msgid "A little flying fish. Keep it inside the wave as it skims and dives, then scoop it out of the leaping swarm."
+msgstr ""
 
 #. data/fish.json: hotasol.description
 msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
@@ -1186,8 +1186,8 @@ msgid "An active, touch-first pixel-art fishing game set in the world of #Husban
 msgstr "#HusbandOutWorld की दुनिया में बसा एक सक्रिय, टच-फ़र्स्ट पिक्सेल-आर्ट मछली पकड़ने का गेम।"
 
 #. data/fish.json: luchuka.description
-msgid "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps."
-msgstr "सरकंडों में घात लगाने वाली शिकारी। उसे खरपतवार से काटकर निकालो, फिर उछलते समय समेट लो।"
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then tempt it into one last strike."
+msgstr ""
 
 #, c-format
 msgid "An answer should fly back in about %d day."
@@ -5356,6 +5356,9 @@ msgstr "लेन पर दबाए रखें"
 msgid "Hold on tight"
 msgstr "कसकर पकड़ें"
 
+msgid "Hold still…"
+msgstr ""
+
 msgid "Hold to gather the net"
 msgstr "जाल समेटने के लिए दबाए रखो"
 
@@ -5696,6 +5699,9 @@ msgstr "वह फिसल गई"
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "वह पंख जैसे पर फैलाकर पानी से उछलती है और आरा आगे करके तुम्हारे जहाज़ से होड़ लगाती है, जब तक थककर गिर न जाए।"
+
+msgid "It struck!"
+msgstr ""
 
 #. data/fish.json: tainhamu.lore
 msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
@@ -6166,6 +6172,9 @@ msgstr "स्तर %d: एक स्किल पॉइंट ख़र्च 
 #, c-format
 msgid "Level up! Level %d"
 msgstr "लेवल बढ़ा! लेवल %d"
+
+msgid "Level with its eyes"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Let's move. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’mov’"
@@ -9636,6 +9645,10 @@ msgstr "जाल खिसकाओ"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
 msgstr "बाईं पट्टी पर ऊपर-नीचे सरकाएँ ताकि चारा मछली की गहराई वाली लेन के अंदर रहे, और बॉक्स के नीचे «दबाए रखें» को दबाए रखें। जहाँ लेन टूटे (X), छोड़ दें; जहाँ वह लौटे (>), उसे ढूँढें और फिर दबाए रखें।"
 
+#. data/fight_modes.json: tempt_fish.hint
+msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "डोर लपेटने के लिए उँगली को तीरों की दिशा में डिस्क के चारों ओर फेरें। मछली भागे तो किनारा लाल हो जाता है: ढील दें वरना डोर टूट जाएगी। जब वह आपकी ओर तैरे, तेज़ी से घुमाएँ!"
@@ -10566,6 +10579,10 @@ msgstr "उन्हें बता दें"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 msgid "Tell them the truth, slowly"
 msgstr "धीरे-धीरे सच बताएँ"
+
+#. data/fight_modes.json: tempt_fish.name
+msgid "Tempt the Fish"
+msgstr ""
 
 msgid "Tent"
 msgstr "तंबू"
@@ -11557,6 +11574,9 @@ msgstr "बहुत सारी नावें चट्टानों स�
 msgid "Too much water: it sputters"
 msgstr "बहुत ज़्यादा पानी: रोशनी टिमटिमा रही है"
 
+msgid "Too much!"
+msgstr ""
+
 msgid "Too much! It left."
 msgstr "बहुत ज़्यादा! वह चली गई।"
 
@@ -11814,6 +11834,9 @@ msgstr "जुड़वाँ बहाव"
 #. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Twin Lakes Cup"
 msgstr "जुड़वाँ झीलें कप"
+
+msgid "Twitch it"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."

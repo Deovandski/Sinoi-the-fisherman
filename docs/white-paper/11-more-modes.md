@@ -237,6 +237,18 @@ From the mini game review of 2026-12-22 (item N3), approved by Deovandski ("go f
 
 ![Bow to It in the LCD and full-colour looks: a shadow rising under its ring with the line tight, then the fish in the air with the line slack.](img/2026-12-22-bow-to-it.png)
 
+## Tempt the Fish ([#1024](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1024))
+
+From the mini game review of 2026-12-22 (item N1), approved by Deovandski ("go for it all"). Working a lure in front of a fish you can see, which nothing in the fight box did. Mode id `tempt_fish`.
+- **How it plays:** slide up and down to bring the lure level with the fish's eyes, and twitch it there. Each twitch raises its interest (the bar over its head). When the bar is full its mouth opens: hold still, a ring closes round the lure, and it strikes. Too much twitching, before or after, puts it off: it turns away and the meter drains. Twitches at the wrong depth do nothing.
+- **Harder:** it drifts up and down more, its eye level is narrower, it bores sooner, and it's easier to put off. Its eye level is drawn in up to difficulty 5.
+- **Touch, controller, keyboard:** one finger, only its height counts, so it can stay at the edge clear of the picture (a Slide game). A controller moves the lure with the stick, the keyboard with its arrows. **Generous timing** widens the eye level.
+- **Not Depth Lane** (stay on a line) **or Chum Line** (count your taps): this reads a mood.
+- **Net Sweep moved** from the Luchuka to the Tobilula, as a second section: hundreds of them burst out of the waves at once.
+- **Balance** (the CPU player, 6 fights a cell): caught by nearly every skill at every difficulty, in 15 to 29 seconds. Claude's first numbers in `fight_modes.json`.
+
+![Tempt the Fish in the LCD and full-colour looks: the fish striking the lure, and the lure held still while the ring closes.](img/2026-12-22-tempt-fish.png)
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

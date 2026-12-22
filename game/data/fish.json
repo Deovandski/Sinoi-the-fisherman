@@ -289,9 +289,10 @@
 			"curve": "climb",
 			"region": "Newland Crossing, Aldemeri Reach and Eastreach",
 			"lore": "Sometimes the waves explode into hundreds of little blue fish buzzing over the water on four clear wings. A Magatum is chasing them.",
-			"description": "A little flying fish. Keep it inside the wave as it skims and dives.",
+			"description": "A little flying fish. Keep it inside the wave as it skims and dives, then scoop it out of the leaping swarm.",
 			"sections": [
-				{"mode": "leap_hold", "difficulty": [0.1, 0.25]}
+				{"mode": "leap_hold", "difficulty": [0.1, 0.25]},
+				{"mode": "net_sweep", "difficulty": [0.1, 0.25]}
 			]
 		},
 		{
@@ -453,10 +454,10 @@
 			"curve": "climb",
 			"region": "Forkwaters and Freeish Bay",
 			"lore": "It lies in the reeds like a log with teeth. Freeish grandmothers say it grants a wish if you let it go. It doesn't. It bites.",
-			"description": "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps.",
+			"description": "An ambush hunter of the reeds. Cut it out of the weeds, then tempt it into one last strike.",
 			"sections": [
 				{"mode": "weed_cut", "difficulty": [0.3, 0.5], "skill": "stillwater"},
-				{"mode": "net_sweep", "difficulty": [0.35, 0.55]},
+				{"mode": "tempt_fish", "difficulty": [0.35, 0.55]},
 				{"mode": "net_it", "difficulty": [0.35, 0.55]}
 			]
 		},
@@ -668,9 +669,9 @@
 			"curve": "climb",
 			"region": "Shared Delta, Forkwaters and Deltamouth",
 			"lore": "Every Deltacross party has a story about a charming stranger who left before dawn. The locals blame the Botoruka.",
-			"description": "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth.",
+			"description": "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth.",
 			"sections": [
-				{"mode": "scale_colours", "difficulty": [0.45, 0.65]},
+				{"mode": "tempt_fish", "difficulty": [0.45, 0.65]},
 				{"mode": "shadow_taps", "difficulty": [0.5, 0.7]},
 				{"mode": "depth_lane", "difficulty": [0.5, 0.7]},
 				{"mode": "net_it", "difficulty": [0.5, 0.7]}
@@ -914,7 +915,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "twin_drift", "difficulty": [0.35, 0.5]},
-				{"mode": "coral_spiral", "difficulty": [0.35, 0.5]}
+				{"mode": "tempt_fish", "difficulty": [0.35, 0.5]}
 			]
 		},
 		{
@@ -1093,7 +1094,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "weed_cut", "difficulty": [0.55, 0.75], "skill": "stillwater"},
-				{"mode": "net_sweep", "difficulty": [0.6, 0.8]},
+				{"mode": "tempt_fish", "difficulty": [0.6, 0.8]},
 				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
 		},
@@ -1294,7 +1295,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "scale_colours", "difficulty": [0.7, 0.9]},
+				{"mode": "tempt_fish", "difficulty": [0.7, 0.9]},
 				{"mode": "shadow_taps", "difficulty": [0.75, 0.95]},
 				{"mode": "depth_lane", "difficulty": [0.75, 0.95]},
 				{"mode": "net_it", "difficulty": [0.75, 0.95]}

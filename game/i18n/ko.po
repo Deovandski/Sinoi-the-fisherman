@@ -290,8 +290,8 @@ msgid "A friendly Egua trots up and carries Sinoi's pack for a while."
 msgstr "다정한 에구아가 종종걸음으로 와서 한동안 시노이의 짐을 들어 줘요."
 
 #. data/fish.json: botoruka.description
-msgid "A frilly pink river dolphin that shows you what you want to see. Keep to its true colour, tap its true shadow, then keep to its depth."
-msgstr "보고 싶은 것을 보여 주는, 주름 아가미가 달린 분홍 강돌고래. 진짜 색을 지키고, 진짜 그림자를 탭하고, 깊이를 지키세요."
+msgid "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth."
+msgstr ""
 
 #, c-format
 msgid "A full battery lasts %d timehunks of fishing (+%d a point)."
@@ -510,8 +510,8 @@ msgid "A line is set here. Run it from tomorrow, for %d days, before the catch r
 msgstr "여기에 주낙을 놓아 두었다. 내일부터 %d일 안에, 잡힌 게 썩기 전에 걷어 올리자."
 
 #. data/fish.json: tobilula.description
-msgid "A little flying fish. Keep it inside the wave as it skims and dives."
-msgstr "작은 날치. 수면을 스치고 잠기는 동안 물결 안에 두세요."
+msgid "A little flying fish. Keep it inside the wave as it skims and dives, then scoop it out of the leaping swarm."
+msgstr ""
 
 #. data/fish.json: hotasol.description
 msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
@@ -1184,8 +1184,8 @@ msgid "An active, touch-first pixel-art fishing game set in the world of #Husban
 msgstr "#HusbandOutWorld 세계를 배경으로 한, 액티브하고 터치 중심인 픽셀 아트 낚시 게임."
 
 #. data/fish.json: luchuka.description
-msgid "An ambush hunter of the reeds. Cut it out of the weeds, then scoop it up as it leaps."
-msgstr "갈대 속의 매복 사냥꾼. 수초에서 잘라 내고, 뛰어오를 때 건져 올리세요."
+msgid "An ambush hunter of the reeds. Cut it out of the weeds, then tempt it into one last strike."
+msgstr ""
 
 #, c-format
 msgid "An answer should fly back in about %d day."
@@ -5310,6 +5310,9 @@ msgstr "길 위에서 누르고 있어요"
 msgid "Hold on tight"
 msgstr "꽉 잡기"
 
+msgid "Hold still…"
+msgstr ""
+
 msgid "Hold to gather the net"
 msgstr "길게 눌러 그물 모으기"
 
@@ -5650,6 +5653,9 @@ msgstr "놓쳤다"
 #. data/fish.json: serrame.lore
 msgid "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back."
 msgstr "날개 지느러미를 펴고 물 밖으로 솟아 톱을 앞세워 배와 경주해요. 지치면 철퍼덕 떨어져요."
+
+msgid "It struck!"
+msgstr ""
 
 #. data/fish.json: tainhamu.lore
 msgid "It stuffs its cheek pouch until it's twice its size. Sanbi's dock kids cut them open and find lost rings and Pearls."
@@ -6119,6 +6125,9 @@ msgstr "레벨 %d: 쓸 수 있는 스킬 포인트"
 #, c-format
 msgid "Level up! Level %d"
 msgstr "레벨 업! 레벨 %d"
+
+msgid "Level with its eyes"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Let's move. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Le’s’mov’"
@@ -9576,6 +9585,10 @@ msgstr "뜰채를 밀어"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
 msgstr "왼쪽 띠를 위아래로 밀어 미끼를 물고기의 깊이 레인 안에 두고, 상자 아래의 '누르기'를 계속 누르세요. 레인이 끊기는 곳(X)에서는 손을 떼고, 다시 나타나는 곳(>)에서 찾아 다시 누르세요."
 
+#. data/fight_modes.json: tempt_fish.hint
+msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
 #. data/fight_modes.json: reel_spin.hint
 msgid "Slide your finger around the disc the way the arrows go to reel. When the fish runs, the rim turns red: ease off or the line snaps. When it swims at you, crank fast!"
 msgstr "화살표 방향으로 원판 위에서 손가락을 돌려 감아요. 물고기가 도망치면 테두리가 빨개져요: 힘을 빼지 않으면 줄이 끊어져요. 물고기가 다가오면 빠르게 감아요!"
@@ -10505,6 +10518,10 @@ msgstr "말해 주기"
 #. data/road_events.json: bagarisa_brothers: a choice (a button)
 msgid "Tell them the truth, slowly"
 msgstr "천천히 사실대로 말하기"
+
+#. data/fight_modes.json: tempt_fish.name
+msgid "Tempt the Fish"
+msgstr ""
 
 msgid "Tent"
 msgstr "텐트"
@@ -11495,6 +11512,9 @@ msgstr "바위에 부딪힌 배가 너무 많다. 이번 근무는 보수가 없
 msgid "Too much water: it sputters"
 msgstr "물이 너무 많다: 빛이 깜빡인다"
 
+msgid "Too much!"
+msgstr ""
+
 msgid "Too much! It left."
 msgstr "너무 많아! 가 버렸다."
 
@@ -11752,6 +11772,9 @@ msgstr "트윈 드리프트"
 #. data/competitions.json: twin_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Twin Lakes Cup"
 msgstr "쌍둥이 호수 컵"
+
+msgid "Twitch it"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."

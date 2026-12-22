@@ -12,6 +12,7 @@ var _failures := 0
 
 func _init() -> void:
 	_test_bow_to_it()
+	_test_tempt_fish()
 	if _failures == 0:
 		print("All review fish game tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -37,6 +38,31 @@ func _test_bow_to_it() -> void:
 	var slack = FightCatalog.create("bow_to_it", SIDE, {"seed": 2}, 0.3)
 	_check(slack.step(DT, {}) < 0.0, "bow to it: a slack line while it swims drains")
 	_check(_fish_on("bow_to_it").has("tarukapa") and _fish_on("bow_to_it").has("hash_serrame"), "bow to it: the Tarukapa and the Serrame fight with it")
+
+
+## Tempt the Fish (#1024): twitch at its eyes, not too much, then hold still.
+func _test_tempt_fish() -> void:
+	var at_eyes = FightCatalog.create("tempt_fish", SIDE, {"seed": 3}, 0.3)
+	var far = FightCatalog.create("tempt_fish", SIDE, {"seed": 3}, 0.3)
+	for f in 60:
+		var wiggle := sin(f * 0.2) * 6.0
+		at_eyes.step(DT, {0: Vector2(100, at_eyes.eye + wiggle)})
+		far.step(DT, {0: Vector2(100, (100.0 if far.eye < 60.0 else 25.0) + wiggle)})
+	_check(at_eyes.interest > 0.2 and far.interest <= 0.0, "tempt the fish: only twitches at its eyes tempt it (%.2f, %.2f)" % [at_eyes.interest, far.interest])
+	var wild = FightCatalog.create("tempt_fish", SIDE, {"seed": 3, "tease": 0.0}, 0.3)
+	var worst := 0.0
+	for f in 120:
+		worst = minf(worst, wild.step(DT, {0: Vector2(100, wild.eye + (6.0 if f % 8 < 4 else -6.0))}))
+	_check(worst <= -wild.num("spook", 1.0), "tempt the fish: too much twitching puts it off")
+	var ready = FightCatalog.create("tempt_fish", SIDE, {"seed": 3}, 0.3)
+	ready.mood = 1   # READY
+	ready.left = 2.0
+	ready.lure = ready.eye
+	var got := 0.0
+	for f in 90:
+		got = maxf(got, ready.step(DT, {0: Vector2(100, ready.eye)}))
+	_check(got > ready.num("fill", 1.0) * 0.9, "tempt the fish: holding still, it strikes (%.2f)" % got)
+	_check(_fish_on("tempt_fish").has("luchuka") and _fish_on("net_sweep").has("tobilula"), "tempt the fish: the Luchuka's, and Net Sweep went to the Tobilula")
 
 
 func _check(ok: bool, what: String) -> void:
