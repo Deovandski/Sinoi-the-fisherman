@@ -3,6 +3,7 @@
 		"Events on the road between towns (issue #253; Deovandski, 2026-12-04: option B, 'Have events roll like weather', a new skill 'danger sense', 'Lost can be money, tackle, fish and experience.",
 		"Also energy', travel takes days, and every West March group but one, since the game is for all ages).",
 		"Adapted from the Vraki West March campaign's 'Events & Encounters' (one d12 table per region, a d6 roll per circle on long trips: 1 encounter, 2 a sign or omen) and its rumours; each event's 'source' names the row it comes from.",
+		"The regions are the campaign's region tables, named after the lore's regions since West March #103 (issue #1017): each event that named an old table names every table its roads went to (Forway Plains & Roads: The Plains, Delta & Sanbi Forests and Lakes & Rivers; Sanbi Coast & Swamps: Cruro Swamps & Sanbi Coast and Lakes & Rivers; Desert: Gandew Desert and Fuhrair Mountains; Freeish Forests: also Fuhrair Mountains; Hifuna & the Far North: Hifuna), so no road lost one, and a 'source' names the row in the table's new name.",
 		"The game's version is its own: plain words, kid friendly, and losses a fisherman can take.",
 		"Each circle rolls once, from the day, the road and the circle (scripts/map/road_events.gd), like the weather, so reloading changes nothing and Danger sense can see it coming.",
 		"'chances': per circle, an encounter or else an omen (10% an encounter: Deovandski, 2026-12-04, issue #260, 'with ebbs and flows depending on the season.",
@@ -93,7 +94,7 @@
 		{"item": "junk_cocona", "lore": "Cocona", "count": [1, 1]},
 		{"item": "junk_gosutam", "lore": "Gosutam", "count": [1, 2]},
 		{"item": "junk_girdol_flowers", "lore": "Girdol", "count": [1, 3]},
-		{"item": "junk_grubs", "regions": ["Forway Plains & Roads", "Freeish Forests", "Sanbi Coast & Swamps"], "count": [1, 2]},
+		{"item": "junk_grubs", "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Freeish Forests", "Fuhrair Mountains", "Cruro Swamps & Sanbi Coast"], "count": [1, 2]},
 		{"item": "junk_lehuj", "lore": "Lehuj", "count": [1, 2]},
 		{"item": "junk_emerenthy", "lore": "Emerenthy", "count": [1, 3]},
 		{"item": "junk_buzeta", "lore": "Buzeta", "count": [1, 2]},
@@ -109,7 +110,7 @@
 	},
 	"events": [
 		{
-			"id": "bandit_leftovers", "kind": "bandits", "weight": 0.35, "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests"], "source": "A friend of Deovandski's and Deovandski, 2026-12-05 (issue #279)",
+			"id": "bandit_leftovers", "kind": "bandits", "weight": 0.35, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "Fuhrair Mountains", "Freeish Forests"], "source": "A friend of Deovandski's and Deovandski, 2026-12-05 (issue #279)",
 			"title": "A bandit camp, left behind", "text": "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap.",
 			"choices": [
 				{"text": "Go through it all", "play": "sneak_across", "win": {"egua": "child", "pearls": 15, "loot": [{"item": "junk", "count": [1, 2], "chance": 0.7}]}, "lose": {"pearls_pct": 10, "min": 10}},
@@ -117,7 +118,7 @@
 			]
 		},
 		{
-			"id": "merchants_camp", "kind": "people", "good": true, "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Deovandski, 2026-12-04 (issue #260)",
+			"id": "merchants_camp", "kind": "people", "good": true, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "Fuhrair Mountains", "Freeish Forests", "Hifuna"], "source": "Deovandski, 2026-12-04 (issue #260)",
 			"title": "Travelling merchants", "text": "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire.",
 			"choices": [
 				{"text": "Stay at their campfire tonight", "do": {"camp": "merchants"}},
@@ -125,7 +126,7 @@
 			]
 		},
 		{
-			"id": "bagarisa_herd", "kind": "fauna", "lore": "Bagarisa", "source": "Forway Plains & Roads 1",
+			"id": "bagarisa_herd", "kind": "fauna", "lore": "Bagarisa", "source": "The Plains 1",
 			"title": "A Bagarisa herd", "text": "A herd of Bagarisa blocks the road. They smell terrible and don't want to move.",
 			"choices": [
 				{"text": "Wait for them to pass", "do": {"energy": -1}},
@@ -133,7 +134,7 @@
 			]
 		},
 		{
-			"id": "blue_wozens", "kind": "bandits", "faction": "blue-wozens", "source": "Forway Plains & Roads 2",
+			"id": "blue_wozens", "kind": "bandits", "faction": "blue-wozens", "source": "The Plains 2",
 			"title": "The Blue Wozens", "text": "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight.",
 			"choices": [
 				{"text": "Pay them", "do": {"pearls_pct": 0.15, "min": 3}, "standing": {"wozens": 1}},
@@ -145,7 +146,7 @@
 			"kind": "bandits",
 			"faction": "blue-wozens",
 			"weight": 0.5,
-			"source": "Forway Plains & Roads 2, at night (issue #754)",
+			"source": "The Plains 2, at night (issue #754)",
 			"title": "The Blue Wozens at night",
 			"text": "Blue hats creep round Sinoi's camp in the dark, after his balls.",
 			"choices": [
@@ -156,7 +157,7 @@
 		{
 			"id": "nari_smoke",
 			"kind": "bandits",
-			"regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps"],
+			"regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast"],
 			"weight": 0.7,
 			"source": "Deovandski, 2026-12-13 (issue #766); the Nari signal bombs (Science - Nari Bombs.md)",
 			"title": "Smoke over the road",
@@ -167,7 +168,7 @@
 			]
 		},
 		{
-			"id": "forway_patrol", "kind": "people", "regions": ["Forway Plains & Roads"], "source": "Forway Plains & Roads 3",
+			"id": "forway_patrol", "kind": "people", "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers"], "source": "The Plains 3",
 			"title": "A Forway patrol", "text": "Forway guards stop Sinoi and ask to see his badge. It takes a long time.",
 			"choices": [
 				{"text": "Wait for them", "do": {"energy": -1}, "standing": {"forway": 1}},
@@ -175,7 +176,7 @@
 			]
 		},
 		{
-			"id": "stray_egua", "kind": "fauna", "good": true, "lore": "Egua", "source": "Forway Plains & Roads 12",
+			"id": "stray_egua", "kind": "fauna", "good": true, "lore": "Egua", "source": "The Plains 12",
 			"title": "A stray Egua", "text": "A friendly Egua trots up and carries Sinoi's pack for a while.",
 			"choices": [
 				{"text": "Pat it", "do": {"energy": 1}}
@@ -217,7 +218,7 @@
 			]
 		},
 		{
-			"id": "village_festival", "kind": "people", "good": true, "regions": ["Freeish Forests"], "source": "Freeish Forests 12",
+			"id": "village_festival", "kind": "people", "good": true, "regions": ["Freeish Forests", "Fuhrair Mountains"], "source": "Freeish Forests 12",
 			"title": "A village festival", "text": "A village throws a party: free food, loud music and lots of dancing.",
 			"choices": [
 				{"text": "Join in", "do": {"energy": 2, "xp": 1, "loot": [{"item": "junk_gosutam", "count": [1, 2], "chance": 0.6}]}},
@@ -320,7 +321,7 @@
 			]
 		},
 		{
-			"id": "crocus", "kind": "fauna", "lore": "Crocus", "source": "Sanbi Coast & Swamps 1",
+			"id": "crocus", "kind": "fauna", "lore": "Crocus", "source": "Cruro Swamps & Sanbi Coast 1",
 			"title": "Crocus in the reeds", "text": "Two Crocus hide in the reeds, waiting for a snack.",
 			"choices": [
 				{"text": "Sneak across!", "play": "sneak_across", "win": {}, "lose": {"fish": -1}},
@@ -328,7 +329,7 @@
 			]
 		},
 		{
-			"id": "cruro_hunters", "kind": "people", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 2",
+			"id": "cruro_hunters", "kind": "people", "regions": ["Cruro Swamps & Sanbi Coast", "Lakes & Rivers"], "source": "Cruro Swamps & Sanbi Coast 2",
 			"title": "Cruro hunters", "text": "Cruro hunters block the path and grunt at Sinoi's backpack.",
 			"choices": [
 				{"text": "Trade them a fish", "do": {"fish_any": -1, "pearls": 5}, "standing": {"cruros": 1}},
@@ -336,7 +337,7 @@
 			]
 		},
 		{
-			"id": "guards_fishing", "kind": "people", "good": true, "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 5",
+			"id": "guards_fishing", "kind": "people", "good": true, "regions": ["Cruro Swamps & Sanbi Coast", "Lakes & Rivers"], "source": "Cruro Swamps & Sanbi Coast 5",
 			"title": "Guards gone fishing", "text": "Off-duty Sanbi guards are fishing by the road and share their tricks.",
 			"choices": [
 				{"text": "Fish with them", "do": {"xp": 2, "energy": -1, "loot": [{"item": "junk_sabala_bait", "count": [1, 2], "chance": 1.0}]}},
@@ -344,7 +345,7 @@
 			]
 		},
 		{
-			"id": "aldemeri_bandits", "kind": "bandits", "faction": "beer-balls", "regions": ["Sanbi Coast & Swamps"], "source": "Sanbi Coast & Swamps 7",
+			"id": "aldemeri_bandits", "kind": "bandits", "faction": "beer-balls", "regions": ["Cruro Swamps & Sanbi Coast", "Lakes & Rivers"], "source": "Cruro Swamps & Sanbi Coast 7",
 			"title": "Aldemeri bandits", "text": "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle.",
 			"choices": [
 				{"text": "Hand it over", "do": {"tackle": -1}},
@@ -352,7 +353,7 @@
 			]
 		},
 		{
-			"id": "sandstorm", "kind": "weather", "lands": ["gandew-desert"], "source": "Desert 6",
+			"id": "sandstorm", "kind": "weather", "lands": ["gandew-desert"], "source": "Gandew Desert 6",
 			"title": "Sandstorm", "text": "A sandstorm hides the road. Sinoi can't see a thing.",
 			"choices": [
 				{"text": "Wait it out", "do": {"days": 1}},
@@ -360,14 +361,14 @@
 			]
 		},
 		{
-			"id": "saynas", "kind": "fauna", "good": true, "lore": "Sayna", "source": "Desert 9",
+			"id": "saynas", "kind": "fauna", "good": true, "lore": "Sayna", "source": "Gandew Desert 9",
 			"title": "Playful Saynas", "text": "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while.",
 			"choices": [
 				{"text": "Play with them", "do": {"energy": 1, "xp": 1}}
 			]
 		},
 		{
-			"id": "sundeath_patrol", "kind": "people", "lands": ["gandew-desert"], "source": "Desert 12",
+			"id": "sundeath_patrol", "kind": "people", "lands": ["gandew-desert"], "source": "Gandew Desert 12",
 			"title": "A Sundeath patrol", "text": "A Sundeath patrol is looking for someone guilty, and they check every bag.",
 			"choices": [
 				{"text": "Let them look", "do": {"fish_any": -1}},
@@ -555,7 +556,7 @@
 			]
 		},
 		{
-			"id": "hifuna_beast", "kind": "hash", "weight": 0.5, "hash_bands": [1, 2], "regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"], "source": "Beasts.md, Hash {X}: the Hifuna beasts (issue #991)",
+			"id": "hifuna_beast", "kind": "hash", "weight": 0.5, "hash_bands": [1, 2], "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "Fuhrair Mountains", "Freeish Forests", "Hifuna"], "source": "Beasts.md, Hash {X}: the Hifuna beasts (issue #991)",
 			"title": "A Hifuna beast", "text": "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst.",
 			"choices": [
 				{"text": "Get far away, fast!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2}},
@@ -564,7 +565,7 @@
 		},
 		{
 			"id": "stranger_loan", "kind": "people", "good": true, "weight": 0.5,
-			"regions": ["Forway Plains & Roads", "Sanbi Coast & Swamps", "Buhraies Plains", "Desert", "Freeish Forests", "Hifuna & the Far North"],
+			"regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "Fuhrair Mountains", "Freeish Forests", "Hifuna"],
 			"source": "Deovandski, 2026-12-04 and 2026-12-10 (issue #270)",
 			"title": "A stranger's offer",
 			"text": "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood.",
@@ -577,7 +578,7 @@
 	"omens": [
 		{"id": "tracks", "text": "Fresh tracks cross the road. Something big came this way.", "source": "Events & Encounters: sign or omen"},
 		{"id": "smoke", "text": "Smoke rises far away. Someone's cooking, or something's burning.", "source": "Events & Encounters: sign or omen"},
-		{"id": "travellers", "text": "Travellers going the other way swap gossip with Sinoi.", "source": "Forway Plains & Roads 10"},
+		{"id": "travellers", "text": "Travellers going the other way swap gossip with Sinoi.", "source": "The Plains 10"},
 		{"id": "bahyum_mood", "text": "A rumour: \"Bahyum's mood tracker hit 5 last week.\"", "source": "Rumours 1"},
 		{"id": "fuhraies", "text": "A rumour: \"A Fuhraies was seen near Fuhrair.\"", "source": "Rumours 2"},
 		{"id": "blue_wozens_den", "text": "A rumour: \"The Blue Wozens' den is near Fiera's Hut.\"", "source": "Rumours 3"},

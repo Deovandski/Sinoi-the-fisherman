@@ -49,10 +49,10 @@ func _test_ground_data() -> void:
 
 func _test_on_their_ground() -> void:
 	var wozens := RoadEvents.event("blue_wozens")
-	_check(RoadEvents.can_meet(wozens, "Desert", ["blue-wozens"]), "the Wozens on their own ground, whatever the region")
-	_check(not RoadEvents.can_meet(wozens, "Forway Plains & Roads", ["pps"]), "never off their ground")
-	_check(RoadEvents.can_meet(RoadEvents.event("aldemeri_bandits"), "Sanbi Coast & Swamps", ["beer-balls"]) and not RoadEvents.can_meet(RoadEvents.event("aldemeri_bandits"), "Desert", ["beer-balls"]), "a faction's event with regions: its ground and its regions")
-	_check(RoadEvents.can_meet(RoadEvents.event("aldemeri_bandits"), "Sanbi Coast & Swamps", null), "no ground known: its regions")
+	_check(RoadEvents.can_meet(wozens, "Gandew Desert", ["blue-wozens"]), "the Wozens on their own ground, whatever the region")
+	_check(not RoadEvents.can_meet(wozens, "The Plains", ["pps"]), "never off their ground")
+	_check(RoadEvents.can_meet(RoadEvents.event("aldemeri_bandits"), "Cruro Swamps & Sanbi Coast", ["beer-balls"]) and not RoadEvents.can_meet(RoadEvents.event("aldemeri_bandits"), "Gandew Desert", ["beer-balls"]), "a faction's event with regions: its ground and its regions")
+	_check(RoadEvents.can_meet(RoadEvents.event("aldemeri_bandits"), "Cruro Swamps & Sanbi Coast", null), "no ground known: its regions")
 	# On a real trip, every faction event met is on its own ground.
 	var trip := Travel.find("Forway", "Sanbi")
 	for day in range(1, 300):

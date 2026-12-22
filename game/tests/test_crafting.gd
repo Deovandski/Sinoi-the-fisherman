@@ -388,7 +388,7 @@ func _test_gear_recipes_750() -> void:
 	_check(Crafting.has_lamp(s5), "carried, it's lit")
 	s5.play.day = 40
 	_check(not Crafting.has_lamp(s5), "a month on, it's dark")
-	_check(RoadEvents.lamp_keeps_off("wozen_pack", "Freeish Forests") and RoadEvents.lamp_keeps_off("crocus", "Sanbi Coast & Swamps") and not RoadEvents.lamp_keeps_off("forway_patrol", "Forway Plains & Roads"), "beasts on any road (#750: \"anywhere\"), never people")
+	_check(RoadEvents.lamp_keeps_off("wozen_pack", "Freeish Forests") and RoadEvents.lamp_keeps_off("crocus", "Cruro Swamps & Sanbi Coast") and not RoadEvents.lamp_keeps_off("forway_patrol", "The Plains"), "beasts on any road (#750: \"anywhere\"), never people")
 	var trip := Travel.find("Forway", "Freeish")   # Wozen packs and a Bagarisa herd, far from the sea
 	var with_lamp := 0
 	var without := 0
