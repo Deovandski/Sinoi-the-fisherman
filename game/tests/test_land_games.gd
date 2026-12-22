@@ -173,6 +173,7 @@ func _ride_the_swell() -> void:
 ## a fish game now run on a copy of it with its own ground colour.
 func _land_engines() -> void:
 	var moved := ["crab_thieves", "current_crossing", "tap_tempo", "river_run", "beat_notes", "reef_slide", "spinning_snag"]
+	moved += ["coral_spiral", "scale_colours", "line_guard"]   # the review of 2026-12-22 (#1029)
 	var fish_games := FightCatalog.entries().map(func(e): return str(e.id))
 	var fish: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/fish.json")).fish
 	for id in moved:

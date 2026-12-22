@@ -10,6 +10,7 @@
 		"'kind' is the touch standard (issue #333, white paper chapter 14): follow (a cursor above the finger onto a target), slide (right under the finger), tap (tap a spot), timing (anywhere; only when counts, so no gap), swipe or shake; the fight box shows where fingers go the same way for every mode of a kind.",
 		"'preview': {'warm': seconds} lets the intro card's preview (the mode played by the CPU) play that long before its clip starts, for a mode slow to get going.",
 		"'land_only': a land game's own engine, which no fish plays (issue #733; Deovandski, 2026-12-13, approved the proposals: a game belongs on the line when the player feels a live fish, a pull to resist, a bite to time, a direction to read; on land when the challenge is Sinoi's body, his Egua, a tool of his trade or other people).",
+		"'land_only' since the review of 2026-12-22 (issue #1029): Coral Spiral, Scale Colours and Line Guard too, where no fish did anything; they run Fill the Lantern, Sort the Scales and Steep the Tea.",
 		"Crab Thieves, Current Crossing, Tap Tempo, River Run, Beat Notes, Reef Slide and Spinning Snag moved to land that way (#733): no fish section plays them; land games and craft games still do.",
 		"'copy_of': a land copy of a fish game (#733: land games stop borrowing fish engines): the same code, its own entry, so it's tuned, locked and listed apart. Settings kept per game (pad_play.json, access.json, hold_to_play.json) follow the original (FightCatalog.base()).",
 		"'ground': the box's colour behind a land engine instead of the water (#733), so it doesn't look like fishing; the seasons leave it alone, and a look's screen leans to it: to 'ground_lcd' on a pale LCD, to the ground itself on a glowing one.",
@@ -153,6 +154,7 @@
 		},
 		{
 			"id": "coral_spiral",
+			"land_only": true,
 			"name": "Coral Spiral",
 			"script": "res://scripts/fight/modes/coral_spiral.gd",
 			"fingers": 1,
@@ -176,6 +178,7 @@
 		},
 		{
 			"id": "line_guard",
+			"land_only": true,
 			"name": "Line Guard",
 			"script": "res://scripts/fight/modes/line_guard.gd",
 			"fingers": 1,
@@ -236,6 +239,7 @@
 		},
 		{
 			"id": "scale_colours",
+			"land_only": true,
 			"name": "Scale Colours",
 			"script": "res://scripts/fight/modes/scale_colours.gd",
 			"fingers": 1,

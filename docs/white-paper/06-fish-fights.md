@@ -239,6 +239,8 @@ The mini game review of 2026-12-22 found 26 fishing games next to 45 land and cr
 | Nutaranha | Deep Drop | Down and Back | it spins sticky webs in the Deep and waits |
 | Bozumola | Shadow Taps | Down and Back | an octopus's ink and sucker cheeks |
 
+That left Coral Spiral, Scale Colours and Line Guard with no fish, and they moved to land ([#1029](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1029), [chapter 13](13-land-games.md)). There are 29 fishing games now.
+
 ## The fish test screen
 
 ![The fish test in the web build (2026-11-22, still with two boxes): the title screen's new Fish test button, the fish drop-down, Bagnazu's intro card (two sections), and Bagnazu's first section (Reel Spin) with the two-segment meter between the boxes.](img/2026-11-22-fish-test.png)
