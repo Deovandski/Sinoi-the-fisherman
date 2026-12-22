@@ -84,7 +84,7 @@ func _test_also_waters() -> void:
 		_check(not f.has("places") and (f.habitat as Array).has("S1"), "the %s lives by the lore's waters" % f.name)
 	_check(FishCatalog.lives_at(FishCatalog.entry("sanbi"), "Forway", "shore") and FishCatalog.habitat_bite(FishCatalog.entry("sanbi"), "Forway", "shore") < 1.0, "a Sanbi now and then at Forway")
 	_check(not FishCatalog.lives_at(FishCatalog.entry("sabala"), "Ganyrami", "shore"), "but never at Ganyrami")
-	# The Fihi also bites, fewer, in the Tolerideme Sea (fish.json 'also_add').
+	# The Fihi also bites, fewer, in the Tolerideme Sea (the lore's 'also', HusbandOutWorld #490).
 	var fihi := FishCatalog.entry("fihi")
 	_check((fihi.also as Array).has("F2") and FishCatalog.habitat_bite(fihi, "Wingarest", "lake") < 1.0, "the Fihi fewer in the Tolerideme Sea")
 	# A pick weighs it: at Forway's shore the Magatum bites a third as often as it would.

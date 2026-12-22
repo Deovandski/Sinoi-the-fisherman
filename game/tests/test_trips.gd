@@ -30,7 +30,7 @@ func _init() -> void:
 	# The Fihi bites only at Lukewarm Lake (Flatland), and less often.
 	_check(_ids(Trip.pool("lake", false, "Flatland")).has("fihi"), "the Fihi bites at Lukewarm Lake")
 	_check(not _ids(Trip.pool("lake", false, "Sundeath")).has("fihi"), "the Fihi doesn't bite at Sundeath")
-	# It is also found, fewer, in the Tolerideme Sea (Deovandski, 2026-12-21, #996).
+	# It is also found, fewer, in the Tolerideme Sea (Deovandski, 2026-12-21, #996; the lore's 'also' since HusbandOutWorld #490).
 	_check(_ids(Trip.pool("lake", true, "Tolerideme")).has("fihi") and FishCatalog.habitat_bite(FishCatalog.entry("fihi"), "Tolerideme", "lake") < 1.0, "the Fihi only fewer in the Tolerideme Sea")
 	var r_fihi := RandomNumberGenerator.new()
 	r_fihi.seed = 7

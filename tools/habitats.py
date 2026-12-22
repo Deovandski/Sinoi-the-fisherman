@@ -3,6 +3,7 @@
 
     python3 tools/habitats.py                         # fetches from GitHub, writes game/data/habitats.json
     python3 tools/habitats.py --lore ../HusbandOutWorld
+    python3 tools/habitats.py --ref fix/some-branch   # a HusbandOutWorld branch (an open PR) or commit
     python3 tools/habitats.py --check                 # CI: no network, checks the game's side
     python3 tools/habitats.py --check --lore ../HusbandOutWorld   # and that the copy is up to date
 
@@ -24,7 +25,11 @@ lands from tools/world_map.py).
 
 The game can't read another repository when it runs, so this is a generated
 copy: rerun it when the lore's habitats change, as tools/water_zones.py and
-tools/world_map.py are. It stops when the lore names a water that
+tools/world_map.py are. Deovandski, 2026-12-22: "The game needs to obey the
+world lore always, if there is something discrepant we will need to fix on
+HusbandOutWorld". So a game-only rule below is a stopgap: the fix goes into
+the lore, and --ref reads the lore's open pull request (its branch) to
+regenerate the copy before it merges; rerun from main once it has. It stops when the lore names a water that
 game/data/waters.json doesn't have (the series wins: add it there first).
 
 What the game does on top of the lore stays in fish.json, each with its
@@ -45,21 +50,24 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LORE_RAW = "https://raw.githubusercontent.com/Deovandski/HusbandOutWorld/main/"
+LORE_RAW = "https://raw.githubusercontent.com/Deovandski/HusbandOutWorld/%s/"
 LORE_DATA = "content/habitats.json"
 DATA = os.path.join(ROOT, "game", "data")
 OUT = os.path.join(DATA, "habitats.json")
 WATER = re.compile(r"^[FS][0-9]+$")
 
 
-def read_lore(local):
+def read_lore(local, ref="main"):
+    """The lore's habitats: from a local clone, or from GitHub at a branch or commit (default main)."""
     if local:
         with open(os.path.join(local, LORE_DATA), "rb") as f:
             return json.loads(f.read())
-    with urllib.request.urlopen(LORE_RAW + LORE_DATA, timeout=120) as r:
+    url = LORE_RAW % urllib.parse.quote(ref, safe="/") + LORE_DATA
+    with urllib.request.urlopen(url, timeout=120) as r:
         return json.loads(r.read())
 
 
@@ -234,17 +242,21 @@ def check(data):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--lore", help="a local clone of Deovandski/HusbandOutWorld (default: fetch from GitHub)")
-    ap.add_argument("--check", action="store_true", help="change nothing; fail on problems (with --lore, also when the copy is out of date)")
+    ap.add_argument("--ref", default="main", help="the HusbandOutWorld branch or commit to fetch from GitHub, such as an open pull request's branch (default: main)")
+    ap.add_argument("--check", action="store_true", help="change nothing; fail on problems (with --lore or --ref, also when the copy is out of date)")
     args = ap.parse_args()
+    if args.lore and args.ref != "main":
+        sys.exit("habitats: give --lore (a local clone, at whichever branch it has checked out) or --ref, not both")
     if args.check:
         data = load()
         if data is None:
             sys.exit("habitats: %s is missing: run python3 tools/habitats.py" % os.path.relpath(OUT, ROOT))
         errors, report = check(data)
-        if args.lore:
+        if args.lore or args.ref != "main":
             with open(OUT, encoding="utf-8") as f:
-                if f.read() != dump(build(read_lore(args.lore))):
-                    errors.append("game/data/habitats.json is out of date with the lore: run python3 tools/habitats.py --lore %s" % args.lore)
+                if f.read() != dump(build(read_lore(args.lore, args.ref))):
+                    how = "--lore %s" % args.lore if args.lore else "--ref %s" % args.ref
+                    errors.append("game/data/habitats.json is out of date with the lore: run python3 tools/habitats.py %s" % how)
         for line in report:
             print("habitats: " + line)
         if errors:
@@ -253,7 +265,7 @@ def main():
             sys.exit(1)
         print("habitats: OK (%d entries)" % len(data["entries"]))
         return
-    data = build(read_lore(args.lore))
+    data = build(read_lore(args.lore, args.ref))
     missing = problems_with_waters(data, {w["id"] for w in _json("waters.json")["waters"]})
     if missing:
         sys.exit("habitats: the lore names %s, which game/data/waters.json doesn't have: add it there first" % ", ".join(missing))
