@@ -37,6 +37,21 @@ func _init() -> void:
 	_check(rate > 0.07 and rate < 0.14, "about 10%% of circles hold an encounter (%.3f a circle)" % rate)
 	_check(omens > 0, "and omens now and then")
 
+	# The desert's edge (HusbandOutWorld M29; Deovandski, 2026-12-22): its circles roll The Desert's Edge,
+	# whatever their road's table; the road's other circles keep the road's.
+	var edge := "The Desert's Edge"
+	var to_sweetlake := {"circles": 7, "legs": [{"from": "Sundeath", "to": "SweetLake", "circles": 7}]}
+	_check(str(RoadEvents.leg_at(to_sweetlake, 0).region) == edge and str(RoadEvents.leg_at(to_sweetlake, 2).region) == edge, "out of Sundeath toward SweetLake, the first circles are the desert's edge")
+	_check(str(RoadEvents.leg_at(to_sweetlake, 4).region) == "Freeish Forests", "past them, the road's own table (Freeish Forests)")
+	var from_sweetlake := {"circles": 7, "legs": [{"from": "SweetLake", "to": "Sundeath", "circles": 7}]}
+	_check(str(RoadEvents.leg_at(from_sweetlake, 6).region) == edge and str(RoadEvents.leg_at(from_sweetlake, 0).region) == "Freeish Forests", "and the same the other way round")
+	var midridge := {"circles": 8, "legs": [{"from": "Sundeath", "to": "Midridge", "circles": 8}]}
+	var all_edge := true
+	for i in 8:
+		all_edge = all_edge and str(RoadEvents.spot_at(midridge, i).get("region", "")) == edge
+	_check(all_edge, "every circle from Sundeath to Midridge is the desert's edge")
+	_check(not RoadEvents.events_in(edge, null).is_empty(), "the desert's edge has events of its own")
+
 	# The data: every choice does something or is played in a real mode.
 	var regions := {}
 	for r in Travel.routes():

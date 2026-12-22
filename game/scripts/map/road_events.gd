@@ -311,7 +311,9 @@ static func leg_at(trip: Dictionary, i: int) -> Dictionary:
 	for leg in trip.get("legs", []):
 		var n := int(leg.circles)
 		if left < n:
-			return {"from": str(leg.from), "to": str(leg.to), "via": str(leg.get("via", "")), "region": _region(str(leg.from), str(leg.to)), "k": left, "n": n}
+			# The road's table, or its circle's zone's (the desert's edge, HusbandOutWorld M29).
+			var zone := str(Travel.circle_at(str(leg.from), str(leg.to), left, str(leg.get("via", ""))).get("region", ""))
+			return {"from": str(leg.from), "to": str(leg.to), "via": str(leg.get("via", "")), "region": zone if zone != "" else _region(str(leg.from), str(leg.to)), "k": left, "n": n}
 		left -= n
 	return {}
 

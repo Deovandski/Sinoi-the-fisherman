@@ -40,6 +40,7 @@
 		"An event with 'hash_bands' happens only on a circle of those bands: the Hash creatures near Hifuna (kind 'hash'). They are Claude's, from Beasts.md › Hash {X}: bigger, balder, angrier versions of the animals, a piece of one is proof for an embassy's bounty, and old ones can burst at the end of their life (the Hifuna beasts).",
 		"An event with a 'faction' (a lore id) happens only on that faction's ground: anywhere there when it names no regions, else in those regions too.",
 		"The World Lore's lands (issue #999; HusbandOutWorld #445, content/habitats.json): an event or a find with 'lore' (a Fauna, Flora or Beasts entry, or a list of them) happens only on a circle that touches that entry's areas (each circle's 'lands' in game/data/routes.json, from tools/world_map.py; each entry's 'main' and 'also' in game/data/habitats.json, from tools/habitats.py), and 'lore_ground' › 'also' times as likely where the entry is only also found.",
+		"The desert's edge (HusbandOutWorld World Lore Q&A › World Map, M29; Deovandski, 2026-12-22: Sundeath to Midridge and the yellow circles round the golden open desert are \"the transition zone\"): its circles roll West March's The Desert's Edge table instead of their road's (routes.json 'zones'), so every event the Gandew Desert's table could bring by region can come there too, and the Sundeath patrol keeps near Sundeath as well as on the open desert.",
 		"'lands' (area ids) puts an event on those lands instead (the desert's sandstorms and Sundeath patrols), and 'near' (towns) on the first 'lore_ground' › 'near' circles out of those towns too. None of these happen on the 'off' regions (the sea lanes) or where the circle isn't known.",
 		"Deovandski, 2026-12-21, on #999: \"wood people only stays in the plane, or close to Tastyleaf. Hifuna people appears sometimes near Tastyleaf and Hifuna. And yes for Hash creatures.\" So the Wood People keep to the Buhraies Plains and near Tastyleaf (no longer the Freeish Forests), the Hifuna Wood People turn up now and then near Tastyleaf and in Hifuna, and each Hash creature keeps to its plain kind's lands (a Hash Wooly where the Woolies live).",
 		"New creatures and plants on the roads (issue #1001; Deovandski, 2026-12-21: \"based on the update world map zoning.\"): what the World Lore's habitats now put on the game's roads, each from its entry (kid friendly, a nudge, not a summary): a Monica Swarm on the plains, a Sand Worm in the desert, a wild Wooly herd in the Fuhrair Mountains, a Koalin in the Sanbi and Cruro Forests, a Sweet Sting by SweetLake, a Brunto in the Freeish Region, a Forway guard's Big Winga over the kingdoms; by the roadside, Buzeta in the southern forests and Wood Yabuca on the Buhraies Plains. Events and numbers are Claude's first guess.",
@@ -110,7 +111,7 @@
 	},
 	"events": [
 		{
-			"id": "bandit_leftovers", "kind": "bandits", "weight": 0.35, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "Fuhrair Mountains", "Freeish Forests"], "source": "A friend of Deovandski's and Deovandski, 2026-12-05 (issue #279)",
+			"id": "bandit_leftovers", "kind": "bandits", "weight": 0.35, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests"], "source": "A friend of Deovandski's and Deovandski, 2026-12-05 (issue #279)",
 			"title": "A bandit camp, left behind", "text": "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap.",
 			"choices": [
 				{"text": "Go through it all", "play": "sneak_across", "win": {"egua": "child", "pearls": 15, "loot": [{"item": "junk", "count": [1, 2], "chance": 0.7}]}, "lose": {"pearls_pct": 10, "min": 10}},
@@ -118,7 +119,7 @@
 			]
 		},
 		{
-			"id": "merchants_camp", "kind": "people", "good": true, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "Fuhrair Mountains", "Freeish Forests", "Hifuna"], "source": "Deovandski, 2026-12-04 (issue #260)",
+			"id": "merchants_camp", "kind": "people", "good": true, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests", "Hifuna"], "source": "Deovandski, 2026-12-04 (issue #260)",
 			"title": "Travelling merchants", "text": "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire.",
 			"choices": [
 				{"text": "Stay at their campfire tonight", "do": {"camp": "merchants"}},
@@ -368,7 +369,7 @@
 			]
 		},
 		{
-			"id": "sundeath_patrol", "kind": "people", "lands": ["gandew-desert"], "source": "Gandew Desert 12",
+			"id": "sundeath_patrol", "kind": "people", "lands": ["gandew-desert"], "near": ["Sundeath"], "source": "Gandew Desert 12",
 			"title": "A Sundeath patrol", "text": "A Sundeath patrol is looking for someone guilty, and they check every bag.",
 			"choices": [
 				{"text": "Let them look", "do": {"fish_any": -1}},
@@ -556,7 +557,7 @@
 			]
 		},
 		{
-			"id": "hifuna_beast", "kind": "hash", "weight": 0.5, "hash_bands": [1, 2], "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "Fuhrair Mountains", "Freeish Forests", "Hifuna"], "source": "Beasts.md, Hash {X}: the Hifuna beasts (issue #991)",
+			"id": "hifuna_beast", "kind": "hash", "weight": 0.5, "hash_bands": [1, 2], "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests", "Hifuna"], "source": "Beasts.md, Hash {X}: the Hifuna beasts (issue #991)",
 			"title": "A Hifuna beast", "text": "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst.",
 			"choices": [
 				{"text": "Get far away, fast!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2}},
@@ -565,7 +566,7 @@
 		},
 		{
 			"id": "stranger_loan", "kind": "people", "good": true, "weight": 0.5,
-			"regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "Fuhrair Mountains", "Freeish Forests", "Hifuna"],
+			"regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests", "Hifuna"],
 			"source": "Deovandski, 2026-12-04 and 2026-12-10 (issue #270)",
 			"title": "A stranger's offer",
 			"text": "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood.",
