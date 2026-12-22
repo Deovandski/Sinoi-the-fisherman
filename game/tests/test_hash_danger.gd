@@ -59,7 +59,7 @@ func _test_creatures_near_hifuna() -> void:
 			_check(not RoadEvents.can_meet(e, "Freeish Forests", null, 3, home), "%s: never on band 3" % e.id)
 			_check(RoadEvents.can_meet(e, "Freeish Forests", null, int(bands[0]), home), "%s: on its bands, where its plain kind lives" % e.id)
 			_check(not RoadEvents.can_meet(e, "Freeish Forests", null, int(bands[0]), {"region": "Freeish Forests", "lands": ["hifuna"]}), "%s: not where its plain kind doesn't" % e.id)
-	_check(not RoadEvents.events_in("Forway Plains & Roads").any(func(e): return e.has("hash_bands")), "no band known: no Hash creature")
+	_check(not RoadEvents.events_in("The Plains").any(func(e): return e.has("hash_bands")), "no band known: no Hash creature")
 	# Near Hifuna (Sinoi never goes there itself) they're met, and only where the band allows.
 	var met := {}
 	var road := func(a: String, b: String) -> Dictionary:   # Sinoi never goes to Hifuna or Fuhrair: their roads as one-leg trips

@@ -51,7 +51,7 @@ func _init() -> void:
 			else:
 				_check(c.has("do"), "%s: '%s' does something" % [e.id, c.text])
 	for region in regions:
-		if region != "Hifuna & the Far North":
+		if region != "Hifuna":
 			_check(not RoadEvents.events_in(str(region)).is_empty(), "%s has encounters" % region)
 	var text := JSON.stringify(RoadEvents.config())
 	_check(not text.contains("Pussy") and not text.contains("courtesan") and not text.contains("bastard"), "for all ages: none of the adult West March bits")
@@ -314,7 +314,7 @@ func _test_forage_747() -> void:
 						grows = RoadEvents.lore_match(f, spot) > 0.0 if RoadEvents.grounded(f) else (f.regions as Array).has(region)
 				_check(grows and int(r.count) >= 1, "%s grows in %s" % [r.item, region])
 	_check(finds > 0, "Sinoi finds something by the roadside now and then (%d)" % finds)
-	_check(RoadEvents.roadside("Desert", RandomNumberGenerator.new()).is_empty(), "nothing to pick in the desert")
+	_check(RoadEvents.roadside("Gandew Desert", RandomNumberGenerator.new()).is_empty(), "nothing to pick in the desert")
 	var picked: Dictionary = SaveManagerScript.default_data()
 	var words := RoadEvents.forage_words(picked, {"kind": "forage", "item": "junk_lehuj", "count": 2})
 	_check(words.contains("Lehuj") and Bags.backpack(picked.play).fish().size() == 2, "picked by the roadside: two Lehuj in the backpack")
@@ -345,7 +345,7 @@ func _test_lore_ground_999() -> void:
 		var somewhere := spots.filter(func(sp): return RoadEvents.lore_match(e, sp) > 0.0)
 		_check(not somewhere.is_empty(), "%s happens on some road (%d circles)" % [id, somewhere.size()])
 		_check(somewhere.all(func(sp): return str(sp.region) != "Sea & Islands"), "%s: never on a sea lane" % id)
-		_check(not RoadEvents.can_meet(e, "Forway Plains & Roads", null, 5), "%s: never where the circle isn't known" % id)
+		_check(not RoadEvents.can_meet(e, "The Plains", null, 5), "%s: never where the circle isn't known" % id)
 	# Deovandski, on #999: the Wood People on the plateau or close to Tastyleaf, never the Freeish Forests.
 	var wood := RoadEvents.event("wood_people")
 	for sp in spots:
@@ -366,7 +366,7 @@ func _test_lore_ground_999() -> void:
 	# Rarer where the lore has it only "also": a Wozen pack on the plains.
 	var wozen := RoadEvents.event("wozen_pack")
 	var forest := {"region": "Freeish Forests", "lands": ["freeish-forests"]}
-	var plains := {"region": "Forway Plains & Roads", "lands": ["plains"]}
+	var plains := {"region": "The Plains", "lands": ["plains"]}
 	_check(RoadEvents.lore_match(wozen, forest) == 1.0 and RoadEvents.lore_match(wozen, plains) > 0.0 and RoadEvents.lore_match(wozen, plains) < 1.0, "a Wozen pack is likelier in the forest than on the plains")
 	_check(RoadEvents.weight(wozen, "fall", forest) > RoadEvents.weight(wozen, "fall", plains), "and weighs so")
 	# Real trips: everything met or picked fits the circle it's on.
@@ -407,7 +407,7 @@ func _test_new_creatures_1001() -> void:
 	_check(on.call("junk_buzeta", "Freeish", "Ganyrami") and not on.call("junk_buzeta", "Forway", "Flatland"), "Buzeta in the southern forests")
 	_check(on.call("junk_wood_yabuca", "Forway", "Bahyum") and not on.call("junk_wood_yabuca", "Sundeath", "Blood"), "Wood Yabuca on the Buhraies Plains")
 	var winga := RoadEvents.event("big_winga")
-	_check(RoadEvents.lore_match(winga, {"region": "Buhraies Plains", "lands": ["wingarest"]}) == 1.0 and RoadEvents.lore_match(winga, {"region": "Forway Plains & Roads", "lands": ["four-kingdoms"]}) < 1.0, "a Big Winga: at home at Wingarest, rarely over the kingdoms")
+	_check(RoadEvents.lore_match(winga, {"region": "Buhraies Plains", "lands": ["wingarest"]}) == 1.0 and RoadEvents.lore_match(winga, {"region": "The Plains", "lands": ["four-kingdoms"]}) < 1.0, "a Big Winga: at home at Wingarest, rarely over the kingdoms")
 	_check(float(Roundies.config().visits.get("Ganyrami", 0.0)) > 0.0 and float(Roundies.config().visits.get("Cocona Island", 0.0)) > 0.0, "White Roundies on Ganyrami Bay's shores too")
 
 

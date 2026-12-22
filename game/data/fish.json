@@ -9,7 +9,7 @@
 		"'also' (issue #996; Deovandski, 2026-12-21: 'yes'): a fish also bites, fewer, sometimes, in its lore entry's 'also' waters (the waters touching its own; HusbandOutWorld ruling L6), at waters.json 'also' (a third) of its usual bite (FishCatalog.habitat_bite()). The world map's fish chips and the Journal's water chips show only where it lives ('habitat'): 'For the world map chips, only where the f given is most prevalent it will appear' (FishCatalog.at_place()). A Hash fish takes its plain fish's.",
 		"The Magatum's coast and open sea and the Bagnazu's Fost Run are 'also' waters now (they had a full bite from Q18, issue #893); the Sabala and the Sanbi left 'places' for the lore's waters, so they bite less in Triangle's and Tastyleaf's farther zones and, now and then, at Forway, Sandwich and Cocona Island (issue #996).",
 		"'also_add' today: none. The Fihi's Tolerideme Sea (Deovandski, 2026-12-21, 'yes' to issue #996) went into the lore's 'also' (Deovandski/HusbandOutWorld#490; Deovandski, 2026-12-22: 'The game needs to obey the world lore always, if there is something discrepant we will need to fix on HusbandOutWorld'), and then into its 'main', where the Fihi lives beside Lukewarm Lake and bites at its full rate (Deovandski, 2026-12-22, asked whether it should be a home water: 'Yes for Fihi.'; Deovandski/HusbandOutWorld#491).",
-		"'habitat_add' today: the Rakili's Flatland Lakes (Deovandski's ruling, HusbandOutWorld #482, puts them in the lore: drop it once that is in habitats.json).",
+		"'habitat_add' today: none. The Rakili's Flatland Lakes (Deovandski's ruling, HusbandOutWorld #482) are in the lore's 'main' now, so habitats.json gives them.",
 		"The delta fish (issue #997; HusbandOutWorld ruling L13, Deovandski, 2026-12-21: 'sure'): the Ptaina lives in Deltamouth and the Shared Delta, so it bites from Deltacross's river spot too, and is also found, fewer, in every other sea and the Forkwaters; the Piratu lives in the Cruro Swamps and only at the Shared Delta's mouth by Deltacross (the lore's 'delta-mouth', land-side: 'spots': Deltacross's spot), never upstream.",
 		"The game's first fish (Karkoi, Bagnazu, Magatum and their Hash kinds) took their habitats from HusbandOutWorld's Q18 (Deovandski, 2026-12-13, #796): before that they had none and lived in every water of their kind.",
 		"'spots' (optional, #796) are spots it also lives at whatever their water: End Lake, Forway's sewage lake, which is in no water region (the Bagnazu cleans its bottom; HusbandOutWorld Q18).",
@@ -740,7 +740,7 @@
 		},
 		{
 			"id": "rakili", "waters": ["lake"], "times": ["day"], "weight": "light",
-			"habitat_add": ["F13"], "bite": 1.4,
+			"bite": 1.4,
 			"seasons": {"spring": 1.5, "summer": 0.6},
 			"name": "Rakili",
 			"based_on": "killifish, with a camel's fat hump (World Lore, Fauna.md; the name comes from Japanese rakuda (camel) and killi(fish))",

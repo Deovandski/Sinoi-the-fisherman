@@ -46,7 +46,7 @@ func _test_habitat_is_the_lores_main() -> void:
 func _test_game_rules_on_top() -> void:
 	# 'places' keeps a fish to the game's places, with no habitat (the Dock Sanbi).
 	_check(not FishCatalog.entry("dock_sanbi").has("habitat"), "the Dock Sanbi keeps to its places")
-	# 'habitat_add': a water the lore's 'main' doesn't name, at its full bite.
+	# The Rakili's Flatland Lakes were a 'habitat_add' until the lore's 'main' named them (HusbandOutWorld #482).
 	_check((FishCatalog.entry("rakili").habitat as Array).has("F13"), "the Rakili in the Flatland Lakes")
 
 
