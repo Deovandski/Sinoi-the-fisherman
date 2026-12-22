@@ -57,10 +57,7 @@ static func ensure() -> void:
 
 
 static func save() -> void:
-	var file := FileAccess.open(PATH, FileAccess.WRITE)
-	if file == null:
-		return
-	file.store_string(JSON.stringify({"high_contrast": high_contrast, "game_speed": game_speed, "generous": generous, "calm": calm,
+	SafeFile.write(PATH, JSON.stringify({"high_contrast": high_contrast, "game_speed": game_speed, "generous": generous, "calm": calm,
 		"captions": captions, "one_hand": one_hand, "left_handed": left_handed, "large_text": large_text,
 		"timing_offset": timing_offset}, "\t"))
 

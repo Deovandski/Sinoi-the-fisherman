@@ -25,7 +25,4 @@ static func on(key: String) -> bool:
 static func set_on(key: String, value: bool) -> void:
 	var data := _read()
 	data[key] = value
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(data, "\t"))
-		f.close()
+	SafeFile.write(PATH, JSON.stringify(data, "\t"))
