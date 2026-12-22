@@ -108,7 +108,7 @@
 			"fingers": 2,
 			"kind": "follow",
 			"hint": "Thumbs: keep one on each square. They drift at different speeds.",
-			"tuning": {"half": [12, 8], "speed": [0.7, 1.4], "max_dy": [20, 34], "min_gap": 46, "fill": [0.12, 0.09], "one_drain": [0.02, 0.05], "drain": [0.07, 0.13]}
+			"tuning": {"half": [12, 8], "speed": [0.7, 1.4], "max_dy": [20, 34], "min_gap": 46, "fill": [0.12, 0.09], "one_drain": [0.02, 0.05], "drain": [0.07, 0.13], "fish": 1}
 		},
 		{
 			"id": "leap_hold",
@@ -150,7 +150,7 @@
 			"kind": "slide",
 			"hint": "The lure sinks. Slide your finger left and right to steer it around the fish and jellies coming up. The deeper without a bump, the better.",
 			"gap": 0,
-			"tuning": {"sink": [24, 40], "swim": [20, 40], "spacing": [0.8, 0.45], "steer": [160, 120], "mark": [3.0, 4.0], "fill": [0.08, 0.065], "drain": [0.08, 0.12]}
+			"tuning": {"sink": [24, 40], "swim": [20, 40], "spacing": [0.8, 0.45], "steer": [160, 120], "mark": [3.0, 4.0], "fill": [0.08, 0.065], "drain": [0.08, 0.12], "stretch": 4, "big_swim": [6, 18], "mouth": [12, 8], "bite": [0.26, 0.24]}
 		},
 		{
 			"id": "coral_spiral",
@@ -214,7 +214,7 @@
 			"kind": "slide",
 			"hint": "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
 			"gap": 0,
-			"tuning": {"reach": 1.6, "radius": [14, 8], "wind": [4, 16], "patience": [6.0, 4.0], "fill": [0.14, 0.1], "drain": [0.07, 0.1]}
+			"tuning": {"reach": 1.6, "radius": [14, 8], "wind": [4, 16], "patience": [6.0, 4.0], "fill": [0.14, 0.1], "drain": [0.07, 0.1], "rise": 1}
 		},
 		{
 			"id": "harpoon_swing",
@@ -308,7 +308,7 @@
 			"preview": {"speed": 0.5},
 			"hint": "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady.",
 			"gap": 0,
-			"tuning": {"turns": [2, 3.5], "squiggle": [2.0, 3.0], "tolerance": [9, 6], "fill": [0.2, 0.15], "drain": [0.08, 0.12]}
+			"tuning": {"turns": [2, 3.5], "squiggle": [2.0, 3.0], "tolerance": [9, 6], "fill": [0.28, 0.28], "drain": [0.08, 0.12]}
 		},
 		{
 			"id": "chum_line",

@@ -6,6 +6,11 @@ extends FightMode
 ## it gets without a bump, the better the fish: every few metres fills the
 ## meter, a bump drains it. On a controller, L1 and R1 (held) or the stick
 ## move the slider (#592).
+##
+## Each stretch ends with the fish it's all for (#1030): after `stretch`
+## marks the small fry clears and the big one comes up out of the dark, mouth
+## open. Steer the lure into its mouth for a big step; miss it and the next
+## stretch begins, with nothing lost.
 
 const LURE_Y := 0.3
 
@@ -15,6 +20,8 @@ var things: Array = []   # {x, y, vx, r, jelly}
 var _next_mark := 10.0
 var _spawn := 0.0
 var _hurt := 0.0
+var big := {}             # the fish at the end of a stretch: {x, y, vx}, or {}
+var _marks := 0           # marks passed on this stretch
 var slider: PadSlider
 var _pad_held := {}       # button -> held
 var _pad_stick := 0.0
@@ -64,7 +71,7 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	var sink := num("sink", 30.0)
 	depth += sink * delta / 10.0
 	_spawn -= delta
-	if _spawn <= 0.0:
+	if _spawn <= 0.0 and big.is_empty():
 		var jelly := rng.randf() < 0.3
 		var from_left := rng.randf() < 0.5
 		things.append({"x": -8.0 if from_left else side + 8.0, "y": side + 6.0, "vx": rng.randf_range(10, num("swim", 30.0)) * (1.0 if from_left else -1.0) * (0.3 if jelly else 1.0), "r": 4.0 if jelly else rng.randf_range(4.0, 7.0), "jelly": jelly})
@@ -82,13 +89,55 @@ func _step(delta: float, fingers: Dictionary) -> float:
 			pop(lp, tr("Bump!"), RED)
 			sfx("miss")
 	things = things.filter(func(t): return t.y > -10.0 and t.x > -20.0 and t.x < side + 20.0)
-	if depth >= _next_mark:
+	if not big.is_empty():
+		out += _step_big(delta, sink)
+	elif depth >= _next_mark:
 		_next_mark += num("mark", 4.0)
+		_marks += 1
+		if _marks >= int(num("stretch", 4.0)):
+			_marks = 0
+			big = {"x": rng.randf_range(0.2, 0.8) * side, "y": side + 16.0, "vx": num("big_swim", 10.0) * (1.0 if rng.randf() < 0.5 else -1.0)}
+			sfx("tock")
 		if _hurt <= 0.0:
 			out += num("fill", 0.06)
 			judge(1.0)
 			pop(lp + Vector2(10, 0), tr("%d m") % int(depth), GREEN)
 			sfx("hit")
+	return out
+
+
+## The big one comes up past the lure: in its mouth, or not (#1030).
+func _step_big(delta: float, sink: float) -> float:
+	big.y -= sink * delta
+	big.x += big.vx * delta
+	if big.x < side * 0.14 or big.x > side * 0.86:
+		big.vx = -big.vx
+		big.x = clampf(big.x, side * 0.14, side * 0.86)
+	if big.y > side * LURE_Y + 4.0:
+		return 0.0
+	var at := Vector2(lure_x, side * LURE_Y)
+	var hit := absf(lure_x - float(big.x)) <= mouth()
+	big = {}
+	_next_mark = depth + num("mark", 4.0)
+	if hit:
+		judge(1.0)
+		pop(at, tr("It bit!"), GREEN)
+		sfx("hit")
+		return num("bite", 0.18)
+	judge(0.3)
+	pop(at, tr("Missed its mouth"), GOLD)
+	sfx("miss")
+	return 0.0
+
+
+## Half the width of the big one's mouth.
+func mouth() -> float:
+	return num("mouth", 10.0) * side / 120.0
+
+
+func step(delta: float, fingers: Dictionary) -> float:
+	var out := super.step(delta, fingers)
+	cue = tr("Into its mouth!") if not big.is_empty() else ""
 	return out
 
 
@@ -120,6 +169,8 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 			var dir := signf(t.vx)
 			canvas.draw_circle(p, t.r * 0.8, Color("8b9bb4"))
 			canvas.draw_colored_polygon(PackedVector2Array([p - Vector2(dir * t.r * 0.7, 0), p - Vector2(dir * t.r * 1.4, -3), p - Vector2(dir * t.r * 1.4, 3)]), Color("5a6988"))
+	if not big.is_empty():
+		_draw_big(canvas)
 	var lp := Vector2(lure_x, side * LURE_Y)
 	if hero == null:   # a land game's Sinoi isn't on a line (issue #262)
 		canvas.draw_line(Vector2(lure_x, 0), lp, Color(1, 1, 1, 0.5), 1.0)
@@ -131,12 +182,34 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	slider.draw(canvas, GOLD)
 
 
+## The big one from the front, mouth open towards the lure.
+func _draw_big(canvas: CanvasItem) -> void:
+	var at := Vector2(float(big.x), float(big.y))
+	var m := mouth()
+	var body := PackedVector2Array()
+	for i in 18:
+		var a := i * TAU / 18.0
+		body.append(at + Vector2(cos(a) * (m + 9.0), 12.0 + sin(a) * 15.0))
+	for d in [-1.0, 1.0]:
+		canvas.draw_colored_polygon(PackedVector2Array([at + Vector2(d * (m + 7.0), 10.0), at + Vector2(d * (m + 17.0), 5.0 + sin(time * 8.0) * 2.0), at + Vector2(d * (m + 7.0), 20.0)]), Color("5a6988"))
+	canvas.draw_colored_polygon(body, Color("8b9bb4"))
+	var gape := PackedVector2Array()
+	for i in 14:
+		var a := i * TAU / 14.0
+		gape.append(at + Vector2(cos(a) * m, 6.0 + sin(a) * 6.0))
+	canvas.draw_colored_polygon(gape, Color("181425"))
+	gape.append(gape[0])
+	canvas.draw_polyline(gape, GOLD, 1.0)
+	for d in [-1.0, 1.0]:
+		canvas.draw_circle(at + Vector2(d * (m + 3.0), 1.0), 2.0, WHITE)
+
+
 ## The touch standard (#333): first onto the slider; then, while something
 ## is about to hit the lure, towards the safest spot.
 func finger_aim(at: Vector2, _order := 0, _count := 1) -> Dictionary:
 	if slider.grabbed < 0:
 		return aim_rect(at, slider.rect)
-	if not _threatened():
+	if not _threatened() and big.is_empty():
 		return {"ok": true, "to": at}
 	var to := slider.point(_safest_x())
 	return {"ok": absf(at.x - to.x) <= 8.0, "to": to}
@@ -155,6 +228,8 @@ func _threatened() -> bool:
 
 ## The x farthest from anything about to reach the lure.
 func _safest_x() -> float:
+	if not big.is_empty() and not _threatened():
+		return float(big.x)   # its mouth, once the way is clear (#1030)
 	var ly := side * LURE_Y
 	var best := lure_x
 	var best_score := -INF

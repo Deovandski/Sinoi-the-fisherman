@@ -295,6 +295,20 @@ From the mini game review of 2026-12-22 (item N6), approved by Deovandski ("go f
 
 ![Down and Back in the LCD and full-colour looks: the bait among the nibbles at the bottom, with the webs closing in from both sides.](img/2026-12-22-down-and-back.png)
 
+## Five games that feel more like fishing ([#1030](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1030))
+
+From the mini game review of 2026-12-22 (section 5), approved by Deovandski ("go for it all"). The games underneath are as they were unless it says so.
+- **Slingshot Cast:** the fish leaps where the lure should land, and rings spread from it, fading as it gets ready to move on. Drawing only.
+- **Deep Drop:** every four marks, the small fry stops coming and the big fish comes up out of the dark, mouth open. Steer the lure into it ("It bit!") for a big step; miss, and the next stretch begins with nothing lost. About the same length for an average player (20 to 26 seconds; 18 to 20 before).
+- **Wave Ride:** the hooked fish races the swell, drawn with its own picture, in place of the skiff. The skiff lives on in Ride the Swell. Drawing only.
+- **Twin Drift:** a fish on its own line in each square: a double hook-up. Drawing only.
+- **Knot Tying** fills faster: 16 to 39 seconds for an average player (the CPU at skill 5), where it took up to 54.
+- **Length** (Deovandski, 2026-12-22): "no hard minimum. If the game makes sense to be shorter at like 8 secs then it's okay." So Glow Spear, Slingshot Cast, Twin Drift and Wake Trail stay quick; Wake Trail's points are his own number (#612).
+- **The land and craft games on the same code are unchanged,** and a test checks it: Crack the Cocona (`rise` 0), Set the Stone (`fish` 0), Tie the Hook and Lace the Pouch (their old `fill`), Ride the Swell (a land engine, so it draws the skiff).
+- **To playtest:** Shadow Taps. The average CPU loses it at every level since #614; that may be the CPU and not the game.
+
+![In the full-colour look: the fish leaping where Slingshot Cast's lure should land, the big fish coming up in Deep Drop, the fish racing the swell in Wave Ride, and Twin Drift's two hooked fish.](img/2026-12-22-more-like-fishing.png)
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

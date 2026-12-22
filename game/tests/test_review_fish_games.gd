@@ -17,6 +17,8 @@ func _init() -> void:
 	_test_pump_reel()
 	_test_four_rods()
 	_test_down_and_back()
+	_test_deep_drop_big_fish()
+	_test_land_unchanged()
 	if _failures == 0:
 		print("All review fish game tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -172,6 +174,36 @@ func _test_down_and_back() -> void:
 		worst = minf(worst, greedy.step(DT, at))
 	_check(is_equal_approx(worst, -greedy.num("drain", 0.0)), "down and back: the webs close on a line that never comes up")
 	_check(_fish_on("down_and_back").has("nutaranha") and _fish_on("down_and_back").has("bozumola"), "down and back: the Nutaranha and the Bozumola fight with it")
+
+
+## Deep Drop (#1030): each stretch ends with the big fish. The lure in its
+## mouth fills a big step; beside it, nothing is lost.
+func _test_deep_drop_big_fish() -> void:
+	for beside in [false, true]:
+		var m = FightCatalog.create("deep_drop", SIDE, {"seed": 8, "big_swim": 0.0, "spacing": 99.0}, 0.3)
+		while m.big.is_empty() and m.time < 30.0:
+			m.step(DT, {})
+		_check(not m.big.is_empty(), "deep drop: a stretch ends with the big fish")
+		m.lure_x = float(m.big.x) + (m.mouth() + 6.0 if beside else 0.0)
+		var best := 0.0
+		var worst := 0.0
+		while not m.big.is_empty() and m.time < 60.0:
+			var got: float = m.step(DT, {})
+			best = maxf(best, got)
+			worst = minf(worst, got)
+		if beside:
+			_check(best <= 0.0 and worst >= 0.0, "deep drop: missing its mouth costs nothing")
+		else:
+			_check(is_equal_approx(best, m.num("bite", 0.0)), "deep drop: into its mouth fills a big step (%.2f)" % best)
+
+
+## The craft and land games on the changed games' code play as before (#1030).
+func _test_land_unchanged() -> void:
+	_check(FightCatalog.create("slingshot_cast", SIDE).rises() and not LandGames.create("crack_the_cocona", SIDE).rises(), "a fish rises in Slingshot Cast, not in Crack the Cocona")
+	_check(FightCatalog.create("twin_drift", SIDE).num("fish", 0.0) > 0.0 and LandGames.create("set_the_stone", SIDE).num("fish", 0.0) == 0.0, "Twin Drift has two fish, Set the Stone its squares")
+	for id in ["tie_the_hook", "lace_the_pouch"]:
+		_check(is_equal_approx(LandGames.create(id, SIDE, {}, 0.0).num("fill", 0.0), 0.2) and is_equal_approx(LandGames.create(id, SIDE, {}, 1.0).num("fill", 0.0), 0.15), "%s fills as it did before Knot Tying got faster" % id)
+	_check(FightCatalog.land_only("swell_ride") and not FightCatalog.land_only("wave_ride"), "Ride the Swell keeps the skiff, Wave Ride has the fish")
 
 
 func _check(ok: bool, what: String) -> void:

@@ -226,8 +226,12 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	var a := atan(slope(x)) if not air else atan2(vy, vx)
 	var d := Vector2(cos(a), sin(a))
 	var n := Vector2(-d.y, d.x)
-	canvas.draw_colored_polygon(PackedVector2Array([p - d * 7.0 - n * 2.0, p + d * 7.0 - n * 2.0, p + d * 4.0 - n * 5.0, p - d * 5.0 - n * 5.0]), Color("8f563b"))
-	canvas.draw_line(p - n * 5.0, p - n * 12.0, WHITE, 1.0)
+	if FightCatalog.land_only(id):
+		# Ride the Swell, on a copy of this game: Sinoi's skiff.
+		canvas.draw_colored_polygon(PackedVector2Array([p - d * 7.0 - n * 2.0, p + d * 7.0 - n * 2.0, p + d * 4.0 - n * 5.0, p - d * 5.0 - n * 5.0]), Color("8f563b"))
+		canvas.draw_line(p - n * 5.0, p - n * 12.0, WHITE, 1.0)
+	else:
+		_draw_fish(canvas, p - n * 4.0, a)
 	FightMode.text(canvas, Vector2(side - 16.0, 6.0), "%d" % int(vx), WHITE if vx >= num("crawl", 40.0) else RED)
 	# The dive box, bottom left: it glows when it's time to dive.
 	var r := box()
@@ -261,6 +265,25 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 			var tip := ac + Vector2(-2.0 + k * 5.0, 0)
 			canvas.draw_line(tip, tip - Vector2(4.0, 4), acol, 1.0)
 			canvas.draw_line(tip, tip - Vector2(4.0, -4), acol, 1.0)
+
+
+## The hooked fish racing the swell (#1030; it was Sinoi's skiff), with the
+## line running back to him.
+func _draw_fish(canvas: CanvasItem, at: Vector2, tilt: float) -> void:
+	canvas.draw_line(Vector2(0, side * 0.16), at, Color(1, 1, 1, 0.4), 1.0)
+	if fish_art != null:
+		var s := fish_art.get_size()
+		canvas.draw_set_transform(at, tilt)
+		canvas.draw_texture_rect(fish_art, Rect2(-s / 2.0, s), false)
+		canvas.draw_set_transform(Vector2.ZERO)
+		return
+	var pts := PackedVector2Array()
+	for i in 14:
+		var u := i * TAU / 14.0
+		pts.append(at + Vector2(cos(u) * 9.0, sin(u) * 3.5).rotated(tilt))
+	var tail := at + Vector2(-9.0, 0).rotated(tilt)
+	canvas.draw_colored_polygon(PackedVector2Array([tail, tail + Vector2(-5, -4).rotated(tilt), tail + Vector2(-5, 4).rotated(tilt)]), Color("8b9bb4"))
+	canvas.draw_colored_polygon(pts, Color("c0cbdc"))
 
 
 ## The controller's button for a box (#592), in the box's middle.

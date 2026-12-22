@@ -13,6 +13,11 @@ extends FightMode
 ## slingshot fills as you pull, with a tick for each ring: pull to the tick
 ## of the ring the fish is on. The lure flies in an arc over its shadow.
 ##
+## Where the fish rose (#1030, from the jumping fish of Radica's Turbo Fishin'):
+## in a fish's fight it leaps where the lure should land and rings spread from
+## it, fading as it gets ready to move on. `rise` 0 leaves that out (Crack the
+## Cocona, on the same code, has a shell there).
+##
 ## The game still runs on the flat water seen from above (`target`, `anchor`,
 ## `landing`, in the box's pixels); only the drawing projects it. A drag on
 ## the screen becomes a pull on the water the way it looks (`to_world` for its
@@ -20,6 +25,7 @@ extends FightMode
 
 const ANCHOR_Y := 0.62
 const FLIGHT := 0.7    # seconds in the air
+const RISE := 0.7      # seconds the fish's leap takes (#1030)
 const RINGS := [0.25, 0.5, 0.75, 1.0]
 const ISO := 0.85      # the camera's scale: box pixels per pixel of water
 
@@ -252,9 +258,11 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		canvas.draw_line(tip, tip + back - back.orthogonal() * 0.7, Color(WHITE, 0.7), 1.0)
 	# The fish: its shadow and the ring to land in, and how long it waits.
 	var r := num("radius", 12.0)
+	var left := clampf(1.0 - _wait / num("patience", 5.0), 0.0, 1.0)
 	canvas.draw_colored_polygon(_water_circle(target, 3.5, 12), Color(0, 0, 0, 0.35))
 	canvas.draw_polyline(_water_circle(target, r), Color(WHITE, 0.55), 1.0)
-	var left := clampf(1.0 - _wait / num("patience", 5.0), 0.0, 1.0)
+	if rises():
+		_draw_rise(canvas, r, left)
 	var arc := _water_circle(target, r + 3.0, 28)
 	var n := int(round((arc.size() - 1) * left))
 	if n >= 1:
@@ -269,6 +277,35 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 		canvas.draw_colored_polygon(_water_circle(on, 2.0, 8), Color(0, 0, 0, 0.3))
 		canvas.draw_circle(shadow - Vector2(0, height + 10.0), 2.0, GOLD)
 		canvas.draw_circle(shadow - Vector2(0.5, height + 10.5), 0.8, WHITE)
+
+
+## Whether a fish shows itself where the lure should land (#1030).
+func rises() -> bool:
+	return num("rise", 0.0) > 0.0
+
+
+## The fish's leap at the start of its wait, then the rings it left,
+## spreading and fading until it moves on.
+func _draw_rise(canvas: CanvasItem, r: float, left: float) -> void:
+	for i in 3:
+		var u := fposmod(time * 0.55 + i / 3.0, 1.0)
+		canvas.draw_polyline(_water_circle(target, r * (0.35 + u * 1.1), 20), Color(WHITE, (1.0 - u) * 0.6 * left), 1.0)
+	var t := _wait / RISE
+	if t >= 1.0 or flying:
+		return
+	var at := screen(target, sin(t * PI) * 16.0 + 2.0)
+	var tilt := -0.8 + 1.6 * t
+	if fish_art != null:
+		var s := fish_art.get_size()
+		canvas.draw_set_transform(at, tilt)
+		canvas.draw_texture_rect(fish_art, Rect2(-s / 2.0, s), false)
+		canvas.draw_set_transform(Vector2.ZERO)
+	else:
+		var pts := PackedVector2Array()
+		for i in 12:
+			var a := i * TAU / 12.0
+			pts.append(at + Vector2(cos(a) * 7.0, sin(a) * 3.0).rotated(tilt))
+		canvas.draw_colored_polygon(pts, Color("8fb3c9"))
 
 
 ## The slingshot: two posts with the band between them, pulled back to the
