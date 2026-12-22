@@ -315,10 +315,6 @@
   "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
   "t": "ابتداءً من ألفا (على الأرجح قرب ⁦0.7⁩ أو ⁦0.8⁩؛ وDeo يقرّر متى)، لا تفعل الصيغة إلا أن تكبر، ويأتي مع كل تغيير خطوة تُرقّي الحفظ الأقدم."
  },
- "707254d78f9b": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
-  "t": "لتطبيق أندرويد سير عمل خاص: نسخة APK للتصحيح لهواتف الاختبار مع كل تغيير في اللعبة، موقّعة بمفتاح مؤقت يُصنع في الحال. لا مخزن مفاتيح ولا كلمة مرور ولا أي سرّ آخر في المستودع أبدًا، ولا تُبنى نسخ الإصدار في CI أبدًا. وسير العمل نفسه يرسم أوسمة الإنجازات لـ Google Play وGame Center، مع ملف الاستيراد الخاص بـ Play بكل اللغات، ويحفظها بجانب ملف APK (issue #517). وسير عمل ثالث يبني اللعبة لنظام Linux، لتجربتها على Steam Deck قبل إصدار Steam (issue #522)."
- },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
   "t": "وجدتَ غرفة المحرّك. هنا ترى كيف رُكّبت Sinoi the Fisherman: ما الذي يبنيها، وما الذي يبقى على هاتفك، وكيف تواكب أربع عشرة لغة، ولماذا كل قطعة في مكانها. المخططات أولًا، والكلام بعدها."
@@ -482,6 +478,10 @@
  "a071715225c9": {
   "en": "Ready to merge",
   "t": "جاهز للدمج"
+ },
+ "a20444936f7e": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "لتطبيق أندرويد سير عمل خاص: نسخة APK للتصحيح لهواتف الاختبار مع كل تغيير في اللعبة، موقّعة بمفتاح مؤقت يُصنع في الحال. وهي تُبنى بأداة Gradle، كي يحمل التطبيق إضافة أندرويد الصغيرة الخاصة باللعبة، أي قائمة المشاركة في الهاتف (issue #215)؛ وكل مكتبة يجلبها Gradle تُفحص مقابل مجاميع تحقّق محفوظة في المستودع. لا مخزن مفاتيح ولا كلمة مرور ولا أي سرّ آخر في المستودع أبدًا، ولا تُبنى نسخ الإصدار في CI أبدًا. وسير العمل نفسه يرسم أوسمة الإنجازات لـ Google Play وGame Center، مع ملف الاستيراد الخاص بـ Play بكل اللغات، ويحفظها بجانب ملف APK (issue #517). وسير عمل ثالث يبني اللعبة لنظام Linux، لتجربتها على Steam Deck قبل إصدار Steam (issue #522)."
  },
  "a2555f9323d2": {
   "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",

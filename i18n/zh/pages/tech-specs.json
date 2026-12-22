@@ -315,10 +315,6 @@
   "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
   "t": "从 Alpha 版起（多半在 0.7 或 0.8 左右，具体由 Deo 决定），格式只增不减，每次改动都附带一个把旧存档升级的步骤。"
  },
- "707254d78f9b": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
-  "t": "安卓应用有自己的工作流：游戏每次改动都会为测试手机生成一个调试版 APK，用当场生成的一次性密钥签名。密钥库、密码或其他机密从不进入仓库，正式版也从不在 CI 中构建。同一个工作流还会为 Google Play 和 Game Center 画出成就奖章，附上包含每种语言的 Play 导入文件，并把它们放在 APK 旁边（issue #517）。第三个工作流为 Linux 构建游戏，以便在 Steam 版推出前在 Steam Deck 上测试（issue #522）。"
- },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
   "t": "你找到了机房。这里讲的是 Sinoi the Fisherman 是怎么搭起来的：谁来构建它、什么留在你的手机上、十四种语言如何跟上，以及每个部件为什么在那里。先看流程图，再看文字。"
@@ -482,6 +478,10 @@
  "a071715225c9": {
   "en": "Ready to merge",
   "t": "可以合并"
+ },
+ "a20444936f7e": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "安卓应用有自己的工作流：游戏每次改动都会为测试手机生成一个调试版 APK，用当场生成的一次性密钥签名。它用 Gradle 构建，这样应用就能带上游戏自己的小型安卓插件，也就是手机的分享菜单（issue #215）；Gradle 获取的每个库都会与仓库中保存的校验和核对。密钥库、密码或其他机密从不进入仓库，正式版也从不在 CI 中构建。同一个工作流还会为 Google Play 和 Game Center 画出成就奖章，附上包含每种语言的 Play 导入文件，并把它们放在 APK 旁边（issue #517）。第三个工作流为 Linux 构建游戏，以便在 Steam 版推出前在 Steam Deck 上测试（issue #522）。"
  },
  "a2555f9323d2": {
   "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",

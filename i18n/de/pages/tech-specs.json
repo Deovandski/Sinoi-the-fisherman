@@ -315,10 +315,6 @@
   "en": "From the alpha on (most likely near 0.7 or 0.8; Deo says when), the format only grows, and every change comes with a step that upgrades older saves.",
   "t": "Ab der Alpha (wahrscheinlich um 0.7 oder 0.8; wann, sagt Deo) wächst das Format nur noch, und jede Änderung kommt mit einem Schritt, der ältere Spielstände aktualisiert."
  },
- "707254d78f9b": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
-  "t": "Die Android-App hat ihren eigenen Workflow: bei jeder Änderung am Spiel eine Debug-APK für Testhandys, signiert mit einem Wegwerfschlüssel, der vor Ort erzeugt wird. Kein Keystore, kein Passwort und kein anderes Geheimnis liegt jemals im Repository, und Release-Builds werden nie in der CI gebaut. Derselbe Workflow zeichnet die Medaillen der Erfolgsziele für Google Play und Game Center, dazu die Importdatei für Play in allen Sprachen, und legt sie neben die APK (issue #517). Ein dritter Workflow baut das Spiel für Linux, um es vor der Steam-Version auf einem Steam Deck zu testen (issue #522)."
- },
  "7112d783fcec": {
   "en": "You found the engine room. This is how Sinoi the Fisherman is put together: what builds it, what stays on your phone, how fourteen languages keep up, and why each piece is there. Flowcharts first, words second.",
   "t": "Du hast den Maschinenraum gefunden. So ist Sinoi the Fisherman zusammengebaut: was es baut, was auf deinem Handy bleibt, wie vierzehn Sprachen mithalten und warum jedes Teil da ist. Erst die Flussdiagramme, dann die Worte."
@@ -482,6 +478,10 @@
  "a071715225c9": {
   "en": "Ready to merge",
   "t": "Bereit zum Mergen"
+ },
+ "a20444936f7e": {
+  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "Die Android-App hat ihren eigenen Workflow: bei jeder Änderung am Spiel eine Debug-APK für Testhandys, signiert mit einem Wegwerfschlüssel, der vor Ort erzeugt wird. Gebaut wird mit Gradle, damit die App das kleine eigene Android-Plugin des Spiels mitbringen kann, das Teilen-Menü des Handys (issue #215); jede Bibliothek, die Gradle lädt, wird mit Prüfsummen aus dem Repository abgeglichen. Kein Keystore, kein Passwort und kein anderes Geheimnis liegt jemals im Repository, und Release-Builds werden nie in der CI gebaut. Derselbe Workflow zeichnet die Medaillen der Erfolgsziele für Google Play und Game Center, dazu die Importdatei für Play in allen Sprachen, und legt sie neben die APK (issue #517). Ein dritter Workflow baut das Spiel für Linux, um es vor der Steam-Version auf einem Steam Deck zu testen (issue #522)."
  },
  "a2555f9323d2": {
   "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
