@@ -226,7 +226,8 @@ def check(data):
                 report.append("%s: also found in %s, fewer (fish.json 'also_add')" % (f["name"], w))
         land = [a for a in e["main"] if not is_water(a)]
         if land:
-            report.append("%s: the lore's main also names land: %s (no fishing spot)" % (f["name"], ", ".join(land)))
+            report.append("%s: the lore's main also names land: %s (%s)" % (f["name"], ", ".join(land),
+                "fish.json 'spots': " + ", ".join(f["spots"]) if f.get("spots") else "no fishing spot"))
     return errors, report
 
 

@@ -79,10 +79,13 @@ def hash_band(spot: dict) -> int:
 
 
 def lives_at(f: dict, place: str, spot: dict) -> bool:
-    """Like FishCatalog.lives_at(): a 'places' list keeps a fish to those places, a 'habitat' list (World Lore
-    water regions) to spots on those waters, a sea spot counting any zone it reaches (issues #29, #484)."""
+    """Like FishCatalog.lives_at(): a 'places' list keeps a fish to those places, a 'spots' list adds those spots, a
+    'habitat' list (World Lore water regions) to spots on those waters, a sea spot counting any zone it reaches
+    (issues #29, #484)."""
     if f.get("places") and place not in f["places"]:
         return False
+    if spot.get("spot") in f.get("spots", []):   # a spot it lives at whatever its water (End Lake; the Piratu at Deltacross, #997)
+        return True
     habitat = f.get("habitat", [])
     if not habitat:
         return True

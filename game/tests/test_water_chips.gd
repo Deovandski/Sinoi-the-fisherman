@@ -51,8 +51,10 @@ func _test_gold_first() -> void:
 func _test_places_and_kinds() -> void:
 	var dock := WaterChips.chips_for(FishCatalog.entry("dock_sanbi"), ["S1"])
 	_check(not dock.is_empty() and str(dock[0].get("place", "")) == "Sanbi" and bool(dock[0].got), "a fish kept to places: a chip per place, Sanbi in gold where he caught it")
-	var ptaina := WaterChips.chips_for(FishCatalog.entry("ptaina"), [])
-	_check(ptaina.size() == 1 and str(ptaina[0].get("kind", "")) == "ocean", "the Ptaina: any ocean")
+	var dugoshi := FishCatalog.entry("dugoshi").duplicate()
+	dugoshi.erase("habitat")
+	var anywhere := WaterChips.chips_for(dugoshi, [])
+	_check(anywhere.size() == 2 and str(anywhere[0].get("kind", "")) == "shore", "a fish of any water of its kind: a chip per kind")
 
 
 func _test_fished_from() -> void:

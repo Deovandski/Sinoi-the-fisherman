@@ -17,6 +17,7 @@ func _init() -> void:
 	_test_waters_are_known()
 	_test_also_waters()
 	_test_chips_only_where_it_lives()
+	_test_delta_fish()
 	if _failures == 0:
 		print("HABITATS OK")
 	quit(1 if _failures > 0 else 0)
@@ -47,8 +48,6 @@ func _test_game_rules_on_top() -> void:
 	_check(not FishCatalog.entry("dock_sanbi").has("habitat"), "the Dock Sanbi keeps to its places")
 	# 'habitat_add': a water the lore's 'main' doesn't name, at its full bite.
 	_check((FishCatalog.entry("rakili").habitat as Array).has("F13"), "the Rakili in the Flatland Lakes")
-	# 'habitat_lore': false takes nothing from the lore.
-	_check(not FishCatalog.entry("ptaina").has("habitat"), "the Ptaina takes nothing from the lore yet")
 
 
 func _test_hash_follows_plain() -> void:
@@ -110,6 +109,28 @@ func _test_chips_only_where_it_lives() -> void:
 	_check(FishCatalog.at_place("Sanbi").map(func(f): return str(f.id)).has("magatum"), "Sanbi's list has the Magatum")
 	var chips := WaterChips.chips_for(FishCatalog.entry("magatum"), [])
 	_check(chips.size() == 2, "the Journal's chips: only its own waters (%d)" % chips.size())
+
+
+## The delta fish (issue #997; HusbandOutWorld ruling L13; Deovandski:
+## "sure"): the Ptaina bites from Deltacross's river spot, its Shared Delta,
+## and the Piratu only at the delta's mouth by Deltacross, never upstream.
+func _test_delta_fish() -> void:
+	var ptaina := FishCatalog.entry("ptaina")
+	_check(ptaina.habitat == ["S4", "F6"], "the Ptaina lives in Deltamouth and the Shared Delta (%s)" % str(ptaina.get("habitat")))
+	_check(FishCatalog.lives_at(ptaina, "Deltacross", "river") and is_equal_approx(FishCatalog.habitat_bite(ptaina, "Deltacross", "river"), 1.0), "it bites from Deltacross's river spot")
+	_check(FishCatalog.at_place("Deltacross").map(func(f): return str(f.id)).has("ptaina"), "and shows there on the map")
+	_check(FishCatalog.lives_at(ptaina, "Sanbi", "ocean", "S1") and FishCatalog.habitat_bite(ptaina, "Sanbi", "ocean", "S1") < 1.0, "in every other sea, fewer")
+	_check(is_equal_approx(FishCatalog.habitat_bite(ptaina, "Freeish", "ocean", "S4"), 1.0) and Waters.leans("S4").has("ptaina"), "and most in Deltamouth, where it still leans")
+	_check(not FishCatalog.lives_at(ptaina, "Cruro", "river"), "never up the Cruro Swamps")
+	var piratu := FishCatalog.entry("piratu")
+	_check(piratu.habitat == ["F4"] and (piratu.spots as Array).has("deltacross"), "the Piratu: the Cruro Swamps, and Deltacross's spot")
+	_check(FishCatalog.lives_at(piratu, "Deltacross", "river") and FishCatalog.lives_at(piratu, "Cruro", "river"), "it bites at Deltacross and in the Cruro Swamps")
+	# Any other spot on the Shared Delta (upstream) has no Piratu: only the mouth's spot counts.
+	var upstream := {"id": "piratu", "habitat": piratu.habitat, "spots": piratu.spots}
+	_check(not FishCatalog.lives_at(upstream, "", "", "F6"), "never in the Shared Delta's water elsewhere")
+	for id in ["Old Fuhrair", "Minala", "Fork Point", "Freeish", "Midridge"]:
+		_check(not FishCatalog.lives_at(piratu, id, "river"), "no Piratu at %s" % id)
+	_check((FishCatalog.entry("hash_piratu").spots as Array).has("deltacross"), "the Hash Piratu too")
 
 
 func _check(ok: bool, what: String) -> void:

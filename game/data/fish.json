@@ -9,8 +9,8 @@
 		"'also' (issue #996; Deovandski, 2026-12-21: 'yes'): a fish also bites, fewer, sometimes, in its lore entry's 'also' waters (the waters touching its own; HusbandOutWorld ruling L6), at waters.json 'also' (a third) of its usual bite (FishCatalog.habitat_bite()). The world map's fish chips and the Journal's water chips show only where it lives ('habitat'): 'For the world map chips, only where the f given is most prevalent it will appear' (FishCatalog.at_place()). A Hash fish takes its plain fish's.",
 		"The Magatum's coast and open sea and the Bagnazu's Fost Run are 'also' waters now (they had a full bite from Q18, issue #893); the Sabala and the Sanbi left 'places' for the lore's waters, so they bite less in Triangle's and Tastyleaf's farther zones and, now and then, at Forway, Sandwich and Cocona Island (issue #996).",
 		"'also_add' today: the Fihi in the Tolerideme Sea (Deovandski, 2026-12-21, 'yes' to issue #996: the Buhraies piped the lake's water into Wingarest; the lore lists the Buhraies Plains, a land area).",
-		"'habitat_add' today: the Piratu's Shared Delta (the lore's 'delta-mouth', by Deltacross, is land-side: issue #997); the Rakili's Flatland Lakes (Deovandski's ruling, HusbandOutWorld #482, puts them in the lore: drop it once that is in habitats.json).",
-		"'habitat_lore': false today: the Ptaina, which bites in every sea as before until issue #997 gives it its lore waters (the Shared Delta and Deltamouth).",
+		"'habitat_add' today: the Rakili's Flatland Lakes (Deovandski's ruling, HusbandOutWorld #482, puts them in the lore: drop it once that is in habitats.json).",
+		"The delta fish (issue #997; HusbandOutWorld ruling L13, Deovandski, 2026-12-21: 'sure'): the Ptaina lives in Deltamouth and the Shared Delta, so it bites from Deltacross's river spot too, and is also found, fewer, in every other sea and the Forkwaters; the Piratu lives in the Cruro Swamps and only at the Shared Delta's mouth by Deltacross (the lore's 'delta-mouth', land-side: 'spots': Deltacross's spot), never upstream.",
 		"The game's first fish (Karkoi, Bagnazu, Magatum and their Hash kinds) took their habitats from HusbandOutWorld's Q18 (Deovandski, 2026-12-13, #796): before that they had none and lived in every water of their kind.",
 		"'spots' (optional, #796) are spots it also lives at whatever their water: End Lake, Forway's sewage lake, which is in no water region (the Bagnazu cleans its bottom; HusbandOutWorld Q18).",
 		"'parts' (optional, issue #745) are what cleaning it at the craft bench gives besides Fish Meal (junk.json 'part' items, from its Fauna.md entry): the first for one part, the next for a second, and so on; 'pouch' is a Tainhamu pouch find (crafting.json 'clean'). A fish without parts can't be cleaned.",
@@ -178,7 +178,7 @@
 			]
 		},
 		{
-			"id": "ptaina", "waters": ["ocean"], "times": ["day", "night"], "weight": "medium", "habitat_lore": false, "bite": 0.6,
+			"id": "ptaina", "waters": ["ocean", "river"], "times": ["day", "night"], "weight": "medium", "bite": 0.6,
 			"name": "Ptaina",
 			"based_on": "canon fish from #HusbandOutWorld (World Lore: Fauna › Ptaina, a black drum from the deeper ocean, mostly near deltas)",
 			"pearls": [4, 80],
@@ -699,7 +699,7 @@
 		},
 		{
 			"id": "piratu", "waters": ["river"], "times": ["day"], "weight": "heavy",
-			"habitat_add": ["F6"], "bite": 0.25,
+			"spots": ["deltacross"], "bite": 0.25,
 			"seasons": {"spring": 0.8, "summer": 1.2},
 			"name": "Piratu",
 			"based_on": "arapaima (pirarucu), with an armadillo's banded armor (World Lore, Fauna.md; the name comes from Portuguese/Tupi pirarucu (arapaima) and Portuguese tatu (armadillo))",
@@ -1321,7 +1321,7 @@
 		},
 		{
 			"id": "hash_piratu", "hash_of": "piratu", "bounty": true, "waters": ["river"], "times": ["night"], "weight": "heavy",
-			"bite": 0.4,
+			"spots": ["deltacross"], "bite": 0.4,
 			"name": "Hash Piratu",
 			"based_on": "Hash variant of Piratu (World Lore: Hifuna's radiation, spread through the ecosystem; Fauna.md: any fish can turn Hash)",
 			"pearls": [21, 42],
