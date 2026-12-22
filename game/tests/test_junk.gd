@@ -20,6 +20,7 @@ func _init() -> void:
 	_test_end_lake()
 	_test_net()
 	_test_new_line_junk()
+	_test_plants_where_they_grow_1000()
 	if _failures == 0:
 		print("JUNK OK")
 	quit(1 if _failures > 0 else 0)
@@ -68,7 +69,7 @@ func _test_rolls() -> void:
 		_check(str(j.id) != "junk_half_eaten_fish", "a half-eaten fish is an ocean thing")
 	var winter := 0
 	for i in 300:
-		if str(Junk.pick_item("junk", "lake", "Forway", "winter", rng).id) == "junk_rakuja_vine":
+		if str(Junk.pick_item("junk", "lake", "Tolerideme", "winter", rng).id) == "junk_rakuja_vine":   # where it grows (#1000)
 			winter += 1
 	_check(winter > 0, "Rakuja vines in winter (%d)" % winter)
 
@@ -189,3 +190,29 @@ func _test_new_line_junk() -> void:
 		if str(Junk.pick_item("junk", "ocean", "Forway", "summer", rng).get("id", "")) == "junk_send_away_collar":
 			elsewhere = true
 	_check(not elsewhere, "never off Sanbi")
+
+
+## Issue #1000 (a proposal): the vines come up where their plants grow
+## (HusbandOutWorld habitats.json): the Rakuja's at the base of Fuhrair and
+## Old Fuhrair and on the plateau's Tolerideme Sea, the Wood People's
+## downstream of the plateau and by Tastyleaf.
+func _test_plants_where_they_grow_1000() -> void:
+	var found := func(id: String, item_kind: String, kind: String, place: String, season := "winter") -> bool:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1000
+		for i in 400:
+			if str(Junk.pick_item(item_kind, kind, place, season, rng).get("id", "")) == id:
+				return true
+		return false
+	for place in ["Fuhrair", "Old Fuhrair", "Tolerideme", "Wingarest"]:
+		var kind := "river" if place == "Old Fuhrair" else "lake"
+		_check(found.call("junk_rakuja_vine", "junk", kind, place), "a Rakuja vine at %s in winter" % place)
+		_check(found.call("junk_hash_rakuja_vine", "hash", kind, place), "a Hash Rakuja vine at %s, on Hash water" % place)
+	for pair in [["lake", "Forway"], ["river", "Cruro"], ["shore", "Sanbi"], ["lake", "Blood"], ["lake", "Flatland"], ["river", "Fork Point"]]:
+		_check(not found.call("junk_rakuja_vine", "junk", pair[0], pair[1]), "no Rakuja vine at %s: it doesn't grow there" % pair[1])
+		_check(not found.call("junk_hash_rakuja_vine", "hash", pair[0], pair[1]), "no Hash Rakuja vine at %s" % pair[1])
+	for pair in [["lake", "Tolerideme"], ["lake", "Wingarest"], ["river", "Waterfall"], ["shore", "Sanbi"], ["shore", "Tastyleaf"]]:
+		_check(found.call("junk_rubbery_vine", "junk", pair[0], pair[1], "summer"), "a Rubbery vine at %s, downstream of the Wood People" % pair[1])
+	for pair in [["river", "Freeish"], ["lake", "Forway"], ["river", "Cruro"], ["shore", "Triangle"], ["lake", "SweetLake"]]:
+		_check(not found.call("junk_rubbery_vine", "junk", pair[0], pair[1], "summer"), "no Rubbery vine at %s" % pair[1])
+	_check(found.call("junk_hash_lakata_cap", "hash", "river", "Cruro") and found.call("junk_hash_lakata_cap", "hash", "lake", "Flatland"), "the Hash Lakata cap on any Hash lake or river (its Woodland has no Hash water)")
