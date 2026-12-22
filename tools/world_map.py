@@ -323,6 +323,11 @@ def add_paths(routes, edges, lore):
 VILLAGES = [
     ("Midridge", 155, [
         ("Freeish", [("route", "old-fuhrair", "freeish", {"after": 155})]),
+        # The yellow road across from Sundeath (HusbandOutWorld #511, West March's "Village roads",
+        # 8 circles, 309 to 316), taken from the lore map as it is. Open to Sinoi, unlike the desert
+        # road from Flatland (Deovandski, 2026-12-22: "that horizontal path is not in the full desert
+        # but rather in the transitional zone. So not terrible weather for him").
+        ("Sundeath", []),
     ]),
     ("Cocona Island", 257, [
         ("Freeish", [("lane", "freeish", {"before": 257, "reverse": True})]),

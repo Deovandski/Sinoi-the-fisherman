@@ -536,6 +536,21 @@
 			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "fuhrair-mountains", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "fuhrair-mountains", "lowlands-no-desert"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
 		{
+			"from": "Midridge",
+			"to": "Sundeath",
+			"circles": 8,
+			"look": "yellow",
+			"region": "Gandew Desert",
+			"village": true,
+			"path": [[0.238, 0.6195], [0.2255, 0.6275], [0.208, 0.6205], [0.1903, 0.614], [0.1725, 0.607], [0.155, 0.6], [0.1383, 0.592], [0.1217, 0.584], [0.105, 0.576], [0.0925, 0.525]],
+			"looks": ["yellow", "yellow", "yellow", "yellow", "yellow", "yellow", "yellow", "yellow"],
+			"danger": [[1, 2], [1, 2], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3]],
+			"hash": [4, 4, 4, 4, 4, 4, 4, 4],
+			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"water": [0, 0, 0, 0, 0, 0, 0, 0],
+			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"]]
+		},
+		{
 			"from": "Cocona Island",
 			"to": "Freeish",
 			"circles": 8,
