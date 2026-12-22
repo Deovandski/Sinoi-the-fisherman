@@ -232,13 +232,15 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
-## A on a controller (or Enter, Space): the float, unless a menu has the focus.
+## A on a controller (or Enter, Space): the float. A bite takes A even when a
+## button of the screen has the focus (a nudge of the stick gives it one, and A
+## then left the trip instead of hooking); a nibble leaves A to that button.
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or state == State.IDLE or state == State.SLIPPED:
 		return
 	if not event.is_action_pressed("ui_accept") or event.is_echo():
 		return
-	if get_viewport().gui_get_focus_owner() != null:
+	if TopPanel.covers(self) or (state == State.WAIT and get_viewport().gui_get_focus_owner() != null):
 		return
 	if _press():
 		get_viewport().set_input_as_handled()

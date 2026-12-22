@@ -166,9 +166,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if not _glyphs_shown() or not is_visible_in_tree() or _cards.size() < 2:
 		return
-	for panel in get_tree().get_nodes_in_group("closes_on_back"):
-		if panel is CanvasItem and panel.is_visible_in_tree() and not panel.is_ancestor_of(self):
-			return
+	if TopPanel.covers(self):
+		return
 	go_to(index + (-1 if axis == JOY_AXIS_TRIGGER_LEFT else 1))
 	get_viewport().set_input_as_handled()
 

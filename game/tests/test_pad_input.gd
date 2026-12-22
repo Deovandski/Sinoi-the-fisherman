@@ -28,6 +28,8 @@ func _initialize() -> void:
 	_back_to_touch()
 	_mouse_helper()
 	_split_play()
+	_any_finger()
+	_swapped_buttons()
 	await _menus()
 	await _pointer()
 	_banner_fits()
@@ -568,6 +570,40 @@ func _split_play() -> void:
 				caught += 1
 		print("  shared %s: %d / 3" % [id, caught])
 		_check(caught >= 2, "%s: the person and the helper together land the fish (%d of 3)" % [id, caught])
+
+
+## A game plays the same whatever its finger's number is: a controller's
+## virtual fingers and the mouse helper's aren't number 0 (Slingshot Cast and
+## Weed Cut only listened to 0, so they couldn't be won on a controller).
+func _any_finger() -> void:
+	for e in FightCatalog.entries():
+		var id := str(e.id)
+		var meters := []
+		for offset in [0, 100]:
+			var mode := FightCatalog.create(id, 120.0, {"seed": 11}, 0.3)
+			var cpu := CpuPlayer.new(mode, 10.0, 11)
+			cpu.index_offset = offset
+			var gained := 0.0
+			for i in 600:
+				gained += cpu.play(DT)
+				gained += mode.step(DT, cpu.fingers)
+				mode.sounds.clear()
+			meters.append(gained)
+		_check(absf(float(meters[0]) - float(meters[1])) < 0.01, "%s: any finger plays it (%.2f with finger 0, %.2f with another)" % [id, meters[0], meters[1]])
+
+
+## A button given to one action leaves the action that had it, which gets the
+## other's in exchange (Settings › Controls). Fingers and menus share buttons
+## on purpose (A, Space).
+func _swapped_buttons() -> void:
+	_pad.reset_controls()
+	_pad.remap("ui_cancel", "pad", ["button", JOY_BUTTON_A])
+	_check(_pad.names("ui_cancel", "pad") == "A" and _pad.names("ui_accept", "pad") == "B", "Back on A puts Select on B")
+	_check(_pad.names("finger_1", "pad") == "A / L1 / L2", "and finger 1 keeps A")
+	_pad.reset_controls()
+	_pad.remap("finger_2", "pad", ["button", JOY_BUTTON_LEFT_SHOULDER])
+	_check(_pad.names("finger_1", "pad") == "A / L2", "a button taken from an action with more just leaves it")
+	_pad.reset_controls()
 
 
 ## The home screen with a controller: the first direction focuses a button,

@@ -191,9 +191,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.button_index != JOY_BUTTON_LEFT_SHOULDER and event.button_index != JOY_BUTTON_RIGHT_SHOULDER:
 		return
-	for panel in get_tree().get_nodes_in_group("closes_on_back"):
-		if panel is CanvasItem and panel.is_visible_in_tree() and not panel.is_ancestor_of(self):
-			return
+	if TopPanel.covers(self):
+		return
 	var step := -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
 	if is_layout_rtl():
 		step = -step

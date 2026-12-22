@@ -58,7 +58,12 @@ func _process(delta: float) -> void:
 func _on_node_added(node: Node) -> void:
 	if not AccessSettings.large_text or not node is Control:
 		return
-	_grow.call_deferred(node)
+	# Held weakly: one freed before the deferred call is skipped quietly.
+	var ref: WeakRef = weakref(node)
+	(func():
+		var c := ref.get_ref() as Node
+		if c != null:
+			_grow(c)).call_deferred()
 
 
 func _grow(node: Node) -> void:

@@ -30,7 +30,7 @@ extends Node
 ## `func prompts_bottom() -> float` (pixels to keep clear at the bottom), and
 ## keeps it off a part of the screen with `func prompts_avoid() -> Rect2`.
 
-const LAYER := 120          # under PadInput's pointer (128)
+const LAYER := 120          # over the screens and FpsGraph (110)
 const FONT_SIZE := 7
 const CHECK_EVERY := 0.2    # seconds between looks at what's on screen
 const MARGIN := 2.0
@@ -161,8 +161,7 @@ func _explainer() -> Explain:
 		return null
 	# Behind an open panel (the explainer itself, say), the focused thing
 	# underneath doesn't count.
-	var panels := get_tree().get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and n.is_visible_in_tree())
-	if not panels.is_empty() and not (panels.back() as Node).is_ancestor_of(owner):
+	if TopPanel.covers(owner):
 		return null
 	return Explain.of(owner)
 
@@ -177,6 +176,9 @@ func _hide() -> void:
 ## The topmost open panel with a legend of its own, else the screen.
 func _source() -> Node:
 	var tree := get_tree()
+	var top := TopPanel.find(tree)
+	if top != null and top.has_method("prompts"):
+		return top
 	var panels := tree.get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and n.is_visible_in_tree())
 	for i in range(panels.size() - 1, -1, -1):
 		if panels[i].has_method("prompts"):
@@ -372,9 +374,15 @@ static func select_spot(c: Control, glyph: Vector2) -> Variant:
 
 # --- Back and close buttons ---------------------------------------------------------
 
+## The node is held weakly: one freed before the deferred call is skipped
+## quietly (as in PadInput).
 func _on_node_added(node: Node) -> void:
 	if node is Button:
-		_decorate.call_deferred(node)
+		var ref: WeakRef = weakref(node)
+		(func():
+			var b := ref.get_ref() as Node
+			if b != null:
+				_decorate(b)).call_deferred()
 
 
 func _refresh_buttons() -> void:

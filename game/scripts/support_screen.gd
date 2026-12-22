@@ -11,7 +11,7 @@ extends Control
 ##   deovandski.com and Wizard Deo Solutions.
 ## A carousel, one section a page (issue #572; Deovandski: "a carousel style
 ## on the support us page instead of the current scroll"): ‹ › and dots,
-## swipe, L1/R1. Each picture is cut to 16:9 and takes most of the width. The cast and the throne
+## swipe, L2/R2. Each picture is cut to 16:9 and takes most of the width. The cast and the throne
 ## are painted art and a photo, and the menu art is shrunk, so all three are
 ## drawn smooth (linear filtering).
 
