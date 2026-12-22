@@ -267,7 +267,8 @@ func _test_reel() -> void:
 
 
 ## Closed roads (Deovandski, 2026-12-13, #777): never the desert between
-## Sundeath and Flatland, never Forway to Tolerideme by Bahyum.
+## Sundeath and Flatland, never Forway to Tolerideme by Bahyum. Sundeath to
+## Midridge is open: it runs through the desert's transitional zone (2026-12-22).
 func _test_closed_roads() -> void:
 	_check(Travel.closed_road("Sundeath", "Flatland") == "sinoi" and Travel.closed_road("Flatland", "Sundeath") == "sinoi", "the desert road is closed, both ways: Sinoi himself does not travel there")
 	_check(Travel.closed_road("Forway", "Bahyum") != "" and Travel.closed_road("Tolerideme", "Bahyum") != "", "so is the Bahyum road")
@@ -282,6 +283,11 @@ func _test_closed_roads() -> void:
 		by_waterfall = by_waterfall or str(leg.to) == "Waterfall"
 	_check(by_waterfall, "Forway to Tolerideme goes by Waterfall")
 	_check(not Merchants.destinations("Sundeath").has("Flatland") and not Merchants.destinations("Flatland").has("Sundeath"), "no merchant ride across the desert")
+	# Sundeath to Midridge stays open (Deovandski, 2026-12-22: "that horizontal path is not in the
+	# full desert but rather in the transitional zone. So not terrible weather for him").
+	_check(Travel.closed_road("Sundeath", "Midridge") == "" and Travel.closed_road("Midridge", "Sundeath") == "", "the road from Sundeath to Midridge is open")
+	var across := Travel.find("Sundeath", "Midridge")
+	_check(int(across.get("circles", 0)) == 8 and across.get("legs", []).size() == 1, "Sundeath to Midridge is its own 8-circle road (%d)" % int(across.get("circles", 0)))
 
 
 ## No inn tonight: the night picks itself (Deovandski, 2026-12-13, #783: "If
