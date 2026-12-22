@@ -3076,6 +3076,9 @@ msgstr "A’gua’hon’da’…pez’gor’do’a’ba’jo’"
 msgid "Delete"
 msgstr "Borrar"
 
+msgid "Delete this picture?"
+msgstr "¿Borrar esta foto?"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Delirando"
@@ -5575,8 +5578,8 @@ msgstr "En %s."
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr "%s: cualquier cosa %s%%, un encuentro %s%%, un presagio %s%%, una leyenda %s%%, un hallazgo %s%%"
 
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr "En un combate, {btn:stick1} mueve el dedo 1 y {btn:stick2}, el dedo 2. Fuera de él, {btn:stick2} mueve un puntero. Pulsa un botón de abajo y luego el nuevo."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
+msgstr "En un combate, {btn:stick1} mueve el dedo 1 y {btn:stick2}, el dedo 2. Fuera de él, {btn:stick2} desplaza las listas y mueve el mapa. Pulsa un botón de abajo y luego el nuevo."
 
 #. data/itanema.json: gifts.doll_gandew.about
 msgid "In a heavy overdress that shines in the sun."
@@ -5814,6 +5817,9 @@ msgstr "Tiene curiosidad…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Está lleno. Se pone panza arriba para que le rasques. Quizá vuelva a comer mañana."
+
+msgid "It's gone for good."
+msgstr "Se pierde para siempre."
 
 msgid "It's in your quests now."
 msgstr "Ya está en tus misiones."
@@ -8464,6 +8470,9 @@ msgstr "Sacado de Sanbi, Fihi y Ptaina. Se usa en la cerveza, en la comida y par
 #, c-format
 msgid "Repair (%s): %s"
 msgstr "Arreglar (%s): %s"
+
+msgid "Replace this game?"
+msgstr "¿Reemplazar esta partida?"
 
 msgid "Report issue"
 msgstr "Informar de un problema"
@@ -11239,6 +11248,9 @@ msgstr "El rival se lo lleva"
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr "La arena ondula delante del camino y luego se queda quieta. Ahí yace enterrado un Sand Worm, esperando a que alguien pase por encima."
+
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
+msgstr "La partida que traigas ocupa el lugar de esta. Exporta una copia antes si puede que la quieras recuperar."
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)

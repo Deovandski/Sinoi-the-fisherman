@@ -3039,6 +3039,9 @@ msgstr "水’深’…底’下’有’大’鱼’"
 msgid "Delete"
 msgstr "删除"
 
+msgid "Delete this picture?"
+msgstr "删除这张照片？"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "神志不清"
@@ -5529,8 +5532,8 @@ msgstr "在%s。"
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr "%s：任何事件 %s%%，遭遇 %s%%，预兆 %s%%，传说 %s%%，发现 %s%%"
 
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr "搏斗时，{btn:stick1} 移动手指 1，{btn:stick2} 移动手指 2。不在搏斗时，{btn:stick2} 移动指针。先按下面的按钮，再按新的键。"
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
+msgstr "搏斗时，{btn:stick1} 移动手指 1，{btn:stick2} 移动手指 2。不在搏斗时，{btn:stick2} 滚动列表并移动地图。先按下面的按钮，再按新的键。"
 
 #. data/itanema.json: gifts.doll_gandew.about
 msgid "In a heavy overdress that shines in the sun."
@@ -5767,6 +5770,9 @@ msgstr "它很好奇……"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "它吃饱了，翻过身来要你揉肚子。也许明天还会再吃。"
+
+msgid "It's gone for good."
+msgstr "删掉就找不回来了。"
 
 msgid "It's in your quests now."
 msgstr "已加入你的任务。"
@@ -8411,6 +8417,9 @@ msgstr "从桑比、菲希和普泰纳炼出。用于酿啤酒、拌食物和润
 #, c-format
 msgid "Repair (%s): %s"
 msgstr "修理（%s）：%s"
+
+msgid "Replace this game?"
+msgstr "替换这个游戏？"
 
 msgid "Report issue"
 msgstr "报告问题"
@@ -11178,6 +11187,9 @@ msgstr "对手赢了"
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr "路前方的沙子泛起波纹，然后静了下来。一条桑德沃姆埋在那里，等着有人从它上面走过。"
+
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
+msgstr "你导入的存档会取代现在这个。如果之后可能还想要，请先导出一份副本。"
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)

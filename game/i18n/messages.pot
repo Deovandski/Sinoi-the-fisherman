@@ -3533,6 +3533,10 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
+#: scripts/album_screen.gd
+msgid "Delete this picture?"
+msgstr ""
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr ""
@@ -6400,7 +6404,7 @@ msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a fi
 msgstr ""
 
 #: scripts/ui/controls_panel.gd
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
 msgstr ""
 
 #. data/itanema.json: gifts.doll_gandew.about
@@ -6694,6 +6698,10 @@ msgstr ""
 
 #: scripts/roundie_screen.gd
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
+msgstr ""
+
+#: scripts/album_screen.gd
+msgid "It's gone for good."
 msgstr ""
 
 #: scripts/ui/rumour_card.gd
@@ -7912,6 +7920,8 @@ msgstr ""
 #: scripts/backpack/backpack_view.gd
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/catch_dialog.gd
+#: scripts/ui/road_event_card.gd
 #: scripts/ui/sinoi_panel.gd
 msgid "Move"
 msgstr ""
@@ -8102,8 +8112,11 @@ msgstr ""
 msgid "New’spot’, new’luck’"
 msgstr ""
 
+#: scripts/intro.gd
+#: scripts/itanema.gd
 #: scripts/scenery_test.gd
 #: scripts/ui/reel_picker.gd
+#: scripts/winga_mail_screen.gd
 msgid "Next"
 msgstr ""
 
@@ -9855,6 +9868,10 @@ msgstr ""
 msgid "Repair (%s): %s"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Replace this game?"
+msgstr ""
+
 #: scripts/ui/report_panel.gd
 #: scripts/ui/settings_panel.gd
 msgid "Report issue"
@@ -10821,7 +10838,9 @@ msgstr ""
 #: scripts/autoload/prompts.gd
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/catch_dialog.gd
 #: scripts/ui/controls_panel.gd
+#: scripts/ui/road_event_card.gd
 msgid "Select"
 msgstr ""
 
@@ -13109,6 +13128,10 @@ msgstr ""
 
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
 msgstr ""
 
 #. data/fight_modes.json: net_haul.hint

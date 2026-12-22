@@ -3224,6 +3224,9 @@ msgstr "مَيّة’غويطة’…في’سمك’كبير’تحت’"
 msgid "Delete"
 msgstr "حذف"
 
+msgid "Delete this picture?"
+msgstr "حذف هذه الصورة؟"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "هذيان"
@@ -5759,8 +5762,8 @@ msgstr "في %s."
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr "%s: أي شيء %s%%، لقاء %s%%، نذير %s%%، أسطورة %s%%، لُقية %s%%"
 
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr "في القتال، يحرّك {btn:stick1} الإصبع 1 ويحرّك {btn:stick2} الإصبع 2. خارج القتال، يحرّك {btn:stick2} مؤشرًا. اضغط زرًا بالأسفل، ثم الزر الجديد."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
+msgstr "في القتال، يحرّك {btn:stick1} الإصبع 1 ويحرّك {btn:stick2} الإصبع 2. خارج القتال، يمرّر {btn:stick2} القوائم ويحرّك الخريطة. اضغط زرًا بالأسفل، ثم الزر الجديد."
 
 #. data/itanema.json: gifts.doll_gandew.about
 msgid "In a heavy overdress that shines in the sun."
@@ -6002,6 +6005,9 @@ msgstr "إنها فضولية…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "لقد شبع. يتقلّب على ظهره لتفرك بطنه. ربما يأكل مجددًا غدًا."
+
+msgid "It's gone for good."
+msgstr "ستختفي إلى الأبد."
 
 msgid "It's in your quests now."
 msgstr "صارت الآن في مهامك."
@@ -8676,6 +8682,9 @@ msgstr "يُستخرج من سانبي وفيهي وبتاينا. للجعة و�
 #, c-format
 msgid "Repair (%s): %s"
 msgstr "إصلاح (%s): %s"
+
+msgid "Replace this game?"
+msgstr "استبدال هذه اللعبة؟"
 
 msgid "Report issue"
 msgstr "الإبلاغ عن مشكلة"
@@ -11483,6 +11492,9 @@ msgstr "المنافس يفوز"
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr "يتموّج الرمل أمام الطريق ثم يسكن. ساند وورم مدفون هناك، ينتظر أن يمشي أحد فوقه."
+
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
+msgstr "يحلّ الحفظ الذي تجلبه محلّ هذا الحفظ. صدّر نسخة أولًا إن كنت قد تريدها لاحقًا."
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)

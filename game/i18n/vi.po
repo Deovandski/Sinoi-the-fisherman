@@ -3039,6 +3039,9 @@ msgstr "Nước’sâu’…cá’to’dưới’đó’"
 msgid "Delete"
 msgstr "Xóa"
 
+msgid "Delete this picture?"
+msgstr "Xóa ảnh này?"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Mê sảng"
@@ -5529,8 +5532,8 @@ msgstr "Ở %s."
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr "%s: bất cứ gì %s%%, cuộc chạm trán %s%%, điềm báo %s%%, huyền thoại %s%%, nhặt được đồ %s%%"
 
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr "Khi đấu, {btn:stick1} di chuyển ngón 1 và {btn:stick2} di chuyển ngón 2. Ngoài trận, {btn:stick2} di chuyển con trỏ. Nhấn một nút bên dưới, rồi nhấn nút mới."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
+msgstr "Khi đấu, {btn:stick1} di chuyển ngón 1 và {btn:stick2} di chuyển ngón 2. Ngoài trận, {btn:stick2} cuộn danh sách và di chuyển bản đồ. Nhấn một nút bên dưới, rồi nhấn nút mới."
 
 #. data/itanema.json: gifts.doll_gandew.about
 msgid "In a heavy overdress that shines in the sun."
@@ -5767,6 +5770,9 @@ msgstr "Nó tò mò…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Nó no rồi. Nó lăn ngửa ra đòi gãi bụng. Có lẽ mai nó lại ăn."
+
+msgid "It's gone for good."
+msgstr "Ảnh sẽ mất hẳn."
 
 msgid "It's in your quests now."
 msgstr "Giờ nó nằm trong nhiệm vụ của bạn."
@@ -8411,6 +8417,9 @@ msgstr "Ép từ Sanbi, Fihi và Ptaina. Dùng cho bia, trộn vào thức ăn v
 #, c-format
 msgid "Repair (%s): %s"
 msgstr "Sửa (%s): %s"
+
+msgid "Replace this game?"
+msgstr "Thay ván chơi này?"
 
 msgid "Report issue"
 msgstr "Báo lỗi"
@@ -11178,6 +11187,9 @@ msgstr "Đối thủ thắng"
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr "Cát gợn lên phía trước con đường rồi lặng im. Một con Sand Worm nằm vùi ở đó, chờ ai đó bước qua."
+
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
+msgstr "Bản lưu bạn đưa vào sẽ thay cho bản này. Hãy xuất một bản sao trước nếu bạn có thể cần lại."
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)

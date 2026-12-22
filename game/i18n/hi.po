@@ -3076,6 +3076,9 @@ msgstr "गहरा’पानी’…नीचे’बड़ी’मछ’
 msgid "Delete"
 msgstr "हटाएँ"
 
+msgid "Delete this picture?"
+msgstr "यह फ़ोटो मिटाएँ?"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "बदहवास"
@@ -5575,8 +5578,8 @@ msgstr "%s में।"
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr "%s: कुछ भी %s%%, मुठभेड़ %s%%, शगुन %s%%, पौराणिक मछली %s%%, कोई खोज %s%%"
 
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr "लड़ाई में {btn:stick1} उँगली 1 और {btn:stick2} उँगली 2 चलाता है। लड़ाई के बाहर {btn:stick2} पॉइंटर चलाता है। नीचे एक बटन दबाएँ, फिर नया बटन।"
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
+msgstr "लड़ाई में {btn:stick1} उँगली 1 और {btn:stick2} उँगली 2 चलाता है। लड़ाई के बाहर {btn:stick2} सूचियाँ स्क्रॉल करता है और नक्शा खिसकाता है। नीचे एक बटन दबाएँ, फिर नया बटन।"
 
 #. data/itanema.json: gifts.doll_gandew.about
 msgid "In a heavy overdress that shines in the sun."
@@ -5814,6 +5817,9 @@ msgstr "वह उत्सुक है…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "उसका पेट भर गया है। वह पेट सहलवाने के लिए पीठ के बल लोट जाता है। शायद कल फिर खाए।"
+
+msgid "It's gone for good."
+msgstr "यह हमेशा के लिए चली जाएगी।"
 
 msgid "It's in your quests now."
 msgstr "यह अब तुम्हारी खोजों में है।"
@@ -8464,6 +8470,9 @@ msgstr "सनबी, फ़ीही और प्टाइना से नि
 #, c-format
 msgid "Repair (%s): %s"
 msgstr "मरम्मत (%s): %s"
+
+msgid "Replace this game?"
+msgstr "यह गेम बदलें?"
 
 msgid "Report issue"
 msgstr "समस्या बताएँ"
@@ -11239,6 +11248,9 @@ msgstr "प्रतिद्वंद्वी जीत गया"
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr "सड़क के आगे रेत लहराती है, फिर थम जाती है। वहाँ एक सैंड वर्म दबा है, इस इंतज़ार में कि कोई उसके ऊपर से गुज़रे।"
+
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
+msgstr "जो सेव तुम लाओगे, वह इसकी जगह ले लेगा। अगर बाद में वापस चाहिए हो सकता है, तो पहले एक कॉपी एक्सपोर्ट कर लो।"
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)

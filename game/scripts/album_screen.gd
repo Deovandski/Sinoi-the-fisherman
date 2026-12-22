@@ -115,6 +115,10 @@ func _toggle_fav() -> void:
 
 
 func _delete() -> void:
+	ConfirmPanel.ask(self, tr("Delete this picture?"), tr("It's gone for good."), tr("Delete"), _delete_now, true)
+
+
+func _delete_now() -> void:
 	PhotoAlbum.remove(SaveManager.data, _at)
 	SaveManager.save_local()
 	_show()

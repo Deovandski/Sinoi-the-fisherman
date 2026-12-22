@@ -51,11 +51,36 @@ func _ready() -> void:
 	save.data.pearls = 640
 	await _finish_intro()
 	_check(int(save.data.pearls) == 640, "watching the intro again keeps the purse")
+	await _import_asks(save)
 	for p in save.local_files():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	if _failures == 0:
 		print("NEW GAME OK")
 	get_tree().quit(1 if _failures > 0 else 0)
+
+
+## Importing over a game in progress asks first, as the resets do; with no game
+## started there's nothing to lose, so it goes straight on.
+func _import_asks(save: Node) -> void:
+	var host := Control.new()
+	get_tree().root.add_child(host)
+	get_tree().current_scene = host
+	var panel := SettingsPanel.show_for(host)
+	var went := [0]
+	save.data.play.intro_seen = true
+	panel.ask_replace("Import save", func(): went[0] += 1)
+	await get_tree().process_frame
+	var asks := host.get_children().filter(func(c): return c is ConfirmPanel)
+	_check(went[0] == 0 and asks.size() == 1, "importing over a game in progress asks first")
+	for b in asks[0].find_children("*", "Button", true, false):
+		if b.text == "Import save":
+			b.pressed.emit()
+	_check(went[0] == 1, "and goes on when he says so")
+	save.data.play.intro_seen = false
+	panel.ask_replace("Import save", func(): went[0] += 1)
+	_check(went[0] == 2, "with no game started it doesn't ask")
+	host.queue_free()
+	await get_tree().process_frame
 
 
 ## Opens the intro as the current scene and finishes it (it then moves on to
