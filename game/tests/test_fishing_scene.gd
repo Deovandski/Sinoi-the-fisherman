@@ -90,7 +90,7 @@ func _test_spots() -> void:
 		var boat := SpotCatalog.boat(str(s.boat))
 		_check(not boat.is_empty(), "%s: Sinoi fishes from a known boat (%s)" % [s.id, s.boat])
 	_check(ids.size() >= 4, "at least four spots")
-	_check(SpotCatalog.for_region("Deltacross") == "deltacross", "a fish's region picks its spot")
+	_check(SpotCatalog.for_region(str(FishCatalog.entry("karkoi").region)) == "deltacross", "a fish's region picks its spot")
 	_check(SpotCatalog.for_region("nowhere") == "sanbi_docks", "an unknown region shows the default spot")
 	_check(SpotCatalog.next_after(ids[-1]) == ids[0], "tapping through the spots wraps around")
 	var kinds := {}

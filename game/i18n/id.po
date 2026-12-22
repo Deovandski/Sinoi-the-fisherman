@@ -1686,11 +1686,11 @@ msgstr "Tinta hitam untuk juru tulis dan seniman tato."
 msgid "Black Magina"
 msgstr "Black Magina"
 
-#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at Sweetlake)
 msgid "Black Mead"
 msgstr "Mead Hitam"
 
-#. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "Penginapan Mead Hitam"
 
@@ -2635,7 +2635,9 @@ msgstr "Pemburu Cruro menghalangi jalan dan menggeram ke arah ransel Sinoi."
 msgid "Cruro swamps"
 msgstr "Rawa Cruro"
 
+#. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
+#. data/fish.json: hash_bagnazu.region
 #. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
 msgstr "Cruro Swamps dan Perairan Bercabang"
@@ -3047,8 +3049,6 @@ msgstr "Mengigau"
 msgid "Delta Dash"
 msgstr "Lari Cepat Delta"
 
-#. data/fish.json: karkoi.region
-#. data/fish.json: hash_karkoi.region
 #. data/places.json: Deltacross.name
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
@@ -4121,11 +4121,6 @@ msgstr "Lampu Fost"
 msgid "Fost-lit pavilion"
 msgstr "Paviliun berlampu fost"
 
-#. data/fish.json: magatum.region
-#. data/fish.json: hash_magatum.region
-msgid "Fostwater"
-msgstr "Fostwater"
-
 #, c-format
 msgid "Found %s inside!"
 msgstr "Ada %s di dalamnya!"
@@ -4184,7 +4179,9 @@ msgstr "Freeish"
 msgid "Freeish Bay"
 msgstr "Teluk Freeish"
 
+#. data/fish.json: karkoi.region
 #. data/fish.json: hotasol.region
+#. data/fish.json: hash_karkoi.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "Teluk Freeish, Perairan Bercabang dan Danau Hangat"
@@ -5329,7 +5326,7 @@ msgstr "Pukul gendang saat tiap not sampai di lingkaran: not sian di tengah sian
 msgid "Hit!"
 msgstr "Kena!"
 
-#. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Hive View Hotel"
 msgstr "Hotel Pemandangan Sarang"
 
@@ -6002,7 +5999,7 @@ msgstr "Cahaya Kumurso"
 msgid "Lace the Pouch"
 msgstr "Ikat Kantong"
 
-#. data/places.json: SweetLake.water
+#. data/places.json: Sweetlake.water
 msgid "Lake"
 msgstr "Danau"
 
@@ -6635,8 +6632,8 @@ msgstr "Midridge"
 
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
-msgid "Midridge Ponds"
-msgstr "Kolam Midridge"
+msgid "Midridge Ponds and Flatland Lakes"
+msgstr "Kolam Midridge dan Danau-danau Flatland"
 
 #. data/places.json: Sundeath.water
 msgid "Midridge Ponds, at the desert's edge"
@@ -8986,6 +8983,13 @@ msgstr "Teluk Sanbi"
 msgid "Sanbi bay"
 msgstr "Teluk Sanbi"
 
+#. data/fish.json: magatum.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_magatum.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Bay and Aldemeri Reach"
+msgstr "Teluk Sanbi dan Lengan Aldemeri"
+
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
@@ -9000,16 +9004,14 @@ msgid "Sanbi Bluish"
 msgstr "Kebiruan Sanbi"
 
 #. data/itanema.json: gifts.doll_tastyleaf.about
-msgid "Sanbi clothes, made of Croro leather."
-msgstr "Pakaian Sanbi, terbuat dari kulit Croro."
+msgid "Sanbi clothes, made of Crocus leather."
+msgstr "Pakaian Sanbi, terbuat dari kulit Crocus."
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
 msgstr "Dermaga Sanbi"
 
 #. data/fish.json: dock_sanbi.region
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "Galangan Kapal Sanbi"
 
@@ -9052,11 +9054,6 @@ msgstr "Sisik Sanbi"
 #. data/competitions.json: sanbi_spring_cast.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Spring Cast"
 msgstr "Lemparan Musim Semi Sanbi"
-
-#. data/fish.json: bagnazu.region
-#. data/fish.json: hash_bagnazu.region
-msgid "Sanbi swamps"
-msgstr "Rawa Sanbi"
 
 #. data/competitions.json: sanbi_year_end_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Year End Catch"
@@ -10146,7 +10143,7 @@ msgstr "Kemudikan ikan dengan panah di bawah kotak. Makan makanan untuk mengisi 
 msgid "Steer through it!"
 msgstr "Kemudikan menembusnya!"
 
-#. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sticky Floor Hostel"
 msgstr "Hostel Lantai Lengket"
 
@@ -10365,10 +10362,7 @@ msgstr "Asap manis"
 msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone."
 msgstr "Asap manis melintas di jalan dan mata Sinoi terasa berat. Black Magina menidurkan pelancong untuk menggeledah tas mereka, tapi tak pernah menyakiti siapa pun."
 
-#. data/places.json: SweetLake.name
-msgid "SweetLake"
-msgstr "SweetLake"
-
+#. data/places.json: Sweetlake.name
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "Sweetlake"
@@ -10379,13 +10373,13 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "Sweetlake dan Teluk Freeish"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
-#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at Sweetlake)
 msgid "Sweetlake Bottled Water"
 msgstr "Air kemasan Sweetlake"
 
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
-msgid "SweetLake Sweet Catch"
-msgstr "Tangkapan Manis SweetLake"
+msgid "Sweetlake Sweet Catch"
+msgstr "Tangkapan Manis Sweetlake"
 
 #. data/crafting.json: cut_the_bait.hint (how to play it)
 msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."

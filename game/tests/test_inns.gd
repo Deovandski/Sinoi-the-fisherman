@@ -25,6 +25,7 @@ func _init() -> void:
 	_check(Inn.price("pearl") == 10 and Inn.price("amethyst") == 50 and Inn.price("aquamarine") == 500 and Inn.price("sapphire") == 5000, "prices follow the balls")
 	save.location = "Hifuna"
 	_check(Inn.options(save) == ["pearl", Inn.ROUGH], "Hifuna: only the pearl inn")
+	_two_pearl_hostel(save.duplicate(true))
 	save.location = "Forway"
 	save.pearls = 5
 	_check(Inn.stay(save, "pearl") == "poor" and int(save.pearls) == 5, "can't pay: nothing happens")
@@ -67,6 +68,15 @@ func _init() -> void:
 
 ## Bedtime (issue #171): every place he can sleep has its own panel, with
 ## the stick spat out, getting into bed, then snoring.
+## The World Lore's Two Pearl Hostel really costs two pearls (HusbandOutWorld #533).
+func _two_pearl_hostel(save: Dictionary) -> void:
+	save.location = "Deltacross"
+	save.pearls = 1
+	_check(Inn.price("pearl", "Deltacross") == 2 and Inn.price("amethyst", "Deltacross") == 50 and Inn.stay(save, "pearl") == "poor", "Deltacross's Two Pearl Hostel is 2 pearls; its other inns keep their price")
+	save.pearls = 2
+	_check(Inn.can_afford(save, "pearl") and Inn.stay(save, "pearl") != "poor" and int(save.pearls) == 0, "and two pearls pay for a bed there")
+
+
 func _test_bedtime() -> void:
 	var ids: Array = [Inn.HOME, Inn.ROUGH]
 	for t in Inn.config().tiers:

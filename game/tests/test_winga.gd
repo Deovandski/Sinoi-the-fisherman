@@ -40,7 +40,7 @@ func _test_pleas() -> void:
 	_check(Loans.shark_home("sanbi") == "Sanbi" and Loans.shark_home("gandew") == "Gandew", "a shark lives in his region's capital")
 	_check(Loans.reply_days("Forway", "sanbi") == 6, "a plea from Forway to Sanbi's shark: 6 days, not 1 (Deovandski)")
 	_check(Loans.reply_days("Sanbi", "sanbi") == 1, "from Sanbi itself: the next day")
-	_check(Loans.reply_days("SweetLake", "tolerideme") > 30, "from across the map it's slow, and that's fine (Deovandski)")
+	_check(Loans.reply_days("Sweetlake", "tolerideme") > 30, "from across the map it's slow, and that's fine (Deovandski)")
 
 
 func _test_forway_letter() -> void:

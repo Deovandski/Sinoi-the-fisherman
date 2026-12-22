@@ -46,7 +46,7 @@ OUT = os.path.join(DATA, "travel_rules.json")
 
 
 def key(name):
-    """A place's id as the lore writes it: "SweetLake" -> "sweetlake"."""
+    """A place's id as the lore writes it: "Sweetlake" -> "sweetlake"."""
     return re.sub(r"[^a-z0-9]", "", str(name).lower())
 
 

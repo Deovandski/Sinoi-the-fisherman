@@ -109,7 +109,7 @@ static func pool(kind: String, night: bool, place := "", water := "") -> Array:
 
 
 ## The fish that can bite at a spot now: the pool of the hour, or, when
-## nothing of the hour lives there (SweetLake by day, Sundeath by night), the
+## nothing of the hour lives there (Sweetlake by day, Sundeath by night), the
 ## other hour's, never fish from far away (#796). The trip's chips show only
 ## these (#800).
 static func biting(kind: String, night: bool, place := "", water := "") -> Array:

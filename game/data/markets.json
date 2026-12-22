@@ -4,7 +4,7 @@
 		"Deovandski (2026-12-02): different markets want different fish; each fish has a base price per region, and the price moves from it every game day.",
 		"A fish sells for its catch value (quality and size, from fish.json's pearls range, more at night) x its region's 'fish' factor (missing = 1.0) x the day's swing, at most 'variance' either way.",
 		"The swing comes from the day, the place and the fish, so reloading doesn't change it.",
-		"The regions are the World Lore's economic regions (Economy.md › Economical Regions; Deovandski, 2026-12-04, issue #268: \"follow the lore\"): Sanbi (Forway, Sanbi, Waterfall, Triangle, Tastyleaf, Endlessfog, Endlessboil, Sandwich: it exports Sanbi and fish), Tolerideme (Forway, Tolerideme, Waterfall, Wingarest, Bahyum), Freeish (Forway, Triangle, Deltacross, Freeish, Blood, SweetLake, Sundeath, Ganyrami, Cocona Island, Midridge) and Gandew (Forway, Flatland, Gandew, Sundeath, Fuhrair, Old Fuhrair).",
+		"The regions are the World Lore's economic regions (Economy.md › Economical Regions; Deovandski, 2026-12-04, issue #268: \"follow the lore\"): Sanbi (Forway, Sanbi, Waterfall, Triangle, Tastyleaf, Endlessfog, Endlessboil, Sandwich: it exports Sanbi and fish), Tolerideme (Forway, Tolerideme, Waterfall, Wingarest, Bahyum), Freeish (Forway, Triangle, Deltacross, Freeish, Blood, Sweetlake, Sundeath, Ganyrami, Cocona Island, Midridge) and Gandew (Forway, Flatland, Gandew, Sundeath, Fuhrair, Old Fuhrair).",
 		"The villages the lore first left to 'any other village within its shared boundaries' were placed by Claude, and the lore took those placements (HusbandOutWorld #300). The lore also puts Cruro and Aldemeri in Sanbi's region; they have no market (no_market), so they aren't listed. Hifuna is in no region.",
 		"Tastyleaf is in Sanbi's region only: Tolerideme's region ends right at the cliff (HusbandOutWorld #300, issue #903).",
 		"Some places sit in two or more: a fish's factor there is the average of their regions', and 'home' says which region's loan shark works there.",
@@ -56,7 +56,7 @@
 		},
 		{
 			"id": "freeish",
-			"places": ["Forway", "Triangle", "Deltacross", "Freeish", "Blood", "SweetLake", "Sundeath", "Ganyrami", "Cocona Island", "Midridge", "Minala", "Fork Point"],
+			"places": ["Forway", "Triangle", "Deltacross", "Freeish", "Blood", "Sweetlake", "Sundeath", "Ganyrami", "Cocona Island", "Midridge", "Minala", "Fork Point"],
 			"fish": {
 				"karkoi": 0.8,
 				"fihi": 0.9,

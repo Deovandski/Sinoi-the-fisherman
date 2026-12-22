@@ -15,6 +15,7 @@
 		"A road inn stands only where 'names' gives the World Lore's inn for that circle (Deovandski, 2026-12-13, issue #806: 'remove the inns as an option if there is no name attached to them (as in they are not in the world lore)'); most are pearl inns, a few better ('better': the chance of each tier), and those cost 'markup' times the city price.",
 		"The travelling merchants' campfire (a road event) is free and as good as the 'merchants' tier.",
 		"'names': each town's places to sleep by tier, as the World Lore names them (Deovandski/HusbandOutWorld#176, settled 2026-12-10 in its World Lore Q&A › Places to Sleep; issue #360). A town has only the tiers the lore gives it (Waterfall has no sapphire; Cruro, Aldemeri, Hifuna and Fuhrair only their one or two cheap places, Deovandski: 'good as-is'; Endlessboil one camp). A place missing from 'names' has every tier, named after the tier.",
+		"'prices': the inns whose bed has a price of its own in the World Lore, instead of its tier's (the Two Pearl Hostel: \"A bed really costs two pearls, like the passage\").",
 		"'road' › 'names': the road inns the World Lore names (the same Q&A, Q33 to Q41), at the circle nearest the lore map's point: 'k' counts circles from 'from' as routes.json lists the road. That circle always has an inn, of the tier its seed rolls.",
 		"Deovandski asked for the tiers to follow the balls; the numbers are Claude's proposal (a day's catch early on is roughly 20 to 50 pearls; a trip costs 5), to tune here.",
 		"The pearl inn wakes him at 60% (5 of 8 bars; it was 50%, the same 4 bars as a free campfire): Deovandski, 2026-12-13, #789. The pearl tier is the same in town and on the road.",
@@ -58,7 +59,7 @@
 		"Old Fuhrair": {"pearl": "Falling Rock Tavern", "amethyst": "All In Inn", "aquamarine": "Spent Sapphire Hotel"},
 		"Gandew": {"pearl": "Sandal Rack Hostel", "amethyst": "Two-Handed Bowl Inn", "aquamarine": "Both Tusks Hotel", "sapphire": "The Mountain Greeting"},
 		"Sundeath": {"pearl": "Pathway Hostel", "amethyst": "Fost Eye Inn", "aquamarine": "Drenched in Perfume Hotel"},
-		"SweetLake": {"pearl": "Sticky Floor Hostel", "amethyst": "Black Mead Inn", "aquamarine": "Hive View Hotel"},
+		"Sweetlake": {"pearl": "Sticky Floor Hostel", "amethyst": "Black Mead Inn", "aquamarine": "Hive View Hotel"},
 		"Blood": {"pearl": "Warm Ash Hostel", "amethyst": "Bone Meal Inn", "aquamarine": "Great Hunter Hotel"},
 		"Freeish": {"pearl": "Wrong Feet Hostel", "amethyst": "FoodShare Inn", "aquamarine": "Green Circle Hotel", "sapphire": "Half Face Hotel"},
 		"Ganyrami": {"pearl": "No Badge Hostel", "amethyst": "New Name Inn", "aquamarine": "Never Robbed Hotel"},
@@ -67,6 +68,9 @@
 		"Endlessfog": {"pearl": "Damp Blanket Hostel", "amethyst": "Lonllow Breadcake Inn", "aquamarine": "Fogged Window Hotel"},
 		"Endlessboil": {"pearl": "Cloud Maker Camp"},
 		"Cocona Island": {"amethyst": "Cocona Inn"}
+	},
+	"prices": {
+		"Deltacross": {"pearl": 2}
 	},
 	"tiers": [
 		{"id": "pearl", "name": "Pearl inn", "about": "A straw bed and bread.", "price": 10, "energy": 0.6, "extra": 0, "buff": {}},

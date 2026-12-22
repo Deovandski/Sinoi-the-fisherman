@@ -13,7 +13,7 @@ The game has **31 fishing places** (a place and its water, `game/data/places.jso
 | `sanbi_docks` | Sanbi, Forway, Tastyleaf, Ganyrami, Triangle, Cocona Island, Sandwich (shore) |
 | `sanbi_bay` | Sanbi, Tastyleaf, Freeish, Ganyrami, Triangle, Cocona Island, Sandwich (ocean) |
 | `deltacross` | Deltacross, Waterfall, Cruro, Old Fuhrair, Blood, Freeish, Midridge (river) |
-| `flatland_lake` | Flatland, Tolerideme, Wingarest, Fuhrair, Sundeath, SweetLake, Blood, Endlessboil (lake) |
+| `flatland_lake` | Flatland, Tolerideme, Wingarest, Fuhrair, Sundeath, Sweetlake, Blood, Endlessboil (lake) |
 | `end_lake` | Forway (End Lake, Deltacross's banks tinted) |
 | `endlessfog` | Endlessfog (ocean) |
 
@@ -42,7 +42,7 @@ One background per place and water, in three waves. Each scene comes from what t
 | Sundeath, lake | Pharaohs lead its cities | A desert lake under Sundeath's pharaoh-era buildings |
 | Tolerideme, lake | City.md: Wood People structures; the Sleepy Jona bed guild | A calm lake with Wood People wooden buildings on the bank |
 | Wingarest, lake | World Timeline: home of the Big Wingas; Wood People forests on the Buhraies plains | A lake under tall trees, Big Wingas on the branches |
-| SweetLake, lake | City.md: woodland, Nari caves | A forest lake with a Nari cave mouth glowing on the far side |
+| Sweetlake, lake | City.md: woodland, Nari caves | A forest lake with a Nari cave mouth glowing on the far side |
 | Cruro, river | City.md: people worship a tree for its protection against the beasts | A river beside Cruro's great tree |
 | Blood, river and lake | Kingdoms.md: hunting on the outskirts, farming and fishing in the middle | Fields and fishing huts along the river; the lake with hunters' hides |
 | Old Fuhrair, river | City.md: the largest mining town, built among the ruins. Deo: "Abandoned ruins atop a mountain, cold. Frozen." | Snowy ruins on a mountain ridge, the river frozen with a hole cut in the ice. Snow falls in every season |
