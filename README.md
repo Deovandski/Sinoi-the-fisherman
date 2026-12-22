@@ -30,16 +30,21 @@ The current build is in active development; it started as a shell that proves th
 ```
 game/                 Godot 4.7 project (GDScript)
   scenes/             scenes (.tscn)
+  assets/             placeholder art, the illustrator's art (illustrations/), music, sounds and fonts
   data/               data files (fight_modes.json: fight-box modes and tuning; fish.json: every fish, its sections, region and lore; balls.json: the currency)
   scripts/            game scripts; scripts/autoload/save_manager.gd handles saves,
                       scripts/fight/ holds the fight-box modes
+  i18n/               the game's translations (messages.pot and one .po per language)
   tests/              headless tests, run in CI
+android/              the app's own Android plugin (the share sheet) and the Gradle checksums
+i18n/                 the website's translations and each language's glossary
 site/                 the website (GitHub Pages); CI exports the game into site/play/ (installable app)
   google0c08003a2b869d98.html  Google Search Console verification: never remove or edit it
 docs/
   white-paper/        research and design direction (the white paper in progress)
-  art/                illustrator brief: sprite sizes, animation, Godot export rules
+  art/                illustrator brief and workflow: sprite sizes, animation, Godot export rules
   BUILDING.md         how to build, test and sign the web and Android versions
+  STEAM-DECK.md       how to play the test versions on a Steam Deck
   SAVE_FORMAT.md      the JSON save format
 tools/                web_postexport.py: finishes the PWA export (manifest, network-first offline worker);
                       check_fresh_deploy.py: fake-deploy test; sync_site.py: shared site pieces from one source

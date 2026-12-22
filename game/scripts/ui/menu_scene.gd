@@ -157,16 +157,6 @@ func play_event(id := "") -> void:
 	_event_t = 0.0
 
 
-## The event playing right now ("" for none).
-func event_playing() -> String:
-	return str(_event.get("id", ""))
-
-
-## Kept for the King's own name (#702).
-func peek_king() -> void:
-	play_event("king")
-
-
 func _process(delta: float) -> void:
 	_t += delta
 	if boat:

@@ -75,7 +75,6 @@ func _build() -> void:
 		_box.remove_child(c)
 		c.queue_free()
 	var energy := int(_save.play.get("energy", 0))
-	var top := Skills.max_energy(_save)
 	_box.add_child(UiParts.paragraph(tr("In %s.") % tr(place) + " " + tr("Eat here for energy now, or take a snack for the next fishing trip."), 7, Color("c0cbdc")))
 	_box.add_child(UiParts.paragraph(tr("Energy: %d%%.") % Battery.percent(Battery.fraction_of(_save)), 7, Color("63c74d") if energy > 0 else Color("f6757a")))
 	_box.add_child(Money.text(tr("Purse: %s"), [int(_save.get("pearls", 0))], 7, Color("ffd166")))

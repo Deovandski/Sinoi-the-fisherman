@@ -319,7 +319,6 @@ func box_view() -> Control:
 ## (the next mode's name, and anything else worth saying) shows, then flashes
 ## yellow as `new_mode` starts. Nothing is judged during the pulse.
 func switch_to(new_mode: FightMode, title: String) -> void:
-	var old_gap := _gap
 	_set_mode(new_mode)
 	_intro = {}
 	_intro_left = 0.0
@@ -1093,11 +1092,6 @@ func _hold_to_play(fingers: Dictionary, delta: float) -> Dictionary:
 			_assisted.erase(index)
 			_assist_real.erase(index)
 	return out
-
-
-## Where Hold to play plays each held finger (for drawing; pad positions).
-func assisted() -> Dictionary:
-	return _assisted.duplicate()
 
 
 ## True while the mouse helper plays: a mouse in a two-finger game.

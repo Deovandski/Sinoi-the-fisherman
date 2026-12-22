@@ -15,8 +15,6 @@ extends MerchantsMap
 ##
 ##   var map := FishPlacesMap.new(save)   # in a VBoxContainer
 
-const FOUND := Color("7fe0a0")
-const TO_FIND := Color("8b9bb4")
 const MISSING := Color("e43b44")
 
 
