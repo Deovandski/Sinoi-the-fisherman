@@ -13,6 +13,7 @@ func _init() -> void:
 	_test_gold_first()
 	_test_places_and_kinds()
 	_test_fished_from()
+	_test_also_once_caught()
 	await process_frame   # the row needs the tree
 	_test_more_button()
 	if _failures == 0:
@@ -36,10 +37,10 @@ func _test_journal_keeps_waters() -> void:
 
 
 func _test_gold_first() -> void:
-	var magatum := FishCatalog.entry("magatum")
-	var chips := WaterChips.chips_for(magatum, ["S3", "S1"])
-	_check(chips.size() == (magatum.habitat as Array).size(), "a chip per water it lives in (%d)" % chips.size())
-	_check(str(chips[0].water) == "S1" and str(chips[1].water) == "S3" and bool(chips[0].got) and bool(chips[1].got), "where he's caught it first, in the fish's own order")
+	var tobilula := FishCatalog.entry("tobilula")
+	var chips := WaterChips.chips_for(tobilula, ["S8", "S10"])
+	_check(chips.size() == (tobilula.habitat as Array).size(), "a chip per water it lives in (%d)" % chips.size())
+	_check(str(chips[0].water) == "S10" and str(chips[1].water) == "S8" and bool(chips[0].got) and bool(chips[1].got), "where he's caught it first, in the fish's own order")
 	_check(chips[0].color == WaterChips.GOLD and chips[2].color != WaterChips.GOLD, "those in gold, the rest not")
 	_check(chips[2].color == WaterChips.SALT, "salt water in its own colour")
 	var karkoi := WaterChips.chips_for(FishCatalog.entry("karkoi"), [])
@@ -48,10 +49,12 @@ func _test_gold_first() -> void:
 
 
 func _test_places_and_kinds() -> void:
-	var sanbi := WaterChips.chips_for(FishCatalog.entry("sanbi"), ["S1"])
-	_check(not sanbi.is_empty() and str(sanbi[0].get("place", "")) == "Sanbi" and bool(sanbi[0].got), "a fish kept to places: a chip per place, Sanbi in gold where he caught it")
-	var ptaina := WaterChips.chips_for(FishCatalog.entry("ptaina"), [])
-	_check(ptaina.size() == 1 and str(ptaina[0].get("kind", "")) == "ocean", "the Ptaina: any ocean")
+	var dock := WaterChips.chips_for(FishCatalog.entry("dock_sanbi"), ["S1"])
+	_check(not dock.is_empty() and str(dock[0].get("place", "")) == "Sanbi" and bool(dock[0].got), "a fish kept to places: a chip per place, Sanbi in gold where he caught it")
+	var dugoshi := FishCatalog.entry("dugoshi").duplicate()
+	dugoshi.erase("habitat")
+	var anywhere := WaterChips.chips_for(dugoshi, [])
+	_check(anywhere.size() == 2 and str(anywhere[0].get("kind", "")) == "shore", "a fish of any water of its kind: a chip per kind")
 
 
 func _test_fished_from() -> void:
@@ -62,8 +65,18 @@ func _test_fished_from() -> void:
 	_check((hifuna.fish as Array).is_empty() and (hifuna.sail as Array).is_empty(), "nobody fishes the Hifuna Lakes")
 
 
+## A water the fish is only also found in (#996) isn't a chip until he
+## catches it there; then it's a gold one, after its own waters he has.
+func _test_also_once_caught() -> void:
+	var magatum := FishCatalog.entry("magatum")
+	var none := WaterChips.chips_for(magatum, [])
+	_check(none.size() == (magatum.habitat as Array).size(), "only where it lives (%d)" % none.size())
+	var caught := WaterChips.chips_for(magatum, ["S3", "S1"])
+	_check(caught.size() == none.size() + 1 and str(caught[0].water) == "S1" and str(caught[1].water) == "S3" and bool(caught[1].got), "Midwater once caught there, in gold after Sanbi Bay")
+
+
 func _test_more_button() -> void:
-	var row := WaterChips.make(FishCatalog.entry("magatum"), ["S3"])
+	var row := WaterChips.make(FishCatalog.entry("sabala"), ["S8"])
 	root.add_child(row)
 	var shown := row.get_children().filter(func(c): return c is HintChip).size()
 	var more := row.get_children().filter(func(c): return c.is_in_group("water_chips_more"))

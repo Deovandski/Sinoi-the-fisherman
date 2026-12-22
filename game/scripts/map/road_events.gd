@@ -16,8 +16,9 @@ extends RefCounted
 ##   var lines := RoadEvents.apply(save, choice.do, rng)                  # what it cost or gave
 
 const PATH := "res://data/road_events.json"
-## The World Lore's land areas under each circle (issue #999; tools/road_lands.py).
-const LANDS_PATH := "res://data/road_lands.json"
+## Where the World Lore's fauna, flora and beasts live (issue #998;
+## tools/habitats.py), for events and finds placed by the lore (issue #999).
+const LANDS_PATH := "res://data/habitats.json"
 
 static var _data := {}
 static var _lands := {}
@@ -156,29 +157,32 @@ static func ground(leg: Dictionary) -> Dictionary:
 
 # --- The World Lore's lands (issue #999) -------------------------------------------------------
 
+## The World Lore's land areas and who lives on them (habitats.json, from
+## the lore's habitats.json): {"areas": {id: name}, "entries": {name:
+## {"group", "main", "also"}}}, each entry's land areas only (its waters left
+## out), and only the entries that have some.
 static func lands_data() -> Dictionary:
 	if _lands.is_empty():
 		var file := FileAccess.open(LANDS_PATH, FileAccess.READ)
 		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
-		_lands = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+		var lore: Dictionary = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+		var areas := {}
+		for a in lore.get("areas", []):
+			areas[str(a.id)] = str(a.get("name", a.id))
+		var entries := {}
+		for e in lore.get("entries", []):
+			var main := (e.get("main", []) as Array).filter(func(x): return areas.has(str(x)))
+			var also := (e.get("also", []) as Array).filter(func(x): return areas.has(str(x)))
+			if not main.is_empty() or not also.is_empty():
+				entries[str(e.name)] = {"group": str(e.get("group", "")), "main": main, "also": also}
+		_lands = {"areas": areas, "entries": entries}
 	return _lands
 
 
-## The lore's land areas circle `k` of a leg touches (road_lands.json, from
-## the lore's habitats.json): area ids, [] on open water or off the map.
+## The lore's land areas circle `k` of a leg touches (routes.json "lands",
+## from tools/world_map.py): area ids, [] on open water or off the map.
 static func lands_on(leg: Dictionary) -> Array:
-	var a := str(leg.get("from", ""))
-	var b := str(leg.get("to", ""))
-	var k := int(leg.get("k", 0))
-	for r in lands_data().get("routes", []):
-		var way := Travel._ends(r, a, b, str(leg.get("via", "")))
-		if way == 0:
-			continue
-		var lands: Array = r.get("lands", [])
-		if lands.is_empty():
-			return []
-		return lands[clampi(k if way == 1 else lands.size() - 1 - k, 0, lands.size() - 1)]
-	return []
+	return ground(leg).get("lands", [])
 
 
 ## Everything circle `i` of `trip` is: its leg ({"from", "to", "via",
@@ -190,7 +194,8 @@ static func spot_at(trip: Dictionary, i: int) -> Dictionary:
 		return {}
 	var spot := leg.duplicate()
 	spot.merge(ground(leg), true)
-	spot["lands"] = lands_on(leg)
+	if not spot.has("lands"):
+		spot["lands"] = []
 	return spot
 
 

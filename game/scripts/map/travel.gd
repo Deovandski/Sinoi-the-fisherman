@@ -91,7 +91,8 @@ static func path(from: String, to: String, via := "") -> Array[Vector2]:
 ## `from` to `to` holds on the lore map (Sinoi #983, HusbandOutWorld #426):
 ## {"danger": [bandits, nature], each 1 to 3, "hash": its Hash band, 1 Most to
 ## 5 Rarest (HusbandOutWorld #435, which replaced beasts), "factions": [lore
-## ids] whose ground it's on}. {} when the road has no such data.
+## ids] whose ground it's on, "lands": the World Lore's land areas it touches
+## (issue #999, HusbandOutWorld's habitats.json)}. {} when the road has no such data.
 static func circle_at(from: String, to: String, k: int, via := "") -> Dictionary:
 	for r in routes():
 		var way := _ends(r, from, to, via)
@@ -107,7 +108,8 @@ static func circle_at(from: String, to: String, k: int, via := "") -> Dictionary
 		var levels: Array = danger[i]
 		if levels.size() == 3:   # [bandits, beasts, nature], before #435
 			levels = [levels[0], levels[2]]
-		return {"danger": levels, "hash": int(bands[i]) if i < bands.size() else 5, "factions": groups[i] if i < groups.size() else []}
+		var lands: Array = r.get("lands", [])   # the World Lore's land areas (#999)
+		return {"danger": levels, "hash": int(bands[i]) if i < bands.size() else 5, "factions": groups[i] if i < groups.size() else [], "lands": lands[i] if i < lands.size() else []}
 	return {}
 
 

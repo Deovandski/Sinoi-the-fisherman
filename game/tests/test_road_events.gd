@@ -322,8 +322,9 @@ func _test_forage_747() -> void:
 ## Issue #999: creatures and plants on the road only where the World Lore puts
 ## them (HusbandOutWorld #445, habitats.json), circle by circle.
 func _test_lore_ground_999() -> void:
-	var data := RoadEvents.lands_data()
-	_check(not (data.get("routes", []) as Array).is_empty() and (data.get("routes", []) as Array).size() == Travel.routes().size(), "every road has its circles' lands")
+	var data := RoadEvents.lands_data()   # from habitats.json (#998), the circles' lands from routes.json
+	_check(not Travel.routes().is_empty() and Travel.routes().all(func(r): return (r.get("lands", []) as Array).size() == int(r.circles)), "every road has its circles' lands")
+	_check(not (data.get("entries", {}) as Dictionary).is_empty() and (data.entries as Dictionary).values().all(func(x): return (x.main as Array).all(func(l): return (data.areas as Dictionary).has(str(l)))), "the lore's entries, by their land areas only")
 	var entries: Dictionary = data.get("entries", {})
 	var areas: Dictionary = data.get("areas", {})
 	var all: Array = (RoadEvents.config().events as Array) + (RoadEvents.config().forage as Array)
