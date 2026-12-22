@@ -85,8 +85,10 @@ static func tiers_at(place: String) -> Array:
 	return all.filter(func(t): return named.has(str(t.id)))
 
 
-static func price(id: String) -> int:
-	return int(tier(id).get("price", 0))
+## What tier `id` costs a night: at `place`, its inn's own price when the World Lore gives it one
+## (inns.json "prices": the Two Pearl Hostel really costs two pearls), else the tier's.
+static func price(id: String, place := "") -> int:
+	return int(config().get("prices", {}).get(place, {}).get(id, tier(id).get("price", 0)))
 
 
 ## Tonight's choices where Sinoi is: ["home"] in Sanbi; elsewhere the inns
@@ -100,7 +102,7 @@ static func options(save: Dictionary) -> Array:
 
 
 static func can_afford(save: Dictionary, id: String) -> bool:
-	return int(save.get("pearls", 0)) >= price(id)
+	return int(save.get("pearls", 0)) >= price(id, str(save.get("location", "")))
 
 
 ## The energy he wakes with after `id` (home, rough or an inn), with his full
@@ -139,7 +141,7 @@ static func wake_energy(id: String, full: int, before: int) -> int:
 static func stay(save: Dictionary, id: String) -> String:
 	if not options(save).has(id):
 		return "nowhere"
-	return sleep_as(save, id, 0 if id == HOME or id == ROUGH else price(id))
+	return sleep_as(save, id, 0 if id == HOME or id == ROUGH else price(id, str(save.get("location", ""))))
 
 
 ## The inn tier the merchants' campfire counts as (its energy and buff).

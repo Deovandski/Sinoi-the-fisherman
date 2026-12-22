@@ -469,9 +469,9 @@
 		},
 		{
 			"from": "Sundeath",
-			"to": "SweetLake",
+			"to": "Sweetlake",
 			"circles": 7,
-			"look": "yellow, orange, then teal across SweetLake",
+			"look": "yellow, orange, then teal across Sweetlake",
 			"region": "Freeish Forests",
 			"path": [[0.0925, 0.525], [0.085, 0.5745], [0.082, 0.6015], [0.0805, 0.63], [0.077, 0.659], [0.087, 0.686], [0.0705, 0.706], [0.0565, 0.729], [0.0375, 0.76]],
 			"looks": ["yellow", "yellow", "yellow", "yellow", "orange", "teal", "teal"],
@@ -517,10 +517,10 @@
 			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"]]
 		},
 		{
-			"from": "SweetLake",
+			"from": "Sweetlake",
 			"to": "Blood",
 			"circles": 5,
-			"look": "teal across SweetLake, then orange",
+			"look": "teal across Sweetlake, then orange",
 			"region": "Freeish Forests",
 			"path": [[0.0375, 0.76], [0.073, 0.765], [0.0958, 0.763], [0.1195, 0.762], [0.1425, 0.758], [0.1585, 0.7805], [0.1775, 0.785]],
 			"looks": ["teal", "teal", "orange", "orange", "orange"],
@@ -1187,7 +1187,7 @@
 			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], [], [], [], [], []]
 		},
 		{
-			"from": "SweetLake",
+			"from": "Sweetlake",
 			"heading": "west, toward Woodland",
 			"circles": 2,
 			"path": [[0.0375, 0.76], [0.0203, 0.7615], [0.0043, 0.765]],

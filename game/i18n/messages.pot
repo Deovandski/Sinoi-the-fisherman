@@ -1931,11 +1931,11 @@ msgstr ""
 msgid "Black Magina"
 msgstr ""
 
-#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at Sweetlake)
 msgid "Black Mead"
 msgstr ""
 
-#. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr ""
 
@@ -3012,7 +3012,9 @@ msgstr ""
 msgid "Cruro swamps"
 msgstr ""
 
+#. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
+#. data/fish.json: hash_bagnazu.region
 #. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
 msgstr ""
@@ -3541,8 +3543,6 @@ msgstr ""
 msgid "Delta Dash"
 msgstr ""
 
-#. data/fish.json: karkoi.region
-#. data/fish.json: hash_karkoi.region
 #. data/places.json: Deltacross.name
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
@@ -4803,11 +4803,6 @@ msgstr ""
 msgid "Fost-lit pavilion"
 msgstr ""
 
-#. data/fish.json: magatum.region
-#. data/fish.json: hash_magatum.region
-msgid "Fostwater"
-msgstr ""
-
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Found %s inside!"
@@ -4875,7 +4870,9 @@ msgstr ""
 msgid "Freeish Bay"
 msgstr ""
 
+#. data/fish.json: karkoi.region
 #. data/fish.json: hotasol.region
+#. data/fish.json: hash_karkoi.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr ""
@@ -6159,7 +6156,7 @@ msgstr ""
 msgid "Hit!"
 msgstr ""
 
-#. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Hive View Hotel"
 msgstr ""
 
@@ -6981,7 +6978,7 @@ msgstr ""
 msgid "Lace the Pouch"
 msgstr ""
 
-#. data/places.json: SweetLake.water
+#. data/places.json: Sweetlake.water
 #: scripts/map/travel.gd
 msgid "Lake"
 msgstr ""
@@ -7730,7 +7727,7 @@ msgstr ""
 
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
-msgid "Midridge Ponds"
+msgid "Midridge Ponds and Flatland Lakes"
 msgstr ""
 
 #. data/places.json: Sundeath.water
@@ -10542,6 +10539,13 @@ msgstr ""
 msgid "Sanbi bay"
 msgstr ""
 
+#. data/fish.json: magatum.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_magatum.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Bay and Aldemeri Reach"
+msgstr ""
+
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
@@ -10556,7 +10560,7 @@ msgid "Sanbi Bluish"
 msgstr ""
 
 #. data/itanema.json: gifts.doll_tastyleaf.about
-msgid "Sanbi clothes, made of Croro leather."
+msgid "Sanbi clothes, made of Crocus leather."
 msgstr ""
 
 #. data/spots.json: sanbi_docks.name
@@ -10564,8 +10568,6 @@ msgid "Sanbi docks"
 msgstr ""
 
 #. data/fish.json: dock_sanbi.region
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr ""
 
@@ -10607,11 +10609,6 @@ msgstr ""
 
 #. data/competitions.json: sanbi_spring_cast.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Spring Cast"
-msgstr ""
-
-#. data/fish.json: bagnazu.region
-#. data/fish.json: hash_bagnazu.region
-msgid "Sanbi swamps"
 msgstr ""
 
 #. data/competitions.json: sanbi_year_end_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
@@ -11919,7 +11916,7 @@ msgstr ""
 msgid "Steer through it!"
 msgstr ""
 
-#. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sticky Floor Hostel"
 msgstr ""
 
@@ -12168,10 +12165,7 @@ msgstr ""
 msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone."
 msgstr ""
 
-#. data/places.json: SweetLake.name
-msgid "SweetLake"
-msgstr ""
-
+#. data/places.json: Sweetlake.name
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr ""
@@ -12182,12 +12176,12 @@ msgid "Sweetlake and Freeish Bay"
 msgstr ""
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
-#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at Sweetlake)
 msgid "Sweetlake Bottled Water"
 msgstr ""
 
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
-msgid "SweetLake Sweet Catch"
+msgid "Sweetlake Sweet Catch"
 msgstr ""
 
 #. data/crafting.json: cut_the_bait.hint (how to play it)

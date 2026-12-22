@@ -40,15 +40,15 @@ func _init() -> void:
 	# The desert's edge (HusbandOutWorld M29; Deovandski, 2026-12-22): its circles roll The Desert's Edge,
 	# whatever their road's table; the road's other circles keep the road's.
 	var edge := "The Desert's Edge"
-	var to_sweetlake := {"circles": 7, "legs": [{"from": "Sundeath", "to": "SweetLake", "circles": 7}]}
-	_check(str(RoadEvents.leg_at(to_sweetlake, 0).region) == edge and str(RoadEvents.leg_at(to_sweetlake, 2).region) == edge, "out of Sundeath toward SweetLake, the first circles are the desert's edge")
+	var to_sweetlake := {"circles": 7, "legs": [{"from": "Sundeath", "to": "Sweetlake", "circles": 7}]}
+	_check(str(RoadEvents.leg_at(to_sweetlake, 0).region) == edge and str(RoadEvents.leg_at(to_sweetlake, 2).region) == edge, "out of Sundeath toward Sweetlake, the first circles are the desert's edge")
 	_check(str(RoadEvents.leg_at(to_sweetlake, 4).region) == "Freeish Forests", "past them, the road's own table (Freeish Forests)")
-	var from_sweetlake := {"circles": 7, "legs": [{"from": "SweetLake", "to": "Sundeath", "circles": 7}]}
+	var from_sweetlake := {"circles": 7, "legs": [{"from": "Sweetlake", "to": "Sundeath", "circles": 7}]}
 	_check(str(RoadEvents.leg_at(from_sweetlake, 6).region) == edge and str(RoadEvents.leg_at(from_sweetlake, 2).region) == "Freeish Forests", "and the same the other way round")
 	# On the water (HusbandOutWorld M31; Deovandski, 2026-12-22): a lake or river circle (teal) rolls Lakes &
-	# Rivers and a sea circle (deep blue) Sea & Islands, whatever the road's table. The SweetLake end of the
+	# Rivers and a sea circle (deep blue) Sea & Islands, whatever the road's table. The Sweetlake end of the
 	# road is two lake circles.
-	_check(str(RoadEvents.leg_at(from_sweetlake, 0).region) == "Lakes & Rivers" and str(RoadEvents.leg_at(from_sweetlake, 1).region) == "Lakes & Rivers", "the road's lake circles by SweetLake roll Lakes & Rivers")
+	_check(str(RoadEvents.leg_at(from_sweetlake, 0).region) == "Lakes & Rivers" and str(RoadEvents.leg_at(from_sweetlake, 1).region) == "Lakes & Rivers", "the road's lake circles by Sweetlake roll Lakes & Rivers")
 	var to_cruro := {"circles": 10, "legs": [{"from": "Sanbi", "to": "Cruro", "circles": 10}]}
 	_check(str(RoadEvents.leg_at(to_cruro, 0).region) == "Sea & Islands" and str(RoadEvents.leg_at(to_cruro, 4).region) == "Lakes & Rivers", "Sanbi to Cruro: Sea & Islands on the sea, then Lakes & Rivers up the river")
 	# The Cruro swamps keep their own table (Deovandski, 2026-12-22: "Keep the swamp table"), in deep green.
@@ -425,7 +425,7 @@ func _test_new_creatures_1001() -> void:
 	_check(on.call("sand_worm", "Flatland", "Gandew") and not on.call("sand_worm", "Flatland", "Fuhrair"), "a Sand Worm in the desert, not the mountains")
 	_check(on.call("wooly_herd", "Flatland", "Fuhrair") and on.call("wooly_herd", "Old Fuhrair", "Freeish") and not on.call("wooly_herd", "Forway", "Sanbi"), "wild Woolies in the Fuhrair Mountains")
 	_check(on.call("koalin", "Forway", "Sanbi") and not on.call("koalin", "Bahyum", "Tolerideme"), "a Koalin in the Sanbi Forests, never up on the plateau")
-	_check(on.call("sweet_sting", "Sundeath", "SweetLake") and not on.call("sweet_sting", "Forway", "Sanbi"), "a Sweet Sting by SweetLake")
+	_check(on.call("sweet_sting", "Sundeath", "Sweetlake") and not on.call("sweet_sting", "Forway", "Sanbi"), "a Sweet Sting by Sweetlake")
 	_check(on.call("brunto", "Blood", "Freeish") and not on.call("brunto", "Bahyum", "Tolerideme"), "a Brunto in the Freeish Region")
 	_check(on.call("junk_buzeta", "Freeish", "Ganyrami") and not on.call("junk_buzeta", "Forway", "Flatland"), "Buzeta in the southern forests")
 	_check(on.call("junk_wood_yabuca", "Forway", "Bahyum") and not on.call("junk_wood_yabuca", "Sundeath", "Blood"), "Wood Yabuca on the Buhraies Plains")

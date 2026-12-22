@@ -1460,7 +1460,7 @@ func _refresh_way() -> void:
 	_way_note.text = way_note(_way, trip, SaveManager.data) + ("" if cliff == "" else " " + cliff)
 	# Out of the box at once: a button only queued to go stayed for a frame
 	# beside the new one, so every turn of the reel made the pop-up 20 px
-	# taller for a frame and it jumped (issue #291, Deo's swipe on SweetLake).
+	# taller for a frame and it jumped (issue #291, Deo's swipe on Sweetlake).
 	for c in _go_box.get_children():
 		_go_box.remove_child(c)
 		c.queue_free()

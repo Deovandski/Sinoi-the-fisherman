@@ -134,7 +134,7 @@ def routes_from(readme):
 # --- The circles (issues #251, #456) ----------------------------------------------------
 
 def key(name):
-    """A place's id as the lore file writes it: "SweetLake" -> "sweetlake"."""
+    """A place's id as the lore file writes it: "Sweetlake" -> "sweetlake"."""
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 

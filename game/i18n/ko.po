@@ -1686,11 +1686,11 @@ msgstr "필경사와 문신사가 쓰는 검은 잉크."
 msgid "Black Magina"
 msgstr "블랙 마지나"
 
-#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at Sweetlake)
 msgid "Black Mead"
 msgstr "검은 미드"
 
-#. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "검은 벌꿀술 여관"
 
@@ -2635,7 +2635,9 @@ msgstr "크루로 사냥꾼들이 길을 막고 시노이의 배낭에 대고 �
 msgid "Cruro swamps"
 msgstr "크루로 늪지"
 
+#. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
+#. data/fish.json: hash_bagnazu.region
 #. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
 msgstr "크루로 늪과 갈래물"
@@ -3047,8 +3049,6 @@ msgstr "정신 혼미"
 msgid "Delta Dash"
 msgstr "델타 대시"
 
-#. data/fish.json: karkoi.region
-#. data/fish.json: hash_karkoi.region
 #. data/places.json: Deltacross.name
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
@@ -4121,11 +4121,6 @@ msgstr "포스트 등"
 msgid "Fost-lit pavilion"
 msgstr "포스트 등불 대형 천막"
 
-#. data/fish.json: magatum.region
-#. data/fish.json: hash_magatum.region
-msgid "Fostwater"
-msgstr "포스트워터"
-
 #, c-format
 msgid "Found %s inside!"
 msgstr "안에 %s가 들어 있어요!"
@@ -4184,7 +4179,9 @@ msgstr "프리이시"
 msgid "Freeish Bay"
 msgstr "프리이시 만"
 
+#. data/fish.json: karkoi.region
 #. data/fish.json: hotasol.region
+#. data/fish.json: hash_karkoi.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "프리이시 만, 갈래물와 미지근한 호수"
@@ -5329,7 +5326,7 @@ msgstr "음표가 원에 닿을 때 북을 쳐요: 하늘색 음표는 하늘색
 msgid "Hit!"
 msgstr "명중!"
 
-#. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Hive View Hotel"
 msgstr "벌집 전망 호텔"
 
@@ -6002,7 +5999,7 @@ msgstr "쿠무르소의 빛"
 msgid "Lace the Pouch"
 msgstr "주머니 엮기"
 
-#. data/places.json: SweetLake.water
+#. data/places.json: Sweetlake.water
 msgid "Lake"
 msgstr "호수"
 
@@ -6635,8 +6632,8 @@ msgstr "미드리지"
 
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
-msgid "Midridge Ponds"
-msgstr "미드리지 연못"
+msgid "Midridge Ponds and Flatland Lakes"
+msgstr "미드리지 연못과 플랫랜드 호수들"
 
 #. data/places.json: Sundeath.water
 msgid "Midridge Ponds, at the desert's edge"
@@ -8986,6 +8983,13 @@ msgstr "산비 만"
 msgid "Sanbi bay"
 msgstr "산비 만"
 
+#. data/fish.json: magatum.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_magatum.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Bay and Aldemeri Reach"
+msgstr "산비 만과 알데메리 물길"
+
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
@@ -9000,16 +9004,14 @@ msgid "Sanbi Bluish"
 msgstr "산비 블루"
 
 #. data/itanema.json: gifts.doll_tastyleaf.about
-msgid "Sanbi clothes, made of Croro leather."
-msgstr "크로로 가죽으로 만든 산비식 옷."
+msgid "Sanbi clothes, made of Crocus leather."
+msgstr "크로커스 가죽으로 만든 산비식 옷."
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
 msgstr "산비 부두"
 
 #. data/fish.json: dock_sanbi.region
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "산비 조선소"
 
@@ -9052,11 +9054,6 @@ msgstr "산비 비늘"
 #. data/competitions.json: sanbi_spring_cast.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Spring Cast"
 msgstr "산비 봄 첫 캐스팅"
-
-#. data/fish.json: bagnazu.region
-#. data/fish.json: hash_bagnazu.region
-msgid "Sanbi swamps"
-msgstr "산비 늪"
 
 #. data/competitions.json: sanbi_year_end_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Year End Catch"
@@ -10146,7 +10143,7 @@ msgstr "상자 아래 화살표로 물고기를 몰아요. 먹이를 먹으면 �
 msgid "Steer through it!"
 msgstr "뚫고 나아가!"
 
-#. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sticky Floor Hostel"
 msgstr "끈적한 바닥 호스텔"
 
@@ -10365,10 +10362,7 @@ msgstr "달콤한 연기"
 msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone."
 msgstr "달콤한 연기가 길 위로 퍼지고 시노이의 눈꺼풀이 무거워진다. 블랙 마지나는 여행자를 재워 가방을 뒤지지만, 절대 아무도 다치게 하지 않는다."
 
-#. data/places.json: SweetLake.name
-msgid "SweetLake"
-msgstr "스위트레이크"
-
+#. data/places.json: Sweetlake.name
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "스위트레이크"
@@ -10379,12 +10373,12 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "스위트레이크와 프리이시 만"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
-#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at Sweetlake)
 msgid "Sweetlake Bottled Water"
 msgstr "스위트레이크 생수"
 
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
-msgid "SweetLake Sweet Catch"
+msgid "Sweetlake Sweet Catch"
 msgstr "스위트레이크 달콤한 낚시"
 
 #. data/crafting.json: cut_the_bait.hint (how to play it)
