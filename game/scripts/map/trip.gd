@@ -168,6 +168,7 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 		var w := bite * (Weather.bite(weather, f) if weather != "" else 1.0) * Seasons.bite(season, f)
 		w *= 1.0 + rarity * maxf(1.0 - bite, 0.0)
 		w *= Waters.zone_bite(water, f)   # the zone's Deep and leaning fish (issue #432)
+		w *= FishCatalog.habitat_bite(f, place, kind, water)   # fewer in its 'also' waters (issue #996)
 		w *= Bait.factor(bait, f)   # the bait on the hook draws its fish (issue #938)
 		if glow:
 			w *= LureGlow.factor(f)   # the glowing lure draws the Hotasol eaters (issue #966)

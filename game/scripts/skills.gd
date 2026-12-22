@@ -237,8 +237,10 @@ static func forecast(save: Dictionary, place: String) -> Array:
 
 
 ## Sensed fish that bite at `place` in `kind` water (any kind if ""), by time:
-## {"day": [fish...], "night": [fish...]}.
-static func sense_at(save: Dictionary, place: String, kind := "") -> Dictionary:
+## {"day": [fish...], "night": [fish...]}. Only where they live: the fish
+## only also found there, fewer, are left out, like the map's chips (#996),
+## unless `also`.
+static func sense_at(save: Dictionary, place: String, kind := "", also := false) -> Dictionary:
 	var out := {"day": [], "night": []}
 	var kinds: Array = []
 	for f in Travel.fishing(place):
@@ -247,7 +249,7 @@ static func sense_at(save: Dictionary, place: String, kind := "") -> Dictionary:
 	for id in sensed(save):
 		var fish := FishCatalog.entry(str(id))
 		var waters: Array = fish.get("waters", [])
-		if not kinds.any(func(k): return waters.has(k) and FishCatalog.lives_at(fish, place, k)):
+		if not kinds.any(func(k): return waters.has(k) and FishCatalog.lives_at(fish, place, k, "", also)):
 			continue
 		for t in fish.get("times", ["day", "night"]):
 			out[t].append(fish)

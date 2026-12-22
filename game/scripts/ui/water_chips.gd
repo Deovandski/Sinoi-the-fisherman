@@ -3,10 +3,12 @@ extends HFlowContainer
 ## A fish's waters as chips (issue #923; Deovandski: "List the water zones as
 ## chips instead"): one HintChip per World Lore water region the fish lives in
 ## (fish.json "habitat", waters.json ids), the ones Sinoi has caught it in
-## first and in gold. A fish kept to named places ("places": the Sanbi and its
-## kin) gets a chip per place, and one that lives in any water of its kind
-## (the Ptaina) a chip per kind ("Any ocean"). Hold a chip (or Y on it) for
-## its sentence: caught there or not, where Sinoi fishes it from, its Hash band.
+## first and in gold. A fish kept to named places ("places": the Dock Sanbi)
+## gets a chip per place, and one that lives in any water of its kind (the
+## Ptaina) a chip per kind ("Any ocean"). A water it is only also found in,
+## fewer (#996), shows only once he has caught it there. Hold a chip (or Y on
+## it) for its sentence: caught there or not, where Sinoi fishes it from, its
+## Hash band.
 ##
 ## Only the first `limit` show, then a "+N" button that opens the rest
 ## (Deovandski picked "First 3 and a +N chip").
@@ -71,6 +73,10 @@ static func chips_for(fish: Dictionary, caught_waters: Array) -> Array:
 		var rest := []
 		for w in habitat:
 			(got if caught_waters.has(str(w)) else rest).append(str(w))
+		# A water it is only also found in shows once he has caught it there (#996).
+		for w in fish.get("also", []):
+			if caught_waters.has(str(w)):
+				got.append(str(w))
 		var out := []
 		for w in got + rest:
 			out.append(_water_chip(w, got.has(w)))
