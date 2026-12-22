@@ -27,11 +27,11 @@ func _init() -> void:
 	for kind in Travel.KINDS:
 		for night in [false, true]:
 			_check(not Trip.pool(kind, night).is_empty(), "something bites in %s water by %s" % [kind, "night" if night else "day"])
-	# The Fihi bites only at Lukewarm Lake (Flatland), and less often.
+	# The Fihi bites at Lukewarm Lake (Flatland) and the Tolerideme Sea, and less often than the others.
 	_check(_ids(Trip.pool("lake", false, "Flatland")).has("fihi"), "the Fihi bites at Lukewarm Lake")
 	_check(not _ids(Trip.pool("lake", false, "Sundeath")).has("fihi"), "the Fihi doesn't bite at Sundeath")
-	# It is also found, fewer, in the Tolerideme Sea (Deovandski, 2026-12-21, #996; the lore's 'also' since HusbandOutWorld #490).
-	_check(_ids(Trip.pool("lake", true, "Tolerideme")).has("fihi") and FishCatalog.habitat_bite(FishCatalog.entry("fihi"), "Tolerideme", "lake") < 1.0, "the Fihi only fewer in the Tolerideme Sea")
+	# It lives in the Tolerideme Sea too, at its full bite (Deovandski, 2026-12-22: "Yes for Fihi."; the lore's 'main' since HusbandOutWorld #491).
+	_check(_ids(Trip.pool("lake", true, "Tolerideme")).has("fihi") and FishCatalog.habitat_bite(FishCatalog.entry("fihi"), "Tolerideme", "lake") == 1.0, "the Fihi at its full bite in the Tolerideme Sea")
 	var r_fihi := RandomNumberGenerator.new()
 	r_fihi.seed = 7
 	var fihi := 0
