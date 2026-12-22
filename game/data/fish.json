@@ -8,7 +8,7 @@
 		"What the game adds on top of the lore stays here, and tools/habitats.py --check lists it: 'places' keeps a fish to those places and takes no waters from the lore (the Dock Sanbi, whose lore home is the docks); 'habitat_add' is waters it also lives in at its full bite; 'also_add' is waters it is also found in, fewer; 'habitat_lore': false takes nothing from the lore.",
 		"'also' (issue #996; Deovandski, 2026-12-21: 'yes'): a fish also bites, fewer, sometimes, in its lore entry's 'also' waters (the waters touching its own; HusbandOutWorld ruling L6), at waters.json 'also' (a third) of its usual bite (FishCatalog.habitat_bite()). The world map's fish chips and the Journal's water chips show only where it lives ('habitat'): 'For the world map chips, only where the f given is most prevalent it will appear' (FishCatalog.at_place()). A Hash fish takes its plain fish's.",
 		"The Magatum's coast and open sea and the Bagnazu's Fost Run are 'also' waters now (they had a full bite from Q18, issue #893); the Sabala and the Sanbi left 'places' for the lore's waters, so they bite less in Triangle's and Tastyleaf's farther zones and, now and then, at Forway, Sandwich and Cocona Island (issue #996).",
-		"'also_add' today: none. The Fihi's Tolerideme Sea (Deovandski, 2026-12-21, 'yes' to issue #996) is in the lore's 'also' now (Deovandski/HusbandOutWorld#490; Deovandski, 2026-12-22: 'The game needs to obey the world lore always, if there is something discrepant we will need to fix on HusbandOutWorld').",
+		"'also_add' today: none. The Fihi's Tolerideme Sea (Deovandski, 2026-12-21, 'yes' to issue #996) went into the lore's 'also' (Deovandski/HusbandOutWorld#490; Deovandski, 2026-12-22: 'The game needs to obey the world lore always, if there is something discrepant we will need to fix on HusbandOutWorld'), and then into its 'main', where the Fihi lives beside Lukewarm Lake and bites at its full rate (Deovandski, 2026-12-22, asked whether it should be a home water: 'Yes for Fihi.'; Deovandski/HusbandOutWorld#491).",
 		"'habitat_add' today: the Rakili's Flatland Lakes (Deovandski's ruling, HusbandOutWorld #482, puts them in the lore: drop it once that is in habitats.json).",
 		"The delta fish (issue #997; HusbandOutWorld ruling L13, Deovandski, 2026-12-21: 'sure'): the Ptaina lives in Deltamouth and the Shared Delta, so it bites from Deltacross's river spot too, and is also found, fewer, in every other sea and the Forkwaters; the Piratu lives in the Cruro Swamps and only at the Shared Delta's mouth by Deltacross (the lore's 'delta-mouth', land-side: 'spots': Deltacross's spot), never upstream.",
 		"The game's first fish (Karkoi, Bagnazu, Magatum and their Hash kinds) took their habitats from HusbandOutWorld's Q18 (Deovandski, 2026-12-13, #796): before that they had none and lived in every water of their kind.",
@@ -231,7 +231,7 @@
 			"size_cm": [80, 300],
 			"shape": ["XXXXXX", "..XXX."],
 			"curve": "climb",
-			"region": "Lukewarm Lake",
+			"region": "Lukewarm Lake and the Tolerideme Sea",
 			"lore": "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce.",
 			"description": "A platypus-eel that stores elemental energy and lets it out in shocks. Tap its shadow as it darts, ride out the shocks, then reel it in before it bites back.",
 			"sections": [
@@ -873,7 +873,7 @@
 			"size_cm": [200, 600],
 			"shape": ["XXXXXXX", ".XXXXX."],
 			"curve": "climb",
-			"region": "Lukewarm Lake",
+			"region": "Lukewarm Lake and the Tolerideme Sea",
 			"lore": "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold.",
 			"description": "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires.",
 			"sections": [
