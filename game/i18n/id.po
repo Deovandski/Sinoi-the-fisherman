@@ -306,8 +306,8 @@ msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "Seekor Sanbi raksasa muncul di samping perahu dan menatap Sinoi lekat-lekat."
 
 #. data/fish.json: serrame.description
-msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
-msgstr "Ikan gergaji peluncur yang kehabisan tenaga. Tunggangi ombaknya, jauhkan sampah hanyut dari senar, lalu tombak saat ia meluncur lewat."
+msgid "A gliding sawfish that burns out. Ride its swell, bow to it as it takes off, then spear it as it glides past."
+msgstr ""
 
 #. data/junk.json: junk_emerenthy.lore (a line about it)
 msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
@@ -819,8 +819,8 @@ msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same b
 msgstr "Kerabat Sanbi yang kecil dan biasa saja yang hidup di dermaga: bibir dan mata besar yang sama, setengah perlawanannya, dan hampir tidak layak dijual."
 
 #. data/fish.json: tarukapa.description
-msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
-msgstr "Kura-kura buaya di penyeberangan. Gulung melawan cengkeramannya, lalu bawa ia menyeberangi arus."
+msgid "A snapping turtle of the fords. Reel against its grip, then bow to it when it leaps."
+msgstr ""
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "Kandang: Egua dengan harga biasa. Memelihara satu biayanya satu Pearl semalam."
@@ -1828,6 +1828,13 @@ msgstr "Papan Hadiah"
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Hadiah diterima"
+
+#. data/fight_modes.json: bow_to_it.name
+msgid "Bow to It"
+msgstr ""
+
+msgid "Bowed!"
+msgstr ""
 
 #. data/fish.json: bozumola.name
 msgid "Bozumola"
@@ -5162,6 +5169,9 @@ msgstr "Giring mereka ke batu"
 msgid "Here"
 msgstr "Di sini"
 
+msgid "Here it comes…"
+msgstr ""
+
 msgid "Hidden achievement"
 msgstr "Pencapaian tersembunyi"
 
@@ -5306,6 +5316,10 @@ msgstr "Tahan untuk mengumpulkan jala"
 #. data/fight_modes.json: cast_net.hint
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "Tahan untuk mengumpulkan jala, geser ke arah lemparan lalu lepas: lengkung yang lebih panjang membukanya lebih lebar. Tutup saat bayangan kawanan ikan ada di dalam lingkaran."
+
+#. data/fight_modes.json: bow_to_it.hint
+msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."

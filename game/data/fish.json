@@ -511,10 +511,10 @@
 			"curve": "climb",
 			"region": "Forkwaters and Freeish Bay",
 			"lore": "It drags drinking Eguas under at the fords, until you bow. It bows back, spills the water from its dish, and goes weak.",
-			"description": "A snapping turtle of the fords. Reel against its grip, then get it across the current.",
+			"description": "A snapping turtle of the fords. Reel against its grip, then bow to it when it leaps.",
 			"sections": [
 				{"mode": "reel_spin", "difficulty": [0.4, 0.6]},
-				{"mode": "line_guard", "difficulty": [0.4, 0.6]},
+				{"mode": "bow_to_it", "difficulty": [0.4, 0.6]},
 				{"mode": "net_it", "difficulty": [0.4, 0.6]}
 			]
 		},
@@ -589,10 +589,10 @@
 			"curve": "bell",
 			"region": "Midwater and Eastreach",
 			"lore": "It spreads its wing-fins, launches out of the water and races your ship, saw first, until it tires and flops back.",
-			"description": "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past.",
+			"description": "A gliding sawfish that burns out. Ride its swell, bow to it as it takes off, then spear it as it glides past.",
 			"sections": [
 				{"mode": "wave_ride", "difficulty": [0.4, 0.6]},
-				{"mode": "line_guard", "difficulty": [0.45, 0.65]},
+				{"mode": "bow_to_it", "difficulty": [0.45, 0.65]},
 				{"mode": "harpoon_swing", "difficulty": [0.5, 0.7]},
 				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
@@ -1147,7 +1147,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "reel_spin", "difficulty": [0.65, 0.85]},
-				{"mode": "line_guard", "difficulty": [0.65, 0.85]},
+				{"mode": "bow_to_it", "difficulty": [0.65, 0.85]},
 				{"mode": "net_it", "difficulty": [0.65, 0.85]}
 			]
 		},
@@ -1219,7 +1219,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "wave_ride", "difficulty": [0.65, 0.85]},
-				{"mode": "line_guard", "difficulty": [0.7, 0.9]},
+				{"mode": "bow_to_it", "difficulty": [0.7, 0.9]},
 				{"mode": "harpoon_swing", "difficulty": [0.75, 0.95]},
 				{"mode": "net_it", "difficulty": [0.75, 0.95]}
 			]

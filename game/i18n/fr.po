@@ -306,8 +306,8 @@ msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "Un Sanbi géant surgit à côté du bateau et fixe Sinoi droit dans les yeux."
 
 #. data/fish.json: serrame.description
-msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
-msgstr "Un poisson-scie planeur qui s’épuise. Chevauche sa houle, écarte les débris de ta ligne, puis harponne-le quand il passe."
+msgid "A gliding sawfish that burns out. Ride its swell, bow to it as it takes off, then spear it as it glides past."
+msgstr ""
 
 #. data/junk.json: junk_emerenthy.lore (a line about it)
 msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
@@ -821,8 +821,8 @@ msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same b
 msgstr "Un petit cousin tout simple du Sanbi qui vit près des quais : les mêmes grosses lèvres et les mêmes yeux, deux fois moins de combat, et il ne vaut presque rien."
 
 #. data/fish.json: tarukapa.description
-msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
-msgstr "Une tortue alligator des gués. Ramène contre sa prise, puis fais-lui traverser le courant."
+msgid "A snapping turtle of the fords. Reel against its grip, then bow to it when it leaps."
+msgstr ""
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "Une écurie : des Eguas au prix habituel. En garder une coûte une Pearl par nuit."
@@ -1833,6 +1833,13 @@ msgstr "Tableau des primes"
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "Prime encaissée"
+
+#. data/fight_modes.json: bow_to_it.name
+msgid "Bow to It"
+msgstr ""
+
+msgid "Bowed!"
+msgstr ""
 
 #. data/fish.json: bozumola.name
 msgid "Bozumola"
@@ -5208,6 +5215,9 @@ msgstr "Les mener à la pierre"
 msgid "Here"
 msgstr "Ici"
 
+msgid "Here it comes…"
+msgstr ""
+
 msgid "Hidden achievement"
 msgstr "Succès caché"
 
@@ -5352,6 +5362,10 @@ msgstr "Maintiens pour rassembler le filet"
 #. data/fight_modes.json: cast_net.hint
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "Maintiens pour rassembler le filet, glisse là où le lancer et lâche : un arc plus long l'étale davantage. Ferme-le pendant que les ombres du banc sont dans le cercle."
+
+#. data/fight_modes.json: bow_to_it.hint
+msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."

@@ -306,8 +306,8 @@ msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "一条巨大的桑比在船边浮上来，直直盯着西诺伊。"
 
 #. data/fish.json: serrame.description
-msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
-msgstr "会滑翔、却会累垮的锯鳐。乘上它的浪，挡开鱼线上的漂流物，再趁它滑过时用叉刺它。"
+msgid "A gliding sawfish that burns out. Ride its swell, bow to it as it takes off, then spear it as it glides past."
+msgstr ""
 
 #. data/junk.json: junk_emerenthy.lore (a line about it)
 msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
@@ -819,8 +819,8 @@ msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same b
 msgstr "桑比的一个小而普通的分支，住在码头边：一样的大嘴唇和大眼睛，只有一半的劲，几乎不值得卖。"
 
 #. data/fish.json: tarukapa.description
-msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
-msgstr "渡口的鳄龟。顶住它的抓握收线，再把它带过激流。"
+msgid "A snapping turtle of the fords. Reel against its grip, then bow to it when it leaps."
+msgstr ""
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "马厩：埃瓜按平常价格卖。养一匹每晚要一个珀尔。"
@@ -1828,6 +1828,13 @@ msgstr "悬赏榜"
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "赏金到手"
+
+#. data/fight_modes.json: bow_to_it.name
+msgid "Bow to It"
+msgstr ""
+
+msgid "Bowed!"
+msgstr ""
 
 #. data/fish.json: bozumola.name
 msgid "Bozumola"
@@ -5162,6 +5169,9 @@ msgstr "把它们赶到石头那儿"
 msgid "Here"
 msgstr "这里"
 
+msgid "Here it comes…"
+msgstr ""
+
 msgid "Hidden achievement"
 msgstr "隐藏成就"
 
@@ -5306,6 +5316,10 @@ msgstr "按住把网收拢"
 #. data/fight_modes.json: cast_net.hint
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "按住把网收拢，拖到要抛的地方再松手：弧线越长，网张得越开。趁鱼群的影子在圈里时收网。"
+
+#. data/fight_modes.json: bow_to_it.hint
+msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."

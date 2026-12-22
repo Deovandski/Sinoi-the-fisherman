@@ -306,8 +306,8 @@ msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr "거대한 산비가 배 옆에 떠올라 시노이를 똑바로 쳐다봐요."
 
 #. data/fish.json: serrame.description
-msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
-msgstr "활공하다 지치는 톱가오리. 너울을 타고, 떠다니는 것들을 줄에서 밀어내고, 스쳐 지나갈 때 작살을 던지세요."
+msgid "A gliding sawfish that burns out. Ride its swell, bow to it as it takes off, then spear it as it glides past."
+msgstr ""
 
 #. data/junk.json: junk_emerenthy.lore (a line about it)
 msgid "A glowing forest flower. Shaken, it's an emergency torch, but it doesn't last long."
@@ -819,8 +819,8 @@ msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same b
 msgstr "부두에 사는 작고 수수한 산비의 한 갈래: 똑같이 큰 입술과 눈, 힘은 반, 팔아도 거의 값이 안 나가요."
 
 #. data/fish.json: tarukapa.description
-msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
-msgstr "여울의 늑대거북. 붙잡는 힘에 맞서 감고, 물살을 건너게 하세요."
+msgid "A snapping turtle of the fords. Reel against its grip, then bow to it when it leaps."
+msgstr ""
 
 msgid "A stable: Eguas at the usual price. Keeping one costs a pearl a night."
 msgstr "마구간: 에구아를 평소 값에 팔아요. 한 마리 기르는 데 하룻밤 펄 하나가 들어요."
@@ -1828,6 +1828,13 @@ msgstr "현상금 게시판"
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
 msgstr "현상금 수령"
+
+#. data/fight_modes.json: bow_to_it.name
+msgid "Bow to It"
+msgstr ""
+
+msgid "Bowed!"
+msgstr ""
 
 #. data/fish.json: bozumola.name
 msgid "Bozumola"
@@ -5162,6 +5169,9 @@ msgstr "돌로 몰아가기"
 msgid "Here"
 msgstr "여기"
 
+msgid "Here it comes…"
+msgstr ""
+
 msgid "Hidden achievement"
 msgstr "숨겨진 업적"
 
@@ -5306,6 +5316,10 @@ msgstr "길게 눌러 그물 모으기"
 #. data/fight_modes.json: cast_net.hint
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "길게 눌러 그물을 모으고, 던질 곳으로 끈 뒤 놓자. 호를 길게 그릴수록 넓게 펼쳐진다. 물고기 떼의 그림자가 고리 안에 있을 때 닫자."
+
+#. data/fight_modes.json: bow_to_it.hint
+msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."

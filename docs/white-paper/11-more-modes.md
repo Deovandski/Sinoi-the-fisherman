@@ -225,6 +225,18 @@ From the minigame proposals of 2026-12-13 (item F10), approved by Deovandski wit
 - **Left out:** Rusiara's song, which would pull at the player's controls; that fights the touch and accessibility rules (the ticket).
 - The CPU stress tables don't see the skills (they're the stage's, not the game's), so how much harder each makes a fight is to tune by playing. Claude's first numbers.
 
+## Bow to It ([#1023](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1023))
+
+From the mini game review of 2026-12-22 (item N3), approved by Deovandski ("go for it all"). The first fish game where the skill is giving line. The Tarukapa's lore line asks for it ("until you bow"), and anglers do the same for a leaping tarpon. Mode id `bow_to_it`.
+- **How it plays:** hold to keep the line tight (a slow fill). A shadow rises under a gold ring, and the fish leaps: let go, so the line hangs slack, and hold again as it splashes down. "Bowed!" fills a big step. Holding through the leap, or pulling again while it's in the air, snaps progress back. A slack line while it swims drains slowly.
+- **Harder:** a shorter warning and leap, shadows that turn back, and a second leap right after the first.
+- **Touch, mouse, controller:** one finger, held anywhere (a Timing game, played at a fixed spot on a mouse and a controller, #600). **Generous timing** widens both windows.
+- **Not Leaping Catch** (cut, #180), which was tapping the top of the jump. Here the right move is to let go.
+- **The fish's own picture leaps** (`fish_art`, as in River Run), so each fish's fight looks like that fish.
+- **Balance** (the CPU player, 6 fights a cell): caught by every skill at every difficulty, in 16 to 24 seconds. Claude's first numbers in `fight_modes.json`.
+
+![Bow to It in the LCD and full-colour looks: a shadow rising under its ring with the line tight, then the fish in the air with the line slack.](img/2026-12-22-bow-to-it.png)
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

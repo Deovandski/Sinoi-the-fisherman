@@ -340,7 +340,7 @@ msgid "A giant Sanbi rises next to the boat and stares right at Sinoi."
 msgstr ""
 
 #. data/fish.json: serrame.description
-msgid "A gliding sawfish that burns out. Ride its swell, keep the drift off your line, then spear it as it glides past."
+msgid "A gliding sawfish that burns out. Ride its swell, bow to it as it takes off, then spear it as it glides past."
 msgstr ""
 
 #. data/junk.json: junk_emerenthy.lore (a line about it)
@@ -910,7 +910,7 @@ msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same b
 msgstr ""
 
 #. data/fish.json: tarukapa.description
-msgid "A snapping turtle of the fords. Reel against its grip, then get it across the current."
+msgid "A snapping turtle of the fords. Reel against its grip, then bow to it when it leaps."
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -2078,6 +2078,14 @@ msgstr ""
 
 #. data/achievements.json: bounty_paid.name
 msgid "Bounty Paid"
+msgstr ""
+
+#. data/fight_modes.json: bow_to_it.name
+msgid "Bow to It"
+msgstr ""
+
+#: scripts/fight/modes/bow_to_it.gd
+msgid "Bowed!"
 msgstr ""
 
 #. data/fish.json: bozumola.name
@@ -5966,6 +5974,10 @@ msgstr ""
 msgid "Here"
 msgstr ""
 
+#: scripts/fight/modes/bow_to_it.gd
+msgid "Here it comes…"
+msgstr ""
+
 #: scripts/achievements_screen.gd
 msgid "Hidden achievement"
 msgstr ""
@@ -6127,6 +6139,10 @@ msgstr ""
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr ""
 
+#. data/fight_modes.json: bow_to_it.hint
+msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
+
 #. data/fight_modes.json: cast_length.hint
 msgid "Hold to pay out line, let go to cast. Land the lure inside the ripple: the middle is best."
 msgstr ""
@@ -6157,6 +6173,7 @@ msgstr ""
 msgid "Hold your nose and walk on"
 msgstr ""
 
+#: scripts/fight/modes/bow_to_it.gd
 #: scripts/fight/modes/lean_drag.gd
 msgid "Hold!"
 msgstr ""
@@ -7049,6 +7066,7 @@ msgstr ""
 msgid "Let go and press again"
 msgstr ""
 
+#: scripts/fight/modes/bow_to_it.gd
 #: scripts/fight/modes/lean_drag.gd
 msgid "Let go!"
 msgstr ""
@@ -11323,6 +11341,7 @@ msgid "SNAP!"
 msgstr ""
 
 #. data/access.json: captions (Sound cues on screen, the snap sound)
+#: scripts/fight/modes/bow_to_it.gd
 #: scripts/fight/modes/ice_jig.gd
 #: scripts/fight/modes/lean_drag.gd
 msgid "Snap!"
@@ -13471,6 +13490,7 @@ msgstr ""
 msgid "Too slow"
 msgstr ""
 
+#: scripts/fight/modes/bow_to_it.gd
 #: scripts/fight/modes/hand_tickle.gd
 msgid "Too slow!"
 msgstr ""
