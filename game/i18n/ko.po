@@ -466,8 +466,8 @@ msgid "A land past the map's edge."
 msgstr ""
 
 #. data/fish.json: samiena.description
-msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
-msgstr "웃는 청소부 상어. 맴돌 때 작살을 던지고, 쫓아오는 찌꺼기를 줄에서 밀어내세요."
+msgid "A laughing scavenger shark. Spear it as it circles, pump it in, then lean against its runs."
+msgstr ""
 
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
@@ -933,8 +933,8 @@ msgid "A tuft off a drowned Hash Wooly, snagged on the line. Any embassy takes i
 msgstr "물에 빠져 죽은 해시 울리의 털 뭉치가 낚싯줄에 걸렸다. 어느 대사관이든 해시 현상금의 증거로 받아 준다."
 
 #. data/fish.json: seijau.description
-msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
-msgstr "추운 남쪽의 엄니 달린 대구. 낚싯대를 까딱여 올리고, 줄에서 얼음을 치우세요."
+msgid "A tusked cod of the cold south. Jig it up, then pump its weight in."
+msgstr ""
 
 #. data/fish.json: dugoshi.description
 msgid "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake."
@@ -3606,8 +3606,8 @@ msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hif
 msgstr "저 멀리, 늙은 해시 생물이 부풀며 빛난다. 모험가들은 히푸나 짐승이라 부른다: 생의 끝에 터져 버린다."
 
 #. data/fish.json: magatum.description
-msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
-msgstr "빠르고 힘세지만 금방 지쳐요: 싸움의 각 단계는 한가운데서 절정에 달해요. 멀리 던져 닿게 하고, 너울을 타고, 꼬리 박자를 맞추세요."
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in."
+msgstr ""
 
 msgid "Faster"
 msgstr "더 빠르게"
@@ -4530,6 +4530,9 @@ msgstr "좋은 기분 여관"
 
 msgid "Good night"
 msgstr "잘 자요"
+
+msgid "Good pump!"
+msgstr ""
 
 msgid "Goods"
 msgstr "물건"
@@ -5712,6 +5715,9 @@ msgstr "이제 퀘스트에 있어요. 일지에서 추적하세요."
 msgid "It's loosening"
 msgstr "느슨해지고 있어요"
 
+msgid "It's running! Wait"
+msgstr ""
+
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "그것 말고는 정말 쓸 데가 없다."
@@ -6151,6 +6157,9 @@ msgstr "생활"
 msgid "Life 'n' Oasis Resort"
 msgstr "생명과 오아시스 리조트"
 
+msgid "Lift slowly"
+msgstr ""
+
 msgid "Lift!"
 msgstr "들어!"
 
@@ -6297,6 +6306,9 @@ msgstr "%s을(를) 잃었어요."
 
 msgid "low"
 msgstr "낮음"
+
+msgid "Lower and wind"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -8042,6 +8054,10 @@ msgstr "당겨: 왼쪽, 오른쪽, 왼쪽…"
 msgid "Pump"
 msgstr "펌프"
 
+#. data/fight_modes.json: pump_reel.name
+msgid "Pump and Reel"
+msgstr ""
+
 msgid "Pump: the light is weak"
 msgstr "펌프: 빛이 약하다"
 
@@ -9555,6 +9571,9 @@ msgstr "꽂기: 나란해지면 탭"
 msgid "Skip"
 msgstr "건너뛰기"
 
+msgid "Slack!"
+msgstr ""
+
 msgid "Sleep"
 msgstr "잠자기"
 
@@ -9597,6 +9616,10 @@ msgstr "왼쪽 띠를 위아래로 밀어 미끼를 물고기의 깊이 레인 �
 
 #. data/fight_modes.json: tempt_fish.hint
 msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
+#. data/fight_modes.json: pump_reel.hint
+msgid "Slide up slowly to lift the rod, then down to wind in the slack, at the pace of the arrows on the side. Too fast strains the line. When the fish runs, wait."
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint

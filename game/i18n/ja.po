@@ -466,8 +466,8 @@ msgid "A land past the map's edge."
 msgstr ""
 
 #. data/fish.json: samiena.description
-msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
-msgstr "笑う腐肉喰いのサメ。旋回するところに銛を打ち、追ってくる残骸を糸から払え。"
+msgid "A laughing scavenger shark. Spear it as it circles, pump it in, then lean against its runs."
+msgstr ""
 
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
@@ -933,8 +933,8 @@ msgid "A tuft off a drowned Hash Wooly, snagged on the line. Any embassy takes i
 msgstr "溺れたハッシュのウーリーの毛の房が、釣り糸に引っかかった。どの大使館もハッシュ懸賞の証拠として受け取る。"
 
 #. data/fish.json: seijau.description
-msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
-msgstr "寒い南の牙のあるタラ。しゃくって引き上げ、糸から氷を払え。"
+msgid "A tusked cod of the cold south. Jig it up, then pump its weight in."
+msgstr ""
 
 #. data/fish.json: dugoshi.description
 msgid "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake."
@@ -3606,8 +3606,8 @@ msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hif
 msgstr "遠くで、年老いたハッシュの生き物がふくらんで光っている。冒険者はヒフナの獣と呼ぶ：命の終わりに、はじけるのだ。"
 
 #. data/fish.json: magatum.description
-msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
-msgstr "速くて強いが、ばてる：どの区間も真ん中が山場。遠くへ投げて届かせ、うねりに乗り、尾の拍子に合わせろ。"
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in."
+msgstr ""
 
 msgid "Faster"
 msgstr "速く"
@@ -4530,6 +4530,9 @@ msgstr "上機嫌の宿"
 
 msgid "Good night"
 msgstr "おやすみ"
+
+msgid "Good pump!"
+msgstr ""
 
 msgid "Goods"
 msgstr "品物"
@@ -5712,6 +5715,9 @@ msgstr "クエストに追加された。日誌で追跡しよう。"
 msgid "It's loosening"
 msgstr "ゆるんできた"
 
+msgid "It's running! Wait"
+msgstr ""
+
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "本当に役に立つのはそれだけだ。"
@@ -6151,6 +6157,9 @@ msgstr "暮らし"
 msgid "Life 'n' Oasis Resort"
 msgstr "命とオアシスのリゾート"
 
+msgid "Lift slowly"
+msgstr ""
+
 msgid "Lift!"
 msgstr "上げて！"
 
@@ -6297,6 +6306,9 @@ msgstr "%sを失った。"
 
 msgid "low"
 msgstr "低"
+
+msgid "Lower and wind"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -8042,6 +8054,10 @@ msgstr "引け：左、右、左…"
 msgid "Pump"
 msgstr "ポンプ"
 
+#. data/fight_modes.json: pump_reel.name
+msgid "Pump and Reel"
+msgstr ""
+
 msgid "Pump: the light is weak"
 msgstr "ポンプ：光が弱い"
 
@@ -9555,6 +9571,9 @@ msgstr "串に刺す：並んだらタップ"
 msgid "Skip"
 msgstr "スキップ"
 
+msgid "Slack!"
+msgstr ""
+
 msgid "Sleep"
 msgstr "寝る"
 
@@ -9597,6 +9616,10 @@ msgstr "左のストリップを上下にスライドして、ルアーを魚の
 
 #. data/fight_modes.json: tempt_fish.hint
 msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
+#. data/fight_modes.json: pump_reel.hint
+msgid "Slide up slowly to lift the rod, then down to wind in the slack, at the pace of the arrows on the side. Too fast strains the line. When the fish runs, wait."
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint

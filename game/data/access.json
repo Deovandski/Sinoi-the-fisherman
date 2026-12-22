@@ -33,6 +33,7 @@
 			"night_watch": ["cone"],
 			"off_the_rocks": ["tell"],
 			"patch_boat": ["tolerance"],
+			"pump_reel": ["lift", "wind"],
 			"slingshot_cast": ["radius"],
 			"spinning_snag": ["edge"],
 			"tap_tempo": ["perfect", "good"],
@@ -52,7 +53,7 @@
 		"splash": "Splash",
 		"surf": "Surf nearby"
 	},
-	"left_handed": ["depth_lane", "ice_jig", "spinning_snag", "wave_ride"],
+	"left_handed": ["depth_lane", "ice_jig", "pump_reel", "spinning_snag", "wave_ride"],
 	"offset": {
 		"min": -100,
 		"max": 250,

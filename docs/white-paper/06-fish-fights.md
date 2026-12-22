@@ -231,6 +231,9 @@ The mini game review of 2026-12-22 found 26 fishing games next to 45 land and cr
 | Ormorea | Coral Spiral | Off the Rocks | it lives in the rocks under Forway's lighthouse |
 | Medgarupa | Coral Spiral | Off the Rocks | it sits in its reef cave |
 | Kasabodi | Scale Colours | Off the Rocks | fishermen follow it home to its rock nest |
+| Magatum | Scale Colours | Pump and Reel | a tuna, the fish anglers pump in |
+| Seijau | Line Guard | Pump and Reel | a heavy cod, straight up from the cold |
+| Samiena | Line Guard | Pump and Reel | up to 3.5 m of shark |
 
 ## The fish test screen
 

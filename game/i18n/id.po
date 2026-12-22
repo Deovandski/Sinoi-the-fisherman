@@ -466,8 +466,8 @@ msgid "A land past the map's edge."
 msgstr ""
 
 #. data/fish.json: samiena.description
-msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
-msgstr "Hiu pemakan bangkai yang tertawa. Tombak ia saat berputar, lalu jauhkan sisa makanan yang dikejarnya dari senarmu."
+msgid "A laughing scavenger shark. Spear it as it circles, pump it in, then lean against its runs."
+msgstr ""
 
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
@@ -933,8 +933,8 @@ msgid "A tuft off a drowned Hash Wooly, snagged on the line. Any embassy takes i
 msgstr "Seberkas bulu dari Wooly Hash yang tenggelam, tersangkut di tali pancing. Kedutaan mana pun menerimanya sebagai bukti untuk hadiah Hash."
 
 #. data/fish.json: seijau.description
-msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
-msgstr "Ikan kod bertaring dari selatan yang dingin. Sentak ia naik, lalu jauhkan es dari tali."
+msgid "A tusked cod of the cold south. Jig it up, then pump its weight in."
+msgstr ""
 
 #. data/fish.json: dugoshi.description
 msgid "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake."
@@ -3606,8 +3606,8 @@ msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hif
 msgstr "Di kejauhan, makhluk Hash tua menggembung dan bercahaya. Para petualang menyebutnya binatang Hifuna: di akhir hidupnya, ia meledak."
 
 #. data/fish.json: magatum.description
-msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
-msgstr "Cepat dan kuat, tapi cepat lelah: tiap tahap pertarungan memuncak di tengah. Lempar jauh ke arahnya, tunggangi ombaknya, lalu cocokkan ketukan ekornya."
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in."
+msgstr ""
 
 msgid "Faster"
 msgstr "Lebih cepat"
@@ -4530,6 +4530,9 @@ msgstr "Penginapan Suasana Baik"
 
 msgid "Good night"
 msgstr "Selamat malam"
+
+msgid "Good pump!"
+msgstr ""
 
 msgid "Goods"
 msgstr "Barang"
@@ -5712,6 +5715,9 @@ msgstr "Sekarang ada di misimu. Lacak di Jurnal."
 msgid "It's loosening"
 msgstr "Mulai longgar"
 
+msgid "It's running! Wait"
+msgstr ""
+
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "Hanya itu gunanya yang sebenarnya."
@@ -6151,6 +6157,9 @@ msgstr "Kehidupan"
 msgid "Life 'n' Oasis Resort"
 msgstr "Resor Hidup dan Oasis"
 
+msgid "Lift slowly"
+msgstr ""
+
 msgid "Lift!"
 msgstr "Angkat!"
 
@@ -6297,6 +6306,9 @@ msgstr "Kehilangan %s."
 
 msgid "low"
 msgstr "rendah"
+
+msgid "Lower and wind"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -8042,6 +8054,10 @@ msgstr "Tarik: kiri, kanan, kiri…"
 msgid "Pump"
 msgstr "Pompa"
 
+#. data/fight_modes.json: pump_reel.name
+msgid "Pump and Reel"
+msgstr ""
+
 msgid "Pump: the light is weak"
 msgstr "Pompa: cahayanya lemah"
 
@@ -9555,6 +9571,9 @@ msgstr "Tusuk: ketuk saat sejajar"
 msgid "Skip"
 msgstr "Lewati"
 
+msgid "Slack!"
+msgstr ""
+
 msgid "Sleep"
 msgstr "Tidur"
 
@@ -9597,6 +9616,10 @@ msgstr "Geser ke atas dan ke bawah di jalur kiri agar umpan tetap di dalam lajur
 
 #. data/fight_modes.json: tempt_fish.hint
 msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
+#. data/fight_modes.json: pump_reel.hint
+msgid "Slide up slowly to lift the rod, then down to wind in the slack, at the pace of the arrows on the side. Too fast strains the line. When the fish runs, wait."
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint

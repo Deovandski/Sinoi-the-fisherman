@@ -466,8 +466,8 @@ msgid "A land past the map's edge."
 msgstr ""
 
 #. data/fish.json: samiena.description
-msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
-msgstr "Uno squalo spazzino che ride. Arpionalo mentre gira, poi tieni lontani dalla lenza gli avanzi che insegue."
+msgid "A laughing scavenger shark. Spear it as it circles, pump it in, then lean against its runs."
+msgstr ""
 
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
@@ -935,8 +935,8 @@ msgid "A tuft off a drowned Hash Wooly, snagged on the line. Any embassy takes i
 msgstr "Un ciuffo di un Wooly Hash annegato, impigliato alla lenza. Ogni ambasciata lo accetta come prova per una taglia Hash."
 
 #. data/fish.json: seijau.description
-msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
-msgstr "Un merluzzo con le zanne del gelido sud. Tiralo su a strattoni, poi tieni il ghiaccio lontano dalla lenza."
+msgid "A tusked cod of the cold south. Jig it up, then pump its weight in."
+msgstr ""
 
 #. data/fish.json: dugoshi.description
 msgid "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake."
@@ -3645,8 +3645,8 @@ msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hif
 msgstr "In lontananza, una vecchia creatura Hash si gonfia e brilla. Gli avventurieri le chiamano bestie di Hifuna: alla fine della vita, scoppiano."
 
 #. data/fish.json: magatum.description
-msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
-msgstr "Veloce e forte, ma si sfinisce: ogni fase della lotta ha il picco a metà. Lancia lontano fino a lui, cavalca la sua onda, poi segui il ritmo della coda."
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in."
+msgstr ""
 
 msgid "Faster"
 msgstr "Più veloce"
@@ -4569,6 +4569,9 @@ msgstr "Locanda Buonumore"
 
 msgid "Good night"
 msgstr "Buonanotte"
+
+msgid "Good pump!"
+msgstr ""
 
 msgid "Goods"
 msgstr "Merci"
@@ -5759,6 +5762,9 @@ msgstr "Ora è nelle tue missioni. Seguila nel Diario."
 msgid "It's loosening"
 msgstr "Si sta allentando"
 
+msgid "It's running! Wait"
+msgstr ""
+
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "È l'unica cosa per cui serve davvero."
@@ -6198,6 +6204,9 @@ msgstr "Vita"
 msgid "Life 'n' Oasis Resort"
 msgstr "Resort Vita e Oasi"
 
+msgid "Lift slowly"
+msgstr ""
+
 msgid "Lift!"
 msgstr "Su!"
 
@@ -6345,6 +6354,9 @@ msgstr "Perso: %s."
 
 msgid "low"
 msgstr "basso"
+
+msgid "Lower and wind"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -8095,6 +8107,10 @@ msgstr "Tira: sinistra, destra, sinistra…"
 msgid "Pump"
 msgstr "Pompa"
 
+#. data/fight_modes.json: pump_reel.name
+msgid "Pump and Reel"
+msgstr ""
+
 msgid "Pump: the light is weak"
 msgstr "Pompa: la luce è debole"
 
@@ -9615,6 +9631,9 @@ msgstr "Infilza: tocca quando è allineato"
 msgid "Skip"
 msgstr "Salta"
 
+msgid "Slack!"
+msgstr ""
+
 msgid "Sleep"
 msgstr "Dormi"
 
@@ -9657,6 +9676,10 @@ msgstr "Scorri su e giù sulla striscia a sinistra per tenere l’esca dentro la
 
 #. data/fight_modes.json: tempt_fish.hint
 msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
+#. data/fight_modes.json: pump_reel.hint
+msgid "Slide up slowly to lift the rod, then down to wind in the slack, at the pace of the arrows on the side. Too fast strains the line. When the fish runs, wait."
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint
