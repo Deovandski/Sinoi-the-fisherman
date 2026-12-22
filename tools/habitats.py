@@ -33,10 +33,12 @@ reason in fish.json's _about, and --check lists them:
   lore (the Dock Sanbi);
 - 'habitat_add' is waters it also lives in, at its full bite, that the lore's
   'main' doesn't name;
+- 'also_add' is waters it is also found in, fewer (issue #996), that the
+  lore's 'also' doesn't name;
 - 'habitat_lore': false takes nothing from the lore.
 --check fails when a fish of the game has no lore entry, when fish.json still
-writes a 'habitat' of its own, or when a 'habitat_add' water is already in
-the lore's 'main' (drop it then).
+writes a 'habitat' of its own, or when a 'habitat_add' or 'also_add' water
+is already in the lore (drop it then).
 """
 import argparse
 import json
@@ -133,7 +135,8 @@ def game_habitats(fish, data):
 
     The same as FishCatalog._apply_habitats(): a Hash fish takes its plain
     fish's; a fish with 'places' or 'habitat_lore': false takes nothing from
-    the lore; 'habitat_add' goes on top of the lore's 'main'.
+    the lore; 'habitat_add' goes on top of the lore's 'main', 'also_add' on
+    top of its 'also' (issue #996).
     """
     by_name = {e["name"]: e for e in data["entries"]}
     by_id = {f["id"]: f for f in fish}
@@ -147,7 +150,11 @@ def game_habitats(fish, data):
             continue
         main = waters_of(e["main"])
         main += [w for w in plain.get("habitat_add", []) if w not in main]
-        out[f["id"]] = {"main": main, "also": [w for w in waters_of(e["also"]) if w not in main]}
+        also = []
+        for w in waters_of(e["also"]) + plain.get("also_add", []):
+            if w not in main and w not in also:
+                also.append(w)
+        out[f["id"]] = {"main": main, "also": also}
     return out
 
 
@@ -159,6 +166,7 @@ def apply(fish, data):
         f = dict(f)
         if f["id"] in hab:
             f["habitat"] = hab[f["id"]]["main"]
+            f["also"] = hab[f["id"]]["also"]
         out.append(f)
     return out
 
@@ -184,7 +192,7 @@ def check(data):
         if "habitat" in f:
             errors.append("%s: fish.json writes a 'habitat'; it comes from habitats.json now (use 'habitat_add' for a game-only water)" % f["id"])
         if f.get("hash_of"):
-            for key in ("habitat_add", "habitat_lore"):
+            for key in ("habitat_add", "also_add", "habitat_lore"):
                 if key in f:
                     errors.append("%s: a Hash fish takes its plain fish's waters; move '%s' to %s" % (f["id"], key, f["hash_of"]))
             if f["hash_of"] not in by_id:
@@ -209,6 +217,13 @@ def check(data):
             else:
                 report.append("%s: also lives in %s at its full bite (fish.json 'habitat_add'%s)" % (
                     f["name"], w, "; the lore has it as 'also'" if w in e["also"] else ""))
+        for w in f.get("also_add", []):
+            if w not in waters:
+                errors.append("%s: also_add %s isn't in waters.json" % (f["id"], w))
+            elif w in main or w in e["also"]:
+                errors.append("%s: also_add %s is in the lore now: drop it from fish.json" % (f["id"], w))
+            else:
+                report.append("%s: also found in %s, fewer (fish.json 'also_add')" % (f["name"], w))
         land = [a for a in e["main"] if not is_water(a)]
         if land:
             report.append("%s: the lore's main also names land: %s (no fishing spot)" % (f["name"], ", ".join(land)))

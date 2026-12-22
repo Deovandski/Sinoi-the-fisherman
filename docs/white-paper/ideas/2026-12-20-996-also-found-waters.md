@@ -1,0 +1,8 @@
+# #996: Fish also found, fewer, in the waters touching their own
+
+| Date | Idea | From | Status | Why | Where |
+|---|---|---|---|---|---|
+| 2026-12-21 | A fish also bites in its World Lore 'also' waters, at a third of its usual bite, one factor for every fish (`waters.json` `also`) | Claude (#996, first guess "a third"), Deovandski ("yes") | Built | The lore says "Also found fewer, sometimes" (HusbandOutWorld L6); one factor keeps it simple *(inferred)* | [06 › The World Lore's fish](../06-fish-fights.md) |
+| 2026-12-21 | The Magatum's and the Bagnazu's Q18 waters drop from a full bite to the 'also' rate; the Sabala and the Sanbi follow the same main/also rule instead of `places` | Claude (#996), Deovandski ("yes") | Built | One way of saying where a fish lives, and the lore's main/also split *(inferred)* | [06 › The World Lore's fish](../06-fish-fights.md) |
+| 2026-12-21 | The Fihi is also found, fewer, in the Tolerideme Sea (`also_add`) | Claude (#996), Deovandski ("yes") | Built | The Buhraies piped the lake's water into Wingarest (World Timeline); the lore's 'also' names the Buhraies Plains, a land area | [06 › The World Lore's fish](../06-fish-fights.md) |
+| 2026-12-21 | The world map's fish chips, the Journal's fish map and water chips and Fish sense show only where a fish lives (its 'main'), not its 'also' waters; an 'also' water shows as a gold chip once he has caught it there | Deovandski ("For the world map chips, only where the f given is most prevalent it will appear. That way we avoid preventing showing too many chips."); the gold chip is Claude's call | Built | Too many chips otherwise; a catch is the player's own record *(inferred for the gold chip)* | [06 › The World Lore's fish](../06-fish-fights.md) |
