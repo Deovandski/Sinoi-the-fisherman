@@ -19,6 +19,10 @@ var full_size := 8:
 		full_size = value
 		_refit()
 var min_size := MIN_SIZE
+## A short name in a box that grows with it (the Time Keeper's half timehunk):
+## its narrowest is the whole line at full size, so it never wraps or shrinks,
+## not even in Chinese, Japanese or Thai, which could wrap between any letters.
+var one_line := false
 
 var _applied := -1    # the font size this label set itself
 var _own_min := 0.0   # the least width this label set itself (a caller's own wins)
@@ -65,7 +69,7 @@ func _refit() -> void:
 	_applied = pick
 	if get_theme_font_size("font_size") != pick:
 		add_theme_font_size_override("font_size", pick)
-	var narrowest := ceilf(widest_word(shown, font, floor_size))
+	var narrowest := ceilf(widest_line(shown, font, full_size) if one_line else widest_word(shown, font, floor_size))
 	var asked := custom_minimum_size.x
 	if not is_equal_approx(asked, _own_min) and asked >= narrowest:
 		return   # the caller set a width of its own, and the words fit in it

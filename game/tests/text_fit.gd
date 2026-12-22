@@ -460,6 +460,14 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			save.play.day = was_day
 			save.play.erase("cruro_hearts")
 		"trip":
+			# Every half timehunk's name beside the watch, on one line (issue #1043).
+			var was_minute := TimeKeeper.minute(save)
+			for i in 16:
+				save.play.clock = 360.0 + 90.0 * i + 1.0
+				await _frames()
+				_check(code, "trip › half timehunk %d" % (i + 1), screen)
+			save.play.clock = was_minute
+			await _frames()
 			# The Time Keeper's panel by day and by night, and the sunset card (issue #467).
 			for m in [630.0, 1290.0]:
 				await _popup(code, "trip › Time Keeper %d" % int(m), OverlayPanel.open(TimeKeeperPanel.new(m), screen))
@@ -754,6 +762,8 @@ func _check(code: String, screen: String, root: Node) -> void:
 			kind = "CLIP"
 		elif _ellipsis(ctl):
 			kind = "ELLIPSIS"
+		elif ctl is FitLabel and (ctl as FitLabel).one_line and (ctl as FitLabel).get_line_count() > 1:
+			kind = "WRAPS"   # a short name that keeps to one line (issue #1043)
 		elif ctl is Label and (ctl as Label).autowrap_mode == TextServer.AUTOWRAP_OFF:
 			var font := ctl.get_theme_font("font")
 			var w := FitLabel.widest_line(text, font, ctl.get_theme_font_size("font_size"))
