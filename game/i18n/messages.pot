@@ -229,7 +229,7 @@ msgid "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its bla
 msgstr ""
 
 #. data/fish.json: nutaranha.description
-msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
+msgid "A deep-sea web spinner. Cut through its web, then drop a bait past the rest and get back out."
 msgstr ""
 
 #. data/fish.json: ptaina.description
@@ -434,7 +434,7 @@ msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr ""
 
 #. data/fish.json: bozumola.description
-msgid "A heavy-souled sunfish. Steer the lure down to it, tap through its ink, then reel up the weight."
+msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
 msgstr ""
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
@@ -1737,6 +1737,10 @@ msgstr ""
 msgid "Banhia Traveler's Inn"
 msgstr ""
 
+#: scripts/fight/modes/down_and_back.gd
+msgid "Banked!"
+msgstr ""
+
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
 msgstr ""
@@ -2132,6 +2136,10 @@ msgstr ""
 #: scripts/ui/gel_shop_panel.gd
 #, c-format
 msgid "Bring %s: %s"
+msgstr ""
+
+#: scripts/fight/modes/down_and_back.gd
+msgid "Bring it up"
 msgstr ""
 
 #: scripts/ui/scientist_panel.gd
@@ -3645,6 +3653,10 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Don't bite me… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Don’bi’me’…"
+msgstr ""
+
+#. data/fight_modes.json: down_and_back.name
+msgid "Down and Back"
 msgstr ""
 
 #. data/fish.json: nutaranha.lore
@@ -6160,8 +6172,16 @@ msgstr ""
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr ""
 
+#: scripts/fight/modes/down_and_back.gd
+msgid "Hold to go down"
+msgstr ""
+
 #. data/fight_modes.json: bow_to_it.hint
 msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
+
+#. data/fight_modes.json: down_and_back.hint
+msgid "Hold to lower the bait past the slime, let go to bring it up. Every nibble down there is worth more, but none count until you're back up. Don't stay until the webs close."
 msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
@@ -7105,6 +7125,7 @@ msgid "Let go and press again"
 msgstr ""
 
 #: scripts/fight/modes/bow_to_it.gd
+#: scripts/fight/modes/down_and_back.gd
 #: scripts/fight/modes/lean_drag.gd
 msgid "Let go!"
 msgstr ""
@@ -8751,6 +8772,10 @@ msgstr ""
 #: scripts/shark_screen.gd
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
+msgstr ""
+
+#: scripts/fight/modes/down_and_back.gd
+msgid "One more nibble?"
 msgstr ""
 
 #. data/fish.json: piraspa.lore
@@ -12223,6 +12248,10 @@ msgstr ""
 
 #: scripts/fight/modes/run_line.gd
 msgid "Tangle!"
+msgstr ""
+
+#: scripts/fight/modes/down_and_back.gd
+msgid "Tangled!"
 msgstr ""
 
 #: scripts/ui/timing_test_panel.gd

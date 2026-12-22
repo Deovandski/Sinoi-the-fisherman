@@ -16,6 +16,7 @@ func _init() -> void:
 	_test_off_the_rocks()
 	_test_pump_reel()
 	_test_four_rods()
+	_test_down_and_back()
 	if _failures == 0:
 		print("All review fish game tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -149,6 +150,28 @@ func _test_four_rods() -> void:
 	pad.pad_button(JOY_BUTTON_A, true)
 	_check(pad.step(DT, {}) > 0.0, "four rods: A pulls the third rod on a controller")
 	_check(_fish_on("four_rods").has("hotasol") and _fish_on("four_rods").has("piraspa"), "four rods: the Hotasol and the Piraspa fight with it")
+
+
+## Down and Back (#1028): nibbles only count back at the top, and staying too
+## long loses them.
+func _test_down_and_back() -> void:
+	var easy := {"seed": 7, "arms": 0, "creep": 99.0}
+	var m = FightCatalog.create("down_and_back", SIDE, easy, 0.3)
+	var at := {0: Vector2(100, 15)}
+	var below := 0.0
+	while m.nibbles < 3 and m.time < 20.0:
+		below = maxf(below, m.step(DT, at))
+	var carried: float = m.bag
+	var banked := 0.0
+	for f in 90:
+		banked = maxf(banked, m.step(DT, {}))
+	_check(below <= 0.0 and carried > 0.1 and banked > carried * 0.95, "down and back: nibbles fill the meter only at the top (%.2f carried, %.2f banked)" % [carried, banked])
+	var greedy = FightCatalog.create("down_and_back", SIDE, {"seed": 7, "arms": 0}, 0.3)
+	var worst := 0.0
+	for f in 900:
+		worst = minf(worst, greedy.step(DT, at))
+	_check(is_equal_approx(worst, -greedy.num("drain", 0.0)), "down and back: the webs close on a line that never comes up")
+	_check(_fish_on("down_and_back").has("nutaranha") and _fish_on("down_and_back").has("bozumola"), "down and back: the Nutaranha and the Bozumola fight with it")
 
 
 func _check(ok: bool, what: String) -> void:

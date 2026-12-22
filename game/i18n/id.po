@@ -204,8 +204,8 @@ msgid "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its bla
 msgstr ""
 
 #. data/fish.json: nutaranha.description
-msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
-msgstr "Penenun jaring laut dalam. Kaitkan ia lewat jaringnya yang berputar, lalu antar umpan turun kepadanya."
+msgid "A deep-sea web spinner. Cut through its web, then drop a bait past the rest and get back out."
+msgstr ""
 
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
@@ -396,8 +396,8 @@ msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "Ikan dasar yang berat. Jatuhkan umpan di sampingnya, lalu tarik ke atas."
 
 #. data/fish.json: bozumola.description
-msgid "A heavy-souled sunfish. Steer the lure down to it, tap through its ink, then reel up the weight."
-msgstr "Ikan matahari berjiwa berat. Antar umpan turun kepadanya, ketuk menembus tintanya, lalu tarik naik bebannya."
+msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
+msgstr ""
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -1519,6 +1519,9 @@ msgstr "Tipuan bandit"
 msgid "Banhia Traveler's Inn"
 msgstr "Penginapan Musafir Banhia"
 
+msgid "Banked!"
+msgstr ""
+
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
 msgstr "Kayu polos"
@@ -1878,6 +1881,9 @@ msgstr "Putus"
 #, c-format
 msgid "Bring %s: %s"
 msgstr "Bawa %s: %s"
+
+msgid "Bring it up"
+msgstr ""
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "Bawakan aku semua isi satu permintaan sekaligus, dan Forway membayar tiga kali harga pasarnya. Permintaan baru setiap bulan."
@@ -3136,6 +3142,10 @@ msgstr "Selesai: %d pertarungan dalam %d dtk."
 #. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Don't bite me… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Don’bi’me’…"
 msgstr "Ja’ngan’gi’git’a’ku’…"
+
+#. data/fight_modes.json: down_and_back.name
+msgid "Down and Back"
+msgstr ""
 
 #. data/fish.json: nutaranha.lore
 msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
@@ -5334,8 +5344,15 @@ msgstr "Tahan untuk mengumpulkan jala"
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "Tahan untuk mengumpulkan jala, geser ke arah lemparan lalu lepas: lengkung yang lebih panjang membukanya lebih lebar. Tutup saat bayangan kawanan ikan ada di dalam lingkaran."
 
+msgid "Hold to go down"
+msgstr ""
+
 #. data/fight_modes.json: bow_to_it.hint
 msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
+
+#. data/fight_modes.json: down_and_back.hint
+msgid "Hold to lower the bait past the slime, let go to bring it up. Every nibble down there is worth more, but none count until you're back up. Don't stay until the webs close."
 msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
@@ -7470,6 +7487,9 @@ msgstr "Satu pinjaman setiap kali, %d%% sehari, ditandatangani dengan darah sepe
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "Satu pinjaman per wilayah, %d%% sehari, ditandatangani dengan darah. Tidak ada yang dipotong dari penjualanmu: lunasi semuanya di sini dalam %d hari."
+
+msgid "One more nibble?"
+msgstr ""
 
 #. data/fish.json: piraspa.lore
 msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
@@ -10419,6 +10439,9 @@ msgstr "Bicara dengan mereka dulu"
 
 msgid "Tangle!"
 msgstr "Kusut!"
+
+msgid "Tangled!"
+msgstr ""
 
 msgid "Tap"
 msgstr "Ketuk"

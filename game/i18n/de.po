@@ -204,8 +204,8 @@ msgid "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its bla
 msgstr ""
 
 #. data/fish.json: nutaranha.description
-msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
-msgstr "Ein Netzspinner der Tiefsee. Hak ihn durch sein kreisendes Netz und führ dann den Köder zu ihm hinab."
+msgid "A deep-sea web spinner. Cut through its web, then drop a bait past the rest and get back out."
+msgstr ""
 
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
@@ -396,8 +396,8 @@ msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "Ein schwerer Grundfisch. Lass den Köder neben ihm landen und hol ihn dann hoch."
 
 #. data/fish.json: bozumola.description
-msgid "A heavy-souled sunfish. Steer the lure down to it, tap through its ink, then reel up the weight."
-msgstr "Ein Mondfisch mit schwerer Seele. Führ den Köder zu ihm hinab, tipp dich durch seine Tinte und hol dann das ganze Gewicht ein."
+msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
+msgstr ""
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -1524,6 +1524,9 @@ msgstr "Fälschung der Banditen"
 msgid "Banhia Traveler's Inn"
 msgstr "Banhias Reisegasthaus"
 
+msgid "Banked!"
+msgstr ""
+
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
 msgstr "Blankes Holz"
@@ -1883,6 +1886,9 @@ msgstr "Gerissen"
 #, c-format
 msgid "Bring %s: %s"
 msgstr "Bring %s mit: %s"
+
+msgid "Bring it up"
+msgstr ""
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "Bring mir alles von einem Auftrag auf einmal, und Forway zahlt das Dreifache seines Marktpreises. Jeden Monat neue Aufträge."
@@ -3173,6 +3179,10 @@ msgstr "Fertig: %d Kämpfe in %d s."
 #. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Don't bite me… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Don’bi’me’…"
 msgstr "Beiß’mich’nich’…"
+
+#. data/fight_modes.json: down_and_back.name
+msgid "Down and Back"
+msgstr ""
 
 #. data/fish.json: nutaranha.lore
 msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
@@ -5380,8 +5390,15 @@ msgstr "Halten, um das Netz zu raffen"
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "Halte gedrückt, um das Netz zu raffen, zieh dahin, wo du es werfen willst, und lass los: ein längerer Bogen breitet es weiter aus. Zieh es zu, solange die Schatten des Schwarms im Ring sind."
 
+msgid "Hold to go down"
+msgstr ""
+
 #. data/fight_modes.json: bow_to_it.hint
 msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
+
+#. data/fight_modes.json: down_and_back.hint
+msgid "Hold to lower the bait past the slime, let go to bring it up. Every nibble down there is worth more, but none count until you're back up. Don't stay until the webs close."
 msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
@@ -7521,6 +7538,9 @@ msgstr "Ein Kredit nach dem anderen, %d%% pro Tag, mit Blut unterschrieben wie j
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "Ein Kredit pro Region, %d%% am Tag, mit Blut unterschrieben. Von deinen Verkäufen wird nichts abgezogen: Zahl alles innerhalb von %d Tagen hier zurück."
+
+msgid "One more nibble?"
+msgstr ""
 
 #. data/fish.json: piraspa.lore
 msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
@@ -10480,6 +10500,9 @@ msgstr "Erst mit ihnen reden"
 
 msgid "Tangle!"
 msgstr "Verheddert!"
+
+msgid "Tangled!"
+msgstr ""
 
 msgid "Tap"
 msgstr "Tippen"
