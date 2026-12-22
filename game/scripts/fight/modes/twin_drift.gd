@@ -97,10 +97,30 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 		var rect := Rect2(boxes[i] - Vector2(h, h), Vector2(h, h) * 2.0)
 		var color: Color = [GOLD, GREEN][i]
 		if shadow:
-			canvas.draw_rect(rect, Color(color, 0.45 if on_box[i] else 0.2))
+			if num("fish", 0.0) > 0.0:
+				_draw_hooked(canvas, i, h, color)
+			else:
+				canvas.draw_rect(rect, Color(color, 0.45 if on_box[i] else 0.2))
 			canvas.draw_rect(rect, color, false, 1.0)
 		else:
 			canvas.draw_rect(rect, Color(color, 0.5), false, 1.0)
+
+
+## A fish on its own line in square `i` (#1030): a double hook-up. `fish` 0
+## leaves the plain squares (Set the Stone, on the same code). Under the
+## thumb it's hidden, so the square's edge still shows where to be.
+func _draw_hooked(canvas: CanvasItem, i: int, h: float, color: Color) -> void:
+	var at := boxes[i]
+	canvas.draw_line(Vector2(side * (0.42 + 0.16 * i), 0), at, Color(color, 0.8 if on_box[i] else 0.35), 1.0)
+	canvas.draw_rect(Rect2(at - Vector2(h, h), Vector2(h, h) * 2.0), Color(color, 0.3 if on_box[i] else 0.1))
+	var d := 1.0 if cos(_phase[i] * 1.1 + _seeds[2 + i]) >= 0.0 else -1.0
+	var pts := PackedVector2Array()
+	for j in 12:
+		var a := j * TAU / 12.0
+		pts.append(at + Vector2(cos(a) * h * 0.7 * d, sin(a) * h * 0.36))
+	var tail := at - Vector2(h * 0.7 * d, 0)
+	canvas.draw_colored_polygon(PackedVector2Array([tail, tail + Vector2(-h * 0.35 * d, -h * 0.35), tail + Vector2(-h * 0.35 * d, h * 0.35)]), color)
+	canvas.draw_colored_polygon(pts, color)
 
 
 ## The touch standard (#333): one square per finger, left to right; a lone
