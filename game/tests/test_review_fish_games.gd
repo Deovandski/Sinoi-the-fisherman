@@ -15,6 +15,7 @@ func _init() -> void:
 	_test_tempt_fish()
 	_test_off_the_rocks()
 	_test_pump_reel()
+	_test_four_rods()
 	if _failures == 0:
 		print("All review fish game tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -122,6 +123,32 @@ func _test_pump_reel() -> void:
 		rest.step(DT, {0: Vector2(90, 60.0 + sin(f * 0.03) * 3.0)})
 	_check(rest.tension < 0.2, "pump and reel: resting through a run is safe (%.2f)" % rest.tension)
 	_check(_fish_on("pump_reel").has("magatum") and _fish_on("pump_reel").has("seijau"), "pump and reel: the Magatum and the Seijau fight with it")
+
+
+## Four Rods (#1027): the third dip, not the first two, and not too late.
+func _test_four_rods() -> void:
+	var m = FightCatalog.create("four_rods", SIDE, {"seed": 6}, 0.0)
+	var soon := 0.0
+	var hooked := 0.0
+	while m.time < 20.0 and hooked <= 0.0:
+		m.step(DT, {})
+		for i in 4:
+			if int(m.floats[i].dip) == 1 and soon == 0.0:
+				soon = m.touch(0, m.float_at(i, 1), true)
+			elif int(m.floats[i].dip) == 3:
+				hooked = m.touch(0, m.float_at(i, 3), true)
+	_check(soon < 0.0 and is_equal_approx(hooked, m.num("fill", 0.0)), "four rods: the first dip is too soon, the third hooks (%.2f, %.2f)" % [soon, hooked])
+	var lazy = FightCatalog.create("four_rods", SIDE, {"seed": 6}, 0.0)
+	var lost := 0.0
+	for f in 600:
+		lost += lazy.step(DT, {})
+	_check(lost < 0.0, "four rods: floats left alone lose their bait")
+	var pad = FightCatalog.create("four_rods", SIDE, {"seed": 6}, 0.0)
+	pad.floats[2].dip = 3
+	pad.floats[2].left = 0.5
+	pad.pad_button(JOY_BUTTON_A, true)
+	_check(pad.step(DT, {}) > 0.0, "four rods: A pulls the third rod on a controller")
+	_check(_fish_on("four_rods").has("hotasol") and _fish_on("four_rods").has("piraspa"), "four rods: the Hotasol and the Piraspa fight with it")
 
 
 func _check(ok: bool, what: String) -> void:

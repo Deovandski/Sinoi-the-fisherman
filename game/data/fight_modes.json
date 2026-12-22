@@ -387,6 +387,16 @@
 			"tuning": {"lift": [1.3, 0.95], "wind": [2.2, 1.6], "every": [6.0, 3.8], "warn": [0.8, 0.5], "run": [0.9, 1.3], "strain": [1.8, 3.0], "ease": [0.45, 0.35], "pad_speed": [1.15, 1.0], "fill": [0.13, 0.18], "snap": [0.08, 0.13], "drain": [0.01, 0.016]}
 		},
 		{
+			"id": "four_rods",
+			"name": "Four Rods",
+			"script": "res://scripts/fight/modes/four_rods.gd",
+			"fingers": 1,
+			"kind": "tap",
+			"gap": 0,
+			"hint": "Four floats, four rods. Each float dips in steps: tap it on the third dip. Too soon scares the fish, too late and the bait's gone.",
+			"tuning": {"most": [2, 4], "every": [1.35, 0.75], "dip": [0.65, 0.36], "window": [0.95, 0.55], "nibble": [0, 0.35], "fill": [0.09, 0.065], "drain": [0.05, 0.08]}
+		},
+		{
 			"id": "net_it",
 			"name": "Net It",
 			"script": "res://scripts/fight/modes/net_it.gd",

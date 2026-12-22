@@ -514,8 +514,8 @@ msgid "A little flying fish. Keep it inside the wave as it skims and dives, then
 msgstr ""
 
 #. data/fish.json: hotasol.description
-msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
-msgstr "Un pesciolino che brilla. Calcia l'esca attraverso gli anelli del suo colore; quando lampeggia, il colore cambia."
+msgid "A little panfish that glows. It comes in schools: watch four floats at once."
+msgstr ""
 
 #. data/fish.json: kasabodi.description
 msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
@@ -847,8 +847,8 @@ msgid "A stray Egua"
 msgstr "Una Egua randagia"
 
 #. data/fish.json: piraspa.description
-msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
-msgstr "Un pesce di branco a strisce. Scatta giù per il fiume: schiva rocce e tronchi."
+msgid "A striped swarm fish. One bites and they all do: watch four floats at once."
+msgstr ""
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
@@ -1472,6 +1472,9 @@ msgstr "Svuotare e pagare la riparazione al porto"
 
 msgid "Bait"
 msgstr "Esca"
+
+msgid "Bait gone!"
+msgstr ""
 
 msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
 msgstr "Un'esca all'amo fa abboccare prima, e un'esca fatta del cibo di un pesce attira quel pesce: abbocca tre volte più spesso dove può abboccare."
@@ -4146,6 +4149,14 @@ msgstr "Trovato: %s"
 #, c-format
 msgid "Found: %s (%d)."
 msgstr "Trovato: %s (%d)."
+
+#. data/fight_modes.json: four_rods.hint
+msgid "Four floats, four rods. Each float dips in steps: tap it on the third dip. Too soon scares the fish, too late and the bait's gone."
+msgstr ""
+
+#. data/fight_modes.json: four_rods.name
+msgid "Four Rods"
+msgstr ""
 
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"

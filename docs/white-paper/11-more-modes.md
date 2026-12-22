@@ -272,6 +272,18 @@ From the mini game review of 2026-12-22 (item N2), approved by Deovandski ("go f
 
 ![Pump and Reel in the LCD and full-colour looks: lifting with the arrows going up, then winding in with the arrows going down.](img/2026-12-22-pump-reel.png)
 
+## Four Rods ([#1027](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1027))
+
+From the mini game review of 2026-12-22 (item N5), approved by Deovandski ("go for it all"). Splitting your eyes over four floats. Mode id `four_rods`.
+- **How it plays:** four rods on the rail, four floats. A float dips a step at a time: tap it on the third dip, while its gold ring runs down. Too soon scares the fish, too late and the bait's gone; both drain.
+- **Harder:** quicker dips, up to four floats at once, and nibbles that stop at the second dip and come back up.
+- **The old LCD handhelds' way:** each float has four fixed places, with faint ghosts of the other three.
+- **Touch, mouse, controller:** one finger, a tap anywhere in a rod's lane (a Tap game). A controller has a button per rod, X, Y, A and B, as in Shadow Taps. **Generous timing** widens the third dip.
+- **Not Watch the Float** (#674), the wait before a fight: one float, one bite.
+- **Balance** (the CPU player, 6 fights a cell): caught by every skill at every difficulty, in 16 to 23 seconds. Claude's first numbers in `fight_modes.json`.
+
+![Four Rods in the LCD and full-colour looks: four floats at different dips, one on its third dip with its ring running down.](img/2026-12-22-four-rods.png)
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

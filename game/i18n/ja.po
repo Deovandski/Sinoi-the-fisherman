@@ -514,8 +514,8 @@ msgid "A little flying fish. Keep it inside the wave as it skims and dives, then
 msgstr ""
 
 #. data/fish.json: hotasol.description
-msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
-msgstr "光る小さな淡水魚。同じ色の輪にルアーを蹴り通せ。光ると色が変わる。"
+msgid "A little panfish that glows. It comes in schools: watch four floats at once."
+msgstr ""
 
 #. data/fish.json: kasabodi.description
 msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
@@ -845,8 +845,8 @@ msgid "A stray Egua"
 msgstr "はぐれエグア"
 
 #. data/fish.json: piraspa.description
-msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
-msgstr "縞模様の群れの魚。川を一気に下る。岩と丸太をよけろ。"
+msgid "A striped swarm fish. One bites and they all do: watch four floats at once."
+msgstr ""
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
@@ -1468,6 +1468,9 @@ msgstr "水をかき出して港で修理代を払う"
 
 msgid "Bait"
 msgstr "餌"
+
+msgid "Bait gone!"
+msgstr ""
 
 msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
 msgstr "針に餌をつけると早く食いつく。魚が食べるものから作った餌はその魚を寄せ、食いつける場所では3倍よく食いつく。"
@@ -4107,6 +4110,14 @@ msgstr "見つけた：%s"
 #, c-format
 msgid "Found: %s (%d)."
 msgstr "見つけた：%s（%d）。"
+
+#. data/fight_modes.json: four_rods.hint
+msgid "Four floats, four rods. Each float dips in steps: tap it on the third dip. Too soon scares the fish, too late and the bait's gone."
+msgstr ""
+
+#. data/fight_modes.json: four_rods.name
+msgid "Four Rods"
+msgstr ""
 
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
