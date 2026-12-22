@@ -390,6 +390,7 @@ func _add_watch() -> void:
 	name_box.size_flags_vertical = Control.SIZE_SHRINK_END
 	name_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_watch_name = UiParts.small_label(Color("ffd166"))
+	_watch_name.one_line = true   # a word, in a box that grows with it
 	_watch_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name_box.add_child(_watch_name)
 	_watch_box.add_child(name_box)
@@ -411,6 +412,7 @@ func _add_watch() -> void:
 	side_name.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	side_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_side_name = UiParts.small_label(Color("ffd166"))
+	_side_name.one_line = true   # a word, in a box that grows with it
 	_side_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	side_name.add_child(_side_name)
 	_side_box.add_child(side_name)
