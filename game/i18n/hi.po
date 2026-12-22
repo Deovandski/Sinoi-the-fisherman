@@ -514,8 +514,8 @@ msgid "A little flying fish. Keep it inside the wave as it skims and dives, then
 msgstr ""
 
 #. data/fish.json: hotasol.description
-msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
-msgstr "चमकने वाली छोटी मछली। चारे को उसके रंग के छल्लों से उछालो; जब वह चमके, रंग बदल जाता है।"
+msgid "A little panfish that glows. It comes in schools: watch four floats at once."
+msgstr ""
 
 #. data/fish.json: kasabodi.description
 msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
@@ -847,8 +847,8 @@ msgid "A stray Egua"
 msgstr "भटकी हुई एगुआ"
 
 #. data/fish.json: piraspa.description
-msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
-msgstr "धारीदार झुंड मछली। नदी में तेज़ी से भागती है: पत्थरों और लट्ठों से बचो।"
+msgid "A striped swarm fish. One bites and they all do: watch four floats at once."
+msgstr ""
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
@@ -1472,6 +1472,9 @@ msgstr "पानी उलीचो और बंदरगाह पर मर�
 
 msgid "Bait"
 msgstr "चारा"
+
+msgid "Bait gone!"
+msgstr ""
 
 msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
 msgstr "काँटे पर चारा हो तो मछली जल्दी काटती है, और किसी मछली के भोजन से बना चारा उसी मछली को खींचता है: जहाँ वह काट सकती है, वहाँ तीन गुना ज़्यादा काटती है।"
@@ -4146,6 +4149,14 @@ msgstr "मिला: %s"
 #, c-format
 msgid "Found: %s (%d)."
 msgstr "मिला: %s (%d)।"
+
+#. data/fight_modes.json: four_rods.hint
+msgid "Four floats, four rods. Each float dips in steps: tap it on the third dip. Too soon scares the fish, too late and the bait's gone."
+msgstr ""
+
+#. data/fight_modes.json: four_rods.name
+msgid "Four Rods"
+msgstr ""
 
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"

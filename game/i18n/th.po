@@ -514,8 +514,8 @@ msgid "A little flying fish. Keep it inside the wave as it skims and dives, then
 msgstr ""
 
 #. data/fish.json: hotasol.description
-msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
-msgstr "ปลาตัวเล็กเรืองแสง เตะเหยื่อผ่านวงสีเดียวกับมัน เมื่อมันกะพริบ สีก็เปลี่ยน"
+msgid "A little panfish that glows. It comes in schools: watch four floats at once."
+msgstr ""
 
 #. data/fish.json: kasabodi.description
 msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
@@ -845,8 +845,8 @@ msgid "A stray Egua"
 msgstr "เอกัวพลัดหลง"
 
 #. data/fish.json: piraspa.description
-msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
-msgstr "ปลาฝูงลายแถบ พุ่งลงแม่น้ำ หลบหินและท่อนไม้"
+msgid "A striped swarm fish. One bites and they all do: watch four floats at once."
+msgstr ""
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
@@ -1468,6 +1468,9 @@ msgstr "วิดน้ำแล้วจ่ายค่าซ่อมที่
 
 msgid "Bait"
 msgstr "เหยื่อ"
+
+msgid "Bait gone!"
+msgstr ""
 
 msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
 msgstr "เหยื่อบนเบ็ดทำให้ปลากินเร็วขึ้น และเหยื่อที่ทำจากอาหารของปลาชนิดไหนจะล่อปลาชนิดนั้น: มันกินบ่อยขึ้นสามเท่าในที่ที่มันกินได้"
@@ -4107,6 +4110,14 @@ msgstr "พบ: %s"
 #, c-format
 msgid "Found: %s (%d)."
 msgstr "พบ: %s (%d)"
+
+#. data/fight_modes.json: four_rods.hint
+msgid "Four floats, four rods. Each float dips in steps: tap it on the third dip. Too soon scares the fish, too late and the bait's gone."
+msgstr ""
+
+#. data/fight_modes.json: four_rods.name
+msgid "Four Rods"
+msgstr ""
 
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"

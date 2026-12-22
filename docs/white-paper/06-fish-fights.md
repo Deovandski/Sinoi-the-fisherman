@@ -234,6 +234,8 @@ The mini game review of 2026-12-22 found 26 fishing games next to 45 land and cr
 | Magatum | Scale Colours | Pump and Reel | a tuna, the fish anglers pump in |
 | Seijau | Line Guard | Pump and Reel | a heavy cod, straight up from the cold |
 | Samiena | Line Guard | Pump and Reel | up to 3.5 m of shark |
+| Hotasol | Scale Colours | Four Rods | the shallows light up with them |
+| Piraspa | Shadow Taps | Four Rods | one smells blood and the whole school knows it |
 
 ## The fish test screen
 

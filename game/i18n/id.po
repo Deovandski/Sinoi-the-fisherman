@@ -514,8 +514,8 @@ msgid "A little flying fish. Keep it inside the wave as it skims and dives, then
 msgstr ""
 
 #. data/fish.json: hotasol.description
-msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
-msgstr "Ikan kecil yang bercahaya. Tendang umpan melewati cincin sewarna dengannya; saat ia berkedip, warnanya berganti."
+msgid "A little panfish that glows. It comes in schools: watch four floats at once."
+msgstr ""
 
 #. data/fish.json: kasabodi.description
 msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
@@ -845,8 +845,8 @@ msgid "A stray Egua"
 msgstr "Egua tersesat"
 
 #. data/fish.json: piraspa.description
-msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
-msgstr "Ikan gerombolan bergaris. Ia melesat ke hilir: hindari batu dan batang kayu."
+msgid "A striped swarm fish. One bites and they all do: watch four floats at once."
+msgstr ""
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
@@ -1468,6 +1468,9 @@ msgstr "Timba air dan bayar perbaikan di pelabuhan"
 
 msgid "Bait"
 msgstr "Umpan"
+
+msgid "Bait gone!"
+msgstr ""
 
 msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
 msgstr "Umpan di kail membuat ikan menggigit lebih cepat, dan umpan dari makanan seekor ikan menarik ikan itu: ia menggigit tiga kali lebih sering di tempat ia bisa menggigit."
@@ -4107,6 +4110,14 @@ msgstr "Ditemukan: %s"
 #, c-format
 msgid "Found: %s (%d)."
 msgstr "Ditemukan: %s (%d)."
+
+#. data/fight_modes.json: four_rods.hint
+msgid "Four floats, four rods. Each float dips in steps: tap it on the third dip. Too soon scares the fish, too late and the bait's gone."
+msgstr ""
+
+#. data/fight_modes.json: four_rods.name
+msgid "Four Rods"
+msgstr ""
 
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"

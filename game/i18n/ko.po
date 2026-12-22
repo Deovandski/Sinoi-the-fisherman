@@ -514,8 +514,8 @@ msgid "A little flying fish. Keep it inside the wave as it skims and dives, then
 msgstr ""
 
 #. data/fish.json: hotasol.description
-msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
-msgstr "빛나는 작은 민물고기. 같은 색 고리로 미끼를 차 올리세요. 번쩍이면 색이 바뀌어요."
+msgid "A little panfish that glows. It comes in schools: watch four floats at once."
+msgstr ""
 
 #. data/fish.json: kasabodi.description
 msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
@@ -845,8 +845,8 @@ msgid "A stray Egua"
 msgstr "길 잃은 에구아"
 
 #. data/fish.json: piraspa.description
-msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
-msgstr "줄무늬 떼 물고기. 강을 따라 내달려요. 바위와 통나무를 피하세요."
+msgid "A striped swarm fish. One bites and they all do: watch four floats at once."
+msgstr ""
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Sundeath patrol"
@@ -1468,6 +1468,9 @@ msgstr "물을 퍼내고 항구에서 수리비를 낸다"
 
 msgid "Bait"
 msgstr "미끼"
+
+msgid "Bait gone!"
+msgstr ""
 
 msgid "Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite."
 msgstr "바늘에 미끼를 달면 입질이 빨라지고, 물고기가 먹는 것으로 만든 미끼는 그 물고기를 끌어들인다: 물 수 있는 곳에서 세 배 더 자주 문다."
@@ -4107,6 +4110,14 @@ msgstr "찾았다: %s"
 #, c-format
 msgid "Found: %s (%d)."
 msgstr "찾았다: %s (%d)."
+
+#. data/fight_modes.json: four_rods.hint
+msgid "Four floats, four rods. Each float dips in steps: tap it on the third dip. Too soon scares the fish, too late and the bait's gone."
+msgstr ""
+
+#. data/fight_modes.json: four_rods.name
+msgid "Four Rods"
+msgstr ""
 
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"

@@ -566,7 +566,7 @@ msgid "A little flying fish. Keep it inside the wave as it skims and dives, then
 msgstr ""
 
 #. data/fish.json: hotasol.description
-msgid "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes."
+msgid "A little panfish that glows. It comes in schools: watch four floats at once."
 msgstr ""
 
 #. data/fish.json: kasabodi.description
@@ -938,7 +938,7 @@ msgid "A stray Egua"
 msgstr ""
 
 #. data/fish.json: piraspa.description
-msgid "A striped swarm fish. It bolts down the river: dodge the rocks and logs."
+msgid "A striped swarm fish. One bites and they all do: watch four floats at once."
 msgstr ""
 
 #. data/road_events.json: sundeath_patrol.title (an event on the road; kid friendly, plain words)
@@ -1677,6 +1677,10 @@ msgstr ""
 #: scripts/trip_screen.gd
 #: scripts/ui/bait_panel.gd
 msgid "Bait"
+msgstr ""
+
+#: scripts/fight/modes/four_rods.gd
+msgid "Bait gone!"
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -4785,6 +4789,14 @@ msgstr ""
 msgid "Found: %s (%d)."
 msgstr ""
 
+#. data/fight_modes.json: four_rods.hint
+msgid "Four floats, four rods. Each float dips in steps: tap it on the third dip. Too soon scares the fish, too late and the bait's gone."
+msgstr ""
+
+#. data/fight_modes.json: four_rods.name
+msgid "Four Rods"
+msgstr ""
+
 #. data/achievements.json: four_seasons.name
 msgid "Four Seasons"
 msgstr ""
@@ -6227,6 +6239,7 @@ msgstr ""
 
 #: scripts/fight/modes/chum_line.gd
 #: scripts/fight/modes/fake_lips.gd
+#: scripts/fight/modes/four_rods.gd
 #: scripts/fight/modes/ice_jig.gd
 #: scripts/fight/modes/reef_slide.gd
 msgid "Hooked!"
@@ -13575,6 +13588,7 @@ msgstr ""
 
 #: scripts/fight/modes/chum_line.gd
 #: scripts/fight/modes/fake_lips.gd
+#: scripts/fight/modes/four_rods.gd
 #: scripts/fight/modes/net_it.gd
 msgid "Too soon!"
 msgstr ""

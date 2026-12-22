@@ -254,9 +254,9 @@
 			"curve": "climb",
 			"region": "Freeish Bay, Forkwaters and Lukewarm Lake",
 			"lore": "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow.",
-			"description": "A little panfish that glows. Kick the lure through the rings in its colour; when it flashes, the colour changes.",
+			"description": "A little panfish that glows. It comes in schools: watch four floats at once.",
 			"sections": [
-				{"mode": "scale_colours", "difficulty": [0.05, 0.2]}
+				{"mode": "four_rods", "difficulty": [0.05, 0.2]}
 			]
 		},
 		{
@@ -326,9 +326,9 @@
 			"curve": "climb",
 			"region": "Cruro Swamps and Forkwaters",
 			"lore": "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet.",
-			"description": "A striped swarm fish. It bolts down the river: dodge the rocks and logs.",
+			"description": "A striped swarm fish. One bites and they all do: watch four floats at once.",
 			"sections": [
-				{"mode": "shadow_taps", "difficulty": [0.15, 0.3]}
+				{"mode": "four_rods", "difficulty": [0.15, 0.3]}
 			]
 		},
 		{
@@ -897,7 +897,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "scale_colours", "difficulty": [0.3, 0.45]},
+				{"mode": "four_rods", "difficulty": [0.3, 0.45]},
 				{"mode": "knot_tying", "difficulty": [0.3, 0.45]}
 			]
 		},
@@ -966,7 +966,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "shadow_taps", "difficulty": [0.4, 0.55]},
+				{"mode": "four_rods", "difficulty": [0.4, 0.55]},
 				{"mode": "weed_cut", "difficulty": [0.4, 0.55]}
 			]
 		},
