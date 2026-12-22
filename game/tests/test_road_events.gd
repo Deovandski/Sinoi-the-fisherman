@@ -51,6 +51,8 @@ func _init() -> void:
 	_check(str(RoadEvents.leg_at(from_sweetlake, 0).region) == "Lakes & Rivers" and str(RoadEvents.leg_at(from_sweetlake, 1).region) == "Lakes & Rivers", "the road's lake circles by SweetLake roll Lakes & Rivers")
 	var to_cruro := {"circles": 10, "legs": [{"from": "Sanbi", "to": "Cruro", "circles": 10}]}
 	_check(str(RoadEvents.leg_at(to_cruro, 0).region) == "Sea & Islands" and str(RoadEvents.leg_at(to_cruro, 4).region) == "Lakes & Rivers", "Sanbi to Cruro: Sea & Islands on the sea, then Lakes & Rivers up the river")
+	# The Cruro swamps keep their own table (Deovandski, 2026-12-22: "Keep the swamp table"), in deep green.
+	_check(str(RoadEvents.leg_at(to_cruro, 9).region) == "Cruro Swamps & Sanbi Coast", "and Cruro Swamps & Sanbi Coast in the swamps")
 	var midridge := {"circles": 8, "legs": [{"from": "Sundeath", "to": "Midridge", "circles": 8}]}
 	var all_edge := true
 	for i in 8:

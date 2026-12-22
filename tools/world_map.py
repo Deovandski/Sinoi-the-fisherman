@@ -58,7 +58,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = "https://raw.githubusercontent.com/Deovandski/Vraki-West-March-Campaign-D-D/main/"
 README = "Maps/README.md"
 # The lore map's zones (content/world-map.json "zones") and the West March table each rolls instead of the road's.
-ZONE_TABLES = {"desert-edge": "The Desert's Edge", "sea": "Sea & Islands", "lakes-rivers": "Lakes & Rivers"}
+ZONE_TABLES = {"desert-edge": "The Desert's Edge", "sea": "Sea & Islands", "lakes-rivers": "Lakes & Rivers", "swamps": "Cruro Swamps & Sanbi Coast"}
 MAP = "Maps/web/west-march-map-2400.jpg"
 # The lore site's map data and its picture without circles or names (issue #456).
 LORE_RAW = "https://raw.githubusercontent.com/Deovandski/HusbandOutWorld/main/"
@@ -268,7 +268,7 @@ def add_paths(routes, edges, lore):
         groups = [factions_at(lore, circles[i]["x"], circles[i]["y"]) for i in ids]
         # A circle in one of the lore map's zones rolls that zone's West March table instead of the road's
         # (HusbandOutWorld World Lore Q&A › World Map, M29 and M31; Deovandski, 2026-12-22: the desert's edge, and
-        # Sea & Islands on the sea, Lakes & Rivers on a lake or a river).
+        # Sea & Islands on the sea, Lakes & Rivers on a lake or a river, Cruro Swamps & Sanbi Coast in the swamps).
         zone_of = {i: ZONE_TABLES[z["id"]] for z in lore.get("zones", []) if z.get("id") in ZONE_TABLES for i in z.get("ids", [])}
         zones = [zone_of.get(i, "") for i in ids]
         if len(pts) != r["circles"]:
@@ -289,9 +289,9 @@ def add_paths(routes, edges, lore):
         if any(zones):
             r["zones"] = zones   # the zone's table on each circle in one, "" on the others
         # By boat (#994; Deovandski, 2026-12-19: "standardize all waterways with a deep blue color"; since
-        # 2026-12-22, HusbandOutWorld M31, the sea is deep blue and a lake or a river teal):
+        # 2026-12-22, HusbandOutWorld M31, the sea is deep blue, a lake or a river teal, the Cruro swamps deep green):
         # 1 for each circle on the water, 0 on land.
-        r["water"] = [1 if l in ("deep blue", "teal") else 0 for l in looks]
+        r["water"] = [1 if l in ("deep blue", "teal", "deep green") else 0 for l in looks]
         add_lands(r, lore.get("land_areas", []), (W, H))
 
     for r in routes:
