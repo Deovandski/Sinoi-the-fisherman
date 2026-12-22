@@ -50,7 +50,7 @@ var _bubble: Control
 ## `way` is how he travels (Travel.WAYS; issues #279, #282).
 static func begin(from: Node, trip: Dictionary, way := Travel.DEFAULT_WAY) -> void:
 	var save: Dictionary = from.get_node("/root/SaveManager").data
-	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": way, "slept": {}}
+	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": way, "slept": {}, "step": "", "extra": 0}
 	from.get_node("/root/SaveManager").save_local()
 	from.get_tree().change_scene_to_file(SCENE)
 
@@ -165,6 +165,23 @@ func _ready() -> void:
 	_line_rng.randomize()
 	if _at == 0:
 		mumble("start")
+	_resume()
+
+
+## The game was closed at a circle before its event or its night was over
+## (journey "step"): they come back, so closing it skips neither. The circle's
+## roll is the same one (day and place), and nothing it gave is given twice.
+func _resume() -> void:
+	var j: Dictionary = _save.play.journey
+	if _at < 1 or _at > int(_trip.circles):
+		return
+	match str(j.get("step", "")):
+		"event":
+			_busy = true
+			_circle.call_deferred(_at - 1, int(j.get("day", 1)) + maxi(int(j.get("walked", 1)) - 1, 0), true)
+		"night":
+			_busy = true
+			_after_circle.call_deferred(_at - 1, int(j.get("extra", 0)))
 
 
 ## Back can't skip the road: it says how to turn round instead (issue #108).
@@ -315,11 +332,18 @@ func _reach_stop() -> void:
 	var day := int(j.get("day", 1)) + int(j.get("walked", 0))
 	j.walked = int(j.get("walked", 0)) + 1
 	j.at = _at
+	j.step = "event"   # not over yet: closing the game here comes back to it
 	_since_line += 1
 	# Each circle takes half a bar (#783; Deovandski: "spend half/bar energy
 	# with every travel circle"); the night's bed gives it back.
 	TimeKeeper.spend(_save, Travel.energy_per_circle() * Awake.drain(_save) * ItanemaCare.drain(_save))   # faster when he's tired (#814)
 	_energy.show_for(_save)
+	_circle(i, day)
+
+
+## What circle `i` rolled on `day`, then the night. `again`: the game was
+## closed during it, and it plays once more.
+func _circle(i: int, day: int, again := false) -> void:
 	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()), Crafting.has_lamp(_save))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
@@ -329,7 +353,7 @@ func _reach_stop() -> void:
 			_after_circle(i)
 			return
 		_busy = true
-		_show_event(RoadEvents.event(str(roll.id)), i)
+		_show_event(RoadEvents.event(str(roll.id)), i, again)
 		return
 	if str(roll.get("kind", "")) == "legend":
 		# Word of a legend (#828; Deovandski: "rumors should become quests
@@ -355,6 +379,7 @@ func _reach_stop() -> void:
 func _legend_word(roll: Dictionary, day: int, i: int) -> void:
 	var until := day + RoadEvents.legend_days()
 	var id := Quests.add_rumour(_save, str(roll.fish), str(roll.place), until)
+	_settled()   # the quest is his; only the card is left
 	SaveManager.save_local()
 	RumourCard.open(self, _save, id, tr("A rumour on the road"), func():
 		_busy = false
@@ -369,6 +394,8 @@ func _turn_round() -> void:
 		if c is RoadEventCard or c is LandGameRun:
 			return
 	var j: Dictionary = _save.play.journey
+	if j.is_empty():   # he has just arrived
+		return
 	var was_going_to := _target()
 	j.back = not bool(j.get("back", false))
 	# Part way to the next stop: he walks back to the one he left, from
@@ -385,11 +412,18 @@ func _turn_round() -> void:
 ## Walking, every few circles takes one more night where he is (issue #282).
 func _after_circle(i: int, extra_nights := 0) -> void:
 	Sound.unscratch()
+	_settled(extra_nights)
 	SaveManager.save_local()
 	_refresh()
 	_busy = true
 	var every := Travel.extra_night_every(_way())
 	_night(i, extra_nights, 1 if every > 0 and (i + 1) % every == 0 else 0)
+
+
+## The circle's event is over, its night (and any nights it cost) isn't.
+func _settled(extra_nights := 0) -> void:
+	_save.play.journey.step = "night"
+	_save.play.journey.extra = extra_nights
 
 
 # --- Nights ------------------------------------------------------------------------------------
@@ -582,6 +616,8 @@ func _sleep(option: Dictionary, i: int, extra: int, slow := 0, meal := 0) -> voi
 	if _kind(id) != RoadNights.MERCHANTS:
 		j.sleep = _kind(id)
 	j.camp = ""
+	j.step = ""   # the night is spent: closing the game now goes on to the next circle
+	j.extra = 0
 	var outcome := RoadNights.sleep(_save, id, int(option.price))
 	var where := id
 	if outcome == "poor":   # can't pay the inn: the campfire, or the deck at sea (#783)
@@ -800,17 +836,19 @@ func _clear_note() -> void:
 
 # --- Encounters --------------------------------------------------------------------------------
 
-func _show_event(e: Dictionary, i: int) -> void:
+func _show_event(e: Dictionary, i: int, again := false) -> void:
 	# Trouble scratches the music to a stop; it comes back after (issue #255).
 	if RoadEvents.is_good(e):
 		Sound.play("bite")
 	else:
 		Sound.scratch()
-	Achievements.count(_save, "encounters")   # Eventful (issue #513)
+	if not again:
+		Achievements.count(_save, "encounters")   # Eventful (issue #513)
 	var card := RoadEventCard.new()
 	add_child(card)
 	# An Emerenthy shaken as a torch (issue #967): the Wood People guide him past.
 	if RoadEvents.torch_for(str(e.id)) == "pass" and RoadEvents.use_torch(_save):
+		_settled()
 		SaveManager.save_local()
 		card.show_event(e, [])
 		card.show_result(tr("Your Emerenthy lights the way: the Wood People guide Sinoi past."), [])
@@ -836,10 +874,12 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 	if choice.get("slip", false):
 		_save.play.journey.slips = int(_save.play.journey.get("slips", 0)) + 1
 		Achievements.count(_save, "slipped")   # Slipped Past (issue #513)
+		_settled()
 		card.show_result(tr("Sinoi slipped past."), [])
 		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
 		return
 	if choice.get("escort", false):
+		_settled()
 		card.show_result(tr("The escort handled it. Nothing lost."), [])
 		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
 		return
@@ -905,6 +945,7 @@ func _resolve(card: RoadEventCard, effects: Dictionary, headline: String, i: int
 			extra += int(l.amount)
 		elif str(l.what) == "camp":
 			_save.play.journey.camp = str(l.name)
+	_settled(extra)
 	SaveManager.save_local()
 	card.show_result(headline, lines)
 	card.done.connect(func(): _after_circle(i, extra), CONNECT_ONE_SHOT)

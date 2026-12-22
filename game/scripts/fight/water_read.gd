@@ -37,10 +37,6 @@ const GOLD := Color("ffd166")        # FightMode.GOLD
 const SHOW_TIME := 1.1
 const CURSOR_SPEED := 0.7            # box widths a second, at a full push
 
-## Spots read this session, "day|place|kind|spot|water" (first cast at a spot
-## each day; not saved, so a fresh start of the game may offer it again).
-static var _read := {}
-
 var state := State.IDLE
 var roll := {}
 var cursor := Vector2(0.5, 0.5)      # in the box, 0..1
@@ -61,6 +57,7 @@ func _init() -> void:
 func _ready() -> void:
 	_skip = UiParts.small_button(tr("Skip"), skip)
 	_skip.focus_mode = Control.FOCUS_NONE   # A picks on the water, B skips
+	_skip.set_meta("no_pad_focus", true)
 	_skip.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_skip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_skip.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -75,12 +72,19 @@ static func key(day: int, trip: Dictionary) -> String:
 
 
 ## Whether the water hasn't been read at this spot today.
-static func due(k: String) -> bool:
-	return not _read.has(k)
+static func due(save: Dictionary, k: String) -> bool:
+	var r: Dictionary = save.play.get("water_read", {})
+	return int(r.get("day", 0)) != int(save.play.get("day", 1)) or not (r.get("spots", []) as Array).has(k)
 
 
-static func mark(k: String) -> void:
-	_read[k] = true
+## Kept in the save (only today's), so a new game or another save reads its own.
+static func mark(save: Dictionary, k: String) -> void:
+	var day := int(save.play.get("day", 1))
+	var r: Dictionary = save.play.get("water_read", {})
+	if int(r.get("day", 0)) != day:
+		r = {"day": day, "spots": []}
+	r.spots.append(k)
+	save.play["water_read"] = r
 
 
 ## How hard the read is: harder at night and on water high on Hash fish.
@@ -204,13 +208,18 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
-## A on a controller (or Enter, Space): pick where the cursor is.
+## A on a controller (or Enter, Space): pick where the cursor is, whatever has
+## the focus. The stick moves the cursor, so it doesn't move the focus too.
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or state != State.READING:
+	if not is_visible_in_tree() or state != State.READING or TopPanel.covers(self):
 		return
+	var pad := _pad()
+	if pad != null and pad.uses_buttons():
+		for dir in ["ui_left", "ui_right", "ui_up", "ui_down"]:
+			if event.is_action(dir):
+				get_viewport().set_input_as_handled()
+				return
 	if not event.is_action_pressed("ui_accept") or event.is_echo():
-		return
-	if get_viewport().gui_get_focus_owner() != null:
 		return
 	pick(cursor)
 	get_viewport().set_input_as_handled()
