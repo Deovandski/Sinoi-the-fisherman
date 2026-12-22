@@ -85,8 +85,8 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr "Une perle de verre que les canaux du marais ont polie. Les Cruros la comptent parmi leurs trésors."
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
-msgstr "Un mérou grand comme un ours. Glisse hors de sa grotte, tiens sa profondeur quand il tire vers le fond, puis secoue-toi de son étreinte."
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
+msgstr ""
 
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d%%."
@@ -518,8 +518,8 @@ msgid "A little panfish that glows. Kick the lure through the rings in its colou
 msgstr "Un petit poisson qui brille. Frappe le leurre à travers les anneaux de sa couleur ; quand il clignote, la couleur change."
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
-msgstr "Un petit voleur des rochers. Éloigne les crabes de ta prise pendant qu’il se bat."
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
+msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
@@ -723,8 +723,8 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr "Une bague sertie d’une perle, perdue dans l’eau."
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
-msgstr "Une murène de rocher qui s’enroule en anneau. Descends à travers ses spires, puis défais les nœuds qu’elle a faits dans ta ligne."
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
+msgstr ""
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -5741,6 +5741,9 @@ msgid_plural "It will eat %d more fish today. The better the fish, the likelier 
 msgstr[0] "Il mangera encore %d poisson aujourd'hui. Meilleur est le poisson, plus il a de chances de te le rendre."
 msgstr[1] "Il mangera encore %d poissons aujourd'hui. Meilleur est le poisson, plus il a de chances de te le rendre."
 
+msgid "It's bolting! Pull away"
+msgstr ""
+
 msgid "It's curious…"
 msgstr "Il est curieux…"
 
@@ -5904,6 +5907,9 @@ msgstr "Dépose tes boules chez Forway, où les bandits ne peuvent pas les prend
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
 msgstr "Continuer"
+
+msgid "Keep it off the rocks"
+msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
@@ -7323,6 +7329,10 @@ msgstr "À contretemps"
 
 msgid "Off the board"
 msgstr "Hors de la cible"
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
+msgstr ""
 
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
@@ -10854,6 +10864,10 @@ msgstr "Le premier poisson pris après le lever du soleil gagne."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "Le poisson file vers l’aval. Glisse à gauche ou à droite pour changer de couloir et éviter les rochers, vers le haut pour lever la ligne au-dessus d’un tronc. Attrape les bulles."
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "Le poisson que Hifuna n'arrive pas à tuer. La nuit, il luit d'un vert pâle, ce qui n'est jamais bon signe."
@@ -10974,6 +10988,9 @@ msgstr "La ligne a cassé !"
 
 msgid "The line's in"
 msgstr "La ligne est relevée"
+
+msgid "The line's rubbing!"
+msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."

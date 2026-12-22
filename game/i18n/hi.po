@@ -85,8 +85,8 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr "दलदल की नहरों से घिसकर चिकना हुआ काँच का मनका। क्रूरो इसे अपने ख़ज़ानों में गिनते हैं।"
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
-msgstr "भालू जैसी ग्रूपर। उसकी चट्टानी गुफ़ा से फिसलकर निकलो, नीचे खींचे तो उसकी गहराई पर टिके रहो, फिर उसकी बाँहों से हिलाकर छूटो।"
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
+msgstr ""
 
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d%%."
@@ -518,8 +518,8 @@ msgid "A little panfish that glows. Kick the lure through the rings in its colou
 msgstr "चमकने वाली छोटी मछली। चारे को उसके रंग के छल्लों से उछालो; जब वह चमके, रंग बदल जाता है।"
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
-msgstr "चट्टानों का नन्हा चोर। जब तक वह लड़े, केकड़ों को तुम्हारे शिकार से दूर रखो।"
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
+msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
@@ -723,8 +723,8 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr "मोती जड़ी अंगूठी, पानी में खोई हुई।"
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
-msgstr "छल्ले में लिपटने वाली चट्टानी ईल। उसकी कुंडलियों से गिरकर निकलो, फिर तुम्हारी डोरी में बाँधी उसकी गाँठें खोलो।"
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
+msgstr ""
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -5741,6 +5741,9 @@ msgid_plural "It will eat %d more fish today. The better the fish, the likelier 
 msgstr[0] "आज वह %d और मछली खाएगा। मछली जितनी अच्छी, बदले में कुछ देने की उतनी ज़्यादा संभावना।"
 msgstr[1] "आज वह %d और मछलियाँ खाएगा। मछली जितनी अच्छी, बदले में कुछ देने की उतनी ज़्यादा संभावना।"
 
+msgid "It's bolting! Pull away"
+msgstr ""
+
 msgid "It's curious…"
 msgstr "वह उत्सुक है…"
 
@@ -5904,6 +5907,9 @@ msgstr "गेंदें फ़ॉरवे के पास सुरक्�
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
 msgstr "आगे बढ़ें"
+
+msgid "Keep it off the rocks"
+msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
@@ -7323,6 +7329,10 @@ msgstr "ताल से बाहर"
 
 msgid "Off the board"
 msgstr "बोर्ड से बाहर"
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
+msgstr ""
 
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
@@ -10854,6 +10864,10 @@ msgstr "सूर्योदय के बाद पहली मछली प�
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "मछली नदी में नीचे की ओर भागती है। चट्टानों से बचने के लिए लेन बदलने को बाएँ या दाएँ स्वाइप करें, डोरी को लट्ठे के ऊपर उठाने के लिए ऊपर। बुलबुले पकड़ें।"
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "वह मछली जिसे हिफ़ूना भी नहीं मार सकता। रात में यह हल्की हरी चमकती है, और यह कभी अच्छा संकेत नहीं होता।"
@@ -10974,6 +10988,9 @@ msgstr "डोरी टूट गई!"
 
 msgid "The line's in"
 msgstr "डोरी खिंच गई"
+
+msgid "The line's rubbing!"
+msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."

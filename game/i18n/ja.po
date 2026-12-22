@@ -85,8 +85,8 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr "沼の水路に磨かれて滑らかになったガラス玉。クルロたちは宝物のひとつに数える。"
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
-msgstr "熊のようなハタ。礁の洞穴から滑り出し、引き込まれても深さを保ち、抱きつきから振りほどけ。"
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
+msgstr ""
 
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d%%."
@@ -518,8 +518,8 @@ msgid "A little panfish that glows. Kick the lure through the rings in its colou
 msgstr "光る小さな淡水魚。同じ色の輪にルアーを蹴り通せ。光ると色が変わる。"
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
-msgstr "岩場の小さな泥棒。暴れている間、カニを獲物に近づけるな。"
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
+msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
@@ -722,8 +722,8 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr "真珠をはめた指輪。水に落ちていた。"
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
-msgstr "輪になって丸まる岩ウナギ。とぐろの間を落ち、糸に結ばれた結び目をほどけ。"
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
+msgstr ""
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -5694,6 +5694,9 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "今日はあと %d 匹食べる。いい魚ほど、お返しをくれやすい。"
 
+msgid "It's bolting! Pull away"
+msgstr ""
+
 msgid "It's curious…"
 msgstr "興味を持ったみたい…"
 
@@ -5857,6 +5860,9 @@ msgstr "フォーウェイにボールを預ければ、盗賊に取られない
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
 msgstr "先へ進む"
+
+msgid "Keep it off the rocks"
+msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
@@ -7274,6 +7280,10 @@ msgstr "ビートを外した"
 
 msgid "Off the board"
 msgstr "的の外"
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
+msgstr ""
 
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
@@ -10793,6 +10803,10 @@ msgstr "日の出後に最初に釣り上げた人が勝ち。"
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "魚が川を下って突っ走る。左右にスワイプしてレーンを変えて岩をよけ、上で糸を丸太の上へ持ち上げる。泡を取ろう。"
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "ヒフナにも殺せない魚。夜にかすかに緑に光る。いい兆しだったためしはない。"
@@ -10913,6 +10927,9 @@ msgstr "延縄が切れた！"
 
 msgid "The line's in"
 msgstr "延縄を上げきった"
+
+msgid "The line's rubbing!"
+msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."

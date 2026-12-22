@@ -249,6 +249,17 @@ From the mini game review of 2026-12-22 (item N1), approved by Deovandski ("go f
 
 ![Tempt the Fish in the LCD and full-colour looks: the fish striking the lure, and the lure held still while the ring closes.](img/2026-12-22-tempt-fish.png)
 
+## Off the Rocks ([#1025](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1025))
+
+From the mini game review of 2026-12-22 (item N4), approved by Deovandski ("go for it all"). A hooked fish heads for cover to cut the line. Mode id `off_the_rocks`.
+- **How it plays:** seen from above, the boat draws the fish along and rocks come down the box. The fish always leans towards the nearest one, and now and then it flicks (a gold ring) and bolts for it. Drag the way you want to pull it: the farther the finger, the harder the pull. Open water fills the meter; the line rubbing on a rock drains it.
+- **Harder:** more and bigger rocks, faster water, stronger and more frequent bolts, a shorter flick. New rocks always leave a way through (a test checks it).
+- **Touch, controller, keyboard:** one finger (a Slide game). The ticket said Follow; Slide leaves out the green tick, which would sit on the fish. A controller pulls with the stick, the keyboard with its arrows. **Generous timing** lengthens the flick.
+- **Not Lean and Drag,** which is left or right only.
+- **Balance** (the CPU player, 6 fights a cell): 13 to 25 seconds up to difficulty 8; at 10, four in six at skill 0 and all from skill 5. Claude's first numbers in `fight_modes.json`.
+
+![Off the Rocks in the LCD and full-colour looks: the fish led between the rocks, and bolting with a ring round it.](img/2026-12-22-off-the-rocks.png)
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

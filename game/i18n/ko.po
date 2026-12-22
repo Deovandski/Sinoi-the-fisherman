@@ -85,8 +85,8 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr "늪 수로가 매끈하게 다듬은 유리 구슬. 크루로들은 보물로 친다."
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
-msgstr "곰 같은 그루퍼. 산호 동굴에서 빠져나오고, 아래로 끌어당길 때 깊이를 지킨 뒤, 포옹에서 흔들어 빠져나오세요."
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
+msgstr ""
 
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d%%."
@@ -518,8 +518,8 @@ msgid "A little panfish that glows. Kick the lure through the rings in its colou
 msgstr "빛나는 작은 민물고기. 같은 색 고리로 미끼를 차 올리세요. 번쩍이면 색이 바뀌어요."
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
-msgstr "바위틈의 작은 도둑. 버티는 동안 게가 잡은 고기에 손대지 못하게 하세요."
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
+msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
@@ -722,8 +722,8 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr "진주가 박힌 반지. 물에 빠져 있었어요."
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
-msgstr "고리처럼 몸을 마는 바위 장어. 똬리 사이로 떨어진 뒤, 낚싯줄에 묶어 놓은 매듭을 푸세요."
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
+msgstr ""
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -5694,6 +5694,9 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "오늘 물고기를 %d마리 더 먹어요. 좋은 물고기일수록 보답할 가능성이 커요."
 
+msgid "It's bolting! Pull away"
+msgstr ""
+
 msgid "It's curious…"
 msgstr "궁금해하는 것 같다…"
 
@@ -5857,6 +5860,9 @@ msgstr "포웨이에 볼을 맡기면 도적이 가져갈 수 없어요."
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
 msgstr "계속 가기"
+
+msgid "Keep it off the rocks"
+msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
@@ -7274,6 +7280,10 @@ msgstr "박자를 놓쳤어요"
 
 msgid "Off the board"
 msgstr "과녁 밖"
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
+msgstr ""
 
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
@@ -10793,6 +10803,10 @@ msgstr "해돋이 후 첫 물고기를 낚은 사람이 이긴다."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "물고기가 강을 따라 쏜살같이 내려가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 바위를 피하고, 위로 밀어 줄을 통나무 위로 들어요. 거품을 잡아요."
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "히푸나도 못 죽이는 물고기. 밤이면 희미하게 초록빛을 내는데, 그게 좋은 징조였던 적은 없어요."
@@ -10913,6 +10927,9 @@ msgstr "주낙이 끊어졌다!"
 
 msgid "The line's in"
 msgstr "주낙을 다 걷었다"
+
+msgid "The line's rubbing!"
+msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."

@@ -307,9 +307,9 @@
 			"curve": "climb",
 			"region": "Ganyrami Bay",
 			"lore": "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests.",
-			"description": "A little thief of the rocks. Keep the crabs off your catch while it fights.",
+			"description": "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine.",
 			"sections": [
-				{"mode": "scale_colours", "difficulty": [0.1, 0.25]},
+				{"mode": "off_the_rocks", "difficulty": [0.1, 0.25]},
 				{"mode": "glow_spear", "difficulty": [0.1, 0.25]}
 			]
 		},
@@ -473,9 +473,9 @@
 			"curve": "climb",
 			"region": "Midwater and Otherside Strait",
 			"lore": "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off.",
-			"description": "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line.",
+			"description": "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line.",
 			"sections": [
-				{"mode": "coral_spiral", "difficulty": [0.35, 0.55]},
+				{"mode": "off_the_rocks", "difficulty": [0.35, 0.55]},
 				{"mode": "knot_tying", "difficulty": [0.4, 0.6]},
 				{"mode": "net_it", "difficulty": [0.4, 0.6]}
 			]
@@ -649,9 +649,9 @@
 			"curve": "climb",
 			"region": "Otherside Strait and Aldemeri Reach",
 			"lore": "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too.",
-			"description": "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug.",
+			"description": "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug.",
 			"sections": [
-				{"mode": "coral_spiral", "difficulty": [0.45, 0.65]},
+				{"mode": "off_the_rocks", "difficulty": [0.45, 0.65]},
 				{"mode": "depth_lane", "difficulty": [0.55, 0.75]},
 				{"mode": "shake_rub", "difficulty": [0.4, 0.6]},
 				{"mode": "net_it", "difficulty": [0.4, 0.6]}
@@ -948,7 +948,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "scale_colours", "difficulty": [0.35, 0.5]},
+				{"mode": "off_the_rocks", "difficulty": [0.35, 0.5]},
 				{"mode": "shadow_taps", "difficulty": [0.35, 0.5]},
 				{"mode": "glow_spear", "difficulty": [0.35, 0.5]}
 			]
@@ -1111,7 +1111,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "coral_spiral", "difficulty": [0.6, 0.8]},
+				{"mode": "off_the_rocks", "difficulty": [0.6, 0.8]},
 				{"mode": "knot_tying", "difficulty": [0.65, 0.85]},
 				{"mode": "net_it", "difficulty": [0.65, 0.85]}
 			]
@@ -1276,7 +1276,7 @@
 			"lore": "Hifuna's poison seeped into its water: bigger, lopsided and mean. Nobody eats one; the bounty boards pay for proof.",
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
-				{"mode": "coral_spiral", "difficulty": [0.7, 0.9]},
+				{"mode": "off_the_rocks", "difficulty": [0.7, 0.9]},
 				{"mode": "depth_lane", "difficulty": [0.8, 1.0]},
 				{"mode": "shake_rub", "difficulty": [0.65, 0.85]},
 				{"mode": "net_it", "difficulty": [0.65, 0.85]}

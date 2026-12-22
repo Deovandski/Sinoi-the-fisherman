@@ -85,8 +85,8 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr "Uma conta de vidro que os canais do pântano alisaram. Os Cruros a contam entre seus tesouros."
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
-msgstr "Uma garoupa do tamanho de um urso. Deslize para fora da toca, fique na profundidade dela quando ela puxar para baixo e sacuda-se do abraço."
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
+msgstr ""
 
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d%%."
@@ -518,8 +518,8 @@ msgid "A little panfish that glows. Kick the lure through the rings in its colou
 msgstr "Um peixinho que brilha. Chute a isca pelos anéis da cor dele; quando ele pisca, a cor muda."
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
-msgstr "Um ladrãozinho das pedras. Mantenha os caranguejos longe da sua pesca enquanto ele luta."
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
+msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
@@ -723,8 +723,8 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr "Um anel com uma pérola, perdido na água."
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
-msgstr "Uma moreia das pedras que se enrola num anel. Caia pelas voltas dela e desfaça os nós que ela deu na sua linha."
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
+msgstr ""
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -5741,6 +5741,9 @@ msgid_plural "It will eat %d more fish today. The better the fish, the likelier 
 msgstr[0] "Ele vai comer mais %d peixe hoje. Quanto melhor o peixe, mais chance de ele retribuir."
 msgstr[1] "Ele vai comer mais %d peixes hoje. Quanto melhor o peixe, mais chance de ele retribuir."
 
+msgid "It's bolting! Pull away"
+msgstr ""
+
 msgid "It's curious…"
 msgstr "Está curioso…"
 
@@ -5904,6 +5907,9 @@ msgstr "Guarde bolas com Forway, onde bandidos não podem levá-las."
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
 msgstr "Seguir caminho"
+
+msgid "Keep it off the rocks"
+msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
@@ -7323,6 +7329,10 @@ msgstr "Fora do ritmo"
 
 msgid "Off the board"
 msgstr "Fora do alvo"
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
+msgstr ""
 
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
@@ -10854,6 +10864,10 @@ msgstr "Vence o primeiro peixe fisgado depois do nascer do sol."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "O peixe dispara rio abaixo. Deslize para a esquerda ou para a direita para trocar de pista e desviar das pedras, para cima para erguer a linha sobre um tronco. Pegue as bolhas."
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "O peixe que Hifuna não consegue matar. Brilha um verde fraco à noite, o que nunca é bom sinal."
@@ -10974,6 +10988,9 @@ msgstr "O espinhel arrebentou!"
 
 msgid "The line's in"
 msgstr "O espinhel está dentro"
+
+msgid "The line's rubbing!"
+msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."

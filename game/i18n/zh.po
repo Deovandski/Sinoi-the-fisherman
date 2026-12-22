@@ -85,8 +85,8 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr "一颗被沼泽水道磨得光滑的玻璃珠。克鲁罗人把它算作宝物之一。"
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
-msgstr "熊一样的石斑鱼。从它的礁洞里滑出来，它往下拽时守住它的深度，再从它的拥抱中摇出来。"
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
+msgstr ""
 
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d%%."
@@ -518,8 +518,8 @@ msgid "A little panfish that glows. Kick the lure through the rings in its colou
 msgstr "会发光的小盘鱼。把鱼饵踢过和它同色的圈；它一闪，颜色就变了。"
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
-msgstr "岩石间的小偷。它挣扎时，别让螃蟹碰你的渔获。"
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
+msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
@@ -722,8 +722,8 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr "一枚镶着珍珠的戒指，掉进了水里。"
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
-msgstr "盘成一圈的岩鳗。穿过它的盘绕落下去，再解开它在你鱼线上打的结。"
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
+msgstr ""
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -5694,6 +5694,9 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "它今天还会再吃 %d 条鱼。鱼越好，它越可能回礼。"
 
+msgid "It's bolting! Pull away"
+msgstr ""
+
 msgid "It's curious…"
 msgstr "它很好奇……"
 
@@ -5857,6 +5860,9 @@ msgstr "把球存在福威，强盗就拿不走。"
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
 msgstr "继续走"
+
+msgid "Keep it off the rocks"
+msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
@@ -7274,6 +7280,10 @@ msgstr "没踩上节拍"
 
 msgid "Off the board"
 msgstr "脱靶"
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
+msgstr ""
 
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
@@ -10793,6 +10803,10 @@ msgstr "日出后最先钓上鱼的获胜。"
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "鱼往下游猛冲。左右滑动换道绕开石头，上滑把鱼线提过木头。抓住泡泡。"
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "希富纳杀不死的鱼。它在夜里发出淡淡的绿光，这可从来不是好兆头。"
@@ -10913,6 +10927,9 @@ msgstr "延绳断了！"
 
 msgid "The line's in"
 msgstr "延绳收上来了"
+
+msgid "The line's rubbing!"
+msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."

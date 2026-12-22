@@ -9,7 +9,7 @@ const SIDE := 120.0
 const DT := 1.0 / 60.0
 ## Modes that judge where a finger is (Follow and Slide); Ice Jig and
 ## Slingshot Cast have no spot to point at.
-const AIMED := ["slide_guide", "twin_drift", "line_guard", "reel_spin", "deep_drop", "coral_spiral", "depth_lane", "knot_tying", "tempt_fish"]
+const AIMED := ["slide_guide", "twin_drift", "line_guard", "reel_spin", "deep_drop", "coral_spiral", "depth_lane", "knot_tying", "tempt_fish", "off_the_rocks"]
 
 var _failures := 0
 

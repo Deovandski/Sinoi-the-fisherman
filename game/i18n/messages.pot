@@ -100,7 +100,7 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr ""
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
 msgstr ""
 
 #: scripts/inn_screen.gd
@@ -570,7 +570,7 @@ msgid "A little panfish that glows. Kick the lure through the rings in its colou
 msgstr ""
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
 msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
@@ -803,7 +803,7 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr ""
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
 msgstr ""
 
 #. data/gear.json: camp_bedroll.about
@@ -6602,6 +6602,10 @@ msgid_plural "It will eat %d more fish today. The better the fish, the likelier 
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/fight/modes/off_the_rocks.gd
+msgid "It's bolting! Pull away"
+msgstr ""
+
 #: scripts/trip_screen.gd
 msgid "It's curious…"
 msgstr ""
@@ -6805,6 +6809,10 @@ msgstr ""
 
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
+msgstr ""
+
+#: scripts/fight/modes/off_the_rocks.gd
+msgid "Keep it off the rocks"
 msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
@@ -8507,6 +8515,10 @@ msgstr ""
 
 #: scripts/fight/modes/territory_snip.gd
 msgid "Off the board"
+msgstr ""
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
 msgstr ""
 
 #. data/spots.json: triangle_sea.name
@@ -12642,6 +12654,10 @@ msgstr ""
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr ""
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr ""
@@ -12781,6 +12797,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "The line's in"
+msgstr ""
+
+#: scripts/fight/modes/off_the_rocks.gd
+msgid "The line's rubbing!"
 msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)

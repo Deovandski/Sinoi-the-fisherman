@@ -85,8 +85,8 @@ msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it 
 msgstr "خرزة زجاج صقلتها قنوات المستنقع. يعدّها الكرورو من كنوزهم."
 
 #. data/fish.json: medgarupa.description
-msgid "A bear of a grouper. Slide out of its reef cave, keep to its depth as it pulls down, then shake out of its hug."
-msgstr "هامور كالدبّ. انزلق خارج كهفها المرجاني، والتزم بعمقها وهي تسحب للأسفل، ثم تخلّص من عناقها بالهزّ."
+msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
+msgstr ""
 
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d%%."
@@ -518,8 +518,8 @@ msgid "A little panfish that glows. Kick the lure through the rings in its colou
 msgstr "سمكة صغيرة متوهّجة. اركل الطُّعم عبر الحلقات بلونها؛ حين تومض يتغيّر اللون."
 
 #. data/fish.json: kasabodi.description
-msgid "A little thief of the rocks. Keep the crabs off your catch while it fights."
-msgstr "لصّ صغير بين الصخور. أبعِد السرطانات عن صيدك وهي تقاوم."
+msgid "A little thief of the rocks. Keep it from bolting home to its nest, then spear it by its shine."
+msgstr ""
 
 #. data/styles.json: duck_float.about (a look sold at a style shop)
 msgid "A little wooden Soreno, ears up, bobbing on the water."
@@ -727,8 +727,8 @@ msgid "A ring set with a pearl, lost to the water."
 msgstr "خاتم مرصّع بلؤلؤة، ضاع في الماء."
 
 #. data/fish.json: ormorea.description
-msgid "A rock eel that coils into a ring. Drop through its coils, then untangle the knots it tied in your line."
-msgstr "ثعبان صخور يلتفّ كحلقة. اسقط عبر لفّاتها، ثم فُكّ العُقد التي ربطتها في خيطك."
+msgid "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line."
+msgstr ""
 
 #. data/gear.json: camp_bedroll.about
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
@@ -5929,6 +5929,9 @@ msgstr[3] "سيأكل %d أسماك أخرى اليوم. كلما كانت ال�
 msgstr[4] "سيأكل %d سمكة أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
 msgstr[5] "سيأكل %d سمكة أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
 
+msgid "It's bolting! Pull away"
+msgstr ""
+
 msgid "It's curious…"
 msgstr "إنها فضولية…"
 
@@ -6092,6 +6095,9 @@ msgstr "احفظ كراتك لدى فورواي حيث لا يأخذها قطّ�
 #. data/road_events.json: village_festival: a choice (a button)
 msgid "Keep going"
 msgstr "واصِل"
+
+msgid "Keep it off the rocks"
+msgstr ""
 
 #. data/road_events.json: pink_winga: a choice (a button)
 msgid "Keep low and walk on"
@@ -7519,6 +7525,10 @@ msgstr "خارج الإيقاع"
 
 msgid "Off the board"
 msgstr "خارج اللوحة"
+
+#. data/fight_modes.json: off_the_rocks.name
+msgid "Off the Rocks"
+msgstr ""
 
 #. data/spots.json: triangle_sea.name
 msgid "Off Triangle"
@@ -11098,6 +11108,10 @@ msgstr "يفوز أول من يصطاد سمكة بعد الشروق."
 msgid "The fish bolts downriver. Swipe left or right to change lane around rocks, up to lift the line over a log. Grab the bubbles."
 msgstr "تنطلق السمكة مع مجرى النهر. اسحب يمينًا أو يسارًا لتغيير المسار حول الصخور، وإلى الأعلى لرفع الخيط فوق جذع. التقط الفقاعات."
 
+#. data/fight_modes.json: off_the_rocks.hint
+msgid "The fish bolts for the rocks to cut your line. Drag the way you want to pull it, and keep it in open water. When it flicks, it's about to bolt."
+msgstr ""
+
 #. data/fish.json: kumurso.lore
 msgid "The fish Hifuna can't kill. It glows faintly green at night, which is never a good sign."
 msgstr "السمكة التي لا تقتلها هيفونا. تتوهج بخضرة خافتة ليلًا، وهذه ليست علامة خير أبدًا."
@@ -11218,6 +11232,9 @@ msgstr "انقطع الخيط!"
 
 msgid "The line's in"
 msgstr "سُحب الخيط"
+
+msgid "The line's rubbing!"
+msgstr ""
 
 #. data/junk.json: junk_cocona_water.lore (a line about it)
 msgid "The little water a Cocona holds, the flesh taking up the rest. Its colour says what it does."

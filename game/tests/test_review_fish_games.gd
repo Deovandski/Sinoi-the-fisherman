@@ -13,6 +13,7 @@ var _failures := 0
 func _init() -> void:
 	_test_bow_to_it()
 	_test_tempt_fish()
+	_test_off_the_rocks()
 	if _failures == 0:
 		print("All review fish game tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -63,6 +64,34 @@ func _test_tempt_fish() -> void:
 		got = maxf(got, ready.step(DT, {0: Vector2(100, ready.eye)}))
 	_check(got > ready.num("fill", 1.0) * 0.9, "tempt the fish: holding still, it strikes (%.2f)" % got)
 	_check(_fish_on("tempt_fish").has("luchuka") and _fish_on("net_sweep").has("tobilula"), "tempt the fish: the Luchuka's, and Net Sweep went to the Tobilula")
+
+
+## Off the Rocks (#1025): pulled into open water it fills, left to the rocks it drains.
+func _test_off_the_rocks() -> void:
+	var led = FightCatalog.create("off_the_rocks", SIDE, {"seed": 4}, 0.4)
+	var left = FightCatalog.create("off_the_rocks", SIDE, {"seed": 4}, 0.4)
+	var good := 0.0
+	var bad := 0.0
+	var rubbed := false
+	for f in 600:
+		good += led.step(DT, led.autoplay(DT).fingers)
+		bad += left.step(DT, {})
+		rubbed = rubbed or left.rubbing
+		_check(led.fish.x >= 0.0 and led.fish.x <= SIDE and led.fish.y >= 0.0 and led.fish.y <= SIDE, "off the rocks: the fish stays in the box")
+	_check(good > 0.3 and bad < 0.0 and rubbed, "off the rocks: led away it fills, left alone it finds a rock (%.2f, %.2f)" % [good, bad])
+	# There's always a way through: rocks never touch each other.
+	var apart := true
+	for s in 12:
+		var m = FightCatalog.create("off_the_rocks", SIDE, {"seed": s}, 1.0)
+		for f in 900:
+			if f % 30 == 0:
+				for a in m.rocks:
+					for b in m.rocks:
+						if not is_same(a, b):
+							apart = apart and (a.at as Vector2).distance_to(b.at) > float(a.r) + float(b.r) + 14.0
+			m.step(DT, {})
+	_check(apart, "off the rocks: there's room between the rocks, even at the hardest")
+	_check(_fish_on("off_the_rocks").has("ormorea") and _fish_on("off_the_rocks").has("kasabodi"), "off the rocks: the Ormorea and the Kasabodi fight with it")
 
 
 func _check(ok: bool, what: String) -> void:

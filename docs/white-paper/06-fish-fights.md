@@ -228,6 +228,9 @@ The mini game review of 2026-12-22 found 26 fishing games next to 45 land and cr
 | Luchuka | Net Sweep | Tempt the Fish | an ambush hunter that lies in the reeds like a log |
 | Hash Galokamp | Coral Spiral | Tempt the Fish | a fighter: it only needs provoking |
 | Tobilula | (new second section) | Net Sweep | hundreds of them burst out of the waves at once |
+| Ormorea | Coral Spiral | Off the Rocks | it lives in the rocks under Forway's lighthouse |
+| Medgarupa | Coral Spiral | Off the Rocks | it sits in its reef cave |
+| Kasabodi | Scale Colours | Off the Rocks | fishermen follow it home to its rock nest |
 
 ## The fish test screen
 
