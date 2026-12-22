@@ -228,6 +228,8 @@ jobs:
           python3 tools/game_status.py --check
           # Where the fish live comes from the World Lore's habitats (#998): no network, the game's side only.
           python3 tools/habitats.py --check
+          # The travel numbers are the World Lore's (#1021): the game's fares, ways, Eguas and inns against the copy.
+          python3 tools/travel_rules.py --check
           # Nothing is loaded from another site, every outside link is named in PRIVACY.md, and the code that
           # makes requests or opens links is as it was when last read (tools/outbound.json).
           python3 tools/check_outbound.py --config tools/outbound.json --check
