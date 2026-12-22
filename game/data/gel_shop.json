@@ -8,7 +8,8 @@
 		"Rakuja Gel moved here from crafting.json (Deovandski, 2026-12-13: \"And yes for Rakuja Gel as well\"): the shop makes it from a Rakuja vine.",
 		"The night-sight gel is made from Zanfuku eyes (Fauna › Zanfuku Eyes: \"Dried and ground for night-sight nari gels\"): the shop takes the Zanfuku Eyes that cleaning a Zanfuku gives (#745; Deovandski, 2026-12-17, picked \"Zanfuku Eyes for the gel\").",
 		"The Lure Glow Gel is made from Hotasol glow (issue #966; Science - Nari Gels › Lure Glow Gel, HusbandOutWorld Q&A P20; Deovandski picked the glowing lure and named it): the shop takes the Hotasol Glow that cleaning a Hotasol gives (#745).",
-		"'lure_glow' is what it does (LureGlow): at dusk (the half timehunks in 'dusk') and at night, the fish in 'draws' (the ones that eat Hotasol in the World Lore's Food Chains) bite 'factor' times as often until the trip ends. The factor and the price are Claude's first guess.",
+		"'lure_glow' is what it does (LureGlow): at dusk (the half timehunks in 'dusk') and at night, the fish in 'draws' (the ones that eat Hotasol in the World Lore's Food Chains) bite 'factor' times as often until the trip ends. The factor is Claude's first guess.",
+		"Prices from the World Lore (issue #1003; Deovandski, 2026-12-21: 'official lore.'): Science - Nari Gels › Rakuja Gel, '~8 Pearls for a Tier I dose' (HusbandOutWorld #397), and › Lure Glow Gel, '~6 Pearls for a Tier I dose' (HusbandOutWorld #480, Q&A P22). The Night-Sight Gel's price is still Claude's first guess.",
 		"Lehuj is a nari gel in the lore, but Deovandski ruled it goods only (Q4), so the shop doesn't make it."
 	],
 	"places": ["Forway", "Freeish", "Gandew", "Sanbi", "Tolerideme"],
@@ -20,7 +21,7 @@
 	},
 	"gels": [
 		{"id": "night_sight_gel", "item": "junk_night_sight_gel", "pearls": 35, "bring": {"item": "junk_zanfuku_eyes"}},
-		{"id": "rakuja_gel", "item": "junk_rakuja_gel", "pearls": 20, "bring": {"item": "junk_rakuja_vine"}},
-		{"id": "lure_glow_gel", "item": "junk_lure_glow_gel", "pearls": 25, "bring": {"item": "junk_hotasol_glow"}}
+		{"id": "rakuja_gel", "item": "junk_rakuja_gel", "pearls": 8, "bring": {"item": "junk_rakuja_vine"}},
+		{"id": "lure_glow_gel", "item": "junk_lure_glow_gel", "pearls": 6, "bring": {"item": "junk_hotasol_glow"}}
 	]
 }
