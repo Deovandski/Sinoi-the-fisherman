@@ -27,6 +27,14 @@ the script spaces the table's count evenly along the lore circles and says so.
 Each circle keeps its colour name ("looks", with the colours themselves in
 the top-level "looks").
 
+Each circle also gets the World Lore's land areas it touches ("lands", issue
+#999), from Deovandski/HusbandOutWorld content/habitats.json (HusbandOutWorld
+#445): the areas whose shape holds it, or whose edge is within LANDS_TOUCH of
+the lore map's pixels (a circle is a day's walk, and a road on a river or a
+lake shore still passes its banks). Road events and roadside finds that name
+their lore entry happen only there (scripts/map/road_events.gd), with each
+entry's 'main' and 'also' from game/data/habitats.json (tools/habitats.py).
+
 The map picture is the lore repo's World Map (No Names), which has the roads
 but no circles (Deovandski, 2026-12-09, issue #456: the game draws the circles
 itself, only while Sinoi travels). --map picks another picture.
@@ -38,6 +46,7 @@ picture changes. Where places sit on the map is in game/data/places.json.
 import argparse
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -51,6 +60,11 @@ MAP = "Maps/web/west-march-map-2400.jpg"
 LORE_RAW = "https://raw.githubusercontent.com/Deovandski/HusbandOutWorld/main/"
 LORE_DATA = "content/world-map.json"
 LORE_PLAIN = "Legacy/Behind The Scenes/Illustrations/World Map/World Map (No Names).png"
+# Where the lore's fauna, flora and beasts live (HusbandOutWorld #445): its land areas' shapes.
+LORE_HABITATS = "content/habitats.json"
+## How near a circle may be to a land area's edge, in the lore map's pixels, to
+## count as touching it (circles sit about 50 to 100 pixels apart; issue #999).
+LANDS_TOUCH = 25
 PLACES = os.path.join(ROOT, "game", "data", "places.json")
 OUT_ROUTES = os.path.join(ROOT, "game", "data", "routes.json")
 OUT_MAP = os.path.join(ROOT, "game", "assets", "placeholder", "map", "world_map.webp")
@@ -197,6 +211,33 @@ def hash_bands(lore, local):
     return {"circles": circles, "places": places}
 
 
+def edge_distance(x, y, poly):
+    """How far the point is from the polygon's edge."""
+    best = math.inf
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % len(poly)]
+        dx, dy = x2 - x1, y2 - y1
+        t = 0.0 if dx == dy == 0 else max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+        best = min(best, math.hypot(x - x1 - t * dx, y - y1 - t * dy))
+    return best
+
+
+def lands_at(areas, x, y):
+    """The lore's land areas (habitats.json "areas") a circle at x, y touches: inside a shape, or
+    within LANDS_TOUCH of its edge, A to Z by id (issue #999)."""
+    return sorted(a["id"] for a in areas
+                  if any(inside(x, y, s) or edge_distance(x, y, s) <= LANDS_TOUCH for s in a.get("shapes", [])))
+
+
+def add_lands(r, areas, size):
+    """Puts a route's "lands" in: for each of its circles (its path without its towns), the lore's
+    land areas it touches."""
+    W, H = size
+    path = r.get("path", [])
+    r["lands"] = [lands_at(areas, path[k + 1][0] * W, path[k + 1][1] * H) if k + 1 < len(path) else []
+                  for k in range(int(r["circles"]))]
+
+
 def add_paths(routes, edges, lore):
     """Puts each route's "path" (its towns and circles, as fractions of the map) and its circles'
     "looks" in, from the lore map's data."""
@@ -238,6 +279,7 @@ def add_paths(routes, edges, lore):
         # By boat (#994; Deovandski, 2026-12-19: "standardize all waterways with a deep blue color"):
         # 1 for each circle on the water, 0 on land.
         r["water"] = [1 if l == "deep blue" else 0 for l in looks]
+        add_lands(r, lore.get("land_areas", []), (W, H))
 
     for r in routes:
         a, b = places.get(key(r["from"])), places.get(key(r["to"]))
@@ -349,6 +391,23 @@ def village_routes(lore):
     return out
 
 
+def dump(data):
+    """routes.json's text: a path, its looks and each circle's danger, factions and lands on one line."""
+    text = json.dumps(data, indent="\t", ensure_ascii=False)
+    # A path or looks list on one line: [[x, y], [x, y], ...] rather than a line a number.
+    text = re.sub(r"\[\s*(-?[\d.]+),\s*(-?[\d.]+)\s*\]", r"[\1, \2]", text)
+    text = re.sub(r'"path": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"path": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
+    text = re.sub(r'"looks": \[\s*((?:"[^"]*",?\s*)+)\]', lambda m: '"looks": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
+    # Each circle's danger and factions on one line, like the path.
+    text = re.sub(r'\[\s*(\d),\s*(\d)\s*\]', r"[\1, \2]", text)
+    text = re.sub(r'"water": \[\s*((?:\d,?\s*)+)\]', lambda m: '"water": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
+    text = re.sub(r'"hash": \[\s*((?:\d,?\s*)+)\]', lambda m: '"hash": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
+    text = re.sub(r'\{\s*"bandits": (\d),\s*"nature": (\d),\s*"hash": (\d)\s*\}', r'{"bandits": \1, "nature": \2, "hash": \3}', text)
+    text = re.sub(r'"danger": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"danger": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
+    text = re.sub(r'"(factions|lands)": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"%s": [' % m.group(1) + ", ".join("[" + ", ".join(re.findall(r'"[^"]*"', g)) + "]" for g in re.findall(r"\[[^\]]*\]", m.group(2))) + "]", text)
+    return text + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--vraki", help="a local clone of Deovandski/Vraki-West-March-Campaign-D-D (default: fetch from GitHub)")
@@ -360,6 +419,7 @@ def main():
     routes, edges = routes_from(readme)
     lore = json.loads(read(LORE_DATA, args.lore, LORE_RAW).decode("utf-8"))
     lore["hash_bands"] = hash_bands(lore, args.lore)
+    lore["land_areas"] = json.loads(read(LORE_HABITATS, args.lore, LORE_RAW).decode("utf-8"))["areas"]
     villages = village_routes(lore)
     lore = dict(lore, routes=[r for r in lore["routes"] if not str(r.get("table", "")).startswith("Village roads")]
                 + [{"from": v["from"], "to": v["to"], "ids": v.pop("ids")} for v in villages])
@@ -383,20 +443,9 @@ def main():
                         for k, v in (lore.get("danger", {}) or {}).get("places", {}).items()},
     }
     os.makedirs(os.path.dirname(OUT_ROUTES), exist_ok=True)
-    text = json.dumps(data, indent="\t", ensure_ascii=False)
-    # A path or looks list on one line: [[x, y], [x, y], ...] rather than a line a number.
-    text = re.sub(r"\[\s*(-?[\d.]+),\s*(-?[\d.]+)\s*\]", r"[\1, \2]", text)
-    text = re.sub(r'"path": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"path": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
-    text = re.sub(r'"looks": \[\s*((?:"[^"]*",?\s*)+)\]', lambda m: '"looks": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
-    # Each circle's danger and factions on one line, like the path.
-    text = re.sub(r'\[\s*(\d),\s*(\d)\s*\]', r"[\1, \2]", text)
-    text = re.sub(r'"water": \[\s*((?:\d,?\s*)+)\]', lambda m: '"water": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
-    text = re.sub(r'"hash": \[\s*((?:\d,?\s*)+)\]', lambda m: '"hash": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
-    text = re.sub(r'\{\s*"bandits": (\d),\s*"nature": (\d),\s*"hash": (\d)\s*\}', r'{"bandits": \1, "nature": \2, "hash": \3}', text)
-    text = re.sub(r'"danger": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"danger": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
-    text = re.sub(r'"factions": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"factions": [' + ", ".join("[" + ", ".join(re.findall(r'"[^"]*"', g)) + "]" for g in re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
+    text = dump(data)
     with open(OUT_ROUTES, "w") as f:
-        f.write(text + "\n")
+        f.write(text)
     print("wrote %s: %d routes, %d off the map" % (os.path.relpath(OUT_ROUTES, ROOT), len(routes), len(edges)))
     if not args.no_map:
         from PIL import Image

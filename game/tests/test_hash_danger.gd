@@ -54,18 +54,27 @@ func _test_creatures_near_hifuna() -> void:
 		for region in e.get("regions", []):
 			_check(not RoadEvents.can_meet(e, str(region), null, 3), "%s: never on band 3" % e.id)
 			_check(RoadEvents.can_meet(e, str(region), null, int(bands[0])), "%s: on its bands" % e.id)
+		if RoadEvents.grounded(e):   # where its plain kind lives (Deovandski, #999: "yes for Hash creatures")
+			var home := {"region": "Freeish Forests", "lands": RoadEvents.lands_data().entries[RoadEvents.lore_names(e)[0]].main}
+			_check(not RoadEvents.can_meet(e, "Freeish Forests", null, 3, home), "%s: never on band 3" % e.id)
+			_check(RoadEvents.can_meet(e, "Freeish Forests", null, int(bands[0]), home), "%s: on its bands, where its plain kind lives" % e.id)
+			_check(not RoadEvents.can_meet(e, "Freeish Forests", null, int(bands[0]), {"region": "Freeish Forests", "lands": ["hifuna"]}), "%s: not where its plain kind doesn't" % e.id)
 	_check(not RoadEvents.events_in("Forway Plains & Roads").any(func(e): return e.has("hash_bands")), "no band known: no Hash creature")
 	# Near Hifuna (Sinoi never goes there itself) they're met, and only where the band allows.
 	var met := {}
-	for trip in [Travel.find("Cruro", "Tastyleaf"), Travel.find("Tastyleaf", "Endlessfog")]:
+	var road := func(a: String, b: String) -> Dictionary:   # Sinoi never goes to Hifuna or Fuhrair: their roads as one-leg trips
+		var n := Travel.circles(a, b).size()
+		return {"circles": n, "legs": [{"from": a, "to": b, "circles": n}]}
+	for trip in [Travel.find("Cruro", "Tastyleaf"), road.call("Tastyleaf", "Hifuna"), road.call("Flatland", "Fuhrair"), Travel.find("Tastyleaf", "Endlessfog")]:
 		_check(not trip.is_empty(), "a trip near Hifuna")
 		for day in range(1, 400):
 			for x in RoadEvents.plan(day, trip):
 				var e := RoadEvents.event(str(x.get("id", "")))
 				if x.kind != "encounter" or not e.has("hash_bands"):
 					continue
-				var here := RoadEvents.ground(RoadEvents.leg_at(trip, int(x.i)))
+				var here := RoadEvents.spot_at(trip, int(x.i))
 				_check((e.hash_bands as Array).has(float(here.hash)) or (e.hash_bands as Array).has(int(here.hash)), "%s met on band %s" % [x.id, here.hash])
+				_check(not RoadEvents.grounded(e) or RoadEvents.lore_match(e, here) > 0.0, "%s met where its plain kind lives" % x.id)
 				met[str(x.id)] = true
 	_check(met.size() >= 4, "most Hash creatures turn up on the way to Hifuna (%s)" % ", ".join(met.keys()))
 	_check(met.has("hash_fish_boat"), "and the Hash fish at sea")

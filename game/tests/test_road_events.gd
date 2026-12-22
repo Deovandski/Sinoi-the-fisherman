@@ -28,8 +28,8 @@ func _init() -> void:
 				var e := RoadEvents.event(str(r.id))
 				var leg := RoadEvents.leg_at(trip, int(r.i))
 				var region := str(leg.region)
-				var here := RoadEvents.ground(leg)   # a faction's event: on its ground (#983)
-				_check(RoadEvents.can_meet(e, region, here.get("factions") if here.has("factions") else null, int(here.get("hash", 0))), "%s happens in its own region (%s)" % [r.id, region])
+				var here := RoadEvents.spot_at(trip, int(r.i))   # a faction's event: on its ground (#983); a creature's: on its lands (#999)
+				_check(RoadEvents.can_meet(e, region, here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)), here), "%s happens in its own region (%s)" % [r.id, region])
 			else:
 				omens += 1
 		circles += int(trip.circles)
@@ -64,6 +64,7 @@ func _init() -> void:
 	_test_road_lines_626()
 	_test_road_lines_quieter_654()
 	_test_forage_747()
+	_test_lore_ground_999()
 	if _failures == 0:
 		print("All road event tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -304,17 +305,81 @@ func _test_forage_747() -> void:
 		for r in RoadEvents.plan(day, trip):
 			if r.kind == "forage":
 				finds += 1
-				var region := str(RoadEvents.leg_at(trip, int(r.i)).region)
-				var where: Array = []
+				var spot := RoadEvents.spot_at(trip, int(r.i))
+				var region := str(spot.region)
+				var grows := false
 				for f in RoadEvents.config().forage:
-					if str(f.item) == str(r.item):
-						where = f.regions
-				_check(where.has(region) and int(r.count) >= 1, "%s grows in %s" % [r.item, region])
+					if str(f.item) == str(r.item):   # where the World Lore puts its plant (#999), else the region
+						grows = RoadEvents.lore_match(f, spot) > 0.0 if RoadEvents.grounded(f) else (f.regions as Array).has(region)
+				_check(grows and int(r.count) >= 1, "%s grows in %s" % [r.item, region])
 	_check(finds > 0, "Sinoi finds something by the roadside now and then (%d)" % finds)
 	_check(RoadEvents.roadside("Desert", RandomNumberGenerator.new()).is_empty(), "nothing to pick in the desert")
 	var picked: Dictionary = SaveManagerScript.default_data()
 	var words := RoadEvents.forage_words(picked, {"kind": "forage", "item": "junk_lehuj", "count": 2})
 	_check(words.contains("Lehuj") and Bags.backpack(picked.play).fish().size() == 2, "picked by the roadside: two Lehuj in the backpack")
+
+
+## Issue #999: creatures and plants on the road only where the World Lore puts
+## them (HusbandOutWorld #445, habitats.json), circle by circle.
+func _test_lore_ground_999() -> void:
+	var data := RoadEvents.lands_data()   # from habitats.json (#998), the circles' lands from routes.json
+	_check(not Travel.routes().is_empty() and Travel.routes().all(func(r): return (r.get("lands", []) as Array).size() == int(r.circles)), "every road has its circles' lands")
+	_check(not (data.get("entries", {}) as Dictionary).is_empty() and (data.entries as Dictionary).values().all(func(x): return (x.main as Array).all(func(l): return (data.areas as Dictionary).has(str(l)))), "the lore's entries, by their land areas only")
+	var entries: Dictionary = data.get("entries", {})
+	var areas: Dictionary = data.get("areas", {})
+	var all: Array = (RoadEvents.config().events as Array) + (RoadEvents.config().forage as Array)
+	var spots := []   # every circle of every road, from both ends
+	for r in Travel.routes():
+		for way in [[str(r.from), str(r.to)], [str(r.to), str(r.from)]]:
+			var trip := {"circles": int(r.circles), "legs": [{"from": way[0], "to": way[1], "via": str(r.get("via", "")), "circles": int(r.circles)}]}
+			for i in int(r.circles):
+				spots.append(RoadEvents.spot_at(trip, i))
+	_check(spots.size() > 100, "the roads' circles are known (%d)" % spots.size())
+	for e in all.filter(func(x): return RoadEvents.grounded(x)):
+		var id := str(e.get("id", e.get("item", "")))
+		for name in RoadEvents.lore_names(e):
+			_check(entries.has(name), "%s: %s is a World Lore entry with lands" % [id, name])
+		for land in e.get("lands", []):
+			_check(areas.has(str(land)), "%s: %s is a lore area" % [id, land])
+		var somewhere := spots.filter(func(sp): return RoadEvents.lore_match(e, sp) > 0.0)
+		_check(not somewhere.is_empty(), "%s happens on some road (%d circles)" % [id, somewhere.size()])
+		_check(somewhere.all(func(sp): return str(sp.region) != "Sea & Islands"), "%s: never on a sea lane" % id)
+		_check(not RoadEvents.can_meet(e, "Forway Plains & Roads", null, 5), "%s: never where the circle isn't known" % id)
+	# Deovandski, on #999: the Wood People on the plateau or close to Tastyleaf, never the Freeish Forests.
+	var wood := RoadEvents.event("wood_people")
+	for sp in spots:
+		var near_tasty := (str(sp.from) == "Tastyleaf" and int(sp.k) < 2) or (str(sp.to) == "Tastyleaf" and int(sp.n) - 1 - int(sp.k) < 2)
+		var fits := str(sp.region) != "Sea & Islands" and ((sp.lands as Array).has("buhraies-plains") or near_tasty)
+		_check(RoadEvents.can_meet(wood, str(sp.region), null, int(sp.get("hash", 5)), sp) == fits, "the Wood People: %s - %s circle %d" % [sp.from, sp.to, sp.k])
+	_check(spots.any(func(sp): return str(sp.from) == "Old Fuhrair" and RoadEvents.lore_match(wood, sp) == 0.0), "no Wood People between Old Fuhrair and Freeish")
+	var hifuna := RoadEvents.event("hifuna_wood_people")
+	var hifuna_at := {}
+	for sp in spots.filter(func(sp): return RoadEvents.lore_match(hifuna, sp) > 0.0):
+		hifuna_at["%s-%s" % [sp.from, sp.to]] = true
+	_check(hifuna_at.has("Cruro-Tastyleaf") and hifuna_at.has("Tastyleaf-Hifuna") and hifuna_at.has("Flatland-Hifuna") and not hifuna_at.has("Forway-Bahyum"), "the Hifuna Wood People near Tastyleaf and Hifuna only (%s)" % ", ".join(hifuna_at.keys()))
+	# The desert's events in the desert, not the Fuhrair Mountains.
+	for id in ["sandstorm", "saynas", "sundeath_patrol"]:
+		var e := RoadEvents.event(id)
+		_check(spots.all(func(sp): return str(sp.from) != "Flatland" or str(sp.to) != "Fuhrair" or RoadEvents.lore_match(e, sp) == 0.0), "%s: not in the Fuhrair Mountains" % id)
+		_check(spots.any(func(sp): return str(sp.to) == "Gandew" and RoadEvents.lore_match(e, sp) > 0.0), "%s: on the way to Gandew" % id)
+	# Rarer where the lore has it only "also": a Wozen pack on the plains.
+	var wozen := RoadEvents.event("wozen_pack")
+	var forest := {"region": "Freeish Forests", "lands": ["freeish-forests"]}
+	var plains := {"region": "Forway Plains & Roads", "lands": ["plains"]}
+	_check(RoadEvents.lore_match(wozen, forest) == 1.0 and RoadEvents.lore_match(wozen, plains) > 0.0 and RoadEvents.lore_match(wozen, plains) < 1.0, "a Wozen pack is likelier in the forest than on the plains")
+	_check(RoadEvents.weight(wozen, "fall", forest) > RoadEvents.weight(wozen, "fall", plains), "and weighs so")
+	# Real trips: everything met or picked fits the circle it's on.
+	for pair in [["Forway", "Bahyum"], ["Old Fuhrair", "Freeish"], ["Flatland", "Gandew"], ["Cruro", "Tastyleaf"]]:
+		var trip := Travel.find(pair[0], pair[1])
+		for day in range(1, 250):
+			for x in RoadEvents.plan(day, trip):
+				var e: Dictionary = RoadEvents.event(str(x.id)) if x.kind == "encounter" else {}
+				if x.kind == "forage":
+					for f in RoadEvents.config().forage:
+						if str(f.item) == str(x.item):
+							e = f
+				if RoadEvents.grounded(e):
+					_check(RoadEvents.lore_match(e, RoadEvents.spot_at(trip, int(x.i))) > 0.0, "%s - %s: %s where the lore puts it" % [pair[0], pair[1], x.get("id", x.get("item", ""))])
 
 
 func _check(condition: bool, label: String) -> void:

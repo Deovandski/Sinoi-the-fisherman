@@ -84,7 +84,8 @@ func _describe() -> void:
 		_info.text = tr("The card Sinoi gets at every circle: a road inn, a campfire on a main road, or sleeping rough.")
 		return
 	var e := RoadEvents.event(id)
-	var regions := (e.get("regions", []) as Array).map(func(r): return tr(str(r)))
+	# Placed by the World Lore (#999): its entries, lands and towns; else its regions.
+	var regions := (RoadEvents.lore_where(e) if RoadEvents.grounded(e) else e.get("regions", []) as Array).map(func(r): return tr(str(r)))
 	var likelier := []
 	for season in Seasons.ALL:
 		if RoadEvents.weight(e, season) > 1.0:
