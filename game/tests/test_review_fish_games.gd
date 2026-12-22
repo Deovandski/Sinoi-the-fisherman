@@ -14,6 +14,7 @@ func _init() -> void:
 	_test_bow_to_it()
 	_test_tempt_fish()
 	_test_off_the_rocks()
+	_test_pump_reel()
 	if _failures == 0:
 		print("All review fish game tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -92,6 +93,35 @@ func _test_off_the_rocks() -> void:
 			m.step(DT, {})
 	_check(apart, "off the rocks: there's room between the rocks, even at the hardest")
 	_check(_fish_on("off_the_rocks").has("ormorea") and _fish_on("off_the_rocks").has("kasabodi"), "off the rocks: the Ormorea and the Kasabodi fight with it")
+
+
+## Pump and Reel (#1026): a slow lift and a wind gain line; a jerk strains it.
+func _test_pump_reel() -> void:
+	var calm := {"seed": 5, "every": 99.0, "drain": 0.0}   # no runs
+	var m = FightCatalog.create("pump_reel", SIDE, calm, 0.3)
+	var up := 0.0
+	var down := 0.0
+	var r := 0.0
+	while r < 1.0:
+		r += m.num("lift", 1.0) * 0.8 * DT
+		up += m.step(DT, {0: Vector2(90, m.y_of(minf(r, 1.0)))})
+	for f in 20:
+		m.step(DT, {0: Vector2(90, m.y_of(1.0))})
+	while r > 0.0:
+		r -= m.num("wind", 1.7) * 0.8 * DT
+		down += m.step(DT, {0: Vector2(90, m.y_of(maxf(r, 0.0)))})
+	_check(absf(up) < 0.001 and down > m.num("fill", 1.0) * 0.85, "pump and reel: the lift loads the line, the wind down fills the meter (%.2f, %.2f)" % [up, down])
+	var jerk = FightCatalog.create("pump_reel", SIDE, calm, 0.3)
+	var worst := 0.0
+	for f in 600:
+		worst = minf(worst, jerk.step(DT, {0: Vector2(90, 17 if f % 40 < 20 else 103)}))
+	_check(worst <= -jerk.num("snap", 1.0) * 0.99, "pump and reel: jerking the rod snaps progress back")
+	# A finger that only wobbles through a run isn't pulling.
+	var rest = FightCatalog.create("pump_reel", SIDE, {"seed": 5, "every": 0.1, "run": 3.0}, 0.3)
+	for f in 240:
+		rest.step(DT, {0: Vector2(90, 60.0 + sin(f * 0.03) * 3.0)})
+	_check(rest.tension < 0.2, "pump and reel: resting through a run is safe (%.2f)" % rest.tension)
+	_check(_fish_on("pump_reel").has("magatum") and _fish_on("pump_reel").has("seijau"), "pump and reel: the Magatum and the Seijau fight with it")
 
 
 func _check(ok: bool, what: String) -> void:

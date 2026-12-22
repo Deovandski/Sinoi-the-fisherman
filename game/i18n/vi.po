@@ -466,8 +466,8 @@ msgid "A land past the map's edge."
 msgstr ""
 
 #. data/fish.json: samiena.description
-msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
-msgstr "Cá mập ăn xác biết cười. Phóng lao khi nó lượn vòng, rồi đẩy những mẩu thức ăn nó đuổi theo ra khỏi dây câu."
+msgid "A laughing scavenger shark. Spear it as it circles, pump it in, then lean against its runs."
+msgstr ""
 
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
@@ -933,8 +933,8 @@ msgid "A tuft off a drowned Hash Wooly, snagged on the line. Any embassy takes i
 msgstr "Một túm lông của một con Wooly Hash chết đuối, mắc vào dây câu. Đại sứ quán nào cũng nhận làm bằng chứng cho tiền thưởng Hash."
 
 #. data/fish.json: seijau.description
-msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
-msgstr "Cá tuyết có ngà của phương nam giá lạnh. Giật nó lên, rồi giữ băng tránh xa dây câu."
+msgid "A tusked cod of the cold south. Jig it up, then pump its weight in."
+msgstr ""
 
 #. data/fish.json: dugoshi.description
 msgid "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake."
@@ -3606,8 +3606,8 @@ msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hif
 msgstr "Đằng xa, một sinh vật Hash già phình lên và phát sáng. Dân phiêu lưu gọi chúng là quái Hifuna: cuối đời, chúng nổ tung."
 
 #. data/fish.json: magatum.description
-msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
-msgstr "Nhanh và khỏe, nhưng mau đuối: mỗi chặng vật lộn lên đỉnh ở giữa. Quăng xa tới chỗ nó, cưỡi sóng của nó, rồi bắt nhịp đuôi của nó."
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in."
+msgstr ""
 
 msgid "Faster"
 msgstr "Nhanh hơn"
@@ -4530,6 +4530,9 @@ msgstr "Quán trọ Vui Vẻ"
 
 msgid "Good night"
 msgstr "Chúc ngủ ngon"
+
+msgid "Good pump!"
+msgstr ""
 
 msgid "Goods"
 msgstr "Hàng hóa"
@@ -5712,6 +5715,9 @@ msgstr "Giờ nó nằm trong nhiệm vụ của bạn. Theo dõi trong Nhật k
 msgid "It's loosening"
 msgstr "Nó đang lỏng ra"
 
+msgid "It's running! Wait"
+msgstr ""
+
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "Đó là thứ duy nhất nó thật sự có ích."
@@ -6151,6 +6157,9 @@ msgstr "Cuộc sống"
 msgid "Life 'n' Oasis Resort"
 msgstr "Khu nghỉ dưỡng Sống và Ốc Đảo"
 
+msgid "Lift slowly"
+msgstr ""
+
 msgid "Lift!"
 msgstr "Nhấc lên!"
 
@@ -6297,6 +6306,9 @@ msgstr "Mất %s."
 
 msgid "low"
 msgstr "thấp"
+
+msgid "Lower and wind"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -8042,6 +8054,10 @@ msgstr "Kéo: trái, phải, trái…"
 msgid "Pump"
 msgstr "Bơm"
 
+#. data/fight_modes.json: pump_reel.name
+msgid "Pump and Reel"
+msgstr ""
+
 msgid "Pump: the light is weak"
 msgstr "Bơm đi: đèn yếu rồi"
 
@@ -9555,6 +9571,9 @@ msgstr "Xiên: chạm khi thẳng hàng"
 msgid "Skip"
 msgstr "Bỏ qua"
 
+msgid "Slack!"
+msgstr ""
+
 msgid "Sleep"
 msgstr "Ngủ"
 
@@ -9597,6 +9616,10 @@ msgstr "Trượt lên xuống trên dải bên trái để giữ mồi trong là
 
 #. data/fight_modes.json: tempt_fish.hint
 msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
+#. data/fight_modes.json: pump_reel.hint
+msgid "Slide up slowly to lift the rod, then down to wind in the slack, at the pace of the arrows on the side. Too fast strains the line. When the fish runs, wait."
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint

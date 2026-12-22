@@ -33,7 +33,7 @@
 		"chance": {"ocean": 0.12, "shore": 0.08, "lake": 0.06, "river": 0.07},
 		"treasure": 0.1,
 		"fight": {
-			"modes": ["slide_guide", "line_guard", "reel_spin", "wake_trail", "weed_cut", "shake_rub"],
+			"modes": ["slide_guide", "pump_reel", "reel_spin", "wake_trail", "weed_cut", "shake_rub"],
 			"difficulty": [0.05, 0.15]
 		},
 		"stone_buyers": {"item": "junk_spent_nari_stone", "places": ["Forway", "Sanbi", "Tolerideme", "Freeish", "Gandew"], "factor": 4},

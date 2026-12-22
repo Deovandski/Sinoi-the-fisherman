@@ -466,8 +466,8 @@ msgid "A land past the map's edge."
 msgstr ""
 
 #. data/fish.json: samiena.description
-msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
-msgstr "会笑的食腐鲨。它绕圈时用叉刺它，再挡开它追来的残渣，别让它们碰到鱼线。"
+msgid "A laughing scavenger shark. Spear it as it circles, pump it in, then lean against its runs."
+msgstr ""
 
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
@@ -933,8 +933,8 @@ msgid "A tuft off a drowned Hash Wooly, snagged on the line. Any embassy takes i
 msgstr "一撮溺死的哈什伍利的毛，挂在了钓线上。任何大使馆都收它当哈什赏金的证明。"
 
 #. data/fish.json: seijau.description
-msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
-msgstr "寒冷南方长着獠牙的鳕鱼。把它抖上来，再让冰远离鱼线。"
+msgid "A tusked cod of the cold south. Jig it up, then pump its weight in."
+msgstr ""
 
 #. data/fish.json: dugoshi.description
 msgid "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake."
@@ -3606,8 +3606,8 @@ msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hif
 msgstr "远处，一只年老的哈什生物胀大并发着光。冒险者叫它们希富纳兽：到了生命尽头，它们会炸开。"
 
 #. data/fish.json: magatum.description
-msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
-msgstr "又快又猛，但会力竭：每一段搏斗都在中间达到顶峰。远远抛竿到它那里，乘上它的浪，再对上它摆尾的节奏。"
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in."
+msgstr ""
 
 msgid "Faster"
 msgstr "更快"
@@ -4530,6 +4530,9 @@ msgstr "好心情旅馆"
 
 msgid "Good night"
 msgstr "晚安"
+
+msgid "Good pump!"
+msgstr ""
 
 msgid "Goods"
 msgstr "货物"
@@ -5712,6 +5715,9 @@ msgstr "已加入你的任务。可在日志里追踪。"
 msgid "It's loosening"
 msgstr "松了"
 
+msgid "It's running! Wait"
+msgstr ""
+
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "这是它唯一真正的用处。"
@@ -6151,6 +6157,9 @@ msgstr "生活"
 msgid "Life 'n' Oasis Resort"
 msgstr "生命与绿洲度假村"
 
+msgid "Lift slowly"
+msgstr ""
+
 msgid "Lift!"
 msgstr "抬起！"
 
@@ -6297,6 +6306,9 @@ msgstr "失去了%s。"
 
 msgid "low"
 msgstr "低"
+
+msgid "Lower and wind"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -8042,6 +8054,10 @@ msgstr "拉：左、右、左…"
 msgid "Pump"
 msgstr "加水"
 
+#. data/fight_modes.json: pump_reel.name
+msgid "Pump and Reel"
+msgstr ""
+
 msgid "Pump: the light is weak"
 msgstr "加水：光太弱了"
 
@@ -9555,6 +9571,9 @@ msgstr "串：对准时点"
 msgid "Skip"
 msgstr "跳过"
 
+msgid "Slack!"
+msgstr ""
+
 msgid "Sleep"
 msgstr "睡觉"
 
@@ -9597,6 +9616,10 @@ msgstr "在左边的滑条上上下滑动，让鱼饵保持在鱼的深度通道
 
 #. data/fight_modes.json: tempt_fish.hint
 msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
+#. data/fight_modes.json: pump_reel.hint
+msgid "Slide up slowly to lift the rod, then down to wind in the slack, at the pace of the arrows on the side. Too fast strains the line. When the fish runs, wait."
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint

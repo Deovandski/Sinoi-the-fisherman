@@ -169,11 +169,11 @@
 			"curve": "bell",
 			"region": "Fostwater",
 			"lore": "Runs where Fostwater's harbor glows, right where salt water meets fresh.",
-			"description": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat.",
+			"description": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in.",
 			"sections": [
 				{"mode": "slingshot_cast", "difficulty": [0.3, 0.5]},
 				{"mode": "wave_ride", "difficulty": [0.4, 0.6]},
-				{"mode": "scale_colours", "difficulty": [0.4, 0.6]},
+				{"mode": "pump_reel", "difficulty": [0.4, 0.6]},
 				{"mode": "net_it", "difficulty": [0.4, 0.6]}
 			]
 		},
@@ -492,10 +492,10 @@
 			"curve": "climb",
 			"region": "Whiteland Sea",
 			"lore": "The colder it gets, the better it bites. Salted and dried, it's the food that gets sailors through winter.",
-			"description": "A tusked cod of the cold south. Jig it up, then keep the ice off the line.",
+			"description": "A tusked cod of the cold south. Jig it up, then pump its weight in.",
 			"sections": [
 				{"mode": "ice_jig", "difficulty": [0.35, 0.55]},
-				{"mode": "line_guard", "difficulty": [0.4, 0.6]},
+				{"mode": "pump_reel", "difficulty": [0.4, 0.6]},
 				{"mode": "net_it", "difficulty": [0.4, 0.6]}
 			]
 		},
@@ -609,10 +609,10 @@
 			"curve": "climb",
 			"region": "Badwater and Eastreach",
 			"lore": "Badwater is where the Hash things die. The Samiena eats them, and doesn't get sick. At night it giggles under the hull.",
-			"description": "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line.",
+			"description": "A laughing scavenger shark. Spear it as it circles, pump it in, then lean against its runs.",
 			"sections": [
 				{"mode": "harpoon_swing", "difficulty": [0.45, 0.65]},
-				{"mode": "line_guard", "difficulty": [0.5, 0.7]},
+				{"mode": "pump_reel", "difficulty": [0.5, 0.7]},
 				{"mode": "lean_drag", "difficulty": [0.5, 0.7]},
 				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
@@ -842,7 +842,7 @@
 			"sections": [
 				{"mode": "slingshot_cast", "difficulty": [0.55, 0.75]},
 				{"mode": "wave_ride", "difficulty": [0.6, 0.8]},
-				{"mode": "scale_colours", "difficulty": [0.6, 0.8]},
+				{"mode": "pump_reel", "difficulty": [0.6, 0.8]},
 				{"mode": "net_it", "difficulty": [0.6, 0.8]}
 			]
 		},
@@ -1130,7 +1130,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "ice_jig", "difficulty": [0.6, 0.8]},
-				{"mode": "line_guard", "difficulty": [0.65, 0.85]},
+				{"mode": "pump_reel", "difficulty": [0.65, 0.85]},
 				{"mode": "net_it", "difficulty": [0.65, 0.85]}
 			]
 		},
@@ -1239,7 +1239,7 @@
 			"description": "Warped by Hifuna's poison: bigger, meaner, and every part of its fight harder.",
 			"sections": [
 				{"mode": "harpoon_swing", "difficulty": [0.7, 0.9]},
-				{"mode": "line_guard", "difficulty": [0.75, 0.95]},
+				{"mode": "pump_reel", "difficulty": [0.75, 0.95]},
 				{"mode": "lean_drag", "difficulty": [0.75, 0.95]},
 				{"mode": "net_it", "difficulty": [0.75, 0.95]}
 			]

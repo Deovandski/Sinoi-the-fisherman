@@ -466,8 +466,8 @@ msgid "A land past the map's edge."
 msgstr ""
 
 #. data/fish.json: samiena.description
-msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
-msgstr "ฉลามกินซากที่หัวเราะ พุ่งฉมวกตอนมันวน แล้วปัดเศษซากที่มันไล่ตามออกจากสาย"
+msgid "A laughing scavenger shark. Spear it as it circles, pump it in, then lean against its runs."
+msgstr ""
 
 #. data/fish.json: karkoi.description
 msgid "A lazy pond fish. It drifts about and gives up quickly."
@@ -933,8 +933,8 @@ msgid "A tuft off a drowned Hash Wooly, snagged on the line. Any embassy takes i
 msgstr "กระจุกขนของวูลลีแฮชที่จมน้ำตาย ติดมากับสายเบ็ด สถานทูตไหนก็รับเป็นหลักฐานสำหรับค่าหัวแฮช"
 
 #. data/fish.json: seijau.description
-msgid "A tusked cod of the cold south. Jig it up, then keep the ice off the line."
-msgstr "ปลาค็อดมีเขี้ยวแห่งใต้อันหนาวเหน็บ กระตุกมันขึ้นมา แล้วกันน้ำแข็งออกจากสาย"
+msgid "A tusked cod of the cold south. Jig it up, then pump its weight in."
+msgstr ""
 
 #. data/fish.json: dugoshi.description
 msgid "A tusked sea cow. Cut it out of the seagrass meadow, shake it loose from the seabed, then follow its wake."
@@ -3606,8 +3606,8 @@ msgid "Far off, an old Hash creature swells and glows. Adventurers call them Hif
 msgstr "ไกลออกไป สิ่งมีชีวิตแฮชแก่ ๆ ตัวหนึ่งพองขึ้นและเรืองแสง นักผจญภัยเรียกพวกมันว่าสัตว์ร้ายฮิฟูนา: เมื่อสิ้นอายุ พวกมันจะระเบิด"
 
 #. data/fish.json: magatum.description
-msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then match its tail beat."
-msgstr "เร็วและแรง แต่หมดแรงไว: ทุกช่วงของการต่อสู้พีกตรงกลาง เหวี่ยงเบ็ดไกลไปหามัน โต้คลื่นของมัน แล้วจับจังหวะหางของมัน"
+msgid "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in."
+msgstr ""
 
 msgid "Faster"
 msgstr "เร็วขึ้น"
@@ -4530,6 +4530,9 @@ msgstr "โรงเตี๊ยมอารมณ์ดี"
 
 msgid "Good night"
 msgstr "ราตรีสวัสดิ์"
+
+msgid "Good pump!"
+msgstr ""
 
 msgid "Goods"
 msgstr "สินค้า"
@@ -5712,6 +5715,9 @@ msgstr "เพิ่มในภารกิจของคุณแล้ว �
 msgid "It's loosening"
 msgstr "มันเริ่มหลวม"
 
+msgid "It's running! Wait"
+msgstr ""
+
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "มันมีประโยชน์จริง ๆ แค่อย่างเดียวนี่แหละ"
@@ -6151,6 +6157,9 @@ msgstr "ชีวิต"
 msgid "Life 'n' Oasis Resort"
 msgstr "รีสอร์ตชีวิตและโอเอซิส"
 
+msgid "Lift slowly"
+msgstr ""
+
 msgid "Lift!"
 msgstr "ยก!"
 
@@ -6297,6 +6306,9 @@ msgstr "เสีย%s"
 
 msgid "low"
 msgstr "ต่ำ"
+
+msgid "Lower and wind"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -8042,6 +8054,10 @@ msgstr "ดึง: ซ้าย ขวา ซ้าย…"
 msgid "Pump"
 msgstr "สูบน้ำ"
 
+#. data/fight_modes.json: pump_reel.name
+msgid "Pump and Reel"
+msgstr ""
+
 msgid "Pump: the light is weak"
 msgstr "สูบน้ำ: แสงอ่อนแล้ว"
 
@@ -9555,6 +9571,9 @@ msgstr "เสียบ: แตะเมื่อตรงกัน"
 msgid "Skip"
 msgstr "ข้าม"
 
+msgid "Slack!"
+msgstr ""
+
 msgid "Sleep"
 msgstr "นอน"
 
@@ -9597,6 +9616,10 @@ msgstr "เลื่อนขึ้นลงบนแถบด้านซ้า
 
 #. data/fight_modes.json: tempt_fish.hint
 msgid "Slide up and down to bring the lure level with the fish's eyes and twitch it there. When it's ready to bite, hold still. Too much twitching puts it off."
+msgstr ""
+
+#. data/fight_modes.json: pump_reel.hint
+msgid "Slide up slowly to lift the rod, then down to wind in the slack, at the pace of the arrows on the side. Too fast strains the line. When the fish runs, wait."
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.hint

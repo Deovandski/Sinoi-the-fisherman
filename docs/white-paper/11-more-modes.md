@@ -260,6 +260,18 @@ From the mini game review of 2026-12-22 (item N4), approved by Deovandski ("go f
 
 ![Off the Rocks in the LCD and full-colour looks: the fish led between the rocks, and bolting with a ring round it.](img/2026-12-22-off-the-rocks.png)
 
+## Pump and Reel ([#1026](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1026))
+
+From the mini game review of 2026-12-22 (item N2), approved by Deovandski ("go for it all"). How a heavy fish comes in on a real rod. Mode id `pump_reel`.
+- **How it plays:** slide up slowly to lift the rod and draw the fish closer, then slide down to wind that line in, which is what fills the meter. The track at the side scrolls arrows at the fastest safe pace, up or down. Lift too fast and the tension climbs until the line snaps progress back. Lower too fast and the slack is lost, and that lift with it. When the fish runs, the track shows crosses: rest until it's over. A finger that only wobbles through a run is fine.
+- **Harder:** slower safe paces, more and longer runs, less warning, more strain.
+- **Touch, controller, keyboard:** one finger, only its height counts (a Slide game). A controller moves the rod with the stick, the keyboard with its arrows. **Generous timing** widens the safe paces; **Left-handed layout** moves the track across.
+- **Not Reel Spin,** which is one steady circle.
+- **Junk on the line** that fought on Line Guard fights on this now (`junk.json`): hauling up dead weight is its game.
+- **Balance** (the CPU player, 6 fights a cell): caught by every skill at every difficulty, in 15 to 29 seconds. Claude's first numbers in `fight_modes.json`.
+
+![Pump and Reel in the LCD and full-colour looks: lifting with the arrows going up, then winding in with the arrows going down.](img/2026-12-22-pump-reel.png)
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.
