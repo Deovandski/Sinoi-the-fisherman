@@ -41,6 +41,7 @@
 		"The World Lore's lands (issue #999; HusbandOutWorld #445, content/habitats.json): an event or a find with 'lore' (a Fauna, Flora or Beasts entry, or a list of them) happens only on a circle that touches that entry's areas (each circle's 'lands' in game/data/routes.json, from tools/world_map.py; each entry's 'main' and 'also' in game/data/habitats.json, from tools/habitats.py), and 'lore_ground' › 'also' times as likely where the entry is only also found.",
 		"'lands' (area ids) puts an event on those lands instead (the desert's sandstorms and Sundeath patrols), and 'near' (towns) on the first 'lore_ground' › 'near' circles out of those towns too. None of these happen on the 'off' regions (the sea lanes) or where the circle isn't known.",
 		"Deovandski, 2026-12-21, on #999: \"wood people only stays in the plane, or close to Tastyleaf. Hifuna people appears sometimes near Tastyleaf and Hifuna. And yes for Hash creatures.\" So the Wood People keep to the Buhraies Plains and near Tastyleaf (no longer the Freeish Forests), the Hifuna Wood People turn up now and then near Tastyleaf and in Hifuna, and each Hash creature keeps to its plain kind's lands (a Hash Wooly where the Woolies live).",
+		"New creatures and plants on the roads (issue #1001; Deovandski, 2026-12-21: \"based on the update world map zoning.\"): what the World Lore's habitats now put on the game's roads, each from its entry (kid friendly, a nudge, not a summary): a Monica Swarm on the plains, a Sand Worm in the desert, a wild Wooly herd in the Fuhrair Mountains, a Koalin in the Sanbi and Cruro Forests, a Sweet Sting by SweetLake, a Brunto in the Freeish Region, a Forway guard's Big Winga over the kingdoms; by the roadside, Buzeta in the southern forests and Wood Yabuca on the Buhraies Plains. Events and numbers are Claude's first guess.",
 		"'standing' › 'factions': every faction on the lore map Sinoi can have standing with, besides Forway and the Cruros (the Blue Wozens of #969, then the rest of the lore's factions, A to Z): its key in the save, its lore id, its name and what its hearts do. 'friend' (optional): at that many hearts, its events offer that choice first (they know him). A faction's toll (a choice's 'pearls_pct') gets 'toll_discount' smaller a heart, never under 'toll_floor' of it, as the Wozens' 'donation' did.",
 		"The factions' events are Claude's, from each faction's World Lore entry (Factions.md, as of HusbandOutWorld #426), kid friendly; Broken Tip is gone, so it has none.",
 		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'toll_discount' off their donation's share (never under 'toll_floor' of it; every faction's toll since #983); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess."
@@ -94,7 +95,9 @@
 		{"item": "junk_girdol_flowers", "lore": "Girdol", "count": [1, 3]},
 		{"item": "junk_grubs", "regions": ["Forway Plains & Roads", "Freeish Forests", "Sanbi Coast & Swamps"], "count": [1, 2]},
 		{"item": "junk_lehuj", "lore": "Lehuj", "count": [1, 2]},
-		{"item": "junk_emerenthy", "lore": "Emerenthy", "count": [1, 3]}
+		{"item": "junk_emerenthy", "lore": "Emerenthy", "count": [1, 3]},
+		{"item": "junk_buzeta", "lore": "Buzeta", "count": [1, 2]},
+		{"item": "junk_wood_yabuca", "lore": "Wood Yabuca", "count": [1, 1]}
 	],
 	"legend_rumour": {"days": 4, "boost": 5.0, "town": 0.25},
 	"school": {"water": "ocean", "bigger": 1.0, "streak": 5},
@@ -236,6 +239,60 @@
 			"choices": [
 				{"text": "Run for it!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2}},
 				{"text": "Hide until it moves on", "do": {"energy": -1, "days": 1}}
+			]
+		},
+		{
+			"id": "monica_swarm", "kind": "fauna", "weight": 0.6, "lore": "Monica Swarm", "source": "Beasts.md, Monica Swarm (issue #1001)",
+			"title": "A Monica Swarm", "text": "A cloud of Monica butterflies swirls over something big that died in the grass. Beautiful from afar. Up close, not so much.",
+			"choices": [
+				{"text": "Give it a wide berth", "do": {"energy": -1}},
+				{"text": "Hold your nose and walk on", "do": {"xp": -1}}
+			]
+		},
+		{
+			"id": "sand_worm", "kind": "fauna", "lore": "Sand Worms", "source": "Beasts.md, Sand Worms (issue #1001)",
+			"title": "A Sand Worm", "text": "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it.",
+			"choices": [
+				{"text": "Go the long way round", "do": {"energy": -1}},
+				{"text": "Run past it!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2, "fish": -1}}
+			]
+		},
+		{
+			"id": "wooly_herd", "kind": "fauna", "lore": "Wooly", "source": "Fauna.md, Wooly (issue #1001)",
+			"title": "Wild Woolies", "text": "A herd of wild Woolies, shaggy and stubborn, fills the mountain path. Far up the slope, one lets out a scream that echoes off the peaks.",
+			"choices": [
+				{"text": "Wait for them to move", "do": {"energy": -1}},
+				{"text": "Squeeze past!", "play": "dodge_the_herd", "win": {}, "lose": {"energy": -2}}
+			]
+		},
+		{
+			"id": "koalin", "kind": "fauna", "weight": 0.6, "lore": "Koalin", "source": "Beasts.md, Koalin (issue #1001)",
+			"title": "A Koalin", "text": "A Koalin watches from the trees, its white beard fanned out. A heavy, gloomy feeling settles on Sinoi.",
+			"choices": [
+				{"text": "Back away slowly", "do": {"energy": -1}},
+				{"text": "Push through the gloom!", "play": "run_for_it", "win": {}, "lose": {"energy": -2, "xp": -2}}
+			]
+		},
+		{
+			"id": "sweet_sting", "kind": "fauna", "lore": "Sweet Sting", "source": "Beasts.md, Sweet Sting (issue #1001)",
+			"title": "A Sweet Sting", "text": "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its black honey. Best not to get in her way.",
+			"choices": [
+				{"text": "Freeze until she's gone", "do": {"energy": -1}},
+				{"text": "Sneak past!", "play": "sneak_across", "win": {}, "lose": {"energy": -2}}
+			]
+		},
+		{
+			"id": "brunto", "kind": "fauna", "good": true, "weight": 0.5, "lore": "Bruntos", "source": "Beasts.md, Bruntos (issue #1001)",
+			"title": "A wild Brunto", "text": "A Brunto, whose family escaped some boat long ago, swings down from a tree and walks with Sinoi for a while.",
+			"choices": [
+				{"text": "Walk together", "do": {"energy": 1}}
+			]
+		},
+		{
+			"id": "big_winga", "kind": "fauna", "good": true, "weight": 0.5, "lore": "Big Wingas", "source": "Beasts.md, Big Wingas (issue #1001)",
+			"title": "A Big Winga", "text": "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun.",
+			"choices": [
+				{"text": "Watch it fly", "do": {"xp": 1}}
 			]
 		},
 		{

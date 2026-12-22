@@ -65,6 +65,7 @@ func _init() -> void:
 	_test_road_lines_quieter_654()
 	_test_forage_747()
 	_test_lore_ground_999()
+	_test_new_creatures_1001()
 	if _failures == 0:
 		print("All road event tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -254,7 +255,7 @@ func _test_nights() -> void:
 ## finds by the roadside, never on the line.
 func _test_forage_747() -> void:
 	var forage := Junk.items().filter(func(e): return str(e.get("kind", "")) == "forage")
-	_check(forage.size() == 9, "nine forage items, Grubs too (#938) (%d)" % forage.size())
+	_check(forage.size() == 11, "eleven forage items, Grubs (#938), Buzeta and Wood Yabuca (#1001) too (%d)" % forage.size())
 	for e in forage:
 		_check(float(e.get("weight", 0)) == 0.0 and FishCatalog.art(str(e.id), 16) != null, "%s never comes up on the line, and has its picture" % e.id)
 	for f in RoadEvents.config().get("forage", []):
@@ -380,6 +381,34 @@ func _test_lore_ground_999() -> void:
 							e = f
 				if RoadEvents.grounded(e):
 					_check(RoadEvents.lore_match(e, RoadEvents.spot_at(trip, int(x.i))) > 0.0, "%s - %s: %s where the lore puts it" % [pair[0], pair[1], x.get("id", x.get("item", ""))])
+
+
+## Issue #1001: the creatures and plants the World Lore now puts on Sinoi's
+## roads, each only on its lands.
+func _test_new_creatures_1001() -> void:
+	var on := func(id: String, a: String, b: String) -> bool:   # met on some circle of the road from a to b
+		var e := RoadEvents.event(id)
+		if e.is_empty():
+			for f in RoadEvents.config().forage:
+				if str(f.item) == id:
+					e = f
+		var n := Travel.circles(a, b).size()
+		var trip := {"circles": n, "legs": [{"from": a, "to": b, "circles": n}]}
+		for i in n:
+			if RoadEvents.lore_match(e, RoadEvents.spot_at(trip, i)) > 0.0:
+				return true
+		return false
+	_check(on.call("monica_swarm", "Forway", "Flatland") and not on.call("monica_swarm", "Old Fuhrair", "Freeish"), "a Monica Swarm on the lower plains")
+	_check(on.call("sand_worm", "Flatland", "Gandew") and not on.call("sand_worm", "Flatland", "Fuhrair"), "a Sand Worm in the desert, not the mountains")
+	_check(on.call("wooly_herd", "Flatland", "Fuhrair") and on.call("wooly_herd", "Old Fuhrair", "Freeish") and not on.call("wooly_herd", "Forway", "Sanbi"), "wild Woolies in the Fuhrair Mountains")
+	_check(on.call("koalin", "Forway", "Sanbi") and not on.call("koalin", "Bahyum", "Tolerideme"), "a Koalin in the Sanbi Forests, never up on the plateau")
+	_check(on.call("sweet_sting", "Sundeath", "SweetLake") and not on.call("sweet_sting", "Forway", "Sanbi"), "a Sweet Sting by SweetLake")
+	_check(on.call("brunto", "Blood", "Freeish") and not on.call("brunto", "Bahyum", "Tolerideme"), "a Brunto in the Freeish Region")
+	_check(on.call("junk_buzeta", "Freeish", "Ganyrami") and not on.call("junk_buzeta", "Forway", "Flatland"), "Buzeta in the southern forests")
+	_check(on.call("junk_wood_yabuca", "Forway", "Bahyum") and not on.call("junk_wood_yabuca", "Sundeath", "Blood"), "Wood Yabuca on the Buhraies Plains")
+	var winga := RoadEvents.event("big_winga")
+	_check(RoadEvents.lore_match(winga, {"region": "Buhraies Plains", "lands": ["wingarest"]}) == 1.0 and RoadEvents.lore_match(winga, {"region": "Forway Plains & Roads", "lands": ["four-kingdoms"]}) < 1.0, "a Big Winga: at home at Wingarest, rarely over the kingdoms")
+	_check(float(Roundies.config().visits.get("Ganyrami", 0.0)) > 0.0 and float(Roundies.config().visits.get("Cocona Island", 0.0)) > 0.0, "White Roundies on Ganyrami Bay's shores too")
 
 
 func _check(condition: bool, label: String) -> void:
