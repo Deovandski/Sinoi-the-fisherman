@@ -9,7 +9,8 @@ extends VBoxContainer
 ##   add_child(c)                       # give it a size (anchors or a container)
 ##
 ## - ‹ and › at the sides of the page, and a dot per page under it (a dot
-##   is a button: it goes to its page). The ends don't wrap round.
+##   is a button: it goes to its page). The ends loop: on from the last page
+##   is the first, back from the first is the last (Deovandski, 2026-12-22).
 ## - Swipe left or right on the page.
 ## - A controller: L2/R2 (every carousel's, #836) anywhere on the screen (unless a panel is open over
 ##   it), with their glyphs on ‹ and ›; the d-pad reaches ‹, › and the page's
@@ -95,9 +96,10 @@ func go(n: int) -> void:
 	changed.emit(index)
 
 
-## One page on, -1 or 1, the way the reader reads.
+## One page on, -1 or 1, the way the reader reads. Loops at the ends.
 func turn(step: int) -> void:
-	go(index + step)
+	if not _pages.is_empty():
+		go(posmod(index + step, _pages.size()))
 
 
 func _arrow(text: String, step: int) -> Button:
@@ -122,9 +124,9 @@ func _visual(step: int) -> int:
 func _refresh() -> void:
 	if _prev == null:
 		return
-	# The arrow that leads nowhere fades and can't be pressed.
-	_prev.disabled = index == 0
-	_next.disabled = index == _pages.size() - 1
+	# With a single page there's nowhere to turn: the arrows fade and can't be pressed.
+	_prev.disabled = _pages.size() < 2
+	_next.disabled = _pages.size() < 2
 	for i in _dots.get_child_count():
 		var dot := _dots.get_child(i) as Button
 		var style := StyleBoxFlat.new()
