@@ -703,6 +703,40 @@
 			"lands": [["sweetlake"], ["sweetlake"]]
 		}
 	],
+	"edge_lands": [
+		{
+			"id": "newland",
+			"name": "Newland",
+			"toward": "east",
+			"x": 0.9825,
+			"y": 0.4115,
+			"nature": 3
+		},
+		{
+			"id": "sunland",
+			"name": "Sunland",
+			"toward": "north-west",
+			"x": 0.0168,
+			"y": 0.031,
+			"nature": 0
+		},
+		{
+			"id": "whiteland",
+			"name": "Whiteland",
+			"toward": "south",
+			"x": 0.4617,
+			"y": 0.964,
+			"nature": 2
+		},
+		{
+			"id": "woodland",
+			"name": "Woodland",
+			"toward": "south-west",
+			"x": 0.0083,
+			"y": 0.97,
+			"nature": 0
+		}
+	],
 	"factions": [
 		{
 			"id": "bagarisa-brothers",

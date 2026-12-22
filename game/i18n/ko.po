@@ -450,6 +450,21 @@ msgstr ""
 msgid "A Lakata mushroom cap gone strange by Hifuna's water. Only scientists buy it, as a curio."
 msgstr "히푸나의 물가에서 이상하게 변한 라카타 버섯 갓. 학자만 사 간다, 신기한 물건으로."
 
+msgid "A land past the map's edge, to the east."
+msgstr ""
+
+msgid "A land past the map's edge, to the north-west."
+msgstr ""
+
+msgid "A land past the map's edge, to the south-west."
+msgstr ""
+
+msgid "A land past the map's edge, to the south."
+msgstr ""
+
+msgid "A land past the map's edge."
+msgstr ""
+
 #. data/fish.json: samiena.description
 msgid "A laughing scavenger shark. Spear it as it circles, then keep the scraps it chases off your line."
 msgstr "웃는 청소부 상어. 맴돌 때 작살을 던지고, 쫓아오는 찌꺼기를 줄에서 밀어내세요."
@@ -6717,6 +6732,15 @@ msgstr "나리 젤을 제값에, 재료를 가져오면 더 싸게 만들어 줘
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr "나리 젤, 여기서 만들어요. 재료를 가져오면 더 싸게 만들어 드려요."
 
+msgid "Nature there: High danger."
+msgstr ""
+
+msgid "Nature there: Low danger."
+msgstr ""
+
+msgid "Nature there: Watch out."
+msgstr ""
+
 #, c-format
 msgid "Need %s"
 msgstr "%s 필요"
@@ -6792,6 +6816,10 @@ msgstr "신기록! 지금까지 가장 큰 %s."
 
 msgid "New version ready: tap to update"
 msgstr "새 버전 준비 완료: 탭해서 업데이트"
+
+#. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
+msgid "Newland"
+msgstr ""
 
 #. data/waters.json: S10.name
 msgid "Newland Crossing"
@@ -10062,6 +10090,10 @@ msgstr "선데스 헝겊 인형"
 msgid "Sunk it!"
 msgstr "박았다!"
 
+#. data/routes.json: edge_lands.sunland.name (a land in the World Lore: write it as the glossary does)
+msgid "Sunland"
+msgstr ""
+
 #. data/time_keeper.json: a half timehunk's name (a Vraki word: write it by sound, as the series' glossaries spell it)
 msgid "Sunnahigh"
 msgstr "순나하이"
@@ -12177,6 +12209,10 @@ msgstr "화이트 라운디는 지느러미로 말합니다. 라운디의 손짓
 msgid "White, for paint."
 msgstr "하얗다. 물감으로 쓴다."
 
+#. data/routes.json: edge_lands.whiteland.name (a land in the World Lore: write it as the glossary does)
+msgid "Whiteland"
+msgstr ""
+
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
 #. data/waters.json: S12.name
@@ -12343,6 +12379,10 @@ msgstr "남은 우드 피플: %d"
 
 #. data/junk.json: junk_wood_yabuca.name (junk or treasure from the World Lore)
 msgid "Wood Yabuca"
+msgstr ""
+
+#. data/routes.json: edge_lands.woodland.name (a land in the World Lore: write it as the glossary does)
+msgid "Woodland"
 msgstr ""
 
 #. data/restaurants.json: honey_aged_cheese.about (what the dish is)

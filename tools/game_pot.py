@@ -84,6 +84,8 @@ def collect() -> dict:
                 add(po_escape(f["name"]), None, f"#. data/places.json: {pl['id']}.fishing name (a place in the World Lore: write it as the glossary does)")
         if pl.get("water"):
             add(po_escape(pl["water"]), None, f"#. data/places.json: {pl['id']}.water")
+    for e in data("routes.json").get("edge_lands", []):   # the lands past the map's edge (#1002)
+        add(po_escape(e["name"]), None, f"#. data/routes.json: edge_lands.{e['id']}.name (a land in the World Lore: write it as the glossary does)")
     # The Time Keeper's half timehunks (issue #467): their names (Vraki words,
     # written by sound) and the hours each compares to.
     for st in data("styles.json").get("styles", []):   # issue #581

@@ -29,6 +29,10 @@ static var _places: Array = []
 static var _travel := {}
 static var _kingdoms := {}
 static var _looks := {}
+## The lands past the map's edge (Sinoi #1002, HusbandOutWorld #439): routes.json
+## "edge_lands", from the lore map's places with 'off_map'. Not places he can
+## travel to: the map shows them at its edge, and picking one shows why not.
+static var _edges: Array = []
 
 
 static func _load() -> void:
@@ -38,6 +42,7 @@ static func _load() -> void:
 	_routes = r.get("routes", [])
 	_looks = r.get("looks", {})
 	_factions = r.get("factions", [])
+	_edges = r.get("edge_lands", [])
 	var p := _read(PLACES)
 	_places = p.get("places", [])
 	_travel = p.get("travel", {})
@@ -169,7 +174,62 @@ static func place(id: String) -> Dictionary:
 	for p in places():
 		if str(p.id) == id:
 			return p
+	return edge_land(id)
+
+
+## The lands past the map's edge (#1002): [{"id", "name", "toward" (east,
+## south, south-west, north-west), "x", "y" (fractions of the map, where the
+## lore map writes its name), "nature" (the lore's level, 1 to 3; 0 if none)}].
+## Travel.place() finds them too, drawn right on their point (no 'foot'), and
+## they're always off limits (Deovandski, 2026-12-22: "let the user pick it,
+## but show the \"Too dangerous for Sinoi\" warning").
+static func edge_lands() -> Array:
+	_load()
+	return _edges
+
+
+## One land past the edge, as Travel.place() gives a place, or {}.
+static func edge_land(id: String) -> Dictionary:
+	for e in edge_lands():
+		if str(e.id) == id:
+			var out: Dictionary = e.duplicate()
+			out["foot"] = [0.0, 0.0]
+			out["edge"] = true
+			return out
 	return {}
+
+
+static func is_edge(id: String) -> bool:
+	return not edge_land(id).is_empty()
+
+
+## A line on a land past the edge: which way it lies and, when the lore gives
+## one, how dangerous its nature is (the lore map's words: Low, Watch out,
+## High). A hook, not a summary ("Nudge the lore, don't dump it").
+static func edge_text(id: String) -> String:
+	var e := edge_land(id)
+	if e.is_empty():
+		return ""
+	var way := ""
+	match str(e.get("toward", "")):
+		"east":
+			way = TranslationServer.translate("A land past the map's edge, to the east.")
+		"south":
+			way = TranslationServer.translate("A land past the map's edge, to the south.")
+		"north-west":
+			way = TranslationServer.translate("A land past the map's edge, to the north-west.")
+		"south-west":
+			way = TranslationServer.translate("A land past the map's edge, to the south-west.")
+		_:
+			way = TranslationServer.translate("A land past the map's edge.")
+	match int(e.get("nature", 0)):
+		1:
+			way += " " + TranslationServer.translate("Nature there: Low danger.")
+		2:
+			way += " " + TranslationServer.translate("Nature there: Watch out.")
+		3:
+			way += " " + TranslationServer.translate("Nature there: High danger.")
+	return way
 
 
 ## Where a new game starts.
@@ -207,6 +267,8 @@ static func off_limits(id: String) -> bool:
 ## Why Sinoi won't go to `id`: "danger", "cold" or "hot"; "" if he will.
 static func off_limits_why(id: String) -> String:
 	_load()
+	if is_edge(id):
+		return "danger"   # past the map's edge (#1002)
 	var all: Variant = _travel.get("off_limits", {})
 	if typeof(all) == TYPE_ARRAY:
 		return "danger" if (all as Array).has(id) else ""

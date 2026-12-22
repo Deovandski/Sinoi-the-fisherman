@@ -1374,6 +1374,11 @@ func _build_away(place: Dictionary) -> void:
 		var why := _small(Travel.off_limits_text(_selected))
 		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_box.add_child(why)
+		# A land past the map's edge (#1002): which way it lies, its nature.
+		if Travel.is_edge(_selected):
+			var far := _small(Travel.edge_text(_selected))
+			far.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			_box.add_child(far)
 		return
 	var trip := Travel.find(_map.here, _selected)
 	if trip.is_empty():
@@ -1882,7 +1887,7 @@ func next_place(from: String, dir: Vector2) -> String:
 	var at := _map.map_pos(from)
 	var best := ""
 	var best_score := INF
-	for p in Travel.places():
+	for p in Travel.places() + (Travel.edge_lands() if _map.edge_lands else []):   # and the lands past the edge (#1002)
 		var id := str(p.id)
 		if id == from:
 			continue

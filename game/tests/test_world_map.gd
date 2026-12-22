@@ -22,6 +22,7 @@ func _initialize() -> void:
 	await _test_view()
 	await _test_docked()
 	await _test_dock_slides_in()
+	await _test_edge_lands()
 	# Hifuna is off limits (issue #131): no trips there or through it, and
 	# every other place can still be reached from Sanbi.
 	_check(Travel.off_limits("Hifuna") and Travel.find("Sanbi", "Hifuna").is_empty(), "no way to Hifuna")
@@ -440,6 +441,86 @@ func _test_docked() -> void:
 			_check(is_equal_approx(screen._map.offset_right, 0.0), "on a phone the map keeps the whole width")
 		screen.queue_free()
 		await process_frame
+	save.save_path = real_path
+
+
+## The lands past the map's edge (issue #1002; Deovandski, 2026-12-22: "we can
+## still port it over, and let the user pick it, but show the \"Too dangerous
+## for Sinoi\" warning"): from the lore map (routes.json), at the map's edge,
+## picked by a tap or the d-pad, and always off limits.
+func _test_edge_lands() -> void:
+	var lands := Travel.edge_lands()
+	var ids := lands.map(func(e): return str(e.id))
+	_check(ids.has("newland") and ids.has("whiteland") and ids.has("woodland") and ids.has("sunland"), "the four lands past the edge come from the lore map (%s)" % [ids])
+	for e in lands:
+		var id := str(e.id)
+		var at := Vector2(float(e.x), float(e.y))
+		_check(at.x < 0.03 or at.x > 0.97 or at.y < 0.04 or at.y > 0.96, "%s sits at the map's edge" % id)
+		_check(Travel.off_limits_why(id) == "danger" and Travel.find("Sanbi", id).is_empty(), "%s is too dangerous: no way there" % id)
+		_check(Travel.off_limits_text(id).begins_with("Too dangerous for Sinoi"), "%s shows the Too dangerous for Sinoi warning" % id)
+		_check(Travel.edge_text(id).begins_with("A land past the map's edge"), "%s says which way it lies" % id)
+		_check(Travel.point(id) == at, "%s is drawn on its own point" % id)
+		_check(MapView.edge_dir(str(e.toward)).length() > 0.99, "%s has a way it lies (%s)" % [id, e.toward])
+		var blocked := {"location": "Sanbi", "pearls": 99999}
+		_check(str(Travel.go(blocked, id).reason) == "off_limits" and str(blocked.location) == "Sanbi", "travelling to %s is refused" % id)
+	_check(Travel.places().all(func(p): return not Travel.is_edge(str(p.id))), "they aren't among the places he travels to")
+	_check(MapView.edge_dir("south-west").is_equal_approx(Vector2(-1, 1).normalized()) and MapView.edge_dir("east") == Vector2.RIGHT, "the arrows point the way the lore says")
+	if lands.is_empty():
+		return
+	# A tap on one picks it, like a place.
+	var map := MapView.new()
+	map.size = Vector2(180, 220)
+	root.add_child(map)
+	await process_frame
+	map.zoom = 1.0
+	map.center_on("newland")
+	await process_frame
+	map.queue_redraw()
+	await process_frame
+	var picked := ["?"]
+	map.picked.connect(func(id: String) -> void: picked[0] = id)
+	_tap(map, map.screen_pos("newland"))
+	_check(picked[0] == "newland" and map.selected == "newland", "tapping Newland's arrow picks it")
+	var hit: Array = map._edge_hits.filter(func(h): return str(h.id) == "newland")
+	_check(hit.size() == 1 and Rect2(Vector2.ZERO, map.size).encloses(hit[0].rect.grow(-2.0)), "its name is drawn inside the view")
+	if hit.size() == 1:
+		_check(map.place_at((hit[0].rect as Rect2).get_center()) == "newland", "tapping its name picks it too")
+	map.edge_lands = false
+	_check(map.place_at(map.screen_pos("newland")) != "newland", "a map without them can't pick them")
+	map.queue_free()
+	# On the Play map: the pop-up shows him scared and the warning, and the
+	# d-pad reaches it from the nearest place.
+	var save := root.get_node("/root/SaveManager")
+	var real_path: String = save.save_path
+	save.save_path = "user://test_edge_save.json"   # never touch a real save
+	save.data = save.default_data()
+	save.data.play.intro_seen = true
+	save.data.location = "Sanbi"
+	var screen: Control = load("res://scenes/play_map.tscn").instantiate()
+	root.add_child(screen)
+	screen.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	screen.size = Vector2(201, 426)
+	for i in 6:
+		await process_frame
+	screen.finish_zoom()
+	await process_frame
+	screen.select_place("newland")
+	await process_frame
+	var texts: Array = screen._popup.find_children("*", "Label", true, false).map(func(l): return str(l.text))
+	_check(texts.any(func(t): return str(t).begins_with("Too dangerous for Sinoi")), "picking Newland shows the Too dangerous for Sinoi warning")
+	_check(texts.any(func(t): return str(t).begins_with("A land past the map's edge, to the east.")), "and which way it lies")
+	_check(screen._popup.find_children("*", "SinoiReaction", true, false).size() == 1, "with Sinoi scared")
+	_check(screen._map.trip.is_empty() and screen._go == null, "and no way to travel there")
+	var nearest := ""
+	var best := INF
+	for p in Travel.places():
+		var d: float = screen._map.map_pos(str(p.id)).distance_to(screen._map.map_pos("newland"))
+		if d < best:
+			best = d
+			nearest = str(p.id)
+	_check(screen.next_place(nearest, (screen._map.map_pos("newland") - screen._map.map_pos(nearest)).normalized()) == "newland", "the d-pad reaches Newland from %s" % nearest)
+	screen.queue_free()
+	await process_frame
 	save.save_path = real_path
 
 

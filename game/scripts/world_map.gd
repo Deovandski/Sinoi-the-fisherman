@@ -186,7 +186,8 @@ func _on_picked(id: String) -> void:
 		return
 	if Travel.off_limits(id):
 		_map.trip = {}
-		_info.text = _water_line(place) + "\n" + Travel.off_limits_text(id)
+		# A land past the map's edge (#1002) has no water of its own: which way it lies instead.
+		_info.text = (Travel.edge_text(id) if Travel.is_edge(id) else _water_line(place)) + "\n" + Travel.off_limits_text(id)
 		Money.plain(_go, tr("Can't go there"))
 		_go.disabled = true
 		return

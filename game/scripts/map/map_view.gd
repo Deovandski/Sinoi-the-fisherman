@@ -2,7 +2,9 @@ class_name MapView
 extends Control
 ## The world map (issue #47): the map art at 1x, dragged to look around, the
 ## places on it (drawn by the game, so their names can be translated), where
-## Sinoi is, and the route to the place the player tapped.
+## Sinoi is, and the route to the place the player tapped. The lands past
+## the map's edge (#1002) show as an arrow and a name at the edge, and pick
+## like places (`edge_lands = false` leaves them off).
 ##
 ##   var map := MapView.new()
 ##   map.here = "Sanbi"
@@ -108,6 +110,16 @@ var fish_rows := {}:
 		fish_rows = value
 		queue_redraw()
 var _fish_hits: Array = []   # [{"rect", "place", "id"}], from the last draw
+## The lands past the map's edge (#1002; Travel.edge_lands()): an arrow the
+## way each one lies and its name inside the map. Picking one picks its id
+## like a place, and Travel calls it off limits.
+var edge_lands := true:
+	set(value):
+		edge_lands = value
+		queue_redraw()
+var _edge_hits: Array = []   # [{"rect", "id"}], each name's box from the last draw
+const EDGE := Color("e9b0a0")   # the edge lands' arrows and names: a warmer, warier white
+const ARROW := 4.0              # an arrow's length from its middle to its tip
 
 ## Zooming by hand (issue #939): pinch, the mouse wheel or a trackpad, the
 ## + and - buttons at the map's right edge (`zoom_buttons`), and the Play
@@ -230,6 +242,16 @@ func place_at(at: Vector2) -> String:
 		if d <= best_d:
 			best = str(p.id)
 			best_d = d
+	if edge_lands:
+		for e in Travel.edge_lands():
+			var d := screen_pos(str(e.id)).distance_to(at)
+			if d <= best_d:
+				best = str(e.id)
+				best_d = d
+		if best == "":   # or its name, which sits further in
+			for h in _edge_hits:
+				if (h.rect as Rect2).has_point(at):
+					return str(h.id)
 	return best
 
 
@@ -539,6 +561,57 @@ func _draw() -> void:
 		draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, text_color)
 		if fish_rows.has(id):
 			_fish_row(id, Vector2(at.x, pos.y + font.get_descent(7) + 2.0))
+	_edge_hits.clear()
+	if edge_lands:
+		for e in Travel.edge_lands():
+			_edge_land(e, font)
+
+
+## Which way a land past the edge lies, as a unit vector ("east", "south-west").
+static func edge_dir(toward: String) -> Vector2:
+	var d := Vector2.ZERO
+	for part in toward.split("-"):
+		match part:
+			"east":
+				d.x += 1.0
+			"west":
+				d.x -= 1.0
+			"north":
+				d.y -= 1.0
+			"south":
+				d.y += 1.0
+	return d.normalized() if d != Vector2.ZERO else Vector2.RIGHT
+
+
+## A land past the map's edge (#1002): an arrow on its point, the way it lies,
+## and its name on the map's side of the arrow, kept inside the map and the view.
+func _edge_land(e: Dictionary, font: Font) -> void:
+	var id := str(e.id)
+	var at := screen_pos(id)
+	if not Rect2(Vector2(-60, -30), size + Vector2(120, 60)).has_point(at):
+		return
+	var dir := edge_dir(str(e.get("toward", "")))
+	var color := PICKED if id == selected else EDGE
+	var side := Vector2(-dir.y, dir.x)
+	var tip := at + dir * ARROW
+	var back := at - dir * ARROW * 0.6
+	draw_colored_polygon(PackedVector2Array([tip + dir * 1.5, back + side * (ARROW + 1.5) - dir * 1.0, back - side * (ARROW + 1.5) - dir * 1.0]), INK)
+	draw_colored_polygon(PackedVector2Array([tip, back + side * ARROW, back - side * ARROW]), color)
+	var label := tr(str(e.get("name", id)))
+	var ascent := font.get_ascent(7)
+	var box := Vector2(font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x + 4.0, ascent + font.get_descent(7) + 2.0)
+	# Its middle away from the arrow, against the way the land lies.
+	var mid := at - Vector2(dir.x * (box.x / 2.0 + ARROW + 3.0), dir.y * (box.y / 2.0 + ARROW + 3.0))
+	var rect := Rect2(mid - box / 2.0, box)
+	var area := Rect2(offset, map_size() * zoom).intersection(Rect2(Vector2.ZERO, size))
+	rect.position.x = clampf(rect.position.x, area.position.x + 1.0, maxf(area.position.x + 1.0, area.end.x - box.x - 1.0))
+	rect.position.y = clampf(rect.position.y, area.position.y + 1.0, maxf(area.position.y + 1.0, area.end.y - box.y - 1.0))
+	rect.position = rect.position.round()
+	draw_rect(rect, LABEL_BOX)
+	var pos := rect.position + Vector2(2.0, ascent + 1.0)
+	draw_string_outline(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, INK)
+	draw_string(font, pos, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, color)
+	_edge_hits.append({"rect": rect.grow(2.0), "id": id})
 
 
 ## The place's fish chips, centred under its name (#785): a 15 x 13 tile
