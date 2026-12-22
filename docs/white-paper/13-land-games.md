@@ -50,6 +50,20 @@ Every land game felt like fishing with a new name, because each ran on a fish ga
 - **Their own look:** a copy's box shows its `ground` instead of the water (earth for Trail Climb and Side Step, a grey-green sea for Net Haul, a storm sea for Swell Ride). On the LCD and glowing looks the screen leans that way (`ground_lcd` on a pale LCD), so a land game reads at a glance as not fishing.
 - **The wide frame** (behind a switch: Dev Mode › Games › **Wide frame**, off by default, kept on the device in `user://debug.json`): land and craft games sit on a patch of trodden ground that breaks out past the fight box on both sides and takes in the meter, with grass along its top and stakes at its corners, in place of the tailor's frame (`BoxFrame.draw_land()`). Whether to turn it on for everyone is Deo's call after playing it.
 
+## Three more games move to land ([#1029](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1029))
+
+The mini game review of 2026-12-22 put every fishing game to the #733 rule again. Three failed it: no fish does anything in them. Deovandski, 2026-12-22: "ok. Rearrange the fish that used those." Each already ran a craft game, so nothing is lost; they're `land_only` now, and their fish got the review's new fishing games ([chapter 06](06-fish-fights.md)).
+
+| Game | Lives on as |
+| --- | --- |
+| Coral Spiral | Fill the Lantern |
+| Scale Colours | Sort the Scales |
+| Line Guard | Steep the Tea |
+
+- **Knot Tying stays a fight section** though it's a close call: Deovandski ruled on it on 2026-12-12 ("Keep it as a fight section as it fun", [#692](https://github.com/Deovandski/Sinoi-the-fisherman/issues/692)).
+- **Junk on the line** fought on Line Guard; it fights on Pump and Reel instead.
+- **Every Trick** counts the games still on the line, so the three leave its list and the six new ones join it.
+
 ## Shoo the Soreno and the Safe Fishing Prayer ([#752](https://github.com/Deovandski/Sinoi-the-fisherman/issues/752))
 
 Two land games on engines that moved to land in #733 (Deovandski approved both on 2026-12-13, with no changes).
