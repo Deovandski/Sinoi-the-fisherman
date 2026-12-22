@@ -1,6 +1,6 @@
 extends SceneTree
-## Waterways from the lore map (issue #994, HusbandOutWorld #447): every deep
-## blue circle is by boat, so a road can be partly on the water; a named road
+## Waterways from the lore map (issue #994, HusbandOutWorld #447 and M31): every
+## deep blue (sea) or teal (lake or river) circle is by boat, so a road can be partly on the water; a named road
 ## inn on the water is a harbour stop; and the boat lanes from Deltacross to
 ## Minala (Fork Point is left out since 2026-12-22, its own test below).
 ##   godot --headless --path game -s res://tests/test_waterways.gd
@@ -33,7 +33,8 @@ func _test_circles() -> void:
 		_check(w.size() == int(r.circles), "%s - %s: water or land for every circle" % [r.from, r.to])
 		var looks: Array = r.get("looks", [])
 		for k in w.size():
-			_check((int(w[k]) == 1) == (str(looks[k]) == "deep blue"), "%s - %s: circle %d is by boat exactly when it's deep blue" % [r.from, r.to, k])
+			# deep blue at sea, teal on a lake or a river (HusbandOutWorld M31, 2026-12-22)
+			_check((int(w[k]) == 1) == (str(looks[k]) in ["deep blue", "teal"]), "%s - %s: circle %d is by boat exactly when it's deep blue or teal" % [r.from, r.to, k])
 	_check(Travel.is_water("Sanbi", "Waterfall") and Travel.is_water("Waterfall", "Sanbi"), "Sanbi to Waterfall is by boat, both ways")
 	_check(not Travel.is_water("Freeish", "Deltacross"), "Freeish to Deltacross isn't all water")
 	_check(not Travel.water_on("Freeish", "Deltacross", 0) and Travel.water_on("Freeish", "Deltacross", 4), "its last circle, into the delta, is by boat")
