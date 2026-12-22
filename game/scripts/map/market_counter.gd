@@ -502,10 +502,15 @@ func deal() -> Dictionary:
 	elif egua != "":
 		save.play.egua = {"kind": egua}
 	out["chewed"] = Steen.add(save, steen)   # he chews one at once if he went without (issue #488)
+	var gear := []
 	for p in mine.pieces:
+		if p.get("for_sale", false):
+			gear.append(str(p.item))
 		p.erase("for_sale")
 		p.erase("replaced")
 	save.play.backpack = mine.to_dict()
+	for id in gear:   # Top Rod, Fully Rigged, A Good Tent (issue #513)
+		Achievements.bought(save, id)
 	if paid > 0:
 		Achievements.purse(save)
 	bag_id = ""
