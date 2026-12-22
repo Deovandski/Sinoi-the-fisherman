@@ -1223,7 +1223,7 @@ msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all
 msgstr "Une légende urbaine dans les rangs de Forway. Rester poli sous leur regard, c'est tout ce qu'on peut faire."
 
 msgid "Animals"
-msgstr ""
+msgstr "Animaux"
 
 msgid "Any lake"
 msgstr "Tout lac"
@@ -1248,7 +1248,7 @@ msgid "Any Weather"
 msgstr "Par tous les temps"
 
 msgid "Approved"
-msgstr ""
+msgstr "Approuvé"
 
 msgid "Aquamarine"
 msgstr "Aquamarine"
@@ -1516,11 +1516,11 @@ msgid "Ball’s’jinglin’"
 msgstr "Les’boul’s’tin’tent’"
 
 msgid "Bandits"
-msgstr ""
+msgstr "Bandits"
 
 #, c-format
 msgid "Bandits %d, nature %d, Hash band %d"
-msgstr ""
+msgstr "Bandits %d, nature %d, niveau Hash %d"
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
@@ -2331,7 +2331,7 @@ msgstr "Cercle %d sur %d · %s"
 
 #, c-format
 msgid "Circle %d of %d, %s to %s"
-msgstr ""
+msgstr "Cercle %d sur %d, de %s à %s"
 
 msgid "Clash!"
 msgstr "Choc !"
@@ -4955,7 +4955,7 @@ msgid "Hash Cocona"
 msgstr "Cocona Hash"
 
 msgid "Hash creatures"
-msgstr ""
+msgstr "Créatures Hash"
 
 #. data/fish.json: hash_dugoshi.name
 msgid "Hash Dugoshi"
@@ -5573,7 +5573,7 @@ msgstr "À %s."
 
 #, c-format
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
-msgstr ""
+msgstr "%s : n'importe quoi %s%%, une rencontre %s%%, un présage %s%%, une légende %s%%, une trouvaille %s%%"
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "En combat, {btn:stick1} déplace le doigt 1 et {btn:stick2} le doigt 2. Hors combat, {btn:stick2} déplace un pointeur. Appuie sur un bouton ci-dessous, puis sur le nouveau."
@@ -6310,7 +6310,7 @@ msgstr "Plus fréquent en : %s"
 
 #, c-format
 msgid "Likeliest: %s"
-msgstr ""
+msgstr "Le plus probable : %s"
 
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
@@ -7038,7 +7038,7 @@ msgid "Night-sight gel under his eyes."
 msgstr "Du gel de vision nocturne sous les yeux."
 
 msgid "Nights"
-msgstr ""
+msgstr "Nuits"
 
 msgid "Nighttime"
 msgstr "Nuit"
@@ -7121,7 +7121,7 @@ msgid "No ribbon this time."
 msgstr "Pas de ruban cette fois."
 
 msgid "No road event can happen here."
-msgstr ""
+msgstr "Aucun événement de la route ne peut arriver ici."
 
 msgid "No road or sea lane leads there."
 msgstr "Aucune route ni voie maritime n'y mène."
@@ -7385,22 +7385,22 @@ msgid "Ocean off %s"
 msgstr "Océan au large de %s"
 
 msgid "Odds: a roadside find"
-msgstr ""
+msgstr "Chances : une trouvaille au bord de la route"
 
 msgid "Odds: a sign"
-msgstr ""
+msgstr "Chances : un présage"
 
 msgid "Odds: an encounter"
-msgstr ""
+msgstr "Chances : une rencontre"
 
 msgid "Odds: anything happens"
-msgstr ""
+msgstr "Chances : n'importe quoi"
 
 msgid "Odds: off"
-msgstr ""
+msgstr "Chances : désactivé"
 
 msgid "Odds: word of a legend"
-msgstr ""
+msgstr "Chances : des nouvelles d'une légende"
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -7951,7 +7951,7 @@ msgid "Pearl Ring"
 msgstr "Bague à perle"
 
 msgid "People"
-msgstr ""
+msgstr "Gens"
 
 msgid "Perfect"
 msgstr "Parfait"
@@ -8068,7 +8068,7 @@ msgid "Planks round the fight box, nails and all."
 msgstr "Des planches autour de la boîte de combat, clous compris."
 
 msgid "Plants"
-msgstr ""
+msgstr "Plantes"
 
 msgid "Play"
 msgstr "Jouer"
@@ -8500,7 +8500,7 @@ msgstr "Résultats copiés"
 
 #, c-format
 msgid "Review: %s"
-msgstr ""
+msgstr "Relecture : %s"
 
 #, c-format
 msgid "Reward: %s"
@@ -8923,7 +8923,7 @@ msgstr "%s : %s par rapport au prix habituel de ce marché aujourd'hui."
 
 #, c-format
 msgid "%s: %s%%"
-msgstr ""
+msgstr "%s : %s%%"
 
 #, c-format
 msgid "%s: %s, %d %s"
@@ -9256,7 +9256,7 @@ msgstr "Couverture en peau de phoque"
 
 #, c-format
 msgid "Season: %s"
-msgstr ""
+msgstr "Saison : %s"
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -10591,7 +10591,7 @@ msgid "Tap"
 msgstr "Taper"
 
 msgid "Tap a circle for its odds."
-msgstr ""
+msgstr "Touche un cercle pour voir ses chances."
 
 msgid "Tap a place to see the way there."
 msgstr "Touche un lieu pour voir le chemin."
@@ -11623,7 +11623,7 @@ msgid "To Bed Inn"
 msgstr "Auberge Au Lit"
 
 msgid "To review"
-msgstr ""
+msgstr "À relire"
 
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "Pour participer, pêche là-bas ce jour-là. Sans inscription, sans frais."
@@ -12343,7 +12343,7 @@ msgid "\"We talked, the lot of us. It's one debt now, and every one of us collec
 msgstr "« On s’est parlé, nous tous. C’est une seule dette maintenant, et chacun de nous la réclame. Fini les accords, fini les prêts. »"
 
 msgid "Weather"
-msgstr ""
+msgstr "Météo"
 
 #, c-format
 msgid "Weather: %d day ahead."
