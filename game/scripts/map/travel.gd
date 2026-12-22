@@ -44,9 +44,14 @@ static func _load() -> void:
 	_factions = r.get("factions", [])
 	_edges = r.get("edge_lands", [])
 	var p := _read(PLACES)
-	_places = p.get("places", [])
 	_travel = p.get("travel", {})
 	_kingdoms = p.get("kingdoms", {})
+	# Places the game leaves out (places.json travel.left_out; Deovandski,
+	# 2026-12-22: "Remove ForkPoint as a travel option on the map."): not on
+	# the map, and their roads are dropped, so no trip goes to or through them.
+	var gone: Dictionary = _travel.get("left_out", {})
+	_places = (p.get("places", []) as Array).filter(func(pl): return not gone.has(str(pl.id)))
+	_routes = _routes.filter(func(rt): return not gone.has(str(rt.from)) and not gone.has(str(rt.to)))
 
 
 static func routes() -> Array:
@@ -236,6 +241,17 @@ static func edge_text(id: String) -> String:
 static func start() -> String:
 	_load()
 	return str(_travel.get("start", "Sanbi"))
+
+
+## Where a save that stands at `id` is: `id` itself, or for a place the game
+## leaves out (places.json travel.left_out) the place it names, or for one
+## it has no entry for at all, where a new game starts.
+static func here(id: String) -> String:
+	_load()
+	var gone: Dictionary = _travel.get("left_out", {})
+	if gone.has(id):
+		return str(gone[id])
+	return id if not place(id).is_empty() else start()
 
 
 static func pearls_per_circle() -> int:

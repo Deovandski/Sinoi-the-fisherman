@@ -231,6 +231,9 @@ static func progress(save: Dictionary, a: Dictionary) -> int:
 		# Only games still on the line: one that moved to land (#733) no longer counts.
 		var fish_games := FightCatalog.entries().map(func(e): return str(e.id))
 		value = (stats.get(stat, []) as Array).filter(func(m): return fish_games.has(str(m))).size()
+	elif stat == "places":
+		# Only places still on the map: one the game left out (Fork Point, places.json travel.left_out) no longer counts.
+		value = (stats.get(stat, []) as Array).filter(func(id): return not Travel.place(str(id)).is_empty()).size()
 	elif SETS.has(stat):
 		value = (stats.get(stat, []) as Array).size()
 	else:

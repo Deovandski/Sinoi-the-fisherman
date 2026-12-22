@@ -151,6 +151,9 @@ func apply_json(text: String, max_bytes := MAX_IMPORT_BYTES) -> Dictionary:
 		return out
 	data = _merge_defaults(parsed, default_data())
 	data["version"] = VERSION
+	# A save standing at a place the game left out (Fork Point, 2026-12-22)
+	# wakes at the place next to it (places.json travel.left_out).
+	data["location"] = Travel.here(str(data.get("location", "")))
 	changed.emit()
 	return {"ok": true, "message": tr("Save loaded.")}
 

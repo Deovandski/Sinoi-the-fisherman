@@ -57,9 +57,9 @@ def season_names() -> dict:
 
 
 def places() -> list:
-    """The places Sinoi can go (off-limits ones left out), A to Z by name."""
+    """The places Sinoi can go (off-limits ones and the ones the game leaves out, 'left_out', left out), A to Z by name."""
     p = _data("places.json")
-    off = p.get("travel", {}).get("off_limits", {})
+    off = {**p.get("travel", {}).get("off_limits", {}), **p.get("travel", {}).get("left_out", {})}
     return sorted((pl for pl in p.get("places", []) if pl["id"] not in off), key=lambda pl: pl["name"].lower())
 
 

@@ -14,6 +14,7 @@
 		"Tastyleaf, Ganyrami and Freeish got their ocean with the zones (Deovandski, 2026-12-10: 'yes. Ganyrami and Freeish share the same region'), so Freeish sails the same zones as Ganyrami, from the same coast.",
 		"'travel': where a new game starts and the price per circle (Deovandski, 2026-12-02; 5 pearls a circle is the Vraki campaign's price of passage on a merchant boat); on the 'main_roads', the roads between the kingdoms (Forway, Sanbi, Tolerideme, Freeish, and Gandew's road as far as Flatland, since Gandew is off limits), a circle costs 'main_road_pearls' (Deovandski, 2026-12-04, issue #260: '3 pearls for kingdom routes, 5 everything else'); main roads also have a campfire and a road inn at every circle (inns.json 'road').",
 		"Names go through tr().",
+		"'left_out' (Deovandski, 2026-12-22: \"Remove ForkPoint as a travel option on the map.\"): places the lore map has, and routes.json's roads still reach (tools/world_map.py writes them from the lore), that the game leaves out: not drawn on the map, not a place to go, never passed through, and their roads are dropped when the game reads routes.json (Travel._load). Each names where a save standing there is moved to (Travel.here()). Its entry below stays as it was, so taking the line out brings it back.",
 		"'off_limits': places Sinoi never travels to, and never passes through, and why: 'danger' (Deovandski, 2026-12-03, issue #131: Hifuna is too dangerous for him; Bahyum too, issue #200; Aldemeri, issue #204), 'cold' or 'hot' (Deovandski, 2026-12-03, issue #200: Fuhrair and Old Fuhrair are too cold for him; Gandew, Sundeath and Endlessboil too hot).",
 		"The map's pop-up shows him scared, freezing or sweating.",
 		"'ways' (issue #279, reworked in #282; Deovandski, 2026-12-05: 'Instead of walk, have \"Public Wagon\" or whatever the name for the public transport the kingdom offers.",
@@ -51,6 +52,9 @@
 			{"between": ["Forway", "Bahyum"], "why": "sinoi", "about": "Forway to Tolerideme goes by Waterfall, never by Bahyum (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there."},
 			{"between": ["Bahyum", "Tolerideme"], "why": "sinoi", "about": "The other half of the Bahyum road (#777)."}
 		],
+		"left_out": {
+			"Fork Point": "Minala"
+		},
 		"off_limits": {
 			"Hifuna": "danger",
 			"Bahyum": "danger",
