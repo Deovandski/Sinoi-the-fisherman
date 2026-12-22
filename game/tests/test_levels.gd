@@ -15,6 +15,7 @@ func _init() -> void:
 	_test_arriving()
 	_test_elevator()
 	_test_cliff_walk()
+	_test_crossing_on_trips()
 	_test_other_places()
 	if _failures == 0:
 		print("LEVELS OK")
@@ -91,6 +92,39 @@ func _test_cliff_walk() -> void:
 	save.play.bar_used = 0.0
 	r = Levels.walk(save, "Waterfall")
 	_check(not bool(r.ok) and str(r.reason) == "energy" and Levels.current(save, "Waterfall") == "lower", "not with too little energy for the climb")
+
+
+## A trip that goes up or down the cliff on the way (World Lore Q&A › Travel,
+## Q12): the elevator's fare on the road's price, or on foot the Cliff Walk's
+## energy and time; a trip that only arrives at Waterfall pays nothing more.
+func _test_crossing_on_trips() -> void:
+	var save := _save()
+	save.location = "Sanbi"
+	var through := Travel.find("Sanbi", "Tolerideme")
+	_check(Levels.crossings(save, through).size() == 1 and str(Levels.crossings(save, through)[0].to) == "upper", "Sanbi to Tolerideme goes up at Waterfall")
+	_check(Travel.price_for(save, through, "shared") == Travel.price(through) + 20, "the shared boat's fare and the elevator's 20")
+	_check(Travel.price_for(save, through, "merchant") == 0, "a merchant's ride stays free")
+	var into := Travel.find("Sanbi", "Waterfall")
+	_check(Levels.crossings(save, into).is_empty() and Travel.price_for(save, into, "shared") == Travel.price(into), "only arriving: no elevator")
+	var walk := Travel.cliff_walk(save, through, "walk")
+	_check(Travel.price_for(save, through, "walk") == 0 and is_equal_approx(float(walk.bars), 3.0) and is_equal_approx(float(walk.minutes), 240.0), "on foot: free, 3 bars and about 4 hours up")
+	var clock := TimeKeeper.minute(save)
+	var energy := int(save.play.energy)
+	var r := Travel.go(save, "Tolerideme", "walk")
+	_check(bool(r.ok) and int(save.play.energy) == energy - 3 and is_equal_approx(fposmod(TimeKeeper.minute(save) - clock, TimeKeeper.DAY), 240.0), "the climb is spent setting out")
+	var tired := _save()
+	tired.location = "Sanbi"
+	tired.play.energy = 2
+	tired.play.bar_used = 0.0
+	r = Travel.go(tired, "Tolerideme", "walk")
+	_check(not bool(r.ok) and str(r.reason) == "energy" and str(tired.location) == "Sanbi", "not on foot without the energy for the climb")
+	# Setting out from Waterfall: the road's level, not the one he's on.
+	var up := _save()
+	up.play.level = "upper"
+	var down := Travel.find("Waterfall", "Sanbi")
+	_check(Levels.crossings(up, down).size() == 1 and Travel.price_for(up, down, "shared") == Travel.price(down) + Levels.fare(up, "Waterfall"), "from the Upper Docks to Sanbi: down the elevator first")
+	up.play.level = "lower"
+	_check(Levels.crossings(up, down).is_empty(), "from the Lower Docks: straight on")
 
 
 ## Everywhere else nothing changes.

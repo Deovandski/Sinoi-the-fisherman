@@ -512,14 +512,44 @@ static func extra_night_every(id: String) -> int:
 
 ## What the trip costs Sinoi going `way_id`: the fare times the way's (and,
 ## riding, his Egua's cut: eguas.json), plus the way's per-circle extra (an
-## escort's pay). Issues #279 and #282.
+## escort's pay). Issues #279 and #282. Going up or down Waterfall's cliff on
+## the way, the elevator's fare too (Levels.crossings; on foot he climbs the
+## Cliff Walk for free, and a merchant's ride is free).
 static func price_for(save: Dictionary, trip: Dictionary, way_id := DEFAULT_WAY) -> int:
+	return price_on_road(save, trip, way_id) + elevator_fares(save, trip, way_id)
+
+
+## The trip's fare without the elevators (what the ways' fares multiply).
+static func price_on_road(save: Dictionary, trip: Dictionary, way_id := DEFAULT_WAY) -> int:
 	var w := way(way_id)
 	var fare := price(trip) * float(w.get("fare", 1.0))
 	if bool(w.get("egua", false)):
 		fare *= Egua.fare_factor(save)
 	var escort := ForwayEscort.price(trip) if ForwayEscort.booked(save) else 0   # issue #968
 	return roundi(fare) + int(w.get("per_circle", 0)) * int(trip.get("circles", 0)) + escort
+
+
+## The elevators' fares on the trip going `way_id` (0 on foot or with a merchant).
+static func elevator_fares(save: Dictionary, trip: Dictionary, way_id := DEFAULT_WAY) -> int:
+	if way_id == "walk" or way_id == "merchant":
+		return 0
+	return Levels.crossing_fares(save, trip)
+
+
+## On foot, the Cliff Walk's climb on the trip: {"minutes", "bars"} (zeros
+## otherwise, or with no cliff on the way).
+static func cliff_walk(save: Dictionary, trip: Dictionary, way_id := DEFAULT_WAY) -> Dictionary:
+	if way_id != "walk":
+		return {"minutes": 0.0, "bars": 0.0}
+	return Levels.crossing_walk(save, trip)
+
+
+## Whether he has the energy for the trip's Cliff Walk (true with none).
+static func can_climb(save: Dictionary, trip: Dictionary, way_id := DEFAULT_WAY) -> bool:
+	var bars := float(cliff_walk(save, trip, way_id).bars)
+	if bars <= 0.0 or not save.has("play"):
+		return true
+	return float(save.play.get("energy", 0)) - 1.0 + TimeKeeper.bar_left(save) >= bars
 
 
 ## The chance of an encounter is cut by this much on this way (the guards;
@@ -552,8 +582,10 @@ static func _read(path: String) -> Dictionary:
 
 ## Travels to `to` from the save's current place, paying the price from its
 ## pearls: {"ok": true, "trip": ...} or {"ok": false, "reason": "no_route" |
-## "here" | "pearls" | "off_limits", "trip": ...}. Changes `save`
-## (SaveManager.data) only when ok.
+## "here" | "pearls" | "energy" | "off_limits", "trip": ...}. Changes `save`
+## (SaveManager.data) only when ok. On foot past Waterfall's cliff he climbs
+## the Cliff Walk first: its energy is spent and its hours pass ("energy" if
+## he hasn't enough for it; the result's "outcome" is what a new day brought).
 static func go(save: Dictionary, to: String, way_id := DEFAULT_WAY) -> Dictionary:
 	var here := str(save.get("location", start()))
 	if here == to:
@@ -566,6 +598,13 @@ static func go(save: Dictionary, to: String, way_id := DEFAULT_WAY) -> Dictionar
 	var cost := price_for(save, trip, way_id)
 	if int(save.get("pearls", 0)) < cost:
 		return {"ok": false, "reason": "pearls", "trip": trip}
+	if not can_climb(save, trip, way_id):
+		return {"ok": false, "reason": "energy", "trip": trip}
+	var climb := cliff_walk(save, trip, way_id)
+	var outcome := ""
+	if save.has("play") and float(climb.bars) > 0.0:
+		TimeKeeper.spend(save, float(climb.bars))
+		outcome = str(TimeKeeper.advance(save, float(climb.minutes)).get("outcome", ""))
 	save["pearls"] = int(save.get("pearls", 0)) - cost
 	ForwayEscort.set_off(save)   # a booked Forway escort goes with him (issue #968)
 	if way_id == "merchant":
@@ -580,7 +619,7 @@ static func go(save: Dictionary, to: String, way_id := DEFAULT_WAY) -> Dictionar
 		Achievements.count(save, "boat_trips")
 	if not (save.get("play", {}).get("egua", {}) as Dictionary).is_empty():
 		Achievements.count(save, "egua_rides")
-	return {"ok": true, "trip": trip}
+	return {"ok": true, "trip": trip, "outcome": outcome}
 
 
 ## Where Sinoi can fish at a place: [{kind, spot}], kind = shore, lake, river

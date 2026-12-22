@@ -1325,6 +1325,10 @@ msgstr "夜、山の湖の浅瀬に灰色の馬が立っている。触るな。
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
 msgstr "酒場で、シノイは %s へ向かう商人たちの話を耳にする。荷馬車に空きがあり、ただで乗せてくれるという。"
 
+#, c-format
+msgid "At Waterfall he takes the Cliff Walk, free but about %d minutes and %s energy bars."
+msgstr ""
+
 msgid "Automatic"
 msgstr "自動"
 
@@ -10846,6 +10850,10 @@ msgstr "クムルソが放つかすかな緑の光が、その皮の切れ端に
 msgid "The Fallen Tree"
 msgstr "フォールンツリー"
 
+#, c-format
+msgid "The fare counts Waterfall's elevator: %d pearls."
+msgstr ""
+
 #. data/junk.json: junk_magatum_belly.lore (a line about it)
 msgid "The fatty cut; the most expensive part of any fish in Sanbi."
 msgstr "脂ののった部位。サンビではどの魚でも一番高い部分。"
@@ -11618,6 +11626,9 @@ msgstr "遅すぎ！上の箱を押さえて加速。"
 
 msgid "Too soon!"
 msgstr "早すぎ！"
+
+msgid "Too tired for the Cliff Walk"
+msgstr ""
 
 msgid "Too tired! It slipped off"
 msgstr "疲れすぎ！逃げられた"

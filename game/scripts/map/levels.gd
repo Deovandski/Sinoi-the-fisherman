@@ -8,6 +8,7 @@ class_name Levels
 ##
 ##   Levels.fishing_here(save, "Waterfall")   # the fishing entries of his level
 ##   Levels.ride(save)                         # {"ok": true} or {"ok": false, "reason": "pearls"}
+##   Levels.crossings(save, trip)              # where a trip goes up or down on the way
 
 
 ## The place's levels ({} for a place that has none).
@@ -112,3 +113,66 @@ static func walk(save: Dictionary, place: String) -> Dictionary:
 	save.play.level = other(current(save, place))
 	var moved := TimeKeeper.advance(save, float(cost.get("minutes", 0)))
 	return {"ok": true, "reason": "", "outcome": str(moved.get("outcome", ""))}
+
+
+## The level a road from `place` to `neighbor` leaves from (and a road from
+## `neighbor` arrives at): Waterfall's Upper Docks for Tolerideme and
+## Wingarest, the Lower Docks for the rest. "" at a place with no levels.
+static func side(place: String, neighbor: String) -> String:
+	var lv := of(place)
+	if lv.is_empty():
+		return ""
+	return str(lv.get("from", {}).get(neighbor, lv.get("default", "lower")))
+
+
+## Where a trip goes up or down a place's cliff on the way (World Lore Q&A ›
+## Travel, T9 and Q12; Deovandski, 2026-12-22: "Yes on this, with the stairs
+## taking longer and costing energy"): at the start, when the road leaves
+## from the other level than the one he's on, and at a place he passes
+## through, when the road out leaves from the other level than the road in
+## arrived at. [{"place", "to" (the level he goes to)}]; a trip that ends at
+## the place changes nothing (he arrives where his road does).
+static func crossings(save: Dictionary, trip: Dictionary) -> Array:
+	var out := []
+	var legs: Array = trip.get("legs", [])
+	if legs.is_empty():
+		return out
+	var start := str(trip.get("from", ""))
+	if has_levels(start):
+		var leave := side(start, str(legs[0].to))
+		if current(save, start) != leave:
+			out.append({"place": start, "to": leave})
+	for i in range(legs.size() - 1):
+		var at := str(legs[i].to)
+		if not has_levels(at):
+			continue
+		var came := side(at, str(legs[i].from))
+		var goes := side(at, str(legs[i + 1].to))
+		if came != goes:
+			out.append({"place": at, "to": goes})
+	return out
+
+
+## The elevators' fares for a trip's crossings: his fare and his fish as
+## goods at each (without a game under way, the person's fare alone).
+static func crossing_fares(save: Dictionary, trip: Dictionary) -> int:
+	var total := 0
+	for c in crossings(save, trip):
+		if save.has("play"):
+			total += fare(save, str(c.place))
+		else:
+			total += int(of(str(c.place)).get("elevator", {}).get("pearls", 20))
+	return total
+
+
+## The Cliff Walk on foot for a trip's crossings: {"minutes", "bars"}, about
+## 4 hours and 3 bars for each climb up, 2.5 hours and a bar down.
+static func crossing_walk(save: Dictionary, trip: Dictionary) -> Dictionary:
+	var minutes := 0.0
+	var bars := 0.0
+	for c in crossings(save, trip):
+		var way := "up" if str(c.to) == "upper" else "down"
+		var cost: Dictionary = of(str(c.place)).get("walk", {}).get(way, {})
+		minutes += float(cost.get("minutes", 0))
+		bars += float(cost.get("bars", 0.0))
+	return {"minutes": minutes, "bars": bars}

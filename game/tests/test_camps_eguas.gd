@@ -167,19 +167,20 @@ func _test_egua_market() -> void:
 func _test_ways() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	var trip := Travel.find("Sanbi", "Tolerideme")
-	var shared := Travel.price_for(save, trip, "shared")
-	_check(shared == Travel.price(trip), "the shared wagon costs the plain fare")
-	_check(Travel.price_for(save, trip, "private") == roundi(shared * 1.6) + 8 * int(trip.circles), "the private wagon: 1.6 times, plus the escort's 8 a circle")
+	var lift := Travel.elevator_fares(save, trip, "shared")   # up Waterfall's cliff on the way (Q12)
+	var shared := Travel.price_for(save, trip, "shared") - lift
+	_check(lift == 20 and shared == Travel.price(trip), "the shared wagon costs the plain fare, plus the elevator")
+	_check(Travel.price_for(save, trip, "private") == roundi(shared * 1.6) + 8 * int(trip.circles) + lift, "the private wagon: 1.6 times, plus the escort's 8 a circle")
 	_check(Travel.encounter_cut(save, "private") > 0.0 and Travel.encounter_cut(save, "shared") == 0.0, "the private wagon's guards keep some trouble off")
 	Egua.give(save, "child")
-	_check(Travel.price_for(save, trip, "ride") == roundi(shared * 0.5), "a child Egua halves the fare")
-	_check(Travel.price_for(save, trip, "ride_escort") == roundi(shared * 0.5) + 8 * int(trip.circles), "but not the escort's pay")
-	_check(Travel.price_for(save, trip, "shared") == shared, "the shared wagon's fare isn't cut")
+	_check(Travel.price_for(save, trip, "ride") == roundi(shared * 0.5) + lift, "a child Egua halves the fare")
+	_check(Travel.price_for(save, trip, "ride_escort") == roundi(shared * 0.5) + 8 * int(trip.circles) + lift, "but not the escort's pay")
+	_check(Travel.price_for(save, trip, "shared") == shared + lift, "the shared wagon's fare isn't cut")
 	Egua.give(save, "adult")
-	_check(Travel.price_for(save, trip, "ride") == 0, "an adult Egua rides free")
+	_check(Travel.price_for(save, trip, "ride") == lift, "an adult Egua rides free, and its rider pays the elevator")
 	save.pearls = 1000
 	var gone := Travel.go(save, "Tolerideme", "ride_escort")
-	_check(gone.ok and int(save.pearls) == 1000 - 8 * int(trip.circles), "riding with an escort pays the escort")
+	_check(gone.ok and int(save.pearls) == 1000 - 8 * int(trip.circles) - lift, "riding with an escort pays the escort")
 
 
 func _test_leftovers() -> void:
