@@ -397,6 +397,16 @@
 			"tuning": {"most": [2, 4], "every": [1.35, 0.75], "dip": [0.65, 0.36], "window": [0.95, 0.55], "nibble": [0, 0.35], "fill": [0.09, 0.065], "drain": [0.05, 0.08]}
 		},
 		{
+			"id": "down_and_back",
+			"name": "Down and Back",
+			"script": "res://scripts/fight/modes/down_and_back.gd",
+			"fingers": 1,
+			"kind": "timing",
+			"gap": 0,
+			"hint": "Hold to lower the bait past the slime, let go to bring it up. Every nibble down there is worth more, but none count until you're back up. Don't stay until the webs close.",
+			"tuning": {"sink": [0.9, 1.0], "rise": [1.25, 1.25], "arms": [1, 2], "sway": [1.7, 2.5], "slime": [8, 9.5], "nibble": [0.55, 0.62], "creep": [0.95, 0.72], "bite": [0.05, 0.056], "more": 0.4, "idle": [0.02, 0.03], "drain": [0.06, 0.1]}
+		},
+		{
 			"id": "net_it",
 			"name": "Net It",
 			"script": "res://scripts/fight/modes/net_it.gd",

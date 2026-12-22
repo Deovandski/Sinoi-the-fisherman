@@ -236,6 +236,8 @@ The mini game review of 2026-12-22 found 26 fishing games next to 45 land and cr
 | Samiena | Line Guard | Pump and Reel | up to 3.5 m of shark |
 | Hotasol | Scale Colours | Four Rods | the shallows light up with them |
 | Piraspa | Shadow Taps | Four Rods | one smells blood and the whole school knows it |
+| Nutaranha | Deep Drop | Down and Back | it spins sticky webs in the Deep and waits |
+| Bozumola | Shadow Taps | Down and Back | an octopus's ink and sucker cheeks |
 
 ## The fish test screen
 

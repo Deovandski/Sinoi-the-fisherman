@@ -284,6 +284,17 @@ From the mini game review of 2026-12-22 (item N5), approved by Deovandski ("go f
 
 ![Four Rods in the LCD and full-colour looks: four floats at different dips, one on its third dip with its ring running down.](img/2026-12-22-four-rods.png)
 
+## Down and Back ([#1028](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1028))
+
+From the mini game review of 2026-12-22 (item N6), approved by Deovandski ("go for it all"). The only game where you choose when to stop. Mode id `down_and_back`.
+- **How it plays:** hold to lower the bait past slime swaying across the way, down to the big one. Every nibble there is worth more than the last, but none count until the line is back at the top ("Banked!"). The webs close in from both sides, a step at a time and never quite evenly; at the fifth step, or on touching the slime, the bait is tangled and its nibbles are lost.
+- **Harder:** two lots of slime, quicker webs and slower nibbles.
+- **Touch, mouse, controller:** one finger, held or lifted (a Timing game, played at a fixed spot on a mouse and a controller, #600). **Generous timing** slows the webs.
+- **Which fish:** the Nutaranha's Deep Drop and the Bozumola's Shadow Taps gave way: small shadows in lanes suit small schooling fish better than a 3 m one.
+- **Balance** (the CPU player, 6 fights a cell): 15 to 27 seconds up to difficulty 2 and at skill 8 and 10 everywhere; at 10, one in six at skill 0 and four at skill 5. Claude's first numbers in `fight_modes.json`.
+
+![Down and Back in the LCD and full-colour looks: the bait among the nibbles at the bottom, with the webs closing in from both sides.](img/2026-12-22-down-and-back.png)
+
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.

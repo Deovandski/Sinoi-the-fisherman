@@ -204,8 +204,8 @@ msgid "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its bla
 msgstr ""
 
 #. data/fish.json: nutaranha.description
-msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
-msgstr "深海织网者。用钩子穿过它旋转的网，再把鱼饵引下去找它。"
+msgid "A deep-sea web spinner. Cut through its web, then drop a bait past the rest and get back out."
+msgstr ""
 
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
@@ -396,8 +396,8 @@ msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "沉甸甸的底栖鱼。把鱼饵落到它身边，再把它拉上来。"
 
 #. data/fish.json: bozumola.description
-msgid "A heavy-souled sunfish. Steer the lure down to it, tap through its ink, then reel up the weight."
-msgstr "灵魂沉重的翻车鱼。把鱼饵引下去找它，点穿它的墨汁，再把这份重量收上来。"
+msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
+msgstr ""
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -1519,6 +1519,9 @@ msgstr "强盗的假信号"
 msgid "Banhia Traveler's Inn"
 msgstr "巴尼亚旅人旅馆"
 
+msgid "Banked!"
+msgstr ""
+
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
 msgstr "原木"
@@ -1878,6 +1881,9 @@ msgstr "断了"
 #, c-format
 msgid "Bring %s: %s"
 msgstr "带来%s：%s"
+
+msgid "Bring it up"
+msgstr ""
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "一次把一份委托要的东西全带来，福威就按市价的三倍付钱。每个月都有新委托。"
@@ -3136,6 +3142,10 @@ msgstr "完成：%d 场，用时 %d 秒。"
 #. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Don't bite me… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Don’bi’me’…"
 msgstr "别’咬’我’…"
+
+#. data/fight_modes.json: down_and_back.name
+msgid "Down and Back"
+msgstr ""
 
 #. data/fish.json: nutaranha.lore
 msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
@@ -5334,8 +5344,15 @@ msgstr "按住把网收拢"
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "按住把网收拢，拖到要抛的地方再松手：弧线越长，网张得越开。趁鱼群的影子在圈里时收网。"
 
+msgid "Hold to go down"
+msgstr ""
+
 #. data/fight_modes.json: bow_to_it.hint
 msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
+
+#. data/fight_modes.json: down_and_back.hint
+msgid "Hold to lower the bait past the slime, let go to bring it up. Every nibble down there is worth more, but none count until you're back up. Don't stay until the webs close."
 msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
@@ -7470,6 +7487,9 @@ msgstr "一次只能借一笔，每天 %d%%，和所有契约一样用血签字�
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "本地区只能借一笔，每天 %d%%，用血签名。不从你的买卖里抽成：%d 天内在这里全部还清。"
+
+msgid "One more nibble?"
+msgstr ""
 
 #. data/fish.json: piraspa.lore
 msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
@@ -10419,6 +10439,9 @@ msgstr "先和它们说话"
 
 msgid "Tangle!"
 msgstr "缠住了！"
+
+msgid "Tangled!"
+msgstr ""
 
 msgid "Tap"
 msgstr "点击"

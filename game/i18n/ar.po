@@ -204,8 +204,8 @@ msgid "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its bla
 msgstr ""
 
 #. data/fish.json: nutaranha.description
-msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
-msgstr "ناسج شباك في أعماق البحر. اعلق الخطّاف عبر شبكتها الدوّارة، ثم أنزل الطُّعم إليها."
+msgid "A deep-sea web spinner. Cut through its web, then drop a bait past the rest and get back out."
+msgstr ""
 
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
@@ -396,8 +396,8 @@ msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "سمكة قاع ثقيلة. أنزل الطُّعم بقربها، ثم اسحبها للأعلى."
 
 #. data/fish.json: bozumola.description
-msgid "A heavy-souled sunfish. Steer the lure down to it, tap through its ink, then reel up the weight."
-msgstr "سمكة شمس ثقيلة الروح. أنزل الطُّعم إليها، وانقر عبر حبرها، ثم ارفع ذلك الثقل."
+msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
+msgstr ""
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -1544,6 +1544,9 @@ msgstr "خدعة لصوص"
 msgid "Banhia Traveler's Inn"
 msgstr "نُزل المسافر في بانيا"
 
+msgid "Banked!"
+msgstr ""
+
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
 msgstr "خشب عارٍ"
@@ -1903,6 +1906,9 @@ msgstr "انقطع"
 #, c-format
 msgid "Bring %s: %s"
 msgstr "أحضِر %s: %s"
+
+msgid "Bring it up"
+msgstr ""
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "أحضر لي كل ما في طلب واحد دفعة واحدة، وتدفع فورواي ثلاثة أضعاف سعر سوقها. طلبات جديدة كل شهر."
@@ -3321,6 +3327,10 @@ msgstr "انتهى: %d نزالًا في %d ث."
 #. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Don't bite me… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Don’bi’me’…"
 msgstr "ما’تعَضّني’ش’…"
+
+#. data/fight_modes.json: down_and_back.name
+msgid "Down and Back"
+msgstr ""
 
 #. data/fish.json: nutaranha.lore
 msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
@@ -5564,8 +5574,15 @@ msgstr "اضغط مطولًا لتجمع الشبكة"
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "اضغط مطولًا لتجمع الشبكة، واسحب إلى حيث ترميها ثم اترك: القوس الأطول يفردها أوسع. أغلقها ما دامت ظلال السرب داخل الحلقة."
 
+msgid "Hold to go down"
+msgstr ""
+
 #. data/fight_modes.json: bow_to_it.hint
 msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
+
+#. data/fight_modes.json: down_and_back.hint
+msgid "Hold to lower the bait past the slime, let go to bring it up. Every nibble down there is worth more, but none count until you're back up. Don't stay until the webs close."
 msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
@@ -7725,6 +7742,9 @@ msgstr "قرض واحد في كل مرة، %d%% في اليوم، يُوقَّع
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "قرض واحد في هذه المنطقة، %d%% يوميًا، موقَّع بالدم. لا يؤخذ شيء من مبيعاتك: سدّده كله هنا خلال %d يومًا."
+
+msgid "One more nibble?"
+msgstr ""
 
 #. data/fish.json: piraspa.lore
 msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
@@ -10724,6 +10744,9 @@ msgstr "كلّمهم أولًا"
 
 msgid "Tangle!"
 msgstr "تشابك!"
+
+msgid "Tangled!"
+msgstr ""
 
 msgid "Tap"
 msgstr "انقر"

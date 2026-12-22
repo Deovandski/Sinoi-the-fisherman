@@ -204,8 +204,8 @@ msgid "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its bla
 msgstr ""
 
 #. data/fish.json: nutaranha.description
-msgid "A deep-sea web spinner. Hook it through its spinning web, then steer the lure down to it."
-msgstr "Kẻ giăng lưới dưới biển sâu. Móc nó qua tấm lưới xoay, rồi dẫn mồi xuống tới nó."
+msgid "A deep-sea web spinner. Cut through its web, then drop a bait past the rest and get back out."
+msgstr ""
 
 #. data/fish.json: ptaina.description
 msgid "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in."
@@ -396,8 +396,8 @@ msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "Một loài cá đáy nặng nề. Thả mồi xuống cạnh nó, rồi kéo nó lên."
 
 #. data/fish.json: bozumola.description
-msgid "A heavy-souled sunfish. Steer the lure down to it, tap through its ink, then reel up the weight."
-msgstr "Cá mặt trăng linh hồn nặng nề. Dẫn mồi xuống tới nó, chạm xuyên qua mực của nó, rồi kéo cả khối nặng ấy lên."
+msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
+msgstr ""
 
 #. data/road_events.json: bagarisa_herd.text (an event on the road; kid friendly, plain words)
 msgid "A herd of Bagarisa blocks the road. They smell terrible and don't want to move."
@@ -1519,6 +1519,9 @@ msgstr "Trò lừa của cướp"
 msgid "Banhia Traveler's Inn"
 msgstr "Quán trọ Lữ Khách Banhia"
 
+msgid "Banked!"
+msgstr ""
+
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
 msgstr "Gỗ mộc"
@@ -1878,6 +1881,9 @@ msgstr "Đứt"
 #, c-format
 msgid "Bring %s: %s"
 msgstr "Mang %s: %s"
+
+msgid "Bring it up"
+msgstr ""
 
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr "Mang cho tôi đủ một yêu cầu một lần, và Forway trả gấp ba giá chợ. Mỗi tháng có yêu cầu mới."
@@ -3136,6 +3142,10 @@ msgstr "Xong: %d trận trong %d giây."
 #. data/road_lines.json: Sinoi mumbles on the road (ride). It means: Don't bite me… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Don’bi’me’…"
 msgstr "Đừng’cắn’tao’…"
+
+#. data/fight_modes.json: down_and_back.name
+msgid "Down and Back"
+msgstr ""
 
 #. data/fish.json: nutaranha.lore
 msgid "Down in the Deep, where there's no light, something spins sticky webs and waits. Haul one up and the whole boat gets slimed."
@@ -5334,8 +5344,15 @@ msgstr "Giữ để gom lưới"
 msgid "Hold to gather the net, drag where to throw it and let go: a longer arc spreads it wider. Close it while the school's shadows are inside the ring."
 msgstr "Giữ để gom lưới, kéo về chỗ muốn quăng rồi thả: đường cong dài hơn làm lưới tung rộng hơn. Đóng lưới khi bóng đàn cá nằm trong vòng."
 
+msgid "Hold to go down"
+msgstr ""
+
 #. data/fight_modes.json: bow_to_it.hint
 msgid "Hold to keep the line tight. When the fish leaps, let go so it can't throw the hook, then hold again as it splashes down."
+msgstr ""
+
+#. data/fight_modes.json: down_and_back.hint
+msgid "Hold to lower the bait past the slime, let go to bring it up. Every nibble down there is worth more, but none count until you're back up. Don't stay until the webs close."
 msgstr ""
 
 #. data/fight_modes.json: cast_length.hint
@@ -7470,6 +7487,9 @@ msgstr "Mỗi lần chỉ một khoản vay, %d%% mỗi ngày, ký bằng máu n
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr "Mỗi vùng một khoản vay, %d%% mỗi ngày, ký bằng máu. Không trích gì từ tiền bán của bạn: trả hết ở đây trong %d ngày."
+
+msgid "One more nibble?"
+msgstr ""
 
 #. data/fish.json: piraspa.lore
 msgid "One smells blood and the whole school knows it. In the Cruro swamps, you don't dangle your feet."
@@ -10419,6 +10439,9 @@ msgstr "Nói chuyện với chúng trước"
 
 msgid "Tangle!"
 msgstr "Rối dây!"
+
+msgid "Tangled!"
+msgstr ""
 
 msgid "Tap"
 msgstr "Chạm"
