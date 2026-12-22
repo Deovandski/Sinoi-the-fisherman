@@ -16,6 +16,7 @@ func _initialize() -> void:
 	_test_ways()
 	_test_villages()
 	_test_fork_point_left_out()
+	_test_boat_past_fork_point()
 	print("All waterway tests passed." if _fails == 0 else "%d waterway test(s) FAILED." % _fails)
 	quit(1 if _fails > 0 else 0)
 
@@ -97,3 +98,14 @@ func _test_fork_point_left_out() -> void:
 	_check(Achievements.progress(save, port) == before, "a visit to Fork Point no longer counts toward Every Port")
 	Achievements.add_to_set(save, "places", "Minala")
 	_check(Achievements.progress(save, port) == before + 1, "a visit to Minala still does")
+
+
+## The boat from Minala to Forway passes Fork Point without stopping, so the
+## trip stays 4 circles (Deovandski, 2026-12-22, HusbandOutWorld World Lore
+## Q&A › World Map, M28: "4) ok"): 3 up the river, then Fork Point's 1 to
+## Forway, as one road (Travel._pass_through), never 10 by Deltacross.
+func _test_boat_past_fork_point() -> void:
+	var by_boat := Travel.find("Minala", "Forway")
+	_check(int(by_boat.get("circles", 0)) == 4 and (by_boat.get("legs", []) as Array).size() == 1, "Minala to Forway is one road of 4 circles, past Fork Point")
+	_check(Travel.circles("Minala", "Forway").size() == 4, "its 4 circles are on the map")
+	_check(Travel.water(by_boat) != "none", "it goes by boat")

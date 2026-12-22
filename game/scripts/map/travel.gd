@@ -51,7 +51,55 @@ static func _load() -> void:
 	# the map, and their roads are dropped, so no trip goes to or through them.
 	var gone: Dictionary = _travel.get("left_out", {})
 	_places = (p.get("places", []) as Array).filter(func(pl): return not gone.has(str(pl.id)))
+	var through := _pass_through(_routes, gone)
 	_routes = _routes.filter(func(rt): return not gone.has(str(rt.from)) and not gone.has(str(rt.to)))
+	_routes.append_array(through)
+
+
+## The roads on through a place the game leaves out (Deovandski, 2026-12-22,
+## HusbandOutWorld World Lore Q&A › World Map, M28: the boat from Minala to
+## Forway "passes Fork Point without stopping, so it stays 4"): a place left
+## out with two roads gets one road joining their other ends, its circles the
+## two roads' circles in order, so the trip keeps its length. It names the place
+## it passes ("passes") and takes the region of the longer part.
+static func _pass_through(all: Array, gone: Dictionary) -> Array:
+	var out := []
+	for id in gone:
+		var mine := all.filter(func(rt): return str(rt.from) == str(id) or str(rt.to) == str(id))
+		if mine.size() != 2:
+			continue
+		var a: Dictionary = _toward(mine[0], str(id), true)
+		var b: Dictionary = _toward(mine[1], str(id), false)
+		if str(a.from) == str(b.to):
+			continue
+		var r := {"from": a.from, "to": b.to, "circles": int(a.circles) + int(b.circles),
+			"look": "%s, then %s" % [a.get("look", ""), b.get("look", "")], "passes": str(id),
+			"region": a.get("region", "") if int(a.circles) >= int(b.circles) else b.get("region", "")}
+		if a.get("village", false) or b.get("village", false):
+			r.village = true
+		var pa: Array = a.get("path", [])
+		var pb: Array = b.get("path", [])
+		if not pa.is_empty() and not pb.is_empty():
+			r.path = pa.slice(0, pa.size() - 1) + pb.slice(1)
+		for k in ["looks", "danger", "hash", "factions", "water", "lands"]:
+			if a.has(k) and b.has(k):
+				r[k] = (a[k] as Array) + (b[k] as Array)
+		out.append(r)
+	return out
+
+
+## Route `r` turned so that it ends at `id` (`to_it`) or starts there: its
+## path and every list kept circle by circle are turned round with it.
+static func _toward(r: Dictionary, id: String, to_it: bool) -> Dictionary:
+	if (str(r.to) == id) == to_it:
+		return r
+	var t := r.duplicate(true)
+	t.from = r.to
+	t.to = r.from
+	for k in ["path", "looks", "danger", "hash", "factions", "water", "lands"]:
+		if t.has(k):
+			(t[k] as Array).reverse()
+	return t
 
 
 static func routes() -> Array:
