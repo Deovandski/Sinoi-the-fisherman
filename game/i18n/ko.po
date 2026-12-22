@@ -1219,6 +1219,9 @@ msgstr "올빼미 눈의 밤 물고기. 얼음 아래에서 까딱여 올리고,
 msgid "An urban legend in Forway's ranks. Staying polite under their gaze is all anyone can do."
 msgstr "포웨이 내부의 도시 전설. 그들의 시선 아래에서 예의를 지키는 것 말고는 할 수 있는 게 없다."
 
+msgid "Animals"
+msgstr ""
+
 msgid "Any lake"
 msgstr "어느 호수든"
 
@@ -1240,6 +1243,9 @@ msgstr "어느 물가든"
 #. data/achievements.json: all_weathers.name
 msgid "Any Weather"
 msgstr "어떤 날씨든"
+
+msgid "Approved"
+msgstr ""
 
 msgid "Aquamarine"
 msgstr "아쿠아마린"
@@ -1503,6 +1509,13 @@ msgstr "나간 볼: %s"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: The balls are jingling. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ball’s’jinglin’"
 msgstr "볼’이’짤’랑’짤’랑’"
+
+msgid "Bandits"
+msgstr ""
+
+#, c-format
+msgid "Bandits %d, nature %d, Hash band %d"
+msgstr ""
 
 #. data/road_events.json: aldemeri_bandits.text (an event on the road; kid friendly, plain words)
 msgid "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle."
@@ -2310,6 +2323,10 @@ msgstr "밑밥 뿌리기"
 #, c-format
 msgid "Circle %d of %d · %s"
 msgstr "원 %d / %d · %s"
+
+#, c-format
+msgid "Circle %d of %d, %s to %s"
+msgstr ""
 
 msgid "Clash!"
 msgstr "충돌!"
@@ -4894,6 +4911,9 @@ msgstr "해시 보주몰라"
 msgid "Hash Cocona"
 msgstr "해시 코코나"
 
+msgid "Hash creatures"
+msgstr ""
+
 #. data/fish.json: hash_dugoshi.name
 msgid "Hash Dugoshi"
 msgstr "해시 두고시"
@@ -5504,6 +5524,10 @@ msgstr "세이브 가져오기"
 #, c-format
 msgid "In %s."
 msgstr "%s에서."
+
+#, c-format
+msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
+msgstr ""
 
 msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
 msgstr "싸울 때는 {btn:stick1}(으)로 손가락 1을, {btn:stick2}(으)로 손가락 2를 움직여요. 싸움 밖에서는 {btn:stick2}이(가) 포인터를 움직여요. 아래 버튼을 누른 뒤 새 버튼을 누르세요."
@@ -6237,6 +6261,10 @@ msgstr "등대지기 근무"
 msgid "Likelier in: %s"
 msgstr "자주 생기는 때: %s"
 
+#, c-format
+msgid "Likeliest: %s"
+msgstr ""
+
 #. data/inns.json: names.Sanbi.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Lime White Hotel"
 msgstr "석회빛 흰 호텔"
@@ -6961,6 +6989,9 @@ msgstr "밤눈 젤"
 msgid "Night-sight gel under his eyes."
 msgstr "눈 밑에 밤눈 젤."
 
+msgid "Nights"
+msgstr ""
+
 msgid "Nighttime"
 msgstr "밤"
 
@@ -7040,6 +7071,9 @@ msgstr "아직 퀘스트가 없어요. 일이 생기면 게임이 추가하고, 
 
 msgid "No ribbon this time."
 msgstr "이번엔 리본이 없다."
+
+msgid "No road event can happen here."
+msgstr ""
 
 msgid "No road or sea lane leads there."
 msgstr "그곳으로 가는 길도 뱃길도 없어요."
@@ -7300,6 +7334,24 @@ msgstr "바다"
 #, c-format
 msgid "Ocean off %s"
 msgstr "%s 앞바다"
+
+msgid "Odds: a roadside find"
+msgstr ""
+
+msgid "Odds: a sign"
+msgstr ""
+
+msgid "Odds: an encounter"
+msgstr ""
+
+msgid "Odds: anything happens"
+msgstr ""
+
+msgid "Odds: off"
+msgstr ""
+
+msgid "Odds: word of a legend"
+msgstr ""
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -7846,6 +7898,9 @@ msgstr "펄 릴"
 msgid "Pearl Ring"
 msgstr "진주 반지"
 
+msgid "People"
+msgstr ""
+
 msgid "Perfect"
 msgstr "퍼펙트"
 
@@ -7958,6 +8013,9 @@ msgstr "바닷가에서 주운 널빤지, 못까지 그대로."
 #. data/styles.json: wood_frame.about (a look sold at a style shop)
 msgid "Planks round the fight box, nails and all."
 msgstr "미니게임 상자를 두른 판자. 못까지 그대로."
+
+msgid "Plants"
+msgstr ""
 
 msgid "Play"
 msgstr "플레이"
@@ -8388,6 +8446,10 @@ msgid "Results copied"
 msgstr "결과 복사됨"
 
 #, c-format
+msgid "Review: %s"
+msgstr ""
+
+#, c-format
 msgid "Reward: %s"
 msgstr "보상: %s"
 
@@ -8807,6 +8869,10 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: 오늘은 이 시장의 평소 가격보다 %s."
 
 #, c-format
+msgid "%s: %s%%"
+msgstr ""
+
+#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9134,6 +9200,10 @@ msgstr "메웠다!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "물범 가죽 표지"
+
+#, c-format
+msgid "Season: %s"
+msgstr ""
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -10459,6 +10529,9 @@ msgstr ""
 msgid "Tap"
 msgstr "탭"
 
+msgid "Tap a circle for its odds."
+msgstr ""
+
 msgid "Tap a place to see the way there."
 msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
 
@@ -11487,6 +11560,9 @@ msgstr "제목"
 msgid "To Bed Inn"
 msgstr "잠자리로 여관"
 
+msgid "To review"
+msgstr ""
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "참가하려면 그날 거기서 낚시하면 된다. 등록도 참가비도 없다."
 
@@ -12203,6 +12279,9 @@ msgstr "뭐’여’그’거’?"
 
 msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
 msgstr "\"우리끼리 얘기했다, 전부 다. 이제 빚은 하나고, 우리 중 누구든 받아 간다. 거래도 대출도 끝이다.\""
+
+msgid "Weather"
+msgstr ""
 
 #, c-format
 msgid "Weather: %d day ahead."

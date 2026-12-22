@@ -4,6 +4,17 @@ extends Control
 ## Vraki West March travel map) and what it costs, and travel. A new game
 ## starts at Sanbi; travel costs a flat price per circle, paid in pearls.
 ## Running out of pearls means a loan, later (issue #49).
+##
+## The road's odds (Deovandski, 2026-12-22: "On the world map debug screen,
+## have the circles show the odds of a given event happening"): a dot on every
+## circle of every road, coloured from grey (never) through green (the least
+## likely) and yellow to red (the likeliest circle on the map), with the chance in % over it when
+## zoomed in enough. The picker in the footer says which odds: anything at
+## all, an encounter, a sign, word of a legend, a roadside find, or one road
+## event (grouped by kind, as in Debug › Road events); the season button
+## picks the season they're for (today's to start). Tapping a circle tells
+## its road, its danger and Hash band, and its likeliest events. The odds come
+## from RoadEvents.odds(), the same chances and weights the road rolls with.
 
 const TEST_PEARLS := 50
 
@@ -15,6 +26,15 @@ var _info: Label
 var _go: Button
 var _selected := ""
 var _paper_at := 0
+var _season := ""
+var _odds_key := "any"       # what the circles show: "off", "any", "encounter", "omen", "legend", "forage" or an event id
+var _circles: Array = []     # every road's circles: {"at", "trip", "i", "from", "to", "region", "k", "n"}
+var _odds_cache := {}        # season -> [RoadEvents.odds() of each circle]
+var _season_button: Button
+const ODDS_NONE := Color("575757")
+const ODDS_LOW := Color("63c74d")
+const ODDS_MID := Color("feae34")
+const ODDS_HIGH := Color("e43b44")
 
 
 func _ready() -> void:
@@ -61,6 +81,7 @@ func _ready() -> void:
 	_map.offset_bottom = -74
 	add_child(_map)
 	_map.picked.connect(_on_picked)
+	_map.mark_picked.connect(_on_mark)
 
 	# The place panel sits at the bottom and grows upwards to fit what it
 	# says; the map ends just above it (issue #115: a fixed 72 px pushed the
@@ -89,10 +110,20 @@ func _ready() -> void:
 	# The paper switcher and the Warnings button sit in the footer (#808;
 	# Deovandski: "On the world map debug screen move the map and warnings
 	# buttons to the footer"), so the map's top corners are the play map's.
+	panel.add_child(_odds_picker())
 	var tools := UiParts.flow_row(3)
 	tools.add_child(paper)
 	panel.add_child(tools)
 	_add_warnings(tools)
+	_season = Seasons.now(SaveManager.data)
+	_season_button = UiParts.small_button("", func():
+		_season = Seasons.ALL[(Seasons.ALL.find(_season) + 1) % Seasons.ALL.size()]
+		_refresh_marks()
+		if _map.mark_selected >= 0:
+			_on_mark(_map.mark_selected))
+	tools.add_child(_season_button)
+	_build_circles()
+	_refresh_marks()
 
 	_map.here = _here()
 	_map.center_on.call_deferred(_map.here)
@@ -166,13 +197,14 @@ func _here() -> String:
 
 func _on_picked(id: String) -> void:
 	_selected = id
+	_map.mark_selected = -1
 	var here := _here()
 	_status.text = tr("At %s") % tr(here)
 	_purse.amount = int(SaveManager.data.get("pearls", 0))
 	if id == "":
 		_map.trip = {}
 		_title.text = tr(here)
-		_info.text = _spots_line(here) + "\n" + tr("Tap a place to see the way there.")
+		_info.text = _spots_line(here) + "\n" + tr("Tap a place to see the way there.") + " " + tr("Tap a circle for its odds.")
 		_go.visible = false
 		return
 	var place := Travel.place(id)
@@ -238,3 +270,134 @@ func _add_test_pearls() -> void:
 	SaveManager.data.pearls = int(SaveManager.data.get("pearls", 0)) + TEST_PEARLS
 	SaveManager.save_local()
 	_on_picked(_selected)
+
+
+# --- The road's odds on the circles -----------------------------------------------------------
+
+## The footer's picker of what the circles show: nothing, the kinds of thing
+## a circle can bring, then each road event under its kind.
+func _odds_picker() -> OptionButton:
+	var p := UiParts.picker(PackedStringArray(), func(_i: int): pass)
+	var add := func(label: String, key: String):
+		p.add_item(label)
+		p.set_item_metadata(p.item_count - 1, key)
+	add.call(tr("Odds: off"), "off")
+	add.call(tr("Odds: anything happens"), "any")
+	add.call(tr("Odds: an encounter"), "encounter")
+	add.call(tr("Odds: a sign"), "omen")
+	add.call(tr("Odds: word of a legend"), "legend")
+	add.call(tr("Odds: a roadside find"), "forage")
+	for g in RoadEvents.groups():
+		p.add_separator(str(g.name))
+		for e in g.events:
+			p.add_icon_item(RoadEventStatus.light(str(e.id)), tr(str(e.title)))
+			p.set_item_metadata(p.item_count - 1, str(e.id))
+	p.select(1)
+	p.item_selected.connect(func(i: int):
+		_odds_key = str(p.get_item_metadata(i))
+		_refresh_marks()
+		if _map.mark_selected >= 0:
+			_on_mark(_map.mark_selected))
+	return p
+
+
+## Every circle of every road that has its circles on the map, each as a
+## one-leg trip of that road (a circle's odds are the same either way along it).
+func _build_circles() -> void:
+	_circles.clear()
+	for r in Travel.routes():
+		var via := str(r.get("via", ""))
+		var n := int(r.circles)
+		var dots := Travel.circles(str(r.from), str(r.to), via)
+		if dots.size() != n:
+			continue
+		var trip := {"legs": [{"from": str(r.from), "to": str(r.to), "via": via, "circles": n}], "circles": n, "to": str(r.to)}
+		for k in n:
+			_circles.append({"at": dots[k].at, "trip": trip, "i": k, "from": str(r.from), "to": str(r.to), "region": str(r.get("region", "")), "k": k, "n": n})
+
+
+## Each circle's odds in `season`, worked out once a season.
+func _odds(season: String) -> Array:
+	if not _odds_cache.has(season):
+		_odds_cache[season] = _circles.map(func(c): return RoadEvents.odds(season, c.trip, int(c.i)))
+	return _odds_cache[season]
+
+
+## The share the picker asks for in odds `o`.
+func _value(o: Dictionary) -> float:
+	if ["any", "encounter", "omen", "legend", "forage"].has(_odds_key):
+		return float(o.get(_odds_key, 0.0))
+	return float((o.events as Dictionary).get(_odds_key, 0.0))
+
+
+## A share as the circles show it, in %: "12", "2.4", "0.3"; "" for never.
+static func percent(v: float) -> String:
+	if v <= 0.0:
+		return ""
+	var p := v * 100.0
+	return "%d" % roundi(p) if p >= 10.0 else ("%.1f" % p)
+
+
+## Grey for never, then green (the least likely circle that has a chance)
+## to yellow to red (the likeliest), so close odds still read apart.
+static func heat(v: float, least: float, most: float) -> Color:
+	if v <= 0.0 or most <= 0.0:
+		return ODDS_NONE
+	var t := clampf((v - least) / (most - least), 0.0, 1.0) if most > least else 1.0
+	return ODDS_LOW.lerp(ODDS_MID, t * 2.0) if t < 0.5 else ODDS_MID.lerp(ODDS_HIGH, (t - 0.5) * 2.0)
+
+
+func _refresh_marks() -> void:
+	_season_button.text = tr("Season: %s") % Seasons.label(_season)
+	if _odds_key == "off":
+		_map.marks = []
+		_map.mark_selected = -1
+		return
+	var all := _odds(_season)
+	var most := 0.0
+	var least := INF
+	for o in all:
+		var v := _value(o)
+		most = maxf(most, v)
+		if v > 0.0:
+			least = minf(least, v)
+	var out := []
+	for k in _circles.size():
+		var v := _value(all[k])
+		out.append({"at": _circles[k].at, "color": heat(v, least, most), "text": percent(v)})
+	_map.marks = out
+
+
+## A circle was tapped: its road, its ground on the lore map and its odds.
+func _on_mark(k: int) -> void:
+	if k < 0 or k >= _circles.size() or _odds_key == "off":
+		return
+	_map.mark_selected = k
+	var c: Dictionary = _circles[k]
+	var o: Dictionary = _odds(_season)[k]
+	var spot := RoadEvents.spot_at(c.trip, int(c.i))
+	_title.text = tr("Circle %d of %d, %s to %s") % [int(c.k) + 1, int(c.n), tr(str(c.from)), tr(str(c.to))]
+	var lines := PackedStringArray()
+	var ground := tr(str(c.region))
+	var danger: Array = spot.get("danger", [])
+	if danger.size() >= 2:
+		ground += " · " + tr("Bandits %d, nature %d, Hash band %d") % [int(danger[0]), int(danger[1]), int(spot.get("hash", 5))]
+	lines.append(ground)
+	lines.append(tr("In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%") % [Seasons.label(_season),
+		_shown(o.any), _shown(o.encounter), _shown(o.omen), _shown(o.legend), _shown(o.forage)])
+	if not ["any", "encounter", "omen", "legend", "forage"].has(_odds_key):
+		lines.append(tr("%s: %s%%") % [tr(str(RoadEvents.event(_odds_key).get("title", _odds_key))), _shown(float((o.events as Dictionary).get(_odds_key, 0.0)))])
+	var ids := (o.events as Dictionary).keys()
+	ids.sort_custom(func(a, b): return float(o.events[a]) > float(o.events[b]))
+	var top := []
+	for id in ids.slice(0, 3):
+		top.append("%s %s%%" % [tr(str(RoadEvents.event(str(id)).get("title", id))), _shown(float(o.events[id]))])
+	lines.append(tr("Likeliest: %s") % ", ".join(top) if not top.is_empty() else tr("No road event can happen here."))
+	_info.text = "\n".join(lines)
+	_map.trip = {}
+	_go.visible = false
+
+
+static func _shown(v: float) -> String:
+	var p := percent(v)
+	return p if p != "" else "0"

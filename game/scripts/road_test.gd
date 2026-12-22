@@ -5,9 +5,24 @@ extends Control
 ## it costs or gives lands on a copy of the save, so nothing real changes.
 ## The line under the picker says where the event happens, its kind, the
 ## season it's likelier in, and the West March row it comes from.
+##
+## Grouped first, then the events of the group (Deovandski, 2026-12-22:
+## "propose a way to group these events in a layout first then show the
+## events tied to it"): the top picker is the events' kinds (People, Bandits,
+## Animals, Hash creatures, Plants, Weather, then Nights), the one under it
+## that kind's events. Every event has one kind, and the seasons go by
+## it, so each event is in exactly one group. Each event has a yellow or green
+## light, his review (RoadEventStatus, data/road_event_status.json), and each
+## group is green once all of its events are.
 
-var _ids: Array = []       # event ids, then "night"
+const NIGHT := "night"
+
+var _groups: Array = []    # [{"name", "ids"}]: the kinds, then the night card
+var _group := 0
+var _ids: Array = []       # the group's ids
 var _index := 0
+var _group_picker: OptionButton
+var _event_picker: OptionButton
 var _info: Label
 var _said: Label
 var _copy := {}
@@ -20,42 +35,52 @@ func _ready() -> void:
 	bg.color = Color("0d1b2a")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var names := PackedStringArray()
-	for e in RoadEvents.config().get("events", []):
-		_ids.append(str(e.id))
-		names.append(tr(str(e.title)))
-	_ids.append("night")
-	names.append(tr("A night on a main road"))
+	for g in RoadEvents.groups():
+		_groups.append({"name": str(g.name), "ids": (g.events as Array).map(func(e): return str(e.id))})
+	_groups.append({"name": tr("Nights"), "ids": [NIGHT]})
 
+	var rows := VBoxContainer.new()
+	rows.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	rows.offset_left = 2
+	rows.offset_right = -2
+	rows.offset_top = 2
+	rows.add_theme_constant_override("separation", 2)
+	add_child(rows)
 	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 16
 	top.add_theme_constant_override("separation", 2)
-	add_child(top)
+	rows.add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn")))
-	var picker := UiParts.picker(names, func(i: int): _index = i; _describe())
-	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(picker)
+	var names := PackedStringArray()
+	var lights := []
+	for g in _groups:
+		names.append(_group_label(g))
+		lights.append(RoadEventStatus.group_light(g.ids))
+	_group_picker = UiParts.picker(names, _pick_group, lights)
+	_group_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_group_picker)
+	var second := HBoxContainer.new()
+	second.add_theme_constant_override("separation", 2)
+	rows.add_child(second)
+	_event_picker = UiParts.picker(PackedStringArray(), func(i: int): _index = i; _describe())
+	_event_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	second.add_child(_event_picker)
 	var play := Button.new()
 	play.text = tr("Play")
 	play.focus_mode = Control.FOCUS_NONE
 	play.add_theme_font_size_override("font_size", 7)
 	play.pressed.connect(_play)
-	top.add_child(play)
+	second.add_child(play)
 
 	_info = UiParts.paragraph("", 7, Color("c0cbdc"))
 	_info.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_info.offset_left = 4
 	_info.offset_right = -4
-	_info.offset_top = 19
+	_info.offset_top = 36
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_info)
-	# A long event name wraps the picker to two lines (issue #346): the
-	# description starts under it.
-	top.resized.connect(func(): _info.offset_top = maxf(19.0, top.position.y + top.size.y + 3.0))
+	# A long event name wraps a picker to two lines (issue #346): the
+	# description starts under them.
+	rows.resized.connect(func(): _info.offset_top = maxf(36.0, rows.position.y + rows.size.y + 3.0))
 	_said = UiParts.paragraph("", 7, Color("ffd166"))
 	_said.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_said.offset_left = 4
@@ -65,6 +90,24 @@ func _ready() -> void:
 	_said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_said.text = tr("Nothing here touches your real save.")
 	add_child(_said)
+	_pick_group(0)
+
+
+## A group's name and how much of it is approved ("Animals · 3/20").
+func _group_label(g: Dictionary) -> String:
+	return "%s · %d/%d" % [str(g.name), RoadEventStatus.approved_count(g.ids), (g.ids as Array).size()]
+
+
+## Shows group `i`'s events in the picker under it, and the first of them.
+func _pick_group(i: int) -> void:
+	_group = i
+	_ids = _groups[i].ids
+	_event_picker.clear()
+	for id in _ids:
+		var name := tr("A night on a main road") if id == NIGHT else tr(str(RoadEvents.event(id).get("title", id)))
+		_event_picker.add_icon_item(RoadEventStatus.light(id), name)
+	_index = 0
+	_event_picker.select(0)
 	_describe()
 
 
@@ -80,8 +123,9 @@ func go_back() -> bool:
 
 func _describe() -> void:
 	var id := str(_ids[_index])
-	if id == "night":
-		_info.text = tr("The card Sinoi gets at every circle: a road inn, a campfire on a main road, or sleeping rough.")
+	var review := tr("Review: %s") % RoadEventStatus.name_of(RoadEventStatus.state(id))
+	if id == NIGHT:
+		_info.text = tr("The card Sinoi gets at every circle: a road inn, a campfire on a main road, or sleeping rough.") + "\n" + review
 		return
 	var e := RoadEvents.event(id)
 	# Placed by the World Lore (#999): its entries, lands and towns; else its regions.
@@ -92,11 +136,12 @@ func _describe() -> void:
 			likelier.append(Seasons.label(season))
 	var lines := PackedStringArray([
 		tr("Where: %s") % ", ".join(regions),
-		tr("Kind: %s") % str(e.get("kind", "")) + (" · " + tr("good") if RoadEvents.is_good(e) else " · " + tr("trouble")),
+		tr("Kind: %s") % RoadEvents.kind_name(str(e.get("kind", ""))) + (" · " + tr("good") if RoadEvents.is_good(e) else " · " + tr("trouble")),
 	])
 	if not likelier.is_empty():
 		lines.append(tr("Likelier in: %s") % ", ".join(likelier))
 	lines.append(tr("From: %s") % str(e.get("source", "")))
+	lines.append(review)
 	_info.text = "\n".join(lines)
 
 
@@ -107,7 +152,7 @@ func _play() -> void:
 	var id := str(_ids[_index])
 	var card := RoadEventCard.new()
 	add_child(card)
-	if id == "night":
+	if id == NIGHT:
 		var trip := Travel.find("Sanbi", "Forway")
 		var choices := []
 		for o in RoadNights.options(trip, 0, "merchants", SaveManager.data, "private"):
