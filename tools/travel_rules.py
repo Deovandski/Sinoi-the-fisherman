@@ -25,7 +25,7 @@ and --check fails where one differs from the lore's, naming the file and the
 key: change the game's number (or, if the game is right, the lore first).
 
 What the lore has and the game doesn't play (food, going off the roads, the
-Deltacross ferry) is listed, not failed. What the game has and the lore
+Deltacross ferry, Waterfall's elevators) is listed, not failed. What the game has and the lore
 doesn't (energy, encounter odds, the Merchant's Wagon, closed roads, Fork
 Point left out) is the game's own: World Lore Q&A › Travel › G1.
 """
@@ -145,7 +145,7 @@ def not_played(rules):
         rows.append("food on the road: %s pearls a day (lore %s)" % (rules["food"]["per_day"], rules["food"].get("status", "")))
     if rules.get("off_road"):
         rows.append("going off the roads: %s Km a day" % rules["off_road"]["km_per_day"])
-    for f in rules.get("ferries", []):
+    for f in rules.get("crossings", rules.get("ferries", [])):
         rows.append("the %s: %s pearls a person" % (f["name"], f["person"]))
     return rows
 
