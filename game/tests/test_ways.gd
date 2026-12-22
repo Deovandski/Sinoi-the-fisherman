@@ -67,8 +67,10 @@ func _test_walk() -> void:
 		riding += RoadEvents.encounters(day, trip, Travel.encounter_cut(save, "shared")).size()
 	_check(on_foot > riding, "more trouble on foot (%d > %d)" % [on_foot, riding])
 	save.pearls = 0
+	var energy := int(save.play.energy)
 	var gone := Travel.go(save, "Tolerideme", "walk")
 	_check(gone.ok and int(save.pearls) == 0, "a broke Sinoi can still walk")
+	_check(int(save.play.energy) == energy - 3, "climbing the Cliff Walk at Waterfall on the way: 3 bars")
 
 
 func _test_nights_at_sea() -> void:

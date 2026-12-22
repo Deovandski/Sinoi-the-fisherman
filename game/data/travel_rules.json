@@ -16,7 +16,7 @@
 		"'eguas': the lore's prices (Economy.md: a child Egua for an aquamarine, an adult for a sapphire), the fare an Egua's rider pays as a share of the seat's (T4), and its upkeep a night (T4).",
 		"'nights': a night on the road is free by a campfire on land or on deck on the water. Where the World Lore names a road inn by the circle (the points of interest 'road_inns' lists), the party can take a bed there at its tier's price, which is the town's ('tiers', T5); a better tier on the road costs 'road_markup' times the town price (T5). 'tiers' are the price of a night in town by the ball scale.",
 		"'food': a day's food on the road per traveller (T6). 'off_road': going where no road runs, at 'km_per_day' (T7), free and slept outside. 'join_km': a place this close to a road circle (in Km on the map) sits on it, with no walk off the road (T7).",
-		"'crossings': a fee paid at a place on the way, between two of its sides (T8, T9): 'sides' lists the roads leaving the place by the place at their other end, grouped by side, and a trip that comes in on a road of one side and leaves on a road of the other pays it. 'person' is per traveller, 'wagon' once for the party's wagon when the way is one of 'wagon_ways', and with 'walk_free' a walker pays nothing. The planner shows each as its own line of the cost and adds it to the total. 'sides_status' and 'sides_q' mark which trips pay as proposed while the rest is ruled.",
+		"'crossings': a fee paid at a place on the way, between two of its sides (T8, T9): 'sides' lists the roads leaving the place by the place at their other end, grouped by side, and a trip that comes in on a road of one side and leaves on a road of the other pays it. 'person' is per traveller, 'wagon' once for the party's wagon when the way is one of 'wagon_ways', and with 'walk_free' a walker pays nothing, going by 'walk_name' instead, which takes 'walk_minutes_to' minutes to reach each side (in the order of 'sides'). The planner shows each as its own line of the cost and adds it to the total. 'sides_status' and 'sides_q' mark which trips pay as proposed while the rest is ruled.",
 		"'status' on a rule is 'ruled' when the author ruled it (in his words in the Q&A), or 'proposed' while it waits on his answer to the question named in 'q'. The planner shows proposed numbers like the rest and says which they are."
 	],
 	"stage": {
@@ -264,6 +264,11 @@
 			"name": "Waterfall elevator",
 			"person": 20,
 			"walk_free": true,
+			"walk_name": "Cliff Walk",
+			"walk_minutes_to": [
+				240,
+				150
+			],
 			"sides": [
 				[
 					"tolerideme",
@@ -276,9 +281,9 @@
 			],
 			"status": "ruled",
 			"t": "T9",
-			"sides_status": "proposed",
+			"sides_status": "ruled",
 			"sides_q": "Q12",
-			"about": "City.md › Waterfall › Elevators: 20 Pearls per person (double if really fat or a Darfaries; a Sorefaries rides free; cargo 1 Pearl for 3 Kg). A trip pays it when it goes through Waterfall between the upper city (the Upper Docks, the roads to Tolerideme and Wingarest) and the lower city (the Lower Docks, the roads to Sanbi and Cruro). Walkers take the Cliff Walk's 10,764 steps for free. Which trips pay and who is Q12."
+			"about": "City.md › Waterfall › Elevators: 20 Pearls per person (double if really fat or a Darfaries; a Sorefaries rides free; cargo 1 Pearl for 3 Kg). A trip pays it when it goes through Waterfall between the upper city (the Upper Docks, the roads to Tolerideme and Wingarest) and the lower city (the Lower Docks, the roads to Sanbi and Cruro). Walkers take the Cliff Walk's 10,764 steps of 20 cm instead, for free but slower: about 4 hours up and 2 and a half down (Sinoi the Fisherman's white paper 09 › Waterfall's two halves). Which trips pay and who was Q12."
 		}
 	]
 }

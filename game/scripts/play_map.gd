@@ -1461,7 +1461,8 @@ func _refresh_way() -> void:
 	if trip.is_empty() or _go_box == null:
 		return
 	_build_road_row(trip)
-	_way_note.text = way_note(_way, trip, SaveManager.data)
+	var cliff := cliff_note(_way, trip, SaveManager.data)
+	_way_note.text = way_note(_way, trip, SaveManager.data) + ("" if cliff == "" else " " + cliff)
 	# Out of the box at once: a button only queued to go stayed for a frame
 	# beside the new one, so every turn of the reel made the pop-up 20 px
 	# taller for a frame and it jumped (issue #291, Deo's swipe on SweetLake).
@@ -1471,7 +1472,14 @@ func _refresh_way() -> void:
 	var cost := Travel.price_for(SaveManager.data, trip, _way)
 	var pearls := int(SaveManager.data.get("pearls", 0))
 	var go: Button
-	if pearls >= cost:
+	if not Travel.can_climb(SaveManager.data, trip, _way):
+		# On foot past Waterfall's cliff: the Cliff Walk takes energy he hasn't got.
+		go = Button.new()
+		go.text = tr("Too tired for the Cliff Walk")
+		go.add_theme_font_size_override("font_size", 8)
+		go.focus_mode = Control.FOCUS_NONE
+		go.disabled = true
+	elif pearls >= cost:
 		if cost > 0:
 			go = Money.button(tr("Travel: %s"), [cost], _travel, 9)
 		else:
@@ -1602,6 +1610,18 @@ static func way_note(id: String, trip := {}, save := {}) -> String:
 		"merchant":
 			return TranslationServer.translate("The merchants take him for free, with their escort, and road inns cost half.")
 	return ""
+
+
+## Going up or down Waterfall's cliff on the way (World Lore Q&A › Travel, Q12):
+## on foot, the Cliff Walk's time and energy; otherwise the elevator's fare,
+## which the price already counts. "" when the way has no cliff.
+static func cliff_note(id: String, trip := {}, save := {}) -> String:
+	if id == "merchant" or Levels.crossings(save, trip).is_empty():
+		return ""
+	if id == "walk":
+		var c := Travel.cliff_walk(save, trip, id)
+		return TranslationServer.translate("At Waterfall he takes the Cliff Walk, free but about %d minutes and %s energy bars.") % [int(c.minutes), String.num(float(c.bars), 1)]
+	return TranslationServer.translate("The fare counts Waterfall's elevator: %d pearls.") % Travel.elevator_fares(save, trip, id)
 
 
 ## Sets out (pays the fee) and opens the trip, or says why not.
