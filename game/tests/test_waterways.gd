@@ -2,7 +2,7 @@ extends SceneTree
 ## Waterways from the lore map (issue #994, HusbandOutWorld #447): every deep
 ## blue circle is by boat, so a road can be partly on the water; a named road
 ## inn on the water is a harbour stop; and the boat lanes from Deltacross to
-## Minala to Fork Point, with Fork Point's road to Forway.
+## Minala (Fork Point is left out since 2026-12-22, its own test below).
 ##   godot --headless --path game -s res://tests/test_waterways.gd
 
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
@@ -15,6 +15,7 @@ func _initialize() -> void:
 	_test_nights()
 	_test_ways()
 	_test_villages()
+	_test_fork_point_left_out()
 	print("All waterway tests passed." if _fails == 0 else "%d waterway test(s) FAILED." % _fails)
 	quit(1 if _fails > 0 else 0)
 
@@ -64,14 +65,35 @@ func _test_ways() -> void:
 
 
 func _test_villages() -> void:
-	for v in ["Minala", "Fork Point"]:
-		_check(Travel.is_village(v) and not Travel.off_limits(v), "%s is a village Sinoi can go to" % v)
-		_check(Travel.fishing(v).map(func(f): return str(f.water)) == ["F5"], "%s fishes the Forkwaters" % v)
+	_check(Travel.is_village("Minala") and not Travel.off_limits("Minala"), "Minala is a village Sinoi can go to")
+	_check(Travel.fishing("Minala").map(func(f): return str(f.water)) == ["F5"], "Minala fishes the Forkwaters")
 	var up := Travel.find("Deltacross", "Minala")
 	_check(int(up.get("circles", 0)) == 3 and Travel.water(up) == "all", "Deltacross to Minala: 3 circles by boat")
-	var on := Travel.find("Minala", "Fork Point")
-	_check(int(on.get("circles", 0)) == 3 and Travel.water(on) == "all", "Minala to Fork Point: 3 circles by boat")
-	var road := Travel.find("Fork Point", "Forway")
-	_check(int(road.get("circles", 0)) == 1 and Travel.water(road) == "none", "Fork Point to Forway: 1 circle by road")
 	var circles := Travel.circles("Deltacross", "Minala")
 	_check(circles.size() == 3, "its circles are on the map")
+
+
+## Fork Point is no longer a travel option (Deovandski, 2026-12-22: "Remove
+## ForkPoint as a travel option on the map."; places.json travel.left_out):
+## not on the map, no trip to or through it, and a save standing there wakes
+## in Minala.
+func _test_fork_point_left_out() -> void:
+	_check(Travel.place("Fork Point").is_empty(), "Fork Point is not a place on the map")
+	_check(not Travel.places().any(func(p): return str(p.id) == "Fork Point"), "nor in the map's list of places")
+	_check(Travel.find("Minala", "Fork Point").is_empty() and Travel.find("Forway", "Fork Point").is_empty(), "no trip goes to Fork Point")
+	_check(not Travel.routes().any(func(r): return str(r.from) == "Fork Point" or str(r.to) == "Fork Point"), "its roads are dropped")
+	for leg in Travel.find("Minala", "Forway").get("legs", []):
+		_check(str(leg.to) != "Fork Point" and str(leg.from) != "Fork Point", "Minala to Forway doesn't pass through it")
+	_check(Travel.here("Fork Point") == "Minala" and Travel.here("Minala") == "Minala", "a save at Fork Point is moved to Minala")
+	_check(Travel.here("Nowhere") == Travel.start(), "a place the game doesn't know is moved to the start")
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Fork Point"
+	var sm = SaveManagerScript.new()
+	_check(sm.apply_json(JSON.stringify(save), 0).ok and str(sm.data.location) == "Minala", "loading a save at Fork Point puts Sinoi in Minala")
+	sm.free()
+	var port := Achievements.entry("every_port")
+	var before := Achievements.progress(save, port)
+	Achievements.add_to_set(save, "places", "Fork Point")
+	_check(Achievements.progress(save, port) == before, "a visit to Fork Point no longer counts toward Every Port")
+	Achievements.add_to_set(save, "places", "Minala")
+	_check(Achievements.progress(save, port) == before + 1, "a visit to Minala still does")

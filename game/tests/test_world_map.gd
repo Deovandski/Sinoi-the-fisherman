@@ -141,7 +141,7 @@ func _test_fishing() -> void:
 	_check(Travel.kind_name("ocean") == "Ocean", "kinds have names")
 	# Villages (issue #710): a market only; Cocona Island's Cocona Inn; their
 	# roads along the lore map's circles.
-	for v in ["Cocona Island", "Sandwich", "Midridge", "Minala", "Fork Point"]:
+	for v in ["Cocona Island", "Sandwich", "Midridge", "Minala"]:
 		_check(Travel.is_village(v) and Market.has_market(v), "%s is a village with a market" % v)
 		_check(not Loans.has_embassy(v) and not Loans.has_shark(v) and not Styles.has_shop(v), "%s: no embassy, loan shark or tailor" % v)
 		_check(not Travel.fishing(v).is_empty(), "%s has fishing" % v)

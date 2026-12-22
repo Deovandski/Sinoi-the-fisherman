@@ -119,7 +119,7 @@ def stats(start: str, end: str, before: str, all_issues) -> dict:
         "tests": files(end, "game/tests/test_", ".gd"),
         "fish": len(fish.get("fish", [])),
         "modes": len([m for m in modes.get("modes", []) if not m.get("land_only")]),  # fish games (#602)
-        "places": len(places.get("places", [])),
+        "places": len([p for p in places.get("places", []) if p["id"] not in places.get("travel", {}).get("left_out", {})]),
         "achievements": len(achievements.get("achievements", [])),
         "tracks": len(music.get("tracks", {})),
         "game_languages": 1 + files(end, "game/i18n/", ".po"),
