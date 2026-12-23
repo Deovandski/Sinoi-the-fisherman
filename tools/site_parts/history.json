@@ -334,30 +334,29 @@
       ],
       "stats": {
         "start": "2026-12-11",
-        "end": "2026-12-11",
-        "commit": "1548cf2",
-        "days": 1,
-        "commits": 3,
-        "commits_total": 613,
-        "pull_requests": 1,
-        "lines_gdscript": 43428,
-        "lines_python": 8395,
-        "lines_web": 7331,
-        "tests": 44,
-        "fish": 65,
-        "modes": 27,
-        "places": 23,
-        "achievements": 28,
-        "tracks": 19,
+        "end": "2026-12-22",
+        "commit": "8a6e378d",
+        "days": 12,
+        "commits": 649,
+        "commits_total": 1259,
+        "pull_requests": 279,
+        "lines_gdscript": 93533,
+        "lines_python": 12356,
+        "lines_web": 7829,
+        "tests": 98,
+        "fish": 71,
+        "modes": 29,
+        "places": 27,
+        "achievements": 76,
+        "tracks": 25,
         "game_languages": 15,
         "site_languages": 15,
-        "game_strings": 1779,
-        "save_version": 51,
-        "issues_opened": 1,
-        "issues_closed": 1,
-        "issues_total": 248
+        "game_strings": 3500,
+        "save_version": 102,
+        "issues_opened": 274,
+        "issues_closed": 275,
+        "issues_total": 521
       },
-      "refresh": true,
       "banner": "ACTIVE DEVELOPMENT",
       "shots": {
         "pr": 1055,
@@ -369,7 +368,7 @@
     {
       "id": "0.5",
       "title": "Version 0.5.x",
-      "from": "HEAD",
+      "from": "aa9c66c",
       "to": null,
       "summary": "Picks up where 0.4 ended, in active development, on the way to the release planned for Q2 2027.",
       "available": [
@@ -436,7 +435,32 @@
           "caption": "Forway's embassy",
           "line": "Loans, a bank, bounties and junk."
         }
-      ]
+      ],
+      "stats": {
+        "start": "2026-12-23",
+        "end": "2026-12-23",
+        "commit": "aa9c66cf",
+        "days": 1,
+        "commits": 1,
+        "commits_total": 1260,
+        "pull_requests": 0,
+        "lines_gdscript": 93537,
+        "lines_python": 12356,
+        "lines_web": 7829,
+        "tests": 98,
+        "fish": 71,
+        "modes": 29,
+        "places": 27,
+        "achievements": 76,
+        "tracks": 25,
+        "game_languages": 15,
+        "site_languages": 15,
+        "game_strings": 3500,
+        "save_version": 102,
+        "issues_opened": 0,
+        "issues_closed": 0,
+        "issues_total": 521
+      }
     }
   ]
 }
