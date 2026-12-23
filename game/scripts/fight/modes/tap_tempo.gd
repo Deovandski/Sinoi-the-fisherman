@@ -25,6 +25,12 @@ extends FightMode
 ## village drums a phrase of "phrase" bars first, its notes faint, playing by
 ## themselves on the drum; then the same phrase comes again for Sinoi to
 ## answer. Only the answer counts.
+##
+## A beat (tuning "beat"; issue #1063): the bars come from one of
+## data/prayer_beats.json's three beats instead of chance, over a groove made
+## for it, with drums of their own: the village's are many and deep, Sinoi's
+## is one and bright. Every circle is a hit of the beat. A bar of the groove
+## alone counts him in.
 
 enum Kind { CENTER, EDGE, BOTH, ROLL }
 
@@ -43,12 +49,25 @@ var _bars := 0
 const EDGE := Color("0a0d12")
 ## The edge while lit: the dark edge with the old white flash (0.35) over it.
 const EDGE_LIT := Color(0.3755, 0.3831, 0.3959)
+## The beat being played (a "beats" entry of prayer_beats.json), or {}.
+var beat := {}
+var _groove_bar := 0        # the groove's next bar
+var _last_bar := ""         # the bar written last, so the next differs
+## How early a sound the game plays by itself may be, half a frame, so on
+## average it's on the beat.
+const SOUND_EARLY := 0.007
 var _flash := {Kind.CENTER: -1.0, Kind.EDGE: -1.0}
 
 
 func _start() -> void:
 	_beat = 60.0 / num("bpm", 110.0)
 	_next_bar = num("preempt", 1.4) + 0.6
+	if tuning.has("beat"):
+		beat = PrayerBeats.pick(str(tuning.beat), rng)
+	if not beat.is_empty():
+		# Its bpm is what's heard; the box's clock runs at the box's speed.
+		_beat = 60.0 / float(beat.bpm) * FightCatalog.speed()
+		_next_bar = _beat * 4.0
 	_fill_chart()
 
 
@@ -129,7 +148,10 @@ func _write_phrase(start: float) -> void:
 	var bar := _beat * 4.0
 	var first := notes.size()
 	for i in bars:
-		_write_bar(start + i * bar)
+		if beat.is_empty():
+			_write_bar(start + i * bar)
+		else:
+			_write_beat_bar(start + i * bar, bars > 1 and i == bars - 1)
 		_bars += 1
 	var answers := []
 	for n in notes.slice(first):
@@ -142,6 +164,34 @@ func _write_phrase(start: float) -> void:
 		answers.append(a)
 	notes.append_array(answers)
 	_next_bar = start + bars * bar * 2.0
+
+
+## One bar of the beat (#1063): one of its easy bars or, more often the harder
+## it gets, its hard ones; never the same twice running. `last` closes a call.
+func _write_beat_bar(start: float, last: bool) -> void:
+	var from: Array = beat.end if last else (beat.hard if rng.randf() < difficulty else beat.easy)
+	var choices := from.filter(func(b): return str(b) != _last_bar)
+	_last_bar = str(choices[rng.randi_range(0, choices.size() - 1)])
+	for hit in PrayerBeats.hits(_last_bar):
+		_note(start + float(hit[0]) * _beat, {"L": Kind.CENTER, "R": Kind.EDGE, "B": Kind.BOTH}[hit[1]])
+
+
+## The groove's next bar as it comes round (#1063), told to the host.
+func _play_groove() -> void:
+	if beat.is_empty():
+		return
+	var bar := _beat * 4.0
+	if time >= _groove_bar * bar - SOUND_EARLY:
+		groove = str(beat.groove)
+		groove_at = maxf(time - _groove_bar * bar, 0.0)
+		_groove_bar += 1
+
+
+## The sound of a part of the drum: a beat has drums of its own.
+func _drum_sound(part: int, village := false) -> String:
+	if beat.is_empty():
+		return "tick" if part == Kind.CENTER else "tock"
+	return ("village_" if village else "drum_") + ("low" if part == Kind.CENTER else "high")
 
 
 ## One bar of four beats. Chances come from the tuning, so harder levels
@@ -182,6 +232,7 @@ func _note(t: float, kind: int) -> void:
 
 func _step(_delta: float, _fingers: Dictionary) -> float:
 	_fill_chart()
+	_play_groove()
 	var change := 0.0
 	var good := num("good", 0.12)
 	var rolling := false
@@ -190,12 +241,13 @@ func _step(_delta: float, _fingers: Dictionary) -> float:
 			continue
 		if n.get("call", false):
 			# The village plays its own notes (#752): the drum lights and sounds.
-			if time >= n.t:
+			if time >= n.t - SOUND_EARLY:
 				n.done = true
 				if n.kind != Kind.ROLL:
 					for part in ([Kind.CENTER, Kind.EDGE] if n.kind == Kind.BOTH else [n.kind]):
 						_flash[part] = time
-					sfx("tick" if n.kind != Kind.EDGE else "tock")
+						if not beat.is_empty() or part == Kind.CENTER or n.kind == Kind.EDGE:
+							sfx(_drum_sound(part, true))
 			continue
 		if n.kind == Kind.ROLL:
 			if time - late() > n.end:
@@ -250,6 +302,11 @@ func mouse_spots() -> Dictionary:
 	return {MOUSE_BUTTON_LEFT: spot(Kind.CENTER), MOUSE_BUTTON_RIGHT: spot(Kind.EDGE)}
 
 
+## A controller (#1059): L1 plays L and R1 plays R.
+func pad_sides() -> Dictionary:
+	return {1: spot(Kind.CENTER), 2: spot(Kind.EDGE)}
+
+
 func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	if not pressed:
 		return 0.0
@@ -257,7 +314,7 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	if part < 0:
 		return 0.0
 	_flash[part] = time
-	sfx("tick" if part == Kind.CENTER else "tock")
+	sfx(_drum_sound(part))
 	var good := num("good", 0.12)
 	var now := time - late()   # judged the player's Timing offset earlier (#941)
 	# A drumroll takes every tap.
@@ -360,6 +417,13 @@ func _draw_venn(canvas: CanvasItem) -> void:
 	ring(canvas, venn_right(), r, Color(1, 1, 1, 0.6), 1.0)
 	text(canvas, venn_left() - Vector2(r * 0.45, 0.0), "L", WHITE, 14)
 	text(canvas, venn_right() + Vector2(r * 0.45, 0.0), "R", WHITE, 14)
+	if on_buttons:   # which button plays each (#1059)
+		for n in [1, 2]:
+			var glyph := ButtonGlyph.for_side(n, ButtonGlyph.box_style())
+			if glyph != null:
+				var x := -r * 0.45 if n == 1 else r * 0.45
+				var mid := (venn_left() if n == 1 else venn_right()) + Vector2(x, 14.0)
+				canvas.draw_texture(glyph, (mid - glyph.get_size() / 2.0).round())
 
 
 ## A note's letter for a mouse player: L, R, or both for a big note.

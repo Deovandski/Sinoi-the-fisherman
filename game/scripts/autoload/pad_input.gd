@@ -621,6 +621,28 @@ func button_down(b: int) -> bool:
 	return FACE_KEYS.has(b) and Input.is_physical_key_pressed(FACE_KEYS[b])
 
 
+## The key for the left (1) or right (2) side of a two-sided game (#1059): Q
+## and E, as everywhere L1 and R1 are, until the player sets that finger's key
+## themselves (KEY_NONE then).
+func side_key(n: int) -> int:
+	var action := "finger_%d" % n
+	var mine: Array = bindings[action].key
+	if mine.size() != 1 or not _same_input(mine[0], DEFAULTS[action].key[0]):
+		return KEY_NONE
+	var key := KEY_Q if n == 1 else KEY_E
+	for other in ["finger_1", "finger_2"]:
+		if (bindings[other].key as Array).any(func(k): return _same_input(k, key)):
+			return KEY_NONE   # the player gave it to the other side
+	return key
+
+
+## Whether side `n` of a two-sided game is pressed: that finger's own buttons
+## and keys, and Q or E.
+func side_down(n: int) -> bool:
+	var key := side_key(n)
+	return finger_down(n) or (key != KEY_NONE and Input.is_physical_key_pressed(key))
+
+
 ## True while a fight reads the face buttons as notes (or B as one of its
 ## own buttons, #600), so B isn't Back.
 func _face_fight() -> bool:
