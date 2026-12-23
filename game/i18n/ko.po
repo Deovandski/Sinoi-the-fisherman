@@ -2848,8 +2848,8 @@ msgid "%d of %d"
 msgstr "%d / %d"
 
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr "%d / %d칸 사용 중. 탭을 누르면 열리고, 열린 탭을 누르면 색을 칠해요. 물건을 탭으로 끌면 그리로 옮겨져요."
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
+msgstr "%d / %d칸 사용 중. 탭을 고르면 열리고, 열린 탭을 고르면 색을 칠해요. 물건을 탭에 놓으면 그리로 옮겨져요."
 
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -3176,12 +3176,6 @@ msgstr "빛 없는 심해에서 무언가가 끈적한 그물을 치고 기다�
 msgid "Do’n’yo’DAR’…"
 msgstr "감’히’…"
 
-msgid "Drag a fish here to throw it away"
-msgstr "여기로 물고기를 끌어와 버리세요"
-
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr "물고기나 장비를 여기로 끌어오면 설명을 볼 수 있어요. 장비는 시노이가 가진 것과 비교돼요."
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3200,9 +3194,6 @@ msgstr "상자 안을 드래그해 빛줄기를 배에 비추세요. 어둠 속�
 msgid "Drag it into the backpack"
 msgstr "배낭으로 끌어다 놓으세요"
 
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr "시노이의 물고기를 빨간 칸으로 끌어오면 영영 버려요. 이곳 시장에서 안 사는 물고기에 딱이에요. 장비는 버릴 수 없어요."
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "옆으로 끌어 산호 고리를 돌려, 루어가 틈마다 떨어지게 해요. 빨간 산호는 피하세요. 연달아 세 틈을 지나면 다음 고리를 뚫고 내려가요."
@@ -3210,12 +3201,6 @@ msgstr "옆으로 끌어 산호 고리를 돌려, 루어가 틈마다 떨어지�
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
 msgstr "옆으로 끌어 고리를 돌려 빛이 틈마다 떨어지게 해. 빨간 데는 피해."
-
-msgid "Drag something here to learn about it"
-msgstr "여기로 끌어오면 설명을 볼 수 있어요"
-
-msgid "Drag the fish into the backpack, or throw it back."
-msgstr "물고기를 배낭에 넣거나 놓아주세요."
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
@@ -3508,8 +3493,8 @@ msgstr "모든 탈출"
 msgid "Every Fin"
 msgstr "모든 지느러미"
 
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
-msgstr "시노이가 물고기를 낚을 때마다 경험치를 얻어요. 레벨이 오를 때마다 기술 포인트가 하나 생겨요. 아이콘이 금색이면 포인트가 기다리고 있어요: 눌러서 쓰세요."
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
+msgstr "시노이가 물고기를 낚을 때마다 경험치를 얻어요. 레벨이 오를 때마다 기술 포인트가 하나 생겨요. 아이콘이 금색이면 쓸 포인트가 기다리고 있어요."
 
 msgid "Every heart filled."
 msgstr "하트가 모두 찼어요."
@@ -3564,8 +3549,8 @@ msgstr "다들 나리 젤을 사니까 빈 병이 어디에나 있어요. 물속
 msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
 msgstr "모든 것이 지워져요: 게임, 업적, 일지, XP, 상인들의 하트까지요. 나중에 다시 필요할 수도 있다면 먼저 사본을 내보내세요."
 
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr "시노이가 지닌 모든 것: 물고기와 장비. 숫자는 안에 든 물고기 수예요. 눌러서 열고 물건을 옮길 수 있어요. 더 좋은 배낭일수록 탭이 많아요."
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
+msgstr "시노이가 지닌 모든 것: 물고기와 장비. 숫자는 안에 든 물고기 수예요. 열면 물건을 옮길 수 있어요. 더 좋은 배낭일수록 탭이 많아요."
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
 msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
@@ -4389,8 +4374,8 @@ msgstr "일어나기"
 msgid "Geyser Side Hostel"
 msgstr "간헐천 옆 호스텔"
 
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
-msgstr "찾아낸 선물과 보물이에요. 누르면 판매에 하나씩 더해져요."
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
+msgstr "찾아낸 선물과 보물이에요. 고르면 판매에 하나씩 더해져요."
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "이타네마에게 줄 선물, Winga로 산비에 보내요. 가끔 선물하면 그녀가 행복해요."
@@ -5433,6 +5418,9 @@ msgstr "홈 화면 노래"
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
 msgstr "집’…"
+
+msgid "Hook it!"
+msgstr "낚아채요!"
 
 msgid "Hooked!"
 msgstr "걸렸다!"
@@ -6765,6 +6753,9 @@ msgstr "다음 달"
 msgid "Month before"
 msgstr "지난달"
 
+msgid "Months"
+msgstr "달"
+
 #, c-format
 msgid "More %s."
 msgstr "%s 증가."
@@ -6927,8 +6918,8 @@ msgstr "신기록! 가장 큰 %s (%s)."
 msgid "New record! The biggest %s yet."
 msgstr "신기록! 지금까지 가장 큰 %s."
 
-msgid "New version ready: tap to update"
-msgstr "새 버전 준비 완료: 탭해서 업데이트"
+msgid "New version ready: update"
+msgstr "새 버전 준비 완료: 업데이트"
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
 msgid "Newland"
@@ -7251,8 +7242,8 @@ msgstr "예정 없음. 낚시하러 가요!"
 msgid "Nothing on the counter"
 msgstr "카운터가 비어 있어요"
 
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
-msgstr "지금 바늘엔 아무것도 없다. 탭해서 배낭에서 미끼를 고르자."
+msgid "Nothing on the hook now. Pick a bait from the backpack."
+msgstr "지금 바늘엔 아무것도 없다. 배낭에서 미끼를 고르자."
 
 msgid "Nothing on the hook."
 msgstr "바늘엔 아무것도 없다."
@@ -7484,9 +7475,9 @@ msgid "On foot: no fare, but every other circle takes an extra night, and troubl
 msgstr "걸어서: 요금은 없지만 두 칸마다 하룻밤이 더 걸리고, 말썽도 더 자주 생겨요."
 
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
-msgstr[0] "카운터에 %d묶음. 탭하면 되돌린다."
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
+msgstr[0] "카운터에 %d묶음. 고르면 되돌린다."
 
 #, c-format
 msgid "On the hook: %s, for %d more bite."
@@ -7828,6 +7819,9 @@ msgstr "보호비 내기"
 msgid "Pay for their beer"
 msgstr "맥주 사 주기"
 
+msgid "Pay it a visit."
+msgstr "한번 가 보세요."
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "전부 갚기: %s"
@@ -7919,6 +7913,12 @@ msgstr "사진 앨범"
 #, c-format
 msgid "Photo album (%d)"
 msgstr "사진 앨범 (%d)"
+
+msgid "Pick a snack to eat it."
+msgstr "간식을 고르면 먹어요."
+
+msgid "Pick a zone. Each one fishes as its own water."
+msgstr "해역을 고르세요. 해역마다 다른 낚시터예요."
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
@@ -8190,6 +8190,12 @@ msgstr "우울함을 뚫고 가기!"
 msgid "Put 5 points into Fish sense."
 msgstr "물고기 감각에 5포인트를 넣으세요."
 
+msgid "Put a fish here to throw it away"
+msgstr "여기에 물고기를 놓아 버리세요"
+
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "물고기나 장비를 여기에 놓으면 설명을 볼 수 있어요. 장비는 시노이가 가진 것과 비교돼요."
+
 msgid "Put back"
 msgstr "제자리로"
 
@@ -8201,6 +8207,15 @@ msgstr "바늘에 달기"
 
 msgid "Put on"
 msgstr "올리기"
+
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "시노이의 물고기를 빨간 칸에 놓으면 영영 버려요. 이곳 시장에서 안 사는 물고기에 딱이에요. 장비는 버릴 수 없어요."
+
+msgid "Put something here to learn about it"
+msgstr "여기에 놓으면 설명을 볼 수 있어요"
+
+msgid "Put the fish in the backpack, or throw it back."
+msgstr "물고기를 배낭에 넣거나 놓아주세요."
 
 msgid "Quality"
 msgstr "품질"
@@ -8644,6 +8659,9 @@ msgstr "앞뒤로 문질러!"
 
 msgid "Rub its belly"
 msgstr "배를 문질러 주기"
+
+msgid "Rub its belly."
+msgstr "배를 문질러 줘요."
 
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "루어에 발랐다: 구애하는 호타솔처럼 빛난다. 호타솔을 먹는 물고기가 여정이 끝날 때까지 더 자주 문다."
@@ -9449,6 +9467,9 @@ msgstr "펄이 모자라요? 포웨이 대사관이 나머지를 빌려줄 수 �
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "펄이 모자라요? 포웨이 대사관이 빌려줘요."
 
+msgid "Shortcut"
+msgstr "단축키"
+
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’a’took’a’wag’n’"
 msgstr "마’차’탈’걸’"
@@ -9657,8 +9678,8 @@ msgstr "산비에 있는 시노이의 집: 이타네마, 가져온 장난감, �
 msgid "Sinoi's level"
 msgstr "시노이의 레벨"
 
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
-msgstr "시노이의 돈은 볼로 세요: 펄, 그다음 애머시스트, 아쿠아마린, 사파이어예요. 누르면 볼 하나가 얼마인지 볼 수 있어요."
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
+msgstr "시노이의 돈은 볼로 세요: 펄, 그다음 애머시스트, 아쿠아마린, 사파이어예요. 열면 볼 하나가 얼마인지 볼 수 있어요."
 
 msgid "Sinoi's old one, left on the counter. Take it back to keep it."
 msgstr "시노이의 옛것이에요. 카운터에 두고 왔어요. 다시 가져가면 지킬 수 있어요."
@@ -10037,6 +10058,9 @@ msgstr "판돈: %s. 이기면 두 배로 돌려받는다."
 
 msgid "Stall"
 msgstr "노점"
+
+msgid "Stalls"
+msgstr "가게"
 
 msgid "Standing on the road"
 msgstr "길 위의 평판"
@@ -10538,16 +10562,10 @@ msgstr "원을 탭하면 확률을 볼 수 있어요."
 msgid "Tap a place to see the way there."
 msgstr "장소를 탭하면 가는 길을 볼 수 있어요."
 
-msgid "Tap a snack to eat it."
-msgstr "간식을 탭하면 먹어요."
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
 msgstr "영역을 탭해서 다트를 던지세요. 다트는 꽂힌 영역을 차지하고, 상대의 다트가 있는 영역에 꽂히면 둘 다 사라집니다. 영역이 작을수록 점수가 높습니다. 모두 동시에 던집니다."
-
-msgid "Tap a zone. Each one fishes as its own water."
-msgstr "해역을 탭하세요. 해역마다 다른 낚시터예요."
 
 #. data/fight_modes.json: grill_spit.hint
 msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
@@ -10560,9 +10578,6 @@ msgstr "고리가 좁혀질 때 번호 순서대로 원을 탭해요. 드래그 
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
 msgstr "고리가 닫힐 때 원을 탭해, 숫자 순서대로. 끄는 원은 누른 채 소금을 따라가."
-
-msgid "Tap it to rub its belly."
-msgstr "탭해서 배를 문질러 줘요."
 
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
@@ -10585,9 +10600,6 @@ msgstr "내려오는 홈을 탭해. 금은 건드리지 말고, 홈을 놓치지
 
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr "들리고 보이는 박자마다 패드를 탭하세요. 이 기기에서 탭이 얼마나 늦게 도착하는지 게임이 배웁니다."
-
-msgid "Tap to close"
-msgstr "탭해서 닫기"
 
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
@@ -10612,12 +10624,6 @@ msgstr "탭해서 돌아가는 해초 매듭에 갈고리를 던지세요. 갈�
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
 msgstr "탭해서 도는 주름에 매듭을 던져. 색과 모양이 맞는 곳에만 걸린다. 이미 매듭이 있는 곳엔 던지지 마."
-
-msgid "Tap to visit it."
-msgstr "눌러서 가 보세요."
-
-msgid "Tap to wake up"
-msgstr "탭해서 일어나기"
 
 msgid "Tap with the beat"
 msgstr "박자에 맞춰 눌러요"
@@ -10883,8 +10889,8 @@ msgstr "크루로들"
 msgid "The current pulls: keep going!"
 msgstr "물살이 당겨요: 계속 가요!"
 
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
-msgstr "브라키 달력의 날짜예요. 시노이가 자면 새 날이 시작돼요. 누르면 달력이 열려요."
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
+msgstr "브라키 달력의 날짜예요. 시노이가 자면 새 날이 시작돼요. 달력을 열어요."
 
 msgid "The day in review"
 msgstr "하루 돌아보기"
@@ -11168,8 +11174,8 @@ msgstr "PPs"
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "프타이나의 웅웅거림에 나침반도 키잡이의 머리도 빙글빙글 돈다. 나침반은 소용없다. 가운데에서 왼쪽이나 오른쪽으로 밀어 뱃머리를 돌리세요. 등대의 불빛을 향해 가고, 바위에 부서지는 파도 소리에서 멀어지세요 (그쪽에 흰 물결이 보입니다)."
 
-msgid "The quests you track in the Journal. Tap to open them."
-msgstr "일지에서 추적 중인 퀘스트예요. 탭하면 열려요."
+msgid "The quests you track in the Journal."
+msgstr "일지에서 추적 중인 퀘스트예요."
 
 #, c-format
 msgid "The queue gave up and the stall closed early. His takings: %d pearls."
@@ -11203,18 +11209,18 @@ msgstr "바다가 들었다"
 msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
 msgstr "바다가 들었다. 잠들 때까지 물고기 싸움은 모두 조금 더 찬 채로 시작한다."
 
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
-msgstr "배로 가는 바다 해역. 탭하면 해도: 해역마다 다른 낚시터예요."
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
+msgstr "배로 가는 바다 해역. 해도를 열어요: 해역마다 다른 낚시터예요."
 
 #. data/fish.json: dugoshi.lore
 msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
 msgstr "바다의 바가리사. 가니라미 만의 해초를 파헤치는 통통한 엄니 바다돼지. 순하고 느리고 맛이 끝내줘요."
 
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "브라키 달력의 계절과 날짜예요. 시노이가 자면 새 날이 시작되고, 계절에 따라 무는 물고기와 날씨가 달라져요. 누르면 달력이 열려요."
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "브라키 달력의 계절과 날짜예요. 시노이가 자면 새 날이 시작되고, 계절에 따라 무는 물고기와 날씨가 달라져요. 달력을 열어요."
 
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "계절에 따라 무는 물고기와 날씨가 달라져요. 누르면 달력이 열려요."
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "계절에 따라 무는 물고기와 날씨가 달라져요. 달력을 열어요."
 
 msgid "The sharks have organized"
 msgstr "사채업자들이 손을 잡았다"
@@ -11262,8 +11268,8 @@ msgstr "밤의 납치, 그리고 게임 오버"
 msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "타루카파 부적이 버텼다: 시노이가 해냈다!"
 
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "시계는 반 timehunk 단위로 시간을 알려 줘요. 낚시하고 입질을 기다리는 동안 흘러가요: 몬나로부터는 밤이고, 해시 물고기처럼 더 어려운 물고기가 잡히며 더 비싸게 팔려요. 시계를 탭하면 더 볼 수 있어요."
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
+msgstr "시계는 반 timehunk 단위로 시간을 알려 줘요. 낚시하고 입질을 기다리는 동안 흘러가요: 몬나로부터는 밤이고, 해시 물고기처럼 더 어려운 물고기가 잡히며 더 비싸게 팔려요. 시계를 열면 더 볼 수 있어요."
 
 #. data/fight_modes.json: net_it.hint
 msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
@@ -11603,8 +11609,8 @@ msgstr "오늘의 해시 현상금"
 msgid "Today's takings: %d pearls."
 msgstr "오늘의 수입: %d 펄."
 
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
-msgstr "시노이가 있는 곳의 오늘 날씨예요. 무는 물고기와 물고기가 얼마나 세게 버티는지가 달라져요. 누르면 더 볼 수 있어요."
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
+msgstr "시노이가 있는 곳의 오늘 날씨예요. 무는 물고기와 물고기가 얼마나 세게 버티는지가 달라져요. 열면 더 볼 수 있어요."
 
 #, c-format
 msgid "Today. %s"
@@ -12139,6 +12145,9 @@ msgstr "순찰대를 기다리거나, 도와주거나, 포웨이 대출을 제�
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
 msgstr "물살 자국"
+
+msgid "Wake up"
+msgstr "일어나기"
 
 #, c-format
 msgid "Wake with %d%% energy."

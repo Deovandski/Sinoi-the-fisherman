@@ -1,0 +1,83 @@
+# 16 — Controls and screens: the same four answers in any hands
+
+Decided December 22, 2026. Research by Deovandski and Claude, from a proposal with a playable mock-up.
+
+Deovandski on the reference, Dave the Diver: "so intuitive, easy to navigate, and everything just makes sense from an UX standpoint." On the seven questions the proposal asked: "I agree with it all. Go for it".
+
+[Chapter 14](14-touch-standard.md) stays the rule for the fight box, and [chapter 15](15-controller-prompts.md) for how buttons are drawn. This chapter is about the screens: where a player starts, how they leave, and that touch, a mouse, a controller and the keyboard reach the same things.
+
+## Why
+
+Measured before the change with simulated controller presses at 1280 x 800, on 22 screens:
+
+- On 13 of them the first press landed on the button that leaves.
+- Selling three fish took 14 presses.
+- The button strip covered something that can be pressed on 8 of them.
+- On a phone, 95 of 121 buttons were under 21 game pixels tall or wide.
+
+## Four questions every screen answers
+
+1. **What did he come for?** The selection is there when the screen opens, so the first press counts. Where A would sign a loan or destroy something, it starts on the safe choice (a loan shark: paying back if he owes, else the way out; a warning: Cancel).
+2. **How does he leave?** B, Esc, the top left button, Android's back or the mouse's side button.
+3. **What else is here?** Tabs on L1 and R1 (Q and E), and at most one shortcut on X (F).
+4. **What is this?** Hold it, point at it, or press Y (I). It's the same explanation every time.
+
+## One set of controls
+
+| To | Touch | Mouse | Controller | Keys |
+| --- | --- | --- | --- | --- |
+| Pick | Tap | Left click | A | Enter |
+| Go back | The top left button, or Android's back | The same button, or the side button | B | Esc |
+| Change tab, stall or month | Tap it | Click it | L1, R1 | Q, E |
+| Ask what this is | Hold | Point at it for a moment, or right click | Y | I |
+| Do it all at once | The button by the main one | The same button | X | F |
+| Turn a carried piece | Tap with a second finger | Right click or wheel | X | R |
+| Scroll | Drag | Wheel | Right stick | Arrows |
+| Settings | The gear | The gear | Menu | P |
+
+- X keeps the jobs it had: Today's fish on the map, turning a piece in the backpack.
+- L2 and R2 turn every carousel (#836), and in a trade they change the backpack's tab, since L1 and R1 change the stall.
+- **At the market** X puts all the fish on the counter and moves to the deal, so selling everything is X, then A. The d-pad goes from piece to piece there. Carrying a piece in the backpack still moves cell by cell.
+- **Settings** opens over any screen and the game waits behind it, a fight included. The language and the save stay on the home screen and the map, where leaving loses nothing.
+- **A nudge isn't a switch.** Moving the mouse about 12 game pixels makes it the mouse's turn. This replaces chapter 15's rule that only a click does, because pointing now says something.
+- **A card that has just come up** ignores A for 0.3 s, so a press meant for the screen behind never answers it.
+- **Lists wrap** from the last row to the first, and a held direction repeats.
+
+## The button strip
+
+It has a line of its own at the bottom of the screen, and the screen ends above it, so it covers nothing. It lists only what works right now: no Move with one thing to press, no Back where B does nothing. With touch or a mouse it isn't there and the screen uses the line. In a fight and on the trip screen it floats in a corner, as before.
+
+## Words
+
+One wording for every input: "Pick a zone", not "Tap a zone"; "Put a fish here", not "Drag a fish here". No second set of words for each input.
+
+## Build order
+
+| Step | What | State |
+| --- | --- | --- |
+| 1 | The four answers, with a test that opens every screen (`tests/first_press.tscn`) | Built |
+| 2 | The strip on its own line, one wording | Built |
+| 3 | Tabs and shortcuts, lists that wrap, Menu for Settings | Built |
+| 4 | The mouse: point, right click, wheel, side button (`tests/mouse_play.tscn`) | Built |
+| 5 | Phone buttons at least 22 game pixels tall (about 49 dp on a Pixel 8 Pro); small icons keep their size and answer a larger area | Next |
+| | *Deovandski plays it on a Steam Deck, a phone and a computer* | |
+| 6 | Four shapes for the screens, each with a tall and a wide version: story, card, counter, list | After he has played |
+| 7 | Slingshot Cast (pull the stick back, A lets fly), Weed Cut (a face button on each strand) and Glow Spear (a cursor twice as fast, one point easier) on a controller; rumble for a bite, a snapped line and a catch, with a switch in Settings | After he has played |
+
+Shake Rub and Slide Guide, the Ready games, stay as they are.
+
+## For the code
+
+A screen says what matters on it; `PadInput` and `Prompts` do the rest.
+
+- `set_meta("pad_start", true)` on the control the selection starts on, or `pad_first() -> Control` when it depends on something. Without either, it's the first control that isn't the way out.
+- `pad_waits() -> bool`: nothing to press yet (the map zooming in, the trip while he fishes).
+- `pad_shortcut() -> Array`: `[words, what it does]`, for X.
+- `add_to_group(PadTabs.GROUP)` and `PadTabs.step(event)` for tabs of a screen's own. `SegmentSwitch` and `FolderTabs` already do it.
+- `no_pad_focus` on what a controller reaches another way (the map's + and -, the stalls).
+- `prompts()` only when a screen's buttons do something of their own.
+- `hover_info() -> Dictionary` on a control that draws several things (the backpack), for the mouse's card. Everything with an `Explain` or a tooltip has one already.
+
+## Not checked
+
+The counts and tests use simulated presses. A real controller, a Steam Deck and a phone are still to be tried by hand.

@@ -18,7 +18,7 @@ extends Control
 ## Controllers (issues #520, #537): a controller reaches it like a button
 ## (focus, then left and right or A to flip). A switch of tabs sets
 ## `shoulders = true`: while a controller or the keyboard is in use, L1 and R1
-## sit at its ends and switch it (the journal's Fish | Merchants). Only one
+## (Q and E) sit at its ends and switch it (the journal's Fish | Merchants). Only one
 ## switch on a screen should take the shoulders.
 
 signal changed(index: int)
@@ -55,6 +55,8 @@ func _init(p_options: Array = [], p_selected := 0) -> void:
 
 
 func _ready() -> void:
+	if shoulders:
+		add_to_group(PadTabs.GROUP)
 	var pad := get_node_or_null("/root/PadInput")
 	if pad != null:
 		pad.kind_changed.connect(func(_kind: String) -> void:
@@ -70,7 +72,9 @@ func _get_minimum_size() -> Vector2:
 	var widest := 0.0
 	for o in options:
 		var w := font.get_string_size(str(o.get("text", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x if font != null else 20.0
-		if o.get("icon") != null:
+		if _glyphs_shown():   # L1 and R1 take room: with little of it, no icons and smaller words (_draw)
+			w = font.get_string_size(str(o.get("text", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE - 2).x - 8.0 if font != null else 12.0
+		elif o.get("icon") != null:
 			w += 12.0
 		widest = maxf(widest, w)
 	return Vector2((widest + 10.0) * maxi(options.size(), 1) + _inset() * 2.0, HEIGHT)
@@ -91,7 +95,7 @@ func _glyphs_shown() -> bool:
 
 ## L1 (the left end) or R1 (the right end), as this controller draws it.
 func _shoulder_glyph(left: bool) -> Texture2D:
-	return ButtonGlyph.tex(["button", JOY_BUTTON_LEFT_SHOULDER if left else JOY_BUTTON_RIGHT_SHOULDER])
+	return PadTabs.glyph(left)
 
 
 ## Picks choice `index` (the thumb slides there); `changed` fires if it's new.
@@ -158,13 +162,19 @@ func _draw() -> void:
 		var colour := ON if on else OFF
 		var text := str(o.get("text", ""))
 		var icon: Texture2D = o.get("icon")
-		var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x
+		var px := FONT_SIZE
+		var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+		if icon != null and tw + 14.0 > w:
+			icon = null
+		while px > FONT_SIZE - 2 and tw + 2.0 > w:
+			px -= 1
+			tw = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 		var iw := 12.0 if icon != null else 0.0
 		var left := _x_of(i) + (w - tw - iw) / 2.0
 		if icon != null:
 			draw_texture(icon, Vector2(roundf(left), roundf((size.y - icon.get_height()) / 2.0)), Color.WHITE if on else Color(1, 1, 1, 0.75))
-		var base := (size.y + font.get_ascent(FONT_SIZE) - font.get_descent(FONT_SIZE)) / 2.0
-		draw_string(font, Vector2(roundf(left + iw), roundf(base)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, colour)
+		var base := (size.y + font.get_ascent(px) - font.get_descent(px)) / 2.0
+		draw_string(font, Vector2(roundf(left + iw), roundf(base)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, colour)
 	if _glyphs_shown():
 		var lg := _shoulder_glyph(true)
 		var rg := _shoulder_glyph(false)
@@ -187,13 +197,9 @@ func _draw() -> void:
 func _input(event: InputEvent) -> void:
 	if not _glyphs_shown() or not is_visible_in_tree() or options.size() < 2:
 		return
-	if not (event is InputEventJoypadButton and event.pressed):
+	var step := PadTabs.step(event)
+	if step == 0 or TopPanel.covers(self):
 		return
-	if event.button_index != JOY_BUTTON_LEFT_SHOULDER and event.button_index != JOY_BUTTON_RIGHT_SHOULDER:
-		return
-	if TopPanel.covers(self):
-		return
-	var step := -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
 	if is_layout_rtl():
 		step = -step
 	_tapped(clampi(selected + step, 0, options.size() - 1))

@@ -12,6 +12,8 @@ extends Node
 ## optionally "icon", "rows" and "price" (see explain_dialog.gd).
 ## The watcher is a child of the control, so it goes when the control does.
 ##
+## A mouse points at it for a moment, or right clicks (HoverCard).
+##
 ## Controllers and the keyboard (issue #538): Y (or I) on the focused control,
 ## or on anything inside one that explains itself, opens the same dialog; the
 ## legend says "Y What's this?" there. A control that explains itself can take
@@ -103,6 +105,11 @@ static func of(control: Node) -> Explain:
 			return n.get_meta(META)
 		n = n.get_parent()
 	return null
+
+
+## What it says now: {"title", "text", …} (the mouse's card shows it, HoverCard).
+func info() -> Dictionary:
+	return _what.call()
 
 
 ## Opens the explainer now (a hold calls it; tests can too).

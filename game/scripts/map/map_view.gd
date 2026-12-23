@@ -179,6 +179,7 @@ func _ready() -> void:
 	for sign in ["+", "-"]:
 		var b := UiParts.small_button(sign, func(): zoom_by(STEP if sign == "+" else 1.0 / STEP))
 		b.focus_mode = Control.FOCUS_NONE   # a controller zooms with its own buttons
+		b.set_meta("no_pad_focus", true)
 		b.custom_minimum_size = Vector2(14, 14)
 		_zoom_box.add_child(b)
 	# The picture is drawn by a layer of its own behind the rest, smoothly

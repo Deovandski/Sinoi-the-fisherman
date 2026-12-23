@@ -191,16 +191,14 @@ func _draw_base(i: int) -> void:
 func _input(event: InputEvent) -> void:
 	if not shoulders or tabs.size() < 2 or not is_visible_in_tree():
 		return
-	if not (event is InputEventJoypadButton and event.pressed):
-		return
-	if event.button_index != JOY_BUTTON_LEFT_SHOULDER and event.button_index != JOY_BUTTON_RIGHT_SHOULDER:
+	var step := PadTabs.step(event)
+	if step == 0:
 		return
 	var pad := get_node_or_null("/root/PadInput")
 	if pad == null or not pad.uses_buttons():
 		return
 	if TopPanel.covers(self):
 		return
-	var step := -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
 	if is_layout_rtl():
 		step = -step
 	_tapped(clampi(selected + step, 0, tabs.size() - 1))

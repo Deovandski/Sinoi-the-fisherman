@@ -4,6 +4,8 @@ Proposal, December 11, 2026 ([#534](https://github.com/Deovandski/Sinoi-the-fish
 
 Deovandski: "make a proposal for the entire ux to have buttons showing when the user is using a controller. I want you to look at Dave the diver for comparison. That game has one of the best controllers experiences I've ever seen."
 
+**Since December 22, 2026, [chapter 16](16-controls-and-screens.md) goes further**: the legend has a line of its own, the selection starts on what matters, and moving the mouse is enough to switch to it.
+
 **Status: decided** (Deo, 2026-12-11, answering the questions at the end: "1) yes 2) yes 3) yes 4) yes!", and "The mock looks good so you can start building now. And I do agree that we should have let the user override the controller type on the settings."). The work builds on what's already in the game: controllers and the keyboard ([#520](https://github.com/Deovandski/Sinoi-the-fisherman/issues/520), [chapter 14](14-touch-standard.md#controllers-the-keyboard-and-the-mouse-520)), remapping in Settings › Controls ([#528](https://github.com/Deovandski/Sinoi-the-fisherman/issues/528)), the world map's L1/R1 tabs ([#532](https://github.com/Deovandski/Sinoi-the-fisherman/issues/532)), and the Steam release ([#518](https://github.com/Deovandski/Sinoi-the-fisherman/issues/518)).
 
 ## The idea in one picture

@@ -2848,8 +2848,8 @@ msgid "%d of %d"
 msgstr "%d / %d"
 
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr "Đã dùng %d trên %d ô. Chạm vào một thẻ để mở, chạm vào thẻ đang mở để tô màu. Kéo một món lên thẻ để chuyển nó sang đó."
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
+msgstr "Đã dùng %d trên %d ô. Chọn một thẻ để mở, chọn thẻ đang mở để tô màu. Thả một món lên thẻ để chuyển nó sang đó."
 
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -3176,12 +3176,6 @@ msgstr "Dưới Vực Sâu không có ánh sáng, có thứ gì đó giăng lư�
 msgid "Do’n’yo’DAR’…"
 msgstr "Mày’dám’…"
 
-msgid "Drag a fish here to throw it away"
-msgstr "Kéo cá vào đây để vứt đi"
-
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr "Kéo một con cá hoặc món đồ nghề vào đây để tìm hiểu. Đồ nghề được so với đồ Sinoi đang mang."
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3200,9 +3194,6 @@ msgstr "Kéo trong ô để chiếu đèn vào thuyền: thuyền ở trong bón
 msgid "Drag it into the backpack"
 msgstr "Kéo vào ba lô"
 
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr "Kéo một con cá của Sinoi vào ô đỏ để vứt hẳn: tiện cho những con cá không chợ nào ở đây mua. Không vứt được đồ nghề."
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "Kéo ngang để xoay các vòng san hô cho mồi rơi qua từng khe. Tránh san hô đỏ. Qua ba khe liên tiếp thì nó xuyên qua vòng tiếp theo."
@@ -3210,12 +3201,6 @@ msgstr "Kéo ngang để xoay các vòng san hô cho mồi rơi qua từng khe. 
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
 msgstr "Kéo sang ngang để xoay các vòng cho ánh sáng rơi qua từng khe. Tránh màu đỏ."
-
-msgid "Drag something here to learn about it"
-msgstr "Kéo thứ gì đó vào đây để tìm hiểu"
-
-msgid "Drag the fish into the backpack, or throw it back."
-msgstr "Kéo cá vào ba lô, hoặc thả nó đi."
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
@@ -3508,8 +3493,8 @@ msgstr "Mọi cuộc thoát thân"
 msgid "Every Fin"
 msgstr "Đủ mọi vây"
 
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
-msgstr "Mỗi con cá Sinoi câu được cho anh kinh nghiệm. Mỗi cấp mới cho một điểm kỹ năng. Khi biểu tượng màu vàng, có một điểm đang chờ: chạm để dùng."
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
+msgstr "Mỗi con cá Sinoi câu được cho anh kinh nghiệm. Mỗi cấp mới cho một điểm kỹ năng. Khi biểu tượng màu vàng, có một điểm đang chờ được dùng."
 
 msgid "Every heart filled."
 msgstr "Mọi trái tim đều đầy."
@@ -3564,8 +3549,8 @@ msgstr "Ai cũng mua gel nari, nên lọ rỗng của chúng ở khắp nơi, c�
 msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
 msgstr "Mọi thứ bị xóa: ván chơi, các thành tựu, Nhật ký, XP và những trái tim của thương nhân. Hãy xuất một bản sao trước nếu bạn có thể cần lại."
 
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr "Mọi thứ Sinoi mang theo: cá và đồ nghề của ông. Con số là số cá bên trong. Chạm để mở và sắp xếp lại; ba lô tốt hơn có nhiều thẻ hơn."
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
+msgstr "Mọi thứ Sinoi mang theo: cá và đồ nghề của ông. Con số là số cá bên trong. Mở ra để sắp xếp lại; ba lô tốt hơn có nhiều thẻ hơn."
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
 msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
@@ -4389,8 +4374,8 @@ msgstr "Đứng dậy"
 msgid "Geyser Side Hostel"
 msgstr "Nhà trọ Cạnh Mạch Nước Phun"
 
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
-msgstr "Quà và báu vật bạn đã tìm thấy. Chạm vào một món để thêm vào lần bán."
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
+msgstr "Quà và báu vật bạn đã tìm thấy. Chọn một món để thêm vào lần bán."
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "Quà cho Itanema, gửi về Sanbi bằng Winga. Thỉnh thoảng một món quà giúp bé vui."
@@ -5433,6 +5418,9 @@ msgstr "Bài hát màn hình chính"
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
 msgstr "Nhà’…"
+
+msgid "Hook it!"
+msgstr "Giật cần!"
 
 msgid "Hooked!"
 msgstr "Dính câu!"
@@ -6765,6 +6753,9 @@ msgstr "Tháng sau"
 msgid "Month before"
 msgstr "Tháng trước"
 
+msgid "Months"
+msgstr "Tháng"
+
 #, c-format
 msgid "More %s."
 msgstr "Thêm %s."
@@ -6927,8 +6918,8 @@ msgstr "Kỷ lục mới! Con %s lớn nhất ở %s."
 msgid "New record! The biggest %s yet."
 msgstr "Kỷ lục mới! Con %s lớn nhất từ trước đến nay."
 
-msgid "New version ready: tap to update"
-msgstr "Có phiên bản mới: chạm để cập nhật"
+msgid "New version ready: update"
+msgstr "Có phiên bản mới: cập nhật"
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
 msgid "Newland"
@@ -7251,8 +7242,8 @@ msgstr "Chẳng có việc gì. Đi câu thôi!"
 msgid "Nothing on the counter"
 msgstr "Trên quầy chưa có gì"
 
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
-msgstr "Chưa có gì trên lưỡi câu. Chạm để chọn mồi trong ba lô."
+msgid "Nothing on the hook now. Pick a bait from the backpack."
+msgstr "Chưa có gì trên lưỡi câu. Chọn mồi trong ba lô."
 
 msgid "Nothing on the hook."
 msgstr "Chưa có gì trên lưỡi câu."
@@ -7484,9 +7475,9 @@ msgid "On foot: no fare, but every other circle takes an extra night, and troubl
 msgstr "Đi bộ: không mất tiền vé, nhưng cứ hai vòng lại thêm một đêm, và rắc rối tìm đến ông thường hơn."
 
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
-msgstr[0] "Trên quầy: %d bó. Chạm để lấy lại."
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
+msgstr[0] "Trên quầy: %d bó. Chọn mục này để lấy lại."
 
 #, c-format
 msgid "On the hook: %s, for %d more bite."
@@ -7828,6 +7819,9 @@ msgstr "Trả tiền bảo vệ"
 msgid "Pay for their beer"
 msgstr "Trả tiền bia cho họ"
 
+msgid "Pay it a visit."
+msgstr "Hãy ghé thăm."
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "Trả hết: %s"
@@ -7919,6 +7913,12 @@ msgstr "Album ảnh"
 #, c-format
 msgid "Photo album (%d)"
 msgstr "Album ảnh (%d)"
+
+msgid "Pick a snack to eat it."
+msgstr "Chọn món ăn vặt để ăn."
+
+msgid "Pick a zone. Each one fishes as its own water."
+msgstr "Chọn một vùng. Mỗi vùng là một vùng nước riêng để câu."
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
@@ -8190,6 +8190,12 @@ msgstr "Vượt qua u ám!"
 msgid "Put 5 points into Fish sense."
 msgstr "Dồn 5 điểm vào Giác quan câu cá."
 
+msgid "Put a fish here to throw it away"
+msgstr "Đặt cá vào đây để vứt đi"
+
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "Đặt một con cá hoặc món đồ nghề vào đây để tìm hiểu. Đồ nghề được so với đồ Sinoi đang mang."
+
 msgid "Put back"
 msgstr "Đặt lại"
 
@@ -8201,6 +8207,15 @@ msgstr "Móc lên lưỡi câu"
 
 msgid "Put on"
 msgstr "Đặt lên"
+
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "Đặt một con cá của Sinoi vào ô đỏ để vứt hẳn: tiện cho những con cá không chợ nào ở đây mua. Không vứt được đồ nghề."
+
+msgid "Put something here to learn about it"
+msgstr "Đặt thứ gì đó vào đây để tìm hiểu"
+
+msgid "Put the fish in the backpack, or throw it back."
+msgstr "Cho cá vào ba lô, hoặc thả nó đi."
 
 msgid "Quality"
 msgstr "Chất lượng"
@@ -8644,6 +8659,9 @@ msgstr "Chà qua chà lại!"
 
 msgid "Rub its belly"
 msgstr "Gãi bụng nó"
+
+msgid "Rub its belly."
+msgstr "Gãi bụng cho nó."
 
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "Xoa lên mồi: nó phát sáng như Hotasol đang tìm bạn tình. Những loài cá ăn Hotasol cắn câu nhiều hơn cho đến hết chuyến."
@@ -9449,6 +9467,9 @@ msgstr "Thiếu bi Pearl? Đại sứ quán Forway có thể cho vay phần còn
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "Thiếu bi Pearl? Đại sứ quán Forway cho vay."
 
+msgid "Shortcut"
+msgstr "Phím tắt"
+
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’a’took’a’wag’n’"
 msgstr "Phải’đi’xe’ngựa’mới’phải’"
@@ -9657,8 +9678,8 @@ msgstr "Nhà của Sinoi ở Sanbi: Itanema, đồ chơi bạn mang về tặng 
 msgid "Sinoi's level"
 msgstr "Cấp của Sinoi"
 
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
-msgstr "Tiền của Sinoi, tính bằng bi: Pearl, rồi Amethyst, Aquamarine và Sapphire. Chạm để xem mỗi viên bi đáng giá bao nhiêu."
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
+msgstr "Tiền của Sinoi, tính bằng bi: Pearl, rồi Amethyst, Aquamarine và Sapphire. Mở ra để xem mỗi viên bi đáng giá bao nhiêu."
 
 msgid "Sinoi's old one, left on the counter. Take it back to keep it."
 msgstr "Đồ cũ của Sinoi, để lại trên quầy. Lấy lại để giữ nó."
@@ -10037,6 +10058,9 @@ msgstr "Tiền cược: %s. Thắng thì được gấp đôi."
 
 msgid "Stall"
 msgstr "Quầy"
+
+msgid "Stalls"
+msgstr "Quầy hàng"
 
 msgid "Standing on the road"
 msgstr "Tiếng tăm trên đường"
@@ -10538,16 +10562,10 @@ msgstr "Chạm vào một vòng để xem tỉ lệ."
 msgid "Tap a place to see the way there."
 msgstr "Chạm vào một nơi để xem đường đi."
 
-msgid "Tap a snack to eat it."
-msgstr "Chạm vào món ăn vặt để ăn."
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
 msgstr "Chạm vào một vùng để ném phi tiêu vào đó. Một phi tiêu chiếm vùng của nó, và một phi tiêu rơi vào chỗ có phi tiêu của đối thủ sẽ hủy cả hai. Vùng càng nhỏ càng có giá trị. Mọi người ném cùng lúc."
-
-msgid "Tap a zone. Each one fishes as its own water."
-msgstr "Chạm vào một vùng. Mỗi vùng là một vùng nước riêng để câu."
 
 #. data/fight_modes.json: grill_spit.hint
 msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
@@ -10560,9 +10578,6 @@ msgstr "Chạm từng vòng tròn khi vòng ngoài khép lại, theo thứ tự 
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
 msgstr "Chạm từng vòng tròn khi vòng của nó khép lại, theo thứ tự số. Vòng kéo: giữ và theo muối."
-
-msgid "Tap it to rub its belly."
-msgstr "Chạm vào nó để gãi bụng."
 
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
@@ -10585,9 +10600,6 @@ msgstr "Chạm vào các khấc khi chúng trôi xuống. Đừng chạm vết n
 
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr "Chạm vào ô theo mỗi nhịp bạn nghe và thấy. Trò chơi học xem chạm của bạn tới muộn bao nhiêu trên thiết bị này."
-
-msgid "Tap to close"
-msgstr "Chạm để đóng"
 
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
@@ -10612,12 +10624,6 @@ msgstr "Chạm để ném lưỡi câu vào nút tảo đang xoay. Lưỡi câu 
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
 msgstr "Chạm để ném nút thắt vào đám diềm đang xoay. Nó chỉ bám nơi màu và hình khớp. Đừng ném vào nút đã có."
-
-msgid "Tap to visit it."
-msgstr "Chạm để ghé thăm."
-
-msgid "Tap to wake up"
-msgstr "Chạm để thức dậy"
 
 msgid "Tap with the beat"
 msgstr "Chạm theo nhịp"
@@ -10883,8 +10889,8 @@ msgstr "Người Cruro"
 msgid "The current pulls: keep going!"
 msgstr "Dòng nước kéo: cứ tiếp tục!"
 
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
-msgstr "Ngày theo lịch Vraki. Một ngày mới bắt đầu khi Sinoi ngủ. Chạm để mở lịch."
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
+msgstr "Ngày theo lịch Vraki. Một ngày mới bắt đầu khi Sinoi ngủ. Mục này mở lịch."
 
 msgid "The day in review"
 msgstr "Tổng kết một ngày"
@@ -11168,8 +11174,8 @@ msgstr "PPs"
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "Tiếng ngân của Ptaina làm la bàn và đầu người lái quay mòng mòng. La bàn không giúp được gì. Vuốt sang trái hoặc phải của giữa để xoay mũi thuyền. Lái về phía chớp sáng của hải đăng, và tránh xa tiếng sóng vỗ vào đá (sóng vỡ hiện ra ở phía đó)."
 
-msgid "The quests you track in the Journal. Tap to open them."
-msgstr "Các nhiệm vụ bạn theo dõi trong Nhật ký. Chạm để mở."
+msgid "The quests you track in the Journal."
+msgstr "Các nhiệm vụ bạn theo dõi trong Nhật ký."
 
 #, c-format
 msgid "The queue gave up and the stall closed early. His takings: %d pearls."
@@ -11203,18 +11209,18 @@ msgstr "Biển đã lắng nghe"
 msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
 msgstr "Biển đã lắng nghe. Mọi trận đấu với cá bắt đầu đầy hơn một chút cho đến khi ông đi ngủ."
 
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
-msgstr "Vùng biển anh ấy đi thuyền tới. Chạm để xem hải đồ: mỗi vùng là một vùng nước riêng để câu."
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
+msgstr "Vùng biển anh ấy đi thuyền tới. Mục này mở hải đồ: mỗi vùng là một vùng nước riêng để câu."
 
 #. data/fish.json: dugoshi.lore
 msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
 msgstr "Bagarisa của biển: một con lợn biển mũm mĩm có ngà, ủi cỏ biển ở Ganyrami Bay. Hiền, chậm và ngon tuyệt."
 
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "Mùa và ngày theo lịch Vraki. Một ngày mới bắt đầu khi Sinoi ngủ, và mùa thay đổi loại cá cắn câu và thời tiết. Chạm để mở lịch."
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "Mùa và ngày theo lịch Vraki. Một ngày mới bắt đầu khi Sinoi ngủ, và mùa thay đổi loại cá cắn câu và thời tiết. Mục này mở lịch."
 
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "Mùa thay đổi loại cá cắn câu và thời tiết. Chạm để mở lịch."
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "Mùa thay đổi loại cá cắn câu và thời tiết. Mục này mở lịch."
 
 msgid "The sharks have organized"
 msgstr "Bọn cho vay nặng lãi đã liên kết"
@@ -11262,8 +11268,8 @@ msgstr "Vụ bắt cóc lúc nửa đêm, rồi hết trò chơi"
 msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "Bùa Tarukapa đã giữ được: Sinoi qua rồi!"
 
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "Đồng hồ chỉ giờ theo nửa timehunk. Nó chạy khi bạn câu và chờ cá cắn: từ Monnalow là ban đêm, với cá khó hơn, như cá Hash, bán được nhiều hơn. Chạm vào đồng hồ để xem thêm."
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
+msgstr "Đồng hồ chỉ giờ theo nửa timehunk. Nó chạy khi bạn câu và chờ cá cắn: từ Monnalow là ban đêm, với cá khó hơn, như cá Hash, bán được nhiều hơn. Mở đồng hồ để xem thêm."
 
 #. data/fight_modes.json: net_it.hint
 msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
@@ -11603,8 +11609,8 @@ msgstr "Tiền thưởng Hash hôm nay"
 msgid "Today's takings: %d pearls."
 msgstr "Tiền thu hôm nay: %d bi Pearl."
 
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
-msgstr "Thời tiết hôm nay nơi Sinoi đang ở. Nó thay đổi loại cá cắn câu và độ khó khi kéo cá. Chạm để xem thêm."
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
+msgstr "Thời tiết hôm nay nơi Sinoi đang ở. Nó thay đổi loại cá cắn câu và độ khó khi kéo cá. Mở ra để xem thêm."
 
 #, c-format
 msgid "Today. %s"
@@ -12139,6 +12145,9 @@ msgstr "Chờ đội tuần tra, giúp họ một tay hoặc trả khoản vay F
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
 msgstr "Vệt nước"
+
+msgid "Wake up"
+msgstr "Thức dậy"
 
 #, c-format
 msgid "Wake with %d%% energy."

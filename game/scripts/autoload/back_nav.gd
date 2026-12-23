@@ -90,6 +90,21 @@ func _at_home() -> bool:
 	return scene != null and scene.scene_file_path == HOME
 
 
+## True when back would do something here (the button strip lists it then).
+func can_go_back() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return false
+	var top := TopPanel.find(get_tree())
+	if top != null:
+		return top.is_in_group(TopPanel.CLOSES)
+	if _at_home():
+		return false
+	if scene.has_method("go_back"):
+		return true
+	return get_tree().get_nodes_in_group("back_button").any(func(b): return b is Button and b.is_visible_in_tree() and not b.disabled and scene.is_ancestor_of(b))
+
+
 ## Back, but never leaving: on the home screen it does nothing.
 func go_back_in_game() -> String:
 	if _at_home() and get_tree().get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and n.is_visible_in_tree()).is_empty():

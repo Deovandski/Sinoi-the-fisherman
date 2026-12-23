@@ -2848,8 +2848,8 @@ msgid "%d of %d"
 msgstr "%d จาก %d"
 
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr "ใช้ไป %d จาก %d ช่อง แตะแท็บเพื่อเปิด แตะแท็บที่เปิดอยู่เพื่อทาสี ลากของไปวางบนแท็บเพื่อย้ายไปที่นั่น"
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
+msgstr "ใช้ไป %d จาก %d ช่อง เลือกแท็บเพื่อเปิด เลือกแท็บที่เปิดอยู่เพื่อทาสี วางของบนแท็บเพื่อย้ายไปที่นั่น"
 
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -3176,12 +3176,6 @@ msgstr "ในทะเลลึกที่ไร้แสง มีบาง�
 msgid "Do’n’yo’DAR’…"
 msgstr "อย่า’นะ’…"
 
-msgid "Drag a fish here to throw it away"
-msgstr "ลากปลามาที่นี่เพื่อทิ้ง"
-
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr "ลากปลาหรืออุปกรณ์มาที่นี่เพื่อดูคำอธิบาย อุปกรณ์จะถูกเทียบกับของที่ซีนอยพกอยู่"
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3200,9 +3194,6 @@ msgstr "ลากในกรอบเพื่อส่องลำแสงไ
 msgid "Drag it into the backpack"
 msgstr "ลากเข้าเป้"
 
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr "ลากปลาของซิโนยมาวางบนช่องสีแดงเพื่อทิ้งไปเลย เหมาะกับปลาที่ไม่มีตลาดไหนที่นี่รับซื้อ อุปกรณ์ทิ้งไม่ได้"
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "ลากไปด้านข้างเพื่อหมุนวงปะการังให้เหยื่อตกลงผ่านช่องแต่ละช่อง เลี่ยงปะการังสีแดง ผ่านสามช่องติดกันแล้วมันจะทะลุวงถัดไป"
@@ -3210,12 +3201,6 @@ msgstr "ลากไปด้านข้างเพื่อหมุนวง
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
 msgstr "ลากไปด้านข้างเพื่อหมุนวงให้แสงตกผ่านช่องทุกช่อง อย่าโดนสีแดง"
-
-msgid "Drag something here to learn about it"
-msgstr "ลากของมาที่นี่เพื่อดูคำอธิบาย"
-
-msgid "Drag the fish into the backpack, or throw it back."
-msgstr "ลากปลาเข้าเป้ หรือปล่อยคืนไป"
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
@@ -3508,8 +3493,8 @@ msgstr "หนีรอดทุกแบบ"
 msgid "Every Fin"
 msgstr "ครบทุกครีบ"
 
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
-msgstr "ปลาทุกตัวที่ซีนอยจับได้ให้ค่าประสบการณ์ ทุกเลเวลใหม่ได้แต้มทักษะหนึ่งแต้ม เมื่อไอคอนเป็นสีทอง แปลว่ามีแต้มรออยู่: แตะเพื่อใช้"
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
+msgstr "ปลาทุกตัวที่ซีนอยจับได้ให้ค่าประสบการณ์ ทุกเลเวลใหม่ได้แต้มทักษะหนึ่งแต้ม เมื่อไอคอนเป็นสีทอง แปลว่ามีแต้มรอให้ใช้"
 
 msgid "Every heart filled."
 msgstr "หัวใจเต็มทุกดวงแล้ว"
@@ -3564,8 +3549,8 @@ msgstr "ใครๆ ก็ซื้อเจลนาริ ขวดเปล�
 msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
 msgstr "ทุกอย่างจะถูกลบ: เกม ความสำเร็จ บันทึกการตกปลา XP และหัวใจของพ่อค้า ส่งออกสำเนาไว้ก่อนถ้าอาจอยากได้คืน"
 
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr "ทุกอย่างที่ซีนอยพกติดตัว: ปลาและอุปกรณ์ ตัวเลขคือจำนวนปลาข้างใน แตะเพื่อเปิดและย้ายของ เป้ที่ดีกว่ามีแท็บมากกว่า"
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
+msgstr "ทุกอย่างที่ซีนอยพกติดตัว: ปลาและอุปกรณ์ ตัวเลขคือจำนวนปลาข้างใน เปิดเพื่อย้ายของ เป้ที่ดีกว่ามีแท็บมากกว่า"
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
 msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
@@ -4389,8 +4374,8 @@ msgstr "ลุกขึ้น"
 msgid "Geyser Side Hostel"
 msgstr "โฮสเทลข้างน้ำพุร้อน"
 
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
-msgstr "ของขวัญและสมบัติที่คุณพบ แตะหนึ่งชิ้นเพื่อเพิ่มเข้าไปในการขาย"
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
+msgstr "ของขวัญและสมบัติที่คุณพบ เลือกหนึ่งชิ้นเพื่อเพิ่มเข้าไปในการขาย"
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "ของขวัญให้อิตาเนมา ส่งกลับซันบีทางวิงกา ของขวัญบ้างเป็นครั้งคราวทำให้เธอมีความสุข"
@@ -5433,6 +5418,9 @@ msgstr "เพลงหน้าหลัก"
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
 msgstr "บ้าน’…"
+
+msgid "Hook it!"
+msgstr "วัดเบ็ด!"
 
 msgid "Hooked!"
 msgstr "ติดเบ็ด!"
@@ -6765,6 +6753,9 @@ msgstr "เดือนหน้า"
 msgid "Month before"
 msgstr "เดือนก่อน"
 
+msgid "Months"
+msgstr "เดือน"
+
 #, c-format
 msgid "More %s."
 msgstr "%s มากขึ้น"
@@ -6927,8 +6918,8 @@ msgstr "สถิติใหม่! %s ตัวใหญ่ที่สุด�
 msgid "New record! The biggest %s yet."
 msgstr "สถิติใหม่! %s ตัวใหญ่ที่สุดเท่าที่เคยจับ"
 
-msgid "New version ready: tap to update"
-msgstr "มีเวอร์ชันใหม่: แตะเพื่ออัปเดต"
+msgid "New version ready: update"
+msgstr "มีเวอร์ชันใหม่: อัปเดต"
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
 msgid "Newland"
@@ -7251,8 +7242,8 @@ msgstr "ไม่มีอะไรในตาราง ไปตกปลา�
 msgid "Nothing on the counter"
 msgstr "ไม่มีอะไรบนเคาน์เตอร์"
 
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
-msgstr "ตอนนี้ไม่มีอะไรบนเบ็ด แตะเพื่อเลือกเหยื่อจากเป้"
+msgid "Nothing on the hook now. Pick a bait from the backpack."
+msgstr "ตอนนี้ไม่มีอะไรบนเบ็ด เลือกเหยื่อจากเป้"
 
 msgid "Nothing on the hook."
 msgstr "ไม่มีอะไรบนเบ็ด"
@@ -7484,9 +7475,9 @@ msgid "On foot: no fare, but every other circle takes an extra night, and troubl
 msgstr "เดินเท้า: ไม่มีค่าโดยสาร แต่ทุกสองวงต้องค้างเพิ่มหนึ่งคืน และเจอปัญหาบ่อยขึ้น"
 
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
-msgstr[0] "บนเคาน์เตอร์: %d มัด แตะเพื่อเอาคืน"
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
+msgstr[0] "บนเคาน์เตอร์: %d มัด เลือกเพื่อเอาคืน"
 
 #, c-format
 msgid "On the hook: %s, for %d more bite."
@@ -7828,6 +7819,9 @@ msgstr "จ่ายค่าคุ้มครอง"
 msgid "Pay for their beer"
 msgstr "จ่ายค่าเบียร์ให้"
 
+msgid "Pay it a visit."
+msgstr "ลองแวะไปดู"
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "จ่ายหมด: %s"
@@ -7919,6 +7913,12 @@ msgstr "อัลบั้มรูป"
 #, c-format
 msgid "Photo album (%d)"
 msgstr "อัลบั้มรูป (%d)"
+
+msgid "Pick a snack to eat it."
+msgstr "เลือกของว่างเพื่อกิน"
+
+msgid "Pick a zone. Each one fishes as its own water."
+msgstr "เลือกโซน แต่ละโซนเป็นแหล่งน้ำต่างกัน"
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
@@ -8190,6 +8190,12 @@ msgstr "ฝ่าความหม่นหมอง!"
 msgid "Put 5 points into Fish sense."
 msgstr "ลงแต้มสัมผัสปลา 5 แต้ม"
 
+msgid "Put a fish here to throw it away"
+msgstr "วางปลาที่นี่เพื่อทิ้ง"
+
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "วางปลาหรืออุปกรณ์ที่นี่เพื่อดูคำอธิบาย อุปกรณ์จะถูกเทียบกับของที่ซีนอยพกอยู่"
+
 msgid "Put back"
 msgstr "วางคืน"
 
@@ -8201,6 +8207,15 @@ msgstr "ใส่เบ็ด"
 
 msgid "Put on"
 msgstr "วาง"
+
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "วางปลาของซีนอยบนช่องสีแดงเพื่อทิ้งไปเลย เหมาะกับปลาที่ไม่มีตลาดไหนที่นี่รับซื้อ อุปกรณ์ทิ้งไม่ได้"
+
+msgid "Put something here to learn about it"
+msgstr "วางของที่นี่เพื่อดูคำอธิบาย"
+
+msgid "Put the fish in the backpack, or throw it back."
+msgstr "ใส่ปลาเข้าเป้ หรือปล่อยคืนไป"
 
 msgid "Quality"
 msgstr "คุณภาพ"
@@ -8643,6 +8658,9 @@ msgid "Rub back and forth!"
 msgstr "ถูไปมา!"
 
 msgid "Rub its belly"
+msgstr "ลูบท้องมัน"
+
+msgid "Rub its belly."
 msgstr "ลูบท้องมัน"
 
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
@@ -9449,6 +9467,9 @@ msgstr "เพิร์ลไม่พอ? สถานทูตฟอร์เ�
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "เพิร์ลไม่พอ? สถานทูตฟอร์เวย์ให้กู้"
 
+msgid "Shortcut"
+msgstr "ปุ่มลัด"
+
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’a’took’a’wag’n’"
 msgstr "น่า’จะ’นั่ง’เกวียน’"
@@ -9657,8 +9678,8 @@ msgstr "บ้านของซีนอยในซันบี: อิตา�
 msgid "Sinoi's level"
 msgstr "เลเวลของซีนอย"
 
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
-msgstr "เงินของซีนอยนับเป็นบอล: เพิร์ล แล้วก็อเมทิสต์ อความารีน และแซฟไฟร์ แตะเพื่อดูว่าบอลแต่ละลูกมีค่าเท่าไร"
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
+msgstr "เงินของซีนอยนับเป็นบอล: เพิร์ล แล้วก็อเมทิสต์ อความารีน และแซฟไฟร์ เปิดเพื่อดูว่าบอลแต่ละลูกมีค่าเท่าไร"
 
 msgid "Sinoi's old one, left on the counter. Take it back to keep it."
 msgstr "ของเก่าของซีนอย วางทิ้งไว้บนเคาน์เตอร์ เอาคืนไปถ้าจะเก็บไว้"
@@ -10037,6 +10058,9 @@ msgstr "เดิมพัน: %s ชนะได้คืนสองเท่�
 
 msgid "Stall"
 msgstr "ร้าน"
+
+msgid "Stalls"
+msgstr "แผงขาย"
 
 msgid "Standing on the road"
 msgstr "ชื่อเสียงระหว่างทาง"
@@ -10538,16 +10562,10 @@ msgstr "แตะวงกลมเพื่อดูโอกาส"
 msgid "Tap a place to see the way there."
 msgstr "แตะสถานที่เพื่อดูเส้นทางไปที่นั่น"
 
-msgid "Tap a snack to eat it."
-msgstr "แตะของว่างเพื่อกิน"
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
 msgstr "แตะเขตเพื่อปาลูกดอกไปที่นั่น ลูกดอกจะยึดเขตที่มันปักอยู่ ถ้าปักในเขตที่มีลูกดอกของคู่แข่ง ทั้งสองลูกจะหักล้างกัน เขตยิ่งเล็กยิ่งมีค่า ทุกคนปาพร้อมกัน"
-
-msgid "Tap a zone. Each one fishes as its own water."
-msgstr "แตะเลือกโซน แต่ละโซนเป็นแหล่งน้ำต่างกัน"
 
 #. data/fight_modes.json: grill_spit.hint
 msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
@@ -10560,9 +10578,6 @@ msgstr "แตะวงกลมแต่ละวงเมื่อวงนอ
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
 msgstr "แตะแต่ละวงเมื่อวงแหวนปิด ตามลำดับเลข วงลาก: กดค้างแล้วตามเกลือไป"
-
-msgid "Tap it to rub its belly."
-msgstr "แตะเพื่อลูบท้องมัน"
 
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
@@ -10585,9 +10600,6 @@ msgstr "แตะรอยบากขณะที่มันเลื่อน
 
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr "แตะแผ่นทุกจังหวะที่คุณได้ยินและเห็น เกมจะเรียนรู้ว่าการแตะของคุณมาช้าแค่ไหนบนเครื่องนี้"
-
-msgid "Tap to close"
-msgstr "แตะเพื่อปิด"
 
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
@@ -10612,12 +10624,6 @@ msgstr "แตะเพื่อขว้างตะขอใส่ปมสา
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
 msgstr "แตะเพื่อโยนปมเข้าไปในครีบระบายที่หมุนอยู่ มันติดเฉพาะที่สีและรูปทรงตรงกัน อย่าโยนใส่ปมที่มีอยู่แล้ว"
-
-msgid "Tap to visit it."
-msgstr "แตะเพื่อไปเยี่ยม"
-
-msgid "Tap to wake up"
-msgstr "แตะเพื่อตื่น"
 
 msgid "Tap with the beat"
 msgstr "แตะตามจังหวะ"
@@ -10883,8 +10889,8 @@ msgstr "พวกครูโร"
 msgid "The current pulls: keep going!"
 msgstr "กระแสน้ำดึง: ไปต่อ!"
 
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
-msgstr "วันที่ตามปฏิทินวรากี วันใหม่เริ่มเมื่อซีนอยนอน แตะเพื่อเปิดปฏิทิน"
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
+msgstr "วันที่ตามปฏิทินวรากี วันใหม่เริ่มเมื่อซีนอยนอน ปุ่มนี้เปิดปฏิทิน"
 
 msgid "The day in review"
 msgstr "สรุปวันนี้"
@@ -11168,8 +11174,8 @@ msgstr "PPs"
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "เสียงหึ่งของปไตนาทำให้เข็มทิศและหัวของคนถือหางเสือหมุนติ้ว เข็มทิศช่วยอะไรไม่ได้ ปัดไปทางซ้ายหรือขวาของกลางเพื่อหันหัวเรือ มุ่งไปทางแสงวาบของประภาคาร และหนีเสียงคลื่นซัดโขดหิน (จะเห็นฟองคลื่นแตกทางด้านนั้น)"
 
-msgid "The quests you track in the Journal. Tap to open them."
-msgstr "ภารกิจที่คุณติดตามในสมุดบันทึก แตะเพื่อเปิด"
+msgid "The quests you track in the Journal."
+msgstr "ภารกิจที่คุณติดตามในสมุดบันทึก"
 
 #, c-format
 msgid "The queue gave up and the stall closed early. His takings: %d pearls."
@@ -11203,18 +11209,18 @@ msgstr "ทะเลรับฟังแล้ว"
 msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
 msgstr "ทะเลรับฟังแล้ว การสู้กับปลาทุกครั้งจะเริ่มเต็มขึ้นอีกนิดจนกว่าเขาจะนอน"
 
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
-msgstr "โซนทะเลที่เขาจะแล่นเรือไป แตะเพื่อเปิดแผนที่เดินเรือ: แต่ละโซนเป็นแหล่งน้ำต่างกัน"
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
+msgstr "โซนทะเลที่เขาจะแล่นเรือไป ปุ่มนี้เปิดแผนที่เดินเรือ: แต่ละโซนเป็นแหล่งน้ำต่างกัน"
 
 #. data/fish.json: dugoshi.lore
 msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
 msgstr "บาการิซาแห่งทะเล: หมูทะเลอ้วนกลมมีเขี้ยว ขุดหญ้าทะเลในอ่าวแกนีรามี อ่อนโยน เชื่องช้า และอร่อยมาก"
 
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "ฤดูกาลและวันที่ตามปฏิทินวรากี วันใหม่เริ่มเมื่อซีนอยนอน และฤดูกาลเปลี่ยนปลาที่กินเบ็ดและสภาพอากาศ แตะเพื่อเปิดปฏิทิน"
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "ฤดูกาลและวันที่ตามปฏิทินวรากี วันใหม่เริ่มเมื่อซีนอยนอน และฤดูกาลเปลี่ยนปลาที่กินเบ็ดและสภาพอากาศ ปุ่มนี้เปิดปฏิทิน"
 
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "ฤดูกาลเปลี่ยนปลาที่กินเบ็ดและสภาพอากาศ แตะเพื่อเปิดปฏิทิน"
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "ฤดูกาลเปลี่ยนปลาที่กินเบ็ดและสภาพอากาศ ปุ่มนี้เปิดปฏิทิน"
 
 msgid "The sharks have organized"
 msgstr "เจ้าหนี้นอกระบบรวมหัวกันแล้ว"
@@ -11262,8 +11268,8 @@ msgstr "การลักพาตัวยามค่ำคืน แล้�
 msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "เครื่องรางทารูกาปาช่วยไว้: ซีนอยรอดแล้ว!"
 
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "เครื่องบอกเวลาบอกเวลาเป็นครึ่ง timehunk มันเดินขณะที่คุณตกปลาและรอปลากินเบ็ด ตั้งแต่มอนนาโลว์เป็นกลางคืน มีปลาที่ยากกว่า อย่างปลาแฮช และขายได้ราคาดีกว่า แตะนาฬิกาเพื่อดูเพิ่ม"
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
+msgstr "เครื่องบอกเวลาบอกเวลาเป็นครึ่ง timehunk มันเดินขณะที่คุณตกปลาและรอปลากินเบ็ด ตั้งแต่มอนนาโลว์เป็นกลางคืน มีปลาที่ยากกว่า อย่างปลาแฮช และขายได้ราคาดีกว่า เปิดนาฬิกาเพื่อดูเพิ่ม"
 
 #. data/fight_modes.json: net_it.hint
 msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
@@ -11603,8 +11609,8 @@ msgstr "ค่าหัวแฮชวันนี้"
 msgid "Today's takings: %d pearls."
 msgstr "รายได้วันนี้: %d เพิร์ล"
 
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
-msgstr "อากาศวันนี้ที่ซีนอยอยู่ มันเปลี่ยนปลาที่กินเบ็ดและความดุของปลา แตะเพื่อดูเพิ่ม"
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
+msgstr "อากาศวันนี้ที่ซีนอยอยู่ มันเปลี่ยนปลาที่กินเบ็ดและความดุของปลา เปิดเพื่อดูเพิ่ม"
 
 #, c-format
 msgid "Today. %s"
@@ -12139,6 +12145,9 @@ msgstr "การรอหน่วยลาดตระเวน ช่วย�
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
 msgstr "ตามรอยน้ำ"
+
+msgid "Wake up"
+msgstr "ตื่น"
 
 #, c-format
 msgid "Wake with %d%% energy."

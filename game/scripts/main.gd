@@ -128,7 +128,7 @@ func _build() -> void:
 	version_row.add_child(version)
 	_update_button = Button.new()
 	_update_button.icon = HudIcons.icon("update")
-	_update_button.tooltip_text = tr("New version ready: tap to update")
+	_update_button.tooltip_text = tr("New version ready: update")
 	_update_button.focus_mode = Control.FOCUS_NONE
 	_update_button.custom_minimum_size = Vector2(17, 15)
 	_update_button.pressed.connect(_on_update_pressed)
@@ -172,6 +172,7 @@ func _build() -> void:
 	# call it 'Dev Mode'").
 	var play := _button(tr("Play"), _on_play)
 	play.custom_minimum_size = Vector2(0, 28)
+	play.set_meta("pad_start", true)   # a controller starts here
 	play.add_theme_font_size_override("font_size", 12)
 	var choices := _row([play])
 	top.add_child(choices)

@@ -23,6 +23,10 @@ var _header: Control           # stays put above the scrolling part (pin_header)
 ## Puts `panel` over the screen that `from` is on and builds it.
 static func open(panel: OverlayPanel, from: Node) -> OverlayPanel:
 	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
+	# Settings opened over a waiting game (PadInput.open_settings()), and what's
+	# opened from it, go on while the rest waits.
+	if from.get_tree().paused:
+		panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	host.add_child(panel)
 	panel.build()
 	panel._center.call_deferred()

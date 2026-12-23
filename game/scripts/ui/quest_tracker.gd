@@ -58,7 +58,7 @@ func _ready() -> void:
 			if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
 				JournalBack.scene = get_tree().current_scene.scene_file_path
 				get_tree().change_scene_to_file("res://scenes/journal.tscn"))
-		Explain.attach(self, tr("Tracked quests"), tr("The quests you track in the Journal. Tap to open them."), HudIcons.icon("quest"))
+		Explain.attach(self, tr("Tracked quests"), tr("The quests you track in the Journal."), HudIcons.icon("quest"))
 
 
 ## Shows what `save` tracks now (hidden when nothing).

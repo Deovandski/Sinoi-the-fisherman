@@ -175,7 +175,7 @@ func _build() -> void:
 			_box.add_child(row)
 		if _bag.fish().is_empty():
 			_box.add_child(_label(tr("Your backpack is empty. Go fishing and come back with something for it."), 7, Color("8b9bb4")))
-	_box.add_child(_label(tr("Tap it to rub its belly."), 7, Color("8b9bb4")))
+	_box.add_child(_label(tr("Rub its belly."), 7, Color("8b9bb4")))
 
 
 ## Roundie Trade over the shore (#756): its gestures, then back to the list.

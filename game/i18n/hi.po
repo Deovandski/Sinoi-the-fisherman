@@ -2875,8 +2875,8 @@ msgid "%d of %d"
 msgstr "%d / %d"
 
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr "%d/%d खाने इस्तेमाल में। टैब खोलने के लिए उस पर टैप करें, और खुले टैब पर टैप करके उसे रंगें। किसी चीज़ को टैब पर खींचकर वहाँ ले जाएँ।"
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
+msgstr "%d/%d खाने इस्तेमाल में। टैब खोलने के लिए उसे चुनें, और खुले टैब को चुनकर उसे रंगें। किसी चीज़ को टैब पर रखकर वहाँ ले जाएँ।"
 
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -3213,12 +3213,6 @@ msgstr "गहराई में, जहाँ रोशनी नहीं, �
 msgid "Do’n’yo’DAR’…"
 msgstr "हिम्’मत’मत’कर’ना’…"
 
-msgid "Drag a fish here to throw it away"
-msgstr "फेंकने के लिए मछली यहाँ खींचें"
-
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr "जानने के लिए कोई मछली या सामान यहाँ खींचें। सामान की तुलना सिनोई के पास वाले से होती है।"
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3237,9 +3231,6 @@ msgstr "डिब्बे में खींचकर रोशनी ना�
 msgid "Drag it into the backpack"
 msgstr "बैकपैक में खींचें"
 
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr "सिनोई की कोई मछली लाल खाने पर खींचें और उसे हमेशा के लिए फेंक दें: उन मछलियों के लिए काम का जिन्हें यहाँ का कोई बाज़ार नहीं लेता। सामान नहीं फेंका जा सकता।"
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "मूंगे के छल्ले घुमाने के लिए बगल में खींचें, ताकि चारा हर दरार से गिरे। लाल मूंगे से दूर रहें। लगातार तीन दरारें, और वह अगले छल्ले के पार गोता लगा देता है।"
@@ -3247,12 +3238,6 @@ msgstr "मूंगे के छल्ले घुमाने के लि�
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
 msgstr "छल्लों को घुमाने के लिए बगल में खींचो, ताकि चमक हर खाली जगह से गिरे। लाल से दूर रहो।"
-
-msgid "Drag something here to learn about it"
-msgstr "जानने के लिए कुछ यहाँ खींचें"
-
-msgid "Drag the fish into the backpack, or throw it back."
-msgstr "मछली को बैकपैक में खींचें, या वापस छोड़ दें।"
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
@@ -3546,8 +3531,8 @@ msgstr "हर बचाव"
 msgid "Every Fin"
 msgstr "हर पंख"
 
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
-msgstr "सिनोई जो भी मछली पकड़ता है, उससे अनुभव मिलता है। हर नए लेवल पर एक स्किल पॉइंट मिलता है। आइकन सुनहरा हो तो एक पॉइंट इंतज़ार में है: ख़र्च करने के लिए छुएँ।"
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
+msgstr "सिनोई जो भी मछली पकड़ता है, उससे अनुभव मिलता है। हर नए लेवल पर एक स्किल पॉइंट मिलता है। आइकन सुनहरा हो तो एक पॉइंट ख़र्च होने के इंतज़ार में है।"
 
 msgid "Every heart filled."
 msgstr "हर दिल भर गया।"
@@ -3602,8 +3587,8 @@ msgstr "हर कोई नरी जेल ख़रीदता है, त�
 msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
 msgstr "सब कुछ मिट जाता है: गेम, उपलब्धियाँ, डायरी, उसका XP और व्यापारियों के दिल। अगर बाद में वापस चाहिए हो सकता है, तो पहले एक कॉपी एक्सपोर्ट कर लो।"
 
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr "सिनोई जो कुछ साथ रखता है: उसकी मछलियाँ और उसका सामान। संख्या बताती है कि अंदर कितनी मछलियाँ हैं। खोलने और चीज़ें हिलाने के लिए टैप करें; बेहतर बस्ते में ज़्यादा टैब होते हैं।"
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
+msgstr "सिनोई जो कुछ साथ रखता है: उसकी मछलियाँ और उसका सामान। संख्या बताती है कि अंदर कितनी मछलियाँ हैं। चीज़ें हिलाने के लिए इसे खोलें; बेहतर बस्ते में ज़्यादा टैब होते हैं।"
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
 msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
@@ -4428,8 +4413,8 @@ msgstr "उठो"
 msgid "Geyser Side Hostel"
 msgstr "गर्म सोते के किनारे हॉस्टल"
 
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
-msgstr "आपको मिले तोहफ़े और ख़ज़ाने। बिक्री में जोड़ने के लिए किसी को छुएँ।"
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
+msgstr "आपको मिले तोहफ़े और ख़ज़ाने। बिक्री में जोड़ने के लिए किसी को चुनें।"
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "इटानेमा के लिए तोहफ़े, विंगा से सनबी भेजे जाते हैं। कभी-कभी का तोहफ़ा उसे ख़ुश रखता है।"
@@ -5479,6 +5464,9 @@ msgstr "होम स्क्रीन का गाना"
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
 msgstr "घर’…"
+
+msgid "Hook it!"
+msgstr "काँटा खींचो!"
 
 msgid "Hooked!"
 msgstr "फँस गई!"
@@ -6813,6 +6801,9 @@ msgstr "अगला महीना"
 msgid "Month before"
 msgstr "पिछला महीना"
 
+msgid "Months"
+msgstr "महीने"
+
 #, c-format
 msgid "More %s."
 msgstr "ज़्यादा %s।"
@@ -6975,8 +6966,8 @@ msgstr "नया रिकॉर्ड! सबसे बड़ी %s, %s मे
 msgid "New record! The biggest %s yet."
 msgstr "नया रिकॉर्ड! अब तक की सबसे बड़ी %s।"
 
-msgid "New version ready: tap to update"
-msgstr "नया वर्शन तैयार: अपडेट के लिए टैप करें"
+msgid "New version ready: update"
+msgstr "नया वर्शन तैयार: अपडेट करें"
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
 msgid "Newland"
@@ -7299,8 +7290,8 @@ msgstr "कुछ तय नहीं। मछली पकड़ने चल�
 msgid "Nothing on the counter"
 msgstr "काउंटर पर कुछ नहीं"
 
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
-msgstr "अभी काँटे पर कुछ नहीं। थैले से चारा चुनने के लिए टैप करो।"
+msgid "Nothing on the hook now. Pick a bait from the backpack."
+msgstr "अभी काँटे पर कुछ नहीं। थैले से चारा चुनो।"
 
 msgid "Nothing on the hook."
 msgstr "काँटे पर कुछ नहीं।"
@@ -7533,10 +7524,10 @@ msgid "On foot: no fare, but every other circle takes an extra night, and troubl
 msgstr "पैदल: कोई किराया नहीं, पर हर दूसरा घेरा एक रात ज़्यादा लेता है, और मुसीबत उसे ज़्यादा मिलती है।"
 
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
-msgstr[0] "काउंटर पर: %d गट्ठर। वापस लेने के लिए टैप करें।"
-msgstr[1] "काउंटर पर: %d गट्ठर। वापस लेने के लिए टैप करें।"
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
+msgstr[0] "काउंटर पर: %d गट्ठर। वापस लेने के लिए इसे चुनें।"
+msgstr[1] "काउंटर पर: %d गट्ठर। वापस लेने के लिए इसे चुनें।"
 
 #, c-format
 msgid "On the hook: %s, for %d more bite."
@@ -7879,6 +7870,9 @@ msgstr "हिफ़ाज़त के पैसे दें"
 msgid "Pay for their beer"
 msgstr "उनकी बीयर के पैसे दें"
 
+msgid "Pay it a visit."
+msgstr "एक बार घूम आएँ।"
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "पूरा चुकाएँ: %s"
@@ -7971,6 +7965,12 @@ msgstr "फ़ोटो एल्बम"
 #, c-format
 msgid "Photo album (%d)"
 msgstr "फ़ोटो एल्बम (%d)"
+
+msgid "Pick a snack to eat it."
+msgstr "खाने के लिए कोई नाश्ता चुनो।"
+
+msgid "Pick a zone. Each one fishes as its own water."
+msgstr "किसी ज़ोन को चुनें। हर ज़ोन अलग पानी है।"
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
@@ -8243,6 +8243,12 @@ msgstr "उदासी चीरकर निकलो!"
 msgid "Put 5 points into Fish sense."
 msgstr "मछली की समझ में 5 अंक लगाएँ।"
 
+msgid "Put a fish here to throw it away"
+msgstr "फेंकने के लिए मछली यहाँ रखें"
+
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "जानने के लिए कोई मछली या सामान यहाँ रखें। सामान की तुलना सिनोई के पास वाले से होती है।"
+
 msgid "Put back"
 msgstr "वापस रखें"
 
@@ -8254,6 +8260,15 @@ msgstr "काँटे पर लगाओ"
 
 msgid "Put on"
 msgstr "रखें"
+
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "सिनोई की कोई मछली लाल खाने पर रखें और उसे हमेशा के लिए फेंक दें: उन मछलियों के लिए काम का जिन्हें यहाँ का कोई बाज़ार नहीं लेता। सामान नहीं फेंका जा सकता।"
+
+msgid "Put something here to learn about it"
+msgstr "जानने के लिए कुछ यहाँ रखें"
+
+msgid "Put the fish in the backpack, or throw it back."
+msgstr "मछली को बैकपैक में रखें, या वापस छोड़ दें।"
 
 msgid "Quality"
 msgstr "गुणवत्ता"
@@ -8697,6 +8712,9 @@ msgstr "आगे-पीछे रगड़ें!"
 
 msgid "Rub its belly"
 msgstr "इसका पेट सहलाएँ"
+
+msgid "Rub its belly."
+msgstr "उसका पेट सहलाएँ।"
 
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "चारे पर मली गई: यह प्रणय करते होटासोल की तरह चमकती है। होटासोल खाने वाली मछलियाँ यात्रा खत्म होने तक ज़्यादा काटती हैं।"
@@ -9507,6 +9525,9 @@ msgstr "पर्ल कम हैं? फ़ॉरवे दूतावास 
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "पर्ल कम हैं? फ़ॉरवे दूतावास उधार देता है।"
 
+msgid "Shortcut"
+msgstr "शॉर्टकट"
+
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’a’took’a’wag’n’"
 msgstr "गाड़ी’ले’लेनी’थी’"
@@ -9717,8 +9738,8 @@ msgstr "सनबी में सिनोई का घर: इटानेम
 msgid "Sinoi's level"
 msgstr "सिनोई का लेवल"
 
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
-msgstr "सिनोई के पैसे गेंदों में गिने जाते हैं: पर्ल, फिर एमेथिस्ट, एक्वामरीन और सफ़ायर। हर गेंद की क़ीमत देखने के लिए छुएँ।"
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
+msgstr "सिनोई के पैसे गेंदों में गिने जाते हैं: पर्ल, फिर एमेथिस्ट, एक्वामरीन और सफ़ायर। हर गेंद की क़ीमत देखने के लिए इसे खोलें।"
 
 msgid "Sinoi's old one, left on the counter. Take it back to keep it."
 msgstr "सिनोई की पुरानी, काउंटर पर छोड़ी हुई। रखनी हो तो वापस ले लें।"
@@ -10098,6 +10119,9 @@ msgstr "दाँव: %s। जीतो तो दुगना वापस।"
 
 msgid "Stall"
 msgstr "ठेला"
+
+msgid "Stalls"
+msgstr "दुकानें"
 
 msgid "Standing on the road"
 msgstr "रास्ते में साख"
@@ -10599,16 +10623,10 @@ msgstr "संभावना देखने के लिए किसी घ�
 msgid "Tap a place to see the way there."
 msgstr "वहाँ का रास्ता देखने के लिए किसी जगह पर टैप करें।"
 
-msgid "Tap a snack to eat it."
-msgstr "खाने के लिए किसी नाश्ते पर टैप करो।"
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
 msgstr "किसी इलाके पर टैप करके उस पर डार्ट फेंको। डार्ट अपना इलाका जीत लेता है, और जहाँ प्रतिद्वंद्वी का डार्ट हो वहाँ गिरा डार्ट दोनों को रद्द कर देता है। इलाका जितना छोटा, उतना कीमती। सब एक साथ फेंकते हैं।"
-
-msgid "Tap a zone. Each one fishes as its own water."
-msgstr "किसी ज़ोन पर टैप करें। हर ज़ोन अलग पानी है।"
 
 #. data/fight_modes.json: grill_spit.hint
 msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
@@ -10621,9 +10639,6 @@ msgstr "हर गोले को तब टैप करें जब उस�
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
 msgstr "हर गोले को तब टैप करो जब उसका छल्ला बंद हो, अंकों के क्रम में। खींचने वाले गोले: दबाए रखो और नमक के साथ चलो।"
-
-msgid "Tap it to rub its belly."
-msgstr "उसका पेट सहलाने के लिए टैप करें।"
 
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
@@ -10646,9 +10661,6 @@ msgstr "नीचे आते खाँचों पर टैप करो। 
 
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr "जो भी ताल आप सुनें और देखें, हर ताल पर पैड पर टैप करें। खेल सीखता है कि इस डिवाइस पर आपके टैप कितनी देर से पहुँचते हैं।"
-
-msgid "Tap to close"
-msgstr "बंद करने के लिए टैप करें"
 
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
@@ -10673,12 +10685,6 @@ msgstr "घूमती काई की गाँठ में काँटा 
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
 msgstr "घूमती झालरों में गाँठ फेंकने के लिए टैप करो। वह वहीं टिकती है जहाँ रंग और आकार मिलें। पहले से लगी गाँठ पर कभी नहीं।"
-
-msgid "Tap to visit it."
-msgstr "देखने के लिए टैप करें।"
-
-msgid "Tap to wake up"
-msgstr "जागने के लिए टैप करें"
 
 msgid "Tap with the beat"
 msgstr "ताल के साथ टैप करें"
@@ -10944,8 +10950,8 @@ msgstr "क्रूरो"
 msgid "The current pulls: keep going!"
 msgstr "धारा खींच रही है: बढ़ते रहें!"
 
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
-msgstr "व्राकी कैलेंडर की तारीख़। सिनोई के सोने पर नया दिन शुरू होता है। कैलेंडर खोलने के लिए छुएँ।"
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
+msgstr "व्राकी कैलेंडर की तारीख़। सिनोई के सोने पर नया दिन शुरू होता है। यह कैलेंडर खोलता है।"
 
 msgid "The day in review"
 msgstr "दिन की झलक"
@@ -11229,8 +11235,8 @@ msgstr "PPs"
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "प्टाइना की गूँज कम्पास और पतवार वाले का सिर दोनों घुमा देती है। कम्पास किसी काम का नहीं। नाव का मुँह मोड़ने के लिए बीच से बाएँ या दाएँ स्लाइड करो। प्रकाशस्तंभ की चमक की ओर चलो, और चट्टानों पर लहरों की आवाज़ से दूर (उस तरफ़ टूटती लहरें दिखती हैं)।"
 
-msgid "The quests you track in the Journal. Tap to open them."
-msgstr "डायरी में तुम्हारे ट्रैक किए खोज। खोलने के लिए टैप करो।"
+msgid "The quests you track in the Journal."
+msgstr "डायरी में तुम्हारे ट्रैक किए खोज।"
 
 #, c-format
 msgid "The queue gave up and the stall closed early. His takings: %d pearls."
@@ -11264,18 +11270,18 @@ msgstr "समुद्र ने सुन लिया"
 msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
 msgstr "समुद्र ने सुन लिया। सोने तक मछली से हर लड़ाई थोड़ी भरी हुई शुरू होगी।"
 
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
-msgstr "समुद्र का वह ज़ोन जहाँ वह नाव ले जाता है। नाव का नक्शा खोलने के लिए टैप करें: हर ज़ोन अलग पानी है।"
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
+msgstr "समुद्र का वह ज़ोन जहाँ वह नाव ले जाता है। यह नाव का नक्शा खोलता है: हर ज़ोन अलग पानी है।"
 
 #. data/fish.json: dugoshi.lore
 msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
 msgstr "समुद्र का बागरीसा: गैनीरामी खाड़ी की समुद्री घास खोदता एक गोल-मटोल, दाँतों वाला समुद्री सुअर। सीधा, धीमा, और बेहद स्वादिष्ट।"
 
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "व्राकी कैलेंडर का मौसम और तारीख़। सिनोई के सोने पर नया दिन शुरू होता है, और मौसम बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और हवा-पानी कैसा है। कैलेंडर खोलने के लिए छुएँ।"
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "व्राकी कैलेंडर का मौसम और तारीख़। सिनोई के सोने पर नया दिन शुरू होता है, और मौसम बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और हवा-पानी कैसा है। यह कैलेंडर खोलता है।"
 
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "मौसम बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और हवा-पानी कैसा है। कैलेंडर खोलने के लिए छुएँ।"
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "मौसम बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और हवा-पानी कैसा है। यह कैलेंडर खोलता है।"
 
 msgid "The sharks have organized"
 msgstr "सूदखोर एक हो गए हैं"
@@ -11323,8 +11329,8 @@ msgstr "रात में अपहरण, फिर खेल ख़त्म
 msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "तारुकापा ताबीज़ टिका रहा: सिनोई पार हो गया!"
 
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "समयपाल आधे timehunk में समय बताता है। यह तब चलता है जब आप मछली पकड़ते और काँटे पर मछली का इंतज़ार करते हैं: मोनालो से रात होती है, हैश मछलियों जैसी कठिन मछलियों के साथ, जो ज़्यादा दाम देती हैं। और जानने के लिए घड़ी पर टैप करें।"
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
+msgstr "समयपाल आधे timehunk में समय बताता है। यह तब चलता है जब आप मछली पकड़ते और काँटे पर मछली का इंतज़ार करते हैं: मोनालो से रात होती है, हैश मछलियों जैसी कठिन मछलियों के साथ, जो ज़्यादा दाम देती हैं। और जानने के लिए घड़ी खोलें।"
 
 #. data/fight_modes.json: net_it.hint
 msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
@@ -11665,8 +11671,8 @@ msgstr "आज के हैश इनाम"
 msgid "Today's takings: %d pearls."
 msgstr "आज की कमाई: %d पर्ल।"
 
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
-msgstr "जहाँ सिनोई है, वहाँ का आज का मौसम। इससे बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और कितना लड़ती हैं। और जानने के लिए छुएँ।"
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
+msgstr "जहाँ सिनोई है, वहाँ का आज का मौसम। इससे बदलता है कि कौन-सी मछलियाँ काँटा पकड़ती हैं और कितना लड़ती हैं। और जानने के लिए इसे खोलें।"
 
 #, c-format
 msgid "Today. %s"
@@ -12201,6 +12207,9 @@ msgstr "उनके गश्ती दलों का इंतज़ार �
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
 msgstr "लहर का निशान"
+
+msgid "Wake up"
+msgstr "जागें"
 
 #, c-format
 msgid "Wake with %d%% energy."

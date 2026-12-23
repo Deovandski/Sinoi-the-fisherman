@@ -2848,8 +2848,8 @@ msgid "%d of %d"
 msgstr "%d / %d"
 
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr "%d / %d マス使用中。タブをタップで開き、開いているタブをタップで色を塗る。物をタブへドラッグするとそこへ移せる。"
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
+msgstr "%d / %d マス使用中。タブを選ぶと開き、開いているタブを選ぶと色を塗れる。物をタブへ置くとそこへ移せる。"
 
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -3176,12 +3176,6 @@ msgstr "光の届かない深海で、何かが粘る網を張って待ってい
 msgid "Do’n’yo’DAR’…"
 msgstr "や’る’ん’じゃ’ね’ぇ’ぞ’…"
 
-msgid "Drag a fish here to throw it away"
-msgstr "ここに魚をドラッグして捨てる"
-
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr "魚や道具をここにドラッグすると説明が見られる。道具はシノイが持っているものと比べられる。"
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3200,9 +3194,6 @@ msgstr "枠の中をドラッグして光を船に向けよう。暗闇に長く
 msgid "Drag it into the backpack"
 msgstr "バックパックにドラッグ"
 
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr "シノイの魚を赤い四角にドラッグすると、ずっと捨てられる。ここの市場が買わない魚に便利。道具は捨てられない。"
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "横にドラッグしてサンゴの輪を回し、ルアーが各すき間から落ちるようにしよう。赤いサンゴは避けて。3つ続けてすき間を抜けると、次の輪を突き抜ける。"
@@ -3210,12 +3201,6 @@ msgstr "横にドラッグしてサンゴの輪を回し、ルアーが各すき
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
 msgstr "横にドラッグして輪を回し、光をすき間から落とそう。赤には触れないこと。"
-
-msgid "Drag something here to learn about it"
-msgstr "ここにドラッグすると説明が見られる"
-
-msgid "Drag the fish into the backpack, or throw it back."
-msgstr "魚をバックパックに入れるか、逃がしてください。"
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
@@ -3508,8 +3493,8 @@ msgstr "すべての脱出"
 msgid "Every Fin"
 msgstr "全ヒレ制覇"
 
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
-msgstr "魚を釣り上げるたびにシノイは経験を積む。レベルが上がるたびにスキルポイントが1つ。アイコンが金色ならポイントが待っている：タップして使おう。"
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
+msgstr "魚を釣り上げるたびにシノイは経験を積む。レベルが上がるたびにスキルポイントが1つ。アイコンが金色なら使えるポイントが待っている。"
 
 msgid "Every heart filled."
 msgstr "ハートは全部満ちた。"
@@ -3564,8 +3549,8 @@ msgstr "誰もがナリジェルを買うから、空の小瓶はどこにでも
 msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
 msgstr "すべて消えます：ゲーム、実績、日誌、経験値、商人たちのハート。あとで戻したくなりそうなら、先にコピーを書き出してください。"
 
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr "シノイが持ち歩くものすべて：魚と道具。数字は中の魚の数。タップで開いて物を動かせる。良いバックパックほどタブが多い。"
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
+msgstr "シノイが持ち歩くものすべて：魚と道具。数字は中の魚の数。開くと物を動かせる。良いバックパックほどタブが多い。"
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
 msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
@@ -4389,8 +4374,8 @@ msgstr "起き上がる"
 msgid "Geyser Side Hostel"
 msgstr "間欠泉わきのホステル"
 
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
-msgstr "見つけた贈り物や宝物。タップすると売る品に加わる。"
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
+msgstr "見つけた贈り物や宝物。選ぶと売る品に加わる。"
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "イタネマへの贈り物。Wingaでサンビへ送る。時々の贈り物で彼女はご機嫌。"
@@ -5433,6 +5418,9 @@ msgstr "ホーム画面の曲"
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
 msgstr "う’ち’…"
+
+msgid "Hook it!"
+msgstr "合わせろ！"
 
 msgid "Hooked!"
 msgstr "かかった！"
@@ -6765,6 +6753,9 @@ msgstr "次の月"
 msgid "Month before"
 msgstr "前の月"
 
+msgid "Months"
+msgstr "月"
+
 #, c-format
 msgid "More %s."
 msgstr "%s が増える。"
@@ -6927,8 +6918,8 @@ msgstr "新記録！%sの最大（%s）。"
 msgid "New record! The biggest %s yet."
 msgstr "新記録！これまでで最大の%s。"
 
-msgid "New version ready: tap to update"
-msgstr "新しいバージョンがあります：タップで更新"
+msgid "New version ready: update"
+msgstr "新しいバージョンがあります：更新"
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
 msgid "Newland"
@@ -7251,8 +7242,8 @@ msgstr "予定なし。釣りに行こう！"
 msgid "Nothing on the counter"
 msgstr "カウンターに何もない"
 
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
-msgstr "いま針には何もない。タップしてリュックから餌を選ぼう。"
+msgid "Nothing on the hook now. Pick a bait from the backpack."
+msgstr "いま針には何もない。リュックから餌を選ぼう。"
 
 msgid "Nothing on the hook."
 msgstr "針には何もない。"
@@ -7484,9 +7475,9 @@ msgid "On foot: no fare, but every other circle takes an extra night, and troubl
 msgstr "徒歩：運賃なし。ただし二つ進むごとに一泊増え、トラブルにも遭いやすい。"
 
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
-msgstr[0] "カウンターに%d束。タップで戻す。"
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
+msgstr[0] "カウンターに%d束。選ぶと戻せる。"
 
 #, c-format
 msgid "On the hook: %s, for %d more bite."
@@ -7828,6 +7819,9 @@ msgstr "用心棒代を払う"
 msgid "Pay for their beer"
 msgstr "ビールをおごる"
 
+msgid "Pay it a visit."
+msgstr "訪ねてみよう。"
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "全部返す：%s"
@@ -7919,6 +7913,12 @@ msgstr "アルバム"
 #, c-format
 msgid "Photo album (%d)"
 msgstr "アルバム（%d）"
+
+msgid "Pick a snack to eat it."
+msgstr "おやつを選んで食べる。"
+
+msgid "Pick a zone. Each one fishes as its own water."
+msgstr "海域を選ぼう。それぞれが別の釣り場になる。"
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
@@ -8190,6 +8190,12 @@ msgstr "暗い気持ちを振り切る！"
 msgid "Put 5 points into Fish sense."
 msgstr "魚の勘に5ポイント振る。"
 
+msgid "Put a fish here to throw it away"
+msgstr "ここに魚を置いて捨てる"
+
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "魚や道具をここに置くと説明が見られる。道具はシノイが持っているものと比べられる。"
+
 msgid "Put back"
 msgstr "元に戻す"
 
@@ -8201,6 +8207,15 @@ msgstr "針につける"
 
 msgid "Put on"
 msgstr "飾る"
+
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "シノイの魚を赤い四角に置くと、ずっと捨てられる。ここの市場が買わない魚に便利。道具は捨てられない。"
+
+msgid "Put something here to learn about it"
+msgstr "ここに置くと説明が見られる"
+
+msgid "Put the fish in the backpack, or throw it back."
+msgstr "魚をバックパックに入れるか、逃がしてください。"
 
 msgid "Quality"
 msgstr "品質"
@@ -8644,6 +8659,9 @@ msgstr "前後にこすれ！"
 
 msgid "Rub its belly"
 msgstr "おなかをなでる"
+
+msgid "Rub its belly."
+msgstr "おなかをなでる。"
 
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "ルアーに塗った：求愛中のホタソルのように光る。ホタソルを食べる魚が、旅の終わりまでよく食いつく。"
@@ -9449,6 +9467,9 @@ msgstr "パールが足りない？フォーウェイ大使館が残りを貸し
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "パールが足りない？フォーウェイ大使館が貸してくれる。"
 
+msgid "Shortcut"
+msgstr "ショートカット"
+
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’a’took’a’wag’n’"
 msgstr "ば’しゃ’に’す’り’ゃ’よ’か’っ’た’"
@@ -9657,8 +9678,8 @@ msgstr "サンビのシノイの家：イタネマ、持ち帰ったおもちゃ
 msgid "Sinoi's level"
 msgstr "シノイのレベル"
 
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
-msgstr "シノイのお金はボールで数える：パール、アメジスト、アクアマリン、サファイア。タップすると各ボールの価値がわかる。"
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
+msgstr "シノイのお金はボールで数える：パール、アメジスト、アクアマリン、サファイア。開くと各ボールの価値がわかる。"
 
 msgid "Sinoi's old one, left on the counter. Take it back to keep it."
 msgstr "シノイの古いもの。カウンターに置いてある。取り戻せば手元に残る。"
@@ -10037,6 +10058,9 @@ msgstr "掛け金：%s。勝てば2倍で戻る。"
 
 msgid "Stall"
 msgstr "屋台"
+
+msgid "Stalls"
+msgstr "売り場"
 
 msgid "Standing on the road"
 msgstr "道中の評判"
@@ -10538,16 +10562,10 @@ msgstr "丸をタップすると確率が見られる。"
 msgid "Tap a place to see the way there."
 msgstr "場所をタップすると、行き方が見られる。"
 
-msgid "Tap a snack to eat it."
-msgstr "おやつをタップして食べる。"
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
 msgstr "陣地をタップしてダーツを投げよう。ダーツは刺さった陣地を取る。相手のダーツがある陣地に刺さると、両方とも消える。陣地が小さいほど点が高い。全員が同時に投げる。"
-
-msgid "Tap a zone. Each one fishes as its own water."
-msgstr "海域をタップ。それぞれが別の釣り場になる。"
 
 #. data/fight_modes.json: grill_spit.hint
 msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
@@ -10560,9 +10578,6 @@ msgstr "輪が閉じるタイミングで、番号順に円をタップ。ドラ
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
 msgstr "輪が閉じるときに円をタップ。番号の順に。ドラッグの円は押さえて塩についていこう。"
-
-msgid "Tap it to rub its belly."
-msgstr "タップしておなかをなでる。"
 
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
@@ -10585,9 +10600,6 @@ msgstr "流れてくる刻み目をタップ。ひびには触れず、刻み目
 
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr "聞こえて見える拍ごとにパッドをタップしてください。この端末でタップがどれだけ遅れて届くかを覚えます。"
-
-msgid "Tap to close"
-msgstr "タップで閉じる"
 
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
@@ -10612,12 +10624,6 @@ msgstr "タップして、回る海藻の結び目にフックを投げよう。
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
 msgstr "回るひれ飾りにタップで結び目を投げよう。色と形が合う所にしかかからない。もう結び目がある所には投げないこと。"
-
-msgid "Tap to visit it."
-msgstr "タップして訪ねる。"
-
-msgid "Tap to wake up"
-msgstr "タップで起きる"
 
 msgid "Tap with the beat"
 msgstr "ビートに合わせてタップ"
@@ -10883,8 +10889,8 @@ msgstr "クルロたち"
 msgid "The current pulls: keep going!"
 msgstr "流れに引かれる：進み続けろ！"
 
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
-msgstr "ヴラキ暦の日付。シノイが眠ると新しい日になる。タップでカレンダーを開く。"
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
+msgstr "ヴラキ暦の日付。シノイが眠ると新しい日になる。カレンダーが開く。"
 
 msgid "The day in review"
 msgstr "一日のふりかえり"
@@ -11168,8 +11174,8 @@ msgstr "PPs"
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "プタイナのうなりでコンパスも舵手の頭もぐるぐる回る。コンパスは役に立たない。中央より左右にスライドして船首を回そう。灯台の光に向かって進み、岩に砕ける波の音から離れよう（その側に白波が見える）。"
 
-msgid "The quests you track in the Journal. Tap to open them."
-msgstr "日誌で追跡しているクエスト。タップで開く。"
+msgid "The quests you track in the Journal."
+msgstr "日誌で追跡しているクエスト。"
 
 #, c-format
 msgid "The queue gave up and the stall closed early. His takings: %d pearls."
@@ -11203,18 +11209,18 @@ msgstr "海が聞いてくれた"
 msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
 msgstr "海が聞いてくれた。眠るまで、魚との戦いはどれも少し満ちた状態で始まる。"
 
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
-msgstr "船で向かう海域。タップで海図へ：海域ごとに別の釣り場になる。"
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
+msgstr "船で向かう海域。海図が開く：海域ごとに別の釣り場になる。"
 
 #. data/fish.json: dugoshi.lore
 msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
 msgstr "海のバガリサ。ガニラミ湾の海草を掘り返す、まるまるとした牙の海豚。おとなしく、のろく、とてもうまい。"
 
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "ヴラキ暦の季節と日付。シノイが眠ると新しい日になり、季節によってかかる魚と天気が変わる。タップでカレンダーを開く。"
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "ヴラキ暦の季節と日付。シノイが眠ると新しい日になり、季節によってかかる魚と天気が変わる。カレンダーが開く。"
 
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "季節によって、かかる魚と天気が変わる。タップでカレンダーを開く。"
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "季節によって、かかる魚と天気が変わる。カレンダーが開く。"
 
 msgid "The sharks have organized"
 msgstr "金貸したちが手を組んだ"
@@ -11262,8 +11268,8 @@ msgstr "夜の連れ去り、そしてゲームオーバー"
 msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "タルカパのお守りがもった：シノイは切り抜けた！"
 
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "時計は半timehunkで時を告げる。釣りをしたりアタリを待ったりすると進む：モナロウからは夜で、ハッシュの魚のような手ごわい魚が釣れて、高く売れる。時計をタップすると詳しく見られる。"
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
+msgstr "時計は半timehunkで時を告げる。釣りをしたりアタリを待ったりすると進む：モナロウからは夜で、ハッシュの魚のような手ごわい魚が釣れて、高く売れる。時計を開くと詳しく見られる。"
 
 #. data/fight_modes.json: net_it.hint
 msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
@@ -11603,8 +11609,8 @@ msgstr "今日のハッシュ懸賞"
 msgid "Today's takings: %d pearls."
 msgstr "今日の売り上げ：%d パール。"
 
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
-msgstr "シノイがいる場所の今日の天気。かかる魚や、魚の手ごわさが変わる。タップでくわしく見られる。"
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
+msgstr "シノイがいる場所の今日の天気。かかる魚や、魚の手ごわさが変わる。開くとくわしく見られる。"
 
 #, c-format
 msgid "Today. %s"
@@ -12139,6 +12145,9 @@ msgstr "巡回隊を待つ、手を貸す、フォーウェイの借金を期限
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
 msgstr "ウェイクトレイル"
+
+msgid "Wake up"
+msgstr "起きる"
 
 #, c-format
 msgid "Wake with %d%% energy."

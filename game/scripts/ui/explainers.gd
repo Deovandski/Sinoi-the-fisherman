@@ -33,16 +33,16 @@ static func journal() -> Dictionary:
 
 
 static func backpack() -> Dictionary:
-	return _card(TranslationServer.translate("Backpack"), TranslationServer.translate("Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."), HudIcons.backpack())
+	return _card(TranslationServer.translate("Backpack"), TranslationServer.translate("Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."), HudIcons.backpack())
 
 
 static func level(save: Dictionary) -> Dictionary:
 	var waiting := int(Skills.progress(save).points) > 0
-	return _card(TranslationServer.translate("Sinoi's level"), TranslationServer.translate("Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."), HudIcons.level(waiting))
+	return _card(TranslationServer.translate("Sinoi's level"), TranslationServer.translate("Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."), HudIcons.level(waiting))
 
 
 static func money() -> Dictionary:
-	return _card(TranslationServer.translate("Money"), TranslationServer.translate("Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."), Money.icon("pearl", 9))
+	return _card(TranslationServer.translate("Money"), TranslationServer.translate("Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."), Money.icon("pearl", 9))
 
 
 static func energy(save: Dictionary = {}) -> Dictionary:
@@ -51,24 +51,24 @@ static func energy(save: Dictionary = {}) -> Dictionary:
 
 static func season(save: Dictionary) -> Dictionary:
 	var s := Seasons.now(save)
-	return _card(Seasons.label(s), TranslationServer.translate("The season changes which fish bite and what the weather is like. Tap to open the calendar."), Seasons.icon(s))
+	return _card(Seasons.label(s), TranslationServer.translate("The season changes which fish bite and what the weather is like. It opens the calendar."), Seasons.icon(s))
 
 
 static func date() -> Dictionary:
-	return _card(TranslationServer.translate("Today"), TranslationServer.translate("The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."))
+	return _card(TranslationServer.translate("Today"), TranslationServer.translate("The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."))
 
 
 ## The map footer's day button: the season and the day in one (issue #490).
 static func today(save: Dictionary) -> Dictionary:
 	var s := Seasons.now(save)
 	var day := int(save.get("play", {}).get("day", 1))
-	return _card("%s - %s" % [Seasons.label(s), VrakiDate.short(day)], TranslationServer.translate("The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."), Seasons.icon(s))
+	return _card("%s - %s" % [Seasons.label(s), VrakiDate.short(day)], TranslationServer.translate("The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."), Seasons.icon(s))
 
 
 static func weather(save: Dictionary) -> Dictionary:
 	var day := int(save.get("play", {}).get("day", 1))
 	var kind := Weather.at(day, str(save.get("location", "")))
-	return _card(Weather.label(kind), TranslationServer.translate("Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."), Weather.icon(kind))
+	return _card(Weather.label(kind), TranslationServer.translate("Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."), Weather.icon(kind))
 
 
 ## The place pop-up's buttons: "market", "inn", "home", "embassy", "shark", "barter", "styles", "eat", "craft".
@@ -104,7 +104,7 @@ static func where() -> Dictionary:
 
 
 static func when() -> Dictionary:
-	return _card(TranslationServer.translate("When"), TranslationServer.translate("The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."), HudIcons.icon("night"))
+	return _card(TranslationServer.translate("When"), TranslationServer.translate("The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."), HudIcons.icon("night"))
 
 
 static func go_fishing() -> Dictionary:
@@ -175,7 +175,7 @@ static func stall(tab: String) -> Dictionary:
 		"steen":
 			return _card(TranslationServer.translate("Steen"), TranslationServer.translate("Sinoi chews a bundle of Steen every morning by himself. Without it he gets worse each day: harder fights, bad sleep, then poor prices. It costs more the farther a market is from Sanbi."))
 		"trinkets":
-			return _card(TranslationServer.translate("Trinkets"), TranslationServer.translate("Gifts and treasures you've found. Tap one to add it to the sale."))
+			return _card(TranslationServer.translate("Trinkets"), TranslationServer.translate("Gifts and treasures you've found. Pick one to add it to the sale."))
 	return {}
 
 
@@ -211,11 +211,11 @@ static func forway_cut(share: float) -> Dictionary:
 
 ## The market's trash can (issue #374).
 static func trash() -> Dictionary:
-	return _card(TranslationServer.translate("Throw away"), TranslationServer.translate("Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."))
+	return _card(TranslationServer.translate("Throw away"), TranslationServer.translate("Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."))
 
 
 static func help_box() -> Dictionary:
-	return _card("?", TranslationServer.translate("Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."))
+	return _card("?", TranslationServer.translate("Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."))
 
 
 ## A piece on the counter or in the backpack: a fish's stats and today's

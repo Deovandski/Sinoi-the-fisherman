@@ -67,6 +67,17 @@ func dev_mode_here() -> bool:
 	return scene != null and scene.scene_file_path == "res://scenes/main.tscn"
 
 
+## The groups offered here. A new language and another save start a screen over
+## (or the game), so they're only on the home screen and the map: Menu opens
+## Settings anywhere, even in the middle of a fight.
+func groups_here() -> Array:
+	var scene := get_tree().current_scene if is_inside_tree() else null
+	var at := scene.scene_file_path if scene != null else ""
+	if at == "" or at in ["res://scenes/main.tscn", "res://scenes/play_map.tscn"]:
+		return GROUPS
+	return GROUPS.filter(func(id): return not id in ["language", "save"])
+
+
 func open_dev_mode() -> void:
 	close()
 	get_tree().change_scene_to_file("res://scenes/debug.tscn")
@@ -121,7 +132,7 @@ func show_group(id: String) -> void:
 		"save":
 			_save_rows()
 		_:
-			for gid in GROUPS:
+			for gid in groups_here():
 				box.add_child(_group_button(gid))
 			# Quit game (issues #558, #569; Deovandski: "Move Quit Game under
 			# the settings menu"): computers only. Android has its own way out,

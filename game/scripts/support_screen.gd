@@ -90,9 +90,13 @@ func _picture(path: String, alt: String, at: float) -> TextureRect:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	pic.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# As tall as 16:9 of PICTURE_SHARE of the width: set whenever the width is known.
+	# As tall as 16:9 of PICTURE_SHARE of the width: set whenever the width is
+	# known. The page's width, not the picture's: the scroll bar takes some of
+	# the picture's, so on some window sizes a picture just too tall for the
+	# page shrank, lost the bar, grew again, and froze the game.
 	pic.resized.connect(func():
-		var tall := roundf(pic.size.x * PICTURE_SHARE * 9.0 / 16.0)
+		var page := pic.get_parent().get_parent() as Control
+		var tall := roundf(page.size.x * PICTURE_SHARE * 9.0 / 16.0)
 		if absf(pic.custom_minimum_size.y - tall) >= 1.0:
 			pic.custom_minimum_size.y = tall)
 	pic.set_meta("alt", alt)

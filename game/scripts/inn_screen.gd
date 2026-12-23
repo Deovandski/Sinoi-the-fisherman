@@ -102,6 +102,7 @@ func _build() -> void:
 			var home := Button.new()
 			home.text = tr("Sleep at home (free)")
 			home.pressed.connect(func(): _sleep(self, _save, Inn.HOME))
+			home.set_meta("pad_start", true)   # a controller starts on the free bed, not the paid rest
 			_box.add_child(home)
 		elif id == Inn.ROUGH:
 			_box.add_child(_rough(full, now))
@@ -154,6 +155,7 @@ func _inn_card(t: Dictionary, full: int, now: int) -> PanelContainer:
 		col.add_child(_label(tr(str(b.get("name", ""))) + (": " + what if what != "" else ""), 7, Color("b55088")))
 	var stay := Money.button(tr("Stay: %s"), [Inn.price(id, str(_save.get("location", "")))], func(): _sleep(self, _save, id), 8)
 	stay.disabled = not Inn.can_afford(_save, id)
+	stay.set_meta("pad_start", true)   # a controller starts on the first bed he can pay for
 	col.add_child(stay)
 	return card
 

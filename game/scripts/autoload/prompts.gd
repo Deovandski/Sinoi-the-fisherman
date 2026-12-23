@@ -3,10 +3,13 @@ extends Node
 ## paper chapter 15, Deovandski 2026-12-11: the legend "always shown" while a
 ## controller is in use). Three things, all only while PadInput.uses_buttons():
 ##
-## - **The legend**: a strip at the bottom of the screen (the start side: left,
-##   right in Arabic) listing what this screen's buttons do: "✥ Move · A Select
-##   · B Back". It moves to the top when the focused button sits under it, and
-##   hides during a fight (the screen stays clear) and while nothing is listed.
+## - **The legend**: a strip on its own line at the bottom of the screen (the
+##   controls proposal, 2026-12-22) listing what this screen's buttons do: "✥
+##   Move · A Select · B Back". The screen gives up that line (_reserve()), so
+##   the strip never covers a button. On a screen with a fight box (the trip)
+##   it floats instead, at the start side, so the box never changes size: out
+##   of the way of the focused button and of `prompts_avoid()`, and hidden
+##   during a fight.
 ## - **Back buttons** (the "back_button" group): their "<" becomes the Back
 ##   button's glyph (B, or Esc on the keyboard).
 ## - **Close buttons** (the "close_button" group, an "X"): the X becomes it too.
@@ -25,10 +28,10 @@ extends Node
 ## Each entry is [what, words]: an action PadInput binds ("ui_accept",
 ## "ui_cancel", "finger_1", "finger_2"), "move" (the d-pad or the arrow keys),
 ## "tabs" (L1 and R1), or any input ButtonGlyph draws. `[]` shows no legend.
-## Without prompts(), a screen gets Move, Select and (when B does something)
-## Back. A screen with a footer keeps the legend above it with
-## `func prompts_bottom() -> float` (pixels to keep clear at the bottom), and
-## keeps it off a part of the screen with `func prompts_avoid() -> Rect2`.
+## Without prompts(), a screen gets what works there and nothing else
+## (_defaults()): the tabs, the carousel, Move with more than one thing to move
+## between, Select, its shortcut (PadInput.shortcut()), and Back. Where the
+## strip floats, a card keeps it off itself with `func prompts_avoid() -> Rect2`.
 
 const LAYER := 120          # over the screens and FpsGraph (110)
 const FONT_SIZE := 7
@@ -48,6 +51,9 @@ var _select: TextureRect   # the A by the focused button
 var _menu_badge: TextureRect   # View on the test screens' picker during a fight (#558)
 ## What the legend lists now (for the tests).
 var shown: Array = []
+## The screen that gave up its bottom line for the strip, and how tall it is.
+var _lent: Control
+var line_height := 0.0
 var _wait := 0.0
 
 
@@ -88,7 +94,9 @@ func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 	var pad := _pad()
 	if pad != null:
-		pad.kind_changed.connect(func(_kind: String) -> void: _refresh_buttons())
+		pad.kind_changed.connect(func(_kind: String) -> void:
+			_wait = 0.0   # the strip's line goes or comes at once, never under a moving pointer
+			_refresh_buttons())
 		pad.glyphs_changed.connect(func() -> void:
 			_key = ""
 			_refresh_buttons())
@@ -108,23 +116,59 @@ func update() -> void:
 	var pad := _pad()
 	if pad == null or not pad.uses_buttons() or pad._fighting():
 		_hide()
+		_reserve(0.0)
 		return
 	var source := _source()
 	var list: Array = _entries(source).duplicate()
-	if _explainer() != null and not list.any(func(e): return e[0] == "ui_explain"):
-		list.insert(mini(2, list.size()), ["ui_explain", tr("What's this?")])
-	if list.is_empty():
+	if _explainer() != null and not list.any(func(e): return _names(e, "ui_explain")):
+		list.append(["ui_explain", tr("What's this?")])
+	# Back is always the last one.
+	var back := list.filter(func(e): return _names(e, "ui_cancel"))
+	list = list.filter(func(e): return not _names(e, "ui_cancel")) + back
+	# The keyboard has no triggers: a carousel turns with left and right.
+	if str(pad.kind) == "keys":
+		list = list.filter(func(e): return not _names(e, "triggers"))
+	var line := _on_a_line()
+	if not line:
+		_reserve(0.0)
+	if list.is_empty() and not line:
 		_hide()
 		return
 	shown = list
 	var avoid: Variant = source.prompts_avoid() if source != null and source.has_method("prompts_avoid") else null
-	var key := "%s|%s|%s|%s|%s" % [str(pad.kind), str(list), get_viewport().get_visible_rect().size, _focus_rect(), avoid]
+	var key := "%s|%s|%s|%s|%s" % [str(pad.kind), str(list), get_viewport().get_visible_rect().size, "line" if line else _focus_rect(), avoid]
 	if key == _key and _bar.visible:
+		if line:
+			_reserve(line_height)   # another screen may have come up since
 		return
 	_key = key
 	_fill(list)
 	_bar.visible = true
-	_place.call_deferred(source)
+	_place.call_deferred(source, line)
+
+
+## True when a legend's entry is for `action`. An entry can also hold an input
+## itself (["button", JOY_BUTTON_X], the backpack's Turn), which GDScript won't
+## compare with a word.
+static func _names(entry: Array, action: String) -> bool:
+	return entry[0] is String and entry[0] == action
+
+
+## The strip has its own line, except beside a fight box (it floats there).
+func _on_a_line() -> bool:
+	return get_tree().current_scene is Control and get_tree().get_first_node_in_group("fight_stage") == null
+
+
+## The screen gives its bottom `height` pixels to the strip (0: takes them back).
+func _reserve(height: float) -> void:
+	var scene := get_tree().current_scene as Control
+	if is_instance_valid(_lent) and (_lent != scene or height <= 0.0):
+		_lent.offset_bottom = 0.0
+		_lent = null
+	if height > 0.0 and scene != null:
+		_lent = scene
+		if not is_equal_approx(scene.offset_bottom, -height):
+			scene.offset_bottom = -height
 
 
 ## The legend's entries: what this screen (or its topmost open panel) says.
@@ -188,13 +232,40 @@ func _source() -> Node:
 	return tree.current_scene
 
 
+## What works on a screen (or the panel on top) that doesn't say: never a
+## button that does nothing there.
 func _defaults() -> Array:
-	var out := [["move", tr("Move")], ["ui_accept", tr("Select")]]
+	var pad := _pad()
+	var scope: Node = pad._scope() if pad != null else null
+	if scope == null:
+		return []
+	var out := []
+	if PadTabs.on(scope):
+		out.append(["tabs", tr("Tabs")])
+	if _turns(scope):
+		out.append(["triggers", tr("Turn")])
+	var all: Array = pad._focusables(scope)
+	if all.size() > 1:
+		out.append(["move", tr("Move")])
+	if all.any(func(c): return not pad.leaves(c)):
+		out.append(["ui_accept", tr("Select")])
+	var short: Array = pad.shortcut()
+	if not short.is_empty():
+		out.append(["ui_fish", str(short[0])])
 	var back := get_node_or_null("/root/BackNav")
-	var panels := get_tree().get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and n.is_visible_in_tree())
-	if back == null or not back._at_home() or not panels.is_empty():
+	if back != null and back.can_go_back():
 		out.append(["ui_cancel", tr("Back")])
 	return out
+
+
+## A carousel or reel on `scope` that L2 and R2 turn.
+func _turns(scope: Node) -> bool:
+	for c in scope.find_children("*", "Control", true, false):
+		if not (c as Control).is_visible_in_tree():
+			continue
+		if (c is Carousel and (c as Carousel).page_count() > 1) or (c is ReelPicker and (c as ReelPicker).triggers and (c as ReelPicker).card_count() > 1):
+			return true
+	return false
 
 
 func _fill(list: Array) -> void:
@@ -230,10 +301,12 @@ func _glyphs(what: Variant) -> Array:
 	return [ButtonGlyph.tex(what)]
 
 
-## Bottom of the screen on the start side, above the screen's footer; at the
-## top when the focused button sits under it.
-func _place(source: Node) -> void:
+## On its own line: along the bottom, as wide as the screen. Floating (beside a
+## fight box): at the bottom on the start side, or over the focused button and
+## what the screen asks to keep clear.
+func _place(source: Node, line: bool) -> void:
 	var view := get_viewport().get_visible_rect().size
+	_style_bar(line)
 	# One row when it fits; otherwise as wide as the screen, wrapping between
 	# entries (a flow container needs its width given).
 	var natural := 0.0
@@ -248,10 +321,13 @@ func _place(source: Node) -> void:
 	await get_tree().process_frame
 	_bar.size = Vector2.ZERO
 	_bar.reset_size()
-	var bottom := 0.0
-	if source != null and source.has_method("prompts_bottom"):
-		bottom = float(source.prompts_bottom())
-	var y := view.y - bottom - _bar.size.y - MARGIN
+	if line:
+		_bar.position = Vector2(0, view.y - _bar.size.y)
+		line_height = _bar.size.y
+		if _bar.visible:
+			_reserve(line_height)
+		return
+	var y := view.y - _bar.size.y - MARGIN
 	var rtl := _bar.is_layout_rtl()
 	var x := view.x - _bar.size.x - MARGIN if rtl else MARGIN
 	var rect := Rect2(Vector2(x, y), _bar.size)
@@ -260,7 +336,7 @@ func _place(source: Node) -> void:
 	# (a pop-up over the map): just under it, else just over it, else at the
 	# top under the top bar.
 	var avoid: Array[Rect2] = [_focus_rect()]
-	if source != null and source.has_method("prompts_avoid"):
+	if is_instance_valid(source) and source.has_method("prompts_avoid"):
 		avoid.append(source.prompts_avoid())
 	for r in avoid:
 		if r.size == Vector2.ZERO or not r.intersects(rect):
@@ -272,6 +348,18 @@ func _place(source: Node) -> void:
 		else:
 			rect.position.y = 18.0
 	_bar.position = rect.position.round()
+
+
+## The line runs edge to edge with one border along its top; the floating
+## strip is a small framed box.
+func _style_bar(line: bool) -> void:
+	var style: StyleBoxFlat = _bar.get_theme_stylebox("panel")
+	style.bg_color = Color(STRIP, 1.0) if line else STRIP
+	style.set_border_width_all(0 if line else 1)
+	style.border_width_top = 1
+	style.set_corner_radius_all(0 if line else 3)
+	_items.alignment = FlowContainer.ALIGNMENT_CENTER if line else FlowContainer.ALIGNMENT_BEGIN
+	_bar.custom_minimum_size = Vector2(get_viewport().get_visible_rect().size.x, 13) if line else Vector2.ZERO
 
 
 func _focus_rect() -> Rect2:
@@ -290,7 +378,7 @@ func _place_select() -> void:
 	var at: Variant = null
 	if pad != null and pad.uses_buttons() and not pad._fighting() and owner != null and owner.is_visible_in_tree():
 		var tex := ButtonGlyph.for_action("ui_accept")
-		if tex != null:
+		if tex != null and _in_sight(owner):
 			if _select.texture != tex:
 				_select.texture = tex
 			at = select_spot(owner, tex.get_size())
@@ -298,6 +386,17 @@ func _place_select() -> void:
 	if at != null:
 		_select.position = at
 		_select.size = _select.texture.get_size()
+
+
+## False while a list has `c` scrolled out of it.
+static func _in_sight(c: Control) -> bool:
+	var at := c.get_global_rect().get_center()
+	var n := c.get_parent()
+	while n != null:
+		if n is ScrollContainer and not (n as ScrollContainer).get_global_rect().has_point(at):
+			return false
+		n = n.get_parent()
+	return true
 
 
 ## During a fight on a screen whose menus View opens (#558): the View glyph
@@ -408,8 +507,9 @@ func _decorate(b: Node) -> void:
 		button.set_meta("prompt_text", button.text)
 		button.set_meta("prompt_icon", button.icon)
 	if on:
+		var words := str(button.get_meta("prompt_text"))
 		button.icon = ButtonGlyph.for_action("ui_cancel")
-		button.text = "" if close else strip_arrow(str(button.get_meta("prompt_text")))
+		button.text = strip_arrow(words) if back else ("" if words == "X" else words)   # Cancel keeps its word
 	else:
 		button.icon = button.get_meta("prompt_icon")
 		button.text = str(button.get_meta("prompt_text"))
