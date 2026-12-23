@@ -202,7 +202,7 @@ Deliver every asset twice: the `.aseprite` source and an exported PNG sprite she
 **File rules**
 
 - **PNG, RGBA, 1x.** Never upscale before export: Godot does the scaling.
-- **Sprite sheets:** File > Export Sprite Sheet, **by rows** (one row per tag), equal frame sizes, no trimming, plus **JSON (Array)** data with tag names and frame timings.
+- **Sprite sheets:** File > Export Sprite Sheet, **by rows** (one row per tag), equal frame sizes, no trimming, plus **JSON (Array)** data with tag names and frame timings. No sheet wider or taller than **4096 pixels**: many phones and browsers draw a bigger one as solid black. When one row per tag would pass that (the long home screen events, 240 pixels a frame), let the export run on in rows of at most 17 frames; the game reads each frame's place from the JSON.
 - **Tilesets:** one PNG on a strict 16 x 16 grid, no gaps. Water edges need corner and edge pieces; the exact set is agreed later.
 - **Backgrounds:** one PNG per layer, all 320 x 400 and aligned, the phone's 180 in the middle (#521; the game also takes 180-wide layers, centred, so nothing breaks while a spot is half done). Every spot comes in **four seasons** (issue #154; the Vraki months: Asa spring, Paulin summer, Moacir fall, Adrian winter): summer is the plain set, and the others add the season to the name. A layer that doesn't change with the season can be left out: the game uses summer's. The mocks are recolours (blossom, autumn leaves, snow on every top edge); warm places like Endlessfog get no snow.
 - **Transparency:** fully transparent or fully opaque pixels only.
