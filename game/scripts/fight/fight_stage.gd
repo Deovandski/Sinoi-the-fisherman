@@ -104,6 +104,7 @@ var _intro := {}
 var _intro_left := 0.0
 var _hold := 0.0        # how long this card holds (FIRST_HOLD the first time)
 var _hold_left := 0.0
+var _card_ready := false   # a controller's buttons were let go since the card came up
 var demo_skill := 10.0
 var _cpu: CpuPlayer = null   # plays the Demo
 var _warn_left := 0.0
@@ -200,7 +201,8 @@ func _ready() -> void:
 
 
 ## Starts `new_mode`. With an intro ({"title", "body", "footer"}) the card
-## shows first; play starts at the first touch on the box, or by itself after
+## shows first; play starts at the first touch on the box (or press, on a
+## controller: _pad_card()), or by itself after
 ## INTRO_TIME (a bar on the card fills to show when). With "hold" (seconds;
 ## FIRST_HOLD the first time, see first_time_hold()), touches don't start it
 ## until the hold is over. Without an intro, play continues straight away.
@@ -213,6 +215,7 @@ func play(new_mode: FightMode, intro := {}) -> void:
 	_intro_left = INTRO_TIME if not intro.is_empty() else 0.0
 	_hold = clampf(float(intro.get("hold", 0.0)), 0.0, INTRO_TIME)
 	_hold_left = _hold
+	_card_ready = false
 	# No help text on the card (issue #333): the preview shows the mode (one
 	# moving thing, #368); the hint stays as the card's description for screen
 	# readers.
@@ -728,6 +731,7 @@ func _process(delta: float) -> void:
 	if _intro_left > 0.0:
 		_intro_left -= delta
 		_hold_left = maxf(_hold_left - delta, 0.0)
+		_pad_card()
 	elif _warn_left > 0.0:
 		_warn_left -= delta
 		if _warn_left <= 0.0:
@@ -822,6 +826,27 @@ func playing_now() -> bool:
 
 func _pad() -> Node:
 	return get_node_or_null("/root/PadInput")
+
+
+## A controller (or the keys) starts the fight from its card, as a touch does:
+## A, a finger's button or one of the game's own, pressed afresh. One still
+## held from the screen before (the A that hooked the fish), or pressed while
+## a first-time card holds, has to be let go first. The sticks don't count: a
+## resting thumb would start it.
+func _pad_card() -> void:
+	var pad := _pad()
+	if pad == null or not pad.uses_buttons() or pad.in_menu():
+		_card_ready = false
+		return
+	var down: bool = pad.finger_down(1) or pad.finger_down(2) or Input.is_action_pressed("ui_accept")
+	for b: int in PadInput.FACE if mode.face_buttons() else mode.pad_buttons():
+		down = down or pad.button_down(b)
+	if not down:
+		_card_ready = true
+	elif holding():
+		_card_ready = false
+	elif _card_ready:
+		_intro_left = 0.0
 
 
 ## One frame of the controller's virtual fingers: move each cursor by its
@@ -1695,6 +1720,12 @@ func _draw_overlay() -> void:
 			_draw_finger_glyphs(card.get_center().x, lay.glyph_y)
 		# The bar fills as the card waits; full, the fight starts by itself.
 		var bar := Rect2(card.position.x + 8.0, card.end.y - 7.0, card.size.x - 16.0, 3.0)
+		var pad := _pad()
+		if pad != null and pad.uses_buttons() and not holding():
+			# At the bar's end, the button that starts it now.
+			var go := ButtonGlyph.for_action("ui_accept")
+			bar.size.x -= go.get_width() + 2.0
+			_overlay.draw_texture(go, Vector2(bar.end.x + 3.0, roundf(bar.get_center().y - go.get_height() / 2.0) - 1.0))
 		_overlay.draw_rect(bar, Color("243447"))
 		_overlay.draw_rect(Rect2(bar.position, Vector2(bar.size.x * intro_progress(), bar.size.y)), Color("feae34"))
 		_overlay.draw_rect(bar, Color("5a6988"), false, 1.0)
