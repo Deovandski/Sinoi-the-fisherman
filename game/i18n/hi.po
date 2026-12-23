@@ -80,6 +80,10 @@ msgstr "छोड़ा हुआ डाकुओं का डेरा"
 msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
 msgstr "समुद्र तट का फल, नारियल से दुगना बड़ा। एक खोलना लूट बॉक्स खोलने जैसा है।"
 
+#. data/barter.json: treasures.river_glass.about (a Cruro's treasure)
+msgid "A bead of glass the swamp channels have worn smooth."
+msgstr "दलदल की नहरों से घिसकर चिकना हुआ काँच का मनका।"
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "दलदल की नहरों से घिसकर चिकना हुआ काँच का मनका। क्रूरो इसे अपने ख़ज़ानों में गिनते हैं।"
@@ -394,6 +398,10 @@ msgstr "किसी भी वूली से बड़ा और तगड़
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "भारी तलछट की मछली। चारा उसके पास गिराओ, फिर उसे ऊपर खींचो।"
+
+#. data/barter.json: treasures.iron_ore.about (a Cruro's treasure)
+msgid "A heavy lump dug out of the riverbank. He tapped it twice, proudly."
+msgstr "नदी के किनारे से खोदकर निकाला भारी टुकड़ा। उसने गर्व से इसे दो बार थपथपाया।"
 
 #. data/fish.json: bozumola.description
 msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
@@ -1116,7 +1124,7 @@ msgid "AI %d · WIP %d · Done %d"
 msgstr "AI %d · चल रहा %d · पूरा %d"
 
 msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
-msgstr "जिन खेलों में आप पीछा करते या सरकाते हैं, जैसे Slide Guide और Twin Drift, उनमें निशाना सहायता आपके कर्सर को लक्ष्य पर खींच लेती है।"
+msgstr "जिन खेलों में आप पीछा करते या सरकाते हैं, जैसे स्लाइड गाइड और जुड़वाँ बहाव, उनमें निशाना सहायता आपके कर्सर को लक्ष्य पर खींच लेती है।"
 
 #, c-format
 msgid "Aim assist: %s"
@@ -1130,7 +1138,7 @@ msgstr "अल्डेमेरी"
 msgid "Aldemeri bandits"
 msgstr "अल्डेमेरी के डाकू"
 
-#. data/waters.json: S2.name
+#. data/waters.json: S2.name (a water region: write it as the glossary's landmarks do)
 msgid "Aldemeri Reach"
 msgstr "अल्डेमेरी पाट"
 
@@ -1397,6 +1405,9 @@ msgstr "पृष्ठभूमि"
 msgid "Background & Day/Night Cycle"
 msgstr "पृष्ठभूमि और दिन/रात चक्र"
 
+msgid "Backgrounds"
+msgstr "पृष्ठभूमि"
+
 msgid "Backpack"
 msgstr "बैकपैक"
 
@@ -1432,7 +1443,7 @@ msgstr "बैकपैक"
 msgid "Back’ta’Sanb’"
 msgstr "वाप’स’सन’बी’"
 
-#. data/waters.json: S9.name
+#. data/waters.json: S9.name (a water region: write it as the glossary's landmarks do)
 msgid "Badwater"
 msgstr "बुरा पानी"
 
@@ -1592,6 +1603,9 @@ msgstr "बिस्तर"
 msgid "Bedroll"
 msgstr "बिस्तरबंद"
 
+msgid "Bedtime"
+msgstr "सोने का समय"
+
 msgid "Bedtime:"
 msgstr "सोने का समय:"
 
@@ -1723,6 +1737,10 @@ msgstr "ब्लड"
 msgid "Blood lake"
 msgstr "ब्लड झील"
 
+#. data/waters.json: F8.name (a water region: write it as the glossary's landmarks do)
+msgid "Blood Lakes"
+msgstr "ख़ूनी झीलें"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1764,6 +1782,9 @@ msgstr "ब्लूप्रिंट नक्शा"
 msgid "Boat paint"
 msgstr "नाव का रंग"
 
+msgid "Boats"
+msgstr "नावें"
+
 #, c-format
 msgid "Boats home: %d"
 msgstr "घर लौटी नावें: %d"
@@ -1774,6 +1795,7 @@ msgstr "उबालकर चार राज्यों का सबसे �
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/waters.json: F11.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "उबलती झील"
@@ -1789,6 +1811,10 @@ msgstr "उबलता रामेन"
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "उबलता रामेन सराय"
+
+#. data/barter.json: treasures.bone_hook.name (a Cruro's treasure)
+msgid "Bone hook"
+msgstr "हड्डी का काँटा"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
@@ -1948,6 +1974,10 @@ msgstr "आपके लिए लाए हैं Deovandski, #HusbandOutWorld 
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "आपके लिए लाए हैं Deovandski, Wizard Deo Solutions के CEO/संस्थापक, और #HusbandOutWorld सीरीज़ के लेखक!"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Buhraies Plains"
+msgstr "बुरेज़ मैदान"
+
 msgid "Bullseye!"
 msgstr "बिल्कुल निशाने पर!"
 
@@ -2095,6 +2125,10 @@ msgstr "कार्ड"
 #. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
 msgid "Carve the Whistle"
 msgstr "सीटी तराशो"
+
+#. data/barter.json: treasures.bone_hook.about (a Cruro's treasure)
+msgid "Carved by a patient Cruro claw. Too pretty to fish with."
+msgstr "एक धैर्यवान क्रूरो के पंजे से तराशा हुआ। इतना सुंदर कि इससे मछली पकड़ने का मन न हो।"
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2292,6 +2326,9 @@ msgstr "बीच और किनारा एक साथ!"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "चैंपियन"
+
+msgid "Characters"
+msgstr "किरदार"
 
 #. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
 msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
@@ -2657,9 +2694,17 @@ msgstr "क्रूरो शिकारी"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "क्रूरो शिकारी रास्ता रोकते हैं और सिनोई के बैकपैक पर घुरघुराते हैं।"
 
+#. data/waters.json: F4.name (a water region: write it as the glossary's landmarks do)
+msgid "Cruro Swamps"
+msgstr "क्रूरो दलदल"
+
 #. data/spots.json: cruro_river.name
 msgid "Cruro swamps"
 msgstr "क्रूरो दलदल"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Cruro Swamps & Sanbi Coast"
+msgstr "क्रूरो दलदल और सनबी तट"
 
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
@@ -2677,6 +2722,10 @@ msgstr "क्रूरो दलदल और गुनगुनी झील �
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
 msgstr "क्रूरो दलदल और साझा डेल्टा"
+
+#. data/barter.json: treasures.cruro_tooth.name (a Cruro's treasure)
+msgid "Cruro tooth"
+msgstr "क्रूरो का दाँत"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "क्रूरो बोल नहीं सकते, पर यह लिखता है। आज के सौदे, इसकी कॉपी से:"
@@ -3103,6 +3152,10 @@ msgstr "यह फ़ोटो मिटाएँ?"
 msgid "Delirious"
 msgstr "बदहवास"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Delta & Sanbi Forests"
+msgstr "डेल्टा और सनबी के जंगल"
+
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
 msgstr "डेल्टा दौड़"
@@ -3116,7 +3169,7 @@ msgstr "डेल्टाक्रॉस"
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "डेल्टाक्रॉस में मछलियों की लड़ाई होती है। दो गैलोकैम्प कटोरे में, कलगियाँ खड़ी, और पूरा सराय मेज़ पर पर्ल फेंकता है।"
 
-#. data/waters.json: S4.name
+#. data/waters.json: S4.name (a water region: write it as the glossary's landmarks do)
 msgid "Deltamouth"
 msgstr "डेल्टा-मुहाना"
 
@@ -3402,7 +3455,7 @@ msgstr "ढीला हुआ!"
 msgid "Easier fights."
 msgstr "आसान लड़ाइयाँ।"
 
-#. data/waters.json: S8.name
+#. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "पूर्वी पाट"
 
@@ -3442,6 +3495,9 @@ msgstr "यहीं खाया जाता है: ऊर्जा अभी
 
 msgid "eBooks on Amazon"
 msgstr "Amazon पर ई-बुक"
+
+msgid "Effects"
+msgstr "इफ़ेक्ट"
 
 msgid "Egua blankets"
 msgstr "एगुआ के कंबल"
@@ -3972,6 +4028,7 @@ msgid "Flatland"
 msgstr "फ़्लैटलैंड"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lakes.name
 msgid "Flatland Lakes"
 msgstr "फ़्लैटलैंड झीलें"
@@ -4003,7 +4060,7 @@ msgstr "कोहरे में नाव"
 msgid "Fogged Window Hotel"
 msgstr "धुँधली खिड़की होटल"
 
-#. data/waters.json: S7.name
+#. data/waters.json: S7.name (a water region: write it as the glossary's landmarks do)
 msgid "Fogwater"
 msgstr "धुंध-जल"
 
@@ -4065,6 +4122,10 @@ msgstr "फ़ॉर्क पॉइंट"
 #. data/spots.json: fork_point_river.name
 msgid "Fork Point riverbank"
 msgstr "फ़ॉर्क पॉइंट नदी किनारा"
+
+#. data/waters.json: F5.name (a water region: write it as the glossary's landmarks do)
+msgid "Forkwaters"
+msgstr "दोमुँही धाराएँ"
 
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
@@ -4172,6 +4233,14 @@ msgstr "फ़ॉस्ट आँख सराय"
 msgid "Fost Lamp"
 msgstr "फ़ोस्ट लैंप"
 
+#. data/waters.json: F3.name (a water region: write it as the glossary's landmarks do)
+msgid "Fost Run"
+msgstr "फ़ॉस्ट धारा"
+
+#. data/barter.json: treasures.fost_stone.name (a Cruro's treasure)
+msgid "Fost stone"
+msgstr "फ़ोस्ट पत्थर"
+
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
 msgstr "फ़ॉस्ट-रोशन मंडप"
@@ -4183,6 +4252,10 @@ msgstr "अंदर %s मिले!"
 #, c-format
 msgid "Found around %s"
 msgstr "%s के आसपास मिलती है"
+
+#. data/barter.json: treasures.gold_nugget.about (a Cruro's treasure)
+msgid "Found in the mud, he grunts. He won't say where."
+msgstr "कीचड़ में मिली, वह घुरघुराता है। कहाँ, यह नहीं बताता।"
 
 #, c-format
 msgid "Found: %s"
@@ -4230,6 +4303,7 @@ msgstr "फ़्रीडे"
 msgid "Freeish"
 msgstr "फ़्रीइश"
 
+#. data/waters.json: F7.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: freeish_sea.name
 msgid "Freeish Bay"
 msgstr "फ़्रीइश खाड़ी"
@@ -4240,6 +4314,10 @@ msgstr "फ़्रीइश खाड़ी"
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "फ़्रीइश खाड़ी, दोमुँही धाराएँ और गुनगुनी झील"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Freeish Forests"
+msgstr "फ़्रीइश के जंगल"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -4328,6 +4406,10 @@ msgstr "फ़ुरेयर फ़्रॉस्ट"
 msgid "Fuhrair lakeshore"
 msgstr "फ़ुरेयर झील किनारा"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Fuhrair Mountains"
+msgstr "फ़ुरेयर पहाड़"
+
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "भरा जाल"
@@ -4366,6 +4448,7 @@ msgid "Gandew"
 msgstr "गैंड्यू"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "गैंड्यू रेगिस्तान"
 
@@ -4383,7 +4466,7 @@ msgstr "गैनीरामी"
 
 #. data/fish.json: kasabodi.region
 #. data/fish.json: hash_kasabodi.region
-#. data/waters.json: S5.name
+#. data/waters.json: S5.name (a water region: write it as the glossary's landmarks do)
 msgid "Ganyrami Bay"
 msgstr "गैनीरामी खाड़ी"
 
@@ -4599,6 +4682,10 @@ msgstr "सुनहरा कंबल"
 
 #. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
 msgid "Gold Nugget"
+msgstr "सोने की डली"
+
+#. data/barter.json: treasures.gold_nugget.name (a Cruro's treasure)
+msgid "Gold nugget"
 msgstr "सोने की डली"
 
 #. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
@@ -5306,8 +5393,13 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "आज’छु’पी’हैं’"
 
 #. data/places.json: Hifuna.name
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "हिफ़ूना"
+
+#. data/waters.json: F12.name (a water region: write it as the glossary's landmarks do)
+msgid "Hifuna Lakes"
+msgstr "हिफ़ूना झीलें"
 
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
@@ -5686,6 +5778,9 @@ msgstr "सराय, अलाव या उसका अपना डेरा
 msgid "Inns: where they are"
 msgstr "सराय: कहाँ हैं"
 
+msgid "Interface"
+msgstr "इंटरफ़ेस"
+
 msgid "Into its mouth!"
 msgstr "उसके मुँह में!"
 
@@ -5698,12 +5793,19 @@ msgstr "झुंड के अंदर"
 msgid "Into: %s"
 msgstr "इससे: %s"
 
+msgid "Intro"
+msgstr "शुरुआती कहानी"
+
 msgid "Intro (webcomic)"
 msgstr "इंट्रो (वेबकॉमिक)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "In’th’bag’wi’ya’"
 msgstr "चल’थै’ले’में’"
+
+#. data/barter.json: treasures.iron_ore.name (a Cruro's treasure)
+msgid "Iron ore"
+msgstr "लौह अयस्क"
 
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
@@ -6082,6 +6184,10 @@ msgstr "झील"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "झीलें"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Lakes & Rivers"
+msgstr "झीलें और नदियाँ"
 
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
@@ -6483,6 +6589,7 @@ msgid "Lukewarm Catch"
 msgstr "गुनगुनी पकड़"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F1.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
 msgstr "गुनगुनी झील"
@@ -6674,6 +6781,9 @@ msgstr "ट्रू सनबी किंग से मिलो।"
 msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
 msgstr "कोट में बिल्ला छिपाए कुछ आदमी सिनोई को शुल्क लेकर वुड पीपल से हिफ़ाज़त देने की पेशकश करते हैं। मना करे, तो वुड पीपल यूँ ही आ धमक सकते हैं।"
 
+msgid "Menu"
+msgstr "मेनू"
+
 msgid "Merchant hearts"
 msgstr "व्यापारियों के दिल"
 
@@ -6706,6 +6816,10 @@ msgstr "मिले, पकड़ा नहीं: %s।"
 msgid "Midridge"
 msgstr "मिडरिज"
 
+#. data/waters.json: F10.name (a water region: write it as the glossary's landmarks do)
+msgid "Midridge Ponds"
+msgstr "मिडरिज तालाब"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds and Flatland Lakes"
@@ -6719,7 +6833,7 @@ msgstr "मिडरिज तालाब, रेगिस्तान के �
 msgid "Midridge riverbank"
 msgstr "मिडरिज नदी किनारा"
 
-#. data/waters.json: S3.name
+#. data/waters.json: S3.name (a water region: write it as the glossary's landmarks do)
 msgid "Midwater"
 msgstr "बीच का पानी"
 
@@ -7010,7 +7124,7 @@ msgstr "नया वर्शन तैयार: अपडेट करें"
 msgid "Newland"
 msgstr "न्यूलैंड"
 
-#. data/waters.json: S10.name
+#. data/waters.json: S10.name (a water region: write it as the glossary's landmarks do)
 msgid "Newland Crossing"
 msgstr "न्यूलैंड पारघाट"
 
@@ -7722,7 +7836,7 @@ msgstr "उल्टा घुमाओ!"
 msgid "Other way!"
 msgstr "उल्टी तरफ़!"
 
-#. data/waters.json: S6.name
+#. data/waters.json: S6.name (a water region: write it as the glossary's landmarks do)
 msgid "Otherside Strait"
 msgstr "उस पार जलडमरूमध्य"
 
@@ -8212,6 +8326,15 @@ msgstr "उत्तम समय"
 msgid "Prime Work"
 msgstr "उत्तम काम"
 
+msgid "Private Boat"
+msgstr "निजी नाव"
+
+msgid "Private Wagon"
+msgstr "निजी गाड़ी"
+
+msgid "Private Wagon and Boat"
+msgstr "निजी गाड़ी और नाव"
+
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "इनाम: %d पर्ल।"
@@ -8627,6 +8750,10 @@ msgstr "नदी का डेल्टा"
 
 #. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
 msgid "River Glass"
+msgstr "नदी का काँच"
+
+#. data/barter.json: treasures.river_glass.name (a Cruro's treasure)
+msgid "River glass"
 msgstr "नदी का काँच"
 
 #. data/fight_modes.json: river_run.name
@@ -9092,7 +9219,7 @@ msgstr "सामिएना"
 msgid "Sanbi"
 msgstr "सनबी"
 
-#. data/waters.json: S1.name
+#. data/waters.json: S1.name (a water region: write it as the glossary's landmarks do)
 msgid "Sanbi Bay"
 msgstr "सनबी खाड़ी"
 
@@ -9283,6 +9410,10 @@ msgstr "अंक: %d (%s)"
 
 msgid "*scribble scribble*"
 msgstr "*घसीट घसीट*"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Sea & Islands"
+msgstr "समंदर और द्वीप"
 
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
@@ -9484,10 +9615,23 @@ msgstr "शेयर करें"
 msgid "Share a fish"
 msgstr "एक मछली बाँटें"
 
+msgid "Shared Boat"
+msgstr "साझा नाव"
+
+#. data/waters.json: F6.name (a water region: write it as the glossary's landmarks do)
+msgid "Shared Delta"
+msgstr "साझा डेल्टा"
+
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "साझा डेल्टा, दोमुँही धाराएँ और डेल्टा-मुहाना"
+
+msgid "Shared Wagon"
+msgstr "साझा गाड़ी"
+
+msgid "Shared Wagon and Boat"
+msgstr "साझा गाड़ी और नाव"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -9522,6 +9666,10 @@ msgstr "वह नोट्स लेती है और तुम्हें 
 #. data/intro_quests.json: cards.cakes
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "वह सिनोई का हाथ खींचती है: वॉटरफ़ॉल के फ़िंगर केक, प्लीज़!"
+
+#. data/barter.json: treasures.cruro_tooth.about (a Cruro's treasure)
+msgid "Shed, he insists with a grunt. Probably."
+msgstr "घुरघुराकर ज़ोर देता है कि अपने-आप गिरा है। शायद।"
 
 msgid "Shelf"
 msgstr "शेल्फ़"
@@ -10352,7 +10500,7 @@ msgstr "तूफ़ान का सवार"
 msgid "Storm-Proof Hotel"
 msgstr "तूफ़ान-रोधी होटल"
 
-#. data/waters.json: S11.name
+#. data/waters.json: S11.name (a water region: write it as the glossary's landmarks do)
 msgid "Stormwater"
 msgstr "तूफ़ानी पानी"
 
@@ -10503,6 +10651,7 @@ msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magin
 msgstr "मीठा धुआँ सड़क पर फैलता है और सिनोई की पलकें भारी हो जाती हैं। ब्लैक मजीना यात्रियों को सुलाकर उनके थैले टटोलते हैं, पर कभी किसी को चोट नहीं पहुँचाते।"
 
 #. data/places.json: Sweetlake.name
+#. data/waters.json: F9.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "स्वीटलेक"
@@ -10631,6 +10780,9 @@ msgstr "पहले नई जगह से सामान निकाले�
 
 msgid "Take things out of the saddlebags first"
 msgstr "पहले काठी के थैलों से सामान निकालें"
+
+msgid "Taken"
+msgstr "अपहरण"
 
 msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
 msgstr "व्यूफ़ाइंडर जैसा दिखा रहा है वैसी ही फ़ोटो खींचता है। फिर उसे सेव कर सकते हो, या अपने डिवाइस के शेयर मेनू से शेयर कर सकते हो। गेम कुछ नहीं भेजता।"
@@ -11020,6 +11172,10 @@ msgstr "दिन की झलक, फिर सोना"
 msgid "The Deep"
 msgstr "गहराई"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Desert's Edge"
+msgstr "रेगिस्तान का किनारा"
+
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "घाट पर दिन में एक बार प्रार्थना होती है। कल फिर आना।"
 
@@ -11281,6 +11437,10 @@ msgstr "अंगूठी में जड़ा मोती। मोती �
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "मोती नीचे की अंगूठी के ऊपर झूलता है। जब वह अंगूठी के बीच के ऊपर हो तब जड़ने के लिए टैप करो।"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Plains"
+msgstr "मैदान"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -11752,6 +11912,10 @@ msgstr "टॉलरिडीम की कपड़े की गुड़ि�
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "टॉलरिडीम लाल"
+
+#. data/waters.json: F2.name (a water region: write it as the glossary's landmarks do)
+msgid "Tolerideme Sea"
+msgstr "टॉलरिडीम सागर"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -12440,6 +12604,10 @@ msgstr "पेट भरा"
 msgid "Well rested"
 msgstr "अच्छी तरह आराम किया"
 
+#. data/barter.json: treasures.fost_stone.about (a Cruro's treasure)
+msgid "Wet it with salt water and it glows. The swamp bed is full of them."
+msgstr "नमकीन पानी से भिगोओ तो चमकता है। दलदल का तल इनसे भरा है।"
+
 msgid "What are you after?"
 msgstr "क्या चाहिए?"
 
@@ -12566,7 +12734,7 @@ msgstr "व्हाइटलैंड"
 
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
-#. data/waters.json: S12.name
+#. data/waters.json: S12.name (a water region: write it as the glossary's landmarks do)
 msgid "Whiteland Sea"
 msgstr "व्हाइटलैंड सागर"
 

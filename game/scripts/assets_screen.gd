@@ -64,7 +64,7 @@ func _ready() -> void:
 	add_child(_picker)
 	_categories = AssetCatalog.categories()
 	for cat in _categories:
-		_picker.add_item(tr("%s (%d)") % [tr(AssetCatalog.category_name(cat)), AssetCatalog.items_in(cat).size()])
+		_picker.add_item(tr("%s (%d)") % [AssetCatalog.category_name(cat), AssetCatalog.items_in(cat).size()])
 	_picker.item_selected.connect(_show_category)
 
 	# Season and day / night (issue #154): every preview below follows them.

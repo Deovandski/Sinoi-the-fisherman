@@ -80,6 +80,10 @@ msgstr "버려진 산적 야영지"
 msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
 msgstr "코코넛 두 배만 한 바닷가 열매. 하나 까는 건 랜덤 박스를 여는 것 같다."
 
+#. data/barter.json: treasures.river_glass.about (a Cruro's treasure)
+msgid "A bead of glass the swamp channels have worn smooth."
+msgstr "늪 수로가 매끈하게 다듬은 유리 구슬."
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "늪 수로가 매끈하게 다듬은 유리 구슬. 크루로들은 보물로 친다."
@@ -232,7 +236,7 @@ msgstr "한 농부가 시노이의 모닥불을 함께 쓴다. 밤이 되자 소
 
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
-msgstr "물에 빠져 죽은 해시 Winga의 깃털이 낚싯줄에 걸렸다. 어느 대사관이든 해시 현상금의 증거로 받아 준다."
+msgstr "물에 빠져 죽은 해시 윙가의 깃털이 낚싯줄에 걸렸다. 어느 대사관이든 해시 현상금의 증거로 받아 준다."
 
 #. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
 msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
@@ -381,7 +385,7 @@ msgstr "해시 물고기는 반 마리로 쳐요: 크루로가 다 먹고 싶어
 
 #. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
 msgid "A Hash Winga"
-msgstr "해시 Winga"
+msgstr "해시 윙가"
 
 #. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
 msgid "A Hash Wooly"
@@ -394,6 +398,10 @@ msgstr "어떤 울리보다 크고 억센 해시 울리가 길을 막고 고개�
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "묵직한 바닥 물고기. 미끼를 곁에 떨어뜨린 다음 끌어올려요."
+
+#. data/barter.json: treasures.iron_ore.about (a Cruro's treasure)
+msgid "A heavy lump dug out of the riverbank. He tapped it twice, proudly."
+msgstr "강둑에서 파낸 묵직한 덩어리. 그가 자랑스럽게 두 번 두드렸다."
 
 #. data/fish.json: bozumola.description
 msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
@@ -999,11 +1007,11 @@ msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on
 msgstr "윙가가 포웨이의 검은 봉인이 찍힌 파란 봉투를 가져와요. 대출 상환이 밀렸어요."
 
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
-msgstr "Winga가 표시 네 개가 그려진 쪽지를 떨어뜨린다. 사채업자 한 명당 하나씩."
+msgstr "윙가가 표시 네 개가 그려진 쪽지를 떨어뜨린다. 사채업자 한 명당 하나씩."
 
 #. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
 msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
-msgstr "몸에 비해 날개가 너무 큰 Winga가 꽥꽥대며 시노이 배낭 속 물고기를 향해 내리꽂힌다."
+msgstr "몸에 비해 날개가 너무 큰 윙가가 꽥꽥대며 시노이 배낭 속 물고기를 향해 내리꽂힌다."
 
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
@@ -1114,7 +1122,7 @@ msgid "AI %d · WIP %d · Done %d"
 msgstr "AI %d · 작업 중 %d · 완료 %d"
 
 msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
-msgstr "따라가거나 미끄러지는 게임(Slide Guide, Twin Drift 등)에서 조준 보조가 커서를 목표로 끌어당겨요."
+msgstr "따라가거나 미끄러지는 게임(슬라이드 가이드, 트윈 드리프트 등)에서 조준 보조가 커서를 목표로 끌어당겨요."
 
 #, c-format
 msgid "Aim assist: %s"
@@ -1128,7 +1136,7 @@ msgstr "알데메리"
 msgid "Aldemeri bandits"
 msgstr "알데메리 산적"
 
-#. data/waters.json: S2.name
+#. data/waters.json: S2.name (a water region: write it as the glossary's landmarks do)
 msgid "Aldemeri Reach"
 msgstr "알데메리 물길"
 
@@ -1393,6 +1401,9 @@ msgstr "배경"
 msgid "Background & Day/Night Cycle"
 msgstr "배경과 낮/밤 주기"
 
+msgid "Backgrounds"
+msgstr "배경"
+
 msgid "Backpack"
 msgstr "배낭"
 
@@ -1427,7 +1438,7 @@ msgstr "배낭"
 msgid "Back’ta’Sanb’"
 msgstr "산’비’로’돌’아’가’"
 
-#. data/waters.json: S9.name
+#. data/waters.json: S9.name (a water region: write it as the glossary's landmarks do)
 msgid "Badwater"
 msgstr "나쁜 물"
 
@@ -1586,6 +1597,9 @@ msgstr "침대"
 msgid "Bedroll"
 msgstr "침낭"
 
+msgid "Bedtime"
+msgstr "잠자리"
+
 msgid "Bedtime:"
 msgstr "잠자리:"
 
@@ -1717,6 +1731,10 @@ msgstr "블러드"
 msgid "Blood lake"
 msgstr "블러드 호수"
 
+#. data/waters.json: F8.name (a water region: write it as the glossary's landmarks do)
+msgid "Blood Lakes"
+msgstr "피의 호수들"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1758,6 +1776,9 @@ msgstr "청사진 지도"
 msgid "Boat paint"
 msgstr "배 칠"
 
+msgid "Boats"
+msgstr "배"
+
 #, c-format
 msgid "Boats home: %d"
 msgstr "무사히 돌아온 배: %d"
@@ -1768,6 +1789,7 @@ msgstr "졸이면 네 왕국에서 가장 강한 접착제가 된다."
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/waters.json: F11.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "끓는 호수"
@@ -1783,6 +1805,10 @@ msgstr "펄펄 끓는 라멘"
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "끓는 라멘 여관"
+
+#. data/barter.json: treasures.bone_hook.name (a Cruro's treasure)
+msgid "Bone hook"
+msgstr "뼈 낚싯바늘"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
@@ -1942,6 +1968,10 @@ msgstr "#HusbandOutWorld 시리즈의 작가이자 Wizard Deo Solutions의 CEO/�
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "Wizard Deo Solutions의 CEO/창업자이자 #HusbandOutWorld 시리즈의 작가, Deovandski가 선보입니다!"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Buhraies Plains"
+msgstr "부라이에스 평원"
+
 msgid "Bullseye!"
 msgstr "정중앙!"
 
@@ -2089,6 +2119,10 @@ msgstr "카드"
 #. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
 msgid "Carve the Whistle"
 msgstr "호루라기 깎기"
+
+#. data/barter.json: treasures.bone_hook.about (a Cruro's treasure)
+msgid "Carved by a patient Cruro claw. Too pretty to fish with."
+msgstr "참을성 있는 크루로의 발톱이 깎은 것. 낚시에 쓰기엔 너무 예쁘다."
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2286,6 +2320,9 @@ msgstr "가운데와 가장자리를 동시에!"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "챔피언"
+
+msgid "Characters"
+msgstr "캐릭터"
 
 #. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
 msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
@@ -2651,9 +2688,17 @@ msgstr "크루로 사냥꾼"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "크루로 사냥꾼들이 길을 막고 시노이의 배낭에 대고 끙끙거려요."
 
+#. data/waters.json: F4.name (a water region: write it as the glossary's landmarks do)
+msgid "Cruro Swamps"
+msgstr "크루로 늪"
+
 #. data/spots.json: cruro_river.name
 msgid "Cruro swamps"
 msgstr "크루로 늪지"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Cruro Swamps & Sanbi Coast"
+msgstr "크루로 늪과 산비 해안"
 
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
@@ -2671,6 +2716,10 @@ msgstr "크루로 늪과 미지근한 호수 기슭"
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
 msgstr "크루로 늪과 함께 쓰는 삼각주"
+
+#. data/barter.json: treasures.cruro_tooth.name (a Cruro's treasure)
+msgid "Cruro tooth"
+msgstr "크루로 이빨"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "크루로는 말을 못 하지만 이 녀석은 글을 쓴다. 오늘의 거래, 그의 수첩에서:"
@@ -3066,6 +3115,10 @@ msgstr "이 사진을 지울까요?"
 msgid "Delirious"
 msgstr "정신 혼미"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Delta & Sanbi Forests"
+msgstr "삼각주와 산비 숲"
+
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
 msgstr "델타 대시"
@@ -3079,7 +3132,7 @@ msgstr "델타크로스"
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "델타크로스에는 물고기 싸움이 있어요. 갈로캄프 두 마리를 그릇에 넣으면 볏이 서고, 술집 전체가 펄을 탁자에 던져요."
 
-#. data/waters.json: S4.name
+#. data/waters.json: S4.name (a water region: write it as the glossary's landmarks do)
 msgid "Deltamouth"
 msgstr "삼각주 어귀"
 
@@ -3364,7 +3417,7 @@ msgstr "풀었다!"
 msgid "Easier fights."
 msgstr "싸움이 더 쉬워요."
 
-#. data/waters.json: S8.name
+#. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "동쪽 물길"
 
@@ -3404,6 +3457,9 @@ msgstr "바로 먹어요: 기력이 지금 돌아와요."
 
 msgid "eBooks on Amazon"
 msgstr "아마존 전자책"
+
+msgid "Effects"
+msgstr "효과"
 
 msgid "Egua blankets"
 msgstr "에구아 담요"
@@ -3933,6 +3989,7 @@ msgid "Flatland"
 msgstr "플랫랜드"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lakes.name
 msgid "Flatland Lakes"
 msgstr "플랫랜드 호수들"
@@ -3964,7 +4021,7 @@ msgstr "안개 속 항해"
 msgid "Fogged Window Hotel"
 msgstr "김 서린 창 호텔"
 
-#. data/waters.json: S7.name
+#. data/waters.json: S7.name (a water region: write it as the glossary's landmarks do)
 msgid "Fogwater"
 msgstr "안개 물"
 
@@ -4026,6 +4083,10 @@ msgstr "포크포인트"
 #. data/spots.json: fork_point_river.name
 msgid "Fork Point riverbank"
 msgstr "포크포인트 강변"
+
+#. data/waters.json: F5.name (a water region: write it as the glossary's landmarks do)
+msgid "Forkwaters"
+msgstr "갈래물"
 
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
@@ -4133,6 +4194,14 @@ msgstr "포스트 눈 여관"
 msgid "Fost Lamp"
 msgstr "포스트 등"
 
+#. data/waters.json: F3.name (a water region: write it as the glossary's landmarks do)
+msgid "Fost Run"
+msgstr "포스트 개울"
+
+#. data/barter.json: treasures.fost_stone.name (a Cruro's treasure)
+msgid "Fost stone"
+msgstr "포스트 돌"
+
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
 msgstr "포스트 등불 대형 천막"
@@ -4144,6 +4213,10 @@ msgstr "안에 %s가 들어 있어요!"
 #, c-format
 msgid "Found around %s"
 msgstr "%s 주변에서 발견"
+
+#. data/barter.json: treasures.gold_nugget.about (a Cruro's treasure)
+msgid "Found in the mud, he grunts. He won't say where."
+msgstr "진흙에서 찾았다고 끙끙거린다. 어디인지는 말하지 않는다."
 
 #, c-format
 msgid "Found: %s"
@@ -4191,6 +4264,7 @@ msgstr "프리데이"
 msgid "Freeish"
 msgstr "프리이시"
 
+#. data/waters.json: F7.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: freeish_sea.name
 msgid "Freeish Bay"
 msgstr "프리이시 만"
@@ -4201,6 +4275,10 @@ msgstr "프리이시 만"
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "프리이시 만, 갈래물와 미지근한 호수"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Freeish Forests"
+msgstr "프리이시 숲"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -4238,7 +4316,7 @@ msgstr "새 발자국이 길을 가로질러요. 뭔가 큰 게 여기를 지나
 
 #. data/restaurants.json: pickled_winga_eggs.about (what the dish is)
 msgid "Fresh Winga eggs pickled for a year with Wingarest's own seasonings."
-msgstr "신선한 Winga 알을 윙가레스트 고유의 양념으로 1년 동안 절인 것."
+msgstr "신선한 윙가 알을 윙가레스트 고유의 양념으로 1년 동안 절인 것."
 
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
@@ -4289,6 +4367,10 @@ msgstr "푸레어 프로스트"
 msgid "Fuhrair lakeshore"
 msgstr "푸레어 호숫가"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Fuhrair Mountains"
+msgstr "푸레어 산맥"
+
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "가득 찬 그물"
@@ -4327,6 +4409,7 @@ msgid "Gandew"
 msgstr "간듀"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "간듀 사막"
 
@@ -4344,7 +4427,7 @@ msgstr "가니라미"
 
 #. data/fish.json: kasabodi.region
 #. data/fish.json: hash_kasabodi.region
-#. data/waters.json: S5.name
+#. data/waters.json: S5.name (a water region: write it as the glossary's landmarks do)
 msgid "Ganyrami Bay"
 msgstr "가니라미 만"
 
@@ -4409,14 +4492,14 @@ msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr "찾아낸 선물과 보물이에요. 고르면 판매에 하나씩 더해져요."
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
-msgstr "이타네마에게 줄 선물, Winga로 산비에 보내요. 가끔 선물하면 그녀가 행복해요."
+msgstr "이타네마에게 줄 선물, 윙가로 산비에 보내요. 가끔 선물하면 그녀가 행복해요."
 
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "화이트 라운디의 선물과 크루로와 교환한 물건. 어느 시장이든 사 줘요."
 
 #, c-format
 msgid "Gifts on the way by Winga: %d."
-msgstr "Winga로 가는 중인 선물: %d."
+msgstr "윙가로 가는 중인 선물: %d."
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -4560,6 +4643,10 @@ msgstr "금빛 담요"
 
 #. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
 msgid "Gold Nugget"
+msgstr "금덩이"
+
+#. data/barter.json: treasures.gold_nugget.name (a Cruro's treasure)
+msgid "Gold nugget"
 msgstr "금덩이"
 
 #. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
@@ -5100,7 +5187,7 @@ msgstr "낮의 해시 수역"
 
 #. data/junk.json: junk_hash_winga_feather.name (junk or treasure from the World Lore)
 msgid "Hash Winga Feather"
-msgstr "해시 Winga 깃털"
+msgstr "해시 윙가 깃털"
 
 #. data/junk.json: junk_hash_wooly_tuft.name (junk or treasure from the World Lore)
 msgid "Hash Wooly Tuft"
@@ -5260,8 +5347,13 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "오’늘’숨’었’어’"
 
 #. data/places.json: Hifuna.name
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "히푸나"
+
+#. data/waters.json: F12.name (a water region: write it as the glossary's landmarks do)
+msgid "Hifuna Lakes"
+msgstr "히푸나 호수들"
 
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
@@ -5336,7 +5428,7 @@ msgid "His result: %s."
 msgstr "그의 성적: %s."
 
 msgid "His Winga mail is on its way."
-msgstr "Winga 편지가 가는 중이에요."
+msgstr "윙가 편지가 가는 중이에요."
 
 #. data/fight_modes.json: tap_tempo.hint
 msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
@@ -5640,6 +5732,9 @@ msgstr "여관, 모닥불, 또는 자기 야영지."
 msgid "Inns: where they are"
 msgstr "여관: 어디에 있나"
 
+msgid "Interface"
+msgstr "인터페이스"
+
 msgid "Into its mouth!"
 msgstr "입속으로!"
 
@@ -5652,12 +5747,19 @@ msgstr "물고기 떼 속으로"
 msgid "Into: %s"
 msgstr "나오는 것: %s"
 
+msgid "Intro"
+msgstr "오프닝"
+
 msgid "Intro (webcomic)"
 msgstr "인트로(웹툰)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "In’th’bag’wi’ya’"
 msgstr "가’방’으’로’들’어’가’"
+
+#. data/barter.json: treasures.iron_ore.name (a Cruro's treasure)
+msgid "Iron ore"
+msgstr "철광석"
 
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
@@ -6035,6 +6137,10 @@ msgstr "호수"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "호수"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Lakes & Rivers"
+msgstr "호수와 강"
 
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
@@ -6435,6 +6541,7 @@ msgid "Lukewarm Catch"
 msgstr "미지근한 어획"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F1.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
 msgstr "미지근한 호수"
@@ -6626,6 +6733,9 @@ msgstr "진정한 산비 왕을 만나기."
 msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
 msgstr "외투 속에 배지를 숨긴 남자들이 시노이에게 돈을 받고 우드 피플로부터 지켜 주겠다고 한다. 거절하면 우드 피플이 불쑥 나타날지도 모른다."
 
+msgid "Menu"
+msgstr "메뉴"
+
 msgid "Merchant hearts"
 msgstr "상인 하트"
 
@@ -6658,6 +6768,10 @@ msgstr "만났지만 낚지는 않았다: %s."
 msgid "Midridge"
 msgstr "미드리지"
 
+#. data/waters.json: F10.name (a water region: write it as the glossary's landmarks do)
+msgid "Midridge Ponds"
+msgstr "미드리지 연못"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds and Flatland Lakes"
@@ -6671,7 +6785,7 @@ msgstr "사막 끝의 미드리지 연못"
 msgid "Midridge riverbank"
 msgstr "미드리지 강변"
 
-#. data/waters.json: S3.name
+#. data/waters.json: S3.name (a water region: write it as the glossary's landmarks do)
 msgid "Midwater"
 msgstr "가운데 물"
 
@@ -6962,7 +7076,7 @@ msgstr "새 버전 준비 완료: 업데이트"
 msgid "Newland"
 msgstr "뉴랜드"
 
-#. data/waters.json: S10.name
+#. data/waters.json: S10.name (a water region: write it as the glossary's landmarks do)
 msgid "Newland Crossing"
 msgstr "뉴랜드 나루"
 
@@ -7671,7 +7785,7 @@ msgstr "반대로!"
 msgid "Other way!"
 msgstr "반대쪽!"
 
-#. data/waters.json: S6.name
+#. data/waters.json: S6.name (a water region: write it as the glossary's landmarks do)
 msgid "Otherside Strait"
 msgstr "건너편 해협"
 
@@ -7975,7 +8089,7 @@ msgstr "고른 것: %s"
 
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
-msgstr "Winga 알 절임"
+msgstr "윙가 알 절임"
 
 #, c-format
 msgid "Picture downloaded as %s."
@@ -8158,6 +8272,15 @@ msgstr "최상의 시간"
 #. data/achievements.json: prime_work.name
 msgid "Prime Work"
 msgstr "최상의 솜씨"
+
+msgid "Private Boat"
+msgstr "전용 배"
+
+msgid "Private Wagon"
+msgstr "전용 마차"
+
+msgid "Private Wagon and Boat"
+msgstr "전용 마차와 배"
 
 #, c-format
 msgid "Prize: %d pearls."
@@ -8574,6 +8697,10 @@ msgstr "강 삼각주"
 
 #. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
 msgid "River Glass"
+msgstr "강 유리"
+
+#. data/barter.json: treasures.river_glass.name (a Cruro's treasure)
+msgid "River glass"
 msgstr "강 유리"
 
 #. data/fight_modes.json: river_run.name
@@ -9039,7 +9166,7 @@ msgstr "사미에나"
 msgid "Sanbi"
 msgstr "산비"
 
-#. data/waters.json: S1.name
+#. data/waters.json: S1.name (a water region: write it as the glossary's landmarks do)
 msgid "Sanbi Bay"
 msgstr "산비 만"
 
@@ -9231,6 +9358,10 @@ msgstr "점수: %d (%s)"
 msgid "*scribble scribble*"
 msgstr "*사각사각*"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Sea & Islands"
+msgstr "바다와 섬"
+
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "바다 파랑 칠"
@@ -9354,7 +9485,7 @@ msgstr "보내기를 누르면 브라우저에서 GitHub가 열리고, 이 내�
 #, c-format
 msgid "Sent by Winga: it reaches her in %d day."
 msgid_plural "Sent by Winga: it reaches her in %d days."
-msgstr[0] "Winga로 보냈어요: %d일 뒤에 도착해요."
+msgstr[0] "윙가로 보냈어요: %d일 뒤에 도착해요."
 
 #, c-format
 msgid "Sent from here, the answer takes about %d day."
@@ -9426,10 +9557,23 @@ msgstr "공유"
 msgid "Share a fish"
 msgstr "물고기 나누기"
 
+msgid "Shared Boat"
+msgstr "공용 배"
+
+#. data/waters.json: F6.name (a water region: write it as the glossary's landmarks do)
+msgid "Shared Delta"
+msgstr "함께 쓰는 삼각주"
+
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "함께 쓰는 삼각주, 갈래물와 삼각주 어귀"
+
+msgid "Shared Wagon"
+msgstr "공용 마차"
+
+msgid "Shared Wagon and Boat"
+msgstr "공용 마차와 배"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -9464,6 +9608,10 @@ msgstr "그녀는 메모를 하고 값을 치른다. +%d XP."
 #. data/intro_quests.json: cards.cakes
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "시노이의 손을 잡아끌어요: 워터폴의 핑거 케이크, 사 줘요!"
+
+#. data/barter.json: treasures.cruro_tooth.about (a Cruro's treasure)
+msgid "Shed, he insists with a grunt. Probably."
+msgstr "저절로 빠진 거라고 끙 소리를 내며 우긴다. 아마도."
 
 msgid "Shelf"
 msgstr "선반"
@@ -9551,7 +9699,7 @@ msgid "Sinoi came third."
 msgstr "시노이는 3위를 했다."
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
-msgstr "시노이는 글을 못 써서, 부탁하는 그림을 그려 아무 포웨이 대사관에서나 Winga 편지로 보내요. 사채업자가 멀수록 답장이 늦어요. 처음엔 너그럽지만, 좋다고 할 때마다 빚이 더 늘고, 좋다고 하는 일도 줄어요."
+msgstr "시노이는 글을 못 써서, 부탁하는 그림을 그려 아무 포웨이 대사관에서나 윙가 편지로 보내요. 사채업자가 멀수록 답장이 늦어요. 처음엔 너그럽지만, 좋다고 할 때마다 빚이 더 늘고, 좋다고 하는 일도 줄어요."
 
 msgid "Sinoi carries on."
 msgstr "시노이는 계속 가요."
@@ -10291,7 +10439,7 @@ msgstr "폭풍을 타는 자"
 msgid "Storm-Proof Hotel"
 msgstr "폭풍에 끄떡없는 호텔"
 
-#. data/waters.json: S11.name
+#. data/waters.json: S11.name (a water region: write it as the glossary's landmarks do)
 msgid "Stormwater"
 msgstr "폭풍 물"
 
@@ -10442,6 +10590,7 @@ msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magin
 msgstr "달콤한 연기가 길 위로 퍼지고 시노이의 눈꺼풀이 무거워진다. 블랙 마지나는 여행자를 재워 가방을 뒤지지만, 절대 아무도 다치게 하지 않는다."
 
 #. data/places.json: Sweetlake.name
+#. data/waters.json: F9.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "스위트레이크"
@@ -10570,6 +10719,9 @@ msgstr "새 공간에서 물건부터 빼세요"
 
 msgid "Take things out of the saddlebags first"
 msgstr "먼저 안장 주머니에서 물건을 빼요"
+
+msgid "Taken"
+msgstr "납치"
 
 msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
 msgstr "뷰파인더에 보이는 그대로 사진을 찍는다. 그다음 저장하거나 기기의 공유 메뉴로 공유할 수 있다. 게임은 아무것도 보내지 않는다."
@@ -10959,6 +11111,10 @@ msgstr "하루 돌아보기, 그리고 잠자리로"
 msgid "The Deep"
 msgstr "심해"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Desert's Edge"
+msgstr "사막 가장자리"
+
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "부두 기도는 하루에 한 번. 내일 다시 오자."
 
@@ -11220,6 +11376,10 @@ msgstr "반지에 박은 진주. 진주 반지로 팔려서, 따로따로보다 
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "진주가 아래 반지 위에서 흔들려요. 반지 한가운데 위에 오면 탭해서 박아요."
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Plains"
+msgstr "평원"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -11690,6 +11850,10 @@ msgstr "톨레리데메 헝겊 인형"
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "톨레리데메 레드"
+
+#. data/waters.json: F2.name (a water region: write it as the glossary's landmarks do)
+msgid "Tolerideme Sea"
+msgstr "톨레리데메 바다"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -12377,6 +12541,10 @@ msgstr "배부름"
 msgid "Well rested"
 msgstr "푹 쉼"
 
+#. data/barter.json: treasures.fost_stone.about (a Cruro's treasure)
+msgid "Wet it with salt water and it glows. The swamp bed is full of them."
+msgstr "소금물에 적시면 빛난다. 늪 바닥에 널려 있다."
+
 msgid "What are you after?"
 msgstr "무엇을 찾아요?"
 
@@ -12411,7 +12579,7 @@ msgstr "무엇을 하고 있었나요? 어떻게 될 거라고 생각했나요?"
 #, c-format
 msgid "What you store grows %s a month, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
 msgid_plural "What you store grows %s a month, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
-msgstr[0] "맡긴 돈은 한 달에 %s씩 불고, 도적도 못 가져간다. 여기서 찾으려면 Winga가 포웨이까지 다녀오는 %d일이 걸린다."
+msgstr[0] "맡긴 돈은 한 달에 %s씩 불고, 도적도 못 가져간다. 여기서 찾으려면 윙가가 포웨이까지 다녀오는 %d일이 걸린다."
 
 msgid "What's next is up to you."
 msgstr "다음에 뭘 할지는 당신 마음이에요."
@@ -12502,7 +12670,7 @@ msgstr "화이트랜드"
 
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
-#. data/waters.json: S12.name
+#. data/waters.json: S12.name (a water region: write it as the glossary's landmarks do)
 msgid "Whiteland Sea"
 msgstr "화이트랜드 바다"
 
@@ -12571,25 +12739,25 @@ msgid "Winga mail for Sinoi"
 msgstr "시노이에게 온 윙가 편지"
 
 msgid "Winga mail goes from a Forway embassy."
-msgstr "Winga 편지는 포웨이 대사관에서 보내요."
+msgstr "윙가 편지는 포웨이 대사관에서 보내요."
 
 #, c-format
 msgid "Winga mail on its way: an answer in about %d day."
 msgid_plural "Winga mail on its way: an answer in about %d days."
-msgstr[0] "Winga 편지가 가는 중: 약 %d일 뒤에 답장."
+msgstr[0] "윙가 편지가 가는 중: 약 %d일 뒤에 답장."
 
 #, c-format
 msgid "Winga mail sent to %s."
-msgstr "%s에게 Winga 편지를 보냈어요."
+msgstr "%s에게 윙가 편지를 보냈어요."
 
 msgid "Winga mail: Sinoi asks a loan shark for more time"
-msgstr "Winga 편지: 시노이가 사채업자에게 시간을 부탁해요"
+msgstr "윙가 편지: 시노이가 사채업자에게 시간을 부탁해요"
 
 msgid "Winga mail: the loan shark says no"
-msgstr "Winga 편지: 사채업자의 대답은 안 돼"
+msgstr "윙가 편지: 사채업자의 대답은 안 돼"
 
 msgid "Winga mail: the loan shark says yes"
-msgstr "Winga 편지: 사채업자의 대답은 좋아"
+msgstr "윙가 편지: 사채업자의 대답은 좋아"
 
 #. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
 msgid "Winga Writing Feather"

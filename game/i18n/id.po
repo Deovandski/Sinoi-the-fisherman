@@ -80,6 +80,10 @@ msgstr "Kemah bandit yang ditinggalkan"
 msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
 msgstr "Buah pantai dua kali ukuran kelapa. Membuka satu seperti membuka kotak loot."
 
+#. data/barter.json: treasures.river_glass.about (a Cruro's treasure)
+msgid "A bead of glass the swamp channels have worn smooth."
+msgstr "Manik kaca yang dihaluskan kanal-kanal rawa."
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "Manik kaca yang dihaluskan kanal-kanal rawa. Bangsa Cruro menganggapnya salah satu harta mereka."
@@ -394,6 +398,10 @@ msgstr "Seekor Wooly Hash, lebih besar dan lebih kuat daripada Wooly mana pun, m
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "Ikan dasar yang berat. Jatuhkan umpan di sampingnya, lalu tarik ke atas."
+
+#. data/barter.json: treasures.iron_ore.about (a Cruro's treasure)
+msgid "A heavy lump dug out of the riverbank. He tapped it twice, proudly."
+msgstr "Bongkahan berat yang digali dari tepi sungai. Ia mengetuknya dua kali dengan bangga."
 
 #. data/fish.json: bozumola.description
 msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
@@ -1114,7 +1122,7 @@ msgid "AI %d · WIP %d · Done %d"
 msgstr "AI %d · Dikerjakan %d · Selesai %d"
 
 msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
-msgstr "Bantuan bidik menarik kursormu ke sasaran di gim yang kamu ikuti atau geser, seperti Slide Guide dan Twin Drift."
+msgstr "Bantuan bidik menarik kursormu ke sasaran di gim yang kamu ikuti atau geser, seperti Panduan Geser dan Hanyut Kembar."
 
 #, c-format
 msgid "Aim assist: %s"
@@ -1128,7 +1136,7 @@ msgstr "Aldemeri"
 msgid "Aldemeri bandits"
 msgstr "Bandit Aldemeri"
 
-#. data/waters.json: S2.name
+#. data/waters.json: S2.name (a water region: write it as the glossary's landmarks do)
 msgid "Aldemeri Reach"
 msgstr "Lengan Aldemeri"
 
@@ -1393,6 +1401,9 @@ msgstr "Latar"
 msgid "Background & Day/Night Cycle"
 msgstr "Latar & siklus siang/malam"
 
+msgid "Backgrounds"
+msgstr "Latar belakang"
+
 msgid "Backpack"
 msgstr "Ransel"
 
@@ -1427,7 +1438,7 @@ msgstr "Ransel"
 msgid "Back’ta’Sanb’"
 msgstr "Ba’lik’ke’Sanb’"
 
-#. data/waters.json: S9.name
+#. data/waters.json: S9.name (a water region: write it as the glossary's landmarks do)
 msgid "Badwater"
 msgstr "Perairan Buruk"
 
@@ -1586,6 +1597,9 @@ msgstr "Kasur"
 msgid "Bedroll"
 msgstr "Kasur gulung"
 
+msgid "Bedtime"
+msgstr "Waktu tidur"
+
 msgid "Bedtime:"
 msgstr "Waktu tidur:"
 
@@ -1717,6 +1731,10 @@ msgstr "Blood"
 msgid "Blood lake"
 msgstr "Danau Blood"
 
+#. data/waters.json: F8.name (a water region: write it as the glossary's landmarks do)
+msgid "Blood Lakes"
+msgstr "Danau-danau Blood"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1758,6 +1776,9 @@ msgstr "Peta cetak biru"
 msgid "Boat paint"
 msgstr "Cat perahu"
 
+msgid "Boats"
+msgstr "Perahu"
+
 #, c-format
 msgid "Boats home: %d"
 msgstr "Perahu pulang: %d"
@@ -1768,6 +1789,7 @@ msgstr "Direbus jadi lem terkuat di empat kerajaan."
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/waters.json: F11.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "Danau Mendidih"
@@ -1783,6 +1805,10 @@ msgstr "Ramen Mendidih"
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "Penginapan Ramen Mendidih"
+
+#. data/barter.json: treasures.bone_hook.name (a Cruro's treasure)
+msgid "Bone hook"
+msgstr "Kail tulang"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
@@ -1942,6 +1968,10 @@ msgstr "Dipersembahkan oleh Deovandski, penulis seri #HusbandOutWorld dan CEO/Pe
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "Dipersembahkan oleh Deovandski, CEO/Pendiri Wizard Deo Solutions, dan penulis seri #HusbandOutWorld!"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Buhraies Plains"
+msgstr "Dataran Buhraies"
+
 msgid "Bullseye!"
 msgstr "Tepat sasaran!"
 
@@ -2089,6 +2119,10 @@ msgstr "Kartu"
 #. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
 msgid "Carve the Whistle"
 msgstr "Ukir Peluit"
+
+#. data/barter.json: treasures.bone_hook.about (a Cruro's treasure)
+msgid "Carved by a patient Cruro claw. Too pretty to fish with."
+msgstr "Diukir cakar Cruro yang sabar. Terlalu cantik untuk dipakai memancing."
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2286,6 +2320,9 @@ msgstr "Tengah dan tepi sekaligus!"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "Juara"
+
+msgid "Characters"
+msgstr "Karakter"
 
 #. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
 msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
@@ -2651,9 +2688,17 @@ msgstr "Pemburu Cruro"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "Pemburu Cruro menghalangi jalan dan menggeram ke arah ransel Sinoi."
 
+#. data/waters.json: F4.name (a water region: write it as the glossary's landmarks do)
+msgid "Cruro Swamps"
+msgstr "Rawa Cruro"
+
 #. data/spots.json: cruro_river.name
 msgid "Cruro swamps"
 msgstr "Rawa Cruro"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Cruro Swamps & Sanbi Coast"
+msgstr "Rawa Cruro dan Pesisir Sanbi"
 
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
@@ -2671,6 +2716,10 @@ msgstr "Cruro Swamps dan tepian Danau Hangat"
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
 msgstr "Cruro Swamps dan Shared Delta"
+
+#. data/barter.json: treasures.cruro_tooth.name (a Cruro's treasure)
+msgid "Cruro tooth"
+msgstr "Gigi Cruro"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "Cruro tidak bisa bicara, tapi yang ini bisa menulis. Penawaran hari ini, dari bukunya:"
@@ -3066,6 +3115,10 @@ msgstr "Hapus foto ini?"
 msgid "Delirious"
 msgstr "Mengigau"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Delta & Sanbi Forests"
+msgstr "Delta dan Hutan Sanbi"
+
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
 msgstr "Lari Cepat Delta"
@@ -3079,7 +3132,7 @@ msgstr "Deltacross"
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "Deltacross punya adu ikan. Dua Galokamp di mangkuk, jengger berdiri, dan seisi kedai melempar Pearls ke meja."
 
-#. data/waters.json: S4.name
+#. data/waters.json: S4.name (a water region: write it as the glossary's landmarks do)
 msgid "Deltamouth"
 msgstr "Muara Delta"
 
@@ -3364,7 +3417,7 @@ msgstr "Dilonggarkan!"
 msgid "Easier fights."
 msgstr "Pertarungan lebih mudah."
 
-#. data/waters.json: S8.name
+#. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "Lengan Timur"
 
@@ -3404,6 +3457,9 @@ msgstr "Dimakan di tempat: energinya langsung kembali."
 
 msgid "eBooks on Amazon"
 msgstr "eBook di Amazon"
+
+msgid "Effects"
+msgstr "Efek"
 
 msgid "Egua blankets"
 msgstr "Selimut Egua"
@@ -3933,6 +3989,7 @@ msgid "Flatland"
 msgstr "Flatland"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lakes.name
 msgid "Flatland Lakes"
 msgstr "Danau-danau Flatland"
@@ -3964,7 +4021,7 @@ msgstr "Berlayar di Kabut"
 msgid "Fogged Window Hotel"
 msgstr "Hotel Jendela Berembun"
 
-#. data/waters.json: S7.name
+#. data/waters.json: S7.name (a water region: write it as the glossary's landmarks do)
 msgid "Fogwater"
 msgstr "Perairan Kabut"
 
@@ -4026,6 +4083,10 @@ msgstr "Fork Point"
 #. data/spots.json: fork_point_river.name
 msgid "Fork Point riverbank"
 msgstr "Tepi sungai Fork Point"
+
+#. data/waters.json: F5.name (a water region: write it as the glossary's landmarks do)
+msgid "Forkwaters"
+msgstr "Perairan Bercabang"
 
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
@@ -4133,6 +4194,14 @@ msgstr "Penginapan Mata Fost"
 msgid "Fost Lamp"
 msgstr "Lampu Fost"
 
+#. data/waters.json: F3.name (a water region: write it as the glossary's landmarks do)
+msgid "Fost Run"
+msgstr "Arus Fost"
+
+#. data/barter.json: treasures.fost_stone.name (a Cruro's treasure)
+msgid "Fost stone"
+msgstr "Batu Fost"
+
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
 msgstr "Paviliun berlampu fost"
@@ -4144,6 +4213,10 @@ msgstr "Ada %s di dalamnya!"
 #, c-format
 msgid "Found around %s"
 msgstr "Ditemukan di sekitar %s"
+
+#. data/barter.json: treasures.gold_nugget.about (a Cruro's treasure)
+msgid "Found in the mud, he grunts. He won't say where."
+msgstr "Ditemukan di lumpur, geramnya. Ia tak mau bilang di mana."
 
 #, c-format
 msgid "Found: %s"
@@ -4191,6 +4264,7 @@ msgstr "Freeday"
 msgid "Freeish"
 msgstr "Freeish"
 
+#. data/waters.json: F7.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: freeish_sea.name
 msgid "Freeish Bay"
 msgstr "Teluk Freeish"
@@ -4201,6 +4275,10 @@ msgstr "Teluk Freeish"
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "Teluk Freeish, Perairan Bercabang dan Danau Hangat"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Freeish Forests"
+msgstr "Hutan Freeish"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -4289,6 +4367,10 @@ msgstr "Fuhrair Frost"
 msgid "Fuhrair lakeshore"
 msgstr "Tepi danau Fuhrair"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Fuhrair Mountains"
+msgstr "Pegunungan Fuhrair"
+
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "Jaring penuh"
@@ -4327,6 +4409,7 @@ msgid "Gandew"
 msgstr "Gandew"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "Gurun Gandew"
 
@@ -4344,7 +4427,7 @@ msgstr "Ganyrami"
 
 #. data/fish.json: kasabodi.region
 #. data/fish.json: hash_kasabodi.region
-#. data/waters.json: S5.name
+#. data/waters.json: S5.name (a water region: write it as the glossary's landmarks do)
 msgid "Ganyrami Bay"
 msgstr "Ganyrami Bay"
 
@@ -4560,6 +4643,10 @@ msgstr "Selimut emas"
 
 #. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
 msgid "Gold Nugget"
+msgstr "Bongkahan emas"
+
+#. data/barter.json: treasures.gold_nugget.name (a Cruro's treasure)
+msgid "Gold nugget"
 msgstr "Bongkahan emas"
 
 #. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
@@ -5260,8 +5347,13 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "Ha’ri’ni’pa’da’sem’bu’nyi’"
 
 #. data/places.json: Hifuna.name
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "Hifuna"
+
+#. data/waters.json: F12.name (a water region: write it as the glossary's landmarks do)
+msgid "Hifuna Lakes"
+msgstr "Danau-danau Hifuna"
 
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
@@ -5640,6 +5732,9 @@ msgstr "Penginapan, api unggun, atau kemahnya sendiri."
 msgid "Inns: where they are"
 msgstr "Penginapan: di mana saja"
 
+msgid "Interface"
+msgstr "Antarmuka"
+
 msgid "Into its mouth!"
 msgstr "Ke mulutnya!"
 
@@ -5652,12 +5747,19 @@ msgstr "Ke Kawanan"
 msgid "Into: %s"
 msgstr "Menjadi: %s"
 
+msgid "Intro"
+msgstr "Pembuka"
+
 msgid "Intro (webcomic)"
 msgstr "Intro (komik web)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "In’th’bag’wi’ya’"
 msgstr "Ma’suk’ran’sel’sa’na’"
+
+#. data/barter.json: treasures.iron_ore.name (a Cruro's treasure)
+msgid "Iron ore"
+msgstr "Bijih besi"
 
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
@@ -6035,6 +6137,10 @@ msgstr "Danau"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "Danau"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Lakes & Rivers"
+msgstr "Danau dan Sungai"
 
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
@@ -6435,6 +6541,7 @@ msgid "Lukewarm Catch"
 msgstr "Tangkapan suam-suam kuku"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F1.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
 msgstr "Danau Hangat"
@@ -6626,6 +6733,9 @@ msgstr "Bertemu True Sanbi King."
 msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
 msgstr "Pria-pria dengan lencana tersembunyi di mantel menawarkan Sinoi perlindungan dari Wood People, dengan bayaran. Kalau ia menolak, Wood People mungkin muncul begitu saja."
 
+msgid "Menu"
+msgstr "Menu"
+
 msgid "Merchant hearts"
 msgstr "Hati pedagang"
 
@@ -6658,6 +6768,10 @@ msgstr "Bertemu, bukan ditangkap: %s."
 msgid "Midridge"
 msgstr "Midridge"
 
+#. data/waters.json: F10.name (a water region: write it as the glossary's landmarks do)
+msgid "Midridge Ponds"
+msgstr "Kolam Midridge"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds and Flatland Lakes"
@@ -6671,7 +6785,7 @@ msgstr "Kolam Midridge, di tepi gurun"
 msgid "Midridge riverbank"
 msgstr "Tepi sungai Midridge"
 
-#. data/waters.json: S3.name
+#. data/waters.json: S3.name (a water region: write it as the glossary's landmarks do)
 msgid "Midwater"
 msgstr "Perairan Tengah"
 
@@ -6962,7 +7076,7 @@ msgstr "Versi baru siap: perbarui"
 msgid "Newland"
 msgstr "Newland"
 
-#. data/waters.json: S10.name
+#. data/waters.json: S10.name (a water region: write it as the glossary's landmarks do)
 msgid "Newland Crossing"
 msgstr "Penyeberangan Newland"
 
@@ -7671,7 +7785,7 @@ msgstr "ARAH SEBALIKNYA!"
 msgid "Other way!"
 msgstr "Arah sebaliknya!"
 
-#. data/waters.json: S6.name
+#. data/waters.json: S6.name (a water region: write it as the glossary's landmarks do)
 msgid "Otherside Strait"
 msgstr "Selat Otherside"
 
@@ -8159,6 +8273,15 @@ msgstr "Masa Prima"
 msgid "Prime Work"
 msgstr "Karya Prima"
 
+msgid "Private Boat"
+msgstr "Perahu Pribadi"
+
+msgid "Private Wagon"
+msgstr "Gerobak Pribadi"
+
+msgid "Private Wagon and Boat"
+msgstr "Gerobak dan Perahu Pribadi"
+
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "Hadiah: %d Pearl."
@@ -8575,6 +8698,10 @@ msgstr "Delta sungai"
 #. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
 msgid "River Glass"
 msgstr "Kaca Sungai"
+
+#. data/barter.json: treasures.river_glass.name (a Cruro's treasure)
+msgid "River glass"
+msgstr "Kaca sungai"
 
 #. data/fight_modes.json: river_run.name
 msgid "River Run"
@@ -9039,7 +9166,7 @@ msgstr "Samiena"
 msgid "Sanbi"
 msgstr "Sanbi"
 
-#. data/waters.json: S1.name
+#. data/waters.json: S1.name (a water region: write it as the glossary's landmarks do)
 msgid "Sanbi Bay"
 msgstr "Teluk Sanbi"
 
@@ -9230,6 +9357,10 @@ msgstr "Skor: %d (%s)"
 
 msgid "*scribble scribble*"
 msgstr "*corat-coret*"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Sea & Islands"
+msgstr "Laut dan Pulau"
 
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
@@ -9426,10 +9557,23 @@ msgstr "Bagikan"
 msgid "Share a fish"
 msgstr "Berbagi ikan"
 
+msgid "Shared Boat"
+msgstr "Perahu Bersama"
+
+#. data/waters.json: F6.name (a water region: write it as the glossary's landmarks do)
+msgid "Shared Delta"
+msgstr "Delta Bersama"
+
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "Shared Delta, Perairan Bercabang dan Muara Delta"
+
+msgid "Shared Wagon"
+msgstr "Gerobak Bersama"
+
+msgid "Shared Wagon and Boat"
+msgstr "Gerobak dan Perahu Bersama"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -9464,6 +9608,10 @@ msgstr "Dia mencatat dan membayarmu. +%d XP."
 #. data/intro_quests.json: cards.cakes
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "Dia menarik tangan Sinoi: Finger Cake dari Waterfall, ya!"
+
+#. data/barter.json: treasures.cruro_tooth.about (a Cruro's treasure)
+msgid "Shed, he insists with a grunt. Probably."
+msgstr "Copot sendiri, ia bersikeras sambil menggeram. Mungkin."
 
 msgid "Shelf"
 msgstr "Rak"
@@ -10291,7 +10439,7 @@ msgstr "Penunggang Badai"
 msgid "Storm-Proof Hotel"
 msgstr "Hotel Tahan Badai"
 
-#. data/waters.json: S11.name
+#. data/waters.json: S11.name (a water region: write it as the glossary's landmarks do)
 msgid "Stormwater"
 msgstr "Perairan Badai"
 
@@ -10442,6 +10590,7 @@ msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magin
 msgstr "Asap manis melintas di jalan dan mata Sinoi terasa berat. Black Magina menidurkan pelancong untuk menggeledah tas mereka, tapi tak pernah menyakiti siapa pun."
 
 #. data/places.json: Sweetlake.name
+#. data/waters.json: F9.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "Sweetlake"
@@ -10570,6 +10719,9 @@ msgstr "Keluarkan barang dari ruang baru dulu"
 
 msgid "Take things out of the saddlebags first"
 msgstr "Keluarkan dulu barang dari tas pelana"
+
+msgid "Taken"
+msgstr "Diculik"
 
 msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
 msgstr "Mengambil foto seperti yang ditunjukkan jendela bidik. Lalu kamu bisa menyimpannya atau membagikannya lewat menu berbagi perangkatmu. Game tidak mengirim apa pun."
@@ -10959,6 +11111,10 @@ msgstr "Ringkasan hari ini, lalu tidur"
 msgid "The Deep"
 msgstr "Laut Dalam"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Desert's Edge"
+msgstr "Tepi Gurun"
+
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "Dermaga berdoa sekali sehari. Datang lagi besok."
 
@@ -11220,6 +11376,10 @@ msgstr "Mutiara dipasang di cincin. Laku seperti cincin mutiara, lebih mahal dar
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Mutiara berayun di atas cincin di bawah. Ketuk untuk memasangnya saat ada di atas tengah cincin."
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Plains"
+msgstr "Dataran"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -11690,6 +11850,10 @@ msgstr "Boneka kain Tolerideme"
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "Merah Tolerideme"
+
+#. data/waters.json: F2.name (a water region: write it as the glossary's landmarks do)
+msgid "Tolerideme Sea"
+msgstr "Laut Tolerideme"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -12377,6 +12541,10 @@ msgstr "Kenyang"
 msgid "Well rested"
 msgstr "Cukup istirahat"
 
+#. data/barter.json: treasures.fost_stone.about (a Cruro's treasure)
+msgid "Wet it with salt water and it glows. The swamp bed is full of them."
+msgstr "Basahi dengan air asin dan ia menyala. Dasar rawa penuh dengannya."
+
 msgid "What are you after?"
 msgstr "Cari apa?"
 
@@ -12502,7 +12670,7 @@ msgstr "Whiteland"
 
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
-#. data/waters.json: S12.name
+#. data/waters.json: S12.name (a water region: write it as the glossary's landmarks do)
 msgid "Whiteland Sea"
 msgstr "Laut Whiteland"
 

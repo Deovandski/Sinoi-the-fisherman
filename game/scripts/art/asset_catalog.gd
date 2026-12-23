@@ -21,18 +21,6 @@ extends RefCounted
 ##       print(item.category, " ", item.name, " ", item.variants)
 
 const ROOTS := ["res://assets/placeholder", "res://assets/final"]
-const CATEGORY_NAMES := {
-	"characters": "Characters",
-	"fish": "Fish",
-	"land": "Land games",
-	"boats": "Boats",
-	"fx": "Effects",
-	"spots": "Backgrounds",
-	"map": "Map",
-	"tackle": "Tackle",
-	"intro": "Intro",
-	"ui": "Interface",
-}
 ## Shown first, in this order; other folders follow A to Z.
 const ORDER := ["characters", "fish", "land", "tackle", "boats", "fx", "spots", "map", "intro", "ui"]
 
@@ -54,8 +42,47 @@ static func categories() -> Array[String]:
 	return found
 
 
+## A folder's readable name, in the player's language; a new folder is named
+## after itself.
 static func category_name(folder: String) -> String:
-	return CATEGORY_NAMES.get(folder, folder.capitalize())
+	match folder:
+		"characters":
+			return TranslationServer.translate("Characters")
+		"fish":
+			return TranslationServer.translate("Fish")
+		"land":
+			return TranslationServer.translate("Land games")
+		"boats":
+			return TranslationServer.translate("Boats")
+		"fx":
+			return TranslationServer.translate("Effects")
+		"spots":
+			return TranslationServer.translate("Backgrounds")
+		"map":
+			return TranslationServer.translate("Map")
+		"tackle":
+			return TranslationServer.translate("Tackle")
+		"intro":
+			return TranslationServer.translate("Intro")
+		"ui":
+			return TranslationServer.translate("Interface")
+		"bedtime":
+			return TranslationServer.translate("Bedtime")
+		"food":
+			return TranslationServer.translate("Food")
+		"home":
+			return TranslationServer.translate("Home")
+		"junk":
+			return TranslationServer.translate("Junk")
+		"menu":
+			return TranslationServer.translate("Menu")
+		"sfx":
+			return TranslationServer.translate("Sound effects")
+		"story":
+			return TranslationServer.translate("Story")
+		"taken":
+			return TranslationServer.translate("Taken")
+	return folder.capitalize()
 
 
 ## Every item, category by category.

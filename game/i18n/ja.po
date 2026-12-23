@@ -80,6 +80,10 @@ msgstr "置き去りの山賊の野営地"
 msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
 msgstr "ココナッツの倍の大きさの浜辺の果物。割るのはルートボックスを開けるようなもの。"
 
+#. data/barter.json: treasures.river_glass.about (a Cruro's treasure)
+msgid "A bead of glass the swamp channels have worn smooth."
+msgstr "沼の水路に磨かれて滑らかになったガラス玉。"
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "沼の水路に磨かれて滑らかになったガラス玉。クルロたちは宝物のひとつに数える。"
@@ -232,7 +236,7 @@ msgstr "農夫がシノイのたき火に加わった。夜になると、ソレ
 
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
-msgstr "溺れたハッシュのWingaの羽根が、釣り糸に引っかかった。どの大使館もハッシュ懸賞の証拠として受け取る。"
+msgstr "溺れたハッシュのウィンガの羽根が、釣り糸に引っかかった。どの大使館もハッシュ懸賞の証拠として受け取る。"
 
 #. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
 msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
@@ -381,7 +385,7 @@ msgstr "ハッシュの魚は半分扱い：クルロがみんな食べたがる
 
 #. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
 msgid "A Hash Winga"
-msgstr "ハッシュ・Winga"
+msgstr "ハッシュ・ウィンガ"
 
 #. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
 msgid "A Hash Wooly"
@@ -394,6 +398,10 @@ msgstr "どのウーリーより大きくてたくましいハッシュ・ウー
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "重たい底魚。ルアーをそばに落とし、巻き上げろ。"
+
+#. data/barter.json: treasures.iron_ore.about (a Cruro's treasure)
+msgid "A heavy lump dug out of the riverbank. He tapped it twice, proudly."
+msgstr "川岸から掘り出した重い塊。彼は誇らしげに2回たたいた。"
 
 #. data/fish.json: bozumola.description
 msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
@@ -999,11 +1007,11 @@ msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on
 msgstr "ウィンガが、フォーウェイの黒い封印つきの青い封筒を運んでくる。借金の返済が遅れている。"
 
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
-msgstr "Wingaが、印が4つ付いた紙切れを落としていく。金貸し一人にひとつずつ。"
+msgstr "ウィンガが、印が4つ付いた紙切れを落としていく。金貸し一人にひとつずつ。"
 
 #. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
 msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
-msgstr "翼が体に合わないほど大きなWingaが、叫びながらシノイの背負い袋の魚めがけて急降下してくる。"
+msgstr "翼が体に合わないほど大きなウィンガが、叫びながらシノイの背負い袋の魚めがけて急降下してくる。"
 
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
@@ -1114,7 +1122,7 @@ msgid "AI %d · WIP %d · Done %d"
 msgstr "AI %d · 制作中 %d · 完成 %d"
 
 msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
-msgstr "追いかけたりスライドしたりするゲーム（Slide Guide や Twin Drift など）で、エイムアシストがカーソルを目標に引き寄せます。"
+msgstr "追いかけたりスライドしたりするゲーム（スライドガイドやツインドリフトなど）で、エイムアシストがカーソルを目標に引き寄せます。"
 
 #, c-format
 msgid "Aim assist: %s"
@@ -1128,7 +1136,7 @@ msgstr "アルデメリ"
 msgid "Aldemeri bandits"
 msgstr "アルデメリの山賊"
 
-#. data/waters.json: S2.name
+#. data/waters.json: S2.name (a water region: write it as the glossary's landmarks do)
 msgid "Aldemeri Reach"
 msgstr "アルデメリ水域"
 
@@ -1393,6 +1401,9 @@ msgstr "背景"
 msgid "Background & Day/Night Cycle"
 msgstr "背景と昼夜サイクル"
 
+msgid "Backgrounds"
+msgstr "背景"
+
 msgid "Backpack"
 msgstr "バックパック"
 
@@ -1427,7 +1438,7 @@ msgstr "バックパック"
 msgid "Back’ta’Sanb’"
 msgstr "サ’ン’ビ’に’か’え’る’"
 
-#. data/waters.json: S9.name
+#. data/waters.json: S9.name (a water region: write it as the glossary's landmarks do)
 msgid "Badwater"
 msgstr "悪い水"
 
@@ -1586,6 +1597,9 @@ msgstr "ベッド"
 msgid "Bedroll"
 msgstr "寝袋"
 
+msgid "Bedtime"
+msgstr "就寝"
+
 msgid "Bedtime:"
 msgstr "寝る場所："
 
@@ -1717,6 +1731,10 @@ msgstr "ブラッド"
 msgid "Blood lake"
 msgstr "ブラッドの湖"
 
+#. data/waters.json: F8.name (a water region: write it as the glossary's landmarks do)
+msgid "Blood Lakes"
+msgstr "血の湖群"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1758,6 +1776,9 @@ msgstr "青写真の地図"
 msgid "Boat paint"
 msgstr "船の塗装"
 
+msgid "Boats"
+msgstr "船"
+
 #, c-format
 msgid "Boats home: %d"
 msgstr "帰港した船：%d"
@@ -1768,6 +1789,7 @@ msgstr "煮詰めると四王国で一番強い接着剤になる。"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/waters.json: F11.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "沸騰湖"
@@ -1783,6 +1805,10 @@ msgstr "沸騰ラーメン"
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "煮えたぎるラーメンの宿"
+
+#. data/barter.json: treasures.bone_hook.name (a Cruro's treasure)
+msgid "Bone hook"
+msgstr "骨の釣り針"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
@@ -1942,6 +1968,10 @@ msgstr "提供：Deovandski（#HusbandOutWorld シリーズの作者、Wizard De
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "提供：Wizard Deo Solutions の CEO／創業者で、#HusbandOutWorld シリーズの作者、Deovandski！"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Buhraies Plains"
+msgstr "ブライエスの平原"
+
 msgid "Bullseye!"
 msgstr "ど真ん中！"
 
@@ -2089,6 +2119,10 @@ msgstr "カード"
 #. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
 msgid "Carve the Whistle"
 msgstr "笛を彫る"
+
+#. data/barter.json: treasures.bone_hook.about (a Cruro's treasure)
+msgid "Carved by a patient Cruro claw. Too pretty to fish with."
+msgstr "辛抱強いクルロの爪が彫ったもの。釣りに使うにはきれいすぎる。"
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2286,6 +2320,9 @@ msgstr "中心と縁を同時に！"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "チャンピオン"
+
+msgid "Characters"
+msgstr "キャラクター"
 
 #. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
 msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
@@ -2651,9 +2688,17 @@ msgstr "クルロの狩人"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "クルロの狩人が道をふさぎ、シノイのバックパックに向かってうなる。"
 
+#. data/waters.json: F4.name (a water region: write it as the glossary's landmarks do)
+msgid "Cruro Swamps"
+msgstr "クルロ湿地"
+
 #. data/spots.json: cruro_river.name
 msgid "Cruro swamps"
 msgstr "クルロの沼地"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Cruro Swamps & Sanbi Coast"
+msgstr "クルロ湿地とサンビの海岸"
 
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
@@ -2671,6 +2716,10 @@ msgstr "クルロ湿地とぬるま湖の岸"
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
 msgstr "クルロ湿地と共有の三角州"
+
+#. data/barter.json: treasures.cruro_tooth.name (a Cruro's treasure)
+msgid "Cruro tooth"
+msgstr "クルロの歯"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "クルロは話せないが、この一匹は字が書ける。今日の取引は彼の帳面から："
@@ -3066,6 +3115,10 @@ msgstr "この写真を消しますか？"
 msgid "Delirious"
 msgstr "朦朧"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Delta & Sanbi Forests"
+msgstr "三角州とサンビの森"
+
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
 msgstr "デルタ・ダッシュ"
@@ -3079,7 +3132,7 @@ msgstr "デルタクロス"
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "デルタクロスには魚の喧嘩がある。ガロカンプを2匹鉢に入れるとトサカが立ち、酒場中がパールをテーブルに投げる。"
 
-#. data/waters.json: S4.name
+#. data/waters.json: S4.name (a water region: write it as the glossary's landmarks do)
 msgid "Deltamouth"
 msgstr "三角州の河口"
 
@@ -3364,7 +3417,7 @@ msgstr "ゆるめた！"
 msgid "Easier fights."
 msgstr "戦いがやさしくなる。"
 
-#. data/waters.json: S8.name
+#. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "東の水域"
 
@@ -3404,6 +3457,9 @@ msgstr "その場で食べる：すぐに体力が戻る。"
 
 msgid "eBooks on Amazon"
 msgstr "Amazon の電子書籍"
+
+msgid "Effects"
+msgstr "エフェクト"
 
 msgid "Egua blankets"
 msgstr "エグアの毛布"
@@ -3933,6 +3989,7 @@ msgid "Flatland"
 msgstr "フラットランド"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lakes.name
 msgid "Flatland Lakes"
 msgstr "フラットランド湖群"
@@ -3964,7 +4021,7 @@ msgstr "霧の航海"
 msgid "Fogged Window Hotel"
 msgstr "曇り窓ホテル"
 
-#. data/waters.json: S7.name
+#. data/waters.json: S7.name (a water region: write it as the glossary's landmarks do)
 msgid "Fogwater"
 msgstr "霧の水"
 
@@ -4026,6 +4083,10 @@ msgstr "フォークポイント"
 #. data/spots.json: fork_point_river.name
 msgid "Fork Point riverbank"
 msgstr "フォークポイントの川岸"
+
+#. data/waters.json: F5.name (a water region: write it as the glossary's landmarks do)
+msgid "Forkwaters"
+msgstr "分かれ水"
 
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
@@ -4133,6 +4194,14 @@ msgstr "フォストの目の宿"
 msgid "Fost Lamp"
 msgstr "フォストのランプ"
 
+#. data/waters.json: F3.name (a water region: write it as the glossary's landmarks do)
+msgid "Fost Run"
+msgstr "フォスト川"
+
+#. data/barter.json: treasures.fost_stone.name (a Cruro's treasure)
+msgid "Fost stone"
+msgstr "フォストの石"
+
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
 msgstr "フォスト灯りの大天幕"
@@ -4144,6 +4213,10 @@ msgstr "中に%s入っていた！"
 #, c-format
 msgid "Found around %s"
 msgstr "%s のあたりで見つかる"
+
+#. data/barter.json: treasures.gold_nugget.about (a Cruro's treasure)
+msgid "Found in the mud, he grunts. He won't say where."
+msgstr "泥の中で見つけた、と彼はうなる。どこかは教えてくれない。"
 
 #, c-format
 msgid "Found: %s"
@@ -4191,6 +4264,7 @@ msgstr "フリーデイ"
 msgid "Freeish"
 msgstr "フリーイッシュ"
 
+#. data/waters.json: F7.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: freeish_sea.name
 msgid "Freeish Bay"
 msgstr "フリーイッシュ湾"
@@ -4201,6 +4275,10 @@ msgstr "フリーイッシュ湾"
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "フリーイッシュ湾、分かれ水とぬるま湖"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Freeish Forests"
+msgstr "フリーイッシュの森"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -4289,6 +4367,10 @@ msgstr "フライア・フロスト"
 msgid "Fuhrair lakeshore"
 msgstr "フライアの湖畔"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Fuhrair Mountains"
+msgstr "フライアの山々"
+
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "大漁"
@@ -4327,6 +4409,7 @@ msgid "Gandew"
 msgstr "ガンデュー"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "ガンデューの砂漠"
 
@@ -4344,7 +4427,7 @@ msgstr "ガニラミ"
 
 #. data/fish.json: kasabodi.region
 #. data/fish.json: hash_kasabodi.region
-#. data/waters.json: S5.name
+#. data/waters.json: S5.name (a water region: write it as the glossary's landmarks do)
 msgid "Ganyrami Bay"
 msgstr "ガニラミ湾"
 
@@ -4409,14 +4492,14 @@ msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr "見つけた贈り物や宝物。選ぶと売る品に加わる。"
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
-msgstr "イタネマへの贈り物。Wingaでサンビへ送る。時々の贈り物で彼女はご機嫌。"
+msgstr "イタネマへの贈り物。ウィンガでサンビへ送る。時々の贈り物で彼女はご機嫌。"
 
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "ホワイトラウンディーからの贈り物と、クルロとの交換品。どの市場でも買い取る。"
 
 #, c-format
 msgid "Gifts on the way by Winga: %d."
-msgstr "Wingaで配送中の贈り物：%d。"
+msgstr "ウィンガで配送中の贈り物：%d。"
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -4560,6 +4643,10 @@ msgstr "金の毛布"
 
 #. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
 msgid "Gold Nugget"
+msgstr "金塊"
+
+#. data/barter.json: treasures.gold_nugget.name (a Cruro's treasure)
+msgid "Gold nugget"
 msgstr "金塊"
 
 #. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
@@ -5100,7 +5187,7 @@ msgstr "昼のハッシュの水域"
 
 #. data/junk.json: junk_hash_winga_feather.name (junk or treasure from the World Lore)
 msgid "Hash Winga Feather"
-msgstr "ハッシュ・Wingaの羽根"
+msgstr "ハッシュ・ウィンガの羽根"
 
 #. data/junk.json: junk_hash_wooly_tuft.name (junk or treasure from the World Lore)
 msgid "Hash Wooly Tuft"
@@ -5260,8 +5347,13 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "き’ょう’は’隠’れ’て’る’"
 
 #. data/places.json: Hifuna.name
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "ヒフナ"
+
+#. data/waters.json: F12.name (a water region: write it as the glossary's landmarks do)
+msgid "Hifuna Lakes"
+msgstr "ヒフナ湖群"
 
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
@@ -5336,7 +5428,7 @@ msgid "His result: %s."
 msgstr "彼の成績：%s。"
 
 msgid "His Winga mail is on its way."
-msgstr "Winga便は届けられている途中。"
+msgstr "ウィンガ便は届けられている途中。"
 
 #. data/fight_modes.json: tap_tempo.hint
 msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
@@ -5640,6 +5732,9 @@ msgstr "宿屋、焚き火、または自分の野営。"
 msgid "Inns: where they are"
 msgstr "宿屋：どこにあるか"
 
+msgid "Interface"
+msgstr "インターフェース"
+
 msgid "Into its mouth!"
 msgstr "口の中へ！"
 
@@ -5652,12 +5747,19 @@ msgstr "群れの中へ"
 msgid "Into: %s"
 msgstr "中身：%s"
 
+msgid "Intro"
+msgstr "オープニング"
+
 msgid "Intro (webcomic)"
 msgstr "イントロ（ウェブコミック）"
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "In’th’bag’wi’ya’"
 msgstr "ふ’く’ろ’に’は’い’れ’"
+
+#. data/barter.json: treasures.iron_ore.name (a Cruro's treasure)
+msgid "Iron ore"
+msgstr "鉄鉱石"
 
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
@@ -6035,6 +6137,10 @@ msgstr "湖"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "湖"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Lakes & Rivers"
+msgstr "湖と川"
 
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
@@ -6435,6 +6541,7 @@ msgid "Lukewarm Catch"
 msgstr "ぬるい釣果"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F1.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
 msgstr "ぬるま湖"
@@ -6626,6 +6733,9 @@ msgstr "真のサンビ王に会う。"
 msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
 msgstr "コートの中にバッジを隠した男たちが、ウッドピープルからの用心棒を有料でシノイに持ちかける。断れば、ウッドピープルがひょっこり現れるかも。"
 
+msgid "Menu"
+msgstr "メニュー"
+
 msgid "Merchant hearts"
 msgstr "商人のハート"
 
@@ -6658,6 +6768,10 @@ msgstr "出会った、釣ってはいない：%s。"
 msgid "Midridge"
 msgstr "ミッドリッジ"
 
+#. data/waters.json: F10.name (a water region: write it as the glossary's landmarks do)
+msgid "Midridge Ponds"
+msgstr "ミッドリッジの池"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds and Flatland Lakes"
@@ -6671,7 +6785,7 @@ msgstr "ミッドリッジの池、砂漠の端"
 msgid "Midridge riverbank"
 msgstr "ミッドリッジの川岸"
 
-#. data/waters.json: S3.name
+#. data/waters.json: S3.name (a water region: write it as the glossary's landmarks do)
 msgid "Midwater"
 msgstr "中の水"
 
@@ -6962,7 +7076,7 @@ msgstr "新しいバージョンがあります：更新"
 msgid "Newland"
 msgstr "ニューランド"
 
-#. data/waters.json: S10.name
+#. data/waters.json: S10.name (a water region: write it as the glossary's landmarks do)
 msgid "Newland Crossing"
 msgstr "ニューランド渡し"
 
@@ -7671,7 +7785,7 @@ msgstr "逆回し！"
 msgid "Other way!"
 msgstr "逆だ！"
 
-#. data/waters.json: S6.name
+#. data/waters.json: S6.name (a water region: write it as the glossary's landmarks do)
 msgid "Otherside Strait"
 msgstr "向こう岸海峡"
 
@@ -8159,6 +8273,15 @@ msgstr "極上の時"
 msgid "Prime Work"
 msgstr "極上の仕事"
 
+msgid "Private Boat"
+msgstr "貸切船"
+
+msgid "Private Wagon"
+msgstr "貸切馬車"
+
+msgid "Private Wagon and Boat"
+msgstr "貸切馬車と船"
+
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "賞品：%d パール。"
@@ -8574,6 +8697,10 @@ msgstr "川の三角州"
 
 #. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
 msgid "River Glass"
+msgstr "川ガラス"
+
+#. data/barter.json: treasures.river_glass.name (a Cruro's treasure)
+msgid "River glass"
 msgstr "川ガラス"
 
 #. data/fight_modes.json: river_run.name
@@ -9039,7 +9166,7 @@ msgstr "サミエナ"
 msgid "Sanbi"
 msgstr "サンビ"
 
-#. data/waters.json: S1.name
+#. data/waters.json: S1.name (a water region: write it as the glossary's landmarks do)
 msgid "Sanbi Bay"
 msgstr "サンビ湾"
 
@@ -9231,6 +9358,10 @@ msgstr "得点：%d（%s）"
 msgid "*scribble scribble*"
 msgstr "*カリカリ*"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Sea & Islands"
+msgstr "海と島々"
+
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "海の青の塗装"
@@ -9354,7 +9485,7 @@ msgstr "「送信」でブラウザに GitHub が開き、これがすべて入�
 #, c-format
 msgid "Sent by Winga: it reaches her in %d day."
 msgid_plural "Sent by Winga: it reaches her in %d days."
-msgstr[0] "Wingaで送った：%d日後に届く。"
+msgstr[0] "ウィンガで送った：%d日後に届く。"
 
 #, c-format
 msgid "Sent from here, the answer takes about %d day."
@@ -9426,10 +9557,23 @@ msgstr "シェア"
 msgid "Share a fish"
 msgstr "魚を分ける"
 
+msgid "Shared Boat"
+msgstr "乗合船"
+
+#. data/waters.json: F6.name (a water region: write it as the glossary's landmarks do)
+msgid "Shared Delta"
+msgstr "共有の三角州"
+
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "共有の三角州、分かれ水と三角州の河口"
+
+msgid "Shared Wagon"
+msgstr "乗合馬車"
+
+msgid "Shared Wagon and Boat"
+msgstr "乗合馬車と船"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -9464,6 +9608,10 @@ msgstr "彼女はメモを取り、支払ってくれる。+%d XP。"
 #. data/intro_quests.json: cards.cakes
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "シノイの手を引っぱって：ウォーターフォールのフィンガーケーキ、ちょうだい！"
+
+#. data/barter.json: treasures.cruro_tooth.about (a Cruro's treasure)
+msgid "Shed, he insists with a grunt. Probably."
+msgstr "自然に抜けたものだと、うなって言い張る。たぶん。"
 
 msgid "Shelf"
 msgstr "棚"
@@ -9551,7 +9699,7 @@ msgid "Sinoi came third."
 msgstr "シノイは3位だった。"
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
-msgstr "シノイは字が書けないので、お願いの絵を描いて、どのフォーウェイ大使館からでもWinga便で送る。高利貸しが遠いほど返事は遅い。高利貸しは最初は寛容だけど、イエスのたびに借金はもっと増え、イエスも出にくくなる。"
+msgstr "シノイは字が書けないので、お願いの絵を描いて、どのフォーウェイ大使館からでもウィンガ便で送る。高利貸しが遠いほど返事は遅い。高利貸しは最初は寛容だけど、イエスのたびに借金はもっと増え、イエスも出にくくなる。"
 
 msgid "Sinoi carries on."
 msgstr "シノイは先へ進む。"
@@ -10291,7 +10439,7 @@ msgstr "嵐を乗りこなす者"
 msgid "Storm-Proof Hotel"
 msgstr "嵐に負けないホテル"
 
-#. data/waters.json: S11.name
+#. data/waters.json: S11.name (a water region: write it as the glossary's landmarks do)
 msgid "Stormwater"
 msgstr "嵐の水"
 
@@ -10442,6 +10590,7 @@ msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magin
 msgstr "甘い煙が道を流れ、シノイのまぶたが重くなる。ブラックマジナは旅人を眠らせて荷物をあさるが、決して誰も傷つけない。"
 
 #. data/places.json: Sweetlake.name
+#. data/waters.json: F9.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "スイートレイク"
@@ -10570,6 +10719,9 @@ msgstr "先に新しい場所から物を出そう"
 
 msgid "Take things out of the saddlebags first"
 msgstr "先に鞍袋から物を出して"
+
+msgid "Taken"
+msgstr "連れ去り"
 
 msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
 msgstr "ファインダーに見えているとおりに写真を撮る。そのあと保存したり、端末のシェアメニューでシェアしたりできる。ゲームは何も送らない。"
@@ -10959,6 +11111,10 @@ msgstr "一日のふりかえり、そして寝る"
 msgid "The Deep"
 msgstr "深海"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Desert's Edge"
+msgstr "砂漠のふち"
+
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "波止場の祈りは1日1回。また明日来よう。"
 
@@ -11220,6 +11376,10 @@ msgstr "指輪にはめた真珠。真珠の指輪として売れて、別々よ
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "真珠が下の指輪の上で揺れる。指輪の真ん中の上に来たらタップしてはめる。"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Plains"
+msgstr "平原"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -11690,6 +11850,10 @@ msgstr "トレリデメの布人形"
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "トレリデメの赤"
+
+#. data/waters.json: F2.name (a water region: write it as the glossary's landmarks do)
+msgid "Tolerideme Sea"
+msgstr "トレリデメ海"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -12377,6 +12541,10 @@ msgstr "満腹"
 msgid "Well rested"
 msgstr "ぐっすり休めた"
 
+#. data/barter.json: treasures.fost_stone.about (a Cruro's treasure)
+msgid "Wet it with salt water and it glows. The swamp bed is full of them."
+msgstr "塩水でぬらすと光る。沼の底にはいくらでもある。"
+
 msgid "What are you after?"
 msgstr "何がほしい？"
 
@@ -12411,7 +12579,7 @@ msgstr "何をしていましたか？ どうなると思っていましたか�
 #, c-format
 msgid "What you store grows %s a month, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
 msgid_plural "What you store grows %s a month, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
-msgstr[0] "預けた分は1か月に%s増え、盗賊にも取られない。ここで引き出すには、Wingaがフォーウェイまで往復する%d日かかる。"
+msgstr[0] "預けた分は1か月に%s増え、盗賊にも取られない。ここで引き出すには、ウィンガがフォーウェイまで往復する%d日かかる。"
 
 msgid "What's next is up to you."
 msgstr "次にすることは君しだい。"
@@ -12502,7 +12670,7 @@ msgstr "ホワイトランド"
 
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
-#. data/waters.json: S12.name
+#. data/waters.json: S12.name (a water region: write it as the glossary's landmarks do)
 msgid "Whiteland Sea"
 msgstr "ホワイトランド海"
 
@@ -12571,25 +12739,25 @@ msgid "Winga mail for Sinoi"
 msgstr "シノイ宛てのウィンガ便"
 
 msgid "Winga mail goes from a Forway embassy."
-msgstr "Winga便はフォーウェイ大使館から出せる。"
+msgstr "ウィンガ便はフォーウェイ大使館から出せる。"
 
 #, c-format
 msgid "Winga mail on its way: an answer in about %d day."
 msgid_plural "Winga mail on its way: an answer in about %d days."
-msgstr[0] "Winga便は届けられている途中：返事はあと %d 日ほど。"
+msgstr[0] "ウィンガ便は届けられている途中：返事はあと %d 日ほど。"
 
 #, c-format
 msgid "Winga mail sent to %s."
-msgstr "%sにWinga便を送った。"
+msgstr "%sにウィンガ便を送った。"
 
 msgid "Winga mail: Sinoi asks a loan shark for more time"
-msgstr "Winga便：シノイが高利貸しに猶予を頼む"
+msgstr "ウィンガ便：シノイが高利貸しに猶予を頼む"
 
 msgid "Winga mail: the loan shark says no"
-msgstr "Winga便：高利貸しの返事はノー"
+msgstr "ウィンガ便：高利貸しの返事はノー"
 
 msgid "Winga mail: the loan shark says yes"
-msgstr "Winga便：高利貸しの返事はイエス"
+msgstr "ウィンガ便：高利貸しの返事はイエス"
 
 #. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
 msgid "Winga Writing Feather"
