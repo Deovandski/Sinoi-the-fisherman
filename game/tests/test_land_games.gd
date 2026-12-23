@@ -53,6 +53,7 @@ func _init() -> void:
 	_shoo_the_soreno()
 	_prayer_call()
 	_prayer_beats()
+	_prayer_listening()
 	_prayer_beat_of_the_day()
 	_prayer_day()
 	_greenbread_catch()
@@ -315,6 +316,42 @@ func _prayer_beats() -> void:
 		mode.touch(1, mode.spot(mode.Kind.EDGE), true)
 		_check(mode.sounds == ["drum_low", "drum_high"], "%s: Sinoi's drum has a sound of its own" % id)
 	_check(FightCatalog.create("tap_tempo", 120.0, {"seed": 1}, 0.5).beat.is_empty(), "Tap Tempo itself keeps its own notes")
+
+
+## Listen or pray (#1063): the box is shaded while the village drums, from the
+## count-in on, counts his turn down over the last bar, and wakes in time for
+## an early tap and never before the village's last hit.
+func _prayer_listening() -> void:
+	for id in PrayerBeats.ids():
+		for phrase in [1, 2, 3]:
+			var mode := LandGames.create("safe_fishing_prayer", 120.0, {"seed": 11, "phrase": phrase, "beat": id}, 0.8)
+			var bar: float = mode._beat * 4.0
+			var length: float = bar * phrase
+			var good: float = mode.num("good", 0.12)
+			var marks := []
+			var right := true
+			var quiet := true
+			while mode.time < bar + length * 3.0 - 0.1:
+				mode.step(1.0 / 120.0, {})
+				var at: float = mode.time - bar   # into the first round; the next one follows at two lengths
+				var into := fposmod(at, length * 2.0)
+				var early: float = minf(good, mode._beat * 0.25) - 0.02
+				if at < 0.0 or into < length - 0.18 * mode._beat * 4.0:
+					right = right and mode.listening()
+				elif into > length - early and into < length * 2.0 - good - 0.02:
+					right = right and not mode.listening()
+				if mode.listening():
+					quiet = quiet and mode.targets().is_empty()
+				if at < length and (marks.is_empty() or marks[-1] != mode.countdown()):
+					marks.append(mode.countdown())
+				for n in mode.notes:   # the drum never wakes on the village's own hit
+					if n.get("call", false) and absf(mode.time - float(n.t)) < 0.02:
+						right = right and mode.listening()
+			_check(right, "%s, %d bars: shaded while the village drums, awake on his turn" % [id, phrase])
+			_check(quiet, "%s, %d bars: nothing lights up to be hit while he listens" % [id, phrase])
+			_check(marks == [-1, 4, 3, 2, 1, -1], "%s, %d bars: four marks count him in %s" % [id, phrase, marks])
+	var plain := FightCatalog.create("tap_tempo", 120.0, {"seed": 1}, 0.5)
+	_check(not plain.listening() and plain.rounds.is_empty(), "Tap Tempo itself has nothing to listen to")
 
 
 ## The day's beat (#1063): all three in every three days, the same for
