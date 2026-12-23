@@ -1285,6 +1285,16 @@ msgstr "بكرة أكوامارين"
 msgid "Arm’s’gon’…"
 msgstr "ذرا’راح’…"
 
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] "الوصول %s (%d يوم)"
+msgstr[1] "الوصول %s (يوم واحد، %d)"
+msgstr[2] "الوصول %s (يومان، %d)"
+msgstr[3] "الوصول %s (%d أيام)"
+msgstr[4] "الوصول %s (%d يومًا)"
+msgstr[5] "الوصول %s (%d يوم)"
+
 msgid "Art and sound"
 msgstr "الرسوم والصوت"
 
@@ -2973,16 +2983,6 @@ msgstr[2] "ليلتان (%d) على سطح السفينة للوصول، قبل 
 msgstr[3] "%d ليالٍ على سطح السفينة للوصول، قبل أن يصطاد."
 msgstr[4] "%d ليلة على سطح السفينة للوصول، قبل أن يصطاد."
 msgstr[5] "%d ليلة على سطح السفينة للوصول، قبل أن يصطاد."
-
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "%d ليلة على الطريق"
-msgstr[1] "ليلة واحدة (%d) على الطريق"
-msgstr[2] "ليلتان (%d) على الطريق"
-msgstr[3] "%d ليالٍ على الطريق"
-msgstr[4] "%d ليلة على الطريق"
-msgstr[5] "%d ليلة على الطريق"
 
 #, c-format
 msgid "%d of %d"

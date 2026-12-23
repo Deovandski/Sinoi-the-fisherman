@@ -1270,6 +1270,11 @@ msgstr "Reel Aquamarine"
 msgid "Arm’s’gon’…"
 msgstr "Tanga’udah’habis…"
 
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] "Tiba %s (%d hari)"
+
 msgid "Art and sound"
 msgstr "Seni dan suara"
 
@@ -2843,11 +2848,6 @@ msgstr[0] "%d lagi hari ini."
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "%d malam di geladak untuk sampai ke sana, sebelum dia memancing."
-
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "%d malam di jalan"
 
 #, c-format
 msgid "%d of %d"

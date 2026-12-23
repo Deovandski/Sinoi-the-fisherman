@@ -1270,6 +1270,11 @@ msgstr "รอกอความารีน"
 msgid "Arm’s’gon’…"
 msgstr "แข’หม’แร’…"
 
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] "ถึง %s (%d วัน)"
+
 msgid "Art and sound"
 msgstr "ภาพและเสียง"
 
@@ -2843,11 +2848,6 @@ msgstr[0] "วันนี้อีก %d ชิ้น"
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "ต้องนอนบนดาดฟ้า %d คืนกว่าจะถึง แล้วจึงตกปลา"
-
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "%d คืนระหว่างทาง"
 
 #, c-format
 msgid "%d of %d"

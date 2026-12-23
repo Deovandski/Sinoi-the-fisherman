@@ -232,8 +232,37 @@ func map_pos(id: String) -> Vector2:
 
 
 func center_on(id: String) -> void:
+	_stop_glide()
 	offset = (size / 2.0 - map_pos(id) * zoom).round()
 	_clamp()
+
+
+var _glide: Tween
+
+
+## Moves to `id` in the middle at `to_zoom`: a short glide, or at once with
+## Reduce flashing and motion (issue #1058).
+func glide_to(id: String, to_zoom: float, time := 0.3) -> void:
+	var from := offset
+	var from_zoom := zoom
+	zoom = to_zoom
+	center_on(id)
+	if AccessSettings.calm or not is_inside_tree():
+		return
+	var to := offset
+	var step := func(k: float) -> void:
+		zoom = lerpf(from_zoom, to_zoom, k)
+		offset = from.lerp(to, k).round()
+		queue_redraw()
+	step.call(0.0)
+	_glide = create_tween()
+	_glide.tween_method(step, 0.0, 1.0, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _stop_glide() -> void:
+	if _glide != null:
+		_glide.kill()
+		_glide = null
 
 
 ## Where a place is in this control.
@@ -331,6 +360,7 @@ func min_zoom() -> float:
 func zoom_by(factor: float, pivot := Vector2(-1, -1)) -> void:
 	if pivot.x < 0.0:
 		pivot = size / 2.0
+	_stop_glide()
 	var z := clampf(zoom * factor, min_zoom(), MAX_ZOOM)
 	if is_equal_approx(z, zoom):
 		return
@@ -343,6 +373,7 @@ func zoom_by(factor: float, pivot := Vector2(-1, -1)) -> void:
 
 ## Moves the map by `d` screen pixels (a controller's right stick, issue #560).
 func pan_by(d: Vector2) -> void:
+	_stop_glide()
 	offset += d
 	_clamp()
 
@@ -381,6 +412,7 @@ func _gui_input(event: InputEvent) -> void:
 		if event.pressed:
 			if _touches.size() < 2:
 				_pinched = false
+			_stop_glide()
 			_pressed = true
 			_dragging = false
 			_press_at = event.position

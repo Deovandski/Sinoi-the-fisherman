@@ -1273,6 +1273,12 @@ msgstr "Carrete Aquamarine"
 msgid "Arm’s’gon’…"
 msgstr "Lo’braz’… ya’no…"
 
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] "Llega el %s (%d día)"
+msgstr[1] "Llega el %s (%d días)"
+
 msgid "Art and sound"
 msgstr "Arte y sonido"
 
@@ -2869,12 +2875,6 @@ msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "%d noche en cubierta para llegar, antes de pescar."
 msgstr[1] "%d noches en cubierta para llegar, antes de pescar."
-
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "%d noche en el camino"
-msgstr[1] "%d noches en el camino"
 
 #, c-format
 msgid "%d of %d"

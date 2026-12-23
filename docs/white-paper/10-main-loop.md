@@ -845,7 +845,7 @@ Deo, 2026-12-05: "For the 'market buys hash fish....' And any other place that w
     - The inn's buff (a gold steaming bowl).
     - What he owes, as call-outs: Forway in orange (**100**), and the region's loan shark in red (**55**) with the days left (**3d**, red on the last day or when late).
   - **The senses** (the eye): the weather ahead, then the fish he senses by day and at night (after the day and night icons), with whether the school is mostly young or adult. A sensed fish opens its fish pop-up (#290).
-  - **The road** (the map's chevrons), under the way there: the circles and nights as an icon and a plain number each (the nights turn gold when walking adds some), and Danger sense as a chip (the number of encounters in red, or a green ✓).
+  - **The road** (the map's chevrons), under the way there: the day he arrives and how many days that is, "Arrives Adrian 66 (27 days)", more on foot (#1066; until then the circles and nights, an icon and a number each), and Danger sense as a chip (the number of encounters in red, or a green ✓).
 - **A tile** is a 9 px icon in a framed box, with a corner mark (▲ ▼ ✕ ✓ or a dot) or a short number in 3 x 5 pixel digits beside it. Its tone (gold, orange or red) colours the frame and the number.
 - **Tap or hold** a tile for the sentence it replaced: the same words, one source. A money call-out shows the amount in balls.
 - **Elsewhere:** the calendar's festival line is a pennant chip. Its "Fish sense: Cloudy at Sanbi." became the eye before the weather chips, with that sentence on hold. The inn's buff line is the bowl chip.

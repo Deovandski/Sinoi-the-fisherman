@@ -1411,6 +1411,13 @@ msgstr ""
 msgid "Arm’s’gon’…"
 msgstr ""
 
+#: scripts/play_map.gd
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/debug_menu.gd
 msgid "Art and sound"
 msgstr ""
@@ -1534,7 +1541,6 @@ msgstr ""
 
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
-#: scripts/play_map.gd
 #: scripts/ui/controls_panel.gd
 msgid "Back"
 msgstr ""
@@ -3282,13 +3288,6 @@ msgstr[1] ""
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
-msgstr[0] ""
-msgstr[1] ""
-
-#: scripts/play_map.gd
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
 msgstr[0] ""
 msgstr[1] ""
 

@@ -392,10 +392,14 @@ func _test_docked() -> void:
 			var right := InputEventJoypadButton.new()
 			right.button_index = JOY_BUTTON_DPAD_RIGHT
 			right.pressed = true
+			root.get_node("PadInput").use("pad")
+			_check(screen._tab == "place", "it starts on his town's panel (issue #1065)")
+			screen.set_tab("world")
 			screen._input(right)
 			_check(screen._selected == "Aldemeri", "on the world tab, the d-pad picks the next place")
 			screen.close_popup()
 			_check(screen._popup.visible and screen._selected == "Sanbi", "closing goes back to Sinoi's place, still docked")
+			screen.set_tab("world")
 			var r1 := InputEventJoypadButton.new()
 			r1.button_index = JOY_BUTTON_RIGHT_SHOULDER
 			r1.pressed = true
@@ -403,7 +407,9 @@ func _test_docked() -> void:
 			_check(screen._tab == "place", "R1 switches to the place tab")
 			screen._input(right)
 			_check(screen._selected == "Sanbi", "on the place tab the d-pad leaves the map alone")
-			_check(screen.go_back() and screen._tab == "world", "back on the place tab returns to the world tab")
+			screen.set_tab("world")
+			_check(screen._away() and screen.go_back() and screen._tab == "place", "back on the world tab returns to his town's panel")
+			screen.set_tab("world")
 			_check(screen.uses_shoulders, "the map claims the shoulders")
 			# #836: R1 goes world, place, Sinoi and round; the travel reel turns
 			# on the triggers only on the place tab; the Sinoi tab's battery
@@ -429,7 +435,8 @@ func _test_docked() -> void:
 			l1.pressed = true
 			screen._input(l1)
 			_check(screen._tab == "sinoi", "L1 goes the other way round")
-			_check(screen.go_back() and screen._tab == "world", "back on the Sinoi tab returns to the world tab")
+			_check(screen.go_back() and screen._tab == "place", "back on the Sinoi tab returns to his town's panel")
+			root.get_node("PadInput").use("touch")
 			screen._open_sinoi("energy")
 			await process_frame
 			var panels := root.find_children("*", "SinoiPanel", true, false)

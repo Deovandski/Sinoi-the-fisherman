@@ -1270,6 +1270,11 @@ msgstr "アクアマリンのリール"
 msgid "Arm’s’gon’…"
 msgstr "腕’が’…もう…"
 
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] "%s 到着（%d日）"
+
 msgid "Art and sound"
 msgstr "絵と音"
 
@@ -2843,11 +2848,6 @@ msgstr[0] "今日はあと%d個。"
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "そこまで甲板で %d 泊してから釣りをする。"
-
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "道中 %d 泊"
 
 #, c-format
 msgid "%d of %d"

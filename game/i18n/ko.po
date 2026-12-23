@@ -1270,6 +1270,11 @@ msgstr "아쿠아마린 릴"
 msgid "Arm’s’gon’…"
 msgstr "팔’이’…없’어…"
 
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] "%s 도착 (%d일)"
+
 msgid "Art and sound"
 msgstr "그림과 소리"
 
@@ -2843,11 +2848,6 @@ msgstr[0] "오늘 %d개 더."
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "거기까지 갑판에서 %d밤을 보낸 뒤에야 낚시를 한다."
-
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "길 위에서 %d박"
 
 #, c-format
 msgid "%d of %d"

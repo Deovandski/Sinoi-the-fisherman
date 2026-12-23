@@ -1270,6 +1270,11 @@ msgstr "阿夸马林渔轮"
 msgid "Arm’s’gon’…"
 msgstr "胳’膊’没’了…"
 
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] "%s 到达（%d 天）"
+
 msgid "Art and sound"
 msgstr "美术和音效"
 
@@ -2843,11 +2848,6 @@ msgstr[0] "今天还能交%d件。"
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "要在甲板上过 %d 夜才能到那里，然后才能钓鱼。"
-
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "路上 %d 晚"
 
 #, c-format
 msgid "%d of %d"
