@@ -42,9 +42,36 @@ func _init() -> void:
 	for n in [0, 1, 2, 3, 11, 100]:
 		forms[String(ar.get_plural_message("%d circle", "%d circles", n))] = true
 	_check(forms.size() >= 4, "Arabic counts circles with its own plural forms (%d)" % forms.size())
+	_shown_names(langs)
 	if _failures == 0:
 		print("ALL OK")
 	quit(_failures)
+
+
+## Names the game shows out of its data, which tr() gets as a variable: every
+## one is in every .po, so none shows in English.
+func _shown_names(langs: Dictionary) -> void:
+	var names := {}
+	for wet in ["none", "some", "all"]:
+		for way in ["Shared", "Private"]:
+			names[way + {"none": " Wagon", "some": " Wagon and Boat", "all": " Boat"}[wet]] = true
+	for w in load("res://scripts/map/waters.gd").data().get("waters", []):
+		names[str(w.name)] = true
+	for t in load("res://scripts/map/barter.gd").treasures():
+		names[str(t.name)] = true
+		names[str(t.about)] = true
+	for e in load("res://scripts/map/road_events.gd").config().get("events", []):
+		for r in e.get("regions", []):
+			names[str(r)] = true
+	var catalog: GDScript = load("res://scripts/art/asset_catalog.gd")
+	for c in catalog.categories():
+		names[catalog.category_name(c)] = true
+	for code in langs:
+		if code == "en":
+			continue
+		var t: Translation = load("res://i18n/%s.po" % code)
+		var missing := names.keys().filter(func(n): return String(t.get_message(n)) == "")
+		_check(missing.is_empty(), "%s has every way to travel, water, treasure, region and art folder %s" % [code, str(missing.slice(0, 3))])
 
 
 func _order(re: RegEx, text: String) -> Array:

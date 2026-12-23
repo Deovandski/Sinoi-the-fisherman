@@ -80,6 +80,10 @@ msgstr "ค่ายโจรที่ถูกทิ้งไว้"
 msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
 msgstr "ผลไม้ชายหาดขนาดสองเท่าของมะพร้าว ผ่าลูกหนึ่งก็เหมือนเปิดกล่องสุ่ม"
 
+#. data/barter.json: treasures.river_glass.about (a Cruro's treasure)
+msgid "A bead of glass the swamp channels have worn smooth."
+msgstr "ลูกปัดแก้วที่คลองในหนองน้ำขัดจนเรียบ"
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "ลูกปัดแก้วที่คลองในหนองน้ำขัดจนเรียบ ชาวครูโรนับเป็นสมบัติอย่างหนึ่ง"
@@ -394,6 +398,10 @@ msgstr "วูลลีแฮชที่ตัวใหญ่และแกร
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "ปลาหน้าดินตัวหนัก ทิ้งเหยื่อลงข้างมัน แล้วดึงขึ้นมา"
+
+#. data/barter.json: treasures.iron_ore.about (a Cruro's treasure)
+msgid "A heavy lump dug out of the riverbank. He tapped it twice, proudly."
+msgstr "ก้อนหนักๆ ที่ขุดจากตลิ่ง เขาเคาะมันสองทีอย่างภูมิใจ"
 
 #. data/fish.json: bozumola.description
 msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
@@ -1114,7 +1122,7 @@ msgid "AI %d · WIP %d · Done %d"
 msgstr "AI %d · กำลังทำ %d · เสร็จ %d"
 
 msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
-msgstr "ตัวช่วยเล็งจะดึงเคอร์เซอร์ของคุณเข้าหาเป้าในเกมที่ต้องตามหรือเลื่อน เช่น Slide Guide และ Twin Drift"
+msgstr "ตัวช่วยเล็งจะดึงเคอร์เซอร์ของคุณเข้าหาเป้าในเกมที่ต้องตามหรือเลื่อน เช่น ไกด์สไลด์ และ ลอยคู่"
 
 #, c-format
 msgid "Aim assist: %s"
@@ -1128,7 +1136,7 @@ msgstr "อัลเดเมรี"
 msgid "Aldemeri bandits"
 msgstr "โจรอัลเดเมรี"
 
-#. data/waters.json: S2.name
+#. data/waters.json: S2.name (a water region: write it as the glossary's landmarks do)
 msgid "Aldemeri Reach"
 msgstr "ห้วงน้ำอัลเดเมรี"
 
@@ -1393,6 +1401,9 @@ msgstr "ฉากหลัง"
 msgid "Background & Day/Night Cycle"
 msgstr "ฉากหลังและกลางวัน/กลางคืน"
 
+msgid "Backgrounds"
+msgstr "ฉากหลัง"
+
 msgid "Backpack"
 msgstr "กระเป๋าเป้"
 
@@ -1427,7 +1438,7 @@ msgstr "เป้"
 msgid "Back’ta’Sanb’"
 msgstr "กลับ’ซัน’บี’"
 
-#. data/waters.json: S9.name
+#. data/waters.json: S9.name (a water region: write it as the glossary's landmarks do)
 msgid "Badwater"
 msgstr "น่านน้ำร้าย"
 
@@ -1580,6 +1591,9 @@ msgstr "โน้ตตามจังหวะ"
 msgid "Bedroll"
 msgstr "ฟูกม้วน"
 
+msgid "Bedtime"
+msgstr "เวลานอน"
+
 msgid "Bedtime:"
 msgstr "เวลานอน:"
 
@@ -1711,6 +1725,10 @@ msgstr "บลัด"
 msgid "Blood lake"
 msgstr "ทะเลสาบบลัด"
 
+#. data/waters.json: F8.name (a water region: write it as the glossary's landmarks do)
+msgid "Blood Lakes"
+msgstr "ทะเลสาบเลือด"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1752,6 +1770,9 @@ msgstr "แผนที่พิมพ์เขียว"
 msgid "Boat paint"
 msgstr "สีเรือ"
 
+msgid "Boats"
+msgstr "เรือ"
+
 #, c-format
 msgid "Boats home: %d"
 msgstr "เรือกลับถึงฝั่ง: %d"
@@ -1762,6 +1783,7 @@ msgstr "เคี่ยวเป็นกาวที่เหนียวที
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/waters.json: F11.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "ทะเลสาบเดือด"
@@ -1777,6 +1799,10 @@ msgstr "ราเมงเดือด"
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "โรงเตี๊ยมราเมงเดือด"
+
+#. data/barter.json: treasures.bone_hook.name (a Cruro's treasure)
+msgid "Bone hook"
+msgstr "ตะขอกระดูก"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
@@ -1936,6 +1962,10 @@ msgstr "นำเสนอโดย Deovandski ผู้เขียนซีร
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "นำเสนอโดย Deovandski CEO/ผู้ก่อตั้ง Wizard Deo Solutions และผู้เขียนซีรีส์ #HusbandOutWorld!"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Buhraies Plains"
+msgstr "ที่ราบบูไรส์"
+
 msgid "Bullseye!"
 msgstr "เข้าเป้า!"
 
@@ -2083,6 +2113,10 @@ msgstr "การ์ด"
 #. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
 msgid "Carve the Whistle"
 msgstr "แกะนกหวีด"
+
+#. data/barter.json: treasures.bone_hook.about (a Cruro's treasure)
+msgid "Carved by a patient Cruro claw. Too pretty to fish with."
+msgstr "แกะสลักด้วยกรงเล็บครูโรผู้ใจเย็น สวยเกินกว่าจะเอาไปตกปลา"
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2280,6 +2314,9 @@ msgstr "ตรงกลางกับขอบพร้อมกัน!"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "แชมป์"
+
+msgid "Characters"
+msgstr "ตัวละคร"
 
 #. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
 msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
@@ -2642,9 +2679,17 @@ msgstr "นักล่าครูโร"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "นักล่าครูโรขวางทางและส่งเสียงฮึดฮัดใส่กระเป๋าเป้ของซีนอย"
 
+#. data/waters.json: F4.name (a water region: write it as the glossary's landmarks do)
+msgid "Cruro Swamps"
+msgstr "บึงครูโร"
+
 #. data/spots.json: cruro_river.name
 msgid "Cruro swamps"
 msgstr "หนองน้ำครูโร"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Cruro Swamps & Sanbi Coast"
+msgstr "บึงครูโรและชายฝั่งซันบี"
 
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
@@ -2662,6 +2707,10 @@ msgstr "บึงครูโรและริมทะเลสาบน้ำ
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
 msgstr "บึงครูโรและสามเหลี่ยมปากแม่น้ำร่วม"
+
+#. data/barter.json: treasures.cruro_tooth.name (a Cruro's treasure)
+msgid "Cruro tooth"
+msgstr "ฟันครูโร"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "ครูโรพูดไม่ได้ แต่ตัวนี้เขียนหนังสือเป็น ข้อเสนอแลกของวันนี้จากสมุดของมัน:"
@@ -3054,6 +3103,10 @@ msgstr "ลบรูปนี้ไหม?"
 msgid "Delirious"
 msgstr "เพ้อ"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Delta & Sanbi Forests"
+msgstr "สามเหลี่ยมปากแม่น้ำและป่าซันบี"
+
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
 msgstr "ดาชเดลตา"
@@ -3067,7 +3120,7 @@ msgstr "เดลตาครอส"
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "เดลตาครอสมีการชนปลา กาโลแคมป์สองตัวลงชาม หงอนตั้ง แล้วทั้งโรงเตี๊ยมก็โยนเพิร์ลลงโต๊ะ"
 
-#. data/waters.json: S4.name
+#. data/waters.json: S4.name (a water region: write it as the glossary's landmarks do)
 msgid "Deltamouth"
 msgstr "ปากเดลตา"
 
@@ -3352,7 +3405,7 @@ msgstr "ผ่อนแล้ว!"
 msgid "Easier fights."
 msgstr "การต่อสู้ง่ายขึ้น"
 
-#. data/waters.json: S8.name
+#. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "ห้วงน้ำตะวันออก"
 
@@ -3385,6 +3438,9 @@ msgstr "กินเหยื่อ"
 
 msgid "eBooks on Amazon"
 msgstr "อีบุ๊กบน Amazon"
+
+msgid "Effects"
+msgstr "เอฟเฟกต์"
 
 msgid "Egua blankets"
 msgstr "ผ้าห่มเอกัว"
@@ -3914,6 +3970,7 @@ msgid "Flatland"
 msgstr "แฟลตแลนด์"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lakes.name
 msgid "Flatland Lakes"
 msgstr "ทะเลสาบแฟลตแลนด์"
@@ -3945,7 +4002,7 @@ msgstr "ล่องเรือฝ่าหมอก"
 msgid "Fogged Window Hotel"
 msgstr "โรงแรมหน้าต่างฝ้า"
 
-#. data/waters.json: S7.name
+#. data/waters.json: S7.name (a water region: write it as the glossary's landmarks do)
 msgid "Fogwater"
 msgstr "น่านน้ำหมอก"
 
@@ -3972,6 +4029,9 @@ msgstr "ตามเลน"
 #. data/crafting.json: clean_the_catch.hint (how to play it)
 msgid "Follow the spine."
 msgstr "ไล่ตามกระดูกสันหลัง"
+
+msgid "Food"
+msgstr "อาหาร"
 
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
@@ -4001,6 +4061,10 @@ msgstr "ฟอร์กพอยต์"
 #. data/spots.json: fork_point_river.name
 msgid "Fork Point riverbank"
 msgstr "ริมแม่น้ำฟอร์กพอยต์"
+
+#. data/waters.json: F5.name (a water region: write it as the glossary's landmarks do)
+msgid "Forkwaters"
+msgstr "ลำน้ำแยก"
 
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
@@ -4108,6 +4172,14 @@ msgstr "โรงเตี๊ยมตาฟอสต์"
 msgid "Fost Lamp"
 msgstr "ตะเกียงฟอสต์"
 
+#. data/waters.json: F3.name (a water region: write it as the glossary's landmarks do)
+msgid "Fost Run"
+msgstr "ธารฟอสต์"
+
+#. data/barter.json: treasures.fost_stone.name (a Cruro's treasure)
+msgid "Fost stone"
+msgstr "หินฟอสต์"
+
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
 msgstr "กระโจมแสงฟอสต์"
@@ -4119,6 +4191,10 @@ msgstr "ข้างในมี %s!"
 #, c-format
 msgid "Found around %s"
 msgstr "พบแถว %s"
+
+#. data/barter.json: treasures.gold_nugget.about (a Cruro's treasure)
+msgid "Found in the mud, he grunts. He won't say where."
+msgstr "เขาส่งเสียงฮึดฮัดว่าเจอในโคลน แต่ไม่ยอมบอกว่าที่ไหน"
 
 #, c-format
 msgid "Found: %s"
@@ -4166,6 +4242,7 @@ msgstr "ฟรีเดย์"
 msgid "Freeish"
 msgstr "ฟรีอิช"
 
+#. data/waters.json: F7.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: freeish_sea.name
 msgid "Freeish Bay"
 msgstr "อ่าวฟรีอิช"
@@ -4176,6 +4253,10 @@ msgstr "อ่าวฟรีอิช"
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "อ่าวฟรีอิช ลำน้ำแยก และทะเลสาบน้ำอุ่น"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Freeish Forests"
+msgstr "ป่าฟรีอิช"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -4264,6 +4345,10 @@ msgstr "ฟูแรร์ฟรอสต์"
 msgid "Fuhrair lakeshore"
 msgstr "ริมทะเลสาบฟูแรร์"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Fuhrair Mountains"
+msgstr "เทือกเขาฟูแรร์"
+
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "อวนเต็ม"
@@ -4302,6 +4387,7 @@ msgid "Gandew"
 msgstr "แกนดิว"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "ทะเลทรายแกนดิว"
 
@@ -4319,7 +4405,7 @@ msgstr "แกนีรามี"
 
 #. data/fish.json: kasabodi.region
 #. data/fish.json: hash_kasabodi.region
-#. data/waters.json: S5.name
+#. data/waters.json: S5.name (a water region: write it as the glossary's landmarks do)
 msgid "Ganyrami Bay"
 msgstr "อ่าวแกนีรามี"
 
@@ -4532,6 +4618,10 @@ msgstr "ผ้าห่มสีทอง"
 
 #. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
 msgid "Gold Nugget"
+msgstr "ก้อนทอง"
+
+#. data/barter.json: treasures.gold_nugget.name (a Cruro's treasure)
+msgid "Gold nugget"
 msgstr "ก้อนทอง"
 
 #. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
@@ -5232,8 +5322,13 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "วัน’นี้’หลบ’อยู่’"
 
 #. data/places.json: Hifuna.name
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "ฮิฟูนา"
+
+#. data/waters.json: F12.name (a water region: write it as the glossary's landmarks do)
+msgid "Hifuna Lakes"
+msgstr "ทะเลสาบฮิฟูนา"
 
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
@@ -5609,6 +5704,9 @@ msgstr "โรงเตี๊ยม กองไฟ หรือที่พั�
 msgid "Inns: where they are"
 msgstr "โรงเตี๊ยม: อยู่ที่ไหนบ้าง"
 
+msgid "Interface"
+msgstr "อินเทอร์เฟซ"
+
 msgid "Into its mouth!"
 msgstr "เข้าปากมัน!"
 
@@ -5621,12 +5719,19 @@ msgstr "บุกฝูงปลา"
 msgid "Into: %s"
 msgstr "ได้: %s"
 
+msgid "Intro"
+msgstr "ฉากเปิด"
+
 msgid "Intro (webcomic)"
 msgstr "อินโทร (เว็บคอมิก)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "In’th’bag’wi’ya’"
 msgstr "ลง’ถุง’ไป’"
+
+#. data/barter.json: treasures.iron_ore.name (a Cruro's treasure)
+msgid "Iron ore"
+msgstr "แร่เหล็ก"
 
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
@@ -6004,6 +6109,10 @@ msgstr "ทะเลสาบ"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "ทะเลสาบ"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Lakes & Rivers"
+msgstr "ทะเลสาบและแม่น้ำ"
 
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
@@ -6404,6 +6513,7 @@ msgid "Lukewarm Catch"
 msgstr "ของจับอุ่นๆ"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F1.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
 msgstr "ทะเลสาบน้ำอุ่น"
@@ -6595,6 +6705,9 @@ msgstr "พบราชาซันบีที่แท้จริง"
 msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
 msgstr "ชายที่ซ่อนเข็มกลัดไว้ในเสื้อคลุมเสนอคุ้มครองซีนอยจากวูดพีเพิล โดยเก็บค่าธรรมเนียม ถ้าเขาปฏิเสธ วูดพีเพิลอาจโผล่มาเฉยๆ ก็ได้"
 
+msgid "Menu"
+msgstr "เมนู"
+
 msgid "Merchant hearts"
 msgstr "หัวใจพ่อค้า"
 
@@ -6627,6 +6740,10 @@ msgstr "พบ ไม่ได้ตก: %s"
 msgid "Midridge"
 msgstr "มิดริดจ์"
 
+#. data/waters.json: F10.name (a water region: write it as the glossary's landmarks do)
+msgid "Midridge Ponds"
+msgstr "สระมิดริดจ์"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds and Flatland Lakes"
@@ -6640,7 +6757,7 @@ msgstr "สระมิดริดจ์ ที่ขอบทะเลทร�
 msgid "Midridge riverbank"
 msgstr "ริมแม่น้ำมิดริดจ์"
 
-#. data/waters.json: S3.name
+#. data/waters.json: S3.name (a water region: write it as the glossary's landmarks do)
 msgid "Midwater"
 msgstr "น่านน้ำกลาง"
 
@@ -6931,7 +7048,7 @@ msgstr "มีเวอร์ชันใหม่: อัปเดต"
 msgid "Newland"
 msgstr "นิวแลนด์"
 
-#. data/waters.json: S10.name
+#. data/waters.json: S10.name (a water region: write it as the glossary's landmarks do)
 msgid "Newland Crossing"
 msgstr "ทางข้ามนิวแลนด์"
 
@@ -7640,7 +7757,7 @@ msgstr "หมุนกลับ!"
 msgid "Other way!"
 msgstr "อีกทาง!"
 
-#. data/waters.json: S6.name
+#. data/waters.json: S6.name (a water region: write it as the glossary's landmarks do)
 msgid "Otherside Strait"
 msgstr "ช่องแคบฝั่งโน้น"
 
@@ -8128,6 +8245,15 @@ msgstr "ช่วงเวลาชั้นยอด"
 msgid "Prime Work"
 msgstr "งานชั้นยอด"
 
+msgid "Private Boat"
+msgstr "เรือส่วนตัว"
+
+msgid "Private Wagon"
+msgstr "เกวียนส่วนตัว"
+
+msgid "Private Wagon and Boat"
+msgstr "เกวียนและเรือส่วนตัว"
+
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "รางวัล: %d เพิร์ล"
@@ -8543,6 +8669,10 @@ msgstr "สามเหลี่ยมปากแม่น้ำ"
 
 #. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
 msgid "River Glass"
+msgstr "แก้วแม่น้ำ"
+
+#. data/barter.json: treasures.river_glass.name (a Cruro's treasure)
+msgid "River glass"
 msgstr "แก้วแม่น้ำ"
 
 #. data/fight_modes.json: river_run.name
@@ -9008,7 +9138,7 @@ msgstr "ซามิเอนา"
 msgid "Sanbi"
 msgstr "ซันบี"
 
-#. data/waters.json: S1.name
+#. data/waters.json: S1.name (a water region: write it as the glossary's landmarks do)
 msgid "Sanbi Bay"
 msgstr "อ่าวซันบี"
 
@@ -9199,6 +9329,10 @@ msgstr "คะแนน: %d (%s)"
 
 msgid "*scribble scribble*"
 msgstr "*ขีดๆ เขียนๆ*"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Sea & Islands"
+msgstr "ทะเลและหมู่เกาะ"
 
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
@@ -9395,10 +9529,23 @@ msgstr "แชร์"
 msgid "Share a fish"
 msgstr "แบ่งปลาให้"
 
+msgid "Shared Boat"
+msgstr "เรือรวม"
+
+#. data/waters.json: F6.name (a water region: write it as the glossary's landmarks do)
+msgid "Shared Delta"
+msgstr "สามเหลี่ยมปากแม่น้ำร่วม"
+
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "สามเหลี่ยมปากแม่น้ำร่วม ลำน้ำแยก และปากเดลตา"
+
+msgid "Shared Wagon"
+msgstr "เกวียนรวม"
+
+msgid "Shared Wagon and Boat"
+msgstr "เกวียนและเรือรวม"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -9433,6 +9580,10 @@ msgstr "เธอจดบันทึกแล้วจ่ายเงินใ
 #. data/intro_quests.json: cards.cakes
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "เธอดึงมือซีนอย: ฟิงเกอร์เค้กจากวอเตอร์ฟอลล์ นะ นะ!"
+
+#. data/barter.json: treasures.cruro_tooth.about (a Cruro's treasure)
+msgid "Shed, he insists with a grunt. Probably."
+msgstr "เขาส่งเสียงฮึดฮัดยืนยันว่ามันหลุดเอง ก็คงงั้น"
 
 #, c-format
 msgid "Shiny %s"
@@ -10251,7 +10402,7 @@ msgstr "ผู้ฝ่าพายุ"
 msgid "Storm-Proof Hotel"
 msgstr "โรงแรมกันพายุ"
 
-#. data/waters.json: S11.name
+#. data/waters.json: S11.name (a water region: write it as the glossary's landmarks do)
 msgid "Stormwater"
 msgstr "น่านน้ำพายุ"
 
@@ -10402,6 +10553,7 @@ msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magin
 msgstr "ควันหวานลอยข้ามถนน ตาของซีนอยเริ่มหนัก แบล็กมาจีนาทำให้นักเดินทางหลับเพื่อค้นกระเป๋า แต่ไม่เคยทำร้ายใคร"
 
 #. data/places.json: Sweetlake.name
+#. data/waters.json: F9.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "สวีตเลก"
@@ -10526,6 +10678,9 @@ msgstr "เอาของออกจากที่ว่างใหม่ก
 
 msgid "Take things out of the saddlebags first"
 msgstr "เอาของออกจากถุงอานก่อน"
+
+msgid "Taken"
+msgstr "ถูกพาตัวไป"
 
 msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
 msgstr "ถ่ายภาพตามที่ช่องมองภาพแสดง จากนั้นบันทึกหรือแชร์ผ่านเมนูแชร์ของอุปกรณ์ได้ เกมไม่ส่งอะไรออกไป"
@@ -10912,6 +11067,10 @@ msgstr "สรุปวันนี้ แล้วเข้านอน"
 msgid "The Deep"
 msgstr "ทะเลลึก"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Desert's Edge"
+msgstr "ชายขอบทะเลทราย"
+
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "ท่าเรืออธิษฐานวันละครั้ง พรุ่งนี้มาใหม่นะ"
 
@@ -11173,6 +11332,10 @@ msgstr "ไข่มุกฝังในแหวน ขายได้เห�
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "ไข่มุกแกว่งอยู่เหนือแหวนข้างล่าง แตะเพื่อฝังเมื่อมันอยู่เหนือกลางแหวน"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Plains"
+msgstr "ที่ราบ"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -11640,6 +11803,10 @@ msgstr "ตุ๊กตาผ้าโทเลอริดีม"
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "แดงโทเลอริดีม"
+
+#. data/waters.json: F2.name (a water region: write it as the glossary's landmarks do)
+msgid "Tolerideme Sea"
+msgstr "ทะเลโทเลอริดีม"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -12327,6 +12494,10 @@ msgstr "อิ่มท้อง"
 msgid "Well rested"
 msgstr "พักผ่อนเต็มที่"
 
+#. data/barter.json: treasures.fost_stone.about (a Cruro's treasure)
+msgid "Wet it with salt water and it glows. The swamp bed is full of them."
+msgstr "พรมน้ำเค็มแล้วมันจะเรืองแสง ก้นหนองน้ำมีเต็มไปหมด"
+
 msgid "What can Forway do for you?"
 msgstr "ฟอร์เวย์ช่วยอะไรได้บ้าง"
 
@@ -12449,7 +12620,7 @@ msgstr "ไวต์แลนด์"
 
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
-#. data/waters.json: S12.name
+#. data/waters.json: S12.name (a water region: write it as the glossary's landmarks do)
 msgid "Whiteland Sea"
 msgstr "ทะเลไวต์แลนด์"
 

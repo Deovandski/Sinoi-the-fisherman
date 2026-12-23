@@ -80,6 +80,10 @@ msgstr "مخيّم لصوص مهجور"
 msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
 msgstr "ثمرة شاطئية بضعف حجم جوز الهند. فتح واحدة يشبه فتح صندوق غنائم."
 
+#. data/barter.json: treasures.river_glass.about (a Cruro's treasure)
+msgid "A bead of glass the swamp channels have worn smooth."
+msgstr "خرزة زجاج صقلتها قنوات المستنقع."
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "خرزة زجاج صقلتها قنوات المستنقع. يعدّها الكرورو من كنوزهم."
@@ -394,6 +398,10 @@ msgstr "وولي هاش، أكبر وأقوى من أي وولي، يسدّ ال
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "سمكة قاع ثقيلة. أنزل الطُّعم بقربها، ثم اسحبها للأعلى."
+
+#. data/barter.json: treasures.iron_ore.about (a Cruro's treasure)
+msgid "A heavy lump dug out of the riverbank. He tapped it twice, proudly."
+msgstr "كتلة ثقيلة مستخرجة من ضفة النهر. نقر عليها مرتين بفخر."
 
 #. data/fish.json: bozumola.description
 msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
@@ -1124,7 +1132,7 @@ msgid "AI %d · WIP %d · Done %d"
 msgstr "ذكاء اصطناعي %d · قيد العمل %d · جاهز %d"
 
 msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
-msgstr "تجذب مساعدة التصويب مؤشرك إلى الهدف في الألعاب التي تتبع فيها أو تنزلق، مثل Slide Guide و Twin Drift."
+msgstr "تجذب مساعدة التصويب مؤشرك إلى الهدف في الألعاب التي تتبع فيها أو تنزلق، مثل دليل الانزلاق والانجراف المزدوج."
 
 #, c-format
 msgid "Aim assist: %s"
@@ -1138,7 +1146,7 @@ msgstr "ألديميري"
 msgid "Aldemeri bandits"
 msgstr "لصوص ألديميري"
 
-#. data/waters.json: S2.name
+#. data/waters.json: S2.name (a water region: write it as the glossary's landmarks do)
 msgid "Aldemeri Reach"
 msgstr "مياه ألديميري"
 
@@ -1413,6 +1421,9 @@ msgstr "الخلفية"
 msgid "Background & Day/Night Cycle"
 msgstr "الخلفية ودورة النهار والليل"
 
+msgid "Backgrounds"
+msgstr "الخلفيات"
+
 msgid "Backpack"
 msgstr "حقيبة الظهر"
 
@@ -1452,7 +1463,7 @@ msgstr "الحقائب"
 msgid "Back’ta’Sanb’"
 msgstr "راجِع’ع’سانبي’"
 
-#. data/waters.json: S9.name
+#. data/waters.json: S9.name (a water region: write it as the glossary's landmarks do)
 msgid "Badwater"
 msgstr "المياه الرديئة"
 
@@ -1610,6 +1621,9 @@ msgstr "نغمات الإيقاع"
 msgid "Bedroll"
 msgstr "فراش ملفوف"
 
+msgid "Bedtime"
+msgstr "وقت النوم"
+
 msgid "Bedtime:"
 msgstr "وقت النوم:"
 
@@ -1741,6 +1755,10 @@ msgstr "بلاد"
 msgid "Blood lake"
 msgstr "بحيرة بلاد"
 
+#. data/waters.json: F8.name (a water region: write it as the glossary's landmarks do)
+msgid "Blood Lakes"
+msgstr "بحيرات الدم"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1782,6 +1800,9 @@ msgstr "خريطة مخطط أزرق"
 msgid "Boat paint"
 msgstr "طلاء القارب"
 
+msgid "Boats"
+msgstr "القوارب"
+
 #, c-format
 msgid "Boats home: %d"
 msgstr "قوارب عادت: %d"
@@ -1792,6 +1813,7 @@ msgstr "يُغلى حتى يصير أقوى غراء في الممالك الأ�
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/waters.json: F11.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "البحيرة المغلية"
@@ -1807,6 +1829,10 @@ msgstr "رامن يغلي"
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "نُزل الرامن المغلي"
+
+#. data/barter.json: treasures.bone_hook.name (a Cruro's treasure)
+msgid "Bone hook"
+msgstr "خطّاف عظمي"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
@@ -1966,6 +1992,10 @@ msgstr "يقدّمها لكم Deovandski، مؤلف سلسلة #HusbandOutWorld 
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "يقدّمها لكم Deovandski، الرئيس التنفيذي ومؤسس Wizard Deo Solutions، ومؤلف سلسلة #HusbandOutWorld!"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Buhraies Plains"
+msgstr "سهول البورايس"
+
 msgid "Bullseye!"
 msgstr "في الصميم!"
 
@@ -2113,6 +2143,10 @@ msgstr "البطاقات"
 #. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
 msgid "Carve the Whistle"
 msgstr "نحت الصفّارة"
+
+#. data/barter.json: treasures.bone_hook.about (a Cruro's treasure)
+msgid "Carved by a patient Cruro claw. Too pretty to fish with."
+msgstr "نحته مخلب كرورو صبور. أجمل من أن يُصطاد به."
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2310,6 +2344,9 @@ msgstr "الوسط والحافة معًا!"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "بطل"
+
+msgid "Characters"
+msgstr "الشخصيات"
 
 #. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
 msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
@@ -2672,9 +2709,17 @@ msgstr "صيادو الكرورو"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "صيادو كرورو يسدّون الدرب ويهمهمون في وجه حقيبة سينوي."
 
+#. data/waters.json: F4.name (a water region: write it as the glossary's landmarks do)
+msgid "Cruro Swamps"
+msgstr "مستنقعات كرورو"
+
 #. data/spots.json: cruro_river.name
 msgid "Cruro swamps"
 msgstr "مستنقعات كرورو"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Cruro Swamps & Sanbi Coast"
+msgstr "مستنقعات كرورو وساحل سانبي"
 
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
@@ -2692,6 +2737,10 @@ msgstr "مستنقعات كرورو وضفاف البحيرة الفاترة"
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
 msgstr "مستنقعات كرورو والدلتا المشتركة"
+
+#. data/barter.json: treasures.cruro_tooth.name (a Cruro's treasure)
+msgid "Cruro tooth"
+msgstr "سنّ كرورو"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "الكرورو لا يتكلمون، لكن هذا يكتب. صفقات اليوم من دفتره:"
@@ -3239,6 +3288,10 @@ msgstr "حذف هذه الصورة؟"
 msgid "Delirious"
 msgstr "هذيان"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Delta & Sanbi Forests"
+msgstr "الدلتا وغابات سانبي"
+
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
 msgstr "سباق الدلتا"
@@ -3252,7 +3305,7 @@ msgstr "دلتاكروس"
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "في دلتاكروس معارك أسماك. سمكتا غالوكامب في وعاء، فتنتصب العُرف، وترمي الحانة كلها البيرل على الطاولة."
 
-#. data/waters.json: S4.name
+#. data/waters.json: S4.name (a water region: write it as the glossary's landmarks do)
 msgid "Deltamouth"
 msgstr "مصبّ الدلتا"
 
@@ -3542,7 +3595,7 @@ msgstr "تم الإرخاء!"
 msgid "Easier fights."
 msgstr "معارك أسهل."
 
-#. data/waters.json: S8.name
+#. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "المياه الشرقية"
 
@@ -3575,6 +3628,9 @@ msgstr "كُل الطُّعم"
 
 msgid "eBooks on Amazon"
 msgstr "الكتب الإلكترونية على أمازون"
+
+msgid "Effects"
+msgstr "المؤثرات"
 
 msgid "Egua blankets"
 msgstr "بطانيات إيغوا"
@@ -4109,6 +4165,7 @@ msgid "Flatland"
 msgstr "فلاتلاند"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lakes.name
 msgid "Flatland Lakes"
 msgstr "بحيرات فلاتلاند"
@@ -4140,7 +4197,7 @@ msgstr "الإبحار في الضباب"
 msgid "Fogged Window Hotel"
 msgstr "فندق النافذة الضبابية"
 
-#. data/waters.json: S7.name
+#. data/waters.json: S7.name (a water region: write it as the glossary's landmarks do)
 msgid "Fogwater"
 msgstr "مياه الضباب"
 
@@ -4167,6 +4224,9 @@ msgstr "اتبع المسار"
 #. data/crafting.json: clean_the_catch.hint (how to play it)
 msgid "Follow the spine."
 msgstr "اتبع العمود الفقري."
+
+msgid "Food"
+msgstr "الطعام"
 
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
@@ -4196,6 +4256,10 @@ msgstr "فورك بوينت"
 #. data/spots.json: fork_point_river.name
 msgid "Fork Point riverbank"
 msgstr "ضفة نهر فورك بوينت"
+
+#. data/waters.json: F5.name (a water region: write it as the glossary's landmarks do)
+msgid "Forkwaters"
+msgstr "المياه المتفرّعة"
 
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
@@ -4303,6 +4367,14 @@ msgstr "نُزل عين فوست"
 msgid "Fost Lamp"
 msgstr "مصباح فوست"
 
+#. data/waters.json: F3.name (a water region: write it as the glossary's landmarks do)
+msgid "Fost Run"
+msgstr "مجرى فوست"
+
+#. data/barter.json: treasures.fost_stone.name (a Cruro's treasure)
+msgid "Fost stone"
+msgstr "حجر فوست"
+
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
 msgstr "سرادق بمصابيح فوست"
@@ -4314,6 +4386,10 @@ msgstr "وُجد فيها %s!"
 #, c-format
 msgid "Found around %s"
 msgstr "يوجد حول %s"
+
+#. data/barter.json: treasures.gold_nugget.about (a Cruro's treasure)
+msgid "Found in the mud, he grunts. He won't say where."
+msgstr "وجدها في الوحل، يقول مهمهمًا. ولا يقول أين."
 
 #, c-format
 msgid "Found: %s"
@@ -4361,6 +4437,7 @@ msgstr "فريداي"
 msgid "Freeish"
 msgstr "فريئيش"
 
+#. data/waters.json: F7.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: freeish_sea.name
 msgid "Freeish Bay"
 msgstr "خليج فريئيش"
@@ -4371,6 +4448,10 @@ msgstr "خليج فريئيش"
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "خليج فريئيش والمياه المتفرّعة والبحيرة الفاترة"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Freeish Forests"
+msgstr "غابات فريئيش"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -4459,6 +4540,10 @@ msgstr "صقيع فورير"
 msgid "Fuhrair lakeshore"
 msgstr "ضفاف بحيرة فورير"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Fuhrair Mountains"
+msgstr "جبال فورير"
+
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "شبكة ممتلئة"
@@ -4497,6 +4582,7 @@ msgid "Gandew"
 msgstr "غانديو"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "صحراء غانديو"
 
@@ -4514,7 +4600,7 @@ msgstr "غانيرامي"
 
 #. data/fish.json: kasabodi.region
 #. data/fish.json: hash_kasabodi.region
-#. data/waters.json: S5.name
+#. data/waters.json: S5.name (a water region: write it as the glossary's landmarks do)
 msgid "Ganyrami Bay"
 msgstr "خليج غانيرامي"
 
@@ -4727,6 +4813,10 @@ msgstr "بطانية ذهبية"
 
 #. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
 msgid "Gold Nugget"
+msgstr "كتلة ذهب"
+
+#. data/barter.json: treasures.gold_nugget.name (a Cruro's treasure)
+msgid "Gold nugget"
 msgstr "كتلة ذهب"
 
 #. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
@@ -5462,8 +5552,13 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "مِتخَبّي’ن’اليوم’"
 
 #. data/places.json: Hifuna.name
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "هيفونا"
+
+#. data/waters.json: F12.name (a water region: write it as the glossary's landmarks do)
+msgid "Hifuna Lakes"
+msgstr "بحيرات هيفونا"
 
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
@@ -5839,6 +5934,9 @@ msgstr "نُزُل أو نيران مخيم أو مخيمه الخاص."
 msgid "Inns: where they are"
 msgstr "النُّزُل: أين هي"
 
+msgid "Interface"
+msgstr "الواجهة"
+
 msgid "Into its mouth!"
 msgstr "في فمها!"
 
@@ -5851,12 +5949,19 @@ msgstr "إلى السِّرب"
 msgid "Into: %s"
 msgstr "يعطي: %s"
 
+msgid "Intro"
+msgstr "المقدمة"
+
 msgid "Intro (webcomic)"
 msgstr "المقدمة (القصة المصورة)"
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "In’th’bag’wi’ya’"
 msgstr "عَ’الكيس’"
+
+#. data/barter.json: treasures.iron_ore.name (a Cruro's treasure)
+msgid "Iron ore"
+msgstr "خام الحديد"
 
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
@@ -6239,6 +6344,10 @@ msgstr "بحيرة"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "بحيرات"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Lakes & Rivers"
+msgstr "البحيرات والأنهار"
 
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
@@ -6644,6 +6753,7 @@ msgid "Lukewarm Catch"
 msgstr "صيد فاتر"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F1.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
 msgstr "البحيرة الفاترة"
@@ -6835,6 +6945,9 @@ msgstr "قابِل ملك سانبي الحقيقي."
 msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
 msgstr "رجال يخفون شارة تحت معاطفهم يعرضون على سينوي حماية من وود بيبول مقابل رسم. إن رفض، فقد يظهر وود بيبول فجأة."
 
+msgid "Menu"
+msgstr "القائمة"
+
 msgid "Merchant hearts"
 msgstr "قلوب التجار"
 
@@ -6867,6 +6980,10 @@ msgstr "قابلته، ولم تصطده: %s."
 msgid "Midridge"
 msgstr "ميدريدج"
 
+#. data/waters.json: F10.name (a water region: write it as the glossary's landmarks do)
+msgid "Midridge Ponds"
+msgstr "برك ميدريدج"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds and Flatland Lakes"
@@ -6880,7 +6997,7 @@ msgstr "برك ميدريدج، على حافة الصحراء"
 msgid "Midridge riverbank"
 msgstr "ضفة نهر ميدريدج"
 
-#. data/waters.json: S3.name
+#. data/waters.json: S3.name (a water region: write it as the glossary's landmarks do)
 msgid "Midwater"
 msgstr "المياه الوسطى"
 
@@ -7171,7 +7288,7 @@ msgstr "نسخة جديدة جاهزة: تحديث"
 msgid "Newland"
 msgstr "نيولاند"
 
-#. data/waters.json: S10.name
+#. data/waters.json: S10.name (a water region: write it as the glossary's landmarks do)
 msgid "Newland Crossing"
 msgstr "معبر نيولاند"
 
@@ -7895,7 +8012,7 @@ msgstr "الاتجاه المعاكس!"
 msgid "Other way!"
 msgstr "الاتجاه الآخر!"
 
-#. data/waters.json: S6.name
+#. data/waters.json: S6.name (a water region: write it as the glossary's landmarks do)
 msgid "Otherside Strait"
 msgstr "مضيق الضفة الأخرى"
 
@@ -8393,6 +8510,15 @@ msgstr "وقت الفخامة"
 msgid "Prime Work"
 msgstr "عمل فاخر"
 
+msgid "Private Boat"
+msgstr "المركب الخاص"
+
+msgid "Private Wagon"
+msgstr "العربة الخاصة"
+
+msgid "Private Wagon and Boat"
+msgstr "العربة والمركب الخاصان"
+
 #, c-format
 msgid "Prize: %d pearls."
 msgstr "الجائزة: %d بيرل."
@@ -8808,6 +8934,10 @@ msgstr "دلتا نهر"
 
 #. data/junk.json: junk_river_glass.name (junk or treasure from the World Lore)
 msgid "River Glass"
+msgstr "زجاج النهر"
+
+#. data/barter.json: treasures.river_glass.name (a Cruro's treasure)
+msgid "River glass"
 msgstr "زجاج النهر"
 
 #. data/fight_modes.json: river_run.name
@@ -9273,7 +9403,7 @@ msgstr "ساميينا"
 msgid "Sanbi"
 msgstr "سانبي"
 
-#. data/waters.json: S1.name
+#. data/waters.json: S1.name (a water region: write it as the glossary's landmarks do)
 msgid "Sanbi Bay"
 msgstr "خليج سانبي"
 
@@ -9464,6 +9594,10 @@ msgstr "النقاط: %d (%s)"
 
 msgid "*scribble scribble*"
 msgstr "*خربشة خربشة*"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Sea & Islands"
+msgstr "البحر والجزر"
 
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
@@ -9685,10 +9819,23 @@ msgstr "شارك"
 msgid "Share a fish"
 msgstr "شارِك سمكة"
 
+msgid "Shared Boat"
+msgstr "المركب المشترك"
+
+#. data/waters.json: F6.name (a water region: write it as the glossary's landmarks do)
+msgid "Shared Delta"
+msgstr "الدلتا المشتركة"
+
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "الدلتا المشتركة والمياه المتفرّعة ومصبّ الدلتا"
+
+msgid "Shared Wagon"
+msgstr "العربة المشتركة"
+
+msgid "Shared Wagon and Boat"
+msgstr "العربة والمركب المشتركان"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -9723,6 +9870,10 @@ msgstr "تدوّن ملاحظاتها وتدفع لك. +%d خبرة."
 #. data/intro_quests.json: cards.cakes
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "تشدّ يد سينوي: فينغر كيك من ووترفول، أرجوك!"
+
+#. data/barter.json: treasures.cruro_tooth.about (a Cruro's treasure)
+msgid "Shed, he insists with a grunt. Probably."
+msgstr "سقطت وحدها، يصرّ بهمهمة. على الأرجح."
 
 #, c-format
 msgid "Shiny %s"
@@ -10556,7 +10707,7 @@ msgstr "راكب العاصفة"
 msgid "Storm-Proof Hotel"
 msgstr "فندق الصامد للعواصف"
 
-#. data/waters.json: S11.name
+#. data/waters.json: S11.name (a water region: write it as the glossary's landmarks do)
 msgid "Stormwater"
 msgstr "مياه العواصف"
 
@@ -10707,6 +10858,7 @@ msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magin
 msgstr "دخان حلو يعبر الطريق فتثقل جفون سينوي. بلاك ماجينا ينوّمون المسافرين ليفتشوا حقائبهم، لكنهم لا يؤذون أحدًا أبدًا."
 
 #. data/places.json: Sweetlake.name
+#. data/waters.json: F9.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "سويت ليك"
@@ -10831,6 +10983,9 @@ msgstr "أخرج الأشياء من المساحة الجديدة أولاً"
 
 msgid "Take things out of the saddlebags first"
 msgstr "أخرِج الأشياء من خُرج السرج أولًا"
+
+msgid "Taken"
+msgstr "الاختطاف"
 
 msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
 msgstr "يلتقط الصورة كما يُظهرها المنظار. بعدها يمكنك حفظها أو مشاركتها من قائمة المشاركة في جهازك. اللعبة لا ترسل شيئًا."
@@ -11217,6 +11372,10 @@ msgstr "مراجعة اليوم، ثم النوم"
 msgid "The Deep"
 msgstr "الأعماق"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Desert's Edge"
+msgstr "حافة الصحراء"
+
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "تصلّي الأرصفة مرة في اليوم. عد غدًا."
 
@@ -11478,6 +11637,10 @@ msgstr "اللؤلؤة مرصّعة في الخاتم. يُباع كخاتم ل�
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "تتأرجح اللؤلؤة فوق الخاتم في الأسفل. انقر لترصيعها حين تكون فوق وسط الخاتم."
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Plains"
+msgstr "السهول"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -11950,6 +12113,10 @@ msgstr "دمية قماش من توليريديمي"
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "أحمر توليريديمي"
+
+#. data/waters.json: F2.name (a water region: write it as the glossary's landmarks do)
+msgid "Tolerideme Sea"
+msgstr "بحر توليريديمي"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -12642,6 +12809,10 @@ msgstr "شبعان"
 msgid "Well rested"
 msgstr "مرتاح تمامًا"
 
+#. data/barter.json: treasures.fost_stone.about (a Cruro's treasure)
+msgid "Wet it with salt water and it glows. The swamp bed is full of them."
+msgstr "بلّله بماء مالح فيتوهّج. قاع المستنقع مليء به."
+
 msgid "What can Forway do for you?"
 msgstr "بماذا تخدمك فورواي؟"
 
@@ -12769,7 +12940,7 @@ msgstr "وايتلاند"
 
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
-#. data/waters.json: S12.name
+#. data/waters.json: S12.name (a water region: write it as the glossary's landmarks do)
 msgid "Whiteland Sea"
 msgstr "بحر وايت لاند"
 

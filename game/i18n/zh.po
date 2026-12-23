@@ -80,6 +80,10 @@ msgstr "被丢下的强盗营地"
 msgid "A beach fruit twice the size of a coconut. Opening one is like opening a loot box."
 msgstr "一种海滩果实，有椰子的两倍大。打开一个就像开一个战利品箱。"
 
+#. data/barter.json: treasures.river_glass.about (a Cruro's treasure)
+msgid "A bead of glass the swamp channels have worn smooth."
+msgstr "一颗被沼泽水道磨得光滑的玻璃珠。"
+
 #. data/junk.json: junk_river_glass.lore (a line about it)
 msgid "A bead of glass the swamp channels have worn smooth. The Cruros count it among their treasures."
 msgstr "一颗被沼泽水道磨得光滑的玻璃珠。克鲁罗人把它算作宝物之一。"
@@ -232,7 +236,7 @@ msgstr "一位农夫和西诺伊共享篝火。到了夜里，索雷诺从他的
 
 #. data/junk.json: junk_hash_winga_feather.lore (a line about it)
 msgid "A feather off a drowned Hash Winga, snagged on the line. Any embassy takes it as proof for a Hash bounty."
-msgstr "一根溺死的哈什 Winga 的羽毛，挂在了钓线上。任何大使馆都收它当哈什赏金的证明。"
+msgstr "一根溺死的哈什温加的羽毛，挂在了钓线上。任何大使馆都收它当哈什赏金的证明。"
 
 #. data/road_events.json: wood_people.text (an event on the road; kid friendly, plain words)
 msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
@@ -381,7 +385,7 @@ msgstr "哈什鱼只算半条：不是每个克鲁罗都愿意吃。他给的鱼
 
 #. data/road_events.json: hash_winga.title (an event on the road; kid friendly, plain words)
 msgid "A Hash Winga"
-msgstr "一只哈什 Winga"
+msgstr "一只哈什温加"
 
 #. data/road_events.json: hash_wooly.title (an event on the road; kid friendly, plain words)
 msgid "A Hash Wooly"
@@ -394,6 +398,10 @@ msgstr "一头哈什伍利，比任何伍利都更大更壮，挡在路上，低
 #. data/fish.json: bagnazu.description
 msgid "A heavy bottom-feeder. Land the lure by it, then reel it up."
 msgstr "沉甸甸的底栖鱼。把鱼饵落到它身边，再把它拉上来。"
+
+#. data/barter.json: treasures.iron_ore.about (a Cruro's treasure)
+msgid "A heavy lump dug out of the riverbank. He tapped it twice, proudly."
+msgstr "从河岸挖出来的沉甸甸的一块。他得意地敲了两下。"
 
 #. data/fish.json: bozumola.description
 msgid "A heavy-souled sunfish. Steer the lure down to it, sneak nibbles from under its suckers, then reel up the weight."
@@ -429,7 +437,7 @@ msgstr "一大群鱼"
 
 #. data/road_events.json: passing_school.text (an event on the road; kid friendly, plain words)
 msgid "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!"
-msgstr "一大群鱼从船边游过。Sinoi 抓起鱼竿：该大干一场了！"
+msgstr "一大群鱼从船边游过。西诺伊抓起鱼竿：该大干一场了！"
 
 #. data/achievements.json: a_hundred_days.name
 msgid "A Hundred Days"
@@ -999,11 +1007,11 @@ msgid "A Winga brings a blue envelope with Forway's black seal: you're behind on
 msgstr "一只温加送来一封盖着福威黑色印章的蓝信封：你的贷款拖欠了。"
 
 msgid "A Winga drops a scrap of paper with four marks on it, one for each loan shark."
-msgstr "一只 Winga 丢下一张纸条，上面有四个记号，每个放贷人一个。"
+msgstr "一只温加丢下一张纸条，上面有四个记号，每个放贷人一个。"
 
 #. data/road_events.json: hash_winga.text (an event on the road; kid friendly, plain words)
 msgid "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching."
-msgstr "一只翅膀大得离谱的 Winga 尖叫着，俯冲向西诺伊背包里的鱼。"
+msgstr "一只翅膀大得离谱的温加尖叫着，俯冲向西诺伊背包里的鱼。"
 
 #. data/gear.json: tackle_heat_leader.about
 msgid "A wire leader and Salauo-skin gloves: what it takes to fish the Boiling Lake at Endlessboil. Sold only at Endlessfog."
@@ -1114,7 +1122,7 @@ msgid "AI %d · WIP %d · Done %d"
 msgstr "AI %d · 制作中 %d · 完成 %d"
 
 msgid "Aim assist draws your cursor onto the target in games where you follow or slide, like Slide Guide and Twin Drift."
-msgstr "在需要跟随或滑动的游戏里（比如 Slide Guide 和 Twin Drift），瞄准辅助会把你的光标吸到目标上。"
+msgstr "在需要跟随或滑动的游戏里（比如滑动引导和双指漂移），瞄准辅助会把你的光标吸到目标上。"
 
 #, c-format
 msgid "Aim assist: %s"
@@ -1128,7 +1136,7 @@ msgstr "阿尔德梅里"
 msgid "Aldemeri bandits"
 msgstr "阿尔德梅里强盗"
 
-#. data/waters.json: S2.name
+#. data/waters.json: S2.name (a water region: write it as the glossary's landmarks do)
 msgid "Aldemeri Reach"
 msgstr "阿尔德梅里水道"
 
@@ -1393,6 +1401,9 @@ msgstr "背景"
 msgid "Background & Day/Night Cycle"
 msgstr "背景与昼夜循环"
 
+msgid "Backgrounds"
+msgstr "背景"
+
 msgid "Backpack"
 msgstr "背包"
 
@@ -1427,7 +1438,7 @@ msgstr "背包"
 msgid "Back’ta’Sanb’"
 msgstr "回’桑’比’"
 
-#. data/waters.json: S9.name
+#. data/waters.json: S9.name (a water region: write it as the glossary's landmarks do)
 msgid "Badwater"
 msgstr "恶水"
 
@@ -1580,6 +1591,9 @@ msgstr "节拍音符"
 msgid "Bedroll"
 msgstr "铺盖卷"
 
+msgid "Bedtime"
+msgstr "就寝"
+
 msgid "Bedtime:"
 msgstr "睡觉："
 
@@ -1711,6 +1725,10 @@ msgstr "布拉德"
 msgid "Blood lake"
 msgstr "布拉德湖"
 
+#. data/waters.json: F8.name (a water region: write it as the glossary's landmarks do)
+msgid "Blood Lakes"
+msgstr "血湖群"
+
 #. data/fish.json: zanfuku.region
 #. data/fish.json: hash_zanfuku.region
 msgid "Blood Lakes and Sweetlake"
@@ -1752,6 +1770,9 @@ msgstr "蓝图地图"
 msgid "Boat paint"
 msgstr "船漆"
 
+msgid "Boats"
+msgstr "船只"
+
 #, c-format
 msgid "Boats home: %d"
 msgstr "平安归港：%d"
@@ -1762,6 +1783,7 @@ msgstr "熬煮成四个王国里最强的胶。"
 
 #. data/fish.json: salauo.region
 #. data/fish.json: hash_salauo.region
+#. data/waters.json: F11.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: endlessboil.name
 msgid "Boiling Lake"
 msgstr "沸湖"
@@ -1777,6 +1799,10 @@ msgstr "沸腾拉面"
 #. data/inns.json: names.Flatland.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Boiling Ramen Inn"
 msgstr "沸腾拉面旅馆"
+
+#. data/barter.json: treasures.bone_hook.name (a Cruro's treasure)
+msgid "Bone hook"
+msgstr "骨钩"
 
 #. data/inns.json: names.Blood.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Bone Meal Inn"
@@ -1936,6 +1962,10 @@ msgstr "由 Deovandski 为你呈现，他是 #HusbandOutWorld 系列的作者，
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "由 Wizard Deo Solutions 的 CEO 兼创始人、#HusbandOutWorld 系列作者 Deovandski 为你呈现！"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Buhraies Plains"
+msgstr "布莱斯平原"
+
 msgid "Bullseye!"
 msgstr "正中靶心！"
 
@@ -2083,6 +2113,10 @@ msgstr "卡片"
 #. data/crafting.json: carve_the_whistle.name (a craft game: how Sinoi makes something)
 msgid "Carve the Whistle"
 msgstr "刻哨子"
+
+#. data/barter.json: treasures.bone_hook.about (a Cruro's treasure)
+msgid "Carved by a patient Cruro claw. Too pretty to fish with."
+msgstr "由一只耐心的克鲁罗爪子刻成。漂亮得舍不得拿来钓鱼。"
 
 #. data/itanema.json: gifts.carved_hotasol.name
 msgid "Carved Hotasol"
@@ -2280,6 +2314,9 @@ msgstr "中心和边缘同时按！"
 #. data/achievements.json: champion.name
 msgid "Champion"
 msgstr "冠军"
+
+msgid "Characters"
+msgstr "角色"
 
 #. data/road_events.json: standing.factions.red_winga.about (what standing with them does, in the Journal)
 msgid "Charming information brokers in the towns: \"We are here to please you.\" Chatting earns their favour, and they buy him tea."
@@ -2642,9 +2679,17 @@ msgstr "克鲁罗猎人"
 msgid "Cruro hunters block the path and grunt at Sinoi's backpack."
 msgstr "克鲁罗猎人挡住小路，对着西诺伊的背包哼哼。"
 
+#. data/waters.json: F4.name (a water region: write it as the glossary's landmarks do)
+msgid "Cruro Swamps"
+msgstr "克鲁罗沼泽"
+
 #. data/spots.json: cruro_river.name
 msgid "Cruro swamps"
 msgstr "克鲁罗沼泽"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Cruro Swamps & Sanbi Coast"
+msgstr "克鲁罗沼泽和桑比海岸"
 
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
@@ -2662,6 +2707,10 @@ msgstr "克鲁罗沼泽和温湖岸边"
 #. data/fish.json: hash_piratu.region
 msgid "Cruro Swamps and the Shared Delta"
 msgstr "克鲁罗沼泽和共享三角洲"
+
+#. data/barter.json: treasures.cruro_tooth.name (a Cruro's treasure)
+msgid "Cruro tooth"
+msgstr "克鲁罗的牙"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "克鲁罗不会说话，但这一位会写字。今天的交易，抄自他的本子："
@@ -3054,6 +3103,10 @@ msgstr "删除这张照片？"
 msgid "Delirious"
 msgstr "神志不清"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Delta & Sanbi Forests"
+msgstr "三角洲和桑比森林"
+
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
 msgstr "三角洲冲刺"
@@ -3067,7 +3120,7 @@ msgstr "德尔塔克罗斯"
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "德尔塔克罗斯有斗鱼。两条加洛坎普放进碗里，鸡冠一竖，整个酒馆都把珀尔扔上桌。"
 
-#. data/waters.json: S4.name
+#. data/waters.json: S4.name (a water region: write it as the glossary's landmarks do)
 msgid "Deltamouth"
 msgstr "三角洲口"
 
@@ -3352,7 +3405,7 @@ msgstr "放松了！"
 msgid "Easier fights."
 msgstr "搏斗更容易。"
 
-#. data/waters.json: S8.name
+#. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "东水道"
 
@@ -3385,6 +3438,9 @@ msgstr "吃掉鱼饵"
 
 msgid "eBooks on Amazon"
 msgstr "亚马逊电子书"
+
+msgid "Effects"
+msgstr "特效"
 
 msgid "Egua blankets"
 msgstr "埃瓜毯子"
@@ -3509,7 +3565,7 @@ msgid "Every heart is filled with these merchants."
 msgstr "和这些商人的心已经全部填满。"
 
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
-msgstr "Sinoi 钓到过的每种鱼：多少条、最大的、最好的，还有一句来自世界设定的介绍。"
+msgstr "西诺伊钓到过的每种鱼：多少条、最大的、最好的，还有一句来自世界设定的介绍。"
 
 #, c-format
 msgid "Every pearl of fish Sinoi sells here makes friends with %s's merchants, and every 100 pearls fill a heart, up to 10. Hearts never go away. The more hearts, the likelier the merchants offer him a free ride in town: %d%% a day here now."
@@ -3914,6 +3970,7 @@ msgid "Flatland"
 msgstr "弗拉特兰"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lakes.name
 msgid "Flatland Lakes"
 msgstr "弗拉特兰湖群"
@@ -3945,7 +4002,7 @@ msgstr "雾中航行"
 msgid "Fogged Window Hotel"
 msgstr "雾窗酒店"
 
-#. data/waters.json: S7.name
+#. data/waters.json: S7.name (a water region: write it as the glossary's landmarks do)
 msgid "Fogwater"
 msgstr "雾水"
 
@@ -3972,6 +4029,9 @@ msgstr "沿着航道走"
 #. data/crafting.json: clean_the_catch.hint (how to play it)
 msgid "Follow the spine."
 msgstr "顺着鱼脊走。"
+
+msgid "Food"
+msgstr "食物"
 
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
@@ -4001,6 +4061,10 @@ msgstr "福克波因特"
 #. data/spots.json: fork_point_river.name
 msgid "Fork Point riverbank"
 msgstr "福克波因特河岸"
+
+#. data/waters.json: F5.name (a water region: write it as the glossary's landmarks do)
+msgid "Forkwaters"
+msgstr "分叉水"
 
 #. data/fish.json: luchuka.region
 #. data/fish.json: tarukapa.region
@@ -4108,6 +4172,14 @@ msgstr "福斯特之眼旅馆"
 msgid "Fost Lamp"
 msgstr "福斯特灯"
 
+#. data/waters.json: F3.name (a water region: write it as the glossary's landmarks do)
+msgid "Fost Run"
+msgstr "福斯特河"
+
+#. data/barter.json: treasures.fost_stone.name (a Cruro's treasure)
+msgid "Fost stone"
+msgstr "福斯特石"
+
 #. data/gear.json: camp_fost_pavilion.name
 msgid "Fost-lit pavilion"
 msgstr "福斯特灯大帐"
@@ -4119,6 +4191,10 @@ msgstr "里面有%s！"
 #, c-format
 msgid "Found around %s"
 msgstr "在 %s 一带发现"
+
+#. data/barter.json: treasures.gold_nugget.about (a Cruro's treasure)
+msgid "Found in the mud, he grunts. He won't say where."
+msgstr "他哼哼说是在泥里找到的，就是不肯说在哪儿。"
 
 #, c-format
 msgid "Found: %s"
@@ -4166,6 +4242,7 @@ msgstr "弗里日"
 msgid "Freeish"
 msgstr "弗里伊什"
 
+#. data/waters.json: F7.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: freeish_sea.name
 msgid "Freeish Bay"
 msgstr "弗里伊什湾"
@@ -4176,6 +4253,10 @@ msgstr "弗里伊什湾"
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "弗里伊什湾、分叉水和温湖"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Freeish Forests"
+msgstr "弗里伊什森林"
 
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
@@ -4213,7 +4294,7 @@ msgstr "新鲜的足迹横穿道路。有个大家伙从这里经过。"
 
 #. data/restaurants.json: pickled_winga_eggs.about (what the dish is)
 msgid "Fresh Winga eggs pickled for a year with Wingarest's own seasonings."
-msgstr "新鲜的Winga蛋，用温加雷斯特特有的调料腌一年。"
+msgstr "新鲜的温加蛋，用温加雷斯特特有的调料腌一年。"
 
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
@@ -4264,6 +4345,10 @@ msgstr "弗莱尔冰霜"
 msgid "Fuhrair lakeshore"
 msgstr "弗莱尔湖畔"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Fuhrair Mountains"
+msgstr "弗莱尔山脉"
+
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "满网"
@@ -4302,6 +4387,7 @@ msgid "Gandew"
 msgstr "甘杜"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "甘杜沙漠"
 
@@ -4319,7 +4405,7 @@ msgstr "加尼拉米"
 
 #. data/fish.json: kasabodi.region
 #. data/fish.json: hash_kasabodi.region
-#. data/waters.json: S5.name
+#. data/waters.json: S5.name (a water region: write it as the glossary's landmarks do)
 msgid "Ganyrami Bay"
 msgstr "加尼拉米湾"
 
@@ -4384,14 +4470,14 @@ msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr "你找到的礼物和宝物。选一个，把它加进这次出售。"
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
-msgstr "给伊塔内玛的礼物，由 Winga 寄回桑比。时不时送个礼物能让她开心。"
+msgstr "给伊塔内玛的礼物，由温加寄回桑比。时不时送个礼物能让她开心。"
 
 msgid "Gifts from the White Roundies and trades with the Cruros. Any market buys them."
 msgstr "来自怀特朗迪的礼物，以及和克鲁罗交换来的东西。任何市场都收。"
 
 #, c-format
 msgid "Gifts on the way by Winga: %d."
-msgstr "Winga 正在送的礼物：%d。"
+msgstr "温加正在送的礼物：%d。"
 
 #. data/gear.json: tackle_gilded_hook.name
 msgid "Gilded hook"
@@ -4532,6 +4618,10 @@ msgstr "金毯子"
 
 #. data/junk.json: junk_gold_nugget.name (junk or treasure from the World Lore)
 msgid "Gold Nugget"
+msgstr "金块"
+
+#. data/barter.json: treasures.gold_nugget.name (a Cruro's treasure)
+msgid "Gold nugget"
 msgstr "金块"
 
 #. data/junk.json: junk_gold_ring.name (junk or treasure from the World Lore)
@@ -5072,7 +5162,7 @@ msgstr "白天的哈什水域"
 
 #. data/junk.json: junk_hash_winga_feather.name (junk or treasure from the World Lore)
 msgid "Hash Winga Feather"
-msgstr "哈什 Winga 羽毛"
+msgstr "哈什温加羽毛"
 
 #. data/junk.json: junk_hash_wooly_tuft.name (junk or treasure from the World Lore)
 msgid "Hash Wooly Tuft"
@@ -5232,8 +5322,13 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "今’天’躲’着’呢’"
 
 #. data/places.json: Hifuna.name
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "希富纳"
+
+#. data/waters.json: F12.name (a water region: write it as the glossary's landmarks do)
+msgid "Hifuna Lakes"
+msgstr "希富纳湖群"
 
 #. data/fish.json: kumurso.region
 #. data/fish.json: hash_kumurso.region
@@ -5308,7 +5403,7 @@ msgid "His result: %s."
 msgstr "他的成绩：%s。"
 
 msgid "His Winga mail is on its way."
-msgstr "他的 Winga 信正在路上。"
+msgstr "他的温加信正在路上。"
 
 #. data/fight_modes.json: tap_tempo.hint
 msgid "Hit the drum as each note reaches the circle: cyan notes on the cyan centre, black notes on the black edge, big notes on both at once. Yellow: drum as fast as you can."
@@ -5609,6 +5704,9 @@ msgstr "旅店、篝火或他自己的营地。"
 msgid "Inns: where they are"
 msgstr "旅店：在哪里"
 
+msgid "Interface"
+msgstr "界面"
+
 msgid "Into its mouth!"
 msgstr "送进它嘴里！"
 
@@ -5621,12 +5719,19 @@ msgstr "冲进鱼群"
 msgid "Into: %s"
 msgstr "拆成：%s"
 
+msgid "Intro"
+msgstr "开场"
+
 msgid "Intro (webcomic)"
 msgstr "开场（网络漫画）"
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Into the bag with you. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "In’th’bag’wi’ya’"
 msgstr "进’袋’子’去’"
+
+#. data/barter.json: treasures.iron_ore.name (a Cruro's treasure)
+msgid "Iron ore"
+msgstr "铁矿石"
 
 #. data/junk.json: junk_iron_ring.name (junk or treasure from the World Lore)
 msgid "Iron Ring"
@@ -5816,7 +5921,7 @@ msgstr "伊塔内玛想要的就是这个！"
 
 #, c-format
 msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
-msgstr "伊塔内玛托Winga捎来信：她好想要%s。在%s的玩具店最便宜，在%s的最贵。在%s之前寄给她，或回家亲手给她。"
+msgstr "伊塔内玛托温加捎来信：她好想要%s。在%s的玩具店最便宜，在%s的最贵。在%s之前寄给她，或回家亲手给她。"
 
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
@@ -6004,6 +6109,10 @@ msgstr "湖"
 #. data/places.json: Wingarest.water
 msgid "Lakes"
 msgstr "湖泊"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Lakes & Rivers"
+msgstr "湖泊与河流"
 
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
@@ -6404,6 +6513,7 @@ msgid "Lukewarm Catch"
 msgstr "温吞的收获"
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
+#. data/waters.json: F1.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: flatland_lake.name
 msgid "Lukewarm Lake"
 msgstr "温湖"
@@ -6595,6 +6705,9 @@ msgstr "遇见真·桑比王。"
 msgid "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up."
 msgstr "几个把徽章藏在外套里的人，向西诺伊兜售防伍德皮普尔的保护，要收费。他要是拒绝，伍德皮普尔说不定就冒出来了。"
 
+msgid "Menu"
+msgstr "菜单"
+
 msgid "Merchant hearts"
 msgstr "商人之心"
 
@@ -6627,6 +6740,10 @@ msgstr "遇见，而非钓到：%s。"
 msgid "Midridge"
 msgstr "米德里奇"
 
+#. data/waters.json: F10.name (a water region: write it as the glossary's landmarks do)
+msgid "Midridge Ponds"
+msgstr "米德里奇池塘"
+
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
 msgid "Midridge Ponds and Flatland Lakes"
@@ -6640,7 +6757,7 @@ msgstr "米德里奇池塘，在沙漠边缘"
 msgid "Midridge riverbank"
 msgstr "米德里奇河岸"
 
-#. data/waters.json: S3.name
+#. data/waters.json: S3.name (a water region: write it as the glossary's landmarks do)
 msgid "Midwater"
 msgstr "中水"
 
@@ -6931,7 +7048,7 @@ msgstr "新版本已就绪：更新"
 msgid "Newland"
 msgstr "纽兰"
 
-#. data/waters.json: S10.name
+#. data/waters.json: S10.name (a water region: write it as the glossary's landmarks do)
 msgid "Newland Crossing"
 msgstr "纽兰航道"
 
@@ -7640,7 +7757,7 @@ msgstr "反过来！"
 msgid "Other way!"
 msgstr "反方向！"
 
-#. data/waters.json: S6.name
+#. data/waters.json: S6.name (a water region: write it as the glossary's landmarks do)
 msgid "Otherside Strait"
 msgstr "彼岸海峡"
 
@@ -7944,7 +8061,7 @@ msgstr "已选：%s"
 
 #. data/restaurants.json: pickled_winga_eggs.name (a dish from the World Lore, served at Wingarest)
 msgid "Pickled Winga Eggs"
-msgstr "腌Winga蛋"
+msgstr "腌温加蛋"
 
 #, c-format
 msgid "Picture downloaded as %s."
@@ -8127,6 +8244,15 @@ msgstr "极品时刻"
 #. data/achievements.json: prime_work.name
 msgid "Prime Work"
 msgstr "极品手艺"
+
+msgid "Private Boat"
+msgstr "私人船"
+
+msgid "Private Wagon"
+msgstr "私人马车"
+
+msgid "Private Wagon and Boat"
+msgstr "私人马车和船"
 
 #, c-format
 msgid "Prize: %d pearls."
@@ -8545,6 +8671,10 @@ msgstr "河口三角洲"
 msgid "River Glass"
 msgstr "河玻璃"
 
+#. data/barter.json: treasures.river_glass.name (a Cruro's treasure)
+msgid "River glass"
+msgstr "河玻璃"
+
 #. data/fight_modes.json: river_run.name
 msgid "River Run"
 msgstr "激流冲刺"
@@ -8792,7 +8922,7 @@ msgstr "%s 鱼贩"
 
 #, c-format
 msgid "%s gave Sinoi more time."
-msgstr "%s给了 Sinoi 更多时间。"
+msgstr "%s给了西诺伊更多时间。"
 
 #, c-format
 msgid "%s got away%s"
@@ -9008,7 +9138,7 @@ msgstr "萨米埃纳"
 msgid "Sanbi"
 msgstr "桑比"
 
-#. data/waters.json: S1.name
+#. data/waters.json: S1.name (a water region: write it as the glossary's landmarks do)
 msgid "Sanbi Bay"
 msgstr "桑比湾"
 
@@ -9200,6 +9330,10 @@ msgstr "得分：%d（%s）"
 msgid "*scribble scribble*"
 msgstr "*唰唰唰*"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "Sea & Islands"
+msgstr "海洋与岛屿"
+
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "海蓝漆"
@@ -9323,7 +9457,7 @@ msgstr "“发送”会在浏览器中打开 GitHub，并填好这些内容。�
 #, c-format
 msgid "Sent by Winga: it reaches her in %d day."
 msgid_plural "Sent by Winga: it reaches her in %d days."
-msgstr[0] "已由 Winga 寄出：%d 天后送到她手里。"
+msgstr[0] "已由温加寄出：%d 天后送到她手里。"
 
 #, c-format
 msgid "Sent from here, the answer takes about %d day."
@@ -9395,10 +9529,23 @@ msgstr "分享"
 msgid "Share a fish"
 msgstr "分一条鱼"
 
+msgid "Shared Boat"
+msgstr "公共船"
+
+#. data/waters.json: F6.name (a water region: write it as the glossary's landmarks do)
+msgid "Shared Delta"
+msgstr "共享三角洲"
+
 #. data/fish.json: botoruka.region
 #. data/fish.json: hash_botoruka.region
 msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "共享三角洲、分叉水和三角洲口"
+
+msgid "Shared Wagon"
+msgstr "公共马车"
+
+msgid "Shared Wagon and Boat"
+msgstr "公共马车和船"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -9433,6 +9580,10 @@ msgstr "她记下笔记，付钱给你。+%d 经验。"
 #. data/intro_quests.json: cards.cakes
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "她拉着西诺伊的手：要沃特福尔的芬格蛋糕，拜托！"
+
+#. data/barter.json: treasures.cruro_tooth.about (a Cruro's treasure)
+msgid "Shed, he insists with a grunt. Probably."
+msgstr "他哼了一声，坚称是自己掉的。大概吧。"
 
 #, c-format
 msgid "Shiny %s"
@@ -9517,7 +9668,7 @@ msgid "Sinoi came third."
 msgstr "希诺伊获得第三名。"
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
-msgstr "Sinoi 不会写字，所以他画一张求情画，从任何一个福威大使馆用 Winga 信寄出。高利贷越远，回信越慢。高利贷一开始很宽容，但每答应一次，债就涨得更多，而且答应得越来越少。"
+msgstr "西诺伊不会写字，所以他画一张求情画，从任何一个福威大使馆用温加信寄出。高利贷越远，回信越慢。高利贷一开始很宽容，但每答应一次，债就涨得更多，而且答应得越来越少。"
 
 msgid "Sinoi carries on."
 msgstr "西诺伊继续上路。"
@@ -9563,7 +9714,7 @@ msgid "Sinoi eats the grilled %s."
 msgstr "西诺伊吃掉了烤%s。"
 
 msgid "Sinoi had already paid him."
-msgstr "Sinoi 已经还清了。"
+msgstr "西诺伊已经还清了。"
 
 msgid "Sinoi has gone 6 days without Steen and has none left. One more night and he's withdrawn; buy some at the market to bring him back."
 msgstr "西诺伊已经6天没嚼斯廷了，而且一点也不剩。再过一晚他就会戒断；去市场买一些让他恢复。"
@@ -10251,7 +10402,7 @@ msgstr "暴风骑手"
 msgid "Storm-Proof Hotel"
 msgstr "防风暴酒店"
 
-#. data/waters.json: S11.name
+#. data/waters.json: S11.name (a water region: write it as the glossary's landmarks do)
 msgid "Stormwater"
 msgstr "风暴水"
 
@@ -10402,6 +10553,7 @@ msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magin
 msgstr "一阵甜甜的烟飘过路面，西诺伊的眼皮越来越沉。布莱克玛吉纳会让旅人睡着再翻他们的包，但从不伤人。"
 
 #. data/places.json: Sweetlake.name
+#. data/waters.json: F9.name (a water region: write it as the glossary's landmarks do)
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "斯威特莱克"
@@ -10526,6 +10678,9 @@ msgstr "先把新空间里的东西拿出来"
 
 msgid "Take things out of the saddlebags first"
 msgstr "先把鞍袋里的东西拿出来"
+
+msgid "Taken"
+msgstr "被带走"
 
 msgid "Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."
 msgstr "按取景框里的样子拍照。之后可以保存，或用设备自带的分享菜单分享。游戏不会发送任何东西。"
@@ -10912,6 +11067,10 @@ msgstr "这一天的回顾，然后睡觉"
 msgid "The Deep"
 msgstr "深渊"
 
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Desert's Edge"
+msgstr "沙漠边缘"
+
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "码头每天只祈祷一次。明天再来吧。"
 
@@ -11173,6 +11332,10 @@ msgstr "珍珠镶进戒指里。能当珍珠戒指卖，比两样分开卖更值
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "珍珠在下面的戒指上方摇摆。等它在戒指正中上方时点击镶上。"
+
+#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
+msgid "The Plains"
+msgstr "平原"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -11640,6 +11803,10 @@ msgstr "托勒里德梅布娃娃"
 #. data/styles.json: red.name (a look sold at a style shop)
 msgid "Tolerideme Red"
 msgstr "托勒里德梅之红"
+
+#. data/waters.json: F2.name (a water region: write it as the glossary's landmarks do)
+msgid "Tolerideme Sea"
+msgstr "托勒里德梅海"
 
 #. data/fish.json: trutawa.region
 #. data/fish.json: hash_trutawa.region
@@ -12327,6 +12494,10 @@ msgstr "吃饱了"
 msgid "Well rested"
 msgstr "休息充足"
 
+#. data/barter.json: treasures.fost_stone.about (a Cruro's treasure)
+msgid "Wet it with salt water and it glows. The swamp bed is full of them."
+msgstr "沾上盐水就会发光。沼泽底到处都是。"
+
 msgid "What can Forway do for you?"
 msgstr "福威能为你做什么？"
 
@@ -12358,7 +12529,7 @@ msgstr "你当时在做什么？你原本期待什么？"
 #, c-format
 msgid "What you store grows %s a month, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
 msgid_plural "What you store grows %s a month, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
-msgstr[0] "存的钱每月涨 %s，强盗也抢不走。在这里取出要 %d 天，等 Winga 飞到福威再飞回来。"
+msgstr[0] "存的钱每月涨 %s，强盗也抢不走。在这里取出要 %d 天，等温加飞到福威再飞回来。"
 
 msgid "What's next is up to you."
 msgstr "接下来做什么，由你决定。"
@@ -12393,7 +12564,7 @@ msgstr "我’的’斯’廷’呢’…"
 
 #, c-format
 msgid "While Sinoi owes Forway, Forway takes %d%% of everything he sells, and it pays off the loan. The bar shows how much is paid. With something on the counter, the green part is what selling it would pay off."
-msgstr "Sinoi 欠福威钱的时候，他卖的所有东西福威都要拿走 %d%%，用来还贷款。进度条显示已经还了多少。柜台上有东西时，绿色部分就是卖掉它能还掉的钱。"
+msgstr "西诺伊欠福威钱的时候，他卖的所有东西福威都要拿走 %d%%，用来还贷款。进度条显示已经还了多少。柜台上有东西时，绿色部分就是卖掉它能还掉的钱。"
 
 #. data/junk.json: junk_white_coral.name (junk or treasure from the World Lore)
 msgid "White Coral"
@@ -12449,7 +12620,7 @@ msgstr "怀特兰"
 
 #. data/fish.json: seijau.region
 #. data/fish.json: hash_seijau.region
-#. data/waters.json: S12.name
+#. data/waters.json: S12.name (a water region: write it as the glossary's landmarks do)
 msgid "Whiteland Sea"
 msgstr "怀特兰海"
 
@@ -12518,25 +12689,25 @@ msgid "Winga mail for Sinoi"
 msgstr "给西诺伊的温加信件"
 
 msgid "Winga mail goes from a Forway embassy."
-msgstr "Winga 信要从福威大使馆寄出。"
+msgstr "温加信要从福威大使馆寄出。"
 
 #, c-format
 msgid "Winga mail on its way: an answer in about %d day."
 msgid_plural "Winga mail on its way: an answer in about %d days."
-msgstr[0] "Winga 信在路上：大约 %d 天后回信。"
+msgstr[0] "温加信在路上：大约 %d 天后回信。"
 
 #, c-format
 msgid "Winga mail sent to %s."
-msgstr "Winga 信已寄给%s。"
+msgstr "温加信已寄给%s。"
 
 msgid "Winga mail: Sinoi asks a loan shark for more time"
-msgstr "Winga 信：Sinoi 求高利贷宽限"
+msgstr "温加信：西诺伊求高利贷宽限"
 
 msgid "Winga mail: the loan shark says no"
-msgstr "Winga 信：高利贷拒绝了"
+msgstr "温加信：高利贷拒绝了"
 
 msgid "Winga mail: the loan shark says yes"
-msgstr "Winga 信：高利贷答应了"
+msgstr "温加信：高利贷答应了"
 
 #. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
 msgid "Winga Writing Feather"
@@ -12742,7 +12913,7 @@ msgid "You are here"
 msgstr "你在这里"
 
 msgid "You borrowed from a loan shark. Pay it back at a loan shark in the same region before it's due. Once a loan is late, the bar fills: green, then amber, then red. The fuller it is, the likelier the sharks threaten Itanema at night. Fake Skin, a nari gel, hides Sinoi for a few nights, but it makes them angrier. Tap the card for every loan shark, and to ask one for more time."
-msgstr "你向高利贷借了钱。到期前去同一地区的高利贷那里还清。一旦逾期，进度条就会涨：先绿，再黄，再红。越满，高利贷晚上越可能威胁 Itanema。假皮——一种纳里凝胶——能让 Sinoi 躲几晚，但会让他们更生气。点卡片可以看所有高利贷，也能请求宽限。"
+msgstr "你向高利贷借了钱。到期前去同一地区的高利贷那里还清。一旦逾期，进度条就会涨：先绿，再黄，再红。越满，高利贷晚上越可能威胁伊塔内玛。假皮——一种纳里凝胶——能让西诺伊躲几晚，但会让他们更生气。点卡片可以看所有高利贷，也能请求宽限。"
 
 #. data/credits.json: support_screen.series
 msgid "You can read everything for free on the official website! If you want to support the series, buy the eBooks on Amazon! Also spreading the word around is greatly appreciated! That's all we ask :)"

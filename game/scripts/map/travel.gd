@@ -510,16 +510,17 @@ static func ways_for(save: Dictionary, trip: Dictionary) -> Array:
 	return out
 
 
-## A way's name for `trip`: wagons become boats on the water.
+## A way's name for `trip`: wagons become boats on the water. Each name is a
+## literal inside translate(), so tools/game_pot.py finds it.
 static func way_name(id: String, trip := {}) -> String:
 	var wet := water(trip)
 	match id:
 		"walk":
 			return TranslationServer.translate("Walk")
 		"shared":
-			return TranslationServer.translate({"none": "Shared Wagon", "some": "Shared Wagon and Boat", "all": "Shared Boat"}[wet])
+			return {"none": TranslationServer.translate("Shared Wagon"), "some": TranslationServer.translate("Shared Wagon and Boat"), "all": TranslationServer.translate("Shared Boat")}[wet]
 		"private":
-			return TranslationServer.translate({"none": "Private Wagon", "some": "Private Wagon and Boat", "all": "Private Boat"}[wet])
+			return {"none": TranslationServer.translate("Private Wagon"), "some": TranslationServer.translate("Private Wagon and Boat"), "all": TranslationServer.translate("Private Boat")}[wet]
 		"ride":
 			return TranslationServer.translate("Ride")
 		"ride_escort":

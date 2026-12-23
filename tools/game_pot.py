@@ -36,6 +36,21 @@ CALLS = [
 ]
 
 
+# A table inside the call: its strings are literals, but the patterns above can't
+# see them, so they'd show in English in every language (the travel reel's names did).
+TABLE = re.compile(r"\b(?:tr|TranslationServer\.translate)\(\s*[{\[]")
+
+
+def tables() -> list:
+    """Where a call translates a table's pick: {"a": "…"}[k]."""
+    out = []
+    for path in sorted((GAME / "scripts").rglob("*.gd")):
+        for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+            if not line.lstrip().startswith("#") and TABLE.search(line):
+                out.append(f"{path.relative_to(ROOT).as_posix()}:{number}")
+    return out
+
+
 def po_escape(text: str) -> str:
     return text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\t", "\\t")
 
@@ -97,9 +112,11 @@ def collect() -> dict:
         add(po_escape(h["compare"]), None, f"#. data/time_keeper.json: the hours {h['name']} compares to")
     # The sea zones on the boat chart and the trip's title (issue #432): their
     # names, and the World Lore's line about where each one is.
-    for w in data("waters.json").get("waters", []):
-        if w.get("group") == "salt":
-            add(po_escape(w["name"]), None, f"#. data/waters.json: {w['id']}.name")
+    for w in data("waters.json").get("waters", []):   # the fresh ones too: the Journal's water chips (issue #923)
+        add(po_escape(w["name"]), None, f"#. data/waters.json: {w['id']}.name (a water region: write it as the glossary's landmarks do)")
+    for t in data("barter.json").get("treasures", []):   # what a Cruro trades
+        for key in ("name", "about"):
+            add(po_escape(t[key]), None, f"#. data/barter.json: treasures.{t['id']}.{key} (a Cruro's treasure)")
     for z in data("water_map.json").get("zones", []):
         add(po_escape(z["where"]), None, f"#. data/water_map.json: {z['id']}.where")
     spots = data("spots.json")
@@ -221,6 +238,8 @@ def collect() -> dict:
             add(po_escape(e[key]), None, f"#. data/road_events.json: {e['id']}.{key} (an event on the road; kid friendly, plain words)")
         for c in e.get("choices", []):
             add(po_escape(c["text"]), None, f"#. data/road_events.json: {e['id']}: a choice (a button)")
+        for region in e.get("regions", []):
+            add(po_escape(region), None, "#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)")
     for o in road.get("omens", []):
         add(po_escape(o["text"]), None, f"#. data/road_events.json: omens.{o['id']} (a sign or a rumour on the road)")
     for f in road.get("standing", {}).get("factions", []):   # issue #983
@@ -285,6 +304,8 @@ def render(found: dict) -> str:
 
 
 def main() -> None:
+    if tables():
+        sys.exit("tr() around a table, whose strings can't be collected; put tr() around each string in it: " + ", ".join(tables()))
     text = render(collect())
     old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
     if "--check" in sys.argv[1:]:
