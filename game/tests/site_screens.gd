@@ -58,23 +58,12 @@ func _ready() -> void:
 	await _shot("map", "res://scenes/play_map.tscn", func(s):
 		if not s._popup.visible:
 			s._on_picked("Sanbi"))
-	# A fishing trip in winter, mid-fight: since the Time Keeper (issue #467)
-	# Sinoi first waits for a bite, so the picture makes one bite at once.
+	# A fishing trip in winter, mid-fight, then another mini-game on the same
+	# trip (#638): always the same two games, not whatever happens to bite.
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
-	await _shot("fight", "res://scenes/trip.tscn", func(s):
-		s._wait_left = 0.0
-		s._bite()
-		s._stage._intro_left = 0.0, 40)
-	# Another mini-game (#638): River Run, on the same trip.
+	await _shot("fight", "res://scenes/trip.tscn", _fight_with.bind("wake_trail"), 60)
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
-	await _shot("minigame", "res://scenes/trip.tscn", func(s):
-		s._wait_left = 0.0
-		s._bite()
-		var river := FishCatalog.entry("sanbi").duplicate(true)
-		river.sections = [{"mode": "river_run", "difficulty": [0.4, 0.5]}]
-		s._fight = FishFight.new(river, s._stage.pad_side())
-		s._stage.play(s._fight.make_mode(s._stage.pad_side()), {"title": "", "body": "", "hold": false})
-		s._stage._intro_left = 0.0, 60)
+	await _shot("minigame", "res://scenes/trip.tscn", _fight_with.bind("off_the_rocks"), 60)
 	# On the road to Forway by Private Wagon, Sinoi mumbling over his marker
 	# (#626, #638).
 	save.pearls = 400
@@ -95,8 +84,23 @@ func _ready() -> void:
 	save.location = "Sanbi"
 	await _shot("calendar", "res://scenes/calendar.tscn")
 	await _shot("embassy", "res://scenes/embassy.tscn")
-	await _shot("journal", "res://scenes/journal.tscn")
+	# The Journal opens on its Quests page since #826; the picture is of the fish.
+	await _shot("journal", "res://scenes/journal.tscn", func(s):
+		s.find_children("*", "SegmentSwitch", true, false)[0].select(1))
 	get_tree().quit()
+
+
+## A fight in the trip screen `s`, with `mode_id` in the box: past the read of
+## the water (#740) and the float (#674), which come before every bite.
+func _fight_with(s: Node, mode_id: String) -> void:
+	s._water_read.visible = false
+	s._float_watch.stop()
+	s._scene.waiting = false
+	s._wait_left = -1.0
+	var fish := FishCatalog.entry("sanbi").duplicate(true)
+	fish.sections = [{"mode": mode_id, "difficulty": [0.4, 0.5]}]
+	s._fight = FishFight.new(fish, s._stage.pad_side())
+	s._stage.play(s._fight.make_mode(s._stage.pad_side()))
 
 
 func _shot(name: String, scene: String, setup := Callable(), frames := 20) -> void:
