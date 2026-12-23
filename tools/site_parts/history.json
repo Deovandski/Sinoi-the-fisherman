@@ -247,10 +247,28 @@
       "id": "0.4",
       "title": "Version 0.4.x",
       "from": "1548cf2",
-      "to": null,
-      "summary": "Picks up where 0.3 ended, and turns pre-production into active development, on the way to the release planned for Q2 2027.",
+      "to": "8a6e378",
+      "summary": "The game opens up: controllers, wide screens and accessibility, crafting, quests, competitions, a home in Sanbi with Itanema, and a world that follows the World Lore.",
       "available": [
-        "Everything 0.3 ended with; what's new in 0.4 lands here as it's built"
+        "Controllers, a mouse and the keyboard on every screen and in every mini-game, with button prompts and controls to remap",
+        "Wide screens for the Steam Deck and computers, with a Linux test build",
+        "Accessibility: high contrast, game speed, generous timing, one-hand play, a left-handed layout, larger text and Hold to play",
+        "Watching the float and hooking the bite yourself, reading the water first, and bait that picks the fish",
+        "New fish games, such as Fake Lips, Glow Spear, Pump and Reel, Four Rods and Off the Rocks",
+        "New land games: tavern games, days of work, the lighthouse, the fog and the Safe Fishing Prayer",
+        "Crafting from junk and fish parts: bait, gels, road food and fishing gear",
+        "Restaurants with each town's own dishes, a Fishmonger, Nari Gel shops and toy stores",
+        "Tailor shops in every town: buttons, mini-game looks, floats, lines, boat paint and more",
+        "A home in Sanbi: Itanema's three pearls a day, her toys and wishes, a fish tank and a treasure shelf",
+        "Quests to track, from Zico's gift to the stranger's contract, and 76 achievements with medals",
+        "Twenty fishing competitions a year, and the True Sanbi King",
+        "Forway's scientist and Forway escorts, and a standing with Forway, the Blue Wozens and the Cruros",
+        "New places: Cocona Island, Sandwich, Midridge, Minala, Endlessboil and the Flatland Lakes",
+        "Roads, waterways, factions and dangers from the lore map, and every fish where the World Lore says it lives",
+        "Sinoi's energy as a battery with his face, nights without sleep that catch up with him, and rods and reels that wear out",
+        "A photo album, fish records for every place, and the day in review before bed",
+        "Six new songs, a song collection, and a pick for the home screen",
+        "A website that opens on the game's own main menu, with a picture for every feature"
       ],
       "screens": [
         {
@@ -267,13 +285,13 @@
         },
         {
           "file": "minigame.png",
-          "alt": "The same trip with another mini-game in the fight box: River Run, a fish swimming up a river past rocks, drawn like an old LCD game",
+          "alt": "The same trip with another mini-game in the fight box: Off the Rocks, a hooked fish pulling for the rocks, drawn like an old LCD game",
           "caption": "Dozens of mini-games",
           "line": "Each fish fights its own way."
         },
         {
           "file": "map.png",
-          "alt": "The world map of Vraki, with Sanbi's pop-up: the weather and the season as fish chips, the market, sleep, the embassy and the loan sharks, then where and when to go fishing, by the Time Keeper",
+          "alt": "The world map of Vraki, with Sanbi's pop-up: its market, embassy, loan sharks and Sinoi's home, the fish biting nearby by day and by night, then where and when to go fishing, by the Time Keeper",
           "caption": "The world of Vraki",
           "line": "Every town and shore of the #HusbandOutWorld series."
         },
@@ -303,13 +321,13 @@
         },
         {
           "file": "journal.png",
-          "alt": "The journal: every fish with its picture, its numbers as tiles, where it lives and a line of lore, with the merchants on a second tab",
+          "alt": "The journal's fish page: a map with how many fish are still to find at each place, then every fish with its picture and where it lives, with the quests and the merchants on the other tabs",
           "caption": "The journal",
           "line": "Every fish you've met, with a line of lore."
         },
         {
           "file": "embassy.png",
-          "alt": "A Forway embassy: the guard at his desk asking what Forway can do for you, over four tiles: Loan, Store, Bounties and Junk",
+          "alt": "A Forway embassy: the guard at his desk asking what Forway can do for you, over a row of tabs, with the loan open",
           "caption": "Forway's embassy",
           "line": "Loans, a bank, bounties and junk."
         }
@@ -338,7 +356,87 @@
         "issues_opened": 1,
         "issues_closed": 1,
         "issues_total": 248
+      },
+      "refresh": true,
+      "banner": "ACTIVE DEVELOPMENT",
+      "shots": {
+        "pr": 1055,
+        "merged": "2026-12-22",
+        "commit": "8a6e378",
+        "script": "tools/history_screens/pr1055.gd"
       }
+    },
+    {
+      "id": "0.5",
+      "title": "Version 0.5.x",
+      "from": "HEAD",
+      "to": null,
+      "summary": "Picks up where 0.4 ended, in active development, on the way to the release planned for Q2 2027.",
+      "available": [
+        "Everything 0.4 ended with; what's new in 0.5 lands here as it's built"
+      ],
+      "screens": [
+        {
+          "file": "home.png",
+          "alt": "The home screen: the game's name over a sunset where Sinoi sleeps in his boat, with Play, the purse and catches, and Support us and Share",
+          "caption": "Home",
+          "line": "Sinoi asleep at sunset. One tap to play."
+        },
+        {
+          "file": "fight.png",
+          "alt": "Sinoi fishing off Sanbi's docks in winter, steering a fish round the fight box with the arrows under it, with the Time Keeper's watch beside him",
+          "caption": "The fight box",
+          "line": "Every fish is a mini-game, played in a little box."
+        },
+        {
+          "file": "minigame.png",
+          "alt": "The same trip with another mini-game in the fight box: Off the Rocks, a hooked fish pulling for the rocks, drawn like an old LCD game",
+          "caption": "Dozens of mini-games",
+          "line": "Each fish fights its own way."
+        },
+        {
+          "file": "map.png",
+          "alt": "The world map of Vraki, with Sanbi's pop-up: its market, embassy, loan sharks and Sinoi's home, the fish biting nearby by day and by night, then where and when to go fishing, by the Time Keeper",
+          "caption": "The world of Vraki",
+          "line": "Every town and shore of the #HusbandOutWorld series."
+        },
+        {
+          "file": "journey.png",
+          "alt": "The road from Sanbi to Forway by Private Wagon, with Sinoi mumbling in a bubble over his marker",
+          "caption": "On the road",
+          "line": "Travel by foot, wagon, boat or Egua. Sinoi talks to himself."
+        },
+        {
+          "file": "market.png",
+          "alt": "Sanbi's market: the merchants' prices for each fish over the counter, and Sinoi's backpack with three fish in it",
+          "caption": "Markets",
+          "line": "Sell the catch. Prices change town to town."
+        },
+        {
+          "file": "tailor.png",
+          "alt": "Forway's tailor shop: mini-game looks, then floats and fishing lines, each with a little picture and a price",
+          "caption": "The tailor",
+          "line": "Looks, buttons, floats, lines and more."
+        },
+        {
+          "file": "calendar.png",
+          "alt": "The Vraki calendar for Adrian 1015 A.G., with each day's weather and catches",
+          "caption": "Seasons and the calendar",
+          "line": "Weather and seasons change what bites."
+        },
+        {
+          "file": "journal.png",
+          "alt": "The journal's fish page: a map with how many fish are still to find at each place, then every fish with its picture and where it lives, with the quests and the merchants on the other tabs",
+          "caption": "The journal",
+          "line": "Every fish you've met, with a line of lore."
+        },
+        {
+          "file": "embassy.png",
+          "alt": "A Forway embassy: the guard at his desk asking what Forway can do for you, over a row of tabs, with the loan open",
+          "caption": "Forway's embassy",
+          "line": "Loans, a bank, bounties and junk."
+        }
+      ]
     }
   ]
 }

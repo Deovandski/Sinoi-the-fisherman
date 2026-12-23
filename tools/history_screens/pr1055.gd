@@ -1,0 +1,123 @@
+extends Node
+## Screenshots of the game as of pull request #1055 (the last one merged into
+## 0.4), for the website's History page (Deovandski, 2026-12-22: "officially
+## switch to version 0.5"). The same shots as tests/site_screens.gd of the
+## version 0.5 pull request, whose game code is still that commit's, so the
+## pictures show 0.4 as it ended. Runs inside a checkout of that commit, never
+## on today's code:
+##   python3 tools/history_screens.py 0.4
+## copies it there as res://tests/_history_screens.gd and passes the output folder.
+## Each picture is saved under its file name in tools/site_parts/history.json.
+
+const SIZE := Vector2i(402, 852)
+
+var _out := "user://site_screens"
+
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		_out = args[0]
+	DirAccess.make_dir_recursive_absolute(_out)
+	get_window().size = SIZE
+	await get_tree().process_frame
+	# No "the game closed unexpectedly" card from an earlier run, and no
+	# achievement toasts over the pictures (#638).
+	BugReport.forget_crash()
+	get_node("/root/SaveManager").older_dropped = false
+	get_node("/root/AchievementToasts").process_mode = Node.PROCESS_MODE_DISABLED
+	get_node("/root/AchievementToasts").visible = false
+	var sm := get_node("/root/SaveManager")
+	sm.save_path = "user://site_screens_save.json"   # never touch a real save
+	sm.data = sm.default_data()
+	var save: Dictionary = sm.data
+	save.play.intro_seen = true
+	save.pearls = 182
+	save.location = "Sanbi"
+	save.play.day = 11   # Adrian 49th, 1015 A.G. (winter; a Gannday, so the embassy is open)
+	Awake.slept(save)   # rested on that day (#814)
+	save.play.energy = 7
+	save.play.progress.skills.sense = 3
+	# A few days of catches, for the home screen, the journal and the calendar.
+	var fish := ["magatum", "sanbi", "karkoi", "bagnazu", "sanbi", "hash_sanbi"]
+	var n := 0
+	for d in [1, 2, 4, 5, 7, 8, 10]:
+		for i in (d % 3) + 1:
+			var id: String = fish[n % fish.size()]
+			n += 1
+			var entry := {"fish": id, "pearls": 6 + (n * 7) % 20, "quality": n % 3, "size_cm": 30.0 + n * 3.0, "streak": 0, "caught_at": "2026-12-%02dT%02d:%02d:00" % [1 + d / 4, 9 + i, (n * 13) % 60], "day": d, "place": "Sanbi", "night": id.begins_with("hash_")}
+			save.catches.append(entry)
+			Journal.record(save.journal, entry)
+
+	# A few fish in the backpack, for the market (#638).
+	var bag := Bags.backpack(save.play)
+	for f in [["sanbi", 1, 52.0], ["magatum", 2, 118.0], ["karkoi", 0, 34.0]]:
+		var piece := bag.add_to_hand(f[0], 0, {"fish": f[0], "value": 20, "quality": f[1], "size_cm": f[2], "caught_at": "site"})
+		bag.place(piece, bag.first_fit(piece))
+	save.play.backpack = bag.to_dict()
+
+	await _shot("home", "res://scenes/main.tscn")
+	# The map opens in place with Sanbi's pop-up (issue #297); open it if not.
+	await _shot("map", "res://scenes/play_map.tscn", func(s):
+		if not s._popup.visible:
+			s._on_picked("Sanbi"))
+	# A fishing trip in winter, mid-fight, then another mini-game on the same
+	# trip (#638): always the same two games, not whatever happens to bite.
+	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
+	await _shot("fight", "res://scenes/trip.tscn", _fight_with.bind("wake_trail"), 60)
+	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})
+	await _shot("minigame", "res://scenes/trip.tscn", _fight_with.bind("off_the_rocks"), 60)
+	# On the road to Forway by Private Wagon, Sinoi mumbling over his marker
+	# (#626, #638).
+	save.pearls = 400
+	save.play.journey = {"from": "Sanbi", "to": "Forway", "day": 1, "at": 2, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": "private", "slept": {}}
+	await _shot("journey", "res://scenes/journey.tscn", func(s):
+		s._line = tr("Big’ci’y’, big’pri’es’")
+		s._line_left = 99.0
+		s._bubble.queue_redraw())
+	save.play.journey = {}
+	save.pearls = 182
+	save.play.day = 11   # the road may have moved the clock on
+	await _shot("market", "res://scenes/market.tscn")
+	# The tailor at Forway: looks, buttons and skins (#581, #628, #632).
+	save.location = "Forway"
+	await _shot("tailor", "res://scenes/style_shop.tscn", func(s):
+		var sc: ScrollContainer = s.find_children("*", "ScrollContainer", true, false)[0]
+		sc.scroll_vertical = 330)
+	save.location = "Sanbi"
+	await _shot("calendar", "res://scenes/calendar.tscn")
+	await _shot("embassy", "res://scenes/embassy.tscn")
+	# The Journal opens on its Quests page since #826; the picture is of the fish.
+	await _shot("journal", "res://scenes/journal.tscn", func(s):
+		s.find_children("*", "SegmentSwitch", true, false)[0].select(1))
+	get_tree().quit()
+
+
+## A fight in the trip screen `s`, with `mode_id` in the box: past the read of
+## the water (#740) and the float (#674), which come before every bite.
+func _fight_with(s: Node, mode_id: String) -> void:
+	s._water_read.visible = false
+	s._float_watch.stop()
+	s._scene.waiting = false
+	s._wait_left = -1.0
+	var fish := FishCatalog.entry("sanbi").duplicate(true)
+	fish.sections = [{"mode": mode_id, "difficulty": [0.4, 0.5]}]
+	s._fight = FishFight.new(fish, s._stage.pad_side())
+	s._stage.play(s._fight.make_mode(s._stage.pad_side()))
+
+
+func _shot(name: String, scene: String, setup := Callable(), frames := 20) -> void:
+	var s: Node = load(scene).instantiate()
+	get_tree().root.add_child(s)
+	get_tree().current_scene = s
+	for i in 10:
+		await get_tree().process_frame
+	if setup.is_valid():
+		setup.call(s)
+	for i in frames:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_tree().root.get_texture().get_image().save_png(_out.path_join(name + ".png"))
+	print("SCREEN ", name)
+	s.queue_free()
+	await get_tree().process_frame
