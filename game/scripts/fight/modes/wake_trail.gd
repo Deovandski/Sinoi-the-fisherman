@@ -8,9 +8,14 @@ extends FightMode
 ## The fish swims a grid, a cell at a time, and its wake trails behind it:
 ## the wake is its body. Steer it with the four arrows under the box (the only
 ## thing a finger can press; a controller's stick or d-pad and the arrow keys
-## press the same arrows). Food drifts in; eating it fills the meter and makes
-## the wake longer. Biting its own wake drains the meter and cuts the wake
-## there. The meter also drains slowly while it swims, so keep eating.
+## press the same arrows). Baited hooks drop in; eating the bait fills the
+## meter and makes the wake longer. Biting its own wake drains the meter and
+## cuts the wake there. The meter also drains slowly while it swims, so keep
+## eating.
+##
+## Bait since Deovandski's playtest of 2026-12-22 ("We need to switch to "eat
+## the bait" and have a hook with a small bait on it instead of an apple"): it
+## was "food", a gold ball with a stalk. `food` is the bait's cell.
 ##
 ## #612 (Deovandski): "give 25% more points" ('fill' up by a quarter), "allow
 ## the fish to cross boundaries all loop back on the other side of the
@@ -81,7 +86,7 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	while _tick >= every:
 		_tick -= every
 		out += _move()
-	cue = tr("Eat the food") if eaten == 0 else ""
+	cue = tr("Eat the bait") if eaten == 0 else ""
 	return out
 
 
@@ -198,12 +203,8 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	for y in range(1, cells):
 		for x in range(1, cells):
 			b.add_rect(Rect2(Vector2(x, y) * cp, Vector2.ONE), Color("1f4560"))
-	# The food: a little shrimp of light.
 	if food.x >= 0:
-		var f := _px(food)
-		var bob := sin(time * 6.0) * 0.8
-		b.add_disc(f + Vector2(0, bob), cp * 0.28, GOLD, 8)
-		b.add_rect(Rect2(f + Vector2(-1, bob - cp * 0.28 - 2.0), Vector2(2, 2)), WHITE)
+		_add_hook(b, _px(food) + Vector2(0, roundf(sin(time * 6.0) * 0.8)))
 	# The wake, tail first so the newer cells lie on top, fading to the tail.
 	var wake := Color("2a8fb5")
 	var n := body.size()
@@ -229,6 +230,22 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	b.add_poly(PackedVector2Array([tail, tail - face * cp * 0.4 + face.orthogonal() * cp * 0.3, tail - face * cp * 0.4 - face.orthogonal() * cp * 0.3]), colour)
 	b.add_rect(Rect2(head + face * cp * 0.15 + face.orthogonal() * cp * 0.15 - Vector2.ONE * 0.5, Vector2.ONE * 1.5), FightStage.BOX_WATER)
 	b.draw(canvas)
+
+
+## The bait: a white hook hanging from its line, with a gold bait on its bend.
+## At least 9 x 15 pixels, so it reads as a hook at 1x: a little taller than a
+## small cell, and kept inside the box at its edges.
+func _add_hook(b: TriBatch, at: Vector2) -> void:
+	var u := maxf(floorf(cell_px() / 14.0), 1.0)
+	var o := at.round() - Vector2(4.0, 5.0) * u
+	o = o.clamp(Vector2(0.0, 2.0) * u, Vector2(side, side) - Vector2(8.0, 13.0) * u)
+	b.add_rect(Rect2(o + Vector2(6, -2) * u, Vector2(1, 2) * u), WHITE)    # the line
+	b.add_rect(Rect2(o + Vector2(5, 0) * u, Vector2(3, 2) * u), WHITE)     # the eye
+	b.add_rect(Rect2(o + Vector2(6, 2) * u, Vector2(2, 8) * u), WHITE)     # the shank
+	b.add_rect(Rect2(o + Vector2(1, 9) * u, Vector2(6, 2) * u), WHITE)     # the bend
+	b.add_rect(Rect2(o + Vector2(0, 4) * u, Vector2(2, 6) * u), WHITE)     # up to the point
+	b.add_rect(Rect2(o + Vector2(2, 5) * u, Vector2(1, 1) * u), WHITE)     # its barb
+	b.add_disc(o + Vector2(3.5, 10.0) * u, 2.8 * u, GOLD, 8)               # the bait
 
 
 ## A good player (issue #333): heads for the food the short way round,

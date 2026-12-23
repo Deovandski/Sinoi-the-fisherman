@@ -18,6 +18,10 @@ extends Control
 ## so the box's look (LCD, glow) draws it too. It draws in the box's colours.
 ## Hold to play hooks it by itself.
 ##
+## After Read the Water the float starts where he cast it and comes closer
+## until it fills the middle of the box (start_wait(from), #1068), so the two
+## read as one thing: pick a spot, cast there, watch the float.
+##
 ## The helpers (issue #882; Deovandski: "if the "catch a fish" init quest is
 ## active, then on the bobber minigame put up a red X above the bobber when it
 ## moves but the player isn't supposed to click", and "instead of the "bite"
@@ -55,11 +59,14 @@ const GREEN := Color("06d6a0")       # FightMode.GREEN
 const SCALE := 6.0                   # the float, drawn this many times its size
 const DIP_TIME := 0.45               # a nibble's dip
 const SLIP_TIME := 1.3
+const CLOSER_TIME := 0.6             # from where he cast it to the middle (#1068)
 
 var state := State.IDLE
 ## The red X on nibbles and the green check on a bite (see above).
 var helpers := false
 var window := 4.0
+var _from := Vector2(0.5, 0.5)   # where he cast the float (0..1 in the box)
+var _closer := 0.0        # seconds left of its coming closer
 var _left := 0.0          # seconds of the bite window left
 var _taken := 0.0         # seconds since the bite
 var _time := 0.0          # for the bobbing
@@ -108,9 +115,15 @@ static func count_hook(save: Dictionary) -> void:
 		save.play.bite_misses = 0
 
 
-## Waiting for a bite: the float bobs; nibbles now and then.
-func start_wait() -> void:
+## Waiting for a bite: the float bobs; nibbles now and then. `from` (0..1 in
+## the box) is where he cast it, after Read the Water: it comes closer from
+## there (at once with Reduce flashing and motion).
+func start_wait(from := Vector2.INF) -> void:
 	state = State.WAIT
+	_closer = 0.0
+	if from != Vector2.INF and not AccessSettings.calm:
+		_from = from
+		_closer = CLOSER_TIME
 	_dip = 0.0
 	_next_nibble = _rng.randf_range(1.2, 2.8)
 	visible = true
@@ -120,6 +133,7 @@ func start_wait() -> void:
 ## Something bites: `seconds` to hook it.
 func bite(seconds: float) -> void:
 	state = State.BITE
+	_closer = 0.0
 	window = maxf(seconds, 0.5)
 	_left = window
 	_taken = 0.0
@@ -160,6 +174,7 @@ func tick(step: float) -> void:
 		return
 	_time += step
 	_note_left = maxf(_note_left - step, 0.0)
+	_closer = maxf(_closer - step, 0.0)
 	match state:
 		State.WAIT:
 			if _dip > 0.0:
@@ -193,9 +208,14 @@ func _pad() -> Node:
 	return get_node_or_null("/root/PadInput") if is_inside_tree() else null
 
 
+## How near the float has come, 0 (where he cast it) to 1 (the middle).
+func _near() -> float:
+	return smoothstep(0.0, 1.0, 1.0 - _closer / CLOSER_TIME)
+
+
 ## Where the float sits in the box.
 func float_spot() -> Vector2:
-	return (size / 2.0).round()
+	return (_from * size).lerp(size / 2.0, _near()).round()
 
 
 ## How near the float a touch has to be (a third of the box: easy for a finger).
@@ -256,7 +276,8 @@ func _draw() -> void:
 		var y := roundf(size.y * (0.2 + 0.2 * i) + sin(_time * 0.8 + i) * 2.0)
 		var x := fposmod(_time * (6.0 + i * 2.0) + i * 37.0, size.x + 40.0) - 40.0
 		draw_line(Vector2(x, y), Vector2(x + 24.0 + i * 4.0, y), RIPPLE, 1.0)
-	var fs := (_float.size if _float != null else Vector2(8, 8)) * SCALE
+	var scale_now := lerpf(WaterRead.FLOAT_SCALE, SCALE, _near())
+	var fs := (_float.size if _float != null else Vector2(8, 8)) * scale_now
 	var bob := roundf(sin(_time * 3.0)) if state == State.WAIT and _dip <= 0.0 else 0.0
 	var sunk := 0.0
 	if state == State.WAIT and _dip > 0.0:
@@ -281,7 +302,7 @@ func _draw() -> void:
 		var src: Rect2 = _float.frames[frame]
 		var show_h := clampf(water_y - top.y, 0.0, fs.y)
 		if show_h > 0.0:
-			draw_texture_rect_region(_float.texture, Rect2(top.round(), Vector2(fs.x, show_h)), Rect2(src.position, Vector2(src.size.x, show_h / SCALE)))
+			draw_texture_rect_region(_float.texture, Rect2(top.round(), Vector2(fs.x, show_h)), Rect2(src.position, Vector2(src.size.x, show_h / scale_now)))
 	var font := ThemeDB.fallback_font
 	if state == State.WAIT and _note_left > 0.0:
 		_word(font, _note, Vector2(c.x, c.y - reach() * 0.8 - 6.0), 9, _note_color)
@@ -301,7 +322,7 @@ func _draw() -> void:
 			_check_mark(spot, clampf(_left / window, 0.0, 1.0))
 			var pad := _pad()
 			if pad != null and pad.uses_buttons():
-				var glyph := ButtonGlyph.for_action("ui_accept")
+				var glyph := ButtonGlyph.for_action("ui_accept", "", ButtonGlyph.box_style())
 				if glyph != null:
 					var gs := glyph.get_size()
 					draw_texture(glyph, Vector2(spot.x + 10.0, spot.y - gs.y / 2.0).round())

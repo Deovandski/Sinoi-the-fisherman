@@ -3,8 +3,9 @@ extends SceneTree
 ## that reaches 1 m (and their Hash versions), netting fills the meter and a
 ## splash drains it; Read the Water's signs are the same for the same spot and
 ## day, a pick where they meet is a good read, harder water has fewer and
-## fainter signs, it's offered once per spot a day, and a good read eases the
-## first section only.
+## fainter signs, it's offered once per spot a day (never before a new game's
+## first fish, #1068), the float is cast where he picked and comes closer from
+## there, and a good read eases the first section only.
 
 var _failures := 0
 
@@ -16,6 +17,8 @@ func _init() -> void:
 	_test_good_read()
 	_test_harder_water()
 	_test_once_a_day()
+	_test_not_before_the_first_fish()
+	_test_cast_where_he_picked()
 	_test_first_section_eased()
 	if _failures == 0:
 		print("NET IT AND WATER READ OK")
@@ -113,6 +116,42 @@ func _test_once_a_day() -> void:
 	_check(WaterRead.due({"play": {"day": 9}}, k), "another game reads its own")
 	save.play.day = 10
 	_check(WaterRead.due(save, WaterRead.key(10, {"place": "Gandew", "kind": "river", "spot": "", "water": "F2"})), "the next day it reads again")
+
+
+func _test_not_before_the_first_fish() -> void:
+	var save := {"play": {"day": 1, "guide": FirstCatch.NEW}}
+	_check(not WaterRead.taught(save), "a new game's first trip doesn't read the water")
+	FirstCatch.started(save)
+	_check(not WaterRead.taught(save), "nor any trip before the first fish")
+	FirstCatch.done(save)
+	_check(WaterRead.taught(save), "after it, it does")
+	_check(WaterRead.taught({"play": {}}), "and so does a game with no guide in it")
+
+
+func _test_cast_where_he_picked() -> void:
+	var read := WaterRead.new()
+	read.size = Vector2(120, 120)
+	var said := []
+	read.landed.connect(func(ok): said.append(["landed", ok]))
+	read.chose.connect(func(ok): said.append(["chose", ok]))
+	read.start("1|Sanbi|shore|sanbi_docks|", 0.2)
+	read.pick(read.roll.hold)
+	for i in 120:
+		read._process(1.0 / 60.0)
+	_check(said == [["landed", true], ["chose", true]], "a pick: the float lands, then the wait starts (%s)" % str(said))
+	var watch := BiteWatch.new()
+	watch.size = Vector2(120, 120)
+	watch.start_wait(Vector2(0.25, 0.75))
+	_check(watch.float_spot() == Vector2(30, 90), "the float starts where he cast it (%s)" % watch.float_spot())
+	watch.tick(BiteWatch.CLOSER_TIME)
+	_check(watch.float_spot() == Vector2(60, 60), "and comes closer to the middle (%s)" % watch.float_spot())
+	watch.start_wait(Vector2(0.25, 0.75))
+	watch.bite(4.0)
+	_check(watch.float_spot() == Vector2(60, 60), "a bite finds it in the middle")
+	watch.start_wait()
+	_check(watch.float_spot() == Vector2(60, 60), "with no cast it's in the middle from the start")
+	read.free()
+	watch.free()
 
 
 func _test_first_section_eased() -> void:

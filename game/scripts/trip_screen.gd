@@ -128,8 +128,9 @@ func _ready() -> void:
 	_float_watch.missed.connect(_on_missed)
 	_water_read = WaterRead.new()
 	_stage.box_view().add_child(_water_read)
+	_water_read.landed.connect(_on_cast)
 	_water_read.chose.connect(_on_water_read)
-	_water_read.skipped.connect(_on_water_read.bind(false))
+	_water_read.skipped.connect(_on_water_skipped)
 	_sky.kind = _weather()
 	_sky.always = SpotCatalog.spot(str(_trip.get("spot", ""))).get("always", [])   # Endlessfog's fog (#838)
 	_scene.weather = _sky.kind
@@ -716,23 +717,38 @@ func _next_fish() -> void:
 	_scene.waiting = true
 	# Read the Water (#740): before the first cast at a spot each day. It can
 	# always be skipped; a good read brings the bite sooner and eases the
-	# first section (Deovandski, 2026-12-18).
+	# first section (Deovandski, 2026-12-18). Not before a new game's first
+	# fish (#1068): that day's spots count as read, so it comes the next day
+	# or at the next spot, never in the middle of the first trip.
 	var read_key := WaterRead.key(int(_save.play.get("day", 1)), _trip)
 	if WaterRead.due(_save, read_key):
 		WaterRead.mark(_save, read_key)
-		_water_read.start(read_key, WaterRead.difficulty_for(night, _hash_band()))
-		return
+		if WaterRead.taught(_save):
+			_water_read.start(read_key, WaterRead.difficulty_for(night, _hash_band()))
+			return
 	_float_watch.helpers = BiteWatch.helps(_save)   # the red X and the green check (#882)
 	_float_watch.start_wait()
 
 
-## The water read (or skipped, `good` false): then he waits for the bite.
+## His float lands where he picked (#1068): a splash, and a chime for a good read.
+func _on_cast(good: bool) -> void:
+	Sound.play("splash")
+	if good:
+		Sound.play("hit")
+
+
+## The water read: he has cast where he picked, and the wait for the bite
+## starts with the float there (#1068).
 func _on_water_read(good: bool) -> void:
 	if good:
 		var rules: Dictionary = TimeKeeper.rules().get("water_read", {})
 		_wait_left *= float(rules.get("wait", 0.6))
 		_read_ease = float(rules.get("ease", 0.1))
-		Sound.play("hit")
+	_float_watch.helpers = BiteWatch.helps(_save)
+	_float_watch.start_wait(_water_read.picked)
+
+
+func _on_water_skipped() -> void:
 	_float_watch.helpers = BiteWatch.helps(_save)
 	_float_watch.start_wait()
 
@@ -1788,7 +1804,9 @@ func pad_waits() -> bool:
 ## The button strip: only what works now.
 func prompts() -> Array:
 	if _water_read.is_open():
-		return [["move", tr("Move")], ["ui_accept", tr("Select")], ["ui_cancel", tr("Skip")]]
+		if _water_read.state != WaterRead.State.READING:
+			return []   # the float is on its way
+		return [["move", tr("Move")], ["ui_accept", tr("Cast here")], ["ui_cancel", tr("Skip")]]
 	if _float_watch.is_biting():
 		return [["ui_accept", tr("Hook it!")]]
 	var out := [["move", tr("Move")]]

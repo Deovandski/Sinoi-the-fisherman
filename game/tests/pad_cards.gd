@@ -6,6 +6,8 @@ extends Node
 ##   and gives it back when it closes;
 ## - A hooks a bite even while a button has the focus;
 ## - reading the water, the stick moves the cursor, never the focus, and A picks;
+## - A (or the game's own button) starts a fight from its intro card, but not
+##   while it's still held from the screen before, nor during the first-time hold;
 ## - A turns the opening story's pages, never Skip.
 
 var _failures := 0
@@ -19,6 +21,7 @@ func _ready() -> void:
 	await _cards_take_the_focus()
 	await _bite_takes_a()
 	await _water_read_keeps_the_stick()
+	await _fight_card_starts()
 	await _story_pages()
 	_pad.use("touch")
 	for p in get_node("/root/SaveManager").local_files():
@@ -105,6 +108,53 @@ func _water_read_keeps_the_stick() -> void:
 	await _press(JOY_BUTTON_A)
 	_check(read.picked != Vector2.INF and s.pressed[0] == 0, "and A picks a spot")
 	s.screen.queue_free()
+	await _frames(2)
+
+
+func _fight_card_starts() -> void:
+	for id in ["slide_guide", "beat_notes", "shadow_taps", "tempt_fish", "coral_spiral"]:
+		var s: Dictionary = await _screen()
+		var stage := FightStage.new()
+		stage.size = Vector2(180, 260)
+		s.screen.add_child(stage)
+		await _frames(1)
+		await _hold(JOY_BUTTON_A, true)   # the A that hooked the fish
+		stage.play(FightCatalog.create(id, stage.pad_side(), {"seed": 1}, 0.3), {"title": "Karkoi", "hold": 0.3})
+		await _frames(3)
+		_check(stage.intro_showing(), "%s's card: an A still held from before doesn't start it" % id)
+		await _hold(JOY_BUTTON_A, false)
+		var before: int = s.pressed[0]   # the button behind had that first A
+		await _press(JOY_BUTTON_A)
+		_check(stage.intro_showing(), "%s's card: nor a press during the first-time hold" % id)
+		while stage.holding():
+			await _frames(1)
+		await _frames(2)
+		_check(stage.intro_showing(), "%s's card: it waits once the hold is over" % id)
+		var own := _start_button(stage)
+		if own == JOY_BUTTON_A:
+			await _press(own)
+		else:
+			# Read straight from the controller, and none is connected here.
+			_pad.fake["button%d" % own] = true
+			await _frames(2)
+			_pad.fake.erase("button%d" % own)
+		_check(not stage.intro_showing(), "%s's card: then a press starts the fight" % id)
+		_check(s.pressed[0] == before, "%s's card: and presses nothing behind it" % id)
+		s.screen.queue_free()
+		await _frames(2)
+
+
+## A game's own button where it has one, else A.
+func _start_button(stage: FightStage) -> int:
+	var own := stage.mode.pad_buttons()
+	return JOY_BUTTON_A if own.is_empty() else own[0]
+
+
+func _hold(button: int, down: bool) -> void:
+	var e := InputEventJoypadButton.new()
+	e.button_index = button
+	e.pressed = down
+	Input.parse_input_event(e)
 	await _frames(2)
 
 

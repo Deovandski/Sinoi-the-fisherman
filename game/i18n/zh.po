@@ -2115,6 +2115,9 @@ msgstr "赞福库木雕"
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "在任何有水的地方抛竿，钓上一条鱼。"
 
+msgid "Cast here"
+msgstr "抛在这里"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "往鱼群里抛竿！"
@@ -2122,6 +2125,9 @@ msgstr "往鱼群里抛竿！"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "抛竿距离"
+
+msgid "Cast where the signs meet"
+msgstr "抛向迹象交汇的地方"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
@@ -3374,8 +3380,8 @@ msgstr "在这里吃马上恢复体力，或者带份小吃去下次钓鱼。"
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "钓鱼时吃：体力 +%d%%。"
 
-msgid "Eat the food"
-msgstr "吃掉食物"
+msgid "Eat the bait"
+msgstr "吃掉鱼饵"
 
 msgid "eBooks on Amazon"
 msgstr "亚马逊电子书"
@@ -10169,8 +10175,8 @@ msgid "Steer Past the Ptaina"
 msgstr "绕过普泰纳"
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
-msgstr "用框下面的箭头操控鱼。吃掉食物来填满鱼线，让尾迹变长。从一边游出去，会从另一边回来。别咬到自己的尾迹。"
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgstr "用框下面的箭头操控鱼。吃掉鱼饵来填满鱼线，让尾迹变长。从一边游出去，会从另一边回来。别咬到自己的尾迹。"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -10799,6 +10805,9 @@ msgstr "最大的渔获"
 
 msgid "The biggest single fish wins."
 msgstr "单条最大的鱼获胜。"
+
+msgid "The bite comes sooner"
+msgstr "鱼会更快上钩"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -12365,9 +12374,6 @@ msgstr "地点"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "西诺伊今晚睡在哪里？"
-
-msgid "Where seams, foam and shade meet"
-msgstr "水流交界、泡沫与阴影交汇处"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

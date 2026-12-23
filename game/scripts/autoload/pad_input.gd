@@ -182,6 +182,11 @@ func _input(event: InputEvent) -> void:
 		if back != null and back.go_back_in_game() != "none":
 			get_viewport().set_input_as_handled()
 			return
+	if _box_has_buttons() and _is_menu_move(event):
+		# Not for the button that still has the focus from the wait: A opened the
+		# backpack in the middle of a fight.
+		get_viewport().set_input_as_handled()
+		return
 	if not uses_buttons() or _fighting():
 		return
 	_keep_in_panel()   # a card that opened since the last frame
@@ -897,6 +902,17 @@ func fight_running() -> bool:
 		if (stage as FightStage).playing_now():
 			return true
 	return false
+
+
+## True while the buttons are only the fight box's: a fight runs (or its card
+## waits), nothing is open over it, and it isn't over (`held`).
+func _box_has_buttons() -> bool:
+	if not uses_buttons() or not _fighting() or TopPanel.find(get_tree()) != null:
+		return false
+	for stage in get_tree().get_nodes_in_group("fight_stage"):
+		if (stage as FightStage).playing_now() and (stage as FightStage).held:
+			return false
+	return true
 
 
 ## The screen's menus are open over a fight: the fingers rest, and the d-pad,

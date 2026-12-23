@@ -8,6 +8,13 @@ extends Control
 ## a little easier (Deovandski, 2026-12-18: both). It can always be skipped.
 ## Sinoi's Wozefaries blood senses fish and weather (Characters.md).
 ##
+## Deovandski's playtest of 2026-12-22 (#1068): "it's almost like I was playing
+## a different game for a little bit and then it suddenly flipped back into
+## watching the tackle on top of the water". So the pick is his cast: the float
+## drops where he picked, the words say what a good read gives, and Watch the
+## Float carries on from that very spot (BiteWatch.start_wait()). A new game's
+## first trips skip it until his first fish (taught()): one new thing at a time.
+##
 ## The signs are a seeded roll of the day and the spot (#636): the same day
 ## at the same spot reads the same in every game. Harder (at night, on water
 ## high on Hash fish): fewer signs, fainter, and a decoy or two.
@@ -22,7 +29,8 @@ extends Control
 ##   read.skipped.connect(...)
 ##   read.start(WaterRead.key(day, trip), WaterRead.difficulty_for(night, band))
 
-signal chose(good: bool)
+signal landed(good: bool)   # his float hits the water where he picked
+signal chose(good: bool)    # and, a moment later, the wait starts
 signal skipped
 
 enum State { IDLE, READING, SHOWN }
@@ -34,7 +42,9 @@ const FOAM := Color("eef6fa")        # FightMode.WHITE
 const GREEN := Color("06d6a0")       # FightMode.GREEN
 const RED := Color("ef476f")         # FightMode.RED
 const GOLD := Color("ffd166")        # FightMode.GOLD
-const SHOW_TIME := 1.1
+const SHOW_TIME := 1.6
+const DROP_TIME := 0.35              # the float's fall onto the picked spot
+const FLOAT_SCALE := 3.0             # the float, half as big as Watch the Float's
 const CURSOR_SPEED := 0.7            # box widths a second, at a full push
 
 var state := State.IDLE
@@ -43,8 +53,10 @@ var cursor := Vector2(0.5, 0.5)      # in the box, 0..1
 var picked := Vector2.INF
 var good := false
 var _show_left := 0.0
+var _splashed := false
 var _time := 0.0
 var _skip: Button
+var _float: Sheet
 
 
 func _init() -> void:
@@ -55,6 +67,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	_float = Sheet.open("res://assets/placeholder/" + str(Styles.skin("bobber").get("art", "fx/bobber")))
 	_skip = UiParts.small_button(tr("Skip"), skip)
 	_skip.focus_mode = Control.FOCUS_NONE   # A picks on the water, B skips
 	_skip.set_meta("no_pad_focus", true)
@@ -75,6 +88,12 @@ static func key(day: int, trip: Dictionary) -> String:
 static func due(save: Dictionary, k: String) -> bool:
 	var r: Dictionary = save.play.get("water_read", {})
 	return int(r.get("day", 0)) != int(save.play.get("day", 1)) or not (r.get("spots", []) as Array).has(k)
+
+
+## Whether he's ready for it (#1068): not before a new game's first fish, so
+## the first thing he learns is the bite.
+static func taught(save: Dictionary) -> bool:
+	return FirstCatch.stage(save) == FirstCatch.DONE
 
 
 ## Kept in the save (only today's), so a new game or another save reads its own.
@@ -174,6 +193,7 @@ func pick(at: Vector2) -> void:
 	good = is_good(roll, at, 1.3 if AccessSettings.generous else 1.0)
 	state = State.SHOWN
 	_show_left = SHOW_TIME
+	_splashed = false
 	if _skip != null:
 		_skip.visible = false
 	queue_redraw()
@@ -194,6 +214,9 @@ func _process(delta: float) -> void:
 			cursor = (cursor + (pad.stick(1) as Vector2) * CURSOR_SPEED * delta).clamp(Vector2(0.02, 0.02), Vector2(0.98, 0.98))
 	elif state == State.SHOWN:
 		_show_left -= delta
+		if not _splashed and _show_left <= SHOW_TIME - (0.0 if AccessSettings.calm else DROP_TIME):
+			_splashed = true
+			landed.emit(good)
 		if _show_left <= 0.0:
 			state = State.IDLE
 			visible = false
@@ -241,21 +264,22 @@ func _draw() -> void:
 		var hold: Vector2 = (roll.hold as Vector2) * size
 		var r := float(roll.radius) * minf(size.x, size.y)
 		draw_arc(hold, r, 0.0, TAU, 32, Color(GREEN, 0.9 if good else 0.5), 1.0)
-		var p := picked * size
-		_mark(p, GREEN if good else RED)
+		_draw_cast(picked * size, GREEN if good else RED)
 		_word(font, tr("Fish hold here!") if good else tr("Not there"), Vector2(size.x / 2.0, 12.0), 9, GREEN if good else RED)
+		if good:
+			_lines(font, tr("The bite comes sooner"), 22.0, 7, FOAM)
 		return
 	_word(font, tr("Read the water"), Vector2(size.x / 2.0, 11.0), 9, GOLD)
-	_lines(font, tr("Where seams, foam and shade meet"), 21.0, 7, FOAM)
+	_lines(font, tr("Cast where the signs meet"), 21.0, 7, FOAM)
 	var pad := _pad()
 	if pad != null and pad.uses_buttons():
 		var c := cursor * size
 		draw_arc(c, 5.0, 0.0, TAU, 16, Color("181425"), 3.0)
 		draw_arc(c, 5.0, 0.0, TAU, 16, GOLD, 1.0)
-		var glyph := ButtonGlyph.for_action("ui_accept")
+		var glyph := ButtonGlyph.for_action("ui_accept", "", ButtonGlyph.box_style())
 		if glyph != null:
 			draw_texture(glyph, (c + Vector2(8.0, -glyph.get_size().y / 2.0)).round())
-		var back := ButtonGlyph.for_action("ui_cancel")
+		var back := ButtonGlyph.for_action("ui_cancel", "", ButtonGlyph.box_style())
 		if back != null and _skip != null and _skip.visible:
 			draw_texture(back, (_skip.position + Vector2(-back.get_size().x - 2.0, (_skip.size.y - back.get_size().y) / 2.0)).round())
 
@@ -288,10 +312,19 @@ func _draw_sign(s: Dictionary) -> void:
 			draw_arc(at, r, 0.0, TAU, 24, Color(SEAM, alpha * 0.8), 1.0)
 
 
-func _mark(at: Vector2, color: Color) -> void:
-	draw_circle(at, 2.0, Color("181425"))
-	draw_circle(at, 1.0, color)
-	draw_arc(at, 4.0, 0.0, TAU, 16, color, 1.0)
+## His cast (#1068): the float drops onto the spot he picked, then sits there
+## with the rings spreading, where Watch the Float picks it up.
+func _draw_cast(at: Vector2, color: Color) -> void:
+	var gone := SHOW_TIME - _show_left
+	var fall := 1.0 if AccessSettings.calm else clampf(gone / DROP_TIME, 0.0, 1.0)
+	if fall >= 1.0:
+		var k := clampf((gone - DROP_TIME) / 0.6, 0.0, 1.0)
+		draw_arc(at, 9.0 + 9.0 * k, 0.0, TAU, 24, Color(color, 1.0 - 0.5 * k), 1.0)
+	if _float == null or _float.texture == null:
+		return
+	var fs := _float.size * FLOAT_SCALE
+	var top := at - fs / 2.0 - Vector2(0.0, (1.0 - fall * fall) * (at.y + fs.y))
+	draw_texture_rect_region(_float.texture, Rect2(top.round(), fs), _float.frames[_float.frame_at("bob", _time)])
 
 
 ## Words centred on `at` (their baseline), shrunk to fit the box.
