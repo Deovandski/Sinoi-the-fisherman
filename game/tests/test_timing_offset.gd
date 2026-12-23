@@ -17,6 +17,7 @@ func _initialize() -> void:
 	_test_beat_notes()
 	_test_shadow_taps()
 	_test_words()
+	_test_slider()
 	AccessSettings.reset()
 	print("TIMING OFFSET: %s (%d failures)" % ["OK" if _failures == 0 else "FAILED", _failures])
 	quit(1 if _failures > 0 else 0)
@@ -116,6 +117,26 @@ func _test_shadow_taps() -> void:
 	_check(is_equal_approx(s.call("_back"), speed * 0.1), "the shadows are looked at 100 ms back")
 	AccessSettings.timing_offset = 0
 	_check(s.call("_back") == 0.0, "no offset, no shift")
+
+
+## The slider saves once a drag is let go, and at every step of a controller
+## or the arrow keys, which never drag (their offset used to be lost).
+func _test_slider() -> void:
+	var slider := HSlider.new()
+	root.add_child(slider)   # out of the tree a slider tells nobody
+	slider.min_value = -200
+	slider.max_value = 200
+	var saves := [0]
+	SettingsPanel._when_set(slider, func(): saves[0] += 1)
+	slider.value = 20
+	_check(saves[0] == 1, "a step without a drag saves")
+	slider.drag_started.emit()
+	slider.value = 40
+	slider.value = 60
+	_check(saves[0] == 1, "a drag under way doesn't")
+	slider.drag_ended.emit(true)
+	_check(saves[0] == 2, "letting go does")
+	slider.free()
 
 
 func _test_words() -> void:

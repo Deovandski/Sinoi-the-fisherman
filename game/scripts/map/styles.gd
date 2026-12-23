@@ -156,9 +156,7 @@ static func device() -> Dictionary:
 static func _remember(save: Dictionary) -> void:
 	_device = _record(save).duplicate(true)
 	_device_from = device_path
-	var file := FileAccess.open(device_path, FileAccess.WRITE)
-	if file != null:
-		file.store_string(JSON.stringify(_device, "  "))
+	SafeFile.write(device_path, JSON.stringify(_device, "  "))
 
 
 static func owns(save: Dictionary, id: String) -> bool:

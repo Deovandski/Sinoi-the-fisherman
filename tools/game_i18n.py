@@ -191,6 +191,18 @@ def cmd_build(check: bool) -> int:
                 stale.append(path.name)
             else:
                 path.write_text(text, encoding="utf-8")
+    wrong = []
+    for lang in LANGUAGES:
+        done = translations(lang)
+        for e in pot_entries():
+            t = done.get(key(e))
+            if not t:
+                continue
+            wants = [placeholders(unescape(e["id"]))] + ([placeholders(unescape(e["plural"]))] if e.get("plural") else [])
+            wrong += [f"{lang}: placeholders differ: {f[:60]}" for f in (t if isinstance(t, list) else [t]) if placeholders(unescape(f)) not in wants]
+    if wrong:
+        print("\n".join(wrong))
+        return 1
     if stale:
         print("out of step with messages.pot: " + ", ".join(stale) + ". Run python3 tools/game_i18n.py build and commit.")
         return 1
@@ -256,10 +268,11 @@ def cmd_apply(path: str) -> int:
                 print(f"{lang} needs {nplurals(lang)} plural forms: {item['id'][:60]}")
                 bad += 1
                 continue
-            for f in forms:
-                if placeholders(f) != placeholders(item["id"]) and placeholders(f) != placeholders(item["plural"]):
-                    print(f"placeholders differ: {item['id'][:60]} -> {f[:60]}")
-                    bad += 1
+            wrong = [f for f in forms if placeholders(f) != placeholders(item["id"]) and placeholders(f) != placeholders(item["plural"])]
+            if wrong:
+                print(f"placeholders differ: {item['id'][:60]} -> {wrong[0][:60]}")
+                bad += 1
+                continue
             done[k] = [escape(f) for f in forms]
         else:
             if placeholders(t) != placeholders(item["id"]):

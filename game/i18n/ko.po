@@ -3041,6 +3041,9 @@ msgstr "깊’은’물’…큰’놈’있’겠’어’"
 msgid "Delete"
 msgstr "삭제"
 
+msgid "Delete this picture?"
+msgstr "이 사진을 지울까요?"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "정신 혼미"
@@ -3079,9 +3082,6 @@ msgstr "Deo 검토"
 
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
 msgstr "왕좌에 앉은 Deovandski, 노란 용포를 입고 파란 옷의 시종 둘 사이에"
-
-msgid "deovandski.com"
-msgstr "deovandski.com"
 
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
@@ -5526,8 +5526,8 @@ msgstr "%s에서."
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr "%s: 무엇이든 %s%%, 조우 %s%%, 징조 %s%%, 전설 %s%%, 발견 %s%%"
 
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr "싸울 때는 {btn:stick1}(으)로 손가락 1을, {btn:stick2}(으)로 손가락 2를 움직여요. 싸움 밖에서는 {btn:stick2}이(가) 포인터를 움직여요. 아래 버튼을 누른 뒤 새 버튼을 누르세요."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
+msgstr "싸울 때는 {btn:stick1}(으)로 손가락 1을, {btn:stick2}(으)로 손가락 2를 움직여요. 싸움 밖에서는 {btn:stick2}(으)로 목록을 스크롤하고 지도를 움직여요. 아래 버튼을 누른 뒤 새 버튼을 누르세요."
 
 #. data/itanema.json: gifts.doll_gandew.about
 msgid "In a heavy overdress that shines in the sun."
@@ -5764,6 +5764,9 @@ msgstr "궁금해하는 것 같다…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "배가 불렀어요. 배를 문질러 달라고 벌러덩 누워요. 내일 또 먹을지도 몰라요."
+
+msgid "It's gone for good."
+msgstr "영영 사라져요."
 
 msgid "It's in your quests now."
 msgstr "이제 퀘스트에 있어요."
@@ -7907,6 +7910,9 @@ msgstr "퍼펙트!"
 msgid "Performance"
 msgstr "성능"
 
+msgid "Personal Website"
+msgstr "개인 웹사이트"
+
 msgid "Photo album"
 msgstr "사진 앨범"
 
@@ -8408,6 +8414,9 @@ msgstr "산비, 피히, 프타이나에서 짜낸 기름. 맥주, 음식, 윤활
 #, c-format
 msgid "Repair (%s): %s"
 msgstr "수리 (%s): %s"
+
+msgid "Replace this game?"
+msgstr "이 게임을 바꿀까요?"
 
 msgid "Report issue"
 msgstr "문제 보고"
@@ -11172,6 +11181,9 @@ msgstr "상대가 이겼다"
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr "길 앞쪽 모래가 일렁이더니 잠잠해져요. 샌드 웜이 그곳에 묻혀 누군가 위로 지나가기를 기다리고 있어요."
+
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
+msgstr "가져오는 세이브가 지금 세이브를 대신해요. 나중에 다시 필요할 수도 있다면 먼저 사본을 내보내세요."
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)

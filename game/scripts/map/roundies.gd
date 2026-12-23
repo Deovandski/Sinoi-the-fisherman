@@ -141,6 +141,15 @@ static func keep(save: Dictionary, id: String) -> void:
 	Achievements.add_to_set(save, "trinkets", id)
 
 
+## The roll for the next fish Sinoi gives at `place` today: the same in every
+## game for the day, the place and how many he has given (#636), so loading the
+## game again doesn't bring a better thank-you.
+static func gift_rng(save: Dictionary, place: String) -> RandomNumberGenerator:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("roundie-gift|%d|%s|%d" % [_day(save), place, int(visit(save, place).given)])
+	return rng
+
+
 ## Gives the Roundie at Sinoi's place one fish (its catch data from the
 ## backpack: "value" is what it was worth). Returns {"ok", "trinket"} (""
 ## when it just eats it happily). The caller takes the fish out of the bag.

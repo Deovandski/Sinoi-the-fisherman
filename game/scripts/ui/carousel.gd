@@ -9,9 +9,10 @@ extends VBoxContainer
 ##   add_child(c)                       # give it a size (anchors or a container)
 ##
 ## - ‹ and › at the sides of the page, and a dot per page under it (a dot
-##   is a button: it goes to its page). The ends don't wrap round.
+##   is a button: it goes to its page). The ends loop: on from the last page
+##   is the first, back from the first is the last (Deovandski, 2026-12-22).
 ## - Swipe left or right on the page.
-## - A controller: L1/R1 anywhere on the screen (unless a panel is open over
+## - A controller: L2/R2 (every carousel's, #836) anywhere on the screen (unless a panel is open over
 ##   it), with their glyphs on ‹ and ›; the d-pad reaches ‹, › and the page's
 ##   own buttons. Arabic turns the arrows round with the reading direction.
 ## - A page taller than its room scrolls inside it.
@@ -30,6 +31,7 @@ var _prev: Button
 var _next: Button
 var _dots: HBoxContainer
 var _press_at := Vector2(-1, -1)
+var _pulled := {}              # trigger -> pulled past halfway
 
 
 func _init() -> void:
@@ -94,9 +96,10 @@ func go(n: int) -> void:
 	changed.emit(index)
 
 
-## One page on, -1 or 1, the way the reader reads.
+## One page on, -1 or 1, the way the reader reads. Loops at the ends.
 func turn(step: int) -> void:
-	go(index + step)
+	if not _pages.is_empty():
+		go(posmod(index + step, _pages.size()))
 
 
 func _arrow(text: String, step: int) -> Button:
@@ -112,7 +115,7 @@ func _arrow(text: String, step: int) -> Button:
 	return b
 
 
-## A step on screen (left -1, right 1: L1/R1, a swipe) as a step through the
+## A step on screen (left -1, right 1: L2/R2, a swipe) as a step through the
 ## pages: in Arabic the next page is to the left.
 func _visual(step: int) -> int:
 	return -step if is_layout_rtl() else step
@@ -121,9 +124,9 @@ func _visual(step: int) -> int:
 func _refresh() -> void:
 	if _prev == null:
 		return
-	# The arrow that leads nowhere fades and can't be pressed.
-	_prev.disabled = index == 0
-	_next.disabled = index == _pages.size() - 1
+	# With a single page there's nowhere to turn: the arrows fade and can't be pressed.
+	_prev.disabled = _pages.size() < 2
+	_next.disabled = _pages.size() < 2
 	for i in _dots.get_child_count():
 		var dot := _dots.get_child(i) as Button
 		var style := StyleBoxFlat.new()
@@ -134,15 +137,15 @@ func _refresh() -> void:
 	_shoulder_glyphs()
 
 
-## With a controller, the left arrow carries L1 and the right one R1 (in
+## With a controller, the left arrow carries L2 and the right one R2 (in
 ## Arabic the left one is ›).
 func _shoulder_glyphs() -> void:
 	var pad := get_node_or_null("/root/PadInput")
 	var on: bool = pad != null and pad.uses_buttons()
 	var left := _next if is_layout_rtl() else _prev
 	var right := _prev if is_layout_rtl() else _next
-	left.icon = ButtonGlyph.tex(["button", JOY_BUTTON_LEFT_SHOULDER]) if on else null
-	right.icon = ButtonGlyph.tex(["button", JOY_BUTTON_RIGHT_SHOULDER]) if on else null
+	left.icon = ButtonGlyph.tex(["axis", JOY_AXIS_TRIGGER_LEFT]) if on else null
+	right.icon = ButtonGlyph.tex(["axis", JOY_AXIS_TRIGGER_RIGHT]) if on else null
 	left.text = "" if on else "‹"
 	right.text = "" if on else "›"
 
@@ -154,16 +157,17 @@ func _ready() -> void:
 		pad.glyphs_changed.connect(_shoulder_glyphs)
 
 
-## L1 and R1 turn the page wherever the focus is, unless a panel is over it.
+## L2 and R2 turn the page, one a pull, wherever the focus is, unless a panel
+## is over it.
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or not (event is InputEventJoypadButton and event.pressed):
+	if not (event is InputEventJoypadMotion) or not event.axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
 		return
-	if event.button_index != JOY_BUTTON_LEFT_SHOULDER and event.button_index != JOY_BUTTON_RIGHT_SHOULDER:
+	var axis: int = event.axis
+	var was := bool(_pulled.get(axis, false))
+	_pulled[axis] = event.axis_value > 0.5 if not was else event.axis_value > 0.3
+	if was or not _pulled[axis] or not is_visible_in_tree() or TopPanel.covers(self):
 		return
-	for panel in get_tree().get_nodes_in_group("closes_on_back"):
-		if panel is CanvasItem and panel.is_visible_in_tree() and not panel.is_ancestor_of(self):
-			return
-	turn(_visual(-1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1))
+	turn(_visual(-1 if axis == JOY_AXIS_TRIGGER_LEFT else 1))
 	get_viewport().set_input_as_handled()
 
 

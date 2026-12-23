@@ -32,6 +32,7 @@ const ISO := 0.85      # the camera's scale: box pixels per pixel of water
 var target := Vector2(60, 30)
 var wind := 0.0        # sideways push for this cast (pixels at landing)
 var pulling := false
+var _puller := 0        # the finger on the band (a controller's isn't number 0)
 var pull_from := Vector2.ZERO
 var pull := Vector2.ZERO   # on the water (from above), like the landing
 var drag := Vector2.ZERO   # the same pull on the screen, from where it was pressed
@@ -121,15 +122,16 @@ func tension() -> float:
 	return clampf(pull.length() / max_pull(), 0.0, 1.0) if pulling else 0.0
 
 
-func touch(_index: int, at: Vector2, pressed: bool) -> float:
+func touch(index: int, at: Vector2, pressed: bool) -> float:
 	if flying:
 		return 0.0
 	if pressed and not pulling:
 		pulling = true
+		_puller = index
 		pull_from = at
 		pull = Vector2.ZERO
 		drag = Vector2.ZERO
-	elif not pressed and pulling:
+	elif not pressed and pulling and index == _puller:
 		pulling = false
 		if pull.length() < 6.0:
 			return 0.0
@@ -141,8 +143,8 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 
 
 func _step(delta: float, fingers: Dictionary) -> float:
-	if pulling and fingers.has(0):
-		drag = ((fingers[0] as Vector2) - pull_from).limit_length(max_drag())
+	if pulling and fingers.has(_puller):
+		drag = ((fingers[_puller] as Vector2) - pull_from).limit_length(max_drag())
 		pull = pull_for(drag)
 	if flying:
 		_flight += delta

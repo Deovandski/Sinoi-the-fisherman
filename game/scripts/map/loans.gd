@@ -113,8 +113,9 @@ static func _reduce_forway(save: Dictionary, pearls: int) -> void:
 		ForwayDebt.paid(save)   # the clock starts again (issue #327)
 	if f.owed < 0.5:
 		var was_default := ForwayDebt.in_default(save)
+		var same_day := int(f.get("since_day", 0)) >= int(save.play.get("day", 1))
 		loans(save).forway = {}
-		ForwayDebt.paid_off(save, was_default)
+		ForwayDebt.paid_off(save, was_default, same_day)
 
 
 ## What he has paid Forway on this loan so far, at the embassy and through

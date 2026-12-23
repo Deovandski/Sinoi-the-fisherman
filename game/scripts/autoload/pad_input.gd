@@ -19,11 +19,9 @@ extends Node
 ##    d-pad or stick moves it, A presses, and B (or Esc) is back, through
 ##    BackNav (#108). Touch again and the focus lets go.
 ##
-## 4. A pointer for the screens made for a finger (the world map, the
-##    backpack's drag and drop, the zone map): outside a fight the right stick
-##    moves it and RB (or RT) clicks, holding it drags. It's finger 2's stick
-##    and button, so it feels the same in and out of a fight. A on a screen
-##    with nothing to focus (a story page) taps its middle.
+## 4. No pointer (#560): outside a fight the right stick scrolls lists and pans
+##    the map, and a drag and drop has its own controller mode (HANDLES). A on
+##    a screen with nothing to focus (a story page) taps its middle.
 ##
 ## The bindings are here, in one table, so a Steam Input layout (#518) can
 ## follow them.
@@ -155,6 +153,7 @@ func _input(event: InputEvent) -> void:
 			return
 	if not uses_buttons() or _fighting():
 		return
+	_keep_in_panel()   # a card that opened since the last frame
 	if event.is_action_pressed("ui_accept") and not event.is_echo():
 		var owner := _focus_owner()
 		if owner != null and owner.has_meta(HANDLES):
@@ -182,7 +181,7 @@ func _input(event: InputEvent) -> void:
 	# A direction goes to the button that way (issue #556): worked out here,
 	# just before Godot moves the focus, as the focused control's neighbour.
 	for dir in DIRECTIONS:
-		if event.is_action_pressed(dir):
+		if event.is_action_pressed(dir, true):   # a held key repeats: each step is aimed too
 			aim(_focus_owner(), dir)
 			break
 
@@ -195,6 +194,7 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not uses_buttons() or _fighting():
 		return
+	_keep_in_panel()
 	var move := stick(2)
 	if move == Vector2.ZERO:
 		return
@@ -301,6 +301,7 @@ func _set_kind(now: String) -> void:
 	elif not uses_buttons() and was_buttons:
 		_allow_focus(get_tree().root, false)
 		get_viewport().gui_release_focus()
+		_covered.clear()
 	kind_changed.emit(kind)
 
 
@@ -393,19 +394,33 @@ func load_controls() -> void:
 
 
 func save_controls() -> void:
-	var f := FileAccess.open(CONTROLS_PATH, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style, "hold_to_play": hold_to_play, "aim_assist": aim_assist}, "\t"))
-		f.close()
+	SafeFile.write(CONTROLS_PATH, JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style, "hold_to_play": hold_to_play, "aim_assist": aim_assist}, "\t"))
 
 
 ## Gives `action` this one controller input or key ("pad" or "key"), in place
-## of what it had, and saves it.
+## of what it had, and saves it. One that another action of the same kind (the
+## two fingers, or the menus' actions) already uses is swapped: that action
+## gets what this one had, so no button does two things at once.
 func remap(action: String, device: String, input: Variant) -> void:
+	var had: Array = (bindings[action][device] as Array).filter(func(i): return not _same_input(i, input))
+	for other in ACTIONS:
+		if other == action or str(other).begins_with("finger_") != action.begins_with("finger_"):
+			continue
+		var theirs: Array = bindings[other][device]
+		var left := theirs.filter(func(i): return not _same_input(i, input))
+		if left.size() < theirs.size():
+			bindings[other][device] = left if not left.is_empty() else had.duplicate(true)
 	bindings[action][device] = [input]
 	_apply()
 	save_controls()
 	glyphs_changed.emit()
+
+
+## The same button, trigger or key (a saved file's numbers come back as floats).
+static func _same_input(a: Variant, b: Variant) -> bool:
+	if a is Array and b is Array:
+		return str(a[0]) == str(b[0]) and int(a[1]) == int(b[1])
+	return not (a is Array) and not (b is Array) and int(a) == int(b)
 
 
 ## "auto" or one of ButtonGlyph.STYLES (Settings › Controls › Button style).
@@ -640,10 +655,35 @@ func neighbour(from: Control, side: int) -> Control:
 	return best
 
 
-## Where focus may go: the newest open panel, else the screen.
+## Where focus may go: the newest open panel or card, else the screen.
 func _scope() -> Node:
-	var panels := get_tree().get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and (n as CanvasItem).is_visible_in_tree())
-	return panels.back() if not panels.is_empty() else get_tree().current_scene
+	var top := TopPanel.find(get_tree())
+	return top if top != null else get_tree().current_scene
+
+
+var _covered: Array[WeakRef] = []   # what had the focus under each open panel
+
+
+## Keeps the focus out of what an open panel or card covers: it's let go when
+## one opens over it (A pressed the buttons behind a road event), and given back
+## when that closes.
+func _keep_in_panel() -> void:
+	var owner := _focus_owner()
+	if owner != null:
+		if TopPanel.covers(owner):
+			_covered.append(weakref(owner))
+			owner.release_focus()
+		elif not _covered.is_empty() and not TopPanel.holds(owner):
+			_covered.clear()
+		return
+	while not _covered.is_empty():
+		var c := _covered.back().get_ref() as Control
+		if c != null and c.is_inside_tree() and TopPanel.covers(c):
+			return
+		_covered.pop_back()
+		if c != null and c.is_inside_tree() and c.is_visible_in_tree() and c.focus_mode != Control.FOCUS_NONE:
+			c.grab_focus()
+			return
 
 
 ## Every control under `node` a controller can focus now.
@@ -749,16 +789,16 @@ func close_menu() -> void:
 
 
 ## Focuses the first button the player can reach: in the newest open panel
-## if there is one (BackNav's "closes_on_back"), else on the screen.
+## or card if there is one (TopPanel), else on the screen. A panel can name its
+## own first control with pad_first().
 ## Returns true if something took focus.
 func focus_first() -> bool:
-	var scope: Node = get_tree().current_scene
-	var panels := get_tree().get_nodes_in_group("closes_on_back").filter(func(n): return n is CanvasItem and (n as CanvasItem).is_visible_in_tree())
-	if not panels.is_empty():
-		scope = panels.back()
+	var scope := _scope()
 	if scope == null:
 		return false
-	var first := _first_focusable(scope)
+	var first: Control = scope.pad_first() if scope.has_method("pad_first") else null
+	if first == null:
+		first = _first_focusable(scope)
 	if first == null:
 		return false
 	_allow_focus(get_tree().root, true)

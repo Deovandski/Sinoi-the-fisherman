@@ -77,6 +77,7 @@ func _ready() -> void:
 	_skip.offset_right = -2
 	_skip.offset_top = 2
 	_skip.offset_bottom = 15
+	_skip.set_meta("no_pad_focus", true)   # A goes on to the next beat, as a tap does; B skips
 	add_child(_skip)
 	_go = Button.new()
 	_go.text = tr("Go on")
@@ -154,6 +155,11 @@ func advance() -> void:
 		if now() < b - 0.05:
 			_shift += b - now()
 			return
+
+
+## The legend (issue #537).
+func prompts() -> Array:
+	return [["ui_accept", tr("Go on")]] if _go.visible else [["ui_accept", tr("Next")], ["ui_cancel", tr("Skip")]]
 
 
 ## Skip, or back: straight to the warning (the ending's "Go on"); once it's

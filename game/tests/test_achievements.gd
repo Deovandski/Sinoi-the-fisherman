@@ -115,6 +115,7 @@ func _more_achievements() -> void:
 			legend_rod = str(g.id)
 	Gear.buy(save, legend_rod)
 	_check(Achievements.is_unlocked(save, "top_rod"), "the rod that lands legends (%s)" % legend_rod)
+	_bought_at_the_counter()
 	# Crafting.
 	var cb := Bags.backpack(save.play)
 	var piece := cb.add_to_hand("junk_half_eaten_fish", 0, Junk.catch_data(Junk.entry("junk_half_eaten_fish"), 1, "Sanbi"))
@@ -182,6 +183,34 @@ func _has(img: Image, colour: Color) -> bool:
 			if img.get_pixel(x, y).is_equal_approx(colour):
 				return true
 	return false
+
+
+## The market's counter is where the game buys gear, so its achievements count
+## there too, not only in Gear.buy().
+func _bought_at_the_counter() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.pearls = 1000000
+	save.play.day = 5
+	save.play.bag = str(Bags.all().back().id)
+	var bag := Bags.backpack(save.play)
+	for p in bag.pieces.duplicate():
+		bag.remove(p)
+	save.play.backpack = bag.to_dict()
+	for item in ["camp_fost_pavilion", "rod_light_sapphire", "reel_sapphire", "net_sapphire"]:
+		var counter := MarketCounter.new(save, "Sanbi")
+		var tab := MarketCounter.tab_of(item)
+		var stall: Backpack = counter.stalls[tab]
+		var piece: Dictionary = {}
+		for p in stall.pieces:
+			if str(p.item) == item:
+				piece = p
+		if piece.is_empty():   # not on today's stall: laid out for the test
+			piece = stall.add_to_hand(item)
+			piece["for_sale"] = true
+		var why := counter.move_down(piece, tab)
+		_check(why == "" and not counter.deal().is_empty(), "%s bought at the counter (%s)" % [item, why])
+	_check(Achievements.is_unlocked(save, "a_good_tent"), "A Good Tent unlocks at the market")
+	_check(Achievements.is_unlocked(save, "fully_rigged"), "Fully Rigged unlocks at the market")
 
 
 func _check(condition: bool, label: String) -> void:

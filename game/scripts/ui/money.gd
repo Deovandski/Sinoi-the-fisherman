@@ -132,9 +132,9 @@ static func relabel(b: Button, format: String, amounts: Array) -> void:
 	b.set_meta("money_format", [format, amounts])
 	words.minimum_size_changed.connect(_fit.bind(b))
 	words.resized.connect(_fit.bind(b))
-	b.resized.connect(_fit.bind(b))
 	_fit.call_deferred(b)
 	if not b.has_meta("money_fades"):
+		b.resized.connect(_fit.bind(b))
 		b.set_meta("money_fades", true)
 		b.draw.connect(_fade.bind(b))
 

@@ -198,9 +198,8 @@ func _input(event: InputEvent) -> void:
 	var pad := get_node_or_null("/root/PadInput")
 	if pad == null or not pad.uses_buttons():
 		return
-	for p in get_tree().get_nodes_in_group("closes_on_back"):
-		if p is CanvasItem and p.is_visible_in_tree() and not p.is_ancestor_of(self):
-			return
+	if TopPanel.covers(self):
+		return
 	var step := -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
 	if is_layout_rtl():
 		step = -step

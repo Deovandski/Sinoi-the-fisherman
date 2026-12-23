@@ -3041,6 +3041,9 @@ msgstr "Air’dalam’…i’kan’be’sar’ka’ta’ba’wah’"
 msgid "Delete"
 msgstr "Padam"
 
+msgid "Delete this picture?"
+msgstr "Padam gambar ini?"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Meracau"
@@ -3079,9 +3082,6 @@ msgstr "Semakan Deo"
 
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
 msgstr "Deovandski di atas takhta, berjubah naga kuning, di antara dua pembantu berbaju biru"
-
-msgid "deovandski.com"
-msgstr "deovandski.com"
 
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
@@ -5526,8 +5526,8 @@ msgstr "Di %s."
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr "%s: apa-apa sahaja %s%%, pertemuan %s%%, petanda %s%%, legenda %s%%, penemuan %s%%"
 
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr "Semasa bertarung, {btn:stick1} menggerakkan jari 1 dan {btn:stick2} jari 2. Di luar pertarungan, {btn:stick2} menggerakkan penuding. Tekan butang di bawah, kemudian butang baharu."
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
+msgstr "Semasa bertarung, {btn:stick1} menggerakkan jari 1 dan {btn:stick2} jari 2. Di luar pertarungan, {btn:stick2} menatal senarai dan menggerakkan peta. Tekan butang di bawah, kemudian butang baharu."
 
 #. data/itanema.json: gifts.doll_gandew.about
 msgid "In a heavy overdress that shines in the sun."
@@ -5764,6 +5764,9 @@ msgstr "Ia ingin tahu…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "Ia sudah kenyang. Ia berguling telentang minta digosok perut. Mungkin esok ia makan lagi."
+
+msgid "It's gone for good."
+msgstr "Ia hilang buat selamanya."
 
 msgid "It's in your quests now."
 msgstr "Ia kini dalam misi kamu."
@@ -7907,6 +7910,9 @@ msgstr "Sempurna!"
 msgid "Performance"
 msgstr "Prestasi"
 
+msgid "Personal Website"
+msgstr "Laman web peribadi"
+
 msgid "Photo album"
 msgstr "Album foto"
 
@@ -8408,6 +8414,9 @@ msgstr "Diperah daripada Sanbi, Fihi dan Ptaina. Untuk bir, dicampur dalam makan
 #, c-format
 msgid "Repair (%s): %s"
 msgstr "Baiki (%s): %s"
+
+msgid "Replace this game?"
+msgstr "Gantikan permainan ini?"
 
 msgid "Report issue"
 msgstr "Laporkan masalah"
@@ -11172,6 +11181,9 @@ msgstr "Lawan menang"
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr "Pasir beralun di hadapan jalan, kemudian diam. Seekor Sand Worm tertanam di situ, menunggu seseorang berjalan di atasnya."
+
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
+msgstr "Simpanan yang anda bawa masuk menggantikan yang ini. Eksport satu salinan dahulu jika anda mungkin mahukannya semula."
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)

@@ -718,8 +718,8 @@ func _next_fish() -> void:
 	# always be skipped; a good read brings the bite sooner and eases the
 	# first section (Deovandski, 2026-12-18).
 	var read_key := WaterRead.key(int(_save.play.get("day", 1)), _trip)
-	if WaterRead.due(read_key):
-		WaterRead.mark(read_key)
+	if WaterRead.due(_save, read_key):
+		WaterRead.mark(_save, read_key)
 		_water_read.start(read_key, WaterRead.difficulty_for(night, _hash_band()))
 		return
 	_float_watch.helpers = BiteWatch.helps(_save)   # the red X and the green check (#882)

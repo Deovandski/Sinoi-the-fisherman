@@ -21,13 +21,11 @@ var _art: Control
 var _t := 0.0
 var _tag := "idle"
 var _tag_t := 0.0
-var _rng := RandomNumberGenerator.new()
 var _talk: LandGameRun
 
 
 func _ready() -> void:
 	theme = UiTheme.build()
-	_rng.randomize()
 	_save = get_node("/root/SaveManager").data
 	_place = str(_save.get("location", Travel.start()))
 	_bag = Bags.backpack(_save.play)
@@ -209,7 +207,7 @@ func go_back() -> bool:
 
 
 func _give(piece: Dictionary) -> void:
-	var got := Roundies.give(_save, piece.get("data", {}), _rng)
+	var got := Roundies.give(_save, piece.get("data", {}), Roundies.gift_rng(_save, _place))
 	if not bool(got.ok):
 		return
 	_bag.remove(piece)

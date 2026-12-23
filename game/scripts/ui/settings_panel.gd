@@ -163,9 +163,9 @@ func _save_rows() -> void:
 	box.add_child(label(tr("Keep a copy of your game, bring one back, or start over."), 7, Color("9fc3d6"), true))
 	var row := UiParts.flow_row()
 	row.add_child(UiParts.small_button(tr("Export save"), _saves().export_save))
-	row.add_child(UiParts.small_button(tr("Import save"), _saves().import_save))
+	row.add_child(UiParts.small_button(tr("Import save"), ask_replace.bind(tr("Import save"), _saves().import_save)))
 	if not OS.has_feature("web"):
-		row.add_child(UiParts.small_button(tr("Paste save"), _saves().import_from_clipboard))
+		row.add_child(UiParts.small_button(tr("Paste save"), ask_replace.bind(tr("Paste save"), _saves().import_from_clipboard)))
 	box.add_child(row)
 	# Two resets (issue #726; Deovandski: "Let's have a soft reset and hard
 	# reset. Soft reset basically resets the save as if it is a instant game
@@ -184,6 +184,15 @@ func _save_rows() -> void:
 		_saves().message.connect(_on_save_message)
 	if not _saves().changed.is_connected(_on_save_changed):
 		_saves().changed.connect(_on_save_changed)
+
+
+## Importing and pasting write over the game in progress, so they ask first, as
+## the resets do. With no game started yet there's nothing to lose.
+func ask_replace(action: String, go: Callable) -> void:
+	if not bool(_saves().data.get("play", {}).get("intro_seen", false)):
+		go.call()
+		return
+	ConfirmPanel.ask(self, tr("Replace this game?"), tr("The save you bring in takes the place of this one. Export a copy first if you might want it back."), action, go, true)
 
 
 ## Asks before erasing the game (issue #648): the hard reset.
@@ -307,12 +316,24 @@ func _slider_row(title: String, key: String, sample: String) -> VBoxContainer:
 		_settings()[key] = v / 100.0
 		pct.text = _percent(v)
 		Sound.refresh())
-	slider.drag_ended.connect(func(_changed: bool):
+	_when_set(slider, func():
 		if sample != "":
 			Sound.play(sample)
 		_save())
 	col.add_child(slider)
 	return col
+
+
+## Calls `done` once a slider is set: when a drag is let go, and at each step
+## of a controller or the arrow keys, which never drag.
+static func _when_set(slider: HSlider, done: Callable) -> void:
+	slider.drag_started.connect(func(): slider.set_meta("dragging", true))
+	slider.drag_ended.connect(func(_changed: bool):
+		slider.set_meta("dragging", false)
+		done.call())
+	slider.value_changed.connect(func(_v: float):
+		if not bool(slider.get_meta("dragging", false)):
+			done.call())
 
 
 ## Home screen song (issue #953): the songs heard so far, by title, and the
@@ -544,7 +565,7 @@ func _offset_row() -> VBoxContainer:
 	slider.value_changed.connect(func(v: float):
 		AccessSettings.timing_offset = AccessSettings.clamp_offset(roundi(v))
 		value.text = offset_text(AccessSettings.timing_offset))
-	slider.drag_ended.connect(func(_changed: bool): AccessSettings.save())
+	_when_set(slider, AccessSettings.save)
 	col.add_child(slider)
 	var row := UiParts.flow_row()
 	row.add_child(UiParts.small_button(tr("Tap test"), func():

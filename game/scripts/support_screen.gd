@@ -8,10 +8,10 @@ extends Control
 ##   and the AI disclosure (issue #331; it replaced the home screen's GitHub,
 ##   Website and AI info buttons), under the game's menu art;
 ## - his photo on the throne, who brings you the game, and links to
-##   deovandski.com and Wizard Deo Solutions.
+##   his personal website and Wizard Deo Solutions.
 ## A carousel, one section a page (issue #572; Deovandski: "a carousel style
 ## on the support us page instead of the current scroll"): ‹ › and dots,
-## swipe, L1/R1. Each picture is cut to 16:9 and takes most of the width. The cast and the throne
+## swipe, L2/R2. Each picture is cut to 16:9 and takes most of the width. The cast and the throne
 ## are painted art and a photo, and the menu art is shrunk, so all three are
 ## drawn smooth (linear filtering).
 
@@ -61,7 +61,7 @@ func _ready() -> void:
 		tr(Credits.support_screen("website")), [[tr("Visit the website"), "website"]]))
 	# Then who brings you the game.
 	_carousel.add_page(_page(_picture(THRONE, tr("Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"), 0.4),
-		tr(Credits.support_screen("maker")), [[tr("deovandski.com"), "deovandski"], [tr("Wizard Deo Solutions"), "wizard_deo"]]))
+		tr(Credits.support_screen("maker")), [[tr("Personal Website"), "deovandski"], [tr("Wizard Deo Solutions"), "wizard_deo"]]))
 
 
 ## One page: the picture, the words and the links, in the middle of the page.

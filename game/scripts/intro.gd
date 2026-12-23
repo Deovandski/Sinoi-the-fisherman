@@ -23,6 +23,9 @@ var _panels := [
 	["intro_3_steen", "steen", Vector2(92, 102)],
 	["intro_4_rod", "rod", Vector2(2, 196)],
 ]
+## A wide window is too short for the page: two rows of two, read the same way.
+const WIDE_PAGE := Vector2(270, 200)
+const WIDE_AT := [Vector2(2, 2), Vector2(182, 5), Vector2(2, 105), Vector2(92, 102)]
 var _time := 0.0
 var _shift := 0.0          # taps pull the timeline forward
 var _leaving := false
@@ -41,6 +44,7 @@ func _ready() -> void:
 	skip.offset_right = -2
 	skip.offset_top = 2
 	skip.offset_bottom = 15
+	skip.set_meta("no_pad_focus", true)   # A turns the page, as a tap does; B skips
 	add_child(skip)
 
 
@@ -80,6 +84,11 @@ func advance() -> void:
 		finish()
 
 
+## The legend (issue #537).
+func prompts() -> Array:
+	return [["ui_accept", tr("Next")], ["ui_cancel", tr("Skip")]]
+
+
 ## Back skips the intro, like Skip (BackNav, issue #108).
 func go_back() -> bool:
 	finish()
@@ -108,9 +117,15 @@ func finish() -> void:
 		get_tree().change_scene_to_file(NEXT_SCENE)
 
 
+## Where panel `i` goes on a screen of `view`: the page in its middle.
+func panel_at(i: int, view: Vector2) -> Vector2:
+	if ScreenFit.landscape(view):
+		return ((view - WIDE_PAGE) / 2.0).floor() + WIDE_AT[i]
+	return ((view - PAGE) / 2.0).floor() + _panels[i][2]
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("181425"))
-	var origin := ((size - PAGE) / 2.0).floor()
 	for i in _panels.size():
 		var since: float = now() - TIMES[i]
 		if since < 0.0:
@@ -119,7 +134,7 @@ func _draw() -> void:
 		var sheet := Sheet.open(ART + str(_panels[i][0]))
 		if sheet == null:
 			continue
-		var at: Vector2 = origin + _panels[i][2] + Vector2(0, roundf((1.0 - fade) * 6.0))
+		var at: Vector2 = panel_at(i, size) + Vector2(0, roundf((1.0 - fade) * 6.0))
 		var box := Rect2(at, sheet.size)
 		draw_rect(box.grow(1), Color(0.95, 0.89, 0.7, fade))
 		draw_texture_rect_region(sheet.texture, box, sheet.frames[sheet.frame_at(str(_panels[i][1]), since)], Color(1, 1, 1, fade))

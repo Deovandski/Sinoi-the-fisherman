@@ -19,7 +19,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 101
+const VERSION := 102
 ## Imports only (the game's own save has no limit). 32 MB is far beyond any
 ## real save, and a wrong file (a video, say) is turned away by its size before
 ## it's read (issue #134; it was 1 MB; checked before reading since #636).
@@ -201,27 +201,9 @@ func save_local() -> bool:
 	return ok
 
 
-## Writes `text` to `path` through `path`.tmp; the file it replaces becomes
-## `backup` (when given). False if it couldn't be written.
+## Writes a file safely (SafeFile, which the device's settings use too).
 static func write_safely(path: String, text: String, backup := "") -> bool:
-	var tmp := path + ".tmp"
-	var file := FileAccess.open(tmp, FileAccess.WRITE)
-	if file == null:
-		push_error("Could not write %s (error %d)" % [tmp, FileAccess.get_open_error()])
-		return false
-	var stored := file.store_string(text) and file.get_error() == OK
-	file.close()
-	if not stored:
-		push_error("Could not write all of %s" % tmp)
-		DirAccess.remove_absolute(tmp)
-		return false
-	if backup != "" and FileAccess.file_exists(path):
-		DirAccess.rename_absolute(path, backup)
-	var err := DirAccess.rename_absolute(tmp, path)
-	if err != OK:
-		push_error("Could not move %s to %s (error %d)" % [tmp, path, err])
-		return false
-	return true
+	return SafeFile.write(path, text, backup)
 
 
 func load_local() -> void:
@@ -332,8 +314,11 @@ func _on_export_path_chosen(status: bool, paths: PackedStringArray, _filter: int
 	if file == null:
 		_export_to_clipboard(text)
 		return
-	file.store_string(text)
+	var stored := file.store_string(text) and file.get_error() == OK
 	file.close()
+	if not stored:   # a full disk, a card pulled out: the clipboard has it instead
+		_export_to_clipboard(text)
+		return
 	message.emit(tr("Save exported."))
 
 

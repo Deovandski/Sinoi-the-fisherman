@@ -18,12 +18,17 @@ extends RefCounted
 const HOME := "Sanbi"
 
 
+static var _data := {}   # read once: a trip asks for it every frame
+
+
 static func config() -> Dictionary:
-	var f := FileAccess.open("res://data/itanema.json", FileAccess.READ)
-	if f == null:
-		return {}
-	var d: Variant = JSON.parse_string(f.get_as_text())
-	return d if d is Dictionary else {}
+	if _data.is_empty():
+		var f := FileAccess.open("res://data/itanema.json", FileAccess.READ)
+		if f != null:
+			var d: Variant = JSON.parse_string(f.get_as_text())
+			if d is Dictionary:
+				_data = d
+	return _data
 
 
 static func new_state() -> Dictionary:

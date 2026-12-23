@@ -62,8 +62,8 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	fish = moved[0]
 	_prev = moved[1]
 	# A finger moving across a strand cuts it.
-	if fingers.has(0):
-		var f: Vector2 = fingers[0]
+	if not fingers.is_empty():   # whichever finger it is: a controller's isn't number 0
+		var f: Vector2 = fingers.values()[0]
 		if on_buttons and _finger == Vector2.INF:
 			# A controller's A cuts the strand by the cursor (#600; Deovandski:
 			# "I press A but it is not cutting the rop like touch/mouse"): a

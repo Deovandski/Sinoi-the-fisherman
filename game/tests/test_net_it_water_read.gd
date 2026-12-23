@@ -104,10 +104,15 @@ func _test_harder_water() -> void:
 
 func _test_once_a_day() -> void:
 	var k := WaterRead.key(9, {"place": "Gandew", "kind": "river", "spot": "", "water": "F2"})
-	_check(WaterRead.due(k), "the first cast at a spot on a day reads the water")
-	WaterRead.mark(k)
-	_check(not WaterRead.due(k), "the next casts there that day don't")
-	_check(WaterRead.due(WaterRead.key(10, {"place": "Gandew", "kind": "river", "spot": "", "water": "F2"})), "the next day it reads again")
+	var save := {"play": {"day": 9}}
+	_check(WaterRead.due(save, k), "the first cast at a spot on a day reads the water")
+	WaterRead.mark(save, k)
+	_check(not WaterRead.due(save, k), "the next casts there that day don't")
+	var reopened: Dictionary = JSON.parse_string(JSON.stringify(save))
+	_check(not WaterRead.due(reopened, k), "nor after closing the game and opening it again")
+	_check(WaterRead.due({"play": {"day": 9}}, k), "another game reads its own")
+	save.play.day = 10
+	_check(WaterRead.due(save, WaterRead.key(10, {"place": "Gandew", "kind": "river", "spot": "", "water": "F2"})), "the next day it reads again")
 
 
 func _test_first_section_eased() -> void:

@@ -44,6 +44,7 @@ var _on_x := Callable()
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_to_group(TopPanel.KEEPS)   # a controller stays in it; B is the caller's
 	visible = false
 	var dim := ColorRect.new()
 	dim.color = Color(0.03, 0.06, 0.1, 0.55)
@@ -197,6 +198,28 @@ func close_x() -> void:
 ## True while the dialog shows its X.
 func has_x() -> bool:
 	return visible and _x.visible
+
+
+## Where a controller starts: the first button, not the picture over it.
+func pad_first() -> Control:
+	for row in [_buttons, _tiles, _extra, _below]:
+		for b in row.find_children("*", "BaseButton", true, false):
+			if b.is_visible_in_tree() and not b.disabled and not b.has_meta("no_pad_focus"):
+				return b
+	return null
+
+
+## The legend (issue #537): B only where there's an X.
+func prompts() -> Array:
+	var out := [["move", tr("Move")], ["ui_accept", tr("Select")]]
+	if has_x():
+		out.append(["ui_cancel", tr("Close")])
+	return out
+
+
+## The legend stays off the card.
+func prompts_avoid() -> Rect2:
+	return _panel.get_global_rect()
 
 
 ## The tiles open() made (buttons given as {"icon", "text"}), in order.

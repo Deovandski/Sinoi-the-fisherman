@@ -25,6 +25,7 @@ var _panel: PanelContainer
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_to_group(TopPanel.KEEPS)   # a controller stays in it; B doesn't close it
 	var dim := ColorRect.new()
 	dim.color = Color(0.03, 0.05, 0.09, 0.75)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -42,6 +43,16 @@ func _ready() -> void:
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 4)
 	_panel.add_child(_box)
+
+
+## The legend (issue #537): no Back, the card has to be answered.
+func prompts() -> Array:
+	return [["move", tr("Move")], ["ui_accept", tr("Select")]]
+
+
+## The legend stays off the card.
+func prompts_avoid() -> Rect2:
+	return _panel.get_global_rect()
 
 
 ## Back while a card is open: handled, nothing happens (it must be answered).

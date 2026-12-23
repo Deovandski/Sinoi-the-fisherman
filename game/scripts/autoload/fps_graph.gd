@@ -23,7 +23,7 @@ extends Node
 ##   FpsGraph.set_on(true)
 
 const PATH := DevFlags.PATH
-const LAYER := 110               # over the screens, under the legend (120) and the pointer (128)
+const LAYER := 110               # over the screens, under the legend (120)
 const FRAMES := 60               # bars: the last second at 60 fps
 const H := 16                    # the bars' height, in game pixels
 const SCALE_MS := 50.0           # a full bar

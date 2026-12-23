@@ -3041,6 +3041,9 @@ msgstr "น้ำ’ลึก’…ปลา’ใหญ่’อยู่’ข
 msgid "Delete"
 msgstr "ลบ"
 
+msgid "Delete this picture?"
+msgstr "ลบรูปนี้ไหม?"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "เพ้อ"
@@ -3079,9 +3082,6 @@ msgstr "Deo ตรวจ"
 
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
 msgstr "Deovandski บนบัลลังก์ สวมเสื้อคลุมลายมังกรสีเหลือง ระหว่างผู้ติดตามสองคนในชุดสีน้ำเงิน"
-
-msgid "deovandski.com"
-msgstr "deovandski.com"
 
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
@@ -5526,8 +5526,8 @@ msgstr "ใน %s"
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr "%s: อะไรก็ได้ %s%% การเผชิญหน้า %s%% ลางบอกเหตุ %s%% ตำนาน %s%% ของที่พบ %s%%"
 
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr "ระหว่างสู้ {btn:stick1} ขยับนิ้ว 1 และ {btn:stick2} ขยับนิ้ว 2 นอกการต่อสู้ {btn:stick2} ขยับตัวชี้ กดปุ่มด้านล่าง แล้วกดปุ่มใหม่"
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
+msgstr "ระหว่างสู้ {btn:stick1} ขยับนิ้ว 1 และ {btn:stick2} ขยับนิ้ว 2 นอกการต่อสู้ {btn:stick2} เลื่อนรายการและขยับแผนที่ กดปุ่มด้านล่าง แล้วกดปุ่มใหม่"
 
 #. data/itanema.json: gifts.doll_gandew.about
 msgid "In a heavy overdress that shines in the sun."
@@ -5764,6 +5764,9 @@ msgstr "มันสงสัยอยู่…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "มันอิ่มแล้ว มันพลิกหงายให้ลูบท้อง พรุ่งนี้อาจจะกินอีก"
+
+msgid "It's gone for good."
+msgstr "รูปจะหายไปตลอดกาล"
 
 msgid "It's in your quests now."
 msgstr "เพิ่มในภารกิจของคุณแล้ว"
@@ -7907,6 +7910,9 @@ msgstr "เพอร์เฟกต์!"
 msgid "Performance"
 msgstr "ประสิทธิภาพ"
 
+msgid "Personal Website"
+msgstr "เว็บไซต์ส่วนตัว"
+
 msgid "Photo album"
 msgstr "อัลบั้มรูป"
 
@@ -8408,6 +8414,9 @@ msgstr "สกัดจากซันบี ฟีฮี และปไตน�
 #, c-format
 msgid "Repair (%s): %s"
 msgstr "ซ่อม (%s): %s"
+
+msgid "Replace this game?"
+msgstr "แทนที่เกมนี้ไหม?"
 
 msgid "Report issue"
 msgstr "แจ้งปัญหา"
@@ -11172,6 +11181,9 @@ msgstr "คู่แข่งชนะ"
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr "ทรายกระเพื่อมอยู่หน้าถนนแล้วก็นิ่ง แซนด์เวิร์มฝังตัวอยู่ตรงนั้น รอให้ใครสักคนเดินผ่าน"
+
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
+msgstr "เซฟที่นำเข้ามาจะแทนที่เซฟนี้ ส่งออกสำเนาไว้ก่อนถ้าอาจอยากได้คืน"
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)

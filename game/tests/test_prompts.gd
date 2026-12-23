@@ -302,28 +302,38 @@ func _menu_in_fight() -> void:
 
 
 ## Support us as a carousel (issue #572): one page at a time, the arrows and
-## L1/R1 turn it, the ends don't wrap, and Arabic turns the other way.
+## L2/R2 turn it (every carousel's, #836), the ends loop, and Arabic turns the other way.
 func _carousel() -> void:
 	await _open("res://scenes/support.tscn")
 	var c: Carousel = current_scene._carousel
 	_check(c.page_count() == 3, "Support us has three pages")
 	_check(c.index == 0, "it opens on the series")
-	_check(c._prev.disabled and not c._next.disabled, "back is faded on the first page")
+	_check(not c._prev.disabled and not c._next.disabled, "both arrows work on the first page")
+	c._prev.pressed.emit()
+	_check(c.index == 2, "‹ on the first page loops to the last")
+	c._next.pressed.emit()
+	_check(c.index == 0, "› on the last page loops to the first")
 	c._next.pressed.emit()
 	_check(c.index == 1, "› goes on a page")
 	c.go(9)
-	_check(c.index == 2 and c._next.disabled, "the last page is the last (no wrapping)")
+	_check(c.index == 2 and not c._next.disabled, "the last page, with › still on")
 	_pad.use("pad")
 	await process_frame
-	var l1 := InputEventJoypadButton.new()
-	l1.button_index = JOY_BUTTON_LEFT_SHOULDER
-	l1.pressed = true
-	c._input(l1)
-	_check(c.index == 1, "L1 goes back a page")
-	_check(c._prev.icon != null and c._prev.text == "", "‹ shows L1 for a controller")
+	var l2 := InputEventJoypadMotion.new()
+	l2.axis = JOY_AXIS_TRIGGER_LEFT
+	l2.axis_value = 1.0
+	var let_go := InputEventJoypadMotion.new()
+	let_go.axis = JOY_AXIS_TRIGGER_LEFT
+	c._input(l2)
+	_check(c.index == 1, "L2 goes back a page")
+	c._input(l2)
+	_check(c.index == 1, "one page a pull, however long it's held")
+	c._input(let_go)
+	_check(c._prev.icon != null and c._prev.text == "", "‹ shows L2 for a controller")
 	c.layout_direction = Control.LAYOUT_DIRECTION_RTL
-	c._input(l1)
-	_check(c.index == 2, "in Arabic L1 (on the left) goes on a page")
+	c._input(l2)
+	_check(c.index == 2, "in Arabic L2 (on the left) goes on a page")
+	c._input(let_go)
 	c.layout_direction = Control.LAYOUT_DIRECTION_INHERITED
 	_pad.use("touch")
 

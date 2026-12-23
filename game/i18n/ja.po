@@ -3041,6 +3041,9 @@ msgstr "ふ’か’い’…で’か’い’の’い’る’ぞ’"
 msgid "Delete"
 msgstr "削除"
 
+msgid "Delete this picture?"
+msgstr "この写真を消しますか？"
+
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "朦朧"
@@ -3079,9 +3082,6 @@ msgstr "Deo確認中"
 
 msgid "Deovandski on a throne, in a yellow dragon robe, between two attendants in blue"
 msgstr "王座に座る Deovandski。黄色い龍の衣をまとい、青い服の従者2人に挟まれている"
-
-msgid "deovandski.com"
-msgstr "deovandski.com"
 
 #. data/fight_modes.json: depth_lane.name
 msgid "Depth Lane"
@@ -5526,8 +5526,8 @@ msgstr "%sで。"
 msgid "In %s: anything %s%%, an encounter %s%%, a sign %s%%, a legend %s%%, a find %s%%"
 msgstr "%s：何か %s%%、遭遇 %s%%、前兆 %s%%、伝説 %s%%、拾い物 %s%%"
 
-msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} moves a pointer. Press a button below, then the new one."
-msgstr "ファイト中は {btn:stick1} で指 1、{btn:stick2} で指 2 を動かします。それ以外では {btn:stick2} でポインターを動かします。下のボタンを押してから、新しいボタンを押してください。"
+msgid "In a fight, finger 1 moves with {btn:stick1} and finger 2 with {btn:stick2}. Out of one, {btn:stick2} scrolls lists and moves the map. Press a button below, then the new one."
+msgstr "ファイト中は {btn:stick1} で指 1、{btn:stick2} で指 2 を動かします。それ以外では {btn:stick2} でリストをスクロールし、地図を動かします。下のボタンを押してから、新しいボタンを押してください。"
 
 #. data/itanema.json: gifts.doll_gandew.about
 msgid "In a heavy overdress that shines in the sun."
@@ -5764,6 +5764,9 @@ msgstr "興味を持ったみたい…"
 
 msgid "It's full. It rolls onto its back for a belly rub. Maybe it'll eat again tomorrow."
 msgstr "おなかいっぱいだ。ひっくり返っておなかをなでてほしがっている。明日また食べるかもしれない。"
+
+msgid "It's gone for good."
+msgstr "消すと元に戻せません。"
 
 msgid "It's in your quests now."
 msgstr "クエストに追加された。"
@@ -7907,6 +7910,9 @@ msgstr "パーフェクト！"
 msgid "Performance"
 msgstr "パフォーマンス"
 
+msgid "Personal Website"
+msgstr "個人サイト"
+
 msgid "Photo album"
 msgstr "アルバム"
 
@@ -8408,6 +8414,9 @@ msgstr "サンビ、フィヒ、プタイナから取った油。ビールや料
 #, c-format
 msgid "Repair (%s): %s"
 msgstr "修理（%s）：%s"
+
+msgid "Replace this game?"
+msgstr "このゲームを置き換えますか？"
 
 msgid "Report issue"
 msgstr "問題を報告"
@@ -11172,6 +11181,9 @@ msgstr "相手の勝ち"
 #. data/road_events.json: sand_worm.text (an event on the road; kid friendly, plain words)
 msgid "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it."
 msgstr "道の先で砂が波打ち、やがて静まる。サンドワームがそこに埋まって、誰かが上を歩くのを待っている。"
+
+msgid "The save you bring in takes the place of this one. Export a copy first if you might want it back."
+msgstr "読み込むセーブが、今のセーブと入れ替わります。あとで戻したくなりそうなら、先にコピーを書き出してください。"
 
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)

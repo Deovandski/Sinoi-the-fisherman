@@ -19,8 +19,7 @@ extends Control
 
 const CARD_TABS := ["steen", "bags", "eguas", "trinkets"]
 const TABS := ["fish", "rods", "reels", "tackle", "camps", "steen", "bags", "eguas", "trinkets"]
-const FIXED_H := 142.0   # everything on screen but the two grids, at most
-const DEBT_H := 26.0
+const SMALLEST_CELL := 12      # under this the space between the rows goes first
 const HELP_YELLOW := Color("ffd166")   # the ? box (issue #374)
 const HELP_GROW := 1.35                # how much it grows with something over it     # the Forway line, when it shows (issue #373)
 
@@ -41,6 +40,9 @@ var _all: Button
 var _deal: Button
 var _shown := {}              # the piece the chips are about (a gear stall)
 var _help: Button             # the ? box
+var _column: VBoxContainer
+var _fitting := false
+var _trade: VBoxContainer    # the sheet: the stall, his backpack and the deal
 var _trash: TrashBox          # drag a fish here to throw it away (issue #374)
 var _hearts_box: HBoxContainer  # Sinoi's hearts with this town's merchants (issue #282)
 var _debt: DebtBar              # Forway's cut and the loan paid so far (issue #373)
@@ -64,6 +66,7 @@ func _ready() -> void:
 	add_child(bg)
 
 	var column := VBoxContainer.new()
+	_column = column
 	column.set_anchors_preset(Control.PRESET_FULL_RECT)
 	column.offset_left = 3
 	column.offset_right = -3
@@ -118,6 +121,7 @@ func _ready() -> void:
 	sheet.add_theme_stylebox_override("panel", sheet_style)
 	column.add_child(sheet)
 	var trade := VBoxContainer.new()
+	_trade = trade
 	trade.add_theme_constant_override("separation", 3)
 	sheet.add_child(trade)
 	var gap_below := Control.new()
@@ -250,7 +254,9 @@ func _ready() -> void:
 	_trash.tooltip_text = tr("Drag a fish here to throw it away")
 	add_child(_trash)
 	Explain.attach(_trash, func() -> Dictionary: return Explainers.trash())
+	# A row that wraps or a line that shows changes what's left for the grids.
 	resized.connect(_fit_cells)
+	column.minimum_size_changed.connect(_fit_cells, CONNECT_DEFERRED)
 	_pick_tab(_tab)
 
 
@@ -347,24 +353,39 @@ func _explain(piece: Dictionary) -> void:
 	ExplainDialog.show_for(self, info)
 
 
-## Fits both grids on the screen: the biggest cell (16 px at most) that
-## leaves room for everything else.
+## Fits both grids on the screen: the biggest cell (16 px at most) that leaves
+## room for everything else, measured (a wide window is short, and Larger text,
+## a debt or the rows that wrap take more), so the deal button never runs off
+## the bottom. When the cells would get too small, the rows move closer first.
 func _fit_cells() -> void:
+	if _fitting or _column == null or _mine_view.bag == null:
+		return
+	_fitting = true
 	# One tab of his backpack shows at a time (issue #307), under its tab bar.
 	var mine_rows := _counter.mine.rows_per_page()
 	var tab_bar := float(BackpackView.TAB_H) if _counter.mine.page_rows > 0 and _counter.mine.pages() > 1 else 0.0
 	var rows := MarketCounter.ROWS + mine_rows
 	var cols := maxi(_counter.mine.size.x, MarketCounter.ROWS)
 	var c := mini(BackpackView.CELL, floori((size.x - 10.0) / cols))
-	var debt := DEBT_H if _debt != null and _debt.visible else 0.0
-	c = mini(c, floori((size.y - FIXED_H - tab_bar - debt) / rows))
-	c = maxi(c, 8)
+	for gap in [3, 1]:
+		_trade.add_theme_constant_override("separation", gap)
+		_column.add_theme_constant_override("separation", gap)
+		var grids := _mine_view.get_combined_minimum_size().y
+		for v in [_stall_view, _cards_scroll]:
+			if v.visible:
+				grids += v.get_combined_minimum_size().y
+		var rest := _column.get_combined_minimum_size().y - grids
+		var fits := floori((size.y + _column.offset_bottom - _column.offset_top - rest - tab_bar - 8.0) / rows)
+		if gap == 1 or fits >= mini(c, SMALLEST_CELL):
+			c = clampi(fits, 6, c)
+			break
 	for v in [_stall_view, _mine_view]:
 		v.max_cell = c
 		v.queue_redraw()
 	_stall_view.custom_minimum_size = Vector2(0, MarketCounter.ROWS * c + 4)
 	_mine_view.custom_minimum_size = Vector2(0, mine_rows * c + 4 + tab_bar)
 	_cards_scroll.custom_minimum_size = Vector2(0, MarketCounter.ROWS * c + 4)
+	_fitting = false
 
 
 func _slim_tab(b: Button) -> void:
