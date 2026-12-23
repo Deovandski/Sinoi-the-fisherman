@@ -51,6 +51,11 @@ var clock_left := -1.0
 var cue_turn := 0
 ## Sound names the host should play this frame ("tick", "tock", "hit", "miss").
 var sounds: Array[String] = []
+## A bar of a backing beat to start now: its sound's name, or "" for none; and
+## how many seconds into it the game already is. The host plays it at the
+## fight's speed and clears it (Tap Tempo's beats, #1063).
+var groove := ""
+var groove_at := 0.0
 var rng := RandomNumberGenerator.new()
 
 var _good := 0.0
@@ -334,6 +339,15 @@ func draws_spot() -> bool:
 ## d-pad and the arrow keys too). No cursor; touch plays as before.
 func pad_buttons() -> Array:
 	return []
+
+
+## A two-finger game with a left side and a right side (issue #1059: Tap
+## Tempo's drum): where each side is played, {1: left, 2: right} in pad space.
+## On a controller L1 plays the left and R1 the right (Q and E on keys), or
+## whatever finger 1 and finger 2 are set to in Settings, with no cursor to
+## move; ButtonGlyph.for_side() draws them. {}: the game has no sides.
+func pad_sides() -> Dictionary:
+	return {}
 
 
 ## A controller button's glyph drawn inside the box (#590, #592). Xbox's

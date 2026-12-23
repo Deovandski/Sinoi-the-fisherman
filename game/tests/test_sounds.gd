@@ -4,7 +4,7 @@ extends SceneTree
 const AudioScript := preload("res://scripts/autoload/audio.gd")
 
 ## Every name the game plays (grep Sound.play / Sound.music in scripts/).
-const SFX := ["bite", "cast", "coin", "coins", "energy_out", "escape", "fanfare", "pack", "reel", "shock", "sleep", "snore", "spit", "splash", "throw_back", "travel", "ui_tap", "yawn"]
+const SFX := ["bite", "cast", "drum_low", "drum_high", "village_low", "village_high", "prayer_tide", "prayer_nets", "prayer_dance", "coin", "coins", "energy_out", "escape", "fanfare", "pack", "reel", "shock", "sleep", "snore", "spit", "splash", "throw_back", "travel", "ui_tap", "yawn"]
 const MUSIC := ["title", "world:day", "world:night", "day", "night", "hash_waters:day", "hash_waters:night", "big_fight:day", "big_fight:night", "inn:day", "inn:night", "trouble"]   # every screen, by day and night (music.json, issue #498)
 
 var _failures := 0
@@ -89,6 +89,7 @@ func _init() -> void:
 	_check(audio.tracks_for("sincera") == ["sincera"] and not night.any(func(t): return "#" in t), "every song plays whole, from its start")
 	_check(Sound.has_track("world:day") and Sound.has_track("sincera") and not Sound.has_track("nowhere"), "has_track knows screens and tracks, not anything else")
 	_check(Sound.track_for("world", true) == "world:night" and Sound.track_for("world", false) == "world:day" and Sound.track_for("night") == "night", "the map follows the time of day; fishing names its own")
+	await _test_hush(audio)
 	_test_new_songs()
 	_test_fast_screens()
 	_test_tags_complete()
@@ -103,6 +104,34 @@ func _init() -> void:
 	if _failures == 0:
 		print("All sound tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## A game with a beat of its own (issue #1073): the song fades out and waits,
+## or another plays under the game, and it carries on where it was.
+func _test_hush(audio: Node) -> void:
+	audio.music("sincera")
+	await create_timer(AudioScript.FADE + 0.3).timeout
+	audio.hush()
+	await create_timer(0.3).timeout
+	_check(audio.is_hushed() and audio._music.volume_db < AudioScript.LEVEL_DB and not audio._music.stream_paused, "hushed, the song fades out")
+	await create_timer(AudioScript.FADE).timeout
+	_check(audio._music.stream_paused, "then waits, silent")
+	audio.refresh()
+	_check(audio.is_hushed() and audio._music.stream_paused, "moving the volume meanwhile doesn't bring it back")
+	audio.unhush()
+	await create_timer(AudioScript.FADE + 0.3).timeout
+	_check(audio._music.playing and is_equal_approx(audio._music.volume_db, AudioScript.LEVEL_DB) and audio.now_playing() == "sincera", "after the game the same song is back at its level")
+	audio.hush("nocturnal-haze")
+	await process_frame
+	_check(audio._under.playing and audio._under.volume_db < AudioScript.LEVEL_DB, "a game's own track plays under it, quieter")
+	audio.music("night")
+	await process_frame
+	_check(not audio.is_hushed() and not audio._under.playing, "the next screen's music ends it")
+	audio.scratch()
+	audio.hush()
+	audio.unhush()
+	_check(audio.is_scratched(), "on the road, a game doesn't end the trouble's silence")
+	audio.stop_music()
 
 
 ## Issue #498: Deo's three new songs and his tags for them.

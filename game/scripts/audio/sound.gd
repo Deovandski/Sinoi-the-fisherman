@@ -107,6 +107,30 @@ static func unscratch() -> void:
 		a.unscratch()
 
 
+## The music makes room for a game with a beat of its own (issue #1073): it
+## fades out, or `track` plays quietly in its place.
+static func hush(track := "") -> void:
+	var a := _audio()
+	if a != null:
+		a.hush(track)
+
+
+## The song fades back in where it stopped.
+static func unhush() -> void:
+	var a := _audio()
+	if a != null:
+		a.unhush()
+
+
+## A sound effect's stream by name, or null: for a game that plays it itself.
+static func effect(name: String) -> AudioStream:
+	for folder in ["res://assets/sfx/", "res://assets/placeholder/sfx/"]:
+		for ext in [".ogg", ".wav"]:
+			if ResourceLoader.exists(folder + name + ext):
+				return load(folder + name + ext)
+	return null
+
+
 static func stop_music() -> void:
 	var a := _audio()
 	if a != null:

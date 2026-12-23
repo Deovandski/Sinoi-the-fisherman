@@ -12,6 +12,7 @@ It made placeholder music too, until Deovandski's own tracks (made with Suno,
 issue #182) took over: those live in game/assets/music/ and
 game/data/music.json, and nothing here makes music any more.
 """
+import json
 import os
 import random
 import subprocess
@@ -210,6 +211,63 @@ def sfx_all():
     back = (noise(0.1, 42, 0.5) * 0.6 + square(sweep(800, 250, 0.1), 0.1, 0.3) * 0.4) * env(int(RATE * 0.1), 0.005, 0.03, 0.7, 0.03)
     slide = (noise(0.4, 43, 0.7) * 0.4 + square(sweep(500, 60, 0.4), 0.4, 0.3) * 0.5) * fade(int(RATE * 0.4), 1.5)
     s["scratch"] = mix(fwd, at(back, 0.13, 0.25), at(slide, 0.26, 0.7))
+    s.update(prayer_drums())
+    return s
+
+
+# --- The Safe Fishing Prayer's beats (issue #1063) -----------------------------------------
+
+def drum(pitch, seconds, snap=0.4, seed=1):
+    """A skin drum: a tone that drops onto its pitch, and the slap of the hand."""
+    n = int(RATE * seconds)
+    fall = pitch * (1.0 + 0.7 * np.exp(-t_axis(seconds) * 38))
+    # The octave is for phones, whose speakers lose the lowest notes.
+    body = (sine(fall, seconds) + 0.4 * sine(fall * 2.0, seconds) + 0.25 * sine(fall * 1.59, seconds)) * np.exp(-t_axis(seconds) * 4.5 / seconds)
+    slap = noise(0.03, seed, 0.35) * fade(int(RATE * 0.03), 2) * snap
+    out = mix(body, slap) * np.minimum(np.arange(n) / 40.0, 1.0)
+    return out * np.minimum((n - np.arange(n)) / 200.0, 1.0)
+
+
+def many(pitch, seconds, seed):
+    """The village's: several drums, never quite together or quite in tune."""
+    rng = random.Random(seed)
+    out = np.zeros(int(RATE * (seconds + 0.03)))
+    for k in range(4):
+        out += at(drum(pitch * rng.uniform(0.97, 1.03), seconds, 0.3, seed + k) * rng.uniform(0.7, 1.0),
+                  0.0 if k == 0 else rng.uniform(0.002, 0.018), seconds + 0.03)
+    return out
+
+
+def groove(beat):
+    """One bar under the notes, from the beat's 'back' (prayer_beats.json)."""
+    step = 60.0 / beat["bpm"] / 4.0
+    total = step * 16
+    back = beat["back"]
+    parts = {
+        "low": drum(72, min(0.5, step * 4), 0.15, 3) * 0.9,
+        "rim": (square(1650, 0.03, 0.3) * 0.5 + noise(0.03, 5) * 0.5) * fade(int(RATE * 0.03), 3) * 0.45,
+        "clap": sum(at(noise(0.09, 60 + k, 0.2) * fade(int(RATE * 0.09), 3), k * 0.011, 0.13) for k in range(3)) * 0.5,
+        "shaker": noise(0.05, 8) * env(int(RATE * 0.05), 0.012, 0.01, 0.6, 0.025) * 0.22,
+    }
+    out = np.zeros(int(RATE * total))
+    for name, sound in parts.items():
+        for i, c in enumerate(back.get(name, "")):
+            if c in "xX":
+                out += at(sound * (1.0 if c == "X" else 0.6), i * step, total)
+    if back.get("sea"):
+        u = t_axis(total) / total
+        out += (noise(total, 19, 0.9) * np.sin(np.pi * u) ** 2 * 0.16)[:len(out)]
+    return out * np.minimum((len(out) - np.arange(len(out))) / 200.0, 1.0)
+
+
+def prayer_drums():
+    with open(os.path.join(ROOT, "game", "data", "prayer_beats.json"), encoding="utf-8") as f:
+        beats = json.load(f)["beats"]
+    s = {b["groove"]: groove(b) for b in beats}
+    s["village_low"] = many(108, 0.42, 11)
+    s["village_high"] = many(182, 0.3, 21)
+    s["drum_low"] = drum(160, 0.3, 0.7, 31)
+    s["drum_high"] = drum(272, 0.22, 0.9, 32)
     return s
 
 

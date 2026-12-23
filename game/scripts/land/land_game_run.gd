@@ -83,6 +83,7 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 	_stage.time_limit = _left
 	_stage.changed.connect(_on_changed)
 	_stage.ticked.connect(_on_ticked)
+	_make_room(str(e.get("music", "")))
 	var mode := LandGames.create(id, _stage.pad_side(), overrides, difficulty, hero)
 	_stage.play(mode, {
 		"title": title if title != "" else tr(str(e.get("name", id))),
@@ -90,6 +91,19 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 		"footer": footer,
 		"hold": hold,
 	})
+
+
+## The music while this game is on (land_games.json "music", issue #1073):
+## "hush" fades it out, a track's name plays that one quietly instead.
+func _make_room(music: String) -> void:
+	if music == "":
+		Sound.unhush()
+	else:
+		Sound.hush("" if music == "hush" else music)
+
+
+func _exit_tree() -> void:
+	Sound.unhush()   # left before the end
 
 
 func _on_changed(amount: float) -> void:
@@ -118,6 +132,7 @@ func _on_ticked(delta: float, _judgement: Vector2) -> void:
 func _end(won: bool) -> void:
 	_over = true
 	_stage.held = true
+	Sound.unhush()
 	Sound.play("fanfare" if won else "escape")
 	finished.emit(won)
 

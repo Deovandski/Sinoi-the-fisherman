@@ -85,6 +85,8 @@ var held := false:
 		held = value
 		if held and mode != null:
 			_release_pad_touches(false)
+		if held and _groove != null:
+			_groove.stop()   # the next bar starts it again
 
 ## Demo (issue #168): the mode plays itself with its autoplay, to watch
 ## how it's meant to be played. Touches are ignored meanwhile. It plays
@@ -119,6 +121,13 @@ var _sensor := MotionSensor.new()
 var _sounds := {}
 var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
+## How loud each plays: the sounds made in code (Blip), a beat's own drums
+## (#1063: nothing else plays then, so they carry the game), and its groove
+## under them.
+const BLIP_DB := -8.0
+const BEAT_DB := 6.0
+const GROOVE_DB := 1.0
+var _groove: AudioStreamPlayer   # a mode's backing beat, a bar at a time (#1063)
 var _side := 120.0
 var _view: Control
 ## The season the box is coloured for (issue #173): "spring", "summer",
@@ -177,10 +186,14 @@ func _ready() -> void:
 	_sounds = Blip.build_all()
 	for i in 4:
 		var player := AudioStreamPlayer.new()
-		player.volume_db = -8.0
+		player.volume_db = BLIP_DB
 		player.bus = Sound.bus(Sound.SFX_BUS)
 		add_child(player)
 		_players.append(player)
+	_groove = AudioStreamPlayer.new()
+	_groove.volume_db = GROOVE_DB
+	_groove.bus = Sound.bus(Sound.SFX_BUS)
+	add_child(_groove)
 	_view = Control.new()
 	_view.clip_contents = true
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -233,6 +246,7 @@ func play(new_mode: FightMode, intro := {}) -> void:
 func clear() -> void:
 	if mode != null:
 		_release_pad_touches(false)
+	_groove.stop()
 	mode = null
 	_cpu = null
 	_intro = {}
@@ -595,12 +609,31 @@ func play_sound(sound: String) -> void:
 	var access := get_node_or_null("/root/Access")
 	if access != null and not demo:
 		access.caption(sound)   # Sound cues on screen (#610)
-	if not _sounds.has(sound) or not Sound.sounds_on():
+	if not Sound.sounds_on() or _sound(sound) == null:
 		return
 	var player := _players[_next_player]
 	_next_player = (_next_player + 1) % _players.size()
-	player.stream = _sounds[sound]
+	player.stream = _sound(sound)
+	player.volume_db = BEAT_DB if player.stream is AudioStreamOggVorbis else BLIP_DB
 	player.play()
+
+
+## A sound by name: made in code (Blip), else a sound effect's file.
+func _sound(sound: String) -> AudioStream:
+	if not _sounds.has(sound):
+		_sounds[sound] = Sound.effect(sound)
+	return _sounds[sound]
+
+
+## A bar of the mode's backing beat (#1063), from `at` fight seconds in, at the
+## speed the fight runs, so the beat and the circles stay together.
+func _play_groove(sound: String, at: float) -> void:
+	var stream := _sound(sound)
+	if stream == null or not Sound.sounds_on():
+		return
+	_groove.stream = stream
+	_groove.pitch_scale = speed() / FightCatalog.speed()
+	_groove.play(at / FightCatalog.speed())
 
 
 func sensor_available() -> bool:
@@ -649,6 +682,7 @@ func _set_mode(new_mode: FightMode) -> void:
 	if mode != null:
 		_release_pad_touches(false)
 	mode = new_mode
+	_groove.stop()
 	_eased = -1.0
 	_buttons_held.clear()
 	mode.side = _side
@@ -766,6 +800,9 @@ func _process(delta: float) -> void:
 		for sound in playing.sounds:
 			play_sound(sound)
 		playing.sounds.clear()
+		if playing.groove != "":
+			_play_groove(playing.groove, playing.groove_at)
+			playing.groove = ""
 	_banner_left -= delta
 	queue_redraw()
 	_view.queue_redraw()
@@ -874,6 +911,9 @@ func _pad_fingers(delta: float) -> void:
 		return
 	if fixed_spot_game():
 		_pad_fixed(pad)
+		return
+	if not mode.pad_sides().is_empty():
+		_pad_sides(pad)
 		return
 	if mode.face_buttons():
 		_pad_face(pad)
@@ -991,6 +1031,23 @@ func _pad_fixed(pad: Node) -> void:
 	elif _cursor_down.has(1):
 		_cursor_down.erase(1)
 		_press(index, fixed_spot(), false)
+
+
+## A game with a left and a right side (FightMode.pad_sides(), #1059): each
+## finger's button presses its side, and there's no cursor to move off it.
+func _pad_sides(pad: Node) -> void:
+	_cursor.clear()
+	var sides := mode.pad_sides()
+	for n: int in sides:
+		var index := PAD_FINGER + n - 1
+		var spot: Vector2 = box_rect().position + (sides[n] as Vector2) + Vector2(0.0, _gap)
+		var down: bool = pad.side_down(n)
+		if down and not _cursor_down.has(n):
+			_cursor_down[n] = true
+			_press(index, spot, true)
+		elif not down and _cursor_down.has(n):
+			_cursor_down.erase(n)
+			_press(index, spot, false)
 
 
 ## The right mouse button's finger (#604), apart from the touches and the pad's.
@@ -1633,6 +1690,10 @@ func finger_glyphs(n: int) -> Array:
 			for b in mode.pad_buttons():
 				out.append(ButtonGlyph.tex(["button", b]))
 		return out
+	if mode != null and not mode.pad_sides().is_empty():
+		# The left side's button and the right side's (#1059), no stick.
+		var side_button := ButtonGlyph.for_side(n)
+		return [side_button] if side_button != null else []
 	out.append_array(ButtonGlyph.named("stick%d" % n))
 	var button := ButtonGlyph.for_action("finger_%d" % n)
 	if button != null:
