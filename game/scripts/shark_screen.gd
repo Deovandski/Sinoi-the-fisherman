@@ -14,6 +14,8 @@ extends Control
 var _save: Dictionary
 var _place := ""
 var _region := ""
+var _leave: Button
+var _repay: Button
 var _box: VBoxContainer
 var _purse: Money
 var _danger: DangerBar
@@ -43,7 +45,8 @@ func _ready() -> void:
 	top.offset_bottom = 15
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
+	_leave = UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn"))
+	top.add_child(_leave)
 	var title := UiParts.line(tr("Loan shark"), 9, Color("e43b44"))
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
@@ -90,6 +93,7 @@ func _build() -> void:
 	for child in _box.get_children():
 		_box.remove_child(child)
 		child.queue_free()
+	_repay = null
 	_purse.amount = int(_save.get("pearls", 0))
 	_danger.refresh(_save)
 	if _called_off:
@@ -115,9 +119,11 @@ func _build() -> void:
 			_box.add_child(_label(tr_n("Grows %d%% a day. It's %d day late.", "Grows %d%% a day. It's %d days late.", -left) % [rate, -left], 7, Color("e43b44")))
 		var pearls := int(_save.get("pearls", 0))
 		if pearls >= owed:
-			_box.add_child(Money.button(tr("Pay it all: %s"), [owed], _pay))
+			_repay = Money.button(tr("Pay it all: %s"), [owed], _pay)
+			_box.add_child(_repay)
 		elif pearls > 0:
-			_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay))
+			_repay = Money.button(tr("Pay what you have: %s"), [pearls], _pay)
+			_box.add_child(_repay)
 		# Buy time (issue #429): a share of the debt now for a month more.
 		var share := roundi(Loans.buy_time_share(_save, _region) * 100.0)
 		_box.add_child(_label(tr("\"Pay %d%% now and you get another %d days. Next time it costs more.\"") % [share, Loans.buy_time_days()], 7, Color("eef6fa")))
@@ -155,6 +161,12 @@ func _build() -> void:
 		for other in deals:
 			var b := Money.button(tr("Take over %s's debt: you owe %s") % [Loans.region_name(str(other)), "%s"], [Loans.deal_price(_save, str(other))], _deal.bind(str(other)), 7)
 			_box.add_child(b)
+
+
+## Where a controller starts: paying him back, or the way out. Never on
+## signing in blood (the controls proposal, 2026-12-22).
+func pad_first() -> Control:
+	return _repay if _repay != null else _leave
 
 
 func _borrow(amount: int) -> void:

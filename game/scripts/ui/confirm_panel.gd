@@ -46,6 +46,4 @@ func build() -> void:
 	row.add_child(no)
 	row.add_child(yes)
 	box.add_child(row)
-	var pad := get_node_or_null("/root/PadInput")
-	if pad != null and pad.uses_buttons():
-		(func(): if is_instance_valid(no): no.grab_focus()).call_deferred()
+	no.set_meta("pad_start", true)

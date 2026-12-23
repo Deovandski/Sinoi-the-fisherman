@@ -180,7 +180,7 @@ func _refresh() -> void:
 	_done.disabled = waiting > 0
 	_done.text = tr("Pack the fish first") if waiting > 0 else tr("Done")
 	if waiting > 0:
-		_note.text = tr("Drag the fish into the backpack, or throw it back.")
+		_note.text = tr("Put the fish in the backpack, or throw it back.")
 	else:
 		_note.text = ""
 	_build_pocket()

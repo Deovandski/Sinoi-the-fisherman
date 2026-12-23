@@ -14,9 +14,16 @@ func _ready() -> void:
 	bg.color = Color("1a0a10")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	# It scrolls when the screen is too short for it all (a wide window).
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	add_child(scroll)
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
 	var column := VBoxContainer.new()
 	column.custom_minimum_size = Vector2(160, 0)
 	column.add_theme_constant_override("separation", 6)
@@ -67,6 +74,7 @@ func _ready() -> void:
 	again.text = tr("Start again")   # it keeps his record now (#726)
 	again.add_theme_font_size_override("font_size", 10)
 	again.custom_minimum_size = Vector2(0, 24)
+	again.set_meta("pad_start", true)   # a controller starts here, not on the web link
 	again.pressed.connect(func():
 		# Debug › Story (issue #322): back to Debug; nothing is reset.
 		if StoryPreview.active:

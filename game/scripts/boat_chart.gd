@@ -81,7 +81,7 @@ func _ready() -> void:
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 4)
 	scroll.add_child(box)
-	box.add_child(UiParts.paragraph(tr("Tap a zone. Each one fishes as its own water.")))
+	box.add_child(UiParts.paragraph(tr("Pick a zone. Each one fishes as its own water.")))
 	var ids := _zones.map(func(z): return str(z.water))
 	_map = ZoneMap.new(place, ids, _picked)
 	_map.picked.connect(_pick)

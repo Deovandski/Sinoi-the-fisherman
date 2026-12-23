@@ -2981,8 +2981,8 @@ msgid "%d of %d"
 msgstr "%d من %d"
 
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr "%d من %d خانة مستخدمة. انقر تبويبًا لفتحه، وانقر المفتوح لتلوينه. اسحب شيئًا إلى تبويب لنقله إليه."
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
+msgstr "%d من %d خانة مستخدمة. اختر تبويبًا لفتحه، واختر المفتوح لتلوينه. ضع شيئًا على تبويب لنقله إليه."
 
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -3361,12 +3361,6 @@ msgstr "في الأعماق حيث لا ضوء، شيء ينسج شباكًا ل
 msgid "Do’n’yo’DAR’…"
 msgstr "إيّا’ك’…"
 
-msgid "Drag a fish here to throw it away"
-msgstr "اسحب سمكة إلى هنا لرميها"
-
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr "اسحب سمكة أو قطعة عدّة إلى هنا لتعرف عنها. تُقارَن العدّة بما يحمله سينوي."
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3385,9 +3379,6 @@ msgstr "اسحب في المربع لتوجيه الشعاع إلى القوار
 msgid "Drag it into the backpack"
 msgstr "اسحبها إلى الحقيبة"
 
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr "اسحب إحدى سمكات سينوي إلى المربع الأحمر لترميها نهائيًا: مفيد للسمك الذي لا يريده أي سوق هنا. لا يمكن رمي العُدّة."
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "اسحب جانبيًا لتدوير حلقات المرجان حتى يسقط الطُّعم من كل فجوة. ابتعد عن المرجان الأحمر. ثلاث فجوات متتالية فيخترق الحلقة التالية."
@@ -3395,12 +3386,6 @@ msgstr "اسحب جانبيًا لتدوير حلقات المرجان حتى ي
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
 msgstr "اسحب جانبيًا لتدير الحلقات فيسقط الوهج من كل فجوة. ابتعد عن الأحمر."
-
-msgid "Drag something here to learn about it"
-msgstr "اسحب شيئًا إلى هنا لتعرف عنه"
-
-msgid "Drag the fish into the backpack, or throw it back."
-msgstr "اسحب السمكة إلى الحقيبة، أو أعدها إلى الماء."
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
@@ -3698,8 +3683,8 @@ msgstr "كل هروب"
 msgid "Every Fin"
 msgstr "كل زعنفة"
 
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
-msgstr "كل سمكة يصطادها سينوي تمنحه خبرة. كل مستوى جديد يمنح نقطة مهارة. حين تصير الأيقونة ذهبية تكون هناك نقطة تنتظر: اضغط لتصرفها."
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
+msgstr "كل سمكة يصطادها سينوي تمنحه خبرة. كل مستوى جديد يمنح نقطة مهارة. حين تصير الأيقونة ذهبية تكون هناك نقطة تنتظر أن تُصرف."
 
 msgid "Every heart filled."
 msgstr "امتلأت كل القلوب."
@@ -3754,8 +3739,8 @@ msgstr "الجميع يشترون هلام ناري، فتنتهي قوارير�
 msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
 msgstr "سيُمحى كل شيء: اللعبة والإنجازات واليوميات ونقاط خبرته وقلوب التجار. صدّر نسخة أولًا إن كنت قد تريدها لاحقًا."
 
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr "كل ما يحمله سينوي: سمكه وعدّته. الرقم هو عدد الأسماك فيها. انقر لفتحها وتحريك الأشياء؛ الحقيبة الأفضل فيها تبويبات أكثر."
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
+msgstr "كل ما يحمله سينوي: سمكه وعدّته. الرقم هو عدد الأسماك فيها. افتحها لتحريك الأشياء؛ الحقيبة الأفضل فيها تبويبات أكثر."
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
 msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
@@ -4587,8 +4572,8 @@ msgstr "انهض"
 msgid "Geyser Side Hostel"
 msgstr "نُزل جانب الينبوع"
 
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
-msgstr "هدايا وكنوز وجدتها. اضغط واحدة لتضيفها إلى البيع."
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
+msgstr "هدايا وكنوز وجدتها. اختر واحدة لتضيفها إلى البيع."
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "هدايا لإيتانيما، تُرسل إلى سانبي مع وينغا. هدية بين حين وآخر تُبقيها سعيدة."
@@ -5666,6 +5651,9 @@ msgstr "أغنية الشاشة الرئيسية"
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
 msgstr "البيت’…"
+
+msgid "Hook it!"
+msgstr "اشبكها!"
 
 msgid "Hooked!"
 msgstr "علِقت!"
@@ -7008,6 +6996,9 @@ msgstr "الشهر التالي"
 msgid "Month before"
 msgstr "الشهر السابق"
 
+msgid "Months"
+msgstr "الشهور"
+
 #, c-format
 msgid "More %s."
 msgstr "المزيد من %s."
@@ -7170,8 +7161,8 @@ msgstr "رقم قياسي جديد! أكبر %s في %s."
 msgid "New record! The biggest %s yet."
 msgstr "رقم قياسي جديد! أكبر %s حتى الآن."
 
-msgid "New version ready: tap to update"
-msgstr "نسخة جديدة جاهزة: المس للتحديث"
+msgid "New version ready: update"
+msgstr "نسخة جديدة جاهزة: تحديث"
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
 msgid "Newland"
@@ -7494,8 +7485,8 @@ msgstr "لا شيء في الجدول. اذهب للصيد!"
 msgid "Nothing on the counter"
 msgstr "لا شيء على المنضدة"
 
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
-msgstr "لا شيء على الصنارة الآن. انقر لتختار طُعمًا من الحقيبة."
+msgid "Nothing on the hook now. Pick a bait from the backpack."
+msgstr "لا شيء على الصنارة الآن. اختر طُعمًا من الحقيبة."
 
 msgid "Nothing on the hook."
 msgstr "لا شيء على الصنارة."
@@ -7732,14 +7723,14 @@ msgid "On foot: no fare, but every other circle takes an extra night, and troubl
 msgstr "سيرًا على الأقدام: بلا أجرة، لكن كل دائرتين تأخذان ليلة إضافية، والمتاعب تجده أكثر."
 
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
-msgstr[0] "على المنضدة: %d حزمة. انقر لاستعادتها."
-msgstr[1] "على المنضدة: %d حزمة. انقر لاستعادتها."
-msgstr[2] "على المنضدة: %d حزمتان. انقر لاستعادتهما."
-msgstr[3] "على المنضدة: %d حزم. انقر لاستعادتها."
-msgstr[4] "على المنضدة: %d حزمة. انقر لاستعادتها."
-msgstr[5] "على المنضدة: %d حزمة. انقر لاستعادتها."
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
+msgstr[0] "على المنضدة: %d حزمة. اختر هذا لاستعادتها."
+msgstr[1] "على المنضدة: %d حزمة. اختر هذا لاستعادتها."
+msgstr[2] "على المنضدة: %d حزمتان. اختر هذا لاستعادتهما."
+msgstr[3] "على المنضدة: %d حزم. اختر هذا لاستعادتها."
+msgstr[4] "على المنضدة: %d حزمة. اختر هذا لاستعادتها."
+msgstr[5] "على المنضدة: %d حزمة. اختر هذا لاستعادتها."
 
 #, c-format
 msgid "On the hook: %s, for %d more bite."
@@ -8086,6 +8077,9 @@ msgstr "ادفع ثمن الحماية"
 msgid "Pay for their beer"
 msgstr "ادفع ثمن بيرتهم"
 
+msgid "Pay it a visit."
+msgstr "قم بزيارته."
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "سدّد كله: %s"
@@ -8182,6 +8176,12 @@ msgstr "ألبوم الصور"
 #, c-format
 msgid "Photo album (%d)"
 msgstr "ألبوم الصور (%d)"
+
+msgid "Pick a snack to eat it."
+msgstr "اختر وجبة خفيفة لتأكلها."
+
+msgid "Pick a zone. Each one fishes as its own water."
+msgstr "اختر منطقة. كل منطقة مياه مختلفة للصيد."
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
@@ -8458,6 +8458,12 @@ msgstr "اخترق الكآبة!"
 msgid "Put 5 points into Fish sense."
 msgstr "ضع 5 نقاط في حاسة الصيد."
 
+msgid "Put a fish here to throw it away"
+msgstr "ضع سمكة هنا لرميها"
+
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "ضع سمكة أو قطعة عدّة هنا لتعرف عنها. تُقارَن العدّة بما يحمله سينوي."
+
 msgid "Put back"
 msgstr "أعده"
 
@@ -8469,6 +8475,15 @@ msgstr "ضعه على الصنارة"
 
 msgid "Put on"
 msgstr "ضع"
+
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "ضع إحدى سمكات سينوي على المربع الأحمر لترميها نهائيًا: مفيد للسمك الذي لا يريده أي سوق هنا. لا يمكن رمي العُدّة."
+
+msgid "Put something here to learn about it"
+msgstr "ضع شيئًا هنا لتعرف عنه"
+
+msgid "Put the fish in the backpack, or throw it back."
+msgstr "ضع السمكة في الحقيبة، أو أعدها إلى الماء."
 
 msgid "Quality"
 msgstr "الجودة"
@@ -8912,6 +8927,9 @@ msgstr "افرك ذهابًا وإيابًا!"
 
 msgid "Rub its belly"
 msgstr "افرك بطنه"
+
+msgid "Rub its belly."
+msgstr "افرك بطنه."
 
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "دُهن على الطُّعم: يتوهّج كهوتاسول يتودّد. الأسماك التي تأكل الهوتاسول تعضّ أكثر حتى نهاية الرحلة."
@@ -9742,6 +9760,9 @@ msgstr "تنقصك البيرل؟ سفارة فورواي تقرضك الباق�
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "تنقصك البيرل؟ سفارة فورواي تُقرض."
 
+msgid "Shortcut"
+msgstr "اختصار"
+
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’a’took’a’wag’n’"
 msgstr "كان’لازم’آخُد’عربية’"
@@ -9960,8 +9981,8 @@ msgstr "بيت سينوي في سانبي: إيتانيما، والألعاب �
 msgid "Sinoi's level"
 msgstr "مستوى سينوي"
 
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
-msgstr "مال سينوي يُعدّ بالكرات: بيرل، ثم أميثيست وأكوامارين وسافاير. اضغط لترى قيمة كل كرة."
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
+msgstr "مال سينوي يُعدّ بالكرات: بيرل، ثم أميثيست وأكوامارين وسافاير. افتحه لترى قيمة كل كرة."
 
 msgid "Sinoi's old one, left on the counter. Take it back to keep it."
 msgstr "القديمة لسينوي، تُركت على المنضدة. استعدها لتحتفظ بها."
@@ -10345,6 +10366,9 @@ msgstr "الرهان: %s. اربح واسترده مضاعفًا."
 
 msgid "Stall"
 msgstr "الكشك"
+
+msgid "Stalls"
+msgstr "الأكشاك"
 
 msgid "Standing on the road"
 msgstr "السمعة على الطريق"
@@ -10849,16 +10873,10 @@ msgstr "انقر دائرة لترى احتمالاتها."
 msgid "Tap a place to see the way there."
 msgstr "المس مكانًا لترى الطريق إليه."
 
-msgid "Tap a snack to eat it."
-msgstr "انقر على وجبة خفيفة لتأكلها."
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
 msgstr "انقر منطقة لترمي سهمًا عليها. السهم يستولي على منطقته، والسهم الذي يقع حيث سهم المنافس يلغي الاثنين. كلما صغرت المنطقة زادت قيمتها. الجميع يرمون في الوقت نفسه."
-
-msgid "Tap a zone. Each one fishes as its own water."
-msgstr "المس منطقة. كل منطقة مياه مختلفة للصيد."
 
 #. data/fight_modes.json: grill_spit.hint
 msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
@@ -10871,9 +10889,6 @@ msgstr "انقر كل دائرة حين تنغلق حلقتها، بترتيب �
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
 msgstr "انقر كل دائرة حين تنغلق حلقتها، بترتيب الأرقام. دوائر السحب: اضغط مطوّلًا واتبع الملح."
-
-msgid "Tap it to rub its belly."
-msgstr "المسه لتفرك بطنه."
 
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
@@ -10896,9 +10911,6 @@ msgstr "انقر على الحزوز وهي تنزل. لا تنقر الشقوق
 
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr "انقر على اللوحة مع كل نبضة تسمعها وتراها. تتعلم اللعبة كم تتأخر نقراتك على هذا الجهاز."
-
-msgid "Tap to close"
-msgstr "المس للإغلاق"
 
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
@@ -10923,12 +10935,6 @@ msgstr "انقر لترمي خطّافًا في عقدة الطحالب الدو
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
 msgstr "انقر لترمي عقدة في الزعانف الدوّارة. لا تثبت إلا حيث يتطابق اللون والشكل. لا ترمها على عقدة موجودة."
-
-msgid "Tap to visit it."
-msgstr "انقر لزيارته."
-
-msgid "Tap to wake up"
-msgstr "المس لتستيقظ"
 
 msgid "Tap with the beat"
 msgstr "انقر مع الإيقاع"
@@ -11194,8 +11200,8 @@ msgstr "الكرورو"
 msgid "The current pulls: keep going!"
 msgstr "التيار يسحب: واصل!"
 
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
-msgstr "التاريخ في تقويم فراكي. يبدأ يوم جديد حين ينام سينوي. اضغط لتفتح التقويم."
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
+msgstr "التاريخ في تقويم فراكي. يبدأ يوم جديد حين ينام سينوي. يفتح التقويم."
 
 msgid "The day in review"
 msgstr "مراجعة اليوم"
@@ -11479,8 +11485,8 @@ msgstr "PPs"
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "طنين البتاينا يدير البوصلة ورأسَ قائد الدفّة. البوصلة لا تفيد. اسحب يمين المنتصف أو يساره لتدير مقدمة القارب. اتجه نحو وميض المنارة، وابتعد عن صوت الأمواج على الصخور (تظهر أمواج متكسرة في تلك الجهة)."
 
-msgid "The quests you track in the Journal. Tap to open them."
-msgstr "المهام التي تتبّعها في اليوميات. انقر لفتحها."
+msgid "The quests you track in the Journal."
+msgstr "المهام التي تتبّعها في اليوميات."
 
 #, c-format
 msgid "The queue gave up and the stall closed early. His takings: %d pearls."
@@ -11514,18 +11520,18 @@ msgstr "أصغى البحر"
 msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
 msgstr "أصغى البحر. كل معركة مع سمكة تبدأ أملأ قليلًا حتى ينام."
 
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
-msgstr "منطقة البحر التي يبحر إليها. المس لفتح خريطة القارب: كل منطقة مياه مختلفة للصيد."
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
+msgstr "منطقة البحر التي يبحر إليها. يفتح خريطة القارب: كل منطقة مياه مختلفة للصيد."
 
 #. data/fish.json: dugoshi.lore
 msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
 msgstr "باغاريسا البحر: خنزير بحر ممتلئ بأنياب ينبش أعشاب خليج غانيرامي. وديع وبطيء وطعمه مذهل."
 
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "الفصل والتاريخ في تقويم فراكي. يبدأ يوم جديد حين ينام سينوي، والفصل يغيّر السمك الذي يعضّ والطقس. اضغط لتفتح التقويم."
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "الفصل والتاريخ في تقويم فراكي. يبدأ يوم جديد حين ينام سينوي، والفصل يغيّر السمك الذي يعضّ والطقس. يفتح التقويم."
 
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "الفصل يغيّر السمك الذي يعضّ والطقس. اضغط لتفتح التقويم."
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "الفصل يغيّر السمك الذي يعضّ والطقس. يفتح التقويم."
 
 msgid "The sharks have organized"
 msgstr "المُرابون اتّحدوا"
@@ -11573,8 +11579,8 @@ msgstr "الخطف ليلًا، ثم انتهاء اللعبة"
 msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "صمدت تميمة تاروكابا: نجا سينوي!"
 
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "حافظ الوقت يخبر الوقت بأنصاف الـtimehunk. يتقدّم وأنت تصطاد وتنتظر أن تعضّ سمكة: من مونالو يحلّ الليل، مع أسماك أصعب مثل أسماك الهاش، وثمنها أعلى. المس الساعة للمزيد."
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
+msgstr "حافظ الوقت يخبر الوقت بأنصاف الـtimehunk. يتقدّم وأنت تصطاد وتنتظر أن تعضّ سمكة: من مونالو يحلّ الليل، مع أسماك أصعب مثل أسماك الهاش، وثمنها أعلى. افتح الساعة للمزيد."
 
 #. data/fight_modes.json: net_it.hint
 msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
@@ -11919,8 +11925,8 @@ msgstr "مكافآت الهاش اليوم"
 msgid "Today's takings: %d pearls."
 msgstr "دخل اليوم: %d بيرل."
 
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
-msgstr "طقس اليوم حيث يكون سينوي. يغيّر السمك الذي يعضّ وشدّة مقاومته. اضغط لتعرف المزيد."
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
+msgstr "طقس اليوم حيث يكون سينوي. يغيّر السمك الذي يعضّ وشدّة مقاومته. افتحه لتعرف المزيد."
 
 #, c-format
 msgid "Today. %s"
@@ -12455,6 +12461,9 @@ msgstr "انتظار دورياتهم أو مساعدتهم أو سداد قرض
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
 msgstr "أثر السمكة"
+
+msgid "Wake up"
+msgstr "استيقظ"
 
 #, c-format
 msgid "Wake with %d%% energy."

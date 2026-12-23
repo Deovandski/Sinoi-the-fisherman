@@ -64,9 +64,11 @@ func _cards_take_the_focus() -> void:
 		await _frames(3)
 		_check(get_viewport().gui_get_focus_owner() != s.button, "%s: the button behind it lets the focus go" % kind)
 		await _press(JOY_BUTTON_A)
+		_check(chosen[0] == 0 and s.pressed[0] == 0, "%s: a press meant for the fight does nothing in its first moment" % kind)
+		await get_tree().create_timer(_pad.CARD_GUARD + 0.1).timeout
 		await _press(JOY_BUTTON_A)
 		_check(s.pressed[0] == 0, "%s: A never presses the button behind it" % kind)
-		_check(chosen[0] >= 1, "%s: A answers the card" % kind)
+		_check(chosen[0] == 1, "%s: then the first A answers the card" % kind)
 		card.queue_free()
 		await _frames(3)
 		_check(get_viewport().gui_get_focus_owner() == s.button, "%s: closed, the focus is back where it was" % kind)

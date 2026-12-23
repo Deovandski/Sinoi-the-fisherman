@@ -1308,7 +1308,7 @@ func _bait_words() -> String:
 	var on := Crafting.bait_item(_save)
 	var words := tr("Bait on the hook makes bites come sooner, and a bait made from a fish's food draws that fish: it bites 3 times as often where it can bite.")
 	if on == "":
-		return words + "\n" + tr("Nothing on the hook now. Tap to pick a bait from the backpack.")
+		return words + "\n" + tr("Nothing on the hook now. Pick a bait from the backpack.")
 	var draws := Bait.draws(on).map(func(id): return tr(str(FishCatalog.entry(str(id)).get("name", id))))
 	if draws.is_empty():
 		return words + "\n" + tr("On the hook: %s.") % Bait.tr_name(on)
@@ -1691,7 +1691,7 @@ func _add_snacks(box: VBoxContainer) -> void:
 		_eat_snack(str(kinds[i].item)))
 	box.add_child(reel)
 	var how := UiParts.small_label(Color("9fc3d6"))
-	how.text = tr("Tap a snack to eat it.")
+	how.text = tr("Pick a snack to eat it.")
 	how.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var pad := get_node_or_null("/root/PadInput")
 	how.visible = pad == null or not pad.uses_buttons()   # a controller has A on the card
@@ -1779,6 +1779,25 @@ func _sleep() -> void:
 
 ## Back (BackNav, issue #108): does nothing while a fish is on the line, so a
 ## stray swipe can't end a fight; otherwise it's "< Map".
+## Waiting for a bite, A has nothing to press until the float goes under (it
+## hooks the fish then), so no button takes the focus by itself (PadInput).
+func pad_waits() -> bool:
+	return not _over and not _standing_by
+
+
+## The button strip: only what works now.
+func prompts() -> Array:
+	if _water_read.is_open():
+		return [["move", tr("Move")], ["ui_accept", tr("Select")], ["ui_cancel", tr("Skip")]]
+	if _float_watch.is_biting():
+		return [["ui_accept", tr("Hook it!")]]
+	var out := [["move", tr("Move")]]
+	if get_viewport().gui_get_focus_owner() != null:
+		out.append(["ui_accept", tr("Select")])
+	out.append(["ui_cancel", tr("Map")])
+	return out
+
+
 func go_back() -> bool:
 	if _fight != null:
 		return true

@@ -2873,8 +2873,8 @@ msgid "%d of %d"
 msgstr "%d sur %d"
 
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr "%d cases sur %d utilisées. Touchez un onglet pour l’ouvrir, et celui qui est ouvert pour le peindre. Faites glisser un objet sur un onglet pour l’y déplacer."
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
+msgstr "%d cases sur %d utilisées. Choisissez un onglet pour l’ouvrir, et celui qui est ouvert pour le peindre. Déposez un objet sur un onglet pour l’y déplacer."
 
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -3213,12 +3213,6 @@ msgstr "Là-bas dans les Abysses, sans lumière, quelque chose tisse des toiles 
 msgid "Do’n’yo’DAR’…"
 msgstr "T’o’se’rais’pas’…"
 
-msgid "Drag a fish here to throw it away"
-msgstr "Glisse un poisson ici pour le jeter"
-
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr "Glisse ici un poisson ou du matériel pour en savoir plus. Le matériel est comparé à celui de Sinoi."
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3237,9 +3231,6 @@ msgstr "Fais glisser dans le cadre pour diriger le faisceau sur les bateaux : un
 msgid "Drag it into the backpack"
 msgstr "Glisse-le dans le sac"
 
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr "Glisse un des poissons de Sinoi sur le carré rouge pour le jeter pour de bon : pratique pour les poissons qu'aucun marché d'ici ne veut. L'équipement ne peut pas être jeté."
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "Glisse de côté pour tourner les anneaux de corail afin que le leurre tombe par chaque trou. Évite le corail rouge. Trois trous d'affilée et il traverse l'anneau suivant."
@@ -3247,12 +3238,6 @@ msgstr "Glisse de côté pour tourner les anneaux de corail afin que le leurre t
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
 msgstr "Glisse sur le côté pour tourner les anneaux et faire tomber la lueur par chaque trou. Évite le rouge."
-
-msgid "Drag something here to learn about it"
-msgstr "Glisse quelque chose ici pour en savoir plus"
-
-msgid "Drag the fish into the backpack, or throw it back."
-msgstr "Glisse le poisson dans le sac, ou relâche-le."
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
@@ -3546,8 +3531,8 @@ msgstr "Toutes les fuites"
 msgid "Every Fin"
 msgstr "Toutes les nageoires"
 
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
-msgstr "Chaque poisson que Sinoi attrape lui donne de l'expérience. Chaque nouveau niveau donne un point de compétence. Quand l'icône est dorée, un point attend : touche pour le dépenser."
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
+msgstr "Chaque poisson que Sinoi attrape lui donne de l'expérience. Chaque nouveau niveau donne un point de compétence. Quand l'icône est dorée, un point attend d'être dépensé."
 
 msgid "Every heart filled."
 msgstr "Tous les cœurs sont remplis."
@@ -3602,8 +3587,8 @@ msgstr "Tout le monde achète des gels nari, alors leurs fioles vides finissent 
 msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
 msgstr "Tout est effacé : la partie, les succès, le Journal, son XP et les cœurs des marchands. Exporte d'abord une copie si tu risques de la vouloir."
 
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr "Tout ce que Sinoi transporte : ses poissons et son matériel. Le nombre est le nombre de poissons dedans. Touchez pour l’ouvrir et déplacer les choses ; un meilleur sac a plus d’onglets."
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
+msgstr "Tout ce que Sinoi transporte : ses poissons et son matériel. Le nombre est le nombre de poissons dedans. Ouvrez-le pour déplacer les choses ; un meilleur sac a plus d’onglets."
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
 msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
@@ -4431,8 +4416,8 @@ msgstr "Se lever"
 msgid "Geyser Side Hostel"
 msgstr "Auberge près du Geyser"
 
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
-msgstr "Les cadeaux et trésors que tu as trouvés. Touches-en un pour l'ajouter à la vente."
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
+msgstr "Les cadeaux et trésors que tu as trouvés. Choisis-en un pour l'ajouter à la vente."
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "Des cadeaux pour Itanema, envoyés à Sanbi par Winga. Un cadeau de temps en temps la rend heureuse."
@@ -5482,6 +5467,9 @@ msgstr "Chanson de l’écran d’accueil"
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
 msgstr "Chez’moi’…"
+
+msgid "Hook it!"
+msgstr "Ferre !"
 
 msgid "Hooked!"
 msgstr "Ferré !"
@@ -6816,6 +6804,9 @@ msgstr "Mois suivant"
 msgid "Month before"
 msgstr "Mois précédent"
 
+msgid "Months"
+msgstr "Mois"
+
 #, c-format
 msgid "More %s."
 msgstr "Plus de %s."
@@ -6978,8 +6969,8 @@ msgstr "Nouveau record ! Le plus grand %s à %s."
 msgid "New record! The biggest %s yet."
 msgstr "Nouveau record ! Le plus grand %s jusqu’ici."
 
-msgid "New version ready: tap to update"
-msgstr "Nouvelle version prête : touche pour mettre à jour"
+msgid "New version ready: update"
+msgstr "Nouvelle version prête : mettre à jour"
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
 msgid "Newland"
@@ -7302,8 +7293,8 @@ msgstr "Rien de prévu. Va pêcher !"
 msgid "Nothing on the counter"
 msgstr "Rien sur le comptoir"
 
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
-msgstr "Rien au hameçon pour l'instant. Touche pour choisir un appât dans le sac."
+msgid "Nothing on the hook now. Pick a bait from the backpack."
+msgstr "Rien au hameçon pour l'instant. Choisis un appât dans le sac."
 
 msgid "Nothing on the hook."
 msgstr "Rien au hameçon."
@@ -7536,10 +7527,10 @@ msgid "On foot: no fare, but every other circle takes an extra night, and troubl
 msgstr "À pied : pas de prix, mais un cercle sur deux coûte une nuit de plus, et les ennuis le trouvent plus souvent."
 
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
-msgstr[0] "Sur le comptoir : %d botte. Touche pour les reprendre."
-msgstr[1] "Sur le comptoir : %d bottes. Touche pour les reprendre."
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
+msgstr[0] "Sur le comptoir : %d botte. Choisis ceci pour les reprendre."
+msgstr[1] "Sur le comptoir : %d bottes. Choisis ceci pour les reprendre."
 
 #, c-format
 msgid "On the hook: %s, for %d more bite."
@@ -7882,6 +7873,9 @@ msgstr "Payer la protection"
 msgid "Pay for their beer"
 msgstr "Payer leur bière"
 
+msgid "Pay it a visit."
+msgstr "Va y faire un tour."
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "Tout rembourser : %s"
@@ -7974,6 +7968,12 @@ msgstr "Album photo"
 #, c-format
 msgid "Photo album (%d)"
 msgstr "Album photo (%d)"
+
+msgid "Pick a snack to eat it."
+msgstr "Choisis un en-cas pour le manger."
+
+msgid "Pick a zone. Each one fishes as its own water."
+msgstr "Choisis une zone. Chacune est une eau à part où pêcher."
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
@@ -8246,6 +8246,12 @@ msgstr "Traverser la tristesse !"
 msgid "Put 5 points into Fish sense."
 msgstr "Mets 5 points dans Flair de pêcheur."
 
+msgid "Put a fish here to throw it away"
+msgstr "Mets un poisson ici pour le jeter"
+
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "Mets ici un poisson ou du matériel pour en savoir plus. Le matériel est comparé à celui de Sinoi."
+
 msgid "Put back"
 msgstr "Remettre"
 
@@ -8257,6 +8263,15 @@ msgstr "Mettre au hameçon"
 
 msgid "Put on"
 msgstr "Poser"
+
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "Mets un des poissons de Sinoi sur le carré rouge pour le jeter pour de bon : pratique pour les poissons qu'aucun marché d'ici ne veut. L'équipement ne peut pas être jeté."
+
+msgid "Put something here to learn about it"
+msgstr "Mets quelque chose ici pour en savoir plus"
+
+msgid "Put the fish in the backpack, or throw it back."
+msgstr "Mets le poisson dans le sac, ou relâche-le."
 
 msgid "Quality"
 msgstr "Qualité"
@@ -8700,6 +8715,9 @@ msgstr "Frotte d'avant en arrière !"
 
 msgid "Rub its belly"
 msgstr "Lui gratter le ventre"
+
+msgid "Rub its belly."
+msgstr "Gratte-lui le ventre."
 
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "Frotté sur le leurre : il brille comme un Hotasol qui fait sa cour. Les poissons qui mangent du Hotasol mordent plus jusqu'à la fin de la sortie."
@@ -9510,6 +9528,9 @@ msgstr "Pas assez de Pearls ? Une ambassade de Forway peut te prêter le reste."
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "Pas assez de Pearls ? L'ambassade de Forway prête."
 
+msgid "Shortcut"
+msgstr "Raccourci"
+
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’a’took’a’wag’n’"
 msgstr "Au’rais’dû’pren’dre’un’cha’riot’"
@@ -9720,8 +9741,8 @@ msgstr "La maison de Sinoi à Sanbi : Itanema, les jouets que tu lui apportes et
 msgid "Sinoi's level"
 msgstr "Niveau de Sinoi"
 
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
-msgstr "L'argent de Sinoi, compté en boules : Pearl, puis Amethyst, Aquamarine et Sapphire. Touche-le pour voir ce que vaut chaque boule."
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
+msgstr "L'argent de Sinoi, compté en boules : Pearl, puis Amethyst, Aquamarine et Sapphire. Ouvre-le pour voir ce que vaut chaque boule."
 
 msgid "Sinoi's old one, left on the counter. Take it back to keep it."
 msgstr "L'ancienne de Sinoi, laissée sur le comptoir. Reprends-la pour la garder."
@@ -10101,6 +10122,9 @@ msgstr "Mise : %s. Tu la récupères deux fois."
 
 msgid "Stall"
 msgstr "Stand"
+
+msgid "Stalls"
+msgstr "Étals"
 
 msgid "Standing on the road"
 msgstr "Réputation sur la route"
@@ -10605,16 +10629,10 @@ msgstr "Touche un cercle pour voir ses chances."
 msgid "Tap a place to see the way there."
 msgstr "Touche un lieu pour voir le chemin."
 
-msgid "Tap a snack to eat it."
-msgstr "Touche un en-cas pour le manger."
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
 msgstr "Touche un territoire pour y lancer une fléchette. Une fléchette prend son territoire, et une qui tombe là où est celle du rival les annule toutes les deux. Plus le territoire est petit, plus il rapporte. Tout le monde lance en même temps."
-
-msgid "Tap a zone. Each one fishes as its own water."
-msgstr "Touche une zone. Chacune est une eau à part où pêcher."
 
 #. data/fight_modes.json: grill_spit.hint
 msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
@@ -10627,9 +10645,6 @@ msgstr "Touche chaque cercle quand son anneau se referme, dans l'ordre des numé
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
 msgstr "Touche chaque cercle quand son anneau se referme, dans l'ordre des numéros. Cercles à glisser : maintiens et suis le sel."
-
-msgid "Tap it to rub its belly."
-msgstr "Touche-le pour lui gratter le ventre."
 
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
@@ -10652,9 +10667,6 @@ msgstr "Touche les encoches qui défilent. Jamais les fissures, et ne laisse pas
 
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr "Tape le pavé à chaque battement que tu entends et vois. Le jeu apprend avec quel retard tes tapes arrivent sur cet appareil."
-
-msgid "Tap to close"
-msgstr "Touche pour fermer"
 
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
@@ -10679,12 +10691,6 @@ msgstr "Touche pour lancer un hameçon dans le nœud d’algues qui tourne. Il n
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
 msgstr "Touche pour lancer un nœud dans les volants qui tournent. Il ne tient que là où la couleur et la forme vont ensemble. Jamais sur un nœud déjà posé."
-
-msgid "Tap to visit it."
-msgstr "Touchez pour la visiter."
-
-msgid "Tap to wake up"
-msgstr "Touche pour te réveiller"
 
 msgid "Tap with the beat"
 msgstr "Touche en rythme"
@@ -10950,8 +10956,8 @@ msgstr "Les Cruros"
 msgid "The current pulls: keep going!"
 msgstr "Le courant tire : continue !"
 
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
-msgstr "La date dans le calendrier Vraki. Un nouveau jour commence quand Sinoi dort. Touche pour ouvrir le calendrier."
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
+msgstr "La date dans le calendrier Vraki. Un nouveau jour commence quand Sinoi dort. Ouvre le calendrier."
 
 msgid "The day in review"
 msgstr "Le bilan du jour"
@@ -11235,8 +11241,8 @@ msgstr "Les PPs"
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "Le bourdonnement de la Ptaina fait tourner la boussole et la tête du barreur. La boussole ne sert à rien. Glisse à gauche ou à droite du milieu pour tourner la proue. Dirige-toi vers l’éclat du phare, et loin du bruit du ressac sur les rochers (des brisants apparaissent de ce côté)."
 
-msgid "The quests you track in the Journal. Tap to open them."
-msgstr "Les quêtes que tu suis dans le Journal. Touche pour les ouvrir."
+msgid "The quests you track in the Journal."
+msgstr "Les quêtes que tu suis dans le Journal."
 
 #, c-format
 msgid "The queue gave up and the stall closed early. His takings: %d pearls."
@@ -11270,18 +11276,18 @@ msgstr "La mer a écouté"
 msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
 msgstr "La mer a écouté. Chaque combat de poisson commence un peu plus rempli jusqu'à ce qu'il dorme."
 
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
-msgstr "La zone de mer vers laquelle il navigue. Touche pour la carte marine : chaque zone est une eau à part où pêcher."
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
+msgstr "La zone de mer vers laquelle il navigue. Ouvre la carte marine : chaque zone est une eau à part où pêcher."
 
 #. data/fish.json: dugoshi.lore
 msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
 msgstr "Le Bagarisa de la mer : un cochon marin dodu à défenses qui fouille les herbiers de Ganyrami Bay. Doux, lent, et délicieux."
 
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "La saison et la date dans le calendrier Vraki. Un nouveau jour commence quand Sinoi dort, et la saison change les poissons qui mordent et le temps qu'il fait. Touche pour ouvrir le calendrier."
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "La saison et la date dans le calendrier Vraki. Un nouveau jour commence quand Sinoi dort, et la saison change les poissons qui mordent et le temps qu'il fait. Ouvre le calendrier."
 
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "La saison change les poissons qui mordent et le temps qu'il fait. Touche pour ouvrir le calendrier."
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "La saison change les poissons qui mordent et le temps qu'il fait. Ouvre le calendrier."
 
 msgid "The sharks have organized"
 msgstr "Les usuriers se sont organisés"
@@ -11329,8 +11335,8 @@ msgstr "L’enlèvement de nuit, puis partie terminée"
 msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "Le Porte-bonheur de Tarukapa a tenu : Sinoi s'en est sorti !"
 
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "Le garde-temps donne l'heure en demi-timehunks. Il avance pendant que tu pêches et attends une touche : dès Monnalow, c'est la nuit, avec des poissons plus durs, comme les poissons Hash, qui rapportent plus. Touche la montre pour en savoir plus."
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
+msgstr "Le garde-temps donne l'heure en demi-timehunks. Il avance pendant que tu pêches et attends une touche : dès Monnalow, c'est la nuit, avec des poissons plus durs, comme les poissons Hash, qui rapportent plus. Ouvre la montre pour en savoir plus."
 
 #. data/fight_modes.json: net_it.hint
 msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
@@ -11671,8 +11677,8 @@ msgstr "Primes Hash du jour"
 msgid "Today's takings: %d pearls."
 msgstr "Recette du jour : %d Pearls."
 
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
-msgstr "La météo du jour là où est Sinoi. Elle change les poissons qui mordent et leur force au combat. Touche pour en savoir plus."
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
+msgstr "La météo du jour là où est Sinoi. Elle change les poissons qui mordent et leur force au combat. Ouvre-la pour en savoir plus."
 
 #, c-format
 msgid "Today. %s"
@@ -12207,6 +12213,9 @@ msgstr "Attendre leurs patrouilles, leur donner un coup de main ou rembourser à
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
 msgstr "Sillage"
+
+msgid "Wake up"
+msgstr "Se réveiller"
 
 #, c-format
 msgid "Wake with %d%% energy."

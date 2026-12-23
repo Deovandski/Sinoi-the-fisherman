@@ -2846,8 +2846,8 @@ msgid "%d of %d"
 msgstr "%d dari %d"
 
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr "%d dari %d petak terpakai. Ketuk tab untuk membukanya, dan ketuk tab yang terbuka untuk mewarnainya. Seret sesuatu ke tab untuk memindahkannya ke sana."
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
+msgstr "%d dari %d petak terpakai. Pilih tab untuk membukanya, dan pilih tab yang terbuka untuk mewarnainya. Letakkan sesuatu di tab untuk memindahkannya ke sana."
 
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -3176,12 +3176,6 @@ msgstr "Di Laut Dalam yang tanpa cahaya, sesuatu menenun jaring lengket dan menu
 msgid "Do’n’yo’DAR’…"
 msgstr "Ja’ngan’be’ra’ni’…"
 
-msgid "Drag a fish here to throw it away"
-msgstr "Seret ikan ke sini untuk membuangnya"
-
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr "Seret ikan atau perlengkapan ke sini untuk tahu tentangnya. Perlengkapan dibandingkan dengan milik Sinoi."
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3200,9 +3194,6 @@ msgstr "Seret di dalam kotak untuk mengarahkan sorotan ke perahu: perahu yang te
 msgid "Drag it into the backpack"
 msgstr "Seret ke ransel"
 
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr "Seret salah satu ikan Sinoi ke kotak merah untuk membuangnya selamanya: berguna untuk ikan yang tidak diinginkan pasar mana pun di sini. Perlengkapan tidak bisa dibuang."
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "Seret ke samping untuk memutar cincin karang agar umpan jatuh lewat tiap celah. Jauhi karang merah. Tiga celah berturut-turut dan dia menembus cincin berikutnya."
@@ -3210,12 +3201,6 @@ msgstr "Seret ke samping untuk memutar cincin karang agar umpan jatuh lewat tiap
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
 msgstr "Geser ke samping untuk memutar cincin agar cahaya jatuh lewat tiap celah. Jauhi yang merah."
-
-msgid "Drag something here to learn about it"
-msgstr "Seret sesuatu ke sini untuk tahu tentangnya"
-
-msgid "Drag the fish into the backpack, or throw it back."
-msgstr "Seret ikan ke ransel, atau lepaskan."
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
@@ -3508,8 +3493,8 @@ msgstr "Setiap Pelarian"
 msgid "Every Fin"
 msgstr "Semua sirip"
 
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
-msgstr "Setiap ikan yang ditangkap Sinoi memberinya pengalaman. Setiap level baru memberi satu poin keahlian. Saat ikonnya emas, ada poin yang menunggu: ketuk untuk memakainya."
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
+msgstr "Setiap ikan yang ditangkap Sinoi memberinya pengalaman. Setiap level baru memberi satu poin keahlian. Saat ikonnya emas, ada poin yang menunggu untuk dipakai."
 
 msgid "Every heart filled."
 msgstr "Semua hati terisi."
@@ -3564,8 +3549,8 @@ msgstr "Semua orang membeli gel nari, jadi botol kosongnya ada di mana-mana, ter
 msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
 msgstr "Semuanya dihapus: permainan, pencapaian, Jurnal, XP, dan hati para pedagangnya. Ekspor salinan dulu jika mungkin kamu menginginkannya kembali."
 
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr "Semua yang dibawa Sinoi: ikan dan perlengkapannya. Angkanya adalah jumlah ikan di dalamnya. Ketuk untuk membukanya dan memindahkan barang; ransel yang lebih baik punya lebih banyak tab."
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
+msgstr "Semua yang dibawa Sinoi: ikan dan perlengkapannya. Angkanya adalah jumlah ikan di dalamnya. Buka untuk memindahkan barang; ransel yang lebih baik punya lebih banyak tab."
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
 msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
@@ -4392,8 +4377,8 @@ msgstr "Bangun"
 msgid "Geyser Side Hostel"
 msgstr "Hostel Tepi Geiser"
 
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
-msgstr "Hadiah dan harta yang kamu temukan. Ketuk satu untuk menambahkannya ke penjualan."
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
+msgstr "Hadiah dan harta yang kamu temukan. Pilih satu untuk menambahkannya ke penjualan."
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "Hadiah untuk Itanema, dikirim ke Sanbi lewat Winga. Hadiah sesekali membuatnya senang."
@@ -5436,6 +5421,9 @@ msgstr "Lagu layar utama"
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
 msgstr "Ru’mah’…"
+
+msgid "Hook it!"
+msgstr "Sentak!"
 
 msgid "Hooked!"
 msgstr "Kena!"
@@ -6768,6 +6756,9 @@ msgstr "Bulan berikutnya"
 msgid "Month before"
 msgstr "Bulan sebelumnya"
 
+msgid "Months"
+msgstr "Bulan"
+
 #, c-format
 msgid "More %s."
 msgstr "Lebih banyak %s."
@@ -6930,8 +6921,8 @@ msgstr "Rekor baru! %s terbesar di %s."
 msgid "New record! The biggest %s yet."
 msgstr "Rekor baru! %s terbesar sejauh ini."
 
-msgid "New version ready: tap to update"
-msgstr "Versi baru siap: ketuk untuk memperbarui"
+msgid "New version ready: update"
+msgstr "Versi baru siap: perbarui"
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
 msgid "Newland"
@@ -7254,8 +7245,8 @@ msgstr "Tidak ada rencana. Ayo memancing!"
 msgid "Nothing on the counter"
 msgstr "Tidak ada apa-apa di meja"
 
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
-msgstr "Tidak ada apa-apa di kail sekarang. Ketuk untuk memilih umpan dari tas."
+msgid "Nothing on the hook now. Pick a bait from the backpack."
+msgstr "Tidak ada apa-apa di kail sekarang. Pilih umpan dari tas."
 
 msgid "Nothing on the hook."
 msgstr "Tidak ada apa-apa di kail."
@@ -7487,9 +7478,9 @@ msgid "On foot: no fare, but every other circle takes an extra night, and troubl
 msgstr "Berjalan kaki: tanpa ongkos, tapi setiap dua lingkaran butuh satu malam tambahan, dan masalah lebih sering menghampirinya."
 
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
-msgstr[0] "Di meja: %d ikat. Ketuk untuk mengambil kembali."
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
+msgstr[0] "Di meja: %d ikat. Pilih ini untuk mengambil kembali."
 
 #, c-format
 msgid "On the hook: %s, for %d more bite."
@@ -7831,6 +7822,9 @@ msgstr "Bayar perlindungan"
 msgid "Pay for their beer"
 msgstr "Bayar bir mereka"
 
+msgid "Pay it a visit."
+msgstr "Kunjungilah."
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "Bayar semua: %s"
@@ -7922,6 +7916,12 @@ msgstr "Album foto"
 #, c-format
 msgid "Photo album (%d)"
 msgstr "Album foto (%d)"
+
+msgid "Pick a snack to eat it."
+msgstr "Pilih camilan untuk memakannya."
+
+msgid "Pick a zone. Each one fishes as its own water."
+msgstr "Pilih satu zona. Setiap zona adalah perairan tersendiri."
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
@@ -8193,6 +8193,12 @@ msgstr "Terobos kemuraman!"
 msgid "Put 5 points into Fish sense."
 msgstr "Taruh 5 poin di Insting ikan."
 
+msgid "Put a fish here to throw it away"
+msgstr "Taruh ikan di sini untuk membuangnya"
+
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "Taruh ikan atau perlengkapan di sini untuk tahu tentangnya. Perlengkapan dibandingkan dengan milik Sinoi."
+
 msgid "Put back"
 msgstr "Kembalikan"
 
@@ -8204,6 +8210,15 @@ msgstr "Pasang di kail"
 
 msgid "Put on"
 msgstr "Taruh"
+
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "Taruh salah satu ikan Sinoi di kotak merah untuk membuangnya selamanya: berguna untuk ikan yang tidak diinginkan pasar mana pun di sini. Perlengkapan tidak bisa dibuang."
+
+msgid "Put something here to learn about it"
+msgstr "Taruh sesuatu di sini untuk tahu tentangnya"
+
+msgid "Put the fish in the backpack, or throw it back."
+msgstr "Taruh ikan di ransel, atau lepaskan."
 
 msgid "Quality"
 msgstr "Kualitas"
@@ -8647,6 +8662,9 @@ msgstr "Gosok maju mundur!"
 
 msgid "Rub its belly"
 msgstr "Gosok perutnya"
+
+msgid "Rub its belly."
+msgstr "Gosok perutnya."
 
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "Dioleskan pada umpan: ia bersinar seperti Hotasol yang sedang kawin. Ikan pemakan Hotasol lebih sering menyambar sampai perjalanan selesai."
@@ -9452,6 +9470,9 @@ msgstr "Kurang Pearl? Kedutaan Forway bisa meminjamkan sisanya."
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "Kurang Pearl? Kedutaan Forway meminjamkan."
 
+msgid "Shortcut"
+msgstr "Pintasan"
+
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’a’took’a’wag’n’"
 msgstr "Ha’rus’nya’naik’ke’re’ta’"
@@ -9660,8 +9681,8 @@ msgstr "Rumah Sinoi di Sanbi: Itanema, mainan yang kamu bawa untuknya, dan tempa
 msgid "Sinoi's level"
 msgstr "Level Sinoi"
 
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
-msgstr "Uang Sinoi, dihitung dalam bola: Pearl, lalu Amethyst, Aquamarine, dan Sapphire. Ketuk untuk melihat nilai tiap bola."
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
+msgstr "Uang Sinoi, dihitung dalam bola: Pearl, lalu Amethyst, Aquamarine, dan Sapphire. Buka untuk melihat nilai tiap bola."
 
 msgid "Sinoi's old one, left on the counter. Take it back to keep it."
 msgstr "Joran lama Sinoi, ditinggal di meja. Ambil lagi untuk menyimpannya."
@@ -10039,6 +10060,9 @@ msgid "Stake: %s. Win it back twice."
 msgstr "Taruhan: %s. Menang dan dapat dua kali lipat."
 
 msgid "Stall"
+msgstr "Kios"
+
+msgid "Stalls"
 msgstr "Kios"
 
 msgid "Standing on the road"
@@ -10544,16 +10568,10 @@ msgstr "Ketuk lingkaran untuk melihat peluangnya."
 msgid "Tap a place to see the way there."
 msgstr "Ketuk tempat untuk melihat jalannya."
 
-msgid "Tap a snack to eat it."
-msgstr "Ketuk camilan untuk memakannya."
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
 msgstr "Ketuk sebuah wilayah untuk melempar dart ke sana. Dart merebut wilayahnya, dan dart yang jatuh di tempat dart lawan membatalkan keduanya. Makin kecil wilayahnya, makin tinggi nilainya. Semua melempar bersamaan."
-
-msgid "Tap a zone. Each one fishes as its own water."
-msgstr "Ketuk satu zona. Setiap zona adalah perairan tersendiri."
 
 #. data/fight_modes.json: grill_spit.hint
 msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
@@ -10566,9 +10584,6 @@ msgstr "Ketuk tiap lingkaran saat cincinnya menutup, sesuai urutan angka. Lingka
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
 msgstr "Ketuk tiap lingkaran saat cincinnya menutup, sesuai urutan angka. Lingkaran seret: tahan dan ikuti garamnya."
-
-msgid "Tap it to rub its belly."
-msgstr "Ketuk untuk menggosok perutnya."
 
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
@@ -10591,9 +10606,6 @@ msgstr "Ketuk takik saat turun. Jangan retakannya, dan jangan biarkan takik lolo
 
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr "Ketuk pad di setiap ketukan yang kamu dengar dan lihat. Game belajar seberapa terlambat ketukanmu tiba di perangkat ini."
-
-msgid "Tap to close"
-msgstr "Ketuk untuk menutup"
 
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
@@ -10618,12 +10630,6 @@ msgstr "Ketuk untuk melempar kail ke simpul rumput laut yang berputar. Kail hany
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
 msgstr "Ketuk untuk melempar simpul ke rumbai yang berputar. Hanya menempel di tempat warna dan bentuknya cocok. Jangan ke simpul yang sudah ada."
-
-msgid "Tap to visit it."
-msgstr "Ketuk untuk mengunjunginya."
-
-msgid "Tap to wake up"
-msgstr "Ketuk untuk bangun"
 
 msgid "Tap with the beat"
 msgstr "Ketuk ikut ketukan"
@@ -10889,8 +10895,8 @@ msgstr "Para Cruro"
 msgid "The current pulls: keep going!"
 msgstr "Arus menarik: terus!"
 
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
-msgstr "Tanggal di kalender Vraki. Hari baru dimulai saat Sinoi tidur. Ketuk untuk membuka kalender."
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
+msgstr "Tanggal di kalender Vraki. Hari baru dimulai saat Sinoi tidur. Ini membuka kalender."
 
 msgid "The day in review"
 msgstr "Ringkasan hari ini"
@@ -11174,8 +11180,8 @@ msgstr "PPs"
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "Dengungan Ptaina memutar kompas dan kepala juru mudi. Kompas tidak membantu. Geser ke kiri atau kanan dari tengah untuk membelokkan haluan. Arahkan ke kilatan mercusuar, dan jauhi suara ombak menghantam karang (ombak pecah terlihat di sisi itu)."
 
-msgid "The quests you track in the Journal. Tap to open them."
-msgstr "Misi yang kamu lacak di Jurnal. Ketuk untuk membukanya."
+msgid "The quests you track in the Journal."
+msgstr "Misi yang kamu lacak di Jurnal."
 
 #, c-format
 msgid "The queue gave up and the stall closed early. His takings: %d pearls."
@@ -11209,18 +11215,18 @@ msgstr "Laut mendengar"
 msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
 msgstr "Laut mendengar. Setiap pertarungan ikan dimulai sedikit lebih penuh sampai dia tidur."
 
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
-msgstr "Zona laut tujuan dia berlayar. Ketuk untuk peta laut: setiap zona adalah perairan tersendiri."
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
+msgstr "Zona laut tujuan dia berlayar. Ini membuka peta laut: setiap zona adalah perairan tersendiri."
 
 #. data/fish.json: dugoshi.lore
 msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
 msgstr "Bagarisa-nya laut: babi laut gemuk bertaring yang mengorek lamun di Ganyrami Bay. Jinak, lambat, dan enak sekali."
 
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "Musim dan tanggal di kalender Vraki. Hari baru dimulai saat Sinoi tidur, dan musim mengubah ikan apa yang menggigit dan cuacanya. Ketuk untuk membuka kalender."
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "Musim dan tanggal di kalender Vraki. Hari baru dimulai saat Sinoi tidur, dan musim mengubah ikan apa yang menggigit dan cuacanya. Ini membuka kalender."
 
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "Musim mengubah ikan apa yang menggigit dan cuacanya. Ketuk untuk membuka kalender."
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "Musim mengubah ikan apa yang menggigit dan cuacanya. Ini membuka kalender."
 
 msgid "The sharks have organized"
 msgstr "Para lintah darat bersatu"
@@ -11268,8 +11274,8 @@ msgstr "Penculikan di malam hari, lalu permainan berakhir"
 msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "Jimat Tarukapa bertahan: Sinoi berhasil!"
 
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "Penunjuk waktu menunjukkan waktu dalam setengah timehunk. Ia berjalan saat kamu memancing dan menunggu umpan dimakan: mulai Monnalow sudah malam, dengan ikan yang lebih sulit, seperti ikan Hash, yang lebih mahal. Ketuk jamnya untuk lebih lanjut."
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
+msgstr "Penunjuk waktu menunjukkan waktu dalam setengah timehunk. Ia berjalan saat kamu memancing dan menunggu umpan dimakan: mulai Monnalow sudah malam, dengan ikan yang lebih sulit, seperti ikan Hash, yang lebih mahal. Buka jamnya untuk lebih lanjut."
 
 #. data/fight_modes.json: net_it.hint
 msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
@@ -11609,8 +11615,8 @@ msgstr "Hadiah Hash hari ini"
 msgid "Today's takings: %d pearls."
 msgstr "Pendapatan hari ini: %d Pearl."
 
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
-msgstr "Cuaca hari ini di tempat Sinoi. Cuaca mengubah ikan apa yang menggigit dan seberapa kuat mereka melawan. Ketuk untuk tahu lebih banyak."
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
+msgstr "Cuaca hari ini di tempat Sinoi. Cuaca mengubah ikan apa yang menggigit dan seberapa kuat mereka melawan. Buka untuk tahu lebih banyak."
 
 #, c-format
 msgid "Today. %s"
@@ -12145,6 +12151,9 @@ msgstr "Menunggu patroli mereka, membantu mereka, atau melunasi pinjaman Forway 
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
 msgstr "Jejak Air"
+
+msgid "Wake up"
+msgstr "Bangun"
 
 #, c-format
 msgid "Wake with %d%% energy."

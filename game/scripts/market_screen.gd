@@ -145,6 +145,7 @@ func _ready() -> void:
 		b.icon = _tab_icon(id)
 		b.tooltip_text = _tab_name(id)
 		b.focus_mode = Control.FOCUS_NONE
+		b.set_meta("no_pad_focus", true)   # a controller turns them with L1 and R1 (_input)
 		b.custom_minimum_size = Vector2(0, 20)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -157,6 +158,9 @@ func _ready() -> void:
 		_tabs[id] = b
 		Explain.attach(b, func() -> Dictionary: return Explainers.stall(id))
 	tabs.visible = tabs.get_child_count() > 1   # one stall: its section's title says it
+	if tabs.visible:
+		tabs.add_to_group(PadTabs.GROUP)
+		PadTabs.ends(tabs)
 
 	_head = HFlowContainer.new()
 	_head.add_theme_constant_override("h_separation", 3)
@@ -186,9 +190,10 @@ func _ready() -> void:
 	_help = Button.new()
 	_help.text = "?"
 	_help.focus_mode = Control.FOCUS_NONE
+	_help.set_meta("no_pad_focus", true)   # nothing to drag there with a controller: Y explains
 	_help.custom_minimum_size = Vector2(18, 16)
 	_help.add_theme_font_size_override("font_size", 9)
-	_help.tooltip_text = tr("Drag something here to learn about it")
+	_help.tooltip_text = tr("Put something here to learn about it")
 	_help.pressed.connect(func(): ExplainDialog.show_for(self, Explainers.help_box()))
 	# Yellow, and it grows while something is dragged over it (issue #374).
 	_help.add_theme_color_override("font_color", HELP_YELLOW)
@@ -251,7 +256,8 @@ func _ready() -> void:
 	# The trash can (issue #374): a red square two spots under the ? box,
 	# beside his backpack. It follows the ? box (_process).
 	_trash = TrashBox.new()
-	_trash.tooltip_text = tr("Drag a fish here to throw it away")
+	_trash.tooltip_text = tr("Put a fish here to throw it away")
+	_trash.set_meta("no_pad_focus", true)
 	add_child(_trash)
 	Explain.attach(_trash, func() -> Dictionary: return Explainers.trash())
 	# A row that wraps or a line that shows changes what's left for the grids.
@@ -265,7 +271,74 @@ func _view() -> BackpackView:
 	v.trades = true
 	v.explains = true
 	v.show_hand = false
+	v.hover = func(p: Dictionary) -> Dictionary: return Explainers.piece(_save, _place, p)
+	v.wanted = func(p: Dictionary) -> bool: return _tab != "fish" or _counter.is_his_fish(p)
 	return v
+
+
+# --- A controller or the keyboard -------------------------------------------------------------
+
+## Where a controller starts: his fish to sell or the stall's goods, or the
+## first card; on the Deal once there's nothing left to pick.
+func pad_first() -> Control:
+	if _cards_scroll.visible:
+		for c in _cards.get_children():
+			if c is Button and not c.disabled:
+				return c
+	elif _tab != "fish":
+		return _stall_view
+	elif _counter.mine.placed().any(func(p): return _counter.is_his_fish(p)):
+		return _mine_view
+	return _deal if not _deal.disabled else null
+
+
+## X (or F) on the fish stall: every fish onto the counter, and the focus on
+## the Deal, so two presses sell the lot.
+func pad_shortcut() -> Array:
+	if _tab != "fish" or not _counter.mine.placed().any(func(p): return _counter.is_his_fish(p)):
+		return []
+	return [tr("All fish"), func() -> void:
+		_on_all_fish()
+		if not _deal.disabled:
+			_focus(_deal)]
+
+
+## What the buttons do besides the backpack's own (its strip shows these too).
+func pack_prompts() -> Array:
+	var out := []
+	if PadTabs.on(self):
+		out.append(["tabs", tr("Stalls")])
+	var short := pad_shortcut()
+	if not short.is_empty():
+		out.append(["ui_fish", short[0]])
+	return out
+
+
+func _focus(c: Control) -> void:
+	var pad := get_node_or_null("/root/PadInput")
+	if pad != null:
+		pad.go_to(c)
+
+
+## L1 and R1 (Q and E) turn the stalls, round and round.
+func _input(event: InputEvent) -> void:
+	var step := PadTabs.step(event)
+	var pad := get_node_or_null("/root/PadInput")
+	if step == 0 or _tabs.size() < 2 or pad == null or not pad.uses_buttons() or TopPanel.covers(self):
+		return
+	var ids := _tabs.keys()
+	if is_layout_rtl():
+		step = -step
+	_pick_tab(ids[posmod(ids.find(_tab) + step, ids.size())])
+	_focus(pad_first())
+	get_viewport().set_input_as_handled()
+
+
+## After a controller sent a piece across: on to the next one, else the Deal.
+func _pad_next() -> void:
+	for v in [_mine_view, _stall_view]:
+		if v.has_focus() and not v.pad_next() and not _deal.disabled:
+			_focus(_deal)
 
 
 # --- The ? box (issue #247) -------------------------------------------------------------------
@@ -515,6 +588,8 @@ func _moved(why: String, piece: Dictionary) -> void:
 	_stall_view.bag = _counter.stalls.get(_tab, _counter.stalls.fish)
 	_mine_view.bag = _counter.mine
 	_refresh()
+	if why == "":
+		_pad_next()
 
 
 func _on_all_fish() -> void:
@@ -751,7 +826,7 @@ func _build_steen_cards() -> void:
 	_cards.add_child(_card(HudIcons.icon("steen"), tr("A bundle: 1 day"), price, "", _counter.steen > 0, on_pick.bind(1)))
 	_cards.add_child(_card(HudIcons.icon("steen"), tr("7 bundles: a week"), price * 7, "", false, on_pick.bind(7)))
 	if _counter.steen > 0:
-		var on_counter: String = tr_n("On the counter: %d bundle. Tap to take them back.", "On the counter: %d bundles. Tap to take them back.", _counter.steen) % _counter.steen
+		var on_counter: String = tr_n("On the counter: %d bundle. Pick this to take them back.", "On the counter: %d bundles. Pick this to take them back.", _counter.steen) % _counter.steen
 		_cards.add_child(_card(HudIcons.icon("steen"), on_counter, _counter.steen_cost(), "", true, on_pick.bind(-_counter.steen)))
 	var line := UiParts.paragraph("", 7, Color("c0cbdc"))
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

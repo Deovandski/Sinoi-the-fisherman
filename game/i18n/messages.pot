@@ -2700,6 +2700,7 @@ msgstr ""
 #: scripts/ui/bait_panel.gd
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/fish_popup.gd
+#: scripts/ui/money_info.gd
 #: scripts/ui/settings_panel.gd
 #: scripts/ui/sinoi_panel.gd
 msgid "Close"
@@ -3289,7 +3290,7 @@ msgstr ""
 
 #: scripts/backpack/backpack_view.gd
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -3694,14 +3695,6 @@ msgstr ""
 msgid "Do’n’yo’DAR’…"
 msgstr ""
 
-#: scripts/market_screen.gd
-msgid "Drag a fish here to throw it away"
-msgstr ""
-
-#: scripts/ui/explainers.gd
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr ""
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3721,24 +3714,12 @@ msgstr ""
 msgid "Drag it into the backpack"
 msgstr ""
 
-#: scripts/ui/explainers.gd
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr ""
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr ""
 
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
-msgstr ""
-
-#: scripts/market_screen.gd
-msgid "Drag something here to learn about it"
-msgstr ""
-
-#: scripts/backpack/pack_overlay.gd
-msgid "Drag the fish into the backpack, or throw it back."
 msgstr ""
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
@@ -4086,7 +4067,7 @@ msgid "Every Fin"
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -4152,7 +4133,7 @@ msgid "Everything is erased: the game, the achievements, the Journal, his XP and
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
 msgstr ""
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
@@ -5105,7 +5086,7 @@ msgid "Geyser Side Hostel"
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr ""
 
 #: scripts/ui/market_menu.gd
@@ -6286,6 +6267,10 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Hook it!"
 msgstr ""
 
 #: scripts/fight/modes/chum_line.gd
@@ -7569,8 +7554,10 @@ msgstr ""
 msgid "< Map"
 msgstr ""
 
+#: scripts/calendar_screen.gd
 #: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/trip_screen.gd
 msgid "Map"
 msgstr ""
 
@@ -7882,6 +7869,10 @@ msgstr ""
 msgid "Month before"
 msgstr ""
 
+#: scripts/calendar_screen.gd
+msgid "Months"
+msgstr ""
+
 #: scripts/map/seasons.gd
 #: scripts/map/weather.gd
 #, c-format
@@ -7914,8 +7905,11 @@ msgstr ""
 
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
+#: scripts/calendar_screen.gd
 #: scripts/embassy_screen.gd
+#: scripts/journey_screen.gd
 #: scripts/play_map.gd
+#: scripts/trip_screen.gd
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/road_event_card.gd
 #: scripts/ui/sinoi_panel.gd
@@ -8088,7 +8082,7 @@ msgid "New record! The biggest %s yet."
 msgstr ""
 
 #: scripts/main.gd
-msgid "New version ready: tap to update"
+msgid "New version ready: update"
 msgstr ""
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
@@ -8501,7 +8495,7 @@ msgid "Nothing on the counter"
 msgstr ""
 
 #: scripts/trip_screen.gd
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
+msgid "Nothing on the hook now. Pick a bait from the backpack."
 msgstr ""
 
 #: scripts/ui/bait_panel.gd
@@ -8779,8 +8773,8 @@ msgstr ""
 
 #: scripts/market_screen.gd
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -9182,6 +9176,10 @@ msgstr ""
 msgid "Pay for their beer"
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Pay it a visit."
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
 #, c-format
@@ -9295,6 +9293,14 @@ msgstr ""
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Photo album (%d)"
+msgstr ""
+
+#: scripts/trip_screen.gd
+msgid "Pick a snack to eat it."
+msgstr ""
+
+#: scripts/boat_chart.gd
+msgid "Pick a zone. Each one fishes as its own water."
 msgstr ""
 
 #. data/road_events.json: hash_steen: a choice (a button)
@@ -9611,6 +9617,14 @@ msgstr ""
 msgid "Put 5 points into Fish sense."
 msgstr ""
 
+#: scripts/market_screen.gd
+msgid "Put a fish here to throw it away"
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr ""
+
 #: scripts/backpack/backpack_view.gd
 msgid "Put back"
 msgstr ""
@@ -9625,6 +9639,18 @@ msgstr ""
 
 #: scripts/ui/home_panel.gd
 msgid "Put on"
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Put something here to learn about it"
+msgstr ""
+
+#: scripts/backpack/pack_overlay.gd
+msgid "Put the fish in the backpack, or throw it back."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -10143,6 +10169,10 @@ msgstr ""
 
 #: scripts/roundie_screen.gd
 msgid "Rub its belly"
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "Rub its belly."
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -10836,8 +10866,11 @@ msgid "Selazara"
 msgstr ""
 
 #: scripts/autoload/prompts.gd
+#: scripts/calendar_screen.gd
 #: scripts/embassy_screen.gd
+#: scripts/journey_screen.gd
 #: scripts/play_map.gd
+#: scripts/trip_screen.gd
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/controls_panel.gd
 #: scripts/ui/road_event_card.gd
@@ -10951,6 +10984,7 @@ msgstr ""
 msgid "Set the Stone"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
 #: scripts/ui/settings_gear.gd
 #: scripts/ui/settings_panel.gd
 msgid "Settings"
@@ -11087,6 +11121,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Short on pearls? The Forway embassy lends."
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Shortcut"
 msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -11359,7 +11397,7 @@ msgid "Sinoi's level"
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -11397,6 +11435,7 @@ msgstr ""
 #: scripts/fight/water_read.gd
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/trip_screen.gd
 #: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr ""
@@ -11806,6 +11845,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Stall"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "Stalls"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -12239,6 +12282,7 @@ msgstr ""
 msgid "Tab %d"
 msgstr ""
 
+#: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
 msgid "Tabs"
 msgstr ""
@@ -12393,17 +12437,9 @@ msgstr ""
 msgid "Tap a place to see the way there."
 msgstr ""
 
-#: scripts/trip_screen.gd
-msgid "Tap a snack to eat it."
-msgstr ""
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
-msgstr ""
-
-#: scripts/boat_chart.gd
-msgid "Tap a zone. Each one fishes as its own water."
 msgstr ""
 
 #. data/fight_modes.json: grill_spit.hint
@@ -12416,10 +12452,6 @@ msgstr ""
 
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
-msgstr ""
-
-#: scripts/roundie_screen.gd
-msgid "Tap it to rub its belly."
 msgstr ""
 
 #. data/fight_modes.json: tap_tempo.name
@@ -12446,10 +12478,6 @@ msgstr ""
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr ""
 
-#: scripts/ui/money_info.gd
-msgid "Tap to close"
-msgstr ""
-
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
 msgstr ""
@@ -12473,14 +12501,6 @@ msgstr ""
 
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
-msgstr ""
-
-#: scripts/play_map.gd
-msgid "Tap to visit it."
-msgstr ""
-
-#: scripts/bedtime.gd
-msgid "Tap to wake up"
 msgstr ""
 
 #: scripts/fight/modes/grill_spit.gd
@@ -12782,7 +12802,7 @@ msgid "The current pulls: keep going!"
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
 msgstr ""
 
 #: scripts/ui/day_review_card.gd
@@ -13114,7 +13134,7 @@ msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or
 msgstr ""
 
 #: scripts/ui/quest_tracker.gd
-msgid "The quests you track in the Journal. Tap to open them."
+msgid "The quests you track in the Journal."
 msgstr ""
 
 #: scripts/fish_ball_screen.gd
@@ -13156,7 +13176,7 @@ msgid "The sea listened. Every fish fight starts a little fuller until he sleeps
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
 msgstr ""
 
 #. data/fish.json: dugoshi.lore
@@ -13164,11 +13184,11 @@ msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of G
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -13228,7 +13248,7 @@ msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
 msgstr ""
 
 #. data/fight_modes.json: net_it.hint
@@ -13612,7 +13632,6 @@ msgid "Today is the last day."
 msgstr ""
 
 #: scripts/play_map.gd
-#: scripts/ui/controls_panel.gd
 msgid "Today's fish"
 msgstr ""
 
@@ -13631,7 +13650,7 @@ msgid "Today's takings: %d pearls."
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
 msgstr ""
 
 #: scripts/ui/calendar_day_panel.gd
@@ -14021,6 +14040,7 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
+#: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
 #: scripts/backpack/pack_overlay.gd
 #: scripts/backpack_test.gd
@@ -14262,6 +14282,10 @@ msgstr ""
 
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
+msgstr ""
+
+#: scripts/bedtime.gd
+msgid "Wake up"
 msgstr ""
 
 #: scripts/inn_screen.gd

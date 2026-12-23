@@ -102,7 +102,7 @@ func build(pearls: int) -> void:
 		line.add_child(_label("1 %s = %s" % [Money.ball_name(str(pair.big)), right], Color("c0cbdc")))
 		line.add_child(_pic(small))
 		box.add_child(line)
-	box.add_child(_label(tr("Tap to close"), Color("5a6988")))
+	box.add_child(_label(tr("Close"), Color("5a6988")))
 	_center.call_deferred(panel)
 
 

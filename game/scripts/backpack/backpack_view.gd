@@ -113,6 +113,10 @@ var show_hand := true
 var trades := false
 ## A hold on a piece emits `held` instead of picking it up (issue #247).
 var explains := false
+## What a mouse pointing at a piece reads (HoverCard): func(piece) -> {"title", "text"}.
+var hover: Callable
+## The pieces a controller goes to first (trading views).
+var wanted: Callable = func(_p: Dictionary) -> bool: return true
 ## Pieces drawn dimmed (the old rod left on the counter).
 var dimmed: Callable = func(_p: Dictionary) -> bool: return false
 
@@ -137,6 +141,7 @@ var _tab_hover_ms := 0
 # (the hand) are reachable too.
 var _cursor := Vector2i(0, 0)
 var _pad_carry := false            # a piece is being carried by the cursor
+var _pulled := {}                  # the triggers held past half-way: a pull turns a tab once
 
 
 func _ready() -> void:
@@ -296,16 +301,42 @@ func _gui_input(event: InputEvent) -> void:
 		else:
 			_release(event.position)
 		accept_event()
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		_right_click(event.position)
+		accept_event()
 	elif event is InputEventMouseMotion and (not _pressing.is_empty() or not _drag.is_empty()):
 		_move(event.position)
 		accept_event()
 
 
-## A second finger tapping while a piece is dragged turns it.
+## The piece the mouse points at says what it is (HoverCard).
+func hover_info() -> Dictionary:
+	if bag == null or not hover.is_valid():
+		return {}
+	var piece := piece_under(get_local_mouse_position())
+	return hover.call(piece) if not piece.is_empty() else {}
+
+
+## The right button: turns the piece it's on, or says all about it in a view
+## that explains its pieces.
+func _right_click(at: Vector2) -> void:
+	var piece := piece_under(at)
+	if piece.is_empty():
+		return
+	if explains:
+		held.emit(piece)
+		return
+	selected = piece
+	turn()
+
+
+## A second finger tapping while a piece is dragged turns it, and so does the
+## mouse's right button or wheel.
 func _input(event: InputEvent) -> void:
 	if _drag.is_empty() or not is_visible_in_tree():
 		return
-	if event is InputEventScreenTouch and event.pressed and event.index > 0:
+	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]
+	if (event is InputEventScreenTouch and event.pressed and event.index > 0) or clicked:
 		_drag.rot = posmod(int(_drag.rot) + 1, 4)
 		_hover = Vector2i(-1, -1)  # turned, the last green spot no longer holds
 		queue_redraw()
@@ -449,7 +480,7 @@ func paint(i: int) -> void:
 func explain_tab(i: int) -> ExplainDialog:
 	return ExplainDialog.show_for(self, {
 		"title": tr("Tab %d") % (i + 1),
-		"text": tr("%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there.") % [bag.used_in_page(i), bag.cells_per_page()],
+		"text": tr("%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there.") % [bag.used_in_page(i), bag.cells_per_page()],
 	})
 
 
@@ -579,9 +610,8 @@ func _pad_event(event: InputEvent) -> bool:
 	if turn_key or turn_button:
 		pad_turn()
 		return true
-	if event is InputEventJoypadButton and event.pressed and shows_tabs() \
-			and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
-		var step := -1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
+	var step := _tab_step(event) if shows_tabs() else 0
+	if step != 0:
 		page = clampi(page + step, 0, bag.pages() - 1)
 		if _pad_carry:
 			_move(cursor_point())
@@ -592,6 +622,20 @@ func _pad_event(event: InputEvent) -> bool:
 		queue_redraw()
 		return true
 	return false
+
+
+## The tabs turn with L1 and R1 (Q and E). In a trade those are the
+## merchant's stalls, so the backpack's tabs take L2 and R2.
+func _tab_step(event: InputEvent) -> int:
+	if not trades:
+		return PadTabs.step(event)
+	if not event is InputEventJoypadMotion or not event.axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
+		return 0
+	var was := bool(_pulled.get(event.axis, false))
+	_pulled[event.axis] = event.axis_value > (0.3 if was else 0.5)
+	if was or not _pulled[event.axis]:
+		return 0
+	return -1 if event.axis == JOY_AXIS_TRIGGER_LEFT else 1
 
 
 ## Where the cursor is, in this view's pixels (the middle of its cell, tab or
@@ -627,6 +671,8 @@ func _cursor_piece() -> Dictionary:
 ## the screen (unless a piece is being carried: then it stays at the edge).
 ## Returns true if this view used the step.
 func pad_move(step: Vector2i) -> bool:
+	if trades and _cursor.y >= 0:
+		return _hop(step)
 	var to := _cursor + step
 	var rows := bag.rows_per_page()
 	var top := -1 if shows_tabs() and not _pad_carry else 0   # carrying: L1/R1 change tab
@@ -649,6 +695,69 @@ func pad_move(step: Vector2i) -> bool:
 	else:
 		selected = _cursor_piece()
 	queue_redraw()
+	return true
+
+
+## In a trade there's nothing to do on an empty cell, so the cursor goes from
+## piece to piece: the nearest one that way, else up to the tabs, else the
+## focus leaves.
+func _hop(step: Vector2i) -> bool:
+	var from := cursor_point()
+	var here := _cursor_piece()
+	if not here.is_empty():
+		from = _middle(here)
+	var best := {}
+	var best_score := INF
+	for p in _on_page():
+		if p == here:
+			continue
+		var gap := _middle(p) - from
+		var along := gap.dot(Vector2(step))
+		if along < cell_px() * 0.5:
+			continue
+		var score := along + 2.0 * absf(gap.dot(Vector2(step.y, step.x)))
+		if score < best_score:
+			best_score = score
+			best = p
+	if best.is_empty():
+		if step.y < 0 and shows_tabs():
+			_cursor = Vector2i(page, -1)
+			selected = {}
+			queue_redraw()
+			return true
+		return false
+	_sit_on(best)
+	return true
+
+
+## The pieces of the open tab.
+func _on_page() -> Array:
+	return bag.placed().filter(func(p): return bag.page_of(p.cell) == page)
+
+
+func _middle(piece: Dictionary) -> Vector2:
+	return piece_origin(piece) + Vector2(Backpack.box(bag.cells_of(piece)) * cell_px()) / 2.0
+
+
+## The cursor on `piece`: one of its own cells (a box's corner can be empty).
+func _sit_on(piece: Dictionary) -> void:
+	_cursor = piece.cell + bag.cells_of(piece)[0] - Vector2i(0, _top_row())
+	selected = piece
+	if trades:
+		touched.emit(piece)
+	queue_redraw()
+
+
+## After a piece left (a trade): the cursor goes to the nearest one left,
+## those `wanted` first. False when the open tab has none it wants.
+func pad_next() -> bool:
+	var from := cursor_point()
+	var left := _on_page().filter(func(p): return wanted.call(p))
+	if left.is_empty():
+		selected = {}
+		return false
+	left.sort_custom(func(a, b): return _middle(a).distance_to(from) < _middle(b).distance_to(from))
+	_sit_on(left[0])
 	return true
 
 
@@ -717,14 +826,12 @@ func _pad_enter() -> void:
 	if not _pad_on():
 		return
 	# Start on the first piece, else the top-left cell.
-	var first := bag.placed()
 	_cursor = Vector2i.ZERO
-	for piece in first:
-		if bag.page_of(piece.cell) == page:
-			# One of its own cells (a box's corner can be empty).
-			_cursor = piece.cell + bag.cells_of(piece)[0] - Vector2i(0, _top_row())
-			break
-	selected = _cursor_piece()
+	selected = {}
+	var all := _on_page()
+	var good := all.filter(func(p): return wanted.call(p))
+	if not all.is_empty():
+		_sit_on(good[0] if not good.is_empty() else all[0])
 	queue_redraw()
 
 
@@ -749,7 +856,11 @@ func prompts() -> Array:
 	if explains and not _pad_carry:
 		out.append(["ui_explain", tr("What's this?")])
 	if shows_tabs():
-		out.append(["tabs", tr("Tabs")])
+		out.append(["triggers" if trades else "tabs", tr("Tabs")])
+	# What the screen's own buttons do meanwhile (the market's stalls and All fish).
+	var scene := get_tree().current_scene if is_inside_tree() else null
+	if scene != null and scene.has_method("pack_prompts"):
+		out = scene.pack_prompts() + out
 	return out
 
 

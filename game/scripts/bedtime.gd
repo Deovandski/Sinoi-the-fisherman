@@ -124,6 +124,11 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+## The button strip: any button wakes him.
+func prompts() -> Array:
+	return [] if _card != null else [["ui_accept", tr("Wake up")]]
+
+
 ## Back wakes him up too: there's no going back to the day (BackNav, #108).
 func go_back() -> bool:
 	finish()
@@ -174,7 +179,7 @@ func _draw() -> void:
 	var where := caption(place)
 	_word(where, Vector2(box.position.x, box.end.y + 14), 8, Color("c0cbdc"), ink)
 	if _snoring:
-		var hint := tr("Tap to wake up")
+		var hint := tr("Wake up")
 		var w := _font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
 		# Under a long inn name rather than over it (issue #360).
 		var lower := _font.get_string_size(where, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + w + 6.0 > box.size.x

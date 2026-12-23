@@ -208,6 +208,14 @@ jobs:
           ~/godot/godot --headless --path game res://tests/pad_cards.tscn 2>&1 | tee /tmp/padcards.log
           ! grep -q "SCRIPT ERROR" /tmp/padcards.log
           grep -q "PAD CARDS OK" /tmp/padcards.log
+          # Every screen for a controller: it starts on something that doesn't leave.
+          ~/godot/godot --headless --path game res://tests/first_press.tscn 2>&1 | tee /tmp/firstpress.log
+          ! grep -q "SCRIPT ERROR" /tmp/firstpress.log
+          grep -q "FIRST PRESS OK" /tmp/firstpress.log
+          # A mouse in the menus, and Settings over any screen.
+          ~/godot/godot --headless --path game res://tests/mouse_play.tscn 2>&1 | tee /tmp/mouseplay.log
+          ! grep -q "SCRIPT ERROR" /tmp/mouseplay.log
+          grep -q "MOUSE PLAY OK" /tmp/mouseplay.log
           # The market and the opening fit a wide, short window.
           ~/godot/godot --headless --path game res://tests/wide_layout.tscn 2>&1 | tee /tmp/wide.log
           ! grep -q "SCRIPT ERROR" /tmp/wide.log

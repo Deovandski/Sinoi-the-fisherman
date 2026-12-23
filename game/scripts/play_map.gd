@@ -939,7 +939,7 @@ func _build_zone_row(fishing: Array) -> Control:
 	var zone := Waters.picked_zone(SaveManager.data, _selected)
 	var button := UiParts.button(tr("%s ›") % tr(Waters.name_of(zone)), func(): BoatChart.open(self, _selected))
 	row.add_child(button)
-	Explain.attach(button, func() -> Dictionary: return {"title": tr("Zone"), "text": tr("The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water.")})
+	Explain.attach(button, func() -> Dictionary: return {"title": tr("Zone"), "text": tr("The sea zone he sails to. It opens the boat chart: each zone fishes as its own water.")})
 	var days := Waters.zone_steps(_selected, zone) * Waters.step_days()
 	if days > 0:
 		var line := UiParts.paragraph(tr_n("%d night on deck to get there, before he fishes.", "%d nights on deck to get there, before he fishes.", days) % days, 7, Color("feae34"))
@@ -1004,7 +1004,7 @@ func _build_place_row() -> void:
 	# A White Roundie on the shore, in winter (issue #161): a tap visits it.
 	if _selected == _map.here and Roundies.here(SaveManager.data, _selected):
 		row.chip(HudIcons.icon("roundie"), {"tone": "gold"},
-			{"title": tr("A White Roundie is on the shore!"), "text": tr("Tap to visit it.")},
+			{"title": tr("A White Roundie is on the shore!"), "text": tr("Pay it a visit.")},
 			func(): get_tree().change_scene_to_file("res://scenes/roundie.tscn"))
 	# The waters (at another place; his own has the Where switch).
 	var fishing := Travel.fishing(_selected)
@@ -1756,19 +1756,15 @@ func prompts() -> Array:
 	return out
 
 
+## On the world tab the d-pad moves between places, not between buttons, and
+## while the map zooms in there's nothing to press yet: no focus then (PadInput).
+func pad_waits() -> bool:
+	return _zooming or _tab == "world"
+
+
 ## The place whose fish a controller's X opens: the one picked, or Sinoi's.
 func _fish_place() -> String:
 	return _selected if _selected != "" else _map.here
-
-
-## The legend sits above the footer.
-func prompts_bottom() -> float:
-	return footer_height()
-
-
-## …and off the floating pop-up (the docked panel has the right side).
-func prompts_avoid() -> Rect2:
-	return _popup.get_global_rect() if _popup.visible and not docked() else Rect2()
 
 
 ## True when the screen is wide enough for the place panel beside the map.
@@ -1831,10 +1827,10 @@ func _input(event: InputEvent) -> void:
 		_map.zoom_by(MapView.STEP if event.is_action_pressed("zoom_in") else 1.0 / MapView.STEP)
 		get_viewport().set_input_as_handled()
 		return
-	if event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+	var step := PadTabs.step(event)
+	if step != 0:
 		# The tabs go round: world, place, Sinoi (#836); the travel reel turns on L2 and R2.
 		var order := ["world", "place", "sinoi"]
-		var step := 1 if event.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1
 		set_tab(order[posmod(order.find(_tab) + step, order.size())])
 		get_viewport().set_input_as_handled()
 		return

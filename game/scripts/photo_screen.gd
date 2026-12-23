@@ -105,6 +105,7 @@ func _ready() -> void:
 	_spot_reel.picked.connect(func(_i): _retake())
 	# The shutter, then Save and Share.
 	_shutter = UiParts.button(tr("Take the picture"), _take)
+	_shutter.set_meta("pad_start", true)   # a controller starts here
 	box.add_child(_shutter)
 	Explain.attach(_shutter, tr("Take a pic"), tr("Takes the picture as the viewfinder shows it. Then you can save it, or share it through your device's own share menu. The game sends nothing."), HudIcons.icon("camera"))
 	_after = UiParts.flow_row()

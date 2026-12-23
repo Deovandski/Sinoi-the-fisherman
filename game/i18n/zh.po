@@ -2846,8 +2846,8 @@ msgid "%d of %d"
 msgstr "%d / %d"
 
 #, c-format
-msgid "%d of %d cells used. Tap a tab to open it, and the open one to paint it. Drag something onto a tab to move it there."
-msgstr "已用 %d / %d 格。点一个标签页打开它，点已打开的那个给它上色。把东西拖到标签页上就能移过去。"
+msgid "%d of %d cells used. Pick a tab to open it, and the open one to paint it. Drop something on a tab to move it there."
+msgstr "已用 %d / %d 格。选一个标签页打开它，选已打开的那个给它上色。把东西放到标签页上就能移过去。"
 
 #, c-format
 msgid "%d of %d fish found - %d caught in all"
@@ -3176,12 +3176,6 @@ msgstr "在没有光的深渊里，有东西织着黏网等待。拉上来一条
 msgid "Do’n’yo’DAR’…"
 msgstr "你’敢’…"
 
-msgid "Drag a fish here to throw it away"
-msgstr "把鱼拖到这里扔掉"
-
-msgid "Drag a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
-msgstr "把鱼或装备拖到这里来了解它。装备会和西诺伊带着的作比较。"
-
 #. data/fight_modes.json: bone_sack.hint
 #. data/land_games.json: bone_sack_game.hint (how to play it)
 msgid "Drag from his hand the way to throw, further for harder, and let go. Get bones into the swinging sacks. Every miss is a gulp, and gulps sway the aim."
@@ -3200,9 +3194,6 @@ msgstr "在框里拖动，把光束照向船只：在黑暗中待太久的船会
 msgid "Drag it into the backpack"
 msgstr "拖进背包"
 
-msgid "Drag one of Sinoi's fish onto the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
-msgstr "把 Sinoi 的一条鱼拖到红色方块上，就能永远扔掉它：这里的市场不收的鱼正好用得上。装备不能扔。"
-
 #. data/fight_modes.json: coral_spiral.hint
 msgid "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring."
 msgstr "横向拖动来转动珊瑚环，让鱼饵从每个缺口落下。别碰红珊瑚。连续三个缺口，它就会直接穿过下一个环。"
@@ -3210,12 +3201,6 @@ msgstr "横向拖动来转动珊瑚环，让鱼饵从每个缺口落下。别碰
 #. data/crafting.json: fill_the_lantern.hint (how to play it)
 msgid "Drag sideways to turn the rings so the glow drops through each gap. Stay off the red."
 msgstr "左右拖动来转动圆环，让光穿过每个缺口落下。别碰到红色。"
-
-msgid "Drag something here to learn about it"
-msgstr "把东西拖到这里来了解它"
-
-msgid "Drag the fish into the backpack, or throw it back."
-msgstr "把鱼拖进背包，或者放生。"
 
 #. data/crafting.json: steep_the_tea.hint (how to play it)
 msgid "Drag the spoon to push the leaves and twigs away from the cup. The heavy ones take a harder shove."
@@ -3508,8 +3493,8 @@ msgstr "每一次脱险"
 msgid "Every Fin"
 msgstr "一鳍不落"
 
-msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting: tap to spend it."
-msgstr "西诺伊每钓上一条鱼都会得到经验。每升一级得到一个技能点。图标变成金色时，有一个点在等你：点一下去用掉它。"
+msgid "Every fish Sinoi lands gives him experience. Each new level gives a skill point. When the icon is gold, a point is waiting to be spent."
+msgstr "西诺伊每钓上一条鱼都会得到经验。每升一级得到一个技能点。图标变成金色时，有一个点在等你用掉。"
 
 msgid "Every heart filled."
 msgstr "每颗心都填满了。"
@@ -3564,8 +3549,8 @@ msgstr "人人都买纳里凝胶，所以空瓶到处都是，水里也有。"
 msgid "Everything is erased: the game, the achievements, the Journal, his XP and the merchants' hearts. Export a copy first if you might want it back."
 msgstr "一切都会被抹去：游戏、成就、日志、经验值和商人们的好感心。如果之后可能还想要，请先导出一份副本。"
 
-msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Tap to open it and move things around; a better backpack has more tabs."
-msgstr "西诺伊随身带的一切：鱼和装备。数字是里面鱼的数量。点开它可以挪动东西；更好的背包有更多标签页。"
+msgid "Everything Sinoi carries: his fish and his gear. The number is how many fish are in it. Open it to move things around; a better backpack has more tabs."
+msgstr "西诺伊随身带的一切：鱼和装备。数字是里面鱼的数量。打开它可以挪动东西；更好的背包有更多标签页。"
 
 #. data/road_events.json: standing.factions.fallen_tree.about (what standing with them does, in the Journal)
 msgid "Ex-adventurers on the run, after Forway's guards and treasure, not fishermen. Sharing a fish makes friends, and friends know the short cuts."
@@ -4392,8 +4377,8 @@ msgstr "起来"
 msgid "Geyser Side Hostel"
 msgstr "间歇泉边旅舍"
 
-msgid "Gifts and treasures you've found. Tap one to add it to the sale."
-msgstr "你找到的礼物和宝物。点一个，把它加进这次出售。"
+msgid "Gifts and treasures you've found. Pick one to add it to the sale."
+msgstr "你找到的礼物和宝物。选一个，把它加进这次出售。"
 
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "给伊塔内玛的礼物，由 Winga 寄回桑比。时不时送个礼物能让她开心。"
@@ -5436,6 +5421,9 @@ msgstr "主屏幕歌曲"
 #. data/road_lines.json: Sinoi mumbles on the road (to_sanbi). It means: Home… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Hom’…"
 msgstr "家’…"
+
+msgid "Hook it!"
+msgstr "提竿！"
 
 msgid "Hooked!"
 msgstr "上钩了！"
@@ -6768,6 +6756,9 @@ msgstr "下个月"
 msgid "Month before"
 msgstr "上个月"
 
+msgid "Months"
+msgstr "月份"
+
 #, c-format
 msgid "More %s."
 msgstr "更多%s。"
@@ -6930,8 +6921,8 @@ msgstr "新纪录！最大的%s（%s）。"
 msgid "New record! The biggest %s yet."
 msgstr "新纪录！迄今最大的%s。"
 
-msgid "New version ready: tap to update"
-msgstr "新版本已就绪：点击更新"
+msgid "New version ready: update"
+msgstr "新版本已就绪：更新"
 
 #. data/routes.json: edge_lands.newland.name (a land in the World Lore: write it as the glossary does)
 msgid "Newland"
@@ -7254,8 +7245,8 @@ msgstr "没有安排。去钓鱼吧！"
 msgid "Nothing on the counter"
 msgstr "柜台上什么都没有"
 
-msgid "Nothing on the hook now. Tap to pick a bait from the backpack."
-msgstr "钩上现在什么都没有。点一下从背包里选饵。"
+msgid "Nothing on the hook now. Pick a bait from the backpack."
+msgstr "钩上现在什么都没有。从背包里选饵。"
 
 msgid "Nothing on the hook."
 msgstr "钩上什么都没有。"
@@ -7487,9 +7478,9 @@ msgid "On foot: no fare, but every other circle takes an extra night, and troubl
 msgstr "徒步：不用车费，但每走两格要多过一夜，麻烦也更常找上门。"
 
 #, c-format
-msgid "On the counter: %d bundle. Tap to take them back."
-msgid_plural "On the counter: %d bundles. Tap to take them back."
-msgstr[0] "柜台上：%d捆。点一下取回。"
+msgid "On the counter: %d bundle. Pick this to take them back."
+msgid_plural "On the counter: %d bundles. Pick this to take them back."
+msgstr[0] "柜台上：%d捆。选它就能取回。"
 
 #, c-format
 msgid "On the hook: %s, for %d more bite."
@@ -7831,6 +7822,9 @@ msgstr "付保护费"
 msgid "Pay for their beer"
 msgstr "请他们喝啤酒"
 
+msgid "Pay it a visit."
+msgstr "去看看吧。"
+
 #, c-format
 msgid "Pay it all: %s"
 msgstr "全部还清：%s"
@@ -7922,6 +7916,12 @@ msgstr "相册"
 #, c-format
 msgid "Photo album (%d)"
 msgstr "相册（%d）"
+
+msgid "Pick a snack to eat it."
+msgstr "选一样零食吃掉。"
+
+msgid "Pick a zone. Each one fishes as its own water."
+msgstr "选一个海域。每个海域都是一片不同的水域。"
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
@@ -8193,6 +8193,12 @@ msgstr "冲破阴郁！"
 msgid "Put 5 points into Fish sense."
 msgstr "在鱼感上投入 5 点。"
 
+msgid "Put a fish here to throw it away"
+msgstr "把鱼放到这里扔掉"
+
+msgid "Put a fish or a piece of gear here to learn about it. Gear is compared with what Sinoi carries."
+msgstr "把鱼或装备放到这里来了解它。装备会和西诺伊带着的作比较。"
+
 msgid "Put back"
 msgstr "放回"
 
@@ -8204,6 +8210,15 @@ msgstr "挂到钩上"
 
 msgid "Put on"
 msgstr "放上"
+
+msgid "Put one of Sinoi's fish on the red square to throw it away for good: handy for fish no market here wants. Gear can't be thrown away."
+msgstr "把 西诺伊的一条鱼放到红色方块上，就能永远扔掉它：这里的市场不收的鱼正好用得上。装备不能扔。"
+
+msgid "Put something here to learn about it"
+msgstr "把东西放到这里来了解它"
+
+msgid "Put the fish in the backpack, or throw it back."
+msgstr "把鱼放进背包，或者放生。"
 
 msgid "Quality"
 msgstr "品质"
@@ -8647,6 +8662,9 @@ msgstr "来回搓！"
 
 msgid "Rub its belly"
 msgstr "揉揉它的肚子"
+
+msgid "Rub its belly."
+msgstr "揉揉它的肚子。"
 
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "抹在拟饵上：它像求偶的霍塔索尔一样发光。吃霍塔索尔的鱼在这趟出行结束前更常咬钩。"
@@ -9452,6 +9470,9 @@ msgstr "珀尔不够？福威大使馆可以借你剩下的。"
 msgid "Short on pearls? The Forway embassy lends."
 msgstr "珀尔不够？福威大使馆会借给你。"
 
+msgid "Shortcut"
+msgstr "快捷键"
+
 #. data/road_lines.json: Sinoi mumbles on the road (walk). It means: Should have taken a wagon. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shou’a’took’a’wag’n’"
 msgstr "该’坐’马’车’的’"
@@ -9660,8 +9681,8 @@ msgstr "西诺伊在桑比的家：伊塔内玛、你带给她的玩具，还有
 msgid "Sinoi's level"
 msgstr "西诺伊的等级"
 
-msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Tap it to see what each ball is worth."
-msgstr "西诺伊的钱，用球来算：珀尔，然后是阿米西斯特、阿夸马林和萨菲尔。点一下看每种球值多少。"
+msgid "Sinoi's money, counted in balls: pearls, then amethysts, aquamarines and sapphires. Open it to see what each ball is worth."
+msgstr "西诺伊的钱，用球来算：珀尔，然后是阿米西斯特、阿夸马林和萨菲尔。打开看每种球值多少。"
 
 msgid "Sinoi's old one, left on the counter. Take it back to keep it."
 msgstr "西诺伊的旧东西，留在柜台上。拿回来就能留着。"
@@ -10039,6 +10060,9 @@ msgid "Stake: %s. Win it back twice."
 msgstr "赌注：%s。赢了拿回两倍。"
 
 msgid "Stall"
+msgstr "摊位"
+
+msgid "Stalls"
 msgstr "摊位"
 
 msgid "Standing on the road"
@@ -10544,16 +10568,10 @@ msgstr "点一个圆圈查看概率。"
 msgid "Tap a place to see the way there."
 msgstr "点一个地方，看看怎么去。"
 
-msgid "Tap a snack to eat it."
-msgstr "点一下零食就能吃掉。"
-
 #. data/fight_modes.json: territory_snip.hint
 #. data/land_games.json: territory_snipping.hint (how to play it)
 msgid "Tap a territory to throw a dart at it. A dart claims its territory, and one where the rival's dart is cancels both. The smaller the territory, the more it's worth. Everyone throws at once."
 msgstr "点一块领地，把飞镖投过去。飞镖会占下所在的领地；落在对手飞镖所在的领地上，双方的飞镖一起作废。领地越小，分值越高。大家同时投。"
-
-msgid "Tap a zone. Each one fishes as its own water."
-msgstr "点一个海域。每个海域都是一片不同的水域。"
 
 #. data/fight_modes.json: grill_spit.hint
 msgid "Tap as the ring meets the spit's handle, on every beat. Keep a perfect rhythm and it sizzles and steams; miss a beat and that side scorches."
@@ -10566,9 +10584,6 @@ msgstr "在每个圆圈的外环收拢时按顺序点击它。拖拽圆圈：按
 #. data/crafting.json: salt_it.hint (how to play it)
 msgid "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the salt."
 msgstr "在每个圆圈的环收拢时点它，按数字顺序。拖动圆：按住跟着盐走。"
-
-msgid "Tap it to rub its belly."
-msgstr "点它来揉揉肚子。"
 
 #. data/fight_modes.json: tap_tempo.name
 msgid "Tap Tempo"
@@ -10591,9 +10606,6 @@ msgstr "音符往下滚时点刻痕。别点裂缝，也别漏掉任何刻痕。
 
 msgid "Tap the pad with every beat you hear and see. The game learns how late your taps arrive on this device."
 msgstr "跟着你听到和看到的每一拍点击这块板。游戏会记下你的点击在这台设备上晚到多少。"
-
-msgid "Tap to close"
-msgstr "点击关闭"
 
 #. data/fight_modes.json: chum_line.hint
 msgid "Tap to drop chum and draw the big shadow in. Too much brings a swarm and it leaves. Hold when it sits in the ring."
@@ -10618,12 +10630,6 @@ msgstr "点击把鱼钩扔进旋转的海带结。鱼钩只会扎进颜色和形
 #. data/crafting.json: tie_the_charm.hint (how to play it)
 msgid "Tap to throw a knot into the spinning frills. It holds only where its colour and shape match. Never on a knot already there."
 msgstr "点一下把绳结扔进旋转的褶边。只有颜色和形状对上才挂得住。别扔到已有的绳结上。"
-
-msgid "Tap to visit it."
-msgstr "点一下去看看。"
-
-msgid "Tap to wake up"
-msgstr "点一下醒来"
 
 msgid "Tap with the beat"
 msgstr "跟着节拍点"
@@ -10889,8 +10895,8 @@ msgstr "克鲁罗们"
 msgid "The current pulls: keep going!"
 msgstr "水流在拉：坚持住！"
 
-msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. Tap to open the calendar."
-msgstr "弗拉基历的日期。西诺伊睡觉后，新的一天就开始了。点一下打开日历。"
+msgid "The date in the Vraki calendar. A new day starts when Sinoi sleeps. It opens the calendar."
+msgstr "弗拉基历的日期。西诺伊睡觉后，新的一天就开始了。这里会打开日历。"
 
 msgid "The day in review"
 msgstr "这一天的回顾"
@@ -11174,8 +11180,8 @@ msgstr "PPs"
 msgid "The Ptaina's hum spins the compass and the helmsman's head. Slide left or right of the middle to turn the bow. Steer towards the lighthouse's flash, and away from the sound of surf on the rocks (breakers show on that side)."
 msgstr "普泰纳的嗡鸣让罗盘和舵手的脑袋一起打转。罗盘帮不上忙。在中间偏左或偏右滑动来转动船头。朝灯塔的闪光驶去，远离礁石上的浪声（那一侧会出现白浪）。"
 
-msgid "The quests you track in the Journal. Tap to open them."
-msgstr "你在日志里追踪的任务。点一下打开。"
+msgid "The quests you track in the Journal."
+msgstr "你在日志里追踪的任务。"
 
 #, c-format
 msgid "The queue gave up and the stall closed early. His takings: %d pearls."
@@ -11209,18 +11215,18 @@ msgstr "大海听见了"
 msgid "The sea listened. Every fish fight starts a little fuller until he sleeps."
 msgstr "大海听见了。在他睡觉之前，每场与鱼的搏斗开局都会更满一点。"
 
-msgid "The sea zone he sails to. Tap for the boat chart: each zone fishes as its own water."
-msgstr "他要航向的海域。点开航海图：每个海域都是一片不同的水域。"
+msgid "The sea zone he sails to. It opens the boat chart: each zone fishes as its own water."
+msgstr "他要航向的海域。这里会打开航海图：每个海域都是一片不同的水域。"
 
 #. data/fish.json: dugoshi.lore
 msgid "The sea's Bagarisa: a chubby, tusked sea-pig rooting up the seagrass of Ganyrami Bay. Gentle, slow, and it tastes amazing."
 msgstr "大海的巴加里萨：一头胖乎乎、长着獠牙的海猪，在加尼拉米湾拱着海草。温顺、缓慢，味道好极了。"
 
-msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "弗拉基历的季节和日期。西诺伊睡觉后，新的一天就开始了；季节会改变哪些鱼咬钩，以及天气怎样。点一下打开日历。"
+msgid "The season and the date in the Vraki calendar. A new day starts when Sinoi sleeps, and the season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "弗拉基历的季节和日期。西诺伊睡觉后，新的一天就开始了；季节会改变哪些鱼咬钩，以及天气怎样。这里会打开日历。"
 
-msgid "The season changes which fish bite and what the weather is like. Tap to open the calendar."
-msgstr "季节会改变哪些鱼咬钩，以及天气怎样。点一下打开日历。"
+msgid "The season changes which fish bite and what the weather is like. It opens the calendar."
+msgstr "季节会改变哪些鱼咬钩，以及天气怎样。这里会打开日历。"
 
 msgid "The sharks have organized"
 msgstr "放贷人联手了"
@@ -11268,8 +11274,8 @@ msgstr "夜里被带走，然后游戏结束"
 msgid "The Tarukapa Charm held: Sinoi made it!"
 msgstr "塔鲁卡帕护符撑住了：西诺伊过关了！"
 
-msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Tap the watch for more."
-msgstr "时计以半个 timehunk 报时。你钓鱼和等鱼咬钩时它就会走：从蒙纳洛起是夜晚，有更难钓的鱼，比如哈什鱼，卖得更贵。点手表了解更多。"
+msgid "The Time Keeper tells the time in half timehunks. It moves as you fish and wait for a bite: from Monnalow it's night, with harder fish, like the Hash fish, that pay more. Open the watch for more."
+msgstr "时计以半个 timehunk 报时。你钓鱼和等鱼咬钩时它就会走：从蒙纳洛起是夜晚，有更难钓的鱼，比如哈什鱼，卖得更贵。打开手表了解更多。"
 
 #. data/fight_modes.json: net_it.hint
 msgid "The tired fish leaps beside the boat. Hold to put the net in the water and slide it under where it will land, then let go to lift as it drops in."
@@ -11609,8 +11615,8 @@ msgstr "今天的哈什悬赏"
 msgid "Today's takings: %d pearls."
 msgstr "今天的收入：%d 珀尔。"
 
-msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Tap to see more about it."
-msgstr "西诺伊所在地今天的天气。它会改变哪些鱼咬钩，以及它们挣扎得多厉害。点一下了解更多。"
+msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
+msgstr "西诺伊所在地今天的天气。它会改变哪些鱼咬钩，以及它们挣扎得多厉害。打开它了解更多。"
 
 #, c-format
 msgid "Today. %s"
@@ -12145,6 +12151,9 @@ msgstr "等候他们的巡逻队、帮他们一把，或按时还清福威的贷
 #. data/fight_modes.json: wake_trail.name
 msgid "Wake Trail"
 msgstr "尾迹追踪"
+
+msgid "Wake up"
+msgstr "醒来"
 
 #, c-format
 msgid "Wake with %d%% energy."

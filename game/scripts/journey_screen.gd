@@ -151,6 +151,7 @@ func _ready() -> void:
 	_craft = FitButton.new(tr("Craft"), 8)
 	_craft.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_craft.pressed.connect(_open_craft)
+	_craft.set_meta("pad_start", true)   # a controller starts here, not on Turn back
 	row.add_child(_craft)
 
 	_build_route()
@@ -185,6 +186,11 @@ func _resume() -> void:
 
 
 ## Back can't skip the road: it says how to turn round instead (issue #108).
+## The button strip. No Back: on the road B only says to press Turn back.
+func prompts() -> Array:
+	return [["move", tr("Move")], ["ui_accept", tr("Select")]]
+
+
 func go_back() -> bool:
 	_say(tr("Sinoi is on the road. Press Turn back to head home."), Color("ffd166"))
 	return true

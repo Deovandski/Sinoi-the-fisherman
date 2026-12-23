@@ -172,7 +172,7 @@ static func named(what: String) -> Array:
 		"move":
 			return [move()]
 		"tabs":
-			return [tex(["button", JOY_BUTTON_LEFT_SHOULDER]), tex(["button", JOY_BUTTON_RIGHT_SHOULDER])]
+			return [PadTabs.glyph(true), PadTabs.glyph(false)]
 		"triggers":
 			return [tex(["axis", JOY_AXIS_TRIGGER_LEFT]), tex(["axis", JOY_AXIS_TRIGGER_RIGHT])]
 		"stick1", "stick2":

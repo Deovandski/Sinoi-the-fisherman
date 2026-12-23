@@ -77,6 +77,7 @@ func build() -> void:
 	var row2 := UiParts.flow_row()
 	var night := UiParts.small_button(tr("Good night"), close)
 	night.add_to_group("close_button")
+	night.set_meta("pad_start", true)   # a controller starts here, not on turning it off
 	row2.add_child(night)
 	row2.add_child(UiParts.small_button(tr("Don't show again"), func():
 		if not save.is_empty():

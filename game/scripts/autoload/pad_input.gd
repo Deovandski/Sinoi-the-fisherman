@@ -18,6 +18,15 @@ extends Node
 ##    outline: buttons start with FOCUS_NONE), the first one gets it, the
 ##    d-pad or stick moves it, A presses, and B (or Esc) is back, through
 ##    BackNav (#108). Touch again and the focus lets go.
+##    **Where it starts** (the controls proposal, 2026-12-22): a screen or a
+##    panel that opens while a controller is in use has the focus on its main
+##    thing already, so the first press counts. A screen marks it with
+##    `control.set_meta(PadInput.START, true)` (the string "pad_start"), or
+##    names it with `pad_first() -> Control`; without either it's the first
+##    button that doesn't leave. Where a mistake costs something (a loan, a
+##    deletion) that's the safe choice. A screen that does its own thing with the d-pad or
+##    waits for A (the map's world tab, a bite) says `pad_waits() -> bool`.
+##    A screen that builds itself again keeps the focus on the same button.
 ##
 ## 4. No pointer (#560): outside a fight the right stick scrolls lists and pans
 ##    the map, and a drag and drop has its own controller mode (HANDLES). A on
@@ -43,13 +52,16 @@ const DEFAULTS := {
 	"ui_cancel": {"pad": [["button", JOY_BUTTON_B]], "key": [KEY_ESCAPE]},
 	# What's this? (issue #538): what holding does for touch, on the focused thing.
 	"ui_explain": {"pad": [["button", JOY_BUTTON_Y]], "key": [KEY_I]},
-	# Today's fish at the place picked on the map, as a group (issue #789).
+	# The screen's one shortcut (pad_shortcut()): all the fish onto the market's
+	# counter; on the map, today's fish at the place picked (issue #789).
 	"ui_fish": {"pad": [["button", JOY_BUTTON_X]], "key": [KEY_F]},
 	# Zooming the world map by hand (issue #939): the stick clicks, and + and -.
 	"zoom_in": {"pad": [["button", JOY_BUTTON_RIGHT_STICK]], "key": [KEY_EQUAL, KEY_KP_ADD]},
 	"zoom_out": {"pad": [["button", JOY_BUTTON_LEFT_STICK]], "key": [KEY_MINUS, KEY_KP_SUBTRACT]},
+	# Settings from any screen, pausing what's behind it (open_settings()).
+	"ui_settings": {"pad": [["button", JOY_BUTTON_START]], "key": [KEY_P]},
 }
-const ACTIONS := ["finger_1", "finger_2", "ui_accept", "ui_cancel", "ui_explain", "ui_fish", "zoom_in", "zoom_out"]
+const ACTIONS := ["finger_1", "finger_2", "ui_accept", "ui_cancel", "ui_explain", "ui_fish", "zoom_in", "zoom_out", "ui_settings"]
 const CONTROLS_PATH := "user://controls.json"
 ## Short names for the controller's buttons, as the Steam Deck labels them.
 const PAD_NAMES := {
@@ -106,7 +118,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_controls()
 	get_tree().node_added.connect(_on_node_added)
-	Input.joy_connection_changed.connect(func(_device: int, _connected: bool) -> void: glyphs_changed.emit())
+	add_child(HoverCard.new())   # what a mouse points at explains itself
+	Input.joy_connection_changed.connect(func(_device: int, connected: bool) -> void:
+		glyphs_changed.emit()
+		if connected and kind == "touch":
+			use("pad"))   # plugged in, and nothing else in use yet: the screens are ready for it
 
 
 ## The screen's menus during a fight (issue #558): open while true and
@@ -125,6 +141,8 @@ func _input(event: InputEvent) -> void:
 		now = "mouse" if event.device == InputEvent.DEVICE_ID_EMULATION else "touch"
 	elif event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION:
 		now = "mouse"
+	elif event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION and _mouse_moved(event):
+		now = "mouse"
 	elif event is InputEventJoypadButton and event.pressed:
 		now = "pad"
 	elif event is InputEventJoypadMotion and absf(event.axis_value) > 0.5:
@@ -133,8 +151,21 @@ func _input(event: InputEvent) -> void:
 		now = "keys"
 	if now != kind:
 		_set_kind(now)
+	if event is InputEventKey and typing() and not event.is_action("ui_cancel"):
+		return   # letters are for the words, not shortcuts
+	if event.is_action_pressed("ui_settings") and not event.is_echo():
+		if open_settings():
+			get_viewport().set_input_as_handled()
+			return
 	if _fight_menu(event):
 		get_viewport().set_input_as_handled()
+		return
+	# The mouse's side button is Back too. In a browser it already is, and
+	# BackNav hears that one.
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_XBUTTON1 and not OS.has_feature("web"):
+		var nav := get_node_or_null("/root/BackNav")
+		if nav != null and nav.go_back_in_game() != "none":
+			get_viewport().set_input_as_handled()
 		return
 	# B or Esc: back, the same as Android's back (BackNav, #108). Nothing on
 	# the home screen, so a controller never quits the game by accident.
@@ -154,8 +185,18 @@ func _input(event: InputEvent) -> void:
 	if not uses_buttons() or _fighting():
 		return
 	_keep_in_panel()   # a card that opened since the last frame
+	if event.is_action_pressed("ui_fish") and not event.is_echo():
+		var short := shortcut()
+		if not short.is_empty():
+			(short[1] as Callable).call()
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("ui_accept") and not event.is_echo():
 		var owner := _focus_owner()
+		var on_top := _scope()
+		if on_top != null and on_top.is_in_group(TopPanel.KEEPS) and (_guard > 0.0 or on_top.get_instance_id() != _guarded):
+			get_viewport().set_input_as_handled()
+			return   # the card has only just come up
 		if owner != null and owner.has_meta(HANDLES):
 			return   # it reads A itself (the backpack, issue #579)
 		if owner != null and owner.has_method("pad_accept") and owner.pad_accept():
@@ -166,6 +207,8 @@ func _input(event: InputEvent) -> void:
 			click(owner.get_global_rect().get_center())
 			get_viewport().set_input_as_handled()
 			return
+		if owner == null and _waits(_scope()):
+			return   # nothing to press yet, and A must not land on a button by chance
 		if owner == null:
 			# The first A focuses the first button (and doesn't press it yet);
 			# with nothing to focus (a story page) it taps the middle of the screen.
@@ -182,7 +225,7 @@ func _input(event: InputEvent) -> void:
 	# just before Godot moves the focus, as the focused control's neighbour.
 	for dir in DIRECTIONS:
 		if event.is_action_pressed(dir, true):   # a held key repeats: each step is aimed too
-			aim(_focus_owner(), dir)
+			aim(_focus_owner(), dir, event.is_echo() or _repeating)
 			break
 
 
@@ -192,9 +235,16 @@ func _input(event: InputEvent) -> void:
 ## the world map"): it scrolls the list the focus is in, else pans a map on
 ## screen, else scrolls the screen's biggest list. No pointer.
 func _process(delta: float) -> void:
+	_mouse_far = maxf(_mouse_far - delta * MOUSE_FORGET, 0.0)
+	if _settings_paused and not _settings_open():
+		_settings_paused = false
+		get_tree().paused = false
 	if not uses_buttons() or _fighting():
 		return
 	_keep_in_panel()
+	_guard = maxf(_guard - delta, 0.0)
+	_arrive()
+	_repeat(delta)
 	var move := stick(2)
 	if move == Vector2.ZERO:
 		return
@@ -210,6 +260,107 @@ func _process(delta: float) -> void:
 			sc.scroll_horizontal += int(whole.x)
 	elif target != null and target.has_method("pan_by"):
 		target.pan_by(-step * MAP_SPEED)
+
+
+## Holding a direction on a controller goes on moving, as a held key does by
+## itself: after a moment, then this often.
+const REPEAT_AFTER := 0.4
+const REPEAT_EVERY := 0.09
+var _held_dir := ""
+var _held_left := 0.0
+var _repeating := false
+
+
+func _repeat(delta: float) -> void:
+	var dir := ""
+	for d in DIRECTIONS:
+		if kind == "pad" and Input.is_action_pressed(d):
+			dir = d
+			break
+	var owner := _focus_owner()
+	# A slider repeats left and right by itself.
+	if dir == "" or owner == null or (owner is Range and dir in ["ui_left", "ui_right"]):
+		_held_dir = ""
+		return
+	if dir != _held_dir:
+		_held_dir = dir
+		_held_left = REPEAT_AFTER
+		return
+	_held_left -= delta
+	if _held_left > 0.0:
+		return
+	_held_left = REPEAT_EVERY
+	var e := InputEventAction.new()
+	e.action = dir
+	e.pressed = true
+	_repeating = true
+	get_viewport().push_input(e)
+	_repeating = false
+
+
+## A real mouse that travels this far (game pixels, forgotten again at
+## MOUSE_FORGET a second) is in use: a nudge of the desk isn't.
+const MOUSE_FAR := 12.0
+const MOUSE_FORGET := 40.0
+var _mouse_far := 0.0
+
+
+func _mouse_moved(event: InputEventMouseMotion) -> bool:
+	if kind == "mouse":
+		return false
+	_mouse_far += event.relative.length()
+	if _mouse_far < MOUSE_FAR:
+		return false
+	_mouse_far = 0.0
+	return true
+
+
+## The one shortcut the screen (or the panel on top) has now, on X or F:
+## [words, what it does], or [] for none. A screen says so with
+## `pad_shortcut() -> Array`.
+func shortcut() -> Array:
+	var scope := _scope()
+	return scope.pad_shortcut() if scope != null and scope.has_method("pad_shortcut") else []
+
+
+# --- Settings from anywhere --------------------------------------------------------
+
+var _settings_paused := false
+
+
+## Writing in a text field (Report issue).
+func typing() -> bool:
+	var owner := get_viewport().gui_get_focus_owner()
+	return owner is LineEdit or owner is TextEdit
+
+
+## Menu (or P): Settings over whatever is on, a fight included, which waits
+## until it closes. Pressed again on Settings, it closes. Returns true when it
+## did something.
+func open_settings() -> bool:
+	var tree := get_tree()
+	var scene := tree.current_scene
+	if scene == null:
+		return false
+	var top := TopPanel.find(tree)
+	if top is SettingsPanel:
+		(top as SettingsPanel).close()
+		return true
+	if _settings_open() or not scene is Control:
+		return false   # something opened from Settings is on top: B closes that first
+	tree.paused = true
+	_settings_paused = true
+	SettingsPanel.show_for(scene)
+	return true
+
+
+## Something that goes on while the game waits is open (Settings, or a panel
+## opened from it).
+func _settings_open() -> bool:
+	for n in get_tree().get_nodes_in_group(TopPanel.CLOSES):
+		if n.process_mode == Node.PROCESS_MODE_ALWAYS and not n.is_queued_for_deletion() and n.is_inside_tree():
+			return true
+	return false
 
 
 ## Game pixels a second the right stick scrolls at full tilt, and how much
@@ -599,11 +750,15 @@ const DIRECTIONS := {"ui_left": SIDE_LEFT, "ui_right": SIDE_RIGHT, "ui_up": SIDE
 ## the nearest that way, the sideways distance counting less. With nothing that
 ## way, its own path: the focus stays put. A neighbour a screen set itself (its
 ## meta "own_neighbours") is left alone.
-func aim(from: Control, dir: String) -> void:
+## In a list, up from the first row goes to the last and down from the last to
+## the first, on a fresh press only (`held`: a held direction stops at the end).
+func aim(from: Control, dir: String, held := false) -> void:
 	if from == null or from.has_meta("own_neighbours"):
 		return
 	var side: int = DIRECTIONS[dir]
 	var to := neighbour(from, side)
+	if to == null and not held:
+		to = _wrap(from, side)
 	from.set_focus_neighbor(side, from.get_path_to(to) if to != null else NodePath("."))
 
 
@@ -649,6 +804,30 @@ func neighbour(from: Control, side: int) -> Control:
 		var score := 13.0 * major * major + minor * minor
 		if overlap <= 0.0:
 			score += 1.0e9
+		if score < best_score:
+			best_score = score
+			best = c
+	return best
+
+
+## The other end of the list `from` is in, for up and down, or null.
+func _wrap(from: Control, side: int) -> Control:
+	if side != SIDE_TOP and side != SIDE_BOTTOM:
+		return null
+	var list: Node = from.get_parent()
+	while list != null and not list is ScrollContainer:
+		list = list.get_parent()
+	if list == null:
+		return null
+	var here := from.get_global_rect().get_center()
+	var best: Control = null
+	var best_score := INF
+	for c in _reachable(list):
+		if c == from or c is ScrollBar:
+			continue
+		var at := c.get_global_rect().get_center()
+		var along := at.y if side == SIDE_BOTTOM else -at.y   # the far end first
+		var score := along * 100.0 + absf(at.x - here.x)
 		if score < best_score:
 			best_score = score
 			best = c
@@ -712,6 +891,8 @@ func _fighting() -> bool:
 
 
 func fight_running() -> bool:
+	if get_tree().paused:
+		return false   # Settings is over it (open_settings())
 	for stage in get_tree().get_nodes_in_group("fight_stage"):
 		if (stage as FightStage).playing_now():
 			return true
@@ -788,15 +969,18 @@ func close_menu() -> void:
 		owner.release_focus()
 
 
-## Focuses the first button the player can reach: in the newest open panel
-## or card if there is one (TopPanel), else on the screen. A panel can name its
-## own first control with pad_first().
+## Focuses where the player should start: the button they were on when this
+## screen was last in use (it may have built itself again since), else what the
+## newest open panel or card (TopPanel), else the screen, names with
+## pad_first(), else its first button that doesn't leave.
 ## Returns true if something took focus.
 func focus_first() -> bool:
 	var scope := _scope()
 	if scope == null:
 		return false
-	var first: Control = scope.pad_first() if scope.has_method("pad_first") else null
+	var first := _where_it_was(scope)
+	if first == null and scope.has_method("pad_first"):
+		first = scope.pad_first()
 	if first == null:
 		first = _first_focusable(scope)
 	if first == null:
@@ -806,18 +990,141 @@ func focus_first() -> bool:
 	return true
 
 
+## The first thing under `node` to focus: a button that doesn't leave the
+## screen, else something that only explains itself (the date, the purse), else
+## the way out.
 func _first_focusable(node: Node) -> Control:
-	if node is Control:
-		var c := node as Control
-		if not c.is_visible_in_tree():
-			return null
-		if _can_take_focus(c) and not (c is BaseButton and (c as BaseButton).disabled):
+	var other: Control = null
+	var leave: Control = null
+	var all := _focusables(node)
+	for c in all:
+		if c.has_meta(START):
 			return c
-	for child in node.get_children():
-		var found := _first_focusable(child)
-		if found != null:
-			return found
-	return null
+	for c in all:
+		if leaves(c):
+			leave = c if leave == null else leave
+		elif c is BaseButton or c is Range or c.has_meta(HANDLES):
+			return c
+		elif other == null:
+			other = c
+	return other if other != null else leave
+
+
+## Every control under `node` that a controller may focus, in the tree's order,
+## whether or not it can yet (_allow_focus()).
+func _focusables(node: Node) -> Array[Control]:
+	return _all_controls(node).filter(func(c: Control) -> bool:
+		return _can_take_focus(c) and not (c is ScrollBar) and not (c is BaseButton and (c as BaseButton).disabled))
+
+
+## True for a screen's Back button and a panel's X.
+static func leaves(c: Control) -> bool:
+	return c.is_in_group("back_button") or c.is_in_group("close_button")
+
+
+## Frames a new screen gets to lay itself out before the focus lands on it, and
+## how long until the next look when there was nothing to focus.
+const SETTLE := 2
+const LOOK_AGAIN := 15
+## How near the button that was focused another one must be to stand in for it
+## when it's gone (a row of a list that was sold).
+const NEARBY := 26.0
+
+## The mark of the control a screen starts on.
+const START := "pad_start"
+## A card that comes up by itself (a road event, a landed fish) doesn't hear A
+## for this long, so a press meant for the fight never answers it.
+const CARD_GUARD := 0.3
+
+var _look := SETTLE
+var _guard := 0.0
+var _guarded := 0   # the card the guard was for
+var _in_view := ""   # the focused control and its lists' sizes, last scrolled to
+var _was := {}   # the control last focused: {"scope", "node", "what", "rect"}
+
+
+## Every frame with a controller in use: a screen or panel that just opened
+## gets its focus, and one that built itself again gets it back.
+func _arrive() -> void:
+	var owner := _focus_owner()
+	var scope := _scope()
+	var card := scope.get_instance_id() if scope != null and scope.is_in_group(TopPanel.KEEPS) else 0
+	if card != _guarded:
+		_guarded = card
+		_guard = CARD_GUARD if card != 0 else 0.0
+	if owner != null:
+		if scope != null and (owner == scope or scope.is_ancestor_of(owner)):
+			_remember(scope, owner)
+			_keep_in_view(owner)
+		_look = SETTLE
+		return
+	if scope == null or _waits(scope):
+		_look = SETTLE
+		return
+	_look -= 1
+	if _look <= 0:
+		_look = SETTLE if focus_first() else LOOK_AGAIN
+
+
+## Puts the focus on `c` (a screen that changed what it shows), for a
+## controller or the keyboard only.
+func go_to(c: Control) -> void:
+	if c == null or not uses_buttons() or not c.is_visible_in_tree():
+		return
+	_allow_focus(c, true)
+	c.grab_focus()
+
+
+func _waits(scope: Node) -> bool:
+	return scope != null and scope.has_method("pad_waits") and scope.pad_waits()
+
+
+## Scrolls the lists around `c` so all of it shows, when it takes the focus and
+## when a list around it changes size (the button strip taking its line).
+func _keep_in_view(c: Control) -> void:
+	var now := str(c.get_instance_id())
+	var lists: Array[ScrollContainer] = []
+	var n := c.get_parent()
+	while n != null:
+		if n is ScrollContainer:
+			lists.append(n)
+			now += "|%s|%s" % [(n as ScrollContainer).size, (n as ScrollContainer).get_v_scroll_bar().max_value]
+		n = n.get_parent()
+	if now == _in_view:
+		return
+	_in_view = now
+	if not c.has_meta(HANDLES):   # a whole backpack is taller than its list may be
+		for list in lists:
+			list.ensure_control_visible(c)
+
+
+func _remember(scope: Node, c: Control) -> void:
+	_was = {"scope": scope.get_instance_id(), "node": c.get_instance_id(), "what": _what(c), "rect": c.get_global_rect()}
+
+
+## What tells a control from the others when its screen is built again.
+static func _what(c: Control) -> String:
+	return "%s|%s|%s|%s" % [c.get_class(), c.get("text"), c.tooltip_text, c.get_meta("pad_id", "")]
+
+
+## The control that had the focus here, or the one now in its place: the same
+## words nearest to it, else its nearest neighbour (never the way out).
+func _where_it_was(scope: Node) -> Control:
+	if int(_was.get("scope", 0)) != scope.get_instance_id():
+		return null
+	var at: Vector2 = (_was.rect as Rect2).get_center()
+	var same: Control = null
+	var near: Control = null
+	for c in _focusables(scope):
+		if c.get_instance_id() == int(_was.node):
+			return c
+		var gap := c.get_global_rect().get_center().distance_to(at)
+		if _what(c) == str(_was.what):
+			if same == null or gap < same.get_global_rect().get_center().distance_to(at):
+				same = c
+		elif gap <= NEARBY and not leaves(c) and (near == null or gap < near.get_global_rect().get_center().distance_to(at)):
+			near = c
+	return same if same != null else near
 
 
 ## Buttons and sliders take focus while a controller or keyboard is in use.

@@ -64,6 +64,11 @@ func _ready() -> void:
 	_next.custom_minimum_size = Vector2(22, 0)
 	_next.tooltip_text = tr("Month after")
 	nav.add_child(_next)
+	# A controller turns the months with L1 and R1 (Q and E), not by going to the arrows.
+	for b in [_prev, _next]:
+		b.set_meta("no_pad_focus", true)
+	nav.add_to_group(PadTabs.GROUP)
+	PadTabs.ends(nav)
 
 	_summary = UiParts.small_label(Color("9fc3d6"))
 	_summary.set_anchors_preset(Control.PRESET_TOP_WIDE)
@@ -112,6 +117,11 @@ func _ready() -> void:
 	_scroll_to_today()
 
 
+## The button strip.
+func prompts() -> Array:
+	return [["tabs", tr("Months")], ["move", tr("Move")], ["ui_accept", tr("Select")], ["ui_cancel", tr("Map")]]
+
+
 func go_back() -> bool:
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn")
 	return true
@@ -129,6 +139,15 @@ func _start() -> Dictionary:
 ## The months you can step through: from the start's month to today's.
 func _month_number(year: int, month: String) -> int:
 	return year * VrakiDate.months().size() + VrakiDate.month_index(month)
+
+
+func _input(event: InputEvent) -> void:
+	var step := PadTabs.step(event)
+	var pad := get_node_or_null("/root/PadInput")
+	if step == 0 or pad == null or not pad.uses_buttons() or TopPanel.covers(self):
+		return
+	_step(-step if is_layout_rtl() else step)
+	get_viewport().set_input_as_handled()
 
 
 func _step(by: int) -> void:
