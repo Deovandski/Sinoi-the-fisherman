@@ -124,7 +124,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `game_version` | string | Game version that last wrote the save (informational). |
 | `created_at`, `updated_at` | string | UTC timestamps, ISO 8601 without zone. |
 | `pearls` | int | Money, in pearls (the base coin of Vraki). A new game starts with 25 (`data/trips.json`), set again when Play starts the game (issue #72). |
-| `location` | string | Where Sinoi is: a place id from `game/data/places.json`. A new game starts at Sanbi; travelling on the world map changes it (issue #47). |
+| `location` | string | Where Sinoi is: a place id from `game/data/places.json`. A new game starts at Sanbi; travelling on the world map changes it (issue #47). Sweetlake was written "SweetLake" until 2026-12-22; loading a save rewrites the old spelling everywhere in it, so the version stays the same. |
 | `play.intro_seen` | bool | Play's webcomic intro has been shown (it plays on the first Play; Debug › Intro replays it). Issue #57. |
 | `play.day` | int | The game's own day, from 1. Sleeping starts the next (issue #59), and so does a sunrise he's awake for (fishing through it, or waiting for it; issue #467). |
 | `play.clock` | float | The Time Keeper (issue #467): the game's time of day, in the world's minutes after midnight (0 up to 1440). Sunnalow, sunrise, is 360; Monnalow, sunset, 1080 (`data/time_keeper.json`). It moves while he waits for a bite and plays the fight box (`timehunk_seconds` in `data/trips.json` to a timehunk), and when he waits or rests until dusk or dawn; sleeping sets it to sunrise. Missing means sunrise. |

@@ -1109,11 +1109,6 @@ func _add_row(row: NoticeChips, always := false) -> void:
 		row.free()
 
 
-## A short number for a chip: 1234 as 1k (the sentence has the exact one).
-static func _short(n: int) -> String:
-	return str(n) if n < 1000 else "%dk" % (n / 1000)
-
-
 ## The places at Sinoi's spot as a row of icons (issue #186: the player
 ## learns the symbols; each screen says its name): the market (with a notice
 ## when it buys Hash fish), the inn or his home, the Forway embassy and the
@@ -1465,7 +1460,7 @@ func _refresh_way() -> void:
 	_way_note.text = way_note(_way, trip, SaveManager.data) + ("" if cliff == "" else " " + cliff)
 	# Out of the box at once: a button only queued to go stayed for a frame
 	# beside the new one, so every turn of the reel made the pop-up 20 px
-	# taller for a frame and it jumped (issue #291, Deo's swipe on SweetLake).
+	# taller for a frame and it jumped (issue #291, Deo's swipe on Sweetlake).
 	for c in _go_box.get_children():
 		_go_box.remove_child(c)
 		c.queue_free()

@@ -241,12 +241,6 @@ func screen_pos(id: String) -> Vector2:
 	return offset + map_pos(id) * zoom
 
 
-## How far down the view the map's art reaches (the view's height when the
-## map fills it).
-func map_bottom() -> float:
-	return minf(offset.y + map_size().y * zoom, size.y)
-
-
 ## The zoom that shows the whole map's width.
 func fit_zoom() -> float:
 	return size.x / map_size().x if map_size().x > 0.0 else 1.0

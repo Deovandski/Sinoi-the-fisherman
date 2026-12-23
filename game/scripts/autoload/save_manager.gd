@@ -131,6 +131,8 @@ func to_compact_json() -> String:
 func apply_json(text: String, max_bytes := MAX_IMPORT_BYTES) -> Dictionary:
 	if max_bytes > 0 and text.length() > max_bytes:
 		return _fail(tr("That file is too big to be a save."))
+	# The town was written "SweetLake" until 2026-12-22; it is the World Lore's Sweetlake.
+	text = text.replace("SweetLake", "Sweetlake")
 	var json := JSON.new()
 	if json.parse(text) != OK:
 		return _fail(tr("That file isn't valid save data (not JSON)."))

@@ -46,12 +46,6 @@ func _ready() -> void:
 		pad.glyphs_changed.connect(_build)
 
 
-## Shows other words.
-func set_source(p_text: String) -> void:
-	source = p_text
-	_build()
-
-
 ## The text split into words and glyph names: ["Hold ", ["btn", "ui_accept"], "."].
 static func parts(text: String) -> Array:
 	if _regex == null:

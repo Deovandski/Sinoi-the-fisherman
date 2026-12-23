@@ -153,7 +153,7 @@ func _inn_card(t: Dictionary, full: int, now: int) -> PanelContainer:
 	if not b.is_empty():
 		var what := Inn.describe_buff(b)
 		col.add_child(_label(tr(str(b.get("name", ""))) + (": " + what if what != "" else ""), 7, Color("b55088")))
-	var stay := Money.button(tr("Stay: %s"), [Inn.price(id)], func(): _sleep(self, _save, id), 8)
+	var stay := Money.button(tr("Stay: %s"), [Inn.price(id, str(_save.get("location", "")))], func(): _sleep(self, _save, id), 8)
 	stay.disabled = not Inn.can_afford(_save, id)
 	stay.set_meta("pad_start", true)   # a controller starts on the first bed he can pay for
 	col.add_child(stay)

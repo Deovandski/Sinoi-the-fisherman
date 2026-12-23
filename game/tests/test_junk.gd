@@ -213,6 +213,6 @@ func _test_plants_where_they_grow_1000() -> void:
 		_check(not found.call("junk_hash_rakuja_vine", "hash", pair[0], pair[1]), "no Hash Rakuja vine at %s" % pair[1])
 	for pair in [["lake", "Tolerideme"], ["lake", "Wingarest"], ["river", "Waterfall"], ["shore", "Sanbi"], ["shore", "Tastyleaf"]]:
 		_check(found.call("junk_rubbery_vine", "junk", pair[0], pair[1], "summer"), "a Rubbery vine at %s, downstream of the Wood People" % pair[1])
-	for pair in [["river", "Freeish"], ["lake", "Forway"], ["river", "Cruro"], ["shore", "Triangle"], ["lake", "SweetLake"]]:
+	for pair in [["river", "Freeish"], ["lake", "Forway"], ["river", "Cruro"], ["shore", "Triangle"], ["lake", "Sweetlake"]]:
 		_check(not found.call("junk_rubbery_vine", "junk", pair[0], pair[1], "summer"), "no Rubbery vine at %s" % pair[1])
 	_check(found.call("junk_hash_lakata_cap", "hash", "river", "Cruro") and found.call("junk_hash_lakata_cap", "hash", "lake", "Flatland"), "the Hash Lakata cap on any Hash lake or river (its Woodland has no Hash water)")

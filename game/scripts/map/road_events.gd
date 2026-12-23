@@ -219,12 +219,6 @@ static func lands_data() -> Dictionary:
 	return _lands
 
 
-## The lore's land areas circle `k` of a leg touches (routes.json "lands",
-## from tools/world_map.py): area ids, [] on open water or off the map.
-static func lands_on(leg: Dictionary) -> Array:
-	return ground(leg).get("lands", [])
-
-
 ## Everything circle `i` of `trip` is: its leg ({"from", "to", "via",
 ## "region", "k", "n"}), its ground on the lore map ({"danger", "hash",
 ## "factions"}) and its lands ({"lands"}, issue #999).

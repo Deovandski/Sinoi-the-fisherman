@@ -98,7 +98,7 @@ func _test_routes() -> void:
 	var cruro := Travel.find("Forway", "Cruro")
 	_check(int(cruro.get("circles", 0)) == 16 and cruro.legs.size() == 2 and str(cruro.legs[0].to) == "Sanbi", "Forway to Cruro is 16, through Sanbi (6 + 10)")
 	_check(int(Travel.find("Sanbi", "Forway").get("circles", 0)) == 6, "roads go both ways")
-	var far := Travel.find("Sanbi", "SweetLake")
+	var far := Travel.find("Sanbi", "Sweetlake")
 	var total := 0
 	for leg in far.legs:
 		total += int(leg.circles)

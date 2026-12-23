@@ -78,11 +78,6 @@ func fish_at(t: float) -> Vector2:
 	return Vector2(lerpf(x_from, x_to, u), water_y() - 4.0 * height * u * (1.0 - u))
 
 
-## Seconds until it lands (during the leap).
-func time_to_land() -> float:
-	return phase_left if phase == Phase.AIR else INF
-
-
 func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	if on_buttons:
 		return 0.0

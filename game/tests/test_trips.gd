@@ -78,8 +78,8 @@ func _init() -> void:
 	# Hash fish: rarer the farther from Hifuna, most on the sea east of it (issue #254).
 	# The Hash bands of the World Lore's waters (issue #254).
 	_check(Waters.band("Fuhrair", "lake") == 2 and Waters.band("Flatland", "lake") == 2, "Lukewarm Lake is band 2, its north end too (#904)")
-	_check(Waters.band("Tastyleaf", "shore") == 2 and Waters.band("Tolerideme", "lake") == 3 and Waters.band("Sanbi", "ocean") == 4 and Waters.band("SweetLake", "lake") == 5, "bands from the lore")
-	_check(Trip.hash_spread("Tastyleaf", "ocean", "S9") > Trip.hash_spread("Tastyleaf", "shore") and Trip.hash_spread("Tastyleaf", "shore") > Trip.hash_spread("Tolerideme", "lake") and Trip.hash_spread("Tolerideme", "lake") > Trip.hash_spread("Sanbi", "ocean") and Trip.hash_spread("Sanbi", "ocean") > Trip.hash_spread("SweetLake", "lake"), "a Hash fish bites less in each band down")
+	_check(Waters.band("Tastyleaf", "shore") == 2 and Waters.band("Tolerideme", "lake") == 3 and Waters.band("Sanbi", "ocean") == 4 and Waters.band("Sweetlake", "lake") == 5, "bands from the lore")
+	_check(Trip.hash_spread("Tastyleaf", "ocean", "S9") > Trip.hash_spread("Tastyleaf", "shore") and Trip.hash_spread("Tastyleaf", "shore") > Trip.hash_spread("Tolerideme", "lake") and Trip.hash_spread("Tolerideme", "lake") > Trip.hash_spread("Sanbi", "ocean") and Trip.hash_spread("Sanbi", "ocean") > Trip.hash_spread("Sweetlake", "lake"), "a Hash fish bites less in each band down")
 	_check(Waters.band("Waterfall", "river") == 0 and Trip.hash_spread("Waterfall", "river") == 0.0, "no Hash fish in Fost Run")
 	var fost_rng := RandomNumberGenerator.new()
 	fost_rng.seed = 254

@@ -428,7 +428,6 @@ func _test_pad_tweaks_600() -> void:
 	var j := FightCatalog.create("ice_jig", SIDE, {"seed": 2}, 0.5)
 	j.on_buttons = true
 	_check(j.pad_stick_only(), "ice jig: the stick alone on a controller")
-	var turns := 0.0
 	for f in 120:
 		j.pad_axis(Vector2(0, sin(f * DT * 12.0)))
 		j.step(DT, {})

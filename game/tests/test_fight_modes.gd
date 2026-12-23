@@ -348,18 +348,6 @@ func _test_shake_rub() -> void:
 	_check(swiped < 0.0, "shake: one long swipe isn't rubbing")
 
 
-## The point of the wake laid at time `z` (clamped to the wake's ends).
-func _wake_point(mode: FightMode, z: float) -> Vector2:
-	var trail: Array = mode.trail
-	if z <= trail[0].z:
-		return Vector2(trail[0].x, trail[0].y)
-	for i in range(1, trail.size()):
-		if trail[i].z >= z:
-			var u: float = (z - trail[i - 1].z) / maxf(trail[i].z - trail[i - 1].z, 0.0001)
-			return Vector2(trail[i - 1].x, trail[i - 1].y).lerp(Vector2(trail[i].x, trail[i].y), u)
-	return Vector2(trail[-1].x, trail[-1].y)
-
-
 ## Wake Trail, the snake game (issue #588): the fish swims a grid steered by
 ## the arrows under the box, eats food to fill the meter and grow its wake,
 ## and bumping the edge or its own wake drains it.

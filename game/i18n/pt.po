@@ -1691,11 +1691,11 @@ msgstr "Tinta preta para escribas e tatuadores."
 msgid "Black Magina"
 msgstr "Black Magina"
 
-#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at Sweetlake)
 msgid "Black Mead"
 msgstr "Hidromel negro"
 
-#. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "Pousada Hidromel Negro"
 
@@ -2640,7 +2640,9 @@ msgstr "Caçadores Cruro bloqueiam o caminho e grunhem para a mochila de Sinoi."
 msgid "Cruro swamps"
 msgstr "Pântanos de Cruro"
 
+#. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
+#. data/fish.json: hash_bagnazu.region
 #. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
 msgstr "Cruro Swamps e Águas Bifurcadas"
@@ -3087,8 +3089,6 @@ msgstr "Delirando"
 msgid "Delta Dash"
 msgstr "Corrida do Delta"
 
-#. data/fish.json: karkoi.region
-#. data/fish.json: hash_karkoi.region
 #. data/places.json: Deltacross.name
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
@@ -4145,11 +4145,6 @@ msgstr "Lâmpada Fost"
 msgid "Fost-lit pavilion"
 msgstr "Pavilhão iluminado a fost"
 
-#. data/fish.json: magatum.region
-#. data/fish.json: hash_magatum.region
-msgid "Fostwater"
-msgstr "Fostwater"
-
 #, c-format
 msgid "Found %s inside!"
 msgstr "%s lá dentro!"
@@ -4208,7 +4203,9 @@ msgstr "Freeish"
 msgid "Freeish Bay"
 msgstr "Baía de Freeish"
 
+#. data/fish.json: karkoi.region
 #. data/fish.json: hotasol.region
+#. data/fish.json: hash_karkoi.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "Baía de Freeish, Águas Bifurcadas e Lago Morno"
@@ -5360,7 +5357,7 @@ msgstr "Bata no tambor quando cada nota chegar ao círculo: notas azul-claras no
 msgid "Hit!"
 msgstr "Acertou!"
 
-#. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Hive View Hotel"
 msgstr "Hotel Vista da Colmeia"
 
@@ -6040,7 +6037,7 @@ msgstr "Brilho de Kumurso"
 msgid "Lace the Pouch"
 msgstr "Amarrar a Bolsa"
 
-#. data/places.json: SweetLake.water
+#. data/places.json: Sweetlake.water
 msgid "Lake"
 msgstr "Lago"
 
@@ -6674,8 +6671,8 @@ msgstr "Midridge"
 
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
-msgid "Midridge Ponds"
-msgstr "Lagoas de Midridge"
+msgid "Midridge Ponds and Flatland Lakes"
+msgstr "Lagoas de Midridge e Lagos de Flatland"
 
 #. data/places.json: Sundeath.water
 msgid "Midridge Ponds, at the desert's edge"
@@ -9066,6 +9063,13 @@ msgstr "Baía de Sanbi"
 msgid "Sanbi bay"
 msgstr "Baía de Sanbi"
 
+#. data/fish.json: magatum.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_magatum.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Bay and Aldemeri Reach"
+msgstr "Baía de Sanbi e Braço de Aldemeri"
+
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
@@ -9080,16 +9084,14 @@ msgid "Sanbi Bluish"
 msgstr "Azulado de Sanbi"
 
 #. data/itanema.json: gifts.doll_tastyleaf.about
-msgid "Sanbi clothes, made of Croro leather."
-msgstr "Roupas de Sanbi, feitas de couro de Croro."
+msgid "Sanbi clothes, made of Crocus leather."
+msgstr "Roupas de Sanbi, feitas de couro de Crocus."
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
 msgstr "Cais de Sanbi"
 
 #. data/fish.json: dock_sanbi.region
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "Estaleiro de Sanbi"
 
@@ -9132,11 +9134,6 @@ msgstr "Escamas de Sanbi"
 #. data/competitions.json: sanbi_spring_cast.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Spring Cast"
 msgstr "Lançada de primavera de Sanbi"
-
-#. data/fish.json: bagnazu.region
-#. data/fish.json: hash_bagnazu.region
-msgid "Sanbi swamps"
-msgstr "Pântanos de Sanbi"
 
 #. data/competitions.json: sanbi_year_end_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Year End Catch"
@@ -10240,7 +10237,7 @@ msgstr "Guie o peixe com as setas embaixo da caixa. Coma a comida para encher a 
 msgid "Steer through it!"
 msgstr "Atravessar a neblina!"
 
-#. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sticky Floor Hostel"
 msgstr "Albergue Chão Grudento"
 
@@ -10459,13 +10456,10 @@ msgstr "Fumaça doce"
 msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone."
 msgstr "Uma fumaça doce passa pela estrada e os olhos de Sinoi pesam. Os Black Magina fazem os viajantes dormir para revistar as bolsas, mas nunca machucam ninguém."
 
-#. data/places.json: SweetLake.name
-msgid "SweetLake"
-msgstr "SweetLake"
-
+#. data/places.json: Sweetlake.name
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
-msgstr "SweetLake"
+msgstr "Sweetlake"
 
 #. data/fish.json: rusiara.region
 #. data/fish.json: hash_rusiara.region
@@ -10473,13 +10467,13 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "Sweetlake e Baía de Freeish"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
-#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at Sweetlake)
 msgid "Sweetlake Bottled Water"
 msgstr "Água engarrafada de Sweetlake"
 
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
-msgid "SweetLake Sweet Catch"
-msgstr "Doce pesca de SweetLake"
+msgid "Sweetlake Sweet Catch"
+msgstr "Doce pesca de Sweetlake"
 
 #. data/crafting.json: cut_the_bait.hint (how to play it)
 msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."

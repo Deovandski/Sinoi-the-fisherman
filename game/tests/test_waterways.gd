@@ -92,6 +92,8 @@ func _test_fork_point_left_out() -> void:
 	save.location = "Fork Point"
 	var sm = SaveManagerScript.new()
 	_check(sm.apply_json(JSON.stringify(save), 0).ok and str(sm.data.location) == "Minala", "loading a save at Fork Point puts Sinoi in Minala")
+	save.location = "SweetLake"
+	_check(sm.apply_json(JSON.stringify(save), 0).ok and str(sm.data.location) == "Sweetlake", "a save at SweetLake, as the town was written before, stands in Sweetlake")
 	sm.free()
 	var port := Achievements.entry("every_port")
 	var before := Achievements.progress(save, port)

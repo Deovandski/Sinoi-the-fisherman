@@ -1686,11 +1686,11 @@ msgstr "書記や彫り師のための黒いインク。"
 msgid "Black Magina"
 msgstr "ブラックマジナ"
 
-#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: black_mead.name (a dish from the World Lore, served at Sweetlake)
 msgid "Black Mead"
 msgstr "黒蜜酒"
 
-#. data/inns.json: names.SweetLake.amethyst (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "Black Mead Inn"
 msgstr "黒い蜂蜜酒の宿"
 
@@ -2635,7 +2635,9 @@ msgstr "クルロの狩人が道をふさぎ、シノイのバックパックに
 msgid "Cruro swamps"
 msgstr "クルロの沼地"
 
+#. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
+#. data/fish.json: hash_bagnazu.region
 #. data/fish.json: hash_piraspa.region
 msgid "Cruro Swamps and Forkwaters"
 msgstr "クルロ湿地と分かれ水"
@@ -3050,8 +3052,6 @@ msgstr "朦朧"
 msgid "Delta Dash"
 msgstr "デルタ・ダッシュ"
 
-#. data/fish.json: karkoi.region
-#. data/fish.json: hash_karkoi.region
 #. data/places.json: Deltacross.name
 #. data/spots.json: deltacross.name
 msgid "Deltacross"
@@ -4106,11 +4106,6 @@ msgstr "フォストのランプ"
 msgid "Fost-lit pavilion"
 msgstr "フォスト灯りの大天幕"
 
-#. data/fish.json: magatum.region
-#. data/fish.json: hash_magatum.region
-msgid "Fostwater"
-msgstr "フォストウォーター"
-
 #, c-format
 msgid "Found %s inside!"
 msgstr "中に%s入っていた！"
@@ -4169,7 +4164,9 @@ msgstr "フリーイッシュ"
 msgid "Freeish Bay"
 msgstr "フリーイッシュ湾"
 
+#. data/fish.json: karkoi.region
 #. data/fish.json: hotasol.region
+#. data/fish.json: hash_karkoi.region
 #. data/fish.json: hash_hotasol.region
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "フリーイッシュ湾、分かれ水とぬるま湖"
@@ -5314,7 +5311,7 @@ msgstr "音符が円に届いたら太鼓を叩く：水色の音符は水色の
 msgid "Hit!"
 msgstr "命中！"
 
-#. data/inns.json: names.SweetLake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.aquamarine (an inn's name: write it by sound, as the glossary spells names)
 msgid "Hive View Hotel"
 msgstr "巣の見えるホテル"
 
@@ -5993,7 +5990,7 @@ msgstr "クムルソの光"
 msgid "Lace the Pouch"
 msgstr "袋を編む"
 
-#. data/places.json: SweetLake.water
+#. data/places.json: Sweetlake.water
 msgid "Lake"
 msgstr "湖"
 
@@ -6626,8 +6623,8 @@ msgstr "ミッドリッジ"
 
 #. data/fish.json: rakili.region
 #. data/fish.json: hash_rakili.region
-msgid "Midridge Ponds"
-msgstr "ミッドリッジの池"
+msgid "Midridge Ponds and Flatland Lakes"
+msgstr "ミッドリッジの池とフラットランド湖群"
 
 #. data/places.json: Sundeath.water
 msgid "Midridge Ponds, at the desert's edge"
@@ -9013,6 +9010,13 @@ msgstr "サンビ湾"
 msgid "Sanbi bay"
 msgstr "サンビ湾"
 
+#. data/fish.json: magatum.region
+#. data/fish.json: sanbi.region
+#. data/fish.json: hash_magatum.region
+#. data/fish.json: hash_sanbi.region
+msgid "Sanbi Bay and Aldemeri Reach"
+msgstr "サンビ湾とアルデメリ水域"
+
 #. data/fish.json: tainhamu.region
 #. data/fish.json: hash_tainhamu.region
 msgid "Sanbi Bay and Midwater"
@@ -9027,16 +9031,14 @@ msgid "Sanbi Bluish"
 msgstr "サンビの青"
 
 #. data/itanema.json: gifts.doll_tastyleaf.about
-msgid "Sanbi clothes, made of Croro leather."
-msgstr "クロロ革でできたサンビ風の服。"
+msgid "Sanbi clothes, made of Crocus leather."
+msgstr "クロッカス革でできたサンビ風の服。"
 
 #. data/spots.json: sanbi_docks.name
 msgid "Sanbi docks"
 msgstr "サンビの波止場"
 
 #. data/fish.json: dock_sanbi.region
-#. data/fish.json: sanbi.region
-#. data/fish.json: hash_sanbi.region
 msgid "Sanbi Dockyard"
 msgstr "サンビ造船所"
 
@@ -9079,11 +9081,6 @@ msgstr "サンビのうろこ"
 #. data/competitions.json: sanbi_spring_cast.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Spring Cast"
 msgstr "サンビ春の一投"
-
-#. data/fish.json: bagnazu.region
-#. data/fish.json: hash_bagnazu.region
-msgid "Sanbi swamps"
-msgstr "サンビの沼"
 
 #. data/competitions.json: sanbi_year_end_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Year End Catch"
@@ -10179,7 +10176,7 @@ msgstr "箱の下の矢印で魚を操ろう。エサを食べると糸のメー
 msgid "Steer through it!"
 msgstr "霧を抜けて進め！"
 
-#. data/inns.json: names.SweetLake.pearl (an inn's name: write it by sound, as the glossary spells names)
+#. data/inns.json: names.Sweetlake.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Sticky Floor Hostel"
 msgstr "べたつく床ホステル"
 
@@ -10398,10 +10395,7 @@ msgstr "甘い煙"
 msgid "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone."
 msgstr "甘い煙が道を流れ、シノイのまぶたが重くなる。ブラックマジナは旅人を眠らせて荷物をあさるが、決して誰も傷つけない。"
 
-#. data/places.json: SweetLake.name
-msgid "SweetLake"
-msgstr "スイートレイク"
-
+#. data/places.json: Sweetlake.name
 #. data/spots.json: sweetlake.name
 msgid "Sweetlake"
 msgstr "スイートレイク"
@@ -10412,12 +10406,12 @@ msgid "Sweetlake and Freeish Bay"
 msgstr "スイートレイクとフリーイッシュ湾"
 
 #. data/junk.json: junk_sweetlake_bottled_water.name (junk or treasure from the World Lore)
-#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at SweetLake)
+#. data/restaurants.json: sweetlake_water.name (a dish from the World Lore, served at Sweetlake)
 msgid "Sweetlake Bottled Water"
 msgstr "スイートレイクのボトルウォーター"
 
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
-msgid "SweetLake Sweet Catch"
+msgid "Sweetlake Sweet Catch"
 msgstr "スイートレイクの甘い釣り"
 
 #. data/crafting.json: cut_the_bait.hint (how to play it)

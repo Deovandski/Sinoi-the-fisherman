@@ -24,12 +24,10 @@ func _init() -> void:
 		_check(t.locale == langs[code][0], "%s says it is %s (got %s)" % [path, langs[code][0], t.locale])
 		_check(t.get_message("Settings") != "" and t.get_message("Settings") != "Settings", "%s translates Settings" % code)
 		var ids := t.get_message_list()
-		var missing := 0
 		var bad := []
 		for id in ids:
 			var msg := String(t.get_message(id))
 			if msg == "":
-				missing += 1
 				continue
 			if _order(re, id) != _order(re, msg):
 				bad.append(id)
