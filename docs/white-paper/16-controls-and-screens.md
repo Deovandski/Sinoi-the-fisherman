@@ -43,6 +43,10 @@ Measured before the change with simulated controller presses at 1280 x 800, on 2
 - **A card that has just come up** ignores A for 0.3 s, so a press meant for the screen behind never answers it.
 - **A game that's over gives the buttons back** (#1056): the card and the backpack over it have them, though its last picture stays in the box.
 - **A landed fish packs itself with A:** the backpack opens with the fish already carried, over the first place it fits. A drops it there, and then Done has the selection. B puts it back in the hand, to throw it back.
+- **The map starts in his town** (#1065): the selection is in the town's panel, from Home and from every other screen, on the button he left it by. L1 goes to the map, to choose where to travel, and R1 to Sinoi's battery and cards.
+- **B on the map goes to his town first, then Home** (#1058, #1067). From another place, or while choosing one, the top left button says the town's name instead of Home, and the map glides back to where it was, at the zoom it had.
+- **What only informs takes no selection:** on another place's panel, the way there and the day he arrives ("Arrives Adrian 66 (27 days)", #1066). Holding the way there still lists its stops and circles.
+- **What's open has the stick** (#1057): behind a panel or a card, the map doesn't hear the controller.
 - **Lists wrap** from the last row to the first, and a held direction repeats.
 
 ## The button strip

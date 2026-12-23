@@ -212,6 +212,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/pad_after_fight.tscn 2>&1 | tee /tmp/afterfight.log
           ! grep -q "SCRIPT ERROR" /tmp/afterfight.log
           grep -q "AFTER FIGHT OK" /tmp/afterfight.log
+          # A controller on the world map: it starts in his town, and B goes back there.
+          ~/godot/godot --headless --path game res://tests/pad_map.tscn 2>&1 | tee /tmp/padmap.log
+          ! grep -q "SCRIPT ERROR" /tmp/padmap.log
+          grep -q "PAD MAP OK" /tmp/padmap.log
           # Every screen for a controller: it starts on something that doesn't leave.
           ~/godot/godot --headless --path game res://tests/first_press.tscn 2>&1 | tee /tmp/firstpress.log
           ! grep -q "SCRIPT ERROR" /tmp/firstpress.log

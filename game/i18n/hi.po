@@ -1273,6 +1273,12 @@ msgstr "एक्वामरीन रील"
 msgid "Arm’s’gon’…"
 msgstr "बाज’गए…"
 
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] "%s को पहुँचेगा (%d दिन)"
+msgstr[1] "%s को पहुँचेगा (%d दिन)"
+
 msgid "Art and sound"
 msgstr "चित्र और आवाज़"
 
@@ -2863,12 +2869,6 @@ msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "वहाँ पहुँचने में डेक पर %d रात, फिर वह मछली पकड़ेगा।"
 msgstr[1] "वहाँ पहुँचने में डेक पर %d रातें, फिर वह मछली पकड़ेगा।"
-
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "रास्ते में %d रात"
-msgstr[1] "रास्ते में %d रातें"
 
 #, c-format
 msgid "%d of %d"

@@ -1270,6 +1270,11 @@ msgstr "Máy câu Aquamarine"
 msgid "Arm’s’gon’…"
 msgstr "Tay’rụ’rồi…"
 
+#, c-format
+msgid "Arrives %s (%d day)"
+msgid_plural "Arrives %s (%d days)"
+msgstr[0] "Đến nơi %s (%d ngày)"
+
 msgid "Art and sound"
 msgstr "Hình ảnh và âm thanh"
 
@@ -2837,11 +2842,6 @@ msgstr[0] "Còn %d hôm nay."
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "%d đêm trên boong để đến đó, trước khi câu."
-
-#, c-format
-msgid "%d night on the road"
-msgid_plural "%d nights on the road"
-msgstr[0] "%d đêm trên đường"
 
 #, c-format
 msgid "%d of %d"
