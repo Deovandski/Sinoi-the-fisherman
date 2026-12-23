@@ -216,6 +216,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/mouse_play.tscn 2>&1 | tee /tmp/mouseplay.log
           ! grep -q "SCRIPT ERROR" /tmp/mouseplay.log
           grep -q "MOUSE PLAY OK" /tmp/mouseplay.log
+          # Every button is big enough for a finger on a phone.
+          ~/godot/godot --headless --path game res://tests/tap_size.tscn -- en de ar 2>&1 | tee /tmp/tapsize.log
+          ! grep -q "SCRIPT ERROR" /tmp/tapsize.log
+          grep -q "TAP SIZE OK" /tmp/tapsize.log
           # The market and the opening fit a wide, short window.
           ~/godot/godot --headless --path game res://tests/wide_layout.tscn 2>&1 | tee /tmp/wide.log
           ! grep -q "SCRIPT ERROR" /tmp/wide.log

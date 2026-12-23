@@ -169,7 +169,7 @@ func _ready() -> void:
 	texture = Art.tex(ART)
 	resized.connect(_clamp)
 	_zoom_box = VBoxContainer.new()
-	_zoom_box.add_theme_constant_override("separation", 2)
+	_zoom_box.add_theme_constant_override("separation", 6)   # a finger's width each (TapSize)
 	_zoom_box.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
 	_zoom_box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_zoom_box.grow_vertical = Control.GROW_DIRECTION_BOTH

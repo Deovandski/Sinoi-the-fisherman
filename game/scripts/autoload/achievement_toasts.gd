@@ -24,6 +24,7 @@ func _ready() -> void:
 	_panel.add_theme_stylebox_override("panel", style)
 	_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_panel.offset_top = 18
+	TapSize.under_bar(_panel)
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.visible = false
 	# The achievement's medal (issue #517) beside its name.

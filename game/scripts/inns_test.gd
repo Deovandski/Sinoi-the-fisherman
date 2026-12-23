@@ -32,6 +32,7 @@ func _ready() -> void:
 	_map.anchor_right = 1.0
 	_map.anchor_bottom = 0.5
 	_map.offset_top = 18
+	TapSize.under_bar(_map)
 	add_child(_map)
 	_map.texture = Art.tex(MapView.ART)
 	_map.here = ""

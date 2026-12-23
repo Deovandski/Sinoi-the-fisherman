@@ -16,6 +16,9 @@ extends Node
 
 const FRAMES := 4
 
+## What its lines start with (tap_size.gd opens the same screens for its own check).
+var title := "TEXT FIT"
+
 var _problems := 0
 var _seen := {}
 
@@ -53,16 +56,16 @@ func _ready() -> void:
 			scenes.append(f.get_basename())
 	scenes.sort()
 	var view := get_viewport().get_visible_rect().size
-	print("TEXT FIT at %d x %d, %d screens, languages %s" % [view.x, view.y, scenes.size(), " ".join(codes)])
+	print(title + " at %d x %d, %d screens, languages %s" % [view.x, view.y, scenes.size(), " ".join(codes)])
 	for code in codes:
 		_made_up_save(sm, str(code))
 		for name in scenes:
 			await _screen(str(code), name)
 	if _problems > 0:
-		print("TEXT FIT FAILED: %d problems" % _problems)
+		print(title + " FAILED: %d problems" % _problems)
 		get_tree().quit(1)
 	else:
-		print("TEXT FIT OK %d languages" % codes.size())
+		print(title + " OK %d languages" % codes.size())
 		get_tree().quit(0)
 
 
@@ -781,7 +784,7 @@ func _report(code: String, screen: String, kind: String, what: String, text: Str
 		return
 	_seen[line] = true
 	_problems += 1
-	print("TEXT FIT\t" + line + "\t" + where)
+	print(title + "\t" + line + "\t" + where)
 
 
 ## Text over text (issue #706; Deovandski: "YES!" to a test that catches it).

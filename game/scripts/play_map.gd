@@ -59,6 +59,7 @@ var _device: Battery          # the device's own battery, top right (#804)
 var _journal_dot: Control   # on the Journal button while a quest has news (#723)
 var _popup: PanelContainer
 var _box: VBoxContainer
+var _foot: VBoxContainer   # what he came for (Go fishing, Travel), under the scroll: always in reach
 var _selected := ""
 var _side := ""   # the pop-up opened "above" or "below" its place, and stays there (issue #291)
 var _way := Travel.DEFAULT_WAY   # how he travels (Travel.WAYS; issues #279, #282)
@@ -173,7 +174,14 @@ func _ready() -> void:
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	_popup.add_child(_scroll)
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var inside := VBoxContainer.new()
+	inside.add_theme_constant_override("separation", 2)
+	_popup.add_child(inside)
+	inside.add_child(_scroll)
+	_foot = VBoxContainer.new()
+	_foot.add_theme_constant_override("separation", 0)
+	inside.add_child(_foot)
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 2)
 	# Always the pop-up's full inside width: the chip rows (#284) are narrow,
@@ -647,6 +655,9 @@ func _build_popup() -> void:
 	for child in _box.get_children():
 		_box.remove_child(child)
 		child.queue_free()
+	for child in _foot.get_children():
+		_foot.remove_child(child)
+		child.queue_free()
 	var place := Travel.place(_selected)
 	# The place's name, with an X at the top right that closes the pop-up
 	# (issue #123).
@@ -791,7 +802,7 @@ func _build_here(_place: Dictionary) -> void:
 		_zone_row.visible = str(fishing[_kind].kind) == "ocean"
 	_build_when()
 	_go = Money.button(tr("Go fishing: %s"), [Trip.fee_for(_selected, _with_zone(fishing[_kind]))], func(): fishing_chosen.emit(_selected, _with_zone(fishing[_kind])), 9)
-	_box.add_child(_go)
+	_foot.add_child(_go)
 	Explain.attach(_go, func() -> Dictionary: return Explainers.go_fishing())
 	if FirstCatch.flash(SaveManager.data) and _selected == _map.here:
 		Glow.on([_go])   # a new game's nudge to go fish (#724)
@@ -1445,7 +1456,7 @@ func _build_away(place: Dictionary) -> void:
 	_way_note.add_theme_color_override("font_color", Color("9fc3d6"))
 	_box.add_child(_way_note)
 	_go_box = VBoxContainer.new()
-	_box.add_child(_go_box)
+	_foot.add_child(_go_box)
 	_refresh_way()
 
 
@@ -1684,6 +1695,12 @@ func go_back() -> bool:
 
 
 ## Above the place, inside the map; below it if there's no room above.
+## The room Go fishing or Travel takes under the pop-up's scrolling part.
+func _foot_h() -> float:
+	_foot.visible = _foot.get_child_count() > 0
+	return _foot.get_combined_minimum_size().y + 2.0 if _foot.visible else 0.0
+
+
 func _place_popup() -> void:
 	if docked():
 		_dock_popup()
@@ -1691,7 +1708,7 @@ func _place_popup() -> void:
 	var at := _map.position + _map.screen_pos(_selected)
 	# Under Sinoi's status at the top left (issue #476), when it shows.
 	var status_h := _battery.get_combined_minimum_size().y + 2.0 + ((_sinoi_box.size.y + 2.0) if _sinoi_box.visible else 0.0)
-	var room := size.y - footer_height() - _map.position.y - status_h - 4.0 - 10.0
+	var room := size.y - footer_height() - _map.position.y - status_h - 4.0 - 10.0 - _foot_h()
 	_scroll.custom_minimum_size = Vector2(0, minf(_box.get_combined_minimum_size().y, maxf(room, 40.0)))
 	var s := _popup.get_combined_minimum_size()
 	# Above the place if it fits, else below; once open it stays on its side
@@ -1783,7 +1800,7 @@ func _dock_popup() -> void:
 	var top := _map.offset_top + 1.0
 	var h := maxf(size.y - footer_height() - top - 2.0, 40.0)
 	# The scroll takes what's left after the panel's border and margins.
-	_scroll.custom_minimum_size = Vector2(0, h - 10.0)
+	_scroll.custom_minimum_size = Vector2(0, h - 10.0 - _foot_h())
 	# Off to the right while it slides in with the zoom (#606).
 	var away := (1.0 - _dock_in) * (POPUP_W + 4.0)
 	_popup.position = Vector2(size.x - POPUP_W - 2.0 + away, top).round()

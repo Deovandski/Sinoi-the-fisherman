@@ -82,6 +82,7 @@ func _ready() -> void:
 	pages.offset_right = -4
 	pages.offset_top = 17
 	pages.offset_bottom = 32
+	TapSize.under_bar(pages)
 	pages.changed.connect(func(i: int):
 		if _page == QUESTS:
 			_quests_seen()
@@ -94,6 +95,7 @@ func _ready() -> void:
 	_summary.offset_left = 4
 	_summary.offset_top = 34
 	_summary.offset_bottom = 44
+	TapSize.under_bar(_summary, 2)
 	add_child(_summary)
 
 	var scroll := ScrollContainer.new()
@@ -102,6 +104,7 @@ func _ready() -> void:
 	scroll.offset_left = 4
 	scroll.offset_right = -4
 	scroll.offset_bottom = -4
+	TapSize.under_bar(scroll, 2)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_list = VBoxContainer.new()

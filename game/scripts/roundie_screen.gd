@@ -52,6 +52,7 @@ func _ready() -> void:
 	_art.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_art.offset_top = 16
 	_art.offset_bottom = 16 + ART_H
+	TapSize.under_bar(_art)
 	_art.mouse_filter = Control.MOUSE_FILTER_STOP
 	_art.tooltip_text = tr("Rub its belly")
 	_art.gui_input.connect(_on_art_input)
@@ -64,6 +65,7 @@ func _ready() -> void:
 	scroll.offset_right = -4
 	scroll.offset_top = 16 + ART_H + 2
 	scroll.offset_bottom = -4
+	TapSize.under_bar(scroll)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_box = VBoxContainer.new()

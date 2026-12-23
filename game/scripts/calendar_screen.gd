@@ -49,6 +49,7 @@ func _ready() -> void:
 	nav.offset_right = -4
 	nav.offset_top = 18
 	nav.offset_bottom = 32
+	TapSize.under_bar(nav)
 	add_child(nav)
 	_prev = UiParts.small_button("<", func(): _step(-1))
 	_prev.custom_minimum_size = Vector2(22, 0)
@@ -76,6 +77,7 @@ func _ready() -> void:
 	_summary.offset_right = -4
 	_summary.offset_top = 33
 	_summary.offset_bottom = 43
+	TapSize.under_bar(_summary)
 	_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_summary)
 
@@ -86,6 +88,7 @@ func _ready() -> void:
 	heads.offset_right = -4
 	heads.offset_top = 45
 	heads.offset_bottom = 54
+	TapSize.under_bar(heads)
 	heads.add_theme_constant_override("h_separation", 2)
 	add_child(heads)
 	for w in VrakiDate.weekdays():
@@ -102,6 +105,7 @@ func _ready() -> void:
 	_scroll.offset_left = 4
 	_scroll.offset_right = -4
 	_scroll.offset_bottom = -4
+	TapSize.under_bar(_scroll)
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(_scroll)
 	_grid = GridContainer.new()

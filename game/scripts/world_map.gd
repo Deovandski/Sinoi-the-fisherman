@@ -79,6 +79,7 @@ func _ready() -> void:
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_map.offset_top = 19
 	_map.offset_bottom = -74
+	TapSize.under_bar(_map)
 	add_child(_map)
 	_map.picked.connect(_on_picked)
 	_map.mark_picked.connect(_on_mark)

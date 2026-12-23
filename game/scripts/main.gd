@@ -140,6 +140,7 @@ func _build() -> void:
 	_better_on = UiParts.small_button(tr("Better on"), func():
 		Sound.play("ui_tap")
 		ControlsPanel.show_for(self))
+	_better_on.set_meta(TapSize.OWN_HEIGHT, true)   # in the version's row, on a computer only
 	_better_on.icon = HudIcons.icon("gamepad")
 	_better_on.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_better_on.tooltip_text = tr("Plays better with a controller")

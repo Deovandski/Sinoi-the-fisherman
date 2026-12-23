@@ -74,10 +74,12 @@ func _get_minimum_size() -> Vector2:
 		var w := font.get_string_size(str(o.get("text", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x if font != null else 20.0
 		if _glyphs_shown():   # L1 and R1 take room: with little of it, no icons and smaller words (_draw)
 			w = font.get_string_size(str(o.get("text", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE - 2).x - 8.0 if font != null else 12.0
+		elif options.size() > 2:   # the Journal's three pages on the narrowest phone: smaller words, no icons (_draw)
+			w = font.get_string_size(str(o.get("text", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE - 2).x - 6.0 if font != null else 12.0
 		elif o.get("icon") != null:
 			w += 12.0
 		widest = maxf(widest, w)
-	return Vector2((widest + 10.0) * maxi(options.size(), 1) + _inset() * 2.0, HEIGHT)
+	return Vector2((widest + 10.0) * maxi(options.size(), 1) + _inset() * 2.0, maxf(HEIGHT, TapSize.least()))
 
 
 ## Room at each end for the L1 and R1 glyphs (0 when they're not shown).

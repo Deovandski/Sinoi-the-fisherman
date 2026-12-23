@@ -44,6 +44,7 @@ func _ready() -> void:
 	page.offset_right = -4
 	page.offset_top = 18
 	page.offset_bottom = -2
+	TapSize.under_bar(page)
 	page.add_theme_constant_override("separation", 2)
 	add_child(page)
 	var tabs := UiParts.flow_row(2, true)

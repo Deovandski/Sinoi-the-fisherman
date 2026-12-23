@@ -57,6 +57,7 @@ func _ready() -> void:
 	scroll.offset_right = -4
 	scroll.offset_top = 18
 	scroll.offset_bottom = -2
+	TapSize.under_bar(scroll)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_box = VBoxContainer.new()

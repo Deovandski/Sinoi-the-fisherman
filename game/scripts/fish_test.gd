@@ -36,6 +36,7 @@ var _rod_button: Button
 
 
 func _ready() -> void:
+	set_meta(TapSize.OWN_HEIGHT, true)   # tools packed over the picture: they keep their heights
 	theme = UiTheme.build()
 	_rng.randomize()
 	_entries = FishCatalog.entries().duplicate()

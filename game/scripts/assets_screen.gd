@@ -24,6 +24,7 @@ var _season_name: Label
 
 
 func _ready() -> void:
+	set_meta(TapSize.OWN_HEIGHT, true)   # tools packed over the picture: they keep their heights
 	theme = UiTheme.build()
 	var bg := ColorRect.new()
 	bg.color = Color("0d1b2a")
