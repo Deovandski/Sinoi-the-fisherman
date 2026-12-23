@@ -120,14 +120,14 @@ func update() -> void:
 		return
 	var source := _source()
 	var list: Array = _entries(source).duplicate()
-	if _explainer() != null and not list.any(func(e): return e[0] == "ui_explain"):
+	if _explainer() != null and not list.any(func(e): return _names(e, "ui_explain")):
 		list.append(["ui_explain", tr("What's this?")])
 	# Back is always the last one.
-	var back := list.filter(func(e): return e[0] == "ui_cancel")
-	list = list.filter(func(e): return e[0] != "ui_cancel") + back
+	var back := list.filter(func(e): return _names(e, "ui_cancel"))
+	list = list.filter(func(e): return not _names(e, "ui_cancel")) + back
 	# The keyboard has no triggers: a carousel turns with left and right.
 	if str(pad.kind) == "keys":
-		list = list.filter(func(e): return not e[0] is String or e[0] != "triggers")
+		list = list.filter(func(e): return not _names(e, "triggers"))
 	var line := _on_a_line()
 	if not line:
 		_reserve(0.0)
@@ -145,6 +145,13 @@ func update() -> void:
 	_fill(list)
 	_bar.visible = true
 	_place.call_deferred(source, line)
+
+
+## True when a legend's entry is for `action`. An entry can also hold an input
+## itself (["button", JOY_BUTTON_X], the backpack's Turn), which GDScript won't
+## compare with a word.
+static func _names(entry: Array, action: String) -> bool:
+	return entry[0] is String and entry[0] == action
 
 
 ## The strip has its own line, except beside a fight box (it floats there).

@@ -23,6 +23,7 @@ func _initialize() -> void:
 	_pad.reset_controls()
 	_strip()
 	await _legend()
+	await _backpack_turn()
 	await _back_buttons()
 	await _tabs()
 	await _explain()
@@ -68,6 +69,21 @@ func _legend() -> void:
 	_pad.use("pad")
 	_prompts.update()
 	_check(not _prompts.current().any(func(e): return e[0] == "ui_cancel"), "on the home screen, no Back (B does nothing there)")
+
+
+## The backpack lists Turn by its button, not by an action: it stays in the
+## strip, with Back last.
+func _backpack_turn() -> void:
+	await _open("res://scenes/backpack_test.tscn")
+	for kind in ["pad", "keys"]:
+		_pad.use(kind)
+		var view: Control = current_scene.find_children("*", "", true, false).filter(func(n): return n is BackpackView)[0]
+		_pad.go_to(view)
+		await process_frame
+		_prompts.update()
+		var words: Array = _prompts.shown.map(func(e): return e[1])
+		_check(words.has("Turn"), "the backpack's Turn is in the strip (%s: %s)" % [kind, words])
+		_check(_prompts.shown[-1][0] is String and _prompts.shown[-1][0] == "ui_cancel", "and Back is last (%s)" % kind)
 
 
 ## Back buttons and close buttons: the Back glyph in place of the arrow or X.
