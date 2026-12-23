@@ -22,6 +22,7 @@ const BG := Color("142033")       # the panel and the picked tab
 const BEHIND := Color("0e1624")   # a tab that isn't picked
 const DIM := Color("3d4a66")      # its frame
 const FONT := 7
+const SLACK := 2.0                # px a tab must gain before its name grows back
 
 var tabs: Array = []        # [{"icon": Texture2D, "text": String, "color": Color}]
 var selected := 0
@@ -35,7 +36,7 @@ var _buttons: Array[Button] = []
 ## phone, a long language): only the picked tab is labelled, and it's twice
 ## as wide (issue #968). The panel's title names it anyway.
 var _compact := false
-var _font_size := FONT
+var _level := 0   # how far _fit() has stepped down
 
 
 func _init() -> void:
@@ -73,31 +74,34 @@ func set_tabs(list: Array, start := 0) -> void:
 		_buttons.append(b)
 	selected = clampi(start, 0, maxi(tabs.size() - 1, 0))
 	_compact = false
-	_font_size = FONT
+	_level = 0
 	_fit()
 	_style()
 
 
-## A word never breaks in the middle: a size smaller first (never below 6),
-## then labels on the picked tab only. Measured on the row's width. It only
-## ever steps that way until the tabs are set again: going back would widen
-## the row, which could step it again, round and round (it once filled
+## Every tab shows its name whenever the names fit (issue #1060). A word never
+## breaks in the middle: a size smaller first (never below 6), then names on
+## the picked tab only. Measured afresh each time the row's width changes, so a
+## window that grows gets its names back; going back up takes a few pixels more
+## than going down did, so it can't flip round and round (it once filled
 ## Godot's message queue).
 func _fit() -> void:
 	if _buttons.is_empty() or _row.size.x <= 0.0:
 		return
 	var font: Font = _buttons[0].get_theme_font("font")
 	var each := _row.size.x / _buttons.size() - 6.0   # its frame and margins
-	var size := _font_size
-	if _widest(font, size) > each:
-		size = FONT - 1
-	var compact := _compact or _widest(font, size) > each
-	if compact == _compact and size == _font_size:
+	var level := 2   # 0: size 7, 1: size 6, 2: size 6 and only the picked tab's name
+	for l in [0, 1]:
+		var room := each - (SLACK if l < _level else 0.0)
+		if _widest(font, FONT - l) <= room:
+			level = l
+			break
+	if level == _level:
 		return
-	_compact = compact
-	_font_size = size
+	_level = level
+	_compact = level == 2
 	for b in _buttons:
-		b.add_theme_font_size_override("font_size", size)
+		b.add_theme_font_size_override("font_size", FONT - mini(level, 1))
 	_style()
 
 

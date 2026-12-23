@@ -47,6 +47,7 @@ Measured before the change with simulated controller presses at 1280 x 800, on 2
 - **B on the map goes to his town first, then Home** (#1058, #1067). From another place, or while choosing one, the top left button says the town's name instead of Home, and the map glides back to where it was, at the zoom it had.
 - **What only informs takes no selection:** on another place's panel, the way there and the day he arrives ("Arrives Adrian 66 (27 days)", #1066). Holding the way there still lists its stops and circles.
 - **What's open has the stick** (#1057): behind a panel or a card, the map doesn't hear the controller.
+- **Folder tabs all show their names** (#1060), at the embassy and wherever they're used. Only when the names don't fit at the smallest text (a narrow phone in a long language) do the closed ones shrink to their icons.
 - **Lists wrap** from the last row to the first, and a held direction repeats.
 
 ## The button strip

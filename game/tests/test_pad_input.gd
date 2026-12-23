@@ -50,6 +50,7 @@ func _initialize() -> void:
 	await _travel_reel()
 	await _explain_focus()
 	await _folder_tabs()
+	await _test_folder_tab_names()
 	_pad.fake = {}
 	_pad.use("touch")
 	if _failures == 0:
@@ -795,3 +796,31 @@ func _check(condition: bool, label: String) -> void:
 	if not condition:
 		_failures += 1
 		print("FAIL: " + label)
+
+
+## Every tab shows its name when the names fit, again once the window grows,
+## and it settles at any width (issue #1060).
+func _test_folder_tab_names() -> void:
+	var box := Control.new()
+	root.add_child(box)
+	var tabs := FolderTabs.new()
+	box.add_child(tabs)
+	tabs.size = Vector2(120, 40)
+	tabs.set_tabs([{"text": "Loan"}, {"text": "Store"}, {"text": "Bounties"}, {"text": "Junk"}, {"text": "Escort"}], 2)
+	for i in 3:
+		await process_frame
+	var named := func() -> int: return range(5).filter(func(i): return tabs.tab_button(i).text != "").size()
+	_check(named.call() == 1 and tabs.tab_button(2).text == "Bounties", "too narrow: the picked tab keeps its name (%d)" % named.call())
+	tabs.size = Vector2(300, 40)
+	for i in 3:
+		await process_frame
+	_check(named.call() == 5, "wide enough: every tab shows its name (%d)" % named.call())
+	var restyled := [0]
+	tabs.tab_button(0).theme_changed.connect(func(): restyled[0] += 1)
+	for w in range(300, 100, -7) + range(100, 300, 7):
+		tabs.size.x = w
+		for i in 3:
+			await process_frame
+	_check(named.call() == 5 and restyled[0] < 200, "and it settles at every width (%d restyles)" % restyled[0])
+	box.queue_free()
+	await process_frame
