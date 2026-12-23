@@ -813,9 +813,11 @@ static func _fit_banner_line(line: String, size: int, room: float) -> Array:
 
 
 ## True while a fight is on screen and the player (not the Demo) plays it:
-## the sticks and buttons are its fingers then, not the menus' (#520).
+## the sticks and buttons are its fingers then, not the menus' (#520). A game
+## that's over but still in the box (`held`) isn't being played: the buttons
+## are the card's or the backpack's over it (issue #1056).
 func playing_now() -> bool:
-	return mode != null and is_visible_in_tree() and not demo
+	return mode != null and not held and not demo and is_visible_in_tree()
 
 
 # --- Controllers and the mouse (issue #520) ----------------------------------------
