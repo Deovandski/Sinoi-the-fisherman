@@ -166,7 +166,10 @@ func _process(_delta: float) -> void:
 
 func _on_changed() -> void:
 	Sound.play("pack")
+	var waited := _done.disabled
 	_refresh()
+	if waited and not _done.disabled:   # the last one's packed: Done is next
+		get_node("/root/PadInput").go_to.call_deferred(_done)
 	changed.emit()
 
 

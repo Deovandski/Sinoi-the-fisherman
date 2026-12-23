@@ -208,6 +208,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/pad_cards.tscn 2>&1 | tee /tmp/padcards.log
           ! grep -q "SCRIPT ERROR" /tmp/padcards.log
           grep -q "PAD CARDS OK" /tmp/padcards.log
+          # A controller on what comes up over a finished game: the catch card, the backpack, the prayer.
+          ~/godot/godot --headless --path game res://tests/pad_after_fight.tscn 2>&1 | tee /tmp/afterfight.log
+          ! grep -q "SCRIPT ERROR" /tmp/afterfight.log
+          grep -q "AFTER FIGHT OK" /tmp/afterfight.log
           # Every screen for a controller: it starts on something that doesn't leave.
           ~/godot/godot --headless --path game res://tests/first_press.tscn 2>&1 | tee /tmp/firstpress.log
           ! grep -q "SCRIPT ERROR" /tmp/firstpress.log

@@ -41,6 +41,8 @@ Measured before the change with simulated controller presses at 1280 x 800, on 2
 - **Settings** opens over any screen and the game waits behind it, a fight included. The language and the save stay on the home screen and the map, where leaving loses nothing.
 - **A nudge isn't a switch.** Moving the mouse about 12 game pixels makes it the mouse's turn. This replaces chapter 15's rule that only a click does, because pointing now says something.
 - **A card that has just come up** ignores A for 0.3 s, so a press meant for the screen behind never answers it.
+- **A game that's over gives the buttons back** (#1056): the card and the backpack over it have them, though its last picture stays in the box.
+- **A landed fish packs itself with A:** the backpack opens with the fish already carried, over the first place it fits. A drops it there, and then Done has the selection. B puts it back in the hand, to throw it back.
 - **Lists wrap** from the last row to the first, and a held direction repeats.
 
 ## The button strip

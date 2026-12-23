@@ -428,7 +428,9 @@ func _test_pad() -> void:
 	var carp := view.bag.add_to_hand("karkoi")
 	view.grab_focus()
 	await process_frame
-	_check(view.cursor_cell() == Vector2i(0, 0), "the cursor starts on the top-left cell of an empty backpack")
+	_check(view._pad_carry and view._drag == carp and view.landing(view.cursor_point()).x >= 0, "a fish in the hand is carried from the start, over a place it fits (issue #1056)")
+	_check(view.pad_cancel() and view.bag.hand().has(carp), "B puts it back in the hand")
+	_check(view.cursor_cell() == Vector2i(0, 0), "the cursor is on the first place it fits: the top left of an empty backpack")
 	_check(pad._focus_owner() == view and view.has_meta("pad_handles"), "the backpack takes a controller's focus and reads its buttons itself")
 	# Down to the hand, pick the fish up, carry it to (2, 3), drop it.
 	for i in 9:

@@ -770,9 +770,12 @@ func pad_accept() -> void:
 		if landing(at).x < 0 and not over_hand(at):
 			refused.emit(tr("It doesn't fit there"))   # keep carrying it
 			return
+		var to_hand := over_hand(at)
 		_release(at)
 		_pad_carry = false
 		selected = _cursor_piece()
+		if not to_hand:
+			_carry_hand()   # a haul: the next one
 		queue_redraw()
 		return
 	_press(at)
@@ -787,6 +790,31 @@ func pad_accept() -> void:
 		# From the hand: the cursor holds its first cell.
 		_grab = Vector2.ONE * cell_px() / 2.0
 	_move(at)
+
+
+## A fish waiting in the hand is carried from the start, over the first place it
+## fits, so A alone packs it (issue #1056). Nothing fits: it waits in the hand.
+func _carry_hand() -> void:
+	if trades or not show_hand or _pad_carry or bag == null or bag.hand().is_empty():
+		return
+	var piece: Dictionary = bag.hand()[0]
+	var was := int(piece.rot)
+	for i in bag.pages():
+		var tab := posmod(page + i, bag.pages())
+		var spot := bag.first_fit_in(piece, tab)
+		if spot.x < 0:
+			continue
+		page = tab
+		_pressing = piece
+		_pad_carry = true
+		_begin_drag()
+		_drag_rot = was   # B puts it back as it was
+		_grab = Vector2.ONE * cell_px() / 2.0
+		_cursor = spot - Vector2i(0, _top_row())
+		_move(cursor_point())
+		return
+	_cursor = Vector2i(0, bag.rows_per_page())
+	selected = piece
 
 
 ## X (or R): turns the carried piece, or the one under the cursor.
@@ -832,6 +860,7 @@ func _pad_enter() -> void:
 	var good := all.filter(func(p): return wanted.call(p))
 	if not all.is_empty():
 		_sit_on(good[0] if not good.is_empty() else all[0])
+	_carry_hand()
 	queue_redraw()
 
 
