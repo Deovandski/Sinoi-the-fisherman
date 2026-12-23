@@ -208,6 +208,9 @@ From the minigame proposals of 2026-12-13 (items F8 and F9), approved by Deovand
 - **When** (Deovandski): before the first cast at a spot each day, kept in the save (`play.water_read`). Not before a new game's first fish ([#1068](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1068)): the first trips go straight to the float, so the first thing a player learns is the bite. The spots fished until then count as read that day.
 - **How it plays:** the fight box shows the water and its signs: a seam where two currents meet (a dark line), a line of foam (white dots), the shade of a bank (a dark patch). Cast where they meet. "Fish hold here!" shows the spot, and that the bite comes sooner; a pick elsewhere shows "Not there" and the spot.
 - **One thing with the wait** (#1068; Deovandski, 2026-12-22: "it's almost like I was playing a different game for a little bit and then it suddenly flipped back into watching the tackle on top of the water"): his float drops where he picked, and comes closer from there until it fills the box for Watch the Float. With Reduce flashing and motion it goes there at once.
+
+![Read the Water on a phone, left to right: the signs with "Cast where the signs meet", the float dropping onto the pick, "Fish hold here! The bite comes sooner", then the float coming closer until it fills the box](img/2026-12-22-read-the-water-cast.png)
+
 - **A good read** (Deovandski: both): the bite comes sooner (the wait × 0.6) and the fish's first section is a little easier (0.1 off its difficulty). Both numbers are in `trips.json` › `clock` › `water_read`.
 - **Harder** at night and on water high on Hash fish: fewer signs, fainter, and up to two decoys.
 - **Skippable:** a Skip button, and B or Esc. No time passes while reading.
