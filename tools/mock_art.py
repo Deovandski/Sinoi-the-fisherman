@@ -9,7 +9,7 @@ points: the game picks the final art up with no code changes.
 
 What it writes (all 1x PNG, fully opaque or fully transparent pixels):
 - Sprite sheets the way the brief asks Aseprite to export them: one row per
-  tag, equal frames, plus JSON (Array) data with frame timings, `frameTags`
+  tag (full rows when that would pass 4096 pixels), equal frames, plus JSON (Array) data with frame timings, `frameTags`
   and `slices`. Slices with per-frame keys mark points the game needs (the
   rod tip, where Sinoi's hands hold a caught fish): in Aseprite they're 1 x 1
   slices the illustrator moves frame by frame.
@@ -181,21 +181,38 @@ def bands(img, y0, y1, colors):
 
 # --- Sheets (Aseprite-style JSON) -------------------------------------------------------
 
+# The longest side a sheet may have: many phones and browsers take no texture
+# wider or taller than 4096 or 8192, and draw a bigger one as solid black (the
+# home screen went black while the 9600-wide bottle bobbed past).
+# tests/test_assets.gd checks every picture in the game against it.
+MAX_SIDE = 4096
+
+
 def write_sheet(path, tags, slices=None, extra=None):
-    """tags: [(name, [frames], [ms])]. One row per tag, equal frames."""
+    """tags: [(name, [frames], [ms])]. One row per tag, equal frames; a sheet
+    that would pass MAX_SIDE that way runs its frames on in full rows instead."""
     fw, fh = tags[0][1][0].size
     cols = max(len(t[1]) for t in tags)
-    sheet = new(fw * cols, fh * len(tags))
+    rows = len(tags)
+    wrap = fw * cols > MAX_SIDE or fh * rows > MAX_SIDE
+    if wrap:
+        count = sum(len(t[1]) for t in tags)
+        cols = min(count, MAX_SIDE // fw)
+        rows = -(-count // cols)
+        if fh * rows > MAX_SIDE:
+            raise ValueError("%s: %d frames of %d x %d don't fit in %d x %d" % (path, count, fw, fh, MAX_SIDE, MAX_SIDE))
+    sheet = new(fw * cols, fh * rows)
     frames, frame_tags = [], []
     i = 0
     name = os.path.splitext(os.path.basename(path))[0]
     for row, (tag, imgs, durations) in enumerate(tags):
         frame_tags.append({"name": tag, "from": i, "to": i + len(imgs) - 1, "direction": "forward"})
         for col, (im, ms) in enumerate(zip(imgs, durations)):
-            sheet.paste(im, (col * fw, row * fh))
+            x, y = (i % cols * fw, i // cols * fh) if wrap else (col * fw, row * fh)
+            sheet.paste(im, (x, y))
             frames.append({
                 "filename": "%s %d.aseprite" % (name, i),
-                "frame": {"x": col * fw, "y": row * fh, "w": fw, "h": fh},
+                "frame": {"x": x, "y": y, "w": fw, "h": fh},
                 "rotated": False, "trimmed": False,
                 "spriteSourceSize": {"x": 0, "y": 0, "w": fw, "h": fh},
                 "sourceSize": {"w": fw, "h": fh}, "duration": int(ms),
@@ -1834,7 +1851,7 @@ def build_menu_scene():
     build_menu_events()
     king = [menu_king_frame(k) for k in range(13)]
     write_sheet(os.path.join(OUT, "menu", "menu_king.png"), [("peek", king, [180] * len(king))], None,
-                {"anchor": {"about": "The True Sanbi King's shadow peeking far out at sea, on the sky's canvas: the game plays it once in a while (1 in 39 every 3 s)."}})
+                {"anchor": {"about": "The True Sanbi King's shadow peeking far out at sea, on the sky's canvas: the game plays it once in a while (1 in 39 every second)."}})
     return out
 
 # --- Dev Mode's pier (#622) -------------------------------------------------------------------

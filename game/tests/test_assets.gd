@@ -44,9 +44,24 @@ func _init() -> void:
 	_check(Credits.from_app(site + "#docs") == site + "?src=inAppInfo#docs", "before a #part")
 	_check(Credits.from_app("https://husbandoutworld.com/") == "https://husbandoutworld.com/", "other sites' links are left alone")
 
+	_test_texture_sizes("res://assets")
+
 	if _failures == 0:
 		print("All asset tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## No picture is wider or taller than 4096: plenty of phones and browsers take
+## no bigger texture and draw it as solid black (the home screen went black for
+## the 6 seconds its 9600-wide bottle bobbed past).
+func _test_texture_sizes(dir: String) -> void:
+	for f in DirAccess.get_files_at(dir):
+		if f.get_extension() in ["png", "webp", "jpg", "svg"]:
+			var tex := load(dir.path_join(f)) as Texture2D
+			if tex != null:
+				_check(maxi(tex.get_width(), tex.get_height()) <= 4096, "%s fits a 4096 texture (%d x %d)" % [f, tex.get_width(), tex.get_height()])
+	for d in DirAccess.get_directories_at(dir):
+		_test_texture_sizes(dir.path_join(d))
 
 
 func _find(category: String, item_name: String) -> Dictionary:
