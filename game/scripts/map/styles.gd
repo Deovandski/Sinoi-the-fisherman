@@ -64,6 +64,11 @@ static func fishmonger_sheet(place: String) -> String:
 	return "res://assets/placeholder/characters/fishmonger_" + cloth(place)
 
 
+## The Nari Gel shop's vendor at `place` (issue #1071): the same colouring.
+static func gel_vendor_sheet(place: String) -> String:
+	return "res://assets/placeholder/characters/gel_vendor_" + cloth(place)
+
+
 ## The colouring the town's people wear (#658): its own, else its region's
 ## (styles.json "tailor", which the fishmonger's stall follows too, #822).
 static func cloth(place: String) -> String:
