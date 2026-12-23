@@ -416,6 +416,10 @@ Every named city and kingdom on the map has a Forway embassy (not Hifuna); the W
 
 **Tabs on one panel** ([#820](https://github.com/Deovandski/Sinoi-the-fisherman/issues/820); Deovandski, 2026-12-13: "On forway screen I am thinking a tabbed system. Loan is selected by default and shows its contents in a panel below the buttons. See the panel system I use on Deovandski website for 'Links' or the tabbed option on spreadsheets, except the tabs are up top"). The four tiles are now tabs over one panel, and the pop-ups are gone: the screen opens on Loan with its contents already showing, and a tap (or L1 and R1 on a controller) switches service. The picked tab opens into the panel in the service's colour (blue for Loan and Store, pink for Bounties, green for Junk); the others sit behind the panel's top line, like folder tabs. Badges and the hold that explains a service stay on the tabs. The tabs are a reusable piece (`FolderTabs`, `scripts/ui/folder_tabs.gd`), for any screen with a few sections that show one at a time.
 
+**The other shops have the same shape** ([#1070](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1070); Deovandski, 2026-12-22): Home, the tailor, the craft bench, the Nari Gel shop, the goods stall and the restaurant, with the guard's place taken by whoever or whatever is there. On a wide screen the picture is on the left. Which tabs each has: [chapter 16, "The counter"](16-controls-and-screens.md).
+
+![Home, the restaurant, the craft bench, the Nari Gel shop, the tailor and the embassy on a wide screen, each with its picture on the left and its tabs on the right.](img/2026-12-23-shop-tabs.png)
+
 ![The embassy as a clerk menu, and each tile's pop-up: the loan (with Forway's notice), storing balls, today's Hash bounties, cleaning up the waters.](img/2026-12-10-embassy-tiles.png)
 
 - **One Forway loan at a time:** 50, 100 or 200 pearls, at **3% a game day** on what's owed (each night's sleep adds it; Bartering takes 1% off a point, never under 1%).

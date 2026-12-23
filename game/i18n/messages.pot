@@ -1725,6 +1725,10 @@ msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/ui/craft_panel.gd
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr ""
+
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
@@ -1818,6 +1822,10 @@ msgstr ""
 
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Bed"
 msgstr ""
 
 #. data/gear.json: camp_bedroll.name
@@ -2709,6 +2717,10 @@ msgstr ""
 msgid "Clash!"
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+msgid "Clean"
+msgstr ""
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr ""
@@ -2936,7 +2948,6 @@ msgid "Cork float"
 msgstr ""
 
 #: scripts/ui/itanema_panel.gd
-#: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "Costs %s"
 msgstr ""
@@ -3111,6 +3122,10 @@ msgstr ""
 
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
 msgstr ""
 
 #: scripts/ui/craft_panel.gd
@@ -3983,6 +3998,11 @@ msgstr ""
 msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr ""
 
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "Eat here: %s"
+msgstr ""
+
 #: scripts/backpack/gear.gd
 #, c-format
 msgid "Eat it during a trip: +%d%% energy."
@@ -3990,6 +4010,10 @@ msgstr ""
 
 #: scripts/fight/modes/wake_trail.gd
 msgid "Eat the bait"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+msgid "Eaten on the spot: his energy back now."
 msgstr ""
 
 #: scripts/support_screen.gd
@@ -4692,6 +4716,7 @@ msgid "Follow the spine."
 msgstr ""
 
 #: scripts/art/asset_catalog.gd
+#: scripts/ui/craft_panel.gd
 msgid "Food"
 msgstr ""
 
@@ -4701,6 +4726,10 @@ msgstr ""
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+msgid "For trips"
 msgstr ""
 
 #. data/road_events.json: wild_steen: a choice (a button)
@@ -5346,6 +5375,10 @@ msgstr ""
 
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
+msgstr ""
+
+#: scripts/ui/restaurant_panel.gd
+msgid "Goes in the backpack, to eat on a fishing trip."
 msgstr ""
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
@@ -6430,6 +6463,10 @@ msgstr ""
 msgid "How he travels"
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "How she is, and gifts for her from your backpack."
+msgstr ""
+
 #: scripts/ui/dev_mode_header.gd
 msgid "Howdy there partner!"
 msgstr ""
@@ -6481,7 +6518,6 @@ msgid "Import save"
 msgstr ""
 
 #: scripts/play_map.gd
-#: scripts/ui/restaurant_panel.gd
 #, c-format
 msgid "In %s."
 msgstr ""
@@ -9739,10 +9775,7 @@ msgstr ""
 msgid "Purplebread with Sandworm"
 msgstr ""
 
-#: scripts/ui/gel_shop_panel.gd
-#: scripts/ui/goods_shop_panel.gd
 #: scripts/ui/itanema_panel.gd
-#: scripts/ui/restaurant_panel.gd
 #: scripts/ui/scientist_panel.gd
 #, c-format
 msgid "Purse: %s"
@@ -11253,6 +11286,10 @@ msgstr ""
 msgid "Shed, he insists with a grunt. Probably."
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "Shelf"
+msgstr ""
+
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Shiny %s"
@@ -11659,6 +11696,10 @@ msgstr ""
 msgid "Sleep rough (free)"
 msgstr ""
 
+#: scripts/ui/home_panel.gd
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr ""
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr ""
@@ -11760,6 +11801,10 @@ msgstr ""
 
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+msgid "Snacks and drinks that give energy back."
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -12515,6 +12560,11 @@ msgstr ""
 msgid "Take away"
 msgstr ""
 
+#: scripts/ui/restaurant_panel.gd
+#, c-format
+msgid "Take away: %s"
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "Take care of Itanema on the go!"
 msgstr ""
@@ -12603,6 +12653,10 @@ msgstr ""
 
 #: scripts/fight/modes/down_and_back.gd
 msgid "Tangled!"
+msgstr ""
+
+#: scripts/ui/home_panel.gd
+msgid "Tank"
 msgstr ""
 
 #: scripts/ui/timing_test_panel.gd
@@ -13797,6 +13851,10 @@ msgstr ""
 msgid "To review"
 msgstr ""
 
+#: scripts/ui/craft_panel.gd
+msgid "To sell"
+msgstr ""
+
 #: scripts/ui/competition_panel.gd
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr ""
@@ -14673,6 +14731,10 @@ msgstr ""
 msgid "Wet it with salt water and it glows. The swamp bed is full of them."
 msgstr ""
 
+#: scripts/ui/goods_shop_panel.gd
+msgid "What are you after?"
+msgstr ""
+
 #: scripts/embassy_screen.gd
 msgid "What can Forway do for you?"
 msgstr ""
@@ -15073,6 +15135,10 @@ msgstr ""
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Worth about %s"
+msgstr ""
+
+#: scripts/ui/craft_panel.gd
+msgid "Worth more made than what goes into them."
 msgstr ""
 
 #: scripts/trip_screen.gd

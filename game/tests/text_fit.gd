@@ -357,6 +357,14 @@ func _popups(code: String, name: String, screen: Node) -> void:
 					screen.call("go_on")
 					await _frames()
 					_check(code, "true_king › line %d" % (i + 2), screen)
+		"style_shop":
+			# The two tailors with the most kinds of look (issue #1070).
+			for at in ["Forway", "Flatland"]:
+				screen.set("_place", at)
+				screen.call("_build")
+				await _frames()
+				_check(code, "style_shop › " + at, screen)
+				await _shop_tabs(code, "style_shop › " + at, screen)
 		"embassy":
 			# Each tab's panel (issues #495, #820); then Forway's notice, then the
 			# debt called in (issue #327): the flagged badge and only the
@@ -728,10 +736,22 @@ func _embassy_panel(code: String, screen: Node, kind: String, label: String) -> 
 	_check(code, label, screen)
 
 
+## Every other tab of a shop (ShopFrame, issue #1070).
+func _shop_tabs(code: String, label: String, panel: Node) -> void:
+	var frame: Variant = panel.get("_frame")
+	if not frame is ShopFrame:
+		return
+	for id in (frame as ShopFrame).ids().slice(1):
+		frame.open_tab(id)
+		await _frames()
+		_check(code, "%s › %s" % [label, id], panel)
+
+
 func _popup(code: String, label: String, panel: Node) -> void:
 	await _frames()
 	if is_instance_valid(panel):
 		_check(code, label, panel)
+		await _shop_tabs(code, label, panel)
 		panel.queue_free()
 	await get_tree().process_frame
 

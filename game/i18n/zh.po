@@ -1506,6 +1506,9 @@ msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "钩上有鱼饵：还剩 %d 次咬钩。"
 
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr "鱼饵、装备和护符，出钓时或在路上会自动生效。"
+
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
 msgstr "已挂%s：它引来的鱼会挂满更多鱼钩。从明天起%d天内收上来。"
@@ -1586,6 +1589,9 @@ msgstr "第 %d 拍，共 %d 拍"
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "节拍音符"
+
+msgid "Bed"
+msgstr "床"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
@@ -2379,6 +2385,9 @@ msgstr "第 %d / %d 个圆圈，%s到%s"
 msgid "Clash!"
 msgstr "相撞！"
 
+msgid "Clean"
+msgstr "收拾"
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "收拾每一种有部位的鱼。"
@@ -2725,6 +2734,9 @@ msgstr "好奇诱饵"
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
 msgstr "横渡水流"
+
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
+msgstr "把鱼切成鱼粉和各个部位，或者把宝物拆开。"
 
 msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
 msgstr "把一条鱼收拾成鱼粉和各个部位，加起来比整条鱼稍微值钱一点。"
@@ -3430,11 +3442,18 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "在这里吃马上恢复体力，或者带份小吃去下次钓鱼。"
 
 #, c-format
+msgid "Eat here: %s"
+msgstr "在这里吃：%s"
+
+#, c-format
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "钓鱼时吃：体力 +%d%%。"
 
 msgid "Eat the bait"
 msgstr "吃掉鱼饵"
+
+msgid "Eaten on the spot: his energy back now."
+msgstr "当场吃掉：马上恢复体力。"
 
 msgid "eBooks on Amazon"
 msgstr "亚马逊电子书"
@@ -4041,6 +4060,9 @@ msgstr "营养糊"
 msgid "FoodShare Inn"
 msgstr "分食旅馆"
 
+msgid "For trips"
+msgstr "出行用"
+
 #. data/road_events.json: wild_steen: a choice (a button)
 msgid "Forage for Steen"
 msgstr "找斯廷"
@@ -4611,6 +4633,9 @@ msgstr "去这个地方。转动卷轴选择方式：王国的公共马车（海
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
 msgstr "去沃特福尔"
+
+msgid "Goes in the backpack, to eat on a fishing trip."
+msgstr "放进背包，出钓时吃。"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -5564,6 +5589,9 @@ msgstr "霍塔索尔提灯"
 
 msgid "How he travels"
 msgstr "出行方式"
+
+msgid "How she is, and gifts for her from your backpack."
+msgstr "她的状况，以及背包里给她的礼物。"
 
 msgid "Howdy there partner!"
 msgstr "你好啊，伙计！"
@@ -9585,6 +9613,9 @@ msgstr "她拉着西诺伊的手：要沃特福尔的芬格蛋糕，拜托！"
 msgid "Shed, he insists with a grunt. Probably."
 msgstr "他哼了一声，坚称是自己掉的。大概吧。"
 
+msgid "Shelf"
+msgstr "架子"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "闪亮的%s"
@@ -9901,6 +9932,9 @@ msgstr "睡在外面。"
 msgid "Sleep rough (free)"
 msgstr "露宿（免费）"
 
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr "睡到早上：新的一天，体力也恢复。"
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "滑动引导"
@@ -9992,6 +10026,9 @@ msgstr "走私犯"
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "走私犯想要几个球，好让西诺伊忘了见过他们。"
+
+msgid "Snacks and drinks that give energy back."
+msgstr "能恢复体力的零食和饮料。"
 
 msgid "Snacks in your backpack"
 msgstr "背包里的零食"
@@ -10642,6 +10679,10 @@ msgstr "拆开：%s"
 msgid "Take away"
 msgstr "外带"
 
+#, c-format
+msgid "Take away: %s"
+msgstr "外带：%s"
+
 msgid "Take care of Itanema on the go!"
 msgstr "在路上也要照顾好伊塔内玛！"
 
@@ -10713,6 +10754,9 @@ msgstr "缠住了！"
 
 msgid "Tangled!"
 msgstr "缠住了！"
+
+msgid "Tank"
+msgstr "鱼缸"
 
 msgid "Tap"
 msgstr "点击"
@@ -11747,6 +11791,9 @@ msgstr "上床旅馆"
 msgid "To review"
 msgstr "待审核"
 
+msgid "To sell"
+msgstr "出售用"
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "想参加，当天去那里钓鱼就行。无需报名，无需费用。"
 
@@ -12498,6 +12545,9 @@ msgstr "休息充足"
 msgid "Wet it with salt water and it glows. The swamp bed is full of them."
 msgstr "沾上盐水就会发光。沼泽底到处都是。"
 
+msgid "What are you after?"
+msgstr "想要点什么？"
+
 msgid "What can Forway do for you?"
 msgstr "福威能为你做什么？"
 
@@ -12843,6 +12893,9 @@ msgstr "价值 %s"
 #, c-format
 msgid "Worth about %s"
 msgstr "约值 %s"
+
+msgid "Worth more made than what goes into them."
+msgstr "做好以后比用掉的材料更值钱。"
 
 msgid "Worth nothing."
 msgstr "一文不值。"

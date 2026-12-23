@@ -1512,6 +1512,9 @@ msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "Isca no anzol: falta %d fisgada."
 msgstr[1] "Isca no anzol: faltam %d fisgadas."
 
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr "Isca, equipamento e amuletos que funcionam sozinhos numa pescaria ou na estrada."
+
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
 msgstr "Iscado com %s: os peixes dela enchem mais anzóis. Recolha a partir de amanhã, por %d dias."
@@ -1592,6 +1595,9 @@ msgstr "Batida %d de %d"
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "Notas no Ritmo"
+
+msgid "Bed"
+msgstr "Cama"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
@@ -2385,6 +2391,9 @@ msgstr "Círculo %d de %d, %s a %s"
 msgid "Clash!"
 msgstr "Choque!"
 
+msgid "Clean"
+msgstr "Limpar"
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "Limpe cada tipo de peixe que tem partes."
@@ -2731,6 +2740,9 @@ msgstr "Isca da curiosidade"
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
 msgstr "Travessia da Correnteza"
+
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
+msgstr "Corte um peixe em Farinha de Peixe e suas partes, ou desmonte um tesouro."
 
 msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
 msgstr "Corta um peixe em Farinha de Peixe e suas partes, que juntas valem um pouco mais que o peixe inteiro."
@@ -3468,11 +3480,18 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "Coma aqui para ter energia agora, ou leve um lanche para a próxima pescaria."
 
 #, c-format
+msgid "Eat here: %s"
+msgstr "Comer aqui: %s"
+
+#, c-format
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "Coma durante uma pescaria: +%d%% de energia."
 
 msgid "Eat the bait"
 msgstr "Coma a isca"
+
+msgid "Eaten on the spot: his energy back now."
+msgstr "Comido na hora: a energia volta já."
 
 msgid "eBooks on Amazon"
 msgstr "eBooks na Amazon"
@@ -4080,6 +4099,9 @@ msgstr "Pasta de comida"
 msgid "FoodShare Inn"
 msgstr "Pousada Comida Dividida"
 
+msgid "For trips"
+msgstr "Viagens"
+
 #. data/road_events.json: wild_steen: a choice (a button)
 msgid "Forage for Steen"
 msgstr "Procurar Steen"
@@ -4650,6 +4672,9 @@ msgstr "Ir para este lugar. Gire o molinete para escolher como: a carroça colet
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
 msgstr "Vá para Waterfall"
+
+msgid "Goes in the backpack, to eat on a fishing trip."
+msgstr "Vai na mochila, para comer numa pescaria."
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -5610,6 +5635,9 @@ msgstr "Lanterna de Hotasol"
 
 msgid "How he travels"
 msgstr "Como ele viaja"
+
+msgid "How she is, and gifts for her from your backpack."
+msgstr "Como ela está, e presentes da sua mochila para ela."
 
 msgid "Howdy there partner!"
 msgstr "E aí, parceiro!"
@@ -9643,6 +9671,9 @@ msgstr "Ela puxa a mão do Sinoi: Finger Cakes de Waterfall, por favor!"
 msgid "Shed, he insists with a grunt. Probably."
 msgstr "Caiu sozinho, ele insiste com um grunhido. Provavelmente."
 
+msgid "Shelf"
+msgstr "Prateleira"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s brilhante"
@@ -9961,6 +9992,9 @@ msgstr "Durma ao relento."
 msgid "Sleep rough (free)"
 msgstr "Dormir ao relento (grátis)"
 
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr "Dormir até de manhã: um novo dia, e a energia de volta."
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "Guia Deslizante"
@@ -10053,6 +10087,9 @@ msgstr "Contrabandistas"
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "Contrabandistas querem algumas bolas para Sinoi esquecer que os viu."
+
+msgid "Snacks and drinks that give energy back."
+msgstr "Lanches e bebidas que devolvem energia."
 
 msgid "Snacks in your backpack"
 msgstr "Lanches na mochila"
@@ -10703,6 +10740,10 @@ msgstr "Desmontar: %s"
 msgid "Take away"
 msgstr "Para viagem"
 
+#, c-format
+msgid "Take away: %s"
+msgstr "Para viagem: %s"
+
 msgid "Take care of Itanema on the go!"
 msgstr "Cuide da Itanema mesmo na estrada!"
 
@@ -10774,6 +10815,9 @@ msgstr "Embolou!"
 
 msgid "Tangled!"
 msgstr "Enroscou!"
+
+msgid "Tank"
+msgstr "Aquário"
 
 msgid "Tap"
 msgstr "Tocar"
@@ -11809,6 +11853,9 @@ msgstr "Pousada Pra Cama"
 msgid "To review"
 msgstr "A revisar"
 
+msgid "To sell"
+msgstr "Vender"
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "Para participar, pesque lá no dia. Sem inscrição, sem taxa."
 
@@ -12561,6 +12608,9 @@ msgstr "Bem descansado"
 msgid "Wet it with salt water and it glows. The swamp bed is full of them."
 msgstr "Molhe com água salgada e ela brilha. O fundo do pântano está cheio delas."
 
+msgid "What are you after?"
+msgstr "O que você procura?"
+
 msgid "What can Forway do for you?"
 msgstr "O que Forway pode fazer por você?"
 
@@ -12908,6 +12958,9 @@ msgstr "Vale %s"
 #, c-format
 msgid "Worth about %s"
 msgstr "Vale cerca de %s"
+
+msgid "Worth more made than what goes into them."
+msgstr "Prontos, valem mais do que o que vai neles."
 
 msgid "Worth nothing."
 msgstr "Não vale nada."

@@ -1506,6 +1506,9 @@ msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "Mồi trên lưỡi câu: còn %d lần cắn câu."
 
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr "Mồi, đồ câu và bùa tự có tác dụng khi đi câu hoặc trên đường."
+
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
 msgstr "Đã móc mồi %s: cá của nó vào nhiều lưỡi câu hơn. Kéo lên từ ngày mai, trong %d ngày."
@@ -1586,6 +1589,9 @@ msgstr "Nhịp %d / %d"
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "Nốt theo nhịp"
+
+msgid "Bed"
+msgstr "Giường"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
@@ -2379,6 +2385,9 @@ msgstr "Vòng %d trên %d, %s đến %s"
 msgid "Clash!"
 msgstr "Va chạm!"
 
+msgid "Clean"
+msgstr "Làm cá"
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "Làm mọi loại cá có bộ phận."
@@ -2725,6 +2734,9 @@ msgstr "Mồi tò mò"
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
 msgstr "Băng qua dòng chảy"
+
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
+msgstr "Cắt cá thành Bột cá và các phần của nó, hoặc tháo rời một báu vật."
 
 msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
 msgstr "Làm một con cá thành Bột cá và các bộ phận, cộng lại đáng giá hơn cả con cá nguyên một chút."
@@ -3430,11 +3442,18 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "Ăn tại đây để có năng lượng ngay, hoặc mang theo đồ ăn vặt cho chuyến câu tới."
 
 #, c-format
+msgid "Eat here: %s"
+msgstr "Ăn tại đây: %s"
+
+#, c-format
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "Ăn trong chuyến câu: +%d%% năng lượng."
 
 msgid "Eat the bait"
 msgstr "Ăn mồi"
+
+msgid "Eaten on the spot: his energy back now."
+msgstr "Ăn ngay tại chỗ: hồi năng lượng ngay."
 
 msgid "eBooks on Amazon"
 msgstr "Sách điện tử trên Amazon"
@@ -4041,6 +4060,9 @@ msgstr "Thức ăn dạng bột"
 msgid "FoodShare Inn"
 msgstr "Quán trọ Chia Cơm"
 
+msgid "For trips"
+msgstr "Đi câu"
+
 #. data/road_events.json: wild_steen: a choice (a button)
 msgid "Forage for Steen"
 msgstr "Tìm Steen"
@@ -4611,6 +4633,9 @@ msgstr "Đi đến nơi này. Xoay guồng để chọn cách đi: Xe Chung củ
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
 msgstr "Đến Waterfall"
+
+msgid "Goes in the backpack, to eat on a fishing trip."
+msgstr "Bỏ vào ba lô, để ăn khi đi câu."
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -5564,6 +5589,9 @@ msgstr "Đèn Hotasol"
 
 msgid "How he travels"
 msgstr "Cách anh ấy đi"
+
+msgid "How she is, and gifts for her from your backpack."
+msgstr "Tình trạng của cô bé, và quà cho cô bé từ ba lô của bạn."
 
 msgid "Howdy there partner!"
 msgstr "Chào nhé, anh bạn!"
@@ -9585,6 +9613,9 @@ msgstr "Cô bé kéo tay Sinoi: Finger Cake ở Waterfall đi mà!"
 msgid "Shed, he insists with a grunt. Probably."
 msgstr "Tự rụng đấy, nó gầm gừ khăng khăng. Chắc vậy."
 
+msgid "Shelf"
+msgstr "Kệ"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s óng ánh"
@@ -9901,6 +9932,9 @@ msgstr "Ngủ ngoài trời."
 msgid "Sleep rough (free)"
 msgstr "Ngủ ngoài trời (miễn phí)"
 
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr "Ngủ đến sáng: một ngày mới, và năng lượng hồi lại."
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "Dẫn trượt"
@@ -9992,6 +10026,9 @@ msgstr "Bọn buôn lậu"
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "Bọn buôn lậu muốn vài bi để Sinoi quên là đã thấy chúng."
+
+msgid "Snacks and drinks that give energy back."
+msgstr "Đồ ăn vặt và thức uống hồi năng lượng."
 
 msgid "Snacks in your backpack"
 msgstr "Đồ ăn vặt trong ba lô"
@@ -10642,6 +10679,10 @@ msgstr "Tháo: %s"
 msgid "Take away"
 msgstr "Mang đi"
 
+#, c-format
+msgid "Take away: %s"
+msgstr "Mang đi: %s"
+
 msgid "Take care of Itanema on the go!"
 msgstr "Chăm sóc Itanema cả khi đang đi xa nhé!"
 
@@ -10713,6 +10754,9 @@ msgstr "Rối dây!"
 
 msgid "Tangled!"
 msgstr "Rối rồi!"
+
+msgid "Tank"
+msgstr "Bể cá"
 
 msgid "Tap"
 msgstr "Chạm"
@@ -11747,6 +11791,9 @@ msgstr "Quán trọ Đi Ngủ"
 msgid "To review"
 msgstr "Cần duyệt"
 
+msgid "To sell"
+msgstr "Để bán"
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "Muốn tham gia, hãy câu ở đó vào ngày ấy. Không đăng ký, không phí."
 
@@ -12498,6 +12545,9 @@ msgstr "Nghỉ ngơi đầy đủ"
 msgid "Wet it with salt water and it glows. The swamp bed is full of them."
 msgstr "Nhúng nước mặn là nó phát sáng. Đáy đầm lầy đầy những viên như thế."
 
+msgid "What are you after?"
+msgstr "Bạn cần gì?"
+
 msgid "What can Forway do for you?"
 msgstr "Forway có thể giúp gì cho bạn?"
 
@@ -12843,6 +12893,9 @@ msgstr "Trị giá %s"
 #, c-format
 msgid "Worth about %s"
 msgstr "Đáng khoảng %s"
+
+msgid "Worth more made than what goes into them."
+msgstr "Làm xong đáng giá hơn nguyên liệu bỏ vào."
 
 msgid "Worth nothing."
 msgstr "Chẳng đáng gì."

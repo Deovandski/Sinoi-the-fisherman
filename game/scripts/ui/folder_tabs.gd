@@ -27,6 +27,7 @@ const SLACK := 2.0                # px a tab must gain before its name grows bac
 var tabs: Array = []        # [{"icon": Texture2D, "text": String, "color": Color}]
 var selected := 0
 var shoulders := true
+var by_shoulder := false          # while `changed` is out: L1 or R1 turned it, not a press on the tab
 var body := VBoxContainer.new()   # what the picked tab shows; the caller fills it
 
 var _row := HBoxContainer.new()
@@ -75,6 +76,10 @@ func set_tabs(list: Array, start := 0) -> void:
 	selected = clampi(start, 0, maxi(tabs.size() - 1, 0))
 	_compact = false
 	_level = 0
+	if shoulders and tabs.size() > 1:   # the button strip lists L1 and R1 (Prompts)
+		add_to_group(PadTabs.GROUP)
+	elif is_in_group(PadTabs.GROUP):
+		remove_from_group(PadTabs.GROUP)
 	_fit()
 	_style()
 
@@ -117,6 +122,48 @@ func _widest(font: Font, size: int) -> float:
 ## The button of tab `i` (for a badge or an Explain).
 func tab_button(i: int) -> Button:
 	return _buttons[i] if i >= 0 and i < _buttons.size() else null
+
+
+## A little round badge in tab `i`'s top corner, on the reading end (left in
+## Arabic): something waits there. "" takes it off.
+func set_badge(i: int, text: String, colour := Color("63c74d")) -> void:
+	var tile := tab_button(i)
+	if tile == null:
+		return
+	var old := tile.get_node_or_null("Badge")
+	if old != null:
+		tile.remove_child(old)
+		old.queue_free()
+	if text == "":
+		return
+	var tag := Label.new()
+	tag.name = "Badge"
+	tag.text = text
+	tag.add_theme_font_size_override("font_size", 7)
+	tag.add_theme_color_override("font_color", Color("181425"))
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	tag.custom_minimum_size = Vector2(10, 0)
+	var style := StyleBoxFlat.new()
+	style.bg_color = colour
+	style.set_corner_radius_all(5)
+	style.content_margin_left = 2
+	style.content_margin_right = 2
+	tag.add_theme_stylebox_override("normal", style)
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(tag)
+	var place := func() -> void:
+		if is_instance_valid(tag) and is_instance_valid(tile):
+			tag.size = tag.get_combined_minimum_size()
+			tag.position = Vector2(2.0 if tile.is_layout_rtl() else tile.size.x - tag.size.x - 2.0, 2.0)
+	tile.resized.connect(place)
+	tag.tree_exiting.connect(func(): tile.resized.disconnect(place), CONNECT_ONE_SHOT)
+	place.call_deferred()
+
+
+## Which tab `c` is the button of (-1: none).
+func index_of(c: Node) -> int:
+	return _buttons.find(c)
 
 
 ## Picks tab `i`; `changed` fires when it's new.
@@ -205,5 +252,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if is_layout_rtl():
 		step = -step
+	by_shoulder = true
 	_tapped(clampi(selected + step, 0, tabs.size() - 1))
+	by_shoulder = false
 	get_viewport().set_input_as_handled()

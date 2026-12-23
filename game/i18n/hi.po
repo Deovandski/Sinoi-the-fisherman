@@ -1512,6 +1512,9 @@ msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "काँटे पर चारा: %d बार और।"
 msgstr[1] "काँटे पर चारा: %d बार और।"
 
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr "चारा, सामान और ताबीज़ जो मछली पकड़ने के सफ़र या रास्ते में अपने आप काम करते हैं।"
+
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
 msgstr "%s का चारा लगा: उसकी मछलियाँ ज़्यादा काँटे भरती हैं। कल से %d दिन के भीतर खींच लो।"
@@ -1592,6 +1595,9 @@ msgstr "ताल %d / %d"
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "ताल के सुर"
+
+msgid "Bed"
+msgstr "बिस्तर"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
@@ -2385,6 +2391,9 @@ msgstr "घेरा %d / %d, %s से %s"
 msgid "Clash!"
 msgstr "भिड़ंत!"
 
+msgid "Clean"
+msgstr "सफ़ाई"
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "हिस्सों वाली हर तरह की मछली साफ़ करो।"
@@ -2731,6 +2740,9 @@ msgstr "जिज्ञासा चारा"
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
 msgstr "धारा पार"
+
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
+msgstr "मछली को फ़िश मील और उसके हिस्सों में काटो, या कोई ख़ज़ाना अलग करो।"
 
 msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
 msgstr "एक मछली को फ़िश मील और उसके हिस्सों में काटो, जो मिलकर पूरी मछली से थोड़ा ज़्यादा कीमती हैं।"
@@ -3468,11 +3480,18 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "अभी ऊर्जा के लिए यहीं खाओ, या अगली मछली पकड़ने की यात्रा के लिए नाश्ता ले जाओ।"
 
 #, c-format
+msgid "Eat here: %s"
+msgstr "यहीं खाओ: %s"
+
+#, c-format
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "यात्रा में खाओ: ऊर्जा +%d%%।"
 
 msgid "Eat the bait"
 msgstr "चारा खाओ"
+
+msgid "Eaten on the spot: his energy back now."
+msgstr "यहीं खाया जाता है: ऊर्जा अभी वापस।"
 
 msgid "eBooks on Amazon"
 msgstr "Amazon पर ई-बुक"
@@ -4080,6 +4099,9 @@ msgstr "फ़ूड पेस्ट"
 msgid "FoodShare Inn"
 msgstr "खाना-बाँट सराय"
 
+msgid "For trips"
+msgstr "सफ़र के"
+
 #. data/road_events.json: wild_steen: a choice (a button)
 msgid "Forage for Steen"
 msgstr "स्टीन ढूँढो"
@@ -4650,6 +4672,9 @@ msgstr "इस जगह जाएँ। तरीक़ा चुनने क�
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
 msgstr "वॉटरफ़ॉल जाओ"
+
+msgid "Goes in the backpack, to eat on a fishing trip."
+msgstr "बैकपैक में जाता है, मछली पकड़ने के सफ़र में खाने के लिए।"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -5610,6 +5635,9 @@ msgstr "होटासोल लालटेन"
 
 msgid "How he travels"
 msgstr "वह कैसे जाता है"
+
+msgid "How she is, and gifts for her from your backpack."
+msgstr "वह कैसी है, और तुम्हारे बैकपैक से उसके लिए तोहफ़े।"
 
 msgid "Howdy there partner!"
 msgstr "कैसे हो, साथी!"
@@ -9643,6 +9671,9 @@ msgstr "वह सिनोई का हाथ खींचती है: व�
 msgid "Shed, he insists with a grunt. Probably."
 msgstr "घुरघुराकर ज़ोर देता है कि अपने-आप गिरा है। शायद।"
 
+msgid "Shelf"
+msgstr "शेल्फ़"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "चमकीली %s"
@@ -9961,6 +9992,9 @@ msgstr "बाहर सोएँ।"
 msgid "Sleep rough (free)"
 msgstr "खुले में सोएँ (मुफ़्त)"
 
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr "सुबह तक सोओ: एक नया दिन, और ऊर्जा वापस।"
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "स्लाइड गाइड"
@@ -10053,6 +10087,9 @@ msgstr "तस्कर"
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "तस्करों को कुछ गेंदें चाहिए ताकि सिनोई भूल जाए कि उसने उन्हें देखा।"
+
+msgid "Snacks and drinks that give energy back."
+msgstr "नाश्ते और पेय जो ऊर्जा लौटाते हैं।"
 
 msgid "Snacks in your backpack"
 msgstr "बैकपैक में नाश्ता"
@@ -10703,6 +10740,10 @@ msgstr "अलग करें: %s"
 msgid "Take away"
 msgstr "पैक करवाओ"
 
+#, c-format
+msgid "Take away: %s"
+msgstr "पैक करवाओ: %s"
+
 msgid "Take care of Itanema on the go!"
 msgstr "सफ़र में भी इटानेमा का ख़याल रखो!"
 
@@ -10774,6 +10815,9 @@ msgstr "उलझ गई!"
 
 msgid "Tangled!"
 msgstr "उलझ गया!"
+
+msgid "Tank"
+msgstr "टैंक"
 
 msgid "Tap"
 msgstr "टैप"
@@ -11809,6 +11853,9 @@ msgstr "बिस्तर तक सराय"
 msgid "To review"
 msgstr "समीक्षा बाक़ी"
 
+msgid "To sell"
+msgstr "बेचने के"
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "भाग लेने के लिए उस दिन वहाँ मछली पकड़ो। न पंजीकरण, न शुल्क।"
 
@@ -12561,6 +12608,9 @@ msgstr "अच्छी तरह आराम किया"
 msgid "Wet it with salt water and it glows. The swamp bed is full of them."
 msgstr "नमकीन पानी से भिगोओ तो चमकता है। दलदल का तल इनसे भरा है।"
 
+msgid "What are you after?"
+msgstr "क्या चाहिए?"
+
 msgid "What can Forway do for you?"
 msgstr "फ़ॉरवे आपकी क्या सेवा करे?"
 
@@ -12908,6 +12958,9 @@ msgstr "क़ीमत %s"
 #, c-format
 msgid "Worth about %s"
 msgstr "क़ीमत लगभग %s"
+
+msgid "Worth more made than what goes into them."
+msgstr "बनने पर इनमें लगी चीज़ों से ज़्यादा क़ीमती।"
 
 msgid "Worth nothing."
 msgstr "कोई क़ीमत नहीं।"

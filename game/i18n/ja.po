@@ -1506,6 +1506,9 @@ msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "針にエサ：あと %d 回のアタリ。"
 
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr "釣りや道中でひとりでに効くエサ、道具、お守り。"
+
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
 msgstr "%sで餌付け済み：その魚が多くの針にかかる。明日から%d日のうちに上げよう。"
@@ -1586,6 +1589,9 @@ msgstr "%d / %d 拍"
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "ビートノーツ"
+
+msgid "Bed"
+msgstr "ベッド"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
@@ -2379,6 +2385,9 @@ msgstr "丸 %d / %d、%sから%s"
 msgid "Clash!"
 msgstr "ぶつかった！"
 
+msgid "Clean"
+msgstr "さばく"
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "部位の取れる魚を全種類さばく。"
@@ -2725,6 +2734,9 @@ msgstr "好奇心のルアー"
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
 msgstr "カレントクロッシング"
+
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
+msgstr "魚をフィッシュミールと部位に切り分けるか、宝物をばらす。"
 
 msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
 msgstr "魚を一匹、フィッシュミールと部位にさばく。合わせると丸ごとの魚より少し高く売れる。"
@@ -3430,11 +3442,18 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "ここで食べてすぐに体力を戻すか、次の釣りに軽食を持っていこう。"
 
 #, c-format
+msgid "Eat here: %s"
+msgstr "ここで食べる：%s"
+
+#, c-format
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "釣りの途中で食べる：体力 +%d%%。"
 
 msgid "Eat the bait"
 msgstr "エサを食べよう"
+
+msgid "Eaten on the spot: his energy back now."
+msgstr "その場で食べる：すぐに体力が戻る。"
 
 msgid "eBooks on Amazon"
 msgstr "Amazon の電子書籍"
@@ -4041,6 +4060,9 @@ msgstr "携帯ペースト"
 msgid "FoodShare Inn"
 msgstr "分け合い飯の宿"
 
+msgid "For trips"
+msgstr "旅用"
+
 #. data/road_events.json: wild_steen: a choice (a button)
 msgid "Forage for Steen"
 msgstr "スティーンを探す"
@@ -4611,6 +4633,9 @@ msgstr "この場所へ行く。リールを回して行き方を選ぶ：普通
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
 msgstr "ウォーターフォールへ行く"
+
+msgid "Goes in the backpack, to eat on a fishing trip."
+msgstr "バックパックに入れて、釣りの途中で食べる。"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -5564,6 +5589,9 @@ msgstr "ホタソルのランタン"
 
 msgid "How he travels"
 msgstr "移動手段"
+
+msgid "How she is, and gifts for her from your backpack."
+msgstr "彼女の様子と、バックパックからの贈り物。"
 
 msgid "Howdy there partner!"
 msgstr "よう、相棒！"
@@ -9585,6 +9613,9 @@ msgstr "シノイの手を引っぱって：ウォーターフォールのフィ
 msgid "Shed, he insists with a grunt. Probably."
 msgstr "自然に抜けたものだと、うなって言い張る。たぶん。"
 
+msgid "Shelf"
+msgstr "棚"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "キラキラの%s"
@@ -9901,6 +9932,9 @@ msgstr "外で寝る。"
 msgid "Sleep rough (free)"
 msgstr "野宿（無料）"
 
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr "朝まで眠る：新しい一日、体力も戻る。"
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "スライドガイド"
@@ -9992,6 +10026,9 @@ msgstr "密輸業者"
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "密輸業者が、見たことを忘れてもらうためにボールを少しよこせと言う。"
+
+msgid "Snacks and drinks that give energy back."
+msgstr "体力が戻るおやつと飲み物。"
 
 msgid "Snacks in your backpack"
 msgstr "バックパックのおやつ"
@@ -10642,6 +10679,10 @@ msgstr "ばらす：%s"
 msgid "Take away"
 msgstr "持ち帰り"
 
+#, c-format
+msgid "Take away: %s"
+msgstr "持ち帰り：%s"
+
 msgid "Take care of Itanema on the go!"
 msgstr "旅先でもイタネマのお世話をしよう！"
 
@@ -10713,6 +10754,9 @@ msgstr "絡まった！"
 
 msgid "Tangled!"
 msgstr "からまった！"
+
+msgid "Tank"
+msgstr "水槽"
 
 msgid "Tap"
 msgstr "タップ"
@@ -11747,6 +11791,9 @@ msgstr "寝床への宿"
 msgid "To review"
 msgstr "確認待ち"
 
+msgid "To sell"
+msgstr "売り物"
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "参加するには、当日そこで釣るだけ。登録も参加費もなし。"
 
@@ -12498,6 +12545,9 @@ msgstr "ぐっすり休めた"
 msgid "Wet it with salt water and it glows. The swamp bed is full of them."
 msgstr "塩水でぬらすと光る。沼の底にはいくらでもある。"
 
+msgid "What are you after?"
+msgstr "何がほしい？"
+
 msgid "What can Forway do for you?"
 msgstr "フォーウェイに何のご用ですか？"
 
@@ -12843,6 +12893,9 @@ msgstr "価値 %s"
 #, c-format
 msgid "Worth about %s"
 msgstr "だいたい %s の価値"
+
+msgid "Worth more made than what goes into them."
+msgstr "作ると、使った材料より高く売れる。"
 
 msgid "Worth nothing."
 msgstr "価値なし。"
