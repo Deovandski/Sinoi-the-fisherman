@@ -45,6 +45,7 @@ Measured before the change with simulated controller presses at 1280 x 800, on 2
 - **A landed fish packs itself with A:** the backpack opens with the fish already carried, over the first place it fits. A drops it there, and then Done has the selection. B puts it back in the hand, to throw it back.
 - **The map starts in his town** (#1065): the selection is in the town's panel, from Home and from every other screen, on the button he left it by. L1 goes to the map, to choose where to travel, and R1 to Sinoi's battery and cards.
 - **B on the map goes to his town first, then Home** (#1058, #1067). From another place, or while choosing one, the top left button says the town's name instead of Home, and the map glides back to where it was, at the zoom it had.
+- **The left stick hops one place a push** (#1061), towards where it points, slants too. The next hop needs the stick back near the middle. Held, it waits half a second, then goes on about three places a second. The d-pad stays one place a press, and the right stick pans.
 - **What only informs takes no selection:** on another place's panel, the way there and the day he arrives ("Arrives Adrian 66 (27 days)", #1066). Holding the way there still lists its stops and circles.
 - **What's open has the stick** (#1057): behind a panel or a card, the map doesn't hear the controller.
 - **Folder tabs all show their names** (#1060), at the embassy and wherever they're used. Only when the names don't fit at the smallest text (a narrow phone in a long language) do the closed ones shrink to their icons.
