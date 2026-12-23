@@ -13,6 +13,7 @@ var _failures := 0
 
 func _init() -> void:
 	_test_data()
+	_test_pictures()
 	_test_menus()
 	_test_eat_here()
 	_test_take_away()
@@ -41,6 +42,18 @@ func _test_data() -> void:
 			_check(Gear.icon(item) != null, "%s has its picture" % id)
 			_check(not Backpack.shape_of(item).is_empty(), "%s has a shape" % id)
 	_check(Food.dishes().size() >= 20, "the lore's dishes are on the menus (%d)" % Food.dishes().size())
+
+
+## Every dish and drink has a picture of its own (issue #1072), eaten here or
+## taken away.
+func _test_pictures() -> void:
+	var used := {}
+	for d in Food.dishes():
+		var art := Food.icon(d)
+		_check(art != null and art.get_size() == Vector2(16, 16), "%s has a 16 px picture" % d.id)
+		_check(not used.has(str(d.get("icon", ""))), "%s shares its picture with no other dish" % d.id)
+		used[str(d.get("icon", ""))] = true
+	_check(Food.icon({}) == null, "no dish, no picture")
 
 
 func _test_menus() -> void:
