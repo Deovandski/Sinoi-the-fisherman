@@ -49,6 +49,8 @@ func _market() -> void:
 		_move(at)
 		await _frames(1)
 	_check(_pad.kind == "mouse", "moving the mouse makes it the mouse's turn")
+	await _frames(4)
+	_check(is_zero_approx((scene as Control).offset_bottom), "the button strip's line goes at once")
 	at = _piece_at(view)   # the button strip went, so the backpack has moved
 	_move(at)
 	await _frames(2)

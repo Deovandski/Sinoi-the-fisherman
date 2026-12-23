@@ -94,7 +94,9 @@ func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 	var pad := _pad()
 	if pad != null:
-		pad.kind_changed.connect(func(_kind: String) -> void: _refresh_buttons())
+		pad.kind_changed.connect(func(_kind: String) -> void:
+			_wait = 0.0   # the strip's line goes or comes at once, never under a moving pointer
+			_refresh_buttons())
 		pad.glyphs_changed.connect(func() -> void:
 			_key = ""
 			_refresh_buttons())
