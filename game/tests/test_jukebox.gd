@@ -22,19 +22,20 @@ func _initialize() -> void:
 func _test_collect() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
 	_check(Jukebox.heard(save).is_empty(), "a new save has heard nothing")
-	var songs := MusicCatalog.all()
+	var songs := Jukebox.songs()
 	_check(songs.size() > 3, "there are songs to collect (%d)" % songs.size())
 	_check(Jukebox.collect(save, songs[0]), "the first play of a song collects it")
 	_check(not Jukebox.collect(save, songs[0]), "the second doesn't again")
 	_check(not Jukebox.collect(save, "title"), "a placeholder or a vibe isn't a song")
 	_check(not Jukebox.collect(save, ""), "nothing isn't a song")
+	_check(not Jukebox.collect(save, "true-sanbi-king-im-here"), "nor is a melody only the prayer plays (#1062)")
 	Jukebox.collect(save, songs[2])
 	_check(Jukebox.heard(save) == [songs[0], songs[2]], "kept in the order first heard")
 
 
 func _test_home() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
-	var songs := MusicCatalog.all()
+	var songs := Jukebox.songs()
 	_check(Jukebox.home_track(save) == "title", "no pick: the home screen plays by vibe")
 	Jukebox.set_pick(save, songs[1])
 	_check(Jukebox.home_track(save) == "title", "a pick not heard yet: still by vibe")
@@ -46,7 +47,7 @@ func _test_home() -> void:
 
 func _test_kept() -> void:
 	var save: Dictionary = SaveManagerScript.default_data()
-	var songs := MusicCatalog.all()
+	var songs := Jukebox.songs()
 	Jukebox.collect(save, songs[0])
 	Jukebox.set_pick(save, songs[0])
 	Trip.start_over(save)

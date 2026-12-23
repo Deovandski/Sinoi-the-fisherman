@@ -94,7 +94,8 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 
 
 ## The music while this game is on (land_games.json "music", issue #1073):
-## "hush" fades it out, a track's name plays that one quietly instead.
+## "hush" fades it out; a screen of music.json ("prayer") or a track's name
+## plays one of its songs quietly instead.
 func _make_room(music: String) -> void:
 	if music == "":
 		Sound.unhush()

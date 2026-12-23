@@ -10,6 +10,8 @@
 		"'only_when_asked': a track with one of these tags plays only on a screen that needs it (Dies Irie's 'intense' and 'dark': Itanema's screens and the endings, issue #434).",
 		"Deo tagged Dies Irie and the three songs of #498 (\"Sway do Banjo (Fast)\" came as \"Sway of the Banjo\" and got its name in #503); Claude proposed the rest from the audio (tempo, key and how much the pitch glides like a voice), and Deo corrected voiced and instrumental: Blue Scales (slow), Fishing for a Future, Life's Good, Life's Good Too and Life's Good (Whistling Away, 'kinda more to voice than compared to instrumental') are voiced; Sincera, Sincera Too and Nocturnal Haze are not.",
 		"'hash_waters' is a fishing trip in water high on Hash fish (Hash bands 1 and 2, the ones the map's Fish sense marks ▲), and 'big_fight' the fight with a legend or a Hash fish (a Forway bounty is always one): both need 'fast' (Deovandski, 2026-12-11: 'Regions high on hash fish, or with challenge fish when the user enter the fight screen, or the user will fight a legendary fish requires the \"fast\" tag'). After the fight the trip's own screen comes back, and a fast song carries on while it fits.",
+		"'prayer' is the Safe Fishing Prayer's own tag (issue #1062; Deovandski, 2026-12-23, of his two melodies for it: 'Have a new tag chip called \"prayer\" and those will only be used for that. Equally random chance of being used'): only the prayer asks for it, each time one of them drawn with an even chance, playing quietly under the drums.",
+		"'not_for_home': a track with one of these tags can't be picked as the home screen song and isn't counted in the song collection (Jukebox).",
 		"A screen that asks for one track by its file name (Debug › Music) plays it on a loop.",
 		"Files: game/assets/music/<file>.ogg (Ogg Vorbis, converted from his file). Every song starts at its beginning (issue #371).",
 		"The order of the tracks here doesn't matter."
@@ -23,10 +25,12 @@
 		"voiced": "with singing",
 		"instrumental": "no singing",
 		"day": "fits the day",
-		"night": "fits the night"
+		"night": "fits the night",
+		"prayer": "only under the Safe Fishing Prayer"
 	},
 	"prefer_weight": 3,
-	"only_when_asked": ["intense", "dark"],
+	"only_when_asked": ["intense", "dark", "prayer"],
+	"not_for_home": ["prayer"],
 	"screens": {
 		"title": {"need": ["intro"], "prefer": ["chill"]},
 		"world": {"time": true, "prefer": ["instrumental"]},
@@ -35,7 +39,8 @@
 		"inn": {"time": true, "prefer": ["chill", "instrumental"]},
 		"trouble": {"need": ["intense", "dark"]},
 		"hash_waters": {"time": true, "need": ["fast"]},
-		"big_fight": {"time": true, "need": ["fast"]}
+		"big_fight": {"time": true, "need": ["fast"]},
+		"prayer": {"need": ["prayer"]}
 	},
 	"tracks": {
 		"blue-scales-slow": {"title": "Blue Scales (slow)", "tags": ["intro", "chill", "voiced", "day", "night"]},
@@ -61,6 +66,8 @@
 		"sway-do-banjo": {"title": "Sway do Banjo", "tags": ["chill", "instrumental", "night"]},
 		"sway-do-banjo-fast": {"title": "Sway do Banjo (Fast)", "tags": ["fast", "instrumental", "day"]},
 		"sway-do-reggae-banjo": {"title": "Sway do Reggae Banjo", "tags": ["chill", "instrumental", "night"]},
+		"true-sanbi-king-im-here": {"title": "True Sanbi King, I'm Here", "tags": ["prayer"]},
+		"true-sanbi-king-im-here-too": {"title": "True Sanbi King, I'm Here Too!", "tags": ["prayer"]},
 		"week-or-weekend": {"title": "Week or Weekend", "tags": ["intro", "chill", "voiced", "day"]},
 		"week-or-weekend-feeling-high": {"title": "Week or Weekend Feeling High", "tags": ["chill", "voiced", "day"]}
 	}
