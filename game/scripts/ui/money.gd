@@ -108,7 +108,6 @@ static func text(format: String, amounts: Array, p_font_size := 8, p_color := Co
 ## and grows taller when there isn't (issue #346).
 static func button(format: String, amounts: Array, on_press: Callable, p_font_size := 8) -> Button:
 	var b := FitButton.new("", p_font_size)
-	b.custom_minimum_size = Vector2(0, 16)
 	b.pressed.connect(on_press)
 	b.set_meta("money_font", p_font_size)
 	relabel(b, format, amounts)
@@ -130,11 +129,11 @@ static func relabel(b: Button, format: String, amounts: Array) -> void:
 	b.add_child(words)
 	b.set_meta("money_row", words)
 	b.set_meta("money_format", [format, amounts])
-	words.minimum_size_changed.connect(_fit.bind(b))
-	words.resized.connect(_fit.bind(b))
-	_fit.call_deferred(b)
+	words.minimum_size_changed.connect(fit.bind(b))
+	words.resized.connect(fit.bind(b))
+	fit.call_deferred(b)
 	if not b.has_meta("money_fades"):
-		b.resized.connect(_fit.bind(b))
+		b.resized.connect(fit.bind(b))
 		b.set_meta("money_fades", true)
 		b.draw.connect(_fade.bind(b))
 
@@ -155,7 +154,7 @@ static func plain(b: Button, words: String) -> void:
 ## never wider than the screen, taller when the words wrap. Untyped on
 ## purpose: a deferred call can arrive after the button is freed (a screen
 ## rebuilt in the same frame), and a typed argument errors then.
-static func _fit(target: Variant) -> void:
+static func fit(target: Variant) -> void:
 	if not is_instance_valid(target) or not target is Button:
 		return
 	var b := target as Button
@@ -170,7 +169,7 @@ static func _fit(target: Variant) -> void:
 	var want_w := minf(one_line, room)
 	if not is_equal_approx(b.custom_minimum_size.x, want_w):
 		b.custom_minimum_size.x = want_w
-	var h := maxf(16.0, rt.get_content_height() + 6.0)
+	var h := maxf(maxf(16.0, TapSize.least()), rt.get_content_height() + 6.0)
 	if not is_equal_approx(b.custom_minimum_size.y, h):
 		b.custom_minimum_size.y = h
 	rt.offset_top = -rt.get_content_height() / 2.0

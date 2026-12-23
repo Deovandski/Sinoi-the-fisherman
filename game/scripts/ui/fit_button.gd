@@ -52,7 +52,17 @@ func _refit() -> void:
 		return   # the caller asked for a wider button: that's fine
 	if not is_equal_approx(asked, want):
 		_own_min = want
-		set_deferred("custom_minimum_size", Vector2(want, custom_minimum_size.y))
+		_widen.call_deferred(want)
+
+
+## Its width only: its height is TapSizer's.
+func _widen(want: float) -> void:
+	custom_minimum_size.x = want
+
+
+## A narrow one ("‹", "X") answers a press a little around it too.
+func _has_point(point: Vector2) -> bool:
+	return TapSize.has_point(self, point)
 
 
 ## How wide `b` is with `shown` on one line: its frame, its icon and its words.

@@ -50,6 +50,7 @@ func _ready() -> void:
 	_carousel.offset_right = -2
 	_carousel.offset_top = 18
 	_carousel.offset_bottom = -3
+	TapSize.under_bar(_carousel)
 	add_child(_carousel)
 
 	# The series first (Deovandski, 2026-12-03: "so it's not as self-aggrandizing").

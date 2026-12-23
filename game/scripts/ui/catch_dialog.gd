@@ -32,6 +32,7 @@ var fish_id := "":
 			_art.set_meta("pad_focus", fish_id != "")
 var _art_press := Vector2(-100, -100)
 var _lines: VBoxContainer
+var _facts: ScrollContainer   # around _lines
 var _buttons: HFlowContainer
 var _tiles: HBoxContainer   # buttons with an icon, like the city menu's (#802)
 var _centre := Vector2(-1, -1)
@@ -79,7 +80,13 @@ func _ready() -> void:
 	col.add_child(_art)
 	_lines = VBoxContainer.new()
 	_lines.add_theme_constant_override("separation", 0)
-	col.add_child(_lines)
+	# Facts too long for the screen scroll, so the buttons stay in reach.
+	_facts = ScrollContainer.new()
+	_facts.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_facts.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_lines.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_facts.add_child(_lines)
+	col.add_child(_facts)
 	# The buttons wrap onto a second line when they don't fit (#802: three
 	# of them in a long language).
 	_buttons = HFlowContainer.new()
@@ -234,8 +241,16 @@ func extra() -> VBoxContainer:
 
 
 func _place(centre: Vector2) -> void:
+	_facts.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_facts.custom_minimum_size.y = 0.0
 	_panel.size = Vector2.ZERO   # shrink to what it holds now
 	_panel.reset_size()
+	var over := _panel.size.y - (size.y - 4.0)
+	if over > 0.0:
+		_facts.custom_minimum_size.y = maxf(_lines.get_combined_minimum_size().y - over, 24.0)
+		_facts.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		_panel.size = Vector2.ZERO
+		_panel.reset_size()
 	var at := centre if centre.x >= 0.0 else size / 2.0
 	var half := _panel.size / 2.0
 	_panel.position = Vector2(

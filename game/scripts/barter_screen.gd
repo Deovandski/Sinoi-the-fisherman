@@ -52,6 +52,7 @@ func _ready() -> void:
 	_art.offset_right = 64
 	_art.offset_top = 16
 	_art.offset_bottom = 144
+	TapSize.under_bar(_art)
 	_art.mouse_filter = Control.MOUSE_FILTER_STOP
 	_art.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed:
@@ -65,6 +66,7 @@ func _ready() -> void:
 	scroll.offset_right = -4
 	scroll.offset_top = 146
 	scroll.offset_bottom = -4
+	TapSize.under_bar(scroll)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_box = VBoxContainer.new()

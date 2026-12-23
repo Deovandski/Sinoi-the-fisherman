@@ -47,6 +47,13 @@ Measured before the change with simulated controller presses at 1280 x 800, on 2
 
 It has a line of its own at the bottom of the screen, and the screen ends above it, so it covers nothing. It lists only what works right now: no Move with one thing to press, no Back where B does nothing. With touch or a mouse it isn't there and the screen uses the line. In a fight and on the trip screen it floats in a corner, as before.
 
+## Phone buttons
+
+- On an upright screen every button with words is at least 22 game pixels tall, about 49 dp on a Pixel 8 Pro (Google asks for 48). The switches (Shore and Ocean, the Journal's pages) are too.
+- A small icon (an X, an arrow, the gear) keeps its look and answers a press in a 22 x 22 area around it. Two close together share the room between them, so a press goes to the nearer one.
+- On a map pop-up taller than the room there is, the rest scrolls and "Go fishing" or "Travel" stays at the bottom, where a thumb reaches.
+- A wide window keeps the buttons' own heights: the Steam Deck has 240 to 266 game pixels from top to bottom. The Debug test screens that pack their tools over the fight box keep theirs too.
+
 ## Words
 
 One wording for every input: "Pick a zone", not "Tap a zone"; "Put a fish here", not "Drag a fish here". No second set of words for each input.
@@ -59,7 +66,7 @@ One wording for every input: "Pick a zone", not "Tap a zone"; "Put a fish here",
 | 2 | The strip on its own line, one wording | Built |
 | 3 | Tabs and shortcuts, lists that wrap, Menu for Settings | Built |
 | 4 | The mouse: point, right click, wheel, side button (`tests/mouse_play.tscn`) | Built |
-| 5 | Phone buttons at least 22 game pixels tall (about 49 dp on a Pixel 8 Pro); small icons keep their size and answer a larger area | Next |
+| 5 | Phone buttons at least 22 game pixels tall (about 49 dp on a Pixel 8 Pro); small icons keep their size and answer a larger area (`tests/tap_size.tscn`) | Built |
 | | *Deovandski plays it on a Steam Deck, a phone and a computer* | |
 | 6 | Four shapes for the screens, each with a tall and a wide version: story, card, counter, list | After he has played |
 | 7 | Slingshot Cast (pull the stick back, A lets fly), Weed Cut (a face button on each strand) and Glow Spear (a cursor twice as fast, one point easier) on a controller; rumble for a bite, a snapped line and a catch, with a switch in Settings | After he has played |
@@ -70,6 +77,7 @@ Shake Rub and Slide Guide, the Ready games, stay as they are.
 
 A screen says what matters on it; `PadInput` and `Prompts` do the rest.
 
+- A button's height and tap area come by themselves (`TapSizer`, `TapSize`). Something laid out at a fixed height under the top bar says `TapSize.under_bar(control)`, since the bar is taller on a phone.
 - `set_meta("pad_start", true)` on the control the selection starts on, or `pad_first() -> Control` when it depends on something. Without either, it's the first control that isn't the way out.
 - `pad_waits() -> bool`: nothing to press yet (the map zooming in, the trip while he fishes).
 - `pad_shortcut() -> Array`: `[words, what it does]`, for X.

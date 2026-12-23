@@ -57,6 +57,7 @@ func _ready() -> void:
 	band.offset_bottom = 113
 	band.offset_left = 4
 	band.offset_right = -4
+	TapSize.under_bar(band)
 	band.add_theme_constant_override("separation", 6)
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(band)
@@ -86,6 +87,7 @@ func _ready() -> void:
 	scroll.offset_right = -6
 	scroll.offset_top = 114
 	scroll.offset_bottom = -4
+	TapSize.under_bar(scroll)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_box = VBoxContainer.new()

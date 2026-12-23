@@ -50,3 +50,7 @@ static func gear_icon() -> ImageTexture:
 		img.set_pixel(4, 4, Color("eef6fa"))
 		_icon = ImageTexture.create_from_image(img)
 	return _icon
+
+
+func _has_point(point: Vector2) -> bool:
+	return TapSize.has_point(self, point)

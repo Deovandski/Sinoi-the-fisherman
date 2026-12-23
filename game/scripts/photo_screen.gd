@@ -20,6 +20,7 @@ var _view: TextureRect
 var _flash: ColorRect
 var _note: Label
 var _after: Control
+var _scroll: ScrollContainer
 var _shutter: Button
 var _pose_reel: ReelPicker
 var _spot_reel: ReelPicker
@@ -43,6 +44,7 @@ func _ready() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var scroll := ScrollContainer.new()
+	_scroll = scroll
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
@@ -160,6 +162,11 @@ func _take() -> void:
 	PhotoAlbum.add(save, fish, _pose_id(), _spot_id(), _entry)   # into the Photo album (issue #952)
 	_note.text = tr("Got it! It's in the Photo album. Save it, or share it.")
 	SaveManager.save_local()
+	# On a short phone Save and Share come up below the screen: into view.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if is_inside_tree():
+		_scroll.ensure_control_visible(_after)
 
 
 func _file_name() -> String:

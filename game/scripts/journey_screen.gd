@@ -75,6 +75,7 @@ func _ready() -> void:
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_map.offset_top = 20   # under the top row, as tall as Sinoi's upright battery (#836)
 	_map.offset_bottom = -46
+	TapSize.under_bar(_map)
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE   # the camera follows him
 	add_child(_map)
 	_map.texture = Art.tex(MapView.ART)

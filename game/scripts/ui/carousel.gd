@@ -52,7 +52,7 @@ func _init() -> void:
 	row.add_child(_next)
 	_dots = HBoxContainer.new()
 	_dots.alignment = BoxContainer.ALIGNMENT_CENTER
-	_dots.add_theme_constant_override("separation", 4)
+	_dots.add_theme_constant_override("separation", 9)   # a finger's width from one dot to the next (TapSize)
 	add_child(_dots)
 
 

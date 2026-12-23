@@ -35,7 +35,7 @@ func build() -> void:
 	# Deovandski: "remove the done button in the bottom and have a X on the top
 	# right of the panel"). A controller shows B on it (issue #537).
 	var head := HBoxContainer.new()
-	var title := label(tr("Settings"), 10, Color("f3e3b3"))
+	var title := UiParts.line(tr("Settings"), 10, Color("f3e3b3"))   # shrinks before it wraps ("Einstellungen")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title = title

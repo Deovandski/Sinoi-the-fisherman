@@ -60,6 +60,7 @@ func _ready() -> void:
 	_art.offset_right = 48
 	_art.offset_top = -6
 	_art.offset_bottom = 90
+	TapSize.under_bar(_art)
 	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_art.draw.connect(func():
 		if _sprite != null:
@@ -73,6 +74,7 @@ func _ready() -> void:
 	scroll.offset_right = -4
 	scroll.offset_top = 88
 	scroll.offset_bottom = -4
+	TapSize.under_bar(scroll)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_box = VBoxContainer.new()
