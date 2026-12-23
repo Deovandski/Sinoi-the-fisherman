@@ -216,6 +216,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/pad_map.tscn 2>&1 | tee /tmp/padmap.log
           ! grep -q "SCRIPT ERROR" /tmp/padmap.log
           grep -q "PAD MAP OK" /tmp/padmap.log
+          # The shops, home and the embassy on their shared shape, with a controller.
+          ~/godot/godot --headless --path game res://tests/shop_tabs.tscn 2>&1 | tee /tmp/shoptabs.log
+          ! grep -q "SCRIPT ERROR" /tmp/shoptabs.log
+          grep -q "SHOP TABS OK" /tmp/shoptabs.log
           # Every screen for a controller: it starts on something that doesn't leave.
           ~/godot/godot --headless --path game res://tests/first_press.tscn 2>&1 | tee /tmp/firstpress.log
           ! grep -q "SCRIPT ERROR" /tmp/firstpress.log

@@ -1495,6 +1495,9 @@ msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "바늘에 미끼: 입질 %d번 남음."
 
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr "낚시 중이나 길 위에서 저절로 효과를 내는 미끼, 장비, 부적."
+
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
 msgstr "%s 미끼를 달았다: 그 물고기가 더 많은 바늘에 걸린다. 내일부터 %d일 안에 걷어 올리자."
@@ -1575,6 +1578,9 @@ msgstr "%d / %d 박"
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "비트 노트"
+
+msgid "Bed"
+msgstr "침대"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
@@ -2336,6 +2342,9 @@ msgstr "원 %d / %d, %s → %s"
 msgid "Clash!"
 msgstr "충돌!"
 
+msgid "Clean"
+msgstr "손질"
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "부위가 있는 물고기를 종류별로 모두 손질하기."
@@ -2670,6 +2679,9 @@ msgstr "호기심 루어"
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
 msgstr "물살 건너기"
+
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
+msgstr "물고기를 피시밀과 부위로 자르거나, 보물을 분해해요."
 
 msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
 msgstr "물고기를 피시밀과 부위로 손질한다. 합치면 통째로 파는 것보다 조금 더 받는다."
@@ -3371,11 +3383,18 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "여기서 먹고 바로 기력을 채우거나, 다음 낚시에 가져갈 간식을 사 가자."
 
 #, c-format
+msgid "Eat here: %s"
+msgstr "여기서 먹기: %s"
+
+#, c-format
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "낚시 중에 먹어요: 기력 +%d%%."
 
 msgid "Eat the food"
 msgstr "먹이를 먹어요"
+
+msgid "Eaten on the spot: his energy back now."
+msgstr "바로 먹어요: 기력이 지금 돌아와요."
 
 msgid "eBooks on Amazon"
 msgstr "아마존 전자책"
@@ -3967,6 +3986,9 @@ msgstr "레인을 따라가요"
 msgid "Follow the spine."
 msgstr "등뼈를 따라가."
 
+msgid "Food"
+msgstr "음식"
+
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
 msgstr "휴대 반죽"
@@ -3974,6 +3996,9 @@ msgstr "휴대 반죽"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "음식 나눔 여관"
+
+msgid "For trips"
+msgstr "여행용"
 
 #. data/road_events.json: wild_steen: a choice (a button)
 msgid "Forage for Steen"
@@ -4519,6 +4544,9 @@ msgstr "이곳으로 가요. 릴을 돌려 방법을 고르세요: 기본 요금
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
 msgstr "워터폴로 가기"
+
+msgid "Goes in the backpack, to eat on a fishing trip."
+msgstr "배낭에 넣어 두었다가 낚시 중에 먹어요."
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -5463,6 +5491,9 @@ msgstr "호타솔 등불"
 
 msgid "How he travels"
 msgstr "이동 방법"
+
+msgid "How she is, and gifts for her from your backpack."
+msgstr "이타네마가 어떤지, 그리고 배낭 속 선물."
 
 msgid "Howdy there partner!"
 msgstr "안녕하신가, 친구!"
@@ -9428,6 +9459,9 @@ msgstr "그녀는 메모를 하고 값을 치른다. +%d XP."
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "시노이의 손을 잡아끌어요: 워터폴의 핑거 케이크, 사 줘요!"
 
+msgid "Shelf"
+msgstr "선반"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "반짝이 %s"
@@ -9744,6 +9778,9 @@ msgstr "밖에서 자세요."
 msgid "Sleep rough (free)"
 msgstr "노숙 (무료)"
 
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr "아침까지 자요: 새로운 하루, 기력도 돌아와요."
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "슬라이드 가이드"
@@ -9835,6 +9872,9 @@ msgstr "밀수꾼"
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "밀수꾼들이 시노이가 자기들을 본 걸 잊도록 볼을 몇 개 달래요."
+
+msgid "Snacks and drinks that give energy back."
+msgstr "기력을 돌려주는 간식과 음료."
 
 msgid "Snacks in your backpack"
 msgstr "배낭 속 간식"
@@ -10484,6 +10524,10 @@ msgstr "분해: %s"
 msgid "Take away"
 msgstr "포장"
 
+#, c-format
+msgid "Take away: %s"
+msgstr "포장: %s"
+
 msgid "Take care of Itanema on the go!"
 msgstr "길 위에서도 이타네마를 돌봐 주세요!"
 
@@ -10552,6 +10596,9 @@ msgstr "엉켰다!"
 
 msgid "Tangled!"
 msgstr "엉켰다!"
+
+msgid "Tank"
+msgstr "수조"
 
 msgid "Tap"
 msgstr "탭"
@@ -11575,6 +11622,9 @@ msgstr "잠자리로 여관"
 msgid "To review"
 msgstr "검토 필요"
 
+msgid "To sell"
+msgstr "판매용"
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "참가하려면 그날 거기서 낚시하면 된다. 등록도 참가비도 없다."
 
@@ -12318,6 +12368,9 @@ msgstr "배부름"
 msgid "Well rested"
 msgstr "푹 쉼"
 
+msgid "What are you after?"
+msgstr "무엇을 찾아요?"
+
 msgid "What can Forway do for you?"
 msgstr "포웨이가 무엇을 도와드릴까요?"
 
@@ -12666,6 +12719,9 @@ msgstr "가치 %s"
 #, c-format
 msgid "Worth about %s"
 msgstr "대략 %s의 가치"
+
+msgid "Worth more made than what goes into them."
+msgstr "만들면 들어간 재료보다 값이 나가요."
 
 msgid "Worth nothing."
 msgstr "값어치 없음."

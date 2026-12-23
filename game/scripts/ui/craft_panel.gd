@@ -12,10 +12,15 @@ extends Control
 ## while he crafted ("threat", "lost": the caller goes on to it; "" else).
 signal closed(outcome: String)
 
+## The first tab (ShopFrame, issue #1070); the others are what a recipe is
+## for (crafting.json "for": trip, food, sell).
+const CLEAN := "clean"
+
 var where := ""
 var _save: Dictionary
 var _bag: Backpack
-var _box: VBoxContainer
+var _frame: ShopFrame
+var _counter: CounterArt
 var _note := ""
 var _note_color := Color("ffd166")
 var _note_value := 0
@@ -45,34 +50,11 @@ func _ready() -> void:
 	_save = get_node("/root/SaveManager").data
 	_bag = Bags.backpack(_save.play)
 	Crafting.notice(_save, _bag)
-	var bg := ColorRect.new()
-	bg.color = Color("1b1a24")
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
-	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Back"), close))
-	top.add_child(UiParts.line(tr("Craft"), 9, Color("f3e3b3")))
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 18
-	scroll.offset_bottom = -2
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 4)
-	scroll.add_child(_box)
+	_frame = ShopFrame.new(tr("Craft"), tr("< Back"), close)
+	_frame.fill = _fill
+	add_child(_frame)
+	_counter = CounterArt.new()
+	_frame.picture(_counter)
 	move_to_front()
 	_build()
 
@@ -86,36 +68,79 @@ func close() -> void:
 	queue_free()
 
 
+func pad_first() -> Control:
+	return _frame.first()
+
+
 func _build() -> void:
-	for c in _box.get_children():
-		_box.remove_child(c)
-		c.queue_free()
+	_frame.clear_side()
 	var energy := int(_save.play.get("energy", 0))
-	var lines := []
-	if where != "":
-		lines.append(where)
-	lines.append(tr("Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."))
-	_box.add_child(UiParts.paragraph(" ".join(lines), 7, Color("c0cbdc")))
-	_box.add_child(UiParts.paragraph(tr_n("%d energy bar left", "%d energy bars left", energy) % energy, 7, Color("63c74d") if energy > 0 else Color("f6757a")))
 	if _note != "":
-		_box.add_child(UiParts.paragraph(_note, 8, _note_color))
+		_frame.say(_note, _note_color)
 		if _note_value > 0:
-			_box.add_child(Money.text(tr("Worth %s"), [_note_value], 7, Color("ffd166")))
+			_frame.side.add_child(Money.text(tr("Worth %s"), [_note_value], 7, Color("ffd166")))
+	else:
+		var lines := []
+		if where != "":
+			lines.append(where)
+		lines.append(tr("Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."))
+		_frame.say(" ".join(lines), Color("c0cbdc"), 7)
+	_frame.say(tr_n("%d energy bar left", "%d energy bars left", energy) % energy, Color("63c74d") if energy > 0 else Color("f6757a"), 7)
 	var on := _effects_line()
 	if on != "":
-		_box.add_child(UiParts.paragraph(on, 7, Color("b5e6ff")))
-	# Every recipe, the ones he knows first; the rest are greyed out, with
-	# why (Deovandski, on #507).
-	_box.add_child(_clean_card())
-	var apart := Crafting.apartable(_bag)
-	if not apart.is_empty():   # issue #960: only while he carries one
-		_box.add_child(_apart_card(apart))
+		_frame.say(on, Color("b5e6ff"), 7)
+	var words := {
+		CLEAN: [tr("Clean"), FishCatalog.art(str(Crafting.clean_rules().get("meal", "junk_fish_meal")), 16), Color("8fd3ff"), tr("Cut a fish into Fish Meal and its parts, or take a treasure apart.")],
+		"trip": [tr("For trips"), HudIcons.icon("hook"), Color("feae34"), tr("Bait, gear and charms that work by themselves on a trip or on the road.")],
+		"food": [tr("Food"), HudIcons.icon("eat"), Color("63c74d"), tr("Snacks and drinks that give energy back.")],
+		"sell": [tr("To sell"), HudIcons.icon("market"), Color("b55088"), tr("Worth more made than what goes into them.")],
+	}
+	var list := []
+	var start := ""
+	for kind in words:
+		var ready := _ready_in(kind)
+		if start == "" and ready > 0:
+			start = kind   # the first tab with something he can make now
+		var w: Array = words[kind]
+		list.append({"id": kind, "icon": w[1], "text": w[0], "color": w[2], "badge": str(ready) if ready > 0 else "", "about": {"title": w[0], "text": w[3]}})
+	_frame.show_tabs(list, start)
+
+
+## How many things he can make now in a tab.
+func _ready_in(kind: String) -> int:
+	if kind == CLEAN:
+		return (1 if Crafting.can_clean(_save, _bag) else 0) + (0 if Crafting.apartable(_bag).is_empty() else 1)
+	return _recipes(kind).filter(func(r): return Crafting.known(_save).has(r) and Crafting.can_make(_save, _bag, r, at)).size()
+
+
+## A tab's recipes: what he can make now, then the ones he knows, then the
+## rest, greyed out with why (Deovandski, on #507).
+func _recipes(kind: String) -> Array:
 	var known := Crafting.known(_save)
-	for r in known:
-		_box.add_child(_card(r, true))
-	for r in Crafting.recipes():
-		if not known.has(r):
-			_box.add_child(_card(r, false))
+	var all := Crafting.recipes().filter(func(r): return str(r.get("for", "sell")) == kind)
+	var can := all.filter(func(r): return known.has(r) and Crafting.can_make(_save, _bag, r, at))
+	var out := can.duplicate()
+	out.append_array(all.filter(func(r): return known.has(r) and not can.has(r)))
+	out.append_array(all.filter(func(r): return not known.has(r)))
+	return out
+
+
+func _fill(kind: String, body: VBoxContainer) -> void:
+	if kind == CLEAN:
+		var apart := Crafting.apartable(_bag)
+		_counter.show_things([FishCatalog.art(str(Crafting.clean_rules().get("meal", "junk_fish_meal")), 16)] + Crafting.cleanable(_bag).map(func(p): return FishCatalog.art(str(p.item), 16)))
+		_add_clean(body)
+		if not apart.is_empty():   # issue #960: only while he carries one
+			body.add_child(ShopFrame.rule())
+			_add_apart(apart, body)
+		return
+	var known := Crafting.known(_save)
+	var recipes := _recipes(kind)
+	_counter.show_things(recipes.map(func(r): return FishCatalog.art(_picture_of(r), 16)))
+	for i in recipes.size():
+		if i > 0:
+			body.add_child(ShopFrame.rule())
+		body.add_child(_card(recipes[i], known.has(recipes[i])))
 
 
 ## What a craft has left on the line: cut bait, the Rakuja gel.
@@ -129,28 +154,12 @@ func _effects_line() -> String:
 	return " ".join(parts)
 
 
-func _card(r: Dictionary, known: bool) -> PanelContainer:
-	var card := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("262435")
-	style.border_color = Color("8b6d9c") if known and Crafting.has_materials(_bag, r) else Color("3a4466")
-	if not known:
-		card.modulate = Color(1, 1, 1, 0.6)
-	style.set_border_width_all(1)
-	style.set_content_margin_all(4)
-	card.add_theme_stylebox_override("panel", style)
+func _card(r: Dictionary, known: bool) -> VBoxContainer:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 1)
-	card.add_child(col)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 3)
-	var pic := TextureRect.new()
-	pic.texture = FishCatalog.art(_picture_of(r), 16)
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(pic)
-	head.add_child(UiParts.line(tr(str(r.name)), 9, Color("f3e3b3")))
-	col.add_child(head)
+	if not known:
+		col.modulate = Color(1, 1, 1, 0.6)
+	col.add_child(ShopFrame.heading(FishCatalog.art(_picture_of(r), 16), tr(str(r.name))))
 	var takes := []
 	var from: Dictionary = r.get("from", {})
 	for id in from:
@@ -168,33 +177,14 @@ func _card(r: Dictionary, known: bool) -> PanelContainer:
 		var note := UiParts.paragraph(why, 7, Color("f6a66f"))
 		note.set_meta("why", str(r.id))
 		col.add_child(note)
-	return card
+	return col
 
 
 ## Clean the Catch (issue #745): a fish with parts in, Fish Meal and its
 ## parts out. One button per kind of fish and quality he holds.
-func _clean_card() -> PanelContainer:
-	var card := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("262435")
+func _add_clean(col: VBoxContainer) -> void:
 	var fish := Crafting.cleanable(_bag)
-	style.border_color = Color("8b6d9c") if not fish.is_empty() else Color("3a4466")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(4)
-	card.add_theme_stylebox_override("panel", style)
-	card.set_meta("clean", true)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 1)
-	card.add_child(col)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 3)
-	var pic := TextureRect.new()
-	pic.texture = FishCatalog.art(str(Crafting.clean_rules().get("meal", "junk_fish_meal")), 16)
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(pic)
-	head.add_child(UiParts.line(tr("Clean the Catch"), 9, Color("f3e3b3")))
-	col.add_child(head)
+	col.add_child(ShopFrame.heading(FishCatalog.art(str(Crafting.clean_rules().get("meal", "junk_fish_meal")), 16), tr("Clean the Catch")))
 	col.add_child(UiParts.paragraph(tr("Takes: one fish with parts (%d held)") % fish.size(), 7, Color("c0cbdc")))
 	col.add_child(UiParts.paragraph(tr("Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."), 7, Color("9fc3d6")))
 	var game: Dictionary = Crafting.game(Crafting.clean_game())
@@ -220,32 +210,12 @@ func _clean_card() -> PanelContainer:
 		why = tr("No energy left.")
 	if why != "":
 		col.add_child(UiParts.paragraph(why, 7, Color("f6a66f")))
-	return card
 
 
 ## Take a treasure apart (issue #960): free and at once, for the treasures
 ## it's made of.
-func _apart_card(apart: Array) -> PanelContainer:
-	var card := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("262435")
-	style.border_color = Color("8b6d9c")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(4)
-	card.add_theme_stylebox_override("panel", style)
-	card.set_meta("apart", true)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 1)
-	card.add_child(col)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 3)
-	var pic := TextureRect.new()
-	pic.texture = FishCatalog.art("junk_loose_pearl", 16)
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(pic)
-	head.add_child(UiParts.line(tr("Take It Apart"), 9, Color("f3e3b3")))
-	col.add_child(head)
+func _add_apart(apart: Array, col: VBoxContainer) -> void:
+	col.add_child(ShopFrame.heading(FishCatalog.art("junk_loose_pearl", 16), tr("Take It Apart")))
 	col.add_child(UiParts.paragraph(tr("Free and at once: a treasure back into what it's made of, for crafting or to sell apart."), 7, Color("9fc3d6")))
 	var seen := {}
 	for p in apart:
@@ -261,7 +231,6 @@ func _apart_card(apart: Array) -> PanelContainer:
 		b.set_meta("apart", str(p.item))
 		col.add_child(b)
 		col.add_child(UiParts.paragraph(tr("Into: %s") % ", ".join(parts), 7, Color("c0cbdc")))
-	return card
 
 
 func _take_apart(piece: Dictionary) -> void:

@@ -22,16 +22,8 @@ const ESCORT := "escort"   # a Forway escort for the road (issue #968)
 var _save: Dictionary
 var _place := ""
 var _bag: Backpack
-var _box: VBoxContainer   # the home screen, or the open pop-up's box while it fills
-var _home: VBoxContainer
-var _tabs: FolderTabs
-var _tab := LOAN          # the picked tab, kept over a deal's rebuild
-var _kinds: Array = []    # the tabs' services, in order
-var uses_shoulders := true   # L1 and R1 switch the tabs (FolderTabs)
-var _purse: Money
-var _guard: Sheet
-var _art: Control
-var _t := 0.0
+var _box: VBoxContainer   # the open tab's box while it fills
+var _frame: ShopFrame
 
 
 func _ready() -> void:
@@ -39,150 +31,59 @@ func _ready() -> void:
 	_save = get_node("/root/SaveManager").data
 	_place = str(_save.get("location", Travel.start()))
 	_bag = Bags.backpack(_save.play)
-	var bg := ColorRect.new()
-	bg.color = Color("1a2130")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
-	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
-	var title := UiParts.line(tr("Forway embassy"), 9, Color("8fd3ff"))
-	top.add_child(title)
-	_purse = Money.new(0, 8, Color("ffd166"))
-	top.add_child(_purse)
+	_frame = ShopFrame.new(tr("Forway embassy"), tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn"), Color("8fd3ff"), Color("1a2130"))
+	_frame.careful = [LOAN, STORE]   # A never signs a loan or puts his balls away by itself
+	_frame.fill = _fill_tab
+	add_child(_frame)
 	# A Forway guard at a black desk, writing with a blue feather and now and
 	# then looking up at Sinoi (issue #118), at twice the size.
-	_guard = Sheet.open("res://assets/placeholder/characters/forway_guard")
-	_art = Control.new()
-	_art.anchor_left = 0.5
-	_art.anchor_right = 0.5
-	_art.offset_left = -64
-	_art.offset_right = 64
-	_art.offset_top = 16
-	_art.offset_bottom = 112
-	TapSize.under_bar(_art)
-	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_art.draw.connect(func():
-		if _guard != null:
-			_art.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
-			_guard.draw(_art, _guard.frame_at("idle", _t), Vector2.ZERO))
-	add_child(_art)
-
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 112
-	scroll.offset_bottom = -4
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_home = VBoxContainer.new()
-	_home.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_home.add_theme_constant_override("separation", 4)
-	scroll.add_child(_home)
+	_frame.picture(SheetArt.new("res://assets/placeholder/characters/forway_guard", "idle"))
 	# A broken blood contract is told on its quest now (#723), not here.
 	if not Bank.take_broken(_save).is_empty():
 		get_node("/root/SaveManager").save_local()
 	_build()
 
 
-func _process(delta: float) -> void:
-	_t += delta
-	_art.queue_redraw()
-
-
-## The home screen: the guard's line and the four tiles (or, on Forrday,
-## the closed sign; with the badge flagged, only the loan).
+## The guard's line and the services as tabs (or, on Forrday, the closed
+## sign; with the badge flagged, only the loan).
 func _build() -> void:
-	for child in _home.get_children():
-		_home.remove_child(child)
-		child.queue_free()
-	_purse.amount = int(_save.get("pearls", 0))
+	_frame.clear_side()
 	# Forrday, the rest day: embassies are closed to the public (World Lore;
 	# issue #144).
 	var today := int(_save.play.get("day", 1))
 	if VrakiDate.is_rest_day(today):
-		_home.add_child(_label(tr("Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s") % VrakiDate.text(today + 1), 8, Color("feae34")))
+		_frame.tabs.visible = false
+		_frame.say(tr("Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s") % VrakiDate.text(today + 1), Color("feae34"))
 		return
+	_frame.tabs.visible = true
 	var flagged := ForwayDebt.in_default(_save)
-	var say := tr("Your badge is flagged.") if flagged else tr("What can Forway do for you?")
-	var line := _label(say, 8, Color("e43b44") if flagged else Color("d7e6ec"))
-	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_home.add_child(line)
+	_frame.say(tr("Your badge is flagged.") if flagged else tr("What can Forway do for you?"), Color("e43b44") if flagged else Color("d7e6ec"))
 	# Forway called the debt in (issue #327): this window only takes payments.
-	var kinds := [LOAN] if flagged else [LOAN, STORE, BOUNTIES, JUNK, ESCORT]
-	_kinds = kinds
-	if not kinds.has(_tab):
-		_tab = LOAN
 	var words := {LOAN: tr("Loan"), STORE: tr("Store"), BOUNTIES: tr("Bounties"), JUNK: tr("Junk"), ESCORT: tr("Escort")}
 	var list := []
-	for kind in kinds:
-		list.append({"icon": HudIcons.icon("pennant" if kind == ESCORT else "embassy_" + kind), "text": str(words[kind]), "color": colour(kind)})
-	_tabs = FolderTabs.new()
-	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_tabs.set_tabs(list, kinds.find(_tab))
-	_tabs.changed.connect(func(i: int):
-		_tab = str(kinds[i])
-		_fill_tab())
-	_home.add_child(_tabs)
-	for i in kinds.size():
-		_dress_tab(_tabs.tab_button(i), str(kinds[i]))
-	_fill_tab()
+	for kind in ([LOAN] if flagged else [LOAN, STORE, BOUNTIES, JUNK, ESCORT]):
+		var badge := _badge_for(kind)
+		list.append({"id": kind, "icon": HudIcons.icon("pennant" if kind == ESCORT else "embassy_" + kind), "text": str(words[kind]), "color": colour(kind),
+			"badge": str(badge.get("text", "")), "badge_color": badge.get("color", Color.WHITE), "about": {"title": title(kind), "text": about(kind)}})
+	_frame.show_tabs(list)
 
 
 ## The picked service in the panel under the tabs: its title, then fill().
-func _fill_tab() -> void:
-	var body := _tabs.body
-	for child in body.get_children():
-		body.remove_child(child)
-		child.queue_free()
-	body.add_child(UiParts.line(title(_tab), 9, colour(_tab)))
+func _fill_tab(kind: String, body: VBoxContainer) -> void:
+	body.add_child(UiParts.line(title(kind), 9, colour(kind)))
 	var into := VBoxContainer.new()
 	into.add_theme_constant_override("separation", 3)
 	body.add_child(into)
-	fill(_tab, into)
+	fill(kind, into)
+
+
+func pad_first() -> Control:
+	return _frame.first() if _frame.tabs.visible else null
 
 
 ## A service's colour: its tab and the panel's frame while it's picked.
 static func colour(kind: String) -> Color:
 	return Color("b55088") if kind == BOUNTIES else (Color("63c74d") if kind == JUNK else Color("8fd3ff"))
-
-
-## A tab's badge when something waits there, and its hold that explains it.
-func _dress_tab(tile: Button, kind: String) -> void:
-	var badge := _badge_for(kind)
-	if not badge.is_empty():
-		var tag := Label.new()
-		tag.text = str(badge.text)
-		tag.add_theme_font_size_override("font_size", 7)
-		tag.add_theme_color_override("font_color", Color("181425"))
-		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		tag.custom_minimum_size = Vector2(10, 0)
-		var style := StyleBoxFlat.new()
-		style.bg_color = badge.color
-		style.set_corner_radius_all(5)
-		style.content_margin_left = 2
-		style.content_margin_right = 2
-		tag.add_theme_stylebox_override("normal", style)
-		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tile.add_child(tag)
-		# In the tile's top corner on the reading end (left in Arabic).
-		var place := func() -> void:
-			if is_instance_valid(tag) and is_instance_valid(tile):
-				tag.size = tag.get_combined_minimum_size()
-				var x := 2.0 if tile.is_layout_rtl() else tile.size.x - tag.size.x - 2.0
-				tag.position = Vector2(x, 2.0)
-		tile.resized.connect(place)
-		place.call_deferred()
-	Explain.attach(tile, title(kind), about(kind), HudIcons.icon("embassy_" + kind))
 
 
 ## What waits behind a tile: {"text", "color"}, or {} for nothing.
@@ -241,10 +142,7 @@ static func about(kind: String) -> String:
 
 ## Picks a service's tab (the tests open each one this way).
 func _open(kind: String) -> void:
-	if _tabs == null or not is_instance_valid(_tabs):
-		return
-	if _kinds.has(kind):
-		_tabs.select(_kinds.find(kind))
+	_frame.open_tab(kind)
 
 
 ## The controller legend: L1 and R1 switch the tabs.
@@ -506,10 +404,11 @@ func _collect_repaid() -> void:
 
 func _add_pay_buttons(owed: int) -> void:
 	var pearls := int(_save.get("pearls", 0))
-	if pearls >= owed:
-		_box.add_child(Money.button(tr("Pay it all: %s"), [owed], _pay.bind(-1)))
-	elif pearls > 0:
-		_box.add_child(Money.button(tr("Pay what you have: %s"), [pearls], _pay.bind(-1)))
+	if pearls <= 0:
+		return
+	var pay := Money.button(tr("Pay it all: %s"), [owed], _pay.bind(-1)) if pearls >= owed else Money.button(tr("Pay what you have: %s"), [pearls], _pay.bind(-1))
+	pay.set_meta("pad_start", true)   # paying back is the safe choice
+	_box.add_child(pay)
 
 
 func _has(fish: String) -> bool:

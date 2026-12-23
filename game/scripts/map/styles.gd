@@ -244,6 +244,21 @@ static func kind_name(kind: String) -> String:
 	return kind
 
 
+## The kind's icon, on its tab at the tailor's (issue #1070).
+static func kind_icon(kind: String) -> Texture2D:
+	match kind:
+		"bobber": return HudIcons.icon("float")
+		"line": return HudIcons.icon("hook")
+		"frame": return HudIcons.icon("frame")
+		"map_paper": return HudIcons.icon("globe")
+		"journal": return HudIcons.icon("journal")
+		"sky": return HudIcons.icon("day")
+		"boat": return HudIcons.icon("deck")
+		"egua": return Egua.icon("child")
+		MINIGAMES: return HudIcons.icon("gamepad")
+	return HudIcons.icon("styles")
+
+
 static func of_kind(kind: String) -> Array:
 	return all().filter(func(s): return str(s.kind) == kind)
 

@@ -10,10 +10,15 @@ extends Control
 
 signal closed
 
+## Its two tabs (ShopFrame, issue #1070).
+const HERE := "here"
+const AWAY := "away"
+
 var place := ""
 var _save: Dictionary
 var _bag: Backpack
-var _box: VBoxContainer
+var _frame: ShopFrame
+var _counter: CounterArt
 var _note := ""
 var _note_color := Color("ffd166")
 
@@ -33,34 +38,11 @@ func _ready() -> void:
 	theme = UiTheme.build()
 	_save = get_node("/root/SaveManager").data
 	_bag = Bags.backpack(_save.play)
-	var bg := ColorRect.new()
-	bg.color = Color("1b1a24")
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
-	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Back"), close))
-	top.add_child(UiParts.line(tr("Restaurant"), 9, Color("f3e3b3")))
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 18
-	scroll.offset_bottom = -2
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 4)
-	scroll.add_child(_box)
+	_frame = ShopFrame.new(tr("Restaurant"), tr("< Back"), close)
+	_frame.fill = _fill
+	add_child(_frame)
+	_counter = CounterArt.new()
+	_frame.picture(_counter)
 	move_to_front()
 	_build()
 
@@ -71,90 +53,84 @@ func close() -> void:
 	queue_free()
 
 
+func pad_first() -> Control:
+	return _frame.first()
+
+
 func _build() -> void:
-	for c in _box.get_children():
-		_box.remove_child(c)
-		c.queue_free()
+	_frame.clear_side()
 	var energy := int(_save.play.get("energy", 0))
-	_box.add_child(UiParts.paragraph(tr("In %s.") % tr(place) + " " + tr("Eat here for energy now, or take a snack for the next fishing trip."), 7, Color("c0cbdc")))
-	_box.add_child(UiParts.paragraph(tr("Energy: %d%%.") % Battery.percent(Battery.fraction_of(_save)), 7, Color("63c74d") if energy > 0 else Color("f6757a")))
-	_box.add_child(Money.text(tr("Purse: %s"), [int(_save.get("pearls", 0))], 7, Color("ffd166")))
 	if _note != "":
-		_box.add_child(UiParts.paragraph(_note, 8, _note_color))
-	var pack := Food.refillable(_bag, place)
-	if not pack.is_empty():
-		_box.add_child(_refill_card(pack))
-	for d in Food.menu(place):
-		_box.add_child(_card(d))
+		_frame.say(_note, _note_color)
+	else:
+		_frame.say(tr("Eat here for energy now, or take a snack for the next fishing trip."), Color("c0cbdc"), 7)
+	_frame.say(tr("Energy: %d%%.") % Battery.percent(Battery.fraction_of(_save)), Color("63c74d") if energy > 0 else Color("f6757a"), 7)
+	var list := []
+	if not _dishes(HERE).is_empty():
+		list.append({"id": HERE, "icon": HudIcons.icon("eat"), "text": tr("Eat here"), "color": Color("feae34"), "about": {"title": tr("Eat here"), "text": tr("Eaten on the spot: his energy back now.")}})
+	if not _dishes(AWAY).is_empty():
+		list.append({"id": AWAY, "icon": HudIcons.icon("backpack"), "text": tr("Take away"), "color": Color("63c74d"), "about": {"title": tr("Take away"), "text": tr("Goes in the backpack, to eat on a fishing trip.")}})
+	# Full of energy already, he came for the road.
+	var full := _dishes(HERE).all(func(d): return Food.why_not(_save, _bag, d, false) != "")
+	_frame.show_tabs(list, AWAY if full else HERE)
 
 
-func _card(d: Dictionary) -> PanelContainer:
-	var card := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("262435")
-	style.border_color = Color("8b6d9c")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(4)
-	card.add_theme_stylebox_override("panel", style)
-	card.set_meta("dish", str(d.id))
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 1)
-	card.add_child(col)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 3)
-	var art := Food.icon(d)   # every dish has one, eaten here or taken away (#1072)
-	if art != null:
-		var pic := TextureRect.new()
-		pic.texture = art
-		pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		head.add_child(pic)
-	head.add_child(UiParts.line(tr(str(d.name)), 9, Color("f3e3b3")))
-	col.add_child(head)
-	col.add_child(UiParts.paragraph(tr(str(d.about)), 7, Color("9fc3d6")))
-	var gives := tr("Fills his energy.") if bool(d.get("full", false)) else tr("+%d%% energy.") % Battery.share(int(d.energy), _save)
-	if int(d.get("uses", 1)) > 1:
-		gives = tr("Feeds him %d times during a trip, +%d%% energy each.") % [int(d.uses), Battery.share(int(d.energy), _save)]
-	col.add_child(UiParts.paragraph(gives, 7, Color("63c74d")))
-	col.add_child(Money.text(tr("Costs %s"), [int(d.pearls)], 7, Color("ffd166")))
-	var row := UiParts.flow_row(3)
-	if int(d.get("uses", 1)) <= 1:
-		var eat := UiParts.button(tr("Eat here"), func(): _eat(d), 8)
-		eat.disabled = Food.why_not(_save, _bag, d, false) != ""
-		eat.set_meta("eat", str(d.id))
-		row.add_child(eat)
-	if bool(d.get("take", false)):
-		var take := UiParts.button(tr("Take away"), func(): _take(d), 8)
-		take.disabled = Food.why_not(_save, _bag, d, true) != ""
-		take.set_meta("take", str(d.id))
-		row.add_child(take)
-	col.add_child(row)
-	# Why the main button is off: the pack's Take away, any other dish's Eat here.
-	var why := Food.why_not(_save, _bag, d, int(d.get("uses", 1)) > 1)
+## The dishes of a tab: eaten here, or taken away.
+func _dishes(kind: String) -> Array:
+	return Food.menu(place).filter(func(d): return bool(d.get("take", false)) if kind == AWAY else int(d.get("uses", 1)) <= 1)
+
+
+func _fill(kind: String, body: VBoxContainer) -> void:
+	var dishes := _dishes(kind)
+	_counter.show_things(dishes.map(func(d): return Food.icon(d)))
+	if kind == AWAY:
+		var pack := Food.refillable(_bag, place)
+		if not pack.is_empty():
+			_add_refill(pack, body)
+			body.add_child(ShopFrame.rule())
+	# The same reason for every dish is said once, on top.
+	var whys := dishes.map(func(d): return Food.why_not(_save, _bag, d, kind == AWAY))
+	var shared: bool = str(whys[0]) != "" and whys.all(func(w): return w == whys[0])
+	if shared:
+		body.add_child(UiParts.paragraph(whys[0], 7, Color("f6a66f")))
+	for i in dishes.size():
+		if i > 0:
+			body.add_child(ShopFrame.rule())
+		_add_dish(dishes[i], kind, "" if shared else str(whys[i]), body)
+
+
+## One dish: its picture, name and energy, a line about it, and its button
+## with the price.
+func _add_dish(d: Dictionary, kind: String, why: String, body: VBoxContainer) -> void:
+	var share := Battery.share(int(d.energy), _save)
+	var pack := int(d.get("uses", 1)) > 1
+	var gives := tr("Fills his energy.") if bool(d.get("full", false)) else tr("+%d%% energy.") % share
+	body.add_child(ShopFrame.heading(Food.icon(d), tr(str(d.name)), "" if pack else gives))
+	body.add_child(UiParts.paragraph(tr(str(d.about)), 7, Color("9fc3d6")))
+	if pack:
+		body.add_child(UiParts.paragraph(tr("Feeds him %d times during a trip, +%d%% energy each.") % [int(d.uses), share], 7, Color("63c74d")))
+	var b: Button
+	if kind == AWAY:
+		b = Money.button(tr("Take away: %s"), [int(d.pearls)], func(): _take(d), 8)
+		b.set_meta("take", str(d.id))
+	else:
+		b = Money.button(tr("Eat here: %s"), [int(d.pearls)], func(): _eat(d), 8)
+		b.set_meta("eat", str(d.id))
+	b.disabled = Food.why_not(_save, _bag, d, kind == AWAY) != ""
+	b.set_meta("pad_id", str(d.id))
+	body.add_child(b)
 	if why != "":
-		col.add_child(UiParts.paragraph(why, 7, Color("f6a66f")))
-	return card
+		body.add_child(UiParts.paragraph(why, 7, Color("f6a66f")))
 
 
-func _refill_card(piece: Dictionary) -> PanelContainer:
+func _add_refill(piece: Dictionary, body: VBoxContainer) -> void:
 	var d := Food.dish(str(piece.item))
-	var card := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("262435")
-	style.border_color = Color("ffd166")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(4)
-	card.add_theme_stylebox_override("panel", style)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 1)
-	card.add_child(col)
 	var left := int((piece.get("data", {}) as Dictionary).get("left", 0))
-	col.add_child(UiParts.paragraph(tr("His %s has %d of %d left.") % [tr(str(d.name)), left, int(d.get("uses", 1))], 7, Color("f3e3b3")))
+	body.add_child(UiParts.paragraph(tr("His %s has %d of %d left.") % [tr(str(d.name)), left, int(d.get("uses", 1))], 7, Color("f3e3b3")))
 	var b := Money.button(tr("Refill it for %s"), [int(d.get("refill", 0))], func(): _refill(piece), 8)
 	b.disabled = int(_save.get("pearls", 0)) < int(d.get("refill", 0))
 	b.set_meta("refill", str(d.id))
-	col.add_child(b)
-	return card
+	body.add_child(b)
 
 
 func _eat(d: Dictionary) -> void:

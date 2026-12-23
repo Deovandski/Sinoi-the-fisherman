@@ -1495,6 +1495,9 @@ msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "Umpan pada mata kail: tinggal %d gigitan."
 
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr "Umpan, kelengkapan dan azimat yang berfungsi sendiri dalam trip atau di jalan."
+
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
 msgstr "Diumpan dengan %s: ikannya memenuhi lebih banyak mata kail. Tariklah mulai esok, selama %d hari."
@@ -1575,6 +1578,9 @@ msgstr "Rentak %d daripada %d"
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "Not Rentak"
+
+msgid "Bed"
+msgstr "Katil"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
@@ -2336,6 +2342,9 @@ msgstr "Bulatan %d daripada %d, %s ke %s"
 msgid "Clash!"
 msgstr "Bertembung!"
 
+msgid "Clean"
+msgstr "Siang"
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "Siang setiap jenis ikan yang ada bahagian."
@@ -2670,6 +2679,9 @@ msgstr "Gewang rasa ingin tahu"
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
 msgstr "Lintas Arus"
+
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
+msgstr "Potong ikan menjadi Serbuk Ikan dan bahagiannya, atau ceraikan harta."
 
 msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
 msgstr "Siang seekor ikan menjadi Serbuk Ikan dan bahagiannya, yang bersama-sama bernilai sedikit lebih daripada ikan itu seluruhnya."
@@ -3371,11 +3383,18 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "Makan di sini untuk tenaga sekarang, atau bawa snek untuk trip memancing seterusnya."
 
 #, c-format
+msgid "Eat here: %s"
+msgstr "Makan di sini: %s"
+
+#, c-format
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "Makan semasa trip: +%d%% tenaga."
 
 msgid "Eat the food"
 msgstr "Makan makanan"
+
+msgid "Eaten on the spot: his energy back now."
+msgstr "Dimakan di situ juga: tenaganya pulih sekarang."
 
 msgid "eBooks on Amazon"
 msgstr "eBook di Amazon"
@@ -3967,6 +3986,9 @@ msgstr "Ikut lorong"
 msgid "Follow the spine."
 msgstr "Ikut tulang belakang."
 
+msgid "Food"
+msgstr "Makanan"
+
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
 msgstr "Pes Makanan"
@@ -3974,6 +3996,9 @@ msgstr "Pes Makanan"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "Rumah Tumpangan Makan Bersama"
+
+msgid "For trips"
+msgstr "Untuk trip"
 
 #. data/road_events.json: wild_steen: a choice (a button)
 msgid "Forage for Steen"
@@ -4519,6 +4544,9 @@ msgstr "Pergi ke tempat ini. Pusing kekili untuk memilih caranya: Kereta Kongsi 
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
 msgstr "Pergi ke Waterfall"
+
+msgid "Goes in the backpack, to eat on a fishing trip."
+msgstr "Masuk ke beg galas, untuk dimakan semasa trip memancing."
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -5463,6 +5491,9 @@ msgstr "Tanglung Hotasol"
 
 msgid "How he travels"
 msgstr "Cara dia mengembara"
+
+msgid "How she is, and gifts for her from your backpack."
+msgstr "Keadaannya, dan hadiah untuknya dari beg galas anda."
 
 msgid "Howdy there partner!"
 msgstr "Hai, kawan!"
@@ -9428,6 +9459,9 @@ msgstr "Dia mencatat nota dan membayar anda. +%d XP."
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "Dia tarik tangan Sinoi: Finger Cake dari Waterfall, tolonglah!"
 
+msgid "Shelf"
+msgstr "Rak"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s berkilat"
@@ -9744,6 +9778,9 @@ msgstr "Tidur di luar."
 msgid "Sleep rough (free)"
 msgstr "Tidur di luar (percuma)"
 
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr "Tidur sampai pagi: hari baharu, dan tenaganya pulih."
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "Panduan Gelongsor"
@@ -9835,6 +9872,9 @@ msgstr "Penyeludup"
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "Penyeludup mahukan beberapa bola supaya Sinoi lupa dia nampak mereka."
+
+msgid "Snacks and drinks that give energy back."
+msgstr "Snek dan minuman yang memulihkan tenaga."
 
 msgid "Snacks in your backpack"
 msgstr "Snek dalam beg galas"
@@ -10484,6 +10524,10 @@ msgstr "Ceraikan: %s"
 msgid "Take away"
 msgstr "Bungkus"
 
+#, c-format
+msgid "Take away: %s"
+msgstr "Bungkus: %s"
+
 msgid "Take care of Itanema on the go!"
 msgstr "Jaga Itanema walaupun dalam perjalanan!"
 
@@ -10552,6 +10596,9 @@ msgstr "Kusut!"
 
 msgid "Tangled!"
 msgstr "Tersangkut!"
+
+msgid "Tank"
+msgstr "Akuarium"
 
 msgid "Tap"
 msgstr "Ketik"
@@ -11575,6 +11622,9 @@ msgstr "Rumah Tumpangan Ke Katil"
 msgid "To review"
 msgstr "Perlu disemak"
 
+msgid "To sell"
+msgstr "Dijual"
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "Untuk menyertai, memancinglah di sana pada hari itu. Tiada pendaftaran, tiada yuran."
 
@@ -12318,6 +12368,9 @@ msgstr "Kenyang"
 msgid "Well rested"
 msgstr "Rehat secukupnya"
 
+msgid "What are you after?"
+msgstr "Cari apa?"
+
 msgid "What can Forway do for you?"
 msgstr "Apa yang Forway boleh bantu?"
 
@@ -12666,6 +12719,9 @@ msgstr "Bernilai %s"
 #, c-format
 msgid "Worth about %s"
 msgstr "Bernilai lebih kurang %s"
+
+msgid "Worth more made than what goes into them."
+msgstr "Lebih bernilai setelah siap daripada bahannya."
 
 msgid "Worth nothing."
 msgstr "Tak bernilai."
