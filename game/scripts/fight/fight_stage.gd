@@ -85,6 +85,8 @@ var held := false:
 		held = value
 		if held and mode != null:
 			_release_pad_touches(false)
+		if held and _groove != null:
+			_groove.stop()   # the next bar starts it again
 
 ## Demo (issue #168): the mode plays itself with its autoplay, to watch
 ## how it's meant to be played. Touches are ignored meanwhile. It plays
@@ -104,6 +106,7 @@ var _intro := {}
 var _intro_left := 0.0
 var _hold := 0.0        # how long this card holds (FIRST_HOLD the first time)
 var _hold_left := 0.0
+var _card_ready := false   # a controller's buttons were let go since the card came up
 var demo_skill := 10.0
 var _cpu: CpuPlayer = null   # plays the Demo
 var _warn_left := 0.0
@@ -118,6 +121,13 @@ var _sensor := MotionSensor.new()
 var _sounds := {}
 var _players: Array[AudioStreamPlayer] = []
 var _next_player := 0
+## How loud each plays: the sounds made in code (Blip), a beat's own drums
+## (#1063: nothing else plays then, so they carry the game), and its groove
+## under them.
+const BLIP_DB := -8.0
+const BEAT_DB := 6.0
+const GROOVE_DB := 1.0
+var _groove: AudioStreamPlayer   # a mode's backing beat, a bar at a time (#1063)
 var _side := 120.0
 var _view: Control
 ## The season the box is coloured for (issue #173): "spring", "summer",
@@ -176,10 +186,14 @@ func _ready() -> void:
 	_sounds = Blip.build_all()
 	for i in 4:
 		var player := AudioStreamPlayer.new()
-		player.volume_db = -8.0
+		player.volume_db = BLIP_DB
 		player.bus = Sound.bus(Sound.SFX_BUS)
 		add_child(player)
 		_players.append(player)
+	_groove = AudioStreamPlayer.new()
+	_groove.volume_db = GROOVE_DB
+	_groove.bus = Sound.bus(Sound.SFX_BUS)
+	add_child(_groove)
 	_view = Control.new()
 	_view.clip_contents = true
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -200,7 +214,8 @@ func _ready() -> void:
 
 
 ## Starts `new_mode`. With an intro ({"title", "body", "footer"}) the card
-## shows first; play starts at the first touch on the box, or by itself after
+## shows first; play starts at the first touch on the box (or press, on a
+## controller: _pad_card()), or by itself after
 ## INTRO_TIME (a bar on the card fills to show when). With "hold" (seconds;
 ## FIRST_HOLD the first time, see first_time_hold()), touches don't start it
 ## until the hold is over. Without an intro, play continues straight away.
@@ -213,6 +228,7 @@ func play(new_mode: FightMode, intro := {}) -> void:
 	_intro_left = INTRO_TIME if not intro.is_empty() else 0.0
 	_hold = clampf(float(intro.get("hold", 0.0)), 0.0, INTRO_TIME)
 	_hold_left = _hold
+	_card_ready = false
 	# No help text on the card (issue #333): the preview shows the mode (one
 	# moving thing, #368); the hint stays as the card's description for screen
 	# readers.
@@ -230,6 +246,7 @@ func play(new_mode: FightMode, intro := {}) -> void:
 func clear() -> void:
 	if mode != null:
 		_release_pad_touches(false)
+	_groove.stop()
 	mode = null
 	_cpu = null
 	_intro = {}
@@ -592,12 +609,31 @@ func play_sound(sound: String) -> void:
 	var access := get_node_or_null("/root/Access")
 	if access != null and not demo:
 		access.caption(sound)   # Sound cues on screen (#610)
-	if not _sounds.has(sound) or not Sound.sounds_on():
+	if not Sound.sounds_on() or _sound(sound) == null:
 		return
 	var player := _players[_next_player]
 	_next_player = (_next_player + 1) % _players.size()
-	player.stream = _sounds[sound]
+	player.stream = _sound(sound)
+	player.volume_db = BEAT_DB if player.stream is AudioStreamOggVorbis else BLIP_DB
 	player.play()
+
+
+## A sound by name: made in code (Blip), else a sound effect's file.
+func _sound(sound: String) -> AudioStream:
+	if not _sounds.has(sound):
+		_sounds[sound] = Sound.effect(sound)
+	return _sounds[sound]
+
+
+## A bar of the mode's backing beat (#1063), from `at` fight seconds in, at the
+## speed the fight runs, so the beat and the circles stay together.
+func _play_groove(sound: String, at: float) -> void:
+	var stream := _sound(sound)
+	if stream == null or not Sound.sounds_on():
+		return
+	_groove.stream = stream
+	_groove.pitch_scale = speed() / FightCatalog.speed()
+	_groove.play(at / FightCatalog.speed())
 
 
 func sensor_available() -> bool:
@@ -646,6 +682,7 @@ func _set_mode(new_mode: FightMode) -> void:
 	if mode != null:
 		_release_pad_touches(false)
 	mode = new_mode
+	_groove.stop()
 	_eased = -1.0
 	_buttons_held.clear()
 	mode.side = _side
@@ -728,6 +765,7 @@ func _process(delta: float) -> void:
 	if _intro_left > 0.0:
 		_intro_left -= delta
 		_hold_left = maxf(_hold_left - delta, 0.0)
+		_pad_card()
 	elif _warn_left > 0.0:
 		_warn_left -= delta
 		if _warn_left <= 0.0:
@@ -762,6 +800,9 @@ func _process(delta: float) -> void:
 		for sound in playing.sounds:
 			play_sound(sound)
 		playing.sounds.clear()
+		if playing.groove != "":
+			_play_groove(playing.groove, playing.groove_at)
+			playing.groove = ""
 	_banner_left -= delta
 	queue_redraw()
 	_view.queue_redraw()
@@ -826,6 +867,27 @@ func _pad() -> Node:
 	return get_node_or_null("/root/PadInput")
 
 
+## A controller (or the keys) starts the fight from its card, as a touch does:
+## A, a finger's button or one of the game's own, pressed afresh. One still
+## held from the screen before (the A that hooked the fish), or pressed while
+## a first-time card holds, has to be let go first. The sticks don't count: a
+## resting thumb would start it.
+func _pad_card() -> void:
+	var pad := _pad()
+	if pad == null or not pad.uses_buttons() or pad.in_menu():
+		_card_ready = false
+		return
+	var down: bool = pad.finger_down(1) or pad.finger_down(2) or Input.is_action_pressed("ui_accept")
+	for b: int in PadInput.FACE if mode.face_buttons() else mode.pad_buttons():
+		down = down or pad.button_down(b)
+	if not down:
+		_card_ready = true
+	elif holding():
+		_card_ready = false
+	elif _card_ready:
+		_intro_left = 0.0
+
+
 ## One frame of the controller's virtual fingers: move each cursor by its
 ## stick, and press, drag or lift it with its button. A one-finger game
 ## takes either stick and any finger button.
@@ -851,6 +913,9 @@ func _pad_fingers(delta: float) -> void:
 		return
 	if fixed_spot_game():
 		_pad_fixed(pad)
+		return
+	if not mode.pad_sides().is_empty():
+		_pad_sides(pad)
 		return
 	if mode.face_buttons():
 		_pad_face(pad)
@@ -968,6 +1033,23 @@ func _pad_fixed(pad: Node) -> void:
 	elif _cursor_down.has(1):
 		_cursor_down.erase(1)
 		_press(index, fixed_spot(), false)
+
+
+## A game with a left and a right side (FightMode.pad_sides(), #1059): each
+## finger's button presses its side, and there's no cursor to move off it.
+func _pad_sides(pad: Node) -> void:
+	_cursor.clear()
+	var sides := mode.pad_sides()
+	for n: int in sides:
+		var index := PAD_FINGER + n - 1
+		var spot: Vector2 = box_rect().position + (sides[n] as Vector2) + Vector2(0.0, _gap)
+		var down: bool = pad.side_down(n)
+		if down and not _cursor_down.has(n):
+			_cursor_down[n] = true
+			_press(index, spot, true)
+		elif not down and _cursor_down.has(n):
+			_cursor_down.erase(n)
+			_press(index, spot, false)
 
 
 ## The right mouse button's finger (#604), apart from the touches and the pad's.
@@ -1610,6 +1692,10 @@ func finger_glyphs(n: int) -> Array:
 			for b in mode.pad_buttons():
 				out.append(ButtonGlyph.tex(["button", b]))
 		return out
+	if mode != null and not mode.pad_sides().is_empty():
+		# The left side's button and the right side's (#1059), no stick.
+		var side_button := ButtonGlyph.for_side(n)
+		return [side_button] if side_button != null else []
 	out.append_array(ButtonGlyph.named("stick%d" % n))
 	var button := ButtonGlyph.for_action("finger_%d" % n)
 	if button != null:
@@ -1697,6 +1783,12 @@ func _draw_overlay() -> void:
 			_draw_finger_glyphs(card.get_center().x, lay.glyph_y)
 		# The bar fills as the card waits; full, the fight starts by itself.
 		var bar := Rect2(card.position.x + 8.0, card.end.y - 7.0, card.size.x - 16.0, 3.0)
+		var pad := _pad()
+		if pad != null and pad.uses_buttons() and not holding():
+			# At the bar's end, the button that starts it now.
+			var go := ButtonGlyph.for_action("ui_accept")
+			bar.size.x -= go.get_width() + 2.0
+			_overlay.draw_texture(go, Vector2(bar.end.x + 3.0, roundf(bar.get_center().y - go.get_height() / 2.0) - 1.0))
 		_overlay.draw_rect(bar, Color("243447"))
 		_overlay.draw_rect(Rect2(bar.position, Vector2(bar.size.x * intro_progress(), bar.size.y)), Color("feae34"))
 		_overlay.draw_rect(bar, Color("5a6988"), false, 1.0)

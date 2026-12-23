@@ -2126,6 +2126,9 @@ msgstr "잔후쿠 나무 조각"
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "물이 있는 곳 어디서든 낚싯줄을 던져 물고기를 낚으세요."
 
+msgid "Cast here"
+msgstr "여기에 던지기"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "떼에 던져!"
@@ -2133,6 +2136,9 @@ msgstr "떼에 던져!"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "캐스팅 거리"
+
+msgid "Cast where the signs meet"
+msgstr "신호가 만나는 곳에 던져요"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
@@ -3390,8 +3396,8 @@ msgstr "여기서 먹기: %s"
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "낚시 중에 먹어요: 기력 +%d%%."
 
-msgid "Eat the food"
-msgstr "먹이를 먹어요"
+msgid "Eat the bait"
+msgstr "미끼를 먹어요"
 
 msgid "Eaten on the spot: his energy back now."
 msgstr "바로 먹어요: 기력이 지금 돌아와요."
@@ -10209,8 +10215,8 @@ msgid "Steer Past the Ptaina"
 msgstr "프타이나를 지나라"
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
-msgstr "상자 아래 화살표로 물고기를 몰아요. 먹이를 먹으면 낚싯줄이 차고 물살 꼬리가 길어져요. 한쪽으로 나가면 반대쪽에서 다시 나와요. 자기 꼬리는 물지 마요."
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgstr "상자 아래 화살표로 물고기를 몰아요. 미끼를 먹으면 낚싯줄이 차고 물살 꼬리가 길어져요. 한쪽으로 나가면 반대쪽에서 다시 나와요. 자기 꼬리는 물지 마요."
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -10846,6 +10852,9 @@ msgstr "가장 큰 수확"
 
 msgid "The biggest single fish wins."
 msgstr "가장 큰 한 마리가 이긴다."
+
+msgid "The bite comes sooner"
+msgstr "입질이 더 빨리 와요"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -12418,9 +12427,6 @@ msgstr "어디서"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "오늘 밤 시노이는 어디서 잘까요?"
-
-msgid "Where seams, foam and shade meet"
-msgstr "물살의 경계, 거품, 그늘이 만나는 곳"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

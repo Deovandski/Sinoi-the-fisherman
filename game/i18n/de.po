@@ -2132,6 +2132,9 @@ msgstr "Geschnitzter Zanfuku"
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "Wirf irgendwo am Wasser die Angel aus und fang einen Fisch."
 
+msgid "Cast here"
+msgstr "Hier auswerfen"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "In den Schwarm werfen!"
@@ -2139,6 +2142,9 @@ msgstr "In den Schwarm werfen!"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "Wurfweite"
+
+msgid "Cast where the signs meet"
+msgstr "Wirf aus, wo die Zeichen sich treffen"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
@@ -3428,8 +3434,8 @@ msgstr "Hier essen: %s"
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "Iss es auf einem Ausflug: +%d %% Energie."
 
-msgid "Eat the food"
-msgstr "Friss das Futter"
+msgid "Eat the bait"
+msgstr "Friss den Köder"
 
 msgid "Eaten on the spot: his energy back now."
 msgstr "Gleich hier gegessen: sofort neue Energie."
@@ -10270,8 +10276,8 @@ msgid "Steer Past the Ptaina"
 msgstr "An der Ptaina vorbei"
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
-msgstr "Steuere den Fisch mit den Pfeilen unter dem Kasten. Friss das Futter, um die Schnur zu füllen und dein Kielwasser zu verlängern. Schwimm auf einer Seite hinaus und du kommst auf der anderen zurück. Beiß nicht in dein eigenes Kielwasser."
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgstr "Steuere den Fisch mit den Pfeilen unter dem Kasten. Friss den Köder, um die Schnur zu füllen und dein Kielwasser zu verlängern. Schwimm auf einer Seite hinaus und du kommst auf der anderen zurück. Beiß nicht in dein eigenes Kielwasser."
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -10907,6 +10913,9 @@ msgstr "Der Größte Fang"
 
 msgid "The biggest single fish wins."
 msgstr "Der größte einzelne Fisch gewinnt."
+
+msgid "The bite comes sooner"
+msgstr "Der Biss kommt früher"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -12482,9 +12491,6 @@ msgstr "Wo"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "Wo schläft Sinoi heute Nacht?"
-
-msgid "Where seams, foam and shade meet"
-msgstr "Wo Strömungskanten, Schaum und Schatten sich treffen"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

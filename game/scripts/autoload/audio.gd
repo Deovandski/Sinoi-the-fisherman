@@ -31,6 +31,8 @@ const SILENT_DB := -60.0
 
 var _music: AudioStreamPlayer   # the player that's playing (or last played)
 var _other: AudioStreamPlayer   # the one that fades out, or waits for the next track
+var _under: AudioStreamPlayer   # a game's own track under it (hush())
+var _hushed := false
 var _scratched := false
 var _track := ""
 var _voices: Array[AudioStreamPlayer] = []
@@ -58,6 +60,9 @@ func _ready() -> void:
 			_music = m
 		else:
 			_other = m
+	_under = AudioStreamPlayer.new()
+	_under.bus = Sound.bus(Sound.MUSIC_BUS)
+	add_child(_under)
 	for i in VOICES:
 		var p := AudioStreamPlayer.new()
 		p.volume_db = -4.0
@@ -136,6 +141,7 @@ func tracks_for(name: String) -> Array[String]:
 ## it fits the new screen's tags (issues #255, #498: the vibe only changes
 ## when it has to).
 func music(name: String) -> void:
+	unhush()   # a new screen: the game that hushed it is over
 	if _scratched:
 		_unscratch_now()
 	if name == _track and (_music.playing or not music_on()):
@@ -175,7 +181,7 @@ func _stream_at(i: int) -> AudioStream:
 ## FADE seconds before the end): on to the next, a new shuffle each round,
 ## never the same track twice in a row.
 func _next_track() -> void:
-	if _playlist.size() < 2 or _track == "" or not music_on() or _scratched:
+	if _playlist.size() < 2 or _track == "" or not music_on() or _scratched or _hushed:
 		return
 	_at += 1
 	if _at >= _playlist.size():
@@ -205,7 +211,7 @@ func _collect(track: String) -> void:
 
 
 func _process(_delta: float) -> void:
-	if _playlist.size() < 2 or _scratched or _fade != null or not _music.playing or _music.stream == null:
+	if _playlist.size() < 2 or _scratched or _hushed or _fade != null or not _music.playing or _music.stream == null:
 		return
 	if _music.stream.get_length() - _music.get_playback_position() <= FADE:
 		_next_track()
@@ -291,6 +297,56 @@ func _unscratch_now() -> void:
 	_music.volume_db = LEVEL_DB
 
 
+## The music makes room for a game with a beat of its own (issue #1073): the
+## song fades out and waits where it is. With a `track`, that one plays under
+## the game instead, looping, at `share` of the music's level.
+func hush(track := "", share := 0.5) -> void:
+	if _hushed:
+		return
+	_hushed = true
+	var s := stream("music", track) if track != "" and music_on() else null
+	if s != null:
+		if s is AudioStreamOggVorbis:
+			(s as AudioStreamOggVorbis).loop = true
+		_under.stream = s
+		_under.volume_db = _level(share)
+		_under.play()
+		_collect(track)
+	if _scratched or not _music.playing:
+		return   # trouble on the road stopped it already
+	_stop_fade()
+	_other.stop()
+	_fade = create_tween()
+	_fade.tween_method(func(x: float) -> void: _music.volume_db = _level(cos(x * PI / 2.0)), 0.0, 1.0, FADE)
+	_fade.tween_callback(func() -> void:
+		_music.stream_paused = true
+		_fade = null)
+
+
+## The game is over: the song fades back in where it stopped.
+func unhush() -> void:
+	if not _hushed:
+		return
+	_hushed = false
+	_under.stop()
+	if _scratched or _track == "":
+		return
+	_stop_fade()
+	_music.stream_paused = false
+	if not _music.playing:   # the music was off, or turned off meanwhile
+		var t := _track
+		_track = ""
+		music(t)
+		return
+	_fade = create_tween()
+	_fade.tween_method(_fade_in_step, 0.0, 1.0, FADE)
+	_fade.tween_callback(func() -> void: _fade = null)
+
+
+func is_hushed() -> bool:
+	return _hushed
+
+
 func is_scratched() -> bool:
 	return _scratched
 
@@ -302,6 +358,7 @@ func stop_music() -> void:
 
 func _stop_players() -> void:
 	_scratched = false
+	_under.stop()
 	_stop_fade()
 	for m in [_music, _other]:
 		m.stop()
@@ -333,7 +390,7 @@ func refresh() -> void:
 	_apply_volumes()
 	if not music_on():
 		_stop_players()
-	elif _track != "" and not _music.playing:
+	elif _track != "" and not _music.playing and not _hushed:
 		var t := _track
 		_track = ""
 		music(t)

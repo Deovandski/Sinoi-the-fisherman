@@ -2434,12 +2434,20 @@ msgstr ""
 msgid "Cast a line anywhere with water and land a fish."
 msgstr ""
 
+#: scripts/trip_screen.gd
+msgid "Cast here"
+msgstr ""
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr ""
 
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
+msgstr ""
+
+#: scripts/fight/water_read.gd
+msgid "Cast where the signs meet"
 msgstr ""
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
@@ -3944,7 +3952,7 @@ msgid "Eat it during a trip: +%d%% energy."
 msgstr ""
 
 #: scripts/fight/modes/wake_trail.gd
-msgid "Eat the food"
+msgid "Eat the bait"
 msgstr ""
 
 #: scripts/ui/restaurant_panel.gd
@@ -12018,7 +12026,7 @@ msgid "Steer Past the Ptaina"
 msgstr ""
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
 msgstr ""
 
 #. data/road_events.json: sea_fog: a choice (a button)
@@ -12750,6 +12758,10 @@ msgstr ""
 
 #: scripts/map/competitions.gd
 msgid "The biggest single fish wins."
+msgstr ""
+
+#: scripts/fight/water_read.gd
+msgid "The bite comes sooner"
 msgstr ""
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
@@ -14597,10 +14609,6 @@ msgstr ""
 #: scripts/journey_screen.gd
 #: scripts/road_test.gd
 msgid "Where does Sinoi sleep tonight?"
-msgstr ""
-
-#: scripts/fight/water_read.gd
-msgid "Where seams, foam and shade meet"
 msgstr ""
 
 #. data/water_map.json: S4.where

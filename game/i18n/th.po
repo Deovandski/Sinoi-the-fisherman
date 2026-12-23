@@ -2126,6 +2126,9 @@ msgstr "ซันฟุกุแกะสลัก"
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "เหวี่ยงเบ็ดที่ไหนก็ได้ที่มีน้ำ แล้วตกปลาขึ้นมาสักตัว"
 
+msgid "Cast here"
+msgstr "เหวี่ยงตรงนี้"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "เหวี่ยงเข้าฝูง!"
@@ -2133,6 +2136,9 @@ msgstr "เหวี่ยงเข้าฝูง!"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "ระยะเหวี่ยง"
+
+msgid "Cast where the signs meet"
+msgstr "เหวี่ยงเบ็ดตรงที่สัญญาณมาบรรจบกัน"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
@@ -3390,8 +3396,8 @@ msgstr "กินที่นี่: %s"
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "กินระหว่างตกปลา: พลัง +%d%%"
 
-msgid "Eat the food"
-msgstr "กินอาหาร"
+msgid "Eat the bait"
+msgstr "กินเหยื่อ"
 
 msgid "Eaten on the spot: his energy back now."
 msgstr "กินตรงนั้นเลย: พลังงานกลับมาทันที"
@@ -10209,8 +10215,8 @@ msgid "Steer Past the Ptaina"
 msgstr "ผ่านปไตนาไปให้ได้"
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
-msgstr "บังคับปลาด้วยลูกศรใต้กล่อง กินอาหารเพื่อเติมสายและให้รอยน้ำยาวขึ้น ว่ายออกด้านหนึ่งจะกลับมาอีกด้าน อย่ากัดรอยน้ำของตัวเอง"
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgstr "บังคับปลาด้วยลูกศรใต้กล่อง กินเหยื่อเพื่อเติมสายและให้รอยน้ำยาวขึ้น ว่ายออกด้านหนึ่งจะกลับมาอีกด้าน อย่ากัดรอยน้ำของตัวเอง"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -10846,6 +10852,9 @@ msgstr "ปลาตัวใหญ่ที่สุด"
 
 msgid "The biggest single fish wins."
 msgstr "ปลาตัวใหญ่ที่สุดชนะ"
+
+msgid "The bite comes sooner"
+msgstr "ปลาจะกินเบ็ดเร็วขึ้น"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -12418,9 +12427,6 @@ msgstr "ที่ไหน"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "คืนนี้ซีนอยจะนอนที่ไหน?"
-
-msgid "Where seams, foam and shade meet"
-msgstr "ที่ที่รอยต่อกระแสน้ำ ฟอง และเงามาบรรจบกัน"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

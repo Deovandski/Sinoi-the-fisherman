@@ -57,9 +57,25 @@ static func phrase(save: Dictionary) -> int:
 	return maxi(int((config().get("phrase", {}) as Dictionary).get(Seasons.now(save), 1)), 1)
 
 
-## The tuning the game gets on top of its own: this season's phrase.
+## The beat the docks drum today (issue #1063): all three come round in every
+## three days, in an order drawn for those days, so every game hears the same.
+static func beat(save: Dictionary) -> String:
+	var day := _today(save) - 1
+	var order := PrayerBeats.ids()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("prayer beats|%d" % floori(day / float(order.size())))
+	for i in range(order.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var kept := order[i]
+		order[i] = order[j]
+		order[j] = kept
+	return order[posmod(day, order.size())]
+
+
+## The tuning the game gets on top of its own: this season's phrase, today's
+## beat, and the bars the village calls today (the same in every game, #636).
 static func overrides(save: Dictionary) -> Dictionary:
-	return {"phrase": phrase(save)}
+	return {"phrase": phrase(save), "beat": beat(save), "seed": hash("prayer|%d" % _today(save))}
 
 
 static func record(save: Dictionary, won: bool) -> void:

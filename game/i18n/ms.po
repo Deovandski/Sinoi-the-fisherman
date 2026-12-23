@@ -2126,6 +2126,9 @@ msgstr "Zanfuku ukiran"
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "Hulur tali di mana-mana yang ada air dan daratkan seekor ikan."
 
+msgid "Cast here"
+msgstr "Baling di sini"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "Lontar ke dalam kawanan!"
@@ -2133,6 +2136,9 @@ msgstr "Lontar ke dalam kawanan!"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "Jarak Lontaran"
+
+msgid "Cast where the signs meet"
+msgstr "Baling di tempat tanda-tanda bertemu"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
@@ -3390,8 +3396,8 @@ msgstr "Makan di sini: %s"
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "Makan semasa trip: +%d%% tenaga."
 
-msgid "Eat the food"
-msgstr "Makan makanan"
+msgid "Eat the bait"
+msgstr "Makan umpan"
 
 msgid "Eaten on the spot: his energy back now."
 msgstr "Dimakan di situ juga: tenaganya pulih sekarang."
@@ -10209,8 +10215,8 @@ msgid "Steer Past the Ptaina"
 msgstr "Melepasi Ptaina"
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
-msgstr "Pandu ikan dengan anak panah di bawah kotak. Makan makanan untuk mengisi tali dan memanjangkan jejak. Keluar di satu sisi dan anda kembali dari sisi lain. Jangan gigit jejak sendiri."
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgstr "Pandu ikan dengan anak panah di bawah kotak. Makan umpan untuk mengisi tali dan memanjangkan jejak. Keluar di satu sisi dan anda kembali dari sisi lain. Jangan gigit jejak sendiri."
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -10846,6 +10852,9 @@ msgstr "Tangkapan Terbesar"
 
 msgid "The biggest single fish wins."
 msgstr "Ikan tunggal terbesar menang."
+
+msgid "The bite comes sooner"
+msgstr "Ikan lebih cepat memagut"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -12418,9 +12427,6 @@ msgstr "Di mana"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "Di mana Sinoi tidur malam ini?"
-
-msgid "Where seams, foam and shade meet"
-msgstr "Tempat arus, buih dan teduhan bertemu"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

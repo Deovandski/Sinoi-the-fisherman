@@ -2132,6 +2132,9 @@ msgstr "Zanfuku intagliato"
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "Lancia la lenza dove c'è acqua e prendi un pesce."
 
+msgid "Cast here"
+msgstr "Lancia qui"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "Lancia nel banco!"
@@ -2139,6 +2142,9 @@ msgstr "Lancia nel banco!"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "Lunghezza del lancio"
+
+msgid "Cast where the signs meet"
+msgstr "Lancia dove i segni si incontrano"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
@@ -3428,8 +3434,8 @@ msgstr "Mangia qui: %s"
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "Mangialo durante un'uscita: +%d%% di energia."
 
-msgid "Eat the food"
-msgstr "Mangia il cibo"
+msgid "Eat the bait"
+msgstr "Mangia l’esca"
 
 msgid "Eaten on the spot: his energy back now."
 msgstr "Mangiato sul posto: l'energia torna subito."
@@ -10270,8 +10276,8 @@ msgid "Steer Past the Ptaina"
 msgstr "Superare la Ptaina"
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
-msgstr "Guida il pesce con le frecce sotto il riquadro. Mangia il cibo per riempire la lenza e allungare la scia. Esci da un lato e rientri dall'altro. Non morderti la scia."
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgstr "Guida il pesce con le frecce sotto il riquadro. Mangia l'esca per riempire la lenza e allungare la scia. Esci da un lato e rientri dall'altro. Non morderti la scia."
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -10907,6 +10913,9 @@ msgstr "La Pesca Più Grande"
 
 msgid "The biggest single fish wins."
 msgstr "Vince il pesce più grande."
+
+msgid "The bite comes sooner"
+msgstr "Abboccherà prima"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -12482,9 +12491,6 @@ msgstr "Dove"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "Dove dorme Sinoi stanotte?"
-
-msgid "Where seams, foam and shade meet"
-msgstr "Dove correnti, schiuma e ombra si incontrano"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

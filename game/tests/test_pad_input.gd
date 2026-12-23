@@ -47,6 +47,7 @@ func _initialize() -> void:
 	_fixed_spot()
 	_mouse_buttons()
 	_mouse_venn()
+	_two_sides()
 	await _travel_reel()
 	await _explain_focus()
 	await _folder_tabs()
@@ -459,6 +460,44 @@ func _mouse_buttons() -> void:
 	right.pressed = false
 	stage._input(right)
 	_check(not stage._touches.has(FightStage.MOUSE_RIGHT), "mouse buttons: letting go lifts it")
+	_pad.use("pad")
+	stage.free()
+
+
+## Tap Tempo on a controller (#1059): L1 plays L and R1 plays R wherever the
+## stick points, the card and the drum show those two, and a remap changes them.
+func _two_sides() -> void:
+	_pad.reset_controls()
+	_pad.use("pad")
+	var stage := _stage("tap_tempo")
+	var m = stage.mode
+	_pad.fake = {"stick1": Vector2(1, 1), "stick2": Vector2(-1, 0), "down1": false, "down2": false}
+	_run(stage, 0.3)
+	_check(stage.cursors().is_empty(), "two sides: no cursor for a stick to move off the drum")
+	_pad.fake.down1 = true
+	_run(stage, 0.05)
+	_check(m.region(stage._to_pad(stage._touches[FightStage.PAD_FINGER])) == m.Kind.CENTER, "two sides: finger 1 plays L")
+	_pad.fake.down2 = true
+	_run(stage, 0.05)
+	_check(m.region(stage._to_pad(stage._touches[FightStage.PAD_FINGER + 1])) == m.Kind.EDGE and stage._pad_touches.size() == 2, "two sides: finger 2 plays R, both at once")
+	_pad.fake.down1 = false
+	_pad.fake.down2 = false
+	_run(stage, 0.05)
+	_check(stage._pad_touches.is_empty(), "two sides: letting go lifts them")
+	var shows := func(n: int, input: Variant) -> bool:
+		var g: Array = stage.finger_glyphs(n)
+		return g.size() == 1 and g[0].get_image().get_data() == ButtonGlyph.draw(input, ButtonGlyph.style()).get_data()
+	_check(shows.call(1, ["button", JOY_BUTTON_LEFT_SHOULDER]) and shows.call(2, ["button", JOY_BUTTON_RIGHT_SHOULDER]), "two sides: the card shows L1 and R1, not A")
+	_pad.remap("finger_1", "pad", ["button", JOY_BUTTON_X])
+	_check(shows.call(1, ["button", JOY_BUTTON_X]), "two sides: a remapped finger shows its own button")
+	_pad.use("keys")
+	_check(shows.call(1, KEY_Q) and shows.call(2, KEY_E), "two sides: Q and E on keys")
+	_pad.remap("finger_2", "key", KEY_M)
+	_check(shows.call(2, KEY_M) and _pad.side_key(2) == KEY_NONE, "two sides: or the player's own key")
+	_pad.remap("finger_1", "key", KEY_E)
+	_check(shows.call(1, KEY_E), "two sides: E given to the left plays only the left")
+	_pad.reset_controls()
+	_pad.fake = {}
 	_pad.use("pad")
 	stage.free()
 

@@ -148,6 +148,23 @@ static func for_action(action: String, device := "", in_style := "") -> Texture2
 	return tex(list[0], in_style) if not list.is_empty() else null
 
 
+## The glyph for the left (1) or right (2) side of a two-sided game (issue
+## #1059; Deovandski: "it's using a and R1 when it's supposed to be L1 and
+## R1"): finger 1's and finger 2's shoulder button when they have it, else the
+## first thing they're bound to; Q and E on keys until the player picks their own.
+static func for_side(n: int, in_style := "") -> Texture2D:
+	var pad := _pad()
+	if pad == null:
+		return null
+	if str(pad.kind) == "keys":
+		return tex(pad.side_key(n), in_style) if pad.side_key(n) != KEY_NONE else for_action("finger_%d" % n, "key", in_style)
+	var shoulder := JOY_BUTTON_LEFT_SHOULDER if n == 1 else JOY_BUTTON_RIGHT_SHOULDER
+	for input in pad.bindings["finger_%d" % n].pad:
+		if str(input[0]) == "button" and int(input[1]) == shoulder:
+			return tex(["button", shoulder], in_style)
+	return for_action("finger_%d" % n, "pad", in_style)
+
+
 ## The style for a glyph drawn inside the fight box (#590, #594): Xbox's
 ## coloured buttons turn to grey blobs under the box's looks (the LCD inks
 ## colours), so those take the Steam Deck's: the same letters, light on dark.

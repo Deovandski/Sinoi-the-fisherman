@@ -52,6 +52,8 @@ func _init() -> void:
 	_wide_frame()
 	_shoo_the_soreno()
 	_prayer_call()
+	_prayer_beats()
+	_prayer_beat_of_the_day()
 	_prayer_day()
 	_greenbread_catch()
 	_night_watch()
@@ -268,6 +270,67 @@ func _prayer_call() -> void:
 				clock += 1.0 / 60.0
 			won += int(meter >= 1.0)
 		_check(won >= 4, "a good player wins a %d-bar prayer (%d of 6)" % [phrase, won])
+
+
+## The prayer's three beats (#1063): every circle is a hit of the beat's own
+## bars, on its steps; a bar of the groove alone counts him in, then it comes
+## round every bar; the village's drums sound apart from Sinoi's.
+func _prayer_beats() -> void:
+	_check(PrayerBeats.ids().size() == 3, "three beats")
+	for b in PrayerBeats.all():
+		var id := str(b.id)
+		var bars: Array = b.easy + b.hard + b.end
+		_check(bars.all(func(s): return str(s).length() == 16 and str(s).lstrip("LRB.") == ""), "%s: every bar is 16 steps of L, R, B and rests" % id)
+		_check(b.easy.size() > 1 and b.hard.size() > 1 and b.end.size() > 1, "%s: enough bars never to repeat one" % id)
+		var stream := Sound.effect(str(b.groove))
+		_check(stream != null and absf(stream.get_length() - 240.0 / float(b.bpm)) < 0.02, "%s: its groove is one bar long at its %d bpm" % [id, int(b.bpm)])
+		var mode := LandGames.create("safe_fishing_prayer", 120.0, {"seed": 5, "phrase": 2, "beat": id}, 0.5)
+		var bar: float = mode._beat * 4.0
+		_check(is_equal_approx(bar / FightCatalog.speed(), 240.0 / float(b.bpm)) and is_equal_approx(mode.notes[0].t, bar), "%s: heard at its own tempo, after a bar to count him in" % id)
+		var written := []
+		for i in 2:
+			var line := "................"
+			for n in mode.notes:
+				var step: float = (float(n.t) - bar * (i + 1)) / mode._beat * 4.0
+				if n.get("call", false) and step > -0.01 and step < 15.99:
+					_check(absf(step - roundf(step)) < 0.001, "%s: a circle sits on a step" % id)
+					line[roundi(step)] = ["L", "R", "B"][n.kind]
+			written.append(line)
+		_check((b.easy + b.hard).has(written[0]) and (b.end as Array).has(written[1]), "%s: the call is the beat's bars, the last one closing it (%s)" % [id, written])
+		var starts := []
+		var village := 0
+		while mode.time < bar * 3.0 - 0.1:
+			mode.step(1.0 / 60.0, {})
+			if mode.groove != "":
+				starts.append(mode.time - mode.groove_at)
+				mode.groove = ""
+			village += mode.sounds.filter(func(s): return str(s).begins_with("village_")).size()
+			mode.sounds.clear()
+		_check(starts.size() == 3 and absf(starts[1] - bar) < 0.02 and absf(starts[2] - bar * 2.0) < 0.02, "%s: the groove comes round every bar %s" % [id, starts])
+		var hits := 0
+		for line in written:
+			hits += str(line).replace(".", "").length() + str(line).count("B")
+		_check(village == hits, "%s: the village's drums sound once a hit (%d, %d)" % [id, village, hits])
+		mode.touch(0, mode.spot(mode.Kind.CENTER), true)
+		mode.touch(1, mode.spot(mode.Kind.EDGE), true)
+		_check(mode.sounds == ["drum_low", "drum_high"], "%s: Sinoi's drum has a sound of its own" % id)
+	_check(FightCatalog.create("tap_tempo", 120.0, {"seed": 1}, 0.5).beat.is_empty(), "Tap Tempo itself keeps its own notes")
+
+
+## The day's beat (#1063): all three in every three days, the same for
+## everyone, and so is what the village calls.
+func _prayer_beat_of_the_day() -> void:
+	var seen := {}
+	for block in 6:
+		var three := {}
+		for i in 3:
+			three[Prayer.beat({"play": {"day": block * 3 + i + 1}})] = true
+		_check(three.size() == 3, "days %d to %d hear all three beats" % [block * 3 + 1, block * 3 + 3])
+		seen[Prayer.beat({"play": {"day": block * 3 + 1}})] = true
+	_check(seen.size() > 1, "not always in the same order")
+	var a := LandGames.create(Prayer.game(), 120.0, Prayer.overrides({"play": {"day": 7}}))
+	var b := LandGames.create(Prayer.game(), 120.0, Prayer.overrides({"play": {"day": 7}}))
+	_check(a.beat == b.beat and str(a.notes) == str(b.notes), "the same day, the same call in every game")
 
 
 ## The prayer's day (#752): once a day at the Sanbi docks, the phrase longer

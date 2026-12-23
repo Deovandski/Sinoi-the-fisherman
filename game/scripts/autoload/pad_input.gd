@@ -182,6 +182,11 @@ func _input(event: InputEvent) -> void:
 		if back != null and back.go_back_in_game() != "none":
 			get_viewport().set_input_as_handled()
 			return
+	if _box_has_buttons() and _is_menu_move(event):
+		# Not for the button that still has the focus from the wait: A opened the
+		# backpack in the middle of a fight.
+		get_viewport().set_input_as_handled()
+		return
 	if not uses_buttons() or _fighting():
 		return
 	_keep_in_panel()   # a card that opened since the last frame
@@ -621,6 +626,28 @@ func button_down(b: int) -> bool:
 	return FACE_KEYS.has(b) and Input.is_physical_key_pressed(FACE_KEYS[b])
 
 
+## The key for the left (1) or right (2) side of a two-sided game (#1059): Q
+## and E, as everywhere L1 and R1 are, until the player sets that finger's key
+## themselves (KEY_NONE then).
+func side_key(n: int) -> int:
+	var action := "finger_%d" % n
+	var mine: Array = bindings[action].key
+	if mine.size() != 1 or not _same_input(mine[0], DEFAULTS[action].key[0]):
+		return KEY_NONE
+	var key := KEY_Q if n == 1 else KEY_E
+	for other in ["finger_1", "finger_2"]:
+		if (bindings[other].key as Array).any(func(k): return _same_input(k, key)):
+			return KEY_NONE   # the player gave it to the other side
+	return key
+
+
+## Whether side `n` of a two-sided game is pressed: that finger's own buttons
+## and keys, and Q or E.
+func side_down(n: int) -> bool:
+	var key := side_key(n)
+	return finger_down(n) or (key != KEY_NONE and Input.is_physical_key_pressed(key))
+
+
 ## True while a fight reads the face buttons as notes (or B as one of its
 ## own buttons, #600), so B isn't Back.
 func _face_fight() -> bool:
@@ -897,6 +924,17 @@ func fight_running() -> bool:
 		if (stage as FightStage).playing_now():
 			return true
 	return false
+
+
+## True while the buttons are only the fight box's: a fight runs (or its card
+## waits), nothing is open over it, and it isn't over (`held`).
+func _box_has_buttons() -> bool:
+	if not uses_buttons() or not _fighting() or TopPanel.find(get_tree()) != null:
+		return false
+	for stage in get_tree().get_nodes_in_group("fight_stage"):
+		if (stage as FightStage).playing_now() and (stage as FightStage).held:
+			return false
+	return true
 
 
 ## The screen's menus are open over a fight: the fingers rest, and the d-pad,
