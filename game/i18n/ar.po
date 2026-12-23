@@ -2140,6 +2140,9 @@ msgstr "زانفوكو منحوتة"
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "ألقِ الصنارة في أي مكان فيه ماء واصطد سمكة."
 
+msgid "Cast here"
+msgstr "ارمِ هنا"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "ارمِ في السِّرب!"
@@ -2147,6 +2150,9 @@ msgstr "ارمِ في السِّرب!"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "طول الرمية"
+
+msgid "Cast where the signs meet"
+msgstr "ارمِ حيث تلتقي العلامات"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
@@ -3564,8 +3570,8 @@ msgstr "كُل هنا لتستعيد الطاقة الآن، أو خذ وجبة 
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "كُله أثناء الرحلة: +%d%% طاقة."
 
-msgid "Eat the food"
-msgstr "كُل الطعام"
+msgid "Eat the bait"
+msgstr "كُل الطُّعم"
 
 msgid "eBooks on Amazon"
 msgstr "الكتب الإلكترونية على أمازون"
@@ -10474,8 +10480,8 @@ msgid "Steer Past the Ptaina"
 msgstr "تجاوز البتاينا"
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
-msgstr "وجّه السمكة بالأسهم تحت المربع. كُل الطعام لتملأ الخيط وتُطيل أثرك. اخرج من جهة فتعود من الجهة الأخرى. لا تعضّ أثرك."
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgstr "وجّه السمكة بالأسهم تحت المربع. كُل الطُّعم لتملأ الخيط وتُطيل أثرك. اخرج من جهة فتعود من الجهة الأخرى. لا تعضّ أثرك."
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -11104,6 +11110,9 @@ msgstr "الصيدة الأكبر"
 
 msgid "The biggest single fish wins."
 msgstr "تفوز أكبر سمكة."
+
+msgid "The bite comes sooner"
+msgstr "ستأتي العضّة أسرع"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -12685,9 +12694,6 @@ msgstr "أين"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "أين ينام سينوي الليلة؟"
-
-msgid "Where seams, foam and shade meet"
-msgstr "حيث تلتقي حدود التيار والرغوة والظل"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

@@ -2120,6 +2120,9 @@ msgstr "नक़्क़ाशीदार ज़ानफ़ुकु"
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "जहाँ भी पानी हो, डोर डालो और एक मछली पकड़ो।"
 
+msgid "Cast here"
+msgstr "यहाँ डालो"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "झुंड में डालो!"
@@ -2127,6 +2130,9 @@ msgstr "झुंड में डालो!"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "फेंकने की दूरी"
+
+msgid "Cast where the signs meet"
+msgstr "जहाँ निशान मिलें, वहाँ काँटा डालो"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
@@ -3412,8 +3418,8 @@ msgstr "अभी ऊर्जा के लिए यहीं खाओ, य�
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "यात्रा में खाओ: ऊर्जा +%d%%।"
 
-msgid "Eat the food"
-msgstr "खाना खाओ"
+msgid "Eat the bait"
+msgstr "चारा खाओ"
 
 msgid "eBooks on Amazon"
 msgstr "Amazon पर ई-बुक"
@@ -10230,8 +10236,8 @@ msgid "Steer Past the Ptaina"
 msgstr "प्टाइना से बचकर निकलो"
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
-msgstr "बॉक्स के नीचे के तीरों से मछली चलाएँ। डोर भरने और अपनी लहर-लकीर लंबी करने के लिए खाना खाएँ। एक तरफ़ से निकलें तो दूसरी तरफ़ से लौट आएँगे। अपनी ही लकीर को मत काटें।"
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgstr "बॉक्स के नीचे के तीरों से मछली चलाएँ। डोर भरने और अपनी लहर-लकीर लंबी करने के लिए चारा खाएँ। एक तरफ़ से निकलें तो दूसरी तरफ़ से लौट आएँगे। अपनी ही लकीर को मत काटें।"
 
 #. data/road_events.json: sea_fog: a choice (a button)
 msgid "Steer through it!"
@@ -10860,6 +10866,9 @@ msgstr "सबसे बड़ी पकड़"
 
 msgid "The biggest single fish wins."
 msgstr "सबसे बड़ी एक मछली जीतती है।"
+
+msgid "The bite comes sooner"
+msgstr "मछली जल्दी काटेगी"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -12429,9 +12438,6 @@ msgstr "कहाँ"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "आज रात सिनोई कहाँ सोएगा?"
-
-msgid "Where seams, foam and shade meet"
-msgstr "जहाँ धारा की सीमा, झाग और छाया मिलते हैं"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."

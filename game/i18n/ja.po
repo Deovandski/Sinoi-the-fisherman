@@ -2115,6 +2115,9 @@ msgstr "ザンフクの木彫り"
 msgid "Cast a line anywhere with water and land a fish."
 msgstr "水のある場所で糸を垂らし、魚を一匹釣り上げよう。"
 
+msgid "Cast here"
+msgstr "ここに投げる"
+
 #. data/road_events.json: passing_school: a choice (a button)
 msgid "Cast into the school!"
 msgstr "群れに投げ込め！"
@@ -2122,6 +2125,9 @@ msgstr "群れに投げ込め！"
 #. data/fight_modes.json: cast_length.name
 msgid "Cast Length"
 msgstr "キャストレングス"
+
+msgid "Cast where the signs meet"
+msgstr "しるしが交わる所に投げよう"
 
 #. data/inns.json: names.Bahyum.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Castle Mood Hostel"
@@ -3374,7 +3380,7 @@ msgstr "ここで食べてすぐに体力を戻すか、次の釣りに軽食を
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "釣りの途中で食べる：体力 +%d%%。"
 
-msgid "Eat the food"
+msgid "Eat the bait"
 msgstr "エサを食べよう"
 
 msgid "eBooks on Amazon"
@@ -10169,7 +10175,7 @@ msgid "Steer Past the Ptaina"
 msgstr "プタイナをかわせ"
 
 #. data/fight_modes.json: wake_trail.hint
-msgid "Steer the fish with the arrows under the box. Eat the food to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
+msgid "Steer the fish with the arrows under the box. Eat the bait to fill the line and grow your wake. Swim off one side and you come back on the other. Don't bite your own wake."
 msgstr "箱の下の矢印で魚を操ろう。エサを食べると糸のメーターがたまり、航跡が伸びる。片側から出ると反対側から戻ってくる。自分の航跡をかまないこと。"
 
 #. data/road_events.json: sea_fog: a choice (a button)
@@ -10799,6 +10805,9 @@ msgstr "一番の大物"
 
 msgid "The biggest single fish wins."
 msgstr "一番大きな一匹が勝ち。"
+
+msgid "The bite comes sooner"
+msgstr "アタリが早く来る"
 
 #. data/inns.json: names.Forway.sapphire (an inn's name: write it by sound, as the glossary spells names)
 msgid "The Black Bathtub"
@@ -12365,9 +12374,6 @@ msgstr "どこで"
 
 msgid "Where does Sinoi sleep tonight?"
 msgstr "今夜シノイはどこで寝る？"
-
-msgid "Where seams, foam and shade meet"
-msgstr "流れの境目と泡と日陰が交わる所"
 
 #. data/water_map.json: S4.where
 msgid "Where the Shared Delta meets Midwater, off Winga Beak."
