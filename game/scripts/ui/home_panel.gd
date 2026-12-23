@@ -6,7 +6,8 @@ extends Control
 ## something that Sinoi has in the backpack ...) and Sleep option as well").
 ## Itanema playing with her doll, how she is, the toys he carries to give her
 ## in person (ItanemaCare.give: a toy's happiness plus a bonus), the tank of
-## live fish (HomeTank, issue #951), the toy store and Sleep. Back closes it.
+## live fish (HomeTank, issue #951), the toy store and Sleep. A tab each for
+## her, the tank, the shelf and bed (ShopFrame, issue #1070). Back closes it.
 ##
 ##   var home := HomePanel.open(self)
 ##   home.closed.connect(func(): ...)
@@ -16,7 +17,8 @@ signal closed
 const ART := "res://assets/placeholder/home/itanema_play_%d.png"
 
 var _save: Dictionary
-var _box: VBoxContainer
+var _frame: ShopFrame
+var _box: VBoxContainer   # the open tab, while it fills
 var _pic: TextureRect
 var _frames: Array[Texture2D] = []
 var _time := 0.0
@@ -36,38 +38,21 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = UiTheme.build()
 	_save = get_node("/root/SaveManager").data
-	var bg := ColorRect.new()
-	bg.color = Color("1b1a24")
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
-	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Back"), close))
-	top.add_child(UiParts.line(tr("Home"), 9, Color("f3e3b3")))
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 18
-	scroll.offset_bottom = -2
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 4)
-	scroll.add_child(_box)
+	_frame = ShopFrame.new(tr("Home"), tr("< Back"), close)
+	_frame.fill = _fill
+	add_child(_frame)
+	_pic = TextureRect.new()
+	_pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	_pic.custom_minimum_size = Vector2(96, 72)
+	_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_frame.picture(_pic)
 	for i in 2:
 		var t := Art.tex(ART % i)
 		if t != null:
 			_frames.append(t)
+	if not _frames.is_empty():
+		_pic.texture = _frames[0]
 	move_to_front()
 	_build()
 	set_process(_frames.size() > 1 and not AccessSettings.calm)
@@ -86,53 +71,82 @@ func _process(delta: float) -> void:
 		_pic.texture = _frames[int(_time / 0.6) % _frames.size()]
 
 
+func pad_first() -> Control:
+	return _frame.first()
+
+
+## X, from any tab: to bed.
+func pad_shortcut() -> Array:
+	return [tr("Sleep"), _sleep]
+
+
+func _sleep() -> void:
+	InnScreen.go_to_bed(self)
+
+
 func _build() -> void:
-	for c in _box.get_children():
-		_box.remove_child(c)
-		c.queue_free()
-	# Itanema up top, playing with her doll.
-	_pic = TextureRect.new()
-	_pic.texture = _frames[0] if not _frames.is_empty() else null
-	_pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	_pic.custom_minimum_size = Vector2(0, 74)
-	_pic.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_child(_pic)
+	# How she is, under her picture: seen from every tab.
+	_frame.clear_side()
 	var mood := ItanemaCare.mood(_save)
 	var tone := str(mood.get("tone", ""))
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 4)
-	head.add_child(UiParts.line(tr("Itanema"), 9, Color("f3e3b3")))
-	var feel := UiParts.line(tr(str(mood.get("name", ""))), 8, Color("f6757a") if tone == "red" else (Color("feae34") if tone == "orange" else Color("63c74d")))
-	feel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(feel)
-	_box.add_child(head)
-	_box.add_child(LedBar.new(ItanemaCare.happy(_save), 100, 16))
-	_box.add_child(UiParts.paragraph(ItanemaCare.about(_save), 7, Color("c0cbdc")))
+	_frame.say(tr(str(mood.get("name", ""))), Color("f6757a") if tone == "red" else (Color("feae34") if tone == "orange" else Color("63c74d")))
+	var bar := LedBar.new(ItanemaCare.happy(_save), 100, 16)
+	bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_frame.side.add_child(bar)
 	if _note != "":
-		_box.add_child(UiParts.paragraph(_note, 8, Color("ffd166")))
+		_frame.say(_note, Color("ffd166"))
+	var bag := Bags.backpack(_save.play)
+	var toys := 0
+	for t in ItanemaCare.carried(bag):
+		toys += int(t.count)
+	if IntroQuests.open(_save, "bring_cakes") and IntroQuests.carried(_save, IntroQuests.step("buy_cakes").get("done", {}).get("carry", [])) >= IntroQuests.bring_goal():
+		toys += 1
+	var fish: int = 0 if HomeTank.is_full(_save) else HomeTank.candidates(bag).size()
+	var treasures: int = 0 if HomeShelf.is_full(_save) else HomeShelf.candidates(bag).size()
+	_frame.show_tabs([
+		{"id": "itanema", "icon": HudIcons.icon("heart"), "text": tr("Itanema"), "color": Color("f6757a"), "badge": _count(toys), "about": {"title": tr("Itanema"), "text": tr("How she is, and gifts for her from your backpack.")}},
+		{"id": "tank", "icon": HudIcons.icon("fishmonger"), "text": tr("Tank"), "badge": _count(fish), "about": {"title": tr("Tank"), "text": tr("Live fish from your backpack go in here. The more fish, and the more kinds, the happier Itanema is each morning.")}},
+		{"id": "shelf", "icon": FishCatalog.art("junk_pearl_ring", 16), "text": tr("Shelf"), "color": Color("feae34"), "badge": _count(treasures), "about": {"title": tr("Shelf"), "text": tr("Rings, pearls, gold and pretty stones from the water go here, for Itanema to look at. A fuller shelf makes her happier each morning.")}},
+		{"id": "bed", "icon": HudIcons.icon("night"), "text": tr("Bed"), "color": Color("63c74d"), "about": {"title": tr("Bed"), "text": tr("Sleep until morning: a new day, and his energy back.")}},
+	])
+
+
+static func _count(n: int) -> String:
+	return str(n) if n > 0 else ""
+
+
+func _fill(kind: String, body: VBoxContainer) -> void:
+	_box = body
+	match kind:
+		"itanema":
+			_build_her()
+		"tank":
+			_build_tank()
+		"shelf":
+			_build_shelf()
+		"bed":
+			_box.add_child(UiParts.line(tr("Bed"), 9, Color("f3e3b3")))
+			_box.add_child(UiParts.paragraph(tr("Sleep until morning: a new day, and his energy back."), 7, Color("9fc3d6")))
+			var sleep := UiParts.button(tr("Sleep"), _sleep, 8)
+			sleep.set_meta("sleep", true)
+			_box.add_child(sleep)
+
+
+## Itanema: how she is in words, the gifts he carries for her, the toy store.
+func _build_her() -> void:
+	_box.add_child(UiParts.paragraph(ItanemaCare.about(_save), 7, Color("c0cbdc")))
+	# The intro quest line (#887): the Finger Cakes she asked for.
+	if IntroQuests.open(_save, "bring_cakes"):
+		_box.add_child(_cakes_row())
 	# Toys he carries, given in person.
 	_box.add_child(UiParts.line(tr("Give a gift"), 9, Color("f3e3b3")))
-	var bag := Bags.backpack(_save.play)
-	var toys := ItanemaCare.carried(bag)
+	var toys := ItanemaCare.carried(Bags.backpack(_save.play))
 	if toys.is_empty():
 		_box.add_child(UiParts.paragraph(tr("No toys in your backpack. Every toy store sells them: choose Buy and carry, and give it to her here."), 7, Color("9fc3d6")))
 	for t in toys:
 		_box.add_child(_toy_row(t))
-	# The intro quest line (#887): the Finger Cakes she asked for.
-	if IntroQuests.open(_save, "bring_cakes"):
-		_box.add_child(_cakes_row())
-	_build_tank()
-	_build_shelf()
-	# The toy store and bed.
-	var row := UiParts.flow_row(3)
 	if ItanemaCare.has_store(ItanemaCare.HOME):
-		var store := UiParts.button(tr("Toy store"), _open_store, 8)
-		row.add_child(store)
-	var sleep := UiParts.button(tr("Sleep"), func(): InnScreen.go_to_bed(self), 8)
-	sleep.set_meta("sleep", true)
-	row.add_child(sleep)
-	_box.add_child(row)
+		_box.add_child(UiParts.button(tr("Toy store"), _open_store, 8))
 
 
 ## The tank (issue #951): its picture with the fish in it, each fish to take

@@ -532,6 +532,7 @@ func _show_offer(offer: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
+	_stick_hop(delta)
 	_layout_footer()
 	_apply_dock()
 	_name_home()
@@ -1931,6 +1932,14 @@ func _input(event: InputEvent) -> void:
 		return
 	if _tab != "world":
 		return
+	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+		# _stick_hop() reads the stick: each small movement of it is an event (#1061).
+		if absf(event.axis_value) > 0.5:
+			get_node("/root/PadInput").use("pad")
+		if not event.device in _sticks:
+			_sticks.append(event.device)
+		get_viewport().set_input_as_handled()
+		return
 	var dir := Vector2.ZERO
 	if event.is_action_pressed("ui_left"):
 		dir = Vector2.LEFT
@@ -1941,13 +1950,38 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_down"):
 		dir = Vector2.DOWN
 	if dir != Vector2.ZERO:
-		var to := next_place(_selected if _selected != "" else _map.here, dir)
-		if to != "":
-			select_place(to)
+		_hop(dir)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept"):
 		set_tab("place")
 		get_viewport().set_input_as_handled()
+
+
+## To the next place in direction `dir`, any way a stick can point.
+func _hop(dir: Vector2) -> void:
+	var to := next_place(_selected if _selected != "" else _map.here, dir)
+	if to != "":
+		select_place(to)
+
+
+var _steps := StickSteps.new()
+var _sticks: Array[int] = []   # the controllers heard from, besides the connected ones
+
+
+## The left stick hops from place to place, one a push, slowly while held
+## (issue #1061).
+func _stick_hop(delta: float) -> void:
+	if _tab != "world" or _zooming or not is_visible_in_tree() or TopPanel.covers(self):
+		_steps.rest()
+		return
+	var at := Vector2.ZERO
+	for device in Input.get_connected_joypads() + _sticks:
+		var s := Vector2(Input.get_joy_axis(device, JOY_AXIS_LEFT_X), Input.get_joy_axis(device, JOY_AXIS_LEFT_Y))
+		if s.length() > at.length():
+			at = s
+	var dir := _steps.step(at, delta)
+	if dir != Vector2.ZERO:
+		_hop(dir)
 
 
 ## "world": the d-pad hops between places (no focus); "place": the panel's

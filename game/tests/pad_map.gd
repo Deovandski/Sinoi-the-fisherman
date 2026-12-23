@@ -10,7 +10,9 @@ extends Node
 ##   (issues #1058, #1067);
 ## - the way there and the arrival day take no focus (issue #1066);
 ## - a panel over the map has the buttons: the place picked never changes
-##   behind it (issue #1057).
+##   behind it (issue #1057);
+## - the left stick hops one place a push however much it trembles, any way it
+##   points, and slowly while held; the d-pad stays one a press (issue #1061).
 
 const MAP := "res://scenes/play_map.tscn"
 
@@ -34,6 +36,8 @@ func _ready() -> void:
 		await _starts_in_town(wide)
 		await _back_to_town(wide)
 		await _panels(wide)
+	await _stick_steps()
+	await _stick_hops()
 	await _arrival_day()
 	await _touch_as_before()
 	_pad.use("touch")
@@ -135,6 +139,83 @@ func _panels(wide: bool) -> void:
 	await _frames(5)
 	_check(TopPanel.find(get_tree()) is MarketMenu, "and A opens it (%s)" % TopPanel.find(get_tree()))
 	_sm.data.play.steen = {"sticks": 5, "without": 0}
+
+
+## StickSteps by itself, a frame at a time.
+func _stick_steps() -> void:
+	var st := StickSteps.new()
+	_check(st.step(Vector2.RIGHT, 0.016) == Vector2.ZERO, "a stick already held when the map starts listening does nothing")
+	st.step(Vector2.ZERO, 0.016)
+	_check(st.step(Vector2(0.5, 0.0), 0.016) == Vector2.ZERO, "half way isn't a push")
+	_check(st.step(Vector2(0.7, 0.7), 0.016).is_equal_approx(Vector2(1, 1).normalized()), "a push goes where the stick points, diagonals too")
+	var n := 0
+	for i in 28:   # 0.45 s
+		n += int(st.step(Vector2(0.65 if i % 2 else 0.5, 0.0), 0.016) != Vector2.ZERO)
+	_check(n == 0, "trembling around the edge isn't another push (%d)" % n)
+	for i in 125:   # 2 s more
+		n += int(st.step(Vector2.RIGHT, 0.016) != Vector2.ZERO)
+	_check(n in [5, 6, 7], "held, about three a second (%d in 2 s)" % n)
+	_check(st.step(Vector2.LEFT, 0.016) == Vector2.LEFT, "flicked to the other side: at once")
+	st.step(Vector2(0.1, 0.0), 0.016)
+	_check(st.step(Vector2.LEFT, 0.016) == Vector2.LEFT, "back to the middle, then a new push")
+	st.rest()
+	_check(st.step(Vector2.LEFT, 0.016) == Vector2.ZERO, "after a panel, a stick still held has to rest first")
+
+
+## The map, with a stick as a real one reports it: a push is dozens of events.
+func _stick_hops() -> void:
+	get_tree().root.size = Vector2i(1280, 800)
+	await _open()
+	_map.set_tab("world")
+	await _frames(2)
+	var hops: Array[String] = []
+	for push in 2:
+		var expected: String = _map.next_place(_map._selected, Vector2.LEFT)
+		var seen: Array[String] = [_map._selected]
+		for v in [0.2, 0.45, 0.62, 0.8, 0.97, 1.0, 0.98, 1.0, 0.96, 0.99, 0.7, 0.58, 0.61, 0.4, 0.15, -0.12, 0.0]:
+			await _tilt(Vector2(-v, 0.03))
+			if _map._selected != seen.back():
+				seen.append(_map._selected)
+		_check(seen.size() == 2 and seen.back() == expected, "push %d of the stick is one place (%s)" % [push + 1, seen])
+		hops.append(seen.back())
+	_check(hops[0] != hops[1], "and the next push the next one (%s)" % [hops])
+	# A diagonal goes to the place that way, not left or up.
+	_map.select_place("Sanbi")
+	var way := Vector2.ZERO
+	for a in 8:
+		var d := Vector2.RIGHT.rotated(PI / 4.0 * a + PI / 8.0)
+		if _map.next_place("Sanbi", d) != "":
+			way = d
+			break
+	var to: String = _map.next_place("Sanbi", way)
+	for v in [0.3, 0.7, 1.0, 0.5, 0.0]:
+		await _tilt(way * v)
+	_check(way != Vector2.ZERO and _map._selected == to, "a slanted push goes to the place that way (%s, %s)" % [to, _map._selected])
+	# A panel takes the stick, and gives it back only once it rested.
+	_map.select_place("Sanbi")
+	_map._open_sinoi("energy")
+	await _frames(5)
+	await _tilt(Vector2(-1.0, 0.0))
+	TopPanel.find(get_tree()).free()
+	for v in [1.0, 0.97, 1.0]:
+		await _tilt(Vector2(-v, 0.0))
+	_check(_map._selected == "Sanbi", "held while a panel closes: the map stays (%s)" % _map._selected)
+	await _tilt(Vector2.ZERO)
+	# The d-pad: one a press.
+	var next: String = _map.next_place("Sanbi", Vector2.LEFT)
+	await _press(JOY_BUTTON_DPAD_LEFT)
+	_check(_map._selected == next, "the d-pad: one place a press, as before (%s)" % _map._selected)
+	get_tree().root.size = Vector2i(540, 960)
+
+
+## The stick at `at`, both axes, as one report.
+func _tilt(at: Vector2) -> void:
+	for axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+		var e := InputEventJoypadMotion.new()
+		e.axis = axis
+		e.axis_value = at.x if axis == JOY_AXIS_LEFT_X else at.y
+		Input.parse_input_event(e)
+	await _frames(2)
 
 
 func _arrival_day() -> void:

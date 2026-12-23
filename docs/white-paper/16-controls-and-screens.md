@@ -45,6 +45,7 @@ Measured before the change with simulated controller presses at 1280 x 800, on 2
 - **A landed fish packs itself with A:** the backpack opens with the fish already carried, over the first place it fits. A drops it there, and then Done has the selection. B puts it back in the hand, to throw it back.
 - **The map starts in his town** (#1065): the selection is in the town's panel, from Home and from every other screen, on the button he left it by. L1 goes to the map, to choose where to travel, and R1 to Sinoi's battery and cards.
 - **B on the map goes to his town first, then Home** (#1058, #1067). From another place, or while choosing one, the top left button says the town's name instead of Home, and the map glides back to where it was, at the zoom it had.
+- **The left stick hops one place a push** (#1061), towards where it points, slants too. The next hop needs the stick back near the middle. Held, it waits half a second, then goes on about three places a second. The d-pad stays one place a press, and the right stick pans.
 - **What only informs takes no selection:** on another place's panel, the way there and the day he arrives ("Arrives Adrian 66 (27 days)", #1066). Holding the way there still lists its stops and circles.
 - **What's open has the stick** (#1057): behind a panel or a card, the map doesn't hear the controller.
 - **Folder tabs all show their names** (#1060), at the embassy and wherever they're used. Only when the names don't fit at the smallest text (a narrow phone in a long language) do the closed ones shrink to their icons.
@@ -65,6 +66,26 @@ It has a line of its own at the bottom of the screen, and the screen ends above 
 
 One wording for every input: "Pick a zone", not "Tap a zone"; "Put a fish here", not "Drag a fish here". No second set of words for each input.
 
+## The counter
+
+One shape for every place where someone or something is on one side and the choices are on the other (#1070; Deovandski: "look closer to how the four-way tabbed screen does"): the embassy, Home, the tailor, the craft bench, the Nari Gel shop, the goods stall and the restaurant.
+
+- **The picture** with a line or two under it, and the choices as folder tabs. Upright, one stands under the other and they scroll together. On a wide screen the picture stays on the left and the tabs have the right.
+- **The purse** is at the end of the top bar, the same on all of them.
+- **The selection** starts on the first thing to buy or do in the open tab, and goes there again when L1 or R1 turns it. Where A could sign something (the embassy's loan) it waits on the tab.
+- **A badge** on a tab says how many things he can do there now.
+
+| Screen | Tabs |
+| --- | --- |
+| Home | Itanema, Tank, Shelf, Bed. X goes to bed from any of them |
+| Tailor | One for each kind of look sold there: Buttons, Mini-games, Floats and so on |
+| Craft | Clean, For trips, Food, To sell. It opens on the first with something he can make now |
+| Nari gels | One for each gel |
+| Goods | One for each thing sold |
+| Restaurant | Eat here, Take away. Full of energy, it opens on Take away |
+
+The goods stall, the restaurant and the craft bench have nobody drawn behind them yet, so their picture is a counter with what's in the open tab on it.
+
 ## Build order
 
 | Step | What | State |
@@ -75,7 +96,7 @@ One wording for every input: "Pick a zone", not "Tap a zone"; "Put a fish here",
 | 4 | The mouse: point, right click, wheel, side button (`tests/mouse_play.tscn`) | Built |
 | 5 | Phone buttons at least 22 game pixels tall (about 49 dp on a Pixel 8 Pro); small icons keep their size and answer a larger area (`tests/tap_size.tscn`) | Built |
 | | *Deovandski plays it on a Steam Deck, a phone and a computer* | |
-| 6 | Four shapes for the screens, each with a tall and a wide version: story, card, counter, list | After he has played |
+| 6 | Four shapes for the screens, each with a tall and a wide version: story, card, counter, list | Counter built for seven screens (#1070, `tests/shop_tabs.tscn`); the market, the inn, barter and the rest, and the other three shapes, to come |
 | 7 | Slingshot Cast (pull the stick back, A lets fly), Weed Cut (a face button on each strand) and Glow Spear (a cursor twice as fast, one point easier) on a controller; rumble for a bite, a snapped line and a catch, with a switch in Settings | After he has played |
 
 Shake Rub and Slide Guide, the Ready games, stay as they are.
@@ -89,6 +110,7 @@ A screen says what matters on it; `PadInput` and `Prompts` do the rest.
 - `pad_waits() -> bool`: nothing to press yet (the map zooming in, the trip while he fishes).
 - `pad_shortcut() -> Array`: `[words, what it does]`, for X.
 - `add_to_group(PadTabs.GROUP)` and `PadTabs.step(event)` for tabs of a screen's own. `SegmentSwitch` and `FolderTabs` already do it.
+- `ShopFrame` (`scripts/ui/shop_frame.gd`) for a counter: give it a picture, the tabs and what fills them, and it does the layout, the badges and where the selection goes. `CounterArt` is the picture when nobody is drawn, `SheetArt` an animated sheet.
 - `no_pad_focus` on what a controller reaches another way (the map's + and -, the stalls).
 - `prompts()` only when a screen's buttons do something of their own.
 - `hover_info() -> Dictionary` on a control that draws several things (the backpack), for the mouse's card. Everything with an `Explain` or a tooltip has one already.

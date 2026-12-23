@@ -1495,6 +1495,9 @@ msgid "Bait on the hook: %d bite left."
 msgid_plural "Bait on the hook: %d bites left."
 msgstr[0] "เหยื่อบนตะขอ: เหลืออีก %d ครั้ง"
 
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr "เหยื่อ อุปกรณ์ และเครื่องรางที่ทำงานเองตอนออกตกปลาหรือบนถนน"
+
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
 msgstr "ใส่เหยื่อ %s แล้ว: ปลาของมันติดเบ็ดได้มากขึ้น กู้ขึ้นได้ตั้งแต่พรุ่งนี้ ภายใน %d วัน"
@@ -1575,6 +1578,9 @@ msgstr "จังหวะ %d จาก %d"
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "โน้ตตามจังหวะ"
+
+msgid "Bed"
+msgstr "เตียง"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
@@ -2342,6 +2348,9 @@ msgstr "วงที่ %d จาก %d, %s ถึง %s"
 msgid "Clash!"
 msgstr "ชนกัน!"
 
+msgid "Clean"
+msgstr "ชำแหละ"
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "ชำแหละปลาทุกชนิดที่มีชิ้นส่วน"
@@ -2676,6 +2685,9 @@ msgstr "เหยื่อปลอมช่างสงสัย"
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
 msgstr "ข้ามกระแสน้ำ"
+
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
+msgstr "หั่นปลาเป็นปลาป่นกับชิ้นส่วนต่าง ๆ หรือแยกชิ้นสมบัติ"
 
 msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
 msgstr "ชำแหละปลาหนึ่งตัวเป็นปลาป่นกับชิ้นส่วน รวมกันแล้วมีค่ามากกว่าปลาทั้งตัวนิดหน่อย"
@@ -3377,11 +3389,18 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "กินที่นี่เพื่อเติมพลังทันที หรือซื้อของว่างไว้ตกปลาครั้งหน้า"
 
 #, c-format
+msgid "Eat here: %s"
+msgstr "กินที่นี่: %s"
+
+#, c-format
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "กินระหว่างตกปลา: พลัง +%d%%"
 
 msgid "Eat the bait"
 msgstr "กินเหยื่อ"
+
+msgid "Eaten on the spot: his energy back now."
+msgstr "กินตรงนั้นเลย: พลังงานกลับมาทันที"
 
 msgid "eBooks on Amazon"
 msgstr "อีบุ๊กบน Amazon"
@@ -3973,6 +3992,9 @@ msgstr "ตามเลน"
 msgid "Follow the spine."
 msgstr "ไล่ตามกระดูกสันหลัง"
 
+msgid "Food"
+msgstr "อาหาร"
+
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
 msgstr "อาหารแป้งเปียก"
@@ -3980,6 +4002,9 @@ msgstr "อาหารแป้งเปียก"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "โรงเตี๊ยมแบ่งอาหาร"
+
+msgid "For trips"
+msgstr "ใช้เดินทาง"
 
 #. data/road_events.json: wild_steen: a choice (a button)
 msgid "Forage for Steen"
@@ -4525,6 +4550,9 @@ msgstr "ไปที่นี่ หมุนรอกเพื่อเลื�
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
 msgstr "ไปวอเตอร์ฟอลล์"
+
+msgid "Goes in the backpack, to eat on a fishing trip."
+msgstr "ใส่กระเป๋าเป้ไว้กินตอนออกตกปลา"
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -5469,6 +5497,9 @@ msgstr "ตะเกียงโฮตาซอล"
 
 msgid "How he travels"
 msgstr "วิธีเดินทาง"
+
+msgid "How she is, and gifts for her from your backpack."
+msgstr "เธอเป็นอย่างไรบ้าง และของขวัญให้เธอจากกระเป๋าเป้"
 
 msgid "Howdy there partner!"
 msgstr "หวัดดี เพื่อนยาก!"
@@ -9434,6 +9465,9 @@ msgstr "เธอจดบันทึกแล้วจ่ายเงินใ
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "เธอดึงมือซีนอย: ฟิงเกอร์เค้กจากวอเตอร์ฟอลล์ นะ นะ!"
 
+msgid "Shelf"
+msgstr "ชั้น"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s แวววาว"
@@ -9750,6 +9784,9 @@ msgstr "นอนข้างนอก"
 msgid "Sleep rough (free)"
 msgstr "นอนกลางแจ้ง (ฟรี)"
 
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr "นอนถึงเช้า: วันใหม่ และพลังงานกลับมา"
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "ไกด์สไลด์"
@@ -9841,6 +9878,9 @@ msgstr "พวกลักลอบขนของ"
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "พวกลักลอบขนของอยากได้ลูกบอลสักหน่อย เพื่อให้ซีนอยลืมว่าเคยเห็นพวกมัน"
+
+msgid "Snacks and drinks that give energy back."
+msgstr "ของว่างและเครื่องดื่มที่คืนพลังงาน"
 
 msgid "Snacks in your backpack"
 msgstr "ขนมในกระเป๋าเป้"
@@ -10490,6 +10530,10 @@ msgstr "แยก: %s"
 msgid "Take away"
 msgstr "ซื้อกลับ"
 
+#, c-format
+msgid "Take away: %s"
+msgstr "ซื้อกลับ: %s"
+
 msgid "Take care of Itanema on the go!"
 msgstr "ดูแลอิตาเนมาระหว่างเดินทางด้วยนะ!"
 
@@ -10558,6 +10602,9 @@ msgstr "พันกัน!"
 
 msgid "Tangled!"
 msgstr "พันกันแล้ว!"
+
+msgid "Tank"
+msgstr "ตู้ปลา"
 
 msgid "Tap"
 msgstr "แตะ"
@@ -11584,6 +11631,9 @@ msgstr "โรงเตี๊ยมไปนอน"
 msgid "To review"
 msgstr "รอตรวจ"
 
+msgid "To sell"
+msgstr "ไว้ขาย"
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "จะร่วมแข่งก็แค่ตกปลาที่นั่นในวันนั้น ไม่ต้องสมัคร ไม่มีค่าธรรมเนียม"
 
@@ -12327,6 +12377,9 @@ msgstr "อิ่มท้อง"
 msgid "Well rested"
 msgstr "พักผ่อนเต็มที่"
 
+msgid "What are you after?"
+msgstr "อยากได้อะไร?"
+
 msgid "What can Forway do for you?"
 msgstr "ฟอร์เวย์ช่วยอะไรได้บ้าง"
 
@@ -12672,6 +12725,9 @@ msgstr "มูลค่า %s"
 #, c-format
 msgid "Worth about %s"
 msgstr "มีค่าประมาณ %s"
+
+msgid "Worth more made than what goes into them."
+msgstr "ทำเสร็จแล้วมีค่ากว่าของที่ใส่ลงไป"
 
 msgid "Worth nothing."
 msgstr "ไม่มีค่าอะไร"

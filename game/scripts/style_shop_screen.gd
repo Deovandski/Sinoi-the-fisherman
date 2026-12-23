@@ -18,57 +18,23 @@ extends Control
 
 var _save: Dictionary
 var _place := ""
-var _box: VBoxContainer
-var _purse: Money
-var _note: Label
-var _tailor: Sheet
-var _art: Control
-var _t := 0.0
+var _frame: ShopFrame
+var _box: VBoxContainer   # the open tab, while it fills
+var _note := ""
 
 
 func _ready() -> void:
 	theme = UiTheme.build()
 	_save = get_node("/root/SaveManager").data
 	_place = str(_save.get("location", Travel.start()))
-	var bg := ColorRect.new()
-	bg.color = Color("1f1a2b")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
-	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
-	var title := UiParts.line(tr("Tailor shop"), 9, Color("ffd166"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(title)
-	_purse = Money.new(0, 8, Color("ffd166"))
-	top.add_child(_purse)
-
+	_frame = ShopFrame.new(tr("Tailor shop"), tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn"), Color("ffd166"), Color("1f1a2b"))
+	_frame.fill = _fill
+	add_child(_frame)
 	# The tailor at her table, at twice the size, and her sign (#658).
-	_tailor = Sheet.open(Styles.tailor_sheet(_place))
 	var band := HBoxContainer.new()
-	band.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	band.offset_top = 17
-	band.offset_bottom = 113
-	band.offset_left = 4
-	band.offset_right = -4
-	TapSize.under_bar(band)
 	band.add_theme_constant_override("separation", 6)
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(band)
-	_art = Control.new()
-	_art.custom_minimum_size = Vector2(96, 96)
-	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_art.draw.connect(func():
-		if _tailor != null:
-			_art.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
-			_tailor.draw(_art, _tailor.frame_at("sew", _t), Vector2.ZERO))
-	band.add_child(_art)
+	band.add_child(SheetArt.new(Styles.tailor_sheet(_place), "sew"))
 	var sign := PanelContainer.new()
 	var sign_style := StyleBoxFlat.new()
 	sign_style.bg_color = Color("101d2c")
@@ -76,65 +42,48 @@ func _ready() -> void:
 	sign_style.set_border_width_all(1)
 	sign_style.set_content_margin_all(4)
 	sign.add_theme_stylebox_override("panel", sign_style)
-	sign.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	sign.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	sign.add_child(UiParts.line(tr("Tailor"), 9, Color("feae34")))
+	var word := UiParts.line(tr("Tailor"), 9, Color("feae34"))
+	word.custom_minimum_size.x = 32
+	sign.add_child(word)
 	band.add_child(sign)
-
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 6
-	scroll.offset_right = -6
-	scroll.offset_top = 114
-	scroll.offset_bottom = -4
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 4)
-	scroll.add_child(_box)
+	_frame.picture(band)
 	_build()
 
 
-func _process(delta: float) -> void:
-	_t += delta
-	if _art.is_visible_in_tree():
-		_art.queue_redraw()
+func pad_first() -> Control:
+	return _frame.first()
 
 
+## A tab for each kind of look sold here (issue #1070).
 func _build() -> void:
-	for child in _box.get_children():
-		_box.remove_child(child)
-		child.queue_free()
-	_purse.amount = int(_save.get("pearls", 0))
-	_box.add_child(UiParts.paragraph(tr("New looks, paid in balls. They don't take up backpack space, and you can switch back any time."), 7, Color("c9dbe4")))
-	_note = UiParts.paragraph("", 7, Color("e43b44"))
-	_note.visible = false
-	_box.add_child(_note)
-	var first: Button = null
-	var kind := ""
+	_frame.clear_side()
+	if _note != "":
+		_frame.say(_note, Color("e43b44"))
+	_frame.say(tr("New looks, paid in balls. They don't take up backpack space, and you can switch back any time."), Color("c9dbe4"), 7)
+	var kinds := []
+	for style in Styles.shown_at(_place):
+		if not kinds.has(str(style.kind)):
+			kinds.append(str(style.kind))
+	_frame.show_tabs(kinds.map(func(k): return {"id": k, "icon": Styles.kind_icon(k), "text": Styles.kind_name(k), "color": Color("ffd166")}))
+
+
+func _fill(kind: String, body: VBoxContainer) -> void:
+	_box = body
+	var first := true
 	for style in Styles.shown_at(_place):
 		if str(style.kind) != kind:
-			kind = str(style.kind)
-			_box.add_child(UiParts.line(Styles.kind_name(kind), 9, Color("ffd166")))
-		var b := _style(style)
-		if first == null and b != null and not b.disabled:
-			first = b
-	var pad := get_node_or_null("/root/PadInput")
-	if first != null and pad != null and pad.uses_buttons():
-		first.grab_focus.call_deferred()
+			continue
+		if not first:
+			_box.add_child(ShopFrame.rule())
+		first = false
+		_style(style)
 
 
 ## One style: its name and line, and a button in its own look: Buy, Use or
 ## In use.
-func _style(style: Dictionary) -> Button:
+func _style(style: Dictionary) -> void:
 	var id := str(style.id)
-	var rule := ColorRect.new()
-	rule.color = Color("3a4466")
-	rule.custom_minimum_size = Vector2(0, 1)
-	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_box.add_child(rule)
 	_box.add_child(UiParts.line(tr(str(style.name)), 9, Color("eef6fa")))
 	_box.add_child(UiParts.paragraph(tr(str(style.get("about", ""))), 7, Color("c0cbdc")))
 	var b: Button
@@ -160,14 +109,15 @@ func _style(style: Dictionary) -> Button:
 		_box.add_child(row)
 	else:
 		_box.add_child(b)
-	return b
+	b.set_meta("pad_id", id)
 
 
 func _buy(id: String) -> void:
 	if not Styles.buy(_save, id):
-		_note.text = tr("Not enough balls.")
-		_note.visible = true
+		_note = tr("Not enough balls.")
+		_build()
 		return
+	_note = ""
 	Styles.use(_save, id)
 	Sound.play("coin")
 	_saved()

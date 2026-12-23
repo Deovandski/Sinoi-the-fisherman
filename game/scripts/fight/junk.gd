@@ -164,7 +164,7 @@ static func shop_at(place: String) -> Array:
 		var places: Array = shop[item].get("places", [])
 		if places.has(place) or places.has("*"):   # "*": every market (Grubs, issue #938)
 			out.append({"item": str(item), "pearls": int(shop[item].get("pearls", 1))})
-	out.sort_custom(func(a, b): return TranslationServer.translate(str(entry(a.item).get("name", ""))) < TranslationServer.translate(str(entry(b.item).get("name", ""))))
+	out.sort_custom(func(a, b): return str(TranslationServer.translate(str(entry(a.item).get("name", "")))) < str(TranslationServer.translate(str(entry(b.item).get("name", "")))))   # str(): StringNames don't sort by their letters
 	return out
 
 

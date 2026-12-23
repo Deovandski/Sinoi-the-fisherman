@@ -2,7 +2,8 @@ class_name GoodsShopPanel
 extends Control
 ## A market's goods to carry (issue #753; junk.json rules "shop"): Sanbi
 ## Salt at Sanbi, for salting fish and roe at the craft bench. Each with its
-## price and a Buy button; it goes in the backpack. Back closes it.
+## price and a Buy button; it goes in the backpack. A tab for each on the
+## shops' shared shape (ShopFrame, issue #1070). Back closes it.
 ##
 ##   var panel := GoodsShopPanel.open(self, "Sanbi")
 ##   panel.closed.connect(func(): ...)
@@ -12,7 +13,7 @@ signal closed
 var place := ""
 var _save: Dictionary
 var _bag: Backpack
-var _box: VBoxContainer
+var _frame: ShopFrame
 var _note := ""
 
 
@@ -31,34 +32,12 @@ func _ready() -> void:
 	theme = UiTheme.build()
 	_save = get_node("/root/SaveManager").data
 	_bag = Bags.backpack(_save.play)
-	var bg := ColorRect.new()
-	bg.color = Color("16202a")
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
-	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Back"), close))
-	top.add_child(UiParts.line(tr("Goods"), 9, Color("f3e3b3")))
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 18
-	scroll.offset_bottom = -2
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 4)
-	scroll.add_child(_box)
+	_frame = ShopFrame.new(tr("Goods"), tr("< Back"), close, Color("f3e3b3"), Color("16202a"))
+	_frame.fill = _fill
+	add_child(_frame)
+	var counter := CounterArt.new()
+	counter.show_things(Junk.shop_at(place).map(func(s): return FishCatalog.art(str(s.item), 16)))
+	_frame.picture(counter)
 	move_to_front()
 	_build()
 
@@ -69,51 +48,29 @@ func close() -> void:
 	queue_free()
 
 
+func pad_first() -> Control:
+	return _frame.first()
+
+
 func _build() -> void:
-	for c in _box.get_children():
-		_box.remove_child(c)
-		c.queue_free()
-	if _note != "":
-		_box.add_child(UiParts.paragraph(_note, 8, Color("ffd166")))
-	_box.add_child(Money.text(tr("Purse: %s"), [int(_save.get("pearls", 0))], 7, Color("ffd166")))
-	for s in Junk.shop_at(place):
-		_box.add_child(_card(s))
+	_frame.clear_side()
+	_frame.say(_note if _note != "" else tr("What are you after?"), Color("ffd166") if _note != "" else Color("d7e6ec"))
+	_frame.show_tabs(Junk.shop_at(place).map(func(s): return {"id": str(s.item), "icon": FishCatalog.art(str(s.item), 16), "text": tr(str(Junk.entry(str(s.item)).get("name", s.item)))}))
 
 
-func _card(s: Dictionary) -> PanelContainer:
-	var item := str(s.item)
+## One good: what it is, how many he has and Buy.
+func _fill(item: String, body: VBoxContainer) -> void:
 	var e := Junk.entry(item)
-	var card := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("1f2c38")
-	style.border_color = Color("5a8a9c")
-	style.set_border_width_all(1)
-	style.set_content_margin_all(4)
-	card.add_theme_stylebox_override("panel", style)
-	card.set_meta("goods", item)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 2)
-	card.add_child(col)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 4)
-	var pic := TextureRect.new()
-	pic.texture = FishCatalog.art(item, 16)
-	pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	pic.custom_minimum_size = Vector2(16, 16)
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	head.add_child(pic)
-	var name := UiParts.line(tr(str(e.get("name", item))), 9, Color("f3e3b3"))
-	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(name)
-	col.add_child(head)
-	col.add_child(UiParts.paragraph(tr(str(e.get("lore", ""))), 7, Color("9fc3d6")))
 	var held := _bag.fish().filter(func(p): return str(p.item) == item).size()
-	col.add_child(UiParts.paragraph(tr("In your backpack: %d") % held, 7, Color("c0cbdc")))
-	var b := Money.button(tr("Buy: %s"), [int(s.pearls)], func(): _buy(item), 8)
-	b.disabled = int(_save.get("pearls", 0)) < int(s.pearls)
+	body.set_meta("goods", item)
+	body.add_child(ShopFrame.heading(FishCatalog.art(item, 16), tr(str(e.get("name", item)))))
+	body.add_child(UiParts.paragraph(tr(str(e.get("lore", ""))), 7, Color("9fc3d6")))
+	body.add_child(UiParts.paragraph(tr("In your backpack: %d") % held, 7, Color("c0cbdc")))
+	var pearls := int(Junk.shop_at(place).filter(func(s): return str(s.item) == item)[0].pearls)
+	var b := Money.button(tr("Buy: %s"), [pearls], func(): _buy(item), 8)
+	b.disabled = int(_save.get("pearls", 0)) < pearls
 	b.set_meta("buy", item)
-	col.add_child(b)
-	return card
+	body.add_child(b)
 
 
 func _buy(item: String) -> void:

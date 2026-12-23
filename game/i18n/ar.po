@@ -1525,6 +1525,9 @@ msgstr[3] "الطُّعم على الصنارة: بقيت %d عضّات."
 msgstr[4] "الطُّعم على الصنارة: بقيت %d عضّة."
 msgstr[5] "الطُّعم على الصنارة: بقيت %d عضّة."
 
+msgid "Bait, gear and charms that work by themselves on a trip or on the road."
+msgstr "طُعوم ومعدات وتمائم تعمل من تلقاء نفسها في رحلة صيد أو على الطريق."
+
 #, c-format
 msgid "Baited with %s: its fish fill more of the hooks. Run it from tomorrow, for %d days."
 msgstr "بطُعم %s: أسماكه تملأ مزيدًا من الصنانير. اسحبه بدءًا من الغد، خلال %d أيام."
@@ -1605,6 +1608,9 @@ msgstr "النبضة %d من %d"
 #. data/fight_modes.json: beat_notes.name
 msgid "Beat Notes"
 msgstr "نغمات الإيقاع"
+
+msgid "Bed"
+msgstr "السرير"
 
 #. data/gear.json: camp_bedroll.name
 msgid "Bedroll"
@@ -2372,6 +2378,9 @@ msgstr "الدائرة %d من %d، من %s إلى %s"
 msgid "Clash!"
 msgstr "تصادم!"
 
+msgid "Clean"
+msgstr "تنظيف"
+
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "نظّف كل نوع من السمك له أجزاء."
@@ -2706,6 +2715,9 @@ msgstr "طُعم الفضول"
 #. data/fight_modes.json: current_crossing.name
 msgid "Current Crossing"
 msgstr "عبور التيار"
+
+msgid "Cut a fish into Fish Meal and its parts, or take a treasure apart."
+msgstr "قطّع سمكة إلى مسحوق السمك وأجزائها، أو فكّ كنزًا."
 
 msgid "Cut a fish into Fish Meal and its parts, worth a bit more than the whole fish between them."
 msgstr "قطّع سمكة إلى مسحوق السمك وأجزائها، وقيمتها معًا أعلى قليلًا من السمكة كاملة."
@@ -3567,11 +3579,18 @@ msgid "Eat here for energy now, or take a snack for the next fishing trip."
 msgstr "كُل هنا لتستعيد الطاقة الآن، أو خذ وجبة خفيفة لرحلة الصيد القادمة."
 
 #, c-format
+msgid "Eat here: %s"
+msgstr "كُل هنا: %s"
+
+#, c-format
 msgid "Eat it during a trip: +%d%% energy."
 msgstr "كُله أثناء الرحلة: +%d%% طاقة."
 
 msgid "Eat the bait"
 msgstr "كُل الطُّعم"
+
+msgid "Eaten on the spot: his energy back now."
+msgstr "تؤكل في المكان: تعود طاقته الآن."
 
 msgid "eBooks on Amazon"
 msgstr "الكتب الإلكترونية على أمازون"
@@ -4168,6 +4187,9 @@ msgstr "اتبع المسار"
 msgid "Follow the spine."
 msgstr "اتبع العمود الفقري."
 
+msgid "Food"
+msgstr "طعام"
+
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
 msgstr "عجينة طعام"
@@ -4175,6 +4197,9 @@ msgstr "عجينة طعام"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "نُزل تقاسم الطعام"
+
+msgid "For trips"
+msgstr "للرحلات"
 
 #. data/road_events.json: wild_steen: a choice (a button)
 msgid "Forage for Steen"
@@ -4720,6 +4745,9 @@ msgstr "اذهب إلى هذا المكان. أدر البكرة لتختار ا
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
 msgstr "اذهب إلى ووترفول"
+
+msgid "Goes in the backpack, to eat on a fishing trip."
+msgstr "توضع في حقيبة الظهر، لتؤكل في رحلة صيد."
 
 #. data/styles.json: gold_blanket.name (a look sold at a style shop)
 msgid "Gold blanket"
@@ -5699,6 +5727,9 @@ msgstr "فانوس هوتاسول"
 
 msgid "How he travels"
 msgstr "كيف يسافر"
+
+msgid "How she is, and gifts for her from your backpack."
+msgstr "كيف حالها، وهدايا لها من حقيبة ظهرك."
 
 msgid "Howdy there partner!"
 msgstr "أهلًا يا صاحبي!"
@@ -9724,6 +9755,9 @@ msgstr "تدوّن ملاحظاتها وتدفع لك. +%d خبرة."
 msgid "She tugs at Sinoi's hand: Finger Cakes from Waterfall, please!"
 msgstr "تشدّ يد سينوي: فينغر كيك من ووترفول، أرجوك!"
 
+msgid "Shelf"
+msgstr "الرف"
+
 #, c-format
 msgid "Shiny %s"
 msgstr "%s لامعة"
@@ -10050,6 +10084,9 @@ msgstr "نَم في الخارج."
 msgid "Sleep rough (free)"
 msgstr "النوم في العراء (مجانًا)"
 
+msgid "Sleep until morning: a new day, and his energy back."
+msgstr "نَم حتى الصباح: يوم جديد، وتعود طاقته."
+
 #. data/fight_modes.json: slide_guide.name
 msgid "Slide Guide"
 msgstr "دليل الانزلاق"
@@ -10146,6 +10183,9 @@ msgstr "مهرّبون"
 #. data/road_events.json: smugglers.text (an event on the road; kid friendly, plain words)
 msgid "Smugglers want some balls to make sure Sinoi forgets he saw them."
 msgstr "مهرّبون يريدون بعض الكرات لينسى سينوي أنه رآهم."
+
+msgid "Snacks and drinks that give energy back."
+msgstr "وجبات خفيفة ومشروبات تعيد الطاقة."
 
 msgid "Snacks in your backpack"
 msgstr "وجبات خفيفة في حقيبة الظهر"
@@ -10795,6 +10835,10 @@ msgstr "فكّ: %s"
 msgid "Take away"
 msgstr "سفري"
 
+#, c-format
+msgid "Take away: %s"
+msgstr "سفري: %s"
+
 msgid "Take care of Itanema on the go!"
 msgstr "اعتنِ بإيتانيما وأنت في الطريق!"
 
@@ -10863,6 +10907,9 @@ msgstr "تشابك!"
 
 msgid "Tangled!"
 msgstr "تشابك!"
+
+msgid "Tank"
+msgstr "الحوض"
 
 msgid "Tap"
 msgstr "انقر"
@@ -11894,6 +11941,9 @@ msgstr "نُزل إلى الفراش"
 msgid "To review"
 msgstr "للمراجعة"
 
+msgid "To sell"
+msgstr "للبيع"
+
 msgid "To take part, fish there on the day. No sign-up, no fee."
 msgstr "للمشاركة، اصطد هناك في ذلك اليوم. بلا تسجيل ولا رسوم."
 
@@ -12642,6 +12692,9 @@ msgstr "شبعان"
 msgid "Well rested"
 msgstr "مرتاح تمامًا"
 
+msgid "What are you after?"
+msgstr "عمّ تبحث؟"
+
 msgid "What can Forway do for you?"
 msgstr "بماذا تخدمك فورواي؟"
 
@@ -12997,6 +13050,9 @@ msgstr "قيمته %s"
 #, c-format
 msgid "Worth about %s"
 msgstr "تساوي نحو %s"
+
+msgid "Worth more made than what goes into them."
+msgstr "قيمتها بعد صنعها أكبر مما يدخل فيها."
 
 msgid "Worth nothing."
 msgstr "لا قيمة له."
