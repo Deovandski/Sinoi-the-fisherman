@@ -44,6 +44,13 @@ static func dish(id: String) -> Dictionary:
 	return {}
 
 
+## The dish's 16 px picture (issue #1072), eaten here or taken away: the
+## illustrator's when it exists, else the placeholder (null for an unknown one).
+static func icon(d: Dictionary) -> Texture2D:
+	var kind := str(d.get("icon", ""))
+	return Art.tex("res://assets/placeholder/food/food_%s_icon16.png" % kind) if kind != "" else null
+
+
 ## A snack he made at the craft bench (issue #753: Salted Sabala, Roasted
 ## Greenbread Beans, Cocona Water, Gosutam Flesh): a junk item whose "use" is "food".
 static func is_made_snack(item: String) -> bool:

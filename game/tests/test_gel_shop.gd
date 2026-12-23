@@ -10,6 +10,7 @@ var _failures := 0
 
 func _init() -> void:
 	_test_places()
+	_test_vendor()
 	_test_prices()
 	_test_buy()
 	_test_night_gel()
@@ -42,6 +43,28 @@ func _test_places() -> void:
 	for g in GelShop.gels():
 		_check(Junk.is_junk(str(g.item)) and str(Junk.entry(str(g.item)).get("use", "")) != "", "%s is an item he uses by himself" % str(g.id))
 	_check(Crafting.recipe("rakuja_gel").is_empty(), "he can't craft a nari gel")
+
+
+## Every shop has its vendor (issue #1071), in the town's colours: a loop that
+## plays, and a still frame for Reduce flashing and motion.
+func _test_vendor() -> void:
+	for place in GelShop.config().get("places", []):
+		var sheet := Sheet.open(Styles.gel_vendor_sheet(str(place)))
+		_check(sheet != null and sheet.size == Vector2(72, 52) and sheet.tags.has(GelVendorArt.TAG), "%s's vendor has a 72 x 52 sheet with its tag" % place)
+	_check(Styles.gel_vendor_sheet("Sanbi") != Styles.gel_vendor_sheet("Freeish"), "each region its own colours")
+	var art := GelVendorArt.new("Sanbi")
+	var calm := AccessSettings.calm
+	AccessSettings.calm = false
+	var seen := {}
+	for i in 40:
+		art._t = i * 0.05
+		seen[art.frame()] = true
+	_check(seen.size() == 8, "all eight frames play (%d)" % seen.size())
+	AccessSettings.calm = true
+	art._t = 0.0
+	_check(art.frame() == GelVendorArt.STILL, "still with Reduce flashing and motion")
+	AccessSettings.calm = calm
+	art.free()
 
 
 func _test_prices() -> void:

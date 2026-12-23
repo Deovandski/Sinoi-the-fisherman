@@ -102,9 +102,10 @@ func _card(d: Dictionary) -> PanelContainer:
 	card.add_child(col)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 3)
-	if bool(d.get("take", false)):
+	var art := Food.icon(d)   # every dish has one, eaten here or taken away (#1072)
+	if art != null:
 		var pic := TextureRect.new()
-		pic.texture = Gear.icon(Food.PREFIX + str(d.id))
+		pic.texture = art
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		head.add_child(pic)

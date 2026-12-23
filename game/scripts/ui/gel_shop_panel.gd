@@ -16,6 +16,7 @@ var _save: Dictionary
 var _bag: Backpack
 var _box: VBoxContainer
 var _note := ""
+var _vendor: GelVendorArt
 
 
 static func open(from: Node, at: String) -> GelShopPanel:
@@ -72,7 +73,12 @@ func close() -> void:
 
 
 func _build() -> void:
+	if _vendor == null:   # who's behind the counter (#1071); kept when the list is built again, so the loop runs on
+		_vendor = GelVendorArt.new(place)
+		_box.add_child(_vendor)
 	for c in _box.get_children():
+		if c == _vendor:
+			continue
 		_box.remove_child(c)
 		c.queue_free()
 	_box.add_child(UiParts.paragraph(tr("Nari gels, made here. Bring the ingredient and the shop makes it for less."), 7, Color("c0cbdc")))

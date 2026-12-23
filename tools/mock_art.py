@@ -419,7 +419,34 @@ def build_gear():
 
 
 # --- Take-away food (issue #712) ---------------------------------------------------------
-# A few 16 px pictures by kind (restaurants.json 'icon'): each dish says which it looks like.
+# A 16 px picture per dish (restaurants.json 'icon'). The ones eaten on the spot have theirs since issue #1072,
+# after the World Lore's own words and reference pictures (City.md and Kingdoms.md, Food/Drink).
+
+def _bowl(img, food, light, bowl="wood", shade="wood_dk"):
+    ellipse(img, 7.5, 7, 6, 2.6, food)                 # what's in it, seen a little from above
+    ellipse(img, 7, 6.4, 3.4, 1, light)
+    for y, x0 in ((8, 2), (9, 2), (10, 3), (11, 4), (12, 5)):
+        rect(img, x0, y, 15 - x0, y, bowl)
+        rect(img, 13 - x0, y, 15 - x0, y, shade)
+    rect(img, 3, 8, 12, 8, food)
+    rect(img, 5, 13, 10, 13, shade)
+
+
+def _dish_plate(img):
+    ellipse(img, 7.5, 11, 6.5, 2.6, "grey_lt")
+    ellipse(img, 7.5, 10.6, 5.4, 1.8, "white")
+
+
+def _mug(img, body, shade, drink, foam):
+    rect(img, 3, 5, 10, 13, body)
+    rect(img, 9, 5, 10, 13, shade)
+    rect(img, 4, 7, 7, 11, drink)
+    rect(img, 11, 7, 12, 7, body)                      # the handle
+    rect(img, 11, 11, 12, 11, body)
+    rect(img, 13, 8, 13, 10, body)
+    ellipse(img, 6.5, 4, 4, 1.8, foam)
+    put(img, 3, 6, foam); put(img, 4, 6, foam); put(img, 8, 6, foam)
+
 
 def food_icon(kind):
     img = new(16, 16)
@@ -459,16 +486,140 @@ def food_icon(kind):
         rect(img, 5, 3, 10, 4, "wood")
         for y in (6, 9):
             ellipse(img, 7.5, y, 1.6, 1.2, "white")
+    elif kind == "worm_skewer":  # Purplebread with Sandworm: fruit and meat on a stick
+        line(img, 2, 13, 13, 2, "wood")
+        for k, c in enumerate(("purple", "tan", "purple", "tan")):
+            x, y = 5 + 2 * k, 10 - 2 * k
+            disc(img, x, y, 1.6, c)
+            put(img, x, y - 1, "pink" if c == "purple" else "sand")
+    elif kind == "sanbi_beer":   # golden Carbey beer, a drop of fish oil shining on the foam
+        _mug(img, "wood", "wood_dk", "gold", "white")
+        put(img, 7, 3, "cyan"); put(img, 5, 9, "yellow"); put(img, 6, 8, "yellow")
+    elif kind == "bread_beer":   # cheap and cloudy, crumbs floating in it
+        _mug(img, "grey", "grey_dk", "rust", "sand")
+        put(img, 5, 3, "wood"); put(img, 8, 4, "wood"); put(img, 5, 9, "tan"); put(img, 7, 8, "tan")
+    elif kind == "fihi_stew":    # Fihi in yellow-green Rakuja juice
+        _bowl(img, "gold", "yellow")
+        ellipse(img, 6, 6, 2.4, 1.1, "orange_dk")
+        ellipse(img, 10, 7, 1.7, 0.9, "orange_dk")
+        put(img, 5, 5, "tan"); put(img, 8, 5, "green"); put(img, 12, 7, "green"); put(img, 3, 7, "green")
+    elif kind == "fried_fish":   # breaded fish, a little bowl of Basi Pulp, a heap of Cadioca
+        _dish_plate(img)
+        ellipse(img, 6, 5, 4, 2, "orange")              # the breaded fish, its tail and its eye
+        rect(img, 4, 3, 8, 3, "gold")
+        poly(img, [(9, 5), (13, 2), (13, 8)], "orange_dk")
+        rect(img, 3, 7, 8, 7, "rust")
+        put(img, 3, 5, "ink"); put(img, 6, 5, "gold"); put(img, 8, 6, "gold")
+        ellipse(img, 4.5, 10.4, 2.4, 1.4, "sand")       # Cadioca
+        put(img, 4, 10, "yellow")
+        rect(img, 9, 10, 13, 12, "wood")                # Basi Pulp in its little bowl
+        ellipse(img, 11, 10, 2.4, 1, "purple")
+        put(img, 10, 10, "pink")
+    elif kind == "basi":         # thick purple paste, a spoon standing in it
+        _bowl(img, "purple", "pink", "tan", "wood")
+        line(img, 9, 6, 12, 1, "grey_lt")
+        put(img, 4, 7, "plum_dk"); put(img, 6, 8, "plum_dk")
+    elif kind == "floater":      # a drink in a Cocona shell, on the stream
+        ellipse(img, 7.5, 9, 5, 4.4, "wood_dk")
+        rect(img, 1, 3, 14, 6, CLEAR)
+        ellipse(img, 7.5, 7, 5, 1.6, "sand")
+        ellipse(img, 7.5, 7, 3.8, 0.9, "pink_lt")
+        line(img, 9, 6, 11, 1, "green")                # a reed to drink through
+        put(img, 5, 10, "wood"); put(img, 7, 11, "wood")
+        rect(img, 1, 12, 14, 13, "blue")
+        for x in (2, 6, 11):
+            rect(img, x, 12, x + 1, 12, "cyan")
+    elif kind == "nose":         # a Bagarisa's nose under melted cheese
+        _dish_plate(img)
+        ellipse(img, 7.5, 7, 4.8, 4, "pink_lt")
+        ellipse(img, 7.5, 8, 3.4, 2.2, "pink")
+        rect(img, 5, 7, 6, 9, "plum_dk"); rect(img, 9, 7, 10, 9, "plum_dk")
+        ellipse(img, 7.5, 4, 4.2, 1.5, "yellow")
+        put(img, 3, 6, "yellow"); put(img, 12, 6, "yellow"); put(img, 12, 7, "gold"); put(img, 7, 6, "gold")
+    elif kind == "black_mead":   # a dark bottle with a pale label, a glass poured beside it
+        rect(img, 8, 5, 13, 13, "plum_dk")
+        rect(img, 10, 2, 11, 4, "plum_dk")
+        rect(img, 10, 1, 11, 1, "wood")
+        rect(img, 8, 7, 13, 10, "sand")
+        rect(img, 9, 8, 12, 8, "ink"); rect(img, 10, 9, 11, 9, "gold")
+        rect(img, 2, 6, 5, 10, "grey_lt")
+        rect(img, 2, 7, 5, 9, "red_dk")
+        rect(img, 3, 11, 4, 12, "grey_lt"); rect(img, 2, 13, 5, 13, "grey_lt")
+    elif kind == "sweetlake_water":  # a bone wood bottle with a blue label, a sting and a flower on it
+        rect(img, 5, 5, 10, 13, "sand")
+        rect(img, 6, 3, 9, 4, "sand")
+        rect(img, 6, 1, 9, 2, "blue_dk")
+        rect(img, 5, 6, 10, 11, "blue")
+        rect(img, 10, 6, 10, 11, "blue_dk")
+        put(img, 6, 7, "yellow"); put(img, 7, 7, "ink"); put(img, 8, 7, "yellow")
+        disc(img, 8, 10, 1, "pink_lt"); put(img, 8, 10, "yellow")
+        put(img, 5, 12, "white")
+    elif kind == "ramen":        # noodles, meat and an egg, steam off the geyser
+        _bowl(img, "orange", "gold", "red", "red_dk")
+        for x in range(3, 9, 2):                       # noodles
+            line(img, x, 6, x + 1, 8, "yellow")
+        ellipse(img, 10.5, 6, 1.9, 1.2, "white"); put(img, 10, 6, "gold")
+        rect(img, 7, 6, 8, 7, "rust")
+        for x in (4, 8, 12):
+            put(img, x, 1, "white"); put(img, x + 1, 2, "white"); put(img, x, 3, "white")
+    elif kind == "filet":        # a tall filet wrapped in bacon, on mashed Cadioca
+        _dish_plate(img)
+        ellipse(img, 7.5, 10, 5, 1.6, "sand")
+        rect(img, 4, 5, 11, 9, "red_dk")
+        rect(img, 4, 6, 11, 6, "pink_lt"); rect(img, 4, 8, 11, 8, "pink_lt")
+        ellipse(img, 7.5, 5, 3.9, 1.6, "rust")
+        put(img, 6, 4, "orange_dk"); put(img, 7, 5, "orange_dk"); put(img, 9, 5, "orange_dk")
+        line(img, 8, 3, 10, 1, "green")
+    elif kind == "honey_cheese":  # a pale wedge with a dark honey running down it
+        poly(img, [(2, 8), (13, 4), (14, 8)], "sand")
+        rect(img, 2, 8, 13, 12, "yellow")
+        rect(img, 2, 12, 13, 12, "gold")
+        for x, y in ((8, 10), (5, 11)):
+            put(img, x, y, "gold")
+        poly(img, [(6, 7), (13, 4), (14, 8), (6, 8)], "plum_dk")
+        rect(img, 7, 8, 7, 9, "plum_dk"); rect(img, 10, 8, 11, 11, "plum_dk"); rect(img, 13, 8, 13, 9, "plum_dk")
+        put(img, 11, 6, "rust"); put(img, 12, 6, "rust")
+    elif kind == "crocus":       # a baked haunch, Tastyleaf on it
+        _dish_plate(img)
+        ellipse(img, 6.5, 7, 4.6, 3.4, "rust")
+        ellipse(img, 5.5, 6, 2.6, 1.4, "orange_dk")
+        line(img, 11, 6, 13, 3, "white")
+        put(img, 12, 2, "white"); put(img, 14, 3, "white")
+        for x, y in ((4, 7), (7, 5), (8, 8)):
+            put(img, x, y, "green"); put(img, x + 1, y, "green_dk")
+    elif kind == "quick_cake":   # a big slice, moist, with bits in it
+        poly(img, [(2, 6), (9, 2), (14, 5), (7, 9)], "rust")
+        poly(img, [(2, 6), (7, 9), (7, 14), (2, 11)], "orange_dk")
+        poly(img, [(7, 9), (14, 5), (14, 10), (7, 14)], "tan")
+        for x, y, c in ((9, 10, "white"), (11, 8, "red"), (12, 10, "rust"), (4, 9, "gold")):
+            put(img, x, y, c)
+    elif kind == "cocona_stew":  # a black stew in its shell, roots and meat in it
+        _bowl(img, "plum_dk", "wood_dk", "wood_dk", "plum_dk")
+        rect(img, 4, 6, 6, 7, "orange")                # roots
+        rect(img, 10, 7, 11, 7, "gold")
+        ellipse(img, 8.4, 6, 1.4, 0.9, "rust")         # fire-broiled meat
+        rect(img, 2, 8, 13, 8, "sand")                 # the shell's white flesh at the rim
+        for x in (5, 10):
+            put(img, x, 2, "white"); put(img, x + 1, 3, "white")
     return outline(img, "ink")
 
 
-FOOD_ICONS = ["skewer", "bar", "wrap", "tin", "sausage", "bread", "cake", "pack", "jar"]
+FOOD_ICONS = ["skewer", "bar", "wrap", "tin", "sausage", "bread", "cake", "pack", "jar",
+              # issue #1072
+              "worm_skewer", "sanbi_beer", "bread_beer", "fihi_stew", "fried_fish", "basi", "floater", "nose", "black_mead",
+              "sweetlake_water", "ramen", "filet", "honey_cheese", "crocus", "quick_cake", "cocona_stew"]
 
 
 def build_food():
     out = os.path.join(OUT, "food")
     for kind in FOOD_ICONS:
         save(food_icon(kind), os.path.join(out, "food_%s_icon16.png" % kind))
+    cols = 5                                   # all of them on one sheet, for the brief
+    sheet = new(cols * 20, (len(FOOD_ICONS) + cols - 1) // cols * 20, RGB["navy_dk"])
+    for i, kind in enumerate(FOOD_ICONS):
+        im = food_icon(kind)
+        sheet.paste(im, (i % cols * 20 + 2, i // cols * 20 + 2), im)
+    save(scaled(sheet, 4), os.path.join(DOCS, "food.png"))
 
 
 # --- Sinoi ------------------------------------------------------------------------------
@@ -969,6 +1120,132 @@ def build_fishmonger():
     for cloth in REGION_CLOTH:
         frames = [draw_fishmonger(f, cloth) for f in range(8)]
         write_sheet(os.path.join(OUT, "characters", "fishmonger_" + cloth + ".png"), [("call", frames, ms)])
+
+
+# --- The Nari Gel shop's vendor (issue #1071) ----------------------------------------------------
+# Deovandski: "introduce an animation cycle of a vendor with several Nari gels behind them". Two shelves of gels in the
+# World Lore's own vials (Science - Nari Gels: a flared glass with a thick cork, bits floating in the gel), a counter
+# with a cloth in the town's colour, and the vendor behind it in round glasses and an apron. A gel is ground Nari and
+# water, so they grind blue Nari in a mortar, hold the new vial up while it glows, and the gels behind them bubble.
+# A 72 x 52 frame like the fishmonger's stall, tag "mix", eight frames, one sheet per region colouring (REGION_CLOTH).
+
+GEL_COLOURS = [("cyan", "white"), ("red", "pink_lt"), ("green", "yellow"), ("gold", "yellow"), ("purple", "pink"),
+               ("grey_lt", "white"), ("orange", "yellow"), ("blue", "cyan"), ("pink", "pink_lt")]
+
+
+def _gel_vial(img, x, base, colour, frame):
+    """A lore vial, 7 wide and 8 tall, standing on y = base; its bits rise as the frames go."""
+    gel, bit = GEL_COLOURS[colour % len(GEL_COLOURS)]
+    rect(img, x + 1, base - 7, x + 5, base - 5, "wood")      # the cork
+    rect(img, x + 1, base - 7, x + 5, base - 7, "tan")
+    rect(img, x, base - 4, x + 6, base - 4, "white")         # the flared rim
+    rect(img, x, base - 3, x + 6, base - 2, gel)
+    rect(img, x + 1, base - 1, x + 5, base, gel)
+    put(img, x, base - 3, "white")
+    k = (frame + colour * 3) % 8
+    if k < 4:                                                # a bit rising through the gel
+        put(img, x + 2 + colour % 3, base - k, bit)
+    put(img, x + 4 - colour % 2, base - (k // 2 + colour) % 4, bit)
+
+
+def draw_gel_vendor(frame, cloth):
+    main, dark, light = REGION_CLOTH[cloth]
+    if cloth == "forway":                                    # its black would be lost on the shelves
+        main, dark, light = "grey_dk", "navy", "grey_lt"
+    img = new(72, 52)
+    rect(img, 3, 1, 68, 40, "plum_dk")                       # the shelves' back and sides
+    rect(img, 3, 1, 4, 50, "wood_dk")
+    rect(img, 67, 1, 68, 50, "wood_dk")
+    rect(img, 3, 0, 68, 1, "wood")
+    for y in (13, 26):
+        rect(img, 5, y, 66, y, "wood")
+        rect(img, 5, y + 1, 66, y + 1, "wood_dk")
+    for i, x in enumerate((6, 15, 24, 59, 50)):    # room on the right for the new gel's glow
+        _gel_vial(img, x, 12, i, frame)
+    for i, x in enumerate((6, 15, 24, 59)):
+        _gel_vial(img, x, 25, i + 5, frame)
+    up = [0, 0, 0, 0, 1, 2, 2, 1][frame]                     # grinding (0 to 3), then the vial goes up to the light
+    who = new(72, 52)
+    cx = 36
+    hx, hy = cx - 4, 12 + (1 if frame in (1, 3) else 0)      # the head dips with the grinding
+    rect(who, cx - 7, 23, cx + 7, 40, main)                  # the coat
+    rect(who, cx - 7, 23, cx - 6, 40, dark)
+    rect(who, cx - 4, 26, cx + 4, 40, "white")               # the apron and its straps
+    rect(who, cx - 4, 23, cx - 3, 26, "white")
+    rect(who, cx + 3, 23, cx + 4, 26, "white")
+    put(who, cx + 2, 34, "cyan"); put(who, cx + 3, 36, "red")   # gel stains
+    rect(who, hx, hy, hx + 8, hy + 10, "skin_lt")            # face
+    rect(who, hx - 1, hy - 1, hx + 9, hy + 2, "grey_lt")     # grey hair, a bun on top
+    rect(who, hx - 1, hy + 3, hx - 1, hy + 6, "grey_lt")
+    rect(who, hx + 9, hy + 3, hx + 9, hy + 6, "grey_lt")
+    rect(who, cx - 1, hy - 4, cx + 1, hy - 2, "grey_lt")
+    rect(who, cx - 2, hy - 3, cx + 2, hy - 2, "grey_lt")
+    rect(who, cx - 2, hy - 1, cx + 2, hy - 1, main)          # tied with a ribbon
+    for ex in (hx + 1, hx + 5):                              # round glasses
+        rect(who, ex, hy + 4, ex + 2, hy + 6, "white")
+        put(who, ex + 1, hy + (6 if up == 0 else 4), "ink")  # looking down at the mortar, or up at the vial
+    put(who, hx + 4, hy + 5, "ink")
+    rect(who, hx + 3, hy + 8, hx + 5, hy + 8, "red_dk")
+    if up == 2:
+        put(who, hx + 2, hy + 7, "red_dk"); put(who, hx + 6, hy + 7, "red_dk")   # pleased with it
+    mx = 26                                                  # the mortar on the counter, and the pestle
+    swing = [-1, 0, 1, 0, 0, 0, 0, 0][frame]
+    rect(who, cx - 10, 27, cx - 7, 32, main)
+    if up == 0:
+        line(who, cx - 9, 32, mx + swing, 31, main)
+        rect(who, mx + swing - 1, 29, mx + swing + 1, 31, "skin_lt")
+        line(who, mx + swing, 27, mx, 34, "sand")
+    else:
+        line(who, cx - 9, 31, mx + 2, 33, main)
+        rect(who, mx + 1, 31, mx + 3, 33, "skin_lt")         # the hand rests on the mortar's rim
+        line(who, mx - 3, 28, mx - 1, 34, "sand")            # the pestle left in it
+    ax, ay = cx + 11 + up // 2, 33 - up * 7                            # the other arm: on the counter, or holding the vial up
+    line(who, cx + 7, 26, ax, ay + 2, main)
+    line(who, cx + 7, 27, ax, ay + 3, main)
+    line(who, cx + 7, 28, ax, ay + 4, dark)
+    rect(who, ax - 1, ay + 1, ax + 1, ay + 3, "skin_lt")
+    vial = new(72, 52)
+    _gel_vial(vial, ax - 3, ay + 1, 7, frame)
+    outline(vial, "ink")
+    who = outline(who, "ink")
+    who.alpha_composite(vial)
+    if up == 2:                                              # the new gel glows, brighter and brighter
+        hot = "cyan" if frame == 5 else "white"
+        rect(who, ax - 2, ay - 1, ax + 2, ay + 1, "cyan")
+        rect(who, ax - 1, ay - 1, ax + 1, ay, "white")
+        d = 0 if frame == 5 else 1
+        for sx in (-1, 1):                                   # rays round it
+            line(who, ax + sx * (6 + d), ay - 2, ax + sx * (7 + d), ay - 2, hot)
+            line(who, ax + sx * (5 + d), ay - 7 - d, ax + sx * (6 + d), ay - 8 - d, hot)
+        line(who, ax, ay - 9 - d, ax, ay - 10 - d, hot)
+    img.alpha_composite(who)
+    rect(img, 1, 39, 70, 50, "wood")                         # the counter, a cloth over it
+    rect(img, 1, 38, 70, 39, "tan")
+    rect(img, 8, 38, 63, 44, main)
+    rect(img, 8, 38, 63, 38, light)
+    for x in range(8, 63, 8):
+        disc(img, x + 4, 45, 3, main)
+    rect(img, 1, 48, 70, 50, "wood_dk")
+    m = new(72, 52)
+    rect(m, mx - 4, 33, mx + 4, 36, "grey")                  # the mortar, blue Nari in it
+    rect(m, mx - 3, 37, mx + 3, 38, "grey_dk")
+    rect(m, mx - 3, 33, mx + 3, 33, "blue")
+    put(m, mx - 1 + swing, 33, "cyan")
+    img.alpha_composite(outline(m, "ink"))
+    if frame in (0, 2):                                      # a little blue dust
+        put(img, mx - 6, 31, "blue"); put(img, mx + 6, 30, "cyan")
+    for i, x in enumerate((9, 55)):                          # two for sale on the counter
+        v = new(72, 52)
+        _gel_vial(v, x, 37, 2 + i, frame)
+        img.alpha_composite(outline(v, "ink"))
+    return outline(img, "ink")
+
+
+def build_gel_vendor():
+    ms = [140, 140, 140, 140, 120, 420, 420, 160]
+    for cloth in REGION_CLOTH:
+        frames = [draw_gel_vendor(f, cloth) for f in range(8)]
+        write_sheet(os.path.join(OUT, "characters", "gel_vendor_" + cloth + ".png"), [("mix", frames, ms)])
 
 
 # --- The White Roundie (issue #161) ------------------------------------------------------------
@@ -5496,6 +5773,7 @@ def main():
     build_map_paper()
     build_tailor()
     build_fishmonger()
+    build_gel_vendor()
     build_loan_shark()
     build_forway_guard()
     build_roundie()
