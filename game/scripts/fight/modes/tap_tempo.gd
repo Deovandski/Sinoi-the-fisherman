@@ -26,6 +26,14 @@ extends FightMode
 ## themselves on the drum; then the same phrase comes again for Sinoi to
 ## answer. Only the answer counts.
 ##
+## Listen or pray (issue #1063; Deovandski: the circles "would be shaded
+## differently if It's the CPU playing and we have to listen to it", then his
+## pick of three looks: shade the whole listening stretch). While the village
+## drums, its circles, the lane they ride on and the drum lie under a striped
+## shade, so his turn is seen coming; four marks count the last bar down, and
+## the drum wakes. Stripes as well as shade, so every look and high contrast
+## show it.
+##
 ## A beat (tuning "beat"; issue #1063): the bars come from one of
 ## data/prayer_beats.json's three beats instead of chance, over a groove made
 ## for it, with drums of their own: the village's are many and deep, Sinoi's
@@ -57,6 +65,11 @@ var _last_bar := ""         # the bar written last, so the next differs
 ## average it's on the beat.
 const SOUND_EARLY := 0.007
 var _flash := {Kind.CENTER: -1.0, Kind.EDGE: -1.0}
+## The village's own hits on the drum (call and response), apart from Sinoi's.
+var _village_flash := {Kind.CENTER: -1.0, Kind.EDGE: -1.0}
+## Call and response's rounds, in time order: {"listen", "turn", "end"}: the
+## village drums from "listen", Sinoi from "turn" to "end".
+var rounds: Array = []
 
 
 func _start() -> void:
@@ -164,6 +177,38 @@ func _write_phrase(start: float) -> void:
 		answers.append(a)
 	notes.append_array(answers)
 	_next_bar = start + bars * bar * 2.0
+	# The groove that counts him in is listened to as well.
+	rounds.append({"listen": -INF if rounds.is_empty() else start, "turn": start + bars * bar, "end": _next_bar})
+
+
+## How long before a round's first note the drum wakes for him, so an early
+## tap already lands on a waking drum: the time a tap may be early, and never
+## so long that it cuts the village's last hit short.
+func _wake_early() -> float:
+	return clampf(num("good", 0.12), 0.1, _beat * 0.25)
+
+
+## True while the village drums (call and response) and Sinoi only listens.
+func listening() -> bool:
+	return turn_in() > 0.0
+
+
+## Seconds until the drum wakes for Sinoi's turn; 0 while it's his.
+func turn_in() -> float:
+	var now := time + _wake_early()
+	for r in rounds:
+		if now < float(r.end):
+			return maxf(float(r.turn) - now, 0.0) if now >= float(r.listen) else 0.0
+	return 0.0
+
+
+## The countdown's marks still lit: one a beat over the last bar before his
+## turn, -1 before that and while it's his.
+func countdown() -> int:
+	if not listening():
+		return -1
+	var beats := ceili((turn_in() + _wake_early()) / _beat - 0.001)
+	return beats if beats <= 4 else -1
 
 
 ## One bar of the beat (#1063): one of its easy bars or, more often the harder
@@ -245,7 +290,7 @@ func _step(_delta: float, _fingers: Dictionary) -> float:
 				n.done = true
 				if n.kind != Kind.ROLL:
 					for part in ([Kind.CENTER, Kind.EDGE] if n.kind == Kind.BOTH else [n.kind]):
-						_flash[part] = time
+						_village_flash[part] = time
 						if not beat.is_empty() or part == Kind.CENTER or n.kind == Kind.EDGE:
 							sfx(_drum_sound(part, true))
 			continue
@@ -268,10 +313,13 @@ func _step(_delta: float, _fingers: Dictionary) -> float:
 				sfx("miss")
 				change -= num("miss", 0.06)
 	notes = notes.filter(func(n): return not n.done or time - n.get("end", n.t) < 1.0)
+	rounds = rounds.filter(func(r): return time < float(r.end) + 1.0)
 	cue = ""
 	if calls():
-		cue = tr("Listen to the village...") if _village_next() else tr("Your turn: drum it back!")
-	if rolling:
+		cue = tr("Listen to the village...") if listening() else tr("Your turn: drum it back!")
+	if listening():
+		pass
+	elif rolling:
 		cue = tr("Drumroll! Tap fast!")
 	else:
 		var next := _next_note()
@@ -286,14 +334,6 @@ func _next_note() -> Dictionary:
 		if not n.done and n.kind != Kind.ROLL and not n.get("call", false):
 			return n
 	return {}
-
-
-## True while the next note to come is the village's (#752).
-func _village_next() -> bool:
-	for n in notes:
-		if not n.done:
-			return n.get("call", false)
-	return false
 
 
 ## A mouse (#604): the left click plays L, the right click R, wherever the
@@ -377,7 +417,11 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 	if shadow:
 		canvas.draw_rect(lane, Color(0, 0, 0, 0.35))
 		canvas.draw_rect(lane, Color(1, 1, 1, 0.15), false, 1.0)
-		ring(canvas, Vector2(HIT_X, y), NOTE_RADIUS + 2.0, Color(1, 1, 1, 0.7), 1.0)
+		_draw_stretches(canvas, lane)
+		if listening():
+			dashes(canvas, Vector2(HIT_X, y), NOTE_RADIUS + 2.0, _chalk())
+		else:
+			ring(canvas, Vector2(HIT_X, y), NOTE_RADIUS + 2.0, Color(1, 1, 1, 0.7), 1.0)
 		# Far notes first, so nearer ones lie on top.
 		for i in range(notes.size() - 1, -1, -1):
 			var n: Dictionary = notes[i]
@@ -397,12 +441,80 @@ func _draw_pad(canvas: CanvasItem, shadow: bool) -> void:
 			if x > lane.end.x + NOTE_RADIUS:
 				continue
 			if n.get("call", false):
-				# The village's note (#752): faint, it plays itself.
+				# The village's note (#752): striped, it plays itself.
 				_draw_call(canvas, Vector2(x, y), n.kind)
 				continue
 			_draw_note(canvas, Vector2(x, y), n.kind)
 			_draw_letters(canvas, Vector2(x, y), n.kind)
 	_draw_venn(canvas)
+	if listening():
+		_draw_asleep(canvas)
+
+
+## What the shade's stripes and the village's circles are drawn in: light, or
+## on a pale LCD screen, where the shade is ink, the bare screen itself.
+func _chalk() -> Color:
+	var pale := look != "" and str(Styles.look_settings(look).get("screen", "")) == "lcd"
+	return FightStage.BOX_WATER if pale else WHITE
+
+
+## The lane's listening stretches: shaded and striped, riding in with the
+## notes, each closed by a post and a flag where his turn starts (#1063).
+func _draw_stretches(canvas: CanvasItem, lane: Rect2) -> void:
+	for r in rounds:
+		var x0 := maxf(note_x(maxf(float(r.listen) - _wake_early(), -100.0)), lane.position.x)
+		var post := note_x(float(r.turn) - _wake_early())
+		var x1 := minf(post, lane.end.x)
+		if x1 <= x0:
+			continue
+		var part := Rect2(x0, lane.position.y, x1 - x0, lane.size.y)
+		canvas.draw_rect(part, Color(0, 0, 0, 0.45))
+		stripes(canvas, part, 7.0, Color(_chalk(), 0.3), 1.0, post)
+		if post < lane.end.x - 1.0:
+			var flag := WHITE if AccessSettings.high_contrast else GOLD
+			canvas.draw_rect(Rect2(post - 1.0, lane.position.y, 2.0, lane.size.y), flag)
+			var tip := minf(post + 8.0, lane.end.x)
+			canvas.draw_colored_polygon(PackedVector2Array([Vector2(post, lane.position.y), Vector2(tip, lane.position.y + 4.0), Vector2(post, lane.position.y + 8.0)]), flag)
+
+
+## The drum asleep while the village plays (#1063): the same striped shade
+## over it, the village's hits as a dashed ring, and the last bar counted down.
+func _draw_asleep(canvas: CanvasItem) -> void:
+	var top := LANE_TOP + LANE_HEIGHT + 2.0
+	var area := Rect2(0, top, side, side - top)
+	canvas.draw_rect(area, Color(0, 0, 0, 0.5))
+	stripes(canvas, area, 10.0, Color(_chalk(), 0.22), 1.5)
+	for part in _village_flash:
+		if time - _village_flash[part] < FLASH * 1.4:
+			dashes(canvas, venn_left() if part == Kind.CENTER else venn_right(), venn_radius(), _chalk(), 3.0)
+	var left := countdown()
+	for i in 4 if left > 0 else 0:
+		canvas.draw_rect(Rect2(roundf(side / 2.0) - 23.0 + i * 12.0, side - 10.0, 10, 5), Color(_chalk(), 1.0 if i < left else 0.25))
+
+
+## Slanted stripes filling a rectangle, "gap" apart, lined up on `from` (so
+## they ride along with whatever moves).
+static func stripes(canvas: CanvasItem, area: Rect2, gap: float, color: Color, width := 1.0, from := 0.0) -> void:
+	var lines := PackedVector2Array()
+	var h := area.size.y
+	var x := from + ceilf((area.position.x - h - from) / gap) * gap
+	while x < area.end.x:   # each runs up and right from (x, bottom)
+		var a := maxf(area.position.x - x, 0.0)
+		var b := minf(area.end.x - x, h)
+		if b > a:
+			lines.append(Vector2(x + a, area.end.y - a))
+			lines.append(Vector2(x + b, area.end.y - b))
+		x += gap
+	if not lines.is_empty():
+		canvas.draw_multiline(lines, color, width)
+
+
+## A dashed ring.
+static func dashes(canvas: CanvasItem, at: Vector2, radius: float, color: Color, width := 1.0) -> void:
+	var n := maxi(int(radius * 0.7), 8)
+	for i in n:
+		var a := TAU * i / n
+		canvas.draw_arc(at, radius, a, a + TAU / n * 0.6, 4, color, width)
 
 
 ## The Venn diagram (issue #682): L (the centre's cyan) and R (the
@@ -427,24 +539,34 @@ func _draw_venn(canvas: CanvasItem) -> void:
 
 
 ## A note's letter for a mouse player: L, R, or both for a big note.
-static func _draw_letters(canvas: CanvasItem, at: Vector2, kind: int) -> void:
+static func _draw_letters(canvas: CanvasItem, at: Vector2, kind: int, color := WHITE) -> void:
 	match kind:
 		Kind.CENTER:
-			text(canvas, at, "L", WHITE, 8)
+			text(canvas, at, "L", color, 8)
 		Kind.EDGE:
-			text(canvas, at, "R", WHITE, 8)
+			text(canvas, at, "R", color, 8)
 		Kind.BOTH:
-			text(canvas, at, "LR", WHITE, 7)
+			text(canvas, at, "LR", color, 7)
 
 
-## The village's note (#752): its colour faint inside a white ring, its letter.
-static func _draw_call(canvas: CanvasItem, at: Vector2, kind: int) -> void:
-	var col := CYAN if kind == Kind.CENTER else Color("0a0d12")
-	canvas.draw_circle(at, NOTE_RADIUS, Color(col, 0.35))
-	ring(canvas, at, NOTE_RADIUS, Color(WHITE, 0.45), 1.0)
-	if kind == Kind.BOTH:
-		ring(canvas, at, NOTE_RADIUS + 3.0, Color(WHITE, 0.45), 1.0)
-	_draw_letters(canvas, at, kind)
+## The village's note (#752, #1063): dark and striped in a dashed ring, with
+## its letter, so it never looks like one of Sinoi's solid ones.
+func _draw_call(canvas: CanvasItem, at: Vector2, kind: int) -> void:
+	var chalk := _chalk()
+	var r := NOTE_RADIUS + (2.0 if kind == Kind.BOTH else 0.0)
+	canvas.draw_circle(at, r, Color.BLACK)
+	var lines := PackedVector2Array()
+	for k in range(-2, 3):   # slanted chords, clipped to the circle
+		var off := k * 3.0
+		var half := sqrt(maxf(r * r - off * off, 0.0))
+		var mid := at + Vector2(off, off) * sqrt(0.5)
+		var along := Vector2(half, -half) * sqrt(0.5)
+		lines.append(mid - along)
+		lines.append(mid + along)
+	canvas.draw_multiline(lines, Color(chalk, 0.55), 1.0)
+	canvas.draw_circle(at, 4.5, Color.BLACK)
+	dashes(canvas, at, r, chalk)
+	_draw_letters(canvas, at, kind, chalk)
 
 
 static func _draw_note(canvas: CanvasItem, at: Vector2, kind: int) -> void:
@@ -466,6 +588,8 @@ static func _draw_note(canvas: CanvasItem, at: Vector2, kind: int) -> void:
 ## comes near: the centre, a spot on the rim, or both; the fight box lights
 ## up the centre or the whole rim (issue #411).
 func targets() -> Array:
+	if listening():
+		return []   # nothing to hit until the drum wakes (#1063)
 	var next := _next_note()
 	var rolling := false
 	for n in notes:
