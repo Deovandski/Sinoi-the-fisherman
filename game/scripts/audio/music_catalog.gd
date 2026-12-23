@@ -1,8 +1,8 @@
 class_name MusicCatalog
 extends RefCounted
 ## Deo's soundtrack (issue #182), by vibe (issue #498): every track has tags
-## (intro, chill, fast, intense, dark, voiced, instrumental, day, night) and
-## every screen has the tags it needs and the ones it prefers, all in
+## (intro, chill, fast, intense, dark, voiced, instrumental, day, night,
+## prayer) and every screen has the tags it needs and the ones it prefers, all in
 ## game/data/music.json. A screen keeps the song that's playing when it has
 ## every tag the screen needs, and only changes it when the vibe has to be
 ## different (Deovandski, 2026-12-11: "let songs play through different
@@ -18,9 +18,10 @@ const PATH := "res://data/music.json"
 ## The screens the game asks for ("title" is the main menu, "world" the map
 ## and the menus, "day"/"night" fishing, "hash_waters" fishing in water
 ## high on Hash fish, "big_fight" a fight with a legend or a Hash fish, "inn"
-## the inn and the road, "trouble" Itanema's screens and the endings). Their
-## tags are in music.json.
-const SCREENS := ["title", "world", "day", "night", "hash_waters", "big_fight", "inn", "trouble"]
+## the inn and the road, "trouble" Itanema's screens and the endings,
+## "prayer" the melody under the Safe Fishing Prayer, #1062). Their tags are
+## in music.json.
+const SCREENS := ["title", "world", "day", "night", "hash_waters", "big_fight", "inn", "trouble", "prayer"]
 
 static var _data: Dictionary = {}
 

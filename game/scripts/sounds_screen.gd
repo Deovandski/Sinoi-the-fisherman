@@ -131,6 +131,7 @@ func _groups() -> void:
 		"title": tr("Main menu"), "world:day": tr("Map and menus by day"), "world:night": tr("Map and menus at night"),
 		"day": tr("Day fishing"), "night": tr("Night fishing"), "inn:day": tr("Inn and road by day"),
 		"inn:night": tr("Inn and road at night"), "trouble": tr("Itanema and the endings"),
+		"prayer": tr("Safe Fishing Prayer"),
 		"hash_waters:day": tr("Hash waters by day"), "hash_waters:night": tr("Hash waters at night"),
 		"big_fight:day": tr("A legend or a Hash fish by day"), "big_fight:night": tr("A legend or a Hash fish at night"),
 	}
@@ -180,6 +181,7 @@ func _word(text: String) -> Control:
 const TAG_COLORS := {
 	"intro": "feae34", "chill": "2ce8f5", "fast": "f77622", "intense": "e43b44", "dark": "b55088",
 	"voiced": "f6757a", "instrumental": "63c74d", "day": "fee761", "night": "8fd3ff",
+	"prayer": "f3e3b3",
 }
 
 

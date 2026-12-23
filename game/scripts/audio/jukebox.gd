@@ -6,6 +6,9 @@ extends RefCounted
 ## home screen. Everywhere else the music stays by vibe (#498; Deovandski:
 ## "Home screen only").
 ##
+## The prayer's melodies (tag "prayer", #1062) play only in the prayer, so
+## they aren't part of it (music.json "not_for_home").
+##
 ## Kept in the save, outside `play`, so a new game keeps it like the Journal
 ## (#726): `songs_heard` (track ids, in the order first heard) and
 ## `settings.home_song` ("" plays the home screen by vibe).
@@ -14,15 +17,25 @@ extends RefCounted
 ##   Sound.music(Jukebox.home_track(save))
 
 
+## Every song there is to collect.
+static func songs() -> Array[String]:
+	var out := MusicCatalog.all()
+	for tag in MusicCatalog.data().get("not_for_home", []):
+		for track in MusicCatalog.tagged(str(tag)):
+			out.erase(track)
+	return out
+
+
 ## The tracks heard so far, in the order first heard.
 static func heard(save: Dictionary) -> Array:
 	return save.get("songs_heard", [])
 
 
 ## Notes that `track` played. True the first time; false for a track that
-## isn't one of Deo's songs (a placeholder) or one already collected.
+## isn't one to collect (a placeholder, a prayer's melody) or one already
+## collected.
 static func collect(save: Dictionary, track: String) -> bool:
-	if track == "" or not MusicCatalog.all().has(track):
+	if track == "" or not songs().has(track):
 		return false
 	var list: Array = save.get("songs_heard", [])
 	if list.has(track):

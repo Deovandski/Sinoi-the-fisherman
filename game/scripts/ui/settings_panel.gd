@@ -354,7 +354,7 @@ func _jukebox_row() -> VBoxContainer:
 	col.add_theme_constant_override("separation", 1)
 	var sm := get_node_or_null("/root/SaveManager")
 	var save: Dictionary = sm.data if sm != null else {}
-	var all := MusicCatalog.all()
+	var all := Jukebox.songs()
 	var heard := Jukebox.heard(save)
 	col.add_child(label(tr("Home screen song"), 8, Color("eef6fa")))
 	col.add_child(label(tr_n("%d of %d song collected. Each one is yours the first time it plays.", "%d of %d songs collected. Each one is yours the first time it plays.", all.size()) % [all.filter(func(t): return heard.has(t)).size(), all.size()], 7, Color("9fc3d6"), true))

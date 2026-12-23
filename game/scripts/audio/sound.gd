@@ -108,7 +108,8 @@ static func unscratch() -> void:
 
 
 ## The music makes room for a game with a beat of its own (issue #1073): it
-## fades out, or `track` plays quietly in its place.
+## fades out, or `track` (a track, or one drawn for a music.json screen:
+## "prayer") plays quietly in its place.
 static func hush(track := "") -> void:
 	var a := _audio()
 	if a != null:

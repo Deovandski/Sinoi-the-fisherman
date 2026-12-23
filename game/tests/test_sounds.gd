@@ -90,6 +90,7 @@ func _init() -> void:
 	_check(Sound.has_track("world:day") and Sound.has_track("sincera") and not Sound.has_track("nowhere"), "has_track knows screens and tracks, not anything else")
 	_check(Sound.track_for("world", true) == "world:night" and Sound.track_for("world", false) == "world:day" and Sound.track_for("night") == "night", "the map follows the time of day; fishing names its own")
 	await _test_hush(audio)
+	_test_prayer_songs(audio)
 	_test_new_songs()
 	_test_fast_screens()
 	_test_tags_complete()
@@ -125,12 +126,41 @@ func _test_hush(audio: Node) -> void:
 	await process_frame
 	_check(audio._under.playing and audio._under.volume_db < AudioScript.LEVEL_DB, "a game's own track plays under it, quieter")
 	audio.music("night")
-	await process_frame
-	_check(not audio.is_hushed() and not audio._under.playing, "the next screen's music ends it")
+	_check(not audio.is_hushed(), "the next screen's music ends it")
+	await create_timer(AudioScript.FADE + 0.3).timeout
+	_check(not audio._under.playing and audio._music.playing, "the game's own track fades out")
 	audio.scratch()
 	audio.hush()
 	audio.unhush()
 	_check(audio.is_scratched(), "on the road, a game doesn't end the trouble's silence")
+	audio.stop_music()
+
+
+## The Safe Fishing Prayer's own melodies (issue #1062; Deovandski: "those will
+## only be used for that. Equally random chance of being used").
+func _test_prayer_songs(audio: Node) -> void:
+	var two := ["true-sanbi-king-im-here", "true-sanbi-king-im-here-too"]
+	_check(MusicCatalog.tagged("prayer") == two and MusicCatalog.tracks("prayer") == two, "the prayer has Deo's two melodies")
+	for k in MusicCatalog.screen_keys():
+		if k != "prayer":
+			_check(not two.any(func(t): return MusicCatalog.fits(t, k)), "no prayer melody plays in %s" % k)
+	_check(two.all(func(t): return not Jukebox.songs().has(t)), "nor can the home screen pick one")
+	_check(str(LandGames.entry(Prayer.game()).get("music", "")) == "prayer", "the prayer asks for them")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1062
+	var first := 0
+	for i in 1000:
+		first += int(MusicCatalog.shuffled(MusicCatalog.tracks("prayer"), "prayer", rng)[0] == two[0])
+	_check(first > 440 and first < 560, "each has an even chance (%d of 1000)" % first)
+	var drawn := {}
+	for i in 40:
+		audio.hush("prayer")
+		for t in two:
+			if audio._under.stream == audio.stream("music", t):
+				drawn[t] = true
+		_check(audio._under.playing and audio._under.stream.loop, "one plays under the prayer, on a loop")
+		audio.unhush()
+	_check(drawn.size() == 2, "and it's drawn afresh each time")
 	audio.stop_music()
 
 
@@ -181,6 +211,8 @@ func _test_tags_complete() -> void:
 	for t in MusicCatalog.all():
 		var own: Array = MusicCatalog.data().tracks[t].get("tags", [])
 		_check(own.all(func(tag): return known.has(tag)), "%s's tags are all in music.json's tags (%s)" % [t, str(own)])
+		if own.has("prayer"):   # only the prayer plays it, by day or night
+			continue
 		_check(own.has("voiced") != own.has("instrumental"), "%s is voiced or instrumental" % t)
 		_check(own.has("day") or own.has("night"), "%s fits the day, the night or both" % t)
 		_check(not (own.has("chill") and own.has("fast")), "%s isn't both chill and fast" % t)

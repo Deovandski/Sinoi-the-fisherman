@@ -32,6 +32,7 @@ const SILENT_DB := -60.0
 var _music: AudioStreamPlayer   # the player that's playing (or last played)
 var _other: AudioStreamPlayer   # the one that fades out, or waits for the next track
 var _under: AudioStreamPlayer   # a game's own track under it (hush())
+var _under_fade: Tween
 var _hushed := false
 var _scratched := false
 var _track := ""
@@ -298,20 +299,25 @@ func _unscratch_now() -> void:
 
 
 ## The music makes room for a game with a beat of its own (issue #1073): the
-## song fades out and waits where it is. With a `track`, that one plays under
-## the game instead, looping, at `share` of the music's level.
+## song fades out and waits where it is. With a `track` (its name, or a screen
+## of music.json that several fit, such as "prayer": one drawn each time), that
+## one plays under the game instead, looping, at `share` of the music's level.
 func hush(track := "", share := 0.5) -> void:
 	if _hushed:
 		return
 	_hushed = true
-	var s := stream("music", track) if track != "" and music_on() else null
+	_stop_under()
+	var list: Array[String] = []
+	if track != "" and music_on():
+		list = tracks_for(track)
+	var s := stream("music", list[0]) if not list.is_empty() else null
 	if s != null:
 		if s is AudioStreamOggVorbis:
 			(s as AudioStreamOggVorbis).loop = true
 		_under.stream = s
 		_under.volume_db = _level(share)
 		_under.play()
-		_collect(track)
+		_collect(list[0])
 	if _scratched or not _music.playing:
 		return   # trouble on the road stopped it already
 	_stop_fade()
@@ -323,12 +329,27 @@ func hush(track := "", share := 0.5) -> void:
 		_fade = null)
 
 
-## The game is over: the song fades back in where it stopped.
+## The track under a game, stopped at once.
+func _stop_under() -> void:
+	if _under_fade != null:
+		_under_fade.kill()
+		_under_fade = null
+	_under.stop()
+	_under.stream = null
+
+
+## The game is over: the song fades back in where it stopped, and the track
+## under the game fades out.
 func unhush() -> void:
 	if not _hushed:
 		return
 	_hushed = false
-	_under.stop()
+	if _under.playing:
+		_under_fade = create_tween()
+		_under_fade.tween_property(_under, "volume_db", SILENT_DB, FADE)
+		_under_fade.tween_callback(_stop_under)
+	else:
+		_stop_under()
 	if _scratched or _track == "":
 		return
 	_stop_fade()
@@ -394,6 +415,8 @@ func refresh() -> void:
 		var t := _track
 		_track = ""
 		music(t)
+	if music_on() and _hushed and _under.stream != null and not _under.playing:
+		_under.play()   # the music was turned off and on again during the game
 
 
 ## Sound cues on screen (#610): the sound's words, even with the sound off.
