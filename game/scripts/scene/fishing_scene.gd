@@ -165,14 +165,23 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	_sinoi = Sheet.open("res://assets/placeholder/characters/sinoi")
 	_rod = Sheet.open("res://assets/placeholder/characters/sinoi_rod")
-	# The float and the line are the tailor's skins (#632).
-	_bobber = Sheet.open("res://assets/placeholder/" + str(Styles.skin("bobber").get("art", "fx/bobber")))
-	_line_color = Color(str(Styles.skin("line").get("color", LINE.to_html(false))))
-	_glows = bool(Styles.skin("bobber").get("glow", false))
+	add_to_group(Styles.WEARS)
+	restyle()
 	_lines = _read_json("res://data/sinoi_lines.json")
 	_rng.randomize()
 	if spot_id == "":
 		set_spot(SpotCatalog.for_region(""))
+
+
+## The float, the line and the boat's paint are the tailor's skins (#632),
+## read again when the Wardrobe changes them.
+func restyle() -> void:
+	_bobber = Sheet.open("res://assets/placeholder/" + str(Styles.skin("bobber").get("art", "fx/bobber")))
+	_line_color = Color(str(Styles.skin("line").get("color", LINE.to_html(false))))
+	_glows = bool(Styles.skin("bobber").get("glow", false))
+	if spot_id != "":
+		_paint_boat(str(SpotCatalog.spot(spot_id).get("boat", "shore")))
+	queue_redraw()
 
 
 ## Shows a spot (data/spots.json), with Sinoi on its shore or in its boat.
@@ -197,8 +206,14 @@ func set_spot(id: String) -> void:
 		_sky_top = (_layers.sky as Texture2D).get_image().get_pixel(0, 0)
 	# A spot borrowing another's art can be tinted (End Lake, issue #349).
 	_tint = Color(str(s.get("tint", "ffffff")))
+	_paint_boat(str(s.get("boat", "shore")))
+	spot_changed.emit(spot_id)
+	queue_redraw()
+
+
+func _paint_boat(id: String) -> void:
 	_boat.clear()
-	var b := SpotCatalog.boat(str(s.get("boat", "shore")))
+	var b := SpotCatalog.boat(id)
 	var boat_art := str(b.get("art", ""))
 	if boat_art != "":
 		var meta := _read_json(Art.find(boat_art + ".json"))
@@ -208,8 +223,6 @@ func set_spot(id: String) -> void:
 			"front": BoatPaint.paint(Art.tex(boat_art + "_front.png"), paint),
 			"stand": Vector2(float(meta.get("stand", {}).get("x", 0)), float(meta.get("stand", {}).get("y", 0))),
 		}
-	spot_changed.emit(spot_id)
-	queue_redraw()
 
 
 ## Sinoi holds up the fish (`icon`, 16 px) until release().

@@ -192,6 +192,11 @@ func _ready() -> void:
 	_paper.draw.connect(_draw_paper)
 	add_child(_paper)
 	# The tailor's map paper (#632), on the picture only.
+	add_to_group(Styles.WEARS)
+	restyle()
+
+
+func restyle() -> void:
 	set_paper(str(Styles.skin("map_paper").get("paper", "")))
 
 

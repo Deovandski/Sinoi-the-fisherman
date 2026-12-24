@@ -77,7 +77,8 @@ func _ready() -> void:
 	# The home screen's sky is a tailor's skin (#632); another sheet set
 	# before (Dev Mode's pier) stays.
 	if sheet_path == SHEET:
-		sheet_path = "res://assets/placeholder/" + str(Styles.skin("sky").get("art", "menu/menu_sunset"))
+		sheet_path = _tailored_sky()
+		add_to_group(Styles.WEARS)
 	_sheet = Sheet.open(sheet_path)
 	boat = boat and sheet_path.get_file().begins_with("menu_")
 	if boat:
@@ -85,6 +86,18 @@ func _ready() -> void:
 		_sinoi = Sheet.open(LAYERS + "menu_sinoi")
 		_rod = Sheet.open(LAYERS + "menu_rod")
 		refresh_gear()
+
+
+func _tailored_sky() -> String:
+	return "res://assets/placeholder/" + str(Styles.skin("sky").get("art", "menu/menu_sunset"))
+
+
+## The sky and the boat's paint again, when the Wardrobe changes them.
+func restyle() -> void:
+	if sheet_path != _tailored_sky():
+		sheet_path = _tailored_sky()
+		_sheet = Sheet.open(sheet_path)
+	refresh_gear()
 
 
 ## Reads the boat paint and the rod he carries from the save (call again
