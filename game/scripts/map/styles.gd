@@ -201,6 +201,34 @@ static func use(save: Dictionary, id: String) -> bool:
 	return true
 
 
+## The styles of `kind` he owns, the free default first (the Wardrobe).
+static func owned_of(save: Dictionary, kind: String) -> Array:
+	return all().filter(func(s): return str(s.kind) == kind and owns(save, str(s.id)))
+
+
+## The kinds he can change: those with something besides the default.
+static func wardrobe(save: Dictionary) -> Array:
+	return kinds().filter(func(k): return owned_of(save, k).size() > 1)
+
+
+## What draws a skin or a look joins this group and has a restyle().
+const WEARS := "wears_styles"
+
+
+## Dresses what's on the screen in the looks now in use, after a change in the
+## Wardrobe (Settings, over any screen): the buttons, then every float, line,
+## map, sky, boat and fight box showing.
+static func dress(tree: SceneTree) -> void:
+	var fresh: Theme = null
+	for c in tree.root.find_children("*", "Control", true, false):
+		var t: Theme = (c as Control).theme
+		if t != null and t.has_meta("follows_style"):
+			if fresh == null:
+				fresh = UiTheme.build()
+			(c as Control).theme = fresh
+	tree.call_group(WEARS, "restyle")
+
+
 ## The start of the button frames' file name for the style in use ("button"
 ## for Driftwood), from the game's save; `save` for another save (the tests).
 static func button_art(save: Variant = null) -> String:

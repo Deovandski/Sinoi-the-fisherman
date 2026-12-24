@@ -11,7 +11,7 @@ Answers (2026-12-02):
 - **Gear takes cells too, like Dredge.**
 - **The test screen starts with a 9 x 9 grid and two fish.**
 - **Throwing a fish back pays nothing**: it's how the player makes room on a trip, mostly letting the small ones go. The tension is choosing what to keep while the energy runs out ([chapter 02](02-design-direction.md#trips-energy-and-loans-decided-2026-12-02-numbers-open)).
-- **Boats and how much they carry: later.**
+- **Boats and how much they carry:** settled on 2026-12-18: they add no room (Deovandski: "let's ignore capacity. Backpack takes care of that").
 
 ## Research: Dredge's cargo hold
 
@@ -123,7 +123,7 @@ Each fish needs **backpack art the size of its shape**, 16 px per cell (a Magatu
 
 ## Open questions
 
-- Whether a boat adds room (with the boats, later). Backpack sizes and prices were settled in #192.
+- ~~Whether a boat adds room?~~ No (2026-12-18, above). Backpack sizes and prices were settled in #192.
 - ~~Gear shapes~~ Built in [#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45) (`gear.json`).
 - ~~Does a bigger fish take more cells?~~ Yes: each fish's shape follows its build (#44), and size shows in its quality and price.
 - ~~Where you sell~~ Fish by fish: the market sells what you pick, and the rest stays packed for a better market (#60).

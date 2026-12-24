@@ -38,7 +38,7 @@ Measured before the change with simulated controller presses at 1280 x 800, on 2
 - X keeps the jobs it had: Today's fish on the map, turning a piece in the backpack.
 - L2 and R2 turn every carousel (#836), and in a trade they change the backpack's tab, since L1 and R1 change the stall.
 - **At the market** X puts all the fish on the counter and moves to the deal, so selling everything is X, then A. The d-pad goes from piece to piece there. Carrying a piece in the backpack still moves cell by cell.
-- **Settings** opens over any screen and the game waits behind it, a fight included. The language and the save stay on the home screen and the map, where leaving loses nothing.
+- **Settings** opens over any screen and the game waits behind it, a fight included. The Wardrobe is there too, and what's behind it follows. The language and the save stay on the home screen and the map, where leaving loses nothing.
 - **A nudge isn't a switch.** Moving the mouse about 12 game pixels makes it the mouse's turn. This replaces chapter 15's rule that only a click does, because pointing now says something.
 - **A card that has just come up** ignores A for 0.3 s, so a press meant for the screen behind never answers it.
 - **A game that's over gives the buttons back** (#1056): the card and the backpack over it have them, though its last picture stays in the box.
@@ -85,6 +85,14 @@ One shape for every place where someone or something is on one side and the choi
 | Restaurant | Eat here, Take away. Full of energy, it opens on Take away |
 
 The goods stall, the restaurant and the craft bench have nobody drawn behind them yet, so their picture is a counter with what's in the open tab on it.
+
+## Rumble
+
+A controller shakes for three things, and nothing else: a bite (two short taps), a snapped line (one hard jolt that trails off) and a catch (one soft, longer hum). They're in `data/rumble.json`, so their feel can be tuned without code, and `PadInput.buzz(id)` plays them on the controller used last.
+
+- **The switch** is Settings › Controls › Rumble, on by default, kept on the device. Turning it on gives a shake.
+- **Only a controller:** touch, a mouse and keys never rumble.
+- **In a browser** the page asks the controller itself, since Godot can't there. Firefox doesn't offer it, so it stays still.
 
 ## Build order
 

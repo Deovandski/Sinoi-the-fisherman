@@ -126,15 +126,15 @@ Phone setup: Settings > About phone > tap Build number 7 times; Developer option
 | --- | --- | --- |
 | 1 | Engine | **Decided:** Godot 4.7 |
 | 2 | Play account type | Open: personal (12 testers x 14 days) or organization (Wizard Deo Solutions, D-U-N-S) |
-| 3 | Support banner placement | Open: always-on banner (likely "Contains ads") or credits/support screen. The pre-production build shows it on the title screen. |
-| 4 | Orientation and hands | **Decided:** portrait; one finger at the start, up to two (index + middle); tablets supported (chapter 02) |
-| 5 | Tone and content rating | Open |
-| 6 | Who Sinoi is | Open (new character) |
+| 3 | Support banner placement | **Decided:** the support text lives on Support us, not on every screen ([#331](https://github.com/Deovandski/Sinoi-the-fisherman/issues/331)). Whether Google counts it as an ad is settled when work on the store listing starts ([#236](https://github.com/Deovandski/Sinoi-the-fisherman/issues/236); Deovandski, 2026-12-24) |
+| 4 | Orientation and hands | **Decided:** portrait on phones, landscape on computers and the Steam Deck ([#552](https://github.com/Deovandski/Sinoi-the-fisherman/issues/552)); one finger at the start, up to two (index + middle); tablets supported (chapter 02) |
+| 5 | Tone and content rating | Open: settled when work on the store listing starts ([#236](https://github.com/Deovandski/Sinoi-the-fisherman/issues/236); Deovandski, 2026-12-24) |
+| 6 | Who Sinoi is | **Decided:** the series' own Sinoi Sanbi-East, a fisherman from Sanbi's east side, and Itanema's father |
 | 7 | Art pipeline | **Decided:** AI placeholders, final art by the illustrator drawn over them (chapter 03) |
-| 8 | Music | Open |
-| 9 | Placeholder travel fares | Proposed: circles x 5 pearls, in one data table |
+| 8 | Music | **Decided:** Deovandski's own songs, made with Suno ([#182](https://github.com/Deovandski/Sinoi-the-fisherman/issues/182), [chapter 10](10-main-loop.md#sound-built-74)) |
+| 9 | Travel fares | **Decided:** by the circle, 3 pearls on a main road and 5 on any other, changed by how he travels ([chapter 09](09-world-map.md)) |
 | 10 | Saves | **Decided:** local saves with JSON export/import (see [SAVE_FORMAT.md](../SAVE_FORMAT.md)). The format may change freely until alpha, and is locked for 1.0, with the lock prepared heading into beta (2026-11-22); since 2026-12-12 saves carry over updates from the Official Alpha (most likely near 0.7 or 0.8), with no migrations before it |
-| 11 | Spoiler limits | Open |
+| 11 | Spoiler limits | Open: settled when work on the store listing starts ([#236](https://github.com/Deovandski/Sinoi-the-fisherman/issues/236); Deovandski, 2026-12-24). Until then: nudge the lore, no spoilers from unreleased story notes |
 | 12 | Source code | **Decided:** open source |
 | 13 | Android package name | Proposed: `com.wizarddeo.sinoithefisherman` (permanent after the first Play upload) |
 

@@ -40,6 +40,7 @@ func _initialize() -> void:
 	_crank()
 	_face_notes()
 	_aim_assist()
+	_rumble()
 	_today_fish_action()
 	_no_hold()
 	_easier()
@@ -326,6 +327,48 @@ func _face_notes() -> void:
 
 ## Aim assist (#590): a cursor near Slide Guide's target is drawn onto it;
 ## off, it stays where the stick left it.
+## Rumble (chapter 16, step 7): only for whoever is on a controller, only with
+## the setting on, pulse by pulse, on the controller used last.
+func _rumble() -> void:
+	for id in ["bite", "snap", "catch"]:
+		_check(not Rumble.pulses(id).is_empty(), "%s has a rumble" % id)
+		var seconds := 0.0
+		for p in Rumble.pulses(id):
+			seconds += float(p.seconds)
+			_check(float(p.weak) <= 1.0 and float(p.strong) <= 1.0, "%s stays in the motors' range" % id)
+		_check(seconds <= 0.6, "%s is short (%.2f s)" % [id, seconds])
+	_pad.buzzed.clear()
+	for how in ["touch", "mouse", "keys"]:
+		_pad.use(how)
+		_pad.buzz("bite")
+	_check(_pad.buzzed.is_empty(), "touch, a mouse and keys never rumble")
+	_pad.use("pad")
+	_check(_pad.rumble, "on by default")
+	_pad.rumble = false
+	_pad.buzz("bite")
+	_check(_pad.buzzed.is_empty(), "off means off")
+	_pad.rumble = true
+	_pad.buzz("bite")
+	_check(_pad.buzzed == ["bite"] and _pad._pulses.size() == Rumble.pulses("bite").size(), "on a controller it plays")
+	_pad._play_pulses(0.0)
+	_pad._play_pulses(0.05)
+	_check(_pad._pulses.size() == Rumble.pulses("bite").size() - 1, "one pulse at a time")
+	_pad.buzz("catch")
+	_check(_pad._pulses.size() == Rumble.pulses("catch").size(), "a new one takes over")
+	for i in 100:
+		_pad._play_pulses(0.02)
+	_check(_pad._pulses.is_empty(), "and it ends")
+	var e := InputEventJoypadButton.new()
+	e.device = 3
+	e.button_index = JOY_BUTTON_X
+	e.pressed = true
+	_pad._input(e)
+	_check(_pad._last_device == 3, "it shakes the controller used last")
+	_pad._last_device = 0
+	var js := Rumble.web_script(1, 0.4, 0.7, 0.14)
+	_check(js.contains("getGamepads()[1]") and js.contains("duration: 140") and js.contains("weakMagnitude: 0.40"), "a browser is asked with the same numbers")
+
+
 func _aim_assist() -> void:
 	# A resting stick gets no help (#612): the assist coaches, it doesn't play.
 	_pad.use("pad")

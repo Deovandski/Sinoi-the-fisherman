@@ -40,6 +40,18 @@ const HEART := Color("ff6b8a")
 const SAIL_FANCY := Color("b07fd8")
 
 
+func _ready() -> void:
+	add_to_group(Styles.WEARS)
+	restyle()
+
+
+## The Egua's blanket, again when the Wardrobe changes it.
+func restyle() -> void:
+	_blanket = str(Styles.skin("egua").get("blanket", ""))
+	_blanket_trim = str(Styles.skin("egua").get("trim", "ffffff"))
+	queue_redraw()
+
+
 func _process(delta: float) -> void:
 	if not animate or not is_visible_in_tree():
 		return
@@ -115,8 +127,8 @@ func _wheel(x: float, y: float, f: int) -> void:
 	_px(x, y, WOOD_DK)
 
 
-var _blanket := str(Styles.skin("egua").get("blanket", ""))
-var _blanket_trim := str(Styles.skin("egua").get("trim", "ffffff"))
+var _blanket := ""
+var _blanket_trim := "ffffff"
 
 
 func _egua(x: float, ground: float, f: int, small: bool, still: bool) -> void:

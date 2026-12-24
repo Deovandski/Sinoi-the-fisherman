@@ -23,7 +23,7 @@ static func show_for(from: Node) -> SettingsPanel:
 
 
 ## The groups, in order (#608). Their titles: title_of().
-const GROUPS := ["sounds", "language", "controls", "performance", "accessibility", "save"]
+const GROUPS := ["sounds", "language", "controls", "performance", "accessibility", "wardrobe", "save"]
 ## The group showing, or "" for the list.
 var group := ""
 var _title: Label
@@ -91,12 +91,14 @@ func title_of(id: String) -> String:
 		"controls": return tr("Controls")
 		"performance": return tr("Performance")
 		"accessibility": return tr("Accessibility")
+		"wardrobe": return tr("Wardrobe")
 		"save": return tr("Save")
 	return ""
 
 
 ## Shows the list of groups (`id` "") or one group's settings.
 func show_group(id: String) -> void:
+	var was := group
 	group = id if id in GROUPS else ""
 	for child in box.get_children():
 		box.remove_child(child)
@@ -105,6 +107,7 @@ func show_group(id: String) -> void:
 	if group != "":
 		var back := UiParts.small_button(tr("< Back"), func(): show_group(""))
 		back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		back.set_meta("leaves_group", true)
 		box.add_child(back)
 	match group:
 		"sounds":
@@ -129,6 +132,8 @@ func show_group(id: String) -> void:
 			box.add_child(_access_row("left_handed", tr("Left-handed layout"), tr("Sliders and side buttons in the mini-games move to the other side.")))
 			box.add_child(_access_row("large_text", tr("Larger text"), tr("Every text a size up, from the next screen on.")))
 			box.add_child(_day_review_row())
+		"wardrobe":
+			_wardrobe_rows()
 		"save":
 			_save_rows()
 		_:
@@ -155,7 +160,27 @@ func show_group(id: String) -> void:
 			box.add_child(_report_row())
 	var pad := get_node_or_null("/root/PadInput")
 	if pad != null and pad.uses_buttons():
-		(func(): if is_inside_tree(): pad.focus_first()).call_deferred()
+		(func(): if is_inside_tree(): _land(pad, was)).call_deferred()
+
+
+## Where a controller lands: in a group on its first setting, never on its way
+## out, and back on the list on the group he came from.
+func _land(pad: Node, came_from: String) -> void:
+	if group == "" and came_from == "":
+		pad.focus_first()
+		return
+	var at: Control = null
+	for c in box.find_children("*", "Control", true, false):
+		if c.is_queued_for_deletion() or c.has_meta("leaves_group") or not (c is BaseButton or c is Slider) or (c is BaseButton and c.disabled):
+			continue
+		if group == "" and str(c.get_meta("group", "")) != came_from:
+			continue
+		if at == null or (c.has_meta("pad_start") and not at.has_meta("pad_start")):
+			at = c
+	if at != null:
+		pad.go_to(at)
+	else:
+		pad.focus_first()
 
 
 ## Quit game's red filter (#608). ConfirmPanel.DANGER_TINT is the same: change together.
@@ -281,12 +306,13 @@ func _group_button(id: String) -> Button:
 	else:
 		b = UiParts.small_button(title_of(id), func(): show_group(id))
 	b.icon = HudIcons.icon(ICONS[id])
+	b.set_meta("group", id)
 	return b
 
 
 ## Each group's icon (#608; Deovandski: "On the setting menu add icons by
 ## each button as well").
-const ICONS := {"sounds": "sound", "language": "globe", "controls": "gamepad", "performance": "gauge", "accessibility": "person", "save": "save"}
+const ICONS := {"sounds": "sound", "language": "globe", "controls": "gamepad", "performance": "gauge", "accessibility": "person", "wardrobe": "styles", "save": "save"}
 
 
 ## Show performance (issue #550, here too since #608): the frame graph on
@@ -701,6 +727,66 @@ func _settings() -> Dictionary:
 	if not save.data.has("settings"):
 		save.data["settings"] = {}
 	return save.data.settings
+
+
+## The Wardrobe (Deovandski, 2026-12-24): the looks bought at the tailors',
+## to change on any screen. Nothing here dresses Sinoi, who only wears his own
+## things. A row for each kind he has a choice in, and what's on the screen
+## follows at once (Styles.dress).
+func _wardrobe_rows() -> void:
+	var save: Dictionary = _saves().data
+	var kinds := Styles.wardrobe(save)
+	box.add_child(label(tr("Change the looks bought at the tailors here, on any screen.") if not kinds.is_empty() else tr("No looks bought yet. Tailors sell them in most towns, and they show up here."), 7, Color("9fc3d6"), true))
+	for kind in kinds:
+		box.add_child(_wardrobe_row(save, str(kind)))
+
+
+func _wardrobe_row(save: Dictionary, kind: String) -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 2)
+	col.add_child(ShopFrame.rule())
+	col.add_child(ShopFrame.heading(Styles.kind_icon(kind), Styles.kind_name(kind)))
+	var row := UiParts.flow_row(4)
+	var picture := Control.new()
+	picture.custom_minimum_size = LookSwatch.SIZE
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if kind != Styles.BUTTONS:   # a button wears its own style
+		row.add_child(picture)
+	var buttons := {}
+	var names := {}
+	var mark := func() -> void:
+		var now := Styles.active(save, kind)
+		for id in buttons:
+			var b: Button = buttons[id]
+			b.set_pressed_no_signal(id == now)
+			b.add_theme_color_override("font_pressed_color", Color("ffd166"))
+			b.text = ("%s: %s" % [tr("In use"), names[id]]) if id == now else str(names[id])
+		for old in picture.get_children():
+			old.queue_free()
+		if kind != Styles.BUTTONS:
+			picture.add_child(LookSwatch.new(now) if kind == Styles.MINIGAMES else SkinSwatch.new(Styles.find(now)))
+	for style in Styles.owned_of(save, kind):
+		var id := str(style.id)
+		var b := UiParts.small_button(tr(str(style.name)), func():
+			Styles.use(save, id)
+			if kind == Styles.MINIGAMES:
+				Styles.preview = ""   # Dev Mode's look picker gives way
+			_save()
+			mark.call()
+			Styles.dress(get_tree()))
+		b.toggle_mode = true
+		if kind == Styles.BUTTONS:
+			b.theme = UiTheme.build(str(style.get("art", "button")))
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.set_meta("pad_id", id)
+		buttons[id] = b
+		names[id] = tr(str(style.name))
+		if id == Styles.active(save, kind):
+			b.set_meta("pad_start", true)
+		row.add_child(b)
+	mark.call()
+	col.add_child(row)
+	return col
 
 
 func _save() -> void:

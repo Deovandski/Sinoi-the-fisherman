@@ -1,0 +1,17 @@
+# The white paper review: what Deovandski decided
+
+The review of 2026-12-22 compared the white paper with the game and listed where they disagreed and what was still open. Deovandski answered on 2026-12-24. The answers that change the game have rows with the work that builds them.
+
+| Date | Idea | From | Status | Why | Where |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | Sinoi doesn't buy boats: the spot sets the boat | Claude, approved by Deovandski | Decided | The game never sold one, and bags, nets and gear already give him plenty to save up for | [07](../07-fishing-scene.md#where-sinoi-fishes-from-shore-and-boats) |
+| 2026-12-24 | Rods and reels are the lever for difficulty; tackle doesn't ease fights | Claude, approved by Deovandski | Decided | It's how the game was built: tackle gives quality, pearls, rarer fish and the Boiling Lake | [02](../02-design-direction.md#bait-and-tackle-decided-built) |
+| 2026-12-24 | A list of what still goes in before the game is feature complete; everything else waits until after release | Claude's list, approved by Deovandski | Decided | 0.6, the achievement rebalance, the Steam pass and the final art all wait for it, and nothing said what was on it | [17](../17-definition-of-done.md#the-game-is-feature-complete) |
+| 2026-12-24 | Mini-games get their Ready light by Deovandski playing them, the 29 fish games first, a few at a time in Dev Mode | Claude, approved by Deovandski | Decided | Two of 61 were Ready, and the playtest ranking of 2026-11-21 was never filled in | [17](../17-definition-of-done.md#a-mini-game-is-done) |
+| 2026-12-24 | Steam is a go, after Android, aiming for Verified, with Steam achievements | Claude, approved by Deovandski | Decided | Android was always the main target (#518) | [17](../17-definition-of-done.md#the-order-of-the-releases), [#518](https://github.com/Deovandski/Sinoi-the-fisherman/issues/518) |
+| 2026-12-24 | The content rating, the spoiler limits and whether the support text counts as an ad are settled when the store listing starts | Claude, approved by Deovandski | Decided | The store's own forms ask for all three *(inferred)* | [01](../01-research-analysis.md#decisions), [#236](https://github.com/Deovandski/Sinoi-the-fisherman/issues/236) |
+| 2026-12-24 | A definition of done chapter | Claude, approved by Deovandski | Done | Nothing said when a feature, a mini-game or the game was finished | [17](../17-definition-of-done.md) |
+| 2026-12-24 | The game design document, technical architecture and content list chapters | Claude, approved by Deovandski | Cut | The website's Tech Specs and Field guide cover most of them | [README](../README.md) |
+| 2026-12-24 | The sea counts as land for land games, and their names and hints stay | Claude (#257), approved by Deovandski | Decided | A land game is anything off the line | [13](../13-land-games.md) |
+| 2026-12-24 | Land game stats and achievements go into the 0.6 rebalance | Claude, approved by Deovandski | Later | Every achievement is rebalanced then anyway *(inferred)* | [13](../13-land-games.md), [#961](https://github.com/Deovandski/Sinoi-the-fisherman/issues/961) |
+| 2026-12-24 | Closing the game during a festival's games or while running a line gives a second try | Claude, approved by Deovandski | Kept | They only count once finished. Counting the try at the start would also punish a crash or a phone call | [10](../10-main-loop.md) |

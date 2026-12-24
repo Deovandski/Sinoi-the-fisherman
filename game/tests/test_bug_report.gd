@@ -88,7 +88,7 @@ func _test_input_info() -> void:
 	var pad: Node = load("res://scripts/autoload/pad_input.gd").new()
 	pad.reset_controls()
 	var text := "\n".join(BugReport.input_lines(pad))
-	for key in ["Controllers: ", "Touch screen: ", "Last input: ", "button style", "aim assist", "hold to play", "Remapped: nothing"]:
+	for key in ["Controllers: ", "Touch screen: ", "Last input: ", "button style", "aim assist", "rumble", "hold to play", "Remapped: nothing"]:
 		_check(text.contains(key), "the details say %s" % key.strip_edges())
 	pad.bindings["ui_cancel"] = {"pad": [["button", JOY_BUTTON_PADDLE1]], "key": [KEY_ESCAPE]}
 	_check("\n".join(BugReport.input_lines(pad)).contains("Remapped: ui_cancel"), "a remapped action is named")

@@ -14,6 +14,7 @@ static func build(art := "") -> Theme:
 	# illustrator's UI kit replaces them by name.
 	if art == "":
 		art = Styles.button_art()
+		theme.set_meta("follows_style", true)   # changes with the Wardrobe (Styles.dress)
 	var normal := _frame("normal", art)
 	var hover := _frame("hover", art)
 	var pressed := _frame("pressed", art)

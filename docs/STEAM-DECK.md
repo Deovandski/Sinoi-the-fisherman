@@ -1,6 +1,6 @@
 # Playing on a Steam Deck (testing)
 
-Sinoi the Fisherman will come to Steam alongside the Android and iPhone apps (issue #518). Until then, there are two ways to play it on a Steam Deck. Both are for testing. The game plays with the Deck's controls (#520), and on its landscape screen it fills the view at 3x, with the home screen and the fishing laid out side by side (#552).
+Sinoi the Fisherman will come to Steam after the Android release, aiming for Steam Deck Verified (issue #518). Until then, there are two ways to play it on a Steam Deck. Both are for testing. The game plays with the Deck's controls (#520), and on its landscape screen it fills the view at 3x, with the home screen and the fishing laid out side by side (#552).
 
 1. **The web version in Chrome** works today, with the touchscreen.
 2. **The debug build** runs the game itself on the Deck. It's closer to what a Steam release would be.

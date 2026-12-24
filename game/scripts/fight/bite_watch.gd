@@ -90,8 +90,15 @@ func _init() -> void:
 	_rng.randomize()             # the dips are only for show
 
 
-func _ready() -> void:
+## The tailor's float (#632), again when the Wardrobe changes it.
+func restyle() -> void:
 	_float = Sheet.open("res://assets/placeholder/" + str(Styles.skin("bobber").get("art", "fx/bobber")))
+	queue_redraw()
+
+
+func _ready() -> void:
+	add_to_group(Styles.WEARS)
+	restyle()
 
 
 ## Do the helpers show (see above)? While the first step "Catch a fish" is
