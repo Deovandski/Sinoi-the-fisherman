@@ -212,7 +212,7 @@
 			"script": "res://scripts/fight/modes/slingshot_cast.gd",
 			"fingers": 1,
 			"kind": "slide",
-			"hint": "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
+			"hint": "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
 			"gap": 0,
 			"tuning": {"reach": 1.6, "radius": [14, 8], "wind": [4, 16], "patience": [6.0, 4.0], "fill": [0.14, 0.1], "drain": [0.07, 0.1], "rise": 1}
 		},
@@ -285,7 +285,7 @@
 			"script": "res://scripts/fight/modes/weed_cut.gd",
 			"fingers": 1,
 			"kind": "swipe",
-			"hint": "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net.",
+			"hint": "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net.",
 			"gap": 0,
 			"tuning": {"strands": [2, 3], "gravity": 260, "patience": [10.0, 7.0], "fill": [0.16, 0.12], "drain": [0.08, 0.12]}
 		},

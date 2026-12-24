@@ -411,7 +411,7 @@ func _test_depth_gaps() -> void:
 	_check(p.holding, "depth lane: A is the hold")
 
 
-## Issue #600: Net Sweep's bigger hit box on a controller, Weed Cut's A, Ice
+## Issue #600: Net Sweep's bigger hit box on a controller, Weed Cut's buttons, Ice
 ## Jig on the stick, Knot Tying with no timer, Crab Thieves' hole buttons.
 func _test_pad_tweaks_600() -> void:
 	var n := FightCatalog.create("net_sweep", SIDE, {"seed": 2}, 0.5)
@@ -422,9 +422,8 @@ func _test_pad_tweaks_600() -> void:
 	w.step(DT, {})
 	w.on_buttons = true
 	var r: Dictionary = w.strands[0]
-	var mid: Vector2 = (r.anchor as Vector2).lerp(w.fish, 0.5)
-	w.step(DT, {0: mid})
-	_check(r.cut, "weed cut: on a controller, A by a strand cuts it")
+	w.pad_button(int(r.button), true)
+	_check(r.cut, "weed cut: on a controller, a strand's own button cuts it")
 	var j := FightCatalog.create("ice_jig", SIDE, {"seed": 2}, 0.5)
 	j.on_buttons = true
 	_check(j.pad_stick_only(), "ice jig: the stick alone on a controller")

@@ -23,6 +23,12 @@ extends FightMode
 ## the screen becomes a pull on the water the way it looks (`to_world` for its
 ## direction), and as hard as the drag is long, whichever way it goes.
 
+##
+## A controller plays it as a slingshot (white paper chapter 16, step 7): pull
+## the stick back to load and aim, as far as the stick goes, and A lets fly.
+## Letting the stick go without A only eases the band. The d-pad and the arrow
+## keys are all or nothing, so they walk the pouch about and it stays there.
+
 const ANCHOR_Y := 0.62
 const FLIGHT := 0.7    # seconds in the air
 const RISE := 0.7      # seconds the fish's leap takes (#1030)
@@ -59,6 +65,75 @@ func landing(p: Vector2) -> Vector2:
 
 func _start() -> void:
 	_new_target()
+
+
+# --- A controller (chapter 16, step 7) -------------------------------------------------------
+
+const PAD_WALK := 0.8      # seconds a d-pad takes to walk the pouch a full pull
+const PAD_EASE := 0.12     # seconds the band takes to follow a stick from end to end
+const PAD_LEAST := 6.0     # a pull shorter than this doesn't fly (as for a finger)
+
+var _stick := Vector2.ZERO
+var _walks := false        # the last push was a d-pad's or a key's
+var _on_pad := false       # a controller has the band
+
+
+func pad_buttons() -> Array:
+	return [JOY_BUTTON_A]
+
+
+func pad_shows_stick() -> bool:
+	return true
+
+
+func pad_axis(stick: Vector2) -> void:
+	# A stick passes through the values between; a d-pad jumps to the end, on
+	# one of the eight ways.
+	if stick != Vector2.ZERO:
+		var eighth := stick.angle() / (PI / 4.0)
+		var whole := is_equal_approx(stick.length(), 1.0) and absf(eighth - roundf(eighth)) < 0.001
+		_walks = whole and (_walks or _stick == Vector2.ZERO)
+	_stick = stick
+
+
+func pad_button(button: int, pressed: bool) -> void:
+	if button == JOY_BUTTON_A and pressed and _on_pad and pulling and pull.length() >= PAD_LEAST:
+		_let_fly()
+
+
+## The band under a controller, a frame at a time.
+func _pad_pull(delta: float) -> void:
+	if flying or (pulling and not _on_pad):
+		return   # in the air, or a finger (or the CPU) has it
+	if _walks:
+		drag = (drag + _stick * max_drag() * delta / PAD_WALK).limit_length(max_drag())
+	else:
+		drag = drag.move_toward(_stick * max_drag(), max_drag() * delta / PAD_EASE)
+	pull = pull_for(drag)
+	_on_pad = drag.length() > 1.0
+	pulling = _on_pad
+
+
+func _let_fly() -> void:
+	pulling = false
+	_on_pad = false
+	flying = true
+	_flight = 0.0
+	_land = landing(pull)
+	drag = Vector2.ZERO
+	sfx("tock")
+
+
+## What the lesson's drawn controller does: the stick is the pull, and A
+## lights as it's let go.
+func pad_lesson(hands: Array) -> Dictionary:
+	var out := {"stick": Vector2.ZERO, "lit": []}
+	if pulling:
+		out.stick = drag / max_drag()
+	for h in hands:
+		if bool(h.get("lifted", false)):
+			out.lit = [JOY_BUTTON_A]
+	return out
 
 
 ## The farthest a full pull throws.
@@ -133,17 +208,16 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 		drag = Vector2.ZERO
 	elif not pressed and pulling and index == _puller:
 		pulling = false
-		if pull.length() < 6.0:
+		if pull.length() < PAD_LEAST:
 			return 0.0
-		flying = true
-		_flight = 0.0
-		_land = landing(pull)
-		sfx("tock")
+		_let_fly()
 	return 0.0
 
 
 func _step(delta: float, fingers: Dictionary) -> float:
-	if pulling and fingers.has(_puller):
+	if on_buttons:
+		_pad_pull(delta)
+	if pulling and not _on_pad and fingers.has(_puller):
 		drag = ((fingers[_puller] as Vector2) - pull_from).limit_length(max_drag())
 		pull = pull_for(drag)
 	if flying:
@@ -329,6 +403,10 @@ func _draw_slingshot(canvas: CanvasItem) -> void:
 		# Only the start of the way it will go: the rest is the skill.
 		var dir := iso(-pull.normalized())
 		canvas.draw_line(top, top + dir * minf(pull.length() * ISO, 14.0), FAINT, 1.0)
+		if on_buttons and pull.length() >= PAD_LEAST:   # loaded: A lets fly
+			var glyph := button_glyph(JOY_BUTTON_A)
+			if glyph != null:
+				canvas.draw_texture(glyph, (base + Vector2(12, -30) - glyph.get_size() / 2.0).round())
 	else:
 		canvas.draw_line(left - lift, right - lift, Color(GOLD, 0.6), 1.0)
 		if not flying:

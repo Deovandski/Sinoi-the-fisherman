@@ -2764,6 +2764,14 @@ msgstr[0] "針に切ったエサ：あと %d 回のアタリが早く来る。"
 msgid "Cut the Bait"
 msgstr "エサを切れ"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "糸を1本ずつ切る。揺れで切れ端が網に落ちるときに、最後の1本を切る。"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "水草を1本ずつ切る。揺れで魚が網に落ちるタイミングで最後の1本を切ろう。"
+
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
 msgstr "切って餌にする。外洋の狩人を寄せる。"
@@ -8258,14 +8266,6 @@ msgstr "「開始」を押す。"
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "ピンを押すとクエストを追跡し、もう一度押すとやめる。最大%d件がワールドマップと釣りの画面に表示される。"
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "押して後ろに引き、離す：ルアーは反対へ飛ぶ。ゲージが引く強さを示し、水面の輪ごとに目盛りがある。風の矢印に注意。"
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "押して、後ろに引いて、離す：石は反対へ飛ぶ。輪に当てて殻を割ろう。風に注意。"
-
 msgid "Previous"
 msgstr "前へ"
 
@@ -8324,6 +8324,14 @@ msgstr "プタイナの卵"
 
 msgid "*ptoo*"
 msgstr "*ペッ*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "後ろに引いて放つ：ルアーは反対へ飛ぶ。ゲージが引く強さを示し、水面の輪ごとに目盛りがある。風の矢印に注意。"
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "後ろに引いて放つ：石は反対へ飛ぶ。輪に当てて殻を割ろう。風に注意。"
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -10639,14 +10647,6 @@ msgstr "スイートレイクのボトルウォーター"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "スイートレイクの甘い釣り"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "糸を横切るようにスワイプして切る。揺れで切れ端が網に落ちるときに、最後の1本を切る。"
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "水草をスワイプして切る。揺れで魚が網に落ちるタイミングで最後の1本を切ろう。"
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."

@@ -2771,6 +2771,14 @@ msgstr[1] "काँटे पर कटा चारा: %d और बार �
 msgid "Cut the Bait"
 msgstr "चारा काटो"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "तार एक-एक करके काटो। आख़िरी तार तब काटो जब झूला बचे टुकड़ों को जाल में गिरा दे।"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "घास के रेशे एक-एक करके काटें। आख़िरी तब काटें जब झूला मछली को जाल में गिरा दे।"
+
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
 msgstr "काटकर चारा बनाया। खुले समुद्र के शिकारियों को खींचता है।"
@@ -8311,14 +8319,6 @@ msgstr "शुरू करने के लिए चलाएँ दबाए�
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "खोज ट्रैक करने के लिए पिन दबाओ, और रोकने के लिए फिर से। %d तक विश्व मानचित्र पर और मछली पकड़ते समय दिखती हैं।"
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "दबाएँ, पीछे खींचें और छोड़ें: चारा उल्टी ओर उड़ता है। गेज बताता है कि आप कितनी ज़ोर से खींच रहे हैं, पानी पर हर छल्ले के लिए एक निशान। हवा के तीर का ध्यान रखें।"
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "दबाओ, पीछे खींचो और छोड़ो: पत्थर उलटी ओर उड़ता है। खोल फोड़ने के लिए छल्ले पर मारो। हवा का ध्यान रखो।"
-
 msgid "Previous"
 msgstr "पिछला"
 
@@ -8377,6 +8377,14 @@ msgstr "प्टाइना के अंडे"
 
 msgid "*ptoo*"
 msgstr "*थू*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "पीछे खींचें और उड़ा दें: चारा उल्टी ओर उड़ता है। गेज बताता है कि आप कितनी ज़ोर से खींच रहे हैं, पानी पर हर छल्ले के लिए एक निशान। हवा के तीर का ध्यान रखें।"
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "पीछे खींचो और उड़ा दो: पत्थर उलटी ओर उड़ता है। खोल फोड़ने के लिए छल्ले पर मारो। हवा का ध्यान रखो।"
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -10700,14 +10708,6 @@ msgstr "स्वीटलेक बोतलबंद पानी"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "स्वीटलेक मीठी पकड़"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "किसी तार को काटने के लिए उसके आर-पार स्वाइप करो। आख़िरी तार तब काटो जब झूला बचे टुकड़ों को जाल में गिरा दे।"
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "किसी घास के रेशे के आर-पार स्वाइप करके उसे काटें। आख़िरी तब काटें जब झूला मछली को जाल में गिरा दे।"
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."

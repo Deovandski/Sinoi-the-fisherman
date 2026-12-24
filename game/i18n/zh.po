@@ -2764,6 +2764,14 @@ msgstr[0] "钩上有切好的鱼饵：还有 %d 次咬钩会来得更快。"
 msgid "Cut the Bait"
 msgstr "切鱼饵"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "把藤条一根根切断。等摆动会把碎料甩进网里时，再切最后一根。"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "把水草一根根割断。等摆动会把鱼甩进网里时，再割最后一根。"
+
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
 msgstr "切碎做饵。能引来远洋的猎手。"
@@ -8258,14 +8266,6 @@ msgstr "点“开始”。"
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "按图钉来追踪一个任务，再按一次停止。最多%d个显示在世界地图上和钓鱼时。"
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "按住、往后拉再松手：鱼饵朝反方向飞。量表显示你拉得多用力，水上每个圈对应一个刻度。注意风向箭头。"
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "按住、往后拉再松手：石头会往反方向飞。打中圆环才能敲开壳。注意风向。"
-
 msgid "Previous"
 msgstr "上一个"
 
@@ -8324,6 +8324,14 @@ msgstr "普泰纳鱼子"
 
 msgid "*ptoo*"
 msgstr "*呸*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "往后拉，再放出去：鱼饵朝反方向飞。量表显示你拉得多用力，水上每个圈对应一个刻度。注意风向箭头。"
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "往后拉，再放出去：石头朝反方向飞。打中圆环才能敲开壳。注意风向。"
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -10639,14 +10647,6 @@ msgstr "斯威特莱克瓶装水"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "斯威特莱克甜蜜垂钓"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "划过一根藤条就能切断。等摆动会把碎料甩进网里时，再切最后一根。"
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "划过一根水草把它割断。等摆动会把鱼甩进网里时，再割最后一根。"
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."

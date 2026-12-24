@@ -4,6 +4,10 @@ extends FightMode
 ## it: the fish swings on the others. Cut the last one at the right moment
 ## so it falls into the net at the bottom. In the net fills the meter;
 ## anywhere else drains it. Take too long and the weed drags it away.
+##
+## A controller has a face button on each strand (white paper chapter 16, step
+## 7): X on the left one, B on the right one and Y on the one between, drawn on
+## the strand, and pressing it cuts that strand at once.
 
 const FISH_R := 5.0
 const NET_W := 32.5   # 25% bigger after Deo's playtest (#180)
@@ -32,6 +36,7 @@ func _new_puzzle() -> void:
 	for k in count:
 		var anchor := Vector2(side * (k + 0.5) / count + rng.randf_range(-12, 12), rng.randf_range(4.0, 14.0))
 		strands.append({"anchor": anchor, "length": anchor.distance_to(fish), "cut": false})
+	_name_strands()
 	net_x = rng.randf_range(side * 0.15, side * 0.85)
 	falling = false
 	_wait = 0.0
@@ -64,16 +69,10 @@ func _step(delta: float, fingers: Dictionary) -> float:
 	# A finger moving across a strand cuts it.
 	if not fingers.is_empty():   # whichever finger it is: a controller's isn't number 0
 		var f: Vector2 = fingers.values()[0]
-		if on_buttons and _finger == Vector2.INF:
-			# A controller's A cuts the strand by the cursor (#600; Deovandski:
-			# "I press A but it is not cutting the rop like touch/mouse"): a
-			# stick can't swipe, so the press is the cut.
-			_cut_nearest(f)
 		if _finger != Vector2.INF and _finger.distance_to(f) > 1.0:
 			for r in strands:
 				if not r.cut and Geometry2D.segment_intersects_segment(_finger, f, r.anchor, fish) != null:
-					r.cut = true
-					sfx("tick")
+					_snip(r)
 		_finger = f
 	else:
 		_finger = Vector2.INF
@@ -169,23 +168,63 @@ func _lands_in_net(p := fish, prev := _prev, ropes: Array = strands) -> bool:
 	return false
 
 
-## Cuts the uncut strand nearest `at`, if one passes within CUT_REACH.
-const CUT_REACH := 10.0
+func _snip(r: Dictionary) -> void:
+	r.cut = true
+	sfx("tick")
 
 
-func _cut_nearest(at: Vector2) -> void:
-	var best: Dictionary = {}
-	var best_d := CUT_REACH
+# --- A controller (chapter 16, step 7) -------------------------------------------------------
+
+## The buttons from left to right, by how many strands there are.
+const FACES := {
+	1: [JOY_BUTTON_A],
+	2: [JOY_BUTTON_X, JOY_BUTTON_B],
+	3: [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_B],
+	4: [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_A, JOY_BUTTON_B],
+}
+
+
+## Gives each strand its button, by where its snag is along the top.
+func _name_strands() -> void:
+	var order := strands.duplicate()
+	order.sort_custom(func(a, b): return a.anchor.x < b.anchor.x)
+	var faces: Array = FACES[clampi(order.size(), 1, 4)]
+	for k in order.size():
+		order[k]["button"] = faces[mini(k, faces.size() - 1)]
+
+
+func pad_buttons() -> Array:
+	return FACES[clampi(strands.size(), 1, 4)]
+
+
+func pad_button(button: int, pressed: bool) -> void:
+	if not pressed:
+		return
 	for r in strands:
-		if r.cut:
+		if not r.cut and int(r.button) == button:
+			_snip(r)
+			return
+
+
+## What the lesson's drawn controller does: the button of the strand being cut.
+func pad_lesson(hands: Array) -> Dictionary:
+	var out := {"lit": []}
+	for h in hands:
+		if not bool(h.get("down", false)):
 			continue
-		var d := Geometry2D.get_closest_point_to_segment(at, r.anchor, fish).distance_to(at)
-		if d <= best_d:
-			best_d = d
-			best = r
-	if not best.is_empty():
-		best.cut = true
-		sfx("tick")
+		var near: Dictionary = {}
+		for r in strands:
+			var d := _off(r, h.at)
+			if near.is_empty() or d < _off(near, h.at):
+				near = r
+		if not near.is_empty():
+			out.lit = [int(near.button)]
+	return out
+
+
+## How far `at` is from strand `r`.
+func _off(r: Dictionary, at: Vector2) -> float:
+	return Geometry2D.get_closest_point_to_segment(at, r.anchor, fish).distance_to(at)
 
 
 ## A short swipe across strand `i`, halfway along it.
@@ -211,5 +250,11 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	# The fish.
 	canvas.draw_circle(fish, FISH_R, Color("c0cbdc"))
 	canvas.draw_colored_polygon(PackedVector2Array([fish + Vector2(-FISH_R, 0), fish + Vector2(-FISH_R - 4, -3), fish + Vector2(-FISH_R - 4, 3)]), Color("8b9bb4"))
+	# Its button, on each strand still holding.
+	if on_buttons:
+		for r in strands:
+			var glyph := button_glyph(int(r.button))
+			if not r.cut and glyph != null:
+				canvas.draw_texture(glyph, ((r.anchor as Vector2).lerp(fish, 0.4) - glyph.get_size() / 2.0).round())
 	if not falling:
 		progress_arc(canvas, fish, FISH_R + 3.0, 1.0 - _wait / num("patience", 8.0), FAINT, 1.0)

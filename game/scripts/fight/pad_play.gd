@@ -23,6 +23,11 @@ static func easier(id: String) -> float:
 	return float(data().get("easier", {}).get(FightCatalog.base(id), 0.0))
 
 
+## How many times faster than usual a stick's cursor crosses the box in `id`.
+static func cursor_speed(id: String) -> float:
+	return float(data().get("cursor_speed", {}).get(FightCatalog.base(id), 1.0))
+
+
 ## Whether `id`'s sticks play with no button held.
 static func no_hold(id: String) -> bool:
 	return (data().get("no_hold", []) as Array).has(FightCatalog.base(id))
