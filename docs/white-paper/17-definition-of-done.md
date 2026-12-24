@@ -63,7 +63,7 @@ When work on the store listing starts ([#236](https://github.com/Deovandski/Sino
 
 ## Test plan
 
-**By itself, on every pull request** (`.github/workflows/pages.yml`):
+**By itself, on every pull request that changes the game, the website or the tools** (`.github/workflows/pages.yml`; one that only changes `docs/` runs none of it):
 
 - a test for each part of the game's rules, and one that opens every screen;
 - the CPU playing every mini-game at three difficulties and three skills;
