@@ -451,6 +451,7 @@ def dump(data):
     text = re.sub(r"\[\s*(-?[\d.]+),\s*(-?[\d.]+)\s*\]", r"[\1, \2]", text)
     text = re.sub(r'"path": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"path": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
     text = re.sub(r'"looks": \[\s*((?:"[^"]*",?\s*)+)\]', lambda m: '"looks": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
+    text = re.sub(r'"zones": \[\s*((?:"[^"]*",?\s*)+)\]', lambda m: '"zones": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
     # Each circle's danger and factions on one line, like the path.
     text = re.sub(r'\[\s*(\d),\s*(\d)\s*\]', r"[\1, \2]", text)
     text = re.sub(r'"water": \[\s*((?:\d,?\s*)+)\]', lambda m: '"water": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
