@@ -1,6 +1,6 @@
 # 04 — Fight-box modes (research and prototypes)
 
-Recorded November 21, 2026 from Deovandski's brief in [issue #1](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1). **Status: prototypes to playtest.** Nothing in this chapter is decided except where marked; the goal is to try the modes on real phones and **rank them from easy to hard**.
+Recorded November 21, 2026 from Deovandski's brief in [issue #1](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1). **Status: built, being playtested.** This chapter tells how the first modes came about. The game now has 61 engines, 29 for fish and 32 for land and craft games: the later ones are in chapters [11](11-more-modes.md) and [13](13-land-games.md), and each one's state is its light ([Ready, Testing, Needs work](#ready-testing-needs-work-409)).
 
 **Update 2026-12-02 ([issue #39](https://github.com/Deovandski/Sinoi-the-fisherman/issues/39)):** after playing the one-box experiment, Deovandski made **one box official** (40 px gap, 80% speed, [chapter 02](02-design-direction.md#one-box-with-an-offset-cursor-decided-2026-12-02)) and reworked the modes: Reel Spin plays on a wide disc with no gap, Shake is two plain speeds (slow and fast), the new **Wake Trail** replaces Hookset and Hold Hop, **Lost Ref is removed** (its warning became the transition between a fish's sections), Beat Notes plays with no gap, and Twin Drift's squares keep two fingers apart. Seven modes are left.
 
@@ -106,7 +106,7 @@ Decided by Deovandski, 2026-11-22: **every mode can be easy or hard**, so later 
 
 - In `fight_modes.json`, a tuning value written as `[easy, hard]` is blended by the difficulty; a plain number stays the same at every level. Each mode has at least three values that change.
 - In code, the difficulty runs from 0 (easiest) to 1 (hardest). The touch test's slider shows it as 0–10 in whole steps; 5 is the middle.
-- A fish will store a difficulty per mode (for example "Slide Guide at 0.3, Wake Trail at 0.7"); tackle can then nudge it (see the proposal below).
+- A fish will store a difficulty per mode (for example "Slide Guide at 0.3, Wake Trail at 0.7"); his rod then takes its share off.
 - Playtest results are recorded per mode **and** per level, so the ranking can compare modes at the same level and show how steep each mode's curve is.
 
 ### Details and tuning
@@ -133,7 +133,9 @@ Approximate values at the middle level (5); the easy and hard ends are in `fight
 - **Lost Ref** (Deovandski's design, 2026-11-22; replaces Flip; cut 2026-12-02 with the two boxes, its pulse-then-flash warning kept as the transition between a fish's sections, [chapter 06](06-fish-fights.md)). Wraps Slide Guide (`"inner"` can name another mode). After 6–9.5 s of normal play: (1) both boxes pulse for about 1.2 s; (2) the bottom box goes out, red with an arrow pointing up, and the player plays in the top box, the only one left, for 4.5–6 s; (3) the top box flashes yellow and the red bottom box shows an arrow pointing down: for 1 s the player is back in the bottom box with no reference; (4) the top box returns as the reference. Fingers in the old box stop counting when play moves; a finger slid into the new box starts counting without lifting. The challenge is losing the reference box, not reading a turned picture.
 - **Twin Drift.** Squares 20 px wide, at least 46 px apart centre to centre; each has its own speed curve, so they drift in and out of step. Both covered fills 0.10/s; one covered drains slowly (0.03/s); none drains 0.10/s. With two fingers, the left finger counts for the left square.
 
-## Predicted ranking at the middle level (replace with playtest results)
+## Predicted ranking at the middle level (2026-12-02, kept for the record)
+
+No playtest ranking replaced it. Since 2026-12-24 a game is judged by its light instead: Deovandski plays each one and says Ready or Needs work ([chapter 17](17-definition-of-done.md#a-mini-game-is-done)).
 
 | Rank | Mode | Why Claude expects this |
 | --- | --- | --- |
@@ -146,12 +148,6 @@ Approximate values at the middle level (5); the easy and hard ends are in `fight
 | 7 | Twin Drift | Two independent targets with one hand fights finger enslaving directly. |
 
 The first ranking (2026-11-21) also had Hookset 5th, Hold Hop 6th and Lost Ref 7th.
-
-Playtest results go here:
-
-| Mode | Level | Testers | Avg catch time | Accuracy | Escapes per catch | Rank |
-| --- | --- | --- | --- | --- | --- | --- |
-| (to fill in) | | | | | | |
 
 ## Interpretations and answers
 
@@ -175,7 +171,7 @@ Where the brief left room, Claude made a call; Deovandski's answers (2026-11-22)
 
 - A fight becomes a short sequence of **segments**, each a mode (now built: fish sections, see [chapter 06](06-fish-fights.md)): common fish use one or two easy modes, harder fish chain more, legendaries add two-finger segments (matching the difficulty ladder in chapter 02).
 - **Each fish sets a difficulty per mode** (0–1), using the same `[easy, hard]` blend as the slider.
-- **Tackle edits the tuning** instead of adding rules: it can lower the difficulty of one mode, or adjust single values (a Cork Bobber widens radii and windows, a Trap Bobber slows drains, a Lead Bobber removes speed wobble, a Barbed Hook adds slack). That's why every number is in the data file.
+- ~~**Tackle edits the tuning**~~ of one mode or of single values. Not built, and dropped on 2026-12-24: a rod takes a share off every fight's difficulty instead ([chapter 02](02-design-direction.md#bait-and-tackle-decided-built)).
 - **Lore fish** map onto modes: Sanbi's decoys were Hookset's X and need a new home now Hookset is cut (fake wakes in Wake Trail, perhaps); Fihi shocks fit lifting the finger off the wake; Ptaina's stun could freeze the box mid-Beat Notes.
 - Modes that rank too hard or feel bad get cut or kept for legendaries only; the ideas log records which and why.
 
@@ -193,6 +189,7 @@ Deovandski, 2026-12-07: "We should start locking some games down as \"Ready\" an
   - Red: **Needs work**.
 - **Where:** `game/data/game_status.json`, read by `GameStatus` (`scripts/fight/game_status.gd`).
 - **The lock:** a Ready game keeps a SHA-256 fingerprint of its script (a land game's engine) and of its entry in `fight_modes.json` or `land_games.json`. `python3 tools/game_status.py --check` (CI) fails when either changes.
+- **How a game gets there** (Deovandski, 2026-12-24): he plays the 29 fish games first, a few at a time in Dev Mode, and says Ready or Needs work for each. Shake Rub and Slide Guide are the two Ready ones so far.
 - **Changing a Ready game:** ask Deo first. With his OK, the game goes back to Testing, or gets a new fingerprint (`--lock <id>`).
 
 ## The fight clock (#449)

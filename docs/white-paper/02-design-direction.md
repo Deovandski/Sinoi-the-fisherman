@@ -62,7 +62,7 @@ Deovandski asked to try one box instead of two: the finger rests just **below** 
 ### Forgiveness and accessibility (decided)
 
 - Timing-forgiveness settings like osu! and Project Diva, plus latency calibration (built: Generous timing, #610, and Timing offset, #941, [chapter 14](14-touch-standard.md#accessibility-610)).
-- **Design intent: players beat hard fish with bait and tackle, not settings.** The settings exist for accessibility.
+- **Design intent: players beat hard fish with better gear, not settings.** The settings exist for accessibility.
 - Warning shown when the forgiveness settings are changed (Deovandski's wording): "Use this for accessibility, not to cheese the game! Otherwise you only have yourself to blame when you're bored" (built, [#949](https://github.com/Deovandski/Sinoi-the-fisherman/issues/949): every time Generous timing, Hold to play or a slower Game speed is switched on; the Timing offset is calibration and doesn't warn).
 
 ### Mechanic vocabulary (proposal)
@@ -85,27 +85,34 @@ Prototypes of these, plus the modes from issue #1, are in [chapter 04](04-fight-
 - **Fihi:** shock pulses; fingers must be lifted during a shock.
 - **Stardew behaviors (mixed, dart, smooth, sinker, floater)** map to path styles.
 
-## Bait and tackle (direction decided; item list proposed)
+## Bait and tackle (decided; built)
 
-With no seasons deciding which fish bite (the seasons came back on 2026-12-03, issue #154, but so far only change the backgrounds), **bait and region become the main levers for which fish bite** (and, since 2026-12-02, the time of day: see [Day and night](#day-and-night-decided-2026-12-02)), and **tackle becomes the main lever for difficulty**. Stardew's items, translated to the fight box (verify Stardew details against the [Stardew Valley Wiki](https://stardewvalleywiki.com/Fishing) before final balancing):
+The time of day, the season, the weather and the water decide which fish can bite. **Bait** decides which of them bite most, and **rods and reels** decide how hard the fight is.
 
-| Stardew item | Stardew effect | Fight-box version |
+**Tackle doesn't ease a fight** (decided 2026-12-24, Deovandski). The first plan called tackle "the main lever for difficulty", with bobbers and hooks that made fights easier. The game went another way, and he kept it: rods and reels are that lever, and tackle changes what the catch is worth. No easing tackle is planned.
+
+| Lever | What it changes | Where |
 | --- | --- | --- |
-| Bait | Fish bite faster | Shorter wait for a bite |
-| Wild Bait | Chance of catching two fish | Chance of a double catch |
-| Magnet | More treasure | More treasure chests during fights |
-| Magic Bait | Ignores season, time and weather | Attracts any fish in the region |
-| Targeted Bait | Attracts one specific fish | Attracts one species (journal completion, quests) |
-| Challenge Bait | More fish, lost with each mistake | Bonus fish for a perfect fight; each miss removes one |
-| Cork Bobber | Bigger catch bar | Larger targets, wider path tolerance |
-| Trap Bobber | Progress drains slower when the fish escapes | Progress drains slower when off-path |
-| Lead Bobber | Bar doesn't bounce | Paths don't recoil or snap back |
-| Barbed Hook | Bar clings to the fish | Marker pulls gently toward your finger |
-| Spinner / Dressed Spinner | Faster bites | Faster bites |
-| Treasure Hunter | Treasure easier to grab | Treasure targets bigger or linger longer |
-| Curiosity Lure | Rare fish more likely | Rare fish more likely |
-| Sonar Bobber | Shows the hooked fish | Previews the next pattern or the species |
-| Quality Bobber | Better fish quality | Better fish quality |
+| Rods | How heavy a fish he can land, and up to 15% off every fight's difficulty | [Rods, reels and tackle](#rods-reels-and-tackle-decided-2026-12-02-built-2026-12-04) |
+| Reels | A head start on the meter, up to 15% | The same |
+| Tackle | Quality bobber: better quality. Gilded hook: +20% pearls. Curiosity lure: rarer fish. Heat-proof leader: the Boiling Lake | The same |
+| Bait | Which fish bite: a bait's fish bite 3 times as often, and every bite comes sooner | [Chapter 10, Bait](10-main-loop.md#bait-built-938) ([#938](https://github.com/Deovandski/Sinoi-the-fisherman/issues/938)) |
+| Crafted pieces | Small and used up: the Luchuka Tooth Hook starts 3 fights 2% further along, and the Nutaranha Line gives one lost fish a second try | [Chapter 10](10-main-loop.md) ([#750](https://github.com/Deovandski/Sinoi-the-fisherman/issues/750)) |
+
+The list came from Stardew Valley ([wiki](https://stardewvalleywiki.com/Fishing)). What became of each item:
+
+| Stardew item | Stardew effect | In Sinoi |
+| --- | --- | --- |
+| Bait | Fish bite faster | Built: every bait |
+| Targeted Bait | Attracts one specific fish | Built: roe draws its own kind |
+| Curiosity Lure | Rare fish more likely | Built: the Curiosity lure |
+| Quality Bobber | Better fish quality | Built: the Quality bobber |
+| Spinner / Dressed Spinner | Faster bites | Not as tackle: bait and the Hooking skill do it |
+| Sonar Bobber | Shows the hooked fish | Not as tackle: the Fish sense skill shows what can bite |
+| Magnet, Treasure Hunter | More treasure, easier to grab | Not built: treasure is a bite of its own ([#349](https://github.com/Deovandski/Sinoi-the-fisherman/issues/349)) |
+| Wild Bait, Challenge Bait | Extra fish | Not built: the net hauls several at once |
+| Magic Bait | Ignores season, time and weather | Not built: a bait only draws fish that can already bite |
+| Cork, Trap and Lead Bobbers, Barbed Hook | An easier fight | Not built: rods and reels do it |
 
 Lore gear on top: for example an insulated line that blocks Fihi shocks, or ear-plugs that cancel Ptaina stuns.
 
@@ -113,14 +120,14 @@ Lore gear on top: for example an insulated line that blocks Fihi shocks, or ear-
 
 Deovandski (2026-12-02, [#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45)): "not every Rod can catch every fish. Just like in the dredge system but just not as complicated. I am thinking of having weight-based rods with three different tier systems. And using the same currency mechanic like pearls as the quality of the rod. In some sense the rod basically act as a way to decrease the difficulty". Tackle adds pearls, quality and rarity, and gear takes room in the backpack, so space gets tighter as Sinoi buys more.
 
-- **Rods: 3 weights x 4 balls.** Light, Medium, Heavy decide which fish a rod can land: its own weight class or lighter. Each fish has a `weight` in `fish.json` (Karkoi and Sanbi light; Bagnazu, Magatum and the Hash Karkoi and Sanbi medium; Fihi and the other Hash fish heavy). The ball a rod is made with (Pearl, Amethyst, Aquamarine, Sapphire) sets its price and takes 0, 5, 10 or 15% off every fight's difficulty, like a night or a storm adds to it.
+- **Rods: 3 weights x 4 balls.** Light, Medium, Heavy decide which fish a rod can land: its own weight class or lighter. Each fish has a `weight` in `fish.json` (the Karkoi is light, the Bagnazu, the Magatum and an adult Sanbi are medium, and the Fihi is heavy; a Hash fish is a class above its plain fish, up to heavy). The ball a rod is made with (Pearl, Amethyst, Aquamarine, Sapphire) sets its price and takes 0, 5, 10 or 15% off every fight's difficulty, like a night or a storm adds to it.
 - **A fish too heavy for the rod snaps the line.** It shows what bit and which rod it takes, and it costs the bite's energy bar (Deovandski, 2026-12-04: "should still cost energy if the line snaps"); the next bite is always one the rod can land, so it never happens twice in a row. Young fish are a weight class lighter ([chapter 06](06-fish-fights.md)), so the starter rod lands young medium fish.
-- **Reels** give a hooked fish a head start (3, 6, 10 or 15% of the meter). **Tackle** (from Stardew's list above): a Quality bobber (better quality), a Gilded hook (+20% pearls), a Curiosity lure (fish that bite less often bite more).
+- **Reels** give a hooked fish a head start (3, 6, 10 or 15% of the meter). **Tackle** (from Stardew's list above): a Quality bobber (better quality), a Gilded hook (+20% pearls), a Curiosity lure (fish that bite less often bite more), and since [#708](https://github.com/Deovandski/Sinoi-the-fisherman/issues/708) the Heat-proof leader, sold only at Endlessfog, which the Boiling Lake asks for.
 - **Everything Sinoi carries is a piece in the backpack**, and what's in the backpack is what he fishes with: one rod, at most one reel, each tackle once. Gear can be moved and turned but never sold, bartered, given away or thrown back ("Sinoi keeps his gear"). A new game starts with the Light pearl rod upright in the backpack's last column; the first backpack grew from 6 x 4 to 7 x 4 so it still holds 4 Sanbi beside it ([chapter 08](08-backpack.md)).
 - **Every market sells gear**, on its Rods, Reels and Tackle stalls (the counter, [#245](https://github.com/Deovandski/Sinoi-the-fisherman/issues/245), [chapter 10](10-main-loop.md)): rods no worse than his in weight and ball (cheapest first, six at most), better reels, and the tackle he doesn't carry. Gear is dragged (or tapped) down into the backpack, so it must fit; a new rod or reel replaces his, and the old one is left on the counter.
 - **The fish test** has a rod button: tap it to try each rod's ease, and a fish too heavy for it says so.
-- **Gear wear** ([#950](https://github.com/Deovandski/Sinoi-the-fisherman/issues/950); Deovandski, 2026-12-18: "1 and 2. We give the warning and if the user does not fix.... Breaks."; from Dredge's hull and Minecraft's tools). The rod and reel he carries wear in fights, from 100%: more for a heavier fish, a legend, a Hash fish, a long fight or a snapped line, less for a better ball; the reel wears less than the rod. Below a quarter they're **worn**: a red ! on the piece in the backpack, a line when a trip starts, its condition when held, and each worn piece makes fights a bit harder. At 0 it **breaks**: gone from the backpack, with a card; with no rod he fishes with the starter, which never wears. The Rods and Reels stalls **repair** them (a button with the price, paid at once, by how worn and what the piece cost). A bought piece is new. Junk, a net, a line and the CPU's fights wear nothing. Numbers in `gear.json` › `wear` (Claude's first guess); code `scripts/backpack/wear.gd`; test `test_gear_wear.gd`. Repair on the road (the World Lore's Boat Repair profession) is still a question for Deo.
-- All numbers (prices, ease, head starts, tackle, shapes, which fish is which weight) are Claude's first guess, in `game/data/gear.json`. Bait (which fish bite, how fast) isn't built yet. Code: `scripts/backpack/gear.gd`; tests: `tests/test_gear.gd`.
+- **Gear wear** ([#950](https://github.com/Deovandski/Sinoi-the-fisherman/issues/950); Deovandski, 2026-12-18: "1 and 2. We give the warning and if the user does not fix.... Breaks."; from Dredge's hull and Minecraft's tools). The rod and reel he carries wear in fights, from 100%: more for a heavier fish, a legend, a Hash fish, a long fight or a snapped line, less for a better ball; the reel wears less than the rod. Below a quarter they're **worn**: a red ! on the piece in the backpack, a line when a trip starts, its condition when held, and each worn piece makes fights a bit harder. At 0 it **breaks**: gone from the backpack, with a card; with no rod he fishes with the starter, which never wears. The Rods and Reels stalls **repair** them (a button with the price, paid at once, by how worn and what the piece cost). A bought piece is new. Junk, a net, a line and the CPU's fights wear nothing. Numbers in `gear.json` › `wear` (Claude's first guess); code `scripts/backpack/wear.gd`; test `test_gear_wear.gd`. **Only markets repair** (decided 2026-12-24, Deovandski), never the road, so wear stays a reason to stop in town.
+- All numbers (prices, ease, head starts, tackle, shapes, which fish is which weight) are Claude's first guess, in `game/data/gear.json`. Bait was built later ([chapter 10](10-main-loop.md), [#938](https://github.com/Deovandski/Sinoi-the-fisherman/issues/938)). Code: `scripts/backpack/gear.gd`; tests: `tests/test_gear.gd`.
 
 ## Day and night (decided 2026-12-02)
 
@@ -136,26 +143,26 @@ Deovandski (2026-12-02): going out fishing costs money; Sinoi only has so much e
 
 - **Throwing a fish back earns nothing.** It's how the player makes room, mostly by letting the small ones go; the risk is throwing everything back while waiting for a big one, and running out of energy.
 - **Energy** is spent by fishing and restored by playing (resting in town, which costs), never by waiting real time (no energy timers).
-- **Out of energy and out of money: take a loan.** **Don't pay the loan back and the loan sharks kill Sinoi: game over**, and the player starts again from zero.
+- **Out of energy and out of money: take a loan.** First written as "don't pay it back and the loan sharks kill Sinoi". In the game they go after his daughter **Itanema** instead: once they take her it's game over, and the next game keeps only his record, such as the Journal and his XP ([chapter 10](10-main-loop.md#loan-sharks-85), [#274](https://github.com/Deovandski/Sinoi-the-fisherman/issues/274), [#726](https://github.com/Deovandski/Sinoi-the-fisherman/issues/726)).
 - Details in [issue #49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49): trip costs, how much energy a fish takes, loan sizes and deadlines, who the lenders are in the lore.
 
 ## The world map and travel (decided 2026-12-02)
 
 - The game has the **world map**: the player taps a place to go there. **Everyone starts at Sanbi.**
-- **Travel costs money, by circles**, from the Vraki West March travel map (the world map with circles drawn along the roads and sea lanes; its route table counts the circles between places). For now, **a flat cost per circle**.
-- Details in [issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47); the prototype (5 pearls a circle, routes generated from the Vraki table) is in [chapter 09](09-world-map.md).
+- **Travel costs money, by circles**, from the Vraki West March travel map (the world map with circles drawn along the roads and sea lanes; its route table counts the circles between places). A circle costs 3 pearls on a main road and 5 on any other (it began as a flat 5).
+- Details in [issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47); the map, the routes and the ways to travel are in [chapter 09](09-world-map.md).
 
 ## The backpack (decided 2026-12-02)
 
 - A **Dredge-style grid**: each fish takes a shape of cells, and the player fits them in, rotating them. Rods, reels and tackle take cells too. A bigger backpack costs money.
 - **The test screen starts with a 9 x 9 grid and two fish.** Details in [issue #44](https://github.com/Deovandski/Sinoi-the-fisherman/issues/44).
-- **Boats and how much they carry: to figure out later.**
+- **Boats add no room** (Deovandski, 2026-12-18: "let's ignore capacity. Backpack takes care of that"). **Sinoi doesn't buy boats either** (decided 2026-12-24): the spot sets the boat, and the fare covers the sea ([chapter 07](07-fishing-scene.md)).
 
-## Difficulty ladder (proposal)
+## Difficulty ladder
 
-Common fish: one finger, slow traces and a few taps → mid-tier: flicks and holds, faster paths → legendaries: two-finger (index + middle) sections, orientation changes and lore twists. The tackle loadout is the intended counter to each step.
+*(proposal)* Common fish: one finger, slow traces and a few taps → mid-tier: flicks and holds, faster paths → legendaries: two-finger (index + middle) sections, orientation changes and lore twists. A better rod and reel are the intended counter to each step.
 
-**Walls of difficulty (decided, 2026-11-22).** A region whose fish are harder than the player's gear should feel like a wall that pushes them to buy better rods and tackle. Fights don't get more forgiving to smooth the wall away. A player skilled enough to crank through anyway is allowed to (carry-over between fish sections helps them, see [chapter 06](06-fish-fights.md)).
+**Walls of difficulty (decided, 2026-11-22).** A region whose fish are harder than the player's gear should feel like a wall that pushes them to buy better rods and reels. Fights don't get more forgiving to smooth the wall away. A player skilled enough to crank through anyway is allowed to (carry-over between fish sections helps them, see [chapter 06](06-fish-fights.md)).
 
 ## Constraints
 
