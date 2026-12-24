@@ -28,9 +28,18 @@
 			"looks": ["cyan", "cyan", "cyan", "cyan", "cyan", "cyan"],
 			"danger": [[3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1]],
 			"hash": [4, 4, 4, 4, 4, 4],
-			"factions": [["bagarisa-brothers", "black-magina", "blue-wozens", "fallen-tree", "pps", "red-winga"], ["black-magina", "blue-wozens", "pps"], ["black-magina", "blue-wozens", "pps"], ["blue-wozens", "pps"], ["blue-wozens", "pps"], ["blue-wozens", "pps", "red-winga"]],
+			"factions": [["bagarisa-brothers", "black-magina", "black-sapphires", "blue-wozens", "fallen-tree", "hidden-soreno", "pps", "red-winga", "wood-people"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["blue-wozens", "pps"], ["blue-wozens", "pps"], ["blue-wozens", "pps"], ["blue-wozens", "pps", "red-winga"]],
+			"reaches": [["fallen-tree", "wood-people"], [], [], [], [], []],
+			"zones": [
+				"The Plains",
+				"",
+				"",
+				"",
+				"",
+				""
+			],
 			"water": [0, 0, 0, 0, 0, 0],
-			"lands": [["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "plains", "tolerideme-kingdom", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "docks", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"]]
+			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "docks", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"]]
 		},
 		{
 			"from": "Forway",
@@ -42,9 +51,19 @@
 			"looks": ["purple", "purple", "purple", "purple", "purple", "purple", "purple"],
 			"danger": [[3, 1], [3, 1], [3, 1], [2, 1], [2, 1], [2, 2], [2, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4],
-			"factions": [["bagarisa-brothers", "black-magina", "black-sapphires", "blue-wozens", "fallen-tree", "hidden-soreno", "pps", "red-winga", "wood-people"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps", "red-winga"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["pps"], ["pps"], ["pps"], ["hidden-soreno", "pps", "red-winga"]],
+			"factions": [["bagarisa-brothers", "black-magina", "black-sapphires", "blue-wozens", "fallen-tree", "hidden-soreno", "pps", "red-winga", "wood-people"], ["bagarisa-brothers", "black-magina", "black-sapphires", "blue-wozens", "fallen-tree", "hidden-soreno", "pps", "red-winga", "wood-people"], ["bagarisa-brothers", "black-magina", "blue-wozens", "fallen-tree", "pps", "wood-people"], ["bagarisa-brothers", "black-magina", "blue-wozens", "fallen-tree", "pps", "wood-people"], ["pps"], ["pps"], ["black-sapphires", "hidden-soreno", "pps", "red-winga"]],
+			"reaches": [["fallen-tree", "wood-people"], ["fallen-tree", "wood-people"], ["fallen-tree", "wood-people"], ["fallen-tree", "wood-people"], ["pps"], ["pps"], ["pps"]],
+			"zones": [
+				"",
+				"",
+				"",
+				"",
+				"Fuhrair Mountains",
+				"Fuhrair Mountains",
+				"Fuhrair Mountains"
+			],
 			"water": [0, 0, 0, 0, 0, 0, 0],
-			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains", "tolerideme-kingdom"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "plains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "plains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-mountains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-mountains"], []]
+			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"]]
 		},
 		{
 			"from": "Forway",
@@ -56,9 +75,19 @@
 			"looks": ["grey", "grey", "grey", "grey", "grey", "grey", "grey"],
 			"danger": [[3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4],
-			"factions": [["bagarisa-brothers", "black-magina", "blue-wozens", "pps", "red-winga"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps", "red-winga"]],
+			"factions": [["bagarisa-brothers", "black-magina", "black-sapphires", "blue-wozens", "fallen-tree", "hidden-soreno", "pps", "red-winga", "wood-people"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps", "red-winga"]],
+			"reaches": [["fallen-tree", "wood-people"], [], [], [], [], [], []],
+			"zones": [
+				"The Plains",
+				"",
+				"",
+				"",
+				"",
+				"",
+				""
+			],
 			"water": [0, 0, 0, 0, 0, 0, 0],
-			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains", "tolerideme-kingdom"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "delta-mouth", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "delta-mouth", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
+			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "delta-mouth", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "delta-mouth", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
 		{
 			"from": "Forway",
@@ -70,9 +99,21 @@
 			"looks": ["red", "red", "red", "red", "red", "red", "red", "red", "red"],
 			"danger": [[3, 1], [3, 1], [3, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [4, 4, 4, 4, 3, 3, 3, 3, 3],
-			"factions": [["bagarisa-brothers", "black-magina", "black-sapphires", "blue-wozens", "fallen-tree", "pps", "red-winga", "wood-people"], ["bagarisa-brothers", "black-magina", "blue-wozens", "fallen-tree", "pps", "red-winga", "wood-people"], ["blue-wozens", "fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"]],
+			"factions": [["bagarisa-brothers", "black-magina", "black-sapphires", "blue-wozens", "fallen-tree", "hidden-soreno", "pps", "red-winga", "wood-people"], ["black-sapphires", "fallen-tree", "hidden-soreno", "pps", "red-winga", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"]],
+			"reaches": [["fallen-tree", "wood-people"], [], [], [], [], ["pps", "wood-people"], [], [], ["pps", "wood-people"]],
+			"zones": [
+				"The Plains",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				""
+			],
 			"water": [0, 0, 0, 0, 0, 0, 0, 0, 0],
-			"lands": [["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains", "tolerideme-kingdom", "wooded-lowlands"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["bahyum", "buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["bahyum", "buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"]]
+			"lands": [["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"]]
 		},
 		{
 			"from": "Forway",
@@ -84,25 +125,26 @@
 			"looks": ["teal", "teal", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[3, 1], [3, 1], [3, 1], [3, 1], [2, 1], [2, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 1], [2, 1], [2, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [["black-magina", "blue-wozens", "pps"], [], [], [], [], [], [], [], [], [], [], [], [], ["bagarisa-brothers", "pps", "red-winga", "triangle-lovers"]],
+			"factions": [["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], [], [], [], [], [], [], [], [], [], [], ["red-winga", "triangle-lovers"]],
+			"reaches": [[], [], [], [], [], [], [], [], [], [], [], [], [], []],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				""
 			],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "delta-forests", "everywhere", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "delta-forests", "everywhere", "lowlands", "lowlands-no-desert", "wooded-lowlands"], [], [], [], [], [], [], [], [], [], ["docks"]]
+			"lands": [["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], [], [], [], [], [], [], [], [], [], ["docks"]]
 		},
 		{
 			"from": "Bahyum",
@@ -115,8 +157,9 @@
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [3, 3, 3, 3],
 			"factions": [["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "red-winga", "wood-people"]],
+			"reaches": [[], ["pps", "wood-people"], [], []],
 			"water": [0, 0, 0, 0],
-			"lands": [["bahyum", "buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"]]
+			"lands": [["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"]]
 		},
 		{
 			"from": "Tolerideme",
@@ -128,7 +171,8 @@
 			"looks": ["teal", "teal", "teal"],
 			"danger": [[1, 1], [1, 1], [1, 1]],
 			"hash": [3, 3, 3],
-			"factions": [["fallen-tree", "red-winga"], ["fallen-tree"], ["fallen-tree"]],
+			"factions": [["fallen-tree", "pps", "red-winga", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"]],
+			"reaches": [["pps", "wood-people"], ["pps", "wood-people"], ["pps", "wood-people"]],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers",
@@ -147,7 +191,8 @@
 			"looks": ["teal", "teal", "teal"],
 			"danger": [[2, 1], [2, 1], [2, 1]],
 			"hash": [3, 3, 3],
-			"factions": [["fallen-tree"], ["fallen-tree"], ["fallen-tree", "red-winga"]],
+			"factions": [["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "red-winga", "wood-people"]],
+			"reaches": [["pps", "wood-people"], ["pps", "wood-people"], ["pps", "wood-people"]],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers",
@@ -166,7 +211,8 @@
 			"looks": ["red", "teal", "teal", "teal", "teal", "teal", "teal", "teal", "teal"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [3, 3, 3, 3, 3, 3, 3, 3, 3],
-			"factions": [["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "red-winga"], ["fallen-tree", "red-winga"], ["fallen-tree"], ["fallen-tree"], ["fallen-tree", "red-winga"]],
+			"factions": [["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "red-winga", "wood-people"], ["fallen-tree", "pps", "red-winga", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "red-winga", "wood-people"]],
+			"reaches": [["pps", "wood-people"], ["pps", "wood-people"], ["pps", "wood-people"], ["pps", "wood-people"], ["pps", "wood-people"], ["pps", "wood-people"], ["pps", "wood-people"], ["pps", "wood-people"], ["pps", "wood-people"]],
 			"zones": [
 				"",
 				"Lakes & Rivers",
@@ -179,7 +225,7 @@
 				"Lakes & Rivers"
 			],
 			"water": [0, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [["bahyum", "buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], ["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], [], [], [], [], [], [], []]
+			"lands": [["buhraies-plains", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "tolerideme-kingdom"], [], [], [], [], [], [], [], []]
 		},
 		{
 			"from": "Waterfall",
@@ -191,7 +237,8 @@
 			"looks": ["teal", "teal", "teal", "teal"],
 			"danger": [[1, 1], [1, 1], [1, 1], [1, 1]],
 			"hash": [3, 3, 3, 3],
-			"factions": [["fallen-tree"], ["fallen-tree"], ["fallen-tree"], ["fallen-tree"]],
+			"factions": [["fallen-tree", "pps", "wood-people"], ["fallen-tree"], ["fallen-tree", "pps", "wood-people"], ["fallen-tree", "pps", "wood-people"]],
+			"reaches": [["pps", "wood-people"], [], ["pps", "wood-people"], ["pps", "wood-people"]],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers",
@@ -211,16 +258,17 @@
 			"looks": ["deep blue", "deep blue", "teal", "teal", "teal"],
 			"danger": [[3, 1], [3, 1], [3, 1], [3, 1], [3, 1]],
 			"hash": [4, 4, 5, 5, 5],
-			"factions": [["blue-wozens", "pps", "red-winga"], ["blue-wozens", "pps"], ["blue-wozens", "pps"], ["blue-wozens", "pps"], ["blue-wozens", "pps"]],
+			"factions": [["beer-balls", "red-winga"], ["beer-balls"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"]],
+			"reaches": [["beer-balls"], ["beer-balls"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"]],
 			"zones": [
 				"Sea & Islands",
 				"Sea & Islands",
-				"Lakes & Rivers",
-				"Lakes & Rivers",
-				"Lakes & Rivers"
+				"",
+				"",
+				""
 			],
 			"water": [1, 1, 1, 1, 1],
-			"lands": [["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], [], [], []]
+			"lands": [["coast", "docks", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast"], [], [], []]
 		},
 		{
 			"from": "Sanbi",
@@ -232,21 +280,22 @@
 			"looks": ["deep blue", "deep blue", "teal", "teal", "teal", "deep green", "deep green", "deep green", "deep green", "deep green"],
 			"danger": [[3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [2, 1], [2, 1], [1, 1]],
 			"hash": [4, 4, 5, 5, 3, 3, 3, 3, 3, 3],
-			"factions": [["blue-wozens", "pps", "red-winga"], ["blue-wozens", "pps"], ["blue-wozens", "pps"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], []],
+			"factions": [["beer-balls", "red-winga"], ["beer-balls"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
+			"reaches": [["beer-balls"], ["beer-balls"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
 			"zones": [
 				"Sea & Islands",
 				"Sea & Islands",
 				"Lakes & Rivers",
 				"Lakes & Rivers",
 				"Lakes & Rivers",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast"
+				"",
+				"",
+				"",
+				"",
+				""
 			],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], [], [], ["cruro-swamps"], ["cruro-swamps", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-swamps"], ["cruro-swamps"], ["cruro-swamps"], ["cruro-swamps"]]
+			"lands": [["coast", "docks", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast"], [], [], [], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"]]
 		},
 		{
 			"from": "Waterfall",
@@ -258,21 +307,22 @@
 			"looks": ["teal", "teal", "teal", "teal", "teal", "deep green", "deep green", "deep green", "deep green", "deep green"],
 			"danger": [[3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [2, 1], [2, 1], [1, 1]],
 			"hash": [5, 5, 5, 5, 3, 3, 3, 3, 3, 3],
-			"factions": [["blue-wozens", "pps"], ["blue-wozens", "pps"], ["blue-wozens", "pps"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], []],
+			"factions": [["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
+			"reaches": [["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls", "blue-wozens", "fallen-tree", "pps"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers",
 				"Lakes & Rivers",
 				"Lakes & Rivers",
 				"Lakes & Rivers",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast"
+				"",
+				"",
+				"",
+				"",
+				""
 			],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [[], [], [], [], ["cruro-swamps"], ["cruro-swamps", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-swamps"], ["cruro-swamps"], ["cruro-swamps"], ["cruro-swamps"]]
+			"lands": [[], [], [], [], [], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"]]
 		},
 		{
 			"from": "Cruro",
@@ -284,16 +334,10 @@
 			"looks": ["deep green", "deep green", "deep green", "deep green", "deep green"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [2, 2, 2, 2, 2],
-			"factions": [[], [], [], [], []],
-			"zones": [
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast",
-				"Cruro Swamps & Sanbi Coast"
-			],
+			"factions": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
+			"reaches": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
 			"water": [1, 1, 1, 1, 1],
-			"lands": [["cruro-forests", "cruro-swamps", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-forests", "cruro-swamps", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-swamps"], ["cruro-swamps"], ["cruro-forests", "cruro-swamps", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
+			"lands": [["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"], ["cruro-swamps", "everywhere"]]
 		},
 		{
 			"from": "Tastyleaf",
@@ -305,7 +349,8 @@
 			"looks": ["deep green", "light blue", "light blue", "light blue", "light blue", "light blue"],
 			"danger": [[1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 3]],
 			"hash": [2, 2, 2, 1, 1, 1],
-			"factions": [[], [], [], [], [], []],
+			"factions": [["beer-balls"], [], [], [], [], []],
+			"reaches": [["beer-balls"], [], [], [], [], []],
 			"zones": [
 				"Cruro Swamps & Sanbi Coast",
 				"",
@@ -315,7 +360,7 @@
 				""
 			],
 			"water": [1, 0, 0, 0, 0, 0],
-			"lands": [["cruro-forests", "cruro-swamps", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-forests", "cruro-swamps", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-forests", "everywhere", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-forests", "everywhere", "hifuna", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "hifuna"], ["hifuna"]]
+			"lands": [["cruro-forests", "cruro-swamps", "everywhere", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-forests", "cruro-swamps", "everywhere", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-forests", "everywhere", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["cruro-forests", "everywhere", "hifuna", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "hifuna"], ["everywhere", "hifuna"]]
 		},
 		{
 			"from": "Flatland",
@@ -325,9 +370,10 @@
 			"region": "Gandew Desert",
 			"path": [[0.365, 0.23], [0.3445, 0.2275], [0.3205, 0.224], [0.2965, 0.221], [0.2725, 0.221], [0.249, 0.2325], [0.2235, 0.222], [0.1988, 0.214], [0.1772, 0.198], [0.158, 0.177], [0.145, 0.151], [0.095, 0.0833]],
 			"looks": ["yellow", "yellow", "yellow", "yellow", "yellow", "golden", "golden", "golden", "golden", "golden"],
-			"danger": [[2, 1], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3]],
+			"danger": [[2, 1], [1, 1], [1, 1], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [["hidden-soreno", "pps", "red-winga"], [], [], [], [], [], [], [], [], []],
+			"factions": [["black-sapphires", "hidden-soreno", "pps", "red-winga"], ["pps"], ["pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], [], [], [], [], []],
+			"reaches": [["pps"], ["pps"], ["pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], [], [], [], [], []],
 			"zones": [
 				"The Desert's Edge",
 				"The Desert's Edge",
@@ -341,7 +387,7 @@
 				""
 			],
 			"water": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-			"lands": [["flatland-oasis", "midridge-and-oasis"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-base", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"]]
+			"lands": [["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"]]
 		},
 		{
 			"from": "Flatland",
@@ -351,9 +397,10 @@
 			"region": "Gandew Desert",
 			"path": [[0.365, 0.23], [0.3445, 0.2275], [0.3205, 0.224], [0.2965, 0.221], [0.2725, 0.221], [0.249, 0.2325], [0.236, 0.255], [0.225, 0.279], [0.2132, 0.304], [0.201, 0.328], [0.19, 0.353], [0.177, 0.376], [0.1665, 0.4], [0.154, 0.424], [0.1427, 0.448], [0.134, 0.474], [0.124, 0.4985], [0.1283, 0.526], [0.1205, 0.551], [0.0925, 0.525]],
 			"looks": ["yellow", "yellow", "yellow", "yellow", "yellow", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden"],
-			"danger": [[2, 1], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3]],
+			"danger": [[2, 1], [1, 1], [1, 1], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [["hidden-soreno", "pps", "red-winga"], [], [], [], [], [], [], [], [], [], [], [], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"factions": [["black-sapphires", "hidden-soreno", "pps", "red-winga"], ["pps"], ["pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"reaches": [["pps"], ["pps"], ["pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], [], [], [], []],
 			"zones": [
 				"The Desert's Edge",
 				"The Desert's Edge",
@@ -375,7 +422,7 @@
 				""
 			],
 			"water": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-			"lands": [["flatland-oasis", "midridge-and-oasis"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-base", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"]]
+			"lands": [["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"]]
 		},
 		{
 			"from": "Gandew",
@@ -387,7 +434,8 @@
 			"looks": ["golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "golden", "yellow"],
 			"danger": [[1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [2, 3]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [[], [], [], [], [], [], [], [], [], [], [], [], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"factions": [[], [], [], [], [], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"reaches": [[], [], [], [], [], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], [], [], [], [], []],
 			"zones": [
 				"",
 				"",
@@ -410,7 +458,7 @@
 				"The Desert's Edge"
 			],
 			"water": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-			"lands": [["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"]]
+			"lands": [["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "freeish-kingdom", "gandew-desert", "lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"]]
 		},
 		{
 			"from": "Flatland",
@@ -422,9 +470,10 @@
 			"looks": ["white", "white", "white", "white", "white"],
 			"danger": [[2, 3], [1, 3], [1, 3], [1, 3], [1, 3]],
 			"hash": [3, 2, 2, 2, 2],
-			"factions": [["hidden-soreno", "pps", "red-winga"], [], [], [], []],
+			"factions": [["black-sapphires", "hidden-soreno", "red-winga"], [], [], [], []],
+			"reaches": [[], [], [], [], []],
 			"water": [0, 0, 0, 0, 0],
-			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-mountains", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-mountains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-base", "fuhrair-mountains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-base", "fuhrair-mountains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-base", "fuhrair-mountains"]]
+			"lands": [["everywhere", "flatland-oasis", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-mountains", "lowlands", "lowlands-no-desert", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-mountains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-mountains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-mountains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-mountains"]]
 		},
 		{
 			"from": "Flatland",
@@ -436,7 +485,8 @@
 			"looks": ["teal", "teal", "teal", "teal", "teal", "teal", "teal", "grey", "grey", "grey", "grey"],
 			"danger": [[1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3]],
 			"hash": [2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1],
-			"factions": [["pps"], [], [], [], [], [], [], [], [], [], []],
+			"factions": [["pps"], ["pps"], ["pps"], ["pps"], ["pps"], ["pps"], ["pps"], [], [], [], []],
+			"reaches": [["pps"], ["pps"], ["pps"], ["pps"], ["pps"], ["pps"], ["pps"], [], [], [], []],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers",
@@ -451,7 +501,7 @@
 				""
 			],
 			"water": [1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
-			"lands": [[], [], [], [], [], [], [], ["everywhere", "hifuna"], ["everywhere", "hifuna"], ["hifuna"], ["hifuna"]]
+			"lands": [[], [], [], [], [], [], [], ["everywhere", "hifuna"], ["everywhere", "hifuna"], ["everywhere", "hifuna"], ["everywhere", "hifuna"]]
 		},
 		{
 			"from": "Old Fuhrair",
@@ -463,9 +513,25 @@
 			"looks": ["white", "white", "white", "white", "white", "white", "white", "white", "white", "white", "white", "white", "white"],
 			"danger": [[1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 1], [1, 1], [1, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [[], [], [], [], ["black-magina", "pps"], [], [], [], [], ["black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps", "red-winga"]],
+			"factions": [["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps", "red-winga"]],
+			"reaches": [[], [], [], [], [], [], [], [], [], [], [], [], ["black-magina", "pps"]],
+			"zones": [
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"Freeish Forests",
+				"Freeish Forests",
+				"Freeish Forests"
+			],
 			"water": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "fuhrair-base", "fuhrair-mountains"], ["everywhere", "fuhrair-base", "fuhrair-mountains"], ["everywhere", "fuhrair-base", "fuhrair-mountains", "gandew-desert"], ["everywhere", "fuhrair-mountains", "gandew-desert"], ["everywhere", "fuhrair-mountains", "gandew-desert"], ["everywhere", "fuhrair-mountains", "gandew-desert"], ["everywhere", "fuhrair-mountains", "gandew-desert"], ["everywhere", "fuhrair-mountains", "gandew-desert"], ["everywhere", "fuhrair-mountains", "gandew-desert"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "fuhrair-mountains", "lowlands-no-desert"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
+			"lands": [["everywhere", "fuhrair-base", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "fuhrair-mountains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
 		{
 			"from": "Sundeath",
@@ -478,6 +544,7 @@
 			"danger": [[2, 3], [2, 3], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]],
 			"hash": [4, 4, 5, 5, 5, 5, 5],
 			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"reaches": [[], [], [], [], [], [], []],
 			"zones": [
 				"The Desert's Edge",
 				"The Desert's Edge",
@@ -488,7 +555,7 @@
 				"Lakes & Rivers"
 			],
 			"water": [0, 0, 0, 0, 0, 1, 1],
-			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["sweetlake"], ["sweetlake"]]
+			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["sweetlake"], ["sweetlake"]]
 		},
 		{
 			"from": "Sundeath",
@@ -501,6 +568,7 @@
 			"danger": [[2, 3], [2, 3], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]],
 			"hash": [4, 4, 5, 5, 5, 5, 5, 5, 5, 5],
 			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers", "red-winga"]],
+			"reaches": [[], [], [], [], [], [], [], [], [], []],
 			"zones": [
 				"The Desert's Edge",
 				"The Desert's Edge",
@@ -514,7 +582,7 @@
 				""
 			],
 			"water": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"]]
+			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"]]
 		},
 		{
 			"from": "Sweetlake",
@@ -527,6 +595,7 @@
 			"danger": [[2, 2], [2, 2], [2, 2], [2, 2], [2, 2]],
 			"hash": [5, 5, 5, 5, 5],
 			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers", "red-winga"]],
+			"reaches": [[], [], [], [], []],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers",
@@ -545,11 +614,12 @@
 			"region": "Freeish Forests",
 			"path": [[0.1775, 0.785], [0.2028, 0.7925], [0.2243, 0.783], [0.2402, 0.763], [0.2487, 0.738], [0.3, 0.71]],
 			"looks": ["orange", "orange", "orange", "orange"],
-			"danger": [[2, 1], [2, 1], [2, 1], [2, 1]],
+			"danger": [[2, 2], [2, 2], [2, 1], [2, 1]],
 			"hash": [5, 5, 5, 5],
-			"factions": [["bagarisa-brothers", "red-winga"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"factions": [["bagarisa-brothers", "red-winga"], ["bagarisa-brothers"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"]],
+			"reaches": [[], [], [], []],
 			"water": [0, 0, 0, 0],
-			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"]]
+			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "nari-mountains", "wooded-lowlands"]]
 		},
 		{
 			"from": "Freeish",
@@ -561,7 +631,8 @@
 			"looks": ["orange", "orange", "orange", "orange", "teal"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [5, 4, 4, 4, 4],
-			"factions": [["bagarisa-brothers", "beer-balls", "black-magina", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps", "red-winga"]],
+			"factions": [["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps", "red-winga"]],
+			"reaches": [[], [], [], [], []],
 			"zones": [
 				"",
 				"",
@@ -582,7 +653,8 @@
 			"looks": ["orange", "orange", "orange"],
 			"danger": [[2, 1], [2, 1], [2, 1]],
 			"hash": [5, 5, 5],
-			"factions": [["bagarisa-brothers", "black-magina", "pps", "red-winga"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "beer-balls"]],
+			"factions": [["bagarisa-brothers", "beer-balls", "black-magina", "pps", "red-winga"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps"]],
+			"reaches": [["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"]],
 			"water": [0, 0, 0],
 			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
@@ -596,23 +668,24 @@
 			"looks": ["grey", "teal", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[3, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5],
-			"factions": [["bagarisa-brothers", "beer-balls", "black-magina", "pps", "red-winga"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], [], [], [], [], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"factions": [["bagarisa-brothers", "beer-balls", "black-magina", "pps", "red-winga"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], [], [], [], [], [], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"reaches": [[], [], [], [], [], [], [], [], [], [], [], []],
 			"zones": [
-				"",
+				"Delta & Sanbi Forests",
 				"Lakes & Rivers",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				""
 			],
 			"water": [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [["delta-forests", "delta-mouth", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "delta-mouth", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], [], [], [], [], [], [], [], [], []]
+			"lands": [["delta-forests", "delta-mouth", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "delta-mouth"], ["coast"], [], [], [], [], [], [], [], [], []]
 		},
 		{
 			"from": "Freeish",
@@ -624,23 +697,24 @@
 			"looks": ["teal", "teal", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 1], [2, 1]],
 			"hash": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
-			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], [], [], [], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers", "pps", "red-winga", "triangle-lovers"]],
+			"factions": [["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers", "red-winga", "triangle-lovers"]],
+			"reaches": [[], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				""
 			],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], [], [], [], [], [], [], [], [], [], [], [], ["docks"]]
@@ -655,22 +729,23 @@
 			"looks": ["orange", "teal", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 1], [2, 1]],
 			"hash": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
-			"factions": [["bagarisa-brothers", "beer-balls"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], [], [], [], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers", "pps", "red-winga", "triangle-lovers"]],
+			"factions": [["bagarisa-brothers", "beer-balls", "black-magina", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers", "red-winga", "triangle-lovers"]],
+			"reaches": [["black-magina", "pps"], ["black-magina", "pps"], [], [], [], [], [], [], [], [], [], [], [], []],
 			"zones": [
-				"",
+				"Freeish Forests",
 				"Lakes & Rivers",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				""
 			],
 			"water": [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], [], [], [], [], [], [], [], [], [], [], [], ["docks"]]
@@ -685,24 +760,10 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [["blue-wozens", "pps", "red-winga"], ["blue-wozens", "pps"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["red-winga"]],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"factions": [["beer-balls", "red-winga"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls", "red-winga"]],
+			"reaches": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], [], ["beer-balls"], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], [], [], [], [], ["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
+			"lands": [["coast", "docks", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast"], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], [], [], [], [], ["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
 		{
 			"from": "Sanbi",
@@ -714,20 +775,10 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [[], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], []],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"factions": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], [], [], [], []],
+			"reaches": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], [], [], [], []],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [[], [], [], [], [], [], [], [], []]
+			"lands": [["docks"], [], [], [], [], [], [], [], ["docks"]]
 		},
 		{
 			"from": "Sanbi",
@@ -739,37 +790,10 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [2, 1], [3, 1], [3, 1], [3, 1], [2, 1], [2, 1], [2, 1], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
-			"factions": [["blue-wozens", "pps", "red-winga"], ["blue-wozens", "pps"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"factions": [["beer-balls", "red-winga"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], [], [], [], [], [], [], [], [], [], [], []],
+			"reaches": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], [], [], [], [], [], [], [], [], [], [], []],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], [], [], [], [], ["coast", "cruro-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], [], [], [], [], [], [], [], [], [], [], [], [], []]
+			"lands": [["coast", "docks", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast"], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], [], [], [], [], ["coast", "cruro-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], [], [], [], [], [], [], [], [], [], [], [], [], []]
 		},
 		{
 			"from": "Triangle",
@@ -782,28 +806,10 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 2], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [3, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [["bagarisa-brothers"], ["bagarisa-brothers", "pps", "red-winga", "triangle-lovers"], ["bagarisa-brothers"], [], [], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["red-winga"]],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"factions": [[], ["red-winga", "triangle-lovers"], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls", "red-winga"]],
+			"reaches": [[], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
+			"lands": [["docks"], ["docks"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
 		{
 			"from": "Triangle",
@@ -815,26 +821,10 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [3, 1], [3, 1], [3, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [[], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["red-winga"]],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"factions": [[], [], [], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls", "red-winga"]],
+			"reaches": [[], [], [], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [[], [], [], [], [], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], [], [], [], [], ["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
+			"lands": [["docks"], [], [], [], [], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], [], [], [], [], ["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
 		{
 			"from": "Tastyleaf",
@@ -846,30 +836,8 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4],
-			"factions": [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["beer-balls"], ["beer-balls"], ["red-winga"]],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"factions": [[], [], [], [], [], [], [], [], [], [], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls", "red-winga"]],
+			"reaches": [[], [], [], [], [], [], [], [], [], [], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 			"lands": [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
@@ -884,12 +852,9 @@
 			"danger": [[1, 1], [1, 1]],
 			"hash": [4, 4],
 			"factions": [[], []],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"reaches": [[], []],
 			"water": [1, 1],
-			"lands": [["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
+			"lands": [["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["coast", "endlessboil", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert"]]
 		},
 		{
 			"from": "Midridge",
@@ -902,9 +867,17 @@
 			"looks": ["white", "white", "white", "white", "white"],
 			"danger": [[1, 1], [1, 3], [1, 1], [1, 1], [1, 1]],
 			"hash": [4, 4, 4, 4, 4],
-			"factions": [["bagarisa-brothers"], ["black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps", "red-winga"]],
+			"factions": [["black-magina", "pps"], ["black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps", "red-winga"]],
+			"reaches": [[], [], [], [], ["black-magina", "pps"]],
+			"zones": [
+				"Fuhrair Mountains",
+				"Fuhrair Mountains",
+				"",
+				"",
+				""
+			],
 			"water": [0, 0, 0, 0, 0],
-			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "fuhrair-mountains", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "fuhrair-mountains", "lowlands-no-desert"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
+			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "fuhrair-mountains", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis", "wooded-lowlands"], ["everywhere", "fuhrair-mountains"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
 		{
 			"from": "Midridge",
@@ -917,19 +890,10 @@
 			"looks": ["yellow", "yellow", "yellow", "yellow", "yellow", "yellow", "yellow", "yellow"],
 			"danger": [[1, 2], [1, 2], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3], [1, 3]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
-			"zones": [
-				"The Desert's Edge",
-				"The Desert's Edge",
-				"The Desert's Edge",
-				"The Desert's Edge",
-				"The Desert's Edge",
-				"The Desert's Edge",
-				"The Desert's Edge",
-				"The Desert's Edge"
-			],
+			"factions": [["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"reaches": [["black-magina", "pps"], ["black-magina", "pps"], ["black-magina", "pps"], [], [], [], [], []],
 			"water": [0, 0, 0, 0, 0, 0, 0, 0],
-			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"]]
+			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["freeish-lakes"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "gandew-desert", "lowlands", "lowlands-no-desert", "midridge", "midridge-and-oasis"]]
 		},
 		{
 			"from": "Cocona Island",
@@ -942,14 +906,15 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "teal", "teal"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [5, 5, 5, 5, 5, 5, 5, 5],
-			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"]],
+			"reaches": [[], [], [], [], [], [], [], []],
 			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
 				"Lakes & Rivers",
 				"Lakes & Rivers"
 			],
@@ -967,20 +932,8 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [3, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["red-winga"]],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"factions": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls", "red-winga"]],
+			"reaches": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 			"lands": [[], [], [], [], [], [], [], [], [], [], ["coast", "endless-forest", "endlessfog-island", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "wooded-lowlands"]]
 		},
@@ -995,28 +948,10 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1], [3, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-			"factions": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["blue-wozens", "pps"], ["blue-wozens", "pps", "red-winga"]],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"factions": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls", "red-winga"]],
+			"reaches": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], ["beer-balls"], [], [], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"]],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [[], [], [], [], [], [], [], [], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"]]
+			"lands": [[], [], [], [], [], [], [], [], [], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "triangle-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], ["coast", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"], [], ["coast"], ["coast", "docks", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "lowlands", "lowlands-no-desert", "sanbi-forests", "wooded-lowlands"]]
 		},
 		{
 			"from": "Sandwich",
@@ -1029,19 +964,10 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 5, 5],
-			"factions": [["beer-balls"], ["beer-balls"], [], [], [], [], ["bagarisa-brothers"], ["bagarisa-brothers", "pps", "red-winga", "triangle-lovers"]],
-			"zones": [
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands",
-				"Sea & Islands"
-			],
+			"factions": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], ["red-winga", "triangle-lovers"]],
+			"reaches": [["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], ["beer-balls"], [], []],
 			"water": [1, 1, 1, 1, 1, 1, 1, 1],
-			"lands": [[], [], [], [], [], [], [], []]
+			"lands": [[], [], [], [], [], [], [], ["docks"]]
 		},
 		{
 			"from": "Minala",
@@ -1054,14 +980,10 @@
 			"looks": ["teal", "teal", "teal"],
 			"danger": [[2, 1], [2, 1], [2, 1]],
 			"hash": [3, 3, 4],
-			"factions": [["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps", "red-winga"]],
-			"zones": [
-				"Lakes & Rivers",
-				"Lakes & Rivers",
-				"Lakes & Rivers"
-			],
+			"factions": [["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "beer-balls", "black-magina", "pps", "red-winga"]],
+			"reaches": [["blue-wozens"], ["blue-wozens"], []],
 			"water": [1, 1, 1],
-			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "freeish-forests", "freeish-kingdom"], ["delta-mouth"]]
+			"lands": [[], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-mouth"]]
 		},
 		{
 			"from": "Minala",
@@ -1074,12 +996,8 @@
 			"looks": ["teal", "teal", "teal"],
 			"danger": [[2, 1], [2, 1], [2, 1]],
 			"hash": [3, 3, 3],
-			"factions": [["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps", "red-winga"]],
-			"zones": [
-				"Lakes & Rivers",
-				"Lakes & Rivers",
-				"Lakes & Rivers"
-			],
+			"factions": [["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "blue-wozens", "pps"], ["bagarisa-brothers", "black-magina", "black-sapphires", "blue-wozens", "fallen-tree", "hidden-soreno", "pps", "red-winga", "wood-people"]],
+			"reaches": [["blue-wozens"], [], ["fallen-tree", "wood-people"]],
 			"water": [1, 1, 1],
 			"lands": [["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands"], ["delta-forests", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains", "wooded-lowlands"]]
 		},
@@ -1094,9 +1012,10 @@
 			"looks": ["grey"],
 			"danger": [[3, 1]],
 			"hash": [4],
-			"factions": [["bagarisa-brothers", "black-magina", "blue-wozens", "pps", "red-winga"]],
+			"factions": [["bagarisa-brothers", "black-magina", "black-sapphires", "blue-wozens", "fallen-tree", "hidden-soreno", "pps", "red-winga", "wood-people"]],
+			"reaches": [["fallen-tree", "wood-people"]],
 			"water": [0],
-			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains", "tolerideme-kingdom"]]
+			"lands": [["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "plains"]]
 		}
 	],
 	"off_the_map": [
@@ -1109,6 +1028,7 @@
 			"danger": [[1, 2], [1, 2], [1, 2], [1, 3], [1, 3], [1, 3], [1, 3]],
 			"hash": [2, 2, 2, 1, 1, 1, 3],
 			"factions": [[], [], [], [], [], [], []],
+			"reaches": [[], [], [], [], [], [], []],
 			"zones": [
 				"Sea & Islands",
 				"Sea & Islands",
@@ -1129,7 +1049,8 @@
 			"looks": ["deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 2], [1, 2], [1, 2], [1, 1]],
 			"hash": [4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3],
-			"factions": [["red-winga"], [], [], [], [], [], [], [], [], [], [], []],
+			"factions": [["beer-balls", "red-winga"], ["beer-balls"], [], [], [], [], [], [], [], [], [], []],
+			"reaches": [["beer-balls"], ["beer-balls"], [], [], [], [], [], [], [], [], [], []],
 			"zones": [
 				"Sea & Islands",
 				"Sea & Islands",
@@ -1155,14 +1076,15 @@
 			"looks": ["deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 2], [1, 2], [1, 2]],
 			"hash": [5, 5, 5],
-			"factions": [["bagarisa-brothers"], [], []],
+			"factions": [[], [], []],
+			"reaches": [[], [], []],
 			"zones": [
 				"Sea & Islands",
 				"Sea & Islands",
 				"Sea & Islands"
 			],
 			"water": [1, 1, 1],
-			"lands": [[], [], []]
+			"lands": [["docks"], [], []]
 		},
 		{
 			"from": "Freeish",
@@ -1172,7 +1094,8 @@
 			"looks": ["teal", "teal", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue", "deep blue"],
 			"danger": [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
 			"hash": [5, 5, 5, 5, 5, 5, 5, 5],
-			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"factions": [["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers", "black-magina", "pps"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"reaches": [[], [], [], [], [], [], [], []],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers",
@@ -1195,6 +1118,7 @@
 			"danger": [[2, 2], [2, 2]],
 			"hash": [5, 5],
 			"factions": [["bagarisa-brothers", "red-winga"], ["bagarisa-brothers"]],
+			"reaches": [[], []],
 			"zones": [
 				"Lakes & Rivers",
 				"Lakes & Rivers"
@@ -1210,9 +1134,22 @@
 			"looks": ["orange", "orange", "orange", "orange", "orange", "orange", "orange", "orange", "orange", "orange"],
 			"danger": [[2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]],
 			"hash": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
-			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], [], [], []],
+			"factions": [["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"], ["bagarisa-brothers"]],
+			"reaches": [[], [], [], [], [], [], [], [], [], []],
+			"zones": [
+				"Freeish Forests",
+				"Freeish Forests",
+				"Woodland",
+				"Woodland",
+				"Woodland",
+				"Woodland",
+				"Woodland",
+				"Woodland",
+				"Woodland",
+				"Woodland"
+			],
 			"water": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands", "woodland"], ["sweetlake"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands", "woodland"], ["everywhere", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands", "woodland"], ["everywhere", "lowlands", "lowlands-no-desert", "wooded-lowlands", "woodland"]]
+			"lands": [["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["desert-fringe", "everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-forests", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands"], ["sweetlake"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "sweetlake", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "freeish-lakes", "lowlands", "lowlands-no-desert", "wooded-lowlands", "woodland"], ["everywhere", "four-kingdoms", "four-kingdoms-no-desert", "freeish-kingdom", "lowlands", "lowlands-no-desert", "wooded-lowlands", "woodland"]]
 		},
 		{
 			"from": "Gandew",
@@ -1223,8 +1160,15 @@
 			"danger": [[1, 3], [1, 3], [1, 3], [1, 3]],
 			"hash": [4, 4, 4, 4],
 			"factions": [[], [], [], []],
+			"reaches": [[], [], [], []],
+			"zones": [
+				"Gandew Desert",
+				"Gandew Desert",
+				"Gandew Desert",
+				"Gandew Desert"
+			],
 			"water": [0, 0, 0, 0],
-			"lands": [["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "gandew-desert", "lowlands"]]
+			"lands": [["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"], ["everywhere", "four-kingdoms", "gandew-desert", "lowlands"]]
 		}
 	],
 	"edge_lands": [

@@ -37,6 +37,9 @@ lake shore still passes its banks). Road events and roadside finds that name
 their lore entry happen only there (scripts/map/road_events.gd), with each
 entry's 'main' and 'also' from game/data/habitats.json (tools/habitats.py).
 
+Every border of the lore map is a zone's since 2026-12-24 (content/zones.json):
+tools/lore_zones.py fills the lore's files in with the lore's own script.
+
 The map picture is the lore repo's World Map (No Names), which has the roads
 but no circles (Deovandski, 2026-12-09, issue #456: the game draws the circles
 itself, only while Sinoi travels). --map picks another picture.
@@ -54,18 +57,15 @@ import re
 import sys
 import urllib.request
 
+from lore_zones import lore_files
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = "https://raw.githubusercontent.com/Deovandski/Vraki-West-March-Campaign-D-D/main/"
 README = "Maps/README.md"
-# The lore map's zones (content/world-map.json "zones") and the West March table each rolls instead of the road's.
-ZONE_TABLES = {"desert-edge": "The Desert's Edge", "sea": "Sea & Islands", "lakes-rivers": "Lakes & Rivers", "swamps": "Cruro Swamps & Sanbi Coast"}
 MAP = "Maps/web/west-march-map-2400.jpg"
 # The lore site's map data and its picture without circles or names (issue #456).
 LORE_RAW = "https://raw.githubusercontent.com/Deovandski/HusbandOutWorld/main/"
-LORE_DATA = "content/world-map.json"
 LORE_PLAIN = "Legacy/Behind The Scenes/Illustrations/World Map/World Map (No Names).png"
-# Where the lore's fauna, flora and beasts live (HusbandOutWorld #445): its land areas' shapes.
-LORE_HABITATS = "content/habitats.json"
 ## How near a circle may be to a land area's edge, in the lore map's pixels, to
 ## count as touching it (circles sit about 50 to 100 pixels apart; issue #999).
 LANDS_TOUCH = 25
@@ -156,6 +156,17 @@ def spread(points, n):
 
 # --- Danger and factions along the roads (Sinoi #983, HusbandOutWorld #426) --------------
 
+def in_shapes(x, y, shapes):
+    """Whether the point is inside an area's shapes. A shape inside another, running the other way, is a
+    hole in it (a lake in a forest): the lore's zones leave them out."""
+    return sum((1 if winds(p) else -1) for p in shapes if inside(x, y, p)) != 0
+
+
+def winds(poly):
+    """Which way round a polygon runs: True for an outline, False for a hole."""
+    return sum(poly[i - 1][0] * poly[i][1] - poly[i][0] * poly[i - 1][1] for i in range(len(poly))) > 0
+
+
 def inside(x, y, poly):
     """Whether the point is inside the polygon (a ray cast)."""
     hit = False
@@ -170,15 +181,19 @@ def inside(x, y, poly):
 
 
 def factions_at(lore, x, y):
-    """The factions whose ground holds the point (the lore map's Factions layer), A to Z, leaving
+    """(the factions whose ground the point is on, those of them that only reach into it), each A to Z
+    (the lore map's Factions layer: a faction holds some zones and only reaches into others), leaving
     out a faction that's gone (Broken Tip, history)."""
-    out = []
+    here, reaches = [], []
     for f in lore.get("factions", []):
         if f.get("gone"):
             continue
-        if any(inside(x, y, poly) for a in f.get("areas", []) for poly in a.get("shapes", [])):
-            out.append(f["id"])
-    return out
+        on = [bool(a.get("reaches")) for a in f.get("areas", []) if in_shapes(x, y, a.get("shapes", []))]
+        if on:
+            here.append(f["id"])
+            if all(on):
+                reaches.append(f["id"])
+    return here, reaches
 
 
 def circle_levels(v):
@@ -188,31 +203,13 @@ def circle_levels(v):
     return [v[0], v[2]] if len(v) == 3 else v
 
 
-def hash_bands(lore, local):
+def hash_bands(lore):
     """Every road circle's and city's Hash band, 1 Most to 5 Rarest (Danger types › Hash,
-    HusbandOutWorld #435): {"circles": {id: band}, "places": {id: band}}. The lore site's
-    published copy carries them ("danger" › "hash" › "bands"); the raw file has only what they
-    come from, so they're worked out here the same way, with the lore's own tools/hash_bands.py:
-    the author's rulings first, else the band of the spot."""
-    hd = (lore.get("danger", {}) or {}).get("hash")
-    if not hd:
-        return {"circles": {}, "places": {}}
-    if hd.get("bands"):
-        return {"circles": {str(k): int(v) for k, v in hd["bands"].get("circles", {}).items()},
-                "places": {str(k): int(v) for k, v in hd["bands"].get("places", {}).items()}}
-    import tempfile
-    import types
-    tool = types.ModuleType("hash_bands")
-    exec(compile(read("tools/hash_bands.py", local, LORE_RAW).decode("utf-8"), "hash_bands.py", "exec"), tool.__dict__)
-    water = json.loads(read("content/" + lore.get("water", "water-regions.json"), local, LORE_RAW).decode("utf-8"))
-    with tempfile.NamedTemporaryFile(suffix=".png") as pic:
-        pic.write(read(lore["pictures"]["plain"], local, LORE_RAW))
-        pic.flush()
-        at, _picture = tool.compute(lore, water, pic.name)
-        circles = {str(c["id"]): int(hd.get("circles", {}).get(str(c["id"])) or at(c["x"], c["y"])) for c in lore["circles"]}
-        places = {str(p["id"]): int(hd.get("places", {}).get(p["id"]) or at(p["x"], p["y"]))
-                  for p in lore.get("places", []) if p["id"] in (lore["danger"].get("places") or {})}
-    return {"circles": circles, "places": places}
+    HusbandOutWorld #435): {"circles": {id: band}, "places": {id: band}}. They're the lore's zones'
+    (tools/lore_zones.py fills them in)."""
+    bands = lore["danger"]["hash"]["bands"]
+    return {"circles": {str(k): int(v) for k, v in bands["circles"].items()},
+            "places": {str(k): int(v) for k, v in bands["places"].items()}}
 
 
 def edge_distance(x, y, poly):
@@ -230,7 +227,7 @@ def lands_at(areas, x, y):
     """The lore's land areas (habitats.json "areas") a circle at x, y touches: inside a shape, or
     within LANDS_TOUCH of its edge, A to Z by id (issue #999)."""
     return sorted(a["id"] for a in areas
-                  if any(inside(x, y, s) or edge_distance(x, y, s) <= LANDS_TOUCH for s in a.get("shapes", [])))
+                  if in_shapes(x, y, a["shapes"]) or any(edge_distance(x, y, s) <= LANDS_TOUCH for s in a["shapes"]))
 
 
 def add_lands(r, areas, size):
@@ -265,12 +262,13 @@ def add_paths(routes, edges, lore):
         levels = (lore.get("danger", {}) or {}).get("circles", {})
         danger = [circle_levels(levels.get(str(i))) for i in ids]
         bands = [int(lore["hash_bands"]["circles"].get(str(i), 5)) for i in ids]
-        groups = [factions_at(lore, circles[i]["x"], circles[i]["y"]) for i in ids]
+        groups, reaches = ([g[n] for g in (factions_at(lore, circles[i]["x"], circles[i]["y"]) for i in ids)] for n in (0, 1))
         # A circle in one of the lore map's zones rolls that zone's West March table instead of the road's
         # (HusbandOutWorld World Lore Q&A › World Map, M29 and M31; Deovandski, 2026-12-22: the desert's edge, and
         # Sea & Islands on the sea, Lakes & Rivers on a lake or a river, Cruro Swamps & Sanbi Coast in the swamps).
-        zone_of = {i: ZONE_TABLES[z["id"]] for z in lore.get("zones", []) if z.get("id") in ZONE_TABLES for i in z.get("ids", [])}
-        zones = [zone_of.get(i, "") for i in ids]
+        # Every zone names its table since 2026-12-24 (World Lore Q&A › World Zoning); one that's the road's own is left "".
+        zone_of = {i: z["table"] for z in lore["zones"] for i in z["ids"]}
+        zones = [zone_of[i] if zone_of[i] != r.get("region") else "" for i in ids]
         if len(pts) != r["circles"]:
             print("  %s - %s: the lore map has %d circles, the table %d; spaced evenly"
                   % (r["from"], r.get("to", r.get("heading")), len(pts), r["circles"]))
@@ -279,13 +277,14 @@ def add_paths(routes, edges, lore):
             looks = [looks[min(round(k * len(looks) / r["circles"]), len(looks) - 1)] for k in range(r["circles"])]
             danger = [danger[min(round(k * len(danger) / r["circles"]), len(danger) - 1)] for k in range(r["circles"])]
             bands = [bands[min(round(k * len(bands) / r["circles"]), len(bands) - 1)] for k in range(r["circles"])]
-            groups = [groups[min(round(k * len(groups) / r["circles"]), len(groups) - 1)] for k in range(r["circles"])]
+            groups, reaches = ([g[min(round(k * len(g) / r["circles"]), len(g) - 1)] for k in range(r["circles"])] for g in (groups, reaches))
             zones = [zones[min(round(k * len(zones) / r["circles"]), len(zones) - 1)] for k in range(r["circles"])]
         r["path"] = [[round(x, 4), round(y, 4)] for x, y in [a] + pts + ([b] if b else [])]
         r["looks"] = looks
         r["danger"] = danger
         r["hash"] = bands
         r["factions"] = groups
+        r["reaches"] = reaches   # those of a circle's factions that only reach into its zone, met there less often
         if any(zones):
             r["zones"] = zones   # the zone's table on each circle in one, "" on the others
         # By boat (#994; Deovandski, 2026-12-19: "standardize all waterways with a deep blue color"; since
@@ -458,7 +457,7 @@ def dump(data):
     text = re.sub(r'"hash": \[\s*((?:\d,?\s*)+)\]', lambda m: '"hash": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
     text = re.sub(r'\{\s*"bandits": (\d),\s*"nature": (\d),\s*"hash": (\d)\s*\}', r'{"bandits": \1, "nature": \2, "hash": \3}', text)
     text = re.sub(r'"danger": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"danger": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
-    text = re.sub(r'"(factions|lands)": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"%s": [' % m.group(1) + ", ".join("[" + ", ".join(re.findall(r'"[^"]*"', g)) + "]" for g in re.findall(r"\[[^\]]*\]", m.group(2))) + "]", text)
+    text = re.sub(r'"(factions|reaches|lands)": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"%s": [' % m.group(1) + ", ".join("[" + ", ".join(re.findall(r'"[^"]*"', g)) + "]" for g in re.findall(r"\[[^\]]*\]", m.group(2))) + "]", text)
     return text + "\n"
 
 
@@ -466,14 +465,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--vraki", help="a local clone of Deovandski/Vraki-West-March-Campaign-D-D (default: fetch from GitHub)")
     ap.add_argument("--lore", help="a local clone of Deovandski/HusbandOutWorld (default: fetch from GitHub)")
+    ap.add_argument("--ref", default="main", help="the HusbandOutWorld branch or commit to fetch from GitHub (default: main)")
     ap.add_argument("--no-map", action="store_true", help="only the routes")
     ap.add_argument("--map", default="lore", help="the picture to draw the map from: 'lore' (the lore repo's World Map (No Names), the default), 'vraki' (the Vraki map, circles and names on it), or a file")
     args = ap.parse_args()
     readme = read(README, args.vraki).decode("utf-8")
     routes, edges = routes_from(readme)
-    lore = json.loads(read(LORE_DATA, args.lore, LORE_RAW).decode("utf-8"))
-    lore["hash_bands"] = hash_bands(lore, args.lore)
-    lore["land_areas"] = json.loads(read(LORE_HABITATS, args.lore, LORE_RAW).decode("utf-8"))["areas"]
+    lore, _waters, habitats, _zones = lore_files(args.lore, args.ref)
+    lore["hash_bands"] = hash_bands(lore)
+    lore["land_areas"] = habitats["areas"]
     villages = village_routes(lore, village_tables(readme))
     lore = dict(lore, routes=[r for r in lore["routes"] if not str(r.get("table", "")).startswith("Village roads")]
                 + [{"from": v["from"], "to": v["to"], "ids": v.pop("ids")} for v in villages])

@@ -39,6 +39,8 @@ func _test_ground_data() -> void:
 	for r in Travel.routes():
 		var d: Array = r.get("danger", [])
 		_check(d.size() == int(r.circles) and (r.get("factions", []) as Array).size() == int(r.circles), "%s - %s: a danger and factions for each circle" % [r.from, r.to])
+		for i in (r.reaches as Array).size():
+			_check((r.reaches[i] as Array).all(func(f): return (r.factions[i] as Array).has(f)), "%s - %s: a faction that reaches in is one of the circle's" % [r.from, r.to])
 		for lv in d:
 			_check((lv as Array).size() == 2 and (lv as Array).all(func(x): return int(x) >= 1 and int(x) <= 3), "%s - %s: bandits and nature, 1 to 3" % [r.from, r.to])
 	var first := Travel.circle_at("Forway", "Sanbi", 0)
@@ -68,6 +70,7 @@ func _test_danger() -> void:
 	_check(RoadEvents.danger_factor(at.call(1, 1)) < 1.0 and RoadEvents.danger_factor(at.call(3, 3)) > RoadEvents.danger_factor(at.call(2, 2)), "the wilder the circle, the likelier an encounter")
 	var bandit := RoadEvents.event("blue_wozens")
 	_check(RoadEvents.weight(bandit, "spring", at.call(3, 1)) > RoadEvents.weight(bandit, "spring", at.call(1, 1)), "bandits likelier where the bandits are 3")
+	_check(RoadEvents.weight(bandit, "spring", at.call(3, 1).merged({"reaches": ["blue-wozens"]})) < RoadEvents.weight(bandit, "spring", at.call(3, 1).merged({"reaches": ["pps"]})), "a faction is met less often where it only reaches in")
 	var fog := RoadEvents.event("sea_fog")
 	_check(RoadEvents.weight(fog, "spring", at.call(1, 3)) > RoadEvents.weight(fog, "spring", at.call(1, 1)), "the weather goes by nature's")
 	var egua := RoadEvents.event("stray_egua")
