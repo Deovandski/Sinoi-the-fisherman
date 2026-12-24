@@ -47,15 +47,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # The same files are already waiting in the open pull request: leave it alone.
+          # The same files are on the branch already: leave them alone once a pull request has offered them, also when it
+          # was closed. With no pull request yet (the setting above was off), open it now.
+          new=yes
           if git fetch --quiet --depth 1 origin "$BRANCH" && git diff --cached --quiet FETCH_HEAD -- game/data/city_views.json game/assets/placeholder/city; then
-            echo "The open pull request already has these."; exit 0
+            offered=$(gh pr list --head "$BRANCH" --state all --json number,headRefOid --jq "map(select(.headRefOid == \"$(git rev-parse FETCH_HEAD)\")) | .[0].number // empty")
+            if [ -n "$offered" ]; then echo "Pull request #$offered already has these."; exit 0; fi
+            new=no
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --quiet -B "$BRANCH"
-          git commit --quiet -m "City views from the World Lore"
-          git push --quiet --force origin "$BRANCH"
+          if [ "$new" = yes ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout --quiet -B "$BRANCH"
+            git commit --quiet -m "City views from the World Lore"
+            git push --quiet --force origin "$BRANCH"
+          fi
           {
             echo "The city views changed in the World Lore: https://github.com/Deovandski/HusbandOutWorld/tree/main/content/city-views"
             echo
@@ -71,4 +77,4 @@ jobs:
           elif ! gh pr create --base main --head "$BRANCH" --title "City views from the World Lore" --body-file "$RUNNER_TEMP/body.md"; then
             echo "::warning::New city views are on the branch $BRANCH, but this workflow may not open pull requests. Open it here: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1 and allow it under Settings > Actions > General."
           fi
-          gh workflow run pages.yml --ref "$BRANCH"
+          if [ "$new" = yes ]; then gh workflow run pages.yml --ref "$BRANCH"; fi
