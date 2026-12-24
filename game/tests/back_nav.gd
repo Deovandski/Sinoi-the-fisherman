@@ -48,10 +48,14 @@ func _ready() -> void:
 			await get_tree().process_frame
 		var now := get_tree().current_scene.scene_file_path.get_file().get_basename()
 		_check(did == c[2] and now == c[1], "%s: back -> %s (%s), wanted %s (%s)" % [c[0], now, did, c[1], c[2]])
-	# From any other screen the map opens in place with Sinoi's pop-up open
-	# (issue #297): back closes the pop-up first, then goes home.
+	# From any other screen the map opens in the town he's in (white paper
+	# chapter 9, "The city view"): back goes to the world map with his town's
+	# pop-up, then closes the pop-up, then goes home (issue #297).
 	await _open("res://scenes/play_map.tscn")
-	_check(get_tree().current_scene._popup.visible, "the map opens in place with the pop-up open")
+	_check(get_tree().current_scene.city_on() and not get_tree().current_scene._popup.visible, "the map opens in his town")
+	back.go_back()
+	await get_tree().process_frame
+	_check(not get_tree().current_scene.city_on() and get_tree().current_scene._popup.visible, "back leaves the town for the map, with its pop-up open")
 	back.go_back()
 	for i in 6:
 		await get_tree().process_frame

@@ -200,6 +200,10 @@ msgstr "Un Corte Superior"
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "Un toque bajo los ojos: de noche los peces pican un poco antes en esta salida."
 
+#. data/city_points.json: services.fish_balls.line (what a spot of the town is for, on its card in the city view)
+msgid "A day's work at the stall, once a day."
+msgstr ""
+
 msgid "A decoy!"
 msgstr "¡Un señuelo!"
 
@@ -1717,6 +1721,10 @@ msgstr "Pican más aquí hoy, por el tiempo y la estación."
 msgid "Bitter Gosutam"
 msgstr "Gosutam Amargo"
 
+#. data/city_views.json: a landmark in Sweetlake (the World Lore's: write it as the glossary's landmarks do)
+msgid "Black Gold Trading"
+msgstr ""
+
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "Queso de Wooly curado en miel negra"
@@ -1749,6 +1757,10 @@ msgstr "Posada Camino Cortado"
 #. data/places.json: Blood.name
 msgid "Blood"
 msgstr "Blood"
+
+#. data/city_views.json: a landmark in Blood (the World Lore's: write it as the glossary's landmarks do)
+msgid "Blood Embassy"
+msgstr ""
 
 #. data/spots.json: blood_lake.name
 msgid "Blood lake"
@@ -2061,6 +2073,10 @@ msgstr "Buzeta"
 
 msgid "by day"
 msgstr "de día"
+
+#. data/city_points.json: services.levels.line (what a spot of the town is for, on its card in the city view)
+msgid "By elevator, or on foot along the Cliff Walk."
+msgstr ""
 
 msgid "by the campfire"
 msgstr "junto a la hoguera"
@@ -2417,6 +2433,10 @@ msgstr "Limpiar"
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "Limpia cada tipo de pez que tenga partes."
+
+#. data/city_points.json: services.craft.line (what a spot of the town is for, on its card in the city view)
+msgid "Clean fish, tie lures and pack food for a trip."
+msgstr ""
 
 #. data/crafting.json: clean_the_catch.name (a craft game: how Sinoi makes something)
 msgid "Clean the Catch"
@@ -3196,6 +3216,10 @@ msgstr "Carrera del Delta"
 msgid "Deltacross"
 msgstr "Deltacross"
 
+#. data/city_views.json: a landmark in Deltacross (the World Lore's: write it as the glossary's landmarks do)
+msgid "Deltacross Embassy"
+msgstr ""
+
 #. data/fish.json: galokamp.lore
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "En Deltacross hay peleas de peces. Dos Galokamps en un cuenco, se alzan las crestas y toda la taberna lanza Pearls a la mesa."
@@ -3554,6 +3578,10 @@ msgstr "Ascensor"
 msgid "Elevator down: %s"
 msgstr "Ascensor abajo: %s"
 
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Elevator Guild"
+msgstr ""
+
 #, c-format
 msgid "Elevator up: %s"
 msgstr "Ascensor arriba: %s"
@@ -3600,6 +3628,10 @@ msgstr "Endlessboil"
 #. data/spots.json: endlessfog.name
 msgid "Endlessfog"
 msgstr "Endlessfog"
+
+#. data/city_views.json: a landmark in Endlessfog (the World Lore's: write it as the glossary's landmarks do)
+msgid "Endlessfog Embassy"
+msgstr ""
 
 msgid "Energy"
 msgstr "Energía"
@@ -3892,6 +3924,10 @@ msgstr "Dedo 2"
 msgid "Finger Cake"
 msgstr "Finger Cake"
 
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Finger Cake Factory"
+msgstr ""
+
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "Paquete de Finger Cakes"
@@ -4064,6 +4100,14 @@ msgstr "Flat Steel"
 #. data/places.json: Flatland.name
 msgid "Flatland"
 msgstr "Flatland"
+
+#. data/city_views.json: a landmark in Flatland (the World Lore's: write it as the glossary's landmarks do)
+msgid "Flatland Darfaries Market"
+msgstr ""
+
+#. data/city_views.json: a landmark in Flatland (the World Lore's: write it as the glossary's landmarks do)
+msgid "Flatland Embassy"
+msgstr ""
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
 #. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
@@ -4359,6 +4403,10 @@ msgstr "Bahía de Freeish"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "Bahía de Freeish, Aguas Bifurcadas y Lago Tibio"
 
+#. data/city_views.json: a landmark in Freeish (the World Lore's: write it as the glossary's landmarks do)
+msgid "Freeish Embassy"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Freeish Forests"
 msgstr "Bosques de Freeish"
@@ -4497,6 +4545,10 @@ msgstr "Gandew"
 msgid "Gandew Desert"
 msgstr "Desierto de Gandew"
 
+#. data/city_views.json: a landmark in Gandew (the World Lore's: write it as the glossary's landmarks do)
+msgid "Gandew Embassy"
+msgstr ""
+
 #. data/itanema.json: gifts.doll_gandew.name
 msgid "Gandew rag doll"
 msgstr "Muñeca de trapo de Gandew"
@@ -4527,6 +4579,10 @@ msgstr "Ganyrami Bay, donde el agua de Ganyrami se encuentra con el océano"
 #. data/competitions.json: ganyrami_coast_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Ganyrami Coast Run"
 msgstr "Carrera costera de Ganyrami"
+
+#. data/city_views.json: a landmark in Ganyrami (the World Lore's: write it as the glossary's landmarks do)
+msgid "Ganyrami Embassy"
+msgstr ""
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
@@ -4674,6 +4730,7 @@ msgstr "Posada Puerto Brillante"
 msgid "Glowing Tree Hotel"
 msgstr "Hotel Árbol Brillante"
 
+#. data/city_points.json: services.fish.go (the button that goes in there)
 msgid "Go fishing"
 msgstr "Ir a pescar"
 
@@ -4683,6 +4740,30 @@ msgstr "Pescar cerca"
 #, c-format
 msgid "Go fishing: %s"
 msgstr "Ir a pescar: %s"
+
+#. data/city_points.json: services.levels.go (the button that goes in there)
+#. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.barter.go (the button that goes in there)
+#. data/city_points.json: services.embassy.go (the button that goes in there)
+#. data/city_points.json: services.shark.go (the button that goes in there)
+#. data/city_points.json: services.styles.go (the button that goes in there)
+#. data/city_points.json: services.science.go (the button that goes in there)
+#. data/city_points.json: services.festival.go (the button that goes in there)
+#. data/city_points.json: services.home.go (the button that goes in there)
+#. data/city_points.json: services.inn.go (the button that goes in there)
+#. data/city_points.json: services.rough.go (the button that goes in there)
+#. data/city_points.json: services.eat.go (the button that goes in there)
+#. data/city_points.json: services.craft.go (the button that goes in there)
+#. data/city_points.json: services.lighthouse.go (the button that goes in there)
+#. data/city_points.json: services.fish_balls.go (the button that goes in there)
+#. data/city_points.json: services.roundie.go (the button that goes in there)
+#. data/city_points.json: services.prayer.go (the button that goes in there)
+msgid "Go in"
+msgstr ""
+
+#, c-format
+msgid "Go into %s"
+msgstr ""
 
 #. data/achievements.json: open_water.about
 msgid "Go ocean fishing."
@@ -6056,6 +6137,10 @@ msgstr "¡Itanema deseaba este!"
 msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
 msgstr "Itanema escribió por Winga: le encantaría %s. Está más barato en la juguetería de %s y más caro en la de %s. Envíaselo o dáselo en casa antes del %s."
 
+#. data/city_points.json: services.home.line (what a spot of the town is for, on its card in the city view)
+msgid "Itanema, the tank, the shelf and his own bed."
+msgstr ""
+
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
 msgstr "Inquieto"
@@ -6176,6 +6261,10 @@ msgstr "Sigue jugando todo lo que quieras. De verdad, gracias por todo. ¡Corre 
 
 msgid "Keep playing to find out."
 msgstr "Sigue jugando para descubrirlo."
+
+#. data/city_points.json: services.lighthouse.line (what a spot of the town is for, on its card in the city view)
+msgid "Keep the light on the boats, once a day."
+msgstr ""
 
 msgid "Keep them all"
 msgstr "Quedármelas todas"
@@ -6555,6 +6644,10 @@ msgstr "Usureros: peligro %s."
 msgid "Loans"
 msgstr "Préstamos"
 
+#. data/city_points.json: services.embassy.line (what a spot of the town is for, on its card in the city view)
+msgid "Loans, bounties and an escort for the road."
+msgstr ""
+
 msgid "Locked"
 msgstr "Bloqueado"
 
@@ -6616,6 +6709,10 @@ msgstr "bajo"
 
 msgid "Lower and wind"
 msgstr "Baja y recoge"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Lower Docks"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -6913,6 +7010,10 @@ msgstr "Aguas Medias y Estrecho de Otherside"
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "Qui’zá’in’vi’te’a’u’na’ron’da’…qui’zá’no’"
 
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Miirin's cookery"
+msgstr ""
+
 #. data/places.json: Minala.name
 msgid "Minala"
 msgstr "Minala"
@@ -7164,6 +7265,10 @@ msgstr "Nun’ca’he’vis’to’ese’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Recompensas nuevas cada día, y cada embajada tiene las suyas."
 
+#. data/city_points.json: services.styles.line (what a spot of the town is for, on its card in the city view)
+msgid "New looks for the buttons, floats and mini-games."
+msgstr ""
+
 msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
 msgstr "Aspectos nuevos, pagados en bolas. No ocupan sitio en la mochila y puedes volver al anterior cuando quieras."
 
@@ -7309,6 +7414,10 @@ msgstr "Sin marco"
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "Aquí no hay peces Hash. La Fost Stone del agua los mantiene alejados."
 
+#. data/city_points.json: services.rough.line (what a spot of the town is for, on its card in the city view)
+msgid "No inn here. He wakes with less energy."
+msgstr ""
+
 msgid "No junk in your backpack."
 msgstr "No hay trastos en la mochila."
 
@@ -7320,6 +7429,10 @@ msgstr "Aún no hay aspectos comprados. Los sastres los venden en casi todas las
 
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "Aún no hay fotos. Haz una desde la página de un pez en el Diario, con la cámara."
+
+#. data/city_points.json: services.shark.line (what a spot of the town is for, on its card in the city view)
+msgid "No questions, no shares. Sign in blood."
+msgstr ""
 
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "Aún no hay misiones. El juego añade algunas según pasan cosas, y puedes apuntar a un logro."
@@ -7685,6 +7798,10 @@ msgstr "Lona vieja, más remiendo que tienda, pero para el viento."
 msgid "Old Fuhrair"
 msgstr "Old Fuhrair"
 
+#. data/city_views.json: a landmark in Old Fuhrair (the World Lore's: write it as the glossary's landmarks do)
+msgid "Old Fuhrair Embassy"
+msgstr ""
+
 #. data/spots.json: old_fuhrair.name
 msgid "Old Fuhrair ice"
 msgstr "Hielo de Old Fuhrair"
@@ -7712,6 +7829,10 @@ msgstr "Viejo Lobo de Mar"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "Sello antiguo"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Old Wharf"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Old bones… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ol’bone’s’…"
@@ -8093,6 +8214,7 @@ msgstr "Pagar la protección"
 msgid "Pay for their beer"
 msgstr "Pagarles la cerveza"
 
+#. data/city_points.json: services.roundie.line (what a spot of the town is for, on its card in the city view)
 msgid "Pay it a visit."
 msgstr "Pásate a verlo."
 
@@ -8142,6 +8264,10 @@ msgstr "Pagar a los Blue Wozens te gana su favor, y su «donativo» se hace más
 #, c-format
 msgid "Pays about %s (three times Forway's market)"
 msgstr "Paga unos %s (tres veces el mercado de Forway)"
+
+#. data/city_points.json: services.science.line (what a spot of the town is for, on its card in the city view)
+msgid "Pays three times the market for a whole request."
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: Pay them… soon. SOON! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pay’m’…soo’. SOO’!"
@@ -8198,6 +8324,10 @@ msgstr "Elige una zona. Cada una es un agua distinta para pescar."
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
 msgstr "Coger un poco para un científico"
+
+#. data/city_points.json: services.fish.line (what a spot of the town is for, on its card in the city view)
+msgid "Pick the water and the time, and cast."
+msgstr ""
 
 msgid "Pick up"
 msgstr "Coger"
@@ -9332,8 +9462,13 @@ msgid "Sanbi docks"
 msgstr "Muelles de Sanbi"
 
 #. data/fish.json: dock_sanbi.region
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
 msgid "Sanbi Dockyard"
 msgstr "Astillero de Sanbi"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Embassy"
+msgstr ""
 
 #. data/competitions.json: sanbi_fish_catch_fish.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Fish Catch Fish"
@@ -9358,6 +9493,10 @@ msgstr "La gente de Sanbi mastica los tallos para pasar el rato. Este apenas est
 #. data/fish.json: sabala.region
 msgid "Sanbi Kingdom"
 msgstr "Reino de Sanbi"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Main Street Market"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
@@ -9585,6 +9724,10 @@ msgstr "Vende un pez en un mercado."
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "Vende aquí pescado, y los tesoros y regalos que ha encontrado. Los precios cambian cada día, y cada mercado paga los suyos. Un ! significa que compra peces Hash."
+
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Sell fish, buy gear, camps, Steen and Eguas."
+msgstr ""
 
 #, c-format
 msgid "Sell: %s"
@@ -10074,6 +10217,10 @@ msgstr "Duerme al raso."
 
 msgid "Sleep rough (free)"
 msgstr "Dormir al raso (gratis)"
+
+#. data/city_points.json: services.inn.line (what a spot of the town is for, on its card in the city view)
+msgid "Sleep the night here."
+msgstr ""
 
 msgid "Sleep until morning: a new day, and his energy back."
 msgstr "Dormir hasta la mañana: un nuevo día, y su energía de vuelta."
@@ -10628,6 +10775,10 @@ msgstr "Verano"
 msgid "Sundeath"
 msgstr "Sundeath"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sundeath Embassy"
+msgstr ""
+
 #. data/spots.json: sundeath_lake.name
 msgid "Sundeath lake"
 msgstr "Lago de Sundeath"
@@ -10753,6 +10904,10 @@ msgstr "Sweetlake y Bahía de Freeish"
 msgid "Sweetlake Bottled Water"
 msgstr "Agua embotellada de Sweetlake"
 
+#. data/city_views.json: a landmark in Sweetlake (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sweetlake Embassy"
+msgstr ""
+
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "Dulce captura de Sweetlake"
@@ -10788,6 +10943,10 @@ msgstr "Sastre"
 
 msgid "Tailor shop"
 msgstr "Sastrería"
+
+#. data/city_views.json: a landmark in Forway (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tailoring School"
+msgstr ""
 
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
@@ -11004,9 +11163,17 @@ msgstr "Tastyleaf"
 msgid "Tastyleaf Coast Haul"
 msgstr "Pesca costera de Tastyleaf"
 
+#. data/city_views.json: a landmark in Tastyleaf (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tastyleaf Docking"
+msgstr ""
+
 #. data/spots.json: tastyleaf_docks.name
 msgid "Tastyleaf docks"
 msgstr "Muelles de Tastyleaf"
+
+#. data/city_views.json: a landmark in Tastyleaf (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tastyleaf Embassy"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
@@ -11640,6 +11807,10 @@ msgstr "El mercado de la ciudad: vender pescado, comprar equipo, campamentos, St
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Los platos propios de la ciudad, sacados del lore del mundo. Una comida aquí devuelve energía ya; algo para llevar se come en la próxima salida de pesca."
 
+#. data/city_points.json: services.eat.line (what a spot of the town is for, on its card in the city view)
+msgid "The town's own dishes. A snack can come along."
+msgstr ""
+
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
 msgstr "Los Triangle Lovers"
@@ -11667,6 +11838,9 @@ msgstr "El ascensor de Waterfall tiene una cola larga, y los sanbianos van prime
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "Las aguas alrededor de la isla de Endlessfog y sus islotes al este."
+
+msgid "The way out of town. It opens the world map."
+msgstr ""
 
 msgid "The way there"
 msgstr "El camino"
@@ -11851,6 +12025,14 @@ msgstr "Este mercado no compra peces Hash"
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "Esta versión del juego no puede cargar partidas de versiones antiguas hasta la Alfa Oficial, así que Sinoi empieza de nuevo. Tu partida antigua se queda en este dispositivo."
 
+#. data/city_points.json: services.prayer.line (what a spot of the town is for, on its card in the city view)
+msgid "Three drum beats for a safe trip, once a day."
+msgstr ""
+
+#. data/city_points.json: services.festival.line (what a spot of the town is for, on its card in the city view)
+msgid "Three games, once a year."
+msgstr ""
+
 msgid "Three Sanbi before the True Sanbi King"
 msgstr "Tres Sanbi antes del True Sanbi King"
 
@@ -11986,6 +12168,10 @@ msgstr "Hoy. %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "Tolerideme"
+
+#. data/city_views.json: a landmark in Tolerideme (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tolerideme Embassy"
+msgstr ""
 
 #. data/spots.json: tolerideme_lake.name
 msgid "Tolerideme lake"
@@ -12172,6 +12358,10 @@ msgstr "Siguiendo %d de %d"
 msgid "Trade"
 msgstr "Cambiar"
 
+#. data/city_points.json: services.barter.line (what a spot of the town is for, on its card in the city view)
+msgid "Trade fish for other fish or treasures."
+msgstr ""
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Trade them a fish"
 msgstr "Cambiarles un pez"
@@ -12256,6 +12446,10 @@ msgstr "Triangle"
 #. data/itanema.json: gifts.doll_triangle.about
 msgid "Triangle cuts in its little shirt."
 msgstr "Cortes en triángulo en su camisita."
+
+#. data/city_views.json: a landmark in Triangle (the World Lore's: write it as the glossary's landmarks do)
+msgid "Triangle Embassy"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_triangle.name
 msgid "Triangle rag doll"
@@ -12417,6 +12611,10 @@ msgstr "Partes de pescado que sobran, o pescado que no se puede comer, molidos. 
 
 msgid "Up through the ice!"
 msgstr "¡Arriba, por el hielo!"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Upper Docks"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Upper docks"
@@ -12640,6 +12838,10 @@ msgstr "Mapa en acuarela"
 #. data/places.json: Waterfall.name
 msgid "Waterfall"
 msgstr "Waterfall"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Waterfall Embassy"
+msgstr ""
 
 #. data/spots.json: waterfall_lower.name
 msgid "Waterfall lower docks"
@@ -12934,6 +13136,10 @@ msgstr "Pluma de escribir de Winga"
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "Wingarest"
+
+#. data/city_views.json: a landmark in Wingarest (the World Lore's: write it as the glossary's landmarks do)
+msgid "Wingarest Embassy"
+msgstr ""
 
 #. data/spots.json: wingarest_lake.name
 msgid "Wingarest lake"

@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import version  # noqa: E402
 
 OUT = os.path.join(ROOT, "site", "img", "screens", version.base())
-NAMES = ["home", "fight", "minigame", "map", "journey", "market", "tailor", "calendar", "journal", "embassy"]
+NAMES = ["home", "fight", "minigame", "town", "map", "journey", "market", "tailor", "calendar", "journal", "embassy"]
 BANNER = "ACTIVE DEVELOPMENT"   # the version being built now (#666)
 OLD_BANNER = "PRE-PRODUCTION"   # versions built before #666 keep theirs (history_screens.py)
 BANNER_H = 34

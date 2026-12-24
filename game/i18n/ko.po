@@ -200,6 +200,10 @@ msgstr "한 수 위의 칼질"
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "눈 밑에 살짝: 이번 낚시 동안 밤에는 물고기가 조금 더 빨리 물어요."
 
+#. data/city_points.json: services.fish_balls.line (what a spot of the town is for, on its card in the city view)
+msgid "A day's work at the stall, once a day."
+msgstr ""
+
 msgid "A decoy!"
 msgstr "미끼다!"
 
@@ -1711,6 +1715,10 @@ msgstr "날씨와 계절 덕에 오늘 여기서 더 잘 물어요."
 msgid "Bitter Gosutam"
 msgstr "쓴 고수탐"
 
+#. data/city_views.json: a landmark in Sweetlake (the World Lore's: write it as the glossary's landmarks do)
+msgid "Black Gold Trading"
+msgstr ""
+
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "검은 꿀에 숙성한 울리 치즈"
@@ -1743,6 +1751,10 @@ msgstr "막힌 길 여관"
 #. data/places.json: Blood.name
 msgid "Blood"
 msgstr "블러드"
+
+#. data/city_views.json: a landmark in Blood (the World Lore's: write it as the glossary's landmarks do)
+msgid "Blood Embassy"
+msgstr ""
 
 #. data/spots.json: blood_lake.name
 msgid "Blood lake"
@@ -2055,6 +2067,10 @@ msgstr "부제타"
 
 msgid "by day"
 msgstr "낮"
+
+#. data/city_points.json: services.levels.line (what a spot of the town is for, on its card in the city view)
+msgid "By elevator, or on foot along the Cliff Walk."
+msgstr ""
 
 msgid "by the campfire"
 msgstr "모닥불 옆에서"
@@ -2411,6 +2427,10 @@ msgstr "손질"
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "부위가 있는 물고기를 종류별로 모두 손질하기."
+
+#. data/city_points.json: services.craft.line (what a spot of the town is for, on its card in the city view)
+msgid "Clean fish, tie lures and pack food for a trip."
+msgstr ""
 
 #. data/crafting.json: clean_the_catch.name (a craft game: how Sinoi makes something)
 msgid "Clean the Catch"
@@ -3159,6 +3179,10 @@ msgstr "델타 대시"
 msgid "Deltacross"
 msgstr "델타크로스"
 
+#. data/city_views.json: a landmark in Deltacross (the World Lore's: write it as the glossary's landmarks do)
+msgid "Deltacross Embassy"
+msgstr ""
+
 #. data/fish.json: galokamp.lore
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "델타크로스에는 물고기 싸움이 있어요. 갈로캄프 두 마리를 그릇에 넣으면 볏이 서고, 술집 전체가 펄을 탁자에 던져요."
@@ -3516,6 +3540,10 @@ msgstr "승강기"
 msgid "Elevator down: %s"
 msgstr "승강기로 아래로: %s"
 
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Elevator Guild"
+msgstr ""
+
 #, c-format
 msgid "Elevator up: %s"
 msgstr "승강기로 위로: %s"
@@ -3562,6 +3590,10 @@ msgstr "엔들리스보일"
 #. data/spots.json: endlessfog.name
 msgid "Endlessfog"
 msgstr "엔들리스포그"
+
+#. data/city_views.json: a landmark in Endlessfog (the World Lore's: write it as the glossary's landmarks do)
+msgid "Endlessfog Embassy"
+msgstr ""
 
 msgid "Energy"
 msgstr "기력"
@@ -3853,6 +3885,10 @@ msgstr "손가락 2"
 msgid "Finger Cake"
 msgstr "핑거 케이크"
 
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Finger Cake Factory"
+msgstr ""
+
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "핑거 케이크 꾸러미"
@@ -4025,6 +4061,14 @@ msgstr "플랫 스틸"
 #. data/places.json: Flatland.name
 msgid "Flatland"
 msgstr "플랫랜드"
+
+#. data/city_views.json: a landmark in Flatland (the World Lore's: write it as the glossary's landmarks do)
+msgid "Flatland Darfaries Market"
+msgstr ""
+
+#. data/city_views.json: a landmark in Flatland (the World Lore's: write it as the glossary's landmarks do)
+msgid "Flatland Embassy"
+msgstr ""
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
 #. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
@@ -4320,6 +4364,10 @@ msgstr "프리이시 만"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "프리이시 만, 갈래물와 미지근한 호수"
 
+#. data/city_views.json: a landmark in Freeish (the World Lore's: write it as the glossary's landmarks do)
+msgid "Freeish Embassy"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Freeish Forests"
 msgstr "프리이시 숲"
@@ -4458,6 +4506,10 @@ msgstr "간듀"
 msgid "Gandew Desert"
 msgstr "간듀 사막"
 
+#. data/city_views.json: a landmark in Gandew (the World Lore's: write it as the glossary's landmarks do)
+msgid "Gandew Embassy"
+msgstr ""
+
 #. data/itanema.json: gifts.doll_gandew.name
 msgid "Gandew rag doll"
 msgstr "간듀 헝겊 인형"
@@ -4488,6 +4540,10 @@ msgstr "가니라미 만, 가니라미의 물이 바다와 만나는 곳"
 #. data/competitions.json: ganyrami_coast_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Ganyrami Coast Run"
 msgstr "가니라미 해안 런"
+
+#. data/city_views.json: a landmark in Ganyrami (the World Lore's: write it as the glossary's landmarks do)
+msgid "Ganyrami Embassy"
+msgstr ""
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
@@ -4635,6 +4691,7 @@ msgstr "빛나는 항구 여관"
 msgid "Glowing Tree Hotel"
 msgstr "빛나는 나무 호텔"
 
+#. data/city_points.json: services.fish.go (the button that goes in there)
 msgid "Go fishing"
 msgstr "낚시하러 가기"
 
@@ -4644,6 +4701,30 @@ msgstr "근처에서 낚시하기"
 #, c-format
 msgid "Go fishing: %s"
 msgstr "낚시하러 가기: %s"
+
+#. data/city_points.json: services.levels.go (the button that goes in there)
+#. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.barter.go (the button that goes in there)
+#. data/city_points.json: services.embassy.go (the button that goes in there)
+#. data/city_points.json: services.shark.go (the button that goes in there)
+#. data/city_points.json: services.styles.go (the button that goes in there)
+#. data/city_points.json: services.science.go (the button that goes in there)
+#. data/city_points.json: services.festival.go (the button that goes in there)
+#. data/city_points.json: services.home.go (the button that goes in there)
+#. data/city_points.json: services.inn.go (the button that goes in there)
+#. data/city_points.json: services.rough.go (the button that goes in there)
+#. data/city_points.json: services.eat.go (the button that goes in there)
+#. data/city_points.json: services.craft.go (the button that goes in there)
+#. data/city_points.json: services.lighthouse.go (the button that goes in there)
+#. data/city_points.json: services.fish_balls.go (the button that goes in there)
+#. data/city_points.json: services.roundie.go (the button that goes in there)
+#. data/city_points.json: services.prayer.go (the button that goes in there)
+msgid "Go in"
+msgstr ""
+
+#, c-format
+msgid "Go into %s"
+msgstr ""
 
 #. data/achievements.json: open_water.about
 msgid "Go ocean fishing."
@@ -6009,6 +6090,10 @@ msgstr "이타네마가 바라던 바로 그거예요!"
 msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
 msgstr "이타네마가 윙가 편으로 편지를 보냈어요: %s을(를) 정말 갖고 싶대요. %s 장난감 가게가 가장 싸고, %s 가게가 가장 비싸요. 보내 주거나 집에서 직접 주세요. 기한은 %s."
 
+#. data/city_points.json: services.home.line (what a spot of the town is for, on its card in the city view)
+msgid "Itanema, the tank, the shelf and his own bed."
+msgstr ""
+
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
 msgstr "근질근질"
@@ -6129,6 +6214,10 @@ msgstr "원하는 만큼 계속 플레이하세요. 모든 것에 진심으로 �
 
 msgid "Keep playing to find out."
 msgstr "계속 플레이하면 알게 돼요."
+
+#. data/city_points.json: services.lighthouse.line (what a spot of the town is for, on its card in the city view)
+msgid "Keep the light on the boats, once a day."
+msgstr ""
 
 msgid "Keep them all"
 msgstr "모두 남기기"
@@ -6508,6 +6597,10 @@ msgstr "사채업자: 위험 %s."
 msgid "Loans"
 msgstr "대출"
 
+#. data/city_points.json: services.embassy.line (what a spot of the town is for, on its card in the city view)
+msgid "Loans, bounties and an escort for the road."
+msgstr ""
+
 msgid "Locked"
 msgstr "잠김"
 
@@ -6568,6 +6661,10 @@ msgstr "낮음"
 
 msgid "Lower and wind"
 msgstr "내리면서 감아"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Lower Docks"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -6865,6 +6962,10 @@ msgstr "가운데 물와 건너편 해협"
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "한’잔’살’까’…말’까’"
 
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Miirin's cookery"
+msgstr ""
+
 #. data/places.json: Minala.name
 msgid "Minala"
 msgstr "미날라"
@@ -7116,6 +7217,10 @@ msgstr "첨’보’는’놈’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "현상금은 매일 바뀌고, 대사관마다 달라요."
 
+#. data/city_points.json: services.styles.line (what a spot of the town is for, on its card in the city view)
+msgid "New looks for the buttons, floats and mini-games."
+msgstr ""
+
 msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
 msgstr "새 모습, 볼로 내요. 배낭 자리를 차지하지 않고, 언제든 되돌릴 수 있어요."
 
@@ -7261,6 +7366,10 @@ msgstr "틀 없음"
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "여기엔 해시 물고기가 없어요. 물속의 포스트 스톤이 막아 줘요."
 
+#. data/city_points.json: services.rough.line (what a spot of the town is for, on its card in the city view)
+msgid "No inn here. He wakes with less energy."
+msgstr ""
+
 msgid "No junk in your backpack."
 msgstr "가방에 쓰레기가 없어요."
 
@@ -7272,6 +7381,10 @@ msgstr "아직 산 모습이 없어요. 대부분의 마을에서 재단사가 �
 
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "아직 사진이 없어요. 일지의 물고기 페이지에서 카메라로 한 장 찍어 보세요."
+
+#. data/city_points.json: services.shark.line (what a spot of the town is for, on its card in the city view)
+msgid "No questions, no shares. Sign in blood."
+msgstr ""
 
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "아직 퀘스트가 없어요. 일이 생기면 게임이 추가하고, 업적을 목표로 삼을 수도 있어요."
@@ -7636,6 +7749,10 @@ msgstr "낡은 천막, 텐트라기보다 기운 자국투성이지만, 바람�
 msgid "Old Fuhrair"
 msgstr "옛 푸레어"
 
+#. data/city_views.json: a landmark in Old Fuhrair (the World Lore's: write it as the glossary's landmarks do)
+msgid "Old Fuhrair Embassy"
+msgstr ""
+
 #. data/spots.json: old_fuhrair.name
 msgid "Old Fuhrair ice"
 msgstr "옛 푸레어 얼음 위"
@@ -7663,6 +7780,10 @@ msgstr "노련한 뱃사람"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "오래된 인장"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Old Wharf"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Old bones… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ol’bone’s’…"
@@ -8042,6 +8163,7 @@ msgstr "보호비 내기"
 msgid "Pay for their beer"
 msgstr "맥주 사 주기"
 
+#. data/city_points.json: services.roundie.line (what a spot of the town is for, on its card in the city view)
 msgid "Pay it a visit."
 msgstr "한번 가 보세요."
 
@@ -8090,6 +8212,10 @@ msgstr "블루 워젠스에게 돈을 내면 호감을 얻고, 그들의 '기부
 #, c-format
 msgid "Pays about %s (three times Forway's market)"
 msgstr "약 %s 지급 (포웨이 시장 가격의 세 배)"
+
+#. data/city_points.json: services.science.line (what a spot of the town is for, on its card in the city view)
+msgid "Pays three times the market for a whole request."
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: Pay them… soon. SOON! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pay’m’…soo’. SOO’!"
@@ -8146,6 +8272,10 @@ msgstr "해역을 고르세요. 해역마다 다른 낚시터예요."
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
 msgstr "과학자를 위해 따기"
+
+#. data/city_points.json: services.fish.line (what a spot of the town is for, on its card in the city view)
+msgid "Pick the water and the time, and cast."
+msgstr ""
 
 msgid "Pick up"
 msgstr "집기"
@@ -9279,8 +9409,13 @@ msgid "Sanbi docks"
 msgstr "산비 부두"
 
 #. data/fish.json: dock_sanbi.region
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
 msgid "Sanbi Dockyard"
 msgstr "산비 조선소"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Embassy"
+msgstr ""
 
 #. data/competitions.json: sanbi_fish_catch_fish.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Fish Catch Fish"
@@ -9305,6 +9440,10 @@ msgstr "산비 사람들은 시간을 보내려고 줄기를 씹는다. 이건 �
 #. data/fish.json: sabala.region
 msgid "Sanbi Kingdom"
 msgstr "산비 왕국"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Main Street Market"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
@@ -9529,6 +9668,10 @@ msgstr "시장에서 물고기를 파세요."
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "여기서 물고기를 판다. 그가 찾은 보물과 선물도. 가격은 매일 바뀌고, 시장마다 따로 쳐준다. !는 해시 물고기를 산다는 뜻."
+
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Sell fish, buy gear, camps, Steen and Eguas."
+msgstr ""
 
 #, c-format
 msgid "Sell: %s"
@@ -10014,6 +10157,10 @@ msgstr "밖에서 자세요."
 
 msgid "Sleep rough (free)"
 msgstr "노숙 (무료)"
+
+#. data/city_points.json: services.inn.line (what a spot of the town is for, on its card in the city view)
+msgid "Sleep the night here."
+msgstr ""
 
 msgid "Sleep until morning: a new day, and his energy back."
 msgstr "아침까지 자요: 새로운 하루, 기력도 돌아와요."
@@ -10567,6 +10714,10 @@ msgstr "여름"
 msgid "Sundeath"
 msgstr "선데스"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sundeath Embassy"
+msgstr ""
+
 #. data/spots.json: sundeath_lake.name
 msgid "Sundeath lake"
 msgstr "선데스 호수"
@@ -10692,6 +10843,10 @@ msgstr "스위트레이크와 프리이시 만"
 msgid "Sweetlake Bottled Water"
 msgstr "스위트레이크 생수"
 
+#. data/city_views.json: a landmark in Sweetlake (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sweetlake Embassy"
+msgstr ""
+
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "스위트레이크 달콤한 낚시"
@@ -10727,6 +10882,10 @@ msgstr "재단사"
 
 msgid "Tailor shop"
 msgstr "재단사 가게"
+
+#. data/city_views.json: a landmark in Forway (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tailoring School"
+msgstr ""
 
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
@@ -10943,9 +11102,17 @@ msgstr "테이스티리프"
 msgid "Tastyleaf Coast Haul"
 msgstr "테이스티리프 해안 낚시"
 
+#. data/city_views.json: a landmark in Tastyleaf (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tastyleaf Docking"
+msgstr ""
+
 #. data/spots.json: tastyleaf_docks.name
 msgid "Tastyleaf docks"
 msgstr "테이스티리프 부두"
+
+#. data/city_views.json: a landmark in Tastyleaf (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tastyleaf Embassy"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
@@ -11579,6 +11746,10 @@ msgstr "마을 시장: 물고기를 팔고, 장비, 야영 도구, 스틴, 에�
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "이 마을만의 요리, 세계관 설정에서. 여기서 먹으면 바로 기력이 돌아오고, 포장한 간식은 다음 낚시 중에 먹는다."
 
+#. data/city_points.json: services.eat.line (what a spot of the town is for, on its card in the city view)
+msgid "The town's own dishes. A snack can come along."
+msgstr ""
+
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
 msgstr "트라이앵글 러버스"
@@ -11606,6 +11777,9 @@ msgstr "워터폴 승강기에 줄이 길고, 산비 사람들이 먼저 타요.
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "엔들리스포그 섬과 그 동쪽 작은 섬들 주변의 바다."
+
+msgid "The way out of town. It opens the world map."
+msgstr ""
 
 msgid "The way there"
 msgstr "가는 길"
@@ -11789,6 +11963,14 @@ msgstr "이 시장은 해시 물고기를 사지 않아요"
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "공식 알파 전까지 이 버전의 게임은 옛 버전의 저장 파일을 불러올 수 없어서 시노이는 처음부터 다시 시작해요. 옛 저장 파일은 이 기기에 남아 있어요."
 
+#. data/city_points.json: services.prayer.line (what a spot of the town is for, on its card in the city view)
+msgid "Three drum beats for a safe trip, once a day."
+msgstr ""
+
+#. data/city_points.json: services.festival.line (what a spot of the town is for, on its card in the city view)
+msgid "Three games, once a year."
+msgstr ""
+
 msgid "Three Sanbi before the True Sanbi King"
 msgstr "진정한 산비 왕까지 산비 세 마리"
 
@@ -11924,6 +12106,10 @@ msgstr "오늘. %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "톨레리데메"
+
+#. data/city_views.json: a landmark in Tolerideme (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tolerideme Embassy"
+msgstr ""
 
 #. data/spots.json: tolerideme_lake.name
 msgid "Tolerideme lake"
@@ -12110,6 +12296,10 @@ msgstr "%d/%d 추적 중"
 msgid "Trade"
 msgstr "교환"
 
+#. data/city_points.json: services.barter.line (what a spot of the town is for, on its card in the city view)
+msgid "Trade fish for other fish or treasures."
+msgstr ""
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Trade them a fish"
 msgstr "물고기 하나랑 바꾸기"
@@ -12194,6 +12384,10 @@ msgstr "트라이앵글"
 #. data/itanema.json: gifts.doll_triangle.about
 msgid "Triangle cuts in its little shirt."
 msgstr "작은 셔츠에 삼각형 무늬로 자른 자국."
+
+#. data/city_views.json: a landmark in Triangle (the World Lore's: write it as the glossary's landmarks do)
+msgid "Triangle Embassy"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_triangle.name
 msgid "Triangle rag doll"
@@ -12355,6 +12549,10 @@ msgstr "쓰지 않는 생선 부위나 먹지 못하는 생선을 간 것. 산�
 
 msgid "Up through the ice!"
 msgstr "얼음을 뚫고 위로!"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Upper Docks"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Upper docks"
@@ -12578,6 +12776,10 @@ msgstr "수채화 지도"
 #. data/places.json: Waterfall.name
 msgid "Waterfall"
 msgstr "워터폴"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Waterfall Embassy"
+msgstr ""
 
 #. data/spots.json: waterfall_lower.name
 msgid "Waterfall lower docks"
@@ -12869,6 +13071,10 @@ msgstr "윙가 깃펜"
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "윙가레스트"
+
+#. data/city_views.json: a landmark in Wingarest (the World Lore's: write it as the glossary's landmarks do)
+msgid "Wingarest Embassy"
+msgstr ""
 
 #. data/spots.json: wingarest_lake.name
 msgid "Wingarest lake"

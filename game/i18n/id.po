@@ -200,6 +200,10 @@ msgstr "Potongan Terbaik"
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "Sedikit di bawah mata: di malam hari ikan menggigit sedikit lebih cepat dalam perjalanan ini."
 
+#. data/city_points.json: services.fish_balls.line (what a spot of the town is for, on its card in the city view)
+msgid "A day's work at the stall, once a day."
+msgstr ""
+
 msgid "A decoy!"
 msgstr "Umpan palsu!"
 
@@ -1711,6 +1715,10 @@ msgstr "Lebih sering menyambar di sini hari ini, karena cuaca dan musim."
 msgid "Bitter Gosutam"
 msgstr "Gosutam Pahit"
 
+#. data/city_views.json: a landmark in Sweetlake (the World Lore's: write it as the glossary's landmarks do)
+msgid "Black Gold Trading"
+msgstr ""
+
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "Keju Wooly yang Diperam dalam Madu Hitam"
@@ -1743,6 +1751,10 @@ msgstr "Penginapan Jalan Tertutup"
 #. data/places.json: Blood.name
 msgid "Blood"
 msgstr "Blood"
+
+#. data/city_views.json: a landmark in Blood (the World Lore's: write it as the glossary's landmarks do)
+msgid "Blood Embassy"
+msgstr ""
 
 #. data/spots.json: blood_lake.name
 msgid "Blood lake"
@@ -2055,6 +2067,10 @@ msgstr "Buzeta"
 
 msgid "by day"
 msgstr "siang hari"
+
+#. data/city_points.json: services.levels.line (what a spot of the town is for, on its card in the city view)
+msgid "By elevator, or on foot along the Cliff Walk."
+msgstr ""
 
 msgid "by the campfire"
 msgstr "dekat api unggun"
@@ -2411,6 +2427,10 @@ msgstr "Bersihkan"
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "Bersihkan setiap jenis ikan yang punya bagian."
+
+#. data/city_points.json: services.craft.line (what a spot of the town is for, on its card in the city view)
+msgid "Clean fish, tie lures and pack food for a trip."
+msgstr ""
 
 #. data/crafting.json: clean_the_catch.name (a craft game: how Sinoi makes something)
 msgid "Clean the Catch"
@@ -3159,6 +3179,10 @@ msgstr "Lari Cepat Delta"
 msgid "Deltacross"
 msgstr "Deltacross"
 
+#. data/city_views.json: a landmark in Deltacross (the World Lore's: write it as the glossary's landmarks do)
+msgid "Deltacross Embassy"
+msgstr ""
+
 #. data/fish.json: galokamp.lore
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "Deltacross punya adu ikan. Dua Galokamp di mangkuk, jengger berdiri, dan seisi kedai melempar Pearls ke meja."
@@ -3516,6 +3540,10 @@ msgstr "Lift"
 msgid "Elevator down: %s"
 msgstr "Lift turun: %s"
 
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Elevator Guild"
+msgstr ""
+
 #, c-format
 msgid "Elevator up: %s"
 msgstr "Lift naik: %s"
@@ -3562,6 +3590,10 @@ msgstr "Endlessboil"
 #. data/spots.json: endlessfog.name
 msgid "Endlessfog"
 msgstr "Endlessfog"
+
+#. data/city_views.json: a landmark in Endlessfog (the World Lore's: write it as the glossary's landmarks do)
+msgid "Endlessfog Embassy"
+msgstr ""
 
 msgid "Energy"
 msgstr "Energi"
@@ -3853,6 +3885,10 @@ msgstr "Jari 2"
 msgid "Finger Cake"
 msgstr "Finger Cake"
 
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Finger Cake Factory"
+msgstr ""
+
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "Bungkusan Finger Cake"
@@ -4025,6 +4061,14 @@ msgstr "Flat Steel"
 #. data/places.json: Flatland.name
 msgid "Flatland"
 msgstr "Flatland"
+
+#. data/city_views.json: a landmark in Flatland (the World Lore's: write it as the glossary's landmarks do)
+msgid "Flatland Darfaries Market"
+msgstr ""
+
+#. data/city_views.json: a landmark in Flatland (the World Lore's: write it as the glossary's landmarks do)
+msgid "Flatland Embassy"
+msgstr ""
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
 #. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
@@ -4320,6 +4364,10 @@ msgstr "Teluk Freeish"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "Teluk Freeish, Perairan Bercabang dan Danau Hangat"
 
+#. data/city_views.json: a landmark in Freeish (the World Lore's: write it as the glossary's landmarks do)
+msgid "Freeish Embassy"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Freeish Forests"
 msgstr "Hutan Freeish"
@@ -4458,6 +4506,10 @@ msgstr "Gandew"
 msgid "Gandew Desert"
 msgstr "Gurun Gandew"
 
+#. data/city_views.json: a landmark in Gandew (the World Lore's: write it as the glossary's landmarks do)
+msgid "Gandew Embassy"
+msgstr ""
+
 #. data/itanema.json: gifts.doll_gandew.name
 msgid "Gandew rag doll"
 msgstr "Boneka kain Gandew"
@@ -4488,6 +4540,10 @@ msgstr "Ganyrami Bay, tempat air Ganyrami bertemu samudra"
 #. data/competitions.json: ganyrami_coast_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Ganyrami Coast Run"
 msgstr "Lari Pantai Ganyrami"
+
+#. data/city_views.json: a landmark in Ganyrami (the World Lore's: write it as the glossary's landmarks do)
+msgid "Ganyrami Embassy"
+msgstr ""
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
@@ -4635,6 +4691,7 @@ msgstr "Penginapan Pelabuhan Bercahaya"
 msgid "Glowing Tree Hotel"
 msgstr "Hotel Pohon Bercahaya"
 
+#. data/city_points.json: services.fish.go (the button that goes in there)
 msgid "Go fishing"
 msgstr "Pergi memancing"
 
@@ -4644,6 +4701,30 @@ msgstr "Memancing di dekat sini"
 #, c-format
 msgid "Go fishing: %s"
 msgstr "Pergi memancing: %s"
+
+#. data/city_points.json: services.levels.go (the button that goes in there)
+#. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.barter.go (the button that goes in there)
+#. data/city_points.json: services.embassy.go (the button that goes in there)
+#. data/city_points.json: services.shark.go (the button that goes in there)
+#. data/city_points.json: services.styles.go (the button that goes in there)
+#. data/city_points.json: services.science.go (the button that goes in there)
+#. data/city_points.json: services.festival.go (the button that goes in there)
+#. data/city_points.json: services.home.go (the button that goes in there)
+#. data/city_points.json: services.inn.go (the button that goes in there)
+#. data/city_points.json: services.rough.go (the button that goes in there)
+#. data/city_points.json: services.eat.go (the button that goes in there)
+#. data/city_points.json: services.craft.go (the button that goes in there)
+#. data/city_points.json: services.lighthouse.go (the button that goes in there)
+#. data/city_points.json: services.fish_balls.go (the button that goes in there)
+#. data/city_points.json: services.roundie.go (the button that goes in there)
+#. data/city_points.json: services.prayer.go (the button that goes in there)
+msgid "Go in"
+msgstr ""
+
+#, c-format
+msgid "Go into %s"
+msgstr ""
 
 #. data/achievements.json: open_water.about
 msgid "Go ocean fishing."
@@ -6009,6 +6090,10 @@ msgstr "Itanema menginginkan yang ini!"
 msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
 msgstr "Itanema menulis lewat Winga: dia ingin sekali %s. Paling murah di toko mainan %s dan paling mahal di %s. Kirimkan, atau berikan padanya di rumah, sebelum %s."
 
+#. data/city_points.json: services.home.line (what a spot of the town is for, on its card in the city view)
+msgid "Itanema, the tank, the shelf and his own bed."
+msgstr ""
+
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
 msgstr "Gelisah"
@@ -6129,6 +6214,10 @@ msgstr "Teruslah bermain selama kamu mau. Kami sungguh menghargai semuanya. Seba
 
 msgid "Keep playing to find out."
 msgstr "Terus bermain untuk mengetahuinya."
+
+#. data/city_points.json: services.lighthouse.line (what a spot of the town is for, on its card in the city view)
+msgid "Keep the light on the boats, once a day."
+msgstr ""
 
 msgid "Keep them all"
 msgstr "Simpan semua"
@@ -6508,6 +6597,10 @@ msgstr "Rentenir: bahaya %s."
 msgid "Loans"
 msgstr "Pinjaman"
 
+#. data/city_points.json: services.embassy.line (what a spot of the town is for, on its card in the city view)
+msgid "Loans, bounties and an escort for the road."
+msgstr ""
+
 msgid "Locked"
 msgstr "Terkunci"
 
@@ -6568,6 +6661,10 @@ msgstr "rendah"
 
 msgid "Lower and wind"
 msgstr "Turunkan dan gulung"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Lower Docks"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -6865,6 +6962,10 @@ msgstr "Perairan Tengah dan Selat Otherside"
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "Mung’kin’trak’tir’se’pu’tar’an’…mung’kin’ng’gak’"
 
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Miirin's cookery"
+msgstr ""
+
 #. data/places.json: Minala.name
 msgid "Minala"
 msgstr "Minala"
@@ -7116,6 +7217,10 @@ msgstr "Be’lum’per’nah’li’hat’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Hadiah baru setiap hari, dan tiap kedutaan punya sendiri."
 
+#. data/city_points.json: services.styles.line (what a spot of the town is for, on its card in the city view)
+msgid "New looks for the buttons, floats and mini-games."
+msgstr ""
+
 msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
 msgstr "Tampilan baru, dibayar dengan bola. Tidak memakan tempat di ransel, dan bisa diganti kembali kapan saja."
 
@@ -7261,6 +7366,10 @@ msgstr "Tanpa bingkai"
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "Tidak ada ikan Hash di sini. Fost Stone di dalam air menjauhkan mereka."
 
+#. data/city_points.json: services.rough.line (what a spot of the town is for, on its card in the city view)
+msgid "No inn here. He wakes with less energy."
+msgstr ""
+
 msgid "No junk in your backpack."
 msgstr "Tidak ada sampah di ranselmu."
 
@@ -7272,6 +7381,10 @@ msgstr "Belum ada tampilan yang dibeli. Penjahit menjualnya di kebanyakan kota, 
 
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "Belum ada foto. Ambil satu dari halaman ikan di Jurnal, dengan kamera."
+
+#. data/city_points.json: services.shark.line (what a spot of the town is for, on its card in the city view)
+msgid "No questions, no shares. Sign in blood."
+msgstr ""
 
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "Belum ada misi. Permainan menambahkannya saat sesuatu terjadi, dan kamu bisa membidik sebuah pencapaian."
@@ -7636,6 +7749,10 @@ msgstr "Kanvas tua, lebih banyak tambalan daripada tenda, tapi menahan angin."
 msgid "Old Fuhrair"
 msgstr "Old Fuhrair"
 
+#. data/city_views.json: a landmark in Old Fuhrair (the World Lore's: write it as the glossary's landmarks do)
+msgid "Old Fuhrair Embassy"
+msgstr ""
+
 #. data/spots.json: old_fuhrair.name
 msgid "Old Fuhrair ice"
 msgstr "Es Old Fuhrair"
@@ -7663,6 +7780,10 @@ msgstr "Pelaut Kawakan"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "Segel tua"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Old Wharf"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Old bones… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ol’bone’s’…"
@@ -8042,6 +8163,7 @@ msgstr "Bayar perlindungan"
 msgid "Pay for their beer"
 msgstr "Bayar bir mereka"
 
+#. data/city_points.json: services.roundie.line (what a spot of the town is for, on its card in the city view)
 msgid "Pay it a visit."
 msgstr "Kunjungilah."
 
@@ -8090,6 +8212,10 @@ msgstr "Membayar Blue Wozens memenangkan hati mereka, dan \"sumbangan\" mereka m
 #, c-format
 msgid "Pays about %s (three times Forway's market)"
 msgstr "Membayar sekitar %s (tiga kali pasar Forway)"
+
+#. data/city_points.json: services.science.line (what a spot of the town is for, on its card in the city view)
+msgid "Pays three times the market for a whole request."
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: Pay them… soon. SOON! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pay’m’…soo’. SOO’!"
@@ -8146,6 +8272,10 @@ msgstr "Pilih satu zona. Setiap zona adalah perairan tersendiri."
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
 msgstr "Petik sedikit untuk ilmuwan"
+
+#. data/city_points.json: services.fish.line (what a spot of the town is for, on its card in the city view)
+msgid "Pick the water and the time, and cast."
+msgstr ""
 
 msgid "Pick up"
 msgstr "Ambil"
@@ -9279,8 +9409,13 @@ msgid "Sanbi docks"
 msgstr "Dermaga Sanbi"
 
 #. data/fish.json: dock_sanbi.region
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
 msgid "Sanbi Dockyard"
 msgstr "Galangan Kapal Sanbi"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Embassy"
+msgstr ""
 
 #. data/competitions.json: sanbi_fish_catch_fish.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Fish Catch Fish"
@@ -9305,6 +9440,10 @@ msgstr "Orang Sanbi mengunyah batangnya untuk mengisi waktu. Yang ini hampir bel
 #. data/fish.json: sabala.region
 msgid "Sanbi Kingdom"
 msgstr "Kerajaan Sanbi"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Main Street Market"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
@@ -9529,6 +9668,10 @@ msgstr "Jual ikan di pasar."
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "Jual ikan di sini, juga harta dan hadiah yang ia temukan. Harga berubah setiap hari, dan tiap pasar membayar sendiri-sendiri. Tanda ! berarti pasar ini membeli ikan Hash."
+
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Sell fish, buy gear, camps, Steen and Eguas."
+msgstr ""
 
 #, c-format
 msgid "Sell: %s"
@@ -10014,6 +10157,10 @@ msgstr "Tidur di luar."
 
 msgid "Sleep rough (free)"
 msgstr "Tidur di alam terbuka (gratis)"
+
+#. data/city_points.json: services.inn.line (what a spot of the town is for, on its card in the city view)
+msgid "Sleep the night here."
+msgstr ""
 
 msgid "Sleep until morning: a new day, and his energy back."
 msgstr "Tidur sampai pagi: hari baru, dan energinya kembali."
@@ -10567,6 +10714,10 @@ msgstr "Musim panas"
 msgid "Sundeath"
 msgstr "Sundeath"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sundeath Embassy"
+msgstr ""
+
 #. data/spots.json: sundeath_lake.name
 msgid "Sundeath lake"
 msgstr "Danau Sundeath"
@@ -10692,6 +10843,10 @@ msgstr "Sweetlake dan Teluk Freeish"
 msgid "Sweetlake Bottled Water"
 msgstr "Air kemasan Sweetlake"
 
+#. data/city_views.json: a landmark in Sweetlake (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sweetlake Embassy"
+msgstr ""
+
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "Tangkapan Manis Sweetlake"
@@ -10727,6 +10882,10 @@ msgstr "Penjahit"
 
 msgid "Tailor shop"
 msgstr "Toko penjahit"
+
+#. data/city_views.json: a landmark in Forway (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tailoring School"
+msgstr ""
 
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
@@ -10943,9 +11102,17 @@ msgstr "Tastyleaf"
 msgid "Tastyleaf Coast Haul"
 msgstr "Tangkapan Pantai Tastyleaf"
 
+#. data/city_views.json: a landmark in Tastyleaf (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tastyleaf Docking"
+msgstr ""
+
 #. data/spots.json: tastyleaf_docks.name
 msgid "Tastyleaf docks"
 msgstr "Dermaga Tastyleaf"
+
+#. data/city_views.json: a landmark in Tastyleaf (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tastyleaf Embassy"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
@@ -11579,6 +11746,10 @@ msgstr "Pasar kota: jual ikan, beli perlengkapan, kemah, Steen dan Egua, ke penj
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Hidangan khas kota ini, dari Lore Dunia. Makan di sini memulihkan energi sekarang; camilan bawa pulang dimakan saat memancing berikutnya."
 
+#. data/city_points.json: services.eat.line (what a spot of the town is for, on its card in the city view)
+msgid "The town's own dishes. A snack can come along."
+msgstr ""
+
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
 msgstr "Triangle Lovers"
@@ -11606,6 +11777,9 @@ msgstr "Lift Waterfall antreannya panjang, dan orang Sanbi didahulukan."
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "Perairan di sekitar pulau Endlessfog dan pulau-pulau kecilnya di timur."
+
+msgid "The way out of town. It opens the world map."
+msgstr ""
 
 msgid "The way there"
 msgstr "Jalan ke sana"
@@ -11789,6 +11963,14 @@ msgstr "Pasar ini tidak membeli ikan Hash"
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "Versi permainan ini tidak bisa memuat simpanan dari versi lama sampai Alfa Resmi, jadi Sinoi mulai dari awal. Simpanan lamamu tetap ada di perangkat ini."
 
+#. data/city_points.json: services.prayer.line (what a spot of the town is for, on its card in the city view)
+msgid "Three drum beats for a safe trip, once a day."
+msgstr ""
+
+#. data/city_points.json: services.festival.line (what a spot of the town is for, on its card in the city view)
+msgid "Three games, once a year."
+msgstr ""
+
 msgid "Three Sanbi before the True Sanbi King"
 msgstr "Tiga Sanbi sebelum True Sanbi King"
 
@@ -11924,6 +12106,10 @@ msgstr "Hari ini. %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "Tolerideme"
+
+#. data/city_views.json: a landmark in Tolerideme (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tolerideme Embassy"
+msgstr ""
 
 #. data/spots.json: tolerideme_lake.name
 msgid "Tolerideme lake"
@@ -12110,6 +12296,10 @@ msgstr "Melacak %d dari %d"
 msgid "Trade"
 msgstr "Tukar"
 
+#. data/city_points.json: services.barter.line (what a spot of the town is for, on its card in the city view)
+msgid "Trade fish for other fish or treasures."
+msgstr ""
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Trade them a fish"
 msgstr "Tukar seekor ikan dengan mereka"
@@ -12194,6 +12384,10 @@ msgstr "Triangle"
 #. data/itanema.json: gifts.doll_triangle.about
 msgid "Triangle cuts in its little shirt."
 msgstr "Potongan segitiga di kemeja kecilnya."
+
+#. data/city_views.json: a landmark in Triangle (the World Lore's: write it as the glossary's landmarks do)
+msgid "Triangle Embassy"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_triangle.name
 msgid "Triangle rag doll"
@@ -12355,6 +12549,10 @@ msgstr "Bagian ikan yang tak terpakai, atau ikan yang tak layak dimakan, digilin
 
 msgid "Up through the ice!"
 msgstr "Naik menembus es!"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Upper Docks"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Upper docks"
@@ -12578,6 +12776,10 @@ msgstr "Peta cat air"
 #. data/places.json: Waterfall.name
 msgid "Waterfall"
 msgstr "Waterfall"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Waterfall Embassy"
+msgstr ""
 
 #. data/spots.json: waterfall_lower.name
 msgid "Waterfall lower docks"
@@ -12869,6 +13071,10 @@ msgstr "Bulu tulis Winga"
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "Wingarest"
+
+#. data/city_views.json: a landmark in Wingarest (the World Lore's: write it as the glossary's landmarks do)
+msgid "Wingarest Embassy"
+msgstr ""
 
 #. data/spots.json: wingarest_lake.name
 msgid "Wingarest lake"

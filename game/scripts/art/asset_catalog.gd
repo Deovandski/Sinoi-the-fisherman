@@ -58,6 +58,8 @@ static func category_name(folder: String) -> String:
 			return TranslationServer.translate("Effects")
 		"spots":
 			return TranslationServer.translate("Backgrounds")
+		"city":
+			return TranslationServer.translate("In town")
 		"map":
 			return TranslationServer.translate("Map")
 		"tackle":

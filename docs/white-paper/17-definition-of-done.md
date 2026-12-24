@@ -43,6 +43,7 @@ The game is feature complete when everything in this list is in. **Anything not 
 | Slingshot Cast, Weed Cut and Glow Spear played a controller's own way, and rumble | [Chapter 16](16-controls-and-screens.md#build-order), step 7 |
 | Text that fits with Larger text on, in every language | [Chapter 14](14-touch-standard.md#accessibility-610) |
 | Cloud saves | [#730](https://github.com/Deovandski/Sinoi-the-fisherman/issues/730) |
+| The city view: walking through the town instead of picking from buttons | [#1103](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1103), [chapter 09](09-world-map.md#the-city-view) |
 | Perderhora as a road event | [#1090](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1090) |
 
 **Already named for after release:** a favourite photo on the Journal's cover ([#952](https://github.com/Deovandski/Sinoi-the-fisherman/issues/952)), and a fishing treasure as Itanema's wish ([#962](https://github.com/Deovandski/Sinoi-the-fisherman/issues/962)).

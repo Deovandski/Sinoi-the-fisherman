@@ -3146,6 +3146,38 @@ def junk_icon(name):
 
 
 
+# --- Sinoi in the city view ----------------------------------------------------------------
+# Deovandski, 2026-12-24, on the proposal's mock: "Looks awesome!". 12 x 12, two frames: standing,
+# and a step, as he walks the streets of a town (CityView).
+
+SINOI_TOWN = [
+    "....OOOOO...",
+    "...OWWWWWO..",
+    "...OWSSSWO..",
+    "...OSSSSSO..",
+    "....OSSMO...",
+    "...OOOSOOO..",
+    "..OSBBBBBSO.",
+    "..OSBCBBBSO.",
+    "..OSBBBCBSO.",
+    "...OBBBBBO..",
+    "...OOOOOOO..",
+    "....OO.OO...",
+]
+SINOI_TOWN_STEP = ["...OOOOOOO..", "....OO......"]
+SINOI_TOWN_COLOURS = {"O": "ink", "B": "blue", "C": "cyan", "S": "skin", "M": "wood", "W": "grey_lt"}
+
+
+def build_sinoi_town():
+    for f, rows in enumerate([SINOI_TOWN, SINOI_TOWN[:10] + SINOI_TOWN_STEP]):
+        img = new(12, 12)
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row):
+                if c != ".":
+                    put(img, x, y, SINOI_TOWN_COLOURS[c])
+        save(img, os.path.join(OUT, "characters", "sinoi_town_%d.png" % f))
+
+
 # --- Forway's scientist (issue #721) -----------------------------------------------------
 # Deovandski: "Go with Luny lookalike" (the World Lore's Luny, born in Forway and trained as a
 # court scientist): her shape, long dark hair and a laced bodice, but not her, in Forway's black
@@ -6231,6 +6263,7 @@ def main():
     build_intro_line()
     build_home_tanks()          # issue #951
     build_scientist()
+    build_sinoi_town()
     boats = build_boats()
     spots = build_spots()
     build_intro()

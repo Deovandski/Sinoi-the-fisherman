@@ -1,0 +1,80 @@
+name: City views
+
+# Brings the towns' pictures and spots from the World Lore (Deovandski/HusbandOutWorld, content/city-views/) into the
+# game (issue #1103): several times a day it compares the two, and when the lore has something new it opens one pull
+# request, or updates the one already open. The lore gets them from Vraki Atlas the same way, so a town changed there
+# comes all the way down here. It copies pictures and data with tools/city_views.py and runs nothing from the other
+# repository. Deovandski merges the pull request.
+#
+# One-time setup: Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull
+# requests". Without it the branch is still pushed, and the run says where to open the pull request by hand.
+on:
+  schedule:
+    - cron: "11 1-23/3 * * *"   # half an hour after the lore's own copy from Vraki Atlas
+  workflow_dispatch:
+
+permissions:
+  contents: write        # push the branch below
+  pull-requests: write
+  actions: write         # start the game's checks: a pull request opened by a workflow doesn't start them by itself
+
+concurrency:
+  group: city-views
+  cancel-in-progress: false
+
+env:
+  BRANCH: sync/city-views
+
+jobs:
+  sync:
+    if: github.repository == 'Deovandski/Sinoi-the-fisherman'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Copy the newest city views
+        id: copy
+        run: |
+          set -o pipefail
+          python3 tools/city_views.py | tee "$RUNNER_TEMP/said.txt"
+          # A landmark's name is a string of the game: the lists of strings follow it.
+          python3 tools/game_pot.py
+          python3 tools/game_i18n.py build
+          git add game
+          if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: One pull request with what changed
+        if: steps.copy.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The same files are on the branch already: leave them alone once a pull request has offered them, also when it
+          # was closed. With no pull request yet (the setting above was off), open it now.
+          new=yes
+          if git fetch --quiet --depth 1 origin "$BRANCH" && git diff --cached --quiet FETCH_HEAD -- game/data/city_views.json game/assets/placeholder/city; then
+            offered=$(gh pr list --head "$BRANCH" --state all --json number,headRefOid --jq "map(select(.headRefOid == \"$(git rev-parse FETCH_HEAD)\")) | .[0].number // empty")
+            if [ -n "$offered" ]; then echo "Pull request #$offered already has these."; exit 0; fi
+            new=no
+          fi
+          if [ "$new" = yes ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout --quiet -B "$BRANCH"
+            git commit --quiet -m "City views from the World Lore"
+            git push --quiet --force origin "$BRANCH"
+          fi
+          {
+            echo "The city views changed in the World Lore: https://github.com/Deovandski/HusbandOutWorld/tree/main/content/city-views"
+            echo
+            echo "Look at the pictures under **Files changed**. Merging this puts them in the game."
+            echo
+            echo '```'; head -c 4000 "$RUNNER_TEMP/said.txt"; echo '```'
+            echo
+            echo "Made by \`.github/workflows/city-views.yml\` (#1103). To change a town, change it in Vraki Atlas: it comes down through HusbandOutWorld and updates this pull request. If the check says a landmark is on no view any more, its line in \`game/data/city_points.json\` needs the new name."
+          } > "$RUNNER_TEMP/body.md"
+          open=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh pr edit "$open" --body-file "$RUNNER_TEMP/body.md"
+          elif ! gh pr create --base main --head "$BRANCH" --title "City views from the World Lore" --body-file "$RUNNER_TEMP/body.md"; then
+            echo "::warning::New city views are on the branch $BRANCH, but this workflow may not open pull requests. Open it here: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1 and allow it under Settings > Actions > General."
+          fi
+          if [ "$new" = yes ]; then gh workflow run pages.yml --ref "$BRANCH"; fi
