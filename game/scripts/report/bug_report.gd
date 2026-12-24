@@ -172,7 +172,7 @@ static func input_lines(pad: Node = null) -> Array[String]:
 		return lines
 	var style := str(pad.button_style)
 	lines.append("Last input: %s; button style %s%s" % [str(pad.kind), style, (" (%s)" % ButtonGlyph.detected()) if style == "auto" else ""])
-	lines.append("Swap sticks: %s; aim assist: %s; hold to play: %s" % [_yes(bool(pad.swap_sticks)), _yes(bool(pad.aim_assist)), _yes(bool(pad.hold_to_play))])
+	lines.append("Swap sticks: %s; aim assist: %s; rumble: %s; hold to play: %s" % [_yes(bool(pad.swap_sticks)), _yes(bool(pad.aim_assist)), _yes(bool(pad.rumble)), _yes(bool(pad.hold_to_play))])
 	var changed: Array[String] = []
 	for action in pad.DEFAULTS:
 		if pad.bindings.get(action, pad.DEFAULTS[action]) != pad.DEFAULTS[action]:

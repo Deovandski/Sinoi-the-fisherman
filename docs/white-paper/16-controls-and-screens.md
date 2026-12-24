@@ -86,6 +86,14 @@ One shape for every place where someone or something is on one side and the choi
 
 The goods stall, the restaurant and the craft bench have nobody drawn behind them yet, so their picture is a counter with what's in the open tab on it.
 
+## Rumble
+
+A controller shakes for three things, and nothing else: a bite (two short taps), a snapped line (one hard jolt that trails off) and a catch (one soft, longer hum). They're in `data/rumble.json`, so their feel can be tuned without code, and `PadInput.buzz(id)` plays them on the controller used last.
+
+- **The switch** is Settings › Controls › Rumble, on by default, kept on the device. Turning it on gives a shake.
+- **Only a controller:** touch, a mouse and keys never rumble.
+- **In a browser** the page asks the controller itself, since Godot can't there. Firefox doesn't offer it, so it stays still.
+
 ## Build order
 
 | Step | What | State |

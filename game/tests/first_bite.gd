@@ -20,6 +20,7 @@ func _ready() -> void:
 	save.location = "Sanbi"
 	save.play.intro_seen = true
 	save.play.energy = 5
+	get_node("/root/PadInput").use("pad")
 	for craving in [false, true]:
 		save.play.steen = {"sticks": 5, "without": 5 if craving else 0}
 		var started := Trip.start(save, "Sanbi", Travel.fishing("Sanbi")[0])
@@ -39,6 +40,8 @@ func _ready() -> void:
 				break
 		var what := "craving" if craving else "calm"
 		_check(trip._fight != null and trip._stage.mode != null, "%s: a bite starts a mini-game in the box" % what)
+		_check(get_node("/root/PadInput").buzzed.has("bite"), "%s: and rumbles a controller" % what)
+		get_node("/root/PadInput").buzzed.clear()
 		_check(trip._stage.shake == (Steen.shake(save) if craving else 0) and (not craving or trip._stage.shake > 0), "%s: the box shakes only while he craves (%d)" % [what, trip._stage.shake])
 		trip.queue_free()
 		await _frames(2)
