@@ -35,6 +35,7 @@
 		"'standing' (issue #969; Deovandski, 2026-12-18, picked faction standing from West March's road): Sinoi's standing with Forway, the Blue Wozens and the Cruros, in hearts like the merchants'. A choice's 'standing' (or, for a game, 'standing_win' and 'standing_lose') adds points: every 'per_heart' points a heart, up to 'max'. The Cruros' are the Cruro hearts of #959 (a road trade counts as a barter worth 'cruro_points').",
 		"Forway's loans count too (Deovandski, 2026-12-19, on #982): a Forway loan paid off before Forway calls it in earns 'forway_repaid' points, and Forway calling the debt in costs 'forway_default'.",
 		"The lore map's factions and danger (issue #983; Deovandski, 2026-12-19: \"Pull in all the factions and the map changes\", HusbandOutWorld #426): every circle of a road has its danger, bandits and nature, 1 to 3 (beasts too until #991), and the factions whose ground it's on (routes.json, from the lore map by tools/world_map.py).",
+		"Where a faction only reaches into the circle's zone (routes.json 'reaches', since the lore map's zones of 2026-12-24), its event is 'danger' › 'reaches' times as likely, as an animal the lore has only 'also' there (Deovandski, 2026-12-24: \"seems fair\").",
 		"'danger': an encounter is 'chance' times as likely by the bandits' and nature's levels and 'hash_chance' by the circle's Hash band (1 Most to 5 Rarest), the three averaged (across every road about as many as before, fewer on the safest, more on the wildest; band 1 adds about a fifth, band 2 a tenth, bands 3 to 5 count as the calmest level); a faction's or a bandit event is 'weight' times as likely by the bandits' level, the weather's by nature's, and an animal's or a Hash creature's 'hash_weight' times as likely by the Hash band ('types' says which kind goes by which), but never a good one (a stray Egua, a passing school). The numbers are Claude's first guess.",
 		"Hash replaced beasts (issue #991; HusbandOutWorld #435, Deovandski, 2026-12-19: \"Change the encounter roll\"): every circle also has its Hash band, as the lore site works it out (routes.json 'hash'). Deovandski picked, on #991: the band weighs the animals (more trouble near Hifuna), it widens the roll like the West March campaign's (band 1 adds two encounter numbers, band 2 one: 'hash_chance'), and Hash creatures show up on the road.",
 		"An event with 'hash_bands' happens only on a circle of those bands: the Hash creatures near Hifuna (kind 'hash'). They are Claude's, from Beasts.md › Hash {X}: bigger, balder, angrier versions of the animals, a piece of one is proof for an embassy's bounty, and old ones can burst at the end of their life (the Hifuna beasts).",
@@ -85,6 +86,7 @@
 		"chance": [0.85, 1.1, 1.4],
 		"hash_chance": [1.45, 1.15, 0.85, 0.85, 0.85],
 		"weight": [0.5, 1.0, 2.0],
+		"reaches": 0.35,
 		"hash_weight": [2.0, 1.5, 1.0, 0.6, 0.5],
 		"types": {"bandits": "bandits", "fauna": "hash", "hash": "hash", "weather": "nature"}
 	},

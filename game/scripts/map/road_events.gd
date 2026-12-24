@@ -57,6 +57,8 @@ static func weight(e: Dictionary, season: String, here: Dictionary = {}) -> floa
 	var w := float(season_odds(season).kinds.get(str(e.get("kind", "")), 1.0)) * float(e.get("weight", 1.0))
 	if grounded(e) and here.has("lands"):   # rarer where the lore has it only "also" (#999)
 		w *= lore_match(e, here)
+	if e.has("faction") and (here.get("reaches", []) as Array).has(str(e.faction)):   # ground it only reaches into
+		w *= float(danger_rules().get("reaches", 0.35))
 	if here.is_empty() or is_good(e):   # a stray Egua isn't a danger
 		return w
 	match danger_type(e):

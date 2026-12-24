@@ -81,7 +81,7 @@ static func _pass_through(all: Array, gone: Dictionary) -> Array:
 		var pb: Array = b.get("path", [])
 		if not pa.is_empty() and not pb.is_empty():
 			r.path = pa.slice(0, pa.size() - 1) + pb.slice(1)
-		for k in ["looks", "danger", "hash", "factions", "water", "lands"]:
+		for k in ["looks", "danger", "hash", "factions", "reaches", "water", "lands"]:
 			if a.has(k) and b.has(k):
 				r[k] = (a[k] as Array) + (b[k] as Array)
 		out.append(r)
@@ -96,7 +96,7 @@ static func _toward(r: Dictionary, id: String, to_it: bool) -> Dictionary:
 	var t := r.duplicate(true)
 	t.from = r.to
 	t.to = r.from
-	for k in ["path", "looks", "danger", "hash", "factions", "water", "lands"]:
+	for k in ["path", "looks", "danger", "hash", "factions", "reaches", "water", "lands"]:
 		if t.has(k):
 			(t[k] as Array).reverse()
 	return t
@@ -149,7 +149,7 @@ static func path(from: String, to: String, via := "") -> Array[Vector2]:
 ## `from` to `to` holds on the lore map (Sinoi #983, HusbandOutWorld #426):
 ## {"danger": [bandits, nature], each 1 to 3, "hash": its Hash band, 1 Most to
 ## 5 Rarest (HusbandOutWorld #435, which replaced beasts), "factions": [lore
-## ids] whose ground it's on, "lands": the World Lore's land areas it touches
+## ids] whose ground it's on, "reaches": those of them that only reach into it, "lands": the World Lore's land areas it touches
 ## (issue #999, HusbandOutWorld's habitats.json)} and, on a circle in a zone, "region": the
 ## table it rolls instead of the road's (the desert's edge). {} when the road has no such data.
 static func circle_at(from: String, to: String, k: int, via := "") -> Dictionary:
@@ -163,12 +163,13 @@ static func circle_at(from: String, to: String, k: int, via := "") -> Dictionary
 		var n := danger.size()
 		var i := clampi(k if way == 1 else n - 1 - k, 0, n - 1)
 		var groups: Array = r.get("factions", [])
+		var reaches: Array = r.get("reaches", [])   # met there less often (the lore's zones)
 		var bands: Array = r.get("hash", [])
 		var levels: Array = danger[i]
 		if levels.size() == 3:   # [bandits, beasts, nature], before #435
 			levels = [levels[0], levels[2]]
 		var lands: Array = r.get("lands", [])   # the World Lore's land areas (#999)
-		var out := {"danger": levels, "hash": int(bands[i]) if i < bands.size() else 5, "factions": groups[i] if i < groups.size() else [], "lands": lands[i] if i < lands.size() else []}
+		var out := {"danger": levels, "hash": int(bands[i]) if i < bands.size() else 5, "factions": groups[i] if i < groups.size() else [], "reaches": reaches[i] if i < reaches.size() else [], "lands": lands[i] if i < lands.size() else []}
 		# A circle in a zone of the lore map rolls that zone's table, not the road's (routes.json
 		# "zones": the desert's edge, HusbandOutWorld M29).
 		var zones: Array = r.get("zones", [])

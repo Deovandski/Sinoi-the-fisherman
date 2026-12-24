@@ -4,9 +4,10 @@
     python3 tools/water_zones.py                       # fetches from GitHub
     python3 tools/water_zones.py --lore ../HusbandOutWorld
 
-Deovandski/HusbandOutWorld content/water-regions.json draws every lake, river,
+Deovandski/HusbandOutWorld content/water-regions.json lists every lake, river,
 bay and sea of the world map (Deovandski approved them on 2026-12-06,
-HusbandOutWorld#171). The game's own list of them, with their Hash bands, is
+HusbandOutWorld#171); their borders are the lore's zones (content/zones.json,
+filled in by tools/lore_zones.py). The game's own list of them, with their Hash bands, is
 game/data/waters.json. This script writes game/data/water_map.json: for each
 salt water, its colour, where its name sits, the lore's one line about where
 it is, and its shapes, as fractions of the map (the game's map is the same
@@ -22,28 +23,20 @@ import argparse
 import json
 import os
 import sys
-import urllib.request
+
+from lore_zones import lore_files
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LORE_RAW = "https://raw.githubusercontent.com/Deovandski/HusbandOutWorld/main/"
-LORE_DATA = "content/water-regions.json"
 WATERS = os.path.join(ROOT, "game", "data", "waters.json")
 OUT = os.path.join(ROOT, "game", "data", "water_map.json")
-
-
-def read_lore(local):
-    if local:
-        with open(os.path.join(local, LORE_DATA), "rb") as f:
-            return json.loads(f.read())
-    with urllib.request.urlopen(LORE_RAW + LORE_DATA, timeout=120) as r:
-        return json.loads(r.read())
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--lore", help="a local clone of Deovandski/HusbandOutWorld (default: fetch from GitHub)")
+    ap.add_argument("--ref", default="main", help="the HusbandOutWorld branch or commit to fetch from GitHub (default: main)")
     args = ap.parse_args()
-    lore = read_lore(args.lore)
+    lore = lore_files(args.lore, args.ref)[1]
     w, h = lore.get("size", [2400, 1200])
     with open(WATERS, encoding="utf-8") as f:
         ours = {x["id"]: x for x in json.load(f)["waters"]}
