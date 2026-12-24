@@ -1114,6 +1114,9 @@ msgstr "Adrian"
 msgid "Adult Egua"
 msgstr "Egua trưởng thành"
 
+msgid "Again"
+msgstr "Lần nữa"
+
 msgid "AI"
 msgstr "AI"
 
@@ -1129,6 +1132,7 @@ msgid "Aim assist: %s"
 msgstr "Hỗ trợ ngắm: %s"
 
 #. data/places.json: Aldemeri.name
+#. data/spots.json: aldemeri.name
 msgid "Aldemeri"
 msgstr "Aldemeri"
 
@@ -1485,6 +1489,7 @@ msgid "Bag’s’fulla’fis’"
 msgstr "Túi’đầy’cá’"
 
 #. data/places.json: Bahyum.name
+#. data/spots.json: bahyum.name
 msgid "Bahyum"
 msgstr "Bahyum"
 
@@ -2758,6 +2763,14 @@ msgstr[0] "Mồi cắt trên lưỡi câu: thêm %d lần cắn câu đến sớ
 #. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
 msgid "Cut the Bait"
 msgstr "Cắt mồi"
+
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "Cắt từng sợi một. Cắt sợi cuối khi cú đung đưa sẽ thả phần thừa vào lưới."
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "Cắt từng sợi rong một. Cắt sợi cuối khi cú đung đưa sẽ thả cá vào vợt."
 
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
@@ -4420,6 +4433,7 @@ msgid "Games"
 msgstr "Trò chơi"
 
 #. data/places.json: Gandew.name
+#. data/spots.json: gandew.name
 msgid "Gandew"
 msgstr "Gandew"
 
@@ -4696,6 +4710,9 @@ msgstr "Chúc ngủ ngon"
 
 msgid "Good pump!"
 msgstr "Nâng cần đẹp!"
+
+msgid "Good reads"
+msgstr "Đọc đúng"
 
 msgid "Goods"
 msgstr "Hàng hóa"
@@ -5365,6 +5382,7 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "Nay’tụi’nó’trốn’"
 
 #. data/places.json: Hifuna.name
+#. data/spots.json: hifuna.name
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "Hifuna"
@@ -8266,14 +8284,6 @@ msgstr "Chạm Chạy để bắt đầu."
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "Nhấn ghim để theo dõi một nhiệm vụ, nhấn lần nữa để thôi. Tối đa %d hiện trên bản đồ thế giới và khi câu cá."
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "Nhấn, kéo ngược lại rồi thả: mồi bay về phía bên kia. Thước đo cho biết bạn kéo mạnh cỡ nào, mỗi vòng trên mặt nước một vạch. Để ý mũi tên gió."
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "Ấn, kéo lùi rồi thả: hòn đá bay về phía ngược lại. Trúng vòng để bổ vỏ. Để ý gió."
-
 msgid "Previous"
 msgstr "Trước"
 
@@ -8332,6 +8342,14 @@ msgstr "Trứng Ptaina"
 
 msgid "*ptoo*"
 msgstr "*phì*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "Kéo ngược lại rồi bắn: mồi bay về phía bên kia. Thước đo cho biết bạn kéo mạnh cỡ nào, mỗi vòng trên mặt nước một vạch. Để ý mũi tên gió."
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "Kéo lùi rồi bắn: hòn đá bay về phía ngược lại. Trúng vòng để bổ vỏ. Để ý gió."
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -9662,6 +9680,10 @@ msgstr "Kệ óng ánh"
 msgid "Shiny!"
 msgstr "Óng ánh!"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "Điện giật! Thả ra!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "Đuổi Soreno"
@@ -10503,6 +10525,10 @@ msgstr "Vuốt chậm dọc thân cá cho đến khi nó yên, rồi hất lên 
 msgid "Stuck!"
 msgstr "Kẹt rồi!"
 
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "Choáng"
+
 #. data/calendar.json: season
 msgid "Summer"
 msgstr "Mùa hạ"
@@ -10639,14 +10665,6 @@ msgstr "Nước đóng chai Sweetlake"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "Mẻ câu ngọt Sweetlake"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "Vuốt ngang qua một sợi để cắt nó. Cắt sợi cuối khi cú đung đưa sẽ thả phần thừa vào lưới."
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "Vuốt ngang một sợi rong để cắt. Cắt sợi cuối khi cú đung đưa sẽ thả cá vào vợt."
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
@@ -12836,13 +12854,13 @@ msgstr "Vật vã"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "Những nữ mạo hiểm giả vây quanh Sinoi: có người nói một gã đang chạy trốn với món đồ chơi của trẻ con. Đó là món quà anh mang về cho Itanema."
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "Những nữ mạo hiểm giả che chở phụ nữ và trẻ em, đôi khi nhầm lẫn. Giải thích được họ tin, và ai biết anh chỉ hỏi thăm Itanema."
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "Những nữ mạo hiểm giả đeo thẻ bài vây quanh Sinoi: có người nói một gã đang chạy trốn với món đồ chơi của trẻ con. Đó là món quà anh mang về cho Itanema."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

@@ -11,6 +11,7 @@ var _failures := 0
 
 func _init() -> void:
 	_test_data()
+	_test_hash_prices()
 	_test_sections()
 	_test_difficulty_climbs()
 	_test_escape()
@@ -57,6 +58,24 @@ func _test_data() -> void:
 	_check(rewards.get("quality_names", []).size() >= 2 and rewards.quality_names.size() == rewards.get("quality_pearls", []).size(), "rewards name every quality tier and give each a pearl multiplier")
 	for canon in ["sanbi"]:
 		_check(ids.has(canon), "canon fish %s is in the data" % canon)
+
+
+## Every Hash fish is worth at least its plain fish, and at least its own
+## bounty (Deovandski, 2026-12-24).
+func _test_hash_prices() -> void:
+	var raw := {}
+	for f in JSON.parse_string(FileAccess.get_file_as_string(FishCatalog.PATH)).fish:
+		raw[f.id] = f.pearls
+	var pairs := 0
+	for f in FishCatalog.entries():
+		if not f.has("hash_of"):
+			continue
+		pairs += 1
+		var plain: Array = FishCatalog.entry(f.hash_of).pearls
+		for i in 2:
+			_check(int(f.pearls[i]) >= int(plain[i]) and int(f.pearls[i]) >= int(raw[f.id][i]), "%s is worth its plain fish and its bounty (%s, %s, %s)" % [f.id, f.pearls, plain, raw[f.id]])
+	_check(pairs >= 30, "every Hash fish checked (%d)" % pairs)
+	_check(int(FishCatalog.entry("hash_magatum").pearls[1]) == 400, "a Hash Magatum reaches a Magatum's 400")
 
 
 func _test_sections() -> void:

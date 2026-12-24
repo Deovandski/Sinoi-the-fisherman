@@ -71,10 +71,6 @@
   "en": "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil.",
   "t": "熱すぎて長くは持てない。素早くタップ、長押しは禁物、そして煮え湯から巻き上げろ。"
  },
- "09b7758a3aa7": {
-  "en": "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind.",
-  "t": "押して、後ろに引いて、離す：石は反対へ飛ぶ。輪に当てて殻を割ろう。風に注意。"
- },
  "0a0fc47ed173": {
   "en": "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers.",
   "t": "皮を脱ぎ捨てる大きな目のアザラシ。うねりを越えて追いかけ、2本の指で押さえろ。"
@@ -503,10 +499,6 @@
   "en": "Hash Topiela",
   "t": "ハッシュ・トピエラ"
  },
- "461f41b779a2": {
-  "en": "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net.",
-  "t": "糸を横切るようにスワイプして切る。揺れで切れ端が網に落ちるときに、最後の1本を切る。"
- },
  "4646a0d62f50": {
   "en": "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way.",
   "t": "セラザラを釣ったんじゃない、毛皮を釣ったんだ。フォーウェイの仕立屋はどちらでも金を払う。"
@@ -823,6 +815,10 @@
   "en": "Triangle",
   "t": "トライアングル"
  },
+ "74a2bbeabbd3": {
+  "en": "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net.",
+  "t": "水草を1本ずつ切る。揺れで魚が網に落ちるタイミングで最後の1本を切ろう。"
+ },
  "75a24097c4d9": {
   "en": "Two rivers",
   "t": "二つの川"
@@ -1111,6 +1107,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "跳ねる魚をスワイプですくい取ろう。1回で3匹ならコンボ。トゲのある魚に触れる前に指を離して。"
  },
+ "a2b19f4b2850": {
+  "en": "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net.",
+  "t": "糸を1本ずつ切る。揺れで切れ端が網に落ちるときに、最後の1本を切る。"
+ },
  "a321672991b2": {
   "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
   "t": "シノイが駆け抜ける。左右にスワイプしてレーンを変えて邪魔なものをよけ、上で丸太を跳ぶ。泡を取るとスピードアップ。"
@@ -1175,6 +1175,10 @@
   "en": "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth.",
   "t": "見たいものを見せる、ひだのあるピンクの川イルカ。誘い出し、本当の影をタップし、深さを保て。"
  },
+ "ae24adda8d11": {
+  "en": "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
+  "t": "後ろに引いて放つ：ルアーは反対へ飛ぶ。ゲージが引く強さを示し、水面の輪ごとに目盛りがある。風の矢印に注意。"
+ },
  "ae7351e3cacc": {
   "en": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in.",
   "t": "速くて強いが、ばてる：どの区間も真ん中が山場。遠くへ投げて届かせ、うねりに乗り、ポンピングで寄せろ。"
@@ -1214,10 +1218,6 @@
  "b46124a1e764": {
   "en": "Sanbi Dockyard",
   "t": "サンビ造船所"
- },
- "b5f3ea622b81": {
-  "en": "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net.",
-  "t": "水草をスワイプして切る。揺れで魚が網に落ちるタイミングで最後の1本を切ろう。"
  },
  "b60f0f12a7cc": {
   "en": "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line.",
@@ -1487,10 +1487,6 @@
   "en": "Aldemeri Reach",
   "t": "アルデメリ水域"
  },
- "dc3e7fe605c8": {
-  "en": "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
-  "t": "押して後ろに引き、離す：ルアーは反対へ飛ぶ。ゲージが引く強さを示し、水面の輪ごとに目盛りがある。風の矢印に注意。"
- },
  "dc6a99a114aa": {
   "en": "Weed Cut",
   "t": "ウィードカット"
@@ -1570,6 +1566,10 @@
  "e2e6c4a8f42b": {
   "en": "Blood Lakes",
   "t": "血の湖群"
+ },
+ "e32f28488d40": {
+  "en": "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind.",
+  "t": "後ろに引いて放つ：石は反対へ飛ぶ。輪に当てて殻を割ろう。風に注意。"
  },
  "e3ac1ab074c9": {
   "en": "Fake Lips",

@@ -1114,6 +1114,9 @@ msgstr "Adrian"
 msgid "Adult Egua"
 msgstr "Egua dewasa"
 
+msgid "Again"
+msgstr "Sekali lagi"
+
 msgid "AI"
 msgstr "AI"
 
@@ -1129,6 +1132,7 @@ msgid "Aim assist: %s"
 msgstr "Bantuan bidik: %s"
 
 #. data/places.json: Aldemeri.name
+#. data/spots.json: aldemeri.name
 msgid "Aldemeri"
 msgstr "Aldemeri"
 
@@ -1485,6 +1489,7 @@ msgid "Bag’s’fulla’fis’"
 msgstr "Tas’pe’nuh’i’kan’"
 
 #. data/places.json: Bahyum.name
+#. data/spots.json: bahyum.name
 msgid "Bahyum"
 msgstr "Bahyum"
 
@@ -2758,6 +2763,14 @@ msgstr[0] "Umpan potong di kail: %d gigitan lagi datang lebih cepat."
 #. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
 msgid "Cut the Bait"
 msgstr "Potong Umpan"
+
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "Potong utasnya satu per satu. Potong yang terakhir saat ayunannya akan menjatuhkan sisanya ke jaring."
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "Potong helai rumput air satu per satu. Potong yang terakhir saat ayunannya akan menjatuhkan ikan ke jaring."
 
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
@@ -4420,6 +4433,7 @@ msgid "Games"
 msgstr "Permainan"
 
 #. data/places.json: Gandew.name
+#. data/spots.json: gandew.name
 msgid "Gandew"
 msgstr "Gandew"
 
@@ -4696,6 +4710,9 @@ msgstr "Selamat malam"
 
 msgid "Good pump!"
 msgstr "Pompa bagus!"
+
+msgid "Good reads"
+msgstr "Bacaan tepat"
 
 msgid "Goods"
 msgstr "Barang"
@@ -5365,6 +5382,7 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "Ha’ri’ni’pa’da’sem’bu’nyi’"
 
 #. data/places.json: Hifuna.name
+#. data/spots.json: hifuna.name
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "Hifuna"
@@ -8266,14 +8284,6 @@ msgstr "Tekan Mulai."
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "Tekan pin untuk melacak misi, dan tekan lagi untuk berhenti. Hingga %d muncul di peta dunia dan saat memancing."
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "Tekan, tarik ke belakang lalu lepas: umpan terbang ke arah sebaliknya. Pengukur menunjukkan seberapa kuat tarikanmu, satu tanda untuk tiap cincin di air. Perhatikan panah angin."
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "Tekan, tarik ke belakang, lalu lepas: batunya terbang ke arah sebaliknya. Kenai cincinnya untuk memecahkan batok. Perhatikan angin."
-
 msgid "Previous"
 msgstr "Sebelumnya"
 
@@ -8332,6 +8342,14 @@ msgstr "Telur Ptaina"
 
 msgid "*ptoo*"
 msgstr "*cuih*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "Tarik ke belakang lalu luncurkan: umpan terbang ke arah sebaliknya. Pengukur menunjukkan seberapa kuat tarikanmu, satu tanda untuk tiap cincin di air. Perhatikan panah angin."
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "Tarik ke belakang, lalu luncurkan: batunya terbang ke arah sebaliknya. Kenai cincinnya untuk memecahkan batok. Perhatikan angin."
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -9662,6 +9680,10 @@ msgstr "Rak Berkilau"
 msgid "Shiny!"
 msgstr "Berkilau!"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "Setrum! Lepaskan!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "Usir Soreno"
@@ -10503,6 +10525,10 @@ msgstr "Usap ikan pelan-pelan di sepanjang tubuhnya sampai tenang, lalu sentil k
 msgid "Stuck!"
 msgstr "Terjebak!"
 
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "Terpaku"
+
 #. data/calendar.json: season
 msgid "Summer"
 msgstr "Musim panas"
@@ -10639,14 +10665,6 @@ msgstr "Air kemasan Sweetlake"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "Tangkapan Manis Sweetlake"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "Usap melintasi seutas untuk memotongnya. Potong yang terakhir saat ayunannya akan menjatuhkan sisanya ke jaring."
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "Usap melintasi helai rumput air untuk memotongnya. Potong yang terakhir saat ayunannya akan menjatuhkan ikan ke jaring."
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
@@ -12836,13 +12854,13 @@ msgstr "Sakau"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "Para petualang wanita mengepung Sinoi: ada yang bilang seorang pria kabur membawa mainan anak. Itu hadiah yang ia bawa pulang untuk Itanema."
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "Petualang wanita yang menjaga perempuan dan anak-anak, dan kadang salah sangka. Menjelaskan diri meraih kepercayaan mereka, dan yang mengenalnya cuma menanyakan kabar Itanema."
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "Petualang wanita berkalung tanda pengenal mengepung Sinoi: ada yang bilang seorang pria kabur membawa mainan anak. Itu hadiah yang ia bawa pulang untuk Itanema."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

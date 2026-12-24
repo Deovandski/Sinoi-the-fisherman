@@ -1116,6 +1116,9 @@ msgstr "Adrian"
 msgid "Adult Egua"
 msgstr "Erwachsene Egua"
 
+msgid "Again"
+msgstr "Noch einmal"
+
 msgid "AI"
 msgstr "KI"
 
@@ -1131,6 +1134,7 @@ msgid "Aim assist: %s"
 msgstr "Zielhilfe: %s"
 
 #. data/places.json: Aldemeri.name
+#. data/spots.json: aldemeri.name
 msgid "Aldemeri"
 msgstr "Aldemeri"
 
@@ -1490,6 +1494,7 @@ msgid "Bag’s’fulla’fis’"
 msgstr "Tasch’voll’Fisch’"
 
 #. data/places.json: Bahyum.name
+#. data/spots.json: bahyum.name
 msgid "Bahyum"
 msgstr "Bahyum"
 
@@ -2765,6 +2770,14 @@ msgstr[1] "Geschnittener Köder am Haken: Noch %d Bisse kommen schneller."
 #. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
 msgid "Cut the Bait"
 msgstr "Schneid den Köder"
+
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "Schneid die Stränge einen nach dem anderen durch. Schneid den letzten, wenn der Schwung die Reste ins Netz fallen lässt."
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "Schneid die Krautstränge einen nach dem anderen durch. Schneid den letzten, wenn der Schwung den Fisch ins Netz fallen lässt."
 
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
@@ -4459,6 +4472,7 @@ msgid "Games"
 msgstr "Spiele"
 
 #. data/places.json: Gandew.name
+#. data/spots.json: gandew.name
 msgid "Gandew"
 msgstr "Gandew"
 
@@ -4735,6 +4749,9 @@ msgstr "Gute Nacht"
 
 msgid "Good pump!"
 msgstr "Gut gepumpt!"
+
+msgid "Good reads"
+msgstr "Gut gelesen"
 
 msgid "Goods"
 msgstr "Waren"
@@ -5411,6 +5428,7 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "Heu’versteck’n’se’sich’"
 
 #. data/places.json: Hifuna.name
+#. data/spots.json: hifuna.name
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "Hifuna"
@@ -8319,14 +8337,6 @@ msgstr "Tippe auf Start."
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "Drück auf die Nadel, um eine Quest zu verfolgen, und noch mal, um aufzuhören. Bis zu %d erscheinen auf der Weltkarte und beim Angeln."
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "Drücken, zurückziehen und loslassen: der Köder fliegt in die andere Richtung. Die Anzeige zeigt, wie fest du ziehst, mit einem Strich für jeden Ring auf dem Wasser. Achte auf den Windpfeil."
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "Drücken, zurückziehen und loslassen: der Stein fliegt in die andere Richtung. Triff den Ring, um die Schale zu knacken. Achte auf den Wind."
-
 msgid "Previous"
 msgstr "Zurück"
 
@@ -8385,6 +8395,14 @@ msgstr "Ptaina-Rogen"
 
 msgid "*ptoo*"
 msgstr "*pfft*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "Zurückziehen und abschießen: der Köder fliegt in die andere Richtung. Die Anzeige zeigt, wie fest du ziehst, mit einem Strich für jeden Ring auf dem Wasser. Achte auf den Windpfeil."
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "Zurückziehen und abschießen: der Stein fliegt in die andere Richtung. Triff den Ring, um die Schale zu knacken. Achte auf den Wind."
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -9720,6 +9738,10 @@ msgstr "Schimmerndes Regal"
 msgid "Shiny!"
 msgstr "Schimmernd!"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "Schock! Loslassen!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "Verscheuch die Sorenos"
@@ -10564,6 +10586,10 @@ msgstr "Streichle den Fisch langsam am Körper entlang, bis er ruhig ist, dann s
 msgid "Stuck!"
 msgstr "Festgesteckt!"
 
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "Betäubung"
+
 #. data/calendar.json: season
 msgid "Summer"
 msgstr "Sommer"
@@ -10700,14 +10726,6 @@ msgstr "Sweetlake-Flaschenwasser"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "Sweetlake-Süßfang"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "Wisch quer über einen Strang, um ihn zu schneiden. Schneid den letzten, wenn der Schwung die Reste ins Netz fallen lässt."
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "Wisch über einen Krautstrang, um ihn zu schneiden. Schneid den letzten, wenn der Schwung den Fisch ins Netz fallen lässt."
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
@@ -12901,13 +12919,13 @@ msgstr "Entzug"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "Abenteurerinnen umringen Sinoi: Jemand hat gesagt, ein Mann laufe mit dem Spielzeug eines Kindes davon. Es ist das Geschenk, das er Itanema mitbringt."
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "Abenteurerinnen, die auf Frauen und Kinder aufpassen und manchmal danebenliegen. Sich zu erklären bringt ihr Vertrauen, und wer ihn kennt, fragt nur nach Itanema."
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "Abenteurerinnen mit Erkennungsmarken umringen Sinoi: Jemand hat gesagt, ein Mann laufe mit dem Spielzeug eines Kindes davon. Es ist das Geschenk, das er Itanema mitbringt."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

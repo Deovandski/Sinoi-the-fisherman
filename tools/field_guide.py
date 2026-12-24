@@ -48,7 +48,20 @@ def words() -> dict:
 
 def fish() -> list:
     """Every fish, with its 'habitat' from the World Lore (game/data/habitats.json), as FishCatalog gives it."""
-    return habitats.apply(_data("fish.json").get("fish", []), _data("habitats.json"))
+    data = _data("fish.json")
+    return hash_pearls(habitats.apply(data.get("fish", []), _data("habitats.json")), data.get("rules", {}))
+
+
+def hash_pearls(entries: list, rules: dict) -> list:
+    """A Hash fish is worth its plain fish's range times rules.hash_price.times, and never less than its own
+    'pearls', its bounty. The game's FishCatalog._apply_hash_prices() does the same."""
+    times = float(rules.get("hash_price", {}).get("times", 1.0))
+    by_id = {f["id"]: f for f in entries}
+    for f in entries:
+        plain = by_id.get(f.get("hash_of", ""))
+        if plain:
+            f["pearls"] = [max(own, int(p * times + 0.5)) for own, p in zip(f["pearls"], plain["pearls"])]
+    return entries
 
 
 def season_names() -> dict:

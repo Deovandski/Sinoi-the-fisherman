@@ -24,6 +24,7 @@
 		"Only the top rod/tackle can handle those legends.\"; 2026-12-07: \"any of them can have a legend, but definitely more of the hash variety\"): any adult bite can be a legend, rules.legend 'chance' of the time ('hash' for a Hash fish, 'plain' for the others; times 1 + the tackle's rarity), and the legend is rules.legend 'scale' (a roll between 1.5 and 2) times the adult's size, pearls and fight difficulty (the scale stops at 1), with one more section (its last, at its hardest) and a row more in the backpack; only a rod with 'legend' in gear.json lands it, and its art is the adult's with a sapphire king's crown drawn on in code.",
 		"The chances are Claude's first guess.",
 		"The True Sanbi King (World Lore, Novels › The True Sanbi King, the Old Sanbi King), the legend of legends, isn't in the game yet.",
+		"'rules.hash_price' (Deovandski, 2026-12-24): a Hash fish is worth its plain fish's 'pearls' times 'times', and never less than its own 'pearls', its bounty (FishCatalog); a market that buys Hash fish pays markets.json 'hash.extra' on top.",
 		"'rules' apply to every fish: each fight starts at 'start'; a finished section hands the next one a head start of up to 'carry_max', scaled by how well it was played (accuracy above 'carry_threshold').",
 		"'time_limit' (Deovandski, 2026-12-04, issue #218): each section (one minigame) must be won within that many seconds of play, or the fish escapes; the clock starts again with every section and stops while the box is between sections.",
 		"Since the Time Keeper (issue #467) 'time_limit' is 0, no limit: Deovandski, 2026-12-10: 'If the user is not failing but not winning either let them stall until the run out of energy or give up.' The time a fish takes is paid in energy, a bar a timehunk; the CPU stress test still aims for 25 seconds a game (BotStress.FISH_TIME).",
@@ -63,6 +64,7 @@
 		"carry_max": 0.25,
 		"carry_threshold": 0.5,
 		"time_limit": 0,
+		"hash_price": {"times": 1.0},
 		"young": {"scale": 0.5, "share": [0.15, 0.85]}
 	},
 	"_about_rewards": [
@@ -192,7 +194,7 @@
 			"description": "A deep-water drum that stuns what it hunts. Shake through its hum, keep to its depth while your sense of direction swims, then reel it in.",
 			"sections": [
 				{"mode": "shake_rub", "difficulty": [0.4, 0.6]},
-				{"mode": "depth_lane", "difficulty": [0.4, 0.6]},
+				{"mode": "depth_lane", "difficulty": [0.4, 0.6], "skill": "stun"},
 				{"mode": "reel_spin", "difficulty": [0.5, 0.7]},
 				{"mode": "net_it", "difficulty": [0.5, 0.7]}
 			]
@@ -235,7 +237,7 @@
 			"lore": "The big ones in Lukewarm Lake learned to eat people. Freeish grills the small ones in Rakuja sauce.",
 			"description": "A platypus-eel that stores elemental energy and lets it out in shocks. Tap its shadow as it darts, ride out the shocks, then reel it in before it bites back.",
 			"sections": [
-				{"mode": "shadow_taps", "difficulty": [0.45, 0.7]},
+				{"mode": "shadow_taps", "difficulty": [0.45, 0.7], "skill": "shock"},
 				{"mode": "harpoon_swing", "difficulty": [0.55, 0.8]},
 				{"mode": "chum_line", "difficulty": [0.65, 0.9]},
 				{"mode": "net_it", "difficulty": [0.65, 0.9]}
@@ -878,7 +880,7 @@
 			"lore": "If the Fihi of Lukewarm Lake eat people, the Hash ones eat boats. A bounty for the bold.",
 			"description": "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires.",
 			"sections": [
-				{"mode": "shadow_taps", "difficulty": [0.65, 0.9]},
+				{"mode": "shadow_taps", "difficulty": [0.65, 0.9], "skill": "shock"},
 				{"mode": "harpoon_swing", "difficulty": [0.75, 1.0]},
 				{"mode": "chum_line", "difficulty": [0.8, 1.0]},
 				{"mode": "net_it", "difficulty": [0.8, 1.0]}

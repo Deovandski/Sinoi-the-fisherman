@@ -14,7 +14,7 @@ The game has **31 fishing places** (a place and its water, `game/data/places.jso
 | `sanbi_bay` | Sanbi, Tastyleaf, Freeish, Ganyrami, Triangle, Cocona Island, Sandwich (ocean) |
 | `deltacross` | Deltacross, Waterfall, Cruro, Old Fuhrair, Blood, Freeish, Midridge (river) |
 | `flatland_lake` | Flatland, Tolerideme, Wingarest, Fuhrair, Sundeath, Sweetlake, Blood, Endlessboil (lake) |
-| `end_lake` | Forway (End Lake, Deltacross's banks tinted) |
+| `end_lake` | Forway (End Lake, Deltacross's banks tinted until 2026-12-24, its own since) |
 | `endlessfog` | Endlessfog (ocean) |
 
 ## How a background is made
@@ -59,6 +59,18 @@ Deo: "Share one base." One lighthouse village drawing, with small changes per vi
 | Cocona Island, shore and ocean | Villages.md: a small village where the Gynorami water meets the ocean, with a lighthouse; the Cocona Inn | The same lighthouse base, with the inn on the shore |
 | Sandwich, shore and ocean | Villages.md: the village on the island's skinny part | The same base, with water on both sides |
 | Midridge, river | Villages.md: north-west of Freeish, "a good place for fishing enthusiasts" | A quiet river with a few fishermen's huts |
+
+### Added on 2026-12-24
+
+End Lake, which borrowed Deltacross's banks, and the closed places. Deovandski: "Let's still draw them as we can reuse in other games."
+
+| Place | What the lore gives us | Scene |
+| --- | --- | --- |
+| End Lake | City.md: the man-made lake south of Forway where its sewage is dumped | A dam with sewer pipes across the back, Forway's spire behind it, murky green water, rubbish afloat |
+| Hifuna | The irradiated north, barren on the map past the last pink woods | Bare twisted trees with yellow roots, a burning sky, sick purple water |
+| Bahyum | The Moody Castle, in the Wood People's woods on the map | The castle from the sea: a dark ruin of narrow towers in pink woods, a few windows lit as if it were awake |
+| Aldemeri | The fallen city of the plains, a ring of ruins on the map | A round ring of broken walls the pines and vines took back |
+| Gandew | The mountain city over the desert | Towers of white-roofed houses on tan cliffs, the snowy peak behind, sand instead of water; the same in winter |
 
 ## What the map shows
 

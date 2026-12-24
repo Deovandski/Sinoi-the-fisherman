@@ -35,7 +35,7 @@ func _ready() -> void:
 	_frame = ShopFrame.new(tr("Goods"), tr("< Back"), close, Color("f3e3b3"), Color("16202a"))
 	_frame.fill = _fill
 	add_child(_frame)
-	var counter := CounterArt.new()
+	var counter := CounterArt.new(Styles.goods_vendor_sheet(place))
 	counter.show_things(Junk.shop_at(place).map(func(s): return FishCatalog.art(str(s.item), 16)))
 	_frame.picture(counter)
 	move_to_front()

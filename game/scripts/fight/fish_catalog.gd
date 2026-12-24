@@ -31,6 +31,7 @@ static func entries() -> Array:
 			_rules = parsed.get("rules", {})
 			_rewards = parsed.get("rewards", {})
 			_apply_habitats()
+			_apply_hash_prices()
 		else:
 			push_error("FishCatalog: %s has no 'fish' list" % PATH)
 	return _entries
@@ -92,6 +93,24 @@ static func _apply_habitats() -> void:
 			if is_water(str(w)) and not main.has(w) and not also.has(w):
 				also.append(w)
 		f["also"] = also
+
+
+## A Hash fish is worth its plain fish's range times rules.hash_price.times,
+## and never less than its own 'pearls', its bounty (Deovandski, 2026-12-24:
+## "Go with your pick", each Hash fish's price from its plain fish's; before
+## it, 12 of them sold for less than the plain fish even where a market pays
+## extra for Hash fish). tools/field_guide.py's hash_pearls() does the same.
+static func _apply_hash_prices() -> void:
+	var by_id := {}
+	for f in _entries:
+		by_id[str(f.id)] = f
+	var times := float(_rules.get("hash_price", {}).get("times", 1.0))
+	for f in _entries:
+		if not f.has("hash_of"):
+			continue
+		var own: Array = f.get("pearls", [1, 1])
+		var plain: Array = by_id.get(str(f.hash_of), f).get("pearls", own)
+		f["pearls"] = [maxi(int(own[0]), roundi(float(plain[0]) * times)), maxi(int(own[1]), roundi(float(plain[1]) * times))]
 
 
 ## Whether `fish` lives at the spot for `kind` water at `place` (issues #29,

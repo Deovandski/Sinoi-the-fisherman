@@ -71,10 +71,6 @@
   "en": "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil.",
   "t": "너무 뜨거워 오래 못 쥐어요: 빠르게 탭하고, 절대 길게 누르지 말고, 끓는 물에서 감아올려요."
  },
- "09b7758a3aa7": {
-  "en": "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind.",
-  "t": "누르고, 뒤로 당겼다가 놓아: 돌은 반대로 날아간다. 고리에 맞혀 껍데기를 깨. 바람을 조심해."
- },
  "0a0fc47ed173": {
   "en": "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers.",
   "t": "허물을 벗고 빠져나가는 눈 큰 물범. 너울을 넘어 쫓아간 뒤 두 손가락으로 잡으세요."
@@ -503,10 +499,6 @@
   "en": "Hash Topiela",
   "t": "해시 토피엘라"
  },
- "461f41b779a2": {
-  "en": "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net.",
-  "t": "가닥을 가로질러 밀어서 잘라요. 흔들림에 자투리가 그물로 떨어질 때 마지막 가닥을 잘라요."
- },
  "4646a0d62f50": {
   "en": "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way.",
   "t": "셀라자라를 잡은 게 아니라 그 외투를 잡은 거예요. 포웨이의 재단사들은 어느 쪽이든 값을 쳐줘요."
@@ -823,6 +815,10 @@
   "en": "Triangle",
   "t": "트라이앵글"
  },
+ "74a2bbeabbd3": {
+  "en": "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net.",
+  "t": "수초 가닥을 하나씩 잘라요. 흔들림에 물고기가 그물로 떨어질 때 마지막 가닥을 자르세요."
+ },
  "75a24097c4d9": {
   "en": "Two rivers",
   "t": "두 강"
@@ -1111,6 +1107,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "뛰어오르는 물고기를 훑어 건져요. 한 번에 세 마리면 콤보. 가시 있는 물고기에 닿기 전에 손가락을 떼세요."
  },
+ "a2b19f4b2850": {
+  "en": "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net.",
+  "t": "가닥을 하나씩 잘라요. 흔들림에 자투리가 그물로 떨어질 때 마지막 가닥을 잘라요."
+ },
  "a321672991b2": {
   "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
   "t": "시노이가 달려 나가요. 왼쪽이나 오른쪽으로 밀어 길을 바꿔 가로막는 것을 피하고, 위로 밀어 통나무를 넘어요. 거품을 잡으면 빨라져요."
@@ -1175,6 +1175,10 @@
   "en": "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth.",
   "t": "보고 싶은 것을 보여 주는, 주름 아가미가 달린 분홍 강돌고래. 꾀어내고, 진짜 그림자를 탭하고, 깊이를 지키세요."
  },
+ "ae24adda8d11": {
+  "en": "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
+  "t": "뒤로 당겼다 날려요: 미끼가 반대쪽으로 날아가요. 게이지가 당기는 힘을 보여 주고, 물 위의 고리마다 눈금이 있어요. 바람 화살표를 조심해요."
+ },
  "ae7351e3cacc": {
   "en": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in.",
   "t": "빠르고 힘세지만 금방 지쳐요: 싸움의 각 단계는 한가운데서 절정에 달해요. 멀리 던져 닿게 하고, 너울을 타고, 펌핑으로 끌어오세요."
@@ -1214,10 +1218,6 @@
  "b46124a1e764": {
   "en": "Sanbi Dockyard",
   "t": "산비 조선소"
- },
- "b5f3ea622b81": {
-  "en": "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net.",
-  "t": "수초 가닥을 가로질러 밀어 잘라요. 흔들림에 물고기가 그물로 떨어질 때 마지막 가닥을 자르세요."
  },
  "b60f0f12a7cc": {
   "en": "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line.",
@@ -1487,10 +1487,6 @@
   "en": "Aldemeri Reach",
   "t": "알데메리 물길"
  },
- "dc3e7fe605c8": {
-  "en": "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
-  "t": "눌러서 뒤로 당겼다 놓아요: 미끼가 반대쪽으로 날아가요. 게이지가 당기는 힘을 보여 주고, 물 위의 고리마다 눈금이 있어요. 바람 화살표를 조심해요."
- },
  "dc6a99a114aa": {
   "en": "Weed Cut",
   "t": "수초 자르기"
@@ -1570,6 +1566,10 @@
  "e2e6c4a8f42b": {
   "en": "Blood Lakes",
   "t": "피의 호수들"
+ },
+ "e32f28488d40": {
+  "en": "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind.",
+  "t": "뒤로 당겼다 날려: 돌은 반대로 날아간다. 고리에 맞혀 껍데기를 깨. 바람을 조심해."
  },
  "e3ac1ab074c9": {
   "en": "Fake Lips",

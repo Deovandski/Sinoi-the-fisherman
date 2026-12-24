@@ -1114,6 +1114,9 @@ msgstr "아드리안"
 msgid "Adult Egua"
 msgstr "어른 에구아"
 
+msgid "Again"
+msgstr "다시"
+
 msgid "AI"
 msgstr "AI"
 
@@ -1129,6 +1132,7 @@ msgid "Aim assist: %s"
 msgstr "조준 보조: %s"
 
 #. data/places.json: Aldemeri.name
+#. data/spots.json: aldemeri.name
 msgid "Aldemeri"
 msgstr "알데메리"
 
@@ -1485,6 +1489,7 @@ msgid "Bag’s’fulla’fis’"
 msgstr "가’방’에’물’고’기’가’득’"
 
 #. data/places.json: Bahyum.name
+#. data/spots.json: bahyum.name
 msgid "Bahyum"
 msgstr "바흄"
 
@@ -2758,6 +2763,14 @@ msgstr[0] "바늘에 자른 미끼: 앞으로 %d번의 입질이 더 빨리 와�
 #. data/crafting.json: cut_the_bait.name (a craft game: how Sinoi makes something)
 msgid "Cut the Bait"
 msgstr "미끼 자르기"
+
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "가닥을 하나씩 잘라요. 흔들림에 자투리가 그물로 떨어질 때 마지막 가닥을 잘라요."
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "수초 가닥을 하나씩 잘라요. 흔들림에 물고기가 그물로 떨어질 때 마지막 가닥을 자르세요."
 
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
@@ -4420,6 +4433,7 @@ msgid "Games"
 msgstr "게임"
 
 #. data/places.json: Gandew.name
+#. data/spots.json: gandew.name
 msgid "Gandew"
 msgstr "간듀"
 
@@ -4696,6 +4710,9 @@ msgstr "잘 자요"
 
 msgid "Good pump!"
 msgstr "좋은 펌핑!"
+
+msgid "Good reads"
+msgstr "잘 읽은 횟수"
 
 msgid "Goods"
 msgstr "물건"
@@ -5365,6 +5382,7 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "오’늘’숨’었’어’"
 
 #. data/places.json: Hifuna.name
+#. data/spots.json: hifuna.name
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "히푸나"
@@ -8266,14 +8284,6 @@ msgstr "실행을 누르세요."
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "핀을 누르면 퀘스트를 추적하고, 다시 누르면 멈춰요. 최대 %d개가 세계 지도와 낚시 중에 보여요."
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "눌러서 뒤로 당겼다 놓아요: 미끼가 반대쪽으로 날아가요. 게이지가 당기는 힘을 보여 주고, 물 위의 고리마다 눈금이 있어요. 바람 화살표를 조심해요."
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "누르고, 뒤로 당겼다가 놓아: 돌은 반대로 날아간다. 고리에 맞혀 껍데기를 깨. 바람을 조심해."
-
 msgid "Previous"
 msgstr "이전"
 
@@ -8332,6 +8342,14 @@ msgstr "프타이나 알"
 
 msgid "*ptoo*"
 msgstr "*퉤*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "뒤로 당겼다 날려요: 미끼가 반대쪽으로 날아가요. 게이지가 당기는 힘을 보여 주고, 물 위의 고리마다 눈금이 있어요. 바람 화살표를 조심해요."
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "뒤로 당겼다 날려: 돌은 반대로 날아간다. 고리에 맞혀 껍데기를 깨. 바람을 조심해."
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -9662,6 +9680,10 @@ msgstr "반짝이는 진열장"
 msgid "Shiny!"
 msgstr "반짝이!"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "전기 충격! 놓으세요!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "소레노 쫓아내기"
@@ -10503,6 +10525,10 @@ msgstr "물고기 몸을 따라 천천히 쓰다듬어 진정시킨 뒤, 위로 
 msgid "Stuck!"
 msgstr "갇혔어요!"
 
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "기절"
+
 #. data/calendar.json: season
 msgid "Summer"
 msgstr "여름"
@@ -10639,14 +10665,6 @@ msgstr "스위트레이크 생수"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "스위트레이크 달콤한 낚시"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "가닥을 가로질러 밀어서 잘라요. 흔들림에 자투리가 그물로 떨어질 때 마지막 가닥을 잘라요."
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "수초 가닥을 가로질러 밀어 잘라요. 흔들림에 물고기가 그물로 떨어질 때 마지막 가닥을 자르세요."
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
@@ -12836,13 +12854,13 @@ msgstr "금단"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "여성 모험가들이 시노이를 에워싼다. 어떤 남자가 아이 장난감을 들고 도망친다는 말을 들었단다. 그건 그가 이타네마에게 가져가는 선물이다."
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "여자와 아이들을 지키는 여성 모험가들, 가끔은 잘못 판단한다. 해명하면 신뢰를 얻고, 아는 사이면 이타네마 안부만 묻는다."
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "인식표를 단 여성 모험가들이 시노이를 에워싼다. 어떤 남자가 아이 장난감을 들고 도망친다는 말을 들었단다. 그건 그가 이타네마에게 가져가는 선물이다."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

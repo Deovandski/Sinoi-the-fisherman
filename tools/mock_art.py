@@ -1265,6 +1265,155 @@ def build_gel_vendor():
         write_sheet(os.path.join(OUT, "characters", "gel_vendor_" + cloth + ".png"), [("mix", frames, ms)])
 
 
+# --- Who sells the goods, and the town's cook (white paper review, answer 18) ---------------------
+# Deovandski, 2026-12-24, OK'd a vendor for the goods stall and a cook for the restaurant, animated like the Nari Gel
+# shop's. The game draws the shelves, the counter and what's for sale (CounterArt), so these are only the person and what
+# they work with, standing on the counter's top edge (the frame's last row). 48 x 40 frames, eight of them, one sheet per
+# region colouring (REGION_CLOTH). The vendor scoops Sanbi Salt out of a sack and lets it pour back (tag "sell"); the cook
+# tosses a fish in a pan (tag "cook"). Neither is anyone from the series.
+
+def _shop_cloth(cloth):
+    return ("grey_dk", "navy", "grey_lt") if cloth == "forway" else REGION_CLOTH[cloth]   # its black would be lost on the wall
+
+
+def draw_goods_vendor(frame, cloth):
+    main, dark, light = _shop_cloth(cloth)
+    img = new(48, 40)
+    cx = 20
+    lift = [0, 0, 3, 7, 10, 10, 10, 4][frame]                # the scoop: down in the sack, up, pouring, back
+    hx, hy = cx - 4, 9 + (1 if frame in (0, 1) else 0)
+    rect(img, cx - 8, 21, cx + 8, 39, "sand")                # a plain shirt, sleeves rolled up
+    rect(img, cx - 8, 21, cx - 7, 39, "tan")
+    rect(img, cx - 5, 24, cx + 5, 39, main)                  # the apron, its pocket and straps
+    rect(img, cx - 5, 21, cx - 4, 24, main)
+    rect(img, cx + 4, 21, cx + 5, 24, main)
+    rect(img, cx - 3, 32, cx + 3, 32, dark)
+    rect(img, hx, hy, hx + 8, hy + 10, "skin")               # face
+    rect(img, hx - 1, hy + 1, hx - 1, hy + 6, "rust")        # red hair under the hat, down to a beard
+    rect(img, hx + 9, hy + 1, hx + 9, hy + 6, "rust")
+    rect(img, hx, hy + 7, hx + 8, hy + 11, "rust")
+    rect(img, hx + 1, hy + 12, hx + 7, hy + 12, "rust")
+    rect(img, hx + 3, hy + 8, hx + 5, hy + 8, "white" if frame in (4, 5, 6) else "red_dk")   # a grin as it pours
+    down = 1 if frame in (0, 1) else 0
+    put(img, hx + 2, hy + 4 + down, "ink")
+    put(img, hx + 6, hy + 4 + down, "ink")
+    put(img, hx + 4, hy + 5, "tan")
+    rect(img, hx - 5, hy - 1, hx + 13, hy, "tan")            # a wide straw hat, its band in the town's colour
+    rect(img, hx - 1, hy - 5, hx + 9, hy - 1, "sand")
+    rect(img, hx - 1, hy - 2, hx + 9, hy - 2, main)
+    line(img, cx - 8, 23, cx - 12, 31, "sand")               # one hand on the counter
+    line(img, cx - 9, 23, cx - 13, 31, "tan")
+    rect(img, cx - 14, 32, cx - 11, 38, "skin")
+    ax, ay = cx + 17, 29 - lift                              # the other with the scoop
+    line(img, cx + 8, 23, ax - 3, ay, "sand")
+    line(img, cx + 8, 24, ax - 3, ay + 1, "sand")
+    line(img, cx + 8, 25, ax - 3, ay + 2, "tan")
+    rect(img, ax - 3, ay - 1, ax - 1, ay + 1, "skin")
+    img = outline(img, "ink")
+    top = new(48, 40)
+    if frame not in (0, 1):
+        rect(top, ax, ay, ax + 5, ay + 1, "grey_lt")         # the scoop, salt heaped on it
+        rect(top, ax, ay + 2, ax + 4, ay + 2, "grey")
+        if frame in (2, 3, 4):
+            rect(top, ax + 1, ay - 1, ax + 4, ay - 1, "white")
+    img.alpha_composite(outline(top, "ink"))
+    sack = new(48, 40)
+    poly(sack, [(29, 39), (28, 31), (30, 28), (44, 28), (46, 31), (45, 39)], "tan")   # the sack, rolled open
+    rect(sack, 29, 27, 45, 28, "sand")
+    rect(sack, 31, 26, 43, 27, "white")
+    rect(sack, 34, 25, 40, 25, "white")
+    line(sack, 31, 32, 32, 38, "wood")
+    line(sack, 43, 31, 42, 37, "wood")
+    rect(sack, 35, 32, 39, 36, main)                         # the town's mark on it: a plain diamond
+    put(sack, 35, 32, "tan"); put(sack, 39, 32, "tan"); put(sack, 35, 36, "tan"); put(sack, 39, 36, "tan")
+    img.alpha_composite(outline(sack, "ink"))
+    if frame in (4, 5, 6):                                   # the salt pouring back
+        for y in range(ay + 2, 25):
+            if (y + frame) % 3:
+                put(img, ax + 5, y, "white")
+            if (y * 2 + frame) % 5 == 0:
+                put(img, ax + 6, y, "grey_lt")
+    return img
+
+
+def draw_cook(frame, cloth):
+    main, dark, light = _shop_cloth(cloth)
+    img = new(48, 40)
+    cx = 18
+    toss = [0, 0, -2, 1, 1, 0, 0, 0][frame]                  # the pan dips, then flicks up
+    hx, hy = cx - 4, 12 + (1 if frame == 2 else 0)
+    rect(img, cx - 8, 23, cx + 8, 39, "white")               # the jacket, buttoned
+    rect(img, cx - 8, 23, cx - 7, 39, "grey_lt")
+    for y in (28, 32, 36):
+        put(img, cx - 2, y, "grey_dk")
+        put(img, cx + 2, y, "grey_dk")
+    rect(img, cx - 5, 22, cx + 5, 24, main)                  # a neckerchief in the town's colour
+    poly(img, [(cx - 2, 24), (cx + 2, 24), (cx, 27)], main)
+    rect(img, hx, hy, hx + 8, hy + 9, "skin_lt")             # face, a dark plait over the shoulder
+    rect(img, hx - 1, hy, hx - 1, hy + 9, "wood_dk")
+    rect(img, hx + 9, hy, hx + 9, hy + 4, "wood_dk")
+    line(img, hx - 2, hy + 7, hx - 4, hy + 17, "wood_dk")
+    line(img, hx - 3, hy + 7, hx - 5, hy + 17, "wood_dk")
+    put(img, hx - 5, hy + 18, main)
+    up = -1 if frame in (3, 4) else 0                        # the eyes follow the fish
+    put(img, hx + 3, hy + 4 + up, "ink")
+    put(img, hx + 7, hy + 4 + up, "ink")
+    rect(img, hx + 4, hy + 7, hx + 6, hy + 7, "red_dk")
+    if frame in (3, 4, 5):
+        put(img, hx + 3, hy + 6, "red_dk"); put(img, hx + 7, hy + 6, "red_dk")
+    rect(img, hx - 1, hy - 2, hx + 9, hy, main)              # the hat's band, and the puffed hat
+    for dx, r in ((0, 3), (4, 4), (8, 3)):
+        disc(img, hx + dx, hy - 5, r, "white")
+    line(img, hx + 2, hy - 6, hx + 2, hy - 3, "grey_lt")
+    line(img, hx + 6, hy - 6, hx + 6, hy - 3, "grey_lt")
+    line(img, cx - 8, 25, cx - 12, 33, "white")              # one hand on the counter
+    line(img, cx - 9, 25, cx - 13, 33, "grey_lt")
+    rect(img, cx - 14, 34, cx - 11, 38, "skin_lt")
+    ax, ay = cx + 13, 30 - toss                              # the other on the pan's handle
+    line(img, cx + 8, 25, ax - 1, ay, "white")
+    line(img, cx + 8, 26, ax - 1, ay + 1, "white")
+    line(img, cx + 8, 27, ax - 1, ay + 2, "grey_lt")
+    rect(img, ax - 1, ay, ax + 1, ay + 2, "skin_lt")
+    img = outline(img, "ink")
+    stove = new(48, 40)
+    rect(stove, 33, 36, 46, 39, "grey_dk")                   # a little iron stove on the counter
+    rect(stove, 35, 38, 44, 38, "orange" if frame % 2 else "gold")
+    img.alpha_composite(outline(stove, "ink"))
+    pan = new(48, 40)
+    line(pan, ax + 1, ay + 1, 33, 31 - toss, "wood")
+    rect(pan, 33, 31 - toss, 46, 32 - toss, "navy")
+    rect(pan, 34, 33 - toss, 45, 33 - toss, "ink")
+    img.alpha_composite(outline(pan, "ink"))
+    fy = [29, 29, 31, 17, 11, 17, 28, 29][frame]             # the fish: in the pan, up in the air, over, and back
+    turned = frame in (5, 6, 7)
+    fish = new(48, 40)
+    d = -1 if turned else 1
+    body, belly = ("orange", "gold") if turned else ("blue", "cyan")
+    if frame == 4:                                           # on its edge at the top
+        ellipse(fish, 40, fy, 2, 4, "blue")
+        rect(fish, 41, fy - 2, 41, fy + 2, "orange")
+        poly(fish, [(40, fy + 4), (38, fy + 7), (42, fy + 7)], "blue_dk")
+    else:
+        ellipse(fish, 40, fy, 4, 2, body)
+        rect(fish, 38, fy + 1, 42, fy + 1, belly)
+        poly(fish, [(40 + 4 * d, fy), (40 + 7 * d, fy - 2), (40 + 7 * d, fy + 2)], body)
+        put(fish, 40 - 2 * d, fy - 1, "ink")
+    img.alpha_composite(outline(fish, "ink"))
+    if frame in (0, 1, 6, 7):                                # steam while it fries
+        for k, x in enumerate((37, 43)):
+            y = 23 - (frame * 2 + k * 3) % 8
+            line(img, x, y, x + (1 if (frame + k) % 2 else -1), y - 3, "white")
+    return img
+
+
+def build_counter_people():
+    for cloth in REGION_CLOTH:
+        write_sheet(os.path.join(OUT, "characters", "goods_vendor_" + cloth + ".png"),
+                    [("sell", [draw_goods_vendor(f, cloth) for f in range(8)], [260, 200, 140, 140, 200, 200, 260, 160])])
+        write_sheet(os.path.join(OUT, "characters", "cook_" + cloth + ".png"),
+                    [("cook", [draw_cook(f, cloth) for f in range(8)], [320, 320, 160, 110, 150, 110, 200, 320])])
+
+
 # --- The White Roundie (issue #161) ------------------------------------------------------------
 # From the series (World Lore, Beasts: White Roundies; Illustrations/Beasts/
 # White Roundies.png): a big seal-like mammal from Whiteland, bigger than a
@@ -4300,6 +4449,210 @@ def bg_fork_point_river():
     return L, water, {"stand_x": 36, "vantage": "shore"}
 
 
+# -- End Lake, and the places Sinoi never goes (Deovandski, 2026-12-24: End Lake gets a background of its own; the closed
+# places stay closed, but "Let's still draw them as we can reuse in other games"). Fuhrair and Old Fuhrair are above. --
+
+def dead_tree(img, x, base, h, seed):
+    """Hifuna's bare, twisted trees, as the map draws them: dark red wood, yellow roots."""
+    rng = random.Random(seed)
+    lean = rng.choice((-1, 1))
+    for k in range(h):
+        cx = x + int(lean * 2 * math.sin(k / h * 3.1))
+        w = 2 if k < h * 0.4 else 1
+        rect(img, cx - w + 1, base - k, cx + 1, base - k, "red_dk")
+        put(img, cx - w + 1, base - k, "plum_dk")
+    for side in (-1, 1):                                               # branches, bent like claws
+        for j, at in enumerate((0.5, 0.72, 0.95)):
+            by = base - int(h * at)
+            n = int(h * (0.45 - j * 0.1)) + 2
+            for i in range(n):
+                put(img, x + side * (i + 1), by - int(i * 0.5) + (1 if i % 5 == 4 else 0), "red_dk")
+            line(img, x + side * n, by - n // 2, x + side * (n + 1), by - n // 2 - 3, "plum_dk")
+        line(img, x + side, base, x + side * 5, base + 1, "gold")
+        put(img, x + side * 6, base, "yellow")
+
+
+def moody_castle(img, cx, base):
+    """Bahyum's Moody Castle, as on the map: a tall dark ruin of narrow towers, a few windows lit as if it were awake."""
+    for dx, w, h in ((-22, 7, 26), (-14, 8, 38), (-5, 11, 54), (7, 8, 42), (16, 7, 28)):
+        x = cx + dx
+        rect(img, x, base - h, x + w, base, "wood_dk")
+        rect(img, x, base - h, x + 1, base, "plum_dk")
+        line(img, x + w, base - h + 2, x + w, base, "wood")
+        poly(img, [(x - 1, base - h), (x + w / 2, base - h - 11), (x + w + 1, base - h)], "plum_dk")
+        for y in range(base - h + 5, base - 4, 8):
+            rect(img, x + w // 2, y, x + w // 2, y + 2, "ink")
+    rect(img, cx - 24, base - 10, cx + 25, base, "wood_dk")               # the broken outer wall
+    for k, x in enumerate(range(cx - 24, cx + 24, 5)):
+        rect(img, x, base - 12 - (k * 7) % 4, x + 2, base - 10, "wood_dk")
+    rect(img, cx - 2, base - 7, cx + 3, base, "ink")                       # the gate, like a mouth
+    for x, y in ((cx, base - 41), (cx - 11, base - 25), (cx + 11, base - 29)):
+        rect(img, x, y, x + 1, y + 1, "orange")
+
+
+def ruin_ring(img, cx, base):
+    """Aldemeri, as on the map: a round grey ruin of low broken walls, taken back by the green."""
+    ellipse(img, cx, base - 3, 40, 7, "grey_dk")
+    ellipse(img, cx, base - 4, 36, 5, "green_dk")
+    rng = random.Random(341)
+    for k in range(13):                                                    # what's left of its walls and pillars
+        a = math.pi * (k / 12)
+        x = int(cx - 38 * math.cos(a))
+        y = int(base - 4 - 5 * math.sin(a))
+        h = rng.choice((5, 8, 12, 17))
+        rect(img, x - 2, y - h, x + 2, y, "grey")
+        line(img, x + 2, y - h, x + 2, y, "grey_dk")
+        put(img, x - 2, y - h, "grey_lt")
+        put(img, x, y - h, "green")
+        put(img, x - 1, y - h // 2, "green_dk")
+    rect(img, cx - 13, base - 25, cx - 9, base - 3, "grey")                  # an arch still standing
+    rect(img, cx + 9, base - 25, cx + 13, base - 3, "grey")
+    rect(img, cx - 15, base - 30, cx + 15, base - 25, "grey")
+    rect(img, cx - 15, base - 25, cx + 15, base - 25, "grey_dk")
+    rect(img, cx + 3, base - 30, cx + 7, base - 28, "green_dk")
+    for x in range(cx - 14, cx + 14, 4):                                   # vines down it
+        line(img, x, base - 30, x, base - 30 + rng.randint(3, 11), "green_dk")
+
+
+def gandew_house(img, cx, base, floors):
+    """One of Gandew's cliff towers: tan rock, a white-roofed house with a dark front on each step."""
+    w = 7
+    rect(img, cx - w, base - floors * 13, cx + w, base, "tan")
+    line(img, cx + w, base - floors * 13, cx + w, base, "orange_dk")
+    line(img, cx + w - 2, base - floors * 13 + 3, cx + w - 2, base, "orange_dk")
+    for k in range(floors):
+        y = base - 6 - k * 13
+        rect(img, cx - 6, y - 6, cx + 6, y, "sand")
+        rect(img, cx - 5, y - 5, cx + 5, y - 1, "wood_dk")
+        for x in (cx - 4, cx, cx + 4):
+            rect(img, x, y - 5, x, y - 1, "white")
+        rect(img, cx - 8, y - 8, cx + 8, y - 7, "grey_lt")
+        rect(img, cx - 7, y - 9, cx + 7, y - 9, "white")
+
+
+@spot("end_lake", "End Lake, the man-made lake south of Forway where its sewage goes: a murky green pond, pipes in the wall, rubbish on the bank, the spire behind.", "shore")
+def bg_end_lake():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["grey_dk", "grey", "sand", "tan"])
+    clouds(L["clouds"], 311, 8, 15, 60, ("sand", "grey_lt"))
+    ridge(L["far"], HORIZON, HORIZON - 12, "pine", 312, rough=0.4)
+    forway_spire(L["far"], X + 134, HORIZON - 10, 62)
+    trees(L["far"], HORIZON - 4, "teal_dk", 313, x0=0, x1=X + 100, size=(6, 11))
+    trees(L["far"], HORIZON - 4, "teal_dk", 314, x0=X + 168, size=(6, 11))
+    rect(L["far"], 0, HORIZON - 9, BG_W - 1, HORIZON, "grey_dk")               # the wall round it
+    rect(L["far"], 0, HORIZON - 10, BG_W - 1, HORIZON - 9, "grey")
+    for x in range(4, BG_W, 9):
+        line(L["far"], x, HORIZON - 8, x, HORIZON - 5, "navy")
+        line(L["far"], x + 4, HORIZON - 4, x + 4, HORIZON, "navy")
+    for x in (X - 30, X + 96, X + 150, X + 214):                              # the pipes, and what comes out of them
+        disc(L["near"], x, HORIZON - 3, 5, "grey_lt")
+        disc(L["near"], x, HORIZON - 3, 3, "ink")
+        rect(L["near"], x - 2, HORIZON - 2, x + 2, HORIZON + 9, "wood_dk")
+        line(L["near"], x - 1, HORIZON - 1, x - 1, HORIZON + 8, "wood")
+        rect(L["near"], x - 5, HORIZON + 9, x + 5, HORIZON + 10, "wood")
+    bank(L, "wood", "wood_dk")
+    rect(L["near"], X + 6, STAND - 10, X + 15, STAND - 3, "wood")              # a broken crate, a boot, a bottle
+    line(L["near"], X + 6, STAND - 10, X + 15, STAND - 3, "wood_dk")
+    rect(L["near"], X + 6, STAND - 10, X + 15, STAND - 10, "tan")
+    rect(L["near"], X + 52, STAND - 6, X + 54, STAND - 1, "rust")
+    rect(L["near"], X + 52, STAND - 2, X + 57, STAND - 1, "rust")
+    for x, y, c in ((X + 84, STAND + 12, "wood"), (X + 118, STAND - 4, "sand"), (X + 150, STAND + 26, "wood"), (X - 24, STAND + 30, "sand"), (X + 200, STAND + 6, "wood")):
+        rect(L["near"], x, y, x + 6, y + 2, c)                                # things afloat
+        rect(L["near"], x - 2, y + 3, x + 8, y + 3, "teal_dk")
+    reeds(L["fg"], 0, X - 2, STAND + 6, 316, color="pine", tip="wood")
+    water = water_frames(HORIZON, "plum_dk", "teal_dk", "pine", "green", 317, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("hifuna", "Hifuna, the irradiated north: barren ground under a sick sky, bare twisted trees with yellow roots, the last pink woods before it.", "shore")
+def bg_hifuna():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["plum_dk", "purple", "rust", "gold"])
+    clouds(L["clouds"], 321, 9, 14, 70, ("purple", "plum_dk"))
+    ridge(L["far"], HORIZON, HORIZON - 46, "plum_dk", 322, rough=0.8, peak=(X + 130, 60, 0.5))
+    ridge(L["far"], HORIZON, HORIZON - 20, "wood", 323, rough=0.4)
+    for k, x in enumerate(range(X - 60, BG_W - 10, 34)):
+        dead_tree(L["far"], x + (k * 11) % 9, HORIZON - 5 - (k * 5) % 6, 20 + (k * 7) % 12, 324 + k)
+    rng = random.Random(326)
+    for _ in range(46):                                                     # what glows in the ground
+        x, y = rng.randint(0, BG_W - 2), rng.randint(HORIZON - 10, HORIZON - 1)
+        if L["far"].getpixel((x, y))[3]:
+            rect(L["far"], x, y, x + 1, y, rng.choice(("yellow", "green", "gold")))
+    blob_trees(L["near"], HORIZON + 3, 327, 0, X + 70, r=(4, 7))              # the pink woods end here
+    blob_trees(L["near"], HORIZON + 3, 328, X + 166, BG_W, r=(4, 7))
+    rocks(L)
+    dead_tree(L["near"], X + 6, STAND - 3, 34, 329)
+    water = water_frames(HORIZON, "navy_dk", "plum_dk", "purple", "green", 330, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("bahyum", "Bahyum's Moody Castle from the sea: a dark ruin of narrow towers in the pink Wood People woods, a few windows lit as if it were awake.", "boat")
+def bg_bahyum():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["navy", "purple", "pink", "pink_lt"])
+    clouds(L["clouds"], 331, 8, 12, 60, ("pink_lt", "pink"))
+    ridge(L["far"], HORIZON, HORIZON - 26, "purple", 332, rough=0.5, x0=X + 40)
+    moody_castle(L["far"], X + 124, HORIZON - 14)
+    poly(L["far"], [(X + 56, HORIZON), (X + 70, HORIZON - 16), (X + 180, HORIZON - 18), (BG_W - 1, HORIZON - 22), (BG_W - 1, HORIZON)], "grey_dk")   # the cliff under it
+    rng = random.Random(333)
+    for _ in range(40):
+        x, y = rng.randint(X + 76, BG_W - 10), rng.randint(HORIZON - 13, HORIZON - 2)
+        line(L["far"], x, y, x, y + rng.randint(2, 5), "navy")
+    blob_trees(L["far"], HORIZON - 14, 334, X + 68, X + 98, r=(5, 8))
+    blob_trees(L["far"], HORIZON - 15, 335, X + 152, BG_W, r=(5, 9))
+    blob_trees(L["far"], HORIZON - 10, 336, X + 80, BG_W, r=(3, 5), gap=(6, 11))
+    water = water_frames(HORIZON, "navy_dk", "navy", "blue_dk", "pink_lt", 337)
+    return L, water, {"stand_x": 44, "vantage": "boat"}
+
+
+@spot("aldemeri", "Aldemeri, the fallen city of the plains: a round ring of broken walls the pines and vines took back, a stream running out of it.", "shore")
+def bg_aldemeri():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["blue", "cyan", "grey_lt", "sand"])
+    clouds(L["clouds"], 341, 8, 14, 55)
+    ridge(L["far"], HORIZON, HORIZON - 22, "pine", 342, rough=0.5)
+    trees(L["far"], HORIZON - 12, "teal_dk", 343, size=(9, 17))
+    ridge(L["far"], HORIZON, HORIZON - 9, "green", 344, rough=0.2)
+    ruin_ring(L["far"], X + 126, HORIZON - 3)
+    trees(L["far"], HORIZON + 1, "pine", 345, x0=0, x1=X + 78, size=(11, 20), gap=(5, 10))
+    trees(L["far"], HORIZON + 1, "pine", 346, x0=X + 172, size=(11, 20), gap=(5, 10))
+    bank(L, "green", "green_dk")
+    for x, h in ((X + 4, 15), (X + 18, 8)):                                  # two old pillars on the bank
+        rect(L["near"], x, STAND - 2 - h, x + 5, STAND - 2, "grey")
+        rect(L["near"], x - 1, STAND - 3 - h, x + 6, STAND - 2 - h, "grey_lt")
+        line(L["near"], x + 5, STAND - 2 - h, x + 5, STAND - 2, "grey_dk")
+        line(L["near"], x + 1, STAND - 2 - h, x + 1, STAND - 7, "green_dk")
+    reeds(L["fg"], 0, X + 20, STAND + 6, 347)
+    water = water_frames(HORIZON, "navy_dk", "teal_dk", "blue_dk", "grey_lt", 348, calm=True)
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
+@spot("gandew", "Gandew on its mountain over the desert: towers of white-roofed houses on tan cliffs, the snowy peak behind; the sand ripples in the wind.", "shore")
+def bg_gandew():
+    L = new_layers()
+    bands(L["sky"], 0, HORIZON, ["cyan", "sand", "tan", "tan"])
+    disc(L["sky"], X + 30, 34, 9, "yellow")
+    clouds(L["clouds"], 351, 5, 12, 40, ("white", "sand"))
+    poly(L["far"], [(X + 76, HORIZON - 30), (X + 126, HORIZON - 92), (X + 176, HORIZON - 30)], "grey")   # the peak
+    poly(L["far"], [(X + 102, HORIZON - 60), (X + 126, HORIZON - 92), (X + 150, HORIZON - 60), (X + 138, HORIZON - 66), (X + 126, HORIZON - 58), (X + 114, HORIZON - 66)], "white")
+    poly(L["far"], [(X + 44, HORIZON), (X + 62, HORIZON - 32), (X + 190, HORIZON - 32), (X + 210, HORIZON)], "orange_dk")   # the cliff
+    rng = random.Random(352)
+    for x in range(X + 62, X + 192, 5):                                       # its long ribs of rock
+        line(L["far"], x, HORIZON - 31, x + (x - X - 126) // 9, HORIZON - 1, "tan" if rng.random() < 0.6 else "rust")
+    for dx, up, floors in ((-52, 26, 2), (52, 26, 2), (-28, 28, 3), (28, 28, 3), (0, 30, 4), (-40, 16, 1), (40, 16, 1), (-14, 17, 2), (15, 17, 1)):
+        gandew_house(L["far"], X + 126 + dx, HORIZON - up + 8, floors)
+    for x in (X + 84, X + 126, X + 168):                                      # the gates at the foot, dark with gold frames
+        rect(L["far"], x - 5, HORIZON - 9, x + 5, HORIZON, "gold")
+        rect(L["far"], x - 4, HORIZON - 8, x + 4, HORIZON, "ink")
+        line(L["far"], x, HORIZON - 8, x, HORIZON, "wood_dk")
+    dunes(L["far"], HORIZON, HORIZON - 9, 353, x0=0, x1=X + 58)
+    dunes(L["far"], HORIZON, HORIZON - 9, 354, x0=X + 196)
+    poly(L["near"], [(0, STAND - 3), (X + 54, STAND - 4), (X + 66, STAND + 2), (X + 60, STAND + 10), (0, STAND + 12)], "rust")
+    rect(L["near"], 0, STAND - 3, X + 56, STAND - 1, "orange_dk")
+    water = water_frames(HORIZON, "orange_dk", "tan", "sand", "white", 355, calm=True)   # not water: the desert, its ripples blown along
+    return L, water, {"stand_x": 36, "vantage": "shore"}
+
+
 # --- Seasons (issue #154) ------------------------------------------------------------------------
 # The Vraki months are the seasons (Asa spring, Paulin summer, Moacir fall,
 # Adrian winter). Every spot above is drawn in summer; the other three are
@@ -4313,7 +4666,7 @@ SEASONS = ["spring", "fall", "winter"]
 # Warm places (weather.json snow 'warm': the islands and the desert) get no
 # snow; Old Fuhrair is winter all year (Deo: "cold. Frozen.").
 MILD_WINTER = {"endlessfog", "endlessboil", "tastyleaf_docks", "tastyleaf_sea", "cocona_shore", "cocona_sea",
-               "sandwich_shore", "sandwich_sea", "sundeath_lake"}
+               "sandwich_shore", "sandwich_sea", "sundeath_lake", "gandew"}
 ALWAYS_WINTER = {"old_fuhrair"}
 SEASON_MAP = {
     "spring": {"green_dk": "green", "teal_dk": "pine"},
@@ -5791,6 +6144,7 @@ def main():
     build_tailor()
     build_fishmonger()
     build_gel_vendor()
+    build_counter_people()
     build_loan_shark()
     build_forway_guard()
     build_roundie()

@@ -801,7 +801,8 @@ func _process(delta: float) -> void:
 		# The fight's own clock runs at the box's speed and never jumps more
 		# than FightClock lets one frame move it; the session's times (ticked)
 		# stay in real seconds, so a freeze never gives extra time.
-		var amount := playing.step(game_delta, fingers)
+		var frozen := not demo and playing.fish_skill != null and playing.fish_skill.freezes()   # a Ptaina's stun
+		var amount := 0.0 if frozen else playing.step(game_delta, fingers)
 		amount += _step_skill(playing, game_delta, fingers)
 		ticked.emit(delta, playing.take_judgement())
 		_report(amount)
@@ -942,7 +943,7 @@ func _pad_fingers(delta: float) -> void:
 			down = down or pad.finger_down(2)
 		if not _cursor.has(n):
 			_cursor[n] = _cursor_home(n, count)
-		var at: Vector2 = _cursor[n] + move * (_side / CURSOR_TIME) * delta
+		var at: Vector2 = _cursor[n] + move * (_side / CURSOR_TIME) * PadPlay.cursor_speed(mode.id) * delta
 		_cursor[n] = Vector2(clampf(at.x, 1.0, _side - 1.0), clampf(at.y, 1.0, _side - 1.0))
 		down = down or no_hold
 		if pad.aim_assist:
@@ -1697,6 +1698,8 @@ func finger_glyphs(n: int) -> Array:
 	if mode != null and not mode.pad_buttons().is_empty():
 		# A game on its own buttons (#592): those buttons, in one group.
 		if n == 1:
+			if mode.pad_shows_stick():
+				out.append_array(ButtonGlyph.named("lstick"))
 			for b in mode.pad_buttons():
 				out.append(ButtonGlyph.tex(["button", b]))
 		return out

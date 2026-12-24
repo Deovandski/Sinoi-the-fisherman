@@ -14,6 +14,7 @@ var _failures := 0
 func _init() -> void:
 	_test_data()
 	_test_pictures()
+	_test_counter_people()
 	_test_menus()
 	_test_eat_here()
 	_test_take_away()
@@ -54,6 +55,33 @@ func _test_pictures() -> void:
 		_check(not used.has(str(d.get("icon", ""))), "%s shares its picture with no other dish" % d.id)
 		used[str(d.get("icon", ""))] = true
 	_check(Food.icon({}) == null, "no dish, no picture")
+
+
+## Someone behind the restaurant's and the goods stall's counter (Deovandski,
+## 2026-12-24), in the town's colours: a loop that plays, still with Reduce
+## flashing and motion. The craft bench has nobody.
+func _test_counter_people() -> void:
+	for p in Travel.places():
+		var place := str(p.id)
+		for path in ([Styles.cook_sheet(place)] if Food.has_restaurant(place) else []) + ([Styles.goods_vendor_sheet(place)] if not Junk.shop_at(place).is_empty() else []):
+			var sheet := Sheet.open(path)
+			_check(sheet != null and sheet.size == Vector2(48, 40) and sheet.frames.size() == 8, "%s: a 48 x 40 sheet of eight frames (%s)" % [place, path])
+	_check(Styles.cook_sheet("Sanbi") != Styles.cook_sheet("Freeish"), "each region its own colours")
+	var calm := AccessSettings.calm
+	var art := CounterArt.new(Styles.cook_sheet("Sanbi"))
+	AccessSettings.calm = false
+	var seen := {}
+	for i in 60:
+		art._t = i * 0.04
+		seen[art.frame()] = true
+	_check(seen.size() == 8, "all eight frames play (%d)" % seen.size())
+	AccessSettings.calm = true
+	_check(art.frame() == CounterArt.STILL, "still with Reduce flashing and motion")
+	AccessSettings.calm = calm
+	art.free()
+	var bench := CounterArt.new()
+	_check(bench.custom_minimum_size.y < CounterArt.TALL and bench.frame() == CounterArt.STILL, "the craft bench has nobody behind it")
+	bench.free()
 
 
 func _test_menus() -> void:
