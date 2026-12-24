@@ -118,6 +118,15 @@ func _hit(s: Dictionary) -> float:
 	return -num("drain", 0.08)
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	var lit := []
+	for h in hands:
+		if h.down:
+			lit.append(LANE_BUTTONS[clampi(int(h.at.x / side * LANE_BUTTONS.size()), 0, LANE_BUTTONS.size() - 1)])
+	return {"lit": lit}
+
+
 ## A controller (#600): a button per lane.
 func pad_buttons() -> Array:
 	return LANE_BUTTONS

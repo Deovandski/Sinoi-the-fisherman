@@ -548,6 +548,13 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			get_tree().root.add_child(boat)
 			await _frames()
 			_check(code, "trip › from a boat, the net and a line ready", boat)
+			# Settings over a fight, and How to play (issue #1064): the longest rules.
+			var fight: FightStage = boat.get("_stage")
+			for id in ["lighthouse_shift", "slide_guide"]:
+				fight.play(FightCatalog.create(id, fight.pad_side()))
+				await _popup(code, "fight › Settings", SettingsPanel.show_for(boat))
+				await _popup(code, "fight › How to play " + str(id), HowToPlayPanel.show_for(boat, fight))
+			fight.clear()
 			await _popup(code, "trip › bait", OverlayPanel.open(BaitPanel.make(save, Bags.backpack(save.play), ["bagnazu", "magatum"]), boat))
 			# Gear wear (#950): the card when the longest-named rod breaks.
 			boat.set("_broken", [Gear.entry("rod_medium_aquamarine")])

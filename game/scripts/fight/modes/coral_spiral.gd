@@ -41,6 +41,12 @@ func _add_ring() -> void:
 	rings.append({"y": y, "gap": rng.randf_range(0, side), "reds": reds, "passed": false})
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	var way: float = hands[0].tilt.x
+	return {"lit": [] if absf(way) < 0.2 else [JOY_BUTTON_LEFT_SHOULDER if way < 0.0 else JOY_BUTTON_RIGHT_SHOULDER]}
+
+
 ## A controller (#592): L1 and R1 (held) or the stick left and right.
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]

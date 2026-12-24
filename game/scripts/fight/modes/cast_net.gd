@@ -145,6 +145,11 @@ func _close() -> float:
 	return num("fill", 0.3) + num("each", 0.25) * minf(n, 3.0)
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"stick": Vector2.ZERO if hands[0].down else hands[0].tilt, "lit": [JOY_BUTTON_A] if hands[0].down else []}
+
+
 ## A controller (#592): A gathers, throws and closes; the stick aims.
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_A]

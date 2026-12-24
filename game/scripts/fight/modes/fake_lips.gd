@@ -131,6 +131,12 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	return 0.0
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	var spots := range(SLOT_BUTTONS.size()).map(func(i): return slot(i))
+	return {"lit": nearest_button(hands[0].at, spots, SLOT_BUTTONS) if hands[0].down else []}
+
+
 ## A controller (#600 style): a button per spot taps that spot.
 func pad_buttons() -> Array:
 	return SLOT_BUTTONS

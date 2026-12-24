@@ -111,6 +111,11 @@ func on_slider(at: Vector2) -> bool:
 	return slider().grow(6.0).has_point(at)
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"stick": Vector2(0.0, hands[0].tilt.y), "lit": [JOY_BUTTON_A] if holding else []}
+
+
 ## A controller (#600): A is the hold, the stick moves the lure.
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_A]

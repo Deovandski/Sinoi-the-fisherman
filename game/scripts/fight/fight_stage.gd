@@ -50,6 +50,8 @@ const WARN_TIME := 1.4
 const FLASH_TIME := 0.5
 const MIDDLE := 22.0
 ## The header strip over the box (#686): the words read on it.
+## The pause button, a finger's size (TapSize.LEAST).
+const PAUSE_SIZE := 22.0
 const HEADER := Color(0.04, 0.07, 0.11, 0.88)
 ## The touch standard's colours (issue #333): a finger with nothing to say,
 ## right, off, and the corner arrows of a spot to tap. The rings no longer
@@ -104,11 +106,13 @@ var demo := false:
 
 var _intro := {}
 var _intro_left := 0.0
+var _intro_time := INTRO_TIME   # how long the whole wait is (longer when a first lesson is, #1064)
 var _hold := 0.0        # how long this card holds (FIRST_HOLD the first time)
 var _hold_left := 0.0
 var _card_ready := false   # a controller's buttons were let go since the card came up
 var demo_skill := 10.0
 var _cpu: CpuPlayer = null   # plays the Demo
+var _demo_hands := DemoHands.new()   # and what its fingers look like (#1064)
 var _warn_left := 0.0
 var _flash_left := 0.0
 var _banner := ""
@@ -144,6 +148,7 @@ var look := "":
 		_apply_look()
 var _overlay: Control
 var _preview: ModePreview
+var _pause: Button
 var _banner_kind := ""    # the section banner's touch helper (issue #333)
 var _trails := {}         # touch index -> [[pad position, msec], ...] (Swipe modes)
 var _clock := FightClock.new()   # the fight's own clock: a frozen frame can't jump it (issue #449)
@@ -210,6 +215,19 @@ func _ready() -> void:
 	_preview = ModePreview.new()
 	_preview.visible = false
 	add_child(_preview)
+	# Pausing a fight by touch or with the mouse (#1064): a controller and the
+	# keyboard have Menu and P. Settings opens, with How to play on it.
+	_pause = Button.new()
+	_pause.flat = true
+	_pause.focus_mode = Control.FOCUS_NONE
+	_pause.set_meta("no_pad_focus", true)
+	_pause.tooltip_text = tr("Pause")
+	_pause.accessibility_name = tr("Pause")
+	_pause.size = Vector2(PAUSE_SIZE, PAUSE_SIZE)
+	_pause.visible = false
+	_pause.pressed.connect(func() -> void: if _pad() != null: _pad().open_settings())
+	_pause.draw.connect(_draw_pause)
+	add_child(_pause)
 	resized.connect(_layout)
 	_layout()
 
@@ -217,9 +235,11 @@ func _ready() -> void:
 ## Starts `new_mode`. With an intro ({"title", "body", "footer"}) the card
 ## shows first; play starts at the first touch on the box (or press, on a
 ## controller: _pad_card()), or by itself after
-## INTRO_TIME (a bar on the card fills to show when). With "hold" (seconds;
-## FIRST_HOLD the first time, see first_time_hold()), touches don't start it
-## until the hold is over. Without an intro, play continues straight away.
+## INTRO_TIME (a yellow border runs down round the card to show when). With
+## "hold" (seconds; FIRST_HOLD the first time, see first_time_hold()), touches
+## don't start it until the hold is over, and it doesn't start by itself
+## before the lesson on it has played through once (#1064). Without an intro,
+## play continues straight away.
 func play(new_mode: FightMode, intro := {}) -> void:
 	_cpu = null
 	_set_mode(new_mode)
@@ -229,6 +249,7 @@ func play(new_mode: FightMode, intro := {}) -> void:
 	_intro_left = INTRO_TIME if not intro.is_empty() else 0.0
 	_hold = clampf(float(intro.get("hold", 0.0)), 0.0, INTRO_TIME)
 	_hold_left = _hold
+	_intro_time = INTRO_TIME
 	_card_ready = false
 	# No help text on the card (issue #333): the preview shows the mode (one
 	# moving thing, #368); the hint stays as the card's description for screen
@@ -365,6 +386,21 @@ func holding() -> bool:
 	return _intro_left > 0.0 and _hold_left > 0.0
 
 
+## The first time, the fight doesn't start by itself before the lesson has
+## played through once (issue #1064; Deovandski, 2026-12-24: "never start by
+## itself before the lesson has played once"). Once the lesson knows how long
+## it takes, the wait grows to that; a slow phone gets the rest here.
+func _wait_for_lesson() -> void:
+	if _hold <= 0.0 or _preview.taught():
+		return
+	if _preview.lesson != null and _preview.lesson.ready():
+		var want := _intro_time - _intro_left + _preview.lesson.left() / maxf(AccessSettings.game_speed, 0.1)
+		if want > _intro_time + 0.05:
+			_intro_left += want - _intro_time
+			_intro_time = want
+	_intro_left = maxf(_intro_left, 0.05)
+
+
 ## How long the card for `key` (a mode id, or "land:<id>") should hold: the
 ## first time, FIRST_HOLD, and the save remembers it was seen ("seen_modes";
 ## a game over keeps it); after that, 0.
@@ -379,7 +415,7 @@ static func first_time_hold(save: Dictionary, key: String) -> float:
 
 ## How far the intro card's wait has gone, 0..1 (1: the fight starts).
 func intro_progress() -> float:
-	return clampf(1.0 - _intro_left / INTRO_TIME, 0.0, 1.0)
+	return clampf(1.0 - _intro_left / _intro_time, 0.0, 1.0)
 
 
 ## The top of the meter, in this control's coordinates: the scene above the
@@ -719,6 +755,9 @@ func _layout() -> void:
 	_view.size = box_rect().size
 	if _view.material is ShaderMaterial and (_view.material as ShaderMaterial).shader != null and (_view.material as ShaderMaterial).shader.resource_path == STYLE_SHADER:
 		(_view.material as ShaderMaterial).set_shader_parameter("px", _screen_scale())   # the look's dot matrix (#576)
+	if _pause != null:
+		var box := box_rect()
+		_pause.position = Vector2(box.end.x - PAUSE_SIZE + 3.0 if is_layout_rtl() else box.position.x - 3.0, box.position.y - PAUSE_SIZE)
 	if _preview != null:
 		var spot: Rect2 = _card_layout().preview
 		_preview.position = spot.position
@@ -772,6 +811,7 @@ func _process(delta: float) -> void:
 			mode.motion(_sensor.read(), _sensor.available())
 	if _intro_left > 0.0:
 		_intro_left -= delta
+		_wait_for_lesson()
 		_hold_left = maxf(_hold_left - delta, 0.0)
 		_pad_card()
 	elif _warn_left > 0.0:
@@ -837,8 +877,21 @@ func _step_skill(playing: FightMode, delta: float, fingers: Dictionary) -> float
 func _demo_input(delta: float) -> Dictionary:
 	if _cpu == null or _cpu.mode != mode or _cpu.skill != demo_skill:
 		_cpu = CpuPlayer.new(mode, demo_skill, Time.get_ticks_msec())
+		_demo_hands = DemoHands.new()
 	_report(_cpu.play(delta))
+	_demo_hands.tick(delta, _cpu)
 	return _cpu.fingers
+
+
+## The Demo's picture is the one the player in front of it would see, a
+## controller's buttons and all, though the CPU plays with fingers: the mode
+## is told so only while it's drawn (`on`), as in ModePreview.
+func _show_as_player(on: bool) -> void:
+	if not demo or mode == null:
+		return
+	var dev := LessonHands.device()
+	mode.on_buttons = on and LessonHands.on_buttons(dev)
+	mode.on_mouse = on and dev == "mouse"
 
 
 ## A banner line at `size`, made smaller one size at a time (never below 6)
@@ -1324,9 +1377,39 @@ func _draw() -> void:
 		if i == meter_current and meter_start > 0.0:
 			draw_rect(Rect2(seg.position + Vector2(roundf(seg.size.x * meter_start), 0), Vector2(1, seg.size.y)), Color(1, 1, 1, 0.3))
 		draw_rect(seg, Color("ffd166") if count > 1 and i == meter_current else Color("6fa3c0"), false, 1.0)
+	_pause.visible = can_pause() and _intro_left <= 0.0 and not switching()
 	if mode != null and _intro_left <= 0.0 and not switching():
 		_draw_header(box, bar)
 	_draw_clock(bar)   # after the header: its seconds sit on the header's end
+
+
+## Whether the pause button shows: a fight played by touch or with the mouse.
+func can_pause() -> bool:
+	var pad := _pad()
+	return pad != null and not pad.uses_buttons() and mode != null and not demo and not held
+
+
+## Two bars in the header strip. The button is a finger's size, but all of it
+## is above the box, so a press in the game never lands on it.
+func _draw_pause() -> void:
+	var at := Vector2(PAUSE_SIZE - 11.0 if is_layout_rtl() else 6.0, PAUSE_SIZE - 9.0)
+	for x: float in [0.0, 3.0]:
+		_pause.draw_rect(Rect2(at + Vector2(x, 0.0), Vector2(2.0, 7.0)), Color("ffd166") if _pause.is_hovered() or _pause.button_pressed else Color("f3e3b3"))
+
+
+## What How to play says about the game on now (HowToPlayPanel): its name and
+## its rules. A land game gives its own ("name", "hint" in play()'s intro);
+## it runs on a fish game's code.
+func how_to_play() -> Dictionary:
+	if mode == null:
+		return {}
+	var e := FightCatalog.entry(mode.id)
+	return {"name": str(_intro.get("name", tr(str(e.get("name", ""))))), "hint": str(_intro.get("hint", tr(str(e.get("hint", "")))))}
+
+
+## The box's look, for a lesson shown somewhere else.
+func dress(preview: ModePreview) -> void:
+	preview.set_look(_view.material, mode.look if mode != null else "")
 
 
 ## The fight box's header (issue #686; Deovandski: "standardize the text that
@@ -1346,6 +1429,11 @@ func _draw_header(box: Rect2, bar: Rect2) -> void:
 	var rtl := is_layout_rtl()
 	var start_x := strip.position.x + 3.0
 	var end_x := strip.end.x - 3.0
+	if _pause.visible:   # its icon is at the start of the strip (#1064)
+		if rtl:
+			end_x -= 11.0
+		else:
+			start_x += 11.0
 	if time_left >= 0.0 and time_limit > 0.0:   # room for the seconds at the end
 		var tw := font.get_string_size("0:00", HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x + 3.0
 		if rtl:
@@ -1413,7 +1501,9 @@ func _draw_box() -> void:
 	var rect := Rect2(Vector2.ZERO, _view.size)
 	_view.draw_rect(rect, box_colour())
 	if mode != null:
+		_show_as_player(true)
 		mode.draw_pad(_view, true)
+		_show_as_player(false)
 		# A fish's lore skill, and fog on foggy weather (#741), over the game.
 		if mode.fish_skill != null and not demo:
 			mode.fish_skill.draw(_view, mode.side, box_colour())
@@ -1421,10 +1511,6 @@ func _draw_box() -> void:
 			FishSkill.draw_fog(_view, mode.side, box_colour())
 	if mode != null:
 		_draw_touch_standard()
-		# The Demo's CPU player: a ring where each of its fingers plays.
-		if demo and _cpu != null:
-			for index in _cpu.fingers:
-				FightMode.ring(_view, _cpu.fingers[index], 5.0 if _gap > 0.0 else 9.0, FINGER, 2.0)
 		# The mouse helper's fingers (#520), in its own colour so the player
 		# tells them from their own.
 		if helper_on() and _helper != null:
@@ -1653,33 +1739,24 @@ func _draw_trails() -> void:
 			_view.draw_line(points[k - 1][0], points[k][0], Color(TAP, 0.7 * fade), 1.0 + 3.0 * fade)
 
 
-## Where the intro card's parts go (issues #333, #368): the title along the
-## top, the preview square in the middle, as big as the card allows, and a
-## caller's footer (energy left, a difficulty) above the start bar. The
-## preview is the card's one moving thing: its hand shows how the game is
-## touched, so there's no helper column beside it and no finger under the box.
+## Where the intro card's parts go (issues #333, #368, #1064): the title along
+## the top, the lesson's square in the middle, as big as the card allows, with
+## the hands that play it under it, and a caller's footer (energy left, a
+## difficulty) at the foot. The lesson is the card's one moving thing.
 func _card_layout() -> Dictionary:
 	var card := box_rect().grow(-6.0)
 	var has_footer := str(_intro.get("footer", "")) != ""
 	var top := card.position.y + 18.0
-	var bottom := card.end.y - (24.0 if has_footer else 12.0)
-	# A controller's fingers (issue #540): a row of glyphs over the footer.
-	var glyph_y := bottom - ButtonGlyph.H - 1.0
-	if pad_glyphs_shown():
-		bottom -= ButtonGlyph.H + 3.0
-	# Room under the square for the demo's finger: its gap (scaled like the
-	# square) and the hand itself, so it never covers the footer.
-	var gap_share := FightCatalog.gap(mode.id) / maxf(box_rect().size.x, 1.0) if mode != null else 0.0
-	var hand := 12.0
-	var side := floorf(maxf(minf(card.size.x - 12.0, (bottom - top - hand) / (1.0 + gap_share)), 8.0))
+	var bottom := card.end.y - (15.0 if has_footer else 4.0)
+	var side := 8.0 if mode == null else ModePreview.fits(mode, card.size.x - 12.0, bottom - top, box_rect().size.x)
 	var preview := Rect2(Vector2(floorf(card.get_center().x - side / 2.0), top), Vector2(side, side))
-	return {"card": card, "top": top, "bottom": bottom, "preview": preview, "footer_y": card.end.y - 15.0, "glyph_y": glyph_y}
+	return {"card": card, "top": top, "bottom": bottom, "preview": preview, "footer_y": card.end.y - 9.0}
 
 
 # --- A controller's fingers, drawn (issue #540) ---------------------------------------
 
 ## True while a controller or the keyboard plays this fight (not the Demo):
-## the intro card shows which stick and button each finger is, and resting
+## the intro card's lesson shows its sticks and buttons (#1064), and resting
 ## cursors carry their button.
 func pad_glyphs_shown() -> bool:
 	var pad := _pad()
@@ -1701,7 +1778,7 @@ func finger_glyphs(n: int) -> Array:
 			if mode.pad_shows_stick():
 				out.append_array(ButtonGlyph.named("lstick"))
 			for b in mode.pad_buttons():
-				out.append(ButtonGlyph.tex(["button", b]))
+				out.append(ButtonGlyph.for_button(b))
 		return out
 	if mode != null and not mode.pad_sides().is_empty():
 		# The left side's button and the right side's (#1059), no stick.
@@ -1714,32 +1791,12 @@ func finger_glyphs(n: int) -> Array:
 	return out
 
 
-## The intro card's row: each finger's stick and button, the fingers apart;
-## dim while the card holds (the fight can't start yet).
-func _draw_finger_glyphs(center_x: float, y: float) -> void:
-	var count := clampi(mode.max_fingers(), 1, 2)
-	var groups := []
-	var width := 0.0
-	for n in range(1, count + 1):
-		var g := finger_glyphs(n)
-		var w := 0.0
-		for t in g:
-			w += (t as Texture2D).get_width() + 1.0
-		groups.append([g, w - 1.0])
-		width += w - 1.0 + (8.0 if n > 1 else 0.0)
-	var x := roundf(center_x - width / 2.0)
-	var tint := Color(1, 1, 1, 0.45) if holding() else Color.WHITE
-	for i in groups.size():
-		var order: int = groups.size() - 1 - i if is_layout_rtl() else i   # finger 1 on the start side
-		for t in groups[order][0]:
-			_overlay.draw_texture(t, Vector2(x, roundf(y)), tint)
-			x += (t as Texture2D).get_width() + 1.0
-		x += 7.0
-
-
-## The hold's border: a thick yellow line round `rect`, `left` (0..1) of it
-## still there, shrinking clockwise from the top middle.
+## The countdown (#347, #1064; Deovandski, 2026-12-24: "Maybe officially make
+## it a border that counts down, yellow color?"): a thick yellow line round
+## `rect`, `left` (0..1) of it still there, shrinking clockwise from the top
+## middle over a dark track.
 func _draw_hold_border(rect: Rect2, left: float) -> void:
+	_overlay.draw_rect(rect, Color("3e2731"), false, 4.0)
 	var corners := [Vector2(rect.get_center().x, rect.position.y), Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y), rect.position, Vector2(rect.get_center().x, rect.position.y)]
 	var total := rect.size.x * 2.0 + rect.size.y * 2.0
 	var want := total * clampf(left, 0.0, 1.0)
@@ -1754,7 +1811,21 @@ func _draw_hold_border(rect: Rect2, left: float) -> void:
 		points.append(b)
 		want -= length
 	if points.size() > 1:
-		_overlay.draw_polyline(points, HOLD_COLOR, 3.0)
+		_overlay.draw_polyline(points, HOLD_COLOR, 4.0)
+
+
+## What starts the fight now, at the card's end corner, once it can start: the
+## button on a controller, else a small arrow that a touch or a click takes.
+func _draw_start(card: Rect2) -> void:
+	var at := Vector2(card.position.x + 11.0 if is_layout_rtl() else card.end.x - 11.0, card.end.y - 11.0)
+	var pad := _pad()
+	if pad != null and pad.uses_buttons():
+		var go := ButtonGlyph.for_action("ui_accept")
+		if go != null:
+			_overlay.draw_texture(go, (at - go.get_size() / 2.0).round())
+		return
+	var way := -1.0 if is_layout_rtl() else 1.0
+	_overlay.draw_colored_polygon(PackedVector2Array([at + Vector2(4.0 * way, 0.0), at + Vector2(-3.0 * way, -5.0), at + Vector2(-3.0 * way, 5.0)]), HOLD_COLOR)
 
 
 func _draw_overlay() -> void:
@@ -1763,51 +1834,39 @@ func _draw_overlay() -> void:
 	# The tailor's frame round the box (#632), outside the box's look.
 	if not land_frame:
 		BoxFrame.draw(_overlay, box_rect(), str(Styles.skin("frame").get("frame", "")))
+	_show_as_player(true)
 	_draw_finger_band()
+	# The Demo's hands: a finger, a mouse, a controller or the keyboard,
+	# whichever is in use (issues #333, #1064).
+	if demo and _cpu != null:
+		var box := box_rect()
+		var dev := LessonHands.device()
+		_overlay.draw_set_transform(box.position, 0.0, Vector2.ONE)
+		LessonHands.draw(_overlay, mode, LessonHands.set_out(mode, _demo_hands.hands(mode.center()), dev), dev, Rect2(0.0, box.size.y, box.size.x, FightCatalog.box_gap()), _gap, mode.time)
+		_overlay.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	_show_as_player(false)
 	# Hold to play's fingers (#541): a ring where each one plays, in the
 	# helper's purple, so the player sees what the setting does.
 	for index in _assisted:
 		FightMode.ring(_overlay, box_rect().position + (_assisted[index] as Vector2), 5.0, ASSIST, 2.0)
-	# The Demo's CPU fingers, drawn as a person's would be (issue #333).
-	if demo and _cpu != null:
-		var box := box_rect()
-		for index in _cpu.fingers:
-			var cursor: Vector2 = box.position + _cpu.fingers[index]
-			if _gap > 0.0:
-				_overlay.draw_line(cursor + Vector2(0, 6), cursor + Vector2(0, _gap), Color(FINGER, 0.9), 3.0)
-			TouchHelper.finger(_overlay, cursor + Vector2(0, _gap), _gap <= 0.0, 0.85)
 	var card := box_rect().grow(-6.0)
 	var now := Time.get_ticks_msec() / 1000.0
 	if _intro_left > 0.0:
 		var lay := _card_layout()
+		if _preview.size != lay.preview.size:   # another device in hand: a gap to show, or none (#1064)
+			_preview.position = lay.preview.position
+			_preview.size = lay.preview.size
 		_overlay.draw_rect(card, Color(0.04, 0.09, 0.14, 0.95))
-		_overlay.draw_rect(card, Color("ffd166"), false, 1.0)
 		FightMode.text(_overlay, Vector2(card.get_center().x, card.position.y + 10.0), str(_intro.get("title", "")), Color("ffd166"), 10)
 		# No help text (issue #333) and one thing moving (issue #368): the
-		# CPU playing it in the preview, a child drawn over this.
+		# lesson, a child drawn over this.
 		var footer := str(_intro.get("footer", ""))
 		if footer != "":
 			FightMode.text(_overlay, Vector2(card.get_center().x, lay.footer_y), footer, Color("9fc3d6"))
-		# A controller: which stick and button each finger is (issue #540).
-		# Glyphs, not help text (issue #333 keeps the card wordless).
-		if pad_glyphs_shown():
-			_draw_finger_glyphs(card.get_center().x, lay.glyph_y)
-		# The bar fills as the card waits; full, the fight starts by itself.
-		var bar := Rect2(card.position.x + 8.0, card.end.y - 7.0, card.size.x - 16.0, 3.0)
-		var pad := _pad()
-		if pad != null and pad.uses_buttons() and not holding():
-			# At the bar's end, the button that starts it now.
-			var go := ButtonGlyph.for_action("ui_accept")
-			bar.size.x -= go.get_width() + 2.0
-			_overlay.draw_texture(go, Vector2(bar.end.x + 3.0, roundf(bar.get_center().y - go.get_height() / 2.0) - 1.0))
-		_overlay.draw_rect(bar, Color("243447"))
-		_overlay.draw_rect(Rect2(bar.position, Vector2(bar.size.x * intro_progress(), bar.size.y)), Color("feae34"))
-		_overlay.draw_rect(bar, Color("5a6988"), false, 1.0)
-		# The first time, a thick yellow border runs down around the card
-		# while it holds (issue #347). No finger under the box (issue #368):
-		# far below the demo, it read as a second hand playing.
-		if holding():
-			_draw_hold_border(card.grow(1.0), _hold_left / maxf(_hold, 0.001))
+		# The wait runs down round the card; at its end the fight starts by itself.
+		_draw_hold_border(card.grow(1.0), 1.0 - intro_progress())
+		if not holding():
+			_draw_start(card)
 	elif _banner_left > 0.0:
 		# The banner: a large first line, any further lines (after "\n")
 		# smaller, and at a section change the touch helper beside it.
@@ -1826,14 +1885,14 @@ func _draw_overlay() -> void:
 		if helper > 0.0 and _banner == "":
 			strip = Rect2(card.get_center().x - helper / 2.0 - 4.0, strip.position.y, helper + 8.0, strip.size.y)
 			_overlay.draw_rect(strip, Color(0.04, 0.09, 0.14, 0.85))
-			TouchHelper.draw(_overlay, strip.grow(-2.0), _banner_kind, now)
+			LessonHands.banner(_overlay, strip.grow(-2.0), mode, _banner_kind, now)
 			return
 		_overlay.draw_rect(strip, Color(0.04, 0.09, 0.14, 0.85))
 		var text_x := strip.get_center().x
 		if helper > 0.0:
 			var rtl := is_layout_rtl()
 			var spot := Rect2(strip.end.x - helper - 2.0 if rtl else strip.position.x + 2.0, strip.position.y + 2.0, helper, strip.size.y - 4.0)
-			TouchHelper.draw(_overlay, spot, _banner_kind, now)
+			LessonHands.banner(_overlay, spot, mode, _banner_kind, now)
 			text_x += -helper / 2.0 if rtl else helper / 2.0
 		var y0 := strip.get_center().y - 11.0 * (lines.size() - 1) / 2.0
 		for i in lines.size():

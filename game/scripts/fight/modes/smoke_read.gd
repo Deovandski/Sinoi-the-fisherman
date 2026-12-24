@@ -69,6 +69,11 @@ func answer_rect(real: bool) -> Rect2:
 	return Rect2(Vector2(4.0 if real else side / 2.0 + 2.0, side - 24.0), Vector2(w, 20.0))
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"lit": [JOY_BUTTON_LEFT_SHOULDER if hands[0].at.x < side / 2.0 else JOY_BUTTON_RIGHT_SHOULDER] if hands[0].down else []}
+
+
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]
 

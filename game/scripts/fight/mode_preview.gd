@@ -1,41 +1,29 @@
 class_name ModePreview
 extends Control
-## The intro card's preview (issue #333, white paper chapter 14): the real
-## mode, played by the CPU player at full skill on its own small pad, drawn
-## at 1x, with a code-drawn finger showing what it does. It loops a few
-## seconds from the same seed, so every player sees the same clip, and makes
-## no sound and counts nothing.
+## A mini-game's lesson, drawn (issues #333, #1064; white paper chapter 14):
+## the real mode's picture, played by the CPU (Lesson: slowed down, one press
+## at a time, up to a success), and under it who plays it (LessonHands: a
+## finger, a mouse, a controller or the keyboard, whichever the player has in
+## hand; it changes at once when they pick up another). The intro card shows
+## it, and How to play (HowToPlayPanel). It makes no sound and counts nothing.
 ##
 ##   var preview := ModePreview.new()
 ##   add_child(preview)
 ##   preview.position = where; preview.size = Vector2(side, side)
-##   preview.show_mode(stage.mode, stage.pad_side())   # copies the mode: id, tuning, difficulty, hero
+##   preview.show_mode(stage.mode, stage.pad_side())   # copies the mode: id, tuning, hero
 ##
-## A mode can set "preview": {"warm": seconds} in data/fight_modes.json when
-## its play takes a while to get going (the first notes coming in), and
-## "speed" (1 by default) when the CPU's play is too quick to follow at full
-## speed (issue #381: Coral Spiral, Reef Slide and Knot Tying at half speed).
-## The clip then loops over the same stretch of play, so it runs longer.
+## The picture fills the control; the hands reach past it: LessonHands.STRIP
+## pixels below, plus the gap in a follow game on touch (below()).
 
-## Seconds played before the clip starts, and how long it loops.
-const WARM := 1.0
-const LOOP := 3.0
-const SEED := 7
+var lesson: Lesson
 
 var _source: FightMode
-var _mode: FightMode
-var _cpu: CpuPlayer
-var _t := 0.0
 var _box_side := 120.0
+var _side := 0.0       # the picture the lesson was made for
+var _look := ""
+var _time := 0.0
 var _pad: Control      # the mode's picture, clipped to the pad
-var _hands: Control    # the fingers, over it (they may reach past the pad)
-var _rest := Vector2(-1, -1)   # where the last finger lifted, to rest it there
-## A tap mode's press, shown a little longer than the CPU's quick tap, with a
-## ring that spreads from it (issue #364: "press one, then two").
-const PRESS_SHOW := 0.22
-var _press_at := Vector2.INF
-var _press_left := 0.0
-var _was_down := false
+var _hands: Control    # the hands, over it (they reach past the pad)
 
 
 func _ready() -> void:
@@ -53,139 +41,109 @@ func _ready() -> void:
 	add_child(_hands)
 
 
-## Starts previewing a copy of `source`, the mode the box is about to play
-## (`box_side` is the real box's size, to scale the gap). Null stops it.
+## Room the hands need under a picture of `side` pixels, for a game played in
+## a box of `box_side`.
+static func below(mode: FightMode, side: float, box_side: float) -> float:
+	if LessonHands.device() != "touch":
+		return LessonHands.STRIP
+	return LessonHands.STRIP + FightCatalog.gap(mode.id) * side / maxf(box_side, 1.0) + (LessonHands.HANGS if mode.uses_band() else 0.0)
+
+
+## The largest picture that fits `wide` x `tall` with that room under it.
+static func fits(mode: FightMode, wide: float, tall: float, box_side: float) -> float:
+	var fixed := below(mode, 0.0, box_side)
+	return floorf(maxf(minf(wide, (tall - fixed) / (1.0 + below(mode, 1.0, box_side) - fixed)), 8.0))
+
+
 ## The box's look (issue #576): its shader (or none) and its id, so the
 ## preview looks like the box it's showing.
-var _look := ""
-
-
 func set_look(material: Material, id: String) -> void:
 	_look = id
 	if _pad != null:
 		_pad.material = material
-	if _mode != null:
-		_mode.look = id
 
 
+## Starts teaching a copy of `source`, the mode the box is about to play
+## (`box_side` is the real box's size, to scale the gap). Null stops it.
 func show_mode(source: FightMode, box_side: float) -> void:
 	_source = source
 	_box_side = maxf(box_side, 1.0)
-	_restart()
+	_side = 0.0
+	lesson = null
+	_make()
 
 
-func _restart() -> void:
-	_t = 0.0
-	_mode = null
-	_cpu = null
-	_rest = Vector2(size.x / 2.0, size.y * 0.75)
-	_press_left = 0.0
-	_was_down = false
+func _make() -> void:
 	if _source == null or size.x < 8.0:
 		return
-	var tuning: Dictionary = _source.tuning.duplicate()
-	tuning["seed"] = SEED
-	var copy: FightMode = (_source.get_script() as GDScript).new()
-	copy.setup(_source.id, tuning, floorf(size.x), _source.difficulty)
-	copy.hero = _source.hero
-	copy.prize = _source.prize
-	copy.fish_art = _source.fish_art
-	copy.look = _look
-	_mode = copy
-	_cpu = CpuPlayer.new(_mode, 10.0, SEED)
-	var warm := float(FightCatalog.entry(_source.id).get("preview", {}).get("warm", WARM))
-	var step := 1.0 / 30.0
-	var played := 0.0
-	while played < warm:
-		_play(step)
-		played += step
+	_side = floorf(size.x)
+	var loops := lesson.loops if lesson != null else 0
+	lesson = Lesson.new(_source, _side)
+	lesson.loops = maxi(lesson.loops, loops)
 
 
-func _play(delta: float) -> void:
-	_cpu.play(delta)
-	_mode.step(delta, _cpu.fingers)
-	_mode.sounds.clear()
-	_mode.take_judgement()
+## True once the lesson has played through (or there's none to wait for).
+func taught() -> bool:
+	return _source == null or lesson != null and lesson.loops > 0
 
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree() or _source == null:
 		return
-	if _mode == null or _t >= LOOP:
-		_restart()
-		if _mode == null:
+	if lesson == null or floorf(size.x) != _side:
+		_make()
+		if lesson == null:
 			return
-	_t += delta * _speed()
-	_play(delta * FightCatalog.speed() * _speed())
-	_follow_hand(delta)
+	_time += delta
+	lesson.tick(delta * AccessSettings.game_speed)
 	_pad.queue_redraw()
 	_hands.queue_redraw()
-
-
-## How fast the clip plays (issue #381): the mode's "preview" "speed".
-func _speed() -> float:
-	if _source == null:
-		return 1.0
-	return clampf(float(FightCatalog.entry(_source.id).get("preview", {}).get("speed", 1.0)), 0.1, 2.0)
 
 
 func _draw_pad() -> void:
 	var ground := FightCatalog.ground(_source.id) if _source != null else Color(0, 0, 0, 0)
 	_pad.draw_rect(Rect2(Vector2.ZERO, _pad.size), ground if ground.a > 0.0 else Color("1b3a4b"))   # a land engine's ground (#733)
-	if _mode == null:
+	if lesson == null or lesson.mode == null:
 		return
-	_mode.draw_pad(_pad, true)
-	if FightCatalog.kind(_mode.id) == "tap":
-		for t in _mode.targets():
-			TouchHelper.corner_arrows(_pad, t.at, float(t.radius), TouchHelper.GOLD)
+	var mode := lesson.mode
+	var dev := LessonHands.device()
+	mode.look = _look
+	# The picture as this player will see it. Only while it's drawn: the CPU
+	# plays the copy with fingers, whatever the player uses.
+	mode.on_buttons = LessonHands.on_buttons(dev)
+	mode.on_mouse = dev == "mouse"
+	mode.draw_pad(_pad, true)
+	if FightCatalog.kind(mode.id) == "tap" and not mode.dpad() and not (mode.on_buttons and not mode.pad_buttons().is_empty()):
+		for t in mode.targets():
+			if t.has("zone"):
+				TouchHelper.zone_light(_pad, t.zone, mode.time)
+			else:
+				TouchHelper.corner_arrows(_pad, t.at, float(t.radius), TouchHelper.GOLD)
+	mode.on_buttons = false
+	mode.on_mouse = false
 
 
-## In a tap mode, between taps the finger glides to the target that's due
-## next and waits over it, so the clip shows the order: to 1, press, to 2,
-## press (issue #364). A press stays on screen for PRESS_SHOW seconds.
-func _follow_hand(delta: float) -> void:
-	_press_left = maxf(_press_left - delta, 0.0)
-	var down := not _cpu.fingers.is_empty()
-	if down and not _was_down:
-		_press_at = _cpu.fingers.values()[0]
-		_press_left = PRESS_SHOW
-	_was_down = down
-	if down or FightCatalog.kind(_mode.id) != "tap" or _press_left > 0.0:
-		return
-	var next := _mode.targets()
-	if next.is_empty():
-		return
-	var to: Vector2 = next[0].at
-	if _rest.x < 0.0:
-		_rest = to
-	_rest = _rest.lerp(to, clampf(delta * 7.0, 0.0, 1.0))
-
-
-## The CPU's fingers, the way the fight box shows a person's: a cursor and a
-## line down to the finger in a gap mode, a ring round the fingertip without.
 func _draw_hands() -> void:
-	_hands.draw_rect(Rect2(Vector2.ZERO, _hands.size), Color("6fa3c0"), false, 1.0)
-	if _mode == null:
+	var box := Rect2(Vector2.ZERO, size)
+	if lesson == null or lesson.mode == null:
+		_hands.draw_rect(box, Color("6fa3c0"), false, 1.0)
 		return
-	var gap := FightCatalog.gap(_mode.id) * size.x / _box_side
-	var kind := FightCatalog.kind(_mode.id)
-	# Between taps the finger rests where it last was, just above the pad,
-	# so a tap mode's clip isn't empty between its taps.
-	if _press_left > 0.0 and _press_at != Vector2.INF:
-		# The press: a ring spreading from the fingertip.
-		var k := 1.0 - _press_left / PRESS_SHOW
-		FightMode.ring(_hands, _press_at, 3.0 + 9.0 * k, Color(TouchHelper.GOLD, 1.0 - k), 1.0)
-	if _cpu.fingers.is_empty() and _press_left > 0.0 and gap <= 0.0:
-		TouchHelper.finger(_hands, _press_at, true)
-	elif _cpu.fingers.is_empty():
-		TouchHelper.finger(_hands, _rest + Vector2(0.0, 6.0 + gap), false, 0.6)
-	for index in _cpu.fingers:
-		_rest = _cpu.fingers[index]
-		var at: Vector2 = _cpu.fingers[index]
-		if gap > 0.0:
-			var color := TouchHelper.GREEN if kind == "follow" else TouchHelper.WHITE
-			_hands.draw_line(at + Vector2(0.0, 5.0), at + Vector2(0.0, gap), Color(color, 0.9), 3.0)
-			FightMode.ring(_hands, at, 4.0, color, 2.0)
-			TouchHelper.finger(_hands, at + Vector2(0.0, gap))
-		else:
-			TouchHelper.finger(_hands, at, true)
+	if lesson.fade > 0.0:
+		_hands.draw_rect(box, Color(0.04, 0.09, 0.14, lesson.fade))
+	var won := lesson.finished or lesson.good > 0.0
+	_hands.draw_rect(box, FightMode.GREEN if won else Color("6fa3c0"), false, 2.0 if won else 1.0)
+	var mode := lesson.mode
+	var dev := LessonHands.device()
+	mode.on_buttons = LessonHands.on_buttons(dev)   # Depth Lane's Hold is only drawn for touch
+	mode.on_mouse = dev == "mouse"
+	var hands := LessonHands.set_out(mode, lesson.hands(), dev)
+	var gap := FightCatalog.gap(mode.id) * size.x / _box_side if dev == "touch" else 0.0
+	LessonHands.draw(_hands, mode, hands, dev, Rect2(0.0, size.y, size.x, LessonHands.STRIP), gap, _time)
+	mode.on_buttons = false
+	mode.on_mouse = false
+	if won:
+		# The tick: that went well.
+		var at := Vector2(size.x - 9.0, 9.0)
+		_hands.draw_circle(at, 7.0, Color("181425"))
+		_hands.draw_circle(at, 6.0, FightMode.GREEN)
+		_hands.draw_polyline(PackedVector2Array([at + Vector2(-3, 0), at + Vector2(-1, 2.5), at + Vector2(3, -2.5)]), Color("181425"), 2.0)

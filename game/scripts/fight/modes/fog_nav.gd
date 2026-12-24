@@ -39,6 +39,11 @@ func _start() -> void:
 	_next_flash = 0.6
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"stick": Vector2(clampf((hands[0].at.x - side / 2.0) / (side * 0.35), -1.0, 1.0), 0.0)}
+
+
 func pad_stick_only() -> bool:
 	return true
 

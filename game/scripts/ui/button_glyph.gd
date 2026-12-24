@@ -148,6 +148,18 @@ static func for_action(action: String, device := "", in_style := "") -> Texture2
 	return tex(list[0], in_style) if not list.is_empty() else null
 
 
+## The glyph for a game's own button (FightMode.pad_buttons(), the face
+## buttons): the controller's, or on the keyboard the key that plays it (#1064).
+static func for_button(button: int, in_style := "") -> Texture2D:
+	var pad := _pad()
+	if pad != null and str(pad.kind) == "keys":
+		if PadInput.FACE_KEYS.has(button):
+			return tex(PadInput.FACE_KEYS[button], in_style)
+		if PadInput.BUTTON_KEYS.has(button):
+			return tex(PadInput.BUTTON_KEYS[button][0], in_style)
+	return tex(["button", button], in_style)
+
+
 ## The glyph for the left (1) or right (2) side of a two-sided game (issue
 ## #1059; Deovandski: "it's using a and R1 when it's supposed to be L1 and
 ## R1"): finger 1's and finger 2's shoulder button when they have it, else the

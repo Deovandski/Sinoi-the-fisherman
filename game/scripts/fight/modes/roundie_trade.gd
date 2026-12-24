@@ -94,6 +94,12 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 var _pad_out := 0.0
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	var way: Vector2 = hands[0].goal - hands[0].start
+	return {"dpad": (Vector2(signf(way.x), 0.0) if absf(way.x) > absf(way.y) else Vector2(0.0, signf(way.y))) if hands[0].down else Vector2.ZERO}
+
+
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT]
 

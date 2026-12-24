@@ -52,6 +52,11 @@ func green() -> Vector2:
 	return Vector2(num("green_low", 0.35), num("green_high", 0.7))
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"stick": Vector2(0.0, clampf((hands[0].at.y - side * 0.6) / (side * PAD_RANGE), -1.0, 1.0)) if hands[0].down else Vector2.ZERO}
+
+
 ## A controller (#600): the stick alone.
 func pad_stick_only() -> bool:
 	return true

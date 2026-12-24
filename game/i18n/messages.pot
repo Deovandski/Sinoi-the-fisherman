@@ -2780,6 +2780,7 @@ msgstr ""
 #: scripts/ui/bait_panel.gd
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/fish_popup.gd
+#: scripts/ui/how_to_play_panel.gd
 #: scripts/ui/money_info.gd
 #: scripts/ui/settings_panel.gd
 #: scripts/ui/sinoi_panel.gd
@@ -6497,6 +6498,10 @@ msgstr ""
 msgid "How she is, and gifts for her from your backpack."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "How to play"
+msgstr ""
+
 #: scripts/ui/dev_mode_header.gd
 msgid "Howdy there partner!"
 msgstr ""
@@ -9350,6 +9355,10 @@ msgstr ""
 
 #. data/calendar.json: month (a name: written by sound)
 msgid "Paulin"
+msgstr ""
+
+#: scripts/fight/fight_stage.gd
+msgid "Pause"
 msgstr ""
 
 #: scripts/scenery_test.gd

@@ -91,6 +91,11 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	return 0.0
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"stick": Vector2(hands[0].tilt.x, 0.0), "lit": [JOY_BUTTON_A] if hands[0].lifted else []}
+
+
 ## A controller (#592): the stick slides the net, A lifts it.
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_A]

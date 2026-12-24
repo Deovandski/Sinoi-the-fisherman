@@ -306,17 +306,24 @@ func has_autoplay() -> bool:
 	return true
 
 
-func autoplay(_delta: float) -> Dictionary:
+## It drags from the ball as a person would (#1064), in
+## "bot_drag" seconds: a lesson takes its time (lessons.json).
+func autoplay(delta: float) -> Dictionary:
 	if turn != Turn.SINOI:
 		return {}
 	var s := shooter()
 	var from: Vector2 = s.at
 	var at: Vector2 = from + (_best_target(from) - from).normalized() * REACH
 	if not aiming:
-		return {"touches": [[0, at, true]]}
-	if aim.distance_to(at - from) < 3.0:
+		_bot_drag = 0.0
+		return {"touches": [[0, from, true]]}
+	_bot_drag = minf(_bot_drag + delta / maxf(num("bot_drag", 0.0), 0.001), 1.0)
+	if _bot_drag >= 1.0 and aim.distance_to(at - from) < 3.0:
 		return {"touches": [[0, at, false]]}
-	return {"fingers": {0: at}}
+	return {"fingers": {0: from.lerp(at, _bot_drag)}}
+
+
+var _bot_drag := 0.0
 
 
 func targets() -> Array:

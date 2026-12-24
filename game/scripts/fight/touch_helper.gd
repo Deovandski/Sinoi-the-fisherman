@@ -23,19 +23,20 @@ const LOOP := 1.6
 
 
 ## A pixel finger pointing up with its tip at `tip`, the hand below it.
-## `pressed` adds a ring round the tip.
-static func finger(canvas: CanvasItem, tip: Vector2, pressed := false, alpha := 1.0) -> void:
+## `pressed` adds a ring round the tip; `left` draws the other hand (Left-handed
+## layout, #1064).
+static func finger(canvas: CanvasItem, tip: Vector2, pressed := false, alpha := 1.0, left := false) -> void:
 	tip = tip.round()
 	var w := 7.0
 	var body := Rect2(tip + Vector2(-w / 2.0, 0.0), Vector2(w, 16.0))
-	var palm := Rect2(tip + Vector2(-w / 2.0 - 3.0, 15.0), Vector2(w + 9.0, 8.0))
+	var palm := Rect2(tip + Vector2(-w / 2.0 - (6.0 if left else 3.0), 15.0), Vector2(w + 9.0, 8.0))
 	canvas.draw_rect(body.grow(1.0), Color(LINE, alpha))
 	canvas.draw_rect(palm.grow(1.0), Color(LINE, alpha))
 	canvas.draw_rect(body, Color(SKIN, alpha))
 	canvas.draw_rect(palm, Color(SKIN, alpha))
 	canvas.draw_rect(Rect2(body.position + Vector2(1.0, 1.0), Vector2(w - 2.0, 4.0)), Color(NAIL, alpha))
 	canvas.draw_rect(Rect2(body.position + Vector2(0.0, 9.0), Vector2(w, 1.0)), Color(SKIN_DARK, alpha))
-	canvas.draw_rect(Rect2(palm.position + Vector2(w + 3.0, 0.0), Vector2(1.0, 5.0)), Color(SKIN_DARK, alpha))
+	canvas.draw_rect(Rect2(palm.position + Vector2(5.0 if left else w + 3.0, 0.0), Vector2(1.0, 5.0)), Color(SKIN_DARK, alpha))
 	if pressed:
 		FightMode.ring(canvas, tip, 4.0, Color(WHITE, 0.8 * alpha), 1.0)
 

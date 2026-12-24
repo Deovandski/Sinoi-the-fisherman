@@ -127,7 +127,7 @@ func has_autoplay() -> bool:
 
 ## Aim for the nearest sack where it will be when the bone gets there, hold
 ## a moment, then let go.
-func autoplay(_delta: float) -> Dictionary:
+func autoplay(delta: float) -> Dictionary:
 	if not bones.is_empty():
 		return {}
 	var flight := 0.9   # long enough that the bone comes down into the mouth
@@ -139,11 +139,18 @@ func autoplay(_delta: float) -> Dictionary:
 	var d := best - hand()
 	var v := Vector2(d.x / flight, (d.y - 0.5 * GRAVITY * flight * flight) / flight)
 	var pull := (v / num("power", 4.0)).limit_length(REACH)
+	# From his hand, as a person would drag (#1064), in
+	# "bot_drag" seconds: a lesson takes its time (lessons.json).
 	if not aiming:
-		return {"touches": [[0, hand() + pull, true]]}
-	if aim.distance_to(pull) < 3.0:
+		_bot_drag = 0.0
+		return {"touches": [[0, hand(), true]]}
+	_bot_drag = minf(_bot_drag + delta / maxf(num("bot_drag", 0.0), 0.001), 1.0)
+	if _bot_drag >= 1.0 and aim.distance_to(pull) < 3.0:
 		return {"touches": [[0, hand() + pull, false]]}
-	return {"fingers": {0: hand() + pull}}
+	return {"fingers": {0: hand() + pull * _bot_drag}}
+
+
+var _bot_drag := 0.0
 
 
 func targets() -> Array:
