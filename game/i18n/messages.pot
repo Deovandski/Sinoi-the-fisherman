@@ -2649,6 +2649,10 @@ msgstr ""
 msgid "Champion"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Change the looks bought at the tailors here, on any screen."
+msgstr ""
+
 #: scripts/art/asset_catalog.gd
 msgid "Characters"
 msgstr ""
@@ -6612,6 +6616,7 @@ msgid "In town"
 msgstr ""
 
 #: scripts/style_shop_screen.gd
+#: scripts/ui/settings_panel.gd
 msgid "In use"
 msgstr ""
 
@@ -8455,6 +8460,10 @@ msgstr ""
 
 #: scripts/ui/competition_panel.gd
 msgid "No legend landed in time."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr ""
 
 #: scripts/album_screen.gd
@@ -10394,6 +10403,15 @@ msgstr ""
 
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Rumble shakes your controller for a bite, a snapped line and a catch."
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+#, c-format
+msgid "Rumble: %s"
 msgstr ""
 
 #: scripts/bot_test.gd
@@ -14632,6 +14650,10 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "Want a language added?"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Wardrobe"
 msgstr ""
 
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)

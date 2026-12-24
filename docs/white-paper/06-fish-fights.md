@@ -1,6 +1,6 @@
 # 06 — Fish fights (sections)
 
-Recorded November 22, 2026 from Deovandski's brief in [issue #16](https://github.com/Deovandski/Sinoi-the-fisherman/issues/16). **Status: prototype to playtest.** The fish and their numbers are placeholders; the structure (sections, a mode and a difficulty range each) is Deovandski's direction.
+Recorded November 22, 2026 from Deovandski's brief in [issue #16](https://github.com/Deovandski/Sinoi-the-fisherman/issues/16). **Status: built, being playtested.** The numbers are still being tuned; the structure (sections, a mode and a difficulty range each) is Deovandski's direction.
 
 ## The brief
 
@@ -20,7 +20,7 @@ Recorded November 22, 2026 from Deovandski's brief in [issue #16](https://github
   - `bell`: difficulty rises to the high end halfway through the segment and eases back to the low end, for fish that burn out (Magatum for now).
 - **A strong section carries over** (decided by Deovandski, 2026-11-22). Finishing a section hands the next one a head start of up to `carry_max` (25% of the segment), scaled by the accuracy of the section just finished: nothing at or below `carry_threshold` (50%), the full head start at 100%. The banner says so ("Strong finish! Head start +20%"). Why: it rewards a good section right away (a hit of dopamine), and makes catch streaks easier to keep while chasing harder fish.
 - **Streak:** catches in a row, kept across fish (so a streak can be carried to a harder fish) and reset by an escape. The stats row shows it, the catch banner shows the best, and it's saved.
-- **No extra forgiveness in later sections** (decided by Deovandski, 2026-11-22). The game keeps **walls of difficulty**: a region harder than the player's gear should push them to buy better rods and tackle. Players who are good enough can still crank through, helped by carry-over. See the difficulty ladder in [chapter 02](02-design-direction.md#difficulty-ladder).
+- **No extra forgiveness in later sections** (decided by Deovandski, 2026-11-22). The game keeps **walls of difficulty**: a region harder than the player's gear should push them to buy better rods and reels. Players who are good enough can still crank through, helped by carry-over. See the difficulty ladder in [chapter 02](02-design-direction.md#difficulty-ladder).
 
 ## What a catch earns
 
@@ -81,18 +81,18 @@ Every fish is in [`game/data/fish.json`](../../game/data/fish.json), easiest fir
 
 ## The fish so far
 
-All four existed before as the Cast button's placeholder catches. Their sections are a first pass, themed on the real fish they're named after.
+The game's first eight fish. The first four began as the Cast button's placeholder catches. This table and the one for the World Lore's fish were last matched to the game on 2026-12-24; `game/data/fish.json` and the website's Field guide always have today's fights and prices.
 
 | Fish | Based on | Region | Sections (difficulty 0–10) | Curve | Pearls | Size (cm) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Karkoi | carp (Karpfen + koi) | Deltacross | Slide Guide 1–3 | climb | 2–5 | 25–80 |
-| Bagnazu | catfish (bagre + namazu) | Sanbi swamps | Cast Length 2–4, Reel Spin 3–5 | climb | 2–6 | 30–120 |
-| Magatum | tuna (maguro + atum) | Fostwater | Slingshot Cast 3–5, Wave Ride 4–6, Tap Tempo 4–6 | bell | 3–8 | 60–200 |
-| Sanbi (canon) | #HusbandOutWorld | Sanbi Kingdom: young by the shore, adult in the ocean | Wake Trail 5–7, Beat Notes 5–7, Shake 3–5, Twin Drift 6–8 | climb | 10–25 | 40–90 (placeholder) |
-| Fihi (canon) | #HusbandOutWorld (a platypus-eel) | Lukewarm Lake | Shadow Taps 4.5–7, Tap Tempo 5.5–8, Reel Spin 6.5–9 | climb | 8–20 | 80–300 |
-| Ptaina (canon) | #HusbandOutWorld (a black drum) | the ocean, anywhere | Shake 4–6, Depth Lane 4–6, Reel Spin 5–7 | climb | 4–80 | 50–120 |
-| Sabala | mackerel (saba + cavala) | Sanbi Kingdom | Slide Guide 0.5–2 | climb | 2–6 | 20–45 |
-| Dock Sanbi ("Rock Sanbi") | an offshoot of the Sanbi (World Lore Q&A Q9) | Sanbi Dockyard | Wake Trail 1–2.5, Shake 1–2.5 | climb | 1–4 | 25–45 |
+| Karkoi | carp (Karpfen + koi) | Freeish Bay, Forkwaters and Lukewarm Lake | Slide Guide 1–3, Fish Catch Fish 1–2.5 | climb | 2–5 | 25–80 |
+| Bagnazu | catfish (bagre + namazu) | Cruro Swamps and Forkwaters | Cast Length 2–4, Reel Spin 3–5, Lean and Drag 3–5, Net It 3–5 | climb | 2–6 | 30–120 |
+| Magatum | tuna (maguro + atum) | Sanbi Bay and Aldemeri Reach | Slingshot Cast 3–5, Wave Ride 4–6, Pump and Reel 4–6, Net It 4–6 | bell | 10–400 | 60–200 |
+| Sanbi (canon) | #HusbandOutWorld | Sanbi Bay and Aldemeri Reach: young by the shore, adult in the ocean | Wake Trail 5–7, Fake Lips 5–7, Shake 3–5, Twin Drift 6–8, Net It 6–8 | climb | 10–25 | 40–110 |
+| Fihi (canon) | #HusbandOutWorld (a platypus-eel) | Lukewarm Lake and the Tolerideme Sea | Shadow Taps 4.5–7, Harpoon Swing 5.5–8, Chum Line 6.5–9, Net It 6.5–9 | climb | 8–20 | 80–300 |
+| Ptaina (canon) | #HusbandOutWorld (a black drum) | Deep ocean, near the deltas | Shake 4–6, Depth Lane 4–6, Reel Spin 5–7, Net It 5–7 | climb | 4–80 | 50–120 |
+| Sabala | mackerel (saba + cavala) | Sanbi Kingdom | Slide Guide 0.5–2 | climb | 1–2 | 20–45 |
+| Dock Sanbi ("Rock Sanbi") | an offshoot of the Sanbi (World Lore Q&A Q9) | Sanbi Dockyard | Fake Lips 1–2.5, Shake 1–2.5 | climb | 1–4 | 25–45 |
 
 **Easier fish at the start** (Deovandski, 2026-12-04, [#45](https://github.com/Deovandski/Sinoi-the-fisherman/issues/45): "a new variant of the Sanbi fish, like a smaller version of it… more compatible with the pearl rods. We need to ensure some easier fish in Sanbi Kingdom as well. Especially during the day. Since that is the start place"). The Sanbi itself is one of the hardest fights in the game, and the first fish a new player meets. Two light, easy fish now bite in the Sanbi Kingdom: **Sabala**, a striped mackerel, by day on the shore and at sea (Sanbi, Tastyleaf, Triangle, Endlessfog; it bites a little more often than most), and the **Dock Sanbi**, a small Sanbi of the docks, by day and night on the shore (Sanbi, Tastyleaf, Triangle). Both are first in `fish.json` ("easiest first"); the numbers and the mock art are Claude's.
 
@@ -127,38 +127,38 @@ All four existed before as the Cast button's placeholder catches. Their sections
   - **One source** ([#998](https://github.com/Deovandski/Sinoi-the-fisherman/issues/998); Deovandski, 2026-12-21: "pull from HusbandOutWorld and update the game accordingly"): the waters aren't written in `fish.json` any more. `tools/habitats.py` copies HusbandOutWorld's `content/habitats.json` (where every Fauna, Flora and Beasts entry lives: `main`, and `also`, "also found, fewer, sometimes") into `game/data/habitats.json`, and `FishCatalog` gives each fish the waters of its lore `main` when the game loads. What the game adds on top stays in `fish.json` and `habitats.py --check` (CI) lists it: `places` (the Dock Sanbi, the Sabala and the Sanbi), `habitat_add` (a water at full bite that the lore's `main` doesn't name: the Magatum's and the Bagnazu's Q18 waters, the Piratu's Shared Delta, the Rakili's Flatland Lakes) and `habitat_lore: false` (the Ptaina, for now). The Kumurso gains the Hifuna Lakes, which no spot fishes.
   - **Also found, fewer** ([#996](https://github.com/Deovandski/Sinoi-the-fisherman/issues/996); Deovandski, 2026-12-21: "yes. For the world map chips, only where the f given is most prevalent it will appear. That way we avoid preventing showing too many chips."): a fish also bites in its lore `also` waters (the waters touching its own, HusbandOutWorld ruling L6) at a third of its usual bite (`waters.json` `also`, `FishCatalog.habitat_bite()`). The Magatum's coast and open sea and the Bagnazu's Fost Run drop to that rate; the Sabala and the Sanbi leave `places` for the lore's waters (so a Sanbi now and then at Forway, Sandwich and Cocona Island, and fewer in Triangle's and Tastyleaf's farther zones); the Fihi went into the Tolerideme Sea as an `also` water (HusbandOutWorld #490, by Deovandski's rule of 2026-12-22: "The game needs to obey the world lore always, if there is something discrepant we will need to fix on HusbandOutWorld"), and then became a home water there, at its full bite beside Lukewarm Lake (Deovandski, 2026-12-22: "Yes for Fihi."; HusbandOutWorld #491, [#1015](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1015)). The world map's fish, the Journal's fish map and water chips and Fish sense show only where a fish lives (`FishCatalog.at_place()`); a water it is only also found in shows as a gold chip once he has caught it there.
   - **The delta fish** ([#997](https://github.com/Deovandski/Sinoi-the-fisherman/issues/997); HusbandOutWorld ruling L13; Deovandski, 2026-12-21: "sure"): the **Ptaina** lives in Deltamouth and the Shared Delta, so it bites from Deltacross's river spot too (`waters` gains `river`), and is also found, fewer, in every other sea and the Forkwaters; it still leans to Deltamouth. The **Piratu** lives in the Cruro Swamps and only at the Shared Delta's mouth by Deltacross (the lore's `delta-mouth`, a land-side area), pinned to Deltacross's spot with `spots`, as the Bagnazu is to End Lake: never upstream.
-- **Not in yet:** the **Gufajira** ("it can't be caught with a rod: whalers hunt it, rarely"), and three fish whose waters Sinoi never goes near (`off_limits` in `places.json`): the **Rakili** (Midridge Ponds, by Sundeath), the **Salauo** (Boiling Lake, Endlessboil) and the **Kumurso** (Hifuna's lakes and the top of Lukewarm Lake, by Fuhrair). Their art is drawn, for the day they come in. The **Lyngame** is always young ("the big ones are left alone"). Each has a Hash variant (below).
+- **Not in yet:** the **Gufajira** ("it can't be caught with a rod: whalers hunt it, rarely"). The **Rakili**, the **Salauo** and the **Kumurso** waited here too, until [#708](https://github.com/Deovandski/Sinoi-the-fisherman/issues/708) brought them in. The **Lyngame** is always young ("the big ones are left alone"). Each has a Hash variant (below).
 - **Fish sense** reveals more than one fish a point now (one a point would take more points than the game's 35): see the Hash filter below.
 - **Prototype art:** `tools/mock_art.py` draws all 30 at 12, 16 and 32 px (`draw_lore_fish()`), working from Claude's prototype renders on the `prototype/lore-fish-renders` branch (reference only, never for `main`) and the lore entries. They show as AI placeholders in Debug › Assets, for MorningSaph to comb over; her art comes first, as always.
 
 | Fish | Waters (World Lore) | Spots | When | Sections (difficulty 0–10) | Pearls | Size (cm) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Hotasol | Freeish Bay, Forkwaters, Lukewarm Lake | lake, river | day | Scale Colours 0.5–2 | 1–2 | 10–25 |
-| Galokamp | Deltamouth, Sanbi Bay | shore, ocean | day | Reef Slide 1–2.5 | 1–1 | 6–15 |
-| Tobilula | Newland Crossing, Aldemeri Reach, Eastreach | ocean | day | Leap Run 1–2.5 | 1–2 | 15–35 |
-| Kasabodi | Ganyrami Bay | shore, ocean | day | Crab Thieves 1–2.5 | 1–3 | 10–25 |
-| Piraspa | Cruro Swamps, Forkwaters | river | day | River Run 1.5–3 | 1–3 | 15–30 |
-| Tainhamu | Sanbi Bay, Midwater | shore | day | Slide Guide 1.5–3, Shake 1.5–3 | 2–5 | 30–70 |
-| Trutawa | Tolerideme Sea, Fost Run | lake, river | day | Leap Run 2–4 | 3–9 | 30–70 |
-| Topiela | Cruro Swamps, Lukewarm Lake | river, lake | night | Current Crossing 2–4 | 2–5 | 30–70 |
+| Hotasol | Freeish Bay, Forkwaters, Lukewarm Lake | lake, river | day | Four Rods 0.5–2 | 1–2 | 10–25 |
+| Galokamp | Deltamouth, Sanbi Bay | shore, ocean | day | Twin Drift 1–2.5 | 1–1 | 6–15 |
+| Tobilula | Newland Crossing, Aldemeri Reach, Eastreach | ocean | day | Leap Run 1–2.5, Net Sweep 1–2.5 | 1–2 | 15–35 |
+| Kasabodi | Ganyrami Bay | shore, ocean | day | Off the Rocks 1–2.5, Glow Spear 1–2.5 | 1–3 | 10–25 |
+| Piraspa | Cruro Swamps, Forkwaters | river | day | Four Rods 1.5–3 | 1–3 | 15–30 |
+| Tainhamu | Sanbi Bay, Midwater | shore | day | Slide Guide 1.5–3, Shake 1.5–3, Fish Catch Fish 1.5–3 | 2–5 | 30–70 |
+| Trutawa | Tolerideme Sea, Fost Run | lake, river | day | Leap Run 2–4, Glow Spear 2–4 | 3–9 | 30–70 |
+| Topiela | Cruro Swamps, Lukewarm Lake | river, lake | night | Wake Trail 2–4 | 2–5 | 30–70 |
 | Ambiru | Stormwater, Otherside Strait | ocean | day | Wave Ride 2.5–4.5 | 3–8 | 25–55 |
 | Zanfuku | Blood Lakes, Sweetlake | lake, river | night | Ice Jig 2.5–4.5, Leap Run 3–5 | 3–10 | 30–90 |
-| Nutaranha | Midwater, Otherside Strait, Newland Crossing | ocean | night | Spinning Snag 3–5, Deep Drop 3.5–5.5 | 3–10 | 50–120 |
-| Luchuka | Forkwaters, Freeish Bay | river | day | Weed Cut 3–5, Net Sweep 3.5–5.5 | 4–25 | 50–140 |
-| Ormorea | Midwater, Otherside Strait | shore, ocean | night | Coral Spiral 3.5–5.5, Knot Tying 4–6 | 6–40 | 100–250 |
-| Seijau | Whiteland Sea | ocean | day and night | Ice Jig 3.5–5.5, Line Guard 4–6 | 8–70 | 60–180 |
-| Tarukapa | Forkwaters, Freeish Bay | river | day and night | Reel Spin 4–6, Current Crossing 4–6 | 10–40 | 50–120 |
-| Rusiara | Sweetlake, Freeish Bay | lake, river | night | Leap Run 4–6, Beat Notes 4.5–6.5 | 20–80 | 60–140 |
-| Selazara | Fogwater, Whiteland Sea | ocean | day | Wave Ride 4–6, Twin Drift 4.5–6.5 | 30–120 | 100–200 |
-| Nykuma | Blood Lakes, Tolerideme Sea | lake, river | night | Knot Tying 4–6, Deep Drop 4.5–6.5 | 30–120 | 150–250 |
-| Serrame | Midwater, Eastreach | ocean | day | Wave Ride 4–6, Line Guard 4.5–6.5, Harpoon Swing 5–7 | 20–150 | 100–300 |
-| Samiena | Badwater, Eastreach | shore, ocean | night | Harpoon Swing 4.5–6.5, Line Guard 5–7 | 10–60 | 150–350 |
-| Dugoshi | Ganyrami Bay, Midwater | shore, ocean | day | Weed Cut 4.5–6.5, Shake 4.5–6.5, Wake Trail 5–7 | 50–250 | 150–300 |
-| Medgarupa | Otherside Strait, Aldemeri Reach | ocean | day | Reef Slide 4.5–6.5, Depth Lane 5.5–7.5, Shake 4–6 | 30–250 | 100–250 |
-| Botoruka | Shared Delta, Forkwaters, Deltamouth | river, ocean | day and night | Scale Colours 4.5–6.5, Shadow Taps 5–7, Depth Lane 5–7 | 40–150 | 150–250 |
-| Bozumola | Whiteland Sea, Stormwater | ocean | night | Deep Drop 4.5–6.5, Shadow Taps 5–7, Reel Spin 5.5–7.5 | 30–200 | 150–300 |
-| Piratu | Cruro Swamps, Shared Delta | river | day | Harpoon Swing 5–7, River Run 5–7, Reel Spin 6–8 | 60–400 | 150–300 |
-| Lyngame | Fogwater, Aldemeri Reach | ocean | day and night | Depth Lane 5–7, Crab Thieves 5.5–7.5, Twin Drift 6–8 | 40–900 | 200–600 |
+| Nutaranha | Midwater, Otherside Strait, Newland Crossing | ocean | night | Weed Cut 3–5, Down and Back 3.5–5.5, Net It 3.5–5.5 | 3–10 | 50–120 |
+| Luchuka | Forkwaters, Freeish Bay | river | day | Weed Cut 3–5, Tempt the Fish 3.5–5.5, Net It 3.5–5.5 | 4–25 | 50–140 |
+| Ormorea | Midwater, Otherside Strait | shore, ocean | night | Off the Rocks 3.5–5.5, Knot Tying 4–6, Net It 4–6 | 6–40 | 100–250 |
+| Seijau | Whiteland Sea | ocean | day and night | Ice Jig 3.5–5.5, Pump and Reel 4–6, Net It 4–6 | 8–70 | 60–180 |
+| Tarukapa | Forkwaters, Freeish Bay | river | day and night | Reel Spin 4–6, Bow to It 4–6, Net It 4–6 | 10–40 | 50–120 |
+| Rusiara | Sweetlake, Freeish Bay | lake, river | night | Leap Run 4–6, Shadow Taps 4.5–6.5, Net It 4.5–6.5 | 20–80 | 60–140 |
+| Selazara | Fogwater, Whiteland Sea | ocean | day | Wave Ride 4–6, Twin Drift 4.5–6.5, Net It 4.5–6.5 | 30–120 | 100–200 |
+| Nykuma | Blood Lakes, Tolerideme Sea | lake, river | night | Knot Tying 4–6, Deep Drop 4.5–6.5, Net It 4.5–6.5 | 30–120 | 150–250 |
+| Serrame | Midwater, Eastreach | ocean | day | Wave Ride 4–6, Bow to It 4.5–6.5, Harpoon Swing 5–7, Net It 5–7 | 20–150 | 100–300 |
+| Samiena | Badwater, Eastreach | shore, ocean | night | Harpoon Swing 4.5–6.5, Pump and Reel 5–7, Lean and Drag 5–7, Net It 5–7 | 10–60 | 150–350 |
+| Dugoshi | Ganyrami Bay, Midwater | shore, ocean | day | Weed Cut 4.5–6.5, Shake 4.5–6.5, Wake Trail 5–7, Net It 5–7 | 50–250 | 150–300 |
+| Medgarupa | Otherside Strait, Aldemeri Reach | ocean | day | Off the Rocks 4.5–6.5, Depth Lane 5.5–7.5, Shake 4–6, Net It 4–6 | 30–250 | 100–250 |
+| Botoruka | Shared Delta, Forkwaters, Deltamouth | river, ocean | day and night | Tempt the Fish 4.5–6.5, Shadow Taps 5–7, Depth Lane 5–7, Net It 5–7 | 40–150 | 150–250 |
+| Bozumola | Whiteland Sea, Stormwater | ocean | night | Deep Drop 4.5–6.5, Down and Back 5–7, Reel Spin 5.5–7.5, Net It 5.5–7.5 | 30–200 | 150–300 |
+| Piratu | Cruro Swamps, Shared Delta | river | day | Harpoon Swing 5–7, Leap Run 5–7, Chum Line 6–8, Net It 6–8 | 60–400 | 150–300 |
+| Lyngame | Fogwater, Aldemeri Reach | ocean | day and night | Depth Lane 5–7, Deep Drop 5.5–7.5, Twin Drift 6–8, Net It 6–8 | 40–900 | 200–600 |
 
 ![The World Lore's 30 new fish as prototype pixel art (32 px, shown three times bigger). * = art only, not in the game yet.](img/2026-12-10-lore-fish.png)
 

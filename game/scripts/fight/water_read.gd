@@ -66,8 +66,15 @@ func _init() -> void:
 	visible = false
 
 
-func _ready() -> void:
+## The tailor's float (#632), again when the Wardrobe changes it.
+func restyle() -> void:
 	_float = Sheet.open("res://assets/placeholder/" + str(Styles.skin("bobber").get("art", "fx/bobber")))
+	queue_redraw()
+
+
+func _ready() -> void:
+	add_to_group(Styles.WEARS)
+	restyle()
 	_skip = UiParts.small_button(tr("Skip"), skip)
 	_skip.focus_mode = Control.FOCUS_NONE   # A picks on the water, B skips
 	_skip.set_meta("no_pad_focus", true)

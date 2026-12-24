@@ -102,6 +102,14 @@ var hold_to_play := false
 ## as mouse/touch"): in the Follow and Slide games a controller's cursor near
 ## where the game wants it is drawn onto it. On by default; Settings › Controls.
 var aim_assist := true
+## Rumble (white paper chapter 16, step 7): a controller shakes for a bite, a
+## snapped line and a catch. On by default; Settings › Controls.
+var rumble := true
+## Every buzz played, newest last, for the tests (no controller is there).
+var buzzed: Array = []
+var _last_device := 0         # the controller used last: the one that shakes
+var _pulses: Array = []       # what's left of the buzz playing now
+var _pulse_left := 0.0
 ## The face buttons a fight can read as notes (Beat Notes, #590, Project Diva
 ## style), and their keys on a keyboard: K, L, J, I.
 const FACE := [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y]
@@ -145,8 +153,10 @@ func _input(event: InputEvent) -> void:
 		now = "mouse"
 	elif event is InputEventJoypadButton and event.pressed:
 		now = "pad"
+		_last_device = event.device
 	elif event is InputEventJoypadMotion and absf(event.axis_value) > 0.5:
 		now = "pad"
+		_last_device = event.device
 	elif event is InputEventKey and event.pressed and not event.echo:
 		now = "keys"
 	if now != kind:
@@ -268,6 +278,7 @@ func held_back() -> float:
 ## the world map"): it scrolls the list the focus is in, else pans a map on
 ## screen, else scrolls the screen's biggest list. No pointer.
 func _process(delta: float) -> void:
+	_play_pulses(delta)
 	_mouse_far = maxf(_mouse_far - delta * MOUSE_FORGET, 0.0)
 	if _settings_paused and not _settings_open():
 		_settings_paused = false
@@ -566,6 +577,7 @@ func load_controls() -> void:
 	button_style = "auto"
 	hold_to_play = false
 	aim_assist = true
+	rumble = true
 	if FileAccess.file_exists(CONTROLS_PATH):
 		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONTROLS_PATH))
 		if typeof(data) == TYPE_DICTIONARY:
@@ -579,12 +591,13 @@ func load_controls() -> void:
 			button_style = chosen if chosen in ButtonGlyph.STYLES else "auto"
 			hold_to_play = bool(data.get("hold_to_play", false))
 			aim_assist = bool(data.get("aim_assist", true))
+			rumble = bool(data.get("rumble", true))
 	_apply()
 	glyphs_changed.emit()
 
 
 func save_controls() -> void:
-	SafeFile.write(CONTROLS_PATH, JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style, "hold_to_play": hold_to_play, "aim_assist": aim_assist}, "\t"))
+	SafeFile.write(CONTROLS_PATH, JSON.stringify({"bindings": bindings, "swap_sticks": swap_sticks, "button_style": button_style, "hold_to_play": hold_to_play, "aim_assist": aim_assist, "rumble": rumble}, "\t"))
 
 
 ## Gives `action` this one controller input or key ("pad" or "key"), in place
@@ -629,6 +642,32 @@ func set_hold_to_play(on: bool) -> void:
 func set_aim_assist(on: bool) -> void:
 	aim_assist = on
 	save_controls()
+
+
+func set_rumble(on: bool) -> void:
+	rumble = on
+	save_controls()
+
+
+## Shakes the controller in use for `id` (data/rumble.json: "bite", "snap",
+## "catch"). Nothing for touch, a mouse or keys, or with Rumble off. A new one
+## takes over from the one still playing.
+func buzz(id: String) -> void:
+	if not rumble or kind != "pad" or Rumble.pulses(id).is_empty():
+		return
+	buzzed.append(id)
+	_pulses = Rumble.pulses(id).duplicate()
+	_pulse_left = 0.0
+
+
+func _play_pulses(delta: float) -> void:
+	if _pulses.is_empty():
+		return
+	_pulse_left -= delta
+	if _pulse_left <= 0.0:
+		var pulse: Dictionary = _pulses.pop_front()
+		_pulse_left = float(pulse.get("seconds", 0.1))
+		Rumble.start(_last_device, pulse)
 
 
 ## Whether face button `b` (JOY_BUTTON_A … Y) is held on any controller, or

@@ -2327,6 +2327,9 @@ msgstr "बीच और किनारा एक साथ!"
 msgid "Champion"
 msgstr "चैंपियन"
 
+msgid "Change the looks bought at the tailors here, on any screen."
+msgstr "दर्ज़ियों से खरीदे रूप यहाँ बदलें, किसी भी स्क्रीन से।"
+
 msgid "Characters"
 msgstr "किरदार"
 
@@ -7271,6 +7274,9 @@ msgstr "बस्ते में कोई कचरा नहीं।"
 msgid "No legend landed in time."
 msgstr "समय पर कोई पौराणिक मछली नहीं पकड़ी।"
 
+msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
+msgstr "अभी कोई रूप नहीं खरीदा। ज़्यादातर शहरों में दर्ज़ी इन्हें बेचते हैं, और खरीदने पर ये यहाँ दिखते हैं।"
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "अभी कोई तस्वीर नहीं। डायरी में किसी मछली के पन्ने से कैमरे से एक खींचिए।"
 
@@ -8901,6 +8907,13 @@ msgstr "चारे पर मली गई: यह प्रणय करत�
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "रबर बेल"
+
+msgid "Rumble shakes your controller for a bite, a snapped line and a catch."
+msgstr "मछली के काटने पर, डोर टूटने पर और मछली पकड़ने पर कंट्रोलर काँपता है।"
+
+#, c-format
+msgid "Rumble: %s"
+msgstr "कंपन: %s"
 
 msgid "Run"
 msgstr "चलाएँ"
@@ -12498,6 +12511,9 @@ msgstr "घुमक्कड़"
 
 msgid "Want a language added?"
 msgstr "कोई भाषा जुड़वानी है?"
+
+msgid "Wardrobe"
+msgstr "अलमारी"
 
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"
