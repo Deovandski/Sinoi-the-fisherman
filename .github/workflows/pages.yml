@@ -97,6 +97,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_photo_album.gd
           ~/godot/godot --headless --path game -s res://tests/test_water_chips.gd
           ~/godot/godot --headless --path game -s res://tests/test_habitats.gd
+          ~/godot/godot --headless --path game -s res://tests/test_city_views.gd
           ~/godot/godot --headless --path game -s res://tests/test_flatland_lakes.gd
           ~/godot/godot --headless --path game -s res://tests/test_net_it_water_read.gd
           ~/godot/godot --headless --path game -s res://tests/test_fish_skills.gd
@@ -217,6 +218,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/pad_map.tscn 2>&1 | tee /tmp/padmap.log
           ! grep -q "SCRIPT ERROR" /tmp/padmap.log
           grep -q "PAD MAP OK" /tmp/padmap.log
+          # His town as a picture he walks through, with a controller, a finger and a mouse (issue #1103).
+          ~/godot/godot --headless --path game res://tests/city_view.tscn 2>&1 | tee /tmp/cityview.log
+          ! grep -q "SCRIPT ERROR" /tmp/cityview.log
+          grep -q "CITY VIEW OK" /tmp/cityview.log
           # The shops, home and the embassy on their shared shape, with a controller.
           ~/godot/godot --headless --path game res://tests/shop_tabs.tscn 2>&1 | tee /tmp/shoptabs.log
           ! grep -q "SCRIPT ERROR" /tmp/shoptabs.log
@@ -279,6 +284,8 @@ jobs:
           python3 tools/game_status.py --check
           # Where the fish live comes from the World Lore's habitats (#998): no network, the game's side only.
           python3 tools/habitats.py --check
+          # Every town has its picture and spots from the World Lore, and each spot opens something (#1103).
+          python3 tools/city_views.py --check
           # The travel numbers are the World Lore's (#1021): the game's fares, ways, Eguas and inns against the copy.
           python3 tools/travel_rules.py --check
           # Nothing is loaded from another site, every outside link is named in PRIVACY.md, and the code that
@@ -368,15 +375,16 @@ jobs:
           du -sh site site/play
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: site
 
+  # From main only: the City views workflow runs these checks on its own branch (issue #1103).
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

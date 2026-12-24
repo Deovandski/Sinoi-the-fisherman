@@ -200,6 +200,10 @@ msgstr "एक कट ऊपर"
 msgid "A dab under his eyes: night bites come a little sooner this trip."
 msgstr "आँखों के नीचे थोड़ा सा: इस सफ़र में रात को मछलियाँ थोड़ा जल्दी काटती हैं।"
 
+#. data/city_points.json: services.fish_balls.line (what a spot of the town is for, on its card in the city view)
+msgid "A day's work at the stall, once a day."
+msgstr ""
+
 msgid "A decoy!"
 msgstr "नकली चारा!"
 
@@ -1717,6 +1721,10 @@ msgstr "मौसम और ऋतु की वजह से आज यहा�
 msgid "Bitter Gosutam"
 msgstr "कड़वा गोसुटम"
 
+#. data/city_views.json: a landmark in Sweetlake (the World Lore's: write it as the glossary's landmarks do)
+msgid "Black Gold Trading"
+msgstr ""
+
 #. data/restaurants.json: honey_aged_cheese.name (a dish from the World Lore, served at Sundeath)
 msgid "Black Honey Aged Wooly Cheese"
 msgstr "काले शहद में पका वूली चीज़"
@@ -1749,6 +1757,10 @@ msgstr "बंद सड़क सराय"
 #. data/places.json: Blood.name
 msgid "Blood"
 msgstr "ब्लड"
+
+#. data/city_views.json: a landmark in Blood (the World Lore's: write it as the glossary's landmarks do)
+msgid "Blood Embassy"
+msgstr ""
 
 #. data/spots.json: blood_lake.name
 msgid "Blood lake"
@@ -2061,6 +2073,10 @@ msgstr "बुज़ेटा"
 
 msgid "by day"
 msgstr "दिन में"
+
+#. data/city_points.json: services.levels.line (what a spot of the town is for, on its card in the city view)
+msgid "By elevator, or on foot along the Cliff Walk."
+msgstr ""
 
 msgid "by the campfire"
 msgstr "अलाव के पास"
@@ -2417,6 +2433,10 @@ msgstr "सफ़ाई"
 #. data/achievements.json: every_cut.about
 msgid "Clean every kind of fish that has parts."
 msgstr "हिस्सों वाली हर तरह की मछली साफ़ करो।"
+
+#. data/city_points.json: services.craft.line (what a spot of the town is for, on its card in the city view)
+msgid "Clean fish, tie lures and pack food for a trip."
+msgstr ""
 
 #. data/crafting.json: clean_the_catch.name (a craft game: how Sinoi makes something)
 msgid "Clean the Catch"
@@ -3196,6 +3216,10 @@ msgstr "डेल्टा दौड़"
 msgid "Deltacross"
 msgstr "डेल्टाक्रॉस"
 
+#. data/city_views.json: a landmark in Deltacross (the World Lore's: write it as the glossary's landmarks do)
+msgid "Deltacross Embassy"
+msgstr ""
+
 #. data/fish.json: galokamp.lore
 msgid "Deltacross has fish fights. Two Galokamps go in a bowl, the combs go up, and the whole tavern throws Pearls on the table."
 msgstr "डेल्टाक्रॉस में मछलियों की लड़ाई होती है। दो गैलोकैम्प कटोरे में, कलगियाँ खड़ी, और पूरा सराय मेज़ पर पर्ल फेंकता है।"
@@ -3554,6 +3578,10 @@ msgstr "लिफ़्ट"
 msgid "Elevator down: %s"
 msgstr "लिफ़्ट से नीचे: %s"
 
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Elevator Guild"
+msgstr ""
+
 #, c-format
 msgid "Elevator up: %s"
 msgstr "लिफ़्ट से ऊपर: %s"
@@ -3600,6 +3628,10 @@ msgstr "एंडलेसबॉइल"
 #. data/spots.json: endlessfog.name
 msgid "Endlessfog"
 msgstr "एंडलेसफ़ॉग"
+
+#. data/city_views.json: a landmark in Endlessfog (the World Lore's: write it as the glossary's landmarks do)
+msgid "Endlessfog Embassy"
+msgstr ""
 
 msgid "Energy"
 msgstr "ऊर्जा"
@@ -3892,6 +3924,10 @@ msgstr "उँगली 2"
 msgid "Finger Cake"
 msgstr "फ़िंगर केक"
 
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Finger Cake Factory"
+msgstr ""
+
 #. data/restaurants.json: finger_cake_pack.name (a dish from the World Lore, served at Waterfall)
 msgid "Finger Cake Pack"
 msgstr "फ़िंगर केक पोटली"
@@ -4064,6 +4100,14 @@ msgstr "फ़्लैट स्टील"
 #. data/places.json: Flatland.name
 msgid "Flatland"
 msgstr "फ़्लैटलैंड"
+
+#. data/city_views.json: a landmark in Flatland (the World Lore's: write it as the glossary's landmarks do)
+msgid "Flatland Darfaries Market"
+msgstr ""
+
+#. data/city_views.json: a landmark in Flatland (the World Lore's: write it as the glossary's landmarks do)
+msgid "Flatland Embassy"
+msgstr ""
 
 #. data/places.json: Flatland.fishing name (a place in the World Lore: write it as the glossary does)
 #. data/waters.json: F13.name (a water region: write it as the glossary's landmarks do)
@@ -4359,6 +4403,10 @@ msgstr "फ़्रीइश खाड़ी"
 msgid "Freeish Bay, Forkwaters and Lukewarm Lake"
 msgstr "फ़्रीइश खाड़ी, दोमुँही धाराएँ और गुनगुनी झील"
 
+#. data/city_views.json: a landmark in Freeish (the World Lore's: write it as the glossary's landmarks do)
+msgid "Freeish Embassy"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Freeish Forests"
 msgstr "फ़्रीइश के जंगल"
@@ -4497,6 +4545,10 @@ msgstr "गैंड्यू"
 msgid "Gandew Desert"
 msgstr "गैंड्यू रेगिस्तान"
 
+#. data/city_views.json: a landmark in Gandew (the World Lore's: write it as the glossary's landmarks do)
+msgid "Gandew Embassy"
+msgstr ""
+
 #. data/itanema.json: gifts.doll_gandew.name
 msgid "Gandew rag doll"
 msgstr "गैंड्यू की कपड़े की गुड़िया"
@@ -4527,6 +4579,10 @@ msgstr "गैनीरामी बे, जहाँ गैनीरामी �
 #. data/competitions.json: ganyrami_coast_run.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Ganyrami Coast Run"
 msgstr "गैनीरामी तट दौड़"
+
+#. data/city_views.json: a landmark in Ganyrami (the World Lore's: write it as the glossary's landmarks do)
+msgid "Ganyrami Embassy"
+msgstr ""
 
 #. data/restaurants.json: food_paste.about (what the dish is)
 msgid "Ganyrami invented it, and still makes the best: travel far on the cheap."
@@ -4674,6 +4730,7 @@ msgstr "चमकता बंदरगाह सराय"
 msgid "Glowing Tree Hotel"
 msgstr "चमकता पेड़ होटल"
 
+#. data/city_points.json: services.fish.go (the button that goes in there)
 msgid "Go fishing"
 msgstr "मछली पकड़ने चलें"
 
@@ -4683,6 +4740,30 @@ msgstr "पास में मछली पकड़ें"
 #, c-format
 msgid "Go fishing: %s"
 msgstr "मछली पकड़ने जाएँ: %s"
+
+#. data/city_points.json: services.levels.go (the button that goes in there)
+#. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.barter.go (the button that goes in there)
+#. data/city_points.json: services.embassy.go (the button that goes in there)
+#. data/city_points.json: services.shark.go (the button that goes in there)
+#. data/city_points.json: services.styles.go (the button that goes in there)
+#. data/city_points.json: services.science.go (the button that goes in there)
+#. data/city_points.json: services.festival.go (the button that goes in there)
+#. data/city_points.json: services.home.go (the button that goes in there)
+#. data/city_points.json: services.inn.go (the button that goes in there)
+#. data/city_points.json: services.rough.go (the button that goes in there)
+#. data/city_points.json: services.eat.go (the button that goes in there)
+#. data/city_points.json: services.craft.go (the button that goes in there)
+#. data/city_points.json: services.lighthouse.go (the button that goes in there)
+#. data/city_points.json: services.fish_balls.go (the button that goes in there)
+#. data/city_points.json: services.roundie.go (the button that goes in there)
+#. data/city_points.json: services.prayer.go (the button that goes in there)
+msgid "Go in"
+msgstr ""
+
+#, c-format
+msgid "Go into %s"
+msgstr ""
 
 #. data/achievements.json: open_water.about
 msgid "Go ocean fishing."
@@ -6056,6 +6137,10 @@ msgstr "इटानेमा यही तो चाहती थी!"
 msgid "Itanema wrote by Winga: she'd love a %s. It's cheapest at %s's toy store and dearest at %s's. Send it, or give it to her at home, by %s."
 msgstr "इटानेमा ने विंगा से चिट्ठी भेजी: उसे %s बहुत चाहिए। यह %s की खिलौनों की दुकान पर सबसे सस्ता है और %s की दुकान पर सबसे महँगा। इसे भेजिए, या घर पर उसे दीजिए, %s तक।"
 
+#. data/city_points.json: services.home.line (what a spot of the town is for, on its card in the city view)
+msgid "Itanema, the tank, the shelf and his own bed."
+msgstr ""
+
 #. data/steen.json: stages.itchy.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Itchy"
 msgstr "बेचैन"
@@ -6176,6 +6261,10 @@ msgstr "जितना चाहें खेलते रहें। हम �
 
 msgid "Keep playing to find out."
 msgstr "पता लगाने के लिए खेलते रहें।"
+
+#. data/city_points.json: services.lighthouse.line (what a spot of the town is for, on its card in the city view)
+msgid "Keep the light on the boats, once a day."
+msgstr ""
 
 msgid "Keep them all"
 msgstr "सब रख लो"
@@ -6555,6 +6644,10 @@ msgstr "सूदख़ोर: ख़तरा %s।"
 msgid "Loans"
 msgstr "क़र्ज़"
 
+#. data/city_points.json: services.embassy.line (what a spot of the town is for, on its card in the city view)
+msgid "Loans, bounties and an escort for the road."
+msgstr ""
+
 msgid "Locked"
 msgstr "लॉक है"
 
@@ -6616,6 +6709,10 @@ msgstr "कम"
 
 msgid "Lower and wind"
 msgstr "झुकाओ और लपेटो"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Lower Docks"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
@@ -6913,6 +7010,10 @@ msgstr "बीच का पानी और उस पार जलडमरू
 msgid "Migh’buy’a’roun’…migh’no’"
 msgstr "एक’दौर’पिलाऊँ’…या’नहीं’"
 
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Miirin's cookery"
+msgstr ""
+
 #. data/places.json: Minala.name
 msgid "Minala"
 msgstr "मिनाला"
@@ -7164,6 +7265,10 @@ msgstr "कभी’न’हीं’दे’खी’"
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "हर दिन नए इनाम, और हर दूतावास के अपने।"
 
+#. data/city_points.json: services.styles.line (what a spot of the town is for, on its card in the city view)
+msgid "New looks for the buttons, floats and mini-games."
+msgstr ""
+
 msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
 msgstr "नए रूप, गेंदों से भुगतान। ये बस्ते में जगह नहीं लेते, और आप कभी भी वापस बदल सकते हैं।"
 
@@ -7309,6 +7414,10 @@ msgstr "कोई फ़्रेम नहीं"
 msgid "No Hash fish here. The Fost stone in the water keeps them out."
 msgstr "यहाँ हैश मछलियाँ नहीं हैं। पानी में फ़ॉस्ट स्टोन उन्हें दूर रखता है।"
 
+#. data/city_points.json: services.rough.line (what a spot of the town is for, on its card in the city view)
+msgid "No inn here. He wakes with less energy."
+msgstr ""
+
 msgid "No junk in your backpack."
 msgstr "बस्ते में कोई कचरा नहीं।"
 
@@ -7320,6 +7429,10 @@ msgstr "अभी कोई रूप नहीं खरीदा। ज़्�
 
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "अभी कोई तस्वीर नहीं। डायरी में किसी मछली के पन्ने से कैमरे से एक खींचिए।"
+
+#. data/city_points.json: services.shark.line (what a spot of the town is for, on its card in the city view)
+msgid "No questions, no shares. Sign in blood."
+msgstr ""
 
 msgid "No quests yet. The game adds some as things happen, and you can aim at an achievement."
 msgstr "अभी कोई खोज नहीं। चीज़ें होने पर खेल कुछ जोड़ता है, और तुम किसी उपलब्धि को निशाना बना सकते हो।"
@@ -7685,6 +7798,10 @@ msgstr "पुराना कैनवास, तंबू कम पैबं�
 msgid "Old Fuhrair"
 msgstr "ओल्ड फ़ुरेयर"
 
+#. data/city_views.json: a landmark in Old Fuhrair (the World Lore's: write it as the glossary's landmarks do)
+msgid "Old Fuhrair Embassy"
+msgstr ""
+
 #. data/spots.json: old_fuhrair.name
 msgid "Old Fuhrair ice"
 msgstr "ओल्ड फ़ुरेयर की बर्फ़"
@@ -7712,6 +7829,10 @@ msgstr "पुराना नाविक"
 #. data/roundies.json: old_sigil.name
 msgid "Old sigil"
 msgstr "पुरानी मुहर"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Old Wharf"
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (tired). It means: Old bones… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ol’bone’s’…"
@@ -8093,6 +8214,7 @@ msgstr "हिफ़ाज़त के पैसे दें"
 msgid "Pay for their beer"
 msgstr "उनकी बीयर के पैसे दें"
 
+#. data/city_points.json: services.roundie.line (what a spot of the town is for, on its card in the city view)
 msgid "Pay it a visit."
 msgstr "एक बार घूम आएँ।"
 
@@ -8142,6 +8264,10 @@ msgstr "ब्लू वोज़ेन्स को पैसे देने �
 #, c-format
 msgid "Pays about %s (three times Forway's market)"
 msgstr "लगभग %s देती है (फ़ॉरवे के बाज़ार का तीन गुना)"
+
+#. data/city_points.json: services.science.line (what a spot of the town is for, on its card in the city view)
+msgid "Pays three times the market for a whole request."
+msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: Pay them… soon. SOON! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pay’m’…soo’. SOO’!"
@@ -8198,6 +8324,10 @@ msgstr "किसी ज़ोन को चुनें। हर ज़ोन 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Pick some for a scientist"
 msgstr "किसी वैज्ञानिक के लिए तोड़िए"
+
+#. data/city_points.json: services.fish.line (what a spot of the town is for, on its card in the city view)
+msgid "Pick the water and the time, and cast."
+msgstr ""
 
 msgid "Pick up"
 msgstr "उठाएँ"
@@ -9332,8 +9462,13 @@ msgid "Sanbi docks"
 msgstr "सनबी घाट"
 
 #. data/fish.json: dock_sanbi.region
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
 msgid "Sanbi Dockyard"
 msgstr "सनबी गोदी"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Embassy"
+msgstr ""
 
 #. data/competitions.json: sanbi_fish_catch_fish.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sanbi Fish Catch Fish"
@@ -9358,6 +9493,10 @@ msgstr "सनबी के लोग समय काटने के लिए
 #. data/fish.json: sabala.region
 msgid "Sanbi Kingdom"
 msgstr "सनबी राज्य"
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Main Street Market"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_sanbi.name
 msgid "Sanbi rag doll"
@@ -9585,6 +9724,10 @@ msgstr "बाज़ार में एक मछली बेचें।"
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "यहाँ मछलियाँ बेचें, और उसके मिले ख़ज़ाने और तोहफ़े भी। दाम हर दिन बदलते हैं, और हर बाज़ार अपना दाम देता है। ! का मतलब है कि यह हैश मछलियाँ ख़रीदता है।"
+
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Sell fish, buy gear, camps, Steen and Eguas."
+msgstr ""
 
 #, c-format
 msgid "Sell: %s"
@@ -10074,6 +10217,10 @@ msgstr "बाहर सोएँ।"
 
 msgid "Sleep rough (free)"
 msgstr "खुले में सोएँ (मुफ़्त)"
+
+#. data/city_points.json: services.inn.line (what a spot of the town is for, on its card in the city view)
+msgid "Sleep the night here."
+msgstr ""
 
 msgid "Sleep until morning: a new day, and his energy back."
 msgstr "सुबह तक सोओ: एक नया दिन, और ऊर्जा वापस।"
@@ -10628,6 +10775,10 @@ msgstr "गर्मी"
 msgid "Sundeath"
 msgstr "सनडेथ"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sundeath Embassy"
+msgstr ""
+
 #. data/spots.json: sundeath_lake.name
 msgid "Sundeath lake"
 msgstr "सनडेथ झील"
@@ -10753,6 +10904,10 @@ msgstr "स्वीटलेक और फ़्रीइश खाड़ी"
 msgid "Sweetlake Bottled Water"
 msgstr "स्वीटलेक बोतलबंद पानी"
 
+#. data/city_views.json: a landmark in Sweetlake (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sweetlake Embassy"
+msgstr ""
+
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "स्वीटलेक मीठी पकड़"
@@ -10788,6 +10943,10 @@ msgstr "दर्ज़ी"
 
 msgid "Tailor shop"
 msgstr "दर्ज़ी की दुकान"
+
+#. data/city_views.json: a landmark in Forway (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tailoring School"
+msgstr ""
 
 #. data/fish.json: tainhamu.name
 msgid "Tainhamu"
@@ -11004,9 +11163,17 @@ msgstr "टेस्टीलीफ़"
 msgid "Tastyleaf Coast Haul"
 msgstr "टेस्टीलीफ़ तट पकड़"
 
+#. data/city_views.json: a landmark in Tastyleaf (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tastyleaf Docking"
+msgstr ""
+
 #. data/spots.json: tastyleaf_docks.name
 msgid "Tastyleaf docks"
 msgstr "टेस्टीलीफ़ घाट"
+
+#. data/city_views.json: a landmark in Tastyleaf (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tastyleaf Embassy"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_tastyleaf.name
 msgid "Tastyleaf rag doll"
@@ -11640,6 +11807,10 @@ msgstr "शहर का बाज़ार: मछली बेचें, स�
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "इस शहर के अपने पकवान, संसार से। यहाँ का खाना अभी ऊर्जा लौटाता है; पैक किया नाश्ता अगली मछली पकड़ने की यात्रा में खाया जाता है।"
 
+#. data/city_points.json: services.eat.line (what a spot of the town is for, on its card in the city view)
+msgid "The town's own dishes. A snack can come along."
+msgstr ""
+
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
 msgstr "ट्राइएंगल लवर्स"
@@ -11667,6 +11838,9 @@ msgstr "वॉटरफ़ॉल की लिफ़्ट पर लंबी �
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "एंडलेसफ़ॉग के द्वीप और उसके पूर्वी टापुओं के आसपास का पानी।"
+
+msgid "The way out of town. It opens the world map."
+msgstr ""
 
 msgid "The way there"
 msgstr "वहाँ का रास्ता"
@@ -11851,6 +12025,14 @@ msgstr "यह बाज़ार हैश मछलियाँ नहीं �
 msgid "This version of the game can't load saves from older versions until the Official Alpha, so Sinoi starts over. Your old save is kept on this device."
 msgstr "आधिकारिक अल्फ़ा तक गेम का यह संस्करण पुराने संस्करणों के सेव लोड नहीं कर सकता, इसलिए सिनोई फिर से शुरू करता है। आपका पुराना सेव इसी डिवाइस पर रखा है।"
 
+#. data/city_points.json: services.prayer.line (what a spot of the town is for, on its card in the city view)
+msgid "Three drum beats for a safe trip, once a day."
+msgstr ""
+
+#. data/city_points.json: services.festival.line (what a spot of the town is for, on its card in the city view)
+msgid "Three games, once a year."
+msgstr ""
+
 msgid "Three Sanbi before the True Sanbi King"
 msgstr "ट्रू सनबी किंग से पहले तीन सनबी"
 
@@ -11986,6 +12168,10 @@ msgstr "आज। %s"
 #. data/places.json: Tolerideme.name
 msgid "Tolerideme"
 msgstr "टॉलरिडीम"
+
+#. data/city_views.json: a landmark in Tolerideme (the World Lore's: write it as the glossary's landmarks do)
+msgid "Tolerideme Embassy"
+msgstr ""
 
 #. data/spots.json: tolerideme_lake.name
 msgid "Tolerideme lake"
@@ -12172,6 +12358,10 @@ msgstr "%d ट्रैक हो रहे, %d में से"
 msgid "Trade"
 msgstr "अदला-बदली"
 
+#. data/city_points.json: services.barter.line (what a spot of the town is for, on its card in the city view)
+msgid "Trade fish for other fish or treasures."
+msgstr ""
+
 #. data/road_events.json: cruro_hunters: a choice (a button)
 msgid "Trade them a fish"
 msgstr "उनसे एक मछली का सौदा करें"
@@ -12256,6 +12446,10 @@ msgstr "ट्राइएंगल"
 #. data/itanema.json: gifts.doll_triangle.about
 msgid "Triangle cuts in its little shirt."
 msgstr "छोटी कमीज़ में तिकोने कटाव।"
+
+#. data/city_views.json: a landmark in Triangle (the World Lore's: write it as the glossary's landmarks do)
+msgid "Triangle Embassy"
+msgstr ""
 
 #. data/itanema.json: gifts.doll_triangle.name
 msgid "Triangle rag doll"
@@ -12417,6 +12611,10 @@ msgstr "मछली के बचे हिस्से, या खाने �
 
 msgid "Up through the ice!"
 msgstr "बर्फ़ के पार ऊपर!"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Upper Docks"
+msgstr ""
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Upper docks"
@@ -12640,6 +12838,10 @@ msgstr "जलरंग नक्शा"
 #. data/places.json: Waterfall.name
 msgid "Waterfall"
 msgstr "वॉटरफ़ॉल"
+
+#. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
+msgid "Waterfall Embassy"
+msgstr ""
 
 #. data/spots.json: waterfall_lower.name
 msgid "Waterfall lower docks"
@@ -12934,6 +13136,10 @@ msgstr "विंगा की लिखने वाली पंख"
 #. data/places.json: Wingarest.name
 msgid "Wingarest"
 msgstr "विंगारेस्ट"
+
+#. data/city_views.json: a landmark in Wingarest (the World Lore's: write it as the glossary's landmarks do)
+msgid "Wingarest Embassy"
+msgstr ""
 
 #. data/spots.json: wingarest_lake.name
 msgid "Wingarest lake"

@@ -7,6 +7,10 @@ extends Control
 ## tapping another place shows the way there and its fare instead. Places
 ## with no water can still be travelled to: there's just nothing to do there
 ## yet (docs/white-paper/10-main-loop.md).
+## His own town opens as a picture he walks through (CityView, white paper
+## chapter 9): by itself when he arrives or leaves a shop, and from his town's
+## pop-up when he comes from Home. Its docks open the fishing in a panel
+## (_open_fishing()). A town without a view keeps its buttons in the pop-up.
 
 signal fishing_chosen(place: String, fishing: Dictionary)
 
@@ -41,6 +45,12 @@ var _tab := "place"
 ## The panel's button he pressed last in his town ({"place", "what"}), so
 ## coming back from its screen starts on it.
 static var _left_by := {}
+var _city: CityView        # the town he's in, over the map (chapter 9), while _in_city
+var _in_city := false
+var _tracker_waits := false   # the town's card has the tracker's room
+var _fishing: OverlayPanel # the docks' panel over the town: Where, Zone, When, Go fishing
+var _own_box: VBoxContainer   # the pop-up's own parts, while the docks' panel has their place
+var _own_foot: VBoxContainer
 var _zoom_before := -1.0   # the map's zoom before he looked at another place
 var _x: Button             # the pop-up's X
 var _home: Button          # top left: "< Home", or his town's name while he looks elsewhere (#1067)
@@ -136,6 +146,11 @@ func _ready() -> void:
 	_map.fish_picked.connect(_on_map_fish)
 	fishing_chosen.connect(_on_fishing_chosen)
 	add_child(_map)
+	# The town he's in, laid over the map (_fit_city()).
+	_city = CityView.new()
+	_city.visible = false
+	_city.entered.connect(_enter_pin)
+	add_child(_city)
 
 	# A row that wraps onto a second line when a language runs long (#346);
 	# the map starts under it either way.
@@ -191,7 +206,9 @@ func _ready() -> void:
 	_foot = VBoxContainer.new()
 	_foot.add_theme_constant_override("separation", 0)
 	inside.add_child(_foot)
+	_own_foot = _foot
 	_box = VBoxContainer.new()
+	_own_box = _box
 	_box.add_theme_constant_override("separation", 2)
 	# Always the pop-up's full inside width: the chip rows (#284) are narrow,
 	# so the column used to shrink to its widest row and the divider, the X
@@ -344,12 +361,19 @@ func _ready() -> void:
 		_:
 			_from_zoom = 1.0
 			_zooming = false
-	_map.zoom = _from_zoom
+	if str(how.mode) != MapOpening.WORLD and CityViews.has(_map.here):
+		# Straight into the town: after a trip, and back from any of its shops.
+		_in_city = true
+		_zooming = false
+	_map.zoom = 1.0 if _in_city else _from_zoom
 	_center(0.0)
 	_opened = true
 	_map.visible = true
 	if not _zooming:
 		_build_popup()
+		_lift_cover.call_deferred()
+		if _in_city and BoatChart.take_back():
+			_open_fishing(_ocean())   # back from the boat chart (issue #432)
 	elif docked() and str(how.mode) == MapOpening.WORLD:
 		# Docked, the panel slides in with the zoom (#606).
 		_dock_in = 0.0
@@ -536,6 +560,7 @@ func _process(delta: float) -> void:
 	_stick_hop(delta)
 	_layout_footer()
 	_apply_dock()
+	_fit_city()
 	_name_home()
 	_note_button()
 	if _zooming and not _opened:
@@ -605,6 +630,15 @@ func _center(k: float) -> void:
 	_map.queue_redraw()
 
 
+## The dark cover after a trip, straight into the town: it lifts once the town
+## has drawn a frame.
+func _lift_cover() -> void:
+	await get_tree().process_frame
+	if _fade != null:
+		_fade.lift(FADE_TIME)
+		_fade = null
+
+
 ## After a trip: once the map has drawn a frame in place, the dark cover
 ## lifts as the map drifts and the pop-up zooms up (issues #299, #301).
 func _lift_fade() -> void:
@@ -651,6 +685,9 @@ func _on_picked(id: String) -> void:
 		finish_zoom()
 		return
 	var tapped := id if id != "" else _map.here
+	if id == _map.here and CityViews.has(id):
+		enter_city()   # his own town on the map: into it
+		return
 	# Tapping the place whose pop-up is open closes it (issue #123).
 	if _popup.visible and tapped == _selected and id != "":
 		close_popup()
@@ -670,6 +707,15 @@ func _look_at(id: String) -> void:
 
 
 func _build_popup() -> void:
+	if _fishing != null and is_instance_valid(_fishing) and not _fishing.is_queued_for_deletion():
+		_fill_fishing()
+		if _city.visible:
+			_city.refresh(SaveManager.data)
+		return
+	if city_on():
+		_show_city()
+		return
+	_city.visible = false
 	_refresh_map_fish()
 	_zone_row = null
 	_go = null
@@ -706,6 +752,21 @@ func _build_popup() -> void:
 	# older save can have him there already: then it's just where he is.)
 	if Travel.off_limits(_selected) and _selected != _map.here:
 		_build_away(place)
+		_popup.visible = true
+		_popup.reset_size()
+		_place_popup.call_deferred()
+		_refocus()
+		return
+	# His own town, from the world map: what's special today, and the way in.
+	if _selected == _map.here and CityViews.has(_selected):
+		_build_fishing_chips()
+		_build_place_row()
+		_build_senses()
+		var go := UiParts.button(tr("Go into %s") % tr(str(place.get("name", _selected))), enter_city, 9)
+		go.set_meta("pad_start", true)
+		_foot.add_child(go)
+		if FirstCatch.flash(SaveManager.data) or FirstCatch.market_glows(SaveManager.data, _selected) or IntroQuests.glows(SaveManager.data, "home", _selected):
+			Glow.on.call_deferred([go])
 		_popup.visible = true
 		_popup.reset_size()
 		_place_popup.call_deferred()
@@ -781,6 +842,12 @@ func _take_focus() -> void:
 ## At Sinoi's place: where to fish, day or night, and go; the market.
 func _build_here(_place: Dictionary) -> void:
 	_build_places()
+	_build_fishing()
+
+
+## Where, Zone, When and Go fishing: under the town's buttons in the pop-up, or
+## in the docks' panel over the town (_open_fishing()).
+func _build_fishing() -> void:
 	var fishing := _fishing_here()
 	if fishing.is_empty():
 		return   # the place row's hook chip says so (issue #305)
@@ -792,7 +859,8 @@ func _build_here(_place: Dictionary) -> void:
 	_kind = clampi(_kind, 0, fishing.size() - 1)
 	# A clear line between the places and the fishing (issue #186); the
 	# energy is in the top bar now.
-	_box.add_child(_divider(tr("Go fishing nearby")))
+	if _fishing == null:
+		_box.add_child(_divider(tr("Go fishing nearby")))
 	_build_levels()
 	# The fishing's chips, here under its heading (Deovandski, 2026-12-13).
 	_build_fishing_chips()
@@ -1163,113 +1231,58 @@ func _add_row(row: NoticeChips, always := false) -> void:
 func _build_places() -> void:
 	# The town's services on one row (Market, Trader, Embassy, Loans, Tailor), and
 	# where he stops on another (Sleep, Craft); Deovandski, issue #351.
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 3)
-	if Market.has_market(_selected):
-		# The Market opens its own menu (Deovandski, 2026-12-13): the market,
-		# the Fishing Store, Camping, the Steen sellers, the Eguas, the
-		# Tailor and Eat.
-		var market := _place_button("market", tr("Market"), tr("Market"), _open_market_menu)
-		MarketMenu.add_hash_badge(market, _selected, SaveManager.data)   # while he carries a Hash fish (#880)
-		row.add_child(market)
-		# The first step "Sell a fish" (#880): the way to the Fishmonger glows,
-		# unless Go fishing glows on this card (#885).
-		if FirstCatch.market_glows(SaveManager.data, _selected):
-			Glow.on.call_deferred([market])   # once the row is on the screen
-	# No market at Cruro: a Cruro barters instead (issue #206).
-	if Barter.at(_selected):
-		row.add_child(_place_button("barter", tr("Barter with a Cruro"), tr("Trader"), func(): get_tree().change_scene_to_file("res://scenes/barter.tscn")))
-	if Loans.has_embassy(_selected):
-		var embassy := _place_button("embassy", tr("Forway embassy"), tr("Embassy"), func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn"))
-		# Forrday, the rest day: embassies are closed to the public (issue #144).
-		if VrakiDate.is_rest_day(int(SaveManager.data.play.get("day", 1))):
-			embassy.disabled = true
-			embassy.tooltip_text = tr("Forway embassy: closed on Forrday")
-			embassy.modulate = Color(1, 1, 1, 0.45)
-		row.add_child(embassy)
-	# The loan shark (issue #85): one in every region with a market.
-	if Loans.has_shark(_selected):
-		row.add_child(_place_button("shark", tr("Loan shark"), tr("Loans"), func(): get_tree().change_scene_to_file("res://scenes/shark.tscn")))
-	# The tailor shop (issues #576, #581; the World Lore's Tailor and Artisan
-	# Tailors): looks bought with balls, where a kingdom sells them.
-	if Styles.has_shop(_selected) and not Market.has_market(_selected):
-		row.add_child(_place_button("styles", tr("Tailor shop"), tr("Tailor"), func(): get_tree().change_scene_to_file("res://scenes/style_shop.tscn")))
-	# Forway's scientist (issue #721): monthly requests, closed on Forrday like the embassy.
-	if Science.is_here(_selected) and _selected == str(SaveManager.data.get("location", "")):
-		var lab := _place_button("science", tr("Forway's scientist"), tr("Scientist"), _open_science)
-		if not Science.open_on(int(SaveManager.data.play.get("day", 1))):
-			lab.disabled = true
-			lab.tooltip_text = tr("Forway's scientist: closed on Forrday")
-			lab.modulate = Color(1, 1, 1, 0.45)
-		row.add_child(lab)
-	# A festival on here today (#765): its three games, once a year.
-	var festival := Festival.on_today(SaveManager.data, _selected)
-	if festival != "" and _selected == str(SaveManager.data.get("location", "")):
-		var fest := _place_button("festival", tr(str(Festival.entry(festival).get("name", ""))), tr("Festival"), func(): get_tree().change_scene_to_file("res://scenes/festival.tscn"))
-		if not Festival.can_play(SaveManager.data, festival):
-			fest.modulate = Color(1, 1, 1, 0.45)   # played this year: it still opens, to say so
-		row.add_child(fest)
-	if row.get_child_count() > 3:
-		# Four or more (a kingdom with its tailor, #576): two rows, so the tiles
-		# keep room for their words.
-		var tiles := row.get_children()
-		var second := HBoxContainer.new()
-		second.add_theme_constant_override("separation", 3)
-		for t in tiles.slice(ceili(tiles.size() / 2.0)):
-			row.remove_child(t)
-			second.add_child(t)
-		_box.add_child(row)
-		_box.add_child(second)
-	elif row.get_child_count() > 0:
-		_box.add_child(row)
-	# Sleep (issue #126): free at home in Sanbi, an inn anywhere else; and
-	# crafting (issue #351; Deovandski: "in a city", home included).
-	var stop := HBoxContainer.new()
-	stop.add_theme_constant_override("separation", 3)
-	var home := Inn.at_home(SaveManager.data)
-	# At home in Sanbi, Home (issue #729): Itanema, her gifts and his bed.
-	if home:
-		var home_button := _place_button("home", tr("Home"), tr("Home"), _open_home)
-		stop.add_child(home_button)
-		if IntroQuests.glows(SaveManager.data, "home", _selected):
-			Glow.on.call_deferred([home_button])   # the intro line: Zico's gift to give (#887)
-	else:
-		stop.add_child(_place_button("inn", tr("Inn"), tr("Sleep"), func(): InnScreen.go_to_bed(self)))
-	# A restaurant (issue #712): the town's own dishes from the World Lore.
-	if Food.has_restaurant(_selected) and not Market.has_market(_selected) and _selected == str(SaveManager.data.get("location", "")):
-		stop.add_child(_place_button("eat", tr("Restaurant"), tr("Eat"), _open_restaurant))
-	stop.add_child(_place_button("craft", tr("Craft"), tr("Craft"), _open_craft))
-	# A shift at Forway's lighthouse (#758): once a day, a timehunk, pearls if won.
-	if Lighthouse.here(_selected) and _selected == str(SaveManager.data.get("location", "")):
-		var shift := _place_button("lighthouse", tr("Lighthouse Keeper Shift"), tr("Lighthouse"), func(): get_tree().change_scene_to_file("res://scenes/lighthouse.tscn"))
-		if Lighthouse.done_today(SaveManager.data):
-			shift.modulate = Color(1, 1, 1, 0.45)   # worked today: it still opens, to say so
-		stop.add_child(shift)
-	# A day at a fish ball stall in Sanbi (#763): once a day, a timehunk, the takings.
-	if FishBallStall.here(_selected) and _selected == str(SaveManager.data.get("location", "")):
-		var stall := _place_button("fish_balls", tr("Fish Ball Stall"), tr("Stall"), func(): get_tree().change_scene_to_file("res://scenes/fish_balls.tscn"))
-		if FishBallStall.done_today(SaveManager.data):
-			stall.modulate = Color(1, 1, 1, 0.45)   # worked today: it still opens, to say so
-		stop.add_child(stall)
-	# The Safe Fishing Prayer on the Sanbi docks (#752): once a day.
-	if Prayer.here(_selected) and _selected == str(SaveManager.data.get("location", "")):
-		var pray := _place_button("prayer", tr("Safe Fishing Prayer"), tr("Pray"), func(): get_tree().change_scene_to_file("res://scenes/prayer.tscn"))
-		if Prayer.done_today(SaveManager.data):
-			pray.modulate = Color(1, 1, 1, 0.45)   # done today: it still opens, to say so
-		stop.add_child(pray)
-	if stop.get_child_count() > 3:
-		# Four or more (Sanbi: home, craft, the stall and the prayer, #763):
-		# two rows, so the tiles keep room for their words.
-		var tiles := stop.get_children()
-		var second := HBoxContainer.new()
-		second.add_theme_constant_override("separation", 3)
-		for t in tiles.slice(ceili(tiles.size() / 2.0)):
-			stop.remove_child(t)
-			second.add_child(t)
-		_box.add_child(stop)
-		_box.add_child(second)
-		return
-	_box.add_child(stop)
+	for group in ["town", "stop"]:
+		var tiles: Array[Button] = []
+		for s in TownServices.at(SaveManager.data, _selected):
+			if str(s.group) != group:
+				continue
+			var tile := _place_button(str(s.id), str(s.name), str(s.caption), open_service.bind(str(s.id)))
+			if str(s.shut) != "":
+				tile.disabled = true
+				tile.tooltip_text = str(s.shut)
+			if str(s.shut) != "" or bool(s.done):
+				tile.modulate = Color(1, 1, 1, 0.45)   # done today: it still opens, to say so
+			tiles.append(tile)
+			if str(s.id) == "market":
+				MarketMenu.add_hash_badge(tile, _selected, SaveManager.data)   # while he carries a Hash fish (#880)
+				# The first step "Sell a fish" (#880): the way to the Fishmonger glows,
+				# unless Go fishing glows on this card (#885).
+				if FirstCatch.market_glows(SaveManager.data, _selected):
+					Glow.on.call_deferred([tile])   # once the row is on the screen
+			elif str(s.id) == "home" and IntroQuests.glows(SaveManager.data, "home", _selected):
+				Glow.on.call_deferred([tile])   # the intro line: Zico's gift to give (#887)
+		# Four or more: two rows, so the tiles keep room for their words (#576, #763).
+		var first := tiles.size() if tiles.size() <= 3 else ceili(tiles.size() / 2.0)
+		for part in [tiles.slice(0, first), tiles.slice(first)]:
+			if part.is_empty():
+				continue
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override("separation", 3)
+			for t in part:
+				row.add_child(t)
+			_box.add_child(row)
+
+
+## Opens one of the town's services (TownServices' ids), from its tile or its
+## pin.
+func open_service(id: String) -> void:
+	match id:
+		"market":
+			_open_market_menu()   # its own menu (Deovandski, 2026-12-13)
+		"home":
+			_open_home()
+		"eat":
+			_open_restaurant()
+		"craft":
+			_open_craft()
+		"science":
+			_open_science()
+		"inn":
+			InnScreen.go_to_bed(self)
+		_:
+			var scenes := {"barter": "barter", "embassy": "embassy", "shark": "shark", "styles": "style_shop", "festival": "festival", "lighthouse": "lighthouse", "fish_balls": "fish_balls", "prayer": "prayer", "roundie": "roundie"}
+			if scenes.has(id):
+				get_tree().change_scene_to_file("res://scenes/%s.tscn" % scenes[id])
 
 
 ## Home in Sanbi (issue #729): Itanema playing with her doll, the toys to
@@ -1696,8 +1709,146 @@ func _on_fishing_chosen(place: String, fishing: Dictionary) -> void:
 	_place_popup.call_deferred()
 
 
+# --- His town as a picture (white paper chapter 9, "The city view") ------------------
+
+## True while the town he's in shows over the map.
+func city_on() -> bool:
+	return _in_city and _selected == _map.here and CityViews.has(_map.here)
+
+
+## Into the town he's in: from its pop-up, its marker on the map, or the place
+## tab of a controller.
+func enter_city() -> void:
+	if _zooming:
+		finish_zoom()
+	_look_at(_map.here)
+	_in_city = true
+	_tab = "place"
+	Sound.play("ui_tap")
+	_build_popup()
+
+
+## Out of the town, onto the world map: its own pop-up, or (`world`) a place to
+## choose.
+func leave_city(world := false) -> void:
+	_in_city = false
+	_look_at(_map.here)
+	_build_popup()
+	if world:
+		set_tab("world")
+	_refresh_status()
+
+
+func _show_city() -> void:
+	_popup.visible = false
+	_city.visible = true
+	_fit_city()
+	_city.show_town(SaveManager.data, _map.here)
+	_refresh_status()
+	_refocus()
+
+
+## The town fills the map's room between the top bar and the footer.
+func _fit_city() -> void:
+	if not _city.visible:
+		return
+	_city.position = Vector2(0.0, _map.offset_top)
+	var room := Vector2(size.x, size.y - _map.offset_top - footer_height())
+	if _city.size != room:
+		_city.size = room
+	# The town's card is on the left for a pin in the right corner: his quests
+	# make room for it when it's that tall.
+	if _tracker != null and _city.wide():
+		var clash := _city.card_rect().intersects(Rect2(_tracker.position - _city.position, _tracker.size))
+		if clash and _tracker.visible:
+			_tracker.visible = false
+			_tracker_waits = true
+		elif _tracker_waits and not clash:
+			_tracker_waits = false
+			_tracker.refresh(SaveManager.data)
+
+
+## He goes in where the picked pin is (CityView).
+func _enter_pin(pin: Dictionary) -> void:
+	match str(pin.service):
+		"fish":
+			_open_fishing(_kind_of(pin))
+		"levels":
+			_open_fishing(_kind)
+		"road":
+			# The world map on the first place that road goes to.
+			_in_city = false
+			_tab = "place"
+			select_place(str(pin.leads[0]))
+			if not docked():
+				_map.center_on(str(pin.leads[0]))
+		"inn":
+			InnScreen.first = str(pin.tier)
+			open_service("inn")
+		_:
+			open_service(str(pin.service))
+
+
+## The dock's water among the ones he can fish from here (at Waterfall, only
+## the level he's on).
+func _kind_of(pin: Dictionary) -> int:
+	var all := Travel.fishing(_map.here)
+	var i := int(pin.get("fish", -1))
+	return maxi(_fishing_here().find(all[i]), 0) if i >= 0 and i < all.size() else 0
+
+
+func _ocean() -> int:
+	var fishing := _fishing_here()
+	for i in fishing.size():
+		if str(fishing[i].kind) == "ocean":
+			return i
+	return 0
+
+
+## The docks' panel over the town: today's fish, the water, the time and Go
+## fishing, on the water of the dock he picked. Waterfall's elevator is in it.
+func _open_fishing(kind: int) -> void:
+	_kind = kind
+	_fishing = OverlayPanel.open(OverlayPanel.new(), self)
+	_fishing.add_to_group("fishing_panel")
+	_fill_fishing()
+	_fishing.tree_exiting.connect(func():
+		_box = _own_box
+		_foot = _own_foot
+		_fishing = null)
+
+
+func _fill_fishing() -> void:
+	for c in _fishing.box.get_children():
+		_fishing.box.remove_child(c)
+		c.queue_free()
+	_zone_row = null
+	_go = null
+	_box = VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 2)
+	_box.custom_minimum_size.x = INNER_W
+	_box.set_meta("column_width", INNER_W)
+	_foot = VBoxContainer.new()
+	var head := HBoxContainer.new()
+	head.add_child(UiParts.line(tr("Go fishing"), 9, Color("ffd166")))
+	var x := UiParts.small_button("X", func(): _fishing.close())
+	x.tooltip_text = tr("Close")
+	x.add_to_group("close_button")
+	head.add_child(x)
+	_fishing.box.add_child(head)
+	_fishing.box.add_child(_box)
+	_fishing.box.add_child(_foot)
+	_build_fishing()
+	if _go != null:
+		_go.set_meta("pad_start", true)
+	_foot.visible = _foot.get_child_count() > 0
+
+
 ## Closes the place pop-up (its X, tapping the same place again, or back).
 func close_popup() -> void:
+	if city_on():
+		leave_city()
+		return
 	# Docked, closing goes back to Sinoi's own place (issue #532); so does a
 	# controller, whose selection needs somewhere to go.
 	if not _zooming and _selected != _map.here and (docked() or _on_buttons()):
@@ -1718,6 +1869,7 @@ func to_town() -> void:
 	_glide_home()
 	_look_at(_map.here)
 	_tab = "place"
+	_in_city = false   # the map with his town's pop-up; from there, Home (or into the town)
 	_build_popup()
 
 
@@ -1745,7 +1897,7 @@ func _name_home() -> void:
 	# from his town: no X there.
 	if _x != null and is_instance_valid(_x):
 		_x.visible = not (_selected == _map.here and (docked() or _on_buttons()))
-	var words := "< " + tr(str(Travel.place(_map.here).get("name", _map.here))) if _away() else tr("< Home")
+	var words := tr("< Map") if city_on() else "< " + tr(str(Travel.place(_map.here).get("name", _map.here))) if _away() else tr("< Home")
 	if str(_home.get_meta("prompt_text", _home.text)) == words:
 		return
 	_home.text = words
@@ -1756,7 +1908,9 @@ func _name_home() -> void:
 
 
 func _on_home() -> void:
-	if _away():
+	if city_on():
+		leave_city()
+	elif _away():
 		to_town()
 	else:
 		get_tree().change_scene_to_file("res://scenes/main.tscn")
@@ -1767,7 +1921,7 @@ func _on_home() -> void:
 ## phone's edge-swipe back gesture caught by a pan that ran off the screen's
 ## edge (issue #196): it does nothing, so panning never leaves the map.
 func go_back() -> bool:
-	if _on_buttons():   # what the top left button says
+	if _on_buttons() or city_on():   # what the top left button says
 		_on_home()
 		return true
 	if _map.panning():
@@ -1787,6 +1941,8 @@ func _foot_h() -> float:
 
 
 func _place_popup() -> void:
+	if city_on() or _fishing != null:
+		return
 	if docked():
 		_dock_popup()
 		return
@@ -1834,9 +1990,11 @@ func _place_popup() -> void:
 func prompts() -> Array:
 	if _zooming:
 		return []
+	if city_on() and _tab == "place" and _city.has_focus():
+		return _city.prompts()
 	var fish := [["ui_fish", tr("Today's fish")]] if _map.fish_rows.has(_fish_place()) else []
 	var town := tr(str(Travel.place(_map.here).get("name", _map.here)))
-	var back := ["ui_cancel", town if _away() else tr("Home")]
+	var back := ["ui_cancel", tr("Map") if city_on() else town if _away() else tr("Home")]
 	var sides := ["tabs", tr("Map") + " · " + tr("Sinoi")]   # L1, then R1
 	if _tab == "place":
 		if _reel != null and is_instance_valid(_reel) and _reel.is_visible_in_tree():
@@ -1866,7 +2024,7 @@ func _fish_place() -> String:
 
 ## True when the screen is wide enough for the place panel beside the map.
 func docked() -> bool:
-	return size.x >= MAP_MIN + POPUP_W + 6.0
+	return not city_on() and size.x >= MAP_MIN + POPUP_W + 6.0
 
 
 ## The map stops at the panel, and the cards at the top right move left of it.
@@ -1914,13 +2072,20 @@ func _input(event: InputEvent) -> void:
 	var pad_event := event is InputEventJoypadButton or event is InputEventJoypadMotion or event is InputEventKey
 	if not pad_event or not event.is_pressed() or event.is_echo():
 		return
+	# In his town, X is what he came for: the docks.
+	if event.is_action_pressed("ui_fish") and city_on():
+		if _city.dock() >= 0:
+			_city.pick(_city.dock(), true)
+			_city.enter()
+		get_viewport().set_input_as_handled()
+		return
 	# Today's fish at the picked place, as a group (#789).
 	if event.is_action_pressed("ui_fish") and _map.fish_rows.has(_fish_place()):
 		OverlayPanel.open(MapFishPanel.new(_fish_place()), self)
 		get_viewport().set_input_as_handled()
 		return
 	# Zoom the map by hand (issue #939).
-	if event.is_action_pressed("zoom_in") or event.is_action_pressed("zoom_out"):
+	if not city_on() and (event.is_action_pressed("zoom_in") or event.is_action_pressed("zoom_out")):
 		_map.zoom_by(MapView.STEP if event.is_action_pressed("zoom_in") else 1.0 / MapView.STEP)
 		get_viewport().set_input_as_handled()
 		return
@@ -1928,7 +2093,11 @@ func _input(event: InputEvent) -> void:
 	if step != 0:
 		# The tabs go round: world, place, Sinoi (#836); the travel reel turns on L2 and R2.
 		var order := ["world", "place", "sinoi"]
-		set_tab(order[posmod(order.find(_tab) + step, order.size())])
+		var to: String = order[posmod(order.find(_tab) + step, order.size())]
+		if to == "place" and _selected == _map.here and CityViews.has(_map.here):
+			enter_city()
+		else:
+			set_tab(to)
 		get_viewport().set_input_as_handled()
 		return
 	if _tab != "world":
@@ -1954,7 +2123,10 @@ func _input(event: InputEvent) -> void:
 		_hop(dir)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept"):
-		set_tab("place")
+		if _selected == _map.here and CityViews.has(_map.here):
+			enter_city()
+		else:
+			set_tab("place")
 		get_viewport().set_input_as_handled()
 
 
@@ -1990,6 +2162,12 @@ func _stick_hop(delta: float) -> void:
 ## moves down his warning cards (#836).
 func set_tab(tab: String) -> void:
 	_tab = tab
+	# His own town on the place tab is the town itself; choosing where to
+	# travel is the world map's.
+	if _on_buttons() and not _zooming and _selected == _map.here and CityViews.has(_map.here):
+		if tab == "world" and _in_city:
+			_in_city = false
+			_build_popup()
 	if _reel != null and is_instance_valid(_reel):
 		_reel.triggers = tab == "place"
 		_reel._relayout()
@@ -2001,7 +2179,7 @@ func set_tab(tab: String) -> void:
 	if tab == "world":
 		get_viewport().gui_release_focus()
 	else:
-		if tab == "place" and not _popup.visible:
+		if tab == "place" and not _popup.visible and not city_on():
 			_build_popup()
 		pad.go_to(pad_first())
 	_style_panel()
@@ -2013,6 +2191,8 @@ func set_tab(tab: String) -> void:
 func pad_first() -> Control:
 	if _tab == "sinoi":
 		return _battery
+	if city_on():
+		return _city
 	if _reel != null and is_instance_valid(_reel) and _reel.is_visible_in_tree():
 		return _reel
 	var pad := get_node("/root/PadInput")
@@ -2079,6 +2259,9 @@ func _refresh_status() -> void:
 		_date.text = "%s - %s" % [Seasons.label(season), VrakiDate.short(int(play.get("day", 1)))]
 		_date.icon = Seasons.icon(season)
 		_same_width.call_deferred()
+	if city_on():   # which town he's in
+		var kingdom := Travel.kingdom_color(_map.here)
+		_status.add_child(UiParts.line(tr(str(Travel.place(_map.here).get("name", _map.here))), 9, kingdom if kingdom.a > 0.0 else Color("ffd166")))
 	var purse := Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec"))
 	_status.add_child(purse)
 	Explain.attach(purse, func() -> Dictionary: return Explainers.money())
@@ -2099,6 +2282,8 @@ func _refresh_status() -> void:
 		_journal_dot.visible = Quests.news_count(SaveManager.data) > 0
 	if _tracker != null:
 		_tracker.refresh(SaveManager.data)
+		if city_on() and not _city.wide():
+			_tracker.visible = false   # an upright phone's town needs the room
 	_place_cards()
 	_refresh_sinoi_status()
 
@@ -2107,10 +2292,21 @@ func _refresh_status() -> void:
 ## The cards at the top right: the sharks' danger and Forway's (issue #476),
 ## and Sinoi's battery and status at the top left, all under the top bar.
 func _place_cards() -> void:
+	if city_on():
+		var over: Array[Rect2] = []
+		for card in [_battery, _sinoi_box, _tracker, _itanema, _danger, _forway]:
+			if card != null and card.visible:
+				over.append(Rect2(card.position - _city.position, card.size))
+		_city.over = over
 	var top := _map.offset_top + 1.0
 	if _itanema != null:
 		# Itanema's handheld at the map's bottom left (#839).
-		_itanema.position = Vector2(2, size.y - footer_height() - _itanema.get_combined_minimum_size().y - 2.0)
+		var up := 0.0
+		if city_on():
+			# Above the town's card on an upright screen, beside it on a wide one.
+			up = 0.0 if _city.wide() else _city.card_height() + 2.0
+			_city.keep_left(_itanema.get_combined_minimum_size().x + 2.0 if _itanema.visible else 0.0)
+		_itanema.position = Vector2(2, size.y - footer_height() - _itanema.get_combined_minimum_size().y - 2.0 - up)
 	_place_loan_cards()
 	# Sinoi's cards stacked under the top bar, the battery first (#808).
 	_battery.position = Vector2(2, top)

@@ -64,11 +64,16 @@ func _run() -> void:
 	_check(ItanemaCare.carried(Bags.backpack(save.play)).any(func(t): return str(t.gift) == "zico_gift"), "Thanks: his gift is in the backpack")
 	map._build_popup()
 	await _frames(3)
+	_check(map._city.pins.filter(func(p): return p.glow).map(func(p): return p.service) == ["home"], "Sanbi's Home glows, in the town")
+	CityViews.off = true
+	map._build_popup()
+	await _frames(3)
 	var home_tile: Control = null
 	for b in map.find_children("*", "Button", true, false):
 		if b.tooltip_text == tr("Home") or str(b.get("text")) == tr("Home"):
 			home_tile = b
-	_check(_glows(home_tile), "Sanbi's Home button glows")
+	_check(_glows(home_tile), "and on its button, where a town has no picture")
+	CityViews.off = false
 	var home := HomePanel.open(map)
 	await _frames(3)
 	var give: Control = null

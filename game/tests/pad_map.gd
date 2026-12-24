@@ -13,6 +13,8 @@ extends Node
 ##   behind it (issue #1057);
 ## - the left stick hops one place a push however much it trembles, any way it
 ##   points, and slowly while held; the d-pad stays one a press (issue #1061).
+## His town is its panel of buttons here, as a town without a picture shows it:
+## city_view.tscn is about the picture.
 
 const MAP := "res://scenes/play_map.tscn"
 
@@ -26,6 +28,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_pad = get_node("/root/PadInput")
 	_sm = get_node("/root/SaveManager")
+	CityViews.off = true
 	_sm.save_path = "user://pad_map_save.json"
 	for wide in [true, false]:
 		get_tree().root.size = Vector2i(1280, 800) if wide else Vector2i(540, 960)

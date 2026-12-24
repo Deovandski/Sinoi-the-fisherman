@@ -1,0 +1,175 @@
+extends SceneTree
+## The city views (issue #1103; white paper chapter 9, "The city view"): every
+## town of the game has its picture and its spots from the World Lore
+## (tools/city_views.py), nothing he can do in a town is missing from it, the
+## pins leave each other a finger's room, a controller reaches every one, and
+## the type of background is a line of data.
+
+const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
+const DIRS: Array[Vector2] = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]
+
+var _failures := 0
+
+
+func _init() -> void:
+	_test_every_town()
+	_test_nothing_missing()
+	_test_room_and_reach()
+	_test_ways()
+	_test_closed_and_done()
+	_test_waterfall()
+	_test_backgrounds()
+	_test_off()
+	if _failures == 0:
+		print("CITY VIEWS OK")
+	quit(1 if _failures > 0 else 0)
+
+
+func _save_at(place: String) -> Dictionary:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = place
+	save.play.intro_seen = true
+	save.play.day = 2
+	return save
+
+
+func _towns() -> Array:
+	return Travel.places().map(func(p): return str(p.id)).filter(func(id): return not Travel.is_edge(id))
+
+
+func _test_every_town() -> void:
+	for id in _towns():
+		_check(CityViews.has(id), "%s has a view" % id)
+		var pic := CityViews.picture(id)
+		_check(pic.get("texture") is Texture2D, "%s has its picture" % id)
+		if pic.get("texture") is Texture2D:
+			var s: Vector2 = (pic.texture as Texture2D).get_size()
+			_check(absf(s.x / s.y - CityViews.size(id).x / CityViews.size(id).y) < 0.01, "%s's picture has its view's shape" % id)
+		_check(CityViews.of(id).points.size() + CityViews.of(id).exits.size() > 0, "%s has spots" % id)
+
+
+## Whatever the town offers, any day, is a pin: a service, each of its inns,
+## each of its waters.
+func _test_nothing_missing() -> void:
+	for id in _towns():
+		var save := _save_at(id)
+		for day in [2, 11, 30, 77]:
+			save.play.day = day
+			var pins := CityPoints.pins(save, id)
+			var there := pins.map(func(p): return str(p.service))
+			for s in TownServices.at(save, id):
+				_check(there.has(str(s.id)), "%s, day %d: %s is on the picture" % [id, day, s.id])
+			if not Inn.at_home(save):
+				for t in Inn.tiers_at(id):
+					_check(pins.any(func(p): return str(p.tier) == str(t.id)) or pins.any(func(p): return str(p.service) == "inn" and str(p.tier) == ""), "%s: its %s inn is on the picture" % [id, t.id])
+			for i in Travel.fishing(id).size():
+				_check(pins.any(func(p): return str(p.service) == "fish" and (int(p.fish) == i or str(p.sub).contains(Travel.fishing_name(Travel.fishing(id)[i])))), "%s: a dock for its water %d" % [id, i])
+			for p in pins:
+				_check(str(p.title) != "" and str(p.go) != "" and (p.icon != null or str(p.label) != ""), "%s: %s has its words and its picture" % [id, p.id])
+				for to in p.leads:
+					_check(not Travel.place(str(to)).is_empty(), "%s: a road goes to a place (%s)" % [id, to])
+			for r in Travel.routes():
+				var to := str(r.to) if str(r.from) == id else str(r.from) if str(r.to) == id else ""
+				_check(to == "" or pins.any(func(p): return (p.leads as Array).has(to)), "%s: a way out to %s" % [id, to])
+			var ids := pins.map(func(p): return str(p.id))
+			_check(ids.all(func(i): return ids.count(i) == 1), "%s: no pin twice" % id)
+	# Only what the lore draws has a spot from it: the rest says so.
+	var sanbi := CityPoints.pins(_save_at("Sanbi"), "Sanbi")
+	_check(sanbi.any(func(p): return str(p.id) == "sanbi-old-wharf" and p.placed and str(p.service) == "fish"), "Sanbi's Old Wharf is the lore's spot")
+
+
+func _test_room_and_reach() -> void:
+	var view := CityView.new()
+	for id in _towns():
+		var pins := CityPoints.pins(_save_at(id), id)
+		var all := Rect2(Vector2.ZERO, CityViews.size(id))
+		for i in pins.size():
+			var half := Vector2(float(pins[i].wide), CityPoints.PIN) / 2.0
+			_check(all.encloses(Rect2(pins[i].at - half, half * 2.0)), "%s: %s is on the picture" % [id, pins[i].id])
+			for j in range(i + 1, pins.size()):
+				var d: Vector2 = (pins[i].at - pins[j].at).abs()
+				_check(d.x >= 22.0 or d.y >= 22.0, "%s: %s and %s have a finger's room (%s)" % [id, pins[i].id, pins[j].id, d])
+		view.pins = pins
+		var seen := {view.start(): true}
+		var next: Array = [view.start()]
+		while not next.is_empty():
+			var from: int = next.pop_back()
+			for dir in DIRS:
+				var to := view.toward(from, dir)
+				if to >= 0 and not seen.has(to):
+					seen[to] = true
+					next.append(to)
+		_check(seen.size() == pins.size(), "%s: the d-pad reaches every pin (%d of %d)" % [id, seen.size(), pins.size()])
+	view.free()
+
+
+## Sinoi's way from pin to pin: it starts where he is, ends at the pin and
+## never jumps.
+func _test_ways() -> void:
+	for id in ["Sanbi", "Forway", "Waterfall", "Endlessfog"]:
+		var pins := CityPoints.pins(_save_at(id), id)
+		for i in range(1, pins.size()):
+			var way := CityViews.path(id, pins[i - 1].spot, pins[i].spot)
+			_check(way[0] == pins[i - 1].spot and way[way.size() - 1] == pins[i].spot, "%s: the way goes to %s" % [id, pins[i].id])
+
+
+func _test_closed_and_done() -> void:
+	var save := _save_at("Sanbi")
+	var day := 1
+	while not VrakiDate.is_rest_day(day):
+		day += 1
+	save.play.day = day
+	_check(str(_pin(save, "embassy").shut) != "", "on Forrday the embassy is closed")
+	save.play.day = day + 1
+	_check(str(_pin(save, "embassy").shut) == "", "and open the day after")
+	_check(not bool(_pin(save, "prayer").done), "the prayer is still to do")
+
+
+func _pin(save: Dictionary, service: String) -> Dictionary:
+	for p in CityPoints.pins(save, str(save.location)):
+		if str(p.service) == service:
+			return p
+	return {"shut": "", "done": false}
+
+
+## Waterfall's docks are on two levels: the ones on the other one say so.
+func _test_waterfall() -> void:
+	var save := _save_at("Waterfall")
+	var docks := CityPoints.pins(save, "Waterfall").filter(func(p): return str(p.service) == "fish")
+	var here := Levels.current(save, "Waterfall")
+	_check(docks.any(func(p): return str(p.level) == here and not p.done) and docks.any(func(p): return str(p.level) != here and p.done), "one level's docks are open to him, the other's aren't")
+	_check(not _pin(save, "levels").get("id", "") in ["", null], "and the elevator is on the picture")
+
+
+## Another type of background is a line of data: no code, no new spots. A
+## town without one keeps the pixel picture.
+func _test_backgrounds() -> void:
+	var data := CityViews.data()
+	var first: String = data.default
+	_check(str(CityViews.points_data().background) == first and first == "pixel", "the game shows the pixel pictures")
+	var types: Array = (data.types as Array).duplicate(true)
+	var pictures: Dictionary = (CityViews.of("Forway").pictures as Dictionary).duplicate(true)
+	data.types.append({"id": "oil", "name": "Oil painting", "filter": "linear"})
+	data.places.Forway.pictures["oil"] = pictures.pixel.replace("forway", "sanbi")   # any other picture will do
+	var spots := JSON.stringify(CityPoints.pins(_save_at("Forway"), "Forway").map(func(p): return [p.id, p.at]))
+	CityViews.background = "oil"
+	var oil := CityViews.picture("Forway")
+	_check(str(oil.filter) == "linear" and oil.windows == null, "Forway in oil")
+	_check(CityViews.picture("Forway").texture != null and CityViews.picture("Sanbi").filter == "nearest", "Sanbi, with no oil painting, stays in pixels")
+	_check(spots == JSON.stringify(CityPoints.pins(_save_at("Forway"), "Forway").map(func(p): return [p.id, p.at])), "its spots are the same")
+	CityViews.background = ""
+	data.types = types
+	data.places.Forway.pictures = pictures
+	_check(str(CityViews.picture("Forway").filter) == "nearest", "and back")
+
+
+func _test_off() -> void:
+	CityViews.off = true
+	_check(not CityViews.has("Sanbi"), "a town without a view keeps its buttons")
+	CityViews.off = false
+
+
+func _check(ok: bool, label: String) -> void:
+	if not ok:
+		_failures += 1
+		print("FAIL: ", label)

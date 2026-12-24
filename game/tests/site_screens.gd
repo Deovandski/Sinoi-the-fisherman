@@ -54,10 +54,13 @@ func _ready() -> void:
 	save.play.backpack = bag.to_dict()
 
 	await _shot("home", "res://scenes/main.tscn")
-	# The map opens in place with Sanbi's pop-up (issue #297); open it if not.
+	# The town he's in opens by itself (issue #1103), on its market.
+	await _shot("town", "res://scenes/play_map.tscn", func(s):
+		s._city.pick(s._city.pins.find_custom(func(p): return p.service == "market")), 90)
+	# The world map, with Waterfall's pop-up: what's there and the way to it.
 	await _shot("map", "res://scenes/play_map.tscn", func(s):
-		if not s._popup.visible:
-			s._on_picked("Sanbi"))
+		s.leave_city()
+		s._on_picked("Waterfall"), 60)
 	# A fishing trip in winter, mid-fight, then another mini-game on the same
 	# trip (#638): always the same two games, not whatever happens to bite.
 	Trip.start(save, "Sanbi", {"kind": "shore", "spot": "sanbi_docks"})

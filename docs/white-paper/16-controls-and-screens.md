@@ -43,6 +43,7 @@ Measured before the change with simulated controller presses at 1280 x 800, on 2
 - **A card that has just come up** ignores A for 0.3 s, so a press meant for the screen behind never answers it.
 - **A game that's over gives the buttons back** (#1056): the card and the backpack over it have them, though its last picture stays in the box.
 - **A landed fish packs itself with A:** the backpack opens with the fish already carried, over the first place it fits. A drops it there, and then Done has the selection. B puts it back in the hand, to throw it back.
+- **His town is a picture he walks through** (#1103, [chapter 09](09-world-map.md#the-city-view)): the d-pad or a push of the stick goes to the pin that way, one at a time, A goes in, X goes fishing. B is the world map there, and B on the map is Home.
 - **The map starts in his town** (#1065): the selection is in the town's panel, from Home and from every other screen, on the button he left it by. L1 goes to the map, to choose where to travel, and R1 to Sinoi's battery and cards.
 - **B on the map goes to his town first, then Home** (#1058, #1067). From another place, or while choosing one, the top left button says the town's name instead of Home, and the map glides back to where it was, at the zoom it had.
 - **The left stick hops one place a push** (#1061), towards where it points, slants too. The next hop needs the stick back near the middle. Held, it waits half a second, then goes on about three places a second. The d-pad stays one place a press, and the right stick pans.

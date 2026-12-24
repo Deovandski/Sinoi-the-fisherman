@@ -20,7 +20,9 @@ func _initialize() -> void:
 	_test_paths()
 	_test_points_lower()
 	await _test_view()
+	CityViews.off = true   # his town as its panel of buttons (city_view.tscn has the picture)
 	await _test_docked()
+	CityViews.off = false
 	await _test_dock_slides_in()
 	await _test_edge_lands()
 	# Hifuna is off limits (issue #131): no trips there or through it, and

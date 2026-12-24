@@ -590,8 +590,10 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_on_picked", id)
 				await _frames()
 				_check(code, "play_map › " + id, screen)
-			# Sinoi's pop-up by night: Wait until dawn (issue #467).
+			await _towns(code, screen, save)
+			# His town's pop-up as buttons, by night: Wait until dawn (issue #467).
 			if screen.has_method("_on_picked"):
+				CityViews.off = true
 				save.play.clock = 1290.0
 				screen.call("_on_picked", "Forway")
 				await _frames()
@@ -599,6 +601,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				_check(code, "play_map › %s at night" % str(save.location), screen)
 				save.play.clock = TimeKeeper.start()
+				CityViews.off = false
 			# Waterfall's two halves (issue #848): the docks he's on, the
 			# elevator and the Cliff Walk, from below and from above.
 			if screen.has_method("_on_picked") and screen.get("_map") != null:
@@ -608,8 +611,11 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				for level in ["lower", "upper"]:
 					save.play.level = level
 					screen.call("_on_picked", "Waterfall")
+					screen.call("_open_fishing", 0)
 					await _frames()
 					_check(code, "play_map › Waterfall's %s docks" % level, screen)
+					screen.get("_fishing").close()
+					await _frames()
 				save.play.level = ""
 				save.location = was
 				screen.get("_map").here = was
@@ -756,6 +762,42 @@ func _popups(code: String, name: String, screen: Node) -> void:
 							d.queue_free()
 					await get_tree().process_frame
 				SaveManager.data = keep
+
+
+## The city view (issue #1103): the card of every pin of every town, the same
+## words once; the docks' panel by night; and his town's pop-up on the map.
+func _towns(code: String, screen: Node, save: Dictionary) -> void:
+	var was := str(save.location)
+	var city: CityView = screen.get("_city")
+	var seen := {}
+	for p in Travel.places():
+		var id := str(p.id)
+		save.location = id
+		screen.get("_map").here = id
+		screen.call("enter_city")
+		await _frames()
+		for i in city.pins.size():
+			var pin: Dictionary = city.pins[i]
+			var words := str([pin.title, pin.sub, pin.tier, pin.line, pin.shut, pin.go])
+			if seen.has(words):
+				continue
+			seen[words] = true
+			city.pick(i, true)
+			await _frames()
+			_check(code, "play_map › %s, %s" % [id, pin.id], screen)
+	save.location = was
+	screen.get("_map").here = was
+	screen.call("enter_city")
+	save.play.clock = 1290.0
+	screen.call("_open_fishing", 0)
+	await _frames()
+	_check(code, "play_map › the docks' panel at night", screen)
+	screen.get("_fishing").close()
+	save.play.clock = TimeKeeper.start()
+	await _frames()
+	screen.call("leave_city")
+	await _frames()
+	_check(code, "play_map › the way into town", screen)
 
 
 ## Picks one of the embassy's tabs (issues #495, #820) and checks the screen.

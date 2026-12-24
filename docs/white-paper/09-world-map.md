@@ -273,6 +273,48 @@ Issue [#848](https://github.com/Deovandski/Sinoi-the-fisherman/issues/848). Deov
 
 ![Waterfall's place card on the Upper Docks: the docks he's on, the elevator down and the Cliff Walk.](img/2026-12-16-waterfall-levels.png)
 
+## The city view
+
+Issue [#1103](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1103). Deovandski, 2026-12-24: "instead of simply showing a "city view" with tons of buttons, when the user presses A on the city they are in, we actually popup a city view with point on the city where Sinoi could go", and on the playable proposal: "Go for it! Looks awesome!"
+
+The town Sinoi is in is a picture he walks through. Everything he can do there is a pin on its spot: the docks, the market, the embassy, the inns, his home, the roads out. One pin is picked, and a card says what it is, what it costs or why it's closed. The card's button goes in.
+
+- **It opens by itself** when he arrives and when he comes back from a shop, on the door he left by. From Home the world map zooms in on his town as before, with its pop-up and **Go into Sanbi**. Tapping his own town on the map goes in too. *(Claude's proposal, which Deovandski agreed with.)*
+- **B, the top left button or the phone's back** leaves the town for the world map, with his town's pop-up on it. From there Back is Home.
+- **Touch:** a tap picks a pin, a second tap goes in, a hold explains it, a drag moves the picture. **Mouse:** pointing picks, a click goes in, the right button explains. **Controller:** the d-pad or a push of the stick goes to the pin that way, A goes in, Y explains, and X goes fishing from anywhere in town.
+- **The market is one pin** and opens its own menu, as its button did. A restaurant or a tailor that the lore puts somewhere in town has a pin of its own as well.
+- **Docks** open the fishing in a panel over the town (today's fish, Where, When, Go fishing), on that dock's water. At Waterfall the docks on the other level say which one he's on, and the elevator is a pin.
+- **Roads out** are pins with the names of the places they go to. One opens the world map on the first of them.
+- **A service with no spot of its own** in the lore's picture is put on a street near the market by the game, so nothing is ever missing. Those spots are guesses: a landmark in the Vraki Atlas gives it the right one.
+- **By night** the picture darkens, and its windows and lamps light up.
+- Pins have a thick cream border with a dark outline, gold when picked (Deovandski: "make the borders around each option more "contrasting" from background"), and grey when closed or done for today.
+
+### Where the towns come from
+
+Deovandski, 2026-12-24: "They will hold the source of truth, and you will pull from that", with "any updates I make on the vraki-atlas gets feed into HusbandOutWorld repo which then gets feed into this game".
+
+| Step | What happens |
+| --- | --- |
+| [Vraki Atlas](https://github.com/Deovandski/vraki-atlas) | Each town's layout is drawn there. A script turns it into a picture and a list of spots. |
+| [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld), `content/city-views/` | Keeps them for every project. A workflow copies new ones into one pull request. |
+| This game | `.github/workflows/city-views.yml` does the same: `tools/city_views.py` writes `game/data/city_views.json` and the pictures in `game/assets/placeholder/city/<type>/`, in one pull request. |
+
+So a town is never changed here. The one file that is the game's own is `game/data/city_points.json`: which spot opens which screen, and the words on its card.
+
+### Types of background
+
+Deovandski: "make use of the pixel art, and replace it as needed as well, while also supporting different types of background (to match other reqs such as oil painting etc)".
+
+- A picture has a **type**. `pixel` is the first one, and every town has it.
+- Another type, such as an oil painting, is a second picture of the same town in Vraki Atlas. The spots stay the same, because they're in the view's own units (640 x 400) whatever the picture's size.
+- `city_points.json` › `background` says which type the game shows. A town without one of that type is shown in pixels.
+- To replace one picture, put a new one in Vraki Atlas under the same name, and every project gets it. For this game alone, the illustrator's version in `game/assets/illustrations/city/<type>/` comes first, as everywhere.
+
+- Code: `scripts/city/` (`CityViews` the data, `TownServices` what a town offers, `CityPoints` the pins, `CityView` the screen), opened by `PlayMap`. A town without a view keeps its buttons. Nothing new is in the save.
+- Tests: `tests/test_city_views.gd` (every town, every service, room between the pins, the d-pad reaches them all) and `tests/city_view.tscn` (a controller, a finger and a mouse).
+
+![Sanbi by day and by night, and the fishing panel over it, on a wide screen and a phone.](img/2026-12-24-city-view.png)
+
 ## Save
 
 `location` (a place id, `Sanbi` in a new game), save version 11 ([save format](../SAVE_FORMAT.md)). A trip under way is `play.journey` (where from and to, the day it set out, the circle reached, slips used and nights slept), and Danger sense is `danger` in the skills, both from save version 30. His Egua is `play.egua` and the way he travels `play.journey.way`, from version 34. The ocean zone picked last at each city is `play.zones`, and a trip's zone `play.trip.water`, from version 46.

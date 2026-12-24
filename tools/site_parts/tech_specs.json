@@ -120,6 +120,32 @@
    ]
   },
   {
+   "id": "city-views",
+   "title": "Towns from one map",
+   "body": [
+    {"chart": {
+     "title": "A town, from the drawing board to the game",
+     "steps": [
+      {"kind": "start", "icon": "🗺️", "title": "Vraki Atlas", "text": "Deo changes a town's layout; a script draws it as a picture and lists its spots"},
+      {"kind": "store", "icon": "📚", "title": "The World Lore", "text": "a workflow brings it into HusbandOutWorld in a pull request", "code": "content/city-views/"},
+      {"icon": "🔁", "title": "This game pulls it", "text": "another workflow compares the two several times a day and opens one pull request", "code": "tools/city_views.py"},
+      {"kind": "decision", "title": "Every town whole?", "branches": [
+       {"label": "Yes", "steps": [{"title": "Deo looks at the pictures and merges"}, {"kind": "end", "icon": "🎣", "title": "Sinoi walks through it"}]},
+       {"label": "No", "steps": [{"kind": "warn", "title": "The check fails", "text": "a missing picture, or a spot that opens nothing"}]}
+      ]}
+     ]
+    }},
+    {"p": "The town Sinoi is in is a picture he walks through, with a pin on every dock, shop, inn and road out (issue #1103). The town itself is never changed here. It's drawn once, in <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, kept in <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, and read from there by every project that shows it: this game, and The Lenders of Vraki. Deo: \"They will hold the source of truth, and you will pull from that.\""},
+    {"why": [
+     ["Pictures and spots apart", "A spot is a place in the town, not a pixel in a picture. So a picture can be redrawn, made bigger or painted, and every pin stays where it was."],
+     ["A type for each style", "Every town has a pixel picture. Another style, such as an oil painting, is another picture of the same town, and one line of data picks which one the game shows. A town that hasn't been painted yet keeps its pixels."],
+     ["What a spot opens is the game's", "The lore says there's an embassy on the corner. The game says that an embassy gives loans. So the same town fits two different games."],
+     ["Nothing goes missing", "If a town has something to do but no spot for it yet, the game puts it on a street near the market. A test checks every town."],
+     ["A pull request, never a push", "Nothing reaches the game before Deo has seen the pictures. The workflow copies files and runs nothing from the other repository."]
+    ]}
+   ]
+  },
+  {
    "id": "saves",
    "title": "Saves",
    "body": [

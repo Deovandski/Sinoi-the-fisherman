@@ -209,6 +209,7 @@
             <li><a href="#stack">Stack, and why</a></li>
             <li><a href="#one-source">One source</a></li>
             <li><a href="#data">A game made of data</a></li>
+            <li><a href="#city-views">Towns from one map</a></li>
             <li><a href="#saves">Saves</a></li>
             <li><a href="#translations">Translations</a></li>
             <li><a href="#offline">The offline app</a></li>
@@ -450,8 +451,71 @@
         <p>The game keeps its own calendar and clock, moved by playing (fishing and travelling), never by the real clock. There's no idle progress, no offline earnings and no energy that comes back by waiting: energy is spent and restored by playing.</p>
         <p>The website's <a href="./field-guide.html">Field guide</a> reads the same files: every fish, place and mini-game on it comes straight from them, so it can't drift from the game (issue #431). Its words from the game take the game's own translations.</p>
       </section>
-      <section class="spec" id="saves" aria-labelledby="saves-h">
+      <section class="spec" id="city-views" aria-labelledby="city-views-h">
         <p class="spec__n" aria-hidden="true" translate="no">SPEC 05</p>
+        <h2 id="city-views-h">Towns from one map</h2>
+        <figure class="fc">
+          <figcaption class="fc__title">A town, from the drawing board to the game</figcaption>
+          <div class="fc__box">
+            <ol class="fc__chain">
+              <li class="fc__item fc__item--start">
+                <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">🗺️</span><b class="fc__t">Vraki Atlas</b><span class="fc__x">Deo changes a town's layout; a script draws it as a picture and lists its spots</span></div>
+              </li>
+              <li class="fc__item fc__item--store">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--store"><span class="fc__sr">Saved to: </span><span class="fc__icon" aria-hidden="true">📚</span><b class="fc__t">The World Lore</b><span class="fc__x">a workflow brings it into HusbandOutWorld in a pull request</span><code class="fc__c" translate="no">content/city-views/</code></div>
+              </li>
+              <li class="fc__item fc__item--step">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--step"><span class="fc__icon" aria-hidden="true">🔁</span><b class="fc__t">This game pulls it</b><span class="fc__x">another workflow compares the two several times a day and opens one pull request</span><code class="fc__c" translate="no">tools/city_views.py</code></div>
+              </li>
+              <li class="fc__item fc__item--decision">
+                <span class="fc__arrow" aria-hidden="true"></span>
+                <div class="fc__node fc__node--decision"><span class="fc__sr">Choice: </span><b class="fc__t">Every town whole?</b></div>
+                <ul class="fc__branches" style="--fc-n: 2">
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">Yes</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--step">
+                        <div class="fc__node fc__node--step"><b class="fc__t">Deo looks at the pictures and merges</b></div>
+                      </li>
+                      <li class="fc__item fc__item--end">
+                        <span class="fc__arrow" aria-hidden="true"></span>
+                        <div class="fc__node fc__node--start"><span class="fc__icon" aria-hidden="true">🎣</span><b class="fc__t">Sinoi walks through it</b></div>
+                      </li>
+                    </ol>
+                  </li>
+                  <li class="fc__branch">
+                    <span class="fc__arrow" aria-hidden="true"></span>
+                    <span class="fc__label">No</span>
+                    <ol class="fc__chain">
+                      <li class="fc__item fc__item--warn">
+                        <div class="fc__node fc__node--warn"><b class="fc__t">The check fails</b><span class="fc__x">a missing picture, or a spot that opens nothing</span></div>
+                      </li>
+                    </ol>
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </figure>
+        <p>The town Sinoi is in is a picture he walks through, with a pin on every dock, shop, inn and road out (issue #1103). The town itself is never changed here. It's drawn once, in <a href="https://github.com/Deovandski/vraki-atlas">Vraki Atlas</a>, kept in <a href="https://github.com/Deovandski/HusbandOutWorld">HusbandOutWorld</a>, and read from there by every project that shows it: this game, and The Lenders of Vraki. Deo: "They will hold the source of truth, and you will pull from that."</p>
+        <dl class="specs__why">
+          <dt>Pictures and spots apart</dt>
+          <dd>A spot is a place in the town, not a pixel in a picture. So a picture can be redrawn, made bigger or painted, and every pin stays where it was.</dd>
+          <dt>A type for each style</dt>
+          <dd>Every town has a pixel picture. Another style, such as an oil painting, is another picture of the same town, and one line of data picks which one the game shows. A town that hasn't been painted yet keeps its pixels.</dd>
+          <dt>What a spot opens is the game's</dt>
+          <dd>The lore says there's an embassy on the corner. The game says that an embassy gives loans. So the same town fits two different games.</dd>
+          <dt>Nothing goes missing</dt>
+          <dd>If a town has something to do but no spot for it yet, the game puts it on a street near the market. A test checks every town.</dd>
+          <dt>A pull request, never a push</dt>
+          <dd>Nothing reaches the game before Deo has seen the pictures. The workflow copies files and runs nothing from the other repository.</dd>
+        </dl>
+      </section>
+      <section class="spec" id="saves" aria-labelledby="saves-h">
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 06</p>
         <h2 id="saves-h">Saves</h2>
         <figure class="fc">
           <figcaption class="fc__title">Opening a save</figcaption>
@@ -511,7 +575,7 @@
         </dl>
       </section>
       <section class="spec" id="translations" aria-labelledby="translations-h">
-        <p class="spec__n" aria-hidden="true" translate="no">SPEC 06</p>
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 07</p>
         <h2 id="translations-h">Translations</h2>
         <figure class="fc">
           <figcaption class="fc__title">One English sentence, fourteen more languages</figcaption>
@@ -572,7 +636,7 @@
         <p>Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in "...". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.</p>
       </section>
       <section class="spec" id="offline" aria-labelledby="offline-h">
-        <p class="spec__n" aria-hidden="true" translate="no">SPEC 07</p>
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 08</p>
         <h2 id="offline-h">The offline app</h2>
         <figure class="fc">
           <figcaption class="fc__title">Opening the installed game</figcaption>
@@ -620,7 +684,7 @@
         <p>Links from the game (the website, the series, the eBooks) open in a real browser tab, never a browser inside the game, and the game keeps no copy of pages the website already has (issue #313).</p>
       </section>
       <section class="spec" id="pixels" aria-labelledby="pixels-h">
-        <p class="spec__n" aria-hidden="true" translate="no">SPEC 08</p>
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 09</p>
         <h2 id="pixels-h">Touch and pixels</h2>
         <figure class="fc" data-across="">
           <figcaption class="fc__title">From 180 pixels wide to your screen</figcaption>
@@ -649,7 +713,7 @@
         <p>Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.</p>
       </section>
       <section class="spec" id="tests" aria-labelledby="tests-h">
-        <p class="spec__n" aria-hidden="true" translate="no">SPEC 09</p>
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 10</p>
         <h2 id="tests-h">Tests and checks</h2>
         <figure class="fc">
           <figcaption class="fc__title">What has to pass before Deo sees a pull request as ready</figcaption>
@@ -701,7 +765,7 @@
         <p>A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.</p>
       </section>
       <section class="spec" id="versions" aria-labelledby="versions-h">
-        <p class="spec__n" aria-hidden="true" translate="no">SPEC 10</p>
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 11</p>
         <h2 id="versions-h">Versions and history</h2>
         <figure class="fc" data-across="">
           <figcaption class="fc__title">Where a version number comes from</figcaption>
@@ -724,7 +788,7 @@
         <p>Every version keeps its record on the <a href="./history.html">History page</a>: its dates, what was in it, its numbers and its screenshots. Deo, issue #232: "This is history in the making so I want to preserve the progress." A finished version's screenshots come from the game as it was then, checked out and run again, never retaken from today's code.</p>
       </section>
       <section class="spec" id="ai-readers" aria-labelledby="ai-readers-h">
-        <p class="spec__n" aria-hidden="true" translate="no">SPEC 11</p>
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 12</p>
         <h2 id="ai-readers-h">AI readers and search engines</h2>
         <figure class="fc" data-across="">
           <figcaption class="fc__title">What a crawler finds</figcaption>
@@ -751,7 +815,7 @@
         <p>Every page has a description, a canonical link and a link to <code translate="no">llms.txt</code>, and each translation is listed for search engines once it's 90% done. Stats for nerds is the one page kept out of all of it on purpose.</p>
       </section>
       <section class="spec" id="workflow" aria-labelledby="workflow-h">
-        <p class="spec__n" aria-hidden="true" translate="no">SPEC 12</p>
+        <p class="spec__n" aria-hidden="true" translate="no">SPEC 13</p>
         <h2 id="workflow-h">How the work gets done</h2>
         <figure class="fc">
           <figcaption class="fc__title">Who does what</figcaption>

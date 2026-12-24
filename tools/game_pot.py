@@ -131,6 +131,16 @@ def collect() -> dict:
         for tier, name in names.items():
             if name != "{to-do}":
                 add(po_escape(name), None, f"#. data/inns.json: names.{place}.{tier} (an inn's name: write it by sound, as the glossary spells names)")
+    city = data("city_points.json")   # issue #1103
+    for sid, s in city.get("services", {}).items():
+        add(po_escape(s["line"]), None, f"#. data/city_points.json: services.{sid}.line (what a spot of the town is for, on its card in the city view)")
+        add(po_escape(s["go"]), None, f"#. data/city_points.json: services.{sid}.go (the button that goes in there)")
+    inns = {name for names in data("inns.json").get("names", {}).values() if isinstance(names, dict) for name in names.values()}
+    for place, view in data("city_views.json").get("places", {}).items():
+        for p in view["points"]:
+            opens = city["landmarks"].get(p["id"], city["kinds"].get(p["kind"], ""))
+            if p.get("name") and opens and p["name"] not in inns:   # an inn's name is inns.json's
+                add(po_escape(p["name"]), None, f"#. data/city_views.json: a landmark in {place} (the World Lore's: write it as the glossary's landmarks do)")
     for n in data("inns.json").get("road", {}).get("names", []):   # issue #360
         add(po_escape(n["name"]), None, f"#. data/inns.json: road.names {n['from']}-{n['to']} (a road inn's name: write it by sound, as the glossary spells names)")
     for t in data("inns.json").get("tiers", []):

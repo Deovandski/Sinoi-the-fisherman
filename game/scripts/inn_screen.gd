@@ -14,6 +14,11 @@ extends Control
 
 const SCENE := "res://scenes/inn.tscn"
 
+## The inn he walked into in the town's picture (CityView): its room shows and
+## the selection starts on it, once.
+static var first := ""
+var _wanted := ""
+
 var _save: Dictionary
 var _frame: ShopFrame
 var _room: RoomArt
@@ -51,6 +56,8 @@ static func _sleep(from: Node, save: Dictionary, id: String) -> void:
 func _ready() -> void:
 	theme = UiTheme.build()
 	_save = get_node("/root/SaveManager").data
+	_wanted = first
+	first = ""
 	# The inn's music: the inn and road screen's tags (issues #182, #498, music.json).
 	Sound.music_for("inn", TimeKeeper.is_night(_save))
 	_frame = ShopFrame.new(tr("Sleep"), tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn"), Color("f3e3b3"), Color("1a1426"))
@@ -63,6 +70,8 @@ func _ready() -> void:
 
 ## The bed the picture shows first: home, or the first one he can pay for.
 func _first_bed() -> String:
+	if Inn.options(_save).has(_wanted):
+		return _wanted
 	for id in Inn.options(_save):
 		if id == Inn.HOME or (id != Inn.ROUGH and Inn.can_afford(_save, str(id))):
 			return str(id)
@@ -153,7 +162,7 @@ func _inn(body: VBoxContainer, t: Dictionary, full: int, now: int) -> void:
 		body.add_child(UiParts.paragraph(tr(str(b.get("name", ""))) + (": " + what if what != "" else ""), 7, Color("e08fc0")))
 	var stay := Money.button(tr("Stay: %s"), [Inn.price(id, place)], _go.bind(id), 8)
 	stay.disabled = not Inn.can_afford(_save, id)
-	body.add_child(_bed_button(stay, id, true))
+	body.add_child(_bed_button(stay, id, _wanted == id or not Inn.can_afford(_save, _wanted) or _wanted == ""))
 
 
 ## By day (issue #482): rest until dusk, paid, and wake with full energy
