@@ -42,29 +42,14 @@ func _ready() -> void:
 	theme = UiTheme.build()
 	Sound.music("trouble")   # every ending plays Dies Irie (issue #434)
 	Sound.play("coin")
-	var bg := ColorRect.new()
-	bg.color = Color("10243a")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 6
-	scroll.offset_right = -6
-	scroll.offset_top = 4
-	scroll.offset_bottom = -2
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	var box := VBoxContainer.new()
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_theme_constant_override("separation", 6)
-	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	scroll.add_child(box)
-	box.size_flags_vertical = Control.SIZE_EXPAND_FILL   # in the middle of a tall screen; it scrolls on a short one
+	var story := StoryFrame.new(Color("10243a"))
+	add_child(story)
+	var box := story.words
 
 	var manager := get_node_or_null("/root/SaveManager")
 	var play: Dictionary = manager.data.get("play", {}) if manager != null else {}
 	box.add_child(_words(tr("You made it to 1025 A.G.!"), 12, Color("ffd166")))
-	box.add_child(_picture(CAST, tr("The cast of A Husband Out of This World, bowing under the title")))
+	story.show_image(load(Art.find(CAST)), true).set_meta("alt", tr("The cast of A Husband Out of This World, bowing under the title"))
 	box.add_child(_words(tr("The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."), 8, Color("eef6fa")))
 	box.add_child(_words(tr("In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."), 7, Color("c0cbdc")))
 	var days := int(play.get("day", 1))
@@ -133,25 +118,6 @@ func _words(text: String, font_size: int, color: Color) -> Label:
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
 	return l
-
-
-## As wide as the screen, kept in proportion, drawn smooth (it's painted art,
-## as on Support us).
-func _picture(path: String, alt: String) -> TextureRect:
-	var pic := TextureRect.new()
-	pic.texture = load(Art.find(path))
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	pic.resized.connect(func():
-		var t := pic.texture
-		if t != null and t.get_width() > 0:
-			var h := roundf(pic.size.x * t.get_height() / float(t.get_width()))
-			if absf(pic.custom_minimum_size.y - h) >= 1.0:
-				pic.custom_minimum_size.y = h)
-	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	pic.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	pic.set_meta("alt", alt)
-	return pic
 
 
 func _gap(h: int) -> Control:

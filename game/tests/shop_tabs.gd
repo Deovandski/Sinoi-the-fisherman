@@ -38,6 +38,11 @@ func _ready() -> void:
 		await _frames(2)
 		await _embassy(wide)
 		await _tailor()
+		await _inn(wide)
+		await _tavern()
+		await _barter()
+		await _shark()
+		await _roundie()
 	_check(Crafting.recipes().all(func(r): return ["trip", "food", "sell"].has(str(r.get("for", "")))), "every recipe is on a tab")
 	_pad.use("touch")
 	for p in _sm.local_files():
@@ -167,6 +172,61 @@ func _tailor() -> void:
 	_check(s._frame.tab != before and s._frame.tabs.body.is_ancestor_of(_focus()), "R1: the next kind")
 	s.queue_free()
 	_sm.data.location = "Sanbi"
+	await _frames(2)
+
+
+func _inn(wide: bool) -> void:
+	_sm.data.location = "Freeish"
+	var s: Node = await _scene("res://scenes/inn.tscn")
+	_shape(s._frame, wide, "inn")
+	_check(_meta("bed") != "", "inn: starts on a bed (%s)" % _focus())
+	await _press(JOY_BUTTON_RIGHT_SHOULDER)
+	_check(s._frame.tab != "beds" and _focus() != null and s._frame.tabs.body.is_ancestor_of(_focus()), "R1: the next tab, on something in it (%s)" % s._frame.tab)
+	s.queue_free()
+	_sm.data.location = "Sanbi"
+	await _frames(2)
+
+
+func _tavern() -> void:
+	var s: Node = await _scene("res://scenes/tavern.tscn")
+	_check(_focus() is Button and s._frame.tabs.body.is_ancestor_of(_focus()), "tavern: starts on a game")
+	await _press(JOY_BUTTON_RIGHT_SHOULDER)
+	_check(s._frame.tab == str(s._frame.ids()[1]), "R1: the games for a stake")
+	s.queue_free()
+	await _frames(2)
+
+
+## At Cruro, where there are trades (day 3).
+func _barter() -> void:
+	_sm.data.location = "Cruro"
+	_sm.data.play.day = 3
+	_sm.data.play.cruro_hearts = {"Cruro": 340}
+	var s: Node = await _scene("res://scenes/barter.tscn")
+	_check(_focus() != null and s._frame.tabs.is_ancestor_of(_focus()), "barter: starts on the trades, not on the way out (%s)" % _focus())
+	await _press(JOY_BUTTON_RIGHT_SHOULDER)
+	_check(s._frame.tab == str(s._frame.ids()[1]), "R1: what he likes")
+	s.queue_free()
+	_sm.data.location = "Sanbi"
+	_sm.data.play.day = 11
+	await _frames(2)
+
+
+func _shark() -> void:
+	var s: Node = await _scene("res://scenes/shark.tscn")
+	_check(_focus() == s._frame.tabs.tab_button(0), "loan shark: starts on the Loan tab, never on signing (%s)" % _focus())
+	for i in s._frame.ids().size() - 1:
+		await _press(JOY_BUTTON_RIGHT_SHOULDER)
+		_check(_focus() == s._frame.tabs.tab_button(i + 1), "nor does a turn of the tabs put A on a deal (%s)" % s._frame.tab)
+	s.queue_free()
+	await _frames(2)
+
+
+## A White Roundie on the shore, in winter.
+func _roundie() -> void:
+	var s: Node = await _scene("res://scenes/roundie.tscn")
+	if not s._frame.ids().is_empty():
+		_check(_focus() is Button and not _pad.leaves(_focus()), "White Roundie: starts on something to do with it")
+	s.queue_free()
 	await _frames(2)
 
 

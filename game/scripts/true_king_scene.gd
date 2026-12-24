@@ -16,7 +16,7 @@ const SCENE := "res://scenes/true_king.tscn"
 const FRAMES := 4
 
 var _at := 0
-var _picture: TextureRect
+var _story: StoryFrame
 var _who: Label
 var _line: Label
 var _next: Button
@@ -38,33 +38,15 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = UiTheme.build()
-	var bg := ColorRect.new()
-	bg.color = Color("0b0d1a")
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var col := VBoxContainer.new()
-	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = 6
-	col.offset_right = -6
-	col.offset_top = 6
-	col.offset_bottom = -6
-	col.add_theme_constant_override("separation", 5)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	add_child(col)
-	_picture = TextureRect.new()
-	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_picture.custom_minimum_size = Vector2(0, 150)
-	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	col.add_child(_picture)
+	_story = StoryFrame.new(Color("0b0d1a"))
+	add_child(_story)
 	_who = UiParts.line("", 9, Color("ffd166"))
-	col.add_child(_who)
+	_story.words.add_child(_who)
 	_line = UiParts.paragraph("", 8, Color("eef6fa"))
 	_line.custom_minimum_size = Vector2(0, 44)
-	col.add_child(_line)
+	_story.words.add_child(_line)
 	_next = UiParts.button(tr("Go on"), go_on, 9)
-	col.add_child(_next)
+	_story.words.add_child(_next)
 	move_to_front()
 	Sound.music("trouble")   # the endings' dark music (Deovandski, #690: "Yes! Just like the endings")
 	Sound.play("splash")
@@ -74,7 +56,7 @@ func _ready() -> void:
 func _show() -> void:
 	var lines := TrueKing.lines()
 	var l: Dictionary = lines[clampi(_at, 0, lines.size() - 1)]
-	_picture.texture = frame(int(l.get("frame", 0)))
+	_story.show_image(frame(int(l.get("frame", 0))))
 	match str(l.get("who", "")):
 		"king":
 			_who.text = tr("True Sanbi King")
@@ -100,6 +82,15 @@ func go_on() -> void:
 
 
 ## Back skips to the end; the scene ends once either way.
+## The strip: A goes on, and B, held, skips to the end (PadInput.hold_left).
+func prompts() -> Array:
+	return [["ui_accept", _next.text], ["ui_cancel", tr("Hold to skip")]]
+
+
+func holds_back() -> bool:
+	return true
+
+
 func close() -> void:
 	if _done:
 		return

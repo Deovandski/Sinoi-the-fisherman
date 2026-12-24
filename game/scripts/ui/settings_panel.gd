@@ -148,6 +148,7 @@ func show_group(id: String) -> void:
 				box.add_child(how)
 			for gid in groups_here():
 				box.add_child(_group_button(gid))
+			box.get_child(0).set_meta("pad_start", true)   # the first group, not Dev Mode or the way out
 			# Quit game (issues #558, #569; Deovandski: "Move Quit Game under
 			# the settings menu"): computers only. Android has its own way out,
 			# and a web page can't close itself. Red (#608: "put a red filter

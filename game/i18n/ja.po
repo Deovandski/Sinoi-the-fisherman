@@ -3099,6 +3099,9 @@ msgstr "取引：%sもらう"
 msgid "Deal: you pay %s"
 msgstr "取引：%s払う"
 
+msgid "Deals"
+msgstr "取引"
+
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
 msgstr "割高だが、毎晩寝台つき、見張り、そしてどんなトラブルも片づける護衛つき。"
 
@@ -3677,6 +3680,9 @@ msgstr "セーブを書き出す"
 msgid "Fake Lips"
 msgstr "にせの唇"
 
+msgid "Fake Skin"
+msgstr "フェイクスキン"
+
 msgid "Fake Skin (nari gel)"
 msgstr "フェイクスキン（ナリジェル）"
 
@@ -4075,6 +4081,12 @@ msgstr "携帯ペースト"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "分け合い飯の宿"
+
+msgid "For a prize"
+msgstr "賞品つき"
+
+msgid "For a stake"
+msgstr "賭けあり"
 
 msgid "For trips"
 msgstr "旅用"
@@ -4544,6 +4556,9 @@ msgstr "GitHub"
 
 msgid "Give"
 msgstr "あげる"
+
+msgid "Give a fish"
+msgstr "魚をあげる"
 
 msgid "Give a gift"
 msgstr "プレゼントをあげる"
@@ -5527,6 +5542,9 @@ msgstr "長押しで皮を押し、離すと開く。波紋の内側で止めよ
 #. data/land_games.json: wood_hammering.hint (how to play it)
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "長押しでハンマーを振り上げ、釘の頭が金の印の下に来たら離そう。かすめると釘が曲がる。先に釘を打ち込んだ人の勝ち。"
+
+msgid "Hold to skip"
+msgstr "長押しでスキップ"
 
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Hold your breath and run!"
@@ -8854,9 +8872,6 @@ msgstr "前後にこすれ！"
 msgid "Rub its belly"
 msgstr "おなかをなでる"
 
-msgid "Rub its belly."
-msgstr "おなかをなでる。"
-
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "ルアーに塗った：求愛中のホタソルのように光る。ホタソルを食べる魚が、旅の終わりまでよく食いつく。"
 
@@ -9738,6 +9753,9 @@ msgstr "シノイは2位だった。"
 
 msgid "Sinoi came third."
 msgstr "シノイは3位だった。"
+
+msgid "Sinoi can talk with it in gestures, once a visit. Understood, it pays the next fish back more gladly."
+msgstr "シノイは身ぶりで話しかけられる。訪れるたびに一度だけ。通じれば、次の魚のお返しがもっとはずむ。"
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "シノイは字が書けないので、お願いの絵を描いて、どのフォーウェイ大使館からでもウィンガ便で送る。高利貸しが遠いほど返事は遅い。高利貸しは最初は寛容だけど、イエスのたびに借金はもっと増え、イエスも出にくくなる。"
@@ -10774,6 +10792,9 @@ msgstr "必要：部位の取れる魚1匹（%d匹所持）"
 #, c-format
 msgid "Takings: %d pearls"
 msgstr "売り上げ：%d パール"
+
+msgid "Talk"
+msgstr "話す"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -12080,6 +12101,9 @@ msgstr "取引した。%sはバックパックの中。"
 msgid "Trader"
 msgstr "交易人"
 
+msgid "Trades"
+msgstr "交換"
+
 msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
 msgstr "村でも道中でもクルロと取引すれば仲良くなる。求める数は減り、くれる物は増え、道中では魚を高く買ってくれる。"
 
@@ -12596,6 +12620,9 @@ msgstr "何が起きたか"
 
 msgid "What happens next"
 msgstr "この先どうなる？"
+
+msgid "What he likes"
+msgstr "彼の好み"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "シノイが道中で寝るための道具。下に動かすと買える。良い野営道具ほど朝の体力が多い。自分のを上に動かすと半値で売り戻せる。"

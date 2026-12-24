@@ -3284,6 +3284,9 @@ msgstr "صفقة: تحصل على %s"
 msgid "Deal: you pay %s"
 msgstr "صفقة: تدفع %s"
 
+msgid "Deals"
+msgstr "الصفقات"
+
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
 msgstr "أغلى، مع سرير كل ليلة وحراس ومرافق يتولى أي متاعب."
 
@@ -3867,6 +3870,9 @@ msgstr "تصدير الحفظ"
 msgid "Fake Lips"
 msgstr "شفاه مزيّفة"
 
+msgid "Fake Skin"
+msgstr "فيك سكين"
+
 msgid "Fake Skin (nari gel)"
 msgstr "فيك سكين (هلام ناري)"
 
@@ -4270,6 +4276,12 @@ msgstr "عجينة طعام"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "نُزل تقاسم الطعام"
+
+msgid "For a prize"
+msgstr "على جائزة"
+
+msgid "For a stake"
+msgstr "على رهان"
 
 msgid "For trips"
 msgstr "للرحلات"
@@ -4739,6 +4751,9 @@ msgstr "GitHub"
 
 msgid "Give"
 msgstr "أعطِ"
+
+msgid "Give a fish"
+msgstr "أعطِ سمكة"
 
 msgid "Give a gift"
 msgstr "أعطِ هدية"
@@ -5757,6 +5772,9 @@ msgstr "اضغط مطوّلًا لتضغط القشرة، وأفلت لتفتح�
 #. data/land_games.json: wood_hammering.hint (how to play it)
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "اضغط مطوّلًا لرفع المطرقة، وأفلت حين يصطفّ رأس المسمار تحت العلامة الذهبية. الضربة المائلة تثني المسمار. من يغرز مسماره أولًا يفوز."
+
+msgid "Hold to skip"
+msgstr "اضغط مطوَّلًا للتخطي"
 
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Hold your breath and run!"
@@ -9119,9 +9137,6 @@ msgstr "افرك ذهابًا وإيابًا!"
 msgid "Rub its belly"
 msgstr "افرك بطنه"
 
-msgid "Rub its belly."
-msgstr "افرك بطنه."
-
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "دُهن على الطُّعم: يتوهّج كهوتاسول يتودّد. الأسماك التي تأكل الهوتاسول تعضّ أكثر حتى نهاية الرحلة."
 
@@ -10028,6 +10043,9 @@ msgstr "حلّ سينوي ثانيًا."
 
 msgid "Sinoi came third."
 msgstr "حلّ سينوي ثالثًا."
+
+msgid "Sinoi can talk with it in gestures, once a visit. Understood, it pays the next fish back more gladly."
+msgstr "يستطيع سينوي أن يحدّثه بالإشارات، مرة في كل زيارة. إن فهمه، كافأه على السمكة التالية بسخاء أكبر."
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "سينوي لا يعرف الكتابة، فيرسم رجاءً ويرسله ببريد وينغا من أي سفارة لفورواي. كلما بعُد المرابي تأخر الرد. المرابون صبورون في البداية، لكن كلما قالوا نعم زاد الدين أكثر، وقلّ قولهم نعم."
@@ -11079,6 +11097,9 @@ msgstr "يلزم: سمكة لها أجزاء (معك %d)"
 #, c-format
 msgid "Takings: %d pearls"
 msgstr "الدخل: %d بيرل"
+
+msgid "Talk"
+msgstr "تحدَّث"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -12390,6 +12411,9 @@ msgstr "تمت المقايضة. %s في حقيبتك."
 msgid "Trader"
 msgstr "مقايضة"
 
+msgid "Trades"
+msgstr "المقايضات"
+
 msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
 msgstr "المقايضة مع الكرورو، في قريتهم أو على الطريق، تكسب الأصدقاء. يطلبون أقل ويعطون أكثر ويدفعون أكثر ثمن السمكة على الطريق."
 
@@ -12911,6 +12935,9 @@ msgstr "ماذا حدث"
 
 msgid "What happens next"
 msgstr "ماذا يحدث بعد ذلك"
+
+msgid "What he likes"
+msgstr "ما يحبه"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "ما ينام فيه سينوي على الطريق. اسحب واحدًا إلى الأسفل لتشتريه؛ المخيّم الأفضل يعني طاقة أكثر في الصباح. اسحب واحدًا من مخيّماتك إلى الأعلى لتبيعه بنصف السعر."

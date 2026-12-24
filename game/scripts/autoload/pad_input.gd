@@ -188,6 +188,13 @@ func _input(event: InputEvent) -> void:
 		if undo != null and undo.has_method("pad_cancel") and undo.pad_cancel():
 			get_viewport().set_input_as_handled()
 			return
+		# A story asks for a held button, so nobody skips it by accident
+		# (white paper chapter 16, "Story").
+		var story := _scope()
+		if story != null and story.has_method("holds_back") and story.holds_back():
+			_held_back = 0.001
+			get_viewport().set_input_as_handled()
+			return
 		var back := get_node_or_null("/root/BackNav")
 		if back != null and back.go_back_in_game() != "none":
 			get_viewport().set_input_as_handled()
@@ -244,6 +251,27 @@ func _input(event: InputEvent) -> void:
 			break
 
 
+## B or Esc held on a story: once it's been down HOLD_BACK seconds, the story
+## skips. Let go sooner, nothing happens.
+func _hold_back(delta: float) -> void:
+	if _held_back <= 0.0:
+		return
+	if not Input.is_action_pressed("ui_cancel"):
+		_held_back = 0.0
+		return
+	_held_back += delta
+	if _held_back >= HOLD_BACK:
+		_held_back = 0.0
+		var back := get_node_or_null("/root/BackNav")
+		if back != null:
+			back.go_back_in_game()
+
+
+## How far a held B has come, 0 to 1 (the button strip shows it filling).
+func held_back() -> float:
+	return clampf(_held_back / HOLD_BACK, 0.0, 1.0)
+
+
 ## The right stick outside a fight (issue #560; Deovandski: "the controller
 ## right stick is acting like a mouse … No. It should only serve for in game
 ## fight box, or in the menus as the up/down scroll in list and to help pan in
@@ -255,6 +283,7 @@ func _process(delta: float) -> void:
 	if _settings_paused and not _settings_open():
 		_settings_paused = false
 		get_tree().paused = false
+	_hold_back(delta)
 	if not uses_buttons() or _fighting():
 		return
 	_keep_in_panel()
@@ -391,6 +420,11 @@ var _scroll_left := Vector2.ZERO   # the part of a pixel not scrolled yet
 ## newest open panel or else the screen.
 func _scroll_target() -> Control:
 	var owner := _focus_owner()
+	# In a list with two sides the d-pad moves the rows, so the stick scrolls
+	# what they explain when it's long (ListPair).
+	for side in get_tree().get_nodes_in_group(ListPair.DETAIL):
+		if side is ScrollContainer and _can_scroll(side) and not TopPanel.covers(side):
+			return side
 	var n: Node = owner
 	while n != null:
 		if n is ScrollContainer and _can_scroll(n as ScrollContainer):
@@ -825,6 +859,9 @@ func aim(from: Control, dir: String, held := false) -> void:
 	var to := neighbour(from, side)
 	if to == null and not held:
 		to = _wrap(from, side)
+	# Back from a list's explanation to the row it's about (ListPair).
+	if to != null and to.is_in_group(ListPair.PICKED) and not from.is_in_group(ListPair.PICKED):
+		to = ListPair.picked_beside(to)
 	from.set_focus_neighbor(side, from.get_path_to(to) if to != null else NodePath("."))
 
 
@@ -1087,6 +1124,15 @@ func _first_focusable(node: Node) -> Control:
 	return other if other != null else leave
 
 
+## The first button under `node`, or null (a list's row goes on to it).
+func first_in(node: Node) -> Control:
+	for c in _focusables(node):
+		if c is BaseButton or c is Range:
+			_allow_focus(get_tree().root, true)
+			return c
+	return null
+
+
 ## Every control under `node` that a controller may focus, in the tree's order,
 ## whether or not it can yet (_allow_focus()).
 func _focusables(node: Node) -> Array[Control]:
@@ -1114,6 +1160,8 @@ const START := "pad_start"
 const CARD_GUARD := 0.3
 
 var _look := SETTLE
+const HOLD_BACK := 0.6           # seconds B is held to skip a story
+var _held_back := 0.0
 var _guard := 0.0
 var _guarded := 0   # the card the guard was for
 var _in_view := ""   # the focused control and its lists' sizes, last scrolled to

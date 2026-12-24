@@ -3099,6 +3099,9 @@ msgstr "Chốt: bạn nhận %s"
 msgid "Deal: you pay %s"
 msgstr "Chốt: bạn trả %s"
 
+msgid "Deals"
+msgstr "Thỏa thuận"
+
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
 msgstr "Đắt hơn, có giường mỗi đêm, lính gác và người hộ tống lo mọi rắc rối."
 
@@ -3677,6 +3680,9 @@ msgstr "Xuất bản lưu"
 msgid "Fake Lips"
 msgstr "Môi giả"
 
+msgid "Fake Skin"
+msgstr "Fake Skin"
+
 msgid "Fake Skin (nari gel)"
 msgstr "Fake Skin (gel nari)"
 
@@ -4075,6 +4081,12 @@ msgstr "Thức ăn dạng bột"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "Quán trọ Chia Cơm"
+
+msgid "For a prize"
+msgstr "Giành giải"
+
+msgid "For a stake"
+msgstr "Đặt cược"
 
 msgid "For trips"
 msgstr "Đi câu"
@@ -4544,6 +4556,9 @@ msgstr "GitHub"
 
 msgid "Give"
 msgstr "Tặng"
+
+msgid "Give a fish"
+msgstr "Cho cá"
 
 msgid "Give a gift"
 msgstr "Tặng quà"
@@ -5527,6 +5542,9 @@ msgstr "Giữ để ấn vỏ, thả ra để mở. Dừng trong vòng gợn: �
 #. data/land_games.json: wood_hammering.hint (how to play it)
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "Giữ để nâng búa, thả ra khi đầu đinh thẳng dưới vạch vàng. Đánh trượt sẽ làm cong đinh. Ai đóng ngập đinh trước thì thắng."
+
+msgid "Hold to skip"
+msgstr "Giữ để bỏ qua"
 
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Hold your breath and run!"
@@ -8854,9 +8872,6 @@ msgstr "Chà qua chà lại!"
 msgid "Rub its belly"
 msgstr "Gãi bụng nó"
 
-msgid "Rub its belly."
-msgstr "Gãi bụng cho nó."
-
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "Xoa lên mồi: nó phát sáng như Hotasol đang tìm bạn tình. Những loài cá ăn Hotasol cắn câu nhiều hơn cho đến hết chuyến."
 
@@ -9738,6 +9753,9 @@ msgstr "Sinoi về nhì."
 
 msgid "Sinoi came third."
 msgstr "Sinoi về ba."
+
+msgid "Sinoi can talk with it in gestures, once a visit. Understood, it pays the next fish back more gladly."
+msgstr "Sinoi có thể trò chuyện với nó bằng cử chỉ, mỗi lần ghé một lần. Nếu hiểu, nó đền đáp con cá tiếp theo vui vẻ hơn."
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "Sinoi không biết viết, nên anh vẽ một lời van nài và gửi bằng thư Winga, từ bất kỳ đại sứ quán Forway nào. Chủ nợ càng xa, hồi âm càng lâu. Lúc đầu họ kiên nhẫn, nhưng mỗi lần đồng ý thì nợ tăng nhiều hơn, và họ ít đồng ý hơn."
@@ -10774,6 +10792,9 @@ msgstr "Cần: một con cá có bộ phận (đang có %d)"
 #, c-format
 msgid "Takings: %d pearls"
 msgstr "Tiền thu: %d bi Pearl"
+
+msgid "Talk"
+msgstr "Trò chuyện"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -12080,6 +12101,9 @@ msgstr "Đã đổi. %s đã ở trong ba lô."
 msgid "Trader"
 msgstr "Đổi chác"
 
+msgid "Trades"
+msgstr "Trao đổi"
+
 msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
 msgstr "Đổi chác với người Cruro, ở làng họ hay trên đường, kết thêm bạn. Họ đòi ít hơn, cho nhiều hơn, và trả cao hơn cho một con cá trên đường."
 
@@ -12596,6 +12620,9 @@ msgstr "Chuyện gì đã xảy ra"
 
 msgid "What happens next"
 msgstr "Chuyện gì xảy ra tiếp theo"
+
+msgid "What he likes"
+msgstr "Ông ấy thích gì"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "Chỗ Sinoi ngủ trên đường. Kéo một cái xuống để mua; trại tốt hơn nghĩa là sáng ra nhiều năng lượng hơn. Kéo một cái của bạn lên để bán lại nửa giá."

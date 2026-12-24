@@ -69,7 +69,18 @@ func _ready() -> void:
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(_card.size)
 	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(holder)
+	# The choices under it, or beside it on a wide screen.
+	var sides := BoxContainer.new()
+	sides.add_theme_constant_override("separation", 6)
+	sides.vertical = not ScreenFit.landscape(get_viewport_rect().size)
+	resized.connect(func(): sides.vertical = not ScreenFit.landscape(size))
+	box.add_child(sides)
+	sides.add_child(holder)
+	box = VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	box.add_theme_constant_override("separation", 3)
+	sides.add_child(box)
 	_view = TextureRect.new()
 	_view.texture = _card.get_texture()
 	_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

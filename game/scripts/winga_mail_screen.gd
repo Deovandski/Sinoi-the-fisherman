@@ -108,6 +108,7 @@ func _ready() -> void:
 	_words.add_child(_words_box)
 	_fill_words(save)
 	_go = UiParts.button(tr("Go on"), finish)
+	_go.custom_minimum_size.x = 100
 	_go.visible = false
 	add_child(_go)
 	_place_words()
@@ -130,7 +131,9 @@ func _fill_words(save: Dictionary) -> void:
 	if StoryPreview.active or days > 0:
 		_words_box.add_child(UiParts.paragraph(tr_n("%d more day to pay.", "%d more days to pay.", days) % days, 7, Color("eef6fa")))
 		var added := int(_answer.get("added", 10))
-		_words_box.add_child(Money.text(tr("But the debt went up by %s."), [added], 7, Color("ffd166"), false))
+		var more := Money.text(tr("But the debt went up by %s."), [added], 7, Color("ffd166"), false)
+		more.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_words_box.add_child(more)
 	else:
 		_words_box.add_child(UiParts.paragraph(tr("Sinoi had already paid him."), 7, Color("c0cbdc")))
 
@@ -157,11 +160,24 @@ func _place_words() -> void:
 	var w := minf(size.x - 8.0, 176.0)
 	_words.custom_minimum_size = Vector2(w, 0)
 	_words.reset_size()
-	_words.position = Vector2(roundf((size.x - _words.size.x) / 2.0), roundf(size.y / 2.0 + 64.0))
+	_go.reset_size()
+	# Under the letter, or on a wide screen beside it (white paper chapter
+	# 16, "Story"); a mail just sent has left the middle empty.
+	var beside := _beside()
+	_words.position = Vector2(roundf((size.x - _words.size.x) / 2.0), roundf(size.y / 2.0 + 40.0))
+	if beside:
+		_words.position = Vector2(roundf(size.x / 2.0 + (size.x / 2.0 - _words.size.x) / 2.0), roundf((size.y - _words.size.y - _go.size.y - 6.0) / 2.0))
+	elif ScreenFit.landscape(size):
+		_words.position.y = roundf((size.y - _words.size.y - _go.size.y - 6.0) / 2.0)
 	_words.modulate.a = clampf((now() - _words_at()) / FADE, 0.0, 1.0)
 	_words.visible = _words.modulate.a > 0.0
-	_go.reset_size()
-	_go.position = Vector2(roundf((size.x - _go.size.x) / 2.0), minf(_words.position.y + _words.size.y + 6.0, size.y - _go.size.y - 4.0))
+	_go.position = Vector2(roundf(_words.position.x + (_words.size.x - _go.size.x) / 2.0), minf(_words.position.y + _words.size.y + 6.0, size.y - _go.size.y - 4.0))
+
+
+## The shark's answer on a wide screen: the letter on the left, the words on
+## the right.
+func _beside() -> bool:
+	return mode != "send" and ScreenFit.landscape(size)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -181,7 +197,12 @@ func advance() -> void:
 
 ## The legend (issue #537).
 func prompts() -> Array:
-	return [["ui_accept", tr("Go on")]] if _go.visible else [["ui_accept", tr("Next")], ["ui_cancel", tr("Skip")]]
+	return [["ui_accept", tr("Go on")]] if _go.visible else [["ui_accept", tr("Next")], ["ui_cancel", tr("Hold to skip")]]
+
+
+## A controller's B (or Esc) has to be held to skip (PadInput).
+func holds_back() -> bool:
+	return not _go.visible
 
 
 func skip() -> void:
@@ -217,6 +238,8 @@ func _cue() -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("181425"))
 	var mid := (size / 2.0 - Vector2(0, 24)).floor()
+	if _beside():
+		mid = Vector2(size.x / 4.0 + 8.0, size.y / 2.0).floor()
 	if mode == "send":
 		_draw_send(mid, now())
 	else:

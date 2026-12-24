@@ -86,7 +86,12 @@ func advance() -> void:
 
 ## The legend (issue #537).
 func prompts() -> Array:
-	return [["ui_accept", tr("Next")], ["ui_cancel", tr("Skip")]]
+	return [["ui_accept", tr("Next")], ["ui_cancel", tr("Hold to skip")]]
+
+
+## A controller's B (or Esc) has to be held to skip (PadInput).
+func holds_back() -> bool:
+	return true
 
 
 ## Back skips the intro, like Skip (BackNav, issue #108).

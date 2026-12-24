@@ -14,7 +14,6 @@ func _init(day: int = 1, today: int = 1) -> void:
 
 func build() -> void:
 	super.build()
-	var save: Dictionary = SaveManager.data
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 4)
 	var title := label(VrakiDate.text(_day), 9, Color("ffd166"), true)
@@ -22,6 +21,21 @@ func build() -> void:
 	head.add_child(title)
 	head.add_child(UiParts.small_button("X", close))
 	box.add_child(head)
+	_lines()
+
+
+## The day's lines in `into`, with no panel: the calendar shows them beside
+## the month on a wide screen.
+static func fill(into: VBoxContainer, day: int, today: int) -> void:
+	var p := CalendarDayPanel.new(day, today)
+	p.box = into
+	into.add_child(p.label(VrakiDate.text(day), 9, Color("ffd166"), true))
+	p._lines()
+	p.free()
+
+
+func _lines() -> void:
+	var save: Dictionary = SaveManager.data
 	var sub := VrakiDate.weekday(_day)
 	if VrakiDate.is_rest_day(_day):
 		sub = tr("%s, the rest day") % sub
@@ -141,7 +155,7 @@ func _rolled_day(save: Dictionary) -> void:
 
 ## A list of `rows` rows, in a scroll past 8.
 func _add_list(list: Control, rows: int) -> void:
-	if rows > 8:
+	if rows > 8 and _panel != null:   # beside the month, the whole side scrolls
 		var scroll := ScrollContainer.new()
 		scroll.custom_minimum_size = Vector2(WIDTH - 12, 150)
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

@@ -6,15 +6,16 @@ extends Control
 ## treasure. Fish he gives go to the backpack's hand. Some offers want junk a
 ## Cruro likes, and some give gear (issue #958). Every trade fills his hearts
 ## (issue #959): more hearts, he asks less, gives more, and is kinder about
-## Hash, shiny and young fish.
+## Hash, shiny and young fish. He's the picture and his trades a tab, with what
+## he likes on another (ShopFrame, white paper chapter 16).
 
 const ART := "res://assets/placeholder/characters/cruro"
 
 var _save: Dictionary
 var _place := ""
 var _bag: Backpack
-var _box: VBoxContainer
-var _note: Label
+var _frame: ShopFrame
+var _note := ""
 var _cruro: Sheet
 var _art: Control
 var _t := 0.0
@@ -28,54 +29,26 @@ func _ready() -> void:
 	_place = str(_save.get("location", Travel.start()))
 	_bag = Bags.backpack(_save.play)
 	Sound.music_for("world")
-	var bg := ColorRect.new()
-	bg.color = Color("1b2a22")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
-	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Map"), _to_map))
-	var title := UiParts.line(tr("Barter with a Cruro"), 9, Color("7ed89a"))
-	top.add_child(title)
+	_frame = ShopFrame.new(tr("Barter with a Cruro"), tr("< Map"), _to_map, Color("7ed89a"), Color("1b2a22"))
+	_frame.purse.visible = false   # nothing here costs balls
+	_frame.fill = _fill
+	add_child(_frame)
 	# The Cruro, at twice the size: writing, grunting, nodding.
 	_cruro = Sheet.open(ART)
 	_art = Control.new()
-	_art.anchor_left = 0.5
-	_art.anchor_right = 0.5
-	_art.offset_left = -64
-	_art.offset_right = 64
-	_art.offset_top = 16
-	_art.offset_bottom = 144
-	TapSize.under_bar(_art)
+	_art.custom_minimum_size = Vector2(128, 128)
 	_art.mouse_filter = Control.MOUSE_FILTER_STOP
 	_art.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and e.pressed:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			_play("grunt"))
 	_art.draw.connect(_draw_cruro)
-	add_child(_art)
-
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 146
-	scroll.offset_bottom = -4
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 3)
-	scroll.add_child(_box)
-	_note = _label("", 7, Color("ffd166"))
+	_frame.picture(_art)
 	_build()
 	_play("grunt")
+
+
+func pad_first() -> Control:
+	return _frame.first()
 
 
 func _process(delta: float) -> void:
@@ -106,11 +79,10 @@ func _draw_cruro() -> void:
 		_art.draw_string(font, Vector2(0, 22), tr("*grunt*"), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("eef6fa"))
 
 
+## His hearts and what he has to say, then the tabs: a number on the trades
+## says how many Sinoi can take now.
 func _build() -> void:
-	for child in _box.get_children():
-		_box.remove_child(child)
-		if child != _note:
-			child.queue_free()
+	_frame.clear_side()
 	var hearts := HBoxContainer.new()
 	hearts.add_theme_constant_override("separation", 3)
 	hearts.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -118,15 +90,27 @@ func _build() -> void:
 	who.text = tr("Cruro")
 	hearts.add_child(who)
 	hearts.add_child(HeartRow.new(Barter.hearts(_save, _place), Barter.max_hearts()))
-	_box.add_child(hearts)
+	_frame.side.add_child(hearts)
 	Explain.attach(hearts, func() -> Dictionary:
 		return {"title": tr("Cruro hearts"), "text": tr("Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts.") % Barter.max_hearts()})
-	_box.add_child(_label(tr("Cruros can't talk, but this one writes. Today's trades, from his journal:"), 7, Color("c0cbdc")))
+	if _note != "":
+		_frame.say(_note, Color("ffd166"), 7)
+	else:
+		_frame.say(tr("Cruros can't talk, but this one writes. Today's trades, from his journal:"), Color("c0cbdc"), 7)
+	var ready := Barter.offers(_save, _place).filter(func(o): return not bool(o.done) and not Barter.owns_gear(_bag, o) and Barter.can_take(_bag, o)).size()
+	_frame.show_tabs([
+		{"id": "trades", "icon": HudIcons.icon("barter"), "text": tr("Trades"), "color": Color("7ed89a"), "badge": str(ready) if ready > 0 else ""},
+		{"id": "likes", "icon": HudIcons.icon("heart"), "text": tr("What he likes"), "color": Color("ff8fa8")},
+	])
+
+
+func _fill(id: String, body: VBoxContainer) -> void:
+	if id == "likes":
+		body.add_child(UiParts.paragraph(tr("A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."), 7, Color("c0cbdc")))
+		body.add_child(UiParts.paragraph(tr("Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."), 7, Color("c0cbdc")))
+		return
 	for offer in Barter.offers(_save, _place):
-		_box.add_child(_offer_row(offer))
-	_box.add_child(_label(tr("A Hash fish counts as half: not every Cruro wants to eat one. Fish he gives go in your backpack."), 7, Color("8b9bb4")))
-	_box.add_child(_label(tr("Cruros love ink, feathers, books to write in and shiny things, even the junk no market wants."), 7, Color("8b9bb4")))
-	_box.add_child(_note)
+		body.add_child(_offer_row(offer))
 
 
 func _offer_row(offer: Dictionary) -> Control:
@@ -197,8 +181,9 @@ func _trade(offer: Dictionary) -> void:
 	var done := Barter.take(_save, _bag, offer)
 	if not bool(done.get("ok", false)):
 		if str(done.get("why", "")) == "room":
-			_note.text = tr("No room in your backpack for the %s. Make some and come back.") % _give_name(offer)
+			_note = tr("No room in your backpack for the %s. Make some and come back.") % _give_name(offer)
 			_play("grunt")
+			_build()
 		return
 	SaveManager.save_local()
 	Sound.play("coin")
@@ -206,14 +191,14 @@ func _trade(offer: Dictionary) -> void:
 	if int(done.get("hearts", 0)) > 0:
 		Sound.play("fanfare")
 	if str(offer.kind) == "fish":
-		_note.text = tr("Traded. The %s is in your backpack's hand: pack it on the map.") % tr(str(FishCatalog.entry(str(offer.give)).get("name", offer.give)))
+		_note = tr("Traded. The %s is in your backpack's hand: pack it on the map.") % tr(str(FishCatalog.entry(str(offer.give)).get("name", offer.give)))
 	elif str(offer.kind) == "gear":
-		_note.text = tr("Traded. The %s is in your backpack.") % _give_name(offer)
+		_note = tr("Traded. The %s is in your backpack.") % _give_name(offer)
 	else:
 		var item := Roundies.trinket(str(offer.give))
-		_note.text = tr("Traded for the %s. %s Any market buys it.") % [tr(str(item.get("name", offer.give))), tr(str(item.get("about", "")))]
+		_note = tr("Traded for the %s. %s Any market buys it.") % [tr(str(item.get("name", offer.give))), tr(str(item.get("about", "")))]
 	if int(done.get("hearts", 0)) > 0:
-		_note.text += " " + tr("+♥ This Cruro likes Sinoi more: %d of %d hearts.") % [Barter.hearts(_save, _place), Barter.max_hearts()]
+		_note += " " + tr("+♥ This Cruro likes Sinoi more: %d of %d hearts.") % [Barter.hearts(_save, _place), Barter.max_hearts()]
 	_build()
 
 
@@ -224,15 +209,6 @@ func _icon(tex: Texture2D) -> TextureRect:
 	t.custom_minimum_size = Vector2(16, 16)
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return t
-
-
-func _label(text: String, size: int, color: Color) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", color)
-	return l
 
 
 func _to_map() -> void:

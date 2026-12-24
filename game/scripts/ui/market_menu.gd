@@ -20,7 +20,7 @@ static var reopen := false
 const SECTIONS := ["market", "fishing_store", "camping", "steen", "eguas"]
 
 var place := ""
-var _box: VBoxContainer
+var _frame: ShopFrame
 var _stall: Sheet      # the fishmonger at his stall, in the town's colours (#822)
 var _stall_art: Control
 var _t := 0.0
@@ -83,34 +83,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = UiTheme.build()
-	var bg := ColorRect.new()
-	bg.color = Color("1b1a24")
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
-	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Back"), close))
-	top.add_child(UiParts.line(title("", place), 9, Color("f3e3b3")))
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 18
-	scroll.offset_bottom = -2
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 3)
-	scroll.add_child(_box)
+	_frame = ShopFrame.new(title("", place), tr("< Back"), close)   # his stall on one side, the shops on the other
+	add_child(_frame)
 	move_to_front()
 	_build()
 
@@ -137,7 +111,7 @@ func _add_stall() -> void:
 		_stall_art.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
 		# Reduce flashing and motion: he stands still, mid-call.
 		_stall.draw(_stall_art, 2 if AccessSettings.calm else _stall.frame_at("call", _t), Vector2.ZERO))
-	_box.add_child(_stall_art)
+	_frame.picture(_stall_art)
 	var sign := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("101d2c")
@@ -146,12 +120,13 @@ func _add_stall() -> void:
 	style.set_content_margin_all(3)
 	sign.add_theme_stylebox_override("panel", style)
 	sign.size_flags_horizontal = Control.SIZE_FILL   # a width to wrap in, if the call is long
+	sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var keeper := get_node_or_null("/root/SaveManager")
 	var day: int = int(keeper.data.play.get("day", 1)) if keeper != null else 1
 	var words := UiParts.line(call_line(place, day), 8, Color("feae34"))
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sign.add_child(words)
-	_box.add_child(sign)
+	_frame.side.add_child(sign)
 
 
 ## What the fishmonger calls out today: one of a few, the day's (the same in
@@ -193,6 +168,7 @@ static func add_hash_badge(button: Control, at: String, save: Dictionary) -> voi
 ## The buttons, two to a row (three on a wide screen would crowd the words).
 func _build() -> void:
 	_add_stall()
+	var box := _frame.rows()
 	var tiles: Array[Button] = []
 	for id in SECTIONS:
 		var tile := UiParts.icon_tile(section_icon(id), section_name(id), section_name(id), _open_section.bind(id))
@@ -242,7 +218,7 @@ func _build() -> void:
 		if i % 2 == 0:
 			row = HBoxContainer.new()
 			row.add_theme_constant_override("separation", 3)
-			_box.add_child(row)
+			box.add_child(row)
 		tiles[i].custom_minimum_size.y = maxf(tiles[i].custom_minimum_size.y, 30)
 		row.add_child(tiles[i])
 	# An odd one out keeps a tile's width, not the whole row.

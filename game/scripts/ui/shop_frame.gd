@@ -4,7 +4,8 @@ extends Control
 ## choices are on the other (white paper chapter 16, "Counter"; issue #1070,
 ## Deovandski: "look closer to how the four-way tabbed screen does"): the
 ## embassy, home, the tailor, the craft bench, the Nari Gel shop, the goods
-## stall and the restaurant.
+## stall, the restaurant, the inn, the tavern, a loan shark, a Cruro's barter
+## and a White Roundie.
 ##
 ## - the bar: the way out, the title and the purse;
 ## - the picture (`picture`), with a line or two under it (`side`);
@@ -25,6 +26,10 @@ extends Control
 ## while pressing a tab keeps the selection on it. The tabs in `careful` start
 ## on the tab itself, where A could sign something (the embassy's loan),
 ## unless a button has the meta "pad_start".
+##
+## A place with one list and nothing to turn (the market's menu, the boat
+## chart) fills `rows()` instead of tabs: the same two sides, no folder. A mini-game
+## over the frame hides everything but the bar with `bare(true)`.
 
 const SIDE := 0.36   # the picture's share of a wide screen
 
@@ -35,6 +40,9 @@ var tabs := FolderTabs.new()
 var tab := ""                     # the open tab's id
 var purse := Money.new(0, 8, Color("ffd166"))
 
+var _rows: VBoxContainer          # rows(): a plain list instead of the tabs
+var _bg := ColorRect.new()
+var _back: Button
 var _ids: Array = []
 var _shown: Array = []            # the tabs as they were last shown
 var _picture: Control
@@ -47,11 +55,10 @@ var _laid := Vector2.ZERO
 func _init(title := "", back := "", leave := Callable(), colour := Color("f3e3b3"), ground := Color("1b1a24")) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bg := ColorRect.new()
-	bg.color = ground
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
+	_bg.color = ground
+	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_bg)
 	var top := HBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_left = 2
@@ -60,7 +67,8 @@ func _init(title := "", back := "", leave := Callable(), colour := Color("f3e3b3
 	top.offset_bottom = 15
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
-	top.add_child(UiParts.back_button(back, leave))
+	_back = UiParts.back_button(back, leave)
+	top.add_child(_back)
 	top.add_child(UiParts.line(title, 9, colour))
 	top.add_child(purse)
 	_scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -91,10 +99,11 @@ func _ready() -> void:
 	_lay_out()
 
 
-## What's at the counter: anything with a size of its own.
-func picture(art: Control) -> void:
+## What's at the counter: anything with a size of its own, or, with `wide`,
+## something that fills the width it gets (a shore, a chart).
+func picture(art: Control, wide := false) -> void:
 	_picture = art
-	art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	art.size_flags_horizontal = Control.SIZE_EXPAND_FILL if wide else Control.SIZE_SHRINK_CENTER
 	_left.add_child(art)
 	_left.move_child(art, 0)
 	_laid = Vector2.ZERO
@@ -131,6 +140,26 @@ func clear_side() -> void:
 	_empty(side)
 
 
+## The plain list in the tabs' place, emptied for a fresh fill.
+func rows() -> VBoxContainer:
+	purse.amount = _pearls()
+	if _rows == null:
+		_rows = VBoxContainer.new()
+		_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_rows.add_theme_constant_override("separation", 4)
+		tabs.visible = false
+		_stack.add_child(_rows)
+	_empty(_rows)
+	return _rows
+
+
+## Only the bar stays (its title and purse), over a mini-game played here.
+func bare(on: bool) -> void:
+	for c in [_bg, _left, _scroll, _back]:
+		c.visible = not on
+	purse.amount = _pearls()
+
+
 ## A line under the picture, in the middle.
 func say(text: String, colour := Color("d7e6ec"), font := 8) -> Label:
 	var words := UiParts.paragraph(text, font, colour)
@@ -144,6 +173,7 @@ func say(text: String, colour := Color("d7e6ec"), font := 8) -> Label:
 ## open the first time ("": the first).
 func show_tabs(list: Array, start := "") -> void:
 	purse.amount = _pearls()
+	tabs.visible = not list.is_empty()
 	var names := list.map(func(t): return [t.id, t.text])
 	_ids = list.map(func(t): return str(t.id))
 	if not _ids.has(tab):
@@ -189,7 +219,7 @@ func _turned(i: int) -> void:
 ## Where a controller starts: the open tab's marked button, else its first one
 ## that works, else the tab.
 func first() -> Control:
-	var buttons := tabs.body.find_children("*", "BaseButton", true, false)
+	var buttons := (_rows if _rows != null else tabs.body).find_children("*", "BaseButton", true, false)
 	for b in buttons:
 		if b.has_meta("pad_start") and not b.disabled:
 			return b

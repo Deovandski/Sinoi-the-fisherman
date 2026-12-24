@@ -129,6 +129,9 @@ func _screen(code: String, name: String) -> void:
 	var target: Node = s if is_instance_valid(s) else get_tree().current_scene
 	if target != null and is_instance_valid(target):
 		_check(code, name, target)
+		if target.get("_frame") is ShopFrame:
+			await _shop_tabs(code, name, target)
+		await _list_rows(code, name, target)
 		await _popups(code, name, target)
 	for n in get_tree().root.get_children():
 		if n != self and n.get_parent() == get_tree().root and not _is_autoload(n):
@@ -267,6 +270,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_fill")
 				await _frames()
 				_check(code, "journal › Merchants", screen)
+				await _list_rows(code, "journal › Merchants", screen)
 			# The Quests page and its builder (issues #723, #826): one of each
 			# kind, the longest words a contract says, and a finished one.
 			var keep_quests: Variant = (save.play.get("quests", {}) as Dictionary).duplicate(true)
@@ -400,12 +404,10 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			if screen.has_method("_build"):
 				var was := str(save.location)
 				save.location = "Freeish"
-				var box: Node = screen.get("_box")
-				for c in box.get_children():
-					c.queue_free()
 				screen.call("_build")
 				await _frames()
 				_check(code, "inn › Freeish", screen)
+				await _shop_tabs(code, "inn › Freeish", screen)
 				save.location = was
 			# The craft bench (issue #351), with the longest result line.
 			var bench := CraftPanel.open(screen, TranslationServer.translate("At the inn."))
@@ -470,6 +472,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			get_tree().root.add_child(cruro)
 			await _frames()
 			_check(code, "barter › at Cruro, with hearts, junk and gear", cruro)
+			await _shop_tabs(code, "barter › at Cruro", cruro)
 			await _popup(code, "barter › Cruro hearts", ExplainDialog.show_for(cruro, {"title": TranslationServer.translate("Cruro hearts"), "text": TranslationServer.translate("Every trade makes friends with this Cruro, and his hearts fill up to %d. The more hearts, the fewer things he asks for, the better what he gives, and the more a Hash, shiny or young fish counts.") % Barter.max_hearts()}))
 			cruro.queue_free()
 			await get_tree().process_frame
@@ -758,6 +761,21 @@ func _shop_tabs(code: String, label: String, panel: Node) -> void:
 		frame.open_tab(id)
 		await _frames()
 		_check(code, "%s › %s" % [label, id], panel)
+
+
+## On a wide screen, what a list's rows explain beside them (ListPair): the
+## first eight, and the last.
+func _list_rows(code: String, label: String, screen: Node) -> void:
+	for pair in screen.find_children("*", "ListPair", true, false):
+		if not (pair as ListPair).is_visible_in_tree() or not pair.wide():
+			continue
+		var ids: Array = pair._makes.keys()
+		for i in ids.size():
+			if i > 0 and (i < 8 or i == ids.size() - 1):
+				pair.pick(ids[i])
+				await get_tree().process_frame
+				await get_tree().process_frame
+				_check(code, "%s › %s" % [label, ids[i]], screen)
 
 
 func _popup(code: String, label: String, panel: Node) -> void:

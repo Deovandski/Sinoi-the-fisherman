@@ -30,13 +30,40 @@ func build() -> void:
 	super.build()
 	box.add_child(label(tr("The day in review"), 9, Color("ffd166"), true))
 	box.add_child(label(VrakiDate.text(int(review.get("day", 1))), 7, Color("9fc3d6"), true))
-	box.add_child(_heading(tr("Today")))
+	# Today, and Tomorrow under it, or beside it on a wide screen, so the
+	# whole day shows at once.
+	var sides := BoxContainer.new()
+	sides.vertical = not ScreenFit.landscape(get_viewport_rect().size)
+	sides.add_theme_constant_override("separation", 4 if sides.vertical else 10)
+	for part in [_today, _tomorrow]:
+		var into := VBoxContainer.new()
+		into.add_theme_constant_override("separation", 4)
+		part.call(into)
+		sides.add_child(into)
+	box.add_child(sides)
+	var row2 := UiParts.flow_row()
+	var night := UiParts.small_button(tr("Good night"), close)
+	night.add_to_group("close_button")
+	night.set_meta("pad_start", true)   # a controller starts here, not on turning it off
+	row2.add_child(night)
+	row2.add_child(UiParts.small_button(tr("Don't show again"), func():
+		if not save.is_empty():
+			DayLedger.set_wanted(save, false)
+			var sm := get_node_or_null("/root/SaveManager")
+			if sm != null:
+				sm.save_local()
+		close()))
+	box.add_child(row2)
+
+
+func _today(into: VBoxContainer) -> void:
+	into.add_child(_heading(tr("Today")))
 	var fish := int(review.get("fish", 0))
 	var best: Dictionary = review.get("best", {})
 	if fish == 0:
-		box.add_child(_line(tr("No fish today.")))
+		into.add_child(_line(tr("No fish today.")))
 	else:
-		box.add_child(_line(tr_n("%d fish caught", "%d fish caught", fish) % fish))
+		into.add_child(_line(tr_n("%d fish caught", "%d fish caught", fish) % fish))
 		if not best.is_empty():
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 3)
@@ -53,40 +80,30 @@ func build() -> void:
 			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			l.custom_minimum_size.x = WIDTH - 40
 			row.add_child(l)
-			box.add_child(row)
+			into.add_child(row)
 	var gained := int(review.get("in", 0))
 	var spent := int(review.get("out", 0))
 	if gained > 0:
-		box.add_child(_money(tr("Balls in: %s"), gained, Color("63c74d")))
+		into.add_child(_money(tr("Balls in: %s"), gained, Color("63c74d")))
 	if spent > 0:
-		box.add_child(_money(tr("Balls out: %s"), spent, Color("e8a0a0")))
+		into.add_child(_money(tr("Balls out: %s"), spent, Color("e8a0a0")))
 	if gained == 0 and spent == 0:
-		box.add_child(_line(tr("No balls in or out.")))
+		into.add_child(_line(tr("No balls in or out.")))
 	var was := int(review.get("debt_was", 0))
 	var owed := int(review.get("debt", 0))
 	if owed != was:
 		var m := Money.text(tr("Owed now: %s (was %s)"), [owed, was], 7, Color("ffd166"), false)
 		m.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		box.add_child(m)
-	box.add_child(_heading(tr("Tomorrow")))
+		into.add_child(m)
+
+
+func _tomorrow(into: VBoxContainer) -> void:
+	into.add_child(_heading(tr("Tomorrow")))
 	var ahead: Array = review.get("tomorrow", [])
 	if ahead.is_empty():
-		box.add_child(_line(tr("Nothing on the books. Go fishing!")))
+		into.add_child(_line(tr("Nothing on the books. Go fishing!")))
 	for t in ahead:
-		box.add_child(_line("• " + str(t)))
-	var row2 := UiParts.flow_row()
-	var night := UiParts.small_button(tr("Good night"), close)
-	night.add_to_group("close_button")
-	night.set_meta("pad_start", true)   # a controller starts here, not on turning it off
-	row2.add_child(night)
-	row2.add_child(UiParts.small_button(tr("Don't show again"), func():
-		if not save.is_empty():
-			DayLedger.set_wanted(save, false)
-			var sm := get_node_or_null("/root/SaveManager")
-			if sm != null:
-				sm.save_local()
-		close()))
-	box.add_child(row2)
+		into.add_child(_line("• " + str(t)))
 
 
 func close() -> void:

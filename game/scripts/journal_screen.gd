@@ -17,10 +17,10 @@ extends Control
 ## journals. Make it so [in] the main menu the quests do not appear"): quests
 ## belong to one game, the fish and the merchants carry over.
 
-var _list: VBoxContainer
+var _list: ListPair          # the page's rows, and on a wide screen the picked one beside them
+var _quests: QuestsList      # the Quests page on a wide screen: it has two sides of its own
 var _from_debug := false   # opened from Debug: the Merchants page shows its numbers too
 var _summary: Label
-var _scroll: ScrollContainer
 const QUESTS := 0
 const FISH := 1
 const MERCHANTS := 2
@@ -99,7 +99,9 @@ func _ready() -> void:
 		if _page == QUESTS:
 			_quests_seen()
 		_page = _pages[i]
-		_fill())
+		_list.at = ""
+		_fill()
+		_list.start())
 	add_child(pages)
 
 	_summary = UiParts.small_label(Color("9fc3d6"))
@@ -110,24 +112,24 @@ func _ready() -> void:
 	TapSize.under_bar(_summary, 2)
 	add_child(_summary)
 
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_top = 46
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_bottom = -4
-	TapSize.under_bar(scroll, 2)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_list = VBoxContainer.new()
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 3)
-	scroll.add_child(_list)
-	_scroll = scroll
+	_list = ListPair.new()
+	_place(_list)
+	_list.turned.connect(_fill)
 	_fill()
 	if JournalBack.fish != "":
 		_open_at.call_deferred(JournalBack.fish)
 		JournalBack.fish = ""
+
+
+## Under the summary, down to the foot of the screen.
+func _place(c: Control) -> void:
+	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	c.offset_top = 46
+	c.offset_left = 4
+	c.offset_right = -4
+	c.offset_bottom = -4
+	TapSize.under_bar(c, 2)
+	add_child(c)
 
 
 ## Whether the Journal opened from `scene` has the Quests page: not from the
@@ -147,20 +149,35 @@ func _quests_seen() -> void:
 ## Scrolls to a fish's card and rings it in gold (the fish pop-up's Journal
 ## button, issue #290).
 func _open_at(id: String) -> void:
+	if _list.wide():
+		_list.pick(id)
+		var row := _list.row_at()
+		if row != null:
+			await get_tree().process_frame
+			_list.show_row(row)
+		return
 	var card: Control = _cards.get(id)
 	if card == null:
 		return
 	await get_tree().process_frame
-	_scroll.scroll_vertical = int(card.position.y) - 2
+	_list.scroll_to(card)
 	var style := (card.get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
 	style.border_color = Color("ffd166")
 	card.add_theme_stylebox_override("panel", style)
 
 
 func _fill() -> void:
-	for c in _list.get_children():
-		c.queue_free()
+	_list.clear()
+	_list.visible = true
+	if _quests != null:
+		_quests.queue_free()
+		_quests = null
 	_cards.clear()
+	_fill_page()
+	_list.done()
+
+
+func _fill_page() -> void:
 	if _page == MERCHANTS:
 		_fill_merchants()
 		return
@@ -170,21 +187,25 @@ func _fill() -> void:
 			# Dev Mode (#826): every quest there can be, with ids, on a copy.
 			if _debug_quests.is_empty():
 				_debug_quests = Quests.every_quest(SaveManager.default_data())
-			_list.add_child(QuestsList.new(_debug_quests, true))
-			return
-		_list.add_child(QuestsList.new(SaveManager.data))
+		var quests := QuestsList.new(_debug_quests if _from_debug else SaveManager.data, _from_debug)
+		if _list.wide():
+			_list.visible = false
+			_quests = quests
+			_place(_quests)
+		else:
+			_list.add({}, func() -> Control: return quests)
 		return
 	var journal: Dictionary = SaveManager.data.get("journal", {})
 	var names: Array = FishCatalog.rewards().get("quality_names", ["Normal"])
 	# Every fishing place on the world map: the fish still to find (issues #664, #832).
-	_list.add_child(FishPlacesMap.new(SaveManager.data))
-	_list.add_child(_line(tr("Fish still to find, at every place. A fish that lives in two places counts at both."), Color("c0cbdc"), true))
+	_list.add({"id": "map", "text": tr("Map"), "icon": HudIcons.icon("pin")}, func() -> Control:
+		return _with_words(FishPlacesMap.new(SaveManager.data), tr("Fish still to find, at every place. A fish that lives in two places counts at both.")))
 	# The True Sanbi King, once met (issue #690): a page of its own, never a catch.
 	if TrueKing.met(SaveManager.data):
-		_list.add_child(_king_card())
+		_list.add({"id": "king", "text": tr("True Sanbi King"), "tint": Color("ffd166")}, _king_card)
 	# Ribbons from the fishing competitions (#725), once he has one.
 	if not Competitions.ribbons(SaveManager.data).is_empty():
-		_list.add_child(_ribbons_card())
+		_list.add({"id": "ribbons", "text": tr("Ribbons"), "icon": HudIcons.icon("pennant")}, _ribbons_card)
 	var species := 0
 	var total := 0
 	for fish in FishCatalog.entries():
@@ -193,8 +214,10 @@ func _fill() -> void:
 		if caught > 0:
 			species += 1
 			total += caught
-		_cards[str(fish.id)] = _card(fish, e, names)
-		_list.add_child(_cards[str(fish.id)])
+		_list.add({"id": str(fish.id), "text": tr(str(fish.name)) if caught > 0 else "???", "dim": caught == 0,
+			"icon": FishCatalog.art(str(fish.id), 16), "dark": caught == 0, "note": "×%d" % caught if caught > 0 else ""}, func() -> Control:
+				_cards[str(fish.id)] = _card(fish, e, names)
+				return _cards[str(fish.id)])
 	_summary.text = tr("%d of %d fish found - %d caught in all") % [species, FishCatalog.entries().size(), total]
 
 
@@ -209,42 +232,63 @@ func _fill_merchants() -> void:
 		total += Merchants.hearts(save, id)
 	_summary.text = tr("%d hearts with merchants in %d towns") % [total, places.size()]
 	# The merchants on the world map, nothing to press (issue #462, look A).
-	_list.add_child(MerchantsMap.new(save))
 	# Hints, not numbers (issue #462); Debug › Journal keeps the numbers.
-	_list.add_child(_line(tr("Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern."), Color("c0cbdc"), true))
+	_list.add({"id": "map", "text": tr("Map"), "icon": HudIcons.icon("pin")}, func() -> Control:
+		return _with_words(MerchantsMap.new(save), tr("Selling fish in a town makes friends with its merchants. More hearts, more free rides offered at the tavern.")))
 	var here := str(save.get("location", "")) if save.get("play", {}).get("journey", {}).is_empty() else ""
 	for id in places:
-		var card := PanelContainer.new()
-		var box := VBoxContainer.new()
-		box.add_theme_constant_override("separation", 1)
-		card.add_child(box)
-		var town := tr(str(Travel.place(id).get("name", id)))
-		box.add_child(_line(town, Color("ffd166")))
-		var hearts := Merchants.hearts(save, id)
-		box.add_child(HeartRow.new(hearts, Merchants.max_hearts()))
-		var chips := UiParts.flow_row(2)
-		if id == here:
-			chips.add_child(HintChip.new(HudIcons.icon("pin"), tr("Here"), Color("7fe0a0"), town, tr("Sinoi is in this town.")))
-		var next := _next_words(Merchants.next_hint(save, id))
-		chips.add_child(HintChip.new(HudIcons.icon("heart"), next[0], Color("ff8fa3"), town, next[1]))
-		var ride := _ride_words(Merchants.ride_hint(save, id))
-		chips.add_child(HintChip.new(HudIcons.icon("wagon"), ride[0], Color("9fc3d6"), town, ride[1]))
-		box.add_child(chips)
-		if _from_debug:
-			box.add_child(_line(_numbers(save, id), Color("8b9bb4"), true))
-		_list.add_child(card)
+		_list.add({"id": "town_" + str(id), "text": tr(str(Travel.place(id).get("name", id))), "note": "%d/%d" % [Merchants.hearts(save, id), Merchants.max_hearts()]}, _town_card.bind(str(id), here))
 	# His standing on the road (issue #969): Forway, the Blue Wozens, the Cruros.
-	_list.add_child(_line(tr("Standing on the road"), Color("f3e3b3")))
+	_list.heading(tr("Standing on the road"))
 	for who in Factions.shown(save):   # the three, then the factions he has met (#983)
-		var card := PanelContainer.new()
-		card.add_to_group("journal_standing")
-		var box := VBoxContainer.new()
-		box.add_theme_constant_override("separation", 1)
-		card.add_child(box)
-		box.add_child(_line(Factions.name_of(who), Color("ffd166")))
-		box.add_child(HeartRow.new(Factions.hearts(save, who), Factions.max_hearts(who)))
-		box.add_child(_line(Factions.about(who), Color("c0cbdc"), true))
-		_list.add_child(card)
+		_list.add({"id": "faction_" + str(who), "text": Factions.name_of(who), "note": "%d/%d" % [Factions.hearts(save, who), Factions.max_hearts(who)]}, _faction_card.bind(str(who)))
+
+
+## A map, and what it says under it.
+func _with_words(map: Control, words: String) -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 3)
+	col.add_child(map)
+	col.add_child(_line(words, Color("c0cbdc"), true))
+	return col
+
+
+## A town's merchants: their hearts, and the hints.
+func _town_card(id: String, here: String) -> Control:
+	var save: Dictionary = SaveManager.data
+	var card := PanelContainer.new()
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 1)
+	card.add_child(box)
+	var town := tr(str(Travel.place(id).get("name", id)))
+	box.add_child(_line(town, Color("ffd166")))
+	var hearts := Merchants.hearts(save, id)
+	box.add_child(HeartRow.new(hearts, Merchants.max_hearts()))
+	var chips := UiParts.flow_row(2)
+	if id == here:
+		chips.add_child(HintChip.new(HudIcons.icon("pin"), tr("Here"), Color("7fe0a0"), town, tr("Sinoi is in this town.")))
+	var next := _next_words(Merchants.next_hint(save, id))
+	chips.add_child(HintChip.new(HudIcons.icon("heart"), next[0], Color("ff8fa3"), town, next[1]))
+	var ride := _ride_words(Merchants.ride_hint(save, id))
+	chips.add_child(HintChip.new(HudIcons.icon("wagon"), ride[0], Color("9fc3d6"), town, ride[1]))
+	box.add_child(chips)
+	if _from_debug:
+		box.add_child(_line(_numbers(save, id), Color("8b9bb4"), true))
+	return card
+
+
+## How a faction of the road thinks of him.
+func _faction_card(who: String) -> Control:
+	var save: Dictionary = SaveManager.data
+	var card := PanelContainer.new()
+	card.add_to_group("journal_standing")
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 1)
+	card.add_child(box)
+	box.add_child(_line(Factions.name_of(who), Color("ffd166")))
+	box.add_child(HeartRow.new(Factions.hearts(save, who), Factions.max_hearts(who)))
+	box.add_child(_line(Factions.about(who), Color("c0cbdc"), true))
+	return card
 
 
 ## The next heart's hint (issue #462): the chip's words, then what a hold

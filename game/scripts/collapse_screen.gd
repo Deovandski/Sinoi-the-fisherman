@@ -14,27 +14,17 @@ extends Control
 const SCENE := "res://scenes/collapse.tscn"
 
 var _column: VBoxContainer
-var _art: CollapsedSinoi
 var _done := false
 
 
 func _ready() -> void:
 	theme = UiTheme.build()
 	Sound.music("trouble")
-	var bg := ColorRect.new()
-	bg.color = Color("0b0d18")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	_column = VBoxContainer.new()
-	_column.custom_minimum_size = Vector2(160, 0)
-	_column.add_theme_constant_override("separation", 6)
-	center.add_child(_column)
+	var story := StoryFrame.new(Color("0b0d18"))
+	add_child(story)
+	story.picture(CollapsedSinoi.new())
+	_column = story.words
 	_column.add_child(UiParts.line(tr("Sinoi collapsed"), 12, Color("f4856b")))
-	_art = CollapsedSinoi.new()
-	_column.add_child(_art)
 	_column.add_child(UiParts.paragraph(tr("Five days without sleep, and his body gave out where he stood."), 8, Color("eef6fa")))
 	var go := UiParts.button(tr("Does he wake up?"), _roll)
 	_column.add_child(go)
@@ -76,7 +66,9 @@ func _wake(result: Dictionary) -> void:
 	Sound.play("ui_tap")
 	_column.add_child(UiParts.paragraph(tr("He wakes the next morning, still worn out."), 8, Color("7fe0a0")))
 	if int(result.get("robbed", 0)) > 0:
-		_column.add_child(Money.text(tr("Someone took %s while he was out."), [int(result.robbed)], 8, Color("f6757a"), false))
+		var gone := Money.text(tr("Someone took %s while he was out."), [int(result.robbed)], 8, Color("f6757a"), false)
+		gone.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_column.add_child(gone)
 	if str(result.get("lost", "")) != "":
 		var fish := FishCatalog.entry(str(result.lost))
 		if not fish.is_empty():

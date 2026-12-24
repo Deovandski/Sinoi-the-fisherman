@@ -68,7 +68,7 @@ One wording for every input: "Pick a zone", not "Tap a zone"; "Put a fish here",
 
 ## The counter
 
-One shape for every place where someone or something is on one side and the choices are on the other (#1070; Deovandski: "look closer to how the four-way tabbed screen does"): the embassy, Home, the tailor, the craft bench, the Nari Gel shop, the goods stall and the restaurant.
+One shape for every place where someone or something is on one side and the choices are on the other (#1070; Deovandski: "look closer to how the four-way tabbed screen does"): the embassy, Home, the tailor, the craft bench, the Nari Gel shop, the goods stall, the restaurant, the market and its menu, the inn, the tavern, a Cruro's barter, the loan shark, the White Roundie and the boat chart.
 
 - **The picture** with a line or two under it, and the choices as folder tabs. Upright, one stands under the other and they scroll together. On a wide screen the picture stays on the left and the tabs have the right.
 - **The purse** is at the end of the top bar, the same on all of them.
@@ -83,8 +83,40 @@ One shape for every place where someone or something is on one side and the choi
 | Nari gels | One for each gel |
 | Goods | One for each thing sold |
 | Restaurant | Eat here, Take away. Full of energy, it opens on Take away |
+| Market | One for each stall, with the fishmonger and what he says beside them on a wide screen. What's carried and the deal keep their places |
+| Market's menu | No tabs: the shops in a row under his stall |
+| Inn | Beds, Rest, Tavern. The room shown is the bed the selection is on |
+| Tavern | For a prize, For a stake. A game, once begun, has the whole screen |
+| Barter | Trades (with how many he can make), What he likes |
+| Loan shark | Loan, Fake Skin, Deals. A never signs by itself: the selection waits on the tab, or on paying back |
+| White Roundie | Talk, Give a fish. X rubs its belly |
+| Boat chart | No tabs: the zones in a list beside the chart |
 
-The goods stall, the restaurant and the craft bench have nobody drawn behind them yet, so their picture is a counter with what's in the open tab on it.
+The goods stall, the restaurant, the craft bench and the tavern have nobody drawn behind them yet, so their picture is a counter with what's in the open tab on it.
+
+## The list
+
+One shape for the screens that list things: the Journal's three pages, the achievements and Sinoi's skills.
+
+- **On a wide screen** the rows are on the left and the picked one is explained on the right. Moving the selection shows the next one at once, with nothing to open. A goes on to what can be pressed there (a skill's +, a quest's pin, a fish's camera), and back lands on the same row. The right stick scrolls a long explanation.
+- **Upright** every row is its whole card, one under the other, as before.
+- **The selection** starts on the first row, and goes there again when L1 or R1 turns the page or the group.
+- **A skill point** takes two presses, the row and then its +, so none is spent by accident.
+- **The calendar** is the same with the month in place of the rows: it starts on today, and the picked day is beside it.
+- **The photo album, the camera and Support us** put the picture on the left and what goes with it on the right.
+- **Settings** stays a menu of groups on a panel, and starts on its first group.
+
+## The story
+
+The picture, and nothing in its way: the opening, bedtime, the Winga mails, Itanema's scenes, the True Sanbi King, the collapse, the game over and the good ending.
+
+- Upright, the words stand under the picture. On a wide screen the picture has the left half and the words the right, so neither covers the other.
+- A goes on.
+- **B is held to skip** (or Esc), a little over half a second, while a line fills along the button strip. A tap does nothing, so nobody skips a scene by accident. Android's back, the browser's back and the mouse's side button still go at once, and so does the Skip button.
+
+## The card
+
+Over the screen, and it has every button until it's answered: the road's events and nights, a catch, out of energy, "are you sure?". They already worked this way. On a wide screen a road event is wider, so its story takes fewer lines, and the day in review puts Tomorrow beside Today.
 
 ## Rumble
 
@@ -104,7 +136,7 @@ A controller shakes for three things, and nothing else: a bite (two short taps),
 | 4 | The mouse: point, right click, wheel, side button (`tests/mouse_play.tscn`) | Built |
 | 5 | Phone buttons at least 22 game pixels tall (about 49 dp on a Pixel 8 Pro); small icons keep their size and answer a larger area (`tests/tap_size.tscn`) | Built |
 | | *Deovandski plays it on a Steam Deck, a phone and a computer* | |
-| 6 | Four shapes for the screens, each with a tall and a wide version: story, card, counter, list | Counter built for seven screens (#1070, `tests/shop_tabs.tscn`); the market, the inn, barter and the rest, and the other three shapes, to come |
+| 6 | Four shapes for the screens, each with a tall and a wide version: story, card, counter, list | Built: the counter (#1070, `tests/shop_tabs.tscn`), the list and the story (`tests/list_screens.tscn`); the cards had it already (`tests/pad_cards.tscn`) |
 | 7 | Slingshot Cast (pull the stick back, A lets fly), Weed Cut (a face button on each strand) and Glow Spear (a cursor twice as fast, one point easier) on a controller; rumble for a bite, a snapped line and a catch, with a switch in Settings | Built |
 
 Shake Rub and Slide Guide, the Ready games, stay as they are.
@@ -119,6 +151,9 @@ A screen says what matters on it; `PadInput` and `Prompts` do the rest.
 - `pad_shortcut() -> Array`: `[words, what it does]`, for X.
 - `add_to_group(PadTabs.GROUP)` and `PadTabs.step(event)` for tabs of a screen's own. `SegmentSwitch` and `FolderTabs` already do it.
 - `ShopFrame` (`scripts/ui/shop_frame.gd`) for a counter: give it a picture, the tabs and what fills them, and it does the layout, the badges and where the selection goes. `CounterArt` is the picture when nobody is drawn, `SheetArt` an animated sheet.
+  A list with no tabs asks for its `rows()`, and `bare(true)` leaves only the title and the purse while a mini-game is played there.
+- `ListPair` (`scripts/ui/list_pair.gd`) for a list: `add(row, make)`, where `make` builds the row's explanation. Upright it shows them all; on a wide screen, the picked one.
+- `StoryFrame` (`scripts/ui/story_frame.gd`) for a scene with a picture and words. `holds_back() -> bool` on a scene asks for a held B.
 - `no_pad_focus` on what a controller reaches another way (the map's + and -, the stalls).
 - `prompts()` only when a screen's buttons do something of their own.
 - `hover_info() -> Dictionary` on a control that draws several things (the backpack), for the mouse's card. Everything with an `Explain` or a tooltip has one already.

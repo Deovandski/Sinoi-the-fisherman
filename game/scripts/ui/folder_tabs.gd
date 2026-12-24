@@ -22,11 +22,13 @@ const BG := Color("142033")       # the panel and the picked tab
 const BEHIND := Color("0e1624")   # a tab that isn't picked
 const DIM := Color("3d4a66")      # its frame
 const FONT := 7
+const CROWD := 7                  # this many tabs or more: thinner sides, so their icons fit a phone
 const SLACK := 2.0                # px a tab must gain before its name grows back
 
 var tabs: Array = []        # [{"icon": Texture2D, "text": String, "color": Color}]
 var selected := 0
 var shoulders := true
+var loops := false               # L1 on the first tab goes to the last one, and R1 back (the market's stalls)
 var by_shoulder := false          # while `changed` is out: L1 or R1 turned it, not a press on the tab
 var body := VBoxContainer.new()   # what the picked tab shows; the caller fills it
 
@@ -67,7 +69,7 @@ func set_tabs(list: Array, start := 0) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long word wraps, never cut
 		b.add_theme_font_size_override("font_size", FONT)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(20, 24)
+		b.custom_minimum_size = Vector2(20 if tabs.size() < CROWD else 18, 24)
 		b.focus_mode = Control.FOCUS_NONE   # PadInput gives it focus on a controller
 		b.pressed.connect(_tapped.bind(i))
 		b.draw.connect(_draw_base.bind(i))
@@ -86,7 +88,7 @@ func set_tabs(list: Array, start := 0) -> void:
 
 ## Every tab shows its name whenever the names fit (issue #1060). A word never
 ## breaks in the middle: a size smaller first (never below 6), then names on
-## the picked tab only. Measured afresh each time the row's width changes, so a
+## the picked tab only, then none (the market's nine stalls on a phone). Measured afresh each time the row's width changes, so a
 ## window that grows gets its names back; going back up takes a few pixels more
 ## than going down did, so it can't flip round and round (it once filled
 ## Godot's message queue).
@@ -95,16 +97,18 @@ func _fit() -> void:
 		return
 	var font: Font = _buttons[0].get_theme_font("font")
 	var each := _row.size.x / _buttons.size() - 6.0   # its frame and margins
-	var level := 2   # 0: size 7, 1: size 6, 2: size 6 and only the picked tab's name
+	var level := 2   # 0: size 7, 1: size 6, 2: size 6 and only the picked tab's name, 3: no names
 	for l in [0, 1]:
 		var room := each - (SLACK if l < _level else 0.0)
 		if _widest(font, FONT - l) <= room:
 			level = l
 			break
+	if level == 2 and _buttons.size() >= CROWD and _widest(font, FONT - 1) > _row.size.x * 2.0 / (_buttons.size() + 1) - 6.0:
+		level = 3
 	if level == _level:
 		return
 	_level = level
-	_compact = level == 2
+	_compact = level >= 2
 	for b in _buttons:
 		b.add_theme_font_size_override("font_size", FONT - mini(level, 1))
 	_style()
@@ -206,8 +210,8 @@ func _style() -> void:
 	for i in _buttons.size():
 		var b := _buttons[i]
 		var picked := i == selected
-		b.text = str(tabs[i].get("text", "")) if picked or not _compact else ""
-		b.size_flags_stretch_ratio = 2.0 if picked and _compact else 1.0
+		b.text = str(tabs[i].get("text", "")) if (picked or not _compact) and _level < 3 else ""
+		b.size_flags_stretch_ratio = 2.0 if picked and _level == 2 else 1.0
 		var box := StyleBoxFlat.new()
 		box.bg_color = BG if picked else BEHIND
 		box.border_color = line if picked else DIM
@@ -216,8 +220,8 @@ func _style() -> void:
 		box.border_width_right = 1
 		box.corner_radius_top_left = 2
 		box.corner_radius_top_right = 2
-		box.content_margin_left = 2
-		box.content_margin_right = 2
+		box.content_margin_left = 2 if tabs.size() < CROWD else 1
+		box.content_margin_right = box.content_margin_left
 		box.content_margin_top = 2
 		box.content_margin_bottom = 2
 		for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
@@ -253,6 +257,6 @@ func _input(event: InputEvent) -> void:
 	if is_layout_rtl():
 		step = -step
 	by_shoulder = true
-	_tapped(clampi(selected + step, 0, tabs.size() - 1))
+	_tapped(posmod(selected + step, tabs.size()) if loops else clampi(selected + step, 0, tabs.size() - 1))
 	by_shoulder = false
 	get_viewport().set_input_as_handled()

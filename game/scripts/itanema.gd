@@ -27,6 +27,7 @@ const NEXT_SCENE := "res://scenes/play_map.tscn"
 const GAME_OVER := "res://scenes/game_over.tscn"
 const ART := "res://assets/placeholder/taken/"
 const PAGE := Vector2(180, 292)
+const ENDING := 196.0          # the ending's panels, top to bottom
 ## The Winga mail: arrive, drop, fly off; the envelope opens; the letter.
 const FLY_IN := 1.6
 const DROP := 2.4
@@ -122,15 +123,27 @@ func _process(delta: float) -> void:
 
 
 func _place_words() -> void:
-	var origin := ((size - PAGE) / 2.0).floor()
 	var t := now()
-	_warning.position = origin + Vector2(2, 206)
 	_warning.reset_size()
-	_go.position = Vector2(roundf(size.x / 2.0 - _go.size.x / 2.0), minf(_warning.position.y + _warning.size.y + 6.0, size.y - _go.size.y - 4.0))
+	# Under the letter, or on a wide screen beside it (white paper chapter 16,
+	# "Story"), with the way on under it.
+	var tall := _warning.size.y + _go.size.y + 6.0
+	_warning.position = Vector2(roundf((size.x - _warning.size.x) / 2.0), minf(_letter_at().y + 60.0, size.y - tall - 4.0))
+	if ScreenFit.landscape(size):
+		_warning.position = Vector2(roundf(size.x / 2.0 + (size.x / 2.0 - _warning.size.x) / 2.0), roundf((size.y - tall) / 2.0))
+	_go.position = Vector2(roundf(_warning.position.x + (_warning.size.x - _go.size.x) / 2.0), _warning.position.y + _warning.size.y + 6.0)
 	_warning.modulate.a = 0.0 if _ending else clampf((t - _warning_at()) / FADE, 0.0, 1.0)
 	_warning.visible = _warning.modulate.a > 0.0
 	if _ending:
-		_go.position.y = size.y - _go.size.y - 8.0
+		_go.position = Vector2(roundf((size.x - _go.size.x) / 2.0), size.y - _go.size.y - 4.0)
+
+
+## The middle of the letter: on a wide screen it has the left half; upright,
+## above the middle, so the warning and the way on fit under it.
+func _letter_at() -> Vector2:
+	if ScreenFit.landscape(size):
+		return Vector2(size.x / 4.0 + 8.0, size.y / 2.0).floor()
+	return Vector2(size.x / 2.0, minf(size.y / 2.0, size.y * 0.5 - 28.0)).floor()
 
 
 ## The cutscene's clock, taps included.
@@ -159,7 +172,12 @@ func advance() -> void:
 
 ## The legend (issue #537).
 func prompts() -> Array:
-	return [["ui_accept", tr("Go on")]] if _go.visible else [["ui_accept", tr("Next")], ["ui_cancel", tr("Skip")]]
+	return [["ui_accept", tr("Go on")]] if _go.visible else [["ui_accept", tr("Next")], ["ui_cancel", tr("Hold to skip")]]
+
+
+## A controller's B (or Esc) has to be held to skip (PadInput).
+func holds_back() -> bool:
+	return not _go.visible
 
 
 ## Skip, or back: straight to the warning (the ending's "Go on"); once it's
@@ -194,10 +212,11 @@ func _cue() -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("181425"))
-	var origin := ((size - PAGE) / 2.0).floor()
+	# The three panels are ENDING tall, and the way on stands under them.
+	var origin := Vector2((size.x - PAGE.x) / 2.0, maxf(0.0, minf((size.y - PAGE.y) / 2.0, (size.y - ENDING - 30.0) / 2.0))).floor()
 	var t := now()
 	if not _ending:
-		_draw_mail(origin, t, 1.0)
+		_draw_mail(_letter_at(), t, 1.0)
 		return
 	if t >= PANELS:
 		for i in _panels.size():
@@ -219,9 +238,8 @@ func _draw() -> void:
 
 
 ## The Winga flies in, drops the mail, and it opens into the letter.
-func _draw_mail(origin: Vector2, t: float, alpha: float) -> void:
-	var mid := origin + PAGE / 2.0
-	_word(tr("Winga mail for Sinoi"), Vector2(mid.x, origin.y + 40), 10, Color("8fd3ff", alpha * clampf(t / 0.5, 0.0, 1.0)), Color("181425", alpha), true)
+func _draw_mail(mid: Vector2, t: float, alpha: float) -> void:
+	_word(tr("Winga mail for Sinoi"), Vector2(mid.x, mid.y - 68), 10, Color("8fd3ff", alpha * clampf(t / 0.5, 0.0, 1.0)), Color("181425", alpha), true)
 	# The envelope: in the Winga's claws, then dropped to the middle, growing.
 	var env_size := Vector2(12, 8)
 	var env_at := Vector2.ZERO

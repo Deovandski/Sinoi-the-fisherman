@@ -1,7 +1,8 @@
 extends Control
 ## The market at Sinoi's place (issue #60), as one counter (issue #245, like
-## Dredge's fishmonger and shipwright): icon tabs pick a stall, the stall's
-## counter is on top and Sinoi's backpack below. Tap a piece (or drag it) to
+## Dredge's fishmonger and shipwright): folder tabs pick a stall, the stall's
+## counter is on top and Sinoi's backpack below, or side by side on a wide
+## screen, the fishmonger over his counter (white paper chapter 16). Tap a piece (or drag it) to
 ## move it across: fish go up to be sold, gear comes down to be bought. The
 ## Deal button settles everything at once; leaving changes nothing. A bigger
 ## backpack and trinkets are picked from cards. After a trip, Sleep ends the
@@ -13,7 +14,7 @@ extends Control
 ## or gear compared with what Sinoi carries (Explainers in ui/explainers.gd).
 ##
 ## The stalls, the counter, his backpack (one tab at a time, with its tab
-## bar: issue #307) and the Deal button are one sheet in the middle of the
+## bar: issue #307) and the Deal button are one folder in the middle of the
 ## screen, under the title and the hearts, the same as the fishing pack
 ## (Deovandski, 2026-12-05: "Go with B … Like center on screen?").
 
@@ -28,7 +29,11 @@ var _place := ""
 var _counter: MarketCounter
 var _tab := "fish"
 var _only: Array = []         # the stalls this section shows (the Market's menu); [] for all
-var _tabs := {}               # tab id -> Button
+var _tabs: Array = []         # the stalls shown, in order
+var _folder: FolderTabs       # their tabs; the sheet is its body
+var _sides: BoxContainer      # the stall and his backpack: one over the other, or side by side
+var _keeper: Control          # who's behind the counter, on a wide screen
+var _laid := Vector2.ZERO
 var _purse: Money
 var _head: HFlowContainer     # the stall's name and its chips
 var _stall_view: BackpackView
@@ -42,7 +47,8 @@ var _shown := {}              # the piece the chips are about (a gear stall)
 var _help: Button             # the ? box
 var _column: VBoxContainer
 var _fitting := false
-var _trade: VBoxContainer    # the sheet: the stall, his backpack and the deal
+var _stall_side: VBoxContainer   # the stall's name, chips and counter
+var _my_side: VBoxContainer      # his backpack, the line about a piece and the deal
 var _trash: TrashBox          # drag a fish here to throw it away (issue #374)
 var _hearts_box: HBoxContainer  # Sinoi's hearts with this town's merchants (issue #282)
 var _debt: DebtBar              # Forway's cut and the loan paid so far (issue #373)
@@ -110,69 +116,50 @@ func _ready() -> void:
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(gap)
-	var sheet := PanelContainer.new()
-	var sheet_style := StyleBoxFlat.new()
-	sheet_style.bg_color = Color("1f1519")
-	sheet_style.border_color = Color("ffd166")
-	sheet_style.border_width_top = 1
-	sheet_style.border_width_bottom = 1
-	sheet_style.content_margin_top = 3
-	sheet_style.content_margin_bottom = 3
-	sheet.add_theme_stylebox_override("panel", sheet_style)
-	column.add_child(sheet)
-	var trade := VBoxContainer.new()
-	_trade = trade
-	trade.add_theme_constant_override("separation", 3)
-	sheet.add_child(trade)
+	# The stalls as folder tabs (issue #820's, as in every shop), and in the
+	# open one the stall's side and his.
+	_folder = FolderTabs.new()
+	_folder.loops = true
+	column.add_child(_folder)
 	var gap_below := Control.new()
 	gap_below.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	gap_below.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(gap_below)
-
-	# The stalls, as icons (like the place pop-up's buttons), on the sheet.
-	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 1)
-	trade.add_child(tabs)
-	var group := ButtonGroup.new()
-	for id in TABS:
-		if id == "trinkets" and Roundies.owned(_save).is_empty():
-			continue
-		if not _only.is_empty() and not _only.has(id):
-			continue
-		var b := Button.new()
-		b.toggle_mode = true
-		b.button_group = group
-		b.icon = _tab_icon(id)
+	_tabs = TABS.filter(func(id): return (id != "trinkets" or not Roundies.owned(_save).is_empty()) and (_only.is_empty() or _only.has(id)))
+	_folder.set_tabs(_tabs.map(func(id): return {"icon": _tab_icon(id), "text": _tab_name(id), "color": Color("ffd166")}), maxi(_tabs.find(_tab), 0))
+	for i in _tabs.size():
+		var id := str(_tabs[i])
+		var b := _folder.tab_button(i)
 		b.tooltip_text = _tab_name(id)
-		b.focus_mode = Control.FOCUS_NONE
-		b.set_meta("no_pad_focus", true)   # a controller turns them with L1 and R1 (_input)
-		b.custom_minimum_size = Vector2(0, 20)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		# Eight stalls side by side at 180 wide: thin side margins (issue #279),
-		# once the button has the game's theme.
-		b.tree_entered.connect(_slim_tab.bind(b), CONNECT_ONE_SHOT)
-		b.button_pressed = id == _tab
-		b.pressed.connect(_pick_tab.bind(id))
-		tabs.add_child(b)
-		_tabs[id] = b
+		b.set_meta("no_pad_focus", true)   # a controller turns them with L1 and R1
 		Explain.attach(b, func() -> Dictionary: return Explainers.stall(id))
-	tabs.visible = tabs.get_child_count() > 1   # one stall: its section's title says it
-	if tabs.visible:
-		tabs.add_to_group(PadTabs.GROUP)
-		PadTabs.ends(tabs)
+	_folder.changed.connect(func(i: int):
+		_pick_tab(str(_tabs[i]))
+		if _folder.by_shoulder:
+			_focus(pad_first()))
+	_sides = BoxContainer.new()
+	_folder.body.add_child(_sides)
+	_stall_side = VBoxContainer.new()
+	_my_side = VBoxContainer.new()
+	for side in [_stall_side, _my_side]:
+		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_sides.add_child(side)
+	_keeper = SheetArt.new(Styles.fishmonger_sheet(_place), "call", 1.0)
+	_keeper.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_keeper.visible = false
+	_stall_side.add_child(_keeper)
 
 	_head = HFlowContainer.new()
 	_head.add_theme_constant_override("h_separation", 3)
 	_head.add_theme_constant_override("v_separation", 2)
-	trade.add_child(_head)
+	_stall_side.add_child(_head)
 
 	_stall_view = _view()
-	trade.add_child(_stall_view)
+	_stall_side.add_child(_stall_view)
 	_cards_scroll = ScrollContainer.new()
 	_cards_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_cards_scroll.visible = false
-	trade.add_child(_cards_scroll)
+	_stall_side.add_child(_cards_scroll)
 	_cards = VBoxContainer.new()
 	_cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_cards.add_theme_constant_override("separation", 2)
@@ -180,7 +167,7 @@ func _ready() -> void:
 
 	var mid := HBoxContainer.new()
 	mid.add_theme_constant_override("separation", 3)
-	trade.add_child(mid)
+	_my_side.add_child(mid)
 	var yours := UiParts.small_label(Color("9fc3d6"))
 	yours.text = tr("Your backpack")
 	yours.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -201,7 +188,7 @@ func _ready() -> void:
 	_help.add_theme_color_override("font_pressed_color", HELP_YELLOW)
 	mid.add_child(_help)
 	_mine_view = _view()
-	trade.add_child(_mine_view)
+	_my_side.add_child(_mine_view)
 	# His backpack's tabs (issue #307): their colours live in the save.
 	if typeof(_save.play.get("tab_colors")) != TYPE_ARRAY:
 		_save.play["tab_colors"] = []
@@ -211,12 +198,12 @@ func _ready() -> void:
 	_info = HBoxContainer.new()
 	_info.alignment = BoxContainer.ALIGNMENT_CENTER
 	_info.custom_minimum_size = Vector2(0, 11)
-	trade.add_child(_info)
+	_my_side.add_child(_info)
 
 	# A row that wraps (#610: with Larger text the deal didn't fit beside All fish).
 	var row := UiParts.flow_row()
 	row.custom_minimum_size = Vector2(0, 22)
-	trade.add_child(row)
+	_my_side.add_child(row)
 	_all = Button.new()
 	_all.text = tr("All fish")
 	_all.add_theme_font_size_override("font_size", 8)
@@ -261,9 +248,24 @@ func _ready() -> void:
 	add_child(_trash)
 	Explain.attach(_trash, func() -> Dictionary: return Explainers.trash())
 	# A row that wraps or a line that shows changes what's left for the grids.
-	resized.connect(_fit_cells)
+	resized.connect(_lay_out)
 	column.minimum_size_changed.connect(_fit_cells, CONNECT_DEFERRED)
+	_lay_out()
 	_pick_tab(_tab)
+
+
+## The stall over his backpack, or beside it on a wide screen, where the
+## fishmonger has room to stand over his counter.
+func _lay_out() -> void:
+	if size != _laid:
+		_laid = size
+		var wide := ScreenFit.landscape(size)
+		_sides.vertical = not wide
+		_keeper.visible = wide
+		_sides.add_theme_constant_override("separation", 6 if wide else 3)
+		for side in [_stall_side, _my_side]:
+			side.alignment = BoxContainer.ALIGNMENT_END if wide else BoxContainer.ALIGNMENT_BEGIN
+	_fit_cells()
 
 
 func _view() -> BackpackView:
@@ -318,20 +320,6 @@ func _focus(c: Control) -> void:
 	var pad := get_node_or_null("/root/PadInput")
 	if pad != null:
 		pad.go_to(c)
-
-
-## L1 and R1 (Q and E) turn the stalls, round and round.
-func _input(event: InputEvent) -> void:
-	var step := PadTabs.step(event)
-	var pad := get_node_or_null("/root/PadInput")
-	if step == 0 or _tabs.size() < 2 or pad == null or not pad.uses_buttons() or TopPanel.covers(self):
-		return
-	var ids := _tabs.keys()
-	if is_layout_rtl():
-		step = -step
-	_pick_tab(ids[posmod(ids.find(_tab) + step, ids.size())])
-	_focus(pad_first())
-	get_viewport().set_input_as_handled()
 
 
 ## After a controller sent a piece across: on to the next one, else the Deal.
@@ -437,18 +425,27 @@ func _fit_cells() -> void:
 	# One tab of his backpack shows at a time (issue #307), under its tab bar.
 	var mine_rows := _counter.mine.rows_per_page()
 	var tab_bar := float(BackpackView.TAB_H) if _counter.mine.page_rows > 0 and _counter.mine.pages() > 1 else 0.0
-	var rows := MarketCounter.ROWS + mine_rows
 	var cols := maxi(_counter.mine.size.x, MarketCounter.ROWS)
-	var c := mini(BackpackView.CELL, floori((size.x - 10.0) / cols))
+	var wide := not _sides.vertical
+	var c := mini(BackpackView.CELL, floori(((size.x - 24.0) / 2.0 if wide else size.x - 12.0) / cols))
 	for gap in [3, 1]:
-		_trade.add_theme_constant_override("separation", gap)
-		_column.add_theme_constant_override("separation", gap)
-		var grids := _mine_view.get_combined_minimum_size().y
+		for box in [_column, _stall_side, _my_side]:
+			box.add_theme_constant_override("separation", gap)
+		if not wide:
+			_sides.add_theme_constant_override("separation", gap)
+		var stall_h := 0.0
 		for v in [_stall_view, _cards_scroll]:
 			if v.visible:
-				grids += v.get_combined_minimum_size().y
-		var rest := _column.get_combined_minimum_size().y - grids
-		var fits := floori((size.y + _column.offset_bottom - _column.offset_top - rest - tab_bar - 8.0) / rows)
+				stall_h += v.get_combined_minimum_size().y
+		var mine_h := _mine_view.get_combined_minimum_size().y
+		# What everything but the grids takes; side by side, each side has its own.
+		var rest := _column.get_combined_minimum_size().y - _sides.get_combined_minimum_size().y
+		var stall_rest := _stall_side.get_combined_minimum_size().y - stall_h
+		var mine_rest := _my_side.get_combined_minimum_size().y - mine_h + tab_bar
+		var room := size.y + _column.offset_bottom - _column.offset_top - rest - 8.0
+		var fits := floori((room - stall_rest - mine_rest - gap) / (MarketCounter.ROWS + mine_rows))
+		if wide:
+			fits = floori(minf((room - stall_rest) / MarketCounter.ROWS, (room - mine_rest) / mine_rows))
 		if gap == 1 or fits >= mini(c, SMALLEST_CELL):
 			c = clampi(fits, 6, c)
 			break
@@ -459,16 +456,6 @@ func _fit_cells() -> void:
 	_mine_view.custom_minimum_size = Vector2(0, mine_rows * c + 4 + tab_bar)
 	_cards_scroll.custom_minimum_size = Vector2(0, MarketCounter.ROWS * c + 4)
 	_fitting = false
-
-
-func _slim_tab(b: Button) -> void:
-	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-		var box := b.get_theme_stylebox(state)
-		if box != null:
-			box = box.duplicate()
-			box.content_margin_left = 1
-			box.content_margin_right = 1
-			b.add_theme_stylebox_override(state, box)
 
 
 func _tab_name(id: String) -> String:
@@ -521,8 +508,7 @@ static func _tab_icon(id: String) -> Texture2D:
 
 func _pick_tab(id: String) -> void:
 	_tab = id
-	if _tabs.has(id):
-		_tabs[id].button_pressed = true
+	_folder.select(_tabs.find(id), false)
 	_shown = {}
 	var cards := id in CARD_TABS
 	_stall_view.visible = not cards
@@ -660,15 +646,12 @@ func _say_money(format: String, amount: int, color := Color("eef6fa")) -> void:
 	_info.add_child(Money.text(format, [amount], 7, color, false))
 
 
-## The stall's heading: its name, then its chips (today's prices on the fish
-## stall; what the picked piece does on a gear stall).
+## The chips over the counter, under the stall's tab: today's prices on the
+## fish stall; what the picked piece does on a gear stall.
 func _build_head() -> void:
 	for child in _head.get_children():
 		_head.remove_child(child)
 		child.queue_free()
-	var name := UiParts.small_label(Color("f3e3b3"))
-	name.text = _tab_name(_tab)
-	_head.add_child(name)
 	var on_about := func(line: String): _say(line)
 	if _tab == "fish":
 		var seen := {}

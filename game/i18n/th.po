@@ -3099,6 +3099,9 @@ msgstr "ตกลง: คุณได้ %s"
 msgid "Deal: you pay %s"
 msgstr "ตกลง: คุณจ่าย %s"
 
+msgid "Deals"
+msgstr "ข้อตกลง"
+
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
 msgstr "แพงกว่า มีเตียงทุกคืน มียาม และมีผู้คุ้มกันจัดการทุกปัญหา"
 
@@ -3677,6 +3680,9 @@ msgstr "ส่งออกเซฟ"
 msgid "Fake Lips"
 msgstr "ปากปลอม"
 
+msgid "Fake Skin"
+msgstr "เฟกสกิน"
+
 msgid "Fake Skin (nari gel)"
 msgstr "เฟกสกิน (เจลนาริ)"
 
@@ -4075,6 +4081,12 @@ msgstr "อาหารแป้งเปียก"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "โรงเตี๊ยมแบ่งอาหาร"
+
+msgid "For a prize"
+msgstr "ชิงรางวัล"
+
+msgid "For a stake"
+msgstr "วางเดิมพัน"
 
 msgid "For trips"
 msgstr "ใช้เดินทาง"
@@ -4544,6 +4556,9 @@ msgstr "GitHub"
 
 msgid "Give"
 msgstr "ให้"
+
+msgid "Give a fish"
+msgstr "ให้ปลา"
 
 msgid "Give a gift"
 msgstr "ให้ของขวัญ"
@@ -5527,6 +5542,9 @@ msgstr "กดค้างเพื่อกดเปลือก ปล่อ�
 #. data/land_games.json: wood_hammering.hint (how to play it)
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "กดค้างเพื่อยกค้อน แล้วปล่อยตอนหัวตะปูตรงใต้เครื่องหมายสีทอง ตีเฉียดจะทำให้ตะปูงอ ใครตอกตะปูจมก่อนชนะ"
+
+msgid "Hold to skip"
+msgstr "กดค้างเพื่อข้าม"
 
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Hold your breath and run!"
@@ -8854,9 +8872,6 @@ msgstr "ถูไปมา!"
 msgid "Rub its belly"
 msgstr "ลูบท้องมัน"
 
-msgid "Rub its belly."
-msgstr "ลูบท้องมัน"
-
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "ทาบนเหยื่อแล้ว: เรืองแสงเหมือนโฮตาซอลที่กำลังเกี้ยวพาราสี ปลาที่กินโฮตาซอลจะกินเบ็ดบ่อยขึ้นจนจบทริป"
 
@@ -9738,6 +9753,9 @@ msgstr "ซีโนยได้อันดับสอง"
 
 msgid "Sinoi came third."
 msgstr "ซีโนยได้อันดับสาม"
+
+msgid "Sinoi can talk with it in gestures, once a visit. Understood, it pays the next fish back more gladly."
+msgstr "ซีนอยคุยกับมันด้วยท่าทางได้ ครั้งเดียวต่อการมาเยือน ถ้ามันเข้าใจ มันจะตอบแทนปลาตัวถัดไปอย่างเต็มใจขึ้น"
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "ซิโนยเขียนหนังสือไม่เป็น เขาจึงวาดรูปขอร้องแล้วส่งทางจดหมายวิงก้า จากสถานทูตฟอร์เวย์แห่งใดก็ได้ เจ้าหนี้ยิ่งไกล คำตอบยิ่งช้า ตอนแรกพวกเขาใจดี แต่ทุกครั้งที่ตอบตกลง หนี้ก็เพิ่มขึ้นมากกว่าเดิม และตอบตกลงน้อยลง"
@@ -10774,6 +10792,9 @@ msgstr "ต้องใช้: ปลาที่มีชิ้นส่วน�
 #, c-format
 msgid "Takings: %d pearls"
 msgstr "รายได้: %d เพิร์ล"
+
+msgid "Talk"
+msgstr "พูดคุย"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -12080,6 +12101,9 @@ msgstr "แลกแล้ว %s อยู่ในเป้แล้ว"
 msgid "Trader"
 msgstr "แลกของ"
 
+msgid "Trades"
+msgstr "แลกของ"
+
 msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
 msgstr "แลกของกับครูโร ทั้งในหมู่บ้านและระหว่างทาง จะได้เพื่อน พวกเขาขอน้อยลง ให้มากขึ้น และจ่ายค่าปลาระหว่างทางมากขึ้น"
 
@@ -12596,6 +12620,9 @@ msgstr "เกิดอะไรขึ้น"
 
 msgid "What happens next"
 msgstr "เกิดอะไรขึ้นต่อไป"
+
+msgid "What he likes"
+msgstr "สิ่งที่เขาชอบ"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "ของที่ซีนอยใช้นอนระหว่างทาง ลากลงเพื่อซื้อ ที่พักแรมยิ่งดี ตอนเช้ายิ่งมีพลัง ลากของคุณขึ้นเพื่อขายคืนครึ่งราคา"

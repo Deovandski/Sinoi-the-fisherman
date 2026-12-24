@@ -78,6 +78,11 @@ func add_page(page: Control) -> void:
 	_refresh()
 
 
+## The page showing.
+func page() -> Control:
+	return _pages[index]
+
+
 func page_count() -> int:
 	return _pages.size()
 

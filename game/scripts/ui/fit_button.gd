@@ -14,6 +14,8 @@ extends Button
 ## Space kept clear at the screen's sides.
 const MARGIN := 8.0
 
+var narrow := false    # takes the width it's given and wraps in it (ListPair's rows)
+
 var _measured_at := -1.0
 var _own_min := 0.0   # the least width this button set itself
 
@@ -42,7 +44,7 @@ func _notification(what: int) -> void:
 
 
 func _refit() -> void:
-	if not is_inside_tree() or has_meta("money_row"):
+	if not is_inside_tree() or narrow or has_meta("money_row"):
 		return   # a money button is sized by Money, around its words
 	var shown := atr(text) if auto_translate_mode != Node.AUTO_TRANSLATE_MODE_DISABLED else text
 	var room := _room()

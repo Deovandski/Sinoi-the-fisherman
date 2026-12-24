@@ -17,6 +17,7 @@ signal chosen(choice: Dictionary)
 signal done
 
 const WIDTH := 160.0
+const WIDE := 230.0   # on a wide screen, so a long story takes fewer lines
 
 var _box: VBoxContainer
 var _panel: PanelContainer
@@ -38,7 +39,7 @@ func _ready() -> void:
 	style.set_border_width_all(1)
 	style.set_content_margin_all(6)
 	_panel.add_theme_stylebox_override("panel", style)
-	_panel.custom_minimum_size = Vector2(WIDTH, 0)
+	_panel.custom_minimum_size = Vector2(_width(), 0)
 	add_child(_panel)
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 4)
@@ -60,6 +61,10 @@ func go_back() -> bool:
 	return true
 
 
+func _width() -> float:
+	return WIDE if ScreenFit.landscape(get_viewport_rect().size) else WIDTH
+
+
 func _clear() -> void:
 	for c in _box.get_children():
 		_box.remove_child(c)
@@ -70,7 +75,7 @@ func _label(text: String, font_size: int, color: Color) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(WIDTH - 12, 0)
+	l.custom_minimum_size = Vector2(_width() - 12, 0)
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
 	return l
@@ -78,6 +83,7 @@ func _label(text: String, font_size: int, color: Color) -> Label:
 
 func show_event(e: Dictionary, choices: Array) -> void:
 	_clear()
+	_panel.custom_minimum_size.x = _width()
 	_box.add_child(_label(tr(str(e.get("title", ""))), 9, Color("ffd166")))
 	_box.add_child(_label(tr(str(e.get("text", ""))), 7, Color("eef6fa")))
 	if not choices.is_empty() and choices.all(func(c): return c.has("icon")):
@@ -110,7 +116,7 @@ func _tiles(choices: Array) -> GridContainer:
 	grid.columns = mini(choices.size(), 3)
 	grid.add_theme_constant_override("h_separation", 3)
 	grid.add_theme_constant_override("v_separation", 3)
-	grid.custom_minimum_size = Vector2(WIDTH - 12, 0)
+	grid.custom_minimum_size = Vector2(_width() - 12, 0)
 	for choice in choices:
 		var price := int(choice.get("price", 0))
 		var under: Control
@@ -158,7 +164,9 @@ func _line(l: Dictionary) -> Control:
 	var good := Color("63c74d")
 	match str(l.get("what", "")):
 		"pearls":
-			return Money.text(tr("Lost %s.") if n < 0 else tr("Got %s."), [absi(n)], 7, bad if n < 0 else good, false)
+			var balls := Money.text(tr("Lost %s.") if n < 0 else tr("Got %s."), [absi(n)], 7, bad if n < 0 else good, false)
+			balls.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			return balls
 		"fish", "tackle":
 			return _label(tr("Lost the %s.") % str(l.get("name", "")), 7, bad)
 		"xp":
@@ -192,6 +200,7 @@ func _line(l: Dictionary) -> Control:
 			return _label(tr("A tamed Egua was tied behind the cart. It's Sinoi's now!"), 7, good)
 		"lent":   # the stranger's blood contract (issue #270)
 			var lent := Money.text(tr("Lent %s on a blood contract."), [n], 7, Color("ffd166"), false)
+			lent.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			var box := VBoxContainer.new()
 			box.add_theme_constant_override("separation", 1)
 			box.add_child(lent)
