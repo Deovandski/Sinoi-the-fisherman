@@ -53,6 +53,8 @@ func _ready() -> void:
 	column.offset_bottom = -2
 	column.add_theme_constant_override("separation", 2)
 	add_child(column)
+	# A title that wraps (a long language, Larger text) moves the rest down.
+	top.resized.connect(func(): column.offset_top = maxf(18.0, top.position.y + top.size.y + 3.0))
 	var about := UiParts.paragraph("", 7, Color("c0cbdc"))
 	about.text = tr("Each square: fights the CPU caught out of %d, at skill 0, 5 and 10, for each difficulty. Press one for its numbers.") % BotStress.TRIES
 	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

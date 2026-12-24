@@ -244,8 +244,8 @@ jobs:
           ~/godot/godot --headless --path game res://tests/text_fit.tscn -- size=426x240 2>&1 | tee /tmp/textfit_wide.log
           ! grep -q "SCRIPT ERROR" /tmp/textfit_wide.log
           grep -q "TEXT FIT OK" /tmp/textfit_wide.log
-          # Larger text in French: the Magatum's card once crashed the game there.
-          ~/godot/godot --headless --path game res://tests/text_fit.tscn -- large fr 2>&1 | tee /tmp/textfit_large.log
+          # Larger text, in French (the Magatum's card once crashed the game there) and the languages that run longest.
+          ~/godot/godot --headless --path game res://tests/text_fit.tscn -- large fr de es it 2>&1 | tee /tmp/textfit_large.log
           ! grep -q "SCRIPT ERROR" /tmp/textfit_large.log
           grep -q "TEXT FIT OK" /tmp/textfit_large.log
           } 2>&1 | tee "$RUNNER_TEMP/tests.log"
