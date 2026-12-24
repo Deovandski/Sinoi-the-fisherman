@@ -13,6 +13,10 @@ extends RefCounted
 ##   the meter.
 ## - tremor (Bagnazu): the box shakes for a moment. Off with Generous timing
 ##   and with Reduce flashing and motion.
+## - shock (Fihi): the box crackles, then the shock lands: a finger still on
+##   the box takes it, a lifted one doesn't.
+## - stun (Ptaina): its hum freezes the game for a moment (freezes()). Off with
+##   Generous timing.
 ##
 ## Fog (the Gufajira's Sea Steam, on foggy weather) isn't a fish's: it's
 ## FightStage.fog, drawn with draw_fog() below. Off with Generous timing.
@@ -22,6 +26,7 @@ const PATH := "res://data/fish_skills.json"
 const SILVER := Color("eef6fa")    # FightMode.WHITE
 const RED := Color("ef476f")       # FightMode.RED
 const GOLD := Color("ffd166")      # FightMode.GOLD
+const CYAN := Color("4cc9f0")      # FightMode.CYAN
 
 static var _data := {}
 
@@ -37,6 +42,7 @@ var _zone_way := Vector2.RIGHT
 var announced := false    # the first burst says the skill's name
 var _shake_at := Vector2.ZERO
 var _jump := 0.0
+var shocked := false      # shock: a finger took this one
 
 
 static func data() -> Dictionary:
@@ -78,7 +84,24 @@ func active(difficulty: float) -> bool:
 		return false
 	if id == "tremor" and (AccessSettings.generous or AccessSettings.calm):
 		return false
+	if id == "stun" and AccessSettings.generous:
+		return false
 	return true
+
+
+## Whether the game stands still right now (stun): FightStage skips its step.
+func freezes() -> bool:
+	return id == "stun" and burst > 0.0
+
+
+## Whether the shock is on the box right now (shock), its warning over.
+func shocks() -> bool:
+	return id == "shock" and burst > 0.0 and burst <= _shock_time()
+
+
+## How long a shock stays on the box, after its warning.
+func _shock_time() -> float:
+	return maxf(float(rules.get("lasts", 1.2)) - float(rules.get("warn", 0.8)), 0.05)
 
 
 ## One frame. `fingers` are in pad space; returns the meter change (the boil).
@@ -97,6 +120,9 @@ func step(delta: float, difficulty: float, fingers: Dictionary, side: float) -> 
 				_jump = 0.06
 				var p := int(rules.get("pixels", 2))
 				_shake_at = Vector2(rng.randi_range(-p, p), rng.randi_range(-p, p))
+		if shocks() and not shocked and not fingers.is_empty():
+			shocked = true
+			return -float(rules.get("hit", 0.05))
 		return 0.0
 	if _wait < 0.0:
 		_wait = _roll_wait()
@@ -104,6 +130,10 @@ func step(delta: float, difficulty: float, fingers: Dictionary, side: float) -> 
 	if _wait <= 0.0:
 		_wait = _roll_wait()
 		burst = float(rules.get("lasts", 0.6))
+		if id == "shock":
+			shocked = false
+			if AccessSettings.generous:
+				burst += float(rules.get("generous_warn", 0.5))
 		if id == "flash_school":
 			_flashes.clear()
 			for i in int(rules.get("decoys", 5)):
@@ -175,6 +205,38 @@ func draw(canvas: CanvasItem, side: float, water: Color) -> void:
 				var a := i * TAU / 6.0 + time * 0.7
 				var k := fposmod(time * 1.5 + i * 0.37, 1.0)
 				canvas.draw_arc(at + Vector2.from_angle(a) * r * k * 0.8, 1.0 + k * 1.5, 0.0, TAU, 8, Color(SILVER, 0.6 * (1.0 - k)), 1.0)
+		"shock":
+			_draw_shock(canvas, side)
+		"stun":
+			# The hum: rings from the middle, and the box paler while it's still.
+			canvas.draw_rect(Rect2(0, 0, side, side), Color(CYAN, 0.12))
+			var middle := Vector2(side, side) / 2.0
+			for i in 3:
+				var k := (i + 1) / 4.0 if AccessSettings.calm else fposmod(time * 1.6 + i / 3.0, 1.0)
+				canvas.draw_arc(middle, side * 0.5 * k, 0.0, TAU, 32, Color(CYAN, 0.8 * (1.0 - k)), 1.0)
+
+
+## The shock: the box's edge fills in gold as the warning runs, then bolts
+## cross it while the shock lands (red where a finger took it). With Reduce
+## flashing and motion the bolts stand still.
+func _draw_shock(canvas: CanvasItem, side: float) -> void:
+	if not shocks():
+		var whole := maxf(float(rules.get("warn", 0.8)), 0.01)
+		var near := clampf(1.0 - (burst - _shock_time()) / whole, 0.0, 1.0)
+		var w := 1.0 + roundf(2.0 * near)
+		canvas.draw_rect(Rect2(w / 2.0, w / 2.0, side - w, side - w), Color(GOLD, 0.4 + 0.6 * near), false, w)
+		return
+	var color := RED if shocked else GOLD
+	canvas.draw_rect(Rect2(0, 0, side, side), Color(color, 0.14))
+	canvas.draw_rect(Rect2(1.5, 1.5, side - 3.0, side - 3.0), color, false, 3.0)
+	var turn := 0 if AccessSettings.calm else int(time * 15.0)
+	for i in 3:
+		var x := side * (0.2 + 0.3 * i)
+		var from := Vector2(x, 3.0)
+		for j in 6:
+			var to := Vector2(x + side * 0.06 * (1.0 if (i + j + turn) % 2 == 0 else -1.0), 3.0 + (side - 6.0) * (j + 1) / 6.0)
+			canvas.draw_line(from, to, color, 1.0)
+			from = to
 
 
 ## Fog over the box: its edges dimmed, the middle left clear.

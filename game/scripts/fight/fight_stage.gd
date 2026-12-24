@@ -801,7 +801,8 @@ func _process(delta: float) -> void:
 		# The fight's own clock runs at the box's speed and never jumps more
 		# than FightClock lets one frame move it; the session's times (ticked)
 		# stay in real seconds, so a freeze never gives extra time.
-		var amount := playing.step(game_delta, fingers)
+		var frozen := not demo and playing.fish_skill != null and playing.fish_skill.freezes()   # a Ptaina's stun
+		var amount := 0.0 if frozen else playing.step(game_delta, fingers)
 		amount += _step_skill(playing, game_delta, fingers)
 		ticked.emit(delta, playing.take_judgement())
 		_report(amount)

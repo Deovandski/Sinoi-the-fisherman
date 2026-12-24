@@ -14,6 +14,7 @@ func _initialize() -> void:
 	_test_spots()
 	_test_wide_layers()
 	_test_every_place_own_background()
+	_test_closed_places_drawn()
 	await _test_reactions()
 	await _test_catch_dialog()
 	await _test_mumbles()
@@ -66,15 +67,26 @@ func _test_every_place_own_background() -> void:
 		for f in Travel.fishing(place):
 			var id := str(f.get("spot", ""))
 			_check(not SpotCatalog.spot(id).is_empty() and str(SpotCatalog.spot(id).get("id", "")) == id, "%s %s: its spot %s exists" % [place, f.kind, id])
-			if id == "end_lake":
-				continue   # End Lake borrows Deltacross's banks, tinted, until it has art (#349)
 			_check(not seen.has(id) or seen[id] == place, "%s %s: its background %s is its own (also %s)" % [place, f.kind, id, seen.get(id, "")])
 			seen[id] = place
 			var boat := str(SpotCatalog.spot(id).get("boat", "shore"))
-			if not f.has("level"):   # Waterfall's Upper Docks fish the lake from the docks (#848)
+			if not f.has("level") and id != "end_lake":   # Waterfall's Upper Docks fish the lake from the docks (#848), End Lake from its bank (#349)
 				_check((boat == "shore") == (str(f.kind) in ["shore", "river"]), "%s %s: fished from %s" % [place, f.kind, boat])
 	_check((SpotCatalog.spot("endlessboil").get("always", []) as Array).has("steam"), "the Boiling Lake always steams")
 	_check((SpotCatalog.spot("old_fuhrair").get("always", []) as Array).has("snow"), "Old Fuhrair is always frozen")
+
+
+## The places Sinoi never goes to are drawn too (Deovandski, 2026-12-24: "Let's
+## still draw them as we can reuse in other games"): scenery, fished from nowhere.
+func _test_closed_places_drawn() -> void:
+	var used := {}
+	for p in Travel.places():
+		for f in Travel.fishing(str(p.id)):
+			used[str(f.get("spot", ""))] = true
+	for place in ["Hifuna", "Bahyum", "Aldemeri", "Gandew"]:
+		var s := SpotCatalog.spot(place.to_lower())
+		_check(str(s.get("name", "")) == place and bool(s.get("scenery", false)), "%s has its background" % place)
+		_check(not used.has(str(s.get("id", ""))), "%s: nobody fishes there" % place)
 
 
 func _test_spots() -> void:

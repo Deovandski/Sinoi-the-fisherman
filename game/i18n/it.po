@@ -1116,6 +1116,9 @@ msgstr "Adrian"
 msgid "Adult Egua"
 msgstr "Egua adulta"
 
+msgid "Again"
+msgstr "Ancora"
+
 msgid "AI"
 msgstr "IA"
 
@@ -1131,6 +1134,7 @@ msgid "Aim assist: %s"
 msgstr "Mira assistita: %s"
 
 #. data/places.json: Aldemeri.name
+#. data/spots.json: aldemeri.name
 msgid "Aldemeri"
 msgstr "Aldemeri"
 
@@ -1490,6 +1494,7 @@ msgid "Bag’s’fulla’fis’"
 msgstr "Bor’sa’pie’na’di’pe’sce’"
 
 #. data/places.json: Bahyum.name
+#. data/spots.json: bahyum.name
 msgid "Bahyum"
 msgstr "Bahyum"
 
@@ -4447,6 +4452,7 @@ msgid "Games"
 msgstr "Giochi"
 
 #. data/places.json: Gandew.name
+#. data/spots.json: gandew.name
 msgid "Gandew"
 msgstr "Gandew"
 
@@ -4720,6 +4726,9 @@ msgstr "Buonanotte"
 
 msgid "Good pump!"
 msgstr "Bella pompata!"
+
+msgid "Good reads"
+msgstr "Letture giuste"
 
 msgid "Goods"
 msgstr "Merci"
@@ -5396,6 +5405,7 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "Og’gi’si’na’scon’do’no’"
 
 #. data/places.json: Hifuna.name
+#. data/spots.json: hifuna.name
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "Hifuna"
@@ -9705,6 +9715,10 @@ msgstr "Scaffale luccicante"
 msgid "Shiny!"
 msgstr "Luccicante!"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "Scossa! Lascia!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "Scaccia i Sorenos"
@@ -10545,6 +10559,10 @@ msgstr "Accarezza piano il pesce lungo il corpo finché è calmo, poi scatta ver
 
 msgid "Stuck!"
 msgstr "Bloccato!"
+
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "Stordimento"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -12874,13 +12892,13 @@ msgstr "Astinenza"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "Alcune avventuriere circondano Sinoi: qualcuno ha detto che un uomo scappava col giocattolo di un bambino. È il regalo che porta a casa per Itanema."
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "Avventuriere che proteggono donne e bambini, e a volte sbagliano. Spiegarsi conquista la loro fiducia, e quelle che lo conoscono chiedono solo di Itanema."
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "Avventuriere con le piastrine circondano Sinoi: qualcuno ha detto che un uomo scappava col giocattolo di un bambino. È il regalo che porta a casa per Itanema."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

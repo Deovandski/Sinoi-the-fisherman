@@ -7,6 +7,9 @@
 		"flash_school (Sabala): the school flickers its stripes at once; 'decoys' silver flashes across the box. Drawn over Slide Guide, Sabala's only section, with Deovandski's OK on 2026-12-18 (Slide Guide's code is unchanged).",
 		"heat_bloom (Salauo): it boils the water around it; a boiling zone ('radius', box widths) drifts about, and a finger in it drains the meter ('drain' a second).",
 		"tremor (Bagnazu): it shakes the bottom; the box shakes ('pixels') for a moment. Off with Generous timing and with Reduce flashing and motion.",
+		"shock (Fihi: 'Shocking targets in front of them'): the box crackles for 'warn' seconds, then the shock lands for the rest of 'lasts'; a finger still on the box takes it once ('hit' off the meter), a lifted one takes nothing. Generous timing gives 'generous_warn' seconds more warning.",
+		"stun (Ptaina: 'Ultrasonic vibrations'; the white paper: 'ultrasonic stun briefly freezes the box'): its hum freezes the game for 'lasts' seconds, fish and all, so nothing is lost but the rhythm. Off with Generous timing.",
+		"Both came with Deovandski's OK of 2026-12-24, without the gear against them the white paper once had (an insulated line, ear-plugs).",
 		"Sea Steam is the Gufajira's, and a Gufajira can't be caught with a rod, so its fog goes on foggy weather instead (Deovandski, 2026-12-18): 'fog' dims the box's edges ('dim', 0..1; 'clear', the share of the box left clear) in any fight while the weather is Fog. Off with Generous timing.",
 		"Rusiara's song is left out on purpose: pulling at the player's controls fights the touch and accessibility rules (the ticket).",
 		"Claude's first numbers."
@@ -15,7 +18,9 @@
 		"stillwater": {"name": "Stillwater", "from": 0.35, "every": [4.0, 6.5], "lasts": 0.9, "cover": 0.85},
 		"flash_school": {"name": "Flash School", "from": 0.1, "every": [2.5, 4.0], "lasts": 0.3, "decoys": 5},
 		"heat_bloom": {"name": "Heat Bloom", "from": 0.5, "every": [0.0, 0.0], "lasts": 0.0, "radius": 0.17, "drain": 0.06},
-		"tremor": {"name": "Tremor", "from": 0.35, "every": [3.0, 5.0], "lasts": 0.6, "pixels": 2}
+		"tremor": {"name": "Tremor", "from": 0.35, "every": [3.0, 5.0], "lasts": 0.6, "pixels": 2},
+		"shock": {"name": "Shock! Let go!", "from": 0.35, "every": [3.5, 5.5], "lasts": 1.2, "warn": 0.8, "generous_warn": 0.5, "hit": 0.05},
+		"stun": {"name": "Stun", "from": 0.35, "every": [4.0, 6.5], "lasts": 0.5}
 	},
 	"fog": {"dim": 0.7, "clear": 0.55}
 }

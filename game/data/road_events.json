@@ -488,7 +488,7 @@
 		},
 		{
 			"id": "pps", "kind": "people", "faction": "pps", "weight": 0.6, "source": "Factions.md, PPs (issue #983)",
-			"title": "The PPs", "text": "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema.",
+			"title": "The PPs", "text": "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema.",
 			"choices": [
 				{"text": "Explain, very carefully", "do": {"energy": -1}, "standing": {"pps": 1}},
 				{"text": "Run for it!", "play": "run_for_it", "win": {}, "lose": {"energy": -2}, "standing_win": {"pps": -1}}

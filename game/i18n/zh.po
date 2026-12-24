@@ -1114,6 +1114,9 @@ msgstr "阿德里安"
 msgid "Adult Egua"
 msgstr "成年埃瓜"
 
+msgid "Again"
+msgstr "再来一次"
+
 msgid "AI"
 msgstr "AI"
 
@@ -1129,6 +1132,7 @@ msgid "Aim assist: %s"
 msgstr "瞄准辅助：%s"
 
 #. data/places.json: Aldemeri.name
+#. data/spots.json: aldemeri.name
 msgid "Aldemeri"
 msgstr "阿尔德梅里"
 
@@ -1485,6 +1489,7 @@ msgid "Bag’s’fulla’fis’"
 msgstr "包’里’满’是’鱼’"
 
 #. data/places.json: Bahyum.name
+#. data/spots.json: bahyum.name
 msgid "Bahyum"
 msgstr "巴休姆"
 
@@ -4408,6 +4413,7 @@ msgid "Games"
 msgstr "游戏"
 
 #. data/places.json: Gandew.name
+#. data/spots.json: gandew.name
 msgid "Gandew"
 msgstr "甘杜"
 
@@ -4681,6 +4687,9 @@ msgstr "晚安"
 
 msgid "Good pump!"
 msgstr "提得好！"
+
+msgid "Good reads"
+msgstr "读对次数"
 
 msgid "Goods"
 msgstr "货物"
@@ -5350,6 +5359,7 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "今’天’躲’着’呢’"
 
 #. data/places.json: Hifuna.name
+#. data/spots.json: hifuna.name
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "希富纳"
@@ -9647,6 +9657,10 @@ msgstr "闪亮的收藏"
 msgid "Shiny!"
 msgstr "闪亮！"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "电击！松手！"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "赶走索雷诺"
@@ -10484,6 +10498,10 @@ msgstr "顺着鱼身慢慢抚摸，等它安静下来，再向上一划抓住它
 
 msgid "Stuck!"
 msgstr "卡住了！"
+
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "震晕"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -12809,13 +12827,13 @@ msgstr "戒断"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "一群女冒险者把西诺伊团团围住：有人说一个男人拿着孩子的玩具逃跑。那是他要带回家给伊塔内玛的礼物。"
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "保护妇女和孩子的女冒险者，有时也会判断错。好好解释能赢得她们的信任，认得他的人只会问起伊塔内玛。"
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "戴着身份牌的女冒险者把西诺伊团团围住：有人说一个男人拿着孩子的玩具逃跑。那是他要带回家给伊塔内玛的礼物。"
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

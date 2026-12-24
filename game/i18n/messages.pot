@@ -1231,6 +1231,10 @@ msgstr ""
 msgid "Adult Egua"
 msgstr ""
 
+#: scripts/water_test.gd
+msgid "Again"
+msgstr ""
+
 #: scripts/ui/status_lights.gd
 msgid "AI"
 msgstr ""
@@ -1250,6 +1254,7 @@ msgid "Aim assist: %s"
 msgstr ""
 
 #. data/places.json: Aldemeri.name
+#. data/spots.json: aldemeri.name
 msgid "Aldemeri"
 msgstr ""
 
@@ -1543,6 +1548,7 @@ msgstr ""
 #: scripts/ui/scientist_panel.gd
 #: scripts/ui/settings_panel.gd
 #: scripts/ui/ui_parts.gd
+#: scripts/water_test.gd
 #: scripts/world_map.gd
 msgid "< Back"
 msgstr ""
@@ -1550,6 +1556,7 @@ msgstr ""
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
 #: scripts/ui/controls_panel.gd
+#: scripts/water_test.gd
 msgid "Back"
 msgstr ""
 
@@ -1698,6 +1705,7 @@ msgid "Bag’s’fulla’fis’"
 msgstr ""
 
 #. data/places.json: Bahyum.name
+#. data/spots.json: bahyum.name
 msgid "Bahyum"
 msgstr ""
 
@@ -2472,6 +2480,7 @@ msgid "Cast a line anywhere with water and land a fish."
 msgstr ""
 
 #: scripts/trip_screen.gd
+#: scripts/water_test.gd
 msgid "Cast here"
 msgstr ""
 
@@ -3566,6 +3575,7 @@ msgstr ""
 #: scripts/play_map.gd
 #: scripts/scenery_test.gd
 #: scripts/trip_screen.gd
+#: scripts/water_test.gd
 msgid "Daytime"
 msgstr ""
 
@@ -5127,6 +5137,7 @@ msgid "Games"
 msgstr ""
 
 #. data/places.json: Gandew.name
+#. data/spots.json: gandew.name
 msgid "Gandew"
 msgstr ""
 
@@ -5433,6 +5444,10 @@ msgstr ""
 
 #: scripts/fight/modes/pump_reel.gd
 msgid "Good pump!"
+msgstr ""
+
+#: scripts/water_test.gd
+msgid "Good reads"
 msgstr ""
 
 #: scripts/ui/goods_shop_panel.gd
@@ -5985,6 +6000,7 @@ msgid "Hash Trutawa"
 msgstr ""
 
 #: scripts/sounds_screen.gd
+#: scripts/water_test.gd
 msgid "Hash waters at night"
 msgstr ""
 
@@ -6182,6 +6198,7 @@ msgid "Hidin’ today’, dey’are’"
 msgstr ""
 
 #. data/places.json: Hifuna.name
+#. data/spots.json: hifuna.name
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr ""
@@ -6414,6 +6431,7 @@ msgid "Hom’…"
 msgstr ""
 
 #: scripts/trip_screen.gd
+#: scripts/water_test.gd
 msgid "Hook it!"
 msgstr ""
 
@@ -8089,6 +8107,7 @@ msgstr ""
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/road_event_card.gd
 #: scripts/ui/sinoi_panel.gd
+#: scripts/water_test.gd
 msgid "Move"
 msgstr ""
 
@@ -8282,6 +8301,7 @@ msgstr ""
 #: scripts/itanema.gd
 #: scripts/scenery_test.gd
 #: scripts/ui/reel_picker.gd
+#: scripts/water_test.gd
 #: scripts/winga_mail_screen.gd
 msgid "Next"
 msgstr ""
@@ -8340,6 +8360,7 @@ msgstr ""
 #: scripts/play_map.gd
 #: scripts/scenery_test.gd
 #: scripts/trip_screen.gd
+#: scripts/water_test.gd
 msgid "Nighttime"
 msgstr ""
 
@@ -9980,6 +10001,7 @@ msgstr ""
 msgid "Read the smoke"
 msgstr ""
 
+#: scripts/debug_menu.gd
 #: scripts/fight/water_read.gd
 msgid "Read the water"
 msgstr ""
@@ -11081,6 +11103,7 @@ msgstr ""
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/controls_panel.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/water_test.gd
 msgid "Select"
 msgstr ""
 
@@ -11328,6 +11351,10 @@ msgstr ""
 
 #: scripts/ui/photo_card.gd
 msgid "Shiny!"
+msgstr ""
+
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
 msgstr ""
 
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
@@ -11667,6 +11694,7 @@ msgstr ""
 #: scripts/intro.gd
 #: scripts/itanema.gd
 #: scripts/trip_screen.gd
+#: scripts/water_test.gd
 #: scripts/winga_mail_screen.gd
 msgid "Skip"
 msgstr ""
@@ -12339,6 +12367,10 @@ msgstr ""
 
 #: scripts/fight/modes/reef_slide.gd
 msgid "Stuck!"
+msgstr ""
+
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
 msgstr ""
 
 #. data/calendar.json: season
@@ -15042,12 +15074,12 @@ msgstr ""
 msgid "Wizard Deo Solutions"
 msgstr ""
 
-#. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
-msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
 msgstr ""
 
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+#. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
+msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr ""
 
 #: scripts/fish_test.gd

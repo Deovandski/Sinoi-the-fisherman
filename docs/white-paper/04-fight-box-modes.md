@@ -172,7 +172,7 @@ Where the brief left room, Claude made a call; Deovandski's answers (2026-11-22)
 - A fight becomes a short sequence of **segments**, each a mode (now built: fish sections, see [chapter 06](06-fish-fights.md)): common fish use one or two easy modes, harder fish chain more, legendaries add two-finger segments (matching the difficulty ladder in chapter 02).
 - **Each fish sets a difficulty per mode** (0–1), using the same `[easy, hard]` blend as the slider.
 - ~~**Tackle edits the tuning**~~ of one mode or of single values. Not built, and dropped on 2026-12-24: a rod takes a share off every fight's difficulty instead ([chapter 02](02-design-direction.md#bait-and-tackle-decided-built)).
-- **Lore fish** map onto modes: Sanbi's decoys were Hookset's X and need a new home now Hookset is cut (fake wakes in Wake Trail, perhaps); Fihi shocks fit lifting the finger off the wake; Ptaina's stun could freeze the box mid-Beat Notes.
+- **Lore fish** map onto modes: Sanbi's decoys were Hookset's X and need a new home now Hookset is cut (fake wakes in Wake Trail, perhaps); the Fihi's shock and the Ptaina's stun are fish skills over Shadow Taps and Depth Lane since 2026-12-24 ([chapter 11](11-more-modes.md)).
 - Modes that rank too hard or feel bad get cut or kept for legendaries only; the ideas log records which and why.
 
 ## Art and sound needs (later)

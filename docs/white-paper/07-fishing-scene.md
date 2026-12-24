@@ -119,6 +119,12 @@ From the [world map](https://github.com/Deovandski/HusbandOutWorld/blob/main/Leg
 
 ![Every fishing place's background, the phone's part of each, summer.](img/2026-12-16-every-place-background.png)
 
+**End Lake and the closed places** (2026-12-24). End Lake borrowed Deltacross's banks until now; it has its own background (approved by Deovandski). Hifuna, Bahyum, Aldemeri and Gandew are drawn too, though Sinoi never goes there: "Let's still draw them as we can reuse in other games" (Deovandski). Fuhrair and Old Fuhrair already had theirs. The four are marked `scenery` in `spots.json` and show only in Dev Mode › Background & Day/Night Cycle.
+- **What each shows**, from the World Lore and its map: End Lake's dam and sewer pipes with Forway's spire behind; Hifuna's bare twisted trees and sick purple water, the last pink woods before it; Bahyum's Moody Castle from the sea, a few windows lit; Aldemeri's ring of broken walls, taken back by the pines and vines; Gandew's white-roofed houses on their mountain over the desert.
+- **Seasons:** each has all four. Gandew gets no snow in winter.
+
+![End Lake, Hifuna, Bahyum, Aldemeri and Gandew, summer on the left and winter on the right.](img/2026-12-24-closed-places.png)
+
 **More to consider** (from the map and the World Lore):
 
 | Spot | Water | Hook from the lore | Notes |

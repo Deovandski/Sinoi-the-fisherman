@@ -172,4 +172,4 @@ Release signing happens **only on the maintainer's machine**. The release keysto
 
 ## Package name
 
-The Android package name is `com.wizarddeo.sinoithefisherman` (in `game/export_presets.cfg`). It becomes permanent once the app is uploaded to Google Play, so confirm it before the first upload.
+The Android package name is `com.deovandski.sinoithefisherman` (in `game/export_presets.cfg`). It becomes permanent once the app is uploaded to Google Play, so confirm it before the first upload.

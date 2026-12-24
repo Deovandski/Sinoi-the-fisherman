@@ -1114,6 +1114,9 @@ msgstr "アドリアン"
 msgid "Adult Egua"
 msgstr "大人のエグア"
 
+msgid "Again"
+msgstr "もう一度"
+
 msgid "AI"
 msgstr "AI"
 
@@ -1129,6 +1132,7 @@ msgid "Aim assist: %s"
 msgstr "エイムアシスト：%s"
 
 #. data/places.json: Aldemeri.name
+#. data/spots.json: aldemeri.name
 msgid "Aldemeri"
 msgstr "アルデメリ"
 
@@ -1485,6 +1489,7 @@ msgid "Bag’s’fulla’fis’"
 msgstr "か’ば’ん’さ’か’な’で’い’っ’ぱ’い’"
 
 #. data/places.json: Bahyum.name
+#. data/spots.json: bahyum.name
 msgid "Bahyum"
 msgstr "バヒュム"
 
@@ -4408,6 +4413,7 @@ msgid "Games"
 msgstr "ゲーム"
 
 #. data/places.json: Gandew.name
+#. data/spots.json: gandew.name
 msgid "Gandew"
 msgstr "ガンデュー"
 
@@ -4681,6 +4687,9 @@ msgstr "おやすみ"
 
 msgid "Good pump!"
 msgstr "いいポンピング！"
+
+msgid "Good reads"
+msgstr "読めた回数"
 
 msgid "Goods"
 msgstr "品物"
@@ -5350,6 +5359,7 @@ msgid "Hidin’ today’, dey’are’"
 msgstr "き’ょう’は’隠’れ’て’る’"
 
 #. data/places.json: Hifuna.name
+#. data/spots.json: hifuna.name
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "ヒフナ"
@@ -9647,6 +9657,10 @@ msgstr "光るコレクション"
 msgid "Shiny!"
 msgstr "キラキラ！"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "電撃！はなして！"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "ソレノを追い払え"
@@ -10484,6 +10498,10 @@ msgstr "魚の体に沿ってゆっくりなで、落ち着いたら上にはじ
 
 msgid "Stuck!"
 msgstr "行き止まり！"
+
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "気絶"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -12809,13 +12827,13 @@ msgstr "禁断症状"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "女冒険者たちがシノイを取り囲む。子どものおもちゃを持って逃げる男がいると聞いたらしい。それはイタネマに持って帰るプレゼントだ。"
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "女性や子どもを守る女冒険者たち。ときどき早とちりもする。説明すれば信用され、顔なじみならイタネマのことを聞くだけ。"
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "認識票をつけた女冒険者たちがシノイを取り囲む。子どものおもちゃを持って逃げる男がいると聞いたらしい。それはイタネマに持って帰るプレゼントだ。"
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"
