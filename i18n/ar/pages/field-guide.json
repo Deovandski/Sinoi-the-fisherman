@@ -71,10 +71,6 @@
   "en": "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil.",
   "t": "حارة جدًا لتمسكها طويلًا: نقرات سريعة، بلا ضغط طويل أبدًا، ثم لفّها خارج الغليان."
  },
- "09b7758a3aa7": {
-  "en": "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind.",
-  "t": "اضغط واسحب للخلف ثم أفلت: يطير الحجر في الاتجاه المعاكس. أصب الحلقة لتكسر القشرة. انتبه للريح."
- },
  "0a0fc47ed173": {
   "en": "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers.",
   "t": "فقمة كبيرة العينين تنسلّ من جلدها. اركب الموج خلفها، ثم أمسكها بإصبعين."
@@ -503,10 +499,6 @@
   "en": "Hash Topiela",
   "t": "هاش توبييلا"
  },
- "461f41b779a2": {
-  "en": "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net.",
-  "t": "اسحب إصبعك عبر خيط لتقطعه. اقطع الأخير حين تُسقط الأرجحة البقايا في الشبكة."
- },
  "4646a0d62f50": {
   "en": "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way.",
   "t": "لم تصطد سيلازارا، بل اصطدت معطفها. خيّاطو فورواي يدفعون ثمنه على أي حال."
@@ -823,6 +815,10 @@
   "en": "Triangle",
   "t": "ترايانغل"
  },
+ "74a2bbeabbd3": {
+  "en": "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net.",
+  "t": "اقطع خصل العشب واحدة تلو الأخرى. اقطع الأخيرة حين تُسقط الأرجحة السمكة في الشبكة."
+ },
  "75a24097c4d9": {
   "en": "Two rivers",
   "t": "نهران"
@@ -1111,6 +1107,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "مرّر عبر الأسماك القافزة لتجرفها؛ ثلاث في مسحة واحدة سلسلة. ارفع إصبعك قبل أن يلمس سمكة شائكة."
  },
+ "a2b19f4b2850": {
+  "en": "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net.",
+  "t": "اقطع الخيوط واحدًا تلو الآخر. اقطع الأخير حين تُسقط الأرجحة البقايا في الشبكة."
+ },
  "a321672991b2": {
   "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
   "t": "يندفع سينوي. اسحب يمينًا أو يسارًا لتغيير المسار حول ما يعترض الطريق، وإلى الأعلى للقفز فوق جذع. التقط الفقاعات لدفعة سرعة."
@@ -1175,6 +1175,10 @@
   "en": "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth.",
   "t": "دلفين نهري وردي بخياشيم مزركشة يريك ما تريد أن تراه. أغرِه بالخروج، وانقر ظلّه الحقيقي، ثم التزم بعمقه."
  },
+ "ae24adda8d11": {
+  "en": "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
+  "t": "اسحب للخلف ثم أطلق: يطير الطُّعم في الاتجاه الآخر. يُظهر المقياس قوة سحبك، بعلامة لكل حلقة على الماء. انتبه لسهم الرياح."
+ },
  "ae7351e3cacc": {
   "en": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in.",
   "t": "سريعة وقوية لكنها تنهك: كل مرحلة من المعركة تبلغ ذروتها في المنتصف. ارمِ بعيدًا إليها، واركب موجتها، ثم اسحبها برفع القصبة ولفّ الخيط."
@@ -1214,10 +1218,6 @@
  "b46124a1e764": {
   "en": "Sanbi Dockyard",
   "t": "حوض سفن سانبي"
- },
- "b5f3ea622b81": {
-  "en": "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net.",
-  "t": "مرّر عبر خصلة عشب لتقطعها. اقطع الأخيرة حين تُسقط الأرجحة السمكة في الشبكة."
  },
  "b60f0f12a7cc": {
   "en": "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line.",
@@ -1487,10 +1487,6 @@
   "en": "Aldemeri Reach",
   "t": "مياه ألديميري"
  },
- "dc3e7fe605c8": {
-  "en": "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
-  "t": "اضغط واسحب للخلف ثم أفلت: يطير الطُّعم في الاتجاه الآخر. يُظهر المقياس قوة سحبك، بعلامة لكل حلقة على الماء. انتبه لسهم الرياح."
- },
  "dc6a99a114aa": {
   "en": "Weed Cut",
   "t": "قطع الأعشاب"
@@ -1570,6 +1566,10 @@
  "e2e6c4a8f42b": {
   "en": "Blood Lakes",
   "t": "بحيرات الدم"
+ },
+ "e32f28488d40": {
+  "en": "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind.",
+  "t": "اسحب للخلف ثم أطلق: يطير الحجر في الاتجاه المعاكس. أصب الحلقة لتكسر القشرة. انتبه للريح."
  },
  "e3ac1ab074c9": {
   "en": "Fake Lips",

@@ -2756,6 +2756,14 @@ msgstr[0] "Umpan potong di kail: %d gigitan lagi datang lebih cepat."
 msgid "Cut the Bait"
 msgstr "Potong Umpan"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "Potong utasnya satu per satu. Potong yang terakhir saat ayunannya akan menjatuhkan sisanya ke jaring."
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "Potong helai rumput air satu per satu. Potong yang terakhir saat ayunannya akan menjatuhkan ikan ke jaring."
+
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
 msgstr "Dipotong untuk umpan. Ia menarik pemburu laut lepas."
@@ -8242,14 +8250,6 @@ msgstr "Tekan Mulai."
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "Tekan pin untuk melacak misi, dan tekan lagi untuk berhenti. Hingga %d muncul di peta dunia dan saat memancing."
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "Tekan, tarik ke belakang lalu lepas: umpan terbang ke arah sebaliknya. Pengukur menunjukkan seberapa kuat tarikanmu, satu tanda untuk tiap cincin di air. Perhatikan panah angin."
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "Tekan, tarik ke belakang, lalu lepas: batunya terbang ke arah sebaliknya. Kenai cincinnya untuk memecahkan batok. Perhatikan angin."
-
 msgid "Previous"
 msgstr "Sebelumnya"
 
@@ -8308,6 +8308,14 @@ msgstr "Telur Ptaina"
 
 msgid "*ptoo*"
 msgstr "*cuih*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "Tarik ke belakang lalu luncurkan: umpan terbang ke arah sebaliknya. Pengukur menunjukkan seberapa kuat tarikanmu, satu tanda untuk tiap cincin di air. Perhatikan panah angin."
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "Tarik ke belakang, lalu luncurkan: batunya terbang ke arah sebaliknya. Kenai cincinnya untuk memecahkan batok. Perhatikan angin."
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -10608,14 +10616,6 @@ msgstr "Air kemasan Sweetlake"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "Tangkapan Manis Sweetlake"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "Usap melintasi seutas untuk memotongnya. Potong yang terakhir saat ayunannya akan menjatuhkan sisanya ke jaring."
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "Usap melintasi helai rumput air untuk memotongnya. Potong yang terakhir saat ayunannya akan menjatuhkan ikan ke jaring."
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."

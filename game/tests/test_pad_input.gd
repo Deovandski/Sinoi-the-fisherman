@@ -44,6 +44,9 @@ func _initialize() -> void:
 	_no_hold()
 	_easier()
 	_own_buttons()
+	_slingshot()
+	_weed_buttons()
+	_spear_cursor()
 	_fixed_spot()
 	_mouse_buttons()
 	_mouse_venn()
@@ -409,6 +412,113 @@ func _own_buttons() -> void:
 	_check(stage.finger_glyphs(1).size() == 3, "own buttons: the intro card shows L1, R1 and A")
 	_pad.fake = {}
 	stage.free()
+
+
+## Slingshot Cast (chapter 16, step 7): the stick pulls the band back, A lets
+## fly; a stick let go only eases it; a d-pad walks the pouch and it stays.
+func _slingshot() -> void:
+	_pad.use("pad")
+	var stage := _stage("slingshot_cast")
+	var m: FightMode = stage.mode
+	var a := "button%d" % JOY_BUTTON_A
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false, a: false}
+	_run(stage, 0.1)
+	_check(stage.cursors().is_empty(), "slingshot: no cursor")
+	_check(stage.finger_glyphs(1).size() == 2, "slingshot: the card shows the stick and A")
+	_pad.fake[a] = true
+	_run(stage, 0.05)
+	_check(not m.flying, "slingshot: A with a slack band does nothing")
+	_pad.fake[a] = false
+	for want: Vector2 in [Vector2(-0.3, 0.2), Vector2(-0.61, 0.58)]:   # as a stick gets there
+		_pad.fake.stick1 = want
+		_run(stage, 0.1)
+	_check(m.pulling and is_equal_approx(m.drag.length(), want_len(m, Vector2(-0.61, 0.58))), "slingshot: the band follows the stick (%.1f)" % m.drag.length())
+	_pad.fake.stick1 = Vector2.ZERO
+	_run(stage, 0.3)
+	_check(not m.pulling and not m.flying, "slingshot: the stick let go eases the band, nothing flies")
+	# A pull worked out for the fish, let go with A: it lands on it.
+	var hits := 0
+	for i in 6:
+		_pad.fake.stick1 = Vector2(-0.2, 0.31)
+		_run(stage, 0.05)
+		var pull: Vector2 = (m.anchor() + Vector2(m.wind, 0) - m.target) / m.num("reach", 1.6)
+		_pad.fake.stick1 = m.iso(pull).normalized() * pull.length() * m.ISO / m.max_drag()
+		_run(stage, 0.4)
+		_pad.fake[a] = true
+		_run(stage, 0.05)
+		_check(m.flying, "slingshot: A lets fly")
+		_pad.fake[a] = false
+		_pad.fake.stick1 = Vector2.ZERO
+		if m._land.distance_to(m.target) < 2.0:
+			hits += 1
+		_run(stage, 1.0)
+	_check(hits == 6, "slingshot: it lands where the stick aimed (%d of 6)" % hits)
+	# The d-pad: all or nothing, so it walks the pouch, which stays put.
+	_pad.fake.stick1 = Vector2.DOWN
+	_run(stage, 0.4)
+	var half: float = m.drag.length() / m.max_drag()
+	_check(half > 0.35 and half < 0.65, "slingshot: half a walk down is half a pull (%.2f)" % half)
+	_pad.fake.stick1 = Vector2.ZERO
+	_run(stage, 0.1)
+	_check(is_equal_approx(m.drag.length() / m.max_drag(), half), "slingshot: the d-pad let go, the pouch stays")
+	_pad.fake.stick1 = Vector2.LEFT
+	_run(stage, 0.2)
+	_check(m.drag.x < -1.0 and m.drag.y > 1.0, "slingshot: then left, from there")
+	_pad.fake[a] = true
+	_run(stage, 0.05)
+	_check(m.flying, "slingshot: and A lets fly")
+	_pad.fake = {}
+	stage.free()
+
+
+func want_len(m: FightMode, stick: Vector2) -> float:
+	return minf(stick.length(), 1.0) * m.max_drag()
+
+
+## Weed Cut (chapter 16, step 7): a face button on each strand cuts it.
+func _weed_buttons() -> void:
+	_pad.use("pad")
+	var stage := _stage("weed_cut")
+	var m: FightMode = stage.mode
+	_pad.fake = {"stick1": Vector2.ZERO, "stick2": Vector2.ZERO, "down1": false, "down2": false}
+	for b in PadInput.FACE:
+		_pad.fake["button%d" % b] = false
+	_run(stage, 0.1)
+	_check(stage.cursors().is_empty(), "weed cut: no cursor")
+	var buttons: Array = m.pad_buttons()
+	_check(buttons.size() == m.strands.size() and m.strands.all(func(r): return buttons.has(int(r.button))), "weed cut: a button for each strand")
+	var by_x: Array = m.strands.duplicate()
+	by_x.sort_custom(func(a, b): return a.anchor.x < b.anchor.x)
+	_check(int(by_x[0].button) == JOY_BUTTON_X and int(by_x[-1].button) == JOY_BUTTON_B, "weed cut: X on the left one, B on the right one")
+	_pad.fake["button%d" % JOY_BUTTON_X] = true
+	_run(stage, 0.05)
+	_check(by_x[0].cut and not by_x[-1].cut, "weed cut: X cuts the left one only")
+	_pad.fake["button%d" % JOY_BUTTON_B] = true   # with X still held
+	_run(stage, 0.05)
+	_check(by_x[-1].cut, "weed cut: B cuts the right one, X still down")
+	_check(m.pad_lesson([{"at": Vector2.ZERO, "down": false}]).lit.is_empty(), "weed cut: the lesson lights nothing with the hand up")
+	_pad.fake = {}
+	stage.free()
+
+
+## Glow Spear (chapter 16, step 7): a cursor twice as fast, a point easier.
+func _spear_cursor() -> void:
+	_pad.use("pad")
+	var far := {}
+	for id in ["glow_spear", "net_sweep"]:
+		var stage := _stage(id)
+		var hard: float = stage.mode.difficulty
+		_pad.fake = {"stick1": Vector2(1, 0), "stick2": Vector2.ZERO, "down1": false, "down2": false}
+		_run(stage, 0.05)
+		var from: float = stage.cursors()[1].x
+		_run(stage, 0.1)
+		far[id] = stage.cursors()[1].x - from
+		if id == "glow_spear":
+			_check(is_equal_approx(stage.mode.difficulty, maxf(hard - 0.1, 0.0)) and stage.mode.difficulty < hard, "glow spear: a point easier on a controller (%.2f from %.2f)" % [stage.mode.difficulty, hard])
+		_pad.fake = {}
+		stage.free()
+	_check(is_equal_approx(PadPlay.cursor_speed("glow_spear"), 2.0) and is_equal_approx(PadPlay.cursor_speed("net_sweep"), 1.0), "glow spear: its cursor is twice as fast")
+	_check(far.glow_spear > far.net_sweep * 1.7, "glow spear: and moves that much further (%.1f, %.1f)" % [far.glow_spear, far.net_sweep])
 
 
 ## The fixed-spot games (#600): no cursor; A presses where the player is

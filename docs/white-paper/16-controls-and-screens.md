@@ -97,7 +97,7 @@ The goods stall, the restaurant and the craft bench have nobody drawn behind the
 | 5 | Phone buttons at least 22 game pixels tall (about 49 dp on a Pixel 8 Pro); small icons keep their size and answer a larger area (`tests/tap_size.tscn`) | Built |
 | | *Deovandski plays it on a Steam Deck, a phone and a computer* | |
 | 6 | Four shapes for the screens, each with a tall and a wide version: story, card, counter, list | Counter built for seven screens (#1070, `tests/shop_tabs.tscn`); the market, the inn, barter and the rest, and the other three shapes, to come |
-| 7 | Slingshot Cast (pull the stick back, A lets fly), Weed Cut (a face button on each strand) and Glow Spear (a cursor twice as fast, one point easier) on a controller; rumble for a bite, a snapped line and a catch, with a switch in Settings | After he has played |
+| 7 | Slingshot Cast (pull the stick back, A lets fly), Weed Cut (a face button on each strand) and Glow Spear (a cursor twice as fast, one point easier) on a controller; rumble for a bite, a snapped line and a catch, with a switch in Settings | Built |
 
 Shake Rub and Slide Guide, the Ready games, stay as they are.
 

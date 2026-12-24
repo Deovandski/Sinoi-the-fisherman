@@ -357,6 +357,12 @@ static func button_glyph(button: int) -> Texture2D:
 	return ButtonGlyph.tex(["button", button], ButtonGlyph.box_style())
 
 
+## Whether the stick plays a part beside pad_buttons(), so the intro card
+## shows it with them (Slingshot Cast's pull).
+func pad_shows_stick() -> bool:
+	return false
+
+
 func pad_button(_button: int, _pressed: bool) -> void:
 	pass
 

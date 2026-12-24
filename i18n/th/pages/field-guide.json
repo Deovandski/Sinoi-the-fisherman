@@ -71,10 +71,6 @@
   "en": "Too hot to hold for long: quick taps, never a long grip, then reel it out of the boil.",
   "t": "ร้อนเกินกว่าจะถือนาน แตะเร็ว ๆ ห้ามกดค้างนาน แล้วม้วนมันขึ้นจากน้ำเดือด"
  },
- "09b7758a3aa7": {
-  "en": "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind.",
-  "t": "กด ดึงไปข้างหลังแล้วปล่อย: ก้อนหินจะพุ่งไปอีกทาง เล็งให้โดนวงเพื่อผ่ากะลา ระวังลม"
- },
  "0a0fc47ed173": {
   "en": "A big-eyed seal that slips out of its skin. Ride after it through the swell, then hold on with two fingers.",
   "t": "แมวน้ำตาโตที่ลื่นหลุดจากหนังตัวเอง โต้คลื่นตามมันไป แล้วจับด้วยสองนิ้ว"
@@ -503,10 +499,6 @@
   "en": "Hash Topiela",
   "t": "แฮชโทเปียลา"
  },
- "461f41b779a2": {
-  "en": "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net.",
-  "t": "ปัดผ่านเส้นหนึ่งเพื่อตัด ตัดเส้นสุดท้ายเมื่อแรงแกว่งจะทำให้เศษตกลงในตาข่าย"
- },
  "4646a0d62f50": {
   "en": "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way.",
   "t": "คุณไม่ได้จับเซลาซารา คุณจับเสื้อขนของมัน ช่างตัดเสื้อฟอร์เวย์จ่ายเงินอยู่ดี"
@@ -823,6 +815,10 @@
   "en": "Triangle",
   "t": "ไทรแองเกิล"
  },
+ "74a2bbeabbd3": {
+  "en": "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net.",
+  "t": "ตัดเส้นสาหร่ายทีละเส้น ตัดเส้นสุดท้ายตอนที่การแกว่งจะทำให้ปลาตกลงในสวิง"
+ },
  "75a24097c4d9": {
   "en": "Two rivers",
   "t": "แม่น้ำสองสาย"
@@ -1111,6 +1107,10 @@
   "en": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
   "t": "ปัดผ่านปลาที่กระโดดเพื่อตักมัน สามตัวในปัดเดียวคือคอมโบ ยกนิ้วขึ้นก่อนจะโดนตัวที่มีหนาม"
  },
+ "a2b19f4b2850": {
+  "en": "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net.",
+  "t": "ตัดทีละเส้น ตัดเส้นสุดท้ายเมื่อแรงแกว่งจะทำให้เศษตกลงในตาข่าย"
+ },
  "a321672991b2": {
   "en": "Sinoi dashes through. Swipe left or right to change lane around what's in the way, up to jump a log. Grab the bubbles for a boost.",
   "t": "ซีนอยพุ่งฝ่าไป ปัดซ้ายหรือขวาเพื่อเปลี่ยนเลนหลบสิ่งที่ขวางทาง ปัดขึ้นเพื่อกระโดดข้ามท่อนไม้ เก็บฟองอากาศเพื่อเร่งความเร็ว"
@@ -1175,6 +1175,10 @@
   "en": "A frilly pink river dolphin that shows you what you want to see. Tempt it out, tap its true shadow, then keep to its depth.",
   "t": "โลมาแม่น้ำสีชมพูเหงือกระบายที่ทำให้คุณเห็นสิ่งที่อยากเห็น ล่อมันออกมา แตะเงาจริง แล้วรักษาความลึกของมันไว้"
  },
+ "ae24adda8d11": {
+  "en": "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
+  "t": "ดึงไปข้างหลังแล้วยิง: เหยื่อจะบินไปอีกทาง เกจบอกว่าคุณดึงแรงแค่ไหน มีขีดหนึ่งขีดต่อวงบนน้ำแต่ละวง ระวังลูกศรลม"
+ },
  "ae7351e3cacc": {
   "en": "Fast and strong, but it burns out: each stage of the fight peaks in the middle. Cast far out to it, ride its swell, then pump it in.",
   "t": "เร็วและแรง แต่หมดแรงไว: ทุกช่วงของการต่อสู้พีกตรงกลาง เหวี่ยงเบ็ดไกลไปหามัน โต้คลื่นของมัน แล้วยกคันกรอมันเข้ามา"
@@ -1214,10 +1218,6 @@
  "b46124a1e764": {
   "en": "Sanbi Dockyard",
   "t": "อู่เรือซันบี"
- },
- "b5f3ea622b81": {
-  "en": "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net.",
-  "t": "ปัดผ่านเส้นสาหร่ายเพื่อตัด ตัดเส้นสุดท้ายตอนที่การแกว่งจะทำให้ปลาตกลงในสวิง"
  },
  "b60f0f12a7cc": {
   "en": "A rock eel that coils into a ring. Keep it off the rocks it lives in, then untangle the knots it tied in your line.",
@@ -1487,10 +1487,6 @@
   "en": "Aldemeri Reach",
   "t": "ห้วงน้ำอัลเดเมรี"
  },
- "dc3e7fe605c8": {
-  "en": "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow.",
-  "t": "กด ดึงไปข้างหลังแล้วปล่อย: เหยื่อจะบินไปอีกทาง เกจบอกว่าคุณดึงแรงแค่ไหน มีขีดหนึ่งขีดต่อวงบนน้ำแต่ละวง ระวังลูกศรลม"
- },
  "dc6a99a114aa": {
   "en": "Weed Cut",
   "t": "ตัดสาหร่าย"
@@ -1570,6 +1566,10 @@
  "e2e6c4a8f42b": {
   "en": "Blood Lakes",
   "t": "ทะเลสาบเลือด"
+ },
+ "e32f28488d40": {
+  "en": "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind.",
+  "t": "ดึงไปข้างหลังแล้วยิง: ก้อนหินจะพุ่งไปอีกทาง เล็งให้โดนวงเพื่อผ่ากะลา ระวังลม"
  },
  "e3ac1ab074c9": {
   "en": "Fake Lips",

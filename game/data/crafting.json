@@ -297,7 +297,7 @@
 		{
 			"id": "cut_the_bait",
 			"name": "Cut the Bait",
-			"hint": "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net.",
+			"hint": "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net.",
 			"engine": "weed_cut",
 			"tuning": {"strands": [2, 2]}
 		},
@@ -388,7 +388,7 @@
 		{
 			"id": "crack_the_cocona",
 			"name": "Crack the Cocona",
-			"hint": "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind.",
+			"hint": "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind.",
 			"engine": "slingshot_cast",
 			"tuning": {"wind": [2, 10], "rise": 0}
 		},

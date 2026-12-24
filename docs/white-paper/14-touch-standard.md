@@ -199,7 +199,7 @@ Claude proposed the common needs and Deovandski picked (2026-12-12): High contra
 
 - **Fine with the 0.6 s cursor (25 of 40):** every game where a finger follows something or holds, among them Slide Guide, Wake Trail, Shake & Rub, Twin Drift, River Run, Net Sweep and most land games.
 - **Fine with a faster cursor (0.3 s), so a tuning question (9):** Tap Tempo, Reel Spin, Beat Notes, Wave Ride, Ice Jig, Grill the Fish, Braid the Rope, Grind the Coral, Dodge the Herd.
-- **Need their own controller design (6):** Slingshot Cast, Shadow Taps, Weed Cut, Crab Thieves, Scare Them Off, Cut the Bait. Their targets appear anywhere on the pad faster than a cursor travels. Ideas for the feature-complete pass: snap the cursor to the nearest target, or one face button per target.
+- **Need their own controller design (6):** Slingshot Cast, Shadow Taps, Weed Cut, Crab Thieves, Scare Them Off, Cut the Bait. Their targets appear anywhere on the pad faster than a cursor travels. Ideas for the feature-complete pass: snap the cursor to the nearest target, or one face button per target. Since then Slingshot Cast (the stick pulls, A lets fly) and Weed Cut (a face button on each strand) have theirs, and the land games on their code (Crack the Cocona, Cut the Bait) with them ([16](16-controls-and-screens.md), step 7).
 - The Steam Deck's trackpads, read as absolute positions through Steam Input (#518), play like a finger, so on a Deck most of this gap should close.
 
 The per-game tuning, and re-locking the Ready games after it, wait for feature complete (#518).

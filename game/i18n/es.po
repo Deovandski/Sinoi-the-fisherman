@@ -2763,6 +2763,14 @@ msgstr[1] "Cebo cortado en el anzuelo: %d picadas más llegan antes."
 msgid "Cut the Bait"
 msgstr "Corta el cebo"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "Corta las hebras una a una. Corta la última cuando el vaivén vaya a dejar caer los restos en la red."
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "Corta las hebras de alga una a una. Corta la última cuando el vaivén vaya a dejar caer el pez en la red."
+
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
 msgstr "Cortado para cebo. Atrae a los cazadores de mar abierto."
@@ -8295,14 +8303,6 @@ msgstr "Pulsa Empezar."
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "Pulsa la chincheta para seguir una misión, y otra vez para dejar de seguirla. Hasta %d aparecen en el mapa del mundo y mientras pescas."
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "Pulsa, tira hacia atrás y suelta: el señuelo vuela hacia el otro lado. El indicador muestra la fuerza del tirón, una marca por cada anillo en el agua. Ojo con la flecha del viento."
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "Pulsa, tira hacia atrás y suelta: la piedra sale volando al otro lado. Dale al anillo para romper la cáscara. Ojo con el viento."
-
 msgid "Previous"
 msgstr "Anterior"
 
@@ -8361,6 +8361,14 @@ msgstr "Huevas de Ptaina"
 
 msgid "*ptoo*"
 msgstr "*ptú*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "Tira hacia atrás y dispara: el señuelo vuela hacia el otro lado. El indicador muestra la fuerza del tirón, una marca por cada anillo en el agua. Ojo con la flecha del viento."
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "Tira hacia atrás y dispara: la piedra sale volando al otro lado. Dale al anillo para romper la cáscara. Ojo con el viento."
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -10669,14 +10677,6 @@ msgstr "Agua embotellada de Sweetlake"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "Dulce captura de Sweetlake"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "Desliza el dedo por una hebra para cortarla. Corta la última cuando el vaivén vaya a dejar caer los restos en la red."
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "Desliza a través de una hebra de alga para cortarla. Corta la última cuando el vaivén vaya a dejar caer el pez en la red."
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."

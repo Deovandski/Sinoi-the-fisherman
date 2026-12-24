@@ -2756,6 +2756,14 @@ msgstr[0] "เหยื่อหั่นบนตะขอ: อีก %d คร
 msgid "Cut the Bait"
 msgstr "หั่นเหยื่อ"
 
+#. data/crafting.json: cut_the_bait.hint (how to play it)
+msgid "Cut the strands one by one. Cut the last one when the swing will drop the scraps into the net."
+msgstr "ตัดทีละเส้น ตัดเส้นสุดท้ายเมื่อแรงแกว่งจะทำให้เศษตกลงในตาข่าย"
+
+#. data/fight_modes.json: weed_cut.hint
+msgid "Cut the weed strands one by one. Cut the last one when the swing will drop the fish into the net."
+msgstr "ตัดเส้นสาหร่ายทีละเส้น ตัดเส้นสุดท้ายตอนที่การแกว่งจะทำให้ปลาตกลงในสวิง"
+
 #. data/junk.json: junk_tobilula_bait.lore (a line about it)
 msgid "Cut up for bait. It draws the open sea's hunters."
 msgstr "หั่นทำเหยื่อ ล่อนักล่าแห่งทะเลเปิด"
@@ -8242,14 +8250,6 @@ msgstr "กด เริ่ม"
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr "กดหมุดเพื่อติดตามภารกิจ และกดอีกครั้งเพื่อเลิก แสดงได้สูงสุด %d ภารกิจบนแผนที่โลกและตอนตกปลา"
 
-#. data/fight_modes.json: slingshot_cast.hint
-msgid "Press, drag back and let go: the lure flies the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
-msgstr "กด ดึงไปข้างหลังแล้วปล่อย: เหยื่อจะบินไปอีกทาง เกจบอกว่าคุณดึงแรงแค่ไหน มีขีดหนึ่งขีดต่อวงบนน้ำแต่ละวง ระวังลูกศรลม"
-
-#. data/crafting.json: crack_the_cocona.hint (how to play it)
-msgid "Press, drag back and let go: the stone flies the other way. Land it on the ring to crack the shell. Mind the wind."
-msgstr "กด ดึงไปข้างหลังแล้วปล่อย: ก้อนหินจะพุ่งไปอีกทาง เล็งให้โดนวงเพื่อผ่ากะลา ระวังลม"
-
 msgid "Previous"
 msgstr "ก่อนหน้า"
 
@@ -8308,6 +8308,14 @@ msgstr "ไข่ปลาปไตนา"
 
 msgid "*ptoo*"
 msgstr "*ถุย*"
+
+#. data/fight_modes.json: slingshot_cast.hint
+msgid "Pull back and let fly: the lure goes the other way. The gauge shows how hard you pull, a tick for each ring on the water. Mind the wind arrow."
+msgstr "ดึงไปข้างหลังแล้วยิง: เหยื่อจะบินไปอีกทาง เกจบอกว่าคุณดึงแรงแค่ไหน มีขีดหนึ่งขีดต่อวงบนน้ำแต่ละวง ระวังลูกศรลม"
+
+#. data/crafting.json: crack_the_cocona.hint (how to play it)
+msgid "Pull back and let fly: the stone goes the other way. Land it on the ring to crack the shell. Mind the wind."
+msgstr "ดึงไปข้างหลังแล้วยิง: ก้อนหินจะพุ่งไปอีกทาง เล็งให้โดนวงเพื่อผ่ากะลา ระวังลม"
 
 #. data/fight_modes.json: run_line.hint
 msgid "Pull the line hand over hand: tap left, then right. Swipe each keeper up into the basket, and flick small fish and junk back down."
@@ -10608,14 +10616,6 @@ msgstr "น้ำดื่มบรรจุขวดสวีตเลก"
 #. data/competitions.json: sweetlake_sweet_catch.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Sweetlake Sweet Catch"
 msgstr "การตกปลาหวานที่สวีตเลก"
-
-#. data/crafting.json: cut_the_bait.hint (how to play it)
-msgid "Swipe across a strand to cut it. Cut the last one when the swing will drop the scraps into the net."
-msgstr "ปัดผ่านเส้นหนึ่งเพื่อตัด ตัดเส้นสุดท้ายเมื่อแรงแกว่งจะทำให้เศษตกลงในตาข่าย"
-
-#. data/fight_modes.json: weed_cut.hint
-msgid "Swipe across a weed strand to cut it. Cut the last one when the swing will drop the fish into the net."
-msgstr "ปัดผ่านเส้นสาหร่ายเพื่อตัด ตัดเส้นสุดท้ายตอนที่การแกว่งจะทำให้ปลาตกลงในสวิง"
 
 #. data/fight_modes.json: reef_slide.hint
 msgid "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down."
