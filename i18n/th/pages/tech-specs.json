@@ -55,6 +55,10 @@
   "en": "it writes every copy: pages, the game's data, the app's manifest",
   "t": "มันเขียนทุกสำเนา: หน้าเว็บ ข้อมูลเกม แมนิเฟสต์ของแอป"
  },
+ "171e736ee531": {
+  "en": "Towns from one map",
+  "t": "เมืองจากแผนที่เดียว"
+ },
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "บนแบรนช์ของตัวเอง พร้อมเทสต์"
@@ -103,6 +107,10 @@
   "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
   "t": "ผู้เล่น CPU ทดสอบมินิเกม (issue #333): ทุกครั้งที่มีการเปลี่ยนแปลง มันจะเล่นทุกเกมที่ความยากสามระดับและฝีมือสามระดับ เป็นการต่อสู้จริงที่มีเวลาจำกัด บิลด์จะล้มเหลวถ้าฝีมือสูงกว่ากลับจับได้น้อยกว่า และมันจะบอกว่าเกมไหนที่แม้แต่ผู้เล่นเก่งก็ชนะไม่ทันเวลา การปรับสมดุลจึงเริ่มจากตัวเลข ไม่ใช่การเดา ผู้เล่นคนเดียวกันนี้ยังเล่นตัวอย่างบนการ์ดแนะนำของแต่ละมินิเกมด้วย"
  },
+ "28e000ec679c": {
+  "en": "The lore says there's an embassy on the corner. The game says that an embassy gives loans. So the same town fits two different games.",
+  "t": "เนื้อเรื่องบอกว่ามีสถานทูตอยู่ตรงหัวมุม เกมบอกว่าสถานทูตให้เงินกู้ เมืองเดียวกันจึงเข้ากับสองเกมที่ต่างกันได้"
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "สิบห้าภาษา"
@@ -114,6 +122,10 @@
  "30d7e58d235b": {
   "en": "Test scripts",
   "t": "สคริปต์เทสต์"
+ },
+ "313c72cde53b": {
+  "en": "A type for each style",
+  "t": "หนึ่งประเภทต่อหนึ่งสไตล์"
  },
  "31a14db32a64": {
   "en": "Opening the installed game",
@@ -175,6 +187,10 @@
   "en": "A new game",
   "t": "เกมใหม่"
  },
+ "3da31e24aa84": {
+  "en": "Every town whole?",
+  "t": "ทุกเมืองครบไหม?"
+ },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
   "t": "เฉพาะเมื่อตรงกับเช็กซัมที่เก็บไว้ในรีโพสิทอรี จากนั้นเก็บไว้ในแคชระหว่างการรัน"
@@ -203,6 +219,14 @@
   "en": "Export the web game",
   "t": "ส่งออกเกมบนเว็บ"
  },
+ "4903bc4803f3": {
+  "en": "This game pulls it",
+  "t": "เกมนี้ดึงมาใช้"
+ },
+ "4c568a56a92f": {
+  "en": "a workflow brings it into HusbandOutWorld in a pull request",
+  "t": "เวิร์กโฟลว์นำเข้า HusbandOutWorld ด้วยพูลรีเควสต์"
+ },
  "4d9e82585dc4": {
   "en": "Anyone can open an issue or a pull request. When someone other than Deo proposes a change, it's flagged for Deo to talk with them first, and nobody runs its code until he has reviewed it himself. It's a safety rule for a project where agents write code: a proposal can't slip something into the game, or onto anyone's computer, unread.",
   "t": "ใครก็เปิด issue หรือ pull request ได้ เมื่อคนที่ไม่ใช่ Deo เสนอการเปลี่ยนแปลง จะถูกติดธงไว้ให้ Deo คุยกับคนนั้นก่อน และไม่มีใครรันโค้ดนั้นจนกว่าเขาจะตรวจด้วยตัวเอง นี่คือกฎความปลอดภัยสำหรับโปรเจกต์ที่เอเจนต์เป็นคนเขียนโค้ด: ข้อเสนอจะแอบใส่อะไรเข้าไปในเกม หรือในคอมพิวเตอร์ของใคร โดยไม่มีคนอ่านไม่ได้"
@@ -214,6 +238,10 @@
  "513a304a2788": {
   "en": "no \"update ready\" prompt",
   "t": "ไม่มีข้อความ \"มีอัปเดต\""
+ },
+ "515b54eba15c": {
+  "en": "Sinoi walks through it",
+  "t": "ซีนอยเดินไปทั่วเมือง"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -235,6 +263,10 @@
   "en": "The translated sites",
   "t": "เว็บไซต์ฉบับแปล"
  },
+ "5b8079bd07b7": {
+  "en": "A pull request, never a push",
+  "t": "พูลรีเควสต์เสมอ ไม่พุชตรง"
+ },
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "ภายใต้การกำกับของ Deo ทีละหนึ่ง issue และหนึ่งพูลรีเควสต์"
@@ -242,6 +274,10 @@
  "5de5ccbb4729": {
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "ข้อความทุกชิ้นพอดีกับโทรศัพท์ที่แคบที่สุดในทุกภาษา ย่อหน้าจะขึ้นบรรทัดใหม่ หัวเรื่องหรือบรรทัดสถานะจะย่อลงทีละขนาดแล้วจึงขึ้นบรรทัดใหม่ คำบนปุ่มจะขึ้นบรรทัดใหม่และปุ่มจะสูงขึ้น ปุ่มที่เรียงกันจะลงไปบรรทัดที่สอง และเงินในประโยคจะขึ้นบรรทัดใหม่ไปพร้อมเหรียญ ไม่มีอะไรถูกตัด และไม่มีอะไรจบด้วย \"...\" มีเทสต์ที่เปิดทุกหน้าจอและป๊อปอัปของมันในทุกภาษาที่ความกว้างแคบที่สุด และทำให้บิลด์ล้มเหลวเมื่อข้อความล้นออกนอกจอหรือถูกตัด เหตุผล: บนโทรศัพท์ที่ใช้ภาษาโปรตุเกส Deo กับพ่อของเขาเจอข้อความที่ถูกตัดและล้นขอบจอ และการเผื่อที่ไว้ให้ข้อความที่ยาวกว่าภาษาอังกฤษ 30% ก็ไม่พอ"
+ },
+ "5e5ea7507270": {
+  "en": "another workflow compares the two several times a day and opens one pull request",
+  "t": "อีกเวิร์กโฟลว์หนึ่งเทียบทั้งสองที่วันละหลายครั้งและเปิดพูลรีเควสต์เดียว"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -271,6 +307,10 @@
   "en": "English",
   "t": "ภาษาอังกฤษ"
  },
+ "6540991b0b90": {
+  "en": "Pictures and spots apart",
+  "t": "ภาพกับจุดแยกกัน"
+ },
  "6616d226d65a": {
   "en": "llms-full.txt",
   "t": "llms-full.txt"
@@ -290,6 +330,10 @@
  "686b2bbcf8be": {
   "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
   "t": "นี่คือเกมที่ทำงานบนอุปกรณ์ของคุณทั้งหมด บวกกับ<strong>เว็บไซต์แบบสแตติก</strong> ไม่มีเซิร์ฟเวอร์ ไม่มีฐานข้อมูล ไม่มีบัญชี ไม่มีโฆษณา ไม่มีการวิเคราะห์ เซฟของคุณอยู่บนโทรศัพท์หรือในเบราว์เซอร์ GitHub โฮสต์เว็บไซต์และเกมบนเว็บให้ฟรี และทุกการเปลี่ยนแปลงมีพูลรีเควสต์ที่บอกเหตุผล"
+ },
+ "69dcf3e95c3b": {
+  "en": "Nothing reaches the game before Deo has seen the pictures. The workflow copies files and runs nothing from the other repository.",
+  "t": "ไม่มีอะไรเข้าเกมก่อนที่ Deo จะได้เห็นภาพ เวิร์กโฟลว์คัดลอกไฟล์และไม่รันอะไรจากอีกคลังเลย"
  },
  "6ad8e61d8a45": {
   "en": "What happens on every push to main",
@@ -427,6 +471,10 @@
   "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
   "t": "ภาพพิกเซลจะดูถูกต้องก็ต่อเมื่อทุกพิกเซลมีขนาดเท่ากัน เกมจึงขยายทีละจำนวนเต็มเท่าโดยไม่ทำให้นุ่ม แล้วขยายมุมมองให้ใช้หน้าจอทั้งหมดแทนการเว้นแถบ (issue #90)"
  },
+ "92d824fa1e70": {
+  "en": "What a spot opens is the game's",
+  "t": "จุดหนึ่งเปิดอะไร เป็นเรื่องของเกม"
+ },
  "943d149d6fdb": {
   "en": "One English sentence, fourteen more languages",
   "t": "ประโยคภาษาอังกฤษหนึ่งประโยค อีกสิบสี่ภาษา"
@@ -495,6 +543,10 @@
   "en": "Check what leaves the site",
   "t": "ตรวจสิ่งที่ออกจากเว็บ"
  },
+ "a53eca534694": {
+  "en": "Nothing goes missing",
+  "t": "ไม่มีอะไรหายไป"
+ },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
   "t": "มินิเกมทุกเกมบอกว่านิ้วควรอยู่ตรงไหนด้วยวิธีเดียวกัน (issue #333): แต่ละเกมระบุประเภทการสัมผัสของตัวเอง กล่องจะวาดวงแหวนสีแดงพร้อมลูกศรเมื่อนิ้วออกนอกเป้า สีเขียวพร้อมเครื่องหมายถูกเมื่ออยู่บนเป้า และลูกศรชี้เข้าไปในแต่ละจุดที่ต้องแตะ สีแดงและสีเขียวไม่เคยใช้ลำพัง ผู้เล่นที่ตาบอดสีก็เห็นลูกศรและเครื่องหมายถูก"
@@ -502,6 +554,14 @@
  "a9c2a90f43b8": {
   "en": "live on GitHub Pages",
   "t": "ออนไลน์บน GitHub Pages"
+ },
+ "ab02843ea9f3": {
+  "en": "Deo looks at the pictures and merges",
+  "t": "Deo ดูภาพแล้วรวมเข้าไป"
+ },
+ "ab2be17d4c55": {
+  "en": "The town Sinoi is in is a picture he walks through, with a pin on every dock, shop, inn and road out (issue #1103). The town itself is never changed here. It's drawn once, in <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, kept in <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, and read from there by every project that shows it: this game, and The Lenders of Vraki. Deo: \"They will hold the source of truth, and you will pull from that.\"",
+  "t": "เมืองที่ซีนอยอยู่คือภาพที่เขาเดินไปมาได้ มีหมุดที่ท่าเรือ ร้านค้า โรงเตี๊ยม และทางออกทุกแห่ง (issue #1103) ตัวเมืองเองไม่เคยถูกแก้ที่นี่ เมืองถูกวาดครั้งเดียวใน <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a> เก็บไว้ใน <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a> และทุกโปรเจกต์ที่แสดงเมืองนั้นอ่านจากที่นั่น ทั้งเกมนี้และ The Lenders of Vraki โดย Deo บอกว่า \"ฝั่งนั้นจะเก็บแหล่งข้อมูลจริงไว้ แล้วเธอจะดึงจากตรงนั้น\""
  },
  "abd41d2fa5fb": {
   "en": "Scene checks",
@@ -547,6 +607,10 @@
   "en": "every generated file matches its source",
   "t": "ทุกไฟล์ที่สร้างขึ้นตรงกับต้นฉบับ"
  },
+ "b98bc5b3c96c": {
+  "en": "Deo changes a town's layout; a script draws it as a picture and lists its spots",
+  "t": "Deo เปลี่ยนผังของเมือง แล้วสคริปต์วาดออกมาเป็นภาพและทำรายการจุดต่าง ๆ"
+ },
  "bb1b67fda113": {
   "en": "The World Lore",
   "t": "ตำนานโลก"
@@ -554,6 +618,14 @@
  "bc424b5a6f03": {
   "en": "The check fails",
   "t": "การตรวจไม่ผ่าน"
+ },
+ "bd12db576a16": {
+  "en": "A spot is a place in the town, not a pixel in a picture. So a picture can be redrawn, made bigger or painted, and every pin stays where it was.",
+  "t": "จุดคือสถานที่ในเมือง ไม่ใช่พิกเซลในภาพ ดังนั้นจะวาดภาพใหม่ ขยาย หรือทำเป็นภาพเขียนก็ได้ และหมุดทุกอันยังอยู่ที่เดิม"
+ },
+ "bd73ea50662a": {
+  "en": "a missing picture, or a spot that opens nothing",
+  "t": "ภาพที่ขาดไป หรือจุดที่ไม่เปิดอะไรเลย"
  },
  "bd83f96edee7": {
   "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
@@ -606,6 +678,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "รายการสเปก"
+ },
+ "c6a70196040b": {
+  "en": "A town, from the drawing board to the game",
+  "t": "เมืองหนึ่งเมือง จากกระดานเขียนแบบสู่เกม"
  },
  "c76fbcdf5c0d": {
   "en": "an installable app at /play/",
@@ -723,6 +799,10 @@
   "en": "shared page parts, game strings, translations, the ideas log",
   "t": "ชิ้นส่วนหน้าเว็บที่ใช้ร่วมกัน ข้อความในเกม คำแปล บันทึกไอเดีย"
  },
+ "e04296f5ed3d": {
+  "en": "If a town has something to do but no spot for it yet, the game puts it on a street near the market. A test checks every town.",
+  "t": "ถ้าเมืองมีสิ่งให้ทำแต่ยังไม่มีจุดสำหรับสิ่งนั้น เกมจะวางไว้บนถนนใกล้ตลาด มีเทสต์ตรวจทุกเมือง"
+ },
  "e0a41283f97b": {
   "en": "What's under the hood",
   "t": "ใต้ฝากระโปรงมีอะไร"
@@ -734,6 +814,10 @@
  "e16d9ae187d5": {
   "en": "Tests and checks",
   "t": "เทสต์และการตรวจ"
+ },
+ "e3244fef04b2": {
+  "en": "Vraki Atlas",
+  "t": "Vraki Atlas"
  },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
@@ -778,6 +862,10 @@
  "edd9fcccea7f": {
   "en": "MAJOR.MINOR plus the pull requests merged since",
   "t": "MAJOR.MINOR บวกจำนวนพูลรีเควสต์ที่เมิร์จหลังจากนั้น"
+ },
+ "ef633936f21e": {
+  "en": "Every town has a pixel picture. Another style, such as an oil painting, is another picture of the same town, and one line of data picks which one the game shows. A town that hasn't been painted yet keeps its pixels.",
+  "t": "ทุกเมืองมีภาพพิกเซล สไตล์อื่น เช่นภาพสีน้ำมัน คืออีกภาพหนึ่งของเมืองเดียวกัน และข้อมูลหนึ่งบรรทัดเลือกว่าเกมจะแสดงภาพไหน เมืองที่ยังไม่มีภาพเขียนก็ใช้ภาพพิกเซลต่อไป"
  },
  "f00c48646f3b": {
   "en": "The Compatibility renderer",

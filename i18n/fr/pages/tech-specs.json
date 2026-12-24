@@ -55,6 +55,10 @@
   "en": "it writes every copy: pages, the game's data, the app's manifest",
   "t": "il écrit chaque copie : les pages, les données du jeu, le manifeste de l’appli"
  },
+ "171e736ee531": {
+  "en": "Towns from one map",
+  "t": "Des villes tirées d'une seule carte"
+ },
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "sur sa propre branche, avec des tests"
@@ -103,6 +107,10 @@
   "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
   "t": "Un joueur CPU teste les mini-jeux (issue #333) : à chaque changement, il joue chacun à trois difficultés et trois niveaux, en vrais combats contre la montre. Le build échoue si plus de niveau attrape moins, et il montre quels jeux même un bon joueur ne peut pas gagner à temps, pour que l'équilibrage parte de chiffres, pas de suppositions. Le même joueur joue l'aperçu sur la carte d'intro de chaque mini-jeu."
  },
+ "28e000ec679c": {
+  "en": "The lore says there's an embassy on the corner. The game says that an embassy gives loans. So the same town fits two different games.",
+  "t": "Le lore dit qu'il y a une ambassade au coin de la rue. Le jeu dit qu'une ambassade accorde des prêts. La même ville convient donc à deux jeux différents."
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Quinze langues"
@@ -114,6 +122,10 @@
  "30d7e58d235b": {
   "en": "Test scripts",
   "t": "Scripts de test"
+ },
+ "313c72cde53b": {
+  "en": "A type for each style",
+  "t": "Un type pour chaque style"
  },
  "31a14db32a64": {
   "en": "Opening the installed game",
@@ -175,6 +187,10 @@
   "en": "A new game",
   "t": "Une nouvelle partie"
  },
+ "3da31e24aa84": {
+  "en": "Every town whole?",
+  "t": "Chaque ville est complète ?"
+ },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
   "t": "seulement s’il correspond à la somme de contrôle gardée dans le dépôt, puis gardé en cache d’une exécution à l’autre"
@@ -203,6 +219,14 @@
   "en": "Export the web game",
   "t": "Exporter le jeu web"
  },
+ "4903bc4803f3": {
+  "en": "This game pulls it",
+  "t": "Ce jeu le récupère"
+ },
+ "4c568a56a92f": {
+  "en": "a workflow brings it into HusbandOutWorld in a pull request",
+  "t": "un workflow l'amène dans HusbandOutWorld par une pull request"
+ },
  "4d9e82585dc4": {
   "en": "Anyone can open an issue or a pull request. When someone other than Deo proposes a change, it's flagged for Deo to talk with them first, and nobody runs its code until he has reviewed it himself. It's a safety rule for a project where agents write code: a proposal can't slip something into the game, or onto anyone's computer, unread.",
   "t": "Tout le monde peut ouvrir une issue ou une pull request. Quand quelqu'un d'autre que Deo propose un changement, il est signalé pour que Deo parle d'abord avec la personne, et personne n'exécute son code avant qu'il l'ait relu lui-même. C'est une règle de sécurité pour un projet où des agents écrivent le code : une proposition ne peut rien glisser dans le jeu, ni sur l'ordinateur de qui que ce soit, sans avoir été lue."
@@ -214,6 +238,10 @@
  "513a304a2788": {
   "en": "no \"update ready\" prompt",
   "t": "pas de message « mise à jour prête »"
+ },
+ "515b54eba15c": {
+  "en": "Sinoi walks through it",
+  "t": "Sinoi s'y promène"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -235,6 +263,10 @@
   "en": "The translated sites",
   "t": "Les sites traduits"
  },
+ "5b8079bd07b7": {
+  "en": "A pull request, never a push",
+  "t": "Une pull request, jamais un push"
+ },
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "sous la direction de Deo, une issue et une pull request à la fois"
@@ -242,6 +274,10 @@
  "5de5ccbb4729": {
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "Chaque texte tient sur le téléphone le plus étroit, dans chaque langue. Un paragraphe passe à la ligne ; un titre ou une ligne d’état rétrécit d’une taille, puis passe à la ligne ; les mots d’un bouton passent à la ligne et le bouton grandit en hauteur ; une rangée de boutons passe sur une deuxième ligne ; et l’argent dans une phrase passe à la ligne avec ses pièces. Rien n’est coupé et rien ne finit par « ... ». Un test ouvre chaque écran et ses fenêtres surgissantes dans chaque langue à la largeur la plus étroite, et fait échouer le build quand un texte sort de l’écran ou est coupé. Pourquoi : sur des téléphones en portugais, Deo et son père ont trouvé du texte coupé et du texte qui dépassait du bord, et laisser de la place pour un texte 30 % plus long que l’anglais ne suffisait pas."
+ },
+ "5e5ea7507270": {
+  "en": "another workflow compares the two several times a day and opens one pull request",
+  "t": "un autre workflow compare les deux plusieurs fois par jour et ouvre une seule pull request"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -271,6 +307,10 @@
   "en": "English",
   "t": "Anglais"
  },
+ "6540991b0b90": {
+  "en": "Pictures and spots apart",
+  "t": "Images et lieux séparés"
+ },
  "6616d226d65a": {
   "en": "llms-full.txt",
   "t": "llms-full.txt"
@@ -290,6 +330,10 @@
  "686b2bbcf8be": {
   "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
   "t": "C’est un jeu qui tourne entièrement sur votre appareil, plus un <strong>site statique</strong>. Pas de serveur, pas de base de données, pas de comptes, pas de pub, pas de mesure d’audience. Votre sauvegarde reste sur votre téléphone ou dans votre navigateur. GitHub héberge le site et le jeu web gratuitement, et chaque changement a une pull request qui dit pourquoi."
+ },
+ "69dcf3e95c3b": {
+  "en": "Nothing reaches the game before Deo has seen the pictures. The workflow copies files and runs nothing from the other repository.",
+  "t": "Rien n'arrive dans le jeu avant que Deo ait vu les images. Le workflow copie des fichiers et n'exécute rien de l'autre dépôt."
  },
  "6ad8e61d8a45": {
   "en": "What happens on every push to main",
@@ -427,6 +471,10 @@
   "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
   "t": "Le pixel art n’est beau que si chaque pixel a la même taille, alors le jeu s’agrandit par pas entiers sans lissage, puis élargit la vue pour utiliser tout l’écran au lieu de laisser des bandes (issue #90)."
  },
+ "92d824fa1e70": {
+  "en": "What a spot opens is the game's",
+  "t": "Ce qu'ouvre un lieu, c'est le jeu qui le décide"
+ },
  "943d149d6fdb": {
   "en": "One English sentence, fourteen more languages",
   "t": "Une phrase en anglais, quatorze langues de plus"
@@ -495,6 +543,10 @@
   "en": "Check what leaves the site",
   "t": "Vérifier ce qui sort du site"
  },
+ "a53eca534694": {
+  "en": "Nothing goes missing",
+  "t": "Rien ne se perd"
+ },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
   "t": "Chaque mini-jeu montre de la même façon où va le doigt (issue #333) : chacun annonce son type de toucher, et la boîte dessine un anneau rouge avec une flèche quand un doigt est à côté de sa cible, vert avec une coche quand il est dessus, et des flèches pointant vers chaque endroit à toucher. Le rouge et le vert ne sont jamais seuls : les joueurs daltoniens ont la flèche et la coche."
@@ -502,6 +554,14 @@
  "a9c2a90f43b8": {
   "en": "live on GitHub Pages",
   "t": "en ligne sur GitHub Pages"
+ },
+ "ab02843ea9f3": {
+  "en": "Deo looks at the pictures and merges",
+  "t": "Deo regarde les images et fusionne"
+ },
+ "ab2be17d4c55": {
+  "en": "The town Sinoi is in is a picture he walks through, with a pin on every dock, shop, inn and road out (issue #1103). The town itself is never changed here. It's drawn once, in <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, kept in <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, and read from there by every project that shows it: this game, and The Lenders of Vraki. Deo: \"They will hold the source of truth, and you will pull from that.\"",
+  "t": "La ville où se trouve Sinoi est une image dans laquelle il marche, avec une épingle sur chaque quai, boutique, auberge et route de sortie (issue #1103). La ville elle-même n'est jamais modifiée ici. Elle est dessinée une seule fois, dans <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, conservée dans <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, et lue là-bas par chaque projet qui la montre : ce jeu, et The Lenders of Vraki. Deo : « Ce sont eux qui détiendront la source de vérité, et toi, tu iras la chercher là. »"
  },
  "abd41d2fa5fb": {
   "en": "Scene checks",
@@ -547,6 +607,10 @@
   "en": "every generated file matches its source",
   "t": "chaque fichier généré correspond à sa source"
  },
+ "b98bc5b3c96c": {
+  "en": "Deo changes a town's layout; a script draws it as a picture and lists its spots",
+  "t": "Deo change le plan d'une ville ; un script le dessine en image et dresse la liste de ses lieux"
+ },
  "bb1b67fda113": {
   "en": "The World Lore",
   "t": "Le Univers"
@@ -554,6 +618,14 @@
  "bc424b5a6f03": {
   "en": "The check fails",
   "t": "La vérification échoue"
+ },
+ "bd12db576a16": {
+  "en": "A spot is a place in the town, not a pixel in a picture. So a picture can be redrawn, made bigger or painted, and every pin stays where it was.",
+  "t": "Un lieu est un endroit de la ville, pas un pixel d'une image. Une image peut donc être redessinée, agrandie ou peinte, et chaque épingle reste où elle était."
+ },
+ "bd73ea50662a": {
+  "en": "a missing picture, or a spot that opens nothing",
+  "t": "une image manquante, ou un lieu qui n'ouvre rien"
  },
  "bd83f96edee7": {
   "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
@@ -606,6 +678,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "Fiche des spécifications"
+ },
+ "c6a70196040b": {
+  "en": "A town, from the drawing board to the game",
+  "t": "Une ville, de la planche à dessin au jeu"
  },
  "c76fbcdf5c0d": {
   "en": "an installable app at /play/",
@@ -723,6 +799,10 @@
   "en": "shared page parts, game strings, translations, the ideas log",
   "t": "parties de page communes, textes du jeu, traductions, journal des idées"
  },
+ "e04296f5ed3d": {
+  "en": "If a town has something to do but no spot for it yet, the game puts it on a street near the market. A test checks every town.",
+  "t": "Si une ville a quelque chose à faire mais pas encore de lieu pour cela, le jeu le place dans une rue près du marché. Un test vérifie chaque ville."
+ },
  "e0a41283f97b": {
   "en": "What's under the hood",
   "t": "Ce qu’il y a sous le capot"
@@ -734,6 +814,10 @@
  "e16d9ae187d5": {
   "en": "Tests and checks",
   "t": "Tests et vérifications"
+ },
+ "e3244fef04b2": {
+  "en": "Vraki Atlas",
+  "t": "Vraki Atlas"
  },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
@@ -778,6 +862,10 @@
  "edd9fcccea7f": {
   "en": "MAJOR.MINOR plus the pull requests merged since",
   "t": "MAJOR.MINOR plus les pull requests fusionnées depuis"
+ },
+ "ef633936f21e": {
+  "en": "Every town has a pixel picture. Another style, such as an oil painting, is another picture of the same town, and one line of data picks which one the game shows. A town that hasn't been painted yet keeps its pixels.",
+  "t": "Chaque ville a une image en pixels. Un autre style, comme une peinture à l'huile, est une autre image de la même ville, et une ligne de données choisit celle que le jeu montre. Une ville qui n'a pas encore été peinte garde ses pixels."
  },
  "f00c48646f3b": {
   "en": "The Compatibility renderer",

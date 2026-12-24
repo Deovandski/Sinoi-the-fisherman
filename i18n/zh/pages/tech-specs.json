@@ -55,6 +55,10 @@
   "en": "it writes every copy: pages, the game's data, the app's manifest",
   "t": "它写出每一份副本：页面、游戏数据、应用清单"
  },
+ "171e736ee531": {
+  "en": "Towns from one map",
+  "t": "城镇都来自同一张地图"
+ },
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "在自己的分支上，带测试"
@@ -103,6 +107,10 @@
   "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
   "t": "一个 CPU 玩家测试小游戏（issue #333）：每次改动时，它都会以三种难度和三种技巧水平把每个小游戏当作限时的真实对局玩一遍。如果技巧更高反而钓到更少，构建就会失败；它还会指出哪些游戏连好玩家都无法及时赢下，让平衡调整从数字出发，而不是靠猜。同一个玩家也在每个小游戏的介绍卡上玩预览。"
  },
+ "28e000ec679c": {
+  "en": "The lore says there's an embassy on the corner. The game says that an embassy gives loans. So the same town fits two different games.",
+  "t": "设定说街角有一座大使馆。游戏说大使馆提供贷款。所以同一座城镇适合两个不同的游戏。"
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "十五种语言"
@@ -114,6 +122,10 @@
  "30d7e58d235b": {
   "en": "Test scripts",
   "t": "测试脚本"
+ },
+ "313c72cde53b": {
+  "en": "A type for each style",
+  "t": "每种风格一个类型"
  },
  "31a14db32a64": {
   "en": "Opening the installed game",
@@ -175,6 +187,10 @@
   "en": "A new game",
   "t": "新游戏"
  },
+ "3da31e24aa84": {
+  "en": "Every town whole?",
+  "t": "每座城镇都完整吗？"
+ },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
   "t": "只有与仓库中保存的校验和一致时才安装，然后在两次运行之间保存在缓存里"
@@ -203,6 +219,14 @@
   "en": "Export the web game",
   "t": "导出网页版游戏"
  },
+ "4903bc4803f3": {
+  "en": "This game pulls it",
+  "t": "这个游戏把它拉取过来"
+ },
+ "4c568a56a92f": {
+  "en": "a workflow brings it into HusbandOutWorld in a pull request",
+  "t": "一个工作流通过拉取请求把它带进 HusbandOutWorld"
+ },
  "4d9e82585dc4": {
   "en": "Anyone can open an issue or a pull request. When someone other than Deo proposes a change, it's flagged for Deo to talk with them first, and nobody runs its code until he has reviewed it himself. It's a safety rule for a project where agents write code: a proposal can't slip something into the game, or onto anyone's computer, unread.",
   "t": "任何人都可以开 issue 或 pull request。当 Deo 以外的人提出修改时，会先标记出来，由 Deo 先和对方谈一谈；在他亲自审过之前，谁都不会运行其中的代码。这是一个由智能体写代码的项目的安全规则：提议不能在没人读过的情况下，把东西偷偷塞进游戏或任何人的电脑里。"
@@ -214,6 +238,10 @@
  "513a304a2788": {
   "en": "no \"update ready\" prompt",
   "t": "不会出现“有更新”的提示"
+ },
+ "515b54eba15c": {
+  "en": "Sinoi walks through it",
+  "t": "西诺伊在其中走动"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -235,6 +263,10 @@
   "en": "The translated sites",
   "t": "各语言版网站"
  },
+ "5b8079bd07b7": {
+  "en": "A pull request, never a push",
+  "t": "是拉取请求，从不直接推送"
+ },
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "在 Deo 的指导下，一个 issue 一个拉取请求地做"
@@ -242,6 +274,10 @@
  "5de5ccbb4729": {
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "每段文字在每种语言里都能放进最窄的手机。段落会换行；标题或状态行先缩小一号字，再换行；按钮的文字换行，按钮随之变高；一排按钮会排到第二行；句子里的钱连同硬币一起换行。没有文字被截断，也没有文字以“...”结尾。一个测试会在每种语言、最窄的宽度下打开每个界面和它的弹窗，只要有文字跑出屏幕或被截断，构建就失败。原因：Deo 和他父亲在手机上用葡萄牙语玩时，发现文字被截断、跑出屏幕边缘，而给比英语长 30% 的文字留空间并不够。"
+ },
+ "5e5ea7507270": {
+  "en": "another workflow compares the two several times a day and opens one pull request",
+  "t": "另一个工作流每天比较两边好几次，并开一个拉取请求"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -271,6 +307,10 @@
   "en": "English",
   "t": "英语"
  },
+ "6540991b0b90": {
+  "en": "Pictures and spots apart",
+  "t": "图片和地点分开"
+ },
  "6616d226d65a": {
   "en": "llms-full.txt",
   "t": "llms-full.txt"
@@ -290,6 +330,10 @@
  "686b2bbcf8be": {
   "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
   "t": "这是一款完全在你设备上运行的游戏，加上一个<strong>静态网站</strong>。没有服务器、没有数据库、没有账号、没有广告、没有统计分析。你的存档留在你的手机或浏览器里。GitHub 免费托管网站和网页版游戏，每一次改动都有一个写明原因的拉取请求。"
+ },
+ "69dcf3e95c3b": {
+  "en": "Nothing reaches the game before Deo has seen the pictures. The workflow copies files and runs nothing from the other repository.",
+  "t": "在 Deo 看过图片之前，什么都进不了游戏。工作流只复制文件，不运行另一个仓库里的任何东西。"
  },
  "6ad8e61d8a45": {
   "en": "What happens on every push to main",
@@ -427,6 +471,10 @@
   "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
   "t": "像素画只有在每个像素大小相同时才好看，所以游戏按整数倍缩放、不做平滑，然后把画面扩展到整个屏幕，而不是留下黑边（issue #90）。"
  },
+ "92d824fa1e70": {
+  "en": "What a spot opens is the game's",
+  "t": "一个地点打开什么，由游戏决定"
+ },
  "943d149d6fdb": {
   "en": "One English sentence, fourteen more languages",
   "t": "一句英文，再加十四种语言"
@@ -495,6 +543,10 @@
   "en": "Check what leaves the site",
   "t": "检查有什么离开网站"
  },
+ "a53eca534694": {
+  "en": "Nothing goes missing",
+  "t": "什么都不会丢"
+ },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
   "t": "每个小游戏都用同一种方式告诉你手指该放在哪里（issue #333）：每个游戏都标明自己的触控类型；手指偏离目标时，框里会出现带箭头的红圈，对准时变成带勾的绿色，需要点的地方四周有指向中心的箭头。红色和绿色从不单独使用：色盲玩家也能看到箭头和勾。"
@@ -502,6 +554,14 @@
  "a9c2a90f43b8": {
   "en": "live on GitHub Pages",
   "t": "在 GitHub Pages 上线"
+ },
+ "ab02843ea9f3": {
+  "en": "Deo looks at the pictures and merges",
+  "t": "Deo 看过图片后合并"
+ },
+ "ab2be17d4c55": {
+  "en": "The town Sinoi is in is a picture he walks through, with a pin on every dock, shop, inn and road out (issue #1103). The town itself is never changed here. It's drawn once, in <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, kept in <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, and read from there by every project that shows it: this game, and The Lenders of Vraki. Deo: \"They will hold the source of truth, and you will pull from that.\"",
+  "t": "西诺伊所在的城镇是一张他可以在里面走动的图片，每个码头、商店、旅店和出城的路上都有一个图钉（issue #1103）。城镇本身从不在这里修改。它只画一次，画在 <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a> 里，保存在 <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a> 中，每个要展示它的项目都从那里读取：这个游戏，还有 The Lenders of Vraki。Deo：“它们保存唯一的真实来源，你从那里拉取。”"
  },
  "abd41d2fa5fb": {
   "en": "Scene checks",
@@ -547,6 +607,10 @@
   "en": "every generated file matches its source",
   "t": "每个生成的文件都与来源一致"
  },
+ "b98bc5b3c96c": {
+  "en": "Deo changes a town's layout; a script draws it as a picture and lists its spots",
+  "t": "Deo 修改一座城镇的布局；一个脚本把它画成图片，并列出其中的地点"
+ },
  "bb1b67fda113": {
   "en": "The World Lore",
   "t": "世界观设定"
@@ -554,6 +618,14 @@
  "bc424b5a6f03": {
   "en": "The check fails",
   "t": "检查失败"
+ },
+ "bd12db576a16": {
+  "en": "A spot is a place in the town, not a pixel in a picture. So a picture can be redrawn, made bigger or painted, and every pin stays where it was.",
+  "t": "地点是城镇里的一个位置，而不是图片里的一个像素。所以图片可以重画、放大或改成绘画，每个图钉都留在原处。"
+ },
+ "bd73ea50662a": {
+  "en": "a missing picture, or a spot that opens nothing",
+  "t": "缺少图片，或者有个地点什么也打不开"
  },
  "bd83f96edee7": {
   "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
@@ -606,6 +678,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "规格清单"
+ },
+ "c6a70196040b": {
+  "en": "A town, from the drawing board to the game",
+  "t": "一座城镇，从绘图板到游戏"
  },
  "c76fbcdf5c0d": {
   "en": "an installable app at /play/",
@@ -723,6 +799,10 @@
   "en": "shared page parts, game strings, translations, the ideas log",
   "t": "共享的页面部件、游戏文本、翻译、点子记录"
  },
+ "e04296f5ed3d": {
+  "en": "If a town has something to do but no spot for it yet, the game puts it on a street near the market. A test checks every town.",
+  "t": "如果一座城镇有可做的事却还没有对应的地点，游戏会把它放在市场附近的一条街上。有一个测试会检查每座城镇。"
+ },
  "e0a41283f97b": {
   "en": "What's under the hood",
   "t": "引擎盖下有什么"
@@ -734,6 +814,10 @@
  "e16d9ae187d5": {
   "en": "Tests and checks",
   "t": "测试与检查"
+ },
+ "e3244fef04b2": {
+  "en": "Vraki Atlas",
+  "t": "Vraki Atlas"
  },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
@@ -778,6 +862,10 @@
  "edd9fcccea7f": {
   "en": "MAJOR.MINOR plus the pull requests merged since",
   "t": "MAJOR.MINOR 加上之后合并的拉取请求数"
+ },
+ "ef633936f21e": {
+  "en": "Every town has a pixel picture. Another style, such as an oil painting, is another picture of the same town, and one line of data picks which one the game shows. A town that hasn't been painted yet keeps its pixels.",
+  "t": "每座城镇都有一张像素图片。另一种风格，比如油画，就是同一座城镇的另一张图片，由一行数据决定游戏显示哪一张。还没画成油画的城镇就保留它的像素。"
  },
  "f00c48646f3b": {
   "en": "The Compatibility renderer",

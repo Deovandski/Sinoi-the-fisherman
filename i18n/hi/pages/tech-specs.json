@@ -55,6 +55,10 @@
   "en": "it writes every copy: pages, the game's data, the app's manifest",
   "t": "यह हर कॉपी लिखती है: पेज, गेम का डेटा, ऐप का मेनिफ़ेस्ट"
  },
+ "171e736ee531": {
+  "en": "Towns from one map",
+  "t": "एक ही नक्शे से शहर"
+ },
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "अपनी ब्रांच पर, टेस्ट के साथ"
@@ -103,6 +107,10 @@
   "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
   "t": "एक CPU खिलाड़ी मिनी-गेम्स की जाँच करता है (issue #333): हर बदलाव पर वह हर गेम को तीन कठिनाइयों और तीन कौशल स्तरों पर, समय के ख़िलाफ़ असली लड़ाइयों की तरह खेलता है। अगर ज़्यादा कौशल कम पकड़े तो बिल्ड फ़ेल होता है, और वह दिखाता है कि कौन से गेम अच्छा खिलाड़ी भी समय पर नहीं जीत सकता, ताकि संतुलन अंदाज़े से नहीं, संख्याओं से शुरू हो। वही खिलाड़ी हर मिनी-गेम के परिचय कार्ड पर प्रीव्यू भी खेलता है।"
  },
+ "28e000ec679c": {
+  "en": "The lore says there's an embassy on the corner. The game says that an embassy gives loans. So the same town fits two different games.",
+  "t": "लोर कहता है कि कोने पर एक दूतावास है। गेम कहता है कि दूतावास क़र्ज़ देता है। इसलिए वही शहर दो अलग गेमों में जँचता है।"
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "पंद्रह भाषाएँ"
@@ -114,6 +122,10 @@
  "30d7e58d235b": {
   "en": "Test scripts",
   "t": "टेस्ट स्क्रिप्ट"
+ },
+ "313c72cde53b": {
+  "en": "A type for each style",
+  "t": "हर शैली के लिए एक प्रकार"
  },
  "31a14db32a64": {
   "en": "Opening the installed game",
@@ -175,6 +187,10 @@
   "en": "A new game",
   "t": "एक नया खेल"
  },
+ "3da31e24aa84": {
+  "en": "Every town whole?",
+  "t": "हर शहर पूरा है?"
+ },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
   "t": "तभी, जब वह रिपॉज़िटरी में रखे चेकसम से मेल खाता है; फिर रनों के बीच कैश में रखा जाता है"
@@ -203,6 +219,14 @@
   "en": "Export the web game",
   "t": "वेब गेम एक्सपोर्ट करें"
  },
+ "4903bc4803f3": {
+  "en": "This game pulls it",
+  "t": "यह गेम उसे वहाँ से लेता है"
+ },
+ "4c568a56a92f": {
+  "en": "a workflow brings it into HusbandOutWorld in a pull request",
+  "t": "एक वर्कफ़्लो उसे पुल रिक्वेस्ट से HusbandOutWorld में लाता है"
+ },
  "4d9e82585dc4": {
   "en": "Anyone can open an issue or a pull request. When someone other than Deo proposes a change, it's flagged for Deo to talk with them first, and nobody runs its code until he has reviewed it himself. It's a safety rule for a project where agents write code: a proposal can't slip something into the game, or onto anyone's computer, unread.",
   "t": "कोई भी issue या pull request खोल सकता है। जब Deo के अलावा कोई और बदलाव का सुझाव देता है, तो उस पर निशान लगता है ताकि Deo पहले उस व्यक्ति से बात करें, और जब तक वे ख़ुद उसकी समीक्षा न कर लें, कोई उसका कोड नहीं चलाता। यह उस प्रोजेक्ट का सुरक्षा नियम है जिसमें एजेंट कोड लिखते हैं: कोई सुझाव बिना पढ़े गेम में, या किसी के कंप्यूटर में, कुछ नहीं घुसा सकता।"
@@ -214,6 +238,10 @@
  "513a304a2788": {
   "en": "no \"update ready\" prompt",
   "t": "'अपडेट तैयार' का कोई संदेश नहीं"
+ },
+ "515b54eba15c": {
+  "en": "Sinoi walks through it",
+  "t": "सिनोई उसमें घूमता है"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -235,6 +263,10 @@
   "en": "The translated sites",
   "t": "अनूदित साइटें"
  },
+ "5b8079bd07b7": {
+  "en": "A pull request, never a push",
+  "t": "पुल रिक्वेस्ट, सीधा पुश कभी नहीं"
+ },
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "Deo के निर्देशन में, एक बार में एक issue और एक पुल रिक्वेस्ट"
@@ -242,6 +274,10 @@
  "5de5ccbb4729": {
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "हर भाषा में हर पाठ सबसे सँकरे फ़ोन में समा जाता है। अनुच्छेद अगली पंक्ति में चला जाता है; शीर्षक या स्टेटस लाइन पहले एक साइज़ छोटी होती है, फिर अगली पंक्ति में जाती है; बटन के शब्द अगली पंक्ति में जाते हैं और बटन लंबा हो जाता है; बटनों की कतार दूसरी पंक्ति में चली जाती है; और वाक्य में पैसा अपने सिक्कों के साथ अगली पंक्ति में जाता है। कुछ भी कटता नहीं और कुछ भी \"...\" पर ख़त्म नहीं होता। एक टेस्ट हर भाषा में, सबसे सँकरी चौड़ाई पर हर स्क्रीन और उसके पॉप-अप खोलता है, और जब कोई पाठ स्क्रीन से बाहर जाए या कट जाए तो बिल्ड फ़ेल कर देता है। क्यों: पुर्तगाली में चलते फ़ोनों पर Deo और उनके पिता को कटा हुआ पाठ और किनारे से बाहर जाता पाठ मिला, और अंग्रेज़ी से 30% लंबे पाठ के लिए जगह छोड़ना काफ़ी नहीं था।"
+ },
+ "5e5ea7507270": {
+  "en": "another workflow compares the two several times a day and opens one pull request",
+  "t": "दूसरा वर्कफ़्लो दिन में कई बार दोनों की तुलना करता है और एक ही पुल रिक्वेस्ट खोलता है"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -271,6 +307,10 @@
   "en": "English",
   "t": "अंग्रेज़ी"
  },
+ "6540991b0b90": {
+  "en": "Pictures and spots apart",
+  "t": "चित्र और जगहें अलग-अलग"
+ },
  "6616d226d65a": {
   "en": "llms-full.txt",
   "t": "llms-full.txt"
@@ -290,6 +330,10 @@
  "686b2bbcf8be": {
   "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
   "t": "यह एक ऐसा गेम है जो पूरी तरह आपके डिवाइस पर चलता है, साथ में एक <strong>स्टैटिक वेबसाइट</strong>। कोई सर्वर नहीं, कोई डेटाबेस नहीं, कोई अकाउंट नहीं, कोई विज्ञापन नहीं, कोई एनालिटिक्स नहीं। आपका सेव आपके फ़ोन या ब्राउज़र में रहता है। GitHub वेबसाइट और वेब गेम को मुफ़्त होस्ट करता है, और हर बदलाव की एक पुल रिक्वेस्ट होती है जो वजह बताती है।"
+ },
+ "69dcf3e95c3b": {
+  "en": "Nothing reaches the game before Deo has seen the pictures. The workflow copies files and runs nothing from the other repository.",
+  "t": "Deo के चित्र देखने से पहले कुछ भी गेम तक नहीं पहुँचता। वर्कफ़्लो फ़ाइलें कॉपी करता है और दूसरी रिपॉज़िटरी से कुछ नहीं चलाता।"
  },
  "6ad8e61d8a45": {
   "en": "What happens on every push to main",
@@ -427,6 +471,10 @@
   "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
   "t": "पिक्सेल आर्ट तभी सही दिखता है जब हर पिक्सेल एक ही आकार का हो, इसलिए गेम बिना स्मूदिंग के पूर्णांक गुना बड़ा होता है, फिर पट्टियाँ छोड़ने के बजाय दृश्य को पूरी स्क्रीन तक फैलाता है (issue #90)।"
  },
+ "92d824fa1e70": {
+  "en": "What a spot opens is the game's",
+  "t": "जगह क्या खोलती है, यह गेम तय करता है"
+ },
  "943d149d6fdb": {
   "en": "One English sentence, fourteen more languages",
   "t": "एक अंग्रेज़ी वाक्य, चौदह और भाषाएँ"
@@ -495,6 +543,10 @@
   "en": "Check what leaves the site",
   "t": "जाँचें कि साइट से बाहर क्या जाता है"
  },
+ "a53eca534694": {
+  "en": "Nothing goes missing",
+  "t": "कुछ भी छूटता नहीं"
+ },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
   "t": "हर मिनी-गेम एक ही तरह से बताता है कि उंगली कहाँ जाए (issue #333): हर गेम अपने टच का प्रकार बताता है, और जब उंगली निशाने से हटे तो बॉक्स तीर वाला लाल घेरा बनाता है, निशाने पर हो तो सही के निशान वाला हरा, और टैप करने की हर जगह के अंदर की ओर इशारा करते तीर। लाल और हरा कभी अकेले काम नहीं करते: रंग-अंधता वाले खिलाड़ियों को तीर और सही का निशान दिखता है।"
@@ -502,6 +554,14 @@
  "a9c2a90f43b8": {
   "en": "live on GitHub Pages",
   "t": "GitHub Pages पर लाइव"
+ },
+ "ab02843ea9f3": {
+  "en": "Deo looks at the pictures and merges",
+  "t": "Deo चित्र देखता है और मर्ज करता है"
+ },
+ "ab2be17d4c55": {
+  "en": "The town Sinoi is in is a picture he walks through, with a pin on every dock, shop, inn and road out (issue #1103). The town itself is never changed here. It's drawn once, in <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, kept in <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, and read from there by every project that shows it: this game, and The Lenders of Vraki. Deo: \"They will hold the source of truth, and you will pull from that.\"",
+  "t": "सिनोई जिस शहर में है वह एक चित्र है जिसमें वह चलता-फिरता है, और हर घाट, दुकान, सराय और बाहर जाने वाले रास्ते पर एक पिन है (issue #1103)। शहर को यहाँ कभी नहीं बदला जाता। वह एक ही बार <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a> में बनता है, <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a> में रखा जाता है, और उसे दिखाने वाला हर प्रोजेक्ट वहीं से पढ़ता है: यह गेम, और The Lenders of Vraki। Deo: \"सच का स्रोत उनके पास रहेगा, और तुम वहीं से लोगे।\""
  },
  "abd41d2fa5fb": {
   "en": "Scene checks",
@@ -547,6 +607,10 @@
   "en": "every generated file matches its source",
   "t": "हर बनी फ़ाइल अपने स्रोत से मेल खाती है"
  },
+ "b98bc5b3c96c": {
+  "en": "Deo changes a town's layout; a script draws it as a picture and lists its spots",
+  "t": "Deo किसी शहर का लेआउट बदलता है; एक स्क्रिप्ट उसे चित्र के रूप में बनाती है और उसकी जगहों की सूची बनाती है"
+ },
  "bb1b67fda113": {
   "en": "The World Lore",
   "t": "संसार"
@@ -554,6 +618,14 @@
  "bc424b5a6f03": {
   "en": "The check fails",
   "t": "जाँच फ़ेल होती है"
+ },
+ "bd12db576a16": {
+  "en": "A spot is a place in the town, not a pixel in a picture. So a picture can be redrawn, made bigger or painted, and every pin stays where it was.",
+  "t": "जगह शहर का एक स्थान है, चित्र का पिक्सेल नहीं। इसलिए चित्र दोबारा बनाया जा सकता है, बड़ा किया जा सकता है या पेंट किया जा सकता है, और हर पिन वहीं रहता है जहाँ था।"
+ },
+ "bd73ea50662a": {
+  "en": "a missing picture, or a spot that opens nothing",
+  "t": "कोई चित्र ग़ायब, या ऐसी जगह जो कुछ नहीं खोलती"
  },
  "bd83f96edee7": {
   "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
@@ -606,6 +678,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "विवरण सूची"
+ },
+ "c6a70196040b": {
+  "en": "A town, from the drawing board to the game",
+  "t": "एक शहर, ड्रॉइंग बोर्ड से गेम तक"
  },
  "c76fbcdf5c0d": {
   "en": "an installable app at /play/",
@@ -723,6 +799,10 @@
   "en": "shared page parts, game strings, translations, the ideas log",
   "t": "साझा पेज हिस्से, गेम के वाक्यांश, अनुवाद, आइडिया लॉग"
  },
+ "e04296f5ed3d": {
+  "en": "If a town has something to do but no spot for it yet, the game puts it on a street near the market. A test checks every town.",
+  "t": "अगर किसी शहर में करने को कुछ है पर उसकी जगह अभी नहीं बनी, तो गेम उसे बाज़ार के पास की एक सड़क पर रख देता है। एक टेस्ट हर शहर को जाँचता है।"
+ },
  "e0a41283f97b": {
   "en": "What's under the hood",
   "t": "बोनट के नीचे क्या है"
@@ -734,6 +814,10 @@
  "e16d9ae187d5": {
   "en": "Tests and checks",
   "t": "टेस्ट और जाँच"
+ },
+ "e3244fef04b2": {
+  "en": "Vraki Atlas",
+  "t": "Vraki Atlas"
  },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
@@ -778,6 +862,10 @@
  "edd9fcccea7f": {
   "en": "MAJOR.MINOR plus the pull requests merged since",
   "t": "MAJOR.MINOR और उसके बाद मर्ज हुई पुल रिक्वेस्ट"
+ },
+ "ef633936f21e": {
+  "en": "Every town has a pixel picture. Another style, such as an oil painting, is another picture of the same town, and one line of data picks which one the game shows. A town that hasn't been painted yet keeps its pixels.",
+  "t": "हर शहर का एक पिक्सेल चित्र है। कोई और शैली, जैसे तैलचित्र, उसी शहर का एक और चित्र है, और डेटा की एक पंक्ति चुनती है कि गेम कौन-सा दिखाए। जो शहर अभी पेंट नहीं हुआ, उसके पिक्सेल बने रहते हैं।"
  },
  "f00c48646f3b": {
   "en": "The Compatibility renderer",
