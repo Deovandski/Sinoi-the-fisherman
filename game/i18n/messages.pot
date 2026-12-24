@@ -268,6 +268,11 @@ msgstr ""
 msgid "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those."
 msgstr ""
 
+#: scripts/map/quests.gd
+#, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr ""
+
 #: scripts/ui/competition_panel.gd
 #, c-format
 msgid "A fishing competition: the %s."
@@ -588,6 +593,10 @@ msgstr ""
 #: scripts/map/day_ledger.gd
 #, c-format
 msgid "A loan falls due in %s"
+msgstr ""
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
 msgstr ""
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
@@ -1500,6 +1509,10 @@ msgstr ""
 
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
+msgstr ""
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -3737,6 +3750,10 @@ msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
+msgstr ""
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
 msgstr ""
 
 #: scripts/fight/modes/coral_spiral.gd
@@ -6906,10 +6923,12 @@ msgstr ""
 msgid "It's gone for good."
 msgstr ""
 
+#: scripts/ui/road_event_card.gd
 #: scripts/ui/rumour_card.gd
 msgid "It's in your quests now."
 msgstr ""
 
+#: scripts/ui/road_event_card.gd
 #: scripts/ui/rumour_card.gd
 msgid "It's in your quests now. Track it in the Journal."
 msgstr ""
@@ -7327,6 +7346,10 @@ msgstr ""
 
 #: scripts/ui/road_event_card.gd
 msgid "Leave it to the escort"
+msgstr ""
+
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -8636,6 +8659,10 @@ msgstr ""
 
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
+msgstr ""
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
 msgstr ""
 
 #: scripts/ui/scientist_panel.gd
@@ -13934,6 +13961,10 @@ msgstr ""
 msgid "Timing test"
 msgstr ""
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr ""
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr ""
@@ -14397,6 +14428,10 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr ""
+
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
 #: scripts/backpack/pack_overlay.gd
@@ -14434,6 +14469,10 @@ msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
+msgstr ""
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
 msgstr ""
 
 #. data/fish.json: zanfuku.lore

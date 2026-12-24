@@ -945,6 +945,9 @@ func _resolve(card: RoadEventCard, effects: Dictionary, headline: String, i: int
 	if effects.has("catch"):   # a school's fish come from where the boat is (issue #375)
 		effects = effects.duplicate()
 		effects["at"] = RoadEvents.near_place(_trip, i)
+	if effects.has("legend"):   # pointed to a legend near this road (issue #1090)
+		effects = effects.duplicate()
+		effects["leg"] = RoadEvents.leg_at(_trip, i)
 	var lines := RoadEvents.apply(_save, effects, _rng)
 	var extra := 0
 	for l in lines:

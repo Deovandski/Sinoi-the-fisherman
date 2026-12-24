@@ -243,6 +243,10 @@ msgid "A few Wood People amble across the way, their vines feeling the ground. A
 msgstr "几个伍德皮普尔慢吞吞地穿过路面，用藤蔓摸索着地面。附近草丛里有一块福斯特石在闪光：它们会被这种石头吸引。"
 
 #, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "一根手指指明了方向：传说中的%s，就在%s。它的传说级在那里上钩的机会是平时的%d倍，直到%s，需用重型蓝宝石竿。"
+
+#, c-format
 msgid "A fishing competition: the %s."
 msgstr "钓鱼比赛：%s。"
 
@@ -536,6 +540,10 @@ msgstr "一只竖着耳朵的小木头索雷诺，在水面上一浮一沉。"
 #, c-format
 msgid "A loan falls due in %s"
 msgstr "%s 的贷款到期"
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
+msgstr "一只长长的手慢慢伸出来，拿走了水果，然后一根手指指向前方的路。难道这就是老故事里的佩尔德奥拉？"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -1343,6 +1351,10 @@ msgstr "夜晚"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "夜里，一匹灰马站在山湖的浅水中。别碰它。它的鬃毛是黏的。"
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
+msgstr "森林边上，两只脚从地里伸出来。一个脚趾抽动了一下。有人正在下面呼呼大睡。"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -3210,6 +3222,10 @@ msgstr "难度 %d/10 - %s"
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr "晚’饭’"
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
+msgstr "泥土四处飞溅！等尘土落定，只剩一个更深的洞，里面空无一人。"
 
 msgid "Dive!"
 msgstr "下潜！"
@@ -6289,6 +6305,10 @@ msgstr "别管它"
 msgid "Leave it to the escort"
 msgstr "交给护卫"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
+msgstr "在洞边放些水果"
+
 #, c-format
 msgid "Left behind: %s"
 msgstr "留下：%s"
@@ -7363,6 +7383,10 @@ msgstr "北光旅馆"
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
 msgstr "不是鱼"
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
+msgstr "没有一点声响。脚趾动了一下，好像在说谢谢。"
 
 msgid "Not all in the backpack"
 msgstr "背包里还不齐"
@@ -11835,6 +11859,10 @@ msgstr "时机偏移"
 msgid "Timing test"
 msgstr "时机测试"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr "悄悄走过去"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "疲惫"
@@ -12214,6 +12242,10 @@ msgstr "特鲁塔瓦鱼子"
 msgid "Try again"
 msgstr "再试一次"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr "拽一只脚"
+
 msgid "Turn"
 msgstr "转向"
 
@@ -12245,6 +12277,10 @@ msgstr "轻轻抖动"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "两只克罗卡斯藏在芦苇里，等着零食上门。"
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
+msgstr "地里的两只脚"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."

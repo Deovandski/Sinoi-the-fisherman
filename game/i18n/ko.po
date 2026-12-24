@@ -243,6 +243,10 @@ msgid "A few Wood People amble across the way, their vines feeling the ground. A
 msgstr "우드 피플 몇이 덩굴로 땅을 더듬으며 느릿느릿 길을 건넌다. 근처 풀밭에서 포스트 돌이 반짝인다. 우드 피플은 그 돌에 끌린다."
 
 #, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "손가락이 길을 가리켰어요: 전설의 %s, 장소는 %s. 그곳에선 전설이 %d배 더 자주 물어요, %s까지, 무거운 사파이어 낚싯대로."
+
+#, c-format
 msgid "A fishing competition: the %s."
 msgstr "낚시 대회: %s."
 
@@ -536,6 +540,10 @@ msgstr "귀를 쫑긋 세운 작은 나무 소레노가 물 위에서 까딱거�
 #, c-format
 msgid "A loan falls due in %s"
 msgstr "%s의 대출 기한이 돼요"
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
+msgstr "긴 손이 슬며시 나와 과일을 집더니, 손가락 하나가 길 저편을 가리켜요. 혹시 옛이야기 속의 페르데오라일까요?"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -1343,6 +1351,10 @@ msgstr "밤"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "밤이면 산속 호수 얕은 물에 회색 말이 서 있어요. 만지지 마세요. 갈기가 끈적해요."
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
+msgstr "숲 가장자리에 두 발이 땅 위로 쑥 나와 있어요. 발가락 하나가 꿈틀. 누군가 그 아래에서 깊이 자고 있어요."
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -3210,6 +3222,10 @@ msgstr "난이도 %d/10 - %s"
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr "저’녁’"
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
+msgstr "흙이 사방으로 튀어요! 가라앉고 보니 더 깊은 구멍만 있고, 안에는 아무도 없어요."
 
 msgid "Dive!"
 msgstr "잠수!"
@@ -6289,6 +6305,10 @@ msgstr "내버려 두기"
 msgid "Leave it to the escort"
 msgstr "호위에게 맡기기"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
+msgstr "구멍 옆에 과일 놓아두기"
+
 #, c-format
 msgid "Left behind: %s"
 msgstr "두고 감: %s"
@@ -7363,6 +7383,10 @@ msgstr "북쪽 빛 여관"
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
 msgstr "물고기가 아니야"
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
+msgstr "아무 소리도 없어요. 고맙다는 듯 발가락이 한 번 꼼지락거려요."
 
 msgid "Not all in the backpack"
 msgstr "배낭에 다 있지 않음"
@@ -11835,6 +11859,10 @@ msgstr "타이밍 보정"
 msgid "Timing test"
 msgstr "타이밍 테스트"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr "살금살금 지나가기"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "피곤함"
@@ -12214,6 +12242,10 @@ msgstr "트루타와 알"
 msgid "Try again"
 msgstr "다시 하기"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr "발 잡아당기기"
+
 msgid "Turn"
 msgstr "돌리기"
 
@@ -12245,6 +12277,10 @@ msgstr "살짝 흔들어"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "크로커스 두 마리가 갈대에 숨어 간식을 기다려요."
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
+msgstr "땅에서 나온 두 발"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."

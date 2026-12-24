@@ -243,6 +243,10 @@ msgid "A few Wood People amble across the way, their vines feeling the ground. A
 msgstr "कुछ वुड पीपल अपनी बेलों से ज़मीन टटोलते हुए धीरे-धीरे रास्ता पार कर रहे हैं। पास की घास में एक फ़ोस्ट पत्थर चमक रहा है: वे उसकी ओर खिंचते हैं।"
 
 #, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "एक उँगली ने रास्ता दिखाया: एक पौराणिक %s, %s में। वहाँ उसकी पौराणिक मछलियाँ %d गुना ज़्यादा फँसती हैं, %s तक, भारी नीलम की छड़ी से।"
+
+#, c-format
 msgid "A fishing competition: the %s."
 msgstr "एक मछली पकड़ने की प्रतियोगिता: %s।"
 
@@ -536,6 +540,10 @@ msgstr "कान खड़े किए लकड़ी का एक छोट
 #, c-format
 msgid "A loan falls due in %s"
 msgstr "%s में कर्ज़ की तारीख़ आ गई"
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
+msgstr "एक लंबा हाथ धीरे से बाहर आता है, फल उठाता है, और एक उँगली सड़क की ओर इशारा करती है। कहीं यह पुरानी कहानियों वाला पेरडेओरा तो नहीं?"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -1347,6 +1355,10 @@ msgstr "रात में"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "रात को पहाड़ी झीलों के उथले पानी में एक भूरा घोड़ा खड़ा होता है। मत छूना। उसका अयाल चिपचिपा है।"
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
+msgstr "जंगल के किनारे ज़मीन से दो पैर बाहर निकले हैं। एक अँगूठा फड़कता है। नीचे कोई गहरी नींद में सो रहा है।"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -3247,6 +3259,10 @@ msgstr "कठिनाई %d/10 - %s"
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr "रात’का’खा’ना’"
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
+msgstr "चारों ओर मिट्टी उड़ती है! जब वह बैठती है, तो बस एक और गहरा गड्ढा बचता है, और उसमें कोई नहीं।"
 
 msgid "Dive!"
 msgstr "गोता!"
@@ -6336,6 +6352,10 @@ msgstr "रहने दीजिए"
 msgid "Leave it to the escort"
 msgstr "रक्षकों पर छोड़ दें"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
+msgstr "गड्ढे के पास कुछ फल रख दो"
+
 #, c-format
 msgid "Left behind: %s"
 msgstr "छोड़ा गया: %s"
@@ -7411,6 +7431,10 @@ msgstr "उत्तरी रोशनी सराय"
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
 msgstr "मछली नहीं"
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
+msgstr "कोई आवाज़ नहीं। पैर की उँगलियाँ एक बार हिलती हैं, मानो शुक्रिया कह रही हों।"
 
 msgid "Not all in the backpack"
 msgstr "बस्ते में सब नहीं है"
@@ -11897,6 +11921,10 @@ msgstr "टाइमिंग ऑफ़सेट"
 msgid "Timing test"
 msgstr "टाइमिंग टेस्ट"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr "दबे पाँव निकल जाओ"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "थका हुआ"
@@ -12276,6 +12304,10 @@ msgstr "ट्रुटावा के अंडे"
 msgid "Try again"
 msgstr "फिर कोशिश करें"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr "एक पैर खींचो"
+
 msgid "Turn"
 msgstr "घुमाएँ"
 
@@ -12307,6 +12339,10 @@ msgstr "हल्का झटका दो"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "दो क्रोकस सरकंडों में छिपे हैं, किसी नाश्ते के इंतज़ार में।"
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
+msgstr "ज़मीन में दो पैर"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."

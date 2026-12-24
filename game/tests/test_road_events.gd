@@ -89,6 +89,7 @@ func _init() -> void:
 	_test_forage_747()
 	_test_lore_ground_999()
 	_test_new_creatures_1001()
+	_test_perderhora_1090()
 	if _failures == 0:
 		print("All road event tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -432,6 +433,50 @@ func _test_new_creatures_1001() -> void:
 	var winga := RoadEvents.event("big_winga")
 	_check(RoadEvents.lore_match(winga, {"region": "Buhraies Plains", "lands": ["wingarest"]}) == 1.0 and RoadEvents.lore_match(winga, {"region": "The Plains", "lands": ["four-kingdoms"]}) < 1.0, "a Big Winga: at home at Wingarest, rarely over the kingdoms")
 	_check(float(Roundies.config().visits.get("Ganyrami", 0.0)) > 0.0 and float(Roundies.config().visits.get("Cocona Island", 0.0)) > 0.0, "White Roundies on Ganyrami Bay's shores too")
+
+
+## Issue #1090: Perderhora's two feet, only on the road along the forest
+## northwest of Forway, never a fight, and kindness points to a legend.
+func _test_perderhora_1090() -> void:
+	var e := RoadEvents.event("perderhora")
+	_check(not e.is_empty() and RoadEvents.is_good(e) and not (e.choices as Array).any(func(c): return c.has("play")), "Perderhora is no trouble, and never a fight or a game")
+	var met := {}   # road -> its circles, both ways round
+	for r in Travel.routes():
+		for ends in [[str(r.from), str(r.to)], [str(r.to), str(r.from)]]:
+			var trip := {"circles": int(r.circles), "legs": [{"from": ends[0], "to": ends[1], "circles": int(r.circles)}]}
+			for i in int(r.circles):
+				if RoadEvents.lore_match(e, RoadEvents.spot_at(trip, i)) > 0.0:
+					met["%s - %s" % ends] = (met.get("%s - %s" % ends, []) as Array) + [i]
+	_check(met == {"Forway - Flatland": [0, 1, 2, 3], "Flatland - Forway": [3, 4, 5, 6]}, "the feet stick out only where Forway's road to Flatland runs along the forest (%s)" % str(met))
+	var road := {"circles": 7, "legs": [{"from": "Forway", "to": "Flatland", "circles": 7}]}
+	var most := 0.0
+	for season in Seasons.ALL:
+		for i in 4:
+			most = maxf(most, float(RoadEvents.odds(season, road, i).events.get("perderhora", 0.0)))
+	_check(most > 0.0 and most < 0.03, "rare: %.1f%% of those circles at most" % (most * 100.0))
+	var sheet := Sheet.open("res://assets/placeholder/" + str(e.picture))
+	_check(sheet != null and sheet.tags.has("idle") and sheet.size == Vector2(144, 48), "the picture is there, 144 x 48")
+
+	# Fruit by the hole: the finger points to a legend near the road, as a quest.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1090
+	var save := {"pearls": 10, "play": Trip.new_play()}
+	var gift: Dictionary = (e.choices[0].do as Dictionary).merged({"leg": RoadEvents.leg_at(road, 1)})
+	var lines := RoadEvents.apply(save, gift, rng)
+	var rumours := Quests.list(save).filter(func(q): return str(q.kind) == "rumour")
+	_check(str(lines[0].what) == "said" and lines.any(func(l): return str(l.what) == "legend"), "the finger points: said first, then the legend")
+	_check(rumours.size() == 1 and str(rumours[0].from) == "finger" and ["Forway", "Flatland"].has(str(rumours[0].place)), "word of a legend at one end of the road, in the quests")
+	_check(int(rumours[0].until) == int(save.play.day) + RoadEvents.legend_days(), "it holds as long as any word on the road")
+	# The same word again adds no second quest and no line.
+	rng.seed = 1090
+	var again := RoadEvents.apply(save, gift, rng)
+	_check(not again.any(func(l): return str(l.what) == "legend") and Quests.list(save).filter(func(q): return str(q.kind) == "rumour").size() == 1, "a legend he has heard of isn't told twice")
+	# Tiptoeing costs nothing, and tugging only a little energy.
+	var tiptoe := RoadEvents.apply(save, e.choices[1].do, rng)
+	_check(tiptoe.size() == 1 and str(tiptoe[0].what) == "said", "tiptoeing past costs nothing")
+	var before := int(save.play.energy)
+	RoadEvents.apply(save, e.choices[2].do, rng)
+	_check(int(save.play.energy) == before - 1 and int(save.pearls) == 10, "tugging a foot costs a little energy and nothing else")
 
 
 func _check(condition: bool, label: String) -> void:

@@ -1,0 +1,207 @@
+{
+ "frames": [
+  {
+   "filename": "perderhora 0.aseprite",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 48
+   },
+   "duration": 900
+  },
+  {
+   "filename": "perderhora 1.aseprite",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 48
+   },
+   "duration": 700
+  },
+  {
+   "filename": "perderhora 2.aseprite",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 48
+   },
+   "duration": 160
+  },
+  {
+   "filename": "perderhora 3.aseprite",
+   "frame": {
+    "x": 432,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 48
+   },
+   "duration": 120
+  },
+  {
+   "filename": "perderhora 4.aseprite",
+   "frame": {
+    "x": 576,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 48
+   },
+   "duration": 200
+  },
+  {
+   "filename": "perderhora 5.aseprite",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 48
+   },
+   "duration": 120
+  },
+  {
+   "filename": "perderhora 6.aseprite",
+   "frame": {
+    "x": 864,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 48
+   },
+   "duration": 200
+  },
+  {
+   "filename": "perderhora 7.aseprite",
+   "frame": {
+    "x": 1008,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 48
+   },
+   "duration": 140
+  }
+ ],
+ "meta": {
+  "app": "tools/mock_art.py (placeholder; replace with the Aseprite export)",
+  "version": "1",
+  "image": "perderhora.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1152,
+   "h": 48
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "idle",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ],
+  "layers": [
+   {
+    "name": "perderhora",
+    "opacity": 255,
+    "blendMode": "normal"
+   }
+  ],
+  "slices": []
+ }
+}

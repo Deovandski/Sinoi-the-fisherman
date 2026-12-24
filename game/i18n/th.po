@@ -243,6 +243,10 @@ msgid "A few Wood People amble across the way, their vines feeling the ground. A
 msgstr "วูดพีเพิลไม่กี่ตนเดินต้วมเตี้ยมข้ามทาง ใช้เถาคลำพื้น หินฟอสต์ก้อนหนึ่งวาวอยู่ในหญ้าใกล้ ๆ พวกมันถูกดึงดูดด้วยหินแบบนั้น"
 
 #, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "นิ้วหนึ่งชี้ทางให้: %s ในตำนาน ที่ %s ตัวในตำนานจะกินเบ็ดที่นั่นบ่อยขึ้น %d เท่าจนถึง %s ด้วยคันเบ็ดไพลินหนัก"
+
+#, c-format
 msgid "A fishing competition: the %s."
 msgstr "การแข่งตกปลา: %s"
 
@@ -536,6 +540,10 @@ msgstr "โซเรโนไม้ตัวเล็ก หูตั้ง ล�
 #, c-format
 msgid "A loan falls due in %s"
 msgstr "เงินกู้ที่ %s ครบกำหนด"
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
+msgstr "มือยาวๆ ค่อยๆ ยื่นออกมาหยิบผลไม้ แล้วนิ้วหนึ่งก็ชี้ไปตามทาง หรือว่านี่คือเปร์เดโอราในเรื่องเล่าเก่าๆ?"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -1343,6 +1351,10 @@ msgstr "ตอนกลางคืน"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "ตอนกลางคืน ม้าสีเทายืนอยู่ในน้ำตื้นของทะเลสาบบนเขา อย่าแตะ แผงคอมันเหนียว"
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
+msgstr "ที่ชายป่า มีเท้าสองข้างโผล่ขึ้นมาจากดิน นิ้วเท้ากระตุกทีหนึ่ง มีใครบางคนหลับสนิทอยู่ข้างล่าง"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -3210,6 +3222,10 @@ msgstr "ความยาก %d/10 - %s"
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr "มื้อ’เย็น’"
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
+msgstr "ดินกระจายไปทั่ว! พอฝุ่นจาง ก็เหลือแค่หลุมที่ลึกกว่าเดิม ไม่มีใครอยู่ในนั้น"
 
 msgid "Dive!"
 msgstr "ดำลงไป!"
@@ -6289,6 +6305,10 @@ msgstr "ปล่อยไว้"
 msgid "Leave it to the escort"
 msgstr "ปล่อยให้ผู้คุ้มกันจัดการ"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
+msgstr "วางผลไม้ไว้ข้างหลุม"
+
 #, c-format
 msgid "Left behind: %s"
 msgstr "ทิ้งไว้: %s"
@@ -7363,6 +7383,10 @@ msgstr "โรงเตี๊ยมแสงเหนือ"
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
 msgstr "ไม่ใช่ปลา"
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
+msgstr "เงียบสนิท นิ้วเท้าขยับทีหนึ่ง เหมือนจะขอบคุณ"
 
 msgid "Not all in the backpack"
 msgstr "ในเป้ยังไม่ครบ"
@@ -11835,6 +11859,10 @@ msgstr "ชดเชยจังหวะ"
 msgid "Timing test"
 msgstr "ทดสอบจังหวะ"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr "ย่องผ่านไป"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "ง่วง"
@@ -12214,6 +12242,10 @@ msgstr "ไข่ปลาทรูตาวา"
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr "ดึงเท้าข้างหนึ่ง"
+
 msgid "Turn"
 msgstr "หมุน"
 
@@ -12245,6 +12277,10 @@ msgstr "กระตุกเบาๆ"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "โครคัสสองตัวซ่อนอยู่ในพงอ้อ รอของว่าง"
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
+msgstr "เท้าสองข้างในดิน"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."

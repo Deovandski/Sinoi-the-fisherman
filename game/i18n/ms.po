@@ -243,6 +243,10 @@ msgid "A few Wood People amble across the way, their vines feeling the ground. A
 msgstr "Beberapa Wood People melintas jalan perlahan-lahan, menyentuh tanah dengan sulur mereka. Sebiji Batu Fost berkilau dalam rumput berdekatan: mereka tertarik kepadanya."
 
 #, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Sebatang jari menunjukkan jalan: %s legenda, di %s. Legendanya menggigit %d kali lebih kerap di sana hingga %s, dengan joran nilam berat."
+
+#, c-format
 msgid "A fishing competition: the %s."
 msgstr "Pertandingan memancing: %s."
 
@@ -536,6 +540,10 @@ msgstr "Soreno kayu kecil, telinga tegak, terapung-apung di air."
 #, c-format
 msgid "A loan falls due in %s"
 msgstr "Pinjaman jatuh tempo di %s"
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
+msgstr "Tangan yang panjang menjulur keluar perlahan, mengambil buah itu, lalu sebatang jari menunjuk ke arah jalan. Mungkinkah itu Perderhora, dari cerita lama?"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -1343,6 +1351,10 @@ msgstr "waktu malam"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "Pada waktu malam, seekor kuda kelabu berdiri di air cetek tasik gunung. Jangan sentuh. Surainya melekit."
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
+msgstr "Di pinggir hutan, dua kaki terjulur dari tanah. Sebatang jari kaki berkedut. Ada yang sedang tidur nyenyak di bawah sana."
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -3210,6 +3222,10 @@ msgstr "Kesukaran %d/10 - %s"
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr "Ma’kan’ma’lam’"
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
+msgstr "Tanah berterbangan ke mana-mana! Apabila reda, yang tinggal hanya lubang yang lebih dalam, tanpa sesiapa di dalamnya."
 
 msgid "Dive!"
 msgstr "Selam!"
@@ -6289,6 +6305,10 @@ msgstr "Biarkan"
 msgid "Leave it to the escort"
 msgstr "Serahkan kepada pengiring"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
+msgstr "Tinggalkan buah di tepi lubang"
+
 #, c-format
 msgid "Left behind: %s"
 msgstr "Ditinggalkan: %s"
@@ -7363,6 +7383,10 @@ msgstr "Rumah Tumpangan Cahaya Utara"
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
 msgstr "Bukan Ikan"
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
+msgstr "Tiada bunyi langsung. Jari kaki itu bergerak sekali, seolah-olah berterima kasih."
 
 msgid "Not all in the backpack"
 msgstr "Tak semua dalam beg"
@@ -11835,6 +11859,10 @@ msgstr "Ofset masa"
 msgid "Timing test"
 msgstr "Ujian masa"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr "Berjengket lalu"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "Letih"
@@ -12214,6 +12242,10 @@ msgstr "Telur Trutawa"
 msgid "Try again"
 msgstr "Cuba lagi"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr "Tarik sebelah kaki"
+
 msgid "Turn"
 msgstr "Pusing"
 
@@ -12245,6 +12277,10 @@ msgstr "Sentak sedikit"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "Dua ekor Crocus bersembunyi dalam rumput air, menunggu snek."
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
+msgstr "Dua kaki di dalam tanah"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
