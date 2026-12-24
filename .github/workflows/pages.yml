@@ -224,6 +224,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/first_press.tscn 2>&1 | tee /tmp/firstpress.log
           ! grep -q "SCRIPT ERROR" /tmp/firstpress.log
           grep -q "FIRST PRESS OK" /tmp/firstpress.log
+          # The lists and the stories, with a controller, wide and upright.
+          ~/godot/godot --headless --path game res://tests/list_screens.tscn 2>&1 | tee /tmp/listscreens.log
+          ! grep -q "SCRIPT ERROR" /tmp/listscreens.log
+          grep -q "LIST SCREENS OK" /tmp/listscreens.log
           # A mouse in the menus, and Settings over any screen.
           ~/godot/godot --headless --path game res://tests/mouse_play.tscn 2>&1 | tee /tmp/mouseplay.log
           ! grep -q "SCRIPT ERROR" /tmp/mouseplay.log

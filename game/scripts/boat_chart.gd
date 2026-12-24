@@ -51,48 +51,22 @@ func _ready() -> void:
 	for i in _zones.size():
 		if str(_zones[i].water) == water:
 			_picked = i
-	var bg := ColorRect.new()
-	bg.color = Color("1a1c2c")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 2
-	top.offset_right = -2
-	top.offset_top = 2
-	top.offset_bottom = 15
-	top.add_theme_constant_override("separation", 4)
-	add_child(top)
-	top.add_child(UiParts.back_button(tr("< Map"), go_back))
-	var title := UiParts.line(tr("Ocean off %s") % tr(str(Travel.place(place).get("name", place))), 9, Color("ffd166"))
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(title)
-	top.add_child(Money.new(int(_save.get("pearls", 0)), 8, Color("ffd166")))
-
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 18
-	scroll.offset_bottom = -2
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	var box := VBoxContainer.new()
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_theme_constant_override("separation", 4)
-	scroll.add_child(box)
-	box.add_child(UiParts.paragraph(tr("Pick a zone. Each one fishes as its own water.")))
+	# The chart on one side and the zones on the other (white paper chapter 16).
+	var frame := ShopFrame.new(tr("Ocean off %s") % tr(str(Travel.place(place).get("name", place))), tr("< Map"), go_back, Color("ffd166"), Color("1a1c2c"))
+	add_child(frame)
 	var ids := _zones.map(func(z): return str(z.water))
 	_map = ZoneMap.new(place, ids, _picked)
 	_map.picked.connect(_pick)
-	box.add_child(_map)
+	frame.picture(_map, true)
+	frame.say(tr("Pick a zone. Each one fishes as its own water."), Color("d7e6ec"), 7)
+	var box := frame.rows()
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 3)
 	box.add_child(_list)
 	_note = VBoxContainer.new()
 	box.add_child(_note)
 	_go = Money.button(tr("Set sail: %s"), [Trip.fee_for(place, _fishing())], _sail, 9)
+	_go.set_meta("pad_start", true)
 	box.add_child(_go)
 	_fill()
 

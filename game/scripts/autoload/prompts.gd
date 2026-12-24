@@ -47,6 +47,7 @@ var _layer: CanvasLayer
 var _bar: PanelContainer
 var _items: HFlowContainer
 var _key := ""
+var _hold: ColorRect
 var _select: TextureRect   # the A by the focused button
 var _menu_badge: TextureRect   # View on the test screens' picker during a fight (#558)
 ## What the legend lists now (for the tests).
@@ -91,6 +92,11 @@ func _ready() -> void:
 	_menu_badge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_menu_badge.visible = false
 	_layer.add_child(_menu_badge)
+	_hold = ColorRect.new()   # a held B filling up on a story (PadInput.held_back)
+	_hold.color = Color("ffd166")
+	_hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hold.visible = false
+	_layer.add_child(_hold)
 	get_tree().node_added.connect(_on_node_added)
 	var pad := _pad()
 	if pad != null:
@@ -104,6 +110,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_place_select()
+	var pad := _pad()
+	var share: float = pad.held_back() if pad != null else 0.0
+	_hold.visible = share > 0.0 and _bar.visible
+	if _hold.visible:
+		_hold.position = _bar.position
+		_hold.size = Vector2(_bar.size.x * share, 2)
 	_wait -= delta
 	if _wait > 0.0:
 		return

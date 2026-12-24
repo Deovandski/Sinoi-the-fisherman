@@ -10,24 +10,9 @@ func _ready() -> void:
 	theme = UiTheme.build()
 	Sound.music("trouble")   # every ending plays Dies Irie (issue #434)
 	Sound.play("snap")
-	var bg := ColorRect.new()
-	bg.color = Color("1a0a10")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	# It scrolls when the screen is too short for it all (a wide window).
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.follow_focus = true
-	add_child(scroll)
-	var center := CenterContainer.new()
-	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(center)
-	var column := VBoxContainer.new()
-	column.custom_minimum_size = Vector2(160, 0)
-	column.add_theme_constant_override("separation", 6)
-	center.add_child(column)
+	var story := StoryFrame.new(Color("1a0a10"))   # the drawing, and what it cost him beside or under it
+	add_child(story)
+	var column := story.words
 	var save := get_node_or_null("/root/SaveManager")
 	var data: Dictionary = save.data if save != null else {}
 	var play: Dictionary = data.get("play", {})
@@ -37,7 +22,7 @@ func _ready() -> void:
 	if soul:
 		var down := CollapsedSinoi.new()
 		down.soul = true
-		column.add_child(down)
+		story.picture(down)
 		column.add_child(_label(tr("Sinoi pushed on through five days without sleep, until he fell where he stood. This time his soul drifted away instead of waking."), 8, Color("eef6fa")))
 	var art := "" if soul else "res://assets/placeholder/taken/letter_drawing.png"
 	art = Art.find(art) if art != "" else ""   # the illustrator's drawing first (issue #433)
@@ -49,13 +34,12 @@ func _ready() -> void:
 		style.set_border_width_all(1)
 		style.set_content_margin_all(3)
 		paper.add_theme_stylebox_override("panel", style)
-		paper.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		var pic := TextureRect.new()
 		pic.texture = load(art)
 		pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		paper.add_child(pic)
-		column.add_child(paper)
+		story.picture(paper)
 	if not soul:
 		column.add_child(_label(tr("The loan sharks took Itanema away, and Sinoi kept fumbling things until not even Forway would help him."), 8, Color("eef6fa")))
 	column.add_child(_label(tr("Find out what happens next on the #HusbandOutWorld website. Or play again!"), 7, Color("c0cbdc")))

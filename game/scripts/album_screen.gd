@@ -58,7 +58,14 @@ func _ready() -> void:
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(_card.size)
 	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_box.add_child(holder)
+	var sides := _sides()
+	_box.add_child(sides)
+	sides.add_child(holder)
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	column.add_theme_constant_override("separation", 3)
+	sides.add_child(column)
 	var view := TextureRect.new()
 	view.texture = _card.get_texture()
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -67,22 +74,33 @@ func _ready() -> void:
 	view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	holder.add_child(view)
 	var flip := UiParts.flow_row()
-	_box.add_child(flip)
+	column.add_child(flip)
 	flip.add_child(UiParts.button("‹", func(): _go(-1)))
 	_count = UiParts.line("", 8, Color("eef6fa"))
 	flip.add_child(_count)
-	flip.add_child(UiParts.button("›", func(): _go(1)))
+	var on := UiParts.button("›", func(): _go(1))
+	on.set_meta("pad_start", true)
+	flip.add_child(on)
 	var acts := UiParts.flow_row()
-	_box.add_child(acts)
+	column.add_child(acts)
 	_fav = UiParts.button(tr("Favourite"), _toggle_fav)
 	acts.add_child(_fav)
 	acts.add_child(UiParts.button(tr("Save"), _save))
 	acts.add_child(UiParts.button(tr("Share"), _share))
 	acts.add_child(UiParts.button(tr("Delete"), _delete))
 	_note = UiParts.paragraph("", 7, Color("63c74d"))
-	_box.add_child(_note)
-	_box.add_child(UiParts.paragraph(tr("Favourites stay when the album is full; the oldest of the rest makes room."), 7, Color("8b9bb4")))
+	column.add_child(_note)
+	column.add_child(UiParts.paragraph(tr("Favourites stay when the album is full; the oldest of the rest makes room."), 7, Color("8b9bb4")))
 	_show()
+
+
+## The picture and its buttons: under it, or beside it on a wide screen.
+func _sides() -> BoxContainer:
+	var sides := BoxContainer.new()
+	sides.add_theme_constant_override("separation", 6)
+	sides.vertical = not ScreenFit.landscape(get_viewport_rect().size)
+	resized.connect(func(): sides.vertical = not ScreenFit.landscape(size))
+	return sides
 
 
 func _photos() -> Array:

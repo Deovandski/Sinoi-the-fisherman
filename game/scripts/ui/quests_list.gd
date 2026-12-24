@@ -27,6 +27,7 @@ const LIT := Color("2a2a1a")   # a tracked quest's card
 
 var _save: Dictionary
 var _building := false
+var _at := ""   # the picked quest on a wide screen
 var _debug := false   # Dev Mode: each card shows its id, and saving is left alone (the save is a copy)
 
 
@@ -58,10 +59,15 @@ func _fill_list() -> void:
 	add_child(UiParts.paragraph(tr("Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."), 7, Color("c0cbdc")))
 	var count := UiParts.small_label(GOLD if n > 0 else DIM)
 	count.text = tr("Tracking %d of %d") % [n, Quests.MAX_TRACKED]
-	add_child(count)
+	var wide := ScreenFit.landscape(get_viewport_rect().size)
+	if not wide:
+		add_child(count)
 	var add := UiParts.button(tr("Add a quest"), func():
 		_building = true
 		_fill())
+	if wide:
+		_fill_pair(count, add)
+		return
 	add_child(add)
 	var quests := Quests.ordered(_save)
 	if quests.is_empty():
@@ -75,6 +81,33 @@ func _fill_list() -> void:
 			line.text = tr("Finished")
 			add_child(line)
 		add_child(_card(q))
+
+
+## On a wide screen the quests are rows, and the picked one's card beside them
+## (white paper chapter 16, "List").
+func _fill_pair(count: Control, add: Button) -> void:
+	size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(count)
+	top.add_child(add)
+	add_child(top)
+	var quests := Quests.ordered(_save)
+	if quests.is_empty():
+		add_child(UiParts.paragraph(tr("No quests yet. The game adds some as things happen, and you can aim at an achievement."), 7, DIM))
+		return
+	var pair := ListPair.new()
+	pair.at = _at
+	pair.picked.connect(func(id: String): _at = id)
+	add_child(pair)
+	for q in quests:
+		var v := Quests.view(_save, q)
+		var open := str(q.state) == Quests.OPEN
+		var on := open and bool(q.get("tracked", false))
+		pair.add({"id": str(q.id), "text": str(v.title), "icon": HudIcons.icon("pushpin") if on else HudIcons.icon("pushpin_off") if open else null,
+			"dim": not open, "tint": GOLD if on or bool(q.get("news", false)) else (Color("eef6fa") if open else DIM)}, _card.bind(q))
+	pair.done()
 
 
 func _card(q: Dictionary) -> Control:

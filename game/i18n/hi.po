@@ -3120,6 +3120,9 @@ msgstr "सौदा: आपको %s मिलेंगे"
 msgid "Deal: you pay %s"
 msgstr "सौदा: आप %s देंगे"
 
+msgid "Deals"
+msgstr "सौदे"
+
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
 msgstr "महँगा, पर हर रात बर्थ, पहरेदार, और एक रक्षक जो हर मुसीबत सँभाल लेता है।"
 
@@ -3699,6 +3702,9 @@ msgstr "सेव एक्सपोर्ट करें"
 msgid "Fake Lips"
 msgstr "नकली होंठ"
 
+msgid "Fake Skin"
+msgstr "फ़ेक स्किन"
+
 msgid "Fake Skin (nari gel)"
 msgstr "फ़ेक स्किन (नरी जेल)"
 
@@ -4098,6 +4104,12 @@ msgstr "फ़ूड पेस्ट"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "खाना-बाँट सराय"
+
+msgid "For a prize"
+msgstr "इनाम के लिए"
+
+msgid "For a stake"
+msgstr "दाँव पर"
 
 msgid "For trips"
 msgstr "सफ़र के"
@@ -4566,6 +4578,9 @@ msgstr "GitHub"
 
 msgid "Give"
 msgstr "दो"
+
+msgid "Give a fish"
+msgstr "मछली दें"
 
 msgid "Give a gift"
 msgstr "तोहफ़ा दो"
@@ -5552,6 +5567,9 @@ msgstr "छिलका दबाने के लिए दबाए रखो,
 #. data/land_games.json: wood_hammering.hint (how to play it)
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "हथौड़ा उठाने के लिए दबाए रखो, और जब कील का सिर सुनहरे निशान के नीचे आए तब छोड़ दो। तिरछी चोट कील मोड़ देती है। जो पहले कील ठोक दे, वह जीतता है।"
+
+msgid "Hold to skip"
+msgstr "छोड़ने के लिए दबाए रखें"
 
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Hold your breath and run!"
@@ -8877,9 +8895,6 @@ msgstr "आगे-पीछे रगड़ें!"
 msgid "Rub its belly"
 msgstr "इसका पेट सहलाएँ"
 
-msgid "Rub its belly."
-msgstr "उसका पेट सहलाएँ।"
-
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "चारे पर मली गई: यह प्रणय करते होटासोल की तरह चमकती है। होटासोल खाने वाली मछलियाँ यात्रा खत्म होने तक ज़्यादा काटती हैं।"
 
@@ -9755,6 +9770,9 @@ msgstr "सिनोई दूसरे स्थान पर रहा।"
 
 msgid "Sinoi came third."
 msgstr "सिनोई तीसरे स्थान पर रहा।"
+
+msgid "Sinoi can talk with it in gestures, once a visit. Understood, it pays the next fish back more gladly."
+msgstr "सिनोई उससे इशारों में बात कर सकता है, हर मुलाक़ात में एक बार। समझ गया, तो वह अगली मछली का बदला ज़्यादा ख़ुशी से देता है।"
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "सिनोई लिख नहीं सकता, इसलिए वह विनती का एक चित्र बनाता है और किसी भी फ़ॉरवे दूतावास से विंगा डाक से भेजता है। सूदख़ोर जितना दूर, जवाब उतनी देर से। शुरू में वे धैर्य रखते हैं, पर हर हाँ के साथ कर्ज़ और ज़्यादा बढ़ता है, और वे कम बार हाँ कहते हैं।"
@@ -10798,6 +10816,9 @@ msgstr "चाहिए: हिस्सों वाली एक मछली 
 #, c-format
 msgid "Takings: %d pearls"
 msgstr "कमाई: %d पर्ल"
+
+msgid "Talk"
+msgstr "बात करें"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -12105,6 +12126,9 @@ msgstr "बदल लिया। %s आपके बैग में है।"
 msgid "Trader"
 msgstr "अदला-बदली"
 
+msgid "Trades"
+msgstr "अदला-बदली"
+
 msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
 msgstr "क्रूरो के साथ अदला-बदली, उनके गाँव में या रास्ते में, दोस्त बनाती है। वे कम माँगते हैं, ज़्यादा देते हैं, और रास्ते में मछली के ज़्यादा पैसे देते हैं।"
 
@@ -12619,6 +12643,9 @@ msgstr "क्या हुआ"
 
 msgid "What happens next"
 msgstr "आगे क्या हुआ"
+
+msgid "What he likes"
+msgstr "उसे क्या पसंद है"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "रास्ते में सिनोई किसमें सोता है। ख़रीदने के लिए एक को नीचे ले जाएँ; बेहतर डेरा मतलब सुबह ज़्यादा ऊर्जा। अपना कोई ऊपर ले जाएँ तो आधे दाम पर वापस बिकता है।"

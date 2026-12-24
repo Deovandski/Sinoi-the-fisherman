@@ -3083,6 +3083,9 @@ msgstr "거래: %s 받기"
 msgid "Deal: you pay %s"
 msgstr "거래: %s 내기"
 
+msgid "Deals"
+msgstr "거래"
+
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
 msgstr "더 비싸지만 매일 밤 침상, 경비, 그리고 어떤 말썽이든 처리하는 호위가 있어요."
 
@@ -3661,6 +3664,9 @@ msgstr "세이브 내보내기"
 msgid "Fake Lips"
 msgstr "가짜 입술"
 
+msgid "Fake Skin"
+msgstr "페이크 스킨"
+
 msgid "Fake Skin (nari gel)"
 msgstr "페이크 스킨 (나리 젤)"
 
@@ -4059,6 +4065,12 @@ msgstr "휴대 반죽"
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
 msgstr "음식 나눔 여관"
+
+msgid "For a prize"
+msgstr "상품 걸기"
+
+msgid "For a stake"
+msgstr "판돈 걸기"
 
 msgid "For trips"
 msgstr "여행용"
@@ -4527,6 +4539,9 @@ msgstr "GitHub"
 
 msgid "Give"
 msgstr "주기"
+
+msgid "Give a fish"
+msgstr "물고기 주기"
 
 msgid "Give a gift"
 msgstr "선물 주기"
@@ -5506,6 +5521,9 @@ msgstr "길게 눌러 껍질을 누르고, 떼면 열린다. 물결 안에서 �
 #. data/land_games.json: wood_hammering.hint (how to play it)
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr "길게 눌러 망치를 들어 올리고, 못대가리가 금색 표시 아래에 오면 떼자. 빗맞으면 못이 휜다. 먼저 못을 박아 넣는 사람이 이긴다."
+
+msgid "Hold to skip"
+msgstr "길게 눌러 건너뛰기"
 
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Hold your breath and run!"
@@ -8824,9 +8842,6 @@ msgstr "앞뒤로 문질러!"
 msgid "Rub its belly"
 msgstr "배를 문질러 주기"
 
-msgid "Rub its belly."
-msgstr "배를 문질러 줘요."
-
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr "루어에 발랐다: 구애하는 호타솔처럼 빛난다. 호타솔을 먹는 물고기가 여정이 끝날 때까지 더 자주 문다."
 
@@ -9697,6 +9712,9 @@ msgstr "시노이는 2위를 했다."
 
 msgid "Sinoi came third."
 msgstr "시노이는 3위를 했다."
+
+msgid "Sinoi can talk with it in gestures, once a visit. Understood, it pays the next fish back more gladly."
+msgstr "시노이는 몸짓으로 말을 걸 수 있다. 방문할 때마다 한 번. 뜻이 통하면 다음 물고기에 더 기꺼이 보답한다."
 
 msgid "Sinoi can't write, so he draws a plea and sends it by Winga mail, from any Forway embassy. The farther the shark, the longer the answer takes. The sharks are patient at first, but each time they say yes the debt goes up more, and they say yes less often."
 msgstr "시노이는 글을 못 써서, 부탁하는 그림을 그려 아무 포웨이 대사관에서나 윙가 편지로 보내요. 사채업자가 멀수록 답장이 늦어요. 처음엔 너그럽지만, 좋다고 할 때마다 빚이 더 늘고, 좋다고 하는 일도 줄어요."
@@ -10737,6 +10755,9 @@ msgstr "필요: 부위가 있는 물고기 한 마리 (%d마리 소지)"
 #, c-format
 msgid "Takings: %d pearls"
 msgstr "수입: %d 펄"
+
+msgid "Talk"
+msgstr "대화"
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
 msgid "Talk with a Roundie"
@@ -12043,6 +12064,9 @@ msgstr "거래했어요. %s이(가) 배낭에 있어요."
 msgid "Trader"
 msgstr "물물교환"
 
+msgid "Trades"
+msgstr "교환"
+
 msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
 msgstr "마을에서든 길에서든 크루로와 거래하면 친해져요. 덜 요구하고, 더 주고, 길에서 물고기를 더 비싸게 사 줘요."
 
@@ -12556,6 +12580,9 @@ msgstr "무슨 일이 있었나요"
 
 msgid "What happens next"
 msgstr "그다음 이야기"
+
+msgid "What he likes"
+msgstr "좋아하는 것"
 
 msgid "What Sinoi sleeps in on the road. Move one down to buy it; a better camp means more energy in the morning. Move one of yours up to sell it back for half."
 msgstr "시노이가 길에서 잘 때 쓰는 것. 아래로 옮기면 사요. 좋은 야영 도구일수록 아침 기력이 많아요. 내 것을 위로 옮기면 반값에 되팔아요."

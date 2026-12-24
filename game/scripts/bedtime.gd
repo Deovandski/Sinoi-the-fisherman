@@ -157,7 +157,10 @@ func _draw() -> void:
 	var sheet := sheet_for(place)
 	if sheet == null:
 		return
-	var box := Rect2(((size - sheet.size) / 2.0 - Vector2(0, 16)).floor(), sheet.size)
+	# Twice the size where there's room (a wide screen), with the caption under it.
+	var zoom := 2.0 if size.x >= sheet.size.x * 2.0 + 4.0 and size.y >= sheet.size.y * 2.0 + 30.0 else 1.0
+	var whole := sheet.size * zoom
+	var box := Rect2(((size - whole) / 2.0 - Vector2(0, 16.0 if zoom < 2.0 else 10.0)).floor(), whole)
 	var fade := clampf(_time / 0.35, 0.0, 1.0)
 	draw_rect(box.grow(1), Color(0.95, 0.89, 0.7, fade))
 	var now: Array = _frame(sheet)
@@ -167,14 +170,14 @@ func _draw() -> void:
 	var spit_at := at[0] + _spit_time(sheet)
 	if _time >= spit_at and _time < spit_at + 0.7:
 		var lips := sheet.slice("mouth", sheet.tags.get("spit", Vector2i.ZERO).x + 3)
-		_word(tr("*ptoo*"), box.position + lips + Vector2(-6, -14), 7, Color("fee761"), ink)
+		_word(tr("*ptoo*"), box.position + lips * zoom + Vector2(-6, -14), 7, Color("fee761"), ink)
 	if _time >= at[2]:
 		# Snores drift up from his mouth (his head is on the pillow, left).
 		var since := _time - at[2]
 		var mouth := sheet.slice("mouth", now[1]) + Vector2(0, -4)
 		for k in 3:
 			var t := fposmod(since * 0.6 + k / 3.0, 1.0)
-			var p := box.position + mouth + Vector2(t * 18 + k * 6, -t * 26)
+			var p := box.position + mouth * zoom + Vector2(t * 18 + k * 6, -t * 26)
 			_word(tr("z") if k < 2 else tr("Z"), p, 7 + k, Color(1, 1, 1, 1.0 - t), ink)
 	var where := caption(place)
 	_word(where, Vector2(box.position.x, box.end.y + 14), 8, Color("c0cbdc"), ink)

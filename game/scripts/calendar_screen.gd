@@ -8,6 +8,7 @@ extends Control
 ## Opened from the date on the map's top bar; back goes to the map.
 
 const CELL_H := 30.0
+const MONTH := 0.62   # the month's share of a wide screen; the picked day has the rest
 
 var _today := 1
 var _year := 0
@@ -16,9 +17,13 @@ var _title: Label
 var _summary: Label
 var _grid: GridContainer
 var _scroll: ScrollContainer
+var _side: ScrollContainer    # the picked day, beside the month on a wide screen
+var _about: VBoxContainer
 var _prev: Button
 var _next: Button
 var _days := {}
+var _month_parts: Array = []
+var _explained := 0
 
 
 func _ready() -> void:
@@ -115,10 +120,51 @@ func _ready() -> void:
 	_grid.add_theme_constant_override("v_separation", 2)
 	_scroll.add_child(_grid)
 
+	# Beside it on a wide screen, the picked day (white paper chapter 16, "List").
+	_side = ScrollContainer.new()
+	_side.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_side.anchor_left = MONTH
+	_side.offset_top = 18
+	_side.offset_left = 6
+	_side.offset_right = -4
+	_side.offset_bottom = -4
+	TapSize.under_bar(_side)
+	_side.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_side.follow_focus = true
+	_side.add_to_group(ListPair.DETAIL)
+	add_child(_side)
+	_about = VBoxContainer.new()
+	_about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_about.add_theme_constant_override("separation", 4)
+	_side.add_child(_about)
+	_month_parts = [nav, _summary, heads, _scroll]
+	resized.connect(_lay_out)
+	_lay_out()
+
 	var d := VrakiDate.of(_today)
 	_show(int(d.year), str(d.month))
 	await get_tree().process_frame
 	_scroll_to_today()
+
+
+## Upright the month takes the whole width; on a wide screen, MONTH of it.
+func _lay_out() -> void:
+	var wide := ScreenFit.landscape(size)
+	_side.visible = wide
+	for c in _month_parts:
+		(c as Control).anchor_right = MONTH if wide else 1.0
+
+
+## The day shown beside the month.
+func _explain(day: int) -> void:
+	if not _side.visible or day == _explained:
+		return
+	_explained = day
+	for c in _about.get_children():
+		_about.remove_child(c)
+		c.queue_free()
+	CalendarDayPanel.fill(_about, day, _today)
+	_side.scroll_vertical = 0
 
 
 ## The button strip.
@@ -211,6 +257,7 @@ func _show(year: int, month: String) -> void:
 		elif sensed.has(day):
 			cell.sky = Weather.icon(sensed[day])
 		cell.picked.connect(_open_day)
+		cell.focus_entered.connect(_explain.bind(day))
 		_grid.add_child(cell)
 	_summary.text = tr("%d fish on %d days this month") % [fish, fished] if fish > 0 else tr("No fish caught this month yet")
 
@@ -227,9 +274,13 @@ func _scroll_to_today() -> void:
 	for cell in _grid.get_children():
 		if cell is CalendarDay and cell.today:
 			_scroll.ensure_control_visible(cell)
+			_explain(cell.day)
 			cell.grab_focus()
 			return
 
 
 func _open_day(day: int) -> void:
+	if _side.visible:
+		_explain(day)
+		return
 	OverlayPanel.open(CalendarDayPanel.new(day, _today), self)

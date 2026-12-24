@@ -7,9 +7,9 @@ extends Control
 ## achievements appear below"): a tab for each group, its list below.
 
 var _save: Dictionary
-var _box: VBoxContainer
+var _list: ListPair
 var _summary: Label
-var _scroll: ScrollContainer
+var _tabs: Array[Button] = []
 static var _tab := 0   # the group open, kept while the game runs
 
 
@@ -51,46 +51,71 @@ func _ready() -> void:
 	page.add_child(tabs)
 	for i in groups.size():
 		var g: Dictionary = groups[i]
-		var b := UiParts.small_button(tr(str(g.name)), func():
-			_tab = i
-			Sound.play("ui_tap")
-			_fill())
+		var b := UiParts.small_button(tr(str(g.name)), _open.bind(i))
 		b.icon = HudIcons.icon(str(g.icon))
 		b.toggle_mode = true
 		b.add_to_group("achievement_tabs")
 		tabs.add_child(b)
+		_tabs.append(b)
+	tabs.add_to_group(PadTabs.GROUP)   # L1 and R1, Q and E turn the groups
 	_summary = UiParts.small_label(Color("9fc3d6"))
 	page.add_child(_summary)
-	_scroll = ScrollContainer.new()
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(_scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 3)
-	_scroll.add_child(_box)
+	_list = ListPair.new()
+	_list.turned.connect(_fill)
+	page.add_child(_list)
 	_fill()
+
+
+## The next or the last group (L1 and R1), round at the ends.
+func _input(event: InputEvent) -> void:
+	var step := PadTabs.step(event)
+	var pad := get_node_or_null("/root/PadInput")
+	if step == 0 or _tabs.size() < 2 or pad == null or not pad.uses_buttons() or TopPanel.covers(self):
+		return
+	_open(posmod(_tab + (-step if is_layout_rtl() else step), _tabs.size()))
+	get_viewport().set_input_as_handled()
+
+
+func _open(i: int) -> void:
+	_tab = i
+	Sound.play("ui_tap")
+	_fill()
+	_list.start()
+
+
+## The button strip.
+func prompts() -> Array:
+	return [["tabs", tr("Tabs")], ["move", tr("Move")], ["ui_accept", tr("Select")], ["ui_cancel", tr("Back")]]
 
 
 ## The open group's achievements, and how many of them are unlocked.
 func _fill() -> void:
-	for c in _box.get_children():
-		c.queue_free()
+	_list.clear()
 	var groups := Achievements.groups()
 	var list := Achievements.all() if groups.is_empty() else Achievements.in_group(str(groups[_tab].id))
 	var done := 0
 	for a in list:
 		if Achievements.is_unlocked(_save, str(a.id)):
 			done += 1
-		_box.add_child(_row(a))
-	var tabs := get_tree().get_nodes_in_group("achievement_tabs")
-	for i in tabs.size():
+		_add(a)
+	for i in _tabs.size():
 		# The open group's button lit, the others dimmed.
-		(tabs[i] as Button).set_pressed_no_signal(i == _tab)
-		(tabs[i] as Button).modulate = Color.WHITE if i == _tab else Color(0.6, 0.6, 0.68)
+		_tabs[i].set_pressed_no_signal(i == _tab)
+		_tabs[i].modulate = Color.WHITE if i == _tab else Color(0.6, 0.6, 0.68)
 	if not groups.is_empty():
 		_summary.text = tr("%s: %d of %d") % [tr(str(groups[_tab].name)), done, list.size()]
-	_scroll.scroll_vertical = 0
+	_list.at = ""
+	_list.done()
+
+
+func _add(a: Dictionary) -> void:
+	var id := str(a.id)
+	var done := Achievements.is_unlocked(_save, id)
+	var hidden := bool(a.get("hidden", false)) and not done
+	var note := ""
+	if not done and not hidden and Achievements.incremental(a):
+		note = "%d/%d" % [Achievements.progress(_save, a), Achievements.goal(a)]
+	_list.add({"id": id, "text": tr("Hidden achievement") if hidden else tr(str(a.get("name", id))), "note": note, "tint": Color("feae34") if done else Color("c0cbdc")}, _row.bind(a))
 
 
 func _row(a: Dictionary) -> PanelContainer:

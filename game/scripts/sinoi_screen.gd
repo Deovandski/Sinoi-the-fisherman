@@ -5,7 +5,8 @@ extends Control
 ## map's bottom bar, where the Journal is too (issue #401).
 
 var _save: Dictionary
-var _box: VBoxContainer
+var _head: VBoxContainer   # his level and points: above the list on a wide screen
+var _list: ListPair
 
 
 func _ready() -> void:
@@ -26,26 +27,42 @@ func _ready() -> void:
 	top.add_child(UiParts.back_button(tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn")))
 	var title := UiParts.line(tr("Sinoi"), 10, Color("f3e3b3"))
 	top.add_child(title)
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 4
-	scroll.offset_right = -4
-	scroll.offset_top = 18
-	scroll.offset_bottom = -4
-	TapSize.under_bar(scroll)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box.add_theme_constant_override("separation", 4)
-	scroll.add_child(_box)
+	var page := VBoxContainer.new()
+	page.set_anchors_preset(Control.PRESET_FULL_RECT)
+	page.offset_left = 4
+	page.offset_right = -4
+	page.offset_top = 18
+	page.offset_bottom = -4
+	TapSize.under_bar(page)
+	page.add_theme_constant_override("separation", 4)
+	add_child(page)
+	_head = VBoxContainer.new()
+	page.add_child(_head)
+	# The skills, and what each does beside them on a wide screen.
+	_list = ListPair.new()
+	_list.turned.connect(_build)
+	page.add_child(_list)
 	_build()
 
 
 func _build() -> void:
-	for child in _box.get_children():
-		_box.remove_child(child)
+	for child in _head.get_children():
+		_head.remove_child(child)
 		child.queue_free()
+	_list.clear()
+	_head.visible = _list.wide()
+	if _list.wide():
+		_head.add_child(_level_box())
+	else:
+		_list.add({}, _level_box)   # upright it scrolls with the rest
+	_skills()
+	_list.done()
+
+
+## His level, how far to the next one, and the points to spend.
+func _level_box() -> VBoxContainer:
+	var _box := VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 4)
 	var p := Skills.progress(_save)
 	var level := int(p.level)
 	var need := Skills.xp_to_next(level)
@@ -66,6 +83,10 @@ func _build() -> void:
 	_box.add_child(_label(tr("%d / %d XP to level %d. A fish is %d XP, a Hash fish %d.") % [int(p.xp), need, level + 1, Skills.xp_for({}), Skills.xp_for({"hash_of": ""})], 7, Color("9fc3d6")))
 	var points := int(p.points)
 	_box.add_child(_label(tr_n("%d skill point to spend", "%d skill points to spend", points) % points, 8, Color("63c74d") if points > 0 else Color("5a6988")))
+	return _box
+
+
+func _skills() -> void:
 	_skill("energy", tr("Energy"), tr("A full battery lasts %d timehunks of fishing (+%d a point).") % [Skills.max_energy(_save), Skills.energy_per_point()])
 	# The numbers come from data/skills.json, so tuning them keeps this right.
 	var barter := Skills.level(_save, "barter")
@@ -111,21 +132,30 @@ func _build() -> void:
 	_skill("hook", tr("Hooking"), hook_text)
 	# The True King's blessing (issue #690).
 	if TrueKing.met(_save):
-		_box.add_child(_label(tr("The True King's blessing"), 9, Color("ffd166")))
-		_box.add_child(_label(tr("Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi."), 7, Color("9fc3d6")))
+		_more("king", tr("The True King's blessing"), Color("ffd166"), [tr("Every Sanbi Sinoi lands is a quality better. Never a Dock Sanbi.")])
 	# The Safe Fishing Prayer's blessing, for the rest of the day (#752).
 	if Prayer.blessed(_save):
-		_box.add_child(_label(tr("The sea listened"), 9, Color("ffd166")))
-		_box.add_child(_label(tr("He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps."), 7, Color("9fc3d6")))
+		_more("prayer", tr("The sea listened"), Color("ffd166"), [tr("He drummed the Safe Fishing Prayer today: every fish fight starts a little fuller until he sleeps.")])
 	# Trinkets from the White Roundies (issue #161).
 	var mine := Roundies.owned(_save)
 	if not mine.is_empty():
-		_box.add_child(_label(tr("Trinkets"), 9, Color("f3e3b3")))
-		_box.add_child(_label(tr("Gifts from the White Roundies and trades with the Cruros. Any market buys them."), 7, Color("9fc3d6")))
+		var lines := [tr("Gifts from the White Roundies and trades with the Cruros. Any market buys them.")]
 		for t in Roundies.keepsakes():
 			var n := int(mine.get(str(t.id), 0))
 			if n > 0:
-				_box.add_child(_label(tr("%s ×%d: %s") % [tr(str(t.name)), n, tr(str(t.about))], 7, Color("d7e6ec")))
+				lines.append(tr("%s ×%d: %s") % [tr(str(t.name)), n, tr(str(t.about))])
+		_more("trinkets", tr("Trinkets"), Color("f3e3b3"), lines)
+
+
+## Something else he has: a title and its lines.
+func _more(id: String, title: String, tint: Color, lines: Array) -> void:
+	_list.add({"id": id, "text": title, "tint": tint}, func() -> Control:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 4)
+		col.add_child(_label(title, 9, tint))
+		for i in lines.size():
+			col.add_child(_label(str(lines[i]), 7, Color("9fc3d6") if i == 0 else Color("d7e6ec")))
+		return col)
 
 
 ## Seconds as words: "2", "1.5".
@@ -134,6 +164,10 @@ static func _seconds(s: float) -> String:
 
 
 func _skill(key: String, name: String, effect: String) -> void:
+	_list.add({"id": key, "text": name, "note": "%d/%d" % [Skills.level(_save, key), Skills.max_level(key)]}, _skill_card.bind(key, name, effect))
+
+
+func _skill_card(key: String, name: String, effect: String) -> Control:
 	var panel := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("16324a")
@@ -159,7 +193,7 @@ func _skill(key: String, name: String, effect: String) -> void:
 	row.add_child(plus)
 	col.add_child(row)
 	col.add_child(_label(effect, 7, Color("c0cbdc")))
-	_box.add_child(panel)
+	return panel
 
 
 func _label(text: String, size: int, color: Color) -> Label:

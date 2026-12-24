@@ -66,14 +66,29 @@ func _ready() -> void:
 
 
 ## One page: the picture, the words and the links, in the middle of the page.
-func _page(picture: Control, words: String, links: Array) -> VBoxContainer:
-	var page := VBoxContainer.new()
+## On a wide screen the picture is beside the words (white paper chapter 16).
+func _page(picture: Control, words: String, links: Array) -> BoxContainer:
+	var page := BoxContainer.new()
 	page.alignment = BoxContainer.ALIGNMENT_CENTER
 	page.add_theme_constant_override("separation", 4)
 	page.add_child(picture)
-	page.add_child(_words(words))
-	page.add_child(_links(links))
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	column.add_theme_constant_override("separation", 4)
+	column.add_child(_words(words))
+	column.add_child(_links(links))
+	page.add_child(column)
+	page.vertical = not ScreenFit.landscape(get_viewport_rect().size)
+	resized.connect(func(): page.vertical = not ScreenFit.landscape(size))
 	return page
+
+
+## A controller starts on the open page's first link; L2 and R2 turn the pages.
+func pad_first() -> Control:
+	for row in _carousel.page().find_children("*", "HFlowContainer", true, false):
+		return row.get_child(0)
+	return null
 
 
 ## A picture cut to 16:9 (`at`: where the cut sits, 0 the top, 1 the bottom),
@@ -97,7 +112,8 @@ func _picture(path: String, alt: String, at: float) -> TextureRect:
 	# page shrank, lost the bar, grew again, and froze the game.
 	pic.resized.connect(func():
 		var page := pic.get_parent().get_parent() as Control
-		var tall := roundf(page.size.x * PICTURE_SHARE * 9.0 / 16.0)
+		var share := PICTURE_SHARE if (pic.get_parent() as BoxContainer).vertical else 0.5
+		var tall := roundf(page.size.x * share * 9.0 / 16.0)
 		if absf(pic.custom_minimum_size.y - tall) >= 1.0:
 			pic.custom_minimum_size.y = tall)
 	pic.set_meta("alt", alt)

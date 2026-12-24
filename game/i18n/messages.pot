@@ -1547,6 +1547,7 @@ msgstr ""
 msgid "< Back"
 msgstr ""
 
+#: scripts/achievements_screen.gd
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
 #: scripts/ui/controls_panel.gd
@@ -1824,6 +1825,7 @@ msgstr ""
 msgid "Beat Notes"
 msgstr ""
 
+#: scripts/inn_screen.gd
 #: scripts/ui/home_panel.gd
 msgid "Bed"
 msgstr ""
@@ -3583,6 +3585,10 @@ msgstr ""
 msgid "Deal: you pay %s"
 msgstr ""
 
+#: scripts/shark_screen.gd
+msgid "Deals"
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
 msgstr ""
@@ -4262,6 +4268,10 @@ msgid "Fake Lips"
 msgstr ""
 
 #: scripts/shark_screen.gd
+msgid "Fake Skin"
+msgstr ""
+
+#: scripts/shark_screen.gd
 msgid "Fake Skin (nari gel)"
 msgstr ""
 
@@ -4726,6 +4736,14 @@ msgstr ""
 
 #. data/inns.json: names.Freeish.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "FoodShare Inn"
+msgstr ""
+
+#: scripts/tavern_screen.gd
+msgid "For a prize"
+msgstr ""
+
+#: scripts/tavern_screen.gd
+msgid "For a stake"
 msgstr ""
 
 #: scripts/ui/craft_panel.gd
@@ -5256,6 +5274,10 @@ msgstr ""
 
 #: scripts/ui/home_panel.gd
 msgid "Give"
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "Give a fish"
 msgstr ""
 
 #: scripts/ui/home_panel.gd
@@ -6357,6 +6379,13 @@ msgstr ""
 msgid "Hold to raise the hammer, let go when the nail's head lines up under the gold mark. A glancing hit bends it. First to sink the nail wins."
 msgstr ""
 
+#: scripts/intro.gd
+#: scripts/itanema.gd
+#: scripts/true_king_scene.gd
+#: scripts/winga_mail_screen.gd
+msgid "Hold to skip"
+msgstr ""
+
 #. data/road_events.json: black_magina: a choice (a button)
 msgid "Hold your breath and run!"
 msgstr ""
@@ -6393,6 +6422,7 @@ msgid "Home"
 msgstr ""
 
 #: scripts/bedtime.gd
+#: scripts/inn_screen.gd
 #, c-format
 msgid "Home in %s"
 msgstr ""
@@ -7479,6 +7509,7 @@ msgid "Loading one replaces your game; your own save is kept for Restore. Hold o
 msgstr ""
 
 #: scripts/embassy_screen.gd
+#: scripts/shark_screen.gd
 msgid "Loan"
 msgstr ""
 
@@ -7719,6 +7750,7 @@ msgstr ""
 #: scripts/art/asset_catalog.gd
 #: scripts/calendar_screen.gd
 #: scripts/embassy_screen.gd
+#: scripts/journal_screen.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
 msgid "Map"
@@ -8074,6 +8106,7 @@ msgstr ""
 msgid "Mountain Lakes Cup"
 msgstr ""
 
+#: scripts/achievements_screen.gd
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
 #: scripts/calendar_screen.gd
@@ -10355,10 +10388,6 @@ msgstr ""
 msgid "Rub its belly"
 msgstr ""
 
-#: scripts/roundie_screen.gd
-msgid "Rub its belly."
-msgstr ""
-
 #: scripts/trip_screen.gd
 msgid "Rubbed on the lure: it glows like a courting Hotasol. The fish that eat Hotasol bite more until the trip ends."
 msgstr ""
@@ -11054,6 +11083,7 @@ msgstr[1] ""
 msgid "Selazara"
 msgstr ""
 
+#: scripts/achievements_screen.gd
 #: scripts/autoload/prompts.gd
 #: scripts/calendar_screen.gd
 #: scripts/embassy_screen.gd
@@ -11391,6 +11421,10 @@ msgstr ""
 
 #: scripts/ui/competition_panel.gd
 msgid "Sinoi came third."
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "Sinoi can talk with it in gestures, once a visit. Understood, it pays the next fish back more gladly."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -12503,6 +12537,7 @@ msgstr ""
 msgid "Tab %d"
 msgstr ""
 
+#: scripts/achievements_screen.gd
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
 msgid "Tabs"
@@ -12634,6 +12669,10 @@ msgstr ""
 #: scripts/fight/modes/fish_ball_stall.gd
 #, c-format
 msgid "Takings: %d pearls"
+msgstr ""
+
+#: scripts/roundie_screen.gd
+msgid "Talk"
 msgstr ""
 
 #. data/land_games.json: talk_with_a_roundie.name (a land game: Sinoi off the line)
@@ -14167,6 +14206,10 @@ msgstr ""
 msgid "Trader"
 msgstr ""
 
+#: scripts/barter_screen.gd
+msgid "Trades"
+msgstr ""
+
 #: scripts/map/factions.gd
 msgid "Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road."
 msgstr ""
@@ -14746,6 +14789,10 @@ msgstr ""
 
 #: scripts/game_over.gd
 msgid "What happens next"
+msgstr ""
+
+#: scripts/barter_screen.gd
+msgid "What he likes"
 msgstr ""
 
 #: scripts/ui/explainers.gd

@@ -53,15 +53,17 @@ func _init() -> void:
 	_check(Skills.energy_per_point() == int(cfg.energy.per_point) and is_equal_approx(Skills.barter_market(), float(cfg.barter.market)) and is_equal_approx(Skills.barter_loan(), float(cfg.barter.loan)), "per-point numbers come from skills.json")
 	var screen: Control = load("res://scenes/sinoi.tscn").instantiate()
 	screen.set("_save", save)
-	screen.set("_box", VBoxContainer.new())
+	screen.set("_head", VBoxContainer.new())
+	screen.set("_list", ListPair.new())   # upright: everything in one list
 	screen.call("_build")
 	var words := []
-	for label in (screen.get("_box") as Node).find_children("*", "Label", true, false):
+	for label in (screen.get("_list") as Node).find_children("*", "Label", true, false):
 		words.append(label.text)
 	var all := " | ".join(words)
 	_check(all.contains("A fish is %d XP, a Hash fish %d." % [Skills.xp_for({}), Skills.xp_for({"hash_of": ""})]), "the XP line uses skills.json: %s" % all)
 	_check(all.contains("a point: +%d%%, -%d%%" % [roundi(Skills.barter_market() * 100.0), roundi(Skills.barter_loan() * 100.0)]), "the Bartering line uses skills.json")
-	screen.get("_box").free()
+	screen.get("_head").free()
+	screen.get("_list").free()
 	screen.free()
 
 	# Hash sense (issue #254): the band of the place's waters, the commonest.
