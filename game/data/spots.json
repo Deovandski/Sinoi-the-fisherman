@@ -7,7 +7,8 @@
 		"Names go through tr().",
 		"Every fishing place has its own background (issue #838, Deovandski: \"we need to add a background for every fishing location\"), drawn as placeholders from the World Lore's map and his words (docs/art/backgrounds-proposal.md); the three lighthouse villages share one base. waterfall_upper is Waterfall's Upper Docks, its second fishing zone (issue #848).",
 		"'always' lists weather that's always over a spot, on top of the day's (issue #838, Deovandski: \"endlessfog need the fog applied by default+ any other effect\").",
-		"End Lake (issue #349; World Lore, City.md › Forway › End Lake, a.k.a. the Shitter: the man-made lake south of Forway where its sewage is dumped; Deovandski: \"YES! Add it!\"): fished from the bank. Until it has art of its own it borrows Deltacross's banks, tinted ('tint', a colour the scene is multiplied by). 'junk' is how likely a bite is junk there (junk.json; nearly everything) and 'treasure' the share of that which is treasure (Claude's first guess)."
+		"End Lake (issue #349; World Lore, City.md › Forway › End Lake, a.k.a. the Shitter: the man-made lake south of Forway where its sewage is dumped; Deovandski: \"YES! Add it!\"): fished from the bank. 'junk' is how likely a bite is junk there (junk.json; nearly everything) and 'treasure' the share of that which is treasure (Claude's first guess).",
+		"'scenery' marks the places he never fishes: Hifuna, Bahyum, Aldemeri and Gandew are closed, and are drawn all the same (Deovandski, 2026-12-24: \"Let's still draw them as we can reuse in other games.\"). They show only in Dev Mode's backgrounds screen."
 	],
 	"default": "sanbi_docks",
 	"boats": [
@@ -51,6 +52,10 @@
 		{"id": "midridge_river", "name": "Midridge riverbank", "art": "res://assets/placeholder/spots/midridge_river/bg_midridge_river", "boat": "shore", "regions": []},
 		{"id": "minala_river", "name": "Minala riverbank", "art": "res://assets/placeholder/spots/minala_river/bg_minala_river", "boat": "shore", "regions": []},
 		{"id": "fork_point_river", "name": "Fork Point riverbank", "art": "res://assets/placeholder/spots/fork_point_river/bg_fork_point_river", "boat": "shore", "regions": []},
-		{"id": "end_lake", "name": "End Lake", "art": "res://assets/placeholder/spots/deltacross/bg_deltacross", "boat": "shore", "regions": [], "tint": "b8c27a", "junk": 0.9, "treasure": 0.15}
+		{"id": "end_lake", "name": "End Lake", "art": "res://assets/placeholder/spots/end_lake/bg_end_lake", "boat": "shore", "regions": [], "junk": 0.9, "treasure": 0.15},
+		{"id": "hifuna", "name": "Hifuna", "art": "res://assets/placeholder/spots/hifuna/bg_hifuna", "boat": "shore", "regions": [], "scenery": true},
+		{"id": "bahyum", "name": "Bahyum", "art": "res://assets/placeholder/spots/bahyum/bg_bahyum", "boat": "rowboat", "regions": [], "scenery": true},
+		{"id": "aldemeri", "name": "Aldemeri", "art": "res://assets/placeholder/spots/aldemeri/bg_aldemeri", "boat": "shore", "regions": [], "scenery": true},
+		{"id": "gandew", "name": "Gandew", "art": "res://assets/placeholder/spots/gandew/bg_gandew", "boat": "shore", "regions": [], "scenery": true}
 	]
 }

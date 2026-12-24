@@ -41,7 +41,7 @@ func _ready() -> void:
 	_frame = ShopFrame.new(tr("Restaurant"), tr("< Back"), close)
 	_frame.fill = _fill
 	add_child(_frame)
-	_counter = CounterArt.new()
+	_counter = CounterArt.new(Styles.cook_sheet(place))
 	_frame.picture(_counter)
 	move_to_front()
 	_build()

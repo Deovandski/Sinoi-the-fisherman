@@ -69,6 +69,15 @@ static func gel_vendor_sheet(place: String) -> String:
 	return "res://assets/placeholder/characters/gel_vendor_" + cloth(place)
 
 
+## The goods stall's vendor and the restaurant's cook at `place`: the same colouring.
+static func goods_vendor_sheet(place: String) -> String:
+	return "res://assets/placeholder/characters/goods_vendor_" + cloth(place)
+
+
+static func cook_sheet(place: String) -> String:
+	return "res://assets/placeholder/characters/cook_" + cloth(place)
+
+
 ## The colouring the town's people wear (#658): its own, else its region's
 ## (styles.json "tailor", which the fishmonger's stall follows too, #822).
 static func cloth(place: String) -> String:
