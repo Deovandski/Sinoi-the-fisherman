@@ -122,6 +122,15 @@ func _sort(keep: bool) -> float:
 	return out
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	var h: Dictionary = hands[0]
+	var way: Vector2 = h.goal - h.start
+	if absf(way.y) > side * 0.1:   # sorting: up keeps it, down throws it back
+		return {"stick": Vector2(0.0, signf(way.y)) if h.down else Vector2.ZERO, "lit": []}
+	return {"stick": Vector2.ZERO, "lit": [JOY_BUTTON_LEFT_SHOULDER if h.at.x < side / 2.0 else JOY_BUTTON_RIGHT_SHOULDER] if h.down else []}
+
+
 ## A controller (#592): L1 and R1 pull in turn, the stick sorts.
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]

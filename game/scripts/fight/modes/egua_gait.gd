@@ -77,6 +77,18 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 	return 0.0
 
 
+var _bot_wait := 0.0
+
+
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	var h: Dictionary = hands[0]
+	var way: Vector2 = h.goal - h.start
+	if absf(way.y) > num("swipe", 10.0):
+		return {"dpad": Vector2(0.0, signf(way.y)) if h.down else Vector2.ZERO, "lit": []}
+	return {"dpad": Vector2.ZERO, "lit": [JOY_BUTTON_A] if h.down else []}   # a hand on its neck
+
+
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_A]
 
@@ -159,7 +171,7 @@ func has_autoplay() -> bool:
 
 ## A rider who knows his Egua: canters while there's breath, gallops when
 ## the threat is close, eases to a walk and pets it once the gap is safe.
-func autoplay(_delta: float) -> Dictionary:
+func autoplay(delta: float) -> Dictionary:
 	var want := 2
 	if gap < 0.3 and stamina > 0.25:
 		want = 3
@@ -168,6 +180,11 @@ func autoplay(_delta: float) -> Dictionary:
 	if spent:
 		want = 0
 	var at := Vector2(side * 0.5, side * 0.6)
+	_bot_wait = maxf(_bot_wait - delta, 0.0)
+	if want != gait and _bot_wait > 0.0:
+		return {"fingers": {}}   # one change of gait, then a look at how it goes (#1064)
+	if want != gait:
+		_bot_wait = 0.5
 	if want > gait:
 		return {"touches": [[0, at, true], [0, at + Vector2(0, -20), false]]}
 	if want < gait:

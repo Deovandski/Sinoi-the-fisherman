@@ -752,6 +752,18 @@ const PLACES := {
 		"..WW...WW..",
 		"...........",
 	],
+	# Settings › How to play (issue #1064): a screen with a play sign.
+	"how": [
+		"PPPPPPPPPPP",
+		"PnnnnnnnnnP",
+		"PnnnYnnnnnP",
+		"PnnnYYnnnnP",
+		"PnnnYYYnnnP",
+		"PnnnYYnnnnP",
+		"PnnnYnnnnnP",
+		"PnnnnnnnnnP",
+		"PPPPPPPPPPP",
+	],
 	# Settings › Save (issue #648): a saved page, folded at its corner, with a
 	# down arrow into it.
 	"save": [

@@ -3,7 +3,7 @@ extends RefCounted
 ## The CPU player (issue #333, white paper chapter 14): plays a fight-box
 ## mode (or a land game, on its engine) with the mode's own autoplay, as
 ## well as a person of `skill` 0 to 10 would. One player for three jobs:
-## the intro card's preview (skill 10), the Debug Demo with its skill
+## the intro card's lesson (skill 10, Lesson), the Debug Demo with its skill
 ## slider, and the stress test (every mode x difficulty x skill).
 ##
 ##   var cpu := CpuPlayer.new(mode, 7.0, 42)
@@ -30,6 +30,10 @@ var mode: FightMode
 var skill := 10.0
 ## The fingers it holds now, touch index -> pad position (for mode.step()).
 var fingers := {}
+
+## The touches it made in its last frame, [index, where, down]: what the
+## Demo shows of a tap too short to be seen in `fingers` (#1064).
+var taps: Array = []
 
 ## Sharing a two-finger game with a person (the mouse helper, #520;
 ## Deovandski, 2026-12-11: "have one of them auto play if it is a mouse"):
@@ -147,6 +151,7 @@ func play(delta: float) -> float:
 ## out once).
 func play_input(delta: float, input: Dictionary) -> float:
 	_clock += delta
+	taps.clear()
 	var change := 0.0
 	_queue.append([_clock + _lag(), _without_repeats(_assign(input))])
 	# A slip: let go of everything for a moment.
@@ -168,6 +173,7 @@ func play_input(delta: float, input: Dictionary) -> float:
 			var index := int(t[0]) + index_offset
 			var at := _off(t[1], index)
 			change += mode.touch(index, at, t[2])
+			taps.append([index, at, t[2]])
 			last_at = at
 			if t[2]:
 				fingers[index] = at

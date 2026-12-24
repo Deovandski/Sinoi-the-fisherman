@@ -121,6 +121,15 @@ func _swap() -> void:
 	sfx("tock")
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	var lit := []
+	for h in hands:
+		if h.down and h.at.y > side:   # on Pump or Swap, in the band
+			lit.append(JOY_BUTTON_A if h.at.x < side / 2.0 else JOY_BUTTON_X)
+	return {"stick": ((hands[0].at - stone()) as Vector2).normalized() if hands[0].at.y <= side else Vector2.ZERO, "lit": lit}
+
+
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_A, JOY_BUTTON_X]
 

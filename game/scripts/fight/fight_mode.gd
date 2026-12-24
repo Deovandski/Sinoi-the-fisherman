@@ -354,7 +354,7 @@ func pad_sides() -> Dictionary:
 ## coloured buttons turn to blobs under the box's looks (the LCD inks
 ## colours), so those take the Steam Deck's: the same letters, light on dark.
 static func button_glyph(button: int) -> Texture2D:
-	return ButtonGlyph.tex(["button", button], ButtonGlyph.box_style())
+	return ButtonGlyph.for_button(button, ButtonGlyph.box_style())
 
 
 func pad_button(_button: int, _pressed: bool) -> void:
@@ -376,6 +376,27 @@ func pad_stick_only() -> bool:
 ## finger on face_spot().
 func face_buttons() -> bool:
 	return false
+
+
+## How a controller plays what `hands` are doing now, for the lesson (issue
+## #1064): {"stick": Vector2, "dpad": Vector2, "lit": [buttons]}, or {} when
+## the shared rules say it right (a cursor and its button, a fixed spot, the
+## arrows, two sides, the face buttons). A game with buttons of its own
+## (pad_buttons()) says which each press is. Each hand is {"at", "down",
+## "start" and "goal" (where the press began and ends: a swipe's way), "tilt"
+## (how a stick would lean to move it so), "lifted" (just let go on purpose)};
+## the second hand, when there is one, is hands[1].
+func pad_lesson(_hands: Array) -> Dictionary:
+	return {}
+
+
+## Of `spots` (one a button), the one nearest `at`: that button.
+static func nearest_button(at: Vector2, spots: Array, buttons: Array) -> Array:
+	var best := 0
+	for i in spots.size():
+		if at.distance_to(spots[i]) < at.distance_to(spots[best]):
+			best = i
+	return [buttons[best]] if best < buttons.size() else []
 
 
 ## Where face button `button` (JOY_BUTTON_A … Y) presses, in pad space, for

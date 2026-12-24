@@ -86,7 +86,16 @@ func has_autoplay() -> bool:
 func autoplay(_delta: float) -> Dictionary:
 	var ahead := wave_y(world_x(side * FISH_X) + num("speed", 40.0) * scale() * 0.12)
 	var will_be := fish_y + vy * 0.15
-	return {"fingers": {0: center()} if will_be > ahead else {}}
+	# It holds and lets go in turns, as a person does, not in a flutter (#1064).
+	var slack := width() * 0.22
+	if will_be > ahead + (-slack if _bot_holds else slack):
+		_bot_holds = true
+	else:
+		_bot_holds = false
+	return {"fingers": {0: center()} if _bot_holds else {}}
+
+
+var _bot_holds := false
 
 
 func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:

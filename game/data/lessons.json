@@ -1,0 +1,53 @@
+{
+	"_about": [
+		"How a mini-game is taught (issue #1064, white paper chapter 14, \"The lesson\"): the intro card's picture, and How to play in Settings during a fight, show the real game played by the CPU, slowly, one press at a time, up to a success.",
+		"Deovandski, 2026-12-24: \"About 60% speed, slower still at the press\"; \"Always an easy round\"; \"Keep the 3 seconds, but never start by itself before the lesson has played once\"; \"Yes, a 'How to play' button in the paused menu\"; Shake Rub and Slide Guide get it too (their play stays locked, which is why this isn't in fight_modes.json).",
+		"rules: 'speed' is game seconds a second, 'press_speed' for the 'press_lead' game seconds before each press, 'press_shown' how long every press stays on the picture (real seconds), 'lift_shown' the same for a finger let go on purpose, 'success' how long the green border and the tick stay at the end, 'fade' the way back to the start, 'difficulty' 0 to 1, 'rehearse' the most game seconds it plays ahead to find a stretch worth showing, 'longest' and 'good_length' real seconds, 'steady' the game seconds shown of a game with no single success (Slide Guide, Reel Spin).",
+		"A lesson finds its own stretch: a lead-in, the presses, the success. 'games' is for the ones where it picks badly: 'from' and 'to' (game seconds), 'speed', 'seed', 'difficulty', 'steady': true for a game with no single success (it looks for the stretch where the fingers do the most), 'lifts': true where letting go of a hold is a move of its own, 'tuning': the game's own numbers changed for the lesson (the CPU at a hand's pace in Patch the Boat and the throwing games)."
+	],
+	"rules": {
+		"speed": 0.6,
+		"press_speed": 0.3,
+		"press_lead": 0.12,
+		"press_shown": 0.4,
+		"lift_shown": 0.3,
+		"success": 0.8,
+		"fade": 0.25,
+		"difficulty": 0.2,
+		"seed": 7,
+		"rehearse": 15.0,
+		"longest": 8.0,
+		"good_length": 5.5,
+		"steady": 2.7
+	},
+	"games": {
+		"bone_sack": {"tuning": {"bot_drag": 0.35}, "lifts": true},
+		"bow_to_it": {"from": 1.5, "to": 3.95},
+		"coral_spiral": {"from": 2.0, "to": 3.1, "speed": 0.4},
+		"deep_drop": {"from": 0.9, "to": 3.85},
+		"depth_lane": {"from": 4.3, "to": 7.0, "lifts": true},
+		"down_and_back": {"from": 2.2, "to": 4.3},
+		"egua_gait": {"from": 1.9, "to": 3.8},
+		"fish_balls": {"from": 0.0, "to": 4.4, "speed": 0.8},
+		"flat_steel": {"tuning": {"bot_drag": 0.35}, "lifts": true},
+		"fog_nav": {"from": 4.4, "to": 7.0},
+		"forage": {"from": 0.9, "speed": 0.9, "to": 3.55},
+		"lean_drag": {"from": 1.4, "to": 3.9},
+		"leap_hold": {"from": 0.6, "to": 2.45, "speed": 0.5},
+		"lighthouse_shift": {"from": 3.8, "to": 5.65},
+		"off_the_rocks": {"from": 4.0, "to": 6.7},
+		"patch_boat": {"tuning": {"bot_speed": 70}, "from": 5.0, "to": 6.6, "speed": 0.5},
+		"reef_slide": {"from": 1.3, "to": 2.75},
+		"reel_spin": {"steady": true},
+		"river_run": {"from": 3.2, "to": 5.15},
+		"shake_rub": {"steady": true},
+		"slide_guide": {"steady": true},
+		"slingshot_cast": {"lifts": true, "seed": 14},
+		"stealball": {"tuning": {"bot_drag": 0.35}, "from": 1.8, "lifts": true, "to": 3.6},
+		"tap_tempo": {"from": 3.75, "to": 4.9},
+		"twin_drift": {"steady": true},
+		"wake_trail": {"from": 0.9, "to": 2.8},
+		"wave_ride": {"from": 0.4, "to": 2.8},
+		"weed_cut": {"from": 3.4, "to": 4.75}
+	}
+}

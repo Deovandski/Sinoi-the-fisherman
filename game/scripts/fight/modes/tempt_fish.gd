@@ -65,6 +65,11 @@ func _clamp_y(y: float) -> float:
 	return clampf(y, side * 0.16, side * 0.86)
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"stick": Vector2(0.0, hands[0].tilt.y)}
+
+
 func pad_stick_only() -> bool:
 	return true
 

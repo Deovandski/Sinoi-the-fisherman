@@ -89,6 +89,11 @@ func touch(_index: int, _position: Vector2, _pressed: bool) -> float:
 	return 0.0
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"lit": [JOY_BUTTON_LEFT_SHOULDER if control_at(hands[0].at) == ACCEL else JOY_BUTTON_A] if hands[0].down else []}
+
+
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_A]
 

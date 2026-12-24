@@ -61,6 +61,26 @@ func face_buttons() -> bool:
 	return true
 
 
+## The lesson on a controller (#1064): the button of the circle each hand is
+## on, remembered once its note is hit.
+func pad_lesson(hands: Array) -> Dictionary:
+	var lit := []
+	for h in hands:
+		if not h.down:
+			continue
+		if not _lesson_buttons.has(h.start):
+			var best: Dictionary = {}
+			for n in notes:
+				if best.is_empty() or (n.pos as Vector2).distance_to(h.start) < (best.pos as Vector2).distance_to(h.start):
+					best = n
+			_lesson_buttons[h.start] = button_for(int(best.number)) if not best.is_empty() else -1
+		lit.append(_lesson_buttons[h.start])
+	return {"lit": lit}
+
+
+var _lesson_buttons := {}
+
+
 ## The face button for a circle numbered `number`.
 static func button_for(number: int) -> int:
 	return PadInput.FACE[posmod(number - 1, PadInput.FACE.size())]

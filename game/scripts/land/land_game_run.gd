@@ -87,6 +87,8 @@ func start(id: String, title := "", difficulty := -1.0, footer := "", note := ""
 	var mode := LandGames.create(id, _stage.pad_side(), overrides, difficulty, hero)
 	_stage.play(mode, {
 		"title": title if title != "" else tr(str(e.get("name", id))),
+		"name": tr(str(e.get("name", id))),
+		"hint": tr(str(e.get("hint", ""))),
 		"body": tr(str(e.get("hint", ""))) + ("\n\n" + note if note != "" else ""),
 		"footer": footer,
 		"hold": hold,

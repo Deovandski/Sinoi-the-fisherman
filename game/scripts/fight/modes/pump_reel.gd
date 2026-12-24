@@ -57,6 +57,11 @@ func y_of(r: float) -> float:
 	return side * 0.86 - r * side * 0.72
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"stick": Vector2(0.0, hands[0].tilt.y)}
+
+
 func pad_stick_only() -> bool:
 	return true
 

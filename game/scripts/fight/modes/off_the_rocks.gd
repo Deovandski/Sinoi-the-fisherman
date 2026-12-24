@@ -80,6 +80,11 @@ func nearest() -> Dictionary:
 	return pick
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"stick": ((hands[0].at - fish) as Vector2 / (side * 0.33)).limit_length(1.0)}
+
+
 func pad_stick_only() -> bool:
 	return true
 

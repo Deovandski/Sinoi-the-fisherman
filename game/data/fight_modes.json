@@ -8,7 +8,7 @@
 		"A mode with its own 'gap' overrides it: 0 means the touch counts right under the finger (Reel Spin's disc, Tap Tempo's drum, Beat Notes).",
 		"A chance below 0 in a tuning pair (Tap Tempo's 'sixteenth' and 'both') means it doesn't happen until the difficulty is high enough.",
 		"'kind' is the touch standard (issue #333, white paper chapter 14): follow (a cursor above the finger onto a target), slide (right under the finger), tap (tap a spot), timing (anywhere; only when counts, so no gap), swipe or shake; the fight box shows where fingers go the same way for every mode of a kind.",
-		"'preview': {'warm': seconds} lets the intro card's preview (the mode played by the CPU) play that long before its clip starts, for a mode slow to get going.",
+		"The intro card's lesson (issue #1064) has its settings in lessons.json.",
 		"'land_only': a land game's own engine, which no fish plays (issue #733; Deovandski, 2026-12-13, approved the proposals: a game belongs on the line when the player feels a live fish, a pull to resist, a bite to time, a direction to read; on land when the challenge is Sinoi's body, his Egua, a tool of his trade or other people).",
 		"'land_only' since the review of 2026-12-22 (issue #1029): Coral Spiral, Scale Colours and Line Guard too, where no fish did anything; they run Fill the Lantern, Sort the Scales and Steep the Tea.",
 		"Crab Thieves, Current Crossing, Tap Tempo, River Run, Beat Notes, Reef Slide and Spinning Snag moved to land that way (#733): no fish section plays them; land games and craft games still do.",
@@ -96,7 +96,6 @@
 			"land_only": true,
 			"fingers": 2,
 			"kind": "tap",
-			"preview": {"warm": 1.6},
 			"hint": "Tap each circle as its ring closes, in number order. Drag circles: hold and follow the ball.",
 			"tuning": {"bpm": [96, 144], "preempt": [1.5, 0.92], "radius": [15, 10], "follow": [22, 15], "perfect": [0.1, 0.06], "good": [0.19, 0.12], "ok": [0.3, 0.2], "early": 0.35, "gain": 0.042, "tick": 0.0083, "miss": [0.06, 0.1], "break": 0.06, "offset_ms": 0, "ramp_time": [30.0, 12.0]},
 			"gap": 0
@@ -159,7 +158,6 @@
 			"script": "res://scripts/fight/modes/coral_spiral.gd",
 			"fingers": 1,
 			"kind": "slide",
-			"preview": {"speed": 0.5},
 			"hint": "Drag sideways to turn the coral rings so the lure drops through each gap. Stay off the red coral. Three gaps in a row and it dives through the next ring.",
 			"gap": 0,
 			"tuning": {"gap": [36, 22], "red": [0.3, 0.8], "red_w": [14, 24], "gravity": [220, 300], "bounce": [110, 130], "turn": 1.0, "fill": [0.06, 0.045], "drain": [0.08, 0.12]}
@@ -171,7 +169,6 @@
 			"land_only": true,
 			"fingers": 1,
 			"kind": "swipe",
-			"preview": {"speed": 0.5},
 			"hint": "Swipe and the fish slides until it hits the coral. Pick up pearls and reach the hook before the tide wears you down.",
 			"gap": 0,
 			"tuning": {"walls": [0.22, 0.34], "slide": [14, 18], "tide": [0.015, 0.03], "pearl": [0.04, 0.03], "fill": [0.234, 0.182], "quick": [0.07, 0.055], "quick_time": [3, 3], "stuck": [0.1, 0.14], "stuck_seconds": [10, 10]}
@@ -274,7 +271,6 @@
 			"script": "res://scripts/fight/modes/net_sweep.gd",
 			"fingers": 2,
 			"kind": "swipe",
-			"preview": {"warm": 3.0},
 			"hint": "Swipe through the leaping fish to scoop them up; three in one swipe is a combo. Lift your finger before it touches a spiny one.",
 			"gap": 0,
 			"tuning": {"gravity": [150, 190], "spacing": [0.9, 0.55], "pairs": [0.2, 0.5], "spiny": [0.15, 0.35], "fill": [0.06, 0.045], "drain": [0.06, 0.09]}
@@ -305,7 +301,6 @@
 			"script": "res://scripts/fight/modes/knot_tying.gd",
 			"fingers": 1,
 			"kind": "slide",
-			"preview": {"speed": 0.5},
 			"hint": "Trace the knot from the green dot to the end without slipping off. It spins and squiggles: take it steady.",
 			"gap": 0,
 			"tuning": {"turns": [2, 3.5], "squiggle": [2.0, 3.0], "tolerance": [9, 6], "fill": [0.28, 0.28], "drain": [0.08, 0.12]}
@@ -689,7 +684,6 @@
 			"ground_lcd": "9fbfb8",
 			"fingers": 2,
 			"kind": "swipe",
-			"preview": {"warm": 3.0},
 			"hint": "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one.",
 			"gap": 0,
 			"tuning": {"gravity": [150, 190], "spacing": [0.9, 0.55], "pairs": [0.2, 0.5], "spiny": [0.15, 0.35], "fill": [0.06, 0.045], "drain": [0.06, 0.09]}

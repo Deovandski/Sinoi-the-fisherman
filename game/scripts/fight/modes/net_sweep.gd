@@ -115,6 +115,8 @@ func autoplay(delta: float) -> Dictionary:
 	for f in fish:
 		if f.done or f.spiny or f.p.y > side - 4.0 or f.p.y < 4.0:
 			continue
+		if f.p.y > side * 0.7 and f.v.y < 0.0:
+			continue   # still on its way up: it's cut in plain view (#1064)
 		if target.is_empty() or f.p.distance_to(_bot) < target.p.distance_to(_bot):
 			target = f
 	if target.is_empty():

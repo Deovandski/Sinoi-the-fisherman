@@ -133,6 +133,14 @@ func _skewer() -> float:
 	return num("fill", 0.16) * q
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	var h: Dictionary = hands[0]
+	if phase == Step.GRIND:
+		return {"stick": ((h.at - mortar()) as Vector2).limit_length(16.0) / 16.0 if h.down else Vector2.ZERO, "lit": []}
+	return {"stick": Vector2.ZERO, "lit": [JOY_BUTTON_A] if h.down else []}
+
+
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_A]
 

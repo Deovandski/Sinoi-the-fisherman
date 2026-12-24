@@ -126,12 +126,19 @@ func has_autoplay() -> bool:
 	return true
 
 
-## Trace the oldest open crack from its seal onwards.
-func autoplay(_delta: float) -> Dictionary:
+## Trace the oldest open crack from its seal onwards. In a lesson (#1064) at a
+## hand's pace ("bot_speed", pixels a second); else as fast as the brush seals.
+func autoplay(delta: float) -> Dictionary:
 	for c in cracks:
 		if not c.sealed:
-			return {"fingers": {0: point_at(c.points, c.done + 2.0)}}
-	return {}
+			var to := point_at(c.points, c.done + 2.0)
+			var pace := num("bot_speed", 0.0)
+			_bot = to if _bot == Vector2.INF or pace <= 0.0 else _bot.move_toward(to, pace * delta)
+			return {"fingers": {0: _bot}}
+	return {} if _bot == Vector2.INF or num("bot_speed", 0.0) <= 0.0 else {"fingers": {0: _bot}}
+
+
+var _bot := Vector2.INF
 
 
 func targets() -> Array:

@@ -79,6 +79,12 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 	return 0.0
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	var loose: bool = hands.size() > 1 and hands[1].down
+	return {"stick": Vector2(clampf((hands[0].at.x - side / 2.0) / (side * 0.35), -1.0, 1.0), 0.0), "lit": [JOY_BUTTON_RIGHT_SHOULDER] if loose else []}
+
+
 ## A controller (#592): the stick leans, R1 or A loosens the drag.
 func pad_buttons() -> Array:
 	return [JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_A]

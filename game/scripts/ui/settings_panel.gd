@@ -132,6 +132,15 @@ func show_group(id: String) -> void:
 		"save":
 			_save_rows()
 		_:
+			# A fight is waiting behind it: its lesson again (#1064).
+			var stage := HowToPlayPanel.stage(get_tree()) if is_inside_tree() else null
+			if stage != null:
+				var how := UiParts.small_button(tr("How to play"), func():
+					var from := get_parent()
+					close()
+					HowToPlayPanel.show_for(from, stage))
+				how.icon = HudIcons.icon("how")
+				box.add_child(how)
 			for gid in groups_here():
 				box.add_child(_group_button(gid))
 			# Quit game (issues #558, #569; Deovandski: "Move Quit Game under

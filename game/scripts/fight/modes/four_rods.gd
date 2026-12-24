@@ -144,6 +144,11 @@ func touch(_index: int, at: Vector2, pressed: bool) -> float:
 	return _pull(clampi(int(at.x / lane_w()), 0, RODS - 1))
 
 
+## The lesson on a controller (#1064).
+func pad_lesson(hands: Array) -> Dictionary:
+	return {"lit": [ROD_BUTTONS[clampi(int(hands[0].at.x / lane_w()), 0, RODS - 1)]] if hands[0].down else []}
+
+
 func pad_buttons() -> Array:
 	return ROD_BUTTONS
 
