@@ -6,7 +6,7 @@ What it covers: the world map screen, where the routes and their prices come fro
 
 ## What Deo asked for
 
-Deovandski (2026-12-02): download the world map and scan it visually for reference. Put the world map in the app; the player taps a place to travel there. Everyone starts at Sanbi. Travel costs money by the circles on the Vraki West March travel map, reusing all that work, at a flat cost per circle for now. Boats and how much they carry are for later.
+Deovandski (2026-12-02): download the world map and scan it visually for reference. Put the world map in the app; the player taps a place to travel there. Everyone starts at Sanbi. Travel costs money by the circles on the Vraki West March travel map, reusing all that work, at a flat cost per circle for now. Boats and how much they carry were left for later (settled since: he buys none, [chapter 07](07-fishing-scene.md#where-sinoi-fishes-from-shore-and-boats)).
 
 ## The screen
 
@@ -16,7 +16,6 @@ Home › **Play** (for now; the intro and the place's pop-up come in [#57](https
 - **The bottom bar** (Deovandski, 2026-12-06, [#401](https://github.com/Deovandski/Sinoi-the-fisherman/issues/401)): the season and the date (both open the calendar), then the Backpack (how many fish, opens it), Sinoi's level (opens his Skills; gold when a point waits) and the Journal. The backpack and level buttons moved down from the top bar. The weather button went: the place pop-up already says what the weather does there. The Skills screen lost its own Journal button.
 - A picked place shows its way from here, drawn along the map: the circles, the stops (`Sanbi > Forway > Bahyum`), what water there is, and its fishing spots ("No fishing spot here yet" for most).
 - **Travel: N pearls** pays and moves Sinoi there. Without the pearls, the button says how many are needed. The home screen shows where he is.
-- **+50 (test)** in the top bar adds pearls, so testers can travel without fishing first. It goes when trips and money come in (#49).
 - Gold dot and ring: where Sinoi is. Cyan: the picked place.
 
 ![The world map in the web build: Waterfall picked from Sanbi, 5 circles for 25 pearls (left); after travelling there, the map dragged east toward Cruro and Endlessfog (right).](img/2026-12-02-world-map.png)
@@ -43,8 +42,8 @@ The Vraki campaign's [route table](https://github.com/Deovandski/Vraki-West-Marc
   ![The mockup Deovandski picked from: today, picking a trip on the clean map, A (rings on a thin lane) and B (stepping stones).](img/2026-12-09-route-circles-mockup.png)
 
   ![On the road to Sanbi, to Endlessfog by sea, and heading back to Sanbi from the Tastyleaf road: stones in their road's colour, darker with a night's icon where he slept, inns ahead, chevrons in the gaps.](img/2026-12-09-route-stones.png)
-- **Price: 5 pearls a circle**, flat (`places.json` › `travel`). 5 pearls is the Vraki campaign's price of passage on a merchant boat *(inferred as a fair starting point; tune with the economy)*.
-- Examples: Sanbi to Forway 6 circles (30 pearls); Sanbi to Endlessfog 13 (65); Forway to Cruro 16 (80), through Sanbi.
+- **Price: 5 pearls a circle**, and 3 on a main road (`places.json` › `travel`), changed by the way he travels (below). 5 pearls is the Vraki campaign's price of passage on a merchant boat *(inferred as a fair starting point; tune with the economy)*.
+- Examples from when every circle cost 5: Sanbi to Forway 6 circles (30 pearls); Sanbi to Endlessfog 13 (65); Forway to Cruro 16 (80), through Sanbi.
 - The lanes off the map (toward Newland and the far south and west) aren't travelled yet.
 - **The lands past the map's edge** ([#1002](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1002); Deovandski, 2026-12-22: "You know what, we can still port it over, and let the user pick it, but show the "Too dangerous for Sinoi" warning."): Newland (east), Whiteland (south), Woodland (south-west) and Sunland (north-west) sit at the map's edge where the lore map puts them (HusbandOutWorld `content/world-map.json`, places with `off_map`, through `tools/world_map.py` into `routes.json` › `edge_lands`), as an arrow the way each lies with its name inside the map. A tap, the d-pad or a click picks one like a place; its pop-up shows him scared, "Too dangerous for Sinoi. He'll never go there.", which way it lies and its nature level when the lore gives one. Nothing travels there (`Travel.off_limits`). Code: `Travel.edge_lands()`, `MapView._edge_land()`; test: `tests/test_world_map.gd` › `_test_edge_lands()`.
 
@@ -276,11 +275,13 @@ Issue [#848](https://github.com/Deovandski/Sinoi-the-fisherman/issues/848). Deov
 
 ## Still open
 
+Two of the first list are left: the time of day on the road, and the final art. The rest is settled:
+
 - **Time:** done for days ([#253](https://github.com/Deovandski/Sinoi-the-fisherman/issues/253): a circle is a day, nights on the road); the time of day within a trip isn't moved yet.
-- **Trips, energy and loans** ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)): what a trip costs beyond the fare, and running out of pearls on the way.
-- **Boats and capacity:** later (Deo, 2026-12-02). Sea lanes may need a boat of your own, or a passage fare.
-- **Fishing from the map:** a place's spots open from the panel once more places have spots.
-- **Pinch to zoom:** the map is shown at one size for now; dragging is enough at 720 x 360.
+- **Trips, energy and loans** ([#49](https://github.com/Deovandski/Sinoi-the-fisherman/issues/49)): built ([chapter 10](10-main-loop.md)).
+- **Boats and capacity:** he buys no boat, and a sea lane costs its fare (settled 2026-12-18 and 2026-12-24).
+- **Fishing from the map:** built, from each place's panel.
+- **Pinch to zoom:** built ([#939](https://github.com/Deovandski/Sinoi-the-fisherman/issues/939), below).
 - **Final art:** the illustrator's pixel map, with the names drawn by the game (no text baked into art, so it can be translated) — see the [illustrator brief](../art/illustrator-brief.md).
 
 ## Zooming by hand ([#939](https://github.com/Deovandski/Sinoi-the-fisherman/issues/939))

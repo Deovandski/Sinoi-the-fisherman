@@ -26,14 +26,14 @@ These points come from its patch notes, reviews and its Steam page (sources at t
 - **"Automate button tapping."** Its button-mashing fights drew many complaints. The answer was a setting that turns mashing into holding one button.
 - **Bigger UI for the Deck.** The same update made the UI bigger on PC and Steam Deck.
 
-**Deo, please add the rest from your own play.** You've played it far more than any review describes, and this list only holds what I could check. I remember button hints next to the things you can use, and LB/RB at the ends of tabs on Dave's phone, but I couldn't confirm them in a source. Correct me, or add what you love about it.
+**From Deovandski's own play** (2026-12-22): "Dave the Diver is so intuitive, easy to navigate, and everything just makes sense from an UX standpoint." [Chapter 16](16-controls-and-screens.md) builds on that. Claude also remembers button hints next to the things you can use, and LB/RB at the ends of tabs on Dave's phone, but couldn't confirm them in a source.
 
 ## What Valve asks for (Steam Deck Verified)
 
 - The default controller layout must reach everything in the game.
 - The game shows the Deck's own button icons.
 - Text must be readable on the Deck.
-- When a game needs typed text, it must open the on-screen keyboard. Sinoi has no text fields, so this doesn't come up today.
+- When a game needs typed text, it must open the on-screen keyboard. Sinoi has two, the title and the description in Report issue ([#475](https://github.com/Deovandski/Sinoi-the-fisherman/issues/475)), so the Steam build has to open it there.
 - Valve's guide names a mixed-input problem to avoid: button prompts that keep flipping between controller and keyboard/mouse icons.
 
 ## The rules for Sinoi (proposed)
@@ -126,17 +126,18 @@ Deovandski (2026-12-13), on a controller: the route line ("Sanbi ››› 3 pla
 - **A frame on anything focused.** A control that explains itself (`Explain.attach`) can take a controller's focus even when it isn't a button: the route line, the chips. It now shows that with the frame a focused button has (`Explain._draw_focus`). A control that draws its own focus sets the meta `own_focus_look`.
 - **A on another place goes straight to how he travels.** The place panel's focus lands on the travel reel. Left and right on the d-pad, and the shoulders (L1 and R1, LB and RB on an Xbox pad), turn it; their glyphs take the place of ‹ ›. On that panel the shoulders turn the reel instead of switching back to the map; B goes back to the map. I read "LB/LT" as the two shoulders, since the left trigger is a finger in the fight box *(inferred)*.
 - **A shows on the card in view and on the Travel button,** and A on the reel travels (`ReelPicker.chosen`). With no money for the way, the button is greyed and A does nothing. The legend says "L1 R1 How he travels" and "A Travel".
+- **Since [#836](https://github.com/Deovandski/Sinoi-the-fisherman/issues/836) the triggers turn the reel,** L2 and R2, as they turn every carousel, and L1 and R1 change the panel's tab.
 - **For any screen:** a control can take A itself with `pad_accept() -> bool` (PadInput asks it first) and say where the legend's A goes with `select_spot(glyph)` (Prompts asks it).
 
 ## Hold to play (#541)
 
-Deo's answer to question 4 ("yes!"), and on which games: "It will be good to test the variant of it on these" (the three Ready games). Like Dave the Diver's "Automate button tapping", it's for everyone, touch and controller alike:
+Deo's answer to question 4 ("yes!"), and on which games: "It will be good to test the variant of it on these" (the three Ready games then; Wake Trail left the list in [#588](https://github.com/Deovandski/Sinoi-the-fisherman/issues/588), when it became a snake game a held finger can't steer). Like Dave the Diver's "Automate button tapping", it's for everyone, touch and controller alike:
 
 - **Settings › Accessibility › Hold to play** (off by default). It's kept with the controls, so the save needs no new version, and Reset to default keeps it.
 - **Shake Rub** (`rub`): a finger held down anywhere rubs back and forth by itself, at a good, steady rub. On a phone it stands in for shaking.
-- **Slide Guide and Wake Trail** (`follow`): the held finger glides towards where the game wants it, at 0.9 box widths a second. The player can still steer, and a purple ring shows where the finger plays.
+- **Slide Guide** (`follow`): the held finger glides towards where the game wants it, at 0.9 box widths a second. The player can still steer, and a purple ring shows where the finger plays.
 - The list of games and the glide speed are in `game/data/hold_to_play.json`. `FightStage` does the work, so no game's own script or entry changed, and the Ready lights stay green.
-- Measured (`tests/test_hold_to_play.gd`, a finger held still in a corner for 8 seconds, difficulty 0.4): Shake Rub −0.27 off, +0.84 on; Slide Guide −0.59 off, +0.72 on; Wake Trail −0.60 off, +0.66 on.
+- Measured (`tests/test_hold_to_play.gd`, a finger held still in a corner for 8 seconds, difficulty 0.4): Shake Rub −0.27 off, +0.84 on; Slide Guide −0.59 off, +0.72 on.
 
 ## Sources
 
