@@ -45,7 +45,7 @@ func _refit() -> void:
 	if not is_inside_tree() or has_meta("money_row"):
 		return   # a money button is sized by Money, around its words
 	var shown := atr(text) if auto_translate_mode != Node.AUTO_TRANSLATE_MODE_DISABLED else text
-	var room := get_viewport_rect().size.x - MARGIN - _frames()
+	var room := _room()
 	var want := minf(natural_width(self, shown), room)
 	var asked := custom_minimum_size.x
 	if not is_equal_approx(asked, _own_min) and asked >= want:
@@ -55,18 +55,23 @@ func _refit() -> void:
 		_widen.call_deferred(want)
 
 
-## What the cards it sits in keep for their own frames: a long caption in a
-## card wraps inside it, instead of pushing the card past the screen's edge.
-func _frames() -> float:
-	var w := 0.0
+## The widest it may be: the screen, less a margin and what the cards it sits
+## in keep for their own frames, so a long caption in a card wraps inside it
+## instead of pushing the card past the screen's edge. A column of a set width
+## (the map's town panel) says so in its "column_width" meta.
+func _room() -> float:
+	var frames := 0.0
+	var room := INF
 	var node := get_parent()
 	while node is Control:
+		if node.has_meta("column_width"):
+			room = minf(room, float(node.get_meta("column_width")) - frames)
 		if node is PanelContainer:
-			w += (node as PanelContainer).get_theme_stylebox("panel").get_minimum_size().x
+			frames += (node as PanelContainer).get_theme_stylebox("panel").get_minimum_size().x
 		elif node is MarginContainer:
-			w += node.get_theme_constant("margin_left") + node.get_theme_constant("margin_right")
+			frames += node.get_theme_constant("margin_left") + node.get_theme_constant("margin_right")
 		node = node.get_parent()
-	return w
+	return minf(room, get_viewport_rect().size.x - MARGIN - frames)
 
 
 ## Its width only: its height is TapSizer's.

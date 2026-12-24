@@ -201,6 +201,7 @@ func _ready() -> void:
 	# and changed height, which brought the bar back, and so on forever in
 	# one frame: the game froze (Deo, Tastyleaf to Endlessfog).
 	_box.custom_minimum_size.x = INNER_W
+	_box.set_meta("column_width", INNER_W)   # a long button wraps instead of widening the panel (FitButton)
 	_box.size_flags_horizontal = Control.SIZE_FILL
 	_scroll.add_child(_box)
 
