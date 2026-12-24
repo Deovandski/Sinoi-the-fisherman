@@ -183,6 +183,7 @@ var _mouse_at := Vector2(-1.0, -1.0)   # the mouse on the pad: the CPU takes the
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_to_group("fight_stage")
+	add_to_group(Styles.WEARS)
 	_sounds = Blip.build_all()
 	for i in 4:
 		var player := AudioStreamPlayer.new()
@@ -444,6 +445,13 @@ func land_frame_rect() -> Rect2:
 ## The look in use: this stage's own, else the player's.
 func look_id() -> String:
 	return look if look != "" else Styles.look()
+
+
+## A look or a frame picked in the Wardrobe, seen at once.
+func restyle() -> void:
+	_apply_look()
+	if _overlay != null:
+		_overlay.queue_redraw()
 
 
 ## Dresses the box in its look (issue #576): the look's shader, or for the

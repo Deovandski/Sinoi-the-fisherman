@@ -164,9 +164,15 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			for g in SettingsPanel.GROUPS:
 				if g == "controls":
 					continue   # its own panel, below
+				# The Wardrobe with every look bought, its longest.
+				var had_styles: Variant = save.get("styles", {}).duplicate(true)
+				if g == "wardrobe":
+					save.styles = Styles.new_record()
+					save.styles.owned = Styles.all().map(func(s): return str(s.id))
 				var sp := SettingsPanel.show_for(screen)
 				sp.show_group(g)
 				await _popup(code, "main › Settings › " + str(g), sp)
+				save.styles = had_styles
 			await _popup(code, "main › Money", MoneyInfo.show_for(screen, 18273))
 			await _popup(code, "main › Report issue", ReportPanel.show_for(screen))   # issue #475
 			await _popup(code, "main › Controls", ControlsPanel.show_for(screen))   # issue #528

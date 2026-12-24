@@ -30,18 +30,26 @@ var _cards := {}   # fish id -> its card, for opening at one (issue #290)
 var _debug_quests := {}   # Dev Mode's copy with every quest (#826)
 
 
+var _cover: ColorRect
+var _trim: ReferenceRect
+
+
+## The cover's colours, again when the Wardrobe changes them.
+func restyle() -> void:
+	var skin := Styles.skin("journal")
+	_cover.color = Color(str(skin.get("cover", "0d1b2a")))
+	_trim.border_color = Color(str(skin.get("trim", "3a4466")))
+
+
 func _ready() -> void:
 	theme = UiTheme.build()
 	_from_debug = JournalBack.scene == "res://scenes/debug.tscn"
 	# The tailor's journal cover (#632): its colour behind the pages, and a
 	# trim round the edge.
-	var cover := Styles.skin("journal")
 	var bg := ColorRect.new()
-	bg.color = Color(str(cover.get("cover", "0d1b2a")))
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var trim := ReferenceRect.new()
-	trim.border_color = Color(str(cover.get("trim", "3a4466")))
 	trim.border_width = 1.0
 	trim.editor_only = false
 	trim.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -51,6 +59,10 @@ func _ready() -> void:
 	trim.offset_right = -1
 	trim.offset_bottom = -1
 	add_child(trim)
+	_cover = bg
+	_trim = trim
+	add_to_group(Styles.WEARS)
+	restyle()
 
 	var top := HBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
