@@ -127,7 +127,7 @@ func _let_fly() -> void:
 ## What the lesson's drawn controller does: the stick is the pull, and A
 ## lights as it's let go.
 func pad_lesson(hands: Array) -> Dictionary:
-	var out := {"stick": Vector2.ZERO, "dpad": Vector2.ZERO, "lit": []}
+	var out := {"stick": Vector2.ZERO, "lit": []}
 	if pulling:
 		out.stick = drag / max_drag()
 	for h in hands:

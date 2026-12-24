@@ -208,7 +208,7 @@ func pad_button(button: int, pressed: bool) -> void:
 
 ## What the lesson's drawn controller does: the button of the strand being cut.
 func pad_lesson(hands: Array) -> Dictionary:
-	var out := {"stick": Vector2.ZERO, "dpad": Vector2.ZERO, "lit": []}
+	var out := {"lit": []}
 	for h in hands:
 		if not bool(h.get("down", false)):
 			continue
