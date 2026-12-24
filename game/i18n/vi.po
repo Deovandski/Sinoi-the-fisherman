@@ -1114,6 +1114,9 @@ msgstr "Adrian"
 msgid "Adult Egua"
 msgstr "Egua trưởng thành"
 
+msgid "Again"
+msgstr "Lần nữa"
+
 msgid "AI"
 msgstr "AI"
 
@@ -4678,6 +4681,9 @@ msgstr "Chúc ngủ ngon"
 
 msgid "Good pump!"
 msgstr "Nâng cần đẹp!"
+
+msgid "Good reads"
+msgstr "Đọc đúng"
 
 msgid "Goods"
 msgstr "Hàng hóa"
@@ -9634,6 +9640,10 @@ msgstr "Kệ óng ánh"
 msgid "Shiny!"
 msgstr "Óng ánh!"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "Điện giật! Thả ra!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "Đuổi Soreno"
@@ -10471,6 +10481,10 @@ msgstr "Vuốt chậm dọc thân cá cho đến khi nó yên, rồi hất lên 
 
 msgid "Stuck!"
 msgstr "Kẹt rồi!"
+
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "Choáng"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -12793,13 +12807,13 @@ msgstr "Vật vã"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "Những nữ mạo hiểm giả vây quanh Sinoi: có người nói một gã đang chạy trốn với món đồ chơi của trẻ con. Đó là món quà anh mang về cho Itanema."
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "Những nữ mạo hiểm giả che chở phụ nữ và trẻ em, đôi khi nhầm lẫn. Giải thích được họ tin, và ai biết anh chỉ hỏi thăm Itanema."
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "Những nữ mạo hiểm giả đeo thẻ bài vây quanh Sinoi: có người nói một gã đang chạy trốn với món đồ chơi của trẻ con. Đó là món quà anh mang về cho Itanema."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

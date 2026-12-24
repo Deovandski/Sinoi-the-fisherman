@@ -125,7 +125,7 @@ Phone setup: Settings > About phone > tap Build number 7 times; Developer option
 | # | Decision | Status |
 | --- | --- | --- |
 | 1 | Engine | **Decided:** Godot 4.7 |
-| 2 | Play account type | Open: personal (12 testers x 14 days) or organization (Wizard Deo Solutions, D-U-N-S) |
+| 2 | Play account type | Decided 2026-12-24: an organization account (it needs a D-U-N-S number) |
 | 3 | Support banner placement | Open: always-on banner (likely "Contains ads") or credits/support screen. The pre-production build shows it on the title screen. |
 | 4 | Orientation and hands | **Decided:** portrait; one finger at the start, up to two (index + middle); tablets supported (chapter 02) |
 | 5 | Tone and content rating | Open |
@@ -136,7 +136,7 @@ Phone setup: Settings > About phone > tap Build number 7 times; Developer option
 | 10 | Saves | **Decided:** local saves with JSON export/import (see [SAVE_FORMAT.md](../SAVE_FORMAT.md)). The format may change freely until alpha, and is locked for 1.0, with the lock prepared heading into beta (2026-11-22); since 2026-12-12 saves carry over updates from the Official Alpha (most likely near 0.7 or 0.8), with no migrations before it |
 | 11 | Spoiler limits | Open |
 | 12 | Source code | **Decided:** open source |
-| 13 | Android package name | Proposed: `com.wizarddeo.sinoithefisherman` (permanent after the first Play upload) |
+| 13 | Android package name | Decided 2026-12-24: `com.deovandski.sinoithefisherman` (Deovandski: "have it org be deovandski instead, at least for now"). Permanent after the first Play upload |
 
 ## Risks
 

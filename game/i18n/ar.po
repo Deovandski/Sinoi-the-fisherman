@@ -1124,6 +1124,9 @@ msgstr "أدريان"
 msgid "Adult Egua"
 msgstr "إيغوا بالغة"
 
+msgid "Again"
+msgstr "مرة أخرى"
+
 msgid "AI"
 msgstr "ذكاء اصطناعي"
 
@@ -4873,6 +4876,9 @@ msgstr "تصبح على خير"
 
 msgid "Good pump!"
 msgstr "رفعة جيدة!"
+
+msgid "Good reads"
+msgstr "قراءات صائبة"
 
 msgid "Goods"
 msgstr "بضائع"
@@ -9924,6 +9930,10 @@ msgstr "رف لامع"
 msgid "Shiny!"
 msgstr "لامعة!"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "صدمة! ارفع إصبعك!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "اطرد السورينو"
@@ -10776,6 +10786,10 @@ msgstr "داعب السمكة ببطء على طول جسمها حتى تهدأ�
 
 msgid "Stuck!"
 msgstr "عالق!"
+
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "ذهول"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -13118,13 +13132,13 @@ msgstr "انسحاب"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "مغامرات يحطن بسينوي: قال أحدهم إن رجلًا يهرب بلعبة طفل. إنها الهدية التي يحملها إلى إيتانيما."
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "مغامرات يحمين النساء والأطفال، ويخطئن أحيانًا. شرح الأمر يكسب ثقتهن، ومن تعرفه منهن تسأل عن إيتانيما فقط."
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "مغامرات بقلائد تعريف يحطن بسينوي: قال أحدهم إن رجلًا يهرب بلعبة طفل. إنها الهدية التي يحملها إلى إيتانيما."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

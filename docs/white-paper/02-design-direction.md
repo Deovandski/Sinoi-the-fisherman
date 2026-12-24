@@ -81,8 +81,8 @@ Prototypes of these, plus the modes from issue #1, are in [chapter 04](04-fight-
 ### Lore fish as pattern twists (proposal)
 
 - **Sanbi:** decoy targets (fake lips and tails) that cost progress if tapped.
-- **Ptaina:** ultrasonic stun briefly freezes the box.
-- **Fihi:** shock pulses; fingers must be lifted during a shock.
+- **Ptaina:** ultrasonic stun briefly freezes the box. Built as the fish skill Stun ([chapter 11](11-more-modes.md)).
+- **Fihi:** shock pulses; fingers must be lifted during a shock. Built as the fish skill Shock ([chapter 11](11-more-modes.md)).
 - **Stardew behaviors (mixed, dart, smooth, sinker, floater)** map to path styles.
 
 ## Bait and tackle (direction decided; item list proposed)
@@ -107,7 +107,7 @@ With no seasons deciding which fish bite (the seasons came back on 2026-12-03, i
 | Sonar Bobber | Shows the hooked fish | Previews the next pattern or the species |
 | Quality Bobber | Better fish quality | Better fish quality |
 
-Lore gear on top: for example an insulated line that blocks Fihi shocks, or ear-plugs that cancel Ptaina stuns.
+No gear against the Fihi's shock or the Ptaina's stun (an insulated line and ear-plugs, once proposed here): cut on 2026-12-24, when the two skills were approved.
 
 ## Rods, reels and tackle (decided 2026-12-02; built 2026-12-04)
 

@@ -1114,6 +1114,9 @@ msgstr "เอเดรียน"
 msgid "Adult Egua"
 msgstr "เอกัวโต"
 
+msgid "Again"
+msgstr "อีกครั้ง"
+
 msgid "AI"
 msgstr "AI"
 
@@ -4678,6 +4681,9 @@ msgstr "ราตรีสวัสดิ์"
 
 msgid "Good pump!"
 msgstr "ยกคันสวย!"
+
+msgid "Good reads"
+msgstr "อ่านถูก"
 
 msgid "Goods"
 msgstr "สินค้า"
@@ -9634,6 +9640,10 @@ msgstr "ชั้นวางแวววาว"
 msgid "Shiny!"
 msgstr "แวววาว!"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "ช็อต! ปล่อย!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "ไล่โซเรโน"
@@ -10471,6 +10481,10 @@ msgstr "ลูบตัวปลาช้าๆ ไปตามลำตัว�
 
 msgid "Stuck!"
 msgstr "ติดแล้ว!"
+
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "มึนงง"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -12793,13 +12807,13 @@ msgstr "ลงแดง"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "นักผจญภัยหญิงกลุ่มหนึ่งล้อมซีนอยไว้ มีคนบอกว่าผู้ชายคนหนึ่งวิ่งหนีไปพร้อมของเล่นของเด็ก มันคือของขวัญที่เขาจะเอากลับไปให้อิตาเนมา"
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "นักผจญภัยหญิงที่คอยดูแลผู้หญิงและเด็ก บางทีก็เข้าใจผิด อธิบายตัวเองแล้วจะได้ความไว้ใจ และคนที่รู้จักเขาจะแค่ถามถึงอิตาเนมา"
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "นักผจญภัยหญิงห้อยป้ายชื่อล้อมซีนอยไว้ มีคนบอกว่าผู้ชายคนหนึ่งวิ่งหนีไปพร้อมของเล่นของเด็ก มันคือของขวัญที่เขาจะเอากลับไปให้อิตาเนมา"
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

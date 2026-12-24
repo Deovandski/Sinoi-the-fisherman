@@ -135,7 +135,7 @@ def main() -> None:
         cmd = [str(gradlew), "--no-daemon", "-q", "--write-verification-metadata", "sha256",
                "validateJavaVersion", "assembleStandardDebug", "assembleStandardRelease",
                "-p", str(build), f"-Paddons_directory={ROOT / 'game' / 'addons'}",
-               "-Pexport_package_name=com.wizarddeo.sinoithefisherman", "-Pexport_enabled_abis=armeabi-v7a|arm64-v8a",
+               "-Pexport_package_name=com.deovandski.sinoithefisherman", "-Pexport_enabled_abis=armeabi-v7a|arm64-v8a",
                f"-Pplugins_local_binaries={AAR_OUT}", "-Pplugins_remote_binaries=", "-Pplugins_maven_repos=",
                "-Pperform_zipalign=true", "-Pperform_signing=false", "-Pcompress_native_libraries=false"]
         subprocess.run(cmd, cwd=build, check=True)

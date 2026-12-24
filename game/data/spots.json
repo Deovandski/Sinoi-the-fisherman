@@ -2,7 +2,7 @@
 	"_about": [
 		"Fishing spots and the boats Sinoi fishes from (proposal, issue #43; docs/white-paper/07-fishing-scene.md).",
 		"Each spot is a background, 180 x 400 in layers, from the #HusbandOutWorld world map; 'art' is the path without '_<layer>.png' (tools/mock_art.py draws the placeholders).",
-		"'boat' is how Sinoi fishes there: from the shore, or one of the boats, which he buys as he earns more.",
+		"'boat' is how Sinoi fishes there: from the shore, or one of the boats. The spot sets the boat; he never buys one (Deovandski, 2026-12-24).",
 		"'regions' lists the fish regions (fish.json) shown at this spot in the test screens, until issue #29 decides which fish live where.",
 		"Names go through tr().",
 		"Every fishing place has its own background (issue #838, Deovandski: \"we need to add a background for every fishing location\"), drawn as placeholders from the World Lore's map and his words (docs/art/backgrounds-proposal.md); the three lighthouse villages share one base. waterfall_upper is Waterfall's Upper Docks, its second fishing zone (issue #848).",

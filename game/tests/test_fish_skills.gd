@@ -5,7 +5,8 @@ extends SceneTree
 ## section gets its skill, a skill waits for its difficulty, Heat Bloom drains
 ## only with a finger in the boil, Stillwater and Flash School come in bursts,
 ## Tremor shakes and stays off with Generous timing or Reduce flashing and
-## motion.
+## motion. The Fihi's Shock warns, then costs a finger left on the box; the
+## Ptaina's Stun freezes the game, and Generous timing turns it off.
 
 var _failures := 0
 
@@ -18,13 +19,15 @@ func _init() -> void:
 	_test_heat_bloom_drains_in_the_boil()
 	_test_bursts()
 	_test_tremor_and_settings()
+	_test_shock()
+	_test_stun()
 	if _failures == 0:
 		print("FISH SKILLS OK")
 	quit(1 if _failures > 0 else 0)
 
 
 func _test_data() -> void:
-	for id in ["stillwater", "flash_school", "heat_bloom", "tremor"]:
+	for id in ["stillwater", "flash_school", "heat_bloom", "tremor", "shock", "stun"]:
 		_check(FishSkill.exists(id), "%s is in fish_skills.json" % id)
 	_check(FishSkill.make("") == null and FishSkill.make("rusiara_song") == null, "no skill, or an unknown one, makes nothing")
 	for f in FishCatalog.entries():
@@ -45,7 +48,7 @@ func _skill_of(fish_id: String) -> String:
 
 
 func _test_fish_have_their_skills() -> void:
-	var want := {"luchuka": "stillwater", "hash_luchuka": "stillwater", "sabala": "flash_school", "salauo": "heat_bloom", "hash_salauo": "heat_bloom", "bagnazu": "tremor", "hash_bagnazu": "tremor"}
+	var want := {"luchuka": "stillwater", "hash_luchuka": "stillwater", "sabala": "flash_school", "salauo": "heat_bloom", "hash_salauo": "heat_bloom", "bagnazu": "tremor", "hash_bagnazu": "tremor", "fihi": "shock", "hash_fihi": "shock", "ptaina": "stun"}
 	for fish_id in want:
 		_check(_skill_of(fish_id) == want[fish_id], "%s has %s (Fauna.md)" % [fish_id, want[fish_id]])
 
@@ -108,6 +111,44 @@ func _test_tremor_and_settings() -> void:
 	_check(not s.active(1.0), "and so does Reduce flashing and motion")
 	AccessSettings.calm = false
 	_check(FishSkill.make("stillwater").active(1.0), "the other skills stay on")
+
+
+## A shock warns first; a finger on the box when it lands takes it, once.
+func _test_shock() -> void:
+	var one := func(on_warn: bool, on_shock: bool) -> float:
+		var s := FishSkill.make("shock")
+		while s.burst <= 0.0:
+			s.step(1.0 / 60.0, 1.0, {}, 120.0)
+		var lost := 0.0
+		while s.burst > 0.0:
+			var down := on_shock if s.shocks() else on_warn
+			lost += s.step(1.0 / 60.0, 1.0, {0: Vector2(60, 60)} if down and s.burst > 1.0 / 30.0 else {}, 120.0)
+		return lost
+	var hit := -float(FishSkill.data().skills.shock.hit)
+	_check(is_equal_approx(one.call(true, true), hit), "a finger left on the box takes the shock, once")
+	_check(one.call(false, false) == 0.0, "a lifted one doesn't")
+	var s := FishSkill.make("shock")
+	while s.burst <= 0.0:
+		s.step(1.0 / 60.0, 1.0, {}, 120.0)
+	var warned := 0.0
+	while not s.shocks():
+		warned += 1.0 / 60.0
+		s.step(1.0 / 60.0, 1.0, {0: Vector2(60, 60)}, 120.0)
+	_check(absf(warned - float(s.rules.warn)) < 0.05, "it warns for %.1f s first (%.2f)" % [float(s.rules.warn), warned])
+
+
+## A stun freezes the game while it lasts, and only then.
+func _test_stun() -> void:
+	var s := FishSkill.make("stun")
+	_check(not s.freezes(), "no freeze before the hum")
+	var frozen := 0
+	for i in 60 * 30:
+		s.step(1.0 / 60.0, 1.0, {}, 120.0)
+		frozen += 1 if s.freezes() else 0
+	_check(frozen >= 60 and frozen < 60 * 8, "it freezes the game now and then (%d frames in 30 s)" % frozen)
+	AccessSettings.generous = true
+	_check(not s.active(1.0), "Generous timing turns Stun off")
+	AccessSettings.generous = false
 
 
 func _check(ok: bool, what: String) -> void:

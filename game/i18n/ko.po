@@ -1114,6 +1114,9 @@ msgstr "아드리안"
 msgid "Adult Egua"
 msgstr "어른 에구아"
 
+msgid "Again"
+msgstr "다시"
+
 msgid "AI"
 msgstr "AI"
 
@@ -4678,6 +4681,9 @@ msgstr "잘 자요"
 
 msgid "Good pump!"
 msgstr "좋은 펌핑!"
+
+msgid "Good reads"
+msgstr "잘 읽은 횟수"
 
 msgid "Goods"
 msgstr "물건"
@@ -9634,6 +9640,10 @@ msgstr "반짝이는 진열장"
 msgid "Shiny!"
 msgstr "반짝이!"
 
+#. data/fish_skills.json: shock.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Shock! Let go!"
+msgstr "전기 충격! 놓으세요!"
+
 #. data/land_games.json: shoo_the_soreno.name (a land game: Sinoi off the line)
 msgid "Shoo the Soreno"
 msgstr "소레노 쫓아내기"
@@ -10471,6 +10481,10 @@ msgstr "물고기 몸을 따라 천천히 쓰다듬어 진정시킨 뒤, 위로 
 
 msgid "Stuck!"
 msgstr "갇혔어요!"
+
+#. data/fish_skills.json: stun.name (a fish's skill in the World Lore, Fauna.md: plain words, translated)
+msgid "Stun"
+msgstr "기절"
 
 #. data/calendar.json: season
 msgid "Summer"
@@ -12793,13 +12807,13 @@ msgstr "금단"
 msgid "Wizard Deo Solutions"
 msgstr "Wizard Deo Solutions"
 
+#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
+msgid "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
+msgstr "여성 모험가들이 시노이를 에워싼다. 어떤 남자가 아이 장난감을 들고 도망친다는 말을 들었단다. 그건 그가 이타네마에게 가져가는 선물이다."
+
 #. data/road_events.json: standing.factions.pps.about (what standing with them does, in the Journal)
 msgid "Women adventurers who look out for women and children, and sometimes get it wrong. Explaining himself earns their trust, and the ones who know him just ask after Itanema."
 msgstr "여자와 아이들을 지키는 여성 모험가들, 가끔은 잘못 판단한다. 해명하면 신뢰를 얻고, 아는 사이면 이타네마 안부만 묻는다."
-
-#. data/road_events.json: pps.text (an event on the road; kid friendly, plain words)
-msgid "Women adventurers with dog tags surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema."
-msgstr "인식표를 단 여성 모험가들이 시노이를 에워싼다. 어떤 남자가 아이 장난감을 들고 도망친다는 말을 들었단다. 그건 그가 이타네마에게 가져가는 선물이다."
 
 #, c-format
 msgid "Won %d Lost %d Streak %d Lv %.1f"

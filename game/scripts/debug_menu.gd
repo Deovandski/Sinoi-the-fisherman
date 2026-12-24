@@ -212,6 +212,8 @@ func _games() -> void:
 	_column.add_child(_go(tr("Land games"), "res://scenes/land_test.tscn"))
 	_wide_frame()
 	_column.add_child(_go(tr("Road events"), "res://scenes/road_test.tscn"))
+	# Read the Water and the float after it, over and over (issue #1068).
+	_column.add_child(_go(tr("Read the water"), "res://scenes/water_test.tscn"))
 	# The fishing spots through a whole day, with no fight (issue #824).
 	_column.add_child(_go(tr("Background & Day/Night Cycle"), "res://scenes/scenery_test.tscn"))
 	# Which fish each fish game plays in, and in which section (#616).
