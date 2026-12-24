@@ -2326,6 +2326,9 @@ msgstr "ตรงกลางกับขอบพร้อมกัน!"
 msgid "Champion"
 msgstr "แชมป์"
 
+msgid "Change the looks bought at the tailors here, on any screen."
+msgstr "เปลี่ยนหน้าตาที่ซื้อจากร้านช่างตัดเสื้อได้ที่นี่ จากทุกหน้าจอ"
+
 msgid "Characters"
 msgstr "ตัวละคร"
 
@@ -7215,6 +7218,9 @@ msgstr "ไม่มีขยะในเป้"
 msgid "No legend landed in time."
 msgstr "ไม่ได้ปลาในตำนานทันเวลา"
 
+msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
+msgstr "ยังไม่ได้ซื้อหน้าตาใหม่เลย ช่างตัดเสื้อมีขายในเมืองส่วนใหญ่ ซื้อแล้วจะมาอยู่ที่นี่"
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "ยังไม่มีรูปเลย ถ่ายสักรูปจากหน้าของปลาในบันทึกการตกปลาด้วยกล้อง"
 
@@ -8843,6 +8849,13 @@ msgstr "ทาบนเหยื่อแล้ว: เรืองแสงเ�
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "เถายาง"
+
+msgid "Rumble shakes your controller for a bite, a snapped line and a catch."
+msgstr "จอยจะสั่นเมื่อปลากินเบ็ด สายขาด และจับปลาได้"
+
+#, c-format
+msgid "Rumble: %s"
+msgstr "การสั่น: %s"
 
 msgid "Run"
 msgstr "เริ่ม"
@@ -12430,6 +12443,9 @@ msgstr "นักพเนจร"
 
 msgid "Want a language added?"
 msgstr "อยากให้เพิ่มภาษาไหม?"
+
+msgid "Wardrobe"
+msgstr "ตู้เสื้อผ้า"
 
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"

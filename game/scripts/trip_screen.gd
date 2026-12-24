@@ -791,6 +791,7 @@ func _start_bite() -> void:
 	var rules: Dictionary = TimeKeeper.rules().get("bite_watch", {})
 	var window := float(rules.get("generous_window" if AccessSettings.generous else "window", 4.0))
 	Sound.play("bite")
+	PadInput.buzz("bite")
 	_float_watch.helpers = BiteWatch.helps(_save)
 	_float_watch.bite(window / maxf(AccessSettings.game_speed, 0.1))
 
@@ -930,6 +931,7 @@ func _bite(hooked := false, quick := false) -> void:
 		Sound.play("shock")
 	elif not hooked:
 		Sound.play("bite")
+		PadInput.buzz("bite")
 	SaveManager.save_local()
 	_refresh()
 	var left := int(_save.play.energy)
@@ -977,6 +979,7 @@ func _on_changed(amount: float) -> void:
 			if bool(_fight.fish.get("line", false)):   # the line snapped (#737): it's lost
 				Lines.clear(_save, _trip)
 				SaveManager.save_local()
+				PadInput.buzz("snap")
 				_escaped(tr("The line snapped!"), false)
 				return
 			_escaped(tr("It got away"))
@@ -1004,6 +1007,7 @@ func _snap(fish: Dictionary) -> void:
 	SaveManager.save_local()
 	_refresh()
 	Sound.play("escape")
+	PadInput.buzz("snap")
 	_stage.held = true
 	_scene.escaped()
 	var need := Gear.weight_rank(Gear.fish_weight(fish))
@@ -1073,6 +1077,7 @@ func _on_caught() -> void:
 	SaveManager.save_local()
 	_stage.time_left = -1.0
 	_stage.play_sound("catch")
+	PadInput.buzz("catch")
 	Sound.play("fanfare")
 	Sound.play("splash")
 	_stage.held = true
@@ -1205,6 +1210,7 @@ func _on_junk(item: Dictionary) -> void:
 	var place := str(_trip.get("place", ""))
 	_stage.time_left = -1.0
 	_stage.play_sound("catch")
+	PadInput.buzz("catch")
 	Sound.play("fanfare" if treasure else "splash")
 	_stage.held = true
 	_scene.locked = true
@@ -1276,6 +1282,7 @@ func _net_haul(first: Dictionary, xp: int, levels: int) -> void:
 	_refresh()
 	_stage.time_left = -1.0
 	_stage.play_sound("catch")
+	PadInput.buzz("catch")
 	Sound.play("fanfare")
 	Sound.play("splash")
 	_stage.held = true
@@ -1459,6 +1466,7 @@ func _line_haul() -> void:
 		return
 	_catch = _haul[0]
 	_stage.play_sound("catch")
+	PadInput.buzz("catch")
 	Sound.play("fanfare")
 	var lines: Array = [", ".join(names)]
 	if levels > 0:

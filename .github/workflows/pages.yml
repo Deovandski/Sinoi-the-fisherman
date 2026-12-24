@@ -220,6 +220,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/shop_tabs.tscn 2>&1 | tee /tmp/shoptabs.log
           ! grep -q "SCRIPT ERROR" /tmp/shoptabs.log
           grep -q "SHOP TABS OK" /tmp/shoptabs.log
+          # The Wardrobe in Settings: looks changed over any screen, a trip included.
+          ~/godot/godot --headless --path game res://tests/wardrobe.tscn 2>&1 | tee /tmp/wardrobe.log
+          ! grep -q "SCRIPT ERROR" /tmp/wardrobe.log
+          grep -q "WARDROBE OK" /tmp/wardrobe.log
           # Every screen for a controller: it starts on something that doesn't leave.
           ~/godot/godot --headless --path game res://tests/first_press.tscn 2>&1 | tee /tmp/firstpress.log
           ! grep -q "SCRIPT ERROR" /tmp/firstpress.log

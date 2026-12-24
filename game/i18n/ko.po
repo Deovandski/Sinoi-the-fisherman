@@ -2326,6 +2326,9 @@ msgstr "가운데와 가장자리를 동시에!"
 msgid "Champion"
 msgstr "챔피언"
 
+msgid "Change the looks bought at the tailors here, on any screen."
+msgstr "재단사에게 산 모습을 어느 화면에서든 여기서 바꿀 수 있어요."
+
 msgid "Characters"
 msgstr "캐릭터"
 
@@ -7215,6 +7218,9 @@ msgstr "가방에 쓰레기가 없어요."
 msgid "No legend landed in time."
 msgstr "기한 안에 전설을 낚지 못했다."
 
+msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
+msgstr "아직 산 모습이 없어요. 대부분의 마을에서 재단사가 팔고, 사면 여기에 나와요."
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "아직 사진이 없어요. 일지의 물고기 페이지에서 카메라로 한 장 찍어 보세요."
 
@@ -8843,6 +8849,13 @@ msgstr "루어에 발랐다: 구애하는 호타솔처럼 빛난다. 호타솔�
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "고무 덩굴"
+
+msgid "Rumble shakes your controller for a bite, a snapped line and a catch."
+msgstr "입질이 올 때, 줄이 끊어질 때, 물고기를 잡을 때 컨트롤러가 진동해요."
+
+#, c-format
+msgid "Rumble: %s"
+msgstr "진동: %s"
 
 msgid "Run"
 msgstr "실행"
@@ -12430,6 +12443,9 @@ msgstr "방랑자"
 
 msgid "Want a language added?"
 msgstr "언어를 추가하고 싶나요?"
+
+msgid "Wardrobe"
+msgstr "옷장"
 
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"

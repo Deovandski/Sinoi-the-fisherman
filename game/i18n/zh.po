@@ -2326,6 +2326,9 @@ msgstr "中心和边缘同时按！"
 msgid "Champion"
 msgstr "冠军"
 
+msgid "Change the looks bought at the tailors here, on any screen."
+msgstr "在裁缝铺买的样式，在任何画面都能来这里更换。"
+
 msgid "Characters"
 msgstr "角色"
 
@@ -7215,6 +7218,9 @@ msgstr "背包里没有垃圾。"
 msgid "No legend landed in time."
 msgstr "没能及时钓到传说鱼。"
 
+msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
+msgstr "还没买过样式。大多数城镇的裁缝都有卖，买了就会出现在这里。"
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "还没有照片。在日志里鱼的页面用相机拍一张。"
 
@@ -8843,6 +8849,13 @@ msgstr "抹在拟饵上：它像求偶的霍塔索尔一样发光。吃霍塔索
 #. data/junk.json: junk_rubbery_vine.name (junk or treasure from the World Lore)
 msgid "Rubbery Vine"
 msgstr "橡胶藤"
+
+msgid "Rumble shakes your controller for a bite, a snapped line and a catch."
+msgstr "鱼咬钩、断线和钓到鱼时，手柄会震动。"
+
+#, c-format
+msgid "Rumble: %s"
+msgstr "手柄震动：%s"
 
 msgid "Run"
 msgstr "开始"
@@ -12430,6 +12443,9 @@ msgstr "漫游者"
 
 msgid "Want a language added?"
 msgstr "想要添加一种语言？"
+
+msgid "Wardrobe"
+msgstr "衣橱"
 
 #. data/inns.json: names.Blood.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Warm Ash Hostel"
