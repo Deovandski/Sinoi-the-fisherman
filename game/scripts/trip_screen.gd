@@ -361,7 +361,13 @@ func _refresh() -> void:
 	var water := tr(zone) if zone != "" else (spot_name if spot_name != "" else Travel.kind_name(str(_trip.get("kind", ""))))
 	# No Day or Night (#672): the chips' sun or moon and the Time Keeper say it.
 	_title.text = "%s · %s · %s" % [place, water, Weather.label(_weather())]
-	_bag_button.text = tr("Bag %d/%d") % [_bag.used_cells(), _bag.size.x * _bag.size.y]
+	var cells := [_bag.used_cells(), _bag.size.x * _bag.size.y]
+	if AccessSettings.large_text:
+		# The word doesn't fit beside the rest of the row then: its picture does.
+		_bag_button.icon = HudIcons.icon("backpack")
+		_bag_button.text = "%d/%d" % cells
+	else:
+		_bag_button.text = tr("Bag %d/%d") % cells
 	var bites := Food.bites(_bag)
 	_eat_button.visible = bites > 0
 	_eat_button.text = tr("Eat %d") % bites

@@ -24,7 +24,7 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 
 - **One engine.** A land game runs on its **engine**, with its own name, hint (written about Sinoi or his boat) and tuning. A land game's `tuning` replaces the engine's values for that game only, so the two kinds are tuned apart (a test checks it).
 - **Land engines only** ([#733](https://github.com/Deovandski/Sinoi-the-fisherman/issues/733); Deovandski approved it on 2026-12-13): every land game runs on a `land_only` engine, never on a fish game. See "Land-only engines" below.
-- **The sea counts as "land" here** *(Claude's proposal, waiting for Deo)*: a land game is anything off the line, so a boat outrunning smugglers is a land game too.
+- **The sea counts as "land" here** (Claude's proposal; Deovandski said yes on 2026-12-24): a land game is anything off the line, so a boat outrunning smugglers is a land game too.
 - **The same touch rules** bind both: touch first, at most two fingers, one-handed at the start.
 
 ## The first six land games
@@ -39,7 +39,7 @@ Why *(inferred)*: the road escapes ([#253](https://github.com/Deovandski/Sinoi-t
 | Ride the Swell | Wave Ride (Swell Ride since #733) | ~~Ptaina~~ (Steer Past the Ptaina since #768), smugglers |
 | Into the School | Net Sweep (Net Haul since #733) | A huge school ([#375](https://github.com/Deovandski/Sinoi-the-fisherman/issues/375)) |
 
-The names and hints are Claude's first draft *(waiting for Deo)*.
+The names and hints are Claude's, and Deovandski is fine with them (2026-12-24).
 
 ## Land-only engines ([#733](https://github.com/Deovandski/Sinoi-the-fisherman/issues/733))
 
@@ -48,7 +48,7 @@ Every land game felt like fishing with a new name, because each ran on a fish ga
 - **Seven fish games moved to land:** Crab Thieves, Current Crossing, Tap Tempo, River Run, Beat Notes, Reef Slide and Spinning Snag are `land_only` in `fight_modes.json`. No fish plays them any more (the fish that did got other fish games, listed in [chapter 06](06-fish-fights.md)). Sneak Across, Dodge the Herd and Scare Them Off keep them as engines, and so do the craft games on them (Braid the Rope, Bind the Brush and Roast the Beans on Tap Tempo, Salt It on Beat Notes, Tie the Charm on Spinning Snag). The festival games, Shoo the Soreno and the cave crawl they're meant for are their own tickets.
 - **Land copies:** Run for It, Duck and Dodge, Into the School and Ride the Swell ran on fish games that stay on the line, so each now runs on a copy of its fish game: Trail Climb (Leap Run), Side Step (Deep Drop, gone with Duck and Dodge in #761), Net Haul (Net Sweep) and Swell Ride (Wave Ride). A copy has the same code and tuning but its own entry (`copy_of`), so it's tuned, locked and listed apart; its controller, mouse, Hold to play and accessibility settings follow the original (`FightCatalog.base()`), so it plays the same. A copy is replaced when its land ticket brings a game of its own.
 - **Their own look:** a copy's box shows its `ground` instead of the water (earth for Trail Climb and Side Step, a grey-green sea for Net Haul, a storm sea for Swell Ride). On the LCD and glowing looks the screen leans that way (`ground_lcd` on a pale LCD), so a land game reads at a glance as not fishing.
-- **The wide frame** (behind a switch: Dev Mode › Games › **Wide frame**, off by default, kept on the device in `user://debug.json`): land and craft games sit on a patch of trodden ground that breaks out past the fight box on both sides and takes in the meter, with grass along its top and stakes at its corners, in place of the tailor's frame (`BoxFrame.draw_land()`). Whether to turn it on for everyone is Deo's call after playing it.
+- **The wide frame** (behind a switch: Dev Mode › Games › **Wide frame**, off by default, kept on the device in `user://debug.json`): land and craft games sit on a patch of trodden ground that breaks out past the fight box on both sides and takes in the meter, with grass along its top and stakes at its corners, in place of the tailor's frame (`BoxFrame.draw_land()`). Whether to turn it on for everyone is still open: Deovandski tries it in Dev Mode first (2026-12-24).
 
 ## Three more games move to land ([#1029](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1029))
 
@@ -161,7 +161,7 @@ Steering the boat when the compass is no help: in a sea fog, or near a Ptaina, w
 - **What tells the way:** the **lighthouse** flashes every couple of seconds, ahead of the bow when the course is right and to the side it's off by, dimmer in thicker fog. The **surf** on the rocks near the boat sounds ("surf", a new sound, captioned "Surf nearby" for Sound cues on screen), louder and quicker the closer they are, and for a player with the sound off, white breakers show on that side (the ticket's visual twin). The **compass** in the corner wanders, no help, as the ticket asks.
 - **Two land games on it:** **Fog Navigation** for the sea fog's "Steer through it!" (it took the fog from Sneak Across): won, he arrives without losing time; lost, a day and an energy bar. **Steer Past the Ptaina** for the Ptaina's "Take the wheel!" (it took the Ptaina from Ride the Swell): thin fog and a plainer light, but the bow is harder to hold and the compass spins; won, 2 XP; lost, 2 energy.
 - Harder: thicker fog, fewer flashes, a stronger current, a narrower lane. The CPU, which steers towards where it last saw the light and away from the surf, wins most crossings on the road's difficulty and from 1 in 16 (skill 0) to 16 in 16 (skill 10) at the hardest *(the numbers are Claude's first guess)*.
-- The sea counts as land here, as Patch the Boat already has it; the question is still open in "Land and fishing, split" above.
+- The sea counts as land here, as in Patch the Boat.
 
 ## Egua Gait ([#748](https://github.com/Deovandski/Sinoi-the-fisherman/issues/748))
 
@@ -283,5 +283,5 @@ The results last until the screen closes; they aren't saved. The Debug menu is n
 
   ![The six land games with their markers: Run for It, Dodge the Herd, Sneak Across, Scare Them Off (a beast's shadow), Duck and Dodge, Ride the Swell (the skiff).](img/2026-12-04-land-heroes.png)
 - ~~**Land-only engines:** a game that makes no sense on a line (a market haggle, a festival game) can be added as a land game without being a fish mode. It needs its own engine.~~ Done in [#733](https://github.com/Deovandski/Sinoi-the-fisherman/issues/733): see "Land-only engines" above.
-- **Stats and achievements kept apart,** such as "Escape the Blue Wozens 10 times".
+- **Stats and achievements kept apart,** such as "Escape the Blue Wozens 10 times": part of the achievement rebalance at 0.6 ([#961](https://github.com/Deovandski/Sinoi-the-fisherman/issues/961); Deovandski, 2026-12-24).
 - ~~**A `road` music vibe** for the journey and the land games, from Deo's tracks.~~ The road plays the inn's group since [#485](https://github.com/Deovandski/Sinoi-the-fisherman/issues/485).

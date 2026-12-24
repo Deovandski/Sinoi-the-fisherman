@@ -68,18 +68,18 @@ What code-drawn mocks are good for: sizes, silhouettes, poses, timing, layering,
 
 **Ideas for more personality (not built):** chewing Steen faster as a fight gets close; wiping his brow on long fights; a small nod at a streak of 5; wide eyes when a rare fish bites; dozing off if the player leaves him idle; a glance up when the Winga messenger flies in.
 
-## Where Sinoi fishes from: shore and boats (proposal)
+## Where Sinoi fishes from: shore and boats
 
-He starts on the shore and buys boats as he earns pearls; each boat reaches water the last can't. **Prices and how much each boat carries are to be figured out later** (Deovandski, 2026-12-02).
+**The spot sets the boat** (decided 2026-12-24, Deovandski). Every spot comes with the way he fishes there: from the shore, a rowboat on lakes, a skiff off the coast, the Sanbi fishing boat at Endlessfog (`boat` in `spots.json`). He never buys one: the trip's fee covers it, with more for an ocean zone farther out. The first plan had him buy bigger boats as he earned; bags, nets and gear already give him plenty to save up for. Boats add no room either (Deovandski, 2026-12-18: "let's ignore capacity. Backpack takes care of that").
 
 | Vantage | Mock size | Reaches | Notes |
 | --- | --- | --- | --- |
-| **From the shore** | (part of the spot) | Docks, banks, rocks | Free; where everyone starts |
+| **From the shore** | (part of the spot) | Docks, banks, rocks | Where everyone starts |
 | **Rowboat** | 44 x 16 | Lakes, rivers, near the shore | An oar resting across it |
 | **Sail skiff** | 72 x 52 | Bays, along the coast | Mast and sail behind Sinoi |
 | **Sanbi fishing boat** | 104 x 60 | The open sea and the islands | Cabin, chimney, net boom, a Sanbi fish badge; Sanbi is the fishing hub ("As Sanbi became a hub for fishing, boat repairs became necessary": World Lore, Professions) |
 
-Each boat is two layers: **back** (mast, sail, cabin; behind Sinoi) and **front** (the hull, over his legs, so he stands *in* it), plus a JSON `stand` point for his feet. The bottom row is the waterline; code bobs the boat a pixel. In Dredge the boat's hold is where everything goes: whether a boat adds room is part of that later decision.
+Each boat is two layers: **back** (mast, sail, cabin; behind Sinoi) and **front** (the hull, over his legs, so he stands *in* it), plus a JSON `stand` point for his feet. The bottom row is the waterline; code bobs the boat a pixel.
 
 ![Sinoi in the rowboat, the sail skiff and the Sanbi fishing boat.](../art/mock/boats.png)
 
@@ -186,7 +186,7 @@ Everything is in `game/assets/placeholder/`, drawn at 1x by `python3 tools/mock_
 - **Palette: ENDESGA 32.**
 - **Day and night** replaces "a fixed time of day per spot": each spot needs a night look.
 - **Throwing back pays nothing**; it's for making room.
-- **Boats: prices and capacity later.**
+- **Boats:** nothing to buy and no room added (settled 2026-12-18 and 2026-12-24, [above](#where-sinoi-fishes-from-shore-and-boats)).
 - **The world map in the game**, travel by circles from Sanbi ([issue #47](https://github.com/Deovandski/Sinoi-the-fisherman/issues/47)). Lukewarm Lake is the lake by Flatland (Deovandski, 2026-12-02); see [chapter 09](09-world-map.md).
 
 ## Open questions
