@@ -55,6 +55,10 @@
   "en": "it writes every copy: pages, the game's data, the app's manifest",
   "t": "ia menulis setiap salinan: halaman, data game, manifes aplikasi"
  },
+ "171e736ee531": {
+  "en": "Towns from one map",
+  "t": "Kota dari satu peta"
+ },
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "di branch-nya sendiri, dengan tes"
@@ -103,6 +107,10 @@
   "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
   "t": "Pemain CPU menguji minigame (issue #333): pada setiap perubahan, ia memainkan setiap minigame di tiga tingkat kesulitan dan tiga tingkat keahlian, sebagai pertarungan sungguhan melawan waktu. Build gagal jika keahlian lebih tinggi menangkap lebih sedikit, dan ia menunjukkan game mana yang bahkan pemain jago tidak bisa menangkan tepat waktu, supaya penyeimbangan dimulai dari angka, bukan tebakan. Pemain yang sama memainkan pratinjau di kartu pembuka setiap minigame."
  },
+ "28e000ec679c": {
+  "en": "The lore says there's an embassy on the corner. The game says that an embassy gives loans. So the same town fits two different games.",
+  "t": "Lore mengatakan ada kedutaan di sudut jalan. Game mengatakan bahwa kedutaan memberi pinjaman. Jadi kota yang sama cocok untuk dua game yang berbeda."
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Lima belas bahasa"
@@ -114,6 +122,10 @@
  "30d7e58d235b": {
   "en": "Test scripts",
   "t": "Skrip tes"
+ },
+ "313c72cde53b": {
+  "en": "A type for each style",
+  "t": "Satu jenis untuk setiap gaya"
  },
  "31a14db32a64": {
   "en": "Opening the installed game",
@@ -175,6 +187,10 @@
   "en": "A new game",
   "t": "Permainan baru"
  },
+ "3da31e24aa84": {
+  "en": "Every town whole?",
+  "t": "Setiap kota lengkap?"
+ },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
   "t": "hanya jika cocok dengan checksum yang disimpan di repositori, lalu disimpan di cache di antara run"
@@ -203,6 +219,14 @@
   "en": "Export the web game",
   "t": "Ekspor game web"
  },
+ "4903bc4803f3": {
+  "en": "This game pulls it",
+  "t": "Game ini menariknya"
+ },
+ "4c568a56a92f": {
+  "en": "a workflow brings it into HusbandOutWorld in a pull request",
+  "t": "sebuah workflow membawanya ke HusbandOutWorld lewat pull request"
+ },
  "4d9e82585dc4": {
   "en": "Anyone can open an issue or a pull request. When someone other than Deo proposes a change, it's flagged for Deo to talk with them first, and nobody runs its code until he has reviewed it himself. It's a safety rule for a project where agents write code: a proposal can't slip something into the game, or onto anyone's computer, unread.",
   "t": "Siapa pun boleh membuka issue atau pull request. Saat orang selain Deo mengusulkan perubahan, usulan itu ditandai agar Deo berbicara dulu dengan orangnya, dan tak seorang pun menjalankan kodenya sampai ia sendiri meninjaunya. Ini aturan keamanan untuk proyek yang kodenya ditulis agen: sebuah usulan tidak bisa menyusupkan apa pun ke dalam game, atau ke komputer siapa pun, tanpa dibaca."
@@ -214,6 +238,10 @@
  "513a304a2788": {
   "en": "no \"update ready\" prompt",
   "t": "tanpa pesan \"pembaruan siap\""
+ },
+ "515b54eba15c": {
+  "en": "Sinoi walks through it",
+  "t": "Sinoi berjalan di dalamnya"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -235,6 +263,10 @@
   "en": "The translated sites",
   "t": "Situs terjemahan"
  },
+ "5b8079bd07b7": {
+  "en": "A pull request, never a push",
+  "t": "Pull request, bukan push"
+ },
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "di bawah arahan Deo, satu issue dan satu pull request setiap kali"
@@ -242,6 +274,10 @@
  "5de5ccbb4729": {
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "Setiap teks muat di ponsel paling sempit, dalam setiap bahasa. Paragraf pindah baris; judul atau baris status mengecil satu ukuran, lalu pindah baris; kata-kata pada tombol pindah baris dan tombolnya jadi lebih tinggi; sederet tombol turun ke baris kedua; dan uang dalam kalimat pindah baris bersama koinnya. Tidak ada yang terpotong dan tidak ada yang berakhir dengan \"...\". Sebuah tes membuka setiap layar dan pop-up-nya dalam setiap bahasa pada lebar paling sempit dan menggagalkan build bila teks keluar dari layar atau terpotong. Alasannya: di ponsel berbahasa Portugis, Deo dan ayahnya menemukan teks yang terpotong dan melewati tepi layar, dan menyisakan ruang untuk teks 30% lebih panjang dari bahasa Inggris tidak cukup."
+ },
+ "5e5ea7507270": {
+  "en": "another workflow compares the two several times a day and opens one pull request",
+  "t": "workflow lain membandingkan keduanya beberapa kali sehari dan membuka satu pull request"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -271,6 +307,10 @@
   "en": "English",
   "t": "Bahasa Inggris"
  },
+ "6540991b0b90": {
+  "en": "Pictures and spots apart",
+  "t": "Gambar dan tempat terpisah"
+ },
  "6616d226d65a": {
   "en": "llms-full.txt",
   "t": "llms-full.txt"
@@ -290,6 +330,10 @@
  "686b2bbcf8be": {
   "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
   "t": "Ini game yang berjalan sepenuhnya di perangkatmu, ditambah <strong>situs statis</strong>. Tanpa server, tanpa basis data, tanpa akun, tanpa iklan, tanpa analitik. Simpananmu tetap di ponsel atau perambanmu. GitHub meng-hosting situs dan game web secara gratis, dan setiap perubahan punya pull request yang menjelaskan alasannya."
+ },
+ "69dcf3e95c3b": {
+  "en": "Nothing reaches the game before Deo has seen the pictures. The workflow copies files and runs nothing from the other repository.",
+  "t": "Tidak ada yang masuk ke game sebelum Deo melihat gambarnya. Workflow itu menyalin berkas dan tidak menjalankan apa pun dari repositori yang lain."
  },
  "6ad8e61d8a45": {
   "en": "What happens on every push to main",
@@ -427,6 +471,10 @@
   "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
   "t": "Seni piksel hanya terlihat benar bila setiap piksel berukuran sama, jadi game diperbesar dalam kelipatan bulat tanpa penghalusan, lalu tampilannya diperlebar agar memakai seluruh layar, bukan menyisakan pita (issue #90)."
  },
+ "92d824fa1e70": {
+  "en": "What a spot opens is the game's",
+  "t": "Apa yang dibuka sebuah tempat ditentukan game"
+ },
  "943d149d6fdb": {
   "en": "One English sentence, fourteen more languages",
   "t": "Satu kalimat Inggris, empat belas bahasa lagi"
@@ -495,6 +543,10 @@
   "en": "Check what leaves the site",
   "t": "Periksa apa yang keluar dari situs"
  },
+ "a53eca534694": {
+  "en": "Nothing goes missing",
+  "t": "Tidak ada yang hilang"
+ },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
   "t": "Setiap minigame menunjukkan ke mana jari harus pergi dengan cara yang sama (issue #333): masing-masing menyebut jenis sentuhannya, dan kotak menggambar cincin merah dengan panah saat jari meleset dari sasaran, hijau dengan centang saat tepat, dan panah yang menunjuk ke dalam setiap titik yang harus diketuk. Merah dan hijau tidak pernah dipakai sendirian: pemain buta warna mendapat panah dan centang."
@@ -502,6 +554,14 @@
  "a9c2a90f43b8": {
   "en": "live on GitHub Pages",
   "t": "tayang di GitHub Pages"
+ },
+ "ab02843ea9f3": {
+  "en": "Deo looks at the pictures and merges",
+  "t": "Deo melihat gambarnya lalu menggabungkannya"
+ },
+ "ab2be17d4c55": {
+  "en": "The town Sinoi is in is a picture he walks through, with a pin on every dock, shop, inn and road out (issue #1103). The town itself is never changed here. It's drawn once, in <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, kept in <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, and read from there by every project that shows it: this game, and The Lenders of Vraki. Deo: \"They will hold the source of truth, and you will pull from that.\"",
+  "t": "Kota tempat Sinoi berada adalah gambar yang ia jelajahi, dengan pin di setiap dermaga, toko, penginapan, dan jalan keluar (issue #1103). Kotanya sendiri tidak pernah diubah di sini. Kota itu digambar sekali, di <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, disimpan di <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, dan dibaca dari sana oleh setiap proyek yang menampilkannya: game ini, dan The Lenders of Vraki. Deo: \"Mereka yang akan memegang sumber kebenarannya, dan kamu akan menariknya dari sana.\""
  },
  "abd41d2fa5fb": {
   "en": "Scene checks",
@@ -547,6 +607,10 @@
   "en": "every generated file matches its source",
   "t": "setiap berkas yang dihasilkan cocok dengan sumbernya"
  },
+ "b98bc5b3c96c": {
+  "en": "Deo changes a town's layout; a script draws it as a picture and lists its spots",
+  "t": "Deo mengubah tata letak sebuah kota; sebuah skrip menggambarnya dan mendaftar tempat-tempatnya"
+ },
  "bb1b67fda113": {
   "en": "The World Lore",
   "t": "Lore Dunia"
@@ -554,6 +618,14 @@
  "bc424b5a6f03": {
   "en": "The check fails",
   "t": "Pemeriksaan gagal"
+ },
+ "bd12db576a16": {
+  "en": "A spot is a place in the town, not a pixel in a picture. So a picture can be redrawn, made bigger or painted, and every pin stays where it was.",
+  "t": "Tempat adalah lokasi di dalam kota, bukan piksel di dalam gambar. Jadi gambar bisa digambar ulang, diperbesar, atau dilukis, dan setiap pin tetap di tempatnya."
+ },
+ "bd73ea50662a": {
+  "en": "a missing picture, or a spot that opens nothing",
+  "t": "gambar yang hilang, atau tempat yang tidak membuka apa pun"
  },
  "bd83f96edee7": {
   "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
@@ -606,6 +678,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "Daftar spesifikasi"
+ },
+ "c6a70196040b": {
+  "en": "A town, from the drawing board to the game",
+  "t": "Sebuah kota, dari papan gambar ke game"
  },
  "c76fbcdf5c0d": {
   "en": "an installable app at /play/",
@@ -723,6 +799,10 @@
   "en": "shared page parts, game strings, translations, the ideas log",
   "t": "bagian halaman bersama, teks game, terjemahan, log ide"
  },
+ "e04296f5ed3d": {
+  "en": "If a town has something to do but no spot for it yet, the game puts it on a street near the market. A test checks every town.",
+  "t": "Kalau sebuah kota punya sesuatu untuk dilakukan tetapi belum ada tempatnya, game menaruhnya di jalan dekat pasar. Sebuah tes memeriksa setiap kota."
+ },
  "e0a41283f97b": {
   "en": "What's under the hood",
   "t": "Apa yang ada di balik kap mesin"
@@ -734,6 +814,10 @@
  "e16d9ae187d5": {
   "en": "Tests and checks",
   "t": "Tes dan pemeriksaan"
+ },
+ "e3244fef04b2": {
+  "en": "Vraki Atlas",
+  "t": "Vraki Atlas"
  },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
@@ -778,6 +862,10 @@
  "edd9fcccea7f": {
   "en": "MAJOR.MINOR plus the pull requests merged since",
   "t": "MAJOR.MINOR ditambah pull request yang di-merge sejak itu"
+ },
+ "ef633936f21e": {
+  "en": "Every town has a pixel picture. Another style, such as an oil painting, is another picture of the same town, and one line of data picks which one the game shows. A town that hasn't been painted yet keeps its pixels.",
+  "t": "Setiap kota punya gambar piksel. Gaya lain, seperti lukisan cat minyak, adalah gambar lain dari kota yang sama, dan satu baris data memilih mana yang ditampilkan game. Kota yang belum dilukis tetap memakai pikselnya."
  },
  "f00c48646f3b": {
   "en": "The Compatibility renderer",

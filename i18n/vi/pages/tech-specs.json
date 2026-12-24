@@ -55,6 +55,10 @@
   "en": "it writes every copy: pages, the game's data, the app's manifest",
   "t": "nó ghi mọi bản sao: các trang, dữ liệu trò chơi, tệp kê khai của ứng dụng"
  },
+ "171e736ee531": {
+  "en": "Towns from one map",
+  "t": "Các thị trấn từ một bản đồ"
+ },
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "trên nhánh riêng, có kiểm thử"
@@ -103,6 +107,10 @@
   "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
   "t": "Một người chơi CPU kiểm tra các trò chơi nhỏ (issue #333): mỗi lần thay đổi, nó chơi từng trò ở ba độ khó và ba mức kỹ năng, như những trận thật có giới hạn thời gian. Bản dựng thất bại nếu kỹ năng cao hơn lại bắt được ít hơn, và nó chỉ ra trò nào ngay cả người chơi giỏi cũng không thắng kịp, để việc cân bằng bắt đầu từ con số chứ không phải đoán. Cũng người chơi đó chơi phần xem trước trên thẻ giới thiệu của mỗi trò chơi nhỏ."
  },
+ "28e000ec679c": {
+  "en": "The lore says there's an embassy on the corner. The game says that an embassy gives loans. So the same town fits two different games.",
+  "t": "Cốt truyện nói có một đại sứ quán ở góc phố. Trò chơi nói rằng đại sứ quán cho vay tiền. Vì vậy cùng một thị trấn hợp với hai trò chơi khác nhau."
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "Mười lăm ngôn ngữ"
@@ -114,6 +122,10 @@
  "30d7e58d235b": {
   "en": "Test scripts",
   "t": "Kịch bản kiểm thử"
+ },
+ "313c72cde53b": {
+  "en": "A type for each style",
+  "t": "Mỗi phong cách một loại"
  },
  "31a14db32a64": {
   "en": "Opening the installed game",
@@ -175,6 +187,10 @@
   "en": "A new game",
   "t": "Một ván mới"
  },
+ "3da31e24aa84": {
+  "en": "Every town whole?",
+  "t": "Mọi thị trấn đều đầy đủ?"
+ },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
   "t": "chỉ khi khớp với mã kiểm tra lưu trong kho mã, sau đó giữ trong bộ nhớ đệm giữa các lần chạy"
@@ -203,6 +219,14 @@
   "en": "Export the web game",
   "t": "Xuất trò chơi web"
  },
+ "4903bc4803f3": {
+  "en": "This game pulls it",
+  "t": "Trò chơi này kéo nó về"
+ },
+ "4c568a56a92f": {
+  "en": "a workflow brings it into HusbandOutWorld in a pull request",
+  "t": "một quy trình đưa nó vào HusbandOutWorld bằng pull request"
+ },
  "4d9e82585dc4": {
   "en": "Anyone can open an issue or a pull request. When someone other than Deo proposes a change, it's flagged for Deo to talk with them first, and nobody runs its code until he has reviewed it himself. It's a safety rule for a project where agents write code: a proposal can't slip something into the game, or onto anyone's computer, unread.",
   "t": "Ai cũng có thể mở issue hoặc pull request. Khi người không phải Deo đề xuất một thay đổi, nó sẽ được đánh dấu để Deo nói chuyện với họ trước, và không ai chạy mã của họ cho đến khi chính anh xem xét. Đây là quy tắc an toàn cho một dự án mà các tác tử viết mã: một đề xuất không thể lén đưa thứ gì vào trò chơi, hay vào máy tính của bất kỳ ai, mà không được đọc."
@@ -214,6 +238,10 @@
  "513a304a2788": {
   "en": "no \"update ready\" prompt",
   "t": "không có lời nhắc \"có bản cập nhật\""
+ },
+ "515b54eba15c": {
+  "en": "Sinoi walks through it",
+  "t": "Sinoi đi dạo trong đó"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -235,6 +263,10 @@
   "en": "The translated sites",
   "t": "Các trang đã dịch"
  },
+ "5b8079bd07b7": {
+  "en": "A pull request, never a push",
+  "t": "Một pull request, không bao giờ push thẳng"
+ },
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "dưới sự chỉ đạo của Deo, mỗi lần một issue và một pull request"
@@ -242,6 +274,10 @@
  "5de5ccbb4729": {
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "Mọi đoạn chữ đều vừa với chiếc điện thoại hẹp nhất, trong mọi ngôn ngữ. Đoạn văn tự xuống dòng; tiêu đề hay dòng trạng thái nhỏ đi một cỡ rồi mới xuống dòng; chữ trên nút xuống dòng và nút cao lên; một hàng nút tràn xuống dòng thứ hai; và tiền trong câu xuống dòng cùng với đồng xu của nó. Không gì bị cắt và không gì kết thúc bằng \"...\". Một bài kiểm thử mở mọi màn hình và các cửa sổ bật lên của nó bằng mọi ngôn ngữ ở độ rộng hẹp nhất, và làm bản dựng thất bại khi chữ tràn ra ngoài màn hình hoặc bị cắt. Lý do: trên điện thoại dùng tiếng Bồ Đào Nha, Deo và bố anh thấy chữ bị cắt và tràn qua mép, và chừa chỗ cho chữ dài hơn tiếng Anh 30% là không đủ."
+ },
+ "5e5ea7507270": {
+  "en": "another workflow compares the two several times a day and opens one pull request",
+  "t": "một quy trình khác so sánh hai bên vài lần mỗi ngày và mở một pull request duy nhất"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -271,6 +307,10 @@
   "en": "English",
   "t": "Tiếng Anh"
  },
+ "6540991b0b90": {
+  "en": "Pictures and spots apart",
+  "t": "Tranh và địa điểm tách riêng"
+ },
  "6616d226d65a": {
   "en": "llms-full.txt",
   "t": "llms-full.txt"
@@ -290,6 +330,10 @@
  "686b2bbcf8be": {
   "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
   "t": "Đây là một trò chơi chạy hoàn toàn trên thiết bị của bạn, cộng với một <strong>trang web tĩnh</strong>. Không máy chủ, không cơ sở dữ liệu, không tài khoản, không quảng cáo, không phân tích. Bản lưu của bạn ở lại trên điện thoại hoặc trong trình duyệt. GitHub lưu trữ trang web và trò chơi web miễn phí, và mỗi thay đổi đều có một pull request nói rõ lý do."
+ },
+ "69dcf3e95c3b": {
+  "en": "Nothing reaches the game before Deo has seen the pictures. The workflow copies files and runs nothing from the other repository.",
+  "t": "Không gì vào được trò chơi trước khi Deo xem tranh. Quy trình chỉ sao chép tệp và không chạy bất cứ thứ gì từ kho kia."
  },
  "6ad8e61d8a45": {
   "en": "What happens on every push to main",
@@ -427,6 +471,10 @@
   "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
   "t": "Đồ họa điểm ảnh chỉ trông đúng khi mọi điểm ảnh có cùng kích thước, nên trò chơi phóng to theo bước nguyên mà không làm mịn, rồi mở rộng khung nhìn để dùng cả màn hình thay vì để lại dải trống (issue #90)."
  },
+ "92d824fa1e70": {
+  "en": "What a spot opens is the game's",
+  "t": "Địa điểm mở ra gì là việc của trò chơi"
+ },
  "943d149d6fdb": {
   "en": "One English sentence, fourteen more languages",
   "t": "Một câu tiếng Anh, thêm mười bốn ngôn ngữ"
@@ -495,6 +543,10 @@
   "en": "Check what leaves the site",
   "t": "Kiểm tra những gì rời khỏi trang"
  },
+ "a53eca534694": {
+  "en": "Nothing goes missing",
+  "t": "Không gì bị bỏ sót"
+ },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
   "t": "Mọi trò chơi nhỏ đều chỉ ngón tay đặt ở đâu theo cùng một cách (issue #333): mỗi trò nêu kiểu chạm của nó, và ô vẽ một vòng đỏ có mũi tên khi ngón tay lệch mục tiêu, xanh lá có dấu tích khi trúng, và các mũi tên chỉ vào từng chỗ cần chạm. Đỏ và xanh không bao giờ dùng một mình: người chơi mù màu có mũi tên và dấu tích."
@@ -502,6 +554,14 @@
  "a9c2a90f43b8": {
   "en": "live on GitHub Pages",
   "t": "đang chạy trên GitHub Pages"
+ },
+ "ab02843ea9f3": {
+  "en": "Deo looks at the pictures and merges",
+  "t": "Deo xem tranh rồi hợp nhất"
+ },
+ "ab2be17d4c55": {
+  "en": "The town Sinoi is in is a picture he walks through, with a pin on every dock, shop, inn and road out (issue #1103). The town itself is never changed here. It's drawn once, in <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, kept in <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, and read from there by every project that shows it: this game, and The Lenders of Vraki. Deo: \"They will hold the source of truth, and you will pull from that.\"",
+  "t": "Thị trấn nơi Sinoi đang ở là một bức tranh mà anh đi lại trong đó, với một ghim ở mỗi bến tàu, cửa hàng, quán trọ và lối ra (issue #1103). Bản thân thị trấn không bao giờ được thay đổi ở đây. Nó được vẽ một lần, trong <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, được lưu trong <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, và mọi dự án hiển thị nó đều đọc từ đó: trò chơi này, và The Lenders of Vraki. Deo: \"Họ sẽ giữ nguồn chuẩn duy nhất, và bạn sẽ kéo về từ đó.\""
  },
  "abd41d2fa5fb": {
   "en": "Scene checks",
@@ -547,6 +607,10 @@
   "en": "every generated file matches its source",
   "t": "mọi tệp được tạo ra đều khớp với nguồn"
  },
+ "b98bc5b3c96c": {
+  "en": "Deo changes a town's layout; a script draws it as a picture and lists its spots",
+  "t": "Deo thay đổi bố cục của một thị trấn; một tập lệnh vẽ nó thành tranh và liệt kê các địa điểm"
+ },
  "bb1b67fda113": {
   "en": "The World Lore",
   "t": "Thế giới quan"
@@ -554,6 +618,14 @@
  "bc424b5a6f03": {
   "en": "The check fails",
   "t": "Kiểm tra thất bại"
+ },
+ "bd12db576a16": {
+  "en": "A spot is a place in the town, not a pixel in a picture. So a picture can be redrawn, made bigger or painted, and every pin stays where it was.",
+  "t": "Địa điểm là một nơi trong thị trấn, không phải một pixel trong bức tranh. Vì vậy bức tranh có thể được vẽ lại, phóng to hoặc vẽ sơn dầu, và mọi ghim vẫn ở nguyên chỗ cũ."
+ },
+ "bd73ea50662a": {
+  "en": "a missing picture, or a spot that opens nothing",
+  "t": "một bức tranh bị thiếu, hoặc một địa điểm không mở ra gì"
  },
  "bd83f96edee7": {
   "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
@@ -606,6 +678,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "Bảng thông số"
+ },
+ "c6a70196040b": {
+  "en": "A town, from the drawing board to the game",
+  "t": "Một thị trấn, từ bàn vẽ đến trò chơi"
  },
  "c76fbcdf5c0d": {
   "en": "an installable app at /play/",
@@ -723,6 +799,10 @@
   "en": "shared page parts, game strings, translations, the ideas log",
   "t": "các phần trang dùng chung, văn bản trò chơi, bản dịch, nhật ký ý tưởng"
  },
+ "e04296f5ed3d": {
+  "en": "If a town has something to do but no spot for it yet, the game puts it on a street near the market. A test checks every town.",
+  "t": "Nếu một thị trấn có việc để làm nhưng chưa có địa điểm cho việc đó, trò chơi đặt nó trên một con phố gần chợ. Một bài kiểm tra xem lại mọi thị trấn."
+ },
  "e0a41283f97b": {
   "en": "What's under the hood",
   "t": "Dưới nắp capo có gì"
@@ -734,6 +814,10 @@
  "e16d9ae187d5": {
   "en": "Tests and checks",
   "t": "Kiểm thử và kiểm tra"
+ },
+ "e3244fef04b2": {
+  "en": "Vraki Atlas",
+  "t": "Vraki Atlas"
  },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
@@ -778,6 +862,10 @@
  "edd9fcccea7f": {
   "en": "MAJOR.MINOR plus the pull requests merged since",
   "t": "MAJOR.MINOR cộng các pull request đã hợp nhất từ đó"
+ },
+ "ef633936f21e": {
+  "en": "Every town has a pixel picture. Another style, such as an oil painting, is another picture of the same town, and one line of data picks which one the game shows. A town that hasn't been painted yet keeps its pixels.",
+  "t": "Thị trấn nào cũng có một bức tranh pixel. Một phong cách khác, như tranh sơn dầu, là một bức tranh khác của cùng thị trấn đó, và một dòng dữ liệu chọn trò chơi sẽ hiển thị bức nào. Thị trấn chưa được vẽ thành tranh thì vẫn giữ pixel của nó."
  },
  "f00c48646f3b": {
   "en": "The Compatibility renderer",

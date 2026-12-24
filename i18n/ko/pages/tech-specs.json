@@ -55,6 +55,10 @@
   "en": "it writes every copy: pages, the game's data, the app's manifest",
   "t": "모든 사본을 써 냄: 페이지, 게임 데이터, 앱 매니페스트"
  },
+ "171e736ee531": {
+  "en": "Towns from one map",
+  "t": "지도 하나에서 나온 마을들"
+ },
  "17ef2e9c904b": {
   "en": "on its own branch, with tests",
   "t": "자기 브랜치에서, 테스트와 함께"
@@ -103,6 +107,10 @@
   "en": "A CPU player tests the mini-games (issue #333): it plays every one at three difficulties and three skill levels, as real fights against the clock, on every change. It fails the build if more skill ever catches less, and it shows which games even a good player can't win in time, so balancing starts from numbers, not guesses. The same player plays the preview on each mini-game's intro card.",
   "t": "CPU 플레이어가 미니게임을 테스트해요(issue #333). 변경이 있을 때마다 모든 미니게임을 세 가지 난이도와 세 가지 실력으로, 시간 제한이 있는 실제 대결처럼 플레이해요. 실력이 높을수록 덜 잡으면 빌드가 실패하고, 잘하는 사람도 시간 안에 못 이기는 게임을 보여 줘서, 밸런스 조정이 짐작이 아니라 숫자에서 시작해요. 같은 플레이어가 각 미니게임 소개 카드의 미리보기도 플레이해요."
  },
+ "28e000ec679c": {
+  "en": "The lore says there's an embassy on the corner. The game says that an embassy gives loans. So the same town fits two different games.",
+  "t": "설정은 모퉁이에 대사관이 있다고 말해요. 게임은 대사관이 돈을 빌려준다고 말해요. 그래서 같은 마을이 서로 다른 두 게임에 맞아요."
+ },
  "2b1468fb41eb": {
   "en": "Fifteen languages",
   "t": "열다섯 개 언어"
@@ -114,6 +122,10 @@
  "30d7e58d235b": {
   "en": "Test scripts",
   "t": "테스트 스크립트"
+ },
+ "313c72cde53b": {
+  "en": "A type for each style",
+  "t": "스타일마다 한 종류"
  },
  "31a14db32a64": {
   "en": "Opening the installed game",
@@ -175,6 +187,10 @@
   "en": "A new game",
   "t": "새 게임"
  },
+ "3da31e24aa84": {
+  "en": "Every town whole?",
+  "t": "모든 마을이 온전한가요?"
+ },
  "3e4dbec47f55": {
   "en": "only if it matches the checksum kept in the repo, then cached between runs",
   "t": "저장소에 보관된 체크섬과 일치할 때만 설치하고, 그 뒤 실행 사이에 캐시에 보관"
@@ -203,6 +219,14 @@
   "en": "Export the web game",
   "t": "웹 게임 내보내기"
  },
+ "4903bc4803f3": {
+  "en": "This game pulls it",
+  "t": "이 게임이 가져와요"
+ },
+ "4c568a56a92f": {
+  "en": "a workflow brings it into HusbandOutWorld in a pull request",
+  "t": "워크플로가 풀 리퀘스트로 HusbandOutWorld에 가져와요"
+ },
  "4d9e82585dc4": {
   "en": "Anyone can open an issue or a pull request. When someone other than Deo proposes a change, it's flagged for Deo to talk with them first, and nobody runs its code until he has reviewed it himself. It's a safety rule for a project where agents write code: a proposal can't slip something into the game, or onto anyone's computer, unread.",
   "t": "누구나 issue나 pull request를 열 수 있어요. Deo가 아닌 사람이 변경을 제안하면, Deo가 먼저 그 사람과 이야기하도록 표시되고, 그가 직접 검토하기 전까지는 아무도 그 코드를 실행하지 않아요. 에이전트가 코드를 쓰는 프로젝트를 위한 안전 규칙이에요: 제안이 읽히지 않은 채로 게임이나 누군가의 컴퓨터에 무언가를 몰래 넣을 수 없어요."
@@ -214,6 +238,10 @@
  "513a304a2788": {
   "en": "no \"update ready\" prompt",
   "t": "'업데이트 있음' 알림 없음"
+ },
+ "515b54eba15c": {
+  "en": "Sinoi walks through it",
+  "t": "시노이가 그 안을 걸어 다녀요"
  },
  "524cc297fb47": {
   "en": "Download Godot",
@@ -235,6 +263,10 @@
   "en": "The translated sites",
   "t": "번역된 사이트"
  },
+ "5b8079bd07b7": {
+  "en": "A pull request, never a push",
+  "t": "푸시가 아니라 언제나 풀 리퀘스트"
+ },
  "5d11e9cb9aab": {
   "en": "under Deo's direction, one issue and one pull request at a time",
   "t": "Deo의 지휘 아래, 이슈 하나에 풀 리퀘스트 하나씩"
@@ -242,6 +274,10 @@
  "5de5ccbb4729": {
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "모든 글자는 모든 언어에서 가장 좁은 휴대폰에 들어맞아요. 문단은 줄을 바꾸고, 제목이나 상태 줄은 글자를 한 단계씩 줄인 다음 줄을 바꾸고, 버튼은 글자가 줄을 바꾸면서 버튼이 길어지고, 버튼 줄은 둘째 줄로 넘어가고, 문장 속 돈은 동전과 함께 줄을 바꿔요. 잘리는 글자도, \"...\"로 끝나는 글자도 없어요. 테스트가 모든 언어로, 가장 좁은 폭에서 모든 화면과 팝업을 열고, 글자가 화면 밖으로 나가거나 잘리면 빌드를 실패시켜요. 이유: 포르투갈어로 된 휴대폰에서 Deo와 그의 아버지가 잘린 글자와 화면 끝을 넘어가는 글자를 발견했고, 영어보다 30% 긴 글자를 위해 자리를 남겨 두는 것만으로는 부족했어요."
+ },
+ "5e5ea7507270": {
+  "en": "another workflow compares the two several times a day and opens one pull request",
+  "t": "다른 워크플로가 하루에 여러 번 둘을 비교하고 풀 리퀘스트 하나를 열어요"
  },
  "5ef669455d31": {
   "en": "Fixed first",
@@ -271,6 +307,10 @@
   "en": "English",
   "t": "영어"
  },
+ "6540991b0b90": {
+  "en": "Pictures and spots apart",
+  "t": "그림과 장소는 따로"
+ },
  "6616d226d65a": {
   "en": "llms-full.txt",
   "t": "llms-full.txt"
@@ -290,6 +330,10 @@
  "686b2bbcf8be": {
   "en": "It's a game that runs entirely on your device, plus a <strong>static website</strong>. No server, no database, no accounts, no ads, no analytics. Your save stays on your phone or in your browser. GitHub hosts the website and the web game for free, and every change has a pull request that says why.",
   "t": "이건 기기 안에서만 돌아가는 게임과 <strong>정적 웹사이트</strong>예요. 서버도, 데이터베이스도, 계정도, 광고도, 분석도 없어요. 저장 데이터는 휴대폰이나 브라우저에 남아요. GitHub가 웹사이트와 웹 게임을 무료로 호스팅하고, 모든 변경에는 이유를 적은 풀 리퀘스트가 있어요."
+ },
+ "69dcf3e95c3b": {
+  "en": "Nothing reaches the game before Deo has seen the pictures. The workflow copies files and runs nothing from the other repository.",
+  "t": "Deo가 그림을 보기 전에는 아무것도 게임에 들어오지 않아요. 워크플로는 파일만 복사하고, 다른 저장소의 것은 아무것도 실행하지 않아요."
  },
  "6ad8e61d8a45": {
   "en": "What happens on every push to main",
@@ -427,6 +471,10 @@
   "en": "Pixel art only looks right when every pixel is the same size, so the game scales in whole steps with no smoothing, then grows the view to use the whole screen instead of leaving bars (issue #90).",
   "t": "픽셀 아트는 모든 픽셀의 크기가 같아야 제대로 보여서, 게임은 부드럽게 처리하지 않고 정수배로 확대한 뒤 검은 띠를 남기는 대신 화면 전체를 쓰도록 넓혀요(이슈 #90)."
  },
+ "92d824fa1e70": {
+  "en": "What a spot opens is the game's",
+  "t": "장소가 무엇을 여는지는 게임의 몫"
+ },
  "943d149d6fdb": {
   "en": "One English sentence, fourteen more languages",
   "t": "영어 문장 하나, 언어 열네 개 더"
@@ -495,6 +543,10 @@
   "en": "Check what leaves the site",
   "t": "사이트 밖으로 나가는 것 확인"
  },
+ "a53eca534694": {
+  "en": "Nothing goes missing",
+  "t": "아무것도 사라지지 않아요"
+ },
  "a992c019b59f": {
   "en": "Every mini-game says where the finger goes the same way (issue #333): each one names its kind of touch, and the box draws a red ring with an arrow when a finger is off its target, green with a tick when it's on, and arrows pointing into each spot to tap. Red and green never work alone: colour-blind players get the arrow and the tick.",
   "t": "모든 미니게임은 손가락이 어디로 가야 하는지 같은 방식으로 알려 줘요(issue #333). 게임마다 터치 종류를 밝히고, 손가락이 목표에서 벗어나면 화살표가 있는 빨간 원, 맞으면 체크가 있는 초록, 눌러야 할 곳에는 가운데를 가리키는 화살표가 나와요. 빨강과 초록만으로 알리지 않아요. 색맹 플레이어도 화살표와 체크를 볼 수 있어요."
@@ -502,6 +554,14 @@
  "a9c2a90f43b8": {
   "en": "live on GitHub Pages",
   "t": "GitHub Pages에 공개"
+ },
+ "ab02843ea9f3": {
+  "en": "Deo looks at the pictures and merges",
+  "t": "Deo가 그림을 보고 병합해요"
+ },
+ "ab2be17d4c55": {
+  "en": "The town Sinoi is in is a picture he walks through, with a pin on every dock, shop, inn and road out (issue #1103). The town itself is never changed here. It's drawn once, in <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>, kept in <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>, and read from there by every project that shows it: this game, and The Lenders of Vraki. Deo: \"They will hold the source of truth, and you will pull from that.\"",
+  "t": "시노이가 있는 마을은 그가 걸어 다니는 그림이고, 모든 부두, 가게, 여관, 밖으로 나가는 길에 핀이 있어요(issue #1103). 마을 자체는 여기서 절대 바꾸지 않아요. <a href=\"https://github.com/Deovandski/vraki-atlas\">Vraki Atlas</a>에서 한 번 그리고, <a href=\"https://github.com/Deovandski/HusbandOutWorld\">HusbandOutWorld</a>에 보관하며, 마을을 보여 주는 모든 프로젝트가 거기서 읽어요. 이 게임도, The Lenders of Vraki도요. Deo: \"그쪽이 진실의 원천을 갖고 있고, 너는 거기서 가져올 거야.\""
  },
  "abd41d2fa5fb": {
   "en": "Scene checks",
@@ -547,6 +607,10 @@
   "en": "every generated file matches its source",
   "t": "생성된 모든 파일이 원본과 일치"
  },
+ "b98bc5b3c96c": {
+  "en": "Deo changes a town's layout; a script draws it as a picture and lists its spots",
+  "t": "Deo가 마을 배치를 바꾸면 스크립트가 그것을 그림으로 그리고 장소 목록을 만들어요"
+ },
  "bb1b67fda113": {
   "en": "The World Lore",
   "t": "세계관 설정"
@@ -554,6 +618,14 @@
  "bc424b5a6f03": {
   "en": "The check fails",
   "t": "검사 실패"
+ },
+ "bd12db576a16": {
+  "en": "A spot is a place in the town, not a pixel in a picture. So a picture can be redrawn, made bigger or painted, and every pin stays where it was.",
+  "t": "장소는 마을 안의 한 곳이지 그림 속 픽셀이 아니에요. 그래서 그림을 다시 그리거나 키우거나 회화로 바꿔도 모든 핀은 제자리에 있어요."
+ },
+ "bd73ea50662a": {
+  "en": "a missing picture, or a spot that opens nothing",
+  "t": "빠진 그림, 또는 아무것도 열지 않는 장소"
  },
  "bd83f96edee7": {
   "en": "Fish, gear, places, fares, weather, markets and events live in <code translate=\"no\">game/data/*.json</code>. Balancing the game means editing a number, not a script, and the website and the translations read the same files.",
@@ -606,6 +678,10 @@
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "사양 목록"
+ },
+ "c6a70196040b": {
+  "en": "A town, from the drawing board to the game",
+  "t": "마을 하나, 제도판에서 게임까지"
  },
  "c76fbcdf5c0d": {
   "en": "an installable app at /play/",
@@ -723,6 +799,10 @@
   "en": "shared page parts, game strings, translations, the ideas log",
   "t": "공유 페이지 부품, 게임 문구, 번역, 아이디어 기록"
  },
+ "e04296f5ed3d": {
+  "en": "If a town has something to do but no spot for it yet, the game puts it on a street near the market. A test checks every town.",
+  "t": "마을에 할 일이 있는데 아직 그 장소가 없으면, 게임이 시장 근처 거리에 놓아요. 테스트가 모든 마을을 확인해요."
+ },
  "e0a41283f97b": {
   "en": "What's under the hood",
   "t": "보닛 아래에는"
@@ -734,6 +814,10 @@
  "e16d9ae187d5": {
   "en": "Tests and checks",
   "t": "테스트와 검사"
+ },
+ "e3244fef04b2": {
+  "en": "Vraki Atlas",
+  "t": "Vraki Atlas"
  },
  "e336e2415cd5": {
   "en": "No framework and nothing to build for the pages themselves. The parts every page shares (header, footer, loading screen, Install app) live once in <code translate=\"no\">tools/site_parts/</code>, and a script writes them into each page.",
@@ -778,6 +862,10 @@
  "edd9fcccea7f": {
   "en": "MAJOR.MINOR plus the pull requests merged since",
   "t": "MAJOR.MINOR에 그 뒤로 병합된 풀 리퀘스트 수를 더함"
+ },
+ "ef633936f21e": {
+  "en": "Every town has a pixel picture. Another style, such as an oil painting, is another picture of the same town, and one line of data picks which one the game shows. A town that hasn't been painted yet keeps its pixels.",
+  "t": "모든 마을에는 픽셀 그림이 있어요. 유화 같은 다른 스타일은 같은 마을의 또 다른 그림이고, 데이터 한 줄이 게임에서 어느 것을 보여 줄지 정해요. 아직 회화로 그려지지 않은 마을은 픽셀 그대로예요."
  },
  "f00c48646f3b": {
   "en": "The Compatibility renderer",
