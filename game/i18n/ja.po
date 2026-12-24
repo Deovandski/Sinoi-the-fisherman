@@ -243,6 +243,10 @@ msgid "A few Wood People amble across the way, their vines feeling the ground. A
 msgstr "ウッドピープルが何体か、つるで地面を探りながらのそのそと道を横切っていく。近くの草むらでフォストの石が光っている。ウッドピープルはあれに引き寄せられる。"
 
 #, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "一本の指が道を示した：伝説の%s、場所は%s。そこでは伝説級が%d倍かかりやすい（%sまで、重いサファイアの竿で）。"
+
+#, c-format
 msgid "A fishing competition: the %s."
 msgstr "釣り大会：%s。"
 
@@ -536,6 +540,10 @@ msgstr "耳を立てた小さな木彫りのソレノが、水にぷかぷか浮
 #, c-format
 msgid "A loan falls due in %s"
 msgstr "%s の借金が期限"
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
+msgstr "長い手がそろりと出てきて果物を取り、一本の指が道の先を指した。もしや、昔話のペルデルオーラ？"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -1343,6 +1351,10 @@ msgstr "夜"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "夜、山の湖の浅瀬に灰色の馬が立っている。触るな。たてがみがねばつく。"
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
+msgstr "森のはずれで、地面から二本の足が突き出ている。つま先がぴくり。誰かが下でぐっすり眠っている。"
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -3210,6 +3222,10 @@ msgstr "難易度 %d/10 - %s"
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr "ば’ん’め’し’"
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
+msgstr "土がそこらじゅうに飛び散った！おさまると、もっと深い穴があるだけで、中には誰もいない。"
 
 msgid "Dive!"
 msgstr "潜れ！"
@@ -6289,6 +6305,10 @@ msgstr "放っておく"
 msgid "Leave it to the escort"
 msgstr "護衛に任せる"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
+msgstr "穴のそばに果物を置く"
+
 #, c-format
 msgid "Left behind: %s"
 msgstr "置いていく：%s"
@@ -7363,6 +7383,10 @@ msgstr "北の光の宿"
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
 msgstr "魚じゃない"
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
+msgstr "物音ひとつしない。お礼を言うように、つま先が一度だけ動いた。"
 
 msgid "Not all in the backpack"
 msgstr "バックパックにそろっていない"
@@ -11835,6 +11859,10 @@ msgstr "タイミング補正"
 msgid "Timing test"
 msgstr "タイミングテスト"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr "忍び足で通る"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "眠い"
@@ -12214,6 +12242,10 @@ msgstr "トルタワの卵"
 msgid "Try again"
 msgstr "もう一度"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr "足を引っぱる"
+
 msgid "Turn"
 msgstr "回す"
 
@@ -12245,6 +12277,10 @@ msgstr "小刻みに動かして"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "2 匹のクロッカスが葦に隠れて、おやつを待っている。"
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
+msgstr "地面から二本の足"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."

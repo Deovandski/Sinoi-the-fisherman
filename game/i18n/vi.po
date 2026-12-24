@@ -243,6 +243,10 @@ msgid "A few Wood People amble across the way, their vines feeling the ground. A
 msgstr "Vài Wood People lững thững băng qua đường, dùng dây leo dò mặt đất. Một viên Đá Fost lấp lánh trong cỏ gần đó: chúng bị nó thu hút."
 
 #, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Một ngón tay đã chỉ đường: một con %s huyền thoại, ở %s. Con huyền thoại của nó cắn câu ở đó nhiều gấp %d lần đến %s, với cần câu sapphire nặng."
+
+#, c-format
 msgid "A fishing competition: the %s."
 msgstr "Một cuộc thi câu cá: %s."
 
@@ -536,6 +540,10 @@ msgstr "Một chú Soreno gỗ nhỏ, vểnh tai, dập dềnh trên mặt nư�
 #, c-format
 msgid "A loan falls due in %s"
 msgstr "Khoản vay đến hạn ở %s"
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
+msgstr "Một bàn tay dài thò ra, cầm lấy trái cây, rồi một ngón tay chỉ dọc con đường. Phải chăng đó là Perderhora trong những câu chuyện xưa?"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -1343,6 +1351,10 @@ msgstr "ban đêm"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "Ban đêm, một con ngựa xám đứng ở vùng nước nông của hồ trên núi. Đừng chạm vào. Bờm nó dính."
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
+msgstr "Ở bìa rừng, hai bàn chân nhô lên khỏi mặt đất. Một ngón chân giật giật. Có ai đó đang ngủ say bên dưới."
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -3210,6 +3222,10 @@ msgstr "Độ khó %d/10 - %s"
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr "Bữa’tối’"
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
+msgstr "Đất bay tứ tung! Khi bụi lắng xuống, chỉ còn một cái hố sâu hơn, và chẳng có ai bên trong."
 
 msgid "Dive!"
 msgstr "Lặn!"
@@ -6289,6 +6305,10 @@ msgstr "Để đó"
 msgid "Leave it to the escort"
 msgstr "Để đội hộ tống lo"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
+msgstr "Để trái cây bên miệng hố"
+
 #, c-format
 msgid "Left behind: %s"
 msgstr "Để lại: %s"
@@ -7363,6 +7383,10 @@ msgstr "Quán trọ Ánh Sáng Phương Bắc"
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
 msgstr "Không phải cá"
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
+msgstr "Không một tiếng động. Mấy ngón chân ngọ nguậy một cái, như thể cảm ơn."
 
 msgid "Not all in the backpack"
 msgstr "Chưa đủ trong ba lô"
@@ -11835,6 +11859,10 @@ msgstr "Độ lệch thời gian"
 msgid "Timing test"
 msgstr "Thử thời gian"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr "Rón rén đi qua"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "Mệt"
@@ -12214,6 +12242,10 @@ msgstr "Trứng Trutawa"
 msgid "Try again"
 msgstr "Thử lại"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr "Kéo một bàn chân"
+
 msgid "Turn"
 msgstr "Xoay"
 
@@ -12245,6 +12277,10 @@ msgstr "Giật nhẹ"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "Hai con Crocus nấp trong đám lau, chờ món ăn vặt."
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
+msgstr "Hai bàn chân dưới đất"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."

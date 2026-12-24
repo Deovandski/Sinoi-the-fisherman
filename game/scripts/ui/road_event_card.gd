@@ -12,6 +12,9 @@ extends Control
 ##   card.chosen.connect(func(choice): ...)
 ##   card.show_result(tr("Made it!"), lines)  # lines from RoadEvents.apply()
 ##   card.done.connect(...)
+##
+## An event with a "picture" (a sheet under assets/placeholder/, issue #1090)
+## shows it over its words, when there's room for it.
 
 signal chosen(choice: Dictionary)
 signal done
@@ -21,6 +24,7 @@ const WIDE := 230.0   # on a wide screen, so a long story takes fewer lines
 
 var _box: VBoxContainer
 var _panel: PanelContainer
+var _picture: SheetArt   # the event's, while it's told
 
 
 func _ready() -> void:
@@ -66,6 +70,7 @@ func _width() -> float:
 
 
 func _clear() -> void:
+	_picture = null
 	for c in _box.get_children():
 		_box.remove_child(c)
 		c.queue_free()
@@ -84,6 +89,11 @@ func _label(text: String, font_size: int, color: Color) -> Label:
 func show_event(e: Dictionary, choices: Array) -> void:
 	_clear()
 	_panel.custom_minimum_size.x = _width()
+	if str(e.get("picture", "")) != "":
+		_picture = SheetArt.new("res://assets/placeholder/" + str(e.picture), "idle", 1.0)
+		_picture.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_box.add_child(_picture)
 	_box.add_child(_label(tr(str(e.get("title", ""))), 9, Color("ffd166")))
 	_box.add_child(_label(tr(str(e.get("text", ""))), 7, Color("eef6fa")))
 	if not choices.is_empty() and choices.all(func(c): return c.has("icon")):
@@ -194,6 +204,10 @@ func _line(l: Dictionary) -> Control:
 			if bool(l.get("chewed", false)):
 				steen += " " + tr("Sinoi chews one at once. Calm again.")
 			return _label(steen, 7, good)
+		"said":   # what happened (issue #1090)
+			return _label(str(l.get("text", "")), 7, Color("eef6fa"))
+		"legend":   # pointed to one (issue #1090): it's a quest
+			return _label(str(l.get("text", "")) + " " + (tr("It's in your quests now.") if bool(l.get("tracked", false)) else tr("It's in your quests now. Track it in the Journal.")), 7, good)
 		"camp":
 			return _label(tr("Sinoi will sleep at the merchants' campfire tonight."), 7, good)
 		"egua":
@@ -213,4 +227,7 @@ func _line(l: Dictionary) -> Control:
 
 func _center() -> void:
 	_panel.reset_size()
+	if _picture != null and _panel.get_combined_minimum_size().y > size.y - 8.0:   # a short window: the words and the choices first
+		_picture.visible = false
+		_panel.reset_size()
 	_panel.position = ((size - _panel.size) / 2.0).round()

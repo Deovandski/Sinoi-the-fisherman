@@ -172,7 +172,8 @@ static func omen(id: String) -> Dictionary:
 ## Hash creature's ("hash_bands", #991) only on a circle of those bands. An
 ## event that names its World Lore entry ("lore"), its lands ("lands") or a
 ## town it keeps near ("near") happens only on a circle there (issue #999),
-## so only with `spot` (spot_at()).
+## so only with `spot` (spot_at()); one that names its road ("road", #1090)
+## only on that one.
 static func events_in(region: String, factions: Variant = null, band := 0, spot: Dictionary = {}) -> Array:
 	return (config().get("events", []) as Array).filter(func(e): return can_meet(e, region, factions, band, spot))
 
@@ -265,6 +266,8 @@ static func lore_match(e: Dictionary, spot: Dictionary) -> float:
 	var rules := lore_rules()
 	if (rules.get("off", []) as Array).has(str(spot.get("region", ""))):
 		return 0.0
+	if not on_road(e, spot):
+		return 0.0
 	var lands: Array = spot.lands
 	for land in e.get("lands", []):
 		if lands.has(str(land)):
@@ -288,8 +291,15 @@ static func lore_match(e: Dictionary, spot: Dictionary) -> float:
 	return best
 
 
+## Whether circle `spot` is on the event's own road ("road": the towns at its
+## two ends, either way round; issue #1090). True for one that names none.
+static func on_road(e: Dictionary, spot: Dictionary) -> bool:
+	var road: Array = e.get("road", [])
+	return road.is_empty() or (road.has(str(spot.get("from", ""))) and road.has(str(spot.get("to", ""))))
+
+
 ## Where an event or a find placed by the World Lore happens, in words for
-## Dev Mode: its entries, its lands and the towns it keeps near.
+## Dev Mode: its entries, its lands, the towns it keeps near and its road.
 static func lore_where(e: Dictionary) -> Array:
 	var names: Dictionary = lands_data().get("areas", {})
 	var out := lore_names(e)
@@ -297,6 +307,8 @@ static func lore_where(e: Dictionary) -> Array:
 		out.append(str(names.get(str(land), land)))
 	for town in e.get("near", []):
 		out.append(str(town))
+	if e.has("road"):
+		out.append(" - ".join((e.road as Array).map(func(t): return TranslationServer.translate(str(t)))))
 	return out
 
 
@@ -695,6 +707,8 @@ static func encounters(start_day: int, trip: Dictionary, cut := 0.0, lamp := fal
 static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenerator) -> Array:
 	var out := []
 	var play: Dictionary = save.play
+	if str(effects.get("says", "")) != "":   # what happens, before what it cost or gave (issue #1090)
+		out.append({"what": "said", "text": TranslationServer.translate(str(effects.says))})
 	if effects.has("pearls_pct"):
 		var purse := int(save.get("pearls", 0))
 		var take := mini(purse, maxi(roundi(purse * float(effects.pearls_pct)), int(effects.get("min", 0))))
@@ -765,6 +779,15 @@ static func apply(save: Dictionary, effects: Dictionary, rng: RandomNumberGenera
 			out.append({"what": "lent", "amount": int(lent.amount), "due": int(lent.due)})
 		else:
 			out.append({"what": "nothing", "name": "lend"})
+	# Pointed to a legend (issue #1090): the road's word of one (#828), near
+	# the leg he's on ('leg', from the screen). Nothing if he knows it already.
+	if str(effects.get("legend", "")) != "":
+		var leg: Dictionary = effects.get("leg", {})
+		var word := legend_word({}, leg, rng)
+		if not word.is_empty() and not Quests.heard(save, str(word.fish), str(word.place)):
+			var id := Quests.add_rumour(save, str(word.fish), str(word.place), int(play.get("day", 1)) + legend_days(), str(effects.legend))
+			var quest := Quests.find(save, id)
+			out.append({"what": "legend", "text": str(Quests.view(save, quest).text), "tracked": bool(quest.get("tracked", false))})
 	# Wild Steen picked (issue #760): bundles for his habit; he chews one at
 	# once if he was going without.
 	if int(effects.get("steen", 0)) > 0:

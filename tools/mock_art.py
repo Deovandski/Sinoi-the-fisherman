@@ -5826,6 +5826,73 @@ def react_scribble(i):
     return img
 
 
+# --- A road event's picture (issue #1090) ---------------------------------------------------------
+# Perderhora asleep in a burrow at the forest's edge: two bare feet out of the ground and nothing else.
+# 144 x 48, the width of the road's card, eight frames ("idle"): the toes rest, twitch and curl; the grass stirs.
+
+# The series' picture (Illustrations/Characters/Perderhora Sanbi): grey skin, thin legs, long narrow feet.
+FOOT, FOOT_DK = (190, 184, 174, 255), (142, 136, 128, 255)
+TOES = ["........oo.", "......o.ooo", "....o.o.ooo", "..o.o.o.ooo", "o.o.o.o.oos"]   # the sole of a left foot
+SOLE = ["ooooooooooo", "oooooooooos", "ossssooooos", "ooooooooos.", ".oooooooos.", ".ooooooos..", "..oooooos..",
+        "..oooooos..", "..oooooos..", "...ooooos..", "...ooooos..", "..oooooos..", "..oooooos..", "..osoooss..",
+        "...oooos...", "...oooos...", "...oooos...", "...oooos..."]
+
+
+def _foot(img, x, y, mirror, curl):
+    """A thin grey leg up out of the ground, its foot's sole to us; (x, y) is the bottom left. `curl` 0 to 2 bends the toes."""
+    for rows, top in ((TOES, y - len(SOLE) - len(TOES) + 1 + curl), (SOLE, y - len(SOLE) + 1)):
+        for j, row in enumerate(rows):
+            for i, c in enumerate(reversed(row) if mirror else row):
+                if c != ".":
+                    put(img, x + i, top + j, FOOT if c == "o" else FOOT_DK)
+    put(img, x + 5, y - 7, "wood")                            # earth on the heel, and a scratch
+    put(img, x + 4, y - 6, "wood")
+    put(img, x + 5, y - 2, "pink_lt")
+
+
+def draw_perderhora(frame):
+    PW, PH = 144, 48
+    img = new(PW, PH, RGB["teal_dk"])
+    rnd = random.Random(1090)
+    for x in range(-4, PW + 6, 9):                            # the forest behind, two rows of pines
+        h = rnd.randint(22, 32)
+        poly(img, [(x, 32 - h), (x - 7, 34), (x + 8, 34)], "pine")
+    rect(img, 0, 30, PW - 1, PH - 1, "teal_dk")
+    for x in list(range(2, 46, 13)) + list(range(100, PW + 4, 13)):
+        h = rnd.randint(26, 34)
+        rect(img, x - 1, 30, x + 1, 36, "wood_dk")
+        for t in range(3):
+            top = 34 - h + t * 8
+            poly(img, [(x, top), (x - 5 - t * 2, top + 12), (x + 6 + t * 2, top + 12)], "green_dk" if t % 2 == 0 else "pine")
+    rect(img, 0, 34, PW - 1, PH - 1, "green_dk")              # the clearing
+    for x in range(0, PW, 3):
+        put(img, x + rnd.randint(0, 2), 33, "green_dk")
+    for _ in range(40):
+        put(img, rnd.randint(0, PW - 1), rnd.randint(36, PH - 1), "green" if rnd.random() < 0.5 else "pine")
+    ellipse(img, 72, 41, 25, 5, "wood_dk")                    # the dug-up earth and the hole
+    ellipse(img, 72, 40, 22, 4, "wood")
+    ellipse(img, 72, 41, 16, 3, "plum_dk")
+    feet = new(PW, PH)
+    curl_l = [0, 0, 0, 1, 2, 1, 0, 0][frame]
+    curl_r = [0, 0, 0, 0, 0, 1, 2, 1][frame]
+    _foot(feet, 57, 41, False, curl_l)
+    _foot(feet, 76, 41, True, curl_r)
+    img.alpha_composite(outline(feet, "ink"))
+    rect(img, 56, 42, 88, 43, "wood")                         # earth in front of the ankles
+    for x in range(54, 92, 4):
+        put(img, x, 41, "wood")
+        put(img, x + 1, 44, "wood_dk")
+    sway = [0, 0, 1, 1, 1, 0, 0, 0][frame]
+    for gx in (40, 46, 97, 104, 118, 24):                     # tufts of grass
+        line(img, gx, 44, gx - 2 + sway, 39, "green")
+        line(img, gx + 1, 44, gx + 1 + sway, 38, "green")
+        line(img, gx + 2, 44, gx + 4 + sway, 40, "green")
+    return img
+
+
+def build_perderhora():
+    write_sheet(os.path.join(OUT, "road", "perderhora.png"), [("idle", [draw_perderhora(f) for f in range(8)], [900, 700, 160, 120, 200, 120, 200, 140])])
+
 
 # --- The True Sanbi King (issue #690) -----------------------------------------------------
 # Four frames, 180 x 150, for the encounter's story scene: still night water
@@ -6169,6 +6236,7 @@ def main():
     build_intro()
     build_taken()
     build_true_king()
+    build_perderhora()
     build_bedtime()
     if "--no-previews" not in sys.argv:
         build_previews(body_tags, rod_tags, tips, holds, fish, boats, spots)

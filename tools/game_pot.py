@@ -238,6 +238,9 @@ def collect() -> dict:
             add(po_escape(e[key]), None, f"#. data/road_events.json: {e['id']}.{key} (an event on the road; kid friendly, plain words)")
         for c in e.get("choices", []):
             add(po_escape(c["text"]), None, f"#. data/road_events.json: {e['id']}: a choice (a button)")
+            for effects in ("do", "win", "lose"):
+                if c.get(effects, {}).get("says"):
+                    add(po_escape(c[effects]["says"]), None, f"#. data/road_events.json: {e['id']}: what happens after \"{c['text']}\"")
         for region in e.get("regions", []):
             add(po_escape(region), None, "#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)")
     for o in road.get("omens", []):

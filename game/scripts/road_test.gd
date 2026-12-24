@@ -222,4 +222,7 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary) -> void:
 			card.visible = true
 			card.show_result(tr("Made it!") if won else tr("Didn't make it."), RoadEvents.apply(_copy, choice.get("win" if won else "lose", {}), _rng)))
 		return
-	card.show_result("", RoadEvents.apply(_copy, choice.get("do", {}), _rng))
+	var effects: Dictionary = (choice.get("do", {}) as Dictionary).duplicate()
+	if effects.has("legend") and e.has("road"):   # its own road (issue #1090)
+		effects["leg"] = {"from": str(e.road[0]), "to": str(e.road[1])}
+	card.show_result("", RoadEvents.apply(_copy, effects, _rng))

@@ -243,6 +243,10 @@ msgid "A few Wood People amble across the way, their vines feeling the ground. A
 msgstr "Quelques Wood People traversent le chemin d’un pas lent, leurs lianes tâtant le sol. Une pierre fost brille dans l’herbe tout près : elles les attirent."
 
 #, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "Un doigt a montré le chemin : un %s légendaire, à %s. Ses légendes y mordent %d fois plus souvent jusqu'au %s, avec une canne lourde en saphir."
+
+#, c-format
 msgid "A fishing competition: the %s."
 msgstr "Une compétition de pêche : %s."
 
@@ -536,6 +540,10 @@ msgstr "Un petit Soreno en bois, oreilles dressées, qui danse sur l'eau."
 #, c-format
 msgid "A loan falls due in %s"
 msgstr "Un prêt arrive à échéance à %s"
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
+msgstr "Une longue main sort doucement, prend les fruits, et un doigt montre la route. Serait-ce Perderhora, celui des vieilles histoires ?"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -1347,6 +1355,10 @@ msgstr "la nuit"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "La nuit, un cheval gris se tient dans les hauts-fonds des lacs de montagne. N’y touche pas. Sa crinière colle."
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
+msgstr "À la lisière de la forêt, deux pieds sortent de terre. Un orteil remue. Quelqu’un dort à poings fermés là-dessous."
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -3247,6 +3259,10 @@ msgstr "Difficulté %d/10 - %s"
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr "L’dî’ner’"
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
+msgstr "La terre vole partout ! Quand elle retombe, il ne reste qu’un trou plus profond, et personne dedans."
 
 msgid "Dive!"
 msgstr "Plonge !"
@@ -6336,6 +6352,10 @@ msgstr "Le laisser"
 msgid "Leave it to the escort"
 msgstr "Laisser faire l'escorte"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
+msgstr "Laisser des fruits près du trou"
+
 #, c-format
 msgid "Left behind: %s"
 msgstr "Laissé ici : %s"
@@ -7411,6 +7431,10 @@ msgstr "Auberge de la Lumière du Nord"
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
 msgstr "Pas un poisson"
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
+msgstr "Pas un bruit. Les orteils remuent une fois, comme pour dire merci."
 
 msgid "Not all in the backpack"
 msgstr "Pas tout dans le sac"
@@ -11897,6 +11921,10 @@ msgstr "Décalage de timing"
 msgid "Timing test"
 msgstr "Test de timing"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr "Passer sur la pointe des pieds"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "Fatigué"
@@ -12276,6 +12304,10 @@ msgstr "Œufs de Trutawa"
 msgid "Try again"
 msgstr "Réessayer"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr "Tirer sur un pied"
+
 msgid "Turn"
 msgstr "Tourner"
 
@@ -12307,6 +12339,10 @@ msgstr "Agite-le"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "Deux Crocus se cachent dans les roseaux, en attendant un en-cas."
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
+msgstr "Deux pieds dans la terre"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."

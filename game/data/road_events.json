@@ -45,6 +45,8 @@
 		"'lands' (area ids) puts an event on those lands instead (the desert's sandstorms and Sundeath patrols), and 'near' (towns) on the first 'lore_ground' › 'near' circles out of those towns too. None of these happen on the 'off' regions (the sea lanes) or where the circle isn't known.",
 		"Deovandski, 2026-12-21, on #999: \"wood people only stays in the plane, or close to Tastyleaf. Hifuna people appears sometimes near Tastyleaf and Hifuna. And yes for Hash creatures.\" So the Wood People keep to the Buhraies Plains and near Tastyleaf (no longer the Freeish Forests), the Hifuna Wood People turn up now and then near Tastyleaf and in Hifuna, and each Hash creature keeps to its plain kind's lands (a Hash Wooly where the Woolies live).",
 		"New creatures and plants on the roads (issue #1001; Deovandski, 2026-12-21: \"based on the update world map zoning.\"): what the World Lore's habitats now put on the game's roads, each from its entry (kid friendly, a nudge, not a summary): a Monica Swarm on the plains, a Sand Worm in the desert, a wild Wooly herd in the Fuhrair Mountains, a Koalin in the Sanbi and Cruro Forests, a Sweet Sting by Sweetlake, a Brunto in the Freeish Region, a Forway guard's Big Winga over the kingdoms; by the roadside, Buzeta in the southern forests and Wood Yabuca on the Buhraies Plains. Events and numbers are Claude's first guess.",
+		"Perderhora (issue #1090; Deovandski, 2026-12-24: \"incorporate Perderhora as a road event\"; Characters.md: \"a pair of feet sticking out of the ground as you hike around deep in the forests northwest of Forway\"): 'road' (the towns at its two ends) keeps an event to one road, so 'lands' plains on Forway to Flatland is the four circles that run along that forest. Rare, never a fight, and the name only as a guess.",
+		"'picture' (issue #1090), a sheet under assets/placeholder/ with an 'idle' animation, 144 x 48: shown over the event's words. 'says' in an effect is a line told before what it cost or gave. 'legend' (where he heard it, as the quest keeps it) points Sinoi to a legend near that road, as the road's own word of one does (#828).",
 		"'standing' › 'factions': every faction on the lore map Sinoi can have standing with, besides Forway and the Cruros (the Blue Wozens of #969, then the rest of the lore's factions, A to Z): its key in the save, its lore id, its name and what its hearts do. 'friend' (optional): at that many hearts, its events offer that choice first (they know him). A faction's toll (a choice's 'pearls_pct') gets 'toll_discount' smaller a heart, never under 'toll_floor' of it, as the Wozens' 'donation' did.",
 		"The factions' events are Claude's, from each faction's World Lore entry (Factions.md, as of HusbandOutWorld #426), kid friendly; Broken Tip is gone, so it has none.",
 		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'toll_discount' off their donation's share (never under 'toll_floor' of it; every faction's toll since #983); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess."
@@ -564,6 +566,15 @@
 			"choices": [
 				{"text": "Get far away, fast!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2}},
 				{"text": "Hide in a ditch till it's over", "do": {"energy": -1, "days": 1}}
+			]
+		},
+		{
+			"id": "perderhora", "kind": "people", "good": true, "weight": 1.5, "lands": ["plains"], "road": ["Forway", "Flatland"], "picture": "road/perderhora", "source": "Characters.md, Perderhora Endlessfog (issue #1090)",
+			"title": "Two feet in the ground", "text": "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there.",
+			"choices": [
+				{"text": "Leave some fruit by the hole", "do": {"says": "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?", "energy": -1, "xp": 2, "legend": "finger"}},
+				{"text": "Tiptoe past", "do": {"says": "Not a sound. The toes wiggle once, as if to say thanks."}},
+				{"text": "Tug a foot", "do": {"says": "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it.", "energy": -1}}
 			]
 		},
 		{

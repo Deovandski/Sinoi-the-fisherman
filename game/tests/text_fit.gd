@@ -352,6 +352,19 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				for c in road.get_children():
 					if c is RoadEventCard:
 						c.queue_free()
+			# Perderhora (issue #1090): the picture over the card's words, then what the pointing finger brings.
+			road.call("_show_event", RoadEvents.event("perderhora"), 0)
+			await _frames()
+			_check(code, "journey › perderhora", road)
+			for c in road.get_children():
+				if c is RoadEventCard:
+					var gift: Dictionary = (RoadEvents.event("perderhora").choices[0].do as Dictionary).merged({"leg": {"from": "Forway", "to": "Flatland"}})
+					var outcome := RandomNumberGenerator.new()
+					outcome.seed = 1090
+					c.show_result("", RoadEvents.apply(save.duplicate(true), gift, outcome))
+					await _frames()
+					_check(code, "journey › perderhora points", road)
+					c.queue_free()
 			var fish := FishCatalog.at_place("Sanbi").filter(func(f): return FishCatalog.can_be_legend(f))
 			road.call("_legend_word", {"kind": "legend", "fish": str(fish[0].id), "place": "Sanbi"}, int(save.play.get("day", 1)), 0)
 			await _frames()

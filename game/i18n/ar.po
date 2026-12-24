@@ -243,6 +243,10 @@ msgid "A few Wood People amble across the way, their vines feeling the ground. A
 msgstr "بعض الوود بيبول يعبرون الطريق ببطء، يتحسسون الأرض بكرومهم. حجر فوست يلمع في العشب قريبًا: إنهم ينجذبون إليه."
 
 #, c-format
+msgid "A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
+msgstr "إصبع دلّ على الطريق: %s أسطوري في %s. تعلق أساطيره هناك أكثر بـ%d مرات حتى %s، بصنارة ياقوت ثقيلة."
+
+#, c-format
 msgid "A fishing competition: the %s."
 msgstr "مسابقة صيد: %s."
 
@@ -536,6 +540,10 @@ msgstr "سورينو خشبي صغير، أذناه مرفوعتان، يتما�
 #, c-format
 msgid "A loan falls due in %s"
 msgstr "قرض يستحق في %s"
+
+#. data/road_events.json: perderhora: what happens after "Leave some fruit by the hole"
+msgid "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?"
+msgstr "تمتدّ يد طويلة ببطء وتأخذ الفاكهة، ثم يشير إصبع إلى الطريق. أيكون هذا بيرديرورا من الحكايات القديمة؟"
 
 #. data/junk.json: junk_gold_nugget.lore (a line about it)
 msgid "A lump of gold, washed into the water from who knows where."
@@ -1363,6 +1371,10 @@ msgstr "ليلًا"
 #. data/fish.json: nykuma.lore
 msgid "At night a gray horse stands in the shallows of the mountain lakes. Don't touch it. Its mane is sticky."
 msgstr "ليلًا يقف حصان رمادي في ضحاضح بحيرات الجبال. لا تلمسه. عُرفه لزج."
+
+#. data/road_events.json: perderhora.text (an event on the road; kid friendly, plain words)
+msgid "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there."
+msgstr "عند طرف الغابة، قدمان بارزتان من الأرض. يرتعش إصبع قدم. هناك من ينام نومًا عميقًا في الأسفل."
 
 #, c-format
 msgid "At the tavern, Sinoi overhears merchants heading to %s. They have room on their wagon, and they'd take him along for free."
@@ -3395,6 +3407,10 @@ msgstr "الصعوبة %d/10 - %s"
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr "العشا’"
+
+#. data/road_events.json: perderhora: what happens after "Tug a foot"
+msgid "Dirt flies everywhere! When it settles, there's only a deeper hole, and nobody in it."
+msgstr "يتطاير التراب في كل مكان! وحين يهدأ، لا يبقى سوى حفرة أعمق، ولا أحد فيها."
 
 msgid "Dive!"
 msgstr "اغطس!"
@@ -6524,6 +6540,10 @@ msgstr "اتركها"
 msgid "Leave it to the escort"
 msgstr "اترك الأمر للحراسة"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Leave some fruit by the hole"
+msgstr "اترك بعض الفاكهة عند الحفرة"
+
 #, c-format
 msgid "Left behind: %s"
 msgstr "تُرك هنا: %s"
@@ -7603,6 +7623,10 @@ msgstr "نُزل ضوء الشمال"
 #. data/achievements.json: not_a_fish.name
 msgid "Not a Fish"
 msgstr "ليست سمكة"
+
+#. data/road_events.json: perderhora: what happens after "Tiptoe past"
+msgid "Not a sound. The toes wiggle once, as if to say thanks."
+msgstr "لا صوت. تتحرك أصابع القدمين مرة، كأنها تقول شكرًا."
 
 msgid "Not all in the backpack"
 msgstr "ليس كله في الحقيبة"
@@ -12145,6 +12169,10 @@ msgstr "إزاحة التوقيت"
 msgid "Timing test"
 msgstr "اختبار التوقيت"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tiptoe past"
+msgstr "مُرّ على أطراف أصابعك"
+
 #. data/sleep.json: stages.tired.name (how long Sinoi has gone without sleep)
 msgid "Tired"
 msgstr "متعب"
@@ -12524,6 +12552,10 @@ msgstr "بطارخ تروتاوا"
 msgid "Try again"
 msgstr "حاول مجددًا"
 
+#. data/road_events.json: perderhora: a choice (a button)
+msgid "Tug a foot"
+msgstr "اسحب قدمًا"
+
 msgid "Turn"
 msgstr "تدوير"
 
@@ -12555,6 +12587,10 @@ msgstr "هزّه قليلًا"
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
 msgstr "اثنان من الكروكوس يختبئان بين القصب، ينتظران وجبة خفيفة."
+
+#. data/road_events.json: perderhora.title (an event on the road; kid friendly, plain words)
+msgid "Two feet in the ground"
+msgstr "قدمان في الأرض"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."

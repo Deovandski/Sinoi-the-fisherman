@@ -95,7 +95,8 @@ static func add_achievement(save: Dictionary, ach_id: String) -> int:
 
 ## Word of a legendary `fish` at `place` (RoadEvents.legend_word, or
 ## town_word), holding until day `until`: a tracked quest with news. `from`
-## is where Sinoi heard it: "road", "inn" or "meal" (#728). The same word
+## is where Sinoi heard it: "road", "inn" or "meal" (#728), or "finger"
+## (Perderhora pointed, #1090). The same word
 ## again adds nothing (-1 when it's already a quest; heard() tells).
 static func add_rumour(save: Dictionary, fish: String, place: String, until: int, from := "road") -> int:
 	for q in list(save):
@@ -314,6 +315,8 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 						said = TranslationServer.translate("Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod.")
 					"meal":
 						said = TranslationServer.translate("Word over a meal: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod.")
+					"finger":   # Perderhora (#1090)
+						said = TranslationServer.translate("A finger pointed the way: a legendary %s, at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod.")
 				text = said % [name, place, roundi(RoadEvents.legend_boost()), VrakiDate.text(int(q.get("until", 0)))]
 			return {"title": TranslationServer.translate("A legendary %s") % name, "text": text, "progress": [], "icon": FishCatalog.art(str(q.get("fish", "")) + FishCatalog.LEGEND_SUFFIX, 16) if not fish.is_empty() else HudIcons.icon("quest")}
 	return {"title": str(q.get("title", "")), "text": str(q.get("text", "")), "progress": [], "icon": HudIcons.icon("quest")}

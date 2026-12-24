@@ -106,6 +106,7 @@ About 60 to 80 sprites and 15 animations. Priority 1 is the smallest set that ma
 | 1 | Sanbi dock spot background | 1 (3 to 5 layers) | 320 x 400 (the phone's 180 in the middle) |
 | 3 | Every other fishing place's background (#838): 30 more, from the World Lore's map, placeholders in `game/assets/placeholder/spots/` to paint over. The three lighthouse villages (Ganyrami, Cocona Island, Sandwich) share one base: draw it once and change a little per village. List and lore: `docs/art/backgrounds-proposal.md` | 30 (5 layers each) | 320 x 400 (the phone's 180 in the middle) |
 | 3 | End Lake and the four closed places, Hifuna, Bahyum, Aldemeri and Gandew (Deovandski, 2026-12-24: "Let's still draw them as we can reuse in other games"). Sinoi never goes to the four, so they come last. Lore: `docs/art/backgrounds-proposal.md` | 5 (5 layers each) | 320 x 400 (the phone's 180 in the middle) |
+| 3 | Road event pictures, shown over the event's words (#1090). The first is Perderhora's two feet sticking out of the ground at the forest's edge: `road/perderhora`, animation `idle`, 8 frames (the toes twitch now and then). Only the feet: nobody sees the rest | 1 animation | 144 x 48 |
 | 1 | Water tiles | 1 set, 4-frame loop | 16 x 16 |
 | 1 | Fish: Sanbi + 3 common fish | 4 fish x 3 sizes | 16, 32, 12 px |
 | 2 | 8 more Sanbi-region fish | 8 fish x 3 sizes | 16, 32, 12 px |
