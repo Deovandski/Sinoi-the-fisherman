@@ -28,6 +28,14 @@ What it writes:
 A spot is in the view's own units (640 x 400), whatever its picture's size, so
 a picture of another type or a finer one fits with no change here.
 
+A place can have more than one view (white paper chapter 9, "Inside a town"):
+a door on one leads to another, such as the mountain of Gandew cut open. This
+script follows the doors from the game's own places and copies the views behind
+them, but only through a door Sinoi may use: data/city_points.json 'access' says
+which, and a view past any other door isn't copied. What it doesn't know (a new
+kind of view, a key, a kind of spot) is left out or passed over, and said,
+never a reason to stop: the lore moves ahead of its games.
+
 --check fails when a place of the game has no view, a picture is missing or
 has the wrong shape, a spot is outside its picture, or data/city_points.json
 (which spot opens which screen) names a landmark no view has.
@@ -56,7 +64,8 @@ VIEWS = "content/city-views"
 MAP = "content/world-map.json"
 FORMAT = 1
 SAFE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-FILE = re.compile(r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*\.(png|webp)$")
+FILE = re.compile(r"^(sides/)?[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*\.(png|webp)$")
+SIDES = {"inside", "outside", "lighthouse", "embassy", "grounds", "floor", "tower"}   # the second views the game can show
 LETTERS = "sfopwx"
 
 ABOUT = [
@@ -65,6 +74,9 @@ ABOUT = [
     "'size' is the view's own units, which 'at' and 'lamps' use whatever the picture's size; 'tall' is how high what stands there is, so a pin sits above it.",
     "'pictures' has one file per type of background, under assets/placeholder/city/. 'types' says how each is scaled and which colour its windows have, to light them at night.",
     "'walk' is a grid of 4 x 4 cells, each row run-length: s street, f town ground, o open country, p pier or bridge, w water, x blocked.",
+    "'doors' lead from one view to another: 'to' is a place (its main view), one of 'views', or 'back' (where he came from), and 'arrive' the door he comes out of there. A door with 'point' is at that spot, and one with no 'to' is one he never goes through.",
+    "'enter' is the view a place opens on when that isn't its main one; 'ways' are the streets he keeps to; 'floors' are a cut-open view's; 'access' says who may go there (left out: anyone).",
+    "'views' has the views behind the doors, each with the place it's 'of' (none for a building many towns share).",
     "Which spot opens which screen is data/city_points.json, the game's own.",
 ]
 
@@ -122,7 +134,7 @@ def wrong(place, view, pictures, types):
         bad.append("%s: no %s picture, the type every place needs" % (place, types["default"]))
     for t, file in view["pictures"].items():
         path = os.path.join(pictures, file)
-        if not FILE.match(file) or file.split("/")[0] != t:
+        if not FILE.match(file) or file.split("/")[-2] != t:
             bad.append("%s: a strange picture name, %s" % (place, file))
         elif not os.path.isfile(path):
             bad.append("%s: %s is missing" % (place, file))
@@ -133,6 +145,25 @@ def wrong(place, view, pictures, types):
             elif got[0] * size[1] != got[1] * size[0]:
                 bad.append("%s: %s is %d x %d, not the shape of its view (%d x %d)" % ((place, file) + tuple(got) + tuple(size)))
     seen = set()
+    spots = {p["id"] for p in view["points"]}
+    for d in view.get("doors", []):
+        if d.get("point", d["id"]) in spots and "point" not in d:
+            bad.append("%s: a door and a spot are both called %s" % (place, d["id"]))
+        if "point" in d and d["point"] not in spots:
+            bad.append("%s: the door %s is at %s, which isn't there" % (place, d["id"], d["point"]))
+        if not inside(d["at"]):
+            bad.append("%s: the door %s is outside the picture" % (place, d["id"]))
+    floors = {f["id"] for f in view.get("floors", [])}
+    for f in view.get("floors", []):
+        if not (inside([f["x"][0], f["y"]]) and inside([f["x"][1], f["y"]]) and f["x"][0] < f["x"][1]):
+            bad.append("%s: the floor %s is outside the picture" % (place, f["id"]))
+    for p in view["points"]:
+        for f in p.get("floors", []):
+            if f not in floors:
+                bad.append("%s: %s goes to %s, which isn't there" % (place, p["id"], f))
+    for w in view.get("ways", []):
+        if len(w["points"]) < 2 or not all(inside(at) for at in w["points"]):
+            bad.append("%s: the way %s is outside the picture" % (place, w["id"]))
     for p in view["points"] + view["exits"]:
         if p["id"] in seen:
             bad.append("%s: two spots called %s" % (place, p["id"]))
@@ -144,6 +175,33 @@ def wrong(place, view, pictures, types):
     if len(rows) != size[1] // 4 or any(r is None or sum(n for n, _ in r) != wide for r in rows):
         bad.append("%s: its walk grid isn't %d x %d" % (place, wide, size[1] // 4))
     return bad
+
+
+def wrong_doors(data):
+    """Doors that lead nowhere: a view that isn't there, or a door that isn't in it or doesn't lead back."""
+    bad = []
+    every = {**data["places"], **data.get("views", {})}
+    for name, view in every.items():
+        if "enter" in view and view["enter"] not in every:
+            bad.append("%s opens on %s, which isn't there" % (name, view["enter"]))
+        for d in view.get("doors", []):
+            to = d.get("to", "back")
+            if to == "back":
+                continue
+            if to not in every:
+                bad.append("%s: the door %s leads to %s, which isn't there" % (name, d["id"], to))
+                continue
+            other = [x for x in every[to].get("doors", []) if x["id"] == d.get("arrive")]
+            if not other:
+                bad.append("%s: the door %s comes out at %s's door %s, which isn't there" % (name, d["id"], to, d.get("arrive")))
+            elif other[0].get("to") not in (name, "back"):
+                bad.append("%s: the door %s goes to %s, but %s there doesn't lead back" % (name, d["id"], to, d["arrive"]))
+    return bad
+
+
+def may_enter(access):
+    """Whether Sinoi goes where the lore says `access`: data/city_points.json has no words for turning him away."""
+    return read(POINTS)["access"].get(access or "public", "?") == ""
 
 
 def build(lore):
@@ -168,20 +226,18 @@ def build(lore):
     keep_types = [{k: t.get(k) for k in ("id", "name", "filter", "windows")} for t in types["types"]]
     known = {t["id"] for t in keep_types}
     ours = our_places()
-    places, copies = {}, []
-    for s, place in ours.items():
-        path = os.path.join(folder, s + ".json")
-        if not os.path.isfile(path):
-            stop("the lore has no view of %s (%s/%s.json)" % (place, VIEWS, s))
-        v = read(path)
+    places, views, copies = {}, {}, []
+
+    def take(title, v):
+        """One view as the game keeps it, and its pictures onto the list to copy."""
         if v.get("format") != FORMAT:
-            stop("%s is in format %s and this script reads %s: update it first" % (place, v.get("format"), FORMAT))
+            stop("%s is in format %s and this script reads %s: update it first" % (title, v.get("format"), FORMAT))
         view = {"size": v["size"], "pictures": {}, "lamps": v.get("lamps", []), "points": [], "exits": [], "walk": v["walk"]}
         for t, pic in v["pictures"].items():
             if t not in known:
-                stop("%s has a picture of a type types.json doesn't list: %s" % (place, t))
+                stop("%s has a picture of a type types.json doesn't list: %s" % (title, t))
             if not FILE.match(pic["file"]):
-                stop("%s: a strange picture name, %s" % (place, pic["file"]))
+                stop("%s: a strange picture name, %s" % (title, pic["file"]))
             view["pictures"][t] = pic["file"]
             copies.append((os.path.join(folder, pic["file"]), pic["file"]))
         for p in v["points"]:
@@ -189,15 +245,105 @@ def build(lore):
             name = p.get("name") or names.get(p.get("ref") or "")
             if name:
                 spot["name"] = name
-            view["points"].append(spot)
+            if p.get("floors"):
+                spot["floors"] = p["floors"]
+            view["points"].append(spot | who(p))
         for e in v["exits"]:
             view["exits"].append({"id": e["id"], "kind": e["kind"], "leads": [ours[x] for x in e["leads"] if x in ours], "at": e["at"]})
-        places[place] = view
+        if v.get("ways"):
+            view["ways"] = [{"id": w["id"], "points": w["points"], "width": w.get("width", 8)} | who(w) for w in v["ways"]]
+        if v.get("floors"):
+            view["floors"] = [{"id": f["id"], "n": f["n"], "name": f.get("name") or "", "y": f["y"], "x": f["x"]} | who(f) for f in v["floors"]]
+        doors = []
+        for d in v.get("doors", []):
+            door = {"id": d["id"]}
+            at = [p["at"] for p in v["points"] if p["id"] == d.get("point")]
+            if "point" in d:
+                door["point"] = d["point"]
+            for k in ("kind", "name", "tall"):
+                if d.get(k):
+                    door[k] = d[k]
+            door["at"] = d.get("at") or (at[0] if at else None)
+            to = d["to"]
+            if to != "back" and to not in ours:
+                why = ""
+                if SAFE.match(to) and os.path.isfile(os.path.join(folder, to + ".json")):
+                    why = "a place the game doesn't have, %s" % to
+                else:
+                    other = second(title, to)
+                    if other.get("side") not in SIDES:
+                        why = "a kind of view this script doesn't know, '%s'" % other.get("side")
+                    elif other.get("of") and other["of"] not in ours:
+                        why = "a view of a place the game doesn't have, %s" % other["of"]
+                if why:
+                    print("city_views: note: %s's door %s is left out: it leads to %s" % (title, d["id"], why))
+                    continue
+            if may_enter(d.get("access")):
+                door["to"] = ours.get(to, to)
+                if d.get("arrive"):
+                    door["arrive"] = d["arrive"]
+                if to != "back" and to not in ours:
+                    follow(to)
+            doors.append(door | who(d))
+        if doors:
+            view["doors"] = doors
+        return view
+
+    def who(o):
+        return {"access": o["access"]} if o.get("access", "public") != "public" else {}
+
+    def second(title, id):
+        path = os.path.join(folder, "sides", id + ".json")
+        if not SAFE.match(id) or not os.path.isfile(path):
+            stop("%s leads to %s, which the lore doesn't have (%s/sides/%s.json)" % (title, id, VIEWS, id))
+        return read(path)
+
+    def follow(id):
+        if id in views:
+            return
+        v = second("a door", id)
+        views[id] = {}   # its place in the list, before the views past it
+        about = {"side": v["side"]}
+        if v.get("of"):
+            about["of"] = ours[v["of"]]
+        if v.get("seen", "top") != "top":
+            about["seen"] = v["seen"]
+        views[id] = about | take(id, v)
+
+    for s, place in ours.items():
+        path = os.path.join(folder, s + ".json")
+        if not os.path.isfile(path):
+            stop("the lore has no view of %s (%s/%s.json)" % (place, VIEWS, s))
+        v = read(path)
+        places[place] = take(place, v)
+        if v.get("enter"):
+            second(place, v["enter"])
+            follow(v["enter"])
+            places[place]["enter"] = v["enter"]
     data = {"_about": ABOUT, "default": types["default"], "types": keep_types, "places": places}
-    bad = [b for place, view in places.items() for b in wrong(place, view, folder, data)]
+    if views:
+        data["views"] = views
+    bad = [b for name, view in {**places, **views}.items() for b in wrong(name, view, folder, data)] + wrong_doors(data)
     if bad:
         stop("the lore's views aren't whole, so nothing was copied:\n  " + "\n  ".join(bad))
     return data, copies
+
+
+def blocks(views):
+    one = lambda x: json.dumps(x, ensure_ascii=False)
+    out = []
+    for name, v in views.items():
+        b = ["\t\t%s: {" % one(name)]
+        b += ['\t\t\t"%s": %s,' % (k, one(v[k])) for k in ("side", "of", "seen", "enter") if k in v]
+        b += ['\t\t\t"%s": %s,' % (k, one(v[k])) for k in ("size", "pictures", "lamps")]
+        for key in ("points", "exits", "doors", "ways", "floors"):
+            if key not in v:
+                continue
+            rows = ",\n".join("\t\t\t\t" + one(p) for p in v[key])
+            b += ['\t\t\t"%s": [' % key] + ([rows] if rows else []) + ["\t\t\t],"]
+        b += ['\t\t\t"walk": %s' % one(" ".join(v["walk"]))]
+        out.append("\n".join(b) + "\n\t\t}")
+    return ",\n".join(out)
 
 
 def text_of(data):
@@ -206,23 +352,23 @@ def text_of(data):
     out = ["{", '\t"_about": [', ",\n".join("\t\t" + one(a) for a in data["_about"]), "\t],"]
     out.append('\t"default": %s,' % one(data["default"]))
     out += ['\t"types": [', ",\n".join("\t\t" + one(t) for t in data["types"]), "\t],", '\t"places": {']
-    blocks = []
-    for place, v in data["places"].items():
-        b = ["\t\t%s: {" % one(place), '\t\t\t"size": %s,' % one(v["size"]), '\t\t\t"pictures": %s,' % one(v["pictures"]), '\t\t\t"lamps": %s,' % one(v["lamps"])]
-        for key in ("points", "exits"):
-            rows = ",\n".join("\t\t\t\t" + one(p) for p in v[key])
-            b += ['\t\t\t"%s": [' % key] + ([rows] if rows else []) + ["\t\t\t],"]
-        b += ['\t\t\t"walk": %s' % one(" ".join(v["walk"]))]
-        blocks.append("\n".join(b) + "\n\t\t}")
-    out.append(",\n".join(blocks))
-    out += ["\t}", "}"]
+    out.append(blocks(data["places"]))
+    out.append("\t}" + ("," if data.get("views") else ""))
+    if data.get("views"):
+        out += ['\t"views": {', blocks(data["views"]), "\t}"]
+    out.append("}")
     return "\n".join(out) + "\n"
+
+
+def every(data):
+    """Every view of the game's copy: the places' main ones and the ones behind their doors."""
+    return {**data["places"], **data.get("views", {})}
 
 
 def load():
     """The game's copy as written, its walk rows back in a list."""
     data = read(OUT)
-    for v in data["places"].values():
+    for v in every(data).values():
         v["walk"] = v["walk"].split(" ")
     return data
 
@@ -233,8 +379,8 @@ def write(data, copies):
     new = text_of(data)
     old = open(OUT, encoding="utf-8").read() if os.path.isfile(OUT) else ""
     if new != old:
-        before = load()["places"] if old else {}
-        changed = [p for p, v in data["places"].items() if before.get(p) != json.loads(json.dumps(v))]
+        before = every(load()) if old else {}
+        changed = [p for p, v in every(data).items() if before.get(p) != json.loads(json.dumps(v))]
         said.append("data: " + (", ".join(changed) if changed else "the types or the notes"))
         with open(OUT, "w", encoding="utf-8") as f:
             f.write(new)
@@ -300,16 +446,23 @@ def check(lore):
     for place in our_places().values():
         if place not in data["places"]:
             bad.append("%s has no view: run python3 tools/city_views.py" % place)
-    for place, view in data["places"].items():
+    for place, view in every(data).items():
         bad += wrong(place, view, PICTURES, data)
-    listed = {f for v in data["places"].values() for f in v["pictures"].values()}
+    bad += wrong_doors(data)
+    listed = {f for v in every(data).values() for f in v["pictures"].values()}
     bad += ["%s is in no view" % f for f in ours_on_disk() if f not in listed]
     # The game's own list: every landmark it names is on a view.
-    spots = {p["id"] for v in data["places"].values() for p in v["points"]}
-    kinds = {p["kind"] for v in data["places"].values() for p in v["points"]}
+    spots = {p["id"] for v in every(data).values() for p in v["points"]}
+    kinds = {p["kind"] for v in every(data).values() for p in v["points"]}
     ours = read(POINTS)
     bad += ["city_points.json names %s, which no view has any more" % s for s in ours["landmarks"] if s not in spots]
-    bad += ["city_points.json doesn't say what a '%s' spot opens" % k for k in sorted(kinds - set(ours["kinds"]))]
+    # A kind or an access the game doesn't know yet is no reason to stop the
+    # towns: the spot is only there to look at, or he keeps out.
+    for k in sorted(kinds - set(ours["kinds"])):
+        print("city_views: note: city_points.json doesn't say what a '%s' spot opens" % k)
+    who = {o["access"] for v in every(data).values() for key in ("points", "doors", "ways", "floors") for o in v.get(key, []) if "access" in o}
+    for k in sorted(who - set(ours["access"])):
+        print("city_views: note: city_points.json has no words for '%s', so he keeps out of there" % k)
     if lore:
         want, copies = build(lore)
         if text_of(want) != open(OUT, encoding="utf-8").read():

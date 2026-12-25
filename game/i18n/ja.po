@@ -2496,6 +2496,10 @@ msgstr "倒れる寸前：体力の減りが2倍になり、戦いがかなり�
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "フォーデイは休み。また明日来て。"
 
+#. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Closed to everyone."
+msgstr ""
+
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "閉館：今日はフォーデイ、休みの日。大使館は明日また開く：%s"
@@ -4120,6 +4124,10 @@ msgstr "はじけ！"
 msgid "Floats"
 msgstr "浮き"
 
+#, c-format
+msgid "Floor %d"
+msgstr ""
+
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "霧"
@@ -4268,6 +4276,10 @@ msgstr "フォーウェイは今日のリストにあるハッシュの魚に賞
 #. data/itanema.json: gifts.doll_forway.name
 msgid "Forway rag doll"
 msgstr "フォーウェイの布人形"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Forway staff only."
+msgstr ""
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4743,6 +4755,7 @@ msgstr "近くで釣りをする"
 msgid "Go fishing: %s"
 msgstr "釣りに行く：%s"
 
+#. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
@@ -4777,6 +4790,10 @@ msgstr "続ける"
 #, c-format
 msgid "Go on to %s"
 msgstr "%sへ進む"
+
+#. data/city_points.json: services.way_back.go (the button that goes in there)
+msgid "Go out"
+msgstr ""
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "ゲームで遊んでおいで。でも開発者や好奇心旺盛なタイプなら、Deoが舞台裏を見せて刺激をあげたいんだって！"
@@ -5025,6 +5042,10 @@ msgstr "*グルル*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "釣りをする衛兵"
+
+#. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Guests of the house only."
+msgstr ""
 
 msgid "Gulp!"
 msgstr "ぐびっ！"
@@ -5914,6 +5935,9 @@ msgstr "宿屋、焚き火、または自分の野営。"
 
 msgid "Inns: where they are"
 msgstr "宿屋：どこにあるか"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Interface"
 msgstr "インターフェース"
@@ -7499,6 +7523,10 @@ msgstr "ここからは行けない。"
 msgid "No way to the hook: a new reef"
 msgstr "フックへの道がない：新しいサンゴ礁へ"
 
+#. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "No way. Sinoi came to fish, not to die."
+msgstr ""
+
 msgid "Nobody buys that: toss it"
 msgstr "誰も買わない：捨てよう"
 
@@ -7980,6 +8008,10 @@ msgstr "道のたき火か、町でだけ。"
 msgid "Only by a fire on the road."
 msgstr "道のたき火でだけ。"
 
+#. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Only citizens leave the main roadway."
+msgstr ""
+
 msgid "Only fish can be thrown away"
 msgstr "捨てられるのは魚だけ"
 
@@ -8075,6 +8107,9 @@ msgstr "時間切れ！%s に逃げられた%s"
 
 msgid "Out of time! It got away"
 msgstr "時間切れ！逃げられた"
+
+msgid "Outside"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -11875,6 +11910,14 @@ msgstr "ウォーターフォールのエレベーターには長い行列がで
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "エンドレスフォグの島と、その東の小島のまわりの海。"
+
+#. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
+msgid "The way back out."
+msgstr ""
+
+#. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
+msgid "The way in."
+msgstr ""
 
 msgid "The way out of town. It opens the world map."
 msgstr "町の出口。世界地図が開く。"

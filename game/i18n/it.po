@@ -2502,6 +2502,10 @@ msgstr "Sul punto di crollare: la sua energia cala il doppio più in fretta e le
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "Chiuso il Forrday. Torna domani."
 
+#. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Closed to everyone."
+msgstr ""
+
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Chiusa: oggi è Forrday, il giorno di riposo. L'ambasciata riapre domani: %s"
@@ -4162,6 +4166,10 @@ msgstr "Scatta!"
 msgid "Floats"
 msgstr "Galleggianti"
 
+#, c-format
+msgid "Floor %d"
+msgstr ""
+
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "Nebbia"
@@ -4310,6 +4318,10 @@ msgstr "Forway paga i pesci Hash della lista di oggi."
 #. data/itanema.json: gifts.doll_forway.name
 msgid "Forway rag doll"
 msgstr "Bambola di pezza di Forway"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Forway staff only."
+msgstr ""
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4785,6 +4797,7 @@ msgstr "Pesca qui vicino"
 msgid "Go fishing: %s"
 msgstr "Vai a pescare: %s"
 
+#. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
@@ -4819,6 +4832,10 @@ msgstr "Avanti"
 #, c-format
 msgid "Go on to %s"
 msgstr "Prosegui verso %s"
+
+#. data/city_points.json: services.way_back.go (the button that goes in there)
+msgid "Go out"
+msgstr ""
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "Vai a giocare, piuttosto, ma se sei uno sviluppatore, o un tipo curioso, Deo vuole ispirarti mostrandoti come si fa la salsiccia!"
@@ -5069,6 +5086,10 @@ msgstr "*grugnito*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "Guardie a pesca"
+
+#. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Guests of the house only."
+msgstr ""
 
 msgid "Gulp!"
 msgstr "Sorso!"
@@ -5963,6 +5984,9 @@ msgstr "Locande, falò o il suo accampamento."
 
 msgid "Inns: where they are"
 msgstr "Locande: dove sono"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Interface"
 msgstr "Interfaccia"
@@ -7550,6 +7574,10 @@ msgstr "Da qui non c'è strada per arrivarci."
 msgid "No way to the hook: a new reef"
 msgstr "Nessuna via per l'amo: una nuova scogliera"
 
+#. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "No way. Sinoi came to fish, not to die."
+msgstr ""
+
 msgid "Nobody buys that: toss it"
 msgstr "Nessuno lo compra: buttalo"
 
@@ -8034,6 +8062,10 @@ msgstr "Solo vicino a un fuoco per strada, o in una città."
 msgid "Only by a fire on the road."
 msgstr "Solo vicino a un fuoco per strada."
 
+#. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Only citizens leave the main roadway."
+msgstr ""
+
 msgid "Only fish can be thrown away"
 msgstr "Si possono buttare solo i pesci"
 
@@ -8129,6 +8161,9 @@ msgstr "Tempo scaduto! %s è scappato%s"
 
 msgid "Out of time! It got away"
 msgstr "Tempo scaduto! È scappato"
+
+msgid "Outside"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -11939,6 +11974,14 @@ msgstr "L'ascensore di Waterfall ha una lunga coda, e i sanbiani passano per pri
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "Le acque intorno all'isola di Endlessfog e ai suoi isolotti a est."
+
+#. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
+msgid "The way back out."
+msgstr ""
+
+#. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
+msgid "The way in."
+msgstr ""
 
 msgid "The way out of town. It opens the world map."
 msgstr "La via per uscire dalla città. Apre la mappa del mondo."

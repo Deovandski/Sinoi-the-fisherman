@@ -2502,6 +2502,10 @@ msgstr "गिरने के करीब: उसकी ऊर्जा दो
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "फ़ॉरडे को बंद। कल फिर आना।"
 
+#. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Closed to everyone."
+msgstr ""
+
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "बंद: आज फ़ॉरडे है, आराम का दिन। दूतावास कल फिर खुलेगा: %s"
@@ -4162,6 +4166,10 @@ msgstr "झटका!"
 msgid "Floats"
 msgstr "तैरनियाँ"
 
+#, c-format
+msgid "Floor %d"
+msgstr ""
+
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "कोहरा"
@@ -4310,6 +4318,10 @@ msgstr "फ़ॉरवे आज की सूची वाली हैश म
 #. data/itanema.json: gifts.doll_forway.name
 msgid "Forway rag doll"
 msgstr "फ़ॉरवे की कपड़े की गुड़िया"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Forway staff only."
+msgstr ""
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4785,6 +4797,7 @@ msgstr "पास में मछली पकड़ें"
 msgid "Go fishing: %s"
 msgstr "मछली पकड़ने जाएँ: %s"
 
+#. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
@@ -4819,6 +4832,10 @@ msgstr "आगे"
 #, c-format
 msgid "Go on to %s"
 msgstr "%s की ओर आगे बढ़ें"
+
+#. data/city_points.json: services.way_back.go (the button that goes in there)
+msgid "Go out"
+msgstr ""
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "जाओ, गेम खेलो, पर अगर तुम डेवलपर हो, या जिज्ञासु क़िस्म के हो, तो Deo तुम्हें दिखाकर प्रेरित करना चाहता है कि पर्दे के पीछे सब कैसे बनता है!"
@@ -5069,6 +5086,10 @@ msgstr "*घुर्र*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "मछली पकड़ते पहरेदार"
+
+#. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Guests of the house only."
+msgstr ""
 
 msgid "Gulp!"
 msgstr "घूँट!"
@@ -5963,6 +5984,9 @@ msgstr "सराय, अलाव या उसका अपना डेरा
 
 msgid "Inns: where they are"
 msgstr "सराय: कहाँ हैं"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Interface"
 msgstr "इंटरफ़ेस"
@@ -7550,6 +7574,10 @@ msgstr "यहाँ से वहाँ कोई रास्ता नही�
 msgid "No way to the hook: a new reef"
 msgstr "काँटे तक कोई रास्ता नहीं: नई चट्टान"
 
+#. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "No way. Sinoi came to fish, not to die."
+msgstr ""
+
 msgid "Nobody buys that: toss it"
 msgstr "इसे कोई नहीं ख़रीदता: फेंक दो"
 
@@ -8034,6 +8062,10 @@ msgstr "सिर्फ़ सड़क पर आग के पास, या �
 msgid "Only by a fire on the road."
 msgstr "सिर्फ़ सड़क पर आग के पास।"
 
+#. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Only citizens leave the main roadway."
+msgstr ""
+
 msgid "Only fish can be thrown away"
 msgstr "सिर्फ़ मछली फेंकी जा सकती है"
 
@@ -8129,6 +8161,9 @@ msgstr "समय ख़त्म! %s भाग गई%s"
 
 msgid "Out of time! It got away"
 msgstr "समय ख़त्म! वह भाग गई"
+
+msgid "Outside"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -11939,6 +11974,14 @@ msgstr "वॉटरफ़ॉल की लिफ़्ट पर लंबी �
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "एंडलेसफ़ॉग के द्वीप और उसके पूर्वी टापुओं के आसपास का पानी।"
+
+#. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
+msgid "The way back out."
+msgstr ""
+
+#. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
+msgid "The way in."
+msgstr ""
 
 msgid "The way out of town. It opens the world map."
 msgstr "शहर से बाहर का रास्ता। इससे दुनिया का नक्शा खुलता है।"

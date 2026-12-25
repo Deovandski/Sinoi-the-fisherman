@@ -9,6 +9,14 @@ extends RefCounted
 ##   CityViews.of("Sanbi").points        # [{"id", "kind", "at", "tall", "name"}, …]
 ##   CityViews.picture("Sanbi")          # {"texture", "filter", "windows"}
 ##
+## A place can have more views than its main one ("Inside a town"): Gandew's
+## mountain cut open, Sundeath from outside, the floors of an embassy. A door
+## on one leads to another. Every function here takes a view's name: a place's
+## for its main view ("Gandew"), else the view's own ("gandew-inside").
+##
+##   CityViews.entry("Sundeath")         # "sundeath-outside": what he sees first
+##   CityViews.all("Gandew")             # ["Gandew", "gandew-inside", …], every one he can get to
+##
 ## A type is a kind of background ("pixel"; another could be an oil painting).
 ## Which one the game shows is data/city_points.json 'background'; a town
 ## without a picture of that type is shown in the default one.
@@ -47,8 +55,40 @@ static func points_data() -> Dictionary:
 	return _points
 
 
-static func of(place: String) -> Dictionary:
-	return data().get("places", {}).get(place, {})
+static func of(view: String) -> Dictionary:
+	return data().get("places", {}).get(view, data().get("views", {}).get(view, {}))
+
+
+## The view a place opens on: its main one, unless the lore says another.
+static func entry(place: String) -> String:
+	var first := str(of(place).get("enter", place))
+	return first if not of(first).is_empty() else place
+
+
+## Every view of a place he can get to through its doors, the one it opens on
+## first.
+static func all(place: String) -> Array:
+	var out := [entry(place)]
+	for view in out:   # grows while it's read
+		for d in doors(view):
+			var to := str(d.get("to", "back"))
+			if to != "back" and not out.has(to):
+				out.append(to)
+	return out
+
+
+## A view's doors that lead somewhere he may go.
+static func doors(view: String) -> Array:
+	return (of(view).get("doors", []) as Array).filter(func(d): return d.has("to") and (str(d.to) == "back" or not of(str(d.to)).is_empty()) and keeps_out(d) == "")
+
+
+## Why Sinoi doesn't go there (a door, a spot, a floor or a way), in the words
+## its card says; "" where he does. The lore says who may (city_views.json
+## 'access'), the game what that means for him (city_points.json 'access').
+static func keeps_out(what: Dictionary) -> String:
+	var words: Dictionary = points_data().get("access", {})
+	var why := str(words.get(str(what.get("access", "public")), words.get("closed", "")))
+	return TranslationServer.translate(why) if why != "" else ""
 
 
 static func has(place: String) -> bool:
@@ -82,9 +122,11 @@ static func picture(place: String) -> Dictionary:
 static var _small := {}   # place -> its picture to be shown smaller (the last few)
 
 
-## The town's picture, to be drawn smaller than it is (the world map's strip
-## and card): with mipmaps, so it doesn't sparkle. Null for a place with no view.
-static func small(place: String) -> Texture2D:
+## The town's picture (the one it opens on), to be drawn smaller than it is
+## (the world map's strip and card): with mipmaps, so it doesn't sparkle. Null
+## for a place with no view.
+static func small(town: String) -> Texture2D:
+	var place := entry(town)
 	if not of(place).is_empty() and not _small.has(place):
 		var tex: Texture2D = picture(place).get("texture")
 		var img := tex.get_image() if tex != null else null
@@ -112,6 +154,7 @@ static func _type(id: String) -> Dictionary:
 ## What a step costs on each kind of ground: he keeps to the streets, and
 ## swims only when there's no other way. Nothing is closed but 'x'.
 const COST := {"s": 1.0, "f": 1.6, "o": 3.0, "p": 1.0, "w": 30.0}
+const OFF_WAY := 12.0   # times that, off the ways he keeps to
 
 
 static func walk(place: String) -> AStarGrid2D:
@@ -138,8 +181,32 @@ static func walk(place: String) -> AStarGrid2D:
 				grid.fill_solid_region(span)
 			x += span.size.x
 			count = 0
+	if not _own_ways(place).is_empty():
+		for y in grid.region.size.y:
+			for i in grid.region.size.x:
+				var cell := Vector2i(i, y)
+				var cost := grid.get_point_weight_scale(cell)
+				if not grid.is_point_solid(cell) and cost < float(COST.w) and not on_way(place, spot(cell)):
+					grid.set_point_weight_scale(cell, minf(cost * OFF_WAY, float(COST.w) - 1.0))   # still ground, not water
 	_walks = {place: grid}   # one town at a time
 	return grid
+
+
+## The streets he keeps to in a view (Sundeath's two pathways): the lore's
+## 'ways' he may use. Most views have none, and he walks anywhere.
+static func _own_ways(view: String) -> Array:
+	return (of(view).get("ways", []) as Array).filter(func(w): return keeps_out(w) == "")
+
+
+## Whether a spot is on one of them; always true in a view without any.
+static func on_way(view: String, at: Vector2) -> bool:
+	var ways := _own_ways(view)
+	for w in ways:
+		var points: Array = w.points
+		for i in range(1, points.size()):
+			if Geometry2D.get_closest_point_to_segment(at, vec(points[i - 1]), vec(points[i])).distance_to(at) <= float(w.get("width", 8)) / 2.0 + 2.0:
+				return true
+	return ways.is_empty()
 
 
 ## The kind of ground on a cell: "x" where he can't go, "w" on the water, else
@@ -178,6 +245,8 @@ static func spot(cell: Vector2i) -> Vector2:
 ## The way from one spot to another along the town's streets; straight there
 ## when there's no way.
 static func path(place: String, from: Vector2, to: Vector2) -> PackedVector2Array:
+	if not (of(place).get("floors", []) as Array).is_empty():
+		return _by_floors(place, from, to)
 	var a := near(place, from)
 	var b := near(place, to)
 	var out := PackedVector2Array([from])
@@ -186,3 +255,52 @@ static func path(place: String, from: Vector2, to: Vector2) -> PackedVector2Arra
 		out.append_array(way.slice(1, maxi(way.size() - 1, 1)))
 	out.append(to)
 	return out
+
+
+# --- A view cut open ------------------------------------------------------------------
+
+## The floor a spot is on, in a view cut open from the side: -1 for none.
+static func floor_at(view: String, at: Vector2) -> int:
+	var floors: Array = of(view).get("floors", [])
+	var best := -1
+	for i in floors.size():
+		var far := absf(float(floors[i].y) - at.y)
+		if far <= 16.0 and at.x >= float(floors[i].x[0]) - 8.0 and at.x <= float(floors[i].x[1]) + 8.0:
+			if best < 0 or far < absf(float(floors[best].y) - at.y):
+				best = i
+	return best
+
+
+## Along the floors, and up or down only by the stairs and elevators that join
+## them (a spot with 'floors'); straight there when nothing does.
+static func _by_floors(view: String, from: Vector2, to: Vector2) -> PackedVector2Array:
+	var floors: Array = of(view).get("floors", [])
+	var a := floor_at(view, from)
+	var b := floor_at(view, to)
+	if a < 0 or b < 0 or a == b:
+		return PackedVector2Array([from, to])
+	var ids := floors.map(func(f): return str(f.id))
+	var came := {a: []}   # floor -> [the floor before it, where he changed]
+	var line := [a]
+	for i in line:   # grows while it's read
+		for p in of(view).get("points", []):
+			var joins: Array = p.get("floors", [])
+			if not joins.has(ids[i]):
+				continue
+			for id in joins:
+				var next := ids.find(str(id))
+				if next >= 0 and not came.has(next):
+					came[next] = [i, float(p.at[0])]
+					line.append(next)
+	if not came.has(b):
+		return PackedVector2Array([from, to])
+	var back := [to]
+	var at: int = b
+	while at != a:
+		var step: Array = came[at]
+		back.append(Vector2(step[1], float(floors[at].y)))
+		back.append(Vector2(step[1], float(floors[step[0]].y)))
+		at = step[0]
+	back.append(from)
+	back.reverse()
+	return PackedVector2Array(back)

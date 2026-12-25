@@ -2496,6 +2496,10 @@ msgstr "Hampir ambruk: energinya habis dua kali lebih cepat dan pertarungan jauh
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "Tutup pada Forrday. Datang lagi besok."
 
+#. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Closed to everyone."
+msgstr ""
+
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Tutup: hari ini Forrday, hari istirahat. Kedutaan buka lagi besok: %s"
@@ -4120,6 +4124,10 @@ msgstr "Sentak!"
 msgid "Floats"
 msgstr "Pelampung"
 
+#, c-format
+msgid "Floor %d"
+msgstr ""
+
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "Kabut"
@@ -4268,6 +4276,10 @@ msgstr "Forway membayar ikan Hash di daftar hari ini."
 #. data/itanema.json: gifts.doll_forway.name
 msgid "Forway rag doll"
 msgstr "Boneka kain Forway"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Forway staff only."
+msgstr ""
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4743,6 +4755,7 @@ msgstr "Memancing di dekat sini"
 msgid "Go fishing: %s"
 msgstr "Pergi memancing: %s"
 
+#. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
@@ -4777,6 +4790,10 @@ msgstr "Lanjut"
 #, c-format
 msgid "Go on to %s"
 msgstr "Lanjut ke %s"
+
+#. data/city_points.json: services.way_back.go (the button that goes in there)
+msgid "Go out"
+msgstr ""
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "Mending main gimnya saja, tapi kalau kamu dev, atau tipe yang penasaran, Deo ingin menginspirasimu dengan menunjukkan cara sosis dibuat!"
@@ -5025,6 +5042,10 @@ msgstr "*dengus*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "Penjaga yang memancing"
+
+#. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Guests of the house only."
+msgstr ""
 
 msgid "Gulp!"
 msgstr "Teguk!"
@@ -5914,6 +5935,9 @@ msgstr "Penginapan, api unggun, atau kemahnya sendiri."
 
 msgid "Inns: where they are"
 msgstr "Penginapan: di mana saja"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Interface"
 msgstr "Antarmuka"
@@ -7499,6 +7523,10 @@ msgstr "Tidak ada jalan ke sana dari sini."
 msgid "No way to the hook: a new reef"
 msgstr "Tak ada jalan ke kail: terumbu baru"
 
+#. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "No way. Sinoi came to fish, not to die."
+msgstr ""
+
 msgid "Nobody buys that: toss it"
 msgstr "Tidak ada yang beli: buang saja"
 
@@ -7980,6 +8008,10 @@ msgstr "Hanya di api di jalan, atau di kota."
 msgid "Only by a fire on the road."
 msgstr "Hanya di api di jalan."
 
+#. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Only citizens leave the main roadway."
+msgstr ""
+
 msgid "Only fish can be thrown away"
 msgstr "Hanya ikan yang bisa dibuang"
 
@@ -8075,6 +8107,9 @@ msgstr "Waktu habis! %s lolos%s"
 
 msgid "Out of time! It got away"
 msgstr "Waktu habis! Dia lolos"
+
+msgid "Outside"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -11875,6 +11910,14 @@ msgstr "Lift Waterfall antreannya panjang, dan orang Sanbi didahulukan."
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "Perairan di sekitar pulau Endlessfog dan pulau-pulau kecilnya di timur."
+
+#. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
+msgid "The way back out."
+msgstr ""
+
+#. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
+msgid "The way in."
+msgstr ""
 
 msgid "The way out of town. It opens the world map."
 msgstr "Jalan keluar kota. Ini membuka peta dunia."

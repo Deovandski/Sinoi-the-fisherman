@@ -2860,6 +2860,10 @@ msgstr ""
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr ""
 
+#. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Closed to everyone."
+msgstr ""
+
 #: scripts/embassy_screen.gd
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
@@ -4817,6 +4821,11 @@ msgstr ""
 msgid "Floats"
 msgstr ""
 
+#: scripts/city/city_points.gd
+#, c-format
+msgid "Floor %d"
+msgstr ""
+
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr ""
@@ -4947,6 +4956,7 @@ msgstr ""
 msgid "Forway docks"
 msgstr ""
 
+#: scripts/city/city_points.gd
 #: scripts/city/town_services.gd
 #: scripts/embassy_screen.gd
 #: scripts/ui/explainers.gd
@@ -4985,6 +4995,10 @@ msgstr ""
 
 #. data/itanema.json: gifts.doll_forway.name
 msgid "Forway rag doll"
+msgstr ""
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Forway staff only."
 msgstr ""
 
 #: scripts/market_screen.gd
@@ -5519,6 +5533,7 @@ msgstr ""
 msgid "Go fishing: %s"
 msgstr ""
 
+#. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
@@ -5559,6 +5574,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Go on to %s"
+msgstr ""
+
+#. data/city_points.json: services.way_back.go (the button that goes in there)
+msgid "Go out"
 msgstr ""
 
 #: scripts/debug_menu.gd
@@ -5841,6 +5860,10 @@ msgstr ""
 
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
+msgstr ""
+
+#. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Guests of the house only."
 msgstr ""
 
 #: scripts/fight/modes/bone_sack.gd
@@ -6878,6 +6901,10 @@ msgstr ""
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 msgid "Inns: where they are"
+msgstr ""
+
+#: scripts/city/city_points.gd
+msgid "Inside"
 msgstr ""
 
 #: scripts/art/asset_catalog.gd
@@ -8811,6 +8838,10 @@ msgstr ""
 msgid "No way to the hook: a new reef"
 msgstr ""
 
+#. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "No way. Sinoi came to fish, not to die."
+msgstr ""
+
 #: scripts/map/market_counter.gd
 msgid "Nobody buys that: toss it"
 msgstr ""
@@ -9401,6 +9432,10 @@ msgstr ""
 msgid "Only by a fire on the road."
 msgstr ""
 
+#. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Only citizens leave the main roadway."
+msgstr ""
+
 #: scripts/market_screen.gd
 msgid "Only fish can be thrown away"
 msgstr ""
@@ -9509,6 +9544,10 @@ msgstr ""
 
 #: scripts/trip_screen.gd
 msgid "Out of time! It got away"
+msgstr ""
+
+#: scripts/city/city_points.gd
+msgid "Outside"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
@@ -13995,6 +14034,14 @@ msgstr ""
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr ""
 
+#. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
+msgid "The way back out."
+msgstr ""
+
+#. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
+msgid "The way in."
+msgstr ""
+
 #: scripts/city/city_points.gd
 msgid "The way out of town. It opens the world map."
 msgstr ""
@@ -15831,6 +15878,7 @@ msgstr ""
 msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr ""
 
+#: scripts/city/city_points.gd
 #: scripts/embassy_screen.gd
 #: scripts/ui/forway_card.gd
 msgid "Your badge is flagged."

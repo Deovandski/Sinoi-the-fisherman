@@ -2496,6 +2496,10 @@ msgstr "ใกล้ล้มพับแล้ว พลังงานลด�
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "ปิดวันฟอร์เดย์ พรุ่งนี้มาใหม่นะ"
 
+#. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Closed to everyone."
+msgstr ""
+
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "ปิด: วันนี้วันฟอร์เดย์ วันหยุดพัก สถานทูตเปิดอีกทีพรุ่งนี้: %s"
@@ -4120,6 +4124,10 @@ msgstr "สะบัด!"
 msgid "Floats"
 msgstr "ทุ่น"
 
+#, c-format
+msgid "Floor %d"
+msgstr ""
+
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "หมอก"
@@ -4268,6 +4276,10 @@ msgstr "ฟอร์เวย์จ่ายเงินให้ปลาแฮ
 #. data/itanema.json: gifts.doll_forway.name
 msgid "Forway rag doll"
 msgstr "ตุ๊กตาผ้าฟอร์เวย์"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Forway staff only."
+msgstr ""
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4743,6 +4755,7 @@ msgstr "ไปตกปลาแถวนี้"
 msgid "Go fishing: %s"
 msgstr "ไปตกปลา: %s"
 
+#. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
@@ -4777,6 +4790,10 @@ msgstr "ต่อไป"
 #, c-format
 msgid "Go on to %s"
 msgstr "ไปต่อที่%s"
+
+#. data/city_points.json: services.way_back.go (the button that goes in there)
+msgid "Go out"
+msgstr ""
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "ไปเล่นเกมเถอะ แต่ถ้าคุณเป็นนักพัฒนา หรือเป็นคนขี้สงสัย Deo อยากสร้างแรงบันดาลใจด้วยการพาไปดูเบื้องหลังว่าไส้กรอกทำยังไง!"
@@ -5025,6 +5042,10 @@ msgstr "*ครืด*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "ยามไปตกปลา"
+
+#. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Guests of the house only."
+msgstr ""
 
 msgid "Gulp!"
 msgstr "อึก!"
@@ -5914,6 +5935,9 @@ msgstr "โรงเตี๊ยม กองไฟ หรือที่พั�
 
 msgid "Inns: where they are"
 msgstr "โรงเตี๊ยม: อยู่ที่ไหนบ้าง"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Interface"
 msgstr "อินเทอร์เฟซ"
@@ -7499,6 +7523,10 @@ msgstr "จากที่นี่ไปไม่ได้"
 msgid "No way to the hook: a new reef"
 msgstr "ไม่มีทางไปถึงตะขอ: แนวปะการังใหม่"
 
+#. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "No way. Sinoi came to fish, not to die."
+msgstr ""
+
 msgid "Nobody buys that: toss it"
 msgstr "ไม่มีใครซื้อ: ทิ้งไปเถอะ"
 
@@ -7980,6 +8008,10 @@ msgstr "เฉพาะที่กองไฟบนทาง หรือใ�
 msgid "Only by a fire on the road."
 msgstr "เฉพาะที่กองไฟบนทาง"
 
+#. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Only citizens leave the main roadway."
+msgstr ""
+
 msgid "Only fish can be thrown away"
 msgstr "ทิ้งได้แค่ปลา"
 
@@ -8075,6 +8107,9 @@ msgstr "หมดเวลา! %s หนีไปได้%s"
 
 msgid "Out of time! It got away"
 msgstr "หมดเวลา! มันหนีไปแล้ว"
+
+msgid "Outside"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -11875,6 +11910,14 @@ msgstr "ลิฟต์วอเตอร์ฟอลล์มีคิวยา
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "น่านน้ำรอบเกาะเอนด์เลสฟอกและเกาะเล็ก ๆ ทางตะวันออก"
+
+#. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
+msgid "The way back out."
+msgstr ""
+
+#. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
+msgid "The way in."
+msgstr ""
 
 msgid "The way out of town. It opens the world map."
 msgstr "ทางออกจากเมือง จะเปิดแผนที่โลก"
