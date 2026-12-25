@@ -2498,7 +2498,7 @@ msgstr "福日不开门。明天再来吧。"
 
 #. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Closed to everyone."
-msgstr ""
+msgstr "不对任何人开放。"
 
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
@@ -2868,12 +2868,12 @@ msgstr[0] "%d 圈"
 #, c-format
 msgid "%d circle crosses the desert, with its sandstorms and sand worms."
 msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
-msgstr[0] ""
+msgstr[0] "%d 圈要穿过沙漠，那里有沙尘暴和桑德沃姆。"
 
 #, c-format
 msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
 msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
-msgstr[0] ""
+msgstr[0] "%d 圈没有路：那里没有车费，没有旅店，也没有铺位，麻烦多得多。"
 
 #, c-format
 msgid "%d cm"
@@ -4126,7 +4126,7 @@ msgstr "浮漂"
 
 #, c-format
 msgid "Floor %d"
-msgstr ""
+msgstr "%d 楼"
 
 #. data/weather.json: weather fog
 msgid "Fog"
@@ -4279,7 +4279,7 @@ msgstr "福威布娃娃"
 
 #. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Forway staff only."
-msgstr ""
+msgstr "仅限福威员工。"
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4391,7 +4391,7 @@ msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "免费，又冷又饿。醒来时体力 %d%%。"
 
 msgid "Free, slower, and more trouble."
-msgstr ""
+msgstr "免费，更慢，麻烦更多。"
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -4793,7 +4793,7 @@ msgstr "继续前往%s"
 
 #. data/city_points.json: services.way_back.go (the button that goes in there)
 msgid "Go out"
-msgstr ""
+msgstr "出去"
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "还是去玩游戏吧。不过如果你是开发者，或者是好奇的那种人，Deo 想给你点启发，带你看看香肠是怎么做出来的！"
@@ -5045,7 +5045,7 @@ msgstr "守卫去钓鱼"
 
 #. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Guests of the house only."
-msgstr ""
+msgstr "仅限本府客人。"
 
 msgid "Gulp!"
 msgstr "咕咚！"
@@ -5937,7 +5937,7 @@ msgid "Inns: where they are"
 msgstr "旅店：在哪里"
 
 msgid "Inside"
-msgstr ""
+msgstr "里面"
 
 msgid "Interface"
 msgstr "界面"
@@ -7525,7 +7525,7 @@ msgstr "没有路通到鱼钩：换一片新珊瑚礁"
 
 #. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "No way. Sinoi came to fish, not to die."
-msgstr ""
+msgstr "没门。西诺伊是来钓鱼的，不是来送死的。"
 
 msgid "Nobody buys that: toss it"
 msgstr "没人收这个：扔掉吧"
@@ -7595,7 +7595,7 @@ msgid "Not enough balls."
 msgstr "球不够。"
 
 msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
-msgstr ""
+msgstr "钱不够付船费，只好打工来抵：每走两格要多过一夜，麻烦也更常找上门。"
 
 msgid "Not enough in his purse for the stake."
 msgstr "钱袋里的钱不够下注。"
@@ -7792,7 +7792,7 @@ msgid "Off the board"
 msgstr "脱靶"
 
 msgid "Off the road"
-msgstr ""
+msgstr "路外"
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8010,7 +8010,7 @@ msgstr "只能在路上的火边。"
 
 #. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Only citizens leave the main roadway."
-msgstr ""
+msgstr "只有居民可以离开主路。"
 
 msgid "Only fish can be thrown away"
 msgstr "只能扔掉鱼"
@@ -8109,7 +8109,7 @@ msgid "Out of time! It got away"
 msgstr "时间到！它跑了"
 
 msgid "Outside"
-msgstr ""
+msgstr "外面"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -8520,7 +8520,7 @@ msgstr "姿势"
 
 #. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
 msgid "Potted Wooly"
-msgstr ""
+msgstr "伍利罐肉"
 
 msgid "Pray"
 msgstr "祈祷"
@@ -11479,7 +11479,7 @@ msgid "The Deep"
 msgstr "深渊"
 
 msgid "The desert"
-msgstr ""
+msgstr "沙漠"
 
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
@@ -11913,11 +11913,11 @@ msgstr "恩德莱斯福格岛及其东边小岛周围的水域。"
 
 #. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
 msgid "The way back out."
-msgstr ""
+msgstr "出去的路。"
 
 #. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
 msgid "The way in."
-msgstr ""
+msgstr "进去的路。"
 
 msgid "The way out of town. It opens the world map."
 msgstr "出城的路。会打开世界地图。"
@@ -13297,7 +13297,7 @@ msgstr "伍利菲力牛排"
 
 #. data/restaurants.json: potted_wooly.about (what the dish is)
 msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
-msgstr ""
+msgstr "装在罐里的伍利肉。甘杜做的罐肉是王国里最好的。"
 
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
@@ -13319,7 +13319,7 @@ msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap,
 msgstr "重要的声音会在屏幕底部显示文字：咬钩、断线、失误。"
 
 msgid "Work his passage"
-msgstr ""
+msgstr "打工抵船费"
 
 msgid "World"
 msgstr "世界"

@@ -2504,7 +2504,7 @@ msgstr "Fermé le Forrday. Reviens demain."
 
 #. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Closed to everyone."
-msgstr ""
+msgstr "Fermé à tous."
 
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
@@ -2878,14 +2878,14 @@ msgstr[1] "%d cercles"
 #, c-format
 msgid "%d circle crosses the desert, with its sandstorms and sand worms."
 msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d cercle traverse le désert, avec ses tempêtes de sable et ses Sand Worms."
+msgstr[1] "%d cercles traversent le désert, avec ses tempêtes de sable et ses Sand Worms."
 
 #, c-format
 msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
 msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d cercle n’a pas de route : là, ni prix à payer, ni auberge, ni couchette, et bien plus d’ennuis."
+msgstr[1] "%d cercles n’ont pas de route : là, ni prix à payer, ni auberge, ni couchette, et bien plus d’ennuis."
 
 #, c-format
 msgid "%d cm"
@@ -4168,7 +4168,7 @@ msgstr "Flotteurs"
 
 #, c-format
 msgid "Floor %d"
-msgstr ""
+msgstr "Étage %d"
 
 #. data/weather.json: weather fog
 msgid "Fog"
@@ -4321,7 +4321,7 @@ msgstr "Poupée de chiffon de Forway"
 
 #. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Forway staff only."
-msgstr ""
+msgstr "Réservé au personnel de Forway."
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4433,7 +4433,7 @@ msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "Gratuit, froid et faim. Réveil avec %d %% d'énergie."
 
 msgid "Free, slower, and more trouble."
-msgstr ""
+msgstr "Gratuit, plus lent, et plus d’ennuis."
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -4835,7 +4835,7 @@ msgstr "Continuer vers %s"
 
 #. data/city_points.json: services.way_back.go (the button that goes in there)
 msgid "Go out"
-msgstr ""
+msgstr "Sortir"
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "Va plutôt jouer, mais si tu es dev, ou du genre curieux, Deo veut t’inspirer en te montrant l’envers du décor !"
@@ -5089,7 +5089,7 @@ msgstr "Les gardes à la pêche"
 
 #. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Guests of the house only."
-msgstr ""
+msgstr "Réservé aux hôtes de la maison."
 
 msgid "Gulp!"
 msgstr "Glou !"
@@ -5986,7 +5986,7 @@ msgid "Inns: where they are"
 msgstr "Auberges : où elles sont"
 
 msgid "Inside"
-msgstr ""
+msgstr "Intérieur"
 
 msgid "Interface"
 msgstr "Interface"
@@ -7576,7 +7576,7 @@ msgstr "Aucun chemin vers l’hameçon : un nouveau récif"
 
 #. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "No way. Sinoi came to fish, not to die."
-msgstr ""
+msgstr "Pas question. Sinoi est venu pêcher, pas mourir."
 
 msgid "Nobody buys that: toss it"
 msgstr "Personne n’achète ça : jette-le"
@@ -7646,7 +7646,7 @@ msgid "Not enough balls."
 msgstr "Pas assez de boules."
 
 msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
-msgstr ""
+msgstr "Pas assez pour payer le trajet, alors il travaille en échange : un cercle sur deux coûte une nuit de plus, et les ennuis le trouvent plus souvent."
 
 msgid "Not enough in his purse for the stake."
 msgstr "Pas assez dans sa bourse pour la mise."
@@ -7844,7 +7844,7 @@ msgid "Off the board"
 msgstr "Hors de la cible"
 
 msgid "Off the road"
-msgstr ""
+msgstr "Hors de la route"
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8064,7 +8064,7 @@ msgstr "Seulement près d'un feu sur la route."
 
 #. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Only citizens leave the main roadway."
-msgstr ""
+msgstr "Seuls les citoyens quittent la voie principale."
 
 msgid "Only fish can be thrown away"
 msgstr "On ne peut jeter que des poissons"
@@ -8163,7 +8163,7 @@ msgid "Out of time! It got away"
 msgstr "Temps écoulé ! Il s'est échappé"
 
 msgid "Outside"
-msgstr ""
+msgstr "Extérieur"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -8576,7 +8576,7 @@ msgstr "Pose"
 
 #. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
 msgid "Potted Wooly"
-msgstr ""
+msgstr "Wooly en pot"
 
 msgid "Pray"
 msgstr "Prier"
@@ -11543,7 +11543,7 @@ msgid "The Deep"
 msgstr "Les Abysses"
 
 msgid "The desert"
-msgstr ""
+msgstr "Le désert"
 
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
@@ -11977,11 +11977,11 @@ msgstr "Les eaux autour de l'île d'Endlessfog et de ses îlots à l'est."
 
 #. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
 msgid "The way back out."
-msgstr ""
+msgstr "Le chemin pour ressortir."
 
 #. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
 msgid "The way in."
-msgstr ""
+msgstr "Le chemin pour entrer."
 
 msgid "The way out of town. It opens the world map."
 msgstr "La sortie de la ville. Elle ouvre la carte du monde."
@@ -13365,7 +13365,7 @@ msgstr "Filet mignon de Wooly"
 
 #. data/restaurants.json: potted_wooly.about (what the dish is)
 msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
-msgstr ""
+msgstr "De la viande de Wooly dans un pot. Gandew fait la meilleure viande en pot du royaume."
 
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
@@ -13387,7 +13387,7 @@ msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap,
 msgstr "Des mots en bas de l’écran pour les sons qui comptent : une touche, une ligne cassée, un raté."
 
 msgid "Work his passage"
-msgstr ""
+msgstr "Payer en travaillant"
 
 msgid "World"
 msgstr "Monde"
