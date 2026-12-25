@@ -786,21 +786,27 @@ func _towns(code: String, screen: Node, save: Dictionary) -> void:
 	var was := str(save.location)
 	var city: CityView = screen.get("_city")
 	var seen := {}
+	InsideFixture.on()   # two towns of several views, with every kind of door and floor (issue #1123)
 	for p in Travel.places():
 		var id := str(p.id)
 		save.location = id
 		screen.get("_map").here = id
-		screen.call("enter_city")
-		await _frames()
-		for i in city.pins.size():
-			var pin: Dictionary = city.pins[i]
-			var words := str([pin.title, pin.sub, pin.tier, pin.line, pin.shut, pin.go])
-			if seen.has(words):
-				continue
-			seen[words] = true
-			city.pick(i, true)
+		for view in CityViews.all(id):
+			city.place = ""
+			CityView.last = {"place": id, "view": view, "trail": [] if view == CityViews.entry(id) else [{"view": CityViews.entry(id), "pin": ""}]}
+			screen.call("enter_city")
 			await _frames()
-			_check(code, "play_map › %s, %s" % [id, pin.id], screen)
+			for i in city.pins.size():
+				var pin: Dictionary = city.pins[i]
+				var words := str([pin.title, pin.sub, pin.tier, pin.line, pin.shut, pin.go])
+				if seen.has(words):
+					continue
+				seen[words] = true
+				city.pick(i, true)
+				await _frames()
+				_check(code, "play_map › %s, %s" % [view, pin.id], screen)
+	InsideFixture.off()
+	CityView.last = {}
 	save.location = was
 	screen.get("_map").here = was
 	screen.call("enter_city")

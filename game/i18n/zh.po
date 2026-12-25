@@ -2496,6 +2496,10 @@ msgstr "快要倒下了：体力消耗快一倍，搏斗难得多。他要是倒
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "福日不开门。明天再来吧。"
 
+#. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Closed to everyone."
+msgstr ""
+
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "关门：今天是福日，休息日。大使馆明天再开：%s"
@@ -4110,6 +4114,10 @@ msgstr "甩！"
 msgid "Floats"
 msgstr "浮漂"
 
+#, c-format
+msgid "Floor %d"
+msgstr ""
+
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "雾"
@@ -4258,6 +4266,10 @@ msgstr "福威为今天名单上的哈什鱼付钱。"
 #. data/itanema.json: gifts.doll_forway.name
 msgid "Forway rag doll"
 msgstr "福威布娃娃"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Forway staff only."
+msgstr ""
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4730,6 +4742,7 @@ msgstr "去附近钓鱼"
 msgid "Go fishing: %s"
 msgstr "去钓鱼：%s"
 
+#. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
@@ -4764,6 +4777,10 @@ msgstr "继续"
 #, c-format
 msgid "Go on to %s"
 msgstr "继续前往%s"
+
+#. data/city_points.json: services.way_back.go (the button that goes in there)
+msgid "Go out"
+msgstr ""
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "还是去玩游戏吧。不过如果你是开发者，或者是好奇的那种人，Deo 想给你点启发，带你看看香肠是怎么做出来的！"
@@ -5012,6 +5029,10 @@ msgstr "*咕噜*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "守卫去钓鱼"
+
+#. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Guests of the house only."
+msgstr ""
 
 msgid "Gulp!"
 msgstr "咕咚！"
@@ -5901,6 +5922,9 @@ msgstr "旅店、篝火或他自己的营地。"
 
 msgid "Inns: where they are"
 msgstr "旅店：在哪里"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Interface"
 msgstr "界面"
@@ -7486,6 +7510,10 @@ msgstr "从这里去不了。"
 msgid "No way to the hook: a new reef"
 msgstr "没有路通到鱼钩：换一片新珊瑚礁"
 
+#. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "No way. Sinoi came to fish, not to die."
+msgstr ""
+
 msgid "Nobody buys that: toss it"
 msgstr "没人收这个：扔掉吧"
 
@@ -7961,6 +7989,10 @@ msgstr "只能在路上的火边，或在城镇里。"
 msgid "Only by a fire on the road."
 msgstr "只能在路上的火边。"
 
+#. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Only citizens leave the main roadway."
+msgstr ""
+
 msgid "Only fish can be thrown away"
 msgstr "只能扔掉鱼"
 
@@ -8056,6 +8088,9 @@ msgstr "时间到！%s 跑了%s"
 
 msgid "Out of time! It got away"
 msgstr "时间到！它跑了"
+
+msgid "Outside"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -11849,6 +11884,14 @@ msgstr "沃特福尔的电梯排着长队，桑比人先上。"
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "恩德莱斯福格岛及其东边小岛周围的水域。"
+
+#. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
+msgid "The way back out."
+msgstr ""
+
+#. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
+msgid "The way in."
+msgstr ""
 
 msgid "The way out of town. It opens the world map."
 msgstr "出城的路。会打开世界地图。"

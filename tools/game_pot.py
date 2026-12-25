@@ -140,10 +140,15 @@ def collect() -> dict:
     for sid, s in city.get("services", {}).items():
         add(po_escape(s["line"]), None, f"#. data/city_points.json: services.{sid}.line (what a spot of the town is for, on its card in the city view)")
         add(po_escape(s["go"]), None, f"#. data/city_points.json: services.{sid}.go (the button that goes in there)")
+    for who, why in city.get("access", {}).items():   # issue #1123
+        if why:
+            add(po_escape(why), None, f"#. data/city_points.json: access.{who} (on the card of a place Sinoi doesn't go into, instead of what it's for)")
     inns = {name for names in data("inns.json").get("names", {}).values() if isinstance(names, dict) for name in names.values()}
-    for place, view in data("city_views.json").get("places", {}).items():
-        for p in view["points"]:
-            opens = city["landmarks"].get(p["id"], city["kinds"].get(p["kind"], ""))
+    views = data("city_views.json")
+    for place, view in {**views.get("places", {}), **views.get("views", {})}.items():
+        doors = {d.get("point") for d in view.get("doors", [])}
+        for p in view["points"] + view.get("doors", []) + view.get("floors", []):
+            opens = city["landmarks"].get(p["id"], city["kinds"].get(p.get("kind"), "")) or p["id"] in doors or p in view.get("doors", []) or p in view.get("floors", []) or city["access"].get(p.get("access", "public"), "?")
             if p.get("name") and opens and p["name"] not in inns:   # an inn's name is inns.json's
                 add(po_escape(p["name"]), None, f"#. data/city_views.json: a landmark in {place} (the World Lore's: write it as the glossary's landmarks do)")
     for n in data("inns.json").get("road", {}).get("names", []):   # issue #360

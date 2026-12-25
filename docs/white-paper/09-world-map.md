@@ -289,6 +289,33 @@ The town Sinoi is in is a picture he walks through. Everything he can do there i
 - **By night** the picture darkens, and its windows and lamps light up.
 - Pins have a thick cream border with a dark outline, gold when picked (Deovandski: "make the borders around each option more "contrasting" from background"), and grey when closed or done for today.
 
+### Inside a town
+
+Issue [#1123](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1123). Deovandski, 2026-12-25, asked for views that stack: from the world to a town's outside, to its inside, and back, for Gandew, Sundeath and the embassies. A [playable proposal](https://claude.ai/artifact/V7dG4etaBnFtHTzC6mJvGT) came first, and he answered its questions: all of it before the release.
+
+A town can have more than one picture, and a **door** leads from one to another. A door is a pin like any other. A goes in, and the new view lies on top of the one before.
+
+- **B, the top left button or the phone's back** takes one view off and lands on the door he used. At the first view it's the world map, as before. The button says where it goes: **< Gandew**, then **< Map**.
+- **Another way out counts.** Gandew's mountain has a gate on each terrace: in at the foot, out at High-Gandew, and he stands up there.
+- **Going in, the selection is on what he came for** (the market in the mountain, a desk in the embassy), never on the door back out.
+- **What is where:** each thing he can do in a town is in one view, the one that has its spot. What has no spot is on a street of the main view. The roads out and the shores are in the view the town opens on.
+- **Sundeath opens from outside**, with its roads and its lake. Inside, he keeps to the main roadway (Deovandski: "he will be unable to go outside the main roadway"): he walks only along it, and what the game places by itself stands on it.
+- **The embassy, floor by floor.** Its door opens the building cut open, and each service is a pin on its floor. A pin opens the embassy's screen with that floor's tabs only.
+
+| Floor | Deovandski's, 2026-12-25 | What Sinoi does there |
+| --- | --- | --- |
+| 1 | The only one open to anyone | Bounties, cleaning up the waters |
+| 2 | Bank and badges | Loans, storing balls |
+| 3 | Administration, library, documentation, contract room | Booking an escort |
+| 7 | The general's room | Nothing |
+
+- **Who may go where** is the World Lore's word for each place (anyone, a badge and a purpose, citizens, guests, staff, danger, closed). What it means for Sinoi is the game's: `city_points.json` › `access`. Where he doesn't go, the pin is grey and its card says why. *(Claude's reading: a visitor's badge comes with his purpose, so floors 2, 3 and 5 are open to him; 4, 6 and 7 are staff only.)*
+- **Sanbi Castle** gets its views for another game: Sinoi doesn't go in. He never goes into Bahyum Castle either.
+- **The views themselves come from the lore**, as every town does ([below](#where-the-towns-come-from)). Until it draws a door in a town, that town is one picture, as before. An embassy with no view of its own opens its screen at once.
+- Code: `CityViews.entry()`, `all()` and `doors()`, `CityPoints` (the pins of each view), `CityView.trail` (the views he came through; not in the save). Tests: `tests/test_inside_views.gd` and `tests/inside_views.tscn`, on towns made up in `tests/inside_fixture.gd`; `tools/test_city_views.py` for the copy.
+
+![Gandew from outside and its mountain cut open, an embassy, Sundeath from outside and inside. The doors and the embassy's drawing are stand-ins until the lore's arrive.](img/2026-12-25-inside-a-town.png)
+
 ### Where the towns come from
 
 Deovandski, 2026-12-24: "They will hold the source of truth, and you will pull from that", with "any updates I make on the vraki-atlas gets feed into HusbandOutWorld repo which then gets feed into this game".

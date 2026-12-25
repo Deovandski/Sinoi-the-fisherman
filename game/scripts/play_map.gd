@@ -157,6 +157,7 @@ func _ready() -> void:
 	_city = CityView.new()
 	_city.visible = false
 	_city.entered.connect(_enter_pin)
+	_city.moved.connect(_name_home)
 	add_child(_city)
 
 	# A row that wraps onto a second line when a language runs long (#346);
@@ -1916,6 +1917,11 @@ func _enter_pin(pin: Dictionary) -> void:
 		"inn":
 			InnScreen.first = str(pin.tier)
 			open_service("inn")
+		"embassy":
+			# In the embassy's own view, only the desks of that floor.
+			EmbassyScreen.only = pin.parts
+			EmbassyScreen.first = str(pin.part)
+			open_service("embassy")
 		_:
 			open_service(str(pin.service))
 
@@ -2033,7 +2039,7 @@ func _name_home() -> void:
 	# from his town: no X there.
 	if _x != null and is_instance_valid(_x):
 		_x.visible = not (_selected == _map.here and (docked() or _on_buttons()))
-	var words := tr("< Map") if city_on() else "< " + tr(str(Travel.place(_map.here).get("name", _map.here))) if _away() else tr("< Home")
+	var words := "< " + _city.back_name() if city_on() and _city.back_name() != "" else tr("< Map") if city_on() else "< " + tr(str(Travel.place(_map.here).get("name", _map.here))) if _away() else tr("< Home")
 	if str(_home.get_meta("prompt_text", _home.text)) == words:
 		return
 	_home.text = words
@@ -2044,6 +2050,8 @@ func _name_home() -> void:
 
 
 func _on_home() -> void:
+	if city_on() and _city.back():
+		return   # out of the mountain, or the embassy, first
 	if city_on():
 		leave_city()
 	elif _away():
@@ -2135,7 +2143,7 @@ func prompts() -> Array:
 		return _city.prompts()
 	var fish := [["ui_fish", tr("Today's fish")]] if _map.fish_rows.has(_fish_place()) else []
 	var town := tr(str(Travel.place(_map.here).get("name", _map.here)))
-	var back := ["ui_cancel", tr("Map") if city_on() else town if _away() else tr("Home")]
+	var back := ["ui_cancel", _city.back_name() if city_on() and _city.back_name() != "" else tr("Map") if city_on() else town if _away() else tr("Home")]
 	var sides := ["tabs", tr("Map") + " · " + tr("Sinoi")]   # L1, then R1
 	if _tab == "place":
 		return [sides, ["move", tr("Move")], ["ui_accept", tr("Select")]] + fish + [back]

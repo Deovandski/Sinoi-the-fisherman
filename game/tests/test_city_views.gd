@@ -56,8 +56,8 @@ func _test_nothing_missing() -> void:
 		var save := _save_at(id)
 		for day in [2, 11, 30, 77]:
 			save.play.day = day
-			var pins := CityPoints.pins(save, id)
-			var there := pins.map(func(p): return str(p.service))
+			var pins := CityPoints.everywhere(save, id)   # in one of its views (test_inside_views.gd: and in no other)
+			var there := pins.map(func(p): return str(p.behind) if str(p.behind) != "" else str(p.service))
 			for s in TownServices.at(save, id):
 				_check(there.has(str(s.id)), "%s, day %d: %s is on the picture" % [id, day, s.id])
 			if not Inn.at_home(save):
@@ -72,8 +72,9 @@ func _test_nothing_missing() -> void:
 			for r in Travel.routes():
 				var to := str(r.to) if str(r.from) == id else str(r.from) if str(r.to) == id else ""
 				_check(to == "" or pins.any(func(p): return (p.leads as Array).has(to)), "%s: a way out to %s" % [id, to])
-			var ids := pins.map(func(p): return str(p.id))
-			_check(ids.all(func(i): return ids.count(i) == 1), "%s: no pin twice" % id)
+			for one in CityViews.all(id):
+				var ids := CityPoints.pins(save, id, one).map(func(p): return str(p.id))
+				_check(ids.all(func(i): return ids.count(i) == 1), "%s: no pin twice" % one)
 	# Only what the lore draws has a spot from it: the rest says so.
 	var sanbi := CityPoints.pins(_save_at("Sanbi"), "Sanbi")
 	_check(sanbi.any(func(p): return str(p.id) == "sanbi-old-wharf" and p.placed and str(p.service) == "fish"), "Sanbi's Old Wharf is the lore's spot")
@@ -81,8 +82,12 @@ func _test_nothing_missing() -> void:
 
 func _test_room_and_reach() -> void:
 	var view := CityView.new()
+	var views := []
 	for id in _towns():
-		var pins := CityPoints.pins(_save_at(id), id)
+		views.append_array(CityViews.all(id).map(func(one): return [id, one]))
+	for pair in views:
+		var id: String = pair[1]
+		var pins := CityPoints.pins(_save_at(pair[0]), pair[0], id)
 		var all := Rect2(Vector2.ZERO, CityViews.size(id))
 		for i in pins.size():
 			var half := Vector2(float(pins[i].wide), CityPoints.PIN) / 2.0
@@ -118,17 +123,18 @@ func _test_ways() -> void:
 ## it, or to land where the town has no dock, and never walks on the sea.
 func _test_boats() -> void:
 	for id in _towns():
-		var exits: Array = CityViews.of(id).exits
+		var first := CityViews.entry(id)   # the roads are where the town opens
+		var exits: Array = CityViews.of(first).exits
 		var kinds := exits.map(func(e): return e.kind)
 		for e in exits:
 			e.kind = "boat"
-		var pins := CityPoints.pins(_save_at(id), id)
+		var pins := CityPoints.pins(_save_at(id), id, first)
 		var docks := pins.filter(func(p): return p.service == "fish").map(func(p): return p.spot)
 		for p in pins:
 			if p.service != "road" or not p.placed:
 				_check(p.stand == p.spot, "%s: he stands at %s" % [id, p.id])
 			elif docks.is_empty():
-				_check(CityViews.ground(id, Vector2i((p.stand / CityViews.CELL).floor())) == "", "%s: he waits for the boat to %s on land" % [id, p.label])
+				_check(CityViews.ground(first, Vector2i((p.stand / CityViews.CELL).floor())) == "", "%s: he waits for the boat to %s on land" % [id, p.label])
 			else:
 				_check(docks.has(p.stand), "%s: he waits for the boat to %s at a dock" % [id, p.label])
 		for i in exits.size():

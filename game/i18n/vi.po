@@ -2496,6 +2496,10 @@ msgstr "Sắp gục ngã: năng lượng cạn nhanh gấp đôi và trận đ�
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "Đóng cửa ngày Forrday. Mai quay lại nhé."
 
+#. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Closed to everyone."
+msgstr ""
+
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "Đóng cửa: hôm nay là Forrday, ngày nghỉ. Đại sứ quán mở lại ngày mai: %s"
@@ -4110,6 +4114,10 @@ msgstr "Hất!"
 msgid "Floats"
 msgstr "Phao"
 
+#, c-format
+msgid "Floor %d"
+msgstr ""
+
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "Sương mù"
@@ -4258,6 +4266,10 @@ msgstr "Forway trả tiền cho cá Hash trong danh sách hôm nay."
 #. data/itanema.json: gifts.doll_forway.name
 msgid "Forway rag doll"
 msgstr "Búp bê vải Forway"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Forway staff only."
+msgstr ""
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4730,6 +4742,7 @@ msgstr "Đi câu gần đây"
 msgid "Go fishing: %s"
 msgstr "Đi câu: %s"
 
+#. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
@@ -4764,6 +4777,10 @@ msgstr "Tiếp"
 #, c-format
 msgid "Go on to %s"
 msgstr "Đi tiếp đến %s"
+
+#. data/city_points.json: services.way_back.go (the button that goes in there)
+msgid "Go out"
+msgstr ""
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "Đi chơi game đi, nhưng nếu bạn là dev, hoặc thuộc kiểu tò mò, Deo muốn truyền cảm hứng cho bạn bằng cách cho xem xúc xích được làm ra sao!"
@@ -5012,6 +5029,10 @@ msgstr "*ừ hự*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "Lính canh đi câu"
+
+#. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Guests of the house only."
+msgstr ""
 
 msgid "Gulp!"
 msgstr "Ực!"
@@ -5901,6 +5922,9 @@ msgstr "Quán trọ, lửa trại hoặc chỗ cắm trại của ông."
 
 msgid "Inns: where they are"
 msgstr "Quán trọ: nằm ở đâu"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Interface"
 msgstr "Giao diện"
@@ -7486,6 +7510,10 @@ msgstr "Không có đường từ đây đến đó."
 msgid "No way to the hook: a new reef"
 msgstr "Không có đường tới lưỡi câu: rạn san hô mới"
 
+#. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "No way. Sinoi came to fish, not to die."
+msgstr ""
+
 msgid "Nobody buys that: toss it"
 msgstr "Chẳng ai mua: vứt đi"
 
@@ -7961,6 +7989,10 @@ msgstr "Chỉ bên đống lửa trên đường, hoặc trong thị trấn."
 msgid "Only by a fire on the road."
 msgstr "Chỉ bên đống lửa trên đường."
 
+#. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Only citizens leave the main roadway."
+msgstr ""
+
 msgid "Only fish can be thrown away"
 msgstr "Chỉ vứt được cá"
 
@@ -8056,6 +8088,9 @@ msgstr "Hết giờ! %s đã thoát%s"
 
 msgid "Out of time! It got away"
 msgstr "Hết giờ! Nó thoát rồi"
+
+msgid "Outside"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -11849,6 +11884,14 @@ msgstr "Thang máy Waterfall có hàng dài, và người Sanbi được đi tr�
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "Vùng nước quanh đảo Endlessfog và các đảo nhỏ phía đông của nó."
+
+#. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
+msgid "The way back out."
+msgstr ""
+
+#. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
+msgid "The way in."
+msgstr ""
 
 msgid "The way out of town. It opens the world map."
 msgstr "Lối ra khỏi thị trấn. Nó mở bản đồ thế giới."

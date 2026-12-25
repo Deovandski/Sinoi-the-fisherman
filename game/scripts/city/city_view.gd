@@ -17,7 +17,13 @@ extends Control
 ## - Controller and keys: a direction goes to the pin that way, A goes in,
 ##   the right stick moves the picture.
 ## Sinoi walks the streets to the pin that's picked; nobody waits for him.
+##
+## A town can have several views ("Inside a town": Gandew's mountain, the
+## embassy's floors). A door's pin puts the view behind it on top of this one;
+## Back takes it off and lands on the door he used. At the bottom, Back is the
+## world map.
 
+signal moved()   # another view of the town shows
 signal entered(pin: Dictionary)
 signal picked(pin: Dictionary)
 
@@ -36,11 +42,13 @@ const WALK_MOST := 1.1              # …but never longer than this on the way
 const GLIDE := 7.0                  # how fast the picture follows the picked pin
 const SINOI := "res://assets/placeholder/characters/sinoi_town_%d.png"
 
-## The pin he picked last in a town ({"place", "pin"}): coming back from a shop
-## the selection is on its door.
+## The pin he picked last in a town ({"place", "view", "trail", "pin"}): coming
+## back from a shop the selection is on its door, in the view it's in.
 static var last := {}
 
 var place := ""
+var view := ""                      # the view of it that shows (CityViews)
+var trail: Array = []               # the views he came through: [{"view", "pin"}, …]
 var pins: Array = []
 var at := -1                        # the picked pin
 var _save := {}
@@ -121,36 +129,109 @@ func _ready() -> void:
 
 ## Shows the town as it is now, on the pin he left by, else on the docks.
 func show_town(save: Dictionary, id: String) -> void:
-	_save = save
 	if place != id:
 		place = id
-		_place_cam = true
-		var pic := CityViews.picture(id)
-		_picture.texture = pic.get("texture")
-		_picture.size = CityViews.size(id)
-		_picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if str(pic.get("filter", "")) == "linear" else CanvasItem.TEXTURE_FILTER_NEAREST
-		var m := _picture.material as ShaderMaterial
-		m.set_shader_parameter("has_windows", pic.get("windows") != null)
-		if pic.get("windows") != null:
-			var w: Color = pic.windows
-			m.set_shader_parameter("windows", Vector3(w.r, w.g, w.b))
-		_light.size = _picture.size
-		_top.size = _picture.size
-		at = -1
+		var there: bool = str(last.get("place", "")) == id and CityViews.all(id).has(str(last.get("view", "")))
+		trail = (last.get("trail", []) as Array).duplicate(true) if there else []
+		_show_view(str(last.view) if there else CityViews.entry(id))
 	refresh(save)
+
+
+func _show_view(id: String) -> void:
+	view = id
+	_place_cam = true
+	var pic := CityViews.picture(id)
+	_picture.texture = pic.get("texture")
+	_picture.size = CityViews.size(id)
+	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if str(pic.get("filter", "")) == "linear" else CanvasItem.TEXTURE_FILTER_NEAREST
+	var m := _picture.material as ShaderMaterial
+	m.set_shader_parameter("has_windows", pic.get("windows") != null)
+	if pic.get("windows") != null:
+		var w: Color = pic.windows
+		m.set_shader_parameter("windows", Vector3(w.r, w.g, w.b))
+	_light.size = _picture.size
+	_top.size = _picture.size
+	at = -1
+
+
+# --- From one view to another ---------------------------------------------------------
+
+## Through a door's pin: onto the view behind it, or back to one he came
+## through, coming out at that door's other side.
+func go_through(p: Dictionary) -> void:
+	var to := str(p.to)
+	var i := trail.size() - 1 if to == "back" else trail.map(func(t): return str(t.view)).find(to)
+	if i >= 0:
+		var land := str(trail[i].pin) if to == "back" else _door_at(to, str(p.arrive))
+		to = str(trail[i].view)
+		trail = trail.slice(0, i)
+		_change(to, land, true)
+	elif to != "back":
+		trail.append({"view": view, "pin": str(p.id)})
+		_change(to, _door_at(to, str(p.arrive)), false)
+
+
+## Back one view, onto the door he used. False at the first one: Back is the
+## world map there.
+func back() -> bool:
+	if trail.is_empty():
+		return false
+	var t: Dictionary = trail.pop_back()
+	Sound.play("ui_tap")
+	_change(str(t.view), str(t.pin), true)
+	return true
+
+
+## Where Back goes: the view under this one, or "" for the world map.
+func back_name() -> String:
+	return CityPoints.view_name(place, str(trail[-1].view)) if not trail.is_empty() else ""
+
+
+## The pin of a view's door: its spot's, when it's at one.
+func _door_at(to: String, door: String) -> String:
+	for d in CityViews.of(to).get("doors", []):
+		if str(d.id) == door:
+			return str(d.get("point", d.id))
+	return ""
+
+
+## Shows view `to` with Sinoi at the door `land`. Coming back, the selection is
+## on that door; going in, it's on what he came for.
+func _change(to: String, land: String, on_door: bool) -> void:
+	last = {}
+	_show_view(to)
+	refresh(_save)
+	var i := _index(land)
+	if i >= 0:
+		_me = pins[i].stand
+		_way = PackedVector2Array()
+		if on_door:
+			pick(i, true)
+		elif at >= 0:
+			_walk_to(pins[at].stand)
+	_remember()
+	if not AccessSettings.calm:
+		_picture.self_modulate = Color(0.25, 0.25, 0.3)
+		create_tween().tween_property(_picture, "self_modulate", Color.WHITE, 0.25)
+	moved.emit()
+
+
+func _remember() -> void:
+	last = {"place": place, "view": view, "trail": trail.duplicate(true), "pin": str(pins[at].id) if at >= 0 and at < pins.size() else ""}
 
 
 ## The pins and the light again: a day passed, he paid for something, a shop
 ## closed over the town.
 func refresh(save: Dictionary) -> void:
 	_save = save
-	var was := str(pins[at].id) if at >= 0 and at < pins.size() else (str(last.get("pin", "")) if str(last.get("place", "")) == place else "")
-	pins = CityPoints.pins(save, place)
+	var was := str(pins[at].id) if at >= 0 and at < pins.size() else (str(last.get("pin", "")) if str(last.get("place", "")) == place and str(last.get("view", view)) == view else "")
+	pins = CityPoints.pins(save, place, view, trail.map(func(t): return str(t.view)))
 	var i := _index(was)
 	if i < 0:
 		i = start()
-	(_picture.material as ShaderMaterial).set_shader_parameter("night", 1.0 if TimeKeeper.is_night(save) else 0.0)
-	_light.visible = TimeKeeper.is_night(save)
+	var night := TimeKeeper.is_night(save) and str(CityViews.of(view).get("seen", "")) != "cut"   # indoors is as it's drawn
+	(_picture.material as ShaderMaterial).set_shader_parameter("night", 1.0 if night else 0.0)
+	_light.visible = night
 	_light.queue_redraw()
 	var first := at < 0
 	at = -1
@@ -168,12 +249,15 @@ func _index(id: String) -> int:
 
 
 ## Where the selection starts: the water he can fish now, else the market,
-## else the first thing that's open.
+## else the first thing that's open. Never on a way out, unless that's all.
 func start() -> int:
 	for want in ["fish", "market", "barter", "home", "inn"]:
 		for i in pins.size():
 			if str(pins[i].service) == want and not (want == "fish" and bool(pins[i].done)):
 				return i
+	for i in pins.size():
+		if str(pins[i].shut) == "" and not str(pins[i].service) in ["road", "closed"] and not (str(pins[i].service) == "door" and trail.any(func(t): return str(t.view) == str(pins[i].to)) or str(pins[i].to) == "back"):
+			return i
 	return 0 if not pins.is_empty() else -1
 
 
@@ -195,7 +279,7 @@ func pick(i: int, quiet := false, still := false) -> void:
 	if i < 0 or i >= pins.size() or i == at:
 		return
 	at = i
-	last = {"place": place, "pin": str(pins[i].id)}
+	_remember()
 	_follow = not still
 	if not quiet:
 		Sound.play("tick")
@@ -210,7 +294,10 @@ func enter() -> void:
 	if p.is_empty() or str(p.shut) != "":
 		return
 	Sound.play("ui_tap")
-	entered.emit(p)
+	if str(p.service) == "door":
+		go_through(p)
+	else:
+		entered.emit(p)
 
 
 # --- Sinoi ---------------------------------------------------------------------------
@@ -220,7 +307,7 @@ func _walk_to(to: Vector2) -> void:
 		_me = to
 		_way = PackedVector2Array()
 		return
-	_way = CityViews.path(place, _me, to)
+	_way = CityViews.path(view, _me, to)
 	_gone = 0.0
 	_long = 0.0
 	for i in range(1, _way.size()):
@@ -419,7 +506,7 @@ func card_height() -> float:
 # --- Drawing -------------------------------------------------------------------------
 
 func _draw_lamps() -> void:
-	for l in CityViews.of(place).get("lamps", []):
+	for l in CityViews.of(view).get("lamps", []):
 		var c := CityViews.vec(l)
 		for ring in [[13.0, 0.05], [8.0, 0.08], [4.0, 0.14]]:
 			_light.draw_circle(c, float(ring[0]), Color(1.0, 0.72, 0.3, float(ring[1])))
@@ -577,11 +664,13 @@ static func about(p: Dictionary) -> Dictionary:
 			info = Explainers.go_fishing()
 		"levels":
 			info = Explainers.elevator()
-		"road":
+		"road", "door", "closed":
+			pass
+		"embassy" when str(p.part) != "":
 			pass
 		_:
 			info = Explainers.place(str(p.service))
-	var out := {"title": str(p.title), "text": str(info.get("text", p.line)), "icon": info.get("icon", p.icon)}
+	var out := {"title": str(p.title), "text": str(info.get("text", p.line if str(p.line) != "" else p.shut)), "icon": info.get("icon", p.icon)}
 	if str(p.tier) != "":
 		out.text = TranslationServer.translate(str(Inn.tier(str(p.tier)).get("about", ""))) + " " + out.text
 	return out
@@ -681,5 +770,5 @@ func prompts() -> Array:
 		out.append(["ui_fish", tr("Go fishing")])
 	out.append(["ui_explain", tr("What's this?")])
 	out.append(["tabs", tr("Map") + " · " + tr("Sinoi")])
-	out.append(["ui_cancel", tr("Map")])
+	out.append(["ui_cancel", back_name() if not trail.is_empty() else tr("Map")])
 	return out

@@ -1,3 +1,4 @@
+class_name EmbassyScreen
 extends Control
 ## The Forway embassy at Sinoi's place (issue #84). Every named city and
 ## kingdom has one (World Lore: embassies bank, lend, post quests).
@@ -18,6 +19,14 @@ const STORE := "store"
 const BOUNTIES := "bounties"
 const JUNK := "junk"
 const ESCORT := "escort"   # a Forway escort for the road (issue #968)
+const SERVICES := [LOAN, STORE, BOUNTIES, JUNK, ESCORT]
+
+## The desks of the floor he walked onto in the embassy's own view (CityView):
+## only those are tabs, and `first` is the open one, once. Empty: every service.
+static var only: Array = []
+static var first := ""
+var _here: Array = SERVICES
+var _start := ""
 
 var _save: Dictionary
 var _place := ""
@@ -31,6 +40,11 @@ func _ready() -> void:
 	_save = get_node("/root/SaveManager").data
 	_place = str(_save.get("location", Travel.start()))
 	_bag = Bags.backpack(_save.play)
+	if not only.is_empty():
+		_here = SERVICES.filter(func(kind): return only.has(kind))
+	_start = first
+	only = []
+	first = ""
 	_frame = ShopFrame.new(tr("Forway embassy"), tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn"), Color("8fd3ff"), Color("1a2130"))
 	_frame.careful = [LOAN, STORE]   # A never signs a loan or puts his balls away by itself
 	_frame.fill = _fill_tab
@@ -61,11 +75,11 @@ func _build() -> void:
 	# Forway called the debt in (issue #327): this window only takes payments.
 	var words := {LOAN: tr("Loan"), STORE: tr("Store"), BOUNTIES: tr("Bounties"), JUNK: tr("Junk"), ESCORT: tr("Escort")}
 	var list := []
-	for kind in ([LOAN] if flagged else [LOAN, STORE, BOUNTIES, JUNK, ESCORT]):
+	for kind in ([LOAN] if flagged else _here):
 		var badge := _badge_for(kind)
-		list.append({"id": kind, "icon": HudIcons.icon("pennant" if kind == ESCORT else "embassy_" + kind), "text": str(words[kind]), "color": colour(kind),
+		list.append({"id": kind, "icon": icon(kind), "text": str(words[kind]), "color": colour(kind),
 			"badge": str(badge.get("text", "")), "badge_color": badge.get("color", Color.WHITE), "about": {"title": title(kind), "text": about(kind)}})
-	_frame.show_tabs(list)
+	_frame.show_tabs(list, _start)
 
 
 ## The picked service in the panel under the tabs: its title, then fill().
@@ -110,6 +124,10 @@ func _badge_for(kind: String) -> Dictionary:
 			if n > 0:
 				return {"text": str(n), "color": Color("63c74d")}
 	return {}
+
+
+static func icon(kind: String) -> Texture2D:
+	return HudIcons.icon("pennant" if kind == ESCORT else "embassy_" + kind)
 
 
 ## A tile's name, as its pop-up's title.

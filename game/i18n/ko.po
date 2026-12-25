@@ -2496,6 +2496,10 @@ msgstr "쓰러지기 직전: 에너지가 두 배로 빨리 줄고 싸움이 훨
 msgid "Closed on Forrday. Come back tomorrow."
 msgstr "포데이는 휴무예요. 내일 다시 와요."
 
+#. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Closed to everyone."
+msgstr ""
+
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr "휴관: 오늘은 포데이, 쉬는 날이에요. 대사관은 내일 다시 열어요: %s"
@@ -4110,6 +4114,10 @@ msgstr "튕겨!"
 msgid "Floats"
 msgstr "찌"
 
+#, c-format
+msgid "Floor %d"
+msgstr ""
+
 #. data/weather.json: weather fog
 msgid "Fog"
 msgstr "안개"
@@ -4258,6 +4266,10 @@ msgstr "포웨이는 오늘 목록에 있는 해시 물고기에 돈을 줘요."
 #. data/itanema.json: gifts.doll_forway.name
 msgid "Forway rag doll"
 msgstr "포웨이 헝겊 인형"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Forway staff only."
+msgstr ""
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4730,6 +4742,7 @@ msgstr "근처에서 낚시하기"
 msgid "Go fishing: %s"
 msgstr "낚시하러 가기: %s"
 
+#. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
@@ -4764,6 +4777,10 @@ msgstr "계속"
 #, c-format
 msgid "Go on to %s"
 msgstr "%s(으)로 계속 가기"
+
+#. data/city_points.json: services.way_back.go (the button that goes in there)
+msgid "Go out"
+msgstr ""
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "게임이나 하러 가요. 그래도 개발자거나 호기심 많은 타입이라면, Deo가 소시지가 어떻게 만들어지는지 보여 주며 영감을 주고 싶대요!"
@@ -5012,6 +5029,10 @@ msgstr "*끄응*"
 #. data/road_events.json: guards_fishing.title (an event on the road; kid friendly, plain words)
 msgid "Guards gone fishing"
 msgstr "낚시하는 경비병"
+
+#. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Guests of the house only."
+msgstr ""
 
 msgid "Gulp!"
 msgstr "꿀꺽!"
@@ -5901,6 +5922,9 @@ msgstr "여관, 모닥불, 또는 자기 야영지."
 
 msgid "Inns: where they are"
 msgstr "여관: 어디에 있나"
+
+msgid "Inside"
+msgstr ""
 
 msgid "Interface"
 msgstr "인터페이스"
@@ -7486,6 +7510,10 @@ msgstr "여기선 갈 길이 없어요."
 msgid "No way to the hook: a new reef"
 msgstr "바늘까지 갈 길이 없어요: 새 산호초"
 
+#. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "No way. Sinoi came to fish, not to die."
+msgstr ""
+
 msgid "Nobody buys that: toss it"
 msgstr "아무도 안 사요: 버리세요"
 
@@ -7961,6 +7989,10 @@ msgstr "길가 모닥불이나 마을에서만."
 msgid "Only by a fire on the road."
 msgstr "길가 모닥불에서만."
 
+#. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Only citizens leave the main roadway."
+msgstr ""
+
 msgid "Only fish can be thrown away"
 msgstr "물고기만 버릴 수 있어요"
 
@@ -8056,6 +8088,9 @@ msgstr "시간 초과! %s이(가) 도망갔어요%s"
 
 msgid "Out of time! It got away"
 msgstr "시간 초과! 도망갔어요"
+
+msgid "Outside"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -11849,6 +11884,14 @@ msgstr "워터폴 승강기에 줄이 길고, 산비 사람들이 먼저 타요.
 #. data/water_map.json: S7.where
 msgid "The waters around Endlessfog's island and its eastern islets."
 msgstr "엔들리스포그 섬과 그 동쪽 작은 섬들 주변의 바다."
+
+#. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
+msgid "The way back out."
+msgstr ""
+
+#. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
+msgid "The way in."
+msgstr ""
 
 msgid "The way out of town. It opens the world map."
 msgstr "마을을 나가는 길. 세계 지도가 열려요."

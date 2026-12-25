@@ -4,7 +4,8 @@ extends RefCounted
 ## spots (CityViews), what the town offers today (TownServices), its waters and
 ## its roads out.
 ##
-##   CityPoints.pins(save, "Sanbi")
+##   CityPoints.pins(save, "Sanbi")                                  # its main view
+##   CityPoints.pins(save, "Gandew", "gandew-inside", ["Gandew"])   # another, and the ones he came through
 ##   # [{"id": "sanbi-old-wharf", "service": "fish", "title": "Old Wharf",
 ##   #   "sub": "Ocean", "line": …, "go": "Go fishing", "icon": Texture2D,
 ##   #   "spot": where he stands, "at": the pin's middle, "shut": "", "done": false,
@@ -13,6 +14,13 @@ extends RefCounted
 ## A service with no spot of its own is put on a street by itself, near the
 ## market ('placed' is false then), so nothing he can do in a town is ever
 ## missing from its picture.
+##
+## In a town of several views ("Inside a town") each service is in the view that
+## has its spot; one with none is on a street of the main view, and the roads
+## and shores are in the view the town opens on. A 'door' pin leads to the view
+## 'to' and comes out at its door 'arrive'; a 'closed' one is a place he doesn't
+## go. 'behind' is the service a door hides (the embassy), 'part' and 'parts'
+## the embassy's tabs on that floor.
 
 const APART := 23.0    # no two pins closer than this, each way: a finger's room
 const PIN := 19.0
@@ -20,11 +28,14 @@ const STANDS := 14.0   # a pin leaves this much over its spot, for Sinoi to stan
 const EDGE := 14.0     # how near the picture's edge a pin's middle may be
 
 
-static func pins(save: Dictionary, place: String) -> Array:
+static func pins(save: Dictionary, place: String, view := "", trail := []) -> Array:
 	var out := []
-	var view := CityViews.of(place)
-	if view.is_empty():
+	var key := view if view != "" else place
+	var seen_from := CityViews.of(key)
+	if seen_from.is_empty():
 		return out
+	var main := key == place               # where a service without a spot goes
+	var first := key == CityViews.entry(place)   # where the roads and the shores are
 	var services := {}
 	for s in TownServices.at(save, place):
 		services[str(s.id)] = s
@@ -32,12 +43,25 @@ static func pins(save: Dictionary, place: String) -> Array:
 	var waters := Travel.fishing(place)
 	var wet := {}   # the waters that have a pin
 	var eats := Food.has_restaurant(place)
-	for p in view.get("points", []):
-		var opens := str(CityViews.points_data().get("landmarks", {}).get(str(p.id), CityViews.points_data().get("kinds", {}).get(str(p.kind), "")))
+	var at_door := {}   # a spot with a door: what's there is behind it
+	for d in seen_from.get("doors", []):
+		at_door[str(d.get("point", d.id))] = d
+	for p in seen_from.get("points", []):
+		var opens := _opens(p)
 		var tier := _tier_of(place, beds, str(p.get("name", "")))
 		if tier != "":
 			opens = "inn"
 		var service := opens.get_slice(":", 0)
+		if at_door.has(str(p.id)):
+			out.append(_door_pin(at_door[str(p.id)], p, place, trail, services.get(service, {})))
+			continue
+		var why := CityViews.keeps_out(p)
+		if why != "":
+			# Somewhere he doesn't go: it says so. A service there is on his side
+			# of town instead, as one with no spot is.
+			if service == "" and str(p.get("name", "")) != "":
+				out.append(_closed_pin("", why, p))
+			continue
 		match service:
 			"":
 				continue
@@ -66,32 +90,168 @@ static func pins(save: Dictionary, place: String) -> Array:
 			_:
 				if services.has(service):
 					out.append(_service_pin(services[service], p))
-	# What has no spot of its own.
+	for d in seen_from.get("doors", []):
+		if not d.has("point"):
+			out.append(_door_pin(d, d, place, trail, {}))
+	out.append_array(_floor_pins(save, key, services))
+	# What has no spot of its own, in this view or behind a door.
 	var seen := {}
 	for pin in out:
-		seen[str(pin.service)] = true
-	for k in waters.size():
-		if not wet.has(k):
-			out.append(_fish_pin(save, place, waters, k, true, _shore(place, out, k)))
-	# A White Roundie on the shore, in winter (issue #161).
-	if Roundies.here(save, place):
-		out.append(_pin("roundie", TranslationServer.translate("A White Roundie is on the shore!"), "", HudIcons.icon("roundie"), _shore(place, out, waters.size())))
-	for id in services:
-		if not seen.has(id) and not (id == "inn" and not beds.is_empty()):
-			var pin := _service_pin(services[id], _street(place, out, id))
-			if id == "inn":
-				_bed(pin, place, "")
-			out.append(pin)
-	# Each inn the lore names but doesn't draw.
-	if services.has("inn"):
-		for t in beds:
-			if not out.any(func(p): return str(p.tier) == str(t.id)):
-				var pin := _service_pin(services["inn"], _street(place, out, "inn-" + str(t.id)))
-				_bed(pin, place, str(t.id))
+		seen[str(pin.behind) if str(pin.behind) != "" else str(pin.service)] = true
+	var elsewhere := _elsewhere(place, key, beds, waters)
+	if first:
+		for k in waters.size():
+			if not wet.has(k) and not elsewhere.wet.has(k):
+				out.append(_fish_pin(save, place, waters, k, true, _shore(key, out, k)))
+		# A White Roundie on the shore, in winter (issue #161).
+		if Roundies.here(save, place):
+			out.append(_pin("roundie", TranslationServer.translate("A White Roundie is on the shore!"), "", HudIcons.icon("roundie"), _shore(key, out, waters.size())))
+	if main:
+		for id in services:
+			if not seen.has(id) and not elsewhere.services.has(id) and not (id == "inn" and not beds.is_empty()):
+				var pin := _service_pin(services[id], _street(key, out, id))
+				if id == "inn":
+					_bed(pin, place, "")
 				out.append(pin)
-	if Levels.has_levels(place) and not seen.has("levels"):
-		out.append(_pin("levels", TranslationServer.translate("Elevator"), "", HudIcons.icon("deck"), _street(place, out, "levels")))
-	for e in _ways_out(place, view.get("exits", []), out):
+		# Each inn the lore names but doesn't draw.
+		if services.has("inn"):
+			for t in beds:
+				if not elsewhere.tiers.has(str(t.id)) and not out.any(func(p): return str(p.tier) == str(t.id)):
+					var pin := _service_pin(services["inn"], _street(key, out, "inn-" + str(t.id)))
+					_bed(pin, place, str(t.id))
+					out.append(pin)
+		if Levels.has_levels(place) and not seen.has("levels") and not elsewhere.services.has("levels"):
+			out.append(_pin("levels", TranslationServer.translate("Elevator"), "", HudIcons.icon("deck"), _street(key, out, "levels")))
+	if first:
+		_roads(place, key, out)
+	_glows(save, place, out)
+	_spread(key, out)
+	return out
+
+
+## The pins of every view of a place he can get to.
+static func everywhere(save: Dictionary, place: String) -> Array:
+	var out := []
+	for view in CityViews.all(place):
+		out.append_array(pins(save, place, view))
+	return out
+
+
+## What a view is called, on the way back to it.
+static func view_name(place: String, view: String) -> String:
+	match str(CityViews.of(view).get("side", "")):
+		"":
+			return TranslationServer.translate(str(Travel.place(place).get("name", place)))
+		"outside":
+			return TranslationServer.translate("Outside")
+		"embassy":
+			return TranslationServer.translate("Forway embassy")
+	return TranslationServer.translate("Inside")
+
+
+## What a spot opens, as data/city_points.json has it: "" for nothing.
+static func _opens(p: Dictionary) -> String:
+	var ours := CityViews.points_data()
+	return str(ours.get("landmarks", {}).get(str(p.id), ours.get("kinds", {}).get(str(p.kind), "")))
+
+
+## What has a spot in the place's other views, so it isn't put on a street of
+## this one: {"services", "tiers" (its inns), "wet" (its waters)}, each a set.
+static func _elsewhere(place: String, view: String, beds: Array, waters: Array) -> Dictionary:
+	var out := {"services": {}, "tiers": {}, "wet": {}}
+	for other in CityViews.all(place):
+		if other == view:
+			continue
+		for p in CityViews.of(other).get("points", []):
+			if CityViews.keeps_out(p) != "":
+				continue
+			var tier := _tier_of(place, beds, str(p.get("name", "")))
+			var opens := _opens(p)
+			if tier != "":
+				out.tiers[tier] = true
+			elif opens.get_slice(":", 0) == "fish":
+				var kind := opens.get_slice(":", 1) if opens.contains(":") else ""
+				for k in waters.size():
+					if kind == "" or k == _water(waters, kind):
+						out.wet[k] = true
+			elif opens != "":
+				out.services[opens] = true
+	return out
+
+
+## A door's pin, at the spot `p`. `there` is the service of that spot, when it
+## has one: the embassy's door closes when the embassy does. One he doesn't go
+## through is grey and says why.
+static func _door_pin(d: Dictionary, p: Dictionary, place: String, trail: Array, there: Dictionary) -> Dictionary:
+	var to := str(d.get("to", ""))
+	var back := to == "back" or trail.has(to)
+	var pin := _pin("way_back" if back else "door", "", "", HudIcons.icon("door_out" if back else "door"), p)
+	pin.service = "door"
+	pin.to = to
+	pin.arrive = str(d.get("arrive", ""))
+	if not there.is_empty():
+		pin.behind = str(there.id)
+		pin.icon = HudIcons.icon(str(there.id))
+		pin.shut = str(there.shut)
+		pin.line = TranslationServer.translate(str(CityViews.points_data().services.get(str(there.id), {}).get("line", pin.line)))
+	var why := CityViews.keeps_out(d)
+	if why != "" or to == "":
+		pin.shut = why if why != "" else TranslationServer.translate(str(CityViews.points_data().access.closed))
+	var leads: String = TranslationServer.translate("Outside") if to == "back" or to == "" else view_name(place, to)
+	if pin.title == "":
+		# What the other side is called (High-Gandew's gate), else what it leads to.
+		for other in CityViews.of(to).get("doors", []):
+			if str(other.id) == pin.arrive:
+				var spots: Array = CityViews.of(to).get("points", []).filter(func(o): return str(o.id) == str(other.get("point", "")))
+				var name := str(other.get("name", spots[0].get("name", "") if not spots.is_empty() else ""))
+				pin.title = TranslationServer.translate(name) if name != "" else ""
+	if pin.title == "":
+		pin.title = leads
+	elif there.is_empty() and pin.shut == "" and pin.title != leads:
+		pin.sub = leads
+	return pin
+
+
+## Somewhere he sees and doesn't go: grey, and its card says why.
+static func _closed_pin(title: String, why: String, p: Dictionary) -> Dictionary:
+	var pin := _pin("closed", title, "", HudIcons.icon("door"), p)
+	pin.shut = why
+	pin.go = TranslationServer.translate(str(CityViews.points_data().services.door.go))
+	return pin
+
+
+## What he can do on each floor of a building cut open (city_points.json
+## 'floors'), side by side on it. A floor he isn't let onto says so.
+static func _floor_pins(save: Dictionary, view: String, services: Dictionary) -> Array:
+	var out := []
+	var ours: Dictionary = CityViews.points_data().get("floors", {}).get(str(CityViews.of(view).get("side", "")), {})
+	for f in CityViews.of(view).get("floors", []):
+		var floor_name: String = TranslationServer.translate(str(f.name)) if str(f.get("name", "")) != "" else TranslationServer.translate("Floor %d") % int(f.n)
+		var wide := float(f.x[1]) - float(f.x[0])
+		var why := CityViews.keeps_out(f)
+		if why != "":
+			out.append(_closed_pin(floor_name, why, {"id": str(f.id), "at": [float(f.x[0]) + wide / 2.0, f.y]}))
+			continue
+		var list: Array = (ours.get(str(int(f.n)), []) as Array).filter(func(o): return services.has(str(o).get_slice(":", 0)))
+		for i in list.size():
+			var service := str(list[i]).get_slice(":", 0)
+			var part := str(list[i]).get_slice(":", 1) if str(list[i]).contains(":") else ""
+			var pin := _service_pin(services[service], {"id": "%s-%s" % [f.id, str(list[i]).replace(":", "-")], "at": [float(f.x[0]) + wide * (i + 1.0) / (list.size() + 1.0), f.y]})
+			pin.sub = floor_name
+			if service == "embassy" and part != "":
+				pin.part = part
+				pin.parts = list.map(func(o): return str(o).get_slice(":", 1))
+				pin.title = EmbassyScreen.title(part)
+				pin.line = EmbassyScreen.about(part)
+				pin.icon = EmbassyScreen.icon(part)
+				if pin.shut == "" and part != EmbassyScreen.LOAN and ForwayDebt.in_default(save):
+					pin.shut = TranslationServer.translate("Your badge is flagged.")
+			out.append(pin)
+	return out
+
+
+static func _roads(place: String, view: String, out: Array) -> void:
+	for e in _ways_out(place, view, CityViews.of(view).get("exits", []), out):
 		var names := (e.leads as Array).map(func(id): return TranslationServer.translate(str(Travel.place(str(id)).get("name", id))))
 		var pin := _pin("road", ", ".join(names), "", null, e)
 		pin.label = str(names[0]) + (" +%d" % (names.size() - 1) if names.size() > 1 else "")
@@ -100,19 +260,16 @@ static func pins(save: Dictionary, place: String) -> Array:
 		pin.go = TranslationServer.translate("Travel")
 		pin.leads = e.leads
 		if str(e.get("kind", "")) == "boat":
-			pin.stand = _pier(place, out, pin.spot)
+			pin.stand = _pier(view, out, pin.spot)
 		pin.placed = not e.get("street", false)
 		out.append(pin)
-	_glows(save, place, out)
-	_spread(place, out)
-	return out
 
 
 ## The town's roads out, each with where the game's own roads go from there. A
 ## road to a place the game left out (Fork Point) goes to what's past it; the
 ## places no road of the picture leads to (Sanbi's sea lanes) share one way out
 ## on the shore, or on a street.
-static func _ways_out(place: String, exits: Array, pins_so_far: Array) -> Array:
+static func _ways_out(place: String, view: String, exits: Array, pins_so_far: Array) -> Array:
 	var rest := []
 	for r in Travel.routes():
 		for ends in [[r.from, r.to], [r.to, r.from]]:
@@ -133,7 +290,7 @@ static func _ways_out(place: String, exits: Array, pins_so_far: Array) -> Array:
 		out.append(past[0].merged({"leads": rest}, true))
 		return out
 	var by_sea := rest.any(func(id): return Travel.is_water(place, id))
-	var spot := _shore(place, pins_so_far, 90) if by_sea else _street(place, pins_so_far, "road")
+	var spot := _shore(view, pins_so_far, 90) if by_sea else _street(view, pins_so_far, "road")
 	out.append(spot.merged({"id": "way-out", "leads": rest}, true))
 	return out
 
@@ -160,7 +317,7 @@ static func _pin(service: String, title: String, sub: String, icon: Texture2D, p
 		"go": TranslationServer.translate(str(words.get("go", ""))) if words.has("go") else "",
 		"icon": icon, "spot": CityViews.vec(p.at), "stand": CityViews.vec(p.at), "tall": float(p.get("tall", 0)), "at": Vector2.ZERO,
 		"shut": "", "done": false, "glow": false, "badge": false,
-		"fish": -1, "level": "", "tier": "", "leads": [], "label": "", "wide": PIN, "placed": not p.get("street", false),
+		"fish": -1, "level": "", "tier": "", "leads": [], "label": "", "wide": PIN, "to": "", "arrive": "", "behind": "", "part": "", "parts": [], "placed": not p.get("street", false),
 	}
 
 
@@ -251,6 +408,8 @@ static func _free(place: String, pins_so_far: Array, cell: Vector2i) -> bool:
 	var at := CityViews.spot(cell)
 	if not Rect2(Vector2.ZERO, CityViews.size(place)).grow(-EDGE * 2.0).has_point(at):
 		return false
+	if not CityViews.on_way(place, at):
+		return false
 	at = _above(at, 0.0)
 	for p in pins_so_far:
 		var d := (_above(p.spot, p.tall) - at).abs()
@@ -276,6 +435,11 @@ static func _glows(save: Dictionary, place: String, list: Array) -> void:
 			"market":
 				pin.glow = market
 				pin.badge = badge
+			"door":
+				# What waits in there shows on the door too.
+				var market_in: bool = CityViews.of(str(pin.to)).get("points", []).any(func(p): return _opens(p) == "market" and CityViews.keeps_out(p) == "")
+				pin.glow = market and market_in
+				pin.badge = badge and market_in
 			"home":
 				pin.glow = home
 

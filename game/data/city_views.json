@@ -5,6 +5,9 @@
 		"'size' is the view's own units, which 'at' and 'lamps' use whatever the picture's size; 'tall' is how high what stands there is, so a pin sits above it.",
 		"'pictures' has one file per type of background, under assets/placeholder/city/. 'types' says how each is scaled and which colour its windows have, to light them at night.",
 		"'walk' is a grid of 4 x 4 cells, each row run-length: s street, f town ground, o open country, p pier or bridge, w water, x blocked.",
+		"'doors' lead from one view to another: 'to' is a place (its main view), one of 'views', or 'back' (where he came from), and 'arrive' the door he comes out of there. A door with 'point' is at that spot, and one with no 'to' is one he never goes through.",
+		"'enter' is the view a place opens on when that isn't its main one; 'ways' are the streets he keeps to; 'floors' are a cut-open view's; 'access' says who may go there (left out: anyone).",
+		"'views' has the views behind the doors, each with the place it's 'of' (none for a building many towns share).",
 		"Which spot opens which screen is data/city_points.json, the game's own."
 	],
 	"default": "pixel",

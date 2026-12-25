@@ -5,7 +5,9 @@
 		"'kinds': what each kind of spot opens; '' is only there to look at. 'landmarks': what a named spot of the lore opens, over its kind; 'fish:shore' goes to that water.",
 		"An inn needs no line: the spot named as one of inns.json's inns is that inn.",
 		"A service with no spot in a town is put on a street near the market by itself (CityPoints), so nothing in a town can go missing. Give it a spot of its own in Vraki Atlas.",
-		"'services': the words on its card, and on its button. The same words for every town."
+		"'services': the words on its card, and on its button. The same words for every town.",
+		"'access': who the lore lets in somewhere (city_views.json 'access'), and what the card says when that isn't Sinoi; '' is a place he goes. An access this list doesn't have keeps him out too. A badge is Forway's: he has a visitor's one from the first floor's desk (Claude's reading, issue #1123).",
+		"'floors': what he can do on each floor of a building cut open, by the kind of view (city_views.json 'side') and the floor's number: a service, with ':' and the part of it (the embassy's tabs). A floor that isn't listed is only there to look at."
 	],
 	"background": "pixel",
 	"kinds": {
@@ -25,6 +27,10 @@
 		"camp": "inn",
 		"inn": "inn",
 		"tribe-hut": "",
+		"gate": "",
+		"stairs": "",
+		"elevator": "",
+		"desk": "",
 		"landmark": ""
 	},
 	"landmarks": {
@@ -57,7 +63,25 @@
 		"triangle-triangle-embassy": "embassy",
 		"endlessfog-endlessfog-embassy": "embassy"
 	},
+	"access": {
+		"public": "",
+		"badge": "",
+		"citizens": "Only citizens leave the main roadway.",
+		"guests": "Guests of the house only.",
+		"staff": "Forway staff only.",
+		"danger": "No way. Sinoi came to fish, not to die.",
+		"closed": "Closed to everyone."
+	},
+	"floors": {
+		"embassy": {
+			"1": ["embassy:bounties", "embassy:junk"],
+			"2": ["embassy:loan", "embassy:store"],
+			"3": ["embassy:escort"]
+		}
+	},
 	"services": {
+		"door": {"line": "The way in.", "go": "Go in"},
+		"way_back": {"line": "The way back out.", "go": "Go out"},
 		"fish": {"line": "Pick the water and the time, and cast.", "go": "Go fishing"},
 		"levels": {"line": "By elevator, or on foot along the Cliff Walk.", "go": "Go in"},
 		"market": {"line": "Sell fish, buy gear, camps, Steen and Eguas.", "go": "Go in"},
