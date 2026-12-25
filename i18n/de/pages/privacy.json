@@ -3,6 +3,10 @@
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "Wenn du einen Spielstand <strong>exportierst</strong>, schreibt das Spiel eine JSON-Datei an den Ort, den du wählst (oder in deine Downloads oder deine Zwischenablage). Wenn du einen <strong>importierst</strong>, liest es nur die Datei, die du auswählst."
  },
+ "1f3dafc68ac4": {
+  "en": "Sinoi the Fisherman is offered by Wizard Deo Solutions, LLC. Write to <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, or open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>, where everyone can read it.",
+  "t": "Sinoi the Fisherman wird von Wizard Deo Solutions, LLC angeboten. Schreib an <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a> oder eröffne ein <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">Issue auf GitHub</a>, wo es alle lesen können."
+ },
  "1fc13386a3b2": {
   "en": "Privacy for Sinoi the Fisherman: no accounts, cookies, analytics, ads or tracking. Saves and the offline game files stay on your device.",
   "t": "Datenschutz bei Sinoi the Fisherman: keine Konten, Cookies, Analyse, Werbung oder Tracking. Spielstände und die Offline-Spieldateien bleiben auf deinem Gerät."
@@ -35,10 +39,6 @@
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>Steuerung</strong> (Einstellungen): Wenn du die Tasten des Controllers oder der Tastatur oder den Tastenstil änderst oder „Halten zum Spielen“ einschaltest, speichert das Spiel deine Wahl in einer kleinen Datei auf deinem Gerät, getrennt von deinem Spielstand. Es wird nichts gesendet; „Standard wiederherstellen“ löscht sie."
  },
- "485466b1b576": {
-  "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
-  "t": "Zuletzt aktualisiert am 10. Dezember 2026. Copyright (c) 2026, Deovandski Skibinski Junior."
- },
  "485a60609d0c": {
   "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
   "t": "Dein Spielstand wird nur auf deinem Gerät gespeichert: im privaten Speicher der App auf Android oder im Browserspeicher dieser Seite (IndexedDB) im Web."
@@ -54,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>Installierte Web-App:</strong> Wenn du die Browser-Version installierst oder einmal spielst, behält dein Browser eine Kopie der Spieldateien (die Engine, Spieldaten, Icons und eine Offline-Seite, etwa 40 MB), damit sie ohne Empfang starten kann. Sie liegen nur auf deinem Gerät, werden nirgendwohin gesendet und enthalten keine personenbezogenen Daten. Die App fragt diese Website nur nach einer neueren Version dieser Dateien. Wenn du die App deinstallierst oder die Daten dieser Seite löschst, werden sie entfernt, zusammen mit dem Spielstand im Browser."
- },
- "7eb60d1025d6": {
-  "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
-  "t": "Eröffne ein <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">Issue auf GitHub</a>."
  },
  "897cff131511": {
   "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",

@@ -3,6 +3,10 @@
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "Saat kamu <strong>mengekspor</strong> simpanan, game menulis file JSON ke tempat yang kamu pilih (atau ke unduhan, atau papan klipmu). Saat kamu <strong>mengimpor</strong> simpanan, game hanya membaca file yang kamu pilih."
  },
+ "1f3dafc68ac4": {
+  "en": "Sinoi the Fisherman is offered by Wizard Deo Solutions, LLC. Write to <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, or open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>, where everyone can read it.",
+  "t": "Sinoi the Fisherman disediakan oleh Wizard Deo Solutions, LLC. Tulis ke <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, atau buka sebuah <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue di GitHub</a>, yang bisa dibaca semua orang."
+ },
  "1fc13386a3b2": {
   "en": "Privacy for Sinoi the Fisherman: no accounts, cookies, analytics, ads or tracking. Saves and the offline game files stay on your device.",
   "t": "Privasi untuk Sinoi the Fisherman: tanpa akun, cookie, analitik, iklan, atau pelacakan. Simpanan dan file game offline tetap di perangkatmu."
@@ -35,10 +39,6 @@
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>Kontrol</strong> (Pengaturan): jika kamu mengubah tombol kontroler, tombol keyboard, atau gaya tombol, atau menyalakan Tahan untuk main, game menyimpan pilihanmu dalam file kecil di perangkatmu, terpisah dari simpananmu. Tidak ada yang dikirim; Kembalikan ke bawaan menghapusnya."
  },
- "485466b1b576": {
-  "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
-  "t": "Terakhir diperbarui 10 Desember 2026. Hak cipta (c) 2026, Deovandski Skibinski Junior."
- },
  "485a60609d0c": {
   "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
   "t": "Simpananmu hanya disimpan di perangkatmu: di penyimpanan pribadi aplikasi di Android, atau di penyimpanan browser situs ini (IndexedDB) di web."
@@ -54,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>Aplikasi web terpasang:</strong> jika kamu memasang versi browser atau memainkannya sekali, browsermu menyimpan salinan file game (engine, data game, ikon, dan halaman offline, sekitar 40 MB) agar bisa dimulai tanpa sinyal. File itu hanya disimpan di perangkatmu, tidak pernah dikirim ke mana pun, dan tidak berisi data pribadi. Aplikasi hanya menanyakan ke situs ini apakah ada versi yang lebih baru dari file itu. Mencopot aplikasi atau menghapus data situs ini akan menghapusnya, bersama simpanan di browser."
- },
- "7eb60d1025d6": {
-  "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
-  "t": "Buka sebuah <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue di GitHub</a>."
  },
  "897cff131511": {
   "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
