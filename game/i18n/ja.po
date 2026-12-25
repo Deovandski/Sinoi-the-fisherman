@@ -835,7 +835,7 @@ msgid "A short card before bed: the day's fish and balls, and what tomorrow hold
 msgstr "寝る前の短いカード：その日の魚とボール、そして明日のこと。"
 
 msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
-msgstr ""
+msgstr "シノイが釣りや道中から戻ったときの短いカード：釣果と、入ったボールと出たボール。"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -2959,7 +2959,7 @@ msgstr[0] "今日はあと%d個。"
 #, c-format
 msgid "%d night away"
 msgid_plural "%d nights away"
-msgstr[0] ""
+msgstr[0] "外で %d 泊"
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -3591,7 +3591,7 @@ msgid "End Lake Cup"
 msgstr "エンドレイク杯"
 
 msgid "End of trip"
-msgstr ""
+msgstr "旅の終わり"
 
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
@@ -4016,7 +4016,7 @@ msgstr "釣り"
 
 #, c-format
 msgid "Fishing at %s"
-msgstr ""
+msgstr "%sで釣り"
 
 #, c-format
 msgid "Fishing here takes a %s, sold at %s."
@@ -4431,7 +4431,7 @@ msgstr "魚団子の揚げ物"
 
 #, c-format
 msgid "From %s to %s"
-msgstr ""
+msgstr "%sから%sへ"
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7367,7 +7367,7 @@ msgid "No fish caught."
 msgstr "魚は釣れなかった。"
 
 msgid "No fish this trip."
-msgstr ""
+msgstr "今回は魚なし。"
 
 msgid "No fish today."
 msgstr "今日は魚なし。"
@@ -8022,7 +8022,7 @@ msgstr "痛っ！トゲだ！"
 
 #, c-format
 msgid "Out from %s and back"
-msgstr ""
+msgstr "%sを出て戻った"
 
 msgid "Out of breath"
 msgstr "息切れ"
@@ -11324,7 +11324,7 @@ msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "タイトルの下でお辞儀する A Husband Out of This World の登場人物たち"
 
 msgid "The catch"
-msgstr ""
+msgstr "釣果"
 
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
@@ -11788,7 +11788,7 @@ msgid "The Triangle Lovers"
 msgstr "トライアングル・ラヴァーズ"
 
 msgid "The trip"
-msgstr ""
+msgstr "今回の旅"
 
 msgid "The True King's blessing"
 msgstr "トゥルー・キングの祝福"

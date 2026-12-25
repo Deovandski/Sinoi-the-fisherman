@@ -835,7 +835,7 @@ msgid "A short card before bed: the day's fish and balls, and what tomorrow hold
 msgstr "잠들기 전 짧은 카드: 오늘의 물고기와 볼, 그리고 내일 있을 일."
 
 msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
-msgstr ""
+msgstr "시노이가 낚시나 길에서 돌아왔을 때 나오는 짧은 카드: 잡은 물고기, 그리고 들어온 볼과 나간 볼."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -2959,7 +2959,7 @@ msgstr[0] "오늘 %d개 더."
 #, c-format
 msgid "%d night away"
 msgid_plural "%d nights away"
-msgstr[0] ""
+msgstr[0] "밖에서 보낸 밤: %d"
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -3591,7 +3591,7 @@ msgid "End Lake Cup"
 msgstr "엔드 호수 컵"
 
 msgid "End of trip"
-msgstr ""
+msgstr "여정 끝"
 
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
@@ -4016,7 +4016,7 @@ msgstr "낚시"
 
 #, c-format
 msgid "Fishing at %s"
-msgstr ""
+msgstr "%s에서 낚시"
 
 #, c-format
 msgid "Fishing here takes a %s, sold at %s."
@@ -4431,7 +4431,7 @@ msgstr "생선볼 튀김"
 
 #, c-format
 msgid "From %s to %s"
-msgstr ""
+msgstr "%s → %s"
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7367,7 +7367,7 @@ msgid "No fish caught."
 msgstr "잡은 물고기 없음."
 
 msgid "No fish this trip."
-msgstr ""
+msgstr "이번에는 물고기 없음."
 
 msgid "No fish today."
 msgstr "오늘은 물고기 없음."
@@ -8022,7 +8022,7 @@ msgstr "아야! 가시!"
 
 #, c-format
 msgid "Out from %s and back"
-msgstr ""
+msgstr "%s에서 나갔다 돌아옴"
 
 msgid "Out of breath"
 msgstr "숨이 찬다"
@@ -11324,7 +11324,7 @@ msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "제목 아래에서 인사하는 A Husband Out of This World 등장인물들"
 
 msgid "The catch"
-msgstr ""
+msgstr "잡은 물고기"
 
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
@@ -11788,7 +11788,7 @@ msgid "The Triangle Lovers"
 msgstr "트라이앵글 러버스"
 
 msgid "The trip"
-msgstr ""
+msgstr "이번 여정"
 
 msgid "The True King's blessing"
 msgstr "진정한 왕의 축복"

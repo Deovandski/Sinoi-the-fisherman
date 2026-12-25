@@ -845,7 +845,7 @@ msgid "A short card before bed: the day's fish and balls, and what tomorrow hold
 msgstr "بطاقة قصيرة قبل النوم: سمك اليوم وكراته، وما يحمله الغد."
 
 msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
-msgstr ""
+msgstr "بطاقة قصيرة حين يعود سينوي من الصيد أو من الطريق: ما اصطاده، والكرات الداخلة والخارجة."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -3089,12 +3089,12 @@ msgstr[5] "%d أخرى اليوم."
 #, c-format
 msgid "%d night away"
 msgid_plural "%d nights away"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%d ليالٍ خارج البيت"
+msgstr[1] "ليلة واحدة (%d) خارج البيت"
+msgstr[2] "ليلتان (%d) خارج البيت"
+msgstr[3] "%d ليالٍ خارج البيت"
+msgstr[4] "%d ليلة خارج البيت"
+msgstr[5] "%d ليلة خارج البيت"
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -3786,7 +3786,7 @@ msgid "End Lake Cup"
 msgstr "كأس بحيرة إند"
 
 msgid "End of trip"
-msgstr ""
+msgstr "نهاية الرحلة"
 
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
@@ -4216,7 +4216,7 @@ msgstr "الصيد"
 
 #, c-format
 msgid "Fishing at %s"
-msgstr ""
+msgstr "الصيد في %s"
 
 #, c-format
 msgid "Fishing here takes a %s, sold at %s."
@@ -4631,7 +4631,7 @@ msgstr "كرات سمك مقلية"
 
 #, c-format
 msgid "From %s to %s"
-msgstr ""
+msgstr "من %s إلى %s"
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7612,7 +7612,7 @@ msgid "No fish caught."
 msgstr "لم تُصطد أي سمكة."
 
 msgid "No fish this trip."
-msgstr ""
+msgstr "لا سمك في هذه الرحلة."
 
 msgid "No fish today."
 msgstr "لا سمك اليوم."
@@ -8282,7 +8282,7 @@ msgstr "آخ! شائكة!"
 
 #, c-format
 msgid "Out from %s and back"
-msgstr ""
+msgstr "من %s ثم العودة إليها"
 
 msgid "Out of breath"
 msgstr "انقطع نفَسه"
@@ -11634,7 +11634,7 @@ msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "شخصيات A Husband Out of This World تنحني تحت العنوان"
 
 msgid "The catch"
-msgstr ""
+msgstr "الصيد"
 
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
@@ -12098,7 +12098,7 @@ msgid "The Triangle Lovers"
 msgstr "ترايانغل لافرز"
 
 msgid "The trip"
-msgstr ""
+msgstr "الرحلة"
 
 msgid "The True King's blessing"
 msgstr "بركة الملك الحقيقي"
