@@ -172,9 +172,9 @@ Release signing happens **only on the maintainer's machine**. The release keysto
 
 ## Trader status (Google Play)
 
-Deovandski declared trader status for the account on 2026-12-25 ([Google's rules](https://support.google.com/googleplay/android-developer/answer/17594752)). Each app then needs its own steps, by February 1, 2027 or when the app is added to Play Console:
+The game goes on Google Play from a new organization account for Wizard Deo Solutions, LLC, declared as a trader, and not from the account in Deovandski's own name (Deovandski, 2026-12-25; [Google's rules](https://support.google.com/googleplay/android-developer/answer/17594752)). A new account declares trader status when it's created. Then the game needs its own steps, when it's added to Play Console:
 
-1. **The account** is the organization one. Its legal name and address come from the Google payments profile and must match the Dun & Bradstreet record behind the D-U-N-S number. The developer name in `TERMS.md` and `PRIVACY.md` is the one on the account.
+1. **The account:** an organization account needs a D-U-N-S number (free from Dun & Bradstreet, but it can take up to 30 days), a website, and a developer email that isn't a personal or generic address ([what Google asks for](https://support.google.com/googleplay/android-developer/answer/13628312)). Its legal name and address come from the Google payments profile and must match the Dun & Bradstreet record. The company named in `TERMS.md` and `PRIVACY.md` is the one on the account.
 2. **Trader status for the game:** Play Console › the game › Monitor and improve › Policy and programs › App content. Confirm it, certify that the game follows the law, and give the terms link: `https://deovandski.github.io/Sinoi-the-fisherman/terms.html`.
 3. **Privacy policy link**, on the same App content page: `https://deovandski.github.io/Sinoi-the-fisherman/privacy.html`. Google also wants it inside the app: Settings › About.
 
