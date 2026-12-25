@@ -69,6 +69,10 @@ func _refit() -> void:
 	_applied = pick
 	if get_theme_font_size("font_size") != pick:
 		add_theme_font_size_override("font_size", pick)
+		# A size picked while the label is being drawn asks for a redraw that
+		# Godot drops, and the last word stayed hidden ("Settings › About").
+		update_minimum_size.call_deferred()
+		queue_redraw.call_deferred()
 	var narrowest := ceilf(widest_line(shown, font, full_size) if one_line else widest_word(shown, font, floor_size))
 	var asked := custom_minimum_size.x
 	if not is_equal_approx(asked, _own_min) and asked >= narrowest:

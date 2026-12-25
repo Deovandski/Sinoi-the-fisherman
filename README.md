@@ -83,4 +83,4 @@ Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Foun
 
 - Game code: [MIT](LICENSE).
 - Docs and original game content (art, fish designs, writing): CC BY-NC-SA 4.0, the same license as the #HusbandOutWorld source files. See [LICENSE](LICENSE) for what isn't covered, trademarks and permissions.
-- [Privacy](PRIVACY.md) · [Security](SECURITY.md)
+- [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Security](SECURITY.md)

@@ -170,6 +170,16 @@ Release signing happens **only on the maintainer's machine**. The release keysto
    If you enter them in the editor instead, Godot stores them in `game/.godot/export_credentials.cfg`, which is ignored by git. Check `git status` before committing anyway.
 4. Google Play requires new apps and updates to target **Android 16 (API 36)** since August 31, 2026; Godot 4.7's template targets API 36. The requirement rises every August.
 
+## Trader status (Google Play)
+
+Deovandski declared trader status for the account on 2026-12-25 ([Google's rules](https://support.google.com/googleplay/android-developer/answer/17594752)). Each app then needs its own steps, by February 1, 2027 or when the app is added to Play Console:
+
+1. **The account** is the organization one. Its legal name and address come from the Google payments profile and must match the Dun & Bradstreet record behind the D-U-N-S number. The developer name in `TERMS.md` and `PRIVACY.md` is the one on the account.
+2. **Trader status for the game:** Play Console › the game › Monitor and improve › Policy and programs › App content. Confirm it, certify that the game follows the law, and give the terms link: `https://deovandski.github.io/Sinoi-the-fisherman/terms.html`.
+3. **Privacy policy link**, on the same App content page: `https://deovandski.github.io/Sinoi-the-fisherman/privacy.html`. Google also wants it inside the app: Settings › About.
+
+From March 1, 2027 Google shows the account's address and phone number on the game's page. They live in Play Console only: never write them in this repository, the website or the game.
+
 ## Package name
 
 The Android package name is `com.deovandski.sinoithefisherman` (in `game/export_presets.cfg`). It becomes permanent once the app is uploaded to Google Play, so confirm it before the first upload.

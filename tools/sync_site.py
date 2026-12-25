@@ -29,6 +29,7 @@ and is rebuilt from:
     privacy      PRIVACY.md, the privacy policy (privacy page), rendered by
                  markdown_html(): headings, paragraphs, lists, bold, links,
                  inline code, "> " quotes and HTML comments (dropped)
+    terms        TERMS.md, the Terms of Service (terms.html), the same way
     ai           AI-DISCLOSURE.md, the AI disclosure (ai.html), the same way
     screens      tools/site_parts/history.json: the newest version's screenshots
                  and the History card on the landing page (issue #232)
@@ -67,7 +68,7 @@ import hero_art  # noqa: E402  (tools/hero_art.py, the hero's art from the game'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 # Every page with shared pieces, and its {root}: the way back to site/.
-PAGES = {"index.html": "./", "privacy.html": "./", "ai.html": "./", "history.html": "./", "tech-specs.html": "./",
+PAGES = {"index.html": "./", "privacy.html": "./", "terms.html": "./", "ai.html": "./", "history.html": "./", "tech-specs.html": "./",
          "field-guide.html": "./", "saves.html": "./", "debug/index.html": "../"}
 PARTS = ROOT / "tools/site_parts"
 
@@ -266,7 +267,7 @@ def inline(text: str) -> str:
 
 
 def markdown_html(text: str) -> str:
-    """The small Markdown subset PRIVACY.md and AI-DISCLOSURE.md use, as a page's HTML: "# " is the page's <h2>,
+    """The small Markdown subset PRIVACY.md, TERMS.md and AI-DISCLOSURE.md use, as a page's HTML: "# " is the page's <h2>,
     "## " an <h3>, "### " an <h4>, "- " list items, "> " lines a quote (one line each), other lines paragraphs.
     The first paragraph is the lede and "Last updated …" is muted."""
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
@@ -463,6 +464,10 @@ def piece_privacy() -> str:
     return markdown_html((ROOT / "PRIVACY.md").read_text(encoding="utf-8"))
 
 
+def piece_terms() -> str:
+    return markdown_html((ROOT / "TERMS.md").read_text(encoding="utf-8"))
+
+
 def piece_ai() -> str:
     return markdown_html((ROOT / "AI-DISCLOSURE.md").read_text(encoding="utf-8"))
 
@@ -514,7 +519,7 @@ def piece_tech_specs() -> str:
 
 PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
           "soundtrack": piece_soundtrack,
-          "privacy": piece_privacy, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "screens": piece_screens,
+          "privacy": piece_privacy, "terms": piece_terms, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "screens": piece_screens,
           "history": piece_history, "tech-specs": piece_tech_specs, "field-guide": field_guide.piece, "hero-scene": piece_hero_scene, "languages": None}
 # The languages piece counts translated text on the pages as written, so it goes in a second pass.
 PASSES = [[n for n in PIECES if n != "languages"], ["languages"]]

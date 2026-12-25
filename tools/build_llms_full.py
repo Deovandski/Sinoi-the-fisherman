@@ -22,6 +22,7 @@ PAGES = [
     ("index.html", ""),
     ("play/index.html", "play/"),
     ("privacy.html", "privacy.html"),
+    ("terms.html", "terms.html"),
     ("ai.html", "ai.html"),
     ("history.html", "history.html"),
     ("tech-specs.html", "tech-specs.html"),

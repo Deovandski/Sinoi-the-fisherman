@@ -777,6 +777,18 @@ const PLACES := {
 		"..SSSSSSSS.",
 		"...........",
 	],
+	# Settings › About: an i in a badge.
+	"about": [
+		"..nnnnnnn..",
+		".nNNNNNNNn.",
+		"nNNNNWNNNNn",
+		"nNNNNNNNNNn",
+		"nNNNWWNNNNn",
+		"nNNNNWNNNNn",
+		"nNNNNWNNNNn",
+		".nNNWWWNNn.",
+		"..nnnnnnn..",
+	],
 	"power": [
 		".....W.....",
 		"..W..W..W..",

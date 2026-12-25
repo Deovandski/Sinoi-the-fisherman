@@ -199,6 +199,8 @@ Deovandski (2026-12-12): "We need to do something similar to debug screen with t
 
 ![Settings with its Save group; the Save group; "Reset save?"; the same two in Arabic](img/2026-12-12-settings-save.png)
 
+**About** is the last group (Deovandski, 2026-12-25, picking "Build all five" for Google Play's trader rules): **Privacy policy** and **Terms of Service** open the website's pages in a browser tab, and **Licenses** shows Godot's notice, the fonts' and those of the parts inside Godot, each license in full a press away. The engine gives the list, so a new Godot brings its own. The legal texts stay in English.
+
 Report issue's details now say what plays the game (#608: "also add info on controller, inputs"): each connected controller (name, maker and product IDs), whether there's a touch screen, the last input (touch, mouse, pad, keys), the button style (and what Automatic found), swap sticks, aim assist, hold to play, and which actions are remapped (`BugReport.input_lines()`).
 
 ### Accessibility (#610)
