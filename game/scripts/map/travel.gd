@@ -659,6 +659,7 @@ static func go(save: Dictionary, to: String, way_id := DEFAULT_WAY) -> Dictionar
 		return {"ok": false, "reason": "energy", "trip": trip}
 	var climb := cliff_walk(save, trip, way_id)
 	var outcome := ""
+	DayLedger.start_trip(save, "road", here)   # its card at the end counts the fare too
 	if save.has("play") and float(climb.bars) > 0.0:
 		TimeKeeper.spend(save, float(climb.bars))
 		outcome = str(TimeKeeper.advance(save, float(climb.minutes)).get("outcome", ""))

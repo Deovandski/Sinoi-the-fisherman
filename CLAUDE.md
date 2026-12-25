@@ -259,7 +259,7 @@ godot --headless --path game -s res://tests/test_skills.gd
 godot --headless --path game -s res://tests/test_loans.gd
 godot --headless --path game -s res://tests/test_screen_fit.gd
 godot --headless --path game -s res://tests/test_inns.gd
-godot --headless --path game -s res://tests/test_day_ledger.gd              # the day in review before bed: the day's balls in and out, the best fish, tomorrow's pointers, Don't show again (issue #937)
+godot --headless --path game -s res://tests/test_day_ledger.gd              # the day in review before bed: the day's balls in and out, the best fish, tomorrow's pointers, Don't show again (issue #937); and the end of trip card: fishing, days at sea, the road, straight to bed
 godot --headless --path game -s res://tests/test_achievements.gd            # the achievements, their trackers and their medals (issues #136, #513, #517)
 godot --headless --path game -s res://tests/test_calendar.gd
 godot --headless --path game -s res://tests/test_weather.gd

@@ -836,6 +836,9 @@ msgstr "चमकीली मछली! कुछ बाज़ार उसक�
 msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
 msgstr "सोने से पहले एक छोटा कार्ड: दिन की मछलियाँ और गेंदें, और कल क्या है।"
 
+msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
+msgstr ""
+
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "घाटों पर रहने वाली सनबी की एक छोटी, साधारण शाखा: वही बड़े होंठ और आँखें, आधी लड़ाई, और बेचने लायक़ भी मुश्किल से।"
@@ -2980,6 +2983,12 @@ msgstr[0] "आज %d और।"
 msgstr[1] "आज %d और।"
 
 #, c-format
+msgid "%d night away"
+msgid_plural "%d nights away"
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "वहाँ पहुँचने में डेक पर %d रात, फिर वह मछली पकड़ेगा।"
@@ -3620,6 +3629,9 @@ msgstr "एंड झील"
 msgid "End Lake Cup"
 msgstr "एंड झील कप"
 
+msgid "End of trip"
+msgstr ""
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "एंडलेसबॉइल"
@@ -4043,6 +4055,10 @@ msgid "Fishing"
 msgstr "मछली पकड़ना"
 
 #, c-format
+msgid "Fishing at %s"
+msgstr ""
+
+#, c-format
 msgid "Fishing here takes a %s, sold at %s."
 msgstr "यहाँ मछली पकड़ने के लिए %s चाहिए, जो %s में बिकता है।"
 
@@ -4452,6 +4468,10 @@ msgstr "ताज़े विंगा अंडे, विंगारेस�
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
 msgstr "तली मछली की गोलियाँ"
+
+#, c-format
+msgid "From %s to %s"
+msgstr ""
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7395,6 +7415,9 @@ msgstr "इस महीने अभी कोई मछली नहीं प
 msgid "No fish caught."
 msgstr "कोई मछली नहीं पकड़ी।"
 
+msgid "No fish this trip."
+msgstr ""
+
 msgid "No fish today."
 msgstr "आज कोई मछली नहीं।"
 
@@ -8044,6 +8067,10 @@ msgstr "आह!"
 
 msgid "Ouch! Spiny!"
 msgstr "आह! काँटे!"
+
+#, c-format
+msgid "Out from %s and back"
+msgstr ""
 
 msgid "Out of breath"
 msgstr "साँस फूल गई"
@@ -11354,6 +11381,9 @@ msgstr "वह कार्ड जो सिनोई को हर घेरे
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "शीर्षक के नीचे झुकते A Husband Out of This World के किरदार"
 
+msgid "The catch"
+msgstr ""
+
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
 msgstr "शहर का शुल्क"
@@ -11814,6 +11844,9 @@ msgstr "शहर के अपने पकवान। नाश्ता स�
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
 msgstr "ट्राइएंगल लवर्स"
+
+msgid "The trip"
+msgstr ""
 
 msgid "The True King's blessing"
 msgstr "ट्रू किंग का आशीर्वाद"

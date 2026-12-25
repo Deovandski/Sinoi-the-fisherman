@@ -563,11 +563,19 @@ Where: every Sleep button (the map's place pop-up, a trip's end, the market) goe
 
 **The day in review** ([#937](https://github.com/Deovandski/Sinoi-the-fisherman/issues/937); from #723's "could", picked by Deovandski after the health pass). Before the bedtime scene, a short card: the day just ended.
 - **Today:** how many fish he caught and the best of them (the highest quality, then the biggest), the balls that came in and went out, and what he owes now if that changed today ("Owed now: 1,250 (was 250)").
-- **Tomorrow:** the tracked quests and how close each is, a competition starting, a line ready to run or on its last day, the last day of word about a legend, and a loan shark's loan falling due.
+- **Tomorrow:** the tracked quests still to do and how close each is, a competition starting, a line ready to run or on its last day, the last day of word about a legend, and a loan shark's loan falling due.
 - **Good night**, Back or a tap outside closes it, and the bedtime scene goes on. **Don't show again** turns it off; Settings › Accessibility › **Day in review** turns it back on (`settings.day_review`).
-- A night with no bedtime scene (on deck, a camp on the road) shows it on the map instead. Fishing through sunrise closes the day without a card.
+- A night on a trip (on deck, a camp, a road inn) has no day in review: the end of trip card below tells of all of it. A morning after he collapsed shows it on the map. Fishing through sunrise closes the day without a card.
 - **How the balls are counted:** the purse is counted every time the game is saved and at dawn (`DayLedger.count`), into the day's `in` and `out` (`play.ledger`, save version 90). So every sale, fee, meal and payment adds up without each one having to say so. Money that comes and goes between two saves nets out.
 - It only reads what the save keeps, and changes no roll (#636). Debug › Story › **The day in review, then bed** shows it from the save's day so far (its Don't show again changes nothing there). `DayLedger` (`scripts/map/day_ledger.gd`), `DayReviewCard` (`scripts/ui/day_review_card.gd`); tests: `test_day_ledger.gd`.
+
+**The end of trip** (Deovandski, 2026-12-24: "The end of day card is not taking into account the end of the trip Sinoi just came out of... We need a \"End Of Trip\" card instead for that."). The day in review used to be filled in on the last night on the road or at sea and wait for the map, so he came home to a card about a day before the trip was over. Now the map opens on a card for the whole trip.
+- **A trip** is a fishing trip, from the fee to the way back to the map, or the road between two towns, from the fare to the last circle (turning back too). Its days at sea and nights on the road are all in it.
+- **The trip:** where ("Fishing at Sanbi", "From Sanbi to Waterfall"), the days, the nights away, the balls in and out over all of it (the fee or the fare too), and what he owes now if that changed.
+- **The catch**, when there is one: how many fish, the best of them, and how many of each kind (the four most caught, then "+3 more").
+- **OK**, Back or a tap outside closes it, and the map's other news (a competition's result, a merchant's offer) comes after. **Don't show again** turns it off apart from the day in review; Settings › Accessibility › **End of trip** turns it back on (`settings.trip_review`).
+- Straight from the trip to bed, a trip of one day leaves it to the day in review, which tells the same; a longer one shows its card first. Going out and straight back, with nothing done, shows no card *(inferred)*.
+- Debug › Story › **End of trip** shows it from everything the save has caught. `DayLedger` keeps the trip in `play.ledger.trip` (save version 103); the card is `TripReviewCard` (`scripts/ui/trip_review_card.gd`), and `DayReviewCard.show_due()` shows whatever waits.
 
 **Names** ([#261](https://github.com/Deovandski/Sinoi-the-fisherman/issues/261), [#128](https://github.com/Deovandski/Sinoi-the-fisherman/issues/128)): each town's inns by tier, in `inns.json` › `names`.
 - From the World Lore: Waterfall's Longing for Sun Hotel (pearl), Halfway Inn (amethyst) and Above the Clouds Hotel (aquamarine), and the Sleepy Jona guild's beds in Wingarest (amethyst).

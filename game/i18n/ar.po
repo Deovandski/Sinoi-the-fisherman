@@ -844,6 +844,9 @@ msgstr "سمكة لامعة! بعض الأسواق تدفع أكثر لمظهر�
 msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
 msgstr "بطاقة قصيرة قبل النوم: سمك اليوم وكراته، وما يحمله الغد."
 
+msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
+msgstr ""
+
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "فرع صغير وعادي من السانبي يعيش عند الأرصفة: الشفاه الكبيرة والعيون نفسها، ونصف القتال، ولا يكاد يستحق البيع."
@@ -3084,6 +3087,16 @@ msgstr[4] "%d أخرى اليوم."
 msgstr[5] "%d أخرى اليوم."
 
 #, c-format
+msgid "%d night away"
+msgid_plural "%d nights away"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#, c-format
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "%d ليالٍ على سطح السفينة للوصول، قبل أن يصطاد."
@@ -3772,6 +3785,9 @@ msgstr "بحيرة إند"
 msgid "End Lake Cup"
 msgstr "كأس بحيرة إند"
 
+msgid "End of trip"
+msgstr ""
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "إندلس بويل"
@@ -4199,6 +4215,10 @@ msgid "Fishing"
 msgstr "الصيد"
 
 #, c-format
+msgid "Fishing at %s"
+msgstr ""
+
+#, c-format
 msgid "Fishing here takes a %s, sold at %s."
 msgstr "الصيد هنا يحتاج %s، يُباع في %s."
 
@@ -4608,6 +4628,10 @@ msgstr "بيض وينغا طازج مخلّل سنة كاملة بتوابل و�
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
 msgstr "كرات سمك مقلية"
+
+#, c-format
+msgid "From %s to %s"
+msgstr ""
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7587,6 +7611,9 @@ msgstr "لم تُصطد أي سمكة هذا الشهر بعد"
 msgid "No fish caught."
 msgstr "لم تُصطد أي سمكة."
 
+msgid "No fish this trip."
+msgstr ""
+
 msgid "No fish today."
 msgstr "لا سمك اليوم."
 
@@ -8248,6 +8275,10 @@ msgstr "آخ!"
 
 msgid "Ouch! Spiny!"
 msgstr "آخ! شائكة!"
+
+#, c-format
+msgid "Out from %s and back"
+msgstr ""
 
 msgid "Out of breath"
 msgstr "انقطع نفَسه"
@@ -11598,6 +11629,9 @@ msgstr "البطاقة التي يحصل عليها سينوي عند كل دا�
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "شخصيات A Husband Out of This World تنحني تحت العنوان"
 
+msgid "The catch"
+msgstr ""
+
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
 msgstr "رسوم المدينة"
@@ -12058,6 +12092,9 @@ msgstr "أطباق المدينة الخاصة. ويمكنك أخذ وجبة خ�
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
 msgstr "ترايانغل لافرز"
+
+msgid "The trip"
+msgstr ""
 
 msgid "The True King's blessing"
 msgstr "بركة الملك الحقيقي"

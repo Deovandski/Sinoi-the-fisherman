@@ -926,6 +926,10 @@ msgstr ""
 msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
+msgstr ""
+
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr ""
@@ -3322,6 +3326,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/ui/day_review_card.gd
+#: scripts/ui/trip_review_card.gd
 #, c-format
 msgid "%d fish caught"
 msgid_plural "%d fish caught"
@@ -3391,6 +3396,7 @@ msgid "%d m"
 msgstr ""
 
 #: scripts/backpack/backpack_view.gd
+#: scripts/ui/trip_review_card.gd
 #, c-format
 msgid "+%d more"
 msgstr ""
@@ -3406,6 +3412,13 @@ msgstr[1] ""
 #, c-format
 msgid "%d more today."
 msgid_plural "%d more today."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/trip_review_card.gd
+#, c-format
+msgid "%d night away"
+msgid_plural "%d nights away"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -4171,6 +4184,12 @@ msgstr ""
 msgid "End Lake Cup"
 msgstr ""
 
+#: scripts/debug_menu.gd
+#: scripts/ui/settings_panel.gd
+#: scripts/ui/trip_review_card.gd
+msgid "End of trip"
+msgstr ""
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr ""
@@ -4670,6 +4689,11 @@ msgstr ""
 msgid "Fishing"
 msgstr ""
 
+#: scripts/ui/trip_review_card.gd
+#, c-format
+msgid "Fishing at %s"
+msgstr ""
+
 #: scripts/backpack/gear.gd
 #, c-format
 msgid "Fishing here takes a %s, sold at %s."
@@ -5135,6 +5159,11 @@ msgstr ""
 
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
+msgstr ""
+
+#: scripts/ui/trip_review_card.gd
+#, c-format
+msgid "From %s to %s"
 msgstr ""
 
 #: scripts/ui/festival_notice.gd
@@ -8606,6 +8635,10 @@ msgstr ""
 msgid "No fish caught."
 msgstr ""
 
+#: scripts/ui/trip_review_card.gd
+msgid "No fish this trip."
+msgstr ""
+
 #: scripts/ui/day_review_card.gd
 msgid "No fish today."
 msgstr ""
@@ -9087,6 +9120,7 @@ msgstr ""
 #: scripts/ui/explain_dialog.gd
 #: scripts/ui/pointer_tip.gd
 #: scripts/ui/rumour_card.gd
+#: scripts/ui/trip_review_card.gd
 msgid "OK"
 msgstr ""
 
@@ -9394,6 +9428,11 @@ msgstr ""
 
 #: scripts/fight/modes/net_sweep.gd
 msgid "Ouch! Spiny!"
+msgstr ""
+
+#: scripts/ui/trip_review_card.gd
+#, c-format
+msgid "Out from %s and back"
 msgstr ""
 
 #: scripts/fight/modes/egua_gait.gd
@@ -13292,6 +13331,10 @@ msgstr ""
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr ""
 
+#: scripts/ui/trip_review_card.gd
+msgid "The catch"
+msgstr ""
+
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
 msgstr ""
@@ -13827,6 +13870,10 @@ msgstr ""
 
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
+msgstr ""
+
+#: scripts/ui/trip_review_card.gd
+msgid "The trip"
 msgstr ""
 
 #: scripts/sinoi_screen.gd

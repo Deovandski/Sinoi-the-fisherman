@@ -834,6 +834,9 @@ msgstr "ตัวแวววาว! บางตลาดจ่ายมาก�
 msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
 msgstr "การ์ดสั้นๆ ก่อนนอน: ปลาและลูกบอลของวันนี้ และสิ่งที่รออยู่พรุ่งนี้"
 
+msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
+msgstr ""
+
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "ซันบีสายพันธุ์เล็กๆ ธรรมดาที่อยู่แถวท่าเรือ: ปากหนาและตาโตเหมือนกัน แรงสู้ครึ่งเดียว และแทบไม่คุ้มขาย"
@@ -2954,6 +2957,11 @@ msgid_plural "%d more today."
 msgstr[0] "วันนี้อีก %d ชิ้น"
 
 #, c-format
+msgid "%d night away"
+msgid_plural "%d nights away"
+msgstr[0] ""
+
+#, c-format
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "ต้องนอนบนดาดฟ้า %d คืนกว่าจะถึง แล้วจึงตกปลา"
@@ -3582,6 +3590,9 @@ msgstr "ทะเลสาบเอนด์"
 msgid "End Lake Cup"
 msgstr "ถ้วยทะเลสาบเอนด์"
 
+msgid "End of trip"
+msgstr ""
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "เอนด์เลสบอยล์"
@@ -4004,6 +4015,10 @@ msgid "Fishing"
 msgstr "ตกปลา"
 
 #, c-format
+msgid "Fishing at %s"
+msgstr ""
+
+#, c-format
 msgid "Fishing here takes a %s, sold at %s."
 msgstr "ตกปลาที่นี่ต้องใช้%s ขายที่%s"
 
@@ -4413,6 +4428,10 @@ msgstr "ไข่วิงกาสดดองหนึ่งปีด้วย
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
 msgstr "ลูกชิ้นปลาทอด"
+
+#, c-format
+msgid "From %s to %s"
+msgstr ""
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7347,6 +7366,9 @@ msgstr "เดือนนี้ยังไม่ได้ปลาเลย"
 msgid "No fish caught."
 msgstr "ไม่ได้ปลาเลย"
 
+msgid "No fish this trip."
+msgstr ""
+
 msgid "No fish today."
 msgstr "วันนี้ไม่ได้ปลา"
 
@@ -7993,6 +8015,10 @@ msgstr "โอ๊ย!"
 
 msgid "Ouch! Spiny!"
 msgstr "โอ๊ย! หนาม!"
+
+#, c-format
+msgid "Out from %s and back"
+msgstr ""
 
 msgid "Out of breath"
 msgstr "หมดแรง"
@@ -11293,6 +11319,9 @@ msgstr "การ์ดที่ซีนอยได้ทุกวง: โร�
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "ตัวละครจาก A Husband Out of This World โค้งคำนับใต้ชื่อเรื่อง"
 
+msgid "The catch"
+msgstr ""
+
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
 msgstr "ค่าธรรมเนียมเมือง"
@@ -11753,6 +11782,9 @@ msgstr "อาหารประจำเมือง มีของว่า�
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
 msgstr "ไทรแองเกิลเลิฟเวอร์ส"
+
+msgid "The trip"
+msgstr ""
 
 msgid "The True King's blessing"
 msgstr "พรของราชาที่แท้จริง"
