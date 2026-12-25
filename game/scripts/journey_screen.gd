@@ -804,6 +804,7 @@ func _arrive() -> void:
 	_save.location = goal
 	_save.play.journey = {}
 	ForwayEscort.done(_save)   # issue #968
+	DayLedger.end_trip(_save)   # the map shows the end of trip card
 	SaveManager.save_local()
 	_t = 0.0
 	_at = 0 if goal == str(_trip.from) else int(_trip.circles) + 1

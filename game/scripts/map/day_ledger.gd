@@ -21,12 +21,26 @@ extends RefCounted
 ##
 ## Every new day closes the last one (fishing through sunrise too), but only
 ## a night's sleep shows the card.
+##
+## A trip has a card of its own, the end of trip: a fishing trip or the road
+## between towns, from the pearls he paid to set out to the last fish or the
+## last circle. Its nights (on deck, a camp, a road inn) leave no day in
+## review: that card used to wait until he was back and then told of a day
+## before the trip was over. `play.ledger.trip` is the trip under way:
+## {"kind" ("fishing" or "road"), "place", "spot", "water", "day", "minute"
+## (when he set out), "in", "out", "debt", "caught" (CatchLog.total() then)}.
+##
+##   DayLedger.start_trip(save, "road", here)   # before he pays: Trip.start, Travel.go
+##   DayLedger.end_trip(save)              # Trip.end, the road's end: the card is due
+##   DayLedger.take_due()                  # the cards waiting, in order
 
 ## The last day's review (close_day).
 static var last := {}
 ## The card to show at the next chance (Bedtime, or the map for a night
 ## without the bedtime scene): the last day's review, {} once shown.
 static var pending := {}
+## The end of trip card to show at the next chance, {} once shown.
+static var trip_pending := {}
 
 
 static func state(save: Dictionary) -> Dictionary:
@@ -51,10 +65,21 @@ static func count(save: Dictionary) -> void:
 	var now := int(save.get("pearls", 0))
 	var change := now - int(s.get("last", now))
 	if change > 0:
-		s["in"] = int(s.get("in", 0)) + change
+		_add(s, "in", change)
 	elif change < 0:
-		s["out"] = int(s.get("out", 0)) - change
+		_add(s, "out", -change)
 	s["last"] = now
+
+
+## Pearls into the day's total, and the trip's while he's on one.
+static func _add(s: Dictionary, key: String, pearls: int) -> void:
+	s[key] = int(s.get(key, 0)) + pearls
+	if on_trip(s):
+		s.trip[key] = int(s.trip.get(key, 0)) + pearls
+
+
+static func on_trip(s: Dictionary) -> bool:
+	return s.get("trip") is Dictionary and not (s.trip as Dictionary).is_empty()
 
 
 ## Whether the player wants the card (Settings › Day in review; the card's
@@ -69,6 +94,17 @@ static func set_wanted(save: Dictionary, on: bool) -> void:
 	save.settings["day_review"] = on
 
 
+## The same for the end of trip card.
+static func trip_wanted(save: Dictionary) -> bool:
+	return bool(save.get("settings", {}).get("trip_review", true))
+
+
+static func set_trip_wanted(save: Dictionary, on: bool) -> void:
+	if typeof(save.get("settings")) != TYPE_DICTIONARY:
+		save["settings"] = {}
+	save.settings["trip_review"] = on
+
+
 ## The day ends: its review (kept in `last`), and the day's money starts over.
 static func close_day(save: Dictionary) -> Dictionary:
 	count(save)
@@ -79,16 +115,107 @@ static func close_day(save: Dictionary) -> Dictionary:
 	return last
 
 
-## He slept: the last day's card is due, when the player wants it.
+## He slept: the last day's card is due, when the player wants it. Not for a
+## night on a trip: its days are in the end of trip card.
 static func slept(save: Dictionary) -> void:
-	pending = last if wanted(save) else {}
+	pending = last if wanted(save) and not on_trip(state(save)) else {}
 
 
-## Takes the waiting card ({} when there's none).
+## Takes the waiting day in review ({} when there's none).
 static func take() -> Dictionary:
 	var r := pending
 	pending = {}
 	return r
+
+
+## Nothing waits any more: a new game, or a new trip (a card left over from
+## before it would tell of the wrong days).
+static func forget() -> void:
+	pending = {}
+	trip_pending = {}
+
+
+## He sets out, before he pays: what the trip brings and costs counts from here.
+static func start_trip(save: Dictionary, kind: String, place: String, spot := "", water := "") -> void:
+	if not save.has("play"):
+		return
+	forget()
+	count(save)
+	state(save)["trip"] = {"kind": kind, "place": place, "spot": spot, "water": water,
+		"day": int(save.play.get("day", 1)), "minute": TimeKeeper.minute(save),
+		"in": 0, "out": 0, "debt": owed(save), "caught": CatchLog.total(save)}
+
+
+## The trip is over: its card is due, when the player wants it and something
+## happened on it (he didn't turn straight back). Nothing without a trip. The
+## map calls it too, for a trip that stopped some other way (the sharks came,
+## or the game was closed while he fished).
+static func end_trip(save: Dictionary) -> void:
+	if not save.has("play") or not on_trip(state(save)):
+		return
+	count(save)
+	var r := trip_review(save)
+	var idle: bool = int(r.fish) == 0 and int(r.nights) == 0 \
+			and is_equal_approx(float(state(save).trip.get("minute", 0.0)), TimeKeeper.minute(save))
+	state(save).erase("trip")
+	trip_pending = r if trip_wanted(save) and not idle else {}
+
+
+## Is a card waiting?
+static func due() -> bool:
+	return not pending.is_empty() or not trip_pending.is_empty()
+
+
+## The cards waiting, in the order to show them: [{"trip": bool, "review"}].
+## When both wait (he went straight from the trip to bed), the day in review
+## already tells all of a trip that began and ended that day.
+static func take_due() -> Array:
+	var out := []
+	var trip := trip_pending
+	var day := take()
+	trip_pending = {}
+	if not trip.is_empty() and (day.is_empty() or int(trip.nights) > 0):
+		out.append({"trip": true, "review": trip})
+	if not day.is_empty():
+		out.append({"trip": false, "review": day})
+	return out
+
+
+## The trip so far: {"kind", "place", "spot", "water", "to" (where he is),
+## "day", "until", "nights", "fish" (how many caught), "best" (as in
+## review()), "kinds" ([[fish id, how many], ..], the most caught first),
+## "in", "out", "debt_was", "debt"}.
+static func trip_review(save: Dictionary) -> Dictionary:
+	var t: Dictionary = state(save).get("trip", {})
+	var day := int(save.play.get("day", 1))
+	var fish := maxi(CatchLog.total(save) - int(t.get("caught", 0)), 0)
+	var log: Array = save.get("catches", [])
+	var best: Dictionary = {}
+	var counts := {}
+	for c in log.slice(maxi(log.size() - fish, 0)):
+		var id := str(c.get("fish", ""))
+		counts[id] = int(counts.get(id, 0)) + 1
+		if best.is_empty() or _better(c, best):
+			best = c
+	var kinds := counts.keys().map(func(id): return [id, counts[id]])
+	kinds.sort_custom(func(a, b): return int(a[1]) > int(b[1]) or (int(a[1]) == int(b[1]) and str(a[0]) < str(b[0])))
+	return {
+		"kind": str(t.get("kind", "fishing")),
+		"place": str(t.get("place", "")),
+		"spot": str(t.get("spot", "")),
+		"water": str(t.get("water", "")),
+		"to": str(save.get("location", "")),
+		"day": int(t.get("day", day)),
+		"until": day,
+		"nights": day - int(t.get("day", day)),
+		"fish": fish,
+		"best": best,
+		"kinds": kinds,
+		"in": int(t.get("in", 0)),
+		"out": int(t.get("out", 0)),
+		"debt_was": int(t.get("debt", 0)),
+		"debt": owed(save),
+	}
 
 
 ## A new day begins (after the night's interest): what he owes now is
@@ -136,6 +263,8 @@ static func _better(a: Dictionary, b: Dictionary) -> bool:
 static func tomorrow(save: Dictionary, day: int) -> Array:
 	var out: Array = []
 	for q in Quests.tracked(save):
+		if str(q.state) != Quests.OPEN:
+			continue   # a done first step stays tracked (#855), but there's nothing left to do on it
 		var v := Quests.view(save, q)
 		var p: Array = v.get("progress", [])
 		var title := str(v.get("title", ""))

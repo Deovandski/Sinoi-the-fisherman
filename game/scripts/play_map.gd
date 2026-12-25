@@ -111,6 +111,9 @@ func _ready() -> void:
 	if not (SaveManager.data.play.get("journey", {}) as Dictionary).is_empty():
 		get_tree().change_scene_to_file.call_deferred(JourneyScreen.SCENE)
 		return
+	# On the map he's on no trip: one that stopped some other way (the sharks
+	# came, or the game was closed while he fished) ends here, for its card.
+	DayLedger.end_trip(SaveManager.data)
 	# Five days without sleep (crafting, resting until dusk): he collapses (#814).
 	if Awake.collapses(SaveManager.data):
 		get_tree().change_scene_to_file.call_deferred(CollapseScreen.SCENE)
@@ -383,11 +386,13 @@ func _ready() -> void:
 		_build_popup()
 		_place_popup()
 		_lift_fade.call_deferred()
-	# Back from a section of the market: its menu again.
-	if MarketMenu.reopen:
-		MarketMenu.reopen = false
-		if Market.has_market(_map.here):
-			_open_market_menu.call_deferred()
+	# Back from a section of the market: its menu again, unless a card waits
+	# (his first fish, then Market): the menu opens as it closes.
+	var market := MarketMenu.reopen and Market.has_market(_map.here)
+	MarketMenu.reopen = false
+	if market and not DayLedger.due():
+		market = false
+		_open_market_menu.call_deferred()
 	# Forway's word on his loan: a notice, the guards, or the contract
 	# fulfilled (issue #327). It comes before anything else on the map.
 	if ForwayDebt.notice(SaveManager.data) != "":
@@ -402,12 +407,19 @@ func _ready() -> void:
 	if ItanemaCare.needs_intro(SaveManager.data):
 		_itanema_intro.call_deferred()
 		return
-	# The day in review (#937), after a night with no bedtime scene (the
-	# deck, a camp on the road): yesterday's card first.
-	var review := DayLedger.take()
-	if not review.is_empty():
-		DayReviewCard.show_for(self, review, SaveManager.data)
-		return
+	# Back from fishing or the road: the end of trip card. And the day in
+	# review (#937) after a night with no bedtime scene (he collapsed). The
+	# rest of the news comes as they close.
+	DayReviewCard.show_due(self, SaveManager.data, func():
+		if market:
+			_open_market_menu.call_deferred()
+		else:
+			_news())
+
+
+## What's new as the map opens, one thing at a time: a competition's result,
+## a heads-up, a merchant's offer.
+func _news() -> void:
 	# A fishing competition he took part in is over: where he placed (#725).
 	var result := Competitions.due_result(SaveManager.data)
 	if not result.is_empty():

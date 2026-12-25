@@ -836,6 +836,9 @@ msgstr "Um brilhante! Alguns mercados pagam mais pela aparência."
 msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
 msgstr "Um cartão curto antes de dormir: os peixes e as bolas do dia, e o que vem amanhã."
 
+msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
+msgstr ""
+
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "Um parente pequeno e sem graça do Sanbi que vive nos cais: os mesmos lábios grandes e olhos, metade da briga, e quase não vale a venda."
@@ -2980,6 +2983,12 @@ msgstr[0] "Mais %d hoje."
 msgstr[1] "Mais %d hoje."
 
 #, c-format
+msgid "%d night away"
+msgid_plural "%d nights away"
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "%d noite no convés para chegar lá, antes de pescar."
@@ -3620,6 +3629,9 @@ msgstr "End Lake"
 msgid "End Lake Cup"
 msgstr "Copa do End Lake"
 
+msgid "End of trip"
+msgstr ""
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "Endlessboil"
@@ -4043,6 +4055,10 @@ msgid "Fishing"
 msgstr "Pesca"
 
 #, c-format
+msgid "Fishing at %s"
+msgstr ""
+
+#, c-format
 msgid "Fishing here takes a %s, sold at %s."
 msgstr "Pescar aqui exige um %s, vendido em %s."
 
@@ -4452,6 +4468,10 @@ msgstr "Ovos frescos de Winga em conserva por um ano com os temperos de Wingares
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
 msgstr "Bolinhos de peixe fritos"
+
+#, c-format
+msgid "From %s to %s"
+msgstr ""
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7395,6 +7415,9 @@ msgstr "Nenhum peixe pescado este mês ainda"
 msgid "No fish caught."
 msgstr "Nenhum peixe pescado."
 
+msgid "No fish this trip."
+msgstr ""
+
 msgid "No fish today."
 msgstr "Nenhum peixe hoje."
 
@@ -8044,6 +8067,10 @@ msgstr "Ai!"
 
 msgid "Ouch! Spiny!"
 msgstr "Ai! Espinhos!"
+
+#, c-format
+msgid "Out from %s and back"
+msgstr ""
 
 msgid "Out of breath"
 msgstr "Sem fôlego"
@@ -11354,6 +11381,9 @@ msgstr "A carta que Sinoi recebe em cada círculo: uma pousada da estrada, uma f
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "O elenco de A Husband Out of This World, curvando-se sob o título"
 
+msgid "The catch"
+msgstr ""
+
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
 msgstr "A taxa da cidade"
@@ -11814,6 +11844,9 @@ msgstr "Os pratos típicos da cidade. Dá para levar um lanche."
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
 msgstr "Os Triangle Lovers"
+
+msgid "The trip"
+msgstr ""
 
 msgid "The True King's blessing"
 msgstr "A bênção do True King"

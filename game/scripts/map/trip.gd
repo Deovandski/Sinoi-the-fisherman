@@ -91,6 +91,7 @@ static func begin_game(save: Dictionary) -> void:
 	save.play = new_play()
 	save.play.merge(kept, true)
 	save.location = Travel.start()
+	DayLedger.forget()   # no card from the game before
 	Achievements.add_to_set(save, "places", Travel.start())
 
 
@@ -245,6 +246,8 @@ static func start(save: Dictionary, place: String, fishing: Dictionary) -> Dicti
 	var cost := fee_for(place, fishing)
 	if int(save.get("pearls", 0)) < cost:
 		return {"ok": false, "reason": "pearls", "outcome": ""}
+	# What the trip brings and costs, its days at sea too, for its card at the end.
+	DayLedger.start_trip(save, "fishing", place, str(fishing.get("spot", "")), str(fishing.get("water", "")))
 	save.pearls = int(save.pearls) - cost
 	var water := str(fishing.get("water", "")) if str(fishing.get("kind", "")) == "ocean" else ""
 	if water != "":
@@ -288,6 +291,7 @@ static func spend_energy(save: Dictionary) -> int:
 static func end(save: Dictionary) -> void:
 	save.play.trip = {}
 	Crafting.trip_over(save)   # the Rakuja gel wears off (issue #351)
+	DayLedger.end_trip(save)   # the end of trip card
 
 
 ## Sleep: energy back to full, a new day, and the loans' interest. Returns ""

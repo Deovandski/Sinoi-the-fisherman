@@ -19,7 +19,7 @@ signal changed
 signal message(text: String)
 
 const FORMAT := "sinoi-save"
-const VERSION := 102
+const VERSION := 103
 ## Imports only (the game's own save has no limit). 32 MB is far beyond any
 ## real save, and a wrong file (a video, say) is turned away by its size before
 ## it's read (issue #134; it was 1 MB; checked before reading since #636).
@@ -77,6 +77,8 @@ static func default_data() -> Dictionary:
 			"battery_saver": false,
 			# The day in review before bed (issue #937). On by default.
 			"day_review": true,
+			# The end of trip card, after fishing or the road. On by default.
+			"trip_review": true,
 			# The home screen's song (issue #953): "" plays it by vibe.
 			"home_song": "",
 		},

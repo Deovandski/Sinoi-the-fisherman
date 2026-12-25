@@ -131,7 +131,8 @@ func show_group(id: String) -> void:
 			box.add_child(_access_row("one_hand", tr("One-hand play"), tr("On a touch screen, the CPU plays the second finger in two-finger games.")))
 			box.add_child(_access_row("left_handed", tr("Left-handed layout"), tr("Sliders and side buttons in the mini-games move to the other side.")))
 			box.add_child(_access_row("large_text", tr("Larger text"), tr("Every text a size up, from the next screen on.")))
-			box.add_child(_day_review_row())
+			box.add_child(_review_row(tr("Day in review"), tr("A short card before bed: the day's fish and balls, and what tomorrow holds."), DayLedger.wanted, DayLedger.set_wanted))
+			box.add_child(_review_row(tr("End of trip"), tr("A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."), DayLedger.trip_wanted, DayLedger.set_trip_wanted))
 		"wardrobe":
 			_wardrobe_rows()
 		"save":
@@ -635,9 +636,10 @@ static func offset_text(ms: int) -> String:
 	return TranslationServer.translate("%s ms") % (("+%d" % ms) if ms > 0 else str(ms))
 
 
-## The day in review before bed (issue #937): on by default; the card's own
-## "Don't show again" turns it off. Kept in the save's settings.
-func _day_review_row() -> VBoxContainer:
+## The day in review before bed (issue #937) and the end of trip card: on by
+## default; each card's own "Don't show again" turns it off. Kept in the
+## save's settings, read by `wanted` and written by `set_wanted`.
+func _review_row(title: String, about: String, wanted: Callable, set_wanted: Callable) -> VBoxContainer:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 1)
 	var flip := UiParts.small_button("", func(): pass)
@@ -645,16 +647,16 @@ func _day_review_row() -> VBoxContainer:
 	var sm := get_node_or_null("/root/SaveManager")
 	var save: Dictionary = sm.data if sm != null else {"settings": {}}
 	var show := func(now: bool) -> void:
-		flip.text = "%s: %s" % [tr("Day in review"), _on_off(now)]
-	flip.set_pressed_no_signal(DayLedger.wanted(save))
-	show.call(DayLedger.wanted(save))
+		flip.text = "%s: %s" % [title, _on_off(now)]
+	flip.set_pressed_no_signal(wanted.call(save))
+	show.call(wanted.call(save))
 	flip.toggled.connect(func(now: bool):
-		DayLedger.set_wanted(save, now)
+		set_wanted.call(save, now)
 		_save()
 		Sound.play("ui_tap")
 		show.call(now))
 	col.add_child(flip)
-	col.add_child(label(tr("A short card before bed: the day's fish and balls, and what tomorrow holds."), 7, Color("9fc3d6"), true))
+	col.add_child(label(about, 7, Color("9fc3d6"), true))
 	return col
 
 

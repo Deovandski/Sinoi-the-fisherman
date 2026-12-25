@@ -834,6 +834,9 @@ msgstr "闪亮的一条！有些市场会因为它的外表多付钱。"
 msgid "A short card before bed: the day's fish and balls, and what tomorrow holds."
 msgstr "睡前的小卡片：当天的鱼和球，以及明天有什么。"
 
+msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
+msgstr ""
+
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
 msgstr "桑比的一个小而普通的分支，住在码头边：一样的大嘴唇和大眼睛，只有一半的劲，几乎不值得卖。"
@@ -2954,6 +2957,11 @@ msgid_plural "%d more today."
 msgstr[0] "今天还能交%d件。"
 
 #, c-format
+msgid "%d night away"
+msgid_plural "%d nights away"
+msgstr[0] ""
+
+#, c-format
 msgid "%d night on deck to get there, before he fishes."
 msgid_plural "%d nights on deck to get there, before he fishes."
 msgstr[0] "要在甲板上过 %d 夜才能到那里，然后才能钓鱼。"
@@ -3582,6 +3590,9 @@ msgstr "恩德湖"
 msgid "End Lake Cup"
 msgstr "恩德湖杯"
 
+msgid "End of trip"
+msgstr ""
+
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
 msgstr "恩德莱斯博伊尔"
@@ -4004,6 +4015,10 @@ msgid "Fishing"
 msgstr "钓鱼"
 
 #, c-format
+msgid "Fishing at %s"
+msgstr ""
+
+#, c-format
 msgid "Fishing here takes a %s, sold at %s."
 msgstr "在这里钓鱼需要%s，在%s有卖。"
 
@@ -4413,6 +4428,10 @@ msgstr "新鲜的温加蛋，用温加雷斯特特有的调料腌一年。"
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
 msgstr "炸鱼丸"
+
+#, c-format
+msgid "From %s to %s"
+msgstr ""
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7347,6 +7366,9 @@ msgstr "本月还没钓到鱼"
 msgid "No fish caught."
 msgstr "没钓到鱼。"
 
+msgid "No fish this trip."
+msgstr ""
+
 msgid "No fish today."
 msgstr "今天没有鱼。"
 
@@ -7993,6 +8015,10 @@ msgstr "哎哟！"
 
 msgid "Ouch! Spiny!"
 msgstr "哎哟！有刺！"
+
+#, c-format
+msgid "Out from %s and back"
+msgstr ""
 
 msgid "Out of breath"
 msgstr "喘不过气"
@@ -11293,6 +11319,9 @@ msgstr "西诺伊在每个圆圈拿到的卡片：路边旅店、主路上的篝
 msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "《A Husband Out of This World》的角色们在标题下鞠躬"
 
+msgid "The catch"
+msgstr ""
+
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
 msgstr "城市费"
@@ -11753,6 +11782,9 @@ msgstr "城里的特色菜。小吃可以带走。"
 #. data/road_events.json: standing.factions.triangle_lovers.name (a faction from the World Lore, as in Factions.md)
 msgid "The Triangle Lovers"
 msgstr "特赖安格尔洛弗斯"
+
+msgid "The trip"
+msgstr ""
 
 msgid "The True King's blessing"
 msgstr "真王的祝福"

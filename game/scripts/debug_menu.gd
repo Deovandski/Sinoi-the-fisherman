@@ -276,6 +276,12 @@ func _story_group() -> void:
 	_column.add_child(_small(tr("The day in review, then bed"), func():
 		DayLedger.pending = DayLedger.review(SaveManager.data)
 		Bedtime.start(self, Inn.HOME, StoryPreview.BACK)))
+	# The end of trip card, as if everything in this save were one trip.
+	_column.add_child(_small(tr("End of trip"), func():
+		var copy: Dictionary = SaveManager.data.duplicate(true)
+		DayLedger.start_trip(copy, "fishing", str(copy.get("location", Travel.start())))
+		DayLedger.state(copy).trip.merge({"day": 1, "caught": 0}, true)
+		TripReviewCard.show_trip(self, DayLedger.trip_review(copy))))
 	_column.add_child(_story(tr("The sharks' threat (Winga mail)"), "res://scenes/itanema.tscn", "threat"))
 	_column.add_child(_story(tr("The taking at night, then game over"), "res://scenes/itanema.tscn", "ending"))
 	_column.add_child(_story(tr("Winga mail: Sinoi asks a loan shark for more time"), WingaMailScreen.SCENE, "send"))

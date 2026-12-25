@@ -23,12 +23,12 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 - **What a new game keeps** (issue #726): the save is one file for the player, and a game over doesn't empty it. "Start again" keeps the achievements, the Journal (`journal`), his XP, level and skills (`play.progress`) and the merchants' hearts (`play.hearts`); everything else starts over. They live in the same file, so Export, Import and (later) cloud saves carry them too. An older save that starts fresh (above) loses them, like everything else, until the Official Alpha. Settings › Save has two resets (Deovandski: "Let's have a soft reset and hard reset. Soft reset basically resets the save as if it is a instant game over"): **Soft reset** starts a new game the same way (`SaveManager.soft_reset()`), **Hard reset** empties the whole save (`SaveManager.reset()`). A game loaded from Dev Mode's ready-made saves keeps nothing (Deovandski: "Dev mode games require a full fresh start (Hard reset) once one of its saves are loaded"): its Start again and its soft reset clear the whole save too (`play.ready_made`, `DevMode.ready_made()`).
 - **From the Official Alpha on:** saves carry over every update. Changes must be additive and always migrate (`_migrate()` comes back then, with tests from the alpha's format on); the work turns to playtesting, bug hunting and players' feedback.
 
-## Version 102 (current)
+## Version 103 (current)
 
 ```json
 {
   "format": "sinoi-save",
-  "version": 102,
+  "version": 103,
   "game_version": "0.2",
   "created_at": "2026-11-08T13:00:00",
   "updated_at": "2026-11-08T13:05:12",
@@ -90,6 +90,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
     "language": "",
     "battery_saver": false,
     "day_review": true,
+    "trip_review": true,
     "home_song": ""
   },
   "playtest": {
@@ -165,7 +166,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `play.quests` | object | The Quests list in the Journal (issue #723; since version 62). `list`: each quest's `id`, `kind` (`contract`, the stranger's blood contract; `achievement`, a step toward the achievement `ach`; `rumour`, word on the road of a legendary `fish` seen at `place`, holding until day `until`, since version 65, #828, and `from`, where Sinoi heard it: `road`, `inn` or `meal`, since version 86, #728, or `finger`, when Perderhora pointed the way, #1090 (missing means the road); `intro`, a step of the intro quest line, `step` from `data/intro_quests.json`, its `stage`, done once its counter passes `base` or the game reports it (`happened`), since version 77, #887; it was `first` from version 66, #840). The quests also keep `intro`: `stage` (the last stage handed out) and `end` (the end card was shown), `state` (`open`, `done` or `failed`), `tracked` (shown on the world map and the fishing screen; at most 5 open ones, since version 64, #826), `news` (true until the player has looked at the list), `day` (the game day it was added) and the kind's own fields (a contract's `amount`, `due` and, once kept, `back`). `next`: the next id. Missing means no quests. |
 | `play.competitions` | object | Fishing competitions he took part in (issue #725, `data/competitions.json`; since version 87), by competition id, for the year he last fished one: `year` (the Vraki year it was held in), `count` (fish caught there and then), `kinds` (the fish ids), `biggest` (cm), `first` (the world's minutes after sunrise his first fish was landed; -1 for none), `legend` (a legend landed), and once told on the map: `told`, `rank` (1 to 3, 4 for no ribbon) and `prize` (pearls paid). Missing means none. |
 | `play.ribbons` | array | His placings in the top three of fishing competitions, oldest first (issue #725; since version 87): each `id` (the competition), `year` and `rank` (1 to 3). The Journal's Ribbons card shows them. Missing means none. |
-| `play.ledger` | object | The day in review (issue #937, `DayLedger`; since version 90): `in` and `out`, the pearls the purse gained and lost today (counted each time the game is saved and at dawn), `last`, the purse when it was last counted, and `debt`, what he owed (Forway and every loan shark) when the day began. `in` and `out` start over at dawn. Missing means a fresh count from now. |
+| `play.ledger` | object | The day in review (issue #937, `DayLedger`; since version 90): `in` and `out`, the pearls the purse gained and lost today (counted each time the game is saved and at dawn), `last`, the purse when it was last counted, and `debt`, what he owed (Forway and every loan shark) when the day began. `in` and `out` start over at dawn. Since version 103, `trip`: the trip under way, for the end of trip card, there only while he's on one: `kind` (`fishing` or `road`, between towns), `place` (where he set out), `spot` and `water` (a fishing trip's), `day` and `minute` (when he set out), `in` and `out` (the trip's pearls so far), `debt` (what he owed then) and `caught` (how many fish he had caught in this game by then). Missing means a fresh count from now. |
 | `play.lines` | object | Lines (or pots) set from a boat, to run on a later trip (issue #737, `Lines`, `trips.json` › `lines`; since version 88), by `place|spot`: `set` (the day it was set) and, since version 89, `bait` (the bait it took from the hook, issue #938; missing for none). It can be run from the next day for 3 days; after that the catch has rotted (only junk). Gone once run, or lost if it snaps. Missing means none. |
 | `play.science` | object | Forway's scientist (issue #721; since version 61): the ids of this month's requests already handed over, under the month's key (`"1024-Asa"`). Only the current month is kept. Missing means none. |
 | `play.standing` | object | Standing on the road (issue #969, `Factions`; since version 98): points with `forway` and `wozens` (road choices, and Forway loans paid in time or called in), every 3 a heart, up to 5. Since version 101 (issue #983), every faction of the lore map too, by its key in `road_events.json` › `standing` › `factions` (`bagarisa`, `beer_balls`, `black_magina`, `black_sapphires`, `fallen_tree`, `hidden_soreno`, `pps`, `red_winga`, `triangle_lovers`, `wood_people_guild`): a faction he has met is there, at 0 if he earned nothing. The Cruros' standing is `play.cruro_hearts`. Missing means none. |
@@ -192,6 +193,7 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | `settings.battery_saver` | bool | Battery saver: at most 60 frames a second (Settings; issue #451). Off (`false`) by default and when missing. |
 | `settings.home_song` | string | The home screen's song (issue #953; Settings › Sounds › Home screen song): a track id from `game/data/music.json` the player has heard, or `""` (by vibe, the default and when missing). |
 | `settings.day_review` | bool | The day in review before bed (issue #937; Settings › Accessibility › Day in review, or the card's "Don't show again"). On (`true`) by default and when missing. |
+| `settings.trip_review` | bool | The end of trip card, back from fishing or off the road (since version 103; Settings › Accessibility › End of trip, or the card's "Don't show again"). On (`true`) by default and when missing. |
 | `playtest.fight_modes` | object | Fight-box test results, keyed by mode id (`game/data/fight_modes.json`). Only modes that were played or rated appear. |
 | `….fight_modes.<id>.difficulty` | int | The mode's difficulty slider level, 0 (easy) to 10 (hard); 5 is the middle. |
 | `….fight_modes.<id>.levels` | object | Results per difficulty level, keyed by the level as a string (`"0"` to `"10"`). |
@@ -308,10 +310,11 @@ Decided by Deovandski, 2026-11-22, and changed on 2026-12-02, 2026-12-11 and 202
 | 100 | `play.home` gains `shelf`: the treasure shelf at home (issue #960). |
 | 101 | `play.standing`: every faction on the lore map, and the ones he has met (issue #983). |
 | 102 | `play.journey` gains `step` and `extra` (what's left of the circle he's on, so closing the game skips neither its event nor its night); `play.water_read` (the spots whose water was read today). |
+| 103 | `play.ledger` gains `trip` (the trip under way: where and when he set out, and the pearls in and out since), and `settings.trip_review`: the end of trip card. |
 
 ## Import rules
 
-- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (102). A picked file over the limit is turned away by its size, before it's read (issue #636).
+- Must parse as a JSON object, under 32 MB (imports only, issue #134: the game's own local save has no size limit, so a long game is never thrown away; 32 MB is about 200,000 catches), with `format` = `sinoi-save` and a `version` from 1 to the current version (103). A picked file over the limit is turned away by its size, before it's read (issue #636).
 - Missing keys are filled with defaults. Values of the wrong type fall back to the default. Unknown keys are kept, so newer fields survive a round trip through an older build of the same version.
 - A rejected import leaves the current save untouched.
 - The local save is written safely (issue #636): to `user://save.json.tmp` first, then the save before it becomes `user://save.bak.json` and the new one takes the name `user://save.json`. The app closed halfway through leaves the last good save, never a half-written one. It's compact JSON (no indents); an export stays indented for people to read.

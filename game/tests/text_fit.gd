@@ -219,6 +219,13 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			await _popup(code, "main › The day in review", DayReviewCard.show_for(screen, busy))
 			var quiet := {"day": 3, "fish": 0, "best": {}, "in": 0, "out": 0, "debt_was": 0, "debt": 0, "tomorrow": []}
 			await _popup(code, "main › The day in review (quiet)", DayReviewCard.show_for(screen, quiet))
+			# The end of trip card: days at sea with a big haul, the road, and nothing caught.
+			var haul := {"kind": "fishing", "place": "Waterfall", "to": "Waterfall", "day": 46, "until": 49, "nights": 3, "fish": 23, "best": {"fish": "magatum", "quality": 3, "size_cm": 142.5},
+				"kinds": [["hash_magatum", 9], ["magatum", 6], ["bagnazu", 4], ["karkoi", 2], ["sabala", 1], ["sanbi", 1]], "in": 18273, "out": 640, "debt_was": 250, "debt": 1250}
+			await _popup(code, "main › End of trip", TripReviewCard.show_trip(screen, haul))
+			var road := {"kind": "road", "place": "Sanbi", "to": "Waterfall", "day": 46, "until": 52, "nights": 6, "fish": 0, "best": {}, "kinds": [], "in": 120, "out": 640, "debt_was": 0, "debt": 0}
+			await _popup(code, "main › End of trip (the road)", TripReviewCard.show_trip(screen, road))
+			await _popup(code, "main › End of trip (nothing caught)", TripReviewCard.show_trip(screen, haul.merged({"fish": 0, "kinds": [], "nights": 0, "until": 46, "in": 0}, true)))
 			await _popup(code, "main › Report issue after a crash", ReportPanel.show_for(screen, true))
 			screen.call("_older_save_notice")   # issue #514
 			await _frames()
