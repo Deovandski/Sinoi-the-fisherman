@@ -340,8 +340,10 @@ func _test_view() -> void:
 ## Wide screens (issue #532): the place panel docks on the right, the map
 ## stops at it, and the controller's tabs and d-pad hops work.
 ## Issue #606: on a wide screen, coming from home, the panel slides in with
-## the zoom: no empty column beside the zoomed-out map.
+## the zoom: no empty column beside the zoomed-out map. (The panel is a town
+## without a picture's; the strip's way in is in town_strip.tscn.)
 func _test_dock_slides_in() -> void:
+	CityViews.off = true
 	var save := root.get_node("/root/SaveManager")
 	var real_path: String = save.save_path
 	save.save_path = "user://test_docked_save.json"
@@ -364,6 +366,7 @@ func _test_dock_slides_in() -> void:
 	_check(is_equal_approx(screen._map.offset_right, -(screen.POPUP_W + 4.0)) and is_equal_approx(screen._popup.position.x, roundf(screen.size.x - screen.POPUP_W - 2.0)), "after the zoom the panel is docked")
 	screen.queue_free()
 	await process_frame
+	CityViews.off = false
 	save.save_path = real_path
 
 
@@ -413,25 +416,15 @@ func _test_docked() -> void:
 			_check(screen._away() and screen.go_back() and screen._tab == "place", "back on the world tab returns to his town's panel")
 			screen.set_tab("world")
 			_check(screen.uses_shoulders, "the map claims the shoulders")
-			# #836: R1 goes world, place, Sinoi and round; the travel reel turns
-			# on the triggers only on the place tab; the Sinoi tab's battery
-			# opens his panel.
-			for id in Travel.places():
-				var place := str(id) if typeof(id) == TYPE_STRING else str(id.get("id", ""))
-				if place != "Sanbi":
-					screen.select_place(place)
-					if screen._reel != null:
-						break
-			await process_frame
-			var reel: ReelPicker = screen._reel
-			_check(reel != null and not reel.triggers, "on the world tab the travel reel doesn't take the triggers")
+			# #836: R1 goes world, place, Sinoi and round; with another place in
+			# the strip there's no place tab.
 			screen._input(r1)
-			_check(screen._tab == "place" and reel.triggers, "on the place tab it does")
 			screen._input(r1)
-			_check(screen._tab == "sinoi" and not reel.triggers, "R1 again: the Sinoi tab, and the reel lets go of the triggers")
-			_check(screen._battery.has_focus(), "his battery card takes focus")
+			_check(screen._tab == "sinoi" and screen._battery.has_focus(), "R1 twice: the Sinoi tab, on his battery card")
 			screen._input(r1)
 			_check(screen._tab == "world", "and round to the world tab")
+			screen.select_place("Forway")
+			_check(screen.strip_on() and not screen._popup.visible and not screen.docked(), "another place shows in the strip, and the panel goes")
 			var l1 := InputEventJoypadButton.new()
 			l1.button_index = JOY_BUTTON_LEFT_SHOULDER
 			l1.pressed = true
@@ -515,11 +508,13 @@ func _test_edge_lands() -> void:
 	await process_frame
 	screen.select_place("newland")
 	await process_frame
-	var texts: Array = screen._popup.find_children("*", "Label", true, false).map(func(l): return str(l.text))
+	screen._open_card(true)
+	await process_frame
+	var texts: Array = screen._card.find_children("*", "Label", true, false).map(func(l): return str(l.text))
 	_check(texts.any(func(t): return str(t).begins_with("Too dangerous for Sinoi")), "picking Newland shows the Too dangerous for Sinoi warning")
 	_check(texts.any(func(t): return str(t).begins_with("A land past the map's edge, to the east.")), "and which way it lies")
-	_check(screen._popup.find_children("*", "SinoiReaction", true, false).size() == 1, "with Sinoi scared")
-	_check(screen._map.trip.is_empty() and screen._go == null, "and no way to travel there")
+	_check(screen._card.find_children("*", "SinoiReaction", true, false).size() == 1, "with Sinoi scared")
+	_check(screen._map.trip.is_empty() and screen._strip.go == null, "and no way to travel there")
 	var nearest := ""
 	var best := INF
 	for p in Travel.places():

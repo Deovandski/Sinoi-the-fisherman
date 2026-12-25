@@ -2844,6 +2844,10 @@ msgstr ""
 msgid "Close it!"
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Close the picture"
+msgstr ""
+
 #: scripts/trip_screen.gd
 msgid "Close this card to keep fishing."
 msgstr ""
@@ -5078,7 +5082,7 @@ msgstr ""
 msgid "Four tabs: room for 16 Sanbi."
 msgstr ""
 
-#: scripts/play_map.gd
+#: scripts/map/town_strip.gd
 #: scripts/ui/road_event_card.gd
 msgid "Free"
 msgstr ""
@@ -5514,6 +5518,7 @@ msgstr ""
 #. data/city_points.json: services.fish_balls.go (the button that goes in there)
 #. data/city_points.json: services.roundie.go (the button that goes in there)
 #. data/city_points.json: services.prayer.go (the button that goes in there)
+#: scripts/play_map.gd
 msgid "Go in"
 msgstr ""
 
@@ -6558,6 +6563,10 @@ msgstr ""
 #: scripts/true_king_scene.gd
 #: scripts/winga_mail_screen.gd
 msgid "Hold to skip"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Hold to travel"
 msgstr ""
 
 #. data/road_events.json: black_magina: a choice (a button)
@@ -8530,6 +8539,7 @@ msgstr ""
 
 #: scripts/intro.gd
 #: scripts/itanema.gd
+#: scripts/map/town_strip.gd
 #: scripts/scenery_test.gd
 #: scripts/ui/reel_picker.gd
 #: scripts/water_test.gd
@@ -9806,6 +9816,10 @@ msgstr ""
 msgid "Pickled Winga Eggs"
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Picture"
+msgstr ""
+
 #: scripts/ui/share_link.gd
 #, c-format
 msgid "Picture downloaded as %s."
@@ -9984,6 +9998,7 @@ msgstr ""
 msgid "Press the pin to track a quest, and again to stop. Up to %d show on the world map and while you fish."
 msgstr ""
 
+#: scripts/map/town_strip.gd
 #: scripts/ui/reel_picker.gd
 msgid "Previous"
 msgstr ""
@@ -11825,6 +11840,10 @@ msgstr ""
 #: scripts/journey_screen.gd
 #, c-format
 msgid "Sinoi is back in %s."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Sinoi is here."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -14604,7 +14623,6 @@ msgid "Trash!"
 msgstr ""
 
 #: scripts/city/city_points.gd
-#: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 msgid "Travel"
 msgstr ""
@@ -14615,10 +14633,6 @@ msgstr ""
 
 #. data/achievements.json: far_and_wide.about
 msgid "Travel 500 circles."
-msgstr ""
-
-#: scripts/play_map.gd
-msgid "Travel here"
 msgstr ""
 
 #. data/intro_quests.json: steps.go_waterfall.text

@@ -8,13 +8,13 @@ extends Node
 ## - B from another place, or from choosing one, goes back to his town and
 ##   brings the map back too, and the top left button and the strip say so
 ##   (issues #1058, #1067);
-## - the way there and the arrival day take no focus (issue #1066);
+## - the day he arrives and how many days that is (issue #1066);
 ## - a panel over the map has the buttons: the place picked never changes
 ##   behind it (issue #1057);
 ## - the left stick hops one place a push however much it trembles, any way it
 ##   points, and slowly while held; the d-pad stays one a press (issue #1061).
 ## His town is its panel of buttons here, as a town without a picture shows it:
-## city_view.tscn is about the picture.
+## city_view.tscn is about the picture, town_strip.tscn about the strip.
 
 const MAP := "res://scenes/play_map.tscn"
 
@@ -85,18 +85,14 @@ func _back_to_town(_wide: bool) -> void:
 	var at: Vector2 = _map._map.screen_pos("Sanbi")
 	_check(is_equal_approx(_map._map.zoom, zoom) and Rect2(Vector2.ZERO, _map._map.size).has_point(at), "and the map is back over it, at its zoom (%s)" % at)
 	_check(_words() == "Home" and _map.prompts().back() == ["ui_cancel", "Home"], "and Back is Home again")
-	# Open another place's panel: nothing on the way there takes the focus.
+	# With another place in the strip, the shoulders are Sinoi's cards and back.
 	await _press(JOY_BUTTON_LEFT_SHOULDER)
 	await _press(JOY_BUTTON_DPAD_LEFT)
-	await _press(JOY_BUTTON_A)
-	_check(_map._tab == "place" and _focus() == _map._reel, "A opens the place, on how he travels there")
-	var route: Array = _map._box.get_children().filter(func(c): return c.has_meta("no_pad_focus"))
-	_check(route.size() == 1, "the way there is on the panel")
-	for i in 6:
-		await _press(JOY_BUTTON_DPAD_UP)
-		_check(_focus() == null or not (_focus() == route[0] or _map._road_box.is_ancestor_of(_focus())), "the way there and the arrival day never take the focus")
+	_check(_map.strip_on() and not _map._popup.visible and _focus() == null, "another place shows in the strip, with nothing to focus (%s)" % _focus())
+	await _press(JOY_BUTTON_LEFT_SHOULDER)
+	_check(_map._tab == "sinoi" and _focus() == _map._battery, "L1 from it: Sinoi's cards")
 	await _press(JOY_BUTTON_B)
-	_check(_map._selected == "Sanbi" and _in_panel(), "B from its panel: his town's")
+	_check(_map._selected == "Sanbi" and _in_panel(), "B: his town's panel")
 
 
 ## Everything the map can open: the d-pad, the stick, A and the shoulders stay
@@ -229,7 +225,7 @@ func _arrival_day() -> void:
 	await _open()
 	_map.select_place("Sweetlake")
 	await _frames(3)
-	var line := (_map._road_box.get_child(0) as Label).text
+	var line: String = _map._arrives(_map._trip_shown)
 	var today := int(_sm.data.play.day)
 	_check(line == "Arrives %s (%d days)" % [VrakiDate.short(today + nights), nights], "the day he arrives, and how many days that is (%s)" % line)
 

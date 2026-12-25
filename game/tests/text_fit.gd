@@ -598,6 +598,14 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				screen.call("_on_picked", id)
 				await _frames()
 				_check(code, "play_map › " + id, screen)
+				# The strip, and its big picture with every way to travel.
+				if screen.call("city_on"):
+					screen.call("leave_city")
+				if not screen.get("_card_open"):
+					screen.call("_open_card", true)
+				await _frames()
+				_check(code, "play_map › the picture of " + id, screen)
+				screen.call("_open_card", false)
 			await _towns(code, screen, save)
 			# His town's pop-up as buttons, by night: Wait until dawn (issue #467).
 			if screen.has_method("_on_picked"):

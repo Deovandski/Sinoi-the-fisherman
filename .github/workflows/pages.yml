@@ -219,6 +219,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/pad_map.tscn 2>&1 | tee /tmp/padmap.log
           ! grep -q "SCRIPT ERROR" /tmp/padmap.log
           grep -q "PAD MAP OK" /tmp/padmap.log
+          # Choosing a town on the world map: the strip, its picture, A held to travel (issue #1118).
+          ~/godot/godot --headless --path game res://tests/town_strip.tscn 2>&1 | tee /tmp/townstrip.log
+          ! grep -q "SCRIPT ERROR" /tmp/townstrip.log
+          grep -q "TOWN STRIP OK" /tmp/townstrip.log
           # His town as a picture he walks through, with a controller, a finger and a mouse (issue #1103).
           ~/godot/godot --headless --path game res://tests/city_view.tscn 2>&1 | tee /tmp/cityview.log
           ! grep -q "SCRIPT ERROR" /tmp/cityview.log

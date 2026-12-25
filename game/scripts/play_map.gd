@@ -2,15 +2,16 @@ extends Control
 ## Play's world map (issue #58). From Home it opens on the whole world and
 ## zooms in to where Sinoi is; after a trip it opens at the road's framing,
 ## drifts to its usual spot and the pop-up zooms up softly; from anywhere else
-## it opens in place (MapOpening, issues #297, #299). A small pop-up above his place offers the fishing there
-## (shore, lake, river or ocean, as the place has them) and day or night;
-## tapping another place shows the way there and its fare instead. Places
-## with no water can still be travelled to: there's just nothing to do there
-## yet (docs/white-paper/10-main-loop.md).
+## it opens in place (MapOpening, issues #297, #299).
+## The place picked shows in one strip (TownStrip, white paper chapter 9,
+## "Choosing a town"): its picture, the way there, its price and the button
+## that goes; the small picture opens a big one with the rest (TownCard). A
+## controller holds A to set out.
 ## His own town opens as a picture he walks through (CityView, white paper
-## chapter 9): by itself when he arrives or leaves a shop, and from his town's
-## pop-up when he comes from Home. Its docks open the fishing in a panel
-## (_open_fishing()). A town without a view keeps its buttons in the pop-up.
+## chapter 9): by itself when he arrives or leaves a shop, and from the strip
+## when he comes from Home. Its docks open the fishing in a panel
+## (_open_fishing()). A town without a view keeps its buttons in a pop-up
+## (_popup), docked on the right of a wide screen.
 
 signal fishing_chosen(place: String, fishing: Dictionary)
 
@@ -32,14 +33,13 @@ const SIDE_SLACK := 8.0                      # how far the pop-up must not fit b
 ## panel"): the pop-up docks on the right, full height, once the map keeps at
 ## least MAP_MIN beside it.
 const MAP_MIN := 220.0
-## The controller's tabs on this screen (Deo: "The user 'tabs' from the world
-## and city panel with R1/L1"): "world" hops between places with the d-pad,
-## "place" puts focus in the panel, "sinoi" on his battery and warning cards
+## The controller's tabs on this screen: "world" hops between places with the
+## d-pad and the strip follows, "sinoi" is on his battery and warning cards
 ## (#836: "make sinoi warnings a group of its own where the user can select
-## with LB/RB and press A to view a popup"). R1 goes world, place, Sinoi and
-## round; L1 the other way. The right stick pans the map (#560). It starts on
-## "place", his own town's panel, from wherever he comes (issue #1065;
-## Deovandski: "it should automatically focus on the city selection screen").
+## with LB/RB and press A to view a popup"), and "place" is the town itself
+## (or the pop-up of one without a view). R1 goes world, place, Sinoi and
+## round, L1 the other way; with the strip there's no place tab, the map is
+## one selection. The right stick pans the map (#560).
 var uses_shoulders := true
 var _tab := "place"
 ## The panel's button he pressed last in his town ({"place", "what"}), so
@@ -51,6 +51,15 @@ var _tracker_waits := false   # the town's card has the tracker's room
 var _fishing: OverlayPanel # the docks' panel over the town: Where, Zone, When, Go fishing
 var _own_box: VBoxContainer   # the pop-up's own parts, while the docks' panel has their place
 var _own_foot: VBoxContainer
+## A held this long sets out: one press by mistake would cost him days.
+const HOLD_GO := 0.55
+var _strip: TownStrip      # the place picked: its picture, the way there, the button
+var _card: TownCard        # its picture, big, while _card_open
+var _card_open := false
+var _hold := 0.0           # how long A has been held to set out
+var _follow_in := 0        # frames until the map moves to the picked place
+var _bar_h := 18.0         # where the top bar ends
+var _grow: Tween           # the picture growing into the town
 var _zoom_before := -1.0   # the map's zoom before he looked at another place
 var _x: Button             # the pop-up's X
 var _home: Button          # top left: "< Home", or his town's name while he looks elsewhere (#1067)
@@ -82,11 +91,6 @@ var _selected := ""
 var _side := ""   # the pop-up opened "above" or "below" its place, and stays there (issue #291)
 var _way := Travel.DEFAULT_WAY   # how he travels (Travel.WAYS; issues #279, #282)
 var _trip_shown := {}            # the trip in the open pop-up
-var _road_box: VBoxContainer   # the road's notice row (issue #305)
-var _way_note: Label
-var _go_box: VBoxContainer
-var _reel: ReelPicker        # how he travels, on another place's pop-up (#816)
-var _go_badge: TextureRect   # A on the Travel button while the reel has a controller's focus
 var _kind := 0
 var _zone_row: Control
 var _go: Button
@@ -197,6 +201,11 @@ func _ready() -> void:
 	style.set_content_margin_all(4)
 	_popup.add_theme_stylebox_override("panel", style)
 	add_child(_popup)
+	_strip = TownStrip.new()
+	_strip.visible = false
+	_strip.turned.connect(_turn_way)
+	_strip.pictured.connect(func(): _open_card(not _card_open))
+	add_child(_strip)
 	# A pop-up taller than the space above the footer scrolls (issue #188).
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -320,6 +329,15 @@ func _ready() -> void:
 	_itanema.set_meta("pad_focus", true)
 	_itanema.visible = ItanemaCare.on_screen(SaveManager.data)   # hidden at home in Sanbi unless she's sad (#849)
 	add_child(_itanema)
+	# The big picture covers his cards while it's open.
+	_card = TownCard.new()
+	_card.visible = false
+	_card.way_picked.connect(_pick_way)
+	add_child(_card)
+	var pad := get_node_or_null("/root/PadInput")
+	if pad != null:   # the strip shows the buttons in use
+		pad.kind_changed.connect(func(_kind: String): _again.call_deferred())
+		pad.glyphs_changed.connect(func(): _again.call_deferred())
 	# The device's battery in the top bar is asked again now and then: the
 	# browser answers late, and the phone drains (#804).
 	var poll := Timer.new()
@@ -333,8 +351,8 @@ func _ready() -> void:
 	# The map and the cards start under the top bar, however tall its
 	# buttons come out (issue #220).
 	top.resized.connect(func():
-		var bottom := top.position.y + top.size.y
-		_map.offset_top = maxf(18.0, bottom + 1.0)
+		_bar_h = maxf(18.0, top.position.y + top.size.y + 1.0)
+		_lay_strip()
 		_place_cards())
 
 	Sound.music_for("world")
@@ -377,8 +395,8 @@ func _ready() -> void:
 		_lift_cover.call_deferred()
 		if _in_city and BoatChart.take_back():
 			_open_fishing(_ocean())   # back from the boat chart (issue #432)
-	elif docked() and str(how.mode) == MapOpening.WORLD:
-		# Docked, the panel slides in with the zoom (#606).
+	elif (docked() or strip_on()) and str(how.mode) == MapOpening.WORLD:
+		# The strip fades in with the zoom, and a docked panel slides in (#606).
 		_dock_in = 0.0
 		_build_popup()
 		_place_popup()
@@ -570,7 +588,10 @@ func _show_offer(offer: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	_stick_hop(delta)
+	_hold_go(delta)
+	_lay_strip()
 	_layout_footer()
+	_keep_in_sight()
 	_apply_dock()
 	_fit_city()
 	_name_home()
@@ -597,7 +618,7 @@ func _process(delta: float) -> void:
 ## least FOOTER_MIN (issue #188).
 func footer_height() -> float:
 	var row := _bottom.get_combined_minimum_size().y + 4.0 if _bottom != null else 0.0
-	return maxf(maxf(FOOTER_MIN, row), size.y - _map.offset_top - _map.map_size().y)
+	return maxf(maxf(FOOTER_MIN, row), size.y - _bar_h - _map.map_size().y)
 
 
 ## The backpack, the level and the journal, as wide and tall as the biggest
@@ -617,7 +638,7 @@ func _same_width() -> void:
 ## The map stops at the footer, and the day and the buttons sit in it.
 func _layout_footer() -> void:
 	var h := footer_height()
-	_map.offset_bottom = -h
+	_map.offset_bottom = -h - _strip_h()
 	_footer.offset_top = -h
 	_footer.offset_bottom = 0
 	# Its buttons in the middle of it, on one line or two (issue #346).
@@ -700,12 +721,21 @@ func _on_picked(id: String) -> void:
 	if id == _map.here and CityViews.has(id):
 		enter_city()   # his own town on the map: into it
 		return
+	if id == "" and _card_open:
+		_map.selected = "" if _selected == _map.here else _selected
+		_open_card(false)   # a tap beside the big picture closes it
+		return
+	# The place already picked: its big picture, and closed again.
+	if strip_on() and id == _selected:
+		_open_card(not _card_open)
+		return
 	# Tapping the place whose pop-up is open closes it (issue #123).
 	if _popup.visible and tapped == _selected and id != "":
 		close_popup()
 		return
 	_look_at(tapped)
 	_build_popup()
+	_follow()
 
 
 ## The place shown: marked on the map, with the way there.
@@ -731,8 +761,13 @@ func _build_popup() -> void:
 	_refresh_map_fish()
 	_zone_row = null
 	_go = null
-	_reel = null
-	# Out at once (as in _refresh_way): the old place's rows left for a frame
+	if strip_on():
+		_popup.visible = false
+		_fill_strip()
+		_refocus()
+		return
+	_close_card()
+	# Out at once: the old rows left for a frame
 	# made the pop-up pick its side with twice the content.
 	for child in _box.get_children():
 		_box.remove_child(child)
@@ -760,48 +795,17 @@ func _build_popup() -> void:
 	# A fishing spot (issue #708): all he can do there is fish and sleep.
 	if str(place.get("kind", "")) == "fishing_spot":
 		_box.add_child(_small(tr("Fishing spot: all Sinoi can do here is fish and sleep.")))
-	# A place he won't go to: only him reacting and why (issue #200). (An
-	# older save can have him there already: then it's just where he is.)
-	if Travel.off_limits(_selected) and _selected != _map.here:
-		_build_away(place)
-		_popup.visible = true
-		_popup.reset_size()
-		_place_popup.call_deferred()
-		_refocus()
-		return
-	# His own town, from the world map: what's special today, and the way in.
-	if _selected == _map.here and CityViews.has(_selected):
+	# With water to fish, the fishing's chips (the weather, the season, the
+	# senses) go under "Go fishing nearby", so the rows up here are the town's
+	# own: its market, its events (Deovandski, 2026-12-13).
+	if Travel.fishing(_selected).is_empty():
 		_build_fishing_chips()
 		_build_place_row()
 		_build_senses()
-		var go := UiParts.button(tr("Go into %s") % tr(str(place.get("name", _selected))), enter_city, 9)
-		go.set_meta("pad_start", true)
-		_foot.add_child(go)
-		if FirstCatch.flash(SaveManager.data) or FirstCatch.market_glows(SaveManager.data, _selected) or IntroQuests.glows(SaveManager.data, "home", _selected):
-			Glow.on.call_deferred([go])
-		_popup.visible = true
-		_popup.reset_size()
-		_place_popup.call_deferred()
-		_refocus()
-		return
-	# At his own place with water to fish, the fishing's chips (the weather,
-	# the season, the senses) go under "Go fishing nearby", so the rows up
-	# here are the town's own: its market, its events (Deovandski, 2026-12-13).
-	if _selected == _map.here and not Travel.fishing(_selected).is_empty():
-		_build_place_row()
-		_build_here(place)
-		_popup.visible = true
-		_popup.reset_size()
-		_place_popup.call_deferred()
-		_refocus()
-		return
-	_build_fishing_chips()
-	_build_place_row()
-	_build_senses()
-	if _selected == _map.here:
-		_build_here(place)
 	else:
-		_build_away(place)
+		_build_place_row()
+	_build_places()
+	_build_fishing()
 	_popup.visible = true
 	_popup.reset_size()
 	_place_popup.call_deferred()
@@ -847,14 +851,12 @@ func _refocus() -> void:
 
 
 func _take_focus() -> void:
-	if _tab == "place" and not _zooming and _on_buttons():
+	if _zooming or not _on_buttons():
+		return
+	if _tab == "place":
 		set_tab("place")
-
-
-## At Sinoi's place: where to fish, day or night, and go; the market.
-func _build_here(_place: Dictionary) -> void:
-	_build_places()
-	_build_fishing()
+	elif strip_on() and _tab == "world" and not TopPanel.covers(self):
+		get_viewport().gui_release_focus()
 
 
 ## Where, Zone, When and Go fishing: under the town's buttons in the pop-up, or
@@ -1184,20 +1186,17 @@ func _build_senses() -> void:
 		_add_row(row, true)
 
 
-## The road's part under the way there (issue #1066; Deovandski: "show what day
-## it's going to be … when Sinoi Arrives"): the day he arrives and how many
-## days that is, more on foot; under it Danger sense (#253) and a booked
-## escort, as chips.
-func _build_road_row(trip: Dictionary) -> void:
-	for c in _road_box.get_children():
-		_road_box.remove_child(c)
-		c.queue_free()
+## The day he arrives and how many days that is, more on foot (issue #1066;
+## Deovandski: "show what day it's going to be … when Sinoi Arrives").
+func _arrives(trip: Dictionary) -> String:
 	var days := _road_nights(trip, _way)
-	var arrives := UiParts.line(tr_n("Arrives %s (%d day)", "Arrives %s (%d days)", days) % [VrakiDate.short(int(SaveManager.data.play.get("day", 1)) + days), days], 8, Color("eef6fa"))
-	arrives.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	arrives.custom_minimum_size.x = INNER_W
-	_road_box.add_child(arrives)
-	var row := NoticeChips.new(HudIcons.icon("road"))
+	return tr_n("Arrives %s (%d day)", "Arrives %s (%d days)", days) % [VrakiDate.short(int(SaveManager.data.play.get("day", 1)) + days), days]
+
+
+## What he knows of the road: Danger sense (#253) and a booked escort, as
+## chips; null for neither.
+func _road_row(trip: Dictionary) -> NoticeChips:
+	var row := NoticeChips.new()
 	var danger := Skills.senses_danger(SaveManager.data)
 	if danger.count:
 		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way), Crafting.has_lamp(SaveManager.data))
@@ -1214,10 +1213,9 @@ func _build_road_row(trip: Dictionary) -> void:
 	if ForwayEscort.booked(SaveManager.data):   # issue #968
 		row.chip(HudIcons.icon("pennant"), {"mark": "check"}, {"title": tr("A Forway escort"), "text": tr("A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass.")})
 	if row.has_chips():
-		row.custom_minimum_size.x = INNER_W
-		_road_box.add_child(row)
-	else:
-		row.free()
+		return row
+	row.free()
+	return null
 
 
 ## The nights a trip takes: one a circle, and more on foot.
@@ -1230,7 +1228,7 @@ static func _road_nights(trip: Dictionary, way: String) -> int:
 ## Adds a notice row if it has chips (or, with `always`, a label).
 func _add_row(row: NoticeChips, always := false) -> void:
 	if row.has_chips() or (always and row.get_child_count() > 1):
-		row.custom_minimum_size.x = INNER_W
+		row.custom_minimum_size.x = float(_box.get_meta("column_width", INNER_W))
 		_box.add_child(row)
 	else:
 		row.free()
@@ -1431,39 +1429,154 @@ func _gap(h: float) -> Control:
 	return c
 
 
-## Another place: the way there, its fare, and what's there.
-func _build_away(place: Dictionary) -> void:
-	if Travel.off_limits(_selected):
-		# Him freezing, sweating or scared, then why (issue #200).
-		var me := SinoiReaction.for_place(_selected)
-		me.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		_box.add_child(me)
-		var why := _small(Travel.off_limits_text(_selected))
-		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_box.add_child(why)
-		# A land past the map's edge (#1002): which way it lies, its nature.
-		if Travel.is_edge(_selected):
-			var far := _small(Travel.edge_text(_selected))
-			far.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			_box.add_child(far)
-		return
-	var trip := Travel.find(_map.here, _selected)
-	if trip.is_empty():
-		_box.add_child(_small(tr("No way there from here.")))
-		return
+# --- The place picked: the strip and its big picture ---------------------------------
+
+## True while the picked place shows in the strip: any but a town he's in that
+## has no view (its pop-up of buttons).
+func strip_on() -> bool:
+	return not city_on() and (_selected != _map.here or CityViews.has(_map.here))
+
+
+## The strip for the picked place, and the big picture while it's open.
+func _fill_strip() -> void:
+	if _tab == "place":
+		_tab = "world"
+	_stop_hold()
+	var save: Dictionary = SaveManager.data
+	var own := _selected == _map.here
+	var trip := {} if own else Travel.find(_map.here, _selected)
 	_trip_shown = trip
-	var ways := Travel.ways_for(SaveManager.data, trip)
-	if not ways.has(_way):
+	var ways := Travel.ways_for(save, trip) if not trip.is_empty() else []
+	if not ways.is_empty() and not ways.has(_way):
 		_way = "merchant" if ways.has("merchant") else str(ways[0])
-	# The way there, with the map's marching chevrons between the stops:
-	# "Cruro ›››› Tastyleaf" (Deovandski, 2026-12-05, issue #282).
+	var why := ""
+	if Travel.off_limits(_selected) and not own:   # a place he won't go to (issue #200)
+		why = Travel.off_limits_text(_selected)
+	elif not own and trip.is_empty():
+		why = tr("No way there from here.")
+	var notices := _into(VBoxContainer.new(), func():
+		_build_fishing_chips()
+		_build_place_row())
+	var at := ways.find(_way)
+	_strip.show_town({
+		"save": save, "place": _selected, "name": tr(str(Travel.place(_selected).get("name", Travel.edge_land(_selected).get("name", _selected)))),
+		"line": tr("Sinoi is here.") if own else (_arrives(trip) if not trip.is_empty() else ""),
+		"day": int(save.play.get("day", 1)), "special": _gold(notices), "chips": notices.get_children() if own else [],
+		"road": _road_row(trip) if not trip.is_empty() else null, "why": why, "way": _way, "trip": trip,
+		"cost": Travel.price_for(save, trip, _way) if not trip.is_empty() else 0, "first": at <= 0, "last": at >= ways.size() - 1,
+		"about": func() -> Dictionary: return {"title": Travel.way_name(_way, _trip_shown), "text": _way_words()},
+		"go": _own_button() if own else (_travel_button(trip) if not trip.is_empty() else null),
+	}, size)
+	notices.free()
+	if _card_open:
+		_fill_card(ways, why)
+	_strip.live = _tab == "world"
+	_strip.lit(_tab == "world")
+
+
+## Builds rows with the pop-up's own helpers (they add to _box) into `box`.
+func _into(box: VBoxContainer, build: Callable) -> VBoxContainer:
+	var was := _box
+	_box = box
+	build.call()
+	_box = was
+	return box
+
+
+## Is something in these rows worth the trip (a gold chip: its market buys
+## Hash fish, a festival, a competition)?
+static func _gold(rows: Control) -> bool:
+	for row in rows.get_children():
+		for c in row.get_children():
+			if c is NoticeChips.Chip and (c as NoticeChips.Chip).tone == "gold":
+				return true
+	return false
+
+
+func _own_button() -> Button:
+	var go := UiParts.button(tr("Go into %s") % tr(str(Travel.place(_selected).get("name", _selected))), func(): enter_city(_strip.small.get_global_rect()), 9)
+	go.set_meta("no_pad_focus", true)
+	if FirstCatch.flash(SaveManager.data) or FirstCatch.market_glows(SaveManager.data, _selected) or IntroQuests.glows(SaveManager.data, "home", _selected):
+		Glow.on.call_deferred([go])
+	return go
+
+
+func _travel_button(trip: Dictionary) -> Button:
+	var cost := Travel.price_for(SaveManager.data, trip, _way)
+	var go: Button
+	if not Travel.can_climb(SaveManager.data, trip, _way):
+		# On foot past Waterfall's cliff: the Cliff Walk takes energy he hasn't got.
+		go = UiParts.button(tr("Too tired for the Cliff Walk"), func(): pass, 8)
+		go.disabled = true
+	elif int(SaveManager.data.get("pearls", 0)) < cost:
+		# Just what it costs: his purse is in the top bar.
+		go = Money.button(tr("Need %s"), [cost], func(): pass, 8)
+		go.disabled = true
+	elif cost > 0:
+		go = Money.button(tr("Travel: %s"), [cost], _travel, 9)
+	else:
+		go = UiParts.button(tr("Travel: free"), _travel, 9)
+	go.set_meta("no_pad_focus", true)
+	Explain.attach(go, func() -> Dictionary: return Explainers.travel())
+	if not go.disabled and IntroQuests.glows(SaveManager.data, "travel", _selected):
+		Glow.on.call_deferred([go])   # the intro line: Go to Waterfall (#887)
+	return go
+
+
+## A line or two on the picked way.
+func _way_words() -> String:
+	var cliff := cliff_note(_way, _trip_shown, SaveManager.data)
+	return way_note(_way, _trip_shown, SaveManager.data) + ("" if cliff == "" else " " + cliff)
+
+
+## The big picture: what's special there under it; beside it every way to
+## travel, today in his own town, or why he won't go.
+func _fill_card(ways: Array, why: String) -> void:
+	var wide := ScreenFit.landscape(size)
+	var width := minf(TownCard.PIC_W + TownCard.SIDE_W + 16.0, size.x - 4.0) if wide else size.x
+	var day := int(SaveManager.data.play.get("day", 1))
+	_card.start(_selected, day, width, wide)
+	_card.visible = true
+	var own := _selected == _map.here
+	if own:
+		_card.picture.pressed.connect(func(): enter_city(_card.picture.get_global_rect()))
+	_into(_card.under, func():
+		if why == "" or not Travel.off_limits(_selected):
+			_build_fishing_chips()
+			_build_place_row()
+			_build_senses())
+	_into(_card.side, func():
+		# A fishing spot (issue #708): all he can do there is fish and sleep.
+		if str(Travel.place(_selected).get("kind", "")) == "fishing_spot":
+			_box.add_child(_small(tr("Fishing spot: all Sinoi can do here is fish and sleep.")))
+		if own:
+			var kind := Weather.at(day, _selected)
+			_box.add_child(UiParts.line(tr("%s today") % Weather.label(kind), 8, Color("ffd166")))
+			_box.add_child(_small(Weather.describe(kind)))
+		elif why != "":
+			# Him freezing, sweating or scared, then why (issue #200).
+			if Travel.off_limits(_selected) and CityViews.has(_selected):
+				var me := SinoiReaction.for_place(_selected)
+				me.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+				_box.add_child(me)
+			_box.add_child(_small(why))
+			# A land past the map's edge (#1002): which way it lies, its nature.
+			if Travel.is_edge(_selected):
+				_box.add_child(_small(Travel.edge_text(_selected)))
+		else:
+			_box.add_child(_route_line(_trip_shown))
+			_card.add_ways(SaveManager.data, ways, ways.find(_way), _trip_shown, way_perks)
+			_box.add_child(_small(_way_words())))
+
+
+## The way there, with the map's marching chevrons between the stops:
+## "Cruro ›››› Tastyleaf" (Deovandski, 2026-12-05, issue #282). A longer way
+## counts the places between (Deovandski, issue #292: "have Cruro >>>> X
+## places >>>> Sweet lake to keep the UX compact"); hold the line for every stop.
+func _route_line(trip: Dictionary) -> Control:
 	var route := HFlowContainer.new()
 	route.add_theme_constant_override("h_separation", 2)
 	route.add_theme_constant_override("v_separation", 1)
-	route.custom_minimum_size.x = INNER_W
-	# A longer way counts the places between (Deovandski, issue #292: "have
-	# Cruro >>>> X places >>>> Sweet lake to keep the UX compact"); hold the
-	# line for every stop.
 	route.add_child(_stop_name(_map.here))
 	var between: int = trip.legs.size() - 1
 	var lane := 26.0 if between == 0 else 15.0   # shorter lanes when there's a count
@@ -1480,160 +1593,148 @@ func _build_away(place: Dictionary) -> void:
 	route.mouse_filter = Control.MOUSE_FILTER_STOP
 	Explain.attach(route, tr("The way there"), " › ".join(stops) + "\n" + tr_n("%d circle", "%d circles", int(trip.circles)) % int(trip.circles))
 	route.set_meta("no_pad_focus", true)   # nothing to do on it (issue #1066)
-	_box.add_child(route)
-	# The road's row: circles, nights (more on foot) and Danger sense, as
-	# chips that follow the way picked (issues #260, #282, #253, #305).
-	_road_box = VBoxContainer.new()
-	_box.add_child(_road_box)
-	# How he travels (issues #279, #282), on a reel of cards: the Shared Wagon
-	# (or Boat), walking, the Private Wagon with its escort, riding his Egua,
-	# a merchant's free ride.
-	_box.add_child(_divider(tr("Travel here")))
-	var reel := ReelPicker.new()
-	reel.card_height = 60
-	# A controller (issue #816; Deovandski): left and right or L2 and R2 turn
-	# it, and A on it travels, with A on the card and on the Travel button.
-	# The triggers only once the place's panel is the tab (#836: "the carousel
-	# there can only be interacted with from the controller once the user
-	# presses A to Open a place or uses LB/RB to highlight the Place menu items").
-	reel.triggers = _tab == "place"
-	reel.chosen.connect(func(_i: int): _press_go())
-	reel.focus_entered.connect(_show_go_badge)
-	reel.focus_exited.connect(_show_go_badge)
-	_reel = reel
-	reel.custom_minimum_size = Vector2(INNER_W, 0)
-	var cards := []
-	for w in ways:
-		cards.append(_way_card(str(w), trip))
-	reel.set_cards(cards, ways.find(_way))
-	# The reel grows when a card needs more room (issue #288): keep the
-	# pop-up on screen.
-	reel.resized.connect(func(): _place_popup.call_deferred())
-	reel.picked.connect(func(i: int):
-		_way = str(ways[i])
-		Sound.play("ui_tap")
-		_refresh_way())
-	_box.add_child(reel)
-	_way_note = _small("")
-	_way_note.add_theme_color_override("font_color", Color("9fc3d6"))
-	_box.add_child(_way_note)
-	_go_box = VBoxContainer.new()
-	_foot.add_child(_go_box)
-	_refresh_way()
+	return route
 
 
-## The parts of the pop-up that follow the picked way: the nights, Danger
-## sense, the way's line and the Travel button.
-func _refresh_way() -> void:
-	var trip := _trip_shown
-	if trip.is_empty() or _go_box == null:
+## Opens the picked town's big picture (Y, a press on the small one, or a
+## second tap on the town), or closes it.
+func _open_card(on: bool) -> void:
+	if on == _card_open or (on and not strip_on()):
 		return
-	_build_road_row(trip)
-	var cliff := cliff_note(_way, trip, SaveManager.data)
-	_way_note.text = way_note(_way, trip, SaveManager.data) + ("" if cliff == "" else " " + cliff)
-	# Out of the box at once: a button only queued to go stayed for a frame
-	# beside the new one, so every turn of the reel made the pop-up 20 px
-	# taller for a frame and it jumped (issue #291, Deo's swipe on Sweetlake).
-	for c in _go_box.get_children():
-		_go_box.remove_child(c)
-		c.queue_free()
-	var cost := Travel.price_for(SaveManager.data, trip, _way)
-	var pearls := int(SaveManager.data.get("pearls", 0))
-	var go: Button
-	if not Travel.can_climb(SaveManager.data, trip, _way):
-		# On foot past Waterfall's cliff: the Cliff Walk takes energy he hasn't got.
-		go = Button.new()
-		go.text = tr("Too tired for the Cliff Walk")
-		go.add_theme_font_size_override("font_size", 8)
-		go.focus_mode = Control.FOCUS_NONE
-		go.disabled = true
-	elif pearls >= cost:
-		if cost > 0:
-			go = Money.button(tr("Travel: %s"), [cost], _travel, 9)
-		else:
-			go = Button.new()
-			go.text = tr("Travel: free")
-			go.add_theme_font_size_override("font_size", 9)
-			go.focus_mode = Control.FOCUS_NONE
-			go.pressed.connect(_travel)
-	else:
-		# Just what it costs: his purse is in the top bar, and the longer
-		# line made the pop-up wider than the screen allows (issue #291).
-		go = Money.button(tr("Need %s"), [cost], func(): pass, 8)
-		go.disabled = true
-	_go_box.add_child(go)
-	Explain.attach(go, func() -> Dictionary: return Explainers.travel())
-	if not go.disabled and IntroQuests.glows(SaveManager.data, "travel", _selected):
-		Glow.on.call_deferred([go])   # the intro line: Go to Waterfall (#887)
-	_go_badge = TextureRect.new()
-	_go_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_go_badge.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	go.add_child(_go_badge)
-	go.resized.connect(_show_go_badge)
-	_show_go_badge()
-	_popup.reset_size()
-	_place_popup.call_deferred()
-
-
-## A card on the reel: the way's little scene, its name, its price and what
-## it gives.
-func _way_card(id: String, trip: Dictionary) -> Control:
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 0)
-	var scene := TravelScene.new()
-	scene.way = id
-	scene.water = Travel.water(trip) == "all"
-	scene.egua = Egua.kind(SaveManager.data) if Egua.owns(SaveManager.data) else "adult"
-	scene.custom_minimum_size = Vector2(0, 19)
-	box.add_child(scene)
-	var name := UiParts.line(Travel.way_name(id, trip), 7, Color("ffd166") if id == "merchant" else Color("eef6fa"))
-	box.add_child(name)
-	var cost := Travel.price_for(SaveManager.data, trip, id)
-	if cost > 0:
-		box.add_child(Money.new(cost, 6, Color("ffd166")))
-	else:
-		var free := UiParts.small_label(Color("7fe0a0"))
-		free.text = tr("Free")
-		box.add_child(free)
-	var perks := UiParts.paragraph("", 7, Color("c0cbdc"))
-	perks.text = way_perks(id, trip)
-	perks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	perks.add_theme_font_size_override("font_size", 6)
-	box.add_child(perks)
-	return box
-
-
-## A on the travel reel (issue #816): the Travel button, if he can pay.
-func _press_go() -> void:
-	if _go_box == null:
+	Sound.play("ui_tap")
+	if not on:
+		_close_card()
+		_follow()
 		return
-	for c in _go_box.get_children():
-		if c is Button and not (c as Button).disabled and not c.is_queued_for_deletion():
-			(c as Button).pressed.emit()
-			return
+	_card_open = true
+	_build_popup()
+	_follow()
 
 
-## A on the Travel button's top end corner while the reel has a controller's
-## focus, since A there travels (issue #816).
-func _show_go_badge() -> void:
-	if _go_badge == null or not is_instance_valid(_go_badge):
+func _close_card() -> void:
+	_card_open = false
+	if _card != null:
+		_card.visible = false
+
+
+## The way before or after (L2 and R2, the strip's arrows).
+func _turn_way(step: int) -> void:
+	var ways := Travel.ways_for(SaveManager.data, _trip_shown) if not _trip_shown.is_empty() else []
+	_pick_way(clampi(ways.find(_way) + step, 0, maxi(ways.size() - 1, 0)))
+
+
+func _pick_way(i: int) -> void:
+	var ways := Travel.ways_for(SaveManager.data, _trip_shown) if not _trip_shown.is_empty() else []
+	if i >= ways.size() or str(ways[i]) == _way:
 		return
-	var pad := get_node_or_null("/root/PadInput")
-	var go := _go_badge.get_parent() as Button
-	var on: bool = pad != null and pad.uses_buttons() and _reel != null and is_instance_valid(_reel) and _reel.has_focus() and go != null and not go.disabled
-	_go_badge.visible = on
+	_way = str(ways[i])
+	Sound.play("ui_tap")
+	_fill_strip()
+
+
+## Another input in hand: the strip with or without its buttons' glyphs. A
+## finger or a mouse that's just pressing one keeps it until it lets go.
+func _again() -> void:
+	while is_inside_tree() and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		await get_tree().process_frame
+	if is_inside_tree() and strip_on() and _strip.visible and (PadInput.uses_buttons() or _strip.glyphs):
+		_fill_strip()
+
+
+## The strip's place: under the top bar on a wide screen, over the footer on
+## an upright one; the map keeps to the rest. Coming from Home it fades in with
+## the zoom (_dock_in). The big picture hangs from it.
+func _lay_strip() -> void:
+	var on := strip_on() and _strip.get_child_count() > 0 and _opened
+	_strip.visible = on
+	_card.visible = on and _card_open and not _zooming
+	var top := 0.0
 	if on:
-		_go_badge.texture = ButtonGlyph.for_action("ui_accept")
-		var w := _go_badge.texture.get_size()
-		_go_badge.size = w
-		# The reading end's corner, as Prompts puts A by a control.
-		_go_badge.position = Vector2(-1.0 if go.is_layout_rtl() else go.size.x - w.x + 1.0, -1.0)
+		if _strip.wide != ScreenFit.landscape(size):
+			_fill_strip()   # the window turned
+		var h := ceilf(_strip.get_combined_minimum_size().y)
+		_strip.size = Vector2(size.x, h)
+		_strip.modulate.a = _dock_in
+		if _strip.wide:
+			top = roundf(h * _dock_in)
+			_strip.position = Vector2(0, _bar_h - 1.0)
+		else:
+			_strip.position = Vector2(0, size.y - footer_height() - h)
+	if not is_equal_approx(_map.offset_top, _bar_h + top):
+		_map.offset_top = _bar_h + top
+	if _card.visible:
+		var gap := 0.0 if not _strip.wide else 2.0
+		var room := size.y - footer_height() - _map.offset_top - _strip_h() - gap * 2.0
+		_card.size = _card.fit(room)
+		var x := gap
+		if not _strip.wide:
+			_card.size.x = size.x
+		_card.position = Vector2(x, _map.offset_top + gap if _strip.wide else _strip.position.y - _card.size.y + 1.0).round()
+
+
+## The room the strip takes at the bottom of an upright screen.
+func _strip_h() -> float:
+	return roundf(_strip.size.y * _dock_in) if _strip != null and _strip.visible and not _strip.wide else 0.0
+
+
+## The picked place stays in sight: off the map's edge or under the big
+## picture, the map moves to it, once the strip and the picture have their size.
+func _follow() -> void:
+	_follow_in = 2
+
+
+func _keep_in_sight() -> void:
+	if _follow_in == 0:
+		return
+	_follow_in -= 1
+	if _follow_in > 0 or not strip_on() or _zooming or _selected == "":
+		return
+	var free := Rect2(Vector2.ZERO, _map.size)
+	if _card.visible:
+		var over := Rect2(_card.position - _map.position, _card.size)
+		if _strip.wide:
+			free = free.grow_side(SIDE_LEFT, -over.end.x)
+		else:
+			free.size.y = over.position.y
+			if free.size.y < 60.0:
+				return   # it covers the map; the place waits where it is
+	var margin := Vector2(24, 24).min(free.size / 3.0)
+	var at := _map.screen_pos(_selected)
+	if Rect2(free.position + margin, free.size - margin * 2.0).has_point(at):
+		return
+	_map.pan_by((free.get_center() - at).round())
+
+
+## A held on the map (a controller or the keyboard): the way there fills with
+## gold, and full, he sets out. Let go sooner, he stays.
+func _hold_go(delta: float) -> void:
+	if _hold <= 0.0:
+		return
+	if not Input.is_action_pressed("ui_accept") or not strip_on() or _tab != "world" or TopPanel.covers(self):
+		_stop_hold()
+		return
+	_hold += delta
+	var k := clampf(_hold / HOLD_GO, 0.0, 1.0)
+	_map.gold = k
+	_strip.hold = k
+	if k >= 1.0:
+		_stop_hold()
+		_travel()
+
+
+func _stop_hold() -> void:
+	_hold = 0.0
+	if _map != null:
+		_map.gold = 0.0
+	if _strip != null:
+		_strip.hold = 0.0
 
 
 func _travel() -> void:
 	var result := Travel.go(SaveManager.data, _selected, _way)
 	if not result.ok:
 		return
+	_close_card()
 	Sound.play("travel")
 	# The road takes days and things happen on it (issue #253).
 	JourneyScreen.begin(self, result.trip, _way)
@@ -1728,16 +1829,35 @@ func city_on() -> bool:
 	return _in_city and _selected == _map.here and CityViews.has(_map.here)
 
 
-## Into the town he's in: from its pop-up, its marker on the map, or the place
-## tab of a controller.
-func enter_city() -> void:
+## Into the town he's in: from the strip, its marker on the map, or the place
+## tab of a controller. `from` is the picture it grows out of, on the screen.
+func enter_city(from := Rect2()) -> void:
 	if _zooming:
 		finish_zoom()
+	if from.size == Vector2.ZERO and _strip.visible and _strip.small != null and _selected == _map.here:
+		from = (_card.picture if _card.visible else _strip.small).get_global_rect()
+	_close_card()
 	_look_at(_map.here)
 	_in_city = true
 	_tab = "place"
 	Sound.play("ui_tap")
 	_build_popup()
+	_grow_city(from)
+
+
+## The picture he pressed grows into the town (not with Reduce flashing and
+## motion).
+func _grow_city(from: Rect2) -> void:
+	if _grow != null:
+		_grow.kill()
+		_city.scale = Vector2.ONE
+	if from.size == Vector2.ZERO or not _city.visible or AccessSettings.calm:
+		return
+	var k := from.size / _city.size
+	_city.pivot_offset = (from.position - _city.global_position) / (Vector2.ONE - k)
+	_city.scale = k
+	_grow = create_tween()
+	_grow.tween_property(_city, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 ## Out of the town, onto the world map: its own pop-up, or (`world`) a place to
@@ -1753,7 +1873,9 @@ func leave_city(world := false) -> void:
 
 func _show_city() -> void:
 	_popup.visible = false
+	_close_card()
 	_city.visible = true
+	_lay_strip()
 	_fit_city()
 	_city.show_town(SaveManager.data, _map.here)
 	_refresh_status()
@@ -1790,10 +1912,7 @@ func _enter_pin(pin: Dictionary) -> void:
 		"road":
 			# The world map on the first place that road goes to.
 			_in_city = false
-			_tab = "place"
 			select_place(str(pin.leads[0]))
-			if not docked():
-				_map.center_on(str(pin.leads[0]))
 		"inn":
 			InnScreen.first = str(pin.tier)
 			open_service("inn")
@@ -1880,8 +1999,8 @@ func close_popup() -> void:
 func to_town() -> void:
 	_glide_home()
 	_look_at(_map.here)
-	_tab = "place"
-	_in_city = false   # the map with his town's pop-up; from there, Home (or into the town)
+	_in_city = false   # the map on his town; from there, Home (or into the town)
+	set_tab(_home_tab())
 	_build_popup()
 
 
@@ -1896,10 +2015,15 @@ func _on_buttons() -> bool:
 	return pad != null and pad.uses_buttons()
 
 
-## True while he looks at another place, or (on a controller) chooses where to
-## travel: Back is his town then, not the home screen.
+## The tab a controller is on in his own town, on the map.
+func _home_tab() -> String:
+	return "world" if strip_on() else "place"
+
+
+## True while he looks at another place, or (on a controller) is on Sinoi's
+## cards: Back is his town then, not the home screen.
 func _away() -> bool:
-	return _selected != _map.here or (_on_buttons() and _tab != "place")
+	return _selected != _map.here or (_on_buttons() and _tab != _home_tab())
 
 
 ## The top left button says where Back goes (issue #1067; Deovandski: "instead
@@ -1933,12 +2057,17 @@ func _on_home() -> void:
 ## phone's edge-swipe back gesture caught by a pan that ran off the screen's
 ## edge (issue #196): it does nothing, so panning never leaves the map.
 func go_back() -> bool:
+	if _card_open:
+		_open_card(false)
+		return true
 	if _on_buttons() or city_on():   # what the top left button says
 		_on_home()
 		return true
 	if _map.panning():
 		return true
-	if _popup.visible and not (docked() and _selected == _map.here):
+	if strip_on() and _selected != _map.here:
+		to_town()
+	elif _popup.visible and not docked():
 		close_popup()
 	else:
 		get_tree().change_scene_to_file("res://scenes/main.tscn")
@@ -2009,18 +2138,32 @@ func prompts() -> Array:
 	var back := ["ui_cancel", tr("Map") if city_on() else town if _away() else tr("Home")]
 	var sides := ["tabs", tr("Map") + " · " + tr("Sinoi")]   # L1, then R1
 	if _tab == "place":
-		if _reel != null and is_instance_valid(_reel) and _reel.is_visible_in_tree():
-			# Another place's panel (issues #816, #836): L2 and R2 turn the travel reel.
-			var travel := _reel.has_focus()
-			return [["triggers", tr("How he travels")], sides, ["move", tr("Move")], ["ui_accept", tr("Travel") if travel else tr("Select")]] + fish + [back]
 		return [sides, ["move", tr("Move")], ["ui_accept", tr("Select")]] + fish + [back]
 	if _tab == "sinoi":
-		return [["tabs", town + " · " + tr("Map")], ["move", tr("Move")], ["ui_accept", tr("Details")], back]
+		return [["tabs", tr("Map") if strip_on() else town + " · " + tr("Map")], ["move", tr("Move")], ["ui_accept", tr("Details")], back]
+	if strip_on():
+		return _strip_prompts(fish, back)
 	var out := []
 	if docked() or _popup.visible:
 		out.append(["tabs", tr("Sinoi") + " · " + tr(str(Travel.place(_selected).get("name", _selected)))])
 	out.append_array([["move", tr("Move")], ["ui_accept", tr("Open")]] + fish + [["zoom", tr("Zoom")], back])
 	return out
+
+
+## The strip's: how he travels, holding A to set out (or A into his town), Y
+## for the big picture.
+func _strip_prompts(fish: Array, back: Array) -> Array:
+	var own := _selected == _map.here
+	var out := [["move", tr("Move")]]
+	if _strip.prev != null and not (_strip.prev.disabled and _strip.next.disabled):
+		out.append(["ways", tr("How he travels")])
+	if _strip.go != null and not _strip.go.disabled:
+		out.append(["ui_accept", tr("Go in") if own else tr("Hold to travel")])
+	out.append(["ui_explain", tr("Close the picture") if _card_open else tr("Picture")])
+	out.append_array(fish)
+	if own:
+		out.append_array([["zoom", tr("Zoom")], ["tabs", tr("Sinoi")]])
+	return out + [["ui_cancel", tr("Close")] if _card_open else back]
 
 
 ## On the world tab the d-pad moves between places, not between buttons, and
@@ -2034,9 +2177,10 @@ func _fish_place() -> String:
 	return _selected if _selected != "" else _map.here
 
 
-## True when the screen is wide enough for the place panel beside the map.
+## True when the pop-up of a town with no view is a panel beside the map: on a
+## wide enough screen.
 func docked() -> bool:
-	return not city_on() and size.x >= MAP_MIN + POPUP_W + 6.0
+	return not city_on() and not strip_on() and size.x >= MAP_MIN + POPUP_W + 6.0
 
 
 ## The map stops at the panel, and the cards at the top right move left of it.
@@ -2103,8 +2247,9 @@ func _input(event: InputEvent) -> void:
 		return
 	var step := PadTabs.step(event)
 	if step != 0:
-		# The tabs go round: world, place, Sinoi (#836); the travel reel turns on L2 and R2.
-		var order := ["world", "place", "sinoi"]
+		# The tabs go round: world, place, Sinoi (#836); with the strip the map is
+		# one selection, so just the map and Sinoi.
+		var order := ["world", "sinoi"] if strip_on() else ["world", "place", "sinoi"]
 		var to: String = order[posmod(order.find(_tab) + step, order.size())]
 		if to == "place" and _selected == _map.here and CityViews.has(_map.here):
 			enter_city()
@@ -2113,6 +2258,10 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if _tab != "world":
+		return
+	if event.is_action_pressed("ui_explain") and strip_on():
+		_open_card(not _card_open)
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
 		# _stick_hop() reads the stick: each small movement of it is an event (#1061).
@@ -2137,8 +2286,10 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_accept"):
 		if _selected == _map.here and CityViews.has(_map.here):
 			enter_city()
-		else:
+		elif not strip_on():
 			set_tab("place")
+		elif _strip.go != null and not _strip.go.disabled:
+			_hold = 0.0001
 		get_viewport().set_input_as_handled()
 
 
@@ -2173,16 +2324,17 @@ func _stick_hop(delta: float) -> void:
 ## first button takes focus; "sinoi": his battery card does, and the d-pad
 ## moves down his warning cards (#836).
 func set_tab(tab: String) -> void:
-	_tab = tab
+	_tab = "world" if tab == "place" and strip_on() else tab
+	tab = _tab
 	# His own town on the place tab is the town itself; choosing where to
 	# travel is the world map's.
-	if _on_buttons() and not _zooming and _selected == _map.here and CityViews.has(_map.here):
-		if tab == "world" and _in_city:
-			_in_city = false
-			_build_popup()
-	if _reel != null and is_instance_valid(_reel):
-		_reel.triggers = tab == "place"
-		_reel._relayout()
+	if tab == "world" and _in_city and _on_buttons() and not _zooming:
+		_in_city = false
+		_build_popup()
+	if tab == "sinoi":
+		_close_card()
+	_strip.live = tab == "world"
+	_strip.lit(tab == "world" or not _on_buttons())
 	if not _on_buttons() or _zooming:
 		return   # touch and the mouse have no tabs; the zoom's end gives the focus
 	var pad := get_node("/root/PadInput")
@@ -2197,16 +2349,14 @@ func set_tab(tab: String) -> void:
 	_style_panel()
 
 
-## Where a controller starts (PadInput): his battery on the Sinoi tab; another
-## place's panel on how he travels there (issue #816); his town's on the
-## button he left it by, else its first.
+## Where a controller starts (PadInput): his battery on the Sinoi tab; the
+## town he's in; the pop-up of one with no view on the button he left it by,
+## else its first.
 func pad_first() -> Control:
 	if _tab == "sinoi":
 		return _battery
 	if city_on():
 		return _city
-	if _reel != null and is_instance_valid(_reel) and _reel.is_visible_in_tree():
-		return _reel
 	var pad := get_node("/root/PadInput")
 	if str(_left_by.get("place", "")) == _selected:
 		for c in pad._focusables(_popup):
@@ -2224,13 +2374,11 @@ func _note_button() -> void:
 		_left_by = {"place": _selected, "what": get_node("/root/PadInput")._what(on)}
 
 
-## Shows `id` in the panel (or the pop-up), and keeps it on the map's screen.
+## Shows `id` in the strip, and keeps it in sight on the map.
 func select_place(id: String) -> void:
 	_look_at(id)
-	var at := _map.screen_pos(id)
-	if not Rect2(Vector2(16, 16), _map.size - Vector2(32, 32)).has_point(at):
-		_map.center_on(id)
 	_build_popup()
+	_follow()
 
 
 ## The nearest place from `from` in direction `dir` (a unit vector), on the
@@ -2318,7 +2466,7 @@ func _place_cards() -> void:
 			# Above the town's card on an upright screen, beside it on a wide one.
 			up = 0.0 if _city.wide() else _city.card_height() + 2.0
 			_city.keep_left(_itanema.get_combined_minimum_size().x + 2.0 if _itanema.visible else 0.0)
-		_itanema.position = Vector2(2, size.y - footer_height() - _itanema.get_combined_minimum_size().y - 2.0 - up)
+		_itanema.position = Vector2(2, size.y - footer_height() - _strip_h() - _itanema.get_combined_minimum_size().y - 2.0 - up)
 	_place_loan_cards()
 	# Sinoi's cards stacked under the top bar, the battery first (#808).
 	_battery.position = Vector2(2, top)
@@ -2327,6 +2475,7 @@ func _place_cards() -> void:
 		var under := _sinoi_box.position.y + (_sinoi_box.get_combined_minimum_size().y + 2.0 if _sinoi_box.visible else 0.0)
 		_tracker.position = Vector2(2, under)
 		_tracker.size = _tracker.get_combined_minimum_size()
+		_map.clear_zoom(Rect2(_tracker.position - _map.position, _tracker.size) if _tracker.visible else Rect2())
 
 
 ## The loan cards (#808; Deovandski: "For the loan warnings have it be on
@@ -2381,7 +2530,7 @@ func _small(text: String) -> Label:
 	var label := UiParts.paragraph("", 7, Color("d7e6ec"))
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size = Vector2(INNER_W, 0)
+	label.custom_minimum_size = Vector2(float(_box.get_meta("column_width", INNER_W)), 0)
 	return label
 
 
