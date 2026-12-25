@@ -3,6 +3,10 @@
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "Apabila anda <strong>mengeksport</strong> simpanan, permainan menulis fail JSON ke tempat yang anda pilih (atau ke muat turun, atau papan keratan anda). Apabila anda <strong>mengimport</strong> satu, ia hanya membaca fail yang anda pilih."
  },
+ "1f3dafc68ac4": {
+  "en": "Sinoi the Fisherman is offered by Wizard Deo Solutions, LLC. Write to <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, or open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>, where everyone can read it.",
+  "t": "Sinoi the Fisherman ditawarkan oleh Wizard Deo Solutions, LLC. Tulis kepada <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, atau buka satu <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue di GitHub</a>, yang boleh dibaca oleh semua orang."
+ },
  "1fc13386a3b2": {
   "en": "Privacy for Sinoi the Fisherman: no accounts, cookies, analytics, ads or tracking. Saves and the offline game files stay on your device.",
   "t": "Privasi untuk Sinoi the Fisherman: tiada akaun, kuki, analitik, iklan atau penjejakan. Simpanan dan fail permainan luar talian kekal di peranti anda."
@@ -35,10 +39,6 @@
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>Kawalan</strong> (Tetapan): jika anda menukar butang pengawal, kekunci atau gaya butang, atau menghidupkan Tahan untuk main, permainan menyimpan pilihan anda dalam fail kecil pada peranti anda, berasingan daripada simpanan anda. Tiada apa-apa dihantar; Set semula ke lalai memadamnya."
  },
- "485466b1b576": {
-  "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
-  "t": "Kali terakhir dikemas kini 10 Disember 2026. Hak cipta (c) 2026, Deovandski Skibinski Junior."
- },
  "485a60609d0c": {
   "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
   "t": "Simpanan anda disimpan hanya di peranti anda: dalam storan peribadi apl di Android, atau dalam storan pelayar laman ini (IndexedDB) di web."
@@ -54,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>Apl web yang dipasang:</strong> jika anda memasang versi pelayar atau memainkannya sekali, pelayar anda menyimpan salinan fail permainan (enjin, data permainan, ikon dan halaman luar talian, kira-kira 40 MB) supaya ia boleh bermula tanpa isyarat. Fail itu disimpan hanya di peranti anda, tidak pernah dihantar ke mana-mana, dan tidak mengandungi data peribadi. Apl hanya bertanya kepada laman web ini jika ada versi lebih baharu bagi fail itu. Menyahpasang apl atau mengosongkan data laman ini membuangnya, bersama simpanan pelayar."
- },
- "7eb60d1025d6": {
-  "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
-  "t": "Buka satu <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue di GitHub</a>."
  },
  "897cff131511": {
   "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",

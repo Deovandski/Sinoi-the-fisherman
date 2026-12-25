@@ -3,6 +3,10 @@
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "Quando você <strong>exporta</strong> um save, o jogo grava um arquivo JSON no lugar que você escolher (ou nos seus downloads, ou na área de transferência). Quando você <strong>importa</strong> um, ele lê só o arquivo que você escolher."
  },
+ "1f3dafc68ac4": {
+  "en": "Sinoi the Fisherman is offered by Wizard Deo Solutions, LLC. Write to <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, or open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>, where everyone can read it.",
+  "t": "Sinoi the Fisherman é oferecido pela Wizard Deo Solutions, LLC. Escreva para <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a> ou abra uma <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue no GitHub</a>, onde todos podem ler."
+ },
  "1fc13386a3b2": {
   "en": "Privacy for Sinoi the Fisherman: no accounts, cookies, analytics, ads or tracking. Saves and the offline game files stay on your device.",
   "t": "Privacidade do Sinoi the Fisherman: sem contas, cookies, análises, anúncios ou rastreamento. Os saves e os arquivos do jogo para uso off-line ficam no seu aparelho."
@@ -35,10 +39,6 @@
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>Controles</strong> (Configurações): se você mudar os botões do controle, as teclas ou o estilo dos botões, ou ligar Segurar para jogar, o jogo guarda sua escolha num pequeno arquivo no seu aparelho, separado do seu save. Nada é enviado; Restaurar o padrão apaga o arquivo."
  },
- "485466b1b576": {
-  "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
-  "t": "Última atualização: 10 de dezembro de 2026. Copyright (c) 2026, Deovandski Skibinski Junior."
- },
  "485a60609d0c": {
   "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
   "t": "Seu save fica guardado só no seu aparelho: no armazenamento privado do app no Android, ou no armazenamento do navegador deste site (IndexedDB) na web."
@@ -54,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>App web instalado:</strong> se você instalar a versão para navegador ou jogar uma vez, o navegador guarda uma cópia dos arquivos do jogo (o motor, os dados do jogo, os ícones e uma página off-line, cerca de 40 MB) para poder abrir sem sinal. Eles ficam só no seu aparelho, nunca são enviados a lugar nenhum e não contêm dados pessoais. O app só consulta este site para ver se há uma versão mais nova desses arquivos. Desinstalar o app ou limpar os dados deste site os remove, junto com o save do navegador."
- },
- "7eb60d1025d6": {
-  "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
-  "t": "Abra uma <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue no GitHub</a>."
  },
  "897cff131511": {
   "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",

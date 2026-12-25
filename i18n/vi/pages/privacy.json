@@ -3,6 +3,10 @@
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "Khi bạn <strong>xuất</strong> một bản lưu, trò chơi ghi một tệp JSON vào nơi bạn chọn (hoặc thư mục tải xuống, hoặc bộ nhớ tạm). Khi bạn <strong>nhập</strong> một bản lưu, nó chỉ đọc tệp bạn chọn."
  },
+ "1f3dafc68ac4": {
+  "en": "Sinoi the Fisherman is offered by Wizard Deo Solutions, LLC. Write to <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, or open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>, where everyone can read it.",
+  "t": "Sinoi the Fisherman do Wizard Deo Solutions, LLC cung cấp. Hãy viết thư đến <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, hoặc mở một <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue trên GitHub</a>, nơi mọi người đều có thể đọc."
+ },
  "1fc13386a3b2": {
   "en": "Privacy for Sinoi the Fisherman: no accounts, cookies, analytics, ads or tracking. Saves and the offline game files stay on your device.",
   "t": "Quyền riêng tư của Sinoi the Fisherman: không tài khoản, cookie, phân tích, quảng cáo hay theo dõi. Bản lưu và các tệp trò chơi ngoại tuyến ở lại trên thiết bị của bạn."
@@ -35,10 +39,6 @@
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>Điều khiển</strong> (Cài đặt): nếu bạn đổi nút tay cầm, phím hoặc kiểu nút, hoặc bật Giữ để chơi, trò chơi lưu lựa chọn của bạn trong một tệp nhỏ trên thiết bị, tách khỏi bản lưu. Không có gì được gửi đi; Khôi phục mặc định sẽ xóa nó."
  },
- "485466b1b576": {
-  "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
-  "t": "Cập nhật lần cuối ngày 10 tháng 12 năm 2026. Bản quyền (c) 2026, Deovandski Skibinski Junior."
- },
  "485a60609d0c": {
   "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
   "t": "Bản lưu của bạn chỉ được lưu trên thiết bị: trong bộ nhớ riêng của ứng dụng trên Android, hoặc trong bộ nhớ trình duyệt của trang này (IndexedDB) trên web."
@@ -54,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>Ứng dụng web đã cài:</strong> nếu bạn cài bản trình duyệt hoặc chơi nó một lần, trình duyệt sẽ giữ một bản sao các tệp của trò chơi (engine, dữ liệu trò chơi, biểu tượng và một trang ngoại tuyến, khoảng 40 MB) để có thể khởi động khi không có sóng. Chúng chỉ được lưu trên thiết bị của bạn, không bao giờ được gửi đi đâu và không chứa dữ liệu cá nhân. Ứng dụng chỉ hỏi trang web này xem có phiên bản mới hơn của các tệp đó không. Gỡ ứng dụng hoặc xóa dữ liệu của trang này sẽ xóa chúng, cùng với bản lưu trong trình duyệt."
- },
- "7eb60d1025d6": {
-  "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
-  "t": "Mở một <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue trên GitHub</a>."
  },
  "897cff131511": {
   "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",

@@ -3,6 +3,10 @@
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "セーブを<strong>エクスポート</strong>すると、ゲームはあなたが選んだ場所（またはダウンロードフォルダかクリップボード）に JSON ファイルを書き出します。<strong>インポート</strong>するときは、あなたが選んだファイルだけを読み込みます。"
  },
+ "1f3dafc68ac4": {
+  "en": "Sinoi the Fisherman is offered by Wizard Deo Solutions, LLC. Write to <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, or open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>, where everyone can read it.",
+  "t": "Sinoi the Fisherman は Wizard Deo Solutions, LLC が提供しています。<a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a> にメールを送るか、<a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">GitHub で issue</a> を作成してください。issue は誰でも読むことができます。"
+ },
  "1fc13386a3b2": {
   "en": "Privacy for Sinoi the Fisherman: no accounts, cookies, analytics, ads or tracking. Saves and the offline game files stay on your device.",
   "t": "Sinoi the Fisherman のプライバシー：アカウント、Cookie、アナリティクス、広告、トラッキングは一切ありません。セーブとオフライン用のゲームファイルは端末内にとどまります。"
@@ -35,10 +39,6 @@
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>操作</strong>（設定）：コントローラーのボタンやキー、ボタンの表示を変えたり、「長押しでプレイ」をオンにしたりすると、ゲームはその選択をセーブとは別の小さなファイルに端末内で保存します。何も送信されません。「初期設定に戻す」で削除されます。"
  },
- "485466b1b576": {
-  "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
-  "t": "最終更新日：2026年12月10日。Copyright (c) 2026, Deovandski Skibinski Junior."
- },
  "485a60609d0c": {
   "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
   "t": "セーブはあなたの端末にのみ保存されます。Android ではアプリ専用のストレージに、Web ではこのサイトのブラウザストレージ（IndexedDB）に保存されます。"
@@ -54,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>インストールした Web アプリ：</strong>ブラウザ版をインストールするか一度プレイすると、電波がなくても起動できるよう、ブラウザがゲームのファイル（エンジン、ゲームデータ、アイコン、オフライン用ページ、約 40 MB）のコピーを保持します。これらは端末内にのみ保存され、どこにも送信されず、個人データも含みません。アプリがこのウェブサイトに確認するのは、それらのファイルの新しいバージョンがあるかどうかだけです。アプリをアンインストールするか、このサイトのデータを消去すると、ブラウザのセーブとともに削除されます。"
- },
- "7eb60d1025d6": {
-  "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
-  "t": "<a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">GitHub で issue</a> を作成してください。"
  },
  "897cff131511": {
   "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",

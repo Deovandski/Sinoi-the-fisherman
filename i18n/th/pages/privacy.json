@@ -3,6 +3,10 @@
   "en": "When you <strong>export</strong> a save, the game writes a JSON file to the place you choose (or your downloads, or your clipboard). When you <strong>import</strong> one, it reads only the file you pick.",
   "t": "เมื่อคุณ<strong>ส่งออก</strong>เซฟ เกมจะเขียนไฟล์ JSON ไปยังที่ที่คุณเลือก (หรือโฟลเดอร์ดาวน์โหลด หรือคลิปบอร์ด) เมื่อคุณ<strong>นำเข้า</strong>เซฟ เกมจะอ่านเฉพาะไฟล์ที่คุณเลือก"
  },
+ "1f3dafc68ac4": {
+  "en": "Sinoi the Fisherman is offered by Wizard Deo Solutions, LLC. Write to <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a>, or open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>, where everyone can read it.",
+  "t": "Sinoi the Fisherman ให้บริการโดย Wizard Deo Solutions, LLC เขียนถึง <a href=\"mailto:Deovandski@wizarddeosolutions.com\">Deovandski@wizarddeosolutions.com</a> หรือเปิด <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue บน GitHub</a> ซึ่งทุกคนอ่านได้"
+ },
  "1fc13386a3b2": {
   "en": "Privacy for Sinoi the Fisherman: no accounts, cookies, analytics, ads or tracking. Saves and the offline game files stay on your device.",
   "t": "ความเป็นส่วนตัวของ Sinoi the Fisherman: ไม่มีบัญชี คุกกี้ การวิเคราะห์ โฆษณา หรือการติดตาม เซฟและไฟล์เกมออฟไลน์อยู่บนอุปกรณ์ของคุณ"
@@ -35,10 +39,6 @@
   "en": "<strong>Controls</strong> (Settings): if you change the controller's buttons, the keys or the button style, or turn on Hold to play, the game keeps your choice in a small file on your device, apart from your save. Nothing is sent; Reset to default deletes it.",
   "t": "<strong>การควบคุม</strong> (การตั้งค่า): ถ้าคุณเปลี่ยนปุ่มจอย ปุ่มคีย์บอร์ด หรือรูปแบบปุ่ม หรือเปิด \"กดค้างเพื่อเล่น\" เกมจะเก็บตัวเลือกของคุณไว้ในไฟล์เล็กๆ บนอุปกรณ์ แยกจากเซฟ ไม่มีการส่งข้อมูลใดๆ และ \"คืนค่าเริ่มต้น\" จะลบไฟล์นั้น"
  },
- "485466b1b576": {
-  "en": "Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.",
-  "t": "อัปเดตล่าสุด 10 ธันวาคม 2026 ลิขสิทธิ์ (c) 2026, Deovandski Skibinski Junior"
- },
  "485a60609d0c": {
   "en": "Your save is stored only on your device: in the app's private storage on Android, or in this site's browser storage (IndexedDB) on the web.",
   "t": "เซฟของคุณเก็บไว้บนอุปกรณ์ของคุณเท่านั้น: ในพื้นที่เก็บข้อมูลส่วนตัวของแอปบน Android หรือในพื้นที่เก็บข้อมูลเบราว์เซอร์ของเว็บนี้ (IndexedDB) บนเว็บ"
@@ -54,10 +54,6 @@
  "678d413c2f7f": {
   "en": "<strong>Installed web app:</strong> if you install the browser version or play it once, your browser keeps a copy of the game's files (the engine, game data, icons and an offline page, about 40 MB) so it can start with no signal. They're stored only on your device, never sent anywhere, and contain no personal data. The app only checks this website for a newer version of those files. Uninstalling the app or clearing this site's data removes them, along with the browser save.",
   "t": "<strong>เว็บแอปที่ติดตั้ง:</strong> ถ้าคุณติดตั้งเวอร์ชันเบราว์เซอร์หรือเล่นสักครั้ง เบราว์เซอร์จะเก็บสำเนาไฟล์ของเกมไว้ (เอนจิน ข้อมูลเกม ไอคอน และหน้าออฟไลน์ ราว 40 MB) เพื่อให้เริ่มได้แม้ไม่มีสัญญาณ ไฟล์เหล่านี้อยู่บนอุปกรณ์ของคุณเท่านั้น ไม่เคยถูกส่งไปที่ใด และไม่มีข้อมูลส่วนบุคคล แอปแค่ถามเว็บไซต์นี้ว่ามีไฟล์เวอร์ชันใหม่กว่าหรือไม่ การถอนการติดตั้งแอปหรือล้างข้อมูลของเว็บนี้จะลบไฟล์เหล่านั้น พร้อมกับเซฟในเบราว์เซอร์"
- },
- "7eb60d1025d6": {
-  "en": "Open an <a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue on GitHub</a>.",
-  "t": "เปิด<a href=\"https://github.com/Deovandski/Sinoi-the-fisherman/issues\">issue บน GitHub</a>"
  },
  "897cff131511": {
   "en": "<strong>Show performance</strong> and <strong>Wide frame</strong> (Home › Debug): if you turn one on, the game keeps that choice in a small file on your device. The graph only measures how long each frame takes while you play; nothing is kept or sent.",
