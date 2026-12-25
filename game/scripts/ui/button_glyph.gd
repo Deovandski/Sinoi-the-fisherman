@@ -193,8 +193,10 @@ static func move() -> Texture2D:
 
 ## The glyphs for a name used in prompts and in text ({btn:…}, ButtonText):
 ## an action PadInput binds, "move" (the d-pad or the arrow keys), "tabs" (L1
-## and R1), "triggers" (L2 and R2: every carousel, #836), "stick1" / "stick2" (finger 1's and finger 2's stick, after Swap
-## the sticks), "zoom" (zoom out and in, #939), or "dpad", "lstick", "rstick", "arrows".
+## and R1), "triggers" (L2 and R2: every carousel, #836), "ways" (the same, or
+## Z and C: the world map's ways to travel), "stick1" / "stick2" (finger 1's
+## and finger 2's stick, after Swap the sticks), "zoom" (zoom out and in,
+## #939), or "dpad", "lstick", "rstick", "arrows".
 static func named(what: String) -> Array:
 	var pad := _pad()
 	match what:
@@ -204,6 +206,10 @@ static func named(what: String) -> Array:
 			return [PadTabs.glyph(true), PadTabs.glyph(false)]
 		"triggers":
 			return [tex(["axis", JOY_AXIS_TRIGGER_LEFT]), tex(["axis", JOY_AXIS_TRIGGER_RIGHT])]
+		"ways":   # how he travels, on the world map: a keyboard has no triggers
+			if pad != null and str(pad.kind) == "keys":
+				return TownStrip.KEYS.keys().map(func(k): return tex(k))
+			return named("triggers")
 		"stick1", "stick2":
 			var swapped: bool = pad != null and bool(pad.swap_sticks)
 			var left := (what == "stick1") != swapped

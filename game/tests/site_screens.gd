@@ -57,7 +57,7 @@ func _ready() -> void:
 	# The town he's in opens by itself (issue #1103), on its market.
 	await _shot("town", "res://scenes/play_map.tscn", func(s):
 		s._city.pick(s._city.pins.find_custom(func(p): return p.service == "market")), 90)
-	# The world map, with Waterfall's pop-up: what's there and the way to it.
+	# The world map, with Waterfall in the strip: the way to it and its price.
 	await _shot("map", "res://scenes/play_map.tscn", func(s):
 		s.leave_city()
 		s._on_picked("Waterfall"), 60)

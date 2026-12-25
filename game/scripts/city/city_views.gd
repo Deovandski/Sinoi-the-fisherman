@@ -79,6 +79,27 @@ static func picture(place: String) -> Dictionary:
 	return {}
 
 
+static var _small := {}   # place -> its picture to be shown smaller (the last few)
+
+
+## The town's picture, to be drawn smaller than it is (the world map's strip
+## and card): with mipmaps, so it doesn't sparkle. Null for a place with no view.
+static func small(place: String) -> Texture2D:
+	if not of(place).is_empty() and not _small.has(place):
+		var tex: Texture2D = picture(place).get("texture")
+		var img := tex.get_image() if tex != null else null
+		if img == null:
+			return tex
+		if img.is_compressed():
+			img.decompress()
+		if not img.has_mipmaps():
+			img.generate_mipmaps()
+		if _small.size() >= 6:
+			_small.erase(_small.keys()[0])
+		_small[place] = ImageTexture.create_from_image(img)
+	return _small.get(place)
+
+
 static func _type(id: String) -> Dictionary:
 	for t in data().get("types", []):
 		if str(t.id) == id:

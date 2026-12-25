@@ -49,17 +49,22 @@ func _ready() -> void:
 		var now := get_tree().current_scene.scene_file_path.get_file().get_basename()
 		_check(did == c[2] and now == c[1], "%s: back -> %s (%s), wanted %s (%s)" % [c[0], now, did, c[1], c[2]])
 	# From any other screen the map opens in the town he's in (white paper
-	# chapter 9, "The city view"): back goes to the world map with his town's
-	# pop-up, then closes the pop-up, then goes home (issue #297).
+	# chapter 9, "The city view"): back goes to the world map; there it closes
+	# the big picture, then goes back to his town, then home.
 	await _open("res://scenes/play_map.tscn")
 	_check(get_tree().current_scene.city_on() and not get_tree().current_scene._popup.visible, "the map opens in his town")
 	back.go_back()
 	await get_tree().process_frame
-	_check(not get_tree().current_scene.city_on() and get_tree().current_scene._popup.visible, "back leaves the town for the map, with its pop-up open")
+	var play := get_tree().current_scene
+	_check(not play.city_on() and play._strip.visible, "back leaves the town for the map, with its strip")
+	play._on_picked("Forway")
+	play._open_card(true)
 	back.go_back()
-	for i in 6:
-		await get_tree().process_frame
-	_check(get_tree().current_scene.scene_file_path.ends_with("play_map.tscn") and not get_tree().current_scene._popup.visible, "back closes the map's pop-up first")
+	await get_tree().process_frame
+	_check(not play._card_open and play._selected == "Forway", "back closes the big picture first")
+	back.go_back()
+	await get_tree().process_frame
+	_check(get_tree().current_scene == play and play._selected == "Sanbi", "then goes back to his town, still on the map")
 	# Back right after panning the map is the edge-swipe gesture caught by
 	# the pan (issue #196): the map stays. Later, back goes home as usual.
 	MapOpening.from_home()

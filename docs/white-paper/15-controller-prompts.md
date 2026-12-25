@@ -69,7 +69,7 @@ A controller reaches every screen with focus, A and B (the pointer went in #560:
 | --- | --- |
 | Home (main menu) | Legend: A Select. "Better on 🎮" hides itself once a controller is in |
 | Settings, Controls | B on the X. Controls shows glyphs instead of the names "L1", "R2" and so on. A new Button style row |
-| Play map | L1/R1 tab glyphs on the panel. Legend for the world tab (Move, A Open, Y What's this?, B Home) and the place tab (A Select, B Map) |
+| Play map | On the strip: A by the button, L2 and R2 by the ways, Y on the small picture (#1118). Legend: Move, L2 R2 How he travels, A Hold to travel (A Go in for his own town), Y Picture, X Today's fish, L1 R1 Sinoi, B his town or Home |
 | Trip (fishing scene) | Legend: A Cast and B Back, with the glyphs on the Shore/Ocean and day/night switches. The watch opens with Y |
 | Fight (every fish game and land game) | The finger glyphs on the cursor rings on the intro card, and the hold-to-start ring around them. No legend during play: the screen stays clear |
 | Catch dialog, fish pop-ups | A Keep, B Let go. Y on a fish chip opens its pop-up |
@@ -120,6 +120,8 @@ Deo, after playing it: "can we have (A) or the equivalent of selection appear by
 - **Directions go where they point**, on every screen: the nearest button in line (the same row for left and right, the same column for up and down), else the nearest that way, the sideways distance counting less (Android's focus finder weighs them 13 to 1). Nothing that way: focus stays put. Godot's own search picked by distance alone, so right from Achievements went down to Play.
 
 ## The travel reel, and a frame on everything focused (#816)
+
+The reel on the map went with the panel it was in: since [#1118](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1118) the ways turn in [the strip](09-world-map.md#choosing-a-town), still on L2 and R2, and A is held to travel. The rest of this section stands.
 
 Deovandski (2026-12-13), on a controller: the route line ("Sanbi ››› 3 places ››› Blood") "is not highlighted", and "When the user presses A on a place to travel to on the world map, it highlights the options on travel here And the user can use the left/right on dpad, and have LB/LT on the buttons of the carousel to go back/forth between the options. Have the A button appear on the current selection and the button below 'Travel'".
 

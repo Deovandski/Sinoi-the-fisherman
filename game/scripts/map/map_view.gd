@@ -67,6 +67,12 @@ var trip := {}:
 		trip = value
 		queue_redraw()
 var _trip_ms := 0
+## How much of the way to the picked place is gold, 0 to 1: a controller's A
+## held to set out (PlayMap).
+var gold := 0.0:
+	set(value):
+		gold = value
+		queue_redraw()
 ## The journey's circles (issue #456; Deovandski, 2026-12-09: "draw the
 ## circles themselves only when Sinoi is traveling", as stepping stones with
 ## no numbers): drawn only while he travels, in their road's colour, with
@@ -161,6 +167,20 @@ var _dragging := false
 ## When the player last dragged the map (Time.get_ticks_msec()), so a back
 ## gesture right after panning can be told from a real back (issue #196).
 var last_drag_ms := -100000
+
+
+## + and - go under `card` (on this map) when it reaches them: in Arabic
+## they're on its side of the screen.
+func clear_zoom(card: Rect2) -> void:
+	if _zoom_box == null:
+		return
+	var tall := _zoom_box.size.y
+	var top := (size.y - tall) / 2.0
+	var down := 0.0
+	if card.grow(2.0).intersects(Rect2(_zoom_box.position.x, top, _zoom_box.size.x, tall)):
+		down = maxf(minf(card.end.y + 3.0 - top, size.y - tall - 2.0 - top), 0.0)
+	_zoom_box.offset_top = down - tall / 2.0
+	_zoom_box.offset_bottom = down + tall / 2.0
 
 
 func _ready() -> void:
@@ -505,18 +525,20 @@ func _route(pts: PackedVector2Array) -> void:
 	var width := clampf(step * 0.6, 6.0, 10.0)
 	var reveal := clampf((Time.get_ticks_msec() - _trip_ms) / 1000.0 / REVEAL_TIME, 0.0, 1.0)
 	var shown := total * (1.0 - pow(1.0 - reveal, 2.0))   # eases out
-	# The lane, as far as it has got.
-	var lane := PackedVector2Array([pts[0]])
-	for i in range(1, pts.size()):
-		if lengths[i] <= shown:
-			lane.append(pts[i])
-		else:
-			lane.append(_along(pts, lengths, shown)[0])
-			break
-	if lane.size() >= 2:
-		draw_polyline(lane, LANE, width, true)
+	# The lane, as far as it has got; then what's gold of it.
+	for part in [[shown, LANE, width], [shown * gold, HERE, width - 2.0]]:
+		if float(part[0]) <= 0.0:
+			continue
+		var lane := PackedVector2Array([pts[0]])
+		for i in range(1, pts.size()):
+			if lengths[i] <= float(part[0]):
+				lane.append(pts[i])
+			else:
+				lane.append(_along(pts, lengths, float(part[0]))[0])
+				break
+		draw_polyline(lane, part[1], float(part[2]), true)
 		for p in [lane[0], lane[lane.size() - 1]]:
-			draw_circle(p, width / 2.0, LANE)
+			draw_circle(p, float(part[2]) / 2.0, part[1])
 	# The chevrons: a conveyor from the start towards the destination.
 	var arm := width * 0.46
 	var phase := fmod(Time.get_ticks_msec() / 1000.0 * CHEVRON_SPEED, 1.0) * step
