@@ -29,6 +29,7 @@ const ART := "res://assets/placeholder/map/world_map.webp"
 ## sit, whatever size the picture is (issue #574).
 const LAYOUT := Vector2(720, 360)
 const SEA := Color("124e89")
+const PAST_EDGE := Color("0d1b2a")   # the bars' colour, past the map's top edge
 const TAP_SLOP := 4.0
 const HIT := 12.0
 const HERE := Color("ffd166")
@@ -101,6 +102,11 @@ var zoom := 1.0:
 	set(value):
 		zoom = maxf(value, 0.05)
 		_clamp()
+## How far a hand may pull the map down past its top edge (PlayMap: the height
+## of the cards at the top left), so no place stays under them: Gandew and
+## Sunland lie in that corner (#1120). Centring on a town never uses it.
+var top_room := 0.0
+var _room := 0.0   # top_room since the last pan or zoom by hand, 0 after centring
 ## Where the map sits when it's shorter than the view: 0 at the top, 0.5 in
 ## the middle (the Play map keeps it at the top, issue #186, and uses the
 ## space under it).
@@ -245,6 +251,9 @@ func _draw_paper() -> void:
 	_paper.draw_rect(Rect2(Vector2.ZERO, size), SEA)
 	if texture != null:
 		_paper.draw_texture_rect(texture, Rect2(offset, map_size() * zoom), false)
+		if offset.y > 0.0 and _room > 0.0:   # pulled past its top edge: the dark of the bars, and an edge
+			_paper.draw_rect(Rect2(0.0, 0.0, size.x, offset.y), PAST_EDGE)
+			_paper.draw_rect(Rect2(0.0, offset.y - 1.0, size.x, 1.0), HERE)
 
 
 func map_size() -> Vector2:
@@ -258,6 +267,7 @@ func map_pos(id: String) -> Vector2:
 
 func center_on(id: String) -> void:
 	_stop_glide()
+	_room = 0.0
 	offset = (size / 2.0 - map_pos(id) * zoom).round()
 	_clamp()
 
@@ -369,7 +379,11 @@ func panning(within_ms := 900) -> bool:
 func _clamp() -> void:
 	var m := map_size() * zoom
 	offset.x = (size.x - m.x) / 2.0 if m.x <= size.x else clampf(offset.x, size.x - m.x, 0.0)
-	offset.y = (size.y - m.y) * align if m.y <= size.y else clampf(offset.y, size.y - m.y, 0.0)
+	var spare := size.y - m.y   # the room around a map shorter than the view
+	if spare >= 0.0:
+		offset.y = clampf(offset.y, spare * align, minf(spare * align + _room, maxf(spare, spare * align)))
+	else:
+		offset.y = clampf(offset.y, spare, _room)
 	offset = offset.round()
 	queue_redraw()
 
@@ -391,6 +405,7 @@ func zoom_by(factor: float, pivot := Vector2(-1, -1)) -> void:
 		return
 	var spot := (pivot - offset) / zoom
 	zoom = z
+	_room = top_room
 	offset = pivot - spot * z
 	_clamp()
 	last_drag_ms = Time.get_ticks_msec()   # like a pan: a back gesture now isn't a back
@@ -399,6 +414,7 @@ func zoom_by(factor: float, pivot := Vector2(-1, -1)) -> void:
 ## Moves the map by `d` screen pixels (a controller's right stick, issue #560).
 func pan_by(d: Vector2) -> void:
 	_stop_glide()
+	_room = top_room
 	offset += d
 	_clamp()
 
@@ -473,6 +489,7 @@ func _gui_input(event: InputEvent) -> void:
 		if _dragging or event.position.distance_to(_press_at) > TAP_SLOP:
 			_dragging = true
 			last_drag_ms = Time.get_ticks_msec()
+			_room = top_room
 			offset = _press_offset + (event.position - _press_at)
 			_clamp()
 		accept_event()

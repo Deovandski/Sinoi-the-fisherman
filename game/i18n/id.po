@@ -2862,6 +2862,16 @@ msgid_plural "%d circles"
 msgstr[0] "%d lingkaran"
 
 #, c-format
+msgid "%d circle crosses the desert, with its sandstorms and sand worms."
+msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
+msgstr[0] ""
+
+#, c-format
+msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgstr[0] ""
+
+#, c-format
 msgid "%d cm"
 msgstr "%d cm"
 
@@ -4367,6 +4377,9 @@ msgstr "Tawaran tumpangan gratis: %d%% sehari."
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "Gratis, dingin dan lapar. Bangun dengan %d%% energi."
+
+msgid "Free, slower, and more trouble."
+msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -7553,6 +7566,9 @@ msgstr "Belum tertangkap."
 msgid "Not enough balls."
 msgstr "Bola tidak cukup."
 
+msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
 msgid "Not enough in his purse for the stake."
 msgstr "Uang di kantongnya tidak cukup untuk taruhan."
 
@@ -7746,6 +7762,9 @@ msgstr "Lepas ketukan"
 
 msgid "Off the board"
 msgstr "Di luar papan"
+
+msgid "Off the road"
+msgstr ""
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8463,6 +8482,10 @@ msgstr "Ko’cek’be’rat’ha’ri’i’ni’"
 
 msgid "Pose"
 msgstr "Pose"
+
+#. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
+msgid "Potted Wooly"
+msgstr ""
 
 msgid "Pray"
 msgstr "Berdoa"
@@ -11420,6 +11443,9 @@ msgstr "Ringkasan hari ini, lalu tidur"
 msgid "The Deep"
 msgstr "Laut Dalam"
 
+msgid "The desert"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
 msgstr "Tepi Gurun"
@@ -13226,6 +13252,10 @@ msgstr "Keju Wooly yang disimpan di ruang madu hitam Sweetlake selama sekitar ti
 msgid "Wooly Filet Mignon"
 msgstr "Filet Mignon Wooly"
 
+#. data/restaurants.json: potted_wooly.about (what the dish is)
+msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
+msgstr ""
+
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "Kabar di penginapan: %s legendaris terlihat di %s. Legendanya menggigit %d kali lebih sering di sana sampai %s, dengan joran safir berat."
@@ -13244,6 +13274,9 @@ msgstr "Kabar saat makan: %s legendaris terlihat di %s. Legendanya menggigit %d 
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "Kata-kata di bawah layar untuk suara yang penting: umpan dimakan, tali putus, meleset."
+
+msgid "Work his passage"
+msgstr ""
 
 msgid "World"
 msgstr "Dunia"

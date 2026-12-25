@@ -27,6 +27,7 @@
 		{"id": "boiling_ramen", "name": "Boiling Ramen", "about": "Ramen cooked on the hottest geyser, with local seasonings, and meat, game or fish.", "places": ["Flatland"], "pearls": 12, "lore_price": true, "energy": 3, "icon": "ramen"},
 		{"id": "wooly_filet", "name": "Wooly Filet Mignon", "about": "Wrapped in smoked Bagarisa bacon: one of the most expensive dishes around.", "places": ["Forway"], "pearls": 50, "lore_price": true, "energy": 8, "full": true, "icon": "filet"},
 		{"id": "purplebread_sandworm", "name": "Purplebread with Sandworm", "about": "Sweet and nutty: fruit and meat on a stick.", "places": ["Sundeath"], "pearls": 15, "lore_price": true, "energy": 2, "take": true, "icon": "worm_skewer"},
+		{"id": "potted_wooly", "name": "Potted Wooly", "about": "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom.", "places": ["Gandew"], "pearls": 10, "energy": 2, "take": true, "icon": "potted_wooly"},
 		{"id": "honey_aged_cheese", "name": "Black Honey Aged Wooly Cheese", "about": "Wooly cheese left in Sweetlake's black honey vaults for about three months.", "places": ["Sundeath"], "pearls": 20, "energy": 2, "icon": "honey_cheese"},
 		{"id": "baked_crocus", "name": "Baked Crocus with Tastyleaf", "about": "Crocus meat with Tastyleaf seasoning.", "places": ["Tastyleaf"], "pearls": 12, "energy": 3, "icon": "crocus"},
 		{"id": "quick_cake", "name": "Quick Cake", "about": "Tastes amazing, but passes through you incredibly quick.", "places": ["Triangle"], "pearls": 5, "lore_price": true, "energy": 1, "icon": "quick_cake"},

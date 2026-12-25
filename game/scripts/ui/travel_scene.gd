@@ -81,7 +81,7 @@ func _draw() -> void:
 		for x in range(-6, int(w) + 6, 6):
 			draw_rect(Rect2(x - (f % 6), ground + 2, 3, 1), DASH)
 	var cx := roundf(w / 2.0)
-	match way:
+	match "shared" if water and way == "walk" else way:   # working his passage: aboard with the rest
 		"walk":
 			_sinoi_walking(cx - 2, ground, f)
 		"ride", "ride_escort":

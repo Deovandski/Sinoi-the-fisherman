@@ -610,6 +610,14 @@ def food_icon(kind):
         poly(img, [(7, 9), (14, 5), (14, 10), (7, 14)], "tan")
         for x, y, c in ((9, 10, "white"), (11, 8, "red"), (12, 10, "rust"), (4, 9, "gold")):
             put(img, x, y, c)
+    elif kind == "potted_wooly":  # Gandew's potted meat: a clay pot, the lid off, a gold band round it (#1120)
+        rect(img, 3, 7, 12, 13, "orange_dk")
+        rect(img, 11, 7, 12, 13, "rust")
+        rect(img, 4, 14, 11, 14, "rust")
+        rect(img, 3, 10, 12, 10, "gold")
+        ellipse(img, 7.5, 6, 5.4, 1.9, "tan")
+        ellipse(img, 7.5, 5.6, 4.2, 1.6, "rust")           # the meat, its fat set white on top
+        put(img, 5, 5, "white"); put(img, 8, 6, "white"); put(img, 10, 5, "white")
     elif kind == "cocona_stew":  # a black stew in its shell, roots and meat in it
         _bowl(img, "plum_dk", "wood_dk", "wood_dk", "plum_dk")
         rect(img, 4, 6, 6, 7, "orange")                # roots
@@ -624,7 +632,8 @@ def food_icon(kind):
 FOOD_ICONS = ["skewer", "bar", "wrap", "tin", "sausage", "bread", "cake", "pack", "jar",
               # issue #1072
               "worm_skewer", "sanbi_beer", "bread_beer", "fihi_stew", "fried_fish", "basi", "floater", "nose", "black_mead",
-              "sweetlake_water", "ramen", "filet", "honey_cheese", "crocus", "quick_cake", "cocona_stew"]
+              "sweetlake_water", "ramen", "filet", "honey_cheese", "crocus", "quick_cake", "cocona_stew",
+              "potted_wooly"]                               # issue #1120
 
 
 def build_food():

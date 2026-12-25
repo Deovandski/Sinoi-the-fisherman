@@ -13,9 +13,9 @@
 		"Factors are Claude's first guess; tune them here.",
 		"'hash': Hash fish are trophies (Deovandski, 2026-12-03): only the 'interested' places' markets buy them, and they pay 'extra' times the usual price (with the day's swing); elsewhere they aren't wanted.",
 		"Forway embassies post bounties for them too (issue #84).",
-		"Which places are interested is Claude's first pick (issue #83), without Cruro (no market) and Fuhrair and Gandew (Sinoi never goes there): Deovandski, 2026-12-04, issue #268.",
+		"Which places are interested is Claude's first pick (issue #83), without Cruro (no market) and Fuhrair and Gandew (Sinoi didn't go there then): Deovandski, 2026-12-04, issue #268.",
 		"'shiny' (issue #360): what a market pays for a shiny fish from Fost Run (waters.json 'shiny'), times its usual price, because some like it for the looks (Deovandski: 'Some merchants and people like it more purely for the looks'). Forway and Gandew pay double, Freeish 1.5 times (Deovandski, 2026-12-10); elsewhere it sells like any other.",
-		"'desert' (issue #963; Deovandski, 2026-12-18: \"sure. Add that.\"): the desert towns pay more for every fish, Hash ones too, because fish are rare there. Sundeath (Sinoi goes there) and Gandew (he doesn't, too hot: it's here for when he does) pay half as much again; the number is Claude's pick.",
+		"'desert' (issue #963; Deovandski, 2026-12-18: \"sure. Add that.\"): the desert towns pay more for every fish, Hash ones too, because fish are rare there. Sundeath and Gandew (open to him since issue #1120) pay half as much again; the number is Claude's pick.",
 		"'sections' are the Market's menu in a town (Deovandski, 2026-12-13): each button opens the market with only these stalls; after a trip the market shows them all."
 	],
 	"sections": {

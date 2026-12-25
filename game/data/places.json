@@ -12,11 +12,13 @@
 		"A fishing entry's 'needs' is the gear it takes to fish there: 'ball', the rod's ball (or better), and 'tackle', a piece of tackle he carries; 'energy_rate' is how much faster his energy goes there (Endlessboil's Boiling Lake: \"his bars are spent at 2x the rate. Requires a Sapphire rod and special tackle bought on EndlessFog\", issue #708).",
 		"'zones' (issue #432; Deovandski, 2026-12-10): on an ocean spot, the sea zones Sinoi can sail to from there, the first one where 'Go fishing' goes until he picks another on the boat chart; measured on the map from the World Lore's water regions. 'steps' is how much farther out a zone is (Waters 'zones' 'step' says what a step costs): Claude's first guess from the distances on the map, Deovandski's to set.",
 		"Tastyleaf, Ganyrami and Freeish got their ocean with the zones (Deovandski, 2026-12-10: 'yes. Ganyrami and Freeish share the same region'), so Freeish sails the same zones as Ganyrami, from the same coast.",
-		"'travel': where a new game starts and the price per circle (Deovandski, 2026-12-02; 5 pearls a circle is the Vraki campaign's price of passage on a merchant boat); on the 'main_roads', the roads between the kingdoms (Forway, Sanbi, Tolerideme, Freeish, and Gandew's road as far as Flatland, since Gandew is off limits), a circle costs 'main_road_pearls' (Deovandski, 2026-12-04, issue #260: '3 pearls for kingdom routes, 5 everything else'); main roads also have a campfire and a road inn at every circle (inns.json 'road').",
+		"'travel': where a new game starts and the price per circle (Deovandski, 2026-12-02; 5 pearls a circle is the Vraki campaign's price of passage on a merchant boat); on the 'main_roads', the roads between the kingdoms (Forway, Sanbi, Tolerideme, Freeish, and Gandew's road as far as Flatland), a circle costs 'main_road_pearls' (Deovandski, 2026-12-04, issue #260: '3 pearls for kingdom routes, 5 everything else'); main roads also have a campfire and a road inn at every circle (inns.json 'road').",
 		"Names go through tr().",
 		"'left_out' (Deovandski, 2026-12-22: \"Remove ForkPoint as a travel option on the map.\"): places the lore map has, and routes.json's roads still reach (tools/world_map.py writes them from the lore), that the game leaves out: not drawn on the map, not a place to go, never passed through, and their roads are dropped when the game reads routes.json (Travel._load). Each names where a save standing there is moved to (Travel.here()). Its entry below stays as it was, so taking the line out brings it back.",
-		"'closed_roads' (#777): roads Sinoi never takes, though the map still draws them. Sundeath to Midridge is not one (Deovandski, 2026-12-22: \"that horizontal path is not in the full desert but rather in the transitional zone. So not terrible weather for him\"): the yellow village road the lore map added in HusbandOutWorld #511, 8 circles, stays open, while the desert road from Flatland stays closed.",
-		"'off_limits': places Sinoi never travels to, and never passes through, and why: 'danger' (Deovandski, 2026-12-03, issue #131: Hifuna is too dangerous for him; Bahyum too, issue #200; Aldemeri, issue #204), 'cold' or 'hot' (Deovandski, 2026-12-03, issue #200: Fuhrair and Old Fuhrair are too cold for him; Gandew, Sundeath and Endlessboil too hot).",
+		"'closed_roads' (#777): roads Sinoi never takes, though the map still draws them. Sundeath to Midridge is not one (Deovandski, 2026-12-22: \"that horizontal path is not in the full desert but rather in the transitional zone. So not terrible weather for him\"): the yellow village road the lore map added in HusbandOutWorld #511, 8 circles, stays open, while the desert road from Flatland stays closed. The desert roads from Flatland to Gandew and from Gandew to Sundeath are open since 2026-12-25 (issue #1120; Deovandski: \"let's lift the ban for traveling between Sundeath and Gandew\").",
+		"'off_limits': places Sinoi never travels to, and never passes through, and why: 'danger' (Deovandski, 2026-12-03, issue #131: Hifuna is too dangerous for him; Bahyum too, issue #200; Aldemeri, issue #204), 'cold' or 'hot' (Deovandski, 2026-12-03, issue #200: Fuhrair and Old Fuhrair are too cold for him; Gandew, Sundeath and Endlessboil too hot; those three have opened since).",
+		"Since 2026-12-25 (issue #1120; Deovandski: \"I want to give more free will to the player to control Sinoi with that character only really speaking up, so to speak, on very obvious choices\") the player can pick any place on the map, and 'off_limits' keeps only the very obvious ones. Gandew and Aldemeri opened. The lands past the map's edge (routes.json 'edge_lands') are off limits by themselves, 'danger' unless they're listed here: Sunland too hot, Whiteland too cold, Woodland and Newland too dangerous.",
+		"No road reaches Aldemeri: its ways run off the road from the nearest circle, as the World Lore reaches a place with none (routes.json 'off_road', tools/world_map.py OFF_ROAD).",
 		"The map's pop-up shows him scared, freezing or sweating.",
 		"'ways' (issue #279, reworked in #282; Deovandski, 2026-12-05: 'Instead of walk, have \"Public Wagon\" or whatever the name for the public transport the kingdom offers.",
 		"See Vol 2.",
@@ -49,7 +51,7 @@
 		"main_roads": [["Forway", "Sanbi"], ["Sanbi", "Waterfall"], ["Waterfall", "Tolerideme"], ["Forway", "Flatland"], ["Forway", "Deltacross"], ["Deltacross", "Freeish"]],
 		"energy_per_circle": 0.5,
 		"closed_roads": [
-			{"between": ["Flatland", "Sundeath"], "why": "sinoi", "about": "The desert road (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there; Sundeath is reached through the Freeish forests."},
+			{"between": ["Flatland", "Sundeath"], "why": "sinoi", "about": "The desert road (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there; the direct road stays closed, and he reaches Sundeath through Gandew or the Freeish forests."},
 			{"between": ["Forway", "Bahyum"], "why": "sinoi", "about": "Forway to Tolerideme goes by Waterfall, never by Bahyum (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there."},
 			{"between": ["Bahyum", "Tolerideme"], "why": "sinoi", "about": "The other half of the Bahyum road (#777)."}
 		],
@@ -59,10 +61,10 @@
 		"off_limits": {
 			"Hifuna": "danger",
 			"Bahyum": "danger",
-			"Aldemeri": "danger",
 			"Fuhrair": "cold",
 			"Old Fuhrair": "cold",
-			"Gandew": "hot"
+			"sunland": "hot",
+			"whiteland": "cold"
 		}
 	},
 	"kingdoms": {

@@ -2872,6 +2872,18 @@ msgstr[0] "%d घेरा"
 msgstr[1] "%d घेरे"
 
 #, c-format
+msgid "%d circle crosses the desert, with its sandstorms and sand worms."
+msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
+msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
 msgid "%d cm"
 msgstr "%d सेमी"
 
@@ -4407,6 +4419,9 @@ msgstr "मुफ़्त सवारी की पेशकश: रोज़ 
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "मुफ़्त, ठंडा और भूखा। %d%% ऊर्जा के साथ जागें।"
+
+msgid "Free, slower, and more trouble."
+msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -7602,6 +7617,9 @@ msgstr "अभी पकड़ी नहीं।"
 msgid "Not enough balls."
 msgstr "गेंदें काफ़ी नहीं हैं।"
 
+msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
 msgid "Not enough in his purse for the stake."
 msgstr "दाँव के लिए थैली में काफ़ी नहीं।"
 
@@ -7796,6 +7814,9 @@ msgstr "ताल से बाहर"
 
 msgid "Off the board"
 msgstr "बोर्ड से बाहर"
+
+msgid "Off the road"
+msgstr ""
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8517,6 +8538,10 @@ msgstr "आज’जेब’भारी’"
 
 msgid "Pose"
 msgstr "पोज़"
+
+#. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
+msgid "Potted Wooly"
+msgstr ""
 
 msgid "Pray"
 msgstr "प्रार्थना"
@@ -11482,6 +11507,9 @@ msgstr "दिन की झलक, फिर सोना"
 msgid "The Deep"
 msgstr "गहराई"
 
+msgid "The desert"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
 msgstr "रेगिस्तान का किनारा"
@@ -13292,6 +13320,10 @@ msgstr "स्वीटलेक के काले शहद वाले त�
 msgid "Wooly Filet Mignon"
 msgstr "वूली फ़िले मिन्यों"
 
+#. data/restaurants.json: potted_wooly.about (what the dish is)
+msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
+msgstr ""
+
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "सराय की अफ़वाह: एक पौराणिक %s %s में देखी गई। वहाँ उसकी पौराणिक मछलियाँ %d गुना ज़्यादा फँसती हैं, %s तक, भारी नीलम की छड़ी से।"
@@ -13310,6 +13342,9 @@ msgstr "खाने पर अफ़वाह: एक पौराणिक %s 
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "ज़रूरी आवाज़ों के लिए स्क्रीन के नीचे शब्द: मछली फँसना, डोर टूटना, चूकना।"
+
+msgid "Work his passage"
+msgstr ""
 
 msgid "World"
 msgstr "दुनिया"

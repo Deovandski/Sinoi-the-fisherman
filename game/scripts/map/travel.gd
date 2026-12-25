@@ -147,7 +147,7 @@ static func path(from: String, to: String, via := "") -> Array[Vector2]:
 
 ## What circle `k` (0-based, in the order he meets them) of the road from
 ## `from` to `to` holds on the lore map (Sinoi #983, HusbandOutWorld #426):
-## {"danger": [bandits, nature], each 1 to 3, "hash": its Hash band, 1 Most to
+## {"danger": [bandits, nature], each 1 to 3, "off_road": true past the end of the roads, "hash": its Hash band, 1 Most to
 ## 5 Rarest (HusbandOutWorld #435, which replaced beasts), "factions": [lore
 ## ids] whose ground it's on, "reaches": those of them that only reach into it, "lands": the World Lore's land areas it touches
 ## (issue #999, HusbandOutWorld's habitats.json)} and, on a circle in a zone, "region": the
@@ -169,7 +169,8 @@ static func circle_at(from: String, to: String, k: int, via := "") -> Dictionary
 		if levels.size() == 3:   # [bandits, beasts, nature], before #435
 			levels = [levels[0], levels[2]]
 		var lands: Array = r.get("lands", [])   # the World Lore's land areas (#999)
-		var out := {"danger": levels, "hash": int(bands[i]) if i < bands.size() else 5, "factions": groups[i] if i < groups.size() else [], "reaches": reaches[i] if i < reaches.size() else [], "lands": lands[i] if i < lands.size() else []}
+		var off: Array = r.get("off_road", [])   # past the end of the roads (Aldemeri)
+		var out := {"danger": levels, "off_road": i < off.size() and int(off[i]) == 1, "hash": int(bands[i]) if i < bands.size() else 5, "factions": groups[i] if i < groups.size() else [], "reaches": reaches[i] if i < reaches.size() else [], "lands": lands[i] if i < lands.size() else []}
 		# A circle in a zone of the lore map rolls that zone's table, not the road's (routes.json
 		# "zones": the desert's edge, HusbandOutWorld M29).
 		var zones: Array = r.get("zones", [])
@@ -243,7 +244,8 @@ static func place(id: String) -> Dictionary:
 ## lore map writes its name), "nature" (the lore's level, 1 to 3; 0 if none)}].
 ## Travel.place() finds them too, drawn right on their point (no 'foot'), and
 ## they're always off limits (Deovandski, 2026-12-22: "let the user pick it,
-## but show the \"Too dangerous for Sinoi\" warning").
+## but show the \"Too dangerous for Sinoi\" warning"), each for its own reason
+## (off_limits_why).
 static func edge_lands() -> Array:
 	_load()
 	return _edges
@@ -329,9 +331,11 @@ static func is_village(id: String) -> bool:
 	return str(place(id).get("kind", "")) == "village"
 
 
-## Places Sinoi never goes to or through: Hifuna, too dangerous (issue
-## #131); Fuhrair and Old Fuhrair, too cold; Gandew and Sundeath, too hot
-## (issue #200).
+## Places Sinoi never goes to or through (places.json travel.off_limits):
+## only the very obvious ones (Deovandski, 2026-12-25: "I want to give more
+## free will to the player to control Sinoi with that character only really
+## speaking up … on very obvious choices"). The map still lets the player pick
+## them, and Sinoi says why not.
 static func off_limits(id: String) -> bool:
 	return off_limits_why(id) != ""
 
@@ -339,12 +343,8 @@ static func off_limits(id: String) -> bool:
 ## Why Sinoi won't go to `id`: "danger", "cold" or "hot"; "" if he will.
 static func off_limits_why(id: String) -> String:
 	_load()
-	if is_edge(id):
-		return "danger"   # past the map's edge (#1002)
-	var all: Variant = _travel.get("off_limits", {})
-	if typeof(all) == TYPE_ARRAY:
-		return "danger" if (all as Array).has(id) else ""
-	return str((all as Dictionary).get(id, ""))
+	# Past the map's edge (#1002) he never goes: "danger" unless the list says otherwise.
+	return str((_travel.get("off_limits", {}) as Dictionary).get(id, "danger" if is_edge(id) else ""))
 
 
 ## Energy bars a circle of travel takes (places.json travel.energy_per_circle;
@@ -417,12 +417,39 @@ static func find(from: String, to: String) -> Dictionary:
 
 
 ## What a trip costs: each leg's circles at its price per circle (3 on a
-## main road, 5 elsewhere; issue #260).
+## main road, 5 elsewhere; issue #260). Off the road nobody takes a fare (the
+## World Lore's Economy.md › Travel › Off the Roads: "for free and sleeping outside").
 static func price(trip: Dictionary) -> int:
 	var total := 0
 	for leg in trip.get("legs", []):
-		total += int(leg.circles) * pearls_per_circle_on(str(leg.from), str(leg.to))
+		total += (int(leg.circles) - _off_road_of(leg)) * pearls_per_circle_on(str(leg.from), str(leg.to))
 	return total
+
+
+## How many circles of `trip` are off the road (routes.json "off_road": the
+## way to Aldemeri, which no road reaches).
+static func off_road(trip: Dictionary) -> int:
+	var n := 0
+	for leg in trip.get("legs", []):
+		n += _off_road_of(leg)
+	return n
+
+
+static func _off_road_of(leg: Dictionary) -> int:
+	for r in routes():
+		if _ends(r, str(leg.from), str(leg.to), str(leg.get("via", ""))) != 0:
+			return (r.get("off_road", []) as Array).filter(func(x): return int(x) == 1).size()
+	return 0
+
+
+## True when the road from `a` to `b` ends before it gets there.
+static func ends_early(a: String, b: String) -> bool:
+	return _off_road_of({"from": a, "to": b}) > 0
+
+
+## How many circles of `trip` roll the table of `region` ("Gandew Desert").
+static func circles_in(trip: Dictionary, region: String) -> int:
+	return range(int(trip.get("circles", 0))).filter(func(i): return str(RoadEvents.leg_at(trip, i).region) == region).size()
 
 
 ## The ways to travel (issue #279, reworked in #282): the Shared Wagon (or
@@ -508,7 +535,20 @@ static func ways_for(save: Dictionary, trip: Dictionary) -> Array:
 		out.append("private")
 	if Merchants.offer_for(save, str(trip.get("to", ""))):
 		out.append("merchant")
+	if not out.has("walk") and stranded(save, trip, out):
+		out.append("walk")
 	return out
+
+
+## True when he's somewhere with nothing to earn a ball from (no market and no
+## embassy: Aldemeri, Endlessboil) and none of `ways` is one he can pay: he
+## then works his passage, on foot's terms, boats too, so nowhere the player
+## sends him is a place he can't leave.
+static func stranded(save: Dictionary, trip: Dictionary, ways: Array) -> bool:
+	var from := str(trip.get("from", ""))
+	if Market.has_market(from) or Loans.has_embassy(from):
+		return false
+	return ways.all(func(w): return price_for(save, trip, str(w)) > int(save.get("pearls", 0)))
 
 
 ## A way's name for `trip`: wagons become boats on the water. Each name is a
@@ -517,7 +557,7 @@ static func way_name(id: String, trip := {}) -> String:
 	var wet := water(trip)
 	match id:
 		"walk":
-			return TranslationServer.translate("Walk")
+			return TranslationServer.translate("Walk") if wet == "none" else TranslationServer.translate("Work his passage")
 		"shared":
 			return {"none": TranslationServer.translate("Shared Wagon"), "some": TranslationServer.translate("Shared Wagon and Boat"), "all": TranslationServer.translate("Shared Boat")}[wet]
 		"private":

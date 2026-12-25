@@ -2862,6 +2862,16 @@ msgid_plural "%d circles"
 msgstr[0] "%d マス"
 
 #, c-format
+msgid "%d circle crosses the desert, with its sandstorms and sand worms."
+msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
+msgstr[0] ""
+
+#, c-format
+msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgstr[0] ""
+
+#, c-format
 msgid "%d cm"
 msgstr "%d cm"
 
@@ -4367,6 +4377,9 @@ msgstr "ただ乗りの誘い：1日 %d%%。"
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "無料、寒くて腹ぺこ。体力 %d%% で目覚める。"
+
+msgid "Free, slower, and more trouble."
+msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -7553,6 +7566,9 @@ msgstr "まだ釣れていない。"
 msgid "Not enough balls."
 msgstr "ボールが足りない。"
 
+msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
 msgid "Not enough in his purse for the stake."
 msgstr "掛け金に財布が足りない。"
 
@@ -7746,6 +7762,9 @@ msgstr "ビートを外した"
 
 msgid "Off the board"
 msgstr "的の外"
+
+msgid "Off the road"
+msgstr ""
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8463,6 +8482,10 @@ msgstr "き’ょ’う’は’ふ’と’こ’ろ’が’お’も’い’
 
 msgid "Pose"
 msgstr "ポーズ"
+
+#. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
+msgid "Potted Wooly"
+msgstr ""
 
 msgid "Pray"
 msgstr "祈る"
@@ -11420,6 +11443,9 @@ msgstr "一日のふりかえり、そして寝る"
 msgid "The Deep"
 msgstr "深海"
 
+msgid "The desert"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
 msgstr "砂漠のふち"
@@ -13226,6 +13252,10 @@ msgstr "スイートレイクの黒蜜の蔵で約3か月寝かせたウーリ�
 msgid "Wooly Filet Mignon"
 msgstr "ウーリーのフィレミニョン"
 
+#. data/restaurants.json: potted_wooly.about (what the dish is)
+msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
+msgstr ""
+
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "宿のうわさ：伝説の%sが%sで目撃された。そこでは伝説級が%d倍かかりやすい（%sまで、重いサファイアの竿で）。"
@@ -13244,6 +13274,9 @@ msgstr "食事中のうわさ：伝説の%sが%sで目撃された。そこで�
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "大事な音を画面下に文字で表示：ヒット、糸切れ、ミス。"
+
+msgid "Work his passage"
+msgstr ""
 
 msgid "World"
 msgstr "世界"

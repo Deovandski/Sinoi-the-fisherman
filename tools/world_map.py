@@ -70,6 +70,7 @@ LORE_PLAIN = "Legacy/Behind The Scenes/Illustrations/World Map/World Map (No Nam
 ## count as touching it (circles sit about 50 to 100 pixels apart; issue #999).
 LANDS_TOUCH = 25
 PLACES = os.path.join(ROOT, "game", "data", "places.json")
+TRAVEL_RULES = os.path.join(ROOT, "game", "data", "travel_rules.json")   # the lore's own (tools/travel_rules.py)
 OUT_ROUTES = os.path.join(ROOT, "game", "data", "routes.json")
 OUT_MAP = os.path.join(ROOT, "game", "assets", "placeholder", "map", "world_map.webp")
 ## The map's own layout (places and roads are worked out on it) stays 720 x
@@ -430,6 +431,55 @@ def village_routes(lore, tables=None):
     return out
 
 
+# --- Places with no road (Deovandski, 2026-12-25: "Aldemeri should now be selectable by the user") ---------
+# Aldemeri is ruins with no road on the lore map, so it's reached as the lore reaches a place with none
+# (Economy.md › Travel › Off the Roads; World Lore Q&A › Travel, T7): along a road to its circle nearest
+# the place, then off the road, a day at a time, for free and sleeping outside.
+OFF_ROAD = ["Aldemeri"]
+
+
+def off_road_routes(lore, zones, routes):
+    """The ways to the places of OFF_ROAD, one from each town the road by its nearest circle leads to (the
+    shortest where two do). Each day off the road is a circle of its own, put into `lore` with what the
+    lore's zones and the place's round area say of the ground there, so add_paths() fills it in like any."""
+    with open(TRAVEL_RULES) as f:
+        km_per_day = json.load(f)["off_road"]["km_per_day"]
+    km_per_px = (lore.get("scale") or {}).get("km_per_px", 1.5)
+    tables = {(r["from"], r["to"]): r for r in routes}
+    out = []
+    for name in OFF_ROAD:
+        p = next(p for p in lore["places"] if p["id"] == key(name))
+        on_roads = {i for r in lore["routes"] for i in r["ids"]}
+        near = min((c for c in lore["circles"] if c["id"] in on_roads), key=lambda c: math.dist((c["x"], c["y"]), (p["x"], p["y"])))
+        far = math.dist((near["x"], near["y"]), (p["x"], p["y"]))
+        days = math.ceil(far * km_per_px / km_per_day)
+        area = lore["danger"]["places"].get(p["id"], {})
+        walk = []
+        for k, (x, y) in enumerate(spread([(near["x"], near["y"]), (p["x"], p["y"])], days), 1):
+            i = "%s-%d" % (p["id"], k)
+            zone = next(z for z in zones["zones"] if in_shapes(x, y, z["shapes"]))
+            here = area if math.dist((x, y), (p["x"], p["y"])) <= area.get("r", 0) else zone
+            lore["circles"].append({"id": i, "x": x, "y": y, "look": "grey"})
+            lore["danger"]["circles"][i] = [here["bandits"], here["nature"]]
+            lore["hash_bands"]["circles"][i] = here["hash"]
+            next(z for z in lore["zones"] if z["id"] == zone["table"])["ids"].append(i)
+            walk.append(i)
+        ways = {}
+        for r in lore["routes"]:
+            if near["id"] not in r["ids"]:
+                continue
+            at = r["ids"].index(near["id"])
+            for town, ids in ((r["from"], r["ids"][:at + 1]), (r["to"], r["ids"][:at - 1 if at else None:-1])):
+                if town not in ways or len(ids) < len(ways[town][0]):
+                    ways[town] = (ids, r)
+        for town, (ids, r) in ways.items():
+            row = next(t for (a, b), t in tables.items() if {key(a), key(b)} == {key(r["from"]), key(r["to"])})
+            start = row["from"] if key(row["from"]) == key(town) else row["to"]
+            out.append({"from": start, "to": name, "circles": len(ids) + days, "look": row["look"] + ", then off the road",
+                        "region": row["region"], "ids": ids + walk, "off_road": [0] * len(ids) + [1] * days})
+    return out
+
+
 def edge_lands(lore):
     """The lands past the map's edge (Sinoi #1002): the lore's places with 'off_map', A to Z by id."""
     w, h = lore["size"]   # the map the lore's x and y are measured on (4000 x 2000)
@@ -454,7 +504,7 @@ def dump(data):
     text = re.sub(r'"zones": \[\s*((?:"[^"]*",?\s*)+)\]', lambda m: '"zones": [' + ", ".join(re.findall(r'"[^"]*"', m.group(1))) + "]", text)
     # Each circle's danger and factions on one line, like the path.
     text = re.sub(r'\[\s*(\d),\s*(\d)\s*\]', r"[\1, \2]", text)
-    text = re.sub(r'"water": \[\s*((?:\d,?\s*)+)\]', lambda m: '"water": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
+    text = re.sub(r'"(water|off_road)": \[\s*((?:\d,?\s*)+)\]', lambda m: '"%s": [' % m.group(1) + ", ".join(re.findall(r"\d", m.group(2))) + "]", text)
     text = re.sub(r'"hash": \[\s*((?:\d,?\s*)+)\]', lambda m: '"hash": [' + ", ".join(re.findall(r"\d", m.group(1))) + "]", text)
     text = re.sub(r'\{\s*"bandits": (\d),\s*"nature": (\d),\s*"hash": (\d)\s*\}', r'{"bandits": \1, "nature": \2, "hash": \3}', text)
     text = re.sub(r'"danger": \[\s*((?:\[[^\]]*\],?\s*)+)\]', lambda m: '"danger": [' + ", ".join(re.findall(r"\[[^\]]*\]", m.group(1))) + "]", text)
@@ -472,16 +522,19 @@ def main():
     args = ap.parse_args()
     readme = read(README, args.vraki).decode("utf-8")
     routes, edges = routes_from(readme)
-    lore, _waters, habitats, _zones = lore_files(args.lore, args.ref)
+    lore, _waters, habitats, zones = lore_files(args.lore, args.ref)
     lore["hash_bands"] = hash_bands(lore)
     lore["land_areas"] = habitats["areas"]
     villages = village_routes(lore, village_tables(readme))
     lore = dict(lore, routes=[r for r in lore["routes"] if not str(r.get("table", "")).startswith("Village roads")]
                 + [{"from": v["from"], "to": v["to"], "ids": v.pop("ids")} for v in villages])
     routes += villages
+    off_road = off_road_routes(lore, zones, routes)
+    lore["routes"] += [{"from": r["from"], "to": r["to"], "ids": r.pop("ids")} for r in off_road]
+    routes += off_road
     add_paths(routes, edges, lore)
     data = {
-        "_about": "Generated by tools/world_map.py: every road and sea lane on the West March travel map, with how many circles it takes, from the 'Route lengths' table of Deovandski/Vraki-West-March-Campaign-D-D (Maps/README.md), and its 'path': its first town, then one point per circle, then its other town (a lane off the map ends at its last circle), as fractions of the map, with each circle's colour name in 'looks'. The circles come from the lore site's map data (Deovandski/HusbandOutWorld content/world-map.json, issue #456). The map draws chevrons along the path when a trip is picked, and the journey draws the circles themselves and stops Sinoi on each. Don't edit by hand; change the sources and rerun the script. Travel takes the fewest circles between places (scripts/map/travel.gd), as on the Vraki website. Each circle's 'lands' are the World Lore's land areas it touches (Deovandski/HusbandOutWorld content/habitats.json, issue #999), for road events and roadside finds. A route's 'zones', where it has any, give each circle the West March table it rolls instead of the road's ('' for the road's own): the desert's edge (HusbandOutWorld World Lore Q&A › World Map, M29).",
+        "_about": "Generated by tools/world_map.py: every road and sea lane on the West March travel map, with how many circles it takes, from the 'Route lengths' table of Deovandski/Vraki-West-March-Campaign-D-D (Maps/README.md), and its 'path': its first town, then one point per circle, then its other town (a lane off the map ends at its last circle), as fractions of the map, with each circle's colour name in 'looks'. The circles come from the lore site's map data (Deovandski/HusbandOutWorld content/world-map.json, issue #456). The map draws chevrons along the path when a trip is picked, and the journey draws the circles themselves and stops Sinoi on each. Don't edit by hand; change the sources and rerun the script. Travel takes the fewest circles between places (scripts/map/travel.gd), as on the Vraki website. Each circle's 'lands' are the World Lore's land areas it touches (Deovandski/HusbandOutWorld content/habitats.json, issue #999), for road events and roadside finds. A route's 'zones', where it has any, give each circle the West March table it rolls instead of the road's ('' for the road's own): the desert's edge (HusbandOutWorld World Lore Q&A › World Map, M29). A route's 'off_road', where it has one, is 1 on each circle past the end of the roads: the way to Aldemeri, which has none (the World Lore's Economy.md › Travel › Off the Roads).",
         "source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/Maps/README.md#route-lengths",
         "circles_from": "https://github.com/Deovandski/HusbandOutWorld/blob/main/content/world-map.json",
         "looks": lore["looks"],

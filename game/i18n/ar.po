@@ -2912,6 +2912,26 @@ msgstr[4] "%d دائرة"
 msgstr[5] "%d دائرة"
 
 #, c-format
+msgid "%d circle crosses the desert, with its sandstorms and sand worms."
+msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#, c-format
+msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#, c-format
 msgid "%d cm"
 msgstr "%d سم"
 
@@ -4567,6 +4587,9 @@ msgstr "عرض توصيل مجاني: %d%% في اليوم."
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "مجانًا، باردًا وجائعًا. تستيقظ بطاقة %d%%."
+
+msgid "Free, slower, and more trouble."
+msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -7798,6 +7821,9 @@ msgstr "لم تُصطد بعد."
 msgid "Not enough balls."
 msgstr "الكرات لا تكفي."
 
+msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
 msgid "Not enough in his purse for the stake."
 msgstr "لا يكفي ما في كيسه للرهان."
 
@@ -7996,6 +8022,9 @@ msgstr "خارج الإيقاع"
 
 msgid "Off the board"
 msgstr "خارج اللوحة"
+
+msgid "Off the road"
+msgstr ""
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8733,6 +8762,10 @@ msgstr "جيبي’تقيل’النهارده’"
 
 msgid "Pose"
 msgstr "الوضعية"
+
+#. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
+msgid "Potted Wooly"
+msgstr ""
 
 msgid "Pray"
 msgstr "صلِّ"
@@ -11730,6 +11763,9 @@ msgstr "مراجعة اليوم، ثم النوم"
 msgid "The Deep"
 msgstr "الأعماق"
 
+msgid "The desert"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
 msgstr "حافة الصحراء"
@@ -13556,6 +13592,10 @@ msgstr "جبن وولي تُرك في أقبية العسل الأسود في س
 msgid "Wooly Filet Mignon"
 msgstr "فيليه مينيون وولي"
 
+#. data/restaurants.json: potted_wooly.about (what the dish is)
+msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
+msgstr ""
+
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "يقال في النُّزُل: شوهد %s أسطوري في %s. تعلق أساطيره هناك أكثر بـ%d مرات حتى %s، بصنارة ياقوت ثقيلة."
@@ -13574,6 +13614,9 @@ msgstr "يقال على الطعام: شوهد %s أسطوري في %s. تعلق
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "كلمات أسفل الشاشة للأصوات المهمة: تعلّق سمكة، انقطاع الخيط، خطأ."
+
+msgid "Work his passage"
+msgstr ""
 
 msgid "World"
 msgstr "العالم"
