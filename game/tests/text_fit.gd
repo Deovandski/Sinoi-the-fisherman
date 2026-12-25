@@ -179,6 +179,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			await _popup(code, "main › Money", MoneyInfo.show_for(screen, 18273))
 			await _popup(code, "main › Report issue", ReportPanel.show_for(screen))   # issue #475
 			await _popup(code, "main › Controls", ControlsPanel.show_for(screen))   # issue #528
+			await _popup(code, "main › Licenses", LicensesPanel.show_for(screen))
 			var forgive := SettingsPanel.show_for(screen)
 			await _popup(code, "main › Deo's warning", forgive.warn_forgiveness())   # issue #949
 			forgive.queue_free()

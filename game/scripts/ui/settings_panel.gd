@@ -23,7 +23,7 @@ static func show_for(from: Node) -> SettingsPanel:
 
 
 ## The groups, in order (#608). Their titles: title_of().
-const GROUPS := ["sounds", "language", "controls", "performance", "accessibility", "wardrobe", "save"]
+const GROUPS := ["sounds", "language", "controls", "performance", "accessibility", "wardrobe", "save", "about"]
 ## The group showing, or "" for the list.
 var group := ""
 var _title: Label
@@ -93,6 +93,7 @@ func title_of(id: String) -> String:
 		"accessibility": return tr("Accessibility")
 		"wardrobe": return tr("Wardrobe")
 		"save": return tr("Save")
+		"about": return tr("About")
 	return ""
 
 
@@ -137,6 +138,8 @@ func show_group(id: String) -> void:
 			_wardrobe_rows()
 		"save":
 			_save_rows()
+		"about":
+			_about_rows()
 		_:
 			# A fight is waiting behind it: its lesson again (#1064).
 			var stage := HowToPlayPanel.stage(get_tree()) if is_inside_tree() else null
@@ -314,7 +317,7 @@ func _group_button(id: String) -> Button:
 
 ## Each group's icon (#608; Deovandski: "On the setting menu add icons by
 ## each button as well").
-const ICONS := {"sounds": "sound", "language": "globe", "controls": "gamepad", "performance": "gauge", "accessibility": "person", "wardrobe": "styles", "save": "save"}
+const ICONS := {"sounds": "sound", "language": "globe", "controls": "gamepad", "performance": "gauge", "accessibility": "person", "wardrobe": "styles", "save": "save", "about": "about"}
 
 
 ## Show performance (issue #550, here too since #608): the frame graph on
@@ -673,6 +676,17 @@ func _report_row() -> VBoxContainer:
 	col.add_child(report)
 	col.add_child(label(tr("Something wrong? Tell us, and the game adds what we need to fix it."), 7, Color("9fc3d6"), true))
 	return col
+
+
+## About: the website's privacy policy and Terms of Service, which open in a
+## browser tab, and the licenses, which are in the game. Google Play wants the
+## privacy policy inside the app, and Godot its notice with every copy.
+func _about_rows() -> void:
+	box.add_child(label(tr("The privacy policy and the terms open on the game's website."), 7, Color("9fc3d6"), true))
+	box.add_child(UiParts.small_button(tr("Privacy policy"), func(): Credits.open_url(Credits.from_app(Credits.link("privacy")))))
+	box.add_child(UiParts.small_button(tr("Terms of Service"), func(): Credits.open_url(Credits.from_app(Credits.link("terms")))))
+	box.add_child(label(tr("The game engine and the fonts, and their licenses."), 7, Color("9fc3d6"), true))
+	box.add_child(UiParts.small_button(tr("Licenses"), func(): LicensesPanel.show_for(self)))
 
 
 ## Quit game shows on a computer build (Steam, Linux, Windows, macOS), not on

@@ -1196,6 +1196,10 @@ msgstr ""
 msgid "A.G."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "About"
+msgstr ""
+
 #: scripts/journal_screen.gd
 msgid "About halfway to the next heart. Keep selling fish here."
 msgstr ""
@@ -1308,6 +1312,10 @@ msgstr ""
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Also called: %s"
+msgstr ""
+
+#: scripts/ui/licenses_panel.gd
+msgid "Also inside the game"
 msgstr ""
 
 #. data/fish.json: ambiru.name
@@ -2821,6 +2829,7 @@ msgstr ""
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/fish_popup.gd
 #: scripts/ui/how_to_play_panel.gd
+#: scripts/ui/licenses_panel.gd
 #: scripts/ui/money_info.gd
 #: scripts/ui/settings_panel.gd
 #: scripts/ui/sinoi_panel.gd
@@ -7593,6 +7602,11 @@ msgstr ""
 msgid "Le’s’se’wha’bi’es’"
 msgstr ""
 
+#: scripts/ui/licenses_panel.gd
+#: scripts/ui/settings_panel.gd
+msgid "Licenses"
+msgstr ""
+
 #. data/achievements.json: the life group (a tab on the Achievements screen)
 msgid "Life"
 msgstr ""
@@ -9993,6 +10007,10 @@ msgstr ""
 
 #. data/achievements.json: prime_work.name
 msgid "Prime Work"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Privacy policy"
 msgstr ""
 
 #: scripts/map/travel.gd
@@ -13163,6 +13181,10 @@ msgstr ""
 msgid "Tent"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Terms of Service"
+msgstr ""
+
 #. data/fight_modes.json: territory_snip.name
 #. data/land_games.json: territory_snipping.name (a land game: Sinoi off the line)
 msgid "Territory Snipping"
@@ -13504,6 +13526,10 @@ msgstr ""
 msgid "The Forway escort waves off: %s."
 msgstr ""
 
+#: scripts/ui/licenses_panel.gd
+msgid "The full license texts"
+msgstr ""
+
 #. data/styles.json: old_as_gabiro.about (a look sold at a style shop)
 msgid "The full-colour look the box was first painted in, with each season's colours."
 msgstr ""
@@ -13518,6 +13544,10 @@ msgstr ""
 
 #: scripts/autoload/lifecycle.gd
 msgid "The game crashed"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "The game engine and the fonts, and their licenses."
 msgstr ""
 
 #: scripts/support_screen.gd
@@ -13732,6 +13762,10 @@ msgstr ""
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
 msgid "The PPs"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "The privacy policy and the terms open on the game's website."
 msgstr ""
 
 #. data/land_games.json: steer_past_the_ptaina.hint (how to play it)

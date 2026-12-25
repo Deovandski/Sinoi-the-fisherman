@@ -8,9 +8,9 @@ name: Website and web build
 on:
   push:
     branches: [main]
-    paths: ["game/**", "site/**", "tools/**", "i18n/**", "PRIVACY.md", "AI-DISCLOSURE.md", ".github/workflows/**"]
+    paths: ["game/**", "site/**", "tools/**", "i18n/**", "PRIVACY.md", "TERMS.md", "AI-DISCLOSURE.md", ".github/workflows/**"]
   pull_request:
-    paths: ["game/**", "site/**", "tools/**", "i18n/**", "PRIVACY.md", "AI-DISCLOSURE.md", ".github/workflows/**"]
+    paths: ["game/**", "site/**", "tools/**", "i18n/**", "PRIVACY.md", "TERMS.md", "AI-DISCLOSURE.md", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -121,6 +121,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_forway_debt.gd
           ~/godot/godot --headless --path game -s res://tests/test_shiny.gd
           ~/godot/godot --headless --path game -s res://tests/test_bug_report.gd
+          ~/godot/godot --headless --path game -s res://tests/test_about.gd
           ~/godot/godot --headless --path game -s res://tests/test_access.gd
           ~/godot/godot --headless --path game -s res://tests/test_timing_offset.gd
           ~/godot/godot --headless --path game -s res://tests/test_junk.gd

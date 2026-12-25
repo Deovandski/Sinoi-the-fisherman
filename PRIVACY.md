@@ -33,9 +33,9 @@ If you install the app from Google Play, Google handles the download and may col
 
 ## Questions
 
-Open an [issue on GitHub](https://github.com/Deovandski/Sinoi-the-fisherman/issues).
+Sinoi the Fisherman is offered by Wizard Deo Solutions, LLC. Write to [Deovandski@wizarddeosolutions.com](mailto:Deovandski@wizarddeosolutions.com), or open an [issue on GitHub](https://github.com/Deovandski/Sinoi-the-fisherman/issues), where everyone can read it.
 
-Last updated December 10, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.
+Last updated December 25, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.
 
 <!-- This file is the one source of the privacy page: python3 tools/sync_site.py writes it into site/privacy.html
      ("One source" in CLAUDE.md). Website: https://deovandski.github.io/Sinoi-the-fisherman/privacy.html -->
