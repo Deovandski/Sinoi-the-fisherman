@@ -46,7 +46,7 @@ func _ready() -> void:
 func _room(what: String, wide: bool) -> void:
 	_pad.use("touch")
 	await _open()
-	for id in ["Sanbi", "Forway", "Waterfall", "Hifuna"]:
+	for id in ["Sanbi", "Forway", "Waterfall", "Hifuna", "Gandew", "Aldemeri", "sunland"]:
 		_map.select_place(id)
 		await _frames(4)
 		var strip: Rect2 = _map._strip.get_global_rect()
@@ -56,6 +56,7 @@ func _room(what: String, wide: bool) -> void:
 		_check(not strip.grow(-1.0).intersects(map) and not strip.grow(-1.0).intersects(footer), "%s: over none of the map or the footer (%s, %s, %s)" % [what, strip, map, footer])
 		_check(strip.position.y < map.position.y if wide else strip.position.y > map.position.y, "%s: %s the map" % [what, "above" if wide else "under"])
 		_check(map.size.y > _map.size.y * (0.6 if wide else 0.5), "%s: the map keeps most of the screen (%.0f of %.0f)" % [what, map.size.y, _map.size.y])
+		_check(not _map._corner_cards().any(func(r): return r.has_point(_map._map.screen_pos(id))), "%s: %s isn't under his cards" % [what, id])
 		_check(Rect2(Vector2.ZERO, map.size).grow(-10.0).has_point(_map._map.screen_pos(id)), "%s: %s is in sight (%s of %s)" % [what, id, _map._map.screen_pos(id), map.size])
 
 
@@ -160,7 +161,15 @@ func _cant_go() -> void:
 	_map.select_place("Hifuna")
 	await _hold(1.0)
 	_check(_map._strip.go == null and _map._strip.prev == null and _map._map.gold == 0.0, "nor for a place he won't go to")
+	# Every place can be picked (#1120): a land past the edge says why he won't
+	# go, and Aldemeri says what the way is like, then he goes.
 	_sm.data.pearls = 500
+	_map.select_place("sunland")
+	await _frames(3)
+	_check(_map._selected == "sunland" and _map._strip.go == null, "Sunland is picked, and he won't go")
+	_map.select_place("Aldemeri")
+	await _frames(3)
+	_check(_map._strip.go != null and not _map._strip.go.disabled, "the way to Aldemeri is open")
 
 
 ## From Home the strip comes in with the zoom, and the map gives it room.

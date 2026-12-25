@@ -141,7 +141,7 @@ func _test_save() -> void:
 
 
 ## #628: a tailor shop in every market town Sinoi can reach; Flatland
-## carries Gandew's and Fuhrair's (he never goes there); nothing is sold
+## carries Gandew's and Fuhrair's (he never goes to Fuhrair); nothing is sold
 ## where he can't go.
 func _test_town_shops_628() -> void:
 	for place in Merchants.places():

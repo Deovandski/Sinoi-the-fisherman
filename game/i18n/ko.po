@@ -2862,6 +2862,16 @@ msgid_plural "%d circles"
 msgstr[0] "%d칸"
 
 #, c-format
+msgid "%d circle crosses the desert, with its sandstorms and sand worms."
+msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
+msgstr[0] ""
+
+#, c-format
+msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgstr[0] ""
+
+#, c-format
 msgid "%d cm"
 msgstr "%d cm"
 
@@ -4367,6 +4377,9 @@ msgstr "공짜 동승 제안: 하루 %d%%."
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "무료지만 춥고 배고파요. 기력 %d%%로 일어나요."
+
+msgid "Free, slower, and more trouble."
+msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -7553,6 +7566,9 @@ msgstr "아직 못 잡았어요."
 msgid "Not enough balls."
 msgstr "볼이 모자라요."
 
+msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
 msgid "Not enough in his purse for the stake."
 msgstr "판돈을 걸 만큼 지갑이 넉넉하지 않다."
 
@@ -7746,6 +7762,9 @@ msgstr "박자를 놓쳤어요"
 
 msgid "Off the board"
 msgstr "과녁 밖"
+
+msgid "Off the road"
+msgstr ""
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8463,6 +8482,10 @@ msgstr "오’늘’은’주’머’니’가’두’둑’"
 
 msgid "Pose"
 msgstr "포즈"
+
+#. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
+msgid "Potted Wooly"
+msgstr ""
 
 msgid "Pray"
 msgstr "기도"
@@ -11420,6 +11443,9 @@ msgstr "하루 돌아보기, 그리고 잠자리로"
 msgid "The Deep"
 msgstr "심해"
 
+msgid "The desert"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
 msgstr "사막 가장자리"
@@ -13226,6 +13252,10 @@ msgstr "스위트레이크의 검은 꿀 저장고에서 석 달쯤 숙성한 �
 msgid "Wooly Filet Mignon"
 msgstr "울리 필레 미뇽"
 
+#. data/restaurants.json: potted_wooly.about (what the dish is)
+msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
+msgstr ""
+
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "여관의 소문: 전설의 %s이(가) %s에서 목격됐어요. 그곳에선 전설이 %d배 더 자주 물어요, %s까지, 무거운 사파이어 낚싯대로."
@@ -13244,6 +13274,9 @@ msgstr "식사 자리의 소문: 전설의 %s이(가) %s에서 목격됐어요. 
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "중요한 소리를 화면 아래에 글자로 보여 줘요: 입질, 줄 끊김, 실수."
+
+msgid "Work his passage"
+msgstr ""
 
 msgid "World"
 msgstr "세계"

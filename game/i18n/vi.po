@@ -2862,6 +2862,16 @@ msgid_plural "%d circles"
 msgstr[0] "%d vòng"
 
 #, c-format
+msgid "%d circle crosses the desert, with its sandstorms and sand worms."
+msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
+msgstr[0] ""
+
+#, c-format
+msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgstr[0] ""
+
+#, c-format
 msgid "%d cm"
 msgstr "%d cm"
 
@@ -4367,6 +4377,9 @@ msgstr "Lời mời đi nhờ miễn phí: %d%% mỗi ngày."
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "Miễn phí, lạnh và đói. Thức dậy với %d%% năng lượng."
+
+msgid "Free, slower, and more trouble."
+msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -7553,6 +7566,9 @@ msgstr "Chưa câu được."
 msgid "Not enough balls."
 msgstr "Không đủ bi."
 
+msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
 msgid "Not enough in his purse for the stake."
 msgstr "Không đủ tiền trong túi để đặt cược."
 
@@ -7746,6 +7762,9 @@ msgstr "Lệch nhịp"
 
 msgid "Off the board"
 msgstr "Ra ngoài bảng"
+
+msgid "Off the road"
+msgstr ""
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8463,6 +8482,10 @@ msgstr "Hôm’nay’túi’nặng’"
 
 msgid "Pose"
 msgstr "Tư thế"
+
+#. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
+msgid "Potted Wooly"
+msgstr ""
 
 msgid "Pray"
 msgstr "Cầu nguyện"
@@ -11420,6 +11443,9 @@ msgstr "Tổng kết một ngày, rồi đi ngủ"
 msgid "The Deep"
 msgstr "Vực Sâu"
 
+msgid "The desert"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
 msgstr "Rìa Sa Mạc"
@@ -13226,6 +13252,10 @@ msgstr "Phô mai Wooly để trong hầm mật đen của Sweetlake khoảng ba 
 msgid "Wooly Filet Mignon"
 msgstr "Thăn bò Wooly"
 
+#. data/restaurants.json: potted_wooly.about (what the dish is)
+msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
+msgstr ""
+
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "Lời đồn ở quán trọ: một con %s huyền thoại được thấy ở %s. Con huyền thoại của nó cắn câu ở đó nhiều gấp %d lần đến %s, với cần câu sapphire nặng."
@@ -13244,6 +13274,9 @@ msgstr "Lời đồn trong bữa ăn: một con %s huyền thoại được th�
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "Chữ ở cuối màn hình cho các âm thanh quan trọng: cá cắn câu, đứt dây, trượt."
+
+msgid "Work his passage"
+msgstr ""
 
 msgid "World"
 msgstr "Thế giới"

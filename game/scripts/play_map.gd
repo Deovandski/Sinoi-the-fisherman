@@ -1193,8 +1193,8 @@ func _arrives(trip: Dictionary) -> String:
 	return tr_n("Arrives %s (%d day)", "Arrives %s (%d days)", days) % [VrakiDate.short(int(SaveManager.data.play.get("day", 1)) + days), days]
 
 
-## What he knows of the road: Danger sense (#253) and a booked escort, as
-## chips; null for neither.
+## What he knows of the road: Danger sense (#253), the desert or no road at
+## all (RoadEvents.warnings), and a booked escort, as chips; null for none.
 func _road_row(trip: Dictionary) -> NoticeChips:
 	var row := NoticeChips.new()
 	var danger := Skills.senses_danger(SaveManager.data)
@@ -1210,6 +1210,8 @@ func _road_row(trip: Dictionary) -> NoticeChips:
 			line += " " + ", ".join(names) + "."
 		var look := {"mark": "check"} if ahead.is_empty() else {"text": str(ahead.size()), "tone": "red"}
 		row.chip(HudIcons.icon("danger"), look, {"title": tr("Danger sense"), "text": line})
+	for w in RoadEvents.warnings(trip):
+		row.chip(HudIcons.icon(str(w.icon)), {"text": str(w.count), "tone": "orange"}, {"title": str(w.title), "text": str(w.text)})
 	if ForwayEscort.booked(SaveManager.data):   # issue #968
 		row.chip(HudIcons.icon("pennant"), {"mark": "check"}, {"title": tr("A Forway escort"), "text": tr("A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass.")})
 	if row.has_chips():
@@ -1566,7 +1568,11 @@ func _fill_card(ways: Array, why: String) -> void:
 		else:
 			_box.add_child(_route_line(_trip_shown))
 			_card.add_ways(SaveManager.data, ways, ways.find(_way), _trip_shown, way_perks)
-			_box.add_child(_small(_way_words())))
+			_box.add_child(_small(_way_words()))
+			for w in RoadEvents.warnings(_trip_shown):
+				var warn := _small(str(w.text))
+				warn.add_theme_color_override("font_color", Color("feae34"))
+				_box.add_child(warn))
 
 
 ## The way there, with the map's marching chevrons between the stops:
@@ -1700,7 +1706,8 @@ func _keep_in_sight() -> void:
 				return   # it covers the map; the place waits where it is
 	var margin := Vector2(24, 24).min(free.size / 3.0)
 	var at := _map.screen_pos(_selected)
-	if Rect2(free.position + margin, free.size - margin * 2.0).has_point(at):
+	var hidden := _corner_cards().any(func(r): return r.grow(6.0).has_point(at))
+	if not hidden and Rect2(free.position + margin, free.size - margin * 2.0).has_point(at):
 		return
 	_map.pan_by((free.get_center() - at).round())
 
@@ -1746,7 +1753,7 @@ static func way_perks(id: String, trip: Dictionary) -> String:
 	var wet := Travel.water(trip)
 	match id:
 		"walk":
-			return TranslationServer.translate("Slower, and more trouble.")
+			return TranslationServer.translate("Slower, and more trouble.") if wet == "none" else TranslationServer.translate("Free, slower, and more trouble.")
 		"shared":
 			if wet == "some":   # part of the way by boat (#994)
 				return TranslationServer.translate("On deck on the water, inns or campfires ashore.")
@@ -1766,6 +1773,8 @@ static func way_perks(id: String, trip: Dictionary) -> String:
 static func way_note(id: String, trip := {}, save := {}) -> String:
 	match id:
 		"walk":
+			if Travel.water(trip) != "none":
+				return TranslationServer.translate("Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often.")
 			return TranslationServer.translate("On foot: no fare, but every other circle takes an extra night, and trouble finds him more often.")
 		"shared":
 			if Travel.water(trip) == "some":   # #994
@@ -2476,6 +2485,18 @@ func _place_cards() -> void:
 		_tracker.position = Vector2(2, under)
 		_tracker.size = _tracker.get_combined_minimum_size()
 		_map.clear_zoom(Rect2(_tracker.position - _map.position, _tracker.size) if _tracker.visible else Rect2())
+	_map.top_room = 0.0
+	for r in _corner_cards():
+		_map.top_room = maxf(_map.top_room, r.end.y + 4.0)
+
+
+## Where Sinoi's cards and his quests lie over the map, in the map's own pixels.
+func _corner_cards() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for card in [_battery, _sinoi_box, _tracker]:
+		if card != null and card.visible:
+			out.append(Rect2(card.position - _map.position, card.size))
+	return out
 
 
 ## The loan cards (#808; Deovandski: "For the loan warnings have it be on

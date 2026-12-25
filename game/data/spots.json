@@ -8,7 +8,7 @@
 		"Every fishing place has its own background (issue #838, Deovandski: \"we need to add a background for every fishing location\"), drawn as placeholders from the World Lore's map and his words (docs/art/backgrounds-proposal.md); the three lighthouse villages share one base. waterfall_upper is Waterfall's Upper Docks, its second fishing zone (issue #848).",
 		"'always' lists weather that's always over a spot, on top of the day's (issue #838, Deovandski: \"endlessfog need the fog applied by default+ any other effect\").",
 		"End Lake (issue #349; World Lore, City.md › Forway › End Lake, a.k.a. the Shitter: the man-made lake south of Forway where its sewage is dumped; Deovandski: \"YES! Add it!\"): fished from the bank. 'junk' is how likely a bite is junk there (junk.json; nearly everything) and 'treasure' the share of that which is treasure (Claude's first guess).",
-		"'scenery' marks the places he never fishes: Hifuna, Bahyum, Aldemeri and Gandew are closed, and are drawn all the same (Deovandski, 2026-12-24: \"Let's still draw them as we can reuse in other games.\"). They show only in Dev Mode's backgrounds screen."
+		"'scenery' marks the places he never fishes: Hifuna, Bahyum, Aldemeri and Gandew have no water to fish (Sinoi can go to the last two since issue #1120), and are drawn all the same (Deovandski, 2026-12-24: \"Let's still draw them as we can reuse in other games.\"). They show only in Dev Mode's backgrounds screen."
 	],
 	"default": "sanbi_docks",
 	"boats": [

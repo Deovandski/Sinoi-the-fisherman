@@ -3278,6 +3278,20 @@ msgid_plural "%d circles"
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/map/road_events.gd
+#, c-format
+msgid "%d circle crosses the desert, with its sandstorms and sand worms."
+msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/map/road_events.gd
+#, c-format
+msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/journal_screen.gd
 #: scripts/ui/competition_panel.gd
 #, c-format
@@ -5099,6 +5113,10 @@ msgstr ""
 #: scripts/inn_screen.gd
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Free, slower, and more trouble."
 msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
@@ -8873,6 +8891,10 @@ msgstr ""
 msgid "Not enough balls."
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
 #: scripts/tavern_screen.gd
 msgid "Not enough in his purse for the stake."
 msgstr ""
@@ -9112,6 +9134,10 @@ msgstr ""
 
 #: scripts/fight/modes/territory_snip.gd
 msgid "Off the board"
+msgstr ""
+
+#: scripts/map/road_events.gd
+msgid "Off the road"
 msgstr ""
 
 #. data/fight_modes.json: off_the_rocks.name
@@ -9959,6 +9985,10 @@ msgstr ""
 
 #: scripts/photo_screen.gd
 msgid "Pose"
+msgstr ""
+
+#. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
+msgid "Potted Wooly"
 msgstr ""
 
 #: scripts/city/town_services.gd
@@ -13457,6 +13487,10 @@ msgstr ""
 msgid "The Deep"
 msgstr ""
 
+#: scripts/map/road_events.gd
+msgid "The desert"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
 msgstr ""
@@ -15554,6 +15588,10 @@ msgstr ""
 msgid "Wooly Filet Mignon"
 msgstr ""
 
+#. data/restaurants.json: potted_wooly.about (what the dish is)
+msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
+msgstr ""
+
 #: scripts/map/quests.gd
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
@@ -15577,6 +15615,10 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
+msgstr ""
+
+#: scripts/map/travel.gd
+msgid "Work his passage"
 msgstr ""
 
 #: scripts/debug_menu.gd

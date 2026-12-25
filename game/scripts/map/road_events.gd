@@ -71,6 +71,22 @@ static func weight(e: Dictionary, season: String, here: Dictionary = {}) -> floa
 	return w
 
 
+## What's rougher than a road on `trip`, said before he goes and never in his
+## way (Deovandski, 2026-12-25: the player takes "control more. And face the
+## consequences"): [{"icon", "count" (circles), "title", "text"}].
+static func warnings(trip: Dictionary) -> Array:
+	var out := []
+	var off := Travel.off_road(trip)
+	if off > 0:
+		out.append({"icon": "campfire", "count": off, "title": TranslationServer.translate("Off the road"),
+			"text": TranslationServer.translate_plural("%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble.", "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble.", off) % off})
+	var desert := Travel.circles_in(trip, "Gandew Desert")
+	if desert > 0:
+		out.append({"icon": "day", "count": desert, "title": TranslationServer.translate("The desert"),
+			"text": TranslationServer.translate_plural("%d circle crosses the desert, with its sandstorms and sand worms.", "%d circles cross the desert, with its sandstorms and sand worms.", desert) % desert})
+	return out
+
+
 ## The danger rules (road_events.json "danger", issue #983).
 static func danger_rules() -> Dictionary:
 	return config().get("danger", {})
@@ -99,12 +115,13 @@ static func _band_factor(key: String, band: int) -> float:
 ## How much likelier an encounter is on circle `here` than the plain chance:
 ## the bandits', nature's and the Hash band's factors, averaged (#991: like the
 ## West March campaign, band 1 widens the roll most, band 2 a little, and
-## bands 3 to 5 count as the calmest level).
+## bands 3 to 5 count as the calmest level), and more again off the road.
 static func danger_factor(here: Dictionary) -> float:
 	var levels: Array = here.get("danger", [])
 	if levels.size() < 2:
 		return 1.0
-	return (_level_factor("chance", int(levels[0])) + _level_factor("chance", int(levels[1])) + _band_factor("hash_chance", int(here.get("hash", 5)))) / 3.0
+	var f := (_level_factor("chance", int(levels[0])) + _level_factor("chance", int(levels[1])) + _band_factor("hash_chance", int(here.get("hash", 5)))) / 3.0
+	return f * float(danger_rules().get("off_road", 1.0)) if bool(here.get("off_road", false)) else f
 
 
 ## True for an event that's no trouble (the music plays on).
@@ -190,7 +207,7 @@ static func can_meet(e: Dictionary, region: String, factions: Variant, band := 0
 		return regions.has(region)
 	if not (factions as Array).has(str(e.faction)):
 		return false
-	return regions.is_empty() or regions.has(region)
+	return regions.is_empty() or regions.has(region) or (bool(e.get("off_road", false)) and bool(spot.get("off_road", false)))
 
 
 ## What circle `k` of a leg holds on the lore map: {"danger", "hash", "factions"}.

@@ -454,7 +454,7 @@ func _night(i: int, extra: int, slow := 0) -> void:
 	if options.any(func(o): return Grill.is_fire(str(o.id))):
 		choices.append(Grill.craft_choice())
 	var ask := tr("Where does Sinoi sleep tonight?")
-	if slow > 0:
+	if slow > 0 and Travel.water(_trip) == "none":   # not working his passage on a boat
 		ask += " " + tr("On foot, he stays two nights here.")
 	card.show_event({"title": tr("Night falls"), "text": ask}, choices)
 	card.chosen.connect(func(choice: Dictionary):

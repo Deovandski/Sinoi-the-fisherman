@@ -2862,6 +2862,16 @@ msgid_plural "%d circles"
 msgstr[0] "%d 圈"
 
 #, c-format
+msgid "%d circle crosses the desert, with its sandstorms and sand worms."
+msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
+msgstr[0] ""
+
+#, c-format
+msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgstr[0] ""
+
+#, c-format
 msgid "%d cm"
 msgstr "%d 厘米"
 
@@ -4367,6 +4377,9 @@ msgstr "免费搭车提议：每天 %d%%。"
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "免费，又冷又饿。醒来时体力 %d%%。"
+
+msgid "Free, slower, and more trouble."
+msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -7553,6 +7566,9 @@ msgstr "还没钓到。"
 msgid "Not enough balls."
 msgstr "球不够。"
 
+msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
 msgid "Not enough in his purse for the stake."
 msgstr "钱袋里的钱不够下注。"
 
@@ -7746,6 +7762,9 @@ msgstr "没踩上节拍"
 
 msgid "Off the board"
 msgstr "脱靶"
+
+msgid "Off the road"
+msgstr ""
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8463,6 +8482,10 @@ msgstr "今’天’兜’里’沉’"
 
 msgid "Pose"
 msgstr "姿势"
+
+#. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
+msgid "Potted Wooly"
+msgstr ""
 
 msgid "Pray"
 msgstr "祈祷"
@@ -11420,6 +11443,9 @@ msgstr "这一天的回顾，然后睡觉"
 msgid "The Deep"
 msgstr "深渊"
 
+msgid "The desert"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
 msgstr "沙漠边缘"
@@ -13226,6 +13252,10 @@ msgstr "放在斯威特莱克黑蜜窖里约三个月的伍利奶酪。"
 msgid "Wooly Filet Mignon"
 msgstr "伍利菲力牛排"
 
+#. data/restaurants.json: potted_wooly.about (what the dish is)
+msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
+msgstr ""
+
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "客栈里的传闻：传说中的%s在%s被人见到。它的传说级在那里上钩的机会是平时的%d倍，直到%s，需用重型蓝宝石竿。"
@@ -13244,6 +13274,9 @@ msgstr "饭桌上的传闻：传说中的%s在%s被人见到。它的传说级�
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "重要的声音会在屏幕底部显示文字：咬钩、断线、失误。"
+
+msgid "Work his passage"
+msgstr ""
 
 msgid "World"
 msgstr "世界"

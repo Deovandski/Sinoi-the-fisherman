@@ -2862,6 +2862,16 @@ msgid_plural "%d circles"
 msgstr[0] "%d วง"
 
 #, c-format
+msgid "%d circle crosses the desert, with its sandstorms and sand worms."
+msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
+msgstr[0] ""
+
+#, c-format
+msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
+msgstr[0] ""
+
+#, c-format
 msgid "%d cm"
 msgstr "%d ซม."
 
@@ -4367,6 +4377,9 @@ msgstr "ข้อเสนอนั่งรถฟรี: %d%% ต่อวั�
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "ฟรี แต่หนาวและหิว ตื่นมาพร้อมพลัง %d%%"
+
+msgid "Free, slower, and more trouble."
+msgstr ""
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -7553,6 +7566,9 @@ msgstr "ยังจับไม่ได้"
 msgid "Not enough balls."
 msgstr "ลูกบอลไม่พอ"
 
+msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
+msgstr ""
+
 msgid "Not enough in his purse for the stake."
 msgstr "เงินในถุงไม่พอวางเดิมพัน"
 
@@ -7746,6 +7762,9 @@ msgstr "ผิดจังหวะ"
 
 msgid "Off the board"
 msgstr "หลุดกระดาน"
+
+msgid "Off the road"
+msgstr ""
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8463,6 +8482,10 @@ msgstr "วัน’นี้’กระเป๋า’หนัก’"
 
 msgid "Pose"
 msgstr "ท่าโพส"
+
+#. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
+msgid "Potted Wooly"
+msgstr ""
 
 msgid "Pray"
 msgstr "อธิษฐาน"
@@ -11420,6 +11443,9 @@ msgstr "สรุปวันนี้ แล้วเข้านอน"
 msgid "The Deep"
 msgstr "ทะเลลึก"
 
+msgid "The desert"
+msgstr ""
+
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
 msgstr "ชายขอบทะเลทราย"
@@ -13226,6 +13252,10 @@ msgstr "ชีสวูลลีที่เก็บในห้องใต้
 msgid "Wooly Filet Mignon"
 msgstr "ฟิเลมิยองวูลลี"
 
+#. data/restaurants.json: potted_wooly.about (what the dish is)
+msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
+msgstr ""
+
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
 msgstr "ข่าวลือที่โรงเตี๊ยม: มีคนเห็น %s ในตำนานที่ %s ตัวในตำนานจะกินเบ็ดที่นั่นบ่อยขึ้น %d เท่าจนถึง %s ด้วยคันเบ็ดไพลินหนัก"
@@ -13244,6 +13274,9 @@ msgstr "ข่าวลือระหว่างมื้ออาหาร: �
 
 msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss."
 msgstr "ข้อความด้านล่างจอสำหรับเสียงสำคัญ: ปลากินเบ็ด สายขาด พลาด"
+
+msgid "Work his passage"
+msgstr ""
 
 msgid "World"
 msgstr "โลก"

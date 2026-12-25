@@ -29,7 +29,7 @@ func _initialize() -> void:
 	# every other place can still be reached from Sanbi.
 	_check(Travel.off_limits("Hifuna") and Travel.find("Sanbi", "Hifuna").is_empty(), "no way to Hifuna")
 	# Too cold or too hot for him (issue #200): no trips there or through.
-	for pair in [["Hifuna", "danger"], ["Bahyum", "danger"], ["Aldemeri", "danger"], ["Fuhrair", "cold"], ["Old Fuhrair", "cold"], ["Gandew", "hot"]]:
+	for pair in [["Hifuna", "danger"], ["Bahyum", "danger"], ["Fuhrair", "cold"], ["Old Fuhrair", "cold"], ["sunland", "hot"], ["whiteland", "cold"], ["woodland", "danger"], ["newland", "danger"]]:
 		_check(Travel.off_limits_why(pair[0]) == pair[1] and Travel.find("Sanbi", pair[0]).is_empty(), "%s is off limits (%s)" % pair)
 		_check(SinoiReaction.for_place(pair[0]).tag == {"danger": "scared", "cold": "cold", "hot": "hot"}[pair[1]], "%s shows him %s" % pair)
 	_check(Travel.off_limits_why("Sanbi") == "" and not Travel.off_limits("Flatland"), "the other places are open")
@@ -458,8 +458,9 @@ func _test_edge_lands() -> void:
 		var id := str(e.id)
 		var at := Vector2(float(e.x), float(e.y))
 		_check(at.x < 0.03 or at.x > 0.97 or at.y < 0.04 or at.y > 0.96, "%s sits at the map's edge" % id)
-		_check(Travel.off_limits_why(id) == "danger" and Travel.find("Sanbi", id).is_empty(), "%s is too dangerous: no way there" % id)
-		_check(Travel.off_limits_text(id).begins_with("Too dangerous for Sinoi"), "%s shows the Too dangerous for Sinoi warning" % id)
+		var why := str({"sunland": "hot", "whiteland": "cold"}.get(id, "danger"))   # each for its own reason (#1120)
+		_check(Travel.off_limits_why(id) == why and Travel.find("Sanbi", id).is_empty(), "%s is off limits (%s): no way there" % [id, why])
+		_check(Travel.off_limits_text(id).begins_with({"hot": "Too hot", "cold": "Too cold", "danger": "Too dangerous"}[why] + " for Sinoi"), "%s says why he won't go" % id)
 		_check(Travel.edge_text(id).begins_with("A land past the map's edge"), "%s says which way it lies" % id)
 		_check(Travel.point(id) == at, "%s is drawn on its own point" % id)
 		_check(MapView.edge_dir(str(e.toward)).length() > 0.99, "%s has a way it lies (%s)" % [id, e.toward])

@@ -2,7 +2,7 @@
 	"_about": [
 		"The Nari Gel shops (issue #755; Deovandski: \"Let's make it so he cannot craft Nari gels, but he can bring these items for a Nari Gel Shop to get them to craft it for him at a cheaper price than just buying the gel. House we're going to add Nari Gel shop on all kingdoms and Forway\").",
 		"The World Lore has them too (Science - Nari Gels › Nari Gel shops, HusbandOutWorld Q&A P15): every kingdom (Freeish, Gandew, Sanbi and Tolerideme) and Forway; a shop sells its gels at full price, and makes one for less when the customer brings its ingredient.",
-		"'places' are the towns with a shop, a tile in their market's menu. Sinoi never goes to Gandew (places.json 'off_limits'), but its shop is listed as the lore has it.",
+		"'places' are the towns with a shop, a tile in their market's menu. Gandew's opened to Sinoi with the town (issue #1120).",
 		"'bring_share' is what a gel costs when he brings its ingredient, as a share of 'pearls', the full price (Claude's first guess: 40%).",
 		"Each gel: 'item' (its junk.json entry, carried and used by himself like the rest), 'pearls' (the full price) and 'bring' (what he hands over for the lower price: a junk item's id, or {\"fish\": id} for a fish he caught, any size).",
 		"Rakuja Gel moved here from crafting.json (Deovandski, 2026-12-13: \"And yes for Rakuja Gel as well\"): the shop makes it from a Rakuja vine.",

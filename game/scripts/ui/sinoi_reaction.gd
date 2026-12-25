@@ -1,8 +1,8 @@
 class_name SinoiReaction
 extends Control
 ## Sinoi reacting to a place he won't go to (issue #200): "cold" (freezing:
-## Fuhrair, Old Fuhrair), "hot" (sweating: Gandew, Sundeath) or "scared"
-## (Hifuna). Loops the tag from characters/sinoi_react (48 x 48 frames, the
+## Fuhrair, Old Fuhrair, Whiteland), "hot" (sweating: Sunland) or "scared"
+## (Hifuna, Bahyum, Woodland, Newland). Loops the tag from characters/sinoi_react (48 x 48 frames, the
 ## same feet as sinoi.png), drawn at 1x so it stays crisp.
 ##
 ##   box.add_child(SinoiReaction.for_place("Fuhrair"))
