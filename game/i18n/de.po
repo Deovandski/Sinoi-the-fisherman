@@ -837,7 +837,7 @@ msgid "A short card before bed: the day's fish and balls, and what tomorrow hold
 msgstr "Eine kurze Karte vor dem Schlafen: die Fische und Kugeln des Tages und was morgen ansteht."
 
 msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
-msgstr ""
+msgstr "Eine kurze Karte, wenn Sinoi vom Angeln oder von der Straße zurück ist: sein Fang und die Kugeln, die rein- und rausgingen."
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -2985,8 +2985,8 @@ msgstr[1] "Noch %d heute."
 #, c-format
 msgid "%d night away"
 msgid_plural "%d nights away"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Nacht unterwegs"
+msgstr[1] "%d Nächte unterwegs"
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -3630,7 +3630,7 @@ msgid "End Lake Cup"
 msgstr "End-Lake-Pokal"
 
 msgid "End of trip"
-msgstr ""
+msgstr "Ende der Reise"
 
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
@@ -4056,7 +4056,7 @@ msgstr "Angeln"
 
 #, c-format
 msgid "Fishing at %s"
-msgstr ""
+msgstr "Angeln bei %s"
 
 #, c-format
 msgid "Fishing here takes a %s, sold at %s."
@@ -4471,7 +4471,7 @@ msgstr "Frittierte Fischbällchen"
 
 #, c-format
 msgid "From %s to %s"
-msgstr ""
+msgstr "Von %s nach %s"
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7416,7 +7416,7 @@ msgid "No fish caught."
 msgstr "Keine Fische gefangen."
 
 msgid "No fish this trip."
-msgstr ""
+msgstr "Kein Fisch auf dieser Reise."
 
 msgid "No fish today."
 msgstr "Heute kein Fisch."
@@ -8074,7 +8074,7 @@ msgstr "Autsch! Stachlig!"
 
 #, c-format
 msgid "Out from %s and back"
-msgstr ""
+msgstr "Von %s los und zurück"
 
 msgid "Out of breath"
 msgstr "Außer Atem"
@@ -11386,7 +11386,7 @@ msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "Die Figuren aus A Husband Out of This World verbeugen sich unter dem Titel"
 
 msgid "The catch"
-msgstr ""
+msgstr "Der Fang"
 
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
@@ -11850,7 +11850,7 @@ msgid "The Triangle Lovers"
 msgstr "Die Triangle Lovers"
 
 msgid "The trip"
-msgstr ""
+msgstr "Die Reise"
 
 msgid "The True King's blessing"
 msgstr "Der Segen des True King"

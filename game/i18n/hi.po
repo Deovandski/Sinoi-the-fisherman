@@ -837,7 +837,7 @@ msgid "A short card before bed: the day's fish and balls, and what tomorrow hold
 msgstr "सोने से पहले एक छोटा कार्ड: दिन की मछलियाँ और गेंदें, और कल क्या है।"
 
 msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
-msgstr ""
+msgstr "एक छोटा कार्ड, जब सिनोई मछली पकड़कर या रास्ते से लौटता है: उसकी पकड़ी मछलियाँ, और आई-गई गेंदें।"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -2985,8 +2985,8 @@ msgstr[1] "आज %d और।"
 #, c-format
 msgid "%d night away"
 msgid_plural "%d nights away"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d रात बाहर"
+msgstr[1] "%d रातें बाहर"
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -3630,7 +3630,7 @@ msgid "End Lake Cup"
 msgstr "एंड झील कप"
 
 msgid "End of trip"
-msgstr ""
+msgstr "सफ़र ख़त्म"
 
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
@@ -4056,7 +4056,7 @@ msgstr "मछली पकड़ना"
 
 #, c-format
 msgid "Fishing at %s"
-msgstr ""
+msgstr "%s में मछली पकड़ना"
 
 #, c-format
 msgid "Fishing here takes a %s, sold at %s."
@@ -4471,7 +4471,7 @@ msgstr "तली मछली की गोलियाँ"
 
 #, c-format
 msgid "From %s to %s"
-msgstr ""
+msgstr "%s से %s तक"
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7416,7 +7416,7 @@ msgid "No fish caught."
 msgstr "कोई मछली नहीं पकड़ी।"
 
 msgid "No fish this trip."
-msgstr ""
+msgstr "इस सफ़र में कोई मछली नहीं।"
 
 msgid "No fish today."
 msgstr "आज कोई मछली नहीं।"
@@ -8074,7 +8074,7 @@ msgstr "आह! काँटे!"
 
 #, c-format
 msgid "Out from %s and back"
-msgstr ""
+msgstr "%s से निकलकर वापस"
 
 msgid "Out of breath"
 msgstr "साँस फूल गई"
@@ -11386,7 +11386,7 @@ msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "शीर्षक के नीचे झुकते A Husband Out of This World के किरदार"
 
 msgid "The catch"
-msgstr ""
+msgstr "पकड़ी मछलियाँ"
 
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
@@ -11850,7 +11850,7 @@ msgid "The Triangle Lovers"
 msgstr "ट्राइएंगल लवर्स"
 
 msgid "The trip"
-msgstr ""
+msgstr "यह सफ़र"
 
 msgid "The True King's blessing"
 msgstr "ट्रू किंग का आशीर्वाद"

@@ -835,7 +835,7 @@ msgid "A short card before bed: the day's fish and balls, and what tomorrow hold
 msgstr "睡前的小卡片：当天的鱼和球，以及明天有什么。"
 
 msgid "A short card when Sinoi is back from fishing or off the road: his catch, and the balls in and out."
-msgstr ""
+msgstr "西诺伊钓鱼回来或赶完路时的小卡片：他的渔获，以及收入和支出的球。"
 
 #. data/fish.json: dock_sanbi.description
 msgid "A small, plain offshoot of the Sanbi that lives off the docks: the same big lips and eyes, half the fight, and hardly worth selling."
@@ -2959,7 +2959,7 @@ msgstr[0] "今天还能交%d件。"
 #, c-format
 msgid "%d night away"
 msgid_plural "%d nights away"
-msgstr[0] ""
+msgstr[0] "在外过了 %d 夜"
 
 #, c-format
 msgid "%d night on deck to get there, before he fishes."
@@ -3591,7 +3591,7 @@ msgid "End Lake Cup"
 msgstr "恩德湖杯"
 
 msgid "End of trip"
-msgstr ""
+msgstr "行程结束"
 
 #. data/places.json: Endlessboil.name
 msgid "Endlessboil"
@@ -4016,7 +4016,7 @@ msgstr "钓鱼"
 
 #, c-format
 msgid "Fishing at %s"
-msgstr ""
+msgstr "在%s钓鱼"
 
 #, c-format
 msgid "Fishing here takes a %s, sold at %s."
@@ -4431,7 +4431,7 @@ msgstr "炸鱼丸"
 
 #, c-format
 msgid "From %s to %s"
-msgstr ""
+msgstr "从%s到%s"
 
 #, c-format
 msgid "From %s, for %d days."
@@ -7367,7 +7367,7 @@ msgid "No fish caught."
 msgstr "没钓到鱼。"
 
 msgid "No fish this trip."
-msgstr ""
+msgstr "这趟没钓到鱼。"
 
 msgid "No fish today."
 msgstr "今天没有鱼。"
@@ -8022,7 +8022,7 @@ msgstr "哎哟！有刺！"
 
 #, c-format
 msgid "Out from %s and back"
-msgstr ""
+msgstr "从%s出发又回来"
 
 msgid "Out of breath"
 msgstr "喘不过气"
@@ -11324,7 +11324,7 @@ msgid "The cast of A Husband Out of This World, bowing under the title"
 msgstr "《A Husband Out of This World》的角色们在标题下鞠躬"
 
 msgid "The catch"
-msgstr ""
+msgstr "渔获"
 
 #. data/road_events.json: triangle_lovers.title (an event on the road; kid friendly, plain words)
 msgid "The city fee"
@@ -11788,7 +11788,7 @@ msgid "The Triangle Lovers"
 msgstr "特赖安格尔洛弗斯"
 
 msgid "The trip"
-msgstr ""
+msgstr "这一趟"
 
 msgid "The True King's blessing"
 msgstr "真王的祝福"
