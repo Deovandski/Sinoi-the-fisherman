@@ -16,6 +16,7 @@ func _init() -> void:
 	_test_nothing_missing()
 	_test_room_and_reach()
 	_test_ways()
+	_test_boats()
 	_test_closed_and_done()
 	_test_waterfall()
 	_test_backgrounds()
@@ -111,6 +112,27 @@ func _test_ways() -> void:
 		for i in range(1, pins.size()):
 			var way := CityViews.path(id, pins[i - 1].spot, pins[i].spot)
 			_check(way[0] == pins[i - 1].spot and way[way.size() - 1] == pins[i].spot, "%s: the way goes to %s" % [id, pins[i].id])
+
+
+## A way out by boat leaves over the water: Sinoi goes to the dock nearest to
+## it, or to land where the town has no dock, and never walks on the sea.
+func _test_boats() -> void:
+	for id in _towns():
+		var exits: Array = CityViews.of(id).exits
+		var kinds := exits.map(func(e): return e.kind)
+		for e in exits:
+			e.kind = "boat"
+		var pins := CityPoints.pins(_save_at(id), id)
+		var docks := pins.filter(func(p): return p.service == "fish").map(func(p): return p.spot)
+		for p in pins:
+			if p.service != "road" or not p.placed:
+				_check(p.stand == p.spot, "%s: he stands at %s" % [id, p.id])
+			elif docks.is_empty():
+				_check(CityViews.ground(id, Vector2i((p.stand / CityViews.CELL).floor())) == "", "%s: he waits for the boat to %s on land" % [id, p.label])
+			else:
+				_check(docks.has(p.stand), "%s: he waits for the boat to %s at a dock" % [id, p.label])
+		for i in exits.size():
+			exits[i].kind = kinds[i]
 
 
 func _test_closed_and_done() -> void:
