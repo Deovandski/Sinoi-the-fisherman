@@ -99,6 +99,8 @@ static func pins(save: Dictionary, place: String) -> Array:
 		pin.line = TranslationServer.translate("The way out of town. It opens the world map.")
 		pin.go = TranslationServer.translate("Travel")
 		pin.leads = e.leads
+		if str(e.get("kind", "")) == "boat":
+			pin.stand = _pier(place, out, pin.spot)
 		pin.placed = not e.get("street", false)
 		out.append(pin)
 	_glows(save, place, out)
@@ -136,6 +138,17 @@ static func _ways_out(place: String, exits: Array, pins_so_far: Array) -> Array:
 	return out
 
 
+## Where Sinoi waits for a boat out of town: the dock nearest to where it
+## leaves the picture, or the nearest land, never on the water.
+static func _pier(place: String, pins_so_far: Array, leaves: Vector2) -> Vector2:
+	var docks := pins_so_far.filter(func(p): return str(p.service) == "fish").map(func(p): return p.spot)
+	if docks.is_empty():
+		var cell := CityViews.near(place, leaves)
+		return CityViews.spot(cell) if cell.x >= 0 else leaves
+	docks.sort_custom(func(a, b): return a.distance_to(leaves) < b.distance_to(leaves))
+	return docks[0]
+
+
 static func _pin(service: String, title: String, sub: String, icon: Texture2D, p: Dictionary) -> Dictionary:
 	var words: Dictionary = CityViews.points_data().get("services", {}).get(service, {})
 	var name := str(p.get("name", ""))
@@ -145,7 +158,7 @@ static func _pin(service: String, title: String, sub: String, icon: Texture2D, p
 		"sub": sub if name == "" or TranslationServer.translate(name).to_lower() == title.to_lower() else title,
 		"line": TranslationServer.translate(str(words.get("line", ""))) if words.has("line") else "",
 		"go": TranslationServer.translate(str(words.get("go", ""))) if words.has("go") else "",
-		"icon": icon, "spot": CityViews.vec(p.at), "tall": float(p.get("tall", 0)), "at": Vector2.ZERO,
+		"icon": icon, "spot": CityViews.vec(p.at), "stand": CityViews.vec(p.at), "tall": float(p.get("tall", 0)), "at": Vector2.ZERO,
 		"shut": "", "done": false, "glow": false, "badge": false,
 		"fish": -1, "level": "", "tier": "", "leads": [], "label": "", "wide": PIN, "placed": not p.get("street", false),
 	}

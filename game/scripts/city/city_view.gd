@@ -156,7 +156,7 @@ func refresh(save: Dictionary) -> void:
 	at = -1
 	pick(i, first)
 	if first and i >= 0:
-		_me = pins[i].spot
+		_me = pins[i].stand
 		_way = PackedVector2Array()
 
 
@@ -199,7 +199,7 @@ func pick(i: int, quiet := false, still := false) -> void:
 	_follow = not still
 	if not quiet:
 		Sound.play("tick")
-	_walk_to(pins[i].spot)
+	_walk_to(pins[i].stand)
 	_fill_card()
 	_top.queue_redraw()
 	picked.emit(pins[i])
