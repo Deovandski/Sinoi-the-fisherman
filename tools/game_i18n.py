@@ -16,7 +16,8 @@ translation shows in English, so a half-translated language still works.
     python3 tools/game_i18n.py build --check                  exit 1 if a .po is out of step with the POT (CI)
 
 Work files: {"lang": "ja", "items": [{"id": "...", "plural": "..." or null,
-"note": "...", "t": ""}]}. Fill "t" with the translation (for a plural, a list
+"note": "...", "t": ""}]}, with a "context" where the same English means two
+things (tr("OK", "a hit")). Fill "t" with the translation (for a plural, a list
 with one form per plural form of the language, in its order). Text in work
 files is plain (not PO-escaped). The rules for translating are in CLAUDE.md
 (Translations), and each language's names are in i18n/<lang>/glossary.json
@@ -77,7 +78,7 @@ def escape(s: str) -> str:
 
 
 def parse_po(path: Path) -> list:
-    """Entries in file order: {"comments": [...], "flags": [...], "id", "plural", "str": str | [str]}.
+    """Entries in file order: {"comments": [...], "flags": [...], "context", "id", "plural", "str": str | [str]}.
     Strings are PO-escaped as written (single-line, as tools/game_pot.py and this tool write them)."""
     entries, cur = [], None
     for line in path.read_text(encoding="utf-8").split("\n"):
@@ -94,6 +95,14 @@ def parse_po(path: Path) -> list:
                     entries.append(cur)
                 cur = {"comments": [], "flags": []}
             cur["flags"].append(line)
+            continue
+        m = re.match(r'^msgctxt "(.*)"$', line)
+        if m:
+            if cur is None or "id" in cur:
+                if cur is not None:
+                    entries.append(cur)
+                cur = {"comments": [], "flags": []}
+            cur["context"] = m.group(1)
             continue
         m = re.match(r'^msgid "(.*)"$', line)
         if m:
@@ -125,7 +134,7 @@ def pot_entries() -> list:
 
 
 def key(e: dict) -> str:
-    return e["id"] + ("\x00" + e["plural"] if e.get("plural") else "")
+    return e["id"] + ("\x00" + e["plural"] if e.get("plural") else "") + ("\x00context: " + e["context"] if e.get("context") else "")
 
 
 def translations(lang: str) -> dict:
@@ -164,8 +173,10 @@ def render(lang: str, done: dict) -> str:
     # Sorted by the English text like messages.pot, and without its "#: scripts/…"
     # lines (#407): a string used in one more script, or new strings for the
     # same screen in two PRs, no longer change the same lines of all 14 files.
-    for e in sorted(pot_entries(), key=lambda e: game_pot.sort_key(e["id"], e.get("plural"))):
+    for e in sorted(pot_entries(), key=lambda e: game_pot.sort_key(e["id"], e.get("plural"), e.get("context"))):
         out += [c for c in e["comments"] if not c.startswith("#:")] + e["flags"]
+        if e.get("context"):
+            out.append(f'msgctxt "{e["context"]}"')
         out.append(f'msgid "{e["id"]}"')
         t = done.get(key(e))
         if e.get("plural"):
@@ -230,6 +241,7 @@ def cmd_todo(lang: str, maximum: int) -> None:
         note = " ".join(c[3:] for c in e["comments"] if c.startswith("#. "))
         refs = " ".join(c[3:] for c in e["comments"] if c.startswith("#: "))
         items.append({"id": unescape(e["id"]), "plural": unescape(e["plural"]) if e.get("plural") else None,
+                      **({"context": unescape(e["context"])} if e.get("context") else {}),
                       "note": (note + (" (" + refs + ")" if refs else "")).strip(), "t": ""})
         if maximum and len(items) >= maximum:
             break
@@ -251,14 +263,18 @@ def cmd_apply(path: str) -> int:
         print(f"unknown language {lang}")
         return 1
     done = translations(lang)
-    ids = {key({"id": escape(i["id"]), "plural": escape(i["plural"]) if i.get("plural") else None}) for i in work["items"]}
+
+    def item_key(i: dict) -> str:
+        return key({"id": escape(i["id"]), "plural": escape(i.get("plural") or ""), "context": escape(i.get("context") or "")})
+
+    ids = {item_key(i) for i in work["items"]}
     known = {key(e) for e in pot_entries()}
     bad = 0
     for item in work["items"]:
         t = item.get("t")
         if not t:
             continue
-        k = key({"id": escape(item["id"]), "plural": escape(item["plural"]) if item.get("plural") else None})
+        k = item_key(item)
         if k not in known:
             print(f"not in the POT (skipped): {item['id'][:60]}")
             continue
