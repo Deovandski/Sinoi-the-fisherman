@@ -43,9 +43,24 @@ func _init() -> void:
 		forms[String(ar.get_plural_message("%d circle", "%d circles", n))] = true
 	_check(forms.size() >= 4, "Arabic counts circles with its own plural forms (%d)" % forms.size())
 	_shown_names(langs)
+	_ok_means_two_things(langs)
 	if _failures == 0:
 		print("ALL OK")
 	quit(_failures)
+
+
+## "OK" is a button and, in Beat Notes, a so-so hit. Some languages have a word
+## for each, so the hit has a context of its own: tr("OK", "a hit").
+func _ok_means_two_things(langs: Dictionary) -> void:
+	for code in langs:
+		if code == "en":
+			continue
+		var t: Translation = load("res://i18n/%s.po" % code)
+		var button := String(t.get_message("OK"))
+		var hit := String(t.get_message("OK", "a hit"))
+		_check(button != "" and hit != "", "%s has both kinds of OK" % code)
+		if code in ["zh", "ko", "vi", "ar"]:
+			_check(button != hit, "%s: the OK button isn't the so-so hit (%s)" % [code, button])
 
 
 ## Names the game shows out of its data, which tr() gets as a variable: every

@@ -14,6 +14,8 @@ What it collects
   TranslationServer.translate("…") and translate_plural("…", "…", n). Strings
   built at run time can't be found, so always pass tr() a literal (format it
   after: tr("Caught %d") % n).
+- The same English meaning two things gets a context: tr("OK", "a hit") is an
+  entry of its own (msgctxt), apart from the OK on a button.
 - From game/data/*.json, the fields the game shows through tr(): gear names (gear.json), style names (styles.json), fish names,
   regions, descriptions and lore; quality names; fight mode names and hints;
   spot and boat names; place names and waters; the sea zones' names and where they are; inn names, blurbs and buffs; backpack names and blurbs; the tagline; Sinoi's mumbles (with what each means); ball names (as "%d sapphire" / "%d sapphires", see balls.gd); the support text.
@@ -28,11 +30,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAME = ROOT / "game"
 OUT = GAME / "i18n" / "messages.pot"
 LIT = r'"((?:[^"\\\n]|\\.)*)"'
+# Each call's pattern, and what its groups are.
 CALLS = [
-    (re.compile(r"\btr\(\s*" + LIT + r"\s*\)"), False),
-    (re.compile(r"\bTranslationServer\.translate\(\s*" + LIT + r"\s*\)"), False),
-    (re.compile(r"\btr_n\(\s*" + LIT + r"\s*,\s*" + LIT), True),
-    (re.compile(r"\bTranslationServer\.translate_plural\(\s*" + LIT + r"\s*,\s*" + LIT), True),
+    (re.compile(r"\btr\(\s*" + LIT + r"\s*\)"), ("id",)),
+    (re.compile(r"\bTranslationServer\.translate\(\s*" + LIT + r"\s*\)"), ("id",)),
+    (re.compile(r"\b(?:tr|TranslationServer\.translate)\(\s*" + LIT + r"\s*,\s*" + LIT + r"\s*\)"), ("id", "context")),
+    (re.compile(r"\btr_n\(\s*" + LIT + r"\s*,\s*" + LIT), ("id", "plural")),
+    (re.compile(r"\bTranslationServer\.translate_plural\(\s*" + LIT + r"\s*,\s*" + LIT), ("id", "plural")),
 ]
 
 
@@ -56,12 +60,12 @@ def po_escape(text: str) -> str:
 
 
 def collect() -> dict:
-    """(msgid, msgid_plural or None) -> list of reference lines. msgids are PO-escaped."""
+    """(msgid, msgid_plural or None, context or None) -> list of reference lines. msgids are PO-escaped."""
     found: dict = {}
 
-    def add(msgid, plural, ref):
+    def add(msgid, plural, ref, context=None):
         if msgid:
-            refs = found.setdefault((msgid, plural), [])
+            refs = found.setdefault((msgid, plural, context), [])
             if ref not in refs:
                 refs.append(ref)
 
@@ -70,13 +74,14 @@ def collect() -> dict:
         for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
             if line.lstrip().startswith("#"):
                 continue
-            for pattern, plural in CALLS:
+            for pattern, groups in CALLS:
                 for m in pattern.finditer(line):
+                    said = dict(zip(groups, m.groups()))
                     # GDScript and gettext escape strings the same way (\n, \", \\), so the literal is the msgid.
                     # The file only, no line number (issue #200): a line number
                     # changes whenever code above it moves, so every PR rewrote
                     # the POT and two open PRs always conflicted in it.
-                    add(m.group(1), m.group(2) if plural else None, f"#: {rel}")
+                    add(said["id"], said.get("plural"), f"#: {rel}", said.get("context"))
 
     def data(name):
         return json.loads((GAME / "data" / name).read_text(encoding="utf-8"))
@@ -279,11 +284,11 @@ def collect() -> dict:
     return found
 
 
-def sort_key(msgid: str, plural=None) -> tuple:
+def sort_key(msgid: str, plural=None, context=None) -> tuple:
     """The order of entries in messages.pot and the .po files: by the English
     text, ignoring case and leading punctuation (#407)."""
     bare = msgid.lstrip("<>%+-*.( \\\"'")
-    return (bare.casefold(), msgid, plural or "")
+    return (bare.casefold(), msgid, plural or "", context or "")
 
 
 def render(found: dict) -> str:
@@ -302,11 +307,13 @@ def render(found: dict) -> str:
     # Sorted by the English text, not by script (#407): two PRs that add
     # strings to the same screen then add them in different places, so they
     # rarely conflict.
-    for (msgid, plural), refs in sorted(found.items(), key=lambda kv: sort_key(kv[0][0], kv[0][1])):
+    for (msgid, plural, context), refs in sorted(found.items(), key=lambda kv: sort_key(*kv[0])):
         out += [r for r in refs if r.startswith("#.")]
         out += [r for r in refs if r.startswith("#:")]
         if re.search(r"%[-+ #0]*\d*(?:\.\d+)?[dsfiuxX]", msgid):
             out.append("#, c-format")
+        if context:
+            out.append(f'msgctxt "{context}"')
         out.append(f'msgid "{msgid}"')
         if plural is None:
             out.append('msgstr ""')

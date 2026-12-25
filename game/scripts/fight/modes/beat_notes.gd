@@ -163,7 +163,7 @@ func _follow(n: Dictionary, now: float, delta: float, fingers: Dictionary) -> fl
 	if u >= 1.0:
 		n.state = "done"
 		judge(1.0)
-		pop(ball, tr("OK"), GREEN)
+		pop(ball, tr("OK", "a hit"), GREEN)
 		sfx("hit")
 		change += num("gain", 0.05) * 0.6
 	return change
@@ -179,7 +179,7 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 				if u < 0.85:
 					return -_miss(_path(n, clampf(u, 0.0, 1.0)), tr("Break"), num("break", 0.06))
 				judge(1.0)
-				pop(n.end, tr("OK"), GREEN)
+				pop(n.end, tr("OK", "a hit"), GREEN)
 				return num("gain", 0.05) * 0.6
 		return 0.0
 	# The circle that's due soonest among those in reach (issue #255: a tap
@@ -200,7 +200,7 @@ func touch(index: int, at: Vector2, pressed: bool) -> float:
 		var label := tr("Perfect")
 		if absf(error) > num("good", 0.12):
 			grade = 0.33
-			label = tr("OK")
+			label = tr("OK", "a hit")
 		elif absf(error) > num("perfect", 0.06):
 			grade = 0.66
 			label = tr("Good")
