@@ -125,7 +125,7 @@ Phone setup: Settings > About phone > tap Build number 7 times; Developer option
 | # | Decision | Status |
 | --- | --- | --- |
 | 1 | Engine | **Decided:** Godot 4.7 |
-| 2 | Play account type | **Decided** (2026-12-24): an organization account (it needs a D-U-N-S number) |
+| 2 | Play account type | **Decided** (2026-12-24): an organization account (it needs a D-U-N-S number), a new one for Wizard Deo Solutions, LLC, as a trader (2026-12-25) |
 | 3 | Support banner placement | **Decided:** the support text lives on Support us, not on every screen ([#331](https://github.com/Deovandski/Sinoi-the-fisherman/issues/331)). Whether Google counts it as an ad is settled when work on the store listing starts ([#236](https://github.com/Deovandski/Sinoi-the-fisherman/issues/236); Deovandski, 2026-12-24) |
 | 4 | Orientation and hands | **Decided:** portrait on phones, landscape on computers and the Steam Deck ([#552](https://github.com/Deovandski/Sinoi-the-fisherman/issues/552)); one finger at the start, up to two (index + middle); tablets supported (chapter 02) |
 | 5 | Tone and content rating | Open: settled when work on the store listing starts ([#236](https://github.com/Deovandski/Sinoi-the-fisherman/issues/236); Deovandski, 2026-12-24) |
