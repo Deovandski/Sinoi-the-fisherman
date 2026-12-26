@@ -156,16 +156,16 @@ msgid "A bunk every night. A crew the swamp knows."
 msgstr "हर रात बर्थ। ऐसा दल जिसे दलदल जानता है।"
 
 msgid "A bunk every night. A crew."
-msgstr ""
+msgstr "हर रात बर्थ। साथ में दल।"
 
 msgid "A bunk every night. Guards."
-msgstr ""
+msgstr "हर रात बर्थ। साथ में पहरेदार।"
 
 msgid "A bunk on board (free)"
 msgstr "जहाज़ पर बर्थ (मुफ़्त)"
 
 msgid "A bunk on the water, inns or campfires ashore."
-msgstr ""
+msgstr "पानी पर बर्थ, किनारे पर सराय या अलाव।"
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -287,13 +287,13 @@ msgid "A Forway guard flies over the road on a Big Winga, scouting from up high.
 msgstr "एक फ़ॉरवे पहरेदार बिग विंगा पर सड़क के ऊपर उड़ता है, ऊँचाई से नज़र रखते हुए। उसके विशाल पंख धूप में चमकते हैं।"
 
 msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
-msgstr ""
+msgstr "फ़ॉरवे का एक पहरेदार इस यात्रा में आपके साथ है, दाम में शामिल। ब्लू वोज़ेन्स, अल्डेमेरी के डाकू और तस्कर आपको लगभग हमेशा जाने देते हैं।"
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "फ़ॉरवे का एक पहरेदार अगली यात्रा में आपके साथ चलता है और डाकुओं को भगा देता है।"
 
 msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
-msgstr ""
+msgstr "फ़ॉरवे का एक पहरेदार अगली यात्रा में आपके साथ चलता है, आप जहाँ भी जाएँ। ब्लू वोज़ेन्स, अल्डेमेरी के डाकू और तस्कर बिल्ला देखकर आपको लगभग हमेशा जाने देते हैं।"
 
 msgid "A Forway notice"
 msgstr "फ़ॉरवे का नोटिस"
@@ -641,7 +641,7 @@ msgid "A new Egua takes his old one in part payment."
 msgstr "नई एगुआ लेने पर पुरानी एगुआ दाम के एक हिस्से में ले ली जाती है।"
 
 msgid "A new face won't help any more."
-msgstr ""
+msgstr "नया चेहरा अब काम नहीं आएगा।"
 
 msgid "A new game"
 msgstr "नया खेल"
@@ -3260,7 +3260,7 @@ msgid "Deals"
 msgstr "सौदे"
 
 msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
-msgstr ""
+msgstr "महँगा, पर हर रात बर्थ, और पहरेदार जो लगभग हर मुसीबत सँभाल लेते हैं।"
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6220,7 +6220,7 @@ msgid "It takes a strong fisher to land two a day, unless you're from the one fa
 msgstr "दिन में दो पकड़ने के लिए ताक़तवर मछुआरा चाहिए, जब तक आप उस अकेले परिवार से न हों जिसे ट्रू सनबी किंग ने आशीर्वाद दिया। घाट पर उनके रोज़ के प्रार्थना-नृत्य के बारे में पूछें।"
 
 msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
-msgstr ""
+msgstr "यह सनबी के पुराने घाट और क्रूरो की हाफ़-क्रूरो मेहमान झोंपड़ी पर रुकती है।"
 
 msgid "It tilts its head"
 msgstr "वह सिर टेढ़ा करता है"
@@ -6238,10 +6238,10 @@ msgid "It understood!"
 msgstr "समझ गया!"
 
 msgid "It was too much for the crew."
-msgstr ""
+msgstr "यह दल के बस से बाहर था।"
 
 msgid "It was too much for the guards."
-msgstr ""
+msgstr "यह पहरेदारों के बस से बाहर था।"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6634,7 +6634,7 @@ msgstr "रहने दीजिए"
 
 #, c-format
 msgid "Leave it to the crew (%d%% safe)"
-msgstr ""
+msgstr "दल पर छोड़ दें (%d%% सुरक्षित)"
 
 msgid "Leave it to the escort"
 msgstr "रक्षकों पर छोड़ दें"
@@ -7638,7 +7638,7 @@ msgid "No looks bought yet. Tailors sell them in most towns, and they show up he
 msgstr "अभी कोई रूप नहीं खरीदा। ज़्यादातर शहरों में दर्ज़ी इन्हें बेचते हैं, और खरीदने पर ये यहाँ दिखते हैं।"
 
 msgid "No other shark's debt to take over."
-msgstr ""
+msgstr "किसी और सूदख़ोर का कर्ज़ नहीं है जिसे अपने ऊपर लिया जाए।"
 
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "अभी कोई तस्वीर नहीं। डायरी में किसी मछली के पन्ने से कैमरे से एक खींचिए।"
@@ -8210,7 +8210,7 @@ msgid "only in %s"
 msgstr "सिर्फ़ %s में"
 
 msgid "Only of use while he owes a loan shark."
-msgstr ""
+msgstr "तभी काम का है जब वह किसी सूदख़ोर का कर्ज़दार हो।"
 
 msgid "Onto the disc!"
 msgstr "डिस्क पर!"
@@ -11673,7 +11673,7 @@ msgid "The crate is full: sell these first"
 msgstr "टोकरी भर गई: पहले इन्हें बेचें"
 
 msgid "The crew handled it. Nothing lost."
-msgstr ""
+msgstr "दल ने संभाल लिया। कुछ नहीं खोया।"
 
 msgid "The Cruros"
 msgstr "क्रूरो"
@@ -11717,7 +11717,7 @@ msgid "The elevator queue"
 msgstr "लिफ़्ट की क़तार"
 
 msgid "The escort deals with nearly any trouble."
-msgstr ""
+msgstr "रक्षक लगभग हर मुसीबत सँभाल लेता है।"
 
 msgid "The escort handled it. Nothing lost."
 msgstr "रक्षकों ने संभाल लिया। कुछ नहीं खोया।"
@@ -11809,7 +11809,7 @@ msgstr "पहरेदार ने सूदख़ोरों की धम�
 
 #, c-format
 msgid "The guards deal with it: %s."
-msgstr ""
+msgstr "पहरेदार निपट रहे हैं: %s।"
 
 msgid "The guild"
 msgstr "गिल्ड"
@@ -11866,10 +11866,10 @@ msgid "The kind used for white ink. Found near Cruroland."
 msgstr "वह क़िस्म जिससे सफ़ेद स्याही बनती है। क्रूरोलैंड के पास मिलती है।"
 
 msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
-msgstr ""
+msgstr "राज्य की साझा नाव: सामान्य किराया, एक बर्थ, और मुसीबत सौंपने के लिए एक दल।"
 
 msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
-msgstr ""
+msgstr "राज्य की साझा गाड़ी और नाव: सामान्य किराया। पानी पर उसे बर्थ मिलती है, और मुसीबत सौंपने के लिए एक दल।"
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "राज्य की साझा गाड़ी: सामान्य किराया, और वह वहीं सोता है जहाँ गाड़ी रुकती है।"
@@ -12274,7 +12274,7 @@ msgid "There's no toy store here."
 msgstr "यहाँ खिलौनों की कोई दुकान नहीं है।"
 
 msgid "They got past the guards. Sinoi has to hand over his balls."
-msgstr ""
+msgstr "वे पहरेदारों को पार कर गए। सिनोई को अपनी गेंदें देनी पड़ेंगी।"
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13478,7 +13478,7 @@ msgid "Wish them luck and walk on"
 msgstr "शुभकामनाएँ देकर आगे बढ़ें"
 
 msgid "With guards who don't hold"
-msgstr ""
+msgstr "जब पहरेदार टिक न पाएँ"
 
 msgid "With it"
 msgstr "इसके साथ"
