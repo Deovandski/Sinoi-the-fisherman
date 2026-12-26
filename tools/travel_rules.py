@@ -114,6 +114,25 @@ def differences(rules):
         if game_private != lore_private:
             out.append(("places.json", "travel.private_only", game_private, lore_private))
 
+    # A guild's own boats (the game's half_cruro.json and places.json way of the same id): fares, roads, a bunk and a crew.
+    for r in rules.get("guild_rides", []):
+        path = "travel.ways.%s" % r["id"]
+        g = travel.get("ways", {}).get(r["id"])
+        if g is None:
+            out.append(("places.json", path, None, "a guild's ride of the lore"))
+            continue
+        fares_file = "%s.json" % r["id"]
+        per_circle = _json(fares_file).get("per_circle", {})
+        same(fares_file, "per_circle.friend", per_circle.get("friend"), r["fares"]["friend"])
+        same(fares_file, "per_circle.family", per_circle.get("family"), r["fares"]["close_friend"])
+        game_roads = sorted(sorted(key(x) for x in pair) for pair in g.get("between", []))
+        lore_roads = sorted(sorted(key(x) for x in pair) for pair in r["roads"])
+        if game_roads != lore_roads:
+            out.append(("places.json", path + ".between", game_roads, lore_roads))
+        for field, lore in (("bunk", bool(r.get("bunk"))), ("crew", r.get("protection") == "crew")):
+            if bool(g.get(field)) != lore:
+                out.append(("places.json", "%s.%s" % (path, field), bool(g.get(field)), lore))
+
     ways = travel.get("ways", {})
     lore_ways = {w["id"]: w for w in rules["ways"]}
     for wid, w in lore_ways.items():
