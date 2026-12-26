@@ -1,6 +1,6 @@
 extends SceneTree
-## Dev Mode's road tools (Deovandski, 2026-12-22): the odds the debug world
-## map shows on every circle (RoadEvents.odds) are what the road really rolls,
+## Dev Mode's road tools (Deovandski, 2026-12-22): RoadEvents.odds(), which the
+## debug world map shows where no road goes, is what the road really rolls,
 ## Debug › Road events is grouped by kind, and every road event has a yellow
 ## or green review light (RoadEventStatus, data/road_event_status.json).
 ##   godot --headless --path game -s res://tests/test_road_debug.gd
@@ -111,14 +111,13 @@ func _test_screens() -> void:
 	await process_frame
 	await process_frame
 	var view: MapView = map.get("_map")
-	_check(view.marks.size() > 100, "the debug world map marks every circle (%d)" % view.marks.size())
-	var shown := view.marks.filter(func(m): return str(m.text) != "")
-	_check(not shown.is_empty(), "and their odds")
+	var off := 0
+	for r in Travel.routes():
+		off += (r.get("off_road", []) as Array).count(1.0)
+	_check(off > 0 and view.marks.size() == off, "the debug world map marks the circles off the roads (%d of %d)" % [view.marks.size(), off])
+	_check(view.marks.all(func(m): return float(m.text) > 0.0), "and their odds")
 	map.call("_on_mark", 0)
 	_check(view.mark_selected == 0 and str(map.get("_info").text).contains("%"), "a tapped circle tells its odds")
-	map.set("_odds_key", "off")
-	map.call("_refresh_marks")
-	_check(view.marks.is_empty(), "odds off: no marks")
 	map.queue_free()
 	await process_frame
 

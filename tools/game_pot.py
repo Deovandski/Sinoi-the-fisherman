@@ -261,8 +261,6 @@ def collect() -> dict:
             for effects in ("do", "win", "lose"):
                 if c.get(effects, {}).get("says"):
                     add(po_escape(c[effects]["says"]), None, f"#. data/road_events.json: {e['id']}: what happens after \"{c['text']}\"")
-        for region in e.get("regions", []):
-            add(po_escape(region), None, "#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)")
     for o in road.get("omens", []):
         add(po_escape(o["text"]), None, f"#. data/road_events.json: omens.{o['id']} (a sign or a rumour on the road)")
     for f in road.get("standing", {}).get("factions", []):   # issue #983

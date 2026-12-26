@@ -2048,10 +2048,6 @@ msgstr "आपके लिए लाए हैं Deovandski, #HusbandOutWorld 
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "आपके लिए लाए हैं Deovandski, Wizard Deo Solutions के CEO/संस्थापक, और #HusbandOutWorld सीरीज़ के लेखक!"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Buhraies Plains"
-msgstr "बुरेज़ मैदान"
-
 msgid "Bullseye!"
 msgstr "बिल्कुल निशाने पर!"
 
@@ -2797,10 +2793,6 @@ msgstr "क्रूरो दलदल"
 msgid "Cruro swamps"
 msgstr "क्रूरो दलदल"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Cruro Swamps & Sanbi Coast"
-msgstr "क्रूरो दलदल और सनबी तट"
-
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_bagnazu.region
@@ -3290,10 +3282,6 @@ msgstr "यह फ़ोटो मिटाएँ?"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "बदहवास"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Delta & Sanbi Forests"
-msgstr "डेल्टा और सनबी के जंगल"
 
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
@@ -4519,10 +4507,6 @@ msgstr "फ़्रीइश खाड़ी, दोमुँही धार�
 msgid "Freeish Embassy"
 msgstr "फ़्रीइश दूतावास"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Freeish Forests"
-msgstr "फ़्रीइश के जंगल"
-
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "फ़्रीइश हरियाला"
@@ -4617,10 +4601,6 @@ msgstr "फ़ुरेयर फ़्रॉस्ट"
 msgid "Fuhrair lakeshore"
 msgstr "फ़ुरेयर झील किनारा"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Fuhrair Mountains"
-msgstr "फ़ुरेयर पहाड़"
-
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "भरा जाल"
@@ -4660,7 +4640,6 @@ msgid "Gandew"
 msgstr "गैंड्यू"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "गैंड्यू रेगिस्तान"
 
@@ -5688,7 +5667,6 @@ msgstr "आज’छु’पी’हैं’"
 
 #. data/places.json: Hifuna.name
 #. data/spots.json: hifuna.name
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "हिफ़ूना"
 
@@ -6526,10 +6504,6 @@ msgstr "झील"
 msgid "Lakes"
 msgstr "झीलें"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Lakes & Rivers"
-msgstr "झीलें और नदियाँ"
-
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
 msgstr "5 किंवदंती मछलियाँ पकड़ें।"
@@ -6786,10 +6760,6 @@ msgstr "प्रकाशस्तंभ"
 #. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
 msgid "Lighthouse Keeper Shift"
 msgstr "प्रकाशस्तंभ रखवाले की पारी"
-
-#, c-format
-msgid "Likelier in: %s"
-msgstr "ज़्यादा संभावना: %s"
 
 #, c-format
 msgid "Likeliest: %s"
@@ -7927,24 +7897,6 @@ msgstr "समुद्र"
 #, c-format
 msgid "Ocean off %s"
 msgstr "%s के पास समुद्र"
-
-msgid "Odds: a roadside find"
-msgstr "संभावना: सड़क किनारे कोई खोज"
-
-msgid "Odds: a sign"
-msgstr "संभावना: शगुन"
-
-msgid "Odds: an encounter"
-msgstr "संभावना: मुठभेड़"
-
-msgid "Odds: anything happens"
-msgstr "संभावना: कुछ भी"
-
-msgid "Odds: off"
-msgstr "संभावना: बंद"
-
-msgid "Odds: word of a legend"
-msgstr "संभावना: पौराणिक मछली की ख़बर"
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -9584,10 +9536,6 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: आज इस बाज़ार के सामान्य दाम से %s।"
 
 #, c-format
-msgid "%s: %s%%"
-msgstr "%s: %s%%"
-
-#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9894,10 +9842,6 @@ msgstr "अंक: %d (%s)"
 msgid "*scribble scribble*"
 msgstr "*घसीट घसीट*"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Sea & Islands"
-msgstr "समंदर और द्वीप"
-
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "समुद्री नीला रंग"
@@ -9928,10 +9872,6 @@ msgstr "भर गई!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "सील की खाल का कवर"
-
-#, c-format
-msgid "Season: %s"
-msgstr "मौसम (ऋतु): %s"
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -11698,10 +11638,6 @@ msgstr "गहराई"
 msgid "The desert"
 msgstr "रेगिस्तान"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Desert's Edge"
-msgstr "रेगिस्तान का किनारा"
-
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "घाट पर दिन में एक बार प्रार्थना होती है। कल फिर आना।"
 
@@ -11985,10 +11921,6 @@ msgstr "अंगूठी में जड़ा मोती। मोती �
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "मोती नीचे की अंगूठी के ऊपर झूलता है। जब वह अंगूठी के बीच के ऊपर हो तब जड़ने के लिए टैप करो।"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Plains"
-msgstr "मैदान"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -13292,10 +13224,6 @@ msgstr "जहाँ साझा डेल्टा बीच का पान�
 #. data/places.json: Fork Point.water
 msgid "Where two rivers meet"
 msgstr "जहाँ दो नदियाँ मिलती हैं"
-
-#, c-format
-msgid "Where: %s"
-msgstr "कहाँ: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wher’s’ma’Steen’…"

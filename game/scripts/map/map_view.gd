@@ -132,9 +132,8 @@ var edge_lands := true:
 		edge_lands = value
 		queue_redraw()
 var _edge_hits: Array = []   # [{"rect", "id"}], each name's box from the last draw
-## Dev Mode's marks on the road's circles (the debug world map's odds;
-## Deovandski, 2026-12-22: "have the circles show the odds of a given event
-## happening"): [{"at": Vector2 (fractions of the map), "color": Color,
+## Dev Mode's marks on circles of the road (the debug world map's odds where
+## no road goes): [{"at": Vector2 (fractions of the map), "color": Color,
 ## "text": String}], a dot on each circle with its text over it, once the
 ## circles are far enough apart to read it (MARK_TEXT_GAP). Tapping one sends
 ## mark_picked. Drawn over the roads and under the towns.

@@ -3,15 +3,16 @@ extends Control
 ## debug menu to test those random events"). Pick any road event (or a night
 ## on the road) and play its card as the road does, land games included. What
 ## it costs or gives lands on a copy of the save, so nothing real changes.
-## The line under the picker says where the event happens, its kind, the
-## season it's likelier in, and the West March row it comes from.
+## The line under the picker says its kind and the West March row it comes
+## from. Where it happens, in which season and how likely it is are Vraki
+## Atlas's (tools/encounters.py), and its Danger panel shows them.
 ##
 ## Grouped first, then the events of the group (Deovandski, 2026-12-22:
 ## "propose a way to group these events in a layout first then show the
 ## events tied to it"): the top picker is the events' kinds (People, Bandits,
 ## Animals, Hash creatures, Plants, Weather, then Nights), the one under it
-## that kind's events. Every event has one kind, and the seasons go by
-## it, so each event is in exactly one group. Each event has a yellow or green
+## that kind's events. Every event has one kind, so each is in exactly one
+## group. Each event has a yellow or green
 ## light, his review (RoadEventStatus, data/road_event_status.json), and each
 ## group is green once all of its events are.
 
@@ -128,21 +129,10 @@ func _describe() -> void:
 		_info.text = tr("The card Sinoi gets at every circle: a road inn, a campfire on a main road, or sleeping rough.") + "\n" + review
 		return
 	var e := RoadEvents.event(id)
-	# Placed by the World Lore (#999): its entries, lands and towns; else its regions.
-	var regions := (RoadEvents.lore_where(e) if RoadEvents.grounded(e) else e.get("regions", []) as Array).map(func(r): return tr(str(r)))
-	var likelier := []
-	for season in Seasons.ALL:
-		if RoadEvents.weight(e, season) > 1.0:
-			likelier.append(Seasons.label(season))
-	var lines := PackedStringArray([
-		tr("Where: %s") % ", ".join(regions),
+	_info.text = "\n".join([
 		tr("Kind: %s") % RoadEvents.kind_name(str(e.get("kind", ""))) + (" · " + tr("good") if RoadEvents.is_good(e) else " · " + tr("trouble")),
-	])
-	if not likelier.is_empty():
-		lines.append(tr("Likelier in: %s") % ", ".join(likelier))
-	lines.append(tr("From: %s") % str(e.get("source", "")))
-	lines.append(review)
-	_info.text = "\n".join(lines)
+		tr("From: %s") % str(e.get("source", "")),
+		review])
 
 
 func _play() -> void:

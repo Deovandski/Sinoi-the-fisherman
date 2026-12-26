@@ -2072,10 +2072,6 @@ msgstr "يقدّمها لكم Deovandski، مؤلف سلسلة #HusbandOutWorld 
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "يقدّمها لكم Deovandski، الرئيس التنفيذي ومؤسس Wizard Deo Solutions، ومؤلف سلسلة #HusbandOutWorld!"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Buhraies Plains"
-msgstr "سهول البورايس"
-
 msgid "Bullseye!"
 msgstr "في الصميم!"
 
@@ -2821,10 +2817,6 @@ msgstr "مستنقعات كرورو"
 msgid "Cruro swamps"
 msgstr "مستنقعات كرورو"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Cruro Swamps & Sanbi Coast"
-msgstr "مستنقعات كرورو وساحل سانبي"
-
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_bagnazu.region
@@ -3458,10 +3450,6 @@ msgstr "حذف هذه الصورة؟"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "هذيان"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Delta & Sanbi Forests"
-msgstr "الدلتا وغابات سانبي"
 
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
@@ -4695,10 +4683,6 @@ msgstr "خليج فريئيش والمياه المتفرّعة والبحيرة
 msgid "Freeish Embassy"
 msgstr "سفارة فريئيش"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Freeish Forests"
-msgstr "غابات فريئيش"
-
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "أخضر فريئيش"
@@ -4793,10 +4777,6 @@ msgstr "صقيع فورير"
 msgid "Fuhrair lakeshore"
 msgstr "ضفاف بحيرة فورير"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Fuhrair Mountains"
-msgstr "جبال فورير"
-
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "شبكة ممتلئة"
@@ -4836,7 +4816,6 @@ msgid "Gandew"
 msgstr "غانديو"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "صحراء غانديو"
 
@@ -5892,7 +5871,6 @@ msgstr "مِتخَبّي’ن’اليوم’"
 
 #. data/places.json: Hifuna.name
 #. data/spots.json: hifuna.name
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "هيفونا"
 
@@ -6734,10 +6712,6 @@ msgstr "بحيرة"
 msgid "Lakes"
 msgstr "بحيرات"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Lakes & Rivers"
-msgstr "البحيرات والأنهار"
-
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
 msgstr "اصطد 5 أساطير."
@@ -6994,10 +6968,6 @@ msgstr "المنارة"
 #. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
 msgid "Lighthouse Keeper Shift"
 msgstr "نوبة حارس المنارة"
-
-#, c-format
-msgid "Likelier in: %s"
-msgstr "أرجح في: %s"
 
 #, c-format
 msgid "Likeliest: %s"
@@ -8143,24 +8113,6 @@ msgstr "محيط"
 #, c-format
 msgid "Ocean off %s"
 msgstr "المحيط قبالة %s"
-
-msgid "Odds: a roadside find"
-msgstr "الاحتمالات: لُقية على جانب الطريق"
-
-msgid "Odds: a sign"
-msgstr "الاحتمالات: نذير"
-
-msgid "Odds: an encounter"
-msgstr "الاحتمالات: لقاء"
-
-msgid "Odds: anything happens"
-msgstr "الاحتمالات: أي شيء"
-
-msgid "Odds: off"
-msgstr "الاحتمالات: إيقاف"
-
-msgid "Odds: word of a legend"
-msgstr "الاحتمالات: خبر عن أسطورة"
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -9816,10 +9768,6 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s مقارنة بسعر هذا السوق المعتاد اليوم."
 
 #, c-format
-msgid "%s: %s%%"
-msgstr "%s: %s%%"
-
-#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s، %d %s"
 
@@ -10126,10 +10074,6 @@ msgstr "النقاط: %d (%s)"
 msgid "*scribble scribble*"
 msgstr "*خربشة خربشة*"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Sea & Islands"
-msgstr "البحر والجزر"
-
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "طلاء أزرق البحر"
@@ -10160,10 +10104,6 @@ msgstr "سُدّ!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "غلاف من جلد الفقمة"
-
-#, c-format
-msgid "Season: %s"
-msgstr "الموسم: %s"
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -11962,10 +11902,6 @@ msgstr "الأعماق"
 msgid "The desert"
 msgstr "الصحراء"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Desert's Edge"
-msgstr "حافة الصحراء"
-
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "تصلّي الأرصفة مرة في اليوم. عد غدًا."
 
@@ -12249,10 +12185,6 @@ msgstr "اللؤلؤة مرصّعة في الخاتم. يُباع كخاتم ل�
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "تتأرجح اللؤلؤة فوق الخاتم في الأسفل. انقر لترصيعها حين تكون فوق وسط الخاتم."
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Plains"
-msgstr "السهول"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -13568,10 +13500,6 @@ msgstr "حيث تلتقي الدلتا المشتركة بالمياه الوس�
 #. data/places.json: Fork Point.water
 msgid "Where two rivers meet"
 msgstr "حيث يلتقي نهران"
-
-#, c-format
-msgid "Where: %s"
-msgstr "أين: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wher’s’ma’Steen’…"

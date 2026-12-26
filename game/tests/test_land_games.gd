@@ -608,7 +608,7 @@ func _patch_the_boat() -> void:
 	_check(str(LandGames.entry("patch_the_boat").hero) == "boat", "with the boat's marker")
 	var events: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/road_events.json")).events
 	var storm: Array = events.filter(func(e): return str(e.id) == "storm_leak")
-	_check(storm.size() == 1 and (storm[0].regions as Array).has("Sea & Islands") and (storm[0].choices as Array).any(func(c): return str(c.get("play", "")) == "patch_the_boat"), "a wave cracking the hull at sea plays it")
+	_check(storm.size() == 1 and (RoadEvents.event(str(storm[0].id)).get("regions", []) as Array).has("Sea & Islands") and (storm[0].choices as Array).any(func(c): return str(c.get("play", "")) == "patch_the_boat"), "a wave cracking the hull at sea plays it")
 	var mode := FightCatalog.create("patch_boat", 120.0, {"seed": 7}, 0.3)
 	_check(mode.open_cracks() >= 2, "it starts with cracks open (%d)" % mode.open_cracks())
 	# No hand on the hull: the water comes in.

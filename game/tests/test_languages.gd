@@ -75,9 +75,6 @@ func _shown_names(langs: Dictionary) -> void:
 	for t in load("res://scripts/map/barter.gd").treasures():
 		names[str(t.name)] = true
 		names[str(t.about)] = true
-	for e in load("res://scripts/map/road_events.gd").config().get("events", []):
-		for r in e.get("regions", []):
-			names[str(r)] = true
 	var catalog: GDScript = load("res://scripts/art/asset_catalog.gd")
 	for c in catalog.categories():
 		names[catalog.category_name(c)] = true
@@ -86,7 +83,7 @@ func _shown_names(langs: Dictionary) -> void:
 			continue
 		var t: Translation = load("res://i18n/%s.po" % code)
 		var missing := names.keys().filter(func(n): return String(t.get_message(n)) == "")
-		_check(missing.is_empty(), "%s has every way to travel, water, treasure, region and art folder %s" % [code, str(missing.slice(0, 3))])
+		_check(missing.is_empty(), "%s has every way to travel, water, treasure and art folder %s" % [code, str(missing.slice(0, 3))])
 
 
 func _order(re: RegEx, text: String) -> Array:
