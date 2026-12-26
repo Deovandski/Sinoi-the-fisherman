@@ -2498,7 +2498,7 @@ msgstr "Tutup pada Forrday. Datang lagi esok."
 
 #. data/city_points.json: access.closed (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Closed to everyone."
-msgstr ""
+msgstr "Ditutup kepada semua."
 
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
@@ -2868,12 +2868,12 @@ msgstr[0] "%d bulatan"
 #, c-format
 msgid "%d circle crosses the desert, with its sandstorms and sand worms."
 msgid_plural "%d circles cross the desert, with its sandstorms and sand worms."
-msgstr[0] ""
+msgstr[0] "%d bulatan merentasi padang pasir, dengan ribut pasir dan Sand Worm."
 
 #, c-format
 msgid "%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble."
 msgid_plural "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble."
-msgstr[0] ""
+msgstr[0] "%d bulatan tiada jalan: tiada tambang, rumah tumpangan atau katil di situ, dan jauh lebih banyak masalah."
 
 #, c-format
 msgid "%d cm"
@@ -4126,7 +4126,7 @@ msgstr "Pelampung"
 
 #, c-format
 msgid "Floor %d"
-msgstr ""
+msgstr "Tingkat %d"
 
 #. data/weather.json: weather fog
 msgid "Fog"
@@ -4279,7 +4279,7 @@ msgstr "Anak patung kain Forway"
 
 #. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Forway staff only."
-msgstr ""
+msgstr "Kakitangan Forway sahaja."
 
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
@@ -4391,7 +4391,7 @@ msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr "Percuma, sejuk dan lapar. Bangun dengan %d%% tenaga."
 
 msgid "Free, slower, and more trouble."
-msgstr ""
+msgstr "Percuma, lebih perlahan, dan lebih banyak masalah."
 
 #. data/calendar.json: weekday (a name: written by sound)
 msgid "Freeday"
@@ -4793,7 +4793,7 @@ msgstr "Teruskan ke %s"
 
 #. data/city_points.json: services.way_back.go (the button that goes in there)
 msgid "Go out"
-msgstr ""
+msgstr "Keluar"
 
 msgid "Go play the game instead, but if you're a dev, or the curious type, then Deo wants to inspire you by showing how the sausage is made!"
 msgstr "Pergilah main permainan ini, tapi kalau anda pembangun, atau jenis yang ingin tahu, Deo mahu memberi inspirasi dengan menunjukkan bagaimana sosej dibuat!"
@@ -5045,7 +5045,7 @@ msgstr "Pengawal pergi memancing"
 
 #. data/city_points.json: access.guests (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Guests of the house only."
-msgstr ""
+msgstr "Tetamu rumah ini sahaja."
 
 msgid "Gulp!"
 msgstr "Teguk!"
@@ -5937,7 +5937,7 @@ msgid "Inns: where they are"
 msgstr "Rumah tumpangan: di mana letaknya"
 
 msgid "Inside"
-msgstr ""
+msgstr "Dalam"
 
 msgid "Interface"
 msgstr "Antara muka"
@@ -7525,7 +7525,7 @@ msgstr "Tiada jalan ke mata kail: terumbu baharu"
 
 #. data/city_points.json: access.danger (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "No way. Sinoi came to fish, not to die."
-msgstr ""
+msgstr "Jangan harap. Sinoi datang untuk memancing, bukan untuk mati."
 
 msgid "Nobody buys that: toss it"
 msgstr "Tiada siapa beli: buang saja"
@@ -7595,7 +7595,7 @@ msgid "Not enough balls."
 msgstr "Bola tidak cukup."
 
 msgid "Not enough for the fare, so he works for it: every other circle takes an extra night, and trouble finds him more often."
-msgstr ""
+msgstr "Tidak cukup untuk tambang, jadi dia bekerja untuk membayarnya: setiap dua bulatan mengambil satu malam tambahan, dan masalah lebih kerap menimpanya."
 
 msgid "Not enough in his purse for the stake."
 msgstr "Tak cukup dalam uncangnya untuk taruhan."
@@ -7792,7 +7792,7 @@ msgid "Off the board"
 msgstr "Terkeluar papan"
 
 msgid "Off the road"
-msgstr ""
+msgstr "Luar jalan"
 
 #. data/fight_modes.json: off_the_rocks.name
 msgid "Off the Rocks"
@@ -8010,7 +8010,7 @@ msgstr "Hanya di tepi api di jalan."
 
 #. data/city_points.json: access.citizens (on the card of a place Sinoi doesn't go into, instead of what it's for)
 msgid "Only citizens leave the main roadway."
-msgstr ""
+msgstr "Hanya warga boleh meninggalkan jalan utama."
 
 msgid "Only fish can be thrown away"
 msgstr "Hanya ikan boleh dibuang"
@@ -8109,7 +8109,7 @@ msgid "Out of time! It got away"
 msgstr "Masa tamat! Ia terlepas"
 
 msgid "Outside"
-msgstr ""
+msgstr "Luar"
 
 #. data/sinoi_lines.json: Sinoi mumbles (cast). It means: Out you go. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Ou’ya’go’"
@@ -8520,7 +8520,7 @@ msgstr "Gaya"
 
 #. data/restaurants.json: potted_wooly.name (a dish from the World Lore, served at Gandew)
 msgid "Potted Wooly"
-msgstr ""
+msgstr "Wooly dalam Periuk"
 
 msgid "Pray"
 msgstr "Berdoa"
@@ -11479,7 +11479,7 @@ msgid "The Deep"
 msgstr "Laut Dalam"
 
 msgid "The desert"
-msgstr ""
+msgstr "Padang pasir"
 
 #. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "The Desert's Edge"
@@ -11913,11 +11913,11 @@ msgstr "Perairan di sekeliling pulau Endlessfog dan pulau-pulau kecilnya di timu
 
 #. data/city_points.json: services.way_back.line (what a spot of the town is for, on its card in the city view)
 msgid "The way back out."
-msgstr ""
+msgstr "Jalan balik ke luar."
 
 #. data/city_points.json: services.door.line (what a spot of the town is for, on its card in the city view)
 msgid "The way in."
-msgstr ""
+msgstr "Jalan masuk."
 
 msgid "The way out of town. It opens the world map."
 msgstr "Jalan keluar dari pekan. Ia membuka peta dunia."
@@ -13297,7 +13297,7 @@ msgstr "Filet Mignon Wooly"
 
 #. data/restaurants.json: potted_wooly.about (what the dish is)
 msgid "Wooly meat in a pot. Gandew makes the best potted meat in the kingdom."
-msgstr ""
+msgstr "Daging Wooly di dalam periuk. Gandew membuat daging periuk terbaik di kerajaan itu."
 
 #, c-format
 msgid "Word at the inn: a legendary %s was seen at %s. Its legends bite %d times as often there until %s, on a heavy sapphire rod."
@@ -13319,7 +13319,7 @@ msgid "Words at the bottom of the screen for sounds that matter: a bite, a snap,
 msgstr "Perkataan di bawah skrin untuk bunyi yang penting: ikan makan umpan, tali putus, tersasar."
 
 msgid "Work his passage"
-msgstr ""
+msgstr "Kerja ganti tambang"
 
 msgid "World"
 msgstr "Dunia"
