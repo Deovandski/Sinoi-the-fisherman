@@ -10,9 +10,10 @@ extends RefCounted
 ##   HalfCruros.turns(save)              # this week's [{"id", "count", "done"}]
 ##   HalfCruros.do_turn(save, bag, "dinner")   # {"ok", "pearls", "kept", "hearts"}
 ##   HalfCruros.deliver(save)            # the parcel, once he's where it goes
+##   HalfCruros.news(save)               # {"place", "hearts"} to tell, once
 ##
 ## In the save: play.half_cruros {"points", "met"}, kept over a new game like
-## the merchants' hearts; play.guild {"week", "done", "parcel"}, this week's.
+## the merchants' hearts; play.guild {"week", "done", "parcel", "news"}, this week's.
 
 const PATH := "res://data/half_cruro.json"
 const WHO := "half_cruros"   # its id among the road's factions (Factions)
@@ -127,7 +128,10 @@ static func week(save: Dictionary) -> int:
 static func _week_of(save: Dictionary) -> Dictionary:
 	var g: Dictionary = save.get("play", {}).get("guild", {})
 	if int(g.get("week", -99)) != week(save):
-		return {"week": week(save), "done": [], "parcel": str(g.get("parcel", ""))}
+		var fresh := {"week": week(save), "done": [], "parcel": str(g.get("parcel", ""))}
+		if g.has("news"):
+			fresh["news"] = g.news
+		return fresh
 	return g
 
 
@@ -231,11 +235,22 @@ static func carry(save: Dictionary) -> bool:
 	return true
 
 
-## Hands the parcel over where it goes: {"place", "hearts": how many it
-## filled}, {} when there's none for this town.
-static func deliver(save: Dictionary) -> Dictionary:
+## Hands the parcel over where it goes, as the map opens there; what's to
+## tell waits in "news" for a moment with nothing else on the map. True when
+## it did.
+static func deliver(save: Dictionary) -> bool:
 	var to := parcel(save)
 	if to == "" or to != str(save.get("location", "")) or not (save.get("play", {}).get("journey", {}) as Dictionary).is_empty():
-		return {}
+		return false
 	save.play.guild.parcel = ""
-	return {"place": to, "hearts": add(save, _points("parcel"))}
+	save.play.guild["news"] = {"place": to, "hearts": add(save, _points("parcel"))}
+	return true
+
+
+## The parcel handed over and not told yet, once: {"place", "hearts": how many
+## it filled}, {} for none.
+static func news(save: Dictionary) -> Dictionary:
+	var g: Dictionary = save.get("play", {}).get("guild", {})
+	var out: Dictionary = g.get("news", {})
+	g.erase("news")
+	return out

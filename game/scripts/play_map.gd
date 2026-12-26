@@ -412,6 +412,8 @@ func _ready() -> void:
 	if market and not DayLedger.due():
 		market = false
 		_open_market_menu.call_deferred()
+	if HalfCruros.deliver(SaveManager.data):   # the guild's parcel, told in _news()
+		SaveManager.save_local()
 	# Forway's word on his loan: a notice, the guards, or the contract
 	# fulfilled (issue #327). It comes before anything else on the map.
 	if ForwayDebt.notice(SaveManager.data) != "":
@@ -441,7 +443,7 @@ func _ready() -> void:
 ## a heads-up, a merchant's offer.
 func _news() -> void:
 	# The Half-Cruro guild's parcel, where it goes.
-	var parcel := HalfCruros.deliver(SaveManager.data)
+	var parcel := HalfCruros.news(SaveManager.data)
 	if not parcel.is_empty():
 		SaveManager.save_local()
 		OverlayPanel.open(GuildParcelPanel.new(parcel), self)

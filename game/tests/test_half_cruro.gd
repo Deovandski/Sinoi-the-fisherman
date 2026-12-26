@@ -152,16 +152,19 @@ func _test_parcel() -> void:
 	_check(["Cruro", "Tastyleaf"].has(to), "a parcel for Cruro or Tastyleaf")
 	_check(HalfCruros.carry(save) and HalfCruros.parcel(save) == to, "a friend carries it")
 	_check(not HalfCruros.carry(save), "one a week")
-	_check(HalfCruros.deliver(save).is_empty(), "nobody to take it in Sanbi")
+	_check(not HalfCruros.deliver(save), "nobody to take it in Sanbi")
 	save.location = to
 	save.play.journey = {"from": "Sanbi", "to": to}
-	_check(HalfCruros.deliver(save).is_empty(), "nor on the road")
+	_check(not HalfCruros.deliver(save), "nor on the road")
 	save.play.journey = {}
 	save.play.day = int(save.play.day) + 15
 	_check(HalfCruros.parcel(save) == to and not HalfCruros.done(save, "parcel"), "a new week doesn't take it from him")
 	_check(not HalfCruros.can_carry(save), "nor give him a second one")
-	_check(str(HalfCruros.deliver(save).get("place", "")) == to and HalfCruros.points(save) == 11, "delivered: two points")
-	_check(HalfCruros.deliver(save).is_empty(), "once")
+	_check(HalfCruros.deliver(save) and HalfCruros.points(save) == 11, "delivered: two points")
+	_check(not HalfCruros.deliver(save), "once")
+	save.play.day = int(save.play.day) + 10
+	_check(HalfCruros.done(save, "write") == false and str(HalfCruros.news(save).get("place", "")) == to, "told when the map has a moment")
+	_check(HalfCruros.news(save).is_empty(), "and only once")
 
 
 ## The road: a Cruro who just fled, only near the swamp and the lakes.

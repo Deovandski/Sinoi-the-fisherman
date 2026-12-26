@@ -3,7 +3,7 @@ extends OverlayPanel
 ## The Half-Cruro guild's parcel, handed over as he gets to its town
 ## (HalfCruros.deliver). The map shows it once.
 ##
-##   var got := HalfCruros.deliver(save)
+##   var got := HalfCruros.news(save)
 ##   if not got.is_empty():
 ##       OverlayPanel.open(GuildParcelPanel.new(got), self)
 
