@@ -1291,6 +1291,8 @@ func open_service(id: String) -> void:
 			_open_market_menu()   # its own menu (Deovandski, 2026-12-13)
 		"home":
 			_open_home()
+		"guild":
+			get_tree().change_scene_to_file("res://scenes/guild.tscn")
 		"eat":
 			_open_restaurant()
 		"craft":
@@ -1300,7 +1302,7 @@ func open_service(id: String) -> void:
 		"inn":
 			InnScreen.go_to_bed(self)
 		_:
-			var scenes := {"barter": "barter", "embassy": "embassy", "shark": "shark", "guild": "guild", "styles": "style_shop", "festival": "festival", "lighthouse": "lighthouse", "fish_balls": "fish_balls", "prayer": "prayer", "roundie": "roundie"}
+			var scenes := {"barter": "barter", "embassy": "embassy", "shark": "shark", "styles": "style_shop", "festival": "festival", "lighthouse": "lighthouse", "fish_balls": "fish_balls", "prayer": "prayer", "roundie": "roundie"}
 			if scenes.has(id):
 				get_tree().change_scene_to_file("res://scenes/%s.tscn" % scenes[id])
 
