@@ -333,9 +333,11 @@ static func shark_home(region: String) -> String:
 
 ## How many days a plea takes from `place` to a region's shark and back: a
 ## Winga to his home and back (issue #680; Deovandski: "it would take half as
-## many circles/days for a winga to travel the distance").
-static func reply_days(place: String, region: String) -> int:
-	return Winga.round_trip(place, shark_home(region))
+## many circles/days for a winga to travel the distance"). With the save, as
+## sent right now: a day more once the day's Wingas have left.
+static func reply_days(place: String, region: String, save := {}) -> int:
+	var home := shark_home(region)
+	return Winga.round_trip(place, home) + (Winga.wait(save, place, home) if not save.is_empty() else 0)
 
 
 ## The chance a region's shark says yes this time: tolerant at the start,
@@ -357,7 +359,7 @@ static func send_plea(save: Dictionary, region: String, place: String) -> Dictio
 	var day := int(save.play.get("day", 1))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = ("plea|%d|%s|%d" % [day, region, times_asked(save, region)]).hash()
-	var p := {"sent": day, "arrives": day + reply_days(place, region), "ok": rng.randf() < yes_chance(save, region)}
+	var p := {"sent": day, "arrives": day + reply_days(place, region, save), "ok": rng.randf() < yes_chance(save, region)}
 	var pleas: Dictionary = loans(save).get("pleas", {})
 	pleas[region] = p
 	loans(save).pleas = pleas

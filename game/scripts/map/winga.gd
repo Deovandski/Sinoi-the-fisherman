@@ -10,11 +10,15 @@ extends RefCounted
 ## back, taking out stored balls flies to Forway and back ("Forway is always
 ## back to Forway for 'crosscheck'"), Forway's notices fly to where Sinoi is,
 ## and his gifts fly home. Letters to Sinoi wait for him: LettersToSinoi.
+## Wingas follow the roads and the coast, never the open ocean or the open
+## desert, but for a few straight flights of their own, and leave once a day, at Sunnulow: what Sinoi sends later leaves the
+## next day (Deovandski, 2026-12-26, issue #1153).
 ##
 ##   Winga.has_embassy("Cruro")           # false: no letter leaves or lands there
 ##   Winga.office("Cruro")                # "Tastyleaf": where its mail is kept
 ##   Winga.days("Forway", "Sanbi")        # one way, in days (0 in the same place)
 ##   Winga.round_trip("Forway", "Sanbi")  # there and back, at least a day
+##   Winga.wait(save, "Forway", "Sanbi")  # 1 when today's Wingas have left
 
 const PATH := "res://data/winga_days.json"
 const UNKNOWN := 20   # past the map's edge: a long flight
@@ -36,18 +40,25 @@ static func has_embassy(place: String) -> bool:
 
 
 ## The town whose embassy keeps `place`'s letters: itself when it has one, or
-## the nearest; "" past the map's edge.
+## the nearest; "" past the map's edge. One Way Camp in Hifuna, an outpost of
+## Forway, gets its own letters without one (HusbandOutWorld #600).
 static func office(place: String) -> String:
-	if has_embassy(place):
+	if _posts().has(place):
 		return place
 	var near: Variant = (config().get("nearest", {}) as Dictionary).get(place)
 	return str(near) if near != null else ""
 
 
+## Every town a letter can fly to, in the order of the days' rows: the
+## embassies, then the outposts.
+static func _posts() -> Array:
+	return (config().get("embassies", []) as Array) + (config().get("outposts", []) as Array)
+
+
 ## Days a Winga takes one way, from embassy to embassy (0 at the same one). A
 ## place without one counts from the embassy that keeps its mail.
 static func days(from: String, to: String) -> int:
-	var towns: Array = config().get("embassies", [])
+	var towns := _posts()
 	var a := towns.find(office(from))
 	var b := towns.find(office(to))
 	return int(config().days[a][b]) if a >= 0 and b >= 0 else UNKNOWN
@@ -56,3 +67,30 @@ static func days(from: String, to: String) -> int:
 ## Days for a letter there and an answer back; at the same embassy, the next day.
 static func round_trip(from: String, to: String) -> int:
 	return maxi(2 * days(from, to), int(config().get("rule", {}).get("same_town_answer_days", 1)))
+
+
+## Days a letter Sinoi sends now waits before it flies: 1 once the day's Wingas
+## have left (after Sunnulow, the whole night too: a day ends at sunrise), 0
+## before, and always 0 at the same embassy, where nothing flies.
+static func wait(save: Dictionary, from: String, to: String) -> int:
+	if days(from, to) <= 0:
+		return 0
+	return 1 if TimeKeeper.index_at(TimeKeeper.minute(save)) > _leaves_index() else 0
+
+
+## The half timehunk the day's Wingas leave in ("Sunnulow").
+static func leaves() -> String:
+	return str(config().get("rule", {}).get("leaves", ""))
+
+
+static func _leaves_index() -> int:
+	var hunks := TimeKeeper.hunks()
+	for i in hunks.size():
+		if str(hunks[i].get("name", "")) == leaves():
+			return i
+	return hunks.size()   # no such time: they never leave without his letter
+
+
+## Why it takes a day longer now, for the screens that say how long.
+static func late_text() -> String:
+	return TranslationServer.translate("Today's Wingas left at %s. The next ones leave tomorrow.") % leaves()

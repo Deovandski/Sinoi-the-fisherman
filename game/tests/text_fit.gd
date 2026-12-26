@@ -90,6 +90,7 @@ func _made_up_save(sm: Node, code: String) -> void:
 			var entry := {"fish": id, "pearls": 6 + (n * 7) % 20, "quality": n % 3, "size_cm": 30.0 + n * 3.0, "streak": 0, "caught_at": "2026-12-%02dT%02d:%02d:00" % [1 + d / 4, 9 + i, (n * 13) % 60], "day": d, "place": "Sanbi", "night": id.begins_with("hash_")}
 			save.catches.append(entry)
 			Journal.record(save.journal, entry)
+	save.play.clock = 1020.0   # after Sunnulow, by day: "Today's Wingas left" (issue #1153)
 	# Balls stored with Forway, on their way, waiting elsewhere, and the
 	# stranger's blood contracts (issue #270), so the embassy shows them all.
 	save.play.bank = {"stored": 15230.0, "out": [{"amount": 120, "place": "Sanbi", "ready": 13}, {"amount": 75, "place": "Sanbi", "ready": 11}, {"amount": 40, "place": "Deltacross", "ready": 12}],
