@@ -6,13 +6,15 @@
     python3 tools/winga_days.py --ref some-branch        # a HusbandOutWorld branch (an open PR) or commit
     python3 tools/winga_days.py --check                  # CI: no network, the file covers every place and fits the rule
 
-One rule for every game (HusbandOutWorld PRs #591, #594, #598 and #600, World Lore Q&A › Travel › T13, T15, T16, Q19 and Q20): two road circles a
-day, changing roads where two of them share a circle, rounded up, at least a day; and only between towns with an
-embassy, so a letter for any other place waits at its nearest one. Wingas follow the roads and the coast, never the
-open ocean or the open desert, but for a few straight flights of their own, and leave once a day, at 'leaves'. The lore's
-storm days are left out: a draft. Hifuna has no embassy, but letters fly to One Way Camp there, an outpost of Forway. The rule is "winga_mail" in the lore's
-content/travel.json and its own tools/winga_mail.py works it out, so this runs that script (never a second copy of the
-rule), as tools/lore_zones.py does with the zones, and only when someone regenerates the file: never in CI.
+One rule for every game (HusbandOutWorld PRs #591, #594, #598, #600 and #601, World Lore Q&A › Travel › T13, T15, T16,
+T18, T19, Q19 and Q20): two road circles a day, changing roads where two of them share a circle, rounded up, at least a
+day; and only between towns with an embassy, so a letter for any other place waits at its nearest one. Wingas follow the
+roads and the coast, never the open ocean or the open desert, but for a few straight flights of their own, and leave once
+a day, at 'leaves'. The lore's storm days are left out: a draft. Hifuna has no embassy, but letters fly to One Way Camp
+there, an outpost of Forway. The lore's "own_lines" (the castle's mood, from Bahyum's village to Tolerideme) carry no
+letter of the game's, so they're left out too. The rule is "winga_mail" in the lore's content/travel.json and its own
+tools/winga_mail.py works it out, so this runs that script (never a second copy of the rule), as tools/lore_zones.py does
+with the zones, and only when someone regenerates the file: never in CI.
 
 The game can't ask the lore when it runs, so the days ship with it. Rerun this when the lore's roads, places, embassies
 or mail rule change, with tools/world_map.py and tools/travel_rules.py.

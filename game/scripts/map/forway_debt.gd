@@ -116,9 +116,9 @@ static func check(save: Dictionary) -> String:
 		return ""
 	var day := int(save.play.get("day", 1))
 	var letter: Dictionary = f.get("letter", {})
-	# Far from Forway (Tastyleaf, 16 days) the debt can be called in while the
-	# warning still flies: it lands first, and only then do the guards leave,
-	# so he always has the way there to pay something (issue #1153).
+	# If the debt is called in while the warning still flies, the warning lands
+	# first, and only then do the guards leave: he always has time to pay
+	# something, however long the lore's Wingas take (issue #1153).
 	var warned := false
 	if kind == "default" and str(letter.get("kind", "")) == "warning":
 		if day < int(letter.arrives):
