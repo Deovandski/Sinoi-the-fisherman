@@ -159,8 +159,8 @@ func _put() -> void:
 	var spot := _map.map_pos(_map.here)
 	_map.zoom = zoom
 	var offset := at - _map.global_position - spot * zoom
-	# Never past the map's edges, but for what already was as it starts (pulled
-	# down from under his cards, MapView.top_room).
+	# Never past the map's edges, but for what already was as it starts (the
+	# map's own room changes with the strip).
 	var before := (away.at as Vector2) - _map.global_position - spot * float(away.zoom)
 	var past := before - _inside(before, float(away.zoom))
 	offset = _inside(offset, zoom) + past * (1.0 - smoothstep(0.0, 0.25, q))

@@ -380,6 +380,16 @@ Issue [#1118](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1118). De
 - The strip's place and size on each screen, the keys and the half second are Claude's first guess.
 - Code: `TownStrip`, `TownCard` and `TownPicture` (`scripts/map/`), filled by `PlayMap` (`_fill_strip()`, `_fill_card()`, `_hold_go()`). Nothing new is in the save. Test: `tests/town_strip.tscn` (a controller, the keyboard, a finger and a mouse).
 
+### The camera
+
+Deovandski, 2026-12-26, after playing the map with a controller: "if we go to a city that is near the border, then the screen suddenly pans left or right, which we need to actually have the camera follow the current selection of the user", and "zoom in on the city that the user selected always so that there is no background without a map".
+
+- **It follows the selection.** With a controller or the keyboard, every town picked glides to the middle of the map (0.3 s; at once with "Reduce flashing and motion"), or as near to it as the map's edge lets it. The right stick still looks around, and the next town picked brings the map back.
+- **Only map, never the background.** The map fills its space at every moment, and it can't be zoomed out or dragged past that. It used to be pulled down past its top edge so that no town stayed under Sinoi's battery or the quests, which showed a dark band above it.
+- **A town in a corner is zoomed in on.** Where a card would still cover the town picked, the map moves it aside, or comes closer until it's clear (as Sunland). The next town goes back to the zoom the player had. A long road may then run off the screen; the strip says the day he arrives and how many days that is.
+- **Touch and mouse:** a town in sight stays where it was pressed, and one at the edge or under a card glides into view, as above *(Claude's choice: a second press on the town opens its picture, so it shouldn't slide away from under the finger)*.
+- Code: `MapView.aim()`, `glide()` and `fills`; `PlayMap._keep_in_sight()`. Test: `tests/map_camera.tscn`, which looks at every frame of it.
+
 ## Into the town and out
 
 Deovandski, 2026-12-26: "it looks like the in-city navigation pops from the bottom left or the top left into the screen.... I think it makes more sense to do a zoom in instead, and then pop in the new image. Look at what the lenders of vraki project has worked on.... I think we can standardize this process. While also keeping the current benefits of the boundaries of scrolling around, where we only show on the city screen the current version of it." It used to grow out of the strip's small picture, which sits in a corner.
@@ -414,8 +424,8 @@ Issue [#1120](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1120). De
 - **Off the road.** The lore map has no road to Aldemeri, so the way there starts on the nearest road or river circle and goes on across the land: from Sanbi (13 circles), Waterfall (13) or Cruro (12), the last 7 of them off the road. The World Lore's rule for that is 30 km a day, "for free and sleeping outside" (Economy.md › Off the Roads), so those circles cost no fare, have no inn, and even a private wagon gives no bunk. Trouble finds him twice as often there (`encounters.json` › `ground` › `off_road`, Claude's number), the Aldemeri bandits among it. Merchants don't ride there.
 - **Working his passage.** Where he can earn nothing (no market and no embassy: Aldemeri, Endlessboil and, since #1130, Cruro) and can't pay any way out, he can walk, or work on the boat for his passage. It takes as long as walking and meets as much trouble. So no place is one he can't leave.
 - **Gandew's own things**, already in the World Lore: the Gandew Desert and Gold blanket at its tailor, and Potted Wooly to take on a trip (its price and energy are Claude's guess).
-- **The map's corner.** Gandew and Sunland lie under Sinoi's battery and quests, so the map can be pulled down past its top edge by as much as those cards take, and moves by itself when the picked place is under them.
-- `tools/world_map.py` works the way to Aldemeri out from the lore's map (`OFF_ROAD`, `off_road` in `routes.json`); `Travel.off_road()`, `Travel.stranded()`, `RoadEvents.warnings()`, `MapView.top_room`. Nothing new is in the save. Tests: `tests/test_free_travel.gd`, `tests/town_strip.tscn`.
+- **The map's corner.** Gandew and Sunland lie under Sinoi's battery and quests, so the map moves or comes closer when the picked place is under them ([the camera](#the-camera)).
+- `tools/world_map.py` works the way to Aldemeri out from the lore's map (`OFF_ROAD`, `off_road` in `routes.json`); `Travel.off_road()`, `Travel.stranded()`, `RoadEvents.warnings()`. Nothing new is in the save. Tests: `tests/test_free_travel.gd`, `tests/town_strip.tscn`.
 
 ![Free travel: the way to Gandew and its warning, the ways to Aldemeri, Sinoi refusing Sunland, and the road to Aldemeri with its nights outside.](img/2026-12-25-free-travel.png)
 
@@ -511,6 +521,6 @@ Deovandski picked it on 2026-12-18, from the ideas left open since #47 ("Pinch t
 - **The mouse and a trackpad:** the wheel zooms around the pointer (a third of a step a notch), and so does a trackpad's pinch.
 - **Buttons:** + and - at the map's right edge, halfway down.
 - **A controller and the keyboard:** R3 zooms in and L3 out (the stick clicks: the shoulders are the tabs and the triggers turn the ways to travel), and + and - on the keyboard. Both are in Settings › Controls to remap, and the legend shows them as Zoom.
-- It goes from the whole world's width to twice the art's size. The opening zoom-in to Sinoi plays as before, and "Reduce flashing and motion" still skips it; zooming by hand stays.
+- It goes from the furthest that still fills the map's space (since [the camera](#the-camera); it was the whole world's width) to twice the art's size. The opening zoom-in to Sinoi plays as before, and "Reduce flashing and motion" still skips it; zooming by hand stays.
 - The code is `MapView.zoom_by()`, and the test is `test_map_zoom.gd`.
 

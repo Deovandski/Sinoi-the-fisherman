@@ -7,6 +7,7 @@ extends PanelContainer
 ## `under`, right under the picture, and `side`.
 
 signal way_picked(i: int)
+signal refit   ## what it holds got another height: fit() again
 
 const PIC_W := 150.0
 const SIDE_W := 146.0
@@ -48,6 +49,7 @@ func start(p_place: String, day: int, width: float, p_wide: bool) -> void:
 	body.add_theme_constant_override("separation", 6 if wide else 3)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(body)
+	body.minimum_size_changed.connect(func(): refit.emit())
 	var left := _column(col)
 	body.add_child(left)
 	_pic_h = roundf(col * 0.625) if CityViews.has(place) else 56.0
