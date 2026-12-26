@@ -79,7 +79,25 @@ def stops(what, words, change):
     check(data is None and words in why, "%s stops it (%s)" % (what, why if data is None else "it went on"))
 
 
+def lit():
+    """The lights of new pictures, on a copy of asset_status.json: AI for a drawn one, WIP for the illustrators', and never one that's there already."""
+    before = cv.LIGHTS
+    with tempfile.TemporaryDirectory() as tmp:
+        cv.LIGHTS = os.path.join(tmp, "lights.json")
+        try:
+            with open(cv.LIGHTS, "w", encoding="utf-8") as f:
+                f.write('{\n\t"assets": {\n\t\t"city/pixel/rock": "ai",\n\t\t"city/pixel-illustrators/rock": "done",\n\t\t"city/pixel/gone": "ai",\n\t\t"ui/x": "ai"\n\t}\n}\n')
+            states = {"city/pixel/rock": "ai", "city/pixel/sand": "ai", "city/pixel-illustrators/rock": "wip", "city/pixel-illustrators/sand": "wip"}
+            said = cv.lights(states)
+            now = cv.read(cv.LIGHTS)["assets"]
+            check(now == {**states, "city/pixel-illustrators/rock": "done", "ui/x": "ai"}, "a new picture's light is AI or WIP, and Deovandski's done stays (%s)" % now)
+            check(len(said) == 3 and cv.lights(states) == [], "and a second run changes nothing (%s)" % said)
+        finally:
+            cv.LIGHTS = before
+
+
 def main():
+    lit()
     cv.our_places = lambda: {"rock": "Rock", "sand": "Sand"}
     data, pictures, said = build(lore())
     check(data is not None, "a whole lore is copied (%s)" % pictures)

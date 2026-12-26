@@ -2,6 +2,7 @@
 	"_about": [
 		"Which spot of a town's picture opens which screen (white paper chapter 9, 'The city view'). The spots themselves come from the lore: data/city_views.json, never edited here.",
 		"'background' is the type of picture the game shows (city_views.json 'types'). A town without one of that type is shown in the default type.",
+		"'pixel-illustrators' is Pixel (Mitsukiven & Feiourm): their pictures show one by one as they make them, and Pixel (AI), the default, everywhere else.",
 		"'kinds': what each kind of spot opens; '' is only there to look at. 'landmarks': what a named spot of the lore opens, over its kind; 'fish:shore' goes to that water.",
 		"An inn needs no line: the spot named as one of inns.json's inns is that inn.",
 		"A service with no spot in a town is put on a street near the market by itself (CityPoints), so nothing in a town can go missing. Give it a spot of its own in Vraki Atlas.",
@@ -10,7 +11,7 @@
 		"'floors': what he can do on each floor of a building cut open, by the kind of view (city_views.json 'side') and the floor's number: a service, with ':' and the part of it (the embassy's desks), and the id of the lore's spot it's on.",
 		"A spot the lore doesn't have in that view (yet): the service goes where there's most room on that floor by itself. A floor that isn't listed is only there to look at."
 	],
-	"background": "pixel",
+	"background": "pixel-illustrators",
 	"kinds": {
 		"home": "home",
 		"workshop": "craft",

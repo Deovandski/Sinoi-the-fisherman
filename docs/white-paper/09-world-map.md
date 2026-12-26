@@ -344,10 +344,12 @@ So a town is never changed here. The one file that is the game's own is `game/da
 
 Deovandski: "make use of the pixel art, and replace it as needed as well, while also supporting different types of background (to match other reqs such as oil painting etc)".
 
-- A picture has a **type**. `pixel` is the first one, and every town has it.
+- A picture has a **type**. `pixel`, called Pixel (AI), is the first one, and every town has it.
+- `pixel-illustrators`, Pixel (Mitsukiven & Feiourm), goes over it one picture at a time (Deovandski, 2026-12-26: "the idea is to actually have the illustrators go over and patch all the things you generated"). It's the type the game asks for, so each picture of theirs shows as soon as it comes down from Vraki Atlas, and Pixel (AI) shows everywhere else.
+- A picture made by hand arrives with the light **Illustrator WIP** in Debug › Assets, not AI. Deovandski marks it done in `asset_status.json`.
 - Another type, such as an oil painting, is a second picture of the same town in Vraki Atlas. The spots stay the same, because they're in the view's own units (640 x 400) whatever the picture's size.
-- `city_points.json` › `background` says which type the game shows. A town without one of that type is shown in pixels.
-- To replace one picture, put a new one in Vraki Atlas under the same name, and every project gets it. For this game alone, the illustrator's version in `game/assets/illustrations/city/<type>/` comes first, as everywhere.
+- `city_points.json` › `background` says which type the game shows. A town without one of that type is shown in Pixel (AI).
+- To replace one picture, put a new one in Vraki Atlas under the same name, and every project gets it. For this game alone, the illustrator's version in `game/assets/illustrations/city/<type>/` comes first, as everywhere: in `city/pixel/` over Pixel (AI), in `city/pixel-illustrators/` over a town Mitsukiven and Feiourm have made.
 
 - Code: `scripts/city/` (`CityViews` the data, `TownServices` what a town offers, `CityPoints` the pins, `CityView` the screen), opened by `PlayMap`. A town without a view keeps its buttons. Nothing new is in the save.
 - Tests: `tests/test_city_views.gd` (every town, every service, room between the pins, the d-pad reaches them all) and `tests/city_view.tscn` (a controller, a finger and a mouse).

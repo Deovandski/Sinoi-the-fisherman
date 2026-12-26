@@ -156,16 +156,16 @@ msgid "A bunk every night. A crew the swamp knows."
 msgstr "มีเตียงทุกคืน ลูกเรือที่หนองน้ำรู้จัก"
 
 msgid "A bunk every night. A crew."
-msgstr ""
+msgstr "มีเตียงทุกคืน มีลูกเรือ"
 
 msgid "A bunk every night. Guards."
-msgstr ""
+msgstr "มีเตียงทุกคืน มียาม"
 
 msgid "A bunk on board (free)"
 msgstr "เตียงบนเรือ (ฟรี)"
 
 msgid "A bunk on the water, inns or campfires ashore."
-msgstr ""
+msgstr "บนน้ำมีเตียง บนฝั่งมีโรงเตี๊ยมหรือกองไฟ"
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -287,13 +287,13 @@ msgid "A Forway guard flies over the road on a Big Winga, scouting from up high.
 msgstr "ยามฟอร์เวย์ขี่บิกวิงกาบินเหนือถนน สอดส่องจากที่สูง ขนใหญ่ยักษ์สะท้อนแสงแดดวาบวับ"
 
 msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
-msgstr ""
+msgstr "ยามฟอร์เวย์ร่วมทางไปกับเธอเที่ยวนี้ รวมในราคาแล้ว บลูโวเซน โจรอัลเดเมรี และพวกลักลอบขนของแทบจะปล่อยเธอผ่านไปทุกครั้ง"
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "ยามฟอร์เวย์จะร่วมทางไปกับเธอเที่ยวหน้าและไล่พวกโจรไป"
 
 msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
-msgstr ""
+msgstr "ยามฟอร์เวย์จะร่วมทางไปกับเธอเที่ยวหน้า จะไปไหนก็ได้ บลูโวเซน โจรอัลเดเมรี และพวกลักลอบขนของเห็นตราแล้วแทบจะปล่อยเธอผ่านไปทุกครั้ง"
 
 msgid "A Forway notice"
 msgstr "หนังสือแจ้งจากฟอร์เวย์"
@@ -640,7 +640,7 @@ msgid "A new Egua takes his old one in part payment."
 msgstr "ซื้อเอกัวตัวใหม่ เอาตัวเก่ามาหักเป็นส่วนหนึ่งของราคาได้"
 
 msgid "A new face won't help any more."
-msgstr ""
+msgstr "หน้าใหม่ก็ช่วยอะไรไม่ได้แล้ว"
 
 msgid "A new game"
 msgstr "เกมใหม่"
@@ -3218,7 +3218,7 @@ msgid "Deals"
 msgstr "ข้อตกลง"
 
 msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
-msgstr ""
+msgstr "แพงกว่า มีเตียงทุกคืน และมียามจัดการได้แทบทุกปัญหา"
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6187,10 +6187,10 @@ msgid "It understood!"
 msgstr "เข้าใจแล้ว!"
 
 msgid "It was too much for the crew."
-msgstr ""
+msgstr "เกินมือลูกเรือ"
 
 msgid "It was too much for the guards."
-msgstr ""
+msgstr "เกินมือยาม"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6582,7 +6582,7 @@ msgstr "ปล่อยไว้"
 
 #, c-format
 msgid "Leave it to the crew (%d%% safe)"
-msgstr ""
+msgstr "ปล่อยให้ลูกเรือจัดการ (ปลอดภัย %d%%)"
 
 msgid "Leave it to the escort"
 msgstr "ปล่อยให้ผู้คุ้มกันจัดการ"
@@ -7585,7 +7585,7 @@ msgid "No looks bought yet. Tailors sell them in most towns, and they show up he
 msgstr "ยังไม่ได้ซื้อหน้าตาใหม่เลย ช่างตัดเสื้อมีขายในเมืองส่วนใหญ่ ซื้อแล้วจะมาอยู่ที่นี่"
 
 msgid "No other shark's debt to take over."
-msgstr ""
+msgstr "ไม่มีหนี้ของเจ้าหนี้นอกระบบคนอื่นให้รับช่วง"
 
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "ยังไม่มีรูปเลย ถ่ายสักรูปจากหน้าของปลาในบันทึกการตกปลาด้วยกล้อง"
@@ -8154,7 +8154,7 @@ msgid "only in %s"
 msgstr "เฉพาะที่%s"
 
 msgid "Only of use while he owes a loan shark."
-msgstr ""
+msgstr "มีประโยชน์เฉพาะตอนที่เขาติดหนี้เจ้าหนี้นอกระบบ"
 
 msgid "Onto the disc!"
 msgstr "ขึ้นจาน!"
@@ -11607,7 +11607,7 @@ msgid "The crate is full: sell these first"
 msgstr "ลังเต็มแล้ว: ขายพวกนี้ก่อน"
 
 msgid "The crew handled it. Nothing lost."
-msgstr ""
+msgstr "ลูกเรือจัดการให้แล้ว ไม่เสียอะไร"
 
 msgid "The Cruros"
 msgstr "พวกครูโร"
@@ -11651,7 +11651,7 @@ msgid "The elevator queue"
 msgstr "คิวลิฟต์"
 
 msgid "The escort deals with nearly any trouble."
-msgstr ""
+msgstr "ผู้คุ้มกันจัดการได้แทบทุกปัญหา"
 
 msgid "The escort handled it. Nothing lost."
 msgstr "ผู้คุ้มกันจัดการให้แล้ว ไม่เสียอะไร"
@@ -11743,7 +11743,7 @@ msgstr "ยามได้ยินเรื่องที่เจ้าหน
 
 #, c-format
 msgid "The guards deal with it: %s."
-msgstr ""
+msgstr "ยามจัดการให้: %s"
 
 msgid "The guild"
 msgstr "กิลด์"
@@ -11800,10 +11800,10 @@ msgid "The kind used for white ink. Found near Cruroland."
 msgstr "ชนิดที่ใช้ทำหมึกขาว พบได้ใกล้ครูโรแลนด์"
 
 msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
-msgstr ""
+msgstr "เรือรวมของอาณาจักร: ค่าโดยสารปกติ มีเตียง และมีลูกเรือคอยรับมือปัญหา"
 
 msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
-msgstr ""
+msgstr "รถม้าและเรือรวมของอาณาจักร: ค่าโดยสารปกติ บนน้ำเขามีเตียง และมีลูกเรือคอยรับมือปัญหา"
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "เกวียนรวมของอาณาจักร: ค่าโดยสารปกติ และนอนที่ที่มันจอด"
@@ -12207,7 +12207,7 @@ msgid "There's no toy store here."
 msgstr "ที่นี่ไม่มีร้านของเล่น"
 
 msgid "They got past the guards. Sinoi has to hand over his balls."
-msgstr ""
+msgstr "พวกมันฝ่ายามมาได้ ซีนอยต้องยอมส่งลูกบอลให้"
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13408,7 +13408,7 @@ msgid "Wish them luck and walk on"
 msgstr "อวยพรให้โชคดีแล้วเดินต่อ"
 
 msgid "With guards who don't hold"
-msgstr ""
+msgstr "เมื่อยามต้านไม่อยู่"
 
 msgid "With it"
 msgstr "ถ้าใส่"

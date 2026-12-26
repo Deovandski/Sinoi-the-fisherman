@@ -20,6 +20,7 @@ func _init() -> void:
 	_test_closed_and_done()
 	_test_waterfall()
 	_test_backgrounds()
+	_test_illustrators()
 	_test_off()
 	if _failures == 0:
 		print("CITY VIEWS OK")
@@ -176,7 +177,7 @@ func _test_waterfall() -> void:
 func _test_backgrounds() -> void:
 	var data := CityViews.data()
 	var first: String = data.default
-	_check(str(CityViews.points_data().background) == first and first == "pixel", "the game shows the pixel pictures")
+	_check(first == "pixel", "Pixel (AI) is there for every town")
 	var types: Array = (data.types as Array).duplicate(true)
 	var pictures: Dictionary = (CityViews.of("Forway").pictures as Dictionary).duplicate(true)
 	data.types.append({"id": "oil", "name": "Oil painting", "filter": "linear"})
@@ -191,6 +192,24 @@ func _test_backgrounds() -> void:
 	data.types = types
 	data.places.Forway.pictures = pictures
 	_check(str(CityViews.picture("Forway").filter) == "nearest", "and back")
+
+
+## The illustrators' pixel pictures (Vraki Atlas, "pixel-illustrators") show
+## where there is one, with nothing set, and Pixel (AI) everywhere else.
+func _test_illustrators() -> void:
+	var data := CityViews.data()
+	var type: String = CityViews.points_data().background
+	_check(type == "pixel-illustrators", "the game asks for the illustrators' pictures first")
+	var types: Array = (data.types as Array).duplicate(true)
+	var pictures: Dictionary = (CityViews.of("Forway").pictures as Dictionary).duplicate(true)
+	data.types = types.filter(func(t): return str(t.id) != type) + [{"id": type, "name": "Theirs", "made": "hand", "filter": "nearest", "windows": "#112233"}]
+	data.places.Forway.pictures[type] = pictures.pixel.replace("forway", "sanbi")   # any other picture will do
+	var theirs := CityViews.picture("Forway")
+	var drawn := CityViews.picture("Tastyleaf")
+	_check(theirs.windows == Color("#112233") and str(theirs.texture.resource_path).ends_with("sanbi.png"), "Forway by the illustrators")
+	_check(drawn.windows != Color("#112233") and str(drawn.texture.resource_path).ends_with("/pixel/tastyleaf.png"), "Tastyleaf, with none of theirs yet, by Pixel (AI)")
+	data.types = types
+	data.places.Forway.pictures = pictures
 
 
 func _test_off() -> void:
