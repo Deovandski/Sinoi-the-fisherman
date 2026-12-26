@@ -1156,6 +1156,16 @@ msgstr "%s 추가"
 msgid "Add a quest"
 msgstr "퀘스트 추가"
 
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Administration"
+msgstr ""
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Administration, library and contract room"
+msgstr ""
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "아드리안"
@@ -1163,6 +1173,11 @@ msgstr "아드리안"
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
 msgstr "어른 에구아"
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Adventurer lounge and quest boards"
+msgstr ""
 
 msgid "Again"
 msgstr "다시"
@@ -1616,6 +1631,11 @@ msgstr "산적의 가짜"
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
 msgstr "바니아 나그네 여관"
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Bank and badges"
+msgstr ""
 
 msgid "Banked!"
 msgstr "챙겼다!"
@@ -3523,6 +3543,10 @@ msgstr "오늘이 기한이에요."
 msgid "Dugoshi"
 msgstr "두고시"
 
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "Dungeons"
+msgstr ""
+
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "축제 동안 그곳 물가에는 늘 화이트 라운디가 있고, 물고기를 더 먹고, 보답도 더 자주 해요."
 
@@ -4310,6 +4334,10 @@ msgstr "포웨이 경비병이 시노이를 세우고 배지를 보여 달래요
 
 msgid "Forway loan"
 msgstr "포웨이 대출"
+
+#. data/city_views.json: a landmark in Forway (the World Lore's: write it as the glossary's landmarks do)
+msgid "Forway Palace"
+msgstr ""
 
 #, c-format
 msgid "Forway pays %s for each piece of junk you bring in."
@@ -5672,6 +5700,10 @@ msgstr "높음"
 msgid "High contrast"
 msgstr "고대비"
 
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "High-Gandew"
+msgstr ""
+
 #, c-format
 msgid "His %s has %d of %d left."
 msgstr "그의 %s: %d / %d 남음."
@@ -6422,6 +6454,10 @@ msgstr "키코는 늪을 떠나, 다른 삶을 원하는 모든 크루로를 위
 msgid "Kind: %s"
 msgstr "종류: %s"
 
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Kingdom and city officials"
+msgstr ""
+
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
 msgstr "매듭 묶기"
@@ -6830,6 +6866,10 @@ msgstr "%s을(를) 잃었어요."
 msgid "low"
 msgstr "낮음"
 
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "Low-Gandew"
+msgstr ""
+
 msgid "Lower and wind"
 msgstr "내리면서 감아"
 
@@ -7053,6 +7093,10 @@ msgstr "중간 펄 낚싯대"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "중간 사파이어 낚싯대"
+
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "Medium-Gandew"
+msgstr ""
 
 #. data/achievements.json: eventful.about
 msgid "Meet 25 encounters on the road."
@@ -8452,6 +8496,10 @@ msgstr "성능"
 msgid "Personal Website"
 msgstr "개인 웹사이트"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Pharaohs"
+msgstr ""
+
 msgid "Photo album"
 msgstr "사진 앨범"
 
@@ -9021,6 +9069,10 @@ msgstr "문제 보고"
 #, c-format
 msgid "Request %d"
 msgstr "의뢰 %d"
+
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Research and badge repository"
+msgstr ""
 
 msgid "Reset"
 msgstr "초기화"
@@ -9616,6 +9668,10 @@ msgstr "산비 맥주"
 msgid "Sanbi Bluish"
 msgstr "산비 블루"
 
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Castle"
+msgstr ""
+
 #. data/itanema.json: gifts.doll_tastyleaf.about
 msgid "Sanbi clothes, made of Crocus leather."
 msgstr "크로커스 가죽으로 만든 산비식 옷."
@@ -9703,6 +9759,10 @@ msgstr "산데이"
 
 msgid "Sapphire"
 msgstr "사파이어"
+
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sapphire adventurers"
+msgstr ""
 
 #. data/inns.json: sapphire.name
 msgid "Sapphire inn"
@@ -11675,6 +11735,11 @@ msgstr "게임 엔진과 글꼴, 그리고 그 라이선스예요."
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "게임의 메인 메뉴: 노을 진 하늘 위의 A Husband Out of This World 로고와 제목 Sinoi the Fisherman"
 
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "The general's room"
+msgstr ""
+
 #. data/fight_modes.json: glow_spear.hint
 msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
 msgstr "빛나는 모습은 빛이 꺾여 보이는 자리일 뿐, 물고기가 있는 곳이 아니다. 조금 앞쪽 아래로 던지자. 깊을수록 더 많이."
@@ -12636,6 +12701,10 @@ msgstr "보물! %s"
 msgid "Tremor"
 msgstr "진동"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Trial Center"
+msgstr ""
+
 #. data/places.json: Triangle.name
 msgid "Triangle"
 msgstr "트라이앵글"
@@ -13295,6 +13364,8 @@ msgstr "승리: %s"
 msgid "Winga feather"
 msgstr "윙가 깃털"
 
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
 msgid "Winga mail"
 msgstr "윙가 메일"
 
@@ -13321,6 +13392,11 @@ msgstr "윙가 편지: 사채업자의 대답은 안 돼"
 
 msgid "Winga mail: the loan shark says yes"
 msgstr "윙가 편지: 사채업자의 대답은 좋아"
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Winga rest"
+msgstr ""
 
 #. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
 msgid "Winga Writing Feather"
