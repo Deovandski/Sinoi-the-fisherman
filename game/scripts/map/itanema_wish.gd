@@ -12,6 +12,7 @@ extends RefCounted
 ##   ItanemaWish.at(day)                   # {} or {"w", "gift", "cheap", "dear", "start", "end"}
 ##   ItanemaWish.price(save, "doll", place)  # what the toy costs there today
 ##   ItanemaWish.morning(save)             # dawn: a new wish becomes a quest, a missed one fails
+##   ItanemaWish.unread(save)              # her letter waits at an embassy, or {} (issue #1148)
 ##   ItanemaWish.got(save, "doll")         # the toy reached her: an open wish for it is done
 ##
 ## In the save, a wish is a quest (play.quests) of kind "wish": {"w", "gift",
@@ -84,14 +85,27 @@ static func morning(save: Dictionary) -> void:
 			q.news = true
 			var s := ItanemaCare.state(save)
 			s.happy = clampi(int(s.get("happy", 70)) - int(rules().get("sad", 12)), 0, 100)
-	var wish := at(today)
-	if wish.is_empty():
-		return
+	pick_up(save)
+
+
+## Today's wish while he hasn't read of it, or {}.
+static func unread(save: Dictionary) -> Dictionary:
+	var wish := at(int(save.get("play", {}).get("day", 1)))
 	for q in Quests.list(save):
-		if str(q.kind) == KIND and int(q.get("w", -1)) == int(wish.w):
-			return
+		if not wish.is_empty() and str(q.kind) == KIND and int(q.get("w", -1)) == int(wish.w):
+			return {}
+	return wish
+
+
+## Her letter reaches him in a town with an embassy, and the wish becomes a
+## quest; elsewhere it waits (issue #1148). One he never read of never fails.
+static func pick_up(save: Dictionary) -> bool:
+	var wish := unread(save)
+	if wish.is_empty() or not LettersToSinoi.can_get(save):
+		return false
 	Quests.add(save, {"kind": KIND, "w": int(wish.w), "gift": str(wish.gift), "cheap": str(wish.cheap), "dear": str(wish.dear),
 		"until": int(wish.end), "news": true, "tracked": true})
+	return true
 
 
 ## Toy `id` reached her: an open wish for it is done, and she's happier still.

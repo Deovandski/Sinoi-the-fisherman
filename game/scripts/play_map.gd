@@ -80,6 +80,7 @@ var _pack: PackOverlay
 var _bag: Backpack
 var _danger: DangerBar
 var _forway: ForwayCard
+var _mail: NoticeChips.Chip   # letters waiting for him at an embassy (#1148)
 var _dock_side := 0.0   # how wide the docked panel is on a wide screen (#532), 0 when it isn't
 var _sinoi_box: SinoiStatus   # Sinoi's status at the top left (issues #476, #640)
 var _tracker: QuestTracker    # the quests he tracks, at the top right (#826, TopRight)
@@ -127,6 +128,9 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred(CollapseScreen.SCENE)
 		return
 	# A loan shark's answer has flown back (issue #399): the Winga mail first.
+	# Letters wait for him at an embassy: here he picks them up (issue #1148).
+	if LettersToSinoi.pick_up(SaveManager.data):
+		SaveManager.save_local()
 	var answers := Loans.replies_due(SaveManager.data)
 	if not answers.is_empty() and not Loans.threatened(SaveManager.data):
 		WingaMailScreen.start.call_deferred(self, "reply", str(answers[0]))
@@ -322,6 +326,14 @@ func _ready() -> void:
 	# Forway's card, under the sharks' (issue #476).
 	_forway = ForwayCard.new()
 	add_child(_forway)
+	# Letters waiting at an embassy while he's somewhere with none (issue #1148).
+	_mail = NoticeChips.Chip.new(HudIcons.icon("mail"), "", "0", "gold")
+	_mail.as_card(1, Vector2(DangerBar.W, 20))
+	var letters := func() -> Dictionary: return {"title": tr("Winga mail"), "text": LettersToSinoi.text(SaveManager.data), "icon": HudIcons.icon("mail")}
+	Explain.attach(_mail, letters)
+	NoticeChips.watch_taps(_mail, func(): ExplainDialog.show_for(_mail, letters.call()))
+	_mail.set_meta("pad_focus", true)
+	add_child(_mail)
 	# Sinoi's status, top left (issues #476, #640): it flashes while it shows.
 	_sinoi_box = SinoiStatus.new()
 	_sinoi_box.column = true   # cards one under another (#808)
@@ -1127,6 +1139,9 @@ func _build_zone_row(fishing: Array) -> Control:
 func _build_place_row() -> void:
 	var row := NoticeChips.new(HudIcons.icon("pin"))
 	var place := Travel.place(_selected)
+	# Winga mail waits for him at this town's embassy (issue #1148).
+	if LettersToSinoi.waiting(SaveManager.data) > 0 and _selected == LettersToSinoi.office(SaveManager.data):
+		row.chip(HudIcons.icon("mail"), {"mark": "dot", "tone": "gold"}, {"title": tr("Winga mail"), "text": LettersToSinoi.text(SaveManager.data)})
 	if Market.wants_hash(_selected):
 		row.chip(FishCatalog.art("hash_sanbi", 12), {"mark": "up", "tone": "gold"},
 			{"title": tr("Market"), "text": tr("Its market buys Hash fish, and pays extra.")})
@@ -2542,6 +2557,9 @@ func _refresh_status() -> void:
 		_itanema.visible = ItanemaCare.on_screen(SaveManager.data)
 	_danger.refresh(SaveManager.data)
 	_forway.refresh(SaveManager.data)
+	_mail.text = str(LettersToSinoi.waiting(SaveManager.data))
+	_mail.visible = _mail.text != "0"
+	_mail.queue_redraw()
 	if _journal_dot != null:
 		_journal_dot.visible = Quests.news_count(SaveManager.data) > 0
 	if _tracker != null:
@@ -2619,7 +2637,8 @@ func _corner_cards() -> Array[Rect2]:
 
 
 ## The top right, touching the header (TopRight): the performance counter while
-## it's on, the quests he tracks, then the loan cards, the sharks' above Forway's. Left of the docked panel on a wide screen. The pop-up
+## it's on, the quests he tracks, then the loan cards, the sharks' above Forway's, and his waiting letters.
+## Left of the docked panel on a wide screen. The pop-up
 ## of a town with no view needs the quests' room on an upright one.
 func _place_stack() -> void:
 	if _tracker == null or _danger == null or _forway == null:
@@ -2630,7 +2649,7 @@ func _place_stack() -> void:
 	elif _tracker_waits and not _popup.visible and not city_on():
 		_tracker_waits = false
 		_tracker.refresh(SaveManager.data)
-	_stack = TopRight.place(self, _map.offset_top, [_tracker, [_danger, _forway]], _dock_side, _stack_bottom())
+	_stack = TopRight.place(self, _map.offset_top, [_tracker, [_danger, _forway, _mail]], _dock_side, _stack_bottom())
 
 
 ## How far down the loan cards may go one above the other: to the travel section

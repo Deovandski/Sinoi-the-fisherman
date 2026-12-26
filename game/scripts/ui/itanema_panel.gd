@@ -98,6 +98,8 @@ func _build() -> void:
 		return
 	_box.add_child(UiParts.line(tr("Toy store"), 9, Color("f3e3b3")))
 	_box.add_child(Money.text(tr("Purse: %s"), [int(_save.get("pearls", 0))], 7, Color("ffd166")))
+	if not Winga.has_embassy(place):
+		_box.add_child(UiParts.paragraph(tr("There's no Forway embassy here to send a gift from. Carry it to her."), 7, Color("9fc3d6")))
 	for g in gifts:
 		_box.add_child(_card(g))
 
@@ -119,17 +121,18 @@ func _card(g: Dictionary) -> PanelContainer:
 	col.add_child(UiParts.paragraph(tr("Makes her happier: +%d.") % int(g.happy), 7, Color("63c74d")))
 	var cost := ItanemaWish.price(_save, str(g.id), place)   # her wish's price here (issue #962)
 	var wish := ItanemaWish.at(int(_save.play.get("day", 1)))
-	if not wish.is_empty() and str(wish.gift) == str(g.id):
+	if not wish.is_empty() and str(wish.gift) == str(g.id) and ItanemaWish.unread(_save).is_empty():
 		col.add_child(UiParts.paragraph(tr("Itanema wished for this one!"), 7, Color("f6757a")))
 	col.add_child(Money.text(tr("Costs %s"), [cost], 7, Color("ffd166")))
 	# One under the other: side by side, two long German labels wrapped and
 	# unwrapped each other forever (a flow row's resize loop).
 	var buy := VBoxContainer.new()
 	buy.add_theme_constant_override("separation", 2)
-	var send := UiParts.button(tr("Buy and send home"), func(): _send(g), 8)
-	send.disabled = int(_save.get("pearls", 0)) < cost
-	send.set_meta("send", str(g.id))
-	buy.add_child(send)
+	if Winga.has_embassy(place):   # Winga mail leaves only from an embassy (issue #1148)
+		var send := UiParts.button(tr("Buy and send home"), func(): _send(g), 8)
+		send.disabled = int(_save.get("pearls", 0)) < cost
+		send.set_meta("send", str(g.id))
+		buy.add_child(send)
 	# Or carry it, to give her at Home in person (issue #729).
 	var carry := UiParts.button(tr("Buy and carry"), func(): _carry(g), 8)
 	carry.disabled = int(_save.get("pearls", 0)) < cost

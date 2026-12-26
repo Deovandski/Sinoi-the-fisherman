@@ -3006,6 +3006,11 @@ msgid_plural "%d kinds"
 msgstr[0] "%d種類"
 
 #, c-format
+msgid "%d letter waits for Sinoi at a Forway embassy. The nearest is in %s."
+msgid_plural "%d letters wait for Sinoi at a Forway embassy. The nearest is in %s."
+msgstr[0] ""
+
+#, c-format
 msgid "%d m"
 msgstr "%d m"
 
@@ -12129,6 +12134,9 @@ msgstr "相手の分！"
 msgid "There's no festival here today."
 msgstr "今日はここで祭りはない。"
 
+msgid "There's no Forway embassy here to send a gift from. Carry it to her."
+msgstr ""
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "ここに市場はない。クルロが魚をほかの魚や宝物と交換してくれる。一日に数件。"
 
@@ -13282,6 +13290,9 @@ msgstr "勝てば：%s"
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "ウィンガの羽根"
+
+msgid "Winga mail"
+msgstr ""
 
 msgid "Winga mail for Sinoi"
 msgstr "シノイ宛てのウィンガ便"

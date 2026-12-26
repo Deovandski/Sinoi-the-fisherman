@@ -3034,6 +3034,12 @@ msgstr[0] "%d किस्म"
 msgstr[1] "%d किस्में"
 
 #, c-format
+msgid "%d letter waits for Sinoi at a Forway embassy. The nearest is in %s."
+msgid_plural "%d letters wait for Sinoi at a Forway embassy. The nearest is in %s."
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
 msgid "%d m"
 msgstr "%d मी"
 
@@ -12196,6 +12202,9 @@ msgstr "उनकी!"
 msgid "There's no festival here today."
 msgstr "आज यहाँ कोई उत्सव नहीं है।"
 
+msgid "There's no Forway embassy here to send a gift from. Carry it to her."
+msgstr ""
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "यहाँ बाज़ार नहीं है। एक क्रूरो मछली के बदले दूसरी मछली या ख़ज़ाना देता है, दिन में कुछ सौदे।"
 
@@ -13351,6 +13360,9 @@ msgstr "जीत: %s"
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "विंगा का पंख"
+
+msgid "Winga mail"
+msgstr ""
 
 msgid "Winga mail for Sinoi"
 msgstr "सिनोई के लिए विंगा डाक"

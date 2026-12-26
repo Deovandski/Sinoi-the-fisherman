@@ -3034,6 +3034,12 @@ msgstr[0] "%d especie"
 msgstr[1] "%d especies"
 
 #, c-format
+msgid "%d letter waits for Sinoi at a Forway embassy. The nearest is in %s."
+msgid_plural "%d letters wait for Sinoi at a Forway embassy. The nearest is in %s."
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
 msgid "%d m"
 msgstr "%d m"
 
@@ -12196,6 +12202,9 @@ msgstr "¡Suya!"
 msgid "There's no festival here today."
 msgstr "Hoy no hay fiesta aquí."
 
+msgid "There's no Forway embassy here to send a gift from. Carry it to her."
+msgstr ""
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Aquí no hay mercado. Un Cruro cambia peces por otros peces o tesoros, unas pocas ofertas al día."
 
@@ -13351,6 +13360,9 @@ msgstr "Premio: %s"
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "Pluma de Winga"
+
+msgid "Winga mail"
+msgstr ""
 
 msgid "Winga mail for Sinoi"
 msgstr "Correo Winga para Sinoi"

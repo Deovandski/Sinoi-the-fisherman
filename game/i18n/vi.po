@@ -3006,6 +3006,11 @@ msgid_plural "%d kinds"
 msgstr[0] "%d loài"
 
 #, c-format
+msgid "%d letter waits for Sinoi at a Forway embassy. The nearest is in %s."
+msgid_plural "%d letters wait for Sinoi at a Forway embassy. The nearest is in %s."
+msgstr[0] ""
+
+#, c-format
 msgid "%d m"
 msgstr "%d m"
 
@@ -12129,6 +12134,9 @@ msgstr "Của họ!"
 msgid "There's no festival here today."
 msgstr "Hôm nay ở đây không có lễ hội."
 
+msgid "There's no Forway embassy here to send a gift from. Carry it to her."
+msgstr ""
+
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr "Ở đây không có chợ. Một Cruro đổi cá lấy cá khác hoặc báu vật, vài lời mời mỗi ngày."
 
@@ -13282,6 +13290,9 @@ msgstr "Thắng: %s"
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
 msgstr "Lông vũ Winga"
+
+msgid "Winga mail"
+msgstr ""
 
 msgid "Winga mail for Sinoi"
 msgstr "Thư Winga gửi Sinoi"
