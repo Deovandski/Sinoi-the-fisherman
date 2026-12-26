@@ -7,7 +7,7 @@
 	],
 	"lore_about": [
 		"The travel rules of the #HusbandOutWorld world as numbers, for the travel planner on the Interactive World Map (issue #519) and for the projects that read them (Sinoi the Fisherman, the Vraki West March campaign).",
-		"The rules themselves are written in the World Lore, Economy.md › Travel (Legacy/Behind The Scenes/World Lore/Economy.md), and how each one was settled is in Legacy/Behind The Scenes/World Lore Q&A/Travel.md (T1 to T12, Q1 to Q18). Change a number here and its line there together, as with content/habitats.json and Land.md.",
+		"The rules themselves are written in the World Lore, Economy.md › Travel (Legacy/Behind The Scenes/World Lore/Economy.md), and how each one was settled is in Legacy/Behind The Scenes/World Lore Q&A/Travel.md (T1 to T13, Q1 to Q21). Change a number here and its line there together, as with content/habitats.json and Land.md.",
 		"The roads, their circles and where every place sits are not here: they are content/world-map.json. The build joins the two into /data/travel.json, which the planner reads.",
 		"All money is in pearls (1 amethyst = 50 pearls, 1 aquamarine = 500, 1 sapphire = 5,000: Economy.md › Balls Currency). 'per' says who pays it: 'traveller' (each person), 'party' (once for the group), 'egua' (each Egua).",
 		"'stage': a road circle is a stop or a day's stage, not a fixed distance (the author's ruling, World Lore Q&A › Lore Consistency, #262). A trip of N circles is N days and N nights on the road (T2). 'km_per_day' is the lore's merchant's pace, used only off the roads (T7).",
@@ -19,6 +19,8 @@
 		"'crossings': a fee paid at a place on the way, between two of its sides (T8, T9): 'sides' lists the roads leaving the place by the place at their other end, grouped by side, and a trip that comes in on a road of one side and leaves on a road of the other pays it. 'person' is per traveller, 'wagon' once for the party's wagon when the way is one of 'wagon_ways', and with 'walk_free' a walker pays nothing, going by 'walk_name' instead, which takes 'walk_minutes_to' minutes to reach each side (in the order of 'sides'). The planner shows each as its own line of the cost and adds it to the total. 'sides_status' and 'sides_q' mark which trips pay as proposed while the rest is ruled.",
 		"'private_only': the 'places' (content/world-map.json place ids) with no shared travel (T10, and T12 for Hifuna). No Shared Boat runs on any road or lane that starts or ends at one of them, nor on the way to one that has no road of its own; a Private Boat or one's own Egua still goes. The roads themselves are in content/world-map.json like any other: /data/travel.json marks each of them 'private_only' too. The author ruled all of it: the boats ('status'), no Shared Wagon there either ('wagon_status', Q13), and a walker, who crosses the water by the Shared Boat, needs a Private Boat to reach Cruro ('walk_status', Q14). Hifuna follows the same rule (Q18).",
 		"'guild_rides': boats a guild runs for its own friends, not for everybody (T11), so they aren't in 'ways' and the planner doesn't offer them. 'roads' are the roads they run on, by their two ends, both ways: a ride goes along these and no others. 'house' is the guild's place in content/world-map.json. 'fares' are pearls, 'friend' for whoever has a good reputation with the guild and 'close_friend' for its closest friends, and take the place of a seat's fare and an escort. They are by the 'unit' (a circle); 'per' says who pays them. 'bunk' sleeps on board. 'protection' is 'crew' for the crew's own, which is less than a Private Boat's adventurers and guards. 'stops' is where the boat ties up in each town, by the id of a place in content/world-map.json. How somebody becomes a friend is each game's own.",
+		"'winga_mail': how long a letter takes (T13), for every game that has Winga mail. It flies only between towns with an embassy (Q20). A Winga flies 'circles_per_day' road circles a day by the way with the fewest circles, rounded up to whole days and never under 'min_days'; an answer flies back, so it takes twice as long. In the same town no Winga flies: 'same_town_days', and 'same_town_answer_days' for an answer. A letter for a place with no embassy waits at the nearest one, and somebody has to pick it up there.",
+		"The rest of 'winga_mail': 'price' is pearls a letter and 'max_weight' the heaviest one, in pearl balls. 'since' is the year (A.G.) the embassies started it. 'leaves' is the half timehunk the Wingas leave at (proposed, Q19). 'keeps' is what every game keeps, each line 'written' (the World Lore already says it), 'ruled' (the author said so) or 'proposed' (it waits on his answer to 'q'). 'examples' are [from, to, circles, days] and 'nearest_examples' [place, the town whose embassy has its mail], for checking a port; the build stops when a road change makes one wrong. The build publishes the days between every two embassies and the nearest one of every other place as /data/winga-mail.json (tools/winga_mail.py). What a game writes in a letter, and what comes of it, is each game's own.",
 		"'status' on a rule is 'ruled' when the author ruled it (in his words in the Q&A), or 'proposed' while it waits on his answer to the question named in 'q'. The planner shows proposed numbers like the rest and says which they are."
 	],
 	"stage": {
@@ -201,6 +203,130 @@
 			"about": "The Half-Cruro guild's own private boat, at a discount, to and from Cruro, for friends of the guild only."
 		}
 	],
+	"winga_mail": {
+		"circles_per_day": 2,
+		"min_days": 1,
+		"same_town_days": 0,
+		"same_town_answer_days": 1,
+		"price": 1,
+		"max_weight": 4,
+		"since": 680,
+		"status": "ruled",
+		"t": "T13",
+		"leaves": "Sunnulow",
+		"leaves_status": "proposed",
+		"leaves_q": "Q19",
+		"examples": [
+			[
+				"sanbi",
+				"forway",
+				6,
+				3
+			],
+			[
+				"forway",
+				"freeish",
+				12,
+				6
+			],
+			[
+				"forway",
+				"gandew",
+				17,
+				9
+			],
+			[
+				"forway",
+				"tolerideme",
+				13,
+				7
+			],
+			[
+				"sanbi",
+				"endlessfog",
+				12,
+				6
+			],
+			[
+				"old-fuhrair",
+				"tastyleaf",
+				46,
+				23
+			]
+		],
+		"nearest_examples": [
+			[
+				"cruro",
+				"tastyleaf"
+			],
+			[
+				"long-bridge",
+				"forway"
+			],
+			[
+				"aldemeri",
+				"sanbi"
+			]
+		],
+		"keeps": [
+			{
+				"id": "speed",
+				"says": "A Winga flies two road circles a day, half the days a traveller takes. Days are rounded up, and a letter takes at least one.",
+				"basis": "ruled",
+				"source": "Deovandski, 2026-12-12 (World Lore Q&A › Sinoi the Fisherman, Q15)"
+			},
+			{
+				"id": "answer",
+				"says": "An answer has to fly back, so it takes twice as long as the letter.",
+				"basis": "ruled",
+				"source": "Deovandski, 2026-12-12 (World Lore Q&A › Sinoi the Fisherman, Q15)"
+			},
+			{
+				"id": "delay",
+				"says": "Nobody knows what a letter says before it lands. Every game that has Winga mail has the same delay.",
+				"basis": "ruled",
+				"source": "Deovandski, 2026-12-26 (World Lore Q&A › Travel, T13)"
+			},
+			{
+				"id": "crosscheck",
+				"says": "Whatever an embassy has to check with Forway flies to Forway and back, from wherever it starts.",
+				"basis": "ruled",
+				"source": "Deovandski, 2026-12-12 (World Lore Q&A › Sinoi the Fisherman, Q15)"
+			},
+			{
+				"id": "price",
+				"says": "A letter to any embassy costs 1 Pearl. It is the size of a postcard and weighs four pearl balls at most.",
+				"basis": "written",
+				"source": "Embassies & Guilds.md › Cross-Kingdom Courier Services"
+			},
+			{
+				"id": "since",
+				"says": "The embassies were founded soon after the Prosperity Treaty of 680 A.G., so their Winga mail is that old too.",
+				"basis": "written",
+				"source": "Embassies & Guilds.md; World Timeline.md"
+			},
+			{
+				"id": "leaves",
+				"says": "Each embassy sends its Wingas once a day, at Sunnulow, and they land by the end of the day. A letter handed in later leaves the next day.",
+				"basis": "proposed",
+				"source": "Vol 3, Chapter IV, for one embassy on one day",
+				"q": "Q19"
+			},
+			{
+				"id": "embassies",
+				"says": "Winga mail flies only between embassies. A letter to a place with no embassy waits at the nearest embassy town, and somebody has to pick it up there. To send one, somebody goes to an embassy.",
+				"basis": "ruled",
+				"source": "Deovandski, 2026-12-26 (World Lore Q&A › Travel, Q20)"
+			},
+			{
+				"id": "weather",
+				"says": "Bad weather never delays a letter, so the days between two embassies are always the same.",
+				"basis": "proposed",
+				"source": "Nothing in the World Lore says so either way",
+				"q": "Q21"
+			}
+		]
+	},
 	"eguas": {
 		"kinds": [
 			{

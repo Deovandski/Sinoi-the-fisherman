@@ -640,6 +640,14 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				her.set("_note", TranslationServer.translate("Sent by Winga: it reaches her in %d day.").replace("%d", "3"))
 				her.call("_build")
 				await _popup(code, "play_map › Itanema and Forway's toy store", her)
+				# Minala's: no embassy, so gifts can only be carried (issue #1148).
+				await _popup(code, "play_map › Minala's toy store", ItanemaPanel.open(screen, "Minala"))
+				var keep_at := str(save.location)
+				save.location = "Minala"
+				Loans.loans(save).pleas = {"sanbi": {"sent": 1, "arrives": 1, "ok": true}}
+				await _popup(code, "play_map › letters at an embassy", ExplainDialog.show_for(screen, {"title": TranslationServer.translate("Winga mail"), "text": LettersToSinoi.text(save)}))
+				Loans.loans(save).pleas = {}
+				save.location = keep_at
 				# Home in Sanbi (issue #729), carrying two toys, after giving one.
 				var toy_bag := Bags.backpack(save.play)
 				for toy in ["junk_toy_doll_tolerideme", "junk_toy_carved_kasabodi"]:

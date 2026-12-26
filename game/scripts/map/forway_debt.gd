@@ -110,14 +110,7 @@ static func check(save: Dictionary) -> String:
 	var f := _forway(save)
 	if f.is_empty() or in_default(save):
 		return ""
-	var r := rules()
-	var ratio := float(f.get("owed", 0.0)) / borrowed(save)
-	var idle := days_unpaid(save)
-	var kind := ""
-	if ratio >= float(r.get("default_times", 3.0)) or idle >= int(r.get("default_days", 30)):
-		kind = "default"
-	elif int(f.get("warned_day", 0)) == 0 and (ratio >= float(r.get("warn_times", 2.0)) or idle >= int(r.get("warn_days", 15))):
-		kind = "warning"
+	var kind := _kind(save)
 	if kind == "":
 		f.erase("letter")   # Forway's crosscheck: nothing to send any more
 		return ""
@@ -128,13 +121,42 @@ static func check(save: Dictionary) -> String:
 		f.letter = letter
 	if day < int(letter.arrives):
 		return ""   # the Winga is on its way
-	f.erase("letter")
-	if kind == "default":
+	if kind == "default":   # the guards go wherever he is; only paper waits (issue #1148)
+		f.erase("letter")
 		call_in(save)
 		return "default"
-	f.warned_day = day
+	return "warning" if pick_up(save) else ""
+
+
+## What Forway has to tell him about the loan: "warning", "default" or "".
+static func _kind(save: Dictionary) -> String:
+	var f := _forway(save)
+	var r := rules()
+	var ratio := float(f.get("owed", 0.0)) / borrowed(save)
+	var idle := days_unpaid(save)
+	if ratio >= float(r.get("default_times", 3.0)) or idle >= int(r.get("default_days", 30)):
+		return "default"
+	if int(f.get("warned_day", 0)) == 0 and (ratio >= float(r.get("warn_times", 2.0)) or idle >= int(r.get("warn_days", 15))):
+		return "warning"
+	return ""
+
+
+## Forway's warning has landed and still holds.
+static func warning_landed(save: Dictionary) -> bool:
+	var l := letter(save)
+	return str(l.get("kind", "")) == "warning" and int(save.play.get("day", 1)) >= int(l.get("arrives", 0)) and not in_default(save) and _kind(save) == "warning"
+
+
+## Hands him Forway's warning, if one has landed and he's in a town with an
+## embassy; elsewhere it waits there (issue #1148).
+static func pick_up(save: Dictionary) -> bool:
+	if not warning_landed(save) or not LettersToSinoi.can_get(save):
+		return false
+	var f := _forway(save)
+	f.erase("letter")
+	f.warned_day = int(save.play.get("day", 1))
 	Loans.loans(save)["forway_notice"] = "warning"
-	return "warning"
+	return true
 
 
 ## A letter from Forway on its way to Sinoi ({} for none): {"kind", "arrives"}.

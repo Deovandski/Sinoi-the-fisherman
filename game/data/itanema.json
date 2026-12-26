@@ -4,7 +4,7 @@
 		"Her happiness runs 0 to 100 and starts at 'start'. Each morning (Trip.dawn) it drops by 'daily_drop' because she misses him, and her 'daily_pearls' are paid from his purse, with what's owed first.",
 		"Deovandski: \"Itanema will require 3 pearls a day, everyday, plus gifts.\" A day he can't pay costs her 'missed_drop' happiness and the pearls are owed (\"Both\", when asked).",
 		"A gift adds its 'happy'. 'gift_days' is about how often she needs one (Deovandski: \"I am proposing a gift per 20 days\"): the daily drop is set so a gift that often keeps her steady.",
-		"Gifts are bought at a toy store (a market's own stock: 'sold_at', '*' for every one; a market that sells none has no toy store) and sent home by Winga mail, landing after Winga.days to Sanbi (0 in Sanbi: at once).",
+		"Gifts are bought at a toy store (a market's own stock: 'sold_at', '*' for every one; a market that sells none has no toy store) and sent home by Winga mail, landing after Winga.days to Sanbi (0 in Sanbi: at once); from a town with no Forway embassy he can only carry it (issue #1148).",
 		"'moods' are the stages by happiness, worst first: a sad one makes his fights harder ('difficulty', added like the Steen's) and tires him faster ('drain', like staying up) (\"Both\", when asked), and shows a warning card.",
 		"'shells' is the handheld's colour for each fight box look (styles.json); a look without one gets its screen's colour, lightened.",
 		"The gifts are the World Lore's toys (HusbandOutWorld P16, Deovandski 2026-12-16: \"Carved fishes from different places. Rag dolls in different clothing.\"): a carved fish of each place's own fish (its Fauna habitat) and a rag doll in each place's clothing (City.md and Kingdoms.md).",

@@ -11,6 +11,8 @@ var _failures := 0
 
 func _init() -> void:
 	_test_flight()
+	_test_lore_days()
+	_test_waiting()
 	_test_pleas()
 	_test_forway_letter()
 	_test_deals()
@@ -28,12 +30,80 @@ func _save() -> Dictionary:
 
 
 func _test_flight() -> void:
-	_check(Winga.circles("Forway", "Sanbi") == 6, "Forway to Sanbi is 6 road circles")
 	_check(Winga.days("Forway", "Sanbi") == 3, "a Winga flies it in 3 days (half the circles, Deovandski)")
 	_check(Winga.round_trip("Forway", "Sanbi") == 6, "there and back: 6 days")
 	_check(Winga.days("Sanbi", "Sanbi") == 0 and Winga.round_trip("Sanbi", "Sanbi") == 1, "in the same place: a day for the answer")
-	_check(Winga.days("Flatland", "Waterfall") == ceili(Winga.circles("Flatland", "Waterfall") / 2.0), "odd circles round up to a whole day")
-	_check(Winga.circles("Forway", "Gandew") > 0, "a Winga flies where Sinoi won't go (Gandew)")
+	_check(Winga.days("Forway", "Tolerideme") == 7, "13 circles round up to 7 days")
+
+
+## The days are the lore's, the same in every game (issue #1148): between every
+## two towns with an embassy, both ways alike; changing roads at a shared circle
+## never makes a letter slower than Sinoi's own roads would. Every other place
+## has its mail at the nearest one.
+func _test_lore_days() -> void:
+	_check(Winga.days("Sanbi", "Ganyrami") == 8, "Sanbi to Ganyrami changes roads on the way: 8 days, not 11")
+	var towns: Array = Winga.config().embassies
+	_check(towns.size() == 17, "the lore's 17 towns with an embassy")
+	for a in towns:
+		_check(Loans.has_embassy(a) and Winga.office(a) == a, "%s has a Forway embassy and keeps its own mail" % a)
+		for b in towns:
+			if a == b:
+				continue
+			var n := Winga.days(a, b)
+			_check(n >= 1 and n == Winga.days(b, a), "%s to %s: %d days, both ways" % [a, b, n])
+			var road := Travel.find(a, b)
+			_check(road.is_empty() or n <= ceili(int(road.circles) / 2.0), "%s to %s is never slower than by the roads (%d days)" % [a, b, n])
+	for p in Travel.places():
+		_check(towns.has(Winga.office(str(p.id))), "%s has its mail at %s" % [p.id, Winga.office(str(p.id))])
+		_check(not Travel.is_village(str(p.id)) or not Loans.has_embassy(str(p.id)), "%s: no embassy in a village" % p.id)
+	_check(Winga.office("Cruro") == "Tastyleaf" and Winga.office("Aldemeri") == "Sanbi", "Cruro's mail waits in Tastyleaf, Aldemeri's in Sanbi")
+	_check(Winga.days("Forway", "Cruro") == Winga.days("Forway", "Tastyleaf"), "a letter for Cruro lands in Tastyleaf")
+	_check(Winga.office("Nowhere") == "" and Winga.days("Sanbi", "Nowhere") == Winga.UNKNOWN, "past the map's edge there's no embassy")
+
+
+## Letters wait at an embassy until he's in a town with one (issue #1148).
+func _test_waiting() -> void:
+	# A shark's answer.
+	var save := _save()
+	save.location = "Sanbi"
+	_owe(save, "sanbi", 100.0)
+	Loans.send_plea(save, "sanbi", "Sanbi")
+	(Loans.loans(save).pleas.sanbi as Dictionary).ok = true
+	save.location = "Cruro"
+	save.play.day = 11
+	_check(Loans.replies_due(save).is_empty() and Loans.answers_landed(save) == ["sanbi"], "the answer has landed, and nobody brings it to Cruro")
+	_check(LettersToSinoi.waiting(save) >= 1 and LettersToSinoi.office(save) == "Tastyleaf" and LettersToSinoi.text(save).contains("Tastyleaf"), "it waits; the nearest embassy is Tastyleaf's")
+	save.location = "Sanbi"
+	_check(Loans.replies_due(save) == ["sanbi"] and LettersToSinoi.waiting(save) == 0, "in a town with an embassy he reads it")
+	# A yes he hasn't read: the shark keeps his word, for the days he gave.
+	save.location = "Cruro"
+	Loans.loans(save).sharks.sanbi.due_day = 9
+	Loans.loans(save).threatened = 1
+	save.play.day = 40
+	(Loans.loans(save).pleas.sanbi as Dictionary).arrives = 40
+	_check(Loans.overnight(save, 0.0) == "" and int(Loans.loans(save).sharks.sanbi.get("late", 0)) == 0, "an unread yes: nobody takes Itanema, and he isn't late")
+	(Loans.loans(save).pleas.sanbi as Dictionary).ok = false
+	_check(Loans.overnight(save, 0.0) == "lost", "an unread no protects nothing")
+	(Loans.loans(save).pleas.sanbi as Dictionary).ok = true
+	save.play.day = 41 + int(Loans.config().plea.extend)
+	_check(Loans.overnight(save, 0.0) == "lost", "and a yes only holds for the days it gave")
+	# Forway's warning.
+	var debt := _save()
+	Loans.borrow_forway(debt, 200)
+	debt.location = "Cruro"
+	Loans.loans(debt).forway.owed = 400.0
+	_check(ForwayDebt.check(debt) == "" and int(ForwayDebt.letter(debt).arrives) == 10 + Winga.days("Forway", "Tastyleaf"), "Forway's warning flies to Tastyleaf")
+	debt.play.day = int(ForwayDebt.letter(debt).arrives)
+	Loans.loans(debt).forway.owed = 400.0
+	_check(ForwayDebt.check(debt) == "" and ForwayDebt.notice(debt) == "" and ForwayDebt.warning_landed(debt), "landed, it waits there")
+	debt.location = "Tastyleaf"
+	_check(LettersToSinoi.pick_up(debt) and ForwayDebt.notice(debt) == "warning" and ForwayDebt.letter(debt).is_empty(), "in Tastyleaf he picks it up")
+	# The guards aren't a letter.
+	debt.location = "Cruro"
+	Loans.loans(debt).forway.owed = 700.0
+	ForwayDebt.check(debt)
+	debt.play.day = int(debt.play.day) + 30
+	_check(ForwayDebt.check(debt) == "default", "the guards find him in Cruro too")
 
 
 func _test_pleas() -> void:

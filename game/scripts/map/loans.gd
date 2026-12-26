@@ -60,9 +60,11 @@ static func loans(save: Dictionary) -> Dictionary:
 
 # --- Forway ----------------------------------------------------------------------
 
-## A village has none (issue #710; Deovandski: "no Forway embassy, loan shark, tailor").
+## The towns with one are the World Lore's, the ones Winga mail flies between
+## (issue #1148). A village has none (issue #710; Deovandski: "no Forway
+## embassy, loan shark, tailor").
 static func has_embassy(place: String) -> bool:
-	return not Travel.place(place).is_empty() and not Travel.is_village(place) and not (config().get("forway", {}).get("no_embassy", []) as Array).has(place)
+	return Winga.has_embassy(place)
 
 
 static func forway_amounts() -> Array:
@@ -365,14 +367,30 @@ static func send_plea(save: Dictionary, region: String, place: String) -> Dictio
 	return p
 
 
-## The regions whose answer has come (arrives today or before).
+## The regions whose answer Sinoi reads now: it has landed, and he's in a town
+## with an embassy (elsewhere it waits: LettersToSinoi, issue #1148).
 static func replies_due(save: Dictionary) -> Array:
+	return answers_landed(save) if LettersToSinoi.can_get(save) else []
+
+
+## The regions whose answer has landed (today or before), read or not.
+static func answers_landed(save: Dictionary) -> Array:
 	var day := int(save.play.get("day", 1))
 	var out := []
 	for region in loans(save).get("pleas", {}):
 		if int(loans(save).pleas[region].get("arrives", 0)) <= day:
 			out.append(str(region))
 	return out
+
+
+## A shark said yes and Sinoi hasn't read it yet: he keeps his word for the
+## days he gave, so an answer waiting at an embassy never costs Itanema (#1148).
+static func promised(save: Dictionary, region: String) -> bool:
+	var p := plea(save, region)
+	if p.is_empty() or not bool(p.get("ok", false)):
+		return false
+	var since := int(save.play.get("day", 1)) - int(p.get("arrives", 0))
+	return since >= 0 and since <= int(_plea().get("extend", 5))
 
 
 ## Opens a region's answer: a yes moves the loan's due date on 'extend'
@@ -700,8 +718,10 @@ static func overnight(save: Dictionary, roll := -1.0) -> String:
 	for region in l.sharks:
 		var loan: Dictionary = l.sharks[region]
 		loan.owed = float(loan.owed) * (1.0 + shark_rate(save, str(region)))
-		if is_late(save, str(region)) and not hidden(save):
+		if is_late(save, str(region)) and not hidden(save) and not promised(save, str(region)):
 			loan.late = int(loan.get("late", 0)) + 1
+	if l.sharks.keys().any(func(region): return promised(save, str(region))):
+		return ""
 	if threatened(save):
 		return "lost" if threat_days_left(save) < 0 else ""
 	var chance := roll_chance(save)
