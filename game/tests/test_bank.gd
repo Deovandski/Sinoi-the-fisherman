@@ -15,6 +15,7 @@ func _init() -> void:
 	_test_interest()
 	_test_a_month()
 	_test_take_out()
+	_test_embassy_gone()
 	_test_road_takes_only_carried()
 	_test_stranger()
 	if _failures == 0:
@@ -84,6 +85,16 @@ func _test_take_out() -> void:
 	_check(Bank.collect(save, "Sanbi") == 40 and int(save.pearls) == 40 and Bank.state(save).out.is_empty(), "collected at Sanbi")
 	_check(Bank.withdraw(save, -1, "Sanbi") == floori(60.0 * pow(1.0 + Bank.daily_rate(day), wait)), "take out all")
 	_check(Bank.stored(save) == 0, "nothing left stored")
+
+
+## Cruro lost its embassy (#1130): balls a game had asked for there aren't stuck.
+func _test_embassy_gone() -> void:
+	var save := _save(100)
+	Bank.deposit(save, 100)
+	(Bank.state(save).out as Array).append({"amount": 30, "place": "Cruro", "ready": int(save.play.day)})
+	_check(not Loans.has_embassy("Cruro") and Bank.waiting_elsewhere(save, "Sanbi").is_empty(), "no embassy in Cruro: nothing waits there")
+	_check(Bank.ready_at(save, "Sanbi") == 30 and Bank.collect(save, "Sanbi") == 30 and int(save.pearls) == 30, "Sanbi's embassy hands it out")
+	_check(Bank.state(save).out.is_empty() and Bank.collect(save, "Forway") == 0, "once")
 
 
 func _test_road_takes_only_carried() -> void:
