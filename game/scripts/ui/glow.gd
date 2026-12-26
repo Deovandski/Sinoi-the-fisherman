@@ -15,7 +15,7 @@ const STEP := 0.4   # seconds up, and seconds down again
 
 
 static func on(controls: Array) -> void:
-	var list := controls.filter(func(c): return c is Control and is_instance_valid(c))
+	var list := controls.filter(func(c): return is_instance_valid(c) and c is Control)
 	if list.is_empty():
 		return
 	for c in list:

@@ -47,6 +47,9 @@ var _tab := "place"
 static var _left_by := {}
 var _city: CityView        # the town he's in, over the map (chapter 9), while _in_city
 var _in_city := false
+var _zoom: TownZoom        # the way into the town and out of it
+var _was_in := false       # the town showed last frame: it changes, and the zoom starts
+var _seen := {}            # the map as it was last drawn (TownZoom.seen())
 var _tracker_waits := false   # the town's card has the tracker's room
 var _fishing: OverlayPanel # the docks' panel over the town: Where, Zone, When, Go fishing
 var _own_box: VBoxContainer   # the pop-up's own parts, while the docks' panel has their place
@@ -59,7 +62,6 @@ var _card_open := false
 var _hold := 0.0           # how long A has been held to set out
 var _follow_in := 0        # frames until the map moves to the picked place
 var _bar_h := 18.0         # where the top bar ends
-var _grow: Tween           # the picture growing into the town
 var _zoom_before := -1.0   # the map's zoom before he looked at another place
 var _x: Button             # the pop-up's X
 var _home: Button          # top left: "< Home", or his town's name while he looks elsewhere (#1067)
@@ -158,7 +160,14 @@ func _ready() -> void:
 	_city.visible = false
 	_city.entered.connect(_enter_pin)
 	_city.moved.connect(_name_home)
+	# Whatever took him there, not one frame of the other screen first.
+	_city.visibility_changed.connect(func():
+		(func():
+			if _city.visible != _was_in:
+				_fly_town(0.0)).call_deferred())
 	add_child(_city)
+	_zoom = TownZoom.new()
+	add_child(_zoom)
 
 	# A row that wraps onto a second line when a language runs long (#346);
 	# the map starts under it either way.
@@ -390,6 +399,7 @@ func _ready() -> void:
 	_map.zoom = 1.0 if _in_city else _from_zoom
 	_center(0.0)
 	_opened = true
+	_was_in = _in_city   # it opens in the town: no zoom
 	_map.visible = true
 	if not _zooming:
 		_build_popup()
@@ -588,6 +598,7 @@ func _show_offer(offer: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
+	_zoom.lift()
 	_stick_hop(delta)
 	_hold_go(delta)
 	_lay_strip()
@@ -613,6 +624,25 @@ func _process(delta: float) -> void:
 			finish_zoom()
 	elif _popup.visible:
 		_place_popup()
+	_fly_town(delta)
+
+
+## Into the town he's in, or out of it, whatever took him: the map zooms in on
+## it and its picture comes into view, or the other way round (TownZoom).
+func _fly_town(delta: float) -> void:
+	if not _opened:
+		return
+	var starts := _city.visible != _was_in
+	if starts:
+		_was_in = _city.visible
+		_zoom.start(_map, _city, _was_in, _seen)
+	if not _zooming and (starts or _dock_in != _zoom.strip()):
+		_dock_in = _zoom.strip()   # the strip goes and comes with the map
+		_lay_strip()
+		_layout_footer()
+	if not _was_in:
+		_seen = TownZoom.seen(_map)
+	_zoom.fly(delta)
 
 
 ## The footer's height: the space the map leaves at its own size, at
@@ -1497,7 +1527,7 @@ static func _gold(rows: Control) -> bool:
 
 
 func _own_button() -> Button:
-	var go := UiParts.button(tr("Go into %s") % tr(str(Travel.place(_selected).get("name", _selected))), func(): enter_city(_strip.small.get_global_rect()), 9)
+	var go := UiParts.button(tr("Go into %s") % tr(str(Travel.place(_selected).get("name", _selected))), enter_city, 9)
 	go.set_meta("no_pad_focus", true)
 	if FirstCatch.flash(SaveManager.data) or FirstCatch.market_glows(SaveManager.data, _selected) or IntroQuests.glows(SaveManager.data, "home", _selected):
 		Glow.on.call_deferred([go])
@@ -1542,7 +1572,7 @@ func _fill_card(ways: Array, why: String) -> void:
 	_card.visible = true
 	var own := _selected == _map.here
 	if own:
-		_card.picture.pressed.connect(func(): enter_city(_card.picture.get_global_rect()))
+		_card.picture.pressed.connect(enter_city)
 	_into(_card.under, func():
 		if why == "" or not Travel.off_limits(_selected):
 			_build_fishing_chips()
@@ -1652,12 +1682,12 @@ func _again() -> void:
 ## an upright one; the map keeps to the rest. Coming from Home it fades in with
 ## the zoom (_dock_in). The big picture hangs from it.
 func _lay_strip() -> void:
-	var on := strip_on() and _strip.get_child_count() > 0 and _opened
+	var on := (strip_on() or _zoom.flying) and _strip.get_child_count() > 0 and _opened
 	_strip.visible = on
 	_card.visible = on and _card_open and not _zooming
 	var top := 0.0
 	if on:
-		if _strip.wide != ScreenFit.landscape(size):
+		if strip_on() and _strip.wide != ScreenFit.landscape(size):
 			_fill_strip()   # the window turned
 		var h := ceilf(_strip.get_combined_minimum_size().y)
 		_strip.size = Vector2(size.x, h)
@@ -1840,34 +1870,16 @@ func city_on() -> bool:
 
 
 ## Into the town he's in: from the strip, its marker on the map, or the place
-## tab of a controller. `from` is the picture it grows out of, on the screen.
-func enter_city(from := Rect2()) -> void:
+## tab of a controller. The map zooms in on it (_fly_town()).
+func enter_city() -> void:
 	if _zooming:
 		finish_zoom()
-	if from.size == Vector2.ZERO and _strip.visible and _strip.small != null and _selected == _map.here:
-		from = (_card.picture if _card.visible else _strip.small).get_global_rect()
 	_close_card()
 	_look_at(_map.here)
 	_in_city = true
 	_tab = "place"
 	Sound.play("ui_tap")
 	_build_popup()
-	_grow_city(from)
-
-
-## The picture he pressed grows into the town (not with Reduce flashing and
-## motion).
-func _grow_city(from: Rect2) -> void:
-	if _grow != null:
-		_grow.kill()
-		_city.scale = Vector2.ONE
-	if from.size == Vector2.ZERO or not _city.visible or AccessSettings.calm:
-		return
-	var k := from.size / _city.size
-	_city.pivot_offset = (from.position - _city.global_position) / (Vector2.ONE - k)
-	_city.scale = k
-	_grow = create_tween()
-	_grow.tween_property(_city, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 ## Out of the town, onto the world map: its own pop-up, or (`world`) a place to
@@ -2245,6 +2257,8 @@ func _input(event: InputEvent) -> void:
 	var pad_event := event is InputEventJoypadButton or event is InputEventJoypadMotion or event is InputEventKey
 	if not pad_event or not event.is_pressed() or event.is_echo():
 		return
+	if _zoom.flying and not event is InputEventJoypadMotion:
+		_zoom.stop()   # a button does what it does where he's going
 	# In his town, X is what he came for: the docks.
 	if event.is_action_pressed("ui_fish") and city_on():
 		if _city.dock() >= 0:

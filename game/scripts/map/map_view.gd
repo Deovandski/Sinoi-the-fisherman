@@ -273,6 +273,8 @@ func center_on(id: String) -> void:
 
 
 var _glide: Tween
+## The zoom into his town has the map (TownZoom): nothing else moves it.
+var held := false
 
 
 ## Moves to `id` in the middle at `to_zoom`: a short glide, or at once with
@@ -292,6 +294,13 @@ func glide_to(id: String, to_zoom: float, time := 0.3) -> void:
 	step.call(0.0)
 	_glide = create_tween()
 	_glide.tween_method(step, 0.0, 1.0, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+## A glide lands at once.
+func settle() -> void:
+	if _glide != null and _glide.is_valid():
+		_glide.custom_step(10.0)
+	_stop_glide()
 
 
 func _stop_glide() -> void:
@@ -397,6 +406,8 @@ func min_zoom() -> float:
 ## Zooms by `factor` around `pivot` (in this control; the middle by default),
 ## keeping the spot under it in place (issue #939).
 func zoom_by(factor: float, pivot := Vector2(-1, -1)) -> void:
+	if held:
+		return
 	if pivot.x < 0.0:
 		pivot = size / 2.0
 	_stop_glide()
@@ -413,6 +424,8 @@ func zoom_by(factor: float, pivot := Vector2(-1, -1)) -> void:
 
 ## Moves the map by `d` screen pixels (a controller's right stick, issue #560).
 func pan_by(d: Vector2) -> void:
+	if held:
+		return
 	_stop_glide()
 	_room = top_room
 	offset += d
