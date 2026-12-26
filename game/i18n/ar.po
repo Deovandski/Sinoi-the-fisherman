@@ -152,6 +152,9 @@ msgstr "برونتو هربت عائلته من قارب ما منذ زمن بع
 msgid "A bundle: 1 day"
 msgstr "حزمة: يوم واحد"
 
+msgid "A bunk every night. A crew the swamp knows."
+msgstr ""
+
 msgid "A bunk every night. An escort."
 msgstr "سرير كل ليلة. ومرافق حارس."
 
@@ -189,6 +192,10 @@ msgstr "قلادة من حجارة قاع البحر، توضع حول عنق ا
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "غلاف مطليّ بأخضر البحر، بحافة ذهبية."
+
+#. data/road_events.json: half_cruro_runaway.title (an event on the road; kid friendly, plain words)
+msgid "A Cruro on the run"
+msgstr ""
 
 msgid "A cup for the craving: steady hands for the rest of the day."
 msgstr "كوب لسدّ الشوق: يدان ثابتتان حتى آخر النهار."
@@ -367,6 +374,10 @@ msgstr "غلاف رمادي، أملس كالفقمة."
 #. data/fish.json: medgarupa.lore
 msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
 msgstr "هامور بحجم دبّ يجلس في كهفه المرجاني ويفتح فمه، فيدخل الماء ببساطة. والغوّاصون أيضًا."
+
+#, c-format
+msgid "A Half-Cruro in %s takes Zico's parcel, checks the knots and nods."
+msgstr ""
 
 #. data/junk.json: junk_cut_bait.lore (a line about it)
 msgid "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts."
@@ -591,6 +602,10 @@ msgstr "سرب مونيكا"
 msgid "A Month Out"
 msgstr "شهر في الخارج"
 
+#. data/road_events.json: half_cruro_runaway.text (an event on the road; kid friendly, plain words)
+msgid "A muddy Cruro ducks behind Sinoi and holds up a wet page: \"Zico. Sanbi.\" Hunters come grunting up the path."
+msgstr ""
+
 #, c-format
 msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
 msgstr "قيلولة طوال النهار: يستيقظ عند مونالو بطاقة %d%%، ويصطاد الليلة."
@@ -668,6 +683,10 @@ msgstr "ليلة على الطريق تحت النجوم."
 #. data/restaurants.json: lonllow_breadcake.about (what the dish is)
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "كعكة خبز غير حلوة كثيرًا، بحجم قبضتين."
+
+#, c-format
+msgid "A parcel for %s"
+msgstr ""
 
 #. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
 msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
@@ -814,6 +833,10 @@ msgstr "مغامر من السافاير يراقب سينوي طويلًا ثم
 #. data/road_events.json: black_sapphires.title (an event on the road; kid friendly, plain words)
 msgid "A Sapphire's stare"
 msgstr "نظرة سافاير"
+
+#. data/city_points.json: services.guild.line (what a spot of the town is for, on its card in the city view)
+msgid "A second start for Cruros who left the swamp."
+msgstr ""
 
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "حسّ بمتاعب الطريق: أولًا كم ينتظره، ثم ما هو، ثم كيف يتسلّل ويعبر."
@@ -1841,6 +1864,9 @@ msgstr "قبعات زرقاء تتسلّل حول مخيّم سينوي في ا�
 msgid "Blueprint map"
 msgstr "خريطة مخطط أزرق"
 
+msgid "boat ok for you now!! Kiko say"
+msgstr ""
+
 msgid "Boat paint"
 msgstr "طلاء القارب"
 
@@ -2001,6 +2027,10 @@ msgstr "انقطع"
 msgid "Bring %s: %s"
 msgstr "أحضِر %s: %s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "ارفعه"
 
@@ -2100,6 +2130,9 @@ msgstr "اشترِ: %s"
 #. data/junk.json: junk_buzeta.name (junk or treasure from the World Lore)
 msgid "Buzeta"
 msgstr "بوزيتا"
+
+msgid "By any way he likes. It takes no room."
+msgstr ""
 
 msgid "by day"
 msgstr "نهارًا"
@@ -2804,6 +2837,9 @@ msgstr "مستنقعات كرورو والدلتا المشتركة"
 msgid "Cruro tooth"
 msgstr "سنّ كرورو"
 
+msgid "Cruros can't speak, so the guild writes. Zico does the hellos."
+msgstr ""
+
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "الكرورو لا يتكلمون، لكن هذا يكتب. صفقات اليوم من دفتره:"
 
@@ -3053,6 +3089,16 @@ msgstr "%d سمكة في %d أيام هذا الشهر"
 #, c-format
 msgid "+%d fish sense"
 msgstr "‎+%d لحاسة الصيد"
+
+#, c-format
+msgid "%d fish, any kind but Hash. No greens."
+msgid_plural "%d fish, any kind but Hash. No greens."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
 
 #, c-format
 msgid "%d frame"
@@ -3480,6 +3526,9 @@ msgstr "الصعوبة"
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr "الصعوبة %d/10 - %s"
+
+msgid "Dinner for the newcomers"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
@@ -4011,6 +4060,9 @@ msgstr "كأس صعود الشلالات"
 msgid "Falls, river"
 msgstr "شلالات، نهر"
 
+msgid "Family price. A bunk every night."
+msgstr ""
+
 #. data/access.json: captions (Sound cues on screen, the fanfare sound)
 msgid "Fanfare"
 msgstr "نفير"
@@ -4503,6 +4555,9 @@ msgstr "تأخذ فورواي %d%% من كل بيعة حتى يُسدَّد ال
 msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
 msgstr "تأخذ فورواي %d%% من كل ما تبيعه أو تسلّمه حتى يُسدَّد القرض. ادفع في أي سفارة لفورواي."
 
+msgid "Forway took its share."
+msgstr ""
+
 msgid "Forway's cut"
 msgstr "حصة فورواي"
 
@@ -4676,6 +4731,9 @@ msgstr "بيض وينغا طازج مخلّل سنة كاملة بتوابل و�
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
 msgstr "كرات سمك مقلية"
+
+msgid "Friends of the guild only."
+msgstr ""
 
 #, c-format
 msgid "From %s to %s"
@@ -4975,6 +5033,7 @@ msgstr "اذهب للصيد: %s"
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
+#. data/city_points.json: services.guild.go (the button that goes in there)
 #. data/city_points.json: services.styles.go (the button that goes in there)
 #. data/city_points.json: services.science.go (the button that goes in there)
 #. data/city_points.json: services.festival.go (the button that goes in there)
@@ -5082,6 +5141,12 @@ msgstr "رفعة جيدة!"
 
 msgid "Good reads"
 msgstr "قراءات صائبة"
+
+msgid "Good turns"
+msgstr ""
+
+msgid "Good turns at their house in Sanbi, and helping a Cruro who left the swamp, make friends. Friends ride on the guild's own boat."
+msgstr ""
 
 msgid "Goods"
 msgstr "بضائع"
@@ -5271,6 +5336,9 @@ msgstr "حرّاس يصطادون"
 msgid "Guests of the house only."
 msgstr "لضيوف الدار فقط."
 
+msgid "Guild"
+msgstr ""
+
 msgid "Gulp!"
 msgstr "جرعة!"
 
@@ -5319,6 +5387,13 @@ msgstr ""
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
 msgstr "كوخ ضيوف نصف الكرورو"
+
+msgid "Half-Cruro guild"
+msgstr ""
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Half-Cruros"
+msgstr ""
 
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
@@ -5373,8 +5448,16 @@ msgstr "سلّمها"
 msgid "Hand over"
 msgstr "سلّمها"
 
+#, c-format
+msgid "Handed over for %s."
+msgstr ""
+
 msgid "Handed over. She'll have new requests next month."
 msgstr "سُلِّمت. ستكون لديها طلبات جديدة الشهر القادم."
+
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
 
 #. data/achievements.json: handmade.name
 msgid "Handmade"
@@ -5673,6 +5756,9 @@ msgstr[3] "اصطاد %d أيام."
 msgstr[4] "اصطاد %d يومًا."
 msgstr[5] "اصطاد %d يوم."
 
+msgid "He hands it over when he gets there."
+msgstr ""
+
 msgid "He has no Steen left: buy some at a market."
 msgstr "لم يبقَ لديه ستين: اشترِ بعضه من السوق."
 
@@ -5768,6 +5854,12 @@ msgstr "هنا"
 
 msgid "Here it comes…"
 msgstr "ها هي قادمة…"
+
+msgid "hi again! more things pls"
+msgstr ""
+
+msgid "hi! you fish man. we need things"
+msgstr ""
 
 msgid "Hidden achievement"
 msgstr "إنجاز مخفي"
@@ -6170,6 +6262,9 @@ msgstr "دخلت!"
 msgid "Ink sketch map"
 msgstr "خريطة رسم بالحبر"
 
+msgid "Ink, a feather or an old journal, for a newcomer who can't speak. The market sells Black Ink."
+msgstr ""
+
 msgid "< Inn"
 msgstr "< النُّزُل"
 
@@ -6347,6 +6442,10 @@ msgstr[3] "سيأكل %d أسماك أخرى اليوم. كلما كانت ال�
 msgstr[4] "سيأكل %d سمكة أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
 msgstr[5] "سيأكل %d سمكة أخرى اليوم. كلما كانت السمكة أفضل، زاد احتمال أن يردّ الجميل."
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "إنها تفرّ! اسحبها بعيدًا"
 
@@ -6358,6 +6457,10 @@ msgstr "لقد شبع. يتقلّب على ظهره لتفرك بطنه. ربم�
 
 msgid "It's gone for good."
 msgstr "ستختفي إلى الأبد."
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "صارت الآن في مهامك."
@@ -6570,6 +6673,12 @@ msgstr "الجيد إلى الأعلى، والباقي إلى الأسفل"
 
 msgid "Kept!"
 msgstr "احتفظت بها!"
+
+msgid "Kiko and Zico's house for Cruros who left the swamp. They always need something, and they remember who helps."
+msgstr ""
+
+msgid "Kiko left the swamp and started the guild for every Cruro who wants another life. They come with nothing, not even a name."
+msgstr ""
 
 #, c-format
 msgid "Kind: %s"
@@ -7115,6 +7224,9 @@ msgstr "اصنع شيئًا من الخردة التي تطلع مع الخيط:
 msgid "Makes her happier: +%d."
 msgstr "يجعلها أسعد: +%d."
 
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
+
 msgid "< Map"
 msgstr "< الخريطة"
 
@@ -7560,6 +7672,9 @@ msgstr "مظاهر جديدة، تُدفع بالكرات. لا تشغل مكا�
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "نُزل الاسم الجديد"
+
+msgid "New ones every Freeday. They pay the market's price."
+msgstr ""
 
 #, c-format
 msgid "New record! The biggest %s at %s."
@@ -8279,6 +8394,9 @@ msgstr "لا تصمد أمام السمكة الأسطورية إلا صنارة
 msgid "only at %s"
 msgstr "في %s فقط"
 
+msgid "Only between Sanbi, Cruro and Tastyleaf, both ways. Pick it on the world map."
+msgstr ""
+
 msgid "Only by a fire on the road, or in a town."
 msgstr "عند نار على الطريق فقط، أو في بلدة."
 
@@ -8473,6 +8591,9 @@ msgstr "بابا!"
 
 msgid "Papa?"
 msgstr "بابا؟"
+
+msgid "Parcel delivered"
+msgstr ""
 
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
@@ -8696,6 +8817,9 @@ msgstr "حُفظت الصورة."
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "ثبّت مهمة لتتبّعها: المهام التي تتبّعها تظهر على خريطة العالم وأثناء الصيد. لا شيء هنا إلزامي، ولا شيء ينتهي."
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "مفاتيح من المرجان الوردي والرمل في زواياها، من الجزر."
@@ -8707,6 +8831,9 @@ msgstr "مرجان وردي حول صندوق المعركة."
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "وينغا الوردية"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -8801,6 +8928,14 @@ msgstr "شاشة جيب"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: My pockets are heavy today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pock’ts’heavy’ today’"
 msgstr "جيبي’تقيل’النهارده’"
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point at the Cruro: they pay"
+msgstr ""
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point the hunters the wrong way"
+msgstr ""
 
 msgid "Pose"
 msgstr "الوضعية"
@@ -9597,6 +9732,10 @@ msgstr "%s قال لا."
 #, c-format
 msgid "%s Steen sellers"
 msgstr "بائعو ستين في %s"
+
+#, c-format
+msgid "%s to %s"
+msgstr ""
 
 #, c-format
 msgid "%s today"
@@ -10809,6 +10948,9 @@ msgstr "شيء أكبر من القارب بكثير يصعد من الأعما�
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "شيءٌ جاهز للاستلام في سفارة لفورواي."
 
+msgid "Something to write with"
+msgstr ""
+
 #. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
 msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
 msgstr "شيء بضعف حجم أي سمكة يدور حول القارب ويتوهّج قليلًا. سمكة هاش: تصدم الهيكل مرة بعد مرة."
@@ -10950,6 +11092,10 @@ msgstr "أقِم في نُزُل السافاير."
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "ابقَ عند نارهم الليلة"
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Stay out of it"
+msgstr ""
 
 #, c-format
 msgid "Stay: %s"
@@ -11356,6 +11502,9 @@ msgstr "سفري: %s"
 
 msgid "Take care of Itanema on the go!"
 msgstr "اعتنِ بإيتانيما وأنت في الطريق!"
+
+msgid "Take it"
+msgstr ""
 
 msgid "Take It Apart"
 msgstr "فكّه"
@@ -11911,7 +12060,13 @@ msgstr "يُظهر التوهّج مكان السمكة كما يكسره الض
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "سمع الحارس بتهديد المرابين. تستطيع فورواي أن تُقرضك ما ينقصك لتدفع لهم."
 
-msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgid "The guild"
+msgstr ""
+
+msgid "The guild's own boat, with a crew the swamp lets by."
+msgstr ""
+
+msgid "The Half-Cruros"
 msgstr ""
 
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
@@ -12041,6 +12196,9 @@ msgstr "نار مخيّم التجار (مجانًا)"
 msgid "The merchants' offer"
 msgstr "عرض التجار"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "يفوز من يصطاد أكثر عدد من السمك في اليوم."
 
@@ -12114,6 +12272,10 @@ msgstr "يحلّ الحفظ الذي تجلبه محلّ هذا الحفظ. صد
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "يقفز السِّرب بجانب القارب. اسحب إصبعك عبره لتجرف القافزين بالشبكة، واملأ العدّاد لتصطاد واحدة كبيرة. ارفع إصبعك قبل أن يلمس واحدة شائكة."
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
@@ -12340,6 +12502,9 @@ msgstr "خريطة العالم على رقّ محروق، أطرافه متفح
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "أسوأ ما في البحيرة الفاترة، ليلًا. صعقاتها أسرع، ولا تتعب أبدًا."
 
+msgid "Their boat is open to him."
+msgstr ""
+
 msgid "Their shot..."
 msgstr "ضربتهم..."
 
@@ -12360,9 +12525,6 @@ msgstr "لا مكان في الحقيبة."
 
 msgid "There's no toy store here."
 msgstr "لا يوجد متجر ألعاب هنا."
-
-msgid "They know every channel."
-msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13580,6 +13742,9 @@ msgstr "تمنَّ لهم الحظ وامضِ"
 msgid "With it"
 msgstr "معها"
 
+msgid "With you"
+msgstr ""
+
 #. data/steen.json: stages.withdrawn.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Withdrawn"
 msgstr "انسحاب"
@@ -13777,6 +13942,9 @@ msgstr "يمكنكم قراءة كل شيء مجانًا على الموقع ا�
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "لم تصطد سيلازارا، بل اصطدت معطفها. خيّاطو فورواي يدفعون ثمنه على أي حال."
 
+msgid "you family. cheap boat"
+msgstr ""
+
 msgid "You have it"
 msgstr "لديك واحدة"
 
@@ -13919,6 +14087,13 @@ msgstr "عيون زانفوكو، جففها متجر هلام ناري وطحن
 msgid "Zico Half-Cruro says hi!"
 msgstr "زيكو هاف كرورو يقول مرحبًا!"
 
+#, c-format
+msgid "Zico holds up his notebook: \"%s\""
+msgstr ""
+
+msgid "Zico nods. Kiko doesn't, yet."
+msgstr ""
+
 #. data/itanema.json: gifts.zico_gift.name
 msgid "Zico's gift"
 msgstr "هدية زيكو"
@@ -14002,6 +14177,9 @@ msgstr "~9pm - ~10:30pm"
 #. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
 msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
 msgstr "سلسلة «A Husband Out of This World» © و™ Deovandski Skibinski Junior."
+
+msgid "+♥ The Half-Cruros like Sinoi more."
+msgstr ""
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

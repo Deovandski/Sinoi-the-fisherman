@@ -9,7 +9,9 @@ extends Node
 ## - touch: one tap picks, a second goes in, a hold explains, a drag moves the
 ##   picture;
 ## - a mouse: pointing picks, a click goes in, the right button explains;
-## - a road out opens the world map on where it goes.
+## - a road out opens the world map on where it goes;
+## - the Half-Cruro guild's pin opens its house, and its parcel is handed over
+##   as the map opens where it goes.
 
 const MAP := "res://scenes/play_map.tscn"
 
@@ -33,6 +35,7 @@ func _ready() -> void:
 	await _mouse()
 	await _every_pin_shows()
 	await _by_night()
+	await _guild_and_parcel()
 	_pad.use("touch")
 	for p in _sm.local_files():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
@@ -262,6 +265,28 @@ func _find(service: String) -> int:
 func _go(service: String) -> void:
 	_city.pick(_find(service), true)
 	await _frames(3)
+
+
+func _guild_and_parcel() -> void:
+	_new_game()
+	await _open()
+	_map.open_service("guild")
+	await _frames(4)
+	var house := get_tree().current_scene
+	_check(house != null and house.scene_file_path == "res://scenes/guild.tscn" and HalfCruros.met(_sm.data), "the guild's pin opens its house, and Zico says hi")
+	_new_game("Tastyleaf")
+	_sm.data.play.half_cruros = {"points": 9, "met": true}
+	ItanemaCare.intro_seen(_sm.data)
+	_sm.data.play.guild = {"week": HalfCruros.week(_sm.data), "done": ["parcel"], "parcel": "Tastyleaf"}
+	if house != null:
+		house.queue_free()
+		await _frames(2)
+	_map = load(MAP).instantiate()
+	get_tree().root.add_child(_map)
+	get_tree().current_scene = _map
+	await _frames(6)
+	_check(TopPanel.find(get_tree()) is GuildParcelPanel, "the guild's parcel is handed over as he gets there (%s)" % TopPanel.find(get_tree()))
+	_check(HalfCruros.points(_sm.data) == 11 and HalfCruros.parcel(_sm.data) == "", "and it counts")
 
 
 func _open() -> void:

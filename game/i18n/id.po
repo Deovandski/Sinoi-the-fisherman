@@ -152,6 +152,9 @@ msgstr "Seekor Brunto, yang keluarganya dulu kabur dari sebuah perahu, berayun t
 msgid "A bundle: 1 day"
 msgstr "Seikat: 1 hari"
 
+msgid "A bunk every night. A crew the swamp knows."
+msgstr ""
+
 msgid "A bunk every night. An escort."
 msgstr "Ranjang setiap malam. Ada pengawal."
 
@@ -189,6 +192,10 @@ msgstr "Kalung batu dari dasar laut, dikalungkan pada orang yang meninggal dalam
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "Sampul dicat hijau laut, bertepi emas."
+
+#. data/road_events.json: half_cruro_runaway.title (an event on the road; kid friendly, plain words)
+msgid "A Cruro on the run"
+msgstr ""
 
 msgid "A cup for the craving: steady hands for the rest of the day."
 msgstr "Secangkir untuk rasa ngidam: tangan tenang sampai malam."
@@ -367,6 +374,10 @@ msgstr "Sampul abu-abu, halus seperti anjing laut."
 #. data/fish.json: medgarupa.lore
 msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
 msgstr "Kerapu sebesar beruang duduk di gua karangnya dan membuka mulut, dan airnya langsung masuk. Penyelam juga."
+
+#, c-format
+msgid "A Half-Cruro in %s takes Zico's parcel, checks the knots and nods."
+msgstr ""
 
 #. data/junk.json: junk_cut_bait.lore (a line about it)
 msgid "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts."
@@ -591,6 +602,10 @@ msgstr "Kawanan Monica"
 msgid "A Month Out"
 msgstr "Sebulan di luar"
 
+#. data/road_events.json: half_cruro_runaway.text (an event on the road; kid friendly, plain words)
+msgid "A muddy Cruro ducks behind Sinoi and holds up a wet page: \"Zico. Sanbi.\" Hunters come grunting up the path."
+msgstr ""
+
 #, c-format
 msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
 msgstr "Tidur siang sepanjang hari: bangun saat Monnalow dengan %d%% energi, lalu memancing malam ini."
@@ -663,6 +678,10 @@ msgstr "Semalam di jalan di bawah bintang."
 #. data/restaurants.json: lonllow_breadcake.about (what the dish is)
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "Kue roti yang tidak terlalu manis, sebesar dua kepalan tangan."
+
+#, c-format
+msgid "A parcel for %s"
+msgstr ""
 
 #. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
 msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
@@ -809,6 +828,10 @@ msgstr "Seorang petualang Safir mengamati Sinoi lama sekali, lalu berlalu. Orang
 #. data/road_events.json: black_sapphires.title (an event on the road; kid friendly, plain words)
 msgid "A Sapphire's stare"
 msgstr "Tatapan seorang Safir"
+
+#. data/city_points.json: services.guild.line (what a spot of the town is for, on its card in the city view)
+msgid "A second start for Cruros who left the swamp."
+msgstr ""
 
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "Naluri untuk masalah di jalan: pertama berapa banyak yang menunggu, lalu apa itu, lalu cara menyelinap melewatinya."
@@ -1811,6 +1834,9 @@ msgstr "Topi-topi biru mengendap di sekitar kemah Sinoi dalam gelap, mengincar b
 msgid "Blueprint map"
 msgstr "Peta cetak biru"
 
+msgid "boat ok for you now!! Kiko say"
+msgstr ""
+
 msgid "Boat paint"
 msgstr "Cat perahu"
 
@@ -1971,6 +1997,10 @@ msgstr "Putus"
 msgid "Bring %s: %s"
 msgstr "Bawa %s: %s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "Bawa naik"
 
@@ -2070,6 +2100,9 @@ msgstr "Beli: %s"
 #. data/junk.json: junk_buzeta.name (junk or treasure from the World Lore)
 msgid "Buzeta"
 msgstr "Buzeta"
+
+msgid "By any way he likes. It takes no room."
+msgstr ""
 
 msgid "by day"
 msgstr "siang hari"
@@ -2774,6 +2807,9 @@ msgstr "Cruro Swamps dan Shared Delta"
 msgid "Cruro tooth"
 msgstr "Gigi Cruro"
 
+msgid "Cruros can't speak, so the guild writes. Zico does the hellos."
+msgstr ""
+
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "Cruro tidak bisa bicara, tapi yang ini bisa menulis. Penawaran hari ini, dari bukunya:"
 
@@ -2938,6 +2974,11 @@ msgstr "%d ikan dalam %d hari bulan ini"
 #, c-format
 msgid "+%d fish sense"
 msgstr "+%d insting ikan"
+
+#, c-format
+msgid "%d fish, any kind but Hash. No greens."
+msgid_plural "%d fish, any kind but Hash. No greens."
+msgstr[0] ""
 
 #, c-format
 msgid "%d frame"
@@ -3275,6 +3316,9 @@ msgstr "Kesulitan"
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr "Kesulitan %d/10 - %s"
+
+msgid "Dinner for the newcomers"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
@@ -3796,6 +3840,9 @@ msgstr "Piala Pendakian Air Terjun"
 msgid "Falls, river"
 msgstr "Air terjun, sungai"
 
+msgid "Family price. A bunk every night."
+msgstr ""
+
 #. data/access.json: captions (Sound cues on screen, the fanfare sound)
 msgid "Fanfare"
 msgstr "Fanfare"
@@ -4288,6 +4335,9 @@ msgstr "Forway mengambil %d%% dari setiap penjualan sampai pinjaman lunas"
 msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
 msgstr "Forway mengambil %d%% dari semua yang kamu jual atau serahkan sampai pinjaman lunas. Bayar di kedutaan Forway mana saja."
 
+msgid "Forway took its share."
+msgstr ""
+
 msgid "Forway's cut"
 msgstr "Bagian Forway"
 
@@ -4461,6 +4511,9 @@ msgstr "Telur Winga segar diasinkan setahun dengan bumbu khas Wingarest."
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
 msgstr "Bola Ikan Goreng"
+
+msgid "Friends of the guild only."
+msgstr ""
 
 #, c-format
 msgid "From %s to %s"
@@ -4760,6 +4813,7 @@ msgstr "Pergi memancing: %s"
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
+#. data/city_points.json: services.guild.go (the button that goes in there)
 #. data/city_points.json: services.styles.go (the button that goes in there)
 #. data/city_points.json: services.science.go (the button that goes in there)
 #. data/city_points.json: services.festival.go (the button that goes in there)
@@ -4867,6 +4921,12 @@ msgstr "Pompa bagus!"
 
 msgid "Good reads"
 msgstr "Bacaan tepat"
+
+msgid "Good turns"
+msgstr ""
+
+msgid "Good turns at their house in Sanbi, and helping a Cruro who left the swamp, make friends. Friends ride on the guild's own boat."
+msgstr ""
 
 msgid "Goods"
 msgstr "Barang"
@@ -5046,6 +5106,9 @@ msgstr "Penjaga yang memancing"
 msgid "Guests of the house only."
 msgstr "Khusus tamu rumah ini."
 
+msgid "Guild"
+msgstr ""
+
 msgid "Gulp!"
 msgstr "Teguk!"
 
@@ -5095,6 +5158,13 @@ msgstr ""
 msgid "Half-Cruro Guest Hut"
 msgstr "Pondok Tamu Half-Cruro"
 
+msgid "Half-Cruro guild"
+msgstr ""
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Half-Cruros"
+msgstr ""
+
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
 msgstr "Ikan setengah dimakan"
@@ -5138,8 +5208,16 @@ msgstr "Serahkan"
 msgid "Hand over"
 msgstr "Serahkan"
 
+#, c-format
+msgid "Handed over for %s."
+msgstr ""
+
 msgid "Handed over. She'll have new requests next month."
 msgstr "Sudah diserahkan. Bulan depan dia punya permintaan baru."
+
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
 
 #. data/achievements.json: handmade.name
 msgid "Handmade"
@@ -5428,6 +5506,9 @@ msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] "Dia memancing selama %d hari."
 
+msgid "He hands it over when he gets there."
+msgstr ""
+
 msgid "He has no Steen left: buy some at a market."
 msgstr "Steen-nya habis: beli di pasar."
 
@@ -5518,6 +5599,12 @@ msgstr "Di sini"
 
 msgid "Here it comes…"
 msgstr "Ini dia datang…"
+
+msgid "hi again! more things pls"
+msgstr ""
+
+msgid "hi! you fish man. we need things"
+msgstr ""
 
 msgid "Hidden achievement"
 msgstr "Pencapaian tersembunyi"
@@ -5920,6 +6007,9 @@ msgstr "Masuk!"
 msgid "Ink sketch map"
 msgstr "Peta sketsa tinta"
 
+msgid "Ink, a feather or an old journal, for a newcomer who can't speak. The market sells Black Ink."
+msgstr ""
+
 msgid "< Inn"
 msgstr "< Penginapan"
 
@@ -6092,6 +6182,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "Hari ini dia masih mau makan %d ikan lagi. Makin bagus ikannya, makin mungkin dia membalas."
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "Ia melesat! Tarik menjauh"
 
@@ -6103,6 +6197,10 @@ msgstr "Dia sudah kenyang. Dia berguling telentang minta digosok perutnya. Mungk
 
 msgid "It's gone for good."
 msgstr "Foto ini hilang selamanya."
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "Sekarang ada di misimu."
@@ -6315,6 +6413,12 @@ msgstr "Yang bagus ke atas, sisanya ke bawah"
 
 msgid "Kept!"
 msgstr "Disimpan!"
+
+msgid "Kiko and Zico's house for Cruros who left the swamp. They always need something, and they remember who helps."
+msgstr ""
+
+msgid "Kiko left the swamp and started the guild for every Cruro who wants another life. They come with nothing, not even a name."
+msgstr ""
 
 #, c-format
 msgid "Kind: %s"
@@ -6855,6 +6959,9 @@ msgstr "Buat sesuatu dari sampah yang ikut naik di kail: tali, tinta, umpan, cin
 msgid "Makes her happier: +%d."
 msgstr "Membuatnya lebih senang: +%d."
 
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
+
 msgid "< Map"
 msgstr "< Peta"
 
@@ -7300,6 +7407,9 @@ msgstr "Tampilan baru, dibayar dengan bola. Tidak memakan tempat di ransel, dan 
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "Penginapan Nama Baru"
+
+msgid "New ones every Freeday. They pay the market's price."
+msgstr ""
 
 #, c-format
 msgid "New record! The biggest %s at %s."
@@ -8004,6 +8114,9 @@ msgstr "Hanya joran berat Sapphire yang sanggup menahan ikan legenda."
 msgid "only at %s"
 msgstr "hanya di %s"
 
+msgid "Only between Sanbi, Cruro and Tastyleaf, both ways. Pick it on the world map."
+msgstr ""
+
 msgid "Only by a fire on the road, or in a town."
 msgstr "Hanya di api di jalan, atau di kota."
 
@@ -8198,6 +8311,9 @@ msgstr "AYAH!"
 
 msgid "Papa?"
 msgstr "Ayah?"
+
+msgid "Parcel delivered"
+msgstr ""
 
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
@@ -8411,6 +8527,9 @@ msgstr "Gambar disimpan."
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Sematkan misi untuk melacaknya: yang kamu lacak muncul di peta dunia dan saat memancing. Tidak ada yang wajib di sini, dan tidak ada yang kedaluwarsa."
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Tombol karang merah muda dengan pasir di sudut-sudutnya, dari kepulauan."
@@ -8422,6 +8541,9 @@ msgstr "Karang merah muda di sekeliling kotak pertarungan."
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "Winga merah muda"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -8516,6 +8638,14 @@ msgstr "LCD saku"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: My pockets are heavy today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pock’ts’heavy’ today’"
 msgstr "Ko’cek’be’rat’ha’ri’i’ni’"
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point at the Cruro: they pay"
+msgstr ""
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point the hunters the wrong way"
+msgstr ""
 
 msgid "Pose"
 msgstr "Pose"
@@ -9312,6 +9442,10 @@ msgstr "%s bilang tidak."
 #, c-format
 msgid "%s Steen sellers"
 msgstr "Penjual Steen %s"
+
+#, c-format
+msgid "%s to %s"
+msgstr ""
 
 #, c-format
 msgid "%s today"
@@ -10484,6 +10618,9 @@ msgstr "Sesuatu yang jauh lebih besar dari perahu naik dari kedalaman."
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Ada sesuatu yang siap diambil di kedutaan Forway."
 
+msgid "Something to write with"
+msgstr ""
+
 #. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
 msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
 msgstr "Sesuatu dua kali lebih besar dari ikan mana pun mengitari perahu, bercahaya samar. Ikan Hash: ia menabrak lambung perahu, lagi dan lagi."
@@ -10625,6 +10762,10 @@ msgstr "Menginap di Penginapan Sapphire."
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "Menginap di api unggun mereka malam ini"
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Stay out of it"
+msgstr ""
 
 #, c-format
 msgid "Stay: %s"
@@ -11031,6 +11172,9 @@ msgstr "Bawa pulang: %s"
 
 msgid "Take care of Itanema on the go!"
 msgstr "Rawat Itanema walau sedang dalam perjalanan!"
+
+msgid "Take it"
+msgstr ""
 
 msgid "Take It Apart"
 msgstr "Bongkar"
@@ -11586,7 +11730,13 @@ msgstr "Cahaya menunjukkan di mana ikan dibelokkan cahaya, bukan di mana ia sebe
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "Penjaga sudah mendengar ancaman para rentenir. Forway bisa meminjamkan kekurangan uangmu untuk membayar mereka."
 
-msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgid "The guild"
+msgstr ""
+
+msgid "The guild's own boat, with a crew the swamp lets by."
+msgstr ""
+
+msgid "The Half-Cruros"
 msgstr ""
 
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
@@ -11716,6 +11866,9 @@ msgstr "Api unggun para pedagang (gratis)"
 msgid "The merchants' offer"
 msgstr "Tawaran para pedagang"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "Ikan terbanyak dalam sehari menang."
 
@@ -11789,6 +11942,10 @@ msgstr "Simpanan yang kamu bawa menggantikan yang ini. Ekspor salinan dulu jika 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Kawanan melompat di samping perahu. Usap melewatinya untuk menyerok yang melompat ke jaring, dan isi meteran untuk mendapat yang besar. Angkat jarimu sebelum menyentuh yang berduri."
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
@@ -12010,6 +12167,9 @@ msgstr "Peta dunia di atas perkamen hangus, terbakar di tepinya."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "Hal terburuk di Danau Hangat, pada malam hari. Sengatannya datang lebih cepat, dan dia tak pernah lelah."
 
+msgid "Their boat is open to him."
+msgstr ""
+
 msgid "Their shot..."
 msgstr "Giliran mereka..."
 
@@ -12030,9 +12190,6 @@ msgstr "Tidak ada tempat di ransel."
 
 msgid "There's no toy store here."
 msgstr "Tidak ada toko mainan di sini."
-
-msgid "They know every channel."
-msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13235,6 +13392,9 @@ msgstr "Ucapkan semoga beruntung dan lanjut"
 msgid "With it"
 msgstr "Dengan ini"
 
+msgid "With you"
+msgstr ""
+
 #. data/steen.json: stages.withdrawn.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Withdrawn"
 msgstr "Sakau"
@@ -13432,6 +13592,9 @@ msgstr "Kamu bisa membaca semuanya gratis di situs resmi! Kalau mau mendukung se
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "Kamu tidak menangkap Selazara, kamu menangkap mantelnya. Penjahit Forway tetap membayar."
 
+msgid "you family. cheap boat"
+msgstr ""
+
 msgid "You have it"
 msgstr "Kamu sudah punya"
 
@@ -13569,6 +13732,13 @@ msgstr "Mata Zanfuku, dikeringkan dan digiling menjadi gel nari oleh Toko Gel Na
 msgid "Zico Half-Cruro says hi!"
 msgstr "Zico Half-Cruro menyapa!"
 
+#, c-format
+msgid "Zico holds up his notebook: \"%s\""
+msgstr ""
+
+msgid "Zico nods. Kiko doesn't, yet."
+msgstr ""
+
 #. data/itanema.json: gifts.zico_gift.name
 msgid "Zico's gift"
 msgstr "Hadiah Zico"
@@ -13652,6 +13822,9 @@ msgstr "~9pm - ~10:30pm"
 #. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
 msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
 msgstr "Seri “A Husband Out of This World” © dan ™ Deovandski Skibinski Junior."
+
+msgid "+♥ The Half-Cruros like Sinoi more."
+msgstr ""
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

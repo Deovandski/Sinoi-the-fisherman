@@ -19,6 +19,8 @@ func _init() -> void:
 	_test_requests()
 	_test_hand_over()
 	_test_forrday()
+	_test_quest()
+	_test_quest_ends()
 	_check(SaveManagerScript.VERSION >= 61, "the save knows the scientist (version 61)")
 	if _failures == 0:
 		print("SCIENTIST OK")
@@ -149,6 +151,88 @@ func _test_forrday() -> void:
 	while not VrakiDate.is_rest_day(day):
 		day += 1
 	_check(not Science.open_on(day) and Science.open_on(day + 1), "closed on Forrday (Deovandski: \"Yes\")")
+
+
+## Pinned as a quest (Deovandski, 2026-12-26): it says what she wants and how
+## much of it he carries, and handing it over finishes it.
+func _test_quest() -> void:
+	var save := _quest_save()
+	var requests := Science.requests(save)
+	var r: Dictionary = requests[0]
+	_check(Science.quest_of(save, r).is_empty(), "a request isn't a quest by itself")
+	var id := Science.add_quest(save, r)
+	var q := Quests.find(save, id)
+	_check(bool(q.tracked) and not bool(q.news), "pinned: a tracked quest, with no gold dot for his own press")
+	_check(Science.add_quest(save, r) == id and Quests.list(save).size() == 1, "pinned twice, it's one quest")
+	var all := 0
+	for it in r.items:
+		all += int(it.count)
+	var v := Quests.view(save, q)
+	_check(r.items.all(func(it): return Science.item_name(str(it.id)) in str(v.title)), "its title names what she wants (%s)" % v.title)
+	_check(v.progress == [0, all] and str(v.text).count("%s") == (v.amounts as Array).size(), "nothing carried yet (%s)" % str(v.progress))
+	var bag := Bags.backpack(save.play)
+	bag.size = Vector2i(14, 16)
+	_carry(bag, str(r.items[0].id), int(r.items[0].count) + 1)
+	_check(Science.carried(bag, str(r.items[0].id)).size() == int(r.items[0].count) + 1, "one more than she asks for fits")
+	save.play.backpack = bag.to_dict()
+	save.play.bag = str(Bags.all().back().id)
+	_check(int(Quests.view(save, q).progress[0]) == int(r.items[0].count), "more than she asks for doesn't count (%s)" % str(Quests.view(save, q).progress))
+	for it in (r.items as Array).slice(1):
+		_carry(bag, str(it.id), int(it.count))
+	save.play.backpack = bag.to_dict()
+	v = Quests.view(save, q)
+	_check(v.progress == [all, all] and str(q.state) == Quests.OPEN, "all of it carried: full, and still open until she has it (%s)" % str(v.progress))
+	var got := Science.hand_over(save, bag, r)
+	_check(str(q.state) == Quests.DONE and not bool(q.tracked) and int(q.paid) == int(got.kept), "handed over: done, off the map, with what she paid")
+	_check(Science.add_quest(save, r) == -1, "a request handed over can't become a quest")
+	_check(Science.hand_over(save, bag, requests[1]).is_empty() and Science.quest_of(save, requests[1]).is_empty(), "the other requests stay as they were")
+	# Five tracked already: a quest all the same, waiting in the Journal.
+	for a in Quests.achievements_open(save).slice(0, Quests.MAX_TRACKED):
+		Quests.add_achievement(save, str(a.id))
+	var sixth := Science.add_quest(save, requests[1])
+	_check(sixth > 0 and not bool(Quests.find(save, sixth).tracked), "with five tracked, it's a quest but not tracked")
+
+
+## It lasts until her last open day of the month, then it's over.
+func _test_quest_ends() -> void:
+	var save := _quest_save()
+	var day := int(save.play.day)
+	var last := Science.last_day(day)
+	_check(Science.month_key(last) == Science.month_key(day) and Science.open_on(last), "its last day is in the month, and she's open")
+	var after := last + 1
+	while Science.month_key(after) == Science.month_key(day):
+		_check(not Science.open_on(after), "she's closed every day after it, to the month's end")
+		after += 1
+	var forrday_ends := 0
+	for m in range(1, 1200):
+		if Science.month_key(m) != Science.month_key(m + 1):
+			_check(Science.last_day(m) <= m and Science.open_on(Science.last_day(m)), "month ending on day %d has a last open day" % m)
+			forrday_ends += 1 if VrakiDate.is_rest_day(m) else 0
+	print("  months ending on Forrday: %d" % forrday_ends)
+	var r: Dictionary = Science.requests(save)[0]
+	var q := Quests.find(save, Science.add_quest(save, r))
+	save.play.day = last
+	Quests.refresh(save)
+	_check(str(q.state) == Quests.OPEN, "still open on its last day")
+	save.play.day = last + 1
+	Quests.refresh(save)
+	_check(str(q.state) == Quests.FAILED and not bool(q.tracked) and bool(q.news), "the day after, it's over, and the Journal says so")
+	_check(str(Quests.view(save, q).title) != "" and not "%s" in str(Quests.view(save, q).text), "and it still reads")
+
+
+func _quest_save() -> Dictionary:
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.play.quests.intro = {"stage": IntroQuests.stages().size(), "end": true}
+	save.play.day = 30
+	while VrakiDate.is_rest_day(int(save.play.day)):
+		save.play.day += 1
+	return save
+
+
+func _carry(bag: Backpack, id: String, n: int) -> void:
+	for i in n:
+		var p := bag.add_to_hand(id, 0, {"fish": id, "quality": 0, "size_cm": 10.0, "value": 10, "place": "Forway"})
+		bag.place(p, bag.first_fit(p))
 
 
 func _check(ok: bool, what: String) -> void:

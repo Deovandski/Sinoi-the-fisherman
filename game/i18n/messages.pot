@@ -172,6 +172,10 @@ msgstr ""
 msgid "A bundle: 1 day"
 msgstr ""
 
+#: scripts/map/half_cruros.gd
+msgid "A bunk every night. A crew the swamp knows."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "A bunk every night. An escort."
 msgstr ""
@@ -210,6 +214,10 @@ msgstr ""
 
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
+msgstr ""
+
+#. data/road_events.json: half_cruro_runaway.title (an event on the road; kid friendly, plain words)
+msgid "A Cruro on the run"
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -403,6 +411,11 @@ msgstr ""
 
 #. data/fish.json: medgarupa.lore
 msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
+msgstr ""
+
+#: scripts/ui/guild_parcel_panel.gd
+#, c-format
+msgid "A Half-Cruro in %s takes Zico's parcel, checks the knots and nods."
 msgstr ""
 
 #. data/junk.json: junk_cut_bait.lore (a line about it)
@@ -648,6 +661,10 @@ msgstr ""
 msgid "A Month Out"
 msgstr ""
 
+#. data/road_events.json: half_cruro_runaway.text (an event on the road; kid friendly, plain words)
+msgid "A muddy Cruro ducks behind Sinoi and holds up a wet page: \"Zico. Sanbi.\" Hunters come grunting up the path."
+msgstr ""
+
 #: scripts/inn_screen.gd
 #, c-format
 msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
@@ -739,6 +756,11 @@ msgstr ""
 
 #. data/restaurants.json: lonllow_breadcake.about (what the dish is)
 msgid "A not-too-sweet breadcake the size of two fists."
+msgstr ""
+
+#: scripts/guild_screen.gd
+#, c-format
+msgid "A parcel for %s"
 msgstr ""
 
 #. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
@@ -893,6 +915,10 @@ msgstr ""
 
 #. data/road_events.json: black_sapphires.title (an event on the road; kid friendly, plain words)
 msgid "A Sapphire's stare"
+msgstr ""
+
+#. data/city_points.json: services.guild.line (what a spot of the town is for, on its card in the city view)
+msgid "A second start for Cruros who left the swamp."
 msgstr ""
 
 #: scripts/sinoi_screen.gd
@@ -2073,11 +2099,16 @@ msgstr ""
 msgid "Blueprint map"
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "boat ok for you now!! Kiko say"
+msgstr ""
+
 #: scripts/map/styles.gd
 msgid "Boat paint"
 msgstr ""
 
 #: scripts/art/asset_catalog.gd
+#: scripts/guild_screen.gd
 msgid "Boats"
 msgstr ""
 
@@ -2249,6 +2280,11 @@ msgstr ""
 msgid "Bring %s: %s"
 msgstr ""
 
+#: scripts/map/science.gd
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 #: scripts/fight/modes/down_and_back.gd
 msgid "Bring it up"
 msgstr ""
@@ -2368,6 +2404,10 @@ msgstr ""
 
 #. data/junk.json: junk_buzeta.name (junk or treasure from the World Lore)
 msgid "Buzeta"
+msgstr ""
+
+#: scripts/guild_screen.gd
+msgid "By any way he likes. It takes no room."
 msgstr ""
 
 #: scripts/skills.gd
@@ -3177,6 +3217,10 @@ msgstr ""
 msgid "Cruro tooth"
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "Cruros can't speak, so the guild writes. Zico does the hellos."
+msgstr ""
+
 #: scripts/barter_screen.gd
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr ""
@@ -3330,6 +3374,7 @@ msgid_plural "%d days to go."
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/guild_screen.gd
 #: scripts/play_map.gd
 #, c-format
 msgid "%d day."
@@ -3392,6 +3437,13 @@ msgstr ""
 #, c-format
 msgid "+%d fish sense"
 msgstr ""
+
+#: scripts/guild_screen.gd
+#, c-format
+msgid "%d fish, any kind but Hash. No greens."
+msgid_plural "%d fish, any kind but Hash. No greens."
+msgstr[0] ""
+msgstr[1] ""
 
 #: scripts/assets_screen.gd
 #, c-format
@@ -3822,6 +3874,10 @@ msgstr ""
 msgid "Difficulty %d/10 - %s"
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "Dinner for the newcomers"
+msgstr ""
+
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
 msgstr ""
@@ -3865,6 +3921,7 @@ msgstr ""
 
 #: scripts/backpack/pack_overlay.gd
 #: scripts/barter_screen.gd
+#: scripts/guild_screen.gd
 #: scripts/ui/controls_panel.gd
 msgid "Done"
 msgstr ""
@@ -4431,6 +4488,10 @@ msgstr ""
 
 #. data/places.json: Waterfall.water
 msgid "Falls, river"
+msgstr ""
+
+#: scripts/map/half_cruros.gd
+msgid "Family price. A bunk every night."
 msgstr ""
 
 #. data/access.json: captions (Sound cues on screen, the fanfare sound)
@@ -5012,6 +5073,10 @@ msgstr ""
 msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "Forway took its share."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "Forway's cut"
 msgstr ""
@@ -5205,6 +5270,10 @@ msgstr ""
 
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
+msgstr ""
+
+#: scripts/map/half_cruros.gd
+msgid "Friends of the guild only."
 msgstr ""
 
 #: scripts/ui/trip_review_card.gd
@@ -5540,6 +5609,7 @@ msgstr ""
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
+#. data/city_points.json: services.guild.go (the button that goes in there)
 #. data/city_points.json: services.styles.go (the button that goes in there)
 #. data/city_points.json: services.science.go (the button that goes in there)
 #. data/city_points.json: services.festival.go (the button that goes in there)
@@ -5666,6 +5736,14 @@ msgstr ""
 
 #: scripts/water_test.gd
 msgid "Good reads"
+msgstr ""
+
+#: scripts/guild_screen.gd
+msgid "Good turns"
+msgstr ""
+
+#: scripts/map/factions.gd
+msgid "Good turns at their house in Sanbi, and helping a Cruro who left the swamp, make friends. Friends ride on the guild's own boat."
 msgstr ""
 
 #: scripts/ui/goods_shop_panel.gd
@@ -5867,6 +5945,10 @@ msgstr ""
 msgid "Guests of the house only."
 msgstr ""
 
+#: scripts/city/town_services.gd
+msgid "Guild"
+msgstr ""
+
 #: scripts/fight/modes/bone_sack.gd
 msgid "Gulp!"
 msgstr ""
@@ -5919,6 +6001,16 @@ msgstr ""
 msgid "Half-Cruro Guest Hut"
 msgstr ""
 
+#: scripts/city/town_services.gd
+#: scripts/guild_screen.gd
+#: scripts/ui/explainers.gd
+msgid "Half-Cruro guild"
+msgstr ""
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Half-Cruros"
+msgstr ""
+
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
 msgstr ""
@@ -5965,12 +6057,23 @@ msgstr[1] ""
 msgid "Hand it over"
 msgstr ""
 
+#: scripts/guild_screen.gd
 #: scripts/ui/scientist_panel.gd
 msgid "Hand over"
 msgstr ""
 
+#: scripts/guild_screen.gd
+#, c-format
+msgid "Handed over for %s."
+msgstr ""
+
 #: scripts/ui/scientist_panel.gd
 msgid "Handed over. She'll have new requests next month."
+msgstr ""
+
+#: scripts/map/science.gd
+#, c-format
+msgid "Handed over: she paid you %s."
 msgstr ""
 
 #. data/achievements.json: handmade.name
@@ -6254,6 +6357,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: scripts/barter_screen.gd
+#: scripts/guild_screen.gd
 #, c-format
 msgid "Have %s/%d"
 msgstr ""
@@ -6289,6 +6393,10 @@ msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] ""
 msgstr[1] ""
+
+#: scripts/guild_screen.gd
+msgid "He hands it over when he gets there."
+msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "He has no Steen left: buy some at a market."
@@ -6397,6 +6505,14 @@ msgstr ""
 
 #: scripts/fight/modes/bow_to_it.gd
 msgid "Here it comes…"
+msgstr ""
+
+#: scripts/guild_screen.gd
+msgid "hi again! more things pls"
+msgstr ""
+
+#: scripts/guild_screen.gd
+msgid "hi! you fish man. we need things"
 msgstr ""
 
 #: scripts/achievements_screen.gd
@@ -6881,6 +6997,10 @@ msgstr ""
 msgid "Ink sketch map"
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "Ink, a feather or an old journal, for a newcomer who can't speak. The market sells Black Ink."
+msgstr ""
+
 #: scripts/tavern_screen.gd
 msgid "< Inn"
 msgstr ""
@@ -7095,6 +7215,11 @@ msgid_plural "It will eat %d more fish today. The better the fish, the likelier 
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/map/science.gd
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 #: scripts/fight/modes/off_the_rocks.gd
 msgid "It's bolting! Pull away"
 msgstr ""
@@ -7109,6 +7234,11 @@ msgstr ""
 
 #: scripts/album_screen.gd
 msgid "It's gone for good."
+msgstr ""
+
+#: scripts/ui/scientist_panel.gd
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
@@ -7370,6 +7500,14 @@ msgstr ""
 
 #: scripts/fight/modes/run_line.gd
 msgid "Kept!"
+msgstr ""
+
+#: scripts/ui/explainers.gd
+msgid "Kiko and Zico's house for Cruros who left the swamp. They always need something, and they remember who helps."
+msgstr ""
+
+#: scripts/guild_screen.gd
+msgid "Kiko left the swamp and started the guild for every Cruro who wants another life. They come with nothing, not even a name."
 msgstr ""
 
 #: scripts/road_test.gd
@@ -7996,11 +8134,16 @@ msgstr ""
 msgid "Makes her happier: +%d."
 msgstr ""
 
+#: scripts/ui/scientist_panel.gd
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
+
 #: scripts/barter_screen.gd
 #: scripts/boat_chart.gd
 #: scripts/calendar_screen.gd
 #: scripts/festival_screen.gd
 #: scripts/fish_ball_screen.gd
+#: scripts/guild_screen.gd
 #: scripts/inn_screen.gd
 #: scripts/lighthouse_screen.gd
 #: scripts/market_screen.gd
@@ -8551,6 +8694,10 @@ msgstr ""
 
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
+msgstr ""
+
+#: scripts/guild_screen.gd
+msgid "New ones every Freeday. They pay the market's price."
 msgstr ""
 
 #: scripts/journal.gd
@@ -9200,6 +9347,7 @@ msgstr ""
 #: scripts/trip_screen.gd
 #: scripts/ui/competition_panel.gd
 #: scripts/ui/explain_dialog.gd
+#: scripts/ui/guild_parcel_panel.gd
 #: scripts/ui/pointer_tip.gd
 #: scripts/ui/rumour_card.gd
 #: scripts/ui/trip_review_card.gd
@@ -9424,6 +9572,10 @@ msgstr ""
 #: scripts/skills.gd
 #, c-format
 msgid "only at %s"
+msgstr ""
+
+#: scripts/guild_screen.gd
+msgid "Only between Sanbi, Cruro and Tastyleaf, both ways. Pick it on the world map."
 msgstr ""
 
 #: scripts/ui/craft_panel.gd
@@ -9651,6 +9803,10 @@ msgstr ""
 
 #: scripts/itanema.gd
 msgid "Papa?"
+msgstr ""
+
+#: scripts/ui/guild_parcel_panel.gd
+msgid "Parcel delivered"
 msgstr ""
 
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
@@ -9905,6 +10061,10 @@ msgstr ""
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr ""
 
+#: scripts/ui/scientist_panel.gd
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr ""
@@ -9915,6 +10075,10 @@ msgstr ""
 
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
+msgstr ""
+
+#: scripts/ui/scientist_panel.gd
+msgid "Pinned as a quest"
 msgstr ""
 
 #. data/fish.json: piraspa.name
@@ -10022,6 +10186,14 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: My pockets are heavy today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pock’ts’heavy’ today’"
+msgstr ""
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point at the Cruro: they pay"
+msgstr ""
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point the hunters the wrong way"
 msgstr ""
 
 #: scripts/photo_screen.gd
@@ -10965,6 +11137,11 @@ msgstr ""
 msgid "%s Steen sellers"
 msgstr ""
 
+#: scripts/guild_screen.gd
+#, c-format
+msgid "%s to %s"
+msgstr ""
+
 #: scripts/map/map_fish.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
@@ -10977,6 +11154,7 @@ msgstr ""
 msgid "%s waits at the %s embassy."
 msgstr ""
 
+#: scripts/map/science.gd
 #: scripts/trip_screen.gd
 #: scripts/ui/bait_panel.gd
 #: scripts/ui/scientist_panel.gd
@@ -12375,6 +12553,10 @@ msgstr ""
 msgid "Something is ready to collect at a Forway embassy."
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "Something to write with"
+msgstr ""
+
 #. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
 msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
 msgstr ""
@@ -12539,6 +12721,10 @@ msgstr ""
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
+msgstr ""
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Stay out of it"
 msgstr ""
 
 #: scripts/inn_screen.gd
@@ -13008,6 +13194,10 @@ msgstr ""
 
 #: scripts/play_map.gd
 msgid "Take care of Itanema on the go!"
+msgstr ""
+
+#: scripts/guild_screen.gd
+msgid "Take it"
 msgstr ""
 
 #: scripts/ui/craft_panel.gd
@@ -13646,8 +13836,16 @@ msgstr ""
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "The guild"
+msgstr ""
+
 #: scripts/play_map.gd
-msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgid "The guild's own boat, with a crew the swamp lets by."
+msgstr ""
+
+#: scripts/map/factions.gd
+msgid "The Half-Cruros"
 msgstr ""
 
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
@@ -13803,6 +14001,10 @@ msgstr ""
 msgid "The merchants' offer"
 msgstr ""
 
+#: scripts/map/science.gd
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 #: scripts/map/competitions.gd
 msgid "The most fish in the day wins."
 msgstr ""
@@ -13884,6 +14086,11 @@ msgstr ""
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
+msgstr ""
+
+#: scripts/map/science.gd
+#, c-format
+msgid "The scientist wants %s"
 msgstr ""
 
 #. data/water_map.json: S2.where
@@ -14140,6 +14347,10 @@ msgstr ""
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "Their boat is open to him."
+msgstr ""
+
 #: scripts/fight/modes/stealball.gd
 msgid "Their shot..."
 msgstr ""
@@ -14168,10 +14379,6 @@ msgstr ""
 
 #: scripts/ui/itanema_panel.gd
 msgid "There's no toy store here."
-msgstr ""
-
-#: scripts/play_map.gd
-msgid "They know every channel."
 msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
@@ -15570,6 +15777,10 @@ msgstr ""
 msgid "With it"
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "With you"
+msgstr ""
+
 #. data/steen.json: stages.withdrawn.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Withdrawn"
 msgstr ""
@@ -15798,6 +16009,10 @@ msgstr ""
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr ""
 
+#: scripts/guild_screen.gd
+msgid "you family. cheap boat"
+msgstr ""
+
 #: scripts/barter_screen.gd
 msgid "You have it"
 msgstr ""
@@ -15976,6 +16191,15 @@ msgstr ""
 msgid "Zico Half-Cruro says hi!"
 msgstr ""
 
+#: scripts/guild_screen.gd
+#, c-format
+msgid "Zico holds up his notebook: \"%s\""
+msgstr ""
+
+#: scripts/map/half_cruros.gd
+msgid "Zico nods. Kiko doesn't, yet."
+msgstr ""
+
 #. data/itanema.json: gifts.zico_gift.name
 msgid "Zico's gift"
 msgstr ""
@@ -16062,6 +16286,11 @@ msgstr ""
 
 #. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
 msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
+msgstr ""
+
+#: scripts/guild_screen.gd
+#: scripts/ui/guild_parcel_panel.gd
+msgid "+♥ The Half-Cruros like Sinoi more."
 msgstr ""
 
 #: scripts/market_screen.gd

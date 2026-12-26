@@ -30,6 +30,8 @@ extends RefCounted
 ##   (#828, the road half of #728): its legends bite more often there until
 ##   "until"; done when that legend is landed there, failed when the word
 ##   goes cold.
+## - "science": a request of Forway's scientist the player made a quest at her
+##   table (Science): done when it's handed over, failed when its month ends.
 ##
 ##   Quests.add_achievement(save, "first_bite")
 ##   Quests.track(save, id, true)   # false when MAX_TRACKED are tracked already
@@ -38,9 +40,9 @@ extends RefCounted
 ##
 ## In the save, play.quests: {"list": [{"id", "kind", "state" ("open", "done",
 ## "failed"), "tracked", "news", "day", and the kind's own: "ach", "amount",
-## "due", "back", "fish", "place", "until", "step", "stage", "base"}], "next":
-## the next id, "intro": IntroQuests' own (the stage handed out, the end card
-## shown)}.
+## "due", "back", "fish", "place", "until", "step", "stage", "base", "request",
+## "items", "paid"}], "next": the next id, "intro": IntroQuests' own (the stage
+## handed out, the end card shown)}.
 ##
 ## The intro quest line (the first steps of #840, then Zico's gift and
 ## Itanema's Finger Cakes, #887) is IntroQuests' (data/intro_quests.json):
@@ -183,12 +185,12 @@ static func news_count(save: Dictionary) -> int:
 
 ## Brings the quests up to date: the intro quest line's (IntroQuests), an
 ## achievement that's reached is done, and word of a legend past its days has
-## gone cold.
+## gone cold, like a scientist's request past its month.
 static func refresh(save: Dictionary) -> void:
 	var today := int(save.get("play", {}).get("day", 1))
 	IntroQuests.refresh(save)
 	for q in list(save):
-		if str(q.kind) == "rumour" and str(q.state) == OPEN and today > int(q.get("until", 0)):
+		if str(q.kind) in ["rumour", Science.KIND] and str(q.state) == OPEN and today > int(q.get("until", 0)):
 			q.state = FAILED
 			q.tracked = false
 			q.news = true
@@ -244,8 +246,8 @@ static func achievements_open(save: Dictionary) -> Array:
 ## Every quest there can be, on a fresh copy of the game (Dev Mode › World ›
 ## Journal, #826; Deovandski: "here all possible quests will be active"): a
 ## stranger's contract still out and one kept and waiting (both open), a
-## broken one (to show how it reads), and a step toward every achievement,
-## all open. The player's save is never touched.
+## broken one (to show how it reads), this month's requests of Forway's
+## scientist, and a step toward every achievement, all open. The player's save is never touched.
 static func every_quest(base: Dictionary) -> Dictionary:
 	var save := base.duplicate(true)
 	save.play.quests = {"list": [], "next": 1, "intro": {"stage": IntroQuests.stages().size(), "end": true}}   # the intro line over
@@ -256,6 +258,8 @@ static func every_quest(base: Dictionary) -> Dictionary:
 	find(save, kept).back = 1200
 	var broken := add_contract(save, 25, day + 1)
 	contract_due(save, broken, false, 0)   # and how a broken one reads, under Finished
+	for r in Science.requests(save):   # and this month's requests of the scientist
+		Science.add_quest(save, r)
 	for a in Achievements.all():
 		add_achievement(save, str(a.id))
 	return save
@@ -323,6 +327,8 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 			return IntroQuests.view(save, q)
 		ItanemaWish.KIND:
 			return ItanemaWish.view(save, q)
+		Science.KIND:
+			return Science.view(save, q)
 		"rumour":
 			var fish := FishCatalog.entry(str(q.get("fish", "")))
 			var name := FishCatalog.display_name(fish) if not fish.is_empty() else str(q.get("fish", ""))

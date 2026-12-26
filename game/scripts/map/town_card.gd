@@ -158,7 +158,7 @@ class WayRow extends Button:
 		top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		words.add_child(top)
 		top.add_child(TownStrip.way_name(way, trip))
-		var cost := TownStrip.lock() if Travel.locked(save, way) else TownStrip.price(Travel.price_for(save, trip, way))
+		var cost := TownStrip.fare(save, trip, way)
 		cost.size_flags_horizontal = Control.SIZE_SHRINK_END
 		cost.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		top.add_child(cost)

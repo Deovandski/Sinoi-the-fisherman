@@ -105,7 +105,12 @@ func _draw() -> void:
 				_wagon(cx - 12, ground, f, false, true)
 			_escorts(cx, ground - (4 if water else 0), f, water)
 		"half_cruro":
-			_boat(cx - 10, ground, f, false, false)
+			_boat(cx - 10, ground, f, false, true)
+			for i in 2:   # its crew: green crests, red robes
+				var x := cx - 7.0 + i * 11.0
+				_px(x, ground - 9, Color("3ea65a"), 3, 2)
+				_px(x, ground - 7, Color("4b4c3f"), 3, 2)
+				_px(x, ground - 5, Color("a22633"), 3, 2)
 		"merchant":
 			if water:
 				_boat(cx - 12, ground, f, false, false, true)

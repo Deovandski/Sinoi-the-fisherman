@@ -445,9 +445,9 @@ static func same_road(trip: Dictionary, way_id: String) -> bool:
 
 
 ## True for a way that's shown but not open to him yet: the Half-Cruro
-## guild's boats, until the game has a way to be its friend.
-static func locked(_save: Dictionary, way_id: String) -> bool:
-	return bool(way(way_id).get("locked", false))
+## guild's boats, until he's its friend (HalfCruros).
+static func locked(save: Dictionary, way_id: String) -> bool:
+	return bool(way(way_id).get("guild", false)) and not HalfCruros.friend(save)
 
 
 ## True when the Half-Cruro guild's boats go from `from` to `to`, between the
@@ -497,7 +497,7 @@ static func circles_in(trip: Dictionary, region: String) -> int:
 ## The ways to travel (issue #279, reworked in #282): the Shared Wagon (or
 ## Boat), walking, the Private Wagon with its escort, riding his Egua with or
 ## without an escort, a merchant's free ride, and the Half-Cruro guild's
-## boats (locked). places.json travel.ways.
+## boats (locked until he's its friend). places.json travel.ways.
 const WAYS := ["walk", "shared", "private", "half_cruro", "ride", "ride_escort", "merchant"]
 const DEFAULT_WAY := "shared"
 
@@ -676,7 +676,7 @@ static func extra_night_every(id: String) -> int:
 
 ## What the trip costs Sinoi going `way_id`: the fare times the way's (and,
 ## riding, his Egua's cut: eguas.json), plus the way's per-circle extra (an
-## escort's pay). Issues #279 and #282. Going up or down Waterfall's cliff on
+## escort's pay, the Half-Cruro guild's fare). Issues #279 and #282. Going up or down Waterfall's cliff on
 ## the way, the elevator's fare too (Levels.crossings; on foot he climbs the
 ## Cliff Walk for free, and a merchant's ride is free).
 static func price_for(save: Dictionary, trip: Dictionary, way_id := DEFAULT_WAY) -> int:
@@ -690,7 +690,8 @@ static func price_on_road(save: Dictionary, trip: Dictionary, way_id := DEFAULT_
 	if bool(w.get("egua", false)):
 		fare *= Egua.fare_factor(save)
 	var escort := ForwayEscort.price(trip) if ForwayEscort.booked(save) else 0   # issue #968
-	return roundi(fare) + int(w.get("per_circle", 0)) * int(trip.get("circles", 0)) + escort
+	var each := HalfCruros.per_circle(save) if bool(w.get("guild", false)) else int(w.get("per_circle", 0))
+	return roundi(fare) + each * int(trip.get("circles", 0)) + escort
 
 
 ## The elevators' fares on the trip going `way_id` (0 on foot or with a merchant).

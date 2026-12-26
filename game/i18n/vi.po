@@ -152,6 +152,9 @@ msgstr "Một con Brunto, gia đình nó từng trốn khỏi con thuyền nào 
 msgid "A bundle: 1 day"
 msgstr "Một bó: 1 ngày"
 
+msgid "A bunk every night. A crew the swamp knows."
+msgstr ""
+
 msgid "A bunk every night. An escort."
 msgstr "Có giường mỗi đêm. Có hộ tống."
 
@@ -189,6 +192,10 @@ msgstr "Một chiếc vòng đá lấy từ đáy biển, đeo vào cổ ngườ
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "Bìa sơn xanh biển, viền vàng."
+
+#. data/road_events.json: half_cruro_runaway.title (an event on the road; kid friendly, plain words)
+msgid "A Cruro on the run"
+msgstr ""
 
 msgid "A cup for the craving: steady hands for the rest of the day."
 msgstr "Một chén cho cơn thèm: tay vững suốt phần còn lại của ngày."
@@ -367,6 +374,10 @@ msgstr "Bìa xám, trơn như hải cẩu."
 #. data/fish.json: medgarupa.lore
 msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
 msgstr "Một con cá mú to bằng con gấu ngồi trong hang rạn và há miệng, thế là nước cứ thế chảy vào. Cả thợ lặn cũng vậy."
+
+#, c-format
+msgid "A Half-Cruro in %s takes Zico's parcel, checks the knots and nods."
+msgstr ""
 
 #. data/junk.json: junk_cut_bait.lore (a line about it)
 msgid "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts."
@@ -591,6 +602,10 @@ msgstr "Một đàn Monica"
 msgid "A Month Out"
 msgstr "Một tháng xa nhà"
 
+#. data/road_events.json: half_cruro_runaway.text (an event on the road; kid friendly, plain words)
+msgid "A muddy Cruro ducks behind Sinoi and holds up a wet page: \"Zico. Sanbi.\" Hunters come grunting up the path."
+msgstr ""
+
 #, c-format
 msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
 msgstr "Chợp mắt suốt ngày: thức dậy lúc Monnalow với %d%% năng lượng, rồi câu cá tối nay."
@@ -663,6 +678,10 @@ msgstr "Một đêm trên đường dưới bầu trời sao."
 #. data/restaurants.json: lonllow_breadcake.about (what the dish is)
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "Bánh mì ngọt vừa phải, to bằng hai nắm tay."
+
+#, c-format
+msgid "A parcel for %s"
+msgstr ""
 
 #. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
 msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
@@ -809,6 +828,10 @@ msgstr "Một nhà mạo hiểm Sapphire nhìn Sinoi rất lâu rồi bỏ đi. 
 #. data/road_events.json: black_sapphires.title (an event on the road; kid friendly, plain words)
 msgid "A Sapphire's stare"
 msgstr "Ánh nhìn của một Sapphire"
+
+#. data/city_points.json: services.guild.line (what a spot of the town is for, on its card in the city view)
+msgid "A second start for Cruros who left the swamp."
+msgstr ""
 
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "Linh cảm về rắc rối trên đường: trước là có bao nhiêu, rồi là gì, rồi cách lẻn qua."
@@ -1811,6 +1834,9 @@ msgstr "Những chiếc mũ xanh lảng vảng quanh trại của Sinoi trong b�
 msgid "Blueprint map"
 msgstr "Bản đồ bản vẽ xanh"
 
+msgid "boat ok for you now!! Kiko say"
+msgstr ""
+
 msgid "Boat paint"
 msgstr "Sơn thuyền"
 
@@ -1971,6 +1997,10 @@ msgstr "Đứt"
 msgid "Bring %s: %s"
 msgstr "Mang %s: %s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "Kéo lên"
 
@@ -2070,6 +2100,9 @@ msgstr "Mua: %s"
 #. data/junk.json: junk_buzeta.name (junk or treasure from the World Lore)
 msgid "Buzeta"
 msgstr "Buzeta"
+
+msgid "By any way he likes. It takes no room."
+msgstr ""
 
 msgid "by day"
 msgstr "ban ngày"
@@ -2774,6 +2807,9 @@ msgstr "Cruro Swamps và Shared Delta"
 msgid "Cruro tooth"
 msgstr "Răng Cruro"
 
+msgid "Cruros can't speak, so the guild writes. Zico does the hellos."
+msgstr ""
+
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "Cruro không biết nói, nhưng con này biết viết. Các vụ đổi hôm nay, chép từ sổ của nó:"
 
@@ -2938,6 +2974,11 @@ msgstr "%d con cá trong %d ngày tháng này"
 #, c-format
 msgid "+%d fish sense"
 msgstr "+%d giác quan câu cá"
+
+#, c-format
+msgid "%d fish, any kind but Hash. No greens."
+msgid_plural "%d fish, any kind but Hash. No greens."
+msgstr[0] ""
 
 #, c-format
 msgid "%d frame"
@@ -3275,6 +3316,9 @@ msgstr "Độ khó"
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr "Độ khó %d/10 - %s"
+
+msgid "Dinner for the newcomers"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
@@ -3796,6 +3840,9 @@ msgstr "Cúp Leo Thác"
 msgid "Falls, river"
 msgstr "Thác, sông"
 
+msgid "Family price. A bunk every night."
+msgstr ""
+
 #. data/access.json: captions (Sound cues on screen, the fanfare sound)
 msgid "Fanfare"
 msgstr "Kèn hiệu"
@@ -4288,6 +4335,9 @@ msgstr "Forway lấy %d%% mỗi lần bán cho đến khi trả hết nợ"
 msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
 msgstr "Forway lấy %d%% mọi thứ bạn bán hay nộp cho đến khi trả xong khoản vay. Trả ở bất kỳ đại sứ quán Forway nào."
 
+msgid "Forway took its share."
+msgstr ""
+
 msgid "Forway's cut"
 msgstr "Phần của Forway"
 
@@ -4461,6 +4511,9 @@ msgstr "Trứng Winga tươi ngâm chua một năm với gia vị riêng của W
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
 msgstr "Cá viên chiên"
+
+msgid "Friends of the guild only."
+msgstr ""
 
 #, c-format
 msgid "From %s to %s"
@@ -4760,6 +4813,7 @@ msgstr "Đi câu: %s"
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
+#. data/city_points.json: services.guild.go (the button that goes in there)
 #. data/city_points.json: services.styles.go (the button that goes in there)
 #. data/city_points.json: services.science.go (the button that goes in there)
 #. data/city_points.json: services.festival.go (the button that goes in there)
@@ -4867,6 +4921,12 @@ msgstr "Nâng cần đẹp!"
 
 msgid "Good reads"
 msgstr "Đọc đúng"
+
+msgid "Good turns"
+msgstr ""
+
+msgid "Good turns at their house in Sanbi, and helping a Cruro who left the swamp, make friends. Friends ride on the guild's own boat."
+msgstr ""
 
 msgid "Goods"
 msgstr "Hàng hóa"
@@ -5046,6 +5106,9 @@ msgstr "Lính canh đi câu"
 msgid "Guests of the house only."
 msgstr "Chỉ dành cho khách của nhà."
 
+msgid "Guild"
+msgstr ""
+
 msgid "Gulp!"
 msgstr "Ực!"
 
@@ -5095,6 +5158,13 @@ msgstr ""
 msgid "Half-Cruro Guest Hut"
 msgstr "Chòi khách Half-Cruro"
 
+msgid "Half-Cruro guild"
+msgstr ""
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Half-Cruros"
+msgstr ""
+
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
 msgstr "Cá bị ăn dở"
@@ -5138,8 +5208,16 @@ msgstr "Đưa cho chúng"
 msgid "Hand over"
 msgstr "Giao"
 
+#, c-format
+msgid "Handed over for %s."
+msgstr ""
+
 msgid "Handed over. She'll have new requests next month."
 msgstr "Đã giao. Tháng sau cô ấy sẽ có yêu cầu mới."
+
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
 
 #. data/achievements.json: handmade.name
 msgid "Handmade"
@@ -5428,6 +5506,9 @@ msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] "Ông đã câu cá %d ngày."
 
+msgid "He hands it over when he gets there."
+msgstr ""
+
 msgid "He has no Steen left: buy some at a market."
 msgstr "Anh ấy hết Steen rồi: hãy mua ở chợ."
 
@@ -5518,6 +5599,12 @@ msgstr "Ở đây"
 
 msgid "Here it comes…"
 msgstr "Nó tới kìa…"
+
+msgid "hi again! more things pls"
+msgstr ""
+
+msgid "hi! you fish man. we need things"
+msgstr ""
 
 msgid "Hidden achievement"
 msgstr "Thành tựu ẩn"
@@ -5920,6 +6007,9 @@ msgstr "Vào!"
 msgid "Ink sketch map"
 msgstr "Bản đồ phác họa mực"
 
+msgid "Ink, a feather or an old journal, for a newcomer who can't speak. The market sells Black Ink."
+msgstr ""
+
 msgid "< Inn"
 msgstr "< Quán trọ"
 
@@ -6092,6 +6182,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "Hôm nay nó còn ăn thêm %d con cá. Cá càng ngon, nó càng dễ trả ơn."
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "Nó phóng đi! Kéo ra xa"
 
@@ -6103,6 +6197,10 @@ msgstr "Nó no rồi. Nó lăn ngửa ra đòi gãi bụng. Có lẽ mai nó l�
 
 msgid "It's gone for good."
 msgstr "Ảnh sẽ mất hẳn."
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "Giờ nó nằm trong nhiệm vụ của bạn."
@@ -6315,6 +6413,12 @@ msgstr "Cá tốt lên trên, còn lại xuống nước"
 
 msgid "Kept!"
 msgstr "Giữ lại!"
+
+msgid "Kiko and Zico's house for Cruros who left the swamp. They always need something, and they remember who helps."
+msgstr ""
+
+msgid "Kiko left the swamp and started the guild for every Cruro who wants another life. They come with nothing, not even a name."
+msgstr ""
 
 #, c-format
 msgid "Kind: %s"
@@ -6855,6 +6959,9 @@ msgstr "Làm gì đó từ rác câu lên được: dây thừng, mực, mồi, 
 msgid "Makes her happier: +%d."
 msgstr "Làm bé vui hơn: +%d."
 
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
+
 msgid "< Map"
 msgstr "< Bản đồ"
 
@@ -7300,6 +7407,9 @@ msgstr "Diện mạo mới, trả bằng bi. Không chiếm chỗ trong ba lô, 
 #. data/inns.json: names.Ganyrami.amethyst (an inn's name: write it by sound, as the glossary spells names)
 msgid "New Name Inn"
 msgstr "Quán trọ Tên Mới"
+
+msgid "New ones every Freeday. They pay the market's price."
+msgstr ""
 
 #, c-format
 msgid "New record! The biggest %s at %s."
@@ -8004,6 +8114,9 @@ msgstr "Chỉ cần nặng Sapphire mới giữ nổi cá huyền thoại."
 msgid "only at %s"
 msgstr "chỉ ở %s"
 
+msgid "Only between Sanbi, Cruro and Tastyleaf, both ways. Pick it on the world map."
+msgstr ""
+
 msgid "Only by a fire on the road, or in a town."
 msgstr "Chỉ bên đống lửa trên đường, hoặc trong thị trấn."
 
@@ -8198,6 +8311,9 @@ msgstr "BỐ ƠI!"
 
 msgid "Papa?"
 msgstr "Bố ơi?"
+
+msgid "Parcel delivered"
+msgstr ""
 
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
@@ -8411,6 +8527,9 @@ msgstr "Đã lưu ảnh."
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Ghim một nhiệm vụ để theo dõi: những nhiệm vụ bạn theo dõi hiện trên bản đồ thế giới và khi câu cá. Không gì ở đây là bắt buộc, và không gì hết hạn."
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Phím san hô hồng có cát ở các góc, từ quần đảo."
@@ -8422,6 +8541,9 @@ msgstr "San hô hồng quanh khung đấu."
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "Winga hồng"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -8516,6 +8638,14 @@ msgstr "LCD bỏ túi"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: My pockets are heavy today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pock’ts’heavy’ today’"
 msgstr "Hôm’nay’túi’nặng’"
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point at the Cruro: they pay"
+msgstr ""
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point the hunters the wrong way"
+msgstr ""
 
 msgid "Pose"
 msgstr "Tư thế"
@@ -9312,6 +9442,10 @@ msgstr "%s từ chối."
 #, c-format
 msgid "%s Steen sellers"
 msgstr "Người bán Steen %s"
+
+#, c-format
+msgid "%s to %s"
+msgstr ""
 
 #, c-format
 msgid "%s today"
@@ -10484,6 +10618,9 @@ msgstr "Một thứ to hơn chiếc thuyền rất nhiều trồi lên từ đá
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "Có thứ đang chờ nhận ở một đại sứ quán Forway."
 
+msgid "Something to write with"
+msgstr ""
+
 #. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
 msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
 msgstr "Thứ gì đó to gấp đôi mọi con cá lượn quanh thuyền, phát sáng lờ mờ. Một con cá Hash: nó húc vào thân thuyền, hết lần này đến lần khác."
@@ -10625,6 +10762,10 @@ msgstr "Ở lại một Quán trọ Sapphire."
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "Ở lại bên lửa của họ tối nay"
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Stay out of it"
+msgstr ""
 
 #, c-format
 msgid "Stay: %s"
@@ -11031,6 +11172,9 @@ msgstr "Mang đi: %s"
 
 msgid "Take care of Itanema on the go!"
 msgstr "Chăm sóc Itanema cả khi đang đi xa nhé!"
+
+msgid "Take it"
+msgstr ""
 
 msgid "Take It Apart"
 msgstr "Tháo ra"
@@ -11586,7 +11730,13 @@ msgstr "Ánh sáng cho thấy chỗ cá bị khúc xạ, không phải chỗ cá
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "Lính canh đã nghe về lời đe dọa của bọn cho vay nặng lãi. Forway có thể cho bạn vay phần còn thiếu để trả chúng."
 
-msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgid "The guild"
+msgstr ""
+
+msgid "The guild's own boat, with a crew the swamp lets by."
+msgstr ""
+
+msgid "The Half-Cruros"
 msgstr ""
 
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
@@ -11716,6 +11866,9 @@ msgstr "Đống lửa của các thương nhân (miễn phí)"
 msgid "The merchants' offer"
 msgstr "Lời mời của thương nhân"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "Ai câu nhiều cá nhất trong ngày thắng."
 
@@ -11789,6 +11942,10 @@ msgstr "Bản lưu bạn đưa vào sẽ thay cho bản này. Hãy xuất một 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Đàn cá nhảy qua bên thuyền. Vuốt qua để vợt những con nhảy lên vào lưới, và lấp đầy thanh để câu được con lớn. Nhấc ngón tay lên trước khi chạm con có gai."
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
@@ -12010,6 +12167,9 @@ msgstr "Bản đồ thế giới trên giấy da cháy sém, mép bị đốt."
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "Thứ tệ nhất ở Hồ Âm Ấm, về đêm. Những cú giật đến nhanh hơn, và nó không bao giờ mệt."
 
+msgid "Their boat is open to him."
+msgstr ""
+
 msgid "Their shot..."
 msgstr "Lượt họ búng..."
 
@@ -12030,9 +12190,6 @@ msgstr "Ba lô không còn chỗ."
 
 msgid "There's no toy store here."
 msgstr "Ở đây không có tiệm đồ chơi."
-
-msgid "They know every channel."
-msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13235,6 +13392,9 @@ msgstr "Chúc họ may mắn rồi đi tiếp"
 msgid "With it"
 msgstr "Có nó"
 
+msgid "With you"
+msgstr ""
+
 #. data/steen.json: stages.withdrawn.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Withdrawn"
 msgstr "Vật vã"
@@ -13432,6 +13592,9 @@ msgstr "Bạn có thể đọc mọi thứ miễn phí trên trang web chính th
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "Bạn không bắt được Selazara, bạn bắt được cái áo khoác của nó. Thợ may Forway vẫn trả tiền."
 
+msgid "you family. cheap boat"
+msgstr ""
+
 msgid "You have it"
 msgstr "Đã có rồi"
 
@@ -13569,6 +13732,13 @@ msgstr "Mắt Zanfuku, được Tiệm Gel Nari phơi khô và nghiền thành g
 msgid "Zico Half-Cruro says hi!"
 msgstr "Zico Half-Cruro gửi lời chào!"
 
+#, c-format
+msgid "Zico holds up his notebook: \"%s\""
+msgstr ""
+
+msgid "Zico nods. Kiko doesn't, yet."
+msgstr ""
+
 #. data/itanema.json: gifts.zico_gift.name
 msgid "Zico's gift"
 msgstr "Quà của Zico"
@@ -13652,6 +13822,9 @@ msgstr "~9pm - ~10:30pm"
 #. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
 msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
 msgstr "Bộ truyện “A Husband Out of This World” © và ™ Deovandski Skibinski Junior."
+
+msgid "+♥ The Half-Cruros like Sinoi more."
+msgstr ""
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

@@ -14,8 +14,18 @@ extends RefCounted
 ##   Science.requests(save)               # this month's requests
 ##   Science.can_hand_over(save, bag, r)  # he carries all of it
 ##   Science.hand_over(save, bag, r)      # {"pearls", "kept", "xp"} or {}
+##
+## A request can become a quest the player pins (Deovandski, 2026-12-26: "give
+## the option to turn the request into a quest that the user can pin"). In the
+## save it's a quest (play.quests) of kind "science": {"request": its id,
+## "items", "until": the last day she takes it, "paid": once it's done}.
+##
+##   Science.quest_of(save, r)            # its open quest, or {}
+##   Science.add_quest(save, r)           # makes it one, tracked while there's room
+##   Science.last_day(day)                # the month's last day she's open
 
 const DATA := "res://data/scientist.json"
+const KIND := "science"
 
 static var _config: Dictionary = {}
 
@@ -170,4 +180,86 @@ static func hand_over(save: Dictionary, bag: Backpack, request: Dictionary) -> D
 	science = {key: marks}   # only this month's marks are kept
 	save.play.science = science
 	save.play.backpack = bag.to_dict()
+	var quest := quest_of(save, request)
+	if not quest.is_empty():
+		quest.state = Quests.DONE
+		quest.tracked = false
+		quest.paid = int(split.kept)
 	return {"pearls": pay, "kept": int(split.kept), "xp": xp, "levels": levels}
+
+
+# --- A request as a quest ---------------------------------------------------------------
+
+## The last day of `day`'s month she's open: a request can be handed over until then.
+static func last_day(day: int) -> int:
+	var d := VrakiDate.of(day)
+	var last := day + int(VrakiDate.months()[int(d.month_index)].days) - int(d.day)
+	while VrakiDate.is_rest_day(last):
+		last -= 1
+	return last
+
+
+## Whether `request` can still become a quest: not handed over, and there's a
+## day left to do it.
+static func can_be_quest(save: Dictionary, request: Dictionary) -> bool:
+	return not done(save, request) and _day(save) <= last_day(_day(save))
+
+
+## The open quest `request` was made into, or {}.
+static func quest_of(save: Dictionary, request: Dictionary) -> Dictionary:
+	for q in Quests.list(save):
+		if str(q.kind) == KIND and str(q.state) == Quests.OPEN and str(q.get("request", "")) == str(request.id):
+			return q
+	return {}
+
+
+## Makes `request` a quest, tracked while there's room; returns its id (the
+## one it has already, or -1 when it can't be).
+static func add_quest(save: Dictionary, request: Dictionary) -> int:
+	var q := quest_of(save, request)
+	if not q.is_empty():
+		return int(q.id)
+	if not can_be_quest(save, request):
+		return -1
+	return Quests.add(save, {"kind": KIND, "request": str(request.id), "items": (request.items as Array).duplicate(true),
+		"until": last_day(_day(save)), "tracked": true})
+
+
+## How much of `items` he carries: [n, all] (never more of one than she asks for).
+static func gathered(save: Dictionary, items: Array) -> Array:
+	var bag := Bags.backpack(save.play)
+	var n := 0
+	var all := 0
+	for it in items:
+		n += mini(carried(bag, str(it.id)).size(), int(it.count))
+		all += int(it.count)
+	return [n, all]
+
+
+## A fish's or a find's name, in the language now.
+static func item_name(id: String) -> String:
+	return TranslationServer.translate(str(Junk.entry(id).get("name", id)) if Junk.is_junk(id) else str(FishCatalog.entry(id).get("name", id)))
+
+
+## What the quest says (Quests.view): what she wants in its title, so it reads
+## on the map and while he fishes.
+static func view(save: Dictionary, q: Dictionary) -> Dictionary:
+	var items: Array = q.get("items", [])
+	var wants := ", ".join(items.map(func(it): return TranslationServer.translate("%s ×%d") % [item_name(str(it.id)), int(it.count)]))
+	var progress := []
+	var amounts := []
+	var text := ""
+	if str(q.state) == Quests.DONE:
+		text = TranslationServer.translate("Handed over: she paid you %s.")
+		amounts = [int(q.get("paid", 0))]
+	elif str(q.state) == Quests.FAILED:
+		text = TranslationServer.translate("The month ended first. She has new requests now.")
+	else:
+		progress = gathered(save, items)
+		if int(progress[0]) >= int(progress[1]):
+			text = TranslationServer.translate("It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s.")
+		else:
+			text = TranslationServer.translate("Bring all of it at once to the scientist in Forway by %s. She pays about %s.")
+		text = text % [VrakiDate.text(int(q.get("until", 0))), "%s"]
+		amounts = [estimate(save, {"items": items})]
+	return {"title": TranslationServer.translate("The scientist wants %s") % wants, "text": text, "amounts": amounts, "progress": progress, "icon": HudIcons.icon("science")}

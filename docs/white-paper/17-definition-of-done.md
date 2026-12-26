@@ -44,9 +44,10 @@ The game is feature complete when everything in this list is in. **Anything not 
 | Text that fits with Larger text on, in every language | [Chapter 14](14-touch-standard.md#accessibility-610) |
 | Cloud saves | [#730](https://github.com/Deovandski/Sinoi-the-fisherman/issues/730) |
 | The city view: walking through the town instead of picking from buttons | [#1103](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1103), [chapter 09](09-world-map.md#the-city-view) |
+| The Half-Cruro guild in Sanbi, its hearts and its boat | [Chapter 09](09-world-map.md#the-half-cruro-guild) |
 | Perderhora as a road event | [#1090](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1090) |
 
-**Already named for after release:** a favourite photo on the Journal's cover ([#952](https://github.com/Deovandski/Sinoi-the-fisherman/issues/952)), and a fishing treasure as Itanema's wish ([#962](https://github.com/Deovandski/Sinoi-the-fisherman/issues/962)).
+**Already named for after release:** a favourite photo on the Journal's cover ([#952](https://github.com/Deovandski/Sinoi-the-fisherman/issues/952)), a fishing treasure as Itanema's wish ([#962](https://github.com/Deovandski/Sinoi-the-fisherman/issues/962)), and helping a newcomer at the Half-Cruro guild pick a name ([chapter 09](09-world-map.md#the-half-cruro-guild)).
 
 **Still open:** how fast money should come in. Deovandski wants to playtest more before he sets it. The land games' wide frame waits for him to try it in Dev Mode ([chapter 13](13-land-games.md)).
 

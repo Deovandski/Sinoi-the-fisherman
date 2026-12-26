@@ -424,6 +424,8 @@ func _ready() -> void:
 	if market and not DayLedger.due():
 		market = false
 		_open_market_menu.call_deferred()
+	if HalfCruros.deliver(SaveManager.data):   # the guild's parcel, told in _news()
+		SaveManager.save_local()
 	# Forway's word on his loan: a notice, the guards, or the contract
 	# fulfilled (issue #327). It comes before anything else on the map.
 	if ForwayDebt.notice(SaveManager.data) != "":
@@ -448,9 +450,16 @@ func _ready() -> void:
 			_news())
 
 
-## What's new as the map opens, one thing at a time: a competition's result,
+## What's new as the map opens, one thing at a time: the Half-Cruro guild's
+## parcel handed over, a competition's result,
 ## a heads-up, a merchant's offer.
 func _news() -> void:
+	# The Half-Cruro guild's parcel, where it goes.
+	var parcel := HalfCruros.news(SaveManager.data)
+	if not parcel.is_empty():
+		SaveManager.save_local()
+		OverlayPanel.open(GuildParcelPanel.new(parcel), self)
+		return
 	# A fishing competition he took part in is over: where he placed (#725).
 	var result := Competitions.due_result(SaveManager.data)
 	if not result.is_empty():
@@ -1317,6 +1326,8 @@ func open_service(id: String) -> void:
 			_open_market_menu()   # its own menu (Deovandski, 2026-12-13)
 		"home":
 			_open_home()
+		"guild":
+			get_tree().change_scene_to_file("res://scenes/guild.tscn")
 		"eat":
 			_open_restaurant()
 		"craft":
@@ -1528,7 +1539,7 @@ func _fill_strip() -> void:
 		"line": tr("Sinoi is here.") if own else (_arrives(trip) if not trip.is_empty() else ""),
 		"day": int(save.play.get("day", 1)), "special": _gold(notices), "chips": notices.get_children() if own else [],
 		"road": _road_row(trip) if not trip.is_empty() else null, "why": why, "way": _way, "trip": trip,
-		"cost": Travel.price_for(save, trip, _way) if not trip.is_empty() else 0, "locked": Travel.locked(save, _way), "first": at <= 0, "last": at >= ways.size() - 1,
+		"first": at <= 0, "last": at >= ways.size() - 1,
 		"about": func() -> Dictionary: return {"title": Travel.way_name(_way, _trip_shown), "text": _way_words()},
 		"go": _own_button() if own else (_travel_button(trip) if not trip.is_empty() else null),
 	}, size)
@@ -1569,7 +1580,7 @@ func _own_button() -> Button:
 func _travel_button(trip: Dictionary) -> Button:
 	var cost := Travel.price_for(SaveManager.data, trip, _way)
 	var go: Button
-	if Travel.locked(SaveManager.data, _way):   # a way he hasn't found yet: it doesn't say how
+	if Travel.locked(SaveManager.data, _way):   # a way that isn't open to him yet: it doesn't say how
 		go = UiParts.button(tr("Locked"), func(): pass, 8)
 		go.disabled = true
 	elif not Travel.can_climb(SaveManager.data, trip, _way):
@@ -1838,7 +1849,7 @@ static func way_perks(id: String, trip: Dictionary) -> String:
 		"private":
 			return TranslationServer.translate("A bunk every night. An escort.")
 		"half_cruro":
-			return TranslationServer.translate("They know every channel.")
+			return HalfCruros.boat_words(SaveManager.data)
 		"ride":
 			return TranslationServer.translate("Faster: less trouble.")
 		"ride_escort":
@@ -1862,7 +1873,7 @@ static func way_note(id: String, trip := {}, save := {}) -> String:
 		"private":
 			return TranslationServer.translate("Dearer, with a bunk every night, guards, and an escort who handles any trouble.")
 		"half_cruro":
-			return TranslationServer.translate("The Half-Cruro guild runs its own boats through the swamps. They don't take strangers.")
+			return TranslationServer.translate("The guild's own boat, with a crew the swamp lets by.")
 		"ride", "ride_escort":
 			var cut := TranslationServer.translate("His Egua halves the fare.") if Egua.fare_factor(save) > 0.0 else TranslationServer.translate("His Egua carries him for free.")
 			return cut + (" " + TranslationServer.translate("The escort handles any trouble.") if id == "ride_escort" else "")
