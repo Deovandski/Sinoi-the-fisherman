@@ -448,6 +448,16 @@ func pan_by(d: Vector2) -> void:
 	_put()
 
 
+## The picture's point at the top left corner, also before the first frame.
+func corner() -> Vector2:
+	return _best() if _place_cam and at >= 0 else _cam
+
+
+## The picture as it shows (TownZoom brings it in from the world map).
+func picture() -> TextureRect:
+	return _picture
+
+
 ## A spot of the picture on this control.
 func on_view(spot: Vector2) -> Vector2:
 	return spot - _cam.round()

@@ -360,15 +360,28 @@ Issue [#1118](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1118). De
 
 - **The strip** is under the top bar on a wide screen, and above the bottom bar on an upright one, by the thumb. It shows the town's picture made small, its name, the day he'd arrive and how many days that is, how he travels with its price, and the button: **Travel: 18**, or **Go into Sanbi** in his own town, whose chips (the weather, the market, a competition) are there too. A place he won't go to says why, with him reacting in the picture. A gold square on the picture means the town has something special today.
 - **The big picture** opens from the small one, with Y, or with a second press on the picked town. It has today's weather falling in it and named in a corner *(Deovandski took the weather's chip off the map in #785, so it's told here and not on the map)*, the town's chips, and every way to travel with its price and what it gives. The way picked says the rest under the list, and a press on another picks that one. It stays open while he looks at other towns, so two can be compared. On a phone it opens above the strip, and gives up some of the picture's height when the list needs it; on the smallest phones it covers the map while it's open.
-- **His own town's picture** grows into the town when he goes in. "Reduce flashing and motion" skips that.
+- **His own town:** the map zooms in on it ([below](#into-the-town-and-out)).
 - **Controller:** the d-pad or the left stick picks the next town that way. L2 and R2 turn the ways and stop at the ends. Y is the picture, X today's fish. **A held for about half a second travels**: the road fills with gold up to the town, and so does the button; let go before and he stays. A tap sends him nowhere, since a trip costs days and pearls. In his own town a tap of A is enough to go in.
 - **B** closes the picture, then goes back to his town, then Home. L1 and R1 go to Sinoi's battery and cards and back.
 - **Keyboard:** Z and C turn the ways, since it has no triggers; Enter held travels, I is the picture, F today's fish.
 - **Touch and mouse:** a tap picks, ‹ and › turn the ways, and Travel needs one press. A tap beside the picture closes it.
 - **A town with no picture** keeps its panel of buttons for what's in it (every town has one now), and the way to any other town is still in the strip.
-- **Not built, his to decide:** a town's picture dark until he has been there, and zooming in to enter the city.
+- **Not built, his to decide:** a town's picture dark until he has been there, and zooming in by hand all the way to enter the city.
 - The strip's place and size on each screen, the keys and the half second are Claude's first guess.
 - Code: `TownStrip`, `TownCard` and `TownPicture` (`scripts/map/`), filled by `PlayMap` (`_fill_strip()`, `_fill_card()`, `_hold_go()`). Nothing new is in the save. Test: `tests/town_strip.tscn` (a controller, the keyboard, a finger and a mouse).
+
+## Into the town and out
+
+Deovandski, 2026-12-26: "it looks like the in-city navigation pops from the bottom left or the top left into the screen.... I think it makes more sense to do a zoom in instead, and then pop in the new image. Look at what the lenders of vraki project has worked on.... I think we can standardize this process. While also keeping the current benefits of the boundaries of scrolling around, where we only show on the city screen the current version of it." It used to grow out of the strip's small picture, which sits in a corner.
+
+- **In:** the world map zooms in on the town he's in, the town's picture comes into view on its spot, and it lands exactly where the city view has it. Then the pins and the card show. The strip fades out with the map.
+- **Out:** the same backwards, onto the map as he left it, whatever took him out (Back, the tabs, a road).
+- **The city view is as it was:** it shows only the town, and the picture stops at its edges.
+- **Shared with The Lenders of Vraki:** the time (0.55 s), the curve (a smoothstep over a zoom counted in doublings), and the soft rounded border the picture has while it lies on the map. There the town stays on the map; here it's a screen of its own, so the last frame of one is the first of the other.
+- **Nothing waits for it:** he's in the town (or out of it) as it starts. A finger or a click ends it early and does nothing else; a controller's or the keyboard's button ends it and does what it does where he's going.
+- **No zoom** when the game opens in the town (after a trip, out of a shop), and none with "Reduce flashing and motion".
+- How wide the picture lies on the map (16 game pixels, about the town's marker), when it comes into view and the 0.16 s for the pins are Claude's first guess.
+- Code: `TownZoom` (`scripts/city/town_zoom.gd`), started by `PlayMap._fly_town()` whenever the town comes or goes. Test: `tests/town_zoom.tscn`.
 
 ![The strip on a wide screen and a phone, the big picture with every way to travel, and A held to travel.](img/2026-12-25-town-strip.png)
 
