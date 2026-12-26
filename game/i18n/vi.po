@@ -1156,6 +1156,16 @@ msgstr "Thêm %s"
 msgid "Add a quest"
 msgstr "Thêm nhiệm vụ"
 
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Administration"
+msgstr ""
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Administration, library and contract room"
+msgstr ""
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "Adrian"
@@ -1163,6 +1173,11 @@ msgstr "Adrian"
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
 msgstr "Egua trưởng thành"
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Adventurer lounge and quest boards"
+msgstr ""
 
 msgid "Again"
 msgstr "Lần nữa"
@@ -1616,6 +1631,11 @@ msgstr "Trò lừa của cướp"
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
 msgstr "Quán trọ Lữ Khách Banhia"
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Bank and badges"
+msgstr ""
 
 msgid "Banked!"
 msgstr "Ăn chắc!"
@@ -3523,6 +3543,10 @@ msgstr "Đến hạn hôm nay."
 msgid "Dugoshi"
 msgstr "Dugoshi"
 
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "Dungeons"
+msgstr ""
+
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Trong lễ hội, bờ biển ở đó luôn có một con White Roundie, nó ăn nhiều cá hơn và trả ơn thường xuyên hơn."
 
@@ -4310,6 +4334,10 @@ msgstr "Lính canh Forway chặn Sinoi lại và đòi xem thẻ căn cước. M
 
 msgid "Forway loan"
 msgstr "Khoản vay Forway"
+
+#. data/city_views.json: a landmark in Forway (the World Lore's: write it as the glossary's landmarks do)
+msgid "Forway Palace"
+msgstr ""
 
 #, c-format
 msgid "Forway pays %s for each piece of junk you bring in."
@@ -5672,6 +5700,10 @@ msgstr "cao"
 msgid "High contrast"
 msgstr "Tương phản cao"
 
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "High-Gandew"
+msgstr ""
+
 #, c-format
 msgid "His %s has %d of %d left."
 msgstr "%s của anh ấy còn %d trên %d."
@@ -6422,6 +6454,10 @@ msgstr "Kiko rời đầm lầy và lập hội cho mọi Cruro muốn một cu�
 msgid "Kind: %s"
 msgstr "Loại: %s"
 
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Kingdom and city officials"
+msgstr ""
+
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
 msgstr "Thắt nút"
@@ -6830,6 +6866,10 @@ msgstr "Mất %s."
 msgid "low"
 msgstr "thấp"
 
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "Low-Gandew"
+msgstr ""
+
 msgid "Lower and wind"
 msgstr "Hạ cần và thu dây"
 
@@ -7053,6 +7093,10 @@ msgstr "Cần vừa Pearl"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "Cần vừa Sapphire"
+
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "Medium-Gandew"
+msgstr ""
 
 #. data/achievements.json: eventful.about
 msgid "Meet 25 encounters on the road."
@@ -8452,6 +8496,10 @@ msgstr "Hiệu năng"
 msgid "Personal Website"
 msgstr "Trang web cá nhân"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Pharaohs"
+msgstr ""
+
 msgid "Photo album"
 msgstr "Album ảnh"
 
@@ -9021,6 +9069,10 @@ msgstr "Báo lỗi"
 #, c-format
 msgid "Request %d"
 msgstr "Yêu cầu %d"
+
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Research and badge repository"
+msgstr ""
 
 msgid "Reset"
 msgstr "Đặt lại"
@@ -9616,6 +9668,10 @@ msgstr "Bia Sanbi"
 msgid "Sanbi Bluish"
 msgstr "Xanh lam Sanbi"
 
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Castle"
+msgstr ""
+
 #. data/itanema.json: gifts.doll_tastyleaf.about
 msgid "Sanbi clothes, made of Crocus leather."
 msgstr "Quần áo kiểu Sanbi, làm bằng da Crocus."
@@ -9703,6 +9759,10 @@ msgstr "Sannday"
 
 msgid "Sapphire"
 msgstr "Sapphire"
+
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sapphire adventurers"
+msgstr ""
 
 #. data/inns.json: sapphire.name
 msgid "Sapphire inn"
@@ -11675,6 +11735,11 @@ msgstr "Công cụ làm trò chơi và phông chữ, cùng giấy phép của ch
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "Menu chính của trò chơi: logo A Husband Out of This World trên nền trời hoàng hôn, và tựa đề Sinoi the Fisherman"
 
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "The general's room"
+msgstr ""
+
 #. data/fight_modes.json: glow_spear.hint
 msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
 msgstr "Ánh sáng cho thấy chỗ cá bị khúc xạ, không phải chỗ cá thật. Phóng hơi lên trước và xuống dưới, càng sâu càng lệch nhiều."
@@ -12636,6 +12701,10 @@ msgstr "Kho báu! %s"
 msgid "Tremor"
 msgstr "Rung chuyển"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Trial Center"
+msgstr ""
+
 #. data/places.json: Triangle.name
 msgid "Triangle"
 msgstr "Triangle"
@@ -13295,6 +13364,8 @@ msgstr "Thắng: %s"
 msgid "Winga feather"
 msgstr "Lông vũ Winga"
 
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
 msgid "Winga mail"
 msgstr "Thư Winga"
 
@@ -13321,6 +13392,11 @@ msgstr "Thư Winga: chủ nợ từ chối"
 
 msgid "Winga mail: the loan shark says yes"
 msgstr "Thư Winga: chủ nợ đồng ý"
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Winga rest"
+msgstr ""
 
 #. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
 msgid "Winga Writing Feather"
