@@ -116,11 +116,19 @@ static func check(save: Dictionary) -> String:
 		return ""
 	var day := int(save.play.get("day", 1))
 	var letter: Dictionary = f.get("letter", {})
+	# Far from Forway (Tastyleaf, 16 days) the debt can be called in while the
+	# warning still flies: it lands first, and only then do the guards leave,
+	# so he always has the way there to pay something (issue #1153).
+	var warned := false
+	if kind == "default" and str(letter.get("kind", "")) == "warning":
+		if day < int(letter.arrives):
+			return ""
+		warned = _hand_over(save)
 	if letter.is_empty() or str(letter.get("kind", "")) != kind:   # written at night, so it makes the new day's Wingas
 		letter = {"kind": kind, "arrives": day + Winga.days("Forway", str(save.get("location", "Forway")))}
 		f.letter = letter
 	if day < int(letter.arrives):
-		return ""   # the Winga is on its way
+		return "warning" if warned else ""   # the Winga is on its way
 	if kind == "default":   # the guards go wherever he is; only paper waits (issue #1148)
 		f.erase("letter")
 		call_in(save)
@@ -150,7 +158,11 @@ static func warning_landed(save: Dictionary) -> bool:
 ## Hands him Forway's warning, if one has landed and he's in a town with an
 ## embassy; elsewhere it waits there (issue #1148).
 static func pick_up(save: Dictionary) -> bool:
-	if not warning_landed(save) or not LettersToSinoi.can_get(save):
+	return warning_landed(save) and _hand_over(save)
+
+
+static func _hand_over(save: Dictionary) -> bool:
+	if not LettersToSinoi.can_get(save):
 		return false
 	var f := _forway(save)
 	f.erase("letter")

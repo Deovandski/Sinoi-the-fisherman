@@ -11,7 +11,7 @@ extends RefCounted
 ## back to Forway for 'crosscheck'"), Forway's notices fly to where Sinoi is,
 ## and his gifts fly home. Letters to Sinoi wait for him: LettersToSinoi.
 ## Wingas follow the roads and the coast, never the open ocean or the open
-## desert, and leave once a day, at Sunnulow: what Sinoi sends later leaves the
+## desert, but for a few straight flights of their own, and leave once a day, at Sunnulow: what Sinoi sends later leaves the
 ## next day (Deovandski, 2026-12-26, issue #1153).
 ##
 ##   Winga.has_embassy("Cruro")           # false: no letter leaves or lands there
@@ -40,18 +40,25 @@ static func has_embassy(place: String) -> bool:
 
 
 ## The town whose embassy keeps `place`'s letters: itself when it has one, or
-## the nearest; "" past the map's edge.
+## the nearest; "" past the map's edge. One Way Camp in Hifuna, an outpost of
+## Forway, gets its own letters without one (HusbandOutWorld #600).
 static func office(place: String) -> String:
-	if has_embassy(place):
+	if _posts().has(place):
 		return place
 	var near: Variant = (config().get("nearest", {}) as Dictionary).get(place)
 	return str(near) if near != null else ""
 
 
+## Every town a letter can fly to, in the order of the days' rows: the
+## embassies, then the outposts.
+static func _posts() -> Array:
+	return (config().get("embassies", []) as Array) + (config().get("outposts", []) as Array)
+
+
 ## Days a Winga takes one way, from embassy to embassy (0 at the same one). A
 ## place without one counts from the embassy that keeps its mail.
 static func days(from: String, to: String) -> int:
-	var towns: Array = config().get("embassies", [])
+	var towns := _posts()
 	var a := towns.find(office(from))
 	var b := towns.find(office(to))
 	return int(config().days[a][b]) if a >= 0 and b >= 0 else UNKNOWN

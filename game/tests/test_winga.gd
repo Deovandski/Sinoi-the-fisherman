@@ -13,9 +13,11 @@ func _init() -> void:
 	_test_flight()
 	_test_lore_days()
 	_test_departure()
+	_test_outpost()
 	_test_waiting()
 	_test_pleas()
 	_test_forway_letter()
+	_test_warning_first()
 	_test_deals()
 	_test_organize()
 	if _failures == 0:
@@ -43,7 +45,8 @@ func _test_flight() -> void:
 ## place has its mail at the nearest one.
 func _test_lore_days() -> void:
 	_check(Winga.days("Sanbi", "Triangle") == 8 and Winga.days("Freeish", "Triangle") == 17, "Triangle's letters go round by the coast: 8 days from Sanbi, not 5, and 17 from Freeish, not 7")
-	_check(Winga.days("Flatland", "Tastyleaf") == 14, "Flatland to Tastyleaf goes round Hifuna: 14 days, not 9")
+	_check(Winga.days("Flatland", "Tastyleaf") == 19 and Winga.days("Sanbi", "Tastyleaf") == 13, "Tastyleaf's go round Hifuna and Cruro, down the east coast: 19 days from Flatland, 13 from Sanbi")
+	_check(Winga.days("Old Fuhrair", "Flatland") == 1 and Winga.days("Old Fuhrair", "Forway") == 4, "Wingas fly straight to Old Fuhrair")
 	var towns: Array = Winga.config().embassies
 	_check(towns.size() == 17, "the lore's 17 towns with an embassy")
 	for a in towns:
@@ -54,11 +57,20 @@ func _test_lore_days() -> void:
 			var n := Winga.days(a, b)
 			_check(n >= 1 and n == Winga.days(b, a), "%s to %s: %d days, both ways" % [a, b, n])
 	for p in Travel.places():
-		_check(towns.has(Winga.office(str(p.id))), "%s has its mail at %s" % [p.id, Winga.office(str(p.id))])
+		_check(towns.has(Winga.office(str(p.id))) or str(p.id) == "Hifuna", "%s has its mail at %s" % [p.id, Winga.office(str(p.id))])
 		_check(not Travel.is_village(str(p.id)) or not Loans.has_embassy(str(p.id)), "%s: no embassy in a village" % p.id)
 	_check(Winga.office("Cruro") == "Tastyleaf" and Winga.office("Aldemeri") == "Sanbi", "Cruro's mail waits in Tastyleaf, Aldemeri's in Sanbi")
 	_check(Winga.days("Forway", "Cruro") == Winga.days("Forway", "Tastyleaf"), "a letter for Cruro lands in Tastyleaf")
 	_check(Winga.office("Nowhere") == "" and Winga.days("Sanbi", "Nowhere") == Winga.UNKNOWN, "past the map's edge there's no embassy")
+
+
+## One Way Camp in Hifuna gets letters with no embassy there (HusbandOutWorld
+## #600): it has its days, and nothing for Sinoi, who doesn't go.
+func _test_outpost() -> void:
+	_check(Winga.config().outposts == ["Hifuna"] and not Loans.has_embassy("Hifuna"), "Hifuna: an outpost, no embassy")
+	_check(Winga.office("Hifuna") == "Hifuna" and Winga.days("Hifuna", "Wingarest") == 2 and Winga.days("Forway", "Hifuna") == 10, "its letters fly to it, by Wingarest")
+	_check(Travel.places().all(func(p): return str(p.id) == "Hifuna" or Winga.office(str(p.id)) != "Hifuna"), "no other place's mail waits there")
+	_check(Travel.off_limits("Hifuna"), "and Sinoi still won't go")
 
 
 ## The day's Wingas leave at Sunnulow; what's sent later leaves the next day
@@ -162,6 +174,39 @@ func _test_forway_letter() -> void:
 	Loans.borrow_forway(here, 200)
 	Loans.loans(here).forway.owed = 400.0
 	_check(ForwayDebt.check(here) == "warning", "at Forway it comes the same night")
+
+
+## In Tastyleaf Forway's warning flies 16 days, longer than the 15 between a
+## warning and a default: it still lands first, and one payment settles it (issue #1153).
+func _test_warning_first() -> void:
+	var save := _save()
+	Loans.borrow_forway(save, 200)
+	save.pearls = 5
+	save.location = "Tastyleaf"
+	var flight := Winga.days("Forway", "Tastyleaf")
+	var warned := 0
+	var called := 0
+	for i in 70:
+		save.play.day = int(save.play.day) + 1
+		match ForwayDebt.check(save):
+			"warning":
+				warned = int(save.play.day)
+			"default":
+				called = int(save.play.day)
+				break
+	_check(flight == 16 and warned == 10 + 15 + flight, "the warning lands on its day, though 30 days have passed (day %d)" % warned)
+	_check(called == warned + flight, "the guards leave only then (day %d)" % called)
+	var paid := _save()
+	Loans.borrow_forway(paid, 200)
+	paid.pearls = 5
+	paid.location = "Tastyleaf"
+	for i in 15 + flight:
+		paid.play.day = int(paid.play.day) + 1
+		ForwayDebt.check(paid)
+	_check(ForwayDebt.notice(paid) == "warning", "he reads it")
+	Loans.pay_forway(paid, 1)
+	paid.play.day = int(paid.play.day) + 1
+	_check(ForwayDebt.check(paid) == "" and ForwayDebt.letter(paid).is_empty(), "a payment calls the guards back")
 
 
 func _owe(save: Dictionary, region: String, amount: float) -> void:
