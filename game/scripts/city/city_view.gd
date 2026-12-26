@@ -428,6 +428,20 @@ func on_view(spot: Vector2) -> Vector2:
 	return spot - _cam.round()
 
 
+## Where the pin of `service` is on the screen (a menu opens around it), once
+## the picture has moved to it; INF when this view has none.
+func pin_spot(service: String) -> Vector2:
+	var i := at if at >= 0 and str(pins[at].service) == service else pins.find_custom(func(p): return str(p.service) == service)
+	if i < 0 or size.x <= 0.0:
+		return Vector2.INF
+	return global_position + (pins[i].at as Vector2) - (_best() if _follow and i == at else _cam)
+
+
+## A menu is open around a pin: the card steps aside until it closes.
+func hush(on: bool) -> void:
+	_card.modulate.a = 0.0 if on else 1.0
+
+
 # --- The card ------------------------------------------------------------------------
 
 func _fill_card() -> void:

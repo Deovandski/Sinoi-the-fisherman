@@ -21,6 +21,7 @@ The research behind the game is done by both of us: Deovandski brings the games 
 | **Fields of Mistria** | A morning hint of where a legendary fish is that day: legend rumours that become quests (#728) | [research note](research/2026-12-13-engagement-mechanics.md) |
 | **Outer Wilds** (the ship log), **Hades** and New Game Plus | A record that carries over into a new game: the Journal, XP and merchant hearts (#726) | [research note](research/2026-12-13-engagement-mechanics.md) |
 | **Deovandski's PhotoShoot** (his website) | A picture of Sinoi with his catch, stamped with the stats and logos; a held pose in a viewfinder, a white flash skipped with reduced motion, a picture saved bigger and crisp, nothing sent (#727) | [10](10-main-loop.md#take-a-pic-built-727), [research note](research/2026-12-13-engagement-mechanics.md) |
+| **ARK: Survival Evolved** | The radial menu: every choice a slice around the middle, picked by direction with a mouse or the stick, and a button held, pointed and let go (Deovandski: "it works really well when there's tons of options"), for the market's shops | [16](16-controls-and-screens.md#the-wheel) |
 | **Celeste** | Assist mode: game speed and other help a player turns on, with no penalty (here Settings › Accessibility, #610: Game speed, Generous timing and the rest) | [14](14-touch-standard.md) |
 
 ## The fight box

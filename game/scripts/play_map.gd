@@ -409,6 +409,8 @@ func _ready() -> void:
 	# (his first fish, then Market): the menu opens as it closes.
 	var market := MarketMenu.reopen and Market.has_market(_map.here)
 	MarketMenu.reopen = false
+	if not market:
+		MarketMenu.left_by = ""
 	if market and not DayLedger.due():
 		market = false
 		_open_market_menu.call_deferred()
@@ -1308,10 +1310,13 @@ func _open_home() -> void:
 		_build_popup())
 
 
-## The Market's menu over the map (Deovandski, 2026-12-13). Closing it shows
+## The Market's menu over the map, a wheel around its pin (RadialMenu). Closing it shows
 ## his energy, purse and backpack as a meal left them.
 func _open_market_menu() -> void:
-	var menu := MarketMenu.open(self, _selected)
+	# Around its pin, when his town shows.
+	var menu := MarketMenu.open(self, _selected, func() -> Vector2: return _city.pin_spot("market") if city_on() else Vector2.INF)
+	_city.hush(true)
+	menu.tree_exiting.connect(_city.hush.bind(false))
 	menu.closed.connect(func():
 		_refresh_status()
 		_refresh_pack_count()
