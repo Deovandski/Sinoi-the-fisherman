@@ -19,6 +19,17 @@ var _left := 0.0
 var _ready := false        # it rested since whoever reads it started listening
 
 
+## Where the left stick points, the furthest out of the controllers: those
+## connected, and `heard` (the ones a control had an event from).
+static func read(heard: Array[int] = []) -> Vector2:
+	var out := Vector2.ZERO
+	for device in Input.get_connected_joypads() + heard:
+		var s := Vector2(Input.get_joy_axis(device, JOY_AXIS_LEFT_X), Input.get_joy_axis(device, JOY_AXIS_LEFT_Y))
+		if s.length() > out.length():
+			out = s
+	return out
+
+
 ## The step to take now, as a unit vector, or ZERO. `at` is the stick, -1..1
 ## each way; call it every frame.
 func step(at: Vector2, delta: float) -> Vector2:

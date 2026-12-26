@@ -3,7 +3,7 @@ extends Node
 ## with the autoloads on:
 ##   godot --headless --path game res://tests/market_badge.tscn
 ## and look for MARKET BADGE OK.
-## - the Fishmonger tile shows the little Hash Sanbi only at a market that
+## - the Fishmonger on the wheel shows the little Hash Sanbi only at a market that
 ##   buys Hash fish, and only while Sinoi carries one;
 ## - while the first step "Sell a fish" is open the Fishmonger glows, and
 ##   once he has sold one it doesn't.
@@ -38,21 +38,20 @@ func _carry_hash(save: Dictionary) -> void:
 	save.play.backpack = bag.to_dict()
 
 
-func _fishmonger(at: String) -> Button:
+## The Fishmonger on the market's wheel at a town.
+func _fishmonger(at: String) -> Dictionary:
 	var menu := MarketMenu.open(self, at)
 	await get_tree().process_frame
-	for b in menu.find_children("*", "Button", true, false):
-		if str(b.get_meta("section", "")) == "market":
-			return b
-	return null
+	return menu.wheel.options[menu.wheel.index("market")]
 
 
-func _has_badge(b: Control) -> bool:
-	return b.get_children().any(func(c): return c.has_meta("hash_badge"))
+func _has_badge(o: Dictionary) -> bool:
+	var shown: bool = not find_children("*", "TextureRect", true, false).filter(func(t): return t.has_meta("badge") and not t.is_queued_for_deletion()).is_empty()
+	return o.get("badge") != null and shown
 
 
-func _glows(b: Control) -> bool:
-	return b.get_children().any(func(c): return c is Panel and (c.get_theme_stylebox("panel") as StyleBoxFlat).border_color == Color("ffd166"))
+func _glows(o: Dictionary) -> bool:
+	return bool(o.get("glow", false))
 
 
 func _close_all() -> void:
@@ -66,13 +65,12 @@ func _test_badge() -> void:
 	SaveManager.data = save
 	_check(Market.wants_hash("Sanbi"), "Sanbi's market buys Hash fish")
 	var b := await _fishmonger("Sanbi")
-	_check(b != null and not _has_badge(b), "no Hash fish carried: no badge")
+	_check(not b.is_empty() and not _has_badge(b), "no Hash fish carried: no badge")
 	await _close_all()
 	_carry_hash(save)
 	_check(Market.carries_hash(save), "a Hash Sanbi in the hand counts as carried")
 	b = await _fishmonger("Sanbi")
 	_check(_has_badge(b), "carrying one at a market that buys them: the Hash Sanbi badge")
-	_check(b.find_children("*", "TextureRect", false, false).all(func(t): return t.texture != HudIcons.icon("notice")), "and no (!) any more")
 	await _close_all()
 	var other := ""
 	for p in Travel.places():

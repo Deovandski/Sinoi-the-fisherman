@@ -229,6 +229,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/city_view.tscn 2>&1 | tee /tmp/cityview.log
           ! grep -q "SCRIPT ERROR" /tmp/cityview.log
           grep -q "CITY VIEW OK" /tmp/cityview.log
+          # The market's wheel around its pin, in every hand, and its names in every language.
+          ~/godot/godot --headless --path game res://tests/radial_menu.tscn 2>&1 | tee /tmp/radialmenu.log
+          ! grep -q "SCRIPT ERROR" /tmp/radialmenu.log
+          grep -q "RADIAL MENU OK" /tmp/radialmenu.log
           # From one view of a town into another and back out, in every hand (issue #1123).
           ~/godot/godot --headless --path game res://tests/inside_views.tscn 2>&1 | tee /tmp/insideviews.log
           ! grep -q "SCRIPT ERROR" /tmp/insideviews.log

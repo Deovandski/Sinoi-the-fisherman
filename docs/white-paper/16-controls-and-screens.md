@@ -70,7 +70,7 @@ One wording for every input: "Pick a zone", not "Tap a zone"; "Put a fish here",
 
 ## The counter
 
-One shape for every place where someone or something is on one side and the choices are on the other (#1070; Deovandski: "look closer to how the four-way tabbed screen does"): the embassy, Home, the tailor, the craft bench, the Nari Gel shop, the goods stall, the restaurant, the market and its menu, the inn, the tavern, a Cruro's barter, the loan shark, the White Roundie and the boat chart.
+One shape for every place where someone or something is on one side and the choices are on the other (#1070; Deovandski: "look closer to how the four-way tabbed screen does"): the embassy, Home, the tailor, the craft bench, the Nari Gel shop, the goods stall, the restaurant, the market, the inn, the tavern, a Cruro's barter, the loan shark, the White Roundie and the boat chart.
 
 - **The picture** with a line or two under it, and the choices as folder tabs. Upright, one stands under the other and they scroll together. On a wide screen the picture stays on the left and the tabs have the right.
 - **The purse** is at the end of the top bar, the same on all of them.
@@ -86,7 +86,6 @@ One shape for every place where someone or something is on one side and the choi
 | Goods | One for each thing sold |
 | Restaurant | Eat here, Take away. Full of energy, it opens on Take away |
 | Market | One for each stall, with the fishmonger and what he says beside them on a wide screen. What's carried and the deal keep their places |
-| Market's menu | No tabs: the shops in a row under his stall |
 | Inn | Beds, Rest, Tavern. The room shown is the bed the selection is on |
 | Tavern | For a prize, For a stake. A game, once begun, has the whole screen |
 | Barter | Trades (with how many he can make), What he likes |
@@ -95,6 +94,24 @@ One shape for every place where someone or something is on one side and the choi
 | Boat chart | No tabs: the zones in a list beside the chart |
 
 The goods stall, the restaurant, the craft bench and the tavern have nobody drawn behind them yet, so their picture is a counter with what's in the open tab on it.
+
+## The wheel
+
+Several things to do at one spot open as a wheel around it. Deovandski, 2026-12-25, on the market: "it's going to pop up a radio style menu around that for the user to select What they want to do.... For reference,, see ark Survival Evolved. And how that menu works On both mouse and controller, and copycat that Because it works really well when there's tons of options."
+
+![Sanbi's market as a wheel on a wide screen, the Fishmonger picked](img/2026-12-26-market-wheel.png)
+
+- **What's on it:** the fishmonger calls from his stall in the middle, and every shop of the town is a slice around him with its picture and its name. Sanbi has the most, ten; a village has six. They are all one press away, so nothing is behind a second menu.
+- **Where:** around the market's pin, or as near it as the whole wheel fits on the screen. The town stays in sight behind it, darker.
+- **Controller:** the left stick points at a slice, which lights up in gold and stays lit when the stick is let go. A goes in. ARK's own way works too: keep A held from the press that opened the wheel, point, and let go. The d-pad goes round it a slice at a time, Y explains, B closes.
+- **Mouse:** the slice the pointer is on lights up, a click goes in, the right button explains, a click outside closes.
+- **Touch** *(Claude's proposal; ARK's is for a mouse and a controller)*: a tap goes in. A finger can also slide over the wheel, which lights each slice, and lift on the one he wants. A hold explains, a tap outside closes.
+- **It starts on the Fishmonger**, so A twice still sells fish. Back from a shop, the wheel is open on that shop.
+- **Names** are all one size, the biggest that fits every slice. On the narrowest phone, in every language, they stay inside.
+
+What we know of ARK's wheel is from its [wiki](https://ark.wiki.gg/fr/wiki/Menu_radial) and [a player's controller guide](https://steamcommunity.com/app/346110/discussions/0/594821545173602197): hold E or Y to open it, one sector for each choice, a click takes it, and on a controller letting Y go does. ARK puts its longer lists in further wheels with a Back sector; ten shops don't need one.
+
+The code is `RadialMenu` (`scripts/ui/radial_menu.gd`), which any screen can open, and `MarketMenu` around it. Its ring is a small shader drawn in whole game pixels.
 
 ## The list
 

@@ -1,14 +1,16 @@
 class_name MarketMenu
 extends Control
-## The Market's menu in a town (Deovandski, 2026-12-13): the city pop-up's
-## Market button opens it over the map, a second menu of buttons. The
-## Fishmonger (fish and trinkets; it was "Market" until #787), the Fishing
-## Store with a heart (the merchants' hearts), Camping (camps and backpacks),
-## the Steen sellers and the Eguas each open the market screen with only their
-## stalls (Market.section); the Tailor and Eat moved here from the pop-up.
-## Back closes it; leaving a section's market comes back to it.
+## The Market's menu in a town (Deovandski, 2026-12-13), a wheel around its pin
+## since 2026-12-25 (RadialMenu: "it's going to pop up a radio style menu around
+## that for the user to select What they want to do … see ark Survival
+## Evolved"). The fishmonger calls from his stall in the middle, and the shops
+## are around him: the Fishmonger (fish and trinkets; it was "Market" until
+## #787), the Fishing Store with a heart (the merchants' hearts), Camping (camps
+## and backpacks), the Steen sellers and the Eguas each open the market screen
+## with only their stalls (Market.section); then what else the town has.
+## Back closes it; leaving a section's market comes back to it, on that shop.
 ##
-##   var menu := MarketMenu.open(self, "Sanbi")
+##   var menu := MarketMenu.open(self, "Sanbi", func() -> Vector2: return pin)
 ##   menu.closed.connect(func(): ...)
 
 signal closed
@@ -19,16 +21,25 @@ static var reopen := false
 
 const SECTIONS := ["market", "fishing_store", "camping", "steen", "eguas"]
 
+## The shop he left it by, where the wheel starts when it opens again.
+static var left_by := ""
+
+const BAR := Color("1b1a24")
+const SIGN_LEAST := 64.0   # the call's sign is beside the wheel if there's this much room
+
 var place := ""
-var _frame: ShopFrame
-var _stall: Sheet      # the fishmonger at his stall, in the town's colours (#822)
-var _stall_art: Control
-var _t := 0.0
+var around := Callable()   # where the market's pin is on the screen, if it shows
+var wheel: RadialMenu
+var _acts := {}            # a shop's id -> what choosing it does
+var _purse := Money.new(0, 8, Color("ffd166"))
+var _sign: PanelContainer
+var _call: Label
 
 
-static func open(from: Node, at: String) -> MarketMenu:
+static func open(from: Node, at: String, pin := Callable()) -> MarketMenu:
 	var menu := MarketMenu.new()
 	menu.place = at
+	menu.around = pin
 	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
 	host.add_child(menu)
 	return menu
@@ -83,50 +94,92 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = UiTheme.build()
-	_frame = ShopFrame.new(title("", place), tr("< Back"), close)   # his stall on one side, the shops on the other
-	add_child(_frame)
+	var dim := ColorRect.new()   # the town still shows behind the wheel
+	dim.color = Color(0.03, 0.05, 0.09, 0.6)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dim)
+	var stack := VBoxContainer.new()
+	stack.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	stack.add_theme_constant_override("separation", 0)
+	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(stack)
+	stack.add_child(_bar())
+	wheel = RadialMenu.new()
+	wheel.options = _shops()
+	wheel.around = around
+	wheel.middle = SheetArt.new(Styles.fishmonger_sheet(place), "call", 1.0)
+	wheel.start = left_by
+	left_by = ""
+	wheel.chosen.connect(func(id: String): _acts[id].call())
+	wheel.dismissed.connect(close)
+	stack.add_child(wheel)
+	_add_sign()
+	wheel.laid_out.connect(_place_sign)
+	_place_sign()
 	move_to_front()
-	_build()
 
 
-func _process(delta: float) -> void:
-	_t += delta
-	if _stall_art != null and _stall_art.is_visible_in_tree() and not AccessSettings.calm:
-		_stall_art.queue_redraw()
+## The way out, the title and the purse, over the map's own bar.
+func _bar() -> PanelContainer:
+	var bar := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = BAR
+	style.set_content_margin_all(2)
+	bar.add_theme_stylebox_override("panel", style)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	bar.add_child(row)
+	row.add_child(UiParts.back_button(tr("< Back"), close))
+	row.add_child(UiParts.line(title("", place), 9, Color("f3e3b3")))
+	_purse.amount = int(_save().get("pearls", 0))
+	row.add_child(_purse)
+	return bar
 
 
-## The town's market at a glance (issue #822; Deovandski: "a market stall
-## with fishes and someone behind it calling the player in. It will be colored
-## according to the kingdoms colors"): the fishmonger at his stall at twice
-## the size, and his call on a sign under it, like the tailor's.
-func _add_stall() -> void:
-	_stall = Sheet.open(Styles.fishmonger_sheet(place))
-	if _stall == null:
-		return
-	_stall_art = Control.new()
-	_stall_art.custom_minimum_size = _stall.size * 2.0
-	_stall_art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_stall_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stall_art.draw.connect(func():
-		_stall_art.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
-		# Reduce flashing and motion: he stands still, mid-call.
-		_stall.draw(_stall_art, 2 if AccessSettings.calm else _stall.frame_at("call", _t), Vector2.ZERO))
-	_frame.picture(_stall_art)
-	var sign := PanelContainer.new()
+## The fishmonger's call on a sign (issue #822; Deovandski: "someone behind it
+## calling the player in"), beside the wheel or under it.
+func _add_sign() -> void:
+	_sign = PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("101d2c")
 	style.border_color = Color("feae34")
 	style.set_border_width_all(1)
 	style.set_content_margin_all(3)
-	sign.add_theme_stylebox_override("panel", style)
-	sign.size_flags_horizontal = Control.SIZE_FILL   # a width to wrap in, if the call is long
-	sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var keeper := get_node_or_null("/root/SaveManager")
-	var day: int = int(keeper.data.play.get("day", 1)) if keeper != null else 1
-	var words := UiParts.line(call_line(place, day), 8, Color("feae34"))
-	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sign.add_child(words)
-	_frame.side.add_child(sign)
+	_sign.add_theme_stylebox_override("panel", style)
+	_sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_call = UiParts.paragraph(call_line(place, int((_save().get("play", {}) as Dictionary).get("day", 1))), 8, Color("feae34"))
+	_call.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sign.add_child(_call)
+	wheel.add_child(_sign)
+	_sign.minimum_size_changed.connect(func(): _place_sign.call_deferred())   # its words wrapped
+
+
+## Under the wheel (or over it) on an upright screen; on a wide one on the side
+## with more room, or not at all.
+func _place_sign() -> void:
+	var out := wheel.rim + RadialMenu.MARGIN + 3.0
+	var c := wheel.centre
+	if ScreenFit.landscape(wheel.size):
+		var before := c.x - out
+		var after := wheel.size.x - c.x - out
+		var room := maxf(before, after) - 3.0
+		_sign.visible = room >= SIGN_LEAST
+		var w := _fit_sign(room, 2)
+		_sign.position = Vector2(c.x + out if after > before else c.x - out - w, c.y - _sign.size.y / 2.0).round()
+	else:
+		_sign.visible = true
+		_fit_sign(wheel.size.x - 8.0, 1)
+		var under := c.y + out + 2.0
+		_sign.position = Vector2((wheel.size.x - _sign.size.x) / 2.0, under if under + _sign.size.y <= wheel.size.y else c.y - out - 2.0 - _sign.size.y).round()
+
+
+## As wide as his words need on so many lines, up to `most`. Returns the width.
+func _fit_sign(most: float, lines: int) -> float:
+	var w := minf(most, RadialMenu.wrapped(_call.text, _call.get_theme_font("font"), _call.get_theme_font_size("font_size"), lines) + 10.0)
+	_sign.custom_minimum_size.x = w
+	_sign.size = Vector2(w, _sign.get_combined_minimum_size().y)
+	return w
 
 
 ## What the fishmonger calls out today: one of a few, the day's (the same in
@@ -165,72 +218,58 @@ static func add_hash_badge(button: Control, at: String, save: Dictionary) -> voi
 	button.tooltip_text = TranslationServer.translate("Market: buys Hash fish, and pays extra")
 
 
-## The buttons, two to a row (three on a wide screen would crowd the words).
-func _build() -> void:
-	_add_stall()
-	var box := _frame.rows()
-	var tiles: Array[Button] = []
+## The shops of this town, for the wheel, the Fishmonger on top.
+func _shops() -> Array:
+	var out := []
 	for id in SECTIONS:
-		var tile := UiParts.icon_tile(section_icon(id), section_name(id), section_name(id), _open_section.bind(id))
-		tile.set_meta("section", id)
-		if id == "market":
-			add_hash_badge(tile, place, _save())
-		Explain.attach(tile, func() -> Dictionary: return Explainers.market_section(id))
-		tiles.append(tile)
+		_add(out, id, section_icon(id), section_name(id), func() -> Dictionary: return Explainers.market_section(id), _open_section.bind(id))
+	if Market.hash_badge(_save(), place):
+		out[0].badge = FishCatalog.art("hash_sanbi", 12)   # while he carries a Hash fish (#880)
+	# The first step "Sell a fish" (#880): the Fishmonger glows, like Go
+	# fishing in a new game.
+	out[0].glow = IntroQuests.glows(_save(), "fishmonger")
 	# The tailor shop (issues #576, #581) and the restaurant (issue #712),
 	# moved here from the city pop-up.
 	if Styles.has_shop(place):
-		var tailor := UiParts.icon_tile(HudIcons.icon("styles"), tr("Tailor"), tr("Tailor shop"), func(): get_tree().change_scene_to_file("res://scenes/style_shop.tscn"))
-		tailor.set_meta("section", "tailor")
-		Explain.attach(tailor, func() -> Dictionary: return Explainers.place("styles"))
-		tiles.append(tailor)
+		_add(out, "tailor", HudIcons.icon("styles"), tr("Tailor"), func() -> Dictionary: return Explainers.place("styles"),
+			func():
+				reopen = true   # and back to the wheel, as from the others
+				left_by = "tailor"
+				get_tree().change_scene_to_file("res://scenes/style_shop.tscn"))
 	# The toy store (issue #839): gifts for Itanema, sent home by Winga.
 	if ItanemaCare.has_store(place):
-		var toys := UiParts.icon_tile(HudIcons.icon("heart"), tr("Toy store"), tr("Toy store"), func():
-			var panel := ItanemaPanel.open(self, place)
-			panel.closed.connect(func(): closed.emit()))
-		toys.set_meta("section", "toys")
-		Explain.attach(toys, func() -> Dictionary: return {"title": tr("Toy store"), "text": tr("Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy.")})
-		tiles.append(toys)
+		_add(out, "toys", HudIcons.icon("heart"), tr("Toy store"), {"title": tr("Toy store"), "text": tr("Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy.")},
+			func(): _over(ItanemaPanel.open(self, place)))
 	# The Nari Gel shop (issue #755): every kingdom and Forway.
 	if GelShop.has_shop(place):
-		var gels := UiParts.icon_tile(HudIcons.icon("gel_shop"), tr("Nari gels"), tr("Nari Gel shop"), func():
-			var panel := GelShopPanel.open(self, place)
-			panel.closed.connect(func(): closed.emit()))
-		gels.set_meta("section", "gels")
-		Explain.attach(gels, func() -> Dictionary: return {"title": tr("Nari Gel shop"), "text": tr("Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip.")})
-		tiles.append(gels)
+		_add(out, "gels", HudIcons.icon("gel_shop"), tr("Nari gels"), {"title": tr("Nari Gel shop"), "text": tr("Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip.")},
+			func(): _over(GelShopPanel.open(self, place)))
 	# Goods to carry (issue #753): Sanbi Salt at Sanbi.
 	if not Junk.shop_at(place).is_empty():
-		var goods := UiParts.icon_tile(FishCatalog.art(str(Junk.shop_at(place)[0].item), 16), tr("Goods"), tr("Goods"), func():
-			var panel := GoodsShopPanel.open(self, place)
-			panel.closed.connect(func(): closed.emit()))
-		goods.set_meta("section", "goods")
-		Explain.attach(goods, func() -> Dictionary: return {"title": tr("Goods"), "text": tr("Things to carry for the craft bench, like Sanbi's salt for salting fish and roe.")})
-		tiles.append(goods)
+		_add(out, "goods", FishCatalog.art(str(Junk.shop_at(place)[0].item), 16), tr("Goods"), {"title": tr("Goods"), "text": tr("Things to carry for the craft bench, like Sanbi's salt for salting fish and roe.")},
+			func(): _over(GoodsShopPanel.open(self, place)))
 	if Food.has_restaurant(place):
-		var eat := UiParts.icon_tile(HudIcons.icon("eat"), tr("Eat"), tr("Restaurant"), _open_restaurant)
-		eat.set_meta("section", "eat")
-		Explain.attach(eat, func() -> Dictionary: return Explainers.place("eat"))
-		tiles.append(eat)
-	var row: HBoxContainer
-	for i in tiles.size():
-		if i % 2 == 0:
-			row = HBoxContainer.new()
-			row.add_theme_constant_override("separation", 3)
-			box.add_child(row)
-		tiles[i].custom_minimum_size.y = maxf(tiles[i].custom_minimum_size.y, 30)
-		row.add_child(tiles[i])
-	# An odd one out keeps a tile's width, not the whole row.
-	if tiles.size() % 2 == 1:
-		var spacer := Control.new()
-		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(spacer)
-	# The first step "Sell a fish" (#880): the Fishmonger glows, like Go
-	# fishing in a new game.
-	if IntroQuests.glows(_save(), "fishmonger"):
-		Glow.on(tiles.filter(func(t): return str(t.get_meta("section", "")) == "market"))
+		_add(out, "eat", HudIcons.icon("eat"), tr("Eat"), func() -> Dictionary: return Explainers.place("eat"),
+			func(): _over(RestaurantPanel.open(self, place)))
+	return out
+
+
+## `about` is what its What's this? says: a dictionary, or what gives one.
+func _add(out: Array, id: String, icon: Texture2D, words: String, about: Variant, act: Callable) -> void:
+	out.append({"id": id, "icon": icon, "name": words, "about": about if about is Callable else func() -> Dictionary: return about})
+	_acts[id] = act
+
+
+## A shop that opens over the wheel: when it closes, the map shows his energy
+## and purse as it left them, and so does the bar.
+func _over(panel: Node) -> void:
+	panel.closed.connect(func():
+		closed.emit()
+		_purse.amount = int(_save().get("pearls", 0)))
+
+
+func prompts() -> Array:
+	return [["move", tr("Move")], ["ui_accept", str(wheel.options[wheel.at].name) if wheel.at >= 0 else tr("Select")], ["ui_explain", tr("What's this?")], ["ui_cancel", tr("Back")]]
 
 
 ## The save, looked up (the SaveManager autoload), so this script also
@@ -243,9 +282,5 @@ func _save() -> Dictionary:
 func _open_section(id: String) -> void:
 	Market.after_trip = false
 	Market.section = id
+	left_by = id
 	get_tree().change_scene_to_file("res://scenes/market.tscn")
-
-
-func _open_restaurant() -> void:
-	var r := RestaurantPanel.open(self, place)
-	r.closed.connect(func(): closed.emit())   # the map shows his energy and purse as the meal left them
