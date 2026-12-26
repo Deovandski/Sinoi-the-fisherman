@@ -93,7 +93,10 @@ static func pins(save: Dictionary, place: String, view := "", trail := []) -> Ar
 	for d in seen_from.get("doors", []):
 		if not d.has("point"):
 			out.append(_door_pin(d, d, place, trail, {}))
-	out.append_array(_floor_pins(save, key, services))
+	for pin in _floor_pins(save, key, services):
+		# A closed floor whose own spot already says so (Gandew's dungeons).
+		if pin.service != "closed" or not out.any(func(o): return o.service == "closed" and o.title == pin.title):
+			out.append(pin)
 	# What has no spot of its own, in this view or behind a door.
 	var seen := {}
 	for pin in out:
