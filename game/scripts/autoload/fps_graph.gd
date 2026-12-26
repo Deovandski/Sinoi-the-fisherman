@@ -249,9 +249,13 @@ func _measure_drawing() -> void:
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), showing())
 
 
-## Called by the tail node, last of every _process.
+## Called by the tail node, last of every _process: the screen is laid out, so
+## the counter goes where its header is now, not where it was a frame ago (it
+## slides as the map zooms out of a town, TownZoom).
 func _game_done() -> void:
 	_game_to = Time.get_ticks_usec()
+	if _graph.visible:
+		_place()
 
 
 const _TailScript := preload("res://scripts/autoload/fps_graph_tail.gd")
