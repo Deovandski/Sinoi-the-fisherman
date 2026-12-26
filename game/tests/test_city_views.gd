@@ -153,9 +153,11 @@ func _test_closed_and_done() -> void:
 	_check(not bool(_pin(save, "prayer").done), "the prayer is still to do")
 
 
+## The town's pin for `service`: its own, or the door it's behind (an embassy he
+## can walk into).
 func _pin(save: Dictionary, service: String) -> Dictionary:
 	for p in CityPoints.pins(save, str(save.location)):
-		if str(p.service) == service:
+		if service in [str(p.service), str(p.get("behind", ""))]:
 			return p
 	return {"shut": "", "done": false}
 
