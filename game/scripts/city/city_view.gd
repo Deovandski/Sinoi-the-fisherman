@@ -388,13 +388,20 @@ func _middle() -> Vector2:
 
 ## Keeps the picture filling the view; smaller than the view, it's centred. The
 ## bottom edge stops at the card on an upright screen, so nothing hides under it.
-func _clear(corner: Vector2) -> Vector2:
+## `by_hand`, the top edge comes down past the cards at the top (his quests, the
+## warnings), so no pin stays under them.
+func _clear(corner: Vector2, by_hand := false) -> Vector2:
 	var all := _picture.size
 	var r := room()
 	var out := corner
 	for axis in 2:
 		var most := all[axis] - r.size[axis]
-		out[axis] = most / 2.0 if most < 0.0 else clampf(corner[axis], 0.0, most)
+		var least := 0.0
+		if by_hand and axis == 1:
+			for card in over:
+				if card.position.y < size.y / 3.0:
+					least = minf(least, -card.end.y - 4.0)
+		out[axis] = most / 2.0 if most < 0.0 else clampf(corner[axis], least, most)
 	return out
 
 
@@ -419,7 +426,7 @@ func _best() -> Vector2:
 ## The right stick, and a drag.
 func pan_by(d: Vector2) -> void:
 	_follow = false
-	_cam = _clear(_cam - d)
+	_cam = _clear(_cam - d, true)
 	_put()
 
 
@@ -489,18 +496,30 @@ func _fit_card() -> void:
 	var h := _card.get_combined_minimum_size().y
 	_card.size = Vector2(w, h)
 	if wide() and at >= 0:
-		# In the right corner; in the left one while the picked pin would be under it.
+		# In the right corner; in the left one while the picked pin would be
+		# under it, or what's at the top right reaches down to it.
 		var spot := (pins[at].at as Vector2) - (_best() if _follow else _cam)
-		var under := Rect2(size - Vector2(w + 2.0, h + 2.0), Vector2(w + 2.0, h + 2.0)).grow(CityPoints.PIN)
-		_side_left = under.has_point(spot)
+		var in_the_way := func(x: float) -> int:
+			var there := Rect2(x, size.y - h - 2.0, w, h + 2.0)
+			return (2 if there.grow(CityPoints.PIN).has_point(spot) else 0) + (1 if over.any(func(c): return c.intersects(there)) else 0)
+		_side_left = in_the_way.call(2.0 + _left_room) < in_the_way.call(size.x - w - 2.0)
 	_card.position = Vector2(2.0 + _left_room if _side_left and wide() else size.x - w - 2.0, size.y - h - 2.0).round()
 
 
 ## Room kept at the bottom left, for Itanema's handheld on a wide screen.
 var _left_room := 0.0
 ## What PlayMap shows over the picture (his battery, his quests, Itanema's
-## handheld, the loan cards): the picked pin never stays under one.
+## handheld, the loan cards): the picked pin never stays under one, a drag can
+## pull the picture down past its top edge so no pin does (_clear), and the
+## card on a wide screen takes the corner that's free.
 var over: Array[Rect2] = []
+
+
+func keep_clear(cards: Array[Rect2]) -> void:
+	if cards != over:
+		over = cards
+		if wide():
+			_fit_card()
 
 
 func keep_left(px: float) -> void:
