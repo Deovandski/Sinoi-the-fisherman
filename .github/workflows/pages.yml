@@ -323,6 +323,8 @@ jobs:
           python3 tools/test_city_views.py
           # The travel numbers are the World Lore's (#1021): the game's fares, ways, Eguas and inns against the copy.
           python3 tools/travel_rules.py --check
+          # What happens on the road, where and how likely, is Vraki Atlas's: every event is in the copy, no number twice.
+          python3 tools/encounters.py --check
           # …and so are the days Winga mail takes between embassies (#1148).
           python3 tools/winga_days.py --check
           # Nothing is loaded from another site, every outside link is named in PRIVACY.md, and the code that

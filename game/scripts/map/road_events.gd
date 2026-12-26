@@ -1,6 +1,10 @@
 class_name RoadEvents
 extends RefCounted
-## Events on the road between towns (issue #253; data/road_events.json).
+## Events on the road between towns (issue #253). Their words, choices and what
+## they cost or give are data/road_events.json; how likely each is and where it
+## happens is Vraki Atlas's, copied into data/encounters.json
+## (tools/encounters.py; Deovandski, 2026-12-26: "set it at the atlas level and
+## have that game just inherit it").
 ## Like the West March campaign's travel, every circle of a trip rolls once:
 ## an encounter from the region's table, an omen (a sign or a rumour), or
 ## nothing. Like the weather (issue #145), a roll comes from the day, the road
@@ -16,6 +20,7 @@ extends RefCounted
 ##   var lines := RoadEvents.apply(save, choice.do, rng)                  # what it cost or gave
 
 const PATH := "res://data/road_events.json"
+const ATLAS_PATH := "res://data/encounters.json"
 ## Where the World Lore's fauna, flora and beasts live (issue #998;
 ## tools/habitats.py), for events and finds placed by the lore (issue #999).
 const LANDS_PATH := "res://data/habitats.json"
@@ -24,12 +29,27 @@ static var _data := {}
 static var _lands := {}
 
 
+## The game's events and the Atlas's numbers as one: the Atlas's "chances",
+## "seasons", "danger" and "ground", and on each event and roadside find where
+## it happens and how likely it is. The events keep road_events.json's order,
+## which the rolls go by.
 static func config() -> Dictionary:
 	if _data.is_empty():
-		var file := FileAccess.open(PATH, FileAccess.READ)
-		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
-		_data = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+		_data = _read(PATH)
+		var atlas := _read(ATLAS_PATH)
+		for section in ["chances", "seasons", "danger", "ground"]:
+			_data[section] = atlas.get(section, {})
+		for e in _data.get("events", []):
+			(e as Dictionary).merge(atlas.get("events", {}).get(str(e.id), {}))
+		for f in _data.get("forage", []):
+			(f as Dictionary).merge(atlas.get("finds", {}).get(str(f.item).trim_prefix("junk_"), {}))
 	return _data
+
+
+static func _read(path: String) -> Dictionary:
+	var file := FileAccess.open(path, FileAccess.READ)
+	var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
+	return parsed if typeof(parsed) == TYPE_DICTIONARY else {}
 
 
 ## Nights on the road for a trip of `circles`: one at every circle
@@ -58,17 +78,11 @@ static func weight(e: Dictionary, season: String, here: Dictionary = {}) -> floa
 	if grounded(e) and here.has("lands"):   # rarer where the lore has it only "also" (#999)
 		w *= lore_match(e, here)
 	if e.has("faction") and (here.get("reaches", []) as Array).has(str(e.faction)):   # ground it only reaches into
-		w *= float(danger_rules().get("reaches", 0.35))
+		w *= float(ground_rules().get("reaches", 0.35))
 	if here.is_empty() or is_good(e):   # a stray Egua isn't a danger
 		return w
-	match danger_type(e):
-		"bandits":
-			w *= _level_factor("weight", int((here.get("danger", [1, 1]) as Array)[0]))
-		"nature":
-			w *= _level_factor("weight", int((here.get("danger", [1, 1]) as Array)[1]))
-		"hash":
-			w *= _band_factor("hash_weight", int(here.get("hash", 5)))
-	return w
+	var type := danger_type(e)
+	return w if type == "" else w * _danger(type, "weight", here)
 
 
 ## What's rougher than a road on `trip`, said before he goes and never in his
@@ -87,29 +101,22 @@ static func warnings(trip: Dictionary) -> Array:
 	return out
 
 
-## The danger rules (road_events.json "danger", issue #983).
-static func danger_rules() -> Dictionary:
-	return config().get("danger", {})
-
-
 ## Which danger type an event goes by ("bandits", "nature" or "hash"), ""
 ## none: a faction's event by the bandits, the rest by kind.
 static func danger_type(e: Dictionary) -> String:
 	if e.has("faction"):
 		return "bandits"
-	return str((danger_rules().get("types", {}) as Dictionary).get(str(e.get("kind", "")), ""))
+	return str(config().get("danger", {}).get("kinds", {}).get(str(e.get("kind", "")), ""))
 
 
-## A level's factor (1 Low to 3 High) from danger rule `key`.
-static func _level_factor(key: String, level: int) -> float:
-	var by: Array = danger_rules().get(key, [1.0, 1.0, 1.0])
+## What circle `here`'s level of danger `type` ("bandits" and "nature", 1 Low
+## to 3 High, or "hash", band 1 Most to 5 Rarest) does to `what`: the "chance"
+## of an encounter, or the "weight" of the type's own events.
+static func _danger(type: String, what: String, here: Dictionary) -> float:
+	var levels: Array = here.get("danger", [1, 1])
+	var level: int = {"bandits": int(levels[0]), "nature": int(levels[1]), "hash": int(here.get("hash", 5))}[type]
+	var by: Array = config().get("danger", {}).get("types", {}).get(type, {}).get(what, [1.0])
 	return float(by[clampi(level - 1, 0, by.size() - 1)])
-
-
-## A Hash band's factor (1 Most to 5 Rarest) from danger rule `key`.
-static func _band_factor(key: String, band: int) -> float:
-	var by: Array = danger_rules().get(key, [1.0, 1.0, 1.0, 1.0, 1.0])
-	return float(by[clampi(band - 1, 0, by.size() - 1)])
 
 
 ## How much likelier an encounter is on circle `here` than the plain chance:
@@ -117,11 +124,10 @@ static func _band_factor(key: String, band: int) -> float:
 ## West March campaign, band 1 widens the roll most, band 2 a little, and
 ## bands 3 to 5 count as the calmest level), and more again off the road.
 static func danger_factor(here: Dictionary) -> float:
-	var levels: Array = here.get("danger", [])
-	if levels.size() < 2:
+	if (here.get("danger", []) as Array).size() < 2:
 		return 1.0
-	var f := (_level_factor("chance", int(levels[0])) + _level_factor("chance", int(levels[1])) + _band_factor("hash_chance", int(here.get("hash", 5)))) / 3.0
-	return f * float(danger_rules().get("off_road", 1.0)) if bool(here.get("off_road", false)) else f
+	var f := (_danger("bandits", "chance", here) + _danger("nature", "chance", here) + _danger("hash", "chance", here)) / 3.0
+	return f * float(ground_rules().get("off_road", 1.0)) if bool(here.get("off_road", false)) else f
 
 
 ## True for an event that's no trouble (the music plays on).
@@ -130,8 +136,7 @@ static func is_good(e: Dictionary) -> bool:
 
 
 ## The kinds of road event, the order Dev Mode groups them in (Debug › Road
-## events and the debug world map's odds): every event has one kind, and the
-## seasons go by it.
+## events): every event has one kind, and the seasons go by it.
 const KINDS := ["people", "bandits", "fauna", "hash", "flora", "weather"]
 
 
@@ -223,9 +228,7 @@ static func ground(leg: Dictionary) -> Dictionary:
 ## out), and only the entries that have some.
 static func lands_data() -> Dictionary:
 	if _lands.is_empty():
-		var file := FileAccess.open(LANDS_PATH, FileAccess.READ)
-		var parsed: Variant = JSON.parse_string(file.get_as_text()) if file != null else null
-		var lore: Dictionary = parsed if typeof(parsed) == TYPE_DICTIONARY else {}
+		var lore := _read(LANDS_PATH)
 		var areas := {}
 		for a in lore.get("areas", []):
 			areas[str(a.id)] = str(a.get("name", a.id))
@@ -253,12 +256,14 @@ static func spot_at(trip: Dictionary, i: int) -> Dictionary:
 	return spot
 
 
-## The rules for events and finds placed by the World Lore (road_events.json
-## "lore_ground"): "also" (how likely where the entry is only also found),
-## "near" (how many circles from a town count as near it), "off" (the regions
-## where none happen: the sea lanes).
-static func lore_rules() -> Dictionary:
-	return config().get("lore_ground", {})
+## The Atlas's rules for the ground: "reaches" (how likely a faction's event
+## is where it only reaches in), "off_road" (how much likelier an encounter is
+## where no road goes) and, for events and finds placed by the World Lore,
+## "also" (how likely where the entry is only also found), "near" (how many
+## circles from a town count as near it) and "off" (the regions where none
+## happen: the sea lanes).
+static func ground_rules() -> Dictionary:
+	return config().get("ground", {})
 
 
 ## True for an event or a find placed by the World Lore: it names its entry
@@ -267,10 +272,9 @@ static func grounded(e: Dictionary) -> bool:
 	return e.has("lore") or e.has("lands") or e.has("near")
 
 
-## The World Lore entries an event or find names (one, or a list).
+## The World Lore entries an event or find names.
 static func lore_names(e: Dictionary) -> Array:
-	var l: Variant = e.get("lore", [])
-	return [str(l)] if typeof(l) == TYPE_STRING else (l as Array).map(func(x): return str(x))
+	return (e.get("lore", []) as Array).map(func(x): return str(x))
 
 
 ## How well circle `spot` (spot_at()) fits an event or find placed by the
@@ -280,7 +284,7 @@ static func lore_names(e: Dictionary) -> Array:
 static func lore_match(e: Dictionary, spot: Dictionary) -> float:
 	if spot.is_empty() or not spot.has("lands"):
 		return 0.0
-	var rules := lore_rules()
+	var rules := ground_rules()
 	if (rules.get("off", []) as Array).has(str(spot.get("region", ""))):
 		return 0.0
 	if not on_road(e, spot):
@@ -313,20 +317,6 @@ static func lore_match(e: Dictionary, spot: Dictionary) -> float:
 static func on_road(e: Dictionary, spot: Dictionary) -> bool:
 	var road: Array = e.get("road", [])
 	return road.is_empty() or (road.has(str(spot.get("from", ""))) and road.has(str(spot.get("to", ""))))
-
-
-## Where an event or a find placed by the World Lore happens, in words for
-## Dev Mode: its entries, its lands, the towns it keeps near and its road.
-static func lore_where(e: Dictionary) -> Array:
-	var names: Dictionary = lands_data().get("areas", {})
-	var out := lore_names(e)
-	for land in e.get("lands", []):
-		out.append(str(names.get(str(land), land)))
-	for town in e.get("near", []):
-		out.append(str(town))
-	if e.has("road"):
-		out.append(" - ".join((e.road as Array).map(func(t): return TranslationServer.translate(str(t)))))
-	return out
 
 
 ## Which leg circle `i` (0-based, counted over the whole trip) is on:

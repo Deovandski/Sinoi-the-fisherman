@@ -2042,10 +2042,6 @@ msgstr "Mang đến cho bạn bởi Deovandski, tác giả bộ truyện #Husban
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "Mang đến cho bạn bởi Deovandski, CEO/Nhà sáng lập Wizard Deo Solutions, và tác giả bộ truyện #HusbandOutWorld!"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Buhraies Plains"
-msgstr "Đồng Bằng Buhraies"
-
 msgid "Bullseye!"
 msgstr "Trúng hồng tâm!"
 
@@ -2791,10 +2787,6 @@ msgstr "Đầm lầy Cruro"
 msgid "Cruro swamps"
 msgstr "Đầm lầy Cruro"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Cruro Swamps & Sanbi Coast"
-msgstr "Đầm lầy Cruro và bờ biển Sanbi"
-
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_bagnazu.region
@@ -3253,10 +3245,6 @@ msgstr "Xóa ảnh này?"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Mê sảng"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Delta & Sanbi Forests"
-msgstr "Châu thổ và rừng Sanbi"
 
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
@@ -4480,10 +4468,6 @@ msgstr "Vịnh Freeish, Vùng Nước Rẽ Nhánh và Hồ Âm Ấm"
 msgid "Freeish Embassy"
 msgstr "Đại sứ quán Freeish"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Freeish Forests"
-msgstr "Rừng Freeish"
-
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "Xanh lục Freeish"
@@ -4578,10 +4562,6 @@ msgstr "Fuhrair Frost"
 msgid "Fuhrair lakeshore"
 msgstr "Bờ hồ Fuhrair"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Fuhrair Mountains"
-msgstr "Dãy núi Fuhrair"
-
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "Lưới đầy"
@@ -4621,7 +4601,6 @@ msgid "Gandew"
 msgstr "Gandew"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "Sa mạc Gandew"
 
@@ -5642,7 +5621,6 @@ msgstr "Nay’tụi’nó’trốn’"
 
 #. data/places.json: Hifuna.name
 #. data/spots.json: hifuna.name
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "Hifuna"
 
@@ -6479,10 +6457,6 @@ msgstr "Hồ"
 msgid "Lakes"
 msgstr "Hồ"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Lakes & Rivers"
-msgstr "Hồ và sông"
-
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
 msgstr "Câu được 5 con huyền thoại."
@@ -6739,10 +6713,6 @@ msgstr "Hải đăng"
 #. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
 msgid "Lighthouse Keeper Shift"
 msgstr "Ca trực hải đăng"
-
-#, c-format
-msgid "Likelier in: %s"
-msgstr "Hay xảy ra vào: %s"
 
 #, c-format
 msgid "Likeliest: %s"
@@ -7878,24 +7848,6 @@ msgstr "Biển"
 #, c-format
 msgid "Ocean off %s"
 msgstr "Biển ngoài khơi %s"
-
-msgid "Odds: a roadside find"
-msgstr "Tỉ lệ: nhặt được đồ ven đường"
-
-msgid "Odds: a sign"
-msgstr "Tỉ lệ: điềm báo"
-
-msgid "Odds: an encounter"
-msgstr "Tỉ lệ: cuộc chạm trán"
-
-msgid "Odds: anything happens"
-msgstr "Tỉ lệ: bất cứ gì"
-
-msgid "Odds: off"
-msgstr "Tỉ lệ: tắt"
-
-msgid "Odds: word of a legend"
-msgstr "Tỉ lệ: tin về một huyền thoại"
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -9531,10 +9483,6 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s so với giá thường của chợ này hôm nay."
 
 #, c-format
-msgid "%s: %s%%"
-msgstr "%s: %s%%"
-
-#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9841,10 +9789,6 @@ msgstr "Điểm: %d (%s)"
 msgid "*scribble scribble*"
 msgstr "*nguệch ngoạc*"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Sea & Islands"
-msgstr "Biển và đảo"
-
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "Sơn xanh biển"
@@ -9875,10 +9819,6 @@ msgstr "Kín rồi!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "Bìa da hải cẩu"
-
-#, c-format
-msgid "Season: %s"
-msgstr "Mùa: %s"
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -11637,10 +11577,6 @@ msgstr "Vực Sâu"
 msgid "The desert"
 msgstr "Sa mạc"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Desert's Edge"
-msgstr "Rìa Sa Mạc"
-
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "Bến tàu cầu nguyện mỗi ngày một lần. Mai quay lại nhé."
 
@@ -11924,10 +11860,6 @@ msgstr "Ngọc trai gắn vào nhẫn. Bán như một chiếc nhẫn ngọc tra
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Ngọc trai đung đưa trên chiếc nhẫn bên dưới. Chạm để gắn khi nó ở ngay trên giữa nhẫn."
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Plains"
-msgstr "Đồng Bằng"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -13231,10 +13163,6 @@ msgstr "Nơi Shared Delta gặp Vùng Nước Giữa, ngoài khơi Winga Beak."
 #. data/places.json: Fork Point.water
 msgid "Where two rivers meet"
 msgstr "Nơi hai con sông gặp nhau"
-
-#, c-format
-msgid "Where: %s"
-msgstr "Ở đâu: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wher’s’ma’Steen’…"

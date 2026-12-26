@@ -2042,10 +2042,6 @@ msgstr "#HusbandOutWorld 시리즈의 작가이자 Wizard Deo Solutions의 CEO/�
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "Wizard Deo Solutions의 CEO/창업자이자 #HusbandOutWorld 시리즈의 작가, Deovandski가 선보입니다!"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Buhraies Plains"
-msgstr "부라이에스 평원"
-
 msgid "Bullseye!"
 msgstr "정중앙!"
 
@@ -2791,10 +2787,6 @@ msgstr "크루로 늪"
 msgid "Cruro swamps"
 msgstr "크루로 늪지"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Cruro Swamps & Sanbi Coast"
-msgstr "크루로 늪과 산비 해안"
-
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_bagnazu.region
@@ -3253,10 +3245,6 @@ msgstr "이 사진을 지울까요?"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "정신 혼미"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Delta & Sanbi Forests"
-msgstr "삼각주와 산비 숲"
 
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
@@ -4480,10 +4468,6 @@ msgstr "프리이시 만, 갈래물와 미지근한 호수"
 msgid "Freeish Embassy"
 msgstr "프리이시 대사관"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Freeish Forests"
-msgstr "프리이시 숲"
-
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "프리이시 그린"
@@ -4578,10 +4562,6 @@ msgstr "푸레어 프로스트"
 msgid "Fuhrair lakeshore"
 msgstr "푸레어 호숫가"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Fuhrair Mountains"
-msgstr "푸레어 산맥"
-
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "가득 찬 그물"
@@ -4621,7 +4601,6 @@ msgid "Gandew"
 msgstr "간듀"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "간듀 사막"
 
@@ -5642,7 +5621,6 @@ msgstr "오’늘’숨’었’어’"
 
 #. data/places.json: Hifuna.name
 #. data/spots.json: hifuna.name
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "히푸나"
 
@@ -6479,10 +6457,6 @@ msgstr "호수"
 msgid "Lakes"
 msgstr "호수"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Lakes & Rivers"
-msgstr "호수와 강"
-
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
 msgstr "전설 5마리를 낚아 올리세요."
@@ -6739,10 +6713,6 @@ msgstr "등대"
 #. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
 msgid "Lighthouse Keeper Shift"
 msgstr "등대지기 근무"
-
-#, c-format
-msgid "Likelier in: %s"
-msgstr "자주 생기는 때: %s"
 
 #, c-format
 msgid "Likeliest: %s"
@@ -7878,24 +7848,6 @@ msgstr "바다"
 #, c-format
 msgid "Ocean off %s"
 msgstr "%s 앞바다"
-
-msgid "Odds: a roadside find"
-msgstr "확률: 길가의 발견"
-
-msgid "Odds: a sign"
-msgstr "확률: 징조"
-
-msgid "Odds: an encounter"
-msgstr "확률: 조우"
-
-msgid "Odds: anything happens"
-msgstr "확률: 무엇이든"
-
-msgid "Odds: off"
-msgstr "확률: 끔"
-
-msgid "Odds: word of a legend"
-msgstr "확률: 전설의 소문"
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -9531,10 +9483,6 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: 오늘은 이 시장의 평소 가격보다 %s."
 
 #, c-format
-msgid "%s: %s%%"
-msgstr "%s: %s%%"
-
-#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9841,10 +9789,6 @@ msgstr "점수: %d (%s)"
 msgid "*scribble scribble*"
 msgstr "*사각사각*"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Sea & Islands"
-msgstr "바다와 섬"
-
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "바다 파랑 칠"
@@ -9875,10 +9819,6 @@ msgstr "메웠다!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "물범 가죽 표지"
-
-#, c-format
-msgid "Season: %s"
-msgstr "계절: %s"
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -11637,10 +11577,6 @@ msgstr "심해"
 msgid "The desert"
 msgstr "사막"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Desert's Edge"
-msgstr "사막 가장자리"
-
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "부두 기도는 하루에 한 번. 내일 다시 오자."
 
@@ -11924,10 +11860,6 @@ msgstr "반지에 박은 진주. 진주 반지로 팔려서, 따로따로보다 
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "진주가 아래 반지 위에서 흔들려요. 반지 한가운데 위에 오면 탭해서 박아요."
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Plains"
-msgstr "평원"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -13231,10 +13163,6 @@ msgstr "함께 쓰는 삼각주가 가운데 물와 만나는 곳, 윙가 비크
 #. data/places.json: Fork Point.water
 msgid "Where two rivers meet"
 msgstr "두 강이 만나는 곳"
-
-#, c-format
-msgid "Where: %s"
-msgstr "장소: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wher’s’ma’Steen’…"

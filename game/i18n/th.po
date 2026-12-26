@@ -2042,10 +2042,6 @@ msgstr "นำเสนอโดย Deovandski ผู้เขียนซีร
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "นำเสนอโดย Deovandski CEO/ผู้ก่อตั้ง Wizard Deo Solutions และผู้เขียนซีรีส์ #HusbandOutWorld!"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Buhraies Plains"
-msgstr "ที่ราบบูไรส์"
-
 msgid "Bullseye!"
 msgstr "เข้าเป้า!"
 
@@ -2791,10 +2787,6 @@ msgstr "บึงครูโร"
 msgid "Cruro swamps"
 msgstr "หนองน้ำครูโร"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Cruro Swamps & Sanbi Coast"
-msgstr "บึงครูโรและชายฝั่งซันบี"
-
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_bagnazu.region
@@ -3253,10 +3245,6 @@ msgstr "ลบรูปนี้ไหม?"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "เพ้อ"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Delta & Sanbi Forests"
-msgstr "สามเหลี่ยมปากแม่น้ำและป่าซันบี"
 
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
@@ -4480,10 +4468,6 @@ msgstr "อ่าวฟรีอิช ลำน้ำแยก และทะ�
 msgid "Freeish Embassy"
 msgstr "สถานทูตฟรีอิช"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Freeish Forests"
-msgstr "ป่าฟรีอิช"
-
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "เขียวฟรีอิช"
@@ -4578,10 +4562,6 @@ msgstr "ฟูแรร์ฟรอสต์"
 msgid "Fuhrair lakeshore"
 msgstr "ริมทะเลสาบฟูแรร์"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Fuhrair Mountains"
-msgstr "เทือกเขาฟูแรร์"
-
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "อวนเต็ม"
@@ -4621,7 +4601,6 @@ msgid "Gandew"
 msgstr "แกนดิว"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "ทะเลทรายแกนดิว"
 
@@ -5642,7 +5621,6 @@ msgstr "วัน’นี้’หลบ’อยู่’"
 
 #. data/places.json: Hifuna.name
 #. data/spots.json: hifuna.name
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "ฮิฟูนา"
 
@@ -6479,10 +6457,6 @@ msgstr "ทะเลสาบ"
 msgid "Lakes"
 msgstr "ทะเลสาบ"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Lakes & Rivers"
-msgstr "ทะเลสาบและแม่น้ำ"
-
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
 msgstr "ตกปลาตำนานขึ้นมา 5 ตัว"
@@ -6739,10 +6713,6 @@ msgstr "ประภาคาร"
 #. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
 msgid "Lighthouse Keeper Shift"
 msgstr "กะผู้ดูแลประภาคาร"
-
-#, c-format
-msgid "Likelier in: %s"
-msgstr "เกิดบ่อยใน: %s"
 
 #, c-format
 msgid "Likeliest: %s"
@@ -7878,24 +7848,6 @@ msgstr "มหาสมุทร"
 #, c-format
 msgid "Ocean off %s"
 msgstr "ทะเลนอกชายฝั่ง%s"
-
-msgid "Odds: a roadside find"
-msgstr "โอกาส: ของที่พบข้างทาง"
-
-msgid "Odds: a sign"
-msgstr "โอกาส: ลางบอกเหตุ"
-
-msgid "Odds: an encounter"
-msgstr "โอกาส: การเผชิญหน้า"
-
-msgid "Odds: anything happens"
-msgstr "โอกาส: อะไรก็ได้"
-
-msgid "Odds: off"
-msgstr "โอกาส: ปิด"
-
-msgid "Odds: word of a legend"
-msgstr "โอกาส: ข่าวของตำนาน"
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -9531,10 +9483,6 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: วันนี้ %s เทียบกับราคาปกติของตลาดนี้"
 
 #, c-format
-msgid "%s: %s%%"
-msgstr "%s: %s%%"
-
-#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9841,10 +9789,6 @@ msgstr "คะแนน: %d (%s)"
 msgid "*scribble scribble*"
 msgstr "*ขีดๆ เขียนๆ*"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Sea & Islands"
-msgstr "ทะเลและหมู่เกาะ"
-
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "สีฟ้าทะเล"
@@ -9875,10 +9819,6 @@ msgstr "อุดแล้ว!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "ปกหนังแมวน้ำ"
-
-#, c-format
-msgid "Season: %s"
-msgstr "ฤดู: %s"
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -11637,10 +11577,6 @@ msgstr "ทะเลลึก"
 msgid "The desert"
 msgstr "ทะเลทราย"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Desert's Edge"
-msgstr "ชายขอบทะเลทราย"
-
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "ท่าเรืออธิษฐานวันละครั้ง พรุ่งนี้มาใหม่นะ"
 
@@ -11924,10 +11860,6 @@ msgstr "ไข่มุกฝังในแหวน ขายได้เห�
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "ไข่มุกแกว่งอยู่เหนือแหวนข้างล่าง แตะเพื่อฝังเมื่อมันอยู่เหนือกลางแหวน"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Plains"
-msgstr "ที่ราบ"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -13231,10 +13163,6 @@ msgstr "ที่ที่สามเหลี่ยมปากแม่น้
 #. data/places.json: Fork Point.water
 msgid "Where two rivers meet"
 msgstr "ที่ซึ่งแม่น้ำสองสายมาบรรจบ"
-
-#, c-format
-msgid "Where: %s"
-msgstr "ที่ไหน: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wher’s’ma’Steen’…"

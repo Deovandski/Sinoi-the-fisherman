@@ -84,8 +84,15 @@ static func _pass_through(all: Array, gone: Dictionary) -> Array:
 		for k in ["looks", "danger", "hash", "factions", "reaches", "water", "lands"]:
 			if a.has(k) and b.has(k):
 				r[k] = (a[k] as Array) + (b[k] as Array)
+		r.zones = _tables(a) + _tables(b)   # the shorter road's circles keep their own table
 		out.append(r)
 	return out
+
+
+## The encounter table each circle of road `r` rolls: its zone's, else the road's.
+static func _tables(r: Dictionary) -> Array:
+	var zones: Array = r.get("zones", [])
+	return range(int(r.circles)).map(func(k): return str(zones[k]) if k < zones.size() and str(zones[k]) != "" else str(r.get("region", "")))
 
 
 ## Route `r` turned so that it ends at `id` (`to_it`) or starts there: its
@@ -96,7 +103,7 @@ static func _toward(r: Dictionary, id: String, to_it: bool) -> Dictionary:
 	var t := r.duplicate(true)
 	t.from = r.to
 	t.to = r.from
-	for k in ["path", "looks", "danger", "hash", "factions", "reaches", "water", "lands"]:
+	for k in ["path", "looks", "danger", "hash", "factions", "reaches", "water", "lands", "zones"]:
 		if t.has(k):
 			(t[k] as Array).reverse()
 	return t

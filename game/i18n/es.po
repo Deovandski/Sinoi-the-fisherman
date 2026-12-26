@@ -2048,10 +2048,6 @@ msgstr "Te lo trae Deovandski, autor de la serie #HusbandOutWorld y CEO/fundador
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "¡Te lo trae Deovandski, CEO/fundador de Wizard Deo Solutions y autor de la serie #HusbandOutWorld!"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Buhraies Plains"
-msgstr "Llanuras de los Buhraies"
-
 msgid "Bullseye!"
 msgstr "¡En el blanco!"
 
@@ -2797,10 +2793,6 @@ msgstr "Pantanos de Cruro"
 msgid "Cruro swamps"
 msgstr "Pantanos de Cruro"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Cruro Swamps & Sanbi Coast"
-msgstr "Pantanos de Cruro y costa de Sanbi"
-
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_bagnazu.region
@@ -3296,10 +3288,6 @@ msgstr "¿Borrar esta foto?"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Delirando"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Delta & Sanbi Forests"
-msgstr "Delta y bosques de Sanbi"
 
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
@@ -4525,10 +4513,6 @@ msgstr "Bahía de Freeish, Aguas Bifurcadas y Lago Tibio"
 msgid "Freeish Embassy"
 msgstr "Embajada de Freeish"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Freeish Forests"
-msgstr "Bosques de Freeish"
-
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "Verdoso de Freeish"
@@ -4623,10 +4607,6 @@ msgstr "Fuhrair Frost"
 msgid "Fuhrair lakeshore"
 msgstr "Orilla del lago en Fuhrair"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Fuhrair Mountains"
-msgstr "Montañas de Fuhrair"
-
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "Red llena"
@@ -4666,7 +4646,6 @@ msgid "Gandew"
 msgstr "Gandew"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "Desierto de Gandew"
 
@@ -5694,7 +5673,6 @@ msgstr "Hoy’se’es’con’den’"
 
 #. data/places.json: Hifuna.name
 #. data/spots.json: hifuna.name
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "Hifuna"
 
@@ -6532,10 +6510,6 @@ msgstr "Lago"
 msgid "Lakes"
 msgstr "Lagos"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Lakes & Rivers"
-msgstr "Lagos y ríos"
-
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
 msgstr "Saca 5 leyendas."
@@ -6792,10 +6766,6 @@ msgstr "Faro"
 #. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
 msgid "Lighthouse Keeper Shift"
 msgstr "Turno de farero"
-
-#, c-format
-msgid "Likelier in: %s"
-msgstr "Más probable en: %s"
 
 #, c-format
 msgid "Likeliest: %s"
@@ -7933,24 +7903,6 @@ msgstr "Océano"
 #, c-format
 msgid "Ocean off %s"
 msgstr "Océano frente a %s"
-
-msgid "Odds: a roadside find"
-msgstr "Probabilidad: un hallazgo junto al camino"
-
-msgid "Odds: a sign"
-msgstr "Probabilidad: un presagio"
-
-msgid "Odds: an encounter"
-msgstr "Probabilidad: un encuentro"
-
-msgid "Odds: anything happens"
-msgstr "Probabilidad: cualquier cosa"
-
-msgid "Odds: off"
-msgstr "Probabilidad: apagado"
-
-msgid "Odds: word of a legend"
-msgstr "Probabilidad: noticias de una leyenda"
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -9590,10 +9542,6 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s respecto al precio habitual de este mercado hoy."
 
 #, c-format
-msgid "%s: %s%%"
-msgstr "%s: %s%%"
-
-#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9900,10 +9848,6 @@ msgstr "Puntuación: %d (%s)"
 msgid "*scribble scribble*"
 msgstr "*garabato garabato*"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Sea & Islands"
-msgstr "Mar e islas"
-
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "Pintura azul mar"
@@ -9934,10 +9878,6 @@ msgstr "¡Sellada!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "Tapa de piel de foca"
-
-#, c-format
-msgid "Season: %s"
-msgstr "Estación: %s"
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -11704,10 +11644,6 @@ msgstr "Las Profundidades"
 msgid "The desert"
 msgstr "El desierto"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Desert's Edge"
-msgstr "El Borde del Desierto"
-
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "En los muelles se reza una vez al día. Vuelve mañana."
 
@@ -11991,10 +11927,6 @@ msgstr "La perla engastada en el anillo. Se vende como un anillo con perla, por 
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "La perla se balancea sobre el anillo de abajo. Toca para engastarla cuando esté sobre el centro del anillo."
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Plains"
-msgstr "Las Llanuras"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -13301,10 +13233,6 @@ msgstr "Donde el Shared Delta se une a Aguas Medias, frente a Winga Beak."
 #. data/places.json: Fork Point.water
 msgid "Where two rivers meet"
 msgstr "Donde se juntan dos ríos"
-
-#, c-format
-msgid "Where: %s"
-msgstr "Dónde: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wher’s’ma’Steen’…"

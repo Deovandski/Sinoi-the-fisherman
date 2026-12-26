@@ -5,6 +5,8 @@
 		"Adapted from the Vraki West March campaign's 'Events & Encounters' (one d12 table per region, a d6 roll per circle on long trips: 1 encounter, 2 a sign or omen) and its rumours; each event's 'source' names the row it comes from.",
 		"The regions are the campaign's region tables, named after the lore's regions since West March #103 (issue #1017): each event that named an old table names every table its roads went to (Forway Plains & Roads: The Plains, Delta & Sanbi Forests and Lakes & Rivers; Sanbi Coast & Swamps: Cruro Swamps & Sanbi Coast and Lakes & Rivers; Desert: Gandew Desert and Fuhrair Mountains; Freeish Forests: also Fuhrair Mountains; Hifuna & the Far North: Hifuna), so no road lost one, and a 'source' names the row in the table's new name.",
 		"The game's version is its own: plain words, kid friendly, and losses a fisherman can take.",
+		"How likely everything is and where it happens is Vraki Atlas's (Deovandski, 2026-12-26: 'set it at the atlas level and have that game just inherit it'): 'chances', 'seasons', 'danger', 'ground', and each event's and find's 'kind', 'good', 'weight', 'regions', 'faction', 'lore', 'lands', 'near', 'road', 'hash_bands' and 'off_road' are in encounters.json, which tools/encounters.py copies from there. The notes on them below say why they are as they are; change the numbers in the Atlas.",
+		"An event the Atlas doesn't have says 'own': true and has those keys here.",
 		"Each circle rolls once, from the day, the road and the circle (scripts/map/road_events.gd), like the weather, so reloading changes nothing and Danger sense can see it coming.",
 		"'chances': per circle, an encounter or else an omen (10% an encounter: Deovandski, 2026-12-04, issue #260, 'with ebbs and flows depending on the season.",
 		"More fauna issues on spring, more bandits on summer').",
@@ -20,7 +22,7 @@
 		"'loot' (issue #747; Deovandski, 2026-12-13: \"I agree with all of it.\"), an effect: each entry's 'item' (a junk.json item, or 'junk' for any line junk) comes 'count' times [least, most], with its 'chance', into the backpack (or his hands). Won Greenbread Catch under a falling Greenbread (#761), Greenbread core and always beans; Dodge the Herd, Bagarisa fur; the guards share their Sabala bait; the bandits' leftovers hold line junk; the village festival hands out Gosutam.",
 		"'forage': when a circle has no encounter, omen or rumour, 'chances' › 'forage' is the chance Sinoi picks something by the roadside: one of the items that grows there (a 'lore' item where the World Lore puts its plant, issue #999; else by 'regions', the road's region), 'count' of them. It's a line in the footer, like an omen.",
 		"Grubs (issue #938; HusbandOutWorld Q&A P19: \"dug from riverbanks and the forest floor… a forager turns them up on the road\"): bait for the insect eaters.",
-		"Every number is Claude's first guess: tune them here.",
+		"Every number is Claude's first guess.",
 		"'weight' (optional, 1 by default) makes an event rarer or likelier among its region's.",
 		"'egua' ('child'): a tamed Egua left tied behind the cart, his if he has none (with one already, the effect's other parts only).",
 		"The bandit camp left behind came from a friend of Deovandski's and Deovandski (issue #279), and asked for in the West March campaign too.",
@@ -35,15 +37,15 @@
 		"'standing' (issue #969; Deovandski, 2026-12-18, picked faction standing from West March's road): Sinoi's standing with Forway, the Blue Wozens and the Cruros, in hearts like the merchants'. A choice's 'standing' (or, for a game, 'standing_win' and 'standing_lose') adds points: every 'per_heart' points a heart, up to 'max'. The Cruros' are the Cruro hearts of #959 (a road trade counts as a barter worth 'cruro_points').",
 		"Forway's loans count too (Deovandski, 2026-12-19, on #982): a Forway loan paid off before Forway calls it in earns 'forway_repaid' points, and Forway calling the debt in costs 'forway_default'.",
 		"The lore map's factions and danger (issue #983; Deovandski, 2026-12-19: \"Pull in all the factions and the map changes\", HusbandOutWorld #426): every circle of a road has its danger, bandits and nature, 1 to 3 (beasts too until #991), and the factions whose ground it's on (routes.json, from the lore map by tools/world_map.py).",
-		"Where a faction only reaches into the circle's zone (routes.json 'reaches', since the lore map's zones of 2026-12-24), its event is 'danger' › 'reaches' times as likely, as an animal the lore has only 'also' there (Deovandski, 2026-12-24: \"seems fair\").",
-		"'danger': an encounter is 'chance' times as likely by the bandits' and nature's levels and 'hash_chance' by the circle's Hash band (1 Most to 5 Rarest), the three averaged (across every road about as many as before, fewer on the safest, more on the wildest; band 1 adds about a fifth, band 2 a tenth, bands 3 to 5 count as the calmest level); a faction's or a bandit event is 'weight' times as likely by the bandits' level, the weather's by nature's, and an animal's or a Hash creature's 'hash_weight' times as likely by the Hash band ('types' says which kind goes by which), but never a good one (a stray Egua, a passing school). The numbers are Claude's first guess.",
-		"'off_road' (issue #1120; Deovandski, 2026-12-25, of Aldemeri: \"now it's just going to be more dangerous to go there\"): on a circle no road reaches (routes.json 'off_road') an encounter is 'danger' › 'off_road' times as likely, Claude's first guess; an event with 'off_road' true happens there on its faction's ground whatever the region (the Aldemeri bandits).",
-		"Hash replaced beasts (issue #991; HusbandOutWorld #435, Deovandski, 2026-12-19: \"Change the encounter roll\"): every circle also has its Hash band, as the lore site works it out (routes.json 'hash'). Deovandski picked, on #991: the band weighs the animals (more trouble near Hifuna), it widens the roll like the West March campaign's (band 1 adds two encounter numbers, band 2 one: 'hash_chance'), and Hash creatures show up on the road.",
+		"Where a faction only reaches into the circle's zone (routes.json 'reaches', since the lore map's zones of 2026-12-24), its event is 'ground' › 'reaches' times as likely, as an animal the lore has only 'also' there (Deovandski, 2026-12-24: \"seems fair\").",
+		"'danger': an encounter is 'chance' times as likely by the bandits' and nature's levels and the circle's Hash band (1 Most to 5 Rarest), the three averaged (across every road about as many as before, fewer on the safest, more on the wildest; band 1 adds about a fifth, band 2 a tenth, bands 3 to 5 count as the calmest level); a faction's or a bandit event is 'weight' times as likely by the bandits' level, the weather's by nature's, and an animal's or a Hash creature's by the Hash band ('kinds' says which kind goes by which), but never a good one (a stray Egua, a passing school). The numbers are Claude's first guess.",
+		"'off_road' (issue #1120; Deovandski, 2026-12-25, of Aldemeri: \"now it's just going to be more dangerous to go there\"): on a circle no road reaches (routes.json 'off_road') an encounter is 'ground' › 'off_road' times as likely, Claude's first guess; an event with 'off_road' true happens there on its faction's ground whatever the region (the Aldemeri bandits).",
+		"Hash replaced beasts (issue #991; HusbandOutWorld #435, Deovandski, 2026-12-19: \"Change the encounter roll\"): every circle also has its Hash band, as the lore site works it out (routes.json 'hash'). Deovandski picked, on #991: the band weighs the animals (more trouble near Hifuna), it widens the roll like the West March campaign's (band 1 adds two encounter numbers, band 2 one), and Hash creatures show up on the road.",
 		"An event with 'hash_bands' happens only on a circle of those bands: the Hash creatures near Hifuna (kind 'hash'). They are Claude's, from Beasts.md › Hash {X}: bigger, balder, angrier versions of the animals, a piece of one is proof for an embassy's bounty, and old ones can burst at the end of their life (the Hifuna beasts).",
 		"An event with a 'faction' (a lore id) happens only on that faction's ground: anywhere there when it names no regions, else in those regions too.",
-		"The World Lore's lands (issue #999; HusbandOutWorld #445, content/habitats.json): an event or a find with 'lore' (a Fauna, Flora or Beasts entry, or a list of them) happens only on a circle that touches that entry's areas (each circle's 'lands' in game/data/routes.json, from tools/world_map.py; each entry's 'main' and 'also' in game/data/habitats.json, from tools/habitats.py), and 'lore_ground' › 'also' times as likely where the entry is only also found.",
+		"The World Lore's lands (issue #999; HusbandOutWorld #445, content/habitats.json): an event or a find with 'lore' (a Fauna, Flora or Beasts entry, or a list of them) happens only on a circle that touches that entry's areas (each circle's 'lands' in game/data/routes.json, from tools/world_map.py; each entry's 'main' and 'also' in game/data/habitats.json, from tools/habitats.py), and 'ground' › 'also' times as likely where the entry is only also found.",
 		"The desert's edge (HusbandOutWorld World Lore Q&A › World Map, M29; Deovandski, 2026-12-22: Sundeath to Midridge and the yellow circles round the golden open desert are \"the transition zone\"): its circles roll West March's The Desert's Edge table instead of their road's (routes.json 'zones'), so every event the Gandew Desert's table could bring by region can come there too, and the Sundeath patrol keeps near Sundeath as well as on the open desert.",
-		"'lands' (area ids) puts an event on those lands instead (the desert's sandstorms and Sundeath patrols), and 'near' (towns) on the first 'lore_ground' › 'near' circles out of those towns too. None of these happen on the 'off' regions (the sea lanes) or where the circle isn't known.",
+		"'lands' (area ids) puts an event on those lands instead (the desert's sandstorms and Sundeath patrols), and 'near' (towns) on the first 'ground' › 'near' circles out of those towns too. None of these happen on the 'off' regions (the sea lanes) or where the circle isn't known.",
 		"Deovandski, 2026-12-21, on #999: \"wood people only stays in the plane, or close to Tastyleaf. Hifuna people appears sometimes near Tastyleaf and Hifuna. And yes for Hash creatures.\" So the Wood People keep to the Buhraies Plains and near Tastyleaf (no longer the Freeish Forests), the Hifuna Wood People turn up now and then near Tastyleaf and in Hifuna, and each Hash creature keeps to its plain kind's lands (a Hash Wooly where the Woolies live).",
 		"New creatures and plants on the roads (issue #1001; Deovandski, 2026-12-21: \"based on the update world map zoning.\"): what the World Lore's habitats now put on the game's roads, each from its entry (kid friendly, a nudge, not a summary): a Monica Swarm on the plains, a Sand Worm in the desert, a wild Wooly herd in the Fuhrair Mountains, a Koalin in the Sanbi and Cruro Forests, a Sweet Sting by Sweetlake, a Brunto in the Freeish Region, a Forway guard's Big Winga over the kingdoms; by the roadside, Buzeta in the southern forests and Wood Yabuca on the Buhraies Plains. Events and numbers are Claude's first guess.",
 		"Perderhora (issue #1090; Deovandski, 2026-12-24: \"incorporate Perderhora as a road event\"; Characters.md: \"a pair of feet sticking out of the ground as you hike around deep in the forests northwest of Forway\"): 'road' (the towns at its two ends) keeps an event to one road, so 'lands' plains on Forway to Flatland is the four circles that run along that forest. Rare, never a fight, and the name only as a guess.",
@@ -95,39 +97,22 @@
 			{"id": "wood_people_guild", "lore": "wood-people", "name": "The Wood People (bandits)", "about": "Bandits who sell protection from the Wood People, or set the Wood People on those who won't pay. Paying earns their favour, and the fee gets smaller."}
 		]
 	},
-	"danger": {
-		"chance": [0.85, 1.1, 1.4],
-		"hash_chance": [1.45, 1.15, 0.85, 0.85, 0.85],
-		"weight": [0.5, 1.0, 2.0],
-		"reaches": 0.35,
-		"off_road": 2.0,
-		"hash_weight": [2.0, 1.5, 1.0, 0.6, 0.5],
-		"types": {"bandits": "bandits", "fauna": "hash", "hash": "hash", "weather": "nature"}
-	},
 	"source": "https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/D%26D%20Campaign/07%20-%20Events%20%26%20Encounters.md",
-	"chances": {"encounter": 0.10, "omen": 0.07, "legend": 0.06, "forage": 0.06},
-	"lore_ground": {"also": 0.35, "near": 2, "off": ["Sea & Islands"]},
 	"forage": [
-		{"item": "junk_cocona", "lore": "Cocona", "count": [1, 1]},
-		{"item": "junk_gosutam", "lore": "Gosutam", "count": [1, 2]},
-		{"item": "junk_girdol_flowers", "lore": "Girdol", "count": [1, 3]},
-		{"item": "junk_grubs", "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Freeish Forests", "Fuhrair Mountains", "Cruro Swamps & Sanbi Coast"], "count": [1, 2]},
-		{"item": "junk_lehuj", "lore": "Lehuj", "count": [1, 2]},
-		{"item": "junk_emerenthy", "lore": "Emerenthy", "count": [1, 3]},
-		{"item": "junk_buzeta", "lore": "Buzeta", "count": [1, 2]},
-		{"item": "junk_wood_yabuca", "lore": "Wood Yabuca", "count": [1, 1]}
+		{"item": "junk_cocona", "count": [1, 1]},
+		{"item": "junk_gosutam", "count": [1, 2]},
+		{"item": "junk_girdol_flowers", "count": [1, 3]},
+		{"item": "junk_grubs", "count": [1, 2]},
+		{"item": "junk_lehuj", "count": [1, 2]},
+		{"item": "junk_emerenthy", "count": [1, 3]},
+		{"item": "junk_buzeta", "count": [1, 2]},
+		{"item": "junk_wood_yabuca", "count": [1, 1]}
 	],
 	"legend_rumour": {"days": 4, "boost": 5.0, "town": 0.25},
 	"school": {"water": "ocean", "bigger": 1.0, "streak": 5},
-	"seasons": {
-		"spring": {"rate": 1.0, "kinds": {"fauna": 2}},
-		"summer": {"rate": 1.2, "kinds": {"bandits": 2, "flora": 2}},
-		"fall": {"rate": 1.0, "kinds": {"people": 2}},
-		"winter": {"rate": 0.8, "kinds": {"weather": 2, "flora": 0.5}}
-	},
 	"events": [
 		{
-			"id": "bandit_leftovers", "kind": "bandits", "weight": 0.35, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests"], "source": "A friend of Deovandski's and Deovandski, 2026-12-05 (issue #279)",
+			"id": "bandit_leftovers", "source": "A friend of Deovandski's and Deovandski, 2026-12-05 (issue #279)",
 			"title": "A bandit camp, left behind", "text": "An overturned cart, a cold fire, sacks torn open: bandits left in a hurry. Something big shifts behind the cart. It could be a trap.",
 			"choices": [
 				{"text": "Go through it all", "play": "sneak_across", "win": {"egua": "child", "pearls": 15, "loot": [{"item": "junk", "count": [1, 2], "chance": 0.7}]}, "lose": {"pearls_pct": 10, "min": 10}},
@@ -135,7 +120,7 @@
 			]
 		},
 		{
-			"id": "merchants_camp", "kind": "people", "good": true, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests", "Hifuna"], "source": "Deovandski, 2026-12-04 (issue #260)",
+			"id": "merchants_camp", "source": "Deovandski, 2026-12-04 (issue #260)",
 			"title": "Travelling merchants", "text": "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire.",
 			"choices": [
 				{"text": "Stay at their campfire tonight", "do": {"camp": "merchants"}},
@@ -143,7 +128,7 @@
 			]
 		},
 		{
-			"id": "bagarisa_herd", "kind": "fauna", "lore": "Bagarisa", "source": "The Plains 1",
+			"id": "bagarisa_herd", "source": "The Plains 1",
 			"title": "A Bagarisa herd", "text": "A herd of Bagarisa blocks the road. They smell terrible and don't want to move.",
 			"choices": [
 				{"text": "Wait for them to pass", "do": {"energy": -1}},
@@ -151,7 +136,7 @@
 			]
 		},
 		{
-			"id": "blue_wozens", "kind": "bandits", "faction": "blue-wozens", "source": "The Plains 2",
+			"id": "blue_wozens", "source": "The Plains 2",
 			"title": "The Blue Wozens", "text": "Bandits in blue hats ask for a \"donation\". They'd rather take your balls than fight.",
 			"choices": [
 				{"text": "Pay them", "do": {"pearls_pct": 0.15, "min": 3}, "standing": {"wozens": 1}},
@@ -160,9 +145,6 @@
 		},
 		{
 			"id": "blue_wozens_night",
-			"kind": "bandits",
-			"faction": "blue-wozens",
-			"weight": 0.5,
 			"source": "The Plains 2, at night (issue #754)",
 			"title": "The Blue Wozens at night",
 			"text": "Blue hats creep round Sinoi's camp in the dark, after his balls.",
@@ -173,9 +155,6 @@
 		},
 		{
 			"id": "nari_smoke",
-			"kind": "bandits",
-			"regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast"],
-			"weight": 0.7,
 			"source": "Deovandski, 2026-12-13 (issue #766); the Nari signal bombs (Science - Nari Bombs.md)",
 			"title": "Smoke over the road",
 			"text": "Coloured smoke rises ahead: a Nari signal, or bandits faking one to draw travellers in?",
@@ -185,7 +164,7 @@
 			]
 		},
 		{
-			"id": "forway_patrol", "kind": "people", "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers"], "source": "The Plains 3",
+			"id": "forway_patrol", "source": "The Plains 3",
 			"title": "A Forway patrol", "text": "Forway guards stop Sinoi and ask to see his badge. It takes a long time.",
 			"choices": [
 				{"text": "Wait for them", "do": {"energy": -1}, "standing": {"forway": 1}},
@@ -193,7 +172,7 @@
 			]
 		},
 		{
-			"id": "stray_egua", "kind": "fauna", "good": true, "lore": "Egua", "source": "The Plains 12",
+			"id": "stray_egua", "source": "The Plains 12",
 			"title": "A stray Egua", "text": "A friendly Egua trots up and carries Sinoi's pack for a while.",
 			"choices": [
 				{"text": "Pat it", "do": {"energy": 1}}
@@ -201,8 +180,6 @@
 		},
 		{
 			"id": "soreno_sacks",
-			"kind": "fauna",
-			"lore": "Soreno",
 			"source": "Deovandski, 2026-12-13 (issue #752); the Soreno, the World Lore's grain pest (Fauna.md)",
 			"title": "Sorenos in the sacks",
 			"text": "A farmer shares Sinoi's campfire. At night, Sorenos pour out of his grain sacks, after anything to eat.",
@@ -212,7 +189,7 @@
 			]
 		},
 		{
-			"id": "wozen_pack", "kind": "fauna", "lore": "Wozen", "source": "Freeish Forests 1",
+			"id": "wozen_pack", "source": "Freeish Forests 1",
 			"title": "A Wozen pack", "text": "Wozens circle Sinoi's camp, sniffing at the fish in his backpack.",
 			"choices": [
 				{"text": "Throw them a fish", "do": {"fish_any": -1}},
@@ -220,7 +197,7 @@
 			]
 		},
 		{
-			"id": "wild_steen", "kind": "flora", "good": true, "lore": "Steen", "weight": 0.8, "source": "Flora.md, Steen (issue #760)",
+			"id": "wild_steen", "source": "Flora.md, Steen (issue #760)",
 			"title": "Wild Steen", "text": "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it.",
 			"choices": [
 				{"text": "Forage for Steen", "play": "forage_the_wilds", "win": {"steen": 2, "xp": 1}, "lose": {"energy": -1}},
@@ -228,14 +205,14 @@
 			]
 		},
 		{
-			"id": "falling_greenbread", "kind": "flora", "lore": "Greenbread", "source": "Freeish Forests 4",
+			"id": "falling_greenbread", "source": "Freeish Forests 4",
 			"title": "Falling Greenbread", "text": "A huge Greenbread fruit drops from high up. Look out!",
 			"choices": [
 				{"text": "Catch the beans!", "play": "catch_the_greenbread", "win": {"loot": [{"item": "junk_greenbread_core", "count": [1, 1], "chance": 0.6}, {"item": "junk_greenbread_beans", "count": [2, 4], "chance": 1.0}]}, "lose": {"energy": -2}}
 			]
 		},
 		{
-			"id": "village_festival", "kind": "people", "good": true, "regions": ["Freeish Forests", "Fuhrair Mountains"], "source": "Freeish Forests 12",
+			"id": "village_festival", "source": "Freeish Forests 12",
 			"title": "A village festival", "text": "A village throws a party: free food, loud music and lots of dancing.",
 			"choices": [
 				{"text": "Join in", "do": {"energy": 2, "xp": 1, "loot": [{"item": "junk_gosutam", "count": [1, 2], "chance": 0.6}]}},
@@ -244,7 +221,7 @@
 			]
 		},
 		{
-			"id": "wood_people", "kind": "fauna", "lore": "Wood People", "near": ["Tastyleaf"], "source": "Beasts.md, Wood People (issue #751)",
+			"id": "wood_people", "source": "Beasts.md, Wood People (issue #751)",
 			"title": "Wood People", "text": "A few Wood People amble across the way, their vines feeling the ground. A fost stone glints in the grass nearby: they're drawn to those.",
 			"choices": [
 				{"text": "Wait for them to wander off", "do": {"energy": -1}},
@@ -252,7 +229,7 @@
 			]
 		},
 		{
-			"id": "hifuna_wood_people", "kind": "fauna", "weight": 0.4, "lore": "Hifuna Wood People", "near": ["Tastyleaf"], "source": "Beasts.md, Hifuna Wood People (issue #999)",
+			"id": "hifuna_wood_people", "source": "Beasts.md, Hifuna Wood People (issue #999)",
 			"title": "A Hifuna Person", "text": "A Wood Person gone wrong: scarred bark, vines whipping at everything around it, even the trees. A Hifuna Person, and it has seen Sinoi.",
 			"choices": [
 				{"text": "Run for it!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2}},
@@ -260,7 +237,7 @@
 			]
 		},
 		{
-			"id": "monica_swarm", "kind": "fauna", "weight": 0.6, "lore": "Monica Swarm", "source": "Beasts.md, Monica Swarm (issue #1001)",
+			"id": "monica_swarm", "source": "Beasts.md, Monica Swarm (issue #1001)",
 			"title": "A Monica Swarm", "text": "A cloud of Monica butterflies swirls over something big that died in the grass. Beautiful from afar. Up close, not so much.",
 			"choices": [
 				{"text": "Give it a wide berth", "do": {"energy": -1}},
@@ -268,7 +245,7 @@
 			]
 		},
 		{
-			"id": "sand_worm", "kind": "fauna", "lore": "Sand Worms", "source": "Beasts.md, Sand Worms (issue #1001)",
+			"id": "sand_worm", "source": "Beasts.md, Sand Worms (issue #1001)",
 			"title": "A Sand Worm", "text": "The sand ripples ahead of the road, then goes still. A Sand Worm lies buried there, waiting for someone to walk over it.",
 			"choices": [
 				{"text": "Go the long way round", "do": {"energy": -1}},
@@ -276,7 +253,7 @@
 			]
 		},
 		{
-			"id": "wooly_herd", "kind": "fauna", "lore": "Wooly", "source": "Fauna.md, Wooly (issue #1001)",
+			"id": "wooly_herd", "source": "Fauna.md, Wooly (issue #1001)",
 			"title": "Wild Woolies", "text": "A herd of wild Woolies, shaggy and stubborn, fills the mountain path. Far up the slope, one lets out a scream that echoes off the peaks.",
 			"choices": [
 				{"text": "Wait for them to move", "do": {"energy": -1}},
@@ -284,7 +261,7 @@
 			]
 		},
 		{
-			"id": "koalin", "kind": "fauna", "weight": 0.6, "lore": "Koalin", "source": "Beasts.md, Koalin (issue #1001)",
+			"id": "koalin", "source": "Beasts.md, Koalin (issue #1001)",
 			"title": "A Koalin", "text": "A Koalin watches from the trees, its white beard fanned out. A heavy, gloomy feeling settles on Sinoi.",
 			"choices": [
 				{"text": "Back away slowly", "do": {"energy": -1}},
@@ -292,7 +269,7 @@
 			]
 		},
 		{
-			"id": "sweet_sting", "kind": "fauna", "lore": "Sweet Sting", "source": "Beasts.md, Sweet Sting (issue #1001)",
+			"id": "sweet_sting", "source": "Beasts.md, Sweet Sting (issue #1001)",
 			"title": "A Sweet Sting", "text": "A deep buzz: a huge Sweet Sting worker flies by with tree sap for its black honey. Best not to get in her way.",
 			"choices": [
 				{"text": "Freeze until she's gone", "do": {"energy": -1}},
@@ -300,21 +277,21 @@
 			]
 		},
 		{
-			"id": "brunto", "kind": "fauna", "good": true, "weight": 0.5, "lore": "Bruntos", "source": "Beasts.md, Bruntos (issue #1001)",
+			"id": "brunto", "source": "Beasts.md, Bruntos (issue #1001)",
 			"title": "A wild Brunto", "text": "A Brunto, whose family escaped some boat long ago, swings down from a tree and walks with Sinoi for a while.",
 			"choices": [
 				{"text": "Walk together", "do": {"energy": 1}}
 			]
 		},
 		{
-			"id": "big_winga", "kind": "fauna", "good": true, "weight": 0.5, "lore": "Big Wingas", "source": "Beasts.md, Big Wingas (issue #1001)",
+			"id": "big_winga", "source": "Beasts.md, Big Wingas (issue #1001)",
 			"title": "A Big Winga", "text": "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun.",
 			"choices": [
 				{"text": "Watch it fly", "do": {"xp": 1}}
 			]
 		},
 		{
-			"id": "walking_skin", "kind": "fauna", "lore": "Walking {X} Skin", "source": "Buhraies Plains 3",
+			"id": "walking_skin", "source": "Buhraies Plains 3",
 			"title": "Walking Skin", "text": "A swarm of Walking Skin drifts out of Bahyum, right across the path.",
 			"choices": [
 				{"text": "Hide until they pass", "do": {"energy": -1}},
@@ -322,7 +299,7 @@
 			]
 		},
 		{
-			"id": "pink_winga", "kind": "fauna", "lore": "Pink Winga", "source": "Buhraies Plains 5",
+			"id": "pink_winga", "source": "Buhraies Plains 5",
 			"title": "Pink Winga", "text": "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors.",
 			"choices": [
 				{"text": "Keep low and walk on", "do": {"energy": -1}},
@@ -330,7 +307,7 @@
 			]
 		},
 		{
-			"id": "waterfall_queue", "kind": "people", "regions": ["Buhraies Plains"], "source": "Buhraies Plains 10",
+			"id": "waterfall_queue", "source": "Buhraies Plains 10",
 			"title": "The elevator queue", "text": "The Waterfall elevator has a long line, and Sanbians go first.",
 			"choices": [
 				{"text": "Wait in line", "do": {"energy": -1}},
@@ -338,7 +315,7 @@
 			]
 		},
 		{
-			"id": "crocus", "kind": "fauna", "lore": "Crocus", "source": "Cruro Swamps & Sanbi Coast 1",
+			"id": "crocus", "source": "Cruro Swamps & Sanbi Coast 1",
 			"title": "Crocus in the reeds", "text": "Two Crocus hide in the reeds, waiting for a snack.",
 			"choices": [
 				{"text": "Sneak across!", "play": "sneak_across", "win": {}, "lose": {"fish": -1}},
@@ -346,7 +323,7 @@
 			]
 		},
 		{
-			"id": "cruro_hunters", "kind": "people", "regions": ["Cruro Swamps & Sanbi Coast", "Lakes & Rivers"], "source": "Cruro Swamps & Sanbi Coast 2",
+			"id": "cruro_hunters", "source": "Cruro Swamps & Sanbi Coast 2",
 			"title": "Cruro hunters", "text": "Cruro hunters block the path and grunt at Sinoi's backpack.",
 			"choices": [
 				{"text": "Trade them a fish", "do": {"fish_any": -1, "pearls": 5}, "standing": {"cruros": 1}},
@@ -354,7 +331,7 @@
 			]
 		},
 		{
-			"id": "half_cruro_runaway", "kind": "people", "weight": 0.6, "regions": ["Cruro Swamps & Sanbi Coast", "Lakes & Rivers"], "source": "The Half-Cruro guild (Deovandski, 2026-12-26: earned by 'Two good turns a week, and the road')",
+			"id": "half_cruro_runaway", "source": "The Half-Cruro guild (Deovandski, 2026-12-26: earned by 'Two good turns a week, and the road')",
 			"title": "A Cruro on the run", "text": "A muddy Cruro ducks behind Sinoi and holds up a wet page: \"Zico. Sanbi.\" Hunters come grunting up the path.",
 			"choices": [
 				{"text": "Point the hunters the wrong way", "do": {"energy": -1}, "standing": {"half_cruros": 3}},
@@ -363,7 +340,7 @@
 			]
 		},
 		{
-			"id": "guards_fishing", "kind": "people", "good": true, "regions": ["Cruro Swamps & Sanbi Coast", "Lakes & Rivers"], "source": "Cruro Swamps & Sanbi Coast 5",
+			"id": "guards_fishing", "source": "Cruro Swamps & Sanbi Coast 5",
 			"title": "Guards gone fishing", "text": "Off-duty Sanbi guards are fishing by the road and share their tricks.",
 			"choices": [
 				{"text": "Fish with them", "do": {"xp": 2, "energy": -1, "loot": [{"item": "junk_sabala_bait", "count": [1, 2], "chance": 1.0}]}},
@@ -371,7 +348,7 @@
 			]
 		},
 		{
-			"id": "aldemeri_bandits", "kind": "bandits", "faction": "beer-balls", "off_road": true, "regions": ["Cruro Swamps & Sanbi Coast", "Lakes & Rivers"], "source": "Cruro Swamps & Sanbi Coast 7",
+			"id": "aldemeri_bandits", "source": "Cruro Swamps & Sanbi Coast 7",
 			"title": "Aldemeri bandits", "text": "Bandits climb out of the Aldemeri ruins. They want Sinoi's tackle.",
 			"choices": [
 				{"text": "Hand it over", "do": {"tackle": -1}},
@@ -379,7 +356,7 @@
 			]
 		},
 		{
-			"id": "sandstorm", "kind": "weather", "lands": ["gandew-desert"], "source": "Gandew Desert 6",
+			"id": "sandstorm", "source": "Gandew Desert 6",
 			"title": "Sandstorm", "text": "A sandstorm hides the road. Sinoi can't see a thing.",
 			"choices": [
 				{"text": "Wait it out", "do": {"days": 1}},
@@ -387,14 +364,14 @@
 			]
 		},
 		{
-			"id": "saynas", "kind": "fauna", "good": true, "lore": "Sayna", "source": "Gandew Desert 9",
+			"id": "saynas", "source": "Gandew Desert 9",
 			"title": "Playful Saynas", "text": "Saynas play in the sand: \"Pohw-pohhhww!\" One tags along for a while.",
 			"choices": [
 				{"text": "Play with them", "do": {"energy": 1, "xp": 1}}
 			]
 		},
 		{
-			"id": "sundeath_patrol", "kind": "people", "lands": ["gandew-desert"], "near": ["Sundeath"], "source": "Gandew Desert 12",
+			"id": "sundeath_patrol", "source": "Gandew Desert 12",
 			"title": "A Sundeath patrol", "text": "A Sundeath patrol is looking for someone guilty, and they check every bag.",
 			"choices": [
 				{"text": "Let them look", "do": {"fish_any": -1}},
@@ -402,7 +379,7 @@
 			]
 		},
 		{
-			"id": "ptaina", "kind": "fauna", "regions": ["Sea & Islands"], "source": "Sea & Islands 1",
+			"id": "ptaina", "source": "Sea & Islands 1",
 			"title": "A Ptaina", "text": "A Ptaina stuns the fish around the boat, and the helmsman too.",
 			"choices": [
 				{"text": "Hold on tight", "do": {"energy": -1}},
@@ -410,7 +387,7 @@
 			]
 		},
 		{
-			"id": "white_roundies", "kind": "people", "good": true, "regions": ["Sea & Islands"], "source": "Sea & Islands 2",
+			"id": "white_roundies", "source": "Sea & Islands 2",
 			"title": "White Roundies", "text": "White Roundies swim alongside the boat. They'll trade a treasure for some food.",
 			"choices": [
 				{"text": "Give them a fish", "do": {"fish_any": -1, "trinket": 1}},
@@ -419,7 +396,7 @@
 			]
 		},
 		{
-			"id": "sea_fog", "kind": "weather", "regions": ["Sea & Islands"], "source": "Sea & Islands 4",
+			"id": "sea_fog", "source": "Sea & Islands 4",
 			"title": "Sea fog", "text": "Thick fog rolls in, and the boat slows to a crawl.",
 			"choices": [
 				{"text": "Wait for it to clear", "do": {"days": 1}},
@@ -427,7 +404,7 @@
 			]
 		},
 		{
-			"id": "smugglers", "kind": "bandits", "faction": "beer-balls", "regions": ["Sea & Islands"], "source": "Sea & Islands 9",
+			"id": "smugglers", "source": "Sea & Islands 9",
 			"title": "Smugglers", "text": "Smugglers want some balls to make sure Sinoi forgets he saw them.",
 			"choices": [
 				{"text": "Pay them", "do": {"pearls_pct": 0.1, "min": 3}},
@@ -436,8 +413,6 @@
 		},
 		{
 			"id": "storm_leak",
-			"kind": "weather",
-			"regions": ["Sea & Islands"],
 			"source": "Deovandski, 2026-12-13 (issue #767); the Boat Repair profession (Professions.md)",
 			"title": "A wave cracks the hull",
 			"text": "A big wave slams the boat and the old planks split. Seawater bubbles up through the cracks.",
@@ -447,14 +422,14 @@
 			]
 		},
 		{
-			"id": "giant_sanbi", "kind": "fauna", "good": true, "regions": ["Sea & Islands"], "source": "Sea & Islands 10",
+			"id": "giant_sanbi", "source": "Sea & Islands 10",
 			"title": "A giant Sanbi", "text": "A giant Sanbi rises next to the boat and stares right at Sinoi.",
 			"choices": [
 				{"text": "Stare back", "do": {"xp": 3}}
 			]
 		},
 		{
-			"id": "passing_school", "kind": "fauna", "good": true, "regions": ["Sea & Islands"], "source": "Deovandski, 2026-12-06 (issue #375)",
+			"id": "passing_school", "source": "Deovandski, 2026-12-06 (issue #375)",
 			"title": "A huge school", "text": "A huge school of fish streams past the boat. Sinoi grabs his rod: time for some action!",
 			"choices": [
 				{"text": "Cast into the school!", "play": "into_the_school", "win": {"catch": 1}, "lose": {}},
@@ -462,7 +437,7 @@
 			]
 		},
 		{
-			"id": "bagarisa_brothers", "kind": "people", "faction": "bagarisa-brothers", "weight": 0.6, "source": "Factions.md, Bagarisa Brothers (issue #983)",
+			"id": "bagarisa_brothers", "source": "Factions.md, Bagarisa Brothers (issue #983)",
 			"title": "The Bagarisa Brothers", "text": "Two men in bright red block the road, fists up: \"Guilty until proven innocent!\" They want to know where Sinoi's catch came from.",
 			"choices": [
 				{"text": "Tell them the truth, slowly", "do": {"energy": -1}, "standing": {"bagarisa": 1}},
@@ -470,7 +445,7 @@
 			]
 		},
 		{
-			"id": "beer_balls", "kind": "bandits", "faction": "beer-balls", "weight": 0.6, "source": "Factions.md, Beer Balls (issue #983)",
+			"id": "beer_balls", "source": "Factions.md, Beer Balls (issue #983)",
 			"title": "The Beer Balls", "text": "Round men under a \"Beer Balls\" sign want \"beer money\". Half the bandits around here use the name, so who knows who they really are.",
 			"choices": [
 				{"text": "Pay for their beer", "do": {"pearls_pct": 0.1, "min": 2}, "standing": {"beer_balls": 1}},
@@ -478,7 +453,7 @@
 			]
 		},
 		{
-			"id": "black_magina", "kind": "bandits", "faction": "black-magina", "source": "Factions.md, Black Magina (issue #983)",
+			"id": "black_magina", "source": "Factions.md, Black Magina (issue #983)",
 			"title": "Sweet smoke", "text": "Sweet smoke drifts over the road and Sinoi's eyes grow heavy. Black Magina put travellers to sleep to go through their bags, but they never hurt anyone.",
 			"choices": [
 				{"text": "Hold your breath and run!", "play": "run_for_it", "win": {}, "lose": {"fish_any": -1, "energy": -1}, "standing_win": {"black_magina": -1}},
@@ -486,7 +461,7 @@
 			]
 		},
 		{
-			"id": "black_sapphires", "kind": "people", "faction": "black-sapphires", "weight": 0.4, "source": "Factions.md, Black Sapphires (issue #983)",
+			"id": "black_sapphires", "source": "Factions.md, Black Sapphires (issue #983)",
 			"title": "A Sapphire's stare", "text": "A Sapphire adventurer watches Sinoi for a long time, then walks on. People whisper that the Black Sapphires make people disappear.",
 			"choices": [
 				{"text": "Keep your head down and walk", "do": {"energy": -1}},
@@ -494,7 +469,7 @@
 			]
 		},
 		{
-			"id": "fallen_tree", "kind": "people", "faction": "fallen-tree", "source": "Factions.md, Fallen Tree (issue #983)",
+			"id": "fallen_tree", "source": "Factions.md, Fallen Tree (issue #983)",
 			"title": "The Fallen Tree", "text": "Ragged ex-adventurers step out of the trees. They're after Forway's guards and treasure, not fishermen, but they look hungry.",
 			"choices": [
 				{"text": "Share a fish", "do": {"fish_any": -1, "xp": 1}, "standing": {"fallen_tree": 2}},
@@ -502,7 +477,7 @@
 			]
 		},
 		{
-			"id": "hidden_soreno", "kind": "people", "faction": "hidden-soreno", "weight": 0.5, "source": "Factions.md, Hidden Soreno (issue #983)",
+			"id": "hidden_soreno", "source": "Factions.md, Hidden Soreno (issue #983)",
 			"title": "A quiet stranger", "text": "A well-dressed stranger asks, very quietly, who Sinoi saw on the road today, and pays for a good answer.",
 			"choices": [
 				{"text": "Tell them", "do": {"pearls": 6}, "standing": {"hidden_soreno": 1}},
@@ -510,7 +485,7 @@
 			]
 		},
 		{
-			"id": "pps", "kind": "people", "faction": "pps", "weight": 0.6, "source": "Factions.md, PPs (issue #983)",
+			"id": "pps", "source": "Factions.md, PPs (issue #983)",
 			"title": "The PPs", "text": "Women adventurers surround Sinoi: someone said a man was running off with a child's toy. It's the gift he's taking home to Itanema.",
 			"choices": [
 				{"text": "Explain, very carefully", "do": {"energy": -1}, "standing": {"pps": 1}},
@@ -518,7 +493,7 @@
 			]
 		},
 		{
-			"id": "red_winga", "kind": "people", "faction": "red-winga", "weight": 0.6, "source": "Factions.md, Red Winga (issue #983)",
+			"id": "red_winga", "source": "Factions.md, Red Winga (issue #983)",
 			"title": "A charming stranger", "text": "A charming stranger buys Sinoi a cup of tea by the road and asks about everyone he knows. \"We are here to please you.\"",
 			"choices": [
 				{"text": "Chat away", "do": {"energy": 1}, "standing": {"red_winga": 1}},
@@ -526,7 +501,7 @@
 			]
 		},
 		{
-			"id": "triangle_lovers", "kind": "bandits", "faction": "triangle-lovers", "source": "Factions.md, Triangle Lovers (issue #983)",
+			"id": "triangle_lovers", "source": "Factions.md, Triangle Lovers (issue #983)",
 			"title": "The city fee", "text": "A man with a metal badge says Triangle likes well-behaved visitors, and that well-behaved visitors pay the city fee.",
 			"choices": [
 				{"text": "Pay the fee", "do": {"pearls_pct": 0.08, "min": 2}, "standing": {"triangle_lovers": 1}},
@@ -534,7 +509,7 @@
 			]
 		},
 		{
-			"id": "wood_people_guild", "kind": "bandits", "faction": "wood-people", "weight": 1.5, "source": "Factions.md, Wood People (issue #983)",
+			"id": "wood_people_guild", "source": "Factions.md, Wood People (issue #983)",
 			"title": "Protection money", "text": "Men with a badge hidden in their coats offer Sinoi protection from the Wood People, for a fee. Say no, and the Wood People might just turn up.",
 			"choices": [
 				{"text": "Pay for protection", "do": {"pearls_pct": 0.1, "min": 3}, "standing": {"wood_people_guild": 1}},
@@ -542,7 +517,7 @@
 			]
 		},
 		{
-			"id": "hash_egua", "kind": "hash", "hash_bands": [1, 2], "lore": "Egua", "source": "Beasts.md, Hash {X} (issue #991)",
+			"id": "hash_egua", "source": "Beasts.md, Hash {X} (issue #991)",
 			"title": "A Hash Egua", "text": "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi.",
 			"choices": [
 				{"text": "Run for it!", "play": "run_for_it", "win": {"loot": [{"item": "junk_hash_egua_hoof", "count": [1, 1], "chance": 0.4}]}, "lose": {"energy": -2}},
@@ -550,7 +525,7 @@
 			]
 		},
 		{
-			"id": "hash_fish_boat", "kind": "hash", "hash_bands": [1, 2], "regions": ["Sea & Islands"], "source": "Beasts.md, Hash {X} (issue #991)",
+			"id": "hash_fish_boat", "source": "Beasts.md, Hash {X} (issue #991)",
 			"title": "A Hash fish", "text": "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again.",
 			"choices": [
 				{"text": "Ride it out!", "play": "ride_the_swell", "win": {"xp": 2}, "lose": {"energy": -2}},
@@ -558,7 +533,7 @@
 			]
 		},
 		{
-			"id": "hash_steen", "kind": "hash", "good": true, "hash_bands": [1, 2], "lore": "Steen", "source": "Beasts.md, Hash {X}: Hash Flora (issue #991)",
+			"id": "hash_steen", "source": "Beasts.md, Hash {X}: Hash Flora (issue #991)",
 			"title": "Hash Steen", "text": "Steen by the road! But it's twisted, green-brown and smells of burnt oil: Hash Steen, unfit to chew. A scientist might want it.",
 			"choices": [
 				{"text": "Pick some for a scientist", "do": {"loot": [{"item": "junk_hash_steen_stick", "count": [1, 2], "chance": 1.0}]}},
@@ -566,7 +541,7 @@
 			]
 		},
 		{
-			"id": "hash_winga", "kind": "hash", "hash_bands": [1, 2], "lore": ["Winga", "Pink Winga"], "source": "Beasts.md, Hash {X} (issue #991)",
+			"id": "hash_winga", "source": "Beasts.md, Hash {X} (issue #991)",
 			"title": "A Hash Winga", "text": "A Winga with wings too big for it dives at the fish in Sinoi's backpack, screeching.",
 			"choices": [
 				{"text": "Keep watch!", "play": "keep_watch", "win": {"loot": [{"item": "junk_hash_winga_feather", "count": [1, 1], "chance": 0.5}]}, "lose": {"fish": -1}},
@@ -574,7 +549,7 @@
 			]
 		},
 		{
-			"id": "hash_wooly", "kind": "hash", "hash_bands": [1, 2], "lore": "Wooly", "source": "Beasts.md, Hash {X} (issue #991)",
+			"id": "hash_wooly", "source": "Beasts.md, Hash {X} (issue #991)",
 			"title": "A Hash Wooly", "text": "A Hash Wooly, bigger and tougher than any Wooly, blocks the road and lowers its head.",
 			"choices": [
 				{"text": "Dodge it!", "play": "dodge_the_herd", "win": {"loot": [{"item": "junk_hash_wooly_tuft", "count": [1, 1], "chance": 0.5}]}, "lose": {"energy": -2}},
@@ -582,7 +557,7 @@
 			]
 		},
 		{
-			"id": "hifuna_beast", "kind": "hash", "weight": 0.5, "hash_bands": [1, 2], "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests", "Hifuna"], "source": "Beasts.md, Hash {X}: the Hifuna beasts (issue #991)",
+			"id": "hifuna_beast", "source": "Beasts.md, Hash {X}: the Hifuna beasts (issue #991)",
 			"title": "A Hifuna beast", "text": "Far off, an old Hash creature swells and glows. Adventurers call them Hifuna beasts: at the end of their life, they burst.",
 			"choices": [
 				{"text": "Get far away, fast!", "play": "run_for_it", "win": {"xp": 2}, "lose": {"energy": -2}},
@@ -590,7 +565,7 @@
 			]
 		},
 		{
-			"id": "perderhora", "kind": "people", "good": true, "weight": 1.5, "lands": ["plains"], "road": ["Forway", "Flatland"], "picture": "road/perderhora", "source": "Characters.md, Perderhora Endlessfog (issue #1090)",
+			"id": "perderhora", "picture": "road/perderhora", "source": "Characters.md, Perderhora Endlessfog (issue #1090)",
 			"title": "Two feet in the ground", "text": "At the edge of the forest, two feet stick out of the ground. A toe twitches. Somebody is fast asleep down there.",
 			"choices": [
 				{"text": "Leave some fruit by the hole", "do": {"says": "A long hand creeps out, takes the fruit, and one finger points down the road. Could that be Perderhora, from the old stories?", "energy": -1, "xp": 2, "legend": "finger"}},
@@ -599,8 +574,7 @@
 			]
 		},
 		{
-			"id": "stranger_loan", "kind": "people", "good": true, "weight": 0.5,
-			"regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests", "Hifuna"],
+			"id": "stranger_loan", 
 			"source": "Deovandski, 2026-12-04 and 2026-12-10 (issue #270)",
 			"title": "A stranger's offer",
 			"text": "A well-dressed stranger asks to borrow some balls for a sure thing. He'll pay it back three times over, he swears, on a contract signed in blood.",

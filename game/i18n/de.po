@@ -2048,10 +2048,6 @@ msgstr "Präsentiert von Deovandski, Autor der Reihe #HusbandOutWorld und CEO/Gr
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "Präsentiert von Deovandski, CEO/Gründer von Wizard Deo Solutions und Autor der Reihe #HusbandOutWorld!"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Buhraies Plains"
-msgstr "Buhraies-Ebenen"
-
 msgid "Bullseye!"
 msgstr "Volltreffer!"
 
@@ -2797,10 +2793,6 @@ msgstr "Cruro-Sümpfe"
 msgid "Cruro swamps"
 msgstr "Sümpfe von Cruro"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Cruro Swamps & Sanbi Coast"
-msgstr "Cruro-Sümpfe und Sanbi-Küste"
-
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_bagnazu.region
@@ -3296,10 +3288,6 @@ msgstr "Dieses Bild löschen?"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Im Delirium"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Delta & Sanbi Forests"
-msgstr "Delta und Sanbi-Wälder"
 
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
@@ -4525,10 +4513,6 @@ msgstr "Freeish-Bucht, Gabelwasser und Lauwarmer See"
 msgid "Freeish Embassy"
 msgstr "Botschaft in Freeish"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Freeish Forests"
-msgstr "Freeish-Wälder"
-
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "Freeish-Grünlich"
@@ -4623,10 +4607,6 @@ msgstr "Fuhrair Frost"
 msgid "Fuhrair lakeshore"
 msgstr "Seeufer bei Fuhrair"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Fuhrair Mountains"
-msgstr "Fuhrair-Berge"
-
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "Volles Netz"
@@ -4666,7 +4646,6 @@ msgid "Gandew"
 msgstr "Gandew"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "Gandew-Wüste"
 
@@ -5694,7 +5673,6 @@ msgstr "Heu’versteck’n’se’sich’"
 
 #. data/places.json: Hifuna.name
 #. data/spots.json: hifuna.name
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "Hifuna"
 
@@ -6532,10 +6510,6 @@ msgstr "See"
 msgid "Lakes"
 msgstr "Seen"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Lakes & Rivers"
-msgstr "Seen und Flüsse"
-
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
 msgstr "Fang 5 Legenden."
@@ -6792,10 +6766,6 @@ msgstr "Leuchtturm"
 #. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
 msgid "Lighthouse Keeper Shift"
 msgstr "Schicht als Leuchtturmwärter"
-
-#, c-format
-msgid "Likelier in: %s"
-msgstr "Häufiger im: %s"
 
 #, c-format
 msgid "Likeliest: %s"
@@ -7933,24 +7903,6 @@ msgstr "Ozean"
 #, c-format
 msgid "Ocean off %s"
 msgstr "Ozean vor %s"
-
-msgid "Odds: a roadside find"
-msgstr "Chancen: ein Fund am Wegesrand"
-
-msgid "Odds: a sign"
-msgstr "Chancen: ein Omen"
-
-msgid "Odds: an encounter"
-msgstr "Chancen: eine Begegnung"
-
-msgid "Odds: anything happens"
-msgstr "Chancen: irgendetwas"
-
-msgid "Odds: off"
-msgstr "Chancen: aus"
-
-msgid "Odds: word of a legend"
-msgstr "Chancen: Kunde von einer Legende"
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -9590,10 +9542,6 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: heute %s gegenüber dem üblichen Preis dieses Markts."
 
 #, c-format
-msgid "%s: %s%%"
-msgstr "%s: %s%%"
-
-#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9900,10 +9848,6 @@ msgstr "Punkte: %d (%s)"
 msgid "*scribble scribble*"
 msgstr "*kritzel kritzel*"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Sea & Islands"
-msgstr "Meer und Inseln"
-
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "Meerblaue Farbe"
@@ -9934,10 +9878,6 @@ msgstr "Dicht!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "Robbenfell-Einband"
-
-#, c-format
-msgid "Season: %s"
-msgstr "Jahreszeit: %s"
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -11704,10 +11644,6 @@ msgstr "Die Tiefe"
 msgid "The desert"
 msgstr "Die Wüste"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Desert's Edge"
-msgstr "Der Wüstenrand"
-
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "An den Docks wird einmal am Tag gebetet. Komm morgen wieder."
 
@@ -11991,10 +11927,6 @@ msgstr "Die Perle in den Ring gesetzt. Verkauft sich wie ein Perlenring, für me
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Die Perle schwingt über dem Ring unten. Tipp, um sie zu setzen, wenn sie über der Mitte des Rings ist."
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Plains"
-msgstr "Die Ebenen"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -13301,10 +13233,6 @@ msgstr "Wo das Shared Delta auf Mittwasser trifft, vor Winga Beak."
 #. data/places.json: Fork Point.water
 msgid "Where two rivers meet"
 msgstr "Wo zwei Flüsse zusammenfließen"
-
-#, c-format
-msgid "Where: %s"
-msgstr "Wo: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wher’s’ma’Steen’…"

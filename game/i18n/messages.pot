@@ -2331,10 +2331,6 @@ msgstr ""
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr ""
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Buhraies Plains"
-msgstr ""
-
 #: scripts/fight/modes/harpoon_swing.gd
 msgid "Bullseye!"
 msgstr ""
@@ -3203,10 +3199,6 @@ msgstr ""
 msgid "Cruro swamps"
 msgstr ""
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Cruro Swamps & Sanbi Coast"
-msgstr ""
-
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_bagnazu.region
@@ -3799,10 +3791,6 @@ msgstr ""
 
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
-msgstr ""
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Delta & Sanbi Forests"
 msgstr ""
 
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
@@ -5241,10 +5229,6 @@ msgstr ""
 msgid "Freeish Embassy"
 msgstr ""
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Freeish Forests"
-msgstr ""
-
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr ""
@@ -5350,10 +5334,6 @@ msgstr ""
 msgid "Fuhrair lakeshore"
 msgstr ""
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Fuhrair Mountains"
-msgstr ""
-
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr ""
@@ -5400,7 +5380,6 @@ msgid "Gandew"
 msgstr ""
 
 #. data/styles.json: desert.name (a look sold at a style shop)
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr ""
 
@@ -6555,7 +6534,6 @@ msgstr ""
 
 #. data/places.json: Hifuna.name
 #. data/spots.json: hifuna.name
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr ""
 
@@ -7580,10 +7558,6 @@ msgstr ""
 msgid "Lakes"
 msgstr ""
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Lakes & Rivers"
-msgstr ""
-
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
 msgstr ""
@@ -7883,11 +7857,6 @@ msgstr ""
 #: scripts/city/town_services.gd
 #: scripts/lighthouse_screen.gd
 msgid "Lighthouse Keeper Shift"
-msgstr ""
-
-#: scripts/road_test.gd
-#, c-format
-msgid "Likelier in: %s"
 msgstr ""
 
 #: scripts/world_map.gd
@@ -9285,30 +9254,6 @@ msgstr ""
 #: scripts/boat_chart.gd
 #, c-format
 msgid "Ocean off %s"
-msgstr ""
-
-#: scripts/world_map.gd
-msgid "Odds: a roadside find"
-msgstr ""
-
-#: scripts/world_map.gd
-msgid "Odds: a sign"
-msgstr ""
-
-#: scripts/world_map.gd
-msgid "Odds: an encounter"
-msgstr ""
-
-#: scripts/world_map.gd
-msgid "Odds: anything happens"
-msgstr ""
-
-#: scripts/world_map.gd
-msgid "Odds: off"
-msgstr ""
-
-#: scripts/world_map.gd
-msgid "Odds: word of a legend"
 msgstr ""
 
 #. data/fish.json: kasabodi.lore
@@ -11251,11 +11196,6 @@ msgstr ""
 msgid "%s: %s against this market's usual price today."
 msgstr ""
 
-#: scripts/world_map.gd
-#, c-format
-msgid "%s: %s%%"
-msgstr ""
-
 #: scripts/journal_screen.gd
 #, c-format
 msgid "%s: %s, %d %s"
@@ -11596,10 +11536,6 @@ msgstr ""
 msgid "*scribble scribble*"
 msgstr ""
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Sea & Islands"
-msgstr ""
-
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr ""
@@ -11630,11 +11566,6 @@ msgstr ""
 
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
-msgstr ""
-
-#: scripts/world_map.gd
-#, c-format
-msgid "Season: %s"
 msgstr ""
 
 #. data/achievements.json: seasoned.name
@@ -13730,10 +13661,6 @@ msgstr ""
 msgid "The desert"
 msgstr ""
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Desert's Edge"
-msgstr ""
-
 #: scripts/prayer_screen.gd
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr ""
@@ -14066,10 +13993,6 @@ msgstr ""
 
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
-msgstr ""
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Plains"
 msgstr ""
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
@@ -15602,11 +15525,6 @@ msgstr ""
 
 #. data/places.json: Fork Point.water
 msgid "Where two rivers meet"
-msgstr ""
-
-#: scripts/road_test.gd
-#, c-format
-msgid "Where: %s"
 msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).

@@ -90,6 +90,8 @@ func _init() -> void:
 	_test_lore_ground_999()
 	_test_new_creatures_1001()
 	_test_perderhora_1090()
+	_test_atlas_numbers()
+	_test_joined_road_tables()
 	if _failures == 0:
 		print("All road event tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -529,3 +531,33 @@ func _test_road_lines_626() -> void:
 		last = line
 	_check(repeats == 0 and last != "", "never the same line twice running")
 
+
+## Where each event happens and how likely it is comes from Vraki Atlas
+## (data/encounters.json, tools/encounters.py; Deovandski, 2026-12-26: "have
+## that game just inherit it"), laid over the game's own words and choices.
+func _test_atlas_numbers() -> void:
+	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RoadEvents.ATLAS_PATH))
+	var mine: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RoadEvents.PATH))
+	var config := RoadEvents.config()
+	for section in ["chances", "seasons", "danger", "ground"]:
+		_check(not mine.has(section) and not (atlas[section] as Dictionary).is_empty() and config[section] == atlas[section], "'%s' is the Atlas's" % section)
+	for i in (mine.events as Array).size():
+		var e: Dictionary = config.events[i]
+		_check(str(e.id) == str(mine.events[i].id), "%s keeps its place, which the rolls go by" % e.id)
+		if not bool(e.get("own", false)):
+			var line: Dictionary = atlas.events.get(str(e.id), {})
+			_check(not line.is_empty() and line.keys().all(func(k): return not mine.events[i].has(k) and e[k] == line[k]), "%s happens where the Atlas says" % e.id)
+	for f in config.forage:
+		_check(bool(f.get("own", false)) or f.has("lore") or f.has("regions"), "%s grows where the Atlas says" % f.item)
+
+
+## The boat from Minala to Forway joins two roads (Travel._pass_through): its
+## last circle is the plains outside Forway, not the river (circle 111 of the
+## lore map, found by comparing the game's odds with the Atlas's).
+func _test_joined_road_tables() -> void:
+	for ends in [["Minala", "Forway"], ["Forway", "Minala"]]:
+		var trip := {"circles": 4, "legs": [{"from": ends[0], "to": ends[1], "circles": 4}]}
+		var tables := range(4).map(func(i): return str(RoadEvents.leg_at(trip, i).region))
+		if ends[0] == "Forway":
+			tables.reverse()
+		_check(tables == ["Lakes & Rivers", "Lakes & Rivers", "Lakes & Rivers", "The Plains"], "%s to %s: three circles of river, then the plains (%s)" % [ends[0], ends[1], ", ".join(tables)])

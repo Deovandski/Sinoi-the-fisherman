@@ -2042,10 +2042,6 @@ msgstr "Dipersembahkan oleh Deovandski, penulis seri #HusbandOutWorld dan CEO/Pe
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
 msgstr "Dipersembahkan oleh Deovandski, CEO/Pendiri Wizard Deo Solutions, dan penulis seri #HusbandOutWorld!"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Buhraies Plains"
-msgstr "Dataran Buhraies"
-
 msgid "Bullseye!"
 msgstr "Tepat sasaran!"
 
@@ -2791,10 +2787,6 @@ msgstr "Rawa Cruro"
 msgid "Cruro swamps"
 msgstr "Rawa Cruro"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Cruro Swamps & Sanbi Coast"
-msgstr "Rawa Cruro dan Pesisir Sanbi"
-
 #. data/fish.json: bagnazu.region
 #. data/fish.json: piraspa.region
 #. data/fish.json: hash_bagnazu.region
@@ -3253,10 +3245,6 @@ msgstr "Hapus foto ini?"
 #. data/sleep.json: stages.delirious.name (how long Sinoi has gone without sleep)
 msgid "Delirious"
 msgstr "Mengigau"
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Delta & Sanbi Forests"
-msgstr "Delta dan Hutan Sanbi"
 
 #. data/competitions.json: delta_dash.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 msgid "Delta Dash"
@@ -4480,10 +4468,6 @@ msgstr "Teluk Freeish, Perairan Bercabang dan Danau Hangat"
 msgid "Freeish Embassy"
 msgstr "Kedutaan Freeish"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Freeish Forests"
-msgstr "Hutan Freeish"
-
 #. data/styles.json: greenish.name (a look sold at a style shop)
 msgid "Freeish Greenish"
 msgstr "Kehijauan Freeish"
@@ -4578,10 +4562,6 @@ msgstr "Fuhrair Frost"
 msgid "Fuhrair lakeshore"
 msgstr "Tepi danau Fuhrair"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Fuhrair Mountains"
-msgstr "Pegunungan Fuhrair"
-
 #. data/achievements.json: full_net.name
 msgid "Full Net"
 msgstr "Jaring penuh"
@@ -4621,7 +4601,6 @@ msgid "Gandew"
 msgstr "Gandew"
 
 #. data/styles.json: desert.name (a look sold at a style shop)
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Gandew Desert"
 msgstr "Gurun Gandew"
 
@@ -5642,7 +5621,6 @@ msgstr "Ha’ri’ni’pa’da’sem’bu’nyi’"
 
 #. data/places.json: Hifuna.name
 #. data/spots.json: hifuna.name
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
 msgid "Hifuna"
 msgstr "Hifuna"
 
@@ -6479,10 +6457,6 @@ msgstr "Danau"
 msgid "Lakes"
 msgstr "Danau"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Lakes & Rivers"
-msgstr "Danau dan Sungai"
-
 #. data/achievements.json: legend_keeper.about
 msgid "Land 5 legends."
 msgstr "Tangkap 5 legenda."
@@ -6739,10 +6713,6 @@ msgstr "Mercusuar"
 #. data/land_games.json: lighthouse_keeper_shift.name (a land game: Sinoi off the line)
 msgid "Lighthouse Keeper Shift"
 msgstr "Sif penjaga mercusuar"
-
-#, c-format
-msgid "Likelier in: %s"
-msgstr "Lebih sering di: %s"
 
 #, c-format
 msgid "Likeliest: %s"
@@ -7878,24 +7848,6 @@ msgstr "Lautan"
 #, c-format
 msgid "Ocean off %s"
 msgstr "Lautan di lepas %s"
-
-msgid "Odds: a roadside find"
-msgstr "Peluang: temuan di tepi jalan"
-
-msgid "Odds: a sign"
-msgstr "Peluang: pertanda"
-
-msgid "Odds: an encounter"
-msgstr "Peluang: pertemuan"
-
-msgid "Odds: anything happens"
-msgstr "Peluang: apa saja"
-
-msgid "Odds: off"
-msgstr "Peluang: mati"
-
-msgid "Odds: word of a legend"
-msgstr "Peluang: kabar tentang legenda"
 
 #. data/fish.json: kasabodi.lore
 msgid "Of course Ganyrami's fish is a thief: rings, buttons, Pearls, lures. Fishermen follow them home to their rock nests."
@@ -9531,10 +9483,6 @@ msgid "%s: %s against this market's usual price today."
 msgstr "%s: %s dibanding harga biasa pasar ini hari ini."
 
 #, c-format
-msgid "%s: %s%%"
-msgstr "%s: %s%%"
-
-#, c-format
 msgid "%s: %s, %d %s"
 msgstr "%s: %s, %d %s"
 
@@ -9841,10 +9789,6 @@ msgstr "Skor: %d (%s)"
 msgid "*scribble scribble*"
 msgstr "*corat-coret*"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "Sea & Islands"
-msgstr "Laut dan Pulau"
-
 #. data/styles.json: blue_boat.name (a look sold at a style shop)
 msgid "Sea blue paint"
 msgstr "Cat biru laut"
@@ -9875,10 +9819,6 @@ msgstr "Tertutup!"
 #. data/styles.json: sealskin_journal.name (a look sold at a style shop)
 msgid "Sealskin cover"
 msgstr "Sampul kulit anjing laut"
-
-#, c-format
-msgid "Season: %s"
-msgstr "Musim: %s"
 
 #. data/achievements.json: seasoned.name
 msgid "Seasoned"
@@ -11637,10 +11577,6 @@ msgstr "Laut Dalam"
 msgid "The desert"
 msgstr "Gurun"
 
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Desert's Edge"
-msgstr "Tepi Gurun"
-
 msgid "The docks pray once a day. Come back tomorrow."
 msgstr "Dermaga berdoa sekali sehari. Datang lagi besok."
 
@@ -11924,10 +11860,6 @@ msgstr "Mutiara dipasang di cincin. Laku seperti cincin mutiara, lebih mahal dar
 #. data/crafting.json: set_the_pearl.hint (how to play it)
 msgid "The pearl sways over the ring below. Tap to set it when it's over the ring's middle."
 msgstr "Mutiara berayun di atas cincin di bawah. Ketuk untuk memasangnya saat ada di atas tengah cincin."
-
-#. data/road_events.json: a region (Dev Mode's Road events: where an event happens)
-msgid "The Plains"
-msgstr "Dataran"
 
 #. data/road_events.json: pps.title (an event on the road; kid friendly, plain words)
 #. data/road_events.json: standing.factions.pps.name (a faction from the World Lore, as in Factions.md)
@@ -13231,10 +13163,6 @@ msgstr "Tempat Shared Delta bertemu Perairan Tengah, di lepas Winga Beak."
 #. data/places.json: Fork Point.water
 msgid "Where two rivers meet"
 msgstr "Tempat dua sungai bertemu"
-
-#, c-format
-msgid "Where: %s"
-msgstr "Di mana: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (steen_out). It means: Where's my Steen... Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Wher’s’ma’Steen’…"
