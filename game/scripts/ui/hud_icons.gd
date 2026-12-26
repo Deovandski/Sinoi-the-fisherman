@@ -1106,6 +1106,18 @@ const PLACES := {
 		".gWWWWWg.",
 		"..gg.gg..",
 	],
+	# Winga mail (#1148): the blue envelope with Forway's black seal.
+	"mail": [
+		".........",
+		"SSSSSSSSS",
+		"SNnnnnnNS",
+		"SnNnnnNnS",
+		"SnnNDNnnS",
+		"SnnDDDnnS",
+		"SnnnDnnnS",
+		"SSSSSSSSS",
+		".........",
+	],
 	# The White Roundie festival: the calendar's gold pennant.
 	"pennant": [
 		".Z.......",

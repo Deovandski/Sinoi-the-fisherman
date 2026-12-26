@@ -3489,6 +3489,13 @@ msgid_plural "%d kinds"
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/map/letters_to_sinoi.gd
+#, c-format
+msgid "%d letter waits for Sinoi at a Forway embassy. The nearest is in %s."
+msgid_plural "%d letters wait for Sinoi at a Forway embassy. The nearest is in %s."
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/fight/modes/deep_drop.gd
 #, c-format
 msgid "%d m"
@@ -14383,6 +14390,10 @@ msgstr ""
 msgid "There's no festival here today."
 msgstr ""
 
+#: scripts/ui/itanema_panel.gd
+msgid "There's no Forway embassy here to send a gift from. Carry it to her."
+msgstr ""
+
 #: scripts/ui/explainers.gd
 msgid "There's no market here. A Cruro trades fish for other fish or treasures, a few offers a day."
 msgstr ""
@@ -15730,6 +15741,10 @@ msgstr ""
 
 #. data/roundies.json: winga_feather.name
 msgid "Winga feather"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Winga mail"
 msgstr ""
 
 #: scripts/itanema.gd

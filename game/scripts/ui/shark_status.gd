@@ -77,7 +77,10 @@ func _row(save: Dictionary, region: String, place: String) -> Control:
 	var p := Loans.plea(save, region)
 	if not p.is_empty():
 		var wait := int(p.arrives) - int(save.play.get("day", 1))
-		col.add_child(UiParts.paragraph(tr_n("Winga mail on its way: an answer in about %d day.", "Winga mail on its way: an answer in about %d days.", maxi(wait, 1)) % maxi(wait, 1), 7, Color("8fd3ff")))
+		if LettersToSinoi.waiting(save) > 0 and Loans.answers_landed(save).has(region):
+			col.add_child(UiParts.paragraph(LettersToSinoi.text(save), 7, Color("ffd166")))   # it waits at an embassy (#1148)
+		else:
+			col.add_child(UiParts.paragraph(tr_n("Winga mail on its way: an answer in about %d day.", "Winga mail on its way: an answer in about %d days.", maxi(wait, 1)) % maxi(wait, 1), 7, Color("8fd3ff")))
 	if owed > 0 and p.is_empty():
 		var why := Loans.plea_blocked(save, region, place)
 		var ask := UiParts.small_button(tr("Ask for more time"), func(): _ask(region))

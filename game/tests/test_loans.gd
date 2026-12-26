@@ -17,9 +17,7 @@ func _winga_pleas() -> void:
 	_check(Loans.contacted(save) == ["sanbi"], "borrowing from one makes him communicable")
 	_check(Loans.plea_blocked(save, "sanbi", "Sanbi") == "", "at an embassy he can ask for more time")
 	_check(Loans.plea_blocked(save, "freeish", "Sanbi") != "", "not a shark he hasn't met")
-	var no_embassy: Array = Loans.config().forway.get("no_embassy", [])
-	if not no_embassy.is_empty():
-		_check(Loans.plea_blocked(save, "sanbi", str(no_embassy[0])) != "", "Winga mail goes only from a Forway embassy")
+	_check(Loans.plea_blocked(save, "sanbi", "Cruro") != "", "Winga mail goes only from a Forway embassy")
 	_check(Loans.reply_days("Sanbi", "sanbi") == 1, "his own region's shark answers the next day")
 	_check(Loans.reply_days("Sanbi", "gandew") > Loans.reply_days("Sanbi", "sanbi"), "a farther shark takes longer (%d days)" % Loans.reply_days("Sanbi", "gandew"))
 	var first := Loans.yes_chance(save, "sanbi")
