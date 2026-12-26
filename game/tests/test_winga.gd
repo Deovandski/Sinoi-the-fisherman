@@ -11,6 +11,7 @@ var _failures := 0
 
 func _init() -> void:
 	_test_flight()
+	_test_lore_days()
 	_test_pleas()
 	_test_forway_letter()
 	_test_deals()
@@ -28,12 +29,28 @@ func _save() -> Dictionary:
 
 
 func _test_flight() -> void:
-	_check(Winga.circles("Forway", "Sanbi") == 6, "Forway to Sanbi is 6 road circles")
 	_check(Winga.days("Forway", "Sanbi") == 3, "a Winga flies it in 3 days (half the circles, Deovandski)")
 	_check(Winga.round_trip("Forway", "Sanbi") == 6, "there and back: 6 days")
 	_check(Winga.days("Sanbi", "Sanbi") == 0 and Winga.round_trip("Sanbi", "Sanbi") == 1, "in the same place: a day for the answer")
-	_check(Winga.days("Flatland", "Waterfall") == ceili(Winga.circles("Flatland", "Waterfall") / 2.0), "odd circles round up to a whole day")
-	_check(Winga.circles("Forway", "Gandew") > 0, "a Winga flies where Sinoi won't go (Gandew)")
+	_check(Winga.days("Forway", "Tolerideme") == 7, "13 circles round up to 7 days")
+	_check(Winga.days("Forway", "Hifuna") > 0 and Winga.days("Forway", "Hifuna") < Winga.UNKNOWN, "a Winga flies where Sinoi won't go (Hifuna)")
+
+
+## The days are the lore's, the same in every game (issue #1148): every place
+## has them, both ways alike, and changing roads at a shared circle never
+## makes a letter slower than Sinoi's own roads would.
+func _test_lore_days() -> void:
+	_check(Winga.days("Sanbi", "Ganyrami") == 8, "Sanbi to Ganyrami changes roads on the way: 8 days, not 11")
+	_check(Winga.days("Sanbi", "Nowhere") == Winga.UNKNOWN, "a place the map doesn't have is a long flight")
+	var towns := Travel.places().map(func(p): return str(p.id))
+	for a in towns:
+		for b in towns:
+			if a == b:
+				continue
+			var n := Winga.days(a, b)
+			_check(n >= 1 and n == Winga.days(b, a) and (Winga.config().places as Array).has(a), "%s to %s: %d days, both ways" % [a, b, n])
+			var road := Travel.find(a, b)
+			_check(road.is_empty() or n <= ceili(int(road.circles) / 2.0), "%s to %s is never slower than by the roads (%d days)" % [a, b, n])
 
 
 func _test_pleas() -> void:
