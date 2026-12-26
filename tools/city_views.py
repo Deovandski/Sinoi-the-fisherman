@@ -11,8 +11,8 @@ The views come down one road (Deovandski, 2026-12-24: "any updates I make on
 the vraki-atlas gets feed into HusbandOutWorld repo which then gets feed into
 this game"): Deovandski/vraki-atlas draws every town from its layout,
 Deovandski/HusbandOutWorld keeps them in content/city-views/, and this script
-copies what the game needs. .github/workflows/city-views.yml runs it several
-times a day and opens a pull request when something changed. So a town is
+copies what the game needs. .github/workflows/city-views.yml runs it once
+a day and opens a pull request when something changed. So a town is
 never changed here: change it in Vraki Atlas.
 
 What it writes:

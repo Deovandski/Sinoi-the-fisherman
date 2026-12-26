@@ -1,7 +1,7 @@
 name: City views
 
 # Brings the towns' pictures and spots from the World Lore (Deovandski/HusbandOutWorld, content/city-views/) into the
-# game (issue #1103): several times a day it compares the two, and when the lore has something new it opens one pull
+# game (issue #1103): once a day it compares the two, and when the lore has something new it opens one pull
 # request, or updates the one already open. The lore gets them from Vraki Atlas the same way, so a town changed there
 # comes all the way down here. It copies pictures and data with tools/city_views.py and runs nothing from the other
 # repository. Deovandski merges the pull request.
@@ -10,7 +10,8 @@ name: City views
 # requests". Without it the branch is still pushed, and the run says where to open the pull request by hand.
 on:
   schedule:
-    - cron: "11 1-23/3 * * *"   # half an hour after the lore's own copy from Vraki Atlas
+    - cron: "39 3 * * *"          # 3:39 AM, the same minute in all of Deovandski's repositories (Deovandski, 2026-12-26)
+      timezone: "America/Chicago"   # summer and winter
   workflow_dispatch:
 
 permissions:
