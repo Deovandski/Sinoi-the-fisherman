@@ -14,7 +14,7 @@ extends Control
 ##   var bar := DangerBar.new()
 ##   add_child(bar)
 ##   bar.refresh(SaveManager.data)      # after anything that changes the loans
-##   bar.place_at(STAGE_TOP + 20)        # optional: where its top goes (default 19, under the top bar)
+##   bar.place_at(y)                     # where its top goes (default 19), or TopRight.place() with the rest of the top right
 ##
 ## It hides itself when there's no shark loan. While the sharks threaten
 ## Itanema (issue #274) the meter is a red countdown instead: it empties as
@@ -60,7 +60,6 @@ func _ready() -> void:
 		_shark = Sheet.open(_shark_path)
 
 
-## Puts the card's top `y` pixels down from the top of the screen.
 ## Puts the card's top `y` pixels down from the top of the screen, `right`
 ## pixels in from its right edge (#808: the loan cards side by side).
 func place_at(y: float, right := 2.0) -> void:

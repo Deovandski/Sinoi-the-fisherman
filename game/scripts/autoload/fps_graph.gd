@@ -3,7 +3,7 @@ extends Node
 ## "show fps on a graph … to be able to live debug on different devices",
 ## then "add the performance graph … everywhere if 'Show performance' is
 ## activated on the debug menu"). On every screen, a small graph in the top
-## right, under the top bar: the last second of frames, one bar each,
+## right, right under the header: the last second of frames, one bar each,
 ## coloured by how long the frame took (green up to 17 ms, yellow up to
 ## 33 ms, red past that: a hitch), with the frame rate, the worst frame and
 ## how many hitches there were since this screen (or this fight) began.
@@ -17,7 +17,14 @@ extends Node
 ## aren't counted (SETTLE), so a screen doesn't start with a hitch of its own.
 ##
 ## It never takes a touch, and with the setting off it does nothing but
-## check the setting once a frame. The choice is kept on the device in
+## check the setting once a frame.
+##
+## Where it goes: under the row the screen's Back button is on, whatever that
+## row's height (TopRight.header_bottom()). A screen with more to its header
+## says so itself with `counter_spot(size) -> Vector2` (the world map, the
+## trip, the home screen), and what sits at the top right makes room for it
+## (TopRight). A screen with `var shows_performance := true` shows it with the
+## setting off too (the debug world map). The choice is kept on the device in
 ## user://debug.json (not the save, so no save version), and PRIVACY.md says so.
 ##
 ##   FpsGraph.set_on(true)
@@ -29,7 +36,7 @@ const H := 16                    # the bars' height, in game pixels
 const SCALE_MS := 50.0           # a full bar
 const GOOD_MS := 1000.0 / 60.0 + 0.5
 const OK_MS := 1000.0 / 30.0 + 0.5
-const TOP := 18.0                # under the screens' top bar
+const TOP := 18.0                # under the top bar, on a screen with no Back button
 const MARGIN := 2.0
 const GREEN := Color("63c74d")
 const YELLOW := Color("feae34")
@@ -43,6 +50,7 @@ const DRAW_C := Color("b55088")   # the engine drawing the screen
 const SETTLE := 2
 
 var on := false
+var _shown := false              # this frame: the setting, or the screen asks for it
 var _layer: CanvasLayer
 var _graph: Control
 var _frames: Array[float] = []   # milliseconds, oldest first
@@ -85,8 +93,30 @@ func _ready() -> void:
 	_measure_drawing()
 
 
+## Whether it shows on this screen: the setting, or a screen that always has it.
+func showing() -> bool:
+	if on:
+		return true
+	var scene := get_tree().current_scene
+	return scene != null and scene.get("shows_performance") == true
+
+
+## The room it takes at the top right (TopRight): zero while it doesn't show.
+func taken() -> Vector2:
+	return _box_size() if showing() else Vector2.ZERO
+
+
+static func _box_size() -> Vector2:
+	return Vector2(FRAMES + 4.0, H + 12.0)
+
+
 func _process(delta: float) -> void:
-	if not on:
+	var show := showing()
+	if show != _shown:
+		_shown = show
+		reset()
+		_measure_drawing()
+	if not show:
 		if _graph.visible:
 			_graph.visible = false
 		return
@@ -169,12 +199,17 @@ func _any_fight() -> bool:
 	return false
 
 
-## The top right, under the top bar (the top left in Arabic, mirrored).
+## Where the screen says, or right under its header at the right (the left in
+## Arabic, where the header is mirrored).
 func _place() -> void:
+	_graph.size = _box_size()
+	var scene := get_tree().current_scene
+	if scene != null and scene.has_method("counter_spot"):
+		_graph.position = scene.counter_spot(_graph.size)
+		return
 	var view := _graph.get_viewport_rect().size
-	_graph.size = Vector2(FRAMES + 4.0, H + 12.0)
 	var x := MARGIN if _graph.is_layout_rtl() else view.x - _graph.size.x - MARGIN
-	_graph.position = Vector2(x, TOP).round()
+	_graph.position = Vector2(x, TopRight.header_bottom(get_tree(), TOP)).round()
 
 
 func _draw_graph() -> void:
@@ -211,7 +246,7 @@ func _draw_graph() -> void:
 
 ## Asks the engine to time its drawing of the screen, only while shown.
 func _measure_drawing() -> void:
-	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), on)
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), showing())
 
 
 ## Called by the tail node, last of every _process.

@@ -15,7 +15,7 @@ extends Control
 ##   var card := ForwayCard.new()
 ##   add_child(card)
 ##   card.refresh(SaveManager.data)
-##   card.place_at(y)
+##   TopRight.place(self, top, [[danger, card]])
 
 const W := DangerBar.W
 const H := DangerBar.H

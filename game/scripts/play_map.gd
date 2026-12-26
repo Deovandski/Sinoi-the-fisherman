@@ -47,7 +47,7 @@ var _tab := "place"
 static var _left_by := {}
 var _city: CityView        # the town he's in, over the map (chapter 9), while _in_city
 var _in_city := false
-var _tracker_waits := false   # the town's card has the tracker's room
+var _tracker_waits := false   # a town's card or pop-up has the tracker's room
 var _fishing: OverlayPanel # the docks' panel over the town: Where, Zone, When, Go fishing
 var _own_box: VBoxContainer   # the pop-up's own parts, while the docks' panel has their place
 var _own_foot: VBoxContainer
@@ -71,7 +71,8 @@ var _bottom: HFlowContainer
 var _footer: ColorRect
 var _scroll: ScrollContainer
 var _map: MapView
-var _status: HBoxContainer
+var _status: HeaderMiddle
+var _town_tag: PanelContainer   # the town he's in, over its picture on an upright screen
 var _pack_button: Button
 var _pack: PackOverlay
 var _bag: Backpack
@@ -79,8 +80,9 @@ var _danger: DangerBar
 var _forway: ForwayCard
 var _dock_side := 0.0   # how wide the docked panel is on a wide screen (#532), 0 when it isn't
 var _sinoi_box: SinoiStatus   # Sinoi's status at the top left (issues #476, #640)
-var _tracker: QuestTracker    # the quests he tracks, under his cards (#826)
-var _battery: Battery         # Sinoi's battery card, top left (#804)
+var _tracker: QuestTracker    # the quests he tracks, at the top right (#826, TopRight)
+var _stack := Rect2()         # what the top right stack covers
+var _battery: Battery         # Sinoi's battery card, in the header by the way back (#804)
 var _itanema: ItanemaHandheld # Itanema at home, bottom left (#839)
 var _device: Battery          # the device's own battery, top right (#804)
 var _journal_dot: Control   # on the Journal button while a quest has news (#723)
@@ -171,10 +173,20 @@ func _ready() -> void:
 	add_child(top)
 	_home = UiParts.back_button(tr("< Home"), _on_home)
 	top.add_child(_home)
-	_status = HBoxContainer.new()
-	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Sinoi's battery in its yellow frame (#804), by the way back (Deovandski,
+	# 2026-12-25: "move sinois battery meter … to the right of the home button
+	# Because there's a empty spot right there"). His status sits under the
+	# header when it shows.
+	_battery = Battery.new()
+	_battery.card = true
+	_battery.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	Explain.attach(_battery, func() -> Dictionary: return Explainers.energy(SaveManager.data))
+	NoticeChips.watch_taps(_battery, _open_sinoi.bind("energy"))
+	_battery.set_meta("pad_focus", true)   # A on it opens his panel (#836)
+	top.add_child(_battery)
+	# His balls in the middle of the screen, the device's battery after them.
+	_status = HeaderMiddle.new()
 	_status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_status.alignment = BoxContainer.ALIGNMENT_BEGIN
 	top.add_child(_status)
 	# Settings, right of the energy (Deovandski, 2026-12-12: "add the settings
 	# button on the world map as well to the right of the energy meter
@@ -187,8 +199,7 @@ func _ready() -> void:
 	_pack.changed.connect(_store_bag)
 	_pack.closed.connect(_refresh_pack_count)
 
-	# The quests he tracks (#826), under Sinoi's cards on the left; added
-	# before the place pop-up, so an open pop-up covers it.
+	# The quests he tracks (#826), at the top right right below the header.
 	_tracker = QuestTracker.new()
 	_tracker.opens_journal = true
 	add_child(_tracker)
@@ -304,21 +315,10 @@ func _ready() -> void:
 	add_child(_forway)
 	# Sinoi's status, top left (issues #476, #640): it flashes while it shows.
 	_sinoi_box = SinoiStatus.new()
-	_sinoi_box.column = true   # cards under his battery card (#808)
+	_sinoi_box.column = true   # cards one under another (#808)
 	_sinoi_box.on_open = _open_sinoi   # a tap or A on a card opens his panel (#836)
 	_sinoi_box.position = Vector2(2, 19)
 	add_child(_sinoi_box)
-	# Sinoi's battery, top left, in its yellow frame (#804; Deovandski: "add
-	# the same sinoi + battery icon from the fight screen to the top left of
-	# the map. Have an yellow border on it to standardize"). His status sits
-	# beside it when it shows.
-	_battery = Battery.new()
-	_battery.card = true
-	_battery.position = Vector2(2, 19)
-	Explain.attach(_battery, func() -> Dictionary: return Explainers.energy(SaveManager.data))
-	NoticeChips.watch_taps(_battery, _open_sinoi.bind("energy"))
-	_battery.set_meta("pad_focus", true)   # A on it opens his panel (#836)
-	add_child(_battery)
 	# Itanema at home, as a little handheld pet at the bottom left (issue
 	# #839): her mood on its screen, its look the fight box's. A tap opens her panel.
 	_itanema = ItanemaHandheld.new()
@@ -1144,10 +1144,9 @@ func _build_place_row() -> void:
 
 
 ## Sinoi at the top left of the map (issues #476, #640): the reusable
-## SinoiStatus, kept clear of the cards at the top right (the sharks' and
-## Forway's).
+## SinoiStatus, kept clear of the stack at the top right.
 func _refresh_sinoi_status() -> void:
-	var room := get_viewport_rect().size.x - 4.0 - _loan_cards_w() - _dock_side
+	var room := get_viewport_rect().size.x - 6.0 - _stack.size.x - _dock_side
 	_sinoi_box.refresh(SaveManager.data, room)
 
 
@@ -1896,20 +1895,24 @@ func _show_city() -> void:
 func _fit_city() -> void:
 	if not _city.visible:
 		return
+	if _town_tag != null and _town_tag.visible == ScreenFit.landscape(size):
+		_refresh_status()   # the window turned: the town's name changes place
 	_city.position = Vector2(0.0, _map.offset_top)
 	var room := Vector2(size.x, size.y - _map.offset_top - footer_height())
 	if _city.size != room:
 		_city.size = room
-	# The town's card is on the left for a pin in the right corner: his quests
-	# make room for it when it's that tall.
-	if _tracker != null and _city.wide():
-		var clash := _city.card_rect().intersects(Rect2(_tracker.position - _city.position, _tracker.size))
-		if clash and _tracker.visible:
-			_tracker.visible = false
-			_tracker_waits = true
-		elif _tracker_waits and not clash:
-			_tracker_waits = false
-			_tracker.refresh(SaveManager.data)
+	# On a short screen the town's card can reach up to the stack at the top
+	# right: his quests make room for it then.
+	var card := _city.card_rect()
+	var reach := _stack.end.y + (_tracker.size.y + TopRight.GAP if _tracker_waits else 0.0)
+	var from_x := size.x - TopRight.MARGIN - maxf(_stack.size.x, _tracker.size.x)
+	var clash := card.size.y > 0.0 and card.position.y + _city.position.y < reach and card.end.x + _city.position.x > from_x
+	if clash and _tracker.visible:
+		_tracker.visible = false
+		_tracker_waits = true
+	elif _tracker_waits and not clash:
+		_tracker_waits = false
+		_tracker.refresh(SaveManager.data)
 
 
 ## He goes in where the picked pin is (CityView).
@@ -2106,7 +2109,7 @@ func _place_popup() -> void:
 		return
 	var at := _map.position + _map.screen_pos(_selected)
 	# Under Sinoi's status at the top left (issue #476), when it shows.
-	var status_h := _battery.get_combined_minimum_size().y + 2.0 + ((_sinoi_box.size.y + 2.0) if _sinoi_box.visible else 0.0)
+	var status_h := (_sinoi_box.size.y + 2.0) if _sinoi_box.visible else 0.0
 	var room := size.y - footer_height() - _map.position.y - status_h - 4.0 - 10.0 - _foot_h()
 	_scroll.custom_minimum_size = Vector2(0, minf(_box.get_combined_minimum_size().y, maxf(room, 40.0)))
 	var s := _popup.get_combined_minimum_size()
@@ -2129,12 +2132,8 @@ func _place_popup() -> void:
 	pos.y = clampf(pos.y, top, maxf(top, bottom - s.y))
 	# Beside the cards at the top right (the sharks', Forway's), not under
 	# them (issue #476): slide left while it reaches up to them.
-	var cards_bottom := 0.0
-	for card in [_danger, _forway]:
-		if card.visible:
-			cards_bottom = maxf(cards_bottom, card.position.y + card.size.y)
-	if cards_bottom > 0.0 and pos.y < cards_bottom + 2.0:
-		pos.x = clampf(pos.x, 2.0, maxf(2.0, size.x - s.x - _loan_cards_w() - 4.0))
+	if _stack.size.y > 0.0 and pos.y < _stack.end.y + 2.0:
+		pos.x = clampf(pos.x, 2.0, maxf(2.0, _stack.position.x - s.x - 4.0))
 	_popup.position = pos.round()
 	_popup.size = s
 	_popup.pivot_offset = (s / 2.0).round()   # the soft zoom up grows from the middle
@@ -2207,7 +2206,7 @@ func _apply_dock() -> void:
 		_map.offset_right = -side
 		_map.queue_redraw()
 	_dock_side = side
-	_place_loan_cards()
+	_place_stack()
 	_style_panel()
 
 
@@ -2426,9 +2425,6 @@ func _refresh_status() -> void:
 	var play: Dictionary = SaveManager.data.get("play", {})
 	_intro_card.call_deferred()
 	_map.glow_place = IntroQuests.glow_place(SaveManager.data, "travel")   # the intro line's way to Waterfall (#887)
-	for child in _status.get_children():
-		_status.remove_child(child)
-		child.queue_free()
 	# The Vraki date (issue #144) is at the bottom (issue #186); here, the money.
 	if _date != null:
 		# The season and the day, "Winter - Adrian 46" (issue #490).
@@ -2436,11 +2432,15 @@ func _refresh_status() -> void:
 		_date.text = "%s - %s" % [Seasons.label(season), VrakiDate.short(int(play.get("day", 1)))]
 		_date.icon = Seasons.icon(season)
 		_same_width.call_deferred()
-	if city_on():   # which town he's in
+	# Which town he's in: in the header on a wide screen; an upright one has no
+	# room there, so it's over the town's picture.
+	var town: Label = null
+	var wide := ScreenFit.landscape(size)
+	if city_on():
 		var kingdom := Travel.kingdom_color(_map.here)
-		_status.add_child(UiParts.line(tr(str(Travel.place(_map.here).get("name", _map.here))), 9, kingdom if kingdom.a > 0.0 else Color("ffd166")))
+		town = UiParts.line(tr(str(Travel.place(_map.here).get("name", _map.here))), 9, kingdom if kingdom.a > 0.0 else Color("ffd166"))
+	_tag_town(town if not wide else null)
 	var purse := Money.text("%s", [int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec"))
-	_status.add_child(purse)
 	Explain.attach(purse, func() -> Dictionary: return Explainers.money())
 	# The device's own battery (#804; Deovandski: "the top right battery icon
 	# will now be the actual battery of the device the user has, so remove the
@@ -2448,7 +2448,7 @@ func _refresh_status() -> void:
 	_device = Battery.new()
 	_device.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_device.show_device(DeviceBattery.read())
-	_status.add_child(_device)
+	_status.show_parts(town if wide else null, purse, _device)
 	_battery.show_for(SaveManager.data)
 	if _itanema != null:
 		_itanema.show_for(SaveManager.data)
@@ -2459,22 +2459,46 @@ func _refresh_status() -> void:
 		_journal_dot.visible = Quests.news_count(SaveManager.data) > 0
 	if _tracker != null:
 		_tracker.refresh(SaveManager.data)
-		if city_on() and not _city.wide():
-			_tracker.visible = false   # an upright phone's town needs the room
 	_place_cards()
 	_refresh_sinoi_status()
 
 
 
-## The cards at the top right: the sharks' danger and Forway's (issue #476),
-## and Sinoi's battery and status at the top left, all under the top bar.
+## The town's name in a small dark box over its picture (null for none).
+func _tag_town(town: Label) -> void:
+	if _town_tag == null:
+		_town_tag = PanelContainer.new()
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0.05, 0.1, 0.16, 0.85)
+		style.content_margin_left = 3
+		style.content_margin_right = 3
+		_town_tag.add_theme_stylebox_override("panel", style)
+		_town_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_town_tag)
+		move_child(_town_tag, _tracker.get_index())   # over the town, under the panels
+	for c in _town_tag.get_children():
+		_town_tag.remove_child(c)
+		c.queue_free()
+	_town_tag.visible = town != null
+	if town != null:
+		(town as FitLabel).one_line = true   # a name, in a box that grows with it
+		# Its kingdom's colour, lighter so it reads on the dark box.
+		town.add_theme_color_override("font_color", town.get_theme_color("font_color").lerp(Color.WHITE, 0.5))
+		_town_tag.add_child(town)
+
+
+## The stack at the top right (the quests, the sharks' card and Forway's), and
+## Sinoi's battery and status at the top left, all under the header.
 func _place_cards() -> void:
+	_place_stack()
 	if city_on():
 		var over: Array[Rect2] = []
-		for card in [_battery, _sinoi_box, _tracker, _itanema, _danger, _forway]:
+		for card in [_town_tag, _sinoi_box, _itanema]:
 			if card != null and card.visible:
 				over.append(Rect2(card.position - _city.position, card.size))
-		_city.over = over
+		if _stack.size.y > 0.0:
+			over.append(Rect2(_stack.position - _city.position, _stack.size))
+		_city.keep_clear(over)
 	var top := _map.offset_top + 1.0
 	if _itanema != null:
 		# Itanema's handheld at the map's bottom left (#839).
@@ -2484,48 +2508,49 @@ func _place_cards() -> void:
 			up = 0.0 if _city.wide() else _city.card_height() + 2.0
 			_city.keep_left(_itanema.get_combined_minimum_size().x + 2.0 if _itanema.visible else 0.0)
 		_itanema.position = Vector2(2, size.y - footer_height() - _strip_h() - _itanema.get_combined_minimum_size().y - 2.0 - up)
-	_place_loan_cards()
-	# Sinoi's cards stacked under the top bar, the battery first (#808).
-	_battery.position = Vector2(2, top)
-	_sinoi_box.position = Vector2(2, top + _battery.get_combined_minimum_size().y + 2.0)
-	if _tracker != null:
-		var under := _sinoi_box.position.y + (_sinoi_box.get_combined_minimum_size().y + 2.0 if _sinoi_box.visible else 0.0)
-		_tracker.position = Vector2(2, under)
-		_tracker.size = _tracker.get_combined_minimum_size()
-		_map.clear_zoom(Rect2(_tracker.position - _map.position, _tracker.size) if _tracker.visible else Rect2())
+	# Sinoi's warning cards stacked under the top bar (#808), under the town's name.
+	var tag := _town_tag.get_combined_minimum_size() if _town_tag != null and _town_tag.visible else Vector2.ZERO
+	if tag.y > 0.0:
+		_town_tag.position = Vector2(2, top)
+		_town_tag.size = tag
+	_sinoi_box.position = Vector2(2, top + (tag.y + 2.0 if tag.y > 0.0 else 0.0))
+	_map.clear_zoom(Rect2(_stack.position - _map.position, _stack.size))
 	_map.top_room = 0.0
 	for r in _corner_cards():
 		_map.top_room = maxf(_map.top_room, r.end.y + 4.0)
 
 
-## Where Sinoi's cards and his quests lie over the map, in the map's own pixels.
+## Where Sinoi's cards and the top right stack lie over the map, in the map's
+## own pixels.
 func _corner_cards() -> Array[Rect2]:
 	var out: Array[Rect2] = []
-	for card in [_battery, _sinoi_box, _tracker]:
-		if card != null and card.visible:
-			out.append(Rect2(card.position - _map.position, card.size))
+	if _sinoi_box != null and _sinoi_box.visible:
+		out.append(Rect2(_sinoi_box.position - _map.position, _sinoi_box.size))
+	if _stack.size.y > 0.0:
+		out.append(Rect2(_stack.position - _map.position, _stack.size))
 	return out
 
 
-## The loan cards (#808; Deovandski: "For the loan warnings have it be on
-## the edge touching the header and be stacked horizontally"): touching the
-## top bar, side by side from the right edge, the sharks' first and Forway's
-## to its left, and left of the docked panel on a wide screen.
-func _place_loan_cards() -> void:
-	var right := 2.0 + _dock_side
-	for card in [_danger, _forway]:
-		card.place_at(_map.offset_top, right)
-		if card.visible:
-			right += DangerBar.W + 2.0
+## The top right, touching the header (TopRight): the performance counter while
+## it's on, the quests he tracks, then the loan cards side by side (#808), the
+## sharks' at the edge. Left of the docked panel on a wide screen. The pop-up
+## of a town with no view needs the quests' room on an upright one.
+func _place_stack() -> void:
+	if _tracker == null or _danger == null or _forway == null:
+		return
+	if _popup.visible and not docked() and _tracker.visible:
+		_tracker.visible = false
+		_tracker_waits = true
+	elif _tracker_waits and not _popup.visible and not city_on():
+		_tracker_waits = false
+		_tracker.refresh(SaveManager.data)
+	_stack = TopRight.place(self, _map.offset_top, [_tracker, [_danger, _forway]], _dock_side)
 
 
-## How much of the top right the loan cards take, with their gap (0 for none).
-func _loan_cards_w() -> float:
-	var w := 0.0
-	for card in [_danger, _forway]:
-		if card.visible:
-			w += DangerBar.W + 2.0
-	return w + 2.0 if w > 0.0 else 0.0
+## Where the performance counter goes: right below the header, the picked
+## town's strip included (FpsGraph).
+func counter_spot(box: Vector2) -> Vector2:
+	return TopRight.at(self, _map.offset_top if _map != null else 18.0, box, _dock_side)
 
 
 ## The backpack (issue #186): the same one trips fill, opened over the map.

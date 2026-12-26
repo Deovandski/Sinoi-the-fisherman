@@ -175,16 +175,24 @@ var _dragging := false
 var last_drag_ms := -100000
 
 
-## + and - go under `card` (on this map) when it reaches them: in Arabic
-## they're on its side of the screen.
+## + and - go under `card` (what's at the map's top right) when it reaches
+## them, or beside it when there's no room under it.
 func clear_zoom(card: Rect2) -> void:
 	if _zoom_box == null:
 		return
 	var tall := _zoom_box.size.y
 	var top := (size.y - tall) / 2.0
 	var down := 0.0
-	if card.grow(2.0).intersects(Rect2(_zoom_box.position.x, top, _zoom_box.size.x, tall)):
-		down = maxf(minf(card.end.y + 3.0 - top, size.y - tall - 2.0 - top), 0.0)
+	var aside := 0.0
+	var wide := _zoom_box.size.x
+	var x := 3.0 if is_layout_rtl() else size.x - wide - 3.0
+	if card.size.y > 0.0 and card.grow(2.0).intersects(Rect2(x, top, wide, tall)):
+		if card.end.y + 3.0 + tall + 2.0 <= size.y:
+			down = card.end.y + 3.0 - top
+		else:
+			aside = size.x - card.position.x + 1.0
+	_zoom_box.offset_right = -3.0 - aside
+	_zoom_box.offset_left = _zoom_box.offset_right - wide
 	_zoom_box.offset_top = down - tall / 2.0
 	_zoom_box.offset_bottom = down + tall / 2.0
 

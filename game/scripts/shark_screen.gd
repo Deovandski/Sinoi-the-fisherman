@@ -44,6 +44,14 @@ func _ready() -> void:
 	_build()
 
 
+## His card right below the header, under the performance counter while it's on.
+func _process(_delta: float) -> void:
+	var counter := TopRight.counter_size(self)
+	var y := TopRight.header_bottom(get_tree(), 18.0) + (counter.y + TopRight.GAP if counter.y > 0.0 else 0.0)
+	if _danger != null and not is_equal_approx(_danger.offset_top, y):
+		_danger.place_at(y)
+
+
 func pad_first() -> Control:
 	return _frame.first()
 

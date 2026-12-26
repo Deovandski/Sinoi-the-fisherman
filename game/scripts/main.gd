@@ -19,6 +19,7 @@ const TITLE := "res://assets/credits/sinoi_title.png"
 const COLUMN := 240.0
 const TITLE_H := 52.0   # the title picture's height
 var _column: Control
+var _gear: SettingsGear
 var _stats: VBoxContainer
 var _status: Label
 var _update_button: Button
@@ -105,6 +106,7 @@ func _build() -> void:
 	gear.offset_top = 2
 	gear.offset_bottom = 17
 	_column.add_child(gear)
+	_gear = gear
 
 	# The version, at the very top between the trophy and the gear (issue
 	# #226), and by it a small update button, shown only when the installed
@@ -229,7 +231,14 @@ func _build() -> void:
 	_fit_column()
 
 
-## One centred line of the footer, with a dark edge so it reads over the sea.
+## The performance counter goes right below the Settings gear (FpsGraph), by
+## the same edge of the screen.
+func counter_spot(box: Vector2) -> Vector2:
+	var gear := _gear.get_global_rect() if is_instance_valid(_gear) else Rect2(size.x - 23.0, 2.0, 21.0, 15.0)
+	var x := gear.end.x - box.x if gear.get_center().x > size.x / 2.0 else gear.position.x
+	return Vector2(x, gear.end.y + 2.0).round()
+
+
 ## Claude's P.S. under the footer's joke, and how many pull requests he's made
 ## it open so far (issue #841, Deovandski: "This guy has made me open X PR's so
 ## far!"). The build stamps the count (tools/version.py --stamp); a build
@@ -242,6 +251,7 @@ func _ps() -> String:
 	return ps
 
 
+## One centred line of the footer, with a dark edge so it reads over the sea.
 func _footer_line(text: String, font_size: int, color: Color) -> Label:
 	var l := UiParts.paragraph(text, font_size, color)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

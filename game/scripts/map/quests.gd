@@ -261,6 +261,30 @@ static func every_quest(base: Dictionary) -> Dictionary:
 	return save
 
 
+## A quest of each kind, tracked, on a copy of `base`: the quest box on Dev
+## Mode's world map. One of the first steps (a light, lit), word of a legend, a
+## stranger's contract, a toy for Itanema, and an achievement part of the way.
+static func one_of_each(base: Dictionary) -> Dictionary:
+	var save := base.duplicate(true)
+	var day := int(save.play.get("day", 1))
+	save.play.quests = {"list": [], "next": 1, "intro": {"stage": 0, "end": true}}
+	save.achievements = Achievements.new_record()
+	Achievements.record(save).stats["fish_caught"] = 60
+	for id in ["catch", "sell"]:   # caught, not sold: the first one's light stays on (#855)
+		add(save, {"kind": IntroQuests.KIND, "step": id, "stage": 0, "base": 0, "tracked": id == "catch"})
+	add_rumour(save, "sanbi", "Waterfall", day + 9)
+	add_contract(save, 400, day + 3)
+	var wish := ItanemaWish.of(0)
+	if not wish.is_empty():
+		add(save, {"kind": ItanemaWish.KIND, "w": 0, "gift": str(wish.gift), "cheap": str(wish.cheap), "dear": str(wish.dear), "until": day + 5, "tracked": true})
+	for a in Achievements.all():
+		var n := achievement_progress(save, a)
+		if int(n[1]) > int(n[0]) and int(n[0]) > 1:
+			add_achievement(save, str(a.id))
+			break
+	return save
+
+
 ## How far toward achievement `a`: [n, goal] (n never past the goal).
 static func achievement_progress(save: Dictionary, a: Dictionary) -> Array:
 	var goal := Achievements.goal(a)

@@ -68,7 +68,9 @@ var _side_box: Control
 var _side_name: Label
 var _chips_box: Control
 var _sense_row: Control
-var _tracker: QuestTracker   # the quests he tracks, at the top right of the scene (#826)
+var _tracker: QuestTracker   # the quests he tracks, at the top right (#826, TopRight)
+var _stack := Rect2()        # what's at the top right, right below the header
+var _counter := Vector2.ZERO # the performance counter's room in it
 ## The chips' narrowest, and the room a full row of them takes (a group icon
 ## and six fish chips), below which the Fish sense row moves under them (#672).
 const CHIPS_MIN := 84.0
@@ -247,7 +249,7 @@ func _add_chips() -> void:
 	# flashing upper left").
 	var status := SinoiStatus.new()
 	status.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	status.refresh(_save, 120.0)
+	status.refresh(_save, 120.0 if Quests.tracked(_save).is_empty() or ScreenFit.landscape(get_viewport_rect().size) else minf(120.0, get_viewport_rect().size.x - QuestTracker.WIDTH - 10.0))
 	if status.visible:
 		box.add_child(status)
 		_status_card = status
@@ -437,6 +439,8 @@ const WATCH_ROOM := 8.0
 func _update_watch() -> void:
 	if _watch == null:
 		return
+	if _tracker != null and _counter != TopRight.counter_size(self):
+		_place_tracker.call_deferred()   # the performance counter came or went
 	var minute := TimeKeeper.minute(_save)
 	var name := tr(TimeKeeper.name_at(minute))
 	for w in [_watch, _side_watch]:
@@ -452,7 +456,10 @@ func _update_watch() -> void:
 		# the top bar; the watch in its middle.
 		var side := _side_box.get_combined_minimum_size()
 		var left := _stage.position.x + _stage.size.x
-		var spot := Vector2(left + (size.x - left - side.x) / 2.0, _stage_top + (size.y - _stage_top - side.y) / 2.0).round()
+		var spot := Vector2(left + (size.x - left - side.x) / 2.0, _stage_top + (size.y - _stage_top - side.y) / 2.0)
+		# Lower when the quests above it reach down to it.
+		spot.y = minf(maxf(spot.y, _stack.end.y + 3.0), size.y - side.y - 2.0)
+		spot = spot.round()
 		if _side_box.position != spot or _side_box.size != side:
 			_side_box.position = spot
 			_side_box.size = side
@@ -464,6 +471,10 @@ func _update_watch() -> void:
 	var box_right := _stage.position.x + _stage.box_rect().end.x
 	if size.x - box_right >= want.x + WATCH_ROOM:
 		at = Vector2(size.x - want.x - 3.0, size.y - want.y - 3.0).round()
+	# Beside the quests where even their icons reach down to it (the smallest
+	# phones, with the performance counter on).
+	if _stack.size.y > 0.0 and _tracker.name_width <= 0.0 and Rect2(at, want).intersects(_stack):
+		at.x = _stack.position.x - want.x - 2.0
 	if _watch_box.position != at or _watch_box.size != want:
 		_watch_box.position = at
 		_watch_box.size = want
@@ -1876,18 +1887,30 @@ func _fit_landscape() -> void:
 		return
 	_left_w = FightLayout.fit(self, _stage, _scene, _stage_top, _sky)
 	_fit_rows()
+	_place_tracker()
 	_update_watch()
 
 
-## The chips and the Fish sense row stay in the scene's column, off the box.
-## The chips take the column's width (#672; Deovandski: "Chips should keep
+## The column the chips and the Fish sense row have at the left: the scene's, off
+## the box, on a landscape screen; on a phone, what the quests at the top right
+## leave (the whole width when nothing's there).
+func _chips_column() -> float:
+	if _left_w > 0.0:
+		return _left_w
+	return size.x if _stack.size.y <= 0.0 else _stack.position.x + 1.0
+
+
+## The chips and the Fish sense row stay in their column (_chips_column()).
+## The chips take its width (#672; Deovandski: "Chips should keep
 ## using more horizontal space when there is instead of wrapping"). The Fish
-## sense row keeps the top right while a full row of chips still fits beside
-## it; otherwise (the narrow landscape column) it moves under the chips.
+## sense row keeps the column's end while a full row of chips still fits beside
+## it; otherwise it moves under the chips, or, wider than a phone's column,
+## under the quests.
 func _fit_rows() -> void:
 	var rtl := is_layout_rtl()
-	var off := size.x - _left_w if _left_w > 0.0 else 0.0
-	var room := (_left_w if _left_w > 0.0 else size.x) - 6.0
+	var column := _chips_column()
+	var off := size.x - column
+	var room := column - 6.0
 	var has_chips := _chips_box != null and is_instance_valid(_chips_box)
 	var has_sense := _sense_row != null and is_instance_valid(_sense_row)
 	var sense_w := _sense_row.get_combined_minimum_size().x + 4.0 if has_sense else 0.0
@@ -1910,27 +1933,27 @@ func _fit_rows() -> void:
 		_chips_box.offset_left = left
 		_chips_box.custom_minimum_size.x = w
 		_chips_box.offset_right = left + w
-		if has_sense:
-			if not _sense_row.has_meta("top"):
-				_sense_row.set_meta("top", _sense_row.offset_top - _chips_box.offset_top)
-			var top := _chips_box.offset_top + float(_sense_row.get_meta("top"))
-			if not beside:
-				top = _chips_box.offset_top + _chips_box.size.y + 2.0
-			_sense_row.offset_bottom += top - _sense_row.offset_top
-			_sense_row.offset_top = top
-	if _sense_row != null and is_instance_valid(_sense_row):
+	if has_sense:
 		if not _sense_row.has_meta("left"):
 			_sense_row.set_meta("left", _sense_row.offset_left)
+			_sense_row.set_meta("tall", _sense_row.offset_bottom - _sense_row.offset_top)
+		var top := _stage_top + 3.0
 		var shift := 0.0 if rtl else off
+		if _left_w <= 0.0 and sense_w > column and _stack.size.y > 0.0:
+			top = _stack.end.y + 2.0
+			shift = 0.0
+		elif has_chips and not beside:
+			top = _chips_box.offset_top + _chips_box.size.y + 2.0
+		_sense_row.offset_top = top
+		_sense_row.offset_bottom = top + float(_sense_row.get_meta("tall"))
 		_sense_row.offset_left = float(_sense_row.get_meta("left")) - shift
 		_sense_row.offset_right = -3.0 - shift
-	_place_tracker.call_deferred()
 
 
 ## The quests he tracks (#826; Deovandski: "it will appear on the main world
-## map and fishing combat screens"): on the scene's column, at its reading
-## end, under the chips and the Fish sense row. It only shows: leaving for the
-## Journal would end the trip.
+## map and fishing combat screens"), at the top right right below the header on
+## every screen size (TopRight), under the performance counter while it's on.
+## They only show: leaving for the Journal would end the trip.
 func _refresh_tracker() -> void:
 	if _tracker == null:
 		_tracker = QuestTracker.new()
@@ -1941,74 +1964,68 @@ func _refresh_tracker() -> void:
 	_place_tracker.call_deferred()
 
 
+## Where the performance counter goes (FpsGraph).
+func counter_spot(box: Vector2) -> Vector2:
+	return TopRight.at(self, _stage_top, box)
+
+
 func _place_tracker() -> void:
-	if _tracker == null or not _tracker.visible:
-		return
-	var bottom := STAGE_TOP + 2.0
-	for row in [_chips_box, _sense_row]:
-		if row != null and is_instance_valid(row) and row.visible:
-			bottom = maxf(bottom, row.position.y + row.size.y + 2.0)
-	var column := _left_w if _left_w > 0.0 else size.x
-	var off := size.x - _left_w if _left_w > 0.0 else 0.0
-	# The quests' names when there's room (#859): as wide as the map's card,
-	# clear of Sinoi's status, and above the Time Keeper; else just the icons.
-	if _placing_tracker:   # its own refresh below resizes it
+	if _tracker == null or _placing_tracker:   # its own refresh below resizes it
 		return
 	_placing_tracker = true
-	var want := _tracker_names_width(column, bottom)
-	if want != _tracker.name_width:
+	_counter = TopRight.counter_size(self)
+	var want := _names_width()
+	if _tracker.visible and want != _tracker.name_width:
 		_tracker.name_width = want
 		_tracker.refresh(_save)
-		if want > 0.0:
-			_check_tracker_height.call_deferred()
+	if want > 0.0:
+		_check_tracker_height.call_deferred()
+	_stack = TopRight.place(self, _stage_top, [_tracker])
 	_placing_tracker = false
-	var w := _tracker.get_combined_minimum_size().x
-	var x := off + 3.0 if is_layout_rtl() else column - w - 3.0
-	_tracker.position = Vector2(x, bottom).round()
-	_tracker.size = _tracker.get_combined_minimum_size()
+	_fit_rows()
+	_update_watch()
 
 
-## Once the names have their width and have wrapped (#859): too tall to stay
-## above the Time Keeper, the card goes back to the icons for these quests,
-## this screen size and this language.
+## Once the names have their width and have wrapped (#859): so tall that they
+## reach the Time Keeper or Sinoi's battery (the smallest phones with the
+## counter on), the card goes back to the icons for these quests, this screen
+## size and this language.
 func _check_tracker_height() -> void:
 	await get_tree().process_frame   # the names have their width now, and have wrapped
 	if _tracker == null or not is_instance_valid(_tracker) or not _tracker.visible or _tracker.name_width <= 0.0:
 		return
-	_tracker.size = Vector2.ZERO   # as small as its wrapped names
-	var r := _tracker.get_global_rect()
-	if _hits_watch(Rect2(r.position, _tracker.get_combined_minimum_size())):
+	_stack = TopRight.place(self, _stage_top, [_tracker])
+	if _in_the_way(_tracker.get_global_rect()):
 		_names_tall = _names_key()
-	_place_tracker()
+		_place_tracker()
 
 
-## What the names' fit depends on: the quests, the screen's width, the language.
+## What the names' fit depends on: the quests, the screen, the counter, the language.
 func _names_key() -> String:
-	return "%d|%d|%s" % [Quests.tracked(_save).size(), roundi(size.x), TranslationServer.get_locale()]
+	return "%d|%s|%s|%s" % [Quests.tracked(_save).size(), size.round(), _counter, TranslationServer.get_locale()]
 
 
-## How wide the quests' card can be with their names (0: no room): up to the
-## map's card's width, from the column's edge to Sinoi's status (#859).
-func _tracker_names_width(column: float, top: float) -> float:
-	var room := column - 6.0
-	var mine := get_global_rect()
-	var in_the_way := []   # what sits beside the card: Sinoi's status, his battery
-	if _status_card != null and is_instance_valid(_status_card) and _status_card.is_visible_in_tree():
-		in_the_way.append(_status_card.get_global_rect())
-	if _scene != null and _scene.battery_rect.size.x > 0.0:
-		in_the_way.append(Rect2(_scene.get_global_rect().position + _scene.battery_rect.position, _scene.battery_rect.size))
-	for r in in_the_way:
-		if r.end.y + 1.0 > top:   # beside the card, not above it
-			var edge: float = r.end.x - mine.position.x if not is_layout_rtl() else mine.end.x - r.position.x
-			room = minf(room, column - 6.0 - edge)
-	# A name and its LEDs take about ROW_NAMED each: a card that would reach
-	# the Time Keeper gets no names (the check after they wrap has the last word).
-	var width := minf(room, QuestTracker.WIDTH_LARGE if ScreenFit.landscape(get_viewport_rect().size) else QuestTracker.WIDTH)
-	var x := mine.position.x + 3.0 if is_layout_rtl() else mine.position.x + column - width - 3.0
-	if _hits_watch(Rect2(x, top, width, Quests.tracked(_save).size() * QuestTracker.ROW_NAMED + 4.0)):
+## How wide the quests' card is with their names: the map's card's width, on a
+## landscape screen within the right column. 0 where they don't fit: icons only.
+func _names_width() -> float:
+	if _names_tall == _names_key():
 		return 0.0
-	var widest := QuestTracker.WIDTH_LARGE if ScreenFit.landscape(get_viewport_rect().size) else QuestTracker.WIDTH
-	return minf(room, widest) if room >= QuestTracker.NAMES_MIN and _names_tall != _names_key() else 0.0
+	if _left_w <= 0.0:
+		return QuestTracker.WIDTH
+	var width := minf(QuestTracker.WIDTH_LARGE, size.x - _stage.position.x - _stage.size.x - TopRight.MARGIN * 2.0)
+	return width if width >= QuestTracker.NAMES_MIN else 0.0
+
+
+## Would `r` (screen coordinates) cover what the scene has to show: the Time
+## Keeper, Sinoi's battery or his status?
+func _in_the_way(r: Rect2) -> bool:
+	if _side_box != null and _side_box.visible and r.intersects(_side_box.get_global_rect()):
+		return true
+	if _status_card != null and is_instance_valid(_status_card) and _status_card.is_visible_in_tree() and r.intersects(_status_card.get_global_rect()):
+		return true
+	if _scene != null and _scene.battery_rect.size.x > 0.0 and r.intersects(Rect2(_scene.get_global_rect().position + _scene.battery_rect.position, _scene.battery_rect.size)):
+		return true
+	return _hits_watch(r)
 
 
 ## Whether `r` (screen coordinates) would cover the scene's Time Keeper or

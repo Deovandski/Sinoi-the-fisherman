@@ -69,8 +69,11 @@ func show_town(t: Dictionary, room: Vector2) -> void:
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
-	_style.border_width_bottom = 1 if wide else 0
-	_style.border_width_top = 0 if wide else 1
+	# A line over it and a line under it: between it and the header or the footer,
+	# and between it and the map (Deovandski, 2026-12-25: "It can be as simple
+	# orange line. Like the same one that appears on the top border").
+	_style.border_width_bottom = 1
+	_style.border_width_top = 1
 	go = t.get("go")
 	var rows: BoxContainer = HBoxContainer.new() if wide else VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 4 if wide else 3)

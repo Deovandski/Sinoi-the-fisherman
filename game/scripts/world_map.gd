@@ -31,6 +31,15 @@ var _odds_key := "any"       # what the circles show: "off", "any", "encounter",
 var _circles: Array = []     # every road's circles: {"at", "trip", "i", "from", "to", "region", "k", "n"}
 var _odds_cache := {}        # season -> [RoadEvents.odds() of each circle]
 var _season_button: Button
+## The performance counter always shows here, over the quests and the warnings
+## (FpsGraph; Deovandski, 2026-12-25: "also show the performance mode always and
+## a quest box with Different type of quests on it So that it debugs properly").
+var shows_performance := true
+var _battery: Battery
+var _chips: SinoiStatus
+var _quests: QuestTracker
+var _danger: DangerBar
+var _forway: ForwayCard
 const ODDS_NONE := Color("575757")
 const ODDS_LOW := Color("63c74d")
 const ODDS_MID := Color("feae34")
@@ -54,16 +63,16 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 4)
 	add_child(top)
 	top.add_child(UiParts.back_button(tr("< Back"), func(): get_tree().change_scene_to_file("res://scenes/debug.tscn")))
+	# Sinoi's battery by the way back, as on the play map (_add_warnings fills it).
+	_battery = Battery.new()
+	_battery.card = true
+	_battery.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(_battery)
 	_status = UiParts.small_label()
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_status)
 	_purse = Money.new(0, 7)
 	top.add_child(_purse)
-	# Development help: pearls to try travelling with (catch fish in the
-	# fish test to earn real ones).
-	var plus := Money.button(tr("+%s (test)"), [TEST_PEARLS], _add_test_pearls, 7)
-	plus.custom_minimum_size.y = 13
-	top.add_child(plus)
 
 	# Every map paper, to flip through (#660; Deovandski: "On the World map
 	# debug screen give me the option to switch between all different world
@@ -79,7 +88,7 @@ func _ready() -> void:
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_map.offset_top = 19
 	_map.offset_bottom = -74
-	TapSize.under_bar(_map)
+	top.resized.connect(func(): _map.offset_top = maxf(18.0, top.position.y + top.size.y + 1.0))
 	add_child(_map)
 	_map.picked.connect(_on_picked)
 	_map.mark_picked.connect(_on_mark)
@@ -116,6 +125,11 @@ func _ready() -> void:
 	tools.add_child(paper)
 	panel.add_child(tools)
 	_add_warnings(tools)
+	# Development help: pearls to try travelling with (catch fish in the
+	# fish test to earn real ones). In the footer: the top bar holds the battery.
+	var plus := Money.button(tr("+%s (test)"), [TEST_PEARLS], _add_test_pearls, 7)
+	plus.custom_minimum_size.y = 13
+	tools.add_child(plus)
 	_season = Seasons.now(SaveManager.data)
 	_season_button = UiParts.small_button("", func():
 		_season = Seasons.ALL[(Seasons.ALL.find(_season) + 1) % Seasons.ALL.size()]
@@ -135,9 +149,11 @@ func _ready() -> void:
 ## map debug screen, show all sinoi and warnings on screen of the world map"),
 ## to check how they sit together: Sinoi's battery nearly empty, his status
 ## with every chip (an inn's buff, Steen withdrawal, balls stored with
-## Forway), the sharks' danger and Forway's notice. They come from a
-## ready-made save built in code ("Behind on Forway and a shark", made worse);
-## the player's own save isn't touched. The Warnings button hides them.
+## Forway), and the whole stack at the top right (TopRight): the performance
+## counter, a quest of each kind, the sharks' danger and Forway's notice. They
+## come from a ready-made save built in code ("Behind on Forway and a shark",
+## made worse); the player's own save isn't touched. The Warnings button hides
+## the warnings; the counter and the quests stay.
 func _add_warnings(buttons: Control) -> void:
 	var save := DebugSaves.build("debt_both", SaveManager.data)
 	save.play["energy"] = 1
@@ -146,41 +162,50 @@ func _add_warnings(buttons: Control) -> void:
 	save.play["steen"] = {"sticks": 0, "without": 99}
 	Bank.state(save)["stored"] = 1200.0
 	var cards: Array[Control] = []
-	var battery := Battery.new()
-	battery.card = true
-	battery.show_for(save)
-	battery.position = Vector2(2, 20)   # under the top bar, his cards stacked, as on the play map (#808)
-	add_child(battery)
-	cards.append(battery)
+	_battery.show_for(save)
 	var status := SinoiStatus.new()
 	status.column = true
 	add_child(status)
-	status.position = Vector2(2, 20.0 + battery.get_combined_minimum_size().y + 2.0)
 	cards.append(status)
-	var danger := DangerBar.new()
-	add_child(danger)
-	danger.refresh(save)
-	danger.place_at(19)   # touching the top bar, side by side (#808), as on the play map
-	cards.append(danger)
-	var forway := ForwayCard.new()
-	add_child(forway)
-	forway.refresh(save)
-	forway.place_at(19, 4 + DangerBar.W)
-	cards.append(forway)
+	_chips = status
+	_quests = QuestTracker.new()
+	add_child(_quests)
+	_quests.refresh(Quests.one_of_each(save))
+	_danger = DangerBar.new()
+	add_child(_danger)
+	_danger.refresh(save)
+	cards.append(_danger)
+	_forway = ForwayCard.new()
+	add_child(_forway)
+	_forway.refresh(save)
+	cards.append(_forway)
 	var fit := func():
-		status.refresh(save, size.x - status.position.x - 2.0 * (DangerBar.W + 2.0) - 6.0)
+		status.refresh(save, size.x - QuestTracker.WIDTH_LARGE - 8.0)
 	fit.call_deferred()
 	resized.connect(fit)
 	var toggle := UiParts.small_button(tr("Warnings"), func(): pass)
 	toggle.pressed.connect(func():
-		var show := not battery.visible
+		var show := not status.visible
 		for c in cards:
 			c.visible = show
 		if show:
 			fit.call()
-			danger.refresh(save)
-			forway.refresh(save))
+			_danger.refresh(save)
+			_forway.refresh(save))
 	buttons.add_child(toggle)
+
+
+func _process(_delta: float) -> void:
+	if _quests == null or _map == null:
+		return
+	_chips.position = Vector2(2, _map.offset_top + 1.0)   # under the header, as on the play map (#808)
+	var taken := TopRight.place(self, _map.offset_top, [_quests, [_danger, _forway]])
+	_map.clear_zoom(Rect2(taken.position - _map.position, taken.size))
+
+
+## Where the performance counter goes: right below the header (FpsGraph).
+func counter_spot(box: Vector2) -> Vector2:
+	return TopRight.at(self, _map.offset_top if _map != null else 18.0, box)
 
 
 ## A map paper's name, from the tailor's styles (the plain map's for "").
