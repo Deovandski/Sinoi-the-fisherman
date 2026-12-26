@@ -499,6 +499,8 @@ Deovandski (2026-12-12): "it would take half as many circles/days for a winga to
 
 ![In Cruro, the envelope at the top right counts the letters waiting; a tap says the nearest embassy is in Tastyleaf; Minala's toy store, where a gift can only be carried](img/2026-12-26-winga-letters.png)
 
+![At Sanbi's embassy after Sunnulow: taking balls out takes 7 days, because today's Wingas have left](img/2026-12-26-winga-sunnulow.png)
+
 Days until an answer is back, sent by Sunnulow:
 
 | From | Sanbi's shark | Tolerideme's | Freeish's | Gandew's | Forway (and back) |
