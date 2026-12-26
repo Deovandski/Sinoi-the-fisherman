@@ -153,6 +153,11 @@ func rows() -> VBoxContainer:
 	return _rows
 
 
+## The buttons in that list, in order.
+func rows_shown() -> Array:
+	return _rows.find_children("*", "BaseButton", true, false) if _rows != null else []
+
+
 ## Only the bar stays (its title and purse), over a mini-game played here.
 func bare(on: bool) -> void:
 	for c in [_bg, _left, _scroll, _back]:

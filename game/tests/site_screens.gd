@@ -86,7 +86,7 @@ func _ready() -> void:
 		sc.scroll_vertical = 330)
 	save.location = "Sanbi"
 	await _shot("calendar", "res://scenes/calendar.tscn")
-	await _shot("embassy", "res://scenes/embassy.tscn")
+	await _shot("embassy", "res://scenes/play_map.tscn", func(s): s.open_service("embassy"), 60)
 	# The Journal opens on its Quests page since #826; the picture is of the fish.
 	await _shot("journal", "res://scenes/journal.tscn", func(s):
 		s.find_children("*", "SegmentSwitch", true, false)[0].select(1))

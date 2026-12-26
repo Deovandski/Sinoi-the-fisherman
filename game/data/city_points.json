@@ -7,7 +7,8 @@
 		"A service with no spot in a town is put on a street near the market by itself (CityPoints), so nothing in a town can go missing. Give it a spot of its own in Vraki Atlas.",
 		"'services': the words on its card, and on its button. The same words for every town.",
 		"'access': who the lore lets in somewhere (city_views.json 'access'), and what the card says when that isn't Sinoi; '' is a place he goes. An access this list doesn't have keeps him out too. A badge is Forway's: Sinoi has his own, the one Forway flags when it calls in his debt (issue #327); somebody without one is taken by the guard at the front to have it made (issue #1123).",
-		"'floors': what he can do on each floor of a building cut open, by the kind of view (city_views.json 'side') and the floor's number: a service, with ':' and the part of it (the embassy's tabs). A floor that isn't listed is only there to look at."
+		"'floors': what he can do on each floor of a building cut open, by the kind of view (city_views.json 'side') and the floor's number: a service, with ':' and the part of it (the embassy's desks), and the id of the lore's spot it's on.",
+		"A spot the lore doesn't have in that view (yet): the service goes where there's most room on that floor by itself. A floor that isn't listed is only there to look at."
 	],
 	"background": "pixel",
 	"kinds": {
@@ -74,9 +75,9 @@
 	},
 	"floors": {
 		"embassy": {
-			"1": ["embassy:bounties", "embassy:junk"],
-			"2": ["embassy:loan", "embassy:store"],
-			"3": ["embassy:escort"]
+			"1": {"embassy:bounties": "quest-boards", "embassy:junk": "cleanup-desk"},
+			"2": {"embassy:store": "bank", "embassy:loan": "loan-desk"},
+			"3": {"embassy:escort": "contract-room"}
 		}
 	},
 	"services": {

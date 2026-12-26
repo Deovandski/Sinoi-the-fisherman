@@ -77,6 +77,30 @@ static func all(place: String) -> Array:
 	return out
 
 
+## The way from where a place opens to its view of kind `side` ("embassy"), door
+## by door: {"trail": [{"view", "pin"}, …], "to", "arrive"}. When no door he may
+## use leads there, 'trail' is empty and 'to' is the one every town shares;
+## {} when the lore draws none.
+static func way_to(place: String, side: String) -> Dictionary:
+	var came := {entry(place): []}
+	var line := [entry(place)]
+	for view in line:   # grows while it's read
+		for d in doors(view):
+			var to := str(d.to)
+			if to == "back" or came.has(to):
+				continue
+			came[to] = came[view] + [{"view": view, "pin": str(d.get("point", d.id))}]
+			if str(of(to).get("side", "")) == side:
+				return {"trail": came[to], "to": to, "arrive": str(d.get("arrive", ""))}
+			line.append(to)
+	for id in data().get("views", {}):
+		var v := of(id)
+		if str(v.get("side", "")) == side and not v.has("of"):
+			var out: Array = v.get("doors", []).filter(func(d): return str(d.get("to", "")) == "back")
+			return {"trail": [], "to": id, "arrive": str(out[0].id) if not out.is_empty() else ""}
+	return {}
+
+
 ## A view's doors that lead somewhere he may go.
 static func doors(view: String) -> Array:
 	return (of(view).get("doors", []) as Array).filter(func(d): return d.has("to") and (str(d.to) == "back" or not of(str(d.to)).is_empty()) and keeps_out(d) == "")

@@ -19,8 +19,8 @@ extends RefCounted
 ## has its spot; one with none is on a street of the main view, and the roads
 ## and shores are in the view the town opens on. A 'door' pin leads to the view
 ## 'to' and comes out at its door 'arrive'; a 'closed' one is a place he doesn't
-## go. 'behind' is the service a door hides (the embassy), 'part' and 'parts'
-## the embassy's tabs on that floor.
+## go. 'behind' is the service a door hides (the embassy), 'part' the embassy's
+## desk (EmbassyDesk), and 'mark' what waits there ({"text", "color"}).
 
 const APART := 23.0    # no two pins closer than this, each way: a finger's room
 const PIN := 19.0
@@ -93,7 +93,7 @@ static func pins(save: Dictionary, place: String, view := "", trail := []) -> Ar
 	for d in seen_from.get("doors", []):
 		if not d.has("point"):
 			out.append(_door_pin(d, d, place, trail, {}))
-	for pin in _floor_pins(save, key, services):
+	for pin in _floor_pins(save, place, key, services):
 		# A closed floor whose own spot already says so (Gandew's dungeons).
 		if pin.service != "closed" or not out.any(func(o): return o.service == "closed" and o.title == pin.title):
 			out.append(pin)
@@ -224,8 +224,8 @@ static func _closed_pin(title: String, why: String, p: Dictionary) -> Dictionary
 
 
 ## What he can do on each floor of a building cut open (city_points.json
-## 'floors'), side by side on it. A floor he isn't let onto says so.
-static func _floor_pins(save: Dictionary, view: String, services: Dictionary) -> Array:
+## 'floors'), each at its own spot there. A floor he isn't let onto says so.
+static func _floor_pins(save: Dictionary, place: String, view: String, services: Dictionary) -> Array:
 	var out := []
 	var ours: Dictionary = CityViews.points_data().get("floors", {}).get(str(CityViews.of(view).get("side", "")), {})
 	for f in CityViews.of(view).get("floors", []):
@@ -235,22 +235,45 @@ static func _floor_pins(save: Dictionary, view: String, services: Dictionary) ->
 		if why != "":
 			out.append(_closed_pin(floor_name, why, {"id": str(f.id), "at": [float(f.x[0]) + wide / 2.0, f.y]}))
 			continue
-		var list: Array = (ours.get(str(int(f.n)), []) as Array).filter(func(o): return services.has(str(o).get_slice(":", 0)))
-		for i in list.size():
-			var service := str(list[i]).get_slice(":", 0)
-			var part := str(list[i]).get_slice(":", 1) if str(list[i]).contains(":") else ""
-			var pin := _service_pin(services[service], {"id": "%s-%s" % [f.id, str(list[i]).replace(":", "-")], "at": [float(f.x[0]) + wide * (i + 1.0) / (list.size() + 1.0), f.y]})
-			pin.sub = floor_name
-			if service == "embassy" and part != "":
-				pin.part = part
-				pin.parts = list.map(func(o): return str(o).get_slice(":", 1))
-				pin.title = EmbassyScreen.title(part)
-				pin.line = EmbassyScreen.about(part)
-				pin.icon = EmbassyScreen.icon(part)
-				if pin.shut == "" and part != EmbassyScreen.LOAN and ForwayDebt.in_default(save):
+		var list: Dictionary = ours.get(str(int(f.n)), {})
+		var taken := [float(f.x[0]), float(f.x[1])]   # where there's a wall or a desk
+		var desks := {}
+		for p in CityViews.of(view).get("points", []):
+			if list.values().has(str(p.id)) and CityViews.keeps_out(p) == "":
+				desks[str(p.id)] = p
+				taken.append(float(p.at[0]))
+		for what in list:
+			var service := str(what).get_slice(":", 0)
+			if not services.has(service):
+				continue
+			var spot: Dictionary = desks.get(str(list[what]), {})
+			var at: Array = spot.get("at", [])
+			if at.is_empty():
+				at = [_roomiest(taken), f.y]
+				taken.append(at[0])
+			var pin := _service_pin(services[service], {"id": "%s-%s" % [f.id, str(what).replace(":", "-")], "at": at, "tall": spot.get("tall", 0)})
+			pin.sub = TranslationServer.translate(str(spot.name)) if str(spot.get("name", "")) != "" else floor_name
+			if service == "embassy":
+				pin.part = str(what).get_slice(":", 1)
+				pin.title = EmbassyDesk.title(pin.part)
+				pin.line = EmbassyDesk.about(pin.part)
+				pin.icon = EmbassyDesk.icon(pin.part)
+				pin.mark = EmbassyDesk.mark(save, place, pin.part)
+				if pin.shut == "" and not EmbassyDesk.open_desks(save).has(pin.part):
 					pin.shut = TranslationServer.translate("Your badge is flagged.")
 			out.append(pin)
 	return out
+
+
+## The middle of the widest gap between the spots taken on a floor.
+static func _roomiest(taken: Array) -> float:
+	var all := taken.duplicate()
+	all.sort()
+	var best := 0
+	for i in all.size() - 1:
+		if all[i + 1] - all[i] > all[best + 1] - all[best]:
+			best = i
+	return (all[best] + all[best + 1]) / 2.0
 
 
 static func _roads(place: String, view: String, out: Array) -> void:
@@ -320,7 +343,7 @@ static func _pin(service: String, title: String, sub: String, icon: Texture2D, p
 		"go": TranslationServer.translate(str(words.get("go", ""))) if words.has("go") else "",
 		"icon": icon, "spot": CityViews.vec(p.at), "stand": CityViews.vec(p.at), "tall": float(p.get("tall", 0)), "at": Vector2.ZERO,
 		"shut": "", "done": false, "glow": false, "badge": false,
-		"fish": -1, "level": "", "tier": "", "leads": [], "label": "", "wide": PIN, "to": "", "arrive": "", "behind": "", "part": "", "parts": [], "placed": not p.get("street", false),
+		"fish": -1, "level": "", "tier": "", "leads": [], "label": "", "wide": PIN, "to": "", "arrive": "", "behind": "", "part": "", "mark": {}, "placed": not p.get("street", false),
 	}
 
 

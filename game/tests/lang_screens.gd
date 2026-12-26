@@ -61,6 +61,15 @@ func _ready() -> void:
 			get_tree().root.get_texture().get_image().save_png(out.path_join("main_settings.png"))
 			print("SCREEN main_settings")
 			panel.queue_free()
+		if name == "play_map":   # the embassy's desks are panels over the town
+			for kind in EmbassyDesk.SERVICES:
+				var desk := EmbassyDesk.open(s, kind)
+				for i in FRAMES:
+					await get_tree().process_frame
+				await RenderingServer.frame_post_draw
+				get_tree().root.get_texture().get_image().save_png(out.path_join("embassy_%s.png" % kind))
+				print("SCREEN embassy_", kind)
+				desk.queue_free()
 		if is_instance_valid(s):
 			s.queue_free()
 		await get_tree().process_frame

@@ -171,6 +171,21 @@ func go_through(p: Dictionary) -> void:
 		_change(to, _door_at(to, str(p.arrive)), false)
 
 
+## Straight into the town's view of kind `side` ("embassy"), as if he had walked
+## in by its door, on the pin of `part` when it's given. False when it has none.
+func go_into(side: String, part := "") -> bool:
+	if str(CityViews.of(view).get("side", "")) != side:
+		var way := CityViews.way_to(place, side)
+		if way.is_empty():
+			return false
+		trail = way.trail if not way.trail.is_empty() else trail + [{"view": view, "pin": str(pin().get("id", ""))}]
+		_change(str(way.to), _door_at(str(way.to), str(way.arrive)), false)
+	for i in pins.size():
+		if part != "" and str(pins[i].part) == part:
+			pick(i, true)
+	return true
+
+
 ## Back one view, onto the door he used. False at the first one: Back is the
 ## world map there.
 func back() -> bool:
@@ -249,12 +264,15 @@ func _index(id: String) -> int:
 
 
 ## Where the selection starts: the water he can fish now, else the market,
-## else the first thing that's open. Never on a way out, unless that's all.
+## else a desk where something waits for him, else the first thing that's open. Never on a way out, unless that's all.
 func start() -> int:
 	for want in ["fish", "market", "barter", "home", "inn"]:
 		for i in pins.size():
 			if str(pins[i].service) == want and not (want == "fish" and bool(pins[i].done)):
 				return i
+	for i in pins.size():
+		if str(pins[i].shut) == "" and not (pins[i].mark as Dictionary).is_empty():
+			return i
 	for i in pins.size():
 		if str(pins[i].shut) == "" and not str(pins[i].service) in ["road", "closed"] and not (str(pins[i].service) == "door" and trail.any(func(t): return str(t.view) == str(pins[i].to)) or str(pins[i].to) == "back"):
 			return i
@@ -575,6 +593,18 @@ func _draw_pin(p: Dictionary, on: bool) -> void:
 		var b := FishCatalog.art("hash_sanbi", 12)
 		if b != null:
 			_top.draw_texture(b, (Vector2(box.end.x - 6.0, box.position.y - 6.0)).round())
+	if not (p.mark as Dictionary).is_empty():
+		_draw_mark(p.mark, box)
+
+
+## What waits at a desk, on its pin's corner: "!", or how many.
+func _draw_mark(mark: Dictionary, box: Rect2) -> void:
+	var font := get_theme_default_font()
+	var w := maxf(ceilf(font.get_string_size(str(mark.text), HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x) + 4.0, 9.0)
+	var tag := Rect2(Vector2(box.end.x + 3.0 - w, box.position.y - 4.0).round(), Vector2(w, 9.0))
+	_top.draw_rect(tag.grow(1.0), INK)
+	_top.draw_rect(tag, mark.color)
+	_top.draw_string(font, Vector2(tag.position.x, tag.get_center().y + font.get_ascent(7) / 2.0 - 0.5).round(), str(mark.text), HORIZONTAL_ALIGNMENT_CENTER, w, 7, INK)
 
 
 func _buttons() -> bool:

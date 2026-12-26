@@ -74,7 +74,7 @@ One shape for every place where someone or something is on one side and the choi
 
 - **The picture** with a line or two under it, and the choices as folder tabs. Upright, one stands under the other and they scroll together. On a wide screen the picture stays on the left and the tabs have the right.
 - **The purse** is at the end of the top bar, the same on all of them.
-- **The selection** starts on the first thing to buy or do in the open tab, and goes there again when L1 or R1 turns it. Where A could sign something (the embassy's loan) it waits on the tab.
+- **The selection** starts on the first thing to buy or do in the open tab, and goes there again when L1 or R1 turns it. Where A could sign something it waits on the tab, or on the desk's name in the embassy, whose desks have no tabs (#1131).
 - **A badge** on a tab says how many things he can do there now.
 
 | Screen | Tabs |

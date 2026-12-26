@@ -300,21 +300,30 @@ A town can have more than one picture, and a **door** leads from one to another.
 - **Going in, the selection is on what he came for** (the market in the mountain, a desk in the embassy), never on the door back out.
 - **What is where:** each thing he can do in a town is in one view, the one that has its spot. What has no spot is on a street of the main view. The roads out and the shores are in the view the town opens on.
 - **Sundeath opens from outside**, with its roads and its lake. Inside, he keeps to the main roadway (Deovandski: "he will be unable to go outside the main roadway"): he walks only along it, and what the game places by itself stands on it.
-- **The embassy, floor by floor.** Its door opens the building cut open, and each service is a pin on its floor. A pin opens the embassy's screen with that floor's tabs only.
+- **The embassy, floor by floor** ([#1131](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1131)). Deovandski, 2026-12-25: away from "the current old style navigation into actually going inside the embassy and having the different options appear on the embassy". Its door opens the building cut open. Each service is a pin at its own spot, and opens that service alone: the screen with five tabs is gone.
 
-| Floor | Deovandski's, 2026-12-25 | What Sinoi does there |
-| --- | --- | --- |
-| 1 | The only one open to anyone | Bounties, cleaning up the waters |
-| 2 | Bank and badges | Loans, storing balls |
-| 3 | Administration, library, documentation, contract room | Booking an escort |
-| 7 | The general's room | Nothing |
+| Floor | Deovandski's, 2026-12-25 | What Sinoi does there | The lore's spot |
+| --- | --- | --- | --- |
+| 1 | The only one open to anyone | Hash bounties | `quest-boards` |
+| 1 | | Cleaning up the waters | `cleanup-desk` *(proposed)* |
+| 2 | Bank and badges | Storing balls | `bank` |
+| 2 | | Forway loan | `loan-desk` *(proposed)* |
+| 3 | Administration, library, documentation, contract room | Booking an escort | `contract-room` |
+| 7 | The general's room | Nothing | |
+
+- **Where a desk is comes from Vraki Atlas** (Deovandski: "set in stone as to where things are at"). The game only names the spot (`city_points.json` › `floors`). While the lore has no such spot, the desk goes where there's most room on its floor.
+- **What waits shows on the pin's corner:** "!" for a loan he owes or balls to collect, or how many bounties and pieces of junk he can hand in. Going in, the selection starts there.
+- **Every way in leads inside:** the door in town, and **Embassy** on the card for his stored balls, which goes straight to the bank.
+- **The guard at the door** has the word when there's no inside to show: closed on Forrday, or a town whose embassy the lore hasn't drawn yet. There he points to each desk.
 
 - **Who may go where** is the World Lore's word for each place (anyone, a badge and a purpose, citizens, guests, staff, danger, closed). What it means for Sinoi is the game's: `city_points.json` › `access`. Where he doesn't go, the pin is grey and its card says why. Sinoi has his own badge, the one Forway flags when it calls in his debt ([chapter 10](10-main-loop.md)), so floors 2, 3 and 5 are open to him *(Claude's reading, as is 4, 6 and 7 being staff only)*. Somebody without a badge shows the guard at the front the money for one, and is taken to have it made, with blood drawn (Deovandski's answer in the HusbandOutWorld project, 2026-12-25); that's for games where a character starts without one.
 - **Sanbi Castle** gets its views for another game: Sinoi doesn't go in. He never goes into Bahyum Castle either.
-- **The views themselves come from the lore**, as every town does ([below](#where-the-towns-come-from)). Until it draws a door in a town, that town is one picture, as before. An embassy with no view of its own opens its screen at once.
+- **The views themselves come from the lore**, as every town does ([below](#where-the-towns-come-from)). Until it draws a door in a town, that town is one picture, as before. An embassy with no view of its own has the guard at the door.
 - Code: `CityViews.entry()`, `all()` and `doors()`, `CityPoints` (the pins of each view), `CityView.trail` (the views he came through; not in the save). Tests: `tests/test_inside_views.gd` and `tests/inside_views.tscn`, on towns made up in `tests/inside_fixture.gd`; `tools/test_city_views.py` for the copy.
 
 ![Gandew from outside and its mountain cut open, an embassy, Sundeath from outside and inside. The doors and the embassy's drawing are stand-ins until the lore's arrive.](img/2026-12-25-inside-a-town.png)
+
+![Sanbi's embassy from the inside, with each service at its spot and a "!" on the bank, and the loan desk open. The desks' spots are vraki-atlas PR 31's.](img/2026-12-25-embassy-inside.png)
 
 ### Where the towns come from
 
