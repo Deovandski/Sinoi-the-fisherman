@@ -128,7 +128,7 @@
      "steps": [
       {"kind": "start", "icon": "🗺️", "title": "Vraki Atlas", "text": "Deo changes a town's layout; a script draws it as a picture and lists its spots"},
       {"kind": "store", "icon": "📚", "title": "The World Lore", "text": "a workflow brings it into HusbandOutWorld in a pull request", "code": "content/city-views/"},
-      {"icon": "🔁", "title": "This game pulls it", "text": "another workflow compares the two several times a day and opens one pull request", "code": "tools/city_views.py"},
+      {"icon": "🔁", "title": "This game pulls it", "text": "another workflow compares the two once a day and opens one pull request", "code": "tools/city_views.py"},
       {"kind": "decision", "title": "Every town whole?", "branches": [
        {"label": "Yes", "steps": [{"title": "Deo looks at the pictures and merges"}, {"kind": "end", "icon": "🎣", "title": "Sinoi walks through it"}]},
        {"label": "No", "steps": [{"kind": "warn", "title": "The check fails", "text": "a missing picture, or a spot that opens nothing"}]}
