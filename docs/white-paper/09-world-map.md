@@ -444,7 +444,7 @@ Issue [#1130](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1130). De
 - **Each way takes its own road** (`Travel.trip_for()`). The guarded ones, the Private Boat and Ride with Escort (`private_roads`), take the shortest road there is. The others keep to the shared boat's roads, and take a private one only when nothing else gets there. So Sanbi to Tastyleaf is 26 days by the ocean on the Shared Boat (130 pearls) or 15 through Cruro on a Private Boat (240). The map draws the picked way's road, and the big picture gives each way's days when the roads differ.
 - **An Egua's rider** still reaches Cruro: in the lore an Egua walks on water. **Merchants** still go there too, as the lore's traders do, and take the ocean to Tastyleaf. Both are Claude's reading.
 - **The Half-Cruro Boat** shows between Sanbi, Cruro and Tastyleaf, dimmed and with a padlock, until he's the guild's friend ([below](#the-half-cruro-guild)). `Travel.locked()` is the one place that decides.
-- **Cruro has no Forway embassy** in the game any more (`loans.json` › `no_embassy`). Broke there, he works his passage, as in Aldemeri. Stored balls a game had asked for at Cruro are handed out at any embassy, so saves carry on.
+- **Cruro has no Forway embassy** in the game any more (`winga_days.json` › `embassies`, the World Lore's list, #1148). Broke there, he works his passage, as in Aldemeri. Stored balls a game had asked for at Cruro are handed out at any embassy, so saves carry on.
 - Test: `tests/test_private_boats.gd`.
 
 ![Cruro by private boat only, Tastyleaf by the ocean or through Cruro, the locked Half-Cruro boat, and Aldemeri.](img/2026-12-26-private-boats.png)

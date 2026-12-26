@@ -16,6 +16,7 @@ func _initialize() -> void:
 	_test_quest_done()
 	_test_quest_missed()
 	_test_in_person()
+	_test_letter_waits()
 	print("ITANEMA WISH: %s (%d failures)" % ["OK" if _failures == 0 else "FAILED", _failures])
 	quit(1 if _failures > 0 else 0)
 
@@ -117,3 +118,19 @@ func _check(ok: bool, what: String) -> void:
 	if not ok:
 		_failures += 1
 		print("FAIL: ", what)
+
+
+## She writes by Winga: with no embassy where he is, her letter waits (#1148).
+func _test_letter_waits() -> void:
+	var day := int(ItanemaWish.rules().first)
+	var save := _save(day)
+	save.location = "Minala"
+	ItanemaWish.morning(save)
+	var wishes := func() -> int: return Quests.list(save).filter(func(q): return str(q.kind) == ItanemaWish.KIND).size()
+	_check(wishes.call() == 0 and LettersToSinoi.waiting(save) == 1, "in Minala he doesn't know: the letter waits")
+	save.location = "Deltacross"
+	_check(LettersToSinoi.pick_up(save) and wishes.call() == 1 and LettersToSinoi.waiting(save) == 0, "in Deltacross he reads it")
+	_check(not LettersToSinoi.pick_up(save), "once")
+	var pearls := int(save.pearls)
+	var toy := str(ItanemaCare.gifts_at("Minala")[0].id)
+	_check(ItanemaCare.send(save, toy, "Minala") == -1 and int(save.pearls) == pearls, "no gift is sent from Minala, and nothing is paid")

@@ -126,11 +126,12 @@ static func gift(id: String) -> Dictionary:
 
 
 ## Buys gift `id` at `place` and sends it home by Winga; in Sanbi she has it
-## at once. Returns the day it lands, or -1 when he can't pay.
+## at once. Returns the day it lands, or -1 when he can't pay or the town has no
+## embassy to send it from (issue #1148: he carries it).
 static func send(save: Dictionary, id: String, place: String) -> int:
 	var g := gift(id)
 	var cost := ItanemaWish.price(save, id, place)   # her wish: cheap far, dear near (issue #962)
-	if g.is_empty() or int(save.get("pearls", 0)) < cost:
+	if g.is_empty() or int(save.get("pearls", 0)) < cost or not Winga.has_embassy(place):
 		return -1
 	save.pearls = int(save.get("pearls", 0)) - cost
 	var today := int(save.get("play", {}).get("day", 1))
