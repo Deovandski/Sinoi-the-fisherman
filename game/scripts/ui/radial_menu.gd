@@ -177,7 +177,8 @@ func _slot(o: Dictionary) -> Control:
 		pic.add_child(badge)
 	elif str(o.get("count", "")) != "":
 		var count := CountTag.new(str(o.count))
-		count.position = Vector2(pic.size.x - 4.0, -2.0)
+		# On the picture's corner, clear of a name above it and of a small picture.
+		count.position = Vector2(pic.size.x - floorf(pic.size.x / 4.0), minf(1.0, pic.size.y - count.size.y))
 		pic.add_child(count)
 	if off(o) != "":
 		slot.modulate.a = 0.45
