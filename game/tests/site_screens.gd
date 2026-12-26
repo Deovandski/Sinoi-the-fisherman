@@ -81,9 +81,9 @@ func _ready() -> void:
 	await _shot("market", "res://scenes/market.tscn")
 	# The tailor at Forway: looks, buttons and skins (#581, #628, #632).
 	save.location = "Forway"
-	await _shot("tailor", "res://scenes/style_shop.tscn", func(s):
-		var sc: ScrollContainer = s.find_children("*", "ScrollContainer", true, false)[0]
-		sc.scroll_vertical = 330)
+	await _shot("tailor", "res://scenes/play_map.tscn", func(s):
+		s.open_service("styles")
+		(TopPanel.find(get_tree()) as TailorMenu).show_dialog(Styles.MINIGAMES))
 	save.location = "Sanbi"
 	await _shot("calendar", "res://scenes/calendar.tscn")
 	await _shot("embassy", "res://scenes/play_map.tscn", func(s): s.open_service("embassy"), 60)

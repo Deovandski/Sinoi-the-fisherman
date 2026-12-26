@@ -640,6 +640,9 @@ msgstr "किसी का पानी में गिरा हार या
 msgid "A new Egua takes his old one in part payment."
 msgstr "नई एगुआ लेने पर पुरानी एगुआ दाम के एक हिस्से में ले ली जाती है।"
 
+msgid "A new face won't help any more."
+msgstr ""
+
 msgid "A new game"
 msgstr "नया खेल"
 
@@ -4914,9 +4917,6 @@ msgstr "सब छान मारो"
 msgid "Go to sleep"
 msgstr "सो जाओ"
 
-msgid "Go to the tavern"
-msgstr "शराबख़ाने जाएँ"
-
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "इस जगह जाएँ। तरीक़ा चुनने के लिए रील घुमाएँ: सामान्य किराए पर राज्य की साझा गाड़ी (समंदर में साझा नाव), मुफ़्त पर धीमा पैदल, बर्थ और रक्षक वाली निजी गाड़ी, या एगुआ हो तो उस पर सवारी। कभी-कभी व्यापारी मुफ़्त सवारी देते हैं। किराया रास्ते के हर घेरे को गिनता है।"
 
@@ -7637,6 +7637,9 @@ msgstr "समय पर कोई पौराणिक मछली नही�
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr "अभी कोई रूप नहीं खरीदा। ज़्यादातर शहरों में दर्ज़ी इन्हें बेचते हैं, और खरीदने पर ये यहाँ दिखते हैं।"
 
+msgid "No other shark's debt to take over."
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "अभी कोई तस्वीर नहीं। डायरी में किसी मछली के पन्ने से कैमरे से एक खींचिए।"
 
@@ -8205,6 +8208,9 @@ msgstr "सिर्फ़ मछली फेंकी जा सकती ह�
 #, c-format
 msgid "only in %s"
 msgstr "सिर्फ़ %s में"
+
+msgid "Only of use while he owes a loan shark."
+msgstr ""
 
 msgid "Onto the disc!"
 msgstr "डिस्क पर!"
@@ -9125,10 +9131,6 @@ msgstr "डिफ़ॉल्ट पर लौटाएँ"
 
 msgid "Rest until dusk"
 msgstr "शाम तक आराम"
-
-#, c-format
-msgid "Rest until dusk: %s"
-msgstr "शाम तक आराम: %s"
 
 msgid "Restaurant"
 msgstr "भोजनालय"
@@ -10462,9 +10464,6 @@ msgstr "सोएँ"
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "एक रात सो जाओ: सनबी में घर पर, सराय में या रास्ते में।"
 
-msgid "Sleep at home (free)"
-msgstr "घर पर सोएँ (मुफ़्त)"
-
 msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
 msgstr "दिन ख़त्म करने और ऊर्जा भरने के लिए यहाँ सोएँ। बेहतर कमरे महँगे हैं और ज़्यादा देते हैं।"
 
@@ -10845,10 +10844,6 @@ msgstr "आज रात उनके अलाव पर रुकें"
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
 msgstr ""
-
-#, c-format
-msgid "Stay: %s"
-msgstr "ठहरना: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"

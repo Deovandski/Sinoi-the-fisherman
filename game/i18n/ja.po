@@ -639,6 +639,9 @@ msgstr "誰かが水に落としたネックレスかブレスレット。"
 msgid "A new Egua takes his old one in part payment."
 msgstr "新しいエグアを買うと、今のエグアを下取りに出せる。"
 
+msgid "A new face won't help any more."
+msgstr ""
+
 msgid "A new game"
 msgstr "新しいゲーム"
 
@@ -4870,9 +4873,6 @@ msgstr "全部調べる"
 msgid "Go to sleep"
 msgstr "寝る"
 
-msgid "Go to the tavern"
-msgstr "酒場へ行く"
-
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "この場所へ行く。リールを回して行き方を選ぶ：普通の運賃なら王国の乗合馬車（海なら乗合船）、ただだが遅い徒歩、寝台と護衛つきの貸切馬車、エグアがいれば騎乗。商人がただで乗せてくれることもある。運賃は道中の丸すべてで数える。"
 
@@ -7584,6 +7584,9 @@ msgstr "期限内に伝説は釣れなかった。"
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr "まだ見た目を買っていない。たいていの町の仕立屋で売っていて、買うとここに並ぶ。"
 
+msgid "No other shark's debt to take over."
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "まだ写真がない。日誌の魚のページでカメラを使って撮ろう。"
 
@@ -8149,6 +8152,9 @@ msgstr "捨てられるのは魚だけ"
 #, c-format
 msgid "only in %s"
 msgstr "%sだけ"
+
+msgid "Only of use while he owes a loan shark."
+msgstr ""
 
 msgid "Onto the disc!"
 msgstr "ディスクに乗れ！"
@@ -9067,10 +9073,6 @@ msgstr "初期設定に戻す"
 
 msgid "Rest until dusk"
 msgstr "夕暮れまで休む"
-
-#, c-format
-msgid "Rest until dusk: %s"
-msgstr "夕暮れまで休む：%s"
 
 msgid "Restaurant"
 msgstr "食堂"
@@ -10397,9 +10399,6 @@ msgstr "寝る"
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "一晩眠る：サンビの家、宿屋、または道中で。"
 
-msgid "Sleep at home (free)"
-msgstr "家で寝る（無料）"
-
 msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
 msgstr "ここで眠ると一日が終わり、体力が満タンになる。いい部屋ほど高く、効き目も大きい。"
 
@@ -10779,10 +10778,6 @@ msgstr "今夜は彼らのたき火に泊まる"
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
 msgstr ""
-
-#, c-format
-msgid "Stay: %s"
-msgstr "泊まる：%s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"

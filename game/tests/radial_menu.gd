@@ -49,6 +49,7 @@ func _open_map(kind: String, place := "Sanbi") -> void:
 	_sm.data.play.intro_seen = true
 	_sm.data.play.guide = FirstCatch.DONE
 	_sm.data.pearls = 500
+	ItanemaCare.intro_seen(_sm.data)   # its tip would come first, away from Sanbi
 	CityView.last = {}
 	await _load_map()
 	_map._city.pick(_map._city.pins.find_custom(func(p): return str(p.service) == "market"), true)
@@ -271,6 +272,12 @@ func _names() -> void:
 		least = mini(least, shops.split(",").size())
 		most = maxi(most, shops.split(",").size())
 	print("  %d different markets, %d to %d shops" % [towns.size(), least, most])
+	await _names_fit(towns.values().map(func(t): return func(): return MarketMenu.open(self, t)), "every shop")
+
+
+## Each name of each wheel `opens` makes, on its slice: on the narrowest phone,
+## a wide screen and with Larger text, in every language.
+func _names_fit(opens: Array, what: String) -> void:
 	var bad := []
 	for large in [false, true]:
 		AccessSettings.large_text = large
@@ -280,20 +287,20 @@ func _names() -> void:
 			for code in Languages.LIST:
 				_sm.data.settings["language"] = code
 				Languages.apply()
-				for shops in towns:
-					var menu := MarketMenu.open(self, towns[shops])
+				for open: Callable in opens:
+					var menu: WheelMenu = open.call()
 					await _frames(2)
 					for i in menu.wheel._slots.size():
 						var words := menu.wheel._slots[i].get_node("Name") as Label
 						if not menu.wheel.place(i, words.get_theme_font_size("font_size")).fits or words.get_line_count() > 3:
-							var line := "%s %s%s: %s (%d lines)" % [s, code, " large" if large else "", words.text, words.get_line_count()]
+							var line := "%s %s%s: %s (%d lines, %s)" % [s, code, " large" if large else "", words.text, words.get_line_count(), menu.wheel.place(i, words.get_theme_font_size("font_size"))]
 							if not line in bad:
 								bad.append(line)
 					menu.queue_free()
 					await get_tree().process_frame
 	for line in bad:
 		print("    ", line)
-	_check(bad.is_empty(), "every shop's name fits its slice, in every language (%d don't)" % bad.size())
+	_check(bad.is_empty(), "%s's name fits its slice, in every language (%d don't)" % [what, bad.size()])
 	AccessSettings.large_text = false
 	_sm.data.settings["language"] = "en"
 	Languages.apply()

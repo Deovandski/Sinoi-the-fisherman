@@ -3,9 +3,8 @@ extends Control
 ## One shape for the places where someone or something is on one side and the
 ## choices are on the other (white paper chapter 16, "Counter"; issue #1070,
 ## Deovandski: "look closer to how the four-way tabbed screen does"): the
-## embassy, home, the tailor, the craft bench, the Nari Gel shop, the goods
-## stall, the restaurant, the inn, the tavern, a loan shark, a Cruro's barter
-## and a White Roundie.
+## embassy, the Nari Gel shop, the goods stall, the tavern, a Cruro's barter and
+## a White Roundie. A place with several things to do is a WheelMenu instead.
 ##
 ## - the bar: the way out, the title and the purse;
 ## - the picture (`picture`), with a line or two under it (`side`);

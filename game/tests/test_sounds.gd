@@ -281,7 +281,7 @@ func _test_trouble(audio: Node) -> void:
 	for k in MusicCatalog.screen_keys():
 		if k != "trouble":
 			_check(not audio.tracks_for(k).has("dies-irie"), "Dies Irie doesn't play in %s: intense and dark play only when asked" % k)
-	for path in ["res://scripts/itanema.gd", "res://scripts/game_over.gd", "res://scripts/good_ending.gd", "res://scripts/shark_screen.gd"]:
+	for path in ["res://scripts/itanema.gd", "res://scripts/game_over.gd", "res://scripts/good_ending.gd", "res://scripts/ui/shark_menu.gd"]:
 		_check(FileAccess.get_file_as_string(path).contains("Sound.music(\"trouble\")"), "%s plays the trouble music" % path.get_file())
 
 
@@ -291,7 +291,7 @@ func _test_inn_and_road(audio: Node) -> void:
 	_check(not MusicCatalog.SCREENS.has("road"), "there's no road screen: the road plays the inn's")
 	var journey := FileAccess.get_file_as_string("res://scripts/journey_screen.gd")
 	_check(journey.contains("Sound.music_for(\"inn\"") and not journey.contains("Sound.music_for(\"road\""), "the journey between towns plays the inn's music")
-	_check(FileAccess.get_file_as_string("res://scripts/inn_screen.gd").contains("Sound.music_for(\"inn\""), "the inn plays the inn's music")
+	_check(FileAccess.get_file_as_string("res://scripts/ui/sleep_menu.gd").contains("Sound.music_for(\"inn\""), "the inn plays the inn's music")
 	var inn: Array[String] = audio.tracks_for("inn:night")
 	for t in ["nocturnal-haze", "sincera-too", "sway-do-banjo"]:
 		_check(inn.has(t), "the inn and the road at night can play %s" % t)

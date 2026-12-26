@@ -639,6 +639,9 @@ msgstr "Kalung atau gelang yang hilang di air."
 msgid "A new Egua takes his old one in part payment."
 msgstr "Egua baru menerima Egua lamanya sebagai sebagian pembayaran."
 
+msgid "A new face won't help any more."
+msgstr ""
+
 msgid "A new game"
 msgstr "Permainan baru"
 
@@ -4870,9 +4873,6 @@ msgstr "Geledah semuanya"
 msgid "Go to sleep"
 msgstr "Pergi tidur"
 
-msgid "Go to the tavern"
-msgstr "Pergi ke kedai"
-
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Pergi ke tempat ini. Putar gulungan untuk memilih caranya: Gerobak Bersama kerajaan (atau Perahu Bersama di laut) dengan ongkos biasa, berjalan kaki gratis tapi lebih lambat, Gerobak Pribadi dengan ranjang dan pengawal, atau kalau punya Egua, menungganginya. Kadang para pedagang menawarkan tumpangan gratis. Ongkosnya menghitung setiap lingkaran di sepanjang jalan."
 
@@ -7584,6 +7584,9 @@ msgstr "Tidak ada legenda tepat waktu."
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr "Belum ada tampilan yang dibeli. Penjahit menjualnya di kebanyakan kota, dan nanti muncul di sini."
 
+msgid "No other shark's debt to take over."
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "Belum ada foto. Ambil satu dari halaman ikan di Jurnal, dengan kamera."
 
@@ -8149,6 +8152,9 @@ msgstr "Hanya ikan yang bisa dibuang"
 #, c-format
 msgid "only in %s"
 msgstr "hanya di %s"
+
+msgid "Only of use while he owes a loan shark."
+msgstr ""
 
 msgid "Onto the disc!"
 msgstr "Ke atas cakram!"
@@ -9067,10 +9073,6 @@ msgstr "Kembalikan ke bawaan"
 
 msgid "Rest until dusk"
 msgstr "Istirahat sampai senja"
-
-#, c-format
-msgid "Rest until dusk: %s"
-msgstr "Istirahat sampai senja: %s"
 
 msgid "Restaurant"
 msgstr "Restoran"
@@ -10397,9 +10399,6 @@ msgstr "Tidur"
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "Tidur semalam: di rumah di Sanbi, di penginapan, atau di jalan."
 
-msgid "Sleep at home (free)"
-msgstr "Tidur di rumah (gratis)"
-
 msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
 msgstr "Tidur di sini untuk mengakhiri hari dan mengisi energi. Kamar yang lebih baik lebih mahal dan memberi lebih."
 
@@ -10779,10 +10778,6 @@ msgstr "Menginap di api unggun mereka malam ini"
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
 msgstr ""
-
-#, c-format
-msgid "Stay: %s"
-msgstr "Menginap: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"

@@ -1,6 +1,6 @@
 extends Node
-## The shops, home and the embassy on their shared shape (ShopFrame, issue
-## #1070), played with a controller's own events. Run with the autoloads on:
+## The shops and the embassy on their shared shape (ShopFrame, issue #1070),
+## played with a controller's own events (the wheels: wheel_menus.gd). Run with the autoloads on:
 ##   godot --headless --path game res://tests/shop_tabs.tscn   # look for SHOP TABS OK
 ## - each starts on the first thing to buy or do, never on the way out, and
 ##   the embassy's loan desk on its name;
@@ -28,21 +28,15 @@ func _ready() -> void:
 		get_tree().root.add_child(_map)
 		get_tree().current_scene = _map
 		await _frames(6)
-		await _restaurant(wide)
 		await _gels()
 		await _goods()
-		await _craft()
-		await _home()
 		get_tree().current_scene = null
 		_map.queue_free()
 		await _frames(2)
 		await _embassy(wide)
-		await _tailor()
-		await _inn(wide)
 		await _tavern()
 		await _barter()
 		await _guild()
-		await _shark()
 		await _roundie()
 	_check(Crafting.recipes().all(func(r): return ["trip", "food", "sell"].has(str(r.get("for", "")))), "every recipe is on a tab")
 	_pad.use("touch")
@@ -59,35 +53,6 @@ func _fresh() -> void:
 	_sm.data.play.intro_seen = true
 	_sm.data.play.energy = 3
 	_sm.data.pearls = 5000
-
-
-func _restaurant(wide: bool) -> void:
-	var p := RestaurantPanel.open(_map, "Sanbi")
-	await _frames(6)
-	_shape(p._frame, wide, "restaurant")
-	_check(_meta("eat") != "", "restaurant: starts on the first dish (%s)" % _focus())
-	var dish := _meta("eat")
-	var purse := int(_sm.data.pearls)
-	await _press(JOY_BUTTON_A)
-	_check(int(_sm.data.pearls) < purse, "A eats it")
-	_check(p._frame.tab == "here" and _meta("eat") == dish, "and the selection stays on it")
-	await _press(JOY_BUTTON_RIGHT_SHOULDER)
-	_check(p._frame.tab == "away" and _meta("take") != "", "R1: Take away, on its first dish")
-	await _press(JOY_BUTTON_A)
-	_check(Bags.backpack(_sm.data.play).fish().any(func(f): return str(f.item).begins_with(Food.PREFIX)) or not Bags.backpack(_sm.data.play).pieces.is_empty(), "A takes it")
-	_check(p._frame.tab == "away", "still on Take away")
-	await _press(JOY_BUTTON_LEFT_SHOULDER)
-	_check(p._frame.tab == "here", "L1 back")
-	await _press(JOY_BUTTON_B)
-	_check(not is_instance_valid(p) or p.is_queued_for_deletion(), "B closes it")
-	# Full of energy, he came for the road.
-	_sm.data.play.energy = 999
-	p = RestaurantPanel.open(_map, "Sanbi")
-	await _frames(6)
-	_check(p._frame.tab == "away", "full of energy: starts on Take away")
-	p.close()
-	_sm.data.play.energy = 3
-	await _frames(2)
 
 
 func _gels() -> void:
@@ -111,41 +76,6 @@ func _goods() -> void:
 	await _frames(2)
 
 
-func _craft() -> void:
-	var p := CraftPanel.open(_map, "", "town")
-	await _frames(6)
-	_check(p._frame.tab == "clean" and _focus() == p._frame.tabs.tab_button(0), "craft, nothing to make: starts on the first tab, not on Back (%s)" % _focus())
-	p.close()
-	await _frames(2)
-	var bag := Bags.backpack(_sm.data.play)
-	for piece in bag.pieces.duplicate():
-		bag.remove(piece)
-	for i in 2:
-		var piece := bag.add_to_hand("junk_rubbery_vine", 0, Junk.catch_data(Junk.entry("junk_rubbery_vine"), 1, "Sanbi"))
-		bag.place(piece, bag.first_fit(piece))
-	_sm.data.play.backpack = bag.to_dict()
-	p = CraftPanel.open(_map, "", "town")
-	await _frames(6)
-	_check(p._frame.tab == "sell" and _meta("recipe") == "braided_rope", "with two vines: starts on Braided Rope (%s, %s)" % [p._frame.tab, _focus()])
-	_check(p._frame.tabs.tab_button(3).get_node_or_null("Badge") != null and p._frame.tabs.tab_button(0).get_node_or_null("Badge") == null, "a badge on the tab with something to make")
-	p.close()
-	await _frames(2)
-
-
-func _home() -> void:
-	var p := HomePanel.open(_map)
-	await _frames(6)
-	_check(p._frame.tab == "itanema" and _focus() is Button and not _pad.leaves(_focus()), "home: starts on Itanema's tab")
-	await _press(JOY_BUTTON_RIGHT_SHOULDER)
-	_check(_focus() != null and _focus().has_meta("tank_upgrade"), "R1: the tank's bigger one")
-	await _press(JOY_BUTTON_RIGHT_SHOULDER)
-	await _press(JOY_BUTTON_RIGHT_SHOULDER)
-	_check(_focus() != null and _focus().has_meta("sleep"), "and on to Sleep")
-	_check(str(_pad.shortcut()[0]) == tr("Sleep"), "X sleeps from any tab")
-	p.close()
-	await _frames(2)
-
-
 func _embassy(wide: bool) -> void:
 	_sm.data.play.day = 11   # not Forrday
 	var s := EmbassyDesk.open(self, EmbassyDesk.LOAN)
@@ -165,30 +95,6 @@ func _embassy(wide: bool) -> void:
 	_check(_focus() != null and _focus().has_meta("pad_start"), "owing Forway: starts on paying it back")
 	Loans.loans(_sm.data).erase("forway")
 	s.close()
-	await _frames(2)
-
-
-func _tailor() -> void:
-	_sm.data.location = "Forway"
-	var s: Node = await _scene("res://scenes/style_shop.tscn")
-	_check(_focus() is Button and s._frame.tabs.body.is_ancestor_of(_focus()), "tailor: starts on the first look he can take")
-	var before: String = s._frame.tab
-	await _press(JOY_BUTTON_RIGHT_SHOULDER)
-	_check(s._frame.tab != before and s._frame.tabs.body.is_ancestor_of(_focus()), "R1: the next kind")
-	s.queue_free()
-	_sm.data.location = "Sanbi"
-	await _frames(2)
-
-
-func _inn(wide: bool) -> void:
-	_sm.data.location = "Freeish"
-	var s: Node = await _scene("res://scenes/inn.tscn")
-	_shape(s._frame, wide, "inn")
-	_check(_meta("bed") != "", "inn: starts on a bed (%s)" % _focus())
-	await _press(JOY_BUTTON_RIGHT_SHOULDER)
-	_check(s._frame.tab != "beds" and _focus() != null and s._frame.tabs.body.is_ancestor_of(_focus()), "R1: the next tab, on something in it (%s)" % s._frame.tab)
-	s.queue_free()
-	_sm.data.location = "Sanbi"
 	await _frames(2)
 
 
@@ -235,16 +141,6 @@ func _guild() -> void:
 	s.queue_free()
 	_sm.data.play.erase("half_cruros")
 	_sm.data.play.erase("guild")
-	await _frames(2)
-
-
-func _shark() -> void:
-	var s: Node = await _scene("res://scenes/shark.tscn")
-	_check(_focus() == s._frame.tabs.tab_button(0), "loan shark: starts on the Loan tab, never on signing (%s)" % _focus())
-	for i in s._frame.ids().size() - 1:
-		await _press(JOY_BUTTON_RIGHT_SHOULDER)
-		_check(_focus() == s._frame.tabs.tab_button(i + 1), "nor does a turn of the tabs put A on a deal (%s)" % s._frame.tab)
-	s.queue_free()
 	await _frames(2)
 
 

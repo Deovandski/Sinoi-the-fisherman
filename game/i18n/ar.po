@@ -644,6 +644,9 @@ msgstr "قلادة أو سوار أضاعه أحدهم في الماء."
 msgid "A new Egua takes his old one in part payment."
 msgstr "الإيغوا الجديدة تأخذ القديمة جزءًا من الثمن."
 
+msgid "A new face won't help any more."
+msgstr ""
+
 msgid "A new game"
 msgstr "لعبة جديدة"
 
@@ -5090,9 +5093,6 @@ msgstr "فتّش كل شيء"
 msgid "Go to sleep"
 msgstr "اذهب للنوم"
 
-msgid "Go to the tavern"
-msgstr "اذهب إلى الحانة"
-
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "اذهب إلى هذا المكان. أدر البكرة لتختار الطريقة: العربة المشتركة للمملكة (أو المركب المشترك في البحر) بالأجرة العادية، أو المشي مجانًا لكنه أبطأ، أو عربة خاصة بسرير ومرافق، أو ركوب الإيغوا إن كانت لديك. أحيانًا يعرض التجار توصيلة مجانية. الأجرة تحسب كل دائرة في الطريق."
 
@@ -7849,6 +7849,9 @@ msgstr "لم تُصطد أسطورة في الوقت."
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr "لم تُشترَ أي مظاهر بعد. يبيعها الخيّاطون في معظم المدن، وتظهر هنا."
 
+msgid "No other shark's debt to take over."
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "لا صور بعد. التقط واحدة من صفحة سمكة في اليوميات، بالكاميرا."
 
@@ -8429,6 +8432,9 @@ msgstr "لا يُرمى إلا السمك"
 #, c-format
 msgid "only in %s"
 msgstr "في %s فقط"
+
+msgid "Only of use while he owes a loan shark."
+msgstr ""
 
 msgid "Onto the disc!"
 msgstr "إلى القرص!"
@@ -9357,10 +9363,6 @@ msgstr "إعادة الافتراضي"
 
 msgid "Rest until dusk"
 msgstr "استرح حتى الغسق"
-
-#, c-format
-msgid "Rest until dusk: %s"
-msgstr "استرح حتى الغسق: %s"
 
 msgid "Restaurant"
 msgstr "مطعم"
@@ -10722,9 +10724,6 @@ msgstr "نَم"
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "نَم ليلة: في البيت في سانبي، أو في نُزل، أو على الطريق."
 
-msgid "Sleep at home (free)"
-msgstr "نَم في البيت (مجانًا)"
-
 msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
 msgstr "نم هنا لتنهي اليوم وتملأ طاقتك. الغرف الأفضل أغلى وتعطي أكثر."
 
@@ -11109,10 +11108,6 @@ msgstr "ابقَ عند نارهم الليلة"
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
 msgstr ""
-
-#, c-format
-msgid "Stay: %s"
-msgstr "الإقامة: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"

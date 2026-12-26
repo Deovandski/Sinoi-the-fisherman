@@ -76,11 +76,14 @@ func _run() -> void:
 	CityViews.off = false
 	var home := HomePanel.open(map)
 	await _frames(3)
+	_check(home.wheel.options[0].glow, "at Home, Itanema's slice glows")
+	home.take("itanema")
+	await _frames(3)
 	var give: Control = null
 	for b in home.find_children("*", "Button", true, false):
 		if str(b.get_meta("give", "")) == "zico_gift":
 			give = b
-	_check(_glows(give), "at Home, the gift's Give glows")
+	_check(_glows(give), "and in there the gift's Give")
 	home._give("zico_gift")
 	await _frames(3)
 	card = _card(home)
@@ -103,6 +106,8 @@ func _run() -> void:
 	await _frames(2)
 	_check(map._map.glow_place == "", "at Waterfall once: the ring goes")
 	home = HomePanel.open(map)
+	await _frames(3)
+	home.take("itanema")
 	await _frames(3)
 	var cakes: Button = null
 	for b in home.find_children("*", "Button", true, false):

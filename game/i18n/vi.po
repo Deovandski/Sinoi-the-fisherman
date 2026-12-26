@@ -639,6 +639,9 @@ msgstr "Một sợi dây chuyền hay vòng tay ai đó đánh rơi xuống nư�
 msgid "A new Egua takes his old one in part payment."
 msgstr "Egua mới nhận Egua cũ để trừ một phần tiền."
 
+msgid "A new face won't help any more."
+msgstr ""
+
 msgid "A new game"
 msgstr "Trò chơi mới"
 
@@ -4870,9 +4873,6 @@ msgstr "Lục soát hết"
 msgid "Go to sleep"
 msgstr "Đi ngủ"
 
-msgid "Go to the tavern"
-msgstr "Đến quán rượu"
-
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Đi đến nơi này. Xoay guồng để chọn cách đi: Xe Chung của vương quốc (hoặc Thuyền Chung trên biển) với giá vé thường, đi bộ miễn phí nhưng chậm hơn, Xe Riêng có giường và hộ tống, hoặc nếu có Egua thì cưỡi nó. Đôi khi thương nhân mời đi nhờ miễn phí. Giá vé tính mọi vòng trên đường."
 
@@ -7584,6 +7584,9 @@ msgstr "Không câu được huyền thoại kịp."
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr "Chưa mua diện mạo nào. Thợ may bán chúng ở hầu hết các thị trấn, và chúng sẽ hiện ở đây."
 
+msgid "No other shark's debt to take over."
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "Chưa có ảnh nào. Chụp một tấm từ trang của một con cá trong Nhật ký, bằng máy ảnh."
 
@@ -8149,6 +8152,9 @@ msgstr "Chỉ vứt được cá"
 #, c-format
 msgid "only in %s"
 msgstr "chỉ ở %s"
+
+msgid "Only of use while he owes a loan shark."
+msgstr ""
 
 msgid "Onto the disc!"
 msgstr "Lên đĩa!"
@@ -9067,10 +9073,6 @@ msgstr "Khôi phục mặc định"
 
 msgid "Rest until dusk"
 msgstr "Nghỉ đến chạng vạng"
-
-#, c-format
-msgid "Rest until dusk: %s"
-msgstr "Nghỉ đến chạng vạng: %s"
 
 msgid "Restaurant"
 msgstr "Quán ăn"
@@ -10397,9 +10399,6 @@ msgstr "Ngủ"
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "Ngủ một đêm: ở nhà tại Sanbi, ở quán trọ hoặc trên đường."
 
-msgid "Sleep at home (free)"
-msgstr "Ngủ ở nhà (miễn phí)"
-
 msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
 msgstr "Ngủ ở đây để kết thúc ngày và nạp đầy năng lượng. Phòng tốt hơn đắt hơn và cho nhiều hơn."
 
@@ -10779,10 +10778,6 @@ msgstr "Ở lại bên lửa của họ tối nay"
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
 msgstr ""
-
-#, c-format
-msgid "Stay: %s"
-msgstr "Lưu trú: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"

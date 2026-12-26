@@ -107,7 +107,7 @@ msgstr ""
 msgid "A bear of a grouper. Keep it out of its reef cave, hold to its depth as it pulls down, then shake out of its hug."
 msgstr ""
 
-#: scripts/inn_screen.gd
+#: scripts/ui/sleep_menu.gd
 #, c-format
 msgid "A bed for the night in %s. Energy now: %d%%."
 msgstr ""
@@ -673,12 +673,12 @@ msgstr ""
 msgid "A muddy Cruro ducks behind Sinoi and holds up a wet page: \"Zico. Sanbi.\" Hunters come grunting up the path."
 msgstr ""
 
-#: scripts/inn_screen.gd
+#: scripts/ui/sleep_menu.gd
 #, c-format
 msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
 msgid_plural "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway."
@@ -703,6 +703,10 @@ msgstr ""
 
 #: scripts/market_screen.gd
 msgid "A new Egua takes his old one in part payment."
+msgstr ""
+
+#: scripts/ui/shark_menu.gd
+msgid "A new face won't help any more."
 msgstr ""
 
 #: scripts/main.gd
@@ -861,7 +865,7 @@ msgstr ""
 msgid "A rolled blanket and a fost stone to see by. Better than the bare ground."
 msgstr ""
 
-#: scripts/inn_screen.gd
+#: scripts/ui/sleep_menu.gd
 msgid "A rumour at the inn"
 msgstr ""
 
@@ -1601,18 +1605,15 @@ msgstr ""
 #: scripts/road_test.gd
 #: scripts/scenery_test.gd
 #: scripts/sounds_screen.gd
-#: scripts/ui/craft_panel.gd
 #: scripts/ui/embassy_desk.gd
 #: scripts/ui/gel_shop_panel.gd
 #: scripts/ui/goods_shop_panel.gd
-#: scripts/ui/home_panel.gd
 #: scripts/ui/itanema_panel.gd
-#: scripts/ui/market_menu.gd
 #: scripts/ui/quests_list.gd
-#: scripts/ui/restaurant_panel.gd
 #: scripts/ui/scientist_panel.gd
 #: scripts/ui/settings_panel.gd
 #: scripts/ui/ui_parts.gd
+#: scripts/ui/wheel_menu.gd
 #: scripts/water_test.gd
 #: scripts/world_map.gd
 msgid "< Back"
@@ -1622,7 +1623,8 @@ msgstr ""
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
 #: scripts/ui/controls_panel.gd
-#: scripts/ui/market_menu.gd
+#: scripts/ui/sleep_menu.gd
+#: scripts/ui/wheel_menu.gd
 #: scripts/water_test.gd
 msgid "Back"
 msgstr ""
@@ -1631,7 +1633,7 @@ msgstr ""
 msgid "Back away slowly"
 msgstr ""
 
-#: scripts/inn_screen.gd
+#: scripts/ui/sleep_menu.gd
 #, c-format
 msgid "Back home in %s, Sinoi sleeps for free and wakes with full energy."
 msgstr ""
@@ -1899,8 +1901,8 @@ msgstr ""
 msgid "Beat Notes"
 msgstr ""
 
-#: scripts/inn_screen.gd
 #: scripts/ui/home_panel.gd
+#: scripts/ui/sleep_menu.gd
 msgid "Bed"
 msgstr ""
 
@@ -2186,8 +2188,8 @@ msgstr ""
 msgid "Booked for your next trip."
 msgstr ""
 
-#: scripts/shark_screen.gd
 #: scripts/ui/embassy_desk.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "Borrow %s"
 msgstr ""
@@ -2387,7 +2389,7 @@ msgstr ""
 msgid "Buy and send home"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "Buy Fake Skin: %s"
 msgstr ""
@@ -2397,15 +2399,15 @@ msgstr ""
 msgid "Buy the %s: %s"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "Buy time: %s"
 msgstr ""
 
 #: scripts/market_screen.gd
-#: scripts/style_shop_screen.gd
 #: scripts/ui/gel_shop_panel.gd
 #: scripts/ui/goods_shop_panel.gd
+#: scripts/ui/tailor_menu.gd
 #, c-format
 msgid "Buy: %s"
 msgstr ""
@@ -2879,6 +2881,7 @@ msgstr ""
 #: scripts/ui/money_info.gd
 #: scripts/ui/settings_panel.gd
 #: scripts/ui/sinoi_panel.gd
+#: scripts/ui/wheel_dialog.gd
 msgid "Close"
 msgstr ""
 
@@ -3359,8 +3362,8 @@ msgid_plural "%d days late."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "%d day left."
 msgid_plural "%d days left."
@@ -3751,7 +3754,7 @@ msgstr ""
 msgid "Deal: you pay %s"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 msgid "Deals"
 msgstr ""
 
@@ -4459,11 +4462,11 @@ msgstr ""
 msgid "Fake Lips"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 msgid "Fake Skin"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 msgid "Fake Skin (nari gel)"
 msgstr ""
 
@@ -5198,7 +5201,7 @@ msgstr ""
 msgid "Free ride offered: %d%% a day."
 msgstr ""
 
-#: scripts/inn_screen.gd
+#: scripts/ui/sleep_menu.gd
 #, c-format
 msgid "Free, cold and hungry. Wake with %d%% energy."
 msgstr ""
@@ -5676,10 +5679,6 @@ msgstr ""
 msgid "Go to sleep"
 msgstr ""
 
-#: scripts/inn_screen.gd
-msgid "Go to the tavern"
-msgstr ""
-
 #: scripts/ui/explainers.gd
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr ""
@@ -5923,14 +5922,14 @@ msgstr ""
 msgid "Grind: circle the mortar"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "Grows %d%% a day. All of it is due in %d day."
 msgid_plural "Grows %d%% a day. All of it is due in %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "Grows %d%% a day. It's %d day late."
 msgid_plural "Grows %d%% a day. It's %d days late."
@@ -6772,11 +6771,11 @@ msgstr ""
 #: scripts/play_map.gd
 #: scripts/ui/explainers.gd
 #: scripts/ui/home_panel.gd
+#: scripts/ui/sleep_menu.gd
 msgid "Home"
 msgstr ""
 
 #: scripts/bedtime.gd
-#: scripts/inn_screen.gd
 #, c-format
 msgid "Home in %s"
 msgstr ""
@@ -6971,8 +6970,8 @@ msgstr ""
 msgid "In town"
 msgstr ""
 
-#: scripts/style_shop_screen.gd
 #: scripts/ui/settings_panel.gd
+#: scripts/ui/tailor_menu.gd
 msgid "In use"
 msgstr ""
 
@@ -7930,13 +7929,13 @@ msgstr ""
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 msgid "Loan"
 msgstr ""
 
 #: scripts/city/town_services.gd
-#: scripts/shark_screen.gd
 #: scripts/ui/explainers.gd
+#: scripts/ui/shark_menu.gd
 msgid "Loan shark"
 msgstr ""
 
@@ -8169,15 +8168,12 @@ msgstr ""
 #: scripts/festival_screen.gd
 #: scripts/fish_ball_screen.gd
 #: scripts/guild_screen.gd
-#: scripts/inn_screen.gd
 #: scripts/lighthouse_screen.gd
 #: scripts/market_screen.gd
 #: scripts/play_map.gd
 #: scripts/prayer_screen.gd
 #: scripts/roundie_screen.gd
-#: scripts/shark_screen.gd
 #: scripts/sinoi_screen.gd
-#: scripts/style_shop_screen.gd
 #: scripts/trip_screen.gd
 msgid "< Map"
 msgstr ""
@@ -8555,9 +8551,9 @@ msgstr ""
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
 #: scripts/ui/catch_dialog.gd
-#: scripts/ui/market_menu.gd
 #: scripts/ui/road_event_card.gd
 #: scripts/ui/sinoi_panel.gd
+#: scripts/ui/wheel_menu.gd
 #: scripts/water_test.gd
 msgid "Move"
 msgstr ""
@@ -8653,7 +8649,7 @@ msgstr ""
 msgid "Need %s (you have %s)"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 msgid "\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""
 msgstr ""
 
@@ -8713,7 +8709,7 @@ msgstr ""
 msgid "New looks for the buttons, floats and mini-games."
 msgstr ""
 
-#: scripts/style_shop_screen.gd
+#: scripts/ui/tailor_menu.gd
 msgid "New looks, paid in balls. They don't take up backpack space, and you can switch back any time."
 msgstr ""
 
@@ -8922,6 +8918,10 @@ msgstr ""
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr ""
 
+#: scripts/ui/shark_menu.gd
+msgid "No other shark's debt to take over."
+msgstr ""
+
 #: scripts/album_screen.gd
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr ""
@@ -9089,10 +9089,11 @@ msgid "Not caught yet."
 msgstr ""
 
 #: scripts/map/food.gd
-#: scripts/style_shop_screen.gd
 #: scripts/ui/gel_shop_panel.gd
 #: scripts/ui/goods_shop_panel.gd
 #: scripts/ui/itanema_panel.gd
+#: scripts/ui/sleep_menu.gd
+#: scripts/ui/tailor_menu.gd
 msgid "Not enough balls."
 msgstr ""
 
@@ -9556,7 +9557,7 @@ msgstr ""
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "One loan in this region, %d%% a day, signed in blood. Nothing is taken from your sales: pay it all back here within %d days."
 msgstr ""
@@ -9620,6 +9621,10 @@ msgstr ""
 msgid "only in %s"
 msgstr ""
 
+#: scripts/ui/shark_menu.gd
+msgid "Only of use while he owes a loan shark."
+msgstr ""
+
 #: scripts/fight/modes/reel_spin.gd
 msgid "Onto the disc!"
 msgstr ""
@@ -9660,7 +9665,7 @@ msgstr ""
 msgid "Ormorea"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "Other regions' sharks are owed %s."
 msgstr ""
@@ -9743,7 +9748,7 @@ msgstr ""
 msgid "Owe Forway %s"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\""
 msgstr ""
@@ -9801,7 +9806,7 @@ msgstr ""
 msgid "Paid %s of %s"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 msgid "Paid in full. \"A pleasure doing business. Give your girl our best.\" The threat is over."
 msgstr ""
 
@@ -9875,7 +9880,7 @@ msgstr ""
 msgid "Pavilion"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "\"Pay %d%% now and you get another %d days. Next time it costs more.\""
 msgstr ""
@@ -9905,8 +9910,8 @@ msgstr ""
 msgid "Pay it a visit."
 msgstr ""
 
-#: scripts/shark_screen.gd
 #: scripts/ui/embassy_desk.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "Pay it all: %s"
 msgstr ""
@@ -9946,8 +9951,8 @@ msgstr[1] ""
 msgid "Pay to skip the line"
 msgstr ""
 
-#: scripts/shark_screen.gd
 #: scripts/ui/embassy_desk.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "Pay what you have: %s"
 msgstr ""
@@ -10688,13 +10693,8 @@ msgstr ""
 msgid "Reset to default"
 msgstr ""
 
-#: scripts/inn_screen.gd
+#: scripts/ui/sleep_menu.gd
 msgid "Rest until dusk"
-msgstr ""
-
-#: scripts/inn_screen.gd
-#, c-format
-msgid "Rest until dusk: %s"
 msgstr ""
 
 #: scripts/city/city_points.gd
@@ -11113,7 +11113,7 @@ msgstr ""
 msgid "+%s if you sell"
 msgstr ""
 
-#: scripts/inn_screen.gd
+#: scripts/ui/sleep_menu.gd
 #, c-format
 msgid "%s lasts until he sleeps again."
 msgstr ""
@@ -11674,8 +11674,8 @@ msgstr ""
 #: scripts/trip_screen.gd
 #: scripts/ui/catch_dialog.gd
 #: scripts/ui/controls_panel.gd
-#: scripts/ui/market_menu.gd
 #: scripts/ui/road_event_card.gd
+#: scripts/ui/wheel_menu.gd
 #: scripts/water_test.gd
 msgid "Select"
 msgstr ""
@@ -12286,20 +12286,16 @@ msgid "Slack!"
 msgstr ""
 
 #: scripts/city/town_services.gd
-#: scripts/inn_screen.gd
 #: scripts/market_screen.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
 #: scripts/ui/home_panel.gd
+#: scripts/ui/sleep_menu.gd
 msgid "Sleep"
 msgstr ""
 
 #. data/intro_quests.json: steps.sleep.text
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
-msgstr ""
-
-#: scripts/inn_screen.gd
-msgid "Sleep at home (free)"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -12311,7 +12307,7 @@ msgid "Sleep on deck (free)"
 msgstr ""
 
 #: scripts/city/city_points.gd
-#: scripts/inn_screen.gd
+#: scripts/ui/sleep_menu.gd
 msgid "Sleep outside"
 msgstr ""
 
@@ -12744,11 +12740,6 @@ msgstr ""
 msgid "Stay out of it"
 msgstr ""
 
-#: scripts/inn_screen.gd
-#, c-format
-msgid "Stay: %s"
-msgstr ""
-
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"
 msgstr ""
@@ -13082,7 +13073,7 @@ msgstr ""
 msgid "Sweet and nutty: fruit and meat on a stick."
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\""
 msgstr ""
@@ -13154,15 +13145,14 @@ msgid "Tackle"
 msgstr ""
 
 #: scripts/city/town_services.gd
-#: scripts/style_shop_screen.gd
 #: scripts/ui/market_menu.gd
 msgid "Tailor"
 msgstr ""
 
 #: scripts/city/city_points.gd
 #: scripts/city/town_services.gd
-#: scripts/style_shop_screen.gd
 #: scripts/ui/explainers.gd
+#: scripts/ui/tailor_menu.gd
 msgid "Tailor shop"
 msgstr ""
 
@@ -13239,7 +13229,7 @@ msgstr ""
 msgid "Take out all: %s"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "Take over %s's debt: you owe %s"
 msgstr ""
@@ -13438,13 +13428,13 @@ msgstr ""
 msgid "Tastyleaf rag doll"
 msgstr ""
 
-#: scripts/inn_screen.gd
 #: scripts/tavern_screen.gd
+#: scripts/ui/sleep_menu.gd
 msgid "Tavern"
 msgstr ""
 
-#: scripts/inn_screen.gd
 #: scripts/tavern_screen.gd
+#: scripts/ui/sleep_menu.gd
 msgid "Tavern games, played for a small prize. Each one once a night."
 msgstr ""
 
@@ -14630,8 +14620,8 @@ msgstr ""
 msgid "Today here"
 msgstr ""
 
-#: scripts/shark_screen.gd
 #: scripts/ui/danger_bar.gd
+#: scripts/ui/shark_menu.gd
 msgid "Today is the last day."
 msgstr ""
 
@@ -15200,7 +15190,7 @@ msgstr ""
 msgid "Up’n’off’"
 msgstr ""
 
-#: scripts/style_shop_screen.gd
+#: scripts/ui/tailor_menu.gd
 msgid "Use"
 msgstr ""
 
@@ -15320,8 +15310,8 @@ msgstr ""
 msgid "Wake up"
 msgstr ""
 
-#: scripts/inn_screen.gd
 #: scripts/journey_screen.gd
+#: scripts/ui/sleep_menu.gd
 #, c-format
 msgid "Wake with %d%% energy."
 msgstr ""
@@ -15482,7 +15472,7 @@ msgstr ""
 msgid "Wa’s’da’?"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 msgid "\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""
 msgstr ""
 
@@ -15576,7 +15566,7 @@ msgstr ""
 #: scripts/backpack/backpack_view.gd
 #: scripts/city/city_view.gd
 #: scripts/ui/controls_panel.gd
-#: scripts/ui/market_menu.gd
+#: scripts/ui/wheel_menu.gd
 msgid "What's this?"
 msgstr ""
 
@@ -16082,7 +16072,7 @@ msgstr ""
 msgid "You owe Forway %s"
 msgstr ""
 
-#: scripts/shark_screen.gd
+#: scripts/ui/shark_menu.gd
 #, c-format
 msgid "You owe him %s"
 msgstr ""
