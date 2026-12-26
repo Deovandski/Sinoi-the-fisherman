@@ -3,7 +3,7 @@ extends Node
 ## #1070), played with a controller's own events. Run with the autoloads on:
 ##   godot --headless --path game res://tests/shop_tabs.tscn   # look for SHOP TABS OK
 ## - each starts on the first thing to buy or do, never on the way out, and
-##   the embassy's loan on its tab;
+##   the embassy's loan desk on its name;
 ## - R1 and L1 turn the tabs, and the selection goes to the first thing there;
 ## - a deal keeps the tab open and the selection on its button;
 ## - the picture is on the left of a wide screen, and above on an upright one;
@@ -147,19 +147,23 @@ func _home() -> void:
 
 func _embassy(wide: bool) -> void:
 	_sm.data.play.day = 11   # not Forrday
-	var s: Node = await _scene("res://scenes/embassy.tscn")
+	var s := EmbassyDesk.open(self, EmbassyDesk.LOAN)
+	await _frames(4)
 	_shape(s._frame, wide, "embassy")
-	_check(_focus() == s._frame.tabs.tab_button(0), "embassy: starts on the Loan tab, never on Borrow")
-	await _press(JOY_BUTTON_LEFT_SHOULDER)
-	for i in 4:
-		await _press(JOY_BUTTON_RIGHT_SHOULDER)
-	_check(s._frame.tab == "escort" and _focus() is Button and s._frame.tabs.body.is_ancestor_of(_focus()), "R1 to Escort: on Book an escort")
-	s.queue_free()
+	_check(_focus() == s._head, "embassy: the loan's desk starts on its name, never on Borrow (%s)" % _focus())
+	s.close()
+	await _frames(2)
+	s = EmbassyDesk.open(self, EmbassyDesk.ESCORT)
+	await _frames(4)
+	_check(_focus() is Button and s._frame.rows_shown().has(_focus()), "the escort's starts on Book an escort (%s)" % _focus())
+	s.close()
+	await _frames(2)
 	Loans.loans(_sm.data).forway = {"owed": 100.0, "since_day": 1, "borrowed": 100.0, "last_paid": 1}
-	s = await _scene("res://scenes/embassy.tscn")
+	s = EmbassyDesk.open(self, EmbassyDesk.LOAN)
+	await _frames(4)
 	_check(_focus() != null and _focus().has_meta("pad_start"), "owing Forway: starts on paying it back")
 	Loans.loans(_sm.data).erase("forway")
-	s.queue_free()
+	s.close()
 	await _frames(2)
 
 
@@ -233,7 +237,7 @@ func _roundie() -> void:
 ## The picture beside the tabs on a wide screen, above them on an upright one.
 func _shape(f: ShopFrame, wide: bool, what: String) -> void:
 	var art := f._picture.get_global_rect()
-	var tabs := f.tabs.get_global_rect()
+	var tabs := (f.tabs if f._rows == null else f._rows).get_global_rect()
 	if wide:
 		_check(art.end.x <= tabs.position.x and tabs.end.x <= f.size.x, "%s, wide: the picture on the left (%s, %s)" % [what, art, tabs])
 	else:

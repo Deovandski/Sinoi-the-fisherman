@@ -1,53 +1,64 @@
-class_name EmbassyScreen
+class_name EmbassyDesk
 extends Control
-## The Forway embassy at Sinoi's place (issue #84). Every named city and
-## kingdom has one (World Lore: embassies bank, lend, post quests).
-## A clerk menu (issue #495; Deovandski picked option C of three, 2026-12-10,
-## after "there is a lot of text in the embassy"): the guard, one line from
-## him, and the four services as tabs on one panel (issue #820; Deovandski:
-## "a tabbed system. Loan is selected by default and shows its contents in a
-## panel below the buttons"), each tab with a badge when something waits there:
+## One desk of a Forway embassy (issue #84; white paper chapter 9, "Inside a
+## town"). Every named city and kingdom has an embassy (World Lore: embassies
+## bank, lend, post quests). There's no menu: he walks into the embassy's own
+## view (CityView), each service is a pin on its spot there (CityPoints), and
+## the pin opens this panel with that service alone (Deovandski, 2026-12-25:
+## "actually going inside the embassy and having the different options appear
+## on the embassy"):
 ## - Loan: one at a time, 3% a day; while it's owed, 70% of every sale and
 ##   bounty goes to Forway. Pay it back any time.
 ## - Store: balls stored with Forway grow a little each day, and bandits
 ##   can't take them; taking them out takes two days (issue #270).
 ## - Bounties: today's Hash bounties; hand in a matching Hash fish.
 ## - Junk: Forway pays for junk brought in (issue #349).
+## - Escort: a Forway guard for the next trip (issue #968).
+##
+##   var desk := EmbassyDesk.open(self, EmbassyDesk.STORE)
+##   desk.closed.connect(func(): …)
+##
+## A town without a picture of its embassy has no floors to walk: with no
+## `kind`, the panel is the guard at its door, who points to each desk. He also
+## says so when it's closed (Forrday).
+
+signal closed
 
 const LOAN := "loan"
 const STORE := "store"
 const BOUNTIES := "bounties"
 const JUNK := "junk"
 const ESCORT := "escort"   # a Forway escort for the road (issue #968)
-const SERVICES := [LOAN, STORE, BOUNTIES, JUNK, ESCORT]
+const SERVICES := [BOUNTIES, JUNK, LOAN, STORE, ESCORT]   # from the first floor up
+const CAREFUL := [LOAN, STORE]   # A never signs a loan or puts his balls away by itself
 
-## The desks of the floor he walked onto in the embassy's own view (CityView):
-## only those are tabs, and `first` is the open one, once. Empty: every service.
-static var only: Array = []
-static var first := ""
-var _here: Array = SERVICES
-var _start := ""
-
+var kind := ""
 var _save: Dictionary
 var _place := ""
 var _bag: Backpack
-var _box: VBoxContainer   # the open tab's box while it fills
+var _box: VBoxContainer   # the service's own rows while it fills
 var _frame: ShopFrame
+var _head: Control        # the service's name: where a controller starts at a careful desk
+var _explain: Explain
+
+
+static func open(from: Node, which := "") -> EmbassyDesk:
+	var desk := EmbassyDesk.new()
+	desk.kind = which
+	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
+	host.add_child(desk)
+	return desk
 
 
 func _ready() -> void:
+	add_to_group("closes_on_back")   # back closes it (BackNav, issue #108)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = UiTheme.build()
 	_save = get_node("/root/SaveManager").data
 	_place = str(_save.get("location", Travel.start()))
 	_bag = Bags.backpack(_save.play)
-	if not only.is_empty():
-		_here = SERVICES.filter(func(kind): return only.has(kind))
-	_start = first
-	only = []
-	first = ""
-	_frame = ShopFrame.new(tr("Forway embassy"), tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn"), Color("8fd3ff"), Color("1a2130"))
-	_frame.careful = [LOAN, STORE]   # A never signs a loan or puts his balls away by itself
-	_frame.fill = _fill_tab
+	_frame = ShopFrame.new(tr("Forway embassy"), tr("< Back"), close, Color("8fd3ff"), Color("1a2130"))
 	add_child(_frame)
 	# A Forway guard at a black desk, writing with a blue feather and now and
 	# then looking up at Sinoi (issue #118), at twice the size.
@@ -55,84 +66,112 @@ func _ready() -> void:
 	# A broken blood contract is told on its quest now (#723), not here.
 	if not Bank.take_broken(_save).is_empty():
 		get_node("/root/SaveManager").save_local()
+	move_to_front()
 	_build()
 
 
-## The guard's line and the services as tabs (or, on Forrday, the closed
-## sign; with the badge flagged, only the loan).
+func close() -> void:
+	closed.emit()
+	queue_free()
+
+
+## The guard's line and the service (or, on Forrday, the closed sign; with the
+## badge flagged, only the loan).
 func _build() -> void:
 	_frame.clear_side()
+	var rows := _frame.rows()
+	_head = null
 	# Forrday, the rest day: embassies are closed to the public (World Lore;
 	# issue #144).
 	var today := int(_save.play.get("day", 1))
 	if VrakiDate.is_rest_day(today):
-		_frame.tabs.visible = false
 		_frame.say(tr("Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s") % VrakiDate.text(today + 1), Color("feae34"))
 		return
-	_frame.tabs.visible = true
 	var flagged := ForwayDebt.in_default(_save)
 	_frame.say(tr("Your badge is flagged.") if flagged else tr("What can Forway do for you?"), Color("e43b44") if flagged else Color("d7e6ec"))
-	# Forway called the debt in (issue #327): this window only takes payments.
-	var words := {LOAN: tr("Loan"), STORE: tr("Store"), BOUNTIES: tr("Bounties"), JUNK: tr("Junk"), ESCORT: tr("Escort")}
-	var list := []
-	for kind in ([LOAN] if flagged else _here):
-		var badge := _badge_for(kind)
-		list.append({"id": kind, "icon": icon(kind), "text": str(words[kind]), "color": colour(kind),
-			"badge": str(badge.get("text", "")), "badge_color": badge.get("color", Color.WHITE), "about": {"title": title(kind), "text": about(kind)}})
-	_frame.show_tabs(list, _start)
-
-
-## The picked service in the panel under the tabs: its title, then fill().
-func _fill_tab(kind: String, body: VBoxContainer) -> void:
-	body.add_child(UiParts.line(title(kind), 9, colour(kind)))
+	if kind == "":
+		for service in open_desks(_save):
+			var waits := mark(_save, _place, service)
+			var b := UiParts.button(title(service) + (" (%s)" % waits.text if not waits.is_empty() else ""), func(): _walk_to(service))
+			b.icon = icon(service)
+			b.set_meta("desk", service)
+			Explain.attach(b, title(service), about(service), icon(service))
+			rows.add_child(b)
+		return
+	_head = ShopFrame.heading(icon(kind), title(kind))
+	_head.gui_input.connect(_on_head)
+	_explain = Explain.attach(_head, title(kind), about(kind), icon(kind))
+	rows.add_child(_head)
 	var into := VBoxContainer.new()
 	into.add_theme_constant_override("separation", 3)
-	body.add_child(into)
+	rows.add_child(into)
 	fill(kind, into)
 
 
+## A tap on the desk's name says what it's for, as a hold does: A does something
+## where a controller starts.
+func _on_head(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed and not _explain._fired and event.position.distance_to(_explain._at) <= Explain.SLOP:
+		_explain.fire()
+
+
+## From the guard at the door to a desk, and back to him.
+func _walk_to(service: String) -> void:
+	EmbassyDesk.open(self, service).closed.connect(_build)
+
+
+## The desks that serve him: once Forway called his debt in (issue #327), only
+## the loan's, which takes payments.
+static func open_desks(save: Dictionary) -> Array:
+	return [LOAN] if ForwayDebt.in_default(save) else SERVICES
+
+
+## Where a controller starts: on paying back, on the first thing to do, or, at
+## a desk where A could sign something, on the desk's name.
 func pad_first() -> Control:
-	return _frame.first() if _frame.tabs.visible else null
+	var buttons := _frame.rows_shown().filter(func(b): return not b.disabled)
+	for b in buttons:
+		if b.has_meta("pad_start"):
+			return b
+	if not buttons.is_empty() and not CAREFUL.has(kind):
+		return buttons[0]
+	return _head
 
 
-## A service's colour: its tab and the panel's frame while it's picked.
-static func colour(kind: String) -> Color:
-	return Color("b55088") if kind == BOUNTIES else (Color("63c74d") if kind == JUNK else Color("8fd3ff"))
-
-
-## What waits behind a tile: {"text", "color"}, or {} for nothing.
-func _badge_for(kind: String) -> Dictionary:
-	match kind:
+## What waits at a desk, shown on its pin: {"text", "color"}, or {} for nothing.
+static func mark(save: Dictionary, place: String, service: String) -> Dictionary:
+	match service:
 		LOAN:
-			var state := ForwayDebt.state(_save)
-			if ForwayDebt.in_default(_save) or state == ForwayDebt.WARNED:
+			var state := ForwayDebt.state(save)
+			if ForwayDebt.in_default(save) or state == ForwayDebt.WARNED:
 				return {"text": "!", "color": Color("e43b44")}
-			if Loans.forway_owed(_save) > 0:
+			if Loans.forway_owed(save) > 0:
 				return {"text": "!", "color": Color("ffd166")}
 		STORE:
-			if Bank.ready_at(_save, _place) > 0 or Bank.repaid(_save) > 0:
+			if Bank.ready_at(save, place) > 0 or Bank.repaid(save) > 0:
 				return {"text": "!", "color": Color("63c74d")}
 		BOUNTIES:
+			var bag := Bags.backpack(save.play)
 			var ready := 0
-			for bounty in Loans.bounties(_save, _place):
-				if not bool(bounty.done) and _has(str(bounty.fish)):
+			for bounty in Loans.bounties(save, place):
+				if not bool(bounty.done) and _has(bag, str(bounty.fish)):
 					ready += 1
 			if ready > 0:
 				return {"text": str(ready), "color": Color("63c74d")}
 		JUNK:
-			var n := mini(Junk.pieces(_bag).size(), Junk.cleanup_left(_save, _place))
+			var n := mini(Junk.pieces(Bags.backpack(save.play)).size(), Junk.cleanup_left(save, place))
 			if n > 0:
 				return {"text": str(n), "color": Color("63c74d")}
 	return {}
 
 
-static func icon(kind: String) -> Texture2D:
-	return HudIcons.icon("pennant" if kind == ESCORT else "embassy_" + kind)
+static func icon(service: String) -> Texture2D:
+	return HudIcons.icon("pennant" if service == ESCORT else "embassy_" + service)
 
 
-## A tile's name, as its pop-up's title.
-static func title(kind: String) -> String:
-	match kind:
+## What a desk does, as its pin's title.
+static func title(service: String) -> String:
+	match service:
 		LOAN:
 			return TranslationServer.translate("Forway loan")
 		STORE:
@@ -144,9 +183,9 @@ static func title(kind: String) -> String:
 	return TranslationServer.translate("Clean up the waters")
 
 
-## What a tile is for, when held.
-static func about(kind: String) -> String:
-	match kind:
+## What a desk is for: its pin's line, and when held.
+static func about(service: String) -> String:
+	match service:
 		LOAN:
 			return TranslationServer.translate("Borrow balls from Forway, or pay back what you owe.")
 		STORE:
@@ -158,26 +197,11 @@ static func about(kind: String) -> String:
 	return TranslationServer.translate("Forway pays for junk you bring in from the water.")
 
 
-## Picks a service's tab (the tests open each one this way).
-func _open(kind: String) -> void:
-	_frame.open_tab(kind)
-
-
-## The controller legend: L1 and R1 switch the tabs.
-func prompts() -> Array:
-	return [["tabs", tr("Services")], ["move", tr("Move")], ["ui_accept", tr("Select")], ["ui_cancel", tr("Map")]]
-
-
-## After a deal: the purse, the tabs' badges and the picked service.
-func _refresh() -> void:
-	_build()
-
-
-## Fills `into` with a service (the pop-up's box): its rule in a line or
+## Fills `into` with a service: its rule in a line or
 ## two, where it stands, and its buttons.
-func fill(kind: String, into: VBoxContainer) -> void:
+func fill(service: String, into: VBoxContainer) -> void:
 	_box = into
-	match kind:
+	match service:
 		LOAN:
 			_loan()
 		STORE:
@@ -204,13 +228,13 @@ func _escort() -> void:
 		_box.add_child(UiParts.button(tr("Cancel the escort"), func():
 			ForwayEscort.book(_save, false)
 			get_node("/root/SaveManager").save_local()
-			_refresh()))
+			_build()))
 	else:
 		_box.add_child(UiParts.button(tr("Book an escort"), func():
 			ForwayEscort.book(_save, true)
 			get_node("/root/SaveManager").save_local()
 			Sound.play("ui_tap")
-			_refresh()))
+			_build()))
 
 
 func _loan() -> void:
@@ -286,7 +310,7 @@ func _bounties() -> void:
 		line.add_child(col)
 		if bool(bounty.done):
 			line.add_child(_tag(tr("Paid"), Color("63c74d")))
-		elif _has(str(bounty.fish)):
+		elif _has(_bag, str(bounty.fish)):
 			var hand := UiParts.small_button(tr("Hand in"), _claim.bind(bounty))
 			hand.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			line.add_child(hand)
@@ -315,7 +339,7 @@ func _hand_in_proof() -> void:
 	_save.play.backpack = _bag.to_dict()
 	get_node("/root/SaveManager").save_local()
 	Sound.play("coin")
-	_refresh()
+	_build()
 
 
 func _junk() -> void:
@@ -339,7 +363,7 @@ func _hand_in_junk() -> void:
 	_save.play.backpack = _bag.to_dict()
 	get_node("/root/SaveManager").save_local()
 	Sound.play("coin")
-	_refresh()
+	_build()
 
 
 ## Storing balls with Forway, and the stranger's blood contracts (issue #270).
@@ -396,28 +420,28 @@ func _store(amount: int) -> void:
 	if Bank.deposit(_save, amount) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
-		_refresh()
+		_build()
 
 
 func _take_out(amount: int) -> void:
 	if Bank.withdraw(_save, amount, _place) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
-		_refresh()
+		_build()
 
 
 func _collect() -> void:
 	if Bank.collect(_save, _place) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_refresh()
+		_build()
 
 
 func _collect_repaid() -> void:
 	if Bank.collect_repaid(_save) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_refresh()
+		_build()
 
 
 func _add_pay_buttons(owed: int) -> void:
@@ -429,8 +453,8 @@ func _add_pay_buttons(owed: int) -> void:
 	_box.add_child(pay)
 
 
-func _has(fish: String) -> bool:
-	for piece in _bag.fish():
+static func _has(bag: Backpack, fish: String) -> bool:
+	for piece in bag.fish():
 		if str(piece.get("data", {}).get("fish", piece.item)) == fish and not bool(piece.get("data", {}).get("young", false)):
 			return true
 	return false
@@ -440,21 +464,21 @@ func _borrow(amount: int) -> void:
 	if Loans.borrow_forway(_save, amount):
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_refresh()
+		_build()
 
 
 func _borrow_to_pay() -> void:
 	if Loans.borrow_to_pay(_save) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_refresh()
+		_build()
 
 
 func _pay(amount: int) -> void:
 	if Loans.pay_forway(_save, amount) > 0:
 		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
-		_refresh()
+		_build()
 
 
 func _claim(bounty: Dictionary) -> void:
@@ -464,7 +488,7 @@ func _claim(bounty: Dictionary) -> void:
 	_save.play.backpack = _bag.to_dict()
 	get_node("/root/SaveManager").save_local()
 	Sound.play("fanfare")
-	_refresh()
+	_build()
 
 
 ## A short word on the right of a bounty (no wrapping).

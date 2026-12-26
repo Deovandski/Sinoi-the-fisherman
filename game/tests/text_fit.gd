@@ -396,29 +396,6 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				_check(code, "style_shop › " + at, screen)
 				await _shop_tabs(code, "style_shop › " + at, screen)
-		"embassy":
-			# Each tab's panel (issues #495, #820); then Forway's notice, then the
-			# debt called in (issue #327): the flagged badge and only the
-			# loan. The save comes back after.
-			if screen.has_method("_build"):
-				var keep: Dictionary = save.duplicate(true)
-				for kind in ["loan", "store", "bounties", "junk", "escort"]:
-					await _embassy_panel(code, screen, kind, "embassy › " + kind)
-				# A Forway escort booked (issue #968).
-				ForwayEscort.book(save, true)
-				await _embassy_panel(code, screen, "escort", "embassy › escort › booked")
-				Loans.loans(save).forway = {"owed": 480.0, "since_day": 1, "borrowed": 200.0, "last_paid": 1, "warned_day": 6}
-				screen.call("_build")
-				await _frames()
-				_check(code, "embassy › Forway's notice", screen)
-				await _embassy_panel(code, screen, "loan", "embassy › loan › Forway's notice")
-				ForwayDebt.call_in(save)
-				Loans.loans(save).forway.owed = 4870.0
-				screen.call("_build")
-				await _frames()
-				_check(code, "embassy › debt called in", screen)
-				await _embassy_panel(code, screen, "loan", "embassy › loan › debt called in")
-				SaveManager.data = keep
 		"inn":
 			# Away from home, with the lore's names and their levels (issue
 			# #360): Freeish has the longest, and all four tiers.
@@ -669,6 +646,7 @@ func _popups(code: String, name: String, screen: Node) -> void:
 					var stall := MarketMenu.open(screen, "Tolerideme")
 					await _popup(code, "play_map › Tolerideme's market menu, call %d" % seen.size(), stall)
 				save.play.day = keep_day
+			await _embassy(code, screen, save)
 			# Today's fish at a place, as a group (issue #789).
 			for place in ["Sanbi", "Hifuna"]:
 				var group := OverlayPanel.open(MapFishPanel.new(place), screen)
@@ -822,11 +800,27 @@ func _towns(code: String, screen: Node, save: Dictionary) -> void:
 	_check(code, "play_map › the way into town", screen)
 
 
-## Picks one of the embassy's tabs (issues #495, #820) and checks the screen.
-func _embassy_panel(code: String, screen: Node, kind: String, label: String) -> void:
-	screen.call("_open", kind)
-	await _frames()
-	_check(code, label, screen)
+## The embassy (EmbassyDesk): the guard at its door, each desk, Forway's notice,
+## then the debt called in (issue #327): the flagged badge and only the loan.
+## The save comes back after.
+func _embassy(code: String, screen: Node, save: Dictionary) -> void:
+	var keep: Dictionary = save.duplicate(true)
+	await _popup(code, "embassy", EmbassyDesk.open(screen))
+	for kind in EmbassyDesk.SERVICES:
+		await _popup(code, "embassy › " + kind, EmbassyDesk.open(screen, kind))
+	ForwayEscort.book(save, true)   # a Forway escort booked (issue #968)
+	await _popup(code, "embassy › escort › booked", EmbassyDesk.open(screen, "escort"))
+	Loans.loans(save).forway = {"owed": 480.0, "since_day": 1, "borrowed": 200.0, "last_paid": 1, "warned_day": 6}
+	await _popup(code, "embassy › loan › Forway's notice", EmbassyDesk.open(screen, "loan"))
+	ForwayDebt.call_in(save)
+	Loans.loans(save).forway.owed = 4870.0
+	await _popup(code, "embassy › debt called in", EmbassyDesk.open(screen))
+	await _popup(code, "embassy › loan › debt called in", EmbassyDesk.open(screen, "loan"))
+	while not VrakiDate.is_rest_day(int(save.play.day)):
+		save.play.day += 1
+	await _popup(code, "embassy › Forrday", EmbassyDesk.open(screen))
+	save.clear()
+	save.merge(keep)
 
 
 ## Every other tab of a shop (ShopFrame, issue #1070).

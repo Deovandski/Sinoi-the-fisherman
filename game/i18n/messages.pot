@@ -294,8 +294,8 @@ msgstr ""
 msgid "A flock of pink Winga circles overhead. They're beautiful, and they don't like visitors."
 msgstr ""
 
-#: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/embassy_desk.gd
 msgid "A Forway escort"
 msgstr ""
 
@@ -307,11 +307,11 @@ msgstr ""
 msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
 msgstr ""
 
@@ -745,7 +745,7 @@ msgstr ""
 msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "A piece of a Hash creature counts as proof: %s each."
 msgstr ""
@@ -1568,6 +1568,7 @@ msgstr ""
 #: scripts/scenery_test.gd
 #: scripts/sounds_screen.gd
 #: scripts/ui/craft_panel.gd
+#: scripts/ui/embassy_desk.gd
 #: scripts/ui/gel_shop_panel.gd
 #: scripts/ui/goods_shop_panel.gd
 #: scripts/ui/home_panel.gd
@@ -2138,21 +2139,21 @@ msgstr ""
 msgid "Bony, used as a grater."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Book an escort"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Booked for your next trip."
 msgstr ""
 
-#: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Borrow %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Borrow balls from Forway, or pay back what you owe."
 msgstr ""
 
@@ -2164,7 +2165,7 @@ msgstr ""
 msgid "Borrow money from Forway, with no deadline. While you owe it, Forway takes part of every sale. You can also pay it back here, and hand in Hash fish for bounties. Closed on Forrday."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Borrow what you're short: %s"
 msgstr ""
@@ -2188,10 +2189,6 @@ msgstr ""
 #. data/junk.json: junk_botoruka_love_charm.name (junk or treasure from the World Lore)
 #. data/crafting.json: botoruka_love_charm.name (a recipe: something Sinoi makes out of junk)
 msgid "Botoruka Love Charm"
-msgstr ""
-
-#: scripts/embassy_screen.gd
-msgid "Bounties"
 msgstr ""
 
 #. data/achievements.json: bounty_board.name
@@ -2264,7 +2261,7 @@ msgstr ""
 msgid "Bring me your catch, I pay fair!"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Bring one"
 msgstr ""
 
@@ -2452,7 +2449,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Cancel the escort"
 msgstr ""
 
@@ -2792,7 +2789,7 @@ msgstr ""
 msgid "Clean the Catch"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Clean up the waters"
 msgstr ""
 
@@ -2865,7 +2862,7 @@ msgstr ""
 msgid "Closed to everyone."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Closed: it's Forrday, the rest day. The embassy opens again tomorrow: %s"
 msgstr ""
@@ -2928,12 +2925,12 @@ msgstr ""
 msgid "Cold Hands"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Collect what a stranger paid back: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Collect what's ready: %s"
 msgstr ""
@@ -3440,7 +3437,7 @@ msgid_plural "%d more days to pay."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "%d more today."
 msgid_plural "%d more today."
@@ -4255,10 +4252,6 @@ msgstr ""
 msgid "Energy: %d%%."
 msgstr ""
 
-#: scripts/embassy_screen.gd
-msgid "Escort"
-msgstr ""
-
 #. data/achievements.json: eventful.name
 msgid "Eventful"
 msgstr ""
@@ -4940,12 +4933,12 @@ msgstr ""
 msgid "Forway"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Forway called in your debt. The interest has stopped, but until it's paid, %d%% of everything you sell or hand in goes to Forway, and this embassy only takes payments."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Forway called in your last loan. Your badge is clear, but Forway won't lend to you again."
 msgstr ""
 
@@ -4959,7 +4952,7 @@ msgstr ""
 
 #: scripts/city/city_points.gd
 #: scripts/city/town_services.gd
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #: scripts/ui/explainers.gd
 #: scripts/ui/forway_card.gd
 msgid "Forway embassy"
@@ -4977,20 +4970,20 @@ msgstr ""
 msgid "Forway guards stop Sinoi and ask to see his badge. It takes a long time."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Forway loan"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Forway pays %s for each piece of junk you bring in."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Forway pays for junk you bring in from the water."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Forway pays for the Hash fish on today's list."
 msgstr ""
 
@@ -5024,8 +5017,8 @@ msgstr ""
 msgid "Forway's notice has come and a Sanbi shark loan is two days late, with little in the purse: the map shows Sinoi's status and both cards."
 msgstr ""
 
-#: scripts/embassy_screen.gd
 #: scripts/play_map.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in."
 msgstr ""
@@ -5927,7 +5920,7 @@ msgstr ""
 msgid "Halfway Inn"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Hand in"
 msgstr ""
 
@@ -5943,14 +5936,14 @@ msgstr ""
 msgid "Hand in a Hash bounty at a Forway embassy."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Hand in a Hash piece (%d in your backpack)"
 msgid_plural "Hand in a Hash piece (%d in your backpack)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Hand in a piece of junk (%d in your backpack)"
 msgid_plural "Hand in a piece of junk (%d in your backpack)"
@@ -6988,7 +6981,7 @@ msgstr ""
 msgid "It got bored"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "It grows %d%% a day. %d%% of everything you sell or hand in goes to Forway until it's paid."
 msgstr ""
@@ -7257,7 +7250,6 @@ msgid "JSON save"
 msgstr ""
 
 #: scripts/art/asset_catalog.gd
-#: scripts/embassy_screen.gd
 msgid "Junk"
 msgstr ""
 
@@ -7307,7 +7299,7 @@ msgstr ""
 msgid "Keep a copy of your game, bring one back, or start over."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Keep balls safe with Forway, where bandits can't take them."
 msgstr ""
 
@@ -7764,7 +7756,6 @@ msgstr ""
 msgid "Loading one replaces your game; your own save is kept for Restore. Hold one to see what it is."
 msgstr ""
 
-#: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
 msgid "Loan"
 msgstr ""
@@ -7996,7 +7987,6 @@ msgstr ""
 #: scripts/barter_screen.gd
 #: scripts/boat_chart.gd
 #: scripts/calendar_screen.gd
-#: scripts/embassy_screen.gd
 #: scripts/festival_screen.gd
 #: scripts/fish_ball_screen.gd
 #: scripts/inn_screen.gd
@@ -8015,7 +8005,6 @@ msgstr ""
 #: scripts/art/asset_catalog.gd
 #: scripts/calendar_screen.gd
 #: scripts/city/city_view.gd
-#: scripts/embassy_screen.gd
 #: scripts/journal_screen.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
@@ -8382,7 +8371,6 @@ msgstr ""
 #: scripts/backpack/backpack_view.gd
 #: scripts/calendar_screen.gd
 #: scripts/city/city_view.gd
-#: scripts/embassy_screen.gd
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
@@ -8537,7 +8525,7 @@ msgstr ""
 msgid "Nev’seen’da’un’"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "New bounties every day, and every embassy posts its own."
 msgstr ""
 
@@ -8738,7 +8726,7 @@ msgstr ""
 msgid "No inn here. He wakes with less energy."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "No junk in your backpack."
 msgstr ""
 
@@ -9382,7 +9370,7 @@ msgstr ""
 msgid "On today!"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "One loan at a time, %d%% a day, signed in blood like every contract. Until it's paid, %d%% of everything you sell or hand in goes to Forway."
 msgstr ""
@@ -9619,7 +9607,7 @@ msgstr ""
 msgid "Pack’d’? …pack’d’"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Paid"
 msgstr ""
 
@@ -9728,8 +9716,8 @@ msgstr ""
 msgid "Pay it a visit."
 msgstr ""
 
-#: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Pay it all: %s"
 msgstr ""
@@ -9769,8 +9757,8 @@ msgstr[1] ""
 msgid "Pay to skip the line"
 msgstr ""
 
-#: scripts/embassy_screen.gd
 #: scripts/shark_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Pay what you have: %s"
 msgstr ""
@@ -10530,7 +10518,7 @@ msgstr ""
 msgid "Review: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Reward: %s"
 msgstr ""
@@ -10865,7 +10853,7 @@ msgstr ""
 msgid "+%s (test)"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "%s a circle, added to the fare when you leave."
 msgstr ""
@@ -10935,7 +10923,7 @@ msgstr ""
 msgid "%s ms"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "%s on its way here: ready %s"
 msgstr ""
@@ -10972,7 +10960,7 @@ msgstr ""
 msgid "%s today"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "%s waits at the %s embassy."
 msgstr ""
@@ -11470,7 +11458,6 @@ msgstr ""
 #: scripts/achievements_screen.gd
 #: scripts/autoload/prompts.gd
 #: scripts/calendar_screen.gd
-#: scripts/embassy_screen.gd
 #: scripts/journey_screen.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
@@ -11565,10 +11552,6 @@ msgstr[1] ""
 
 #. data/fish.json: serrame.name
 msgid "Serrame"
-msgstr ""
-
-#: scripts/embassy_screen.gd
-msgid "Services"
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -12676,21 +12659,17 @@ msgstr ""
 msgid "Stopped."
 msgstr ""
 
-#: scripts/embassy_screen.gd
-msgid "Store"
-msgstr ""
-
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Store %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Store all: %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Store balls with Forway"
 msgstr ""
 
@@ -12702,7 +12681,7 @@ msgstr ""
 msgid "Stored with Forway"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #: scripts/ui/sinoi_status.gd
 #, c-format
 msgid "Stored with Forway: %s"
@@ -13031,12 +13010,12 @@ msgstr ""
 msgid "Take out"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Take out %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "Take out all: %s"
 msgstr ""
@@ -13651,7 +13630,7 @@ msgstr ""
 msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr ""
 
@@ -14408,7 +14387,7 @@ msgstr ""
 msgid "Today's fish at %s"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Today's Hash bounties"
 msgstr ""
 
@@ -15285,7 +15264,7 @@ msgstr ""
 msgid "What are you after?"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "What can Forway do for you?"
 msgstr ""
 
@@ -15325,7 +15304,7 @@ msgstr ""
 msgid "What were you doing? What did you expect?"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "What you store grows %s a month, and bandits can't take it. Taking it out here takes %d day while a Winga flies to Forway and back."
 msgid_plural "What you store grows %s a month, and bandits can't take it. Taking it out here takes %d days while a Winga flies to Forway and back."
@@ -15829,7 +15808,7 @@ msgstr ""
 msgid "You made it to 1025 A.G.!"
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #, c-format
 msgid "You owe Forway %s"
 msgstr ""
@@ -15881,7 +15860,7 @@ msgid "Your backpack is empty. Go fishing and come back with something for it."
 msgstr ""
 
 #: scripts/city/city_points.gd
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 #: scripts/ui/forway_card.gd
 msgid "Your badge is flagged."
 msgstr ""
@@ -15894,7 +15873,7 @@ msgstr ""
 msgid "Your Emerenthy lit the way."
 msgstr ""
 
-#: scripts/embassy_screen.gd
+#: scripts/ui/embassy_desk.gd
 msgid "Your escort is with you on this trip."
 msgstr ""
 

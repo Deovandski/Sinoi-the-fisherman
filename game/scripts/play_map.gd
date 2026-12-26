@@ -1293,10 +1293,33 @@ func open_service(id: String) -> void:
 			_open_science()
 		"inn":
 			InnScreen.go_to_bed(self)
+		"embassy":
+			_go_to_embassy()
 		_:
-			var scenes := {"barter": "barter", "embassy": "embassy", "shark": "shark", "styles": "style_shop", "festival": "festival", "lighthouse": "lighthouse", "fish_balls": "fish_balls", "prayer": "prayer", "roundie": "roundie"}
+			var scenes := {"barter": "barter", "shark": "shark", "styles": "style_shop", "festival": "festival", "lighthouse": "lighthouse", "fish_balls": "fish_balls", "prayer": "prayer", "roundie": "roundie"}
 			if scenes.has(id):
 				get_tree().change_scene_to_file("res://scenes/%s.tscn" % scenes[id])
+
+
+## Into the embassy, onto a desk's pin when it's given (EmbassyDesk's names).
+## Closed on Forrday, and in a town without a picture of it, the guard at the
+## door has the word instead.
+func _go_to_embassy(desk := "") -> void:
+	if CityViews.has(_map.here) and not VrakiDate.is_rest_day(int(SaveManager.data.play.get("day", 1))) and not CityViews.way_to(_map.here, "embassy").is_empty():
+		if not city_on():
+			enter_city()
+		_city.go_into("embassy", desk)
+		return
+	_open_desk(desk)
+
+
+## A desk of the embassy over the town (EmbassyDesk). Closing it shows his
+## purse, his backpack and what still waits at the desks.
+func _open_desk(desk := "") -> void:
+	EmbassyDesk.open(self, desk).closed.connect(func():
+		_refresh_status()
+		_refresh_pack_count()
+		_build_popup())
 
 
 ## Home in Sanbi (issue #729): Itanema playing with her doll, the toys to
@@ -1363,7 +1386,7 @@ func _sinoi_actions(id: String) -> Array:
 		"steen":
 			return [[tr("Market"), _open_market_menu]] if Market.has_market(here) else []
 		"bank":
-			return [[tr("Embassy"), func(): get_tree().change_scene_to_file("res://scenes/embassy.tscn")]] if Loans.has_embassy(here) else []
+			return [[tr("Embassy"), _go_to_embassy.bind(EmbassyDesk.STORE)]] if Loans.has_embassy(here) else []
 		"itanema":
 			return [[tr("Toy store"), func(): ItanemaPanel.open(self, here)]] if ItanemaCare.has_store(here) else []
 	return []
@@ -1935,10 +1958,10 @@ func _enter_pin(pin: Dictionary) -> void:
 			InnScreen.first = str(pin.tier)
 			open_service("inn")
 		"embassy":
-			# In the embassy's own view, only the desks of that floor.
-			EmbassyScreen.only = pin.parts
-			EmbassyScreen.first = str(pin.part)
-			open_service("embassy")
+			if str(pin.part) != "":
+				_open_desk(str(pin.part))
+			else:
+				_go_to_embassy()
 		_:
 			open_service(str(pin.service))
 

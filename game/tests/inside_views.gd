@@ -5,8 +5,9 @@ extends Node
 ## - a controller: A on a door goes in and never starts on the way out, B comes
 ##   back one view at a time onto that door, then to the world map;
 ## - Gandew's mountain has another door: out of it he lands on that one;
-## - the embassy's floors: a desk opens the embassy on that floor's tabs, and
-##   coming back he's still on that floor; a staff floor doesn't open;
+## - the embassy: each desk opens its own service over the floors, and closing
+##   it he's still at that desk; a staff floor doesn't open; his stored balls
+##   (the status) lead to the bank, from the map too;
 ## - Sundeath opens from outside, touch and mouse go in and out too.
 ## The towns are made up (tests/inside_fixture.gd).
 
@@ -96,23 +97,65 @@ func _embassy(what: String) -> void:
 	_go("f4")
 	_check(_city._go.disabled and str(_city.pin().shut) != "", "a staff floor is closed")
 	_go("f2-embassy-store")
-	_city.enter()
-	await _frames(6)
-	var there := get_tree().current_scene
-	_check(there is EmbassyScreen, "a desk opens the embassy (%s)" % there)
-	if there is EmbassyScreen:
-		_check(there._frame.ids() == ["loan", "store"] and there._frame.tab == "store", "with that floor's desks, on the one he picked (%s, %s)" % [there._frame.ids(), there._frame.tab])
-	await _open()
-	_check(_city.view == "test-embassy" and str(_city.pin().id) == "f2-embassy-store" and _city.trail.size() == 1, "back from it he's still on that floor (%s)" % _city.view)
+	await _press(JOY_BUTTON_A)
+	await _frames(4)
+	var there := _desk()
+	_check(there != null and there.kind == "store" and there._frame.ids().is_empty(), "a desk opens its own service, with no tabs (%s)" % there)
+	_check(there != null and _focus() == there._head, "the bank starts on its name, never on a deal (%s)" % _focus())
+	await _press(JOY_BUTTON_A)
+	await _frames(3)
+	var said := get_tree().root.find_children("*", "ExplainDialog", true, false)
+	_check(said.size() == 1 and _desk() == there, "A on its name says what it's for (%d)" % said.size())
+	await _press(JOY_BUTTON_B)
+	await _frames(3)
+	_check(_desk() == there and _focus() == there._head, "and B closes only that")
+	if there != null:
+		there._store(100)
+		await _frames(4)
+		_check(Bank.stored(_sm.data) == 100 and there.is_ancestor_of(_focus()), "a deal keeps the selection at the desk (%s)" % _focus())
+	await _press(JOY_BUTTON_B)
+	await _frames(4)
+	_check(_desk() == null and _map.city_on() and _city.view == "test-embassy" and str(_city.pin().id) == "f2-embassy-store" and _focus() == _city, "B leaves the desk, and he's still on that floor (%s, %s)" % [_city.view, _focus()])
+	_go("f1-embassy-junk")
+	await _press(JOY_BUTTON_A)
+	await _frames(4)
+	_check(_desk() != null and _desk().kind == "junk" and _focus() != null and _desk().is_ancestor_of(_focus()), "a desk with nothing to do today still has a selection (%s)" % _focus())
+	await _press(JOY_BUTTON_B)
+	await _frames(4)
 	_go("front-door")
 	await _press(JOY_BUTTON_A)
 	_check(_city.view == "Gandew" and str(_city.pin().id) == "gandew-gandew-embassy", "the front door comes out in the town he came from")
-	var alone: Node = load("res://scenes/embassy.tscn").instantiate()
-	add_child(alone)
-	await _frames(2)
-	_check(alone._frame.ids().size() == EmbassyScreen.SERVICES.size(), "opened any other way it has every service")
-	alone.queue_free()
-	await _frames(2)
+	# From the world map: his stored balls on the status go straight to the bank.
+	await _press(JOY_BUTTON_B)
+	_check(not _map.city_on(), "out on the world map")
+	_map._sinoi_actions("bank")[0][1].call()
+	await _frames(4)
+	_check(_map.city_on() and _city.view == "test-embassy" and str(_city.pin().part) == "store", "his stored balls lead to the bank (%s, %s)" % [_city.view, _city.pin().get("part")])
+	_check(_map.go_back() and _city.view == "Gandew" and str(_city.pin().id) == "gandew-gandew-embassy", "and back is the embassy's door in town")
+	# Closed, or a town without a picture of it: the guard at the door.
+	CityViews.off = true
+	_map.open_service("embassy")
+	await _frames(4)
+	var desks: Array = _desk()._frame.rows_shown() if _desk() != null else []
+	_check(desks.size() == EmbassyDesk.SERVICES.size() and _focus() == desks[0], "without a picture the guard points to every desk (%d)" % desks.size())
+	if not desks.is_empty():
+		desks[3].pressed.emit()
+		await _frames(4)
+		_check(_desk() != null and _desk().kind == "store", "and each opens")
+		await _press(JOY_BUTTON_B)
+		await _frames(4)
+		_check(_desk() != null and _desk().kind == "", "back to the guard")
+		await _press(JOY_BUTTON_B)
+		await _frames(4)
+	CityViews.off = false
+	while not VrakiDate.is_rest_day(int(_sm.data.play.day)):
+		_sm.data.play.day += 1
+	_map._go_to_embassy()
+	await _frames(4)
+	_check(_desk() != null and _desk()._frame.rows_shown().is_empty() and _city.view == "Gandew", "on Forrday he's not let in")
+	await _press(JOY_BUTTON_B)
+	await _frames(4)
+	_check(_desk() == null, "and B leaves")
 
 
 func _touch(what: String) -> void:
@@ -147,6 +190,12 @@ func _mouse() -> void:
 
 
 # --- Hands ---------------------------------------------------------------------------
+
+## The desk that's open, the topmost one.
+func _desk() -> EmbassyDesk:
+	var all := _map.find_children("*", "EmbassyDesk", true, false).filter(func(d): return not d.is_queued_for_deletion())
+	return all[-1] if not all.is_empty() else null
+
 
 func _find(id: String) -> int:
 	for i in _city.pins.size():

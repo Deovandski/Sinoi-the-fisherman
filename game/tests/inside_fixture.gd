@@ -53,7 +53,12 @@ static func on() -> void:
 			_floor("deep", -1, "Dungeons", 390, [300, 520], "danger"), _floor("ground", 0, "", 372, [100, 520]), _floor("low", 1, "Low-Gandew", 296, [160, 480]), _floor("top", 2, "High-Gandew", 160, [220, 420]),
 		]),
 		"sundeath-outside": _view("Sundeath", "outside", [], [_door("main-door", [320, 318], "Sundeath", "tunnel")], []),
-		"test-embassy": _view("", "embassy", [_spot("lift", "elevator", [130, 380], "", "", ["f1", "f2", "f3", "f4"])], [
+		"test-embassy": _view("", "embassy", [
+			_spot("lift", "elevator", [130, 380], "", "", ["f1", "f2", "f3", "f4"]),
+			_spot("quest-boards", "landmark", [250, 380], "Quest boards"),
+			_spot("bank", "landmark", [240, 332], "Bank"),
+			_spot("loan-desk", "landmark", [380, 332], "Loan desk"),
+		], [
 			{"id": "front-door", "at": [170, 380], "to": "back"},
 		], [
 			_floor("f1", 1, "Lounge", 380, [118, 512]), _floor("f2", 2, "Bank and badges", 332, [118, 512], "badge"),
