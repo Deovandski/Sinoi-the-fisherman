@@ -47,9 +47,6 @@ var _tab := "place"
 static var _left_by := {}
 var _city: CityView        # the town he's in, over the map (chapter 9), while _in_city
 var _in_city := false
-var _zoom: TownZoom        # the way into the town and out of it
-var _was_in := false       # the town showed last frame: it changes, and the zoom starts
-var _seen := {}            # the map as it was last drawn (TownZoom.seen())
 var _tracker_waits := false   # the town's card has the tracker's room
 var _fishing: OverlayPanel # the docks' panel over the town: Where, Zone, When, Go fishing
 var _own_box: VBoxContainer   # the pop-up's own parts, while the docks' panel has their place
@@ -62,6 +59,9 @@ var _card_open := false
 var _hold := 0.0           # how long A has been held to set out
 var _follow_in := 0        # frames until the map moves to the picked place
 var _bar_h := 18.0         # where the top bar ends
+var _zoom: TownZoom        # the way into the town and out of it
+var _was_in := false       # the town showed last frame: it changes, and the zoom starts
+var _seen := {}            # the map as it was last drawn (TownZoom.seen())
 var _zoom_before := -1.0   # the map's zoom before he looked at another place
 var _x: Button             # the pop-up's X
 var _home: Button          # top left: "< Home", or his town's name while he looks elsewhere (#1067)

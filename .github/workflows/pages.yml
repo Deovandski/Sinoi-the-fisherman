@@ -217,6 +217,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/pad_after_fight.tscn 2>&1 | tee /tmp/afterfight.log
           ! grep -q "SCRIPT ERROR" /tmp/afterfight.log
           grep -q "AFTER FIGHT OK" /tmp/afterfight.log
+          # The zoom into his town and out of it, frame by frame.
+          ~/godot/godot --headless --path game res://tests/town_zoom.tscn 2>&1 | tee /tmp/townzoom.log
+          ! grep -q "SCRIPT ERROR" /tmp/townzoom.log
+          grep -q "TOWN ZOOM OK" /tmp/townzoom.log
           # A controller on the world map: it starts in his town, and B goes back there.
           ~/godot/godot --headless --path game res://tests/pad_map.tscn 2>&1 | tee /tmp/padmap.log
           ! grep -q "SCRIPT ERROR" /tmp/padmap.log
@@ -225,10 +229,6 @@ jobs:
           ~/godot/godot --headless --path game res://tests/town_strip.tscn 2>&1 | tee /tmp/townstrip.log
           ! grep -q "SCRIPT ERROR" /tmp/townstrip.log
           grep -q "TOWN STRIP OK" /tmp/townstrip.log
-          # The zoom into his town and out of it, frame by frame.
-          ~/godot/godot --headless --path game res://tests/town_zoom.tscn 2>&1 | tee /tmp/townzoom.log
-          ! grep -q "SCRIPT ERROR" /tmp/townzoom.log
-          grep -q "TOWN ZOOM OK" /tmp/townzoom.log
           # His town as a picture he walks through, with a controller, a finger and a mouse (issue #1103).
           ~/godot/godot --headless --path game res://tests/city_view.tscn 2>&1 | tee /tmp/cityview.log
           ! grep -q "SCRIPT ERROR" /tmp/cityview.log
