@@ -93,9 +93,9 @@ func _market() -> void:
 	_close(scene)
 
 
-## Menu on the inn: Settings, with the screen waiting behind it; again closes it.
+## Menu on the tavern: Settings, with the screen waiting behind it; again closes it.
 func _settings_over_a_screen() -> void:
-	var scene := await _open("inn")
+	var scene := await _open("tavern")
 	_pad.use("pad")
 	_menu()
 	await _frames(4)
@@ -112,7 +112,7 @@ func _settings_over_a_screen() -> void:
 
 ## Menu in a fight: its clock stands still until Settings closes with B.
 func _settings_over_a_fight() -> void:
-	var scene := await _open("inn")
+	var scene := await _open("tavern")
 	var stage := FightStage.new()
 	stage.size = Vector2(160, 200)
 	scene.add_child(stage)
@@ -135,7 +135,7 @@ func _settings_over_a_fight() -> void:
 
 ## Letters typed in a bug report are words, never shortcuts (P is Settings).
 func _typing() -> void:
-	var scene := await _open("inn")
+	var scene := await _open("tavern")
 	var line := LineEdit.new()
 	scene.add_child(line)
 	line.grab_focus()

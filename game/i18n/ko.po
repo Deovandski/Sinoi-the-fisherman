@@ -633,6 +633,9 @@ msgstr "누군가 물에 빠뜨린 목걸이나 팔찌."
 msgid "A new Egua takes his old one in part payment."
 msgstr "새 에구아를 사면 지금 에구아를 값의 일부로 받아줘요."
 
+msgid "A new face won't help any more."
+msgstr ""
+
 msgid "A new game"
 msgstr "새 게임"
 
@@ -4864,9 +4867,6 @@ msgstr "전부 뒤져 보기"
 msgid "Go to sleep"
 msgstr "잠자기"
 
-msgid "Go to the tavern"
-msgstr "선술집으로 가기"
-
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "이곳으로 가요. 릴을 돌려 방법을 고르세요: 기본 요금인 왕국의 공용 마차(바다에서는 공용 배), 공짜지만 느린 걷기, 침상과 호위가 있는 전용 마차, 에구아가 있다면 에구아 타기. 가끔 상인들이 공짜로 태워 주기도 해요. 요금은 가는 길의 모든 칸으로 계산해요."
 
@@ -7565,6 +7565,9 @@ msgstr "기한 안에 전설을 낚지 못했다."
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr "아직 산 모습이 없어요. 대부분의 마을에서 재단사가 팔고, 사면 여기에 나와요."
 
+msgid "No other shark's debt to take over."
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "아직 사진이 없어요. 일지의 물고기 페이지에서 카메라로 한 장 찍어 보세요."
 
@@ -8133,6 +8136,9 @@ msgstr "물고기만 버릴 수 있어요"
 #, c-format
 msgid "only in %s"
 msgstr "%s에서만"
+
+msgid "Only of use while he owes a loan shark."
+msgstr ""
 
 msgid "Onto the disc!"
 msgstr "원판 위로!"
@@ -9051,10 +9057,6 @@ msgstr "기본값으로 되돌리기"
 
 msgid "Rest until dusk"
 msgstr "해질녘까지 쉬기"
-
-#, c-format
-msgid "Rest until dusk: %s"
-msgstr "해질녘까지 쉬기: %s"
 
 msgid "Restaurant"
 msgstr "식당"
@@ -10381,9 +10383,6 @@ msgstr "잠자기"
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "하룻밤 자기: 산비의 집, 여관, 또는 길 위에서."
 
-msgid "Sleep at home (free)"
-msgstr "집에서 자기 (무료)"
-
 msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
 msgstr "여기서 자면 하루가 끝나고 기력이 가득 차요. 좋은 방일수록 비싸고 효과도 커요."
 
@@ -10766,10 +10765,6 @@ msgstr "오늘 밤 그들의 모닥불에서 묵기"
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
 msgstr ""
-
-#, c-format
-msgid "Stay: %s"
-msgstr "숙박: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"

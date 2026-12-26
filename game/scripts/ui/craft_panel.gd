@@ -1,119 +1,101 @@
 class_name CraftPanel
-extends Control
+extends WheelMenu
 ## The craft bench (issue #351): every recipe Sinoi knows, what it takes and
 ## what it does, and a Craft button that plays its craft game. Opened over
 ## the screen where he stopped: the inn, a city's place pop-up, a fire on
-## the road, a boat (Crafting). Back closes it, except during a craft game.
+## the road, a boat (Crafting). A wheel (WheelMenu) of what a recipe is for
+## (crafting.json "for": trip, food, sell) and cleaning, each saying how many
+## things he can make now, and showing them in the middle.
+## Back closes it, except during a craft game.
 ##
 ##   var bench := CraftPanel.open(self, tr("At the inn"))
-##   bench.closed.connect(func(): ...)
+##   bench.closed.connect(func(): …bench.outcome…)
 
-## Closed (by back or its button). `outcome` is what a new day brought
-## while he crafted ("threat", "lost": the caller goes on to it; "" else).
-signal closed(outcome: String)
-
-## The first tab (ShopFrame, issue #1070); the others are what a recipe is
-## for (crafting.json "for": trip, food, sell).
 const CLEAN := "clean"
 
 var where := ""
-var _save: Dictionary
-var _bag: Backpack
-var _frame: ShopFrame
-var _counter: CounterArt
-var _note := ""
-var _note_color := Color("ffd166")
-var _note_value := 0
+var at := ""        # where the bench is: "fire", "town", "deck" (issue #753: some recipes only by a fire)
+var outcome := ""   # what a new day brought while he crafted ("threat", "lost": whoever opened it goes on to it)
 var _run: LandGameRun
-var _outcome := ""
-var at := ""   # where the bench is: "fire", "town", "deck" (issue #753: some recipes only by a fire)
-var _spent := 0   # what went into the craft in the game, for its worth (issue #757)
+var _spent := 0     # what went into the craft in the game, for its worth (issue #757)
+var _worth := 0     # what the last craft made is worth
 
 
 ## Opens the bench over the screen `from` is on. `where_text` is its
 ## first line ("At the inn", "By the fire"). Every recipe shows; the ones he
 ## can't make are greyed out with why (why_not).
-static func open(from: Node, where_text := "", at_place := "") -> CraftPanel:
+static func open(from: Node, where_text := "", at_place := "", pin := Callable()) -> CraftPanel:
 	var panel := CraftPanel.new()
 	panel.where = where_text
 	panel.at = at_place
-	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
-	host.add_child(panel)
-	return panel
+	panel.hub = 44.0
+	return put(panel, from, pin) as CraftPanel
 
 
 func _ready() -> void:
-	add_to_group("closes_on_back")   # back closes it (BackNav, issue #108)
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	theme = UiTheme.build()
-	_save = get_node("/root/SaveManager").data
-	_bag = Bags.backpack(_save.play)
+	_read_save()
 	Crafting.notice(_save, _bag)
-	_frame = ShopFrame.new(tr("Craft"), tr("< Back"), close)
-	_frame.fill = _fill
-	add_child(_frame)
-	_counter = CounterArt.new()
-	_frame.picture(_counter)
-	move_to_front()
-	_build()
+	super._ready()
 
 
 ## Back: closes the bench, but not in the middle of a craft game.
 func close() -> void:
-	if _run != null:
-		return
+	if _run == null:
+		super.close()
+
+
+func leave() -> void:
 	get_node("/root/SaveManager").save_local()
-	closed.emit(_outcome)
-	queue_free()
+	super.leave()
 
 
-func pad_first() -> Control:
-	return _frame.first()
+func title() -> String:
+	return tr("Craft")
 
 
-func _build() -> void:
-	_frame.clear_side()
+func options() -> Array:
+	var list := []
+	for w in [[CLEAN, tr("Clean"), FishCatalog.art(str(Crafting.clean_rules().get("meal", "junk_fish_meal")), 16), tr("Cut a fish into Fish Meal and its parts, or take a treasure apart.")],
+			["trip", tr("For trips"), HudIcons.icon("hook"), tr("Bait, gear and charms that work by themselves on a trip or on the road.")],
+			["food", tr("Food"), HudIcons.icon("eat"), tr("Snacks and drinks that give energy back.")],
+			["sell", tr("To sell"), HudIcons.icon("market"), tr("Worth more made than what goes into them.")]]:
+		var ready := _ready_in(w[0])
+		if not _starts.has("") and ready > 0:
+			_starts[""] = w[0]   # the first one with something he can make now
+		list.append({"id": w[0], "icon": w[2], "name": w[1], "count": str(ready) if ready > 0 else "", "about": func() -> Dictionary: return {"title": w[1], "text": w[3]}})
+	return list
+
+
+## What the picked one makes, the things he can make now first.
+func middle(id: String) -> Control:
+	if id == "":
+		return ThingsArt.new([HudIcons.icon("craft")])
+	if id == CLEAN:
+		return ThingsArt.new([FishCatalog.art(str(Crafting.clean_rules().get("meal", "junk_fish_meal")), 16)] + Crafting.cleanable(_bag).map(func(p): return FishCatalog.art(str(p.item), 16)))
+	return ThingsArt.new(_recipes(id).map(func(r): return FishCatalog.art(_picture_of(r), 16)))
+
+
+func words(_id: String) -> Array:
 	var energy := int(_save.play.get("energy", 0))
-	if _note != "":
-		_frame.say(_note, _note_color)
-		if _note_value > 0:
-			_frame.side.add_child(Money.text(tr("Worth %s"), [_note_value], 7, Color("ffd166")))
-	else:
-		var lines := []
-		if where != "":
-			lines.append(where)
-		lines.append(tr("Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."))
-		_frame.say(" ".join(lines), Color("c0cbdc"), 7)
-	_frame.say(tr_n("%d energy bar left", "%d energy bars left", energy) % energy, Color("63c74d") if energy > 0 else Color("f6757a"), 7)
+	var out := []
+	if where != "":
+		out.append(UiParts.paragraph(where, 7, Color("c0cbdc")))
+	out.append(UiParts.paragraph(tr("Each craft takes a timehunk of his time and energy. A failed craft loses what went into it."), 7, Color("c0cbdc")))
+	out.append(UiParts.paragraph(tr_n("%d energy bar left", "%d energy bars left", energy) % energy, 7, Color("63c74d") if energy > 0 else Color("f6757a")))
 	var on := _effects_line()
 	if on != "":
-		_frame.say(on, Color("b5e6ff"), 7)
-	var words := {
-		CLEAN: [tr("Clean"), FishCatalog.art(str(Crafting.clean_rules().get("meal", "junk_fish_meal")), 16), Color("8fd3ff"), tr("Cut a fish into Fish Meal and its parts, or take a treasure apart.")],
-		"trip": [tr("For trips"), HudIcons.icon("hook"), Color("feae34"), tr("Bait, gear and charms that work by themselves on a trip or on the road.")],
-		"food": [tr("Food"), HudIcons.icon("eat"), Color("63c74d"), tr("Snacks and drinks that give energy back.")],
-		"sell": [tr("To sell"), HudIcons.icon("market"), Color("b55088"), tr("Worth more made than what goes into them.")],
-	}
-	var list := []
-	var start := ""
-	for kind in words:
-		var ready := _ready_in(kind)
-		if start == "" and ready > 0:
-			start = kind   # the first tab with something he can make now
-		var w: Array = words[kind]
-		list.append({"id": kind, "icon": w[1], "text": w[0], "color": w[2], "badge": str(ready) if ready > 0 else "", "about": {"title": w[0], "text": w[3]}})
-	_frame.show_tabs(list, start)
+		out.append(UiParts.paragraph(on, 7, Color("b5e6ff")))
+	return out
 
 
-## How many things he can make now in a tab.
+## How many things he can make now in a slice.
 func _ready_in(kind: String) -> int:
 	if kind == CLEAN:
 		return (1 if Crafting.can_clean(_save, _bag) else 0) + (0 if Crafting.apartable(_bag).is_empty() else 1)
 	return _recipes(kind).filter(func(r): return Crafting.known(_save).has(r) and Crafting.can_make(_save, _bag, r, at)).size()
 
 
-## A tab's recipes: what he can make now, then the ones he knows, then the
+## A slice's recipes: what he can make now, then the ones he knows, then the
 ## rest, greyed out with why (Deovandski, on #507).
 func _recipes(kind: String) -> Array:
 	var known := Crafting.known(_save)
@@ -125,10 +107,13 @@ func _recipes(kind: String) -> Array:
 	return out
 
 
-func _fill(kind: String, body: VBoxContainer) -> void:
+func fill(kind: String, body: VBoxContainer) -> void:
+	if note != "" and _worth > 0:
+		body.add_child(Money.text(tr("Worth %s"), [_worth], 7, Color("ffd166")))
+	var energy := int(_save.play.get("energy", 0))
+	body.add_child(UiParts.paragraph(tr_n("%d energy bar left", "%d energy bars left", energy) % energy, 7, Color("63c74d") if energy > 0 else Color("f6757a")))
 	if kind == CLEAN:
 		var apart := Crafting.apartable(_bag)
-		_counter.show_things([FishCatalog.art(str(Crafting.clean_rules().get("meal", "junk_fish_meal")), 16)] + Crafting.cleanable(_bag).map(func(p): return FishCatalog.art(str(p.item), 16)))
 		_add_clean(body)
 		if not apart.is_empty():   # issue #960: only while he carries one
 			body.add_child(ShopFrame.rule())
@@ -136,7 +121,6 @@ func _fill(kind: String, body: VBoxContainer) -> void:
 		return
 	var known := Crafting.known(_save)
 	var recipes := _recipes(kind)
-	_counter.show_things(recipes.map(func(r): return FishCatalog.art(_picture_of(r), 16)))
 	for i in recipes.size():
 		if i > 0:
 			body.add_child(ShopFrame.rule())
@@ -238,7 +222,6 @@ func _take_apart(piece: Dictionary) -> void:
 	var made := Crafting.take_apart(_save, _bag, piece)
 	if made.is_empty():
 		return
-	get_node("/root/SaveManager").save_local()
 	Sound.play("pack")
 	var names := []
 	var value := 0
@@ -247,12 +230,11 @@ func _take_apart(piece: Dictionary) -> void:
 		names.append(tr(str(Junk.entry(str(it.item)).get("name", it.item))))
 		value += int(it.value)
 		packed = packed and bool(it.packed)
-	_note = tr("Sinoi took the %s apart: %s.") % [name, ", ".join(names)]
+	var said := tr("Sinoi took the %s apart: %s.") % [name, ", ".join(names)]
 	if not packed:
-		_note += " " + tr("Not all of it fit in the backpack: the rest is in his hands.")
-	_note_color = Color("ffd166")
-	_note_value = value
-	_build()
+		said += " " + tr("Not all of it fit in the backpack: the rest is in his hands.")
+	_worth = value
+	deal(said)
 
 
 func _clean(piece: Dictionary) -> void:
@@ -261,11 +243,12 @@ func _clean(piece: Dictionary) -> void:
 	var spent := Crafting.start_clean(_save, _bag, piece)
 	if spent.is_empty():
 		return
-	if str(spent.get("outcome", "")) != "" and _outcome == "":
-		_outcome = str(spent.outcome)
+	if str(spent.get("outcome", "")) != "" and outcome == "":
+		outcome = str(spent.outcome)
 	var fish_data: Dictionary = spent.fish
 	get_node("/root/SaveManager").save_local()
 	Sound.play("pack")
+	bare(true)
 	_run = LandGameRun.new()
 	_run.stage_top = 18.0
 	add_child(_run)
@@ -281,13 +264,12 @@ func _done_clean(fish_data: Dictionary, won: bool) -> void:
 	await get_tree().create_timer(1.0).timeout
 	_run.queue_free()
 	_run = null
-	_note = clean_words(fish_data, made)
-	_note_color = Color("ffd166") if won else Color("f6757a")
-	_note_value = int(made.value)
-	if _outcome == "threat" or _outcome == "lost":
-		close()
+	if outcome == "threat" or outcome == "lost":
+		leave()
 		return
-	_build()
+	bare(false)
+	_worth = int(made.value)
+	deal(clean_words(fish_data, made), Color("ffd166") if won else Color("f6757a"))
 
 
 ## The line after a cleaning ("Sinoi cleaned the Sanbi: Fish Meal, Sanbi
@@ -355,11 +337,12 @@ func _craft(r: Dictionary) -> void:
 	var spent := Crafting.start(_save, _bag, r, at)
 	if spent.is_empty():
 		return
-	if str(spent.get("outcome", "")) != "" and _outcome == "":
-		_outcome = str(spent.outcome)
+	if str(spent.get("outcome", "")) != "" and outcome == "":
+		outcome = str(spent.outcome)
 	_spent = int(spent.get("spent", 0))
 	get_node("/root/SaveManager").save_local()
 	Sound.play("pack")
+	bare(true)
 	_run = LandGameRun.new()
 	_run.stage_top = 18.0
 	add_child(_run)
@@ -375,14 +358,13 @@ func _done(r: Dictionary, won: bool) -> void:
 	await get_tree().create_timer(1.0).timeout
 	_run.queue_free()
 	_run = null
-	_note = result_words(r, made)
-	_note_color = Color("ffd166") if won else Color("f6757a")
-	_note_value = int(made.value)
 	# A new day came while he crafted, and it brought trouble: on to it.
-	if _outcome == "threat" or _outcome == "lost":
-		close()
+	if outcome == "threat" or outcome == "lost":
+		leave()
 		return
-	_build()
+	bare(false)
+	_worth = int(made.value)
+	deal(result_words(r, made), Color("ffd166") if won else Color("f6757a"))
 
 
 ## The line after a craft ("Sinoi made a Braided Rope (Great).").

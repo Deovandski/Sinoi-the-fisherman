@@ -87,7 +87,7 @@ func _ready() -> void:
 	column.add_child(top)
 	if not Market.after_trip:
 		top.add_child(UiParts.back_button(tr("< Map") if _only.is_empty() else tr("< Back"), _to_map))
-	var title := UiParts.line(MarketMenu.title(Market.section if not _only.is_empty() else "", _place), 10, Color("f3e3b3"))
+	var title := UiParts.line(MarketMenu.section_title(Market.section if not _only.is_empty() else "", _place), 10, Color("f3e3b3"))
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
@@ -977,7 +977,7 @@ func _shown_after_deal(out: Dictionary, had: Dictionary, bought: Array) -> void:
 ## Home or an inn (issue #126).
 func _on_sleep() -> void:
 	SaveManager.save_local()
-	InnScreen.go_to_bed(self)
+	SleepMenu.go_to_bed(self)
 
 
 func _to_map() -> void:

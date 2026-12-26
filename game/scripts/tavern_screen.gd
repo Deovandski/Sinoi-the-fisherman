@@ -1,7 +1,7 @@
 class_name TavernScreen
 extends Control
-## The tavern (issues #744, #743, #742; Tavern): its games, from the inn
-## screen's Tavern tab. The ones played for a prize are on one tab and the ones
+## The tavern (issues #744, #743, #742; Tavern): its games, from the inn's
+## wheel (SleepMenu). The ones played for a prize are on one tab and the ones
 ## that ask for a stake on another (ShopFrame, white paper chapter 16). Play
 ## plays it right here (a LandGameRun), once a night, won or lost, and a card
 ## says how it went. Back goes to the inn.
@@ -132,4 +132,5 @@ func go_back() -> bool:
 
 
 func _to_inn() -> void:
-	get_tree().change_scene_to_file(InnScreen.SCENE)
+	SleepMenu.reopen = SleepMenu.TAVERN
+	get_tree().change_scene_to_file(SleepMenu.MAP)

@@ -1,4 +1,5 @@
-extends Control
+class_name SharkMenu
+extends WheelMenu
 ## The loan shark (issue #85; Deovandski, 2026-12-03). One works every
 ## region, unnamed: a private lender, or someone from one of the factions,
 ## not a faction of his own (issue #268; his placeholder sprite isn't tied to
@@ -9,89 +10,97 @@ extends Control
 ## gives Sinoi someone else's face for a few nights so the days late stop
 ## counting, though every gel makes the sharks angrier. Late loans fill the
 ## danger bar, and the sharks may go for Sinoi's daughter Itanema.
-## He's the picture, with what he says under him, and his business is on tabs
-## (ShopFrame, white paper chapter 16): the loan, the Fake Skin and the deals
-## for another shark's debt, each only while there is one. A controller starts
-## on paying him back, else on the tab, never on signing in blood.
+## He's in the middle of his wheel (WheelMenu), with what he says on the sign,
+## and his business around him: the loan, the Fake Skin and the deals for
+## another shark's debt, the last two faded while there's nothing in them. In
+## the loan's dialog a controller starts on paying him back, else on the X,
+## never on signing in blood.
+##
+##   SharkMenu.open(self, "Sanbi").closed.connect(func(): ...)
 
 const LOAN := "loan"
 const GEL := "gel"
 const DEALS := "deals"
 
-var _save: Dictionary
-var _place := ""
 var _region := ""
-var _frame: ShopFrame
-var _danger: DangerBar
 var _called_off := false   # every shark just paid: the threat is over (issue #274)
 
 
+static func open(from: Node, at: String, pin := Callable()) -> SharkMenu:
+	var menu := SharkMenu.new()
+	menu.place = at
+	menu._region = Market.region(at)
+	menu.sign_lines = 5
+	return put(menu, from, pin) as SharkMenu
+
+
 func _ready() -> void:
-	theme = UiTheme.build()
-	_save = get_node("/root/SaveManager").data
-	_place = str(_save.get("location", Travel.start()))
-	_region = Market.region(_place)
+	super._ready()
 	if Loans.threatened(_save):   # they've threatened Itanema: her music (issue #434)
 		Sound.music("trouble")
-	_frame = ShopFrame.new(tr("Loan shark"), tr("< Map"), func(): get_tree().change_scene_to_file("res://scenes/play_map.tscn"), Color("e43b44"), Color("1c1220"))
-	_frame.careful = [LOAN, GEL, DEALS]
-	_frame.fill = _fill
-	add_child(_frame)
-	# Him, flipping a pearl, at twice the size: each region has its own (issue #273).
-	_frame.picture(SheetArt.new(Loans.shark_sprite(_region), "idle"))
-	_danger = DangerBar.new()
-	add_child(_danger)
-	_build()
 
 
-## His card right below the header, under the performance counter while it's on.
-func _process(_delta: float) -> void:
-	var counter := TopRight.counter_size(self)
-	var y := TopRight.header_bottom(get_tree(), 18.0) + (counter.y + TopRight.GAP if counter.y > 0.0 else 0.0)
-	if _danger != null and not is_equal_approx(_danger.offset_top, y):
-		_danger.place_at(y)
+func leave() -> void:
+	Sound.music_for("world")   # the map's again
+	super.leave()
 
 
-func pad_first() -> Control:
-	return _frame.first()
+func title() -> String:
+	return tr("Loan shark")
 
 
-## What he says, and the tabs.
-func _build() -> void:
-	_danger.refresh(_save)
-	_frame.clear_side()
+func options() -> Array:
+	var gel_off := ""
+	if Loans.threatened(_save):
+		gel_off = tr("A new face won't help any more.")
+	elif Loans.shark_total(_save) <= 0:
+		gel_off = tr("Only of use while he owes a loan shark.")
+	var deals := Loans.deals_offered(_save, _region).size()
+	return [
+		{"id": LOAN, "icon": HudIcons.icon("shark"), "name": tr("Loan"), "about": func() -> Dictionary: return Explainers.place("shark")},
+		# Fake Skin (the World Lore's nari gel, issue #268): only worth it while
+		# he owes a shark somewhere (and no use once they've threatened Itanema).
+		{"id": GEL, "icon": HudIcons.icon("rakuja_gel"), "name": tr("Fake Skin"), "off": gel_off, "about": func() -> Dictionary: return {"title": tr("Fake Skin (nari gel)"), "text": _gel_text()}},
+		# Deals (issue #680): he takes over another shark's debt, for less.
+		{"id": DEALS, "icon": HudIcons.icon("barter"), "name": tr("Deals"), "count": str(deals) if deals > 0 else "", "off": "" if deals > 0 else tr("No other shark's debt to take over."), "about": func() -> Dictionary: return {"title": tr("Deals"), "text": _deal_text()}},
+	]
+
+
+## Him, flipping a pearl: each region has its own (issue #273).
+func middle(id: String) -> Control:
+	return SheetArt.new(Loans.shark_sprite(_region), "idle", 1.0) if id == "" else null
+
+
+## What he says.
+func words(_id: String) -> Array:
 	var owed := Loans.shark_owed(_save, _region)
+	var out := []
 	if _called_off:
-		_frame.say(tr("Paid in full. \"A pleasure doing business. Give your girl our best.\" The threat is over."), Color("63c74d"))
+		out.append(UiParts.paragraph(tr("Paid in full. \"A pleasure doing business. Give your girl our best.\" The threat is over."), 8, Color("63c74d")))
 	elif Loans.threatened(_save):
 		# They threaten Itanema (issue #274): every shark loan is due.
 		var left := Loans.threat_days_left(_save)
-		_frame.say(tr("\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\"") % VrakiDate.text(Loans.threat_due(_save)), Color("ff6b6b"))
-		_frame.say(tr_n("%d day left.", "%d days left.", left) % left if left > 0 else tr("Today is the last day."), Color("c0cbdc"), 7)
+		out.append(UiParts.paragraph(tr("\"Sweet girl you have. Sleeps like a stone. Pay us everything by %s, or next time we take her.\"") % VrakiDate.text(Loans.threat_due(_save)), 8, Color("ff6b6b")))
+		out.append(UiParts.paragraph(tr_n("%d day left.", "%d days left.", left) % left if left > 0 else tr("Today is the last day."), 7, Color("c0cbdc")))
 	# Organized (issue #680): one debt, and every shark collects it.
 	if Loans.united(_save):
-		_frame.say(tr("\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""), Color("ff6b6b"))
-	elif owed <= 0 and not Loans.threatened(_save):
-		_frame.say(tr("\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""), Color("eef6fa"))
-	var list := []
-	if owed > 0 or _lends():
-		list.append({"id": LOAN, "icon": HudIcons.icon("shark"), "text": tr("Loan"), "color": Color("ff8f5a")})
-	# Fake Skin (the World Lore's nari gel, issue #268): only worth it while he
-	# owes a shark somewhere (and no use once they've threatened Itanema).
-	if Loans.shark_total(_save) > 0 and not Loans.threatened(_save):
-		list.append({"id": GEL, "icon": HudIcons.icon("rakuja_gel"), "text": tr("Fake Skin"), "color": Color("e08fc0")})
-	# Deals (issue #680): he takes over another shark's debt, for less.
-	var deals := Loans.deals_offered(_save, _region).size()
-	if deals > 0:
-		list.append({"id": DEALS, "icon": HudIcons.icon("barter"), "text": tr("Deals"), "badge": str(deals)})
-	_frame.show_tabs(list)
+		out.append(UiParts.paragraph(tr("\"We talked, the lot of us. It's one debt now, and every one of us collects it. No more deals, no more loans.\""), 8, Color("ff6b6b")))
+	elif owed <= 0 and not Loans.threatened(_save) and not _called_off:
+		out.append(UiParts.paragraph(tr("\"Need pearls? No questions, no shares. Sign in blood and they're yours.\""), 8, Color("eef6fa")))
+	elif owed > 0 and not Loans.threatened(_save):
+		out.append(Money.text(tr("You owe him %s"), [owed], 8, Color("ffd166"), false))
+	return out
+
+
+func careful(_id: String) -> bool:
+	return true
 
 
 func _lends() -> bool:
 	return not Loans.threatened(_save) and not Loans.united(_save)
 
 
-func _fill(id: String, body: VBoxContainer) -> void:
+func fill(id: String, body: VBoxContainer) -> void:
 	match id:
 		LOAN:
 			_loan(body)
@@ -137,52 +146,54 @@ func _loan(body: VBoxContainer) -> void:
 
 
 func _gel(body: VBoxContainer) -> void:
-	body.add_child(UiParts.line(tr("Fake Skin (nari gel)"), 9, Color("e08fc0")))
-	body.add_child(UiParts.paragraph(tr_n("A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", Loans.gel_days()) % Loans.gel_days(), 7, Color("c0cbdc")))
+	body.add_child(UiParts.paragraph(_gel_text(), 7, Color("c0cbdc")))
 	var gel := Money.button(tr("Buy Fake Skin: %s"), [Loans.gel_price()], _buy_gel)
 	gel.disabled = not Loans.can_buy_gel(_save)
 	body.add_child(gel)
 
 
 func _deals(body: VBoxContainer) -> void:
-	var off := roundi((1.0 - float(Loans.config().get("sharks", {}).get("deal", {}).get("discount", 0.8))) * 100.0)
-	body.add_child(UiParts.paragraph(tr("\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\"") % [off, int(Loans.config().get("sharks", {}).get("days", 30))], 7, Color("eef6fa")))
+	body.add_child(UiParts.paragraph(_deal_text(), 7, Color("eef6fa")))
 	for other in Loans.deals_offered(_save, _region):
 		body.add_child(Money.button(tr("Take over %s's debt: you owe %s") % [Loans.region_name(str(other)), "%s"], [Loans.deal_price(_save, str(other))], _deal.bind(str(other)), 7))
 
 
+func _gel_text() -> String:
+	return tr_n("A nari gel that gives Sinoi someone else's face for %d night: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", "A nari gel that gives Sinoi someone else's face for %d nights: the days late stop counting. Every gel makes the sharks angrier, and when the danger is high they find him anyway.", Loans.gel_days()) % Loans.gel_days()
+
+
+func _deal_text() -> String:
+	var less := roundi((1.0 - float(Loans.config().get("sharks", {}).get("deal", {}).get("discount", 0.8))) * 100.0)
+	return tr("\"Owe one of the others? I'll square it with him. He takes %d%% less from me, and you owe me instead, %d days from today.\"") % [less, int(Loans.config().get("sharks", {}).get("days", 30))]
+
+
 func _borrow(amount: int) -> void:
 	if Loans.borrow_shark(_save, _region, amount):
-		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_build()
+		deal("")
 
 
 func _deal(other: String) -> void:
 	if Loans.make_deal(_save, _region, other) > 0:
-		get_node("/root/SaveManager").save_local()
 		Sound.play("coins")
-		_build()
+		deal("")
 
 
 func _pay() -> void:
 	var was_threatened := Loans.threatened(_save)
 	if Loans.pay_shark(_save, _region) > 0:
 		_called_off = was_threatened and not Loans.threatened(_save)
-		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
-		_build()
+		deal("")
 
 
 func _buy_time() -> void:
 	if Loans.buy_time(_save, _region) > 0:
-		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
-		_build()
+		deal("")
 
 
 func _buy_gel() -> void:
 	if Loans.buy_gel(_save):
-		get_node("/root/SaveManager").save_local()
 		Sound.play("coin")
-		_build()
+		deal("")

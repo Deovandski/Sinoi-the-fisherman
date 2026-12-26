@@ -22,10 +22,7 @@ func _ready() -> void:
 		["water_test", "debug", "screen"],   # Read the water, over and over (issue #1068)
 		["scenery_test", "debug", "screen"],   # Background & Day/Night Cycle (issue #824)
 		["play_map", "main", "screen"],
-		["shark", "play_map", "screen"],
-		["style_shop", "play_map", "screen"],
 		["market", "play_map", "screen"],
-		["inn", "play_map", "screen"],
 		["itanema", "itanema", "screen"],   # back skips to the warning first (issue #152)
 		["journal", "debug", "screen"],
 		["sinoi", "play_map", "screen"],

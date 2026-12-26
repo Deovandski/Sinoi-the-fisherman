@@ -634,6 +634,9 @@ msgstr "Eine Kette oder ein Armband, das jemand im Wasser verloren hat."
 msgid "A new Egua takes his old one in part payment."
 msgstr "Beim Kauf einer neuen Egua wird die alte angerechnet."
 
+msgid "A new face won't help any more."
+msgstr ""
+
 msgid "A new game"
 msgstr "Ein neues Spiel"
 
@@ -4908,9 +4911,6 @@ msgstr "Alles durchsuchen"
 msgid "Go to sleep"
 msgstr "Geh schlafen"
 
-msgid "Go to the tavern"
-msgstr "In die Schenke"
-
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "Reise zu diesem Ort. Dreh die Rolle, um zu wählen wie: der Sammelwagen des Königreichs (oder das Sammelboot auf See) zum normalen Fahrpreis, zu Fuß gratis, aber langsamer, ein Privatwagen mit Koje und Begleitschutz oder, mit einem Egua, reiten. Manchmal bieten Händler eine Gratisfahrt an. Der Fahrpreis zählt jeden Kreis auf dem Weg."
 
@@ -7618,6 +7618,9 @@ msgstr "Keine Legende rechtzeitig gelandet."
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr "Noch keine Looks gekauft. Schneider verkaufen sie in den meisten Städten, und hier tauchen sie dann auf."
 
+msgid "No other shark's debt to take over."
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "Noch keine Bilder. Mach eins auf der Seite eines Fischs im Tagebuch, mit der Kamera."
 
@@ -8189,6 +8192,9 @@ msgstr "Nur Fische kann man wegwerfen"
 #, c-format
 msgid "only in %s"
 msgstr "nur in %s"
+
+msgid "Only of use while he owes a loan shark."
+msgstr ""
 
 msgid "Onto the disc!"
 msgstr "Auf die Scheibe!"
@@ -9109,10 +9115,6 @@ msgstr "Standard wiederherstellen"
 
 msgid "Rest until dusk"
 msgstr "Bis zur Dämmerung ausruhen"
-
-#, c-format
-msgid "Rest until dusk: %s"
-msgstr "Bis zur Dämmerung ruhen: %s"
 
 msgid "Restaurant"
 msgstr "Restaurant"
@@ -10446,9 +10448,6 @@ msgstr "Schlafen"
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "Schlaf eine Nacht: zu Hause in Sanbi, in einem Gasthaus oder unterwegs."
 
-msgid "Sleep at home (free)"
-msgstr "Zu Hause schlafen (gratis)"
-
 msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
 msgstr "Hier schlafen, um den Tag zu beenden und die Energie aufzufüllen. Bessere Zimmer kosten mehr und bringen mehr."
 
@@ -10832,10 +10831,6 @@ msgstr "Heute Nacht an ihrem Lagerfeuer bleiben"
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
 msgstr ""
-
-#, c-format
-msgid "Stay: %s"
-msgstr "Übernachtung: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"

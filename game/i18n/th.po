@@ -633,6 +633,9 @@ msgstr "สร้อยคอหรือกำไลที่ใครทำห
 msgid "A new Egua takes his old one in part payment."
 msgstr "ซื้อเอกัวตัวใหม่ เอาตัวเก่ามาหักเป็นส่วนหนึ่งของราคาได้"
 
+msgid "A new face won't help any more."
+msgstr ""
+
 msgid "A new game"
 msgstr "เกมใหม่"
 
@@ -4864,9 +4867,6 @@ msgstr "ค้นให้หมด"
 msgid "Go to sleep"
 msgstr "เข้านอน"
 
-msgid "Go to the tavern"
-msgstr "ไปที่โรงเหล้า"
-
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "ไปที่นี่ หมุนรอกเพื่อเลือกวิธี: เกวียนรวมของอาณาจักร (หรือเรือรวมในทะเล) ด้วยค่าโดยสารปกติ เดินฟรีแต่ช้ากว่า เกวียนส่วนตัวที่มีเตียงและผู้คุ้มกัน หรือถ้ามีเอกัวก็ขี่ไป บางครั้งพ่อค้าจะเสนอให้นั่งฟรี ค่าโดยสารนับทุกวงระหว่างทาง"
 
@@ -7565,6 +7565,9 @@ msgstr "ไม่ได้ปลาในตำนานทันเวลา"
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr "ยังไม่ได้ซื้อหน้าตาใหม่เลย ช่างตัดเสื้อมีขายในเมืองส่วนใหญ่ ซื้อแล้วจะมาอยู่ที่นี่"
 
+msgid "No other shark's debt to take over."
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "ยังไม่มีรูปเลย ถ่ายสักรูปจากหน้าของปลาในบันทึกการตกปลาด้วยกล้อง"
 
@@ -8133,6 +8136,9 @@ msgstr "ทิ้งได้แค่ปลา"
 #, c-format
 msgid "only in %s"
 msgstr "เฉพาะที่%s"
+
+msgid "Only of use while he owes a loan shark."
+msgstr ""
 
 msgid "Onto the disc!"
 msgstr "ขึ้นจาน!"
@@ -9051,10 +9057,6 @@ msgstr "คืนค่าเริ่มต้น"
 
 msgid "Rest until dusk"
 msgstr "พักจนถึงพลบค่ำ"
-
-#, c-format
-msgid "Rest until dusk: %s"
-msgstr "พักจนถึงพลบค่ำ: %s"
 
 msgid "Restaurant"
 msgstr "ร้านอาหาร"
@@ -10381,9 +10383,6 @@ msgstr "นอน"
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "นอนสักคืน: ที่บ้านในซันบี ที่โรงเตี๊ยม หรือระหว่างทาง"
 
-msgid "Sleep at home (free)"
-msgstr "นอนที่บ้าน (ฟรี)"
-
 msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
 msgstr "นอนที่นี่เพื่อจบวันและเติมพลังให้เต็ม ห้องที่ดีกว่าแพงกว่าและให้มากกว่า"
 
@@ -10766,10 +10765,6 @@ msgstr "ค้างที่กองไฟของพวกเขาคืน
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
 msgstr ""
-
-#, c-format
-msgid "Stay: %s"
-msgstr "ที่พัก: %s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"

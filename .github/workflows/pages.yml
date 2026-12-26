@@ -243,11 +243,15 @@ jobs:
           ~/godot/godot --headless --path game res://tests/radial_menu.tscn 2>&1 | tee /tmp/radialmenu.log
           ! grep -q "SCRIPT ERROR" /tmp/radialmenu.log
           grep -q "RADIAL MENU OK" /tmp/radialmenu.log
+          # The other places on a wheel: the loan shark, home, craft, the restaurant, the tailor, the beds.
+          ~/godot/godot --headless --path game res://tests/wheel_menus.tscn 2>&1 | tee /tmp/wheelmenus.log
+          ! grep -q "SCRIPT ERROR" /tmp/wheelmenus.log
+          grep -q "WHEEL MENUS OK" /tmp/wheelmenus.log
           # From one view of a town into another and back out, in every hand (issue #1123).
           ~/godot/godot --headless --path game res://tests/inside_views.tscn 2>&1 | tee /tmp/insideviews.log
           ! grep -q "SCRIPT ERROR" /tmp/insideviews.log
           grep -q "INSIDE OK" /tmp/insideviews.log
-          # The shops, home and the embassy on their shared shape, with a controller.
+          # The shops and the embassy on their shared shape, with a controller.
           ~/godot/godot --headless --path game res://tests/shop_tabs.tscn 2>&1 | tee /tmp/shoptabs.log
           ! grep -q "SCRIPT ERROR" /tmp/shoptabs.log
           grep -q "SHOP TABS OK" /tmp/shoptabs.log

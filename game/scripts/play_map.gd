@@ -421,6 +421,8 @@ func _ready() -> void:
 	MarketMenu.reopen = false
 	if not market:
 		MarketMenu.left_by = ""
+	var sleep := SleepMenu.reopen   # a trip's end, or back from the tavern
+	SleepMenu.reopen = ""
 	if market and not DayLedger.due():
 		market = false
 		_open_market_menu.call_deferred()
@@ -443,11 +445,17 @@ func _ready() -> void:
 	# Back from fishing or the road: the end of trip card. And the day in
 	# review (#937) after a night with no bedtime scene (he collapsed). The
 	# rest of the news comes as they close.
-	DayReviewCard.show_due(self, SaveManager.data, func():
+	var cards := DayReviewCard.show_due.bind(self, SaveManager.data, func():
 		if market:
 			_open_market_menu.call_deferred()
 		else:
 			_news())
+	if sleep != "":   # straight to bed: the night's own cards tell the trip (DayLedger.take_due)
+		(func():
+			open_sleep(sleep)
+			(TopPanel.find(get_tree()) as SleepMenu).closed.connect(func(): cards.call_deferred())).call_deferred()
+	else:
+		cards.call()
 
 
 ## What's new as the map opens, one thing at a time: the Half-Cruro guild's
@@ -895,11 +903,11 @@ func _refocus() -> void:
 
 
 func _take_focus() -> void:
-	if _zooming or not _on_buttons():
-		return
+	if _zooming or not _on_buttons() or TopPanel.covers(self):
+		return   # a panel over it keeps the focus (a deal in a wheel builds the pop-up again)
 	if _tab == "place":
 		set_tab("place")
-	elif strip_on() and _tab == "world" and not TopPanel.covers(self):
+	elif strip_on() and _tab == "world":
 		get_viewport().gui_release_focus()
 
 
@@ -1335,11 +1343,15 @@ func open_service(id: String) -> void:
 		"science":
 			_open_science()
 		"inn":
-			InnScreen.go_to_bed(self)
+			SleepMenu.go_to_bed(self)
+		"shark":
+			_around_pin(SharkMenu.open(self, _selected, _pin_of(id)))
+		"styles":
+			_around_pin(TailorMenu.open(self, _selected, _pin_of(id)))
 		"embassy":
 			_go_to_embassy()
 		_:
-			var scenes := {"barter": "barter", "shark": "shark", "styles": "style_shop", "festival": "festival", "lighthouse": "lighthouse", "fish_balls": "fish_balls", "prayer": "prayer", "roundie": "roundie"}
+			var scenes := {"barter": "barter", "festival": "festival", "lighthouse": "lighthouse", "fish_balls": "fish_balls", "prayer": "prayer", "roundie": "roundie"}
 			if scenes.has(id):
 				get_tree().change_scene_to_file("res://scenes/%s.tscn" % scenes[id])
 
@@ -1365,32 +1377,41 @@ func _open_desk(desk := "") -> void:
 		_build_popup())
 
 
-## Home in Sanbi (issue #729): Itanema playing with her doll, the toys to
-## give her, and bed. Closing it shows how the gifts left her.
-func _open_home() -> void:
-	var h := HomePanel.open(self)
-	h.closed.connect(func():
-		_refresh_status()
-		_refresh_pack_count()
-		_build_popup())
+## Where a service's pin is on the screen, for the wheel that opens around it
+## (WheelMenu); INF when his town isn't showing.
+func _pin_of(id: String) -> Callable:
+	return func() -> Vector2: return _city.pin_spot(id) if city_on() else Vector2.INF
 
 
-## The Market's menu over the map, a wheel around its pin (RadialMenu). Closing it shows
-## his energy, purse and backpack as a meal left them.
-func _open_market_menu() -> void:
-	# Around its pin, when his town shows.
-	var menu := MarketMenu.open(self, _selected, func() -> Vector2: return _city.pin_spot("market") if city_on() else Vector2.INF)
+## A wheel is open around a pin: the town's card steps aside, and every deal
+## shows on the map behind it, his energy, purse, warnings and backpack.
+func _around_pin(menu: WheelMenu) -> void:
 	_city.hush(true)
 	menu.tree_exiting.connect(_city.hush.bind(false))
-	menu.closed.connect(func():
-		_refresh_status()
-		_refresh_pack_count()
-		_build_popup()
-		_place_popup.call_deferred())
+	for deal in [menu.changed, menu.closed]:
+		deal.connect(func():
+			_refresh_status()
+			_refresh_pack_count()
+			_build_popup()
+			_place_popup.call_deferred())
 
 
-## The town's restaurant over the map (issue #712). Closing it shows his
-## energy, purse and backpack as the meal left them.
+## Home in Sanbi (issue #729): Itanema playing with her doll, the toys to
+## give her, and bed.
+func _open_home() -> void:
+	_around_pin(HomePanel.open(self, _pin_of("home")))
+
+
+## The Market, a wheel of its shops.
+func _open_market_menu() -> void:
+	_around_pin(MarketMenu.open(self, _selected, _pin_of("market")))
+
+
+## Where he sleeps (SleepMenu.go_to_bed), `start` the slice it starts on.
+func open_sleep(start := "") -> void:
+	_around_pin(SleepMenu.open(self, "", _pin_of("inn" if not Inn.at_home(SaveManager.data) else "home"), start))
+
+
 ## The intro quest line's card due now (issue #887; IntroCard): Zico's gift
 ## once the first three quests are done, and "What to do next?" at the end
 ## (issue #840). A card due after a step done at Home shows there instead.
@@ -1417,7 +1438,7 @@ func _open_sinoi(id: String) -> void:
 ## embassy for what he stored with Forway. Nothing for the inn's buff.
 func _sinoi_actions(id: String) -> Array:
 	var here := str(SaveManager.data.get("location", ""))
-	var sleep := [tr("Sleep"), func(): InnScreen.go_to_bed(self)]
+	var sleep := [tr("Sleep"), func(): SleepMenu.go_to_bed(self)]
 	match id:
 		"energy":
 			var out := [sleep]
@@ -1436,27 +1457,17 @@ func _sinoi_actions(id: String) -> Array:
 
 
 func _open_restaurant() -> void:
-	var r := RestaurantPanel.open(self, _selected)
-	r.closed.connect(func():
-		_refresh_status()
-		_refresh_pack_count()
-		_build_popup()
-		_place_popup.call_deferred())
+	_around_pin(RestaurantPanel.open(self, _selected, _pin_of("eat")))
 
 
-## The craft bench over the map (issue #351). Closing it shows his energy
-## and backpack as the crafts left them.
+## The craft bench over the map (issue #351).
 func _open_craft() -> void:
 	var where := tr("At home in %s.") % tr(_selected) if Inn.at_home(SaveManager.data) else tr("In %s.") % tr(_selected)
-	var bench := CraftPanel.open(self, where, "town")
-	bench.closed.connect(func(outcome: String):
-		if outcome == "threat" or outcome == "lost":
-			get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
-			return
-		_refresh_status()
-		_refresh_pack_count()
-		_build_popup()
-		_place_popup.call_deferred())
+	var bench := CraftPanel.open(self, where, "town", _pin_of("craft"))
+	bench.closed.connect(func():
+		if bench.outcome == "threat" or bench.outcome == "lost":
+			get_tree().change_scene_to_file(Trip.scene_after_sleep(bench.outcome)))
+	_around_pin(bench)
 
 
 ## A place's button: its icon with a word under it ("Trader", "Sleep";
@@ -1914,7 +1925,7 @@ func _on_fishing_chosen(place: String, fishing: Dictionary) -> void:
 		_box.add_child(_small(tr("Sinoi is out of energy. Sleep first.")))
 		var sleep := Button.new()
 		sleep.text = tr("Sleep")
-		sleep.pressed.connect(func(): InnScreen.go_to_bed(self))
+		sleep.pressed.connect(func(): SleepMenu.go_to_bed(self))
 		_box.add_child(sleep)
 	else:
 		_box.add_child(Money.text(tr("A trip costs %s; you have %s."), [Trip.fee_for(place, fishing), int(SaveManager.data.get("pearls", 0))], 7, Color("d7e6ec")))
@@ -2001,7 +2012,7 @@ func _enter_pin(pin: Dictionary) -> void:
 			_in_city = false
 			select_place(str(pin.leads[0]))
 		"inn":
-			InnScreen.first = str(pin.tier)
+			SleepMenu.first = str(pin.tier)
 			open_service("inn")
 		"embassy":
 			if str(pin.part) != "":

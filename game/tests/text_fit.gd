@@ -393,60 +393,6 @@ func _popups(code: String, name: String, screen: Node) -> void:
 					screen.call("go_on")
 					await _frames()
 					_check(code, "true_king › line %d" % (i + 2), screen)
-		"style_shop":
-			# The two tailors with the most kinds of look (issue #1070).
-			for at in ["Forway", "Flatland"]:
-				screen.set("_place", at)
-				screen.call("_build")
-				await _frames()
-				_check(code, "style_shop › " + at, screen)
-				await _shop_tabs(code, "style_shop › " + at, screen)
-		"inn":
-			# Away from home, with the lore's names and their levels (issue
-			# #360): Freeish has the longest, and all four tiers.
-			if screen.has_method("_build"):
-				var was := str(save.location)
-				save.location = "Freeish"
-				screen.call("_build")
-				await _frames()
-				_check(code, "inn › Freeish", screen)
-				await _shop_tabs(code, "inn › Freeish", screen)
-				save.location = was
-			# The craft bench (issue #351), with the longest result line.
-			var bench := CraftPanel.open(screen, TranslationServer.translate("At the inn."))
-			await _frames()
-			bench.set("_note", CraftPanel.result_words(Crafting.recipe("braided_rope"), {"won": true, "quality": 3, "value": 6, "packed": true}) + " " + CraftPanel.result_words(Crafting.recipe("white_ink"), {"won": true, "quality": 2, "value": 11, "packed": false}))
-			bench.set("_note_value", 11)
-			bench.call("_build")
-			bench.set("at", "deck")   # issue #753: the longest "only by a fire" lines
-			bench.call("_build")
-			await _popup(code, "inn › Craft", bench)
-			# Nothing known yet: every recipe greyed out, with why.
-			var seen_before: Array = (save.play.craft_seen as Array).duplicate()
-			save.play.craft_seen = []
-			await _popup(code, "inn › Craft, nothing known", CraftPanel.open(screen, TranslationServer.translate("At the inn.")))
-			save.play.craft_seen = seen_before
-			# Clean the Catch (issue #745): a fish to clean, Prime, and the
-			# longest cleaning line.
-			var bag_before: Variant = (save.play.backpack as Dictionary).duplicate(true) if save.play.has("backpack") else null
-			var cbag := Bags.backpack(save.play)
-			for f in ["botoruka", "tainhamu"]:
-				var cp := cbag.add_to_hand(f, 0, {"fish": f, "value": 40, "quality": 3, "size_cm": 80})
-				cbag.place(cp, cbag.first_fit(cp))
-			for t in ["junk_pearl_ring", "junk_jewelry"]:   # Take It Apart (issue #960)
-				var tp := cbag.add_to_hand(t, 0, {"fish": t, "junk": true, "value": 50})
-				cbag.place(tp, cbag.first_fit(tp))
-			save.play.backpack = cbag.to_dict()
-			var clean_bench := CraftPanel.open(screen, TranslationServer.translate("At the inn."))
-			await _frames()
-			clean_bench.set("_note", CraftPanel.clean_words({"fish": "botoruka"}, {"won": true, "packed": false, "items": [{"item": "junk_fish_meal"}, {"item": "junk_somebodys_false_teeth"}, {"item": "junk_botoruka_frills"}]}))
-			clean_bench.set("_note_value", 44)
-			clean_bench.call("_build")
-			await _popup(code, "inn › Craft › Clean the Catch", clean_bench)
-			if bag_before == null:
-				save.play.erase("backpack")
-			else:
-				save.play.backpack = bag_before
 		"boat_chart":
 			# The chart with the most zones and the longest names: Triangle,
 			# Otherside Strait picked, so its lore line shows (issue #432).
@@ -679,12 +625,10 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				var pack := food_bag.add_to_hand(Food.PREFIX + "finger_cake_pack", 0, {"left": 2})
 				food_bag.place(pack, food_bag.first_fit(pack))
 				save.play.backpack = food_bag.to_dict()
-				var meal := RestaurantPanel.open(screen, "Waterfall")
-				await _frames()
-				meal.set("_note", TranslationServer.translate("The %s goes in his backpack, for the next fishing trip.") % TranslationServer.translate("Finger Cake Pack"))
-				meal.call("_build")
-				await _popup(code, "play_map › Waterfall's restaurant", meal)
-				await _popup(code, "play_map › Freeish's restaurant", RestaurantPanel.open(screen, "Freeish"))
+				await _wheel(code, "play_map › Waterfall's restaurant", RestaurantPanel.open(screen, "Waterfall"),
+					TranslationServer.translate("The %s goes in his backpack, for the next fishing trip.") % TranslationServer.translate("Finger Cake Pack"))
+				await _wheel(code, "play_map › Freeish's restaurant", RestaurantPanel.open(screen, "Freeish"))
+				await _wheels(code, screen, save)
 				# Itanema's panel and Forway's toy store (issue #839), sad, owed,
 				# a gift on its way and the note after sending one.
 				var keep_her: Variant = (ItanemaCare.state(save) as Dictionary).duplicate(true)
@@ -710,11 +654,8 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				toy_bag.place(sp, toy_bag.first_fit(sp))
 				save.play.backpack = toy_bag.to_dict()
 				HomeTank.state(save).fish = [{"item": "sanbi", "data": {"fish": "sanbi", "value": 5}}, {"item": "karkoi" + FishCatalog.YOUNG_SUFFIX, "data": {"fish": "karkoi", "young": true, "value": 2}}]
-				var home := HomePanel.open(screen)
-				await _frames()
-				home.set("_note", TranslationServer.translate("She hugs the %s. Happier: +%d.") % [TranslationServer.translate("Tolerideme rag doll"), 35])
-				home.call("_build")
-				await _popup(code, "play_map › Home in Sanbi", home)
+				await _wheel(code, "play_map › Home in Sanbi", HomePanel.open(screen),
+					TranslationServer.translate("She hugs the %s. Happier: +%d.") % [TranslationServer.translate("Tolerideme rag doll"), 35])
 				# The intro quest line's cards (issue #887): Zico, Itanema's Finger Cakes, the end.
 				for card in ["zico", "cakes", "end"]:
 					await _popup(code, "play_map › intro card " + card, IntroCard.open(screen, card))
@@ -850,6 +791,79 @@ func _embassy(code: String, screen: Node, save: Dictionary) -> void:
 	await _popup(code, "embassy › Forrday", EmbassyDesk.open(screen))
 	save.clear()
 	save.merge(keep)
+
+
+## The places that are wheels (WheelMenu): the tailor, the loan shark, the beds
+## and the craft bench.
+func _wheels(code: String, screen: Node, save: Dictionary) -> void:
+	var was: Dictionary = save.duplicate(true)
+	# The two tailors with the most kinds of look, and one with a single kind.
+	for at in ["Forway", "Flatland", "Sundeath"]:
+		await _wheel(code, "play_map › %s's tailor" % at, TailorMenu.open(screen, at))
+	# A shark who lends, one he owes (late, with a deal for another's debt),
+	# and the threat.
+	Loans.loans(save).sharks = {}
+	await _wheel(code, "play_map › loan shark", SharkMenu.open(screen, "Sanbi"))
+	save.pearls = 300
+	Loans.borrow_shark(save, Market.region("Sanbi"), Loans.shark_amounts()[0])
+	Loans.borrow_shark(save, Market.region("Forway"), Loans.shark_amounts()[0])
+	await _wheel(code, "play_map › loan shark, owed", SharkMenu.open(screen, "Sanbi"))
+	# Away from home, with the lore's names and their levels (issue #360):
+	# Freeish has the longest, and all four tiers. Then home, by day.
+	for at in ["Freeish", "Sanbi"]:
+		save.location = at
+		await _wheel(code, "play_map › sleep in " + at, SleepMenu.open(screen))
+		if at == "Freeish":
+			await _wheel(code, "play_map › Freeish's beds", SleepMenu.open(screen, SleepMenu.BEDS))
+	# The craft bench (issue #351) with the longest result line; on a deck,
+	# with the longest "only by a fire" lines (issue #753); and with nothing
+	# known yet, every recipe greyed out with why.
+	var inn := TranslationServer.translate("At the inn.")
+	await _wheel(code, "play_map › Craft", CraftPanel.open(screen, inn, "deck"),
+		CraftPanel.result_words(Crafting.recipe("braided_rope"), {"won": true, "quality": 3, "value": 6, "packed": true}) + " " + CraftPanel.result_words(Crafting.recipe("white_ink"), {"won": true, "quality": 2, "value": 11, "packed": false}))
+	save.play.craft_seen = []
+	await _wheel(code, "play_map › Craft, nothing known", CraftPanel.open(screen, inn))
+	# Clean the Catch (issue #745): a fish to clean, Prime, the longest
+	# cleaning line, and Take It Apart (issue #960).
+	var bag := Bags.backpack(save.play)
+	for f in ["botoruka", "tainhamu"]:
+		var p := bag.add_to_hand(f, 0, {"fish": f, "value": 40, "quality": 3, "size_cm": 80})
+		bag.place(p, bag.first_fit(p))
+	for t in ["junk_pearl_ring", "junk_jewelry"]:
+		var p := bag.add_to_hand(t, 0, {"fish": t, "junk": true, "value": 50})
+		bag.place(p, bag.first_fit(p))
+	save.play.backpack = bag.to_dict()
+	await _wheel(code, "play_map › Craft, a catch to clean", CraftPanel.open(screen, inn),
+		CraftPanel.clean_words({"fish": "botoruka"}, {"won": true, "packed": false, "items": [{"item": "junk_fish_meal"}, {"item": "junk_somebodys_false_teeth"}, {"item": "junk_botoruka_frills"}]}))
+	for key in was:
+		save[key] = was[key]
+
+
+## A wheel: each slice picked, with its sign and its middle, and each dialog
+## in it, with `note` on top as after a deal.
+func _wheel(code: String, label: String, menu: WheelMenu, note := "") -> void:
+	while not menu.wheel._wheel.scale.is_equal_approx(Vector2.ONE):
+		await get_tree().process_frame   # it grows out of its pin
+	await _frames()
+	_check(code, label, menu)
+	for id in menu.wheel.options.map(func(o): return str(o.id)):
+		if menu.dialog == null:
+			menu.wheel.pick(menu.wheel.index(id), true)
+			await _frames()
+			_check(code, "%s › %s" % [label, id], menu)
+			if menu is SleepMenu or menu is HomePanel and id == "bed" or RadialMenu.off(menu.wheel.options[menu.wheel.index(id)]) != "":
+				continue
+			menu.show_dialog(id)
+		if note != "":
+			menu.note = note
+			menu.dialog.refill()
+		await _frames()
+		_check(code, "%s › %s's dialog" % [label, id], menu)
+		menu.dialog.close()
+		await _frames()
+	if is_instance_valid(menu) and not menu.is_queued_for_deletion():
+		menu.queue_free()
+		await get_tree().process_frame
 
 
 ## Every other tab of a shop (ShopFrame, issue #1070).

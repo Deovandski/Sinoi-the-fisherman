@@ -1,88 +1,57 @@
 class_name RestaurantPanel
-extends Control
+extends WheelMenu
 ## A town's restaurant (issue #712): the dishes it serves from the World
 ## Lore (Food.menu), each with its price and the energy it gives back. Eat
-## one here, or take a snack away in the backpack for a fishing trip. Back
-## closes it.
+## one here, or take a snack away in the backpack for a fishing trip: the two
+## halves of its wheel (WheelMenu), with the cook in the middle.
 ##
 ##   var place := RestaurantPanel.open(self, "Sanbi")
 ##   place.closed.connect(func(): ...)
 
-signal closed
-
-## Its two tabs (ShopFrame, issue #1070).
 const HERE := "here"
 const AWAY := "away"
 
-var place := ""
-var _save: Dictionary
-var _bag: Backpack
-var _frame: ShopFrame
-var _counter: CounterArt
-var _note := ""
-var _note_color := Color("ffd166")
 
-
-static func open(from: Node, at: String) -> RestaurantPanel:
+static func open(from: Node, at: String, pin := Callable()) -> RestaurantPanel:
 	var panel := RestaurantPanel.new()
 	panel.place = at
-	var host: Node = from.get_tree().current_scene if from.get_tree().current_scene != null else from.get_tree().root
-	host.add_child(panel)
-	return panel
+	return put(panel, from, pin) as RestaurantPanel
 
 
-func _ready() -> void:
-	add_to_group("closes_on_back")   # back closes it (BackNav, issue #108)
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	theme = UiTheme.build()
-	_save = get_node("/root/SaveManager").data
-	_bag = Bags.backpack(_save.play)
-	_frame = ShopFrame.new(tr("Restaurant"), tr("< Back"), close)
-	_frame.fill = _fill
-	add_child(_frame)
-	_counter = CounterArt.new(Styles.cook_sheet(place))
-	_frame.picture(_counter)
-	move_to_front()
-	_build()
+func title() -> String:
+	return tr("Restaurant")
 
 
-func close() -> void:
-	get_node("/root/SaveManager").save_local()
-	closed.emit()
-	queue_free()
-
-
-func pad_first() -> Control:
-	return _frame.first()
-
-
-func _build() -> void:
-	_frame.clear_side()
-	var energy := int(_save.play.get("energy", 0))
-	if _note != "":
-		_frame.say(_note, _note_color)
-	else:
-		_frame.say(tr("Eat here for energy now, or take a snack for the next fishing trip."), Color("c0cbdc"), 7)
-	_frame.say(tr("Energy: %d%%.") % Battery.percent(Battery.fraction_of(_save)), Color("63c74d") if energy > 0 else Color("f6757a"), 7)
+func options() -> Array:
 	var list := []
 	if not _dishes(HERE).is_empty():
-		list.append({"id": HERE, "icon": HudIcons.icon("eat"), "text": tr("Eat here"), "color": Color("feae34"), "about": {"title": tr("Eat here"), "text": tr("Eaten on the spot: his energy back now.")}})
+		list.append({"id": HERE, "icon": HudIcons.icon("eat"), "name": tr("Eat here"), "about": func() -> Dictionary: return {"title": tr("Eat here"), "text": tr("Eaten on the spot: his energy back now.")}})
 	if not _dishes(AWAY).is_empty():
-		list.append({"id": AWAY, "icon": HudIcons.icon("backpack"), "text": tr("Take away"), "color": Color("63c74d"), "about": {"title": tr("Take away"), "text": tr("Goes in the backpack, to eat on a fishing trip.")}})
+		list.append({"id": AWAY, "icon": HudIcons.icon("backpack"), "name": tr("Take away"), "about": func() -> Dictionary: return {"title": tr("Take away"), "text": tr("Goes in the backpack, to eat on a fishing trip.")}})
 	# Full of energy already, he came for the road.
-	var full := _dishes(HERE).all(func(d): return Food.why_not(_save, _bag, d, false) != "")
-	_frame.show_tabs(list, AWAY if full else HERE)
+	if not _starts.has("") and list.size() > 1 and _dishes(HERE).all(func(d): return Food.why_not(_save, _bag, d, false) != ""):
+		_starts[""] = AWAY
+	return list
 
 
-## The dishes of a tab: eaten here, or taken away.
+func middle(id: String) -> Control:
+	return SheetArt.new(Styles.cook_sheet(place), "cook", 1.0) if id == "" else null
+
+
+func words(_id: String) -> Array:
+	var energy := int(_save.play.get("energy", 0))
+	return [UiParts.paragraph(tr("Eat here for energy now, or take a snack for the next fishing trip."), 7, Color("c0cbdc")),
+		UiParts.paragraph(tr("Energy: %d%%.") % Battery.percent(Battery.fraction_of(_save)), 7, Color("63c74d") if energy > 0 else Color("f6757a"))]
+
+
+## The dishes of a half: eaten here, or taken away.
 func _dishes(kind: String) -> Array:
 	return Food.menu(place).filter(func(d): return bool(d.get("take", false)) if kind == AWAY else int(d.get("uses", 1)) <= 1)
 
 
-func _fill(kind: String, body: VBoxContainer) -> void:
+func fill(kind: String, body: VBoxContainer) -> void:
 	var dishes := _dishes(kind)
-	_counter.show_things(dishes.map(func(d): return Food.icon(d)))
+	body.add_child(UiParts.paragraph(tr("Energy: %d%%.") % Battery.percent(Battery.fraction_of(_save)), 7, Color("9fc3d6")))
 	if kind == AWAY:
 		var pack := Food.refillable(_bag, place)
 		if not pack.is_empty():
@@ -138,10 +107,7 @@ func _eat(d: Dictionary) -> void:
 	if bars < 0:
 		return
 	Sound.play("coins")
-	_note = tr("Sinoi eats the %s: +%d%% energy.") % [tr(str(d.name)), Battery.share(bars, _save)]
-	_note_color = Color("63c74d")
-	get_node("/root/SaveManager").save_local()
-	_build()
+	deal(tr("Sinoi eats the %s: +%d%% energy.") % [tr(str(d.name)), Battery.share(bars, _save)], Color("63c74d"))
 	# Word of a legend over the meal (#728).
 	if RumourCard.from_town(self, _save, place, int(_save.play.get("day", 1)), "meal", tr("A rumour over a meal"), Callable()):
 		get_node("/root/SaveManager").save_local()
@@ -151,17 +117,11 @@ func _take(d: Dictionary) -> void:
 	if not Food.take_away(_save, _bag, d):
 		return
 	Sound.play("pack")
-	_note = tr("The %s goes in his backpack, for the next fishing trip.") % tr(str(d.name))
-	_note_color = Color("ffd166")
-	get_node("/root/SaveManager").save_local()
-	_build()
+	deal(tr("The %s goes in his backpack, for the next fishing trip.") % tr(str(d.name)))
 
 
 func _refill(piece: Dictionary) -> void:
 	if not Food.refill(_save, _bag, piece):
 		return
 	Sound.play("coins")
-	_note = tr("Refilled.")
-	_note_color = Color("ffd166")
-	get_node("/root/SaveManager").save_local()
-	_build()
+	deal(tr("Refilled."))

@@ -633,6 +633,9 @@ msgstr "有人掉进水里的项链或手镯。"
 msgid "A new Egua takes his old one in part payment."
 msgstr "买新的埃瓜时，旧的可以抵一部分钱。"
 
+msgid "A new face won't help any more."
+msgstr ""
+
 msgid "A new game"
 msgstr "新游戏"
 
@@ -4864,9 +4867,6 @@ msgstr "全部翻一遍"
 msgid "Go to sleep"
 msgstr "去睡觉"
 
-msgid "Go to the tavern"
-msgstr "去酒馆"
-
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
 msgstr "去这个地方。转动卷轴选择方式：王国的公共马车（海上是公共船）付普通车费，步行免费但更慢，私人马车有铺位和护卫，有埃瓜的话可以骑它。有时商人会免费捎他一程。车费按路上每一格计算。"
 
@@ -7565,6 +7565,9 @@ msgstr "没能及时钓到传说鱼。"
 msgid "No looks bought yet. Tailors sell them in most towns, and they show up here."
 msgstr "还没买过样式。大多数城镇的裁缝都有卖，买了就会出现在这里。"
 
+msgid "No other shark's debt to take over."
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "还没有照片。在日志里鱼的页面用相机拍一张。"
 
@@ -8133,6 +8136,9 @@ msgstr "只能扔掉鱼"
 #, c-format
 msgid "only in %s"
 msgstr "仅在%s"
+
+msgid "Only of use while he owes a loan shark."
+msgstr ""
 
 msgid "Onto the disc!"
 msgstr "到盘上去！"
@@ -9051,10 +9057,6 @@ msgstr "恢复默认"
 
 msgid "Rest until dusk"
 msgstr "休息到黄昏"
-
-#, c-format
-msgid "Rest until dusk: %s"
-msgstr "休息到黄昏：%s"
 
 msgid "Restaurant"
 msgstr "餐馆"
@@ -10381,9 +10383,6 @@ msgstr "睡觉"
 msgid "Sleep a night: at home in Sanbi, at an inn, or on the road."
 msgstr "睡一晚：在桑比的家、旅店或路上。"
 
-msgid "Sleep at home (free)"
-msgstr "在家睡（免费）"
-
 msgid "Sleep here to end the day and fill your energy. Better rooms cost more and give more."
 msgstr "在这里睡觉，结束这一天并补满体力。房间越好越贵，效果也越好。"
 
@@ -10766,10 +10765,6 @@ msgstr "今晚留在他们的篝火旁"
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
 msgstr ""
-
-#, c-format
-msgid "Stay: %s"
-msgstr "住宿：%s"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"

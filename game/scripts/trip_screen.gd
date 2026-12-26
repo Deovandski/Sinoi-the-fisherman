@@ -1815,7 +1815,7 @@ func _to_restaurant() -> void:
 func _sleep() -> void:
 	Trip.end(_save)
 	SaveManager.save_local()
-	InnScreen.go_to_bed(self)
+	SleepMenu.go_to_bed(self)
 
 
 ## Back (BackNav, issue #108): does nothing while a fish is on the line, so a

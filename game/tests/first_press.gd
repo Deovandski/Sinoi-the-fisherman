@@ -3,8 +3,7 @@ extends Node
 ## white paper chapter 15). Opens every scene in res://scenes for a
 ## controller, wide and upright, and checks what a player meets there:
 ## - the focus is on something already, and never on the way out while the
-##   screen has anything else to press (Forway's window and a loan shark may:
-##   signing for a loan by accident is worse, SAFE);
+##   screen has anything else to press;
 ## - the button strip covers nothing that can be pressed;
 ## - it lists Back only where B does something, and Move only with more than
 ##   one thing to move between.
@@ -13,8 +12,6 @@ extends Node
 ##   ... -- market,inn                                                  # only those, with what's on them
 
 const SIZES := [Vector2i(1280, 800), Vector2i(540, 960)]
-## Where starting on the way out is the safe choice.
-const SAFE := ["shark"]
 
 var _failures := 0
 var _pad: Node
@@ -71,7 +68,7 @@ func _open(id: String, size: Vector2i, tell: bool) -> void:
 		print("%s: starts on %s\n  can reach: %s\n  strip: %s" % [where, _name(focus), ", ".join(all.map(_name)), _prompts.shown])
 	if not _pad._fighting() and not _pad._waits(scope):
 		_check(focus != null or all.is_empty(), "%s: something has the focus" % where)
-		_check(focus == null or not _pad.leaves(focus) or others.is_empty() or id in SAFE, "%s: the first press doesn't leave (%s)" % [where, _name(focus)])
+		_check(focus == null or not _pad.leaves(focus) or others.is_empty(), "%s: the first press doesn't leave (%s)" % [where, _name(focus)])
 		_check(focus == null or not _name(focus).begins_with("Borrow"), "%s: nor signs a loan" % where)
 	var strip: Array = _prompts.shown.map(func(e): return e[0])
 	var bar: Control = _prompts._bar

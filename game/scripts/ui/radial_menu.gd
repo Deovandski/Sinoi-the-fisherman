@@ -13,8 +13,11 @@ extends Control
 ##   wheel.chosen.connect(func(id): …)
 ##   wheel.dismissed.connect(close)
 ##
-## An option can also have "badge" (a small picture on its corner) and "glow"
-## (true: "press this", like Glow).
+## An option can also have "badge" (a small picture on its corner), "count" (a
+## number there instead), "price" (in pearls, shown in the picture's place),
+## "glow" (true: "press this", like Glow) and "off" (why it can't be taken now:
+## it's faded, and taking it only emits `refused`), and "short" (what to call it
+## where its name doesn't fit).
 ##
 ## - Controller: the left stick points at a slice, A takes it. Or as in ARK:
 ##   keep A held from the press that opened the wheel, point, and let go. The
@@ -25,14 +28,20 @@ extends Control
 ##   one, and lifting takes it; lifted in the middle or outside, nothing. A hold
 ##   explains, a tap outside closes.
 ##
+## With `look_first` (a wheel whose middle shows the picked option: the beds),
+## a press on a slice that isn't lit only lights it; a second one, there or on
+## the middle, takes it. A mouse has it lit already.
+##
 ## It fills its parent's room and stays wholly inside it, as near the point as
-## it can. Whoever opens it is the panel (closes_on_back, close()): MarketMenu.
+## it can. Whoever opens it is the panel (closes_on_back, close()): WheelMenu.
 
 signal chosen(id: String)
+signal refused(id: String)
+signal picked(id: String)  # "" when nothing is
 signal dismissed()
 signal laid_out()          # `centre` and `rim` are set
 
-const HUB := 35.0          # the open middle's radius
+const HUB := 35.0          # the open middle's radius, unless `hub` says
 const MOST := 104.0        # the wheel's radius where there's room
 const MARGIN := 4.0        # the picked slice comes out 3, and its outline
 const HOLD := 0.45
@@ -40,16 +49,23 @@ const SLOP := 6.0
 const GROW := 0.16
 const CLOSER := -3         # between a name's lines
 const INK := Color("0f1622")
+const BREAKS := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE   # a Label's
 const DIRS := {"ui_left": Vector2.LEFT, "ui_right": Vector2.RIGHT, "ui_up": Vector2.UP, "ui_down": Vector2.DOWN}
 
 var options: Array = []
 var around := Callable()
 var middle: Control
 var start := ""            # the option a controller starts on ("": the first)
+var hub := HUB
+var look_first := false
+var spare := Vector2.ZERO  # room to leave beside it on a wide screen (x), over or under it on an upright one (y)
+var still := false         # there at once, not growing out of the point
 
 var at := -1               # the picked option, or -1
 var rim := MOST
 var centre := Vector2.ZERO # of the wheel, on this control
+static var _measured := {}
+var _want_hub := HUB
 var _wheel := Control.new()
 var _ring := ColorRect.new()
 var _slots: Array[Control] = []
@@ -60,6 +76,7 @@ var _stick_free := false   # it rested since the wheel opened: one still held fr
 var _press := Vector2.INF
 var _hold := -1.0
 var _held := false
+var _was_at := -1          # what was lit before the press
 var _laid := Vector2.ZERO
 var _t := 0.0
 
@@ -74,15 +91,14 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	_want_hub = hub
 	_wheel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_wheel)
 	var back := Panel.new()   # behind the names, and the middle's ground
 	back.name = "Ground"
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wheel.add_child(back)
-	if middle != null:
-		middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_wheel.add_child(middle)
+	set_middle(middle)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/radial_menu.gdshader")
 	_ring.material = m
@@ -99,9 +115,30 @@ func _ready() -> void:
 		at = maxi(index(start), 0)
 	_show_picked()
 	_from_press = _buttons() and Input.is_action_pressed("ui_accept")
-	if not AccessSettings.calm:
+	if not AccessSettings.calm and not still:
 		_wheel.scale = Vector2(0.2, 0.2)
 		create_tween().tween_property(_wheel, "scale", Vector2.ONE, GROW).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+## What sits in the open middle, instead of what did. The ring covers what's
+## wider than it.
+func set_middle(art: Control) -> void:
+	if middle != null and middle != art and middle.get_parent() == _wheel:
+		_wheel.remove_child(middle)
+	middle = art
+	if art == null or not _wheel.is_inside_tree():
+		return
+	if art.get_parent() != _wheel:
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_wheel.add_child(art)
+	_wheel.move_child(art, 1)   # on the ground, under the ring
+	_place_middle()
+
+
+func _place_middle() -> void:
+	if middle != null:
+		middle.size = middle.get_combined_minimum_size()
+		middle.position = ((_wheel.size - middle.size) / 2.0).round()
 
 
 func index(id: String) -> int:
@@ -113,13 +150,18 @@ func _slot(o: Dictionary) -> Control:
 	var slot := Control.new()
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slot.set_meta("option", str(o.id))
-	var pic := TextureRect.new()
+	var pic: Control
+	if o.has("price"):
+		pic = Money.new(int(o.price), 8, Color("ffd166"))
+		(pic as Money).interactive = false
+	else:
+		pic = TextureRect.new()
+		(pic as TextureRect).texture = o.icon
 	pic.name = "Picture"
-	pic.texture = o.icon
 	pic.size = pic.get_combined_minimum_size()
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slot.add_child(pic)
-	var words := UiParts.paragraph(str(o.name).replace("-", "-\u200b"))   # a long word may break at its hyphen
+	var words := UiParts.paragraph(str(o.name))
 	words.name = "Name"
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -133,7 +175,18 @@ func _slot(o: Dictionary) -> Control:
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		badge.set_meta("badge", true)
 		pic.add_child(badge)
+	elif str(o.get("count", "")) != "":
+		var count := CountTag.new(str(o.count))
+		count.position = Vector2(pic.size.x - 4.0, -2.0)
+		pic.add_child(count)
+	if off(o) != "":
+		slot.modulate.a = 0.45
 	return slot
+
+
+## Why `o` can't be taken now ("": it can).
+static func off(o: Dictionary) -> String:
+	return str(o.get("off", ""))
 
 
 # --- Where everything goes ---------------------------------------------------------------
@@ -142,10 +195,16 @@ func _lay_out() -> void:
 	if _slots.is_empty() or size == _laid or size.x < 40.0 or size.y < 40.0:
 		return
 	_laid = size
-	rim = floorf(clampf(minf(size.x, size.y) / 2.0 - MARGIN, HUB + 20.0, MOST))
+	rim = floorf(clampf(minf(size.x, size.y) / 2.0 - MARGIN, _want_hub + 20.0, MOST))
 	var from := _around()
 	var room := Rect2(Vector2.ZERO, size).grow(-(rim + MARGIN))
 	centre = from.clamp(room.position, room.end.max(room.position)).round() if from.is_finite() else (size / 2.0).round()
+	# Room left for words on one side: over by as little as it takes.
+	var axis := Vector2.AXIS_X if ScreenFit.landscape(size) else Vector2.AXIS_Y
+	var out := rim + MARGIN + spare[axis]
+	if spare[axis] > 0.0 and maxf(centre[axis], size[axis] - centre[axis]) < out:
+		var far := size[axis] - out
+		centre[axis] = maxf(far, room.position[axis]) if centre[axis] <= size[axis] / 2.0 else minf(out, room.end[axis])
 	var half := Vector2.ONE * (rim + MARGIN)
 	_wheel.position = centre - half
 	_wheel.size = half * 2.0
@@ -153,7 +212,6 @@ func _lay_out() -> void:
 	_ring.size = _wheel.size
 	var m := _ring.material as ShaderMaterial
 	m.set_shader_parameter("px", _ring.size)
-	m.set_shader_parameter("hub", HUB)
 	m.set_shader_parameter("rim", rim)
 	var back := _wheel.get_node("Ground") as Panel
 	var style := StyleBoxFlat.new()
@@ -162,10 +220,9 @@ func _lay_out() -> void:
 	back.add_theme_stylebox_override("panel", style)
 	back.position = half - Vector2(rim, rim)
 	back.size = Vector2(rim, rim) * 2.0
-	if middle != null:
-		middle.size = middle.get_combined_minimum_size()
-		middle.position = (half - middle.size / 2.0).round()
+	_place_middle()
 	_place_names(half)
+	m.set_shader_parameter("hub", hub)
 	laid_out.emit()
 
 
@@ -181,40 +238,73 @@ func way(i: int) -> Vector2:
 	return Vector2.UP.rotated(TAU * i / options.size())
 
 
-## The names all at one size, the biggest that fits every slice.
+## The names all at one size, the biggest that fits every slice; on a small
+## screen the middle gives way for a long one, and one that still doesn't fit
+## is said the option's shorter way.
 func _place_names(half: Vector2) -> void:
 	var big := 9 if AccessSettings.large_text else 8
-	for font_size in range(big, FitLabel.MIN_SIZE - 1, -1):
-		var places := []
+	hub = _want_hub
+	for i in _slots.size():
+		_say(i, str(options[i].name))
+		var pic := _slots[i].get_node("Picture") as Control
+		pic.size = pic.get_combined_minimum_size()   # a price knows its font only now
+	if not _fits_at(FitLabel.MIN_SIZE):
+		while hub > minf(HUB, _want_hub) and not _fits_at(FitLabel.MIN_SIZE):
+			hub = maxf(hub - 3.0, minf(HUB, _want_hub))
 		for i in _slots.size():
-			places.append(place(i, font_size))
-		if font_size > FitLabel.MIN_SIZE and places.any(func(p): return not p.fits):
+			if options[i].has("short") and not place(i, FitLabel.MIN_SIZE).fits:
+				_say(i, str(options[i].short))
+	for font_size in range(big, FitLabel.MIN_SIZE - 1, -1):
+		if font_size > FitLabel.MIN_SIZE and not _fits_at(font_size):
 			continue
+		var places := range(_slots.size()).map(func(i): return place(i, font_size))
 		for i in _slots.size():
 			var pic := _slots[i].get_node("Picture") as Control
 			var words := _slots[i].get_node("Name") as Label
 			words.add_theme_font_size_override("font_size", font_size)
-			words.size = (places[i].name as Rect2).size
+			for k in 2:   # the second time it knows how tall it is at that width
+				words.size = (places[i].name as Rect2).size
+				words.get_line_count()
+				words.update_minimum_size()
 			words.position = (half + (places[i].name as Rect2).position).round()
 			pic.position = (half + (places[i].picture as Vector2) - pic.size / 2.0).round()
 		return
 
 
+func _fits_at(font_size: int) -> bool:
+	return range(_slots.size()).all(func(i): return place(i, font_size).fits)
+
+
+## A long word may break at its hyphen or its slash.
+func _say(i: int, words: String) -> void:
+	(_slots[i].get_node("Name") as Label).text = words.replace("-", "-\u200b").replace("/", "/\u200b")
+
+
+## Whether option `id` goes by its shorter name here.
+func shortened(id: String) -> bool:
+	var i := index(id)
+	return i >= 0 and options[i].has("short") and (_slots[i].get_node("Name") as Label).text == str(options[i].short).replace("-", "-\u200b").replace("/", "/\u200b") and options[i].short != options[i].name
+
+
 ## Where option `i`'s name and picture go at a font size, from the wheel's
-## middle: {"name": Rect2, "picture": its middle, "fits"}. The name takes one
+## middle: {"name": Rect2, "picture": its middle, "fits"} (with a little room
+## round it, but at the smallest size). The name takes one
 ## line if it can, else two (three at the smallest size), and is on the outer
 ## side of the picture, where a slice is wider. Of the places with room, the
 ## one nearest the slice's middle.
 func place(i: int, font_size: int) -> Dictionary:
 	var words := _slots[i].get_node("Name") as Label
 	var font := words.get_theme_font("font")
-	var mid := way(i) * (HUB + rim) / 2.0
+	var mid := way(i) * (hub + rim) / 2.0
 	var over := way(i).y < -0.5
+	var priced: bool = options[i].has("price")
+	var pic_wide := maxf((_slots[i].get_node("Picture") as Control).size.x, 12.0) if priced else 12.0
 	var out := {}
 	for lines in range(1, 4 if font_size == FitLabel.MIN_SIZE else 3):
 		var need := wrapped(words.text, font, font_size, lines)
+		var good := need + 8.0   # off the border on both sides, where there's room for it
 		var tall := (font_size + 2.0) * lines
-		var pic := Vector2(12.0, 13.0 if lines < 3 else 10.0)
+		var pic := Vector2(pic_wide, 13.0 if lines < 3 or priced else 10.0)
 		var widest := -1.0
 		var nearest := INF
 		for y in range(-int(rim), int(rim - tall - pic.y)):
@@ -223,9 +313,9 @@ func place(i: int, font_size: int) -> Dictionary:
 			var b := _across(i, name_y + tall)
 			var row := Vector2(maxf(a.x, b.x), minf(a.y, b.y))
 			var wide := row.y - row.x
-			if wide < minf(need, widest):
+			if wide < minf(good, widest):
 				continue
-			var clear := minf(need / 2.0 + 4.0, wide / 2.0)   # off the border, with room to spare
+			var clear := minf(need / 2.0 + 4.0, wide / 2.0)
 			var x := clampf(mid.x, row.x + clear, row.y - clear)
 			# The picture stays in the slice too, off the name's middle if it has to.
 			var c := _across(i, y + tall if over else float(y))
@@ -233,28 +323,36 @@ func place(i: int, font_size: int) -> Dictionary:
 			var pic_row := Vector2(maxf(c.x, d.x), minf(c.y, d.y))
 			if pic_row.y - pic_row.x < pic.x:
 				continue
-			var far := absf(y + (tall + pic.y) / 2.0 - mid.y)
-			if wide < need and wide <= widest or wide >= need and widest >= need and far >= nearest:
+			var far := Vector2(x, y + (tall + pic.y) / 2.0).distance_to(mid)
+			if wide < good and wide <= widest or wide >= good and widest >= good and far >= nearest:
 				continue
 			widest = wide
 			nearest = far
-			out = {"fits": wide >= need, "name": Rect2(x - need / 2.0, name_y, need, tall),
+			out = {"fits": wide >= need + (4.0 if font_size > FitLabel.MIN_SIZE else 0.0), "name": Rect2(x - need / 2.0, name_y, need, tall),
 				"picture": Vector2(clampf(x, pic_row.x + pic.x / 2.0, pic_row.y - pic.x / 2.0), y + (tall + pic.y / 2.0 if over else pic.y / 2.0))}
 		if out.get("fits", false):
 			return out
 	return out if not out.is_empty() else {"fits": false, "name": Rect2(mid - Vector2(20, 0), Vector2(40, 8)), "picture": mid - Vector2(0, 7)}
 
 
-## The narrowest `text` can be on so many lines.
+## The narrowest `text` can be on so many lines (measured once: a wheel asks
+## the same again and again).
 static func wrapped(text: String, font: Font, font_size: int, lines: int) -> float:
+	var key := "%d|%d|%d|%s" % [font.get_instance_id(), font_size, lines, text]
+	if not _measured.has(key):
+		_measured[key] = _wrapped(text, font, font_size, lines)
+	return _measured[key]
+
+
+static func _wrapped(text: String, font: Font, font_size: int, lines: int) -> float:
 	var whole := ceilf(FitLabel.widest_line(text, font, font_size)) + 1.0
 	if lines == 1:
 		return whole
 	var one := font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).y
-	var w := ceilf(FitLabel.widest_word(text.replace("\u200b", " "), font, font_size)) + 1.0
-	while w < whole and font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, font_size).y > one * (lines + 0.5):
+	var w := ceilf(FitLabel.widest_word(text.replace("\u200b", " "), font, font_size))
+	while w < whole and font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w, font_size, -1, BREAKS).y > one * (lines + 0.5):
 		w += 1.0
-	return w
+	return w + 1.0   # a Label breaks a touch sooner
 
 
 ## Option `i`'s slice at height `y` from the wheel's middle: from x to x, inside
@@ -276,9 +374,9 @@ func _across(i: int, y: float) -> Vector2:
 			x.x = maxf(x.x, least / b.y)
 		else:
 			x.y = minf(x.y, least / b.y)
-	var hub := HUB + INSIDE
-	if absf(y) < hub:
-		var h := sqrt(hub * hub - y * y)
+	var inner := hub + INSIDE
+	if absf(y) < inner:
+		var h := sqrt(inner * inner - y * y)
 		if -h - x.x > x.y - h:
 			x.y = minf(x.y, -h)
 		else:
@@ -289,7 +387,7 @@ func _across(i: int, y: float) -> Vector2:
 ## The option at a point of this control; -1 in the middle and off the wheel.
 func hit(p: Vector2) -> int:
 	var d := p - centre
-	return toward(d) if d.length() >= HUB and d.length() <= rim + MARGIN else -1
+	return toward(d) if d.length() >= hub and d.length() <= rim + MARGIN else -1
 
 
 ## The option that way.
@@ -310,11 +408,15 @@ func pick(i: int, quiet := false) -> void:
 	if i >= 0 and not quiet:
 		Sound.play("tick")
 	_show_picked()
+	picked.emit(str(options[i].id) if i >= 0 else "")
 
 
 func take() -> void:
 	if at < 0:
 		pick(maxi(index(start), 0))
+		return
+	if off(options[at]) != "":
+		refused.emit(str(options[at].id))
 		return
 	Sound.play("ui_tap")
 	chosen.emit(str(options[at].id))
@@ -381,8 +483,9 @@ func _gui_input(event: InputEvent) -> void:
 		if event.pressed:
 			_press = event.position
 			_held = false
+			_was_at = at
 			_hold = HOLD if hit(_press) >= 0 else -1.0
-			pick(hit(_press))
+			_light(_press)
 		else:
 			_let_go(event.position)
 		accept_event()
@@ -391,8 +494,15 @@ func _gui_input(event: InputEvent) -> void:
 			_hold = -1.0
 		if not _held:
 			_pointed = true
-			pick(hit(event.position))
+			_light(event.position)
 		accept_event()
+
+
+## Lights the slice at `p`. Off every slice nothing is, but for a wheel whose
+## middle shows the picked one.
+func _light(p: Vector2) -> void:
+	if hit(p) >= 0 or not look_first:
+		pick(hit(p))
 
 
 func _let_go(p: Vector2) -> void:
@@ -402,7 +512,12 @@ func _let_go(p: Vector2) -> void:
 	if _held or not was.is_finite():
 		return
 	if hit(p) >= 0 and on_wheel(was):
+		var lit := hit(p) == _was_at
 		pick(hit(p), true)
+		if lit or not look_first:
+			take()
+	elif look_first and _was_at >= 0 and p.distance_to(centre) < hub and was.distance_to(centre) < hub:
+		pick(_was_at, true)
 		take()
 	elif not on_wheel(was) and not on_wheel(p):
 		dismissed.emit()
@@ -440,3 +555,20 @@ func step(dir: Vector2) -> void:
 	# Straight across, either way is as short: on round clockwise.
 	if absf(turn) >= TAU / options.size() * 0.5 + 0.01:
 		pick(posmod(at + (1 if turn > 0.0 or absf(turn) > PI - 0.01 else -1), options.size()))
+
+
+## A little number on a slice's picture.
+class CountTag extends Control:
+	var _text := ""
+
+	func _init(text: String) -> void:
+		name = "Count"
+		_text = text
+		size = Vector2(maxi(NoticeChips.text_width(text) + 4, 9), 9)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		draw_rect(r.grow_individual(-1, 0, -1, 0), Color("63c74d"))
+		draw_rect(r.grow_individual(0, -1, 0, -1), Color("63c74d"))
+		NoticeChips.draw_glyphs(self, _text, Vector2(floorf((size.x - NoticeChips.text_width(_text)) / 2.0), 2), Color("181425"))

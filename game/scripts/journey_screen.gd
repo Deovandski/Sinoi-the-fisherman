@@ -461,7 +461,8 @@ func _night(i: int, extra: int, slow := 0) -> void:
 		card.queue_free()
 		if choice.get("craft", false):   # craft, then pick the night again
 			var bench := CraftPanel.open(self, tr("By the fire."), "fire")
-			bench.closed.connect(func(outcome: String):
+			bench.closed.connect(func():
+				var outcome := bench.outcome
 				_refresh()
 				if outcome == "threat" or outcome == "lost":
 					_save.play.journey = {}
@@ -748,7 +749,8 @@ func _open_craft() -> void:
 			return
 	_busy = true
 	var bench := CraftPanel.open(self, tr("On deck.") if on_water() else tr("By the fire."), "deck" if on_water() else "fire")
-	bench.closed.connect(func(outcome: String):
+	bench.closed.connect(func():
+		var outcome := bench.outcome
 		if outcome == "threat" or outcome == "lost":
 			_save.play.journey = {}
 			SaveManager.save_local()
