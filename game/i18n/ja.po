@@ -156,16 +156,16 @@ msgid "A bunk every night. A crew the swamp knows."
 msgstr "毎晩寝台つき。沼と顔なじみの船員。"
 
 msgid "A bunk every night. A crew."
-msgstr ""
+msgstr "毎晩寝台つき。船員つき。"
 
 msgid "A bunk every night. Guards."
-msgstr ""
+msgstr "毎晩寝台つき。見張りつき。"
 
 msgid "A bunk on board (free)"
 msgstr "船内の寝台（無料）"
 
 msgid "A bunk on the water, inns or campfires ashore."
-msgstr ""
+msgstr "水の上では寝台、岸では宿かたき火。"
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -287,13 +287,13 @@ msgid "A Forway guard flies over the road on a Big Winga, scouting from up high.
 msgstr "フォーウェイの衛兵がビッグ・ウィンガに乗って道の上を飛び、高い空から見張っている。巨大な羽が日の光にきらめく。"
 
 msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
-msgstr ""
+msgstr "フォーウェイの衛兵がこの旅に同行する（料金込み）。ブルーウォゼンズ、アルデメリの山賊、密輸業者は、ほぼいつも通してくれる。"
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "フォーウェイの衛兵が次の旅に同行して、山賊を追い払う。"
 
 msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
-msgstr ""
+msgstr "フォーウェイの衛兵が次の旅に同行する。行き先はどこでもいい。ブルーウォゼンズ、アルデメリの山賊、密輸業者は記章を見て、ほぼいつも通してくれる。"
 
 msgid "A Forway notice"
 msgstr "フォーウェイからの通知"
@@ -640,7 +640,7 @@ msgid "A new Egua takes his old one in part payment."
 msgstr "新しいエグアを買うと、今のエグアを下取りに出せる。"
 
 msgid "A new face won't help any more."
-msgstr ""
+msgstr "新しい顔になっても、もう意味がない。"
 
 msgid "A new game"
 msgstr "新しいゲーム"
@@ -3218,7 +3218,7 @@ msgid "Deals"
 msgstr "取引"
 
 msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
-msgstr ""
+msgstr "割高だが、毎晩寝台つきで、ほとんどのトラブルを片づける見張りつき。"
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6169,7 +6169,7 @@ msgid "It takes a strong fisher to land two a day, unless you're from the one fa
 msgstr "1日に2匹揚げるには強い釣り人でなければ無理だ。真のサンビ王に祝福されたあの一族の出でもない限り。港で毎日の祈りの踊りのことを聞いてみるといい。"
 
 msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
-msgstr ""
+msgstr "船が着くのは、サンビの旧波止場とクルロのハーフクルロの客小屋。"
 
 msgid "It tilts its head"
 msgstr "首をかしげた"
@@ -6187,10 +6187,10 @@ msgid "It understood!"
 msgstr "通じた！"
 
 msgid "It was too much for the crew."
-msgstr ""
+msgstr "船員たちの手には負えなかった。"
 
 msgid "It was too much for the guards."
-msgstr ""
+msgstr "見張りの手には負えなかった。"
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6582,7 +6582,7 @@ msgstr "放っておく"
 
 #, c-format
 msgid "Leave it to the crew (%d%% safe)"
-msgstr ""
+msgstr "船員に任せる（%d%% 安全）"
 
 msgid "Leave it to the escort"
 msgstr "護衛に任せる"
@@ -7585,7 +7585,7 @@ msgid "No looks bought yet. Tailors sell them in most towns, and they show up he
 msgstr "まだ見た目を買っていない。たいていの町の仕立屋で売っていて、買うとここに並ぶ。"
 
 msgid "No other shark's debt to take over."
-msgstr ""
+msgstr "肩代わりできる、ほかの金貸しの借金はない。"
 
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "まだ写真がない。日誌の魚のページでカメラを使って撮ろう。"
@@ -8154,7 +8154,7 @@ msgid "only in %s"
 msgstr "%sだけ"
 
 msgid "Only of use while he owes a loan shark."
-msgstr ""
+msgstr "高利貸しに借りがある間だけ役に立つ。"
 
 msgid "Onto the disc!"
 msgstr "ディスクに乗れ！"
@@ -11607,7 +11607,7 @@ msgid "The crate is full: sell these first"
 msgstr "箱がいっぱい：先にこれを売ろう"
 
 msgid "The crew handled it. Nothing lost."
-msgstr ""
+msgstr "船員が片付けてくれた。何も失わなかった。"
 
 msgid "The Cruros"
 msgstr "クルロたち"
@@ -11651,7 +11651,7 @@ msgid "The elevator queue"
 msgstr "エレベーターの行列"
 
 msgid "The escort deals with nearly any trouble."
-msgstr ""
+msgstr "たいていのトラブルは護衛が片づける。"
 
 msgid "The escort handled it. Nothing lost."
 msgstr "護衛が片付けてくれた。何も失わなかった。"
@@ -11743,7 +11743,7 @@ msgstr "衛兵は高利貸しの脅しのことを聞いている。フォーウ
 
 #, c-format
 msgid "The guards deal with it: %s."
-msgstr ""
+msgstr "見張りが対処する：%s。"
 
 msgid "The guild"
 msgstr "ギルド"
@@ -11800,10 +11800,10 @@ msgid "The kind used for white ink. Found near Cruroland."
 msgstr "白いインクに使う種類。クルロランドの近くで見つかる。"
 
 msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
-msgstr ""
+msgstr "王国の乗合船：普通の運賃で寝台つき。トラブルを任せられる船員もいる。"
 
 msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
-msgstr ""
+msgstr "王国の乗合馬車と船：ふつうの運賃。水の上では寝台があり、トラブルを任せられる船員もいる。"
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "王国の乗合馬車：普通の運賃。止まった所で寝る。"
@@ -12207,7 +12207,7 @@ msgid "There's no toy store here."
 msgstr "ここにはおもちゃ屋がない。"
 
 msgid "They got past the guards. Sinoi has to hand over his balls."
-msgstr ""
+msgstr "見張りが突破された。シノイはボールを差し出すしかない。"
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13408,7 +13408,7 @@ msgid "Wish them luck and walk on"
 msgstr "幸運を祈って歩き続ける"
 
 msgid "With guards who don't hold"
-msgstr ""
+msgstr "見張りが持ちこたえない場合"
 
 msgid "With it"
 msgstr "付けると"
