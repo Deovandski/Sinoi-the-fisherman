@@ -38,6 +38,7 @@ var shows_performance := true
 var _battery: Battery
 var _chips: SinoiStatus
 var _quests: QuestTracker
+var _panel: Control
 var _danger: DangerBar
 var _forway: ForwayCard
 const ODDS_NONE := Color("575757")
@@ -97,6 +98,7 @@ func _ready() -> void:
 	# says; the map ends just above it (issue #115: a fixed 72 px pushed the
 	# Travel button off the screen).
 	var panel := VBoxContainer.new()
+	_panel = panel
 	panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	panel.offset_top = -2
@@ -199,7 +201,16 @@ func _process(_delta: float) -> void:
 	if _quests == null or _map == null:
 		return
 	_chips.position = Vector2(2, _map.offset_top + 1.0)   # under the header, as on the play map (#808)
-	var taken := TopRight.place(self, _map.offset_top, [_quests, [_danger, _forway]])
+	# On a wide screen the tall panel leaves the cards their column, so they
+	# stack as on the play map, whose footer is lower.
+	var wide := ScreenFit.landscape(size)
+	var aside := DangerBar.W + 8.0 if wide else 4.0
+	if is_layout_rtl():   # its offsets are mirrored, the cards aren't
+		_panel.offset_left = aside
+	else:
+		_panel.offset_right = -aside
+	var bottom := size.y if wide else _map.position.y + _map.size.y
+	var taken := TopRight.place(self, _map.offset_top, [_quests, [_danger, _forway]], 0.0, bottom - 2.0)
 	_map.clear_zoom(Rect2(taken.position - _map.position, taken.size))
 
 

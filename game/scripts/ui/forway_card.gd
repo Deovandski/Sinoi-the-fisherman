@@ -49,7 +49,7 @@ func _ready() -> void:
 
 
 ## Puts the card's top `y` pixels down from the top of the screen, `right`
-## pixels in from its right edge (#808: the loan cards side by side).
+## pixels in from its right edge.
 func place_at(y: float, right := 2.0) -> void:
 	offset_top = y
 	offset_bottom = y + H

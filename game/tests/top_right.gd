@@ -59,6 +59,7 @@ func _screens(what: String, lang: String) -> void:
 	map._device.show_device({"percent": 100})   # a phone or a laptop that says
 	await _frames(2)
 	_stack(what + " town", map._bar_h, [map._tracker, map._danger], map)
+	_warnings(what + " town", map)
 	_header(what + " town", map)
 	await _shot(what + "-town")
 	map.leave_city()
@@ -67,8 +68,8 @@ func _screens(what: String, lang: String) -> void:
 	map._device.show_device({"percent": 100})
 	await _frames(2)
 	_stack(what + " map", map._map.offset_top, [map._tracker, map._danger], map)
+	_warnings(what + " map", map)
 	_header(what + " map", map)
-	_check(map._forway.visible and is_equal_approx(map._forway.position.y, map._danger.position.y) and map._forway.position.x < map._danger.position.x, "%s: Forway's card beside the sharks'" % what)
 	# The travel section has a line over it and one under it.
 	var strip: Rect2 = map._strip.get_global_rect()
 	_check(map._strip._style.border_width_top == 1 and map._strip._style.border_width_bottom == 1, "%s: a line over the travel section and one under it" % what)
@@ -95,6 +96,7 @@ func _screens(what: String, lang: String) -> void:
 	await _open("res://scenes/world_map.tscn")
 	var debug := get_tree().current_scene
 	_stack(what + " debug map", debug._map.offset_top, [debug._quests, debug._danger], debug, true)
+	_warnings(what + " debug map", debug)
 	await _shot(what + "-debug")
 	await _open("res://scenes/main.tscn")
 	var home := get_tree().current_scene
@@ -125,6 +127,22 @@ func _stack(what: String, top: float, cards: Array, screen: Control, always := f
 		_check(c.is_visible_in_tree() and absf(r.position.y - y) <= 1.0 and absf(r.end.x - right) <= 1.0, "%s: %s next, at the right edge (%s, not %s)" % [what, c.get_script().get_global_name(), r, y])
 		y = r.end.y + TopRight.GAP
 	_check(y <= screen.size.y, "%s: all of it on the screen" % what)
+
+
+## Forway's card under the sharks' (Deovandski, 2026-12-25: "stacked and appear
+## below the quests"); beside it only on a screen with no height for that.
+func _warnings(what: String, screen: Node) -> void:
+	var a: Rect2 = screen._danger.get_global_rect()
+	var b: Rect2 = screen._forway.get_global_rect()
+	var under := absf(b.position.y - a.end.y - TopRight.GAP) <= 1.0 and is_equal_approx(b.end.x, a.end.x)
+	var beside := is_equal_approx(b.position.y, a.position.y) and b.end.x <= a.position.x
+	print("%s: warnings %s" % [what, "stacked" if under else "side by side"])
+	_check(screen._forway.visible and (under or beside), "%s: Forway's card by the sharks' (%s, %s)" % [what, a, b])
+	_check(under or what.contains("small") or what.contains("short") or _graph.on, "%s: Forway's card under the sharks'" % what)
+	if screen.has_method("city_on") and screen.city_on():
+		var card: Rect2 = screen._city.card_rect()
+		card.position += screen._city.position
+		_check(not card.intersects(b) and not card.intersects(a), "%s: clear of the town's card (%s)" % [what, card])
 
 
 ## Home, Sinoi's battery, his balls in the middle, the device's battery, Settings.

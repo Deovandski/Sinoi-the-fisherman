@@ -2532,8 +2532,7 @@ func _corner_cards() -> Array[Rect2]:
 
 
 ## The top right, touching the header (TopRight): the performance counter while
-## it's on, the quests he tracks, then the loan cards side by side (#808), the
-## sharks' at the edge. Left of the docked panel on a wide screen. The pop-up
+## it's on, the quests he tracks, then the loan cards, the sharks' above Forway's. Left of the docked panel on a wide screen. The pop-up
 ## of a town with no view needs the quests' room on an upright one.
 func _place_stack() -> void:
 	if _tracker == null or _danger == null or _forway == null:
@@ -2544,7 +2543,21 @@ func _place_stack() -> void:
 	elif _tracker_waits and not _popup.visible and not city_on():
 		_tracker_waits = false
 		_tracker.refresh(SaveManager.data)
-	_stack = TopRight.place(self, _map.offset_top, [_tracker, [_danger, _forway]], _dock_side)
+	_stack = TopRight.place(self, _map.offset_top, [_tracker, [_danger, _forway]], _dock_side, _stack_bottom())
+
+
+## How far down the loan cards may go one above the other: to the travel section
+## or the footer, or the town's card where that's under them. While his quests
+## make room for something, they save height too.
+func _stack_bottom() -> float:
+	if _tracker_waits:
+		return 0.0
+	var out := size.y - footer_height() - _strip_h() - 2.0
+	if city_on():
+		var card := _city.card_rect()
+		if card.size.y > 0.0 and card.end.x + _city.position.x > size.x - TopRight.MARGIN - _dock_side - DangerBar.W:
+			out = minf(out, card.position.y + _city.position.y - 2.0)
+	return out
 
 
 ## Where the performance counter goes: right below the header, the picked
