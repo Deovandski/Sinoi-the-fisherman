@@ -1158,6 +1158,16 @@ msgstr "Ajouter %s"
 msgid "Add a quest"
 msgstr "Ajouter une quête"
 
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Administration"
+msgstr ""
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Administration, library and contract room"
+msgstr ""
+
 #. data/calendar.json: month (a name: written by sound)
 msgid "Adrian"
 msgstr "Adrian"
@@ -1165,6 +1175,11 @@ msgstr "Adrian"
 #. data/eguas.json: adult.name (an Egua: a heavy horse with a hippo's head; the name is written by sound)
 msgid "Adult Egua"
 msgstr "Egua adulte"
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Adventurer lounge and quest boards"
+msgstr ""
 
 msgid "Again"
 msgstr "Encore"
@@ -1622,6 +1637,11 @@ msgstr "Une ruse de bandits"
 #. data/inns.json: road.names Forway-Deltacross (a road inn's name: write it by sound, as the glossary spells names)
 msgid "Banhia Traveler's Inn"
 msgstr "Auberge du Voyageur de Banhia"
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Bank and badges"
+msgstr ""
 
 msgid "Banked!"
 msgstr "À l’abri !"
@@ -3567,6 +3587,10 @@ msgstr "Échéance aujourd'hui."
 msgid "Dugoshi"
 msgstr "Dugoshi"
 
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "Dungeons"
+msgstr ""
+
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Pendant la fête, un White Roundie est toujours sur ce rivage ; il mange plus de poissons et te rend la pareille plus souvent."
 
@@ -4355,6 +4379,10 @@ msgstr "Des gardes de Forway arrêtent Sinoi et demandent à voir son badge. Ça
 
 msgid "Forway loan"
 msgstr "Prêt de Forway"
+
+#. data/city_views.json: a landmark in Forway (the World Lore's: write it as the glossary's landmarks do)
+msgid "Forway Palace"
+msgstr ""
 
 #, c-format
 msgid "Forway pays %s for each piece of junk you bring in."
@@ -5724,6 +5752,10 @@ msgstr "élevé"
 msgid "High contrast"
 msgstr "Contraste élevé"
 
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "High-Gandew"
+msgstr ""
+
 #, c-format
 msgid "His %s has %d of %d left."
 msgstr "Son %s : il en reste %d sur %d."
@@ -6475,6 +6507,10 @@ msgstr "Kiko a quitté le marais et fondé la guilde pour chaque Cruro qui veut 
 msgid "Kind: %s"
 msgstr "Type : %s"
 
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Kingdom and city officials"
+msgstr ""
+
 #. data/fight_modes.json: knot_tying.name
 msgid "Knot Tying"
 msgstr "Faire le nœud"
@@ -6884,6 +6920,10 @@ msgstr "Perdu : %s."
 msgid "low"
 msgstr "faible"
 
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "Low-Gandew"
+msgstr ""
+
 msgid "Lower and wind"
 msgstr "Baisse et mouline"
 
@@ -7107,6 +7147,10 @@ msgstr "Canne moyenne Pearl"
 #. data/gear.json: rod_medium_sapphire.name
 msgid "Medium sapphire rod"
 msgstr "Canne moyenne Sapphire"
+
+#. data/city_views.json: a landmark in gandew-inside (the World Lore's: write it as the glossary's landmarks do)
+msgid "Medium-Gandew"
+msgstr ""
 
 #. data/achievements.json: eventful.about
 msgid "Meet 25 encounters on the road."
@@ -8510,6 +8554,10 @@ msgstr "Performances"
 msgid "Personal Website"
 msgstr "Site personnel"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Pharaohs"
+msgstr ""
+
 msgid "Photo album"
 msgstr "Album photo"
 
@@ -9080,6 +9128,10 @@ msgstr "Signaler un problème"
 #, c-format
 msgid "Request %d"
 msgstr "Commande %d"
+
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Research and badge repository"
+msgstr ""
 
 msgid "Reset"
 msgstr "Réinitialiser"
@@ -9675,6 +9727,10 @@ msgstr "Bière de Sanbi"
 msgid "Sanbi Bluish"
 msgstr "Bleuté de Sanbi"
 
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sanbi Castle"
+msgstr ""
+
 #. data/itanema.json: gifts.doll_tastyleaf.about
 msgid "Sanbi clothes, made of Crocus leather."
 msgstr "Des habits de Sanbi, en cuir de Crocus."
@@ -9762,6 +9818,10 @@ msgstr "Sannday"
 
 msgid "Sapphire"
 msgstr "Sapphire"
+
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Sapphire adventurers"
+msgstr ""
 
 #. data/inns.json: sapphire.name
 msgid "Sapphire inn"
@@ -11742,6 +11802,11 @@ msgstr "Le moteur du jeu et les polices, et leurs licences."
 msgid "The game's main menu: the A Husband Out of This World logo over a sunset sky, and the title Sinoi the Fisherman"
 msgstr "Le menu principal du jeu : le logo A Husband Out of This World sur un ciel de coucher de soleil, et le titre Sinoi the Fisherman"
 
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "The general's room"
+msgstr ""
+
 #. data/fight_modes.json: glow_spear.hint
 msgid "The glow shows where the light bends the fish, not where it is. Throw a little ahead of it and below, more the deeper it swims."
 msgstr "La lueur montre où la lumière dévie le poisson, pas où il est. Lance un peu devant et en dessous, d’autant plus qu’il nage profond."
@@ -12704,6 +12769,10 @@ msgstr "Trésor ! %s"
 msgid "Tremor"
 msgstr "Secousse"
 
+#. data/city_views.json: a landmark in Sundeath (the World Lore's: write it as the glossary's landmarks do)
+msgid "Trial Center"
+msgstr ""
+
 #. data/places.json: Triangle.name
 msgid "Triangle"
 msgstr "Triangle"
@@ -13365,6 +13434,8 @@ msgstr "Victoire : %s"
 msgid "Winga feather"
 msgstr "Plume de Winga"
 
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
 msgid "Winga mail"
 msgstr "Courrier par Winga"
 
@@ -13392,6 +13463,11 @@ msgstr "Courrier Winga : l'usurier dit non"
 
 msgid "Winga mail: the loan shark says yes"
 msgstr "Courrier Winga : l'usurier dit oui"
+
+#. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
+#. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
+msgid "Winga rest"
+msgstr ""
 
 #. data/junk.json: junk_winga_writing_feather.name (junk or treasure from the World Lore)
 msgid "Winga Writing Feather"
