@@ -155,11 +155,17 @@ msgstr "한 묶음: 1일"
 msgid "A bunk every night. A crew the swamp knows."
 msgstr ""
 
-msgid "A bunk every night. An escort."
-msgstr "매일 밤 침상. 호위 동행."
+msgid "A bunk every night. A crew."
+msgstr ""
+
+msgid "A bunk every night. Guards."
+msgstr ""
 
 msgid "A bunk on board (free)"
 msgstr "배 안의 침상 (무료)"
+
+msgid "A bunk on the water, inns or campfires ashore."
+msgstr ""
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -280,14 +286,14 @@ msgstr "포웨이 호위"
 msgid "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun."
 msgstr "포웨이 경비병이 빅 윙가를 타고 길 위를 날며 높은 곳에서 살펴봐요. 거대한 깃털이 햇빛에 번쩍여요."
 
-msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
-msgstr "포웨이 경비병이 이번 여정에 함께해요. 요금에 포함돼 있어요. 블루 워젠스, 알데메리 산적, 밀수꾼이 길을 비켜 줘요."
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
+msgstr ""
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "포웨이 경비병이 다음 여정에 함께하며 산적을 쫓아내요."
 
-msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
-msgstr "포웨이 경비병이 다음 여정에 함께해요. 어디로 가든요. 블루 워젠스, 알데메리 산적, 밀수꾼이 휘장을 보고 길을 비켜 줘요."
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
+msgstr ""
 
 msgid "A Forway notice"
 msgstr "포웨이의 통지"
@@ -3208,8 +3214,8 @@ msgstr "거래: %s 내기"
 msgid "Deals"
 msgstr "거래"
 
-msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr "더 비싸지만 매일 밤 침상, 경비, 그리고 어떤 말썽이든 처리하는 호위가 있어요."
+msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
+msgstr ""
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6162,6 +6168,9 @@ msgstr "중간이나 무거운 낚싯대가 필요해요."
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "하루에 두 마리를 낚으려면 힘센 낚시꾼이어야 해요. 진정한 산비 왕이 축복한 그 가문 출신이 아니라면요. 부두에 매일 추는 기도의 춤에 대해 물어보세요."
 
+msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
+msgstr ""
+
 msgid "It tilts its head"
 msgstr "고개를 갸웃한다"
 
@@ -6176,6 +6185,12 @@ msgstr "알아들었다. 다음 물고기에는 더 기꺼이 보답할 거야."
 
 msgid "It understood!"
 msgstr "알아들었다!"
+
+msgid "It was too much for the crew."
+msgstr ""
+
+msgid "It was too much for the guards."
+msgstr ""
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6564,6 +6579,10 @@ msgstr "길에 물고기 한 마리 두고 가기"
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Leave it"
 msgstr "내버려 두기"
+
+#, c-format
+msgid "Leave it to the crew (%d%% safe)"
+msgstr ""
 
 msgid "Leave it to the escort"
 msgstr "호위에게 맡기기"
@@ -8002,9 +8021,6 @@ msgstr "고요한 밤, 거대하고 검은 대머리가 배 옆에 떠올라 빤
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "터치 화면에서 두 손가락 미니게임의 두 번째 손가락을 CPU가 맡아요."
-
-msgid "On deck on the water, inns or campfires ashore."
-msgstr "물 위에선 갑판, 뭍에선 여관이나 모닥불."
 
 msgid "On deck."
 msgstr "갑판에서."
@@ -10390,9 +10406,6 @@ msgstr "여기서 자면 하루가 끝나고 기력이 가득 차요. 좋은 방
 msgid "Sleep on deck (free)"
 msgstr "갑판에서 자기 (무료)"
 
-msgid "Sleep on deck."
-msgstr "갑판에서 자요."
-
 msgid "Sleep outside"
 msgstr "밖에서 자기"
 
@@ -11598,6 +11611,9 @@ msgstr "다른 손가락은 CPU가 맡아요"
 msgid "The crate is full: sell these first"
 msgstr "상자가 꽉 찼어요: 이것부터 파세요"
 
+msgid "The crew handled it. Nothing lost."
+msgstr ""
+
 msgid "The Cruros"
 msgstr "크루로들"
 
@@ -11639,11 +11655,11 @@ msgstr "승강기 길드의 승강기가 절벽을 약 12분에 오르내린다.
 msgid "The elevator queue"
 msgstr "승강기 줄"
 
+msgid "The escort deals with nearly any trouble."
+msgstr ""
+
 msgid "The escort handled it. Nothing lost."
 msgstr "호위가 처리했어요. 잃은 건 없어요."
-
-msgid "The escort handles any trouble."
-msgstr "호위가 어떤 말썽이든 처리해요."
 
 #. data/junk.json: junk_kumurso_glow.lore (a line about it)
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
@@ -11730,6 +11746,10 @@ msgstr "빛나는 모습은 빛이 꺾여 보이는 자리일 뿐, 물고기가 
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "경비병이 사채업자의 협박 소식을 들었어요. 포웨이가 그들에게 갚을 부족한 돈을 빌려줄 수 있어요."
 
+#, c-format
+msgid "The guards deal with it: %s."
+msgstr ""
+
 msgid "The guild"
 msgstr ""
 
@@ -11784,11 +11804,11 @@ msgstr "낚시할 물의 종류예요. 저마다 다른 물고기가 있어요."
 msgid "The kind used for white ink. Found near Cruroland."
 msgstr "흰 잉크를 만드는 종류. 크루로랜드 근처에서 나요."
 
-msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr "왕국의 공용 배: 기본 요금. 바다 위에는 여관이 없어요."
+msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
+msgstr ""
 
-msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
-msgstr "왕국의 합승 마차와 배: 기본 요금. 물 위에선 갑판이나 항구 여관에서 잔다."
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
+msgstr ""
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "왕국의 공용 마차: 기본 요금, 마차가 서는 곳에서 자요."
@@ -12190,6 +12210,9 @@ msgstr "배낭에 자리가 없어요."
 
 msgid "There's no toy store here."
 msgstr "여기에는 장난감 가게가 없다."
+
+msgid "They got past the guards. Sinoi has to hand over his balls."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13388,6 +13411,9 @@ msgstr "겨울"
 #. data/road_events.json: fallen_tree: a choice (a button)
 msgid "Wish them luck and walk on"
 msgstr "행운을 빌어 주고 계속 걷기"
+
+msgid "With guards who don't hold"
+msgstr ""
 
 msgid "With it"
 msgstr "넣으면"

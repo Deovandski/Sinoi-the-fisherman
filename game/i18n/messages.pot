@@ -177,11 +177,19 @@ msgid "A bunk every night. A crew the swamp knows."
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "A bunk every night. An escort."
+msgid "A bunk every night. A crew."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "A bunk every night. Guards."
 msgstr ""
 
 #: scripts/journey_screen.gd
 msgid "A bunk on board (free)"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "A bunk on the water, inns or campfires ashore."
 msgstr ""
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
@@ -312,7 +320,7 @@ msgid "A Forway guard flies over the road on a Big Winga, scouting from up high.
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
 msgstr ""
 
 #: scripts/ui/embassy_desk.gd
@@ -320,7 +328,7 @@ msgid "A Forway guard goes with you on your next trip and waves off the bandits.
 msgstr ""
 
 #: scripts/ui/embassy_desk.gd
-msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -3748,7 +3756,7 @@ msgid "Deals"
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
+msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
 msgstr ""
 
 #. data/achievements.json: debt_free.name
@@ -7188,6 +7196,10 @@ msgstr ""
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
+msgstr ""
+
 #: scripts/fight/modes/roundie_trade.gd
 msgid "It tilts its head"
 msgstr ""
@@ -7206,6 +7218,14 @@ msgstr ""
 
 #: scripts/fight/modes/roundie_trade.gd
 msgid "It understood!"
+msgstr ""
+
+#: scripts/journey_screen.gd
+msgid "It was too much for the crew."
+msgstr ""
+
+#: scripts/map/road_guards.gd
+msgid "It was too much for the guards."
 msgstr ""
 
 #: scripts/roundie_screen.gd
@@ -7675,6 +7695,11 @@ msgstr ""
 
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Leave it"
+msgstr ""
+
+#: scripts/ui/road_event_card.gd
+#, c-format
+msgid "Leave it to the crew (%d%% safe)"
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
@@ -9431,10 +9456,6 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
-msgstr ""
-
-#: scripts/play_map.gd
-msgid "On deck on the water, inns or campfires ashore."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -12289,10 +12310,6 @@ msgstr ""
 msgid "Sleep on deck (free)"
 msgstr ""
 
-#: scripts/play_map.gd
-msgid "Sleep on deck."
-msgstr ""
-
 #: scripts/city/city_points.gd
 #: scripts/inn_screen.gd
 msgid "Sleep outside"
@@ -13682,6 +13699,10 @@ msgstr ""
 msgid "The crate is full: sell these first"
 msgstr ""
 
+#: scripts/journey_screen.gd
+msgid "The crew handled it. Nothing lost."
+msgstr ""
+
 #: scripts/map/factions.gd
 msgid "The Cruros"
 msgstr ""
@@ -13732,12 +13753,12 @@ msgstr ""
 msgid "The elevator queue"
 msgstr ""
 
-#: scripts/journey_screen.gd
-msgid "The escort handled it. Nothing lost."
+#: scripts/play_map.gd
+msgid "The escort deals with nearly any trouble."
 msgstr ""
 
-#: scripts/play_map.gd
-msgid "The escort handles any trouble."
+#: scripts/journey_screen.gd
+msgid "The escort handled it. Nothing lost."
 msgstr ""
 
 #. data/junk.json: junk_kumurso_glow.lore (a line about it)
@@ -13836,6 +13857,11 @@ msgstr ""
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr ""
 
+#: scripts/journey_screen.gd
+#, c-format
+msgid "The guards deal with it: %s."
+msgstr ""
+
 #: scripts/guild_screen.gd
 msgid "The guild"
 msgstr ""
@@ -13897,11 +13923,11 @@ msgid "The kind used for white ink. Found near Cruroland."
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
+msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -14379,6 +14405,10 @@ msgstr ""
 
 #: scripts/ui/itanema_panel.gd
 msgid "There's no toy store here."
+msgstr ""
+
+#: scripts/map/road_guards.gd
+msgid "They got past the guards. Sinoi has to hand over his balls."
 msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
@@ -15771,6 +15801,10 @@ msgstr ""
 
 #. data/road_events.json: fallen_tree: a choice (a button)
 msgid "Wish them luck and walk on"
+msgstr ""
+
+#: scripts/road_test.gd
+msgid "With guards who don't hold"
 msgstr ""
 
 #: scripts/ui/explainers.gd

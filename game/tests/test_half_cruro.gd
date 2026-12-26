@@ -199,7 +199,7 @@ func _test_boat() -> void:
 				else:
 					_check(went.ok and int(save.pearls) == 1000 - cost and str(save.location) == dest, "%d points: off to %s" % [points, dest])
 		_check(Travel.price_for(_save(9), trip, "half_cruro") < Travel.price_for(_save(9), trip, "private"), "cheaper than the private boat")
-	_check(Travel.has_escort("half_cruro") and Travel.has_bunk(_save(9), "half_cruro") and Travel.auto_nights("half_cruro"), "the private boat's bunk and protection")
+	_check(Travel.has_crew("half_cruro") and not Travel.has_escort("half_cruro") and Travel.has_bunk(_save(9), "half_cruro") and Travel.auto_nights("half_cruro"), "a bunk every night, and its crew's protection (#1140)")
 	_check(is_equal_approx(Travel.encounter_cut(_save(9), "half_cruro"), Travel.encounter_cut(_save(9), "private")), "and as little trouble")
 
 

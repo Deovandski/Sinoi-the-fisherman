@@ -51,10 +51,10 @@ func _test_nights() -> void:
 	_check(at_2.any(func(o): return str(o.get("name", "")) == "Glowing Harbor Inn"), "with its lore name")
 	_check(not ids.has(RoadNights.CAMPFIRE), "no campfire on the water")
 	var at_0 := RoadNights.options(harbour, 0, "", save, "shared")
-	_check(at_0.size() == 1 and str(at_0[0].id) == Inn.DECK, "elsewhere on the water, the deck alone")
+	_check(at_0.map(func(o): return str(o.id)) == [Inn.WAGON, Inn.DECK], "elsewhere on the water, the bunk or the deck (#1140)")
 	var mixed := Travel.find("Freeish", "Deltacross")
 	_check(RoadNights.options(mixed, 0, "", save, "shared").map(func(o): return str(o.id)).has(RoadNights.CAMPFIRE), "ashore on a mixed road: a campfire")
-	_check(RoadNights.options(mixed, 4, "", save, "shared").map(func(o): return str(o.id)) == [Inn.DECK], "on its water circle: the deck")
+	_check(RoadNights.options(mixed, 4, "", save, "shared").map(func(o): return str(o.id)) == [Inn.WAGON, Inn.DECK], "on its water circle: the boat's bunk or the deck")
 
 
 func _test_ways() -> void:

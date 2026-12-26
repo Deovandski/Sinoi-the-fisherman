@@ -155,11 +155,17 @@ msgstr "Một bó: 1 ngày"
 msgid "A bunk every night. A crew the swamp knows."
 msgstr ""
 
-msgid "A bunk every night. An escort."
-msgstr "Có giường mỗi đêm. Có hộ tống."
+msgid "A bunk every night. A crew."
+msgstr ""
+
+msgid "A bunk every night. Guards."
+msgstr ""
 
 msgid "A bunk on board (free)"
 msgstr "Giường trên tàu (miễn phí)"
+
+msgid "A bunk on the water, inns or campfires ashore."
+msgstr ""
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -280,14 +286,14 @@ msgstr "Hộ tống của Forway"
 msgid "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun."
 msgstr "Một lính gác Forway cưỡi Big Winga bay trên đường, do thám từ trên cao. Bộ lông khổng lồ lóe sáng dưới nắng."
 
-msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
-msgstr "Một lính gác Forway đi cùng cậu chuyến này, đã tính trong giá. Blue Wozens, cướp Aldemeri và bọn buôn lậu để cậu đi qua."
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
+msgstr ""
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "Một lính gác Forway đi cùng cậu chuyến tới và đuổi bọn cướp."
 
-msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
-msgstr "Một lính gác Forway đi cùng cậu chuyến tới, đi đâu cũng được. Blue Wozens, cướp Aldemeri và bọn buôn lậu thấy huy hiệu thì để cậu đi qua."
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
+msgstr ""
 
 msgid "A Forway notice"
 msgstr "Thông báo của Forway"
@@ -3208,8 +3214,8 @@ msgstr "Chốt: bạn trả %s"
 msgid "Deals"
 msgstr "Thỏa thuận"
 
-msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr "Đắt hơn, có giường mỗi đêm, lính gác và người hộ tống lo mọi rắc rối."
+msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
+msgstr ""
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6162,6 +6168,9 @@ msgstr "Cần một cần câu vừa hoặc nặng."
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "Phải là người câu khỏe mới kéo được hai con một ngày, trừ khi bạn thuộc gia đình duy nhất được True Sanbi King ban phước. Hỏi bến tàu về điệu múa cầu nguyện hằng ngày của họ."
 
+msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
+msgstr ""
+
 msgid "It tilts its head"
 msgstr "Nó nghiêng đầu"
 
@@ -6176,6 +6185,12 @@ msgstr "Nó hiểu bạn. Nó sẽ đáp lại con cá tiếp theo vui vẻ hơn
 
 msgid "It understood!"
 msgstr "Hiểu rồi!"
+
+msgid "It was too much for the crew."
+msgstr ""
+
+msgid "It was too much for the guards."
+msgstr ""
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6564,6 +6579,10 @@ msgstr "Để lại một con cá trên đường cho họ"
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Leave it"
 msgstr "Để đó"
+
+#, c-format
+msgid "Leave it to the crew (%d%% safe)"
+msgstr ""
 
 msgid "Leave it to the escort"
 msgstr "Để đội hộ tống lo"
@@ -8002,9 +8021,6 @@ msgstr "Một đêm yên ả, một cái đầu hói to lớn, sẫm màu nhô l
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "Trên màn hình cảm ứng, máy chơi ngón tay thứ hai trong các trò hai ngón."
-
-msgid "On deck on the water, inns or campfires ashore."
-msgstr "Trên nước ngủ trên boong, trên bờ có quán trọ hoặc lửa trại."
 
 msgid "On deck."
 msgstr "Trên boong."
@@ -10390,9 +10406,6 @@ msgstr "Ngủ ở đây để kết thúc ngày và nạp đầy năng lượng.
 msgid "Sleep on deck (free)"
 msgstr "Ngủ trên boong (miễn phí)"
 
-msgid "Sleep on deck."
-msgstr "Ngủ trên boong."
-
 msgid "Sleep outside"
 msgstr "Ngủ ngoài trời"
 
@@ -11598,6 +11611,9 @@ msgstr "CPU chơi ngón tay còn lại của bạn"
 msgid "The crate is full: sell these first"
 msgstr "Thùng đã đầy: bán chỗ này trước"
 
+msgid "The crew handled it. Nothing lost."
+msgstr ""
+
 msgid "The Cruros"
 msgstr "Người Cruro"
 
@@ -11639,11 +11655,11 @@ msgstr "Thang máy của Hội Thang Máy lên xuống vách đá trong khoảng
 msgid "The elevator queue"
 msgstr "Hàng chờ thang máy"
 
+msgid "The escort deals with nearly any trouble."
+msgstr ""
+
 msgid "The escort handled it. Nothing lost."
 msgstr "Đội hộ tống đã lo liệu. Không mất gì."
-
-msgid "The escort handles any trouble."
-msgstr "Người hộ tống lo mọi rắc rối."
 
 #. data/junk.json: junk_kumurso_glow.lore (a line about it)
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
@@ -11730,6 +11746,10 @@ msgstr "Ánh sáng cho thấy chỗ cá bị khúc xạ, không phải chỗ cá
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "Lính canh đã nghe về lời đe dọa của bọn cho vay nặng lãi. Forway có thể cho bạn vay phần còn thiếu để trả chúng."
 
+#, c-format
+msgid "The guards deal with it: %s."
+msgstr ""
+
 msgid "The guild"
 msgstr ""
 
@@ -11784,11 +11804,11 @@ msgstr "Loại nước để câu. Mỗi loại có cá riêng."
 msgid "The kind used for white ink. Found near Cruroland."
 msgstr "Loại dùng làm mực trắng. Có gần Cruroland."
 
-msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr "Thuyền Chung của vương quốc: giá vé thường. Ngoài biển không có quán trọ."
+msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
+msgstr ""
 
-msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
-msgstr "Xe và Thuyền chung của vương quốc: giá vé thường. Trên nước anh ngủ trên boong, hoặc ở quán trọ bến cảng."
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
+msgstr ""
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Xe Chung của vương quốc: giá vé thường, và ông ngủ ở nơi xe dừng."
@@ -12190,6 +12210,9 @@ msgstr "Ba lô không còn chỗ."
 
 msgid "There's no toy store here."
 msgstr "Ở đây không có tiệm đồ chơi."
+
+msgid "They got past the guards. Sinoi has to hand over his balls."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13388,6 +13411,9 @@ msgstr "Mùa đông"
 #. data/road_events.json: fallen_tree: a choice (a button)
 msgid "Wish them luck and walk on"
 msgstr "Chúc họ may mắn rồi đi tiếp"
+
+msgid "With guards who don't hold"
+msgstr ""
 
 msgid "With it"
 msgstr "Có nó"

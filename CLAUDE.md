@@ -277,13 +277,14 @@ godot --headless --path game -s res://tests/test_road_events.gd
 godot --headless --path game -s res://tests/test_road_debug.gd              # Dev Mode's road tools: the odds on the debug world map are what the road rolls, Road events by kind, the review lights
 godot --headless --path game -s res://tests/test_faction_ground.gd           # the lore map's factions and danger on the road: each circle's levels and factions, a faction's event only on its ground, every faction's standing, toll and friends (issue #983)
 godot --headless --path game -s res://tests/test_hash_danger.gd             # Hash replaced beasts on the road: each circle's Hash band, animals likelier and the roll wider near Hifuna, Hash creatures only on bands 1 and 2 (issue #991)
-godot --headless --path game -s res://tests/test_waterways.gd               # waterways by the circle: deep blue circles by boat, the deck on the water and a campfire ashore, harbour inns, the boat lane to Minala (issue #994), Fork Point left out (issue #1019)
+godot --headless --path game -s res://tests/test_waterways.gd               # waterways by the circle: deep blue circles by boat, a bunk or the deck on the water and a campfire ashore, harbour inns, the boat lane to Minala (issue #994), Fork Point left out (issue #1019)
 godot --headless --path game -s res://tests/test_factions.gd                # standing with Forway, the Blue Wozens and the Cruros: earned on the road, a patrol that waves him through, a smaller donation, a better Cruro trade (issue #969)
 godot --headless --path game -s res://tests/test_emerenthy.gd               # Emerenthy as a torch on the road: a Pocket item, one an event, night Wozens, a Wozen pack and sea fog easier, the Wood People guide him past (issue #967)
 godot --headless --path game -s res://tests/test_forway_escort.gd           # a Forway escort: booked at an embassy, paid with the fare by the circles, waves off the bandits on the same rolls, gone on arrival (issue #968)
 godot --headless --path game -s res://tests/test_land_games.gd
 godot --headless --path game -s res://tests/test_camps_eguas.gd
 godot --headless --path game -s res://tests/test_ways.gd
+godot --headless --path game -s res://tests/test_road_guards.gd             # trouble on a protected trip: guards 95% safe or more, a bad roll, a boat's crew, the Shared Boat's bunk, never by Hifuna (issue #1140)
 godot --headless --path game -s res://tests/test_private_boats.gd           # no shared boat to Cruro or Aldemeri, Tastyleaf by the ocean or through Cruro, the Half-Cruro boat locked to a stranger, never stuck (issue #1130)
 godot --headless --path game -s res://tests/test_half_cruro.gd             # the Half-Cruro guild in Sanbi: its hearts, two good turns a week that never cost him, a parcel, the road, the boat at three hearts and cheaper at five
 godot --headless --path game -s res://tests/test_free_travel.gd             # travel almost anywhere: Gandew by the desert, Aldemeri past the end of the roads, more trouble there, never a place he can't leave (issue #1120)
@@ -349,6 +350,7 @@ godot --headless --path game res://tests/journal_pages.tscn                 # th
 godot --headless --path game res://tests/market_badge.tscn                  # the Hash Sanbi badge on Market and Fishmonger only while carrying a Hash fish; the Fishmonger glows while "Sell a fish" is open (issue #880); look for MARKET BADGE OK
 godot --headless --path game res://tests/intro_line.tscn                    # the intro quest line on the screens: Zico's card and gift, Itanema's Finger Cakes, the Waterfall ring, the end card (issue #887); look for INTRO LINE OK
 godot --headless --path game res://tests/route_stones.tscn                  # the road's circles from the lore map, and the journey's stepping stones (issue #456); look for STONES OK
+godot --headless --path game res://tests/guarded_road.tscn                  # the same on the journey screen: a line, the bad roll's card, Leave it to the crew (issue #1140); look for GUARDED ROAD OK
 godot --headless --path game res://tests/road_resume.tscn                   # closing the game on the road skips neither the circle's event nor its night; look for ROAD RESUME OK
 godot --headless --path game res://tests/pad_cards.tscn                     # a controller on road events, catch cards, a bite, the water read and the opening: A never presses what's behind; look for PAD CARDS OK
 godot --headless --path game res://tests/pad_after_fight.tscn               # a controller on the cards over a finished game: Keep and pack, Throw back, a haul, a snapped line, no energy, the prayer (issue #1056); look for AFTER FIGHT OK

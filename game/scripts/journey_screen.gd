@@ -354,13 +354,12 @@ func _circle(i: int, day: int, again := false) -> void:
 	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()), Crafting.has_lamp(_save))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
-		# A Forway escort (issue #968): the bandits still come, and it waves them off.
-		if ForwayEscort.with_him(_save) and ForwayEscort.skips(str(roll.id)):
-			_say(tr("The Forway escort waves off: %s.") % tr(str(RoadEvents.event(str(roll.id)).get("title", ""))), Color("8fd3ff"))
-			_after_circle(i)
+		var e := RoadEvents.event(str(roll.id))
+		if RoadGuards.meets(_save, _way(), e):
+			_guarded(e, i, day, again)
 			return
 		_busy = true
-		_show_event(RoadEvents.event(str(roll.id)), i, again)
+		_show_event(e, i, again)
 		return
 	if str(roll.get("kind", "")) == "legend":
 		# Word of a legend (#828; Deovandski: "rumors should become quests
@@ -760,6 +759,10 @@ func _open_craft() -> void:
 
 ## The free night where he is: a campfire on land (#783: rough is no longer
 ## a road night), the deck at sea.
+func _on_water_at(i: int) -> bool:
+	return _rough_here(i) == Inn.DECK
+
+
 func _rough_here(i: int) -> String:
 	var leg := RoadEvents.leg_at(_trip, i)
 	return Inn.DECK if not leg.is_empty() and Travel.water_on(str(leg.from), str(leg.to), int(leg.k), str(leg.get("via", ""))) else RoadNights.CAMPFIRE
@@ -845,6 +848,24 @@ func _clear_note() -> void:
 
 # --- Encounters --------------------------------------------------------------------------------
 
+## Trouble on a guarded trip plays out by itself (issue #1140): a line and on
+## he goes, or, when the guards don't hold, a card with what it cost.
+func _guarded(e: Dictionary, i: int, day: int, again: bool) -> void:
+	if not again:
+		Achievements.count(_save, "encounters")
+	Factions.meet(_save, Factions.of_event(e))
+	if RoadGuards.holds(_save, _way(), e, day, RoadEvents.leg_at(_trip, i)):
+		var words := tr("The Forway escort waves off: %s.") if RoadGuards.who(_save, _way(), e).has("forway") else tr("The guards deal with it: %s.")
+		_say(words % tr(str(e.get("title", ""))), Color("8fd3ff"))
+		_after_circle(i)
+		return
+	_busy = true
+	Sound.scratch()
+	var card := RoadEventCard.new()
+	add_child(card)
+	_resolve(card, RoadGuards.loss(e), tr(str(e.get("title", ""))), i)
+
+
 func _show_event(e: Dictionary, i: int, again := false) -> void:
 	# Trouble scratches the music to a stop; it comes back after (issue #255).
 	if RoadEvents.is_good(e):
@@ -872,9 +893,12 @@ func _show_event(e: Dictionary, i: int, again := false) -> void:
 	var j: Dictionary = _save.play.journey
 	if int(j.get("slips", 0)) < int(Skills.senses_danger(_save).slips):
 		choices.append({"slip": true})
-	# Hired adventurers deal with trouble for him (issues #279, #282).
+	# What the guards leave to him (people with something to say) he can still
+	# leave to them (issues #279, #282); on a boat, trouble to its crew (#1140).
 	if Travel.has_escort(_way()) and not RoadEvents.is_good(e):
 		choices.append({"escort": true})
+	elif Travel.has_crew(_way()) and RoadGuards.is_trouble(e) and _on_water_at(i):
+		choices.append({"crew": true})
 	card.show_event(e, choices)
 	card.chosen.connect(func(choice: Dictionary): _on_choice(card, e, choice, i))
 
@@ -891,6 +915,15 @@ func _on_choice(card: RoadEventCard, e: Dictionary, choice: Dictionary, i: int) 
 		_settled()
 		card.show_result(tr("The escort handled it. Nothing lost."), [])
 		card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
+		return
+	if choice.get("crew", false):
+		var j: Dictionary = _save.play.journey
+		if RoadGuards.crew_holds(int(j.get("day", 1)) + int(j.get("walked", 1)) - 1, RoadEvents.leg_at(_trip, i)):
+			_settled()
+			card.show_result(tr("The crew handled it. Nothing lost."), [])
+			card.done.connect(func(): _after_circle(i), CONNECT_ONE_SHOT)
+		else:
+			_resolve(card, RoadGuards.alone(e), tr("It was too much for the crew."), i)
 		return
 	if choice.has("festival"):   # a festival's three games (#765)
 		card.visible = false

@@ -49,6 +49,9 @@
 		"Perderhora (issue #1090; Deovandski, 2026-12-24: \"incorporate Perderhora as a road event\"; Characters.md: \"a pair of feet sticking out of the ground as you hike around deep in the forests northwest of Forway\"): 'road' (the towns at its two ends) keeps an event to one road, so 'lands' plains on Forway to Flatland is the four circles that run along that forest. Rare, never a fight, and the name only as a guess.",
 		"'picture' (issue #1090), a sheet under assets/placeholder/ with an 'idle' animation, 144 x 48: shown over the event's words. 'says' in an effect is a line told before what it cost or gave. 'legend' (where he heard it, as the quest keeps it) points Sinoi to a legend near that road, as the road's own word of one does (#828).",
 		"'standing' › 'factions': every faction on the lore map Sinoi can have standing with, besides Forway and the Cruros (the Blue Wozens of #969, then the rest of the lore's factions, A to Z): its key in the save, its lore id, its name and what its hearts do. 'friend' (optional): at that many hearts, its events offer that choice first (they know him). A faction's toll (a choice's 'pearls_pct') gets 'toll_discount' smaller a heart, never under 'toll_floor' of it, as the Wozens' 'donation' did.",
+		"'protection' (issue #1140; Deovandski, 2026-12-25: \"it would be just an automatic event where Sinoi will be safe 95%+ of it. And if somehow the roll for the check is bad, then sinoi is screwed as has to fork over his money\"): on a guarded way (places.json 'escort') or with a Forway escort, trouble plays out by itself.",
+		"'guards' is how often that costs him nothing, 'takes' the share of the balls he carries that bandits get when it fails (all of them: Claude's reading of \"his money\"; what Forway stores is safe); any other trouble then costs what it costs a Sinoi alone.",
+		"'crew' is how often a boat's crew holds when he leaves it to them (places.json 'crew'), 'kinds' the trouble guards and crews deal with, 'asks' events left to him all the same (loot he may want). The shares are Claude's, but for the 95% or more.",
 		"The factions' events are Claude's, from each faction's World Lore entry (Factions.md, as of HusbandOutWorld #426), kid friendly; Broken Tip is gone, so it has none.",
 		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'toll_discount' off their donation's share (never under 'toll_floor' of it; every faction's toll since #983); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess."
 	],
@@ -56,6 +59,13 @@
 		"steps": 2,
 		"easier": ["blue_wozens_night", "sea_fog", "wozen_pack"],
 		"pass": ["wood_people"]
+	},
+	"protection": {
+		"guards": 0.97,
+		"crew": 0.85,
+		"takes": 1.0,
+		"kinds": ["bandits", "fauna", "hash", "weather"],
+		"asks": ["bandit_leftovers"]
 	},
 	"forway_escort": {
 		"per_circle": 6,

@@ -5,7 +5,8 @@ extends RefCounted
 ## trip; it costs balls for each circle, added to the fare and paid when he
 ## leaves (Travel.price_for, Travel.go). On that trip the bandits who stop
 ## travellers (road_events.json forway_escort.skips) still come, the same
-## rolls as ever (#636), but the escort waves them off.
+## rolls as ever (#636), but the escort waves them off, nearly always
+## (RoadGuards, #1140).
 ##
 ## The save keeps play.forway_escort: "" (none), "booked" (for the next
 ## trip) or "on" (with him on the road; gone when he arrives).

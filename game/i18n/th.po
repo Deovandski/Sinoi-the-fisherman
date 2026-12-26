@@ -155,11 +155,17 @@ msgstr "หนึ่งมัด: 1 วัน"
 msgid "A bunk every night. A crew the swamp knows."
 msgstr ""
 
-msgid "A bunk every night. An escort."
-msgstr "มีเตียงทุกคืน มีผู้คุ้มกัน"
+msgid "A bunk every night. A crew."
+msgstr ""
+
+msgid "A bunk every night. Guards."
+msgstr ""
 
 msgid "A bunk on board (free)"
 msgstr "เตียงบนเรือ (ฟรี)"
+
+msgid "A bunk on the water, inns or campfires ashore."
+msgstr ""
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -280,14 +286,14 @@ msgstr "ผู้คุ้มกันฟอร์เวย์"
 msgid "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun."
 msgstr "ยามฟอร์เวย์ขี่บิกวิงกาบินเหนือถนน สอดส่องจากที่สูง ขนใหญ่ยักษ์สะท้อนแสงแดดวาบวับ"
 
-msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
-msgstr "ยามฟอร์เวย์ร่วมทางไปกับเธอเที่ยวนี้ รวมในราคาแล้ว บลูโวเซน โจรอัลเดเมรี และพวกลักลอบขนของจะปล่อยเธอผ่านไป"
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
+msgstr ""
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "ยามฟอร์เวย์จะร่วมทางไปกับเธอเที่ยวหน้าและไล่พวกโจรไป"
 
-msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
-msgstr "ยามฟอร์เวย์จะร่วมทางไปกับเธอเที่ยวหน้า จะไปไหนก็ได้ บลูโวเซน โจรอัลเดเมรี และพวกลักลอบขนของเห็นตราแล้วจะปล่อยเธอผ่านไป"
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
+msgstr ""
 
 msgid "A Forway notice"
 msgstr "หนังสือแจ้งจากฟอร์เวย์"
@@ -3208,8 +3214,8 @@ msgstr "ตกลง: คุณจ่าย %s"
 msgid "Deals"
 msgstr "ข้อตกลง"
 
-msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr "แพงกว่า มีเตียงทุกคืน มียาม และมีผู้คุ้มกันจัดการทุกปัญหา"
+msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
+msgstr ""
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6162,6 +6168,9 @@ msgstr "ต้องใช้คันขนาดกลางหรือคั
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "ต้องเป็นนักตกปลาแข็งแรงถึงจะได้วันละสองตัว เว้นแต่คุณมาจากครอบครัวเดียวที่ราชาซันบีที่แท้จริงอวยพร ลองถามที่ท่าเรือเรื่องการรำสวดประจำวันของพวกเขา"
 
+msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
+msgstr ""
+
 msgid "It tilts its head"
 msgstr "มันเอียงหัว"
 
@@ -6176,6 +6185,12 @@ msgstr "มันเข้าใจคุณ ปลาตัวต่อไป�
 
 msgid "It understood!"
 msgstr "เข้าใจแล้ว!"
+
+msgid "It was too much for the crew."
+msgstr ""
+
+msgid "It was too much for the guards."
+msgstr ""
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6564,6 +6579,10 @@ msgstr "วางปลาไว้บนถนนให้พวกเขาส
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Leave it"
 msgstr "ปล่อยไว้"
+
+#, c-format
+msgid "Leave it to the crew (%d%% safe)"
+msgstr ""
 
 msgid "Leave it to the escort"
 msgstr "ปล่อยให้ผู้คุ้มกันจัดการ"
@@ -8002,9 +8021,6 @@ msgstr "ในคืนสงบ หัวโล้นสีเข้มขน�
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "บนจอสัมผัส CPU จะเล่นนิ้วที่สองในมินิเกมสองนิ้ว"
-
-msgid "On deck on the water, inns or campfires ashore."
-msgstr "บนน้ำนอนบนดาดฟ้าเรือ บนฝั่งมีโรงเตี๊ยมหรือกองไฟ"
 
 msgid "On deck."
 msgstr "บนดาดฟ้าเรือ"
@@ -10390,9 +10406,6 @@ msgstr "นอนที่นี่เพื่อจบวันและเต
 msgid "Sleep on deck (free)"
 msgstr "นอนบนดาดฟ้า (ฟรี)"
 
-msgid "Sleep on deck."
-msgstr "นอนบนดาดฟ้า"
-
 msgid "Sleep outside"
 msgstr "นอนข้างนอก"
 
@@ -11598,6 +11611,9 @@ msgstr "CPU เล่นนิ้วที่สองให้คุณ"
 msgid "The crate is full: sell these first"
 msgstr "ลังเต็มแล้ว: ขายพวกนี้ก่อน"
 
+msgid "The crew handled it. Nothing lost."
+msgstr ""
+
 msgid "The Cruros"
 msgstr "พวกครูโร"
 
@@ -11639,11 +11655,11 @@ msgstr "ลิฟต์ของสมาคมลิฟต์ขึ้นลง
 msgid "The elevator queue"
 msgstr "คิวลิฟต์"
 
+msgid "The escort deals with nearly any trouble."
+msgstr ""
+
 msgid "The escort handled it. Nothing lost."
 msgstr "ผู้คุ้มกันจัดการให้แล้ว ไม่เสียอะไร"
-
-msgid "The escort handles any trouble."
-msgstr "ผู้คุ้มกันจัดการทุกปัญหา"
 
 #. data/junk.json: junk_kumurso_glow.lore (a line about it)
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
@@ -11730,6 +11746,10 @@ msgstr "แสงเรืองแสดงตำแหน่งที่แส
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "ยามได้ยินเรื่องที่เจ้าหนี้นอกระบบขู่แล้ว ฟอร์เวย์ให้กู้ส่วนที่ขาดเพื่อจ่ายพวกมันได้"
 
+#, c-format
+msgid "The guards deal with it: %s."
+msgstr ""
+
 msgid "The guild"
 msgstr ""
 
@@ -11784,11 +11804,11 @@ msgstr "ประเภทของน้ำที่จะตกปลา แ�
 msgid "The kind used for white ink. Found near Cruroland."
 msgstr "ชนิดที่ใช้ทำหมึกขาว พบได้ใกล้ครูโรแลนด์"
 
-msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr "เรือรวมของอาณาจักร: ค่าโดยสารปกติ กลางทะเลไม่มีโรงเตี๊ยม"
+msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
+msgstr ""
 
-msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
-msgstr "รถม้าและเรือรวมของอาณาจักร: ค่าโดยสารปกติ บนน้ำเขานอนบนดาดฟ้าเรือหรือที่โรงเตี๊ยมท่าเรือ"
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
+msgstr ""
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "เกวียนรวมของอาณาจักร: ค่าโดยสารปกติ และนอนที่ที่มันจอด"
@@ -12190,6 +12210,9 @@ msgstr "กระเป๋าเป้ไม่มีที่ว่าง"
 
 msgid "There's no toy store here."
 msgstr "ที่นี่ไม่มีร้านของเล่น"
+
+msgid "They got past the guards. Sinoi has to hand over his balls."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13388,6 +13411,9 @@ msgstr "ฤดูหนาว"
 #. data/road_events.json: fallen_tree: a choice (a button)
 msgid "Wish them luck and walk on"
 msgstr "อวยพรให้โชคดีแล้วเดินต่อ"
+
+msgid "With guards who don't hold"
+msgstr ""
 
 msgid "With it"
 msgstr "ถ้าใส่"

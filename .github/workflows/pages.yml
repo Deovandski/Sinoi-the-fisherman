@@ -87,6 +87,7 @@ jobs:
           ~/godot/godot --headless --path game -s res://tests/test_ways.gd
           ~/godot/godot --headless --path game -s res://tests/test_free_travel.gd
           ~/godot/godot --headless --path game -s res://tests/test_private_boats.gd
+          ~/godot/godot --headless --path game -s res://tests/test_road_guards.gd
           ~/godot/godot --headless --path game -s res://tests/test_half_cruro.gd
           ~/godot/godot --headless --path game -s res://tests/test_fish_popup.gd
           ~/godot/godot --headless --path game -s res://tests/test_fish_records.gd
@@ -211,6 +212,9 @@ jobs:
           ~/godot/godot --headless --path game res://tests/road_resume.tscn 2>&1 | tee /tmp/resume.log
           ! grep -q "SCRIPT ERROR" /tmp/resume.log
           grep -q "ROAD RESUME OK" /tmp/resume.log
+          ~/godot/godot --headless --path game res://tests/guarded_road.tscn 2>&1 | tee /tmp/guarded.log
+          ! grep -q "SCRIPT ERROR" /tmp/guarded.log
+          grep -q "GUARDED ROAD OK" /tmp/guarded.log
           # A controller on road events, catch cards, a bite, the water read and the opening.
           ~/godot/godot --headless --path game res://tests/pad_cards.tscn 2>&1 | tee /tmp/padcards.log
           ! grep -q "SCRIPT ERROR" /tmp/padcards.log

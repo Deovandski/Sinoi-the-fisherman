@@ -155,11 +155,17 @@ msgstr "Seikat: 1 hari"
 msgid "A bunk every night. A crew the swamp knows."
 msgstr ""
 
-msgid "A bunk every night. An escort."
-msgstr "Ranjang setiap malam. Ada pengawal."
+msgid "A bunk every night. A crew."
+msgstr ""
+
+msgid "A bunk every night. Guards."
+msgstr ""
 
 msgid "A bunk on board (free)"
 msgstr "Ranjang di kapal (gratis)"
+
+msgid "A bunk on the water, inns or campfires ashore."
+msgstr ""
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -280,14 +286,14 @@ msgstr "Pengawal Forway"
 msgid "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun."
 msgstr "Seorang penjaga Forway terbang di atas jalan menunggang Big Winga, mengintai dari ketinggian. Bulu-bulu besarnya berkilau diterpa matahari."
 
-msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
-msgstr "Seorang penjaga Forway ikut bersamamu dalam perjalanan ini, sudah termasuk harga. Blue Wozens, bandit Aldemeri, dan penyelundup membiarkanmu lewat."
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
+msgstr ""
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "Seorang penjaga Forway ikut bersamamu pada perjalanan berikutnya dan mengusir para bandit."
 
-msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
-msgstr "Seorang penjaga Forway ikut bersamamu pada perjalanan berikutnya, ke mana pun. Blue Wozens, bandit Aldemeri, dan penyelundup melihat lencananya dan membiarkanmu lewat."
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
+msgstr ""
 
 msgid "A Forway notice"
 msgstr "Pemberitahuan dari Forway"
@@ -3208,8 +3214,8 @@ msgstr "Transaksi: kamu bayar %s"
 msgid "Deals"
 msgstr "Kesepakatan"
 
-msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr "Lebih mahal, dengan ranjang setiap malam, penjaga, dan pengawal yang mengurus masalah apa pun."
+msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
+msgstr ""
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6162,6 +6168,9 @@ msgstr "Perlu joran sedang atau berat."
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "Butuh pemancing kuat untuk menaikkan dua ekor sehari, kecuali kamu dari satu-satunya keluarga yang diberkati True Sanbi King. Tanyakan di dermaga soal tarian doa harian mereka."
 
+msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
+msgstr ""
+
 msgid "It tilts its head"
 msgstr "Ia memiringkan kepala"
 
@@ -6176,6 +6185,12 @@ msgstr "Ia mengerti kamu. Ikan berikutnya akan dibalas dengan senang hati."
 
 msgid "It understood!"
 msgstr "Mengerti!"
+
+msgid "It was too much for the crew."
+msgstr ""
+
+msgid "It was too much for the guards."
+msgstr ""
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6564,6 +6579,10 @@ msgstr "Tinggalkan seekor ikan di jalan untuk mereka"
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Leave it"
 msgstr "Biarkan"
+
+#, c-format
+msgid "Leave it to the crew (%d%% safe)"
+msgstr ""
 
 msgid "Leave it to the escort"
 msgstr "Serahkan ke pengawal"
@@ -8002,9 +8021,6 @@ msgstr "Di malam tenang, kepala botak besar dan gelap muncul di samping perahu d
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "Di layar sentuh, CPU memainkan jari kedua di gim dua jari."
-
-msgid "On deck on the water, inns or campfires ashore."
-msgstr "Di dek saat di air, penginapan atau api unggun di darat."
 
 msgid "On deck."
 msgstr "Di geladak."
@@ -10390,9 +10406,6 @@ msgstr "Tidur di sini untuk mengakhiri hari dan mengisi energi. Kamar yang lebih
 msgid "Sleep on deck (free)"
 msgstr "Tidur di geladak (gratis)"
 
-msgid "Sleep on deck."
-msgstr "Tidur di geladak."
-
 msgid "Sleep outside"
 msgstr "Tidur di luar"
 
@@ -11598,6 +11611,9 @@ msgstr "CPU memainkan jarimu yang lain"
 msgid "The crate is full: sell these first"
 msgstr "Peti sudah penuh: jual ini dulu"
 
+msgid "The crew handled it. Nothing lost."
+msgstr ""
+
 msgid "The Cruros"
 msgstr "Para Cruro"
 
@@ -11639,11 +11655,11 @@ msgstr "Lift Serikat Lift naik turun tebing dalam sekitar 12 menit. 20 Pearls pe
 msgid "The elevator queue"
 msgstr "Antrean lift"
 
+msgid "The escort deals with nearly any trouble."
+msgstr ""
+
 msgid "The escort handled it. Nothing lost."
 msgstr "Pengawalnya yang menangani. Tidak ada yang hilang."
-
-msgid "The escort handles any trouble."
-msgstr "Pengawal mengurus masalah apa pun."
 
 #. data/junk.json: junk_kumurso_glow.lore (a line about it)
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
@@ -11730,6 +11746,10 @@ msgstr "Cahaya menunjukkan di mana ikan dibelokkan cahaya, bukan di mana ia sebe
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "Penjaga sudah mendengar ancaman para rentenir. Forway bisa meminjamkan kekurangan uangmu untuk membayar mereka."
 
+#, c-format
+msgid "The guards deal with it: %s."
+msgstr ""
+
 msgid "The guild"
 msgstr ""
 
@@ -11784,11 +11804,11 @@ msgstr "Jenis air untuk memancing. Masing-masing punya ikannya sendiri."
 msgid "The kind used for white ink. Found near Cruroland."
 msgstr "Jenis yang dipakai untuk tinta putih. Ditemukan dekat Cruroland."
 
-msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr "Perahu Bersama kerajaan: ongkos biasa. Tidak ada penginapan di tengah laut."
+msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
+msgstr ""
 
-msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
-msgstr "Kereta dan Perahu Bersama kerajaan: ongkos biasa. Di air ia tidur di dek, atau di penginapan pelabuhan."
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
+msgstr ""
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Gerobak Bersama kerajaan: ongkos biasa, dan dia tidur di mana gerobak berhenti."
@@ -12190,6 +12210,9 @@ msgstr "Tidak ada tempat di ransel."
 
 msgid "There's no toy store here."
 msgstr "Tidak ada toko mainan di sini."
+
+msgid "They got past the guards. Sinoi has to hand over his balls."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13388,6 +13411,9 @@ msgstr "Musim dingin"
 #. data/road_events.json: fallen_tree: a choice (a button)
 msgid "Wish them luck and walk on"
 msgstr "Ucapkan semoga beruntung dan lanjut"
+
+msgid "With guards who don't hold"
+msgstr ""
 
 msgid "With it"
 msgstr "Dengan ini"

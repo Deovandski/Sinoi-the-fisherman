@@ -168,6 +168,8 @@ func _play() -> void:
 	var e := RoadEvents.event(id)
 	var choices: Array = (e.get("choices", []) as Array).duplicate()
 	choices.append({"slip": true})
+	if RoadGuards.is_trouble(e):   # a guarded trip's bad roll (issue #1140), too rare to wait for
+		choices.append({"text": tr("With guards who don't hold"), "do": RoadGuards.loss(e)})
 	if not RoadEvents.is_good(e):
 		Sound.scratch()   # as on the road (issue #255)
 	card.show_event(e, choices)
