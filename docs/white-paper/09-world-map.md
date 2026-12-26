@@ -293,6 +293,7 @@ The town Sinoi is in is a picture he walks through. Everything he can do there i
 - **The market is one pin** and opens a wheel of its shops around it ([chapter 16](16-controls-and-screens.md#the-wheel)). A restaurant or a tailor that the lore puts somewhere in town has a pin of its own as well.
 - **Docks** open the fishing in a panel over the town (today's fish, Where, When, Go fishing), on that dock's water. At Waterfall the docks on the other level say which one he's on, and the elevator is a pin.
 - **Roads out** are pins with the names of the places they go to. One opens the world map on the first of them. For a way out by boat, Sinoi walks to the nearest dock and waits there.
+  - **A place with no road** (Aldemeri) is on the pin of the way out he takes to get there: from Sanbi, the boat to the swamps.
 - **A service with no spot of its own** in the lore's picture is put on a street near the market by the game, so nothing is ever missing. Those spots are guesses: a landmark in the Vraki Atlas gives it the right one.
 - **By night** the picture darkens, and its windows and lamps light up.
 - Pins have a thick cream border with a dark outline, gold when picked (Deovandski: "make the borders around each option more "contrasting" from background"), and grey when closed or done for today.

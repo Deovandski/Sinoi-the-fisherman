@@ -21,6 +21,7 @@ func _init() -> void:
 	_test_waterfall()
 	_test_backgrounds()
 	_test_illustrators()
+	_test_off_the_road()
 	_test_off()
 	if _failures == 0:
 		print("CITY VIEWS OK")
@@ -48,6 +49,17 @@ func _test_every_town() -> void:
 			var s: Vector2 = (pic.texture as Texture2D).get_size()
 			_check(absf(s.x / s.y - CityViews.size(id).x / CityViews.size(id).y) < 0.01, "%s's picture has its view's shape" % id)
 		_check(CityViews.of(id).points.size() + CityViews.of(id).exits.size() > 0, "%s has spots" % id)
+
+
+## Aldemeri has no road of its own: it's on the way out he takes to get there,
+## never a sign in the middle of a town.
+func _test_off_the_road() -> void:
+	for ways in [["Cruro", "Sanbi"], ["Waterfall", "Cruro"]]:
+		var town: String = ways[0]
+		var to: String = ways[1]
+		var roads := CityPoints.everywhere(_save_at(town), town).filter(func(p): return (p.leads as Array).has("Aldemeri"))
+		_check(roads.size() == 1 and roads[0].placed and (roads[0].leads as Array).has(to), "%s: Aldemeri is by the way to %s" % [town, to])
+		_check(roads.size() == 1 and str(roads[0].leads.back()) == "Aldemeri", "%s: and comes last on its sign" % town)
 
 
 ## Whatever the town offers, any day, is a pin: a service, each of its inns,

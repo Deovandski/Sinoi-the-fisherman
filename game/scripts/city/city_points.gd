@@ -292,9 +292,10 @@ static func _roads(place: String, view: String, out: Array) -> void:
 
 
 ## The town's roads out, each with where the game's own roads go from there. A
-## road to a place the game left out (Fork Point) goes to what's past it; the
-## places no road of the picture leads to (Sanbi's sea lanes) share one way out
-## on the shore, or on a street.
+## road to a place the game left out (Fork Point) goes to what's past it. A
+## place the lore draws no road to (Aldemeri) is on the one he takes to get
+## there; the others no road of the picture leads to (Sanbi's sea lanes, before
+## its redraw) share one way out on the shore, or on a street.
 static func _ways_out(place: String, view: String, exits: Array, pins_so_far: Array) -> Array:
 	var rest := []
 	for r in Travel.routes():
@@ -310,6 +311,11 @@ static func _ways_out(place: String, view: String, exits: Array, pins_so_far: Ar
 			rest = rest.filter(func(id): return not leads.has(id))
 		elif not (e.leads as Array).is_empty():
 			past.append(e)
+	for to in rest.duplicate():
+		var shared := _same_way(place, str(to), out)
+		if shared >= 0:
+			out[shared].leads.append(to)
+			rest.erase(to)
 	if rest.is_empty():
 		return out
 	if not past.is_empty():
@@ -319,6 +325,36 @@ static func _ways_out(place: String, view: String, exits: Array, pins_so_far: Ar
 	var spot := _shore(view, pins_so_far, 90) if by_sea else _street(view, pins_so_far, "road")
 	out.append(spot.merged({"id": "way-out", "leads": rest}, true))
 	return out
+
+
+## Which of the ways out the road to `to` starts on: the one whose own road it
+## follows the longest, or -1 when it follows none of them.
+static func _same_way(place: String, to: String, ways: Array) -> int:
+	var road := _road_to(place, to)
+	var best := -1
+	var longest := 1   # the town itself is on every road out of it
+	for i in ways.size():
+		for id in ways[i].leads:
+			var other := _road_to(place, str(id))
+			var k := 0
+			while k < mini(road.size(), other.size()) and str(road[k]) == str(other[k]):
+				k += 1
+			if k > longest:
+				longest = k
+				best = i
+	return best
+
+
+## The road between two neighbours as points of the world map, from `place` on.
+static func _road_to(place: String, to: String) -> Array:
+	for r in Travel.routes():
+		if str(r.from) == place and str(r.to) == to:
+			return r.path
+		if str(r.to) == place and str(r.from) == to:
+			var back: Array = r.path.duplicate()
+			back.reverse()
+			return back
+	return []
 
 
 ## Where Sinoi waits for a boat out of town: the dock nearest to where it
