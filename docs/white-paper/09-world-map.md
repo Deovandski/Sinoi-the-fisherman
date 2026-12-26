@@ -152,6 +152,7 @@ His answers on the issue added more. Use "Shared Boat" on the water, and the wat
   | no Egua | **Shared Wagon / Boat** | the plain fare | Nights at road inns, campfires, his camp or rough; on deck at sea |
   | no Egua, land only | **Walk** | free | Every other circle takes an extra night (paid again, or slept rough), and 5% more trouble at every circle |
   | no Egua | **Private Wagon / Boat** | 1.6× the fare + 8 pearls a circle | A bunk every night (≥55% energy), guards (3% less trouble) and an escort (*Leave it to the escort*) |
+  | anything | **Half-Cruro Boat** (locked, #1130) | not set yet | Between Sanbi, Cruro and Tastyleaf. See [Private boats](#private-boats-and-the-half-cruro) |
   | an Egua | **Ride** | the Egua's fare (child half, adult free) | 5% less trouble, a head start in land games |
   | an Egua | **Ride with Escort** | the Egua's fare + 8 pearls a circle | The above, plus the escort |
   | an offer | **Merchant's Wagon** | free | The escort, guards and road inns at half price; a bunk too, without an Egua |
@@ -379,12 +380,26 @@ Issue [#1120](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1120). De
 
 - **The warning.** A trip through the desert or past the end of the roads shows an orange chip in the strip with how many circles of it there are, and the big picture says it in words. Nothing asks "are you sure?".
 - **Off the road.** The lore map has no road to Aldemeri, so the way there starts on the nearest road or river circle and goes on across the land: from Sanbi (13 circles), Waterfall (13) or Cruro (12), the last 7 of them off the road. The World Lore's rule for that is 30 km a day, "for free and sleeping outside" (Economy.md › Off the Roads), so those circles cost no fare, have no inn, and even a private wagon gives no bunk. Trouble finds him twice as often there (`road_events.json` › `danger.off_road`, Claude's number), the Aldemeri bandits among it. Merchants don't ride there.
-- **Working his passage.** Where he can earn nothing (no market and no embassy: Aldemeri, Endlessboil) and can't pay any way out, he can walk, or work on the boat for his passage. It takes as long as walking and meets as much trouble. So no place is one he can't leave.
+- **Working his passage.** Where he can earn nothing (no market and no embassy: Aldemeri, Endlessboil and, since #1130, Cruro) and can't pay any way out, he can walk, or work on the boat for his passage. It takes as long as walking and meets as much trouble. So no place is one he can't leave.
 - **Gandew's own things**, already in the World Lore: the Gandew Desert and Gold blanket at its tailor, and Potted Wooly to take on a trip (its price and energy are Claude's guess).
 - **The map's corner.** Gandew and Sunland lie under Sinoi's battery and quests, so the map can be pulled down past its top edge by as much as those cards take, and moves by itself when the picked place is under them.
 - `tools/world_map.py` works the way to Aldemeri out from the lore's map (`OFF_ROAD`, `off_road` in `routes.json`); `Travel.off_road()`, `Travel.stranded()`, `RoadEvents.warnings()`, `MapView.top_room`. Nothing new is in the save. Tests: `tests/test_free_travel.gd`, `tests/town_strip.tscn`.
 
 ![Free travel: the way to Gandew and its warning, the ways to Aldemeri, Sinoi refusing Sunland, and the road to Aldemeri with its nights outside.](img/2026-12-25-free-travel.png)
+
+## Private boats and the Half-Cruro
+
+Issue [#1130](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1130). Deovandski, 2026-12-26: "there is no shared boat on the path to aldemeri or cruro, only private boat." Aldemeri is "basically a ruin", and Cruro "has no embassy" and is "not officially a city".
+
+- **No shared boat to or from Cruro and Aldemeri** (`places.json` › `travel.private_only`), from any town. Every road there is by water, so no shared wagon is lost. To Aldemeri the boat's name is now plain **Private Boat**: past the water he goes on foot, so there was never a wagon.
+- **Each way takes its own road** (`Travel.trip_for()`). The guarded ones, the Private Boat and Ride with Escort (`private_roads`), take the shortest road there is. The others keep to the shared boat's roads, and take a private one only when nothing else gets there. So Sanbi to Tastyleaf is 26 days by the ocean on the Shared Boat (130 pearls) or 15 through Cruro on a Private Boat (240). The map draws the picked way's road, and the big picture gives each way's days when the roads differ.
+- **An Egua's rider** still reaches Cruro: in the lore an Egua walks on water. **Merchants** still go there too, as the lore's traders do, and take the ocean to Tastyleaf. Both are Claude's reading.
+- **The Half-Cruro Boat** shows between Sanbi, Cruro and Tastyleaf, dark and with a padlock instead of a price. It says "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers." and nothing on how to change that (Deovandski: "we're giving the information to the user that they can find a way to make that happen, but we're not making that explicit"). The guild, its reputation, what opens the boat and its price come with their own proposal. `Travel.locked()` is the one place that decides.
+- **An achievement** for a good reputation with the guild comes with it, for a few points (Deovandski: "it can be small points for now because we need to rearrange all the achievements once we hit alpha").
+- **Cruro has no Forway embassy** in the game any more (`loans.json` › `no_embassy`). Broke there, he works his passage, as in Aldemeri.
+- Test: `tests/test_private_boats.gd`.
+
+![Cruro by private boat only, Tastyleaf by the ocean or through Cruro, the locked Half-Cruro boat, and Aldemeri.](img/2026-12-26-private-boats.png)
 
 ## Save
 

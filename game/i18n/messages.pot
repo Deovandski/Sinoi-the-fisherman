@@ -3332,6 +3332,13 @@ msgid_plural "%d days to go."
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/play_map.gd
+#, c-format
+msgid "%d day."
+msgid_plural "%d days."
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/trip_screen.gd
 #: scripts/ui/craft_panel.gd
 #, c-format
@@ -5910,6 +5917,10 @@ msgstr ""
 msgid "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller."
 msgstr ""
 
+#: scripts/map/travel.gd
+msgid "Half-Cruro Boat"
+msgstr ""
+
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
 msgstr ""
@@ -7792,6 +7803,7 @@ msgid "Loans, bounties and an escort for the road."
 msgstr ""
 
 #: scripts/debug_menu.gd
+#: scripts/play_map.gd
 msgid "Locked"
 msgstr ""
 
@@ -13654,6 +13666,10 @@ msgstr ""
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr ""
 
+#: scripts/play_map.gd
+msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgstr ""
+
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
 msgstr ""
@@ -14172,6 +14188,10 @@ msgstr ""
 
 #: scripts/ui/itanema_panel.gd
 msgid "There's no toy store here."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "They know every channel."
 msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)

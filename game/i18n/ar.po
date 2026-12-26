@@ -2980,6 +2980,16 @@ msgstr[4] "بقي %d يومًا."
 msgstr[5] "بقي %d يوم."
 
 #, c-format
+msgid "%d day."
+msgid_plural "%d days."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "بقي %d شريط طاقة"
@@ -5308,6 +5318,9 @@ msgstr "نصف الدفتر"
 #. data/road_events.json: standing.factions.beer_balls.about (what standing with them does, in the Journal)
 msgid "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller."
 msgstr "نصف لصوص الطريق يستعملون هذا الاسم. دفع ثمن بيرتهم يكسب رضاهم، ويقلّ «مال البيرة» القادم."
+
+msgid "Half-Cruro Boat"
+msgstr ""
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -11910,6 +11923,9 @@ msgstr "يُظهر التوهّج مكان السمكة كما يكسره الض
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "سمع الحارس بتهديد المرابين. تستطيع فورواي أن تُقرضك ما ينقصك لتدفع لهم."
 
+msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgstr ""
+
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
 msgstr "صفيحة الرأس؛ تميمة من الغرق، كما يقول أهل فريئيش."
@@ -12356,6 +12372,9 @@ msgstr "لا مكان في الحقيبة."
 
 msgid "There's no toy store here."
 msgstr "لا يوجد متجر ألعاب هنا."
+
+msgid "They know every channel."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"

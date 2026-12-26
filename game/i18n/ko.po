@@ -2900,6 +2900,11 @@ msgid_plural "%d days to go."
 msgstr[0] "%d일 남음."
 
 #, c-format
+msgid "%d day."
+msgid_plural "%d days."
+msgstr[0] ""
+
+#, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "남은 기력 %d칸"
@@ -5088,6 +5093,9 @@ msgstr "일지의 절반"
 #. data/road_events.json: standing.factions.beer_balls.about (what standing with them does, in the Journal)
 msgid "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller."
 msgstr "이 길 도적의 절반이 이 이름을 쓴다. 맥주를 사 주면 호감을 얻고, 다음 \"맥주값\"은 줄어든다."
+
+msgid "Half-Cruro Boat"
+msgstr ""
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -11590,6 +11598,9 @@ msgstr "빛나는 모습은 빛이 꺾여 보이는 자리일 뿐, 물고기가 
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "경비병이 사채업자의 협박 소식을 들었어요. 포웨이가 그들에게 갚을 부족한 돈을 빌려줄 수 있어요."
 
+msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgstr ""
+
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
 msgstr "머리의 접시. 물에 빠지지 않게 해 주는 부적이라고 프리이시 사람들은 말한다."
@@ -12031,6 +12042,9 @@ msgstr "배낭에 자리가 없어요."
 
 msgid "There's no toy store here."
 msgstr "여기에는 장난감 가게가 없다."
+
+msgid "They know every channel."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"

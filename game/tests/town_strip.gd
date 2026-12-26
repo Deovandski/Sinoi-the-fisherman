@@ -170,6 +170,16 @@ func _cant_go() -> void:
 	_map.select_place("Aldemeri")
 	await _frames(3)
 	_check(_map._strip.go != null and not _map._strip.go.disabled, "the way to Aldemeri is open")
+	await _locked_way()
+
+
+## The Half-Cruro boat (#1130) shows, says it's locked, and doesn't go.
+func _locked_way() -> void:
+	_map._way = "half_cruro"
+	_map.select_place("Cruro")
+	await _hold(1.0)
+	_check(_map._strip.go != null and _map._strip.go.disabled, "the Half-Cruro boat to Cruro is there, and locked")
+	_check(_sm.data.play.get("journey", {}).is_empty() and _sm.data.pearls == 500, "holding A on it does nothing")
 
 
 ## From Home the strip comes in with the zoom, and the map gives it room.

@@ -2900,6 +2900,11 @@ msgid_plural "%d days to go."
 msgstr[0] "อีก %d วัน"
 
 #, c-format
+msgid "%d day."
+msgid_plural "%d days."
+msgstr[0] ""
+
+#, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "เหลือพลัง %d ขีด"
@@ -5088,6 +5093,9 @@ msgstr "ครึ่งสมุดบันทึก"
 #. data/road_events.json: standing.factions.beer_balls.about (what standing with them does, in the Journal)
 msgid "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller."
 msgstr "ครึ่งหนึ่งของโจรบนถนนใช้ชื่อนี้ จ่ายค่าเบียร์ให้แล้วจะได้ใจพวกเขา และ “ค่าเบียร์” ครั้งหน้าจะน้อยลง"
+
+msgid "Half-Cruro Boat"
+msgstr ""
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -11590,6 +11598,9 @@ msgstr "แสงเรืองแสดงตำแหน่งที่แส
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "ยามได้ยินเรื่องที่เจ้าหนี้นอกระบบขู่แล้ว ฟอร์เวย์ให้กู้ส่วนที่ขาดเพื่อจ่ายพวกมันได้"
 
+msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgstr ""
+
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
 msgstr "แผ่นบนหัว ชาวฟรีอิชว่าเป็นเครื่องรางกันจมน้ำ"
@@ -12031,6 +12042,9 @@ msgstr "กระเป๋าเป้ไม่มีที่ว่าง"
 
 msgid "There's no toy store here."
 msgstr "ที่นี่ไม่มีร้านของเล่น"
+
+msgid "They know every channel."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"

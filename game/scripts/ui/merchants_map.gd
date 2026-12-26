@@ -44,7 +44,7 @@ static func where_sinoi_is(save: Dictionary) -> Vector2:
 	var play: Dictionary = save.get("play", {})
 	var j: Dictionary = play.get("journey", {})
 	if not j.is_empty():
-		var trip := Travel.find(str(j.get("from", "")), str(j.get("to", "")))
+		var trip := Travel.trip_for(str(j.get("from", "")), str(j.get("to", "")), str(j.get("way", Travel.DEFAULT_WAY)))
 		var at := int(j.get("at", 0))
 		if not trip.is_empty() and at >= 1:
 			var i := at - 1
