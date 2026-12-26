@@ -87,7 +87,11 @@ func _ready() -> void:
 	await _shot("tailor", "res://scenes/play_map.tscn", func(s): s.open_service("styles"), 60)
 	save.location = "Sanbi"
 	await _shot("calendar", "res://scenes/calendar.tscn")
-	await _shot("embassy", "res://scenes/play_map.tscn", func(s): s.open_service("embassy"), 60)
+	# Inside the embassy (#1123, #1131), at the loan desk: the floors with the
+	# most to do are in the picture.
+	await _shot("embassy", "res://scenes/play_map.tscn", func(s):
+		s.open_service("embassy")
+		s._city.pick(s._city._index("floor-2-embassy-loan"), true), 240)   # he walks up there
 	# The Journal opens on its Quests page since #826; the picture is of the fish.
 	await _shot("journal", "res://scenes/journal.tscn", func(s):
 		s.find_children("*", "SegmentSwitch", true, false)[0].select(1))

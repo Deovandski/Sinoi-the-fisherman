@@ -330,7 +330,7 @@ A town can have more than one picture, and a **door** leads from one to another.
 - **The views themselves come from the lore**, as every town does ([below](#where-the-towns-come-from)). Until it draws a door in a town, that town is one picture, as before. An embassy with no view of its own has the guard at the door.
 - Code: `CityViews.entry()`, `all()` and `doors()`, `CityPoints` (the pins of each view), `CityView.trail` (the views he came through; not in the save). Tests: `tests/test_inside_views.gd` and `tests/inside_views.tscn`, on towns made up in `tests/inside_fixture.gd`; `tools/test_city_views.py` for the copy.
 
-![Gandew from outside and its mountain cut open, an embassy, Sundeath from outside and inside. The doors and the embassy's drawing are stand-ins until the lore's arrive.](img/2026-12-25-inside-a-town.png)
+![Gandew from outside and its mountain cut open, Sundeath from outside and inside, and the embassy in Gandew at its loan desk, on a wide screen and a phone.](img/2026-12-25-inside-a-town.png)
 
 ![Sanbi's embassy from the inside, with each service at its spot and a "!" on the bank, and the loan desk open. The desks' spots are vraki-atlas PR 31's.](img/2026-12-25-embassy-inside.png)
 
