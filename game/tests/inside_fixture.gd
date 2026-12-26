@@ -37,6 +37,7 @@ static func on() -> void:
 		_spot("market-1", "market", [294, 330], ""),
 	]
 	sundeath.doors = [_door("tunnel", [294, 388], "sundeath-outside", "main-door")]
+	sundeath.walk = _open_ground()   # not the lore's, whose streets can change
 	sundeath.ways = [{"id": "pathway-1", "points": [[294, 388], [294, 150], [420, 150]], "width": 12}]
 	data.views = {
 		"gandew-inside": _view("Gandew", "inside", [
@@ -49,7 +50,7 @@ static func on() -> void:
 			_door("way-in", [120, 372], "Gandew", "foot"),
 			{"id": "high", "point": "high-gandew", "at": [266, 160], "to": "Gandew", "arrive": "high"},
 		], [
-			_floor("ground", 0, "", 372, [100, 520]), _floor("low", 1, "Low-Gandew", 296, [160, 480]), _floor("top", 2, "High-Gandew", 160, [220, 420]),
+			_floor("deep", -1, "Dungeons", 390, [300, 520], "danger"), _floor("ground", 0, "", 372, [100, 520]), _floor("low", 1, "Low-Gandew", 296, [160, 480]), _floor("top", 2, "High-Gandew", 160, [220, 420]),
 		]),
 		"sundeath-outside": _view("Sundeath", "outside", [], [_door("main-door", [320, 318], "Sundeath", "tunnel")], []),
 		"test-embassy": _view("", "embassy", [_spot("lift", "elevator", [130, 380], "", "", ["f1", "f2", "f3", "f4"])], [
@@ -76,16 +77,20 @@ static func _clean(v: Dictionary) -> void:
 
 
 static func _view(of: String, side: String, points: Array, doors: Array, floors: Array) -> Dictionary:
-	var rows := PackedStringArray()
-	rows.resize(100)
-	rows.fill(OPEN)
-	var v := {"side": side, "size": [640, 400], "pictures": {"pixel": "pixel/gandew.png"}, "lamps": [], "points": points, "exits": [], "doors": doors, "walk": " ".join(rows)}
+	var v := {"side": side, "size": [640, 400], "pictures": {"pixel": "pixel/gandew.png"}, "lamps": [], "points": points, "exits": [], "doors": doors, "walk": _open_ground()}
 	if of != "":
 		v.of = of
 	if not floors.is_empty():
 		v.floors = floors
 		v.seen = "cut"
 	return v
+
+
+static func _open_ground() -> String:
+	var rows := PackedStringArray()
+	rows.resize(100)
+	rows.fill(OPEN)
+	return " ".join(rows)
 
 
 static func _spot(id: String, kind: String, at: Array, name: String, access := "", floors := []) -> Dictionary:

@@ -86,6 +86,7 @@ func _test_kept_out() -> void:
 	var pins := CityPoints.pins(_save_at("Gandew"), "Gandew", "gandew-inside", ["Gandew"])
 	var down := _by_id(pins, "dungeons")
 	_check(down.service == "closed" and down.shut != "" and down.go != "", "the dungeons say why not (%s)" % down)
+	_check(pins.filter(func(p): return p.title == "Dungeons").size() == 1, "and say it once, though they're a spot and a floor")
 	var city := CityPoints.pins(_save_at("Sundeath"), "Sundeath", "Sundeath", ["sundeath-outside"])
 	_check(str(_by_id(city, "sundeath-pharaohs").shut) != "", "nor to the Pharaohs")
 	_check(not _ids(city).has("sundeath-sundeath-embassy") and city.any(func(p): return p.service == "embassy" and p.shut == ""), "an embassy past the roadway is on it instead")
