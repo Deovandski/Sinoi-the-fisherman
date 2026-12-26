@@ -1974,6 +1974,10 @@ msgstr "끊김"
 msgid "Bring %s: %s"
 msgstr "%s 가져오기: %s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "끌어 올려"
 
@@ -5139,6 +5143,10 @@ msgstr "건네기"
 msgid "Handed over. She'll have new requests next month."
 msgstr "건넸다. 다음 달에 새 의뢰가 있을 거다."
 
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
+
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "손수 만든"
@@ -6090,6 +6098,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "오늘 물고기를 %d마리 더 먹어요. 좋은 물고기일수록 보답할 가능성이 커요."
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "달아난다! 반대로 당겨"
 
@@ -6101,6 +6113,10 @@ msgstr "배가 불렀어요. 배를 문질러 달라고 벌러덩 누워요. 내
 
 msgid "It's gone for good."
 msgstr "영영 사라져요."
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "이제 퀘스트에 있어요."
@@ -6852,6 +6868,9 @@ msgstr "낚싯줄에 걸려 올라온 잡동사니로 뭔가 만들어요: 밧�
 #, c-format
 msgid "Makes her happier: +%d."
 msgstr "그녀를 더 행복하게: +%d."
+
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
 
 msgid "< Map"
 msgstr "< 지도"
@@ -8409,6 +8428,9 @@ msgstr "사진을 저장했다."
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "퀘스트를 고정해 추적하세요: 추적하는 퀘스트는 세계 지도와 낚시 중에 보여요. 여기엔 필수인 것도, 만료되는 것도 없어요."
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "모서리에 모래가 낀 분홍 산호 키. 섬에서 왔어요."
@@ -8420,6 +8442,9 @@ msgstr "미니게임 상자를 두른 분홍 산호."
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "분홍 윙가"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -11717,6 +11742,9 @@ msgstr "상인들의 모닥불 (무료)"
 msgid "The merchants' offer"
 msgstr "상인들의 제안"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "그날 가장 많이 낚은 사람이 이긴다."
 
@@ -11790,6 +11818,10 @@ msgstr "가져오는 세이브가 지금 세이브를 대신해요. 나중에 �
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "떼가 배 옆으로 뛰어올라요. 손가락으로 쓸어서 뛰어오르는 녀석들을 그물로 건지고, 미터를 채우면 큰 걸 낚아요. 가시 돋친 녀석에 닿기 전에 손가락을 떼세요."
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."

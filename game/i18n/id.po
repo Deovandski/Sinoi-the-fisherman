@@ -1974,6 +1974,10 @@ msgstr "Putus"
 msgid "Bring %s: %s"
 msgstr "Bawa %s: %s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "Bawa naik"
 
@@ -5139,6 +5143,10 @@ msgstr "Serahkan"
 msgid "Handed over. She'll have new requests next month."
 msgstr "Sudah diserahkan. Bulan depan dia punya permintaan baru."
 
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
+
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "Buatan Tangan"
@@ -6090,6 +6098,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "Hari ini dia masih mau makan %d ikan lagi. Makin bagus ikannya, makin mungkin dia membalas."
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "Ia melesat! Tarik menjauh"
 
@@ -6101,6 +6113,10 @@ msgstr "Dia sudah kenyang. Dia berguling telentang minta digosok perutnya. Mungk
 
 msgid "It's gone for good."
 msgstr "Foto ini hilang selamanya."
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "Sekarang ada di misimu."
@@ -6852,6 +6868,9 @@ msgstr "Buat sesuatu dari sampah yang ikut naik di kail: tali, tinta, umpan, cin
 #, c-format
 msgid "Makes her happier: +%d."
 msgstr "Membuatnya lebih senang: +%d."
+
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
 
 msgid "< Map"
 msgstr "< Peta"
@@ -8409,6 +8428,9 @@ msgstr "Gambar disimpan."
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Sematkan misi untuk melacaknya: yang kamu lacak muncul di peta dunia dan saat memancing. Tidak ada yang wajib di sini, dan tidak ada yang kedaluwarsa."
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Tombol karang merah muda dengan pasir di sudut-sudutnya, dari kepulauan."
@@ -8420,6 +8442,9 @@ msgstr "Karang merah muda di sekeliling kotak pertarungan."
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "Winga merah muda"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -11717,6 +11742,9 @@ msgstr "Api unggun para pedagang (gratis)"
 msgid "The merchants' offer"
 msgstr "Tawaran para pedagang"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "Ikan terbanyak dalam sehari menang."
 
@@ -11790,6 +11818,10 @@ msgstr "Simpanan yang kamu bawa menggantikan yang ini. Ekspor salinan dulu jika 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Kawanan melompat di samping perahu. Usap melewatinya untuk menyerok yang melompat ke jaring, dan isi meteran untuk mendapat yang besar. Angkat jarimu sebelum menyentuh yang berduri."
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."

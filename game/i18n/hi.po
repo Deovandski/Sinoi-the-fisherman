@@ -1980,6 +1980,10 @@ msgstr "टूट गया"
 msgid "Bring %s: %s"
 msgstr "%s लाओ: %s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "ऊपर लाओ"
 
@@ -5185,6 +5189,10 @@ msgstr "सौंप दें"
 msgid "Handed over. She'll have new requests next month."
 msgstr "सौंप दिया। अगले महीने उसके पास नई माँगें होंगी।"
 
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
+
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "हाथ से बना"
@@ -6140,6 +6148,10 @@ msgid_plural "It will eat %d more fish today. The better the fish, the likelier 
 msgstr[0] "आज वह %d और मछली खाएगा। मछली जितनी अच्छी, बदले में कुछ देने की उतनी ज़्यादा संभावना।"
 msgstr[1] "आज वह %d और मछलियाँ खाएगा। मछली जितनी अच्छी, बदले में कुछ देने की उतनी ज़्यादा संभावना।"
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "वह भाग रही है! दूर खींचो"
 
@@ -6151,6 +6163,10 @@ msgstr "उसका पेट भर गया है। वह पेट स�
 
 msgid "It's gone for good."
 msgstr "यह हमेशा के लिए चली जाएगी।"
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "यह अब तुम्हारी खोजों में है।"
@@ -6903,6 +6919,9 @@ msgstr "डोर के साथ ऊपर आए कबाड़ से क�
 #, c-format
 msgid "Makes her happier: +%d."
 msgstr "उसे और ख़ुश करता है: +%d।"
+
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
 
 msgid "< Map"
 msgstr "< नक्शा"
@@ -8465,6 +8484,9 @@ msgstr "तस्वीर सेव हुई।"
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "खोज ट्रैक करने के लिए उसे पिन करो: जिन्हें तुम ट्रैक करते हो वे विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "गुलाबी मूँगे की कुंजियाँ, कोनों में रेत, द्वीपों से।"
@@ -8476,6 +8498,9 @@ msgstr "लड़ाई के डिब्बे के चारों ओर 
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "गुलाबी विंगा"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -11781,6 +11806,9 @@ msgstr "व्यापारियों का अलाव (मुफ़्�
 msgid "The merchants' offer"
 msgstr "व्यापारियों की पेशकश"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "दिन में सबसे ज़्यादा मछलियाँ जीतती हैं।"
 
@@ -11854,6 +11882,10 @@ msgstr "जो सेव तुम लाओगे, वह इसकी जग�
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "झुंड नाव के पास से उछलता है। उँगली फेरकर उछलने वालों को जाल में समेटें, और मीटर भरें तो एक बड़ी हाथ लगेगी। काँटेदार को छूने से पहले उँगली उठा लें।"
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."

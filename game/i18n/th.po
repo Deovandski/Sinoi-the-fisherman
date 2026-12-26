@@ -1974,6 +1974,10 @@ msgstr "ขาด"
 msgid "Bring %s: %s"
 msgstr "นำ%sมา: %s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "ดึงขึ้นมา"
 
@@ -5139,6 +5143,10 @@ msgstr "ส่งให้"
 msgid "Handed over. She'll have new requests next month."
 msgstr "ส่งแล้ว เดือนหน้าเธอจะมีคำขอใหม่"
 
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
+
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "งานทำมือ"
@@ -6090,6 +6098,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "วันนี้มันจะกินปลาอีก %d ตัว ยิ่งปลาดี ยิ่งมีโอกาสที่มันจะตอบแทน"
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "มันพุ่งหนี! ดึงออกมา"
 
@@ -6101,6 +6113,10 @@ msgstr "มันอิ่มแล้ว มันพลิกหงายใ�
 
 msgid "It's gone for good."
 msgstr "รูปจะหายไปตลอดกาล"
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "เพิ่มในภารกิจของคุณแล้ว"
@@ -6852,6 +6868,9 @@ msgstr "ทำอะไรสักอย่างจากขยะที่ต
 #, c-format
 msgid "Makes her happier: +%d."
 msgstr "ทำให้เธอมีความสุขขึ้น: +%d"
+
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
 
 msgid "< Map"
 msgstr "< แผนที่"
@@ -8409,6 +8428,9 @@ msgstr "บันทึกภาพแล้ว"
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "ปักหมุดภารกิจเพื่อติดตาม: ภารกิจที่ติดตามจะแสดงบนแผนที่โลกและตอนตกปลา ไม่มีอะไรบังคับ และไม่มีอะไรหมดอายุ"
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "ปุ่มปะการังสีชมพูมีทรายติดตามมุม จากหมู่เกาะ"
@@ -8420,6 +8442,9 @@ msgstr "ปะการังสีชมพูรอบกล่องต่อ
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "วิงกาสีชมพู"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -11717,6 +11742,9 @@ msgstr "กองไฟของพ่อค้า (ฟรี)"
 msgid "The merchants' offer"
 msgstr "ข้อเสนอของพ่อค้า"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "ได้ปลามากที่สุดในวันนั้นชนะ"
 
@@ -11790,6 +11818,10 @@ msgstr "เซฟที่นำเข้ามาจะแทนที่เซ
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "ฝูงกระโดดผ่านข้างเรือ ลากนิ้วผ่านเพื่อตักตัวที่กระโดดลงสวิง แล้วเติมแถบให้เต็มเพื่อได้ตัวใหญ่ ยกนิ้วก่อนแตะตัวที่มีหนาม"
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."

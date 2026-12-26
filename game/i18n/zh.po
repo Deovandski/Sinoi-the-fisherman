@@ -1974,6 +1974,10 @@ msgstr "断了"
 msgid "Bring %s: %s"
 msgstr "带来%s：%s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "拉上来"
 
@@ -5139,6 +5143,10 @@ msgstr "交给她"
 msgid "Handed over. She'll have new requests next month."
 msgstr "已交出。下个月她会有新委托。"
 
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
+
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "手工制作"
@@ -6090,6 +6098,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "它今天还会再吃 %d 条鱼。鱼越好，它越可能回礼。"
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "它要窜！往外拉"
 
@@ -6101,6 +6113,10 @@ msgstr "它吃饱了，翻过身来要你揉肚子。也许明天还会再吃。
 
 msgid "It's gone for good."
 msgstr "删掉就找不回来了。"
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "已加入你的任务。"
@@ -6852,6 +6868,9 @@ msgstr "用钓上来的垃圾做点东西：绳子、墨水、鱼饵、戒指。
 #, c-format
 msgid "Makes her happier: +%d."
 msgstr "让她更开心：+%d。"
+
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
 
 msgid "< Map"
 msgstr "< 地图"
@@ -8409,6 +8428,9 @@ msgstr "照片已保存。"
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "钉住一个任务来追踪：追踪的任务会显示在世界地图上和钓鱼时。这里没有必做的，也没有会过期的。"
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "粉色珊瑚按键，角落里嵌着沙子，来自群岛。"
@@ -8420,6 +8442,9 @@ msgstr "小游戏框四周的粉色珊瑚。"
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "粉色温加"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -11717,6 +11742,9 @@ msgstr "商人的篝火（免费）"
 msgid "The merchants' offer"
 msgstr "商人的提议"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "当天钓鱼最多的获胜。"
 
@@ -11790,6 +11818,10 @@ msgstr "你导入的存档会取代现在这个。如果之后可能还想要，
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "鱼群从船边跃过。划过它们把跳起来的鱼捞进网里，填满进度条就能钓到大家伙。手指碰到带刺的之前要抬起来。"
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."

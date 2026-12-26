@@ -1974,6 +1974,10 @@ msgstr "Đứt"
 msgid "Bring %s: %s"
 msgstr "Mang %s: %s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "Kéo lên"
 
@@ -5139,6 +5143,10 @@ msgstr "Giao"
 msgid "Handed over. She'll have new requests next month."
 msgstr "Đã giao. Tháng sau cô ấy sẽ có yêu cầu mới."
 
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
+
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "Đồ thủ công"
@@ -6090,6 +6098,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "Hôm nay nó còn ăn thêm %d con cá. Cá càng ngon, nó càng dễ trả ơn."
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "Nó phóng đi! Kéo ra xa"
 
@@ -6101,6 +6113,10 @@ msgstr "Nó no rồi. Nó lăn ngửa ra đòi gãi bụng. Có lẽ mai nó l�
 
 msgid "It's gone for good."
 msgstr "Ảnh sẽ mất hẳn."
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "Giờ nó nằm trong nhiệm vụ của bạn."
@@ -6852,6 +6868,9 @@ msgstr "Làm gì đó từ rác câu lên được: dây thừng, mực, mồi, 
 #, c-format
 msgid "Makes her happier: +%d."
 msgstr "Làm bé vui hơn: +%d."
+
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
 
 msgid "< Map"
 msgstr "< Bản đồ"
@@ -8409,6 +8428,9 @@ msgstr "Đã lưu ảnh."
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Ghim một nhiệm vụ để theo dõi: những nhiệm vụ bạn theo dõi hiện trên bản đồ thế giới và khi câu cá. Không gì ở đây là bắt buộc, và không gì hết hạn."
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Phím san hô hồng có cát ở các góc, từ quần đảo."
@@ -8420,6 +8442,9 @@ msgstr "San hô hồng quanh khung đấu."
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "Winga hồng"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -11717,6 +11742,9 @@ msgstr "Đống lửa của các thương nhân (miễn phí)"
 msgid "The merchants' offer"
 msgstr "Lời mời của thương nhân"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "Ai câu nhiều cá nhất trong ngày thắng."
 
@@ -11790,6 +11818,10 @@ msgstr "Bản lưu bạn đưa vào sẽ thay cho bản này. Hãy xuất một 
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "Đàn cá nhảy qua bên thuyền. Vuốt qua để vợt những con nhảy lên vào lưới, và lấp đầy thanh để câu được con lớn. Nhấc ngón tay lên trước khi chạm con có gai."
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."

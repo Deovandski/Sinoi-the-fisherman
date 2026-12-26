@@ -289,6 +289,11 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			Quests.add_achievement(save, "trophy_wall")
 			var lost := Quests.add_contract(save, 25, 1)
 			Quests.contract_due(save, lost, false, 0)
+			# The scientist's requests: one to gather, one paid, one too late.
+			var asked := Science.requests(save).map(func(r): return Quests.find(save, Science.add_quest(save, r)))
+			if not asked.has({}):
+				asked[1].merge({"state": Quests.DONE, "paid": 640}, true)
+				asked[2].state = Quests.FAILED
 			screen.set("_page", 0)
 			screen.call("_fill")
 			await _frames()
@@ -757,8 +762,19 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				await _frames()
 				lab.set("_note", TranslationServer.translate("She takes notes and pays you. +%d XP.") % 12 + " " + TranslationServer.translate("Level up! Level %d") % 9)
 				lab.call("_build")
+				# One pinned, and one that waits in the Journal, five being tracked.
+				var keep_pins: Variant = (save.play.get("quests", {}) as Dictionary).duplicate(true)
+				save.play.quests.list = []
+				var pins := lab.find_children("*", "Button", true, false).filter(func(b): return b.has_meta("quest_pin"))
+				for b in pins.slice(0, 1):
+					b.pressed.emit()
+				for a in Quests.achievements_open(save).slice(0, Quests.MAX_TRACKED):
+					Quests.add_achievement(save, str(a.id))
+				for b in pins.slice(1, 2):
+					b.pressed.emit()
 				await _popup(code, "play_map › Forway's scientist", lab)
 				save.play.backpack = keep_sci
+				save.play.quests = keep_pins
 			# Forway's notices (issue #327): behind, called in, then paid off.
 			if screen.has_method("_forway_notice"):
 				var keep: Dictionary = save.duplicate(true)

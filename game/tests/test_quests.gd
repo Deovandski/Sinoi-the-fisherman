@@ -58,6 +58,7 @@ func _test_every_quest() -> void:
 	var achievements := Quests.list(all).filter(func(q): return str(q.kind) == "achievement" and str(q.state) == Quests.OPEN)
 	_check(achievements.size() == Achievements.all().size(), "every achievement is an open quest (%d)" % achievements.size())
 	_check(Quests.list(all).filter(func(q): return str(q.kind) == "contract").size() == 3, "and the stranger's contracts: out, kept, broken")
+	_check(Quests.list(all).filter(func(q): return str(q.kind) == Science.KIND).size() == Science.requests(save).size(), "and the scientist's requests")
 	_check(Quests.list(save).is_empty(), "the save it started from is untouched")
 
 

@@ -2251,6 +2251,11 @@ msgstr ""
 msgid "Bring %s: %s"
 msgstr ""
 
+#: scripts/map/science.gd
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 #: scripts/fight/modes/down_and_back.gd
 msgid "Bring it up"
 msgstr ""
@@ -5968,6 +5973,11 @@ msgstr ""
 msgid "Handed over. She'll have new requests next month."
 msgstr ""
 
+#: scripts/map/science.gd
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
+
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr ""
@@ -7090,6 +7100,11 @@ msgid_plural "It will eat %d more fish today. The better the fish, the likelier 
 msgstr[0] ""
 msgstr[1] ""
 
+#: scripts/map/science.gd
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 #: scripts/fight/modes/off_the_rocks.gd
 msgid "It's bolting! Pull away"
 msgstr ""
@@ -7104,6 +7119,11 @@ msgstr ""
 
 #: scripts/album_screen.gd
 msgid "It's gone for good."
+msgstr ""
+
+#: scripts/ui/scientist_panel.gd
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
 msgstr ""
 
 #: scripts/ui/road_event_card.gd
@@ -7990,6 +8010,10 @@ msgstr ""
 #: scripts/ui/itanema_panel.gd
 #, c-format
 msgid "Makes her happier: +%d."
+msgstr ""
+
+#: scripts/ui/scientist_panel.gd
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
 msgstr ""
 
 #: scripts/barter_screen.gd
@@ -9903,6 +9927,10 @@ msgstr ""
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr ""
 
+#: scripts/ui/scientist_panel.gd
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr ""
@@ -9913,6 +9941,10 @@ msgstr ""
 
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
+msgstr ""
+
+#: scripts/ui/scientist_panel.gd
+msgid "Pinned as a quest"
 msgstr ""
 
 #. data/fish.json: piraspa.name
@@ -10976,6 +11008,7 @@ msgstr ""
 msgid "%s waits at the %s embassy."
 msgstr ""
 
+#: scripts/map/science.gd
 #: scripts/trip_screen.gd
 #: scripts/ui/bait_panel.gd
 #: scripts/ui/scientist_panel.gd
@@ -13807,6 +13840,10 @@ msgstr ""
 msgid "The merchants' offer"
 msgstr ""
 
+#: scripts/map/science.gd
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 #: scripts/map/competitions.gd
 msgid "The most fish in the day wins."
 msgstr ""
@@ -13888,6 +13925,11 @@ msgstr ""
 #. data/fight_modes.json: net_haul.hint
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
+msgstr ""
+
+#: scripts/map/science.gd
+#, c-format
+msgid "The scientist wants %s"
 msgstr ""
 
 #. data/water_map.json: S2.where
