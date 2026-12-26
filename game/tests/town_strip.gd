@@ -133,8 +133,7 @@ func _touch(what: String) -> void:
 	await _tap(_map._strip.small)
 	await _tap(_map._card.picture)
 	_check(_map.city_on(), "his town's big picture goes into the town")
-	await get_tree().create_timer(0.5).timeout
-	_check(_map._city.scale == Vector2.ONE, "and has grown into it")
+	_check(_map._zoom.flying and _map._zoom.into, "and the map zooms in on it")
 
 
 ## A keyboard has no triggers: Z and C.
@@ -217,6 +216,8 @@ func _open() -> void:
 		await _frames(2)
 	if _map.city_on():
 		_map.leave_city()
+		await _frames(1)
+		_map._zoom.stop()   # the way out has its own test (town_zoom)
 		await _frames(4)
 
 

@@ -636,6 +636,8 @@ func _fly_town(delta: float) -> void:
 	if starts:
 		_was_in = _city.visible
 		_zoom.start(_map, _city, _was_in, _seen)
+	if _zoom.flying and not CityViews.has(_map.here):
+		_zoom.stop()   # a town with no picture has its panel instead
 	if not _zooming and (starts or _dock_in != _zoom.strip()):
 		_dock_in = _zoom.strip()   # the strip goes and comes with the map
 		_lay_strip()
