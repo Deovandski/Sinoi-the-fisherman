@@ -167,7 +167,7 @@ func _middle(t: Dictionary) -> Control:
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	words.add_child(way_name(str(t.way), t.trip))
-	words.add_child(price(int(t.cost)))
+	words.add_child(lock() if bool(t.get("locked", false)) else price(int(t.cost)))
 	card.add_child(words)
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.set_meta("no_pad_focus", true)
@@ -215,7 +215,9 @@ func _arrow(sign: String, words: String, step: int, off: bool) -> Button:
 static func scene_of(save: Dictionary, way: String, trip: Dictionary) -> TravelScene:
 	var scene := TravelScene.new()
 	scene.way = way
-	scene.water = Travel.water(trip) == "all"
+	scene.water = Travel.carried(trip) == "all"
+	if Travel.locked(save, way):   # only its shape
+		scene.modulate = Color(0.25, 0.3, 0.42)
 	scene.egua = Egua.kind(save) if Egua.owns(save) else "adult"
 	scene.animate = not AccessSettings.calm
 	scene.clip_contents = true
@@ -227,6 +229,15 @@ static func way_name(way: String, trip: Dictionary) -> Label:
 	var name := UiParts.line(Travel.way_name(way, trip), 7, EDGE if way == "merchant" else Color("eef6fa"))
 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return name
+
+
+## In place of a price, on a way that isn't open to him yet.
+static func lock() -> Control:
+	var pic := TextureRect.new()
+	pic.texture = HudIcons.icon("lock")
+	pic.stretch_mode = TextureRect.STRETCH_KEEP
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return pic
 
 
 static func price(cost: int) -> Control:

@@ -2913,6 +2913,12 @@ msgstr[0] "Noch %d Tag."
 msgstr[1] "Noch %d Tage."
 
 #, c-format
+msgid "%d day."
+msgid_plural "%d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#, c-format
 msgid "%d energy bar left"
 msgid_plural "%d energy bars left"
 msgstr[0] "Noch %d Energiebalken"
@@ -5126,6 +5132,9 @@ msgstr "Das halbe Tagebuch"
 #. data/road_events.json: standing.factions.beer_balls.about (what standing with them does, in the Journal)
 msgid "Half the road's bandits use the name. Paying for their beer earns their favour, and the next \"beer money\" is smaller."
 msgstr "Die Hälfte der Banditen hier nutzt den Namen. Für ihr Bier zahlen bringt ihre Gunst, und das nächste „Biergeld“ fällt kleiner aus."
+
+msgid "Half-Cruro Boat"
+msgstr ""
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
@@ -11642,6 +11651,9 @@ msgstr "Das Leuchten zeigt, wohin das Licht den Fisch bricht, nicht wo er ist. W
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "Die Wache hat von der Drohung der Kredithaie gehört. Forway kann dir leihen, was dir fehlt, um sie zu bezahlen."
 
+msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgstr ""
+
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
 msgstr "Die Kopfplatte; ein Zauber gegen das Ertrinken, sagen die Leute in Freeish."
@@ -12084,6 +12096,9 @@ msgstr "Im Rucksack ist kein Platz."
 
 msgid "There's no toy store here."
 msgstr "Hier gibt es keinen Spielzeugladen."
+
+msgid "They know every channel."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"

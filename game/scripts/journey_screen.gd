@@ -59,7 +59,7 @@ func _ready() -> void:
 	theme = UiTheme.build()
 	_save = SaveManager.data
 	var j: Dictionary = _save.play.get("journey", {})
-	_trip = Travel.find(str(j.get("from", "")), str(j.get("to", ""))) if not j.is_empty() else {}
+	_trip = Travel.trip_for(str(j.get("from", "")), str(j.get("to", "")), _way()) if not j.is_empty() else {}
 	if _trip.is_empty():
 		_save.play.journey = {}
 		get_tree().change_scene_to_file.call_deferred("res://scenes/play_map.tscn")
@@ -663,7 +663,8 @@ func _sleep(option: Dictionary, i: int, extra: int, slow := 0, meal := 0) -> voi
 		get_tree().change_scene_to_file(Trip.scene_after_sleep(outcome))
 		return
 	await get_tree().create_timer(0.9).timeout
-	if id == RoadNights.MERCHANTS and _way() != "merchant" \
+	# Never merchants who'd go round by another road (#1130).
+	if id == RoadNights.MERCHANTS and _way() != "merchant" and Travel.same_road(_trip, "merchant") \
 			and Merchants.campfire_offer(_save, _goal(), int(j.get("day", 1)), i):
 		_merchants_offer()
 		return

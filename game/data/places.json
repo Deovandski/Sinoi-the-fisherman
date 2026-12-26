@@ -19,6 +19,9 @@
 		"'off_limits': places Sinoi never travels to, and never passes through, and why: 'danger' (Deovandski, 2026-12-03, issue #131: Hifuna is too dangerous for him; Bahyum too, issue #200; Aldemeri, issue #204), 'cold' or 'hot' (Deovandski, 2026-12-03, issue #200: Fuhrair and Old Fuhrair are too cold for him; Gandew, Sundeath and Endlessboil too hot; those three have opened since).",
 		"Since 2026-12-25 (issue #1120; Deovandski: \"I want to give more free will to the player to control Sinoi with that character only really speaking up, so to speak, on very obvious choices\") the player can pick any place on the map, and 'off_limits' keeps only the very obvious ones. Gandew and Aldemeri opened. The lands past the map's edge (routes.json 'edge_lands') are off limits by themselves, 'danger' unless they're listed here: Sunland too hot, Whiteland too cold, Woodland and Newland too dangerous.",
 		"No road reaches Aldemeri: its ways run off the road from the nearest circle, as the World Lore reaches a place with none (routes.json 'off_road', tools/world_map.py OFF_ROAD).",
+		"'private_only' (issue #1130; Deovandski, 2026-12-26: 'there is no shared boat on the path to aldemeri or cruro, only private boat'; Aldemeri is a ruin, and Cruro has no embassy and isn't officially a city): no shared wagon or boat runs on a road or lane that starts or ends there, and a walker needs a private boat (his 'Yes, both', HusbandOutWorld #582).",
+		"'private_roads': the ways that take those roads even where the shared boat goes round (Sanbi to Tastyleaf through Cruro, not by the ocean): they're guarded. The others only take one when there's no other road.",
+		"'half_cruro': the Half-Cruro guild's own boats, 'between' the towns they call at. 'locked' until the game has a way to be the guild's friend (Travel.locked): shown, without saying how, and with no price yet.",
 		"The map's pop-up shows him scared, freezing or sweating.",
 		"'ways' (issue #279, reworked in #282; Deovandski, 2026-12-05: 'Instead of walk, have \"Public Wagon\" or whatever the name for the public transport the kingdom offers.",
 		"See Vol 2.",
@@ -42,14 +45,16 @@
 		"ways": {
 			"walk": {"fare": 0.0, "encounter_cut": -0.05, "extra_night_every": 2, "land_only": true},
 			"shared": {"fare": 1.0},
-			"private": {"fare": 1.6, "per_circle": 8, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "auto_nights": true},
+			"private": {"fare": 1.6, "per_circle": 8, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "auto_nights": true, "private_roads": true},
+			"half_cruro": {"locked": true, "between": [["Sanbi", "Cruro"], ["Cruro", "Tastyleaf"]], "private_roads": true},
 			"ride": {"fare": 1.0, "egua": true},
-			"ride_escort": {"fare": 1.0, "per_circle": 8, "escort": true, "egua": true, "auto_nights": true, "ask_at_inns": true},
+			"ride_escort": {"fare": 1.0, "per_circle": 8, "escort": true, "egua": true, "auto_nights": true, "ask_at_inns": true, "private_roads": true},
 			"merchant": {"fare": 0.0, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "inn_discount": 0.5, "auto_nights": true}
 		},
 		"water_regions": ["Sea & Islands"],
 		"main_roads": [["Forway", "Sanbi"], ["Sanbi", "Waterfall"], ["Waterfall", "Tolerideme"], ["Forway", "Flatland"], ["Forway", "Deltacross"], ["Deltacross", "Freeish"]],
 		"energy_per_circle": 0.5,
+		"private_only": ["Cruro", "Aldemeri"],
 		"closed_roads": [
 			{"between": ["Flatland", "Sundeath"], "why": "sinoi", "about": "The desert road (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there; the direct road stays closed, and he reaches Sundeath through Gandew or the Freeish forests."},
 			{"between": ["Forway", "Bahyum"], "why": "sinoi", "about": "Forway to Tolerideme goes by Waterfall, never by Bahyum (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there."},

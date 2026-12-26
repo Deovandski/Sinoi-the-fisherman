@@ -104,6 +104,8 @@ func _draw() -> void:
 			else:
 				_wagon(cx - 12, ground, f, false, true)
 			_escorts(cx, ground - (4 if water else 0), f, water)
+		"half_cruro":
+			_boat(cx - 10, ground, f, false, false)
 		"merchant":
 			if water:
 				_boat(cx - 12, ground, f, false, false, true)

@@ -1475,10 +1475,13 @@ func _fill_strip() -> void:
 	var save: Dictionary = SaveManager.data
 	var own := _selected == _map.here
 	var trip := {} if own else Travel.find(_map.here, _selected)
-	_trip_shown = trip
 	var ways := Travel.ways_for(save, trip) if not trip.is_empty() else []
 	if not ways.is_empty() and not ways.has(_way):
 		_way = "merchant" if ways.has("merchant") else str(ways[0])
+	if not ways.is_empty():
+		trip = Travel.trip_for(_map.here, _selected, _way)   # each way has its road (#1130)
+		_map.trip = trip
+	_trip_shown = trip
 	var why := ""
 	if Travel.off_limits(_selected) and not own:   # a place he won't go to (issue #200)
 		why = Travel.off_limits_text(_selected)
@@ -1493,7 +1496,7 @@ func _fill_strip() -> void:
 		"line": tr("Sinoi is here.") if own else (_arrives(trip) if not trip.is_empty() else ""),
 		"day": int(save.play.get("day", 1)), "special": _gold(notices), "chips": notices.get_children() if own else [],
 		"road": _road_row(trip) if not trip.is_empty() else null, "why": why, "way": _way, "trip": trip,
-		"cost": Travel.price_for(save, trip, _way) if not trip.is_empty() else 0, "first": at <= 0, "last": at >= ways.size() - 1,
+		"cost": Travel.price_for(save, trip, _way) if not trip.is_empty() else 0, "locked": Travel.locked(save, _way), "first": at <= 0, "last": at >= ways.size() - 1,
 		"about": func() -> Dictionary: return {"title": Travel.way_name(_way, _trip_shown), "text": _way_words()},
 		"go": _own_button() if own else (_travel_button(trip) if not trip.is_empty() else null),
 	}, size)
@@ -1534,7 +1537,10 @@ func _own_button() -> Button:
 func _travel_button(trip: Dictionary) -> Button:
 	var cost := Travel.price_for(SaveManager.data, trip, _way)
 	var go: Button
-	if not Travel.can_climb(SaveManager.data, trip, _way):
+	if Travel.locked(SaveManager.data, _way):   # a way he hasn't found yet: it doesn't say how
+		go = UiParts.button(tr("Locked"), func(): pass, 8)
+		go.disabled = true
+	elif not Travel.can_climb(SaveManager.data, trip, _way):
 		# On foot past Waterfall's cliff: the Cliff Walk takes energy he hasn't got.
 		go = UiParts.button(tr("Too tired for the Cliff Walk"), func(): pass, 8)
 		go.disabled = true
@@ -1595,7 +1601,7 @@ func _fill_card(ways: Array, why: String) -> void:
 				_box.add_child(_small(Travel.edge_text(_selected)))
 		else:
 			_box.add_child(_route_line(_trip_shown))
-			_card.add_ways(SaveManager.data, ways, ways.find(_way), _trip_shown, way_perks)
+			_card.add_ways(SaveManager.data, ways, ways.find(_way), _trip_shown, _row_words)
 			_box.add_child(_small(_way_words()))
 			for w in RoadEvents.warnings(_trip_shown):
 				var warn := _small(str(w.text))
@@ -1776,6 +1782,17 @@ func _travel() -> void:
 	_way = Travel.DEFAULT_WAY
 
 
+## A way's row in the big picture: what it gives, after its days when the
+## ways take different roads (the ocean or Cruro, #1130).
+func _row_words(id: String, trip: Dictionary) -> String:
+	var perks := way_perks(id, trip)
+	var ends := [str(trip.from), str(trip.to)]
+	if Travel.trip_for(ends[0], ends[1], "shared").is_empty() or Travel.same_road(Travel.trip_for(ends[0], ends[1], "shared"), "private"):
+		return perks
+	var days := _road_nights(trip, id)
+	return tr_n("%d day.", "%d days.", days) % days + " " + perks
+
+
 ## What a way gives, in a few words (the reel's cards).
 static func way_perks(id: String, trip: Dictionary) -> String:
 	var wet := Travel.water(trip)
@@ -1788,6 +1805,8 @@ static func way_perks(id: String, trip: Dictionary) -> String:
 			return TranslationServer.translate("Sleep on deck.") if wet == "all" else TranslationServer.translate("Inns, campfires or his camp.")
 		"private":
 			return TranslationServer.translate("A bunk every night. An escort.")
+		"half_cruro":
+			return TranslationServer.translate("They know every channel.")
 		"ride":
 			return TranslationServer.translate("Faster: less trouble.")
 		"ride_escort":
@@ -1810,6 +1829,8 @@ static func way_note(id: String, trip := {}, save := {}) -> String:
 			return TranslationServer.translate("The kingdom's Shared Boat: the plain fare. There are no inns out at sea.") if Travel.water(trip) == "all" else TranslationServer.translate("The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops.")
 		"private":
 			return TranslationServer.translate("Dearer, with a bunk every night, guards, and an escort who handles any trouble.")
+		"half_cruro":
+			return TranslationServer.translate("The Half-Cruro guild runs its own boats through the swamps. They don't take strangers.")
 		"ride", "ride_escort":
 			var cut := TranslationServer.translate("His Egua halves the fare.") if Egua.fare_factor(save) > 0.0 else TranslationServer.translate("His Egua carries him for free.")
 			return cut + (" " + TranslationServer.translate("The escort handles any trouble.") if id == "ride_escort" else "")

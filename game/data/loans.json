@@ -2,6 +2,7 @@
 	"_about": [
 		"Loans (Deovandski, 2026-12-03).",
 		"'forway': every named city and kingdom has a Forway embassy (not 'no_embassy'); one Forway loan at a time, of one of 'amounts'; 'rate' a game day on what's owed (Bartering lowers it); while it's owed, 'garnish' of everything Sinoi sells or hands in goes to Forway (issue #84).",
+		"No embassy in Cruro (Deovandski, 2026-12-26, issue #1130: 'cruro has no embassy.... It's not officially a city').",
 		"'bounties': each embassy posts 'per_day' Hash bounties a day (the same all day: seeded by the day and the place), each paying 'reward' times the Hash fish's top pearl value, give or take 'spread' (issue #84).",
 		"Amounts, bounty counts and rewards are Claude's first guess.",
 		"'sharks' (issue #85): a loan shark lends in every region ('rate_by_region': the lore's economic regions in markets.json, issue #268; a place in two regions has its 'home' region's shark), one loan per region, one of 'amounts', at the region's daily rate (Bartering takes some off, never under 'rate_floor'), due in 'days' days; nothing is taken automatically, and it's paid at a shark in the same region.",
@@ -39,6 +40,7 @@
 			200
 		],
 		"no_embassy": [
+			"Cruro",
 			"Hifuna",
 			"Aldemeri",
 			"Endlessboil"

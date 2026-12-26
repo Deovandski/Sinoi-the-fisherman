@@ -107,6 +107,13 @@ def differences(rules):
     if game_main != lore_main:
         out.append(("places.json", "travel.main_roads", game_main, lore_main))
 
+    # The places no shared wagon or boat goes to (the game's issue #1130), once the lore's rules have them.
+    if "private_only" in rules:
+        game_private = sorted(key(x) for x in travel.get("private_only", []))
+        lore_private = sorted(key(x) for x in rules["private_only"].get("places", []))
+        if game_private != lore_private:
+            out.append(("places.json", "travel.private_only", game_private, lore_private))
+
     ways = travel.get("ways", {})
     lore_ways = {w["id"]: w for w in rules["ways"]}
     for wid, w in lore_ways.items():

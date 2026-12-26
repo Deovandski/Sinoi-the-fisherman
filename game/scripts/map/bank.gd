@@ -104,14 +104,20 @@ static func withdraw(save: Dictionary, amount: int, place: String) -> int:
 	return n
 
 
+## Whether `place`'s embassy hands out `ask`: it was asked for there, or where
+## it was has no embassy any more (Cruro, #1130), and then any embassy does.
+static func _held_at(ask: Dictionary, place: String) -> bool:
+	return str(ask.place) == place or not Loans.has_embassy(str(ask.place))
+
+
 ## Balls on their way to `place` (asked for there): [{"amount", "ready"}].
 static func waiting_at(save: Dictionary, place: String) -> Array:
-	return (state(save).out as Array).filter(func(o): return str(o.place) == place)
+	return (state(save).out as Array).filter(func(o): return _held_at(o, place))
 
 
 ## Balls asked for at other embassies.
 static func waiting_elsewhere(save: Dictionary, place: String) -> Array:
-	return (state(save).out as Array).filter(func(o): return str(o.place) != place)
+	return (state(save).out as Array).filter(func(o): return not _held_at(o, place))
 
 
 ## What's ready to collect at `place` today.
@@ -131,7 +137,7 @@ static func collect(save: Dictionary, place: String) -> int:
 	var n := 0
 	var left := []
 	for o in b.out:
-		if str(o.place) == place and int(o.ready) <= today:
+		if _held_at(o, place) and int(o.ready) <= today:
 			n += int(o.amount)
 		else:
 			left.append(o)

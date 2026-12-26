@@ -78,7 +78,9 @@ func fit(room: float) -> Vector2:
 ## All the ways, as rows; the one he'd take is framed in gold.
 func add_ways(save: Dictionary, ways: Array, picked: int, trip: Dictionary, perks: Callable) -> void:
 	for i in ways.size():
-		var row := WayRow.new(save, str(ways[i]), trip, str(perks.call(str(ways[i]), trip)), i == picked)
+		var way := str(ways[i])
+		var its := Travel.trip_for(str(trip.from), str(trip.to), way)   # its own road (#1130)
+		var row := WayRow.new(save, way, its, str(perks.call(way, its)), i == picked)
 		row.pressed.connect(func(): way_picked.emit(i))
 		side.add_child(row)
 		if i == picked:
@@ -156,7 +158,7 @@ class WayRow extends Button:
 		top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		words.add_child(top)
 		top.add_child(TownStrip.way_name(way, trip))
-		var cost := TownStrip.price(Travel.price_for(save, trip, way))
+		var cost := TownStrip.lock() if Travel.locked(save, way) else TownStrip.price(Travel.price_for(save, trip, way))
 		cost.size_flags_horizontal = Control.SIZE_SHRINK_END
 		cost.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		top.add_child(cost)
