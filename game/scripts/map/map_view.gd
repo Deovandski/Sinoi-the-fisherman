@@ -29,9 +29,10 @@ const ART := "res://assets/placeholder/map/world_map.webp"
 ## sit, whatever size the picture is (issue #574).
 const LAYOUT := Vector2(720, 360)
 const SEA := Color("124e89")
-const PAST_EDGE := Color("0d1b2a")   # the bars' colour, past the map's top edge
 const TAP_SLOP := 4.0
 const HIT := 12.0
+const GLIDE := 0.3             # seconds the map takes to move to a place
+const MARKER := Rect2(-22, -7, 44, 23)   # a place's dot and most of its name, around its spot
 const HERE := Color("ffd166")
 const PLACE := Color("eef6fa")
 const PICKED := Color("2ce8f5")
@@ -100,13 +101,17 @@ var offset := Vector2.ZERO
 ## the world (the Play map zooms in from the whole world to Sinoi).
 var zoom := 1.0:
 	set(value):
-		zoom = maxf(value, 0.05)
+		zoom = maxf(value, maxf(0.05, min_zoom()) if fills else 0.05)
 		_clamp()
-## How far a hand may pull the map down past its top edge (PlayMap: the height
-## of the cards at the top left), so no place stays under them: Gandew and
-## Sunland lie in that corner (#1120). Centring on a town never uses it.
-var top_room := 0.0
-var _room := 0.0   # top_room since the last pan or zoom by hand, 0 after centring
+## The map always fills its view, with nothing beside it (the Play map;
+## Deovandski, 2026-12-26: "so that there is no background without a map").
+var fills := false:
+	set(value):
+		fills = value
+		zoom = zoom
+## The zoom the player has it at, by hand or as it opened. aim() comes closer
+## for a place at the map's edge, and goes back to this for the next one.
+var base_zoom := 1.0
 ## Where the map sits when it's shorter than the view: 0 at the top, 0.5 in
 ## the middle (the Play map keeps it at the top, issue #186, and uses the
 ## space under it).
@@ -152,9 +157,11 @@ const ARROW := 4.0              # an arrow's length from its middle to its tip
 
 ## Zooming by hand (issue #939): pinch, the mouse wheel or a trackpad, the
 ## + and - buttons at the map's right edge (`zoom_buttons`), and the Play
-## map's zoom_in and zoom_out actions; between the whole world's width and
+## map's zoom_in and zoom_out actions; between the whole world's width (or
+## what fills the view, `fills`) and
 ## MAX_ZOOM times the art.
 const MAX_ZOOM := 2.0
+const CLOSEST := 3.0         # aim()'s, for a corner like Sunland's: the art is still sharp there
 const STEP := 1.25           # one press of + or -, one wheel notch is a third of it
 var zoom_buttons := true:
 	set(value):
@@ -200,7 +207,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
 	texture = Art.tex(ART)
-	resized.connect(_clamp)
+	resized.connect(_on_resized)
 	_zoom_box = VBoxContainer.new()
 	_zoom_box.add_theme_constant_override("separation", 6)   # a finger's width each (TapSize)
 	_zoom_box.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
@@ -258,9 +265,6 @@ func _draw_paper() -> void:
 	_paper.draw_rect(Rect2(Vector2.ZERO, size), SEA)
 	if texture != null:
 		_paper.draw_texture_rect(texture, Rect2(offset, map_size() * zoom), false)
-		if offset.y > 0.0 and _room > 0.0:   # pulled past its top edge: the dark of the bars, and an edge
-			_paper.draw_rect(Rect2(0.0, 0.0, size.x, offset.y), PAST_EDGE)
-			_paper.draw_rect(Rect2(0.0, offset.y - 1.0, size.x, 1.0), HERE)
 
 
 func map_size() -> Vector2:
@@ -274,7 +278,6 @@ func map_pos(id: String) -> Vector2:
 
 func center_on(id: String) -> void:
 	_stop_glide()
-	_room = 0.0
 	offset = (size / 2.0 - map_pos(id) * zoom).round()
 	_clamp()
 
@@ -284,23 +287,67 @@ var _glide: Tween
 var held := false
 
 
-## Moves to `id` in the middle at `to_zoom`: a short glide, or at once with
-## Reduce flashing and motion (issue #1058).
-func glide_to(id: String, to_zoom: float, time := 0.3) -> void:
+## Moves to where aim() says: a short glide, or at once with Reduce flashing
+## and motion (issue #1058).
+func glide(to: Dictionary, time := GLIDE) -> void:
+	_stop_glide()
 	var from := offset
 	var from_zoom := zoom
-	zoom = to_zoom
-	center_on(id)
-	if AccessSettings.calm or not is_inside_tree():
-		return
-	var to := offset
 	var step := func(k: float) -> void:
-		zoom = lerpf(from_zoom, to_zoom, k)
-		offset = from.lerp(to, k).round()
-		queue_redraw()
-	step.call(0.0)
+		zoom = lerpf(from_zoom, float(to.zoom), k)
+		offset = from.lerp(to.offset, k)
+		_clamp()
+	if AccessSettings.calm or not is_inside_tree():
+		step.call(1.0)
+		return
 	_glide = create_tween()
 	_glide.tween_method(step, 0.0, 1.0, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+## Where the map goes to show `id`: {"zoom", "offset"}. In the middle of
+## `free` (the part of the view nothing big covers), as near to it as the
+## map's edges let it, clear of `cards` (what lies over the map's corners). A
+## place at the edge that would stay under one brings the map closer: that
+## moves it away from the edge.
+func aim(id: String, free: Rect2, cards: Array[Rect2]) -> Dictionary:
+	var least := maxf(base_zoom, min_zoom())
+	var z := least
+	while true:
+		var spot := map_pos(id) * z
+		var at := _clear_spot(spot, spot + (size - map_size() * z).min(Vector2.ZERO), free, cards)
+		if at != Vector2.INF:
+			return {"zoom": z, "offset": (at - spot).round()}
+		if z >= CLOSEST:
+			break
+		z = minf(z * 1.1, CLOSEST)
+	return {"zoom": least, "offset": (free.get_center() - map_pos(id) * least).round()}
+
+
+## The point nearest the middle of `free` where a place shows clear of
+## `cards`, between `low` and `high` (the map's edges); Vector2.INF if none.
+func _clear_spot(high: Vector2, low: Vector2, free: Rect2, cards: Array[Rect2]) -> Vector2:
+	var want := free.get_center().clamp(low, high)
+	var xs: Array[float] = [want.x]
+	var ys: Array[float] = [want.y]
+	for c in cards:
+		xs.append_array([c.position.x - MARKER.end.x - 1.0, c.end.x - MARKER.position.x + 1.0])
+		ys.append_array([c.position.y - MARKER.end.y - 1.0, c.end.y - MARKER.position.y + 1.0])
+	var best := Vector2.INF
+	for x in xs:
+		for y in ys:
+			var at := Vector2(x, y)
+			if at != at.clamp(low, high) or not free.has_point(at):
+				continue
+			var over := Rect2(at + MARKER.position, MARKER.size)
+			if cards.any(func(c: Rect2) -> bool: return c.intersects(over)):
+				continue
+			if best == Vector2.INF or at.distance_to(want) < best.distance_to(want):
+				best = at
+	return best
+
+
+func gliding() -> bool:
+	return _glide != null and _glide.is_running()
 
 
 ## A glide lands at once.
@@ -395,18 +442,32 @@ func panning(within_ms := 900) -> bool:
 func _clamp() -> void:
 	var m := map_size() * zoom
 	offset.x = (size.x - m.x) / 2.0 if m.x <= size.x else clampf(offset.x, size.x - m.x, 0.0)
-	var spare := size.y - m.y   # the room around a map shorter than the view
-	if spare >= 0.0:
-		offset.y = clampf(offset.y, spare * align, minf(spare * align + _room, maxf(spare, spare * align)))
-	else:
-		offset.y = clampf(offset.y, spare, _room)
+	offset.y = (size.y - m.y) * align if m.y <= size.y else clampf(offset.y, size.y - m.y, 0.0)
 	offset = offset.round()
 	queue_redraw()
 
 
-## The closest it zooms out: the whole world's width (or the art's size, on
-## a screen wider than the map).
+var _resize := {"frame": -1}   # the last change of size: when, and from and to where the map went
+
+
+## Kept inside its new size. What's above or under it can change its height a
+## few times on the way to the right one, all in one frame: each starts from
+## where the map was before the first, so a wrong one leaves nothing behind.
+func _on_resized() -> void:
+	var now := Engine.get_process_frames()
+	if now != int(_resize.frame) or offset != _resize.to or zoom != _resize.to_zoom:
+		_resize = {"frame": now, "from": offset, "from_zoom": zoom}
+	offset = _resize.from
+	zoom = _resize.from_zoom   # its setter clamps, and fills the view (fills)
+	_resize.to = offset
+	_resize.to_zoom = zoom
+
+
+## The furthest it zooms out: the whole world's width (or the art's size, on
+## a screen wider than the map); where it fills its view, as far as it does.
 func min_zoom() -> float:
+	if fills:
+		return maxf(size.x / map_size().x, size.y / map_size().y)
 	return minf(fit_zoom(), 1.0)
 
 
@@ -418,12 +479,12 @@ func zoom_by(factor: float, pivot := Vector2(-1, -1)) -> void:
 	if pivot.x < 0.0:
 		pivot = size / 2.0
 	_stop_glide()
-	var z := clampf(zoom * factor, min_zoom(), MAX_ZOOM)
+	var z := clampf(zoom * factor, min_zoom(), maxf(MAX_ZOOM, zoom))
 	if is_equal_approx(z, zoom):
 		return
 	var spot := (pivot - offset) / zoom
 	zoom = z
-	_room = top_room
+	base_zoom = z
 	offset = pivot - spot * z
 	_clamp()
 	last_drag_ms = Time.get_ticks_msec()   # like a pan: a back gesture now isn't a back
@@ -434,7 +495,6 @@ func pan_by(d: Vector2) -> void:
 	if held:
 		return
 	_stop_glide()
-	_room = top_room
 	offset += d
 	_clamp()
 
@@ -509,7 +569,6 @@ func _gui_input(event: InputEvent) -> void:
 		if _dragging or event.position.distance_to(_press_at) > TAP_SLOP:
 			_dragging = true
 			last_drag_ms = Time.get_ticks_msec()
-			_room = top_room
 			offset = _press_offset + (event.position - _press_at)
 			_clamp()
 		accept_event()

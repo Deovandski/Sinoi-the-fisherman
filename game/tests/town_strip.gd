@@ -49,6 +49,7 @@ func _room(what: String, wide: bool) -> void:
 	for id in ["Sanbi", "Forway", "Waterfall", "Hifuna", "Gandew", "Aldemeri", "sunland"]:
 		_map.select_place(id)
 		await _frames(4)
+		_map._map.settle()   # the way there has its own test (map_camera)
 		var strip: Rect2 = _map._strip.get_global_rect()
 		var map: Rect2 = _map._map.get_global_rect()
 		var footer: Rect2 = _map._footer.get_global_rect()
@@ -83,6 +84,7 @@ func _controller(what: String) -> void:
 	await _press(JOY_BUTTON_Y)
 	await _frames(3)
 	_check(_map._card.visible and _map._card.place == "Forway" and _focus() == null, "Y: Forway's picture, big")
+	_map._map.settle()
 	var card: Rect2 = _map._card.get_global_rect()
 	_check(get_viewport().get_visible_rect().encloses(card), "%s: on the screen (%s)" % [what, card])
 	var at: Vector2 = _map._map.global_position + _map._map.screen_pos("Forway")
@@ -130,6 +132,7 @@ func _touch(what: String) -> void:
 	_check(_map._card.place == "Waterfall", "and it goes along to the next town")
 	_check(_map.go_back() and not _map._card.visible, "the phone's back closes it")
 	_check(_map.go_back() and _map._selected == "Sanbi" and not _map.city_on(), "then goes to his town")
+	await _frames(2)
 	await _tap(_map._strip.small)
 	await _tap(_map._card.picture)
 	_check(_map.city_on(), "his town's big picture goes into the town")

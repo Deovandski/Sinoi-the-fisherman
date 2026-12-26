@@ -235,6 +235,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/town_strip.tscn 2>&1 | tee /tmp/townstrip.log
           ! grep -q "SCRIPT ERROR" /tmp/townstrip.log
           grep -q "TOWN STRIP OK" /tmp/townstrip.log
+          # The map while towns are picked, frame by frame: the strip never covers it, it follows, and fills its space.
+          ~/godot/godot --headless --path game res://tests/map_camera.tscn 2>&1 | tee /tmp/mapcamera.log
+          ! grep -q "SCRIPT ERROR" /tmp/mapcamera.log
+          grep -q "MAP CAMERA OK" /tmp/mapcamera.log
           # The performance counter, the quests and the warnings, right below the header on every size of screen.
           ~/godot/godot --headless --path game res://tests/top_right.tscn 2>&1 | tee /tmp/topright.log
           ! grep -q "SCRIPT ERROR" /tmp/topright.log

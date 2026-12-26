@@ -58,6 +58,7 @@ var _card: TownCard        # its picture, big, while _card_open
 var _card_open := false
 var _hold := 0.0           # how long A has been held to set out
 var _follow_in := 0        # frames until the map moves to the picked place
+var _aimed := Vector2.ZERO   # the map's size when it last set off for a place
 var _bar_h := 18.0         # where the top bar ends
 var _zoom: TownZoom        # the way into the town and out of it
 var _was_in := false       # the town showed last frame: it changes, and the zoom starts
@@ -157,6 +158,7 @@ func _ready() -> void:
 	_map.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_map.offset_top = 18
 	_map.align = 0.0   # the map right under the top bar, no gap (issue #186)
+	_map.fills = true
 	_map.picked.connect(_on_picked)
 	_map.fish_picked.connect(_on_map_fish)
 	fishing_chosen.connect(_on_fishing_chosen)
@@ -230,6 +232,10 @@ func _ready() -> void:
 	_strip.visible = false
 	_strip.turned.connect(_turn_way)
 	_strip.pictured.connect(func(): _open_card(not _card_open))
+	_strip.resized.connect(func():
+		if _opened:
+			_fit_map()
+			_layout_footer())
 	add_child(_strip)
 	# A pop-up taller than the space above the footer scrolls (issue #188).
 	_scroll = ScrollContainer.new()
@@ -355,6 +361,7 @@ func _ready() -> void:
 	_card = TownCard.new()
 	_card.visible = false
 	_card.way_picked.connect(_pick_way)
+	_card.refit.connect(_fit_map)
 	add_child(_card)
 	var pad := get_node_or_null("/root/PadInput")
 	if pad != null:   # the strip shows the buttons in use
@@ -387,7 +394,7 @@ func _ready() -> void:
 		_left_by = {}
 	match str(how.mode):
 		MapOpening.WORLD:
-			_from_zoom = _map.fit_zoom()
+			_from_zoom = _map.min_zoom()
 			_zoom_time = ZOOM_TIME
 			if AccessSettings.calm:
 				# Reduce flashing and motion (#610): no zoom in, the map
@@ -763,6 +770,7 @@ func finish_zoom() -> void:
 		return
 	_zooming = false
 	_map.zoom = 1.0
+	_map.base_zoom = _map.zoom
 	_dock_in = 1.0
 	_apply_dock()
 	_map.center_on(_map.here)
@@ -805,7 +813,7 @@ func _on_picked(id: String) -> void:
 ## The place shown: marked on the map, with the way there.
 func _look_at(id: String) -> void:
 	if _selected == _map.here and id != _map.here:
-		_zoom_before = _map.zoom
+		_zoom_before = _map.base_zoom
 	_selected = id
 	_side = ""
 	_map.selected = "" if _selected == _map.here else _selected
@@ -1757,20 +1765,27 @@ func _lay_strip() -> void:
 	var on := (strip_on() or _zoom.flying) and _strip.get_child_count() > 0 and _opened
 	_strip.visible = on
 	_card.visible = on and _card_open and not _zooming
-	var top := 0.0
 	if on:
 		if strip_on() and _strip.wide != ScreenFit.landscape(size):
 			_fill_strip()   # the window turned
-		var h := ceilf(_strip.get_combined_minimum_size().y)
-		_strip.size = Vector2(size.x, h)
 		_strip.modulate.a = _dock_in
-		if _strip.wide:
-			top = roundf(h * _dock_in)
-			_strip.position = Vector2(0, _bar_h - 1.0)
-		else:
-			_strip.position = Vector2(0, size.y - footer_height() - h)
-	if not is_equal_approx(_map.offset_top, _bar_h + top):
-		_map.offset_top = _bar_h + top
+		# Only where it is and how wide: it's as tall as what it holds by itself.
+		# Just filled, its words don't know their width yet and ask for a line a
+		# word; a height read from it then covered the map for a frame.
+		var edge := _bar_h - 1.0 if _strip.wide else size.y - footer_height()
+		_strip.grow_vertical = Control.GROW_DIRECTION_END if _strip.wide else Control.GROW_DIRECTION_BEGIN
+		for to in [[SIDE_LEFT, 0.0], [SIDE_RIGHT, size.x], [SIDE_TOP, edge], [SIDE_BOTTOM, edge]]:
+			if _strip.get_offset(to[0]) != to[1]:
+				_strip.set_offset(to[0], to[1])
+	_fit_map()
+
+
+## The map's edge at the strip's, and the big picture between them: again
+## whenever the strip's height changes, before anything is drawn.
+func _fit_map() -> void:
+	var top := _bar_h + (roundf(_strip.size.y * _dock_in) if _strip.visible and _strip.wide else 0.0)
+	if not is_equal_approx(_map.offset_top, top):
+		_map.offset_top = top
 	if _card.visible:
 		var gap := 0.0 if not _strip.wide else 2.0
 		var room := size.y - footer_height() - _map.offset_top - _strip_h() - gap * 2.0
@@ -1786,16 +1801,21 @@ func _strip_h() -> float:
 	return roundf(_strip.size.y * _dock_in) if _strip != null and _strip.visible and not _strip.wide else 0.0
 
 
-## The picked place stays in sight: off the map's edge or under the big
-## picture, the map moves to it, once the strip and the picture have their size.
+## The map goes along with the picked place, once the strip and the picture
+## have their size: a controller's or the keyboard's always comes to the middle
+## (Deovandski, 2026-12-26: "have the camera follow the current selection of
+## the user"). A finger's or a mouse's moves the map only from its edge or from
+## under something, so what he's pressing doesn't slide away.
 func _follow() -> void:
 	_follow_in = 2
 
 
 func _keep_in_sight() -> void:
-	if _follow_in == 0:
+	# The strip or the legend took another height while it glides: to the new middle.
+	var again := _follow_in == 0 and _map.gliding() and _map.size != _aimed
+	if (_follow_in == 0 and not again) or _zoom.flying:
 		return
-	_follow_in -= 1
+	_follow_in = maxi(_follow_in - 1, 0)
 	if _follow_in > 0 or not strip_on() or _zooming or _selected == "":
 		return
 	var free := Rect2(Vector2.ZERO, _map.size)
@@ -1810,9 +1830,10 @@ func _keep_in_sight() -> void:
 	var margin := Vector2(24, 24).min(free.size / 3.0)
 	var at := _map.screen_pos(_selected)
 	var hidden := _corner_cards().any(func(r): return r.grow(6.0).has_point(at))
-	if not hidden and Rect2(free.position + margin, free.size - margin * 2.0).has_point(at):
+	if not again and not _on_buttons() and not hidden and Rect2(free.position + margin, free.size - margin * 2.0).has_point(at):
 		return
-	_map.pan_by((free.get_center() - at).round())
+	_aimed = _map.size
+	_map.glide(_map.aim(_selected, free, _corner_cards()))
 
 
 ## A held on the map (a controller or the keyboard): the way there fills with
@@ -2123,8 +2144,11 @@ func to_town() -> void:
 
 
 func _glide_home() -> void:
-	_map.glide_to(_map.here, _zoom_before if _zoom_before > 0.0 else _map.zoom)
+	if _zoom_before > 0.0:
+		_map.base_zoom = _zoom_before
 	_zoom_before = -1.0
+	_aimed = _map.size
+	_map.glide(_map.aim(_map.here, Rect2(Vector2.ZERO, _map.size), _corner_cards()))
 
 
 ## True while the controller or the keyboard is in use.
@@ -2620,9 +2644,6 @@ func _place_cards() -> void:
 		_town_tag.size = tag
 	_sinoi_box.position = Vector2(2, top + (tag.y + 2.0 if tag.y > 0.0 else 0.0))
 	_map.clear_zoom(Rect2(_stack.position - _map.position, _stack.size))
-	_map.top_room = 0.0
-	for r in _corner_cards():
-		_map.top_room = maxf(_map.top_room, r.end.y + 4.0)
 
 
 ## Where Sinoi's cards and the top right stack lie over the map, in the map's
