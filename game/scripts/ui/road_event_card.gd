@@ -101,7 +101,7 @@ func show_event(e: Dictionary, choices: Array) -> void:
 		_center.call_deferred()
 		return
 	for choice in choices:
-		var words := tr("Slip past (Danger sense)") if choice.get("slip", false) else (tr("Leave it to the escort") if choice.get("escort", false) else tr(str(choice.get("text", ""))))
+		var words := _words(choice)
 		var b: Button
 		if int(choice.get("price", 0)) > 0:   # a night at a road inn (issue #260)
 			b = Money.button(words + ": %s", [int(choice.price)], func(): chosen.emit(choice), 8)
@@ -116,6 +116,16 @@ func show_event(e: Dictionary, choices: Array) -> void:
 		b.disabled = bool(choice.get("poor", false))
 		_box.add_child(b)
 	_center.call_deferred()
+
+
+func _words(choice: Dictionary) -> String:
+	if choice.get("slip", false):
+		return tr("Slip past (Danger sense)")
+	if choice.get("escort", false):
+		return tr("Leave it to the escort")
+	if choice.get("crew", false):   # issue #1140
+		return tr("Leave it to the crew (%d%% safe)") % roundi(RoadGuards.chance("crew") * 100.0)
+	return tr(str(choice.get("text", "")))
 
 
 ## Choices with an icon (the night's, issue #316) as tiles like the map's

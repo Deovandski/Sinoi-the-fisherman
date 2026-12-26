@@ -18,7 +18,8 @@ extends RefCounted
 ##   circle by circle (#994: the lore map's water circles); a road inn the
 ##   World Lore names on the water is a harbour stop the boat calls at.
 ## Off the road (Aldemeri) he always sleeps outside.
-## A private or merchant's wagon (or boat) gives him a bunk every night, and
+## A private or merchant's wagon (or boat) gives him a bunk every night, the
+## Shared Boat one on the water (#1140), and
 ## on a merchant's ride road inns cost less (Travel.inn_share).
 ## Where the road inns stand never changes, whichever way he walks the road.
 ## Numbers: inns.json "road".
@@ -112,7 +113,7 @@ static func options(trip: Dictionary, i: int, camp := "", save := {}, way_id := 
 	# with the merchants the whole way (#630).
 	if (camp == MERCHANTS or (way_id == "merchant" and not Travel.has_bunk(save, way_id))) and not at_sea:
 		out.append({"id": MERCHANTS, "price": 0})
-	if Travel.has_bunk(save, way_id) and not off_road:
+	if Travel.has_bunk(save, way_id, at_sea) and not off_road:
 		out.append({"id": Inn.WAGON, "price": 0})
 	var inn := inn_at(trip, i)
 	if at_sea:

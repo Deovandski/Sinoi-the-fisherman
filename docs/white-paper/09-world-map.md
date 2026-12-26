@@ -95,7 +95,7 @@ The Vraki campaign's [route table](https://github.com/Deovandski/Vraki-West-Marc
 
   ![The event on a phone: two feet by the forest, and what comes of leaving some fruit](img/2026-12-24-perderhora.png)
 - **Emerenthy lights the way** ([#967](https://github.com/Deovandski/Sinoi-the-fisherman/issues/967); Deovandski, 2026-12-18, picked "night events + Wood People"). From the World Lore (Flora › Emerenthy): "you can also rip them off the ground and shake them as an emergency torch, but they don't last that long", and "if Trunk people like you, they will get the methyl to guide you". Emerenthy is now a Pocket item (a gold A in the backpack): with one carried, it's used by itself, one an event. The Blue Wozens at night, a Wozen pack and sea fog play their game **two steps easier** ("Your Emerenthy lit the way." after it), and the **Wood People** guide him past without a choice (since #999 only on the plateau roads and near Tastyleaf, where the Wood People live; the Emerenthy itself is picked in the Freeish Forests and the lowlands, so he carries one there). Paying or waiting uses none. The rolls on the road don't change (#636), only how the event plays (`road_events.json` › `emerenthy`, `RoadEvents.torch_for`). Test `test_emerenthy.gd`.
-- **A Forway escort** ([#968](https://github.com/Deovandski/Sinoi-the-fisherman/issues/968); Deovandski, 2026-12-18, picked from West March's road). A Forway embassy's **Escort** tab books one for the next trip, wherever it goes. It costs 6 balls a circle, added to the fare in the travel reel and paid when he leaves (`ForwayEscort`, `road_events.json` › `forway_escort`). On that trip the bandits who stop travellers (the Blue Wozens by day and night, the Aldemeri bandits, smugglers) still come, on the same rolls as ever (#636), but the escort waves them off: a line in the footer instead of the card. Danger sense names them "(escorted)", and the road's chips show the escort. It's gone when he arrives. Unlike the hired adventurers of the Private Wagon or Ride with Escort, who handle any trouble when asked, it only takes the bandits, and works with any way. Which events it skips and the price are Claude's first guess; test `test_forway_escort.gd`.
+- **A Forway escort** ([#968](https://github.com/Deovandski/Sinoi-the-fisherman/issues/968); Deovandski, 2026-12-18, picked from West March's road). A Forway embassy's **Escort** tab books one for the next trip, wherever it goes. It costs 6 balls a circle, added to the fare in the travel reel and paid when he leaves (`ForwayEscort`, `road_events.json` › `forway_escort`). On that trip the bandits who stop travellers (the Blue Wozens by day and night, the Aldemeri bandits, smugglers) still come, on the same rolls as ever (#636), but the escort waves them off: a line in the footer instead of the card. Danger sense names them "(escorted)", and the road's chips show the escort. It's gone when he arrives. Unlike the hired adventurers of the Private Wagon or Ride with Escort, who meet any trouble, it only takes the bandits, and works with any way; since #1140 both can fail ([Trouble on a protected trip](#trouble-on-a-protected-trip)). Which events it skips and the price are Claude's first guess; test `test_forway_escort.gd`.
 - **Dev Mode › Road events** (it was "Road events: try them" until #824; [#261](https://github.com/Deovandski/Sinoi-the-fisherman/issues/261)): pick any event, or a night on a main road, and play its card as the road does, land games and the slip included. What it costs or gives lands on a copy of the save. The line under the picker says where the event happens, its kind, the season it's likelier in, and its West March source.
 - **Kept out:** one West March group, by Deo's ruling, since the game is for all ages.
 - One source: `game/data/road_events.json` (events, omens, odds, seasons), `inns.json` › `road` (nights), `places.json` › `travel` (main roads, fares); code in `scripts/map/road_events.gd`, `scripts/map/road_nights.gd`, `scripts/journey_screen.gd`, `scripts/ui/road_event_card.gd`, `scripts/land/land_game_run.gd`; tests in `test_road_events.gd`. Every number is a first guess, to tune by playing.
@@ -149,15 +149,15 @@ His answers on the issue added more. Use "Shared Boat" on the water, and the wat
 
   | Sinoi has | Way | Fare | What he gets |
   | --- | --- | --- | --- |
-  | no Egua | **Shared Wagon / Boat** | the plain fare | Nights at road inns, campfires, his camp or rough; on deck at sea |
+  | no Egua | **Shared Wagon / Boat** | the plain fare | Nights at road inns, campfires or his camp; on the water a bunk and its crew (#1140) |
   | no Egua, land only | **Walk** | free | Every other circle takes an extra night (paid again, or slept rough), and 5% more trouble at every circle |
-  | no Egua | **Private Wagon / Boat** | 1.6× the fare + 8 pearls a circle | A bunk every night (≥55% energy), guards (3% less trouble) and an escort (*Leave it to the escort*) |
-  | anything, and the guild's friendship | **Half-Cruro Boat** (#1130) | 8 pearls a circle, 5 at five hearts | Between Sanbi, Cruro and Tastyleaf, with the private boat's bunk and protection. See [The Half-Cruro guild](#the-half-cruro-guild) |
+  | no Egua | **Private Wagon / Boat** | 1.6× the fare + 8 pearls a circle | A bunk every night (≥55% energy), guards (3% less trouble) who meet the rest by themselves ([Trouble on a protected trip](#trouble-on-a-protected-trip)) |
+  | anything, and the guild's friendship | **Half-Cruro Boat** (#1130) | 8 pearls a circle, 5 at five hearts | Between Sanbi, Cruro and Tastyleaf, with a bunk and its crew's protection (#1140). See [The Half-Cruro guild](#the-half-cruro-guild) |
   | an Egua | **Ride** | the Egua's fare (child half, adult free) | 5% less trouble, a head start in land games |
   | an Egua | **Ride with Escort** | the Egua's fare + 8 pearls a circle | The above, plus the escort |
   | an offer | **Merchant's Wagon** | free | The escort, guards and road inns at half price; a bunk too, without an Egua |
 
-- **Out at sea** (`water_regions`: the Sea & Islands lanes) there are no road inns, campfires or room to pitch a camp. Sinoi sleeps **on deck** (≥35% energy), or in his bunk on a private or merchant's boat. A trip that's all water calls the ways boats, and a mixed one says "Shared Wagon and Boat".
+- **Out at sea** (`water_regions`: the Sea & Islands lanes) there are no road inns, campfires or room to pitch a camp. Sinoi sleeps in a bunk on the Shared Boat (#1140), a private or a merchant's boat, or **on deck** (≥35% energy). A trip that's all water calls the ways boats, and a mixed one says "Shared Wagon and Boat".
 - **Merchant hearts** (`merchants.json`, `Merchants` in `scripts/map/merchants.gd`), as in Stardew Valley:
   - Every pearl of fish sold at a town's market is a point with its merchants. 100 points make a heart, up to 10, and hearts never drop.
   - **Where they show:** a row under the market's title (hold it for the explainer), "+♥" after a deal that fills one, and the Journal's new **Merchants** page. That page lists every market town with its hearts, the pearls to the next one and the free-ride odds there.
@@ -408,6 +408,28 @@ Issue [#1120](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1120). De
 - `tools/world_map.py` works the way to Aldemeri out from the lore's map (`OFF_ROAD`, `off_road` in `routes.json`); `Travel.off_road()`, `Travel.stranded()`, `RoadEvents.warnings()`, `MapView.top_room`. Nothing new is in the save. Tests: `tests/test_free_travel.gd`, `tests/town_strip.tscn`.
 
 ![Free travel: the way to Gandew and its warning, the ways to Aldemeri, Sinoi refusing Sunland, and the road to Aldemeri with its nights outside.](img/2026-12-25-free-travel.png)
+
+## Trouble on a protected trip
+
+Issue [#1140](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1140). Deovandski, 2026-12-25: "it would be just an automatic event where Sinoi will be safe 95%+ of it. And if somehow the roll for the check is bad, then sinoi is screwed as has to fork over his money."
+
+| How he travels | What happens when trouble comes | Safe |
+| --- | --- | --- |
+| Private Wagon or Boat, Ride with Escort, a merchant's ride | The guards meet it by themselves: a line in the footer, and the trip goes on | 97% |
+| Any way, with a booked Forway escort | The same, for the bandits it knows (the Blue Wozens, the Aldemeri bandits, smugglers) | 97%, and nearly 100% beside other guards |
+| The Shared Boat, the Half-Cruro Boat | The card asks as ever, with *Leave it to the crew* | 85% |
+| The Shared Wagon, on foot, on his own Egua | The card asks as ever | Up to him |
+
+- **A bad roll with guards** stops the trip with a card. Bandits take **all the balls he carries** (Claude's reading of "his money"); what Forway stores for him is safe. An animal, a Hash creature or the weather costs what it costs a Sinoi alone.
+- **When the crew doesn't hold**, he loses what losing to that trouble alone costs, never the whole purse.
+- **The Shared Boat has a bunk** now, as the private one does, but only on the water: the Shared Wagon has none. Deovandski, of a bunk and the crew's protection: "If it's a shared boat, then yes. Except private boat comes with security with adventures/guards etc which greatly reduce danger."
+- **Left to Sinoi all the same:** good events, people with something to say (he can still *Leave it to the escort*, which always works), a falling Greenbread and an abandoned bandit camp, where there may be something to win. Bandits who count him a friend let him by, and so do bandits who find an empty purse.
+- **The road rolls the same trouble** with or without guards, and whether they hold is a roll of the day and the circle, the same in every game.
+- **The guild's boat** ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro, and its line on the world map says so.
+- Shared trips never go through Hifuna, or any other place he won't go to: Forway to Tastyleaf is by Sanbi and the ocean.
+- Code: `RoadGuards` (`scripts/map/road_guards.gd`), `road_events.json` › `protection`. The 97%, the 85% and which kinds of trouble count are Claude's first guess. Dev Mode › Road events plays the bad roll (*With guards who don't hold*). Tests: `tests/test_road_guards.gd`, `tests/guarded_road.tscn`.
+
+![The guards deal with it and the trip goes on; the Beer Balls get past them and take his balls; smugglers on the Shared Boat with the crew's choice; and a crew that didn't hold.](img/2026-12-26-road-guards.png)
 
 ## Private boats and the Half-Cruro
 

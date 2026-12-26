@@ -217,7 +217,7 @@ func fill(service: String, into: VBoxContainer) -> void:
 ## A Forway escort for the next trip (issue #968): booked here, paid with
 ## the fare when he leaves.
 func _escort() -> void:
-	_box.add_child(_label(tr("A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."), 7, Color("c0cbdc")))
+	_box.add_child(_label(tr("A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."), 7, Color("c0cbdc")))
 	var cost := Money.text(tr("%s a circle, added to the fare when you leave."), [ForwayEscort.per_circle()], 7, Color("ffd166"), false)
 	cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_box.add_child(cost)

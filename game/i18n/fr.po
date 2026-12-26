@@ -155,11 +155,17 @@ msgstr "Une botte : 1 jour"
 msgid "A bunk every night. A crew the swamp knows."
 msgstr ""
 
-msgid "A bunk every night. An escort."
-msgstr "Une couchette chaque nuit. Une escorte."
+msgid "A bunk every night. A crew."
+msgstr ""
+
+msgid "A bunk every night. Guards."
+msgstr ""
 
 msgid "A bunk on board (free)"
 msgstr "Une couchette à bord (gratuit)"
+
+msgid "A bunk on the water, inns or campfires ashore."
+msgstr ""
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -280,14 +286,14 @@ msgstr "Une escorte de Forway"
 msgid "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun."
 msgstr "Un garde de Forway survole la route sur un Big Winga, en éclaireur. Ses immenses plumes étincellent au soleil."
 
-msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
-msgstr "Un garde de Forway t'accompagne pendant ce voyage, compris dans le prix. Les Blue Wozens, les bandits d'Aldemeri et les contrebandiers te laissent passer."
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
+msgstr ""
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "Un garde de Forway t'accompagne lors de ton prochain voyage et chasse les bandits."
 
-msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
-msgstr "Un garde de Forway t'accompagne lors de ton prochain voyage, où que tu ailles. Les Blue Wozens, les bandits d'Aldemeri et les contrebandiers voient l'insigne et te laissent passer."
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
+msgstr ""
 
 msgid "A Forway notice"
 msgstr "Un avis de Forway"
@@ -3250,8 +3256,8 @@ msgstr "Marché conclu : tu paies %s"
 msgid "Deals"
 msgstr "Accords"
 
-msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr "Plus cher, avec une couchette chaque nuit, des gardes et une escorte qui s’occupe de tous les ennuis."
+msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
+msgstr ""
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6213,6 +6219,9 @@ msgstr "Il faut une canne moyenne ou lourde."
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "Il faut un pêcheur costaud pour en sortir deux par jour, à moins d'être de la seule famille bénie par le True Sanbi King. Demande aux quais leur danse de prière quotidienne."
 
+msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
+msgstr ""
+
 msgid "It tilts its head"
 msgstr "Il penche la tête"
 
@@ -6227,6 +6236,12 @@ msgstr "Il t’a compris. Il rendra plus volontiers le prochain poisson."
 
 msgid "It understood!"
 msgstr "Compris !"
+
+msgid "It was too much for the crew."
+msgstr ""
+
+msgid "It was too much for the guards."
+msgstr ""
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6616,6 +6631,10 @@ msgstr "Leur laisser un poisson sur la route"
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Leave it"
 msgstr "Le laisser"
+
+#, c-format
+msgid "Leave it to the crew (%d%% safe)"
+msgstr ""
 
 msgid "Leave it to the escort"
 msgstr "Laisser faire l'escorte"
@@ -8056,9 +8075,6 @@ msgstr "Par une nuit calme, une énorme tête chauve et sombre surgit près de t
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "Sur écran tactile, le processeur joue le deuxième doigt dans les jeux à deux doigts."
-
-msgid "On deck on the water, inns or campfires ashore."
-msgstr "Sur le pont sur l'eau, auberges ou feux de camp à terre."
 
 msgid "On deck."
 msgstr "Sur le pont."
@@ -10455,9 +10471,6 @@ msgstr "Dors ici pour finir la journée et remplir ton énergie. Les meilleures 
 msgid "Sleep on deck (free)"
 msgstr "Dormir sur le pont (gratuit)"
 
-msgid "Sleep on deck."
-msgstr "Dormir sur le pont."
-
 msgid "Sleep outside"
 msgstr "Dormir dehors"
 
@@ -11664,6 +11677,9 @@ msgstr "Le CPU joue ton autre doigt"
 msgid "The crate is full: sell these first"
 msgstr "La caisse est pleine : vends d'abord ceux-ci"
 
+msgid "The crew handled it. Nothing lost."
+msgstr ""
+
 msgid "The Cruros"
 msgstr "Les Cruros"
 
@@ -11705,11 +11721,11 @@ msgstr "Les ascenseurs de la Guilde des Ascenseurs montent et descendent la fala
 msgid "The elevator queue"
 msgstr "La file de l'ascenseur"
 
+msgid "The escort deals with nearly any trouble."
+msgstr ""
+
 msgid "The escort handled it. Nothing lost."
 msgstr "L'escorte s'en est chargée. Rien de perdu."
-
-msgid "The escort handles any trouble."
-msgstr "L’escorte s’occupe de tous les ennuis."
 
 #. data/junk.json: junk_kumurso_glow.lore (a line about it)
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
@@ -11796,6 +11812,10 @@ msgstr "La lueur montre où la lumière dévie le poisson, pas où il est. Lance
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "Le garde a entendu parler de la menace des usuriers. Forway peut te prêter ce qui te manque pour les payer."
 
+#, c-format
+msgid "The guards deal with it: %s."
+msgstr ""
+
 msgid "The guild"
 msgstr ""
 
@@ -11850,11 +11870,11 @@ msgstr "Le type d'eau où pêcher. Chacun a ses propres poissons."
 msgid "The kind used for white ink. Found near Cruroland."
 msgstr "Le genre dont on fait l’encre blanche. On en trouve près de Cruroland."
 
-msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr "Le bateau commun du royaume : le prix normal. Il n’y a pas d’auberges en mer."
+msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
+msgstr ""
 
-msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
-msgstr "Le Chariot et le Bateau partagés du royaume : le tarif normal. Sur l'eau, il dort sur le pont ou dans une auberge du port."
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
+msgstr ""
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "Le chariot commun du royaume : le prix normal, et il dort là où il s’arrête."
@@ -12257,6 +12277,9 @@ msgstr "Il n'y a plus de place dans le sac."
 
 msgid "There's no toy store here."
 msgstr "Il n'y a pas de magasin de jouets ici."
+
+msgid "They got past the guards. Sinoi has to hand over his balls."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13458,6 +13481,9 @@ msgstr "Hiver"
 #. data/road_events.json: fallen_tree: a choice (a button)
 msgid "Wish them luck and walk on"
 msgstr "Leur souhaiter bonne chance et continuer"
+
+msgid "With guards who don't hold"
+msgstr ""
 
 msgid "With it"
 msgstr "Avec"

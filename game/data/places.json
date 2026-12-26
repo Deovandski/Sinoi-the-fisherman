@@ -29,7 +29,8 @@
 		"'shared' is the Shared Wagon (the series, Vol.",
 		"2: kingdom-funded stops, 'Pamto's Shared Wagon', one passing every day), or the Shared Boat on the water ('water_regions': the legs out at sea, which have no road inns, campfires or room to pitch a camp; Sinoi sleeps on deck): the plain fare.",
 		"'walk' (no Egua, land only): free ('fare' 0), but every 'extra_night_every' circles takes one more night, and trouble is likelier ('encounter_cut' below 0 adds to the chance).",
-		"'private' is the Private Wagon (or Boat), escort included: 'fare' times the fare plus 'per_circle' pearls a circle (the escort's pay), 'encounter_cut' off the chance of trouble at every circle (its guards), 'escort' (on any trouble they can handle it: a choice on the card, nothing lost) and 'bunk' (every night a bunk on it: he wakes with at least 'night' of his energy, free).",
+		"'private' is the Private Wagon (or Boat), escort included: 'fare' times the fare plus 'per_circle' pearls a circle (the escort's pay), 'encounter_cut' off the chance of trouble at every circle (its guards), 'escort' (they meet trouble for him, RoadGuards, #1140) and 'bunk' (every night a bunk on it: he wakes with at least 'night' of his energy, free).",
+		"'crew' (issue #1140; Deovandski, 2026-12-25, of a bunk and the crew's protection: \"If it's a shared boat, then yes. Except private boat comes with security with adventures/guards etc which greatly reduce danger\"): on the water he can leave trouble to the boat's crew, who hold less often than guards. 'water_bunk': a bunk on the water only (the Shared Boat, not the Shared Wagon).",
 		"With an Egua the choices are 'ride' and 'ride_escort' ('egua': the fare times the Egua's cut, eguas.json).",
 		"'merchant' is a free ride offered by merchants (merchants.json: overheard at a tavern, or at the travelling merchants' campfire): the Private Wagon for free (with an Egua, a free Ride with Escort, no bunk), and road inns at 'inn_discount' of their price.",
 		"'auto_nights' (issue #624; Deovandski: \"If Sinoi pays for private wagon, the travel map just auto advances each night as it makes sense to just click 'Bunk' option everyday. The travel map is only halted if an event happens. Similar to hiring an escort when Sinoi has an egua. Similar to private boat.\"): on these ways the night is picked by itself (RoadNights.auto_night) and the road stops only for an encounter.",
@@ -44,9 +45,9 @@
 		"main_road_pearls": 3,
 		"ways": {
 			"walk": {"fare": 0.0, "encounter_cut": -0.05, "extra_night_every": 2, "land_only": true},
-			"shared": {"fare": 1.0},
+			"shared": {"fare": 1.0, "crew": true, "water_bunk": true},
 			"private": {"fare": 1.6, "per_circle": 8, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "auto_nights": true, "private_roads": true},
-			"half_cruro": {"guild": true, "fare": 0.0, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "auto_nights": true, "between": [["Sanbi", "Cruro"], ["Cruro", "Tastyleaf"]], "private_roads": true},
+			"half_cruro": {"guild": true, "fare": 0.0, "encounter_cut": 0.03, "crew": true, "bunk": true, "night": 0.55, "auto_nights": true, "between": [["Sanbi", "Cruro"], ["Cruro", "Tastyleaf"]], "private_roads": true},
 			"ride": {"fare": 1.0, "egua": true},
 			"ride_escort": {"fare": 1.0, "per_circle": 8, "escort": true, "egua": true, "auto_nights": true, "ask_at_inns": true, "private_roads": true},
 			"merchant": {"fare": 0.0, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "inn_discount": 0.5, "auto_nights": true}

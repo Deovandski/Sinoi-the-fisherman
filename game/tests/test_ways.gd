@@ -79,7 +79,9 @@ func _test_nights_at_sea() -> void:
 	Gear.buy(save, "camp_patched_tent")
 	var sea := Travel.find("Forway", "Triangle")
 	var ids := RoadNights.options(sea, 0, "", save, "shared").map(func(o): return str(o.id))
-	_check(ids == [Inn.DECK], "on the shared boat, only the deck (%s)" % [ids])
+	_check(ids == [Inn.WAGON, Inn.DECK], "on the shared boat, a bunk or the deck (#1140) (%s)" % [ids])
+	ids = RoadNights.options(sea, 0, "", save, "ride").map(func(o): return str(o.id))
+	_check(ids == [Inn.DECK], "on his Egua, only the deck (%s)" % [ids])
 	ids = RoadNights.options(sea, 0, RoadNights.MERCHANTS, save, "private").map(func(o): return str(o.id))
 	_check(ids == [Inn.WAGON, Inn.DECK], "on a private boat, a bunk or the deck (%s)" % [ids])
 	_check(Inn.wake_energy(Inn.DECK, 10, 0) == 4, "the deck wakes him with 35% (rounded up)")
@@ -308,7 +310,7 @@ func _test_nights_without_inn() -> void:
 			auto += 1
 			_check(str(RoadNights.auto_night(opts, save).get("id", "")) == RoadNights.CAMPFIRE, "circle %d, no inn: the campfire, picked for him" % i)
 	_check(auto > 0, "a road off the main ones has nights with no inn (%d asked, %d picked)" % [asked, auto])
-	# At sea, the deck alone: no inn, so it picks itself too (Deovandski,
+	# At sea, the boat's bunk or the deck: no inn, so it picks itself too (Deovandski,
 	# 2026-12-13: "if the only option is Deck when travelling, then it auto
 	# travels").
 	var sea := {}
@@ -318,8 +320,8 @@ func _test_nights_without_inn() -> void:
 			break
 	_check(not sea.is_empty(), "a sea lane to test")
 	var at_sea := RoadNights.options(sea, 0, "", save, "shared")
-	_check(at_sea.size() == 1 and str(at_sea[0].id) == Inn.DECK and not RoadNights.has_inn(at_sea), "out at sea: the deck alone, no inn")
-	_check(str(RoadNights.auto_night(at_sea, save).get("id", "")) == Inn.DECK, "so the deck is picked for him and the boat sails on")
+	_check(at_sea.size() == 2 and not RoadNights.has_inn(at_sea), "out at sea: the bunk or the deck, no inn")
+	_check(str(RoadNights.auto_night(at_sea, save).get("id", "")) == Inn.WAGON, "so the bunk is picked for him and the boat sails on")
 	save.pearls = 1000
 	Gear.buy(save, "camp_oiled_tent")
 	var own := RoadNights.auto_night(RoadNights.options(trip, 1, "", save, "walk"), save)

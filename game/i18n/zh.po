@@ -155,11 +155,17 @@ msgstr "一捆：1天"
 msgid "A bunk every night. A crew the swamp knows."
 msgstr ""
 
-msgid "A bunk every night. An escort."
-msgstr "每晚有铺位。有护卫。"
+msgid "A bunk every night. A crew."
+msgstr ""
+
+msgid "A bunk every night. Guards."
+msgstr ""
 
 msgid "A bunk on board (free)"
 msgstr "船上的铺位（免费）"
+
+msgid "A bunk on the water, inns or campfires ashore."
+msgstr ""
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -280,14 +286,14 @@ msgstr "福威护卫"
 msgid "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun."
 msgstr "一名福威卫兵骑着大温加从路上方飞过，在高处侦察。它巨大的羽毛在阳光下闪闪发亮。"
 
-msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
-msgstr "一名福威卫兵陪你走这趟路，费用已含在内。布卢沃增斯、阿尔德梅里强盗和走私犯都会放你过去。"
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
+msgstr ""
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "一名福威卫兵陪你走下一趟路，帮你赶走强盗。"
 
-msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
-msgstr "一名福威卫兵陪你走下一趟路，去哪都行。布卢沃增斯、阿尔德梅里强盗和走私犯看到徽章就会放你过去。"
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
+msgstr ""
 
 msgid "A Forway notice"
 msgstr "福威的通知"
@@ -3208,8 +3214,8 @@ msgstr "成交：你支付%s"
 msgid "Deals"
 msgstr "交易"
 
-msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr "更贵，但每晚有铺位、有守卫，还有护卫处理一切麻烦。"
+msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
+msgstr ""
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6162,6 +6168,9 @@ msgstr "要一根中型或重型竿。"
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "要一天钓上两条，得是个强壮的渔夫，除非你出自真·桑比王祝福过的那个家族。去码头问问他们每天的祈祷舞。"
 
+msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
+msgstr ""
+
 msgid "It tilts its head"
 msgstr "它歪了歪头"
 
@@ -6176,6 +6185,12 @@ msgstr "它听懂了。下一条鱼它会更乐意回礼。"
 
 msgid "It understood!"
 msgstr "听懂了！"
+
+msgid "It was too much for the crew."
+msgstr ""
+
+msgid "It was too much for the guards."
+msgstr ""
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6564,6 +6579,10 @@ msgstr "在路上给他们留一条鱼"
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Leave it"
 msgstr "别管它"
+
+#, c-format
+msgid "Leave it to the crew (%d%% safe)"
+msgstr ""
 
 msgid "Leave it to the escort"
 msgstr "交给护卫"
@@ -8002,9 +8021,6 @@ msgstr "平静的夜里，一颗巨大、黝黑的光头在你的船边升起，
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "在触屏上，双指小游戏的第二根手指由电脑来操作。"
-
-msgid "On deck on the water, inns or campfires ashore."
-msgstr "水上睡甲板，岸上有旅店或篝火。"
 
 msgid "On deck."
 msgstr "在甲板上。"
@@ -10390,9 +10406,6 @@ msgstr "在这里睡觉，结束这一天并补满体力。房间越好越贵，
 msgid "Sleep on deck (free)"
 msgstr "睡在甲板上（免费）"
 
-msgid "Sleep on deck."
-msgstr "睡在甲板上。"
-
 msgid "Sleep outside"
 msgstr "睡在外面"
 
@@ -11598,6 +11611,9 @@ msgstr "CPU 替你按另一根手指"
 msgid "The crate is full: sell these first"
 msgstr "箱子满了：先卖掉这些"
 
+msgid "The crew handled it. Nothing lost."
+msgstr ""
+
 msgid "The Cruros"
 msgstr "克鲁罗们"
 
@@ -11639,11 +11655,11 @@ msgstr "升降梯公会的升降梯沿悬崖上下，大约12分钟。每人20�
 msgid "The elevator queue"
 msgstr "电梯排队"
 
+msgid "The escort deals with nearly any trouble."
+msgstr ""
+
 msgid "The escort handled it. Nothing lost."
 msgstr "护卫搞定了。什么也没丢。"
-
-msgid "The escort handles any trouble."
-msgstr "护卫会处理一切麻烦。"
 
 #. data/junk.json: junk_kumurso_glow.lore (a line about it)
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
@@ -11730,6 +11746,10 @@ msgstr "亮光显示的是被光折射后的鱼，不是它真正的位置。往
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "守卫听说了高利贷的威胁。福威可以借给你还他们还差的钱。"
 
+#, c-format
+msgid "The guards deal with it: %s."
+msgstr ""
+
 msgid "The guild"
 msgstr ""
 
@@ -11784,11 +11804,11 @@ msgstr "在哪种水里钓鱼。每种水都有自己的鱼。"
 msgid "The kind used for white ink. Found near Cruroland."
 msgstr "做白墨水用的那种。在克鲁罗兰附近能找到。"
 
-msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr "王国的公共船：普通车费。海上没有旅店。"
+msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
+msgstr ""
 
-msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
-msgstr "王国的公共马车和船：普通票价。在水上他睡甲板，或住港口旅店。"
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
+msgstr ""
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "王国的公共马车：普通车费，车停在哪他就睡在哪。"
@@ -12190,6 +12210,9 @@ msgstr "背包里没有位置了。"
 
 msgid "There's no toy store here."
 msgstr "这里没有玩具店。"
+
+msgid "They got past the guards. Sinoi has to hand over his balls."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13388,6 +13411,9 @@ msgstr "冬"
 #. data/road_events.json: fallen_tree: a choice (a button)
 msgid "Wish them luck and walk on"
 msgstr "祝他们好运，继续走"
+
+msgid "With guards who don't hold"
+msgstr ""
 
 msgid "With it"
 msgstr "加上它"

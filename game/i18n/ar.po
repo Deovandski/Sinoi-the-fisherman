@@ -155,11 +155,17 @@ msgstr "حزمة: يوم واحد"
 msgid "A bunk every night. A crew the swamp knows."
 msgstr ""
 
-msgid "A bunk every night. An escort."
-msgstr "سرير كل ليلة. ومرافق حارس."
+msgid "A bunk every night. A crew."
+msgstr ""
+
+msgid "A bunk every night. Guards."
+msgstr ""
 
 msgid "A bunk on board (free)"
 msgstr "سرير على متن المركب (مجانًا)"
+
+msgid "A bunk on the water, inns or campfires ashore."
+msgstr ""
 
 #. data/road_events.json: merchants_camp.text (an event on the road; kid friendly, plain words)
 msgid "A caravan of travelling merchants has a big campfire going. They wave Sinoi over: there's stew, songs and room by the fire."
@@ -280,14 +286,14 @@ msgstr "حراسة فورواي"
 msgid "A Forway guard flies over the road on a Big Winga, scouting from up high. Its huge feathers flash in the sun."
 msgstr "حارس من فورواي يحلّق فوق الطريق على ظهر بيغ وينغا، يستطلع من الأعالي. ريشه الضخم يلمع في الشمس."
 
-msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass."
-msgstr "حارس من فورواي يرافقك في هذه الرحلة، والسعر يشمله. بلو ووزنز ولصوص ألديميري والمهرّبون يدعونك تمرّ."
+msgid "A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass."
+msgstr ""
 
 msgid "A Forway guard goes with you on your next trip and waves off the bandits."
 msgstr "حارس من فورواي يرافقك في رحلتك القادمة ويطرد اللصوص."
 
-msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge and let you pass."
-msgstr "حارس من فورواي يرافقك في رحلتك القادمة أينما ذهبت. يرى بلو ووزنز ولصوص ألديميري والمهرّبون الشارة فيدعونك تمرّ."
+msgid "A Forway guard goes with you on your next trip, wherever you go. The Blue Wozens, the Aldemeri bandits and smugglers see the badge, and nearly always let you pass."
+msgstr ""
 
 msgid "A Forway notice"
 msgstr "إشعار من فورواي"
@@ -3418,8 +3424,8 @@ msgstr "صفقة: تدفع %s"
 msgid "Deals"
 msgstr "الصفقات"
 
-msgid "Dearer, with a bunk every night, guards, and an escort who handles any trouble."
-msgstr "أغلى، مع سرير كل ليلة وحراس ومرافق يتولى أي متاعب."
+msgid "Dearer, with a bunk every night, and guards who deal with nearly any trouble."
+msgstr ""
 
 #. data/achievements.json: debt_free.name
 msgid "Debt Free"
@@ -6417,6 +6423,9 @@ msgstr "تحتاج صنارة متوسطة أو ثقيلة."
 msgid "It takes a strong fisher to land two a day, unless you're from the one family the True Sanbi King blessed. Ask the docks about their daily prayer dance."
 msgstr "اصطياد اثنتين في اليوم يحتاج صيّادًا قويًا، إلا إن كنت من العائلة الوحيدة التي باركها ملك سانبي الحقيقي. اسأل أهل الأرصفة عن رقصة صلاتهم اليومية."
 
+msgid "It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro."
+msgstr ""
+
 msgid "It tilts its head"
 msgstr "يميل برأسه"
 
@@ -6431,6 +6440,12 @@ msgstr "فهمك. سيردّ السمكة التالية بسرور أكبر."
 
 msgid "It understood!"
 msgstr "فهم!"
+
+msgid "It was too much for the crew."
+msgstr ""
+
+msgid "It was too much for the guards."
+msgstr ""
 
 #, c-format
 msgid "It will eat %d more fish today. The better the fish, the likelier it pays you back."
@@ -6824,6 +6839,10 @@ msgstr "اترك لهم سمكة على الطريق"
 #. data/road_events.json: hash_steen: a choice (a button)
 msgid "Leave it"
 msgstr "اتركها"
+
+#, c-format
+msgid "Leave it to the crew (%d%% safe)"
+msgstr ""
 
 msgid "Leave it to the escort"
 msgstr "اترك الأمر للحراسة"
@@ -8272,9 +8291,6 @@ msgstr "في ليلة هادئة يطفو رأس أصلع ضخم داكن بجا
 
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
 msgstr "على شاشة اللمس، يلعب الحاسوب بالإصبع الثاني في ألعاب الإصبعين."
-
-msgid "On deck on the water, inns or campfires ashore."
-msgstr "على الماء ينام على السطح، وعلى البر نُزُل أو نار مخيم."
 
 msgid "On deck."
 msgstr "على سطح القارب."
@@ -10715,9 +10731,6 @@ msgstr "نم هنا لتنهي اليوم وتملأ طاقتك. الغرف ال
 msgid "Sleep on deck (free)"
 msgstr "النوم على سطح السفينة (مجانًا)"
 
-msgid "Sleep on deck."
-msgstr "النوم على سطح السفينة."
-
 msgid "Sleep outside"
 msgstr "نَم في الخارج"
 
@@ -11928,6 +11941,9 @@ msgstr "الحاسوب يلعب إصبعك الآخر"
 msgid "The crate is full: sell these first"
 msgstr "الصندوق ممتلئ: بِع هذه أولاً"
 
+msgid "The crew handled it. Nothing lost."
+msgstr ""
+
 msgid "The Cruros"
 msgstr "الكرورو"
 
@@ -11969,11 +11985,11 @@ msgstr "مصاعد نقابة المصاعد تصعد الجرف وتنزله ف
 msgid "The elevator queue"
 msgstr "طابور المصعد"
 
+msgid "The escort deals with nearly any trouble."
+msgstr ""
+
 msgid "The escort handled it. Nothing lost."
 msgstr "تولّت الحراسة الأمر. لم يُفقد شيء."
-
-msgid "The escort handles any trouble."
-msgstr "المرافق يتولى أي متاعب."
 
 #. data/junk.json: junk_kumurso_glow.lore (a line about it)
 msgid "The faint green glow a Kumurso sheds, caught in a scrap of its skin. Scientists buy it."
@@ -12060,6 +12076,10 @@ msgstr "يُظهر التوهّج مكان السمكة كما يكسره الض
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "سمع الحارس بتهديد المرابين. تستطيع فورواي أن تُقرضك ما ينقصك لتدفع لهم."
 
+#, c-format
+msgid "The guards deal with it: %s."
+msgstr ""
+
 msgid "The guild"
 msgstr ""
 
@@ -12114,11 +12134,11 @@ msgstr "نوع الماء الذي تصطاد فيه. لكل نوع سمكه."
 msgid "The kind used for white ink. Found near Cruroland."
 msgstr "النوع الذي يُصنع منه الحبر الأبيض. يوجد قرب كرورولاند."
 
-msgid "The kingdom's Shared Boat: the plain fare. There are no inns out at sea."
-msgstr "المركب المشترك للمملكة: الأجرة العادية. لا نُزُل في عرض البحر."
+msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
+msgstr ""
 
-msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn."
-msgstr "عربة المملكة وقاربها المشتركان: الأجرة العادية. على الماء ينام على السطح أو في نُزُل الميناء."
+msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
+msgstr ""
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
 msgstr "العربة المشتركة للمملكة: الأجرة العادية، وينام حيث تتوقف."
@@ -12525,6 +12545,9 @@ msgstr "لا مكان في الحقيبة."
 
 msgid "There's no toy store here."
 msgstr "لا يوجد متجر ألعاب هنا."
+
+msgid "They got past the guards. Sinoi has to hand over his balls."
+msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13738,6 +13761,9 @@ msgstr "الشتاء"
 #. data/road_events.json: fallen_tree: a choice (a button)
 msgid "Wish them luck and walk on"
 msgstr "تمنَّ لهم الحظ وامضِ"
+
+msgid "With guards who don't hold"
+msgstr ""
 
 msgid "With it"
 msgstr "معها"

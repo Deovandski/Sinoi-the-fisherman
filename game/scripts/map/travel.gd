@@ -644,9 +644,16 @@ static func has_escort(id: String) -> bool:
 	return bool(way(id).get("escort", false))
 
 
+## True when the way's boats have a crew to leave trouble to (#1140).
+static func has_crew(id: String) -> bool:
+	return bool(way(id).get("crew", false))
+
+
 ## True when he sleeps in a bunk on the way's wagon or boat every night (a
 ## merchant's ride with his own Egua has none).
-static func has_bunk(save: Dictionary, id: String) -> bool:
+static func has_bunk(save: Dictionary, id: String, at_sea := false) -> bool:
+	if at_sea and bool(way(id).get("water_bunk", false)):   # the Shared Boat (#1140)
+		return true
 	if id == "merchant" and Egua.owns(save):
 		return false
 	return bool(way(id).get("bunk", false))

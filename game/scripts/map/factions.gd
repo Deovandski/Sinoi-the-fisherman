@@ -127,6 +127,13 @@ static func add(save: Dictionary, who: String, n: int) -> void:
 	save.play["standing"] = table
 
 
+## True when the faction behind `e` counts him a friend: its own way past.
+static func is_friend(save: Dictionary, e: Dictionary) -> bool:
+	var who := of_event(e)
+	var friend: Dictionary = faction(who).get("friend", {})
+	return not friend.is_empty() and hearts(save, who) >= int(friend.get("hearts", 99))
+
+
 ## The event's choices as his standing makes them (copies; the data stays).
 static func dress(save: Dictionary, e: Dictionary, choices: Array) -> Array:
 	var r := rules()
@@ -136,7 +143,7 @@ static func dress(save: Dictionary, e: Dictionary, choices: Array) -> Array:
 	if id == "forway_patrol" and hearts(save, "forway") >= int(r.get("forway_wave", 2)):
 		out.append({"text": TranslationServer.translate("They know you: they wave you through"), "do": {}, "standing": {"forway": 1}})
 	var friend: Dictionary = faction(who).get("friend", {})
-	if not friend.is_empty() and hearts(save, who) >= int(friend.get("hearts", 99)):
+	if is_friend(save, e):
 		out.append({"text": TranslationServer.translate(str(friend.text)), "do": (friend.get("do", {}) as Dictionary).duplicate(true), "standing": {who: 1}})
 	for c in choices:
 		var d: Dictionary = (c as Dictionary).duplicate(true)

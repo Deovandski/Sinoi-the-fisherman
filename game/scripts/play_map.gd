@@ -1248,15 +1248,15 @@ func _road_row(trip: Dictionary) -> NoticeChips:
 			var names := []
 			for r in ahead:
 				var met := tr(str(RoadEvents.event(str(r.id)).get("title", "")))
-				# The ones a booked Forway escort waves off say so (issue #968).
-				names.append(tr("%s (escorted)") % met if ForwayEscort.booked(SaveManager.data) and ForwayEscort.skips(str(r.id)) else met)
+				# The ones his guards or a booked Forway escort meet say so (#968, #1140).
+				names.append(tr("%s (escorted)") % met if RoadGuards.meets(SaveManager.data, _way, RoadEvents.event(str(r.id)), true) else met)
 			line += " " + ", ".join(names) + "."
 		var look := {"mark": "check"} if ahead.is_empty() else {"text": str(ahead.size()), "tone": "red"}
 		row.chip(HudIcons.icon("danger"), look, {"title": tr("Danger sense"), "text": line})
 	for w in RoadEvents.warnings(trip):
 		row.chip(HudIcons.icon(str(w.icon)), {"text": str(w.count), "tone": "orange"}, {"title": str(w.title), "text": str(w.text)})
 	if ForwayEscort.booked(SaveManager.data):   # issue #968
-		row.chip(HudIcons.icon("pennant"), {"mark": "check"}, {"title": tr("A Forway escort"), "text": tr("A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers let you pass.")})
+		row.chip(HudIcons.icon("pennant"), {"mark": "check"}, {"title": tr("A Forway escort"), "text": tr("A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass.")})
 	if row.has_chips():
 		return row
 	row.free()
@@ -1844,10 +1844,10 @@ static func way_perks(id: String, trip: Dictionary) -> String:
 			return TranslationServer.translate("Slower, and more trouble.") if wet == "none" else TranslationServer.translate("Free, slower, and more trouble.")
 		"shared":
 			if wet == "some":   # part of the way by boat (#994)
-				return TranslationServer.translate("On deck on the water, inns or campfires ashore.")
-			return TranslationServer.translate("Sleep on deck.") if wet == "all" else TranslationServer.translate("Inns, campfires or his camp.")
+				return TranslationServer.translate("A bunk on the water, inns or campfires ashore.")
+			return TranslationServer.translate("A bunk every night. A crew.") if wet == "all" else TranslationServer.translate("Inns, campfires or his camp.")
 		"private":
-			return TranslationServer.translate("A bunk every night. An escort.")
+			return TranslationServer.translate("A bunk every night. Guards.")
 		"half_cruro":
 			return HalfCruros.boat_words(SaveManager.data)
 		"ride":
@@ -1868,15 +1868,15 @@ static func way_note(id: String, trip := {}, save := {}) -> String:
 			return TranslationServer.translate("On foot: no fare, but every other circle takes an extra night, and trouble finds him more often.")
 		"shared":
 			if Travel.water(trip) == "some":   # #994
-				return TranslationServer.translate("The kingdom's Shared Wagon and Boat: the plain fare. On the water he sleeps on deck, or at a harbour inn.")
-			return TranslationServer.translate("The kingdom's Shared Boat: the plain fare. There are no inns out at sea.") if Travel.water(trip) == "all" else TranslationServer.translate("The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops.")
+				return TranslationServer.translate("The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to.")
+			return TranslationServer.translate("The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to.") if Travel.water(trip) == "all" else TranslationServer.translate("The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops.")
 		"private":
-			return TranslationServer.translate("Dearer, with a bunk every night, guards, and an escort who handles any trouble.")
+			return TranslationServer.translate("Dearer, with a bunk every night, and guards who deal with nearly any trouble.")
 		"half_cruro":
-			return TranslationServer.translate("The guild's own boat, with a crew the swamp lets by.")
+			return TranslationServer.translate("The guild's own boat, with a crew the swamp lets by.") + " " + TranslationServer.translate("It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro.")
 		"ride", "ride_escort":
 			var cut := TranslationServer.translate("His Egua halves the fare.") if Egua.fare_factor(save) > 0.0 else TranslationServer.translate("His Egua carries him for free.")
-			return cut + (" " + TranslationServer.translate("The escort handles any trouble.") if id == "ride_escort" else "")
+			return cut + (" " + TranslationServer.translate("The escort deals with nearly any trouble.") if id == "ride_escort" else "")
 		"merchant":
 			return TranslationServer.translate("The merchants take him for free, with their escort, and road inns cost half.")
 	return ""
