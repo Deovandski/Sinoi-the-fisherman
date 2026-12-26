@@ -87,6 +87,10 @@ Which fish bite comes from `fish.json`: each fish's `waters` (shore, lake, river
 
 ![Sanbi's Home button; Home with two toys carried; after giving the Tolerideme rag doll.](img/2026-12-16-home.png)
 
+The picture above is from before 2026-12-26. Home is now a wheel around its pin ([chapter 16, "The wheel"](16-controls-and-screens.md#the-wheel)):
+
+![Home as a wheel over Sanbi, with Itanema playing in the middle; her dialog, with a gift to give; the tank's dialog.](img/2026-12-26-home-wheel.png)
+
 **The tank at home** ([#951](https://github.com/Deovandski/Sinoi-the-fisherman/issues/951); Deovandski picked "Upgradable tank" from Claude's proposals, from Dave the Diver's aquarium and Stardew's fish tanks, then a water barrel first and a glass tank later). Home has a tank of live fish under the gifts: any fish from the backpack goes in (young ones too, never junk) and comes back out when there's room. It starts as a **Water Barrel** for 3 fish; Home sells a **Big Water Barrel** (6, 80 balls), a **Glass Tank** (10, 250) and a **Big Glass Tank** (15, 600), a balls sink. A fuller, more varied tank makes Itanema happier each morning: a point for every 5 fish and every 3 kinds, at most 2 a day, against her daily drop of 2. Nothing else comes of it: no balls, no XP (active play only). The picture is drawn with the fish swimming in it, a school that packs closer as it grows (`HomeTank`, `TankView`, `data/home.json`; numbers are Claude's first guess).
 
 **Treasures at home and on the bench** ([#960](https://github.com/Deovandski/Sinoi-the-fisherman/issues/960); Deovandski, on what treasures are for: "trade with Cruro, put at home, or sell, maybe break down for crafting"; he said "all good" to Claude's list of what comes apart). Beside the tank, a **treasure shelf** with 8 places: any treasure but a purse (rings, jewelry, pearls, gold) and the pretty things the water gives (white coral, river glass, a fost stone) go on it and come back off. Looking at them only; Itanema likes a full one, a point a morning for every 4 on it, at most 1 (`HomeShelf`, `ShelfView`, `home.json` › `shelf`). On the craft bench, **Take It Apart** shows while he carries something that comes apart, free and at once: the **Pearl Ring** back into its Iron Ring and Loose Pearl (the hand-set ring, undone) and **Jewelry** into 2 Loose Pearls, each part worth its own roll, the same in every game. Gold stays whole (melting it is a smith's job), the Kumurso Glow is the scientist's, and the Leather Bag of Balls gives its balls (`Crafting.take_apart`, `crafting.json` › `take_apart`). Selling stays, and trading with Cruros is #958's.
@@ -231,6 +235,10 @@ Research by Deovandski and Claude. Claude proposed recipes from each junk item's
 
   ![Sanbi's and Freeish's restaurants with a picture on every dish, and Sanbi's Nari Gel shop with its vendor holding up a glowing gel.](img/2026-12-22-dishes-and-gel-vendor.png)
 
+  The restaurants there are from before 2026-12-26. A restaurant is now a wheel around its pin ([chapter 16, "The wheel"](16-controls-and-screens.md#the-wheel)); the Nari Gel shop is as it was:
+
+  ![Sanbi's restaurant as a wheel, with its cook in the middle, and what's on offer under Eat here.](img/2026-12-26-restaurant-wheel.png)
+
   ![Sanbi's market menu with the Nari gels tile, and the Nari Gel shop with a Zanfuku in the backpack.](img/2026-12-16-gel-shop.png)
 - **Made items** are junk pieces of their own kind, `crafted` (`junk.json`): they never come up on the line, sell at any market at their worth, and the embassy's junk bounty doesn't take them. Their World Lore entries are Natural and Crafted Resources › Crafted from Junk (Deovandski/HusbandOutWorld#238, Q&A P14, approved by Deo): Braided Rope ~5 Pearls, Cut Bait ~1, Rakuja Gel ~8, White Ink ~10 a bottle, a hand-set line on the Pearl Ring (~60), and Professions › Fisherman ("makes do with what the water gives"). The crosscheck ([#508](https://github.com/Deovandski/Sinoi-the-fisherman/issues/508)) centred the made items' worth on those prices and took their lines from the entries. Cut Bait and Rakuja Gel then became things he carries and can sell, at the lore's prices (Deo: "Do the followup"): on a trip, a cut bait goes on the hook whenever none is on it, and a Rakuja gel on the reel when it snows, each with a card saying so (`Crafting.use_carried`).
 - **Never at a loss** ([#757](https://github.com/Deovandski/Sinoi-the-fisherman/issues/757)): a made item is worth at least what went into it, plus 5% (Normal) to 20% (Prime), or its own range if that's more (`worth_over`). Parts take their worth from the fish they're cut from, so ink from a 200-pearl Bozumola makes black ink worth well over its usual 5 to 8.
@@ -252,6 +260,10 @@ Research by Deovandski and Claude. Claude proposed recipes from each junk item's
 ![Crafting: the Craft tile in Sanbi's pop-up, the craft bench, a Prime Braided Rope made, the inn's Craft card, and "Craft something" by the fire.](img/2026-12-11-crafting.png)
 
 ![The craft bench in Sanbi: the Clean the Catch card with a button for each fish, after cleaning a Magatum into Fish Meal and its belly.](img/2026-12-16-clean-the-catch.png)
+
+The craft bench in the two pictures above is from before 2026-12-26. In a town it's now a wheel around its pin ([chapter 16, "The wheel"](16-controls-and-screens.md#the-wheel)):
+
+![The craft bench in Sanbi as a wheel; the Clean dialog, with a button for each fish and Take It Apart; the recipes made to sell.](img/2026-12-26-craft-wheel.png)
 
 ### Shiny fish from Fost Run (built, [#360](https://github.com/Deovandski/Sinoi-the-fisherman/issues/360))
 
@@ -439,6 +451,8 @@ Every named city and kingdom on the map has a Forway embassy (not Hifuna); the W
 
 ![Sanbi's goods stall with its vendor, and the restaurants of Sanbi, Forway and Waterfall with their cook, each in the town's colours.](img/2026-12-24-counter-people.png)
 
+The restaurants there are from before 2026-12-26: the cook now stands in the middle of the restaurant's wheel ([chapter 16, "The wheel"](16-controls-and-screens.md#the-wheel)).
+
 **The other shops have the same shape** ([#1070](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1070); Deovandski, 2026-12-22): Home, the tailor, the craft bench, the Nari Gel shop, the goods stall and the restaurant, with the guard's place taken by whoever or whatever is there. On a wide screen the picture is on the left. Which tabs each has: [chapter 16, "The counter"](16-controls-and-screens.md). Since 2026-12-26 Home, the tailor, the craft bench, the restaurant, the inn and the loan shark are wheels around their pins instead ([chapter 16, "The wheel"](16-controls-and-screens.md#the-wheel)); the picture below is from before.
 
 ![Home, the restaurant, the craft bench, the Nari Gel shop, the tailor and the embassy on a wide screen, each with its picture on the left and its tabs on the right.](img/2026-12-23-shop-tabs.png)
@@ -488,6 +502,10 @@ Deovandski (2026-12-12): "Offer the option on a loan shark to 'deal with' anothe
 - Numbers in `loans.json` › `sharks` › `deal` and `home_by_region`; tested in `tests/test_winga.gd`.
 
 ![A loan shark at Forway offering to take over Freeish's debt; the map's notice when the sharks have organized](img/2026-12-12-shark-deals.png)
+
+The shark's screen there is from before 2026-12-26. He's now a wheel around his pin ([chapter 16, "The wheel"](16-controls-and-screens.md#the-wheel)):
+
+![A loan shark in Sanbi as a wheel, with Deals and Fake Skin faded while they're no use; his Loan dialog; at Forway, his offer to take over Freeish's debt.](img/2026-12-26-shark-wheel.png)
 
 ### Forway calls in the debt (built, [#327](https://github.com/Deovandski/Sinoi-the-fisherman/issues/327))
 

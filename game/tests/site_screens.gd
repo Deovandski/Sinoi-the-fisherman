@@ -79,11 +79,12 @@ func _ready() -> void:
 	save.pearls = 182
 	save.play.day = 11   # the road may have moved the clock on
 	await _shot("market", "res://scenes/market.tscn")
-	# The tailor at Forway: looks, buttons and skins (#581, #628, #632).
+	# The tailor at Forway: the wheel around its pin, a slice for each kind of
+	# look (#581, #628, #632; a wheel since #1142). The pop-up about Itanema's
+	# handheld, shown once on his first time away, stays out of the picture.
 	save.location = "Forway"
-	await _shot("tailor", "res://scenes/play_map.tscn", func(s):
-		s.open_service("styles")
-		(TopPanel.find(get_tree()) as TailorMenu).show_dialog(Styles.MINIGAMES))
+	ItanemaCare.intro_seen(save)
+	await _shot("tailor", "res://scenes/play_map.tscn", func(s): s.open_service("styles"), 60)
 	save.location = "Sanbi"
 	await _shot("calendar", "res://scenes/calendar.tscn")
 	await _shot("embassy", "res://scenes/play_map.tscn", func(s): s.open_service("embassy"), 60)
