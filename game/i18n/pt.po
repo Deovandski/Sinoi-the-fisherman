@@ -2006,6 +2006,10 @@ msgstr "Arrebentou"
 msgid "Bring %s: %s"
 msgstr "Trazer %s: %s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "Traga para cima"
 
@@ -5265,6 +5269,10 @@ msgstr ""
 msgid "Handed over. She'll have new requests next month."
 msgstr "Entregue. Ela terá pedidos novos no mês que vem."
 
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
+
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "Feito à Mão"
@@ -6232,6 +6240,10 @@ msgid_plural "It will eat %d more fish today. The better the fish, the likelier 
 msgstr[0] "Ele vai comer mais %d peixe hoje. Quanto melhor o peixe, mais chance de ele retribuir."
 msgstr[1] "Ele vai comer mais %d peixes hoje. Quanto melhor o peixe, mais chance de ele retribuir."
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "Ele disparou! Puxe para longe"
 
@@ -6243,6 +6255,10 @@ msgstr "Está cheio. Rola de barriga para cima para ganhar um cafuné. Talvez co
 
 msgid "It's gone for good."
 msgstr "Ela some para sempre."
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "Agora está nas suas missões."
@@ -7001,6 +7017,9 @@ msgstr "Faça algo com o lixo que vem no anzol: corda, tinta, isca, um anel. Cad
 #, c-format
 msgid "Makes her happier: +%d."
 msgstr "Deixa ela mais feliz: +%d."
+
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
 
 msgid "< Map"
 msgstr "< Mapa"
@@ -8572,6 +8591,9 @@ msgstr "Imagem salva."
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "Fixe uma missão para acompanhá-la: as que você acompanha aparecem no mapa-múndi e enquanto pesca. Nada aqui é obrigatório, e nada expira."
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "Teclas de coral rosa com areia nos cantos, das ilhas."
@@ -8583,6 +8605,9 @@ msgstr "Coral rosa em volta da caixa de luta."
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "Winga rosa"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -11919,6 +11944,9 @@ msgstr "A fogueira dos mercadores (grátis)"
 msgid "The merchants' offer"
 msgstr "A oferta dos mercadores"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "Vence quem pegar mais peixes no dia."
 
@@ -11992,6 +12020,10 @@ msgstr "O save que você trouxer toma o lugar deste. Exporte uma cópia antes se
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "O cardume salta ao lado do barco. Deslize por ele para pegar os que saltam com a rede, e encha a barra para fisgar um grande. Levante o dedo antes de tocar num espinhoso."
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."

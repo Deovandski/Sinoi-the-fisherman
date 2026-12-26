@@ -4,7 +4,9 @@ extends Control
 ## look-alike in Forway's black, holding a vial up to the light), and below
 ## are this month's requests. Each card lists what she wants and how many,
 ## ticks off what's in the backpack, says about what it pays (three times
-## Forway's market) and hands it over when he carries all of it. Back closes it.
+## Forway's market) and hands it over when he carries all of it. Its pin makes
+## it a quest and tracks it, and stops tracking it when pressed again. Back
+## closes it.
 ##
 ##   var lab := ScientistPanel.open(self)
 ##   lab.closed.connect(func(): ...)
@@ -58,6 +60,7 @@ func _ready() -> void:
 	scroll.offset_right = -4
 	scroll.offset_top = 18
 	scroll.offset_bottom = -2
+	scroll.follow_focus = true
 	TapSize.under_bar(scroll)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
@@ -82,6 +85,17 @@ func close() -> void:
 	get_node("/root/SaveManager").save_local()
 	closed.emit()
 	queue_free()
+
+
+## Where a controller starts: a request he can hand over, else the first pin.
+func pad_first() -> Control:
+	var first: Control = null
+	for b in _box.find_children("*", "Button", true, false):
+		if b.has_meta("hand_over") and not b.disabled:
+			return b
+		if first == null and b.has_meta("quest_pin"):
+			first = b
+	return first
 
 
 func _build() -> void:
@@ -145,8 +159,7 @@ func _card(r: Dictionary, n: int) -> PanelContainer:
 		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		FishTap.attach(ic, id)   # a tap: the fish pop-up (#940); junk and Hash pieces do nothing
 		line.add_child(ic)
-		var name := tr(str(Junk.entry(id).get("name", "")) if Junk.is_junk(id) else str(FishCatalog.entry(id).get("name", id)))
-		var text := tr("%s ×%d") % [name, int(it.count)]
+		var text := tr("%s ×%d") % [Science.item_name(id), int(it.count)]
 		if have >= int(it.count):
 			text += " " + tr("(in the backpack)")
 		var label := UiParts.line(text, 7, Color("63c74d") if have >= int(it.count) else Color("c0cbdc"))
@@ -161,7 +174,40 @@ func _card(r: Dictionary, n: int) -> PanelContainer:
 	b.disabled = not can_give
 	b.set_meta("hand_over", str(r.id))
 	col.add_child(b)
+	if Science.can_be_quest(_save, r):
+		col.add_child(_pin(r, col))
 	return card
+
+
+## The pin under a request: makes it a quest, tracked on the map and while he
+## fishes; pressed again, it stops (the quest stays in the Journal). It changes
+## in place, so the list keeps its place and a controller its selection.
+func _pin(r: Dictionary, col: VBoxContainer) -> Button:
+	var b := FitButton.new("", 8)
+	b.set_meta("quest_pin", str(r.id))
+	var show := func():
+		var on := bool(Science.quest_of(_save, r).get("tracked", false))
+		b.text = tr("Pinned as a quest") if on else tr("Pin as a quest")
+		b.icon = HudIcons.icon("pushpin" if on else "pushpin_off")
+	show.call()
+	b.pressed.connect(func():
+		var old := col.get_node_or_null("PinNote")
+		if old != null:
+			col.remove_child(old)
+			old.queue_free()
+		var on := bool(Science.quest_of(_save, r).get("tracked", false))
+		if Quests.track(_save, Science.add_quest(_save, r), not on):
+			Sound.play("ui_tap")
+		else:
+			# Five already: it's a quest, and waits in the Journal.
+			Sound.play("error")
+			var note := UiParts.paragraph(tr("It's in the Journal's quests. You're tracking %d already: stop one there first.") % Quests.MAX_TRACKED, 7, Color("f6757a"))
+			note.name = "PinNote"
+			col.add_child(note)
+		get_node("/root/SaveManager").save_local()
+		show.call())
+	Explain.attach(b, tr("Pin as a quest"), tr("Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."), HudIcons.icon("pushpin"))
+	return b
 
 
 func _hand_over(r: Dictionary) -> void:

@@ -2000,6 +2000,10 @@ msgstr "切れた"
 msgid "Bring %s: %s"
 msgstr "%sを持ち込む：%s"
 
+#, c-format
+msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
+msgstr ""
+
 msgid "Bring it up"
 msgstr "引き上げて"
 
@@ -5217,6 +5221,10 @@ msgstr ""
 msgid "Handed over. She'll have new requests next month."
 msgstr "渡した。来月には新しい依頼がある。"
 
+#, c-format
+msgid "Handed over: she paid you %s."
+msgstr ""
+
 #. data/achievements.json: handmade.name
 msgid "Handmade"
 msgstr "手作り"
@@ -6180,6 +6188,10 @@ msgid "It will eat %d more fish today. The better the fish, the likelier it pays
 msgid_plural "It will eat %d more fish today. The better the fish, the likelier it pays you back."
 msgstr[0] "今日はあと %d 匹食べる。いい魚ほど、お返しをくれやすい。"
 
+#, c-format
+msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
+msgstr ""
+
 msgid "It's bolting! Pull away"
 msgstr "逃げる！引き離せ"
 
@@ -6191,6 +6203,10 @@ msgstr "おなかいっぱいだ。ひっくり返っておなかをなでてほ
 
 msgid "It's gone for good."
 msgstr "消すと元に戻せません。"
+
+#, c-format
+msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
+msgstr ""
 
 msgid "It's in your quests now."
 msgstr "クエストに追加された。"
@@ -6948,6 +6964,9 @@ msgstr "釣り上げたガラクタで何か作る：ロープ、インク、エ
 #, c-format
 msgid "Makes her happier: +%d."
 msgstr "彼女がもっと喜ぶ：+%d。"
+
+msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
+msgstr ""
 
 msgid "< Map"
 msgstr "< 地図"
@@ -8514,6 +8533,9 @@ msgstr "写真を保存した。"
 msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
 msgstr "クエストをピン留めして追跡：追跡中のものはワールドマップと釣りの画面に表示される。必須のものはなく、期限もない。"
 
+msgid "Pin as a quest"
+msgstr ""
+
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
 msgstr "砂が角に入ったピンクのサンゴのキー。島々から。"
@@ -8525,6 +8547,9 @@ msgstr "ミニゲームの箱を囲むピンクのサンゴ。"
 #. data/road_events.json: pink_winga.title (an event on the road; kid friendly, plain words)
 msgid "Pink Winga"
 msgstr "ピンクのウィンガ"
+
+msgid "Pinned as a quest"
+msgstr ""
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -11853,6 +11878,9 @@ msgstr "商人たちのたき火（無料）"
 msgid "The merchants' offer"
 msgstr "商人たちの誘い"
 
+msgid "The month ended first. She has new requests now."
+msgstr ""
+
 msgid "The most fish in the day wins."
 msgstr "その日一番多く釣った人が勝ち。"
 
@@ -11926,6 +11954,10 @@ msgstr "読み込むセーブが、今のセーブと入れ替わります。あ
 #. data/land_games.json: into_the_school.hint (how to play it)
 msgid "The school leaps past the boat. Swipe through it to scoop the leapers into the net, and fill the meter to land a big one. Lift your finger before it touches a spiny one."
 msgstr "群れが船のそばを跳ねていく。なぞって跳ねたのを網ですくい、メーターを満たせば大物が釣れる。トゲのあるのに触れる前に指を離そう。"
+
+#, c-format
+msgid "The scientist wants %s"
+msgstr ""
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
