@@ -7,7 +7,7 @@
 	],
 	"lore_about": [
 		"The travel rules of the #HusbandOutWorld world as numbers, for the travel planner on the Interactive World Map (issue #519) and for the projects that read them (Sinoi the Fisherman, the Vraki West March campaign).",
-		"The rules themselves are written in the World Lore, Economy.md › Travel (Legacy/Behind The Scenes/World Lore/Economy.md), and how each one was settled is in Legacy/Behind The Scenes/World Lore Q&A/Travel.md (T1 to T13, Q1 to Q21). Change a number here and its line there together, as with content/habitats.json and Land.md.",
+		"The rules themselves are written in the World Lore, Economy.md › Travel (Legacy/Behind The Scenes/World Lore/Economy.md), and how each one was settled is in Legacy/Behind The Scenes/World Lore Q&A/Travel.md (T1 to T15, Q1 to Q22). Change a number here and its line there together, as with content/habitats.json and Land.md.",
 		"The roads, their circles and where every place sits are not here: they are content/world-map.json. The build joins the two into /data/travel.json, which the planner reads.",
 		"All money is in pearls (1 amethyst = 50 pearls, 1 aquamarine = 500, 1 sapphire = 5,000: Economy.md › Balls Currency). 'per' says who pays it: 'traveller' (each person), 'party' (once for the group), 'egua' (each Egua).",
 		"'stage': a road circle is a stop or a day's stage, not a fixed distance (the author's ruling, World Lore Q&A › Lore Consistency, #262). A trip of N circles is N days and N nights on the road (T2). 'km_per_day' is the lore's merchant's pace, used only off the roads (T7).",
@@ -19,8 +19,9 @@
 		"'crossings': a fee paid at a place on the way, between two of its sides (T8, T9): 'sides' lists the roads leaving the place by the place at their other end, grouped by side, and a trip that comes in on a road of one side and leaves on a road of the other pays it. 'person' is per traveller, 'wagon' once for the party's wagon when the way is one of 'wagon_ways', and with 'walk_free' a walker pays nothing, going by 'walk_name' instead, which takes 'walk_minutes_to' minutes to reach each side (in the order of 'sides'). The planner shows each as its own line of the cost and adds it to the total. 'sides_status' and 'sides_q' mark which trips pay as proposed while the rest is ruled.",
 		"'private_only': the 'places' (content/world-map.json place ids) with no shared travel (T10, and T12 for Hifuna). No Shared Boat runs on any road or lane that starts or ends at one of them, nor on the way to one that has no road of its own; a Private Boat or one's own Egua still goes. The roads themselves are in content/world-map.json like any other: /data/travel.json marks each of them 'private_only' too. The author ruled all of it: the boats ('status'), no Shared Wagon there either ('wagon_status', Q13), and a walker, who crosses the water by the Shared Boat, needs a Private Boat to reach Cruro ('walk_status', Q14). Hifuna follows the same rule (Q18).",
 		"'guild_rides': boats a guild runs for its own friends, not for everybody (T11), so they aren't in 'ways' and the planner doesn't offer them. 'roads' are the roads they run on, by their two ends, both ways: a ride goes along these and no others. 'house' is the guild's place in content/world-map.json. 'fares' are pearls, 'friend' for whoever has a good reputation with the guild and 'close_friend' for its closest friends, and take the place of a seat's fare and an escort. They are by the 'unit' (a circle); 'per' says who pays them. 'bunk' sleeps on board. 'protection' is 'crew' for the crew's own, which is less than a Private Boat's adventurers and guards. 'stops' is where the boat ties up in each town, by the id of a place in content/world-map.json. How somebody becomes a friend is each game's own.",
-		"'winga_mail': how long a letter takes (T13), for every game that has Winga mail. It flies only between towns with an embassy (Q20). A Winga flies 'circles_per_day' road circles a day by the way with the fewest circles, rounded up to whole days and never under 'min_days'; an answer flies back, so it takes twice as long. In the same town no Winga flies: 'same_town_days', and 'same_town_answer_days' for an answer. A letter for a place with no embassy waits at the nearest one, and somebody has to pick it up there.",
-		"The rest of 'winga_mail': 'price' is pearls a letter and 'max_weight' the heaviest one, in pearl balls. 'since' is the year (A.G.) the embassies started it. 'leaves' is the half timehunk the Wingas leave at (proposed, Q19). 'keeps' is what every game keeps, each line 'written' (the World Lore already says it), 'ruled' (the author said so) or 'proposed' (it waits on his answer to 'q'). 'examples' are [from, to, circles, days] and 'nearest_examples' [place, the town whose embassy has its mail], for checking a port; the build stops when a road change makes one wrong. The build publishes the days between every two embassies and the nearest one of every other place as /data/winga-mail.json (tools/winga_mail.py). What a game writes in a letter, and what comes of it, is each game's own.",
+		"'winga_mail': how long a letter takes (T13), for every game that has Winga mail. It flies only between towns with an embassy (Q20). A Winga flies 'circles_per_day' road circles a day by the way with the fewest circles (the shorter one on the map when two have as many), rounded up to whole days and never under 'min_days'; an answer flies back, so it takes twice as long. In the same town no Winga flies: 'same_town_days', and 'same_town_answer_days' for an answer. A letter for a place with no embassy waits at the nearest one, and somebody has to pick it up there.",
+		"Where a Winga flies (T15): along the roads and the lanes by the coast. 'open_ocean' lists the road circles it never flies over, the ones farther than 'shore_km' from land, which is a day's flight; the build works them out from the coast in content/zones.json and stops when the list is wrong. It takes no road that ends in a place in 'goes_round'. In the desert the roads run by the Sunpathing Towers, which guide it. 'way_examples' are like 'examples', for ways that keep off the open ocean and out of Hifuna.",
+		"The rest of 'winga_mail': 'price' is pearls a letter and 'max_weight' the heaviest one, in pearl balls. 'since' is the year (A.G.) the embassies started it. 'leaves' is the half timehunk the Wingas leave at, once a day (Q19). 'storm_days' is what each spell of storm or snow on the way costs a letter (Q22), and 'storms' is 'draft' while the weather itself is one (vraki-atlas, weather/): until it is 'ruled', no game adds these days, and the published days leave them out. 'keeps' is what every game keeps, each line 'written' (the World Lore already says it), 'ruled' (the author said so) or 'proposed' (it waits on his answer to 'q'). 'examples' are [from, to, circles, days] and 'nearest_examples' [place, the town whose embassy has its mail], for checking a port; the build stops when a road change makes one wrong. The build publishes the days between every two embassies and the nearest one of every other place as /data/winga-mail.json (tools/winga_mail.py). What a game writes in a letter, and what comes of it, is each game's own.",
 		"'status' on a rule is 'ruled' when the author ruled it (in his words in the Q&A), or 'proposed' while it waits on his answer to the question named in 'q'. The planner shows proposed numbers like the rest and says which they are."
 	],
 	"stage": {
@@ -214,8 +215,79 @@
 		"status": "ruled",
 		"t": "T13",
 		"leaves": "Sunnulow",
-		"leaves_status": "proposed",
+		"leaves_status": "ruled",
 		"leaves_q": "Q19",
+		"storm_days": 1,
+		"storms": "draft",
+		"shore_km": 130,
+		"goes_round": [
+			"hifuna"
+		],
+		"open_ocean": [
+			18,
+			23,
+			31,
+			32,
+			33,
+			40,
+			132,
+			137,
+			147,
+			148,
+			149,
+			150,
+			151,
+			152,
+			153,
+			160,
+			161,
+			167,
+			170,
+			179,
+			187,
+			198,
+			199,
+			200,
+			203,
+			204,
+			210,
+			212,
+			219,
+			220,
+			221,
+			226,
+			227,
+			229,
+			232,
+			233,
+			236,
+			238,
+			240,
+			241,
+			246,
+			247,
+			252,
+			253,
+			254,
+			255,
+			256,
+			260,
+			262,
+			265,
+			267,
+			293,
+			298,
+			299,
+			300,
+			301,
+			302,
+			303,
+			304,
+			305,
+			306,
+			307,
+			319
+		],
 		"examples": [
 			[
 				"sanbi",
@@ -252,6 +324,38 @@
 				"tastyleaf",
 				46,
 				23
+			]
+		],
+		"way_examples": [
+			[
+				"sanbi",
+				"triangle",
+				16,
+				8
+			],
+			[
+				"forway",
+				"triangle",
+				22,
+				11
+			],
+			[
+				"freeish",
+				"triangle",
+				34,
+				17
+			],
+			[
+				"sanbi",
+				"ganyrami",
+				21,
+				11
+			],
+			[
+				"flatland",
+				"tastyleaf",
+				28,
+				14
 			]
 		],
 		"nearest_examples": [
@@ -308,9 +412,8 @@
 			{
 				"id": "leaves",
 				"says": "Each embassy sends its Wingas once a day, at Sunnulow, and they land by the end of the day. A letter handed in later leaves the next day.",
-				"basis": "proposed",
-				"source": "Vol 3, Chapter IV, for one embassy on one day",
-				"q": "Q19"
+				"basis": "ruled",
+				"source": "Deovandski, 2026-12-26 (World Lore Q&A › Travel, Q19); Vol 3, Chapter IV"
 			},
 			{
 				"id": "embassies",
@@ -319,11 +422,23 @@
 				"source": "Deovandski, 2026-12-26 (World Lore Q&A › Travel, Q20)"
 			},
 			{
-				"id": "weather",
-				"says": "Bad weather never delays a letter, so the days between two embassies are always the same.",
+				"id": "ways",
+				"says": "Wingas follow the main roads, and the coast where there is no road. They don't fly over the open ocean or the open desert: in the desert, the Sunpathing Towers guide them.",
+				"basis": "ruled",
+				"source": "Deovandski, 2026-12-26 (World Lore Q&A › Travel, T15)"
+			},
+			{
+				"id": "hifuna",
+				"says": "No Winga flies through Hifuna, and open ocean is anything more than a day's flight, 130 km, from land.",
 				"basis": "proposed",
-				"source": "Nothing in the World Lore says so either way",
-				"q": "Q21"
+				"source": "Claude's reading of the line above",
+				"q": "T15"
+			},
+			{
+				"id": "weather",
+				"says": "Each storm or snowfall on the way costs a letter one day. While Vraki's weather is still a draft, no game adds these days.",
+				"basis": "ruled",
+				"source": "Deovandski, 2026-12-26 (World Lore Q&A › Travel, Q21 and Q22)"
 			}
 		]
 	},

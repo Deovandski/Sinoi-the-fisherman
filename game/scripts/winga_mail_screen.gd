@@ -118,7 +118,7 @@ func _ready() -> void:
 func _fill_words(save: Dictionary) -> void:
 	var shark := tr("%s's loan shark") % Loans.region_name(region)
 	if mode == "send":
-		var days := int(_sent.get("arrives", 0)) - int(_sent.get("sent", 0)) if not _sent.is_empty() else Loans.reply_days(str(save.get("location", "Sanbi")), region)
+		var days := int(_sent.get("arrives", 0)) - int(_sent.get("sent", 0)) if not _sent.is_empty() else Loans.reply_days(str(save.get("location", "Sanbi")), region, save)
 		_words_box.add_child(UiParts.paragraph(tr("Winga mail sent to %s.") % shark, 8, Color("8fd3ff")))
 		_words_box.add_child(UiParts.paragraph(tr_n("An answer should fly back in about %d day.", "An answer should fly back in about %d days.", days) % days, 7, Color("eef6fa")))
 		return

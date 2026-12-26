@@ -484,7 +484,9 @@ Deovandski (2026-12-04, World Lore Q&A P2): "we need to add banking services, an
 Deovandski (2026-12-12): "it would take half as many circles/days for a winga to travel the distance", then "Formalize everything communication wise to take into account Winga mail. Except Forway is always back to Forway for 'crosscheck'". The World Lore has every embassy send Winga mail and Wingas remember landscapes and faces, but gives no speed: this is Deo's ruling.
 
 - **A Winga flies 2 road circles a day**, over places Sinoi won't go too. One way takes half the circles, rounded up to whole days; there and back is twice that, and never under a day.
-- **The days are the World Lore's, the same in every game** ([#1148](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1148); HusbandOutWorld #591 and #594; Deovandski, 2026-12-26: "standardize the winga mail mechanics on the atlas itself so that all games that makes use of it has to deal with the "delay" in communication"). In the lore a letter changes roads wherever two of them share a circle, and this game used to count each road from town to town, so some letters got faster (Sanbi to Ganyrami: 8 days, not 11) and none slower. `python3 tools/winga_days.py` writes the days into `game/data/winga_days.json` with the lore's own script, and they ship with the game; `Winga` (`scripts/map/winga.gd`) looks them up.
+- **The days are the World Lore's, the same in every game** ([#1148](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1148); HusbandOutWorld #591 and #594; Deovandski, 2026-12-26: "standardize the winga mail mechanics on the atlas itself so that all games that makes use of it has to deal with the "delay" in communication"). In the lore a letter changes roads wherever two of them share a circle, and this game used to count each road from town to town, so the days changed. `python3 tools/winga_days.py` writes the days into `game/data/winga_days.json` with the lore's own script, and they ship with the game; `Winga` (`scripts/map/winga.gd`) looks them up.
+- **Along the roads and the coast** ([#1153](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1153); HusbandOutWorld #598; Deovandski, 2026-12-26): Wingas follow the main roads, and the coast where there's no road, and never cross the open ocean or the open desert. Triangle's letters go round by the coast: 8 days from Sanbi, 17 from Freeish. Going round Hifuna is still the lore's own reading (its T15).
+- **They leave once a day, at Sunnulow** ([#1153](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1153); the same ruling): a plea, a gift or a request for stored balls sent after Sunnulow leaves the next day, so it takes a day more, and the screen says why. The night still counts as the day before, as everywhere in the game. A letter handed in during Sunnulow itself still goes *(Claude's pick)*. In the same town nothing flies, so nothing waits. Forway writes its warning at night, so it always makes the day's Wingas.
 - **Only between embassies** (Deovandski's pick in the World Lore, 2026-12-26): a letter to a place without one waits at the nearest embassy town, and somebody has to pick it up there. The 17 towns with an embassy are the lore's (`Loans.has_embassy()`). Cruro's mail is in Tastyleaf, Aldemeri's in Sanbi.
 - **Who writes to whom:** a plea flies to the shark's home and back; taking balls out of Forway flies to Forway and back; Forway's warning flies from Forway to where Sinoi is.
 - **What waits for him** (`LettersToSinoi`): a shark's answer, Forway's warning and Itanema's wish. In a town with an embassy they reach him as they land. Elsewhere a gold envelope at the top right of the map counts them, and a tap says where the nearest embassy is.
@@ -493,16 +495,18 @@ Deovandski (2026-12-12): "it would take half as many circles/days for a winga to
 - **Any embassy hands him his letters** *(Claude's pick)*: he doesn't have to go to the very town they landed in, since his badge says who he is.
 - **A wish read of late, or never:** its last day doesn't move, and one he never read of doesn't make Itanema sad *(Claude's pick)*. Her letter still lands the day she wishes, wherever the embassy is: counting its flight, the 9 days would be over before he read it in the far towns.
 - **Gifts leave from an embassy town.** Cocona Island, Sandwich, Midridge and Minala have a toy store and no embassy, so there he can only buy one to carry.
-- **Still proposals in the lore** (its Q19 and Q21): Wingas leave once a day, at Sunnulow, while this game counts the days from the day a letter is sent; and no weather holds one up, as here. The lore's 1 pearl a letter isn't charged here.
+- **Not here:** in the lore each storm or snowfall on the way costs a letter a day (its Q21 and Q22), but no game adds those days until Deovandski has approved Vraki's weather. The lore's 1 pearl a letter isn't charged here either.
 
 ![In Cruro, the envelope at the top right counts the letters waiting; a tap says the nearest embassy is in Tastyleaf; Minala's toy store, where a gift can only be carried](img/2026-12-26-winga-letters.png)
+
+Days until an answer is back, sent by Sunnulow:
 
 | From | Sanbi's shark | Tolerideme's | Freeish's | Gandew's | Forway (and back) |
 | --- | --- | --- | --- | --- | --- |
 | Sanbi | 1 day | 8 | 18 | 24 | 6 |
 | Forway | 6 | 14 | 12 | 18 | 1 |
-| Deltacross | 14 | 22 | 6 | 24 | 8 |
-| Flatland | 14 | 22 | 20 | 10 | 8 |
+| Deltacross | 14 | 20 | 6 | 24 | 8 |
+| Flatland | 14 | 20 | 20 | 10 | 8 |
 
 ### Loan sharks take over each other's debts (built, [#680](https://github.com/Deovandski/Sinoi-the-fisherman/issues/680))
 

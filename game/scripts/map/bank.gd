@@ -46,12 +46,13 @@ static func rate_text() -> String:
 
 ## Nights before balls asked for at `place` can be collected: the embassy's
 ## Winga to Forway and back (issue #680; Deovandski: "Forway is always back to
-## Forway for 'crosscheck'"), a day at Forway itself. With no place, the old
-## fixed wait.
-static func wait_days(place := "") -> int:
+## Forway for 'crosscheck'"), a day at Forway itself. With the save, as
+## asked for right now: a day more once the day's Wingas have left. With no
+## place, the old fixed wait.
+static func wait_days(place := "", save := {}) -> int:
 	if place == "":
 		return int(config().get("wait_days", 2))
-	return Winga.round_trip(place, "Forway")
+	return Winga.round_trip(place, "Forway") + (Winga.wait(save, place, "Forway") if not save.is_empty() else 0)
 
 
 static func amounts() -> Array:
@@ -91,7 +92,7 @@ static func deposit(save: Dictionary, amount := -1) -> int:
 
 
 ## Asks for `amount` (all of it with -1) at `place`'s embassy: it leaves
-## what's stored now and is ready there in wait_days(place) nights. Returns what
+## what's stored now and is ready there in wait_days(place, save) nights. Returns what
 ## was asked for.
 static func withdraw(save: Dictionary, amount: int, place: String) -> int:
 	var b := state(save)
@@ -100,7 +101,7 @@ static func withdraw(save: Dictionary, amount: int, place: String) -> int:
 		return 0
 	b.stored = maxf(float(b.stored) - n, 0.0)
 	var today := int(save.play.get("day", 1))
-	(b.out as Array).append({"amount": n, "place": place, "ready": today + wait_days(place)})
+	(b.out as Array).append({"amount": n, "place": place, "ready": today + wait_days(place, save)})
 	return n
 
 

@@ -14658,6 +14658,11 @@ msgstr ""
 msgid "Today's weather where Sinoi is. It changes which fish bite and how hard they fight. Open it to see more."
 msgstr ""
 
+#: scripts/map/winga.gd
+#, c-format
+msgid "Today's Wingas left at %s. The next ones leave tomorrow."
+msgstr ""
+
 #: scripts/ui/calendar_day_panel.gd
 #, c-format
 msgid "Today. %s"

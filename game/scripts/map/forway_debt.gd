@@ -116,7 +116,7 @@ static func check(save: Dictionary) -> String:
 		return ""
 	var day := int(save.play.get("day", 1))
 	var letter: Dictionary = f.get("letter", {})
-	if letter.is_empty() or str(letter.get("kind", "")) != kind:
+	if letter.is_empty() or str(letter.get("kind", "")) != kind:   # written at night, so it makes the new day's Wingas
 		letter = {"kind": kind, "arrives": day + Winga.days("Forway", str(save.get("location", "Forway")))}
 		f.letter = letter
 	if day < int(letter.arrives):
