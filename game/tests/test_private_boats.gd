@@ -18,6 +18,7 @@ func _init() -> void:
 	_test_half_cruro()
 	_test_never_stuck()
 	_test_merchants()
+	_test_hifuna()
 	print("%d checks, %d failed" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)
 
@@ -32,7 +33,7 @@ func _test_no_shared_boat() -> void:
 				_check(str(Travel.go(save, pair[1], "shared").reason) == "no_route" and int(save.pearls) == 5000, "%s to %s: no shared boat to pay for" % pair)
 				_check(bool(Travel.go(save, pair[1], "private").ok) and str(save.location) == pair[1], "%s to %s by private boat" % pair)
 	for r in Travel.routes():
-		if Travel.private_only(str(r.from), str(r.to)):
+		if Travel.private_only(str(r.from), str(r.to)) and not Travel.off_limits(str(r.from)) and not Travel.off_limits(str(r.to)):
 			var on_land := range(int(r.circles)).any(func(k): return not Travel.water_on(str(r.from), str(r.to), k) and not bool(Travel.circle_at(str(r.from), str(r.to), k).get("off_road", false)))
 			_check(not on_land, "%s to %s is all by boat: no shared wagon lost there" % [r.from, r.to])
 	var ruins := Travel.trip_for("Sanbi", "Aldemeri", "private")
@@ -92,6 +93,13 @@ func _test_merchants() -> void:
 	_check(int(Travel.trip_for("Sanbi", "Tastyleaf", "merchant").circles) == 26, "merchants to Tastyleaf go by the ocean")
 	_check(int(Travel.trip_for("Sanbi", "Cruro", "merchant").circles) == 10, "and traders do go to Cruro")
 	_check(not Travel.same_road(Travel.trip_for("Forway", "Tastyleaf", "private"), "merchant") and Travel.same_road(Travel.trip_for("Forway", "Tastyleaf", "shared"), "merchant"), "a guarded trip through Cruro isn't theirs")
+
+
+## Hifuna is private only in the lore (issue #1145), and Sinoi still doesn't go there at all.
+func _test_hifuna() -> void:
+	var roads := Travel.routes().filter(func(r): return str(r.from) == "Hifuna" or str(r.to) == "Hifuna")
+	_check(not roads.is_empty() and roads.all(func(r): return Travel.private_only(str(r.from), str(r.to))), "no shared wagon or boat on Hifuna's roads")
+	_check(Travel.off_limits_why("Hifuna") == "danger", "and he refuses to go, too dangerous")
 
 
 func _save(at: String, pearls: int) -> Dictionary:

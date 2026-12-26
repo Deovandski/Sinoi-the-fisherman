@@ -1884,7 +1884,7 @@ static func way_note(id: String, trip := {}, save := {}) -> String:
 		"private":
 			return TranslationServer.translate("Dearer, with a bunk every night, and guards who deal with nearly any trouble.")
 		"half_cruro":
-			return TranslationServer.translate("The guild's own boat, with a crew the swamp lets by.") + " " + TranslationServer.translate("It ties up at the Old Wharf in Sanbi and the Half-Cruro Guest Hut in Cruro.")
+			return TranslationServer.translate("The guild's own boat, with a crew the swamp lets by.") + " " + TranslationServer.translate("It ties up at the Old Wharf in Sanbi, the Half-Cruro Guest Hut in Cruro and the guild's house in Tastyleaf.")
 		"ride", "ride_escort":
 			var cut := TranslationServer.translate("His Egua halves the fare.") if Egua.fare_factor(save) > 0.0 else TranslationServer.translate("His Egua carries him for free.")
 			return cut + (" " + TranslationServer.translate("The escort deals with nearly any trouble.") if id == "ride_escort" else "")

@@ -418,8 +418,8 @@ static func find(from: String, to: String, shared := false) -> Dictionary:
 
 
 ## True for a road or lane no shared wagon or boat runs on (places.json
-## travel.private_only, issue #1130): to and from Aldemeri, a ruin, and
-## Cruro, which has no embassy.
+## travel.private_only, issue #1130): to and from Aldemeri, a ruin, Cruro,
+## which has no embassy, and Hifuna.
 static func private_only(a: String, b: String) -> bool:
 	_load()
 	var ends: Array = _travel.get("private_only", [])
@@ -566,8 +566,8 @@ static func water(trip: Dictionary) -> String:
 ## The ways Sinoi can pick for `trip`, in the reel's order: without an Egua
 ## the Shared Wagon, walking (land only) and the Private Wagon; with one,
 ## Ride and Ride with Escort; and a merchant's free ride when one is on offer
-## for this trip (Merchants.offer_for). No shared boat to Cruro or Aldemeri
-## (private_only). Only the trip's two ends count: each way has a road of its
+## for this trip (Merchants.offer_for). No shared boat to a private_only()
+## place. Only the trip's two ends count: each way has a road of its
 ## own (trip_for).
 static func ways_for(save: Dictionary, trip: Dictionary) -> Array:
 	var out := []
