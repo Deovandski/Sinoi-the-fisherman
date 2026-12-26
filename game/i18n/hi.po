@@ -153,7 +153,7 @@ msgid "A bundle: 1 day"
 msgstr "एक गट्ठर: 1 दिन"
 
 msgid "A bunk every night. A crew the swamp knows."
-msgstr ""
+msgstr "हर रात बर्थ। ऐसा दल जिसे दलदल जानता है।"
 
 msgid "A bunk every night. A crew."
 msgstr ""
@@ -201,7 +201,7 @@ msgstr "समुद्री हरे रंग में रँगा कव�
 
 #. data/road_events.json: half_cruro_runaway.title (an event on the road; kid friendly, plain words)
 msgid "A Cruro on the run"
-msgstr ""
+msgstr "भागता हुआ क्रूरो"
 
 msgid "A cup for the craving: steady hands for the rest of the day."
 msgstr "तलब के लिए एक प्याला: आज दिन भर हाथ स्थिर।"
@@ -383,7 +383,7 @@ msgstr "भालू जितनी बड़ी ग्रूपर अपन�
 
 #, c-format
 msgid "A Half-Cruro in %s takes Zico's parcel, checks the knots and nods."
-msgstr ""
+msgstr "%s में एक हाफ़-क्रूरो ज़ीको का पार्सल लेता है, गाँठें जाँचता है और सिर हिलाता है।"
 
 #. data/junk.json: junk_cut_bait.lore (a line about it)
 msgid "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts."
@@ -610,7 +610,7 @@ msgstr "एक महीना बाहर"
 
 #. data/road_events.json: half_cruro_runaway.text (an event on the road; kid friendly, plain words)
 msgid "A muddy Cruro ducks behind Sinoi and holds up a wet page: \"Zico. Sanbi.\" Hunters come grunting up the path."
-msgstr ""
+msgstr "कीचड़ से सना एक क्रूरो सिनोई के पीछे छिपकर एक गीला पन्ना दिखाता है: “ज़ीको। सनबी।” शिकारी घुरघुराते हुए रास्ते पर चले आ रहे हैं।"
 
 #, c-format
 msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
@@ -691,7 +691,7 @@ msgstr "ज़्यादा मीठा नहीं, दो मुट्ठ�
 
 #, c-format
 msgid "A parcel for %s"
-msgstr ""
+msgstr "%s के लिए एक पार्सल"
 
 #. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
 msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
@@ -841,7 +841,7 @@ msgstr "एक सफ़ायर की नज़र"
 
 #. data/city_points.json: services.guild.line (what a spot of the town is for, on its card in the city view)
 msgid "A second start for Cruros who left the swamp."
-msgstr ""
+msgstr "दलदल छोड़ आए क्रूरो के लिए एक नई शुरुआत।"
 
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "रास्ते की मुसीबतों की भनक: पहले कितनी इंतज़ार कर रही हैं, फिर वे क्या हैं, फिर उनसे कैसे बच निकलें।"
@@ -1850,7 +1850,7 @@ msgid "Blueprint map"
 msgstr "ब्लूप्रिंट नक्शा"
 
 msgid "boat ok for you now!! Kiko say"
-msgstr ""
+msgstr "नाव अब तुम्हारे लिए ठीक!! किको बोला"
 
 msgid "Boat paint"
 msgstr "नाव का रंग"
@@ -2014,7 +2014,7 @@ msgstr "%s लाओ: %s"
 
 #, c-format
 msgid "Bring all of it at once to the scientist in Forway by %s. She pays about %s."
-msgstr ""
+msgstr "सब कुछ एक साथ %s तक फ़ॉरवे की वैज्ञानिक के पास ले जाओ। वह क़रीब %s देती है।"
 
 msgid "Bring it up"
 msgstr "ऊपर लाओ"
@@ -2117,7 +2117,7 @@ msgid "Buzeta"
 msgstr "बुज़ेटा"
 
 msgid "By any way he likes. It takes no room."
-msgstr ""
+msgstr "जैसे चाहे वैसे जाए। यह जगह नहीं लेता।"
 
 msgid "by day"
 msgstr "दिन में"
@@ -2823,7 +2823,7 @@ msgid "Cruro tooth"
 msgstr "क्रूरो का दाँत"
 
 msgid "Cruros can't speak, so the guild writes. Zico does the hellos."
-msgstr ""
+msgstr "क्रूरो बोल नहीं सकते, इसलिए गिल्ड लिखता है। नमस्ते कहना ज़ीको का काम है।"
 
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "क्रूरो बोल नहीं सकते, पर यह लिखता है। आज के सौदे, इसकी कॉपी से:"
@@ -2960,8 +2960,8 @@ msgstr[1] "%d दिन बाक़ी।"
 #, c-format
 msgid "%d day."
 msgid_plural "%d days."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d दिन।"
+msgstr[1] "%d दिन।"
 
 #, c-format
 msgid "%d energy bar left"
@@ -3010,8 +3010,8 @@ msgstr "+%d मछली की समझ"
 #, c-format
 msgid "%d fish, any kind but Hash. No greens."
 msgid_plural "%d fish, any kind but Hash. No greens."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d मछली, हैश छोड़कर कोई भी। साग-सब्ज़ी नहीं।"
+msgstr[1] "%d मछलियाँ, हैश छोड़कर कोई भी। साग-सब्ज़ी नहीं।"
 
 #, c-format
 msgid "%d frame"
@@ -3369,7 +3369,7 @@ msgid "Difficulty %d/10 - %s"
 msgstr "कठिनाई %d/10 - %s"
 
 msgid "Dinner for the newcomers"
-msgstr ""
+msgstr "नए आए लोगों का खाना"
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
@@ -3894,7 +3894,7 @@ msgid "Falls, river"
 msgstr "झरने, नदी"
 
 msgid "Family price. A bunk every night."
-msgstr ""
+msgstr "परिवार वाला दाम। हर रात बर्थ।"
 
 #. data/access.json: captions (Sound cues on screen, the fanfare sound)
 msgid "Fanfare"
@@ -4389,7 +4389,7 @@ msgid "Forway takes %d%% of everything you sell or hand in until the loan is pai
 msgstr "जब तक क़र्ज़ चुकता नहीं होता, आप जो कुछ बेचते या सौंपते हैं उसका %d%% फ़ॉरवे लेता है। किसी भी फ़ॉरवे दूतावास में चुकाएँ।"
 
 msgid "Forway took its share."
-msgstr ""
+msgstr "फ़ॉरवे ने अपना हिस्सा ले लिया।"
 
 msgid "Forway's cut"
 msgstr "फ़ॉरवे का हिस्सा"
@@ -4566,7 +4566,7 @@ msgid "Fried Fish Balls"
 msgstr "तली मछली की गोलियाँ"
 
 msgid "Friends of the guild only."
-msgstr ""
+msgstr "सिर्फ़ गिल्ड के दोस्तों के लिए।"
 
 #, c-format
 msgid "From %s to %s"
@@ -4973,10 +4973,10 @@ msgid "Good reads"
 msgstr "सही पढ़े"
 
 msgid "Good turns"
-msgstr ""
+msgstr "मदद"
 
 msgid "Good turns at their house in Sanbi, and helping a Cruro who left the swamp, make friends. Friends ride on the guild's own boat."
-msgstr ""
+msgstr "सनबी में उनके घर पर मदद करने से, और दलदल छोड़ आए क्रूरो की मदद करने से दोस्त बनते हैं। दोस्त गिल्ड की अपनी नाव में सफ़र करते हैं।"
 
 msgid "Goods"
 msgstr "सामान"
@@ -5159,7 +5159,7 @@ msgid "Guests of the house only."
 msgstr "सिर्फ़ घर के मेहमानों के लिए।"
 
 msgid "Guild"
-msgstr ""
+msgstr "गिल्ड"
 
 msgid "Gulp!"
 msgstr "घूँट!"
@@ -5204,18 +5204,18 @@ msgid "Half the road's bandits use the name. Paying for their beer earns their f
 msgstr "सड़क के आधे डाकू यही नाम इस्तेमाल करते हैं। उनकी बीयर के पैसे देने से मेहरबानी मिलती है, और अगला «बीयर का पैसा» कम होता है।"
 
 msgid "Half-Cruro Boat"
-msgstr ""
+msgstr "हाफ़-क्रूरो नाव"
 
 #. data/inns.json: names.Cruro.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Half-Cruro Guest Hut"
 msgstr "हाफ़-क्रूरो मेहमान झोंपड़ी"
 
 msgid "Half-Cruro guild"
-msgstr ""
+msgstr "हाफ़-क्रूरो गिल्ड"
 
 #. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
 msgid "Half-Cruros"
-msgstr ""
+msgstr "हाफ़-क्रूरो"
 
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
@@ -5264,14 +5264,14 @@ msgstr "सौंप दें"
 
 #, c-format
 msgid "Handed over for %s."
-msgstr ""
+msgstr "सौंप दिया, %s मिले।"
 
 msgid "Handed over. She'll have new requests next month."
 msgstr "सौंप दिया। अगले महीने उसके पास नई माँगें होंगी।"
 
 #, c-format
 msgid "Handed over: she paid you %s."
-msgstr ""
+msgstr "सौंप दिया: उसने तुम्हें %s दिए।"
 
 #. data/achievements.json: handmade.name
 msgid "Handmade"
@@ -5563,7 +5563,7 @@ msgstr[0] "उसने %d दिन मछली पकड़ी।"
 msgstr[1] "उसने %d दिन मछली पकड़ी।"
 
 msgid "He hands it over when he gets there."
-msgstr ""
+msgstr "वहाँ पहुँचकर वह इसे सौंप देगा।"
 
 msgid "He has no Steen left: buy some at a market."
 msgstr "उसके पास स्टीन नहीं बचा: बाज़ार से कुछ ख़रीदें।"
@@ -5658,10 +5658,10 @@ msgid "Here it comes…"
 msgstr "वह आ रही है…"
 
 msgid "hi again! more things pls"
-msgstr ""
+msgstr "फिर नमस्ते! और चीज़ें प्लीज़"
 
 msgid "hi! you fish man. we need things"
-msgstr ""
+msgstr "नमस्ते! तुम मछली वाले। हमें चीज़ें चाहिए"
 
 msgid "Hidden achievement"
 msgstr "छिपी उपलब्धि"
@@ -6065,7 +6065,7 @@ msgid "Ink sketch map"
 msgstr "स्याही रेखाचित्र नक्शा"
 
 msgid "Ink, a feather or an old journal, for a newcomer who can't speak. The market sells Black Ink."
-msgstr ""
+msgstr "स्याही, पंख या पुरानी डायरी, एक नए आए क्रूरो के लिए जो बोल नहीं सकता। बाज़ार में काली स्याही मिलती है।"
 
 msgid "< Inn"
 msgstr "< सराय"
@@ -6251,7 +6251,7 @@ msgstr[1] "आज वह %d और मछलियाँ खाएगा। म�
 
 #, c-format
 msgid "It's all in the backpack. Hand it to the scientist in Forway by %s, and she pays about %s."
-msgstr ""
+msgstr "सब कुछ बैकपैक में है। इसे %s तक फ़ॉरवे की वैज्ञानिक को सौंप दो, वह क़रीब %s देगी।"
 
 msgid "It's bolting! Pull away"
 msgstr "वह भाग रही है! दूर खींचो"
@@ -6267,7 +6267,7 @@ msgstr "यह हमेशा के लिए चली जाएगी।"
 
 #, c-format
 msgid "It's in the Journal's quests. You're tracking %d already: stop one there first."
-msgstr ""
+msgstr "यह डायरी की खोजों में है। तुम पहले से %d ट्रैक कर रहे हो: पहले वहाँ एक रोको।"
 
 msgid "It's in your quests now."
 msgstr "यह अब तुम्हारी खोजों में है।"
@@ -6482,10 +6482,10 @@ msgid "Kept!"
 msgstr "रख ली!"
 
 msgid "Kiko and Zico's house for Cruros who left the swamp. They always need something, and they remember who helps."
-msgstr ""
+msgstr "दलदल छोड़ आए क्रूरो के लिए किको और ज़ीको का घर। उन्हें हमेशा कुछ न कुछ चाहिए, और वे मदद करने वाले को याद रखते हैं।"
 
 msgid "Kiko left the swamp and started the guild for every Cruro who wants another life. They come with nothing, not even a name."
-msgstr ""
+msgstr "किको ने दलदल छोड़ा और हर उस क्रूरो के लिए गिल्ड शुरू किया जो दूसरी ज़िंदगी चाहता है। वे ख़ाली हाथ आते हैं, नाम तक नहीं होता।"
 
 #, c-format
 msgid "Kind: %s"
@@ -7032,7 +7032,7 @@ msgid "Makes her happier: +%d."
 msgstr "उसे और ख़ुश करता है: +%d।"
 
 msgid "Makes this request a quest in the Journal and tracks it: what she wants shows on the world map and while you fish. Press again to stop tracking it."
-msgstr ""
+msgstr "इस माँग को डायरी में खोज बनाकर ट्रैक करता है: उसे जो चाहिए वह विश्व मानचित्र पर और मछली पकड़ते समय दिखता है। ट्रैक करना रोकने के लिए फिर से दबाओ।"
 
 msgid "< Map"
 msgstr "< नक्शा"
@@ -7481,7 +7481,7 @@ msgid "New Name Inn"
 msgstr "नया नाम सराय"
 
 msgid "New ones every Freeday. They pay the market's price."
-msgstr ""
+msgstr "हर फ़्रीडे को नए काम। वे बाज़ार का दाम देते हैं।"
 
 #, c-format
 msgid "New record! The biggest %s at %s."
@@ -8190,7 +8190,7 @@ msgid "only at %s"
 msgstr "सिर्फ़ %s में"
 
 msgid "Only between Sanbi, Cruro and Tastyleaf, both ways. Pick it on the world map."
-msgstr ""
+msgstr "सिर्फ़ सनबी, क्रूरो और टेस्टीलीफ़ के बीच, आना-जाना दोनों। इसे विश्व मानचित्र पर चुनो।"
 
 msgid "Only by a fire on the road, or in a town."
 msgstr "सिर्फ़ सड़क पर आग के पास, या किसी शहर में।"
@@ -8391,7 +8391,7 @@ msgid "Papa?"
 msgstr "पापा?"
 
 msgid "Parcel delivered"
-msgstr ""
+msgstr "पार्सल पहुँच गया"
 
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
@@ -8608,7 +8608,7 @@ msgid "Pin a quest to track it: the ones you track show on the world map and whi
 msgstr "खोज ट्रैक करने के लिए उसे पिन करो: जिन्हें तुम ट्रैक करते हो वे विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
 
 msgid "Pin as a quest"
-msgstr ""
+msgstr "खोज के रूप में पिन करो"
 
 #. data/styles.json: coral.about (a look sold at a style shop)
 msgid "Pink coral keys with sand in the corners, from the islands."
@@ -8623,7 +8623,7 @@ msgid "Pink Winga"
 msgstr "गुलाबी विंगा"
 
 msgid "Pinned as a quest"
-msgstr ""
+msgstr "खोज के रूप में पिन है"
 
 #. data/fish.json: piraspa.name
 msgid "Piraspa"
@@ -8721,11 +8721,11 @@ msgstr "आज’जेब’भारी’"
 
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Point at the Cruro: they pay"
-msgstr ""
+msgstr "क्रूरो की ओर इशारा करो: वे पैसे देंगे"
 
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Point the hunters the wrong way"
-msgstr ""
+msgstr "शिकारियों को ग़लत रास्ता दिखाओ"
 
 msgid "Pose"
 msgstr "पोज़"
@@ -9521,7 +9521,7 @@ msgstr "%s स्टीन विक्रेता"
 
 #, c-format
 msgid "%s to %s"
-msgstr ""
+msgstr "%s से %s"
 
 #, c-format
 msgid "%s today"
@@ -10697,7 +10697,7 @@ msgid "Something is ready to collect at a Forway embassy."
 msgstr "किसी फ़ॉरवे दूतावास में कुछ लेने के लिए तैयार है।"
 
 msgid "Something to write with"
-msgstr ""
+msgstr "लिखने के लिए कुछ"
 
 #. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
 msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
@@ -10843,7 +10843,7 @@ msgstr "आज रात उनके अलाव पर रुकें"
 
 #. data/road_events.json: half_cruro_runaway: a choice (a button)
 msgid "Stay out of it"
-msgstr ""
+msgstr "इससे दूर रहो"
 
 #. data/sinoi_lines.json: Sinoi mumbles (strain). It means: Stay put! Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "STA’PUT’!"
@@ -11248,7 +11248,7 @@ msgid "Take care of Itanema on the go!"
 msgstr "सफ़र में भी इटानेमा का ख़याल रखो!"
 
 msgid "Take it"
-msgstr ""
+msgstr "ले लो"
 
 msgid "Take It Apart"
 msgstr "अलग करें"
@@ -11812,13 +11812,13 @@ msgid "The guards deal with it: %s."
 msgstr ""
 
 msgid "The guild"
-msgstr ""
+msgstr "गिल्ड"
 
 msgid "The guild's own boat, with a crew the swamp lets by."
-msgstr ""
+msgstr "गिल्ड की अपनी नाव, ऐसे दल के साथ जिसे दलदल जाने देता है।"
 
 msgid "The Half-Cruros"
-msgstr ""
+msgstr "हाफ़-क्रूरो लोग"
 
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
@@ -11948,7 +11948,7 @@ msgid "The merchants' offer"
 msgstr "व्यापारियों की पेशकश"
 
 msgid "The month ended first. She has new requests now."
-msgstr ""
+msgstr "महीना पहले ख़त्म हो गया। अब उसकी नई माँगें हैं।"
 
 msgid "The most fish in the day wins."
 msgstr "दिन में सबसे ज़्यादा मछलियाँ जीतती हैं।"
@@ -12026,7 +12026,7 @@ msgstr "झुंड नाव के पास से उछलता है।
 
 #, c-format
 msgid "The scientist wants %s"
-msgstr ""
+msgstr "वैज्ञानिक को चाहिए: %s"
 
 #. data/water_map.json: S2.where
 msgid "The sea between Aldemeri's headland and Endlessfog, east of the Sanbi Kingdom."
@@ -12250,7 +12250,7 @@ msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and i
 msgstr "रात में गुनगुनी झील की सबसे बुरी चीज़। इसके झटके तेज़ आते हैं, और यह कभी नहीं थकती।"
 
 msgid "Their boat is open to him."
-msgstr ""
+msgstr "उनकी नाव अब उसके लिए खुली है।"
 
 msgid "Their shot..."
 msgstr "उनकी बारी..."
@@ -13484,7 +13484,7 @@ msgid "With it"
 msgstr "इसके साथ"
 
 msgid "With you"
-msgstr ""
+msgstr "तुम्हारे पास"
 
 #. data/steen.json: stages.withdrawn.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Withdrawn"
@@ -13684,7 +13684,7 @@ msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay fo
 msgstr "तुमने सेलाज़ारा नहीं पकड़ी, उसका कोट पकड़ा। फ़ॉरवे के दर्ज़ी फिर भी पैसे देते हैं।"
 
 msgid "you family. cheap boat"
-msgstr ""
+msgstr "तुम परिवार। नाव सस्ती"
 
 msgid "You have it"
 msgstr "आपके पास है"
@@ -13826,10 +13826,10 @@ msgstr "ज़ीको हाफ़-क्रूरो नमस्ते क�
 
 #, c-format
 msgid "Zico holds up his notebook: \"%s\""
-msgstr ""
+msgstr "ज़ीको अपनी कॉपी दिखाता है: “%s”"
 
 msgid "Zico nods. Kiko doesn't, yet."
-msgstr ""
+msgstr "ज़ीको सिर हिलाता है। किको अभी नहीं।"
 
 #. data/itanema.json: gifts.zico_gift.name
 msgid "Zico's gift"
@@ -13916,7 +13916,7 @@ msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski 
 msgstr "“A Husband Out of This World” सीरीज़ © और ™ Deovandski Skibinski Junior।"
 
 msgid "+♥ The Half-Cruros like Sinoi more."
-msgstr ""
+msgstr "+♥ हाफ़-क्रूरो सिनोई को और पसंद करते हैं।"
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."
