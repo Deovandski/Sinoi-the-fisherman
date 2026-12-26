@@ -33,6 +33,9 @@ static func at(save: Dictionary, place: String) -> Array:
 	# The tailor (issues #576, #581) is in the market's menu where there is one.
 	if Styles.has_shop(place) and not market:
 		out.append(_one("styles", TranslationServer.translate("Tailor shop"), TranslationServer.translate("Tailor")))
+	# The Half-Cruro guild's house in Sanbi (HalfCruros).
+	if HalfCruros.here(place):
+		out.append(_one("guild", TranslationServer.translate("Half-Cruro guild"), TranslationServer.translate("Guild")))
 	# Forway's scientist (issue #721): monthly requests, closed on Forrday too.
 	if here and Science.is_here(place):
 		out.append(_one("science", TranslationServer.translate("Forway's scientist"), TranslationServer.translate("Scientist"), "" if Science.open_on(today) else TranslationServer.translate("Forway's scientist: closed on Forrday")))

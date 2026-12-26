@@ -24,13 +24,14 @@ extends RefCounted
 ## In the save, play.standing: {who: points}; a faction he has met is there,
 ## at 0 points if he earned none.
 
-## Forway and the Cruros; the rest come from road_events.json (`who()`).
-const WHO := ["forway", "cruros"]
+## Forway, the Cruros and the Half-Cruro guild; the rest come from road_events.json (`who()`).
+const WHO := ["forway", "cruros", HalfCruros.WHO]
 ## Shown in the Journal before he meets them.
 const ALWAYS := ["forway", "wozens", "cruros"]
 
 
-## Every faction he can have standing with: Forway, the Cruros, then the lore
+## Every faction he can have standing with: Forway, the Cruros, the Half-Cruro
+## guild (its hearts are HalfCruros', met at its house in Sanbi), then the lore
 ## map's factions in road_events.json's order.
 static func who() -> Array:
 	var out: Array = WHO.duplicate()
@@ -64,7 +65,7 @@ static func of_event(e: Dictionary) -> String:
 
 ## He has met `who` on the road: from now on the Journal shows them.
 static func meet(save: Dictionary, who: String) -> void:
-	if who == "" or who == "cruros":
+	if who == "" or who == "cruros" or who == HalfCruros.WHO:
 		return
 	var table: Dictionary = save.play.get("standing", {})
 	if not table.has(who):
@@ -73,6 +74,8 @@ static func meet(save: Dictionary, who: String) -> void:
 
 
 static func met(save: Dictionary, who: String) -> bool:
+	if who == HalfCruros.WHO:
+		return HalfCruros.met(save)
 	return ALWAYS.has(who) or (save.get("play", {}).get("standing", {}) as Dictionary).has(who)
 
 
@@ -86,14 +89,20 @@ static func rules() -> Dictionary:
 
 
 static func max_hearts(who: String) -> int:
+	if who == HalfCruros.WHO:
+		return HalfCruros.max_hearts()
 	return Barter.max_hearts() if who == "cruros" else int(rules().get("max", 5))
 
 
 static func points(save: Dictionary, who: String) -> int:
+	if who == HalfCruros.WHO:
+		return HalfCruros.points(save)
 	return int((save.get("play", {}).get("standing", {}) as Dictionary).get(who, 0))
 
 
 static func hearts(save: Dictionary, who: String) -> int:
+	if who == HalfCruros.WHO:
+		return HalfCruros.hearts(save)
 	if who == "cruros":
 		var best := 0
 		for place in Barter.config().get("places", []):
@@ -104,6 +113,9 @@ static func hearts(save: Dictionary, who: String) -> int:
 
 ## Adds `n` points with `who` (never under 0, never past the last heart).
 static func add(save: Dictionary, who: String, n: int) -> void:
+	if who == HalfCruros.WHO:
+		HalfCruros.add(save, n)
+		return
 	if who == "cruros":
 		var places: Array = Barter.config().get("places", [])
 		if not places.is_empty() and n > 0:
@@ -171,6 +183,8 @@ static func name_of(who: String) -> String:
 			return TranslationServer.translate("Forway")
 		"cruros":
 			return TranslationServer.translate("The Cruros")
+		HalfCruros.WHO:
+			return TranslationServer.translate("The Half-Cruros")
 	return TranslationServer.translate(str(faction(who).get("name", who)))
 
 
@@ -181,4 +195,6 @@ static func about(who: String) -> String:
 			return TranslationServer.translate("Waiting for their patrols, helping them along, or paying back a Forway loan in time earns Forway's trust. Trusted, a patrol waves Sinoi through.")
 		"cruros":
 			return TranslationServer.translate("Trading with Cruros, in their village or on the road, makes friends. They ask less, give more, and pay more for a fish on the road.")
+		HalfCruros.WHO:
+			return TranslationServer.translate("Good turns at their house in Sanbi, and helping a Cruro who left the swamp, make friends. Friends ride on the guild's own boat.")
 	return TranslationServer.translate(str(faction(who).get("about", "")))

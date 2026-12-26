@@ -1,5 +1,5 @@
 extends SceneTree
-## No shared boat to Cruro or Aldemeri, and the Half-Cruro guild's locked boats
+## No shared boat to Cruro or Aldemeri, and the Half-Cruro guild's boats, locked to a stranger
 ## (issue #1130; Deovandski, 2026-12-26: "there is no shared boat on the path to
 ## aldemeri or cruro, only private boat").
 ##
@@ -73,6 +73,7 @@ func _test_half_cruro() -> void:
 	for pair in [["Sanbi", "Forway"], ["Waterfall", "Cruro"], ["Sanbi", "Aldemeri"], ["Forway", "Cruro"]]:
 		_check(not Travel.ways_for(save, Travel.find(pair[0], pair[1])).has("half_cruro"), "%s to %s doesn't" % pair)
 	_check(Travel.locked(save, "half_cruro") and not Travel.locked(save, "private"), "it's locked, and only it")
+	_check(Travel.price_for(save, Travel.trip_for("Sanbi", "Cruro", "half_cruro"), "half_cruro") == 80, "it says what a friend would pay")
 	_check(str(Travel.ways_for(save, Travel.find("Sanbi", "Cruro"))[0]) != "half_cruro", "it's never the way picked first")
 	var no := Travel.go(save, "Cruro", "half_cruro")
 	_check(not no.ok and str(no.reason) == "locked" and int(save.pearls) == 5000 and str(save.location) == "Sanbi", "he can't leave on it")

@@ -21,7 +21,7 @@
 		"No road reaches Aldemeri: its ways run off the road from the nearest circle, as the World Lore reaches a place with none (routes.json 'off_road', tools/world_map.py OFF_ROAD).",
 		"'private_only' (issue #1130; Deovandski, 2026-12-26: 'there is no shared boat on the path to aldemeri or cruro, only private boat'; Aldemeri is a ruin, and Cruro has no embassy and isn't officially a city): no shared wagon or boat runs on a road or lane that starts or ends there, and a walker needs a private boat (his 'Yes, both', HusbandOutWorld #582).",
 		"'private_roads': the ways that take those roads even where the shared boat goes round (Sanbi to Tastyleaf through Cruro, not by the ocean): they're guarded. The others only take one when there's no other road.",
-		"'half_cruro': the Half-Cruro guild's own boats, 'between' the towns they call at. 'locked' until the game has a way to be the guild's friend (Travel.locked): shown, without saying how, and with no price yet.",
+		"'half_cruro': the Half-Cruro guild's own boats, 'between' the towns they call at. 'guild': locked until he's the guild's friend (Travel.locked), shown with the price a friend pays, without saying how; the pearls a circle are half_cruro.json's 'per_circle'. The rest is the private boat's.",
 		"The map's pop-up shows him scared, freezing or sweating.",
 		"'ways' (issue #279, reworked in #282; Deovandski, 2026-12-05: 'Instead of walk, have \"Public Wagon\" or whatever the name for the public transport the kingdom offers.",
 		"See Vol 2.",
@@ -46,7 +46,7 @@
 			"walk": {"fare": 0.0, "encounter_cut": -0.05, "extra_night_every": 2, "land_only": true},
 			"shared": {"fare": 1.0},
 			"private": {"fare": 1.6, "per_circle": 8, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "auto_nights": true, "private_roads": true},
-			"half_cruro": {"locked": true, "between": [["Sanbi", "Cruro"], ["Cruro", "Tastyleaf"]], "private_roads": true},
+			"half_cruro": {"guild": true, "fare": 0.0, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "auto_nights": true, "between": [["Sanbi", "Cruro"], ["Cruro", "Tastyleaf"]], "private_roads": true},
 			"ride": {"fare": 1.0, "egua": true},
 			"ride_escort": {"fare": 1.0, "per_circle": 8, "escort": true, "egua": true, "auto_nights": true, "ask_at_inns": true, "private_roads": true},
 			"merchant": {"fare": 0.0, "encounter_cut": 0.03, "escort": true, "bunk": true, "night": 0.55, "inn_discount": 0.5, "auto_nights": true}

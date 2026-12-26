@@ -152,7 +152,7 @@ His answers on the issue added more. Use "Shared Boat" on the water, and the wat
   | no Egua | **Shared Wagon / Boat** | the plain fare | Nights at road inns, campfires, his camp or rough; on deck at sea |
   | no Egua, land only | **Walk** | free | Every other circle takes an extra night (paid again, or slept rough), and 5% more trouble at every circle |
   | no Egua | **Private Wagon / Boat** | 1.6× the fare + 8 pearls a circle | A bunk every night (≥55% energy), guards (3% less trouble) and an escort (*Leave it to the escort*) |
-  | anything | **Half-Cruro Boat** (locked, #1130) | not set yet | Between Sanbi, Cruro and Tastyleaf. See [Private boats](#private-boats-and-the-half-cruro) |
+  | anything, and the guild's friendship | **Half-Cruro Boat** (#1130) | 8 pearls a circle, 5 at five hearts | Between Sanbi, Cruro and Tastyleaf, with the private boat's bunk and protection. See [The Half-Cruro guild](#the-half-cruro-guild) |
   | an Egua | **Ride** | the Egua's fare (child half, adult free) | 5% less trouble, a head start in land games |
   | an Egua | **Ride with Escort** | the Egua's fare + 8 pearls a circle | The above, plus the escort |
   | an offer | **Merchant's Wagon** | free | The escort, guards and road inns at half price; a bunk too, without an Egua |
@@ -394,12 +394,45 @@ Issue [#1130](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1130). De
 - **No shared boat to or from Cruro and Aldemeri** (`places.json` › `travel.private_only`), from any town. No shared wagon goes there either, and a walker needs a private boat to reach Cruro (Deovandski, 2026-12-26, on both: "Yes, both"; HusbandOutWorld #582). Every road there starts on water, so no ride the game had is lost. Broke in a place where he can earn nothing, he works his passage on that boat ([Free travel](#free-travel)). To Aldemeri the boat's name is now plain **Private Boat**: past the water he goes on foot, so there was never a wagon.
 - **Each way takes its own road** (`Travel.trip_for()`). The guarded ones, the Private Boat and Ride with Escort (`private_roads`), take the shortest road there is. The others keep to the shared boat's roads, and take a private one only when nothing else gets there. So Sanbi to Tastyleaf is 26 days by the ocean on the Shared Boat (130 pearls) or 15 through Cruro on a Private Boat (240). The map draws the picked way's road, and the big picture gives each way's days when the roads differ.
 - **An Egua's rider** still reaches Cruro: in the lore an Egua walks on water. **Merchants** still go there too, as the lore's traders do, and take the ocean to Tastyleaf. Both are Claude's reading.
-- **The Half-Cruro Boat** shows between Sanbi, Cruro and Tastyleaf, dark and with a padlock instead of a price. It says "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers." and nothing on how to change that (Deovandski: "we're giving the information to the user that they can find a way to make that happen, but we're not making that explicit"). The guild, its reputation, what opens the boat and its price come with their own proposal. `Travel.locked()` is the one place that decides.
-- **An achievement** for a good reputation with the guild comes with it, for a few points (Deovandski: "it can be small points for now because we need to rearrange all the achievements once we hit alpha").
+- **The Half-Cruro Boat** shows between Sanbi, Cruro and Tastyleaf, dimmed and with a padlock, until he's the guild's friend ([below](#the-half-cruro-guild)). `Travel.locked()` is the one place that decides.
 - **Cruro has no Forway embassy** in the game any more (`loans.json` › `no_embassy`). Broke there, he works his passage, as in Aldemeri. Stored balls a game had asked for at Cruro are handed out at any embassy, so saves carry on.
 - Test: `tests/test_private_boats.gd`.
 
 ![Cruro by private boat only, Tastyleaf by the ocean or through Cruro, the locked Half-Cruro boat, and Aldemeri.](img/2026-12-26-private-boats.png)
+
+## The Half-Cruro guild
+
+Deovandski, 2026-12-26: "we need to add the half-cruro guild on the Sambi map. And also introduce a way to build reputation with them." He picked every answer below from a proposal that day. In the lore, Kiko and Zico run a guild in Sanbi for Cruros who left the swamp for another life. Cruros can't speak, so the guild writes.
+
+- **The house** is the one Sanbi's picture already has, east of the fountain (`sanbi-half-cruros`). Zico waves his notebook at the counter and Kiko writes behind him (`guild_screen.gd`, a `ShopFrame`). Three tabs: Good turns, Boats, The guild.
+- **Its own five hearts** (`HalfCruros`, `data/half_cruro.json`), three points each. The Cruro trader's hearts stay his own. The counter shows them, and so does the Journal's *Standing on the road* once he has met the guild. A new game keeps them, like the merchants'.
+- **How he earns them:** "Two good turns a week, and the road".
+
+  | What | Points |
+  | --- | --- |
+  | Zico's first hello | 1 |
+  | **Something to write with**, once a week: 1 or 2 inks, feathers or old journals | 2 |
+  | **Dinner for the newcomers**, once a week: 2 to 4 fish, no Hash fish, the cheapest he carries | 2 |
+  | **A parcel** for Cruro or Tastyleaf, once a week for a friend, handed over by itself when he gets there | 2 |
+  | **A Cruro on the run**, a road event near the swamp and the lakes: point the hunters the wrong way (an energy bar) | 3 |
+  | The same event: point at the Cruro, for 8 pearls | -3 |
+
+- **He never loses by helping:** the guild pays the market's price, and at least 10 pearls for something to write with. Less than 1 bite in 100 brings such a thing up, so Sanbi's market sells **Black Ink** for the same 10 pearls (Claude's addition; the lore has Ink/Wax Crafters).
+- **The week** starts on Freeday, and what's asked is drawn from it, the same in every game.
+- **The boat** opens at three hearts for 8 pearls a circle, and costs 5 at five. It needs the hello too: the road alone can fill the hearts, not open the boat. The bunk, the crew that handles trouble and the quieter road are the private boat's.
+
+  | Trip, in pearls | Private Boat | Three hearts | Five hearts |
+  | --- | --- | --- | --- |
+  | Sanbi to Cruro | 160 | 80 | 50 |
+  | Cruro to Tastyleaf | 80 | 40 | 25 |
+  | Sanbi to Tastyleaf | 240 | 120 | 75 |
+
+- **The locked row** says "Friends of the guild only." (his pick) beside a padlock and, dimmed, what a friend pays. It doesn't say how to become one: "we're giving the information to the user that they can find a way to make that happen, but we're not making that explicit". From the first heart to the third it says "Zico nods. Kiko doesn't, yet."
+- **An achievement** comes when they are all rearranged for the alpha: the 76 there are already share the 1,000 points Google Play allows ([#961](https://github.com/Deovandski/Sinoi-the-fisherman/issues/961)). Deovandski: "it can be small points for now because we need to rearrange all the achievements once we hit alpha".
+- **After the release:** helping a newcomer pick a name.
+- The numbers but for the hearts and the fares are Claude's first guess. Test: `tests/test_half_cruro.gd`.
+
+![The guild's house on Sanbi's map, its counter for a stranger and for a friend, and the Half-Cruro Boat locked and open.](img/2026-12-26-half-cruro-guild.png)
 
 ## Save
 

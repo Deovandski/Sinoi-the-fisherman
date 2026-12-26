@@ -152,6 +152,9 @@ msgstr "ずっと昔、家族がどこかの船から逃げ出したブルント
 msgid "A bundle: 1 day"
 msgstr "1束：1日分"
 
+msgid "A bunk every night. A crew the swamp knows."
+msgstr ""
+
 msgid "A bunk every night. An escort."
 msgstr "毎晩寝台つき。護衛つき。"
 
@@ -189,6 +192,10 @@ msgstr "海の底の石で作った首飾り。サンビのソウル・センド
 #. data/styles.json: painted_journal.about (a look sold at a style shop)
 msgid "A cover painted sea green, with a gold edge."
 msgstr "海の緑に塗られ、金の縁取りの表紙。"
+
+#. data/road_events.json: half_cruro_runaway.title (an event on the road; kid friendly, plain words)
+msgid "A Cruro on the run"
+msgstr ""
 
 msgid "A cup for the craving: steady hands for the rest of the day."
 msgstr "渇きに一杯：今日はもう手が震えない。"
@@ -367,6 +374,10 @@ msgstr "アザラシのようになめらかな灰色の表紙。"
 #. data/fish.json: medgarupa.lore
 msgid "A grouper the size of a bear sits in its reef cave and opens its mouth, and the water just goes in. Divers too."
 msgstr "熊ほどのハタが礁の洞穴で口を開けると、水がそのまま吸い込まれる。ダイバーもだ。"
+
+#, c-format
+msgid "A Half-Cruro in %s takes Zico's parcel, checks the knots and nods."
+msgstr ""
 
 #. data/junk.json: junk_cut_bait.lore (a line about it)
 msgid "A half-eaten fish cut into strips on the spot. Fish bite sooner on it for the next few casts."
@@ -591,6 +602,10 @@ msgstr "モニカの群れ"
 msgid "A Month Out"
 msgstr "一か月の旅"
 
+#. data/road_events.json: half_cruro_runaway.text (an event on the road; kid friendly, plain words)
+msgid "A muddy Cruro ducks behind Sinoi and holds up a wet page: \"Zico. Sanbi.\" Hunters come grunting up the path."
+msgstr ""
+
 #, c-format
 msgid "A nap through the day: wake at Monnalow with %d%% energy, and fish tonight."
 msgstr "昼のあいだ昼寝：モナロウに体力 %d%% で目覚め、今夜は釣りに出かける。"
@@ -663,6 +678,10 @@ msgstr "星空の下、道中の一夜。"
 #. data/restaurants.json: lonllow_breadcake.about (what the dish is)
 msgid "A not-too-sweet breadcake the size of two fists."
 msgstr "甘すぎないパンケーキ。こぶし2つ分の大きさ。"
+
+#, c-format
+msgid "A parcel for %s"
+msgstr ""
 
 #. data/road_events.json: wild_steen.text (an event on the road; kid friendly, plain words)
 msgid "A patch of wild plants by the road, and Sinoi's nose twitches: Steen grows in there somewhere, among weeds that look just like it."
@@ -809,6 +828,10 @@ msgstr "サファイアの冒険者がシノイを長いこと見つめ、そし
 #. data/road_events.json: black_sapphires.title (an event on the road; kid friendly, plain words)
 msgid "A Sapphire's stare"
 msgstr "サファイアのまなざし"
+
+#. data/city_points.json: services.guild.line (what a spot of the town is for, on its card in the city view)
+msgid "A second start for Cruros who left the swamp."
+msgstr ""
 
 msgid "A sense for trouble on the road: first how much is waiting, then what it is, then how to slip past it."
 msgstr "道中のトラブルを感じ取る力：まずどれだけ待っているか、次にそれが何か、そしてすり抜け方。"
@@ -1811,6 +1834,9 @@ msgstr "青い帽子の連中が暗闇の中、シノイの野営地のまわり
 msgid "Blueprint map"
 msgstr "青写真の地図"
 
+msgid "boat ok for you now!! Kiko say"
+msgstr ""
+
 msgid "Boat paint"
 msgstr "船の塗装"
 
@@ -2073,6 +2099,9 @@ msgstr "買う：%s"
 #. data/junk.json: junk_buzeta.name (junk or treasure from the World Lore)
 msgid "Buzeta"
 msgstr "ブゼタ"
+
+msgid "By any way he likes. It takes no room."
+msgstr ""
 
 msgid "by day"
 msgstr "昼"
@@ -2777,6 +2806,9 @@ msgstr "クルロ湿地と共有の三角州"
 msgid "Cruro tooth"
 msgstr "クルロの歯"
 
+msgid "Cruros can't speak, so the guild writes. Zico does the hellos."
+msgstr ""
+
 msgid "Cruros can't talk, but this one writes. Today's trades, from his journal:"
 msgstr "クルロは話せないが、この一匹は字が書ける。今日の取引は彼の帳面から："
 
@@ -2941,6 +2973,11 @@ msgstr "今月は %d 匹、%d 日釣った"
 #, c-format
 msgid "+%d fish sense"
 msgstr "魚の勘 +%d"
+
+#, c-format
+msgid "%d fish, any kind but Hash. No greens."
+msgid_plural "%d fish, any kind but Hash. No greens."
+msgstr[0] ""
 
 #, c-format
 msgid "%d frame"
@@ -3278,6 +3315,9 @@ msgstr "難易度"
 #, c-format
 msgid "Difficulty %d/10 - %s"
 msgstr "難易度 %d/10 - %s"
+
+msgid "Dinner for the newcomers"
+msgstr ""
 
 #. data/sinoi_lines.json: Sinoi mumbles (catch). It means: Dinner. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Din’er’"
@@ -3802,6 +3842,9 @@ msgstr "滝登り杯"
 msgid "Falls, river"
 msgstr "滝、川"
 
+msgid "Family price. A bunk every night."
+msgstr ""
+
 #. data/access.json: captions (Sound cues on screen, the fanfare sound)
 msgid "Fanfare"
 msgstr "ファンファーレ"
@@ -4294,6 +4337,9 @@ msgstr "借金を返すまで、売上の %d%% をフォーウェイが取る"
 msgid "Forway takes %d%% of everything you sell or hand in until the loan is paid. Pay at any Forway embassy."
 msgstr "借金を返すまで、売ったり納めたりしたものの %d%% をフォーウェイが取る。どのフォーウェイ大使館でも返済できる。"
 
+msgid "Forway took its share."
+msgstr ""
+
 msgid "Forway's cut"
 msgstr "フォーウェイの取り分"
 
@@ -4467,6 +4513,9 @@ msgstr "新鮮なウィンガの卵を、ウィンガレスト独自の調味料
 #. data/restaurants.json: fried_fish_balls.name (a dish from the World Lore, served at Sanbi)
 msgid "Fried Fish Balls"
 msgstr "魚団子の揚げ物"
+
+msgid "Friends of the guild only."
+msgstr ""
 
 #, c-format
 msgid "From %s to %s"
@@ -4766,6 +4815,7 @@ msgstr "釣りに行く：%s"
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
+#. data/city_points.json: services.guild.go (the button that goes in there)
 #. data/city_points.json: services.styles.go (the button that goes in there)
 #. data/city_points.json: services.science.go (the button that goes in there)
 #. data/city_points.json: services.festival.go (the button that goes in there)
@@ -4873,6 +4923,12 @@ msgstr "いいポンピング！"
 
 msgid "Good reads"
 msgstr "読めた回数"
+
+msgid "Good turns"
+msgstr ""
+
+msgid "Good turns at their house in Sanbi, and helping a Cruro who left the swamp, make friends. Friends ride on the guild's own boat."
+msgstr ""
 
 msgid "Goods"
 msgstr "品物"
@@ -5052,6 +5108,9 @@ msgstr "釣りをする衛兵"
 msgid "Guests of the house only."
 msgstr "この館の客のみ。"
 
+msgid "Guild"
+msgstr ""
+
 msgid "Gulp!"
 msgstr "ぐびっ！"
 
@@ -5101,6 +5160,13 @@ msgstr ""
 msgid "Half-Cruro Guest Hut"
 msgstr "ハーフクルロの客小屋"
 
+msgid "Half-Cruro guild"
+msgstr ""
+
+#. data/city_views.json: a landmark in Sanbi (the World Lore's: write it as the glossary's landmarks do)
+msgid "Half-Cruros"
+msgstr ""
+
 #. data/junk.json: junk_half_eaten_fish.name (junk or treasure from the World Lore)
 msgid "Half-eaten Fish"
 msgstr "食べかけの魚"
@@ -5143,6 +5209,10 @@ msgstr "渡す"
 
 msgid "Hand over"
 msgstr "渡す"
+
+#, c-format
+msgid "Handed over for %s."
+msgstr ""
 
 msgid "Handed over. She'll have new requests next month."
 msgstr "渡した。来月には新しい依頼がある。"
@@ -5434,6 +5504,9 @@ msgid "He fished for %d day."
 msgid_plural "He fished for %d days."
 msgstr[0] "彼は %d 日釣りをした。"
 
+msgid "He hands it over when he gets there."
+msgstr ""
+
 msgid "He has no Steen left: buy some at a market."
 msgstr "スティーンがもうない：市場で買おう。"
 
@@ -5524,6 +5597,12 @@ msgstr "ここでは"
 
 msgid "Here it comes…"
 msgstr "来るぞ…"
+
+msgid "hi again! more things pls"
+msgstr ""
+
+msgid "hi! you fish man. we need things"
+msgstr ""
 
 msgid "Hidden achievement"
 msgstr "隠し実績"
@@ -5926,6 +6005,9 @@ msgstr "入った！"
 msgid "Ink sketch map"
 msgstr "ペン画の地図"
 
+msgid "Ink, a feather or an old journal, for a newcomer who can't speak. The market sells Black Ink."
+msgstr ""
+
 msgid "< Inn"
 msgstr "< 宿屋"
 
@@ -6321,6 +6403,12 @@ msgstr "良い魚は上へ、ほかは下へ"
 
 msgid "Kept!"
 msgstr "キープ！"
+
+msgid "Kiko and Zico's house for Cruros who left the swamp. They always need something, and they remember who helps."
+msgstr ""
+
+msgid "Kiko left the swamp and started the guild for every Cruro who wants another life. They come with nothing, not even a name."
+msgstr ""
 
 #, c-format
 msgid "Kind: %s"
@@ -7307,6 +7395,9 @@ msgstr "新しい見た目、支払いはボール。リュックの場所はと
 msgid "New Name Inn"
 msgstr "新しい名前の宿"
 
+msgid "New ones every Freeday. They pay the market's price."
+msgstr ""
+
 #, c-format
 msgid "New record! The biggest %s at %s."
 msgstr "新記録！%sの最大（%s）。"
@@ -8010,6 +8101,9 @@ msgstr "伝説の魚に耐えられるのは重いサファイアの竿だけ。
 msgid "only at %s"
 msgstr "%s だけ"
 
+msgid "Only between Sanbi, Cruro and Tastyleaf, both ways. Pick it on the world map."
+msgstr ""
+
 msgid "Only by a fire on the road, or in a town."
 msgstr "道のたき火か、町でだけ。"
 
@@ -8204,6 +8298,9 @@ msgstr "パパ！"
 
 msgid "Papa?"
 msgstr "パパ？"
+
+msgid "Parcel delivered"
+msgstr ""
 
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
@@ -8522,6 +8619,14 @@ msgstr "ポケット液晶"
 #. data/road_lines.json: Sinoi mumbles on the road (rich). It means: My pockets are heavy today. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Pock’ts’heavy’ today’"
 msgstr "き’ょ’う’は’ふ’と’こ’ろ’が’お’も’い’"
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point at the Cruro: they pay"
+msgstr ""
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Point the hunters the wrong way"
+msgstr ""
 
 msgid "Pose"
 msgstr "ポーズ"
@@ -9318,6 +9423,10 @@ msgstr "%sはノーと言った。"
 #, c-format
 msgid "%s Steen sellers"
 msgstr "%s のスティーン売り"
+
+#, c-format
+msgid "%s to %s"
+msgstr ""
 
 #, c-format
 msgid "%s today"
@@ -10493,6 +10602,9 @@ msgstr "舟よりはるかに大きな何かが、深みから浮かんでくる
 msgid "Something is ready to collect at a Forway embassy."
 msgstr "フォーウェイ大使館に受け取れるものがある。"
 
+msgid "Something to write with"
+msgstr ""
+
 #. data/road_events.json: hash_fish_boat.text (an event on the road; kid friendly, plain words)
 msgid "Something twice the size of any fish circles the boat, glowing faintly. A Hash fish: it bumps the hull, again and again."
 msgstr "どんな魚の倍もある何かが、かすかに光りながら舟のまわりを回る。ハッシュの魚だ：何度も何度も船体にぶつかってくる。"
@@ -10634,6 +10746,10 @@ msgstr "サファイアの宿に泊まる。"
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "今夜は彼らのたき火に泊まる"
+
+#. data/road_events.json: half_cruro_runaway: a choice (a button)
+msgid "Stay out of it"
+msgstr ""
 
 #, c-format
 msgid "Stay: %s"
@@ -11043,6 +11159,9 @@ msgstr "持ち帰り：%s"
 
 msgid "Take care of Itanema on the go!"
 msgstr "旅先でもイタネマのお世話をしよう！"
+
+msgid "Take it"
+msgstr ""
 
 msgid "Take It Apart"
 msgstr "ばらす"
@@ -11598,7 +11717,13 @@ msgstr "光って見えるのは光で曲がった姿で、本当の位置では
 msgid "The guard has heard about the loan sharks' threat. Forway can lend you what you're short of paying them."
 msgstr "衛兵は高利貸しの脅しのことを聞いている。フォーウェイなら、奴らに払う足りない分を貸してくれる。"
 
-msgid "The Half-Cruro guild runs its own boats through the swamps. They don't take strangers."
+msgid "The guild"
+msgstr ""
+
+msgid "The guild's own boat, with a crew the swamp lets by."
+msgstr ""
+
+msgid "The Half-Cruros"
 msgstr ""
 
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
@@ -12022,6 +12147,9 @@ msgstr "焦げた羊皮紙の世界地図。ふちは焼けている。"
 msgid "The worst thing in Lukewarm Lake, at night. Its shocks come faster, and it never tires."
 msgstr "夜のぬるま湖でいちばん恐ろしいもの。電撃はより速く、決して疲れない。"
 
+msgid "Their boat is open to him."
+msgstr ""
+
 msgid "Their shot..."
 msgstr "相手のショット…"
 
@@ -12042,9 +12170,6 @@ msgstr "バックパックに空きがない。"
 
 msgid "There's no toy store here."
 msgstr "ここにはおもちゃ屋がない。"
-
-msgid "They know every channel."
-msgstr ""
 
 #. data/road_events.json: standing.factions.bagarisa.friend (a choice, a button: they know Sinoi)
 msgid "They know you: a tusk handshake, and you're on your way"
@@ -13247,6 +13372,9 @@ msgstr "幸運を祈って歩き続ける"
 msgid "With it"
 msgstr "付けると"
 
+msgid "With you"
+msgstr ""
+
 #. data/steen.json: stages.withdrawn.name (Steen: the World Lore's calming herb Sinoi chews; the name is written by sound)
 msgid "Withdrawn"
 msgstr "禁断症状"
@@ -13444,6 +13572,9 @@ msgstr "公式サイトですべて無料で読めます！シリーズを応援
 msgid "You didn't catch a Selazara, you caught its coat. Forway's tailors pay for it either way."
 msgstr "セラザラを釣ったんじゃない、毛皮を釣ったんだ。フォーウェイの仕立屋はどちらでも金を払う。"
 
+msgid "you family. cheap boat"
+msgstr ""
+
 msgid "You have it"
 msgstr "持ってる"
 
@@ -13581,6 +13712,13 @@ msgstr "ザンフクの目を、ナリジェル屋が干して挽いたナリジ
 msgid "Zico Half-Cruro says hi!"
 msgstr "ジコ・ハーフ・クルロがあいさつしているよ！"
 
+#, c-format
+msgid "Zico holds up his notebook: \"%s\""
+msgstr ""
+
+msgid "Zico nods. Kiko doesn't, yet."
+msgstr ""
+
 #. data/itanema.json: gifts.zico_gift.name
 msgid "Zico's gift"
 msgstr "ジコの贈り物"
@@ -13664,6 +13802,9 @@ msgstr "~9pm - ~10:30pm"
 #. data/credits.json: attribution (the home screen's footer, one line each; the series title and the names stay in English)
 msgid "“A Husband Out of This World” series © and ™ Deovandski Skibinski Junior."
 msgstr "「A Husband Out of This World」シリーズ © および ™ Deovandski Skibinski Junior。"
+
+msgid "+♥ The Half-Cruros like Sinoi more."
+msgstr ""
 
 #, c-format
 msgid "+♥ The merchants here like Sinoi more: %d of %d hearts."

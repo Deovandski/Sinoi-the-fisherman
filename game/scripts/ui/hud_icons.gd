@@ -447,6 +447,22 @@ const PLACES := {
 		"..ZZ.ZZ.ZZ.ZZ",
 		"wwwwwwwwwwwww",
 	],
+	# The Half-Cruro guild: Kiko's head, green spikes and red robe.
+	"guild": [
+		".....e..e....",
+		"...e.ee.ee...",
+		"...eeeeeeee..",
+		"..eeeeeeeel..",
+		"..ccccccccc..",
+		".ccyycccyycc.",
+		".ccyKcccyKcc.",
+		".ccccccccccc.",
+		".cCcCcCcCcCc.",
+		"..ccccccccc..",
+		"...rrrrrrr...",
+		"..rrrYrYrrr..",
+		"..rrrrrrrrr..",
+	],
 	# Barter with a Cruro (issue #206): his head, crest and teeth, over a
 	# two-way arrow: something for something.
 	"barter": [

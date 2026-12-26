@@ -500,6 +500,19 @@ func _popups(code: String, name: String, screen: Node) -> void:
 			save.location = was_at
 			save.play.day = was_day
 			save.play.erase("cruro_hearts")
+		"guild":
+			# The Half-Cruro guild for a friend: every tab, then a parcel handed over.
+			save.play.half_cruros = {"points": 9, "met": true}
+			var guild: Node = load("res://scenes/guild.tscn").instantiate()
+			get_tree().root.add_child(guild)
+			await _frames()
+			_check(code, "guild › a friend", guild)
+			await _shop_tabs(code, "guild › a friend", guild)
+			await _popup(code, "guild › hearts", ExplainDialog.show_for(guild, {"title": Factions.name_of(HalfCruros.WHO), "text": Factions.about(HalfCruros.WHO)}))
+			await _popup(code, "guild › parcel", OverlayPanel.open(GuildParcelPanel.new({"place": "Tastyleaf", "hearts": 1}), guild))
+			guild.queue_free()
+			await get_tree().process_frame
+			save.play.erase("half_cruros")
 		"trip":
 			# Every half timehunk's name beside the watch, on one line (issue #1043).
 			var was_minute := TimeKeeper.minute(save)

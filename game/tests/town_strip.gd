@@ -180,6 +180,11 @@ func _locked_way() -> void:
 	await _hold(1.0)
 	_check(_map._strip.go != null and _map._strip.go.disabled, "the Half-Cruro boat to Cruro is there, and locked")
 	_check(_sm.data.play.get("journey", {}).is_empty() and _sm.data.pearls == 500, "holding A on it does nothing")
+	_sm.data.play.half_cruros = {"points": 9, "met": true}   # three hearts: a friend
+	_map.select_place("Cruro")
+	await _frames(3)
+	_check(_map._strip.go != null and not _map._strip.go.disabled, "a friend of the guild can take it")
+	_sm.data.play.half_cruros = HalfCruros.new_hearts()
 
 
 ## From Home the strip comes in with the zoom, and the map gives it room.

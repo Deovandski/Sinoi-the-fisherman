@@ -32,6 +32,8 @@ func _played() -> Dictionary:
 	save.pearls = 900
 	save.play.progress = {"xp": 3, "level": 6, "points": 1, "skills": {"energy": 2, "barter": 1, "sense": 1, "danger": 0, "hook": 0}}
 	save.play.hearts = {"Forway": {"hearts": 3}}
+	save.play.half_cruros = {"points": 10, "met": true}
+	save.play.guild = {"week": 36, "done": ["write"], "parcel": "Cruro"}
 	save.play.loans.sharks["sanbi"] = {"owed": 500.0, "due_day": 30, "late": 10}
 	var entry := {"fish": "sanbi", "pearls": 6, "quality": 1, "size_cm": 40.0, "day": 12, "caught_at": "x", "place": "Sanbi"}
 	CatchLog.add(save, entry)
@@ -45,6 +47,8 @@ func _test_start_over() -> void:
 	Trip.start_over(save)
 	_check(int(save.play.progress.level) == 6 and int(save.play.progress.skills.energy) == 2, "he keeps his XP, level and skills")
 	_check(int(save.play.hearts.Forway.hearts) == 3, "he keeps the merchants' hearts")
+	_check(HalfCruros.friend(save), "he keeps the Half-Cruro guild's hearts")
+	_check(HalfCruros.parcel(save) == "" and not HalfCruros.done(save, "write"), "not its parcel or its good turns")
 	_check(int(save.journal.sanbi.caught) == 1, "he keeps the Journal")
 	_check(CatchLog.total(save) == 0, "the catch log starts over")
 	_check(int(save.play.day) == 1 and int(save.pearls) == Trip.start_pearls(), "the day and the purse start over")

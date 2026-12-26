@@ -282,7 +282,8 @@ godot --headless --path game -s res://tests/test_forway_escort.gd           # a 
 godot --headless --path game -s res://tests/test_land_games.gd
 godot --headless --path game -s res://tests/test_camps_eguas.gd
 godot --headless --path game -s res://tests/test_ways.gd
-godot --headless --path game -s res://tests/test_private_boats.gd           # no shared boat to Cruro or Aldemeri, Tastyleaf by the ocean or through Cruro, the locked Half-Cruro boat, never stuck (issue #1130)
+godot --headless --path game -s res://tests/test_private_boats.gd           # no shared boat to Cruro or Aldemeri, Tastyleaf by the ocean or through Cruro, the Half-Cruro boat locked to a stranger, never stuck (issue #1130)
+godot --headless --path game -s res://tests/test_half_cruro.gd             # the Half-Cruro guild in Sanbi: its hearts, two good turns a week that never cost him, a parcel, the road, the boat at three hearts and cheaper at five
 godot --headless --path game -s res://tests/test_free_travel.gd             # travel almost anywhere: Gandew by the desert, Aldemeri past the end of the roads, more trouble there, never a place he can't leave (issue #1120)
 godot --headless --path game -s res://tests/test_fish_popup.gd
 godot --headless --path game -s res://tests/test_fish_records.gd            # records per fish and place: news() before a catch is recorded, New record! on the catch card, the Journal's Records by place (issue #954)

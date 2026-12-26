@@ -1,0 +1,25 @@
+{
+	"_about": [
+		"The Half-Cruro guild in Sanbi (Deovandski, 2026-12-26: 'we need to add the half-cruro guild on the Sambi map. And also introduce a way to build reputation with them'; his picks of the same day: its own five hearts, two good turns a week and the road, 8 pearls a circle at three hearts and 5 at five).",
+		"The guild is the World Lore's: Kiko and Zico take in Cruros who left the swamp for another life. Cruros can't speak, so the guild writes.",
+		"'place': the town with its house (city_points.json puts it at 'sanbi-half-cruros').",
+		"'hearts': points a heart, the most hearts, how many make him a friend (the boat opens) and how many family (the cheaper fare).",
+		"'points': what saying hi the first time, a good turn and a delivered parcel earn. The road's are in road_events.json (a choice's 'standing').",
+		"'per_circle': pearls a circle on the guild's boat, for a friend and for family.",
+		"'write': the first good turn of the week. 'items' are what a newcomer can write with or in, 'count' how many (from, to), 'least' what the guild pays for one at the least: what Sanbi's market asks for a Black Ink (junk.json 'shop'), so buying one for them never costs him.",
+		"'dinner': the second, that many fish, no Hash fish, at the market's price.",
+		"'parcel': one a week for a friend, to one of these towns.",
+		"The week starts on Freeday; what's asked is drawn from the week, the same in every game. The numbers are Claude's first guess, but for the hearts and the fares."
+	],
+	"place": "Sanbi",
+	"hearts": {"per_heart": 3, "max": 5, "friend": 3, "family": 5},
+	"points": {"hello": 1, "turn": 2, "parcel": 2},
+	"per_circle": {"friend": 8, "family": 5},
+	"write": {
+		"items": ["junk_black_ink", "junk_white_ink", "junk_bozumola_ink", "junk_winga_writing_feather", "junk_soggy_forway_and_you"],
+		"count": [1, 2],
+		"least": 10
+	},
+	"dinner": {"count": [2, 4]},
+	"parcel": {"to": ["Cruro", "Tastyleaf"]}
+}

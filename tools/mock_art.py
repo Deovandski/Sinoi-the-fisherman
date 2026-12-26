@@ -3391,6 +3391,83 @@ def draw_zico(wave=0, jaw=False):
     return outline(img, "ink")
 
 
+def draw_kiko(stroke=0, blink=False):
+    """Kiko, who started the Half-Cruro guild (World Lore, Characters.md): dark
+    grey-green scales, spiky green hair, golden eyes and a red robe with a dark
+    flower pattern. He sits and writes, furiously."""
+    img = new(64, 64)
+    # The tail on the floor, out behind him to the left.
+    for k in range(13):
+        x, y = 20 - k, 54 + round(k * 0.4)
+        rect(img, x, y, x, y + max(1, 3 - k // 5), "cruro_dk")
+    # The crate he sits on, and his feet.
+    rect(img, 22, 52, 42, 61, "wood")
+    line(img, 22, 56, 42, 56, "wood_dk")
+    for x0 in (25, 35):
+        rect(img, x0, 54, x0 + 4, 60, "cruro_dk")
+        rect(img, x0 - 1, 60, x0 + 5, 62, "cruro_dk")
+    # The robe over his knees, its flowers, black collar, belt and hem.
+    poly(img, [(23, 33), (41, 33), (45, 55), (19, 55)], "red_dk")
+    for x, y in ((25, 37), (28, 44), (22, 50), (38, 38), (41, 47), (30, 52), (37, 52), (34, 36)):
+        put(img, x, y, "plum_dk"); put(img, x + 1, y + 1, "plum_dk"); put(img, x - 1, y + 1, "plum_dk")
+    line(img, 19, 55, 45, 55, "ink")
+    line(img, 24, 32, 32, 40, "ink"); line(img, 40, 32, 32, 40, "ink")   # the collar
+    line(img, 23, 32, 31, 40, "ink"); line(img, 41, 32, 33, 40, "ink")
+    for x in (25, 27, 28, 30):
+        put(img, x, 40, "white")                                     # the Vraki writing on his chest
+    # The book on his knees, held in his left hand.
+    rect(img, 24, 45, 40, 52, "wood_dk")
+    rect(img, 25, 45, 31, 51, "white")
+    rect(img, 33, 45, 39, 51, "white")
+    for k in range(3):
+        line(img, 26, 46 + k * 2, 30 - k % 2, 46 + k * 2, "grey")
+    for k in range(min(stroke, 3)):
+        line(img, 34, 46 + k * 2, 38 - k % 2, 46 + k * 2, "grey")
+    for d in range(3):
+        line(img, 22 + d, 35, 20 + d, 45, "red_dk")
+    rect(img, 21, 46, 24, 48, "cruro_dk")
+    # The right hand and its feather, back and forth over the page.
+    hx, hy = [(36, 46), (39, 46), (35, 48), (38, 50)][stroke % 4]
+    for d in range(3):
+        line(img, 41 + d, 35, hx + 4 + d, hy - 1, "red_dk")
+    rect(img, hx, hy - 1, hx + 3, hy + 1, "cruro_dk")
+    line(img, hx, hy + 1, hx + 5, hy - 9, "white")
+    line(img, hx + 4, hy - 5, hx + 6, hy - 9, "grey_lt")
+    # The head, bent over the book.
+    rect(img, 29, 29, 35, 33, "cruro_lt")
+    rect(img, 24, 17, 40, 30, "cruro_dk")
+    rect(img, 25, 18, 39, 27, "cruro")
+    rect(img, 26, 30, 38, 31, "cruro_dk")
+    put(img, 24, 17, "ink"); put(img, 40, 17, "ink")
+    put(img, 31, 26, "ink"); put(img, 34, 26, "ink")
+    for ex in (27, 35):
+        if blink:
+            line(img, ex, 23, ex + 2, 23, "ink")
+        else:
+            rect(img, ex, 22, ex + 2, 23, "cruro_eye")
+            put(img, ex + 1, 23, "ink")
+        line(img, ex, 21, ex + 2, 21, "cruro_dk")
+    for x in range(26, 39):
+        put(img, x, 28 + (x % 2), "ink")
+    # The spikes: tall in the middle, then swept down behind.
+    for k, (x, h) in enumerate([(26, 6), (29, 11), (32, 14), (35, 11), (39, 9), (42, 7), (43, 4)]):
+        for j in range(h):
+            w = max(1, (j * 3) // h + 1)
+            yy = 17 - h + j + (k - 4 if k > 4 else 0) * 3
+            rect(img, x + j // 4 - w // 2, yy, x + j // 4 + w // 2, yy, "crest" if k % 2 else "crest_dk")
+    return outline(img, "ink")
+
+
+def build_guild():
+    write = [draw_kiko(s, b) for s, b in [(0, False), (1, False), (2, False), (3, False), (1, False), (2, True), (3, False)]]
+    write_sheet(os.path.join(OUT, "characters", "kiko.png"), [("write", write, [110, 110, 110, 110, 110, 140, 160])])
+    sheet = new(64 * 4, 72, RGB["navy_dk"])
+    for i in range(3):
+        sheet.alpha_composite(write[i], (64 * i, 4))
+    sheet.alpha_composite(draw_zico(), (64 * 3, 4))
+    save(scaled(sheet, 3), os.path.join(DOCS, "kiko.png"))
+
+
 def itanema_cake(frame):
     """Home (issue #887): Itanema at 3 dreams of a Finger Cake and tugs at
     Sinoi's hand to go and get her some."""
@@ -6270,6 +6347,7 @@ def main():
     build_junk()
     build_toys()
     build_intro_line()
+    build_guild()
     build_home_tanks()          # issue #951
     build_scientist()
     build_sinoi_town()

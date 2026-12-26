@@ -39,6 +39,7 @@
 		"stone_buyers": {"item": "junk_spent_nari_stone", "places": ["Forway", "Sanbi", "Tolerideme", "Freeish", "Gandew"], "factor": 4},
 		"meal_buyers": {"item": "junk_fish_meal", "places": ["Gandew", "Tolerideme"], "factor": 3},
 		"shop": {
+			"junk_black_ink": {"places": ["Sanbi"], "pearls": 10},
 			"junk_grubs": {"places": ["*"], "pearls": 1},
 			"junk_hotasol_bait": {"places": ["Deltacross"], "pearls": 2},
 			"junk_sabala_bait": {"places": ["Cocona Island", "Endlessfog", "Forway", "Freeish", "Ganyrami", "Sanbi", "Sandwich", "Tastyleaf", "Triangle"], "pearls": 1},

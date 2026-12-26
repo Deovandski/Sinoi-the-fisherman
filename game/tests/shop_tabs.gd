@@ -41,6 +41,7 @@ func _ready() -> void:
 		await _inn(wide)
 		await _tavern()
 		await _barter()
+		await _guild()
 		await _shark()
 		await _roundie()
 	_check(Crafting.recipes().all(func(r): return ["trip", "food", "sell"].has(str(r.get("for", "")))), "every recipe is on a tab")
@@ -208,6 +209,28 @@ func _barter() -> void:
 	s.queue_free()
 	_sm.data.location = "Sanbi"
 	_sm.data.play.day = 11
+	await _frames(2)
+
+
+## The Half-Cruro guild: a stranger with nothing to give, then a friend with a
+## parcel to take.
+func _guild() -> void:
+	_sm.data.play.erase("half_cruros")
+	_sm.data.play.erase("guild")
+	var s: Node = await _scene("res://scenes/guild.tscn")
+	_check(HalfCruros.met(_sm.data) and HalfCruros.points(_sm.data) == 1, "guild: Zico says hi, and it counts")
+	_check(_focus() != null and s._frame.tabs.is_ancestor_of(_focus()), "guild: never on the way out (%s)" % _focus())
+	await _press(JOY_BUTTON_RIGHT_SHOULDER)
+	_check(s._frame.tab == "boats", "R1: where the boats go")
+	s.queue_free()
+	await _frames(2)
+	_sm.data.play.half_cruros = {"points": 9, "met": true}
+	s = await _scene("res://scenes/guild.tscn")
+	await _press(JOY_BUTTON_A)
+	_check(HalfCruros.parcel(_sm.data) != "", "A takes the parcel, the first thing he can do")
+	s.queue_free()
+	_sm.data.play.erase("half_cruros")
+	_sm.data.play.erase("guild")
 	await _frames(2)
 
 

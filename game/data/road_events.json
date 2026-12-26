@@ -344,6 +344,15 @@
 			]
 		},
 		{
+			"id": "half_cruro_runaway", "kind": "people", "weight": 0.6, "regions": ["Cruro Swamps & Sanbi Coast", "Lakes & Rivers"], "source": "The Half-Cruro guild (Deovandski, 2026-12-26: earned by 'Two good turns a week, and the road')",
+			"title": "A Cruro on the run", "text": "A muddy Cruro ducks behind Sinoi and holds up a wet page: \"Zico. Sanbi.\" Hunters come grunting up the path.",
+			"choices": [
+				{"text": "Point the hunters the wrong way", "do": {"energy": -1}, "standing": {"half_cruros": 3}},
+				{"text": "Point at the Cruro: they pay", "do": {"pearls": 8}, "standing": {"half_cruros": -3}},
+				{"text": "Stay out of it", "do": {}}
+			]
+		},
+		{
 			"id": "guards_fishing", "kind": "people", "good": true, "regions": ["Cruro Swamps & Sanbi Coast", "Lakes & Rivers"], "source": "Cruro Swamps & Sanbi Coast 5",
 			"title": "Guards gone fishing", "text": "Off-duty Sanbi guards are fishing by the road and share their tricks.",
 			"choices": [

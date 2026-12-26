@@ -48,7 +48,7 @@ static func night_pearls() -> float:
 
 ## A new game's play section. The backpack starts with the starter rod in it (issue #45).
 static func new_play() -> Dictionary:
-	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "made_it": 0, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": [], "journey": {}, "egua": {}, "hearts": {}, "offer": {}, "offer_rolled": "", "tab_colors": [], "steen": Steen.new_habit(), "zones": {}, "clock": TimeKeeper.start(), "bar_used": 0.0, "science": {}, "quests": {"list": [], "next": 1}, "woke": TimeKeeper.DAY, "level": "", "itanema": ItanemaCare.new_state(), "guide": FirstCatch.NEW, "dev": false, "bite_misses": 0, "water_read": {}}
+	return {"intro_seen": false, "day": 1, "energy": max_energy(), "trip": {}, "backpack": Gear.starting_backpack(Bags.size_of(Bags.all()[0])), "bag": "", "loans": Loans.new_loans(), "game_over": false, "made_it": 0, "progress": Skills.new_progress(), "buff": "", "trinkets": {}, "roundie": {}, "news_seen": [], "barter_done": [], "journey": {}, "egua": {}, "hearts": {}, "offer": {}, "offer_rolled": "", "tab_colors": [], "steen": Steen.new_habit(), "zones": {}, "clock": TimeKeeper.start(), "bar_used": 0.0, "science": {}, "quests": {"list": [], "next": 1}, "woke": TimeKeeper.DAY, "level": "", "itanema": ItanemaCare.new_state(), "guide": FirstCatch.NEW, "dev": false, "bite_misses": 0, "water_read": {}, "half_cruros": HalfCruros.new_hearts(), "guild": {}}
 
 
 ## Starting again after the game is over: the purse, the day, the backpack,
@@ -63,8 +63,9 @@ static func start_over(save: Dictionary) -> void:
 
 ## What a new game keeps from the last one (issue #726): his XP, level and
 ## skills, and the merchants' hearts in every town; the Cruros' hearts too
-## (issue #959: "have Cruros have heart like merchant").
-const CARRIED := ["progress", "hearts", "cruro_hearts"]
+## (issue #959: "have Cruros have heart like merchant"), and
+## the Half-Cruro guild's (it remembers him).
+const CARRIED := ["progress", "hearts", "cruro_hearts", "half_cruros"]
 
 
 ## Where to go after sleeping: the sharks' Winga mail if they threatened

@@ -52,9 +52,8 @@ func _init() -> void:
 
 
 ## `t`: "save", "place", "name", "line" (under the name), "day", "special" (its market
-## or its days are worth a look), "chips" (rows of them) and "road" (a row, or
-## null),
-## "why" (why he can't go, or ""), "way", "trip", "cost", "first", "last" (no
+## or its days are worth a look), "chips" (rows of them), "road" (a row, or
+## null), "why" (why he can't go, or ""), "way", "trip", "first", "last" (no
 ## way before or after), "about" (the way's explanation), "go" (a button, or
 ## null).
 func show_town(t: Dictionary, room: Vector2) -> void:
@@ -164,7 +163,7 @@ func _middle(t: Dictionary) -> Control:
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	words.add_child(way_name(str(t.way), t.trip))
-	words.add_child(lock() if bool(t.get("locked", false)) else price(int(t.cost)))
+	words.add_child(fare(t.save, t.trip, str(t.way)))
 	card.add_child(words)
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.set_meta("no_pad_focus", true)
@@ -213,8 +212,8 @@ static func scene_of(save: Dictionary, way: String, trip: Dictionary) -> TravelS
 	var scene := TravelScene.new()
 	scene.way = way
 	scene.water = Travel.carried(trip) == "all"
-	if Travel.locked(save, way):   # only its shape
-		scene.modulate = Color(0.25, 0.3, 0.42)
+	if Travel.locked(save, way):
+		scene.modulate = Color(0.45, 0.5, 0.62)
 	scene.egua = Egua.kind(save) if Egua.owns(save) else "adult"
 	scene.animate = not AccessSettings.calm
 	scene.clip_contents = true
@@ -228,13 +227,23 @@ static func way_name(way: String, trip: Dictionary) -> Label:
 	return name
 
 
-## In place of a price, on a way that isn't open to him yet.
-static func lock() -> Control:
+## What a way costs him; on one that isn't open to him yet, a padlock and,
+## dimmed, what he'd pay.
+static func fare(save: Dictionary, trip: Dictionary, way: String) -> Control:
+	var cost := price(Travel.price_for(save, trip, way))
+	if not Travel.locked(save, way):
+		return cost
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 2)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var pic := TextureRect.new()
 	pic.texture = HudIcons.icon("lock")
-	pic.stretch_mode = TextureRect.STRETCH_KEEP
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return pic
+	row.add_child(pic)
+	cost.modulate.a = 0.6
+	row.add_child(cost)
+	return row
 
 
 static func price(cost: int) -> Control:
