@@ -614,7 +614,7 @@ func _about(piece: Dictionary) -> void:
 	if Junk.is_junk(str(data.get("fish", item))):   # junk and treasure have no quality or size (issue #349)
 		what = FishCatalog.piece_name(piece)
 		if Junk.factor(_place, str(data.get("fish", item))) > 1.0:
-			what += " · " + tr("stone buyers here")
+			what += " · " + tr("they pay more here")
 	elif Market.shiny_factor(data, _place) > 1.0:   # a shiny fish where they like its looks (issue #360)
 		what += " · " + tr("+%d%% here for its looks") % roundi((Market.looks_factor(_place) - 1.0) * 100.0)
 	if not Junk.is_junk(str(data.get("fish", item))) and Market.desert_factor(_place) > 1.0:   # issue #963

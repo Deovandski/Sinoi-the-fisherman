@@ -2881,7 +2881,7 @@ msgid "Clear"
 msgstr ""
 
 #. data/junk.json: junk_spent_nari_stone.lore (a line about it)
-msgid "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass."
+msgid "Clear and diamond-like once its blue fades. Forway makes nari-glass, art and decor from them, and pays more."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -12859,10 +12859,6 @@ msgstr ""
 msgid "Stolen!"
 msgstr ""
 
-#: scripts/market_screen.gd
-msgid "stone buyers here"
-msgstr ""
-
 #: scripts/sounds_screen.gd
 msgid "Stopped."
 msgstr ""
@@ -14430,6 +14426,10 @@ msgstr ""
 
 #: scripts/map/factions.gd
 msgid "They know you: they wave you through"
+msgstr ""
+
+#: scripts/market_screen.gd
+msgid "they pay more here"
 msgstr ""
 
 #. data/road_events.json: standing.factions.black_magina.about (what standing with them does, in the Journal)
