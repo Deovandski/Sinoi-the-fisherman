@@ -77,6 +77,9 @@ def build(rules, world):
         if k != "_about":
             out[k] = v
     out["fares"] = dict(out["fares"])
+    # An inn with a price of its own: the game knows it by its name.
+    if "exceptions" in rules["nights"]:
+        out["nights"] = dict(out["nights"], exceptions=[dict(e, name=names[e["id"]]) for e in rules["nights"]["exceptions"]])
     out["fares"]["main_road_names"] = [[names.get(a, a), names.get(b, b)] for a, b in rules["fares"]["main_roads"]]
     return out
 
@@ -147,8 +150,12 @@ def differences(rules):
             same("places.json", "travel.ways.%s.extra_night_every" % wid, g.get("extra_night_every"), w.get("extra_night_every"))
         if bool(w.get("land_only")) != bool(g.get("land_only")):
             out.append(("places.json", "travel.ways.%s.land_only" % wid, bool(g.get("land_only")), bool(w.get("land_only"))))
-        if bool(w.get("bunk")) != bool(g.get("bunk")):
-            out.append(("places.json", "travel.ways.%s.bunk" % wid, bool(g.get("bunk")), bool(w.get("bunk"))))
+        # A bunk on the water only and the wagon's fewer bandits (the lore's T23; how many fewer is the game's own), and a
+        # crew's protection, which only a guild's boat has.
+        for field in ("bunk", "water_bunk", "fewer_bandits", "crew"):
+            lore = w.get("protection") == "crew" if field == "crew" else bool(w.get(field))
+            if bool(g.get(field)) != lore:
+                out.append(("places.json", "travel.ways.%s.%s" % (wid, field), bool(g.get(field)), lore))
 
     kinds = {k["id"]: k for k in eguas.get("kinds", [])}
     for k in rules["eguas"]["kinds"]:
@@ -160,6 +167,10 @@ def differences(rules):
     tiers = {t["id"]: t for t in inns.get("tiers", [])}
     for t in rules["nights"]["tiers"]:
         same("inns.json", "tiers.%s.price" % t["id"], tiers.get(t["id"], {}).get("price"), t["price"])
+    lore_prices = {e["name"]: e["price"] for e in rules["nights"].get("exceptions", [])}
+    game_prices = {inns["names"][town][tier]: price for town, own in inns.get("prices", {}).items() for tier, price in own.items()}
+    for name in sorted(set(lore_prices) | set(game_prices)):
+        same("inns.json", "prices (%s)" % name, game_prices.get(name), lore_prices.get(name))
     same("inns.json", "road.markup", inns.get("road", {}).get("markup"), rules["nights"]["road_markup"])
 
     # Waterfall's elevator and Cliff Walk (lore T9, Q12): the game's levels play the lore's numbers.
