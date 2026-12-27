@@ -8,8 +8,8 @@ extends RefCounted
 ##   Private Wagon or Boat, Ride with Escort, a merchant's ride; and a booked
 ##   Forway escort, for the bandits it knows) meet trouble by themselves:
 ##   nearly always nothing happens to him.
-## - A boat's crew (a way's "crew": the Shared Boat, the guild's) isn't hired
-##   to fight: its card asks as ever, with one more choice, leaving it to them.
+## - The crew of the Half-Cruro guild's boat (a way's "crew"; an ordinary
+##   Shared Boat's doesn't, #1162) isn't hired to fight: its card asks as ever, with one more choice, leaving it to them.
 ## The road rolls the same trouble either way; whether they hold is a roll of
 ## its own, of the day and the circle, the same in every game (#636).
 ##

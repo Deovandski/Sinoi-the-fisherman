@@ -414,8 +414,9 @@ static func _region(a: String, b: String) -> String:
 ## What circle `i` of `trip` holds on game day `day`: {} (nothing),
 ## {"kind": "encounter", "id"}, {"kind": "omen", "id"} or, word of a legend
 ## (#828, the road half of #728), {"kind": "legend", "fish", "place"}.
-## `cut` comes off the encounter chance (an Egua, a wagon: issue #279).
-static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false) -> Dictionary:
+## `cut` comes off the encounter chance (an Egua, a wagon: issue #279), and
+## `fewer` is the share of bandits who let him by (Travel.fewer_bandits, #1162).
+static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false, fewer := 0.0) -> Dictionary:
 	var leg := leg_at(trip, i)
 	if leg.is_empty():
 		return {}
@@ -442,6 +443,10 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false) 
 		# A lit Fost Lamp (issue #750): beasts keep away from a camp by salt water.
 		if lamp and lamp_keeps_off(str(met.id), str(leg.region)) and rng.randf() < float(Crafting.rules().get("lamp", {}).get("share", 0.5)):
 			return {}
+		# Bandits think twice about a wagon with adventurers and guards on it
+		# (#1162). A roll of its own, so no other trouble takes their place.
+		if fewer > 0.0 and str(met.kind) == "bandits" and RoadGuards.is_trouble(met) and _by_wagon(leg, here) and _shy(day, leg) < fewer:
+			return {}
 		return {"kind": "encounter", "id": str(met.id)}
 	var omens: Array = config().get("omens", [])
 	var omen := float(config().get("chances", {}).get("omen", 0.07))
@@ -459,6 +464,18 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false) 
 		if not found.is_empty():
 			return found
 	return {}
+
+
+## True where a wagon carries him: on land, on a road.
+static func _by_wagon(leg: Dictionary, here: Dictionary) -> bool:
+	return not bool(here.get("off_road", false)) and not Travel.water_on(str(leg.from), str(leg.to), int(leg.k), str(leg.get("via", "")))
+
+
+## How bold the bandits are on that day and circle, 0 to 1: the same in every game.
+static func _shy(day: int, leg: Dictionary) -> float:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("shy|%d|%s|%s|%d" % [day, leg.from, leg.to, int(leg.k)])
+	return rng.randf()
 
 
 ## What an Emerenthy does on encounter `id` (issue #967): "easier" (its
@@ -632,10 +649,10 @@ static func legend_boost() -> float:
 
 ## Every circle that holds something on a trip set out on `start_day` (circle
 ## i is reached on day start_day + i): [{"i", "kind", "id"}].
-static func plan(start_day: int, trip: Dictionary, cut := 0.0, lamp := false) -> Array:
+static func plan(start_day: int, trip: Dictionary, cut := 0.0, lamp := false, fewer := 0.0) -> Array:
 	var out := []
 	for i in int(trip.get("circles", 0)):
-		var r := roll(start_day + i, trip, i, cut, lamp)
+		var r := roll(start_day + i, trip, i, cut, lamp, fewer)
 		if not r.is_empty():
 			r["i"] = i
 			out.append(r)
@@ -649,7 +666,7 @@ static func plan(start_day: int, trip: Dictionary, cut := 0.0, lamp := false) ->
 ## they're what the road brings over many days of that season:
 ## {"any", "encounter", "omen", "legend", "forage", "events": {id: share}}
 ## ("omen" is all the signs together; each one is an equal share of it). A
-## lit Fost Lamp isn't counted.
+## lit Fost Lamp and the Shared Wagon's company aren't counted.
 static func odds(season: String, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
 	var out := {"any": 0.0, "encounter": 0.0, "omen": 0.0, "legend": 0.0, "forage": 0.0, "events": {}}
 	var leg := leg_at(trip, i)
@@ -700,8 +717,8 @@ static func legend_share(trip: Dictionary, leg: Dictionary) -> float:
 
 
 ## The encounters only.
-static func encounters(start_day: int, trip: Dictionary, cut := 0.0, lamp := false) -> Array:
-	return plan(start_day, trip, cut, lamp).filter(func(r): return r.kind == "encounter")
+static func encounters(start_day: int, trip: Dictionary, cut := 0.0, lamp := false, fewer := 0.0) -> Array:
+	return plan(start_day, trip, cut, lamp, fewer).filter(func(r): return r.kind == "encounter")
 
 
 # --- Effects ---------------------------------------------------------------------------------

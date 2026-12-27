@@ -351,7 +351,7 @@ func _reach_stop() -> void:
 ## What circle `i` rolled on `day`, then the night. `again`: the game was
 ## closed during it, and it plays once more.
 func _circle(i: int, day: int, again := false) -> void:
-	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()), Crafting.has_lamp(_save))
+	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()), Crafting.has_lamp(_save), Travel.fewer_bandits(_way()))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
 		var e := RoadEvents.event(str(roll.id))
@@ -896,7 +896,7 @@ func _show_event(e: Dictionary, i: int, again := false) -> void:
 	if int(j.get("slips", 0)) < int(Skills.senses_danger(_save).slips):
 		choices.append({"slip": true})
 	# What the guards leave to him (people with something to say) he can still
-	# leave to them (issues #279, #282); on a boat, trouble to its crew (#1140).
+	# leave to them (issues #279, #282); on the guild's boat, trouble to its crew (#1140).
 	if Travel.has_escort(_way()) and not RoadEvents.is_good(e):
 		choices.append({"escort": true})
 	elif Travel.has_crew(_way()) and RoadGuards.is_trouble(e) and _on_water_at(i):

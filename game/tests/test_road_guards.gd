@@ -1,8 +1,8 @@
 extends SceneTree
 ## Trouble on a protected trip (issue #1140): with guards it plays out by
 ## itself, at least 95% safe, and on a bad roll bandits take the balls he
-## carries; a boat's crew can be left to it, less surely; the Shared Boat has
-## a bunk. The road's own rolls don't change.
+## carries; the guild's crew can be left to it, less surely; every Shared Boat
+## has a bunk and no more, and the Shared Wagon meets a few less bandits (#1162).
 ##   godot --headless --path game -s res://tests/test_road_guards.gd
 
 const SaveManagerScript := preload("res://scripts/autoload/save_manager.gd")
@@ -18,6 +18,7 @@ func _initialize() -> void:
 	_test_loss()
 	_test_lets_by()
 	_test_crew()
+	_test_wagon_company()
 	_test_shared_trips()
 	print("ROAD GUARDS: %d checks, %d failed" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)
@@ -117,12 +118,45 @@ func _test_lets_by() -> void:
 
 
 func _test_crew() -> void:
-	_check(Travel.has_crew("shared") and Travel.has_crew("half_cruro") and not Travel.has_crew("private") and not Travel.has_crew("ride"), "whose boats have a crew")
+	_check(Travel.WAYS.filter(func(w): return Travel.has_crew(w)) == ["half_cruro"], "only the guild's crew takes trouble off him (issue #1162)")
 	for e in _trouble():
 		_check(not RoadGuards.alone(e).is_empty() or str(e.id) == "bandit_leftovers", "%s costs him something when the crew fails" % e.id)
 	var save := _save()
 	_check(Travel.has_bunk(save, "shared", true) and not Travel.has_bunk(save, "shared"), "a bunk on the Shared Boat, not on the Shared Wagon")
 	_check(Travel.has_bunk(save, "private") and Travel.has_bunk(save, "half_cruro"), "and on the others as before")
+
+
+## The Shared Wagon (issue #1162): about one bandit in five lets it by, on
+## land only, and nothing else changes on the road.
+func _test_wagon_company() -> void:
+	var fewer := Travel.fewer_bandits("shared")
+	_check(Travel.WAYS.filter(func(w): return Travel.fewer_bandits(w) > 0.0) == ["shared"], "only the Shared Wagon")
+	_check(fewer > 0.0 and fewer < 0.5, "a bit less, not a lot (%.2f)" % fewer)
+	var met := 0
+	var gone := 0
+	var odd := []
+	for to in ["Forway", "Freeish"]:
+		var trip := Travel.trip_for("Sanbi", to, "shared")
+		for day in range(1, 1500):
+			for i in int(trip.circles):
+				var alone := RoadEvents.roll(day, trip, i)
+				var wagon := RoadEvents.roll(day, trip, i, 0.0, false, fewer)
+				var e := RoadEvents.event(str(alone.get("id", ""))) if str(alone.get("kind", "")) == "encounter" else {}
+				var bandits := RoadGuards.is_trouble(e) and str(e.kind) == "bandits"
+				met += int(bandits)
+				if wagon != alone:
+					gone += 1
+					if not bandits or not wagon.is_empty():
+						odd.append([day, i, alone, wagon])
+	_check(odd.is_empty(), "only bandits stay away, and nothing comes instead (%s)" % [odd.slice(0, 2)])
+	_check(met > 200 and absf(float(gone) / met - fewer) < 0.06, "%d of %d bandits let the wagon by" % [gone, met])
+	var sea := Travel.trip_for("Sanbi", "Tastyleaf", "shared")
+	for day in range(1, 1500):
+		for i in int(sea.circles):
+			var leg := RoadEvents.leg_at(sea, i)
+			if Travel.water_on(str(leg.from), str(leg.to), int(leg.k), str(leg.get("via", ""))) and RoadEvents.roll(day, sea, i) != RoadEvents.roll(day, sea, i, 0.0, false, fewer):
+				_check(false, "the Shared Boat meets as many (day %d, circle %d)" % [day, i])
+				return
 
 
 ## Nobody rides through a place Sinoi won't go to: Forway to Tastyleaf by

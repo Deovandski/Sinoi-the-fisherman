@@ -1,7 +1,8 @@
 extends Node
 ## Trouble on a protected trip, on the journey screen (issue #1140): guards
 ## who hold are a line and the trip goes on; when they don't, a card says
-## what it cost; on the Shared Boat the card asks, and the crew can take it.
+## what it cost; on the guild's boat the card asks, and the crew can take it;
+## on the Shared Boat it only asks (issue #1162).
 ##   godot --headless --path game res://tests/guarded_road.tscn   # look for GUARDED ROAD OK
 
 var _failures := 0
@@ -17,6 +18,7 @@ func _ready() -> void:
 	await _guards_fail()
 	await _crew(true)
 	await _crew(false)
+	await _no_crew()
 	for p in _sm.local_files():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	if _failures == 0:
@@ -111,13 +113,13 @@ func _guards_fail() -> void:
 func _crew(holds: bool) -> void:
 	_sm.data = _sm.default_data()
 	_sm.data.pearls = 200
-	var at := _find("shared", func(e, day, leg): return str(e.id) == "smugglers" and RoadGuards.crew_holds(day, leg) == holds)
-	_check(not at.is_empty(), "smugglers on a day the crew %s" % ("holds" if holds else "doesn't hold"))
+	var at := _find("half_cruro", func(e, day, leg): return RoadGuards.alone(e).has("pearls_pct") and str(e.kind) == "bandits" and RoadGuards.crew_holds(day, leg) == holds)
+	_check(not at.is_empty(), "bandits on a day the crew %s" % ("holds" if holds else "doesn't hold"))
 	if at.is_empty():
 		return
-	var j := await _open("shared", at)
+	var j := await _open("half_cruro", at)
 	var card := _card(j)
-	_check(card != null, "on the Shared Boat the card asks")
+	_check(card != null, "on the guild's boat the card asks")
 	var crew := _button(card, "crew")
 	_check(crew != null and _button(card, "escort") == null, "with the crew, and no escort")
 	if holds:
@@ -128,6 +130,16 @@ func _crew(holds: bool) -> void:
 	_check(int(_sm.data.pearls) > 0, "and never his whole purse")
 	if not holds:
 		await _shot("crew_fail")
+	await _close(j)
+
+
+func _no_crew() -> void:
+	_sm.data = _sm.default_data()
+	var at := _find("shared", func(e, _day, _leg): return str(e.id) == "smugglers")
+	var j := await _open("shared", at)
+	var card := _card(j)
+	_check(card != null and _button(card, "crew") == null and _button(card, "escort") == null, "on the Shared Boat he's on his own")
+	await _shot("shared")
 	await _close(j)
 
 
