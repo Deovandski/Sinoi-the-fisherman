@@ -1273,7 +1273,7 @@ func _road_row(trip: Dictionary) -> NoticeChips:
 	var row := NoticeChips.new()
 	var danger := Skills.senses_danger(SaveManager.data)
 	if danger.count:
-		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way), Crafting.has_lamp(SaveManager.data))
+		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way), Crafting.has_lamp(SaveManager.data), Travel.fewer_bandits(_way))
 		var line := tr("Danger sense: the road looks quiet.") if ahead.is_empty() else tr_n("Danger sense: %d encounter on the way.", "Danger sense: %d encounters on the way.", ahead.size()) % ahead.size()
 		if danger.names and not ahead.is_empty():
 			var names := []
@@ -1892,7 +1892,7 @@ static func way_perks(id: String, trip: Dictionary) -> String:
 		"shared":
 			if wet == "some":   # part of the way by boat (#994)
 				return TranslationServer.translate("A bunk on the water, inns or campfires ashore.")
-			return TranslationServer.translate("A bunk every night. A crew.") if wet == "all" else TranslationServer.translate("Inns, campfires or his camp.")
+			return TranslationServer.translate("A bunk every night.") if wet == "all" else TranslationServer.translate("Inns, campfires or his camp.")
 		"private":
 			return TranslationServer.translate("A bunk every night. Guards.")
 		"half_cruro":
@@ -1915,8 +1915,10 @@ static func way_note(id: String, trip := {}, save := {}) -> String:
 			return TranslationServer.translate("On foot: no fare, but every other circle takes an extra night, and trouble finds him more often.")
 		"shared":
 			if Travel.water(trip) == "some":   # #994
-				return TranslationServer.translate("The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to.")
-			return TranslationServer.translate("The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to.") if Travel.water(trip) == "all" else TranslationServer.translate("The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops.")
+				return TranslationServer.translate("The kingdom's Shared Wagon and Boat: the plain fare, with a bunk on the water.") + " " + _wagon_company()
+			if Travel.water(trip) == "all":
+				return TranslationServer.translate("The kingdom's Shared Boat: the plain fare, with a bunk every night.")
+			return TranslationServer.translate("The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops.") + " " + _wagon_company()
 		"private":
 			return TranslationServer.translate("Dearer, with a bunk every night, and guards who deal with nearly any trouble.")
 		"half_cruro":
@@ -1927,6 +1929,11 @@ static func way_note(id: String, trip := {}, save := {}) -> String:
 		"merchant":
 			return TranslationServer.translate("The merchants take him for free, with their escort, and road inns cost half.")
 	return ""
+
+
+## Why bandits bother the Shared Wagon a little less (#1162).
+static func _wagon_company() -> String:
+	return TranslationServer.translate("Adventurers and guards often ride the wagon too, so bandits bother it a little less.")
 
 
 ## Going up or down Waterfall's cliff on the way (World Lore Q&A › Travel, Q12):

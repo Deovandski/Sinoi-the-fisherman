@@ -154,7 +154,7 @@ His answers on the issue added more. Use "Shared Boat" on the water, and the wat
 
   | Sinoi has | Way | Fare | What he gets |
   | --- | --- | --- | --- |
-  | no Egua | **Shared Wagon / Boat** | the plain fare | Nights at road inns, campfires or his camp; on the water a bunk and its crew (#1140) |
+  | no Egua | **Shared Wagon / Boat** | the plain fare | Nights at road inns, campfires or his camp, and a few less bandits; on the water a bunk ([#1162](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1162)) |
   | no Egua, land only | **Walk** | free | Every other circle takes an extra night (paid again, or slept rough), and 5% more trouble at every circle |
   | no Egua | **Private Wagon / Boat** | 1.6× the fare + 8 pearls a circle | A bunk every night (≥55% energy), guards (3% less trouble) who meet the rest by themselves ([Trouble on a protected trip](#trouble-on-a-protected-trip)) |
   | anything, and the guild's friendship | **Half-Cruro Boat** (#1130) | 8 pearls a circle, 5 at five hearts | Between Sanbi, Cruro and Tastyleaf, with a bunk and its crew's protection (#1140). See [The Half-Cruro guild](#the-half-cruro-guild) |
@@ -437,19 +437,20 @@ Issue [#1140](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1140). De
 | --- | --- | --- |
 | Private Wagon or Boat, Ride with Escort, a merchant's ride | The guards meet it by themselves: a line in the footer, and the trip goes on | 97% |
 | Any way, with a booked Forway escort | The same, for the bandits it knows (the Blue Wozens, the Aldemeri bandits, smugglers) | 97%, and nearly 100% beside other guards |
-| The Shared Boat, the Half-Cruro Boat | The card asks as ever, with *Leave it to the crew* | 85% |
-| The Shared Wagon, on foot, on his own Egua | The card asks as ever | Up to him |
+| The Half-Cruro Boat | The card asks as ever, with *Leave it to the crew* | 85% |
+| The Shared Wagon or Boat, on foot, on his own Egua | The card asks as ever | Up to him |
 
 - **A bad roll with guards** stops the trip with a card. Bandits take **all the balls he carries** (Claude's reading of "his money"); what Forway stores for him is safe. An animal, a Hash creature or the weather costs what it costs a Sinoi alone.
 - **When the crew doesn't hold**, he loses what losing to that trouble alone costs, never the whole purse.
-- **The Shared Boat has a bunk** now, as the private one does, but only on the water: the Shared Wagon has none. Deovandski, of a bunk and the crew's protection: "If it's a shared boat, then yes. Except private boat comes with security with adventures/guards etc which greatly reduce danger."
+- **Every Shared Boat has a bunk, and no more than that** ([#1162](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1162)). Deovandski, 2026-12-26: "every shared boat has a bunk. Crew protection comes with the Half-Cruro guild (or private boat.)" The Shared Wagon has no bunk. (From #1140 until #1162 every Shared Boat's crew took trouble off him too.)
+- **A few less bandits on the Shared Wagon** ([#1162](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1162)). Deovandski, 2026-12-26: "there is a bit of less chance of bandit on shared wagon as often adventures and guards to happen to usw it too." One in five bandits on the road lets it by (`places.json` › `fewer_bandits`, Claude's first guess), on land only. Nothing else comes in their place, and which ones is the same in every game. How many is each game's own (HusbandOutWorld #620); the lore's travel data only says that there are fewer, and CI checks the game against it.
 - **Left to Sinoi all the same:** good events, people with something to say (he can still *Leave it to the escort*, which always works), a falling Greenbread and an abandoned bandit camp, where there may be something to win. Bandits who count him a friend let him by, and so do bandits who find an empty purse.
 - **The road rolls the same trouble** with or without guards, and whether they hold is a roll of the day and the circle, the same in every game.
 - **The guild's boat** ties up at the Old Wharf in Sanbi, the Half-Cruro Guest Hut in Cruro and the guild's house in Tastyleaf (the lore's three stops, HusbandOutWorld #586), and its line on the world map says so.
 - Shared trips never go through Hifuna, or any other place he won't go to: Forway to Tastyleaf is by Sanbi and the ocean.
 - Code: `RoadGuards` (`scripts/map/road_guards.gd`), `road_events.json` › `protection`. The 97%, the 85% and which kinds of trouble count are Claude's first guess. Dev Mode › Road events plays the bad roll (*With guards who don't hold*). Tests: `tests/test_road_guards.gd`, `tests/guarded_road.tscn`.
 
-![The guards deal with it and the trip goes on; the Beer Balls get past them and take his balls; smugglers on the Shared Boat with the crew's choice; and a crew that didn't hold.](img/2026-12-26-road-guards.png)
+![The guards deal with it and the trip goes on; the Beer Balls get past them and take his balls; smugglers with the crew's choice (on the guild's boat since #1162); and a crew that didn't hold.](img/2026-12-26-road-guards.png)
 
 ## Private boats and the Half-Cruro
 

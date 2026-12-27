@@ -172,12 +172,12 @@ msgstr ""
 msgid "A bundle: 1 day"
 msgstr ""
 
-#: scripts/map/half_cruros.gd
-msgid "A bunk every night. A crew the swamp knows."
+#: scripts/play_map.gd
+msgid "A bunk every night."
 msgstr ""
 
-#: scripts/play_map.gd
-msgid "A bunk every night. A crew."
+#: scripts/map/half_cruros.gd
+msgid "A bunk every night. A crew the swamp knows."
 msgstr ""
 
 #: scripts/play_map.gd
@@ -1304,6 +1304,10 @@ msgstr ""
 #. data/city_views.json: a landmark in embassy (the World Lore's: write it as the glossary's landmarks do)
 #. data/city_views.json: a landmark in forway-palace (the World Lore's: write it as the glossary's landmarks do)
 msgid "Adventurer lounge and quest boards"
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "Adventurers and guards often ride the wagon too, so bandits bother it a little less."
 msgstr ""
 
 #: scripts/water_test.gd
@@ -13912,11 +13916,11 @@ msgid "The kind used for white ink. Found near Cruroland."
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "The kingdom's Shared Boat: the plain fare, with a bunk, and a crew to leave trouble to."
+msgid "The kingdom's Shared Boat: the plain fare, with a bunk every night."
 msgstr ""
 
 #: scripts/play_map.gd
-msgid "The kingdom's Shared Wagon and Boat: the plain fare. On the water he has a bunk, and a crew to leave trouble to."
+msgid "The kingdom's Shared Wagon and Boat: the plain fare, with a bunk on the water."
 msgstr ""
 
 #: scripts/play_map.gd

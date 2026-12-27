@@ -510,8 +510,8 @@ const DEFAULT_WAY := "shared"
 
 
 ## A way's numbers (places.json travel.ways): {fare, per_circle,
-## encounter_cut, escort, bunk, night, inn_discount, extra_night_every,
-## land_only, egua}.
+## encounter_cut, fewer_bandits, escort, crew, bunk, water_bunk, night,
+## inn_discount, extra_night_every, land_only, egua}.
 static func way(id: String) -> Dictionary:
 	_load()
 	return _travel.get("ways", {}).get(id, {"fare": 1.0})
@@ -651,7 +651,14 @@ static func has_escort(id: String) -> bool:
 	return bool(way(id).get("escort", false))
 
 
-## True when the way's boats have a crew to leave trouble to (#1140).
+## The share of the road's bandits who let this way's wagon by (#1162): on the
+## Shared Wagon, adventurers and guards often ride along.
+static func fewer_bandits(id: String) -> float:
+	return float(way(id).get("fewer_bandits", 0.0))
+
+
+## True when the way's boats have a crew to leave trouble to: the Half-Cruro
+## guild's, not an ordinary Shared Boat (#1140, #1162).
 static func has_crew(id: String) -> bool:
 	return bool(way(id).get("crew", false))
 

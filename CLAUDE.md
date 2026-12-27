@@ -285,7 +285,7 @@ godot --headless --path game -s res://tests/test_forway_escort.gd           # a 
 godot --headless --path game -s res://tests/test_land_games.gd
 godot --headless --path game -s res://tests/test_camps_eguas.gd
 godot --headless --path game -s res://tests/test_ways.gd
-godot --headless --path game -s res://tests/test_road_guards.gd             # trouble on a protected trip: guards 95% safe or more, a bad roll, a boat's crew, the Shared Boat's bunk, never by Hifuna (issue #1140)
+godot --headless --path game -s res://tests/test_road_guards.gd             # trouble on a protected trip: guards 95% safe or more, a bad roll, the guild's crew, every Shared Boat's bunk, a few less bandits on the Shared Wagon, never by Hifuna (issues #1140, #1162)
 godot --headless --path game -s res://tests/test_private_boats.gd           # no shared boat to Cruro or Aldemeri, Tastyleaf by the ocean or through Cruro, the Half-Cruro boat locked to a stranger, never stuck (issue #1130)
 godot --headless --path game -s res://tests/test_half_cruro.gd             # the Half-Cruro guild in Sanbi: its hearts, two good turns a week that never cost him, a parcel, the road, the boat at three hearts and cheaper at five
 godot --headless --path game -s res://tests/test_free_travel.gd             # travel almost anywhere: Gandew by the desert, Aldemeri past the end of the roads, more trouble there, never a place he can't leave (issue #1120)
