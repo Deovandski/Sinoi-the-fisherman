@@ -22,6 +22,7 @@ func _init() -> void:
 	_test_backgrounds()
 	_test_illustrators()
 	_test_off_the_road()
+	_test_forway_waters()
 	_test_off()
 	if _failures == 0:
 		print("CITY VIEWS OK")
@@ -60,6 +61,16 @@ func _test_off_the_road() -> void:
 		var roads := CityPoints.everywhere(_save_at(town), town).filter(func(p): return (p.leads as Array).has("Aldemeri"))
 		_check(roads.size() == 1 and roads[0].placed and (roads[0].leads as Array).has(to), "%s: Aldemeri is by the way to %s" % [town, to])
 		_check(roads.size() == 1 and str(roads[0].leads.back()) == "Aldemeri", "%s: and comes last on its sign" % town)
+
+
+## Forway's docks and End Lake have spots of their own in the lore: neither is a
+## made-up one in the palace's moat, the water nearest the middle of town.
+func _test_forway_waters() -> void:
+	var fish := CityPoints.pins(_save_at("Forway"), "Forway").filter(func(p): return p.service == "fish")
+	var kinds := {}
+	for p in fish:
+		kinds[str(p.id)] = str(Travel.fishing("Forway")[p.fish].kind)
+	_check(kinds == {"forway-docks": "shore", "forway-end-lake": "lake"}, "Forway's waters are at their own spots (%s)" % kinds)
 
 
 ## Whatever the town offers, any day, is a pin: a service, each of its inns,
