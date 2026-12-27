@@ -196,7 +196,7 @@ func _stand(alpha: float) -> void:
 	size = _city.size
 	_picture.scale = Vector2.ONE
 	_picture.texture_filter = _filter
-	_picture.position = -_city.corner().round()
+	_picture.position = -_city.corner()
 	_picture.modulate.a = 1.0
 	(_picture.material as ShaderMaterial).set_shader_parameter("soft", 0.0)
 	_beyond.modulate.a = 1.0

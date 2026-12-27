@@ -448,9 +448,10 @@ func pan_by(d: Vector2) -> void:
 	_put()
 
 
-## The picture's point at the top left corner, also before the first frame.
+## The picture's point at the top left corner, also before the first frame: a
+## whole one, as _put() has it.
 func corner() -> Vector2:
-	return _best() if _place_cam and at >= 0 else _cam
+	return (_best() if _place_cam and at >= 0 else _cam).round()
 
 
 ## The picture as it shows (TownZoom brings it in from the world map).
