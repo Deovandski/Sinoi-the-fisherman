@@ -8,7 +8,9 @@
 		"Junk gets a short, easy fight (Deovandski: \"one easy section, so it's still the game and you don't know it's junk until it's landed\"): one section of one of 'fight.modes', at 'fight.difficulty'.",
 		"'pearls' is what it's worth, rolled when it's landed (0: worthless, it can't be sold, only tossed); 'purse': the leather bag's balls go straight into his purse.",
 		"Junk takes room in the backpack ('shape'), so he decides what to keep, sell or toss.",
-		"'stone_buyers' (Deovandski, 2026-12-10: the kingdoms' capitals; the World Lore: spent stones are sold in bulk to be melted into glass): their markets pay 'factor' times a spent nari stone's worth.",
+		"'stone_buyers' (Deovandski, 2026-12-26: \"spent Nari stones needs to sell at half price of the fresh nari stones\", with one place paying more; he picked Forway at 35; the World Lore's Economy and Spent Nari Stone, Q&A Prices Q7): a spent nari stone is worth 25 pearls at any market, and 'places' pay 'factor' times that. It replaces the five capitals at 4 times 1 pearl of 2026-12-10.",
+		"A spent nari stone's 'weight' went from 2 to 1 with that price, so End Lake doesn't turn into the easy way to earn.",
+		"'cleanup' on an item: false is junk the embassies' cleaning up never takes, because any market pays far more for it (the spent nari stone).",
 		"'cleanup' (Deovandski: \"junk bounties (an embassy or market pays for cleaning up junk)\"): every embassy pays 'pearls' for each piece of junk (not treasure) handed in, up to 'per_day' a day.",
 		"'crafted' items (issue #351) never come up on the line: Sinoi makes them (crafting.json). They sell like junk. Their names, lines and worth follow the World Lore's Natural and Crafted Resources › Crafted from Junk (Deovandski/HusbandOutWorld#238, Q&A P14; issue #508): Braided Rope ~5 Pearls, White Ink ~10 a bottle, so their ranges are centred there.",
 		"'use' (issue #508; Deovandski: \"Do the followup\"): Cut Bait (~1) and Rakuja Gel (~8) are carried and sold like the rest, and on a trip they're used by themselves (crafting.json › rules): a cut bait goes on the hook whenever none is on it, a Rakuja gel goes on the reel when it snows.",
@@ -36,7 +38,7 @@
 			"modes": ["slide_guide", "pump_reel", "reel_spin", "wake_trail", "weed_cut", "shake_rub"],
 			"difficulty": [0.05, 0.15]
 		},
-		"stone_buyers": {"item": "junk_spent_nari_stone", "places": ["Forway", "Sanbi", "Tolerideme", "Freeish", "Gandew"], "factor": 4},
+		"stone_buyers": {"item": "junk_spent_nari_stone", "places": ["Forway"], "factor": 1.4},
 		"meal_buyers": {"item": "junk_fish_meal", "places": ["Gandew", "Tolerideme"], "factor": 3},
 		"shop": {
 			"junk_black_ink": {"places": ["Sanbi"], "pearls": 10},
@@ -69,7 +71,7 @@
 		{"id": "junk_someones_picker", "kind": "junk", "name": "Someone's Picker", "lore": "Somebody's own Picker, lost to the water. It is common to carry your own; some decorate theirs to make it unique.", "pearls": [2, 6], "shape": ["X"], "weight": 1.5},
 		{"id": "junk_rubbery_vine", "kind": "junk", "name": "Rubbery Vine", "lore": "A length of the Wood People's rubbery vine. Good as rope.", "pearls": [1, 2], "shape": ["XXX"], "weight": 2, "waters": ["lake", "river", "shore"], "places": ["Tolerideme", "Wingarest", "Waterfall", "Sanbi", "Tastyleaf"]},
 		{"id": "junk_soggy_forway_and_you", "kind": "junk", "name": "Soggy Forway and You", "lore": "Forway's weekly journal, too soggy to read.", "pearls": [0, 0], "shape": ["XX"], "weight": 2},
-		{"id": "junk_spent_nari_stone", "kind": "junk", "name": "Spent Nari Stone", "lore": "Clear and diamond-like once its blue fades. Stone buyers in the kingdoms' capitals melt them into glass.", "pearls": [1, 1], "shape": ["X"], "weight": 2},
+		{"id": "junk_spent_nari_stone", "kind": "junk", "name": "Spent Nari Stone", "lore": "Clear and diamond-like once its blue fades. Forway makes nari-glass, art and decor from them, and pays more.", "pearls": [25, 25], "shape": ["X"], "weight": 1, "cleanup": false},
 		{"id": "junk_sweetlake_bottled_water", "kind": "junk", "name": "Sweetlake Bottled Water", "lore": "The snake oil salesman's water, still sealed. Never worth its price.", "pearls": [0, 0], "shape": ["X", "X"], "weight": 1},
 		{"id": "junk_white_coral", "kind": "junk", "name": "White Coral", "lore": "The kind used for white ink. Found near Cruroland.", "pearls": [3, 6], "shape": ["XX"], "weight": 1, "places": ["Cruro", "Sanbi", "Tastyleaf"]},
 		{"id": "junk_winga_writing_feather", "kind": "junk", "name": "Winga Writing Feather", "lore": "Someone dropped it in the water. It still writes once it dries.", "pearls": [1, 2], "shape": ["X", "X"], "weight": 1.5},

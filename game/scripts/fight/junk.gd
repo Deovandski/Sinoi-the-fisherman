@@ -10,7 +10,7 @@ extends RefCounted
 ##
 ##   var junk := Junk.roll("ocean", "Sanbi", "summer", rng)    # {} when it's a fish
 ##   var worth := Junk.worth(junk, rng)
-##   Junk.price(data, "Forway")                                 # a spent stone sells well there
+##   Junk.price(data, "Forway")                                 # a spent stone sells for more there
 
 const PATH := "res://data/junk.json"
 const PREFIX := "junk_"
@@ -145,7 +145,7 @@ static func worth(e: Dictionary, rng: RandomNumberGenerator) -> int:
 	return rng.randi_range(int(p[0]), int(p[1]))
 
 
-## A market's factor for an item: stone buyers pay more for spent stones.
+## A market's factor for an item: Forway pays more for spent nari stones.
 static func factor(place: String, id: String) -> float:
 	for rule in ["stone_buyers", "meal_buyers"]:   # meal: Gandew and Tolerideme farm with it (issue #745)
 		var buyers: Dictionary = rules().get(rule, {})
@@ -238,9 +238,10 @@ static func cleanup_left(save: Dictionary, place: String) -> int:
 	return maxi(int(cleanup().get("per_day", 3)) - used, 0)
 
 
-## The junk in the backpack: not treasure, nor what he made (issue #351).
+## The junk in the backpack that Forway pays to clean up: not treasure, nor
+## what he made (issue #351), nor what sells for far more ("cleanup": false).
 static func pieces(bag: Backpack) -> Array:
-	return bag.fish().filter(func(p): return is_junk(str(p.item)) and str(entry(str(p.item)).get("kind", "junk")) == "junk" and not bool(entry(str(p.item)).get("hash", false)))
+	return bag.fish().filter(func(p): return is_junk(str(p.item)) and str(entry(str(p.item)).get("kind", "junk")) == "junk" and not bool(entry(str(p.item)).get("hash", false)) and bool(entry(str(p.item)).get("cleanup", true)))
 
 
 ## Whether any market buys this item ('market': false: only Forway's scientist, issue #721).

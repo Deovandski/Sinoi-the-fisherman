@@ -1,7 +1,7 @@
 extends SceneTree
 ## Junk, treasure, End Lake and the net (issue #349): a bite that isn't a
 ## fish is still a short, easy fight; junk takes backpack room, sells for
-## what it's worth (stone buyers pay more for spent stones) or is tossed;
+## what it's worth (Forway pays more for spent nari stones) or is tossed;
 ## embassies pay for cleaning it up; End Lake is nearly all junk; a net,
 ## from a boat only, hauls several light or medium fish and more junk.
 ##   godot --headless --path game -s res://tests/test_junk.gd
@@ -89,10 +89,10 @@ func _test_backpack() -> void:
 func _test_market() -> void:
 	var boot := {"fish": "junk_old_boot", "junk": true, "value": 0}
 	_check(not Market.buys_piece("Sanbi", boot) and Junk.price(boot, "Sanbi") == 0, "an old boot is worth nothing: only tossed")
-	var stone := {"fish": "junk_spent_nari_stone", "junk": true, "value": 1}
-	_check(Market.price(stone, "Forway", 1) == 4 and Market.price(stone, "Deltacross", 1) == 1, "stone buyers in the capitals pay 4 times (Forway 4, Deltacross 1)")
-	for capital in ["Forway", "Sanbi", "Tolerideme", "Freeish", "Gandew"]:
-		_check(Junk.is_stone_buyer(capital), "%s buys spent stones in bulk (Deo: the kingdoms' capitals)" % capital)
+	var stone := {"fish": "junk_spent_nari_stone", "junk": true, "value": Junk.worth(Junk.entry("junk_spent_nari_stone"), RandomNumberGenerator.new())}
+	_check(Market.price(stone, "Forway", 1) == 35, "Forway pays 35 for a spent nari stone (World Lore Q&A, Prices Q7)")
+	for town in ["Sanbi", "Tolerideme", "Freeish", "Gandew", "Deltacross"]:
+		_check(Market.price(stone, town, 1) == 25, "%s pays 25, half of a fresh one" % town)
 	var ring := {"fish": "junk_gold_ring", "junk": true, "value": 90}
 	_check(Market.price(ring, "Sanbi", 3) == Market.price(ring, "Sanbi", 9), "treasure has no daily swing")
 	var save: Dictionary = SaveManagerScript.default_data()
@@ -112,7 +112,8 @@ func _test_cleanup() -> void:
 		bag.add_to_hand("junk_old_boot", 0, {"fish": "junk_old_boot", "junk": true, "value": 0})
 	bag.add_to_hand("junk_gold_ring", 0, {"fish": "junk_gold_ring", "junk": true, "value": 80})
 	var per_day := int(Junk.cleanup().get("per_day", 3))
-	_check(Junk.pieces(bag).size() == 5, "treasure isn't junk to clean up")
+	bag.add_to_hand("junk_spent_nari_stone", 0, {"fish": "junk_spent_nari_stone", "junk": true, "value": 25})
+	_check(Junk.pieces(bag).size() == 5, "neither treasure nor a spent nari stone is junk to clean up for 2 pearls")
 	for i in per_day:
 		_check(Junk.hand_in(save, bag, "Sanbi") == int(Junk.cleanup().pearls), "Forway pays for a piece of junk")
 	_check(Junk.hand_in(save, bag, "Sanbi") == -1 and Junk.cleanup_left(save, "Sanbi") == 0, "up to %d a day" % per_day)
