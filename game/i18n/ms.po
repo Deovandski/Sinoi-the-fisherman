@@ -4353,10 +4353,6 @@ msgstr "Forway membayar ikan Hash dalam senarai hari ini."
 msgid "Forway rag doll"
 msgstr "Anak patung kain Forway"
 
-#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
-msgid "Forway staff only."
-msgstr "Kakitangan Forway sahaja."
-
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway ambil %d%% daripada setiap jualan sehingga pinjaman dibayar"
@@ -10736,6 +10732,10 @@ msgstr "Mencelah lalu!"
 
 msgid "Stable"
 msgstr "Kandang"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Staff only."
+msgstr ""
 
 #. data/styles.json: stained_glass_map.name (a look sold at a style shop)
 msgid "Stained glass map"

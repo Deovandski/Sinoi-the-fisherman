@@ -4353,10 +4353,6 @@ msgstr "福威为今天名单上的哈什鱼付钱。"
 msgid "Forway rag doll"
 msgstr "福威布娃娃"
 
-#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
-msgid "Forway staff only."
-msgstr "仅限福威员工。"
-
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "还清贷款前，福威拿走每笔买卖的 %d%%"
@@ -10736,6 +10732,10 @@ msgstr "挤过去！"
 
 msgid "Stable"
 msgstr "马厩"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Staff only."
+msgstr ""
 
 #. data/styles.json: stained_glass_map.name (a look sold at a style shop)
 msgid "Stained glass map"

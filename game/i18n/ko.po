@@ -4353,10 +4353,6 @@ msgstr "포웨이는 오늘 목록에 있는 해시 물고기에 돈을 줘요."
 msgid "Forway rag doll"
 msgstr "포웨이 헝겊 인형"
 
-#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
-msgid "Forway staff only."
-msgstr "포웨이 직원 전용이에요."
-
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "대출을 다 갚을 때까지 포웨이가 판매액의 %d%%를 가져가요"
@@ -10736,6 +10732,10 @@ msgstr "비집고 지나가기!"
 
 msgid "Stable"
 msgstr "마구간"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Staff only."
+msgstr ""
 
 #. data/styles.json: stained_glass_map.name (a look sold at a style shop)
 msgid "Stained glass map"

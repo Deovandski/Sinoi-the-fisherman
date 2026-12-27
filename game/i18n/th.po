@@ -4353,10 +4353,6 @@ msgstr "ฟอร์เวย์จ่ายเงินให้ปลาแฮ
 msgid "Forway rag doll"
 msgstr "ตุ๊กตาผ้าฟอร์เวย์"
 
-#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
-msgid "Forway staff only."
-msgstr "เฉพาะเจ้าหน้าที่ฟอร์เวย์"
-
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "ฟอร์เวย์หัก %d%% จากทุกการขายจนกว่าจะใช้หนี้หมด"
@@ -10736,6 +10732,10 @@ msgstr "แทรกตัวผ่านไป!"
 
 msgid "Stable"
 msgstr "คอกม้า"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Staff only."
+msgstr ""
 
 #. data/styles.json: stained_glass_map.name (a look sold at a style shop)
 msgid "Stained glass map"
