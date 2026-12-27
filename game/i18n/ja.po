@@ -4353,10 +4353,6 @@ msgstr "フォーウェイは今日のリストにあるハッシュの魚に賞
 msgid "Forway rag doll"
 msgstr "フォーウェイの布人形"
 
-#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
-msgid "Forway staff only."
-msgstr "フォーウェイの職員のみ。"
-
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "借金を返すまで、売上の %d%% をフォーウェイが取る"
@@ -10736,6 +10732,10 @@ msgstr "すき間を通り抜ける！"
 
 msgid "Stable"
 msgstr "厩舎"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Staff only."
+msgstr ""
 
 #. data/styles.json: stained_glass_map.name (a look sold at a style shop)
 msgid "Stained glass map"

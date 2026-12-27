@@ -4578,10 +4578,6 @@ msgstr "تدفع فورواي ثمن سمك الهاش المدرج في قائ�
 msgid "Forway rag doll"
 msgstr "دمية قماش من فورواي"
 
-#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
-msgid "Forway staff only."
-msgstr "لموظفي فورواي فقط."
-
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "تأخذ فورواي %d%% من كل بيعة حتى يُسدَّد القرض"
@@ -11071,6 +11067,10 @@ msgstr "انسلّ من بينها!"
 
 msgid "Stable"
 msgstr "إسطبل"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Staff only."
+msgstr ""
 
 #. data/styles.json: stained_glass_map.name (a look sold at a style shop)
 msgid "Stained glass map"

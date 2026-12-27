@@ -4398,10 +4398,6 @@ msgstr "Forway zahlt für die Hash-Fische auf der heutigen Liste."
 msgid "Forway rag doll"
 msgstr "Stoffpuppe aus Forway"
 
-#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
-msgid "Forway staff only."
-msgstr "Nur für Personal von Forway."
-
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway nimmt %d%% jedes Verkaufs, bis der Kredit bezahlt ist"
@@ -10803,6 +10799,10 @@ msgstr "Durchquetschen!"
 
 msgid "Stable"
 msgstr "Stall"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Staff only."
+msgstr ""
 
 #. data/styles.json: stained_glass_map.name (a look sold at a style shop)
 msgid "Stained glass map"

@@ -4398,10 +4398,6 @@ msgstr "फ़ॉरवे आज की सूची वाली हैश म
 msgid "Forway rag doll"
 msgstr "फ़ॉरवे की कपड़े की गुड़िया"
 
-#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
-msgid "Forway staff only."
-msgstr "सिर्फ़ फ़ॉरवे कर्मचारियों के लिए।"
-
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "कर्ज़ चुकने तक फ़ॉरवे हर बिक्री का %d%% लेता है"
@@ -10803,6 +10799,10 @@ msgstr "सिकुड़कर निकलो!"
 
 msgid "Stable"
 msgstr "अस्तबल"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Staff only."
+msgstr ""
 
 #. data/styles.json: stained_glass_map.name (a look sold at a style shop)
 msgid "Stained glass map"

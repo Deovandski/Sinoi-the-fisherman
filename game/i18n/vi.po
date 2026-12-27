@@ -4353,10 +4353,6 @@ msgstr "Forway trả tiền cho cá Hash trong danh sách hôm nay."
 msgid "Forway rag doll"
 msgstr "Búp bê vải Forway"
 
-#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
-msgid "Forway staff only."
-msgstr "Chỉ dành cho nhân viên Forway."
-
 #, c-format
 msgid "Forway takes %d%% of every sale until the loan is paid"
 msgstr "Forway lấy %d%% mỗi lần bán cho đến khi trả hết nợ"
@@ -10736,6 +10732,10 @@ msgstr "Lách qua!"
 
 msgid "Stable"
 msgstr "Chuồng ngựa"
+
+#. data/city_points.json: access.staff (on the card of a place Sinoi doesn't go into, instead of what it's for)
+msgid "Staff only."
+msgstr ""
 
 #. data/styles.json: stained_glass_map.name (a look sold at a style shop)
 msgid "Stained glass map"
