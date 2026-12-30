@@ -272,14 +272,17 @@ func _directions() -> void:
 	_pad._allow_focus(root, true)
 	var right: Control = _pad.neighbour(trophy, SIDE_RIGHT)
 	_check(right != null and right != play and absf(right.get_global_rect().get_center().y - trophy.get_global_rect().get_center().y) < 4.0, "right from Achievements stays on the top row")
-	# Down from Achievements: the Journal under it (#726), then Play.
+	# Down from Achievements: the Journal under it (#726), the magazine guide
+	# under that (#1167), then Play.
 	var journal := _button_tipped(current_scene, TranslationServer.translate("Journal"))
 	_check(journal != null and _pad.neighbour(trophy, SIDE_BOTTOM) == journal, "down from Achievements is the Journal")
-	_check(journal != null and _pad.neighbour(journal, SIDE_BOTTOM) == play, "down from the Journal is Play")
-	# Up from Play: the Journal or the top row (the trophy and the gear are
+	var magazine := _button_tipped(current_scene, TranslationServer.translate("The magazine guide"))
+	_check(magazine != null and _pad.neighbour(journal, SIDE_BOTTOM) == magazine, "down from the Journal is the magazine")
+	_check(magazine != null and _pad.neighbour(magazine, SIDE_BOTTOM) == play, "down from the magazine is Play")
+	# Up from Play: the magazine or the top row (the trophy and the gear are
 	# the same width since #678, so either may be the nearer).
 	var up: Control = _pad.neighbour(play, SIDE_TOP)
-	_check(up != null and (up == journal or absf(up.get_global_rect().get_center().y - trophy.get_global_rect().get_center().y) < 4.0), "up from Play is the Journal or the top row")
+	_check(up != null and (up == magazine or absf(up.get_global_rect().get_center().y - trophy.get_global_rect().get_center().y) < 4.0), "up from Play is the magazine or the top row")
 	_check(_pad.neighbour(trophy, SIDE_LEFT) == null, "nothing left of Achievements: it stays")
 	_pad.aim(trophy, "ui_left")
 	_check(trophy.get_node_or_null(trophy.focus_neighbor_left) == trophy, "and the focus stays put")

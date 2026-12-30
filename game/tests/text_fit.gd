@@ -144,6 +144,22 @@ func _screen(code: String, name: String) -> void:
 func _popups(code: String, name: String, screen: Node) -> void:
 	var save: Dictionary = SaveManager.data
 	match name:
+		"magazine":
+			# Every page of it (issue #1167), turned at once rather than slowly.
+			var was_calm: bool = AccessSettings.calm
+			AccessSettings.calm = true
+			while true:
+				for i in 60:
+					if not screen.turning and not screen._leaves.is_empty() and screen._making.is_empty():
+						break
+					await get_tree().process_frame
+				await get_tree().process_frame
+				_check(code, "magazine › page %d, %d" % [screen.sheet + 1, screen.spread + 1], screen)
+				if screen._next.disabled:
+					break
+				screen.turn(1)
+			screen.get_script().last = [0, 0]
+			AccessSettings.calm = was_calm
 		"debug":
 			# Locked (issue #731), then unlocked with each group's options
 			# (issue #564: the list shows only the groups).

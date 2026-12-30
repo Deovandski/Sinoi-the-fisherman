@@ -47,6 +47,19 @@ const COLOURS := {
 }
 
 const ROWS := {
+	# The magazine guide (issue #1167): a red cover with its yellow title and
+	# a fish, its pages showing at the side.
+	"magazine": [
+		"rrrrrrrW.",
+		"rYYYYYrWS",
+		"rYYYYYrWS",
+		"rrrrrrrWS",
+		"rrwwrwrWS",
+		"rwwwwwrWS",
+		"rrwwrwrWS",
+		"rrrrrrrWS",
+		".SSSSSSSS",
+	],
 	# The journal (issue #401): a blue book with a gold fish on its cover.
 	"journal": [
 		".NNNNNNZ.",

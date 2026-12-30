@@ -26,6 +26,9 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import magazine   # tools/magazine.py
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAME = ROOT / "game"
 OUT = GAME / "i18n" / "messages.pot"
@@ -284,6 +287,9 @@ def collect() -> dict:
         add(po_escape(support), None, "#. data/credits.json: support_text")
     for part, words in data("credits.json").get("support_screen", {}).items():
         add(po_escape(words), None, f"#. data/credits.json: support_screen.{part}")
+    # Tight Lines, the magazine guide (issue #1167): written once, in tools/site_parts/magazine.json.
+    for text, note in magazine.strings():
+        add(po_escape(text), None, f"#. data/magazine.json: {note}. Keep every {{name}} as it is: the game puts a number there" if "{" in text else f"#. data/magazine.json: {note}")
     return found
 
 

@@ -27,6 +27,7 @@ PAGES = [
     ("history.html", "history.html"),
     ("tech-specs.html", "tech-specs.html"),
     ("field-guide.html", "field-guide.html"),
+    ("magazine.html", "magazine.html"),
     ("saves.html", "saves.html"),
 ]
 

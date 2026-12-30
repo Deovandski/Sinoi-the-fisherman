@@ -1,0 +1,194 @@
+/* Tight Lines, the magazine guide (issue #1167): one printed Letter page after another, built by tools/magazine.py.
+   Everything on a page is sized from the page's own width (cqw), so it reads the same on a wide screen, in print and
+   in the PDF; magazine.js picks each page's --fit so its text fills the sheet in any language. A phone gets the same
+   pages as one flowing column. Colours: the game's palette. Logical properties, so Arabic mirrors. */
+@font-face { font-family: "Bangers"; src: url("fonts/bangers-latin-ext.woff2") format("woff2"); font-display: swap;
+  unicode-range: U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF9; }
+@font-face { font-family: "Bangers"; src: url("fonts/bangers-vietnamese.woff2") format("woff2"); font-display: swap;
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Bangers"; src: url("fonts/bangers-latin.woff2") format("woff2"); font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2122; }
+
+.mg { padding: 24px 0 8px; --shout: "Bangers", "Mg Extra", Impact, "Arial Black", system-ui, sans-serif; }
+.mg-head h1 { font: 400 56px/1 var(--shout); margin: 0 0 12px; color: var(--coral); }
+.mg-head__kicker { margin: 0; font-weight: 700; color: var(--ink-soft); }
+.mg-head__lede { font-size: 19px; max-width: 48rem; color: var(--ink-soft); margin: 0 0 16px; }
+.mg-head__note { font-size: 15px; color: var(--ink-soft); max-width: 48rem; }
+.mg-get { background: var(--coral); color: #fff; }
+.mg-get:hover { background: #a22633; }
+.mg-end { margin-top: 24px; }
+
+.mg-pages { margin: 28px auto 0; max-width: 900px; display: grid; gap: 28px; }
+.mg-page {
+  margin: 0; padding: 0; border: 0;   /* the site gives every section room of its own */
+  --c: #0099db; --d: #124e89; --on: #fff;
+  position: relative;
+  display: flex; flex-direction: column;
+  min-width: 0;
+  background: #fffaf0;
+  color: #1a1c2c;
+  overflow: hidden;
+  scroll-margin-top: 16px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 12px 32px rgb(0 0 0 / .22);
+  --fit: 1;
+  --u: 1px;             /* one hundredth of the page's width, on a sheet */
+}
+.mg-page--coral { --c: #e43b44; --d: #7d1c28; }
+.mg-page--gold { --c: #f77622; --d: #8a3a16; }
+.mg-page--kelp { --c: #3e8948; --d: #193c3e; }
+.mg-page--hash { --c: #68386c; --d: #2c1836; }
+.mg-page img { image-rendering: pixelated; max-width: 100%; height: auto; }
+.mg-page p { margin: 0 0 .7em; }
+
+.mg-band {
+  position: relative; margin: 0; border: 0;
+  background-color: var(--c);
+  background-image: radial-gradient(circle, var(--d) 28%, transparent 30%);
+  background-size: 10px 10px;
+  background-position: 0 0;
+  color: var(--on);
+  padding: 18px 20px 22px;
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+}
+.mg-band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--c) 45%, transparent 105%); }
+[dir="rtl"] .mg-band::before { background: linear-gradient(260deg, var(--c) 45%, transparent 105%); }
+.mg-band > * { position: relative; }
+.mg-band h2 { font: 400 40px/1.02 var(--shout); margin: 0; text-shadow: .06em .06em 0 var(--d); }
+.mg-page .mg-kicker {
+  display: inline-block; margin: 0 0 6px; padding: .15em .7em; background: #fee761; color: #1a1c2c;
+  font-weight: 800; font-size: 14px; transform: rotate(-1.5deg); box-shadow: .15em .15em 0 var(--d);
+}
+.mg-body { padding: 8px 20px 20px; font-size: 16px; line-height: 1.45; }
+.mg-body h3 { font: 400 1.7em/1.1 var(--shout); color: var(--c); margin: .5em 0 .3em; break-after: avoid; }
+.mg-body > :first-child { margin-top: 0; }
+.mg-body p, .mg-body li { break-inside: avoid; }
+.mg-steps, .mg-list { margin: 0 0 .8em; padding: 0; list-style: none; counter-reset: step; }
+.mg-steps li, .mg-list li { position: relative; padding-inline-start: 2.3em; margin-bottom: .55em; }
+.mg-steps li { counter-increment: step; min-height: 1.75em; }
+.mg-steps li::before {
+  content: counter(step); position: absolute; inset-inline-start: 0; top: 0; width: 1.45em; height: 1.45em; border-radius: 50%;
+  background: var(--c); color: #fff; font: 400 1.15em/1.5 var(--shout); text-align: center;
+}
+.mg-list li { padding-inline-start: 1.4em; }
+.mg-list li::before { content: "★"; position: absolute; inset-inline-start: 0; color: var(--c); }
+
+.mg-box { break-inside: avoid; position: relative; margin: 1em 0; padding: .8em 1em .3em; border: 3px solid #1a1c2c; border-radius: .5em; background: #fee761; box-shadow: .3em .3em 0 #1a1c2c; }
+.mg-box h3 { margin: 0 0 .2em; color: #a22633; }
+.mg-box--secret { background: #2c1836; color: #d7f7c0; box-shadow: .3em .3em 0 #63c74d; }
+.mg-box--secret h3 { color: #63c74d; }
+.mg-box--warn { background: #ffe3e0; border-color: #a22633; box-shadow: .3em .3em 0 #a22633; }
+
+.mg-pic { break-inside: avoid; margin: 0 0 1em; }
+.mg-pic img { display: block; width: 100%; border: 3px solid #1a1c2c; }
+.mg-pic figcaption { background: #1a1c2c; color: #fff; font-size: .88em; padding: .3em .7em; }
+
+.mg-scroll { overflow-x: auto; margin: 0 0 1em; }
+.mg-table { width: 100%; border-collapse: collapse; font-size: .95em; }
+.mg-table th { background: var(--d); color: #fff; text-align: start; padding: .35em .6em; font: 400 1.15em/1.2 var(--shout); }
+.mg-table td { padding: .35em .6em; vertical-align: top; }
+.mg-table tbody tr:nth-child(odd) { background: color-mix(in srgb, var(--c) 13%, transparent); }
+.mg-table td:first-child { font-weight: 700; }
+
+.mg-contents ol { list-style: none; margin: .5em 0 1em; padding: 0; }
+.mg-contents a { display: flex; gap: .6em; padding: .38em .2em; border-bottom: 2px dotted #8b9bb4; text-decoration: none; font-weight: 700; }
+.mg-contents a:hover { color: #a22633; }
+.mg-contents span { flex: 1; }
+.mg-contents b { color: var(--c); font: 400 1.2em/1.2 var(--shout); }
+
+.mg-cards { display: grid; gap: .7em; margin: 0 0 1em; }
+.mg-card { min-width: 0; display: flex; gap: .7em; align-items: flex-start; }
+.mg-card img { flex: none; }
+.mg-card__text { min-width: 0; flex: 1; overflow-wrap: break-word; }
+.mg-body .mg-card h3 { font-size: 1.3em; margin: 0 0 .1em; color: var(--d); }
+.mg-page .mg-card p { margin: 0 0 .25em; }
+.mg-page .mg-pro { font-style: italic; color: #7d1c28; padding-inline-start: 1.25em; text-indent: -1.25em; }
+html:is([lang|="ar"], [lang|="zh"], [lang|="ja"], [lang|="ko"], [lang|="th"], [lang|="hi"]) .mg-page .mg-pro { font-style: normal; }
+.mg-pro::before { content: "★ "; display: inline-block; width: 1.25em; text-indent: 0; font-style: normal; }
+.mg-facts > * { white-space: nowrap; }
+.mg-facts > :not(:last-child)::after { content: " ·"; }
+.mg-facts > b[translate="no"]:not(.mg-pearls)::after { content: none; }
+.mg-pearls img { width: 1em; height: 1em; vertical-align: -.1em; }
+.mg-cards--fish { grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: .5em; }
+.mg-cards--fish .mg-card { flex-direction: column; align-items: center; text-align: center; gap: .2em; padding: .4em; border-radius: .4em; background: #eaf3f7; }
+.mg-cards--fish .mg-card img:not(.mg-pearls img) { width: 4em; height: 4em; }
+.mg-page--hash .mg-cards--fish .mg-card { background: #efe3f2; }
+.mg-cards--fish .mg-card__text { width: 100%; font-size: .86em; line-height: 1.3; }
+.mg-cards--games, .mg-cards--items, .mg-cards--medals { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19em), 1fr)); }
+.mg-cards--games .mg-card > img { width: 6em; height: 6em; border: 3px solid #1a1c2c; }
+.mg-cards--items .mg-card > img { width: 3em; height: 3em; padding: .25em; background: #eaf3f7; border-radius: .4em; }
+.mg-cards--medals .mg-card > img { width: 3.2em; height: 3.2em; }
+.mg-cards--postcards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19em), 1fr)); gap: 1.1em; }
+.mg-cards--postcards .mg-card { flex-direction: column; gap: 0; background: #fff; border: 1px solid #c0cbdc; padding: .6em; box-shadow: .2em .25em .6em rgb(0 0 0 / .25); }
+.mg-cards--postcards .mg-card:nth-child(odd) { transform: rotate(-.8deg); }
+.mg-cards--postcards .mg-card:nth-child(even) { transform: rotate(.7deg); }
+.mg-cards--postcards .mg-card > img { width: 100%; aspect-ratio: 2; object-fit: cover; }
+.mg-cards--postcards .mg-card__text { padding-top: .5em; }
+
+.mg-letters { break-inside: avoid; border-top: 3px solid var(--c); padding-top: .5em; }
+.mg-page .mg-q { font-weight: 700; margin-bottom: .1em; }
+.mg-page .mg-from { font-size: .88em; color: #4a5568; }
+
+.mg-page .mg-foot { margin: auto 0 0; border: 0; display: flex; gap: 1em; align-items: center; padding: 6px 20px; background: #1a1c2c; color: #fff; font-size: 13px; }
+.mg-foot__title { font: 400 1.25em/1.2 var(--shout); }
+.mg-foot__issue { flex: 1; opacity: .8; }
+.mg-foot__page { font: 400 1.7em/1 var(--shout); color: #fee761; }
+
+/* The cover: the picture fills the sheet, the words sit in its sky and its sea. */
+.mg-cover { color: #fff; background: #124e89; aspect-ratio: 8.5 / 11; container-type: inline-size; }
+.mg-cover__art { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 60%; }
+.mg-cover__top { position: relative; text-align: center; padding: 4cqw 3cqw 0; }
+.mg-page .mg-logo { font: 400 19cqw/.9 var(--shout); margin: 0; color: #fee761; text-shadow: .035em .035em 0 #e43b44, .07em .07em 0 #1a1c2c; }
+.mg-page .mg-cover__strap { display: inline-block; margin: 1.6cqw 0 0; padding: .25em .9em; background: #1a1c2c; font-weight: 800; font-size: 2.9cqw; }
+.mg-cover__lines { position: absolute; bottom: 7cqw; inset-inline: 4cqw; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2cqw; justify-items: start; }
+.mg-cover__lines li { font: 400 4.4cqw/1.1 var(--shout); padding: .2em .6em; background: #e43b44; transform: rotate(-1deg); box-shadow: .12em .12em 0 #1a1c2c; }
+.mg-cover__lines li:nth-child(2) { background: #fee761; color: #1a1c2c; }
+.mg-cover__lines li:nth-child(3) { background: #2c1836; color: #63c74d; }
+.mg-page .mg-cover__issue, .mg-page .mg-cover__price { position: absolute; bottom: 1.6cqw; margin: 0; font-weight: 700; font-size: 2cqw; }
+.mg-cover__issue { inset-inline-start: 4cqw; }
+.mg-cover__price { inset-inline-end: 4cqw; }
+
+.mg-page.mg-back { background: #10243a; color: #eef6fa; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; gap: 4px; }
+.mg-back img { width: min(70%, 480px); image-rendering: auto; }
+.mg-back p { max-width: 34em; }
+.mg-page .mg-back__last { font: 400 30px/1.2 var(--shout); color: #fee761; margin-top: 16px; }
+.mg-page .mg-back__small { font-size: .85em; opacity: .8; }
+
+/* A sheet: a wide screen, paper and the PDF (.mg-sheets, set by magazine.js). */
+.mg-sheets .mg-page { aspect-ratio: 8.5 / 11; container-type: inline-size; }
+.mg-sheets .mg-band { padding: 3cqw 5cqw 4.4cqw; background-size: 1.4cqw 1.4cqw; flex: none; }
+.mg-sheets .mg-band h2 { font-size: 6.6cqw; }
+.mg-sheets .mg-page .mg-kicker { font-size: 1.8cqw; margin-bottom: .9cqw; }
+.mg-sheets .mg-foot { font-size: 1.5cqw; padding: .7cqw 5cqw; flex: none; }
+.mg-sheets .mg-body { flex: 1; min-height: 0; padding: 0; margin: .6cqw 5cqw 1.6cqw; font-size: calc(1.72cqw * var(--fit)); line-height: 1.4; columns: 2; column-gap: 3.4cqw; column-fill: balance; }
+.mg-sheets .mg-body--wide { columns: auto; display: flex; flex-direction: column; justify-content: space-between; }
+.mg-sheets .mg-body--wide > * { flex: none; }
+.mg-sheets .mg-body--wide > .mg-pic { width: 60%; align-self: center; }
+.mg-sheets .mg-scroll { overflow: visible; }
+.mg-sheets .mg-cards--games { grid-template-columns: 1fr 1fr; gap: 1em 1.4em; }
+.mg-sheets .mg-cards--items { grid-template-columns: repeat(2, 1fr); }
+.mg-sheets .mg-cards--medals { grid-template-columns: repeat(2, 1fr); gap: .8em 1.4em; }
+.mg-sheets .mg-cards--postcards { grid-template-columns: 1fr 1fr; }
+.mg-sheets .mg-cards--fish { grid-template-columns: repeat(6, 1fr); }
+.mg-sheets .mg-page.mg-back { padding: 0; }
+.mg-sheets .mg-page :is(.mg-band, .mg-foot) { box-sizing: border-box; }
+
+/* A very wide screen: two pages side by side, as the magazine lies open. The cover is alone. */
+@media screen and (min-width: 1560px) {
+  .mg-sheets .mg-pages { max-width: none; width: min(1680px, 94vw); margin-inline: calc(50% - min(1680px, 94vw) / 2); grid-template-columns: 1fr 1fr; column-gap: 0; }
+  .mg-sheets .mg-cover { grid-column: 1 / -1; width: 50%; justify-self: center; }
+  .mg-sheets .mg-page:nth-child(even)::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 3cqw; background: linear-gradient(to left, rgb(0 0 0 / .22), transparent); pointer-events: none; }
+  [dir="rtl"] .mg-page:nth-child(even)::after { background: linear-gradient(to right, rgb(0 0 0 / .22), transparent); }
+}
+
+/* Paper: only the magazine, a page a sheet, colours kept. */
+@page { size: 8.5in 11in; margin: 0; }
+@media print {
+  html, body { background: #fff; margin: 0; padding: 0; }
+  body > :not(.wrap), .wrap > :not(.mg), .mg > :not(.mg-pages), .page-loader { display: none !important; }
+  .wrap { max-width: none; margin: 0; padding: 0; }
+  .mg { padding: 0; }
+  .mg-pages { display: block; max-width: none; width: 8.5in; margin: 0; }
+  .mg-page { width: 8.5in; height: 10.99in; aspect-ratio: auto !important; box-shadow: none; break-after: page; break-inside: avoid; }
+  .mg-page:last-child { break-after: auto; }
+  .mg-page, .mg-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

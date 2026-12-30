@@ -220,6 +220,15 @@ Every website page opens behind a full-screen cover: a pixel-art sprite under a 
 - **Words from the game read as in the game:** each one (a fish's name and lore, a place, a water kind, a mini-game's hint) is its own element with exactly the game's English. After the page changes, run `python3 tools/i18n.py from-game`: it fills those segments from `game/i18n/<lang>.po`. Only the page's own words and names the game doesn't show (the water regions) go through the usual `todo` / `apply`.
 - A new fish, place or mini-game shows up by itself. Run `sync_site.py`, then `i18n.py from-game`, and check the page at 1280 and 412 px and in Arabic.
 
+## Tight Lines, the magazine guide
+
+The game's guide in the style of the old game magazines (issue #1167; white paper chapter 10, "Tight Lines, the magazine guide"): a magazine whose pages turn in the game (home screen, under the Journal), a page on the website (`site/magazine.html`) and a PDF to print (`tight-lines.pdf`, made at deploy, not committed).
+- **One source:** `tools/site_parts/magazine.json` has the words; `tools/magazine.py` fills in the fish, mini-games, recipes, competitions and achievements from `game/data/`, and each `{token}` in a sentence from the path its `numbers` give. `python3 tools/sync_site.py` writes the page, the game's copy (`game/data/magazine.json`) and the pictures. Never edit those.
+- **When the game changes, the magazine does too, in the same PR.** `sync_site.py --check` (CI) stops on a new fish game without its line in `game_tips`, an achievement without its line in `achievement_tips` (a hidden one: a hint that spoils nothing), or anything without a picture or a page. What it can't see is a tip that's no longer true: when you change a rule, search `magazine.json` for it. Type a number that the data has as a `{token}`, never as digits.
+- **Pictures:** `python3 tools/magazine_shots.py` takes the mini-games' and medals' from the game (after a game's look changes, or for a new one); the scenes are put together from the game's art by `pictures` in the JSON, the illustrator's version first.
+- **After changing words:** `sync_site.py`, `game_pot.py`, `game_i18n.py build`; once translated, `i18n.py from-game` gives the website the game's wording. Look at the PDF (`python3 tools/magazine_pdf.py site --lang en`; it fails when a page's words don't fit its sheet: split the page) and at the game's pages (`tests/magazine_pages.tscn -- upright <folder>` under `xvfb-run`).
+- In the game: `Magazine` (the words), `MagazinePages` (how each kind of block looks) and `magazine_screen.gd` (cutting pages into leaves and turning them).
+
 ## Stats for nerds (debug page)
 
 Settings (the gear, top right of every page) › **DEBUG** opens `site/debug/`: a terminal that types out build, game, browser, network and page-speed facts. Nothing is saved or sent; it only asks the site for `stats.json` (privacy paragraph in `PRIVACY.md`, which also feeds `site/privacy.html`).
@@ -358,6 +367,7 @@ godot --headless --path game res://tests/pad_after_fight.tscn               # a 
 godot --headless --path game res://tests/town_zoom.tscn                     # the zoom into his town and out of it: it starts and lands exactly on each screen, a press ends it, none with Reduce flashing and motion; look for TOWN ZOOM OK
 godot --headless --path game res://tests/pad_map.tscn                       # a controller on the world map: it starts in his town's panel, B goes back there and so does the map, a panel over it has the stick, one place a push of the stick (issues #1057, #1058, #1061, #1065 to #1067); look for PAD MAP OK
 godot --headless --path game res://tests/town_strip.tscn                    # choosing a town on the world map: the strip and its big picture, L2/R2, Y, A held to travel, B, touch, the keyboard (issue #1118); look for TOWN STRIP OK
+godot --headless --path game res://tests/magazine_pages.tscn                # Tight Lines, the magazine guide: every page fits its leaf, and they turn with a finger, a mouse, a controller and keys, and the other way in Arabic (issue #1167); look for MAGAZINE PAGES OK (-- upright, wide or rest: one part)
 godot --headless --path game res://tests/map_camera.tscn                    # the world map while towns are picked, frame by frame: the strip has its height in every frame, the map follows the selection, fills its space and shows every town clear of the cards; look for MAP CAMERA OK
 godot --headless --path game res://tests/top_right.tscn                     # the stack below the header (the performance counter, the quests, the warnings), the map's top bar and the travel section's lines, at five sizes, in English and Arabic; look for TOP RIGHT OK (-- <folder> under xvfb-run saves pictures)
 godot --headless --path game res://tests/city_view.tscn                     # his town as a picture, with a controller, a finger and a mouse: picking, going in, back to the same door, the world map and round, no pin under a card (issue #1103); look for CITY VIEW OK
@@ -396,6 +406,8 @@ python3 tools/build_llms_full.py site                                   # after 
 python3 tools/build_stats.py site                                       # after the export: stats.json for the debug page
 python3 tools/check_fresh_deploy.py site                                # fake deploy: fresh page/script, offline (needs playwright + Chrome)
 python3 tools/sync_site.py                                              # after editing credits.json, PRIVACY.md, tools/site_parts/ or i18n/
+python3 tools/magazine_shots.py                                         # the magazine guide's pictures of the mini-games and medals, from the game (game/assets/magazine/), then sync_site.py (issue #1167; needs xvfb-run)
+python3 tools/magazine_pdf.py site                                      # the magazine guide as a PDF, printed from its page (site/tight-lines.pdf, and each translated page's after i18n.py build; --lang en: just the English one; needs playwright + Chrome)
 python3 tools/game_pot.py                                               # after changing game strings (tr()) or shown data
 python3 tools/game_i18n.py status                                       # the game's translations: what's left (todo / apply / build)
 python3 tools/game_fonts.py                                             # after new translations: cut the Noto fonts to the characters used (needs fonttools)

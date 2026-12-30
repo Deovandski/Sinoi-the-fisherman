@@ -41,6 +41,10 @@ and is rebuilt from:
                  from the repo (tech-specs.html, issue #314)
     field-guide  game/data/*.json and tools/site_parts/field_guide.json: every
                  fish, place and mini-game, built by tools/field_guide.py
+    magazine, magazine-intro
+                 tools/site_parts/magazine.json and game/data/*.json: Tight
+                 Lines, the magazine guide (tools/magazine.py). It also writes
+                 the game's copy, game/data/magazine.json, and the pictures
                  (field-guide.html, issue #431); each fish's picture is copied
                  into site/img/fish/ too
 Outside the pages it also writes "description" into the summary line of
@@ -64,12 +68,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flow_chart  # noqa: E402  (tools/flow_chart.py, the reusable FlowChart)
 import field_guide  # noqa: E402  (tools/field_guide.py, the Field guide page, issue #431)
 import hero_art  # noqa: E402  (tools/hero_art.py, the hero's art from the game's own, issue #652)
+import magazine  # noqa: E402  (tools/magazine.py, Tight Lines, the magazine guide, issue #1167)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 # Every page with shared pieces, and its {root}: the way back to site/.
 PAGES = {"index.html": "./", "privacy.html": "./", "terms.html": "./", "ai.html": "./", "history.html": "./", "tech-specs.html": "./",
-         "field-guide.html": "./", "saves.html": "./", "debug/index.html": "../"}
+         "field-guide.html": "./", "magazine.html": "./", "saves.html": "./", "debug/index.html": "../"}
 PARTS = ROOT / "tools/site_parts"
 
 
@@ -520,7 +525,8 @@ def piece_tech_specs() -> str:
 PIECES = {"loader": piece_loader, "header": piece_header, "footer": piece_footer, "install-app": piece_install_app, "support": piece_support,
           "soundtrack": piece_soundtrack,
           "privacy": piece_privacy, "terms": piece_terms, "ai": piece_ai, "description": piece_description, "hero": piece_hero, "screens": piece_screens,
-          "history": piece_history, "tech-specs": piece_tech_specs, "field-guide": field_guide.piece, "hero-scene": piece_hero_scene, "languages": None}
+          "history": piece_history, "tech-specs": piece_tech_specs, "field-guide": field_guide.piece,
+          "magazine-intro": magazine.intro, "magazine": magazine.piece, "hero-scene": piece_hero_scene, "languages": None}
 # The languages piece counts translated text on the pages as written, so it goes in a second pass.
 PASSES = [[n for n in PIECES if n != "languages"], ["languages"]]
 
@@ -586,6 +592,25 @@ def main() -> None:
             if not check:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(data)
+    # Tight Lines, the magazine (issue #1167): the game's copy, then the pictures, for the game and the website.
+    copy = magazine.game_copy()
+    if not magazine.COPY.exists() or magazine.COPY.read_text(encoding="utf-8") != copy:
+        stale.append(f"{magazine.COPY.relative_to(ROOT)}: the magazine")
+        if not check:
+            magazine.COPY.write_text(copy, encoding="utf-8")
+    wanted = set()
+    for dest, data in magazine.pictures():
+        wanted.add(dest)
+        if not dest.exists() or not field_guide.same_picture(dest.read_bytes(), data):
+            stale.append(f"{dest.relative_to(ROOT)}: picture")
+            if not check:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(data)
+    for old in sorted([*magazine.SITE_ART.glob("*.png"), *magazine.ART.glob("pic_*.png")]):
+        if old not in wanted:
+            stale.append(f"{old.relative_to(ROOT)}: no longer used")
+            if not check:
+                old.unlink()
     for item in stale:
         print(("out of date: " if check else "updated: ") + item)
     if check and stale:
