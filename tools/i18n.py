@@ -57,7 +57,7 @@ SITE_URL = "https://deovandski.github.io/Sinoi-the-fisherman/"
 # Languages in menu order (issue #2). Each needs i18n/<code>/meta.json.
 LANGUAGES = ["zh", "ja", "pt", "es", "ar", "ko", "ms", "th", "de", "vi", "it", "fr", "hi", "id"]
 # English pages that get translated copies. /play/ is the game itself (one copy only).
-PAGES = ["index.html", "privacy.html", "terms.html", "ai.html", "history.html", "tech-specs.html", "field-guide.html", "saves.html", "debug/index.html"]
+PAGES = ["index.html", "privacy.html", "terms.html", "ai.html", "history.html", "tech-specs.html", "field-guide.html", "magazine.html", "saves.html", "debug/index.html"]
 # Pages kept out of search: no language links for them.
 NOINDEX = {"debug/index.html"}
 
@@ -464,9 +464,11 @@ def cmd_from_game(a):
     CLAUDE.md). Only segments with no translation yet, and only plain text (no tags), are filled."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import game_i18n   # tools/game_i18n.py reads the game's .po files
+    import magazine    # the magazine's texts with their numbers put in (issue #1167)
     segs = inventory()
     for code in codes():
         game = {k: v for k, v in game_i18n.translations(code).items() if isinstance(v, str) and "\x00" not in k}
+        game = {**magazine.from_game(game), **game}
         st = load_store(code)
         items = []
         for h, seg in segs.items():

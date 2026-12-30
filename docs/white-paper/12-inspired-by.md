@@ -46,6 +46,7 @@ The research behind the game is done by both of us: Deovandski brings the games 
 | **FLO** (mobile) | A tick or a cross by the line, and a tapping hand when you're wrong: the touch standard's red arrow and green tick | [14](14-touch-standard.md) |
 | **WarioWare** | Microgames taught in seconds by a word and the picture: the intro card that shows the game instead of explaining it | [14](14-touch-standard.md) |
 | **Roblox's onboarding guide**, the **game accessibility guidelines** | Highlight where to look instead of describing it; no essential information by colour alone | [14](14-touch-standard.md) |
+| The old **Nintendo** magazines that guided players through a game (Deovandski, #1167: "tips and secrets, etc.") | Tight Lines, the magazine guide: its cover, the coloured page headers, the tip and secret boxes, the letters, and how to earn every achievement; ours has its own words and pictures | [10](10-main-loop.md#tight-lines-the-magazine-guide-built-1167) |
 
 ## What we chose not to be
 

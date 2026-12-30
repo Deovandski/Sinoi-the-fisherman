@@ -47,6 +47,7 @@
       {"icon": "📜", "title": "History numbers", "text": "for the version being built now", "code": "site_history.py"},
       {"icon": "🤖", "title": "Text for AI readers", "code": "build_llms_full.py"},
       {"icon": "🌐", "title": "The translated sites", "code": "i18n.py build site"},
+      { "icon": "📰", "title": "Print the magazine", "text": "the guide as a PDF, in every language it's offered in", "code": "magazine_pdf.py site" },
       {"kind": "store", "icon": "📊", "title": "stats.json", "text": "facts about this build, for Stats for nerds", "code": "build_stats.py"},
       {"kind": "decision", "title": "Main, and all green?", "branches": [
        {"label": "Yes", "steps": [{"kind": "end", "title": "Deployed", "text": "live on GitHub Pages"}]},
@@ -116,7 +117,8 @@
     }},
     {"p": "The game is a loop: better gear, better fish, more balls, more gear. Everything that loop runs on is data. A fish says where and when it bites (place, season, day or night) and how it fights; a place says what it costs to reach and what its market pays. Fish come from the #HusbandOutWorld World Lore, with Deo as their creator, and the series wins over anything written here."},
     {"p": "The game keeps its own calendar and clock, moved by playing (fishing and travelling), never by the real clock. There's no idle progress, no offline earnings and no energy that comes back by waiting: energy is spent and restored by playing."},
-    {"p": "The website's <a href=\"{root}field-guide.html\">Field guide</a> reads the same files: every fish, place and mini-game on it comes straight from them, so it can't drift from the game (issue #431). Its words from the game take the game's own translations."}
+    {"p": "The website's <a href=\"{root}field-guide.html\">Field guide</a> reads the same files: every fish, place and mini-game on it comes straight from them, so it can't drift from the game (issue #431). Its words from the game take the game's own translations."},
+    { "p": "So does <a href=\"{root}magazine.html\">Tight Lines</a>, the magazine guide. Its words are written once, the numbers in them come from the game's data, and three things are made from it: the page, the PDF to print and the magazine whose pages turn in the game (issue #1167). A mini-game or an achievement without its place in it stops the checks." }
    ]
   },
   {

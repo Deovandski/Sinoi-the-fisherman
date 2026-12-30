@@ -97,6 +97,22 @@ func _build() -> void:
 		JournalBack.scene = "res://scenes/main.tscn"
 		get_tree().change_scene_to_file("res://scenes/journal.tscn"))
 	_column.add_child(journal)
+	# Tight Lines, the magazine guide, under the Journal (issue #1167).
+	var magazine := Button.new()
+	magazine.icon = HudIcons.icon("magazine")
+	magazine.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	magazine.tooltip_text = tr("The magazine guide")
+	magazine.accessibility_name = tr("The magazine guide")
+	magazine.focus_mode = Control.FOCUS_NONE
+	magazine.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	magazine.offset_left = 2
+	magazine.offset_right = 23
+	magazine.offset_top = 36
+	magazine.offset_bottom = 51
+	magazine.pressed.connect(func():
+		Sound.play("ui_tap")
+		get_tree().change_scene_to_file("res://scenes/magazine.tscn"))
+	_column.add_child(magazine)
 
 	# Settings, top right (issue #91): the music and sound effects volumes.
 	var gear := SettingsGear.new()

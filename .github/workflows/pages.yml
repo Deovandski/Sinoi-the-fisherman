@@ -235,6 +235,10 @@ jobs:
           ~/godot/godot --headless --path game res://tests/town_strip.tscn 2>&1 | tee /tmp/townstrip.log
           ! grep -q "SCRIPT ERROR" /tmp/townstrip.log
           grep -q "TOWN STRIP OK" /tmp/townstrip.log
+          # Tight Lines, the magazine guide: every page fits, and they turn with a finger, a mouse, a controller, keys (#1167).
+          ~/godot/godot --headless --path game res://tests/magazine_pages.tscn 2>&1 | tee /tmp/magazine.log
+          ! grep -q "SCRIPT ERROR" /tmp/magazine.log
+          grep -q "MAGAZINE PAGES OK" /tmp/magazine.log
           # The map while towns are picked, frame by frame: the strip never covers it, it follows, and fills its space.
           ~/godot/godot --headless --path game res://tests/map_camera.tscn 2>&1 | tee /tmp/mapcamera.log
           ! grep -q "SCRIPT ERROR" /tmp/mapcamera.log
@@ -389,6 +393,13 @@ jobs:
           python3 tools/i18n.py build site
           python3 tools/i18n.py status
           for c in zh ja pt es ar ko; do test -s "site/$c/index.html" || { echo "::warning::no $c pages"; }; done
+
+      # Tight Lines, the magazine guide (#1167): printed from its page, in English and in every language the page
+      # is offered in. It fails when a page's text no longer fits its sheet at a size people can read.
+      - name: The magazine as a PDF (site/tight-lines.pdf, site/<lang>/tight-lines.pdf)
+        run: |
+          python3 tools/magazine_pdf.py site
+          test -s site/tight-lines.pdf || { echo "::error::missing site/tight-lines.pdf"; exit 1; }
 
       - name: Build stats.json (Stats for nerds, site/debug/)
         run: |

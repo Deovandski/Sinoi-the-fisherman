@@ -23,6 +23,8 @@ build/
 site/play/
 site/manifest.webmanifest
 site/llms-full.txt
+# Tight Lines as a PDF, printed from the magazine page at deploy time (tools/magazine_pdf.py, issue #1167)
+site/tight-lines.pdf
 # Build facts for the Stats for nerds page (tools/build_stats.py), written per build
 site/stats.json
 # Translated pages, written at deploy time by tools/i18n.py build (the translations live in i18n/)
