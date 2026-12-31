@@ -300,11 +300,14 @@ func place(i: int, font_size: int) -> Dictionary:
 	var over := way(i).y < -0.5
 	var priced: bool = options[i].has("price")
 	var pic_wide := maxf((_slots[i].get_node("Picture") as Control).size.x, 12.0) if priced else 12.0
+	var line_tall := font_size + 2.0
+	if FitLabel._no_spaces_script(words.text):   # Chinese, Japanese and Thai letters stand taller
+		line_tall = maxf(line_tall, ceilf(font.get_multiline_string_size(words.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).y))
 	var out := {}
 	for lines in range(1, 4 if font_size == FitLabel.MIN_SIZE else 3):
 		var need := wrapped(words.text, font, font_size, lines)
 		var good := need + 8.0   # off the border on both sides, where there's room for it
-		var tall := (font_size + 2.0) * lines
+		var tall := line_tall * lines
 		var pic := Vector2(pic_wide, 13.0 if lines < 3 or priced else 10.0)
 		var widest := -1.0
 		var nearest := INF
