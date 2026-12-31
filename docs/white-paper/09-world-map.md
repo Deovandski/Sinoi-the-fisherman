@@ -320,7 +320,7 @@ Issue [#1179](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1179). De
 ![Forway with people and wagons in its streets and the guard on a Big Winga over the palace](img/2026-12-31-town-streets.png)
 
 - **People** walk the streets and stop here and there. A larger town has more of them: 70 in Sanbi, 4 in a village. At night most are at home.
-- **Traders** come in by a road with a wagon and an Egua, or over the water by boat, stop for a while and leave again. None sets out at night.
+- **Traders** come in by a road with a wagon and an Egua, or over the water by boat, stop for a while and leave again. They only use a pier or a street there is a way out from. None sets out at night.
 - **Wingas** with mail land at an embassy and leave it, most of them at Sunnulow, when the day's mail flies. A guard on a Big Winga circles over each embassy. In a town on a road without an embassy, one flies over now and then. They never cross the open sea, and none flies inside Sundeath's mountain.
 - **They come from Vraki Atlas**, which has the same people on its own town maps: its `life/` folder says how many there are, how fast they go and when the Wingas fly, and has their pictures. `tools/city_life.py` copies that into `game/data/city_life.json` and `game/assets/placeholder/characters/street_*.png`, never edited by hand.
 - **Only to look at:** nobody there can be talked to, and nothing is saved. Who is where is different every time, as all scenery is.
