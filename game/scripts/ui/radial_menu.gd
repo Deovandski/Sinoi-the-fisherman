@@ -301,7 +301,7 @@ func place(i: int, font_size: int) -> Dictionary:
 	var priced: bool = options[i].has("price")
 	var pic_wide := maxf((_slots[i].get_node("Picture") as Control).size.x, 12.0) if priced else 12.0
 	var line_tall := font_size + 2.0
-	if FitLabel._no_spaces_script(words.text):   # Chinese, Japanese and Thai letters stand taller
+	if _tall_script(words.text):
 		line_tall = maxf(line_tall, ceilf(font.get_multiline_string_size(words.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).y))
 	var out := {}
 	for lines in range(1, 4 if font_size == FitLabel.MIN_SIZE else 3):
@@ -337,6 +337,16 @@ func place(i: int, font_size: int) -> Dictionary:
 		if out.get("fits", false):
 			return out
 	return out if not out.is_empty() else {"fits": false, "name": Rect2(mid - Vector2(20, 0), Vector2(40, 8)), "picture": mid - Vector2(0, 7)}
+
+
+## Written in a script whose letters stand taller than Latin ones (its Noto
+## font's do): Arabic, Hindi, Thai, Chinese, Japanese, Korean.
+static func _tall_script(text: String) -> bool:
+	for i in text.length():
+		var c := text.unicode_at(i)
+		if c >= 0x0600 and c < 0x1E00 or c >= 0x2E80:
+			return true
+	return false
 
 
 ## The narrowest `text` can be on so many lines (measured once: a wheel asks
