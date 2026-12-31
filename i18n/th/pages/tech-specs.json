@@ -275,10 +275,6 @@
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "ข้อความทุกชิ้นพอดีกับโทรศัพท์ที่แคบที่สุดในทุกภาษา ย่อหน้าจะขึ้นบรรทัดใหม่ หัวเรื่องหรือบรรทัดสถานะจะย่อลงทีละขนาดแล้วจึงขึ้นบรรทัดใหม่ คำบนปุ่มจะขึ้นบรรทัดใหม่และปุ่มจะสูงขึ้น ปุ่มที่เรียงกันจะลงไปบรรทัดที่สอง และเงินในประโยคจะขึ้นบรรทัดใหม่ไปพร้อมเหรียญ ไม่มีอะไรถูกตัด และไม่มีอะไรจบด้วย \"...\" มีเทสต์ที่เปิดทุกหน้าจอและป๊อปอัปของมันในทุกภาษาที่ความกว้างแคบที่สุด และทำให้บิลด์ล้มเหลวเมื่อข้อความล้นออกนอกจอหรือถูกตัด เหตุผล: บนโทรศัพท์ที่ใช้ภาษาโปรตุเกส Deo กับพ่อของเขาเจอข้อความที่ถูกตัดและล้นขอบจอ และการเผื่อที่ไว้ให้ข้อความที่ยาวกว่าภาษาอังกฤษ 30% ก็ไม่พอ"
  },
- "5e5ea7507270": {
-  "en": "another workflow compares the two several times a day and opens one pull request",
-  "t": "อีกเวิร์กโฟลว์หนึ่งเทียบทั้งสองที่วันละหลายครั้งและเปิดพูลรีเควสต์เดียว"
- },
  "5ef669455d31": {
   "en": "Fixed first",
   "t": "แก้ก่อน"
@@ -290,6 +286,10 @@
  "63f34dd21172": {
   "en": "Older",
   "t": "เก่ากว่า"
+ },
+ "63f4c357256f": {
+  "en": "the guide as a PDF, in every language it's offered in",
+  "t": "คู่มือเป็น PDF ในทุกภาษาที่มีให้"
  },
  "63fce01a2c9b": {
   "en": "One store per language",
@@ -379,6 +379,10 @@
   "en": "From 180 pixels wide to your screen",
   "t": "จากกว้าง 180 พิกเซลสู่หน้าจอของคุณ"
  },
+ "73f9f9689cb8": {
+  "en": "another workflow compares the two once a day and opens one pull request",
+  "t": "อีกเวิร์กโฟลว์หนึ่งเทียบทั้งสองที่วันละครั้งและเปิดพูลรีเควสต์เดียว"
+ },
  "74868e51645f": {
   "en": "Where is it?",
   "t": "อยู่ที่ไหน?"
@@ -418,6 +422,10 @@
  "81e038fb22a6": {
   "en": "+ merged pull requests",
   "t": "+ พูลรีเควสต์ที่เมิร์จแล้ว"
+ },
+ "85ba00d6ea2a": {
+  "en": "Ask GitHub for the site's address",
+  "t": "ถาม GitHub ว่าเว็บไซต์อยู่ที่ไหน"
  },
  "868370906a7d": {
   "en": "a new fish is written into the series first",
@@ -635,6 +643,10 @@
   "en": "Deo plays it",
   "t": "Deo ลองเล่น"
  },
+ "be54f57692da": {
+  "en": "So does <a href=\"~/magazine.html\">Tight Lines</a>, the magazine guide. Its words are written once, the numbers in them come from the game's data, and three things are made from it: the page, the PDF to print and the magazine whose pages turn in the game (issue #1167). A mini-game or an achievement without its place in it stops the checks.",
+  "t": "<a href=\"~/magazine.html\">Tight Lines</a> นิตยสารคู่มือ ก็เช่นกัน ข้อความเขียนครั้งเดียว ตัวเลขในนั้นมาจากข้อมูลของเกม และนำไปทำเป็นสามอย่าง: หน้าเว็บ PDF สำหรับพิมพ์ และนิตยสารที่พลิกหน้าได้ในเกม (issue #1167) ถ้ามินิเกมหรือความสำเร็จไหนไม่มีที่อยู่ในนั้น การตรวจสอบจะหยุด"
+ },
  "be8899b3eb1a": {
   "en": "Deo plays it and merges",
   "t": "Deo ลองเล่นแล้วเมิร์จ"
@@ -675,6 +687,10 @@
   "en": "Changing something that shows up in two places",
   "t": "เปลี่ยนสิ่งที่ปรากฏในสองที่"
  },
+ "c5ce8f13ad64": {
+  "en": "the pages, the game's links and the sitemap are built with the address the site really has",
+  "t": "หน้าเว็บ ลิงก์ของเกม และแผนผังเว็บไซต์ สร้างด้วยที่อยู่จริงของเว็บไซต์"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "รายการสเปก"
@@ -714,6 +730,10 @@
  "d03745399237": {
   "en": "Tech Specs — Sinoi the Fisherman",
   "t": "สเปกทางเทคนิค — Sinoi the Fisherman"
+ },
+ "d0420703b2ce": {
+  "en": "Print the magazine",
+  "t": "พิมพ์นิตยสาร"
  },
  "d156fc499e86": {
   "en": "messages.pot, then one .po per language",

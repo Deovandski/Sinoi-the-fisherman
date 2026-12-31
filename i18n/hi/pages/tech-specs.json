@@ -275,10 +275,6 @@
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "हर भाषा में हर पाठ सबसे सँकरे फ़ोन में समा जाता है। अनुच्छेद अगली पंक्ति में चला जाता है; शीर्षक या स्टेटस लाइन पहले एक साइज़ छोटी होती है, फिर अगली पंक्ति में जाती है; बटन के शब्द अगली पंक्ति में जाते हैं और बटन लंबा हो जाता है; बटनों की कतार दूसरी पंक्ति में चली जाती है; और वाक्य में पैसा अपने सिक्कों के साथ अगली पंक्ति में जाता है। कुछ भी कटता नहीं और कुछ भी \"...\" पर ख़त्म नहीं होता। एक टेस्ट हर भाषा में, सबसे सँकरी चौड़ाई पर हर स्क्रीन और उसके पॉप-अप खोलता है, और जब कोई पाठ स्क्रीन से बाहर जाए या कट जाए तो बिल्ड फ़ेल कर देता है। क्यों: पुर्तगाली में चलते फ़ोनों पर Deo और उनके पिता को कटा हुआ पाठ और किनारे से बाहर जाता पाठ मिला, और अंग्रेज़ी से 30% लंबे पाठ के लिए जगह छोड़ना काफ़ी नहीं था।"
  },
- "5e5ea7507270": {
-  "en": "another workflow compares the two several times a day and opens one pull request",
-  "t": "दूसरा वर्कफ़्लो दिन में कई बार दोनों की तुलना करता है और एक ही पुल रिक्वेस्ट खोलता है"
- },
  "5ef669455d31": {
   "en": "Fixed first",
   "t": "पहले ठीक"
@@ -290,6 +286,10 @@
  "63f34dd21172": {
   "en": "Older",
   "t": "पुराना"
+ },
+ "63f4c357256f": {
+  "en": "the guide as a PDF, in every language it's offered in",
+  "t": "गाइड PDF में, हर उस भाषा में जिसमें वह मिलती है"
  },
  "63fce01a2c9b": {
   "en": "One store per language",
@@ -379,6 +379,10 @@
   "en": "From 180 pixels wide to your screen",
   "t": "180 पिक्सेल चौड़ाई से आपकी स्क्रीन तक"
  },
+ "73f9f9689cb8": {
+  "en": "another workflow compares the two once a day and opens one pull request",
+  "t": "दूसरा वर्कफ़्लो दिन में एक बार दोनों की तुलना करता है और एक ही पुल रिक्वेस्ट खोलता है"
+ },
  "74868e51645f": {
   "en": "Where is it?",
   "t": "यह कहाँ है?"
@@ -418,6 +422,10 @@
  "81e038fb22a6": {
   "en": "+ merged pull requests",
   "t": "+ मर्ज हुई पुल रिक्वेस्ट"
+ },
+ "85ba00d6ea2a": {
+  "en": "Ask GitHub for the site's address",
+  "t": "GitHub से साइट का पता पूछना"
  },
  "868370906a7d": {
   "en": "a new fish is written into the series first",
@@ -635,6 +643,10 @@
   "en": "Deo plays it",
   "t": "Deo खेलते हैं"
  },
+ "be54f57692da": {
+  "en": "So does <a href=\"~/magazine.html\">Tight Lines</a>, the magazine guide. Its words are written once, the numbers in them come from the game's data, and three things are made from it: the page, the PDF to print and the magazine whose pages turn in the game (issue #1167). A mini-game or an achievement without its place in it stops the checks.",
+  "t": "गाइड पत्रिका <a href=\"~/magazine.html\">Tight Lines</a> भी ऐसी ही है। इसके शब्द एक बार लिखे जाते हैं, इसकी संख्याएँ गेम के डेटा से आती हैं, और इससे तीन चीज़ें बनती हैं: पन्ना, छापने का PDF और वह पत्रिका जिसके पन्ने गेम में पलटते हैं (issue #1167)। जिस मिनी-गेम या उपलब्धि की इसमें जगह न हो, वह जाँच रोक देती है।"
+ },
  "be8899b3eb1a": {
   "en": "Deo plays it and merges",
   "t": "Deo खेलकर मर्ज करते हैं"
@@ -675,6 +687,10 @@
   "en": "Changing something that shows up in two places",
   "t": "दो जगह दिखने वाली चीज़ बदलना"
  },
+ "c5ce8f13ad64": {
+  "en": "the pages, the game's links and the sitemap are built with the address the site really has",
+  "t": "पन्ने, गेम के लिंक और साइटमैप उसी पते से बनते हैं जो साइट का असल में है"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "विवरण सूची"
@@ -714,6 +730,10 @@
  "d03745399237": {
   "en": "Tech Specs — Sinoi the Fisherman",
   "t": "तकनीकी विवरण — Sinoi the Fisherman"
+ },
+ "d0420703b2ce": {
+  "en": "Print the magazine",
+  "t": "पत्रिका छापें"
  },
  "d156fc499e86": {
   "en": "messages.pot, then one .po per language",

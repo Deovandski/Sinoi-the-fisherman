@@ -275,10 +275,6 @@
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "每段文字在每种语言里都能放进最窄的手机。段落会换行；标题或状态行先缩小一号字，再换行；按钮的文字换行，按钮随之变高；一排按钮会排到第二行；句子里的钱连同硬币一起换行。没有文字被截断，也没有文字以“...”结尾。一个测试会在每种语言、最窄的宽度下打开每个界面和它的弹窗，只要有文字跑出屏幕或被截断，构建就失败。原因：Deo 和他父亲在手机上用葡萄牙语玩时，发现文字被截断、跑出屏幕边缘，而给比英语长 30% 的文字留空间并不够。"
  },
- "5e5ea7507270": {
-  "en": "another workflow compares the two several times a day and opens one pull request",
-  "t": "另一个工作流每天比较两边好几次，并开一个拉取请求"
- },
  "5ef669455d31": {
   "en": "Fixed first",
   "t": "先修好"
@@ -290,6 +286,10 @@
  "63f34dd21172": {
   "en": "Older",
   "t": "更旧"
+ },
+ "63f4c357256f": {
+  "en": "the guide as a PDF, in every language it's offered in",
+  "t": "攻略的 PDF，提供攻略的每种语言都有"
  },
  "63fce01a2c9b": {
   "en": "One store per language",
@@ -379,6 +379,10 @@
   "en": "From 180 pixels wide to your screen",
   "t": "从 180 像素宽到你的屏幕"
  },
+ "73f9f9689cb8": {
+  "en": "another workflow compares the two once a day and opens one pull request",
+  "t": "另一个工作流每天比较两边一次，并开一个拉取请求"
+ },
  "74868e51645f": {
   "en": "Where is it?",
   "t": "它在哪里？"
@@ -418,6 +422,10 @@
  "81e038fb22a6": {
   "en": "+ merged pull requests",
   "t": "+ 已合并的拉取请求"
+ },
+ "85ba00d6ea2a": {
+  "en": "Ask GitHub for the site's address",
+  "t": "向 GitHub 询问网站的地址"
  },
  "868370906a7d": {
   "en": "a new fish is written into the series first",
@@ -635,6 +643,10 @@
   "en": "Deo plays it",
   "t": "Deo 试玩"
  },
+ "be54f57692da": {
+  "en": "So does <a href=\"~/magazine.html\">Tight Lines</a>, the magazine guide. Its words are written once, the numbers in them come from the game's data, and three things are made from it: the page, the PDF to print and the magazine whose pages turn in the game (issue #1167). A mini-game or an achievement without its place in it stops the checks.",
+  "t": "<a href=\"~/magazine.html\">Tight Lines</a> 杂志攻略也一样。它的文字只写一次，里面的数字来自游戏的数据，并由它做成三样东西：网页、可打印的 PDF，以及在游戏里翻页的杂志（issue #1167）。哪个小游戏或成就在里面没有位置，检查就会停下。"
+ },
  "be8899b3eb1a": {
   "en": "Deo plays it and merges",
   "t": "Deo 试玩后合并"
@@ -675,6 +687,10 @@
   "en": "Changing something that shows up in two places",
   "t": "修改出现在两处的东西"
  },
+ "c5ce8f13ad64": {
+  "en": "the pages, the game's links and the sitemap are built with the address the site really has",
+  "t": "页面、游戏里的链接和站点地图，都用网站真正的地址来构建"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "规格清单"
@@ -714,6 +730,10 @@
  "d03745399237": {
   "en": "Tech Specs — Sinoi the Fisherman",
   "t": "技术规格 — Sinoi the Fisherman"
+ },
+ "d0420703b2ce": {
+  "en": "Print the magazine",
+  "t": "打印杂志"
  },
  "d156fc499e86": {
   "en": "messages.pot, then one .po per language",
