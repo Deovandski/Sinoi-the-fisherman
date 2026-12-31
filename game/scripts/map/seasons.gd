@@ -10,8 +10,8 @@ extends RefCounted
 ##   Seasons.icon("winter")     # a 9x9 icon (a snowflake)
 ##   Seasons.bite("winter", fish)  # how often it bites then (0: not at all)
 ##
-## The seasons also change which fish bite (fish.json "seasons") and the
-## weather's odds (weather.json "seasons", snow in winter): issue #160.
+## The seasons also change which fish bite (fish.json "seasons"): issue #160.
+## The weather follows them by itself (Weather).
 
 const ALL := ["spring", "summer", "fall", "winter"]
 

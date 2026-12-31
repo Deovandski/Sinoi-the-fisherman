@@ -111,7 +111,7 @@ From the [world map](https://github.com/Deovandski/HusbandOutWorld/blob/main/Leg
 - **Weather that comes with a place** goes in `spots.json` `always`:
   - The Boiling Lake always steams (`steam`, drawn by `WeatherOverlay`: warm puffs that rise and fade; not a weather of its own).
   - Old Fuhrair always snows.
-  - Waterfall rains more than anywhere (`weather.json` `places`).
+  - Waterfall rains more than anywhere (its climate in Vraki's shared weather).
 - **Seasons:** the warm places (the islands and Sundeath) get no snow in winter, like Endlessfog.
 - **For MorningSaph:** every one is a placeholder at the final size and layers. Drawing over them keeps the names (`spots/<spot>/bg_<spot>_<layer>.png`).
 - **Lights in Dev Mode › Background & Day/Night Cycle.** Every background in the scenery picker has a light. Deo: "add a yellow light on all these backgrounds. They will become green when the illustrator finishes overriding them." It is yellow while it's a placeholder or her work in progress, and green once her final version is marked `done` in `asset_status.json` (`AssetStatus.light()`).

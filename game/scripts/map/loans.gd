@@ -354,7 +354,8 @@ static func yes_chance(save: Dictionary, region: String) -> float:
 
 ## Sends a drawing to a region's shark asking for more time (issue #399).
 ## The answer is settled now, from the day and how often he has asked, so
-## reloading changes nothing; it arrives after reply_days(). Returns the
+## reloading changes nothing; it arrives after reply_days(), later when storms
+## hold the Winga up (issue #1173). Returns the
 ## plea, or {} if he can't.
 static func send_plea(save: Dictionary, region: String, place: String) -> Dictionary:
 	if plea_blocked(save, region, place) != "":
@@ -363,7 +364,7 @@ static func send_plea(save: Dictionary, region: String, place: String) -> Dictio
 	var day := int(save.play.get("day", 1))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = ("plea|%d|%s|%d" % [day, region, times_asked(save, region)]).hash()
-	var p := {"sent": day, "arrives": day + reply_days(place, region, save), "ok": rng.randf() < yes_chance(save, region)}
+	var p := {"sent": day, "arrives": Winga.answer_lands(place, shark_home(region), day + Winga.wait(save, place, shark_home(region))), "ok": rng.randf() < yes_chance(save, region)}
 	var pleas: Dictionary = loans(save).get("pleas", {})
 	pleas[region] = p
 	loans(save).pleas = pleas

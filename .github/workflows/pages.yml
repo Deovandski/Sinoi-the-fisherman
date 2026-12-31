@@ -111,6 +111,8 @@ jobs:
           python3 tools/city_life.py --check
           # …and so are the days Winga mail takes between embassies (#1148).
           python3 tools/winga_days.py --check
+          # …and Vraki's weather, a copy of Vraki Atlas's (#1173): every place has its spot and climate.
+          python3 tools/shared_weather.py --check
           # Nothing is loaded from another site, every outside link is named in PRIVACY.md, and the code that
           # makes requests or opens links is as it was when last read (tools/outbound.json).
           python3 tools/check_outbound.py --config tools/outbound.json --check

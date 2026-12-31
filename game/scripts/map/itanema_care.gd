@@ -140,7 +140,7 @@ static func send(save: Dictionary, id: String, place: String) -> int:
 		return -1
 	save.pearls = int(save.get("pearls", 0)) - cost - post(place)
 	var today := int(save.get("play", {}).get("day", 1))
-	var arrives := today + Winga.days(place, HOME) + Winga.wait(save, place, HOME)
+	var arrives := Winga.lands(place, HOME, today + Winga.wait(save, place, HOME))
 	(state(save).mail as Array).append({"gift": id, "arrives": arrives})
 	_deliver(save, today)
 	return arrives
