@@ -105,7 +105,7 @@ The goods stall and the tavern have nobody drawn behind them yet, so their pictu
 
 ## The wheel
 
-Several things to do at one spot that isn't a shop open as a wheel around it: home, the craft bench and the beds. It began with the market, whose shops have had [buildings of their own](09-world-map.md#the-shops) since 2026-12-31, and what follows is how it was made for it. Deovandski, 2026-12-25, on the market: "it's going to pop up a radio style menu around that for the user to select What they want to do.... For reference,, see ark Survival Evolved. And how that menu works On both mouse and controller, and copycat that Because it works really well when there's tons of options."
+Several things to do at one spot open as a wheel around it: home, the craft bench, the beds, and related shops that stand together in a town of Sanbi's or Gandew's culture ([chapter 9](09-world-map.md#the-markets-of-each-region)). It began with the market, whose shops have had [buildings of their own](09-world-map.md#the-shops) since 2026-12-31, and what follows is how it was made for it. Deovandski, 2026-12-25, on the market: "it's going to pop up a radio style menu around that for the user to select What they want to do.... For reference,, see ark Survival Evolved. And how that menu works On both mouse and controller, and copycat that Because it works really well when there's tons of options."
 
 ![Sanbi's market as a wheel on a wide screen, until 2026-12-31](img/2026-12-26-market-wheel.png)
 
@@ -128,6 +128,7 @@ What was a tab is a slice, and taking it opens a dialog over the wheel with what
 
 | Place | Slices | In the middle |
 | --- | --- | --- |
+| Shops side by side | The shops of that group: the fishmonger, the Fishing Store and the Steen sellers of a Fish market | The fishmonger calling from his stall, or what the picked shop sells |
 | Home | Itanema, Tank, Shelf, Bed. X goes to bed from any of them | Itanema at play; the picked one's tank, shelf or bed |
 | Craft | Clean, For trips, Food, To sell, each with how many things he can make now. It starts on the first with one | What the picked one makes |
 | Sleep | Bed, Rest until dusk, Tavern. At home it's the beds at once, from Home's Bed | The room |

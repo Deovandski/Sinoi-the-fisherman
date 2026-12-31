@@ -2871,6 +2871,10 @@ msgstr "휴관: 오늘은 포데이, 쉬는 날이에요. 대사관은 내일 �
 msgid "Closes the game the way a crash would. Open it again and it offers to report the crash."
 msgstr "충돌처럼 게임을 종료해요. 다시 열면 충돌을 보고하라고 권해요."
 
+#. data/city_points.json: markets.groups.home (the button that shops side by side in a town share: the title over a wheel of them)
+msgid "Clothes and gifts"
+msgstr ""
+
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: plain words are translated, a coined one inside stays coined: write it as the glossary's landmarks do)
 msgid "Cloud Maker Camp"
 msgstr "구름 만드는 야영지"
@@ -4595,6 +4599,10 @@ msgstr "생선 내장 호스텔"
 msgid "Fish hold here!"
 msgstr "여기 물고기가 있다!"
 
+#. data/city_points.json: markets.groups.fish (the button that shops side by side in a town share: the title over a wheel of them)
+msgid "Fish market"
+msgstr ""
+
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
 msgstr "피시밀"
@@ -4795,6 +4803,10 @@ msgstr "등뼈를 따라가."
 
 msgid "Food"
 msgstr "음식"
+
+#. data/city_points.json: markets.groups.food (the button that shops side by side in a town share: the title over a wheel of them)
+msgid "Food market"
+msgstr ""
 
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
@@ -11435,6 +11447,9 @@ msgstr "쫓아내!"
 msgid "Shopping list"
 msgstr "장보기 목록"
 
+msgid "Shops side by side. Go in and pick one."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "The fish of Vraki"
 msgid "Shore"
 msgstr "물가"
@@ -14314,6 +14329,10 @@ msgstr "100칸을 여행하세요."
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "Travel 500 circles."
 msgstr "500칸을 여행하세요."
+
+#. data/city_points.json: markets.groups.road (the button that shops side by side in a town share: the title over a wheel of them)
+msgid "Travel market"
+msgstr ""
 
 #. data/intro_quests.json: steps.go_waterfall.text
 msgid "Travel up the road from Sanbi to Waterfall."

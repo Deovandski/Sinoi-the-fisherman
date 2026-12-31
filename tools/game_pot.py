@@ -144,6 +144,8 @@ def collect() -> dict:
     for sid, s in city.get("services", {}).items():
         add(po_escape(s["line"]), None, f"#. data/city_points.json: services.{sid}.line (what a spot of the town is for, on its card in the city view)")
         add(po_escape(s["go"]), None, f"#. data/city_points.json: services.{sid}.go (the button that goes in there)")
+    for g in city.get("markets", {}).get("groups", []):   # issue #1181
+        add(po_escape(g["name"]), None, f"#. data/city_points.json: markets.groups.{g['id']} (the button that shops side by side in a town share: the title over a wheel of them)")
     for who, why in city.get("access", {}).items():   # issue #1123
         if why:
             add(po_escape(why), None, f"#. data/city_points.json: access.{who} (on the card of a place Sinoi doesn't go into, instead of what it's for)")

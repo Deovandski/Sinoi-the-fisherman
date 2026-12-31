@@ -250,7 +250,7 @@ func _every_pin_shows() -> void:
 func _shop_doors() -> void:
 	_pad.use("pad")
 	for id in ["market", "fishmonger", "fishing_store", "camping", "steen", "eguas"]:
-		_new_game()
+		_new_game("Tolerideme")   # a square, and every shop by itself
 		await _open()
 		await _go(id)
 		await _press(JOY_BUTTON_A)
@@ -261,7 +261,7 @@ func _shop_doors() -> void:
 		_check(str(CityView.last.get("pin", "")) != "", "%s: and the town remembers its door (%s)" % [id, CityView.last])
 		Market.section = ""
 	for id in {"toys": ItanemaPanel, "gels": GelShopPanel, "goods": GoodsShopPanel, "styles": TailorMenu, "shark": SharkMenu}:
-		_new_game("Forway" if id == "styles" else "Sanbi")
+		_new_game("Sanbi" if id in ["goods", "shark"] else "Forway")
 		ItanemaCare.intro_seen(_sm.data)
 		await _open()
 		await _go(id)

@@ -47,6 +47,7 @@ var _tab := "place"
 static var _left_by := {}
 var _city: CityView        # the town he's in, over the map (chapter 9), while _in_city
 var _in_city := false
+var _over := 0             # shops and wheels open over it (_over_town)
 var _tracker_waits := false   # a town's card or pop-up has the tracker's room
 var _fishing: OverlayPanel # the docks' panel over the town: Where, Zone, When, Go fishing
 var _own_box: VBoxContainer   # the pop-up's own parts, while the docks' panel has their place
@@ -436,6 +437,8 @@ func _ready() -> void:
 		_lift_fade.call_deferred()
 	var sleep := SleepMenu.reopen   # a trip's end, or back from the tavern
 	SleepMenu.reopen = ""
+	var shops := MarketMenu.reopen   # back from a shop that shares its button
+	MarketMenu.reopen = {}
 	if HalfCruros.deliver(SaveManager.data):   # the guild's parcel, told in _news()
 		SaveManager.save_local()
 	# Forway's word on his loan: a notice, the guards, or the contract
@@ -460,6 +463,10 @@ func _ready() -> void:
 		(func():
 			open_sleep(sleep)
 			(TopPanel.find(get_tree()) as SleepMenu).closed.connect(func(): cards.call_deferred())).call_deferred()
+	elif not shops.is_empty() and city_on() and _city._index(str(shops.pin)) >= 0 and not DayLedger.due():
+		(func():
+			_open_shops(_city.pins[_city._index(str(shops.pin))], str(shops.shop))
+			(TopPanel.find(get_tree()) as MarketMenu).closed.connect(func(): cards.call_deferred())).call_deferred()
 	else:
 		cards.call()
 
@@ -1401,10 +1408,13 @@ func _pin_of(id: String) -> Callable:
 
 ## A shop (ShopCounter and the like) or a wheel (WheelMenu) is open over the
 ## town: its card steps aside, and every deal shows on the map behind it, his
-## energy, purse, warnings and backpack.
+## energy, purse, warnings and backpack. A shop may lie over a wheel (MarketMenu).
 func _over_town(shop: Control) -> void:
+	_over += 1
 	_city.hush(true)
-	shop.tree_exiting.connect(_city.hush.bind(false))
+	shop.tree_exiting.connect(func():
+		_over -= 1
+		_city.hush(_over > 0))
 	for deal in ["changed", "closed"].filter(func(s): return shop.has_signal(s)):
 		shop.connect(deal, func():
 			_refresh_status()
@@ -1425,6 +1435,11 @@ func _open_market(section := "") -> void:
 	Market.after_trip = false
 	Market.section = section
 	get_tree().change_scene_to_file("res://scenes/market.tscn")
+
+
+## The wheel of the shops that share `pin` (TownMarkets), on `shop`.
+func _open_shops(pin: Dictionary, shop := "") -> void:
+	_over_town(MarketMenu.open(self, _map.here, pin, _pin_of("shops"), open_service, shop))
 
 
 ## Where he sleeps (SleepMenu.go_to_bed), `start` the slice it starts on.
@@ -2054,6 +2069,8 @@ func _enter_pin(pin: Dictionary) -> void:
 		"inn":
 			SleepMenu.first = str(pin.tier)
 			open_service("inn")
+		"shops":
+			_open_shops(pin)
 		"embassy":
 			if str(pin.part) != "":
 				_open_desk(str(pin.part))

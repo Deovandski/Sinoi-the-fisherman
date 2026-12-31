@@ -5,7 +5,8 @@ extends Control
 ## "Basically turning the tabs into the radio system to better integrate into
 ## the city view"; white paper chapter 16, "The wheel"). A shop isn't one since
 ## 2026-12-31 ("move away from the radial selection on shops"): it has a building
-## of its own (TownShops) and a counter (ShopCounter). What used to be a tab
+## of its own (TownShops) and a counter (ShopCounter); only neighbours share a
+## wheel (MarketMenu). What used to be a tab
 ## is a slice, and taking it opens a dialog over the wheel (WheelDialog), a
 ## wheel of its own, or another place.
 ##
