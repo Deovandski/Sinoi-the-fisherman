@@ -1,17 +1,29 @@
 #!/usr/bin/env python3
 """Placeholder sound effects, synthesized (issue #74).
 
-    python3 tools/sound_gen.py            # writes game/assets/placeholder/sfx/*.ogg
+    python3 tools/sound_gen.py                      # writes game/assets/placeholder/sfx/*.ogg
+    python3 tools/sound_gen.py --list               # the names, and how long each one is
+    python3 tools/sound_gen.py coin bite --out DIR  # only these, into another folder
 
 Chiptune-style, like the pixel art: square, triangle and noise voices. Every
-sound is made from code and a fixed seed, so a rerun writes the same files.
-Needs ffmpeg with libvorbis (OGG keeps the web build small). Real recordings
-replace these: put them in game/assets/sfx/ with the same names.
+sound is made from code and a fixed seed, so a rerun gives the same sound (not
+the same bytes: ffmpeg numbers each Ogg stream at random, so git shows a rerun
+as changed; write only the ones you changed). Needs numpy, and ffmpeg with
+libvorbis (OGG keeps the web build small). Real recordings replace these: put
+them in game/assets/sfx/ with the same names.
+
+It runs on its own, outside this repository too (Vraki Atlas shares these
+sounds, Deovandski, 2026-12-31): copy this file and give --out. The Safe
+Fishing Prayer's three grooves also need game/data/prayer_beats.json (--beats);
+without it they're left out, and it says so. To add a sound, give it a name in
+sfx_all() from the voices below, and a line in the list of where every sound
+came from, game/assets/placeholder/sfx/README.md.
 
 It made placeholder music too, until Deovandski's own tracks (made with Suno,
 issue #182) took over: those live in game/assets/music/ and
 game/data/music.json, and nothing here makes music any more.
 """
+import argparse
 import json
 import os
 import random
@@ -23,6 +35,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SFX = os.path.join(ROOT, "game", "assets", "placeholder", "sfx")
+BEATS = os.path.join(ROOT, "game", "data", "prayer_beats.json")
 RATE = 32000
 
 
@@ -135,7 +148,8 @@ def write_ogg(path, data, volume=0.7):
 
 # --- Sound effects ---------------------------------------------------------------------
 
-def sfx_all():
+def sfx_all(beats=BEATS):
+    """Every sound by name, as samples. `beats`: prayer_beats.json, for the grooves."""
     s = {}
     # Interface.
     n = int(RATE * 0.05)
@@ -211,7 +225,7 @@ def sfx_all():
     back = (noise(0.1, 42, 0.5) * 0.6 + square(sweep(800, 250, 0.1), 0.1, 0.3) * 0.4) * env(int(RATE * 0.1), 0.005, 0.03, 0.7, 0.03)
     slide = (noise(0.4, 43, 0.7) * 0.4 + square(sweep(500, 60, 0.4), 0.4, 0.3) * 0.5) * fade(int(RATE * 0.4), 1.5)
     s["scratch"] = mix(fwd, at(back, 0.13, 0.25), at(slide, 0.26, 0.7))
-    s.update(prayer_drums())
+    s.update(prayer_drums(beats))
     return s
 
 
@@ -260,10 +274,11 @@ def groove(beat):
     return out * np.minimum((len(out) - np.arange(len(out))) / 200.0, 1.0)
 
 
-def prayer_drums():
-    with open(os.path.join(ROOT, "game", "data", "prayer_beats.json"), encoding="utf-8") as f:
-        beats = json.load(f)["beats"]
-    s = {b["groove"]: groove(b) for b in beats}
+def prayer_drums(path):
+    s = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            s = {b["groove"]: groove(b) for b in json.load(f)["beats"]}
     s["village_low"] = many(108, 0.42, 11)
     s["village_high"] = many(182, 0.3, 21)
     s["drum_low"] = drum(160, 0.3, 0.7, 31)
@@ -271,15 +286,32 @@ def prayer_drums():
     return s
 
 
-# --- Music ---------------------------------------------------------------------------
-
-
+# --- Writing them -------------------------------------------------------------------------
 
 def main():
-    os.makedirs(SFX, exist_ok=True)
-    for name, data in sfx_all().items():
-        write_ogg(os.path.join(SFX, name + ".ogg"), data, 0.7)
-        print("wrote sfx/%s.ogg (%.2f s)" % (name, len(data) / RATE))
+    ap = argparse.ArgumentParser(description="Makes the game's sound effects.")
+    ap.add_argument("names", nargs="*", help="only these sounds (all of them when left out)")
+    ap.add_argument("--out", help="the folder to write to (the game's own when left out)")
+    ap.add_argument("--beats", default=BEATS, help="prayer_beats.json, for the prayer's grooves")
+    ap.add_argument("--list", action="store_true", help="print the names and lengths, write nothing")
+    args = ap.parse_args()
+    if not os.path.exists(args.beats):
+        print("no %s: the prayer's grooves are left out" % args.beats)
+    sounds = sfx_all(args.beats)
+    unknown = [n for n in args.names if n not in sounds]
+    if unknown:
+        ap.error("no such sound: %s (see --list)" % ", ".join(unknown))
+    # A copy of this file outside the game has no folder of its own to write to.
+    if not args.list and args.out is None and not os.path.isdir(SFX):
+        ap.error("the game's sound folder isn't here: say where to write with --out")
+    out = args.out or SFX
+    for name in args.names or sounds:
+        seconds = len(sounds[name]) / RATE
+        if args.list:
+            print("%-14s %.2f s" % (name, seconds))
+            continue
+        write_ogg(os.path.join(out, name + ".ogg"), sounds[name], 0.7)
+        print("wrote %s.ogg (%.2f s)" % (name, seconds))
 
 
 if __name__ == "__main__":
