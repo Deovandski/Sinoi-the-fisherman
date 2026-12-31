@@ -19,7 +19,7 @@ This project is built with an AI assistant, **Claude** (by Anthropic), working u
 - The game's code and tests, the website and the build.
 - The research, and the drafts of the white paper and the illustrator brief.
 - The placeholder art and sound effects, made in code until the final versions arrive.
-- The website's translations, marked as AI-translated.
+- The translations of the game and the website.
 
 ### Made with AI by Deovandski
 
@@ -37,13 +37,13 @@ This project is built with an AI assistant, **Claude** (by Anthropic), working u
 - **The soundtrack is AI-generated, by Deovandski.** He makes all of the game's music with [Suno](https://suno.com/@deovandski), an AI music generator, and picks where each track plays.
 - **Bands are welcome to play it for real.** If your band wants to record a real-life version of one of the game's tracks, get in touch with Deovandski through [deovandski.com](https://deovandski.com/) and he'll share the song. He uses Suno because there's only so much he can do alone: the game is free, with no ads, and brings in no money, because its true purpose is to be a way into his world and the #HusbandOutWorld novels.
 - **The photos and series art on the game's Support us screen** are Deovandski's own photo and the series' illustration, not AI.
-- **Translations are AI-written.** The website's translations are written by Claude ahead of time, and every translated page says so in a banner.
+- **Translations are AI-written.** The translations of the game and the website are written by Claude ahead of time, and every translated page of the website says so in a banner.
 - **A human decides.** Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, **the series wins**: please open an issue.
 
 ## Attribution statement
 
 > **AI system:** Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026).
 > **Human contribution:** the world, lore and characters; the series art; the game concept, requirements and design decisions; the repository's architecture and system design; direction, playtesting and approval of the work; final art (illustrator).
-> **AI contribution:** market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations.
+> **AI contribution:** market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the translations of the game and the website.
 > **AI system (music):** Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026).
 > **Accountability:** Deovandski Skibinski Junior.
