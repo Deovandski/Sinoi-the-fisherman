@@ -43,7 +43,7 @@ ATLAS_RAW = "https://raw.githubusercontent.com/Deovandski/vraki-atlas/%s/danger/
 LORE_MAP = "https://raw.githubusercontent.com/Deovandski/HusbandOutWorld/main/content/world-map.json"
 FORMAT = 1
 CHANCES = {"encounter": "encounter", "sign": "omen", "legend": "legend", "find": "forage"}   # the Atlas's word: the game's
-PLAIN = ["kind", "good", "weight", "faction", "lore", "lands", "off_road"]   # the same in both
+PLAIN = ["kind", "good", "weight", "one_in", "faction", "lore", "lands", "off_road"]   # the same in both
 SAID = {"id", "name", "basis", "source"}
 PLACED = PLAIN + ["regions", "near", "road", "hash_bands"]   # what an event or a find gets from the Atlas
 SECTIONS = ["chances", "seasons", "danger", "ground"]
@@ -55,7 +55,7 @@ ABOUT = [
     "'chances': on one road circle, an encounter, else a sign ('omen'), else word of a legend, else a find by the road ('forage'). 'seasons': how much likelier an encounter is ('rate') and which kinds are ('kinds').",
     "'danger' › 'types': what a level does, 1 Low to 3 High for bandits and nature, band 1 Most to 5 Rarest for Hash: 'chance' to an encounter (the three averaged), 'weight' to how often its own kinds are the one met. 'kinds' says which kind goes by which; a faction's event always goes by the bandits, a 'good' one by none.",
     "'ground': a faction's event where it only reaches in ('reaches'), an animal or plant where the lore has it only 'also', how many circles are 'near' a town, how near a land counts as touched ('touch', used by tools/world_map.py), where no road goes ('off_road'), and the regions where nothing is placed by the lore ('off').",
-    "'events' and 'finds': the 'regions' whose table has it, the 'faction' whose ground it's on, the World Lore entries whose lands it's on ('lore'), its 'lands', the towns it keeps 'near', its one 'road', the 'hash_bands' it needs.",
+    "'events' and 'finds': the 'regions' whose table has it, the 'faction' whose ground it's on, the World Lore entries whose lands it's on ('lore'), its 'lands', the towns it keeps 'near', its one 'road', the 'hash_bands' it needs. 'one_in': somebody rare, met once in that many whole trips along the road, then half as often, a third (RoadEvents rolls their own dice for them, so their 'weight' isn't used here).",
 ]
 
 
