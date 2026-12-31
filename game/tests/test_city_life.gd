@@ -6,6 +6,7 @@ extends SceneTree
 ## - a larger town has more of them, a village a few, and nobody walks at Cruro or
 ##   inside an embassy;
 ## - traders come in and leave again by day, and none sets out at night;
+## - wherever a trader may stop, in every town, there's a way out again;
 ## - an embassy has its guard and its Wingas, more often at Sunnulow; another town
 ##   on a road sees one fly over; none flies inside Sundeath's mountain;
 ## - with Reduce flashing and motion everybody stands still;
@@ -25,6 +26,7 @@ func _run() -> void:
 	_test_ground()
 	_test_how_many()
 	_test_traders()
+	_test_ways_out()
 	_test_sky()
 	_test_calm()
 	_test_cost()
@@ -113,6 +115,23 @@ func _test_traders() -> void:
 			if w.look != "people" and life._spot(w).moves:
 				off.append(w.look))
 	_check(off.is_empty(), "at night no trader sets out (%s)" % [off.slice(0, 3)])
+
+
+func _test_ways_out() -> void:
+	for pair in _views():
+		var life := _life(pair[0], pair[1])
+		var stuck := []
+		for g in life._gates:
+			var grid := life._keel if g.boat else life._foot
+			var stops: Array = life._stops[g.part]
+			for i in range(0, stops.size(), 1 if g.boat else 25):   # every pier, and a street here and there
+				if stops[i] != g.cell and grid.get_id_path(stops[i], g.cell).is_empty():
+					stuck.append(stops[i])
+		_check(stuck.is_empty(), "%s: a way out from every stop (%s)" % [pair[1], stuck.slice(0, 4)])
+		_check(life.folk.all(func(w): return w.look == "people" or life._stops.has(w.part)), "%s: every trader has stops" % pair[1])
+		life.free()
+	# In Ganyrami's picture the river ends before the sea, so no boat gets to its piers.
+	_check(_count(_life("Ganyrami"), "boat") == 0 and _count(_life("Tastyleaf"), "boat") > 1, "no boat where none gets in, and Tastyleaf keeps its own")
 
 
 func _flown(life: CityLife, seconds: float) -> int:

@@ -58,7 +58,8 @@ var _next_winga := 0.0
 var _waits := ""                           # how often one comes: a key of WINGA_WAITS, "" for never
 var _streets: Array[Vector2i] = []
 var _moorings: Array[Vector2i] = []
-var _gates: Array[Dictionary] = []         # {"cell", "boat"}
+var _gates: Array[Dictionary] = []         # {"cell", "boat", "part"}
+var _stops := {}                           # a part of town (a gate's "part") -> where traders stop there
 var _foot: AStarGrid2D
 var _keel: AStarGrid2D
 var _sheets := {}
@@ -102,6 +103,7 @@ func _settle() -> void:
 	_streets = []
 	_moorings = []
 	_gates = []
+	_stops = {}
 	_foot = null
 	_keel = null
 	_waits = ""
@@ -155,19 +157,75 @@ func _gather_traders(v: Dictionary) -> void:
 			_keel = CityViews.lay(_view, KEEL)
 		var cell := _near(CityViews.vec(e.at), _keel if boat else _foot)
 		if cell.x >= 0:
-			_gates.append({"cell": cell, "boat": boat})
+			_gates.append({"cell": cell, "boat": boat, "part": -1})
+	_find_parts()
 	for look in ["wagon", "boat"]:
 		var ways := _gates.filter(func(g): return g.boat == (look == "boat"))
 		if ways.is_empty():
 			continue
 		for i in clampi(ceili(ways.size() / 2.0), 2 if look == "boat" else 1, TRADERS):
-			var who := _somebody(look, ways[i * 2 % ways.size()].cell)
+			var way: Dictionary = ways[i * 2 % ways.size()]
+			var who := _somebody(look, way.cell)
+			who.part = way.part
 			if i == 0 or _roll.randf() < 0.5:   # the first always, so there's something to see at once
 				who.cell = _stop(who)
 				who.path = PackedVector2Array([CityViews.spot(who.cell)])
 				who.inside = true
 				who.end = _roll.randf_range(1.0, 9.0)
 			folk.append(who)
+
+
+## What each way out of town leads to: a pier in a pond, or a street over the
+## river, is no stop for a trader who can't get there or away again. A way that
+## leads to no stop isn't used.
+func _find_parts() -> void:
+	for i in _gates.size():
+		var gate := _gates[i]
+		if int(gate.part) >= 0:
+			continue   # on the same water or ground as one before it
+		var grid := _keel if gate.boat else _foot
+		var wide := grid.region.size.x
+		var reach := _reach(gate.cell, grid)
+		for g in _gates.slice(i):
+			if g.boat == gate.boat and reach[g.cell.y * wide + g.cell.x] == 1:
+				g.part = i
+		_stops[i] = (_moorings if gate.boat else _streets).filter(func(c): return reach[c.y * wide + c.x] == 1)
+	_gates = _gates.filter(func(g): return not _stops[g.part].is_empty())
+
+
+## Every cell of a grid there's a way to from `from`: a 1 for each, row by row.
+static func _reach(from: Vector2i, grid: AStarGrid2D) -> PackedByteArray:
+	var wide := grid.region.size.x
+	var tall := grid.region.size.y
+	var out := PackedByteArray()
+	out.resize(wide * tall)
+	var next := PackedInt32Array([from.y * wide + from.x])
+	while not next.is_empty():
+		# The whole run of open cells on this row, then the starts of those above
+		# and below it.
+		var at := next[-1]
+		next.remove_at(next.size() - 1)
+		if out[at] == 1:
+			continue
+		var y := at / wide
+		var x := at % wide
+		while x > 0 and not grid.is_point_solid(Vector2i(x - 1, y)):
+			x -= 1
+		var above := false
+		var below := false
+		while x < wide and not grid.is_point_solid(Vector2i(x, y)):
+			var i := y * wide + x
+			out[i] = 1
+			var up := y > 0 and out[i - wide] == 0 and not grid.is_point_solid(Vector2i(x, y - 1))
+			if up and not above:
+				next.append(i - wide)
+			above = up
+			var down := y < tall - 1 and out[i + wide] == 0 and not grid.is_point_solid(Vector2i(x, y + 1))
+			if down and not below:
+				next.append(i + wide)
+			below = down
+			x += 1
+	return out
 
 
 func _somebody(look: String, cell: Vector2i) -> Dictionary:
@@ -195,13 +253,13 @@ func _street() -> Vector2i:
 ## Where a trader stops: a pier, or a street in the middle half of town, away
 ## from where the others stand or are going.
 func _stop(w: Dictionary) -> Vector2i:
-	var spots := _moorings if w.look == "boat" else _streets
+	var spots: Array = _stops[w.part]
 	var others := folk.filter(func(o): return o.look == w.look and not is_same(o, w)).map(func(o): return o.cell)
 	var middle := Rect2(Vector2.ZERO, Vector2(_foot.region.size)).grow_individual(-_foot.region.size.x / 4.0, -_foot.region.size.y / 4.0, -_foot.region.size.x / 4.0, -_foot.region.size.y / 4.0)
-	var best := spots[0]
+	var best: Vector2i = spots[0]
 	var most := -INF
 	for i in 24:
-		var c := spots[_roll.randi_range(0, spots.size() - 1)]
+		var c: Vector2i = spots[_roll.randi_range(0, spots.size() - 1)]
 		var worth := 0.0 if w.look == "boat" or middle.has_point(Vector2(c)) else -100.0
 		for o in others:
 			worth += minf(Vector2(c - o).length() - APART, 0.0)
@@ -244,7 +302,7 @@ func _go_on(w: Dictionary) -> void:
 		w.far = PackedFloat32Array([0.0])
 		return
 	elif w.inside:   # out again, by any way there is
-		var out := _gates.filter(func(g): return g.boat == (w.look == "boat"))
+		var out := _gates.filter(func(g): return g.part == w.part)
 		goal = out[_roll.randi_range(0, out.size() - 1)].cell
 		waits = _roll.randf_range(4.0, 16.0)   # the next one takes a while
 	else:
