@@ -23,7 +23,7 @@ msgstr "%.1f パール"
 
 #, c-format
 msgid "%.1f timehunks after sunrise"
-msgstr "日の出から%.1fタイムハンク"
+msgstr "日の出から%.1ftimehunk"
 
 msgid "1st place"
 msgstr "1位"
@@ -2267,7 +2267,7 @@ msgstr "ケーキを持ち帰ろう。そこから先、世界はきみのもの
 
 #. data/magazine.json: the magazine guide, page "Bait: pick your fish". Keep every {name} as it is: the game puts a number there
 msgid "Bring the shop its own ingredient and the gel costs only {gel_share}% of the price: Zanfuku Eyes for the Night-Sight, a Rakuja Vine for the Rakuja, Hotasol Glow for the Lure Glow."
-msgstr "店に材料を持ちこめば、ジェルは値段の{gel_share}%で済む：夜目のジェルにはザンフクの目、ラクジャのジェルにはラクジャのつる、ルアー光ジェルにはホタソルの光。"
+msgstr "店に材料を持ちこめば、ジェルは値段の{gel_share}%で済む：夜目のジェルにはザンフクの目、ラクジャのジェルにはラクジャのつる、ルアー・グロウ・ジェルにはホタソルの光。"
 
 #. data/intro_quests.json: steps.bring_cakes.title
 msgid "Bring them to Itanema"
@@ -2287,7 +2287,7 @@ msgstr "折れた拳"
 
 #. data/credits.json: support_text
 msgid "Brought to you by Deovandski, author of the #HusbandOutWorld series and CEO/Founder of Wizard Deo Solutions. Have fun! If you want to support me, buy the eBooks on Amazon, or host a West March D&D campaign using the World Lore."
-msgstr "提供：Deovandski（#HusbandOutWorld シリーズの作者、Wizard Deo Solutions の CEO／創業者）。楽しんでください！応援してくださる方は、Amazon で電子書籍を購入するか、世界観を使ってウエストマーチ形式の D&D キャンペーンを主催してください。"
+msgstr "提供：Deovandski（#HusbandOutWorld シリーズの作者、Wizard Deo Solutions の CEO／創業者）。楽しんでください！応援してくださる方は、Amazon で電子書籍を購入するか、世界観を使ってウェストマーチ形式の D&D キャンペーンを主催してください。"
 
 #. data/credits.json: support_screen.maker
 msgid "Brought to you by Deovandski, CEO/Founder of Wizard Deo Solutions, and Author of #HusbandOutWorld series!"
@@ -7846,14 +7846,14 @@ msgstr "ぬるま湖ダービー"
 
 #. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
 msgid "Lure Glow Gel"
-msgstr "ルアー光ジェル"
+msgstr "ルアー・グロウ・ジェル"
 
 msgid "Lure glow gel on the lure."
-msgstr "ルアーに光ジェル。"
+msgstr "ルアーにルアー・グロウ・ジェル。"
 
 #. data/magazine.json: the magazine guide, page "Bait: pick your fish"
 msgid "Lure Glow Gel, at dusk or at night, calls the fish that eat Hotasol."
-msgstr "ルアー光ジェルは、夕暮れや夜に、ホタソルを食べる魚を呼ぶ。"
+msgstr "ルアー・グロウ・ジェルは、夕暮れや夜に、ホタソルを食べる魚を呼ぶ。"
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."

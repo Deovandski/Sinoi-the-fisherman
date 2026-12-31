@@ -2267,7 +2267,7 @@ msgstr "Mang bánh về nhà. Sau đó thế giới là của bạn, và nhiệm
 
 #. data/magazine.json: the magazine guide, page "Bait: pick your fish". Keep every {name} as it is: the game puts a number there
 msgid "Bring the shop its own ingredient and the gel costs only {gel_share}% of the price: Zanfuku Eyes for the Night-Sight, a Rakuja Vine for the Rakuja, Hotasol Glow for the Lure Glow."
-msgstr "Mang nguyên liệu tới tiệm thì gel chỉ còn {gel_share}% giá: Mắt Zanfuku cho gel Nhìn Đêm, Dây leo Rakuja cho gel Rakuja, Ánh sáng Hotasol cho gel Mồi Phát Sáng."
+msgstr "Mang nguyên liệu tới tiệm thì gel chỉ còn {gel_share}% giá: Mắt Zanfuku cho gel Nhìn Đêm, Dây leo Rakuja cho gel Rakuja, Ánh sáng Hotasol cho gel Lure Glow."
 
 #. data/intro_quests.json: steps.bring_cakes.title
 msgid "Bring them to Itanema"
@@ -5506,7 +5506,7 @@ msgid "Go to sleep"
 msgstr "Đi ngủ"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
-msgstr "Đi đến nơi này. Xoay guồng để chọn cách đi: Xe Chung của vương quốc (hoặc Thuyền Chung trên biển) với giá vé thường, đi bộ miễn phí nhưng chậm hơn, Xe Riêng có giường và hộ tống, hoặc nếu có Egua thì cưỡi nó. Đôi khi thương nhân mời đi nhờ miễn phí. Giá vé tính mọi vòng trên đường."
+msgstr "Đi đến nơi này. Xoay guồng để chọn cách đi: Xe Ngựa Chung của vương quốc (hoặc Thuyền Chung trên biển) với giá vé thường, đi bộ miễn phí nhưng chậm hơn, Xe Ngựa Riêng có giường và hộ tống, hoặc nếu có Egua thì cưỡi nó. Đôi khi thương nhân mời đi nhờ miễn phí. Giá vé tính mọi vòng trên đường."
 
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
@@ -7846,14 +7846,14 @@ msgstr "Derby Hồ Âm Ấm"
 
 #. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
 msgid "Lure Glow Gel"
-msgstr "Gel Mồi Phát Sáng"
+msgstr "Gel Lure Glow"
 
 msgid "Lure glow gel on the lure."
-msgstr "Gel phát sáng trên mồi."
+msgstr "Gel Lure Glow trên mồi."
 
 #. data/magazine.json: the magazine guide, page "Bait: pick your fish"
 msgid "Lure Glow Gel, at dusk or at night, calls the fish that eat Hotasol."
-msgstr "Gel Mồi Phát Sáng, lúc chạng vạng hoặc ban đêm, gọi những loài cá ăn Hotasol."
+msgstr "Gel Lure Glow, lúc chạng vạng hoặc ban đêm, gọi những loài cá ăn Hotasol."
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -9895,10 +9895,10 @@ msgid "Private Boat"
 msgstr "Thuyền Riêng"
 
 msgid "Private Wagon"
-msgstr "Xe Riêng"
+msgstr "Xe Ngựa Riêng"
 
 msgid "Private Wagon and Boat"
-msgstr "Xe và Thuyền Riêng"
+msgstr "Xe Ngựa và Thuyền Riêng"
 
 #, c-format
 msgid "Prize: %d pearls."
@@ -11347,10 +11347,10 @@ msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "Shared Delta, Vùng Nước Rẽ Nhánh và Cửa Châu Thổ"
 
 msgid "Shared Wagon"
-msgstr "Xe Chung"
+msgstr "Xe Ngựa Chung"
 
 msgid "Shared Wagon and Boat"
-msgstr "Xe và Thuyền Chung"
+msgstr "Xe Ngựa và Thuyền Chung"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -13310,10 +13310,10 @@ msgid "The kingdom's Shared Boat: the plain fare, with a bunk every night."
 msgstr "Thuyền Chung của vương quốc: giá vé thường, có giường mỗi đêm."
 
 msgid "The kingdom's Shared Wagon and Boat: the plain fare, with a bunk on the water."
-msgstr "Xe Chung và Thuyền Chung của vương quốc: giá vé thường, trên nước có giường."
+msgstr "Xe Ngựa Chung và Thuyền Chung của vương quốc: giá vé thường, trên nước có giường."
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
-msgstr "Xe Chung của vương quốc: giá vé thường, và ông ngủ ở nơi xe dừng."
+msgstr "Xe Ngựa Chung của vương quốc: giá vé thường, và ông ngủ ở nơi xe dừng."
 
 msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
 msgstr "Thợ may của vương quốc thay áo cho trò chơi: diện mạo mới mua bằng bi, cho các nút và trò chơi nhỏ. Không chiếm chỗ trong ba lô, và bạn có thể đổi lại bất cứ lúc nào. Mỗi vương quốc bán kiểu riêng."
@@ -13504,7 +13504,7 @@ msgstr "Con đường từ Sanbi tới Freeish rồi về là khởi đầu tố
 
 #. data/magazine.json: the magazine guide, page "On the road"
 msgid "The road is cut into circles, and each one can hold trouble, a sign, or something worth picking up. Walking is free and slow. A shared ride is cheap. A private wagon brings guards."
-msgstr "Con đường chia thành các vòng, và mỗi vòng có thể có rắc rối, một điềm báo hoặc thứ đáng nhặt. Đi bộ thì miễn phí và chậm. Đi chung thì rẻ. Xe riêng có lính gác đi cùng."
+msgstr "Con đường chia thành các vòng, và mỗi vòng có thể có rắc rối, một điềm báo hoặc thứ đáng nhặt. Đi bộ thì miễn phí và chậm. Đi chung thì rẻ. Xe ngựa riêng có lính gác đi cùng."
 
 #. data/magazine.json: the magazine guide, page "Top secret"
 msgid "The Safe Fishing Prayer on Sanbi's beach is short, free, and gives the next fights a head start. Listen to the drums, then answer."

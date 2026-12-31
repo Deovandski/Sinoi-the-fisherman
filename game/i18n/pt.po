@@ -2273,7 +2273,7 @@ msgstr "Leve os bolos para casa. Depois disso o mundo é seu, e as missões do D
 
 #. data/magazine.json: the magazine guide, page "Bait: pick your fish". Keep every {name} as it is: the game puts a number there
 msgid "Bring the shop its own ingredient and the gel costs only {gel_share}% of the price: Zanfuku Eyes for the Night-Sight, a Rakuja Vine for the Rakuja, Hotasol Glow for the Lure Glow."
-msgstr "Leve o ingrediente à loja e o gel custa só {gel_share}% do preço: Olhos de Zanfuku para o de Visão Noturna, um Cipó de Rakuja para o de Rakuja, Brilho de Hotasol para o de Isca."
+msgstr "Leve o ingrediente à loja e o gel custa só {gel_share}% do preço: Olhos de Zanfuku para o de Visão Noturna, um Cipó de Rakuja para o de Rakuja, Brilho de Hotasol para o Lure Glow."
 
 #. data/intro_quests.json: steps.bring_cakes.title
 msgid "Bring them to Itanema"
@@ -5551,7 +5551,7 @@ msgid "Go to sleep"
 msgstr "Vá dormir"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
-msgstr "Ir para este lugar. Gire o molinete para escolher como: a carroça coletiva do reino (ou o barco coletivo no mar) pela passagem normal, a pé de graça mas mais devagar, uma carroça particular com beliche e escolta, ou, com um Egua, montado nele. Às vezes os mercadores oferecem carona grátis. A passagem conta cada círculo do caminho."
+msgstr "Ir para este lugar. Gire o molinete para escolher como: a carroça compartilhada do reino (ou o barco compartilhado no mar) pela passagem normal, a pé de graça mas mais devagar, uma carroça particular com beliche e escolta, ou, com um Egua, montado nele. Às vezes os mercadores oferecem carona grátis. A passagem conta cada círculo do caminho."
 
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
@@ -7900,14 +7900,14 @@ msgstr "Derby do Lago Morno"
 
 #. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
 msgid "Lure Glow Gel"
-msgstr "Gel de Brilho para Isca"
+msgstr "Lure Glow Gel"
 
 msgid "Lure glow gel on the lure."
-msgstr "Gel de brilho na isca."
+msgstr "Lure Glow Gel na isca."
 
 #. data/magazine.json: the magazine guide, page "Bait: pick your fish"
 msgid "Lure Glow Gel, at dusk or at night, calls the fish that eat Hotasol."
-msgstr "O Gel de Brilho para Isca, ao anoitecer ou à noite, chama os peixes que comem Hotasol."
+msgstr "O Lure Glow Gel, ao anoitecer ou à noite, chama os peixes que comem Hotasol."
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
@@ -11399,7 +11399,7 @@ msgid "Share a fish"
 msgstr "Dividir um peixe"
 
 msgid "Shared Boat"
-msgstr "Barco coletivo"
+msgstr "Barco compartilhado"
 
 #. data/waters.json: F6.name (a water region: write it as the glossary's landmarks do)
 msgid "Shared Delta"
@@ -11411,10 +11411,10 @@ msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "Shared Delta, Águas Bifurcadas e Foz do Delta"
 
 msgid "Shared Wagon"
-msgstr "Carroça coletiva"
+msgstr "Carroça compartilhada"
 
 msgid "Shared Wagon and Boat"
-msgstr "Carroça e barco coletivos"
+msgstr "Carroça e barco compartilhados"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -13318,7 +13318,7 @@ msgstr "Os Half-Cruros"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
-msgstr "As difíceis são Cruro, Aldemeri e Endlessboil. Nenhum barco coletivo vai a Cruro ou Aldemeri."
+msgstr "As difíceis são Cruro, Aldemeri e Endlessboil. Nenhum barco compartilhado vai a Cruro ou Aldemeri."
 
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
@@ -13374,13 +13374,13 @@ msgid "The kind used for white ink. Found near Cruroland."
 msgstr "Do tipo usado na tinta branca. Achado perto de Cruroland."
 
 msgid "The kingdom's Shared Boat: the plain fare, with a bunk every night."
-msgstr "O barco coletivo do reino: a passagem normal, com um beliche toda noite."
+msgstr "O barco compartilhado do reino: a passagem normal, com um beliche toda noite."
 
 msgid "The kingdom's Shared Wagon and Boat: the plain fare, with a bunk on the water."
-msgstr "A carroça e o barco coletivos do reino: a passagem normal, com um beliche na água."
+msgstr "A carroça e o barco compartilhados do reino: a passagem normal, com um beliche na água."
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
-msgstr "A carroça coletiva do reino: a passagem normal, e ele dorme onde ela para."
+msgstr "A carroça compartilhada do reino: a passagem normal, e ele dorme onde ela para."
 
 msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
 msgstr "Os alfaiates do reino vestem o jogo: visuais novos pagos em bolas, para os botões e os minijogos. Não ocupam espaço na mochila, e dá para voltar ao anterior quando quiser. Cada reino vende os seus."
@@ -13571,7 +13571,7 @@ msgstr "A estrada de Sanbi a Freeish, ida e volta, é um bom começo."
 
 #. data/magazine.json: the magazine guide, page "On the road"
 msgid "The road is cut into circles, and each one can hold trouble, a sign, or something worth picking up. Walking is free and slow. A shared ride is cheap. A private wagon brings guards."
-msgstr "A estrada é dividida em círculos, e cada um pode ter encrenca, um presságio ou algo que valha a pena pegar. Andar é grátis e lento. O transporte coletivo é barato. Uma carroça particular vem com guardas."
+msgstr "A estrada é dividida em círculos, e cada um pode ter encrenca, um presságio ou algo que valha a pena pegar. Andar é grátis e lento. O transporte compartilhado é barato. Uma carroça particular vem com guardas."
 
 #. data/magazine.json: the magazine guide, page "Top secret"
 msgid "The Safe Fishing Prayer on Sanbi's beach is short, free, and gives the next fights a head start. Listen to the drums, then answer."
