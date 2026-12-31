@@ -191,7 +191,7 @@ His answers on the issue added more. Use "Shared Boat" on the water, and the wat
 
   ![The tailor shop in Forway, Freeish and Gandew, and the four loan sharks in their regions' colours](img/2026-12-12-tailor-sewing.png)
 
-  The shop there is from before 2026-12-26: the tailor now sews in the middle of her wheel ([chapter 16, "The wheel"](16-controls-and-screens.md#the-wheel)).
+  The shop there is from before 2026-12-26: the tailor has a counter over the town now ([chapter 16](16-controls-and-screens.md#over-the-town)).
   - **Proposed next** (for Deo to pick; none built yet). *Skins:* bobber floats (cork, glass, a carved duck, a lantern float that glows at night); fishing line colours; a frame round the fight box to match each button style; the finger marker in the fight box; the world map's paper (parchment, night, blueprint); journal covers; the Time Keeper's glow; the home screen's sky (sunset, dawn, rain, snow); paint for Sinoi's rowboat; a blanket for the Egua. Anything on Sinoi himself (hat, clothes) only from Deo's art or say-so. *Screens:* a Wardrobe (everything owned, by kind, picked anywhere without going back to a shop); a try-on in the shop (a few seconds of a mini-game in the look before buying); a style page in the Journal (what each town's tailor sells, what's owned, an achievement for all of it); the tailor at the counter (the World Lore's Tailor, with a line).
   - **Skins, built** ([#632](https://github.com/Deovandski/Sinoi-the-fisherman/issues/632); Deovandski, 2026-12-12: "go ahead with those skins: bobber floats, fishing line colours, a frame round the fight box, the world map's paper, journal covers, the home screen's sky, boat paint, and a blanket for the Egua"). Each is a kind in `styles.json` whose free default is what the game had before, bought and used like the looks, previewed in the shop by `SkinSwatch`: **floats** (glass, a carved Soreno, a lantern float that glows at night; `fx/bobber_*`), **fishing lines** (red silk, gold thread, sea green), **fight box frames** (driftwood, rope, coral, Miner's steel, drawn just outside the box by `BoxFrame`, so no look tints them and no game plays differently), **map paper** (parchment, night, blueprint: `map_paper.gdshader` on the map's picture only, not its places), **journal covers** (leather, sealskin, painted), **the home screen's sky** (dawn, rain, snow: `menu/menu_*`), **boat paint** (sea blue, harbour red, forest green: the rowboat's wood repainted by `BoatPaint`; the skiff and bigger boats keep their own colours) and **Egua blankets** (blue, red, green, gold). They're spread over the towns' tailors. Names, places and prices are Claude's first pass. The carved duck became a **carved Soreno**, the World Lore's little mouse-like creature ([#644](https://github.com/Deovandski/Sinoi-the-fisherman/issues/644); Deovandski: "replace the 'Duck' on carved duck to Soreno instead (see the animal in the lore)").
 - **The Wardrobe** (Deovandski, 2026-12-24, picking it from the tailor ideas): Settings › Wardrobe changes the looks he owns on any screen, a trip included, and what's on the screen follows at once: the buttons, the float, the line, the fight box and its frame, the map, the journal, the sky, the boat and the Egua's blanket. Only kinds with something bought show. Nothing in it dresses Sinoi, who only wears his own things. Buying stays at the tailors (`Styles.wardrobe()`, `Styles.dress()`).
@@ -290,13 +290,43 @@ The town Sinoi is in is a picture he walks through. Everything he can do there i
 - **It opens by itself** when he arrives and when he comes back from a shop, on the door he left by. From Home the world map zooms in on his town as before, with its strip ([below](#choosing-a-town)) and **Go into Sanbi**. Tapping his own town on the map goes in too. *(Claude's proposal, which Deovandski agreed with.)*
 - **B, the top left button or the phone's back** leaves the town for the world map, with his town in the strip. From there Back is Home.
 - **Touch:** a tap picks a pin, a second tap goes in, a hold explains it, a drag moves the picture. **Mouse:** pointing picks, a click goes in, the right button explains. **Controller:** the d-pad or a push of the stick goes to the pin that way, A goes in, Y explains, and X goes fishing from anywhere in town.
-- **The market is one pin** and opens a wheel of its shops around it ([chapter 16](16-controls-and-screens.md#the-wheel)). A restaurant or a tailor that the lore puts somewhere in town has a pin of its own as well.
+- **Every shop is a building** with a pin of its own, and so is the market square ([below](#the-shops)).
 - **Docks** open the fishing in a panel over the town (today's fish, Where, When, Go fishing), on that dock's water. At Waterfall the docks on the other level say which one he's on, and the elevator is a pin.
 - **Roads out** are pins with the names of the places they go to. One opens the world map on the first of them. For a way out by boat, Sinoi walks to the nearest dock and waits there.
   - **A place with no road** (Aldemeri) is on the pin of the way out he takes to get there: from Sanbi, the boat to the swamps.
 - **A service with no spot of its own** in the lore's picture is put on a street near the market by the game, so nothing is ever missing. Those spots are guesses: a landmark in the Vraki Atlas gives it the right one.
 - **By night** the picture darkens, and its windows and lamps light up.
 - Pins have a thick cream border with a dark outline, gold when picked (Deovandski: "make the borders around each option more "contrasting" from background"), and grey when closed or done for today.
+
+### The shops
+
+Issue [#1179](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1179). Deovandski, 2026-12-31: "move away from the radial selection on shops and instead have physical shops on each map". Until then all of them were slices of one wheel around the market's pin.
+
+![Sanbi with a pin over each shop's own building, the fishmonger picked and calling out](img/2026-12-31-town-shops.png)
+
+- **Each shop has a door:** the fishmonger, the Fishing Store, Camping, the Steen sellers, the stable with the Eguas, the tailor, the toy store, the Nari Gel shop, Sanbi's goods and the restaurant. Sinoi walks to it, and going in opens that shop alone.
+- **Where each one stands is Vraki Atlas's** (`shops/shops.json` there): it drew a building with a sign for every one of them, town by town. The game only says what a kind of building opens (`city_points.json` › `kinds`).
+- **The fishmonger calls out from his door**, on his card. A Hash fish in the backpack shows on his pin, and he's the one who glows for the first sale. After the first fish of a new game, *Market* opens the town on his door.
+- **The market square is still there** and sells what all the stalls do, at one counter *(Claude's proposal)*. It's quick when there's a lot to do, and it's where a town without a building for a shop sells it: the Eguas where there's no stable, and most of Waterfall's shops, which has no room for them on its ledge.
+- **Other trades** stand in the towns too: a blacksmith, a butcher, a baker, a cheesemaker, a brewer, a tanner, paper and ink, a herb dryer, wood and stone. They're only there to look at for now.
+- **The restaurant, the tailor and the loan shark** open as a counter over the town ([chapter 16](16-controls-and-screens.md#over-the-town)). Home, the craft bench and the beds aren't shops, and stay [wheels](16-controls-and-screens.md#the-wheel).
+
+The code is `TownShops` (`scripts/city/town_shops.gd`). Tests: `tests/test_city_views.gd`, `tests/city_view.tscn`, `tests/market_badge.tscn`.
+
+### The streets
+
+Issue [#1179](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1179). Deovandski, 2026-12-31: "add wagons and people in the streets plus wingas to make it more lively too."
+
+![Forway with people and wagons in its streets and the guard on a Big Winga over the palace](img/2026-12-31-town-streets.png)
+
+- **People** walk the streets and stop here and there. A larger town has more of them: 70 in Sanbi, 4 in a village. At night most are at home.
+- **Traders** come in by a road with a wagon and an Egua, or over the water by boat, stop for a while and leave again. None sets out at night.
+- **Wingas** with mail land at an embassy and leave it, most of them at Sunnulow, when the day's mail flies. A guard on a Big Winga circles over each embassy. In a town on a road without an embassy, one flies over now and then. They never cross the open sea, and none flies inside Sundeath's mountain.
+- **They come from Vraki Atlas**, which has the same people on its own town maps: its `life/` folder says how many there are, how fast they go and when the Wingas fly, and has their pictures. `tools/city_life.py` copies that into `game/data/city_life.json` and `game/assets/placeholder/characters/street_*.png`, never edited by hand.
+- **Only to look at:** nobody there can be talked to, and nothing is saved. Who is where is different every time, as all scenery is.
+- **Reduce flashing and motion** keeps everybody standing still, and no Winga flies by.
+
+The code is `CityLife` (`scripts/city/city_life.gd`), a layer between the town's picture and its pins. Test: `tests/test_city_life.gd`.
 
 ### Inside a town
 

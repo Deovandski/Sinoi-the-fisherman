@@ -1385,6 +1385,10 @@ msgstr[1] "Une réponse devrait revenir dans environ %d jours."
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "Une Egua porte Sinoi et ses affaires : des voyages moins chers, des sacoches pour le sac à dos et moins d'ennuis sur la route. En garder une coûte une Pearl par nuit."
 
+#. data/city_points.json: services.eguas.line (what a spot of the town is for, on its card in the city view)
+msgid "An Egua of his own, for the road."
+msgstr ""
+
 #. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
 msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
 msgstr "Un Egua deux fois plus grand que les autres, pelé par endroits et tout en dents, piaffe et souffle sur Sinoi."
@@ -2306,6 +2310,10 @@ msgstr "Boum !"
 msgid "Bum’py’…"
 msgstr "Ça’cahot’…"
 
+#. data/city_points.json: services.steen.line (what a spot of the town is for, on its card in the city view)
+msgid "Bundles of Steen, to chew every morning."
+msgstr ""
+
 msgid "Bunk"
 msgstr "Couchette"
 
@@ -2424,6 +2432,7 @@ msgstr "Camping"
 msgid "Camps"
 msgstr "Camps"
 
+#. data/city_points.json: services.camping.line (what a spot of the town is for, on its card in the city view)
 msgid "Camps to sleep in on the road, and bigger backpacks."
 msgstr "Des camps pour dormir sur la route, et des sacs plus grands."
 
@@ -4246,6 +4255,10 @@ msgstr "Chaque Sanbi que Sinoi attrape gagne une qualité. Jamais un Sanbi du qu
 msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
 msgstr "Toutes les espèces sont dans le journal et 97 Sanbi sont pêchés, à Sanbi. Attrapes-en trois de plus, puis pêche en mer à Sanbi : la prochaine touche sera le roi."
 
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Every stall at one counter: fish, gear, camps, Steen and Eguas."
+msgstr ""
+
 msgid "Every text a size up, from the next screen on."
 msgstr "Tout le texte une taille au-dessus, dès l’écran suivant."
 
@@ -5106,6 +5119,7 @@ msgstr "Berges de Freeish"
 msgid "Freeze until she's gone"
 msgstr "Ne plus bouger jusqu’à son départ"
 
+#. data/city_points.json: services.fishmonger.line (what a spot of the town is for, on its card in the city view)
 msgid "Fresh fish! Come and have a look!"
 msgstr "Poisson frais ! Viens jeter un œil !"
 
@@ -5331,6 +5345,10 @@ msgstr "Auberge près du Geyser"
 msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr "Les cadeaux et trésors que tu as trouvés. Choisis-en un pour l'ajouter à la vente."
 
+#. data/city_points.json: services.toys.line (what a spot of the town is for, on its card in the city view)
+msgid "Gifts for Itanema, sent home to Sanbi by Winga."
+msgstr ""
+
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "Des cadeaux pour Itanema, envoyés à Sanbi par Winga. Un cadeau de temps en temps la rend heureuse."
 
@@ -5462,6 +5480,14 @@ msgstr "Aller pêcher : %s"
 #. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.fishmonger.go (the button that goes in there)
+#. data/city_points.json: services.fishing_store.go (the button that goes in there)
+#. data/city_points.json: services.camping.go (the button that goes in there)
+#. data/city_points.json: services.steen.go (the button that goes in there)
+#. data/city_points.json: services.eguas.go (the button that goes in there)
+#. data/city_points.json: services.toys.go (the button that goes in there)
+#. data/city_points.json: services.gels.go (the button that goes in there)
+#. data/city_points.json: services.goods.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
@@ -8381,6 +8407,7 @@ msgstr "Gels nari"
 msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
 msgstr "Des gels nari au prix fort, ou faits pour moins cher si tu apportes l'ingrédient. Ils vont dans le sac et s'utilisent tout seuls pendant une sortie."
 
+#. data/city_points.json: services.gels.line (what a spot of the town is for, on its card in the city view)
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr "Des gels nari, faits ici. Apporte l'ingrédient et la boutique te le fait pour moins cher."
 
@@ -10475,6 +10502,10 @@ msgstr "Canne"
 msgid "Rods"
 msgstr "Cannes"
 
+#. data/city_points.json: services.fishing_store.line (what a spot of the town is for, on its card in the city view)
+msgid "Rods, reels and tackle, from the town's merchants."
+msgstr ""
+
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "Cannes, moulinets et matériel, chez les marchands de la ville : ceux dont Sinoi se fait des amis en vendant ses poissons ici (les cœurs)."
 
@@ -11249,10 +11280,6 @@ msgstr "Vends au marché. Garde {fee} Pearls pour la sortie de demain."
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "Vends ici tes poissons, et les trésors et cadeaux qu'il a trouvés. Les prix changent chaque jour, et chaque marché paie les siens. Un ! veut dire qu'il achète les poissons Hash."
-
-#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
-msgid "Sell fish, buy gear, camps, Steen and Eguas."
-msgstr "Vends du poisson, achète du matériel, des camps, du Steen et des Eguas."
 
 #. data/magazine.json: the magazine guide, page "From pearls to sapphires"
 msgid "Sell to the same merchants. Their hearts fill up, and friends offer free rides."
@@ -13652,8 +13679,8 @@ msgstr "Le poisson fatigué saute près du bateau. Maintiens pour mettre l’ép
 msgid "The Tolerideme Castle"
 msgstr "Le château de Tolerideme"
 
-msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
-msgstr "Le marché de la ville : vendre du poisson, acheter du matériel, des camps, du Steen et des Eguas, voir le tailleur ou manger. Un ! veut dire qu'il achète les poissons Hash."
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, all at one counter. A ! means it buys Hash fish."
+msgstr ""
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Les plats de la ville, tirés de l’Univers. Un repas ici rend de l'énergie tout de suite ; un en-cas à emporter se mange pendant la prochaine sortie de pêche."
@@ -13903,6 +13930,10 @@ msgstr "Un épais brouillard arrive, et le bateau avance au ralenti."
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "Des choses à emporter pour l'établi, comme le sel de Sanbi pour saler le poisson et les œufs."
+
+#. data/city_points.json: services.goods.line (what a spot of the town is for, on its card in the city view)
+msgid "Things to carry for the craft bench."
+msgstr ""
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"

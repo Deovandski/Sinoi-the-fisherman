@@ -4,7 +4,9 @@ extends Control
 ## choices are on the other (white paper chapter 16, "Counter"; issue #1070,
 ## Deovandski: "look closer to how the four-way tabbed screen does"): the
 ## embassy, the Nari Gel shop, the goods stall, the tavern, a Cruro's barter and
-## a White Roundie. A place with several things to do is a WheelMenu instead.
+## a White Roundie; and, in a panel over the town, the restaurant, the tailor
+## and the loan shark (ShopCounter). Home, the bench and the beds are a
+## WheelMenu instead.
 ##
 ## - the bar: the way out, the title and the purse;
 ## - the picture (`picture`), with a line or two under it (`side`);
@@ -26,8 +28,7 @@ extends Control
 ## on the tab itself, where A could sign something (the embassy's loan),
 ## unless a button has the meta "pad_start".
 ##
-## A place with one list and nothing to turn (the market's menu, the boat
-## chart) fills `rows()` instead of tabs: the same two sides, no folder. A mini-game
+## A place with one list and nothing to turn (the boat chart) fills `rows()` instead of tabs: the same two sides, no folder. A mini-game
 ## over the frame hides everything but the bar with `bare(true)`.
 
 const SIDE := 0.36   # the picture's share of a wide screen

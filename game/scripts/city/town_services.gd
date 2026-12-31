@@ -7,10 +7,13 @@ extends RefCounted
 ##   TownServices.at(save, "Sanbi")
 ##   # [{"id": "market", "name": "Market", "caption": "Market", "group": "town",
 ##   #   "shut": "", "done": false}, …]
+##   # a shop (TownShops) also has its own "icon"
 ##
 ## 'shut' says why it's closed today ("" when open); 'done' is a once-a-day (or
 ## once-a-year) thing done already: it still opens, to say so. 'group': "town"
-## for its services, "stop" for where he sleeps, eats, crafts and works.
+## for its services, "stop" for where he sleeps, eats, crafts and works, and
+## "stall" for a shop the market square sells for too: where a town has no
+## picture, the Market's button is enough for those.
 
 
 static func at(save: Dictionary, place: String) -> Array:
@@ -18,8 +21,7 @@ static func at(save: Dictionary, place: String) -> Array:
 	var here := place == str(save.get("location", ""))
 	var today := int(save.get("play", {}).get("day", 1))
 	var rest := VrakiDate.is_rest_day(today)
-	var market := Market.has_market(place)
-	if market:
+	if Market.has_market(place):
 		out.append(_one("market", TranslationServer.translate("Market"), TranslationServer.translate("Market")))
 	# No market at Cruro: a Cruro barters instead (issue #206).
 	if Barter.at(place):
@@ -30,9 +32,16 @@ static func at(save: Dictionary, place: String) -> Array:
 	# The loan shark (issue #85): one in every region with a market.
 	if Loans.has_shark(place):
 		out.append(_one("shark", TranslationServer.translate("Loan shark"), TranslationServer.translate("Loans")))
-	# The tailor (issues #576, #581) is in the market's menu where there is one.
-	if Styles.has_shop(place) and not market:
-		out.append(_one("styles", TranslationServer.translate("Tailor shop"), TranslationServer.translate("Tailor")))
+	# Each shop in a building of its own (TownShops): the market's stalls, the
+	# tailor (issues #576, #581), the toy store (issue #839), the Nari Gel shop
+	# (issue #755), Sanbi's goods (issue #753) and the restaurant (issue #712).
+	for id in TownShops.at(place):
+		var name := TownShops.called(id)
+		var caption: String = {"styles": TranslationServer.translate("Tailor"), "gels": TranslationServer.translate("Nari gels"), "eat": TranslationServer.translate("Eat")}.get(id, name)
+		var shop := _one(id, name, caption)
+		shop.icon = TownShops.icon(id, place)
+		shop.group = "stall" if TownShops.on_square(id) else "stop" if id == "eat" else "town"
+		out.append(shop)
 	# The Half-Cruro guild's house in Sanbi (HalfCruros).
 	if HalfCruros.here(place):
 		out.append(_one("guild", TranslationServer.translate("Half-Cruro guild"), TranslationServer.translate("Guild")))
@@ -48,9 +57,6 @@ static func at(save: Dictionary, place: String) -> Array:
 		out.append(_stop("home", TranslationServer.translate("Home"), TranslationServer.translate("Home")))
 	else:
 		out.append(_stop("inn", TranslationServer.translate("Inn"), TranslationServer.translate("Sleep")))
-	# A restaurant (issue #712); with a market, it's in the market's menu too.
-	if here and Food.has_restaurant(place) and not market:
-		out.append(_stop("eat", TranslationServer.translate("Restaurant"), TranslationServer.translate("Eat")))
 	out.append(_stop("craft", TranslationServer.translate("Craft"), TranslationServer.translate("Craft")))   # issue #351
 	# Once a day each: a shift at Forway's lighthouse (#758), a day at the fish
 	# ball stall (#763) and the Safe Fishing Prayer (#752) in Sanbi.

@@ -78,6 +78,11 @@ static func wait(save: Dictionary, from: String, to: String) -> int:
 	return 1 if TimeKeeper.index_at(TimeKeeper.minute(save)) > _leaves_index() else 0
 
 
+## Whether the day's Wingas are leaving now: it's Sunnulow.
+static func leaving(save: Dictionary) -> bool:
+	return TimeKeeper.index_at(TimeKeeper.minute(save)) == _leaves_index()
+
+
 ## The half timehunk the day's Wingas leave in ("Sunnulow").
 static func leaves() -> String:
 	return str(config().get("rule", {}).get("leaves", ""))

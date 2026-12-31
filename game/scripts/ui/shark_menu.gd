@@ -1,5 +1,5 @@
 class_name SharkMenu
-extends WheelMenu
+extends ShopCounter
 ## The loan shark (issue #85; Deovandski, 2026-12-03). One works every
 ## region, unnamed: a private lender, or someone from one of the factions,
 ## not a faction of his own (issue #268; his placeholder sprite isn't tied to
@@ -10,11 +10,11 @@ extends WheelMenu
 ## gives Sinoi someone else's face for a few nights so the days late stop
 ## counting, though every gel makes the sharks angrier. Late loans fill the
 ## danger bar, and the sharks may go for Sinoi's daughter Itanema.
-## He's in the middle of his wheel (WheelMenu), with what he says on the sign,
-## and his business around him: the loan, the Fake Skin and the deals for
-## another shark's debt, the last two faded while there's nothing in them. In
-## the loan's dialog a controller starts on paying him back, else on the X,
-## never on signing in blood.
+## He's behind his counter (ShopCounter), with what he says under him, and his
+## business on its tabs: the loan, the Fake Skin and the deals for another
+## shark's debt; the last two say so while there's nothing in them. A
+## controller starts on paying him back, else on the tab, never on signing in
+## blood.
 ##
 ##   SharkMenu.open(self, "Sanbi").closed.connect(func(): ...)
 
@@ -26,12 +26,12 @@ var _region := ""
 var _called_off := false   # every shark just paid: the threat is over (issue #274)
 
 
-static func open(from: Node, at: String, pin := Callable()) -> SharkMenu:
+static func open(from: Node, at: String) -> SharkMenu:
 	var menu := SharkMenu.new()
 	menu.place = at
 	menu._region = Market.region(at)
-	menu.sign_lines = 5
-	return put(menu, from, pin) as SharkMenu
+	menu.careful = true
+	return put(menu, from) as SharkMenu
 
 
 func _ready() -> void:
@@ -40,16 +40,16 @@ func _ready() -> void:
 		Sound.music("trouble")
 
 
-func leave() -> void:
+func close() -> void:
 	Sound.music_for("world")   # the map's again
-	super.leave()
+	super.close()
 
 
 func title() -> String:
 	return tr("Loan shark")
 
 
-func options() -> Array:
+func tabs() -> Array:
 	var gel_off := ""
 	if Loans.threatened(_save):
 		gel_off = tr("A new face won't help any more.")
@@ -57,22 +57,22 @@ func options() -> Array:
 		gel_off = tr("Only of use while he owes a loan shark.")
 	var deals := Loans.deals_offered(_save, _region).size()
 	return [
-		{"id": LOAN, "icon": HudIcons.icon("shark"), "name": tr("Loan"), "about": func() -> Dictionary: return Explainers.place("shark")},
+		{"id": LOAN, "icon": HudIcons.icon("shark"), "text": tr("Loan"), "about": Explainers.place("shark")},
 		# Fake Skin (the World Lore's nari gel, issue #268): only worth it while
 		# he owes a shark somewhere (and no use once they've threatened Itanema).
-		{"id": GEL, "icon": HudIcons.icon("rakuja_gel"), "name": tr("Fake Skin"), "off": gel_off, "about": func() -> Dictionary: return {"title": tr("Fake Skin (nari gel)"), "text": _gel_text()}},
+		{"id": GEL, "icon": HudIcons.icon("rakuja_gel"), "text": tr("Fake Skin"), "off": gel_off, "about": {"title": tr("Fake Skin (nari gel)"), "text": _gel_text()}},
 		# Deals (issue #680): he takes over another shark's debt, for less.
-		{"id": DEALS, "icon": HudIcons.icon("barter"), "name": tr("Deals"), "count": str(deals) if deals > 0 else "", "off": "" if deals > 0 else tr("No other shark's debt to take over."), "about": func() -> Dictionary: return {"title": tr("Deals"), "text": _deal_text()}},
+		{"id": DEALS, "icon": HudIcons.icon("barter"), "text": tr("Deals"), "badge": str(deals) if deals > 0 else "", "off": "" if deals > 0 else tr("No other shark's debt to take over."), "about": {"title": tr("Deals"), "text": _deal_text()}},
 	]
 
 
 ## Him, flipping a pearl: each region has its own (issue #273).
-func middle(id: String) -> Control:
-	return SheetArt.new(Loans.shark_sprite(_region), "idle", 1.0) if id == "" else null
+func keeper() -> Control:
+	return SheetArt.new(Loans.shark_sprite(_region), "idle", 1.0)
 
 
 ## What he says.
-func words(_id: String) -> Array:
+func words() -> Array:
 	var owed := Loans.shark_owed(_save, _region)
 	var out := []
 	if _called_off:
@@ -90,10 +90,6 @@ func words(_id: String) -> Array:
 	elif owed > 0 and not Loans.threatened(_save):
 		out.append(Money.text(tr("You owe him %s"), [owed], 8, Color("ffd166"), false))
 	return out
-
-
-func careful(_id: String) -> bool:
-	return true
 
 
 func _lends() -> bool:

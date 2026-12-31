@@ -14,6 +14,7 @@ var _failures := 0
 func _init() -> void:
 	_test_every_town()
 	_test_nothing_missing()
+	_test_shops()
 	_test_room_and_reach()
 	_test_ways()
 	_test_boats()
@@ -83,7 +84,8 @@ func _test_nothing_missing() -> void:
 			var pins := CityPoints.everywhere(save, id)   # in one of its views (test_inside_views.gd: and in no other)
 			var there := pins.map(func(p): return str(p.behind) if str(p.behind) != "" else str(p.service))
 			for s in TownServices.at(save, id):
-				_check(there.has(str(s.id)), "%s, day %d: %s is on the picture" % [id, day, s.id])
+				# A market's stall with no building here is sold on its square.
+				_check(there.has(str(s.id)) or TownShops.on_square(str(s.id)) and there.has("market"), "%s, day %d: %s is on the picture" % [id, day, s.id])
 			if not Inn.at_home(save):
 				for t in Inn.tiers_at(id):
 					_check(pins.any(func(p): return str(p.tier) == str(t.id)) or pins.any(func(p): return str(p.service) == "inn" and str(p.tier) == ""), "%s: its %s inn is on the picture" % [id, t.id])
@@ -102,6 +104,20 @@ func _test_nothing_missing() -> void:
 	# Only what the lore draws has a spot from it: the rest says so.
 	var sanbi := CityPoints.pins(_save_at("Sanbi"), "Sanbi")
 	_check(sanbi.any(func(p): return str(p.id) == "sanbi-old-wharf" and p.placed and str(p.service) == "fish"), "Sanbi's Old Wharf is the lore's spot")
+
+
+## Each shop in a building of its own, where the lore puts it, and the market's
+## square too (Deovandski, 2026-12-31).
+func _test_shops() -> void:
+	var sanbi := CityPoints.pins(_save_at("Sanbi"), "Sanbi")
+	for id in TownShops.at("Sanbi"):
+		_check(sanbi.any(func(p): return str(p.service) == id and bool(p.placed)), "Sanbi: %s has a door of its own" % id)
+	_check(sanbi.any(func(p): return str(p.service) == "market"), "and the square is there")
+	for id in _towns().filter(func(t): return Market.has_market(t)):
+		var pins := CityPoints.everywhere(_save_at(id), id)
+		_check(pins.filter(func(p): return str(p.service) == "fishmonger" and bool(p.placed)).size() == 1, "%s: one fishmonger, in his building" % id)
+		for s in ["fishmonger", "fishing_store", "camping", "steen", "eguas"]:
+			_check(pins.filter(func(p): return str(p.service) == s).all(func(p): return bool(p.placed)), "%s: %s is never put on a street by the game" % [id, s])
 
 
 func _test_room_and_reach() -> void:

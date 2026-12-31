@@ -184,27 +184,7 @@ const OFF_WAY := 12.0   # times that, off the ways he keeps to
 static func walk(place: String) -> AStarGrid2D:
 	if _walks.has(place):
 		return _walks[place]
-	var rows: PackedStringArray = str(of(place).get("walk", "")).split(" ", false)
-	var grid := AStarGrid2D.new()
-	grid.region = Rect2i(0, 0, int(size(place).x) / CELL, rows.size())
-	grid.cell_size = Vector2(CELL, CELL)
-	grid.offset = Vector2(CELL, CELL) / 2.0
-	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	grid.update()
-	for y in rows.size():
-		var x := 0
-		var count := 0
-		for c in rows[y]:
-			if c.is_valid_int():
-				count = count * 10 + int(c)
-				continue
-			var span := Rect2i(x, y, maxi(count, 1), 1)
-			if COST.has(c):
-				grid.fill_weight_scale_region(span, float(COST[c]))
-			else:
-				grid.fill_solid_region(span)
-			x += span.size.x
-			count = 0
+	var grid := lay(place, COST)
 	if not _own_ways(place).is_empty():
 		for y in grid.region.size.y:
 			for i in grid.region.size.x:
@@ -214,6 +194,54 @@ static func walk(place: String) -> AStarGrid2D:
 					grid.set_point_weight_scale(cell, minf(cost * OFF_WAY, float(COST.w) - 1.0))   # still ground, not water
 	_walks = {place: grid}   # one town at a time
 	return grid
+
+
+## A view's ground as a grid to find ways on: `cost` says what a step costs on
+## each kind of it, and a kind it leaves out can't be crossed.
+static func lay(view: String, cost: Dictionary) -> AStarGrid2D:
+	var rows := _packed_rows(view)
+	var grid := AStarGrid2D.new()
+	grid.region = Rect2i(0, 0, int(size(view).x) / CELL, rows.size())
+	grid.cell_size = Vector2(CELL, CELL)
+	grid.offset = Vector2(CELL, CELL) / 2.0
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	for y in rows.size():
+		var x := 0
+		for run in _runs(rows[y]):
+			var span := Rect2i(x, y, run[1], 1)
+			if cost.has(run[0]):
+				grid.fill_weight_scale_region(span, float(cost[run[0]]))
+			else:
+				grid.fill_solid_region(span)
+			x += span.size.x
+	return grid
+
+
+## A view's ground, a letter a cell: "s" street, "p" pier, "f" field, "o" open
+## ground, "w" water, "x" where nobody goes.
+static func rows(view: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for row in _packed_rows(view):
+		out.append("".join(_runs(row).map(func(run): return str(run[0]).repeat(run[1]))))
+	return out
+
+
+static func _packed_rows(view: String) -> PackedStringArray:
+	return str(of(view).get("walk", "")).split(" ", false)
+
+
+## "12x3s" as [["x", 12], ["s", 3]].
+static func _runs(row: String) -> Array:
+	var out := []
+	var count := 0
+	for c in row:
+		if c.is_valid_int():
+			count = count * 10 + int(c)
+		else:
+			out.append([c, maxi(count, 1)])
+			count = 0
+	return out
 
 
 ## The streets he keeps to in a view (Sundeath's two pathways): the lore's

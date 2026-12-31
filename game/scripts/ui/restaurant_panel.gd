@@ -1,9 +1,9 @@
 class_name RestaurantPanel
-extends WheelMenu
+extends ShopCounter
 ## A town's restaurant (issue #712): the dishes it serves from the World
 ## Lore (Food.menu), each with its price and the energy it gives back. Eat
 ## one here, or take a snack away in the backpack for a fishing trip: the two
-## halves of its wheel (WheelMenu), with the cook in the middle.
+## tabs of its counter (ShopCounter), with the cook behind it.
 ##
 ##   var place := RestaurantPanel.open(self, "Sanbi")
 ##   place.closed.connect(func(): ...)
@@ -12,33 +12,38 @@ const HERE := "here"
 const AWAY := "away"
 
 
-static func open(from: Node, at: String, pin := Callable()) -> RestaurantPanel:
+static func open(from: Node, at: String) -> RestaurantPanel:
 	var panel := RestaurantPanel.new()
 	panel.place = at
-	return put(panel, from, pin) as RestaurantPanel
+	return put(panel, from) as RestaurantPanel
 
 
 func title() -> String:
 	return tr("Restaurant")
 
 
-func options() -> Array:
+func _ready() -> void:
+	_read_save()
+	# Full of energy already, he came for the road.
+	if not _dishes(AWAY).is_empty() and _dishes(HERE).all(func(d): return Food.why_not(_save, _bag, d, false) != ""):
+		start = AWAY
+	super._ready()
+
+
+func tabs() -> Array:
 	var list := []
 	if not _dishes(HERE).is_empty():
-		list.append({"id": HERE, "icon": HudIcons.icon("eat"), "name": tr("Eat here"), "about": func() -> Dictionary: return {"title": tr("Eat here"), "text": tr("Eaten on the spot: his energy back now.")}})
+		list.append({"id": HERE, "icon": HudIcons.icon("eat"), "text": tr("Eat here"), "about": {"title": tr("Eat here"), "text": tr("Eaten on the spot: his energy back now.")}})
 	if not _dishes(AWAY).is_empty():
-		list.append({"id": AWAY, "icon": HudIcons.icon("backpack"), "name": tr("Take away"), "about": func() -> Dictionary: return {"title": tr("Take away"), "text": tr("Goes in the backpack, to eat on a fishing trip.")}})
-	# Full of energy already, he came for the road.
-	if not _starts.has("") and list.size() > 1 and _dishes(HERE).all(func(d): return Food.why_not(_save, _bag, d, false) != ""):
-		_starts[""] = AWAY
+		list.append({"id": AWAY, "icon": HudIcons.icon("backpack"), "text": tr("Take away"), "about": {"title": tr("Take away"), "text": tr("Goes in the backpack, to eat on a fishing trip.")}})
 	return list
 
 
-func middle(id: String) -> Control:
-	return SheetArt.new(Styles.cook_sheet(place), "cook", 1.0) if id == "" else null
+func keeper() -> Control:
+	return SheetArt.new(Styles.cook_sheet(place), "cook", 1.0)
 
 
-func words(_id: String) -> Array:
+func words() -> Array:
 	var energy := int(_save.play.get("energy", 0))
 	return [UiParts.paragraph(tr("Eat here for energy now, or take a snack for the next fishing trip."), 7, Color("c0cbdc")),
 		UiParts.paragraph(tr("Energy: %d%%.") % Battery.percent(Battery.fraction_of(_save)), 7, Color("63c74d") if energy > 0 else Color("f6757a"))]
@@ -51,7 +56,6 @@ func _dishes(kind: String) -> Array:
 
 func fill(kind: String, body: VBoxContainer) -> void:
 	var dishes := _dishes(kind)
-	body.add_child(UiParts.paragraph(tr("Energy: %d%%.") % Battery.percent(Battery.fraction_of(_save)), 7, Color("9fc3d6")))
 	if kind == AWAY:
 		var pack := Food.refillable(_bag, place)
 		if not pack.is_empty():

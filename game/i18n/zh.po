@@ -1382,6 +1382,10 @@ msgstr[0] "回信大约 %d 天后飞回来。"
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "埃瓜驮着西诺伊和他的东西：路费更便宜，背包多了鞍袋，路上麻烦也更少。养一匹每晚要一个珀尔。"
 
+#. data/city_points.json: services.eguas.line (what a spot of the town is for, on its card in the city view)
+msgid "An Egua of his own, for the road."
+msgstr ""
+
 #. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
 msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
 msgstr "一匹埃瓜，比别的大一倍，身上东秃一块西秃一块，满嘴是牙，冲着西诺伊跺脚喷气。"
@@ -2300,6 +2304,10 @@ msgstr "撞了！"
 msgid "Bum’py’…"
 msgstr "颠’…"
 
+#. data/city_points.json: services.steen.line (what a spot of the town is for, on its card in the city view)
+msgid "Bundles of Steen, to chew every morning."
+msgstr ""
+
 msgid "Bunk"
 msgstr "铺位"
 
@@ -2418,6 +2426,7 @@ msgstr "露营"
 msgid "Camps"
 msgstr "营地"
 
+#. data/city_points.json: services.camping.line (what a spot of the town is for, on its card in the city view)
 msgid "Camps to sleep in on the road, and bigger backpacks."
 msgstr "在路上过夜用的营地，还有更大的背包。"
 
@@ -4202,6 +4211,10 @@ msgstr "西诺伊钓到的每条桑比都高一档品质。码头桑比除外。
 msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
 msgstr "日志里已有每一种鱼，并在桑比钓到了97条桑比。再钓三条，然后去桑比的海上钓鱼：下一次咬钩的就是那位王。"
 
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Every stall at one counter: fish, gear, camps, Steen and Eguas."
+msgstr ""
+
 msgid "Every text a size up, from the next screen on."
 msgstr "所有文字放大一号，从下一个画面起生效。"
 
@@ -5061,6 +5074,7 @@ msgstr "弗里伊什河岸"
 msgid "Freeze until she's gone"
 msgstr "一动不动，等它离开"
 
+#. data/city_points.json: services.fishmonger.line (what a spot of the town is for, on its card in the city view)
 msgid "Fresh fish! Come and have a look!"
 msgstr "鲜鱼！快来看看！"
 
@@ -5286,6 +5300,10 @@ msgstr "间歇泉边旅舍"
 msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr "你找到的礼物和宝物。选一个，把它加进这次出售。"
 
+#. data/city_points.json: services.toys.line (what a spot of the town is for, on its card in the city view)
+msgid "Gifts for Itanema, sent home to Sanbi by Winga."
+msgstr ""
+
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "给伊塔内玛的礼物，由温加寄回桑比。时不时送个礼物能让她开心。"
 
@@ -5417,6 +5435,14 @@ msgstr "去钓鱼：%s"
 #. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.fishmonger.go (the button that goes in there)
+#. data/city_points.json: services.fishing_store.go (the button that goes in there)
+#. data/city_points.json: services.camping.go (the button that goes in there)
+#. data/city_points.json: services.steen.go (the button that goes in there)
+#. data/city_points.json: services.eguas.go (the button that goes in there)
+#. data/city_points.json: services.toys.go (the button that goes in there)
+#. data/city_points.json: services.gels.go (the button that goes in there)
+#. data/city_points.json: services.goods.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
@@ -8327,6 +8353,7 @@ msgstr "纳里凝胶"
 msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
 msgstr "纳里凝胶按原价出售，带来原料就能便宜做。它会放进背包，出行时自动使用。"
 
+#. data/city_points.json: services.gels.line (what a spot of the town is for, on its card in the city view)
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr "纳里凝胶，现场制作。带来原料，店里就便宜给你做。"
 
@@ -10416,6 +10443,10 @@ msgstr "竿"
 msgid "Rods"
 msgstr "鱼竿"
 
+#. data/city_points.json: services.fishing_store.line (what a spot of the town is for, on its card in the city view)
+msgid "Rods, reels and tackle, from the town's merchants."
+msgstr ""
+
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "钓竿、绕线轮和钓具，来自城里的商人：西诺伊在这里卖鱼时交上的朋友（红心）。"
 
@@ -11187,10 +11218,6 @@ msgstr "去市场卖掉。留出 {fee} 珀尔，明天出门用。"
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "在这里卖鱼，还有他找到的宝物和礼物。价格每天都变，每个市场出价不同。! 表示收购哈什鱼。"
-
-#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
-msgid "Sell fish, buy gear, camps, Steen and Eguas."
-msgstr "卖鱼，买装备、营地、斯廷和埃瓜。"
 
 #. data/magazine.json: the magazine guide, page "From pearls to sapphires"
 msgid "Sell to the same merchants. Their hearts fill up, and friends offer free rides."
@@ -13585,8 +13612,8 @@ msgstr "疲惫的鱼在船边跃起。按住把抄网放进水里，滑到它要
 msgid "The Tolerideme Castle"
 msgstr "托勒里德梅城堡"
 
-msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
-msgstr "城里的市场：卖鱼，买装备、营地、斯廷和埃瓜，找裁缝或吃饭。! 表示收购哈什鱼。"
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, all at one counter. A ! means it buys Hash fish."
+msgstr ""
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "本镇自己的菜，来自世界设定。在这里吃马上恢复体力；外带的小吃在下次钓鱼时吃。"
@@ -13835,6 +13862,10 @@ msgstr "浓雾涌来，船慢得像在爬。"
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "给工作台带的东西，比如腌鱼和鱼子用的桑比盐。"
+
+#. data/city_points.json: services.goods.line (what a spot of the town is for, on its card in the city view)
+msgid "Things to carry for the craft bench."
+msgstr ""
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"

@@ -13,8 +13,8 @@ const PATH := "res://data/markets.json"
 ## Set before opening the market screen: true when a trip just ended (the
 ## screen then offers Sleep), false when opened from the map.
 static var after_trip := false
-## Set before opening the market screen from the Market's menu (Deovandski,
-## 2026-12-13): which of markets.json's sections it shows ("market",
+## Set before opening the market screen by a shop's door in town (TownShops):
+## which of markets.json's sections it shows ("market",
 ## "fishing_store", "camping", "steen", "eguas"); "" shows every stall.
 static var section := ""
 ## Set before opening the market screen from somewhere that isn't the map:

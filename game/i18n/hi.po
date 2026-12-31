@@ -1385,6 +1385,10 @@ msgstr[1] "जवाब लगभग %d दिनों में उड़क�
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "एगुआ सिनोई और उसका सामान ढोती है: सस्ती यात्राएँ, बैकपैक के लिए काठी के थैले, और रास्ते में कम मुसीबत। एक रखने का ख़र्च हर रात एक पर्ल।"
 
+#. data/city_points.json: services.eguas.line (what a spot of the town is for, on its card in the city view)
+msgid "An Egua of his own, for the road."
+msgstr ""
+
 #. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
 msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
 msgstr "किसी भी दूसरे से दुगना बड़ा एक एगुआ, जगह-जगह से गंजा और दाँतों से भरा, सिनोई पर पैर पटकता और फुफकारता है।"
@@ -2306,6 +2310,10 @@ msgstr "टक्कर!"
 msgid "Bum’py’…"
 msgstr "ऊबड़’…"
 
+#. data/city_points.json: services.steen.line (what a spot of the town is for, on its card in the city view)
+msgid "Bundles of Steen, to chew every morning."
+msgstr ""
+
 msgid "Bunk"
 msgstr "बर्थ"
 
@@ -2424,6 +2432,7 @@ msgstr "कैंपिंग"
 msgid "Camps"
 msgstr "डेरे"
 
+#. data/city_points.json: services.camping.line (what a spot of the town is for, on its card in the city view)
 msgid "Camps to sleep in on the road, and bigger backpacks."
 msgstr "रास्ते में सोने के लिए डेरे, और बड़े बस्ते।"
 
@@ -4246,6 +4255,10 @@ msgstr "सिनोई की पकड़ी हर सनबी एक दर
 msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
 msgstr "डायरी में हर प्रजाति है और सनबी में 97 सनबी पकड़ी जा चुकी हैं। तीन और पकड़ो, फिर सनबी के समुद्र में मछली पकड़ो: अगला काटा राजा होगा।"
 
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Every stall at one counter: fish, gear, camps, Steen and Eguas."
+msgstr ""
+
 msgid "Every text a size up, from the next screen on."
 msgstr "हर लिखावट एक आकार बड़ी, अगली स्क्रीन से।"
 
@@ -5106,6 +5119,7 @@ msgstr "फ़्रीइश नदी किनारा"
 msgid "Freeze until she's gone"
 msgstr "जब तक वह न जाए, जमे रहो"
 
+#. data/city_points.json: services.fishmonger.line (what a spot of the town is for, on its card in the city view)
 msgid "Fresh fish! Come and have a look!"
 msgstr "ताज़ी मछली! आओ, देख तो लो!"
 
@@ -5331,6 +5345,10 @@ msgstr "गर्म सोते के किनारे हॉस्टल"
 msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr "आपको मिले तोहफ़े और ख़ज़ाने। बिक्री में जोड़ने के लिए किसी को चुनें।"
 
+#. data/city_points.json: services.toys.line (what a spot of the town is for, on its card in the city view)
+msgid "Gifts for Itanema, sent home to Sanbi by Winga."
+msgstr ""
+
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "इटानेमा के लिए तोहफ़े, विंगा से सनबी भेजे जाते हैं। कभी-कभी का तोहफ़ा उसे ख़ुश रखता है।"
 
@@ -5462,6 +5480,14 @@ msgstr "मछली पकड़ने जाएँ: %s"
 #. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.fishmonger.go (the button that goes in there)
+#. data/city_points.json: services.fishing_store.go (the button that goes in there)
+#. data/city_points.json: services.camping.go (the button that goes in there)
+#. data/city_points.json: services.steen.go (the button that goes in there)
+#. data/city_points.json: services.eguas.go (the button that goes in there)
+#. data/city_points.json: services.toys.go (the button that goes in there)
+#. data/city_points.json: services.gels.go (the button that goes in there)
+#. data/city_points.json: services.goods.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
@@ -8381,6 +8407,7 @@ msgstr "नरी जेल"
 msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
 msgstr "नरी जेल पूरे दाम पर, या सामग्री लाने पर कम में बनी। ये बैकपैक में जाती हैं और सफ़र में अपने आप इस्तेमाल होती हैं।"
 
+#. data/city_points.json: services.gels.line (what a spot of the town is for, on its card in the city view)
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr "नरी जेल, यहीं बनी। सामग्री लाओ और दुकान कम में बना देगी।"
 
@@ -10475,6 +10502,10 @@ msgstr "बंसी"
 msgid "Rods"
 msgstr "छड़ें"
 
+#. data/city_points.json: services.fishing_store.line (what a spot of the town is for, on its card in the city view)
+msgid "Rods, reels and tackle, from the town's merchants."
+msgstr ""
+
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "बंसियाँ, रीलें और सामान, शहर के व्यापारियों से: जिनसे सिनोई यहाँ अपनी मछलियाँ बेचकर दोस्ती करता है (दिल)।"
 
@@ -11249,10 +11280,6 @@ msgstr "बाज़ार में बेचें। कल की यात�
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "यहाँ मछलियाँ बेचें, और उसके मिले ख़ज़ाने और तोहफ़े भी। दाम हर दिन बदलते हैं, और हर बाज़ार अपना दाम देता है। ! का मतलब है कि यह हैश मछलियाँ ख़रीदता है।"
-
-#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
-msgid "Sell fish, buy gear, camps, Steen and Eguas."
-msgstr "मछली बेचो, सामान, डेरे, स्टीन और एगुआ ख़रीदो।"
 
 #. data/magazine.json: the magazine guide, page "From pearls to sapphires"
 msgid "Sell to the same merchants. Their hearts fill up, and friends offer free rides."
@@ -13652,8 +13679,8 @@ msgstr "थकी मछली नाव के पास उछलती है
 msgid "The Tolerideme Castle"
 msgstr "टॉलरिडीम क़िला"
 
-msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
-msgstr "शहर का बाज़ार: मछली बेचें, सामान, डेरे, स्टीन और एगुआ ख़रीदें, दर्ज़ी के पास जाएँ या खाना खाएँ। ! का मतलब है कि यह हैश मछलियाँ ख़रीदता है।"
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, all at one counter. A ! means it buys Hash fish."
+msgstr ""
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "इस शहर के अपने पकवान, संसार से। यहाँ का खाना अभी ऊर्जा लौटाता है; पैक किया नाश्ता अगली मछली पकड़ने की यात्रा में खाया जाता है।"
@@ -13903,6 +13930,10 @@ msgstr "घनी धुंध छा जाती है, और नाव र�
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "क्राफ़्ट बेंच के लिए साथ रखने की चीज़ें, जैसे मछली और अंडे नमकीन करने के लिए सनबी का नमक।"
+
+#. data/city_points.json: services.goods.line (what a spot of the town is for, on its card in the city view)
+msgid "Things to carry for the craft bench."
+msgstr ""
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"
