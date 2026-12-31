@@ -37,7 +37,7 @@ game/                 Godot 4.7 project (GDScript)
   i18n/               the game's translations (messages.pot and one .po per language)
   tests/              headless tests, run in CI
 android/              the app's own Android plugin (the share sheet) and the Gradle checksums
-i18n/                 the website's translations and each language's glossary
+i18n/                 the website's translations (the rules and glossaries are the Vraki Atlas's: https://atlas.husbandoutworld.com/translations/)
 site/                 the website (GitHub Pages); CI exports the game into site/play/ (installable app)
   google0c08003a2b869d98.html  Google Search Console verification: never remove or edit it
 docs/
