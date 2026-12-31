@@ -535,10 +535,6 @@
   "en": "Ready to merge",
   "t": "可以合并"
  },
- "a20444936f7e": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
-  "t": "安卓应用有自己的工作流：游戏每次改动都会为测试手机生成一个调试版 APK，用当场生成的一次性密钥签名。它用 Gradle 构建，这样应用就能带上游戏自己的小型安卓插件，也就是手机的分享菜单（issue #215）；Gradle 获取的每个库都会与仓库中保存的校验和核对。密钥库、密码或其他机密从不进入仓库，正式版也从不在 CI 中构建。同一个工作流还会为 Google Play 和 Game Center 画出成就奖章，附上包含每种语言的 Play 导入文件，并把它们放在 APK 旁边（issue #517）。第三个工作流为 Linux 构建游戏，以便在 Steam 版推出前在 Steam Deck 上测试（issue #522）。"
- },
  "a2555f9323d2": {
   "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
   "t": "凡是显示在两处的东西都来自一个来源，绝不用粘贴的副本。致谢和支持文字放在一个文件里，游戏、首页和应用描述都读它。隐私政策和 AI 声明是变成页面的 Markdown 文件。每个页面的页头、页脚和加载画面各自从一个部件写入。会走样的副本迟早出问题，所以 CI 不放行。"
@@ -590,6 +586,10 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "把玩家看到的每个名字都送去翻译"
+ },
+ "b0a8f76bcf7e": {
+  "en": "The Android app has its own workflow: a debug APK for test phones, made at night when the game has changed that day, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). The same night builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "安卓应用有自己的工作流：当天游戏有改动时，会在夜里为测试手机生成一个调试版 APK，用当场生成的一次性密钥签名。它用 Gradle 构建，这样应用就能带上游戏自己的小型安卓插件，也就是手机的分享菜单（issue #215）；Gradle 获取的每个库都会与仓库中保存的校验和核对。密钥库、密码或其他机密从不进入仓库，正式版也从不在 CI 中构建。同一个工作流还会为 Google Play 和 Game Center 画出成就奖章，附上包含每种语言的 Play 导入文件，并把它们放在 APK 旁边（issue #517）。同一晚还会为 Linux 构建游戏，以便在 Steam 版推出前在 Steam Deck 上测试（issue #522）。"
  },
  "b0e91dc6d245": {
   "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",

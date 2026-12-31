@@ -535,10 +535,6 @@
   "en": "Ready to merge",
   "t": "병합 준비 완료"
  },
- "a20444936f7e": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
-  "t": "안드로이드 앱은 따로 워크플로가 있어요. 게임이 바뀔 때마다 테스트 폰용 디버그 APK를 그 자리에서 만든 일회용 키로 서명해서 만들어요. Gradle로 빌드하기 때문에 게임의 작은 자체 안드로이드 플러그인인 휴대폰 공유 메뉴를 앱에 넣을 수 있어요(issue #215). Gradle이 가져오는 모든 라이브러리는 저장소에 보관한 체크섬과 대조해요. 키스토어나 비밀번호 같은 비밀은 절대 저장소에 들어가지 않고, 출시용 빌드는 CI에서 절대 만들지 않아요. 같은 워크플로가 Google Play와 Game Center용 업적 메달을 그리고, 모든 언어가 담긴 Play 가져오기 파일과 함께 APK 옆에 보관해요(issue #517). 세 번째 워크플로는 Steam 출시 전에 Steam Deck에서 테스트할 수 있도록 게임을 Linux용으로 빌드해요(issue #522)."
- },
  "a2555f9323d2": {
   "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
   "t": "두 곳에 보이는 것은 모두 하나의 원본에서 오고, 붙여 넣은 사본은 절대 쓰지 않아요. 크레딧과 후원 문구는 파일 하나에 있고, 게임과 홈페이지와 앱 설명이 모두 그걸 읽어요. 개인정보 처리방침과 AI 공개는 페이지가 되는 Markdown 파일이에요. 모든 페이지의 머리글, 바닥글, 로딩 화면은 각각 부품 하나에서 써 넣어요. 어긋나는 사본은 언젠가 버그가 되니까 CI가 받아 주지 않아요."
@@ -590,6 +586,10 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "플레이어가 보는 모든 이름을 번역으로 보냄"
+ },
+ "b0a8f76bcf7e": {
+  "en": "The Android app has its own workflow: a debug APK for test phones, made at night when the game has changed that day, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). The same night builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "안드로이드 앱은 따로 워크플로가 있어요. 그날 게임이 바뀌었으면 밤에 테스트 폰용 디버그 APK를 그 자리에서 만든 일회용 키로 서명해서 만들어요. Gradle로 빌드하기 때문에 게임의 작은 자체 안드로이드 플러그인인 휴대폰 공유 메뉴를 앱에 넣을 수 있어요(issue #215). Gradle이 가져오는 모든 라이브러리는 저장소에 보관한 체크섬과 대조해요. 키스토어나 비밀번호 같은 비밀은 절대 저장소에 들어가지 않고, 출시용 빌드는 CI에서 절대 만들지 않아요. 같은 워크플로가 Google Play와 Game Center용 업적 메달을 그리고, 모든 언어가 담긴 Play 가져오기 파일과 함께 APK 옆에 보관해요(issue #517). 같은 날 밤에 Steam 출시 전에 Steam Deck에서 테스트할 수 있도록 게임을 Linux용으로도 빌드해요(issue #522)."
  },
  "b0e91dc6d245": {
   "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",
