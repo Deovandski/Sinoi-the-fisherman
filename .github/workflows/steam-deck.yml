@@ -5,12 +5,10 @@ name: Steam Deck debug build
 # Made with the official templates from the pinned Godot download (tools/godot.sha512):
 # self-built or dev templates can fail on the Deck, and the pack is never encrypted.
 # This is not a Steam release: nothing here talks to Steam.
+# When: .github/workflows/nightly.yml calls it at 3:39 AM if main moved since its last build. To build any branch
+# right away: Actions tab > this workflow > Run workflow.
 on:
-  push:
-    branches: [main]
-    paths: ["game/**", "tools/get_godot.py", "tools/godot.sha512", ".github/workflows/**"]
-  pull_request:
-    paths: ["game/**", "tools/get_godot.py", "tools/godot.sha512", ".github/workflows/**"]
+  workflow_call:
   workflow_dispatch:
 
 permissions:

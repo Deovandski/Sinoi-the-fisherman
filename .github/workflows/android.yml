@@ -6,12 +6,10 @@ name: Android debug build
 #
 # Release builds are NOT made here. The release keystore never goes into the
 # repo; see docs/BUILDING.md for signing on your own machine.
+# When: .github/workflows/nightly.yml calls it at 3:39 AM if main moved since its last build. To build any branch
+# right away: Actions tab > this workflow > Run workflow.
 on:
-  push:
-    branches: [main]
-    paths: ["game/**", "android/**", "tools/get_godot.py", "tools/godot.sha512", "tools/android_build.py", "tools/site_address.py", ".github/workflows/**"]
-  pull_request:
-    paths: ["game/**", "android/**", "tools/get_godot.py", "tools/godot.sha512", "tools/android_build.py", "tools/site_address.py", ".github/workflows/**"]
+  workflow_call:
   workflow_dispatch:
 
 permissions:

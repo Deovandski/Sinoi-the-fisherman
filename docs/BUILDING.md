@@ -5,7 +5,7 @@ One Godot 4.7 project (`game/`) builds both versions:
 | Version | Preset | Output | Made by |
 | --- | --- | --- | --- |
 | Browser | `Web` | `index.html` + `.wasm` + `.pck` | CI on every push to `main` (deployed to GitHub Pages), or locally |
-| Android (testing) | `Android`, debug | debug-signed `.apk` | CI artifact on every push to `main`, or locally |
+| Android (testing) | `Android`, debug | debug-signed `.apk` | CI artifact, every night that `main` has moved, or locally |
 | Android (Google Play) | `Android`, release, Gradle + AAB | release-signed `.aab` | Locally only, with the private release keystore |
 
 ## Tools
@@ -18,7 +18,8 @@ One Godot 4.7 project (`game/`) builds both versions:
 ```
 godot --path game                                                  # open the editor
 godot --headless --path game --import                              # import assets (first run)
-godot --headless --path game -s res://tests/test_save_manager.gd   # tests; exit code 1 on failure
+python3 tools/run_tests.py                                         # every test, side by side; exit code 1 on failure
+godot --headless --path game -s res://tests/test_save_manager.gd   # just one
 ```
 
 ## Web build (installable app)
@@ -110,6 +111,19 @@ The site is moving from this repository's address on `deovandski.github.io` to *
 
 The version is MAJOR.MINOR.PATCH (0.2.41). People set MAJOR.MINOR in `game/project.godot` (`config/version`) and `game/export_presets.cfg` (`version/name`). The PATCH is never stored. `tools/version.py` counts the pull requests merged into main since MAJOR.MINOR last changed, and CI stamps the result into each build before exporting it. That covers the title screen, the debug page's `stats.json`, and the APK's version name and version code (MAJOR × 1,000,000 + MINOR × 10,000 + PATCH, so it always grows). Raising MAJOR or MINOR starts the count again at 0. A PR's build shows the number it would get, with `-pr`. CI needs the full git history for this (`fetch-depth: 0`). `python3 tools/version.py --check` fails if a patch number is ever written into the repo.
 
+## What CI builds, and when
+
+| When | What | Workflow |
+| --- | --- | --- |
+| A pull request | Every test, and the website with the web game | `pages.yml` |
+| A push to `main` | The same, then the website is deployed | `pages.yml` |
+| 3:39 AM in Chicago, if `main` has moved since the last ones | The Android and Steam Deck debug builds | `nightly.yml`, which runs `android.yml` and `steam-deck.yml` |
+
+- **An Android or Steam Deck build right now,** of any branch: Actions > *Android debug build* or *Steam Deck debug build* > Run workflow. Do it for a pull request that changes `android/`, the export presets or the Godot version: its own checks don't build either one.
+- **"Has moved"** means `main` is at another commit than the last nightly run that went well. A night that failed doesn't count, so the next one tries again.
+- **3:39 is when GitHub is asked.** It starts scheduled runs when it has room: this repository's have started seven to eleven hours late (December 2026). *Run workflow* on the nightly one doesn't wait.
+- **The tests** run on four machines, each playing one test per core (`tools/run_tests.py`; its parts are evened out by the seconds in `game/tests/suite.json`). The website and the web game are built next to them, and `main` deploys only when everything passed.
+
 ## What the builds trust
 
 Nothing the website or the game does reaches another site by itself, and CI only runs tools it can check. Three checks keep that true (the outside-contacts review of 2026-12-06):
@@ -150,13 +164,13 @@ Godot creates a debug keystore automatically the first time you export. With a p
 
 - One click: the Android button in the editor's top-right toolbar builds and installs on the connected phone.
 - Command line: `godot --headless --path game --export-debug "Android" ../build/android/sinoi-debug.apk`, then `adb install -r build/android/sinoi-debug.apk`.
-- From CI: Actions > *Android debug build* > latest run > Artifacts > `sinoi-the-fisherman-debug-apk`. Unzip and install with `adb install -r`.
+- From CI: Actions > *Nightly Android and Steam Deck builds* > the latest run that built > Artifacts > `sinoi-the-fisherman-debug-apk`. Unzip and install with `adb install -r`.
 
 Debug builds can't be uploaded to Google Play.
 
 ## Steam Deck debug build (Linux)
 
-A Linux build for testing on a Steam Deck (#522; the Steam release itself is #518). Every change to the game builds it: Actions > *Steam Deck debug build* > Artifacts > `sinoi-the-fisherman-steam-deck-debug`. How to put it on a Deck: [STEAM-DECK.md](STEAM-DECK.md).
+A Linux build for testing on a Steam Deck (#522; the Steam release itself is #518). Built every night that `main` has moved: Actions > *Nightly Android and Steam Deck builds* > the latest run that built > Artifacts > `sinoi-the-fisherman-steam-deck-debug`. How to put it on a Deck: [STEAM-DECK.md](STEAM-DECK.md).
 
 - By hand: `python3 tools/get_godot.py --templates linux`, then `godot --headless --path game --export-debug "Linux" ../build/linux/sinoi-the-fisherman.x86_64`. One file, with the game packed inside (`embed_pck`).
 - Only the official templates from the pinned download: builds made from self-built or dev templates can fail on the Deck. The pack is never encrypted, since encrypted packs have failed under Steam's Linux runtime.
