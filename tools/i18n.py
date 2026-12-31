@@ -21,9 +21,11 @@ How it works
 
 Store layout (i18n/<lang>/)
   meta.json          the language's name, <html lang>, direction and the banner
-  glossary.json      how names and recurring terms are written (read by whoever translates)
   _shared.json       segments on more than one page (header, Settings, footer)
   pages/<page>.json  everything else: {"<hash>": {"en": "<English HTML>", "t": "<translation>"}}
+
+The rules, and how each name is written in each language, are the Vraki Atlas's
+(tools/translation_rules.py has the addresses); `todo` puts them in every work file.
 
 Command line
   python3 tools/i18n.py status                     what's translated, per language
@@ -51,6 +53,7 @@ from collections import Counter
 from lxml import html as LH
 
 import site_address
+import translation_rules
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -399,9 +402,9 @@ def cmd_todo(a):
             break
         budget -= s["words"]
         items.append({"h": h, "page": s["pages"][0], "en": s["en"], "t": ""})
-    json.dump({"lang": a.lang, "glossary": f"i18n/{a.lang}/glossary.json",
+    json.dump({"lang": a.lang, **translation_rules.for_work_file(a.lang),
                "rules": 'Translate "en" into "t". Keep every HTML tag and attribute exactly (only translate visible text and '
-                        'alt/title text). Write names as glossary.json says. Leave "t" empty to skip.',
+                        'alt/title text). Write names as the glossary says. Leave "t" empty to skip.',
                "items": items}, sys.stdout, ensure_ascii=False, indent=1)
     sys.stdout.write("\n")
     print(f"{len(items)} segments, {sum(text_words(i['en']) for i in items):,} words", file=sys.stderr)
