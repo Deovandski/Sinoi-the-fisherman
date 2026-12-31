@@ -19,9 +19,10 @@ Work files: {"lang": "ja", "items": [{"id": "...", "plural": "..." or null,
 "note": "...", "t": ""}]}, with a "context" where the same English means two
 things (tr("OK", "a hit")). Fill "t" with the translation (for a plural, a list
 with one form per plural form of the language, in its order). Text in work
-files is plain (not PO-escaped). The rules for translating are in CLAUDE.md
-(Translations), and each language's names are in i18n/<lang>/glossary.json
-(the website's glossary; the series' spellings win).
+files is plain (not PO-escaped). The rules for translating, and how each name is
+written in each language, are the Vraki Atlas's (tools/translation_rules.py has
+the addresses, and `todo` puts them in every work file); what's only the game's
+is in CLAUDE.md (Translations).
 """
 import argparse
 import json
@@ -31,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import game_pot  # noqa: E402  (sort_key: the order of the entries, #407)
+import translation_rules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 POT = ROOT / "game" / "i18n" / "messages.pot"
@@ -245,7 +247,7 @@ def cmd_todo(lang: str, maximum: int) -> None:
                       "note": (note + (" (" + refs + ")" if refs else "")).strip(), "t": ""})
         if maximum and len(items) >= maximum:
             break
-    json.dump({"lang": lang, "items": items}, sys.stdout, ensure_ascii=False, indent=1)
+    json.dump({"lang": lang, **translation_rules.for_work_file(lang), "items": items}, sys.stdout, ensure_ascii=False, indent=1)
     print()
 
 
