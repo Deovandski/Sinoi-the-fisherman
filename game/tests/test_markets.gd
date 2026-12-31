@@ -309,11 +309,11 @@ func _test_throw_away() -> void:
 	_check(c.mine.fish().size() == 1 and c.throw_away({"item": "sanbi", "data": {"fish": "sanbi"}}) == "", "only fish that are really his")
 
 
-## The Market's menu (Deovandski, 2026-12-13): each section shows only its
-## stalls, every stall is in one, and backpacks went with the camps.
+## The market's shops (TownShops): each shows only its stalls, every stall is in
+## one, and backpacks went with the camps.
 func _test_sections() -> void:
 	var seen := []
-	for id in MarketMenu.SECTIONS:
+	for id in TownShops.SECTIONS.values():
 		var stalls := Market.stalls_of(id)
 		_check(not stalls.is_empty(), "the %s section has stalls" % id)
 		for t in stalls:
@@ -326,11 +326,11 @@ func _test_sections() -> void:
 	_check(Market.stalls_of("fishing_store") == ["rods", "reels", "tackle"], "the fishing store: rods, reels and tackle")
 	_check(Market.stalls_of("camping") == ["camps", "bags"], "Camping: camps and backpacks (Deovandski: \"Move the backpack store items under camps\")")
 	_check(Market.stalls_of("") == [], "no section: every stall")
-	_check(MarketMenu.section_name("fishing_store").ends_with("♥"), "the Fishing Store has its heart")
-	_check(MarketMenu.section_title("camping", "Sanbi") == "Sanbi camping", "a section's title names the town")
-	_check(MarketMenu.section_name("market") == "Fishmonger" and MarketMenu.section_title("market", "Sanbi") == "Sanbi fishmonger", "the fish section is the Fishmonger (#787)")
-	_check(MarketMenu.section_title("", "Sanbi") == "Sanbi market", "the menu itself is still the town's market")
-	_check(MarketMenu.section_icon("market") == HudIcons.icon("fishmonger") and HudIcons.icon("fishmonger") != HudIcons.icon("market"), "with its own icon")
+	_check(TownShops.called("fishing_store").ends_with("♥"), "the Fishing Store has its heart")
+	_check(TownShops.title("camping", "Sanbi") == "Sanbi camping", "a section's title names the town")
+	_check(TownShops.called("fishmonger") == "Fishmonger" and TownShops.title("market", "Sanbi") == "Sanbi fishmonger", "the fish section is the Fishmonger (#787)")
+	_check(TownShops.title("", "Sanbi") == "Sanbi market", "the square is still the town's market")
+	_check(TownShops.icon("fishmonger") == HudIcons.icon("fishmonger") and HudIcons.icon("fishmonger") != HudIcons.icon("market"), "with its own icon")
 
 
 func _test_explainers() -> void:

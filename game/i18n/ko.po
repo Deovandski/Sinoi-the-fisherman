@@ -1382,6 +1382,10 @@ msgstr[0] "답장은 약 %d일 뒤에 날아와요."
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "에구아가 시노이와 짐을 실어 날라요: 여행이 싸지고, 배낭에 안장 주머니가 생기고, 길 위의 말썽도 줄어요. 한 마리 기르는 데 하룻밤 펄 하나가 들어요."
 
+#. data/city_points.json: services.eguas.line (what a spot of the town is for, on its card in the city view)
+msgid "An Egua of his own, for the road."
+msgstr ""
+
 #. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
 msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
 msgstr "다른 놈보다 두 배는 크고, 털이 군데군데 빠지고 이빨투성이인 에구아가 시노이에게 발을 구르며 콧김을 뿜는다."
@@ -2303,6 +2307,10 @@ msgstr "쾅!"
 msgid "Bum’py’…"
 msgstr "덜’컹’…"
 
+#. data/city_points.json: services.steen.line (what a spot of the town is for, on its card in the city view)
+msgid "Bundles of Steen, to chew every morning."
+msgstr ""
+
 msgid "Bunk"
 msgstr "침상"
 
@@ -2421,6 +2429,7 @@ msgstr "캠핑"
 msgid "Camps"
 msgstr "야영 도구"
 
+#. data/city_points.json: services.camping.line (what a spot of the town is for, on its card in the city view)
 msgid "Camps to sleep in on the road, and bigger backpacks."
 msgstr "길에서 잘 야영 도구와 더 큰 배낭."
 
@@ -4209,6 +4218,10 @@ msgstr "시노이가 낚는 산비는 모두 품질이 한 단계 높다. 부두
 msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
 msgstr "일지에 모든 종이 있고 산비에서 산비 97마리를 낚은 상태. 세 마리 더 낚고 산비 바다에서 낚시하면 다음 입질이 왕이다."
 
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Every stall at one counter: fish, gear, camps, Steen and Eguas."
+msgstr ""
+
 msgid "Every text a size up, from the next screen on."
 msgstr "다음 화면부터 모든 글자가 한 단계 커져요."
 
@@ -5068,6 +5081,7 @@ msgstr "프리이시 강변"
 msgid "Freeze until she's gone"
 msgstr "갈 때까지 꼼짝 않기"
 
+#. data/city_points.json: services.fishmonger.line (what a spot of the town is for, on its card in the city view)
 msgid "Fresh fish! Come and have a look!"
 msgstr "싱싱한 생선이요! 구경하고 가세요!"
 
@@ -5293,6 +5307,10 @@ msgstr "간헐천 옆 호스텔"
 msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr "찾아낸 선물과 보물이에요. 고르면 판매에 하나씩 더해져요."
 
+#. data/city_points.json: services.toys.line (what a spot of the town is for, on its card in the city view)
+msgid "Gifts for Itanema, sent home to Sanbi by Winga."
+msgstr ""
+
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "이타네마에게 줄 선물, 윙가로 산비에 보내요. 가끔 선물하면 그녀가 행복해요."
 
@@ -5424,6 +5442,14 @@ msgstr "낚시하러 가기: %s"
 #. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.fishmonger.go (the button that goes in there)
+#. data/city_points.json: services.fishing_store.go (the button that goes in there)
+#. data/city_points.json: services.camping.go (the button that goes in there)
+#. data/city_points.json: services.steen.go (the button that goes in there)
+#. data/city_points.json: services.eguas.go (the button that goes in there)
+#. data/city_points.json: services.toys.go (the button that goes in there)
+#. data/city_points.json: services.gels.go (the button that goes in there)
+#. data/city_points.json: services.goods.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
@@ -8334,6 +8360,7 @@ msgstr "나리 젤"
 msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
 msgstr "나리 젤을 제값에, 재료를 가져오면 더 싸게 만들어 줘요. 배낭에 들어가고 낚시할 때 저절로 써요."
 
+#. data/city_points.json: services.gels.line (what a spot of the town is for, on its card in the city view)
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr "나리 젤, 여기서 만들어요. 재료를 가져오면 더 싸게 만들어 드려요."
 
@@ -10423,6 +10450,10 @@ msgstr "낚싯대"
 msgid "Rods"
 msgstr "낚싯대"
 
+#. data/city_points.json: services.fishing_store.line (what a spot of the town is for, on its card in the city view)
+msgid "Rods, reels and tackle, from the town's merchants."
+msgstr ""
+
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "낚싯대, 릴, 채비. 마을 상인들에게서: 시노이가 여기서 물고기를 팔며 친해지는 사람들(하트)."
 
@@ -11194,10 +11225,6 @@ msgstr "시장에서 파세요. 내일 낚시할 {fee}펄은 남겨 두고요."
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "여기서 물고기를 판다. 그가 찾은 보물과 선물도. 가격은 매일 바뀌고, 시장마다 따로 쳐준다. !는 해시 물고기를 산다는 뜻."
-
-#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
-msgid "Sell fish, buy gear, camps, Steen and Eguas."
-msgstr "물고기를 팔고, 장비, 야영 도구, 스틴, 에구아를 사요."
 
 #. data/magazine.json: the magazine guide, page "From pearls to sapphires"
 msgid "Sell to the same merchants. Their hearts fill up, and friends offer free rides."
@@ -13592,8 +13619,8 @@ msgstr "지친 물고기가 배 옆에서 뛰어오른다. 길게 눌러 뜰채�
 msgid "The Tolerideme Castle"
 msgstr "톨레리데메 성"
 
-msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
-msgstr "마을 시장: 물고기를 팔고, 장비, 야영 도구, 스틴, 에구아를 사고, 재단사에 들르거나 밥을 먹는다. !는 해시 물고기를 산다는 뜻."
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, all at one counter. A ! means it buys Hash fish."
+msgstr ""
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "이 마을만의 요리, 세계관 설정에서. 여기서 먹으면 바로 기력이 돌아오고, 포장한 간식은 다음 낚시 중에 먹는다."
@@ -13842,6 +13869,10 @@ msgstr "짙은 안개가 밀려와 배가 기어가듯 느려져요."
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "작업대에 가져갈 물건. 생선과 알을 절일 산비 소금 같은 것."
+
+#. data/city_points.json: services.goods.line (what a spot of the town is for, on its card in the city view)
+msgid "Things to carry for the craft bench."
+msgstr ""
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"

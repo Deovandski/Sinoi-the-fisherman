@@ -1583,7 +1583,7 @@ func _on_first_catch(choice: int, tips: CatchDialog) -> void:
 	tips.queue_free()
 	_stage.held = false
 	if choice == 1:
-		MarketMenu.reopen = true   # the map opens on the market's menu
+		TownShops.go_to = "fishmonger"   # the map opens on his door
 		_leave()
 	elif choice == 2:
 		_sleep()

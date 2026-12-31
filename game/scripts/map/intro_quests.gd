@@ -92,7 +92,7 @@ static func open(save: Dictionary, id: String) -> bool:
 	return steps(save).any(func(q): return str(q.step) == id and str(q.state) == Quests.OPEN)
 
 
-## Does `target` glow ("market", "fishmonger", "home", "give", "travel") at
+## Does `target` glow ("market", "home", "give", "travel") at
 ## `place` ("" for anywhere)? While an open step names it in its 'glow', and
 ## its 'place' (if it has one) is `place`.
 static func glows(save: Dictionary, target: String, place := "") -> bool:

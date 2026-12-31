@@ -434,17 +434,8 @@ func _ready() -> void:
 		_build_popup()
 		_place_popup()
 		_lift_fade.call_deferred()
-	# Back from a section of the market: its menu again, unless a card waits
-	# (his first fish, then Market): the menu opens as it closes.
-	var market := MarketMenu.reopen and Market.has_market(_map.here)
-	MarketMenu.reopen = false
-	if not market:
-		MarketMenu.left_by = ""
 	var sleep := SleepMenu.reopen   # a trip's end, or back from the tavern
 	SleepMenu.reopen = ""
-	if market and not DayLedger.due():
-		market = false
-		_open_market_menu.call_deferred()
 	if HalfCruros.deliver(SaveManager.data):   # the guild's parcel, told in _news()
 		SaveManager.save_local()
 	# Forway's word on his loan: a notice, the guards, or the contract
@@ -464,11 +455,7 @@ func _ready() -> void:
 	# Back from fishing or the road: the end of trip card. And the day in
 	# review (#937) after a night with no bedtime scene (he collapsed). The
 	# rest of the news comes as they close.
-	var cards := DayReviewCard.show_due.bind(self, SaveManager.data, func():
-		if market:
-			_open_market_menu.call_deferred()
-		else:
-			_news())
+	var cards := DayReviewCard.show_due.bind(self, SaveManager.data, _news)
 	if sleep != "":   # straight to bed: the night's own cards tell the trip (DayLedger.take_due)
 		(func():
 			open_sleep(sleep)
@@ -1322,7 +1309,7 @@ func _build_places() -> void:
 		for s in TownServices.at(SaveManager.data, _selected):
 			if str(s.group) != group:
 				continue
-			var tile := _place_button(str(s.id), str(s.name), str(s.caption), open_service.bind(str(s.id)))
+			var tile := _place_button(str(s.id), str(s.name), str(s.caption), open_service.bind(str(s.id)), s.get("icon"))
 			if str(s.shut) != "":
 				tile.disabled = true
 				tile.tooltip_text = str(s.shut)
@@ -1330,20 +1317,20 @@ func _build_places() -> void:
 				tile.modulate = Color(1, 1, 1, 0.45)   # done today: it still opens, to say so
 			tiles.append(tile)
 			if str(s.id) == "market":
-				MarketMenu.add_hash_badge(tile, _selected, SaveManager.data)   # while he carries a Hash fish (#880)
+				TownShops.add_hash_badge(tile, _selected, SaveManager.data)   # while he carries a Hash fish (#880)
 				# The first step "Sell a fish" (#880): the way to the Fishmonger glows,
 				# unless Go fishing glows on this card (#885).
 				if FirstCatch.market_glows(SaveManager.data, _selected):
 					Glow.on.call_deferred([tile])   # once the row is on the screen
 			elif str(s.id) == "home" and IntroQuests.glows(SaveManager.data, "home", _selected):
 				Glow.on.call_deferred([tile])   # the intro line: Zico's gift to give (#887)
-		# Four or more: two rows, so the tiles keep room for their words (#576, #763).
-		var first := tiles.size() if tiles.size() <= 3 else ceili(tiles.size() / 2.0)
-		for part in [tiles.slice(0, first), tiles.slice(first)]:
+		# Four or more: rows of up to four, so the tiles keep room for their words (#576, #763).
+		var rows := 1 if tiles.size() <= 3 else maxi(ceili(tiles.size() / 4.0), 2)
+		var each := maxi(ceili(tiles.size() / float(rows)), 1)
+		for part in range(rows).map(func(r): return tiles.slice(r * each, (r + 1) * each)):
 			if part.is_empty():
 				continue
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 3)
+			var row := UiParts.flow_row()   # long words (Portuguese on a wide screen) take another line
 			for t in part:
 				row.add_child(t)
 			_box.add_child(row)
@@ -1353,8 +1340,14 @@ func _build_places() -> void:
 ## pin.
 func open_service(id: String) -> void:
 	match id:
-		"market":
-			_open_market_menu()   # its own menu (Deovandski, 2026-12-13)
+		"market", "fishmonger", "fishing_store", "camping", "steen", "eguas":
+			_open_market(TownShops.section(id))   # the square has every stall, a shop its own
+		"toys":
+			_over_town(ItanemaPanel.open(self, _selected))
+		"gels":
+			_over_town(GelShopPanel.open(self, _selected))
+		"goods":
+			_over_town(GoodsShopPanel.open(self, _selected))
 		"home":
 			_open_home()
 		"guild":
@@ -1368,9 +1361,9 @@ func open_service(id: String) -> void:
 		"inn":
 			SleepMenu.go_to_bed(self)
 		"shark":
-			_around_pin(SharkMenu.open(self, _selected, _pin_of(id)))
+			_over_town(SharkMenu.open(self, _selected))
 		"styles":
-			_around_pin(TailorMenu.open(self, _selected, _pin_of(id)))
+			_over_town(TailorMenu.open(self, _selected))
 		"embassy":
 			_go_to_embassy()
 		_:
@@ -1406,13 +1399,14 @@ func _pin_of(id: String) -> Callable:
 	return func() -> Vector2: return _city.pin_spot(id) if city_on() else Vector2.INF
 
 
-## A wheel is open around a pin: the town's card steps aside, and every deal
-## shows on the map behind it, his energy, purse, warnings and backpack.
-func _around_pin(menu: WheelMenu) -> void:
+## A shop (ShopCounter and the like) or a wheel (WheelMenu) is open over the
+## town: its card steps aside, and every deal shows on the map behind it, his
+## energy, purse, warnings and backpack.
+func _over_town(shop: Control) -> void:
 	_city.hush(true)
-	menu.tree_exiting.connect(_city.hush.bind(false))
-	for deal in [menu.changed, menu.closed]:
-		deal.connect(func():
+	shop.tree_exiting.connect(_city.hush.bind(false))
+	for deal in ["changed", "closed"].filter(func(s): return shop.has_signal(s)):
+		shop.connect(deal, func():
 			_refresh_status()
 			_refresh_pack_count()
 			_build_popup()
@@ -1422,17 +1416,20 @@ func _around_pin(menu: WheelMenu) -> void:
 ## Home in Sanbi (issue #729): Itanema playing with her doll, the toys to
 ## give her, and bed.
 func _open_home() -> void:
-	_around_pin(HomePanel.open(self, _pin_of("home")))
+	_over_town(HomePanel.open(self, _pin_of("home")))
 
 
-## The Market, a wheel of its shops.
-func _open_market_menu() -> void:
-	_around_pin(MarketMenu.open(self, _selected, _pin_of("market")))
+## The market's counter, on one shop's stalls (TownShops.SECTIONS), or on all
+## of them with "".
+func _open_market(section := "") -> void:
+	Market.after_trip = false
+	Market.section = section
+	get_tree().change_scene_to_file("res://scenes/market.tscn")
 
 
 ## Where he sleeps (SleepMenu.go_to_bed), `start` the slice it starts on.
 func open_sleep(start := "") -> void:
-	_around_pin(SleepMenu.open(self, "", _pin_of("inn" if not Inn.at_home(SaveManager.data) else "home"), start))
+	_over_town(SleepMenu.open(self, "", _pin_of("inn" if not Inn.at_home(SaveManager.data) else "home"), start))
 
 
 ## The intro quest line's card due now (issue #887; IntroCard): Zico's gift
@@ -1465,22 +1462,22 @@ func _sinoi_actions(id: String) -> Array:
 	match id:
 		"energy":
 			var out := [sleep]
-			if Food.has_restaurant(here) and not Market.has_market(here):
+			if Food.has_restaurant(here):
 				out.append([tr("Eat"), _open_restaurant])
 			return out
 		"awake":
 			return [sleep]
 		"steen":
-			return [[tr("Market"), _open_market_menu]] if Market.has_market(here) else []
+			return [[TownShops.called("steen"), _open_market.bind(TownShops.section("steen"))]] if Market.has_market(here) else []
 		"bank":
 			return [[tr("Embassy"), _go_to_embassy.bind(EmbassyDesk.STORE)]] if Loans.has_embassy(here) else []
 		"itanema":
-			return [[tr("Toy store"), func(): ItanemaPanel.open(self, here)]] if ItanemaCare.has_store(here) else []
+			return [[tr("Toy store"), func(): _over_town(ItanemaPanel.open(self, here))]] if ItanemaCare.has_store(here) else []
 	return []
 
 
 func _open_restaurant() -> void:
-	_around_pin(RestaurantPanel.open(self, _selected, _pin_of("eat")))
+	_over_town(RestaurantPanel.open(self, _selected))
 
 
 ## The craft bench over the map (issue #351).
@@ -1490,7 +1487,7 @@ func _open_craft() -> void:
 	bench.closed.connect(func():
 		if bench.outcome == "threat" or bench.outcome == "lost":
 			get_tree().change_scene_to_file(Trip.scene_after_sleep(bench.outcome)))
-	_around_pin(bench)
+	_over_town(bench)
 
 
 ## A place's button: its icon with a word under it ("Trader", "Sleep";
@@ -1506,11 +1503,11 @@ func _open_science() -> void:
 		_place_popup.call_deferred())
 
 
-func _place_button(icon_name: String, name: String, caption: String, action: Callable) -> Button:
-	var b := UiParts.icon_tile(HudIcons.icon(icon_name), caption, name, action)
+func _place_button(icon_name: String, name: String, caption: String, action: Callable, icon: Texture2D = null) -> Button:
+	var b := UiParts.icon_tile(icon if icon != null else HudIcons.icon(icon_name), caption, name, action)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # each row shares its width out evenly
 	b.set_meta("place", icon_name)
-	Explain.attach(b, func() -> Dictionary: return Explainers.place(icon_name))
+	Explain.attach(b, func() -> Dictionary: return TownShops.about(icon_name) if TownShops.at(_selected).has(icon_name) else Explainers.place(icon_name))
 	return b
 
 

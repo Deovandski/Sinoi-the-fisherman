@@ -1,10 +1,11 @@
 class_name WheelMenu
 extends Control
 ## A place in town as a wheel around its pin (RadialMenu), over the town's
-## picture: the market since 2026-12-25, and the loan shark, home, the craft
-## bench, the restaurant, the tailor and the beds since 2026-12-26 (Deovandski:
+## picture: home, the craft bench and the beds, since 2026-12-26 (Deovandski:
 ## "Basically turning the tabs into the radio system to better integrate into
-## the city view"; white paper chapter 16, "The wheel"). What used to be a tab
+## the city view"; white paper chapter 16, "The wheel"). A shop isn't one since
+## 2026-12-31 ("move away from the radial selection on shops"): it has a building
+## of its own (TownShops) and a counter (ShopCounter). What used to be a tab
 ## is a slice, and taking it opens a dialog over the wheel (WheelDialog), a
 ## wheel of its own, or another place.
 ##
@@ -22,7 +23,6 @@ extends Control
 ## - After a deal call deal(note): the save, the dialog, the wheel and whoever
 ##   opened it (`changed`) all show it.
 ## - enter(level) puts another wheel in its place (the beds); Back leaves it.
-## - With one thing to do there's no wheel: its dialog opens at once.
 ## - Opened from another wheel, it takes that one's place until it closes.
 
 signal closed
@@ -57,7 +57,6 @@ var _middles := {}
 var _starts := {}                 # a level -> where its wheel starts
 var _under: WheelMenu
 var _settle := 0
-var _alone := false               # it opened its one dialog at once
 
 
 ## Puts `menu` over the screen `from` is on.
@@ -131,10 +130,6 @@ func _ready() -> void:
 	_add_sign()
 	_spin(true)
 	move_to_front()
-	if wheel.options.size() == 1 and level == "":
-		_alone = true
-		wheel.visible = false
-		take.call_deferred(str(wheel.options[0].id))
 
 
 ## The save and the backpack, read afresh: another screen may have changed them.
@@ -198,7 +193,6 @@ func _spin(grow: bool) -> void:
 		_look(id))
 	wheel.dismissed.connect(close)
 	wheel.laid_out.connect(func(): _look(str(wheel.options[wheel.at].id) if wheel.at >= 0 else ""))
-	wheel.visible = not _alone
 	_stack.add_child(wheel)
 	wheel.add_child(_sign)
 	_look(str(wheel.options[wheel.at].id) if wheel.at >= 0 else "")
@@ -262,10 +256,7 @@ func show_dialog(id: String) -> void:
 	dialog.left = func():
 		dialog = null
 		note = ""
-		if _alone:
-			leave()
-		else:
-			refresh()
+		refresh()
 	add_child(dialog)
 	dialog.build()
 	dialog._center.call_deferred()
@@ -320,7 +311,7 @@ func leave() -> void:
 
 ## Only the bar, over a mini-game played here.
 func bare(on: bool) -> void:
-	wheel.visible = not on and not _alone
+	wheel.visible = not on
 	_back.visible = not on
 	if dialog != null:
 		dialog.visible = not on

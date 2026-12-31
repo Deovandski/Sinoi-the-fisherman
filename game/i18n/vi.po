@@ -1382,6 +1382,10 @@ msgstr[0] "Hồi âm sẽ bay về sau khoảng %d ngày."
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "Egua chở Sinoi và đồ đạc: đi đường rẻ hơn, túi yên cho ba lô, và ít rắc rối hơn trên đường. Nuôi một con tốn một bi Pearl mỗi đêm."
 
+#. data/city_points.json: services.eguas.line (what a spot of the town is for, on its card in the city view)
+msgid "An Egua of his own, for the road."
+msgstr ""
+
 #. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
 msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
 msgstr "Một con Egua to gấp đôi con khác, trụi lông từng mảng và toàn răng, giậm chân và khịt mũi vào Sinoi."
@@ -2303,6 +2307,10 @@ msgstr "Va!"
 msgid "Bum’py’…"
 msgstr "Xóc’…"
 
+#. data/city_points.json: services.steen.line (what a spot of the town is for, on its card in the city view)
+msgid "Bundles of Steen, to chew every morning."
+msgstr ""
+
 msgid "Bunk"
 msgstr "Giường"
 
@@ -2421,6 +2429,7 @@ msgstr "Cắm trại"
 msgid "Camps"
 msgstr "Trại"
 
+#. data/city_points.json: services.camping.line (what a spot of the town is for, on its card in the city view)
 msgid "Camps to sleep in on the road, and bigger backpacks."
 msgstr "Trại để ngủ dọc đường, và ba lô lớn hơn."
 
@@ -4209,6 +4218,10 @@ msgstr "Mỗi con Sanbi Sinoi câu được lên thêm một bậc chất lượ
 msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
 msgstr "Mọi loài đã có trong nhật ký và đã câu được 97 con Sanbi, ở Sanbi. Câu thêm ba con, rồi câu ngoài biển Sanbi: lần cắn câu tới sẽ là Nhà Vua."
 
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Every stall at one counter: fish, gear, camps, Steen and Eguas."
+msgstr ""
+
 msgid "Every text a size up, from the next screen on."
 msgstr "Mọi chữ to lên một cỡ, từ màn hình tiếp theo."
 
@@ -5068,6 +5081,7 @@ msgstr "Bờ sông Freeish"
 msgid "Freeze until she's gone"
 msgstr "Đứng im đến khi nó đi"
 
+#. data/city_points.json: services.fishmonger.line (what a spot of the town is for, on its card in the city view)
 msgid "Fresh fish! Come and have a look!"
 msgstr "Cá tươi đây! Lại xem nào!"
 
@@ -5293,6 +5307,10 @@ msgstr "Nhà trọ Cạnh Mạch Nước Phun"
 msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr "Quà và báu vật bạn đã tìm thấy. Chọn một món để thêm vào lần bán."
 
+#. data/city_points.json: services.toys.line (what a spot of the town is for, on its card in the city view)
+msgid "Gifts for Itanema, sent home to Sanbi by Winga."
+msgstr ""
+
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "Quà cho Itanema, gửi về Sanbi bằng Winga. Thỉnh thoảng một món quà giúp bé vui."
 
@@ -5424,6 +5442,14 @@ msgstr "Đi câu: %s"
 #. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.fishmonger.go (the button that goes in there)
+#. data/city_points.json: services.fishing_store.go (the button that goes in there)
+#. data/city_points.json: services.camping.go (the button that goes in there)
+#. data/city_points.json: services.steen.go (the button that goes in there)
+#. data/city_points.json: services.eguas.go (the button that goes in there)
+#. data/city_points.json: services.toys.go (the button that goes in there)
+#. data/city_points.json: services.gels.go (the button that goes in there)
+#. data/city_points.json: services.goods.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
@@ -8334,6 +8360,7 @@ msgstr "Gel Nari"
 msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
 msgstr "Gel Nari giá đầy đủ, hoặc làm rẻ hơn khi bạn mang nguyên liệu đến. Gel vào ba lô và tự được dùng trong chuyến câu."
 
+#. data/city_points.json: services.gels.line (what a spot of the town is for, on its card in the city view)
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr "Gel Nari, làm ngay tại đây. Mang nguyên liệu đến và tiệm làm rẻ hơn."
 
@@ -10423,6 +10450,10 @@ msgstr "Cần"
 msgid "Rods"
 msgstr "Cần câu"
 
+#. data/city_points.json: services.fishing_store.line (what a spot of the town is for, on its card in the city view)
+msgid "Rods, reels and tackle, from the town's merchants."
+msgstr ""
+
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "Cần câu, máy câu và đồ nghề, từ các thương nhân trong thị trấn: những người Sinoi kết bạn khi bán cá ở đây (các trái tim)."
 
@@ -11194,10 +11225,6 @@ msgstr "Bán ở chợ. Giữ lại {fee} bi Pearl cho chuyến ngày mai."
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "Bán cá ở đây, và những kho báu, quà tặng anh tìm được. Giá đổi mỗi ngày, và mỗi chợ trả giá riêng. Dấu ! nghĩa là chợ mua cá Hash."
-
-#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
-msgid "Sell fish, buy gear, camps, Steen and Eguas."
-msgstr "Bán cá, mua đồ nghề, trại, Steen và Egua."
 
 #. data/magazine.json: the magazine guide, page "From pearls to sapphires"
 msgid "Sell to the same merchants. Their hearts fill up, and friends offer free rides."
@@ -13592,8 +13619,8 @@ msgstr "Con cá mệt nhảy lên cạnh thuyền. Giữ để đặt vợt xu�
 msgid "The Tolerideme Castle"
 msgstr "Lâu đài Tolerideme"
 
-msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
-msgstr "Chợ của thị trấn: bán cá, mua đồ nghề, trại, Steen và Egua, ghé thợ may hoặc ăn. Dấu ! nghĩa là chợ mua cá Hash."
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, all at one counter. A ! means it buys Hash fish."
+msgstr ""
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Các món riêng của thị trấn, từ Thế giới quan. Ăn tại đây hồi năng lượng ngay; đồ mang đi sẽ ăn trong chuyến câu tới."
@@ -13842,6 +13869,10 @@ msgstr "Sương mù dày kéo đến, và con thuyền chạy chậm như rùa."
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "Đồ mang theo cho bàn chế tác, như muối Sanbi để ướp cá và trứng cá."
+
+#. data/city_points.json: services.goods.line (what a spot of the town is for, on its card in the city view)
+msgid "Things to carry for the craft bench."
+msgstr ""
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"

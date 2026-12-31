@@ -1,5 +1,5 @@
 class_name TailorMenu
-extends WheelMenu
+extends ShopCounter
 ## The tailor shop (issues #576, #581; Deovandski named it after the World
 ## Lore's Tailor and Artisan Tailors): looks Sinoi buys with balls, not
 ## backpack space (Deovandski, 2026-12-11: "Different kingdoms have different
@@ -12,54 +12,48 @@ extends WheelMenu
 ## a little fight box in it (LookSwatch), so the player sees it before paying.
 ## Buying one puts it in use at once; every screen's buttons follow.
 ##
-## A slice for each kind of look sold here (WheelMenu), and its looks in a
-## dialog (Deovandski, 2026-12-26: "the options would be in a dialog instead of
-## taking the whole screen"); where there's one kind, the dialog alone.
+## A tab for each kind of look sold here, in a panel over the town (ShopCounter;
+## Deovandski, 2026-12-26: "the options would be in a dialog instead of taking
+## the whole screen").
 ##
-## In the middle, the tailor sews at her table (issue #658; Deovandski: "add
+## Behind the counter, the tailor sews at her table (issue #658; Deovandski: "add
 ## animation of a tailor sewing. Use Kianna as reference"; "Just the image of
 ## Kianna, but not actually her"), in the
 ## colour of the town or its region (Styles.tailor_sheet).
 ##
 ##   TailorMenu.open(self, "Forway").closed.connect(func(): ...)
 
-var _box: VBoxContainer   # the dialog, while it fills
+var _box: VBoxContainer   # the open tab, while it fills
 
 
-static func open(from: Node, at: String, pin := Callable()) -> TailorMenu:
+static func open(from: Node, at: String) -> TailorMenu:
 	var menu := TailorMenu.new()
 	menu.place = at
-	return put(menu, from, pin) as TailorMenu
+	return put(menu, from) as TailorMenu
 
 
 func title() -> String:
 	return tr("Tailor shop")
 
 
-func options() -> Array:
+func tabs() -> Array:
 	var kinds := []
 	for style in Styles.shown_at(place):
 		if not kinds.has(str(style.kind)):
 			kinds.append(str(style.kind))
-	return kinds.map(func(k): return {"id": k, "icon": Styles.kind_icon(k), "name": Styles.kind_name(k)})
+	return kinds.map(func(k): return {"id": k, "icon": Styles.kind_icon(k), "text": Styles.kind_name(k)})
 
 
-func middle(id: String) -> Control:
-	return SheetArt.new(Styles.tailor_sheet(place), "sew", 1.0) if id == "" else null
+func keeper() -> Control:
+	return SheetArt.new(Styles.tailor_sheet(place), "sew", 1.0)
 
 
-func words(_id: String) -> Array:
-	return [UiParts.paragraph(_offer(), 7, Color("c9dbe4"))]
-
-
-func _offer() -> String:
-	return tr("New looks, paid in balls. They don't take up backpack space, and you can switch back any time.")
+func words() -> Array:
+	return [UiParts.paragraph(tr("New looks, paid in balls. They don't take up backpack space, and you can switch back any time."), 7, Color("c9dbe4"))]
 
 
 func fill(kind: String, body: VBoxContainer) -> void:
 	_box = body
-	if _alone:   # the sign behind it says it otherwise
-		body.add_child(UiParts.paragraph(_offer(), 7, Color("c9dbe4")))
 	var first := true
 	for style in Styles.shown_at(place):
 		if str(style.kind) != kind:

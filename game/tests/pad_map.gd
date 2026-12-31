@@ -100,7 +100,7 @@ func _back_to_town(_wide: bool) -> void:
 func _panels(wide: bool) -> void:
 	var opens := {
 		"Sinoi": func(): _map._open_sinoi("energy"),
-		"the market's menu": func(): _map._open_market_menu(),
+		"the restaurant": func(): _map._open_restaurant(),
 		"Home": func(): _map._open_home(),
 		"crafting": func(): _map._open_craft(),
 		"the backpack": func(): _map._open_pack(),
@@ -122,21 +122,22 @@ func _panels(wide: bool) -> void:
 			var on := _focus()
 			_check(_map._selected == "Sanbi" and _map._tab == tab, "%s: the map behind %s hears nothing (%s, %s)" % ["wide" if wide else "upright", what, _map._selected, _map._tab])
 			_check(on == null or top.is_ancestor_of(on) or on == top, "%s: the selection stays in it (%s)" % [what, on])
-	# His battery's panel: the way to the market, by the stick and A.
+	# His battery's panel: the way to the Steen sellers, by the stick and A.
 	_sm.data.play.steen = {"sticks": 0, "without": 5}
 	await _open()
 	_map._open_sinoi("steen")
 	await _frames(5)
 	var found := false
 	for i in 8:
-		if _focus() is Button and (_focus() as Button).text == "Market":
+		if _focus() is Button and (_focus() as Button).text == TownShops.called("steen"):
 			found = true
 			break
 		await _stick(JOY_AXIS_LEFT_Y, 1.0)
-	_check(found, "in Sinoi's panel the stick reaches Market (%s)" % _focus())
+	_check(found, "in Sinoi's panel the stick reaches the Steen sellers (%s)" % _focus())
 	await _press(JOY_BUTTON_A)
 	await _frames(5)
-	_check(TopPanel.find(get_tree()) is MarketMenu, "and A opens it (%s)" % TopPanel.find(get_tree()))
+	_check(get_tree().current_scene.scene_file_path == "res://scenes/market.tscn" and Market.section == "steen", "and A opens it (%s)" % get_tree().current_scene)
+	Market.section = ""
 	_sm.data.play.steen = {"sticks": 5, "without": 0}
 
 

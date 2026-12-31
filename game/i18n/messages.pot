@@ -1526,6 +1526,10 @@ msgstr[1] ""
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr ""
 
+#. data/city_points.json: services.eguas.line (what a spot of the town is for, on its card in the city view)
+msgid "An Egua of his own, for the road."
+msgstr ""
+
 #. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
 msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
 msgstr ""
@@ -1775,6 +1779,7 @@ msgstr ""
 #: scripts/ui/quests_list.gd
 #: scripts/ui/scientist_panel.gd
 #: scripts/ui/settings_panel.gd
+#: scripts/ui/shop_counter.gd
 #: scripts/ui/ui_parts.gd
 #: scripts/ui/wheel_menu.gd
 #: scripts/water_test.gd
@@ -2541,7 +2546,7 @@ msgstr ""
 msgid "Bring me all of one request at once, and Forway pays three times its market for it. New requests every month."
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 msgid "Bring me your catch, I pay fair!"
 msgstr ""
 
@@ -2596,6 +2601,10 @@ msgstr ""
 
 #. data/road_lines.json: Sinoi mumbles on the road (wagon). It means: Bumpy… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Bum’py’…"
+msgstr ""
+
+#. data/city_points.json: services.steen.line (what a spot of the town is for, on its card in the city view)
+msgid "Bundles of Steen, to chew every morning."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -2736,7 +2745,7 @@ msgstr ""
 msgid "Campfire (free)"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 msgid "Camping"
 msgstr ""
 
@@ -2745,6 +2754,7 @@ msgstr ""
 msgid "Camps"
 msgstr ""
 
+#. data/city_points.json: services.camping.line (what a spot of the town is for, on its card in the city view)
 #: scripts/ui/explainers.gd
 msgid "Camps to sleep in on the road, and bigger backpacks."
 msgstr ""
@@ -4586,7 +4596,6 @@ msgstr ""
 #: scripts/city/town_services.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
-#: scripts/ui/market_menu.gd
 msgid "Eat"
 msgstr ""
 
@@ -4639,9 +4648,9 @@ msgid "Egua Gait"
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "On the road"
+#: scripts/city/town_shops.gd
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
-#: scripts/ui/market_menu.gd
 msgid "Eguas"
 msgstr ""
 
@@ -4853,6 +4862,10 @@ msgstr ""
 
 #: scripts/debug_saves.gd
 msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
+msgstr ""
+
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Every stall at one counter: fish, gear, camps, Steen and Eguas."
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
@@ -5362,7 +5375,7 @@ msgstr ""
 msgid "Fishing spot: all Sinoi can do here is fish and sleep."
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 msgid "Fishing Store"
 msgstr ""
 
@@ -5372,8 +5385,8 @@ msgstr ""
 msgid "Fishing: %s"
 msgstr ""
 
+#: scripts/city/town_shops.gd
 #: scripts/trip_screen.gd
-#: scripts/ui/market_menu.gd
 msgid "Fishmonger"
 msgstr ""
 
@@ -5834,11 +5847,12 @@ msgstr ""
 msgid "Freeze until she's gone"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#. data/city_points.json: services.fishmonger.line (what a spot of the town is for, on its card in the city view)
+#: scripts/city/town_shops.gd
 msgid "Fresh fish! Come and have a look!"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 #, c-format
 msgid "Fresh fish, fair prices in %s!"
 msgstr ""
@@ -6083,7 +6097,11 @@ msgstr ""
 msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#. data/city_points.json: services.toys.line (what a spot of the town is for, on its card in the city view)
+msgid "Gifts for Itanema, sent home to Sanbi by Winga."
+msgstr ""
+
+#: scripts/city/town_shops.gd
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr ""
 
@@ -6229,6 +6247,14 @@ msgstr ""
 #. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.fishmonger.go (the button that goes in there)
+#. data/city_points.json: services.fishing_store.go (the button that goes in there)
+#. data/city_points.json: services.camping.go (the button that goes in there)
+#. data/city_points.json: services.steen.go (the button that goes in there)
+#. data/city_points.json: services.eguas.go (the button that goes in there)
+#. data/city_points.json: services.toys.go (the button that goes in there)
+#. data/city_points.json: services.gels.go (the button that goes in there)
+#. data/city_points.json: services.goods.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
@@ -6366,8 +6392,8 @@ msgstr ""
 msgid "Good turns at their house in Sanbi, and helping a Cruro who left the swamp, make friends. Friends ride on the guild's own boat."
 msgstr ""
 
+#: scripts/city/town_shops.gd
 #: scripts/ui/goods_shop_panel.gd
-#: scripts/ui/market_menu.gd
 msgid "Goods"
 msgstr ""
 
@@ -9148,7 +9174,7 @@ msgstr ""
 msgid "Market Regular"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 msgid "Market: buys Hash fish, and pays extra"
 msgstr ""
 
@@ -9606,19 +9632,20 @@ msgstr ""
 msgid "Namesake"
 msgstr ""
 
+#: scripts/city/town_shops.gd
 #: scripts/ui/gel_shop_panel.gd
-#: scripts/ui/market_menu.gd
 msgid "Nari Gel shop"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_services.gd
 msgid "Nari gels"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
 msgstr ""
 
+#. data/city_points.json: services.gels.line (what a spot of the town is for, on its card in the city view)
 #: scripts/ui/gel_shop_panel.gd
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr ""
@@ -11897,8 +11924,7 @@ msgstr ""
 msgid "Rest until dusk"
 msgstr ""
 
-#: scripts/city/city_points.gd
-#: scripts/city/town_services.gd
+#: scripts/city/town_shops.gd
 #: scripts/ui/explainers.gd
 #: scripts/ui/restaurant_panel.gd
 msgid "Restaurant"
@@ -12079,6 +12105,10 @@ msgstr ""
 #: scripts/market_screen.gd
 #: scripts/ui/explainers.gd
 msgid "Rods"
+msgstr ""
+
+#. data/city_points.json: services.fishing_store.line (what a spot of the town is for, on its card in the city view)
+msgid "Rods, reels and tackle, from the town's merchants."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -12292,22 +12322,22 @@ msgstr ""
 msgid "%s bite more here, as the World Lore tells it."
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 #, c-format
 msgid "%s camping"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 #, c-format
 msgid "%s Eguas"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 #, c-format
 msgid "%s fishing store"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 #, c-format
 msgid "%s fishmonger"
 msgstr ""
@@ -12332,7 +12362,7 @@ msgstr ""
 msgid "%s lasts until he sleeps again."
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 #, c-format
 msgid "%s market"
 msgstr ""
@@ -12367,7 +12397,7 @@ msgstr ""
 msgid "%s said no."
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 #, c-format
 msgid "%s Steen sellers"
 msgstr ""
@@ -12975,10 +13005,6 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
-msgstr ""
-
-#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
-msgid "Sell fish, buy gear, camps, Steen and Eguas."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "From pearls to sapphires"
@@ -14159,7 +14185,7 @@ msgstr ""
 msgid "Steen picked: %d"
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 msgid "Steen Sellers"
 msgstr ""
 
@@ -14537,12 +14563,10 @@ msgid "Tackle talk"
 msgstr ""
 
 #: scripts/city/town_services.gd
-#: scripts/ui/market_menu.gd
 msgid "Tailor"
 msgstr ""
 
-#: scripts/city/city_points.gd
-#: scripts/city/town_services.gd
+#: scripts/city/town_shops.gd
 #: scripts/ui/explainers.gd
 #: scripts/ui/tailor_menu.gd
 msgid "Tailor shop"
@@ -15763,7 +15787,7 @@ msgid "The Tolerideme Castle"
 msgstr ""
 
 #: scripts/ui/explainers.gd
-msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, all at one counter. A ! means it buys Hash fish."
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -16043,8 +16067,12 @@ msgstr ""
 msgid "Thick fog rolls in, and the boat slows to a crawl."
 msgstr ""
 
-#: scripts/ui/market_menu.gd
+#: scripts/city/town_shops.gd
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
+msgstr ""
+
+#. data/city_points.json: services.goods.line (what a spot of the town is for, on its card in the city view)
+msgid "Things to carry for the craft bench."
 msgstr ""
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
@@ -16475,10 +16503,10 @@ msgstr ""
 msgid "Toward an achievement"
 msgstr ""
 
+#: scripts/city/town_shops.gd
 #: scripts/play_map.gd
 #: scripts/ui/home_panel.gd
 #: scripts/ui/itanema_panel.gd
-#: scripts/ui/market_menu.gd
 msgid "Toy store"
 msgstr ""
 

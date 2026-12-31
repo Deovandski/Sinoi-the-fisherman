@@ -1,17 +1,35 @@
 extends Node
-## The market's wheel (white paper chapter 16, "The wheel"), in every hand. Run
-## with the autoloads on:
+## A wheel around a pin (white paper chapter 16, "The wheel"), in every hand,
+## on one of ten slices made for this test (the places that are wheels:
+## wheel_menus.gd). Run with the autoloads on:
 ##   godot --headless --path game res://tests/radial_menu.tscn   # look for RADIAL MENU OK
-## - it opens around the market's pin and stays on the screen, on every size;
+## - it opens around its pin and stays on the screen, on every size;
 ## - a controller: the stick points, A takes; A kept held, pointed and let go
 ##   takes too; the d-pad goes all the way round; B closes; Y explains;
 ## - a mouse: pointing lights a slice, a click takes it, a click outside closes;
 ## - touch: a tap takes, a slide lights and lifting takes, lifting in the middle
 ##   doesn't, a hold explains, a tap outside closes;
-## - back from a shop, the wheel is open on that shop;
-## - every shop's name fits its slice in every language, in every market town.
 
 const MAP := "res://scenes/play_map.tscn"
+
+## The most a wheel is made for: ten slices, named after the towns' shops.
+class TenSlices extends WheelMenu:
+	var taken := []
+
+	func title() -> String:
+		return tr("Market")
+
+	func options() -> Array:
+		return ["market", "camping", "steen", "eguas", "styles", "toys", "gels", "goods", "eat", "craft"].map(func(id): return {
+			"id": id, "icon": TownShops.icon(id, "Sanbi"), "name": TownShops.called(id), "glow": id == "market",
+			"about": func() -> Dictionary: return {"title": TownShops.called(id), "text": TownShops.called(id)}})
+
+	func words(_id: String) -> Array:
+		return [UiParts.paragraph(TownShops.call_line("Sanbi", 1), 8)]
+
+	func take(id: String) -> void:
+		taken.append(id)
+
 
 var _failures := 0
 var _pad: Node
@@ -32,8 +50,6 @@ func _ready() -> void:
 		await _touch(str(s))
 	get_tree().root.size = Vector2i(1280, 800)
 	await _mouse()
-	await _comes_back()
-	await _names()
 	_pad.use("touch")
 	for p in _sm.local_files():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
@@ -56,6 +72,16 @@ func _open_map(kind: String, place := "Sanbi") -> void:
 	await _frames(3)
 
 
+## His pin opens the ten slices.
+func _on_pin() -> void:
+	_map._city.entered.disconnect(_map._enter_pin)
+	_map._city.entered.connect(func(_pin): _put())
+
+
+func _put() -> TenSlices:
+	return WheelMenu.put(TenSlices.new(), _map, _map._pin_of("market")) as TenSlices
+
+
 func _load_map() -> void:
 	var old := get_tree().current_scene
 	if old != null and old != self:
@@ -67,14 +93,13 @@ func _load_map() -> void:
 	await _frames(6)
 
 
-## The wheel, with its shops' doors replaced by a note of which was chosen.
+## The wheel, open around the market's pin, noting in `taken` what was chosen.
 func _open(taken: Array) -> RadialMenu:
-	if not TopPanel.find(get_tree()) is MarketMenu:
-		_map._open_market_menu()
+	var menu := TopPanel.find(get_tree()) as TenSlices
+	if menu == null:
+		menu = _put()
+	menu.taken = taken
 	await _frames(5)
-	var menu := TopPanel.find(get_tree()) as MarketMenu
-	for id in menu._acts:
-		menu._acts[id] = func(): taken.append(id)
 	return menu.wheel
 
 
@@ -87,13 +112,14 @@ func _close() -> void:
 
 func _place(what: String) -> void:
 	await _open_map("pad")
+	_on_pin()
 	var spot: Vector2 = _map._city.pin_spot("market")
 	var w := await _open([])
-	_check(w.options.size() == 10, "%s: Sanbi's ten shops are on it (%d)" % [what, w.options.size()])
+	_check(w.options.size() == 10, "%s: all ten are on it (%d)" % [what, w.options.size()])
 	var r := w.rim + RadialMenu.MARGIN
 	_check(Rect2(Vector2.ZERO, w.size).grow(0.5).encloses(Rect2(w.centre - Vector2(r, r), Vector2(r, r) * 2.0)), "%s: all of it on the screen (%s in %s)" % [what, w.centre, w.size])
-	_check((w.global_position + w.centre).distance_to(spot) <= w.rim + RadialMenu.MARGIN, "%s: around the market's pin (%s, %s)" % [what, w.global_position + w.centre, spot])
-	_check(w.options[w.at].id == "market", "%s: it starts on the Fishmonger" % what)
+	_check((w.global_position + w.centre).distance_to(spot) <= w.rim + RadialMenu.MARGIN, "%s: around its pin (%s, %s)" % [what, w.global_position + w.centre, spot])
+	_check(w.options[w.at].id == "market", "%s: it starts on the first" % what)
 	for i in w.options.size():
 		var far := (RadialMenu.HUB + w.rim) / 2.0
 		if w.hit(w.centre + w.way(i) * far) != i or far * TAU / w.options.size() < TapSize.LEAST:
@@ -103,6 +129,7 @@ func _place(what: String) -> void:
 
 func _controller(what: String) -> void:
 	await _open_map("pad")
+	_on_pin()
 	var taken := []
 	var w := await _open(taken)
 	_check(_focus() == w, "%s: the wheel has the selection (%s)" % [what, _focus()])
@@ -122,13 +149,13 @@ func _controller(what: String) -> void:
 		for k in 6:
 			await _press(b)
 			seen[w.at] = true
-	_check(seen.size() == w.options.size() and w.at == 0, "%s: the d-pad reaches every shop (%d)" % [what, seen.size()])
+	_check(seen.size() == w.options.size() and w.at == 0, "%s: the d-pad reaches every slice (%d)" % [what, seen.size()])
 	await _press(JOY_BUTTON_Y)
 	await _frames(4)
 	_check(TopPanel.find(get_tree()) is ExplainDialog, "%s: Y explains it" % what)
 	await _press(JOY_BUTTON_B)
 	await _frames(4)
-	_check(TopPanel.find(get_tree()) is MarketMenu and _focus() == w, "%s: and B is back on the wheel (%s)" % [what, _focus()])
+	_check(TopPanel.find(get_tree()) is TenSlices and _focus() == w, "%s: and B is back on the wheel (%s)" % [what, _focus()])
 	await _press(JOY_BUTTON_B)
 	await _frames(4)
 	_check(TopPanel.find(get_tree()) == null and _focus() == _map._city, "%s: B closes it, back on the pin" % what)
@@ -166,12 +193,13 @@ func _controller(what: String) -> void:
 	w = await _open(taken)
 	_button_event(JOY_BUTTON_A, false)
 	await _frames(3)
-	_check(taken.is_empty() and TopPanel.find(get_tree()) is MarketMenu, "%s: a tap of A only opens it" % what)
+	_check(taken.is_empty() and TopPanel.find(get_tree()) is TenSlices, "%s: a tap of A only opens it" % what)
 	await _close()
 
 
 func _touch(what: String) -> void:
 	await _open_map("touch")
+	_on_pin()
 	var taken := []
 	var w := await _open(taken)
 	_check(w.at == -1, "%s, touch: nothing is lit yet" % what)
@@ -196,7 +224,7 @@ func _touch(what: String) -> void:
 	_drag(base, Vector2(10, 10))
 	_finger(base, false)
 	await _frames(1)
-	_check(taken.is_empty() and TopPanel.find(get_tree()) is MarketMenu, "%s: lifted in the middle, nothing" % what)
+	_check(taken.is_empty() and TopPanel.find(get_tree()) is TenSlices, "%s: lifted in the middle, nothing" % what)
 	_finger(base + w.way(5) * far, true)
 	await get_tree().create_timer(RadialMenu.HOLD + 0.15).timeout
 	_check(TopPanel.find(get_tree()) is ExplainDialog, "%s: a hold explains" % what)
@@ -214,6 +242,7 @@ func _touch(what: String) -> void:
 
 func _mouse() -> void:
 	await _open_map("mouse")
+	_on_pin()
 	var taken := []
 	var w := await _open(taken)
 	var far := (RadialMenu.HUB + w.rim) / 2.0
@@ -237,42 +266,6 @@ func _mouse() -> void:
 	_click(w.global_position + Vector2(3, 3), MOUSE_BUTTON_LEFT)
 	await _frames(4)
 	_check(TopPanel.find(get_tree()) == null, "a click outside closes it")
-
-
-## Into a shop and back: the wheel is open again, on that shop.
-func _comes_back() -> void:
-	await _open_map("pad")
-	MarketMenu.reopen = true
-	MarketMenu.left_by = "camping"
-	await _load_map()
-	var menu := TopPanel.find(get_tree()) as MarketMenu
-	_check(menu != null and menu.wheel.options[menu.wheel.at].id == "camping", "back from Camping, the wheel is on Camping")
-	if menu != null:
-		var spot: Vector2 = _map._city.pin_spot("market")
-		_check((menu.wheel.global_position + menu.wheel.centre).distance_to(spot) <= menu.wheel.rim, "and around the pin again")
-	await _close()
-	var w := await _open([])
-	_check(w.options[w.at].id == "market", "opened afresh, on the Fishmonger")
-	await _close()
-
-
-## Each name on its slice, on the narrowest phone, a wide screen and with Larger text.
-func _names() -> void:
-	_pad.use("touch")
-	_sm.data = _sm.default_data()
-	var towns := {}   # one town for each set of shops
-	for p in Travel.places():
-		if Market.has_market(str(p.id)):
-			var menu := MarketMenu.open(self, str(p.id))
-			towns[",".join(menu.wheel.options.map(func(o): return o.id))] = str(p.id)
-			menu.free()
-	var least := 99
-	var most := 0
-	for shops in towns:
-		least = mini(least, shops.split(",").size())
-		most = maxi(most, shops.split(",").size())
-	print("  %d different markets, %d to %d shops" % [towns.size(), least, most])
-	await _names_fit(towns.values().map(func(t): return func(): return MarketMenu.open(self, t)), "every shop")
 
 
 ## Each name of each wheel `opens` makes, on its slice: on the narrowest phone,
