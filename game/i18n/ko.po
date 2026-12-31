@@ -23,7 +23,7 @@ msgstr "%.1f 펄"
 
 #, c-format
 msgid "%.1f timehunks after sunrise"
-msgstr "해돋이 후 %.1f 타임헝크"
+msgstr "해돋이 후 %.1f timehunk"
 
 msgid "1st place"
 msgstr "1위"
@@ -2267,7 +2267,7 @@ msgstr "케이크를 집으로 가져가세요. 그다음부터 세상은 당신
 
 #. data/magazine.json: the magazine guide, page "Bait: pick your fish". Keep every {name} as it is: the game puts a number there
 msgid "Bring the shop its own ingredient and the gel costs only {gel_share}% of the price: Zanfuku Eyes for the Night-Sight, a Rakuja Vine for the Rakuja, Hotasol Glow for the Lure Glow."
-msgstr "가게에 재료를 직접 가져가면 젤 값이 {gel_share}%밖에 안 돼요: 밤눈 젤에는 잔후쿠 눈, 라쿠자 젤에는 라쿠자 덩굴, 루어 발광 젤에는 호타솔 빛."
+msgstr "가게에 재료를 직접 가져가면 젤 값이 {gel_share}%밖에 안 돼요: 밤눈 젤에는 잔후쿠 눈, 라쿠자 젤에는 라쿠자 덩굴, 루어 글로 젤에는 호타솔 빛."
 
 #. data/intro_quests.json: steps.bring_cakes.title
 msgid "Bring them to Itanema"
@@ -7846,14 +7846,14 @@ msgstr "미지근한 호수 더비"
 
 #. data/junk.json: junk_lure_glow_gel.name (junk or treasure from the World Lore)
 msgid "Lure Glow Gel"
-msgstr "루어 발광 젤"
+msgstr "루어 글로 젤"
 
 msgid "Lure glow gel on the lure."
-msgstr "루어에 발광 젤."
+msgstr "루어에 루어 글로 젤."
 
 #. data/magazine.json: the magazine guide, page "Bait: pick your fish"
 msgid "Lure Glow Gel, at dusk or at night, calls the fish that eat Hotasol."
-msgstr "루어 발광 젤은 해질녘이나 밤에 호타솔을 먹는 물고기를 불러요."
+msgstr "루어 글로 젤은 해질녘이나 밤에 호타솔을 먹는 물고기를 불러요."
 
 #. data/fish.json: bagnazu.lore
 msgid "Lurks in Sanbi's swamps, where Cruros harvest the very pearls in your pocket. Mind the Crocus."
