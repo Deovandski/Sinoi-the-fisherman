@@ -275,10 +275,6 @@
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "Mọi đoạn chữ đều vừa với chiếc điện thoại hẹp nhất, trong mọi ngôn ngữ. Đoạn văn tự xuống dòng; tiêu đề hay dòng trạng thái nhỏ đi một cỡ rồi mới xuống dòng; chữ trên nút xuống dòng và nút cao lên; một hàng nút tràn xuống dòng thứ hai; và tiền trong câu xuống dòng cùng với đồng xu của nó. Không gì bị cắt và không gì kết thúc bằng \"...\". Một bài kiểm thử mở mọi màn hình và các cửa sổ bật lên của nó bằng mọi ngôn ngữ ở độ rộng hẹp nhất, và làm bản dựng thất bại khi chữ tràn ra ngoài màn hình hoặc bị cắt. Lý do: trên điện thoại dùng tiếng Bồ Đào Nha, Deo và bố anh thấy chữ bị cắt và tràn qua mép, và chừa chỗ cho chữ dài hơn tiếng Anh 30% là không đủ."
  },
- "5e5ea7507270": {
-  "en": "another workflow compares the two several times a day and opens one pull request",
-  "t": "một quy trình khác so sánh hai bên vài lần mỗi ngày và mở một pull request duy nhất"
- },
  "5ef669455d31": {
   "en": "Fixed first",
   "t": "Sửa trước đã"
@@ -290,6 +286,10 @@
  "63f34dd21172": {
   "en": "Older",
   "t": "Cũ hơn"
+ },
+ "63f4c357256f": {
+  "en": "the guide as a PDF, in every language it's offered in",
+  "t": "sách hướng dẫn dạng PDF, bằng mọi ngôn ngữ có sẵn"
  },
  "63fce01a2c9b": {
   "en": "One store per language",
@@ -379,6 +379,10 @@
   "en": "From 180 pixels wide to your screen",
   "t": "Từ rộng 180 điểm ảnh đến màn hình của bạn"
  },
+ "73f9f9689cb8": {
+  "en": "another workflow compares the two once a day and opens one pull request",
+  "t": "một quy trình khác so sánh hai bên mỗi ngày một lần và mở một pull request duy nhất"
+ },
  "74868e51645f": {
   "en": "Where is it?",
   "t": "Nó ở đâu?"
@@ -418,6 +422,10 @@
  "81e038fb22a6": {
   "en": "+ merged pull requests",
   "t": "+ các pull request đã hợp nhất"
+ },
+ "85ba00d6ea2a": {
+  "en": "Ask GitHub for the site's address",
+  "t": "Hỏi GitHub địa chỉ của trang web"
  },
  "868370906a7d": {
   "en": "a new fish is written into the series first",
@@ -635,6 +643,10 @@
   "en": "Deo plays it",
   "t": "Deo chơi thử"
  },
+ "be54f57692da": {
+  "en": "So does <a href=\"~/magazine.html\">Tight Lines</a>, the magazine guide. Its words are written once, the numbers in them come from the game's data, and three things are made from it: the page, the PDF to print and the magazine whose pages turn in the game (issue #1167). A mini-game or an achievement without its place in it stops the checks.",
+  "t": "<a href=\"~/magazine.html\">Tight Lines</a>, tạp chí hướng dẫn, cũng vậy. Chữ được viết một lần, các con số trong đó lấy từ dữ liệu của trò chơi, và từ đó làm ra ba thứ: trang web, bản PDF để in và cuốn tạp chí lật trang trong trò chơi (issue #1167). Một trò chơi nhỏ hay thành tựu không có chỗ trong đó sẽ làm khâu kiểm tra dừng lại."
+ },
  "be8899b3eb1a": {
   "en": "Deo plays it and merges",
   "t": "Deo chơi thử rồi hợp nhất"
@@ -675,6 +687,10 @@
   "en": "Changing something that shows up in two places",
   "t": "Thay đổi thứ xuất hiện ở hai nơi"
  },
+ "c5ce8f13ad64": {
+  "en": "the pages, the game's links and the sitemap are built with the address the site really has",
+  "t": "các trang, liên kết của trò chơi và sơ đồ trang được dựng với đúng địa chỉ thật của trang web"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "Bảng thông số"
@@ -714,6 +730,10 @@
  "d03745399237": {
   "en": "Tech Specs — Sinoi the Fisherman",
   "t": "Thông số kỹ thuật — Sinoi the Fisherman"
+ },
+ "d0420703b2ce": {
+  "en": "Print the magazine",
+  "t": "In tạp chí"
  },
  "d156fc499e86": {
   "en": "messages.pot, then one .po per language",

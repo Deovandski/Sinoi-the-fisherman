@@ -275,10 +275,6 @@
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "모든 글자는 모든 언어에서 가장 좁은 휴대폰에 들어맞아요. 문단은 줄을 바꾸고, 제목이나 상태 줄은 글자를 한 단계씩 줄인 다음 줄을 바꾸고, 버튼은 글자가 줄을 바꾸면서 버튼이 길어지고, 버튼 줄은 둘째 줄로 넘어가고, 문장 속 돈은 동전과 함께 줄을 바꿔요. 잘리는 글자도, \"...\"로 끝나는 글자도 없어요. 테스트가 모든 언어로, 가장 좁은 폭에서 모든 화면과 팝업을 열고, 글자가 화면 밖으로 나가거나 잘리면 빌드를 실패시켜요. 이유: 포르투갈어로 된 휴대폰에서 Deo와 그의 아버지가 잘린 글자와 화면 끝을 넘어가는 글자를 발견했고, 영어보다 30% 긴 글자를 위해 자리를 남겨 두는 것만으로는 부족했어요."
  },
- "5e5ea7507270": {
-  "en": "another workflow compares the two several times a day and opens one pull request",
-  "t": "다른 워크플로가 하루에 여러 번 둘을 비교하고 풀 리퀘스트 하나를 열어요"
- },
  "5ef669455d31": {
   "en": "Fixed first",
   "t": "먼저 고침"
@@ -290,6 +286,10 @@
  "63f34dd21172": {
   "en": "Older",
   "t": "더 오래됨"
+ },
+ "63f4c357256f": {
+  "en": "the guide as a PDF, in every language it's offered in",
+  "t": "공략집 PDF, 제공되는 모든 언어로"
  },
  "63fce01a2c9b": {
   "en": "One store per language",
@@ -379,6 +379,10 @@
   "en": "From 180 pixels wide to your screen",
   "t": "폭 180픽셀에서 여러분의 화면까지"
  },
+ "73f9f9689cb8": {
+  "en": "another workflow compares the two once a day and opens one pull request",
+  "t": "다른 워크플로가 하루에 한 번 둘을 비교하고 풀 리퀘스트 하나를 열어요"
+ },
  "74868e51645f": {
   "en": "Where is it?",
   "t": "어디에 있나?"
@@ -418,6 +422,10 @@
  "81e038fb22a6": {
   "en": "+ merged pull requests",
   "t": "+ 병합된 풀 리퀘스트"
+ },
+ "85ba00d6ea2a": {
+  "en": "Ask GitHub for the site's address",
+  "t": "GitHub에 사이트 주소 묻기"
  },
  "868370906a7d": {
   "en": "a new fish is written into the series first",
@@ -635,6 +643,10 @@
   "en": "Deo plays it",
   "t": "Deo가 플레이"
  },
+ "be54f57692da": {
+  "en": "So does <a href=\"~/magazine.html\">Tight Lines</a>, the magazine guide. Its words are written once, the numbers in them come from the game's data, and three things are made from it: the page, the PDF to print and the magazine whose pages turn in the game (issue #1167). A mini-game or an achievement without its place in it stops the checks.",
+  "t": "공략 잡지 <a href=\"~/magazine.html\">Tight Lines</a>도 마찬가지예요. 글은 한 번만 쓰고, 그 안의 숫자는 게임 데이터에서 오며, 여기서 세 가지가 만들어져요. 웹페이지, 인쇄용 PDF, 그리고 게임 안에서 페이지를 넘기는 잡지예요(issue #1167). 잡지에 자리가 없는 미니게임이나 업적이 있으면 검사가 멈춰요."
+ },
  "be8899b3eb1a": {
   "en": "Deo plays it and merges",
   "t": "Deo가 플레이하고 병합"
@@ -675,6 +687,10 @@
   "en": "Changing something that shows up in two places",
   "t": "두 곳에 나오는 것을 바꿀 때"
  },
+ "c5ce8f13ad64": {
+  "en": "the pages, the game's links and the sitemap are built with the address the site really has",
+  "t": "페이지, 게임의 링크, 사이트맵은 사이트가 실제로 쓰는 주소로 만들어져요"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "사양 목록"
@@ -714,6 +730,10 @@
  "d03745399237": {
   "en": "Tech Specs — Sinoi the Fisherman",
   "t": "기술 사양 — Sinoi the Fisherman"
+ },
+ "d0420703b2ce": {
+  "en": "Print the magazine",
+  "t": "잡지 인쇄하기"
  },
  "d156fc499e86": {
   "en": "messages.pot, then one .po per language",

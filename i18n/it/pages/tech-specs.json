@@ -275,10 +275,6 @@
   "en": "Every piece of text fits the narrowest phone in every language. A paragraph wraps; a title or a status line shrinks a size, then wraps; a button's words wrap and the button grows taller; a row of buttons flows onto a second line; and money in a sentence wraps with its coins. Nothing is cut short and nothing ends in \"...\". A test opens every screen and its pop-ups in every language at the narrowest width and fails the build when text runs off the screen or is cut. Why: on phones in Portuguese, Deo and his dad found text cut off and running past the edge, and leaving room for text 30% longer than English wasn't enough.",
   "t": "Ogni testo ci sta nel telefono più stretto, in ogni lingua. Un paragrafo va a capo; un titolo o una riga di stato si rimpicciolisce di una misura, poi va a capo; le parole di un pulsante vanno a capo e il pulsante diventa più alto; una fila di pulsanti passa su una seconda riga; e i soldi in una frase vanno a capo insieme alle loro monete. Niente viene tagliato e niente finisce con \"...\". Un test apre ogni schermata e i suoi pop-up in ogni lingua alla larghezza più stretta e fa fallire la build quando un testo esce dallo schermo o viene tagliato. Perché: sui telefoni in portoghese, Deo e suo padre hanno trovato testo tagliato e testo che usciva dal bordo, e lasciare spazio per testi più lunghi del 30% rispetto all’inglese non bastava."
  },
- "5e5ea7507270": {
-  "en": "another workflow compares the two several times a day and opens one pull request",
-  "t": "un altro workflow confronta i due più volte al giorno e apre una sola pull request"
- },
  "5ef669455d31": {
   "en": "Fixed first",
   "t": "Prima sistemata"
@@ -290,6 +286,10 @@
  "63f34dd21172": {
   "en": "Older",
   "t": "Più vecchia"
+ },
+ "63f4c357256f": {
+  "en": "the guide as a PDF, in every language it's offered in",
+  "t": "la guida in PDF, in ogni lingua in cui è disponibile"
  },
  "63fce01a2c9b": {
   "en": "One store per language",
@@ -379,6 +379,10 @@
   "en": "From 180 pixels wide to your screen",
   "t": "Da 180 pixel di larghezza al tuo schermo"
  },
+ "73f9f9689cb8": {
+  "en": "another workflow compares the two once a day and opens one pull request",
+  "t": "un altro workflow confronta i due una volta al giorno e apre una sola pull request"
+ },
  "74868e51645f": {
   "en": "Where is it?",
   "t": "Dov’è?"
@@ -418,6 +422,10 @@
  "81e038fb22a6": {
   "en": "+ merged pull requests",
   "t": "+ pull request unite"
+ },
+ "85ba00d6ea2a": {
+  "en": "Ask GitHub for the site's address",
+  "t": "Chiedere a GitHub l'indirizzo del sito"
  },
  "868370906a7d": {
   "en": "a new fish is written into the series first",
@@ -635,6 +643,10 @@
   "en": "Deo plays it",
   "t": "Deo la prova"
  },
+ "be54f57692da": {
+  "en": "So does <a href=\"~/magazine.html\">Tight Lines</a>, the magazine guide. Its words are written once, the numbers in them come from the game's data, and three things are made from it: the page, the PDF to print and the magazine whose pages turn in the game (issue #1167). A mini-game or an achievement without its place in it stops the checks.",
+  "t": "Lo stesso vale per <a href=\"~/magazine.html\">Tight Lines</a>, la rivista guida. I testi si scrivono una volta sola, i numeri arrivano dai dati del gioco e se ne ricavano tre cose: la pagina, il PDF da stampare e la rivista che si sfoglia nel gioco (issue #1167). Un minigioco o un obiettivo senza il suo posto nella rivista blocca i controlli."
+ },
  "be8899b3eb1a": {
   "en": "Deo plays it and merges",
   "t": "Deo la prova e fa il merge"
@@ -675,6 +687,10 @@
   "en": "Changing something that shows up in two places",
   "t": "Cambiare qualcosa che compare in due posti"
  },
+ "c5ce8f13ad64": {
+  "en": "the pages, the game's links and the sitemap are built with the address the site really has",
+  "t": "le pagine, i link del gioco e la mappa del sito vengono creati con l'indirizzo che il sito ha davvero"
+ },
  "c606f48648b6": {
   "en": "Specs sheet",
   "t": "Elenco delle specifiche"
@@ -714,6 +730,10 @@
  "d03745399237": {
   "en": "Tech Specs — Sinoi the Fisherman",
   "t": "Scheda tecnica — Sinoi the Fisherman"
+ },
+ "d0420703b2ce": {
+  "en": "Print the magazine",
+  "t": "Stampa la rivista"
  },
  "d156fc499e86": {
   "en": "messages.pot, then one .po per language",
