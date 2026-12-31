@@ -535,10 +535,6 @@
   "en": "Ready to merge",
   "t": "मर्ज के लिए तैयार"
  },
- "a20444936f7e": {
-  "en": "The Android app has its own workflow: a debug APK for test phones on every change to the game, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). A third workflow builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
-  "t": "Android ऐप का अपना वर्कफ़्लो है: गेम में हर बदलाव पर टेस्ट फ़ोनों के लिए एक डीबग APK, जिसे मौक़े पर बनी एक बार की चाबी से साइन किया जाता है। यह Gradle बिल्ड है, ताकि ऐप गेम का अपना छोटा Android प्लगइन, यानी फ़ोन का शेयर मेन्यू, साथ ले जा सके (issue #215); Gradle जो भी लाइब्रेरी लाता है, उसे रिपॉज़िटरी में रखे चेकसम से जाँचा जाता है। कोई कीस्टोर, पासवर्ड या दूसरा राज़ कभी रिपॉज़िटरी में नहीं होता, और रिलीज़ बिल्ड कभी CI में नहीं बनते। यही वर्कफ़्लो Google Play और Game Center के लिए उपलब्धियों के पदक बनाता है, साथ में हर भाषा वाली Play की इंपोर्ट फ़ाइल, और उन्हें APK के साथ रखता है (issue #517)। तीसरा वर्कफ़्लो गेम को Linux के लिए बनाता है, ताकि Steam रिलीज़ से पहले उसे Steam Deck पर परखा जा सके (issue #522)।"
- },
  "a2555f9323d2": {
   "en": "Anything shown in two places comes from one source, never a pasted copy. The credits and the support text live in one file that the game, the home page and the app's description all read. The privacy policy and the AI disclosure are Markdown files that become pages. Every page's header, footer and loading screen are written in from one piece each. A copy that drifts is a bug waiting to happen, so CI refuses one.",
   "t": "दो जगह दिखने वाली हर चीज़ एक स्रोत से आती है, कभी चिपकाई हुई कॉपी से नहीं। श्रेय और सहयोग का पाठ एक फ़ाइल में है जिसे गेम, होम पेज और ऐप का विवरण सब पढ़ते हैं। गोपनीयता नीति और AI प्रकटीकरण Markdown फ़ाइलें हैं जो पेज बनती हैं। हर पेज का हेडर, फ़ुटर और लोडिंग स्क्रीन एक-एक हिस्से से लिखे जाते हैं। भटकती कॉपी एक बग है जो होने का इंतज़ार कर रहा है, इसलिए CI उसे मना कर देता है।"
@@ -590,6 +586,10 @@
  "b0823d7eb4e6": {
   "en": "pulls every name players see into the translations",
   "t": "खिलाड़ियों को दिखने वाला हर नाम अनुवाद में भेजता है"
+ },
+ "b0a8f76bcf7e": {
+  "en": "The Android app has its own workflow: a debug APK for test phones, made at night when the game has changed that day, signed with a throwaway key made on the spot. It's a Gradle build, so the app can carry the game's own small Android plugin, the phone's share sheet (issue #215); every library Gradle fetches is checked against checksums kept in the repository. No keystore, password or other secret is ever in the repository, and release builds are never made in CI. The same workflow draws the achievements' medals for Google Play and Game Center, with Play's import file in every language, and keeps them next to the APK (issue #517). The same night builds the game for Linux, to test on a Steam Deck before the Steam release (issue #522).",
+  "t": "Android ऐप का अपना वर्कफ़्लो है: टेस्ट फ़ोनों के लिए एक डीबग APK, जो उस दिन गेम बदला हो तो रात में बनता है और जिसे मौक़े पर बनी एक बार की चाबी से साइन किया जाता है। यह Gradle बिल्ड है, ताकि ऐप गेम का अपना छोटा Android प्लगइन, यानी फ़ोन का शेयर मेन्यू, साथ ले जा सके (issue #215); Gradle जो भी लाइब्रेरी लाता है, उसे रिपॉज़िटरी में रखे चेकसम से जाँचा जाता है। कोई कीस्टोर, पासवर्ड या दूसरा राज़ कभी रिपॉज़िटरी में नहीं होता, और रिलीज़ बिल्ड कभी CI में नहीं बनते। यही वर्कफ़्लो Google Play और Game Center के लिए उपलब्धियों के पदक बनाता है, साथ में हर भाषा वाली Play की इंपोर्ट फ़ाइल, और उन्हें APK के साथ रखता है (issue #517)। उसी रात गेम Linux के लिए भी बनता है, ताकि Steam रिलीज़ से पहले उसे Steam Deck पर परखा जा सके (issue #522)।"
  },
  "b0e91dc6d245": {
   "en": "copied to save.unreadable.json; a damaged one then opens the save before it, save.bak.json, else a fresh game",
