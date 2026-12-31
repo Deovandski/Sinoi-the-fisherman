@@ -84,8 +84,11 @@ func _test_nothing_missing() -> void:
 			var pins := CityPoints.everywhere(save, id)   # in one of its views (test_inside_views.gd: and in no other)
 			var there := pins.map(func(p): return str(p.behind) if str(p.behind) != "" else str(p.service))
 			for s in TownServices.at(save, id):
-				# A market's stall with no building here is sold on its square.
-				_check(there.has(str(s.id)) or TownShops.on_square(str(s.id)) and there.has("market"), "%s, day %d: %s is on the picture" % [id, day, s.id])
+				# A market's stall with no building here is sold on its square; not
+				# every region has one (test_town_markets.gd).
+				if str(s.id) == "market" and not TownMarkets.has_square(id):
+					continue
+				_check(there.has(str(s.id)) or pins.any(func(p): return CityPoints.offers(p, str(s.id))) or TownShops.on_square(str(s.id)) and there.has("market"), "%s, day %d: %s is on the picture" % [id, day, s.id])
 			if not Inn.at_home(save):
 				for t in Inn.tiers_at(id):
 					_check(pins.any(func(p): return str(p.tier) == str(t.id)) or pins.any(func(p): return str(p.service) == "inn" and str(p.tier) == ""), "%s: its %s inn is on the picture" % [id, t.id])
@@ -106,18 +109,17 @@ func _test_nothing_missing() -> void:
 	_check(sanbi.any(func(p): return str(p.id) == "sanbi-old-wharf" and p.placed and str(p.service) == "fish"), "Sanbi's Old Wharf is the lore's spot")
 
 
-## Each shop in a building of its own, where the lore puts it, and the market's
-## square too (Deovandski, 2026-12-31).
+## Each shop in a building of its own, where the lore puts it (Deovandski,
+## 2026-12-31). Which share a button, and where there's a square: test_town_markets.gd.
 func _test_shops() -> void:
 	var sanbi := CityPoints.pins(_save_at("Sanbi"), "Sanbi")
 	for id in TownShops.at("Sanbi"):
-		_check(sanbi.any(func(p): return str(p.service) == id and bool(p.placed)), "Sanbi: %s has a door of its own" % id)
-	_check(sanbi.any(func(p): return str(p.service) == "market"), "and the square is there")
+		_check(sanbi.any(func(p): return CityPoints.offers(p, id) and bool(p.placed)), "Sanbi: %s has a door of its own" % id)
 	for id in _towns().filter(func(t): return Market.has_market(t)):
 		var pins := CityPoints.everywhere(_save_at(id), id)
-		_check(pins.filter(func(p): return str(p.service) == "fishmonger" and bool(p.placed)).size() == 1, "%s: one fishmonger, in his building" % id)
+		_check(pins.filter(func(p): return CityPoints.offers(p, "fishmonger") and bool(p.placed)).size() == 1, "%s: one fishmonger, in his building" % id)
 		for s in ["fishmonger", "fishing_store", "camping", "steen", "eguas"]:
-			_check(pins.filter(func(p): return str(p.service) == s).all(func(p): return bool(p.placed)), "%s: %s is never put on a street by the game" % [id, s])
+			_check(pins.filter(func(p): return CityPoints.offers(p, s)).all(func(p): return bool(p.placed)), "%s: %s is never put on a street by the game" % [id, s])
 
 
 func _test_room_and_reach() -> void:
@@ -171,7 +173,9 @@ func _test_boats() -> void:
 		var pins := CityPoints.pins(_save_at(id), id, first)
 		var docks := pins.filter(func(p): return p.service == "fish").map(func(p): return p.spot)
 		for p in pins:
-			if p.service != "road" or not p.placed:
+			if p.service == "shops":
+				_check(CityViews.on_way(first, p.stand), "%s: he stands at a door of %s" % [id, p.id])
+			elif p.service != "road" or not p.placed:
 				_check(p.stand == p.spot, "%s: he stands at %s" % [id, p.id])
 			elif docks.is_empty():
 				_check(CityViews.ground(first, Vector2i((p.stand / CityViews.CELL).floor())) == "", "%s: he waits for the boat to %s on land" % [id, p.label])

@@ -88,6 +88,57 @@
 		"triangle-triangle-embassy": "embassy",
 		"endlessfog-endlessfog-embassy": "embassy"
 	},
+	"markets": {
+		"_about": [
+			"How a town trades, by the culture of its region (TownMarkets; Deovandski, 2026-12-31, #1181; white paper chapter 9, 'The markets of each region').",
+			"'cultures': 'square' is one square with every stall; 'groups' has related shops together, sharing one button; 'middle' has both, in the middle of town; 'stores' is each shop by itself, with no square.",
+			"Forway is a mixture that leans to Freeish's.",
+			"'places': the region a place's people belong to, as vraki-atlas people/regions has it. Endlessboil and Fork Point have no market, or none of this game's.",
+			"'groups': which shops are related, and what their button is called. Claude's proposal; Deovandski named the fish and the food ones.",
+			"'near': two shops of a group share a button when their doors are this near each other in the picture (its pixels). Where they stand is Vraki Atlas's."
+		],
+		"cultures": {
+			"tolerideme": "square",
+			"sanbi": "groups",
+			"gandew": "middle",
+			"freeish": "stores",
+			"forway": "stores"
+		},
+		"places": {
+			"Sanbi": "sanbi",
+			"Triangle": "sanbi",
+			"Endlessfog": "sanbi",
+			"Endlessboil": "sanbi",
+			"Tastyleaf": "sanbi",
+			"Sandwich": "sanbi",
+			"Tolerideme": "tolerideme",
+			"Waterfall": "tolerideme",
+			"Wingarest": "tolerideme",
+			"Bahyum": "tolerideme",
+			"Freeish": "freeish",
+			"Blood": "freeish",
+			"Deltacross": "freeish",
+			"Sweetlake": "freeish",
+			"Ganyrami": "freeish",
+			"Cocona Island": "freeish",
+			"Midridge": "freeish",
+			"Minala": "freeish",
+			"Fork Point": "freeish",
+			"Gandew": "gandew",
+			"Flatland": "gandew",
+			"Sundeath": "gandew",
+			"Fuhrair": "gandew",
+			"Old Fuhrair": "gandew",
+			"Forway": "forway"
+		},
+		"near": 48,
+		"groups": [
+			{"id": "fish", "name": "Fish market", "shops": ["fishmonger", "fishing_store", "steen"]},
+			{"id": "food", "name": "Food market", "shops": ["eat", "goods"]},
+			{"id": "road", "name": "Travel market", "shops": ["camping", "eguas"]},
+			{"id": "home", "name": "Clothes and gifts", "shops": ["styles", "toys", "gels"]}
+		]
+	},
 	"access": {
 		"public": "",
 		"badge": "",

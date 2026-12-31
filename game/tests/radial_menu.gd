@@ -68,7 +68,7 @@ func _open_map(kind: String, place := "Sanbi") -> void:
 	ItanemaCare.intro_seen(_sm.data)   # its tip would come first, away from Sanbi
 	CityView.last = {}
 	await _load_map()
-	_map._city.pick(_map._city.pins.find_custom(func(p): return str(p.service) == "market"), true)
+	_map._city.pick(_map._city.pins.find_custom(func(p): return str(p.service) == "fishmonger"), true)
 	await _frames(3)
 
 
@@ -79,7 +79,7 @@ func _on_pin() -> void:
 
 
 func _put() -> TenSlices:
-	return WheelMenu.put(TenSlices.new(), _map, _map._pin_of("market")) as TenSlices
+	return WheelMenu.put(TenSlices.new(), _map, _map._pin_of("fishmonger")) as TenSlices
 
 
 func _load_map() -> void:
@@ -113,7 +113,7 @@ func _close() -> void:
 func _place(what: String) -> void:
 	await _open_map("pad")
 	_on_pin()
-	var spot: Vector2 = _map._city.pin_spot("market")
+	var spot: Vector2 = _map._city.pin_spot("fishmonger")
 	var w := await _open([])
 	_check(w.options.size() == 10, "%s: all ten are on it (%d)" % [what, w.options.size()])
 	var r := w.rim + RadialMenu.MARGIN
@@ -174,7 +174,7 @@ func _controller(what: String) -> void:
 	# A stick still held from the walk to the pin points at nothing.
 	taken.clear()
 	await _tilt(Vector2.RIGHT)
-	_map._city.pick(_map._city.pins.find_custom(func(p): return str(p.service) == "market"), true)
+	_map._city.pick(_map._city.pins.find_custom(func(p): return str(p.service) == "fishmonger"), true)
 	_button_event(JOY_BUTTON_A, true)
 	await _frames(1)
 	w = await _open(taken)

@@ -307,11 +307,33 @@ Issue [#1179](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1179). De
 - **Each shop has a door:** the fishmonger, the Fishing Store, Camping, the Steen sellers, the stable with the Eguas, the tailor, the toy store, the Nari Gel shop, Sanbi's goods and the restaurant. Sinoi walks to it, and going in opens that shop alone.
 - **Where each one stands is Vraki Atlas's** (`shops/shops.json` there): it drew a building with a sign for every one of them, town by town. The game only says what a kind of building opens (`city_points.json` › `kinds`).
 - **The fishmonger calls out from his door**, on his card. A Hash fish in the backpack shows on his pin, and he's the one who glows for the first sale. After the first fish of a new game, *Market* opens the town on his door.
-- **The market square is still there** and sells what all the stalls do, at one counter *(Claude's proposal)*. It's quick when there's a lot to do, and it's where a town without a building for a shop sells it: the Eguas where there's no stable, and most of Waterfall's shops, which has no room for them on its ledge.
-- **Other trades** stand in the towns too: a blacksmith, a butcher, a baker, a cheesemaker, a brewer, a tanner, paper and ink, a herb dryer, wood and stone. They're only there to look at for now.
+- **Whether there's a market square**, and which shops share a button, is the culture of the town's region ([below](#the-markets-of-each-region)).
+- **Other trades** stand in the towns too: a blacksmith, a butcher, a baker, a cheesemaker, a brewer, a tanner, paper and ink, a herb dryer, wood and stone. They're only there to look at for now. Deovandski wants a use for every one of them ([#1181](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1181), answer 4), and the uses are proposed in [#1191](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1191).
 - **The restaurant, the tailor and the loan shark** open as a counter over the town ([chapter 16](16-controls-and-screens.md#over-the-town)). Home, the craft bench and the beds aren't shops, and stay [wheels](16-controls-and-screens.md#the-wheel).
 
 The code is `TownShops` (`scripts/city/town_shops.gd`). Tests: `tests/test_city_views.gd`, `tests/city_view.tscn`, `tests/market_badge.tscn`.
+
+### The markets of each region
+
+Issue [#1181](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1181). Deovandski, 2026-12-31: "Cities will follow the culture of the region they are in."
+
+![Sandwich's fish market: one button between the fishmonger, the fishing store and the Steen sellers, and the wheel it opens](img/2026-12-31-fish-market.png)
+
+| Region | Its markets | In the game |
+| --- | --- | --- |
+| Tolerideme | One market square, and "a very clear separation between business and housing. They are very strict with zoning like America." | The square sells what every stall does, at one counter. The shops have their own doors too |
+| Sanbi | "There is group of markets, like fish related market, food related market etc." | Related shops that stand together share one button between them, and it opens a [wheel](16-controls-and-screens.md#the-wheel) to pick from. No counter for all of it |
+| Gandew | "All in the middle region so it sits somewhere in between Tolerideme and Sanbi" | A square as in Tolerideme, and neighbours share a button as in Sanbi |
+| Freeish | "Will not have a central market" | Each shop by itself |
+| Forway | "A mixture of cultures" that leans to Freeish's individual stores | As in Freeish |
+
+- **Which region a town is in** is where its people belong in Vraki Atlas (`people/regions`): Waterfall is Tolerideme's, Triangle is Sanbi's, Sundeath is Gandew's.
+- **The groups** *(Claude's proposal, after his fish and food markets)*: the Fish market (fishmonger, Fishing Store, Steen sellers), the Food market (restaurant, goods), the Travel market (Camping, Eguas), and Clothes and gifts (tailor, toy store, Nari gels). Where the lore has a name for the market they stand at, such as Sanbi Main Street Market, they go by that.
+- **Sharing a button takes standing together:** two shops of a group with their doors within 48 pixels of the town's picture. The buildings are Vraki Atlas's, so once it moves Sanbi's fish shops side by side, their one button is there by itself. A small number on the button says how many shops are behind it.
+- **A shop without a building** in a town (the Eguas where there's no stable) is sold on the square. Where there's no square, it has a stand of its own at the spot of the lore's market.
+- **Back from a shop of a wheel** is the wheel again, on that shop.
+
+The code is `TownMarkets` (`scripts/city/town_markets.gd`) and `MarketMenu`; the regions, the groups and the distance are in `city_points.json` › `markets`. Tests: `tests/test_town_markets.gd`, `tests/wheel_menus.tscn`.
 
 ### The streets
 

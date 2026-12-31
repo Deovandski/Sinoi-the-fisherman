@@ -54,9 +54,9 @@ func _ready() -> void:
 	save.play.backpack = bag.to_dict()
 
 	await _shot("home", "res://scenes/main.tscn")
-	# The town he's in opens by itself (issue #1103), on its market.
+	# The town he's in opens by itself (issue #1103), on the fishmonger's.
 	await _shot("town", "res://scenes/play_map.tscn", func(s):
-		s._city.pick(s._city.pins.find_custom(func(p): return p.service == "market")), 90)
+		s._city.pick(s._city.pins.find_custom(func(p): return CityPoints.offers(p, "fishmonger"))), 90)
 	# The world map, with Waterfall in the strip: the way to it and its price.
 	await _shot("map", "res://scenes/play_map.tscn", func(s):
 		s.leave_city()

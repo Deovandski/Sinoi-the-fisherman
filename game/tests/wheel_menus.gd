@@ -8,6 +8,8 @@ extends "res://tests/radial_menu.gd"
 ## - the beds are a wheel of their own, with a way back, and the middle shows
 ##   the picked one; a tap lights a bed and a second one sleeps in it;
 ## - the tavern, the market and a trip's end open the beds over his town;
+## - shops that stand together share a pin and a wheel (MarketMenu), and Back
+##   from one of them is the wheel again;
 ## - every name fits its slice in every language, in every town.
 
 const PLACES := {"home": "Sanbi", "craft": "Sanbi", "inn": "Freeish"}
@@ -29,6 +31,7 @@ func _ready() -> void:
 		await _beds(str(s))
 		await _beds_by_hand(str(s))
 	await _ways_in()
+	await _shops()
 	await _all_names()
 	_pad.use("touch")
 	for p in _sm.local_files():
@@ -225,6 +228,51 @@ func _ways_in() -> void:
 	await _frames(4)
 
 
+## Fuhrair's fishmonger and fishing store share a button, and Tastyleaf's
+## restaurant and goods: a shop with a screen of its own, and one over the town.
+func _shops() -> void:
+	await _open_map("pad", "Fuhrair")
+	var city: CityView = _map._city
+	var i := city.pins.find_custom(func(p): return CityPoints.offers(p, "fishmonger"))
+	_check(str(city.pins[i].service) == "shops", "Fuhrair: the fish shops share a button (%s)" % city.pins[i].service)
+	city.pick(i, true)
+	await _frames(3)
+	await _press(JOY_BUTTON_A)
+	await _frames(6)
+	var menu := _top() as MarketMenu
+	_check(menu != null and menu.wheel.options.map(func(o): return str(o.id)) == ["fishmonger", "fishing_store"], "A opens their wheel")
+	if menu == null:
+		return
+	await _into(menu, "fishing_store")
+	await _frames(6)
+	_check(get_tree().current_scene.scene_file_path == "res://scenes/market.tscn" and Market.section == "fishing_store", "a slice goes into that shop (%s)" % Market.section)
+	Market.section = ""
+	await _load_map()
+	await _frames(6)
+	menu = _top() as MarketMenu
+	_check(menu != null and str(menu.wheel.options[menu.wheel.at].id) == "fishing_store" and MarketMenu.reopen.is_empty(), "back from it, the wheel again, on that shop")
+	await _press(JOY_BUTTON_B)
+	await _frames(4)
+	_check(_top() == null and _focus() == _map._city and str(_map._city.pin().service) == "shops", "B is the town, on their button (%s)" % _said_by(_focus()))
+	await _open_map("pad", "Sanbi")
+	city = _map._city
+	city.pick(city.pins.find_custom(func(p): return CityPoints.offers(p, "gels")), true)
+	await _frames(3)
+	await _press(JOY_BUTTON_A)
+	await _frames(6)
+	menu = _top() as MarketMenu
+	await _into(menu, "gels")
+	_check(TopPanel.find(get_tree()) is GelShopPanel, "Sanbi: the gel shop opens over the wheel (%s)" % TopPanel.find(get_tree()))
+	await _press(JOY_BUTTON_B)
+	await _frames(5)
+	_check(_top() == menu and _focus() == menu.wheel and _map._city._card.modulate.a == 0.0, "B is the wheel, and the town's card still steps aside")
+	await _press(JOY_BUTTON_B)
+	await _frames(5)
+	_check(_top() == null and _focus() == _map._city and _map._city._card.modulate.a == 1.0, "and B again the town, its card back")
+	_close_all()
+	await _frames(3)
+
+
 func _all_names() -> void:
 	_pad.use("touch")
 	_sm.data = _sm.default_data()
@@ -239,6 +287,10 @@ func _all_names() -> void:
 				func(): return SleepMenu.open(self),
 				func(): return SleepMenu.open(self, SleepMenu.BEDS),
 				func(): return CraftPanel.open(self),
+				func(): return _any_group(at, 0),
+				func(): return _any_group(at, 1),
+				func(): return _any_group(at, 2),
+				func(): return _any_group(at, 3),
 				func(): return HomePanel.open(self)]:
 			var menu: WheelMenu = make.call()
 			var key := str(menu.wheel.options.map(func(o): return [o.name, o.get("price", 0)]))
@@ -250,6 +302,12 @@ func _all_names() -> void:
 			menu.free()
 	print("  %d different wheels" % opens.size())
 	await _names_fit(opens, "every slice")
+
+
+## Every shop of a group on one wheel, as when all of them stand together.
+func _any_group(at: String, i: int) -> MarketMenu:
+	var g: Dictionary = CityViews.points_data().markets.groups[i]
+	return MarketMenu.open(self, at, {"id": "shops", "title": tr(str(g.name)), "line": "", "shops": g.shops}, Callable(), func(_id): pass)
 
 
 func _said_by(c: Control) -> String:

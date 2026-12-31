@@ -41,7 +41,7 @@ func _carry_hash(save: Dictionary) -> void:
 ## The fishmonger's pin at a town.
 func _fishmonger(at: String) -> Dictionary:
 	SaveManager.data.location = at
-	var pins := CityPoints.everywhere(SaveManager.data, at).filter(func(p): return str(p.service) == "fishmonger")
+	var pins := CityPoints.everywhere(SaveManager.data, at).filter(func(p): return CityPoints.offers(p, "fishmonger"))
 	return pins[0] if not pins.is_empty() else {}
 
 

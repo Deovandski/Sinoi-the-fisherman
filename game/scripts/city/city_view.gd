@@ -138,7 +138,7 @@ func show_town(save: Dictionary, id: String) -> void:
 		_show_view(str(last.view) if there else CityViews.entry(id))
 	refresh(save)
 	if TownShops.go_to != "":   # sent to a shop, once: its pin, or the door it's behind
-		var i := pins.find_custom(func(p): return str(p.service) == TownShops.go_to)
+		var i := pins.find_custom(func(p): return CityPoints.offers(p, TownShops.go_to))
 		if i < 0:
 			i = pins.find_custom(func(p): return str(p.service) == "door" and bool(p.glow) or str(p.service) == "market")
 		TownShops.go_to = ""
@@ -278,7 +278,7 @@ func _index(id: String) -> int:
 func start() -> int:
 	for want in ["fish", "fishmonger", "market", "barter", "home", "inn"]:
 		for i in pins.size():
-			if str(pins[i].service) == want and not (want == "fish" and bool(pins[i].done)):
+			if CityPoints.offers(pins[i], want) and not (want == "fish" and bool(pins[i].done)):
 				return i
 	for i in pins.size():
 		if str(pins[i].shut) == "" and not (pins[i].mark as Dictionary).is_empty():
@@ -650,6 +650,8 @@ func _draw_pin(p: Dictionary, on: bool) -> void:
 			_top.draw_texture(b, (Vector2(box.end.x - 6.0, box.position.y - 6.0)).round())
 	if not (p.mark as Dictionary).is_empty():
 		_draw_mark(p.mark, box)
+	elif str(p.service) == "shops" and not bool(p.badge):
+		_draw_mark({"text": str((p.shops as Array).size()), "color": CREAM}, box)   # how many are behind it
 
 
 ## What waits at a desk, on its pin's corner: "!", or how many.
@@ -749,7 +751,7 @@ static func about(p: Dictionary) -> Dictionary:
 			info = Explainers.go_fishing()
 		"levels":
 			info = Explainers.elevator()
-		"road", "door", "closed":
+		"road", "door", "closed", "shops":
 			pass
 		"embassy" when str(p.part) != "":
 			pass
