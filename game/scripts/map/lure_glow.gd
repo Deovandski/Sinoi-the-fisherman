@@ -22,11 +22,9 @@ static func draws() -> Array:
 	return rules().get("draws", [])
 
 
-## Dusk (the half timehunks named in "dusk") or night: when the glow shows.
+## Dusk or night: when the glow shows.
 static func time(save: Dictionary) -> bool:
-	if TimeKeeper.is_night(save):
-		return true
-	return (rules().get("dusk", []) as Array).has(TimeKeeper.now_name(save))
+	return TimeKeeper.is_night(save) or TimeKeeper.is_dusk(save)
 
 
 ## The gel is on the lure and it's dusk or night.

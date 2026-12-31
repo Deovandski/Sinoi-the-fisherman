@@ -181,6 +181,7 @@ func _init() -> void:
 	_test_first_fish_homes()
 	_test_widened_waters()
 	_test_chips_here()
+	_test_dusk()
 	_test_boiling_lake_708()
 
 	if _failures == 0:
@@ -389,3 +390,41 @@ func _test_widened_waters() -> void:
 		_check(bool(got.get("young", false)), "a Bagnazu on Fost Run's line is young")
 		if not bool(got.get("young", false)):
 			break
+
+
+## Dusk, the last of the day (World Lore: the Rusiara's hours are dusk and
+## night): it bites then too, among the day's fish.
+func _test_dusk() -> void:
+	var save: Dictionary = SaveManagerScript.default_data()
+	var at := func(hunk: String) -> void:
+		for i in TimeKeeper.count():
+			if str(TimeKeeper.hunks()[i].get("name", "")) == hunk:
+				save.play.clock = fposmod(TimeKeeper.start() + (i + 0.5) * TimeKeeper.half_minutes(), 1440.0)
+	var ids := func(list: Array) -> Array: return list.map(func(f): return str(f.id))
+	var spot := {}
+	for p in Travel.places():
+		for f in Travel.fishing(str(p.id)):
+			var kind := str(f.kind)
+			if spot.is_empty() and FishCatalog.lives_at(FishCatalog.entry("rusiara"), str(p.id), kind) and not Trip.pool(kind, false, str(p.id)).is_empty():
+				spot = {"place": str(p.id), "kind": kind}
+	_check(not spot.is_empty(), "a Rusiara water with fish by day")
+	_check(not (ids.call(Trip.biting(spot.kind, false, spot.place)) as Array).has("rusiara"), "no Rusiara by day")
+	_check((ids.call(Trip.biting(spot.kind, false, spot.place, "", true)) as Array).has("rusiara"), "a Rusiara at dusk")
+	_check((ids.call(Trip.biting(spot.kind, true, spot.place)) as Array).has("rusiara"), "and at night")
+	_check(not (ids.call(Trip.biting(spot.kind, false, spot.place, "", true)) as Array).has("hash_rusiara"), "its Hash one only at night")
+	# The lore's singer over Sweetlake at dusk.
+	_check((ids.call(Trip.biting("lake", false, "Sweetlake", "", true)) as Array).has("rusiara"), "it sings over Sweetlake at dusk")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var seen := {}
+	for i in 400:
+		seen[str(Trip.pick(spot.kind, false, rng, spot.place).id)] = true
+	_check(not seen.has("rusiara"), "never on the line by day")
+	for i in 400:
+		seen[str(Trip.pick(spot.kind, false, rng, spot.place, "", "", 0.0, Callable(), "", "", false, true).id)] = true
+	_check(seen.has("rusiara"), "on the line at dusk")
+	at.call("Sunnihigh")
+	_check(not TimeKeeper.is_dusk(save), "midday isn't dusk")
+	at.call("Sunnuhigh")
+	_check(TimeKeeper.is_dusk(save) and not TimeKeeper.is_night(save), "dusk is still day")
+	_check(Skills.describe(FishCatalog.entry("rusiara")).contains("at dusk and at night"), "the Journal says when")
