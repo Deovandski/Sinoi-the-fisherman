@@ -79,19 +79,23 @@ static func area(size: Vector2) -> Rect2:
 
 ## Does a press at `point` (in `b`'s own coordinates) belong to `b`? On it,
 ## always; in the larger area around a small one, unless another button is
-## there or nearer.
+## there or nearer. Only what shows of the other one counts: one scrolled out
+## of its list takes no press.
 static func has_point(b: Control, point: Vector2) -> bool:
 	if Rect2(Vector2.ZERO, b.size).has_point(point):
 		return true
 	if not area(b.size).has_point(point) or not b.is_inside_tree():
 		return false
 	var at := b.get_global_transform() * point
-	var mine := _away(b, at)
+	var mine := _away(b.get_global_rect(), at)
 	for n in b.get_tree().get_nodes_in_group(GROUP):
 		var other := n as Control
 		if other == b or not other.is_visible_in_tree() or TopPanel.covers(other):
 			continue
-		if _away(other, at) < mine and not _behind(other, b, at):
+		if _away(other.get_global_rect(), at) >= mine:
+			continue
+		var shows := _shows(other)
+		if shows.has_area() and _away(shows, at) < mine and not _behind(other, b, at):
 			return false
 	return true
 
@@ -109,7 +113,18 @@ static func _behind(other: Control, b: Control, at: Vector2) -> bool:
 	return false
 
 
-## How far `at` (on the screen) is from `c`'s own rect: 0 when it's on it.
-static func _away(c: Control, at: Vector2) -> float:
+## What shows of `c` on the screen: a list, or anything else that clips, cuts
+## off the rest.
+static func _shows(c: Control) -> Rect2:
 	var r := c.get_global_rect()
+	var p := c.get_parent()
+	while p != null:
+		if p is Control and (p as Control).clip_contents:
+			r = r.intersection((p as Control).get_global_rect())
+		p = p.get_parent()
+	return r
+
+
+## How far `at` (on the screen) is from `r`: 0 when it's on it.
+static func _away(r: Rect2, at: Vector2) -> float:
 	return at.distance_to(at.clamp(r.position, r.end))

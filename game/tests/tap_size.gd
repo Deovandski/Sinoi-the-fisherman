@@ -20,6 +20,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	await _press_beside()
+	await _scrolled_away()
 	await super._ready()
 
 
@@ -58,6 +59,41 @@ func _press_beside() -> void:
 	var tall: Button = page.get_child(2)
 	if tall.size.y < TapSize.LEAST:
 		_report("en", "a button with words", "SHORT", "Button", tall.text, str(tall.size))
+	page.free()
+
+
+## A button scrolled out of its list takes no press from a small one below the
+## list; while it shows, its presses are its own.
+func _scrolled_away() -> void:
+	var page := Control.new()
+	page.size = Vector2(180, 320)
+	add_child(page)
+	var list := ScrollContainer.new()
+	list.position = Vector2(20, 40)
+	list.size = Vector2(80, 40)
+	page.add_child(list)
+	var rows := Control.new()
+	rows.custom_minimum_size = Vector2(60, 200)
+	list.add_child(rows)
+	var row := Button.new()
+	row.position = Vector2(0, 41)   # just past the list's end
+	row.size = Vector2(60, 22)
+	rows.add_child(row)
+	var small := Button.new()
+	small.position = Vector2(40, 82)
+	small.size = Vector2(12, 11)
+	page.add_child(small)
+	for b in [row, small]:
+		for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+			b.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	await _frames()
+	var above := Vector2(6, -1.5)   # in the small one's own pixels: between the two
+	if not small._has_point(above):
+		_report("en", "a button scrolled away", "PRESS", "Button", "", "took the press beside a small one")
+	list.scroll_vertical = 24   # its last row now ends at the list's edge
+	await _frames()
+	if small._has_point(Vector2(6, -4.0)):
+		_report("en", "a button in its list", "PRESS", "Button", "", "lost the press on itself")
 	page.free()
 
 

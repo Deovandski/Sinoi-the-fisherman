@@ -60,7 +60,7 @@ It has a line of its own at the bottom of the screen, and the screen ends above 
 ## Phone buttons
 
 - On an upright screen every button with words is at least 22 game pixels tall, about 49 dp on a Pixel 8 Pro (Google asks for 48). The switches (Shore and Ocean, the Journal's pages) are too.
-- A small icon (an X, an arrow, the gear) keeps its look and answers a press in a 22 x 22 area around it. Two close together share the room between them, so a press goes to the nearer one.
+- A small icon (an X, an arrow, the gear) keeps its look and answers a press in a 22 x 22 area around it. Two close together share the room between them, so a press goes to the nearer one. A button scrolled out of its list has no share.
 - On a map pop-up taller than the room there is, the rest scrolls and "Go fishing" or "Travel" stays at the bottom, where a thumb reaches.
 - A wide window keeps the buttons' own heights: the Steam Deck has 240 to 266 game pixels from top to bottom. The Debug test screens that pack their tools over the fight box keep theirs too.
 
