@@ -1330,8 +1330,7 @@ func _build_places() -> void:
 		for part in range(rows).map(func(r): return tiles.slice(r * each, (r + 1) * each)):
 			if part.is_empty():
 				continue
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 3)
+			var row := UiParts.flow_row()   # long words (Portuguese on a wide screen) take another line
 			for t in part:
 				row.add_child(t)
 			_box.add_child(row)
