@@ -139,6 +139,13 @@ static func is_night(save: Dictionary) -> bool:
 	return is_night_at(minute(save))
 
 
+## Dusk: the last of the day before sunset (the half timehunks in trips.json
+## 'clock' > 'dusk'). It's still day; the dusk fish bite (Trip.pool) and the
+## Lure Glow Gel shows (LureGlow).
+static func is_dusk(save: Dictionary) -> bool:
+	return (rules().get("dusk", []) as Array).has(now_name(save))
+
+
 static func now_name(save: Dictionary) -> String:
 	return name_at(minute(save))
 

@@ -271,7 +271,7 @@ func _add_chips() -> void:
 	var kind := _weather()
 	# Only the fish that can bite at this spot now (#800).
 	var here := func(c: Dictionary) -> Dictionary:
-		return Trip.changes_here(c, str(_trip.get("kind", "shore")), _night, str(_trip.get("place", "")), str(_trip.get("water", "")))
+		return Trip.changes_here(c, str(_trip.get("kind", "shore")), _night, str(_trip.get("place", "")), str(_trip.get("water", "")), TimeKeeper.is_dusk(_save))
 	var w: Dictionary = here.call(Weather.changes(kind))
 	# Only the fish there will be more of (issue #494): a row with none of
 	# those (and no change to the fights) isn't shown.
@@ -304,6 +304,8 @@ func _add_chips() -> void:
 func _add_sense_badges() -> void:
 	var sense := Skills.sense_at(_save, str(_trip.get("place", "")), str(_trip.get("kind", "")))
 	var fish: Array = sense["night" if _night else "day"]
+	if TimeKeeper.is_dusk(_save):
+		fish += (sense.dusk as Array).filter(func(f): return not fish.has(f))
 	var school := Skills.senses_school(_save)
 	if fish.is_empty() and not school:
 		return
@@ -887,7 +889,7 @@ func _bite(hooked := false, quick := false) -> void:
 		# The bait this cast went out with draws its fish (issue #938); a net isn't baited.
 		fish = Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), weather, Seasons.now(_save),
 			float(fx.rarity), allowed, str(_trip.get("water", "")), "" if _net_on else Crafting.cast_bait(_save),
-			not _net_on and LureGlow.on(_save))   # the Lure Glow Gel (issue #966)
+			not _net_on and LureGlow.on(_save), TimeKeeper.is_dusk(_save))   # the Lure Glow Gel (issue #966)
 		var landable_only := _snapped_last
 		_snapped_last = false
 		# Young, adult or a legend (issues #45, #269).
@@ -1280,7 +1282,7 @@ func _net_haul(first: Dictionary, xp: int, levels: int) -> void:
 			Achievements.junk_landed(_save, str(junk.id))   # issue #513
 			continue
 		var fish := Trip.pick(str(_trip.get("kind", "shore")), _night, _rng, str(_trip.get("place", "")), _weather(), Seasons.now(_save),
-			float(fx.rarity), Trip.net_can_haul, str(_trip.get("water", "")))
+			float(fx.rarity), Trip.net_can_haul, str(_trip.get("water", "")), "", false, TimeKeeper.is_dusk(_save))
 		fish = Trip.age_roll(fish, _trip, int(_save.play.get("day", 1)), _night, fx, _rng, false, _legend_boost(fish))
 		if not Trip.net_can_haul(fish):   # a legend slipped through the mesh
 			continue
@@ -1358,7 +1360,7 @@ func _bait_words() -> String:
 func _on_bait() -> void:
 	if _fight != null or _water_read.is_open():
 		return
-	var here := Trip.pool(str(_trip.get("kind", "shore")), _night, str(_trip.get("place", "")), str(_trip.get("water", ""))).map(func(f): return str(f.get("hash_of", f.id)))
+	var here := Trip.pool(str(_trip.get("kind", "shore")), _night, str(_trip.get("place", "")), str(_trip.get("water", "")), TimeKeeper.is_dusk(_save)).map(func(f): return str(f.get("hash_of", f.id)))
 	var panel := BaitPanel.make(_save, _bag, here)
 	panel.hooked.connect(func(item: String):
 		_store_bag()
@@ -1424,7 +1426,7 @@ func _run_line(rotted: bool) -> void:
 			var junk := Junk.as_catch(Junk.pick_item("junk", kind, place, season, _rng), _rng)
 			hook = {"keep": false, "fish": junk}
 		else:
-			var fish := Trip.pick(kind, _night, _rng, place, _weather(), season, 0.0, Trip.net_can_haul, str(_trip.get("water", "")), bait)
+			var fish := Trip.pick(kind, _night, _rng, place, _weather(), season, 0.0, Trip.net_can_haul, str(_trip.get("water", "")), bait, false, TimeKeeper.is_dusk(_save))
 			if fish.is_empty():
 				continue
 			if _rng.randf() < small:

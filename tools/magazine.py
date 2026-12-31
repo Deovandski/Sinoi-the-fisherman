@@ -112,7 +112,7 @@ def _fish_cards(hashed: bool) -> list:
             continue
         facts = []
         if not hashed:   # a Hash fish lives where its plain fish does, and bites at night
-            facts = [field_guide.KINDS[k] for k in f.get("waters", [])] + [field_guide.TIMES[t] for t in ("day", "night") if t in f["times"]]
+            facts = [field_guide.KINDS[k] for k in f.get("waters", [])] + [field_guide.TIMES[t] for t in field_guide.TIMES if t in f["times"]]
         facts.append(weights[f.get("weight", "light")])
         lo, hi = f["pearls"]
         facts.append({"pearls": str(lo) if lo == hi else f"{lo}–{hi}"})

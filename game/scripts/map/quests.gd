@@ -14,7 +14,7 @@ extends RefCounted
 ## main world map and fishing combat screens") quests come from the game or
 ## from an achievement the player picks, and up to MAX_TRACKED are tracked.
 ## Pure functions on the save. Nothing is required and nothing expires in
-## real time.
+## real time; a few end on a day of the game's own ("until").
 ##
 ## Kinds of quest:
 ## - "contract": the stranger's blood contract, added when Sinoi lends to him

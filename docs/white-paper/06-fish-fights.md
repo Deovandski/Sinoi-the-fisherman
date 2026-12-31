@@ -148,7 +148,7 @@ The game's first eight fish. The first four began as the Cast button's placehold
 | Ormorea | Midwater, Otherside Strait | shore, ocean | night | Off the Rocks 3.5–5.5, Knot Tying 4–6, Net It 4–6 | 6–40 | 100–250 |
 | Seijau | Whiteland Sea | ocean | day and night | Ice Jig 3.5–5.5, Pump and Reel 4–6, Net It 4–6 | 8–70 | 60–180 |
 | Tarukapa | Forkwaters, Freeish Bay | river | day and night | Reel Spin 4–6, Bow to It 4–6, Net It 4–6 | 10–40 | 50–120 |
-| Rusiara | Sweetlake, Freeish Bay | lake, river | night | Leap Run 4–6, Shadow Taps 4.5–6.5, Net It 4.5–6.5 | 20–80 | 60–140 |
+| Rusiara | Sweetlake, Freeish Bay | lake, river | dusk and night | Leap Run 4–6, Shadow Taps 4.5–6.5, Net It 4.5–6.5 | 20–80 | 60–140 |
 | Selazara | Fogwater, Whiteland Sea | ocean | day | Wave Ride 4–6, Twin Drift 4.5–6.5, Net It 4.5–6.5 | 30–120 | 100–200 |
 | Nykuma | Blood Lakes, Tolerideme Sea | lake, river | night | Knot Tying 4–6, Deep Drop 4.5–6.5, Net It 4.5–6.5 | 30–120 | 150–250 |
 | Serrame | Midwater, Eastreach | ocean | day | Wave Ride 4–6, Bow to It 4.5–6.5, Harpoon Swing 5–7, Net It 5–7 | 20–150 | 100–300 |

@@ -2645,12 +2645,31 @@ func _place_cards() -> void:
 			_city.keep_left(_itanema.get_combined_minimum_size().x + 2.0 if _itanema.visible else 0.0)
 		_itanema.position = Vector2(2, size.y - footer_height() - _strip_h() - _itanema.get_combined_minimum_size().y - 2.0 - up)
 	# Sinoi's warning cards stacked under the top bar (#808), under the town's name.
+	_fit_town_tag(top)
 	var tag := _town_tag.get_combined_minimum_size() if _town_tag != null and _town_tag.visible else Vector2.ZERO
 	if tag.y > 0.0:
 		_town_tag.position = Vector2(2, top)
 		_town_tag.size = tag
 	_sinoi_box.position = Vector2(2, top + (tag.y + 2.0 if tag.y > 0.0 else 0.0))
 	_map.clear_zoom(Rect2(_stack.position - _map.position, _stack.size))
+
+
+## A long name in Larger text gets smaller, never under his quests beside it.
+func _fit_town_tag(top: float) -> void:
+	if _town_tag == null or not _town_tag.visible or _town_tag.get_child_count() == 0 or _stack.size.y <= 0.0:
+		return
+	var town := _town_tag.get_child(0) as FitLabel
+	var pad := _town_tag.get_theme_stylebox("panel").get_minimum_size()
+	if _stack.position.y > top + town.size.y + pad.y:
+		return
+	var room := _stack.position.x - TopRight.GAP - 2.0 - pad.x
+	var font := town.get_theme_font("font")
+	var fits := town.full_size
+	while fits > FitLabel.MIN_SIZE and FitLabel.widest_line(town.atr(town.text), font, fits) > room:
+		fits -= 1
+	if fits < town.full_size:
+		town.full_size = fits
+		town.custom_minimum_size.x = ceilf(FitLabel.widest_line(town.atr(town.text), font, fits))
 
 
 ## Where Sinoi's cards and the top right stack lie over the map, in the map's

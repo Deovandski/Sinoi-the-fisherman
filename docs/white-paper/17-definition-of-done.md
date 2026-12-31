@@ -24,32 +24,34 @@ A mini-game is done when its light is green: **Ready** ([chapter 04](04-fight-bo
 - **He plays the 29 fish games first,** a few at a time in Dev Mode, and says Ready or Needs work for each. The 32 land and craft games come after them.
 - **Ready locks it.** Its code and settings don't change again without his OK, and CI fails if they do.
 - **Needs work** comes with what's wrong. The game goes back to Testing once that's fixed.
-- On December 24, 2026, Shake Rub and Slide Guide are the two Ready games out of 61.
+- On December 31, 2026, Shake Rub and Slide Guide are the two Ready games out of 61.
 
 ## The game is feature complete
 
 The game is feature complete when everything in this list is in. **Anything not on it waits until after release,** unless Deovandski adds it. Fixing bugs and tuning go on all the time and don't need to be on the list *(inferred)*.
 
-| What still goes in | More |
-| --- | --- |
-| New demos before every mini-game, with a clearer countdown and How to play in the paused menu | [#1064](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1064) |
-| Read the Water waits for the first catch, and can be replayed in Dev Mode | [Chapter 11](11-more-modes.md) |
-| The Fihi's shock and the Ptaina's stun, as fish skills | [Chapter 02](02-design-direction.md#lore-fish-as-pattern-twists-proposal) |
-| Hash fish priced from their plain fish | [Chapter 06](06-fish-fights.md) |
-| End Lake's own background, and backgrounds for the six places Sinoi can't visit, to reuse in other games | [Chapter 07](07-fishing-scene.md) |
-| A vendor at the goods stall and a cook at the restaurant | [Chapter 16](16-controls-and-screens.md#the-counter) |
-| A Wardrobe, to change looks without going back to a shop | [Chapter 09](09-world-map.md) |
-| The remaining screen layouts: the market, the inn, barter, and the story, card and list screens | [Chapter 16](16-controls-and-screens.md#build-order), step 6 |
-| Slingshot Cast, Weed Cut and Glow Spear played a controller's own way, and rumble | [Chapter 16](16-controls-and-screens.md#build-order), step 7 |
-| Text that fits with Larger text on, in every language | [Chapter 14](14-touch-standard.md#accessibility-610) |
-| Cloud saves | [#730](https://github.com/Deovandski/Sinoi-the-fisherman/issues/730) |
-| The city view: walking through the town instead of picking from buttons | [#1103](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1103), [chapter 09](09-world-map.md#the-city-view) |
-| The Half-Cruro guild in Sanbi, its hearts and its boat | [Chapter 09](09-world-map.md#the-half-cruro-guild) |
-| Perderhora as a road event | [#1090](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1090) |
+Checked against the game on December 31, 2026: everything on the list is built except cloud saves.
+
+| What goes in | State | More |
+| --- | --- | --- |
+| New demos before every mini-game, with a clearer countdown and How to play in the paused menu | Built | [#1064](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1064) |
+| Read the Water waits for the first catch, and can be replayed in Dev Mode | Built | [Chapter 11](11-more-modes.md) |
+| The Fihi's shock and the Ptaina's stun, as fish skills | Built | [Chapter 02](02-design-direction.md#lore-fish-as-pattern-twists-proposal) |
+| Hash fish priced from their plain fish | Built | [Chapter 06](06-fish-fights.md) |
+| End Lake's own background, and backgrounds for the six places Sinoi can't visit, to reuse in other games | Built | [Chapter 07](07-fishing-scene.md) |
+| A vendor at the goods stall and a cook at the restaurant | Built | [Chapter 16](16-controls-and-screens.md#the-counter) |
+| A Wardrobe, to change looks without going back to a shop | Built | [Chapter 09](09-world-map.md) |
+| The remaining screen layouts: the market, the inn, barter, and the story, card and list screens | Built | [Chapter 16](16-controls-and-screens.md#build-order), step 6 |
+| Slingshot Cast, Weed Cut and Glow Spear played a controller's own way, and rumble | Built | [Chapter 16](16-controls-and-screens.md#build-order), step 7 |
+| Text that fits with Larger text on, in every language | Built. The tests check Larger text in German, Spanish, French and Italian; the other ten and English were checked by hand on December 31 | [Chapter 14](14-touch-standard.md#accessibility-610) |
+| Cloud saves | **Left.** Nobody has started it; its open questions are on the ticket | [#730](https://github.com/Deovandski/Sinoi-the-fisherman/issues/730) |
+| The city view: walking through the town instead of picking from buttons | Built | [#1103](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1103), [chapter 09](09-world-map.md#the-city-view) |
+| The Half-Cruro guild in Sanbi, its hearts and its boat | Built | [Chapter 09](09-world-map.md#the-half-cruro-guild) |
+| Perderhora as a road event | Built | [#1090](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1090) |
 
 **Already named for after release:** a favourite photo on the Journal's cover ([#952](https://github.com/Deovandski/Sinoi-the-fisherman/issues/952)), a fishing treasure as Itanema's wish ([#962](https://github.com/Deovandski/Sinoi-the-fisherman/issues/962)), and helping a newcomer at the Half-Cruro guild pick a name ([chapter 09](09-world-map.md#the-half-cruro-guild)).
 
-**Still open:** how fast money should come in. Deovandski wants to playtest more before he sets it. The land games' wide frame waits for him to try it in Dev Mode ([chapter 13](13-land-games.md)).
+**Still open:** how fast money should come in ([#1094](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1094)). Deovandski wants to playtest more before he sets it. The land games' wide frame waits for him to try it in Dev Mode ([chapter 13](13-land-games.md)).
 
 **What waits for feature complete:**
 
