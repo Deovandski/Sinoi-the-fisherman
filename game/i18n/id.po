@@ -1382,6 +1382,10 @@ msgstr[0] "Jawabannya akan terbang kembali dalam sekitar %d hari."
 msgid "An Egua carries Sinoi and his things: cheaper trips, saddlebags for the backpack, and less trouble on the road. Keeping one costs a pearl a night."
 msgstr "Egua membawa Sinoi dan barang-barangnya: perjalanan lebih murah, tas pelana untuk ransel, dan lebih sedikit masalah di jalan. Memelihara satu biayanya satu Pearl semalam."
 
+#. data/city_points.json: services.eguas.line (what a spot of the town is for, on its card in the city view)
+msgid "An Egua of his own, for the road."
+msgstr ""
+
 #. data/road_events.json: hash_egua.text (an event on the road; kid friendly, plain words)
 msgid "An Egua twice the size of any other, bald in patches and all teeth, stamps and snorts at Sinoi."
 msgstr "Seekor Egua dua kali lebih besar dari yang lain, botak di sana-sini dan penuh gigi, menghentakkan kaki dan mendengus ke arah Sinoi."
@@ -2303,6 +2307,10 @@ msgstr "Tabrak!"
 msgid "Bum’py’…"
 msgstr "Ber’gun’cang’…"
 
+#. data/city_points.json: services.steen.line (what a spot of the town is for, on its card in the city view)
+msgid "Bundles of Steen, to chew every morning."
+msgstr ""
+
 msgid "Bunk"
 msgstr "Ranjang"
 
@@ -2421,6 +2429,7 @@ msgstr "Berkemah"
 msgid "Camps"
 msgstr "Kemah"
 
+#. data/city_points.json: services.camping.line (what a spot of the town is for, on its card in the city view)
 msgid "Camps to sleep in on the road, and bigger backpacks."
 msgstr "Kemah untuk tidur di jalan, dan ransel yang lebih besar."
 
@@ -4209,6 +4218,10 @@ msgstr "Setiap Sanbi yang Sinoi tangkap naik satu kualitas. Tidak pernah Sanbi D
 msgid "Every species is in the Journal and 97 Sanbi are caught, at Sanbi. Catch three more, then fish the Sanbi ocean: the next bite is the King."
 msgstr "Semua spesies ada di jurnal dan 97 Sanbi sudah tertangkap, di Sanbi. Tangkap tiga lagi, lalu memancing di laut Sanbi: gigitan berikutnya adalah Sang Raja."
 
+#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
+msgid "Every stall at one counter: fish, gear, camps, Steen and Eguas."
+msgstr ""
+
 msgid "Every text a size up, from the next screen on."
 msgstr "Semua teks satu ukuran lebih besar, mulai layar berikutnya."
 
@@ -5068,6 +5081,7 @@ msgstr "Tepi sungai Freeish"
 msgid "Freeze until she's gone"
 msgstr "Diam sampai ia pergi"
 
+#. data/city_points.json: services.fishmonger.line (what a spot of the town is for, on its card in the city view)
 msgid "Fresh fish! Come and have a look!"
 msgstr "Ikan segar! Ayo lihat-lihat!"
 
@@ -5293,6 +5307,10 @@ msgstr "Hostel Tepi Geiser"
 msgid "Gifts and treasures you've found. Pick one to add it to the sale."
 msgstr "Hadiah dan harta yang kamu temukan. Pilih satu untuk menambahkannya ke penjualan."
 
+#. data/city_points.json: services.toys.line (what a spot of the town is for, on its card in the city view)
+msgid "Gifts for Itanema, sent home to Sanbi by Winga."
+msgstr ""
+
 msgid "Gifts for Itanema, sent home to Sanbi by Winga. A gift now and then keeps her happy."
 msgstr "Hadiah untuk Itanema, dikirim ke Sanbi lewat Winga. Hadiah sesekali membuatnya senang."
 
@@ -5424,6 +5442,14 @@ msgstr "Pergi memancing: %s"
 #. data/city_points.json: services.door.go (the button that goes in there)
 #. data/city_points.json: services.levels.go (the button that goes in there)
 #. data/city_points.json: services.market.go (the button that goes in there)
+#. data/city_points.json: services.fishmonger.go (the button that goes in there)
+#. data/city_points.json: services.fishing_store.go (the button that goes in there)
+#. data/city_points.json: services.camping.go (the button that goes in there)
+#. data/city_points.json: services.steen.go (the button that goes in there)
+#. data/city_points.json: services.eguas.go (the button that goes in there)
+#. data/city_points.json: services.toys.go (the button that goes in there)
+#. data/city_points.json: services.gels.go (the button that goes in there)
+#. data/city_points.json: services.goods.go (the button that goes in there)
 #. data/city_points.json: services.barter.go (the button that goes in there)
 #. data/city_points.json: services.embassy.go (the button that goes in there)
 #. data/city_points.json: services.shark.go (the button that goes in there)
@@ -8334,6 +8360,7 @@ msgstr "Gel Nari"
 msgid "Nari gels at full price, or made for less when you bring the ingredient. They go in the backpack and go on by themselves on a trip."
 msgstr "Gel Nari dengan harga penuh, atau dibuat lebih murah kalau kamu membawa bahannya. Masuk ke ransel dan dipakai sendiri dalam perjalanan."
 
+#. data/city_points.json: services.gels.line (what a spot of the town is for, on its card in the city view)
 msgid "Nari gels, made here. Bring the ingredient and the shop makes it for less."
 msgstr "Gel Nari, dibuat di sini. Bawa bahannya dan toko membuatnya lebih murah."
 
@@ -10423,6 +10450,10 @@ msgstr "Joran"
 msgid "Rods"
 msgstr "Joran"
 
+#. data/city_points.json: services.fishing_store.line (what a spot of the town is for, on its card in the city view)
+msgid "Rods, reels and tackle, from the town's merchants."
+msgstr ""
+
 msgid "Rods, reels and tackle, from the town's merchants: the ones Sinoi makes friends with by selling his fish here (the hearts)."
 msgstr "Joran, gulungan dan perlengkapan, dari pedagang kota: yang jadi teman Sinoi karena ia menjual ikannya di sini (hati)."
 
@@ -11194,10 +11225,6 @@ msgstr "Jual di pasar. Sisihkan {fee} Pearl untuk perjalanan besok."
 
 msgid "Sell fish here, and the treasures and gifts he's found. Prices change every day, and every market pays its own. A ! means it buys Hash fish."
 msgstr "Jual ikan di sini, juga harta dan hadiah yang ia temukan. Harga berubah setiap hari, dan tiap pasar membayar sendiri-sendiri. Tanda ! berarti pasar ini membeli ikan Hash."
-
-#. data/city_points.json: services.market.line (what a spot of the town is for, on its card in the city view)
-msgid "Sell fish, buy gear, camps, Steen and Eguas."
-msgstr "Jual ikan, beli perlengkapan, kemah, Steen, dan Egua."
 
 #. data/magazine.json: the magazine guide, page "From pearls to sapphires"
 msgid "Sell to the same merchants. Their hearts fill up, and friends offer free rides."
@@ -13592,8 +13619,8 @@ msgstr "Ikan yang lelah melompat di samping perahu. Tahan untuk menaruh serok di
 msgid "The Tolerideme Castle"
 msgstr "Kastil Tolerideme"
 
-msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, see the tailor or eat. A ! means it buys Hash fish."
-msgstr "Pasar kota: jual ikan, beli perlengkapan, kemah, Steen dan Egua, ke penjahit atau makan. Tanda ! berarti pasar ini membeli ikan Hash."
+msgid "The town's market: sell fish, buy gear, camps, Steen and Eguas, all at one counter. A ! means it buys Hash fish."
+msgstr ""
 
 msgid "The town's own dishes, from the World Lore. A meal here gives energy back now; a snack taken away is eaten during the next fishing trip."
 msgstr "Hidangan khas kota ini, dari Lore Dunia. Makan di sini memulihkan energi sekarang; camilan bawa pulang dimakan saat memancing berikutnya."
@@ -13842,6 +13869,10 @@ msgstr "Kabut tebal datang, dan perahu melaju sangat pelan."
 
 msgid "Things to carry for the craft bench, like Sanbi's salt for salting fish and roe."
 msgstr "Barang untuk meja kerajinan, seperti garam Sanbi untuk mengasinkan ikan dan telur ikan."
+
+#. data/city_points.json: services.goods.line (what a spot of the town is for, on its card in the city view)
+msgid "Things to carry for the craft bench."
+msgstr ""
 
 #. data/inns.json: names.Triangle.pearl (an inn's name: write it by sound, as the glossary spells names)
 msgid "Third Corner Hostel"

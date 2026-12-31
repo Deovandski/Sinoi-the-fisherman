@@ -42,7 +42,6 @@ static func pins(save: Dictionary, place: String, view := "", trail := []) -> Ar
 	var beds := Inn.tiers_at(place)
 	var waters := Travel.fishing(place)
 	var wet := {}   # the waters that have a pin
-	var eats := Food.has_restaurant(place)
 	var at_door := {}   # a spot with a door: what's there is behind it
 	for d in seen_from.get("doors", []):
 		at_door[str(d.get("point", d.id))] = d
@@ -77,11 +76,6 @@ static func pins(save: Dictionary, place: String, view := "", trail := []) -> Ar
 			"levels":
 				if Levels.has_levels(place):
 					out.append(_pin(service, TranslationServer.translate("Elevator"), "", HudIcons.icon("deck"), p))
-			"eat", "styles":
-				# In the market's menu too, where there's a market.
-				if eats if service == "eat" else Styles.has_shop(place):
-					var name := TranslationServer.translate("Restaurant") if service == "eat" else TranslationServer.translate("Tailor shop")
-					out.append(_service_pin({"id": service, "name": name, "shut": "", "done": false}, p))
 			"inn":
 				if services.has("inn") and (tier != "" or beds.is_empty()):
 					var pin := _service_pin(services["inn"], p)
@@ -110,7 +104,10 @@ static func pins(save: Dictionary, place: String, view := "", trail := []) -> Ar
 		if Roundies.here(save, place):
 			out.append(_pin("roundie", TranslationServer.translate("A White Roundie is on the shore!"), "", HudIcons.icon("roundie"), _shore(key, out, waters.size())))
 	if main:
+		var square: bool = seen.has("market") or elsewhere.services.has("market")
 		for id in services:
+			if square and TownShops.on_square(id):
+				continue   # no building for it here: the market square sells it
 			if not seen.has(id) and not elsewhere.services.has(id) and not (id == "inn" and not beds.is_empty()):
 				var pin := _service_pin(services[id], _street(key, out, id))
 				if id == "inn":
@@ -384,7 +381,7 @@ static func _pin(service: String, title: String, sub: String, icon: Texture2D, p
 
 
 static func _service_pin(s: Dictionary, p: Dictionary) -> Dictionary:
-	var pin := _pin(str(s.id), str(s.name), "", HudIcons.icon(str(s.id)), p)
+	var pin := _pin(str(s.id), str(s.name), "", s.get("icon", HudIcons.icon(str(s.id))), p)
 	pin.shut = str(s.shut)
 	pin.done = bool(s.done)
 	return pin
@@ -487,19 +484,24 @@ static func _above(spot: Vector2, tall: float) -> Vector2:
 
 static func _glows(save: Dictionary, place: String, list: Array) -> void:
 	var fish := FirstCatch.flash(save)
-	var market := FirstCatch.market_glows(save, place)
+	var market := FirstCatch.market_glows(save, place)   # the first sale is at the fishmonger's
 	var home := IntroQuests.glows(save, "home", place)
 	var badge := Market.hash_badge(save, place)
+	# Where he has no building, the market square stands for him.
+	var stall := "fishmonger"
+	if not CityViews.all(place).any(func(id): return CityViews.of(id).get("points", []).any(func(p): return _opens(p) == "fishmonger")):
+		stall = "market"
 	for pin in list:
 		match str(pin.service):
 			"fish":
 				pin.glow = fish
-			"market":
+			stall:
+				pin.line = TownShops.call_line(place, int(save.get("play", {}).get("day", 1))) if stall == "fishmonger" else pin.get("line", "")   # he calls out from his door
 				pin.glow = market
 				pin.badge = badge
 			"door":
 				# What waits in there shows on the door too.
-				var market_in: bool = CityViews.of(str(pin.to)).get("points", []).any(func(p): return _opens(p) == "market" and CityViews.keeps_out(p) == "")
+				var market_in: bool = CityViews.of(str(pin.to)).get("points", []).any(func(p): return _opens(p) == stall and CityViews.keeps_out(p) == "")
 				pin.glow = market and market_in
 				pin.badge = badge and market_in
 			"home":

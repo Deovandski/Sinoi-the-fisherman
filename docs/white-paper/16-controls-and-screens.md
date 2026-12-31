@@ -70,7 +70,7 @@ One wording for every input: "Pick a zone", not "Tap a zone"; "Put a fish here",
 
 ## The counter
 
-One shape for every place where someone or something is on one side and the choices are on the other (#1070; Deovandski: "look closer to how the four-way tabbed screen does"): the embassy, the Nari Gel shop, the goods stall, the market, the tavern, a Cruro's barter, the White Roundie and the boat chart. Home, the tailor, the craft bench, the restaurant, the inn and the loan shark had it too, until they became [wheels](#the-wheel) on 2026-12-26.
+One shape for every place where someone or something is on one side and the choices are on the other (#1070; Deovandski: "look closer to how the four-way tabbed screen does"): the embassy, the Nari Gel shop, the goods stall, the market, the tavern, a Cruro's barter, the White Roundie and the boat chart. The restaurant, the tailor and the loan shark have it [over the town](#over-the-town). Home, the craft bench and the inn had it too, until they became [wheels](#the-wheel) on 2026-12-26.
 
 - **The picture** with a line or two under it, and the choices as folder tabs. Upright, one stands under the other and they scroll together. On a wide screen the picture stays on the left and the tabs have the right.
 - **The purse** is at the end of the top bar, the same on all of them.
@@ -87,29 +87,42 @@ One shape for every place where someone or something is on one side and the choi
 | White Roundie | Talk, Give a fish. X rubs its belly |
 | Boat chart | No tabs: the zones in a list beside the chart |
 
+### Over the town
+
+Deovandski, 2026-12-31: "move away from the radial selection on shops and instead have physical shops on each map" ([#1179](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1179)). Going into the restaurant, the tailor's or the loan shark's opens their counter in a panel over the town's picture, which stays in sight around it, darker. From 2026-12-26 until then they were wheels.
+
+![The loan shark, the restaurant and the tailor as counters over their towns](img/2026-12-31-shop-counters.png)
+
+| Shop | Tabs | Behind the counter |
+| --- | --- | --- |
+| Restaurant | Eat here, Take away. Full of energy, it starts on Take away | The cook |
+| Loan shark | Loan, Fake Skin, Deals. The last two say why while they're no use. A never signs by itself: it starts on the tab, or on paying back | The shark, flipping a pearl |
+| Tailor | One for each kind of look sold there | The tailor, sewing |
+
+A deal shows on the purse at once, and the tab stays open on the same button. B, the button at the top left or a press on the town beside it leaves, back at the shop's door.
+
 The goods stall and the tavern have nobody drawn behind them yet, so their picture is a counter with what's in the open tab on it.
 
 ## The wheel
 
-Several things to do at one spot open as a wheel around it. Deovandski, 2026-12-25, on the market: "it's going to pop up a radio style menu around that for the user to select What they want to do.... For reference,, see ark Survival Evolved. And how that menu works On both mouse and controller, and copycat that Because it works really well when there's tons of options."
+Several things to do at one spot that isn't a shop open as a wheel around it: home, the craft bench and the beds. It began with the market, whose shops have had [buildings of their own](09-world-map.md#the-shops) since 2026-12-31, and what follows is how it was made for it. Deovandski, 2026-12-25, on the market: "it's going to pop up a radio style menu around that for the user to select What they want to do.... For reference,, see ark Survival Evolved. And how that menu works On both mouse and controller, and copycat that Because it works really well when there's tons of options."
 
-![Sanbi's market as a wheel on a wide screen, the Fishmonger picked](img/2026-12-26-market-wheel.png)
+![Sanbi's market as a wheel on a wide screen, until 2026-12-31](img/2026-12-26-market-wheel.png)
 
-- **What's on it:** the fishmonger calls from his stall in the middle, and every shop of the town is a slice around him with its picture and its name. Sanbi has the most, ten; a village has six. They are all one press away, so nothing is behind a second menu.
-- **Where:** around the market's pin, or as near it as the whole wheel fits on the screen. The town stays in sight behind it, darker.
+- **What's on it:** every choice is a slice with its picture and its name, and the picked one shows in the middle. They are all one press away, so nothing is behind a second menu.
+- **Where:** around the place's pin, or as near it as the whole wheel fits on the screen. The town stays in sight behind it, darker.
 - **Controller:** the left stick points at a slice, which lights up in gold and stays lit when the stick is let go. A goes in. ARK's own way works too: keep A held from the press that opened the wheel, point, and let go. The d-pad goes round it a slice at a time, Y explains, B closes.
 - **Mouse:** the slice the pointer is on lights up, a click goes in, the right button explains, a click outside closes.
 - **Touch** *(Claude's proposal; ARK's is for a mouse and a controller)*: a tap goes in. A finger can also slide over the wheel, which lights each slice, and lift on the one he wants. A hold explains, a tap outside closes.
-- **It starts on the Fishmonger**, so A twice still sells fish. Back from a shop, the wheel is open on that shop.
 - **Names** are all one size, the biggest that fits every slice. On the narrowest phone, in every language, they stay inside.
 
-What we know of ARK's wheel is from its [wiki](https://ark.wiki.gg/fr/wiki/Menu_radial) and [a player's controller guide](https://steamcommunity.com/app/346110/discussions/0/594821545173602197): hold E or Y to open it, one sector for each choice, a click takes it, and on a controller letting Y go does. ARK puts its longer lists in further wheels with a Back sector; ten shops don't need one.
+What we know of ARK's wheel is from its [wiki](https://ark.wiki.gg/fr/wiki/Menu_radial) and [a player's controller guide](https://steamcommunity.com/app/346110/discussions/0/594821545173602197): hold E or Y to open it, one sector for each choice, a click takes it, and on a controller letting Y go does. ARK puts its longer lists in further wheels with a Back sector, as the beds do here.
 
-### The other places on a wheel
+### The places on a wheel
 
-Deovandski, 2026-12-26: "we can implement the same new radio system that we have on the street markets into the loan shark into the home, also into the craft and also the restaurant as well too... Basically turning the tabs into the radio system to better integrate into the city view."
+Deovandski, 2026-12-26: "we can implement the same new radio system that we have on the street markets into the loan shark into the home, also into the craft and also the restaurant as well too... Basically turning the tabs into the radio system to better integrate into the city view." The loan shark, the restaurant and the tailor left it for [a counter](#over-the-town) on 2026-12-31.
 
-![Home with the bed picked, the beds of Freeish, the loan shark and the tailor's looks in a dialog, on a wide screen](img/2026-12-26-more-wheels.png)
+![Home with the bed picked and the beds of Freeish; and the loan shark and the tailor as they were until 2026-12-31](img/2026-12-26-more-wheels.png)
 
 What was a tab is a slice, and taking it opens a dialog over the wheel with what the tab had, so the town stays in sight. After a deal the dialog stays open on the same button. B (or the X) goes back to the wheel, on that slice.
 
@@ -117,18 +130,15 @@ What was a tab is a slice, and taking it opens a dialog over the wheel with what
 | --- | --- | --- |
 | Home | Itanema, Tank, Shelf, Bed. X goes to bed from any of them | Itanema at play; the picked one's tank, shelf or bed |
 | Craft | Clean, For trips, Food, To sell, each with how many things he can make now. It starts on the first with one | What the picked one makes |
-| Restaurant | Eat here, Take away. Full of energy, it starts on Take away | The cook |
-| Loan shark | Loan, Fake Skin, Deals. The last two are faded while they're no use, and say why. A never signs by itself: the dialog starts on its X, or on paying back | The shark, flipping a pearl |
-| Tailor | One for each kind of look sold there. A town with one kind opens its dialog at once | The tailor, sewing |
 | Sleep | Bed, Rest until dusk, Tavern. At home it's the beds at once, from Home's Bed | The room |
 
 - **The beds are a wheel of their own**, as ARK's longer lists are (Deovandski: "have a sub-radio menu on the bed option … with the options of the beds and to go back. And when the user switches the options, the center preview shows a different Thumbnail"). Each inn is a slice with its price, next to sleeping outside and a Back slice. The middle shows the picked bed's room, and the sign beside the wheel says what a night there gives.
 - **On touch the first tap on a bed shows it**, and a second one, there or on the middle, sleeps in it *(Claude's proposal: a finger can't point without pressing, and a night can't be taken back)*. A mouse and a stick show it as they point.
-- **A dialog instead of the whole screen** for the tailor's looks (Deovandski's words), and for every other slice with something to buy or do.
+- **A dialog instead of the whole screen** for every slice with something to do.
 - **The way there from elsewhere:** Sleep at a trip's end or in the market goes to his town with this wheel open, since the inn has no screen of its own any more. So does coming back from the tavern.
 - **On a narrow phone** an inn whose own name is too long for its slice goes by its level there ("Pearl inn"), and the sign gives its name.
 
-The code is `RadialMenu` (`scripts/ui/radial_menu.gd`), which any screen can open, and `WheelMenu` (`scripts/ui/wheel_menu.gd`) for a place in town: the bar, the wheel around the pin, the sign, the dialogs (`WheelDialog`) and wheels within it. `MarketMenu`, `HomePanel`, `CraftPanel`, `RestaurantPanel`, `SharkMenu`, `TailorMenu` and `SleepMenu` each say what's on theirs. The ring is a small shader drawn in whole game pixels. Tests: `tests/radial_menu.tscn`, `tests/wheel_menus.tscn`.
+The code is `RadialMenu` (`scripts/ui/radial_menu.gd`), which any screen can open, and `WheelMenu` (`scripts/ui/wheel_menu.gd`) for a place in town: the bar, the wheel around the pin, the sign, the dialogs (`WheelDialog`) and wheels within it. `HomePanel`, `CraftPanel` and `SleepMenu` each say what's on theirs. The ring is a small shader drawn in whole game pixels. Tests: `tests/radial_menu.tscn`, `tests/wheel_menus.tscn`.
 
 ## The list
 
@@ -186,7 +196,8 @@ A screen says what matters on it; `PadInput` and `Prompts` do the rest.
 - `pad_waits() -> bool`: nothing to press yet (the map zooming in, the trip while he fishes).
 - `pad_shortcut() -> Array`: `[words, what it does]`, for X.
 - `add_to_group(PadTabs.GROUP)` and `PadTabs.step(event)` for tabs of a screen's own. `SegmentSwitch` and `FolderTabs` already do it.
-- `WheelMenu` (`scripts/ui/wheel_menu.gd`) for a place in town with several things to do: say its slices, the picture in the middle, the words beside it and what each dialog holds.
+- `ShopCounter` (`scripts/ui/shop_counter.gd`) for a shop that opens over the town: say its tabs, who is behind the counter, what they say and what each tab holds.
+- `WheelMenu` (`scripts/ui/wheel_menu.gd`) for a place in town with several things to do that isn't a shop: say its slices, the picture in the middle, the words beside it and what each dialog holds.
 - `ShopFrame` (`scripts/ui/shop_frame.gd`) for a counter: give it a picture, the tabs and what fills them, and it does the layout, the badges and where the selection goes. `CounterArt` is the picture when nobody is drawn, `SheetArt` an animated sheet.
   A list with no tabs asks for its `rows()`, and `bare(true)` leaves only the title and the purse while a mini-game is played there.
 - `ListPair` (`scripts/ui/list_pair.gd`) for a list: `add(row, make)`, where `make` builds the row's explanation. Upright it shows them all; on a wide screen, the picked one.

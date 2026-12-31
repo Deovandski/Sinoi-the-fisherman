@@ -6,7 +6,7 @@
 		"Stages 2 and 3 are Deovandski's (issue #887): \"Zico Half-Cruro says hi! He also has a gift for Itanema!\", then \"Give gift to Itanema\"; then \"an animation of Itanema thinking of finger cake appears, pulling on Sinoi to go get for her\", then \"Go to Waterfall (use the flash to guide the user)\", \"Buy 10 Finger cakes. (No flash)\", \"Bring to Itanema. (No flash)\". \"Then that's the end of the init quests.\"",
 		"After the last stage the 'end' card shows once (issue #840: \"What to do next? The world is yours! Unsure? See the quests!\").",
 		"A step is done by 'done': {'stat': an Achievements stat that grew past where it stood when the step was handed out}, {'woke': true} (a night's sleep), {'at': a place he's at}, {'carry': [dishes], 'goal': n} (that many Finger Cakes in his backpack; a pack counts each cake left), or {'event': a name the game reports with IntroQuests.event()}.",
-		"'glow' names what glows while the step is open (Glow): 'market' (the place card's Market button, not while Go fishing glows there), 'fishmonger' (the market's tile), 'home' and 'give' (Sanbi's Home button and the gift's Give button), 'travel' (the place's marker on the world map and its Travel button). 'place' limits it to one place.",
+		"'glow' names what glows while the step is open (Glow): 'market' (the fishmonger's pin, or the Market button where a town has no picture; not while Go fishing glows there), 'home' and 'give' (Sanbi's Home button and the gift's Give button), 'travel' (the place's marker on the world map and its Travel button). 'place' limits it to one place.",
 		"'icon' is {'hud': a HudIcons name}, {'item': a backpack item's art} or {'art': a picture under assets/placeholder/}.",
 		"A card's 'sheet' (and 'tag') is a placeholder animation; 'frames' is a list of pictures shown in turn. 'item' shows that toy under it. 'gives' puts a toy in his backpack (or his hand, when it's full) as the stage is handed out."
 	],
@@ -17,7 +17,7 @@
 	],
 	"steps": {
 		"catch": {"title": "Catch a fish", "text": "Cast a line anywhere with water and land a fish.", "icon": {"hud": "hook"}, "done": {"stat": "fish_caught"}},
-		"sell": {"title": "Sell a fish", "text": "Sell a fish at a market.", "icon": {"hud": "market"}, "done": {"stat": "fish_sold"}, "glow": ["market", "fishmonger"]},
+		"sell": {"title": "Sell a fish", "text": "Sell a fish at a market.", "icon": {"hud": "market"}, "done": {"stat": "fish_sold"}, "glow": ["market"]},
 		"sleep": {"title": "Go to sleep", "text": "Sleep a night: at home in Sanbi, at an inn, or on the road.", "icon": {"hud": "home"}, "done": {"woke": true}},
 		"give_gift": {"title": "Give the gift to Itanema", "text": "Give Zico's gift to Itanema at Home in Sanbi.", "icon": {"item": "junk_toy_zico_gift"}, "done": {"event": "give_gift"}, "glow": ["home", "give"], "place": "Sanbi"},
 		"go_waterfall": {"title": "Go to Waterfall", "text": "Travel up the road from Sanbi to Waterfall.", "icon": {"hud": "road"}, "done": {"at": "Waterfall"}, "glow": ["travel"], "place": "Waterfall"},

@@ -35,6 +35,7 @@ func _ready() -> void:
 	await _mouse()
 	await _every_pin_shows()
 	await _by_night()
+	await _shop_doors()
 	await _guild_and_parcel()
 	_pad.use("touch")
 	for p in _sm.local_files():
@@ -75,11 +76,11 @@ func _controller(what: String) -> void:
 			hops.append(_city.at)
 	_check(hops.size() == 2 and hops.back() == want, "%s: a push of the stick is one pin (%s)" % [what, hops])
 	# A goes in, B comes back to the same pin.
-	await _go("market")
+	await _go("eat")
 	_check(_legend().has("ui_fish"), "away from the docks the strip has X, Go fishing (%s)" % [_legend()])
 	await _press(JOY_BUTTON_A)
 	await _frames(5)
-	_check(TopPanel.find(get_tree()) is MarketMenu, "A on the market opens it (%s)" % TopPanel.find(get_tree()))
+	_check(TopPanel.find(get_tree()) is RestaurantPanel, "A on the restaurant opens it (%s)" % TopPanel.find(get_tree()))
 	var at := _city.at
 	await _press(JOY_BUTTON_DPAD_LEFT)
 	await _tilt(Vector2.LEFT)
@@ -87,7 +88,7 @@ func _controller(what: String) -> void:
 	_check(_city.at == at, "the town behind it hears nothing")
 	await _press(JOY_BUTTON_B)
 	await _frames(5)
-	_check(TopPanel.find(get_tree()) == null and _focus() == _city and _city.at == at, "B: back in town, on the market (%s)" % _focus())
+	_check(TopPanel.find(get_tree()) == null and _focus() == _city and _city.at == at, "B: back in town, at its door (%s)" % _focus())
 	# Y says what it is.
 	await _press(JOY_BUTTON_Y)
 	await _frames(5)
@@ -145,7 +146,7 @@ func _touch(what: String) -> void:
 	var i := _find("craft")
 	_city.pick(i, true)
 	await get_tree().create_timer(1.0).timeout
-	var j := _find("market")
+	var j := _find("eat")
 	var at: Vector2 = _city.on_view(_city.pins[j].at)
 	if not _city.room().grow(-8.0).has_point(at) or _city.hit(at) != j:
 		_city.pan_by(_city.room().get_center() - at)
@@ -157,7 +158,7 @@ func _touch(what: String) -> void:
 	at = _city.on_view(_city.pins[j].at)
 	await _tap(at)
 	await _frames(4)
-	_check(TopPanel.find(get_tree()) is MarketMenu, "%s: a second tap goes in (%s)" % [what, TopPanel.find(get_tree())])
+	_check(TopPanel.find(get_tree()) is RestaurantPanel, "%s: a second tap goes in (%s)" % [what, TopPanel.find(get_tree())])
 	TopPanel.find(get_tree()).close()
 	await _frames(4)
 	# A hold explains it, and letting go doesn't open it.
@@ -166,7 +167,7 @@ func _touch(what: String) -> void:
 	_check(TopPanel.find(get_tree()) is ExplainDialog, "a hold explains it (%s)" % TopPanel.find(get_tree()))
 	_finger(at, false)
 	await _frames(3)
-	_check(not TopPanel.find(get_tree()) is MarketMenu, "and doesn't go in")
+	_check(not TopPanel.find(get_tree()) is RestaurantPanel, "and doesn't go in")
 	if TopPanel.find(get_tree()) != null:
 		TopPanel.find(get_tree()).queue_free()
 	await _frames(3)
@@ -185,7 +186,7 @@ func _touch(what: String) -> void:
 	_city.pick(j, true)
 	_city._go.pressed.emit()
 	await _frames(4)
-	_check(TopPanel.find(get_tree()) is MarketMenu, "the card's button goes in too")
+	_check(TopPanel.find(get_tree()) is RestaurantPanel, "the card's button goes in too")
 	TopPanel.find(get_tree()).close()
 	await _frames(3)
 	# < Map, then his marker on it.
@@ -202,7 +203,7 @@ func _mouse() -> void:
 	_new_game()
 	_pad.use("mouse")
 	await _open()
-	var j := _find("market")
+	var j := _find("eat")
 	_city.pick(_find("craft"), true)
 	await get_tree().create_timer(1.0).timeout
 	var at: Vector2 = _city.on_view(_city.pins[j].at)
@@ -220,7 +221,7 @@ func _mouse() -> void:
 	_button(at, MOUSE_BUTTON_LEFT, true)
 	_button(at, MOUSE_BUTTON_LEFT, false)
 	await _frames(4)
-	_check(TopPanel.find(get_tree()) is MarketMenu, "one click goes in (%s)" % TopPanel.find(get_tree()))
+	_check(TopPanel.find(get_tree()) is RestaurantPanel, "one click goes in (%s)" % TopPanel.find(get_tree()))
 
 
 ## On any screen, the picked pin is never under a card, in every town.
@@ -242,6 +243,39 @@ func _every_pin_shows() -> void:
 				for card in _city.over:
 					_check(not card.intersects(pin), "%s: %s isn't under %s" % [place, _city.pins[i].id, card])
 	AccessSettings.calm = false
+
+
+## Every shop's door opens that shop: its stalls of the market, or its counter;
+## the square, every stall at once. A trip's first fish goes to the fishmonger's.
+func _shop_doors() -> void:
+	_pad.use("pad")
+	for id in ["market", "fishmonger", "fishing_store", "camping", "steen", "eguas"]:
+		_new_game()
+		await _open()
+		await _go(id)
+		await _press(JOY_BUTTON_A)
+		await _frames(5)
+		var shop := get_tree().current_scene
+		_check(shop != null and shop.scene_file_path == "res://scenes/market.tscn", "%s: A goes to its stalls (%s)" % [id, shop])
+		_check(Market.section == str(TownShops.SECTIONS.get(id, "")), "%s: only its own (%s)" % [id, Market.section])
+		_check(str(CityView.last.get("pin", "")) != "", "%s: and the town remembers its door (%s)" % [id, CityView.last])
+		Market.section = ""
+	for id in {"toys": ItanemaPanel, "gels": GelShopPanel, "goods": GoodsShopPanel, "styles": TailorMenu, "shark": SharkMenu}:
+		_new_game("Forway" if id == "styles" else "Sanbi")
+		ItanemaCare.intro_seen(_sm.data)
+		await _open()
+		await _go(id)
+		await _press(JOY_BUTTON_A)
+		await _frames(5)
+		var kind: Script = {"toys": ItanemaPanel, "gels": GelShopPanel, "goods": GoodsShopPanel, "styles": TailorMenu, "shark": SharkMenu}[id]
+		_check(is_instance_of(TopPanel.find(get_tree()), kind), "%s: A opens it over the town (%s)" % [id, TopPanel.find(get_tree())])
+		await _press(JOY_BUTTON_B)
+		await _frames(5)
+		_check(_focus() == _city and str(_city.pin().service) == id, "%s: B is back at its door (%s)" % [id, _focus()])
+	_new_game()
+	TownShops.go_to = "fishmonger"
+	await _open()
+	_check(str(_city.pin().service) == "fishmonger" and TownShops.go_to == "", "sent to sell his first fish: on the fishmonger's door, once")
 
 
 func _by_night() -> void:

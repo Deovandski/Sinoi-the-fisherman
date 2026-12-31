@@ -7,7 +7,10 @@ extends Node
 ## - R1 and L1 turn the tabs, and the selection goes to the first thing there;
 ## - a deal keeps the tab open and the selection on its button;
 ## - the picture is on the left of a wide screen, and above on an upright one;
-## - every recipe is on a tab of the craft bench.
+## - every recipe is on a tab of the craft bench;
+## - the restaurant, the tailor and the loan shark (ShopCounter) are a panel over
+##   the town: a deal shows on the purse, a tab with nothing to do says why, the
+##   shark's never starts on signing, a tap beside it leaves.
 
 var _failures := 0
 var _pad: Node
@@ -30,6 +33,9 @@ func _ready() -> void:
 		await _frames(6)
 		await _gels()
 		await _goods()
+		await _restaurant(wide)
+		await _shark(wide)
+		await _tailor(wide)
 		get_tree().current_scene = null
 		_map.queue_free()
 		await _frames(2)
@@ -74,6 +80,85 @@ func _goods() -> void:
 	_check(item != "" and Bags.backpack(_sm.data.play).fish().any(func(f): return str(f.item) == item), "goods: A buys the first one")
 	p.close()
 	await _frames(2)
+
+
+func _restaurant(wide: bool) -> void:
+	var p := RestaurantPanel.open(_map, "Sanbi")
+	await _frames(6)
+	_over_town(p, wide, "restaurant")
+	var dish := _meta("eat")
+	_check(p.tab() == RestaurantPanel.HERE and dish != "", "hungry, the restaurant starts on the first dish to eat here (%s)" % _focus())
+	var purse := int(_sm.data.pearls)
+	await _press(JOY_BUTTON_A)
+	_check(int(_sm.data.pearls) < purse and int(p._frame.purse.amount) == int(_sm.data.pearls), "A eats it, and the purse says so")
+	_check(_meta("eat") == dish, "still on that dish (%s)" % _focus())
+	await _press(JOY_BUTTON_RIGHT_SHOULDER)
+	_check(p.tab() == RestaurantPanel.AWAY and _meta("take") != "", "R1: Take away, on its first dish (%s)" % _focus())
+	await _press(JOY_BUTTON_B)
+	_check(not is_instance_valid(p) or p.is_queued_for_deletion(), "B leaves")
+	var was: float = _sm.data.play.energy
+	_sm.data.play.energy = 999
+	p = RestaurantPanel.open(_map, "Sanbi")
+	await _frames(4)
+	_check(p.tab() == RestaurantPanel.AWAY, "full of energy, he came for the road")
+	_sm.data.play.energy = was
+	p.close()
+	await _frames(2)
+
+
+func _shark(wide: bool) -> void:
+	var p := SharkMenu.open(_map, "Sanbi")
+	await _frames(6)
+	_over_town(p, wide, "loan shark")
+	_check(_focus() != null and p._frame.tabs.is_ancestor_of(_focus()) and not p._frame.tabs.body.is_ancestor_of(_focus()), "the shark starts on the tab, never on signing (%s)" % _focus())
+	await _press(JOY_BUTTON_A)
+	_check(Loans.shark_total(_sm.data) == 0, "so A borrows nothing")
+	await _press(JOY_BUTTON_RIGHT_SHOULDER)
+	_check(p.tab() == SharkMenu.GEL and p.why_not(SharkMenu.GEL) != "" and p._frame.tabs.body.find_children("*", "Button", true, false).is_empty(), "Fake Skin with no debt says why, with nothing to buy")
+	Loans.borrow_shark(_sm.data, p._region, Loans.shark_amounts()[0])
+	p.open_tab(SharkMenu.LOAN)
+	p.refresh()
+	await _frames(4)
+	_check(_focus() != null and _focus().has_meta("pad_start"), "owing him, it starts on paying him back (%s)" % _focus())
+	await _press(JOY_BUTTON_A)
+	_check(Loans.shark_total(_sm.data) == 0, "which A does")
+	_check(_focus() != null and not p._frame.tabs.body.is_ancestor_of(_focus()), "and then it isn't on a new loan (%s)" % _focus())
+	# A tap on the town beside it.
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.position = Vector2(1, p.size.y / 2.0)
+	p._gui_input(e)
+	await _frames(2)
+	_check(not is_instance_valid(p), "a tap on the town beside it leaves")
+
+
+func _tailor(wide: bool) -> void:
+	var p := TailorMenu.open(_map, "Forway")
+	await _frames(6)
+	_over_town(p, wide, "tailor")
+	_check(p._frame.ids().size() == 6, "Forway's tailor has a tab for each kind of look (%d)" % p._frame.ids().size())
+	p.open_tab("minigames")
+	await _frames(3)
+	_pad.go_to(p._frame.first())
+	await _frames(2)
+	var id := _meta("pad_id")
+	await _press(JOY_BUTTON_A)
+	_check(id != "" and Styles.active(_sm.data, "minigames") == id, "A puts a look on (%s)" % id)
+	_check(p.tab() == "minigames", "and the tab stays open")
+	p.close()
+	await _frames(2)
+	p = TailorMenu.open(_map, "Sundeath")
+	await _frames(4)
+	_check(p._frame.ids().size() == 1 and _focus() is Button and p._frame.tabs.body.is_ancestor_of(_focus()), "one kind of look: on it at once (%s)" % _focus())
+	p.close()
+	await _frames(2)
+
+
+## A counter's panel is wholly on the screen, with the town in sight around it.
+func _over_town(p: ShopCounter, wide: bool, what: String) -> void:
+	_shape(p._frame, wide, what)
+	var r := p._panel.get_rect()
+	_check(Rect2(Vector2.ZERO, p.size).encloses(r) and r.size.x < p.size.x and r.size.y < p.size.y, "%s: a panel over the town (%s in %s)" % [what, r, p.size])
 
 
 func _embassy(wide: bool) -> void:
@@ -158,7 +243,7 @@ func _shape(f: ShopFrame, wide: bool, what: String) -> void:
 	var art := f._picture.get_global_rect()
 	var tabs := (f.tabs if f._rows == null else f._rows).get_global_rect()
 	if wide:
-		_check(art.end.x <= tabs.position.x and tabs.end.x <= f.size.x, "%s, wide: the picture on the left (%s, %s)" % [what, art, tabs])
+		_check(art.end.x <= tabs.position.x and tabs.end.x <= f.get_global_rect().end.x, "%s, wide: the picture on the left (%s, %s)" % [what, art, tabs])
 	else:
 		_check(art.end.y <= tabs.position.y, "%s, upright: the picture above" % what)
 

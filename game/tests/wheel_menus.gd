@@ -1,18 +1,16 @@
 extends "res://tests/radial_menu.gd"
 ## The places that open as a wheel around their pin (WheelMenu, white paper
-## chapter 16, "The wheel"): the loan shark, home, the craft bench, the
-## restaurant, the tailor and the beds, in every hand. Run with the autoloads on:
+## chapter 16, "The wheel"): home, the craft bench and the beds, in every hand
+## (the shops: shop_tabs.gd). Run with the autoloads on:
 ##   godot --headless --path game res://tests/wheel_menus.tscn   # look for WHEEL MENUS OK
 ## - each opens around its pin, wholly on the screen, with its sign off the wheel;
-## - a slice's dialog opens on something to press, never on signing a loan; a
-##   deal keeps it open, on its button; B closes it, back on the slice;
+## - a slice's dialog opens on something to press; B closes it, back on the slice;
 ## - the beds are a wheel of their own, with a way back, and the middle shows
 ##   the picked one; a tap lights a bed and a second one sleeps in it;
-## - a slice there's nothing to do in says why; one thing to do needs no wheel;
 ## - the tavern, the market and a trip's end open the beds over his town;
 ## - every name fits its slice in every language, in every town.
 
-const PLACES := {"shark": "Sanbi", "home": "Sanbi", "craft": "Sanbi", "eat": "Sanbi", "styles": "Forway", "inn": "Freeish"}
+const PLACES := {"home": "Sanbi", "craft": "Sanbi", "inn": "Freeish"}
 
 
 func _ready() -> void:
@@ -26,11 +24,8 @@ func _ready() -> void:
 		await _around(str(s))
 	for s in [Vector2i(1280, 800), Vector2i(540, 960)]:
 		get_tree().root.size = s
-		await _restaurant(str(s))
-		await _shark(str(s))
 		await _home(str(s))
 		await _craft(str(s))
-		await _tailor(str(s))
 		await _beds(str(s))
 		await _beds_by_hand(str(s))
 	await _ways_in()
@@ -97,54 +92,6 @@ func _around(what: String) -> void:
 		_check(TopPanel.find(get_tree()) == null and _focus() == _map._city, "%s: B closes %s, back on the pin (%s)" % [what, service, _said_by(_focus())])
 
 
-func _restaurant(what: String) -> void:
-	var menu := await _go("eat")
-	_check(str(menu.wheel.options[menu.wheel.at].id) == "here", "%s: hungry, the restaurant starts on Eat here" % what)
-	await _into(menu, "here")
-	_check(_dialog() != null and str(_focus().get_meta("eat", "")) != "", "%s: and its dialog on the first dish (%s)" % [what, _focus()])
-	var dish := str(_focus().get_meta("eat", ""))
-	var purse := int(_sm.data.pearls)
-	await _press(JOY_BUTTON_A)
-	await _frames(3)
-	_check(int(_sm.data.pearls) < purse and int(menu._purse.amount) == int(_sm.data.pearls), "%s: A eats it, and the purse says so" % what)
-	_check(_dialog() != null and str(_focus().get_meta("eat", "")) == dish, "%s: still open, on that dish (%s)" % [what, _focus()])
-	await _press(JOY_BUTTON_B)
-	await _frames(3)
-	_check(_top() == menu and _focus() == menu.wheel and str(menu.wheel.options[menu.wheel.at].id) == "here", "%s: B is back on the slice" % what)
-	await _into(menu, "away")
-	_check(str(_focus().get_meta("take", "")) != "", "%s: Take away starts on its first dish" % what)
-	_close_all()
-	await _frames(3)
-	_sm.data.play.energy = 999
-	menu = RestaurantPanel.open(_map, "Sanbi")
-	await _frames(4)
-	_check(str(menu.wheel.options[menu.wheel.at].id) == "away", "%s: full of energy, he came for the road" % what)
-	_close_all()
-	await _frames(3)
-
-
-func _shark(what: String) -> void:
-	var menu := await _go("shark")
-	await _into(menu, "loan")
-	_check(_dialog() != null and _focus() == _dialog()._x, "%s: the loan starts on the X, never on signing (%s)" % [what, _focus()])
-	await _press(JOY_BUTTON_A)
-	await _frames(3)
-	_check(_top() == menu and Loans.shark_total(_sm.data) == 0, "%s: so A twice borrows nothing" % what)
-	await _into(menu, "gel")
-	_check(_top() == menu and menu.note != "" and int(_sm.data.pearls) == 500, "%s: Fake Skin with no debt says why it's no use" % what)
-	Loans.borrow_shark(_sm.data, menu._region, Loans.shark_amounts()[0])
-	menu.refresh()
-	await _frames(3)
-	await _into(menu, "loan")
-	_check(_focus() != null and _focus().has_meta("pad_start"), "%s: owing him, it starts on paying him back (%s)" % [what, _focus()])
-	await _press(JOY_BUTTON_A)
-	await _frames(3)
-	_check(Loans.shark_total(_sm.data) == 0, "%s: which A does" % what)
-	_check(_dialog() != null and _focus() == _dialog()._x, "%s: and then it's on the X, not on a new loan (%s)" % [what, _said_by(_focus())])
-	_close_all()
-	await _frames(3)
-
-
 func _home(what: String) -> void:
 	var menu := await _go("home")
 	_check(str(menu.wheel.options[menu.wheel.at].id) == "itanema", "%s: home starts on Itanema" % what)
@@ -190,30 +137,6 @@ func _craft(what: String) -> void:
 	_check(menu._run != null and not menu.wheel.visible and not menu.dialog.visible, "%s: A plays its game, with the wheel out of the way" % what)
 	_close_all()
 	await _frames(3)
-
-
-func _tailor(what: String) -> void:
-	var menu := await _go("styles")
-	_check(menu.wheel.options.size() == 6, "%s: Forway's tailor has a slice for each kind of look (%d)" % [what, menu.wheel.options.size()])
-	await _into(menu, "minigames")
-	var b := _focus()
-	_check(_dialog() != null and _dialog().box.is_ancestor_of(b), "%s: its looks are in a dialog (%s)" % [what, b])
-	var id := str(b.get_meta("pad_id", ""))
-	_sm.data.pearls = 5000
-	menu.refresh()
-	await _frames(3)
-	await _press(JOY_BUTTON_A)
-	await _frames(3)
-	_check(Styles.active(_sm.data, "minigames") == id, "%s: A puts it on (%s)" % [what, id])
-	_check(_dialog() != null, "%s: and the dialog stays" % what)
-	_close_all()
-	await _frames(3)
-	# One kind of look: no wheel to go through.
-	menu = await _go("styles", "pad", "Sundeath")
-	_check(_dialog() != null and TopPanel.find(get_tree()) == _dialog(), "%s: with one kind of look, its dialog at once" % what)
-	await _press(JOY_BUTTON_B)
-	await _frames(4)
-	_check(TopPanel.find(get_tree()) == null, "%s: and B leaves the shop" % what)
 
 
 func _beds(what: String) -> void:
@@ -313,11 +236,8 @@ func _all_names() -> void:
 		var at := str(p.id)
 		_sm.data.location = at
 		for make: Callable in [
-				func(): return TailorMenu.open(self, at),
-				func(): return RestaurantPanel.open(self, at),
 				func(): return SleepMenu.open(self),
 				func(): return SleepMenu.open(self, SleepMenu.BEDS),
-				func(): return SharkMenu.open(self, at),
 				func(): return CraftPanel.open(self),
 				func(): return HomePanel.open(self)]:
 			var menu: WheelMenu = make.call()

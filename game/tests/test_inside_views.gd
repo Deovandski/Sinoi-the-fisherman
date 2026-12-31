@@ -61,7 +61,8 @@ func _test_nothing_missing() -> void:
 		var pins := CityPoints.everywhere(save, id)
 		for s in TownServices.at(save, id):
 			var n := pins.filter(func(p): return str(p.service) == str(s.id) and str(p.part) == "" or str(p.behind) == str(s.id)).size()
-			_check(n == 1 or (str(s.id) == "inn" and n == Inn.tiers_at(id).size()), "%s: %s is in one view, once (%d)" % [id, s.id, n])
+			# (A market's stall with no building here is sold on its square.)
+			_check(n == 1 or (n == 0 and TownShops.on_square(str(s.id))) or (str(s.id) == "inn" and n == Inn.tiers_at(id).size()), "%s: %s is in one view, once (%d)" % [id, s.id, n])
 		for i in Travel.fishing(id).size():
 			_check(pins.filter(func(p): return str(p.service) == "fish" and int(p.fish) == i).size() == 1, "%s: its water %d has a pin" % [id, i])
 		for r in Travel.routes():

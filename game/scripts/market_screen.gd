@@ -28,7 +28,7 @@ var _save: Dictionary
 var _place := ""
 var _counter: MarketCounter
 var _tab := "fish"
-var _only: Array = []         # the stalls this section shows (the Market's menu); [] for all
+var _only: Array = []         # the stalls this shop has (TownShops); [] for all
 var _tabs: Array = []         # the stalls shown, in order
 var _folder: FolderTabs       # their tabs; the sheet is its body
 var _sides: BoxContainer      # the stall and his backpack: one over the other, or side by side
@@ -59,8 +59,8 @@ func _ready() -> void:
 	_save = SaveManager.data
 	_place = str(_save.get("location", Travel.start()))
 	_counter = MarketCounter.new(_save, _place)
-	# Opened from the Market's menu (Deovandski, 2026-12-13): only that
-	# section's stalls. After a trip, every stall.
+	# One of the market's shops (TownShops): only its stalls. On the market
+	# square, and after a trip, every stall.
 	_only = [] if Market.after_trip else Market.stalls_of(Market.section)
 	if not _only.is_empty():
 		_tab = str(_only[0])
@@ -86,8 +86,8 @@ func _ready() -> void:
 	top.custom_minimum_size = Vector2(0, 13)
 	column.add_child(top)
 	if not Market.after_trip:
-		top.add_child(UiParts.back_button(tr("< Map") if _only.is_empty() else tr("< Back"), _to_map))
-	var title := UiParts.line(MarketMenu.section_title(Market.section if not _only.is_empty() else "", _place), 10, Color("f3e3b3"))
+		top.add_child(UiParts.back_button(tr("< Map") if Market.back_to == "" else tr("< Back"), _to_map))
+	var title := UiParts.line(TownShops.title(Market.section if not _only.is_empty() else "", _place), 10, Color("f3e3b3"))
 	top.add_child(title)
 	_purse = Money.new(0, 8, Color("ffd166"))
 	top.add_child(_purse)
@@ -992,7 +992,5 @@ func _to_map() -> void:
 		Market.came_back = true
 		get_tree().change_scene_to_file(scene)
 		return
-	# Back to the Market's menu it was opened from.
-	MarketMenu.reopen = Market.section != ""
-	Market.section = ""
+	Market.section = ""   # the map opens in town, on the shop's door
 	get_tree().change_scene_to_file("res://scenes/play_map.tscn")

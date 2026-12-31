@@ -53,6 +53,7 @@ var pins: Array = []
 var at := -1                        # the picked pin
 var _save := {}
 var _picture: TextureRect
+var _life: CityLife                 # who is in its streets
 var _light: Control
 var _top: Control
 var _card: PanelContainer
@@ -97,6 +98,7 @@ func _ready() -> void:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/city_night.gdshader")
 	_picture.material = m
+	_life = CityLife.new()
 	_light = Control.new()
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -104,7 +106,7 @@ func _ready() -> void:
 	_light.draw.connect(_draw_lamps)
 	_top = Control.new()
 	_top.draw.connect(_draw_top)
-	for c in [_picture, _light, _top]:
+	for c in [_picture, _life, _light, _top]:
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(c)
 	_card = PanelContainer.new()
@@ -135,6 +137,12 @@ func show_town(save: Dictionary, id: String) -> void:
 		trail = (last.get("trail", []) as Array).duplicate(true) if there else []
 		_show_view(str(last.view) if there else CityViews.entry(id))
 	refresh(save)
+	if TownShops.go_to != "":   # sent to a shop, once: its pin, or the door it's behind
+		var i := pins.find_custom(func(p): return str(p.service) == TownShops.go_to)
+		if i < 0:
+			i = pins.find_custom(func(p): return str(p.service) == "door" and bool(p.glow) or str(p.service) == "market")
+		TownShops.go_to = ""
+		pick(i, true)
 
 
 func _show_view(id: String) -> void:
@@ -149,6 +157,7 @@ func _show_view(id: String) -> void:
 	if pic.get("windows") != null:
 		var w: Color = pic.windows
 		m.set_shader_parameter("windows", Vector3(w.r, w.g, w.b))
+	_life.size = _picture.size
 	_light.size = _picture.size
 	_top.size = _picture.size
 	at = -1
@@ -246,6 +255,7 @@ func refresh(save: Dictionary) -> void:
 		i = start()
 	var night := TimeKeeper.is_night(save) and str(CityViews.of(view).get("seen", "")) != "cut"   # indoors is as it's drawn
 	(_picture.material as ShaderMaterial).set_shader_parameter("night", 1.0 if night else 0.0)
+	_life.show_view(place, view, night, Winga.leaving(save))
 	_light.visible = night
 	_light.queue_redraw()
 	var first := at < 0
@@ -263,10 +273,10 @@ func _index(id: String) -> int:
 	return -1
 
 
-## Where the selection starts: the water he can fish now, else the market,
+## Where the selection starts: the water he can fish now, else the fishmonger,
 ## else a desk where something waits for him, else the first thing that's open. Never on a way out, unless that's all.
 func start() -> int:
-	for want in ["fish", "market", "barter", "home", "inn"]:
+	for want in ["fish", "fishmonger", "market", "barter", "home", "inn"]:
 		for i in pins.size():
 			if str(pins[i].service) == want and not (want == "fish" and bool(pins[i].done)):
 				return i
@@ -382,8 +392,9 @@ func _process(delta: float) -> void:
 func _put() -> void:
 	var to := -_cam.round()
 	if _picture.position != to:
-		for c in [_picture, _light, _top]:
+		for c in [_picture, _life, _light, _top]:
 			c.position = to
+	_life.seen = Rect2(-to, size)
 
 
 ## The part of the view no card covers.
@@ -742,6 +753,8 @@ static func about(p: Dictionary) -> Dictionary:
 			pass
 		"embassy" when str(p.part) != "":
 			pass
+		"fishmonger", "fishing_store", "camping", "steen", "eguas", "toys", "gels", "goods":
+			info = TownShops.about(str(p.service))
 		_:
 			info = Explainers.place(str(p.service))
 	var out := {"title": str(p.title), "text": str(info.get("text", p.line if str(p.line) != "" else p.shut)), "icon": info.get("icon", p.icon)}

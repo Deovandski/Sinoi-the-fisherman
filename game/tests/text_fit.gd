@@ -611,22 +611,6 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				_check(code, "play_map › backpack with the Pocket", screen)
 				screen.get("_pack").visible = false
 				save.play.crafted = was_on
-			# The Market's menu (Deovandski, 2026-12-13): Sanbi has every button.
-			if screen.has_method("_open_market_menu"):
-				var menu := MarketMenu.open(screen, "Sanbi")
-				await _popup(code, "play_map › Sanbi's market menu", menu)
-				# The fishmonger's three calls on the stall's sign (issue #822), at a long name.
-				var keep_day: Variant = save.play.day
-				var seen := {}
-				for day in range(1, 60):
-					var said := MarketMenu.call_line("Tolerideme", day)
-					if seen.has(said):
-						continue
-					seen[said] = true
-					save.play.day = day
-					var stall := MarketMenu.open(screen, "Tolerideme")
-					await _popup(code, "play_map › Tolerideme's market menu, call %d" % seen.size(), stall)
-				save.play.day = keep_day
 			await _embassy(code, screen, save)
 			# Today's fish at a place, as a group (issue #789).
 			for place in ["Sanbi", "Hifuna"]:
@@ -642,9 +626,9 @@ func _popups(code: String, name: String, screen: Node) -> void:
 				var pack := food_bag.add_to_hand(Food.PREFIX + "finger_cake_pack", 0, {"left": 2})
 				food_bag.place(pack, food_bag.first_fit(pack))
 				save.play.backpack = food_bag.to_dict()
-				await _wheel(code, "play_map › Waterfall's restaurant", RestaurantPanel.open(screen, "Waterfall"),
+				await _counter(code, "play_map › Waterfall's restaurant", RestaurantPanel.open(screen, "Waterfall"),
 					TranslationServer.translate("The %s goes in his backpack, for the next fishing trip.") % TranslationServer.translate("Finger Cake Pack"))
-				await _wheel(code, "play_map › Freeish's restaurant", RestaurantPanel.open(screen, "Freeish"))
+				await _counter(code, "play_map › Freeish's restaurant", RestaurantPanel.open(screen, "Freeish"))
 				await _wheels(code, screen, save)
 				# Itanema's panel and Forway's toy store (issue #839), sad, owed,
 				# a gift on its way and the note after sending one.
@@ -818,21 +802,21 @@ func _embassy(code: String, screen: Node, save: Dictionary) -> void:
 	save.merge(keep)
 
 
-## The places that are wheels (WheelMenu): the tailor, the loan shark, the beds
-## and the craft bench.
+## The shops with a counter (ShopCounter): the tailor and the loan shark; and the
+## places that are wheels (WheelMenu): the beds and the craft bench.
 func _wheels(code: String, screen: Node, save: Dictionary) -> void:
 	var was: Dictionary = save.duplicate(true)
 	# The two tailors with the most kinds of look, and one with a single kind.
 	for at in ["Forway", "Flatland", "Sundeath"]:
-		await _wheel(code, "play_map › %s's tailor" % at, TailorMenu.open(screen, at))
+		await _counter(code, "play_map › %s's tailor" % at, TailorMenu.open(screen, at))
 	# A shark who lends, one he owes (late, with a deal for another's debt),
 	# and the threat.
 	Loans.loans(save).sharks = {}
-	await _wheel(code, "play_map › loan shark", SharkMenu.open(screen, "Sanbi"))
+	await _counter(code, "play_map › loan shark", SharkMenu.open(screen, "Sanbi"))
 	save.pearls = 300
 	Loans.borrow_shark(save, Market.region("Sanbi"), Loans.shark_amounts()[0])
 	Loans.borrow_shark(save, Market.region("Forway"), Loans.shark_amounts()[0])
-	await _wheel(code, "play_map › loan shark, owed", SharkMenu.open(screen, "Sanbi"))
+	await _counter(code, "play_map › loan shark, owed", SharkMenu.open(screen, "Sanbi"))
 	# Away from home, with the lore's names and their levels (issue #360):
 	# Freeish has the longest, and all four tiers. Then home, by day.
 	for at in ["Freeish", "Sanbi"]:
@@ -862,6 +846,18 @@ func _wheels(code: String, screen: Node, save: Dictionary) -> void:
 		CraftPanel.clean_words({"fish": "botoruka"}, {"won": true, "packed": false, "items": [{"item": "junk_fish_meal"}, {"item": "junk_somebodys_false_teeth"}, {"item": "junk_botoruka_frills"}]}))
 	for key in was:
 		save[key] = was[key]
+
+
+## A counter over the town: each tab, with `note` on top as after a deal.
+func _counter(code: String, label: String, shop: ShopCounter, note := "") -> void:
+	await _frames()
+	for t in shop.tabs():
+		shop.note = note
+		shop.open_tab(str(t.id))
+		await _frames()
+		_check(code, "%s › %s" % [label, t.id], shop)
+	shop.queue_free()
+	await get_tree().process_frame
 
 
 ## A wheel: each slice picked, with its sign and its middle, and each dialog
