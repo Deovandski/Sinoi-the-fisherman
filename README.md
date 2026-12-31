@@ -48,7 +48,7 @@ docs/
   SAVE_FORMAT.md      the JSON save format
 tools/                web_postexport.py: finishes the PWA export (manifest, network-first offline worker);
                       check_fresh_deploy.py: fake-deploy test; sync_site.py: shared site pieces from one source
-.github/workflows/    web build + Pages deploy, Android debug APK, Steam Deck (Linux) debug build
+.github/workflows/    web build + Pages deploy, nightly Android and Steam Deck (Linux) debug builds
 ```
 
 ## Build and run
@@ -56,10 +56,10 @@ tools/                web_postexport.py: finishes the PWA export (manifest, netw
 You need [Godot 4.7](https://godotengine.org) (standard build, not .NET).
 
 - **Run:** open `game/project.godot` in Godot and press F5.
-- **Test:** `godot --headless --path game -s res://tests/test_save_manager.gd`
+- **Test:** `python3 tools/run_tests.py` (all of them, side by side), or one alone: `godot --headless --path game -s res://tests/test_save_manager.gd`
 - **Web build:** `mkdir -p site/play && godot --headless --path game --export-release "Web" ../site/play/index.html && python3 tools/web_postexport.py site/play`, then serve `site/` with any static server.
-- **Android:** see [docs/BUILDING.md](docs/BUILDING.md) for the Android SDK, JDK 17 and signing setup. Every push to `main` also builds a debug APK (Actions tab > *Android debug build* > Artifacts).
-- **Steam Deck:** play the web version in Chrome, or copy the Linux debug build onto the Deck (Actions > *Steam Deck debug build* > Artifacts). Steps in [docs/STEAM-DECK.md](docs/STEAM-DECK.md).
+- **Android:** see [docs/BUILDING.md](docs/BUILDING.md) for the Android SDK, JDK 17 and signing setup. A debug APK is also built every night that `main` has moved (Actions tab > *Nightly Android and Steam Deck builds* > the latest run that built > Artifacts).
+- **Steam Deck:** play the web version in Chrome, or copy the Linux debug build onto the Deck (Actions > *Nightly Android and Steam Deck builds* > the latest run that built > Artifacts). Steps in [docs/STEAM-DECK.md](docs/STEAM-DECK.md).
 
 ### Google Search Console file
 

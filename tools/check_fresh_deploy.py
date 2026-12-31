@@ -33,6 +33,7 @@ import shutil
 import sys
 import tempfile
 import threading
+import time
 
 MARK = "__sinoiDeploy"
 FOLDER = "/Sinoi-the-fisherman/"
@@ -90,6 +91,34 @@ STATE_JS = """async () => {
     };
 }""".replace("MARK", MARK)
 
+# The game runs (it has set its "running" mark, issue #505), under its worker, and the worker has finished saving.
+RUNS_JS = """async () => {
+    const r = await navigator.serviceWorker.getRegistration();
+    return typeof Engine !== 'undefined' && !!localStorage.getItem('sinoi-running')
+        && !!navigator.serviceWorker.controller && !!r && !r.installing && !r.waiting && r.active.state === 'activated';
+}"""
+# The newest worker has taken over, and only its saved copy is left.
+UPDATED_JS = """async () => {
+    const r = await navigator.serviceWorker.getRegistration('play/');
+    await r.update();
+    const keys = await caches.keys();
+    return !r.installing && !r.waiting && r.active.state === 'activated' && keys.length === 1 && keys[0].endsWith('-deploy2');
+}"""
+LONGEST = 60   # seconds to wait for any of these; then the checks below say what's wrong
+
+
+async def until(page, js: str) -> None:
+    """Wait until `js` is true, and no longer than it takes (a page on its way to another one counts as not yet)."""
+    end = time.monotonic() + LONGEST
+    while time.monotonic() < end:
+        try:
+            if await page.evaluate(js):
+                return
+        except Exception:
+            pass
+        await page.wait_for_timeout(200)
+    print(f"(still waiting after {LONGEST} s at {page.url})")
+
 
 async def run(base: str, new_base: str, move, play: pathlib.Path, chrome: str, profile: str) -> list:
     from playwright.async_api import async_playwright
@@ -101,18 +130,19 @@ async def run(base: str, new_base: str, move, play: pathlib.Path, chrome: str, p
         await ctx.add_init_script("try { self.__sinoiMarkAtStart = localStorage.getItem('sinoi-running'); } catch (e) {}")
         page = ctx.pages[0]
 
-        async def visit(label: str, wait=6000):
+        async def visit(label: str):
             await page.goto(base + "play/")
-            await page.wait_for_timeout(wait)
+            await until(page, RUNS_JS)
             rows.append((label, await page.evaluate(STATE_JS)))
 
         await page.goto(base + "play/")
-        await page.wait_for_timeout(9000)   # worker installs; Godot reloads once
+        await until(page, RUNS_JS)   # the worker installs
         await visit("before the deploy")
         fake_deploy(play)
         await visit("1st visit after the deploy")
-        await page.evaluate("navigator.serviceWorker.getRegistration().then((r) => r.update())")
-        await page.wait_for_timeout(9000)
+        # From the landing page: Chrome keeps an update waiting about a minute while the game itself is open.
+        await page.goto(base)
+        await until(page, UPDATED_JS)
         await visit("after the worker updates")
         await ctx.set_offline(True)
         await visit("offline")
@@ -127,7 +157,8 @@ async def run(base: str, new_base: str, move, play: pathlib.Path, chrome: str, p
                 await page.goto(address + "play/")
             except Exception as e:   # what the player would see as the browser's error page
                 error = str(e).split("\n")[0]
-            await page.wait_for_timeout(9000)
+            if not error:
+                await until(page, RUNS_JS)
             state = {} if error else await page.evaluate(STATE_JS)
             rows.append((label, {"moved": True, "at_new": page.url.startswith(new_base + "play/"), "error": error,
                                  "engine": state.get("engine", False), "controlled": state.get("controlled", False)}))

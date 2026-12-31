@@ -77,6 +77,8 @@ When work on the store listing starts ([#236](https://github.com/Deovandski/Sino
 - the data against the World Lore's copies, the Ready games against their locks, and the website against its sources;
 - the web build itself, opened fresh and offline.
 
+The tests run side by side, on a clock that never waits for the real one, so a pull request has its answer in minutes (`tools/run_tests.py`, 2026-12-31). The Android and Steam Deck builds are made at night, not on a pull request ([BUILDING](../BUILDING.md), "What CI builds, and when").
+
 **By hand,** because no test can judge it:
 
 - how a fight feels, and whether a fish is too hard;

@@ -39,7 +39,7 @@ To keep plain Chrome too, add Chrome again as another non-Steam game (step 3 of 
 
 ## 2. The debug build (the game itself)
 
-Every change to the game builds a Linux version for the Deck: GitHub › **Actions** › **Steam Deck debug build** › the latest run › **Artifacts** › `sinoi-the-fisherman-steam-deck-debug` (you need to be signed in to GitHub). It's a test build, not a Steam release.
+Every night that `main` has moved, a Linux version is built for the Deck: GitHub › **Actions** › **Nightly Android and Steam Deck builds** › the latest run that built › **Artifacts** › `sinoi-the-fisherman-steam-deck-debug` (you need to be signed in to GitHub). It's a test build, not a Steam release.
 
 ### Put it on the Deck (Desktop Mode)
 1. Download the artifact in Chrome or Firefox on the Deck, or on a computer and copy it over (a USB stick or a microSD card).

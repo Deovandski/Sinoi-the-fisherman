@@ -24,12 +24,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # The game's tests, in four even parts on four machines, each playing one test per core
+  # (tools/run_tests.py; the list is game/tests/suite.json). A new test_*.gd needs no line here.
+  tests:
+    name: Tests ${{ matrix.part }}/4
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false   # every failure in one run, not one at a time
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0   # tools/version.py counts the merges since MAJOR.MINOR changed
 
       # tools/godot.sha512 names the Godot version and the SHA-512 of its downloads: a new version is a new
       # cache, and only a download that matches its checksum is ever installed (or cached).
@@ -49,271 +55,37 @@ jobs:
       - name: Import project
         run: ~/godot/godot --headless --path game --import
 
+      # A test that passes but logs an error on the way fails too (#636).
       - name: Run tests
         run: |
-          # Everything the tests print is kept, for the error check after (#636).
-          set -o pipefail
-          {
-          ~/godot/godot --headless --path game -s res://tests/test_save_manager.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fight_modes.gd
-          ~/godot/godot --headless --path game -s res://tests/test_more_modes.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fish_fights.gd
-          ~/godot/godot --headless --path game -s res://tests/test_review_fish_games.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fight_box.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fight_clock.gd
-          ~/godot/godot --headless --path game -s res://tests/test_touch_standard.gd
-          ~/godot/godot --headless --path game -s res://tests/test_lessons.gd
-          ~/godot/godot --headless --path game -s res://tests/test_cpu_player.gd
-          ~/godot/godot --headless --path game -s res://tests/test_pad_input.gd
-          ~/godot/godot --headless --path game -s res://tests/test_button_glyph.gd
-          ~/godot/godot --headless --path game -s res://tests/test_prompts.gd
-          ~/godot/godot --headless --path game -s res://tests/test_hold_to_play.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fps_graph.gd
-          ~/godot/godot --headless --path game -s res://tests/test_stress.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fishing_scene.gd
-          ~/godot/godot --headless --path game -s res://tests/test_backpack.gd
-          ~/godot/godot --headless --path game -s res://tests/test_world_map.gd
-          ~/godot/godot --headless --path game -s res://tests/test_map_zoom.gd
-          ~/godot/godot --headless --path game -s res://tests/test_road_events.gd
-          ~/godot/godot --headless --path game -s res://tests/test_road_debug.gd
-          ~/godot/godot --headless --path game -s res://tests/test_factions.gd
-          ~/godot/godot --headless --path game -s res://tests/test_faction_ground.gd
-          ~/godot/godot --headless --path game -s res://tests/test_hash_danger.gd
-          ~/godot/godot --headless --path game -s res://tests/test_waterways.gd
-          ~/godot/godot --headless --path game -s res://tests/test_emerenthy.gd
-          ~/godot/godot --headless --path game -s res://tests/test_forway_escort.gd
-          ~/godot/godot --headless --path game -s res://tests/test_land_games.gd
-          ~/godot/godot --headless --path game -s res://tests/test_camps_eguas.gd
-          ~/godot/godot --headless --path game -s res://tests/test_ways.gd
-          ~/godot/godot --headless --path game -s res://tests/test_free_travel.gd
-          ~/godot/godot --headless --path game -s res://tests/test_private_boats.gd
-          ~/godot/godot --headless --path game -s res://tests/test_road_guards.gd
-          ~/godot/godot --headless --path game -s res://tests/test_half_cruro.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fish_popup.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fish_records.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fish_tap.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fish_places.gd
-          ~/godot/godot --headless --path game -s res://tests/test_notice_chips.gd
-          ~/godot/godot --headless --path game -s res://tests/test_game_status.gd
-          ~/godot/godot --headless --path game -s res://tests/test_illustrations.gd
-          ~/godot/godot --headless --path game -s res://tests/test_steen.gd
-          ~/godot/godot --headless --path game -s res://tests/test_photo.gd
-          ~/godot/godot --headless --path game -s res://tests/test_photo_album.gd
-          ~/godot/godot --headless --path game -s res://tests/test_water_chips.gd
-          ~/godot/godot --headless --path game -s res://tests/test_habitats.gd
-          ~/godot/godot --headless --path game -s res://tests/test_city_views.gd
-          ~/godot/godot --headless --path game -s res://tests/test_city_life.gd
-          ~/godot/godot --headless --path game -s res://tests/test_inside_views.gd
-          ~/godot/godot --headless --path game -s res://tests/test_flatland_lakes.gd
-          ~/godot/godot --headless --path game -s res://tests/test_net_it_water_read.gd
-          ~/godot/godot --headless --path game -s res://tests/test_fish_skills.gd
-          ~/godot/godot --headless --path game -s res://tests/test_sinoi_status.gd
-          ~/godot/godot --headless --path game -s res://tests/test_bite_watch.gd
-          ~/godot/godot --headless --path game -s res://tests/test_battery.gd
-          ~/godot/godot --headless --path game -s res://tests/test_quests.gd
-          ~/godot/godot --headless --path game -s res://tests/test_competitions.gd
-          ~/godot/godot --headless --path game -s res://tests/test_awake.gd
-          ~/godot/godot --headless --path game -s res://tests/test_itanema_care.gd
-          ~/godot/godot --headless --path game -s res://tests/test_home_tank.gd
-          ~/godot/godot --headless --path game -s res://tests/test_treasure_shelf.gd
-          ~/godot/godot --headless --path game -s res://tests/test_itanema_wish.gd
-          ~/godot/godot --headless --path game -s res://tests/test_first_catch.gd
-          ~/godot/godot --headless --path game -s res://tests/test_dev_mode.gd
-          ~/godot/godot --headless --path game -s res://tests/test_carry_over.gd
-          ~/godot/godot --headless --path game -s res://tests/test_levels.gd
-          ~/godot/godot --headless --path game -s res://tests/test_winga.gd
-          ~/godot/godot --headless --path game -s res://tests/test_time_keeper.gd
-          ~/godot/godot --headless --path game -s res://tests/test_bank.gd
-          ~/godot/godot --headless --path game -s res://tests/test_forway_debt.gd
-          ~/godot/godot --headless --path game -s res://tests/test_shiny.gd
-          ~/godot/godot --headless --path game -s res://tests/test_bug_report.gd
-          ~/godot/godot --headless --path game -s res://tests/test_about.gd
-          ~/godot/godot --headless --path game -s res://tests/test_access.gd
-          ~/godot/godot --headless --path game -s res://tests/test_timing_offset.gd
-          ~/godot/godot --headless --path game -s res://tests/test_junk.gd
-          ~/godot/godot --headless --path game -s res://tests/test_net_and_line.gd
-          ~/godot/godot --headless --path game -s res://tests/test_bait.gd
-          ~/godot/godot --headless --path game -s res://tests/test_crafting.gd
-          ~/godot/godot --headless --path game -s res://tests/test_gel_shop.gd
-          ~/godot/godot --headless --path game -s res://tests/test_lure_glow.gd
-          ~/godot/godot --headless --path game -s res://tests/test_true_king.gd
-          ~/godot/godot --headless --path game -s res://tests/test_restaurants.gd
-          ~/godot/godot --headless --path game -s res://tests/test_scientist.gd
-          ~/godot/godot --headless --path game -s res://tests/test_styles.gd
-          ~/godot/godot --headless --path game -s res://tests/test_assets.gd
-          ~/godot/godot --headless --path game -s res://tests/test_intro.gd
-          ~/godot/godot --headless --path game -s res://tests/test_trips.gd
-          ~/godot/godot --headless --path game -s res://tests/test_markets.gd
-          ~/godot/godot --headless --path game -s res://tests/test_cruro.gd
-          ~/godot/godot --headless --path game -s res://tests/test_money.gd
-          ~/godot/godot --headless --path game -s res://tests/test_sounds.gd
-          ~/godot/godot --headless --path game -s res://tests/test_jukebox.gd
-          ~/godot/godot --headless --path game -s res://tests/test_status_lights.gd
-          ~/godot/godot --headless --path game -s res://tests/test_skills.gd
-          ~/godot/godot --headless --path game -s res://tests/test_loans.gd
-          ~/godot/godot --headless --path game -s res://tests/test_screen_fit.gd
-          ~/godot/godot --headless --path game -s res://tests/test_inns.gd
-          ~/godot/godot --headless --path game -s res://tests/test_day_ledger.gd
-          ~/godot/godot --headless --path game -s res://tests/test_achievements.gd
-          ~/godot/godot --headless --path game -s res://tests/test_calendar.gd
-          ~/godot/godot --headless --path game -s res://tests/test_weather.gd
-          ~/godot/godot --headless --path game -s res://tests/test_roundies.gd
-          ~/godot/godot --headless --path game -s res://tests/test_languages.gd
-          ~/godot/godot --headless --path game -s res://tests/test_gear.gd
-          ~/godot/godot --headless --path game -s res://tests/test_gear_wear.gd
-          # Every screen, opened with the autoloads running: fails on any script error.
-          ~/godot/godot --headless --path game res://tests/smoke_scenes.tscn 2>&1 | tee /tmp/smoke.log
-          ! grep -q "SCRIPT ERROR" /tmp/smoke.log
-          grep -q "SMOKE OK" /tmp/smoke.log
-          # Back goes back inside the game (issue #108).
-          ~/godot/godot --headless --path game res://tests/back_nav.tscn 2>&1 | tee /tmp/back.log
-          ! grep -q "SCRIPT ERROR" /tmp/back.log
-          grep -q "BACK OK" /tmp/back.log
-          # Going to the background saves and mutes (issue #119).
-          ~/godot/godot --headless --path game res://tests/lifecycle.tscn 2>&1 | tee /tmp/life.log
-          ! grep -q "SCRIPT ERROR" /tmp/life.log
-          grep -q "LIFECYCLE OK" /tmp/life.log
-          # A new game starts with the starting pearls (issue #135).
-          ~/godot/godot --headless --path game res://tests/new_game.tscn 2>&1 | tee /tmp/newgame.log
-          ! grep -q "SCRIPT ERROR" /tmp/newgame.log
-          grep -q "NEW GAME OK" /tmp/newgame.log
-          # The out-of-energy card: its X, snacks one tap at a time, standing by (issue #818).
-          ~/godot/godot --headless --path game res://tests/out_of_energy.tscn 2>&1 | tee /tmp/ooe.log
-          ! grep -q "SCRIPT ERROR" /tmp/ooe.log
-          grep -q "OUT OF ENERGY OK" /tmp/ooe.log
-          # A bite starts the fight, and the box shakes while he craves (issue #867).
-          ~/godot/godot --headless --path game res://tests/first_bite.tscn 2>&1 | tee /tmp/bite.log
-          ! grep -q "SCRIPT ERROR" /tmp/bite.log
-          grep -q "FIRST BITE OK" /tmp/bite.log
-          # The quest pin: it tracks a quest; a tap on the card doesn't (issue #830).
-          ~/godot/godot --headless --path game res://tests/quest_pin.tscn 2>&1 | tee /tmp/pin.log
-          ! grep -q "SCRIPT ERROR" /tmp/pin.log
-          grep -q "QUEST PIN OK" /tmp/pin.log
-          # Deo's warning when an easing setting turns on (issue #949).
-          ~/godot/godot --headless --path game res://tests/forgiveness_warning.tscn 2>&1 | tee /tmp/forgive.log
-          ! grep -q "SCRIPT ERROR" /tmp/forgive.log
-          grep -q "FORGIVENESS OK" /tmp/forgive.log
-          # The Journal from the home screen has no Quests page; quests start over each game (issue #878).
-          ~/godot/godot --headless --path game res://tests/journal_pages.tscn 2>&1 | tee /tmp/jpages.log
-          ! grep -q "SCRIPT ERROR" /tmp/jpages.log
-          grep -q "JOURNAL PAGES OK" /tmp/jpages.log
-          # The market's Hash Sanbi badge, and the Fishmonger's glow for the first sale (issue #880).
-          ~/godot/godot --headless --path game res://tests/market_badge.tscn 2>&1 | tee /tmp/mbadge.log
-          ! grep -q "SCRIPT ERROR" /tmp/mbadge.log
-          grep -q "MARKET BADGE OK" /tmp/mbadge.log
-          # The intro quest line on the screens: Zico's card, Itanema's Finger Cakes, the end card (issue #887).
-          ~/godot/godot --headless --path game res://tests/intro_line.tscn 2>&1 | tee /tmp/intro.log
-          ! grep -q "SCRIPT ERROR" /tmp/intro.log
-          grep -q "INTRO LINE OK" /tmp/intro.log
-          # The road's circles: from the lore map, stones on the journey (issue #456).
-          ~/godot/godot --headless --path game res://tests/route_stones.tscn 2>&1 | tee /tmp/stones.log
-          ! grep -q "SCRIPT ERROR" /tmp/stones.log
-          grep -q "STONES OK" /tmp/stones.log
-          # Closing the game on the road skips neither the circle's event nor its night.
-          ~/godot/godot --headless --path game res://tests/road_resume.tscn 2>&1 | tee /tmp/resume.log
-          ! grep -q "SCRIPT ERROR" /tmp/resume.log
-          grep -q "ROAD RESUME OK" /tmp/resume.log
-          ~/godot/godot --headless --path game res://tests/guarded_road.tscn 2>&1 | tee /tmp/guarded.log
-          ! grep -q "SCRIPT ERROR" /tmp/guarded.log
-          grep -q "GUARDED ROAD OK" /tmp/guarded.log
-          # A controller on road events, catch cards, a bite, the water read and the opening.
-          ~/godot/godot --headless --path game res://tests/pad_cards.tscn 2>&1 | tee /tmp/padcards.log
-          ! grep -q "SCRIPT ERROR" /tmp/padcards.log
-          grep -q "PAD CARDS OK" /tmp/padcards.log
-          # A controller on what comes up over a finished game: the catch card, the backpack, the prayer.
-          ~/godot/godot --headless --path game res://tests/pad_after_fight.tscn 2>&1 | tee /tmp/afterfight.log
-          ! grep -q "SCRIPT ERROR" /tmp/afterfight.log
-          grep -q "AFTER FIGHT OK" /tmp/afterfight.log
-          # The zoom into his town and out of it, frame by frame.
-          ~/godot/godot --headless --path game res://tests/town_zoom.tscn 2>&1 | tee /tmp/townzoom.log
-          ! grep -q "SCRIPT ERROR" /tmp/townzoom.log
-          grep -q "TOWN ZOOM OK" /tmp/townzoom.log
-          # A controller on the world map: it starts in his town, and B goes back there.
-          ~/godot/godot --headless --path game res://tests/pad_map.tscn 2>&1 | tee /tmp/padmap.log
-          ! grep -q "SCRIPT ERROR" /tmp/padmap.log
-          grep -q "PAD MAP OK" /tmp/padmap.log
-          # Choosing a town on the world map: the strip, its picture, A held to travel (issue #1118).
-          ~/godot/godot --headless --path game res://tests/town_strip.tscn 2>&1 | tee /tmp/townstrip.log
-          ! grep -q "SCRIPT ERROR" /tmp/townstrip.log
-          grep -q "TOWN STRIP OK" /tmp/townstrip.log
-          # Tight Lines, the magazine guide: every page fits, and they turn with a finger, a mouse, a controller, keys (#1167).
-          ~/godot/godot --headless --path game res://tests/magazine_pages.tscn 2>&1 | tee /tmp/magazine.log
-          ! grep -q "SCRIPT ERROR" /tmp/magazine.log
-          grep -q "MAGAZINE PAGES OK" /tmp/magazine.log
-          # The map while towns are picked, frame by frame: the strip never covers it, it follows, and fills its space.
-          ~/godot/godot --headless --path game res://tests/map_camera.tscn 2>&1 | tee /tmp/mapcamera.log
-          ! grep -q "SCRIPT ERROR" /tmp/mapcamera.log
-          grep -q "MAP CAMERA OK" /tmp/mapcamera.log
-          # The performance counter, the quests and the warnings, right below the header on every size of screen.
-          ~/godot/godot --headless --path game res://tests/top_right.tscn 2>&1 | tee /tmp/topright.log
-          ! grep -q "SCRIPT ERROR" /tmp/topright.log
-          grep -q "TOP RIGHT OK" /tmp/topright.log
-          # His town as a picture he walks through, with a controller, a finger and a mouse (issue #1103).
-          ~/godot/godot --headless --path game res://tests/city_view.tscn 2>&1 | tee /tmp/cityview.log
-          ! grep -q "SCRIPT ERROR" /tmp/cityview.log
-          grep -q "CITY VIEW OK" /tmp/cityview.log
-          # The market's wheel around its pin, in every hand, and its names in every language.
-          ~/godot/godot --headless --path game res://tests/radial_menu.tscn 2>&1 | tee /tmp/radialmenu.log
-          ! grep -q "SCRIPT ERROR" /tmp/radialmenu.log
-          grep -q "RADIAL MENU OK" /tmp/radialmenu.log
-          # The other places on a wheel: the loan shark, home, craft, the restaurant, the tailor, the beds.
-          ~/godot/godot --headless --path game res://tests/wheel_menus.tscn 2>&1 | tee /tmp/wheelmenus.log
-          ! grep -q "SCRIPT ERROR" /tmp/wheelmenus.log
-          grep -q "WHEEL MENUS OK" /tmp/wheelmenus.log
-          # From one view of a town into another and back out, in every hand (issue #1123).
-          ~/godot/godot --headless --path game res://tests/inside_views.tscn 2>&1 | tee /tmp/insideviews.log
-          ! grep -q "SCRIPT ERROR" /tmp/insideviews.log
-          grep -q "INSIDE OK" /tmp/insideviews.log
-          # The shops and the embassy on their shared shape, with a controller.
-          ~/godot/godot --headless --path game res://tests/shop_tabs.tscn 2>&1 | tee /tmp/shoptabs.log
-          ! grep -q "SCRIPT ERROR" /tmp/shoptabs.log
-          grep -q "SHOP TABS OK" /tmp/shoptabs.log
-          # The Wardrobe in Settings: looks changed over any screen, a trip included.
-          ~/godot/godot --headless --path game res://tests/wardrobe.tscn 2>&1 | tee /tmp/wardrobe.log
-          ! grep -q "SCRIPT ERROR" /tmp/wardrobe.log
-          grep -q "WARDROBE OK" /tmp/wardrobe.log
-          # Every screen for a controller: it starts on something that doesn't leave.
-          ~/godot/godot --headless --path game res://tests/first_press.tscn 2>&1 | tee /tmp/firstpress.log
-          ! grep -q "SCRIPT ERROR" /tmp/firstpress.log
-          grep -q "FIRST PRESS OK" /tmp/firstpress.log
-          # The lists and the stories, with a controller, wide and upright.
-          ~/godot/godot --headless --path game res://tests/list_screens.tscn 2>&1 | tee /tmp/listscreens.log
-          ! grep -q "SCRIPT ERROR" /tmp/listscreens.log
-          grep -q "LIST SCREENS OK" /tmp/listscreens.log
-          # A mouse in the menus, and Settings over any screen.
-          ~/godot/godot --headless --path game res://tests/mouse_play.tscn 2>&1 | tee /tmp/mouseplay.log
-          ! grep -q "SCRIPT ERROR" /tmp/mouseplay.log
-          grep -q "MOUSE PLAY OK" /tmp/mouseplay.log
-          # Every button is big enough for a finger on a phone.
-          ~/godot/godot --headless --path game res://tests/tap_size.tscn -- en de ar 2>&1 | tee /tmp/tapsize.log
-          ! grep -q "SCRIPT ERROR" /tmp/tapsize.log
-          grep -q "TAP SIZE OK" /tmp/tapsize.log
-          # The market and the opening fit a wide, short window.
-          ~/godot/godot --headless --path game res://tests/wide_layout.tscn 2>&1 | tee /tmp/wide.log
-          ! grep -q "SCRIPT ERROR" /tmp/wide.log
-          grep -q "WIDE LAYOUT OK" /tmp/wide.log
-          # Text fits the narrowest phone in every language (issue #346).
-          ~/godot/godot --headless --path game res://tests/text_fit.tscn 2>&1 | tee /tmp/textfit.log
-          ! grep -q "SCRIPT ERROR" /tmp/textfit.log
-          grep -q "TEXT FIT OK" /tmp/textfit.log
-          # And the shortest landscape view, a 1280 x 720 screen at 3x (issue #552).
-          ~/godot/godot --headless --path game res://tests/text_fit.tscn -- size=426x240 2>&1 | tee /tmp/textfit_wide.log
-          ! grep -q "SCRIPT ERROR" /tmp/textfit_wide.log
-          grep -q "TEXT FIT OK" /tmp/textfit_wide.log
-          # Larger text, in French (the Magatum's card once crashed the game there) and the languages that run longest.
-          ~/godot/godot --headless --path game res://tests/text_fit.tscn -- large fr de es it 2>&1 | tee /tmp/textfit_large.log
-          ! grep -q "SCRIPT ERROR" /tmp/textfit_large.log
-          grep -q "TEXT FIT OK" /tmp/textfit_large.log
-          } 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          python3 tools/run_tests.py --check
+          python3 tools/run_tests.py --shard ${{ matrix.part }}/4
 
-      # A test can pass and still hit an error on the way: a script error, a
-      # format string that didn't fit, a lambda whose node was freed (#636).
-      - name: The tests logged no errors
-        run: |
-          if grep -nE "SCRIPT ERROR|Parse Error|String formatting error|Lambda capture at index" "$RUNNER_TEMP/tests.log"; then
-            echo "::error::a test logged an error (above), even if it passed"
-            exit 1
-          fi
+  # The website and the web game, checked and built as they'll be deployed.
+  build:
+    name: Website and web game
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # tools/version.py counts the merges since MAJOR.MINOR changed
+
+      - name: Cache Godot and web templates   # the same as in "tests" above
+        id: godot-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ hashFiles('tools/godot.sha512') }}-web-v2
+
+      - name: Download Godot and web templates, checked against tools/godot.sha512
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: python3 tools/get_godot.py --templates web
+
+      - name: Import project
+        run: ~/godot/godot --headless --path game --import
 
       - name: Shared site pieces match their one source; game strings match messages.pot
         run: |
@@ -451,7 +223,7 @@ jobs:
   # From main only: the City views workflow runs these checks on its own branch (issue #1103).
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [tests, build]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

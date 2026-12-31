@@ -242,7 +242,11 @@ Settings (the gear, top right of every page) › **DEBUG** opens `site/debug/`: 
 
 ## Commands
 
+- **Run the tests with `python3 tools/run_tests.py`** (side by side, on a clock that doesn't wait: all of them in about 5 minutes on 4 cores; `run_tests.py winga city_view` runs just those). It gives each its own `user://`, checks the words a scene prints and fails on a logged error, as CI does.
+- **A new `test_*.gd` needs no line in CI:** it runs by itself. A new test scene needs its line in `game/tests/suite.json` (the words it prints when it passes). Give a slow one its `seconds` there, and one that reads the real clock `"clock": "real"`. A line for either still goes in the list below, saying what it checks.
+
 ```
+python3 tools/run_tests.py                                              # every test, side by side; look for "N of N passed"
 godot --headless --path game --import                                   # first run / after adding assets
 godot --headless --path game -s res://tests/test_save_manager.gd        # tests (must pass)
 godot --headless --path game -s res://tests/test_fight_modes.gd
@@ -426,7 +430,7 @@ python3 tools/pin_actions.py --check                                    # every 
 python3 tools/i18n.py status                                            # translations: what's left (todo / apply / prune / build)
 ```
 
-CI: `.github/workflows/pages.yml` (tests + web export as an installable PWA + Pages, deployed from main only), `.github/workflows/android.yml` (debug APK artifact), `.github/workflows/city-views.yml` (new towns from the World Lore, as a pull request).
+CI (`docs/BUILDING.md`, "What CI builds, and when"): `.github/workflows/pages.yml` (tests + web export as an installable PWA + Pages, deployed from main only), `.github/workflows/nightly.yml` (Deovandski, 2026-12-31: the Android and Steam Deck debug builds at 3:39 AM in Chicago, only when main has moved; a pull request builds neither, so start `android.yml` or `steam-deck.yml` by hand on the branch of one that could break them), `.github/workflows/city-views.yml` (new towns from the World Lore, as a pull request).
 
 ## Style
 

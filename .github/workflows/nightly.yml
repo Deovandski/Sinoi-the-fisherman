@@ -1,0 +1,58 @@
+name: Nightly Android and Steam Deck builds
+
+# The builds for test phones and the Steam Deck, once a night and only when main has moved since the last ones
+# (Deovandski, 2026-12-31). A pull request builds the website and the web game alone (pages.yml).
+# The builds are this run's artifacts: Actions tab > this workflow > the latest run that built > Artifacts.
+# To build right away: Run workflow on the same page (it builds even when main hasn't moved).
+on:
+  schedule:
+    - cron: "39 3 * * *"          # 3:39 AM, the same minute in all of Deovandski's repositories (Deovandski, 2026-12-26)
+      timezone: "America/Chicago"   # summer and winter; GitHub starts scheduled runs when it has room, often hours later
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  # The last run of this workflow on main that went well was at this same commit: nothing to build. One that failed
+  # doesn't count, so the next night tries again.
+  moved:
+    name: Has main moved?
+    if: github.repository == 'Deovandski/Sinoi-the-fisherman'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read     # this workflow's own earlier runs
+    outputs:
+      build: ${{ steps.last.outputs.build }}
+    steps:
+      - name: Compare with the last build
+        id: last
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nightly.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$last" = "$GITHUB_SHA" ]; then build=no; else build=yes; fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "Last built: ${last:-never}. Now: $GITHUB_SHA. Build: $build." | tee -a "$GITHUB_STEP_SUMMARY"
+
+  android:
+    name: Android
+    needs: moved
+    if: needs.moved.outputs.build == 'yes'
+    permissions:
+      contents: read
+      pages: read      # where the website is, for the game's links to it
+    uses: ./.github/workflows/android.yml
+
+  steam-deck:
+    name: Steam Deck
+    needs: moved
+    if: needs.moved.outputs.build == 'yes'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/steam-deck.yml
