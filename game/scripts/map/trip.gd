@@ -99,12 +99,15 @@ static func begin_game(save: Dictionary) -> void:
 ## Fish that bite in `kind` water at that time of day, at `place` (fish
 ## with a 'places' list bite only there; fish with a 'habitat' only on their
 ## World Lore waters, like the Fihi on Lukewarm Lake: FishCatalog.lives_at()).
-## `water` is the sea zone he sailed to, if any.
-static func pool(kind: String, night: bool, place := "", water := "") -> Array:
+## `water` is the sea zone he sailed to, if any. `dusk` (TimeKeeper.is_dusk())
+## is the end of the day: the day's fish still bite, and so do the ones with
+## "dusk" in their 'times' (the Rusiara, whose hours in the World Lore are dusk
+## and night).
+static func pool(kind: String, night: bool, place := "", water := "", dusk := false) -> Array:
 	var out := []
 	for f in FishCatalog.entries():
 		var times: Array = f.get("times", ["day", "night"])
-		if (f.get("waters", []) as Array).has(kind) and times.has("night" if night else "day") \
+		if (f.get("waters", []) as Array).has(kind) and (times.has("night" if night else "day") or (dusk and not night and times.has("dusk"))) \
 				and FishCatalog.lives_at(f, place, kind, water):
 			out.append(f)
 	return out
@@ -113,20 +116,22 @@ static func pool(kind: String, night: bool, place := "", water := "") -> Array:
 ## The fish that can bite at a spot now: the pool of the hour, or, when
 ## nothing of the hour lives there (Sweetlake by day, Sundeath by night), the
 ## other hour's, never fish from far away (#796). The trip's chips show only
-## these (#800).
-static func biting(kind: String, night: bool, place := "", water := "") -> Array:
-	var fish := pool(kind, night, place, water)
-	return fish if not fish.is_empty() else pool(kind, not night, place, water)
+## these (#800). A dusk fish alone doesn't count as the hour's: where
+## nothing bites by day, dusk has the night's fish like the rest of the day.
+static func biting(kind: String, night: bool, place := "", water := "", dusk := false) -> Array:
+	if pool(kind, night, place, water).is_empty():
+		return pool(kind, not night, place, water)
+	return pool(kind, night, place, water, dusk)
 
 
 ## `changes` (the weather's or the season's) with only the fish that can bite
 ## at a spot now (#800; Deovandski: "On the fight screen, we only show the
 ## fish chips that are up to the location we are fishing right now"). "hash"
 ## (any Hash fish) stays while a Hash fish can bite there.
-static func changes_here(changes: Dictionary, kind: String, night: bool, place := "", water := "") -> Dictionary:
+static func changes_here(changes: Dictionary, kind: String, night: bool, place := "", water := "", dusk := false) -> Dictionary:
 	var ids := {}
 	var has_hash := false
-	for f in biting(kind, night, place, water):
+	for f in biting(kind, night, place, water, dusk):
 		ids[str(f.id)] = true
 		has_hash = has_hash or f.has("hash_of")
 	var out := changes.duplicate(true)
@@ -147,16 +152,15 @@ static func changes_here(changes: Dictionary, kind: String, night: bool, place :
 ## and its leaning fish change who bites. `bait` is the bait on the hook
 ## (issue #938): its fish bite Bait.factor() times as often. `glow`: the Lure
 ## Glow Gel shows (issue #966): the fish that eat Hotasol bite LureGlow.factor()
-## times as often.
-static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "", bait := "", glow := false) -> Dictionary:
+## times as often. `dusk`: the dusk fish bite too (pool()).
+static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place := "", weather := "", season := "", rarity := 0.0, allowed := Callable(), water := "", bait := "", glow := false, dusk := false) -> Dictionary:
 	# Nothing of the hour lives there: the other hour's bite instead (#796).
-	if pool(kind, night, place, water).is_empty():
-		night = not night
-	var fish := pool(kind, night, place, water)
+	var hour := biting(kind, night, place, water, dusk)
+	var fish := hour
 	if weather != "" or season != "":
 		fish = fish.filter(func(f): return (weather == "" or Weather.bite(weather, f) > 0.0) and Seasons.bite(season, f) > 0.0)
 	if fish.is_empty():
-		fish = pool(kind, night, place, water)
+		fish = hour
 	if fish.is_empty():
 		fish = FishCatalog.entries()
 	if allowed.is_valid():
@@ -179,7 +183,7 @@ static func pick(kind: String, night: bool, rng: RandomNumberGenerator, place :=
 		weights.append(w)
 		total += w
 	if total <= 0.0:   # nothing bites here (no Hash fish in Fost Run): any other fish of the water
-		var plain := pool(kind, night, place, water).filter(func(f): return not f.has("hash_of"))
+		var plain := hour.filter(func(f): return not f.has("hash_of"))
 		return plain[rng.randi() % plain.size()] if not plain.is_empty() else fish[-1]
 	var roll := rng.randf() * total
 	for i in fish.size():

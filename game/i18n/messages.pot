@@ -1695,6 +1695,10 @@ msgstr ""
 msgid "At %s, on %s."
 msgstr ""
 
+#: scripts/skills.gd
+msgid "at dusk and at night"
+msgstr ""
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr ""
@@ -4520,6 +4524,10 @@ msgstr ""
 
 #: scripts/ui/festival_notice.gd
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
+msgstr ""
+
+#. data/magazine.json: the magazine guide, page "The fish of Vraki"
+msgid "Dusk"
 msgstr ""
 
 #: scripts/ui/explainers.gd
@@ -11210,7 +11218,7 @@ msgid "Picture saved."
 msgstr ""
 
 #: scripts/ui/quests_list.gd
-msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and a quest with a last day says which."
 msgstr ""
 
 #: scripts/ui/scientist_panel.gd

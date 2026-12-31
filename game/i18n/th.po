@@ -1529,6 +1529,9 @@ msgstr "ที่ %s เป็นเวลา %d วันตั้งแต่ 
 msgid "At %s, on %s."
 msgstr "ที่ %s วันที่ %s"
 
+msgid "at dusk and at night"
+msgstr ""
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "ยามพลบค่ำ น้ำตื้นของอ่าวฟรีอิชสว่างด้วยประกายเหลืองเล็กๆ: โฮตาซอลกำลังหาคู่ นักล่าทุกตัวตามแสงมา"
@@ -3933,6 +3936,10 @@ msgstr "คุกใต้ดิน"
 
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "ระหว่างเทศกาล ชายฝั่งที่นั่นจะมีไวต์ราวนดีอยู่เสมอ มันกินปลามากขึ้น และตอบแทนบ่อยขึ้น"
+
+#. data/magazine.json: the magazine guide, page "The fish of Vraki"
+msgid "Dusk"
+msgstr ""
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
 msgstr "แต่ละวงคือหนึ่งวันบนถนนและหนึ่งคืน: ข้างกองไฟ ที่โรงเตี๊ยมริมทาง หรือใต้แสงดาว ถนนสายหลักระหว่างอาณาจักรถูกกว่าและมีโรงเตี๊ยมมากกว่า ระหว่างทางมีเรื่องเกิดขึ้น ทั้งดีและร้าย สัมผัสอันตรายเตือนล่วงหน้า เดินกลับได้ถ้าเปลี่ยนใจ"
@@ -9669,8 +9676,8 @@ msgstr "บันทึกภาพไว้ในโฟลเดอร์ขอ
 msgid "Picture saved."
 msgstr "บันทึกภาพแล้ว"
 
-msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "ปักหมุดภารกิจเพื่อติดตาม: ภารกิจที่ติดตามจะแสดงบนแผนที่โลกและตอนตกปลา ไม่มีอะไรบังคับ และไม่มีอะไรหมดอายุ"
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and a quest with a last day says which."
+msgstr ""
 
 msgid "Pin as a quest"
 msgstr "ปักหมุดเป็นภารกิจ"

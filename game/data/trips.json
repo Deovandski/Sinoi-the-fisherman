@@ -4,6 +4,7 @@
 		"'fee': pearls a trip costs (bait and supplies).",
 		"'energy': bars Sinoi has after a night's sleep; since issue #467 each timehunk of fishing uses one (Deovandski, 2026-12-10: 'each time hunk = 1 energy bar (instead of 1 fish = 1 energy bar)'), and the trip ends when they're gone.",
 		"'clock' (issue #467): the game's clock is the Time Keeper (time_keeper.json). 'timehunk_seconds' is how many seconds of fishing a timehunk (two half timehunks) lasts, and so one energy bar (Deovandski: 'I am thinking 40 seconds to start with'); the clock runs while he waits for a bite ('bite_wait', seconds, from..to: Deovandski, 'have waiting for a bit count as time', so tackle can shorten it later) and while the fight box is played; a snapped line costs 'snap_seconds' of it.",
+		"'clock' › 'dusk': the half timehunks that count as dusk, the last of the day before sunset. It's still day, the fish with 'dusk' in their 'times' (fish.json) bite too, and the Lure Glow Gel shows.",
 		"'rest' (issue #467): by day, resting until dusk costs 'pearls' and brings his energy back; waiting until dusk or dawn is free.",
 		"'start_pearls': a new game's purse.",
 		"'night': until the night fish (Hash variants, issue #48) exist, night adds 'difficulty' (0..1 scale) to every fish's fight and multiplies its pearls by 'pearls'.",
@@ -22,6 +23,7 @@
 		"timehunk_seconds": 40,
 		"bite_wait": [4, 8],
 		"snap_seconds": 20,
+		"dusk": ["Sunnuhigh"],
 		"bite_watch": {
 			"window": 4,
 			"generous_window": 6,

@@ -1529,6 +1529,9 @@ msgstr "Di %s, %d hari mulai %s."
 msgid "At %s, on %s."
 msgstr "Di %s, pada %s."
 
+msgid "at dusk and at night"
+msgstr ""
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "Waktu senja, air cetek Teluk Freeish menyala dengan percikan kuning kecil: Hotasol mencari pasangan. Setiap pemangsa mengikut cahayanya."
@@ -1569,7 +1572,7 @@ msgstr "Di Waterfall dia mengambil Laluan Tebing: percuma, tetapi kira-kira %d m
 
 #. data/magazine.json: the magazine guide, page "On the road". Keep every {name} as it is: the game puts a number there
 msgid "At Waterfall the lift between the docks costs {lift} pearls. The Cliff Walk beside it is free, and going down is much kinder on the legs than going up."
-msgstr "Di Waterfall lif antara dermaga kosnya {lift} Pearl. Laluan Tebing di sebelahnya percuma, dan turun jauh lebih baik untuk kaki daripada naik."
+msgstr "Di Waterfall lif antara dok kosnya {lift} Pearl. Laluan Tebing di sebelahnya percuma, dan turun jauh lebih baik untuk kaki daripada naik."
 
 msgid "Automatic"
 msgstr "Automatik"
@@ -3934,6 +3937,10 @@ msgstr "Kurungan bawah tanah"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Semasa pesta, sentiasa ada White Roundie di pantai sana, ia makan lebih banyak ikan dan lebih kerap membalas."
 
+#. data/magazine.json: the magazine guide, page "The fish of Vraki"
+msgid "Dusk"
+msgstr ""
+
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
 msgstr "Setiap bulatan ialah sehari di jalan dan semalam: di tepi unggun api, di rumah tumpangan tepi jalan atau di bawah bintang. Jalan utama antara kerajaan lebih murah dan ada lebih banyak rumah tumpangan. Macam-macam berlaku di jalan, baik dan buruk. Deria bahaya memberi amaran awal. Patah balik jika anda ubah fikiran."
 
@@ -4483,7 +4490,7 @@ msgstr "Bungkusan Finger Cake"
 
 #. data/magazine.json: the magazine guide, page "Six towns to see"
 msgid "Finger Cakes and shiny fish. One in four from the lower docks sparkles."
-msgstr "Finger Cake dan ikan berkilat. Satu daripada empat di dermaga bawah bergemerlapan."
+msgstr "Finger Cake dan ikan berkilat. Satu daripada empat di dok bawah bergemerlapan."
 
 #, c-format
 msgid "Finger Cakes: %d of %d"
@@ -4535,7 +4542,7 @@ msgstr "Ikan jarang di sini"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Fish at night, in fog or a storm. Not at Waterfall's lower docks, where there are none."
-msgstr "Memancinglah pada waktu malam, dalam kabus atau ribut. Bukan di dermaga bawah Waterfall, di situ tiada."
+msgstr "Memancinglah pada waktu malam, dalam kabus atau ribut. Bukan di dok bawah Waterfall, di situ tiada."
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Fish at Sanbi's docks by day. Sabala are quick to bite and easy to land."
@@ -4623,7 +4630,7 @@ msgstr "Memancing dalam salji dengan gel Rakuja pada kekili."
 
 #. data/magazine.json: the magazine guide, page "The first week, step by step"
 msgid "Fish while you're in Waterfall. No Hash fish lives in Fost Run, so the water at the lower docks is safe."
-msgstr "Memancinglah semasa di Waterfall. Tiada ikan Hash di Arus Fost, jadi air di dermaga bawah selamat."
+msgstr "Memancinglah semasa di Waterfall. Tiada ikan Hash di Arus Fost, jadi air di dok bawah selamat."
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -7772,11 +7779,11 @@ msgstr "Turunkan dan gulung"
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Lower Docks"
-msgstr "Dermaga bawah"
+msgstr "Dok Bawah"
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
-msgstr "Dermaga bawah"
+msgstr "Dok bawah"
 
 #. data/fish.json: luchuka.name
 #. data/magazine.json: the magazine guide, page "The fish of Vraki"
@@ -9669,8 +9676,8 @@ msgstr "Gambar disimpan dalam folder permainan: %s"
 msgid "Picture saved."
 msgstr "Gambar disimpan."
 
-msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "Pin misi untuk menjejakinya: yang kamu jejaki muncul di peta dunia dan semasa memancing. Tiada apa di sini wajib, dan tiada apa yang tamat."
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and a quest with a last day says which."
+msgstr ""
 
 msgid "Pin as a quest"
 msgstr "Pin sebagai misi"
@@ -14480,7 +14487,7 @@ msgstr "Dua kaki di dalam tanah"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Two good trips to Waterfall's lower docks."
-msgstr "Dua perjalanan bagus ke dermaga bawah Waterfall."
+msgstr "Dua perjalanan bagus ke dok bawah Waterfall."
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
@@ -14564,11 +14571,11 @@ msgstr "Naik menembusi ais!"
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Upper Docks"
-msgstr "Dermaga atas"
+msgstr "Dok Atas"
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Upper docks"
-msgstr "Dermaga atas"
+msgstr "Dok atas"
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
@@ -14824,15 +14831,15 @@ msgstr "Kedutaan Waterfall"
 
 #. data/spots.json: waterfall_lower.name
 msgid "Waterfall lower docks"
-msgstr "Dermaga bawah Waterfall"
+msgstr "Dok bawah Waterfall"
 
 #. data/spots.json: waterfall_upper.name
 msgid "Waterfall upper docks"
-msgstr "Dermaga atas Waterfall"
+msgstr "Dok atas Waterfall"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Waterfall's lower docks. One fish in four shines."
-msgstr "Dermaga bawah Waterfall. Seekor daripada empat berkilat."
+msgstr "Dok bawah Waterfall. Seekor daripada empat berkilat."
 
 #. data/intro_quests.json: steps.buy_cakes.text
 msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."

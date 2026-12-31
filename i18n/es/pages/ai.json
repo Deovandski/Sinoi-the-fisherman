@@ -19,6 +19,10 @@
   "en": "<strong>The soundtrack is AI-generated, by Deovandski.</strong> He makes all of the game's music with <a href=\"https://suno.com/@deovandski\">Suno</a>, an AI music generator, and picks where each track plays.",
   "t": "<strong>La banda sonora está generada con IA, por Deovandski.</strong> Él hace toda la música del juego con <a href=\"https://suno.com/@deovandski\">Suno</a>, un generador de música con IA, y elige dónde suena cada pista."
  },
+ "1da60baf9c13": {
+  "en": "<strong>Translations are AI-written.</strong> The translations of the game and the website are written by Claude ahead of time, and every translated page of the website says so in a banner.",
+  "t": "<strong>Las traducciones las escribe la IA.</strong> Las traducciones del juego y de la web las escribe Claude por adelantado, y cada página traducida de la web lo indica en un aviso."
+ },
  "1f7e9136f7c2": {
   "en": "<strong>A human decides.</strong> Deovandski directs the work, reviews it and chooses what is committed. If something here contradicts the #HusbandOutWorld series, <strong>the series wins</strong>: please open an issue.",
   "t": "<strong>Decide una persona.</strong> Deovandski dirige el trabajo, lo revisa y elige lo que se confirma. Si algo de aquí contradice la serie #HusbandOutWorld, <strong>manda la serie</strong>: abre una issue, por favor."
@@ -35,9 +39,9 @@
   "en": "What in Sinoi the Fisherman is made by people and what is made with AI (Claude): the world, art and design are human; much of the code, the placeholders and the translations are AI-assisted.",
   "t": "Qué de Sinoi the Fisherman está hecho por personas y qué con IA (Claude): el mundo, el arte y el diseño son humanos; gran parte del código, lo provisional y las traducciones tienen ayuda de IA."
  },
- "4cc62697f6bc": {
-  "en": "<strong>AI system:</strong> Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026).<br>\n      <strong>Human contribution:</strong> the world, lore and characters; the series art; the game concept, requirements and design decisions; the repository's architecture and system design; direction, playtesting and approval of the work; final art (illustrator).<br>\n      <strong>AI contribution:</strong> market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the website's translations.<br>\n      <strong>AI system (music):</strong> Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026).<br>\n      <strong>Accountability:</strong> Deovandski Skibinski Junior.",
-  "t": "<strong>Sistema de IA:</strong> Claude, un gran modelo de lenguaje de Anthropic, usado como asistente con acceso a este repositorio y a los repositorios de #HusbandOutWorld (desde noviembre de 2026).<br>\n      <strong>Aportación humana:</strong> el mundo, el lore y los personajes; el arte de la serie; el concepto, los requisitos y las decisiones de diseño del juego; la arquitectura y el diseño del sistema del repositorio; la dirección, las pruebas de juego y la aprobación del trabajo; el arte final (ilustradora).<br>\n      <strong>Aportación de la IA:</strong> investigación de mercado y técnica; borradores del white paper y del brief para la ilustradora; escritura del proyecto de Godot, las pruebas, la web y los flujos de trabajo; arte, sonidos y música provisionales; las traducciones de la web.<br>\n      <strong>Sistema de IA (música):</strong> Suno, un generador de música por IA, usado por Deovandski para crear la banda sonora (desde diciembre de 2026).<br>\n      <strong>Responsable:</strong> Deovandski Skibinski Junior."
+ "3fae311c42c0": {
+  "en": "<strong>AI system:</strong> Claude, a large language model by Anthropic, used as an assistant with access to this repository and the #HusbandOutWorld repositories (from November 2026).<br>\n      <strong>Human contribution:</strong> the world, lore and characters; the series art; the game concept, requirements and design decisions; the repository's architecture and system design; direction, playtesting and approval of the work; final art (illustrator).<br>\n      <strong>AI contribution:</strong> market and technical research; drafting the white paper and the illustrator brief; writing the Godot project, tests, website and workflows; placeholder art, sounds and music; the translations of the game and the website.<br>\n      <strong>AI system (music):</strong> Suno, an AI music generator, used by Deovandski to make the soundtrack (from December 2026).<br>\n      <strong>Accountability:</strong> Deovandski Skibinski Junior.",
+  "t": "<strong>Sistema de IA:</strong> Claude, un gran modelo de lenguaje de Anthropic, usado como asistente con acceso a este repositorio y a los repositorios de #HusbandOutWorld (desde noviembre de 2026).<br>\n      <strong>Aportación humana:</strong> el mundo, el lore y los personajes; el arte de la serie; el concepto, los requisitos y las decisiones de diseño del juego; la arquitectura y el diseño del sistema del repositorio; la dirección, las pruebas de juego y la aprobación del trabajo; el arte final (ilustradora).<br>\n      <strong>Aportación de la IA:</strong> investigación de mercado y técnica; borradores del white paper y del brief para la ilustradora; escritura del proyecto de Godot, las pruebas, la web y los flujos de trabajo; arte, sonidos y música provisionales; las traducciones del juego y de la web.<br>\n      <strong>Sistema de IA (música):</strong> Suno, un generador de música por IA, usado por Deovandski para crear la banda sonora (desde diciembre de 2026).<br>\n      <strong>Responsable:</strong> Deovandski Skibinski Junior."
  },
  "57f5bd067927": {
   "en": "<strong>The world is human-made.</strong> The #HusbandOutWorld world, its lore, kingdoms, characters and names come from Deovandski Skibinski Junior. The series illustrations are by <strong>Mitsukiven</strong> and <strong>Feiourm</strong>.",
@@ -54,14 +58,6 @@
  "7d382eda0c83": {
   "en": "<strong>The architecture and system design are human.</strong> Deovandski is the project's technical architect. He designed how the repository is organised and how the parts work together: the game, the website, the save format and its versions, the translations, the build and the deploy. He also set the rules they follow, such as one source for anything shown twice. Claude writes the code inside that design.",
   "t": "<strong>La arquitectura y el diseño del sistema son humanos.</strong> Deovandski es el arquitecto técnico del proyecto. Diseñó cómo se organiza el repositorio y cómo trabajan juntas sus partes: el juego, la web, el formato de guardado y sus versiones, las traducciones, la compilación y el despliegue. También fijó las reglas que siguen, como una sola fuente para todo lo que aparece en dos sitios. Claude escribe el código dentro de ese diseño."
- },
- "806d28bc3ac1": {
-  "en": "The website's translations, marked as AI-translated.",
-  "t": "Las traducciones de la web, marcadas como traducidas por IA."
- },
- "8472d2b3ddbc": {
-  "en": "<strong>Translations are AI-written.</strong> The website's translations are written by Claude ahead of time, and every translated page says so in a banner.",
-  "t": "<strong>Las traducciones las escribe la IA.</strong> Las traducciones de la web las escribe Claude por adelantado, y cada página traducida lo indica en un aviso."
  },
  "8edac4b5a79d": {
   "en": "The research, and the drafts of the white paper and the illustrator brief.",
@@ -122,6 +118,10 @@
  "f33f79b51035": {
   "en": "This project is built with an AI assistant, <strong>Claude</strong> (by Anthropic), working under the direction of Deovandski Skibinski Junior. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. It follows the same approach as the <a href=\"https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/AI-DISCLOSURE.md\">Vraki West March Campaign's disclosure</a>.",
   "t": "Este proyecto se hace con un asistente de IA, <strong>Claude</strong> (de Anthropic), que trabaja bajo la dirección de Deovandski Skibinski Junior. Esta página dice claramente qué partes son trabajo humano, qué partes escribió la IA y cómo encajan. Sigue el mismo enfoque que la declaración de la <a href=\"https://github.com/Deovandski/Vraki-West-March-Campaign-D-D/blob/main/AI-DISCLOSURE.md\">Vraki West March Campaign</a>."
+ },
+ "f4e6fe36b79f": {
+  "en": "The translations of the game and the website.",
+  "t": "Las traducciones del juego y de la web."
  },
  "fca77b7e3a12": {
   "en": "At a glance",

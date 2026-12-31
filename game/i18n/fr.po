@@ -1533,6 +1533,9 @@ msgstr "À %s, %d jours à partir du %s."
 msgid "At %s, on %s."
 msgstr "À %s, le %s."
 
+msgid "at dusk and at night"
+msgstr ""
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "Au crépuscule, les hauts-fonds de Baie de Freeish s’allument de petites étincelles jaunes : des Hotasols en quête d’amour. Chaque prédateur suit la lueur."
@@ -1573,7 +1576,7 @@ msgstr "À Waterfall, il prend le Chemin de la Falaise : gratuit, mais il faut e
 
 #. data/magazine.json: the magazine guide, page "On the road". Keep every {name} as it is: the game puts a number there
 msgid "At Waterfall the lift between the docks costs {lift} pearls. The Cliff Walk beside it is free, and going down is much kinder on the legs than going up."
-msgstr "À Waterfall, l’ascenseur entre les quais coûte {lift} Pearls. Le Chemin de la Falaise, juste à côté, est gratuit, et descendre est bien plus doux pour les jambes que monter."
+msgstr "À Waterfall, l’ascenseur entre les docks coûte {lift} Pearls. Le Chemin de la Falaise, juste à côté, est gratuit, et descendre est bien plus doux pour les jambes que monter."
 
 msgid "Automatic"
 msgstr "Automatique"
@@ -3978,6 +3981,10 @@ msgstr "Cachots"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Pendant la fête, un White Roundie est toujours sur ce rivage ; il mange plus de poissons et te rend la pareille plus souvent."
 
+#. data/magazine.json: the magazine guide, page "The fish of Vraki"
+msgid "Dusk"
+msgstr ""
+
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
 msgstr "Chaque cercle est une journée de route et une nuit : près d'un feu de camp, dans une auberge de route ou sous les étoiles. Les routes principales entre les royaumes sont moins chères et ont plus d'auberges. Il se passe des choses sur la route, bonnes et mauvaises. Le sens du danger te prévient. Fais demi-tour si tu changes d'avis."
 
@@ -4528,7 +4535,7 @@ msgstr "Paquet de Finger Cakes"
 
 #. data/magazine.json: the magazine guide, page "Six towns to see"
 msgid "Finger Cakes and shiny fish. One in four from the lower docks sparkles."
-msgstr "Des Finger Cakes et des poissons brillants. Un sur quatre, aux quais du bas, étincelle."
+msgstr "Des Finger Cakes et des poissons brillants. Un sur quatre, aux docks du bas, étincelle."
 
 #, c-format
 msgid "Finger Cakes: %d of %d"
@@ -4580,7 +4587,7 @@ msgstr "Le poisson est rare ici"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Fish at night, in fog or a storm. Not at Waterfall's lower docks, where there are none."
-msgstr "Pêche la nuit, dans le brouillard ou la tempête. Pas aux quais du bas de Waterfall, il n’y en a aucun."
+msgstr "Pêche la nuit, dans le brouillard ou la tempête. Pas aux docks du bas de Waterfall, il n’y en a aucun."
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Fish at Sanbi's docks by day. Sabala are quick to bite and easy to land."
@@ -4668,7 +4675,7 @@ msgstr "Pêche sous la neige avec du gel de Rakuja sur le moulinet."
 
 #. data/magazine.json: the magazine guide, page "The first week, step by step"
 msgid "Fish while you're in Waterfall. No Hash fish lives in Fost Run, so the water at the lower docks is safe."
-msgstr "Pêche pendant que tu es à Waterfall. Aucun poisson Hash ne vit dans le Courant de Fost, donc l’eau des quais du bas est sûre."
+msgstr "Pêche pendant que tu es à Waterfall. Aucun poisson Hash ne vit dans le Courant de Fost, donc l’eau des docks du bas est sûre."
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -7826,11 +7833,11 @@ msgstr "Baisse et mouline"
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Lower Docks"
-msgstr "Quais du bas"
+msgstr "Docks du bas"
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
-msgstr "Quais du bas"
+msgstr "Docks du bas"
 
 #. data/fish.json: luchuka.name
 #. data/magazine.json: the magazine guide, page "The fish of Vraki"
@@ -9728,8 +9735,8 @@ msgstr "Image enregistrée dans le dossier du jeu : %s"
 msgid "Picture saved."
 msgstr "Image enregistrée."
 
-msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "Épingle une quête pour la suivre : celles que tu suis s'affichent sur la carte du monde et pendant que tu pêches. Rien ici n'est obligatoire, et rien n'expire."
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and a quest with a last day says which."
+msgstr ""
 
 msgid "Pin as a quest"
 msgstr "Épingler comme quête"
@@ -14548,7 +14555,7 @@ msgstr "Deux pieds dans la terre"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Two good trips to Waterfall's lower docks."
-msgstr "Deux bonnes sorties aux quais du bas de Waterfall."
+msgstr "Deux bonnes sorties aux docks du bas de Waterfall."
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
@@ -14632,11 +14639,11 @@ msgstr "Remonte par la glace !"
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Upper Docks"
-msgstr "Quais du haut"
+msgstr "Docks du haut"
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Upper docks"
-msgstr "Quais du haut"
+msgstr "Docks du haut"
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
@@ -14892,15 +14899,15 @@ msgstr "Ambassade de Waterfall"
 
 #. data/spots.json: waterfall_lower.name
 msgid "Waterfall lower docks"
-msgstr "Quais du bas de Waterfall"
+msgstr "Docks du bas de Waterfall"
 
 #. data/spots.json: waterfall_upper.name
 msgid "Waterfall upper docks"
-msgstr "Quais du haut de Waterfall"
+msgstr "Docks du haut de Waterfall"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Waterfall's lower docks. One fish in four shines."
-msgstr "Les quais du bas de Waterfall. Un poisson sur quatre brille."
+msgstr "Les docks du bas de Waterfall. Un poisson sur quatre brille."
 
 #. data/intro_quests.json: steps.buy_cakes.text
 msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."

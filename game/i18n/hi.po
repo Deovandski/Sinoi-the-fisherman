@@ -1533,6 +1533,9 @@ msgstr "%s में, %d दिन, %s से।"
 msgid "At %s, on %s."
 msgstr "%s में, %s को।"
 
+msgid "at dusk and at night"
+msgstr ""
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "साँझ को फ़्रीइश खाड़ी के उथले पानी में छोटी पीली चिंगारियाँ जलती हैं: होटासोल साथी ढूँढ रही हैं। हर शिकारी रोशनी के पीछे आता है।"
@@ -3977,6 +3980,10 @@ msgstr "कालकोठरियाँ"
 
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "मेले के दौरान वहाँ के किनारे पर हमेशा एक व्हाइट राउंडी रहता है, वह ज़्यादा मछलियाँ खाता है और ज़्यादा बार बदले में कुछ देता है।"
+
+#. data/magazine.json: the magazine guide, page "The fish of Vraki"
+msgid "Dusk"
+msgstr ""
 
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
 msgstr "हर घेरा रास्ते का एक दिन और एक रात है: अलाव के पास, रास्ते की सराय में या तारों के नीचे। राज्यों के बीच की मुख्य सड़कें सस्ती हैं और उन पर ज़्यादा सराय हैं। रास्ते में अच्छी-बुरी बातें होती हैं। ख़तरे की भनक पहले से चेताती है। मन बदले तो वापस मुड़ें।"
@@ -7826,11 +7833,11 @@ msgstr "झुकाओ और लपेटो"
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Lower Docks"
-msgstr "निचला घाट"
+msgstr "निचले घाट"
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
-msgstr "निचला घाट"
+msgstr "निचले घाट"
 
 #. data/fish.json: luchuka.name
 #. data/magazine.json: the magazine guide, page "The fish of Vraki"
@@ -9728,8 +9735,8 @@ msgstr "तस्वीर गेम के फ़ोल्डर में स�
 msgid "Picture saved."
 msgstr "तस्वीर सेव हुई।"
 
-msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "खोज ट्रैक करने के लिए उसे पिन करो: जिन्हें तुम ट्रैक करते हो वे विश्व मानचित्र पर और मछली पकड़ते समय दिखते हैं। यहाँ कुछ भी ज़रूरी नहीं, और कुछ भी ख़त्म नहीं होता।"
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and a quest with a last day says which."
+msgstr ""
 
 msgid "Pin as a quest"
 msgstr "खोज के रूप में पिन करो"
@@ -14892,15 +14899,15 @@ msgstr "वॉटरफ़ॉल दूतावास"
 
 #. data/spots.json: waterfall_lower.name
 msgid "Waterfall lower docks"
-msgstr "वॉटरफ़ॉल निचला घाट"
+msgstr "वॉटरफ़ॉल के निचले घाट"
 
 #. data/spots.json: waterfall_upper.name
 msgid "Waterfall upper docks"
-msgstr "वॉटरफ़ॉल ऊपरी घाट"
+msgstr "वॉटरफ़ॉल के ऊपरी घाट"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Waterfall's lower docks. One fish in four shines."
-msgstr "वॉटरफ़ॉल का निचला घाट। हर चार में से एक मछली चमकती है।"
+msgstr "वॉटरफ़ॉल के निचले घाट। हर चार में से एक मछली चमकती है।"
 
 #. data/intro_quests.json: steps.buy_cakes.text
 msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."

@@ -56,7 +56,7 @@ func _fill() -> void:
 
 func _fill_list() -> void:
 	var n := Quests.tracked(_save).size()
-	add_child(UiParts.paragraph(tr("Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."), 7, Color("c0cbdc")))
+	add_child(UiParts.paragraph(tr("Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and a quest with a last day says which."), 7, Color("c0cbdc")))
 	var count := UiParts.small_label(GOLD if n > 0 else DIM)
 	count.text = tr("Tracking %d of %d") % [n, Quests.MAX_TRACKED]
 	var wide := ScreenFit.landscape(get_viewport_rect().size)

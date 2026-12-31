@@ -1533,6 +1533,9 @@ msgstr "En %s, %d días desde el %s."
 msgid "At %s, on %s."
 msgstr "En %s, el %s."
 
+msgid "at dusk and at night"
+msgstr ""
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "Al anochecer, los bajíos de Bahía de Freeish se encienden con chispas amarillas: Hotasols buscando pareja. Todo depredador sigue el brillo."
@@ -3978,6 +3981,10 @@ msgstr "Mazmorras"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "Durante el festival siempre hay un White Roundie en esa orilla, come más peces y te lo devuelve más a menudo."
 
+#. data/magazine.json: the magazine guide, page "The fish of Vraki"
+msgid "Dusk"
+msgstr ""
+
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
 msgstr "Cada círculo es un día de camino y una noche: junto a una hoguera, en una posada del camino o bajo las estrellas. Los caminos principales entre los reinos son más baratos y tienen más posadas. En el camino pasan cosas, buenas y malas. El sentido del peligro te avisa antes. Da la vuelta si cambias de idea."
 
@@ -4528,7 +4535,7 @@ msgstr "Paquete de Finger Cakes"
 
 #. data/magazine.json: the magazine guide, page "Six towns to see"
 msgid "Finger Cakes and shiny fish. One in four from the lower docks sparkles."
-msgstr "Finger Cakes y peces brillantes. Uno de cada cuatro de los muelles de abajo destella."
+msgstr "Finger Cakes y peces brillantes. Uno de cada cuatro de los muelles bajos destella."
 
 #, c-format
 msgid "Finger Cakes: %d of %d"
@@ -4580,7 +4587,7 @@ msgstr "Aquí el pescado escasea"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Fish at night, in fog or a storm. Not at Waterfall's lower docks, where there are none."
-msgstr "Pesca de noche, con niebla o tormenta. No en los muelles de abajo de Waterfall, donde no hay ninguno."
+msgstr "Pesca de noche, con niebla o tormenta. No en los muelles bajos de Waterfall, donde no hay ninguno."
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Fish at Sanbi's docks by day. Sabala are quick to bite and easy to land."
@@ -4668,7 +4675,7 @@ msgstr "Pesca en la nieve con gel de Rakuja en el carrete."
 
 #. data/magazine.json: the magazine guide, page "The first week, step by step"
 msgid "Fish while you're in Waterfall. No Hash fish lives in Fost Run, so the water at the lower docks is safe."
-msgstr "Pesca mientras estás en Waterfall. En la Corriente de Fost no vive ningún pez Hash, así que el agua de los muelles de abajo es segura."
+msgstr "Pesca mientras estás en Waterfall. En la Corriente de Fost no vive ningún pez Hash, así que el agua de los muelles bajos es segura."
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -7826,11 +7833,11 @@ msgstr "Baja y recoge"
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Lower Docks"
-msgstr "Muelles de abajo"
+msgstr "Muelles Bajos"
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
-msgstr "Muelles de abajo"
+msgstr "Muelles bajos"
 
 #. data/fish.json: luchuka.name
 #. data/magazine.json: the magazine guide, page "The fish of Vraki"
@@ -9728,8 +9735,8 @@ msgstr "Imagen guardada en la carpeta del juego: %s"
 msgid "Picture saved."
 msgstr "Imagen guardada."
 
-msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "Fija una misión para seguirla: las que sigues aparecen en el mapa del mundo y mientras pescas. Nada aquí es obligatorio, y nada caduca."
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and a quest with a last day says which."
+msgstr ""
 
 msgid "Pin as a quest"
 msgstr "Fijar como misión"
@@ -14548,7 +14555,7 @@ msgstr "Dos pies en la tierra"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Two good trips to Waterfall's lower docks."
-msgstr "Dos buenas salidas a los muelles de abajo de Waterfall."
+msgstr "Dos buenas salidas a los muelles bajos de Waterfall."
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
@@ -14632,11 +14639,11 @@ msgstr "¡Arriba, por el hielo!"
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Upper Docks"
-msgstr "Muelles de arriba"
+msgstr "Muelles Altos"
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Upper docks"
-msgstr "Muelles de arriba"
+msgstr "Muelles altos"
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
@@ -14892,15 +14899,15 @@ msgstr "Embajada de Waterfall"
 
 #. data/spots.json: waterfall_lower.name
 msgid "Waterfall lower docks"
-msgstr "Muelles de abajo de Waterfall"
+msgstr "Muelles bajos de Waterfall"
 
 #. data/spots.json: waterfall_upper.name
 msgid "Waterfall upper docks"
-msgstr "Muelles de arriba de Waterfall"
+msgstr "Muelles altos de Waterfall"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Waterfall's lower docks. One fish in four shines."
-msgstr "Los muelles de abajo de Waterfall. Uno de cada cuatro peces brilla."
+msgstr "Los muelles bajos de Waterfall. Uno de cada cuatro peces brilla."
 
 #. data/intro_quests.json: steps.buy_cakes.text
 msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."

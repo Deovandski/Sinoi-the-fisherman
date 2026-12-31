@@ -1529,6 +1529,9 @@ msgstr "%s、%d日間（%sから）。"
 msgid "At %s, on %s."
 msgstr "%s、%s。"
 
+msgid "at dusk and at night"
+msgstr ""
+
 #. data/fish.json: hotasol.lore
 msgid "At dusk the shallows of Freeish Bay light up with little yellow sparks: Hotasols looking for a date. Every predator follows the glow."
 msgstr "夕暮れ、フリーイッシュ湾の浅瀬に小さな黄色い火花が灯る。ホタソルの恋人探しだ。捕食者はみな光を追う。"
@@ -1569,7 +1572,7 @@ msgstr "ウォーターフォールでは崖の階段を行く。無料だが、
 
 #. data/magazine.json: the magazine guide, page "On the road". Keep every {name} as it is: the game puts a number there
 msgid "At Waterfall the lift between the docks costs {lift} pearls. The Cliff Walk beside it is free, and going down is much kinder on the legs than going up."
-msgstr "ウォーターフォールの波止場をつなぐ昇降機は{lift}パール。横の崖の階段は無料で、上るより下るほうがずっと足にやさしい。"
+msgstr "ウォーターフォールの上下の港をつなぐ昇降機は{lift}パール。横の崖の階段は無料で、上るより下るほうがずっと足にやさしい。"
 
 msgid "Automatic"
 msgstr "自動"
@@ -3934,6 +3937,10 @@ msgstr "ダンジョン"
 msgid "During the festival a White Roundie is always on the shore there, eats more fish, and pays you back more often."
 msgstr "祭りの間、そこの岸にはいつもホワイトラウンディーがいて、魚をたくさん食べ、お返しもよくくれる。"
 
+#. data/magazine.json: the magazine guide, page "The fish of Vraki"
+msgid "Dusk"
+msgstr ""
+
 msgid "Each circle is a day on the road and a night: by a campfire, at a road inn or under the stars. Main roads between the kingdoms are cheaper and have more inns. Things happen on the road, good and bad. Danger sense warns you ahead. Turn back if you change your mind."
 msgstr "丸ひとつが道中の一日と一晩：たき火のそば、街道の宿屋、または星空の下。王国どうしを結ぶ本街道は安くて宿屋も多い。道中では良いことも悪いことも起こる。危険察知が前もって知らせてくれる。気が変わったら引き返そう。"
 
@@ -4483,7 +4490,7 @@ msgstr "フィンガーケーキの包み"
 
 #. data/magazine.json: the magazine guide, page "Six towns to see"
 msgid "Finger Cakes and shiny fish. One in four from the lower docks sparkles."
-msgstr "フィンガーケーキと光る魚。下の波止場では4匹に1匹がきらめく。"
+msgstr "フィンガーケーキと光る魚。下の港では4匹に1匹がきらめく。"
 
 #, c-format
 msgid "Finger Cakes: %d of %d"
@@ -4535,7 +4542,7 @@ msgstr "ここでは魚が貴重"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Fish at night, in fog or a storm. Not at Waterfall's lower docks, where there are none."
-msgstr "夜、霧か嵐のときに釣ろう。ウォーターフォールの下の波止場には1匹もいないので、そこ以外で。"
+msgstr "夜、霧か嵐のときに釣ろう。ウォーターフォールの下の港には1匹もいないので、そこ以外で。"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Fish at Sanbi's docks by day. Sabala are quick to bite and easy to land."
@@ -4623,7 +4630,7 @@ msgstr "リールにラクジャのジェルをぬって雪の中で釣る。"
 
 #. data/magazine.json: the magazine guide, page "The first week, step by step"
 msgid "Fish while you're in Waterfall. No Hash fish lives in Fost Run, so the water at the lower docks is safe."
-msgstr "ウォーターフォールに着いたら釣りもしよう。フォスト川にハッシュの魚はいないので、下の波止場の水は安全だ。"
+msgstr "ウォーターフォールに着いたら釣りもしよう。フォスト川にハッシュの魚はいないので、下の港の水は安全だ。"
 
 #. data/road_events.json: guards_fishing: a choice (a button)
 msgid "Fish with them"
@@ -7772,11 +7779,11 @@ msgstr "下げて巻いて"
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Lower Docks"
-msgstr "下の波止場"
+msgstr "下の港"
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Lower docks"
-msgstr "下の波止場"
+msgstr "下の港"
 
 #. data/fish.json: luchuka.name
 #. data/magazine.json: the magazine guide, page "The fish of Vraki"
@@ -9669,8 +9676,8 @@ msgstr "写真をゲームのフォルダに保存した：%s"
 msgid "Picture saved."
 msgstr "写真を保存した。"
 
-msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and nothing runs out."
-msgstr "クエストをピン留めして追跡：追跡中のものはワールドマップと釣りの画面に表示される。必須のものはなく、期限もない。"
+msgid "Pin a quest to track it: the ones you track show on the world map and while you fish. Nothing here is required, and a quest with a last day says which."
+msgstr ""
 
 msgid "Pin as a quest"
 msgstr "クエストにピン留め"
@@ -14480,7 +14487,7 @@ msgstr "地面から二本の足"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Two good trips to Waterfall's lower docks."
-msgstr "ウォーターフォールの下の波止場で、いい釣りを2回。"
+msgstr "ウォーターフォールの下の港で、いい釣りを2回。"
 
 #. data/fish.json: zanfuku.lore
 msgid "Two huge glassy eyes stare back like an owl's. Mountain folk fish it at night, through the ice in winter. The best fried fish there is."
@@ -14564,11 +14571,11 @@ msgstr "氷を抜けて上へ！"
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Upper Docks"
-msgstr "上の波止場"
+msgstr "上の港"
 
 #. data/places.json: Waterfall.fishing name (a place in the World Lore: write it as the glossary does)
 msgid "Upper docks"
-msgstr "上の波止場"
+msgstr "上の港"
 
 #. data/road_lines.json: Sinoi mumbles on the road (start). It means: Up and off. Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Up’n’off’"
@@ -14824,15 +14831,15 @@ msgstr "ウォーターフォール大使館"
 
 #. data/spots.json: waterfall_lower.name
 msgid "Waterfall lower docks"
-msgstr "ウォーターフォールの下の波止場"
+msgstr "ウォーターフォールの下の港"
 
 #. data/spots.json: waterfall_upper.name
 msgid "Waterfall upper docks"
-msgstr "ウォーターフォールの上の波止場"
+msgstr "ウォーターフォールの上の港"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Fishing"
 msgid "Waterfall's lower docks. One fish in four shines."
-msgstr "ウォーターフォールの下の波止場。4匹に1匹が光る。"
+msgstr "ウォーターフォールの下の港。4匹に1匹が光る。"
 
 #. data/intro_quests.json: steps.buy_cakes.text
 msgid "Waterfall's restaurant sells Finger Cakes. Carry 10 in your backpack."

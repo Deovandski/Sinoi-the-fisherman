@@ -237,11 +237,11 @@ static func forecast(save: Dictionary, place: String) -> Array:
 
 
 ## Sensed fish that bite at `place` in `kind` water (any kind if ""), by time:
-## {"day": [fish...], "night": [fish...]}. Only where they live: the fish
+## {"day": [fish...], "dusk": [fish...], "night": [fish...]}. Only where they live: the fish
 ## only also found there, fewer, are left out, like the map's chips (#996),
 ## unless `also`.
 static func sense_at(save: Dictionary, place: String, kind := "", also := false) -> Dictionary:
-	var out := {"day": [], "night": []}
+	var out := {"day": [], "dusk": [], "night": []}
 	var kinds: Array = []
 	for f in Travel.fishing(place):
 		if kind == "" or f.kind == kind:
@@ -262,7 +262,11 @@ static func describe(fish: Dictionary) -> String:
 	for w in fish.get("waters", []):
 		waters.append(Travel.kind_name(str(w)))
 	var times: Array = fish.get("times", ["day", "night"])
-	var when := TranslationServer.translate("day and night") if times.size() > 1 else (TranslationServer.translate("by day") if times.has("day") else TranslationServer.translate("at night"))
+	var when := TranslationServer.translate("at night")
+	if times.has("day"):
+		when = TranslationServer.translate("day and night") if times.has("night") else TranslationServer.translate("by day")
+	elif times.has("dusk"):
+		when = TranslationServer.translate("at dusk and at night")
 	var text := "%s, %s" % [", ".join(waters), when]
 	var places: Array = fish.get("places", [])
 	if not places.is_empty():

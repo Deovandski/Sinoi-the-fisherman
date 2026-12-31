@@ -26,7 +26,7 @@ DATA = GAME / "data"
 PARTS = ROOT / "tools/site_parts"
 PICTURES = "img/fish"   # under site/
 KINDS = {"shore": "Shore", "lake": "Lake", "river": "River", "ocean": "Ocean"}
-TIMES = {"day": "Day", "night": "Night"}
+TIMES = {"day": "Day", "dusk": "Dusk", "night": "Night"}
 SEASONS = ["spring", "summer", "fall", "winter"]
 
 
@@ -275,7 +275,7 @@ def _fish_card(f: dict, w: dict) -> list:
         out.append(f'    <p class="fg-lore">{_e(f["lore"])}</p>')
     out.append('    <dl class="fg-facts">')
     out += [f'      <dt>{_e(w["water"])}</dt>', f'      <dd>{_chips([KINDS[k] for k in f.get("waters", [])])}</dd>',
-            f'      <dt>{_e(w["when"])}</dt>', f'      <dd>{_chips([TIMES[t] for t in ("day", "night") if t in f.get("times", [])])}</dd>',
+            f'      <dt>{_e(w["when"])}</dt>', f'      <dd>{_chips([TIMES[t] for t in TIMES if t in f.get("times", [])])}</dd>',
             f'      <dt>{_e(w["where"])}</dt>']
     if f.get("places") or f.get("habitat"):
         out.append(f'      <dd>{_chips([pl["name"] for pl in lives_in(f)])}</dd>')
