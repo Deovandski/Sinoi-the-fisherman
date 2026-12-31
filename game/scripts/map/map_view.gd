@@ -19,6 +19,9 @@ extends Control
 ## illustrator's map can be any size.
 
 signal picked(id: String)
+## Zoomed in by hand with nothing closer left to see, on the town he's in
+## (#1174): the screen goes into it.
+signal town_zoomed
 ## A fish chip under a place's name was tapped (#785).
 signal fish_picked(place: String, fish: String)
 ## A mark on a circle was tapped (Dev Mode's odds): its index in `marks`.
@@ -161,6 +164,7 @@ const ARROW := 4.0              # an arrow's length from its middle to its tip
 ## what fills the view, `fills`) and
 ## MAX_ZOOM times the art.
 const MAX_ZOOM := 2.0
+const TOWN_REACH := 60.0   # how near his town a zoom in goes into it, in screen pixels
 const CLOSEST := 3.0         # aim()'s, for a corner like Sunland's: the art is still sharp there
 const STEP := 1.25           # one press of + or -, one wheel notch is a third of it
 var zoom_buttons := true:
@@ -481,13 +485,38 @@ func zoom_by(factor: float, pivot := Vector2(-1, -1)) -> void:
 	_stop_glide()
 	var z := clampf(zoom * factor, min_zoom(), maxf(MAX_ZOOM, zoom))
 	if is_equal_approx(z, zoom):
+		_push_in(factor, pivot)
 		return
+	_pushed = 1.0
 	var spot := (pivot - offset) / zoom
 	zoom = z
 	base_zoom = z
 	offset = pivot - spot * z
 	_clamp()
 	last_drag_ms = Time.get_ticks_msec()   # like a pan: a back gesture now isn't a back
+
+
+var _pushed := 1.0   # how much he has zoomed in past the closest the map goes
+
+
+## Zooming in further than the map goes: a whole step of it over the town he's
+## in goes into the town (Deovandski, #1174). Another town has to be reached first.
+func _push_in(factor: float, pivot: Vector2) -> void:
+	if factor <= 1.0 or here == "" or screen_pos(here).distance_to(pivot) > TOWN_REACH or _nearest(pivot) != here:
+		_pushed = 1.0
+		return
+	_pushed *= factor
+	if _pushed >= STEP - 0.001:
+		_pushed = 1.0
+		town_zoomed.emit()
+
+
+func _nearest(at: Vector2) -> String:
+	var best := ""
+	for p in Travel.places():
+		if best == "" or screen_pos(str(p.id)).distance_to(at) < screen_pos(best).distance_to(at):
+			best = str(p.id)
+	return best
 
 
 ## Moves the map by `d` screen pixels (a controller's right stick, issue #560).

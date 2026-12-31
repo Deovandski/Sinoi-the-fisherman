@@ -320,6 +320,12 @@ msgstr "포웨이 경비병이 다음 여정에 함께해요. 어디로 가든�
 msgid "A Forway notice"
 msgstr "포웨이의 통지"
 
+msgid "A Forway official brought it by hand, and told the sharks that Sinoi has it."
+msgstr ""
+
+msgid "A Forway official hands Sinoi a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr ""
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "포웨이 순찰대"
@@ -4104,6 +4110,10 @@ msgstr "엔드 호수 컵"
 msgid "End Lake in Forway is a sewage lake, and nearly everything on the line there is junk. It's also the best place in Vraki to pull up treasure."
 msgstr "포웨이의 엔드 호수는 하수 호수라 걸리는 게 거의 다 잡동사니예요. 하지만 보물을 건져 올리기에는 브라키에서 가장 좋은 곳이기도 해요."
 
+#. data/places.json: Forway.fishing energy_about (what this water does to him)
+msgid "End Lake stinks: Sinoi tires faster here."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "End Lake, in Forway. You won't wait long."
 msgstr "포웨이의 엔드 호수. 오래 안 기다려도 돼요."
@@ -6326,6 +6336,10 @@ msgstr "마지막 선물이 %d일 전에 도착했어요."
 
 msgid "Her last gift reached her today."
 msgstr "마지막 선물은 오늘 받았어요."
+
+#, c-format
+msgid "Her letter waited at an embassy until it was too late. The %s never came, and Itanema is sad."
+msgstr ""
 
 #. data/road_events.json: wood_people: a choice (a button)
 msgid "Herd them to the stone"
@@ -8648,6 +8662,9 @@ msgstr "시장이 없어요. 크루로들은 물물교환을 해요: 먹물과 �
 msgid "No other shark's debt to take over."
 msgstr "떠안을 다른 사채업자 빚이 없어요."
 
+msgid "\"No pearl, no letter! Forway is NOT a charity!\""
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "아직 사진이 없어요. 일지의 물고기 페이지에서 카메라로 한 장 찍어 보세요."
 
@@ -9453,6 +9470,9 @@ msgstr "꾸러미를 전했어요"
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
 msgstr "양피지 지도"
+
+msgid "Past Bahyum"
+msgstr ""
 
 msgid "Paste save"
 msgstr "세이브 붙여넣기"
@@ -13337,6 +13357,10 @@ msgstr "왕국의 재단사들이 게임을 꾸며 줘요: 볼로 사는 새 모
 msgid "The Kumurso Glow only comes up at Flatland. The leather bag is the rarest."
 msgstr "쿠무르소의 빛은 플랫랜드에서만 올라와요. 가죽 주머니가 가장 귀해요."
 
+#. data/places.json: Endlessboil.fishing energy_about (what this water does to him)
+msgid "The lake boils: Sinoi tires twice as fast here."
+msgstr ""
+
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "마지막 펄까지 갚았어요. 배지는 깨끗해졌고 대사관들도 다시 그를 받아 주지만, 포웨이는 다시는 빌려주지 않아요."
 
@@ -13349,6 +13373,14 @@ msgstr "지도자들의 방"
 
 msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
 msgstr "전설 중의 전설. 물고기들이 제 몫을 지키는 한, 산비 어부들과의 약속은 아직 유효하다."
+
+#, c-format
+msgid "The letter costs %s."
+msgstr ""
+
+#, c-format
+msgid "The letter to Forway costs %s."
+msgstr ""
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -13422,6 +13454,9 @@ msgstr "상인들의 제안"
 
 msgid "The month ended first. She has new requests now."
 msgstr "달이 먼저 끝났어요. 이제 새 의뢰가 있어요."
+
+msgid "The Moody Castle is calm today, so this road goes right past it. Sinoi won't stop there."
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "The fishing calendar"
 msgid "The most fish in the day wins."
@@ -13719,6 +13754,10 @@ msgstr "고수탐 씨앗을 둘러싼 하얀 과육. 조심히 까면 바닐라�
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "모든 등장인물이 당신에게 고개 숙여 인사해요. #HusbandOutWorld 시리즈 속 시노이보다 훨씬 잘했어요."
+
+#, c-format
+msgid "The Winga costs %s more."
+msgstr ""
 
 #. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
 msgid "The Wood People (bandits)"

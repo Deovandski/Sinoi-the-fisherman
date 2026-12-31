@@ -41,7 +41,7 @@ static func config() -> Dictionary:
 
 
 static func new_loans() -> Dictionary:
-	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "threatened": 0, "contacted": [], "pleas": {}, "asked": {}, "bought": {}, "deals": 0, "first_deal": 0, "united": ""}
+	return {"forway": {}, "sharks": {}, "hidden_until": 0, "evasion": 0, "threatened": 0, "threat_letter": {}, "contacted": [], "pleas": {}, "asked": {}, "bought": {}, "deals": 0, "first_deal": 0, "united": ""}
 
 
 static func loans(save: Dictionary) -> Dictionary:
@@ -259,6 +259,7 @@ static func pay_shark(save: Dictionary, region: String, amount := -1) -> int:
 			loans(save).evasion = 0
 			# Every shark paid: the threat is over (issue #274).
 			loans(save).threatened = 0
+			loans(save).threat_letter = {}
 		Achievements.count(save, "shark_repaid")
 	return pay
 
@@ -322,6 +323,8 @@ static func plea_blocked(save: Dictionary, region: String, place: String) -> Str
 		return TranslationServer.translate("His Winga mail is on its way.")
 	if not has_embassy(place):
 		return TranslationServer.translate("Winga mail goes from a Forway embassy.")
+	if not Winga.can_pay(save):
+		return Winga.no_pearl_text()   # 1 pearl a letter (#1173)
 	return ""
 
 
@@ -356,6 +359,7 @@ static func yes_chance(save: Dictionary, region: String) -> float:
 static func send_plea(save: Dictionary, region: String, place: String) -> Dictionary:
 	if plea_blocked(save, region, place) != "":
 		return {}
+	Winga.pay(save)
 	var day := int(save.play.get("day", 1))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = ("plea|%d|%s|%d" % [day, region, times_asked(save, region)]).hash()
@@ -707,7 +711,7 @@ static func borrow_to_pay(save: Dictionary) -> int:
 
 ## Each night (Trip.sleep, after the day has moved on): interest on what's
 ## owed, the days late, and the sharks' roll. Returns "" for a quiet night,
-## "threat" if the sharks threatened Itanema tonight, or "lost" if the days to
+## "threat" if he got the sharks' threat against Itanema tonight, or "lost" if the days to
 ## pay ran out (game over). `roll` is the dice (0..1); tests pass their own.
 static func overnight(save: Dictionary, roll := -1.0) -> String:
 	var l := loans(save)
@@ -726,13 +730,34 @@ static func overnight(save: Dictionary, roll := -1.0) -> String:
 		return ""
 	if threatened(save):
 		return "lost" if threat_days_left(save) < 0 else ""
+	if threat_waits(save):   # sent, and he hasn't got it yet: no more rolls, no days counted
+		return "threat" if pick_up_threat(save) else ""
 	var chance := roll_chance(save)
 	if chance > 0.0:
 		var dice := roll if roll >= 0.0 else night_dice(int(save.play.get("day", 1)))
 		if dice < chance:
-			l.threatened = int(save.play.get("day", 1))
-			return "threat"
+			l.threat_letter = {"arrives": int(save.play.get("day", 1))}
+			return "threat" if pick_up_threat(save) else ""
 	return ""
+
+
+## The sharks have written, and the letter waits for him (#1176; Deovandski:
+## "Make it official that sinoi has to receive the letter").
+static func threat_waits(save: Dictionary) -> bool:
+	return not (loans(save).get("threat_letter", {}) as Dictionary).is_empty()
+
+
+## Hands him the sharks' threat, at an embassy or by a Forway official
+## (LettersToSinoi.served). His days to pay count from now. Returns whether
+## he got it.
+static func pick_up_threat(save: Dictionary) -> bool:
+	var how := LettersToSinoi.served(save, loans(save).get("threat_letter", {}))
+	if how == "":
+		return false
+	loans(save).threat_letter = {}
+	loans(save).threatened = int(save.play.get("day", 1))
+	loans(save).threat_by_hand = how == "hand"
+	return true
 
 
 ## The sharks' dice for the night of `day` (0..1), the same in every game:

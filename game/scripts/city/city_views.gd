@@ -55,6 +55,13 @@ static func points_data() -> Dictionary:
 	return _points
 
 
+## The light of a town's streets by night (#1173): white Fost stone, or fire
+## where they burn torches.
+static func lamp_colour(place: String) -> Color:
+	var lamps: Dictionary = points_data().get("lamps", {})
+	return Color(str(lamps.get("fire_colour" if (lamps.get("fire", []) as Array).has(place) else "colour", "f4fbff")))
+
+
 static func of(view: String) -> Dictionary:
 	return data().get("places", {}).get(view, data().get("views", {}).get(view, {}))
 

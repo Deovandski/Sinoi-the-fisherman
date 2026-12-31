@@ -320,6 +320,12 @@ msgstr "Một lính gác Forway đi cùng cậu chuyến tới, đi đâu cũng 
 msgid "A Forway notice"
 msgstr "Thông báo của Forway"
 
+msgid "A Forway official brought it by hand, and told the sharks that Sinoi has it."
+msgstr ""
+
+msgid "A Forway official hands Sinoi a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr ""
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "Đội tuần tra Forway"
@@ -4104,6 +4110,10 @@ msgstr "Cúp End Lake"
 msgid "End Lake in Forway is a sewage lake, and nearly everything on the line there is junk. It's also the best place in Vraki to pull up treasure."
 msgstr "End Lake ở Forway là hồ nước thải, và gần như mọi thứ mắc câu ở đó đều là rác. Đó cũng là nơi tốt nhất Vraki để kéo lên kho báu."
 
+#. data/places.json: Forway.fishing energy_about (what this water does to him)
+msgid "End Lake stinks: Sinoi tires faster here."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "End Lake, in Forway. You won't wait long."
 msgstr "End Lake, ở Forway. Bạn sẽ không phải chờ lâu."
@@ -6326,6 +6336,10 @@ msgstr "Món quà cuối cùng đến với bé %d ngày trước."
 
 msgid "Her last gift reached her today."
 msgstr "Món quà gần nhất đã đến tay bé hôm nay."
+
+#, c-format
+msgid "Her letter waited at an embassy until it was too late. The %s never came, and Itanema is sad."
+msgstr ""
 
 #. data/road_events.json: wood_people: a choice (a button)
 msgid "Herd them to the stone"
@@ -8648,6 +8662,9 @@ msgstr "Ở đây không có chợ. Người Cruro đổi chác: mực, lông v�
 msgid "No other shark's debt to take over."
 msgstr "Không có nợ của kẻ cho vay nào khác để gánh thay."
 
+msgid "\"No pearl, no letter! Forway is NOT a charity!\""
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "Chưa có ảnh nào. Chụp một tấm từ trang của một con cá trong Nhật ký, bằng máy ảnh."
 
@@ -9453,6 +9470,9 @@ msgstr "Đã giao gói hàng"
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
 msgstr "Bản đồ giấy da"
+
+msgid "Past Bahyum"
+msgstr ""
 
 msgid "Paste save"
 msgstr "Dán bản lưu"
@@ -13337,6 +13357,10 @@ msgstr "Thợ may của vương quốc thay áo cho trò chơi: diện mạo m�
 msgid "The Kumurso Glow only comes up at Flatland. The leather bag is the rarest."
 msgstr "Ánh sáng Kumurso chỉ nổi lên ở Flatland. Túi da là món hiếm nhất."
 
+#. data/places.json: Endlessboil.fishing energy_about (what this water does to him)
+msgid "The lake boils: Sinoi tires twice as fast here."
+msgstr ""
+
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "Bi Pearl cuối cùng đã trả xong. Huy hiệu của anh đã sạch và các đại sứ quán lại phục vụ anh, nhưng Forway sẽ không cho anh vay nữa."
 
@@ -13349,6 +13373,14 @@ msgstr "Phòng của các Lãnh đạo"
 
 msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
 msgstr "Huyền thoại của các huyền thoại. Giao ước của nó với ngư dân Sanbi vẫn còn, miễn là cá giữ phần của mình."
+
+#, c-format
+msgid "The letter costs %s."
+msgstr ""
+
+#, c-format
+msgid "The letter to Forway costs %s."
+msgstr ""
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -13422,6 +13454,9 @@ msgstr "Lời mời của thương nhân"
 
 msgid "The month ended first. She has new requests now."
 msgstr "Tháng đã hết trước. Giờ cô ấy có yêu cầu mới."
+
+msgid "The Moody Castle is calm today, so this road goes right past it. Sinoi won't stop there."
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "The fishing calendar"
 msgid "The most fish in the day wins."
@@ -13719,6 +13754,10 @@ msgstr "Phần thịt trắng quanh hạt Gosutam, mở cẩn thận: ngọt nh�
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Cả dàn nhân vật cúi chào bạn. Bạn đã làm tốt hơn Sinoi trong bộ truyện #HusbandOutWorld rất nhiều."
+
+#, c-format
+msgid "The Winga costs %s more."
+msgstr ""
 
 #. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
 msgid "The Wood People (bandits)"

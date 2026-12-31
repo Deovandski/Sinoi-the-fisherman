@@ -114,26 +114,24 @@ static func check(save: Dictionary) -> String:
 	if kind == "":
 		f.erase("letter")   # Forway's crosscheck: nothing to send any more
 		return ""
-	var day := int(save.play.get("day", 1))
 	var letter: Dictionary = f.get("letter", {})
-	# If the debt is called in while the warning still flies, the warning lands
-	# first, and only then do the guards leave: he always has time to pay
-	# something, however long the lore's Wingas take (issue #1153).
-	var warned := false
-	if kind == "default" and str(letter.get("kind", "")) == "warning":
-		if day < int(letter.arrives):
+	# A warning is read before anything else is written, so he always has time
+	# to pay something, however long the lore's Wingas take (issue #1153) or he
+	# stays away from the embassies (#1176).
+	var got := ""
+	if str(letter.get("kind", "")) == "warning":
+		if not _hand_over(save):
 			return ""
-		warned = _hand_over(save)
-	if letter.is_empty() or str(letter.get("kind", "")) != kind:   # written at night, so it makes the new day's Wingas
-		letter = {"kind": kind, "arrives": day + Winga.days("Forway", str(save.get("location", "Forway")))}
+		got = "warning"
+		letter = {}
+	kind = _kind(save)
+	if kind == "":
+		return got
+	if letter.is_empty() or not _holds(save):   # written at night, so it makes the new day's Wingas
+		letter = {"kind": kind, "arrives": int(save.play.get("day", 1)) + Winga.days("Forway", str(save.get("location", "Forway")))}
 		f.letter = letter
-	if day < int(letter.arrives):
-		return "warning" if warned else ""   # the Winga is on its way
-	if kind == "default":   # the guards go wherever he is; only paper waits (issue #1148)
-		f.erase("letter")
-		call_in(save)
-		return "default"
-	return "warning" if pick_up(save) else ""
+	var last := str(letter.kind)
+	return last if got == "" and _hand_over(save) else got
 
 
 ## What Forway has to tell him about the loan: "warning", "default" or "".
@@ -149,25 +147,40 @@ static func _kind(save: Dictionary) -> String:
 	return ""
 
 
-## Forway's warning has landed and still holds.
-static func warning_landed(save: Dictionary) -> bool:
+## What the letter says is still so: the guards' only while the debt is that
+## far gone (he may have paid something since), the warning while he's behind.
+static func _holds(save: Dictionary) -> bool:
+	var now := _kind(save)
+	return now != "" and (now == "default" or str(letter(save).get("kind", "")) == "warning")
+
+
+## A letter of Forway's has landed and still holds.
+static func landed(save: Dictionary) -> bool:
 	var l := letter(save)
-	return str(l.get("kind", "")) == "warning" and int(save.play.get("day", 1)) >= int(l.get("arrives", 0)) and not in_default(save) and _kind(save) == "warning"
+	return not l.is_empty() and int(save.play.get("day", 1)) >= int(l.get("arrives", 0)) and not in_default(save) and _holds(save)
 
 
-## Hands him Forway's warning, if one has landed and he's in a town with an
+## Hands him Forway's letter, if one has landed and he's in a town with an
 ## embassy; elsewhere it waits there (issue #1148).
 static func pick_up(save: Dictionary) -> bool:
-	return warning_landed(save) and _hand_over(save)
+	return landed(save) and _hand_over(save)
 
 
+## Gives him the letter that's there, at an embassy or by an official
+## (LettersToSinoi.served): the warning, or the one the guards come with.
 static func _hand_over(save: Dictionary) -> bool:
-	if not LettersToSinoi.can_get(save):
+	var how := LettersToSinoi.served(save, letter(save))
+	if how == "":
 		return false
 	var f := _forway(save)
+	var kind := str(letter(save).kind)
 	f.erase("letter")
-	f.warned_day = int(save.play.get("day", 1))
-	Loans.loans(save)["forway_notice"] = "warning"
+	if kind == "default":
+		call_in(save)
+	else:
+		f.warned_day = int(save.play.get("day", 1))
+		Loans.loans(save)["forway_notice"] = "warning"
+	Loans.loans(save)["forway_by_hand"] = how == "hand"
 	return true
 
 

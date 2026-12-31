@@ -12,6 +12,8 @@
 		"'danger': once a shark loan is late, its score is the overdue debt / 'per_pearls_owed' + days late x 'per_day_late' + evasion x 'per_evasion'; 'medium' and 'high' are the score's thresholds, and each night the sharks may threaten Itanema with the level's 'roll' chance.",
 		"Rates by region came from Deovandski (7%+); since issue #429 they're lower for a 30-day loan (Claude's pick); the rest is Claude's first guess.",
 		"'threat' (issue #274, option B; Deovandski, 2026-12-04: 'Love the B'; it was issue #152's taking): the sharks' roll sends a threat against Itanema, and Sinoi has 'days' days to pay every shark loan (Deovandski: 10).",
+		"The 10 days count from the day he gets the letter (issue #1176; Deovandski, 2026-12-31: \"Make it official that sinoi has to receive the letter (Forway officials can be paid to deliver the letter and the sender is notified.)\"): he picks it up in a town with an embassy.",
+		"'letters' › 'by_hand_after': the days the sharks and Forway let theirs wait before they pay a Forway official, who then takes a day a circle from that embassy to him (Claude's first guess).",
 		"Paid, the threat is over; not paid, it's game over, and the ending tells the World Lore's story (the sharks took her closer to 1025 A.G.).",
 		"While they threaten there are no more rolls, no shark loans and no Fake Skin, and a Forway embassy lends him what he's short if he has no Forway loan yet.",
 		"'plea' (issue #399; Deovandski, 2026-12-06: 'Loan sharks will be tolerant in the start but the debt will increase more'): from a Forway embassy Sinoi can send a shark he has borrowed from a drawing asking for more time, by Winga mail.",
@@ -103,5 +105,8 @@
 	},
 	"threat": {
 		"days": 10
+	},
+	"letters": {
+		"by_hand_after": 3
 	}
 }

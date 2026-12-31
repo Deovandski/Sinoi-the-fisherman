@@ -320,6 +320,12 @@ msgstr "一名福威卫兵陪你走下一趟路，去哪都行。布卢沃增斯
 msgid "A Forway notice"
 msgstr "福威的通知"
 
+msgid "A Forway official brought it by hand, and told the sharks that Sinoi has it."
+msgstr ""
+
+msgid "A Forway official hands Sinoi a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr ""
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "福威巡逻队"
@@ -4104,6 +4110,10 @@ msgstr "恩德湖杯"
 msgid "End Lake in Forway is a sewage lake, and nearly everything on the line there is junk. It's also the best place in Vraki to pull up treasure."
 msgstr "福威的恩德湖是个污水湖，那里上钩的几乎都是垃圾。不过全弗拉基要捞宝物，也数那里最好。"
 
+#. data/places.json: Forway.fishing energy_about (what this water does to him)
+msgid "End Lake stinks: Sinoi tires faster here."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "End Lake, in Forway. You won't wait long."
 msgstr "福威的恩德湖。用不着等多久。"
@@ -6326,6 +6336,10 @@ msgstr "她上次收到礼物是 %d 天前。"
 
 msgid "Her last gift reached her today."
 msgstr "她今天收到了最近的一份礼物。"
+
+#, c-format
+msgid "Her letter waited at an embassy until it was too late. The %s never came, and Itanema is sad."
+msgstr ""
 
 #. data/road_events.json: wood_people: a choice (a button)
 msgid "Herd them to the stone"
@@ -8648,6 +8662,9 @@ msgstr "这里没有市场。克鲁罗人以物易物：用墨、羽毛和亮闪
 msgid "No other shark's debt to take over."
 msgstr "没有别的放贷人的债可以接手。"
 
+msgid "\"No pearl, no letter! Forway is NOT a charity!\""
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "还没有照片。在日志里鱼的页面用相机拍一张。"
 
@@ -9453,6 +9470,9 @@ msgstr "包裹已送达"
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
 msgstr "羊皮纸地图"
+
+msgid "Past Bahyum"
+msgstr ""
 
 msgid "Paste save"
 msgstr "粘贴存档"
@@ -13337,6 +13357,10 @@ msgstr "王国的裁缝为游戏换装：用球买新样式，给按钮和小游
 msgid "The Kumurso Glow only comes up at Flatland. The leather bag is the rarest."
 msgstr "库穆尔索微光只在弗拉特兰出现。皮袋最稀有。"
 
+#. data/places.json: Endlessboil.fishing energy_about (what this water does to him)
+msgid "The lake boils: Sinoi tires twice as fast here."
+msgstr ""
+
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "最后一枚珀尔还清了。他的身份牌清白了，各大使馆又为他服务，但福威不会再借钱给他了。"
 
@@ -13349,6 +13373,14 @@ msgstr "领袖们的房间"
 
 msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
 msgstr "传说中的传说。只要鱼守住自己那份约定，它和桑比渔民的约定就仍然有效。"
+
+#, c-format
+msgid "The letter costs %s."
+msgstr ""
+
+#, c-format
+msgid "The letter to Forway costs %s."
+msgstr ""
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -13422,6 +13454,9 @@ msgstr "商人的提议"
 
 msgid "The month ended first. She has new requests now."
 msgstr "月底先到了。她现在有新的委托了。"
+
+msgid "The Moody Castle is calm today, so this road goes right past it. Sinoi won't stop there."
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "The fishing calendar"
 msgid "The most fish in the day wins."
@@ -13719,6 +13754,10 @@ msgstr "戈斯塔姆种子周围的白色果肉，小心打开：甜甜的，像
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "全体角色向你鞠躬。你比 #HusbandOutWorld 系列里的西诺伊做得好多了。"
+
+#, c-format
+msgid "The Winga costs %s more."
+msgstr ""
 
 #. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
 msgid "The Wood People (bandits)"

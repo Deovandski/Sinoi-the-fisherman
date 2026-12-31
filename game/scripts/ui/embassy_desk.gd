@@ -390,6 +390,14 @@ func _banking() -> void:
 				row.add_child(_wide(Money.button(tr("Take out %s"), [int(amount)], _take_out.bind(int(amount)), 7)))
 		row.add_child(_wide(Money.button(tr("Take out all: %s"), [stored], _take_out.bind(-1), 7)))
 		_box.add_child(row)
+		if not Bank.can_ask(_save, _place):
+			for b in row.get_children():
+				(b as Button).disabled = true
+			_box.add_child(_label(Winga.no_pearl_text(), 7, Color("e43b44")))
+		elif Bank.flies(_place):
+			var post := Money.text(tr("The letter to Forway costs %s."), [Winga.price()], 7, Color("c0cbdc"))
+			post.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			_box.add_child(post)
 	# What's on its way here, what's ready, and what waits at other embassies.
 	var today := int(_save.play.get("day", 1))
 	var ready := Bank.ready_at(_save, _place)

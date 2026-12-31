@@ -320,6 +320,12 @@ msgstr "Un garde de Forway t'accompagne lors de ton prochain voyage, où que tu 
 msgid "A Forway notice"
 msgstr "Un avis de Forway"
 
+msgid "A Forway official brought it by hand, and told the sharks that Sinoi has it."
+msgstr ""
+
+msgid "A Forway official hands Sinoi a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr ""
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "Une patrouille de Forway"
@@ -4148,6 +4154,10 @@ msgstr "Coupe du End Lake"
 msgid "End Lake in Forway is a sewage lake, and nearly everything on the line there is junk. It's also the best place in Vraki to pull up treasure."
 msgstr "End Lake, à Forway, est un lac d’égout, et presque tout ce qui vient au bout de la ligne y est un déchet. C’est aussi le meilleur endroit de Vraki pour remonter des trésors."
 
+#. data/places.json: Forway.fishing energy_about (what this water does to him)
+msgid "End Lake stinks: Sinoi tires faster here."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "End Lake, in Forway. You won't wait long."
 msgstr "End Lake, à Forway. Tu n’attendras pas longtemps."
@@ -6378,6 +6388,10 @@ msgstr "Son dernier cadeau lui est arrivé il y a %d jours."
 
 msgid "Her last gift reached her today."
 msgstr "Son dernier cadeau lui est arrivé aujourd'hui."
+
+#, c-format
+msgid "Her letter waited at an embassy until it was too late. The %s never came, and Itanema is sad."
+msgstr ""
 
 #. data/road_events.json: wood_people: a choice (a button)
 msgid "Herd them to the stone"
@@ -8702,6 +8716,9 @@ msgstr "Pas de marché ici. Les Cruros font du troc : de l’encre, des plumes e
 msgid "No other shark's debt to take over."
 msgstr "Aucune dette envers un autre usurier à reprendre."
 
+msgid "\"No pearl, no letter! Forway is NOT a charity!\""
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "Pas encore de photos. Prends-en une depuis la page d'un poisson dans le Journal, avec l'appareil."
 
@@ -9510,6 +9527,9 @@ msgstr "Colis livré"
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
 msgstr "Carte sur parchemin"
+
+msgid "Past Bahyum"
+msgstr ""
 
 msgid "Paste save"
 msgstr "Coller une sauvegarde"
@@ -13404,6 +13424,10 @@ msgstr "Les tailleurs du royaume habillent le jeu : de nouveaux looks payés en 
 msgid "The Kumurso Glow only comes up at Flatland. The leather bag is the rarest."
 msgstr "La Lueur de Kumurso ne remonte qu’à Flatland. La bourse en cuir est la plus rare."
 
+#. data/places.json: Endlessboil.fishing energy_about (what this water does to him)
+msgid "The lake boils: Sinoi tires twice as fast here."
+msgstr ""
+
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "La dernière Pearl est payée. Son insigne est propre et les ambassades le servent à nouveau, mais Forway ne lui prêtera plus jamais."
 
@@ -13416,6 +13440,14 @@ msgstr "Les appartements des Dirigeants"
 
 msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
 msgstr "La légende des légendes. Son pacte avec les pêcheurs de Sanbi tient toujours, tant que les poissons respectent leur part."
+
+#, c-format
+msgid "The letter costs %s."
+msgstr ""
+
+#, c-format
+msgid "The letter to Forway costs %s."
+msgstr ""
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -13489,6 +13521,9 @@ msgstr "L’offre des marchands"
 
 msgid "The month ended first. She has new requests now."
 msgstr "Le mois s’est terminé avant. Elle a de nouvelles commandes maintenant."
+
+msgid "The Moody Castle is calm today, so this road goes right past it. Sinoi won't stop there."
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "The fishing calendar"
 msgid "The most fish in the day wins."
@@ -13787,6 +13822,10 @@ msgstr "La chair blanchâtre autour des graines d'un Gosutam ouvert avec soin : 
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Toute la distribution s’incline devant vous. Vous avez fait bien mieux que Sinoi dans la série #HusbandOutWorld."
+
+#, c-format
+msgid "The Winga costs %s more."
+msgstr ""
 
 #. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
 msgid "The Wood People (bandits)"

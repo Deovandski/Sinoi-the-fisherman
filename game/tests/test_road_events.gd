@@ -455,7 +455,28 @@ func _test_perderhora_1090() -> void:
 	for season in Seasons.ALL:
 		for i in 4:
 			most = maxf(most, float(RoadEvents.odds(season, road, i).events.get("perderhora", 0.0)))
-	_check(most > 0.0 and most < 0.03, "rare: %.1f%% of those circles at most" % (most * 100.0))
+	_check(most < 0.03, "rare: %.1f%% of those circles at most" % (most * 100.0))
+	# Her own dice (#1175): a whole trip meets her 1 time in 10, then 1 in 20,
+	# then 1 in 30, in any season.
+	for times in 3:
+		var before := {"perderhora": times}
+		var none := 1.0
+		for i in 7:
+			none *= 1.0 - float(RoadEvents.odds("winter", road, i, 0.0, before).events.get("perderhora", 0.0))
+		_check(absf((1.0 - none) - 1.0 / (10.0 * (times + 1))) < 0.0001, "met %d times: 1 trip in %d (%.4f)" % [times, 10 * (times + 1), 1.0 - none])
+		var trips := 0
+		for day in range(1, 6001):
+			for i in 4:
+				if str(RoadEvents.roll(day * 7 + i, road, i, 0.0, false, 0.0, before).get("id", "")) == "perderhora":
+					trips += 1
+					break
+		_check(absf(trips / 6000.0 - 1.0 / (10.0 * (times + 1))) < 0.02, "and so the dice fall (%.3f)" % (trips / 6000.0))
+	var walker := {"play": Trip.new_play()}
+	RoadEvents.count_met(walker, "perderhora")
+	RoadEvents.count_met(walker, "perderhora")
+	RoadEvents.count_met(walker, "bandits")
+	_check(RoadEvents.met(walker) == {"perderhora": 2}, "only her meetings are counted")
+	_check(RoadEvents.roll(9, road, 1) == RoadEvents.roll(9, road, 1, 0.0, false, 0.0, {}), "the same roll in every game")
 	var sheet := Sheet.open("res://assets/placeholder/" + str(e.picture))
 	_check(sheet != null and sheet.tags.has("idle") and sheet.size == Vector2(144, 48), "the picture is there, 144 x 48")
 

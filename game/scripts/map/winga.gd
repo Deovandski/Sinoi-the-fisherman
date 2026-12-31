@@ -96,6 +96,26 @@ static func _leaves_index() -> int:
 	return hunks.size()   # no such time: they never leave without his letter
 
 
+## What a letter he sends costs, in pearls (the lore's T13; Deovandski, #1173).
+static func price() -> int:
+	return int(config().get("rule", {}).get("price", 0))
+
+
+## Whether he can pay for a letter: "if has not a single pearl to send the
+## letter then he can't send the letter".
+static func can_pay(save: Dictionary) -> bool:
+	return int(save.get("pearls", 0)) >= price()
+
+
+static func pay(save: Dictionary) -> void:
+	save.pearls = maxi(int(save.get("pearls", 0)) - price(), 0)
+
+
+## What the desk says when he can't, as an angry Forway general would.
+static func no_pearl_text() -> String:
+	return TranslationServer.translate("\"No pearl, no letter! Forway is NOT a charity!\"")
+
+
 ## Why it takes a day longer now, for the screens that say how long.
 static func late_text() -> String:
 	return TranslationServer.translate("Today's Wingas left at %s. The next ones leave tomorrow.") % leaves()

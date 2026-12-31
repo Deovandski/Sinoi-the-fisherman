@@ -69,6 +69,10 @@ func _test_take_out() -> void:
 	var save := _save(100)
 	Bank.deposit(save, 100)
 	var day := int(save.play.day)
+	# The letter to Forway costs a pearl (#1173), and with none it doesn't go.
+	_check(int(save.pearls) == 0 and Bank.withdraw(save, 40, "Sanbi") == 0 and Bank.stored(save) == 100, "no pearl, no letter")
+	_check(Bank.can_ask(save, "Forway") and Bank.withdraw(save.duplicate(true), 40, "Forway") == 40, "in Forway he asks at the desk, for free")
+	save.pearls = 1
 	_check(Bank.withdraw(save, 40, "Sanbi") == 40 and Bank.stored(save) == 60, "asking for 40 takes it out of what's stored")
 	_check(int(save.pearls) == 0 and Bank.ready_at(save, "Sanbi") == 0, "but it isn't in his purse yet")
 	# A Winga to Forway and back (issue #680): 6 circles each way at 2 a day.

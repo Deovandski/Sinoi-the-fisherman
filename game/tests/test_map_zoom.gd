@@ -13,6 +13,7 @@ func _initialize() -> void:
 	await _test_wheel_keeps_spot()
 	await _test_pinch()
 	_test_actions()
+	await _test_into_town()
 	if _failures == 0:
 		print("MAP ZOOM OK")
 	quit(1 if _failures > 0 else 0)
@@ -103,6 +104,34 @@ func _touch(map: MapView, index: int, at: Vector2, pressed: bool) -> void:
 	t.position = at
 	t.pressed = pressed
 	map._gui_input(t)
+
+
+## Zooming in further than the map goes, over his own town, goes into it
+## (Deovandski, 2026-12-31, #1174); never anywhere else.
+func _test_into_town() -> void:
+	var map := _map()
+	await process_frame
+	map.here = "Sanbi"
+	var went := [0]
+	map.town_zoomed.connect(func(): went[0] += 1)
+	map.center_on("Sanbi")
+	for i in 30:
+		map.zoom_by(2.0, map.screen_pos("Sanbi"))
+		if is_equal_approx(map.zoom, MapView.MAX_ZOOM):
+			break
+	_check(went[0] == 0, "zooming in as far as it goes stays on the map")
+	map.zoom_by(pow(MapView.STEP, 0.5), map.screen_pos("Sanbi"))
+	_check(went[0] == 0, "half a step more isn't enough")
+	map.zoom_by(pow(MapView.STEP, 0.5), map.screen_pos("Sanbi"))
+	_check(went[0] == 1, "a whole step more goes into the town")
+	map.zoom_by(0.99)
+	map.center_on("Forway")
+	for i in 5:
+		map.zoom_by(2.0, map.screen_pos("Forway"))
+	_check(went[0] == 1, "not into a town he isn't in")
+	map.zoom_by(0.5)
+	_check(went[0] == 1, "nor zooming out")
+	map.queue_free()
 
 
 func _test_actions() -> void:

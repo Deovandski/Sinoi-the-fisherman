@@ -55,8 +55,13 @@
 		"'guards' is how often that costs him nothing, 'takes' the share of the balls he carries that bandits get when it fails (all of them: Claude's reading of \"his money\"; what Forway stores is safe); any other trouble then costs what it costs a Sinoi alone.",
 		"'crew' is how often a boat's crew holds when he leaves it to them (places.json 'crew'), 'kinds' the trouble guards and crews deal with, 'asks' events left to him all the same (loot he may want). The shares are Claude's, but for the 95% or more.",
 		"The factions' events are Claude's, from each faction's World Lore entry (Factions.md, as of HusbandOutWorld #426), kid friendly; Broken Tip is gone, so it has none.",
-		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'toll_discount' off their donation's share (never under 'toll_floor' of it; every faction's toll since #983); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess."
+		"What it does: with 'forway_wave' Forway hearts a patrol waves him through; each Blue Wozen heart takes 'toll_discount' off their donation's share (never under 'toll_floor' of it; every faction's toll since #983); each Cruro heart adds 'cruro_trade' balls to the hunters' trade. Fleeing the Wozens costs a point. The numbers are Claude's first guess.",
+		"'own_dice' (issue #1175; Deovandski, 2026-12-31, of Perderhora: \"make it 1/10, then it becomes 1/20, then 1/30...\"): an event that never comes up with the others. A whole trip along its road meets it once in 'one_in' until the first time, half as often after it, a third after two, whatever the season or the way he travels.",
+		"The number is here until Vraki Atlas has it (danger/encounters.json), which still says where the event happens; its 'weight' there isn't used."
 	],
+	"own_dice": {
+		"perderhora": {"one_in": 10}
+	},
 	"emerenthy": {
 		"steps": 2,
 		"easier": ["blue_wozens_night", "sea_fog", "wozen_pack"],

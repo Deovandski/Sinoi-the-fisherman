@@ -11,8 +11,10 @@
 		"'services': the words on its card, and on its button. The same words for every town.",
 		"'access': who the lore lets in somewhere (city_views.json 'access'), and what the card says when that isn't Sinoi; '' is a place he goes. An access this list doesn't have keeps him out too. A badge is Forway's: Sinoi has his own, the one Forway flags when it calls in his debt (issue #327); somebody without one is taken by the guard at the front to have it made (issue #1123).",
 		"'floors': what he can do on each floor of a building cut open, by the kind of view (city_views.json 'side') and the floor's number: a service, with ':' and the part of it (the embassy's desks), and the id of the lore's spot it's on.",
-		"A spot the lore doesn't have in that view (yet): the service goes where there's most room on that floor by itself. A floor that isn't listed is only there to look at."
+		"A spot the lore doesn't have in that view (yet): the service goes where there's most room on that floor by itself. A floor that isn't listed is only there to look at.",
+		"'lamps' (Deovandski, 2026-12-31, issue #1173): house light in Vraki is white, from Fost stone lamps, so by night the windows and the streets' lamps are 'colour'. The towns in 'fire' light their streets with torches instead ('fire_colour'); the lore's list (vraki-atlas daylight/daylight.json 'torches')."
 	],
+	"lamps": {"colour": "f4fbff", "fire": ["Gandew", "Sundeath"], "fire_colour": "ffd980"},
 	"background": "pixel-illustrators",
 	"kinds": {
 		"home": "home",

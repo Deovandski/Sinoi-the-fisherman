@@ -21,6 +21,7 @@ func _init() -> void:
 	_test_campfire_offer()
 	_test_reel()
 	_test_closed_roads()
+	_test_castle_road()
 	_test_nights_without_inn()
 	_test_road_energy()
 	_test_auto_nights_624()
@@ -290,6 +291,41 @@ func _test_closed_roads() -> void:
 	_check(Travel.closed_road("Sundeath", "Midridge") == "" and Travel.closed_road("Midridge", "Sundeath") == "", "the road from Sundeath to Midridge is open")
 	var across := Travel.find("Sundeath", "Midridge")
 	_check(int(across.get("circles", 0)) == 8 and across.get("legs", []).size() == 1, "Sundeath to Midridge is its own 8-circle road (%d)" % int(across.get("circles", 0)))
+
+
+## The road past Bahyum opens on the days its castle isn't moody (Deovandski,
+## 2026-12-31, #1174), by the lore's Bahyum-meter: the same days in every game.
+func _test_castle_road() -> void:
+	# From HusbandOutWorld tools/castle_mood.py, mood(): days since year 0 -> band.
+	var lore := {0: 1, 7: 3, 370475: 3, 370700: 5, 370900: 3, 371003: 5, 372222: 3, 400001: 3}
+	for n in lore:
+		var band := mini(5, int(CastleMood.at_ordinal(int(n)) * 5) + 1)
+		_check(band == int(lore[n]), "day %d of the lore: band %d (%d)" % [n, lore[n], band])
+	var calm := 0
+	var moody := 0
+	for day in range(1, 200):
+		if CastleMood.calm(day):
+			calm = day
+		else:
+			moody = day
+	_check(calm > 0 and moody > 0, "it's calm on some days and moody on others")
+	for ends in [["Forway", "Tolerideme"], ["Tolerideme", "Forway"]]:
+		var open := Travel.find(ends[0], ends[1], false, calm)
+		var shut := Travel.find(ends[0], ends[1], false, moody)
+		_check(int(open.circles) == 13 and Travel.past_castle(open) and int(open.day) == calm, "calm: %s to %s goes past the castle (%d)" % [ends[0], ends[1], int(open.circles)])
+		_check(int(shut.circles) == 14 and not Travel.past_castle(shut), "moody: by Waterfall (%d)" % int(shut.circles))
+	_check(Travel.off_limits("Bahyum") and Travel.find("Forway", "Bahyum", false, calm).is_empty(), "he never stops at the castle")
+	_check(not RoadEvents.warnings(Travel.find("Forway", "Tolerideme", false, calm)).is_empty(), "and the map says where the road goes")
+	_check(Travel.closed_road("Flatland", "Sundeath", calm) != "", "the desert's road stays closed on any day")
+	var save: Dictionary = SaveManagerScript.default_data()
+	save.location = "Forway"
+	save.pearls = 1000
+	save.play.day = calm
+	var gone := Travel.go(save, "Tolerideme")
+	_check(bool(gone.ok) and Travel.past_castle(gone.trip), "he takes it that day")
+	for r in Travel.routes():
+		if str(r.from) == "Bahyum" or str(r.to) == "Bahyum":
+			_check(RoadEvents.leg_at(Travel.find("Forway", "Tolerideme", false, calm), 5).size() > 0, "its circles hold what any road's do")
 
 
 ## No inn tonight: the night picks itself (Deovandski, 2026-12-13, #783: "If

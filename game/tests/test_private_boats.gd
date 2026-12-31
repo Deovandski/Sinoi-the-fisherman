@@ -88,10 +88,21 @@ func _test_never_stuck() -> void:
 		_check(bool(Travel.go(save, "Sanbi", "walk").ok) and str(save.location) == "Sanbi", "and gets home from %s" % from)
 
 
-## A merchant takes the shared boat's road where there is one, and the only one to Cruro.
+## A merchant takes the shared boat's road, and seldom goes to Cruro; nor does
+## Sinoi on his Egua (Deovandski, 2026-12-31, #1175).
 func _test_merchants() -> void:
 	_check(int(Travel.trip_for("Sanbi", "Tastyleaf", "merchant").circles) == 26, "merchants to Tastyleaf go by the ocean")
-	_check(int(Travel.trip_for("Sanbi", "Cruro", "merchant").circles) == 10, "and traders do go to Cruro")
+	for ends in [["Sanbi", "Cruro"], ["Cruro", "Sanbi"], ["Cruro", "Tastyleaf"], ["Waterfall", "Cruro"], ["Cruro", "Aldemeri"]]:
+		for way in ["merchant", "ride", "ride_escort"]:
+			_check(Travel.trip_for(ends[0], ends[1], way).is_empty(), "%s to %s: not by %s" % [ends[0], ends[1], way])
+		var rider := _save(ends[0], 5000)
+		Egua.give(rider, str(Egua.kinds()[0].id))
+		rider.play.offer = {"at": ends[0], "day": int(rider.play.day), "to": ends[1]}
+		var ways := Travel.ways_for(rider, Travel.find(ends[0], ends[1]))
+		_check(ways.has("private") and not ways.has("ride") and not ways.has("ride_escort") and not ways.has("merchant"), "%s to %s with an Egua: the private boat (%s)" % [ends[0], ends[1], ways])
+		_check(bool(Travel.go(rider, ends[1], "private").ok), "and he gets there")
+	_check(Travel.boats_only() == ["Cruro"] and Merchants.destinations("Cruro").is_empty() and not Merchants.destinations("Sanbi").has("Cruro"), "no merchant offers a ride to Cruro, or from it")
+	_check(int(Travel.trip_for("Sanbi", "Tastyleaf", "ride_escort").circles) == 26, "a rider to Tastyleaf keeps off Cruro")
 	_check(not Travel.same_road(Travel.trip_for("Forway", "Tastyleaf", "private"), "merchant") and Travel.same_road(Travel.trip_for("Forway", "Tastyleaf", "shared"), "merchant"), "a guarded trip through Cruro isn't theirs")
 
 

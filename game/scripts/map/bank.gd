@@ -91,14 +91,26 @@ static func deposit(save: Dictionary, amount := -1) -> int:
 	return n
 
 
+## Whether asking for his balls at `place` sends a letter: anywhere but in
+## Forway, where they are. It costs him a pearl (#1173).
+static func flies(place: String) -> bool:
+	return Winga.days(place, "Forway") > 0
+
+
+static func can_ask(save: Dictionary, place: String) -> bool:
+	return not flies(place) or Winga.can_pay(save)
+
+
 ## Asks for `amount` (all of it with -1) at `place`'s embassy: it leaves
 ## what's stored now and is ready there in wait_days(place, save) nights. Returns what
 ## was asked for.
 static func withdraw(save: Dictionary, amount: int, place: String) -> int:
 	var b := state(save)
 	var n := stored(save) if amount < 0 else mini(amount, stored(save))
-	if n <= 0:
+	if n <= 0 or not can_ask(save, place):
 		return 0
+	if flies(place):
+		Winga.pay(save)
 	b.stored = maxf(float(b.stored) - n, 0.0)
 	var today := int(save.play.get("day", 1))
 	(b.out as Array).append({"amount": n, "place": place, "ready": today + wait_days(place, save)})

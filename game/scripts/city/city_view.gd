@@ -579,11 +579,13 @@ func card_height() -> float:
 # --- Drawing -------------------------------------------------------------------------
 
 func _draw_lamps() -> void:
+	# White, from Fost stone; fire where the streets have torches (#1173).
+	var colour := CityViews.lamp_colour(place)
 	for l in CityViews.of(view).get("lamps", []):
 		var c := CityViews.vec(l)
 		for ring in [[13.0, 0.05], [8.0, 0.08], [4.0, 0.14]]:
-			_light.draw_circle(c, float(ring[0]), Color(1.0, 0.72, 0.3, float(ring[1])))
-		_light.draw_rect(Rect2(c - Vector2(1, 1), Vector2(2, 2)), Color(1.0, 0.85, 0.5))
+			_light.draw_circle(c, float(ring[0]), Color(colour, float(ring[1])))
+		_light.draw_rect(Rect2(c - Vector2(1, 1), Vector2(2, 2)), colour)
 
 
 func _draw_top() -> void:

@@ -125,15 +125,20 @@ static func gift(id: String) -> Dictionary:
 	return {}
 
 
-## Buys gift `id` at `place` and sends it home by Winga; in Sanbi she has it
+## What the Winga costs from `place` (#1173): nothing in Sanbi, where none flies.
+static func post(place: String) -> int:
+	return 0 if place == HOME else Winga.price()
+
+
+## Buys gift `id` at `place` and sends it home by Winga, a pearl more; in Sanbi she has it
 ## at once. Returns the day it lands, or -1 when he can't pay or the town has no
 ## embassy to send it from (issue #1148: he carries it).
 static func send(save: Dictionary, id: String, place: String) -> int:
 	var g := gift(id)
 	var cost := ItanemaWish.price(save, id, place)   # her wish: cheap far, dear near (issue #962)
-	if g.is_empty() or int(save.get("pearls", 0)) < cost or not Winga.has_embassy(place):
+	if g.is_empty() or not Winga.has_embassy(place) or int(save.get("pearls", 0)) < cost + post(place):
 		return -1
-	save.pearls = int(save.get("pearls", 0)) - cost
+	save.pearls = int(save.get("pearls", 0)) - cost - post(place)
 	var today := int(save.get("play", {}).get("day", 1))
 	var arrives := today + Winga.days(place, HOME) + Winga.wait(save, place, HOME)
 	(state(save).mail as Array).append({"gift": id, "arrives": arrives})

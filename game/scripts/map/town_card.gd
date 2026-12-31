@@ -81,7 +81,7 @@ func fit(room: float) -> Vector2:
 func add_ways(save: Dictionary, ways: Array, picked: int, trip: Dictionary, perks: Callable) -> void:
 	for i in ways.size():
 		var way := str(ways[i])
-		var its := Travel.trip_for(str(trip.from), str(trip.to), way)   # its own road (#1130)
+		var its := Travel.trip_for(str(trip.from), str(trip.to), way, int(trip.get("day", 0)))   # its own road (#1130)
 		var row := WayRow.new(save, way, its, str(perks.call(way, its)), i == picked)
 		row.pressed.connect(func(): way_picked.emit(i))
 		side.add_child(row)

@@ -94,6 +94,9 @@ static func warnings(trip: Dictionary) -> Array:
 	if off > 0:
 		out.append({"icon": "campfire", "count": off, "title": TranslationServer.translate("Off the road"),
 			"text": TranslationServer.translate_plural("%d circle has no road: no fare, no inn and no bunk there, and a lot more trouble.", "%d circles have no road: no fare, no inn and no bunk there, and a lot more trouble.", off) % off})
+	if Travel.past_castle(trip):   # only on the days it isn't moody (#1174)
+		out.append({"icon": "danger", "count": 0, "title": TranslationServer.translate("Past Bahyum"),
+			"text": TranslationServer.translate("The Moody Castle is calm today, so this road goes right past it. Sinoi won't stop there.")})
 	var desert := Travel.circles_in(trip, "Gandew Desert")
 	if desert > 0:
 		out.append({"icon": "day", "count": desert, "title": TranslationServer.translate("The desert"),
@@ -416,7 +419,8 @@ static func _region(a: String, b: String) -> String:
 ## (#828, the road half of #728), {"kind": "legend", "fish", "place"}.
 ## `cut` comes off the encounter chance (an Egua, a wagon: issue #279), and
 ## `fewer` is the share of bandits who let him by (Travel.fewer_bandits, #1162).
-static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false, fewer := 0.0) -> Dictionary:
+## `met_before` counts the events with dice of their own he has met (met()).
+static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false, fewer := 0.0, met_before := {}) -> Dictionary:
 	var leg := leg_at(trip, i)
 	if leg.is_empty():
 		return {}
@@ -426,9 +430,12 @@ static func roll(day: int, trip: Dictionary, i: int, cut := 0.0, lamp := false, 
 	# The circle's danger, Hash band and factions, from the lore map (#983,
 	# #991), and its lands (#999).
 	var here := spot_at(trip, i)
+	for id in _own_dice():
+		if _dice("own|" + str(id), day, leg) < _own_chance(str(id), trip, leg, here, met_before):
+			return {"kind": "encounter", "id": str(id)}
 	var chance := maxf(encounter_chance(season) * danger_factor(here) - cut, 0.0)
 	var r := rng.randf()
-	var pool := events_in(str(leg.region), here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)), here)
+	var pool := _pool(leg, here)
 	if r < chance and not pool.is_empty():
 		var total := 0.0
 		for e in pool:
@@ -473,9 +480,53 @@ static func _by_wagon(leg: Dictionary, here: Dictionary) -> bool:
 
 ## How bold the bandits are on that day and circle, 0 to 1: the same in every game.
 static func _shy(day: int, leg: Dictionary) -> float:
+	return _dice("shy", day, leg)
+
+
+static func _dice(what: String, day: int, leg: Dictionary) -> float:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("shy|%d|%s|%s|%d" % [day, leg.from, leg.to, int(leg.k)])
+	rng.seed = hash("%s|%d|%s|%s|%d" % [what, day, leg.from, leg.to, int(leg.k)])
 	return rng.randf()
+
+
+# --- Events with dice of their own (Perderhora, #1175) -------------------------------
+
+## The events that never come up with the others: id -> {"one_in"}
+## (road_events.json "own_dice").
+static func _own_dice() -> Dictionary:
+	return config().get("own_dice", {})
+
+
+## What a circle's own encounter can be: every event of its ground but those.
+static func _pool(leg: Dictionary, here: Dictionary) -> Array:
+	return events_in(str(leg.region), here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)), here).filter(func(e): return not _own_dice().has(str(e.id)))
+
+
+## The chance of event `id` at circle `here`: one trip along its road in
+## "one_in" the first time, half that once he has met it, a third after two
+## times… (Deovandski: "make it 1/10, then it becomes 1/20, then 1/30..."),
+## shared out over the circles it can happen on.
+static func _own_chance(id: String, trip: Dictionary, leg: Dictionary, here: Dictionary, met_before: Dictionary) -> float:
+	var e := event(id)
+	if e.is_empty() or not can_meet(e, str(leg.region), here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)), here) or lore_match(e, here) <= 0.0:
+		return 0.0
+	var circles := range(int(trip.circles)).filter(func(k): return lore_match(e, spot_at(trip, k)) > 0.0).size()
+	var whole := 1.0 / (float(_own_dice()[id].one_in) * (int(met_before.get(id, 0)) + 1))
+	return 1.0 - pow(1.0 - whole, 1.0 / maxi(circles, 1))
+
+
+## How often he has met each event with dice of its own: id -> times.
+static func met(save: Dictionary) -> Dictionary:
+	return save.get("play", {}).get("road_met", {})
+
+
+## He met event `id` on the road.
+static func count_met(save: Dictionary, id: String) -> void:
+	if not _own_dice().has(id):
+		return
+	var times := met(save).duplicate()
+	times[id] = int(times.get(id, 0)) + 1
+	save.play["road_met"] = times
 
 
 ## What an Emerenthy does on encounter `id` (issue #967): "easier" (its
@@ -649,10 +700,10 @@ static func legend_boost() -> float:
 
 ## Every circle that holds something on a trip set out on `start_day` (circle
 ## i is reached on day start_day + i): [{"i", "kind", "id"}].
-static func plan(start_day: int, trip: Dictionary, cut := 0.0, lamp := false, fewer := 0.0) -> Array:
+static func plan(start_day: int, trip: Dictionary, cut := 0.0, lamp := false, fewer := 0.0, met_before := {}) -> Array:
 	var out := []
 	for i in int(trip.get("circles", 0)):
-		var r := roll(start_day + i, trip, i, cut, lamp, fewer)
+		var r := roll(start_day + i, trip, i, cut, lamp, fewer, met_before)
 		if not r.is_empty():
 			r["i"] = i
 			out.append(r)
@@ -667,7 +718,7 @@ static func plan(start_day: int, trip: Dictionary, cut := 0.0, lamp := false, fe
 ## {"any", "encounter", "omen", "legend", "forage", "events": {id: share}}
 ## ("omen" is all the signs together; each one is an equal share of it). A
 ## lit Fost Lamp and the Shared Wagon's company aren't counted.
-static func odds(season: String, trip: Dictionary, i: int, cut := 0.0) -> Dictionary:
+static func odds(season: String, trip: Dictionary, i: int, cut := 0.0, met_before := {}) -> Dictionary:
 	var out := {"any": 0.0, "encounter": 0.0, "omen": 0.0, "legend": 0.0, "forage": 0.0, "events": {}}
 	var leg := leg_at(trip, i)
 	if leg.is_empty():
@@ -678,7 +729,7 @@ static func odds(season: String, trip: Dictionary, i: int, cut := 0.0) -> Dictio
 	var omen := float(chances.get("omen", 0.07))
 	var legend := float(chances.get("legend", 0.0))
 	var forage := float(chances.get("forage", 0.0))
-	var pool := events_in(str(leg.region), here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)), here)
+	var pool := _pool(leg, here)
 	# roll() takes one number and walks its bands in turn: the encounter's
 	# [0, chance), then each band up to its end that the ones before left.
 	var taken := 0.0
@@ -698,6 +749,17 @@ static func odds(season: String, trip: Dictionary, i: int, cut := 0.0) -> Dictio
 	out.legend = maxf(legend_end - taken, 0.0) * legend_share(trip, leg)
 	if not forage_pool(str(leg.region), here).is_empty():
 		out.forage = maxf(minf(legend_end + forage, 1.0) - legend_end, 0.0)
+	# The events with dice of their own come first, and the rest is what's left.
+	for id in _own_dice():
+		var own := _own_chance(str(id), trip, leg, here, met_before)
+		if own <= 0.0:
+			continue
+		for what in ["encounter", "omen", "legend", "forage"]:
+			out[what] = float(out[what]) * (1.0 - own)
+		for other in out.events:
+			out.events[other] = float(out.events[other]) * (1.0 - own)
+		out.events[str(id)] = own
+		out.encounter = float(out.encounter) + own
 	out.any = float(out.encounter) + float(out.omen) + float(out.legend) + float(out.forage)
 	return out
 
@@ -717,8 +779,8 @@ static func legend_share(trip: Dictionary, leg: Dictionary) -> float:
 
 
 ## The encounters only.
-static func encounters(start_day: int, trip: Dictionary, cut := 0.0, lamp := false, fewer := 0.0) -> Array:
-	return plan(start_day, trip, cut, lamp, fewer).filter(func(r): return r.kind == "encounter")
+static func encounters(start_day: int, trip: Dictionary, cut := 0.0, lamp := false, fewer := 0.0, met_before := {}) -> Array:
+	return plan(start_day, trip, cut, lamp, fewer, met_before).filter(func(r): return r.kind == "encounter")
 
 
 # --- Effects ---------------------------------------------------------------------------------
