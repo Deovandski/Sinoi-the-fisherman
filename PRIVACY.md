@@ -38,4 +38,4 @@ Sinoi the Fisherman is offered by Wizard Deo Solutions, LLC. Write to [Deovandsk
 Last updated December 25, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.
 
 <!-- This file is the one source of the privacy page: python3 tools/sync_site.py writes it into site/privacy.html
-     ("One source" in CLAUDE.md). Website: https://deovandski.github.io/Sinoi-the-fisherman/privacy.html -->
+     ("One source" in CLAUDE.md). Website: https://sinoi.husbandoutworld.com/privacy.html -->

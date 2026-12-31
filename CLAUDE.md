@@ -113,6 +113,7 @@ Anything shown in two places (the same text, widget or game on two pages, or in 
 - The Terms of Service: `TERMS.md`, rendered into `site/terms.html` the same way (Google Play asks a trader for this link for each app; `docs/BUILDING.md`, "Trader status"). Edit the Markdown, never the page. The game opens both pages from Settings › About (`links.privacy` and `links.terms` in `credits.json`), and shows the engine's and fonts' licenses there (`LicensesPanel`, read from the engine; a new font or library adds itself to `parts()`). The company's address and phone number go in Play Console only, never in this repo.
 - Fish, modes and currency: `game/data/*.json`. `site/llms-full.txt` is generated from the pages. `site/llms.txt` (except its "> " summary line, from `credits.json`) and `site/sitemap.xml` stay hand-written and change with the pages.
 - One copy of the game: the website's `/play/` is the only web build.
+- The website's address: `links.website` in `game/data/credits.json` (Deovandski, 2026-12-30: `https://sinoi.husbandoutworld.com/`). Scripts read it with `tools/site_address.py`, never write it out; CI asks GitHub where the site is and builds with that address, and `--check` fails on a file with another one (`docs/BUILDING.md`, "The website's address").
 - The website's hero is the game's main menu (issue #652): `tools/hero_art.py` makes `site/img/hero/` from the game's own menu sheet, title and series logo, the illustrator's version first, and `sync_site.py` writes it (the `hero-scene` piece and the pictures). Never draw art for the hero; change the game's.
 
 ## Merge-friendly PRs
@@ -414,6 +415,7 @@ python3 tools/game_fonts.py                                             # after 
 python3 tools/ideas_log.py                                              # the whole ideas log in date order; --check (CI)
 python3 tools/game_status.py                                            # every game's light; --check (CI: Ready games unchanged), --lock <id> (only with Deo's OK)
 python3 tools/version.py                                                # the full version (MAJOR.MINOR + merges since); --check, --stamp (CI)
+python3 tools/site_address.py                                           # the website's address; --check (CI: the same in every file), --stamp <url> (CI: builds with the address GitHub serves the site at)
 python3 tools/get_godot.py --templates web                              # Godot and the web export templates, checked against tools/godot.sha512, into ~/godot (add ~/godot to PATH); --pin <version> changes the version
 python3 tools/check_outbound.py --config tools/outbound.json --check    # nothing loaded from or sent to another site, outside links named in PRIVACY.md (CI); without --check it prints the full list
 python3 tools/pin_actions.py --check                                    # every workflow action pinned to a commit (CI); --write pins new ones, --update finds newer releases

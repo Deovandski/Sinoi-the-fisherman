@@ -50,10 +50,12 @@ from collections import Counter
 
 from lxml import html as LH
 
+import site_address
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 STORE = os.path.join(ROOT, "i18n")
-SITE_URL = "https://deovandski.github.io/Sinoi-the-fisherman/"
+SITE_URL = site_address.address()
 # Languages in menu order (issue #2). Each needs i18n/<code>/meta.json.
 LANGUAGES = ["zh", "ja", "pt", "es", "ar", "ko", "ms", "th", "de", "vi", "it", "fr", "hi", "id"]
 # English pages that get translated copies. /play/ is the game itself (one copy only).

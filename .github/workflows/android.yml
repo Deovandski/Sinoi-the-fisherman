@@ -9,13 +9,14 @@ name: Android debug build
 on:
   push:
     branches: [main]
-    paths: ["game/**", "android/**", "tools/get_godot.py", "tools/godot.sha512", "tools/android_build.py", ".github/workflows/**"]
+    paths: ["game/**", "android/**", "tools/get_godot.py", "tools/godot.sha512", "tools/android_build.py", "tools/site_address.py", ".github/workflows/**"]
   pull_request:
-    paths: ["game/**", "android/**", "tools/get_godot.py", "tools/godot.sha512", "tools/android_build.py", ".github/workflows/**"]
+    paths: ["game/**", "android/**", "tools/get_godot.py", "tools/godot.sha512", "tools/android_build.py", "tools/site_address.py", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: read      # where the website is, for the game's links to it
 
 jobs:
   apk:
@@ -101,6 +102,16 @@ jobs:
         run: |
           python3 tools/version.py --check
           python3 tools/version.py --stamp
+
+      # The game links to its website, so it's built with the address the site has now, as the website is.
+      - name: Ask GitHub for the website's address
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        continue-on-error: true
+      - name: Build with the address the website has now (tools/site_address.py)
+        env:
+          ADDRESS: ${{ steps.pages.outputs.base_url }}
+        run: python3 tools/site_address.py --stamp "$ADDRESS"
 
       - name: Export debug APK
         env:

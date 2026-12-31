@@ -2,7 +2,7 @@
 
 An active, touch-first pixel-art fishing game set in the world of the [#HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) series. Free, no ads, no in-app purchases, and open source.
 
-**Website and browser version:** https://deovandski.github.io/Sinoi-the-fisherman/ · **Status:** active development, release planned for Q2 2027
+**Website and browser version:** https://sinoi.husbandoutworld.com/ · **Status:** active development, release planned for Q2 2027
 
 > **Made for touch screens.** The game is designed first for Android phones and tablets, and later fights need up to two fingers at once. A mouse plays one finger, and in a two-finger game the CPU plays the second. Controllers and the keyboard work too, for the Steam release to come (#520).
 

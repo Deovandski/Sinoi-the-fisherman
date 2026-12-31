@@ -19,7 +19,11 @@ Run after every web export:
      is enough for offline play), also with `no-cache`;
    - a new worker takes over at once (skipWaiting + clients.claim), so no
      stale "new version ready" prompt appears for a game that's already new;
-   - the folder URL (/play/) falls back to the saved index.html offline.
+   - the folder URL (/play/) falls back to the saved index.html offline;
+   - a page visit that the server sends elsewhere is handed to the browser as
+     it is (redirect: 'manual'): a worker that follows the redirect itself
+     gets an answer the browser refuses to show for a page, so players coming
+     back to the site's old address would see an error, not the new address.
    Every export gets a new CACHE_VERSION from Godot (a timestamp), so old
    saved copies are dropped when the new worker activates.
 3. Service worker scope stays play/: the landing page and privacy page are
@@ -59,9 +63,11 @@ CREDITS = json.loads((pathlib.Path(__file__).resolve().parent.parent / "game/dat
 NAME = CREDITS["name"]
 TAGLINE = CREDITS["tagline"]
 
-# The id is resolved against the site's origin (deovandski.github.io), which
-# other Deovandski sites share, so it must be specific to this game. Never
-# change it once players have installed the app: a new id is a new app.
+# The id is resolved against the site's origin. It names the game because the
+# site began on deovandski.github.io, which other Deovandski sites share; it's
+# only a name, so it needn't be a page. Never change it once players have
+# installed the app: a new id is a new app. (A new origin is one too, so an app
+# installed from the old address has to be installed again.)
 APP_ID = "/Sinoi-the-fisherman/"
 
 MANIFEST_EXTRA = {
@@ -96,10 +102,13 @@ SW_FETCH = """// Sinoi: network first (tools/web_postexport.py, issue #18). The 
 // nothing changed), so the first visit after a deploy runs the new game. The
 // saved copy is used only offline, or for the page after NETWORK_TIMEOUT_MS.
 // Game files have no timeout: they're big and must match the page.
+// A page visit doesn't follow a redirect here (the site moved): the browser
+// does, since it refuses a redirected answer from a worker for a page.
 const NETWORK_TIMEOUT_MS = 4000;
 
-function fetchFresh(cache, url, key, timeout) {
-	const fresh = fetch(url, { cache: 'no-cache', credentials: 'same-origin' }).then((response) => {
+function fetchFresh(cache, url, key, isNavigate) {
+	const timeout = isNavigate ? NETWORK_TIMEOUT_MS : 0;
+	const fresh = fetch(url, { cache: 'no-cache', credentials: 'same-origin', redirect: isNavigate ? 'manual' : 'follow' }).then((response) => {
 		if (response.ok) {
 			cache.put(key, response.clone());
 		}
@@ -128,7 +137,7 @@ self.addEventListener('fetch', (event) => {
 	event.respondWith((async () => {
 		const cache = await caches.open(CACHE_NAME);
 		try {
-			return await fetchFresh(cache, url, key, isNavigate ? NETWORK_TIMEOUT_MS : 0);
+			return await fetchFresh(cache, url, key, isNavigate);
 		} catch (e) {
 			const saved = await cache.match(key);
 			if (saved) {

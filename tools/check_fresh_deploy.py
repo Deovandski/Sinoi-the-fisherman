@@ -13,7 +13,13 @@ the worker's CACHE_VERSION (as every real export does). It checks that:
   3. the game still opens offline;
   4. the landing page isn't controlled by the game's worker;
   5. coming back after a deploy isn't taken for a crash (issue #505): the
-     game's "running" mark (local storage) is gone when the next page starts.
+     game's "running" mark (local storage) is gone when the next page starts;
+  6. once the site has moved to another address and the old one only sends
+     visitors on (as GitHub Pages does after a custom domain is set), a player
+     who comes back to the old address gets the game at the new one, and the
+     game installs its worker there and opens offline.
+It's served as it is on github.io, in a folder named after the repository, and
+after the move at the root of another origin, as on a custom domain.
 Prints a table and exits 1 if any check fails. Needs Python Playwright
 (pip install playwright) and Chrome or Chromium.
 """
@@ -29,13 +35,25 @@ import tempfile
 import threading
 
 MARK = "__sinoiDeploy"
+FOLDER = "/Sinoi-the-fisherman/"
 
 
 class PagesLikeHandler(http.server.SimpleHTTPRequestHandler):
-    """max-age=600 and Last-Modified, like GitHub Pages."""
+    """max-age=600 and Last-Modified, like GitHub Pages; once the site has moved, everything is sent on."""
+
+    def send_head(self):
+        to = getattr(self.server, "moved_to", None)
+        if not to:
+            return super().send_head()
+        self.send_response(301)
+        self.send_header("Location", to + self.path.removeprefix(FOLDER))
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return None
 
     def end_headers(self):
         self.send_header("Cache-Control", "max-age=600")
+        self.send_header("Access-Control-Allow-Origin", "*")
         super().end_headers()
 
     def log_message(self, *args):
@@ -73,7 +91,7 @@ STATE_JS = """async () => {
 }""".replace("MARK", MARK)
 
 
-async def run(base: str, play: pathlib.Path, chrome: str, profile: str) -> list:
+async def run(base: str, new_base: str, move, play: pathlib.Path, chrome: str, profile: str) -> list:
     from playwright.async_api import async_playwright
     rows = []
     async with async_playwright() as p:
@@ -102,6 +120,22 @@ async def run(base: str, play: pathlib.Path, chrome: str, profile: str) -> list:
         await page.goto(base)
         await page.wait_for_timeout(1500)
         rows.append(("landing page", {"controlled": await page.evaluate("!!navigator.serviceWorker.controller")}))
+
+        async def visit_moved(label: str, address: str):
+            error = ""
+            try:
+                await page.goto(address + "play/")
+            except Exception as e:   # what the player would see as the browser's error page
+                error = str(e).split("\n")[0]
+            await page.wait_for_timeout(9000)
+            state = {} if error else await page.evaluate(STATE_JS)
+            rows.append((label, {"moved": True, "at_new": page.url.startswith(new_base + "play/"), "error": error,
+                                 "engine": state.get("engine", False), "controlled": state.get("controlled", False)}))
+
+        move()
+        await visit_moved("old address, after the move", base)
+        await ctx.set_offline(True)
+        await visit_moved("new address, offline", new_base)
         await ctx.close()
     return rows
 
@@ -112,15 +146,21 @@ def main() -> None:
     parser.add_argument("--chrome", default="/usr/bin/google-chrome")
     args = parser.parse_args()
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="sinoi-deploy-"))
-    site = tmp / "root" / "Sinoi-the-fisherman"
+    site = tmp / "root" / FOLDER.strip("/")
     shutil.copytree(args.site, site)
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(PagesLikeHandler, directory=str(tmp / "root")))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{server.server_address[1]}/Sinoi-the-fisherman/"
+
+    def serve(folder: pathlib.Path) -> http.server.ThreadingHTTPServer:
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(PagesLikeHandler, directory=str(folder)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        return server
+
+    old, new = serve(tmp / "root"), serve(site)   # the same files at two addresses: only one is in use at a time
+    base, new_base = f"http://127.0.0.1:{old.server_address[1]}{FOLDER}", f"http://127.0.0.1:{new.server_address[1]}/"
     try:
-        rows = asyncio.run(run(base, site / "play", args.chrome, str(tmp / "profile")))
+        rows = asyncio.run(run(base, new_base, lambda: setattr(old, "moved_to", new_base), site / "play", args.chrome, str(tmp / "profile")))
     finally:
-        server.shutdown()
+        old.shutdown()
+        new.shutdown()
         shutil.rmtree(tmp, ignore_errors=True)
     state = dict(rows)
     checks = [
@@ -131,6 +171,9 @@ def main() -> None:
         ("landing page isn't controlled by the game's worker", not state["landing page"]["controlled"]),
         ("coming back after a deploy isn't taken for a crash", not state["1st visit after the deploy"]["crash_mark"]
          and not state["after the worker updates"]["crash_mark"]),
+        ("after the site moves, the old address opens the game at the new one", state["old address, after the move"]["at_new"]
+         and state["old address, after the move"]["engine"]),
+        ("at the new address, the game opens offline", state["new address, offline"]["engine"] and state["new address, offline"]["controlled"]),
     ]
     print("| Step | Page | Script | Saved copies new | Controlled |")
     print("| --- | --- | --- | --- | --- |")
@@ -138,7 +181,8 @@ def main() -> None:
         if "page" in s:
             print(f"| {label} | v{s['page']} | v{s['script']} | {'yes' if s['saved_new'] else 'no'} ({s['caches']} cache) | {'yes' if s['controlled'] else 'no'} |")
         else:
-            print(f"| {label} | | | | {'yes' if s['controlled'] else 'no'} |")
+            page = "" if "moved" not in s else s["error"] or ("the new address" if s["at_new"] else "the old address")
+            print(f"| {label} | {page} | | | {'yes' if s['controlled'] else 'no'} |")
     print()
     for label, ok in checks:
         print(("PASS " if ok else "FAIL ") + label)
