@@ -5506,7 +5506,7 @@ msgid "Go to sleep"
 msgstr "잠자기"
 
 msgid "Go to this place. Turn the reel to pick how: the kingdom's Shared Wagon (or Shared Boat at sea) for the plain fare, walking for free but slower, a Private Wagon with a bunk and an escort, or, with an Egua, riding it. Sometimes merchants offer a free ride. The fare counts every circle on the way."
-msgstr "이곳으로 가요. 릴을 돌려 방법을 고르세요: 기본 요금인 왕국의 공용 마차(바다에서는 공용 배), 공짜지만 느린 걷기, 침상과 호위가 있는 전용 마차, 에구아가 있다면 에구아 타기. 가끔 상인들이 공짜로 태워 주기도 해요. 요금은 가는 길의 모든 칸으로 계산해요."
+msgstr "이곳으로 가요. 릴을 돌려 방법을 고르세요: 기본 요금인 왕국의 합승 마차(바다에서는 합승 배), 공짜지만 느린 걷기, 침상과 호위가 있는 전용 마차, 에구아가 있다면 에구아 타기. 가끔 상인들이 공짜로 태워 주기도 해요. 요금은 가는 길의 모든 칸으로 계산해요."
 
 #. data/intro_quests.json: steps.go_waterfall.title
 msgid "Go to Waterfall"
@@ -11335,7 +11335,7 @@ msgid "Share a fish"
 msgstr "물고기 나누기"
 
 msgid "Shared Boat"
-msgstr "공용 배"
+msgstr "합승 배"
 
 #. data/waters.json: F6.name (a water region: write it as the glossary's landmarks do)
 msgid "Shared Delta"
@@ -11347,10 +11347,10 @@ msgid "Shared Delta, Forkwaters and Deltamouth"
 msgstr "함께 쓰는 삼각주, 갈래물와 삼각주 어귀"
 
 msgid "Shared Wagon"
-msgstr "공용 마차"
+msgstr "합승 마차"
 
 msgid "Shared Wagon and Boat"
-msgstr "공용 마차와 배"
+msgstr "합승 마차와 배"
 
 #. data/road_lines.json: Sinoi mumbles on the road (debt). It means: The sharks want their balls… Translate the meaning, then mumble it as he does: words clipped and run together with apostrophes, CAPITALS when he shouts (see CLAUDE.md).
 msgid "Shark’s’wan’dey’ball’s’…"
@@ -13251,7 +13251,7 @@ msgstr "하프 크루로들"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
-msgstr "어려운 곳은 크루로, 알데메리, 엔들리스보일이에요. 크루로와 알데메리로는 공용 배가 안 가요."
+msgstr "어려운 곳은 크루로, 알데메리, 엔들리스보일이에요. 크루로와 알데메리로는 합승 배가 안 가요."
 
 #. data/junk.json: junk_tarukapa_dish.lore (a line about it)
 msgid "The head plate; a charm against drowning, Freeish folk say."
@@ -13307,13 +13307,13 @@ msgid "The kind used for white ink. Found near Cruroland."
 msgstr "흰 잉크를 만드는 종류. 크루로랜드 근처에서 나요."
 
 msgid "The kingdom's Shared Boat: the plain fare, with a bunk every night."
-msgstr "왕국의 공용 배: 기본 요금에 매일 밤 침상이 있어요."
+msgstr "왕국의 합승 배: 기본 요금에 매일 밤 침상이 있어요."
 
 msgid "The kingdom's Shared Wagon and Boat: the plain fare, with a bunk on the water."
-msgstr "왕국의 공용 마차와 배: 기본 요금에 물 위에선 침상이 있어요."
+msgstr "왕국의 합승 마차와 배: 기본 요금에 물 위에선 침상이 있어요."
 
 msgid "The kingdom's Shared Wagon: the plain fare, and he sleeps where it stops."
-msgstr "왕국의 공용 마차: 기본 요금, 마차가 서는 곳에서 자요."
+msgstr "왕국의 합승 마차: 기본 요금, 마차가 서는 곳에서 자요."
 
 msgid "The kingdom's tailors dress up the game: new looks bought with balls, for the buttons and the mini-games. They don't take up backpack space, and you can switch back any time. Each kingdom sells its own."
 msgstr "왕국의 재단사들이 게임을 꾸며 줘요: 볼로 사는 새 모습, 버튼과 미니게임에. 배낭 자리를 차지하지 않고, 언제든 되돌릴 수 있어요. 왕국마다 파는 게 달라요."
@@ -13504,7 +13504,7 @@ msgstr "산비에서 프리이시까지 왕복하면 좋은 출발이에요."
 
 #. data/magazine.json: the magazine guide, page "On the road"
 msgid "The road is cut into circles, and each one can hold trouble, a sign, or something worth picking up. Walking is free and slow. A shared ride is cheap. A private wagon brings guards."
-msgstr "길은 칸으로 나뉘고, 칸마다 말썽이나 징조, 주울 만한 것이 있을 수 있어요. 걷기는 공짜지만 느려요. 공용은 싸요. 전용 마차에는 경비가 붙어요."
+msgstr "길은 칸으로 나뉘고, 칸마다 말썽이나 징조, 주울 만한 것이 있을 수 있어요. 걷기는 공짜지만 느려요. 합승은 싸요. 전용 마차에는 경비가 붙어요."
 
 #. data/magazine.json: the magazine guide, page "Top secret"
 msgid "The Safe Fishing Prayer on Sanbi's beach is short, free, and gives the next fights a head start. Listen to the drums, then answer."
