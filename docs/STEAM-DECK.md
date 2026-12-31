@@ -7,7 +7,7 @@ Sinoi the Fisherman will come to Steam after the Android release, aiming for Ste
 
 ## 1. The web version in Chrome
 
-The game's website is <https://deovandski.github.io/Sinoi-the-fisherman/>, and the game itself is at `/play/`.
+The game's website is <https://sinoi.husbandoutworld.com/>, and the game itself is at `/play/`.
 
 ### Add Chrome to Steam (once)
 - **From Game Mode:** Library › the **Non-Steam** tab (R1 to switch tabs) › **Add Chrome**. Steam installs it for you.
@@ -23,7 +23,7 @@ The game's website is <https://deovandski.github.io/Sinoi-the-fisherman/>, and t
 3. In **Launch Options**, leave what's there and add this at the end, after a space:
 
    ```
-   --window-size=1024,640 --force-device-scale-factor=1.25 --device-scale-factor=1.25 --kiosk "https://deovandski.github.io/Sinoi-the-fisherman/play/"
+   --window-size=1024,640 --force-device-scale-factor=1.25 --device-scale-factor=1.25 --kiosk "https://sinoi.husbandoutworld.com/play/"
    ```
 
    `--kiosk` opens the page full screen with no tabs or address bar; the other options fit it to the Deck's screen.

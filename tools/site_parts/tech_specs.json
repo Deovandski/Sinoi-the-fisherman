@@ -42,6 +42,7 @@
       {"icon": "🔁", "title": "Check every copy against its source", "text": "shared page parts, game strings, translations, the ideas log", "code": "sync_site.py --check"},
       {"icon": "🔒", "title": "Check what leaves the site", "text": "nothing loaded from another site, every outside link named in the privacy policy, every GitHub Action and Python package pinned", "code": "check_outbound.py --check"},
       {"icon": "🔢", "title": "Work out the version", "text": "MAJOR.MINOR plus the pull requests merged since", "code": "tools/version.py --stamp"},
+      {"icon": "📍", "title": "Ask GitHub for the site's address", "text": "the pages, the game's links and the sitemap are built with the address the site really has", "code": "tools/site_address.py --stamp"},
       {"icon": "🎮", "title": "Export the web game", "text": "an installable app at /play/", "code": "godot --export-release Web"},
       {"icon": "📴", "title": "Fake deploy", "text": "a new page on the first visit, offline still works, and an update isn't taken for a crash", "code": "check_fresh_deploy.py"},
       {"icon": "📜", "title": "History numbers", "text": "for the version being built now", "code": "site_history.py"},

@@ -37,5 +37,5 @@ Write to [Deovandski@wizarddeosolutions.com](mailto:Deovandski@wizarddeosolution
 Last updated December 25, 2026. Copyright (c) 2026, Deovandski Skibinski Junior.
 
 <!-- This file is the one source of the terms page: python3 tools/sync_site.py writes it into site/terms.html
-     ("One source" in CLAUDE.md). Website: https://deovandski.github.io/Sinoi-the-fisherman/terms.html
+     ("One source" in CLAUDE.md). Website: https://sinoi.husbandoutworld.com/terms.html
      Google Play asks a trader for this link for each app (docs/BUILDING.md, "Trader status"). -->

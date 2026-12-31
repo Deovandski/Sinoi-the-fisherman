@@ -318,6 +318,7 @@ jobs:
         run: |
           # Pinned with their hashes (#636): nothing unchecked is installed.
           pip install --quiet --require-hashes -r tools/requirements-ci.txt
+          python3 tools/site_address.py --check
           python3 tools/sync_site.py --check
           python3 tools/site_history.py --check
           python3 tools/game_pot.py --check
@@ -350,6 +351,17 @@ jobs:
         run: |
           python3 tools/version.py --check
           python3 tools/version.py --stamp
+
+      # Where the site is served is set in Settings > Pages (Custom domain), so GitHub is asked, and the pages, the
+      # game's links and the sitemap are built with that address. After changing it, run this workflow again.
+      - name: Ask GitHub for the site's address
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+      - name: Build with the address the site has now (tools/site_address.py)
+        env:
+          ADDRESS: ${{ steps.pages.outputs.base_url }}
+        run: python3 tools/site_address.py --stamp "$ADDRESS"
 
       - name: Export web build (installable PWA at /play/)
         run: |
@@ -413,7 +425,7 @@ jobs:
           test -f site/debug/index.html || { echo "::error::missing site/debug/index.html"; exit 1; }
           grep -q 'name="robots" content="noindex' site/debug/index.html || { echo "::error::debug page must be noindex"; exit 1; }
           # Listed nowhere: no link or URL to it (the privacy text may still mention it by name).
-          if grep -q "Sinoi-the-fisherman/debug" site/sitemap.xml site/llms.txt site/llms-full.txt; then echo "::error::the debug page must stay out of sitemap.xml and llms*.txt"; exit 1; fi
+          if grep -qF "$(python3 tools/site_address.py)debug" site/sitemap.xml site/llms.txt site/llms-full.txt; then echo "::error::the debug page must stay out of sitemap.xml and llms*.txt"; exit 1; fi
 
       - name: Report deployed size
         run: |
@@ -427,9 +439,6 @@ jobs:
             echo "| Pages without the game | $(du -sh --exclude=play site | cut -f1) |"
           } >> "$GITHUB_STEP_SUMMARY"
           du -sh site site/play
-
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
 
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

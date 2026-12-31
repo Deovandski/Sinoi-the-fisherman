@@ -15,7 +15,9 @@ import pathlib
 import sys
 import urllib.parse
 
-SITE_URL = "https://deovandski.github.io/Sinoi-the-fisherman/"
+import site_address
+
+SITE_URL = site_address.address()
 
 # (file under site/, public URL path). Add a page here and in sitemap.xml.
 PAGES = [

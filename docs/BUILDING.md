@@ -34,15 +34,26 @@ cd site && python3 -m http.server 8000                             # open http:/
 - It's a **PWA** (Progressive Web App): Godot writes `index.manifest.json`, `index.service.worker.js`, `index.offline.html` and the 144, 180 and 512 px icons from `game/web/`. Options: fullscreen, portrait, theme `#10243a`, offline page `game/web/offline.html`. `game/web/` has a `.gdignore`, so Godot doesn't import those files as game assets.
 - `tools/web_postexport.py` must run after every export. It:
   - adds the short name, id, scope, description and theme color to the manifest;
-  - writes `site/manifest.webmanifest`, the same app seen from the landing page, so *Install* works on `/` as well as `/play/`. Both share the id `/Sinoi-the-fisherman/` and the whole site as scope, so either page installs the same app, which opens into the game. **Never change the id**: a new id makes installed players' app a different app;
+  - writes `site/manifest.webmanifest`, the same app seen from the landing page, so *Install* works on `/` as well as `/play/`. Both share the id `/Sinoi-the-fisherman/` and the whole site as scope, so either page installs the same app, which opens into the game. **Never change the id**: a new id makes installed players' app a different app (it's only a name, so it stays the same on the custom domain, where no such folder exists);
   - makes the service worker **network first** (issue #18): the page and every game file are fetched with `cache: 'no-cache'` (a cheap "not modified" when nothing changed), and the saved copy is used only offline (or, for the page, after 4 seconds). One online visit still caches the whole game, and the `/play/` folder URL works offline;
   - loads `index.js` as `index.js?v=<CACHE_VERSION>`, so a new page never runs the browser's in-memory copy of an old script;
   - takes the play page's meta description, the manifest description and the `<noscript>` text from `game/data/credits.json`.
 - **Updates:** every export gets a new `CACHE_VERSION` (Godot stamps the time). The first visit after a deploy runs the new game, because pages and game files come from the network first. The new worker takes over at once and drops the old saved copies. Nothing progresses while the app is closed; only the files are cached. In the background (another app, the home screen, the screen off), the game saves, writes the save to the browser's storage at once and suspends its sound; back in front, the sound resumes (`scripts/autoload/lifecycle.gd`, issue #119; `tools/web_postexport.py` exposes Godot's file and audio objects as `window.sinoiGodot` for it). If a deploy lands while the game is open, the title screen shows *New version ready: tap to update*: the page compares the version it's running (`index.js?v=<CACHE_VERSION>`) with the deployed worker's `CACHE_VERSION`, and the tap saves and reloads (issue #107). It never shows on a launch that already runs the newest game.
-- **Fake-deploy check:** `python3 tools/check_fresh_deploy.py site` (after the export) serves the site like GitHub Pages, installs the worker in headless Chrome, changes the page, the script and the worker, and checks the first visit picks them up, the saved copies update, offline still works and the landing page isn't controlled by the game's worker. CI runs it on every build; it needs playwright (`pip install --require-hashes -r tools/requirements-ci.txt` installs it and the other tools' packages, pinned, #636) and Chrome.
+- **Fake-deploy check:** `python3 tools/check_fresh_deploy.py site` (after the export) serves the site like GitHub Pages, installs the worker in headless Chrome, changes the page, the script and the worker, and checks the first visit picks them up, the saved copies update, offline still works and the landing page isn't controlled by the game's worker. Then it moves the site to another address and checks that a player who comes back to the old one gets the game at the new one. CI runs it on every build; it needs playwright (`pip install --require-hashes -r tools/requirements-ci.txt` installs it and the other tools' packages, pinned, #636) and Chrome.
 - The worker's scope is `play/` only: the landing page and `privacy.html` are plain pages. GitHub Pages lets browsers keep any page for up to 10 minutes, which we can't change.
 - `site/play/` and `site/manifest.webmanifest` are generated (by CI or locally) and ignored by git.
 - The engine download is about 10 MB gzipped; the first load can take a few seconds on phones.
+
+### The website's address
+
+The site is moving from this repository's address on `deovandski.github.io` to **`https://sinoi.husbandoutworld.com/`** (Deovandski, 2026-12-30).
+
+- The address is written once, `links.website` in `game/data/credits.json`. `python3 tools/site_address.py --check` (CI) fails when a file that names it has another one, or the old one.
+- GitHub decides where the site is served (repository Settings › Pages › Custom domain), so the website and Android workflows ask it and build with that address (`tools/site_address.py --stamp`, not committed). The same commit works before and after a move. No `CNAME` file: GitHub ignores it for a site published by a workflow.
+- **To move the site:** first deploy a build whose offline worker lets a redirect through (`redirect: 'manual'` in `tools/web_postexport.py`, since the pull request of this section), and give players time to visit once: a browser that still has an older worker shows an error at `/play/` on the old address, not the new site. Then set the custom domain, run **Website and web build** again from the Actions tab, and tick **Enforce HTTPS** when GitHub offers it (up to 24 hours). The game needs HTTPS, so it doesn't start at the new address before the certificate is there.
+- GitHub sends every visit to the old address on to the same page at the new one.
+- **What stays behind:** a browser keeps saves, controls, looks and the language per address. *Export save* before the move and *Import save* after it carry the save over, nothing else. An installed web app has to be installed again.
+- **Outside the repository:** the website field on the repository's page, the terms and privacy links in Play Console (below), and the new address in Google Search Console and Bing Webmaster Tools.
 
 ### Install app button
 
@@ -61,7 +72,7 @@ cd site && python3 -m http.server 8000                             # open http:/
 - `site/llms.txt` (an index in the [llms.txt](https://llmstxt.org/) format) and `site/sitemap.xml` are **hand-written**, except the summary line of `llms.txt`, which `tools/sync_site.py` writes from `credits.json`. Update both when a page is added to `site/` or a doc moves.
 - `site/llms-full.txt` is **generated** at deploy time by `tools/build_llms_full.py` from the pages listed in its `PAGES` list (text only: no navigation, scripts or photo viewer). Add new pages to that list. Locally: `python3 tools/build_llms_full.py site` after the web export.
 - Every page's head carries `<link rel="canonical">`, `<link rel="alternate" type="text/markdown" href="llms.txt">` and the sitemap link; the Play page gets them from the Web preset's `html/head_include`, and `tools/web_postexport.py` adds its meta description and replaces Godot's bare `<noscript>` line with a description and a link home.
-- A project site's own `robots.txt` is ignored (crawlers only read the domain root), so the sitemap has to be submitted by hand: Bing Webmaster Tools and Google Search Console.
+- The site has no `robots.txt` (on `github.io` crawlers only read the domain root's, so it was never of use), so the sitemap has to be submitted by hand: Bing Webmaster Tools and Google Search Console.
 
 ### Share this page
 
@@ -175,8 +186,8 @@ Release signing happens **only on the maintainer's machine**. The release keysto
 The game goes on Google Play from a new organization account for Wizard Deo Solutions, LLC, declared as a trader, and not from the account in Deovandski's own name (Deovandski, 2026-12-25; [Google's rules](https://support.google.com/googleplay/android-developer/answer/17594752)). A new account declares trader status when it's created. Then the game needs its own steps, when it's added to Play Console:
 
 1. **The account:** an organization account needs a D-U-N-S number (free from Dun & Bradstreet, but it can take up to 30 days), a website, and a developer email that isn't a personal or generic address ([what Google asks for](https://support.google.com/googleplay/android-developer/answer/13628312)). Its legal name and address come from the Google payments profile and must match the Dun & Bradstreet record. The company named in `TERMS.md` and `PRIVACY.md` is the one on the account.
-2. **Trader status for the game:** Play Console › the game › Monitor and improve › Policy and programs › App content. Confirm it, certify that the game follows the law, and give the terms link: `https://deovandski.github.io/Sinoi-the-fisherman/terms.html`.
-3. **Privacy policy link**, on the same App content page: `https://deovandski.github.io/Sinoi-the-fisherman/privacy.html`. Google also wants it inside the app: Settings › About.
+2. **Trader status for the game:** Play Console › the game › Monitor and improve › Policy and programs › App content. Confirm it, certify that the game follows the law, and give the terms link: `https://sinoi.husbandoutworld.com/terms.html`.
+3. **Privacy policy link**, on the same App content page: `https://sinoi.husbandoutworld.com/privacy.html`. Google also wants it inside the app: Settings › About.
 
 From March 1, 2027 Google shows the account's address and phone number on the game's page. They live in Play Console only: never write them in this repository, the website or the game.
 
