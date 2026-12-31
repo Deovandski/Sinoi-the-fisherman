@@ -99,12 +99,29 @@ func _init() -> void:
 	_test_unused_music()
 	_test_trouble(audio)
 	_test_inn_and_road(audio)
+	_test_sources()
 	audio.stop_music()
 	await process_frame
 	audio.free()
 	if _failures == 0:
 		print("All sound tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Every sound effect says where it came from (Deovandski, 2026-12-31, when
+## Vraki Atlas began to share them), and the list names none that's gone.
+func _test_sources() -> void:
+	var listed: Array[String] = []
+	for line in FileAccess.get_file_as_string("res://assets/placeholder/sfx/README.md").split("\n"):
+		if line.begins_with("| `"):
+			listed.append(line.get_slice("`", 1))
+	var made: Array[String] = Sound.names("sfx")
+	for name: String in Blip.build_all():
+		made.append(name)
+	for name in made:
+		_check(listed.count(name) == 1, "%s is once in the list of where sounds came from (sfx/README.md)" % name)
+	for name in listed:
+		_check(made.has(name), "the list's %s is a sound the game has" % name)
 
 
 ## A game with a beat of its own (issue #1073): the song fades out and waits,

@@ -333,7 +333,7 @@ The icons (9 px with text, 16 px in the panel) come from the series' own ball ar
 
 ## Sound (built, #74)
 
-Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and noise voices, fixed seeds, so a rerun writes the same files) until a composer's tracks and real recordings replace it (same names in `game/assets/music/` and `game/assets/sfx/`).
+Placeholder chiptune sound, made by `tools/sound_gen.py` (square, triangle and noise voices, fixed seeds, so a rerun gives the same sounds) until a composer's tracks and real recordings replace it (same names in `game/assets/music/` and `game/assets/sfx/`). Where every sound came from, its licence and how to make more: [`game/assets/placeholder/sfx/README.md`](../../game/assets/placeholder/sfx/README.md).
 
 - **Music** (loops, 15–25 s each, faded from one to the next): `title` (home, Debug), `map` (the Play map), `fishing_day` and `fishing_night` (trips), `market`. These placeholders are gone: the music is Deo's now (below).
 - **Sound effects:** taps, a coin and a heap of coins (selling), the cast, a bite (a zap when it's a Fihi), the catch fanfare and splash, an escape, packing, throwing back, out of energy, the sleep lullaby, the travel bell, and the intro's snore and yawn, and a White Roundie's rumbling purr. The fight box keeps its own code-made blips.
