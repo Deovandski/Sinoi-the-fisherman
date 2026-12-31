@@ -9,7 +9,7 @@ uniform float night : hint_range(0.0, 1.0) = 0.0;
 uniform float soft : hint_range(0.0, 1.0) = 0.0;
 uniform bool has_windows = false;
 uniform vec3 windows = vec3(0.255, 0.345, 0.478);
-uniform vec3 lit = vec3(1.0, 0.80, 0.42);
+uniform vec3 lit = vec3(0.957, 0.984, 1.0);   // Fost stone lamps are white (#1173)
 uniform vec3 dark = vec3(0.34, 0.42, 0.66);
 
 void fragment() {

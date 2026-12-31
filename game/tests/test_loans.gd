@@ -287,6 +287,7 @@ func _sharks() -> void:
 	for i in 6:
 		Loans.buy_gel(save)
 	_check(Loans.danger(save) == "high" and Loans.roll_chance(save) > 0.0, "high danger: they find him anyway")
+	_test_threat_letter(save.duplicate(true))
 	# A bad roll: in 1015 A.G. the sharks only threaten Itanema (issue #274, option B).
 	_check(Loans.overnight(save, 0.0) == "threat" and Loans.threatened(save), "a bad roll: the sharks threaten Itanema")
 	var taken_day := int(save.play.day)
@@ -391,3 +392,47 @@ func _check(condition: bool, label: String) -> void:
 	if not condition:
 		_failures += 1
 		print("  FAIL ", label)
+
+
+## The sharks' threat is a letter he has to receive (#1176): nothing counts
+## before he has it, and a Forway official brings it in the end.
+func _test_threat_letter(save: Dictionary) -> void:
+	save.location = "Minala"
+	var sent := int(save.play.day)
+	_check(Loans.overnight(save, 0.0) == "" and Loans.threat_waits(save) and not Loans.threatened(save), "with no embassy the threat waits")
+	_check(LettersToSinoi.waiting(save) >= 1, "the map says a letter waits")
+	var walks := int(Travel.find(LettersToSinoi.office(save), "Minala").circles)
+	var patience := int(Loans.config().letters.by_hand_after)
+	_check(LettersToSinoi.by_hand_days(save) == patience + walks and walks > 0, "an official needs %d days and the road there" % patience)
+	# He picks it up in a town with an embassy.
+	var town := save.duplicate(true)
+	town.play.day = sent + 2
+	town.location = "Sanbi"
+	_check(LettersToSinoi.pick_up(town) and Loans.threatened(town) and Loans.threat_due(town) == sent + 2 + 10 and not bool(Loans.loans(town).threat_by_hand), "in Sanbi he gets it, and ten days count from then")
+	_check(not LettersToSinoi.pick_up(town), "once")
+	# On the road to a town with an embassy he hasn't got it yet.
+	var road := save.duplicate(true)
+	road.location = "Sanbi"
+	road.play.journey = {"from": "Minala", "to": "Sanbi", "day": sent}
+	_check(not LettersToSinoi.can_get(road) and Loans.overnight(road, 0.0) == "", "nor on the road")
+	# He stays away: the official comes.
+	var away := save.duplicate(true)
+	var got := 0
+	for i in range(1, 60):
+		away.play.day = sent + i
+		if Loans.overnight(away, 0.0) == "threat":
+			got = i
+			break
+	_check(got == patience + walks and bool(Loans.loans(away).threat_by_hand) and Loans.threat_due(away) == sent + got + 10, "hiding away: by hand after %d days (%d)" % [patience + walks, got])
+	# Paid before he read it: nothing to fear.
+	save.pearls = 1000000
+	for region in Loans.loans(save).sharks.keys():
+		Loans.pay_shark(save, str(region))
+	_check(not Loans.threat_waits(save), "every shark paid: the letter means nothing")
+	# A plea needs a pearl.
+	var poor: Dictionary = SaveManagerScript.default_data()
+	Loans.borrow_shark(poor, "sanbi", 100)
+	poor.pearls = 0
+	_check(Loans.plea_blocked(poor, "sanbi", "Sanbi").contains("charity") and Loans.send_plea(poor, "sanbi", "Sanbi").is_empty(), "no pearl, no letter")
+	poor.pearls = 1
+	_check(not Loans.send_plea(poor, "sanbi", "Sanbi").is_empty() and int(poor.pearls) == 0, "one pearl a letter")

@@ -57,7 +57,7 @@ func _test_prices() -> void:
 	_check(ItanemaWish.price(other, str(w.gift), str(w.cheap)) == base, "the usual price when there's no wish for it")
 	var before := int(save.pearls)
 	_check(ItanemaCare.send(save, str(w.gift), str(w.cheap)) >= 0, "sent from the cheap store")
-	_check(before - int(save.pearls) == ItanemaWish.price(save, str(w.gift), str(w.cheap)), "paid the cheap price")
+	_check(before - int(save.pearls) == ItanemaWish.price(save, str(w.gift), str(w.cheap)) + Winga.price(), "paid the cheap price, and a pearl for the Winga")
 
 
 func _test_quest_done() -> void:
@@ -131,6 +131,31 @@ func _test_letter_waits() -> void:
 	save.location = "Deltacross"
 	_check(LettersToSinoi.pick_up(save) and wishes.call() == 1 and LettersToSinoi.waiting(save) == 0, "in Deltacross he reads it")
 	_check(not LettersToSinoi.pick_up(save), "once")
+	# Never read, it still makes her sad the day after (#1176), once.
+	var away := _save(day)
+	away.location = "Minala"
+	ItanemaWish.morning(away)
+	var happy := int(ItanemaCare.state(away).happy)
+	var last := int(ItanemaWish.at(day).end)
+	for d in range(day + 1, last + 1):
+		away.play.day = d
+		ItanemaWish.morning(away)
+	_check(int(ItanemaCare.state(away).happy) == happy, "not before its last day")
+	for d in [last + 1, last + 2]:
+		away.play.day = d
+		ItanemaWish.morning(away)
+	_check(int(ItanemaCare.state(away).happy) == happy - int(ItanemaWish.rules().sad), "the letter went unread: she's sad, once (%d from %d)" % [int(ItanemaCare.state(away).happy), happy])
+	var missed := Quests.list(away).filter(func(q): return str(q.kind) == ItanemaWish.KIND)
+	_check(missed.size() == 1 and str(missed[0].state) == Quests.FAILED and not bool(missed[0].tracked) and ItanemaWish.view(away, missed[0]).text.contains("embassy"), "the Journal says why")
+	# The very toy she wished for, sent before he read of it.
+	var lucky := _save(day)
+	lucky.location = "Minala"
+	ItanemaWish.morning(lucky)
+	_check(ItanemaWish.got(lucky, str(ItanemaWish.at(day).gift)) > 0, "the right toy by luck makes her happier")
+	lucky.play.day = last + 1
+	var after := int(ItanemaCare.state(lucky).happy)
+	ItanemaWish.morning(lucky)
+	_check(int(ItanemaCare.state(lucky).happy) == after, "and nothing was missed")
 	var pearls := int(save.pearls)
 	var toy := str(ItanemaCare.gifts_at("Minala")[0].id)
 	_check(ItanemaCare.send(save, toy, "Minala") == -1 and int(save.pearls) == pearls, "no gift is sent from Minala, and nothing is paid")

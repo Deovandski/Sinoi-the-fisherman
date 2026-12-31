@@ -362,17 +362,26 @@ static func energy_per_circle() -> float:
 	return float(_travel.get("energy_per_circle", 0.5))
 
 
-## A road Sinoi never takes (places.json travel.closed_roads; Deovandski,
-## 2026-12-13): its "why" ("sinoi": Sinoi himself does not travel there), or
-## "" if it's open. The desert between Sundeath and Flatland, and the Bahyum
-## road from Forway to Tolerideme.
-static func closed_road(a: String, b: String) -> String:
+## A road Sinoi doesn't take on game day `day` (places.json
+## travel.closed_roads; Deovandski, 2026-12-13): its "why" ("sinoi": Sinoi
+## himself does not travel there), or "" if it's open. The desert between
+## Sundeath and Flatland never is. The road past Bahyum, from Forway to
+## Tolerideme, is while the castle isn't moody ("calm"; CastleMood, #1174):
+## with no day, it's closed.
+static func closed_road(a: String, b: String, day := 0) -> String:
 	_load()
 	for c in _travel.get("closed_roads", []):
 		var pair: Array = c.get("between", [])
 		if pair.size() == 2 and ((pair[0] == a and pair[1] == b) or (pair[0] == b and pair[1] == a)):
+			if bool(c.get("calm", false)) and day > 0 and CastleMood.calm(day):
+				return ""
 			return str(c.get("why", "sinoi"))
 	return ""
+
+
+## Whether `trip` goes by Bahyum's castle.
+static func past_castle(trip: Dictionary) -> bool:
+	return (trip.get("legs", []) as Array).any(func(leg): return str(leg.to) == "Bahyum")
 
 
 ## The line that says why, for the map.
@@ -390,10 +399,13 @@ static func off_limits_text(id: String) -> String:
 ## (a leg's "via" names which of two roads between the same places it takes,
 ## "" for the only or the unnamed one; the shorter is taken, issue #987)
 ## (or `to` is off limits; routes never pass through an off-limits place or
-## along a closed road). `shared` keeps to the roads a shared wagon or boat
-## runs on (private_only()); trip_for() picks by the way he travels.
-static func find(from: String, to: String, shared := false) -> Dictionary:
-	if from == to or place(from).is_empty() or place(to).is_empty() or off_limits(to):
+## along a closed road, but for the road past Bahyum on a calm day). `shared`
+## keeps to the roads a shared wagon or boat runs on (private_only()), `day` is
+## the day he sets out (kept in the trip: a road can be open on some days
+## only), and `avoid` lists places not to go to or through; trip_for() picks by
+## the way he travels.
+static func find(from: String, to: String, shared := false, day := 0, avoid := []) -> Dictionary:
+	if from == to or place(from).is_empty() or place(to).is_empty() or off_limits(to) or avoid.has(from) or avoid.has(to):
 		return {}
 	var dist := {from: 0}
 	var prev := {}
@@ -408,7 +420,9 @@ static func find(from: String, to: String, shared := false) -> Dictionary:
 		done[u] = true
 		for r in routes():
 			var v := str(r.to) if str(r.from) == u else (str(r.from) if str(r.to) == u else "")
-			if v == "" or done.has(v) or off_limits(v) or closed_road(u, v) != "" or (shared and private_only(u, v)):
+			if v == "" or done.has(v) or avoid.has(v) or closed_road(u, v, day) != "" or (shared and private_only(u, v)):
+				continue
+			if off_limits(v) and not _passes(v, day):
 				continue
 			var d := int(dist[u]) + int(r.circles)
 			if not dist.has(v) or d < int(dist[v]):
@@ -421,7 +435,16 @@ static func find(from: String, to: String, shared := false) -> Dictionary:
 	while v != from:
 		legs.push_front({"from": prev[v][0], "to": v, "circles": prev[v][1], "via": prev[v][2]})
 		v = prev[v][0]
-	return {"from": from, "to": to, "circles": int(dist[to]), "legs": legs}
+	var trip := {"from": from, "to": to, "circles": int(dist[to]), "legs": legs}
+	if day > 0:
+		trip["day"] = day
+	return trip
+
+
+## Whether a road may lead on through off-limits `id` on `day`: past Bahyum's
+## castle while it isn't moody. He never stops there.
+static func _passes(id: String, day: int) -> bool:
+	return id == "Bahyum" and day > 0 and CastleMood.calm(day)
 
 
 ## True for a road or lane no shared wagon or boat runs on (places.json
@@ -438,17 +461,29 @@ static func private_only(a: String, b: String) -> bool:
 ## the roads the shared boat runs on (Sanbi to Tastyleaf by the ocean, not
 ## through Cruro) and take a private one only when nothing else gets there,
 ## which the shared wagon and boat never do ({} then).
-static func trip_for(from: String, to: String, way_id := DEFAULT_WAY) -> Dictionary:
+## `day` is the day he sets out. Merchants and an Egua don't go to Cruro or
+## through it ("boats_only"; Deovandski, #1175: "Merchants don't really go
+## there often enough for this to make sense and neither it makes sense for
+## Sinoi to go there with his Egua").
+static func trip_for(from: String, to: String, way_id := DEFAULT_WAY, day := 0) -> Dictionary:
+	var avoid := boats_only() if way_id == "merchant" or bool(way(way_id).get("egua", false)) else []
 	if not bool(way(way_id).get("private_roads", false)):
-		var trip := find(from, to, true)
+		var trip := find(from, to, true, day, avoid)
 		if not trip.is_empty() or way_id == "shared":
 			return trip
-	return find(from, to)
+	return find(from, to, false, day, avoid)
+
+
+## The places only a private boat or the Half-Cruro guild's reaches
+## (places.json travel.boats_only, #1175).
+static func boats_only() -> Array:
+	_load()
+	return _travel.get("boats_only", [])
 
 
 ## Whether `way_id` takes the very road of `trip`.
 static func same_road(trip: Dictionary, way_id: String) -> bool:
-	return trip_for(str(trip.get("from", "")), str(trip.get("to", "")), way_id).get("legs", []) == trip.get("legs", [])
+	return trip_for(str(trip.get("from", "")), str(trip.get("to", "")), way_id, int(trip.get("day", 0))).get("legs", []) == trip.get("legs", [])
 
 
 ## True for a way that's shown but not open to him yet: the Half-Cruro
@@ -574,22 +609,24 @@ static func water(trip: Dictionary) -> String:
 ## the Shared Wagon, walking (land only) and the Private Wagon; with one,
 ## Ride and Ride with Escort; and a merchant's free ride when one is on offer
 ## for this trip (Merchants.offer_for). No shared boat to a private_only()
-## place. Only the trip's two ends count: each way has a road of its
-## own (trip_for).
+## place, and no Egua or merchant to a boats_only() one: his Egua's rider takes
+## the private boat there. Only the trip's two ends and its day count: each way
+## has a road of its own (trip_for).
 static func ways_for(save: Dictionary, trip: Dictionary) -> Array:
 	var out := []
 	var from := str(trip.get("from", ""))
 	var to := str(trip.get("to", ""))
-	var shared := trip_for(from, to, "shared")
-	if Egua.owns(save):
+	var day := int(trip.get("day", 0))
+	var shared := trip_for(from, to, "shared", day)
+	if Egua.owns(save) and not trip_for(from, to, "ride", day).is_empty():
 		out.append_array(["ride", "ride_escort"])
 	else:
 		if not shared.is_empty():
 			out.append("shared")
-			if water(shared) == "none":
+			if water(shared) == "none" and not Egua.owns(save):
 				out.append("walk")
 		out.append("private")
-	if Merchants.offer_for(save, to):
+	if Merchants.offer_for(save, to) and not trip_for(from, to, "merchant", day).is_empty():
 		out.append("merchant")
 	if half_cruro_goes(from, to):
 		out.append("half_cruro")
@@ -606,7 +643,7 @@ static func stranded(save: Dictionary, trip: Dictionary, ways: Array) -> bool:
 	var from := str(trip.get("from", ""))
 	if Market.has_market(from) or Loans.has_embassy(from):
 		return false
-	return ways.all(func(w): return locked(save, str(w)) or price_for(save, trip_for(from, str(trip.get("to", "")), str(w)), str(w)) > int(save.get("pearls", 0)))
+	return ways.all(func(w): return locked(save, str(w)) or price_for(save, trip_for(from, str(trip.get("to", "")), str(w), int(trip.get("day", 0))), str(w)) > int(save.get("pearls", 0)))
 
 
 ## What carries him on `trip`: water() without the circles off the road,
@@ -778,7 +815,7 @@ static func go(save: Dictionary, to: String, way_id := DEFAULT_WAY) -> Dictionar
 		return {"ok": false, "reason": "here", "trip": {}}
 	if off_limits(to):
 		return {"ok": false, "reason": "off_limits", "trip": {}}
-	var trip := trip_for(here, to, way_id)
+	var trip := trip_for(here, to, way_id, int(save.get("play", {}).get("day", 0)))
 	if trip.is_empty():
 		return {"ok": false, "reason": "no_route", "trip": {}}
 	if locked(save, way_id):

@@ -105,6 +105,8 @@ def collect() -> dict:
         for f in pl.get("fishing", []):   # a spot with its own name (End Lake, issue #349)
             if f.get("name"):
                 add(po_escape(f["name"]), None, f"#. data/places.json: {pl['id']}.fishing name (a place in the World Lore: write it as the glossary does)")
+            if f.get("energy_about"):
+                add(po_escape(f["energy_about"]), None, f"#. data/places.json: {pl['id']}.fishing energy_about (what this water does to him)")
         if pl.get("water"):
             add(po_escape(pl["water"]), None, f"#. data/places.json: {pl['id']}.water")
     for e in data("routes.json").get("edge_lands", []):   # the lands past the map's edge (#1002)

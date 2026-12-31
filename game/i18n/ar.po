@@ -320,6 +320,12 @@ msgstr "حارس من فورواي يرافقك في رحلتك القادمة �
 msgid "A Forway notice"
 msgstr "إشعار من فورواي"
 
+msgid "A Forway official brought it by hand, and told the sharks that Sinoi has it."
+msgstr ""
+
+msgid "A Forway official hands Sinoi a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr ""
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "دورية من فورواي"
@@ -4320,6 +4326,10 @@ msgstr "كأس بحيرة إند"
 msgid "End Lake in Forway is a sewage lake, and nearly everything on the line there is junk. It's also the best place in Vraki to pull up treasure."
 msgstr "بحيرة إند في فورواي بحيرة مجارٍ، ومعظم ما يعلق بالخيط هناك خردة. وهي أيضًا أفضل مكان في فراكي لإخراج الكنوز."
 
+#. data/places.json: Forway.fishing energy_about (what this water does to him)
+msgid "End Lake stinks: Sinoi tires faster here."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "End Lake, in Forway. You won't wait long."
 msgstr "بحيرة إند، في فورواي. لن تنتظر طويلًا."
@@ -6574,6 +6584,10 @@ msgstr "وصلتها آخر هدية قبل %d أيام."
 
 msgid "Her last gift reached her today."
 msgstr "وصلتها آخر هدية اليوم."
+
+#, c-format
+msgid "Her letter waited at an embassy until it was too late. The %s never came, and Itanema is sad."
+msgstr ""
 
 #. data/road_events.json: wood_people: a choice (a button)
 msgid "Herd them to the stone"
@@ -8906,6 +8920,9 @@ msgstr "لا سوق هنا. الكرورو يقايضون: حبر وريش وأ�
 msgid "No other shark's debt to take over."
 msgstr "لا دين لمُرابٍ آخر يمكن نقله."
 
+msgid "\"No pearl, no letter! Forway is NOT a charity!\""
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "لا صور بعد. التقط واحدة من صفحة سمكة في اليوميات، بالكاميرا."
 
@@ -9726,6 +9743,9 @@ msgstr "سُلِّم الطرد"
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
 msgstr "خريطة على الرق"
+
+msgid "Past Bahyum"
+msgstr ""
 
 msgid "Paste save"
 msgstr "لصق الحفظ"
@@ -13657,6 +13677,10 @@ msgstr "خيّاطو المملكة يُلبسون اللعبة: مظاهر جد
 msgid "The Kumurso Glow only comes up at Flatland. The leather bag is the rarest."
 msgstr "وهج كومورسو لا يخرج إلا في فلاتلاند. والصُّرّة الجلدية هي الأندر."
 
+#. data/places.json: Endlessboil.fishing energy_about (what this water does to him)
+msgid "The lake boils: Sinoi tires twice as fast here."
+msgstr ""
+
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "سُدّد آخر بيرل. شارته نظيفة والسفارات تخدمه من جديد، لكن فورواي لن تقرضه مرة أخرى."
 
@@ -13669,6 +13693,14 @@ msgstr "غرف القادة"
 
 msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
 msgstr "أسطورة الأساطير. ما زال عهده مع صيادي سانبي قائمًا، ما دامت الأسماك تفي بنصيبها."
+
+#, c-format
+msgid "The letter costs %s."
+msgstr ""
+
+#, c-format
+msgid "The letter to Forway costs %s."
+msgstr ""
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -13742,6 +13774,9 @@ msgstr "عرض التجار"
 
 msgid "The month ended first. She has new requests now."
 msgstr "انتهى الشهر أولًا. لديها طلبات جديدة الآن."
+
+msgid "The Moody Castle is calm today, so this road goes right past it. Sinoi won't stop there."
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "The fishing calendar"
 msgid "The most fish in the day wins."
@@ -14044,6 +14079,10 @@ msgstr "اللبّ الأبيض حول بذور الغوسوتام، يُفتح 
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "طاقم الشخصيات كله ينحني لك. لقد أبليت أفضل بكثير مما فعل سينوي في سلسلة #HusbandOutWorld."
+
+#, c-format
+msgid "The Winga costs %s more."
+msgstr ""
 
 #. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
 msgid "The Wood People (bandits)"

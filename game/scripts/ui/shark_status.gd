@@ -93,6 +93,7 @@ func _row(save: Dictionary, region: String, place: String) -> Control:
 			# How long the Winga takes to his home and back (issue #680).
 			var days := Loans.reply_days(place, region, save)
 			col.add_child(UiParts.paragraph(tr_n("Sent from here, the answer takes about %d day.", "Sent from here, the answer takes about %d days.", days) % days, 6, Color("8fd3ff")))
+			col.add_child(Money.text(tr("The letter costs %s."), [Winga.price()], 6, Color("8fd3ff"), false))
 			if Winga.wait(save, place, Loans.shark_home(region)) > 0:
 				col.add_child(UiParts.paragraph(Winga.late_text(), 6, Color("ffd166")))
 	return row

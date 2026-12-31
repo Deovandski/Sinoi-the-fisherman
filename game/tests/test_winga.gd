@@ -130,15 +130,34 @@ func _test_waiting() -> void:
 	_check(ForwayDebt.check(debt) == "" and int(ForwayDebt.letter(debt).arrives) == 10 + Winga.days("Forway", "Tastyleaf"), "Forway's warning flies to Tastyleaf")
 	debt.play.day = int(ForwayDebt.letter(debt).arrives)
 	Loans.loans(debt).forway.owed = 400.0
-	_check(ForwayDebt.check(debt) == "" and ForwayDebt.notice(debt) == "" and ForwayDebt.warning_landed(debt), "landed, it waits there")
+	_check(ForwayDebt.check(debt) == "" and ForwayDebt.notice(debt) == "" and ForwayDebt.landed(debt), "landed, it waits there")
 	debt.location = "Tastyleaf"
 	_check(LettersToSinoi.pick_up(debt) and ForwayDebt.notice(debt) == "warning" and ForwayDebt.letter(debt).is_empty(), "in Tastyleaf he picks it up")
-	# The guards aren't a letter.
+	# The guards come with a letter too, by an official when he stays away (#1176).
 	debt.location = "Cruro"
 	Loans.loans(debt).forway.owed = 700.0
 	ForwayDebt.check(debt)
-	debt.play.day = int(debt.play.day) + 30
-	_check(ForwayDebt.check(debt) == "default", "the guards find him in Cruro too")
+	var lands := int(ForwayDebt.letter(debt).arrives)
+	debt.play.day = lands
+	_check(ForwayDebt.check(debt) == "" and ForwayDebt.landed(debt), "in Cruro it waits")
+	debt.play.day = lands + LettersToSinoi.by_hand_days(debt) - 1
+	_check(ForwayDebt.check(debt) == "", "until an official has walked there")
+	debt.play.day = lands + LettersToSinoi.by_hand_days(debt)
+	_check(ForwayDebt.check(debt) == "default" and bool(Loans.loans(debt).forway_by_hand), "who finds him in Cruro too")
+	# A payment between the two: the guards' letter no longer holds.
+	var late := _save()
+	Loans.borrow_forway(late, 200)
+	late.location = "Cruro"
+	Loans.loans(late).forway.warned_day = 5
+	Loans.loans(late).forway.owed = 700.0
+	ForwayDebt.check(late)
+	_check(str(ForwayDebt.letter(late).kind) == "default", "the guards are sent")
+	Loans.loans(late).forway.owed = 420.0
+	ForwayDebt.paid(late)
+	late.play.day = 60
+	Loans.loans(late).forway.last_paid = 59
+	ForwayDebt.check(late)
+	_check(not ForwayDebt.in_default(late) and str(ForwayDebt.letter(late).get("kind", "")) == "warning", "paid down in time: only a new warning")
 
 
 func _test_pleas() -> void:

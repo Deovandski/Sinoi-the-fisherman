@@ -357,6 +357,14 @@ msgstr ""
 msgid "A Forway notice"
 msgstr ""
 
+#: scripts/itanema.gd
+msgid "A Forway official brought it by hand, and told the sharks that Sinoi has it."
+msgstr ""
+
+#: scripts/play_map.gd
+msgid "A Forway official hands Sinoi a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr ""
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr ""
@@ -4726,6 +4734,10 @@ msgstr ""
 msgid "End Lake in Forway is a sewage lake, and nearly everything on the line there is junk. It's also the best place in Vraki to pull up treasure."
 msgstr ""
 
+#. data/places.json: Forway.fishing energy_about (what this water does to him)
+msgid "End Lake stinks: Sinoi tires faster here."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "End Lake, in Forway. You won't wait long."
 msgstr ""
@@ -7225,6 +7237,11 @@ msgstr ""
 
 #: scripts/map/itanema_care.gd
 msgid "Her last gift reached her today."
+msgstr ""
+
+#: scripts/map/itanema_wish.gd
+#, c-format
+msgid "Her letter waited at an embassy until it was too late. The %s never came, and Itanema is sad."
 msgstr ""
 
 #. data/road_events.json: wood_people: a choice (a button)
@@ -9980,6 +9997,10 @@ msgstr ""
 msgid "No other shark's debt to take over."
 msgstr ""
 
+#: scripts/map/winga.gd
+msgid "\"No pearl, no letter! Forway is NOT a charity!\""
+msgstr ""
+
 #: scripts/album_screen.gd
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr ""
@@ -10942,6 +10963,10 @@ msgstr ""
 
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
+msgstr ""
+
+#: scripts/map/road_events.gd
+msgid "Past Bahyum"
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
@@ -15441,6 +15466,10 @@ msgstr ""
 msgid "The Kumurso Glow only comes up at Flatland. The leather bag is the rarest."
 msgstr ""
 
+#. data/places.json: Endlessboil.fishing energy_about (what this water does to him)
+msgid "The lake boils: Sinoi tires twice as fast here."
+msgstr ""
+
 #: scripts/play_map.gd
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr ""
@@ -15455,6 +15484,16 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
+msgstr ""
+
+#: scripts/ui/shark_status.gd
+#, c-format
+msgid "The letter costs %s."
+msgstr ""
+
+#: scripts/ui/embassy_desk.gd
+#, c-format
+msgid "The letter to Forway costs %s."
 msgstr ""
 
 #. data/fight_modes.json: line_guard.hint
@@ -15546,6 +15585,10 @@ msgstr ""
 
 #: scripts/map/science.gd
 msgid "The month ended first. She has new requests now."
+msgstr ""
+
+#: scripts/map/road_events.gd
+msgid "The Moody Castle is calm today, so this road goes right past it. Sinoi won't stop there."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "The fishing calendar"
@@ -15886,6 +15929,11 @@ msgstr ""
 
 #: scripts/good_ending.gd
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
+msgstr ""
+
+#: scripts/ui/itanema_panel.gd
+#, c-format
+msgid "The Winga costs %s more."
 msgstr ""
 
 #. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)

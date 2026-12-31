@@ -55,6 +55,12 @@ static func _start_ordinal() -> int:
 	return n + int(s.day) - 1
 
 
+## Game day `day` as a count of days since Asa 1st of year 0, the number the
+## lore's weather and the Bahyum-meter go by.
+static func day_number(day: int) -> int:
+	return _start_ordinal() + day - 1
+
+
 ## The date of game day `day` (1 = the start).
 static func of(day: int) -> Dictionary:
 	var n := _start_ordinal() + maxi(day, 1) - 1

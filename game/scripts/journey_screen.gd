@@ -43,6 +43,7 @@ var _since_line := 1000   # circles since his last line: the next few are quiete
 var _line := ""
 var _line_left := 0.0
 var _bubble: Control
+var _met := ""   # the encounter on the screen, counted once it's over
 
 
 ## Starts the journey: Travel.go() has paid and moved him; this records the
@@ -50,7 +51,7 @@ var _bubble: Control
 ## `way` is how he travels (Travel.WAYS; issues #279, #282).
 static func begin(from: Node, trip: Dictionary, way := Travel.DEFAULT_WAY) -> void:
 	var save: Dictionary = from.get_node("/root/SaveManager").data
-	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": way, "slept": {}, "step": "", "extra": 0}
+	save.play.journey = {"from": str(trip.from), "to": str(trip.to), "day": int(save.play.get("day", 1)), "set_out": int(trip.get("day", 0)), "at": 0, "slips": 0, "nights": 0, "back": false, "walked": 0, "sleep": "", "camp": "", "way": way, "slept": {}, "step": "", "extra": 0}
 	from.get_node("/root/SaveManager").save_local()
 	from.get_tree().change_scene_to_file(SCENE)
 
@@ -59,7 +60,7 @@ func _ready() -> void:
 	theme = UiTheme.build()
 	_save = SaveManager.data
 	var j: Dictionary = _save.play.get("journey", {})
-	_trip = Travel.trip_for(str(j.get("from", "")), str(j.get("to", "")), _way()) if not j.is_empty() else {}
+	_trip = Travel.trip_for(str(j.get("from", "")), str(j.get("to", "")), _way(), int(j.get("set_out", 0))) if not j.is_empty() else {}
 	if _trip.is_empty():
 		_save.play.journey = {}
 		get_tree().change_scene_to_file.call_deferred("res://scenes/play_map.tscn")
@@ -351,7 +352,7 @@ func _reach_stop() -> void:
 ## What circle `i` rolled on `day`, then the night. `again`: the game was
 ## closed during it, and it plays once more.
 func _circle(i: int, day: int, again := false) -> void:
-	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()), Crafting.has_lamp(_save), Travel.fewer_bandits(_way()))
+	var roll := RoadEvents.roll(day, _trip, i, Travel.encounter_cut(_save, _way()), Crafting.has_lamp(_save), Travel.fewer_bandits(_way()), RoadEvents.met(_save))
 	_rng.seed = hash("road-outcome|%d|%d|%s" % [day, i, str(_trip.to)])
 	if str(roll.get("kind", "")) == "encounter":
 		var e := RoadEvents.event(str(roll.id))
@@ -359,6 +360,7 @@ func _circle(i: int, day: int, again := false) -> void:
 			_guarded(e, i, day, again)
 			return
 		_busy = true
+		_met = str(e.id)
 		_show_event(e, i, again)
 		return
 	if str(roll.get("kind", "")) == "legend":
@@ -428,6 +430,9 @@ func _after_circle(i: int, extra_nights := 0) -> void:
 
 ## The circle's event is over, its night (and any nights it cost) isn't.
 func _settled(extra_nights := 0) -> void:
+	if not _met.is_empty():   # Perderhora: rarer each time he meets her (#1175)
+		RoadEvents.count_met(_save, _met)
+		_met = ""
 	_save.play.journey.step = "night"
 	_save.play.journey.extra = extra_nights
 

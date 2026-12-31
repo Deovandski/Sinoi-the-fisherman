@@ -320,6 +320,12 @@ msgstr "Seorang pengawal Forway ikut kamu dalam perjalanan seterusnya, ke mana s
 msgid "A Forway notice"
 msgstr "Notis daripada Forway"
 
+msgid "A Forway official brought it by hand, and told the sharks that Sinoi has it."
+msgstr ""
+
+msgid "A Forway official hands Sinoi a blue envelope with Forway's black seal: you're behind on your loan."
+msgstr ""
+
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
 msgstr "Rondaan Forway"
@@ -4100,6 +4106,10 @@ msgstr "Piala End Lake"
 msgid "End Lake in Forway is a sewage lake, and nearly everything on the line there is junk. It's also the best place in Vraki to pull up treasure."
 msgstr "End Lake di Forway ialah tasik kumbahan, dan hampir semua yang naik di situ ialah sampah. Ia juga tempat terbaik di Vraki untuk menaikkan harta."
 
+#. data/places.json: Forway.fishing energy_about (what this water does to him)
+msgid "End Lake stinks: Sinoi tires faster here."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "End Lake, in Forway. You won't wait long."
 msgstr "End Lake, di Forway. Anda tak akan menunggu lama."
@@ -6314,6 +6324,10 @@ msgstr "Hadiah terakhirnya sampai %d hari lalu."
 
 msgid "Her last gift reached her today."
 msgstr "Hadiah terakhirnya sampai kepadanya hari ini."
+
+#, c-format
+msgid "Her letter waited at an embassy until it was too late. The %s never came, and Itanema is sad."
+msgstr ""
 
 #. data/road_events.json: wood_people: a choice (a button)
 msgid "Herd them to the stone"
@@ -8636,6 +8650,9 @@ msgstr "Di sini tiada pasar. Para Cruro bertukar barang: dakwat, bulu dan benda 
 msgid "No other shark's debt to take over."
 msgstr "Tiada hutang ah long lain untuk diambil alih."
 
+msgid "\"No pearl, no letter! Forway is NOT a charity!\""
+msgstr ""
+
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "Belum ada gambar. Ambil satu dari halaman ikan dalam Jurnal, dengan kamera."
 
@@ -9441,6 +9458,9 @@ msgstr "Bungkusan dihantar"
 #. data/styles.json: parchment_map.name (a look sold at a style shop)
 msgid "Parchment map"
 msgstr "Peta kertas kulit"
+
+msgid "Past Bahyum"
+msgstr ""
 
 msgid "Paste save"
 msgstr "Tampal simpanan"
@@ -13322,6 +13342,10 @@ msgstr "Tukang jahit kerajaan mendandan permainan: rupa baharu dibeli dengan bol
 msgid "The Kumurso Glow only comes up at Flatland. The leather bag is the rarest."
 msgstr "Cahaya Kumurso hanya naik di Flatland. Uncang kulit yang paling jarang."
 
+#. data/places.json: Endlessboil.fishing energy_about (what this water does to him)
+msgid "The lake boils: Sinoi tires twice as fast here."
+msgstr ""
+
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "Pearl terakhir sudah dibayar. Lencananya bersih dan kedutaan melayannya semula, tetapi Forway tidak akan memberinya pinjaman lagi."
 
@@ -13334,6 +13358,14 @@ msgstr "Bilik para Pemimpin"
 
 msgid "The legend of legends. Its deal with Sanbi's fishermen still holds, as long as the fish keep their side of it."
 msgstr "Lagenda segala lagenda. Perjanjiannya dengan nelayan Sanbi masih kekal, selagi ikan menunaikan bahagian mereka."
+
+#, c-format
+msgid "The letter costs %s."
+msgstr ""
+
+#, c-format
+msgid "The letter to Forway costs %s."
+msgstr ""
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -13407,6 +13439,9 @@ msgstr "Tawaran pedagang"
 
 msgid "The month ended first. She has new requests now."
 msgstr "Bulan tamat dahulu. Dia ada permintaan baharu sekarang."
+
+msgid "The Moody Castle is calm today, so this road goes right past it. Sinoi won't stop there."
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "The fishing calendar"
 msgid "The most fish in the day wins."
@@ -13704,6 +13739,10 @@ msgstr "Isi keputihan di sekeliling biji Gosutam, dibuka dengan berhati-hati: ma
 
 msgid "The whole cast bows to you. You did a much better job than Sinoi did in the #HusbandOutWorld series."
 msgstr "Seluruh barisan watak tunduk hormat kepada anda. Anda jauh lebih baik daripada Sinoi dalam siri #HusbandOutWorld."
+
+#, c-format
+msgid "The Winga costs %s more."
+msgstr ""
 
 #. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
 msgid "The Wood People (bandits)"

@@ -31,7 +31,7 @@ from lore_zones import read_lore
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "game", "data")
 OUT = os.path.join(DATA, "winga_days.json")
-RULE = ("circles_per_day", "min_days", "same_town_days", "same_town_answer_days", "leaves")   # the rest is in travel_rules.json
+RULE = ("circles_per_day", "min_days", "same_town_days", "same_town_answer_days", "leaves", "price")   # the rest is in travel_rules.json
 
 
 def key(name):
@@ -70,7 +70,7 @@ def build(local=None, ref="main"):
             "'embassies': the towns Winga mail flies between, and the places with a Forway embassy (Loans.has_embassy). 'days': days[a][b] is one way, from the a-th to the b-th of the embassies followed by the outposts.",
             "'outposts': places with no embassy that letters fly to all the same (Hifuna, to One Way Camp; HusbandOutWorld #600). Sinoi finds no desk there, and no other place's mail waits there.",
             "'nearest': the embassy that keeps the letters of every other place; somebody has to pick them up there (Deovandski, 2026-12-26). null is past the map's edge.",
-            "'rule' is the part of the lore's rule the game reads; an answer flies back, so it takes twice as long, and 'same_town_answer_days' in the same town. 'leaves' is the half timehunk the day's Wingas leave in: a letter handed in later leaves the next day (Deovandski, 2026-12-26).",
+            "'rule' is the part of the lore's rule the game reads; an answer flies back, so it takes twice as long, and 'same_town_answer_days' in the same town. 'leaves' is the half timehunk the day's Wingas leave in: a letter handed in later leaves the next day (Deovandski, 2026-12-26), and 'price' the pearls a letter costs its sender (T13; charged here since issue #1173).",
         ],
         "rule": {k: post.rule[k] for k in RULE},
         "embassies": towns,

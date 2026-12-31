@@ -9,7 +9,7 @@
 		"Places with no water (Hifuna, Gandew) have none.",
 		"Sundeath fishes the Midridge Ponds at the desert's edge (Deovandski, 2026-12-12, issue #708: \"Let's allow [Sinoi] to go to Sundeath. That way he can fish it\": the Rakili).",
 		"'kind': 'fishing_spot' is a place where all Sinoi can do is fish and sleep (and chew his morning Steen): no market, embassy, loan shark or tailor (Deovandski, 2026-12-12, issue #708, of Endlessboil: \"maybe we should classify it as 'Fishing Spot' since the only thing Sinoi can do there is fish and sleep\"). The map's pop-up says so.",
-		"A fishing entry's 'needs' is the gear it takes to fish there: 'ball', the rod's ball (or better), and 'tackle', a piece of tackle he carries; 'energy_rate' is how much faster his energy goes there (Endlessboil's Boiling Lake: \"his bars are spent at 2x the rate. Requires a Sapphire rod and special tackle bought on EndlessFog\", issue #708).",
+		"A fishing entry's 'needs' is the gear it takes to fish there: 'ball', the rod's ball (or better), and 'tackle', a piece of tackle he carries; 'energy_rate' is how much faster his energy goes there (Endlessboil's Boiling Lake: \"his bars are spent at 2x the rate. Requires a Sapphire rod and special tackle bought on EndlessFog\", issue #708; End Lake, 'since the lake stinks': Deovandski, 2026-12-31, issue #1176, 1.5 is Claude's first guess), and 'energy_about' says so before he sets out.",
 		"'zones' (issue #432; Deovandski, 2026-12-10): on an ocean spot, the sea zones Sinoi can sail to from there, the first one where 'Go fishing' goes until he picks another on the boat chart; measured on the map from the World Lore's water regions. 'steps' is how much farther out a zone is (Waters 'zones' 'step' says what a step costs): Claude's first guess from the distances on the map, Deovandski's to set.",
 		"Tastyleaf, Ganyrami and Freeish got their ocean with the zones (Deovandski, 2026-12-10: 'yes. Ganyrami and Freeish share the same region'), so Freeish sails the same zones as Ganyrami, from the same coast.",
 		"'travel': where a new game starts and the price per circle (Deovandski, 2026-12-02; 5 pearls a circle is the Vraki campaign's price of passage on a merchant boat); on the 'main_roads', the roads between the kingdoms (Forway, Sanbi, Tolerideme, Freeish, and Gandew's road as far as Flatland), a circle costs 'main_road_pearls' (Deovandski, 2026-12-04, issue #260: '3 pearls for kingdom routes, 5 everything else'); main roads also have a campfire and a road inn at every circle (inns.json 'road').",
@@ -21,6 +21,8 @@
 		"No road reaches Aldemeri: its ways run off the road from the nearest circle, as the World Lore reaches a place with none (routes.json 'off_road', tools/world_map.py OFF_ROAD).",
 		"'private_only' (issue #1130; Deovandski, 2026-12-26: 'there is no shared boat on the path to aldemeri or cruro, only private boat'; Aldemeri is a ruin, and Cruro has no embassy and isn't officially a city): no shared wagon or boat runs on a road or lane that starts or ends there, and a walker needs a private boat (his 'Yes, both', HusbandOutWorld #582).",
 		"Hifuna is the third (issue #1145; the lore's T12, HusbandOutWorld #589; Deovandski chose 'No, private only' on a card, 2026-12-26). Sinoi doesn't go there at all ('off_limits'); it's here so the game says what the lore says.",
+		"'boats_only' (Deovandski, 2026-12-31, issue #1175: 'Merchants don't really go there often enough for this to make sense and neither it makes sense for Sinoi to go there with his Egua'): only a private boat and the Half-Cruro guild's go there or through it. An Egua's rider takes the private boat.",
+		"'calm' on a closed road (Deovandski, 2026-12-31, issue #1174: 'Sinoi can travel past the road Forway <-> Tolerideme if Bahyum castle is not moody'): it's open on the days the lore's Bahyum-meter says Good Mood or Restless (CastleMood).",
 		"'private_roads': the ways that take those roads even where the shared boat goes round (Sanbi to Tastyleaf through Cruro, not by the ocean): they're guarded. The others only take one when there's no other road.",
 		"'half_cruro': the Half-Cruro guild's own boats, 'between' the towns they call at. 'guild': locked until he's the guild's friend (Travel.locked), shown with the price a friend pays, without saying how; the pearls a circle are half_cruro.json's 'per_circle'. The rest is the private boat's.",
 		"The map's pop-up shows him scared, freezing or sweating.",
@@ -59,10 +61,11 @@
 		"main_roads": [["Forway", "Sanbi"], ["Sanbi", "Waterfall"], ["Waterfall", "Tolerideme"], ["Forway", "Flatland"], ["Forway", "Deltacross"], ["Deltacross", "Freeish"]],
 		"energy_per_circle": 0.5,
 		"private_only": ["Cruro", "Aldemeri", "Hifuna"],
+		"boats_only": ["Cruro"],
 		"closed_roads": [
 			{"between": ["Flatland", "Sundeath"], "why": "sinoi", "about": "The desert road (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there; the direct road stays closed, and he reaches Sundeath through Gandew or the Freeish forests."},
-			{"between": ["Forway", "Bahyum"], "why": "sinoi", "about": "Forway to Tolerideme goes by Waterfall, never by Bahyum (Deovandski, 2026-12-13, #777): Sinoi himself does not travel there."},
-			{"between": ["Bahyum", "Tolerideme"], "why": "sinoi", "about": "The other half of the Bahyum road (#777)."}
+			{"between": ["Forway", "Bahyum"], "why": "sinoi", "calm": true, "about": "Forway to Tolerideme goes by Waterfall (Deovandski, 2026-12-13, #777), but for the days Bahyum's castle isn't moody (Deovandski, 2026-12-31, #1174). He never stops at the castle."},
+			{"between": ["Bahyum", "Tolerideme"], "why": "sinoi", "calm": true, "about": "The other half of the Bahyum road (#777)."}
 		],
 		"left_out": {
 			"Fork Point": "Minala"
@@ -120,7 +123,9 @@
 				},
 				{
 					"kind": "lake", "name": "End Lake",
-					"spot": "end_lake"
+					"spot": "end_lake",
+					"energy_rate": 1.5,
+					"energy_about": "End Lake stinks: Sinoi tires faster here."
 				}
 			]
 		},
@@ -512,7 +517,8 @@
 					"kind": "lake", "water": "F11",
 					"spot": "endlessboil",
 					"needs": {"ball": "sapphire", "tackle": "tackle_heat_leader"},
-					"energy_rate": 2.0
+					"energy_rate": 2.0,
+					"energy_about": "The lake boils: Sinoi tires twice as fast here."
 				}
 			]
 		}

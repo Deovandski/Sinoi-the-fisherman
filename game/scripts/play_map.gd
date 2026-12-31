@@ -99,6 +99,7 @@ var _way := Travel.DEFAULT_WAY   # how he travels (Travel.WAYS; issues #279, #28
 var _trip_shown := {}            # the trip in the open pop-up
 var _kind := 0
 var _zone_row: Control
+var _water_note: Label   # what the picked water does to him (End Lake, Endlessboil)
 var _go: Button
 var _zoom_t := 0.0
 var _zooming := true
@@ -130,8 +131,12 @@ func _ready() -> void:
 		return
 	# A loan shark's answer has flown back (issue #399): the Winga mail first.
 	# Letters wait for him at an embassy: here he picks them up (issue #1148).
+	var was_threatened := Loans.threatened(SaveManager.data)
 	if LettersToSinoi.pick_up(SaveManager.data):
 		SaveManager.save_local()
+	if not was_threatened and Loans.threatened(SaveManager.data):   # the sharks' threat was among them (#1176)
+		get_tree().change_scene_to_file.call_deferred("res://scenes/itanema.tscn")
+		return
 	var answers := Loans.replies_due(SaveManager.data)
 	if not answers.is_empty() and not Loans.threatened(SaveManager.data):
 		WingaMailScreen.start.call_deferred(self, "reply", str(answers[0]))
@@ -160,6 +165,7 @@ func _ready() -> void:
 	_map.align = 0.0   # the map right under the top bar, no gap (issue #186)
 	_map.fills = true
 	_map.picked.connect(_on_picked)
+	_map.town_zoomed.connect(_on_town_zoomed)
 	_map.fish_picked.connect(_on_map_fish)
 	fishing_chosen.connect(_on_fishing_chosen)
 	add_child(_map)
@@ -553,7 +559,7 @@ func _forway_notice() -> void:
 	match kind:
 		"warning":
 			title = tr("A Forway notice")
-			lines.append(tr("A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."))
+			lines.append(tr("A Forway official hands Sinoi a blue envelope with Forway's black seal: you're behind on your loan.") if bool(Loans.loans(save).get("forway_by_hand", false)) else tr("A Winga brings a blue envelope with Forway's black seal: you're behind on your loan."))
 			lines.append(Money.text(tr("Forway's notice: pay something within %d days, and before you owe %s, or Forway calls the debt in.") % [maxi(ForwayDebt.days_left(save), 0), "%s"], [ForwayDebt.limit(save)], 8, Color("f77622")))
 		"default":
 			title = tr("Forway calls in the debt")
@@ -804,7 +810,11 @@ func _look_at(id: String) -> void:
 	_selected = id
 	_side = ""
 	_map.selected = "" if _selected == _map.here else _selected
-	_map.trip = Travel.find(_map.here, _selected) if _selected != _map.here else {}
+	_map.trip = Travel.find(_map.here, _selected, false, _today()) if _selected != _map.here else {}
+
+
+static func _today() -> int:
+	return int(SaveManager.data.get("play", {}).get("day", 1))
 
 
 func _build_popup() -> void:
@@ -968,12 +978,21 @@ func _build_fishing() -> void:
 	if _zone_row != null:
 		_box.add_child(_zone_row)
 		_zone_row.visible = str(fishing[_kind].kind) == "ocean"
+	_water_note = _small("")
+	_box.add_child(_water_note)
+	_show_water_note(fishing[_kind])
 	_build_when()
 	_go = Money.button(tr("Go fishing: %s"), [Trip.fee_for(_selected, _with_zone(fishing[_kind]))], func(): fishing_chosen.emit(_selected, _with_zone(fishing[_kind])), 9)
 	_foot.add_child(_go)
 	Explain.attach(_go, func() -> Dictionary: return Explainers.go_fishing())
 	if FirstCatch.flash(SaveManager.data) and _selected == _map.here:
 		Glow.on([_go])   # a new game's nudge to go fish (#724)
+
+
+## What a water does to him: End Lake's stink and Endlessboil's heat tire him.
+func _show_water_note(fishing: Dictionary) -> void:
+	_water_note.text = tr(str(fishing.get("energy_about", "")))
+	_water_note.visible = _water_note.text != ""
 
 
 ## Where he fishes here: at a place split in two levels (Waterfall, #848)
@@ -1089,6 +1108,7 @@ func _on_where(i: int) -> void:
 	var fishing := _fishing_here()
 	if i >= fishing.size():
 		return
+	_show_water_note(fishing[i])
 	if _zone_row != null:
 		_zone_row.visible = str(fishing[i].kind) == "ocean"
 	if _go != null:
@@ -1260,7 +1280,7 @@ func _road_row(trip: Dictionary) -> NoticeChips:
 	var row := NoticeChips.new()
 	var danger := Skills.senses_danger(SaveManager.data)
 	if danger.count:
-		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way), Crafting.has_lamp(SaveManager.data), Travel.fewer_bandits(_way))
+		var ahead := RoadEvents.encounters(int(SaveManager.data.play.get("day", 1)), trip, Travel.encounter_cut(SaveManager.data, _way), Crafting.has_lamp(SaveManager.data), Travel.fewer_bandits(_way), RoadEvents.met(SaveManager.data))
 		var line := tr("Danger sense: the road looks quiet.") if ahead.is_empty() else tr_n("Danger sense: %d encounter on the way.", "Danger sense: %d encounters on the way.", ahead.size()) % ahead.size()
 		if danger.names and not ahead.is_empty():
 			var names := []
@@ -1272,7 +1292,7 @@ func _road_row(trip: Dictionary) -> NoticeChips:
 		var look := {"mark": "check"} if ahead.is_empty() else {"text": str(ahead.size()), "tone": "red"}
 		row.chip(HudIcons.icon("danger"), look, {"title": tr("Danger sense"), "text": line})
 	for w in RoadEvents.warnings(trip):
-		row.chip(HudIcons.icon(str(w.icon)), {"text": str(w.count), "tone": "orange"}, {"title": str(w.title), "text": str(w.text)})
+		row.chip(HudIcons.icon(str(w.icon)), ({"text": str(w.count), "tone": "orange"} if int(w.count) > 0 else {"mark": "check", "tone": "orange"}), {"title": str(w.title), "text": str(w.text)})
 	if ForwayEscort.booked(SaveManager.data):   # issue #968
 		row.chip(HudIcons.icon("pennant"), {"mark": "check"}, {"title": tr("A Forway escort"), "text": tr("A Forway guard goes with you on this trip, in the price. The Blue Wozens, the Aldemeri bandits and smugglers nearly always let you pass.")})
 	if row.has_chips():
@@ -1548,12 +1568,12 @@ func _fill_strip() -> void:
 	_stop_hold()
 	var save: Dictionary = SaveManager.data
 	var own := _selected == _map.here
-	var trip := {} if own else Travel.find(_map.here, _selected)
+	var trip := {} if own else Travel.find(_map.here, _selected, false, _today())
 	var ways := Travel.ways_for(save, trip) if not trip.is_empty() else []
 	if not ways.is_empty() and not ways.has(_way):
 		_way = "merchant" if ways.has("merchant") else str(ways[0])
 	if not ways.is_empty():
-		trip = Travel.trip_for(_map.here, _selected, _way)   # each way has its road (#1130)
+		trip = Travel.trip_for(_map.here, _selected, _way, _today())   # each way has its road (#1130)
 		_map.trip = trip
 	_trip_shown = trip
 	var why := ""
@@ -1874,7 +1894,8 @@ func _travel() -> void:
 func _row_words(id: String, trip: Dictionary) -> String:
 	var perks := way_perks(id, trip)
 	var ends := [str(trip.from), str(trip.to)]
-	if Travel.trip_for(ends[0], ends[1], "shared").is_empty() or Travel.same_road(Travel.trip_for(ends[0], ends[1], "shared"), "private"):
+	var shared := Travel.trip_for(ends[0], ends[1], "shared", int(trip.get("day", 0)))
+	if shared.is_empty() or Travel.same_road(shared, "private"):
 		return perks
 	var days := _road_nights(trip, id)
 	return tr_n("%d day.", "%d days.", days) % days + " " + perks
@@ -1992,6 +2013,12 @@ func enter_city() -> void:
 	_tab = "place"
 	Sound.play("ui_tap")
 	_build_popup()
+
+
+## Zooming the map in as far as it goes on his town goes into it (#1174).
+func _on_town_zoomed() -> void:
+	if CityViews.has(_map.here) and not CityViews.off and not city_on() and not _zooming:
+		enter_city()
 
 
 ## Out of the town, onto the world map: its own pop-up, or (`world`) a place to

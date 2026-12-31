@@ -107,6 +107,8 @@ func _ready() -> void:
 	var due := Loans.threat_due(data) if not data.is_empty() and Loans.threatened(data) else int(data.get("play", {}).get("day", 1)) + days
 	column.add_child(_label(tr("The loan sharks threatened Itanema."), 9, Color("e43b44")))
 	column.add_child(_label(tr_n("Pay them everything you owe within %d day, by %s, or they'll take her.", "Pay them everything you owe within %d days, by %s, or they'll take her.", days) % [days, VrakiDate.text(due)], 7, Color("eef6fa")))
+	if not data.is_empty() and bool(Loans.loans(data).get("threat_by_hand", false)):
+		column.add_child(_label(tr("A Forway official brought it by hand, and told the sharks that Sinoi has it."), 7, Color("c0cbdc")))
 	column.add_child(_label(tr("Short of pearls? A Forway embassy can lend you the rest."), 7, Color("c0cbdc")))
 	add_child(_go)   # over the warning
 	_place_words()

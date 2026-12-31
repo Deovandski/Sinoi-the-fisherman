@@ -130,9 +130,14 @@ func _card(g: Dictionary) -> PanelContainer:
 	buy.add_theme_constant_override("separation", 2)
 	if Winga.has_embassy(place):   # Winga mail leaves only from an embassy (issue #1148)
 		var send := UiParts.button(tr("Buy and send home"), func(): _send(g), 8)
-		send.disabled = int(_save.get("pearls", 0)) < cost
+		var post := ItanemaCare.post(place)
+		send.disabled = int(_save.get("pearls", 0)) < cost + post
 		send.set_meta("send", str(g.id))
 		buy.add_child(send)
+		if post > 0 and int(_save.get("pearls", 0)) == cost:
+			buy.add_child(UiParts.paragraph(Winga.no_pearl_text(), 7, Color("f6757a")))
+		elif post > 0:
+			buy.add_child(Money.text(tr("The Winga costs %s more."), [post], 7, Color("9fc3d6")))
 	# Or carry it, to give her at Home in person (issue #729).
 	var carry := UiParts.button(tr("Buy and carry"), func(): _carry(g), 8)
 	carry.disabled = int(_save.get("pearls", 0)) < cost

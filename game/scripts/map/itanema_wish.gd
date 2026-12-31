@@ -85,26 +85,51 @@ static func morning(save: Dictionary) -> void:
 			q.news = true
 			var s := ItanemaCare.state(save)
 			s.happy = clampi(int(s.get("happy", 70)) - int(rules().get("sad", 12)), 0, 100)
+	_missed_unread(save, today)
 	pick_up(save)
+
+
+## A wish that ended yesterday without him reading her letter makes her just as
+## sad (Deovandski, #1176: "She's a kid"), and the Journal says why.
+static func _missed_unread(save: Dictionary, today: int) -> void:
+	var wish := at(today - 1)
+	if wish.is_empty() or int(wish.end) != today - 1 or _read(save, wish):
+		return
+	_failed(save, wish)
+	var s := ItanemaCare.state(save)
+	s.happy = clampi(int(s.get("happy", 70)) - int(rules().get("sad", 12)), 0, 100)
+
+
+static func _failed(save: Dictionary, wish: Dictionary) -> void:
+	Quests.add(save, _quest(wish).merged({"unread": true}))
+	var q: Dictionary = Quests.list(save).back()
+	q.state = Quests.FAILED
+	q.tracked = false
+
+
+static func _quest(wish: Dictionary) -> Dictionary:
+	return {"kind": KIND, "w": int(wish.w), "gift": str(wish.gift), "cheap": str(wish.cheap), "dear": str(wish.dear), "until": int(wish.end), "news": true, "tracked": true}
+
+
+## Whether he has read of `wish`: it's a quest of his.
+static func _read(save: Dictionary, wish: Dictionary) -> bool:
+	return Quests.list(save).any(func(q): return str(q.kind) == KIND and int(q.get("w", -1)) == int(wish.w))
 
 
 ## Today's wish while he hasn't read of it, or {}.
 static func unread(save: Dictionary) -> Dictionary:
 	var wish := at(int(save.get("play", {}).get("day", 1)))
-	for q in Quests.list(save):
-		if not wish.is_empty() and str(q.kind) == KIND and int(q.get("w", -1)) == int(wish.w):
-			return {}
-	return wish
+	return {} if wish.is_empty() or _read(save, wish) else wish
 
 
 ## Her letter reaches him in a town with an embassy, and the wish becomes a
-## quest; elsewhere it waits (issue #1148). One he never read of never fails.
+## quest; elsewhere it waits (issue #1148). Never read, it fails all the same
+## (_missed_unread()).
 static func pick_up(save: Dictionary) -> bool:
 	var wish := unread(save)
 	if wish.is_empty() or not LettersToSinoi.can_get(save):
 		return false
-	Quests.add(save, {"kind": KIND, "w": int(wish.w), "gift": str(wish.gift), "cheap": str(wish.cheap), "dear": str(wish.dear),
-		"until": int(wish.end), "news": true, "tracked": true})
+	Quests.add(save, _quest(wish))
 	return true
 
 
@@ -112,6 +137,9 @@ static func pick_up(save: Dictionary) -> bool:
 ## Returns the extra happiness.
 static func got(save: Dictionary, id: String) -> int:
 	var today := int(save.get("play", {}).get("day", 1))
+	var wish := unread(save)
+	if str(wish.get("gift", "")) == id:   # the very toy, by luck: her letter still waits
+		Quests.add(save, _quest(wish))
 	for q in Quests.list(save):
 		if str(q.kind) == KIND and str(q.state) == Quests.OPEN and str(q.get("gift", "")) == id and today <= int(q.get("until", 0)):
 			q.state = Quests.DONE
@@ -132,6 +160,8 @@ static func view(save: Dictionary, q: Dictionary) -> Dictionary:
 	var text := ""
 	if str(q.state) == Quests.DONE:
 		text = TranslationServer.translate("She got her %s in time, and she won't put it down.") % name
+	elif str(q.state) == Quests.FAILED and bool(q.get("unread", false)):
+		text = TranslationServer.translate("Her letter waited at an embassy until it was too late. The %s never came, and Itanema is sad.") % name
 	elif str(q.state) == Quests.FAILED:
 		text = TranslationServer.translate("The %s never came. Itanema is sad.") % name
 	else:
