@@ -10,6 +10,9 @@ extends Control
 ##   town, and at night most are at home;
 ## - traders come in by the ways out of town, by wagon on a road and by boat on
 ##   the water, stop for a while and leave by any of them; none sets out at night;
+## - a ferry (Deltacross's) always has a boat loading at each of its stops, and more
+##   of them crossing in the early morning than at any other time (World Lore Q&A,
+##   Town Life, TL1);
 ## - Wingas with mail land at an embassy and leave it, most of them at Sunnulow,
 ##   and a guard on a Big Winga circles over it; a town on a road without an
 ##   embassy sees one fly over now and then.
@@ -20,7 +23,7 @@ extends Control
 ## and motion they all stand still, and no Winga flies by.
 ##
 ##   var life := CityLife.new()
-##   life.show_view("Sanbi", "Sanbi", night, sunnulow)   # a view of a place
+##   life.show_view("Sanbi", "Sanbi", night, sunnulow, hunk)   # a view of a place, at a half timehunk (TimeKeeper.index_at)
 ##   life.seen = Rect2(…)                                # the part of it on the screen
 
 const PATH := "res://data/city_life.json"
@@ -34,6 +37,8 @@ const ROOM := 24                           # so many street cells for each one w
 const TRADERS := 3
 const APART := 9.0                         # so many cells between two wagons, or two boats
 const GATE := 8                            # a way out of town is this near its ground, in cells
+const CROSSING := [[2, 3], [6, 2], [16, 1]]   # up to this half timehunk from sunrise, so many ferries are under way
+const LOADS := [2.0, 6.0]                  # seconds from one ferry's arrival to the next one's leaving
 const FADE := 14.0                         # a trader comes into sight over so many pixels
 const FAR := 420.0                         # how far a Winga is seen
 const HIGH := 60.0
@@ -45,6 +50,8 @@ static var _data := {}
 
 var seen := Rect2()                        # what of the view shows: nobody else is drawn
 var folk: Array[Dictionary] = []           # walkers and traders
+var ferries: Array[Dictionary] = []        # the ferry's boats on the water between two stops
+var landings: Array[Dictionary] = []       # its stops, in the line's order, a boat at each: {"cell", "left"}
 var flights: Array[Dictionary] = []        # the Wingas in the air
 var embassy := Vector2.INF                 # where they land in this view
 
@@ -52,6 +59,7 @@ var _place := ""
 var _view := ""
 var _night := false
 var _sunnulow := false
+var _hunk := 0
 var _now := 0.0
 var _tick := 0.0
 var _next_winga := 0.0
@@ -84,9 +92,10 @@ func _init() -> void:
 
 
 ## The people of `view`, one of `place`'s. The same one again only changes the hour.
-func show_view(place: String, view: String, night: bool, sunnulow := false) -> void:
+func show_view(place: String, view: String, night: bool, sunnulow := false, hunk := 4) -> void:
 	_night = night
 	_sunnulow = sunnulow
+	_hunk = hunk
 	modulate = NIGHT if night else Color.WHITE
 	if view != _view or place != _place:
 		_place = place
@@ -99,6 +108,8 @@ func show_view(place: String, view: String, night: bool, sunnulow := false) -> v
 
 func _settle() -> void:
 	folk = []
+	ferries = []
+	landings = []
 	flights = []
 	_streets = []
 	_moorings = []
@@ -132,6 +143,7 @@ func _settle() -> void:
 		for i in mini(walkers(_place), _streets.size() / ROOM):
 			folk.append(_somebody("people", _street()))
 		_gather_traders(v)
+	_gather_ferry()
 	_find_sky(v)
 	_next_winga = _roll.randf_range(0.0, 4.0)   # the first one soon
 	_depart()
@@ -191,6 +203,94 @@ func _find_parts() -> void:
 				g.part = i
 		_stops[i] = (_moorings if gate.boat else _streets).filter(func(c): return reach[c.y * wide + c.x] == 1)
 	_gates = _gates.filter(func(g): return not _stops[g.part].is_empty())
+
+
+## A ferry's stops, each on the open water nearest its building, and its boats
+## already under way.
+func _gather_ferry() -> void:
+	var line: Array = (data().get("ferries", {}) as Dictionary).get(_place, [])
+	var water := _gates.filter(func(g): return g.boat)
+	if line.is_empty() or water.is_empty():
+		return
+	var points: Array = CityViews.of(_view).get("points", [])
+	var reach := _reach(water[0].cell, _keel)
+	var wide := _keel.region.size.x
+	for id in line:
+		var i := points.find_custom(func(p): return str(p.id) == str(id))
+		if i < 0:
+			landings = []   # another view of the place, without the crossing
+			return
+		var door := CityViews.vec(points[i].at) / CityViews.CELL
+		var best := Vector2i(-1, -1)
+		var least := INF
+		for at in reach.size():
+			if reach[at] == 0:
+				continue
+			var c := Vector2i(at % wide, at / wide)
+			var far := Vector2(c).distance_to(door)
+			if far >= least or not _open_water(c):
+				continue
+			if landings.any(func(l): return Vector2(l.cell - c).length() < APART):
+				continue
+			least = far
+			best = c
+		if best.x < 0:
+			landings = []
+			return
+		landings.append({"cell": best, "left": landings.size() % 2 == 1})
+	for i in _crossing():
+		var from := _roll.randi_range(0, landings.size() - 1)
+		_cast_off(from, 1 if _roll.randf() < 0.5 else -1, 0.0)
+		var boat := ferries[-1]
+		var gone := _roll.randf() * (float(boat.end) - float(boat.start))
+		boat.start -= gone
+		boat.end -= gone
+
+
+## Room for a boat to lie at a cell without its bow on the bank.
+func _open_water(c: Vector2i) -> bool:
+	for d: Vector2i in [Vector2i(-2, 0), Vector2i(2, 0), Vector2i(-2, -1), Vector2i(2, -1)]:
+		if not _keel.is_in_boundsv(c + d) or _keel.is_point_solid(c + d):
+			return false
+	return true
+
+
+## How many ferries are under way at this hour.
+func _crossing() -> int:
+	for c in CROSSING:
+		if _hunk < int(c[0]):
+			return int(c[1])
+	return int(CROSSING[-1][1])
+
+
+## A ferry sets out from a stop to the next one that way along the line, or back
+## at its end. Another boat takes its place at the stop at once.
+func _cast_off(from: int, way: int, waits: float) -> void:
+	if from + way < 0 or from + way >= landings.size():
+		way = -way
+	var path := PackedVector2Array()
+	var far := PackedFloat32Array()
+	for c in _keel.get_id_path(landings[from].cell, landings[from + way].cell):
+		path.append(CityViews.spot(c))
+		far.append(0.0 if far.is_empty() else far[-1] + path[-2].distance_to(path[-1]))
+	var pace := float(data().town.speed) * 1.15
+	ferries.append({"look": "boat", "ferry": true, "to": from + way, "way": way, "path": path, "far": far, "pace": pace,
+		"start": _now + waits, "end": _now + waits + far[-1] / pace, "inside": true, "left": path[-1].x < path[0].x})
+
+
+## Whoever has arrived lies at the stop, and the boat that was loading there
+## goes on. There are fewer as the day goes by, and more again in the morning.
+func _run_ferry() -> void:
+	if landings.is_empty():
+		return
+	var came := ferries.filter(func(f): return _now >= float(f.end))
+	ferries = ferries.filter(func(f): return _now < float(f.end))
+	for f in came:
+		landings[f.to].left = f.left
+		if ferries.size() < _crossing():
+			_cast_off(f.to, f.way, _roll.randf_range(LOADS[0], LOADS[1]))
+	if ferries.size() < _crossing():
+		_cast_off(_roll.randi_range(0, landings.size() - 1), 1 if _roll.randf() < 0.5 else -1, _roll.randf_range(LOADS[0], LOADS[1]))
 
 
 ## Every cell of a grid there's a way to from `from`: a 1 for each, row by row.
@@ -354,7 +454,7 @@ func _spot(w: Dictionary) -> Dictionary:
 	if absf(b.x - a.x) > 0.5:
 		w.left = b.x < a.x
 	var there := 1.0
-	if w.look != "people":
+	if w.look != "people" and not w.has("ferry"):   # a ferry never leaves the picture
 		there = clampf((gone if w.inside else whole - gone) / FADE, 0.0, 1.0)
 	return {"at": a.lerp(b, (gone - far[i - 1]) / maxf(far[i] - far[i - 1], 0.01)), "moves": true, "there": there}
 
@@ -426,6 +526,7 @@ func _process(delta: float) -> void:
 			idle = w
 	if not idle.is_empty():
 		_go_on(idle)
+	_run_ferry()
 	_depart()
 	flights = flights.filter(func(f): return _now < float(f.start) + float(f.lasts))
 	if _tick >= FRAME:
@@ -450,6 +551,13 @@ func _draw() -> void:
 		var s := _spot(w)
 		if s.there > 0.0 and (seen.size == Vector2.ZERO or seen.grow(20.0).has_point(s.at)):
 			s.w = w
+			show.append(s)
+	for l in landings:
+		show.append({"at": CityViews.spot(l.cell), "moves": false, "there": 1.0, "w": {"look": "boat", "left": l.left}})
+	for f in ferries:
+		if _now >= float(f.start):   # until then it's the one at the stop
+			var s := _spot(f)
+			s.w = f
 			show.append(s)
 	show.sort_custom(func(a, b): return a.at.y < b.at.y)
 	for s in show:

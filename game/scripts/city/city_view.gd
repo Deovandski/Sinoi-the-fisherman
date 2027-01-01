@@ -255,7 +255,7 @@ func refresh(save: Dictionary) -> void:
 		i = start()
 	var night := TimeKeeper.is_night(save) and str(CityViews.of(view).get("seen", "")) != "cut"   # indoors is as it's drawn
 	(_picture.material as ShaderMaterial).set_shader_parameter("night", 1.0 if night else 0.0)
-	_life.show_view(place, view, night, Winga.leaving(save))
+	_life.show_view(place, view, night, Winga.leaving(save), TimeKeeper.index_at(TimeKeeper.minute(save)))
 	_light.visible = night
 	_light.queue_redraw()
 	var first := at < 0
