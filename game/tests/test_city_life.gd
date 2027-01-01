@@ -7,6 +7,8 @@ extends SceneTree
 ##   inside an embassy;
 ## - traders come in and leave again by day, and none sets out at night;
 ## - wherever a trader may stop, in every town, there's a way out again;
+## - Deltacross's ferry has a boat at every stop at all hours, and most of them
+##   crossing in the early morning;
 ## - an embassy has its guard and its Wingas, more often at Sunnulow; another town
 ##   on a road sees one fly over; none flies inside Sundeath's mountain;
 ## - with Reduce flashing and motion everybody stands still;
@@ -27,6 +29,7 @@ func _run() -> void:
 	_test_how_many()
 	_test_traders()
 	_test_ways_out()
+	_test_ferry()
 	_test_sky()
 	_test_calm()
 	_test_cost()
@@ -132,6 +135,31 @@ func _test_ways_out() -> void:
 		life.free()
 	# In Ganyrami's picture the river ends before the sea, so no boat gets to its piers.
 	_check(_count(_life("Ganyrami"), "boat") == 0 and _count(_life("Tastyleaf"), "boat") > 1, "no boat where none gets in, and Tastyleaf keeps its own")
+
+
+func _test_ferry() -> void:
+	var rows := CityViews.rows("Deltacross")
+	var under_way := []
+	for hunk in [0, 4, 7, 12]:
+		var life := CityLife.new()
+		root.add_child(life)
+		life.show_view("Deltacross", CityViews.entry("Deltacross"), hunk >= 8, false, hunk)
+		_check(life.landings.size() == 6, "Deltacross's ferry has its six stops (%d)" % life.landings.size())
+		var wrong := {}
+		var called := {}
+		_pass(life, 120.0, func():
+			for f in life.ferries:
+				called[f.to] = true
+				var cell := Vector2i(((life._spot(f).at as Vector2) / CityViews.CELL).floor())
+				if life._now >= float(f.start) and rows[cell.y][cell.x] != "w":
+					wrong[rows[cell.y][cell.x]] = true)
+		_check(wrong.is_empty() and called.size() > 2, "its boats keep to the water and go from stop to stop (%s, %s)" % [wrong.keys(), called.keys()])
+		under_way.append(life.ferries.size())
+		life.show_view("Deltacross", CityViews.entry("Deltacross"), false, false, 0)
+		_pass(life, 5.0)
+		_check(life.ferries.size() == 3, "and in the morning there are more again")
+	_check(under_way == [3, 2, 1, 1], "most in the early morning, fewer towards the night (%s)" % [under_way])
+	_check(_life("Sanbi").landings.is_empty(), "a town without a ferry has none")
 
 
 func _flown(life: CityLife, seconds: float) -> int:

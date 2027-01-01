@@ -343,6 +343,10 @@ Issue [#1179](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1179). De
 
 - **People** walk the streets and stop here and there. A larger town has more of them: 70 in Sanbi, 4 in a village. At night most are at home.
 - **Traders** come in by a road with a wagon and an Egua, or over the water by boat, stop for a while and leave again. They only use a pier or a street there is a way out from. None sets out at night.
+- **Deltacross's ferry** ([vraki-atlas #143](https://github.com/Deovandski/vraki-atlas/issues/143); Deovandski, 2026-12-31: "It kinda acts like an amusement park ride where each 'section' or stop always has a boat either loading or unloading people"): one long ferry from bank to bank, with six buildings as its stops. A boat always lies at each stop. When one arrives, the one there sets out for the next stop. Three are under way in the early morning, two in the day, and one from Sunnulow on and through the night. Which buildings are its stops comes from the Atlas (`world/travel.json`); how many boats there are is this game's own. A trip through Deltacross doesn't pay it: whether it should is asked in [#1195](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1195).
+
+![Deltacross in the early morning, with the ferry's boats at their stops and on the water](img/2026-12-31-ferry.png)
+
 - **Wingas** with mail land at an embassy and leave it, most of them at Sunnulow, when the day's mail flies. A guard on a Big Winga circles over each embassy. In a town on a road without an embassy, one flies over now and then. They never cross the open sea, and none flies inside Sundeath's mountain.
 - **They come from Vraki Atlas**, which has the same people on its own town maps: its `life/` folder says how many there are, how fast they go and when the Wingas fly, and has their pictures. `tools/city_life.py` copies that into `game/data/city_life.json` and `game/assets/placeholder/characters/street_*.png`, never edited by hand.
 - **Only to look at:** nobody there can be talked to, and nothing is saved. Who is where is different every time, as all scenery is.
