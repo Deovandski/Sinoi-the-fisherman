@@ -321,10 +321,10 @@ msgid "A Forway notice"
 msgstr "หนังสือแจ้งจากฟอร์เวย์"
 
 msgid "A Forway official brought it by hand, and told the sharks that Sinoi has it."
-msgstr ""
+msgstr "เจ้าหน้าที่ฟอร์เวย์นำจดหมายมาส่งด้วยตัวเอง และบอกเจ้าหนี้นอกระบบแล้วว่าซีนอยได้รับแล้ว"
 
 msgid "A Forway official hands Sinoi a blue envelope with Forway's black seal: you're behind on your loan."
-msgstr ""
+msgstr "เจ้าหน้าที่ฟอร์เวย์ยื่นซองสีฟ้าประทับตราสีดำของฟอร์เวย์ให้ซีนอย: คุณค้างชำระเงินกู้"
 
 #. data/road_events.json: forway_patrol.title (an event on the road; kid friendly, plain words)
 msgid "A Forway patrol"
@@ -2879,7 +2879,7 @@ msgstr "ปิดเกมแบบเดียวกับตอนแครช
 
 #. data/city_points.json: markets.groups.home (the button that shops side by side in a town share: the title over a wheel of them)
 msgid "Clothes and gifts"
-msgstr ""
+msgstr "เสื้อผ้าและของขวัญ"
 
 #. data/inns.json: names.Endlessboil.pearl (an inn's name: plain words are translated, a coined one inside stays coined: write it as the glossary's landmarks do)
 msgid "Cloud Maker Camp"
@@ -4112,7 +4112,7 @@ msgstr "ทะเลสาบเอนด์ในฟอร์เวย์เป
 
 #. data/places.json: Forway.fishing energy_about (what this water does to him)
 msgid "End Lake stinks: Sinoi tires faster here."
-msgstr ""
+msgstr "ทะเลสาบเอนด์เหม็นมาก: ซีนอยเหนื่อยเร็วขึ้นที่นี่"
 
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "End Lake, in Forway. You won't wait long."
@@ -4611,7 +4611,7 @@ msgstr "ปลาอยู่ตรงนี้!"
 
 #. data/city_points.json: markets.groups.fish (the button that shops side by side in a town share: the title over a wheel of them)
 msgid "Fish market"
-msgstr ""
+msgstr "ตลาดปลา"
 
 #. data/junk.json: junk_fish_meal.name (junk or treasure from the World Lore)
 msgid "Fish Meal"
@@ -4816,7 +4816,7 @@ msgstr "อาหาร"
 
 #. data/city_points.json: markets.groups.food (the button that shops side by side in a town share: the title over a wheel of them)
 msgid "Food market"
-msgstr ""
+msgstr "ตลาดอาหาร"
 
 #. data/restaurants.json: food_paste.name (a dish from the World Lore, served at Ganyrami)
 msgid "Food Paste"
@@ -6339,7 +6339,7 @@ msgstr "ของขวัญชิ้นล่าสุดถึงมือเ
 
 #, c-format
 msgid "Her letter waited at an embassy until it was too late. The %s never came, and Itanema is sad."
-msgstr ""
+msgstr "จดหมายของเธอรออยู่ที่สถานทูตจนสายเกินไป %sไม่เคยมาถึง และอิตาเนมาเสียใจ"
 
 #. data/road_events.json: wood_people: a choice (a button)
 msgid "Herd them to the stone"
@@ -8663,7 +8663,7 @@ msgid "No other shark's debt to take over."
 msgstr "ไม่มีหนี้ของเจ้าหนี้นอกระบบคนอื่นให้รับช่วง"
 
 msgid "\"No pearl, no letter! Forway is NOT a charity!\""
-msgstr ""
+msgstr "\"ไม่มีไข่มุก ก็ไม่มีจดหมาย! ฟอร์เวย์ไม่ใช่องค์กรการกุศลนะ!\""
 
 msgid "No pictures yet. Take one from a fish's page in the Journal, with the camera."
 msgstr "ยังไม่มีรูปเลย ถ่ายสักรูปจากหน้าของปลาในบันทึกการตกปลาด้วยกล้อง"
@@ -9472,7 +9472,7 @@ msgid "Parchment map"
 msgstr "แผนที่กระดาษหนัง"
 
 msgid "Past Bahyum"
-msgstr ""
+msgstr "ผ่านบาฮยุม"
 
 msgid "Paste save"
 msgstr "วางเซฟ"
@@ -11468,7 +11468,7 @@ msgid "Shopping list"
 msgstr "รายการซื้อของ"
 
 msgid "Shops side by side. Go in and pick one."
-msgstr ""
+msgstr "ร้านค้าอยู่ติดกัน เข้าไปแล้วเลือกสักร้าน"
 
 #. data/magazine.json: the magazine guide, page "The fish of Vraki"
 msgid "Shore"
@@ -13359,7 +13359,7 @@ msgstr "แสงคุมูร์โซขึ้นมาเฉพาะที
 
 #. data/places.json: Endlessboil.fishing energy_about (what this water does to him)
 msgid "The lake boils: Sinoi tires twice as fast here."
-msgstr ""
+msgstr "ทะเลสาบเดือด: ซีนอยเหนื่อยเร็วขึ้นสองเท่าที่นี่"
 
 msgid "The last pearl is paid. His badge is clear and the embassies serve him again, but Forway won't lend to him again."
 msgstr "จ่ายเพิร์ลสุดท้ายแล้ว ตราของเขาสะอาด และสถานทูตกลับมาให้บริการเขา แต่ฟอร์เวย์จะไม่ให้เขากู้อีก"
@@ -13376,11 +13376,11 @@ msgstr "ตำนานแห่งตำนาน ข้อตกลงขอ�
 
 #, c-format
 msgid "The letter costs %s."
-msgstr ""
+msgstr "ค่าจดหมาย %s"
 
 #, c-format
 msgid "The letter to Forway costs %s."
-msgstr ""
+msgstr "ค่าจดหมายถึงฟอร์เวย์ %s"
 
 #. data/fight_modes.json: line_guard.hint
 msgid "The line rises on its own. Drag the net to push driftwood and ice away from the bobber. They come fast and slow, from every angle, and the dark heavy ones take a harder shove."
@@ -13456,7 +13456,7 @@ msgid "The month ended first. She has new requests now."
 msgstr "หมดเดือนเสียก่อน ตอนนี้เธอมีคำขอใหม่แล้ว"
 
 msgid "The Moody Castle is calm today, so this road goes right past it. Sinoi won't stop there."
-msgstr ""
+msgstr "วันนี้ปราสาทอารมณ์แปรปรวนสงบ ถนนเส้นนี้จึงผ่านข้างปราสาทพอดี ซีนอยจะไม่แวะที่นั่น"
 
 #. data/magazine.json: the magazine guide, page "The fishing calendar"
 msgid "The most fish in the day wins."
@@ -13757,7 +13757,7 @@ msgstr "ตัวละครทั้งหมดโค้งให้คุณ
 
 #, c-format
 msgid "The Winga costs %s more."
-msgstr ""
+msgstr "ค่าวิงกาเพิ่มอีก %s"
 
 #. data/road_events.json: standing.factions.wood_people_guild.name (a faction from the World Lore, as in Factions.md)
 msgid "The Wood People (bandits)"
@@ -14371,7 +14371,7 @@ msgstr "เดินทาง 500 วง"
 
 #. data/city_points.json: markets.groups.road (the button that shops side by side in a town share: the title over a wheel of them)
 msgid "Travel market"
-msgstr ""
+msgstr "ตลาดนักเดินทาง"
 
 #. data/intro_quests.json: steps.go_waterfall.text
 msgid "Travel up the road from Sanbi to Waterfall."
