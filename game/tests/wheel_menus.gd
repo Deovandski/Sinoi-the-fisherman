@@ -240,7 +240,7 @@ func _shops() -> void:
 	await _press(JOY_BUTTON_A)
 	await _frames(6)
 	var menu := _top() as MarketMenu
-	_check(menu != null and menu.wheel.options.map(func(o): return str(o.id)) == ["fishmonger", "fishing_store"], "A opens their wheel")
+	_check(menu != null and menu.wheel.options.map(func(o): return str(o.id)) == city.pins[i].shops and str(city.pins[i].shops[0]) == "fishmonger", "A opens their wheel")
 	if menu == null:
 		return
 	await _into(menu, "fishing_store")

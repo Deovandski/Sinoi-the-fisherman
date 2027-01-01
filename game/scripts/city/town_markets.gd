@@ -12,7 +12,8 @@ extends RefCounted
 ## - "stores" (Freeish, and Forway's mixture): each shop by itself, no square.
 ##
 ## A market's stall without a building in a town is sold on its square; without
-## a square, at a stand of its own where the lore has the market.
+## a square, at a stand of its own where the lore has the market. Where the lore
+## has none either (Freeish's region), it's on a street by itself (CityPoints).
 ##
 ## Where the shops stand is Vraki Atlas's. Two of a group share a button only
 ## when they stand 'near' each other in the picture, so moving them there is all

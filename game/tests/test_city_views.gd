@@ -118,8 +118,11 @@ func _test_shops() -> void:
 	for id in _towns().filter(func(t): return Market.has_market(t)):
 		var pins := CityPoints.everywhere(_save_at(id), id)
 		_check(pins.filter(func(p): return CityPoints.offers(p, "fishmonger") and bool(p.placed)).size() == 1, "%s: one fishmonger, in his building" % id)
-		for s in ["fishmonger", "fishing_store", "camping", "steen", "eguas"]:
-			_check(pins.filter(func(p): return CityPoints.offers(p, s)).all(func(p): return bool(p.placed)), "%s: %s is never put on a street by the game" % [id, s])
+		for s in TownShops.SECTIONS:
+			if TownMarkets.has_square(id):
+				_check(pins.filter(func(p): return CityPoints.offers(p, s)).all(func(p): return bool(p.placed)), "%s: %s is never put on a street by the game, with a square to sell it" % [id, s])
+			else:
+				_check(pins.filter(func(p): return CityPoints.offers(p, s)).size() == 1, "%s: %s has a door, with or without a building" % [id, s])
 
 
 func _test_room_and_reach() -> void:
