@@ -21,6 +21,8 @@ It reads `.github/workflows/*.yml` and `*.yaml`, plus `action.yml` files under
 and a connection to github.com, and no token. Actions in the repo itself
 (`uses: ./...`) and Docker images (`uses: docker://...`) are left alone.
 
+Deovandski's own actions (OWN below) follow their main branch on his word: nobody else can move it.
+
 The comment after the hash is the release it was pinned at. --update reads it
 to stay on the same major version (v7.0.1 -> the newest v7.x.y); moving to a
 new major version is a change you make by hand, then run --write.
@@ -40,6 +42,7 @@ from typing import NoReturn
 USES = re.compile(r"""^(?P<head>\s*(?:-\s+)?uses:\s*)(?P<q>["']?)(?P<action>[\w.-]+/[\w.-]+(?:/[^@\s"'#]+)?)@(?P<ref>[^\s"'#]+)(?P=q)(?P<tail>\s*(?:#\s*(?P<note>\S.*?))?\s*)$""")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 SEMVER = re.compile(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?$")
+OWN = {"Deovandski/Repo-Badges"}   # the README's badge; "Deovandski's own repos use @main" (2027-01-01)
 _tags = {}
 
 
@@ -115,7 +118,7 @@ def main() -> None:
         rel = path.relative_to(args.repo).as_posix()
         for n, line in enumerate(lines):
             m = USES.match(line)
-            if not m or m.group("action").startswith("."):
+            if not m or m.group("action").startswith(".") or m.group("action") in OWN:
                 continue
             action, ref, note = m.group("action"), m.group("ref"), (m.group("note") or "").strip()
             is_pinned = bool(SHA.match(ref))
@@ -157,7 +160,7 @@ def main() -> None:
             print("These actions aren't pinned to a commit (run tools/pin_actions.py --write):")
             print("\n".join("  " + u for u in unpinned))
             sys.exit(1)
-        print(f"{pinned} actions in {len(files)} files, all pinned to a commit.")
+        print(f"{pinned} actions in {len(files)} files, all pinned to a commit" + (f" (but {', '.join(sorted(OWN))}, Deovandski's own)." if OWN else "."))
         return
     if not changes:
         print(f"Nothing to change: {pinned} actions in {len(files)} files are pinned" + (" and up to date." if args.update else "."))

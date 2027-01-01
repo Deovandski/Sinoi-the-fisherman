@@ -6,6 +6,7 @@
     python3 tools/run_tests.py --shard 2/4            # the second of four even parts (CI plays each on its own machine)
     python3 tools/run_tests.py --list                 # what would run, longest first
     python3 tools/run_tests.py --check                # is every test scene in game/tests/suite.json? (CI)
+    python3 tools/run_tests.py --junit tests.xml      # the results as a file too, for the badge on the README (CI)
 
 Every game/tests/test_*.gd runs by itself: a new one needs no line anywhere. A test scene (.tscn) needs its line in
 game/tests/suite.json, which says the words it prints when it passes; --check fails on one that's in neither list there.
@@ -30,6 +31,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -121,12 +123,24 @@ def play(exe: str, run: dict) -> dict:
     return {**run, "took": time.monotonic() - start, "out": out, "why": ", ".join(why)}
 
 
+def write_junit(path: str, results: list) -> None:
+    """One testcase a run, in JUnit's XML: what Deovandski/Repo-Badges counts for the README."""
+    root = ET.Element("testsuite", name="Sinoi the Fisherman", tests=str(len(results)), failures=str(sum(bool(r["why"]) for r in results)))
+    for r in sorted(results, key=lambda r: r["name"]):
+        case = ET.SubElement(root, "testcase", classname="game.tests", name=r["name"], time=f"{r['took']:.1f}")
+        if r["why"]:
+            ET.SubElement(case, "failure", message=r["why"])
+    pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("names", nargs="*", help="only the tests with one of these in their name")
     ap.add_argument("--shard", help="one part of several, such as 2/4")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="how many at once (the number of cores)")
     ap.add_argument("--logs", help="keep what each test printed in this folder")
+    ap.add_argument("--junit", help="write the results to this file, as JUnit XML")
     ap.add_argument("--list", action="store_true", help="say what would run, and stop")
     ap.add_argument("--check", action="store_true", help="check game/tests/suite.json, and stop")
     a = ap.parse_args()
@@ -145,12 +159,12 @@ def main() -> None:
         return print(f"{len(runs)} runs, about {sum(r['seconds'] for r in runs)} s one after another")
     if not (ROOT / "game/.godot/imported").exists():
         sys.exit("run_tests: import the project first: godot --headless --path game --import")
-    exe, start, failed, took = godot(), time.monotonic(), [], []
+    exe, start, failed, results = godot(), time.monotonic(), [], []
     print(f"{len(runs)} runs, {a.jobs} at once", flush=True)
     with ThreadPoolExecutor(max(1, a.jobs)) as pool:
         for job in as_completed([pool.submit(play, exe, r) for r in runs]):
             r = job.result()
-            took.append(r["took"])
+            results.append(r)
             print(f"{'FAIL' if r['why'] else 'ok  '} {r['took']:6.1f} s  {r['name']}" + (f": {r['why']}" if r["why"] else ""), flush=True)
             if a.logs:
                 folder = pathlib.Path(a.logs)
@@ -158,12 +172,14 @@ def main() -> None:
                 (folder / (re.sub(r"\W+", "_", r["name"]) + ".log")).write_text(r["out"], encoding="utf-8")
             if r["why"]:
                 failed.append(r)
+    if a.junit:
+        write_junit(a.junit, results)
     ci = os.environ.get("GITHUB_ACTIONS") == "true"
     for r in failed:
         print(f"\n===== {r['name']}: {r['why']} =====\n{r['out']}")
         if ci:
             print(f"::error title={r['name']}::{r['why']} (its output is above)")
-    print(f"\n{len(runs) - len(failed)} of {len(runs)} passed in {time.monotonic() - start:.0f} s ({sum(took):.0f} s one after another)")
+    print(f"\n{len(runs) - len(failed)} of {len(runs)} passed in {time.monotonic() - start:.0f} s ({sum(r['took'] for r in results):.0f} s one after another)")
     if failed:
         sys.exit("Failed: " + ", ".join(r["name"] for r in failed) + "\nAgain: python3 tools/run_tests.py " + " ".join(sorted({r["name"].split()[0] for r in failed})))
 
