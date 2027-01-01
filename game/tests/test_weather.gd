@@ -10,24 +10,12 @@ func _init() -> void:
 	_check(Weather.at(5, "Sanbi") == Weather.at(5, "Sanbi"), "the weather doesn't change when you look again")
 	for d in range(1, 40):
 		_check(Weather.kinds().has(Weather.at(d, "Sanbi")), "day %d's weather is a known kind" % d)
-	# Climates: places of their own, else the market region, else default.
-	_check(Weather.climate_of("Triangle") == "Triangle", "Triangle has its own climate")
-	_check(Weather.climate_of("Nowhere at all") == "default", "an unknown place uses default")
-	# The desert is mostly clear; Endlessfog is mostly foggy.
-	var clear := 0
-	var fog := 0
-	for d in range(1, 301):
-		if Weather.at(d, "Gandew") == "clear":
-			clear += 1
-		if Weather.at(d, "Endlessfog") == "fog":
-			fog += 1
-	_check(clear > 200, "Gandew is mostly clear (%d of 300 days)" % clear)
-	_check(fog > 100, "Endlessfog is often foggy (%d of 300 days)" % fog)
-	# Every kind turns up somewhere over a year at Sanbi.
+	_test_shared()
+	# Every kind turns up over two years at Sanbi.
 	var seen := {}
-	for d in range(1, 366):
+	for d in range(1, 731):
 		seen[Weather.at(d, "Sanbi")] = true
-	_check(seen.size() == Weather.kinds().size(), "every weather turns up at Sanbi in a year (%s)" % [seen.keys()])
+	_check(seen.size() == Weather.kinds().size(), "every weather turns up at Sanbi in two years (%s)" % [seen.keys()])
 	# Effects.
 	_check(Weather.difficulty("storm") > 0.0 and Weather.difficulty("fog") < 0.0 and Weather.difficulty("clear") == 0.0, "storms are harder, fog easier, clear as usual")
 	var magatum := FishCatalog.entry("magatum")
@@ -62,24 +50,7 @@ func _init() -> void:
 		clear_ocean[str(Trip.pick("ocean", false, rng, "", "clear").get("id", ""))] = true
 	_check(clear_ocean.has("magatum"), "Magatum is back when it clears up")
 	_check(Weather.icon("rain") != null and Weather.icon("rain").get_width() == 9, "each weather has a 9x9 icon")
-	# Seasons (issue #160): the weather's odds and the fish change with them.
-	var snow_days := 0
-	var summer_snow := 0
-	var warm_snow := 0
-	for d in range(1, 366 * 2):
-		var w := Weather.at(d, "Sanbi")
-		if w == "snow":
-			snow_days += 1
-			if Seasons.of(d) != "winter":
-				summer_snow += 1
-		if Weather.at(d, "Endlessfog") == "snow" or Weather.at(d, "Gandew") == "snow":
-			warm_snow += 1
-	_check(snow_days > 0 and summer_snow == 0, "snow falls at Sanbi only in winter (%d days in two years)" % snow_days)
-	_check(warm_snow == 0, "no snow in warm places (Endlessfog, the desert)")
-	var winter := Weather.season_odds("sanbi_coast", "winter")
-	var summer := Weather.season_odds("sanbi_coast", "summer")
-	_check(float(winter.snow) > 0.0 and float(winter.rain) < float(summer.rain), "winter turns most of the rain to snow")
-	_check(float(summer.clear) > float(Weather.season_odds("sanbi_coast", "fall").clear), "summer is clearer than fall")
+	# Seasons (issue #160): the weather and the fish change with them.
 	_check(Weather.difficulty("snow") > 0.0 and Weather.bite("snow", FishCatalog.entry("bagnazu")) == 0.0, "snow: harder fights, no Bagnazu")
 	_check(Weather.icon("snow") != null and Weather.label("snow") == "Snow", "snow has an icon and a name")
 	_check(is_equal_approx(Seasons.bite("winter", magatum), 0.4) and Seasons.bite("summer", magatum) > 1.0, "Magatum: few in winter, more in summer")
@@ -99,6 +70,38 @@ func _init() -> void:
 	if _failures == 0:
 		print("All weather tests passed.")
 	quit(1 if _failures > 0 else 0)
+
+
+## Vraki's own weather, the same in every game (issue #1173): the Atlas's
+## examples come out as they are there, and each place has its climate.
+func _test_shared() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/vraki_weather_examples.json"))
+	var w := Weather.vraki()
+	var wrong := 0
+	for e in data.examples:   # day, half timehunk, x, y, climate, weather, degrees, humidity, wetness, fog, wind
+		var got := w.at(int(e[0]), int(e[1]), float(e[2]), float(e[3]), w.climate(str(e[4])))
+		if str(got.kind) != str(e[5]) or absf(float(got.temp) - float(e[6])) > 0.00001 or absf(float(got.humidity) - float(e[7])) > 0.00001 or absf(float(got.wet) - float(e[8])) > 0.00001 or bool(got.fog) != bool(e[9]):
+			wrong += 1
+	_check(data.examples.size() >= 400 and wrong == 0, "the Atlas's %d examples (%d wrong)" % [data.examples.size(), wrong])
+	_check(VrakiDate.day_number(1) == 1015 * 365 + 85 + 110 + 85 + 38, "day 1 is Adrian 39th, 1015 A.G., as the Atlas counts days")
+	for p in Travel.places():
+		_check(not Weather.spot(str(p.id)).is_empty() and Weather.climate(str(p.id)).has("odds"), "%s has a spot and a climate" % p.id)
+	_check(Weather.at(5, "Nowhere at all") == "clear", "a place that isn't on the map is clear")
+	var days := {}
+	for place in ["Sanbi", "Gandew", "Endlessfog", "Endlessboil", "Triangle", "Waterfall", "Old Fuhrair"]:
+		var n := {}
+		for d in range(1, 731):
+			var kind := Weather.at(d, place)
+			n[kind] = int(n.get(kind, 0)) + 1
+			if kind == "snow" and place == "Sanbi":
+				_check(Seasons.of(d) == "winter", "snow at Sanbi only in winter (day %d)" % d)
+		days[place] = n
+	_check(int(days.Gandew.clear) > 500, "Gandew is mostly clear (%d of 730 days)" % days.Gandew.clear)
+	_check(int(days.Endlessfog.fog) > 200 and not days.Endlessfog.has("clear"), "Endlessfog never clears up (%s)" % days.Endlessfog)
+	_check(int(days.Triangle.storm) > 2 * int(days.Sanbi.storm), "Triangle's coast has the storms (%d, Sanbi %d)" % [days.Triangle.storm, days.Sanbi.storm])
+	_check(int(days.Waterfall.rain) > 2 * int(days.Sanbi.rain), "it rains at Waterfall (%d, Sanbi %d)" % [days.Waterfall.rain, days.Sanbi.rain])
+	_check(not days.Endlessboil.has("snow") and not days.Endlessfog.has("snow"), "no snow in Endlessboil or Endlessfog")
+	_check(int(days["Old Fuhrair"].get("snow", 0)) > int(days.Sanbi.get("snow", 0)), "more snow up in the mountains")
 
 
 ## Weather and seasons as chips (issue #284).

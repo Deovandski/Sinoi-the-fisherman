@@ -3,7 +3,7 @@
 | Date | Idea | From | Status | Why | Where |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-31 | Windows and street lamps shine white by night; Gandew and Sundeath keep their yellow torches | Deovandski (#1173) | Done | House light in Vraki comes from Fost stone lamps | [09](../09-world-map.md#the-city-view) |
-| 2026-12-31 | Read Vraki's shared weather, and hold Winga mail for storms and snow | Deovandski (#1173) | Planned | The same sky in every game, as the lore rules | [10](../10-main-loop.md) |
+| 2026-12-31 | Read Vraki's shared weather, and hold Winga mail for storms and snow | Deovandski (#1173) | Done | The same sky in every game, as the lore rules | [10](../10-main-loop.md) |
 | 2026-12-31 | A letter costs 1 pearl, and with no pearl he can't send one | Deovandski (#1173) | Done | "if has not a single pearl to send the letter then he can't send the letter. Forway is not a charity" (Claude had proposed to let it go anyway) | [10](../10-main-loop.md) |
 | 2026-12-31 | Town pictures stay dark until his first visit | Claude (#1174) | Cut | Deovandski: "Sinoi is old. He has been around" | [09](../09-world-map.md#free-travel) |
 | 2026-12-31 | Zooming in by hand all the way goes into the town he's in | Deovandski (#1174) | Done | It's what the hand expects after seeing the zoom | [09](../09-world-map.md#into-the-town-and-out) |

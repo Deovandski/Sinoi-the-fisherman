@@ -100,6 +100,8 @@ func _build() -> void:
 	_box.add_child(Money.text(tr("Purse: %s"), [int(_save.get("pearls", 0))], 7, Color("ffd166")))
 	if not Winga.has_embassy(place):
 		_box.add_child(UiParts.paragraph(tr("There's no Forway embassy here to send a gift from. Carry it to her."), 7, Color("9fc3d6")))
+	elif ItanemaCare.post(place) > 0:
+		_box.add_child(UiParts.paragraph(Winga.storm_text(), 7, Color("9fc3d6")))
 	for g in gifts:
 		_box.add_child(_card(g))
 

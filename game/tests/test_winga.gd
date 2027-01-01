@@ -12,6 +12,7 @@ var _failures := 0
 func _init() -> void:
 	_test_flight()
 	_test_lore_days()
+	_test_storms()
 	_test_departure()
 	_test_outpost()
 	_test_waiting()
@@ -88,12 +89,48 @@ func _test_departure() -> void:
 		Bank.deposit(save, 200)
 		Bank.withdraw(save, 50, "Sanbi")
 		Bank.withdraw(save, 50, "Forway")
-		_check(int(Bank.state(save).out[0].ready) == 10 + 6 + late and int(Bank.state(save).out[1].ready) == 11, "at %s, balls asked for at Sanbi are ready in %d days, at Forway in 1" % [at, 6 + late])
+		_check(int(Bank.state(save).out[0].ready) == Winga.answer_lands("Sanbi", "Forway", 10 + late) and int(Bank.state(save).out[1].ready) == 11, "at %s, balls asked for at Sanbi leave on day %d; at Forway they're ready in 1" % [at, 10 + late])
 		_owe(save, "sanbi", 100.0)
-		_check(int(Loans.send_plea(save, "sanbi", "Forway").get("arrives", 0)) == 10 + 6 + late, "at %s, the answer to a plea takes %d days" % [at, 6 + late])
+		_check(int(Loans.send_plea(save, "sanbi", "Forway").get("arrives", 0)) == Winga.answer_lands("Forway", "Sanbi", 10 + late), "at %s, a plea leaves on day %d" % [at, 10 + late])
+		_check(Loans.reply_days("Forway", "sanbi", save) == 6 + late, "and the screen says %d days" % (6 + late))
 		var g := str((ItanemaCare.gifts_at("Forway")[0] as Dictionary).id)
-		_check(ItanemaCare.send(save, g, "Forway") == 10 + 3 + late, "at %s, a gift lands in %d days" % [at, 3 + late])
+		_check(ItanemaCare.send(save, g, "Forway") == Winga.lands("Forway", "Sanbi", 10 + late), "at %s, a gift leaves on day %d" % [at, 10 + late])
 	_check(Winga.late_text().contains("Sunnulow"), "and the screens say why")
+
+
+## Each storm or snowfall on the way costs a letter a day (issue #1173; the
+## lore's Q21 and Q22), the same letter in every game.
+func _test_storms() -> void:
+	var lore: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/travel_rules.json")).winga_mail
+	var names := {}
+	for p in Travel.places():
+		names[str(Weather.spot(str(p.id)).id)] = str(p.id)
+	for e in lore.storm_examples:
+		var a := str(names[e[0]])
+		var b := str(names[e[1]])
+		var day := int(e[2]) - VrakiDate.day_number(0)   # the lore counts from year 0
+		var took := Winga.lands(a, b, day) - day
+		_check(took == int(e[3]), "%s to %s leaving on the lore's day %d: %d days, and here %d" % [a, b, int(e[2]), int(e[3]), took])
+	var most := 0
+	for day in range(1, 366):
+		var lost := Winga.held("Sanbi", "Tastyleaf", day)
+		most = maxi(most, lost)
+		if lost < 0 or lost > Winga.days("Sanbi", "Tastyleaf"):
+			_check(false, "day %d: %d days lost, more than the flight" % [day, lost])
+	_check(most > 0, "some letters to Tastyleaf are held up in a year (%d days at most)" % most)
+	_check(Winga.held("Sanbi", "Sanbi", 5) == 0 and Winga.answer_lands("Sanbi", "Sanbi", 5) == 6, "in the same town nothing flies: the next day, storm or not")
+	var there := Winga.lands("Sanbi", "Forway", 30)
+	_check(Winga.answer_lands("Sanbi", "Forway", 30) == Winga.lands("Forway", "Sanbi", there), "an answer meets the storms of its own days")
+	# What Sinoi sends takes them too.
+	var stormy := 1
+	while Winga.answer_lands("Sanbi", "Forway", stormy) == stormy + 6:
+		stormy += 1
+	var save := _save()
+	save.play.day = stormy
+	save.pearls = 50
+	Bank.deposit(save, 20)
+	Bank.withdraw(save, 5, "Sanbi")
+	_check(Bank.wait_days("Sanbi", save) == 6 and int(Bank.state(save).out[0].ready) == Winga.answer_lands("Sanbi", "Forway", stormy), "the desk says 6 days, and a storm makes it longer (day %d)" % stormy)
 
 
 ## Letters wait at an embassy until he's in a town with one (issue #1148).
@@ -127,7 +164,7 @@ func _test_waiting() -> void:
 	Loans.borrow_forway(debt, 200)
 	debt.location = "Cruro"
 	Loans.loans(debt).forway.owed = 400.0
-	_check(ForwayDebt.check(debt) == "" and int(ForwayDebt.letter(debt).arrives) == 10 + Winga.days("Forway", "Tastyleaf"), "Forway's warning flies to Tastyleaf")
+	_check(ForwayDebt.check(debt) == "" and int(ForwayDebt.letter(debt).arrives) == Winga.lands("Forway", "Tastyleaf", 10), "Forway's warning flies to Tastyleaf")
 	debt.play.day = int(ForwayDebt.letter(debt).arrives)
 	Loans.loans(debt).forway.owed = 400.0
 	_check(ForwayDebt.check(debt) == "" and ForwayDebt.notice(debt) == "" and ForwayDebt.landed(debt), "landed, it waits there")
@@ -175,10 +212,11 @@ func _test_forway_letter() -> void:
 	Loans.loans(save).forway.owed = 400.0   # 2x: Forway sends its warning
 	save.play.day = 11
 	_check(ForwayDebt.check(save) == "" and ForwayDebt.letter(save).get("kind", "") == "warning", "Forway's warning is on its way to Sanbi")
-	_check(int(ForwayDebt.letter(save).arrives) == 11 + Winga.days("Forway", "Sanbi"), "it lands when the Winga gets there")
-	save.play.day = 13
+	_check(int(ForwayDebt.letter(save).arrives) == Winga.lands("Forway", "Sanbi", 11), "it lands when the Winga gets there")
+	var lands := int(ForwayDebt.letter(save).arrives)
+	save.play.day = lands - 1
 	_check(ForwayDebt.check(save) == "", "not before")
-	save.play.day = 14
+	save.play.day = lands
 	_check(ForwayDebt.check(save) == "warning" and ForwayDebt.notice(save) == "warning", "then the notice comes")
 	var paid := _save()
 	paid.location = "Sanbi"
@@ -207,7 +245,6 @@ func _test_warning_first() -> void:
 	for t in Winga.config().embassies:
 		far = maxi(far, Winga.days("Forway", str(t)))
 	_check(far < int(ForwayDebt.rules().default_days) - int(ForwayDebt.rules().warn_days), "from Forway a warning lands before the default everywhere (%d days at most)" % far)
-	var flight := Winga.days("Forway", "Tastyleaf")
 	var held := 20
 	var warned := 0
 	var called := 0
@@ -224,7 +261,7 @@ func _test_warning_first() -> void:
 				called = int(save.play.day)
 				break
 	_check(warned == 10 + 15 + held, "the warning lands on its day, though 30 days have passed (day %d)" % warned)
-	_check(called == warned + flight, "the guards leave only then (day %d)" % called)
+	_check(called == Winga.lands("Forway", "Tastyleaf", warned), "the guards leave only then (day %d)" % called)
 	var paid := _save()
 	Loans.borrow_forway(paid, 200)
 	paid.pearls = 5

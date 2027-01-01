@@ -6,7 +6,7 @@
 		"'chances': on one road circle, an encounter, else a sign ('omen'), else word of a legend, else a find by the road ('forage'). 'seasons': how much likelier an encounter is ('rate') and which kinds are ('kinds').",
 		"'danger' › 'types': what a level does, 1 Low to 3 High for bandits and nature, band 1 Most to 5 Rarest for Hash: 'chance' to an encounter (the three averaged), 'weight' to how often its own kinds are the one met. 'kinds' says which kind goes by which; a faction's event always goes by the bandits, a 'good' one by none.",
 		"'ground': a faction's event where it only reaches in ('reaches'), an animal or plant where the lore has it only 'also', how many circles are 'near' a town, how near a land counts as touched ('touch', used by tools/world_map.py), where no road goes ('off_road'), and the regions where nothing is placed by the lore ('off').",
-		"'events' and 'finds': the 'regions' whose table has it, the 'faction' whose ground it's on, the World Lore entries whose lands it's on ('lore'), its 'lands', the towns it keeps 'near', its one 'road', the 'hash_bands' it needs."
+		"'events' and 'finds': the 'regions' whose table has it, the 'faction' whose ground it's on, the World Lore entries whose lands it's on ('lore'), its 'lands', the towns it keeps 'near', its one 'road', the 'hash_bands' it needs. 'one_in': somebody rare, met once in that many whole trips along the road, then half as often, a third (RoadEvents rolls their own dice for them, so their 'weight' isn't used here)."
 	],
 	"source": "https://github.com/Deovandski/vraki-atlas/blob/main/danger/encounters.json",
 	"chances": {"encounter": 0.1, "omen": 0.07, "legend": 0.06, "forage": 0.06},
@@ -78,7 +78,7 @@
 		"hash_winga": {"kind": "hash", "lore": ["Winga", "Pink Winga"], "hash_bands": [1, 2]},
 		"hash_wooly": {"kind": "hash", "lore": ["Wooly"], "hash_bands": [1, 2]},
 		"hifuna_beast": {"kind": "hash", "weight": 0.5, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests", "Hifuna"], "hash_bands": [1, 2]},
-		"perderhora": {"kind": "people", "good": true, "weight": 1.5, "lands": ["plains"], "road": ["Forway", "Flatland"]},
+		"perderhora": {"kind": "people", "good": true, "weight": 6.2, "one_in": 10, "lands": ["plains"], "road": ["Forway", "Flatland"]},
 		"stranger_loan": {"kind": "people", "good": true, "weight": 0.5, "regions": ["The Plains", "Delta & Sanbi Forests", "Lakes & Rivers", "Cruro Swamps & Sanbi Coast", "Buhraies Plains", "Gandew Desert", "The Desert's Edge", "Fuhrair Mountains", "Freeish Forests", "Hifuna"]}
 	},
 	"finds": {

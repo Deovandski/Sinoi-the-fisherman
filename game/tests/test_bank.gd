@@ -76,8 +76,9 @@ func _test_take_out() -> void:
 	_check(Bank.withdraw(save, 40, "Sanbi") == 40 and Bank.stored(save) == 60, "asking for 40 takes it out of what's stored")
 	_check(int(save.pearls) == 0 and Bank.ready_at(save, "Sanbi") == 0, "but it isn't in his purse yet")
 	# A Winga to Forway and back (issue #680): 6 circles each way at 2 a day.
-	var wait := Bank.wait_days("Sanbi")
-	_check(wait == Winga.round_trip("Sanbi", "Forway") and wait == 6 and int((Bank.waiting_at(save, "Sanbi")[0] as Dictionary).ready) == day + wait, "at Sanbi it's ready once a Winga has been to Forway and back (6 days)")
+	_check(Bank.wait_days("Sanbi") == Winga.round_trip("Sanbi", "Forway") and Bank.wait_days("Sanbi") == 6, "at Sanbi the desk says 6 days: a Winga to Forway and back")
+	var wait := int((Bank.waiting_at(save, "Sanbi")[0] as Dictionary).ready) - day   # and the storms on its way (issue #1173)
+	_check(day + wait == Winga.answer_lands("Sanbi", "Forway", day) and wait >= 6, "it's ready when the Winga is back (%d days)" % wait)
 	_check(Bank.wait_days("Forway") == 1, "at Forway itself, a day (Forway crosschecks)")
 	for i in wait - 1:
 		Trip.dawn(save)

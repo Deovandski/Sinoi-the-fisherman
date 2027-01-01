@@ -102,7 +102,8 @@ static func can_ask(save: Dictionary, place: String) -> bool:
 
 
 ## Asks for `amount` (all of it with -1) at `place`'s embassy: it leaves
-## what's stored now and is ready there in wait_days(place, save) nights. Returns what
+## what's stored now and is ready there in wait_days(place, save) nights, or a
+## night more for each storm that holds the Wingas up (issue #1173). Returns what
 ## was asked for.
 static func withdraw(save: Dictionary, amount: int, place: String) -> int:
 	var b := state(save)
@@ -113,7 +114,7 @@ static func withdraw(save: Dictionary, amount: int, place: String) -> int:
 		Winga.pay(save)
 	b.stored = maxf(float(b.stored) - n, 0.0)
 	var today := int(save.play.get("day", 1))
-	(b.out as Array).append({"amount": n, "place": place, "ready": today + wait_days(place, save)})
+	(b.out as Array).append({"amount": n, "place": place, "ready": Winga.answer_lands(place, "Forway", today + Winga.wait(save, place, "Forway"))})
 	return n
 
 

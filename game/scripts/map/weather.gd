@@ -1,11 +1,14 @@
 class_name Weather
 extends RefCounted
 ## Weather (issue #145; Deovandski, 2026-12-03). Every game day each place
-## has a weather (clear, cloudy, rain, storm, fog), from its climate's odds
-## (data/weather.json: by market region, with some places of their own). The
-## day and the climate pick it, so it's the same every time you look and
-## reloading doesn't change it. It changes fishing: fights get easier or
-## harder, some fish bite more or less, some don't show up at all.
+## has a weather (clear, cloudy, rain, storm, fog, snow). It's Vraki's own, the
+## same in every game (issue #1173; Deovandski, 2026-12-26: "the weather is going
+## to be the same for all games on all those days"): VrakiWeather works it out
+## from the date and the place's spot on the World Lore's map
+## (data/vraki_weather.json; tools/shared_weather.py copies both from Vraki
+## Atlas). A game with one weather a day has the noon's. What it does to the
+## fishing is this game's (data/weather.json): fights get easier or harder, some
+## fish bite more or less, some don't show up at all.
 ##
 ##   Weather.at(day, "Sanbi")          # "rain"
 ##   Weather.difficulty("storm")        # added to every fight that day
@@ -14,8 +17,15 @@ extends RefCounted
 ##   Weather.icon("rain")               # a 9 x 9 picture
 
 const DATA := "res://data/weather.json"
+const SHARED := "res://data/vraki_weather.json"
+const NOON := 8       # the half timehunk of Sunnulow, for a game with one weather a day
+const COAST := "coast"
+const KEPT := 4000    # weathers remembered: a calendar page asks for a whole month at each redraw
 
 static var _config: Dictionary
+static var _vraki: VrakiWeather
+static var _climates := {}
+static var _seen := {}
 static var _icons := {}
 
 
@@ -31,58 +41,51 @@ static func kinds() -> Array:
 	return config().get("kinds", ["clear"])
 
 
-## The climate a place uses: its own, else the one "climate_of" puts it in,
-## else default (issue #268: no longer the market region).
-static func climate_of(place: String) -> String:
-	if config().get("places", {}).has(place):
-		return place
-	var of: Dictionary = config().get("climate_of", {})
-	for climate in of:
-		if (of[climate] as Array).has(place) and config().get("climates", {}).has(climate):
-			return str(climate)
-	return "default"
+static func vraki() -> VrakiWeather:
+	if _vraki == null:
+		var file := FileAccess.open(SHARED, FileAccess.READ)
+		_vraki = VrakiWeather.new(JSON.parse_string(file.get_as_text()))
+	return _vraki
 
 
-static func _odds(climate: String) -> Dictionary:
-	if config().get("places", {}).has(climate):
-		return config().places[climate]
-	return config().get("climates", {}).get(climate, config().get("climates", {}).get("default", {"clear": 1}))
+## Where `place` is on the World Lore's map: {"id", "x", "y", "zone"} ({} for
+## a place the game's map doesn't have).
+static func spot(place: String) -> Dictionary:
+	return vraki().data.here.get(place, {})
 
 
-## A climate's odds in a season (issue #160): each weather's weight times
-## the season's factor, and in winter part of the rain falls as snow (not in
-## warm climates).
-static func season_odds(climate: String, season: String) -> Dictionary:
-	var odds := _odds(climate).duplicate()
-	var factors: Dictionary = config().get("seasons", {}).get(season, {})
-	for k in factors:
-		odds[k] = float(odds.get(k, 0)) * float(factors[k])
-	var snow: Dictionary = config().get("snow", {})
-	if season == "winter" and not (snow.get("warm", []) as Array).has(climate):
-		var rain := float(odds.get("rain", 0))
-		var share := float(snow.get("from_rain", 0.0))
-		odds["snow"] = float(odds.get("snow", 0)) + rain * share
-		odds["rain"] = rain * (1.0 - share)
-	return odds
+## A place's climate: its own, or its zone's (the coast's where a zone has none).
+static func climate(place: String) -> Dictionary:
+	var here := spot(place)
+	return _climate(str(here.get("id", "")), str(here.get("zone", "")))
 
 
-## The weather at a place on game day `day` (in that day's season).
+static func _climate(id: String, zone: String) -> Dictionary:
+	var name := id + "|" + zone
+	if not _climates.has(name):
+		var w := vraki()
+		var known: bool = w.data.places.has(id) or w.zone_climate.has(zone)
+		_climates[name] = w.place(id, zone) if known else w.climate(COAST)
+	return _climates[name]
+
+
+## The weather at a place on game day `day`: the noon of that Vraki day there.
 static func at(day: int, place: String) -> String:
-	var climate := climate_of(place)
-	var odds := season_odds(climate, Seasons.of(day))
-	var total := 0.0
-	for k in kinds():
-		total += float(odds.get(k, 0))
-	if total <= 0.0:
+	var here := spot(place)
+	if here.is_empty():
 		return "clear"
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("weather|%d|%s" % [day, climate])
-	var roll := rng.randf() * total
-	for k in kinds():
-		roll -= float(odds.get(k, 0))
-		if roll < 0.0:
-			return str(k)
-	return str(kinds()[-1])
+	return str(noon(day, float(here.x), float(here.y), str(here.zone), str(here.id)).kind)
+
+
+## The noon of game day `day` at a spot of the World Lore's map: {"kind",
+## "temp" (degrees), "humidity", "wet", "fog"}. A Winga's way asks it too (Winga.held()).
+static func noon(day: int, x: float, y: float, zone: String, id := "") -> Dictionary:
+	var asked := "%d|%s|%s" % [day, x, y]
+	if not _seen.has(asked):
+		if _seen.size() > KEPT:
+			_seen.clear()
+		_seen[asked] = vraki().at(VrakiDate.day_number(day), NOON, x, y, _climate(id, zone))
+	return _seen[asked]
 
 
 static func label(kind: String) -> String:
