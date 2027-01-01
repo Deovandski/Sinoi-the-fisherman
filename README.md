@@ -1,5 +1,7 @@
 # Sinoi the Fisherman
 
+[![Tests](https://raw.githubusercontent.com/Deovandski/Sinoi-the-fisherman/badges/tests.svg)](https://github.com/Deovandski/Sinoi-the-fisherman/actions/workflows/pages.yml)
+
 An active, touch-first pixel-art fishing game set in the world of the [#HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld) series. Free, no ads, no in-app purchases, and open source.
 
 **Website and browser version:** https://sinoi.husbandoutworld.com/ · **Status:** active development, release planned for Q2 2027
