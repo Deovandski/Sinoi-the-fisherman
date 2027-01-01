@@ -331,6 +331,7 @@ Issue [#1181](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1181). De
 - **The groups** *(Claude's proposal, after his fish and food markets)*: the Fish market (fishmonger, Fishing Store, Steen sellers), the Food market (restaurant, goods), the Travel market (Camping, Eguas), and Clothes and gifts (tailor, toy store, Nari gels). Where the lore has a name for the market they stand at, such as Sanbi Main Street Market, they go by that.
 - **Sharing a button takes standing together:** two shops of a group with their doors within 48 pixels of the town's picture. The buildings are Vraki Atlas's, so once it moves Sanbi's fish shops side by side, their one button is there by itself. A small number on the button says how many shops are behind it.
 - **A shop without a building** in a town (the Eguas where there's no stable) is sold on the square. Where there's no square, it has a stand of its own at the spot of the lore's market.
+  - **A town with no market at all** (most of Freeish's region, since the Atlas took their market squares out on 2026-12-31) has it on a street by itself, in the middle of town, as every shop there is by itself. Nothing he could buy or sell is lost.
 - **Back from a shop of a wheel** is the wheel again, on that shop.
 
 The code is `TownMarkets` (`scripts/city/town_markets.gd`) and `MarketMenu`; the regions, the groups and the distance are in `city_points.json` › `markets`. Tests: `tests/test_town_markets.gd`, `tests/wheel_menus.tscn`.

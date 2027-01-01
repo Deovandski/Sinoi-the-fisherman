@@ -508,9 +508,9 @@ static func _glows(save: Dictionary, place: String, list: Array) -> void:
 	var market := FirstCatch.market_glows(save, place)   # the first sale is at the fishmonger's
 	var home := IntroQuests.glows(save, "home", place)
 	var badge := Market.hash_badge(save, place)
-	# Where he has no building, the market square stands for him.
+	# Where he has no building, the market square stands for him, if there's one.
 	var stall := "fishmonger"
-	if not CityViews.all(place).any(func(id): return CityViews.of(id).get("points", []).any(func(p): return _opens(p) == "fishmonger")):
+	if TownMarkets.has_square(place) and not CityViews.all(place).any(func(id): return CityViews.of(id).get("points", []).any(func(p): return _opens(p) == "fishmonger")):
 		stall = "market"
 	for pin in list:
 		match stall if offers(pin, stall) else str(pin.service):

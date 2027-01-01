@@ -5,7 +5,8 @@ extends SceneTree
 ##   square;
 ## - shops of a group that stand together share one pin between them, the others
 ##   keep their own, and none is lost;
-## - where there's no square, a stall without a building has a stand of its own.
+## - where there's no square, a stall without a building has a stand of its own,
+##   also in a town where the lore has no market at all (Freeish's region).
 
 var _failures := 0
 var _saves: Node
@@ -16,6 +17,7 @@ func _init() -> void:
 	_test_cultures()
 	_test_join()
 	_test_every_town()
+	_test_no_market()
 	_saves.free()
 	print("%s (%d failures)" % ["PASSED" if _failures == 0 else "FAILED", _failures])
 	quit(1 if _failures > 0 else 0)
@@ -82,6 +84,22 @@ func _test_every_town() -> void:
 				_check(TownMarkets.joins(id) and (o.shops as Array).size() > 1 and str(o.sub) != "" and o.icon != null, "%s: %s is a button of several shops (%s)" % [id, o.id, o.shops])
 				print("  %s: %s %s" % [id, o.title, o.shops])
 	_check(stands > 0, "%d stands" % stands)
+
+
+## The lore takes the market out of a town of Freeish's region: everything is
+## still sold there, and what had no building is on a street by itself.
+func _test_no_market() -> void:
+	for id in ["Freeish", "Deltacross", "Ganyrami", "Minala"]:
+		var view: Dictionary = CityViews.of(id)
+		var was: Array = view.points
+		view.points = was.filter(func(p): return not CityPoints._opens(p) in ["market", "eguas", "camping"])
+		var pins := CityPoints.pins(_save_at(id), id)
+		view.points = was
+		for s in TownShops.at(id):
+			_check(pins.filter(func(o): return CityPoints.offers(o, s)).size() == 1, "%s without a market: %s is still sold" % [id, s])
+		var camping: Dictionary = pins.filter(func(o): return str(o.service) == "camping")[0]
+		var eguas: Dictionary = pins.filter(func(o): return str(o.service) == "eguas")[0]
+		_check(not camping.placed and not eguas.placed and CityViews.on_way(id, camping.stand) and (camping.spot as Vector2).distance_to(eguas.spot) >= CityPoints.APART, "%s: each by itself on a street (%s, %s)" % [id, camping.spot, eguas.spot])
 
 
 func _check(ok: bool, what: String) -> void:

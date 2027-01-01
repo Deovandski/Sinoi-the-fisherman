@@ -275,7 +275,7 @@ func _shop_doors() -> void:
 	_new_game()
 	TownShops.go_to = "fishmonger"
 	await _open()
-	_check(str(_city.pin().service) == "fishmonger" and TownShops.go_to == "", "sent to sell his first fish: on the fishmonger's door, once")
+	_check(CityPoints.offers(_city.pin(), "fishmonger") and TownShops.go_to == "", "sent to sell his first fish: on the fishmonger's door, once")
 
 
 func _by_night() -> void:
