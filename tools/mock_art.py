@@ -4781,7 +4781,7 @@ def bg_gandew():
 # bg_<spot>_<season>_water; summer is the plain bg_<spot>_<layer>.
 
 SEASONS = ["spring", "fall", "winter"]
-# Warm places (weather.json snow 'warm': the islands and the desert) get no
+# Warm places (the islands and the desert) get no
 # snow; Old Fuhrair is winter all year (Deo: "cold. Frozen.").
 MILD_WINTER = {"endlessfog", "endlessboil", "tastyleaf_docks", "tastyleaf_sea", "cocona_shore", "cocona_sea",
                "sandwich_shore", "sandwich_sea", "sundeath_lake", "gandew"}

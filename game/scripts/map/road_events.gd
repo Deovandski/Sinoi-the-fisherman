@@ -26,6 +26,7 @@ const ATLAS_PATH := "res://data/encounters.json"
 const LANDS_PATH := "res://data/habitats.json"
 
 static var _data := {}
+static var _rare := {}
 static var _lands := {}
 
 
@@ -491,15 +492,19 @@ static func _dice(what: String, day: int, leg: Dictionary) -> float:
 
 # --- Events with dice of their own (Perderhora, #1175) -------------------------------
 
-## The events that never come up with the others: id -> {"one_in"}
-## (road_events.json "own_dice").
+## The events that never come up with the others, somebody rare: id -> the
+## event. Its 'one_in' is Vraki Atlas's (encounters.json).
 static func _own_dice() -> Dictionary:
-	return config().get("own_dice", {})
+	if _rare.is_empty():
+		for e in config().get("events", []):
+			if e.has("one_in"):
+				_rare[str(e.id)] = e
+	return _rare
 
 
 ## What a circle's own encounter can be: every event of its ground but those.
 static func _pool(leg: Dictionary, here: Dictionary) -> Array:
-	return events_in(str(leg.region), here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)), here).filter(func(e): return not _own_dice().has(str(e.id)))
+	return events_in(str(leg.region), here.get("factions") if here.has("factions") else null, int(here.get("hash", 0)), here).filter(func(e): return not e.has("one_in"))
 
 
 ## The chance of event `id` at circle `here`: one trip along its road in

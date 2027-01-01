@@ -128,7 +128,7 @@ static func check(save: Dictionary) -> String:
 	if kind == "":
 		return got
 	if letter.is_empty() or not _holds(save):   # written at night, so it makes the new day's Wingas
-		letter = {"kind": kind, "arrives": int(save.play.get("day", 1)) + Winga.days("Forway", str(save.get("location", "Forway")))}
+		letter = {"kind": kind, "arrives": Winga.lands("Forway", str(save.get("location", "Forway")), int(save.play.get("day", 1)))}
 		f.letter = letter
 	var last := str(letter.kind)
 	return last if got == "" and _hand_over(save) else got

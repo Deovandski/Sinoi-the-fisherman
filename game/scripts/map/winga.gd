@@ -12,12 +12,16 @@ extends RefCounted
 ## and his gifts fly home. Letters to Sinoi wait for him: LettersToSinoi.
 ## Wingas follow the roads and the coast, never the open ocean or the open
 ## desert, but for a few straight flights of their own, and leave once a day, at Sunnulow: what Sinoi sends later leaves the
-## next day (Deovandski, 2026-12-26, issue #1153).
+## next day (Deovandski, 2026-12-26, issue #1153). Each storm or snowfall on
+## the way holds a letter up for a day (the lore's Q21 and Q22; issue #1173):
+## the weather is Vraki's own, so the same letter is held up in every game. The
+## screens say the days without storms, as an embassy would.
 ##
 ##   Winga.has_embassy("Cruro")           # false: no letter leaves or lands there
 ##   Winga.office("Cruro")                # "Tastyleaf": where its mail is kept
 ##   Winga.days("Forway", "Sanbi")        # one way, in days (0 in the same place)
 ##   Winga.round_trip("Forway", "Sanbi")  # there and back, at least a day
+##   Winga.lands("Forway", "Sanbi", 12)   # the day a letter that leaves on day 12 lands, storms and all
 ##   Winga.wait(save, "Forway", "Sanbi")  # 1 when today's Wingas have left
 
 const PATH := "res://data/winga_days.json"
@@ -69,6 +73,49 @@ static func round_trip(from: String, to: String) -> int:
 	return maxi(2 * days(from, to), int(config().get("rule", {}).get("same_town_answer_days", 1)))
 
 
+## The days storms and snow take from a letter that leaves `from` on game day
+## `day`. It flies over 'circles_per_day' spots a day, and waits a day when the
+## noon's weather over one of them is in 'held_by'; the day after it flies
+## whatever the weather, so it never takes more than twice its days. The same
+## steps as held() in HusbandOutWorld tools/winga_mail.py.
+static func held(from: String, to: String, day: int) -> int:
+	var rule: Dictionary = config().get("rule", {})
+	var pace := maxi(int(rule.get("circles_per_day", 2)), 1)
+	var way := _way(from, to)
+	var lost := 0
+	for flown in ceili(way.size() / float(pace)):
+		for at in way.slice(flown * pace, (flown + 1) * pace):
+			var spot: Array = config().spots[int(at)]
+			if (rule.get("held_by", []) as Array).has(Weather.noon(day + flown + lost, float(spot[0]), float(spot[1]), str(spot[2])).kind):
+				lost += int(rule.get("storm_days", 1))
+				break
+	return lost
+
+
+## The spots a letter flies over, in order, by their numbers in 'spots'.
+static func _way(from: String, to: String) -> Array:
+	var towns := _posts()
+	var a := towns.find(office(from))
+	var b := towns.find(office(to))
+	if a < 0 or b < 0 or a == b:
+		return []
+	var way: Array = config().ways[mini(a, b)][absi(a - b) - 1].duplicate()
+	if a > b:
+		way.reverse()
+	return way
+
+
+## The game day a letter that leaves on `day` lands, with the storms on its way.
+static func lands(from: String, to: String, day: int) -> int:
+	return day + days(from, to) + held(from, to, day)
+
+
+## The game day the answer to it is back: it leaves the day the letter lands,
+## and meets the storms of its own days. At the same embassy, the next day.
+static func answer_lands(from: String, to: String, day: int) -> int:
+	return maxi(lands(to, from, lands(from, to, day)), day + round_trip(from, to))
+
+
 ## Days a letter Sinoi sends now waits before it flies: 1 once the day's Wingas
 ## have left (after Sunnulow, the whole night too: a day ends at sunrise), 0
 ## before, and always 0 at the same embassy, where nothing flies.
@@ -114,6 +161,11 @@ static func pay(save: Dictionary) -> void:
 ## What the desk says when he can't, as an angry Forway general would.
 static func no_pearl_text() -> String:
 	return TranslationServer.translate("\"No pearl, no letter! Forway is NOT a charity!\"")
+
+
+## That storms may make it longer, for the screens that say how long.
+static func storm_text() -> String:
+	return TranslationServer.translate("Each storm or snowfall on the way holds a Winga up for a day.")
 
 
 ## Why it takes a day longer now, for the screens that say how long.
