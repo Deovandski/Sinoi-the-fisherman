@@ -123,7 +123,7 @@ The version is MAJOR.MINOR.PATCH (0.2.41). People set MAJOR.MINOR in `game/proje
 - **"Has moved"** means `main` is at another commit than the last nightly run that went well. A night that failed doesn't count, so the next one tries again.
 - **3:39 is when GitHub is asked.** It starts scheduled runs when it has room: this repository's have started seven to eleven hours late (December 2026). *Run workflow* on the nightly one doesn't wait.
 - **The tests** run on four machines, each playing one test per core (`tools/run_tests.py`; its parts are evened out by the seconds in `game/tests/suite.json`). The website and the web game are built next to them, and `main` deploys only when everything passed.
-- **The tests badge** at the top of `README.md` is drawn again after each push to `main`, by the `badge` job of `pages.yml` with [Repo-Badges](https://github.com/Deovandski/Repo-Badges). It counts the runs (a test played in 15 languages is 15), from the files `run_tests.py --junit` writes, and keeps the picture on a branch of its own, `badges`. There's no coverage badge: Godot has no way of its own to measure how much of the code its tests run.
+- **The tests badge** at the top of `README.md` is drawn again after each push to `main`, by the `badge` job of `pages.yml` with [Repo-Badges](https://github.com/Deovandski/Repo-Badges). It counts the runs (a test played in 15 languages is 15), from the files `run_tests.py --junit` writes, and keeps the picture on a branch of its own, `badges`. There's no coverage badge: Godot has no way of its own to measure how much of the code its tests run. The group badge in front of it names the Claude project that looks after this repository (`group` in the same job).
 
 ## What the builds trust
 
