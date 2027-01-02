@@ -8,7 +8,8 @@ name: Illustrator label
 #   game/assets/illustrations/ gets "needs-deo-interview" (CLAUDE.md, "Outside
 #   contributions"; #636: every outside PR with code, not only one that also
 #   has art), except Dependabot moving the pinned actions in .github/workflows/
-#   (Deovandski, 2026-12-18).
+#   (Deovandski, 2026-12-18) and the pinned Python packages in
+#   tools/requirements-ci.in and .txt.
 # Art is pictures and their Aseprite data (.png, .webp, .json, and Godot's .import
 # beside them): any other kind of file in that folder counts as code, and so does
 # a file moved in from (or out to) another folder.
@@ -49,10 +50,11 @@ jobs:
           art=$(printf '%s\n' "$files" | grep -cE "$pictures" || true)
           other=$(printf '%s\n' "$files" | grep -vE "$pictures" | grep -c . || true)
           echo "PR #$pr by $author: illustration files: $art, other files: $other"
-          # Dependabot moving the pinned actions isn't an outside contribution
-          # (CLAUDE.md, Deovandski 2026-12-18); anything else it touches is.
-          if [ "$author" = "dependabot[bot]" ] && ! printf '%s\n' "$files" | grep -v '^\.github/workflows/' | grep -q .; then
-            echo "PR #$pr by Dependabot only moves the pinned actions: nothing to label."
+          # Dependabot moving the pinned actions and Python packages isn't an outside
+          # contribution (CLAUDE.md, Deovandski 2026-12-18); anything else it touches is.
+          pinned='^(\.github/workflows/.*|tools/requirements-ci\.(in|txt))$'
+          if [ "$author" = "dependabot[bot]" ] && ! printf '%s\n' "$files" | grep -vE "$pinned" | grep -q .; then
+            echo "PR #$pr by Dependabot only moves what CI pins: nothing to label."
             exit 0
           fi
           if [ "$art" -gt 0 ]; then
