@@ -1,0 +1,84 @@
+name: Game coverage
+
+# How much of the game's own code (game/scripts/) the tests run, for the "game coverage" badge at the top of README.md.
+# Godot can't measure it, so the tests play a copy of the game that notes the lines it reaches (tools/gd_coverage.py).
+# It's apart from pages.yml so that nothing waits for it: there the same tests play the game as it is, and decide
+# whether the website is deployed. Each run's summary lists every script's share, the least covered first.
+on:
+  push:
+    branches: [main]
+    paths: ["game/**", "tools/gd_coverage.py", "tools/run_tests.py", "tools/godot.sha512", ".github/workflows/game-coverage.yml"]
+  pull_request:   # only for a change to the counting itself
+    paths: ["tools/gd_coverage.py", "tools/run_tests.py", ".github/workflows/game-coverage.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-coverage-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  count:
+    name: The tests, counting lines
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Cache Godot and web templates   # the same as in pages.yml
+        id: godot-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ hashFiles('tools/godot.sha512') }}-web-v2
+
+      - name: Download Godot and web templates, checked against tools/godot.sha512
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: python3 tools/get_godot.py --templates web
+
+      - name: Import project
+        run: ~/godot/godot --headless --path game --import
+
+      # A failed test stops it here: the badge then keeps its last number.
+      - name: Run every test on the copy that counts
+        run: python3 tools/run_tests.py --coverage game.lcov
+
+      - name: Every script's share, in this run's summary
+        uses: Deovandski/Repo-Badges@main
+        with:
+          coverage: game.lcov
+          coverage-label: game coverage
+          publish: "false"
+
+      - name: Keep it for the README's badge
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: game-coverage
+          path: game.lcov
+          retention-days: 5
+
+  # The only job here that may write to the repository, and it writes only to the "badges-game" branch: Repo-Badges draws
+  # one coverage badge a branch, and "badges" has the Python tools' (the badge job of pages.yml).
+  badge:
+    name: Badge for the README
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    needs: count
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: game-coverage
+      - uses: Deovandski/Repo-Badges@main
+        with:
+          coverage: game.lcov
+          coverage-label: game coverage
+          branch: badges-game

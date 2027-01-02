@@ -7,6 +7,7 @@
     python3 tools/run_tests.py --list                 # what would run, longest first
     python3 tools/run_tests.py --check                # is every test scene in game/tests/suite.json? (CI)
     python3 tools/run_tests.py --junit tests.xml      # the results as a file too, for the badge on the README (CI)
+    python3 tools/run_tests.py --coverage game.lcov   # on a copy of the game that counts the lines they reach (CI)
 
 Every game/tests/test_*.gd runs by itself: a new one needs no line anywhere. A test scene (.tscn) needs its line in
 game/tests/suite.json, which says the words it prints when it passes; --check fails on one that's in neither list there.
@@ -33,6 +34,8 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import gd_coverage
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TESTS = ROOT / "game/tests"
@@ -98,14 +101,15 @@ def godot() -> str:
     sys.exit("run_tests: no Godot found (python3 tools/get_godot.py, or set GODOT)")
 
 
-def play(exe: str, run: dict) -> dict:
+def play(exe: str, run: dict, copy=None) -> dict:
     home = tempfile.mkdtemp(prefix="sinoi-test-")   # user:// of its own: tests side by side never meet each other's saves
     clock = ["--fixed-fps", "60"] if run["clock"] == "fixed" else []
+    game, more = (copy.game, {gd_coverage.NOTES: str(copy.notes)}) if copy else (ROOT / "game", {})
     start = time.monotonic()
     try:
-        done = subprocess.run([exe, "--headless", *clock, "--path", str(ROOT / "game"), *run["args"]], stdin=subprocess.DEVNULL,
+        done = subprocess.run([exe, "--headless", *clock, "--path", str(game), *run["args"]], stdin=subprocess.DEVNULL,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=LONGEST,
-                              env={**os.environ, "XDG_DATA_HOME": home, "APPDATA": home})
+                              env={**os.environ, "XDG_DATA_HOME": home, "APPDATA": home, **more})
         out, code = done.stdout.decode("utf-8", "replace"), done.returncode
     except subprocess.TimeoutExpired as e:
         out, code = (e.stdout or b"").decode("utf-8", "replace"), None
@@ -141,6 +145,7 @@ def main() -> None:
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="how many at once (the number of cores)")
     ap.add_argument("--logs", help="keep what each test printed in this folder")
     ap.add_argument("--junit", help="write the results to this file, as JUnit XML")
+    ap.add_argument("--coverage", help="count the lines of the game they reach, into this file, as LCOV (tools/gd_coverage.py)")
     ap.add_argument("--list", action="store_true", help="say what would run, and stop")
     ap.add_argument("--check", action="store_true", help="check game/tests/suite.json, and stop")
     a = ap.parse_args()
@@ -159,10 +164,11 @@ def main() -> None:
         return print(f"{len(runs)} runs, about {sum(r['seconds'] for r in runs)} s one after another")
     if not (ROOT / "game/.godot/imported").exists():
         sys.exit("run_tests: import the project first: godot --headless --path game --import")
+    copy = gd_coverage.Copy(ROOT / f"build/coverage/{os.getpid()}") if a.coverage else None
     exe, start, failed, results = godot(), time.monotonic(), [], []
     print(f"{len(runs)} runs, {a.jobs} at once", flush=True)
     with ThreadPoolExecutor(max(1, a.jobs)) as pool:
-        for job in as_completed([pool.submit(play, exe, r) for r in runs]):
+        for job in as_completed([pool.submit(play, exe, r, copy) for r in runs]):
             r = job.result()
             results.append(r)
             print(f"{'FAIL' if r['why'] else 'ok  '} {r['took']:6.1f} s  {r['name']}" + (f": {r['why']}" if r["why"] else ""), flush=True)
@@ -174,12 +180,17 @@ def main() -> None:
                 failed.append(r)
     if a.junit:
         write_junit(a.junit, results)
+    if copy:
+        ran, lines = copy.write(pathlib.Path(a.coverage))
+        shutil.rmtree(copy.game.parent, ignore_errors=True)
     ci = os.environ.get("GITHUB_ACTIONS") == "true"
     for r in failed:
         print(f"\n===== {r['name']}: {r['why']} =====\n{r['out']}")
         if ci:
             print(f"::error title={r['name']}::{r['why']} (its output is above)")
     print(f"\n{len(runs) - len(failed)} of {len(runs)} passed in {time.monotonic() - start:.0f} s ({sum(r['took'] for r in results):.0f} s one after another)")
+    if copy:
+        print(f"They reach {ran} of the game's {lines} lines ({100 * ran / lines:.1f}%)")
     if failed:
         sys.exit("Failed: " + ", ".join(r["name"] for r in failed) + "\nAgain: python3 tools/run_tests.py " + " ".join(sorted({r["name"].split()[0] for r in failed})))
 

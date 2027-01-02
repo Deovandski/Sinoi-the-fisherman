@@ -257,6 +257,8 @@ Settings (the gear, top right of every page) › **DEBUG** opens `site/debug/`: 
 
 ```
 python3 tools/run_tests.py                                              # every test, side by side; look for "N of N passed"
+python3 tools/run_tests.py --coverage build/coverage/game.lcov          # the same on a copy of the game that counts the lines they run, for the README's game coverage badge (tools/gd_coverage.py)
+python3 tools/test_gd_coverage.py                                       # which lines of a script that counts, on a made-up script: after changing tools/gd_coverage.py
 godot --headless --path game --import                                   # first run / after adding assets
 godot --headless --path game -s res://tests/test_save_manager.gd        # tests (must pass)
 godot --headless --path game -s res://tests/test_fight_modes.gd
@@ -443,7 +445,7 @@ python3 tools/pin_actions.py --check                                    # every 
 python3 tools/i18n.py status                                            # translations: what's left (todo / apply / prune / build)
 ```
 
-CI (`docs/BUILDING.md`, "What CI builds, and when"): `.github/workflows/pages.yml` (tests + web export as an installable PWA + Pages, deployed from main only), `.github/workflows/nightly.yml` (Deovandski, 2026-12-31: the Android and Steam Deck debug builds at 3:39 AM in Chicago, only when main has moved; a pull request builds neither, so start `android.yml` or `steam-deck.yml` by hand on the branch of one that could break them), `.github/workflows/city-views.yml` (new towns from the World Lore, as a pull request).
+CI (`docs/BUILDING.md`, "What CI builds, and when"): `.github/workflows/pages.yml` (tests + web export as an installable PWA + Pages, deployed from main only), `.github/workflows/nightly.yml` (Deovandski, 2026-12-31: the Android and Steam Deck debug builds at 3:39 AM in Chicago, only when main has moved; a pull request builds neither, so start `android.yml` or `steam-deck.yml` by hand on the branch of one that could break them), `.github/workflows/game-coverage.yml` (on main, apart from everything else: the README's game coverage badge), `.github/workflows/city-views.yml` (new towns from the World Lore, as a pull request).
 
 ## Style
 
