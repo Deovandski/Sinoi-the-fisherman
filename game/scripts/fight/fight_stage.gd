@@ -133,6 +133,8 @@ const BEAT_DB := 6.0
 const GROOVE_DB := 1.0
 var _groove: AudioStreamPlayer   # a mode's backing beat, a bar at a time (#1063)
 var _side := 120.0
+var _strip := 0.0         # the strip beside the box, as a part of its side (0: none)
+var _strip_left := false
 var _view: Control
 ## The season the box is coloured for (issue #173): "spring", "summer",
 ## "fall" or "winter" (Seasons.now(save)); "" is the plain look.
@@ -726,6 +728,8 @@ func _set_mode(new_mode: FightMode) -> void:
 	if mode != null:
 		_release_pad_touches(false)
 	mode = new_mode
+	if mode.strip_part() != _strip:
+		_layout()
 	_groove.stop()
 	_eased = -1.0
 	_buttons_held.clear()
@@ -745,10 +749,16 @@ func _layout() -> void:
 	# The box keeps the size the two-box layout had, so the modes' tuning in
 	# pixels still feels the same. Beside the scene (a landscape screen, #552)
 	# it takes the stage's whole height instead of half of it.
+	# A game with a strip of its own beside the box leaves it room.
+	var wide := size.x - 16.0
+	_strip = mode.strip_part() if mode != null else 0.0
+	_strip_left = _strip > 0.0 and mode.left_handed()
+	if _strip > 0.0:
+		wide = (wide - FightMode.STRIP_GAP) / (1.0 + _strip)
 	if beside:
-		_side = floorf(minf(size.x - 16.0, size.y - MIDDLE - FightCatalog.box_gap() - 8.0))
+		_side = floorf(minf(wide, size.y - MIDDLE - FightCatalog.box_gap() - 8.0))
 	else:
-		_side = floorf(minf(size.x - 16.0, (size.y - MIDDLE - 2.0) / 2.0))
+		_side = floorf(minf(wide, (size.y - MIDDLE - 2.0) / 2.0))
 	if mode != null:
 		mode.side = _side
 	_view.position = box_rect().position + _shown_shake
@@ -768,7 +778,32 @@ func _layout() -> void:
 ## and the finger band under it.
 func box_rect() -> Rect2:
 	var y := maxf(MIDDLE, size.y - _side - FightCatalog.box_gap() - 6.0)
-	return Rect2(Vector2(floorf((size.x - _side) / 2.0), floorf(y)), Vector2(_side, _side))
+	var strip := FightMode.STRIP_GAP + roundf(_side * _strip) if _strip > 0.0 else 0.0
+	return Rect2(Vector2(floorf((size.x - _side - strip) / 2.0 + (strip if _strip_left else 0.0)), floorf(y)), Vector2(_side, _side))
+
+
+## The strip beside the box (FightMode.strip_part()), on this control: as tall
+## as the box, and the band under it too for a thumb.
+func strip_rect() -> Rect2:
+	if mode == null or _strip <= 0.0:
+		return Rect2()
+	return Rect2(box_rect().position + mode.strip_rect(_strip_more()).position, mode.strip_rect(_strip_more()).size)
+
+
+## The room a box of `side` needs beside it for the game's strip, if it has one.
+func strip_room(side: float) -> float:
+	return FightMode.STRIP_GAP + roundf(side * mode.strip_part()) if mode != null and mode.strip_part() > 0.0 else 0.0
+
+
+func _strip_more() -> float:
+	return FightCatalog.box_gap() if on_touch() else 0.0
+
+
+## Whether a finger at `at` may play: on the box (or its band), or on the strip,
+## which a thumb may miss a little on its outer side.
+func _plays_at(at: Vector2, slack := 0.0) -> bool:
+	return _touch_zone().grow(slack).has_point(at) or _strip > 0.0 and strip_rect().grow_individual(0.0, slack, 8.0, slack).has_point(at) \
+		or _strip_left and strip_rect().grow_individual(8.0, slack, 0.0, slack).has_point(at)
 
 
 ## Where a finger has to be to play: the box moved down by the gap. A game
@@ -791,6 +826,8 @@ func _process(delta: float) -> void:
 			_overlay.queue_redraw()
 		return
 	_refresh_gap()
+	if _strip > 0.0 and mode.left_handed() != _strip_left:
+		_layout()   # Left-handed layout, changed in the paused menu
 	_tremor(delta)
 	if AccessSettings.high_contrast and _view.material is ShaderMaterial:
 		_update_contrast(_view.material)   # the colour that counts can change (#610)
@@ -970,6 +1007,9 @@ func _pad_fingers(delta: float) -> void:
 		_cursor.clear()
 		_release_buttons()
 		return
+	if mode.strip_part() > 0.0:
+		var keys: Vector2 = pad.second_keys()
+		mode.pad_second(keys if keys != Vector2.ZERO else pad.stick(2), keys != Vector2.ZERO, pad.finger_down(2))
 	if not mode.pad_buttons().is_empty() or mode.pad_stick_only():
 		_pad_buttons(pad)
 		return
@@ -1142,7 +1182,7 @@ var _buttons_held := {}   # button -> true
 func _pad_buttons(pad: Node) -> void:
 	var move: Vector2 = pad.stick(1)
 	var other: Vector2 = pad.stick(2)
-	if other.length() > move.length():
+	if other.length() > move.length() and mode.strip_part() <= 0.0:   # the second has the strip
 		move = other
 	mode.pad_arrows = pad.arrows() if playing_now() else Vector2.ZERO
 	mode.pad_axis(move if playing_now() else Vector2.ZERO)
@@ -1161,6 +1201,7 @@ func _release_buttons() -> void:
 	if mode != null:
 		mode.pad_arrows = Vector2.ZERO
 		mode.pad_axis(Vector2.ZERO)
+		mode.pad_second(Vector2.ZERO)
 	for b in _buttons_held.keys():
 		mode.pad_button(b, false)
 	_buttons_held.clear()
@@ -1210,6 +1251,13 @@ func hold_kind() -> String:
 ## itself ("rub"), or glides towards where the game wants it ("follow").
 func _hold_to_play(fingers: Dictionary, delta: float) -> Dictionary:
 	var kind := hold_kind()
+	if mode.strip_part() > 0.0 and fingers.keys().any(mode.strip_finger):
+		# The thumb on the strip is the player's own.
+		var box := {}
+		var strip := {}
+		for i in fingers:
+			(strip if mode.strip_finger(i) else box)[i] = fingers[i]
+		return _hold_to_play(box, delta).merged(strip)
 	if kind == "" or fingers.is_empty():
 		_assisted.clear()
 		_assist_real.clear()
@@ -1280,6 +1328,9 @@ func _input(event: InputEvent) -> void:
 		_mouse_at = _to_pad((make_input_local(event) as InputEventMouseMotion).position)
 		mode.hover_at = _mouse_at   # for a game that follows the mouse (#614)
 		return
+	if mode.strip_part() > 0.0 and _wheel(event):
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
 		# A game a mouse plays with both buttons (#604): the right click.
 		var spots := mode.mouse_spots()
@@ -1299,6 +1350,23 @@ func _input(event: InputEvent) -> void:
 		_drag(event.index, to)
 
 
+## The mouse's wheel, or two fingers on a laptop's touchpad, for a game with a
+## strip: true when the event was one.
+func _wheel(event: InputEvent) -> bool:
+	var notches := 0.0
+	if event is InputEventPanGesture:
+		notches = (event as InputEventPanGesture).delta.y
+	elif event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+		if event.pressed:
+			var much := clampf(event.factor, 0.05, 3.0) if event.factor > 0.0 else 1.0
+			notches = much if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -much
+	else:
+		return false
+	if not held and _intro_left <= 0.0 and not switching():
+		mode.wheel(notches)
+	return true
+
+
 ## A finger goes down or lifts at `at` (this control's space). Real touches
 ## and the controller's virtual fingers (#520) both come through here, so they
 ## follow the same rules.
@@ -1314,7 +1382,7 @@ func _press(index: int, at: Vector2, pressed: bool) -> void:
 		if holding():
 			# The first time, the card holds: the touch waits (issue #347).
 			return
-		if not switching() and _touch_zone().grow(4.0).has_point(at) and _pad_touches.size() < mode.max_fingers():
+		if not switching() and _plays_at(at, 4.0) and _pad_touches.size() < mode.max_fingers():
 			_pad_touches[index] = true
 			_intro_left = 0.0
 			_report(mode.touch(index, _to_pad(at), true))
@@ -1337,7 +1405,7 @@ func _drag(index: int, to: Vector2) -> void:
 	# A finger already down when a fish's next section starts counts as
 	# soon as it moves, without having to lift first.
 	if not _pad_touches.has(index) and _intro_left <= 0.0 and not switching() \
-			and _touch_zone().has_point(to) and _pad_touches.size() < mode.max_fingers():
+			and _plays_at(to) and _pad_touches.size() < mode.max_fingers():
 		_pad_touches[index] = true
 		_report(mode.touch(index, _to_pad(to), true))
 
@@ -1636,6 +1704,8 @@ func finger_marks() -> Array:
 	var order := fingers_left_to_right()
 	for i in order.size():
 		var index: int = order[i]
+		if mode.strip_finger(index) or mode.on_strip(_to_pad(_touches[index])):
+			continue   # the strip shows its own
 		# With Hold to play the game plays the glided spot, so that's what's judged (#541).
 		var at: Vector2 = _assisted.get(index, _to_pad(_touches[index]))
 		var aim: Dictionary = mode.finger_aim(at, i, order.size()) if kind in ["follow", "slide"] else {}
@@ -1753,7 +1823,8 @@ func _card_layout() -> Dictionary:
 	var top := card.position.y + 18.0
 	var bottom := card.end.y - (15.0 if has_footer else 4.0)
 	var side := 8.0 if mode == null else ModePreview.fits(mode, card.size.x - 12.0, bottom - top, box_rect().size.x)
-	var preview := Rect2(Vector2(floorf(card.get_center().x - side / 2.0), top), Vector2(side, side))
+	var strip := ModePreview.beside(mode, side)
+	var preview := Rect2(Vector2(floorf(card.get_center().x - (side + strip.x + strip.y) / 2.0 + strip.x), top), Vector2(side, side))
 	return {"card": card, "top": top, "bottom": bottom, "preview": preview, "footer_y": card.end.y - 9.0}
 
 
@@ -1775,6 +1846,8 @@ func finger_glyphs(n: int) -> Array:
 		# The stick alone (#600).
 		if n == 1:
 			out.append_array(ButtonGlyph.named("lstick"))
+		elif mode.strip_part() > 0.0:
+			out.append_array(ButtonGlyph.reel(LineReel.PULL))
 		return out
 	if mode != null and not mode.pad_buttons().is_empty():
 		# A game on its own buttons (#592): those buttons, in one group.
@@ -1840,6 +1913,10 @@ func _draw_overlay() -> void:
 		BoxFrame.draw(_overlay, box_rect(), str(Styles.skin("frame").get("frame", "")))
 	_show_as_player(true)
 	_draw_finger_band()
+	if _strip > 0.0:
+		_overlay.draw_set_transform(box_rect().position, 0.0, Vector2.ONE)
+		mode.draw_strip(_overlay, _strip_more())
+		_overlay.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# The Demo's hands: a finger, a mouse, a controller or the keyboard,
 	# whichever is in use (issues #333, #1064).
 	if demo and _cpu != null:

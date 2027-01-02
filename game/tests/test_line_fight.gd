@@ -28,6 +28,11 @@ func _initialize() -> void:
 	_test_segments()
 	_test_hook_weight()
 	_test_inputs()
+	_test_reel_asks()
+	_test_reel_pays()
+	_test_reel_inputs()
+	_test_reel_by_itself()
+	_test_strip()
 	_test_hold_to_play()
 	_test_accessibility()
 	await _test_screen()
@@ -68,8 +73,11 @@ func _steadily(m: FightMode, seed: int) -> void:
 	var lapse := 0.0
 	var turns := 0
 	var turned := -9.0
+	var thumb := []
 	while m.state == "play" and m.seconds < 120.0:
-		seen.append([m.seconds, m.autoplay(DT).fingers[0]])
+		var hands: Dictionary = m.autoplay(DT).fingers
+		seen.append([m.seconds, hands[0]])
+		thumb.append(hands.get(1, Vector2.INF))   # the reel: a third of a second late
 		if m.turns != turns:
 			turns = m.turns
 			turned = m.seconds
@@ -86,7 +94,12 @@ func _steadily(m: FightMode, seed: int) -> void:
 			swap = 0.35
 			to = Vector2(r.randf_range(-10.0, 10.0), r.randf_range(-10.0, 10.0))
 		off += (to - off) * minf(1.0, DT * 5.0)
-		_step(m, {0: seen[0][1] + off})
+		var fingers := {0: seen[0][1] + off}
+		if thumb.size() > 20:
+			var at: Vector2 = thumb.pop_front()
+			if at != Vector2.INF and lapse <= 0.0:
+				fingers[1] = at
+		_step(m, fingers)
 
 
 func _landed(fish_id: String, set_index: int, tries := 20) -> int:
@@ -106,22 +119,22 @@ func _test_fish() -> void:
 	for e in FishCatalog.entries():
 		var f := LineRules.fish(e)
 		_check(listed.has(str(e.get("hash_of", e.id))), "%s has its own way to swim in line_fight.json" % e.id)
-		_check(swims.has(f.swim) and f.strength >= 1.0 and f.strength <= 100.0 and f.ways in [1, 2, 4], "%s can be fought" % e.id)
+		_check(swims.has(f.swim) and f.strength >= 1.0 and f.strength <= 100.0 and f.ways in [1, 2, 3, 4], "%s can be fought" % e.id)
 	for id in listed:
 		_check(not FishCatalog.entry(id).is_empty() and swims.has(listed[id]), "%s is a fish, and swims a way there is" % id)
 	var sanbi := LineRules.fish(FishCatalog.entry("sanbi"))
-	_check(sanbi.ways == 2 and sanbi.strength == 60.0, "Sanbi: strength 60, up, down and sideways (%s)" % sanbi)
+	_check(sanbi.ways == 3 and sanbi.strength == 60.0, "Sanbi: strength 60, sideways and a diagonal too (%s)" % sanbi)
 	var legend := LineRules.fish(FishCatalog.entry("sanbi_legend"))
 	_check(legend.ways == LineRules.OPEN and legend.strength == 90.0, "a legend swims any way, half as strong again")
 	var young := LineRules.fish(FishCatalog.entry("sanbi_young"))
-	_check(young.ways == 1 and young.strength < sanbi.strength, "a young one is weaker, and a line fewer")
+	_check(young.ways == 2 and young.strength < sanbi.strength, "a young one is weaker, and a line fewer")
 
 
 func _test_gear() -> void:
 	var bars := LineRules.sets().map(func(s): return LineRules.bar(LineRules.set_gear(s)))
 	_check(bars == [24.0, 32.0, 38.0, 44.0], "each set's bar is wider than the last (%s)" % [bars])
 	var ways := LineRules.sets().map(func(s): return LineRules.set_gear(s).ways)
-	_check(ways == [1, 2, 4, 8], "and its rod follows more lines (%s)" % [ways])
+	_check(ways == [2, 3, 4, 8], "and its rod follows more lines (%s)" % [ways])
 	for r in Gear.rods():
 		var g := LineRules.gear(r)
 		_check((g.ways == LineRules.OPEN) == bool(r.get("legend", false)), "%s: only the legends' rod goes into open water" % r.id)
@@ -162,8 +175,8 @@ func _test_a_line_too_many() -> void:
 				_check(false, "%s with the %s set: the line snaps (%s)" % [pair[0], LineRules.sets()[pair[1]].name, m.state])
 	var m := _fight("sanbi", 0)
 	_perfectly(m)
-	_check(m.line == 1 and LineRules.weight_for(m.line) == "medium", "Sanbi runs sideways: a medium rod follows")
-	_check(LineRules.weight_for(0) == "light" and LineRules.weight_for(2) == "heavy" and LineRules.weight_for(3) == "heavy" and LineRules.weight_for(-1) == "", "each line names its rod")
+	_check(m.line == 2 and LineRules.weight_for(m.line) == "medium", "Sanbi runs on a diagonal: a medium rod follows")
+	_check(LineRules.weight_for(0) == "light" and LineRules.weight_for(1) == "light" and LineRules.weight_for(3) == "heavy" and LineRules.weight_for(-1) == "", "each line names its rod")
 
 
 func _test_steady_player() -> void:
@@ -234,6 +247,149 @@ func _test_inputs() -> void:
 	_pad.fake = {}
 	_pad.use("touch")
 	stage.queue_free()
+
+
+# --- The reel --------------------------------------------------------------------------
+
+## An easy fish asks for nothing; a stronger one for more, one state at a time,
+## and for no pull right after it turned.
+func _test_reel_asks() -> void:
+	_check(LineReel.asks(13.0).is_empty(), "the weakest fish: pull at will")
+	_check(LineReel.asks(25.0).size() == 2 and LineReel.asks(25.0).has(LineReel.HOLD), "then pull and hold still")
+	_check(not LineReel.asks(35.0).has(LineReel.PULL_FAST) and LineReel.asks(50.0).has(LineReel.PULL_FAST), "a strong one wants it fast too")
+	_check(LineReel.asks(100.0).size() == 5, "the strongest: all five")
+	var easy := _fight("sabala", 0)
+	_perfectly(easy)
+	_check(easy.reel.ask == LineReel.AT_WILL and easy.state == "caught", "Sabala never asks, and is landed")
+	var seen := {}
+	for i in 12:
+		var m := _fight("sanbi", 3, i + 1)
+		var turns := 0
+		while m.state == "play" and m.seconds < 120.0:
+			_step(m, m.autoplay(DT).fingers)
+			seen[m.reel.ask] = true
+			if m.turns != turns:
+				turns = m.turns
+				_check(m.reel.ask <= LineReel.HOLD, "it turned: no pulling (%d)" % m.reel.ask)
+	_check(seen.size() == 6, "a strong fish asks for all of them (%s)" % [seen.keys()])
+
+
+## What a second of turning it at `speed` does to the gauge when it asks `ask`.
+func _pays(ask: int, speed: float, age := 5.0) -> float:
+	var reel := LineReel.new()
+	var rng := RandomNumberGenerator.new()
+	reel.setup({}, 0.6, rng)
+	reel.ask = ask
+	reel.age = age
+	reel.speed = speed
+	return reel.step(DT, false) / DT
+
+
+func _test_reel_pays() -> void:
+	_check(_pays(LineReel.AT_WILL, 70.0) > 0.0 and _pays(LineReel.AT_WILL, 400.0) > 0.0 and _pays(LineReel.AT_WILL, -400.0) == 0.0, "at will: any pull brings it in, and nothing strains")
+	_check(_pays(LineReel.PULL, 70.0) > 0.0 and _pays(LineReel.PULL, 300.0) < 0.0 and _pays(LineReel.PULL, 0.0) == 0.0, "slowly: too fast strains, too little only wins nothing")
+	_check(_pays(LineReel.PULL_FAST, 210.0) > _pays(LineReel.PULL, 70.0) and _pays(LineReel.PULL_FAST, 70.0) == 0.0, "fast: brings more, and a slow pull nothing")
+	_check(_pays(LineReel.HOLD, 0.0) == 0.0 and _pays(LineReel.HOLD, 70.0) < 0.0 and _pays(LineReel.HOLD, -70.0) < 0.0, "hold: both ways strain")
+	_check(_pays(LineReel.GIVE, -70.0) == 0.0 and _pays(LineReel.GIVE, 0.0) < 0.0, "give: holding on strains")
+	_check(_pays(LineReel.GIVE_FAST, -210.0) == 0.0 and _pays(LineReel.GIVE_FAST, -70.0) < 0.0, "give fast: slowly isn't enough")
+	_check(_pays(LineReel.HOLD, 200.0, 0.1) == 0.0, "right after a change nothing strains")
+
+
+## A thumb, the wheel, the second stick and the keys each reach every speed.
+func _test_reel_inputs() -> void:
+	for how in ["thumb", "wheel", "stick", "keys"]:
+		for want in [70.0, 210.0, -70.0, -210.0]:
+			var fast: bool = absf(want) > 100.0
+			var m := _fight("sabala", 0)
+			var y := 60.0
+			var total := 0.0
+			for i in 90:
+				match how:
+					"thumb":
+						y += want * DT
+						if absf(y - 60.0) > 50.0:
+							y = 60.0
+							_step(m)   # lifted, and back to the middle
+						_step(m, {1: Vector2(SIDE + 15.0, y)})
+					"wheel":
+						m.on_mouse = true
+						if i % (6 if fast else 18) == 0:
+							m.wheel(signf(want))
+						_step(m)
+					"stick":
+						m.on_buttons = true
+						m.pad_second(Vector2(0, want / 260.0))
+						_step(m)
+					"keys":
+						m.on_buttons = true
+						m.pad_second(Vector2(0, signf(want)), true, fast)
+						_step(m)
+				if i >= 30:
+					total += m.reel.speed / 60.0
+			var band: Vector2 = m.reel.band({70.0: LineReel.PULL, 210.0: LineReel.PULL_FAST, -70.0: LineReel.GIVE, -210.0: LineReel.GIVE_FAST}[want])
+			_check(total >= band.x and total <= band.y, "%s turns it at about %d (%.0f)" % [how, want, total])
+			_step(m)
+			for i in 60:
+				m.pad_second(Vector2.ZERO)
+				_step(m)
+			_check(absf(m.reel.speed) < m.reel.num("still"), "%s let go: still within a second (%.0f)" % [how, m.reel.speed])
+
+
+func _test_reel_by_itself() -> void:
+	AccessSettings.auto_reel = true
+	var m := _fight("tarukapa", 3)
+	while m.state == "play" and m.seconds < 120.0:
+		_step(m, {0: m.autoplay(DT).fingers[0]})
+	_check(m.state == "caught" and m.reel.right_time > 0.9 * m.reel.asked_time, "Automatic reel: it turns itself, and right (%.1f of %.1f s)" % [m.reel.right_time, m.reel.asked_time])
+	AccessSettings.auto_reel = false
+	_check(not m.reel_plays_itself(), "off: it's the player's")
+	AccessSettings.one_hand = true
+	_check(m.reel_plays_itself(), "One-hand play turns it too, on touch")
+	m.on_mouse = true
+	_check(not m.reel_plays_itself(), "but a mouse has its wheel")
+	AccessSettings.one_hand = false
+
+
+## The strip beside the box: a thumb on it, the wheel, and its side.
+func _test_strip() -> void:
+	var stage := _stage(_fight("sabala", 0))
+	var strip := stage.strip_rect()
+	_check(strip.position.x >= stage.box_rect().end.x and strip.end.x <= stage.size.x and strip.size.x >= 22.0, "the strip is right of the box, on the screen, wide enough for a thumb (%s)" % strip)
+	stage._intro_left = 0.0
+	var at := strip.get_center() - Vector2(0, 30)
+	stage._press(4, at, true)   # the second finger alone: no hook finger needed
+	var hook: Vector2 = stage.mode._hand
+	for i in 20:
+		at.y += 2.0
+		stage._drag(4, at)
+		stage._process(DT)
+	_check(stage.mode.reel.speed > 60.0 and stage.mode._hand == hook, "a thumb there turns the reel, and leaves the hook alone (%.0f)" % stage.mode.reel.speed)
+	stage._press(4, at, false)
+	for i in 90:
+		stage._process(DT)
+	var notch := InputEventMouseButton.new()
+	notch.button_index = MOUSE_BUTTON_WHEEL_UP
+	notch.pressed = true
+	_check(stage._wheel(notch) and stage.mode.reel.speed < 0.0, "a notch of the wheel up gives line")
+	AccessSettings.left_handed = true
+	stage._process(DT)
+	_check(stage.strip_rect().end.x <= stage.box_rect().position.x and stage.strip_rect().position.x >= 0.0, "Left-handed layout: it's on the left (%s)" % stage.strip_rect())
+	AccessSettings.left_handed = false
+	stage.queue_free()
+	var plain := _stage(FightCatalog.create("tap_tempo", SIDE))
+	_check(plain.strip_rect() == Rect2() and absf(plain.box_rect().get_center().x - 90.0) <= 1.0, "other games have none, and their box stays in the middle")
+	plain.queue_free()
+	# The second stick, through the stage.
+	_pad.use("pad")
+	_pad.fake = {"stick1": Vector2.ZERO, "arrows": Vector2.ZERO, "second_keys": Vector2.ZERO, "stick2": Vector2(0, 0.3)}
+	var held := _stage(_fight("sabala", 0))
+	held._intro_left = 0.0
+	for i in 30:
+		held._process(DT)
+	_check(held.mode.reel.speed > 50.0 and absf(held.mode.hook) < 3.0, "the right stick turns the reel, not the hook (%.0f, %.1f)" % [held.mode.reel.speed, held.mode.hook])
+	_pad.fake = {}
+	_pad.use("touch")
+	held.queue_free()
 
 
 func _stage(m: FightMode) -> FightStage:

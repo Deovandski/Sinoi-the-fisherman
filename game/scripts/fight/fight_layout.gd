@@ -44,7 +44,7 @@ static func fit(host: Control, stage: FightStage, scene: FishingScene, top: floa
 	if wide:
 		# As wide as the box the height allows, plus its margins (FightStage._layout).
 		var side := floorf(size.y - top - FightStage.MIDDLE - FightCatalog.box_gap() - 8.0)
-		stage_w = minf(side + 16.0, floorf(size.x * 0.6))
+		stage_w = minf(side + 16.0 + stage.strip_room(side), floorf(size.x * 0.6))
 	var left_w := floorf((size.x - stage_w) / 2.0) if wide else 0.0
 	if wide:
 		stage.set_anchor_and_offset(SIDE_LEFT, 0.5, -floorf(stage_w / 2.0))

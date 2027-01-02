@@ -35,9 +35,9 @@
 			"name": "The new fishing fight",
 			"script": "res://scripts/fight/modes/line_fight.gd",
 			"dev": true,
-			"fingers": 1,
+			"fingers": 2,
 			"kind": "follow",
-			"hint": "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+			"hint": "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
 		},
 		{
 			"id": "slide_guide",

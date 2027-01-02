@@ -50,6 +50,8 @@ static func set_out(mode: FightMode, hands: Array, dev: String) -> Array:
 	if out.size() > 1 and (dev == "mouse" or one_hand):
 		if mode.max_fingers() > 1 and not PadPlay.no_helper(mode.id):
 			out[1].helper = true
+		elif mode.strip_part() > 0.0:
+			pass   # the mouse's wheel is its other hand
 		elif mode.has_method("auto_hold"):
 			out.resize(1)   # its Hold presses itself, or is the mouse's button
 		elif dev == "mouse":
@@ -88,7 +90,7 @@ static func draw(canvas: CanvasItem, mode: FightMode, hands: Array, dev: String,
 			_played_for_you(canvas, at)
 			continue
 		var lift := 0.0 if h.down else (3.0 if h.at.y > mode.side else (9.0 if h.lifted else 6.0))
-		if gap > 0.0:
+		if gap > 0.0 and not mode.on_strip(h.at):
 			var color := TouchHelper.GREEN if FightCatalog.kind(mode.id) == "follow" else TouchHelper.WHITE
 			if h.down:
 				canvas.draw_line(at + Vector2(0.0, 5.0), at + Vector2(0.0, gap), Color(color, 0.9), 3.0)
@@ -164,8 +166,15 @@ static func _draw_mouse(canvas: CanvasItem, mode: FightMode, hands: Array, strip
 	var left := false
 	var right := false
 	var spots := mode.mouse_spots()
+	var turn := 0.0
 	for h in hands:
 		var at := place(mode, h.at, strip.size.y)
+		if mode.on_strip(h.at):   # the wheel turns it
+			turn = signf(h.goal.y - h.start.y) if h.down else 0.0
+			continue
+		if mode.hovers():
+			_pointer(canvas, at, false)
+			continue
 		_press_marks(canvas, mode, h, at, strip.size.y)
 		if h.helper:
 			_played_for_you(canvas, at)
@@ -182,11 +191,12 @@ static func _draw_mouse(canvas: CanvasItem, mode: FightMode, hands: Array, strip
 	var x := strip.get_center().x
 	if in_band and mode.dpad():
 		x = strip.position.x + 8.0
-	mouse(canvas, Vector2(x, strip.get_center().y), left, right, 0.7 if in_band else 1.0)
+	mouse(canvas, Vector2(x, strip.get_center().y), left, right, 0.7 if in_band else 1.0, turn)
 
 
-## A small mouse centred on `at`, its pressed buttons lit.
-static func mouse(canvas: CanvasItem, at: Vector2, left: bool, right := false, scale := 1.0) -> void:
+## A small mouse centred on `at`, its pressed buttons lit, and its wheel with an
+## arrow when it's turned (`turn`: 1 down, -1 up).
+static func mouse(canvas: CanvasItem, at: Vector2, left: bool, right := false, scale := 1.0, turn := 0.0) -> void:
 	var size := (Vector2(14.0, 18.0) * scale).round()
 	var r := Rect2((at - size / 2.0).round(), size)
 	var half := floorf(size.x / 2.0)
@@ -197,6 +207,10 @@ static func mouse(canvas: CanvasItem, at: Vector2, left: bool, right := false, s
 	canvas.draw_rect(Rect2(r.position + Vector2(half, 0.0), Vector2(size.x - half, top)), GOLD if right else TouchHelper.WHITE)
 	canvas.draw_rect(Rect2(r.position + Vector2(0.0, top), Vector2(size.x, 1.0)), PLATE)
 	canvas.draw_rect(Rect2(r.position + Vector2(half - 0.5, 0.0), Vector2(1.0, top)), PLATE)
+	if turn != 0.0:
+		canvas.draw_rect(Rect2(r.position + Vector2(half - 2.0, 1.0), Vector2(4.0, top + 1.0)), PLATE)
+		canvas.draw_rect(Rect2(r.position + Vector2(half - 1.0, 2.0), Vector2(2.0, top - 1.0)), GOLD)
+		TouchHelper.arrow_head(canvas, Vector2(r.end.x + 6.0, r.get_center().y + turn * 3.0), Vector2(0.0, turn), GOLD, 3.5)
 
 
 static func _pointer(canvas: CanvasItem, at: Vector2, down: bool) -> void:
@@ -221,6 +235,13 @@ static func controls(mode: FightMode, hands: Array) -> Array:
 	var own := mode.pad_buttons()
 	if spec.has("stick"):
 		out.append({"kind": "stick", "n": 1, "tilt": spec.stick})
+	if spec.has("second"):
+		if device() == "keys":
+			var ask: int = mode.get("reel").ask
+			for t in ButtonGlyph.reel(ask):
+				out.append({"kind": "button", "button": -1, "tex": t, "lit": spec.second != Vector2.ZERO})
+		else:
+			out.append({"kind": "stick", "n": 2, "tilt": spec.second})
 	if spec.has("dpad"):
 		out.append({"kind": "dpad", "way": spec.dpad})
 	if mode.face_buttons():
@@ -350,7 +371,7 @@ static func _draw_button(canvas: CanvasItem, at: Vector2, tex: Texture2D, lit: b
 ## lands, and where Hold to play has it.
 static func _spots(canvas: CanvasItem, mode: FightMode, hands: Array) -> void:
 	for h in hands:
-		if h.at.y > mode.side:
+		if h.at.y > mode.side or mode.on_strip(h.at):
 			continue
 		_press_marks(canvas, mode, h, h.at, STRIP)
 		if mode.pad_buttons().is_empty() and not mode.pad_direct() and not mode.pad_stick_only() and FightCatalog.kind(mode.id) != "timing" and not mode.face_buttons() and mode.pad_sides().is_empty():

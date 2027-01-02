@@ -1593,6 +1593,9 @@ msgstr "자동"
 msgid "Automatic (%s)"
 msgstr "자동 (%s)"
 
+msgid "Automatic reel"
+msgstr ""
+
 #, c-format
 msgid "Average payoff: %s"
 msgstr "평균 수입: %s"
@@ -5415,9 +5418,15 @@ msgstr "화이트 라운디에게 물고기를 주세요."
 msgid "Give it a wide berth"
 msgstr "멀찍이 돌아가기"
 
+msgid "Give it line"
+msgstr ""
+
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "산비의 집에서 이타네마에게 핑거 케이크 10개를 주세요."
+
+msgid "Give line, fast!"
+msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6529,6 +6538,9 @@ msgstr "꽉 잡기"
 msgid "Hold still…"
 msgstr "가만히…"
 
+msgid "Hold the reel still"
+msgstr ""
+
 msgid "Hold to gather the net"
 msgstr "길게 눌러 그물 모으기"
 
@@ -6806,6 +6818,9 @@ msgstr "사막에선 물고기가 귀해요: 이곳 시장은 모든 물고기�
 msgid "In the net!"
 msgstr "그물에 들어왔다!"
 
+msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgstr ""
+
 msgid "In town"
 msgstr "마을 안"
 
@@ -6965,10 +6980,10 @@ msgstr "이빨 달린 통나무처럼 갈대에 누워 있어요. 프리이시 �
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "포웨이 등대 아래 바위에 살아요. 한번 물면 떼어 낼 수 없어요."
 
-msgid "It ran on a diagonal. Only a heavy rod can follow."
+msgid "It ran on a diagonal. Only a medium rod or a heavy one can follow."
 msgstr ""
 
-msgid "It ran sideways. Only a medium rod or a heavy one can follow."
+msgid "It ran on the other diagonal. Only a heavy rod can follow."
 msgstr ""
 
 #. data/fish.json: rusiara.description
@@ -7326,7 +7341,7 @@ msgid "Keep your head down and walk"
 msgstr "고개 숙이고 걷기"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -10301,15 +10316,24 @@ msgstr "리프 슬라이드"
 msgid "Reel in a treasure."
 msgstr "보물을 낚아 올리세요."
 
+msgid "Reel in as you like"
+msgstr ""
+
 #. data/achievements.json: every_treasure.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in every kind of treasure."
 msgstr "모든 종류의 보물을 낚아 올리세요."
 
+msgid "Reel in fast!"
+msgstr ""
+
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "잡동사니를 낚아 올리세요."
+
+msgid "Reel in slowly"
+msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
@@ -11549,6 +11573,9 @@ msgstr "성능 표시: %s"
 
 msgid "Show what the game adds"
 msgstr "게임이 덧붙이는 내용 보기"
+
+msgid "Sideways and a diagonal too"
+msgstr ""
 
 msgid "Sinoi"
 msgstr "시노이"
@@ -13599,6 +13626,10 @@ msgstr "진짜 입은 탁 닫히며 가라앉아요. 가짜는 입을 벌린 채
 #. data/magazine.json: the magazine guide, page "Achievements: Money"
 msgid "The reel is the cheap part. Start there."
 msgstr "릴이 싼 쪽이에요. 거기서 시작하세요."
+
+#, c-format
+msgid "The reel right %d%% of the time"
+msgstr ""
 
 msgid "The rival takes it"
 msgstr "상대가 이겼다"

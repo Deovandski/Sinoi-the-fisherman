@@ -82,7 +82,9 @@ func _process(_delta: float) -> void:
 func _fit() -> void:
 	var room := get_viewport_rect().size.y - 46.0   # the header and the panel's edges
 	var side := maxf(ModePreview.fits(fight.mode, PICTURE, room, fight.pad_side()), LEAST_PICTURE)
-	var want := Vector2(side, side + ModePreview.below(fight.mode, side, fight.pad_side()))
+	var strip := ModePreview.beside(fight.mode, side)
+	preview.position.x = strip.x
+	var want := Vector2(side + strip.x + strip.y, side + ModePreview.below(fight.mode, side, fight.pad_side()))
 	if _holder.custom_minimum_size != want:
 		_holder.custom_minimum_size = want
 		preview.size = Vector2(side, side)

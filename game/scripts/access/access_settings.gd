@@ -11,13 +11,14 @@ extends RefCounted
 ##   AccessSettings.calm             # no flashing or strobing, gentler motion
 ##   AccessSettings.captions         # a word on screen for sounds that tell something
 ##   AccessSettings.one_hand         # on touch, the CPU plays a two-finger game's second finger
+##   AccessSettings.auto_reel        # the new fishing fight's reel turns itself
 ##   AccessSettings.left_handed      # control strips on the other side
 ##   AccessSettings.large_text       # every text a size up
 ##   AccessSettings.timing_offset    # ms this device's taps land late (#941; negative: early)
 
 const PATH := "user://access.json"
 const DATA := "res://data/access.json"
-const KEYS := ["high_contrast", "game_speed", "generous", "calm", "captions", "one_hand", "left_handed", "large_text", "timing_offset"]
+const KEYS := ["high_contrast", "game_speed", "generous", "calm", "captions", "one_hand", "auto_reel", "left_handed", "large_text", "timing_offset"]
 
 static var high_contrast := false
 static var game_speed := 1.0
@@ -25,6 +26,7 @@ static var generous := false
 static var calm := false
 static var captions := false
 static var one_hand := false
+static var auto_reel := false
 static var left_handed := false
 static var large_text := false
 static var timing_offset := 0   # ms (issue #941)
@@ -46,6 +48,7 @@ static func load_settings() -> void:
 	calm = bool(parsed.get("calm", false))
 	captions = bool(parsed.get("captions", false))
 	one_hand = bool(parsed.get("one_hand", false))
+	auto_reel = bool(parsed.get("auto_reel", false))
 	left_handed = bool(parsed.get("left_handed", false))
 	large_text = bool(parsed.get("large_text", false))
 	timing_offset = clamp_offset(int(parsed.get("timing_offset", 0)))
@@ -58,7 +61,7 @@ static func ensure() -> void:
 
 static func save() -> void:
 	SafeFile.write(PATH, JSON.stringify({"high_contrast": high_contrast, "game_speed": game_speed, "generous": generous, "calm": calm,
-		"captions": captions, "one_hand": one_hand, "left_handed": left_handed, "large_text": large_text,
+		"captions": captions, "one_hand": one_hand, "auto_reel": auto_reel, "left_handed": left_handed, "large_text": large_text,
 		"timing_offset": timing_offset}, "\t"))
 
 
@@ -71,6 +74,7 @@ static func flag(key: String) -> bool:
 		"calm": return calm
 		"captions": return captions
 		"one_hand": return one_hand
+		"auto_reel": return auto_reel
 		"left_handed": return left_handed
 		"large_text": return large_text
 	return false
@@ -84,6 +88,7 @@ static func set_flag(key: String, on: bool) -> void:
 		"calm": calm = on
 		"captions": captions = on
 		"one_hand": one_hand = on
+		"auto_reel": auto_reel = on
 		"left_handed": left_handed = on
 		"large_text": large_text = on
 	save()
@@ -97,6 +102,7 @@ static func reset() -> void:
 	calm = false
 	captions = false
 	one_hand = false
+	auto_reel = false
 	left_handed = false
 	large_text = false
 	timing_offset = 0

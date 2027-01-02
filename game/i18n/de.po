@@ -1597,6 +1597,9 @@ msgstr "Automatisch"
 msgid "Automatic (%s)"
 msgstr "Automatisch (%s)"
 
+msgid "Automatic reel"
+msgstr ""
+
 #, c-format
 msgid "Average payoff: %s"
 msgstr "Durchschnittlicher Ertrag: %s"
@@ -5460,9 +5463,15 @@ msgstr "Gib einem White Roundie einen Fisch."
 msgid "Give it a wide berth"
 msgstr "Einen großen Bogen machen"
 
+msgid "Give it line"
+msgstr ""
+
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "Gib Itanema 10 Finger Cakes zu Hause in Sanbi."
+
+msgid "Give line, fast!"
+msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6581,6 +6590,9 @@ msgstr "Gut festhalten"
 msgid "Hold still…"
 msgstr "Stillhalten…"
 
+msgid "Hold the reel still"
+msgstr ""
+
 msgid "Hold to gather the net"
 msgstr "Halten, um das Netz zu raffen"
 
@@ -6858,6 +6870,9 @@ msgstr "In der Wüste ist Fisch selten: Der Markt zahlt %d%% mehr für jeden Fis
 msgid "In the net!"
 msgstr "Im Netz!"
 
+msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgstr ""
+
 msgid "In town"
 msgstr "In der Stadt"
 
@@ -7017,10 +7032,10 @@ msgstr "Er liegt im Schilf wie ein Baumstamm mit Zähnen. Freeishs Großmütter 
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "Er lebt in den Felsen unter Forways Leuchtturm. Hat er einmal zugebissen, kriegt man ihn nicht mehr los."
 
-msgid "It ran on a diagonal. Only a heavy rod can follow."
+msgid "It ran on a diagonal. Only a medium rod or a heavy one can follow."
 msgstr ""
 
-msgid "It ran sideways. Only a medium rod or a heavy one can follow."
+msgid "It ran on the other diagonal. Only a heavy rod can follow."
 msgstr ""
 
 #. data/fish.json: rusiara.description
@@ -7379,7 +7394,7 @@ msgid "Keep your head down and walk"
 msgstr "Kopf runter und weitergehen"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -10360,15 +10375,24 @@ msgstr "Riffrutsche"
 msgid "Reel in a treasure."
 msgstr "Hol einen Schatz ein."
 
+msgid "Reel in as you like"
+msgstr ""
+
 #. data/achievements.json: every_treasure.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in every kind of treasure."
 msgstr "Hol jede Art von Schatz ein."
 
+msgid "Reel in fast!"
+msgstr ""
+
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "Hol Müll ein."
+
+msgid "Reel in slowly"
+msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
@@ -11613,6 +11637,9 @@ msgstr "Leistung anzeigen: %s"
 
 msgid "Show what the game adds"
 msgstr "Zeigen, was das Spiel anhängt"
+
+msgid "Sideways and a diagonal too"
+msgstr ""
 
 msgid "Sinoi"
 msgstr "Sinoi"
@@ -13666,6 +13693,10 @@ msgstr "Das echte Maul schnappt zu und taucht ab. Die falschen wackeln nur, mit 
 #. data/magazine.json: the magazine guide, page "Achievements: Money"
 msgid "The reel is the cheap part. Start there."
 msgstr "Die Rolle ist der billige Teil. Fang damit an."
+
+#, c-format
+msgid "The reel right %d%% of the time"
+msgstr ""
 
 msgid "The rival takes it"
 msgstr "Der Gegner holt es sich"

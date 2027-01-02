@@ -47,12 +47,23 @@ static func blend(value: Variant, k: float) -> float:
 ## What a fish (FishCatalog.entry()) is in the fight. A young one is weaker and
 ## a weight lighter already (FishCatalog.young()); a legend swims any way.
 static func fish(e: Dictionary) -> Dictionary:
-	var legend := FishCatalog.is_legend(e)
+	var s := strength(e)
 	return {
-		"strength": strength(e),
-		"ways": OPEN if legend else int(_part("gear").ways.get(Gear.fish_weight(e), 1)),
+		"strength": s,
+		"ways": _ways(e, s),
 		"swim": swim(e),
 	}
+
+
+## How many lines it turns onto: as many as the lightest rod for it follows,
+## but the very first fish only swim up and down ('plain').
+static func _ways(e: Dictionary, s: float) -> int:
+	if FishCatalog.is_legend(e):
+		return OPEN
+	var weight := Gear.fish_weight(e)
+	if weight == "light" and s <= float(_part("gear").plain):
+		return 1
+	return int(_part("gear").ways.get(weight, 1))
 
 
 ## 1 to 100: the average of its sections' difficulties.
@@ -81,6 +92,7 @@ static func gear(rod: Dictionary, reel := "", bobber := "", level := 0) -> Dicti
 		"ways": int(g.ways.legend) if bool(rod.get("legend", false)) else int(g.ways.get(str(rod.get("weight", "light")), 1)),
 		"hold": float(g.hold.get(str(rod.get("ball", "")), 0.0)),
 		"brake": float(g.brake.get(reel, 0.0)),
+		"spare": float(g.spare.get(reel, 0.0)),
 		"bobber": float(g.bobber.get(bobber, 0.0)),
 		"level": level,
 	}
@@ -109,7 +121,11 @@ static func follows(gear_ways: int, fish_ways: int) -> bool:
 ## The rod weight that follows LINES[line]: "light", "medium" or "heavy"; ""
 ## (-1, open water) is the legends' rod.
 static func weight_for(line: int) -> String:
-	return "" if line < 0 else ("light" if line == 0 else ("medium" if line == 1 else "heavy"))
+	if line >= 0:
+		for weight: String in ["light", "medium", "heavy"]:
+			if line < int(_part("gear").ways[weight]):
+				return weight
+	return ""
 
 
 ## Where a fish goes, in words.
@@ -119,6 +135,8 @@ static func ways_text(ways: int) -> String:
 			return TranslationServer.translate("Up and down")
 		2:
 			return TranslationServer.translate("Up, down and sideways")
+		3:
+			return TranslationServer.translate("Sideways and a diagonal too")
 		4:
 			return TranslationServer.translate("Every line, diagonals too")
 		_:

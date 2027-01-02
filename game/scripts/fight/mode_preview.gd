@@ -52,7 +52,17 @@ static func below(mode: FightMode, side: float, box_side: float) -> float:
 ## The largest picture that fits `wide` x `tall` with that room under it.
 static func fits(mode: FightMode, wide: float, tall: float, box_side: float) -> float:
 	var fixed := below(mode, 0.0, box_side)
+	if mode.strip_part() > 0.0:   # and the strip beside it
+		wide = (wide - FightMode.STRIP_GAP) / (1.0 + mode.strip_part())
 	return floorf(maxf(minf(wide, (tall - fixed) / (1.0 + below(mode, 1.0, box_side) - fixed)), 8.0))
+
+
+## The strip's room beside a picture of `side` pixels: on its left (x), then right.
+static func beside(mode: FightMode, side: float) -> Vector2:
+	if mode == null or mode.strip_part() <= 0.0:
+		return Vector2.ZERO
+	var room := FightMode.STRIP_GAP + roundf(side * mode.strip_part())
+	return Vector2(room, 0.0) if mode.left_handed() else Vector2(0.0, room)
 
 
 ## The box's look (issue #576): its shader (or none) and its id, so the
@@ -128,6 +138,7 @@ func _draw_hands() -> void:
 	if lesson == null or lesson.mode == null:
 		_hands.draw_rect(box, Color("6fa3c0"), false, 1.0)
 		return
+	lesson.mode.draw_strip(_hands)
 	if lesson.fade > 0.0:
 		_hands.draw_rect(box, Color(0.04, 0.09, 0.14, lesson.fade))
 	var won := lesson.finished or lesson.good > 0.0

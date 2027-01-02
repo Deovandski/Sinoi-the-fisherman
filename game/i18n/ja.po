@@ -1593,6 +1593,9 @@ msgstr "自動"
 msgid "Automatic (%s)"
 msgstr "自動（%s）"
 
+msgid "Automatic reel"
+msgstr ""
+
 #, c-format
 msgid "Average payoff: %s"
 msgstr "平均の稼ぎ：%s"
@@ -5415,9 +5418,15 @@ msgstr "ホワイトラウンディーに魚をあげる。"
 msgid "Give it a wide berth"
 msgstr "大きくよけて通る"
 
+msgid "Give it line"
+msgstr ""
+
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "サンビの家で、イタネマにフィンガーケーキを10個あげる。"
+
+msgid "Give line, fast!"
+msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6529,6 +6538,9 @@ msgstr "しっかりつかまる"
 msgid "Hold still…"
 msgstr "じっとして…"
 
+msgid "Hold the reel still"
+msgstr ""
+
 msgid "Hold to gather the net"
 msgstr "長押しで網をたぐる"
 
@@ -6806,6 +6818,9 @@ msgstr "砂漠では魚が貴重：この市場はどの魚にも%d%%多く払�
 msgid "In the net!"
 msgstr "網に入った！"
 
+msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgstr ""
+
 msgid "In town"
 msgstr "町の中"
 
@@ -6965,10 +6980,10 @@ msgstr "葦の中に歯の生えた丸太のように横たわる。フリーイ
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "フォーウェイの灯台下の岩に棲む。一度噛みつけば、こじ開けられない。"
 
-msgid "It ran on a diagonal. Only a heavy rod can follow."
+msgid "It ran on a diagonal. Only a medium rod or a heavy one can follow."
 msgstr ""
 
-msgid "It ran sideways. Only a medium rod or a heavy one can follow."
+msgid "It ran on the other diagonal. Only a heavy rod can follow."
 msgstr ""
 
 #. data/fish.json: rusiara.description
@@ -7326,7 +7341,7 @@ msgid "Keep your head down and walk"
 msgstr "うつむいて歩く"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -10301,15 +10316,24 @@ msgstr "リーフスライド"
 msgid "Reel in a treasure."
 msgstr "お宝を釣り上げる。"
 
+msgid "Reel in as you like"
+msgstr ""
+
 #. data/achievements.json: every_treasure.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in every kind of treasure."
 msgstr "すべての種類のお宝を釣り上げる。"
 
+msgid "Reel in fast!"
+msgstr ""
+
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "ガラクタを釣り上げる。"
+
+msgid "Reel in slowly"
+msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
@@ -11549,6 +11573,9 @@ msgstr "パフォーマンス表示：%s"
 
 msgid "Show what the game adds"
 msgstr "ゲームが追加する内容を表示"
+
+msgid "Sideways and a diagonal too"
+msgstr ""
 
 msgid "Sinoi"
 msgstr "シノイ"
@@ -13599,6 +13626,10 @@ msgstr "本物の口はパクッと閉じて沈む。ニセモノは口を開け
 #. data/magazine.json: the magazine guide, page "Achievements: Money"
 msgid "The reel is the cheap part. Start there."
 msgstr "安いのはリールのほう。そこから始めよう。"
+
+#, c-format
+msgid "The reel right %d%% of the time"
+msgstr ""
 
 msgid "The rival takes it"
 msgstr "相手の勝ち"
