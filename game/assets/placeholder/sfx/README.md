@@ -29,6 +29,7 @@ python3 tools/sound_gen.py coin bite --out DIR  # only these
 | `splash` | 0.45 | Water thrown up | A fish out of the water (#74) | 2026-12-02 |
 | `throw_back` | 0.60 | A drop, then a small splash | Letting a fish go (#74) | 2026-12-02 |
 | `reel` | 0.50 | A reel's clicks | The intro (#74) | 2026-12-02 |
+| `creak` | 0.30 | A tight line, creaking | The line strains (#1210) | 2027-01-02 |
 | `snap` | 0.25 | A line that snaps | The endings (#74) | 2026-12-02 |
 | `fanfare` | 0.80 | Four rising notes | A catch, a success (#74) | 2026-12-02 |
 | `escape` | 0.60 | Three falling notes | It got away (#74) | 2026-12-02 |

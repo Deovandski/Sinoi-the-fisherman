@@ -1593,12 +1593,6 @@ msgstr "Automatik"
 msgid "Automatic (%s)"
 msgstr "Automatik (%s)"
 
-msgid "Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."
-msgstr ""
-
-msgid "Automatic reel"
-msgstr ""
-
 #, c-format
 msgid "Average payoff: %s"
 msgstr "Purata pendapatan: %s"
@@ -2405,6 +2399,9 @@ msgstr "waktu siang"
 msgid "By elevator, or on foot along the Cliff Walk."
 msgstr "Naik lif, atau berjalan kaki ikut Laluan Tebing."
 
+msgid "By itself"
+msgstr ""
+
 msgid "by the campfire"
 msgstr "tepi unggun api"
 
@@ -2795,6 +2792,9 @@ msgstr "Bulatan %d daripada %d · %s"
 #, c-format
 msgid "Circle %d of %d, %s to %s"
 msgstr "Bulatan %d daripada %d, %s ke %s"
+
+msgid "Circles"
+msgstr ""
 
 msgid "Clash!"
 msgstr "Bertembung!"
@@ -5421,15 +5421,9 @@ msgstr "Beri seekor ikan kepada White Roundie."
 msgid "Give it a wide berth"
 msgstr "Jauhkan diri"
 
-msgid "Give it line"
-msgstr ""
-
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "Beri Itanema 10 Finger Cake di Rumah di Sanbi."
-
-msgid "Give line, fast!"
-msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6528,6 +6522,9 @@ msgstr "Simpan senilai satu Amethyst: 50 Pearl."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "Simpan senilai satu Aquamarine: 500 Pearl."
 
+msgid "Hold it still"
+msgstr ""
+
 msgid "Hold longer!"
 msgstr "Tahan lebih lama!"
 
@@ -6540,9 +6537,6 @@ msgstr "Pegang kuat-kuat"
 
 msgid "Hold still…"
 msgstr "Jangan bergerak…"
-
-msgid "Hold the reel still"
-msgstr ""
 
 msgid "Hold to gather the net"
 msgstr "Tahan untuk menghimpun jala"
@@ -6758,6 +6752,10 @@ msgstr "Import dibatalkan."
 msgid "Import save"
 msgstr "Import simpanan"
 
+msgctxt "reel line in"
+msgid "In"
+msgstr ""
+
 #, c-format
 msgid "In %s."
 msgstr "Di %s."
@@ -6821,7 +6819,7 @@ msgstr "Di padang pasir, ikan jarang: pasarnya membayar %d%% lebih untuk setiap 
 msgid "In the net!"
 msgstr "Masuk jaring!"
 
-msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgid "In the new fishing fight, draw circles with your thumb anywhere, hold one of two buttons, or slide up and down. A controller's stick and triggers do the same."
 msgstr ""
 
 msgid "In town"
@@ -7344,7 +7342,7 @@ msgid "Keep your head down and walk"
 msgstr "Tunduk dan terus berjalan"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Turn the reel the way its arrows go: one way reels the fish in, the other lets out line, and two brakes mean hold it still. Three arrows mean fast. Turned wrong, the line goes yellow, then red, then snaps. An easy fish lets you reel in as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -7616,6 +7614,15 @@ msgstr "Lepaskan"
 
 msgid "Let it run..."
 msgstr "Biar ia lari..."
+
+msgid "Let out"
+msgstr ""
+
+msgid "Let out line"
+msgstr ""
+
+msgid "Let out, fast!"
+msgstr ""
 
 #. data/road_events.json: soreno_sacks: a choice (a button)
 msgid "Let them be"
@@ -9414,6 +9421,10 @@ msgstr "Aduh!"
 msgid "Ouch! Spiny!"
 msgstr "Aduh! Berduri!"
 
+msgctxt "let line out"
+msgid "Out"
+msgstr ""
+
 #, c-format
 msgid "Out from %s and back"
 msgstr "Dari %s, pergi dan balik"
@@ -10326,6 +10337,9 @@ msgstr "Kurangkan kelipan dan gerakan"
 msgid "Reef Slide"
 msgstr "Gelongsor Terumbu"
 
+msgid "Reel in"
+msgstr ""
+
 #. data/achievements.json: lucky_line.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in a treasure."
@@ -10339,15 +10353,12 @@ msgstr ""
 msgid "Reel in every kind of treasure."
 msgstr "Naikkan setiap jenis harta."
 
-msgid "Reel in fast!"
-msgstr ""
-
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "Naikkan sampah."
 
-msgid "Reel in slowly"
+msgid "Reel in, fast!"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -11896,6 +11907,9 @@ msgstr "Panduan Gelongsor"
 msgid "Slide the net"
 msgstr "Gerakkan tangguk"
 
+msgid "Slide up and down"
+msgstr ""
+
 #. data/fight_modes.json: depth_lane.hint
 #. data/magazine.json: the magazine guide, page "Fish games, part 2"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -12284,6 +12298,9 @@ msgstr "Menginap di Rumah tumpangan Sapphire."
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "Tidur di unggun api mereka malam ini"
+
+msgid "Stay in the bar"
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
 msgid "Stay near the middle, so there's room on both sides. Then steer into the big one's mouth."
@@ -13384,6 +13401,9 @@ msgstr "Bot persatuan sendiri, dengan anak kapal yang dibenarkan lalu oleh paya.
 msgid "The Half-Cruros"
 msgstr "Para Half-Cruro"
 
+msgid "The hand that turns the reel. Automatic: the left for a mouse, a trackpad and a keyboard, the right for touch and a controller, whose stick on that side turns it."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
 msgstr "Yang sukar ialah Cruro, Aldemeri dan Endlessboil. Tiada bot kongsi ke Cruro atau Aldemeri."
@@ -13494,6 +13514,13 @@ msgstr "Rawai di sini dibiarkan terlalu lama: tangkapannya busuk, hanya sampah y
 
 msgid "The line snapped!"
 msgstr "Rawai putus!"
+
+msgid "The line strained for too long. When it turns yellow, and then red, turn the reel the way its arrows go."
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the creak sound)
+msgid "The line strains!"
+msgstr ""
 
 msgid "The line's in"
 msgstr "Rawai sudah ditarik"
@@ -14625,6 +14652,9 @@ msgstr "Pusing batu karang!"
 msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
 msgstr "Putar lidi panggang ikut rentak: ketik apabila gelang bertemu pemegang. Kekalkan rentak sempurna dan ia berdesir serta berwap. Terlepas satu rentak, bahagian itu hangus."
 
+msgid "Turning the reel"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Weather, seasons and the hour"
 msgid "Twice the Hash fish, more Fihi, and easier fights. No Magatum."
 msgstr "Ikan Hash dua kali ganda, lebih banyak Fihi, dan perlawanan lebih mudah. Tiada Magatum."
@@ -14645,6 +14675,9 @@ msgstr "Sentak sedikit"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Twitch, twitch, and stop. It always strikes when you hold still."
 msgstr "Kuit, kuit, dan berhenti. Ia sentiasa menyambar apabila anda diam."
+
+msgid "Two buttons"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -15168,6 +15201,9 @@ msgstr "Apa seterusnya terpulang kepada anda."
 
 msgid "What's this?"
 msgstr "Apa ini?"
+
+msgid "Wheel"
+msgstr ""
 
 msgid "When"
 msgstr "Bila"

@@ -103,7 +103,7 @@ static func draw(canvas: CanvasItem, mode: FightMode, hands: Array, dev: String,
 ## Where `at` is on the lesson: in the picture as it is; in the band under a
 ## full-size box, on the same button of the smaller band drawn here.
 static func place(mode: FightMode, at: Vector2, band: float) -> Vector2:
-	if at.y <= mode.side:
+	if at.y <= mode.side or mode.on_strip(at):
 		return at
 	var full := FightCatalog.box_gap()
 	if mode.dpad():
@@ -170,7 +170,7 @@ static func _draw_mouse(canvas: CanvasItem, mode: FightMode, hands: Array, strip
 	for h in hands:
 		var at := place(mode, h.at, strip.size.y)
 		if mode.on_strip(h.at):   # the wheel turns it
-			turn = signf(h.goal.y - h.start.y) if h.down else 0.0
+			turn = _reel_way(mode)
 			continue
 		if mode.hovers():
 			_pointer(canvas, at, false)
@@ -205,7 +205,13 @@ static func _draw_mouse(canvas: CanvasItem, mode: FightMode, hands: Array, strip
 		var wide := mode.side * 0.5
 		draw_controls(canvas, Rect2(at.x - 12.0 - wide, strip.position.y, wide, strip.size.y), list)
 		return
-	mouse(canvas, at, left, right, 0.7 if in_band else 1.0, turn)
+	mouse(canvas, at, left, right, 0.7 if in_band else 1.0, turn, mode.time)
+
+
+## The way the strip's reel turns now: 1 in, -1 out, 0 still.
+static func _reel_way(mode: FightMode) -> float:
+	var reel: LineReel = mode.get("reel")
+	return 0.0 if reel == null or absf(reel.speed) < reel.num("still") else signf(reel.speed)
 
 
 ## A small trackpad centred on `at`.
@@ -217,9 +223,9 @@ static func trackpad(canvas: CanvasItem, at: Vector2) -> void:
 	canvas.draw_rect(Rect2(r.position + Vector2(9.5, 10.0), Vector2(1.0, 4.0)), PLATE)
 
 
-## A small mouse centred on `at`, its pressed buttons lit, and its wheel with an
-## arrow when it's turned (`turn`: 1 down, -1 up).
-static func mouse(canvas: CanvasItem, at: Vector2, left: bool, right := false, scale := 1.0, turn := 0.0) -> void:
+## A small mouse centred on `at`, its pressed buttons lit, and its wheel rolling
+## when it's turned (`turn`: 1 down, -1 up, more for faster).
+static func mouse(canvas: CanvasItem, at: Vector2, left: bool, right := false, scale := 1.0, turn := 0.0, t := 0.0) -> void:
 	var size := (Vector2(14.0, 18.0) * scale).round()
 	var r := Rect2((at - size / 2.0).round(), size)
 	var half := floorf(size.x / 2.0)
@@ -231,9 +237,11 @@ static func mouse(canvas: CanvasItem, at: Vector2, left: bool, right := false, s
 	canvas.draw_rect(Rect2(r.position + Vector2(0.0, top), Vector2(size.x, 1.0)), PLATE)
 	canvas.draw_rect(Rect2(r.position + Vector2(half - 0.5, 0.0), Vector2(1.0, top)), PLATE)
 	if turn != 0.0:
-		canvas.draw_rect(Rect2(r.position + Vector2(half - 2.0, 1.0), Vector2(4.0, top + 1.0)), PLATE)
-		canvas.draw_rect(Rect2(r.position + Vector2(half - 1.0, 2.0), Vector2(2.0, top - 1.0)), GOLD)
-		TouchHelper.arrow_head(canvas, Vector2(r.end.x + 6.0, r.get_center().y + turn * 3.0), Vector2(0.0, turn), GOLD, 3.5)
+		var wheel := Rect2(r.position + Vector2(half - 2.0, 0.0), Vector2(5.0, top + 3.0))
+		canvas.draw_rect(wheel, PLATE)
+		for y in int(wheel.size.y) - 2:
+			if posmod(y - int(t * 9.0 * turn), 3) > 0:
+				canvas.draw_rect(Rect2(wheel.position + Vector2(1.0, 1.0 + y), Vector2(3.0, 1.0)), GOLD)
 
 
 static func _pointer(canvas: CanvasItem, at: Vector2, down: bool) -> void:
@@ -257,14 +265,19 @@ static func controls(mode: FightMode, hands: Array) -> Array:
 	var spec := mode.pad_lesson(hands)
 	var own := mode.pad_buttons()
 	if spec.has("stick"):
-		out.append({"kind": "stick", "n": 1, "tilt": spec.stick})
-	if spec.has("second"):
+		out.append({"kind": "stick", "n": 1 if mode.strip_part() <= 0.0 or _pad() == null else 3 - int(_pad().reel_stick()), "tilt": spec.stick})
+	if spec.has("triggers") and device() != "keys":
+		for way: int in [-1, 1]:
+			out.append({"kind": "button", "button": -1, "tex": ButtonGlyph.reel_trigger(way < 0), "lit": int(spec.triggers) == way})
+	elif spec.has("second") or spec.has("triggers"):
 		if device() == "keys":
 			var ask: int = mode.get("reel").ask
 			for t in ButtonGlyph.reel(ask):
-				out.append({"kind": "button", "button": -1, "tex": t, "lit": spec.second != Vector2.ZERO})
+				out.append({"kind": "button", "button": -1, "tex": t, "lit": _reel_way(mode) != 0.0})
+		elif _pad() != null and _pad().reel_left():
+			out.push_front({"kind": "stick", "n": _pad().reel_stick(), "tilt": spec.second})
 		else:
-			out.append({"kind": "stick", "n": 2, "tilt": spec.second})
+			out.append({"kind": "stick", "n": 2 if _pad() == null else _pad().reel_stick(), "tilt": spec.second})
 	if spec.has("dpad"):
 		out.append({"kind": "dpad", "way": spec.dpad})
 	if mode.face_buttons():

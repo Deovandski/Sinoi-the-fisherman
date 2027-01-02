@@ -1593,12 +1593,6 @@ msgstr "自動"
 msgid "Automatic (%s)"
 msgstr "自動（%s）"
 
-msgid "Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."
-msgstr ""
-
-msgid "Automatic reel"
-msgstr ""
-
 #, c-format
 msgid "Average payoff: %s"
 msgstr "平均の稼ぎ：%s"
@@ -2405,6 +2399,9 @@ msgstr "昼"
 msgid "By elevator, or on foot along the Cliff Walk."
 msgstr "昇降機で、または崖の階段を歩いて。"
 
+msgid "By itself"
+msgstr ""
+
 msgid "by the campfire"
 msgstr "たき火のそばで"
 
@@ -2795,6 +2792,9 @@ msgstr "丸 %d / %d · %s"
 #, c-format
 msgid "Circle %d of %d, %s to %s"
 msgstr "丸 %d / %d、%sから%s"
+
+msgid "Circles"
+msgstr ""
 
 msgid "Clash!"
 msgstr "ぶつかった！"
@@ -5421,15 +5421,9 @@ msgstr "ホワイトラウンディーに魚をあげる。"
 msgid "Give it a wide berth"
 msgstr "大きくよけて通る"
 
-msgid "Give it line"
-msgstr ""
-
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "サンビの家で、イタネマにフィンガーケーキを10個あげる。"
-
-msgid "Give line, fast!"
-msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6528,6 +6522,9 @@ msgstr "アメジスト1つ分を持つ：50 パール。"
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "アクアマリン1つ分を持つ：500 パール。"
 
+msgid "Hold it still"
+msgstr ""
+
 msgid "Hold longer!"
 msgstr "もっと長く押さえて！"
 
@@ -6540,9 +6537,6 @@ msgstr "しっかりつかまる"
 
 msgid "Hold still…"
 msgstr "じっとして…"
-
-msgid "Hold the reel still"
-msgstr ""
 
 msgid "Hold to gather the net"
 msgstr "長押しで網をたぐる"
@@ -6758,6 +6752,10 @@ msgstr "読み込みをキャンセルしました。"
 msgid "Import save"
 msgstr "セーブを読み込む"
 
+msgctxt "reel line in"
+msgid "In"
+msgstr ""
+
 #, c-format
 msgid "In %s."
 msgstr "%sで。"
@@ -6821,7 +6819,7 @@ msgstr "砂漠では魚が貴重：この市場はどの魚にも%d%%多く払�
 msgid "In the net!"
 msgstr "網に入った！"
 
-msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgid "In the new fishing fight, draw circles with your thumb anywhere, hold one of two buttons, or slide up and down. A controller's stick and triggers do the same."
 msgstr ""
 
 msgid "In town"
@@ -7344,7 +7342,7 @@ msgid "Keep your head down and walk"
 msgstr "うつむいて歩く"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Turn the reel the way its arrows go: one way reels the fish in, the other lets out line, and two brakes mean hold it still. Three arrows mean fast. Turned wrong, the line goes yellow, then red, then snaps. An easy fish lets you reel in as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -7616,6 +7614,15 @@ msgstr "海に返す"
 
 msgid "Let it run..."
 msgstr "走らせておけ…"
+
+msgid "Let out"
+msgstr ""
+
+msgid "Let out line"
+msgstr ""
+
+msgid "Let out, fast!"
+msgstr ""
 
 #. data/road_events.json: soreno_sacks: a choice (a button)
 msgid "Let them be"
@@ -9414,6 +9421,10 @@ msgstr "痛っ！"
 msgid "Ouch! Spiny!"
 msgstr "痛っ！トゲだ！"
 
+msgctxt "let line out"
+msgid "Out"
+msgstr ""
+
 #, c-format
 msgid "Out from %s and back"
 msgstr "%sを出て戻った"
@@ -10326,6 +10337,9 @@ msgstr "点滅と動きを減らす"
 msgid "Reef Slide"
 msgstr "リーフスライド"
 
+msgid "Reel in"
+msgstr ""
+
 #. data/achievements.json: lucky_line.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in a treasure."
@@ -10339,15 +10353,12 @@ msgstr ""
 msgid "Reel in every kind of treasure."
 msgstr "すべての種類のお宝を釣り上げる。"
 
-msgid "Reel in fast!"
-msgstr ""
-
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "ガラクタを釣り上げる。"
 
-msgid "Reel in slowly"
+msgid "Reel in, fast!"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -11896,6 +11907,9 @@ msgstr "スライドガイド"
 msgid "Slide the net"
 msgstr "網をすべらせて"
 
+msgid "Slide up and down"
+msgstr ""
+
 #. data/fight_modes.json: depth_lane.hint
 #. data/magazine.json: the magazine guide, page "Fish games, part 2"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -12284,6 +12298,9 @@ msgstr "サファイアの宿に泊まる。"
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "今夜は彼らのたき火に泊まる"
+
+msgid "Stay in the bar"
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
 msgid "Stay near the middle, so there's room on both sides. Then steer into the big one's mouth."
@@ -13384,6 +13401,9 @@ msgstr "ギルドの船。沼が通してくれる船員つき。"
 msgid "The Half-Cruros"
 msgstr "ハーフ・クルロたち"
 
+msgid "The hand that turns the reel. Automatic: the left for a mouse, a trackpad and a keyboard, the right for touch and a controller, whose stick on that side turns it."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
 msgstr "難しいのはクルロ、アルデメリ、エンドレスボイル。クルロとアルデメリには乗合船が行かない。"
@@ -13494,6 +13514,13 @@ msgstr "ここの延縄は置きすぎた：獲物は腐り、ゴミしか残っ
 
 msgid "The line snapped!"
 msgstr "延縄が切れた！"
+
+msgid "The line strained for too long. When it turns yellow, and then red, turn the reel the way its arrows go."
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the creak sound)
+msgid "The line strains!"
+msgstr ""
 
 msgid "The line's in"
 msgstr "延縄を上げきった"
@@ -14625,6 +14652,9 @@ msgstr "サンゴを回せ！"
 msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
 msgstr "ビートに合わせて串を回そう：輪がハンドルに重なったらタップ。完璧なリズムならジュージューと湯気が立つ。拍を逃すとその面が焦げる。"
 
+msgid "Turning the reel"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Weather, seasons and the hour"
 msgid "Twice the Hash fish, more Fihi, and easier fights. No Magatum."
 msgstr "ハッシュの魚が2倍、フィヒも増え、戦いは楽になる。マガトゥムは出ない。"
@@ -14645,6 +14675,9 @@ msgstr "小刻みに動かして"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Twitch, twitch, and stop. It always strikes when you hold still."
 msgstr "ちょん、ちょん、止め。食うのはいつも、じっとしているときだ。"
+
+msgid "Two buttons"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -15168,6 +15201,9 @@ msgstr "次にすることは君しだい。"
 
 msgid "What's this?"
 msgstr "これは何？"
+
+msgid "Wheel"
+msgstr ""
 
 msgid "When"
 msgstr "いつ"

@@ -539,8 +539,8 @@ func uses_mouse() -> bool:
 # --- The fight box's virtual fingers ---------------------------------------------
 
 ## Where stick `n` (1 left, 2 right) points, -1..1 each way, after the dead
-## zone. Finger 1 also follows the d-pad and the arrow keys.
-func stick(n: int) -> Vector2:
+## zone. Finger 1 also follows the d-pad and the arrow keys (not with `and_arrows` off).
+func stick(n: int, and_arrows := true) -> Vector2:
 	if fake.has("stick%d" % n):
 		return fake["stick%d" % n]
 	var v := Vector2.ZERO
@@ -550,7 +550,7 @@ func stick(n: int) -> Vector2:
 		var s := Vector2(Input.get_joy_axis(device, axes[0]), Input.get_joy_axis(device, axes[1]))
 		if s.length() > v.length():
 			v = s
-	if left:
+	if left and and_arrows:
 		var d := arrows()
 		if d != Vector2.ZERO:
 			v = d
@@ -580,6 +580,22 @@ func second_keys() -> Vector2:
 	if fake.has("second_keys"):
 		return fake["second_keys"]
 	return Vector2(0.0, float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
+
+
+## The stick that turns the new fishing fight's reel: the one on its side of the
+## box. The other one has the hook.
+func reel_stick() -> int:
+	return 1 if reel_left() != swap_sticks else 2
+
+
+## How far the triggers are pulled, left and right, 0 to 1.
+func triggers() -> Vector2:
+	if fake.has("triggers"):
+		return fake["triggers"]
+	var t := Vector2.ZERO
+	for device in Input.get_connected_joypads():
+		t = t.max(Vector2(Input.get_joy_axis(device, JOY_AXIS_TRIGGER_LEFT), Input.get_joy_axis(device, JOY_AXIS_TRIGGER_RIGHT)))
+	return t
 
 
 ## W, S and finger 2's key (fast) turn the reel for a hand that has the hook on

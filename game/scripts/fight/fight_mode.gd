@@ -503,13 +503,38 @@ var hover_at := Vector2(-1.0, -1.0)
 var on_mouse := false
 
 
-## A strip of the game's own beside the box, for the other thumb (the new
-## fishing fight's reel, Deovandski, 2027-01-02): its width as a part of the
-## box's side, 0 for none. The stage makes the box that much narrower, lets a
-## finger play on the strip, and hands over the mouse's wheel (wheel()), the
-## second stick and its keys (pad_second()). strip_left() says which side.
+## A strip of the game's own for the other hand (the new fishing fight's reel,
+## Deovandski, 2027-01-02): its width as a part of the box's side, 0 for none.
+## On a wide screen it's beside the box, which gets that much narrower; on an
+## upright one it's a deck under the box (strip_deck). The stage lets a finger
+## play on it, and hands over the mouse's wheel (wheel()), the second stick,
+## its keys (pad_second()) and the triggers. strip_left() says whose hand.
 func strip_part() -> float:
 	return 0.0
+
+
+## The narrowest it can be, in pixels, for a small box.
+func strip_least() -> float:
+	return 0.0
+
+
+## How wide it is beside a box of `box_side`.
+func strip_wide(box_side := side) -> float:
+	return maxf(roundf(box_side * strip_part()), strip_least()) if strip_part() > 0.0 else 0.0
+
+
+## The side of the widest box that leaves it room beside it in `wide`.
+func strip_fit(wide: float) -> float:
+	if strip_part() <= 0.0:
+		return wide
+	return minf((wide - STRIP_GAP) / (1.0 + strip_part()), wide - STRIP_GAP - strip_least())
+
+
+## Where it is when it's under the box (pad space), set by the stage; empty
+## while it's beside it.
+var strip_deck := Rect2()
+## How much taller than the box it is beside it: the band a thumb may use too.
+var strip_more := 0.0
 
 
 const STRIP_GAP := 4.0
@@ -523,25 +548,31 @@ func strip_left() -> bool:
 	return pad.reel_left() if pad != null else left_handed()
 
 
-## The strip in pad space (x past `side`, or under 0 on the left), `tall` more
-## than the box.
-func strip_rect(taller := 0.0) -> Rect2:
-	var wide := roundf(side * strip_part())
-	return Rect2(-STRIP_GAP - wide if strip_left() else side + STRIP_GAP, 0.0, wide, side + taller)
+## The strip in pad space: under the box, or past its side (x under 0 on the left).
+func strip_rect() -> Rect2:
+	if strip_deck.has_area():
+		return strip_deck
+	var wide := strip_wide()
+	return Rect2(-STRIP_GAP - wide if strip_left() else side + STRIP_GAP, 0.0, wide, side + strip_more)
 
 
 ## Whether `at` (pad space) is on the strip's side of the box's edge.
 func on_strip(at: Vector2) -> bool:
-	return strip_part() > 0.0 and (at.x < -STRIP_GAP / 2.0 if strip_left() else at.x > side + STRIP_GAP / 2.0)
+	if strip_part() <= 0.0:
+		return false
+	if strip_deck.has_area():
+		return at.y > side + STRIP_GAP / 2.0
+	return at.x < -STRIP_GAP / 2.0 if strip_left() else at.x > side + STRIP_GAP / 2.0
 
 
-## Whether finger `index` went down on the strip, wherever it is now.
-func strip_finger(_index: int) -> bool:
-	return false
+## Whether a finger that goes down at `at` is the strip's, with `others` down
+## in the box. It stays what it was until it lifts.
+func strip_takes(at: Vector2, _others: int) -> bool:
+	return on_strip(at)
 
 
-## Draws the strip, `taller` than the box. `canvas` is moved to the box's corner.
-func draw_strip(_canvas: CanvasItem, _taller := 0.0) -> void:
+## Draws the strip. `canvas` is moved to the box's corner.
+func draw_strip(_canvas: CanvasItem) -> void:
 	pass
 
 
@@ -566,6 +597,17 @@ func hovers() -> bool:
 ## where the stick says where the hand is and the arrows move it (the new
 ## fishing fight). Set by the stage while a controller or the keyboard plays.
 var pad_arrows := Vector2.ZERO
+
+
+## The controller's triggers, out (left) and in (right), 0 to 1.
+func pad_triggers(_pulled: Vector2) -> void:
+	pass
+
+
+## Whether the game draws the fishing line all the way (the new fishing fight,
+## from its reel): the scene then draws none from his rod.
+func own_line() -> bool:
+	return false
 
 
 ## Where Sinoi's fishing line comes into the box, in pad space (INF: nobody

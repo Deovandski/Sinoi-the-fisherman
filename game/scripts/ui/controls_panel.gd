@@ -107,7 +107,7 @@ func build() -> void:
 		_choices(tr("Mouse or trackpad"), _pointers, ["auto", "mouse", "trackpad"], func(id): _pad().set_pointer(id))
 		box.add_child(label(tr("On a trackpad, W and S turn the reel in the new fishing fight. Automatic guesses which one you have from the way you scroll."), 7, Color("9fc3d6"), true))
 		_choices(tr("Side of the reel"), _sides, ["auto", "left", "right"], func(id): _pad().set_reel_side(id))
-		box.add_child(label(tr("Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."), 7, Color("9fc3d6"), true))
+		box.add_child(label(tr("The hand that turns the reel. Automatic: the left for a mouse, a trackpad and a keyboard, the right for touch and a controller, whose stick on that side turns it."), 7, Color("9fc3d6"), true))
 	box.add_child(UiParts.small_button(tr("Reset to default"), func():
 		_pad().reset_controls()
 		_refresh()))

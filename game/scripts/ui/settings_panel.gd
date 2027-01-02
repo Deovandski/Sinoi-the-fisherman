@@ -131,7 +131,7 @@ func show_group(id: String) -> void:
 			box.add_child(_access_row("captions", tr("Sound cues on screen"), tr("Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss.")))
 			box.add_child(_access_row("one_hand", tr("One-hand play"), tr("On a touch screen, the CPU plays the second finger in two-finger games.")))
 			if LineRules.offered(_saves().data):
-				box.add_child(_access_row("auto_reel", tr("Automatic reel"), tr("In the new fishing fight, the reel beside the box turns by itself.")))
+				box.add_child(_reel_row())
 			box.add_child(_access_row("left_handed", tr("Left-handed layout"), tr("Sliders and side buttons in the mini-games move to the other side.")))
 			box.add_child(_access_row("large_text", tr("Larger text"), tr("Every text a size up, from the next screen on.")))
 			box.add_child(_review_row(tr("Day in review"), tr("A short card before bed: the day's fish and balls, and what tomorrow holds."), DayLedger.wanted, DayLedger.set_wanted))
@@ -553,7 +553,7 @@ func _access_row(key: String, title: String, what: String) -> VBoxContainer:
 
 ## The settings that make the mini-games easier (#949): turning one on shows
 ## Deo's warning. Hold to play and a slower Game speed warn too.
-const FORGIVING := ["generous", "auto_reel"]
+const FORGIVING := ["generous"]
 
 
 ## Deo's warning (chapter 02 › Forgiveness and accessibility, issue #949):
@@ -564,6 +564,36 @@ func warn_forgiveness() -> ExplainDialog:
 		"title": tr("A word from Deo"),
 		"text": tr("Use this for accessibility, not to cheese the game! Otherwise you only have yourself to blame when you're bored"),
 	})
+
+
+## How the reel turns in the new fishing fight (Deovandski, 2027-01-02: "switch
+## between circles anywhere, two buttons and slide up and down on accessibility
+## and even auto play").
+func _reel_row() -> VBoxContainer:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	col.add_child(label(tr("Turning the reel"), 8, Color("eef6fa")))
+	var row := UiParts.flow_row()
+	var names := {"circles": tr("Circles"), "buttons": tr("Two buttons"), "slide": tr("Slide up and down"), "auto": tr("By itself")}
+	AccessSettings.ensure()
+	for id: String in AccessSettings.REEL_WAYS:
+		var b := UiParts.small_button(names[id], func(): pass)
+		b.toggle_mode = true
+		b.set_pressed_no_signal(AccessSettings.reel_way == id)
+		b.set_meta("reel_way", id)
+		b.pressed.connect(func():
+			var was := AccessSettings.reel_way
+			AccessSettings.reel_way = id
+			AccessSettings.save()
+			Sound.play("ui_tap")
+			for other: Button in row.get_children():
+				other.set_pressed_no_signal(str(other.get_meta("reel_way")) == id)
+			if id == "auto" and was != "auto":
+				warn_forgiveness())
+		row.add_child(b)
+	col.add_child(row)
+	col.add_child(label(tr("In the new fishing fight, draw circles with your thumb anywhere, hold one of two buttons, or slide up and down. A controller's stick and triggers do the same."), 7, Color("9fc3d6"), true))
+	return col
 
 
 ## Game speed (#610): each press takes the next speed, 100% to 70% and round.

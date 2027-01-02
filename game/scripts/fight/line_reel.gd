@@ -9,14 +9,20 @@ extends RefCounted
 ##
 ## The spool turns with the thumb, the wheel, the stick or a key, and coasts a
 ## little when let go. What the fish asks for changes every few seconds, on one
-## scale: give line fast (-2), give line (-1), hold it still (0), pull slowly
-## (1), pull fast (2). Pulling right brings the fish in faster; holding and
-## giving keep the line safe; the wrong way, or too fast, strains it and the
-## gauge drops. An easy fish asks for nothing: pull at will.
+## scale: let out fast (-2), let out (-1), hold it still (0), reel in (1), reel
+## in fast (2). Reeling in right brings the fish in faster; holding and letting
+## out keep the line safe. An easy fish asks for nothing: pull at will.
+##
+## **The line has its own strength** (Deovandski, 2027-01-02: "as the user does
+## not press S or W or press it wrongly, the line strength loosens, and if they
+## do not take action, it actually snaps"). The wrong way, or too fast, strains
+## it; so does not reeling in when it asks, half as much. Right mends it. At 1
+## it snaps. The gauge only says how well the hook follows the bar.
 ##
 ##   reel.setup(gear, difficulty, rng)
 ##   reel.push(units)  /  reel.turn(units_a_second, dt)  /  reel.coast(dt)
 ##   meter += reel.step(dt, free)
+##   if reel.strain >= 1.0: it snapped
 
 const AT_WILL := 9
 const GIVE_FAST := -2
@@ -27,10 +33,10 @@ const PULL_FAST := 2
 
 ## What the fish asks for.
 var ask := AT_WILL
-## How fast the spool turns, in units a second of a pad 120 tall; down, which
-## pulls the fish in, is +.
+## How fast the spool turns: 100 is once round a second, + reels in.
 var speed := 0.0
 var spool := 0.0       # how far it has turned, for the picture
+var strain := 0.0      # the line's: 0 fine, 1 snapped
 var age := 0.0         # seconds since what it asks for changed
 var changed := false   # this frame
 var right_time := 0.0  # seconds it was right, of...
@@ -126,12 +132,28 @@ func in_grace() -> bool:
 	return age < num("grace") + _spare
 
 
-## It strains the line: too fast, or the wrong way. Too little of a pull only
-## brings nothing in.
+## It strains the line: too fast, or the wrong way.
 func strains() -> bool:
+	return wrong() >= 1.0
+
+
+## How wrong the reel is now: 1 too fast or the wrong way, half for not reeling
+## in as it asks, 0 fine.
+func wrong() -> float:
 	if ask == AT_WILL or in_grace() or is_right():
-		return false
-	return ask <= HOLD or speed > band().y
+		return 0.0
+	return 1.0 if ask <= HOLD or speed > band().y or speed < -num("still") else num("idle")
+
+
+## Whether he's reeling in, or it asks him to: the bar calms down for that, so
+## there's one hard thing to do at a time.
+func reeling_in() -> bool:
+	return ask in [PULL, PULL_FAST] or ask == AT_WILL and speed > num("still")
+
+
+## The picture's angle: once round for every 100 it has turned.
+func angle() -> float:
+	return fposmod(spool / 100.0, 1.0) * TAU
 
 
 ## The fish turned onto another line and runs: it wants line, or at least no pull.
@@ -154,8 +176,13 @@ func step(dt: float, free: bool) -> float:
 	if ask != AT_WILL and not in_grace():
 		asked_time += dt
 		right_time += dt if is_right() else 0.0
+	var bad := wrong()
+	if bad > 0.0:
+		strain = minf(1.0, strain + bad * dt / num("snap"))
+	elif is_right():
+		strain = maxf(0.0, strain - num("mend") * dt)
 	if strains():
-		return -num("strain") * dt
+		return 0.0
 	if ask == PULL_FAST and is_right():
 		return num("pull_fast") * dt
 	if (ask == PULL or ask == AT_WILL) and speed > num("still"):

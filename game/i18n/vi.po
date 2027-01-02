@@ -1593,12 +1593,6 @@ msgstr "Tự động"
 msgid "Automatic (%s)"
 msgstr "Tự động (%s)"
 
-msgid "Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."
-msgstr ""
-
-msgid "Automatic reel"
-msgstr ""
-
 #, c-format
 msgid "Average payoff: %s"
 msgstr "Thu nhập trung bình: %s"
@@ -2405,6 +2399,9 @@ msgstr "ban ngày"
 msgid "By elevator, or on foot along the Cliff Walk."
 msgstr "Đi thang máy, hoặc đi bộ theo Lối Vách Đá."
 
+msgid "By itself"
+msgstr ""
+
 msgid "by the campfire"
 msgstr "cạnh đống lửa trại"
 
@@ -2795,6 +2792,9 @@ msgstr "Vòng %d trên %d · %s"
 #, c-format
 msgid "Circle %d of %d, %s to %s"
 msgstr "Vòng %d trên %d, %s đến %s"
+
+msgid "Circles"
+msgstr ""
 
 msgid "Clash!"
 msgstr "Va chạm!"
@@ -5421,15 +5421,9 @@ msgstr "Cho một White Roundie một con cá."
 msgid "Give it a wide berth"
 msgstr "Tránh thật xa"
 
-msgid "Give it line"
-msgstr ""
-
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "Tặng Itanema 10 Finger Cake ở Nhà tại Sanbi."
-
-msgid "Give line, fast!"
-msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6528,6 +6522,9 @@ msgstr "Giữ số tiền bằng một bi Amethyst: 50 bi Pearl."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "Giữ số tiền bằng một bi Aquamarine: 500 bi Pearl."
 
+msgid "Hold it still"
+msgstr ""
+
 msgid "Hold longer!"
 msgstr "Giữ lâu hơn!"
 
@@ -6540,9 +6537,6 @@ msgstr "Bám chặt vào"
 
 msgid "Hold still…"
 msgstr "Giữ yên…"
-
-msgid "Hold the reel still"
-msgstr ""
 
 msgid "Hold to gather the net"
 msgstr "Giữ để gom lưới"
@@ -6758,6 +6752,10 @@ msgstr "Đã hủy nhập."
 msgid "Import save"
 msgstr "Nhập bản lưu"
 
+msgctxt "reel line in"
+msgid "In"
+msgstr ""
+
 #, c-format
 msgid "In %s."
 msgstr "Ở %s."
@@ -6821,7 +6819,7 @@ msgstr "Ở sa mạc cá rất hiếm: chợ ở đây trả thêm %d%% cho mỗ
 msgid "In the net!"
 msgstr "Vào vợt!"
 
-msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgid "In the new fishing fight, draw circles with your thumb anywhere, hold one of two buttons, or slide up and down. A controller's stick and triggers do the same."
 msgstr ""
 
 msgid "In town"
@@ -7344,7 +7342,7 @@ msgid "Keep your head down and walk"
 msgstr "Cúi đầu mà đi tiếp"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Turn the reel the way its arrows go: one way reels the fish in, the other lets out line, and two brakes mean hold it still. Three arrows mean fast. Turned wrong, the line goes yellow, then red, then snaps. An easy fish lets you reel in as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -7616,6 +7614,15 @@ msgstr "Thả nó đi"
 
 msgid "Let it run..."
 msgstr "Để nó chạy..."
+
+msgid "Let out"
+msgstr ""
+
+msgid "Let out line"
+msgstr ""
+
+msgid "Let out, fast!"
+msgstr ""
 
 #. data/road_events.json: soreno_sacks: a choice (a button)
 msgid "Let them be"
@@ -9414,6 +9421,10 @@ msgstr "Úi!"
 msgid "Ouch! Spiny!"
 msgstr "Úi! Gai!"
 
+msgctxt "let line out"
+msgid "Out"
+msgstr ""
+
 #, c-format
 msgid "Out from %s and back"
 msgstr "Từ %s đi rồi về"
@@ -10326,6 +10337,9 @@ msgstr "Giảm nhấp nháy và chuyển động"
 msgid "Reef Slide"
 msgstr "Trượt rạn san hô"
 
+msgid "Reel in"
+msgstr ""
+
 #. data/achievements.json: lucky_line.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in a treasure."
@@ -10339,15 +10353,12 @@ msgstr ""
 msgid "Reel in every kind of treasure."
 msgstr "Kéo lên mọi loại kho báu."
 
-msgid "Reel in fast!"
-msgstr ""
-
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "Kéo lên rác."
 
-msgid "Reel in slowly"
+msgid "Reel in, fast!"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -11896,6 +11907,9 @@ msgstr "Dẫn trượt"
 msgid "Slide the net"
 msgstr "Trượt vợt"
 
+msgid "Slide up and down"
+msgstr ""
+
 #. data/fight_modes.json: depth_lane.hint
 #. data/magazine.json: the magazine guide, page "Fish games, part 2"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -12284,6 +12298,9 @@ msgstr "Ở lại một Quán trọ Sapphire."
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "Ở lại bên lửa của họ tối nay"
+
+msgid "Stay in the bar"
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
 msgid "Stay near the middle, so there's room on both sides. Then steer into the big one's mouth."
@@ -13384,6 +13401,9 @@ msgstr "Thuyền riêng của hội, với thủy thủ đoàn được đầm l
 msgid "The Half-Cruros"
 msgstr "Người Half-Cruro"
 
+msgid "The hand that turns the reel. Automatic: the left for a mouse, a trackpad and a keyboard, the right for touch and a controller, whose stick on that side turns it."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
 msgstr "Khó nhất là Cruro, Aldemeri và Endlessboil. Không có thuyền chung nào tới Cruro hay Aldemeri."
@@ -13494,6 +13514,13 @@ msgstr "Dây giăng ở đây để quá lâu: mẻ cá đã thối, chỉ còn 
 
 msgid "The line snapped!"
 msgstr "Dây đứt rồi!"
+
+msgid "The line strained for too long. When it turns yellow, and then red, turn the reel the way its arrows go."
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the creak sound)
+msgid "The line strains!"
+msgstr ""
 
 msgid "The line's in"
 msgstr "Đã kéo dây lên"
@@ -14625,6 +14652,9 @@ msgstr "Xoay san hô!"
 msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
 msgstr "Xoay xiên theo nhịp: chạm khi vòng gặp tay quay. Giữ nhịp hoàn hảo thì nó xèo xèo và bốc hơi. Lỡ một nhịp thì mặt đó bị cháy."
 
+msgid "Turning the reel"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Weather, seasons and the hour"
 msgid "Twice the Hash fish, more Fihi, and easier fights. No Magatum."
 msgstr "Cá Hash gấp đôi, nhiều Fihi hơn, và trận đấu dễ hơn. Không có Magatum."
@@ -14645,6 +14675,9 @@ msgstr "Giật nhẹ"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Twitch, twitch, and stop. It always strikes when you hold still."
 msgstr "Nhấp, nhấp, rồi dừng. Nó luôn đớp khi bạn đứng yên."
+
+msgid "Two buttons"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -15168,6 +15201,9 @@ msgstr "Tiếp theo làm gì là tùy bạn."
 
 msgid "What's this?"
 msgstr "Cái này là gì?"
+
+msgid "Wheel"
+msgstr ""
 
 msgid "When"
 msgstr "Khi nào"

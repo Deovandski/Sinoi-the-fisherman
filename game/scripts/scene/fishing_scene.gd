@@ -423,6 +423,7 @@ func _draw() -> void:
 	var y0 := _stand_y() - float(_info.get("stand_y", 150))
 	# Taller than the art: the sky's top colour fills the rest.
 	draw_rect(Rect2(0, 0, size.x, maxf(y0, 0.0) + 1.0), _sky_top)
+	draw_rect(Rect2(0, y0 + 398.0, size.x, size.y), Color("262b44"))   # the deep, on under the art of a tall phone
 	_tiled(_layers.get("sky"), x0, y0, 0.0)
 	_draw_clouds(x0, y0)
 	_tiled(_layers.get("far"), x0, y0, 0.0)
@@ -458,7 +459,9 @@ func _draw() -> void:
 		if tip.x >= 0.0 and _tag in TAGS_WITH_LINE + ["cast"] and cast_released:
 			var from := at + tip
 			var to := _line_end(from)
-			draw_line(from + Vector2(0.5, 0.5), to + Vector2(0.5, 0.5), _line_color, 1.0)
+			var in_game := not (_tag in ["wait", "cast"]) and stage != null and stage.mode != null and stage.mode.own_line()
+			if not in_game:   # the new fishing fight draws its own, from its reel
+				draw_line(from + Vector2(0.5, 0.5), to + Vector2(0.5, 0.5), _line_color, 1.0)
 			if _tag in ["wait", "cast"] and _bobber != null:
 				if _glows and TimeKeeper.is_night(Styles._game_save()):
 					draw_circle(to, 6.0, Color(1.0, 0.9, 0.5, 0.18))

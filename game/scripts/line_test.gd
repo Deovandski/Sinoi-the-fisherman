@@ -164,7 +164,7 @@ func start() -> void:
 	var intro := {}
 	if not _carded:
 		_carded = true
-		intro = {"title": FishCatalog.display_name(f.entry), "body": tr(str(FightCatalog.entry(ID).hint)), "footer": LineRules.ways_text(int(f.line.ways))}
+		intro = {"title": FishCatalog.display_name(f.entry), "body": tr(str(FightCatalog.entry(ID).hint))}
 	_stage.play(mode, intro)
 	_show_meter()
 
@@ -195,6 +195,8 @@ func _on_ticked(_delta: float, _judgement: Vector2) -> void:
 		_caught()
 	else:
 		_stage.play_sound("snap" if _stage.mode.state == "snapped" else "escape")
+		if _stage.mode.state == "snapped":
+			PadInput.buzz("snap")
 		_scene.escaped()
 		_after_left = AFTER
 
@@ -225,6 +227,9 @@ func _lost() -> void:
 	var f: Dictionary = _fish[_index]
 	_stage.held = true
 	_scene.locked = true
+	if _stage.mode.state == "snapped" and not _stage.mode.missing:
+		_card(tr("The line snapped!"), [tr("The line strained for too long. When it turns yellow, and then red, turn the reel the way its arrows go.")], tr("Easier fish"), _step_fish.bind(-1))
+		return
 	if _stage.mode.state == "snapped":
 		var need := LineRules.weight_for(int(_stage.mode.line))
 		_card(tr("The line snapped!"), [_snap_words(need)], tr("Use that rod"), _use_rod.bind(need))

@@ -49,6 +49,11 @@ const BANNER_TIME := 1.2
 const WARN_TIME := 1.4
 const FLASH_TIME := 0.5
 const MIDDLE := 22.0
+## A game's own strip under the box, on an upright screen: this part of the
+## stage's height, within these.
+const DECK_PART := 0.24
+const DECK_LEAST := 62.0
+const DECK_MOST := 80.0
 ## The header strip over the box (#686): the words read on it.
 ## The pause button, a finger's size (TapSize.LEAST).
 const PAUSE_SIZE := 22.0
@@ -133,8 +138,10 @@ const BEAT_DB := 6.0
 const GROOVE_DB := 1.0
 var _groove: AudioStreamPlayer   # a mode's backing beat, a bar at a time (#1063)
 var _side := 120.0
-var _strip := 0.0         # the strip beside the box, as a part of its side (0: none)
+var _strip := 0.0         # the game's own strip, as a part of the box's side (0: none)
 var _strip_left := false
+var _deck := 0.0          # how tall it is under the box (0: it's beside it)
+var _strip_fingers := {}  # the fingers that went down on it: index -> true
 var _view: Control
 ## The season the box is coloured for (issue #173): "spring", "summer",
 ## "fall" or "winter" (Seasons.now(save)); "" is the plain look.
@@ -728,7 +735,8 @@ func _set_mode(new_mode: FightMode) -> void:
 	if mode != null:
 		_release_pad_touches(false)
 	mode = new_mode
-	if mode.strip_part() != _strip:
+	_strip_fingers.clear()
+	if mode.strip_part() != _strip or mode.strip_part() > 0.0:
 		_layout()
 	_groove.stop()
 	_eased = -1.0
@@ -749,18 +757,19 @@ func _layout() -> void:
 	# The box keeps the size the two-box layout had, so the modes' tuning in
 	# pixels still feels the same. Beside the scene (a landscape screen, #552)
 	# it takes the stage's whole height instead of half of it.
-	# A game with a strip of its own beside the box leaves it room.
+	# A game with a strip of its own leaves it room: beside the box there, and
+	# a deck under it on an upright screen, which takes the finger band's place.
 	var wide := size.x - 16.0
 	_strip = mode.strip_part() if mode != null else 0.0
 	_strip_left = _strip > 0.0 and mode.strip_left()
-	if _strip > 0.0:
-		wide = (wide - FightMode.STRIP_GAP) / (1.0 + _strip)
+	_deck = clampf(roundf(size.y * DECK_PART), DECK_LEAST, DECK_MOST) if _strip > 0.0 and not beside else 0.0
 	if beside:
-		_side = floorf(minf(wide, size.y - MIDDLE - FightCatalog.box_gap() - 8.0))
+		_side = floorf(minf(mode.strip_fit(wide) if _strip > 0.0 else wide, size.y - MIDDLE - FightCatalog.box_gap() - 8.0))
 	else:
-		_side = floorf(minf(wide, (size.y - MIDDLE - 2.0) / 2.0))
+		_side = floorf(minf(wide, (size.y - MIDDLE - 2.0 - maxf(_deck - FightCatalog.box_gap() - 6.0, 0.0)) / 2.0))
 	if mode != null:
 		mode.side = _side
+		mode.strip_deck = Rect2(6.0 - box_rect().position.x, _side + FightMode.STRIP_GAP, size.x - 12.0, _deck) if _deck > 0.0 else Rect2()
 	_view.position = box_rect().position + _shown_shake
 	_view.size = box_rect().size
 	if _view.material is ShaderMaterial and (_view.material as ShaderMaterial).shader != null and (_view.material as ShaderMaterial).shader.resource_path == STYLE_SHADER:
@@ -777,26 +786,28 @@ func _layout() -> void:
 ## The box: low on the screen (closer to the thumb), with the meter above it
 ## and the finger band under it.
 func box_rect() -> Rect2:
-	var y := maxf(MIDDLE, size.y - _side - FightCatalog.box_gap() - 6.0)
-	var strip := FightMode.STRIP_GAP + roundf(_side * _strip) if _strip > 0.0 else 0.0
+	var y := maxf(MIDDLE, size.y - _side - (_deck + FightMode.STRIP_GAP + 2.0 if _deck > 0.0 else FightCatalog.box_gap() + 6.0))
+	var strip := FightMode.STRIP_GAP + mode.strip_wide(_side) if _strip > 0.0 and _deck <= 0.0 else 0.0
 	return Rect2(Vector2(floorf((size.x - _side - strip) / 2.0 + (strip if _strip_left else 0.0)), floorf(y)), Vector2(_side, _side))
 
 
-## The strip beside the box (FightMode.strip_part()), on this control: as tall
-## as the box, and the band under it too for a thumb.
+## The game's strip (FightMode.strip_part()), on this control: beside the box,
+## with the band under it too for a thumb, or the deck under it.
 func strip_rect() -> Rect2:
 	if mode == null or _strip <= 0.0:
 		return Rect2()
-	return Rect2(box_rect().position + mode.strip_rect(_strip_more()).position, mode.strip_rect(_strip_more()).size)
+	mode.strip_more = FightCatalog.box_gap() if on_touch() else 0.0
+	return Rect2(box_rect().position + mode.strip_rect().position, mode.strip_rect().size)
 
 
 ## The room a box of `side` needs beside it for the game's strip, if it has one.
 func strip_room(side: float) -> float:
-	return FightMode.STRIP_GAP + roundf(side * mode.strip_part()) if mode != null and mode.strip_part() > 0.0 else 0.0
+	return FightMode.STRIP_GAP + mode.strip_wide(side) if mode != null and mode.strip_part() > 0.0 else 0.0
 
 
-func _strip_more() -> float:
-	return FightCatalog.box_gap() if on_touch() else 0.0
+## Whether a finger going down at `at` (this control's space) is the strip's.
+func _strip_takes(at: Vector2) -> bool:
+	return _strip > 0.0 and mode.strip_takes(at - box_rect().position, _pad_touches.size() - _strip_fingers.size())
 
 
 ## Whether a finger at `at` may play: on the box (or its band), or on the strip,
@@ -828,6 +839,9 @@ func _process(delta: float) -> void:
 	_refresh_gap()
 	if _strip > 0.0 and mode.strip_left() != _strip_left:
 		_layout()   # another hand on it, or a setting changed in the paused menu
+	if _strip > 0.0 and not demo and _pad() != null:   # behind the card too it shows what turns it
+		mode.on_buttons = _pad().uses_buttons()
+		mode.on_mouse = _pad().uses_mouse()
 	_tremor(delta)
 	if AccessSettings.high_contrast and _view.material is ShaderMaterial:
 		_update_contrast(_view.material)   # the colour that counts can change (#610)
@@ -866,7 +880,7 @@ func _process(delta: float) -> void:
 		var fingers := {}
 		for i in _pad_touches:
 			if _touches.has(i):
-				fingers[i] = _to_pad(_touches[i])
+				fingers[i] = _finger_at(i)
 		if demo:
 			fingers = _demo_input(game_delta)
 		elif helper_on():
@@ -992,7 +1006,8 @@ func _pad_second(pad: Node) -> void:
 	if mode.strip_part() <= 0.0:
 		return
 	var keys: Vector2 = pad.second_keys()
-	var by_stick: Vector2 = pad.stick(2) if pad.uses_buttons() else Vector2.ZERO
+	var by_stick: Vector2 = pad.stick(pad.reel_stick(), false) if pad.uses_buttons() else Vector2.ZERO
+	mode.pad_triggers(pad.triggers() if pad.uses_buttons() else Vector2.ZERO)
 	mode.pad_second(keys if keys != Vector2.ZERO else by_stick, keys != Vector2.ZERO, pad.finger_down(2))
 
 
@@ -1191,7 +1206,9 @@ var _buttons_held := {}   # button -> true
 func _pad_buttons(pad: Node) -> void:
 	var move: Vector2 = pad.stick(1)
 	var other: Vector2 = pad.stick(2)
-	if other.length() > move.length() and mode.strip_part() <= 0.0:   # the second has the strip
+	if mode.strip_part() > 0.0:   # the other one has the strip
+		move = pad.stick(3 - int(pad.reel_stick()))
+	elif other.length() > move.length():
 		move = other
 	mode.pad_arrows = pad.arrows() if playing_now() else Vector2.ZERO
 	mode.pad_axis(move if playing_now() else Vector2.ZERO)
@@ -1211,6 +1228,7 @@ func _release_buttons() -> void:
 		mode.pad_arrows = Vector2.ZERO
 		mode.pad_axis(Vector2.ZERO)
 		mode.pad_second(Vector2.ZERO)
+		mode.pad_triggers(Vector2.ZERO)
 	for b in _buttons_held.keys():
 		mode.pad_button(b, false)
 	_buttons_held.clear()
@@ -1260,12 +1278,12 @@ func hold_kind() -> String:
 ## itself ("rub"), or glides towards where the game wants it ("follow").
 func _hold_to_play(fingers: Dictionary, delta: float) -> Dictionary:
 	var kind := hold_kind()
-	if mode.strip_part() > 0.0 and fingers.keys().any(mode.strip_finger):
+	if fingers.keys().any(func(i): return _strip_fingers.has(i)):
 		# The thumb on the strip is the player's own.
 		var box := {}
 		var strip := {}
 		for i in fingers:
-			(strip if mode.strip_finger(i) else box)[i] = fingers[i]
+			(strip if _strip_fingers.has(i) else box)[i] = fingers[i]
 		return _hold_to_play(box, delta).merged(strip)
 	if kind == "" or fingers.is_empty():
 		_assisted.clear()
@@ -1386,16 +1404,18 @@ func _press(index: int, at: Vector2, pressed: bool) -> void:
 			# The first time, the card holds: the touch waits (issue #347).
 			return
 		if not switching() and _plays_at(at, 4.0) and _pad_touches.size() < mode.max_fingers():
-			_pad_touches[index] = true
+			_claim(index, at)
 			_intro_left = 0.0
-			_report(mode.touch(index, _to_pad(at), true))
+			_report(mode.touch(index, _finger_at(index), true))
 		elif not switching():
 			_nudge_wrong_spot(at)
 	else:
 		_touches[index] = at
 		if _pad_touches.has(index):
+			var to := _finger_at(index)
 			_pad_touches.erase(index)
-			_report(mode.touch(index, _to_pad(at), false))
+			_strip_fingers.erase(index)
+			_report(mode.touch(index, to, false))
 		_touches.erase(index)
 
 
@@ -1409,8 +1429,20 @@ func _drag(index: int, to: Vector2) -> void:
 	# soon as it moves, without having to lift first.
 	if not _pad_touches.has(index) and _intro_left <= 0.0 and not switching() \
 			and _plays_at(to) and _pad_touches.size() < mode.max_fingers():
-		_pad_touches[index] = true
-		_report(mode.touch(index, _to_pad(to), true))
+		_claim(index, to)
+		_report(mode.touch(index, _finger_at(index), true))
+
+
+## A finger starts playing: in the box, or on the game's strip.
+func _claim(index: int, at: Vector2) -> void:
+	if not _pad_touches.has(index) and _strip_takes(at):
+		_strip_fingers[index] = true
+	_pad_touches[index] = true
+
+
+## Where finger `index` plays, in pad space. On the strip that's right under it.
+func _finger_at(index: int) -> Vector2:
+	return (_touches[index] as Vector2) - box_rect().position if _strip_fingers.has(index) else _to_pad(_touches[index])
 
 
 ## Stage position -> pad space: the point `gap` pixels above the finger.
@@ -1425,9 +1457,11 @@ func _release_pad_touches(report := true) -> void:
 	var old := mode
 	var keys := _pad_touches.keys()
 	_pad_touches.clear()
+	var strip := _strip_fingers.duplicate()
+	_strip_fingers.clear()
 	for index in keys:
 		if _touches.has(index):
-			var amount := old.touch(index, _to_pad(_touches[index]), false)
+			var amount := old.touch(index, (_touches[index] as Vector2) - box_rect().position if strip.has(index) else _to_pad(_touches[index]), false)
 			if report and old == mode:
 				_report(amount)
 
@@ -1679,7 +1713,7 @@ func _draw_finger_band() -> void:
 		return
 	if not on_touch():
 		return   # no finger band for a mouse or a controller (#592)
-	if band > 0.0:
+	if band > 0.0 and _deck <= 0.0:
 		var strip := Rect2(Vector2(box.position.x, box.end.y), Vector2(box.size.x, band))
 		_overlay.draw_rect(strip, Color(1, 1, 1, 0.04 if _gap > 0.0 else 0.015))
 		_overlay.draw_rect(strip, Color("3d6680") if _gap > 0.0 else Color(0.24, 0.4, 0.5, 0.4), false, 1.0)
@@ -1707,7 +1741,7 @@ func finger_marks() -> Array:
 	var order := fingers_left_to_right()
 	for i in order.size():
 		var index: int = order[i]
-		if mode.strip_finger(index) or mode.on_strip(_to_pad(_touches[index])):
+		if _strip_fingers.has(index):
 			continue   # the strip shows its own
 		# With Hold to play the game plays the glided spot, so that's what's judged (#541).
 		var at: Vector2 = _assisted.get(index, _to_pad(_touches[index]))
@@ -1848,7 +1882,7 @@ func finger_glyphs(n: int) -> Array:
 	if mode != null and mode.pad_stick_only():
 		# The stick alone (#600).
 		if n == 1:
-			out.append_array(ButtonGlyph.named("lstick"))
+			out.append_array(ButtonGlyph.named("lstick") if mode.strip_part() <= 0.0 else ButtonGlyph.hook())
 		elif mode.strip_part() > 0.0:
 			out.append_array(ButtonGlyph.reel(LineReel.PULL))
 		return out
@@ -1918,7 +1952,8 @@ func _draw_overlay() -> void:
 	_draw_finger_band()
 	if _strip > 0.0:
 		_overlay.draw_set_transform(box_rect().position, 0.0, Vector2.ONE)
-		mode.draw_strip(_overlay, _strip_more())
+		strip_rect()   # as tall as this hand needs it
+		mode.draw_strip(_overlay)
 		_overlay.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# The Demo's hands: a finger, a mouse, a controller or the keyboard,
 	# whichever is in use (issues #333, #1064).
@@ -1926,7 +1961,7 @@ func _draw_overlay() -> void:
 		var box := box_rect()
 		var dev := LessonHands.device()
 		_overlay.draw_set_transform(box.position, 0.0, Vector2.ONE)
-		LessonHands.draw(_overlay, mode, LessonHands.set_out(mode, _demo_hands.hands(mode.center()), dev), dev, Rect2(0.0, box.size.y, box.size.x, FightCatalog.box_gap()), _gap, mode.time)
+		LessonHands.draw(_overlay, mode, LessonHands.set_out(mode, _demo_hands.hands(mode.center()), dev), dev, Rect2(0.0, box.size.y + (_deck if dev == "touch" else 0.0), box.size.x, FightCatalog.box_gap()), _gap, mode.time)
 		_overlay.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	_show_as_player(false)
 	# Hold to play's fingers (#541): a ring where each one plays, in the

@@ -19,6 +19,10 @@ func _initialize() -> void:
 	_pad = root.get_node("PadInput")
 	_pad.reset_controls()
 	_pad.use("touch")
+	if OS.get_cmdline_user_args().has("reach"):
+		_print_reach()
+		quit()
+		return
 	_test_fish()
 	_test_gear()
 	_test_dev_only()
@@ -30,17 +34,20 @@ func _initialize() -> void:
 	_test_inputs()
 	_test_reel_asks()
 	_test_reel_pays()
+	_test_strain()
+	_test_snap()
+	_test_calm_bar()
 	_test_reel_inputs()
 	_test_reel_by_itself()
+	_test_thumb_anywhere()
 	_test_strip()
+	_test_reel_plan()
 	_test_strip_side()
 	_test_keys_beside_the_mouse()
 	_test_pointer_guess()
 	_test_hold_to_play()
 	_test_accessibility()
 	await _test_screen()
-	if OS.get_cmdline_user_args().has("reach"):
-		_print_reach()
 	if _failures == 0:
 		print("All line fight tests passed.")
 	quit(1 if _failures > 0 else 0)
@@ -277,38 +284,102 @@ func _test_reel_asks() -> void:
 	_check(seen.size() == 6, "a strong fish asks for all of them (%s)" % [seen.keys()])
 
 
-## What a second of turning it at `speed` does to the gauge when it asks `ask`.
-func _pays(ask: int, speed: float, age := 5.0) -> float:
+## What a second of turning it at `speed` does when it asks `ask`: to the gauge
+## (x), and to the line (y, + strains it).
+func _pays(ask: int, speed: float, age := 5.0) -> Vector2:
 	var reel := LineReel.new()
-	var rng := RandomNumberGenerator.new()
-	reel.setup({}, 0.6, rng)
+	reel.setup({}, 0.6, RandomNumberGenerator.new())
 	reel.ask = ask
 	reel.age = age
 	reel.speed = speed
-	return reel.step(DT, false) / DT
+	reel.strain = 0.5
+	var won := reel.step(DT, false)
+	return Vector2(won, reel.strain - 0.5) / DT
 
 
 func _test_reel_pays() -> void:
-	_check(_pays(LineReel.AT_WILL, 70.0) > 0.0 and _pays(LineReel.AT_WILL, 400.0) > 0.0 and _pays(LineReel.AT_WILL, -400.0) == 0.0, "at will: any pull brings it in, and nothing strains")
-	_check(_pays(LineReel.PULL, 70.0) > 0.0 and _pays(LineReel.PULL, 300.0) < 0.0 and _pays(LineReel.PULL, 0.0) == 0.0, "slowly: too fast strains, too little only wins nothing")
-	_check(_pays(LineReel.PULL_FAST, 210.0) > _pays(LineReel.PULL, 70.0) and _pays(LineReel.PULL_FAST, 70.0) == 0.0, "fast: brings more, and a slow pull nothing")
-	_check(_pays(LineReel.HOLD, 0.0) == 0.0 and _pays(LineReel.HOLD, 70.0) < 0.0 and _pays(LineReel.HOLD, -70.0) < 0.0, "hold: both ways strain")
-	_check(_pays(LineReel.GIVE, -70.0) == 0.0 and _pays(LineReel.GIVE, 0.0) < 0.0, "give: holding on strains")
-	_check(_pays(LineReel.GIVE_FAST, -210.0) == 0.0 and _pays(LineReel.GIVE_FAST, -70.0) < 0.0, "give fast: slowly isn't enough")
-	_check(_pays(LineReel.HOLD, 200.0, 0.1) == 0.0, "right after a change nothing strains")
+	_check(_pays(LineReel.AT_WILL, 70.0).x > 0.0 and _pays(LineReel.AT_WILL, 400.0).x > 0.0 and _pays(LineReel.AT_WILL, -400.0).x == 0.0, "at will: any pull brings it in")
+	_check(_pays(LineReel.AT_WILL, 400.0).y <= 0.0 and _pays(LineReel.AT_WILL, -400.0).y <= 0.0, "and nothing strains")
+	_check(_pays(LineReel.PULL, 70.0).x > 0.0 and _pays(LineReel.PULL, 300.0).x == 0.0 and _pays(LineReel.PULL, 0.0).x == 0.0, "reel in: too fast or too little wins nothing")
+	_check(_pays(LineReel.PULL_FAST, 210.0).x > _pays(LineReel.PULL, 70.0).x and _pays(LineReel.PULL_FAST, 70.0).x == 0.0, "fast: brings more, and a slow pull nothing")
+	for ask in [LineReel.GIVE_FAST, LineReel.GIVE, LineReel.HOLD, LineReel.PULL, LineReel.PULL_FAST]:
+		for speed in [-210.0, -70.0, 0.0, 70.0, 210.0]:
+			_check(_pays(ask, speed).x >= 0.0, "the reel never costs the gauge anything")
 
 
-## A thumb, the wheel, the second stick and the keys each reach every speed.
+## The line: the wrong way or too fast strains it, not reeling in half as much,
+## and right mends it.
+func _test_strain() -> void:
+	var full := _pays(LineReel.HOLD, 70.0).y
+	_check(full > 0.0 and is_equal_approx(_pays(LineReel.HOLD, -70.0).y, full), "hold: both ways strain the line")
+	_check(is_equal_approx(_pays(LineReel.PULL, 300.0).y, full) and is_equal_approx(_pays(LineReel.PULL, -70.0).y, full), "reel in: too fast strains it, and so does letting out")
+	_check(is_equal_approx(_pays(LineReel.PULL, 0.0).y, full / 2.0) and is_equal_approx(_pays(LineReel.PULL_FAST, 70.0).y, full / 2.0), "not reeling in, or too little: half as much")
+	_check(is_equal_approx(_pays(LineReel.GIVE, 0.0).y, full) and is_equal_approx(_pays(LineReel.GIVE_FAST, -70.0).y, full), "let out: holding on strains it, and so does too little when it's fast")
+	_check(_pays(LineReel.GIVE, -210.0).y < 0.0 and _pays(LineReel.PULL, 70.0).y < 0.0 and _pays(LineReel.HOLD, 0.0).y < 0.0, "right mends it, and more line than it needs is fine")
+	_check(_pays(LineReel.HOLD, 200.0, 0.1).y <= 0.0, "right after a change nothing strains")
+	var weak := LineReel.new()
+	weak.setup({}, 0.2, RandomNumberGenerator.new())
+	var strong := LineReel.new()
+	strong.setup({}, 1.0, RandomNumberGenerator.new())
+	_check(weak.num("snap") > strong.num("snap") * 1.5, "a strong fish snaps it sooner")
+	_check(ReelView.line_tint(0.1, 0.0) == ReelView.LINE and ReelView.line_tint(0.5, 0.0) == ReelView.YELLOW and ReelView.line_tint(0.9, 0.0) == ReelView.RED, "white, then yellow, then red")
+	_check(ReelView.line_tint(0.9, 0.3) != ReelView.RED, "blinking")
+	AccessSettings.calm = true
+	_check(ReelView.line_tint(0.9, 0.3) == ReelView.RED, "but steady with Reduce flashing and motion")
+	AccessSettings.calm = false
+
+
+## The hook always in the bar, and the reel never touched: the line snaps, with
+## a warning at each colour. An easy fish's never does.
+func _test_snap() -> void:
+	var m := _fight("sanbi", 3)
+	var creaks := 0
+	while m.state == "play" and m.seconds < 120.0:
+		_step(m, {0: m.autoplay(DT).fingers[0]})
+		creaks += m.sounds.count("creak")
+		m.sounds.clear()
+	_check(m.state == "snapped" and not m.missing and m.reel.strain >= 1.0 and creaks >= 2, "nobody on the reel: a strong fish snaps the line (%s, %d creaks)" % [m.state, creaks])
+	_check(m.seconds > 5.0, "not at once (%.1f s)" % m.seconds)
+	var easy := _fight("sabala", 0)
+	while easy.state == "play" and easy.seconds < 120.0:
+		_step(easy, {0: easy.autoplay(DT).fingers[0]})
+	_check(easy.state == "caught" and easy.reel.strain == 0.0, "an easy fish is landed without the reel too, only later")
+
+
+## Reeling in, the bar slows to a third.
+func _test_calm_bar() -> void:
+	var m := _fight("sabala", 0)
+	var was: float = m.speed()
+	for i in 60:
+		m.on_buttons = true
+		m.pad_second(Vector2.DOWN, true)
+		_step(m)
+	_check(absf(m.speed() / was - 0.3) < 0.03, "reeling in: the bar at a third (%.2f)" % (m.speed() / was))
+	for i in 120:
+		m.pad_second(Vector2.ZERO)
+		_step(m)
+	_check(m.speed() > was * 0.95, "let go: as fast as before")
+
+
+## Every way to turn it reaches every speed, and lets go.
 func _test_reel_inputs() -> void:
-	for how in ["thumb", "wheel", "stick", "keys"]:
+	for how in ["circles", "buttons", "slide", "wheel", "stick circles", "triggers", "stick slide", "keys"]:
 		for want in [70.0, 210.0, -70.0, -210.0]:
 			var fast: bool = absf(want) > 100.0
+			AccessSettings.reel_way = {"buttons": "buttons", "triggers": "buttons", "slide": "slide", "stick slide": "slide"}.get(how, "circles")
 			var m := _fight("sabala", 0)
+			var plan: Dictionary = m.reel_plan()
 			var y := 60.0
 			var total := 0.0
 			for i in 90:
+				var turned: float = want / 100.0 * TAU * i * DT
 				match how:
-					"thumb":
+					"circles":
+						_step(m, {1: (plan.thumb as Rect2).get_center() + Vector2.from_angle(turned) * 11.0})
+					"buttons":
+						var at: Vector2 = (plan["in" if want > 0.0 else "out"] as Rect2).get_center()
+						_step(m, {} if fast and i in [5, 6, 7, 8] else {1: at})
+					"slide":
 						y += want * DT
 						if absf(y - 60.0) > 50.0:
 							y = 60.0
@@ -319,7 +390,16 @@ func _test_reel_inputs() -> void:
 						if i % (6 if fast else 18) == 0:
 							m.wheel(signf(want))
 						_step(m)
-					"stick":
+					"stick circles":
+						m.on_buttons = true
+						m.pad_second(Vector2.from_angle(turned))
+						_step(m)
+					"triggers":
+						m.on_buttons = true
+						var pull := inverse_lerp(40.0, 260.0, absf(want))
+						m.pad_triggers(Vector2(pull, 0.0) if want < 0.0 else Vector2(0.0, pull))
+						_step(m)
+					"stick slide":
 						m.on_buttons = true
 						m.pad_second(Vector2(0, want / 260.0))
 						_step(m)
@@ -334,17 +414,36 @@ func _test_reel_inputs() -> void:
 			_step(m)
 			for i in 60:
 				m.pad_second(Vector2.ZERO)
+				m.pad_triggers(Vector2.ZERO)
 				_step(m)
 			_check(absf(m.reel.speed) < m.reel.num("still"), "%s let go: still within a second (%.0f)" % [how, m.reel.speed])
+	AccessSettings.reel_way = "circles"
+	# A circling thumb or stick that stops holds it still at once.
+	for how in ["thumb", "stick"]:
+		var m := _fight("sabala", 0)
+		for i in 90:
+			var at := Vector2.from_angle(2.1 * TAU * mini(i, 60) * DT)
+			if how == "thumb":
+				_step(m, {1: (m.reel_plan().thumb as Rect2).get_center() + at * 11.0})
+			else:
+				m.on_buttons = true
+				m.pad_second(at)
+				_step(m)
+		_check(absf(m.reel.speed) < m.reel.num("still"), "a resting %s holds it still (%.0f)" % [how, m.reel.speed])
+	# Hold to play spares the thumb its circles.
+	_pad.hold_to_play = true
+	_check(ReelView.way_now() == "buttons", "Hold to play: two buttons in place of circles")
+	_pad.hold_to_play = false
 
 
 func _test_reel_by_itself() -> void:
-	AccessSettings.auto_reel = true
+	AccessSettings.reel_way = "auto"
 	var m := _fight("tarukapa", 3)
 	while m.state == "play" and m.seconds < 120.0:
 		_step(m, {0: m.autoplay(DT).fingers[0]})
-	_check(m.state == "caught" and m.reel.right_time > 0.9 * m.reel.asked_time, "Automatic reel: it turns itself, and right (%.1f of %.1f s)" % [m.reel.right_time, m.reel.asked_time])
-	AccessSettings.auto_reel = false
+	_check(m.state == "caught" and m.reel.right_time > 0.9 * m.reel.asked_time, "By itself: it turns, and right (%.1f of %.1f s)" % [m.reel.right_time, m.reel.asked_time])
+	_check(not m.strip_takes(m.strip_rect().get_center(), 1), "and no finger is taken for it")
+	AccessSettings.reel_way = "circles"
 	_check(not m.reel_plays_itself(), "off: it's the player's")
 	AccessSettings.one_hand = true
 	_check(m.reel_plays_itself(), "One-hand play turns it too, on touch")
@@ -353,51 +452,81 @@ func _test_reel_by_itself() -> void:
 	AccessSettings.one_hand = false
 
 
-## The strip beside the box: a thumb on it, the wheel, and its side.
+## With a finger on the hook, circles work wherever the other thumb goes down.
+func _test_thumb_anywhere() -> void:
+	for way in ["circles", "buttons", "slide"]:
+		AccessSettings.reel_way = way
+		var m := _fight("sabala", 0)
+		var hook := Vector2(60, 90)
+		for i in 60:
+			_step(m, {0: hook, 1: Vector2(90, 30) + Vector2.from_angle(2.1 * TAU * i * DT) * 11.0} if i > 5 else {0: hook})
+		_check((m.reel.speed > 125.0) == (way == "circles") and absf(m.hook - 30.0) < 2.0, "%s in the box: %s (%.0f, %.1f)" % [way, "the reel's" if way == "circles" else "nothing", m.reel.speed, m.hook])
+	AccessSettings.reel_way = "circles"
+
+
+## The strip under the box on an upright screen: a thumb on it, the wheel.
 func _test_strip() -> void:
 	var stage := _stage(_fight("sabala", 0))
 	var strip := stage.strip_rect()
-	_check(strip.position.x >= stage.box_rect().end.x and strip.end.x <= stage.size.x and strip.size.x >= 22.0, "the strip is right of the box, on the screen, wide enough for a thumb (%s)" % strip)
+	_check(strip.position.y >= stage.box_rect().end.y and strip.end.y <= stage.size.y and strip.position.x >= 0.0 and strip.end.x <= stage.size.x and strip.size.y >= 58.0, "the reel is under the box, on the screen, with room for a thumb (%s)" % strip)
+	_check(absf(stage.box_rect().get_center().x - 90.0) <= 1.0 and stage.box_rect().size.x >= 110.0, "and the box in the middle (%s)" % stage.box_rect())
 	stage._intro_left = 0.0
-	var at := strip.get_center() - Vector2(0, 30)
-	stage._press(4, at, true)   # the second finger alone: no hook finger needed
+	var room: Rect2 = stage.mode.reel_plan().thumb
+	var mid := stage.box_rect().position + room.get_center()
+	stage._press(4, mid + Vector2(11, 0), true)   # the second finger alone: no hook finger needed
 	var hook: Vector2 = stage.mode._hand
-	for i in 20:
-		at.y += 2.0
-		stage._drag(4, at)
+	for i in 40:
+		stage._drag(4, mid + Vector2.from_angle(1.5 * TAU * i * DT) * 11.0)
 		stage._process(DT)
-	_check(stage.mode.reel.speed > 60.0 and stage.mode._hand == hook, "a thumb there turns the reel, and leaves the hook alone (%.0f)" % stage.mode.reel.speed)
-	stage._press(4, at, false)
+	_check(stage.mode.reel.speed > 60.0 and stage.mode._hand == hook, "a thumb circling there turns the reel, and leaves the hook alone (%.0f)" % stage.mode.reel.speed)
+	stage._press(3, stage.box_rect().position + Vector2(60, 90), true)
+	stage._drag(3, strip.get_center())   # the hook's finger may stray over the reel: it stays the hook's
+	stage._process(DT)
+	_check(stage.mode._hooks.has(3) and not stage.mode._thumbs.has(3) and stage._strip_fingers.keys() == [4], "a finger keeps what it went down on")
+	stage._press(3, strip.get_center(), false)
+	stage._press(4, mid, false)
 	for i in 90:
 		stage._process(DT)
 	var notch := InputEventMouseButton.new()
 	notch.button_index = MOUSE_BUTTON_WHEEL_UP
 	notch.pressed = true
 	_check(stage._wheel(notch) and stage.mode.reel.speed < 0.0, "a notch of the wheel up gives line")
-	AccessSettings.left_handed = true
-	stage._process(DT)
-	_check(stage.strip_rect().end.x <= stage.box_rect().position.x and stage.strip_rect().position.x >= 0.0, "Left-handed layout: it's on the left (%s)" % stage.strip_rect())
-	AccessSettings.left_handed = false
 	stage.queue_free()
 	var plain := _stage(FightCatalog.create("tap_tempo", SIDE))
 	_check(plain.strip_rect() == Rect2() and absf(plain.box_rect().get_center().x - 90.0) <= 1.0, "other games have none, and their box stays in the middle")
 	plain.queue_free()
-	# The second stick, through the stage.
+	# The stick on the reel's side, through the stage; the other one has the hook.
 	_pad.use("pad")
-	_pad.fake = {"stick1": Vector2.ZERO, "arrows": Vector2.ZERO, "second_keys": Vector2.ZERO, "stick2": Vector2(0, 0.3)}
-	var held := _stage(_fight("sabala", 0))
-	held._intro_left = 0.0
-	for i in 30:
-		held._process(DT)
-	_check(held.mode.reel.speed > 50.0 and absf(held.mode.hook) < 3.0, "the right stick turns the reel, not the hook (%.0f, %.1f)" % [held.mode.reel.speed, held.mode.hook])
+	for side in ["right", "left"]:
+		_pad.set_reel_side(side)
+		var n: int = _pad.reel_stick()
+		_check(n == (2 if side == "right" else 1), "reel on the %s: stick %d" % [side, n])
+		_pad.fake = {"stick%d" % (3 - n): Vector2.ZERO, "arrows": Vector2.ZERO, "second_keys": Vector2.ZERO, "triggers": Vector2.ZERO}
+		var held := _stage(_fight("sabala", 0))
+		held._intro_left = 0.0
+		for i in 60:
+			_pad.fake["stick%d" % n] = Vector2.from_angle(TAU * i * DT)
+			held._process(DT)
+		_check(held.mode.reel.speed > 50.0 and absf(held.mode.hook) < 3.0, "the %s stick turns the reel, not the hook (%.0f, %.1f)" % [side, held.mode.reel.speed, held.mode.hook])
+		held.queue_free()
 	_pad.fake = {}
+	_pad.set_reel_side("auto")
 	_pad.use("touch")
-	held.queue_free()
 
 
-## On the side of the hand that turns it, unless a setting says otherwise.
+func _wide_stage(m: FightMode) -> FightStage:
+	var stage := FightStage.new()
+	stage.size = Vector2(240, 200)
+	root.add_child(stage)
+	stage.beside = true
+	stage.play(m)
+	return stage
+
+
+## Beside the box it's on the side of the hand that turns it, unless a setting
+## says otherwise.
 func _test_strip_side() -> void:
-	var stage := _stage(_fight("sabala", 0))
+	var stage := _wide_stage(_fight("sabala", 0))
 	for c in [["touch", false], ["pad", false], ["mouse", true], ["keys", true]]:
 		_pad.use(c[0])
 		for handed in [false, true]:
@@ -413,10 +542,24 @@ func _test_strip_side() -> void:
 		_pad.set_reel_side("auto")
 	_pad.swap_sticks = true
 	_pad.use("pad")
-	_check(_pad.reel_left(), "Swap the sticks: the left stick turns it, so it's on the left")
+	_check(_pad.reel_left() and _pad.reel_stick() == 2, "Swap the sticks: the left stick turns it, so it's on the left")
 	_pad.swap_sticks = false
 	_pad.use("touch")
 	stage.queue_free()
+
+
+## Everything of the reel's fits its place, whatever the hand and the setting.
+func _test_reel_plan() -> void:
+	for r: Rect2 in [Rect2(0, 0, 168, 58), Rect2(0, 0, 168, 80), Rect2(0, 0, 38, 60), Rect2(0, 0, 38, 84), Rect2(0, 0, 66, 150), Rect2(0, 0, 80, 190)]:
+		for hand in [false, true]:
+			for touch in [false, true]:
+				var under := r.size.x > r.size.y
+				var plan := ReelView.plan(r, under, hand, touch)
+				var round := Rect2(plan.reel, Vector2.ZERO).grow(plan.radius + 6.0)
+				var parts := [round, plan.plate, plan.thumb, plan["in"], plan["out"], plan.track, plan.hint]
+				parts = parts.filter(func(p): return p == round or p == plan.plate or p.size.y >= ReelView.ROOM)
+				_check(parts.all(func(p): return r.grow(1.0).encloses(p)), "the reel's parts stay in %s (%s)" % [r, parts])
+				_check(not round.grow(-1.0).intersects(plan.plate) and not round.intersects(plan.thumb), "and apart in %s (%s)" % [r, parts])
 
 
 func _key(code: Key, down := true) -> InputEventKey:
@@ -558,8 +701,14 @@ func _test_screen() -> void:
 		if screen._fish[i].entry.id == "sanbi" and screen._key(screen._fish[i].entry) == "sanbi":
 			screen._index = i
 	screen.start()
+	screen._stage.mode.reel.strain = 2.0
 	await _play_out(screen)
-	_check(screen._dialog.visible and screen._stage.mode.state == "snapped", "Sanbi on a light rod snaps the line, and the card says so")
+	_check(screen._dialog.visible and screen._stage.mode.state == "snapped" and not screen._stage.mode.missing, "a strained line snaps, and has its card")
+	AccessSettings.reel_way = "auto"
+	screen._dialog._choose(0)
+	await _play_out(screen)
+	AccessSettings.reel_way = "circles"
+	_check(screen._dialog.visible and screen._stage.mode.state == "snapped" and screen._stage.mode.missing, "and so does a light rod, and the card says so")
 	screen._dialog._choose(1)
 	_check(str(screen._rod.weight) == "medium" and str(screen._rod.ball) == "pearl" and screen._rod_pick.selected == screen._rods.find(screen._rod), "Use that rod: a medium pearl rod, and the list shows it")
 	screen._pick_set(0)
@@ -581,8 +730,13 @@ func _play_out(screen: Node) -> void:
 		screen._process(DT)
 
 
+## One set at a time with its number after "reach" (0 to 3).
 func _print_reach() -> void:
+	var args := OS.get_cmdline_user_args()
+	var only: int = int(args[args.find("reach") + 1]) if args.size() > args.find("reach") + 1 else -1
 	for s in LineRules.sets().size():
+		if only >= 0 and s != only:
+			continue
 		var n := 0
 		for e in FishCatalog.entries():
 			n += 1 if _landed(str(e.id), s, 20) >= 10 else 0

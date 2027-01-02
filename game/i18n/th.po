@@ -1593,12 +1593,6 @@ msgstr "อัตโนมัติ"
 msgid "Automatic (%s)"
 msgstr "อัตโนมัติ (%s)"
 
-msgid "Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."
-msgstr ""
-
-msgid "Automatic reel"
-msgstr ""
-
 #, c-format
 msgid "Average payoff: %s"
 msgstr "รายได้เฉลี่ย: %s"
@@ -2405,6 +2399,9 @@ msgstr "ตอนกลางวัน"
 msgid "By elevator, or on foot along the Cliff Walk."
 msgstr "ขึ้นลิฟต์ หรือเดินไปตามทางเดินหน้าผา"
 
+msgid "By itself"
+msgstr ""
+
 msgid "by the campfire"
 msgstr "ข้างกองไฟ"
 
@@ -2795,6 +2792,9 @@ msgstr "วงที่ %d จาก %d · %s"
 #, c-format
 msgid "Circle %d of %d, %s to %s"
 msgstr "วงที่ %d จาก %d, %s ถึง %s"
+
+msgid "Circles"
+msgstr ""
 
 msgid "Clash!"
 msgstr "ชนกัน!"
@@ -5421,15 +5421,9 @@ msgstr "ให้ปลาไวต์ราวนดีหนึ่งตัว
 msgid "Give it a wide berth"
 msgstr "อ้อมไปให้ไกล"
 
-msgid "Give it line"
-msgstr ""
-
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "ให้ฟิงเกอร์เค้ก 10 ชิ้นแก่อิตาเนมาที่บ้านในซันบี"
-
-msgid "Give line, fast!"
-msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6528,6 +6522,9 @@ msgstr "มีเงินเท่าอเมทิสต์หนึ่งเ
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "มีเงินเท่าอความารีนหนึ่งเม็ด: 500 เพิร์ล"
 
+msgid "Hold it still"
+msgstr ""
+
 msgid "Hold longer!"
 msgstr "กดค้างนานกว่านี้!"
 
@@ -6540,9 +6537,6 @@ msgstr "จับไว้แน่นๆ"
 
 msgid "Hold still…"
 msgstr "อยู่นิ่งๆ…"
-
-msgid "Hold the reel still"
-msgstr ""
 
 msgid "Hold to gather the net"
 msgstr "กดค้างเพื่อรวบแห"
@@ -6758,6 +6752,10 @@ msgstr "ยกเลิกการนำเข้าแล้ว"
 msgid "Import save"
 msgstr "นำเข้าเซฟ"
 
+msgctxt "reel line in"
+msgid "In"
+msgstr ""
+
 #, c-format
 msgid "In %s."
 msgstr "ใน %s"
@@ -6821,7 +6819,7 @@ msgstr "ในทะเลทรายปลาหายาก: ตลาดท�
 msgid "In the net!"
 msgstr "ลงสวิง!"
 
-msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgid "In the new fishing fight, draw circles with your thumb anywhere, hold one of two buttons, or slide up and down. A controller's stick and triggers do the same."
 msgstr ""
 
 msgid "In town"
@@ -7344,7 +7342,7 @@ msgid "Keep your head down and walk"
 msgstr "ก้มหน้าเดินต่อไป"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Turn the reel the way its arrows go: one way reels the fish in, the other lets out line, and two brakes mean hold it still. Three arrows mean fast. Turned wrong, the line goes yellow, then red, then snaps. An easy fish lets you reel in as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -7616,6 +7614,15 @@ msgstr "ปล่อยคืน"
 
 msgid "Let it run..."
 msgstr "ปล่อยให้มันวิ่ง..."
+
+msgid "Let out"
+msgstr ""
+
+msgid "Let out line"
+msgstr ""
+
+msgid "Let out, fast!"
+msgstr ""
 
 #. data/road_events.json: soreno_sacks: a choice (a button)
 msgid "Let them be"
@@ -9414,6 +9421,10 @@ msgstr "โอ๊ย!"
 msgid "Ouch! Spiny!"
 msgstr "โอ๊ย! หนาม!"
 
+msgctxt "let line out"
+msgid "Out"
+msgstr ""
+
 #, c-format
 msgid "Out from %s and back"
 msgstr "ออกจาก%sแล้วกลับมา"
@@ -10326,6 +10337,9 @@ msgstr "ลดการกะพริบและการเคลื่อน
 msgid "Reef Slide"
 msgstr "สไลด์บนแนวปะการัง"
 
+msgid "Reel in"
+msgstr ""
+
 #. data/achievements.json: lucky_line.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in a treasure."
@@ -10339,15 +10353,12 @@ msgstr ""
 msgid "Reel in every kind of treasure."
 msgstr "ตกสมบัติให้ครบทุกชนิด"
 
-msgid "Reel in fast!"
-msgstr ""
-
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "ตกขยะขึ้นมา"
 
-msgid "Reel in slowly"
+msgid "Reel in, fast!"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -11896,6 +11907,9 @@ msgstr "ไกด์สไลด์"
 msgid "Slide the net"
 msgstr "เลื่อนสวิง"
 
+msgid "Slide up and down"
+msgstr ""
+
 #. data/fight_modes.json: depth_lane.hint
 #. data/magazine.json: the magazine guide, page "Fish games, part 2"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -12284,6 +12298,9 @@ msgstr "พักที่โรงเตี๊ยมแซฟไฟร์"
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "ค้างที่กองไฟของพวกเขาคืนนี้"
+
+msgid "Stay in the bar"
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
 msgid "Stay near the middle, so there's room on both sides. Then steer into the big one's mouth."
@@ -13384,6 +13401,9 @@ msgstr "เรือของกิลด์เอง กับลูกเร�
 msgid "The Half-Cruros"
 msgstr "พวกฮาล์ฟครูโร"
 
+msgid "The hand that turns the reel. Automatic: the left for a mouse, a trackpad and a keyboard, the right for touch and a controller, whose stick on that side turns it."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
 msgstr "ที่ยากคือครูโร อัลเดเมรี และเอนด์เลสบอยล์ ไม่มีเรือรวมไปครูโรหรืออัลเดเมรี"
@@ -13494,6 +13514,13 @@ msgstr "สายที่วางไว้ที่นี่ทิ้งไว
 
 msgid "The line snapped!"
 msgstr "สายขาด!"
+
+msgid "The line strained for too long. When it turns yellow, and then red, turn the reel the way its arrows go."
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the creak sound)
+msgid "The line strains!"
+msgstr ""
 
 msgid "The line's in"
 msgstr "กู้สายขึ้นมาแล้ว"
@@ -14625,6 +14652,9 @@ msgstr "หมุนปะการัง!"
 msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
 msgstr "หมุนไม้เสียบตามจังหวะ: แตะตอนที่วงมาบรรจบกับด้าม รักษาจังหวะให้เป๊ะแล้วจะมีเสียงฉ่าและไอน้ำ พลาดจังหวะเดียว ด้านนั้นจะไหม้"
 
+msgid "Turning the reel"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Weather, seasons and the hour"
 msgid "Twice the Hash fish, more Fihi, and easier fights. No Magatum."
 msgstr "ปลาแฮชเป็นสองเท่า ฟีฮีมากขึ้น และสู้ง่ายขึ้น ไม่มีมากาตุม"
@@ -14645,6 +14675,9 @@ msgstr "กระตุกเบาๆ"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Twitch, twitch, and stop. It always strikes when you hold still."
 msgstr "กระตุก กระตุก แล้วหยุด มันจะฉกตอนคุณอยู่นิ่งเสมอ"
+
+msgid "Two buttons"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -15168,6 +15201,9 @@ msgstr "จะทำอะไรต่อก็แล้วแต่คุณ"
 
 msgid "What's this?"
 msgstr "นี่คืออะไร?"
+
+msgid "Wheel"
+msgstr ""
 
 msgid "When"
 msgstr "เมื่อไร"

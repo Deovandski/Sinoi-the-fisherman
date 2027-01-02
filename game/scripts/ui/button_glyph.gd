@@ -160,21 +160,29 @@ static func for_button(button: int, in_style := "") -> Texture2D:
 	return tex(["button", button], in_style)
 
 
-## The glyph for the left (1) or right (2) side of a two-sided game (issue
-## #1059; Deovandski: "it's using a and R1 when it's supposed to be L1 and
-## R1"): finger 1's and finger 2's shoulder button when they have it, else the
-## first thing they're bound to; Q and E on keys until the player picks their own.
-static func _second_stick() -> Texture2D:
-	return named("stick2")[0]
-
-
-## What turns the new fishing fight's reel for `ask` (LineReel), from the
-## bottom up: the second stick, or S and W, with Shift for fast.
+## What turns the new fishing fight's reel for `ask` (LineReel): S and W, with
+## Shift for fast, a trigger, or the stick on its side.
 static func reel(ask: int) -> Array:
 	var pad := _pad()
-	if pad == null or not pad.reel_on_keys():
-		return [_second_stick()]
-	return [] if ask == LineReel.HOLD else reel_keys(ask < 0, absi(ask) == 2)
+	if pad != null and pad.reel_on_keys():
+		return [] if ask == LineReel.HOLD else reel_keys(ask < 0, absi(ask) == 2)
+	if ReelView.way_now() == "buttons":
+		return [] if ask == LineReel.HOLD else [reel_trigger(ask < 0)]
+	return [tex("lstick" if _reel_on_left_stick() else "rstick")]
+
+
+## The stick that has the hook there: the one on the other side.
+static func hook() -> Array:
+	return [tex("rstick" if _reel_on_left_stick() else "lstick")]
+
+
+static func _reel_on_left_stick() -> bool:
+	var pad := _pad()
+	return pad != null and pad.reel_left()
+
+
+static func reel_trigger(out: bool) -> Texture2D:
+	return tex(["axis", JOY_AXIS_TRIGGER_LEFT if out else JOY_AXIS_TRIGGER_RIGHT])
 
 
 ## W to give line (`up`) or S to pull it in, and the key for fast.
@@ -186,6 +194,10 @@ static func reel_keys(up: bool, fast: bool) -> Array:
 	return out
 
 
+## The glyph for the left (1) or right (2) side of a two-sided game (issue
+## #1059; Deovandski: "it's using a and R1 when it's supposed to be L1 and
+## R1"): finger 1's and finger 2's shoulder button when they have it, else the
+## first thing they're bound to; Q and E on keys until the player picks their own.
 static func for_side(n: int, in_style := "") -> Texture2D:
 	var pad := _pad()
 	if pad == null:

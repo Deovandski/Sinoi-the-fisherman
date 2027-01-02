@@ -179,6 +179,11 @@ def sfx_all(beats=BEATS):
     s["reel"] = clicks
     s["snap"] = mix(square(sweep(1800, 140, 0.25, 0.5), 0.25, 0.3) * fade(int(RATE * 0.25), 1.5),
                     noise(0.08, 5) * fade(int(RATE * 0.08)) * 0.6)
+    # A line under strain: a tight, grainy creak that climbs.
+    grain = np.zeros(int(RATE * 0.28))
+    for k in range(14):
+        grain += at(triangle(420 + k * 45, 0.016) * fade(int(RATE * 0.016)), k * 0.019, 0.28)
+    s["creak"] = mix(grain * 0.8, square(sweep(210, 330, 0.28), 0.28, 0.1) * fade(int(RATE * 0.28), 1) * 0.25)
     # Catch fanfare: a rising arpeggio.
     fan = np.zeros(int(RATE * 0.8))
     for k, m in enumerate([72, 76, 79, 84]):
