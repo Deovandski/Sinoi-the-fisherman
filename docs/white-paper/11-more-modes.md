@@ -320,7 +320,7 @@ From the mini game review of 2026-12-22 (section 5), approved by Deovandski ("go
 ## Open questions for Deovandski
 
 - ~~Which 5 to 8 to prototype first?~~ Deo: "Add all of it!" (#168); every one was built.
-- ~~Should some be **events outside the fight**?~~ The road's escapes became land games (#257); Knot Tying stays a fight section (Deovandski, 2026-12-12: "Keep it as a fight section as it fun").
+- ~~Should some be **events outside the fight**?~~ The road's escapes became land games (#257); Knot Tying stays a fight section (Deovandski, 2026-12-12: "Keep it as a fight section as it fun"), until the new fishing fight takes its place on the line (2027-01-02, [chapter 18](18-the-fishing-fight.md)).
 - ~~A two-finger version for others?~~ Settled game by game in the touch standard (chapter 14); a mouse or a controller plays the second finger (#520).
 
 ## Sources

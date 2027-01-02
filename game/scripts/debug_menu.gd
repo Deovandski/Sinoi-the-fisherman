@@ -206,6 +206,8 @@ func _performance() -> void:
 
 
 func _games() -> void:
+	# The new fight, before it's on any trip (Deovandski, 2027-01-02).
+	_column.add_child(_go(tr("New fishing fight"), "res://scenes/line_test.tscn"))
 	_column.add_child(_go(tr("Fish test"), "res://scenes/fish_test.tscn"))
 	# Fish games and land games, each tried on its own screen (issue #257).
 	_column.add_child(_go(tr("Fish games"), "res://scenes/touch_test.tscn"))

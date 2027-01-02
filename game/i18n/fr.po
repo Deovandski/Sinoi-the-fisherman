@@ -1114,6 +1114,9 @@ msgstr "Un White Roundie s'est hissé sur le rivage, venu tout droit de Whitelan
 msgid "A White Roundie is on the shore!"
 msgstr "Un White Roundie est sur le rivage !"
 
+msgid "A wider bobber or a better reel would help."
+msgstr ""
+
 #. data/road_events.json: brunto.title (an event on the road; kid friendly, plain words)
 msgid "A wild Brunto"
 msgstr "Un Brunto sauvage"
@@ -1461,6 +1464,9 @@ msgstr "À la prochaine vente"
 msgid "Any shore"
 msgstr "Tout rivage"
 
+msgid "Any way, in open water"
+msgstr ""
+
 #. data/achievements.json: all_weathers.name
 #. data/magazine.json: the magazine guide, page "More fishing achievements"
 msgid "Any Weather"
@@ -1611,6 +1617,9 @@ msgstr "De retour chez lui à %s, Sinoi dort gratuitement et se réveille plein 
 
 msgid "Back in the backpack."
 msgstr "De retour dans le sac."
+
+msgid "Back into the bar!"
+msgstr ""
 
 msgid "Back into the wave!"
 msgstr "Retourne dans la vague !"
@@ -1817,6 +1826,10 @@ msgstr "Dépose tes Pearls à la banque de Forway avant une longue route. Les ba
 
 msgid "Banked!"
 msgstr "À l’abri !"
+
+#, c-format
+msgid "Bar %d%%"
+msgstr ""
 
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
@@ -4031,6 +4044,9 @@ msgstr "Détendu !"
 msgid "Easier fights."
 msgstr "Combats plus faciles."
 
+msgid "Easier fish"
+msgstr ""
+
 #. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "Bras de l'Est"
@@ -4252,6 +4268,9 @@ msgstr "Tous les cœurs avec ces marchands sont remplis."
 
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "Chaque espèce de poisson que Sinoi a attrapée : combien, le plus gros, le meilleur, et une ligne sur chacune tirée de l'Univers."
+
+msgid "Every line, diagonals too"
+msgstr ""
 
 msgid "Every page is on the website too, as a PDF to print."
 msgstr "Toutes les pages sont aussi sur le site, en PDF à imprimer."
@@ -6825,6 +6844,10 @@ msgstr "Dans les habits de style égyptien de Sundeath."
 msgid "(in the backpack)"
 msgstr "(dans le sac)"
 
+#, c-format
+msgid "In the bar %d%% of the time"
+msgstr ""
+
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "Dans les livres, Sinoi était criblé de dettes. C’est devenu si grave que les usuriers ont emmené Itanema, sa propre fille, et que même Forway a cessé de l’aider. Il a eu de la chance : la reine Neferteri l’a aidé."
 
@@ -6994,6 +7017,12 @@ msgstr "Il gît dans les roseaux comme une bûche à dents. Les grand-mères de 
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "Elle vit dans les rochers sous le phare de Forway. Une fois qu’elle mord, impossible de la détacher."
 
+msgid "It ran on a diagonal. Only a heavy rod can follow."
+msgstr ""
+
+msgid "It ran sideways. Only a medium rod or a heavy one can follow."
+msgstr ""
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Il chante pour attirer sa proie au bord de l’eau. Chevauche la vague de son chant, puis garde son rythme."
@@ -7097,6 +7126,9 @@ msgstr "Il court ! Attends"
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "C'est la seule chose à laquelle il serve vraiment."
+
+msgid "It's turning!"
+msgstr ""
 
 msgid "Itanema"
 msgstr "Itanema"
@@ -7346,6 +7378,10 @@ msgstr "Garde le doigt sur l'anneau qui bouge. Pose le doigt sous la boîte : le
 msgid "Keep your head down and walk"
 msgstr "Tête baissée, et on marche"
 
+#. data/fight_modes.json: line_fight.hint
+msgid "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "How to win any fight"
 msgid "Keep your streak. Each fish landed in a row makes the next one bigger, better and worth more. One lost fish and it's back to zero."
 msgstr "Garde ta série. Chaque poisson à la suite rend le prochain plus gros, meilleur et plus cher. Un poisson perdu et tu repars de zéro."
@@ -7567,6 +7603,9 @@ msgstr "Légende ramenée"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s légendaire"
+
+msgid "Legends swim any way, in open water. Only a heavy sapphire rod can follow."
+msgstr ""
 
 #. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
 msgid "Lehuj"
@@ -8523,6 +8562,9 @@ msgstr "J’l’ai’jamais’vu’"
 
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "De nouvelles primes chaque jour, et chaque ambassade a les siennes."
+
+msgid "New fishing fight"
+msgstr ""
 
 #. data/city_points.json: services.styles.line (what a spot of the town is for, on its card in the city view)
 msgid "New looks for the buttons, floats and mini-games."
@@ -9695,6 +9737,9 @@ msgstr "Parfait"
 
 msgid "Perfect!"
 msgstr "Parfait !"
+
+msgid "Perfect: it never left the bar."
+msgstr ""
 
 msgid "Performance"
 msgstr "Performances"
@@ -12445,6 +12490,10 @@ msgstr "Droit !"
 msgid "Streak %d (best %d)"
 msgstr "Série %d (record %d)"
 
+#, c-format
+msgid "Strength %d"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Your first day in Sanbi". Keep every {name} as it is: the game puts a number there
 #, c-format
 msgid "Strike within the first second of a bite and the fight starts {quick}% further along."
@@ -12457,6 +12506,9 @@ msgstr "Caresse-le lentement"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
 msgstr "Caresse lentement le poisson le long du corps jusqu’à ce qu’il soit calme, puis donne un coup vers le haut pour l’attraper. Trop vite, et il file."
+
+msgid "Stronger fish"
+msgstr ""
 
 msgid "Stuck!"
 msgstr "Coincé !"
@@ -13543,6 +13595,10 @@ msgstr "La Boutique de gels nari"
 #. data/magazine.json: the magazine guide, page "Hash fish"
 msgid "The nearer to Hifuna, the more of them. Lukewarm Lake by Flatland, the Cruro swamps and the sea off Tastyleaf are good hunting. Storms and fog bring more. Fost Run at Waterfall has none at all."
 msgstr "Plus on est près de Hifuna, plus il y en a. Le Lac Tiède près de Flatland, les marais de Cruro et la mer au large de Tastyleaf sont de bons coins. Tempête et brouillard en amènent plus. Le Courant de Fost, à Waterfall, n’en a pas un seul."
+
+#. data/fight_modes.json: line_fight.name
+msgid "The new fishing fight"
+msgstr ""
 
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "Le prochain cœur vient tout juste de commencer. Vends du poisson ici pour le remplir."
@@ -14691,8 +14747,14 @@ msgstr "Tant que tu n'en achètes pas une autre, tu pêches avec ta vieille cann
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "Restes de poisson, ou poisson impropre à manger, moulus. Sanbi l'envoie à Gandew et Tolerideme pour leurs champs."
 
+msgid "Up and down"
+msgstr ""
+
 msgid "Up through the ice!"
 msgstr "Remonte par la glace !"
+
+msgid "Up, down and sideways"
+msgstr ""
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Upper Docks"
@@ -14711,6 +14773,9 @@ msgstr "Utiliser"
 
 msgid "Use it"
 msgstr "L’utiliser"
+
+msgid "Use that rod"
+msgstr ""
 
 msgid "Use this for accessibility, not to cheese the game! Otherwise you only have yourself to blame when you're bored"
 msgstr "Utilise ceci pour l’accessibilité, pas pour tricher ! Sinon, tu ne pourras t’en prendre qu’à toi-même quand tu t’ennuieras"
@@ -15689,6 +15754,9 @@ msgstr "Votre sauvegarde est de retour."
 
 msgid "Your rod"
 msgstr "Ta canne"
+
+msgid "Your rod can't follow!"
+msgstr ""
 
 msgid "Your shot!"
 msgstr "À toi de tirer !"

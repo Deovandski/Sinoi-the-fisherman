@@ -21,7 +21,7 @@ What it covers: when a feature is done, when a mini-game is done, what still goe
 
 A mini-game is done when its light is green: **Ready** ([chapter 04](04-fight-box-modes.md#ready-testing-needs-work-409)). Only Deovandski turns it green, after playing it.
 
-- **He plays the 29 fish games first,** a few at a time in Dev Mode, and says Ready or Needs work for each. The 32 land and craft games come after them.
+- **He plays the new fishing fight first** ([chapter 18](18-the-fishing-fight.md); since January 2, 2027 *(inferred)*). The 29 fish games leave the line for it, so each is judged once it's in its new home, a few at a time in Dev Mode, Ready or Needs work. The 32 land and craft games can be played any time.
 - **Ready locks it.** Its code and settings don't change again without his OK, and CI fails if they do.
 - **Needs work** comes with what's wrong. The game goes back to Testing once that's fixed.
 - On December 31, 2026, Shake Rub and Slide Guide are the two Ready games out of 61.
@@ -30,7 +30,7 @@ A mini-game is done when its light is green: **Ready** ([chapter 04](04-fight-bo
 
 The game is feature complete when everything in this list is in. **Anything not on it waits until after release,** unless Deovandski adds it. Fixing bugs and tuning go on all the time and don't need to be on the list *(inferred)*.
 
-Checked against the game on December 31, 2026: everything on the list is built except cloud saves.
+Checked against the game on January 2, 2027: everything on the list is built except cloud saves and the new fishing fight, which Deovandski added that day.
 
 | What goes in | State | More |
 | --- | --- | --- |
@@ -44,6 +44,7 @@ Checked against the game on December 31, 2026: everything on the list is built e
 | The remaining screen layouts: the market, the inn, barter, and the story, card and list screens | Built | [Chapter 16](16-controls-and-screens.md#build-order), step 6 |
 | Slingshot Cast, Weed Cut and Glow Spear played a controller's own way, and rumble | Built | [Chapter 16](16-controls-and-screens.md#build-order), step 7 |
 | Text that fits with Larger text on, in every language | Built. The tests check Larger text in German, Spanish, French and Italian; the other ten and English were checked by hand on December 31 | [Chapter 14](14-touch-standard.md#accessibility-610) |
+| The new fishing fight: one bar on vertical, horizontal and diagonal lines for every fish, gear that changes it, and new homes for the 29 fish games | **Left.** Approved January 2, 2027. Step one of six is built, in Dev Mode; the next waits for his playtest | [Chapter 18](18-the-fishing-fight.md) |
 | Cloud saves | **Left.** Nobody has started it; its open questions are on the ticket | [#730](https://github.com/Deovandski/Sinoi-the-fisherman/issues/730) |
 | The city view: walking through the town instead of picking from buttons | Built | [#1103](https://github.com/Deovandski/Sinoi-the-fisherman/issues/1103), [chapter 09](09-world-map.md#the-city-view) |
 | The Half-Cruro guild in Sanbi, its hearts and its boat | Built | [Chapter 09](09-world-map.md#the-half-cruro-guild) |

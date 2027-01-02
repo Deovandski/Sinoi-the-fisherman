@@ -23,6 +23,10 @@ Deovandski, 2026-12-06: "on the original repo owned by Deovandski, any changes p
 
 ## Hard rules
 
+- **The new fishing fight** (Deovandski, 2027-01-02: "1A, 2A, 3A, 4A, 5A, 6A, 7A, 8A, 9A. Approved!"; white paper chapter 18): one fight for every fish, a bar on vertical, horizontal and diagonal lines, built a step at a time. **Step one is in Dev Mode only** (Dev Mode › Games › New fishing fight, `scripts/line_test.gd`), and step two waits until he has played it.
+  - Its numbers are in `game/data/line_fight.json` (read by `LineRules`), the fight in `scripts/fight/modes/line_fight.gd`. A new plain fish needs its way to swim there (`fish`).
+  - Its entry in `fight_modes.json` says `"dev": true`, which keeps a game out of `FightCatalog.entries()` and out of every list and count of fish games (the Field guide, the stats, the magazine).
+  - None of the 29 fish games is deleted when it leaves the line: chapter 18 says where each one goes.
 - **Active play only:** no idle progress, no offline earnings, no energy timers, no gacha, no ads, no in-app purchases. Energy, if any, is spent and restored by playing, never by waiting real time.
 - **Seasons** (Deo, 2026-12-03, issue #154; replaces "no seasons"): the Vraki months are the seasons (`game/data/calendar.json`: Asa spring, Paulin summer, Moacir fall, Adrian winter), moved by the game's own days. The fishing backgrounds change with them (`bg_<spot>_<season>_<layer>`, summer is the plain set; `Seasons` in `scripts/map/seasons.gd`); the world map doesn't, but shows a season badge that opens the calendar. Seasons also change which fish bite (`fish.json` `seasons`) (issue #160); the weather follows them by itself (Vraki's shared weather, below).
 - **Day and night** (Deo, 2026-12-02; replaces "no day/night cycle"): the time of day changes which fish bite, and night brings harder ones (Hash variants, like Dave the Diver's night dives). The clock is the game's own, moved by playing (fishing, travelling), never by the real clock: it's the series' Time Keeper (issue #467; `TimeKeeper`, `game/data/time_keeper.json`, ported once from HusbandOutWorld), sixteen half timehunks, Monnalow sunset and Sunnalow sunrise; its watch is the series' own Time Keeper picture with the lit half timehunk drawn on top (issue #491; `python3 tools/time_keeper_art.py` makes `game/assets/lore/time_keeper_<radius>.png`); a timehunk is 40 s of waiting for bites and playing the fight box, and one energy bar (`trips.json` `clock`). The website shows the same Time Keeper in every page's footer (`site/time-keeper.js` and `.css`, the lore's, ported), following the visitor's own clock.
@@ -258,6 +262,7 @@ godot --headless --path game -s res://tests/test_fight_modes.gd
 godot --headless --path game -s res://tests/test_more_modes.gd
 godot --headless --path game -s res://tests/test_fish_fights.gd
 godot --headless --path game -s res://tests/test_review_fish_games.gd        # the fishing games of the 2026-12-22 review: the one rule each is about (issues #1023 to #1028)
+godot --headless --path game -s res://tests/test_line_fight.gd              # the new fishing fight, in Dev Mode: each fish and set of gear, every line met before it's landed, a line the rod can't follow snaps, the weighted hook with every input, its screen never touches the save (white paper chapter 18; -- reach: how many fish a steady player lands with each set)
 godot --headless --path game -s res://tests/test_fight_box.gd
 godot --headless --path game -s res://tests/test_fight_clock.gd              # a frozen frame moves the mini-games at most twice a normal frame (issue #449)
 godot --headless --path game -s res://tests/test_touch_standard.gd

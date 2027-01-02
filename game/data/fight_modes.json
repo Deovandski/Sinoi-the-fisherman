@@ -11,6 +11,7 @@
 		"The intro card's lesson (issue #1064) has its settings in lessons.json.",
 		"'land_only': a land game's own engine, which no fish plays (issue #733; Deovandski, 2026-12-13, approved the proposals: a game belongs on the line when the player feels a live fish, a pull to resist, a bite to time, a direction to read; on land when the challenge is Sinoi's body, his Egua, a tool of his trade or other people).",
 		"'land_only' since the review of 2026-12-22 (issue #1029): Coral Spiral, Scale Colours and Line Guard too, where no fish did anything; they run Fill the Lantern, Sort the Scales and Steep the Tea.",
+		"'dev': only in Dev Mode yet, and left out of every list of fish games (the new fishing fight, Deovandski, 2027-01-02; its numbers are in line_fight.json).",
 		"Crab Thieves, Current Crossing, Tap Tempo, River Run, Beat Notes, Reef Slide and Spinning Snag moved to land that way (#733): no fish section plays them; land games and craft games still do.",
 		"'copy_of': a land copy of a fish game (#733: land games stop borrowing fish engines): the same code, its own entry, so it's tuned, locked and listed apart. Settings kept per game (pad_play.json, access.json, hold_to_play.json) follow the original (FightCatalog.base()).",
 		"'ground': the box's colour behind a land engine instead of the water (#733), so it doesn't look like fishing; the seasons leave it alone, and a look's screen leans to it: to 'ground_lcd' on a pale LCD, to the ground itself on a glowing one.",
@@ -29,6 +30,15 @@
 		"winter": {"water": "2e1f45", "green_to": "c0cbdc", "green_amount": 0.9, "saturation": 0.55, "tint": "b55088", "tint_amount": 0.12}
 	}},
 	"modes": [
+		{
+			"id": "line_fight",
+			"name": "The new fishing fight",
+			"script": "res://scripts/fight/modes/line_fight.gd",
+			"dev": true,
+			"fingers": 1,
+			"kind": "follow",
+			"hint": "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+		},
 		{
 			"id": "slide_guide",
 			"name": "Slide Guide",

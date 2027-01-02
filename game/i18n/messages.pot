@@ -1226,6 +1226,10 @@ msgstr ""
 msgid "A White Roundie is on the shore!"
 msgstr ""
 
+#: scripts/line_test.gd
+msgid "A wider bobber or a better reel would help."
+msgstr ""
+
 #. data/road_events.json: brunto.title (an event on the road; kid friendly, plain words)
 msgid "A wild Brunto"
 msgstr ""
@@ -1405,6 +1409,7 @@ msgstr ""
 msgid "Adventurers and guards often ride the wagon too, so bandits bother it a little less."
 msgstr ""
 
+#: scripts/line_test.gd
 #: scripts/water_test.gd
 msgid "Again"
 msgstr ""
@@ -1613,6 +1618,10 @@ msgstr ""
 msgid "Any shore"
 msgstr ""
 
+#: scripts/fight/line_rules.gd
+msgid "Any way, in open water"
+msgstr ""
+
 #. data/achievements.json: all_weathers.name
 #. data/magazine.json: the magazine guide, page "More fishing achievements"
 msgid "Any Weather"
@@ -1776,6 +1785,7 @@ msgstr ""
 #: scripts/debug_menu.gd
 #: scripts/inns_test.gd
 #: scripts/journal_screen.gd
+#: scripts/line_test.gd
 #: scripts/market_screen.gd
 #: scripts/minigame_matrix.gd
 #: scripts/road_test.gd
@@ -1799,6 +1809,7 @@ msgstr ""
 #: scripts/achievements_screen.gd
 #: scripts/autoload/prompts.gd
 #: scripts/backpack/backpack_view.gd
+#: scripts/line_test.gd
 #: scripts/magazine_screen.gd
 #: scripts/ui/controls_panel.gd
 #: scripts/ui/sleep_menu.gd
@@ -1818,6 +1829,10 @@ msgstr ""
 
 #: scripts/ui/home_panel.gd
 msgid "Back in the backpack."
+msgstr ""
+
+#: scripts/fight/modes/line_fight.gd
+msgid "Back into the bar!"
 msgstr ""
 
 #: scripts/fight/modes/leap_hold.gd
@@ -2059,6 +2074,11 @@ msgstr ""
 
 #: scripts/fight/modes/down_and_back.gd
 msgid "Banked!"
+msgstr ""
+
+#: scripts/line_test.gd
+#, c-format
+msgid "Bar %d%%"
 msgstr ""
 
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
@@ -3010,6 +3030,7 @@ msgid "Caught %d  Lost %d"
 msgstr ""
 
 #: scripts/fish_test.gd
+#: scripts/line_test.gd
 #: scripts/trip_screen.gd
 #, c-format
 msgid "Caught %s!"
@@ -4590,6 +4611,10 @@ msgstr ""
 msgid "Easier fights."
 msgstr ""
 
+#: scripts/line_test.gd
+msgid "Easier fish"
+msgstr ""
+
 #. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr ""
@@ -4853,6 +4878,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
+msgstr ""
+
+#: scripts/fight/line_rules.gd
+msgid "Every line, diagonals too"
 msgstr ""
 
 #: scripts/magazine_screen.gd
@@ -7764,6 +7793,11 @@ msgstr ""
 msgid "(in the backpack)"
 msgstr ""
 
+#: scripts/line_test.gd
+#, c-format
+msgid "In the bar %d%% of the time"
+msgstr ""
+
 #: scripts/good_ending.gd
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr ""
@@ -7976,6 +8010,14 @@ msgstr ""
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr ""
 
+#: scripts/line_test.gd
+msgid "It ran on a diagonal. Only a heavy rod can follow."
+msgstr ""
+
+#: scripts/line_test.gd
+msgid "It ran sideways. Only a medium rod or a heavy one can follow."
+msgstr ""
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr ""
@@ -8106,6 +8148,10 @@ msgstr ""
 
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
+msgstr ""
+
+#: scripts/fight/modes/line_fight.gd
+msgid "It's turning!"
 msgstr ""
 
 #: scripts/play_map.gd
@@ -8397,6 +8443,10 @@ msgstr ""
 msgid "Keep your head down and walk"
 msgstr ""
 
+#. data/fight_modes.json: line_fight.hint
+msgid "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "How to win any fight"
 msgid "Keep your streak. Each fish landed in a row makes the next one bigger, better and worth more. One lost fish and it's back to zero."
 msgstr ""
@@ -8649,6 +8699,10 @@ msgstr ""
 #: scripts/fight/fish_catalog.gd
 #, c-format
 msgid "Legendary %s"
+msgstr ""
+
+#: scripts/line_test.gd
+msgid "Legends swim any way, in open water. Only a heavy sapphire rod can follow."
 msgstr ""
 
 #. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
@@ -9594,6 +9648,7 @@ msgstr ""
 #: scripts/calendar_screen.gd
 #: scripts/city/city_view.gd
 #: scripts/journey_screen.gd
+#: scripts/line_test.gd
 #: scripts/magazine_screen.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
@@ -9771,6 +9826,10 @@ msgstr ""
 
 #: scripts/ui/embassy_desk.gd
 msgid "New bounties every day, and every embassy posts its own."
+msgstr ""
+
+#: scripts/debug_menu.gd
+msgid "New fishing fight"
 msgstr ""
 
 #. data/city_points.json: services.styles.line (what a spot of the town is for, on its card in the city view)
@@ -11172,6 +11231,10 @@ msgstr ""
 msgid "Perfect!"
 msgstr ""
 
+#: scripts/line_test.gd
+msgid "Perfect: it never left the bar."
+msgstr ""
+
 #: scripts/debug_menu.gd
 #: scripts/ui/settings_panel.gd
 msgid "Performance"
@@ -12387,6 +12450,7 @@ msgid "%s gave Sinoi more time."
 msgstr ""
 
 #: scripts/fish_test.gd
+#: scripts/line_test.gd
 #, c-format
 msgid "%s got away%s"
 msgstr ""
@@ -13001,6 +13065,7 @@ msgstr ""
 #: scripts/autoload/prompts.gd
 #: scripts/calendar_screen.gd
 #: scripts/journey_screen.gd
+#: scripts/line_test.gd
 #: scripts/magazine_screen.gd
 #: scripts/play_map.gd
 #: scripts/trip_screen.gd
@@ -14378,6 +14443,11 @@ msgstr ""
 msgid "Streak %d (best %d)"
 msgstr ""
 
+#: scripts/line_test.gd
+#, c-format
+msgid "Strength %d"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Your first day in Sanbi". Keep every {name} as it is: the game puts a number there
 #, c-format
 msgid "Strike within the first second of a bite and the fight starts {quick}% further along."
@@ -14390,6 +14460,10 @@ msgstr ""
 #. data/fight_modes.json: hand_tickle.hint
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
+msgstr ""
+
+#: scripts/line_test.gd
+msgid "Stronger fish"
 msgstr ""
 
 #: scripts/fight/modes/reef_slide.gd
@@ -15526,6 +15600,7 @@ msgstr ""
 msgid "The line set here was left too long: the catch has rotted, only junk is left on it."
 msgstr ""
 
+#: scripts/line_test.gd
 #: scripts/trip_screen.gd
 msgid "The line snapped!"
 msgstr ""
@@ -15629,6 +15704,10 @@ msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Hash fish"
 msgid "The nearer to Hifuna, the more of them. Lukewarm Lake by Flatland, the Cruro swamps and the sea off Tastyleaf are good hunting. Storms and fog bring more. Fost Run at Waterfall has none at all."
+msgstr ""
+
+#. data/fight_modes.json: line_fight.name
+msgid "The new fishing fight"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -16956,8 +17035,16 @@ msgstr ""
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr ""
 
+#: scripts/fight/line_rules.gd
+msgid "Up and down"
+msgstr ""
+
 #: scripts/fight/modes/ice_jig.gd
 msgid "Up through the ice!"
+msgstr ""
+
+#: scripts/fight/line_rules.gd
+msgid "Up, down and sideways"
 msgstr ""
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
@@ -16978,6 +17065,10 @@ msgstr ""
 
 #: scripts/ui/timing_test_panel.gd
 msgid "Use it"
+msgstr ""
+
+#: scripts/line_test.gd
+msgid "Use that rod"
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
@@ -18085,6 +18176,10 @@ msgstr ""
 
 #: scripts/ui/explainers.gd
 msgid "Your rod"
+msgstr ""
+
+#: scripts/fight/modes/line_fight.gd
+msgid "Your rod can't follow!"
 msgstr ""
 
 #: scripts/fight/modes/stealball.gd
