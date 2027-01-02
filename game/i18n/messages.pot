@@ -1774,6 +1774,10 @@ msgstr ""
 msgid "Automatic (%s)"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Automatic reel"
+msgstr ""
+
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Average payoff: %s"
@@ -6227,8 +6231,16 @@ msgstr ""
 msgid "Give it a wide berth"
 msgstr ""
 
+#: scripts/fight/modes/line_fight.gd
+msgid "Give it line"
+msgstr ""
+
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
+msgstr ""
+
+#: scripts/fight/modes/line_fight.gd
+msgid "Give line, fast!"
 msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
@@ -7478,6 +7490,10 @@ msgstr ""
 msgid "Hold still…"
 msgstr ""
 
+#: scripts/fight/modes/line_fight.gd
+msgid "Hold the reel still"
+msgstr ""
+
 #: scripts/fight/modes/cast_net.gd
 msgid "Hold to gather the net"
 msgstr ""
@@ -7811,6 +7827,10 @@ msgstr ""
 msgid "In the net!"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgstr ""
+
 #: scripts/art/asset_catalog.gd
 #: scripts/inns_test.gd
 msgid "In town"
@@ -8011,11 +8031,11 @@ msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't 
 msgstr ""
 
 #: scripts/line_test.gd
-msgid "It ran on a diagonal. Only a heavy rod can follow."
+msgid "It ran on a diagonal. Only a medium rod or a heavy one can follow."
 msgstr ""
 
 #: scripts/line_test.gd
-msgid "It ran sideways. Only a medium rod or a heavy one can follow."
+msgid "It ran on the other diagonal. Only a heavy rod can follow."
 msgstr ""
 
 #. data/fish.json: rusiara.description
@@ -8444,7 +8464,7 @@ msgid "Keep your head down and walk"
 msgstr ""
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -11942,14 +11962,26 @@ msgstr ""
 msgid "Reel in a treasure."
 msgstr ""
 
+#: scripts/fight/modes/line_fight.gd
+msgid "Reel in as you like"
+msgstr ""
+
 #. data/achievements.json: every_treasure.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in every kind of treasure."
 msgstr ""
 
+#: scripts/fight/modes/line_fight.gd
+msgid "Reel in fast!"
+msgstr ""
+
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
+msgstr ""
+
+#: scripts/fight/modes/line_fight.gd
+msgid "Reel in slowly"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -13402,6 +13434,10 @@ msgstr ""
 
 #: scripts/ui/report_panel.gd
 msgid "Show what the game adds"
+msgstr ""
+
+#: scripts/fight/line_rules.gd
+msgid "Sideways and a diagonal too"
 msgstr ""
 
 #: scripts/city/city_view.gd
@@ -15782,6 +15818,11 @@ msgstr ""
 msgid "The reel is the cheap part. Start there."
 msgstr ""
 
+#: scripts/line_test.gd
+#, c-format
+msgid "The reel right %d%% of the time"
+msgstr ""
+
 #: scripts/fight/modes/territory_snip.gd
 msgid "The rival takes it"
 msgstr ""
@@ -16502,6 +16543,7 @@ msgstr ""
 msgid "Too dangerous for Sinoi. He'll never go there."
 msgstr ""
 
+#: scripts/fight/modes/line_fight.gd
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
 msgstr ""

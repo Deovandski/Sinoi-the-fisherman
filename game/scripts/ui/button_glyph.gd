@@ -164,6 +164,25 @@ static func for_button(button: int, in_style := "") -> Texture2D:
 ## #1059; Deovandski: "it's using a and R1 when it's supposed to be L1 and
 ## R1"): finger 1's and finger 2's shoulder button when they have it, else the
 ## first thing they're bound to; Q and E on keys until the player picks their own.
+static func _second_stick() -> Texture2D:
+	return named("stick2")[0]
+
+
+## What turns the new fishing fight's reel for `ask` (LineReel), from the
+## bottom up: the second stick, or S and W, with Shift for fast.
+static func reel(ask: int) -> Array:
+	var pad := _pad()
+	if pad == null or str(pad.kind) != "keys":
+		return [_second_stick()]
+	if ask == LineReel.HOLD:
+		return []
+	var out := [tex(KEY_W if ask < 0 else KEY_S)]
+	var fast := for_action("finger_2", "key")
+	if absi(ask) == 2 and fast != null:
+		out.append(fast)
+	return out
+
+
 static func for_side(n: int, in_style := "") -> Texture2D:
 	var pad := _pad()
 	if pad == null:

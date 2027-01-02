@@ -503,6 +503,57 @@ var hover_at := Vector2(-1.0, -1.0)
 var on_mouse := false
 
 
+## A strip of the game's own beside the box, for the other thumb (the new
+## fishing fight's reel, Deovandski, 2027-01-02): its width as a part of the
+## box's side, 0 for none. The stage makes the box that much narrower, lets a
+## finger play on the strip, and hands over the mouse's wheel (wheel()), the
+## second stick and its keys (pad_second()). Left-handed layout puts it left.
+func strip_part() -> float:
+	return 0.0
+
+
+const STRIP_GAP := 4.0
+
+
+## The strip in pad space (x past `side`, or under 0 on the left), `tall` more
+## than the box.
+func strip_rect(taller := 0.0) -> Rect2:
+	var wide := roundf(side * strip_part())
+	return Rect2(-STRIP_GAP - wide if left_handed() else side + STRIP_GAP, 0.0, wide, side + taller)
+
+
+## Whether `at` (pad space) is on the strip's side of the box's edge.
+func on_strip(at: Vector2) -> bool:
+	return strip_part() > 0.0 and (at.x < -STRIP_GAP / 2.0 if left_handed() else at.x > side + STRIP_GAP / 2.0)
+
+
+## Whether finger `index` went down on the strip, wherever it is now.
+func strip_finger(_index: int) -> bool:
+	return false
+
+
+## Draws the strip, `taller` than the box. `canvas` is moved to the box's corner.
+func draw_strip(_canvas: CanvasItem, _taller := 0.0) -> void:
+	pass
+
+
+## The mouse's wheel, in notches, down +.
+func wheel(_notches: float) -> void:
+	pass
+
+
+## The second stick, or the keys that stand in for it (`keys`; `fast` is the
+## second finger's key held too).
+func pad_second(_stick: Vector2, _keys := false, _fast := false) -> void:
+	pass
+
+
+## A game whose hand follows the mouse with no button pressed: the lesson
+## shows none.
+func hovers() -> bool:
+	return false
+
+
 ## The d-pad and the arrow keys on their own, apart from the stick, for a game
 ## where the stick says where the hand is and the arrows move it (the new
 ## fishing fight). Set by the stage while a controller or the keyboard plays.

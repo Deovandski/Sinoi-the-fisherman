@@ -214,7 +214,11 @@ func _caught() -> void:
 	_scene.locked = true
 	_scene.caught(FishCatalog.art(_key(f.entry), 16))
 	var how := tr("Perfect: it never left the bar.") if _stage.mode.perfect else tr("In the bar %d%% of the time") % roundi(_stage.mode.kept() * 100.0)
-	_card(tr("Caught %s!") % FishCatalog.display_name(f.entry), [how], tr("Stronger fish"), _step_fish.bind(1))
+	var lines := [how]
+	var reel: LineReel = _stage.mode.reel
+	if reel.asked_time > 0.0:
+		lines.append(tr("The reel right %d%% of the time") % roundi(100.0 * reel.right_time / reel.asked_time))
+	_card(tr("Caught %s!") % FishCatalog.display_name(f.entry), lines, tr("Stronger fish"), _step_fish.bind(1))
 
 
 func _lost() -> void:
@@ -231,7 +235,7 @@ func _lost() -> void:
 func _snap_words(need: String) -> String:
 	if need == "":
 		return tr("Legends swim any way, in open water. Only a heavy sapphire rod can follow.")
-	return tr("It ran sideways. Only a medium rod or a heavy one can follow.") if need == "medium" else tr("It ran on a diagonal. Only a heavy rod can follow.")
+	return tr("It ran on a diagonal. Only a medium rod or a heavy one can follow.") if need == "medium" else tr("It ran on the other diagonal. Only a heavy rod can follow.")
 
 
 func _card(title: String, lines: Array, other: String, does: Callable) -> void:

@@ -563,6 +563,14 @@ func arrows() -> Vector2:
 	return d.limit_length(1.0)
 
 
+## The keys that stand in for the second stick in a game that hears it on its
+## own (FightMode.pad_second(): the new fishing fight's reel): W up, S down.
+func second_keys() -> Vector2:
+	if fake.has("second_keys"):
+		return fake["second_keys"]
+	return Vector2(0.0, float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
+
+
 ## True while finger `n`'s button (or trigger, or key) is held.
 func finger_down(n: int) -> bool:
 	if fake.has("down%d" % n):

@@ -1593,6 +1593,9 @@ msgstr "自动"
 msgid "Automatic (%s)"
 msgstr "自动（%s）"
 
+msgid "Automatic reel"
+msgstr ""
+
 #, c-format
 msgid "Average payoff: %s"
 msgstr "平均收入：%s"
@@ -5415,9 +5418,15 @@ msgstr "给怀特朗迪一条鱼。"
 msgid "Give it a wide berth"
 msgstr "远远绕开"
 
+msgid "Give it line"
+msgstr ""
+
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "在桑比的家里，给伊塔内玛10个芬格蛋糕。"
+
+msgid "Give line, fast!"
+msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6529,6 +6538,9 @@ msgstr "抓紧了"
 msgid "Hold still…"
 msgstr "别动……"
 
+msgid "Hold the reel still"
+msgstr ""
+
 msgid "Hold to gather the net"
 msgstr "按住把网收拢"
 
@@ -6806,6 +6818,9 @@ msgstr "沙漠里鱼很稀罕：这里的市场每条鱼都多付 %d%%。"
 msgid "In the net!"
 msgstr "进网了！"
 
+msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgstr ""
+
 msgid "In town"
 msgstr "城里"
 
@@ -6965,10 +6980,10 @@ msgstr "它像一根长着牙的木头躺在芦苇里。弗里伊什的老奶奶
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "它住在福威灯塔下的岩石里。一旦咬住，就撬不下来。"
 
-msgid "It ran on a diagonal. Only a heavy rod can follow."
+msgid "It ran on a diagonal. Only a medium rod or a heavy one can follow."
 msgstr ""
 
-msgid "It ran sideways. Only a medium rod or a heavy one can follow."
+msgid "It ran on the other diagonal. Only a heavy rod can follow."
 msgstr ""
 
 #. data/fish.json: rusiara.description
@@ -7326,7 +7341,7 @@ msgid "Keep your head down and walk"
 msgstr "低头继续走"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -10301,15 +10316,24 @@ msgstr "礁石滑行"
 msgid "Reel in a treasure."
 msgstr "钓上来一件宝物。"
 
+msgid "Reel in as you like"
+msgstr ""
+
 #. data/achievements.json: every_treasure.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in every kind of treasure."
 msgstr "把每种宝物都钓上来。"
 
+msgid "Reel in fast!"
+msgstr ""
+
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "钓上来垃圾。"
+
+msgid "Reel in slowly"
+msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
@@ -11549,6 +11573,9 @@ msgstr "显示性能：%s"
 
 msgid "Show what the game adds"
 msgstr "显示游戏附加的内容"
+
+msgid "Sideways and a diagonal too"
+msgstr ""
 
 msgid "Sinoi"
 msgstr "西诺伊"
@@ -13599,6 +13626,10 @@ msgstr "真嘴会猛地合上并往下沉。假的只会张着嘴晃。"
 #. data/magazine.json: the magazine guide, page "Achievements: Money"
 msgid "The reel is the cheap part. Start there."
 msgstr "渔轮是便宜的部分。从它开始。"
+
+#, c-format
+msgid "The reel right %d%% of the time"
+msgstr ""
 
 msgid "The rival takes it"
 msgstr "对手赢了"
