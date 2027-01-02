@@ -41,7 +41,11 @@ jobs:
           # A landmark's name is a string of the game: the lists of strings follow it.
           python3 tools/game_pot.py
           python3 tools/game_i18n.py build
-          git add game
+          # The magazine guide (#1167) has pictures cut from the towns': without this the pull request's checks fail.
+          # The packages are pinned with their hashes, as in pages.yml.
+          pip install --quiet --require-hashes -r tools/requirements-ci.txt
+          python3 tools/sync_site.py
+          git add game site
           if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
       - name: One pull request with what changed
         if: steps.copy.outputs.changed == 'yes'

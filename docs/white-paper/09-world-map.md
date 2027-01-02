@@ -399,7 +399,7 @@ Deovandski, 2026-12-24: "They will hold the source of truth, and you will pull f
 | --- | --- |
 | [Vraki Atlas](https://github.com/Deovandski/vraki-atlas) | Each town's layout is drawn there. A script turns it into a picture and a list of spots. |
 | [HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld), `content/city-views/` | Keeps them for every project. A workflow copies new ones into one pull request. |
-| This game | `.github/workflows/city-views.yml` does the same: `tools/city_views.py` writes `game/data/city_views.json` and the pictures in `game/assets/placeholder/city/<type>/`, in one pull request. |
+| This game | `.github/workflows/city-views.yml` does the same: `tools/city_views.py` writes `game/data/city_views.json` and the pictures in `game/assets/placeholder/city/<type>/`, and `tools/sync_site.py` the magazine guide's pictures cut from them, in one pull request. |
 
 So a town is never changed here. The one file that is the game's own is `game/data/city_points.json`: which spot opens which screen, and the words on its card.
 
