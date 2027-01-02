@@ -2,6 +2,7 @@
 # After changing this file:
 #   uv pip compile --universal --python-version 3.12 --generate-hashes tools/requirements-ci.in -o tools/requirements-ci.txt
 # and read the diff before committing it.
+coverage    # how much of the Python in tools/ its tests and checks run, for the README's badge (tools/coverage.ini)
 fonttools   # tools/game_fonts.py: cuts the Noto fonts
 lxml        # tools/sync_site.py and the site checks
 pillow      # the pictures the tools write
