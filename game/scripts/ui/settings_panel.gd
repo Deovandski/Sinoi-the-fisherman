@@ -130,7 +130,7 @@ func show_group(id: String) -> void:
 			box.add_child(_access_row("calm", tr("Reduce flashing and motion"), tr("No strobing borders or flashes, and the world map opens without zooming.")))
 			box.add_child(_access_row("captions", tr("Sound cues on screen"), tr("Words at the bottom of the screen for sounds that matter: a bite, a snap, a miss.")))
 			box.add_child(_access_row("one_hand", tr("One-hand play"), tr("On a touch screen, the CPU plays the second finger in two-finger games.")))
-			if not bool(FightCatalog.entry("line_fight").get("dev", false)) or DevMode.on(_saves().data):   # only Dev Mode has that fight yet
+			if LineRules.offered(_saves().data):
 				box.add_child(_access_row("auto_reel", tr("Automatic reel"), tr("In the new fishing fight, the reel beside the box turns by itself.")))
 			box.add_child(_access_row("left_handed", tr("Left-handed layout"), tr("Sliders and side buttons in the mini-games move to the other side.")))
 			box.add_child(_access_row("large_text", tr("Larger text"), tr("Every text a size up, from the next screen on.")))

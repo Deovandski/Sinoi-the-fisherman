@@ -507,7 +507,7 @@ var on_mouse := false
 ## fishing fight's reel, Deovandski, 2027-01-02): its width as a part of the
 ## box's side, 0 for none. The stage makes the box that much narrower, lets a
 ## finger play on the strip, and hands over the mouse's wheel (wheel()), the
-## second stick and its keys (pad_second()). Left-handed layout puts it left.
+## second stick and its keys (pad_second()). strip_left() says which side.
 func strip_part() -> float:
 	return 0.0
 
@@ -515,16 +515,24 @@ func strip_part() -> float:
 const STRIP_GAP := 4.0
 
 
+## The side of the hand that turns it (PadInput.reel_left()): right for a thumb
+## and a controller, left for W and S.
+func strip_left() -> bool:
+	var tree := Engine.get_main_loop() as SceneTree
+	var pad := tree.root.get_node_or_null("PadInput") if tree != null else null
+	return pad.reel_left() if pad != null else left_handed()
+
+
 ## The strip in pad space (x past `side`, or under 0 on the left), `tall` more
 ## than the box.
 func strip_rect(taller := 0.0) -> Rect2:
 	var wide := roundf(side * strip_part())
-	return Rect2(-STRIP_GAP - wide if left_handed() else side + STRIP_GAP, 0.0, wide, side + taller)
+	return Rect2(-STRIP_GAP - wide if strip_left() else side + STRIP_GAP, 0.0, wide, side + taller)
 
 
 ## Whether `at` (pad space) is on the strip's side of the box's edge.
 func on_strip(at: Vector2) -> bool:
-	return strip_part() > 0.0 and (at.x < -STRIP_GAP / 2.0 if left_handed() else at.x > side + STRIP_GAP / 2.0)
+	return strip_part() > 0.0 and (at.x < -STRIP_GAP / 2.0 if strip_left() else at.x > side + STRIP_GAP / 2.0)
 
 
 ## Whether finger `index` went down on the strip, wherever it is now.
@@ -542,7 +550,7 @@ func wheel(_notches: float) -> void:
 	pass
 
 
-## The second stick, or the keys that stand in for it (`keys`; `fast` is the
+## The second stick, or the keys that stand in for it, which a mouse has too (`keys`; `fast` is the
 ## second finger's key held too).
 func pad_second(_stick: Vector2, _keys := false, _fast := false) -> void:
 	pass

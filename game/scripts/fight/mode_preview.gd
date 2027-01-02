@@ -20,6 +20,7 @@ var lesson: Lesson
 var _source: FightMode
 var _box_side := 120.0
 var _side := 0.0       # the picture the lesson was made for
+var _strip_left := false
 var _look := ""
 var _time := 0.0
 var _pad: Control      # the mode's picture, clipped to the pad
@@ -62,7 +63,7 @@ static func beside(mode: FightMode, side: float) -> Vector2:
 	if mode == null or mode.strip_part() <= 0.0:
 		return Vector2.ZERO
 	var room := FightMode.STRIP_GAP + roundf(side * mode.strip_part())
-	return Vector2(room, 0.0) if mode.left_handed() else Vector2(0.0, room)
+	return Vector2(room, 0.0) if mode.strip_left() else Vector2(0.0, room)
 
 
 ## The box's look (issue #576): its shader (or none) and its id, so the
@@ -87,6 +88,7 @@ func _make() -> void:
 	if _source == null or size.x < 8.0:
 		return
 	_side = floorf(size.x)
+	_strip_left = _source.strip_part() > 0.0 and _source.strip_left()
 	var loops := lesson.loops if lesson != null else 0
 	lesson = Lesson.new(_source, _side)
 	lesson.loops = maxi(lesson.loops, loops)
@@ -100,7 +102,7 @@ func taught() -> bool:
 func _process(delta: float) -> void:
 	if not is_visible_in_tree() or _source == null:
 		return
-	if lesson == null or floorf(size.x) != _side:
+	if lesson == null or floorf(size.x) != _side or _source.strip_part() > 0.0 and _source.strip_left() != _strip_left:
 		_make()
 		if lesson == null:
 			return

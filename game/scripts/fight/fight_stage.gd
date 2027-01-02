@@ -752,7 +752,7 @@ func _layout() -> void:
 	# A game with a strip of its own beside the box leaves it room.
 	var wide := size.x - 16.0
 	_strip = mode.strip_part() if mode != null else 0.0
-	_strip_left = _strip > 0.0 and mode.left_handed()
+	_strip_left = _strip > 0.0 and mode.strip_left()
 	if _strip > 0.0:
 		wide = (wide - FightMode.STRIP_GAP) / (1.0 + _strip)
 	if beside:
@@ -826,8 +826,8 @@ func _process(delta: float) -> void:
 			_overlay.queue_redraw()
 		return
 	_refresh_gap()
-	if _strip > 0.0 and mode.left_handed() != _strip_left:
-		_layout()   # Left-handed layout, changed in the paused menu
+	if _strip > 0.0 and mode.strip_left() != _strip_left:
+		_layout()   # another hand on it, or a setting changed in the paused menu
 	_tremor(delta)
 	if AccessSettings.high_contrast and _view.material is ShaderMaterial:
 		_update_contrast(_view.material)   # the colour that counts can change (#610)
@@ -987,6 +987,15 @@ func _pad_card() -> void:
 		_intro_left = 0.0
 
 
+## The strip's second stick, or its keys. A mouse has only the keys.
+func _pad_second(pad: Node) -> void:
+	if mode.strip_part() <= 0.0:
+		return
+	var keys: Vector2 = pad.second_keys()
+	var by_stick: Vector2 = pad.stick(2) if pad.uses_buttons() else Vector2.ZERO
+	mode.pad_second(keys if keys != Vector2.ZERO else by_stick, keys != Vector2.ZERO, pad.finger_down(2))
+
+
 ## One frame of the controller's virtual fingers: move each cursor by its
 ## stick, and press, drag or lift it with its button. A one-finger game
 ## takes either stick and any finger button.
@@ -1006,10 +1015,10 @@ func _pad_fingers(delta: float) -> void:
 		_cursor_down.clear()
 		_cursor.clear()
 		_release_buttons()
+		if mode.on_mouse and not pad.in_menu():
+			_pad_second(pad)   # W and S work beside the mouse or the trackpad too
 		return
-	if mode.strip_part() > 0.0:
-		var keys: Vector2 = pad.second_keys()
-		mode.pad_second(keys if keys != Vector2.ZERO else pad.stick(2), keys != Vector2.ZERO, pad.finger_down(2))
+	_pad_second(pad)
 	if not mode.pad_buttons().is_empty() or mode.pad_stick_only():
 		_pad_buttons(pad)
 		return
@@ -1353,16 +1362,10 @@ func _input(event: InputEvent) -> void:
 ## The mouse's wheel, or two fingers on a laptop's touchpad, for a game with a
 ## strip: true when the event was one.
 func _wheel(event: InputEvent) -> bool:
-	var notches := 0.0
-	if event is InputEventPanGesture:
-		notches = (event as InputEventPanGesture).delta.y
-	elif event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
-		if event.pressed:
-			var much := clampf(event.factor, 0.05, 3.0) if event.factor > 0.0 else 1.0
-			notches = much if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -much
-	else:
+	if not (event is InputEventPanGesture or event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]):
 		return false
-	if not held and _intro_left <= 0.0 and not switching():
+	var notches := PointerGuess.notches(event, OS.has_feature("web"))
+	if notches != 0.0 and not held and _intro_left <= 0.0 and not switching():
 		mode.wheel(notches)
 	return true
 
@@ -1934,7 +1937,7 @@ func _draw_overlay() -> void:
 	var now := Time.get_ticks_msec() / 1000.0
 	if _intro_left > 0.0:
 		var lay := _card_layout()
-		if _preview.size != lay.preview.size:   # another device in hand: a gap to show, or none (#1064)
+		if _preview.size != lay.preview.size or _preview.position != lay.preview.position:   # another device in hand: a gap to show, or none (#1064)
 			_preview.position = lay.preview.position
 			_preview.size = lay.preview.size
 		_overlay.draw_rect(card, Color(0.04, 0.09, 0.14, 0.95))

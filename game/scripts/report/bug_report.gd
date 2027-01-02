@@ -173,6 +173,7 @@ static func input_lines(pad: Node = null) -> Array[String]:
 	var style := str(pad.button_style)
 	lines.append("Last input: %s; button style %s%s" % [str(pad.kind), style, (" (%s)" % ButtonGlyph.detected()) if style == "auto" else ""])
 	lines.append("Swap sticks: %s; aim assist: %s; rumble: %s; hold to play: %s" % [_yes(bool(pad.swap_sticks)), _yes(bool(pad.aim_assist)), _yes(bool(pad.rumble)), _yes(bool(pad.hold_to_play))])
+	lines.append("Pointer: %s (found %s); reel side: %s" % [str(pad.pointer), str(pad.pointer_seen) if str(pad.pointer_seen) != "" else "nothing yet", str(pad.reel_side)])
 	var changed: Array[String] = []
 	for action in pad.DEFAULTS:
 		if pad.bindings.get(action, pad.DEFAULTS[action]) != pad.DEFAULTS[action]:

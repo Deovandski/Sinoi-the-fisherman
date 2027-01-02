@@ -87,7 +87,7 @@ func _init(source: FightMode, side: float) -> void:
 
 ## The same game, size and settings give the same plan.
 func _key() -> String:
-	return "%s|%d|%d|%s%s|%s%s%s" % [_source.id, int(_side), hash(_source.tuning), _source.hero != null, _source.prize != null, AccessSettings.generous, AccessSettings.left_handed, AccessSettings.one_hand or AccessSettings.auto_reel]
+	return "%s|%d|%d|%s%s|%s%s%s%s" % [_source.id, int(_side), hash(_source.tuning), _source.hero != null, _source.prize != null, AccessSettings.generous, AccessSettings.left_handed, AccessSettings.one_hand or AccessSettings.auto_reel, _source.strip_part() > 0.0 and _source.strip_left()]
 
 
 func ready() -> bool:

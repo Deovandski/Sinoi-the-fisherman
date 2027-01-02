@@ -1774,6 +1774,10 @@ msgstr ""
 msgid "Automatic (%s)"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."
+msgstr ""
+
 #: scripts/ui/settings_panel.gd
 msgid "Automatic reel"
 msgstr ""
@@ -8689,6 +8693,10 @@ msgstr ""
 msgid "Leave some fruit by the hole"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "Left"
+msgstr ""
+
 #: scripts/market_screen.gd
 #, c-format
 msgid "Left behind: %s"
@@ -9660,6 +9668,14 @@ msgstr ""
 #. data/competitions.json: mountain_lakes_cup.name (a fishing competition's name: plain words translated, a place's name written as the glossary does)
 #. data/magazine.json: the magazine guide, page "The fishing calendar"
 msgid "Mountain Lakes Cup"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Mouse"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Mouse or trackpad"
 msgstr ""
 
 #: scripts/achievements_screen.gd
@@ -10639,6 +10655,10 @@ msgstr ""
 
 #: scripts/ui/settings_panel.gd
 msgid "On a touch screen, the CPU plays the second finger in two-finger games."
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "On a trackpad, W and S turn the reel in the new fishing fight. Automatic guesses which one you have from the way you scroll."
 msgstr ""
 
 #: scripts/journey_screen.gd
@@ -12145,6 +12165,11 @@ msgstr ""
 msgid "Rides: very often"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgctxt "the side"
+msgid "Right"
+msgstr ""
+
 #: scripts/ui/time_keeper_panel.gd
 msgid "Right now it is"
 msgstr ""
@@ -13434,6 +13459,10 @@ msgstr ""
 
 #: scripts/ui/report_panel.gd
 msgid "Show what the game adds"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Side of the reel"
 msgstr ""
 
 #: scripts/fight/line_rules.gd
@@ -16733,6 +16762,10 @@ msgstr ""
 #: scripts/ui/quests_list.gd
 #, c-format
 msgid "Tracking %d of %d"
+msgstr ""
+
+#: scripts/ui/controls_panel.gd
+msgid "Trackpad"
 msgstr ""
 
 #: scripts/barter_screen.gd

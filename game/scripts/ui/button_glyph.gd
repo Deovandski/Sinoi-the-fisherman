@@ -172,14 +172,17 @@ static func _second_stick() -> Texture2D:
 ## bottom up: the second stick, or S and W, with Shift for fast.
 static func reel(ask: int) -> Array:
 	var pad := _pad()
-	if pad == null or str(pad.kind) != "keys":
+	if pad == null or not pad.reel_on_keys():
 		return [_second_stick()]
-	if ask == LineReel.HOLD:
-		return []
-	var out := [tex(KEY_W if ask < 0 else KEY_S)]
-	var fast := for_action("finger_2", "key")
-	if absi(ask) == 2 and fast != null:
-		out.append(fast)
+	return [] if ask == LineReel.HOLD else reel_keys(ask < 0, absi(ask) == 2)
+
+
+## W to give line (`up`) or S to pull it in, and the key for fast.
+static func reel_keys(up: bool, fast: bool) -> Array:
+	var out := [tex(KEY_W if up else KEY_S)]
+	var more := for_action("finger_2", "key") if fast else null
+	if more != null:
+		out.append(more)
 	return out
 
 

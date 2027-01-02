@@ -141,3 +141,9 @@ static func ways_text(ways: int) -> String:
 			return TranslationServer.translate("Every line, diagonals too")
 		_:
 			return TranslationServer.translate("Any way, in open water")
+
+
+## Whether the settings that are only about this fight are offered: while it's
+## in Dev Mode only, to a game that has Dev Mode unlocked.
+static func offered(save: Dictionary) -> bool:
+	return not bool(FightCatalog.entry("line_fight").get("dev", false)) or DevMode.on(save)

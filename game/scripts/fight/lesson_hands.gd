@@ -191,7 +191,30 @@ static func _draw_mouse(canvas: CanvasItem, mode: FightMode, hands: Array, strip
 	var x := strip.get_center().x
 	if in_band and mode.dpad():
 		x = strip.position.x + 8.0
-	mouse(canvas, Vector2(x, strip.get_center().y), left, right, 0.7 if in_band else 1.0, turn)
+	var at := Vector2(x, strip.get_center().y)
+	var pad := _pad()
+	var reel: Variant = mode.get("reel") if mode.strip_part() > 0.0 else null
+	if reel != null and pad != null and pad.reel_on_keys():
+		# W and S under the other hand, in place of the wheel.
+		at.x = roundf(x + mode.side * 0.2)
+		if pad.pointer_now() == "trackpad":
+			trackpad(canvas, at)
+		else:
+			mouse(canvas, at, left, right)
+		var list := ButtonGlyph.reel(reel.ask).map(func(t): return {"kind": "button", "button": -1, "tex": t, "lit": turn != 0.0})
+		var wide := mode.side * 0.5
+		draw_controls(canvas, Rect2(at.x - 12.0 - wide, strip.position.y, wide, strip.size.y), list)
+		return
+	mouse(canvas, at, left, right, 0.7 if in_band else 1.0, turn)
+
+
+## A small trackpad centred on `at`.
+static func trackpad(canvas: CanvasItem, at: Vector2) -> void:
+	var r := Rect2((at - Vector2(10.0, 7.0)).round(), Vector2(20.0, 14.0))
+	canvas.draw_rect(r.grow(1.0), PLATE)
+	canvas.draw_rect(r, Color("c0cbdc"))
+	canvas.draw_rect(Rect2(r.position + Vector2(1.0, 1.0), Vector2(18.0, 9.0)), TouchHelper.WHITE)
+	canvas.draw_rect(Rect2(r.position + Vector2(9.5, 10.0), Vector2(1.0, 4.0)), PLATE)
 
 
 ## A small mouse centred on `at`, its pressed buttons lit, and its wheel with an
