@@ -1593,12 +1593,6 @@ msgstr "자동"
 msgid "Automatic (%s)"
 msgstr "자동 (%s)"
 
-msgid "Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."
-msgstr ""
-
-msgid "Automatic reel"
-msgstr ""
-
 #, c-format
 msgid "Average payoff: %s"
 msgstr "평균 수입: %s"
@@ -2405,6 +2399,9 @@ msgstr "낮"
 msgid "By elevator, or on foot along the Cliff Walk."
 msgstr "승강기로, 또는 절벽 계단길을 걸어서."
 
+msgid "By itself"
+msgstr ""
+
 msgid "by the campfire"
 msgstr "모닥불 옆에서"
 
@@ -2795,6 +2792,9 @@ msgstr "원 %d / %d · %s"
 #, c-format
 msgid "Circle %d of %d, %s to %s"
 msgstr "원 %d / %d, %s → %s"
+
+msgid "Circles"
+msgstr ""
 
 msgid "Clash!"
 msgstr "충돌!"
@@ -5421,15 +5421,9 @@ msgstr "화이트 라운디에게 물고기를 주세요."
 msgid "Give it a wide berth"
 msgstr "멀찍이 돌아가기"
 
-msgid "Give it line"
-msgstr ""
-
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "산비의 집에서 이타네마에게 핑거 케이크 10개를 주세요."
-
-msgid "Give line, fast!"
-msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6528,6 +6522,9 @@ msgstr "애머시스트 하나만큼 모으세요: 50 펄."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "아쿠아마린 하나만큼 모으세요: 500 펄."
 
+msgid "Hold it still"
+msgstr ""
+
 msgid "Hold longer!"
 msgstr "더 길게 눌러!"
 
@@ -6540,9 +6537,6 @@ msgstr "꽉 잡기"
 
 msgid "Hold still…"
 msgstr "가만히…"
-
-msgid "Hold the reel still"
-msgstr ""
 
 msgid "Hold to gather the net"
 msgstr "길게 눌러 그물 모으기"
@@ -6758,6 +6752,10 @@ msgstr "가져오기를 취소했습니다."
 msgid "Import save"
 msgstr "세이브 가져오기"
 
+msgctxt "reel line in"
+msgid "In"
+msgstr ""
+
 #, c-format
 msgid "In %s."
 msgstr "%s에서."
@@ -6821,7 +6819,7 @@ msgstr "사막에선 물고기가 귀해요: 이곳 시장은 모든 물고기�
 msgid "In the net!"
 msgstr "그물에 들어왔다!"
 
-msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgid "In the new fishing fight, draw circles with your thumb anywhere, hold one of two buttons, or slide up and down. A controller's stick and triggers do the same."
 msgstr ""
 
 msgid "In town"
@@ -7344,7 +7342,7 @@ msgid "Keep your head down and walk"
 msgstr "고개 숙이고 걷기"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Turn the reel the way its arrows go: one way reels the fish in, the other lets out line, and two brakes mean hold it still. Three arrows mean fast. Turned wrong, the line goes yellow, then red, then snaps. An easy fish lets you reel in as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -7616,6 +7614,15 @@ msgstr "돌려보내기"
 
 msgid "Let it run..."
 msgstr "달리게 둬요..."
+
+msgid "Let out"
+msgstr ""
+
+msgid "Let out line"
+msgstr ""
+
+msgid "Let out, fast!"
+msgstr ""
 
 #. data/road_events.json: soreno_sacks: a choice (a button)
 msgid "Let them be"
@@ -9414,6 +9421,10 @@ msgstr "아야!"
 msgid "Ouch! Spiny!"
 msgstr "아야! 가시!"
 
+msgctxt "let line out"
+msgid "Out"
+msgstr ""
+
 #, c-format
 msgid "Out from %s and back"
 msgstr "%s에서 나갔다 돌아옴"
@@ -10326,6 +10337,9 @@ msgstr "깜빡임과 움직임 줄이기"
 msgid "Reef Slide"
 msgstr "리프 슬라이드"
 
+msgid "Reel in"
+msgstr ""
+
 #. data/achievements.json: lucky_line.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in a treasure."
@@ -10339,15 +10353,12 @@ msgstr ""
 msgid "Reel in every kind of treasure."
 msgstr "모든 종류의 보물을 낚아 올리세요."
 
-msgid "Reel in fast!"
-msgstr ""
-
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "잡동사니를 낚아 올리세요."
 
-msgid "Reel in slowly"
+msgid "Reel in, fast!"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -11896,6 +11907,9 @@ msgstr "슬라이드 가이드"
 msgid "Slide the net"
 msgstr "뜰채를 밀어"
 
+msgid "Slide up and down"
+msgstr ""
+
 #. data/fight_modes.json: depth_lane.hint
 #. data/magazine.json: the magazine guide, page "Fish games, part 2"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -12284,6 +12298,9 @@ msgstr "사파이어 여관에 묵으세요."
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "오늘 밤 그들의 모닥불에서 묵기"
+
+msgid "Stay in the bar"
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
 msgid "Stay near the middle, so there's room on both sides. Then steer into the big one's mouth."
@@ -13384,6 +13401,9 @@ msgstr "늪이 길을 내주는 선원들이 모는 길드의 배예요."
 msgid "The Half-Cruros"
 msgstr "하프 크루로들"
 
+msgid "The hand that turns the reel. Automatic: the left for a mouse, a trackpad and a keyboard, the right for touch and a controller, whose stick on that side turns it."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
 msgstr "어려운 곳은 크루로, 알데메리, 엔들리스보일이에요. 크루로와 알데메리로는 합승 배가 안 가요."
@@ -13494,6 +13514,13 @@ msgstr "여기 놓은 주낙을 너무 오래 두었다: 잡힌 건 썩고 쓰�
 
 msgid "The line snapped!"
 msgstr "주낙이 끊어졌다!"
+
+msgid "The line strained for too long. When it turns yellow, and then red, turn the reel the way its arrows go."
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the creak sound)
+msgid "The line strains!"
+msgstr ""
 
 msgid "The line's in"
 msgstr "주낙을 다 걷었다"
@@ -14625,6 +14652,9 @@ msgstr "산호를 돌려요!"
 msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
 msgstr "박자에 맞춰 꼬챙이를 돌려요: 고리가 손잡이에 닿으면 톡. 완벽한 리듬이면 지글지글 김이 나요. 박자를 놓치면 그쪽 면이 타요."
 
+msgid "Turning the reel"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Weather, seasons and the hour"
 msgid "Twice the Hash fish, more Fihi, and easier fights. No Magatum."
 msgstr "해시 물고기가 두 배, 피히도 늘고 싸움은 쉬워져요. 마가툼은 없어요."
@@ -14645,6 +14675,9 @@ msgstr "살짝 흔들어"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Twitch, twitch, and stop. It always strikes when you hold still."
 msgstr "까딱, 까딱, 멈춤. 늘 가만히 있을 때 덮쳐요."
+
+msgid "Two buttons"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -15168,6 +15201,9 @@ msgstr "다음에 뭘 할지는 당신 마음이에요."
 
 msgid "What's this?"
 msgstr "이게 뭐예요?"
+
+msgid "Wheel"
+msgstr ""
 
 msgid "When"
 msgstr "언제"

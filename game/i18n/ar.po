@@ -1613,12 +1613,6 @@ msgstr "تلقائي"
 msgid "Automatic (%s)"
 msgstr "تلقائي (%s)"
 
-msgid "Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."
-msgstr ""
-
-msgid "Automatic reel"
-msgstr ""
-
 #, c-format
 msgid "Average payoff: %s"
 msgstr "متوسط العائد: %s"
@@ -2435,6 +2429,9 @@ msgstr "نهارًا"
 msgid "By elevator, or on foot along the Cliff Walk."
 msgstr "بالمصعد، أو سيرًا على ممشى الجرف."
 
+msgid "By itself"
+msgstr ""
+
 msgid "by the campfire"
 msgstr "بجانب نار المخيّم"
 
@@ -2825,6 +2822,9 @@ msgstr "الدائرة %d من %d · %s"
 #, c-format
 msgid "Circle %d of %d, %s to %s"
 msgstr "الدائرة %d من %d، من %s إلى %s"
+
+msgid "Circles"
+msgstr ""
 
 msgid "Clash!"
 msgstr "تصادم!"
@@ -5646,15 +5646,9 @@ msgstr "أعطِ وايت راوندي سمكة."
 msgid "Give it a wide berth"
 msgstr "ابتعد عنه كثيرًا"
 
-msgid "Give it line"
-msgstr ""
-
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "أعطِ إيتانيما 10 من فينغر كيك في البيت في سانبي."
-
-msgid "Give line, fast!"
-msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6788,6 +6782,9 @@ msgstr "امتلك ما يساوي أميثيست واحدًا: 50 بيرل."
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "امتلك ما يساوي أكوامارين واحدًا: 500 بيرل."
 
+msgid "Hold it still"
+msgstr ""
+
 msgid "Hold longer!"
 msgstr "اضغط مدة أطول!"
 
@@ -6800,9 +6797,6 @@ msgstr "تمسّك جيدًا"
 
 msgid "Hold still…"
 msgstr "اثبت…"
-
-msgid "Hold the reel still"
-msgstr ""
 
 msgid "Hold to gather the net"
 msgstr "اضغط مطولًا لتجمع الشبكة"
@@ -7018,6 +7012,10 @@ msgstr "أُلغي الاستيراد."
 msgid "Import save"
 msgstr "استيراد الحفظ"
 
+msgctxt "reel line in"
+msgid "In"
+msgstr ""
+
 #, c-format
 msgid "In %s."
 msgstr "في %s."
@@ -7081,7 +7079,7 @@ msgstr "في الصحراء السمك نادر: يدفع سوقها %d%% أكث
 msgid "In the net!"
 msgstr "في الشبكة!"
 
-msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgid "In the new fishing fight, draw circles with your thumb anywhere, hold one of two buttons, or slide up and down. A controller's stick and triggers do the same."
 msgstr ""
 
 msgid "In town"
@@ -7609,7 +7607,7 @@ msgid "Keep your head down and walk"
 msgstr "طأطئ رأسك وامشِ"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Turn the reel the way its arrows go: one way reels the fish in, the other lets out line, and two brakes mean hold it still. Three arrows mean fast. Turned wrong, the line goes yellow, then red, then snaps. An easy fish lets you reel in as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -7881,6 +7879,15 @@ msgstr "أعِدها"
 
 msgid "Let it run..."
 msgstr "دعها تجري..."
+
+msgid "Let out"
+msgstr ""
+
+msgid "Let out line"
+msgstr ""
+
+msgid "Let out, fast!"
+msgstr ""
 
 #. data/road_events.json: soreno_sacks: a choice (a button)
 msgid "Let them be"
@@ -9699,6 +9706,10 @@ msgstr "آخ!"
 msgid "Ouch! Spiny!"
 msgstr "آخ! شائكة!"
 
+msgctxt "let line out"
+msgid "Out"
+msgstr ""
+
 #, c-format
 msgid "Out from %s and back"
 msgstr "من %s ثم العودة إليها"
@@ -10621,6 +10632,9 @@ msgstr "تقليل الوميض والحركة"
 msgid "Reef Slide"
 msgstr "انزلاق الشعاب"
 
+msgid "Reel in"
+msgstr ""
+
 #. data/achievements.json: lucky_line.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in a treasure."
@@ -10634,15 +10648,12 @@ msgstr ""
 msgid "Reel in every kind of treasure."
 msgstr "اسحب كل أنواع الكنوز."
 
-msgid "Reel in fast!"
-msgstr ""
-
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "اسحب خردة."
 
-msgid "Reel in slowly"
+msgid "Reel in, fast!"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -12226,6 +12237,9 @@ msgstr "دليل الانزلاق"
 msgid "Slide the net"
 msgstr "حرّك الشبكة"
 
+msgid "Slide up and down"
+msgstr ""
+
 #. data/fight_modes.json: depth_lane.hint
 #. data/magazine.json: the magazine guide, page "Fish games, part 2"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -12619,6 +12633,9 @@ msgstr "أقِم في نُزُل السافاير."
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "ابقَ عند نارهم الليلة"
+
+msgid "Stay in the bar"
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
 msgid "Stay near the middle, so there's room on both sides. Then steer into the big one's mouth."
@@ -13719,6 +13736,9 @@ msgstr "مركب النقابة الخاص، بطاقم يدعه المستنق�
 msgid "The Half-Cruros"
 msgstr "الهاف كرورو"
 
+msgid "The hand that turns the reel. Automatic: the left for a mouse, a trackpad and a keyboard, the right for touch and a controller, whose stick on that side turns it."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
 msgstr "الصعبة هي كرورو وألديميري وإندلس بويل. لا قارب مشترك يذهب إلى كرورو أو ألديميري."
@@ -13829,6 +13849,13 @@ msgstr "تُرك الخيط المنصوب هنا طويلًا جدًا: فسد 
 
 msgid "The line snapped!"
 msgstr "انقطع الخيط!"
+
+msgid "The line strained for too long. When it turns yellow, and then red, turn the reel the way its arrows go."
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the creak sound)
+msgid "The line strains!"
+msgstr ""
 
 msgid "The line's in"
 msgstr "سُحب الخيط"
@@ -14965,6 +14992,9 @@ msgstr "أدِر المرجان!"
 msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
 msgstr "أدِر السيخ مع الإيقاع: انقر حين تلتقي الحلقة بالمقبض. حافظ على إيقاع مثالي فيُطشطش ويتصاعد البخار. وإن فوّتّ نبضة احترق ذلك الجانب."
 
+msgid "Turning the reel"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Weather, seasons and the hour"
 msgid "Twice the Hash fish, more Fihi, and easier fights. No Magatum."
 msgstr "ضعف أسماك الهاش، وفيهي أكثر، ومعارك أسهل. لا ماغاتوم."
@@ -14985,6 +15015,9 @@ msgstr "هزّه قليلًا"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Twitch, twitch, and stop. It always strikes when you hold still."
 msgstr "نفضة، نفضة، ثم توقّف. تهاجم دائمًا حين تثبت."
+
+msgid "Two buttons"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -15518,6 +15551,9 @@ msgstr "ما سيأتي بعد ذلك يعود إليك."
 
 msgid "What's this?"
 msgstr "ما هذا؟"
+
+msgid "Wheel"
+msgstr ""
 
 msgid "When"
 msgstr "متى"

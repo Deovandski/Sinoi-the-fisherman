@@ -1593,12 +1593,6 @@ msgstr "自动"
 msgid "Automatic (%s)"
 msgstr "自动（%s）"
 
-msgid "Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."
-msgstr ""
-
-msgid "Automatic reel"
-msgstr ""
-
 #, c-format
 msgid "Average payoff: %s"
 msgstr "平均收入：%s"
@@ -2405,6 +2399,9 @@ msgstr "白天"
 msgid "By elevator, or on foot along the Cliff Walk."
 msgstr "坐升降梯，或沿悬崖步道走。"
 
+msgid "By itself"
+msgstr ""
+
 msgid "by the campfire"
 msgstr "在篝火旁"
 
@@ -2795,6 +2792,9 @@ msgstr "第 %d / %d 个圆圈 · %s"
 #, c-format
 msgid "Circle %d of %d, %s to %s"
 msgstr "第 %d / %d 个圆圈，%s到%s"
+
+msgid "Circles"
+msgstr ""
 
 msgid "Clash!"
 msgstr "相撞！"
@@ -5421,15 +5421,9 @@ msgstr "给怀特朗迪一条鱼。"
 msgid "Give it a wide berth"
 msgstr "远远绕开"
 
-msgid "Give it line"
-msgstr ""
-
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
 msgstr "在桑比的家里，给伊塔内玛10个芬格蛋糕。"
-
-msgid "Give line, fast!"
-msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
 msgid "Give the gift to Itanema"
@@ -6528,6 +6522,9 @@ msgstr "攒够一个阿米西斯特的钱：50 珀尔。"
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr "攒够一个阿夸马林的钱：500 珀尔。"
 
+msgid "Hold it still"
+msgstr ""
+
 msgid "Hold longer!"
 msgstr "再按久一点！"
 
@@ -6540,9 +6537,6 @@ msgstr "抓紧了"
 
 msgid "Hold still…"
 msgstr "别动……"
-
-msgid "Hold the reel still"
-msgstr ""
 
 msgid "Hold to gather the net"
 msgstr "按住把网收拢"
@@ -6758,6 +6752,10 @@ msgstr "已取消导入。"
 msgid "Import save"
 msgstr "导入存档"
 
+msgctxt "reel line in"
+msgid "In"
+msgstr ""
+
 #, c-format
 msgid "In %s."
 msgstr "在%s。"
@@ -6821,7 +6819,7 @@ msgstr "沙漠里鱼很稀罕：这里的市场每条鱼都多付 %d%%。"
 msgid "In the net!"
 msgstr "进网了！"
 
-msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgid "In the new fishing fight, draw circles with your thumb anywhere, hold one of two buttons, or slide up and down. A controller's stick and triggers do the same."
 msgstr ""
 
 msgid "In town"
@@ -7344,7 +7342,7 @@ msgid "Keep your head down and walk"
 msgstr "低头继续走"
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Turn the reel the way its arrows go: one way reels the fish in, the other lets out line, and two brakes mean hold it still. Three arrows mean fast. Turned wrong, the line goes yellow, then red, then snaps. An easy fish lets you reel in as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -7616,6 +7614,15 @@ msgstr "放它回去"
 
 msgid "Let it run..."
 msgstr "让它跑一会儿……"
+
+msgid "Let out"
+msgstr ""
+
+msgid "Let out line"
+msgstr ""
+
+msgid "Let out, fast!"
+msgstr ""
 
 #. data/road_events.json: soreno_sacks: a choice (a button)
 msgid "Let them be"
@@ -9414,6 +9421,10 @@ msgstr "哎哟！"
 msgid "Ouch! Spiny!"
 msgstr "哎哟！有刺！"
 
+msgctxt "let line out"
+msgid "Out"
+msgstr ""
+
 #, c-format
 msgid "Out from %s and back"
 msgstr "从%s出发又回来"
@@ -10326,6 +10337,9 @@ msgstr "减少闪烁和动态效果"
 msgid "Reef Slide"
 msgstr "礁石滑行"
 
+msgid "Reel in"
+msgstr ""
+
 #. data/achievements.json: lucky_line.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in a treasure."
@@ -10339,15 +10353,12 @@ msgstr ""
 msgid "Reel in every kind of treasure."
 msgstr "把每种宝物都钓上来。"
 
-msgid "Reel in fast!"
-msgstr ""
-
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr "钓上来垃圾。"
 
-msgid "Reel in slowly"
+msgid "Reel in, fast!"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -11896,6 +11907,9 @@ msgstr "滑动引导"
 msgid "Slide the net"
 msgstr "滑动抄网"
 
+msgid "Slide up and down"
+msgstr ""
+
 #. data/fight_modes.json: depth_lane.hint
 #. data/magazine.json: the magazine guide, page "Fish games, part 2"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -12284,6 +12298,9 @@ msgstr "入住一次萨菲尔旅店。"
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
 msgstr "今晚留在他们的篝火旁"
+
+msgid "Stay in the bar"
+msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
 msgid "Stay near the middle, so there's room on both sides. Then steer into the big one's mouth."
@@ -13384,6 +13401,9 @@ msgstr "公会自己的船，船员是沼泽肯放行的人。"
 msgid "The Half-Cruros"
 msgstr "哈夫·克鲁罗们"
 
+msgid "The hand that turns the reel. Automatic: the left for a mouse, a trackpad and a keyboard, the right for touch and a controller, whose stick on that side turns it."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
 msgstr "难的是克鲁罗、阿尔德梅里和恩德莱斯博伊尔。没有共享船去克鲁罗或阿尔德梅里。"
@@ -13494,6 +13514,13 @@ msgstr "这里的延绳放得太久：渔获烂了，只剩垃圾。"
 
 msgid "The line snapped!"
 msgstr "延绳断了！"
+
+msgid "The line strained for too long. When it turns yellow, and then red, turn the reel the way its arrows go."
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the creak sound)
+msgid "The line strains!"
+msgstr ""
 
 msgid "The line's in"
 msgstr "延绳收上来了"
@@ -14625,6 +14652,9 @@ msgstr "转动珊瑚！"
 msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
 msgstr "跟着节拍转烤叉：圈碰到把手时就点。节奏完美就会滋滋作响、冒出蒸汽。漏一拍，那一面就烤焦。"
 
+msgid "Turning the reel"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Weather, seasons and the hour"
 msgid "Twice the Hash fish, more Fihi, and easier fights. No Magatum."
 msgstr "哈什鱼翻倍，菲希更多，搏斗也更容易。没有马加图姆。"
@@ -14645,6 +14675,9 @@ msgstr "轻轻抖动"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Twitch, twitch, and stop. It always strikes when you hold still."
 msgstr "抖一下，抖一下，停。它总在你不动的时候咬。"
+
+msgid "Two buttons"
+msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
 msgid "Two Crocus hide in the reeds, waiting for a snack."
@@ -15168,6 +15201,9 @@ msgstr "接下来做什么，由你决定。"
 
 msgid "What's this?"
 msgstr "这是什么？"
+
+msgid "Wheel"
+msgstr ""
 
 msgid "When"
 msgstr "时间"

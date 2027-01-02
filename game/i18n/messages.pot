@@ -1774,14 +1774,6 @@ msgstr ""
 msgid "Automatic (%s)"
 msgstr ""
 
-#: scripts/ui/controls_panel.gd
-msgid "Automatic puts the reel on the left of the box for a mouse, a trackpad and a keyboard, and on the right for touch and a controller."
-msgstr ""
-
-#: scripts/ui/settings_panel.gd
-msgid "Automatic reel"
-msgstr ""
-
 #: scripts/journal_screen.gd
 #, c-format
 msgid "Average payoff: %s"
@@ -2729,6 +2721,10 @@ msgstr ""
 msgid "By elevator, or on foot along the Cliff Walk."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "By itself"
+msgstr ""
+
 #: scripts/journey_screen.gd
 msgid "by the campfire"
 msgstr ""
@@ -3163,6 +3159,10 @@ msgstr ""
 #: scripts/world_map.gd
 #, c-format
 msgid "Circle %d of %d, %s to %s"
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Circles"
 msgstr ""
 
 #: scripts/fight/modes/spinning_snag.gd
@@ -6235,16 +6235,8 @@ msgstr ""
 msgid "Give it a wide berth"
 msgstr ""
 
-#: scripts/fight/modes/line_fight.gd
-msgid "Give it line"
-msgstr ""
-
 #. data/intro_quests.json: steps.bring_cakes.text
 msgid "Give Itanema 10 Finger Cakes at Home in Sanbi."
-msgstr ""
-
-#: scripts/fight/modes/line_fight.gd
-msgid "Give line, fast!"
 msgstr ""
 
 #. data/intro_quests.json: steps.give_gift.title
@@ -7478,6 +7470,10 @@ msgstr ""
 msgid "Hold an aquamarine's worth: 500 pearls."
 msgstr ""
 
+#: scripts/fight/modes/line_fight.gd
+msgid "Hold it still"
+msgstr ""
+
 #: scripts/fight/modes/chum_line.gd
 msgid "Hold longer!"
 msgstr ""
@@ -7492,10 +7488,6 @@ msgstr ""
 
 #: scripts/fight/modes/tempt_fish.gd
 msgid "Hold still…"
-msgstr ""
-
-#: scripts/fight/modes/line_fight.gd
-msgid "Hold the reel still"
 msgstr ""
 
 #: scripts/fight/modes/cast_net.gd
@@ -7758,6 +7750,11 @@ msgstr ""
 msgid "Import save"
 msgstr ""
 
+#: scripts/fight/reel_view.gd
+msgctxt "reel line in"
+msgid "In"
+msgstr ""
+
 #: scripts/play_map.gd
 #, c-format
 msgid "In %s."
@@ -7832,7 +7829,7 @@ msgid "In the net!"
 msgstr ""
 
 #: scripts/ui/settings_panel.gd
-msgid "In the new fishing fight, the reel beside the box turns by itself."
+msgid "In the new fishing fight, draw circles with your thumb anywhere, hold one of two buttons, or slide up and down. A controller's stick and triggers do the same."
 msgstr ""
 
 #: scripts/art/asset_catalog.gd
@@ -8468,7 +8465,7 @@ msgid "Keep your head down and walk"
 msgstr ""
 
 #. data/fight_modes.json: line_fight.hint
-msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Beside the box, spin the reel down to pull the fish in, up to give it line, or hold it still, slowly or fast, as the arrows say. An easy fish lets you pull as you like."
+msgid "Keep your hook inside the bar the fish drags. A yellow line shows where it turns next. Turn the reel the way its arrows go: one way reels the fish in, the other lets out line, and two brakes mean hold it still. Three arrows mean fast. Turned wrong, the line goes yellow, then red, then snaps. An easy fish lets you reel in as you like."
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "How to win any fight"
@@ -8782,6 +8779,18 @@ msgstr ""
 
 #: scripts/fight/modes/reel_spin.gd
 msgid "Let it run..."
+msgstr ""
+
+#: scripts/fight/modes/line_fight.gd
+msgid "Let out"
+msgstr ""
+
+#: scripts/fight/modes/line_fight.gd
+msgid "Let out line"
+msgstr ""
+
+#: scripts/fight/modes/line_fight.gd
+msgid "Let out, fast!"
 msgstr ""
 
 #. data/road_events.json: soreno_sacks: a choice (a button)
@@ -10927,6 +10936,11 @@ msgstr ""
 msgid "Ouch! Spiny!"
 msgstr ""
 
+#: scripts/fight/reel_view.gd
+msgctxt "let line out"
+msgid "Out"
+msgstr ""
+
 #: scripts/ui/trip_review_card.gd
 #, c-format
 msgid "Out from %s and back"
@@ -11977,6 +11991,10 @@ msgstr ""
 msgid "Reef Slide"
 msgstr ""
 
+#: scripts/fight/modes/line_fight.gd
+msgid "Reel in"
+msgstr ""
+
 #. data/achievements.json: lucky_line.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in a treasure."
@@ -11991,17 +12009,13 @@ msgstr ""
 msgid "Reel in every kind of treasure."
 msgstr ""
 
-#: scripts/fight/modes/line_fight.gd
-msgid "Reel in fast!"
-msgstr ""
-
 #. data/achievements.json: not_a_fish.about
 #. data/magazine.json: the magazine guide, page "Achievements: Collection"
 msgid "Reel in junk."
 msgstr ""
 
 #: scripts/fight/modes/line_fight.gd
-msgid "Reel in slowly"
+msgid "Reel in, fast!"
 msgstr ""
 
 #. data/fight_modes.json: reel_spin.name
@@ -13852,6 +13866,10 @@ msgstr ""
 msgid "Slide the net"
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Slide up and down"
+msgstr ""
+
 #. data/fight_modes.json: depth_lane.hint
 #. data/magazine.json: the magazine guide, page "Fish games, part 2"
 msgid "Slide up and down the strip on the left to keep the lure inside the fish's depth lane, and press and hold Hold under the box. Where the lane breaks (X), let go; where it comes back (>), find it and hold again."
@@ -13980,6 +13998,7 @@ msgstr ""
 #: scripts/fight/modes/bow_to_it.gd
 #: scripts/fight/modes/ice_jig.gd
 #: scripts/fight/modes/lean_drag.gd
+#: scripts/fight/modes/line_fight.gd
 #: scripts/fight/modes/pump_reel.gd
 msgid "Snap!"
 msgstr ""
@@ -14294,6 +14313,10 @@ msgstr ""
 
 #. data/road_events.json: merchants_camp: a choice (a button)
 msgid "Stay at their campfire tonight"
+msgstr ""
+
+#: scripts/fight/modes/line_fight.gd
+msgid "Stay in the bar"
 msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Fish games, part 1"
@@ -15543,6 +15566,10 @@ msgstr ""
 msgid "The Half-Cruros"
 msgstr ""
 
+#: scripts/ui/controls_panel.gd
+msgid "The hand that turns the reel. Automatic: the left for a mouse, a trackpad and a keyboard, the right for touch and a controller, whose stick on that side turns it."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Achievements: Road"
 msgid "The hard ones are Cruro, Aldemeri and Endlessboil. No shared boat goes to Cruro or Aldemeri."
 msgstr ""
@@ -15665,9 +15692,18 @@ msgstr ""
 msgid "The line set here was left too long: the catch has rotted, only junk is left on it."
 msgstr ""
 
+#: scripts/fight/modes/line_fight.gd
 #: scripts/line_test.gd
 #: scripts/trip_screen.gd
 msgid "The line snapped!"
+msgstr ""
+
+#: scripts/line_test.gd
+msgid "The line strained for too long. When it turns yellow, and then red, turn the reel the way its arrows go."
+msgstr ""
+
+#. data/access.json: captions (Sound cues on screen, the creak sound)
+msgid "The line strains!"
 msgstr ""
 
 #: scripts/trip_screen.gd
@@ -16572,7 +16608,6 @@ msgstr ""
 msgid "Too dangerous for Sinoi. He'll never go there."
 msgstr ""
 
-#: scripts/fight/modes/line_fight.gd
 #: scripts/fight/modes/reel_spin.gd
 msgid "Too fast!"
 msgstr ""
@@ -16992,6 +17027,10 @@ msgstr ""
 msgid "Turn the spit to the beat: tap as the ring meets the handle. Keep a perfect rhythm and it sizzles and steams. Miss a beat and that side scorches."
 msgstr ""
 
+#: scripts/ui/settings_panel.gd
+msgid "Turning the reel"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Weather, seasons and the hour"
 msgid "Twice the Hash fish, more Fihi, and easier fights. No Magatum."
 msgstr ""
@@ -17012,6 +17051,10 @@ msgstr ""
 
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Twitch, twitch, and stop. It always strikes when you hold still."
+msgstr ""
+
+#: scripts/ui/settings_panel.gd
+msgid "Two buttons"
 msgstr ""
 
 #. data/road_events.json: crocus.text (an event on the road; kid friendly, plain words)
@@ -17596,6 +17639,10 @@ msgstr ""
 #: scripts/ui/controls_panel.gd
 #: scripts/ui/wheel_menu.gd
 msgid "What's this?"
+msgstr ""
+
+#: scripts/fight/reel_view.gd
+msgid "Wheel"
 msgstr ""
 
 #: scripts/play_map.gd

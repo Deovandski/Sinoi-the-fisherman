@@ -2508,6 +2508,82 @@ def build_buttons():
         save(miners_steel_frame(state), os.path.join(OUT, "ui", "button_miners_steel_%s.png" % state))
 
 
+# --- The reel of the new fishing fight (issue #1210) --------------------------------------
+# A brass and wood reel from the side, turning: FRAMES pictures of the spool, as
+# many of its handle, and the line wound on it, from little to much (see
+# game/scripts/fight/reel_view.gd, which lays the three over each other). Three
+# sizes, so none is ever scaled.
+
+REEL_SIZES = (22, 16, 11)
+REEL_FRAMES = 24
+REEL_WOUND = 5
+
+
+def reel_sheet(r):
+    n = r * 2 + 1
+    img = Image.new("RGBA", (n * REEL_FRAMES, n * 3), (0, 0, 0, 0))
+
+    def cell(col, row, ink):
+        for y in range(n):
+            for x in range(n):
+                c = ink(x - r, y - r)
+                if c:
+                    img.putpixel((col * n + x, row * n + y), c + (255,))
+
+    dark = (40, 22, 26)
+    for i in range(REEL_FRAMES):
+        turn = i * math.tau / REEL_FRAMES
+        ca, sa = math.cos(turn), math.sin(turn)
+
+        def spool(x, y):
+            d = math.hypot(x, y)
+            if d > r + 0.3:
+                return None
+            if d > r - 1.2:
+                return dark
+            if d > r - max(r * 0.16, 2.2):   # the brass rim, lit from the top left
+                return (240, 196, 106) if x + y < 0 else (196, 140, 58)
+            for k in range(5):
+                a = turn + k * math.tau / 5
+                if math.hypot(x - math.cos(a) * r * 0.7, y - math.sin(a) * r * 0.7) < max(r * 0.1, 1.1):
+                    return dark
+            return (176, 104, 62) if y < -r * 0.2 else (150, 84, 52)
+
+        def handle(x, y):
+            u, v = x * ca + y * sa, -x * sa + y * ca
+            knob = math.hypot(u - r * 0.74, v)
+            big = max(r * 0.2, 2.6)
+            if knob < big:
+                return dark if knob >= big - 1.2 else ((255, 250, 235) if y < math.sin(turn) * r * 0.74 else (222, 205, 180))
+            wide = max(r * 0.1, 1.0)
+            if -r * 0.34 < u < r * 0.74 and abs(v) < wide + 1:
+                return (226, 232, 240) if abs(v) < wide else dark
+            if math.hypot(x, y) < r * 0.17:
+                return dark
+            return None
+
+        cell(i, 0, spool)
+        cell(i, 1, handle)
+    for i in range(REEL_WOUND):
+        line = r * (0.42 + 0.2 * i / (REEL_WOUND - 1))
+
+        def wound(x, y):
+            d = math.hypot(x, y)
+            if d < r * 0.32:
+                return (92, 104, 124)
+            if d < line:
+                return (240, 244, 250) if int(d) % 2 else (196, 206, 222)
+            return dark if d < line + 0.9 else None
+
+        cell(i, 2, wound)
+    return img
+
+
+def build_fishing_reel():
+    for r in REEL_SIZES:
+        save(reel_sheet(r), os.path.join(OUT, "ui", "fishing_reel_%d.png" % r))
+
+
 def build_fish():
     out = {}
     for fid, spec in list(FISH.items()) + [("fihi", None)]:
@@ -6341,6 +6417,7 @@ def main():
     build_gear()
     build_food()
     build_buttons()
+    build_fishing_reel()
     fish = build_fish()
     build_land_markers()
     build_grill()

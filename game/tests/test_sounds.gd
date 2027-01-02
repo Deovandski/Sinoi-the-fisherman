@@ -4,7 +4,7 @@ extends SceneTree
 const AudioScript := preload("res://scripts/autoload/audio.gd")
 
 ## Every name the game plays (grep Sound.play / Sound.music in scripts/).
-const SFX := ["bite", "cast", "drum_low", "drum_high", "village_low", "village_high", "prayer_tide", "prayer_nets", "prayer_dance", "coin", "coins", "energy_out", "escape", "fanfare", "pack", "reel", "shock", "sleep", "snore", "spit", "splash", "throw_back", "travel", "ui_tap", "yawn"]
+const SFX := ["bite", "cast", "drum_low", "drum_high", "village_low", "village_high", "prayer_tide", "prayer_nets", "prayer_dance", "coin", "coins", "creak", "energy_out", "escape", "fanfare", "pack", "reel", "shock", "sleep", "snore", "spit", "splash", "throw_back", "travel", "ui_tap", "yawn"]
 const MUSIC := ["title", "world:day", "world:night", "day", "night", "hash_waters:day", "hash_waters:night", "big_fight:day", "big_fight:night", "inn:day", "inn:night", "trouble"]   # every screen, by day and night (music.json, issue #498)
 
 var _failures := 0

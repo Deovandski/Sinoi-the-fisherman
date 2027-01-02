@@ -2,12 +2,15 @@
   "_about": [
     "A controller's rumble (Settings › Controls › Rumble), played by PadInput.buzz(id) for whoever is on a controller.",
     "Each entry is a list of pulses, one after the other: 'weak' and 'strong' are the two motors, 0 to 1, for 'seconds'; both at 0 is a pause.",
-    "bite: the float goes under. snap: the line snaps. catch: a fish (or anything else) is landed."
+    "bite: the float goes under. strain: the line turns yellow, then red (the new fishing fight). snap: the line snaps. catch: a fish (or anything else) is landed."
   ],
   "bite": [
     {"weak": 0.4, "strong": 0.7, "seconds": 0.14},
     {"weak": 0.0, "strong": 0.0, "seconds": 0.08},
     {"weak": 0.4, "strong": 0.7, "seconds": 0.14}
+  ],
+  "strain": [
+    {"weak": 0.5, "strong": 0.2, "seconds": 0.1}
   ],
   "snap": [
     {"weak": 1.0, "strong": 1.0, "seconds": 0.12},

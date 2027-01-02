@@ -12,9 +12,11 @@ extends FightMode
 ##   the fish has turned onto a line it hasn't used, so a rod always meets
 ##   every line a fish has. A line it can't follow snaps, and you see why.
 ## - A legend swims any way: the bar is a square, in open water.
-## - The other hand has the reel, on the strip beside the box (LineReel): spin
-##   it down to pull the fish in, up to give it line, hold it still, slowly or
-##   fast, as the fish asks. An easy fish asks for nothing: pull at will.
+## - The other hand has the reel, beside the box or under it (LineReel, drawn by
+##   ReelView): reel in, let line out or hold it still, slowly or fast, as the
+##   fish asks. An easy fish asks for nothing: pull at will. Reeling in, the
+##   bar calms down: one hard thing at a time.
+## - Reeled wrong, the line strains, yellow and then red, and snaps.
 ## - It's drawn in the scene's own water, never in a tailor's look.
 ##
 ## Where the fish is, where the hook is and every length here are in units of
@@ -33,7 +35,7 @@ const HOOK := ["..ooo..", ".owwwo.", "owwwwwo", "orrrrro", "orrrrro", ".orrro.",
 const HOOK_INK := {"o": Color("181425"), "w": Color.WHITE, "r": Color("e43b44")}
 
 ## "play", then "caught", "lost" (the gauge ran out) or "snapped" (the fish
-## ran where the rod can't follow).
+## ran where the rod can't follow: `missing`; or the reel was turned wrong).
 var state := "play"
 ## 0 to 1, the whole fight; segments() cuts it at the marks.
 var meter := 0.25
@@ -79,10 +81,17 @@ var _by_arrows := false       # the arrows moved the hand last: it stays put
 var _glide := false           # Hold to play, on a controller
 var _ending := 0.0
 var reel := LineReel.new()
-var _thumbs := {}             # the fingers on the reel: index -> how high it was
-var _second := Vector2.ZERO   # the second stick
+var _thumbs := {}             # the fingers on the reel: index -> where it was
+var _hooks := {}              # the ones with the hook: index -> true
+var _spin := SpinReader.new()
+var _stick_spin := SpinReader.new()
+var _tap := {"way": 0, "down": -9.0, "up": -9.0, "fast": false}   # the two buttons' last press
+var _trail: Array[Vector2] = []
+var _second := Vector2.ZERO   # the reel's stick
 var _second_keys := false
 var _second_fast := false
+var _triggers := Vector2.ZERO
+var _calm := 1.0              # how fast the bar runs now, of its speed
 var _bot_at := 0.0            # the autoplay's thumb: seconds into its stroke
 var _bot_seen := 0.0
 
@@ -165,22 +174,29 @@ func pad_axis(stick: Vector2) -> void:
 
 
 func pad_lesson(hands: Array) -> Dictionary:
-	var out := {"stick": Vector2.ZERO, "second": Vector2.ZERO}
+	var out := {"stick": Vector2.ZERO}
 	for h: Dictionary in hands:
 		if not on_strip(h.at):
 			out.stick = ((h.at - center()) / _u(MID)).limit_length(1.0)
-	out.second = Vector2(0.0, _push_shown())
+	var turning := 0 if absf(reel.speed) < reel.num("still") or reel_plays_itself() else int(signf(reel.speed))
+	if ReelView.way_now() == "buttons":
+		out["triggers"] = turning
+	else:
+		out["second"] = stick_shown()
 	return out
 
 
-## How far a stick would lean to turn the reel as it turns now.
-func _push_shown() -> float:
-	var v := reel.speed / reel.num("good_fast")
-	return 0.0 if absf(reel.speed) < reel.num("still") else clampf(v, -1.0, 1.0)
+## Where the reel's stick is, as the reel turns now.
+func stick_shown() -> Vector2:
+	if absf(reel.speed) < reel.num("still"):
+		return Vector2.ZERO
+	if ReelView.way_now() == "slide":
+		return Vector2(0.0, clampf(reel.speed / reel.num("good_fast"), -1.0, 1.0))
+	return Vector2.from_angle(reel.angle())
 
 
 func _move_hand(dt: float, fingers: Dictionary) -> void:
-	var on_box := fingers.keys().filter(func(i): return not _thumbs.has(i))
+	var on_box := fingers.keys().filter(func(i): return _hooks.has(i))
 	if not on_box.is_empty():
 		_hand = (fingers[on_box[0]] - center()) / _u(1.0)
 		_by_arrows = false
@@ -218,11 +234,21 @@ func _move_hook(dt: float) -> void:
 # --- The reel -------------------------------------------------------------------------
 
 func strip_part() -> float:
-	return 0.24
+	return 0.44
 
 
-func strip_finger(index: int) -> bool:
-	return _thumbs.has(index)
+func strip_least() -> float:
+	return 38.0
+
+
+func own_line() -> bool:
+	return true
+
+
+## Drawing circles, the thumb is anywhere: with a finger on the hook, the next
+## one is the reel's wherever it goes down. A reel that turns itself takes none.
+func strip_takes(at: Vector2, others: int) -> bool:
+	return not reel_plays_itself() and (on_strip(at) or others > 0 and ReelView.way_now() == "circles")
 
 
 func wheel(notches: float) -> void:
@@ -236,36 +262,114 @@ func pad_second(stick: Vector2, keys := false, fast := false) -> void:
 	_second_fast = fast
 
 
-## Settings › Accessibility › Automatic reel, and One-hand play on touch.
+func pad_triggers(pulled: Vector2) -> void:
+	_triggers = pulled
+
+
+## Settings › Accessibility › The reel's thumb: Automatic, and One-hand play on touch.
 func reel_plays_itself() -> bool:
-	return AccessSettings.auto_reel or AccessSettings.one_hand and not on_mouse and not on_buttons
+	return AccessSettings.reel_way == "auto" or AccessSettings.one_hand and not on_mouse and not on_buttons
 
 
-## The spool follows a thumb, the second stick or its keys, and coasts alone.
+## The reel's parts where they're drawn, in pad space (ReelView.plan()).
+func reel_plan() -> Dictionary:
+	return ReelView.plan(strip_rect(), strip_deck.has_area(), strip_left(), not on_mouse and not on_buttons, ReelView.way_now())
+
+
+## The spool follows a thumb, the wheel, a stick, the triggers or the keys, and
+## coasts alone.
 func _turn_reel(dt: float, fingers: Dictionary) -> void:
-	for i in _thumbs.keys():
-		if not fingers.has(i):
-			_thumbs.erase(i)
-	var moved := INF
-	for i in fingers:
-		if _thumbs.has(i):
-			moved = (fingers[i].y - float(_thumbs[i])) / _u(1.0)
-			_thumbs[i] = fingers[i].y
-		elif _thumbs.is_empty() and on_strip(fingers[i]):
-			_thumbs[i] = fingers[i].y
-			moved = 0.0
+	var by_thumb := _thumb_speed(dt, fingers)
 	if missing:
 		reel.coast(dt)
 	elif reel_plays_itself():
 		if reel.age > 0.25:
 			reel.turn(reel.wanted(), dt)
-	elif moved != INF:
-		reel.turn(moved / maxf(dt, 0.001), dt)
-	elif (on_buttons or on_mouse) and _second.y != 0.0:
-		var key := reel.num("key_fast" if _second_fast else "key")
-		reel.turn(signf(_second.y) * key if _second_keys else _second.y * reel.num("stick"), dt)
-	else:
+	elif by_thumb != INF:
+		reel.turn(by_thumb, dt)
+	elif (on_buttons or on_mouse) and _second_keys and _second.y != 0.0:
+		reel.turn(signf(_second.y) * reel.num("key_fast" if _second_fast else "key"), dt)
+	elif not on_buttons or _second_keys:
 		reel.coast(dt)
+	else:
+		_turn_by_pad(dt)
+
+
+## On a controller: the stick on the reel's side goes round, or up and down;
+## or a trigger each way, deeper for faster.
+func _turn_by_pad(dt: float) -> void:
+	match ReelView.way_now():
+		"circles":
+			_stick_spin.lean(_second if _second.length() > reel.num("edge") else Vector2.ZERO, seconds)
+			if _second.length() > reel.num("edge"):
+				reel.turn(_stick_spin.rate(seconds) * 100.0, dt)
+				return
+		"buttons":
+			var pull := _triggers.y - _triggers.x
+			if absf(pull) > 0.1:
+				var deep: Array = LineRules.data().reel.trigger
+				reel.turn(signf(pull) * lerpf(deep[0], deep[1], absf(pull)), dt)
+				return
+		_:
+			if _second.y != 0.0:
+				reel.turn(_second.y * reel.num("stick"), dt)
+				return
+	reel.coast(dt)
+
+
+## How fast the thumb on the reel turns it; INF with none there. A finger has
+## the hook or the reel from when it goes down until it lifts.
+func _thumb_speed(dt: float, fingers: Dictionary) -> float:
+	for i in _hooks.keys():
+		if not fingers.has(i):
+			_hooks.erase(i)
+	for i in _thumbs.keys():
+		if not fingers.has(i):
+			_thumbs.erase(i)
+			_trail.clear()
+			_tap.up = seconds
+	for i in fingers:
+		if not _thumbs.has(i) and not _hooks.has(i):
+			if _thumbs.is_empty() and strip_takes(fingers[i], _hooks.size()):
+				_thumbs[i] = fingers[i]
+				_thumb_down(fingers[i])
+			else:
+				_hooks[i] = true
+	if _thumbs.is_empty():
+		return INF
+	var finger: Variant = _thumbs.keys()[0]
+	var at: Vector2 = fingers[finger]
+	var moved := (at.y - (_thumbs[finger] as Vector2).y) / _u(1.0)
+	_thumbs[finger] = at
+	# A slower game must not make the same hand look faster.
+	var pace := AccessSettings.game_speed
+	match ReelView.way_now():
+		"circles":
+			_spin.move(at, seconds, maxf(side / MID / 2.0, 0.5))
+			_trail.append(at)
+			if _trail.size() > 14:
+				_trail.pop_front()
+			return _spin.rate(seconds) * 100.0 * pace
+		"buttons":
+			_tap.way = _button_at(at)
+			return float(_tap.way) * reel.num("button_fast" if _tap.fast else "button")
+	return moved / maxf(dt, 0.001) * pace
+
+
+func _thumb_down(at: Vector2) -> void:
+	_spin.down(at)
+	_trail.clear()
+	# A tap and then a hold, on the same button: fast.
+	var way := _button_at(at)
+	_tap.fast = way == _tap.way and seconds - float(_tap.up) < reel.num("tap") and float(_tap.up) - float(_tap.down) < reel.num("tap")
+	_tap.way = way
+	_tap.down = seconds
+
+
+## Which of the two buttons `at` is on: 1 reels in, -1 lets out.
+func _button_at(at: Vector2) -> int:
+	var plan := reel_plan()
+	return 1 if at.x > ((plan["in"] as Rect2).position.x + (plan["out"] as Rect2).end.x) / 2.0 else -1
 
 
 # --- The fight ------------------------------------------------------------------------
@@ -277,6 +381,8 @@ func _step(delta: float, fingers: Dictionary) -> float:
 		return 0.0
 	seconds += dt
 	_turn_reel(dt, fingers)
+	var easy := reel.reeling_in() and not missing and next_line < 0 and _swing <= 0.0
+	_calm += ((reel.num("calm") if easy else 1.0) - _calm) * minf(1.0, dt * 5.0)
 	_move_hand(dt, fingers)
 	if line < 0:
 		_swim_open(dt)
@@ -300,7 +406,7 @@ func _step(delta: float, fingers: Dictionary) -> float:
 
 ## How fast the bar runs, units a second.
 func speed() -> float:
-	return _n("speed") * float(_swim.pace) * (1.0 - float(gear.get("brake", 0.0)))
+	return _n("speed") * float(_swim.pace) * (1.0 - float(gear.get("brake", 0.0))) * _calm
 
 
 func _wait_time() -> float:
@@ -311,7 +417,7 @@ func _swim_open(dt: float) -> void:
 	if not missing and int(gear.get("ways", 1)) < LineRules.OPEN and seconds > LineRules.num("open"):
 		missing = true   # a lesser rod on a legend: it's off into open water
 		sfx("miss")
-	_wait -= dt
+	_wait -= dt * _calm
 	if _wait <= 0.0:
 		_wait = _wait_time() + 0.35
 		var to := Vector2.from_angle(rng.randf_range(0.0, TAU)) * sqrt(rng.randf()) * _reach * 1.15
@@ -322,10 +428,10 @@ func _swim_open(dt: float) -> void:
 
 
 func _swim_line(dt: float) -> void:
-	_wait -= dt
+	_wait -= dt * _calm
 	if _wait <= 0.0:
 		_goal = _pick_goal()
-		_wait = _wait_time() + absf(_goal - at) / speed()
+		_wait = _wait_time() + absf(_goal - at) / (speed() / _calm)
 	if int(fish.get("ways", 1)) > 1:
 		_turning(dt)
 	var d := _goal - at
@@ -426,10 +532,29 @@ func _judge_hook(dt: float) -> void:
 
 
 func _play_reel(dt: float) -> void:
+	var was := _strain_step()
 	meter += reel.step(dt, next_line < 0 and _swing <= 0.0)
 	if reel.changed:
 		sfx("tock")
+	if _strain_step() > was:
+		sfx("creak")
+		_buzz("strain")
+	if reel.strain >= 1.0 and state == "play":
+		state = "snapped"
+		perfect = false
+		return
 	_settle()
+
+
+## 0 while the line is fine, 1 once it's yellow, 2 once it's red.
+func _strain_step() -> int:
+	return int(reel.strain >= reel.num("yellow")) + int(reel.strain >= reel.num("red"))
+
+
+func _buzz(what: String) -> void:
+	var pad := LessonHands._pad()
+	if pad != null and on_buttons and not by_cpu:
+		pad.buzz(what)
 
 
 ## The gauge stops at the marks, and the fight ends at either end of it.
@@ -448,34 +573,18 @@ func _settle() -> void:
 		state = "lost"
 
 
+## Over the box: only what the hook has to do. The reel has its own plate.
 func _say_cue() -> void:
-	if missing:
+	if state == "snapped" and not missing:
+		cue = tr("The line snapped!")
+	elif missing:
 		cue = tr("Your rod can't follow!")
 	elif next_line >= 0:
 		cue = tr("It's turning!")
-	elif reel.strains():
-		cue = reel_words(reel.ask) if reel.speed * signf(reel.ask) <= 0.0 or reel.ask < 0 else tr("Too fast!")
 	elif not inside and seconds > LineRules.num("settle") and _swing <= 0.0:
 		cue = tr("Back into the bar!")
-	elif reel.ask != LineReel.AT_WILL:
-		cue = reel_words(reel.ask)
 	else:
-		cue = tr("Reel in as you like") if seconds < 4.0 and int(fish.get("ways", 1)) < LineRules.OPEN else ""
-
-
-static func reel_words(ask: int) -> String:
-	match ask:
-		LineReel.GIVE_FAST:
-			return TranslationServer.translate("Give line, fast!")
-		LineReel.GIVE:
-			return TranslationServer.translate("Give it line")
-		LineReel.HOLD:
-			return TranslationServer.translate("Hold the reel still")
-		LineReel.PULL:
-			return TranslationServer.translate("Reel in slowly")
-		LineReel.PULL_FAST:
-			return TranslationServer.translate("Reel in fast!")
-	return ""
+		cue = tr("Stay in the bar")
 
 
 # --- For the box ----------------------------------------------------------------------
@@ -519,8 +628,9 @@ func autoplay(_delta: float) -> Dictionary:
 	return {"fingers": out, "touches": []}
 
 
-## The autoplay's thumb on the reel: strokes the way it should turn, lifted
-## between them; held still, it stays down. INF while it's up.
+## The autoplay's thumb on the reel, the way the player's works it: round and
+## round, on a button (a tap first for fast), or strokes with a lift between
+## them. Held still, a circling one rests where it is. INF while it's up.
 func _bot_thumb() -> Vector2:
 	if reel.age < 0.2 and reel.ask != LineReel.AT_WILL:
 		_bot_at = 0.0
@@ -529,15 +639,27 @@ func _bot_thumb() -> Vector2:
 	var dt := clampf(seconds - _bot_seen, 0.0, 0.1)
 	_bot_seen = seconds
 	var v := reel.wanted()
-	var x := strip_rect().get_center().x
+	var plan := reel_plan()
+	match ReelView.way_now():
+		"circles":
+			_bot_at += v / 100.0 * TAU * dt
+			var room: Rect2 = plan.thumb
+			return room.get_center() + Vector2.from_angle(_bot_at) * clampf(minf(room.size.x, room.size.y) * 0.3, 4.0, 14.0)
+		"buttons":
+			_bot_at += dt
+			if v == 0.0 or absf(v) > reel.num("fast") and _bot_at > 0.08 and _bot_at < 0.18:
+				return Vector2.INF
+			return (plan["in" if v > 0.0 else "out"] as Rect2).get_center()
+	var track: Rect2 = plan.track
 	if v == 0.0:
-		return Vector2(x, side * 0.5)
-	var long := 78.0 / absf(v)
+		return track.get_center()
+	var tall := track.size.y / _u(1.0)
+	var long := tall * 0.65 / absf(v)
 	_bot_at = fmod(_bot_at + dt, long + 0.14)
 	if _bot_at > long:
 		return Vector2.INF
-	var y := _bot_at / long * 0.65
-	return Vector2(x, side * (0.18 + y if v > 0.0 else 0.83 - y))
+	var y := 0.18 + _bot_at / long * 0.65
+	return Vector2(track.get_center().x, track.position.y + track.size.y * (y if v > 0.0 else 1.0 - y))
 
 
 # --- Drawing --------------------------------------------------------------------------
@@ -565,38 +687,33 @@ func _draw_pad(canvas: CanvasItem, _shadow: bool) -> void:
 	_draw_fish(canvas, way, calm)
 	if state == "play":
 		_draw_hook(canvas)
+	elif state == "snapped" and not missing:
+		_draw_loose_line(canvas)
 
 
-## The spool on the strip (the grooves of Ice Jig's track, turning with it): in
-## the middle, arrows the way it should turn, one for slowly and three for
-## fast, or two bars to hold it still. On the box's side, how fast it turns now
-## and what's right. Green right, red straining the line, gold just changed.
-func draw_strip(canvas: CanvasItem, taller := 0.0) -> void:
-	var r := strip_rect(taller)
-	if r.size.x < 4.0:
-		return
-	var strong := AccessSettings.high_contrast
+## The reel, in the hand's place beside the box or under it: the line from it
+## to the box, the round arrows the way to turn it, what the fish asks for on
+## its plate, and what turns it.
+func draw_strip(canvas: CanvasItem) -> void:
+	var plan := reel_plan()
+	var at: Vector2 = plan.reel
 	var tint := _reel_tint()
-	canvas.draw_rect(r, Color.BLACK if strong else Color("14202e"))
-	# The line wound on it: brighter in the middle, like a round spool.
-	var step := maxf(_u(7.0), 4.0)
-	var y := fposmod(_u(reel.spool), step)
-	while y < r.size.y:
-		var round := sin(PI * y / r.size.y)
-		canvas.draw_rect(Rect2(r.position.x + 1.0, floorf(r.position.y + y), r.size.x - 2.0, 1.0), Color(1, 1, 1, 0.07 + 0.2 * round))
-		y += step
-	var meter_w := maxf(roundf(r.size.x * 0.14), 2.0)
-	_draw_reel_speed(canvas, Rect2(r.end.x - meter_w - 2.0 if strip_left() else r.position.x + 2.0, r.position.y + 2.0, meter_w, r.size.y - 4.0), tint)
-	var mid := r.get_center() + Vector2((-1.0 if strip_left() else 1.0) * (meter_w + 1.0) / 2.0, 0.0)
-	_draw_reel_ask(canvas, mid, r.size.x, tint)
-	_draw_reel_glyph(canvas, mid.x, r)
-	canvas.draw_rect(r, tint, false, 2.0 if reel.strains() or reel.in_grace() and reel.ask != LineReel.AT_WILL else 1.0)
+	if state != "snapped":
+		ReelView.draw_line(canvas, at + Vector2(0.0, -plan.radius * 0.6), _line_edge(), reel.strain if not missing else 1.0, seconds)
+	ReelView.draw_reel(canvas, at, plan.radius, reel.angle(), meter)
+	if state == "play" and not missing:
+		ReelView.draw_arrows(canvas, at, plan.radius, reel.ask, seconds, tint, AccessSettings.calm)
+	ReelView.draw_wood(canvas, plan.plate, false, tint if reel.ask != LineReel.AT_WILL else ReelView.WOOD_EDGE)
+	ReelView.draw_words(canvas, plan.plate, reel_words(), ReelView.CREAM)
+	if not reel_plays_itself():
+		_draw_how(canvas, plan, tint)
 
 
+## Green right, gold just changed (or too little), red straining the line.
 func _reel_tint() -> Color:
 	var strong := AccessSettings.high_contrast
 	if reel.ask == LineReel.AT_WILL:
-		return Color.WHITE if strong else Color("6fa3c0")
+		return Color.WHITE if strong else ReelView.BLUE
 	if reel.strains():
 		return Color("ff8a8a") if strong else RED
 	if reel.is_right():
@@ -604,75 +721,57 @@ func _reel_tint() -> Color:
 	return GOLD
 
 
-## How fast the reel turns: still in the middle, down pulling, up giving. What's
-## right now is filled in.
-func _draw_reel_speed(canvas: CanvasItem, r: Rect2, tint: Color) -> void:
-	canvas.draw_rect(r, Color(1, 1, 1, 0.12))
-	var band := reel.band()
-	var from := _reel_height(band.x)
-	var to := _reel_height(band.y)
-	canvas.draw_rect(Rect2(r.position.x, r.position.y + r.size.y * from, r.size.x, maxf(r.size.y * (to - from), 1.0)), Color(tint, 0.65))
-	var y := roundf(r.position.y + r.size.y * _reel_height(reel.speed))
-	canvas.draw_rect(Rect2(r.position.x - 2.0, y - 1.0, r.size.x + 4.0, 3.0), NIGHT)
-	canvas.draw_rect(Rect2(r.position.x - 1.0, y, r.size.x + 2.0, 1.0), Color.WHITE)
+## The words on the plate.
+func reel_words() -> String:
+	if state == "snapped":
+		return tr("Snap!")
+	match reel.ask:
+		LineReel.GIVE_FAST:
+			return tr("Let out, fast!")
+		LineReel.GIVE:
+			return tr("Let out line")
+		LineReel.HOLD:
+			return tr("Hold it still")
+		LineReel.PULL:
+			return tr("Reel in")
+		LineReel.PULL_FAST:
+			return tr("Reel in, fast!")
+	return tr("Reel in as you like")
 
 
-## 0 at the top of the reel's scale to 1 at its foot. Still, slow and fast get
-## room each: a straight scale would squeeze slow and still into a few pixels.
-func _reel_height(v: float) -> float:
-	var still := reel.num("still")
-	var fast := reel.num("fast")
-	var a := absf(v)
-	var part := a / still * 0.1 if a <= still else (0.1 + (a - still) / (fast - still) * 0.2 if a <= fast else 0.3 + clampf((a - fast) / (reel.num("good_fast") * 1.5 - fast), 0.0, 1.0) * 0.2)
-	return 0.5 + part * signf(v)
-
-
-func _draw_reel_ask(canvas: CanvasItem, mid: Vector2, wide: float, tint: Color) -> void:
-	var w := clampf(roundf(wide * 0.2), 2.0, 9.0)
-	if reel.ask == LineReel.HOLD:
-		for s: float in [-1.0, 1.0]:
-			canvas.draw_rect(Rect2(mid + Vector2(-w, s * w * 0.6 - w * 0.25), Vector2(w * 2.0, w * 0.5)).grow(1.0), NIGHT)
-			canvas.draw_rect(Rect2(mid + Vector2(-w, s * w * 0.6 - w * 0.25), Vector2(w * 2.0, w * 0.5)), tint)
+func _draw_how(canvas: CanvasItem, plan: Dictionary, tint: Color) -> void:
+	var way := ReelView.way_now()
+	var hint: Rect2 = plan.hint
+	if hint.size.y < ReelView.ROOM:
 		return
-	var fast := absi(reel.ask) == 2
-	var way := -1.0 if reel.ask < 0 else 1.0
-	var count := 3 if fast else 1
-	# The arrows move the way to spin, quicker for fast; Reduce motion keeps them still.
-	var slide := 0.0 if AccessSettings.calm else (fmod(seconds * (2.4 if fast else 1.0), 1.0) - 0.5) * w * 0.9
-	for i in count:
-		var tip := mid + Vector2(0.0, way * ((i - (count - 1) / 2.0) * w * 1.5 + w * 0.5 + slide))
-		var points := PackedVector2Array([tip + Vector2(-w, -way * w), tip, tip + Vector2(w, -way * w)])
-		canvas.draw_polyline(points, NIGHT, maxf(w * 0.5, 2.0) + 2.0)
-		canvas.draw_polyline(points, tint, maxf(w * 0.5, 2.0))
+	if on_buttons or on_mouse:
+		var pad := LessonHands._pad()
+		if pad != null and pad.reel_on_keys():
+			ReelView.draw_pair(canvas, hint, reel.ask, tint, ButtonGlyph.reel_keys(true, reel.ask == LineReel.GIVE_FAST), ButtonGlyph.reel_keys(false, reel.ask == LineReel.PULL_FAST))
+		elif on_mouse:
+			ReelView.draw_wheel(canvas, hint, reel.ask, seconds)
+		elif way == "buttons":
+			ReelView.draw_pair(canvas, hint, reel.ask, tint, [ButtonGlyph.reel_trigger(true)], [ButtonGlyph.reel_trigger(false)])
+		else:
+			ReelView.draw_stick(canvas, hint, reel.ask, way, seconds, strip_left())
+		return
+	match way:
+		"circles":
+			ReelView.draw_thumb_room(canvas, plan.thumb, reel.ask, seconds, _trail if not _thumbs.is_empty() else [])
+		"buttons":
+			var down := 0 if _thumbs.is_empty() else int(_tap.way)
+			ReelView.draw_button(canvas, plan["out"], tr("Let out"), reel.ask, -1, down == -1, tint)
+			ReelView.draw_button(canvas, plan["in"], tr("Reel in"), reel.ask, 1, down == 1, tint)
+		_:
+			ReelView.draw_track(canvas, plan.track, reel.spool, tint)
 
 
-## What turns it: W at the top and S at the foot of the strip, the one to press
-## bright, with Shift beside it for fast; a mouse's wheel or the second stick
-## at the foot.
-func _draw_reel_glyph(canvas: CanvasItem, x: float, r: Rect2) -> void:
-	if side < 110.0 or not (on_buttons or on_mouse) or reel_plays_itself():
-		return
-	var pad := LessonHands._pad()
-	if pad != null and pad.reel_on_keys():
-		for up: bool in [true, false]:
-			var now := reel.ask != LineReel.HOLD and (reel.ask < 0) == up
-			var list := ButtonGlyph.reel_keys(up, now and absi(reel.ask) == 2)
-			var y := r.position.y + 4.0 if up else r.end.y - 4.0
-			for t: Texture2D in list:
-				var at := Vector2(x - t.get_width() / 2.0, y if up else y - t.get_height()).round()
-				canvas.draw_texture(t, at, Color.WHITE if now else Color(1, 1, 1, 0.4))
-				y += (t.get_height() + 2.0) * (1.0 if up else -1.0)
-		return
-	var foot := Vector2(x, r.end.y)
-	if on_mouse:
-		LessonHands.mouse(canvas, foot - Vector2(0.0, 13.0), false, false, 0.8, signf(reel.wanted()))
-		return
-	var list: Array = ButtonGlyph.reel(reel.ask)
-	var y := foot.y - 4.0
-	for t: Texture2D in list:
-		y -= t.get_height()
-		canvas.draw_texture(t, Vector2(foot.x - t.get_width() / 2.0, y).round())
-		y -= 2.0
+## Where the line comes into the box: from the reel's side.
+func _line_edge() -> Vector2:
+	var at: Vector2 = reel_plan().reel
+	if strip_deck.has_area():
+		return Vector2(clampf(at.x, 6.0, side - 6.0), side)
+	return Vector2(0.0 if strip_left() else side, clampf(at.y - _u(10.0), 6.0, side - 6.0))
 
 
 func _draw_water(canvas: CanvasItem, calm: bool) -> void:
@@ -762,8 +861,8 @@ func _draw_fish(canvas: CanvasItem, way: Vector2, calm: bool) -> void:
 
 func _draw_hook(canvas: CanvasItem) -> void:
 	var tip := (center() + _hook_at() * _u(1.0)).round()
-	var from := line_in if line_in != Vector2.INF else Vector2(side / 2.0, 0.0)
-	canvas.draw_line(from, tip - Vector2(0, 3), Color("ff8f8f") if missing or reel.strains() else Color("f4f7fb"), 1.0)
+	var strain := 1.0 if missing else reel.strain
+	ReelView.draw_line(canvas, _line_edge() + Vector2(0.0, ReelView.tremble(strain, seconds)), tip, strain, seconds, true)
 	if AccessSettings.high_contrast:   # a white hook in a black ring, seen in the white bar and out of it
 		canvas.draw_circle(tip, 6.0, Color.BLACK)
 		canvas.draw_circle(tip, 3.5, GREEN)
@@ -773,3 +872,10 @@ func _draw_hook(canvas: CanvasItem) -> void:
 			var ink := str(HOOK[y])[x]
 			if ink != ".":
 				canvas.draw_rect(Rect2(tip + Vector2(x - 3, y - 3), Vector2.ONE), HOOK_INK[ink])
+
+
+## The line, just snapped: what's left on the reel's side falls back.
+func _draw_loose_line(canvas: CanvasItem) -> void:
+	var from := _line_edge()
+	var to := from.lerp((center() + _hook_at() * _u(1.0)), 0.5 * maxf(0.0, 1.0 - _ending * 2.5)) + Vector2(0.0, minf(_ending * 40.0, 16.0))
+	ReelView.draw_line(canvas, from, to, 1.0, 0.0, true)
