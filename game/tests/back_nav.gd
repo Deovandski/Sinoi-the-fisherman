@@ -19,6 +19,7 @@ func _ready() -> void:
 		["debug", "main", "screen"],
 		["sounds", "debug", "screen"],
 		["fish_test", "debug", "screen"],
+		["line_test", "debug", "screen"],   # the new fishing fight, step one
 		["water_test", "debug", "screen"],   # Read the water, over and over (issue #1068)
 		["scenery_test", "debug", "screen"],   # Background & Day/Night Cycle (issue #824)
 		["play_map", "main", "screen"],

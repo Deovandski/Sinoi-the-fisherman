@@ -540,19 +540,27 @@ func stick(n: int) -> Vector2:
 		if s.length() > v.length():
 			v = s
 	if left:
-		var d := Vector2.ZERO
-		for device in Input.get_connected_joypads():
-			d += Vector2(float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_RIGHT)) - float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_LEFT)),
-				float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_DOWN)) - float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_UP)))
-		d += Vector2(float(Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_LEFT)),
-			float(Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_UP)))
+		var d := arrows()
 		if d != Vector2.ZERO:
-			v = d.limit_length(1.0)
+			v = d
 	if v.length() < DEAD_ZONE:
 		return Vector2.ZERO
 	# Fine control near the middle, full speed at the edge.
 	var strength := (v.length() - DEAD_ZONE) / (1.0 - DEAD_ZONE)
 	return v.normalized() * clampf(strength * strength, 0.0, 1.0)
+
+
+## Where the d-pad and the arrow keys point, without the stick.
+func arrows() -> Vector2:
+	if fake.has("arrows"):
+		return fake["arrows"]
+	var d := Vector2.ZERO
+	for device in Input.get_connected_joypads():
+		d += Vector2(float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_RIGHT)) - float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_LEFT)),
+			float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_DOWN)) - float(Input.is_joy_button_pressed(device, JOY_BUTTON_DPAD_UP)))
+	d += Vector2(float(Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_LEFT)),
+		float(Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_UP)))
+	return d.limit_length(1.0)
 
 
 ## True while finger `n`'s button (or trigger, or key) is held.
@@ -1060,19 +1068,25 @@ func _first_into_menu(scene: Node) -> bool:
 
 
 ## What View focuses on a `menus_in_fight` screen during a fight (the first
-## control outside the fight box), or null on any other screen.
+## control outside the fight box that isn't the way out), or null on any other
+## screen.
 func menu_target() -> Control:
 	var scene := get_tree().current_scene
 	if scene == null or scene.get("menus_in_fight") != true:
 		return null
+	var out: Control = null
 	for c in _reachable(scene):
 		var inside := false
 		for stage in get_tree().get_nodes_in_group("fight_stage"):
 			if (stage as Node).is_ancestor_of(c):
 				inside = true
-		if not inside:
+		if inside:
+			continue
+		if not c.is_in_group("back_button"):
 			return c
-	return null
+		if out == null:
+			out = c
+	return out
 
 
 ## Back to the fight box.

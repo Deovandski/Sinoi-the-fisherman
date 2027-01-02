@@ -1112,6 +1112,9 @@ msgstr "Seekor White Roundie mengheret dirinya ke pantai, jauh dari Whiteland. I
 msgid "A White Roundie is on the shore!"
 msgstr "Ada White Roundie di pantai!"
 
+msgid "A wider bobber or a better reel would help."
+msgstr ""
+
 #. data/road_events.json: brunto.title (an event on the road; kid friendly, plain words)
 msgid "A wild Brunto"
 msgstr "Seekor Brunto liar"
@@ -1458,6 +1461,9 @@ msgstr "Jualan apa pun"
 msgid "Any shore"
 msgstr "Mana-mana pantai"
 
+msgid "Any way, in open water"
+msgstr ""
+
 #. data/achievements.json: all_weathers.name
 #. data/magazine.json: the magazine guide, page "More fishing achievements"
 msgid "Any Weather"
@@ -1607,6 +1613,9 @@ msgstr "Pulang ke rumah di %s, Sinoi tidur percuma dan bangun dengan tenaga penu
 
 msgid "Back in the backpack."
 msgstr "Kembali dalam beg galas."
+
+msgid "Back into the bar!"
+msgstr ""
 
 msgid "Back into the wave!"
 msgstr "Kembali ke ombak!"
@@ -1811,6 +1820,10 @@ msgstr "Simpan Pearl anda di bank Forway sebelum perjalanan jauh. Penyamun cuma 
 
 msgid "Banked!"
 msgstr "Disimpan!"
+
+#, c-format
+msgid "Bar %d%%"
+msgstr ""
 
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
@@ -3987,6 +4000,9 @@ msgstr "Dilonggarkan!"
 msgid "Easier fights."
 msgstr "Lawan lebih mudah."
 
+msgid "Easier fish"
+msgstr ""
+
 #. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "Lengan Timur"
@@ -4208,6 +4224,9 @@ msgstr "Semua hati dengan pedagang ini sudah penuh."
 
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "Setiap jenis ikan yang pernah Sinoi tangkap: berapa banyak, yang terbesar, yang terbaik, dan satu baris tentang setiap satu daripada Lore Dunia."
+
+msgid "Every line, diagonals too"
+msgstr ""
 
 msgid "Every page is on the website too, as a PDF to print."
 msgstr "Semua halaman juga ada di laman web, sebagai PDF untuk dicetak."
@@ -6773,6 +6792,10 @@ msgstr "Memakai pakaian gaya Mesir dari Sundeath."
 msgid "(in the backpack)"
 msgstr "(dalam beg)"
 
+#, c-format
+msgid "In the bar %d%% of the time"
+msgstr ""
+
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "Dalam buku, Sinoi dibelenggu hutang. Keadaan menjadi begitu teruk sehingga along membawa pergi Itanema, anak perempuannya sendiri, malah Forway pun berhenti membantunya. Dia bernasib baik: Permaisuri Neferteri membantunya."
 
@@ -6942,6 +6965,12 @@ msgstr "Ia berbaring di rumpun seperti kayu balak bergigi. Nenek-nenek Freeish k
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "Ia tinggal di celah batu di bawah rumah api Forway. Sekali menggigit, tak dapat dicungkil."
 
+msgid "It ran on a diagonal. Only a heavy rod can follow."
+msgstr ""
+
+msgid "It ran sideways. Only a medium rod or a heavy one can follow."
+msgstr ""
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "Ia menyanyi memanggil mangsa ke air. Tunggang alun lagunya, kemudian ikut rentaknya."
@@ -7044,6 +7073,9 @@ msgstr "Ia berlari! Tunggu"
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "Itu sahaja kegunaannya yang sebenar."
+
+msgid "It's turning!"
+msgstr ""
 
 msgid "Itanema"
 msgstr "Itanema"
@@ -7293,6 +7325,10 @@ msgstr "Letak jari di atas gelang yang bergerak. Rehatkan jari di bawah kotak: s
 msgid "Keep your head down and walk"
 msgstr "Tunduk dan terus berjalan"
 
+#. data/fight_modes.json: line_fight.hint
+msgid "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "How to win any fight"
 msgid "Keep your streak. Each fish landed in a row makes the next one bigger, better and worth more. One lost fish and it's back to zero."
 msgstr "Kekalkan rentetan anda. Setiap ikan berturut-turut menjadikan yang seterusnya lebih besar, lebih baik dan lebih mahal. Terlepas seekor, balik ke sifar."
@@ -7514,6 +7550,9 @@ msgstr "Legenda Dinaikkan"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s legenda"
+
+msgid "Legends swim any way, in open water. Only a heavy sapphire rod can follow."
+msgstr ""
 
 #. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
 msgid "Lehuj"
@@ -8469,6 +8508,9 @@ msgstr "Tak’pe’nah’na’mpak’"
 
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "Ganjaran baharu setiap hari, dan setiap kedutaan ada sendiri."
+
+msgid "New fishing fight"
+msgstr ""
 
 #. data/city_points.json: services.styles.line (what a spot of the town is for, on its card in the city view)
 msgid "New looks for the buttons, floats and mini-games."
@@ -9637,6 +9679,9 @@ msgstr "Sempurna"
 
 msgid "Perfect!"
 msgstr "Sempurna!"
+
+msgid "Perfect: it never left the bar."
+msgstr ""
 
 msgid "Performance"
 msgstr "Prestasi"
@@ -12378,6 +12423,10 @@ msgstr "Lurus!"
 msgid "Streak %d (best %d)"
 msgstr "Rentetan %d (terbaik %d)"
 
+#, c-format
+msgid "Strength %d"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Your first day in Sanbi". Keep every {name} as it is: the game puts a number there
 #, c-format
 msgid "Strike within the first second of a bite and the fight starts {quick}% further along."
@@ -12390,6 +12439,9 @@ msgstr "Usap perlahan-lahan"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
 msgstr "Usap ikan perlahan-lahan di sepanjang badannya sehingga ia tenang, kemudian jentik ke atas untuk menangkapnya. Terlalu laju, ia melesat."
+
+msgid "Stronger fish"
+msgstr ""
 
 msgid "Stuck!"
 msgstr "Tersekat!"
@@ -13476,6 +13528,10 @@ msgstr "Kedai Gel Nari"
 #. data/magazine.json: the magazine guide, page "Hash fish"
 msgid "The nearer to Hifuna, the more of them. Lukewarm Lake by Flatland, the Cruro swamps and the sea off Tastyleaf are good hunting. Storms and fog bring more. Fost Run at Waterfall has none at all."
 msgstr "Makin dekat dengan Hifuna, makin banyak. Tasik Suam dekat Flatland, paya Cruro dan laut di luar Tastyleaf ialah tempat memburu yang baik. Ribut dan kabus membawa lebih banyak. Arus Fost di Waterfall langsung tiada."
+
+#. data/fight_modes.json: line_fight.name
+msgid "The new fishing fight"
+msgstr ""
 
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "Hati seterusnya baru bermula. Jual ikan di sini untuk mengisinya."
@@ -14623,8 +14679,14 @@ msgstr "Sehingga kamu beli yang lain, kamu memancing dengan joran permulaan lama
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "Bahagian ikan yang tidak digunakan, atau ikan yang tidak elok dimakan, dikisar. Sanbi menghantarnya ke Gandew dan Tolerideme untuk ladang mereka."
 
+msgid "Up and down"
+msgstr ""
+
 msgid "Up through the ice!"
 msgstr "Naik menembusi ais!"
+
+msgid "Up, down and sideways"
+msgstr ""
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Upper Docks"
@@ -14643,6 +14705,9 @@ msgstr "Guna"
 
 msgid "Use it"
 msgstr "Guna"
+
+msgid "Use that rod"
+msgstr ""
 
 msgid "Use this for accessibility, not to cheese the game! Otherwise you only have yourself to blame when you're bored"
 msgstr "Guna ini untuk kebolehcapaian, bukan untuk menipu permainan! Kalau tidak, salahkan diri sendiri bila anda bosan"
@@ -15617,6 +15682,9 @@ msgstr "Simpanan anda sendiri sudah kembali."
 
 msgid "Your rod"
 msgstr "Joran anda"
+
+msgid "Your rod can't follow!"
+msgstr ""
 
 msgid "Your shot!"
 msgstr "Giliran anda!"

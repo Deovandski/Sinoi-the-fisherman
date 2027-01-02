@@ -2,6 +2,8 @@
 
 Recorded November 22, 2026 from Deovandski's brief in [issue #16](https://github.com/Deovandski/Sinoi-the-fisherman/issues/16). **Status: built, being playtested.** The numbers are still being tuned; the structure (sections, a mode and a difficulty range each) is Deovandski's direction.
 
+**One fight replaces the sections** (approved 2027-01-02): see [chapter 18](18-the-fishing-fight.md). Until its later steps are built, fish on a trip fight as written here.
+
 ## The brief
 
 - Replace the title screen's **Cast (placeholder)** with a screen, like the fight-box test, for testing every fish.

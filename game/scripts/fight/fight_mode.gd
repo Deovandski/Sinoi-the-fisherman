@@ -503,6 +503,23 @@ var hover_at := Vector2(-1.0, -1.0)
 var on_mouse := false
 
 
+## The d-pad and the arrow keys on their own, apart from the stick, for a game
+## where the stick says where the hand is and the arrows move it (the new
+## fishing fight). Set by the stage while a controller or the keyboard plays.
+var pad_arrows := Vector2.ZERO
+
+
+## Where Sinoi's fishing line comes into the box, in pad space (INF: nobody
+## says), for a game that draws the line on to its hook.
+var line_in := Vector2.INF
+
+
+## Whether the game draws the box's background itself, see-through where it
+## likes: the scene behind the box then shows (the new fishing fight).
+func draws_water() -> bool:
+	return false
+
+
 ## The fight box's look (issue #576, data/styles.json kind "minigames"),
 ## set by FightStage. Most modes never look at it: the box's shader does the
 ## work.

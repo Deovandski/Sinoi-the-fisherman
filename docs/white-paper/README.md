@@ -21,6 +21,7 @@ This folder is the foundation the game is built on. Deovandski Skibinski Junior 
 | [15 — Button prompts for controller players](15-controller-prompts.md): what Dave the Diver does, the rules for Sinoi, screen by screen, the phases, Deo's answers | Decisions, Dec 11, 2026 |
 | [16 — Controls and screens](16-controls-and-screens.md): the four questions every screen answers, one set of controls for touch, mouse, controller and keys, the build order | Decisions, Dec 22, 2026 |
 | [17 — Definition of done](17-definition-of-done.md): when a feature, a mini-game and the whole game are done, what still goes in before the game is feature complete, the order of the releases, the test and playtest plans | Decisions, Dec 24, 2026 |
+| [18 — The fishing fight](18-the-fishing-fight.md): one fight for every fish, a bar on vertical, horizontal and diagonal lines; what each piece of gear does to it, where the 29 fish games go, the build order | Approved Jan 2, 2027; step one in Dev Mode |
 
 Research notes: [the touch standard's options](research/2026-12-06-333-touch-standard/index.html) (Dec 6, 2026); [engagement mechanics](research/2026-12-13-engagement-mechanics.md): what keeps players coming back, Deo's decisions (#723 to #731), what was turned down and why, and the patterns to avoid (Dec 13, 2026, [#732](https://github.com/Deovandski/Sinoi-the-fisherman/issues/732)).
 

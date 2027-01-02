@@ -118,7 +118,7 @@ def stats(start: str, end: str, before: str, all_issues) -> dict:
         "lines_web": lines(end, CODE["web"]),
         "tests": files(end, "game/tests/test_", ".gd"),
         "fish": len(fish.get("fish", [])),
-        "modes": len([m for m in modes.get("modes", []) if not m.get("land_only")]),  # fish games (#602)
+        "modes": len([m for m in modes.get("modes", []) if not m.get("land_only") and not m.get("dev")]),  # fish games (#602)
         "places": len([p for p in places.get("places", []) if p["id"] not in places.get("travel", {}).get("left_out", {})]),
         "achievements": len(achievements.get("achievements", [])),
         "tracks": len(music.get("tracks", {})),

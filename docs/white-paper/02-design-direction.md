@@ -23,6 +23,8 @@ From Deo's engagement mechanics review ([the research note](research/2026-12-13-
 
 ## The fight box (decided)
 
+**A new fight is on its way** (approved 2027-01-02): one bar on vertical, horizontal and diagonal lines for every fish, in [chapter 18](18-the-fishing-fight.md). It's in Dev Mode only so far; what follows is how fish fight on a trip until then.
+
 - The fight happens in a **2D box that works like a trackpad**. It replaces Stardew's single bar; vertical, horizontal and diagonal sliders become path shapes inside the box.
 - The player fights the fish by **sliding finger(s) across the box**, combined with tap and release, flicks, holds and other gestures, in the style of osu!.
 
@@ -89,7 +91,7 @@ Prototypes of these, plus the modes from issue #1, are in [chapter 04](04-fight-
 
 The time of day, the season, the weather and the water decide which fish can bite. **Bait** decides which of them bite most, and **rods and reels** decide how hard the fight is.
 
-**Tackle doesn't ease a fight** (decided 2026-12-24, Deovandski). The first plan called tackle "the main lever for difficulty", with bobbers and hooks that made fights easier. The game went another way, and he kept it: rods and reels are that lever, and tackle changes what the catch is worth. No easing tackle is planned.
+**Tackle doesn't ease a fight** (decided 2026-12-24, Deovandski; **replaced 2027-01-02**: in the new fight a bobber makes the bar thicker, [chapter 18](18-the-fishing-fight.md#what-each-piece-of-gear-does). It holds on trips until that fight is there). The first plan called tackle "the main lever for difficulty", with bobbers and hooks that made fights easier. The game went another way, and he kept it: rods and reels are that lever, and tackle changes what the catch is worth. No easing tackle is planned.
 
 | Lever | What it changes | Where |
 | --- | --- | --- |

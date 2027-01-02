@@ -23,7 +23,7 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	var ids := {}
 	for m in FightCatalog.entries():
-		if not bool(m.get("land_only", false)):
+		if not bool(m.get("land_only", false)) and not bool(m.get("dev", false)):
 			ids["game_" + str(m.id)] = FightCatalog.create(str(m.id), SIDE, {}, 0.35)
 	for g in LandGames.entries():
 		if LandGames.is_craft(str(g.id)):

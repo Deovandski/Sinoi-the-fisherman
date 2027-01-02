@@ -1144,6 +1144,7 @@ func _pad_buttons(pad: Node) -> void:
 	var other: Vector2 = pad.stick(2)
 	if other.length() > move.length():
 		move = other
+	mode.pad_arrows = pad.arrows() if playing_now() else Vector2.ZERO
 	mode.pad_axis(move if playing_now() else Vector2.ZERO)
 	for b: int in mode.pad_buttons():
 		var down: bool = pad.button_down(b)
@@ -1158,6 +1159,7 @@ func _pad_buttons(pad: Node) -> void:
 
 func _release_buttons() -> void:
 	if mode != null:
+		mode.pad_arrows = Vector2.ZERO
 		mode.pad_axis(Vector2.ZERO)
 	for b in _buttons_held.keys():
 		mode.pad_button(b, false)
@@ -1499,8 +1501,10 @@ func _draw_clock(bar: Rect2) -> void:
 ## section transition (a red pulse, then a yellow flash).
 func _draw_box() -> void:
 	var rect := Rect2(Vector2.ZERO, _view.size)
-	_view.draw_rect(rect, box_colour())
+	if mode == null or not mode.draws_water():
+		_view.draw_rect(rect, box_colour())
 	if mode != null:
+		mode.line_in = line_target() - box_rect().position
 		_show_as_player(true)
 		mode.draw_pad(_view, true)
 		_show_as_player(false)

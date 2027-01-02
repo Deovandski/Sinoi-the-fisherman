@@ -189,7 +189,7 @@ Deovandski, 2026-12-07: "We should start locking some games down as \"Ready\" an
   - Red: **Needs work**.
 - **Where:** `game/data/game_status.json`, read by `GameStatus` (`scripts/fight/game_status.gd`).
 - **The lock:** a Ready game keeps a SHA-256 fingerprint of its script (a land game's engine) and of its entry in `fight_modes.json` or `land_games.json`. `python3 tools/game_status.py --check` (CI) fails when either changes.
-- **How a game gets there** (Deovandski, 2026-12-24): he plays the 29 fish games first, a few at a time in Dev Mode, and says Ready or Needs work for each. Shake Rub and Slide Guide are the two Ready ones so far.
+- **How a game gets there** (Deovandski, 2026-12-24): he plays the 29 fish games first, a few at a time in Dev Mode, and says Ready or Needs work for each. Since 2027-01-02 the new fishing fight comes before them: they leave the line for it, and are judged where they go ([chapter 18](18-the-fishing-fight.md#where-the-29-fish-games-go)) *(inferred)*. Shake Rub and Slide Guide are the two Ready ones so far.
 - **Changing a Ready game:** ask Deo first. With his OK, the game goes back to Testing, or gets a new fingerprint (`--lock <id>`).
 
 ## The fight clock (#449)

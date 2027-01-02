@@ -60,7 +60,7 @@ The mini game review of 2026-12-22 put every fishing game to the #733 rule again
 | Scale Colours | Sort the Scales |
 | Line Guard | Steep the Tea |
 
-- **Knot Tying stays a fight section** though it's a close call: Deovandski ruled on it on 2026-12-12 ("Keep it as a fight section as it fun", [#692](https://github.com/Deovandski/Sinoi-the-fisherman/issues/692)).
+- **Knot Tying stays a fight section** (until the new fishing fight is on trips: on 2027-01-02 he picked that it leaves the line, [chapter 18](18-the-fishing-fight.md#where-the-29-fish-games-go)) though it's a close call: Deovandski ruled on it on 2026-12-12 ("Keep it as a fight section as it fun", [#692](https://github.com/Deovandski/Sinoi-the-fisherman/issues/692)).
 - **Junk on the line** fought on Line Guard; it fights on Pump and Reel instead.
 - **Every Trick** counts the games still on the line, so the three leave its list and the six new ones join it.
 

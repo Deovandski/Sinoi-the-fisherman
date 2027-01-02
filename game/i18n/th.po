@@ -1112,6 +1112,9 @@ msgstr "ไวต์ราวนดีตัวหนึ่งลากตัว
 msgid "A White Roundie is on the shore!"
 msgstr "มีไวต์ราวนดีอยู่บนชายฝั่ง!"
 
+msgid "A wider bobber or a better reel would help."
+msgstr ""
+
 #. data/road_events.json: brunto.title (an event on the road; kid friendly, plain words)
 msgid "A wild Brunto"
 msgstr "บรุนโตป่า"
@@ -1458,6 +1461,9 @@ msgstr "ขายอะไรก็เต็ม"
 msgid "Any shore"
 msgstr "ชายฝั่งไหนก็ได้"
 
+msgid "Any way, in open water"
+msgstr ""
+
 #. data/achievements.json: all_weathers.name
 #. data/magazine.json: the magazine guide, page "More fishing achievements"
 msgid "Any Weather"
@@ -1607,6 +1613,9 @@ msgstr "กลับบ้านที่ %s ซีนอยนอนฟรี�
 
 msgid "Back in the backpack."
 msgstr "กลับเข้ากระเป๋าเป้แล้ว"
+
+msgid "Back into the bar!"
+msgstr ""
 
 msgid "Back into the wave!"
 msgstr "กลับเข้าคลื่น!"
@@ -1811,6 +1820,10 @@ msgstr "ฝากเพิร์ลไว้กับธนาคารฟอร
 
 msgid "Banked!"
 msgstr "เก็บแล้ว!"
+
+#, c-format
+msgid "Bar %d%%"
+msgstr ""
 
 #. data/styles.json: bare_boat.name (a look sold at a style shop)
 msgid "Bare wood"
@@ -3987,6 +4000,9 @@ msgstr "ผ่อนแล้ว!"
 msgid "Easier fights."
 msgstr "การต่อสู้ง่ายขึ้น"
 
+msgid "Easier fish"
+msgstr ""
+
 #. data/waters.json: S8.name (a water region: write it as the glossary's landmarks do)
 msgid "Eastreach"
 msgstr "ห้วงน้ำตะวันออก"
@@ -4208,6 +4224,9 @@ msgstr "หัวใจกับพ่อค้ากลุ่มนี้เต
 
 msgid "Every kind of fish Sinoi has caught: how many, the biggest, the best, and a line about each from the World Lore."
 msgstr "ปลาทุกชนิดที่ซิโนยเคยจับได้: กี่ตัว ตัวใหญ่ที่สุด ตัวที่ดีที่สุด และหนึ่งบรรทัดเกี่ยวกับแต่ละชนิดจาก ตำนานโลก"
+
+msgid "Every line, diagonals too"
+msgstr ""
 
 msgid "Every page is on the website too, as a PDF to print."
 msgstr "ทุกหน้ามีบนเว็บไซต์ด้วย เป็น PDF ไว้พิมพ์"
@@ -6773,6 +6792,10 @@ msgstr "ใส่ชุดสไตล์อียิปต์ของซัน
 msgid "(in the backpack)"
 msgstr "(อยู่ในเป้)"
 
+#, c-format
+msgid "In the bar %d%% of the time"
+msgstr ""
+
 msgid "In the books, Sinoi was deep in debt. It got so bad that the loan sharks took Itanema, his own daughter, and even Forway stopped helping him. He got lucky: Queen Neferteri helped him."
 msgstr "ในหนังสือ ซีนอยจมอยู่กับหนี้ สถานการณ์แย่ลงจนเจ้าหนี้นอกระบบพาอิตาเนมา ลูกสาวแท้ ๆ ของเขาไป และแม้แต่ฟอร์เวย์ก็เลิกช่วยเขา เขาโชคดี: ราชินีเนเฟอร์เตรีช่วยเขาไว้"
 
@@ -6942,6 +6965,12 @@ msgstr "มันนอนในกอกกเหมือนท่อนไม
 msgid "It lives in the rocks under Forway's lighthouse. Once it bites, it can't be pried off."
 msgstr "มันอยู่ในโขดหินใต้ประภาคารฟอร์เวย์ กัดแล้วงัดไม่ออก"
 
+msgid "It ran on a diagonal. Only a heavy rod can follow."
+msgstr ""
+
+msgid "It ran sideways. Only a medium rod or a heavy one can follow."
+msgstr ""
+
 #. data/fish.json: rusiara.description
 msgid "It sings its prey to the water. Ride the swell of its song, then keep its beat."
 msgstr "มันร้องเพลงเรียกเหยื่อมาที่น้ำ โต้คลื่นเพลงของมัน แล้วรักษาจังหวะไว้"
@@ -7044,6 +7073,9 @@ msgstr "มันกำลังวิ่ง! รอก่อน"
 #. data/junk.json: junk_dock_sanbi_bait.lore (a line about it)
 msgid "It's the only thing it's really good for."
 msgstr "มันมีประโยชน์จริง ๆ แค่อย่างเดียวนี่แหละ"
+
+msgid "It's turning!"
+msgstr ""
 
 msgid "Itanema"
 msgstr "อิตาเนมา"
@@ -7293,6 +7325,10 @@ msgstr "วางนิ้วไว้บนวงที่เคลื่อน
 msgid "Keep your head down and walk"
 msgstr "ก้มหน้าเดินต่อไป"
 
+#. data/fight_modes.json: line_fight.hint
+msgid "Keep your hook inside the bar the fish drags. Strong fish turn onto new lines: a yellow line shows which one comes next."
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "How to win any fight"
 msgid "Keep your streak. Each fish landed in a row makes the next one bigger, better and worth more. One lost fish and it's back to zero."
 msgstr "รักษาสถิติต่อเนื่องไว้ ปลาแต่ละตัวที่ได้ติดกันทำให้ตัวต่อไปใหญ่ขึ้น ดีขึ้น และแพงขึ้น หลุดตัวเดียวก็กลับไปที่ศูนย์"
@@ -7514,6 +7550,9 @@ msgstr "ได้ตำนานมาแล้ว"
 #, c-format
 msgid "Legendary %s"
 msgstr "%s ในตำนาน"
+
+msgid "Legends swim any way, in open water. Only a heavy sapphire rod can follow."
+msgstr ""
 
 #. data/junk.json: junk_lehuj.name (junk or treasure from the World Lore)
 msgid "Lehuj"
@@ -8469,6 +8508,9 @@ msgstr "ไม่’เคย’เห็น’"
 
 msgid "New bounties every day, and every embassy posts its own."
 msgstr "ค่าหัวใหม่ทุกวัน และแต่ละสถานทูตมีของตัวเอง"
+
+msgid "New fishing fight"
+msgstr ""
 
 #. data/city_points.json: services.styles.line (what a spot of the town is for, on its card in the city view)
 msgid "New looks for the buttons, floats and mini-games."
@@ -9637,6 +9679,9 @@ msgstr "เพอร์เฟกต์"
 
 msgid "Perfect!"
 msgstr "เพอร์เฟกต์!"
+
+msgid "Perfect: it never left the bar."
+msgstr ""
 
 msgid "Performance"
 msgstr "ประสิทธิภาพ"
@@ -12378,6 +12423,10 @@ msgstr "ตรงแล้ว!"
 msgid "Streak %d (best %d)"
 msgstr "ต่อเนื่อง %d (ดีที่สุด %d)"
 
+#, c-format
+msgid "Strength %d"
+msgstr ""
+
 #. data/magazine.json: the magazine guide, page "Your first day in Sanbi". Keep every {name} as it is: the game puts a number there
 #, c-format
 msgid "Strike within the first second of a bite and the fight starts {quick}% further along."
@@ -12390,6 +12439,9 @@ msgstr "ลูบช้าๆ"
 #. data/magazine.json: the magazine guide, page "Fish games, part 3"
 msgid "Stroke the fish slowly along its body until it's calm, then flick up to grab it. Too fast and it bolts."
 msgstr "ลูบตัวปลาช้าๆ ไปตามลำตัวจนมันสงบ แล้วปัดขึ้นเพื่อคว้ามัน ถ้าเร็วเกินไป มันจะพุ่งหนี"
+
+msgid "Stronger fish"
+msgstr ""
 
 msgid "Stuck!"
 msgstr "ติดแล้ว!"
@@ -13476,6 +13528,10 @@ msgstr "ร้านเจลนาริ"
 #. data/magazine.json: the magazine guide, page "Hash fish"
 msgid "The nearer to Hifuna, the more of them. Lukewarm Lake by Flatland, the Cruro swamps and the sea off Tastyleaf are good hunting. Storms and fog bring more. Fost Run at Waterfall has none at all."
 msgstr "ยิ่งใกล้ฮิฟูนายิ่งเยอะ ทะเลสาบน้ำอุ่นใกล้แฟลตแลนด์ หนองบึงครูโร และทะเลนอกเทสตีลีฟเป็นที่ล่าชั้นดี พายุกับหมอกพามาอีก ส่วนธารฟอสต์ที่วอเตอร์ฟอลล์ไม่มีเลยสักตัว"
+
+#. data/fight_modes.json: line_fight.name
+msgid "The new fishing fight"
+msgstr ""
 
 msgid "The next heart has only just begun. Sell fish here to fill it."
 msgstr "หัวใจดวงถัดไปเพิ่งเริ่ม ขายปลาที่นี่เพื่อเติมให้เต็ม"
@@ -14623,8 +14679,14 @@ msgstr "จนกว่าจะซื้อคันใหม่ เธอต�
 msgid "Unused parts of fish, or fish not fit to eat, ground down. Sanbi ships it to Gandew and Tolerideme for their farms."
 msgstr "เศษปลาที่ไม่ได้ใช้ หรือปลาที่กินไม่ได้ บดเป็นผง ซันบีส่งไปแกนดิวและโทเลอริดีมเพื่อใช้ทำไร่"
 
+msgid "Up and down"
+msgstr ""
+
 msgid "Up through the ice!"
 msgstr "ขึ้นทะลุน้ำแข็ง!"
+
+msgid "Up, down and sideways"
+msgstr ""
 
 #. data/city_views.json: a landmark in Waterfall (the World Lore's: write it as the glossary's landmarks do)
 msgid "Upper Docks"
@@ -14643,6 +14705,9 @@ msgstr "ใช้"
 
 msgid "Use it"
 msgstr "ใช้ค่านี้"
+
+msgid "Use that rod"
+msgstr ""
 
 msgid "Use this for accessibility, not to cheese the game! Otherwise you only have yourself to blame when you're bored"
 msgstr "ใช้สิ่งนี้เพื่อการเข้าถึง ไม่ใช่เพื่อโกงเกม! ไม่อย่างนั้นถ้าเบื่อขึ้นมาก็โทษตัวเองนะ"
@@ -15617,6 +15682,9 @@ msgstr "เซฟของคุณกลับมาแล้ว"
 
 msgid "Your rod"
 msgstr "คันเบ็ดของคุณ"
+
+msgid "Your rod can't follow!"
+msgstr ""
 
 msgid "Your shot!"
 msgstr "ตาคุณดีด!"

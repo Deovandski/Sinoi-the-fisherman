@@ -128,7 +128,7 @@ def pool(place: str, spot: dict, time: str) -> list:
 def modes() -> list:
     # A land game's own engine ("land_only", Grill the Fish's spit, #602)
     # isn't a fish game: the land games list shows it.
-    return [m for m in _data("fight_modes.json").get("modes", []) if not m.get("land_only")]
+    return [m for m in _data("fight_modes.json").get("modes", []) if not m.get("land_only") and not m.get("dev")]
 
 
 def land_games() -> list:

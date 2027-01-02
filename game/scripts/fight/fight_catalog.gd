@@ -11,10 +11,11 @@ static var _box := {}
 
 
 ## The fish games: every mode but a land game's own engine ("land_only",
-## like Grill the Fish's spit, #602), which no fish plays.
+## like Grill the Fish's spit, #602), which no fish plays, and the new fishing
+## fight ("dev"), which is only in Dev Mode yet.
 static func entries() -> Array:
 	if _fish.is_empty():
-		_fish = all_entries().filter(func(e): return not e.get("land_only", false))
+		_fish = all_entries().filter(func(e): return not e.get("land_only", false) and not e.get("dev", false))
 	return _fish
 
 
