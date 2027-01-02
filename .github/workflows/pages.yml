@@ -114,6 +114,8 @@ jobs:
           python3 tools/city_views.py --check
           # …and its copier follows the doors between a town's views (#1123), on a made-up lore.
           python3 tools/test_city_views.py
+          # The lines of a script that count for the "game coverage" badge (game-coverage.yml), on a made-up script.
+          python3 tools/test_gd_coverage.py
           # The travel numbers are the World Lore's (#1021): the game's fares, ways, Eguas and inns against the copy.
           python3 tools/travel_rules.py --check
           # What happens on the road, where and how likely, is Vraki Atlas's: every event is in the copy, no number twice.
@@ -263,7 +265,7 @@ jobs:
   # The badges at the top of README.md, drawn again after each merge, also when a test failed (then it says so).
   # The only job here that may write to the repository, and it writes only to the "badges" branch. The script is
   # Deovandski's own, shared by his repositories, so it follows its main branch (docs/BUILDING.md, "What the builds trust").
-  # "python coverage" is the tools' alone: Godot has no way of its own to measure how much of the game's code its tests run.
+  # "python coverage" is the tools' alone: the game's own code has its badge from game-coverage.yml.
   badge:
     name: Badges for the README
     if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
